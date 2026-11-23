@@ -29,3 +29,11 @@
 - [ ] T107 Essai sur l'hébergeur réel (URL avec et sans barre finale sous `cleanUrls`, réécriture de repli) et sur un téléphone réel (Safari iOS, Chrome Android) : seuls le build servi en statique local et l'émulation Chromium ont été contrôlés.
 - [ ] T108 Contrôle d'accès : aucun. Si la discrétion ne suffit plus, il faut une protection côté hébergeur (mot de passe ou accès restreint), hors de ce dépôt.
 - [ ] T109 Le QA sur le build n'est pas branché dans les workflows CI (`.github/workflows/`) ; il se lance à la main après `npm run build`.
+
+## Passe du 2026-11-23 (tour 4 des décisions, réglage)
+
+- [x] T014 Nom par défaut du dossier publié : `dev-pages` (décision « genre /Dev-Pages/ ») ; l'adresse s'écrit en minuscules, aucune redirection de casse (non vérifiable sans déploiement)
+- [x] T015 Stand : la relance du niveau annule le tir automatique (cause de la panne intermittente du QA `range-arsenal` sur le M83 SADAR et le M5 RPG) ; le QA attend sur l'horloge du moteur
+- [x] T016 Stand : cessez-le-feu de l'escouade (`range.squadFire(false)`, case de l'onglet Escouade) pour mesurer l'arme du marine seule
+- [x] T017 Script de mesure `scripts/qa-range-measure-v188.mjs` (armes, ordres d'escouade, diff de réglage optionnel) ; rapport `docs/development/STAND_DE_TIR_REGLAGES_V188.md` et export `docs/development/stand-de-tir-reglages-v188.json`
+- [ ] T018 Mesures sur cible mobile, en groupe et sur d'autres castes ; recul des armes sans pose d'arme tenue
