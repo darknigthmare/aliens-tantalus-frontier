@@ -445,8 +445,8 @@ const UI = Object.freeze({
   confirmed: t('Saut confirmé vers {world}. Rejoignez votre caisson en baie cryogénique (pont commandement) et allongez-vous.', 'Jump confirmed to {world}. Go to your pod in the cryo bay (command deck) and lie down.'),
   cancelled: t('Saut annulé. Rien n’a été débité.', 'Jump cancelled. Nothing was debited.'),
   noPending: t('Aucun saut confirmé. La table de navigation est sur la passerelle.', 'No jump confirmed. The navigation table is on the bridge.'),
-  podPrompt: t('E · S’ALLONGER DANS LE CAISSON', 'E · LIE DOWN IN THE POD'), podIdle: t('E · CAISSON D’ECHO-9', 'E · ECHO-9 POD'),
-  tablePrompt: t('E · TABLE DE NAVIGATION', 'E · NAVIGATION TABLE'), searchPrompt: t('E · INSPECTER', 'E · INSPECT'),
+  podPrompt: t('S’allonger dans votre caisson d’hypersommeil', 'Lie down in your hypersleep pod'), podIdle: t('CAISSON PRÊT · SAUT CONFIRMÉ', 'POD READY · JUMP CONFIRMED'),
+  tablePrompt: t('Table de navigation : tracer une route', 'Navigation table: plot a course'), searchPrompt: t('Inspecter derrière le pont élévateur', 'Inspect behind the vehicle lift'),
   transit: t('EN ROUTE · {origin} → {destination} · jour {spent} sur {days}', 'UNDER WAY · {origin} → {destination} · day {spent} of {days}'),
   wakeObjective: t('Réveil en cours de route : {title}.', 'Mid-route wake: {title}.'),
   backToPod: t('Incident réglé. Retournez à votre caisson pour reprendre la route.', 'Incident settled. Return to your pod to resume the trip.'),
@@ -471,6 +471,7 @@ const NAV = Object.freeze({
   fuel: t('« Pas assez de carburant pour celui-là. Je ne trace pas une route qu’on ne peut pas finir. »', '"Not enough fuel for that one. I do not plot a course we cannot finish."'),
   closed: t('« Zone fermée. MU/TH/UR refusera le plan de vol, et moi aussi. »', '"Closed zone. MU/TH/UR will refuse the flight plan, and so will I."'),
   blocked: t('« Le vaisseau n’est pas en état de sauter. Réglez ça d’abord. »', '"The ship is in no state to jump. Settle that first."'),
+  locked: t('« Aucune route ouverte vers ce monde. Je peux vous donner la distance, pas le plan de vol. »', '"No route is open to that world. I can give you the distance, not the flight plan."'),
   long: t('« {days} jours. À l’arrivée, les nouvelles qu’on emporte seront vieilles. »', '"{days} days. By the time we arrive, the news we carry will be old."'),
   pending: t('« Route tracée. Les caissons vous attendent en baie cryogénique. »', '"Course plotted. The pods are waiting in the cryo bay."'),
   transit: t('« On est entre deux étoiles. Rien à tracer avant l’arrivée. »', '"We are between two stars. Nothing to plot before arrival."')
@@ -485,7 +486,8 @@ export function navigatorCommentV188(save, { readiness = null, route = null, des
   else if (readiness.codes?.includes('in-orbit')) say('orbit');
   else if (readiness.codes?.includes('zone-closed')) say('closed');
   else if (readiness.codes?.includes('fuel')) { say('fuel'); if (route.route && route.route.legs[0].fuel <= route.tank) say('staged', { stop: worldName(route.nextStopId), jumps: route.route.legs.length }); }
-  else if (readiness.codes?.length && !readiness.codes.every(code => code === 'locked')) say('blocked');
+  else if (readiness.codes?.includes('locked')) say('locked');
+  else if (readiness.codes?.length) say('blocked');
   else {
     say(route.direct.kind, { ly: route.direct.ly, days: route.direct.days, fuel: route.direct.fuel });
     if (route.recommended === 'route') say('staged', { stop: worldName(route.nextStopId), jumps: route.route.legs.length });

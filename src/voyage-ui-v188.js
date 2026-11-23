@@ -7,7 +7,7 @@
 import { CHART_SECTORS_V188, CHART_LANDMARKS_V188, CLOSED_ZONES_V188, worldChartPositionV188, worldSystemV188, chartSystemV188, routeSummaryV188,
   landmarkCardV188, systemBodiesV188, isWorldOffChartV188, chartSectorV188, TANTALUS_SPEED_SOURCE_V188 } from './star-chart-v188.js';
 import { createChartViewV188, fitChartViewV188, sectorChartViewV188, chartToScreenV188, zoomChartViewV188, chartZoomBandV188, bodyOffsetV188, drawStarChartV188,
-  drawSystemViewV188, drawOrbitViewV188, drawTitleOrbitV188, bindChartInputV188, CHART_ZOOM_LIMITS_V188, VOYAGE_ART_SLOTS_V188 } from './star-map-view-v188.js';
+  drawSystemViewV188, drawOrbitViewV188, drawTitleOrbitV188, drawTitleDiscV188, bindChartInputV188, CHART_ZOOM_LIMITS_V188, VOYAGE_ART_SLOTS_V188 } from './star-map-view-v188.js';
 import { getJumpReadinessV115, getShipWorldIdV116 } from './galaxy-jump-v115.js';
 import { voyageStateV188, confirmVoyageV188, cancelVoyageV188, departVoyageV188, arriveVoyageV188, finalizeArrivalV188, markArrivalSeenV188, voyageSequenceIdV188,
   wakeEventV188, wakeChoicesV188, resolveWakeChoiceV188, completeWakeAboardV188, bindWakeCrisisV188, jumpGuidanceV188, offChartGuidanceV188, voyageTextV188, voyageRouteLineV188,
@@ -215,7 +215,7 @@ export function createVoyageUiV188(deps) {
     if (arrival && arrival.destinationId === world.id) lines.push(en() ? `Trip: ${arrival.ly} light-years in ${arrival.days} days from ${nameOf(arrival.originId)} · ${arrival.fuel} fuel · ${arrival.supplies} supplies · day ${arrival.departDay} → day ${arrival.arriveDay}`
       : `Trajet : ${arrival.ly} années-lumière en ${arrival.days} jours depuis ${nameOf(arrival.originId)} · ${arrival.fuel} carburant · ${arrival.supplies} vivres · jour ${arrival.departDay} → jour ${arrival.arriveDay}`);
     const gap = crewAgeGapV188(data);
-    if (gap.sleptDays) lines.push(en() ? `Crew’s cumulative hypersleep: ${gap.sleptDays} days over ${gap.jumps} jumps.` : `Hypersommeil cumulé de l’équipage : ${gap.sleptDays} jours sur ${gap.jumps} sauts.`);
+    if (gap.sleptDays) lines.push(en() ? `Crew’s cumulative hypersleep: ${gap.sleptDays} days over ${gap.jumps} jump${gap.jumps > 1 ? 's' : ''}.` : `Hypersommeil cumulé de l’équipage : ${gap.sleptDays} jours sur ${gap.jumps} saut${gap.jumps > 1 ? 's' : ''}.`);
     return lines;
   }
   function openOrbitView() {
@@ -382,14 +382,46 @@ export function createVoyageUiV188(deps) {
     const data = save(), played = Number(data?.statistics?.playSeconds) > 0 || voyageStateV188(data).jumps > 0;
     return worldOf(played ? getShipWorldIdV116(data) : STORY_START_WORLD_ID) || worldOf(STORY_START_WORLD_ID);
   }
+  // The title scene (title-scene-v79.js) owns three planet pictures, each made for one catalogued world. When
+  // the Tantalus orbits another world, a Canvas disc of that world is laid inside the scene's planet layer (it
+  // follows the layer's parallax); it is drawn once per scene render, never per frame.
+  const TITLE_PLANET_WORLDS = Object.freeze({ 'planet-01-acheron': 'world-01-acheron-lv-426', 'planet-02-ceto-basin': 'world-10-ceto', 'planet-03-mire-9': 'world-26-mire-9' });
+  let titleObserver = null, titleQueued = false;
+  function paintTitleDisc(world) {
+    const scene = byId('title-scene-v79'), layer = scene?.querySelector?.('[data-role="planet"]:not([hidden])');
+    for (const stale of scene?.querySelectorAll?.('[data-title-orbit-disc-v188]') || []) if (stale.parentElement !== layer) stale.remove();
+    if (!layer || scene.hidden) return 'fallback';
+    const pictured = TITLE_PLANET_WORLDS[layer.dataset.assetId];
+    const existing = layer.querySelector('[data-title-orbit-disc-v188]');
+    if (pictured && worldSystemV188(pictured)?.id === worldSystemV188(world.id)?.id && pictured === world.id) { existing?.remove(); return 'picture'; }
+    const box = layer.getBoundingClientRect?.(), size = Math.max(160, Math.min(1024, Math.round(Math.min(box?.width || 600, box?.height || 600))));
+    const canvas = existing || Object.assign(document.createElement('canvas'), { className: 'title-orbit-disc-v188' });
+    if (!existing) { canvas.dataset.titleOrbitDiscV188 = 'true'; canvas.dataset.artSlotV188 = VOYAGE_ART_SLOTS_V188.title; canvas.setAttribute('aria-hidden', 'true'); layer.append(canvas); }
+    if (canvas.dataset.worldIdV188 === world.id && canvas.width === size) return 'disc';
+    canvas.width = canvas.height = size; canvas.dataset.worldIdV188 = world.id;
+    const ctx = canvas.getContext?.('2d'); if (!ctx) return 'disc';
+    ctx.clearRect(0, 0, size, size);
+    drawTitleDiscV188(ctx, size, { world });
+    return 'disc';
+  }
   function renderTitleOrbit() {
-    const canvas = byId('title-orbit-v188'), label = byId('title-orbit-label-v188'), world = titleWorld();
-    if (!canvas || !world) return null;
-    const box = canvas.getBoundingClientRect?.(), W = Math.max(320, Math.round(box?.width || 1280)), H = Math.max(180, Math.round(box?.height || 720));
-    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-    const ctx = canvas.getContext?.('2d'); if (ctx) drawTitleOrbitV188(ctx, W, H, { world });
-    canvas.dataset.worldIdV188 = world.id;
+    const canvas = byId('title-orbit-v188'), label = byId('title-orbit-label-v188'), world = titleWorld(), scene = byId('title-scene-v79');
+    if (!world) return null;
     if (label) label.textContent = `${en() ? 'IN ORBIT' : 'EN ORBITE'} · ${world.name} · ${chartSectorV188(worldChartPositionV188(world.id)?.sectorId)?.name[lang()] || ''}`;
+    const mode = paintTitleDisc(world);
+    if (canvas) {
+      const box = canvas.getBoundingClientRect?.(), W = Math.max(320, Math.round(box?.width || 1280)), H = Math.max(180, Math.round(box?.height || 720));
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      const ctx = canvas.getContext?.('2d');
+      // Behind the scene: only shown when the scene fell back to the still picture.
+      if (ctx) { if (mode === 'fallback') drawTitleOrbitV188(ctx, W, H, { world }); else ctx.clearRect(0, 0, W, H); }
+      canvas.dataset.worldIdV188 = world.id; canvas.dataset.modeV188 = mode;
+    }
+    if (scene && !titleObserver && globalThis.MutationObserver) {
+      // The scene replaces its layers when its pictures arrive: repaint then (an event, not a frame loop).
+      titleObserver = new MutationObserver(() => { if (titleQueued) return; titleQueued = true; setTimeout(() => { titleQueued = false; if (!byId('title-screen')?.hidden) renderTitleOrbit(); }, 60); });
+      titleObserver.observe(scene, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-status'] });
+    }
     return world.id;
   }
 

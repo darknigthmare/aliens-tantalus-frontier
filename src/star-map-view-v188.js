@@ -2,7 +2,7 @@
 // PLACEHOLDERS: every picture is drawn with Canvas primitives behind a named slot (`VOYAGE_ART_SLOTS_V188`);
 // no image was generated for this lot. Nothing here runs per frame: each canvas is drawn when its state
 // changes (selection, zoom, pan, arrival), so the map and the title screen gain no animation loop.
-import { CHART_SECTORS_V188, CHART_SYSTEMS_V188, CHART_LANES_V188, CHART_LANDMARKS_V188, CHART_BOUNDS_V188, chartSystemV188 } from './star-chart-v188.js';
+import { CHART_SECTORS_V188, CHART_SYSTEMS_V188, CHART_LANES_V188, CHART_LANDMARKS_V188, CHART_BOUNDS_V188, chartSystemV188, worldBodyV188 } from './star-chart-v188.js';
 
 /** Named slots: the art a later lot may put behind each placeholder. */
 export const VOYAGE_ART_SLOTS_V188 = Object.freeze({
@@ -109,7 +109,7 @@ export function drawStarChartV188(ctx, W, H, model = {}) {
     const glow = ctx.createRadialGradient?.(p.x, p.y, 0, p.x, p.y, active ? 16 : 9);
     if (glow) { glow.addColorStop(0, 'rgba(255,240,200,.85)'); glow.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, active ? 16 : 9, 0, Math.PI * 2); ctx.fill(); }
     ctx.fillStyle = '#fff2c8'; ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill();
-    if (view.scale >= 11 || active) { ctx.fillStyle = 'rgba(216,226,216,.7)'; ctx.font = '10px monospace'; ctx.textAlign = 'center'; ctx.fillText(system.starName.toUpperCase(), p.x, p.y + (view.scale * .55 + 34)); }
+    if ((view.scale >= 11 && view.scale < 22) || (active && view.scale < 22)) { ctx.fillStyle = 'rgba(216,226,216,.7)'; ctx.font = '10px monospace'; ctx.textAlign = 'center'; ctx.fillText(system.starName.toUpperCase(), p.x, p.y + (view.scale * .55 + 34)); }
   }
   // the Tantalus
   if (ship) { const p = at(ship.x, ship.y); drawTantalusGlyphV188(ctx, p.x + 14, p.y - 14, .5); }
@@ -127,13 +127,14 @@ export function drawStarChartV188(ctx, W, H, model = {}) {
 const PALETTES = Object.freeze({
   industrial: ['#6f6a5c', '#3d3a33', '#a39a80'], colony: ['#7d8a6a', '#3f4a36', '#b9c49a'], orbital: ['#8a949a', '#454d52', '#c4ccd0'], badlands: ['#a0613c', '#55301d', '#d49a6a'],
   oceanic: ['#2f5f7a', '#152c3a', '#6fa8c4'], jungle: ['#3f7a4a', '#1c3a22', '#7fc48a'], cryogenic: ['#a9c4d0', '#566a74', '#e6f2f6'], foundry: ['#8a4a34', '#3f2018', '#d0805a'],
-  shipyard: ['#7c858c', '#3c4348', '#b4bcc2']
+  shipyard: ['#7c858c', '#3c4348', '#b4bcc2'], hive: ['#4a3a34', '#1c1412', '#7a5a4a']
 });
 const ATMOSPHERE = Object.freeze({ breathable: 'rgba(150,200,255,.5)', toxic: 'rgba(170,200,90,.5)', thin: 'rgba(200,200,220,.25)', corrosive: 'rgba(220,170,80,.5)', vacuum: 'rgba(0,0,0,0)', storm: 'rgba(190,190,200,.55)' });
-export const worldBodyKindV188 = world => world?.biomes?.[0] === 'orbital' || world?.biomes?.[0] === 'shipyard' ? 'station' : 'planet';
+export const worldBodyKindV188 = world => worldBodyV188(world?.id)?.kind || (world?.biomes?.[0] === 'orbital' || world?.biomes?.[0] === 'shipyard' ? 'station' : 'planet');
 export function planetPaletteV188(world) {
-  const [base, dark, light] = PALETTES[world?.biomes?.[0]] || PALETTES.industrial;
-  const infested = Number(world?.infestation) >= 85 || world?.biomes?.includes('hive');
+  const surface = worldBodyV188(world?.id)?.surface || world?.biomes?.[0];
+  const [base, dark, light] = PALETTES[surface] || PALETTES.industrial;
+  const infested = surface === 'hive' || Number(world?.infestation) >= 85 || world?.biomes?.includes('hive');
   return Object.freeze({ base, dark, light, rim: ATMOSPHERE[world?.atmosphere] || ATMOSPHERE.thin, hive: infested });
 }
 /** A planet disc lit from the upper left (slot `voyage-planet-disc`), or a station (slot `voyage-station-glyph`). */
@@ -146,15 +147,21 @@ export function drawBodyV188(ctx, world, x, y, radius, { detail = true } = {}) {
   if (fill) { fill.addColorStop(0, palette.light); fill.addColorStop(.55, palette.base); fill.addColorStop(1, palette.dark); ctx.fillStyle = fill; } else ctx.fillStyle = palette.base;
   ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
   if (detail) {
-    for (let i = 0; i < 9; i++) { // bands and blotches, fixed by the world id
-      const h = hash(`${seed}:band:${i}`), by = y - radius + (h % 1000) / 1000 * radius * 2, bh = radius * (.04 + ((h >>> 10) % 100) / 900);
-      ctx.fillStyle = i % 2 ? 'rgba(0,0,0,.14)' : 'rgba(255,255,255,.07)'; ctx.fillRect(x - radius, by, radius * 2, bh);
+    for (let i = 0; i < 4; i++) { // soft latitude bands, fixed by the world id
+      const h = hash(`${seed}:band:${i}`), by = y - radius + (h % 1000) / 1000 * radius * 2, bh = radius * (.08 + ((h >>> 10) % 100) / 500);
+      ctx.fillStyle = i % 2 ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.05)'; ctx.fillRect(x - radius, by, radius * 2, bh);
+    }
+    for (let i = 0; i < 22; i++) { // land masses, seas or cloud decks: irregular blotches
+      const h = hash(`${seed}:blot:${i}`), bx = x + ((h % 2000) / 1000 - 1) * radius * .9, by = y + (((h >>> 11) % 2000) / 1000 - 1) * radius * .9;
+      const rx = radius * (.06 + ((h >>> 5) % 100) / 420), ry = rx * (.35 + ((h >>> 17) % 100) / 160);
+      ctx.fillStyle = i % 3 === 0 ? `${palette.light}55` : i % 3 === 1 ? `${palette.dark}66` : 'rgba(255,255,255,.07)';
+      ctx.beginPath(); ctx.ellipse(bx, by, rx, ry, ((h >>> 3) % 314) / 100, 0, Math.PI * 2); ctx.fill();
     }
     if (palette.hive) { ctx.strokeStyle = 'rgba(20,10,10,.55)'; ctx.lineWidth = Math.max(1, radius * .02);
       for (let i = 0; i < 7; i++) { const h = hash(`${seed}:vein:${i}`), a = (h % 628) / 100; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + Math.cos(a) * radius * .5, y + Math.sin(a + .6) * radius * .5, x + Math.cos(a) * radius, y + Math.sin(a) * radius); ctx.stroke(); } }
   }
   const shade = ctx.createLinearGradient?.(x - radius, y - radius, x + radius, y + radius); // night side
-  if (shade) { shade.addColorStop(.45, 'rgba(0,0,0,0)'); shade.addColorStop(1, 'rgba(0,0,0,.78)'); ctx.fillStyle = shade; ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2); }
+  if (shade) { shade.addColorStop(.38, 'rgba(0,0,0,0)'); shade.addColorStop(.92, 'rgba(0,0,0,.86)'); ctx.fillStyle = shade; ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2); }
   ctx.restore();
   ctx.strokeStyle = palette.rim; ctx.lineWidth = Math.max(1, radius * .05); ctx.beginPath(); ctx.arc(x, y, radius + ctx.lineWidth / 2, 0, Math.PI * 2); ctx.stroke();
 }
@@ -218,6 +225,15 @@ export function drawTitleOrbitV188(ctx, W, H, model = {}) {
   const radius = Math.max(W, H) * .62, x = W * .7, y = H + radius * .62;
   if (worldBodyKindV188(model.world) === 'station') { drawBodyV188(ctx, { biomes: ['industrial'], atmosphere: 'thin', id: `${model.world?.id}:primary` }, x, y, radius, { detail: true }); drawStationV188(ctx, W * .78, H * .62, Math.min(W, H) * .07); }
   else drawBodyV188(ctx, model.world, x, y, radius);
+}
+
+/** The orbited world as a disc filling a square canvas (laid inside the title scene's planet layer). */
+export function drawTitleDiscV188(ctx, size, model = {}) {
+  const centre = size / 2, radius = size * .47;
+  if (worldBodyKindV188(model.world) === 'station') {
+    drawBodyV188(ctx, { biomes: ['industrial'], atmosphere: 'thin', id: `${model.world?.id}:primary` }, centre, centre, radius);
+    drawStationV188(ctx, size * .3, size * .3, size * .09);
+  } else drawBodyV188(ctx, model.world, centre, centre, radius);
 }
 
 /**

@@ -72,7 +72,22 @@ function systemIdOfIndex(index) {
   return SYSTEM_MERGES[seed] || `sys-${String(seed).padStart(2, '0')}`;
 }
 const baseName = name => String(name || '').split(/\s+—\s+/)[0];
-const isStation = world => world.biomes?.[0] === 'orbital' || world.biomes?.[0] === 'shipyard';
+// How a world is PICTURED on the chart, the system view, the orbit view and the title (presentation only,
+// [PROPOSÉ] from each world's description): stations and ships by catalogue seed, and a surface for the
+// worlds whose generated biome does not say what the description says. No world field is changed.
+const STATION_SEEDS = new Set([3, 6, 7, 12, 13, 14, 15, 16]); // Sevastopol, Katanga, Station Orphée, Renaissance, Auriga, Nostromo, Sulaco, Gateway
+const SURFACE_BY_SEED = Object.freeze({ 0: 'industrial', 1: 'badlands', 2: 'foundry', 4: 'oceanic', 5: 'jungle', 8: 'colony', 9: 'oceanic', 10: 'cryogenic', 11: 'industrial',
+  17: 'colony', 18: 'industrial', 19: 'jungle', 20: 'jungle', 21: 'colony', 22: 'badlands', 23: 'jungle', 24: 'industrial', 25: 'jungle', 26: 'badlands', 27: 'colony',
+  28: 'industrial', 29: 'badlands', 30: 'oceanic', 31: 'foundry' });
+/** `{ kind: 'planet'|'station', surface }` of a world, for pictures only. */
+export function worldBodyV188(worldId) {
+  const index = WORLDS.findIndex(world => world.id === worldId), world = WORLDS[index];
+  if (!world) return null;
+  if (index >= 64) return Object.freeze({ kind: 'planet', surface: 'hive' }); // TR-0
+  const seed = index % SEED_COUNT, station = STATION_SEEDS.has(seed) || /—\s+Station$/.test(world.name);
+  return Object.freeze({ kind: station ? 'station' : 'planet', surface: SURFACE_BY_SEED[seed] || world.biomes?.[0] || 'industrial' });
+}
+const isStation = world => worldBodyV188(world.id)?.kind === 'station';
 
 function buildChart() {
   const systems = new Map(), worldSystem = new Map();
