@@ -989,3 +989,57 @@ Le stock de départ (64) couvre exactement les 16 sorties de la ligne principale
 - **C.** Garder : le marché d'Asphodèle est la source prévue.
 
 Aucune de ces décisions ne certifie une fidélité « 1:1 ».
+
+## Voyage interstellaire et carte du ciel (2026-11-23, spec 015) — décisions appliquées et questions ouvertes
+
+Les douze décisions du 2026-11-23 sont appliquées ; détail dans `specs/015-voyage-interstellaire/` et bible §13.8. Les valeurs inventées portent **[PROPOSÉ]**.
+
+| # | Décision | Application | Reste ouvert |
+| --- | --- | --- | --- |
+| 1 | Durée selon la distance | Positions en table séparée, années-lumière, 0,74 a.-l./jour (classe Conestoga, *Colonial Marines Technical Manual*, source secondaire) | Positions à valider |
+| 2 | Carburant selon la distance | `jumpFuelCostV188` ; coût et réservoir restant avant de confirmer ; ligne principale : 18 unités | À accorder avec le carburant rendu par mission (V-2) |
+| 3 | Routes mixtes | Saut libre, couloirs et escales, portée du réservoir, zones fermées, raisons affichées | Zones fermées à valider (V-3) |
+| 4 | Carte du ciel et vue système | Carte des secteurs zoomable, vue rapprochée ; téléphone inchangé dans son principe | Art |
+| 5 | Repères de la franchise | Six fiches d'archive | Thedus à vérifier (V-4) |
+| 6 | Séquence de saut | Complète puis courte, passable, réglage | Art |
+| 7 | Événements en route | Messages existants ; six réveils | V-5 |
+| 8 | Conséquences du temps | Résumé, journal daté, vieillissement, vivres | V-6 |
+| 9 | Arrivée | Rapport, vue orbitale, titre | Sites d'atterrissage (V-7) |
+| 10 | Accès | Table de navigation, Mara Vega, raccourci du Commandement | V-8 |
+| 11 | Salle d'hypersommeil | Confirmation, marche au caisson, réveil sur place, rapport de MU/TH/UR | Pose allongée |
+| 12 | Unités | Années-lumière, jours | — |
+
+### V-1. Position de départ [RÉCIT]
+
+Une partie neuve place le Tantalus au-dessus d'Acheron / LV-426 (premier monde du catalogue), alors que l'histoire s'ouvre au-dessus de Cocyte. La carte rend l'écart visible : le premier saut du joueur est Acheron → Cocyte (couloir, 15 jours, 4 unités). L'écran titre d'un profil sans partie jouée montre Cocyte.
+
+**Options :** **A.** Faire démarrer les parties neuves au-dessus de Cocyte (les anciennes sauvegardes gardent leur orbite). **B.** Garder Acheron et l'écrire dans le récit (le Tantalus arrive de Zeta Reticuli). **C.** Garder tel quel.
+
+### V-2. Tarifs du carburant [PRODUCTION]
+
+Tarifs par année-lumière : 0,5 dans un secteur, 0,3 en couloir, 1 hors couloir. Ils rendent les sauts du Reach un peu moins chers que l'ancienne règle (2 à 5 au lieu de 3 à 6). À régler une fois connu le carburant rendu par mission.
+
+### V-3. Zones fermées [RÉCIT]
+
+Secteur Neroid sous scellés jusqu'à « Le dernier relais » ; Espace profond interdit jusqu'à la fin de l'Acte V. Les opérations déjà ouvertes sur ces mondes restent lançables (une opération ne demande pas d'être en orbite). **Question :** ces deux zones et leurs moments d'ouverture conviennent-ils ? Faut-il qu'une zone fermée ferme aussi les opérations ?
+
+### V-4. Thedus [FIDÉLITÉ]
+
+Le nom vient du scénario et de la novélisation d'*Alien*, pas de l'écran. La fiche le dit et porte **[À VÉRIFIER]**. **Question :** le garder, ou le retirer tant qu'une source n'est pas recoupée ?
+
+### V-5. Réveils en cours de route [PRODUCTION]
+
+18 chances sur 100 par saut admissible. Le passager clandestin n'a pas de suite après le choix (ni recrue, ni débarquement) ; l'alerte de pont est un synthétique hostile du système de crise existant. **Question :** fréquence, et quelle suite donner au passager ?
+
+### V-6. Simulation pendant les longs trajets [PRODUCTION]
+
+La simulation existante fait monter l'infestation d'environ 30 points en 11 jours et s'arrête à 30 jours par appel. Un trajet plus long avance la date de toute sa durée mais les mondes de 30 jours seulement. **Question :** garder ce plafond, ou ralentir la simulation pendant l'hypersommeil ?
+
+### V-7. Sites d'atterrissage [NIVEAUX]
+
+La vue orbitale sait proposer et enregistrer un site, mais aucune mission n'en déclare plusieurs et le point d'arrivée en mission ne lit pas ce choix. **Question :** quelles missions doivent offrir plusieurs sites, et que change le site (point d'arrivée, itinéraire, menace) ?
+
+### V-8. Navigatrice [RÉCIT]
+
+Mara Vega, déjà postée sur la passerelle, commente la route. **Question :** est-ce elle, ou un autre membre d'équipage doit-il tenir la navigation ?
+

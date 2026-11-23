@@ -757,3 +757,22 @@ Détail : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-
 | Petits défauts du parcours | Texte de l'objectif P-2 unifié, groupe de commandes du pupitre réellement masqué, conflit de profil affiché, boutons du verdict QZ-17 distincts | R1 (anciennes sauvegardes), Q4 (arme affichée au plan) |
 
 Vérifié dans Chromium sur le lanceur de développement (stockage isolé) : objectif et étoile de fin de prologue, ligne des sources au Commandement, panneau de saut, plaque et achat de l'Ithaca 37, réglage et bouton de pompe, pompe manuelle en mission (QZ-17), crise de l'Interlude selon le pont. Injections déclarées dans le rapport de livraison.
+
+## Voyage interstellaire et carte du ciel (2026-11-23, spec 015)
+
+Détail : `specs/015-voyage-interstellaire/` ; bible §13.8 ; tests `scripts/verify-voyage-v188.mjs` (`test:voyage:v188`) ; QA Chromium `scripts/qa-voyage-v188.mjs`.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| Positions et distances | Table séparée : 65 mondes, 30 systèmes, 11 secteurs, en années-lumière ; catalogue inchangé | Positions **[PROPOSÉ]** sauf la distance Sol – Zeta II Reticuli |
+| Durée et carburant | Selon la distance ; une seule fonction de coût ; affichés avant le départ avec le réservoir restant | Tarifs **[PROPOSÉ]** à régler avec le carburant rendu par mission |
+| Routes | Saut libre, couloirs et escales, portée du réservoir, deux zones fermées ; raison et marche à suivre pour chaque refus | Zones fermées **[PROPOSÉ]** |
+| Carte | Carte des secteurs zoomable (clavier, souris, toucher), vue rapprochée du système | **Art en substituts Canvas** ; téléphone : grille d'étiquettes, sans zoom |
+| Repères | Six fiches d'archive sourcées, non visitables | Thedus **[À VÉRIFIER]** |
+| Séquence de saut | Complète, courte, réveil ; passable ; réglage | **Art en substituts Canvas** |
+| Réveils en route | Six événements, tirage déterministe, jamais bloquants | Suite du passager clandestin ; mise en scène de l'alerte de pont |
+| Temps | Résumé des mondes, journal daté, vivres, vieillissement (trois répliques) | Contrats non simulés ; simulation plafonnée à 30 jours par saut |
+| Arrivée | Rapport de veille, vue orbitale, monde en orbite derrière le titre | **Sites d'atterrissage non raccordés aux missions** |
+| Accès et caisson | Table de navigation sur la passerelle, caisson en baie cryogénique, raccourci du Commandement | Pose allongée du joueur |
+| Sauvegardes | Champ additif, reprise à chaque étape, ancien compte à rebours conservé | — |
+

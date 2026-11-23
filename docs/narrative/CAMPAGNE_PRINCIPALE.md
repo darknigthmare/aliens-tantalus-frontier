@@ -1690,6 +1690,8 @@ Les lieux Nacre-7, Echo Basin, Sable Meridian, Pallas Rift, MIRE-9, Palimpste et
 
 **Saut refusé pour infestation (décision du 2026-11-23)** : le refus reste. La préparation hyperspatiale dit pourquoi (étape de la chaîne) et où agir à bord : console du sas d'arrivée, matrice CCTV, contrôle du sas BIOFORGE ; si le confinement a cédé, éliminer l'intrusion (`infestationJumpGuidanceV188`, FR/EN).
 
+**Remplacé le 2026-11-23 (spec 015, §13.8)** : le carburant et la durée d'un saut dépendent désormais de la distance. Le texte qui suit décrit l'état précédent, conservé pour mémoire ; les 14 jours ne servent plus que pour un monde inconnu de la carte.
+
 Décision par défaut Q21 : coût fixe par saut. Le carburant garde la règle existante (`2 + ⌈danger/3⌉`, `galaxy-jump-v115.js`) ; chaque saut ajoute **14 jours [PROPOSÉ]** d'hypersommeil, affichés avant le départ (« … unités de carburant · 14 jours en hypersommeil ») et ajoutés à l'arrivée (`src/galaxy-travel-v188.js`). La simulation existante fait évoluer les mondes pendant ces jours. Messages reçus en retard : §13.7. Reste : vieillissement de l'équipage pendant le voyage.
 
 ### 13.7 Messages en retard — [PARTIEL] V188 (lot colonie et équipage, 2026-11-16)
@@ -1706,7 +1708,36 @@ Code : `src/travel-messages-v188.js`, sauvegarde additive `travelMessagesV188` (
 | Appel d'une campagne annexe (type `campaign`, spec 011) : Sous-Récif, Nacre-7 | à la salle de briefing, une fois, après l'Acte V | 9 j par le réseau QZ ; 2 j si Asphodèle est reprise et sa salle des relais en service |
 | Arrivée de la campagne annexe : Dr Ilse Navarre | au premier saut vers Nacre-7 après l'acceptation, dans la transaction du saut | 0 j |
 
-Les valeurs citées sont celles des mondes avant les 14 jours de simulation ; la table montre à côté la valeur du jour, souvent pire (« la situation à l'arrivée est pire que le message », §13.2). Fidélité : règle d'univers du projet (§1.3, §13.2) ; repère documenté, le silence de Hadley's Hope connu après coup et la traversée en hypersommeil du Sulaco (*Aliens*, 1986). Textes [PROPOSÉ]. Reste : vieillissement de l'équipage pendant le voyage, appels qui ouvrent les campagnes annexes (§13.3).
+Les valeurs citées sont celles des mondes avant les 14 jours de simulation ; la table montre à côté la valeur du jour, souvent pire (« la situation à l'arrivée est pire que le message », §13.2). Fidélité : règle d'univers du projet (§1.3, §13.2) ; repère documenté, le silence de Hadley's Hope connu après coup et la traversée en hypersommeil du Sulaco (*Aliens*, 1986). Textes [PROPOSÉ]. Reste : appels qui ouvrent les campagnes annexes (§13.3). Depuis le 2026-11-23 (§13.8), les messages sont datés d'après la durée réelle du saut, et ceux d'Adèle Sarrazin portent une phrase sur le temps passé quand l'équipage a dormi trente jours ou plus.
+
+### 13.8 Voyage interstellaire et carte du ciel — [PARTIEL] V188 (spec 015, décisions du 2026-11-23)
+
+Code : `src/star-chart-v188.js` (carte), `src/voyage-v188.js` (règles), `src/voyage-ui-v188.js`, `src/star-map-view-v188.js`, `src/voyage-cinematics-v188.js`, `src/hub-voyage-v188.js`. Sauvegarde additive `voyageV188`. Détail et restes : `specs/015-voyage-interstellaire/`. **Tout l'art est en substituts Canvas** derrière des emplacements nommés (`voyage-*`) : aucune image n'a été produite.
+
+**Carte.** Onze secteurs sur une carte plane en années-lumière, Sol à l'origine : Secteur Sol, Zeta Reticuli, Tantalus Reach, Marche KG-348, Secteur Neroid, Ligne de Frontière, Voile extérieur, Lointain Spinward, Bordure extérieure, Systèmes extérieurs, Espace profond. Trente systèmes : un monde et sa variante (« — Prime », « — Station »…) partagent une étoile ; LV-426, LV-223 et l'épave du Sulaco partagent Zeta II Reticuli. La table de positions est séparée du catalogue : aucun monde n'est modifié. Seule la distance Sol – Zeta II Reticuli (39 années-lumière) est **documentée** (*Colonial Marines Technical Manual*, 1995 ; étoile réelle à 39,3 a.-l.) ; toutes les autres positions sont **[PROPOSÉ]**.
+
+**Durée et carburant.** Vitesse du Tantalus **[PROPOSÉ]** : 0,74 année-lumière par jour, le chiffre que le même manuel (source secondaire) donne pour la classe Conestoga. Un transfert dans un même système prend un jour.
+
+| Trajet | Carburant [PROPOSÉ] |
+| --- | --- |
+| Dans un même système | 1 |
+| Saut libre dans un secteur | 0,5 par année-lumière, minimum 2 |
+| Couloir balisé entre les balises de deux secteurs | 0,3 par année-lumière, minimum 3 |
+| Saut direct hors couloir, limité par le réservoir | 1 par année-lumière, minimum 6 |
+
+Ligne principale : Acheron → Cocyte, 10,7 a.-l., 15 jours, 4 unités ; Cocyte → Nacre-7, 7,6 a.-l., 11 jours, 4 ; Nacre-7 → Echo Basin, 4,5 a.-l., 7 jours, 3 ; Echo Basin → TR-0, 3,5 a.-l., 5 jours, 2 ; TR-0 → Cocyte, 8,8 a.-l., 12 jours, 5. Total : 18 unités sur un stock de départ de 64.
+
+**Routes.** Quinze couloirs relient les balises des secteurs (le premier système de chaque secteur) ; une balise peut toujours servir d'escale, même sans route d'opération ouverte. Deux zones fermées **[PROPOSÉ]** : le Secteur Neroid (quarantaine : la fonderie de Fiorina 161 a été « fermée et scellée », *Alien³*) jusqu'à « Le dernier relais » ; l'Espace profond (zone d'exclusion militaire) jusqu'à la fin de l'Acte V. Elles ferment le saut du vaisseau, pas les opérations. TR-0 reste hors carte jusqu'à l'arc 3 de « La Saison des Reines » ; le refus pour infestation à bord est inchangé (§13.6). Pour chaque refus, la table de navigation dit pourquoi et quoi faire.
+
+**Repères de la franchise** (marqueurs non visitables, fiche d'archive) : Sol · la Terre ; Zeta II Reticuli · LV-426 ; Fiorina 161 ; Thedus ; Origae-6 ; Arcturus. Chaque fiche sépare le documenté, l'adaptation du projet et ce qui reste à définir, et cite sa source. Thedus vient du scénario et de la novélisation d'*Alien* : **[À VÉRIFIER]**. Aucune fidélité « 1:1 » n'est revendiquée. La Terre n'est pas un lieu de jeu.
+
+**Déroulement.** Le saut se confirme à la table de navigation de la passerelle (ou depuis le Commandement) ; Mara Vega y commente la route **[PROPOSÉ]**. Le joueur rejoint à pied son caisson en baie cryogénique et s'y allonge ; la séquence joue (complète la première fois, 34 s ; courte ensuite, 8 s ; toujours passable ; réglage pour la revoir entière) ; il se réveille au même endroit et MU/TH/UR donne son rapport de veille, puis la vue orbitale s'ouvre.
+
+**Réveils en cours de route [PROPOSÉ].** Rares (18 chances sur 100, jamais au premier saut, ni sur un trajet de moins de cinq jours, ni deux sauts de suite), tirés de la sauvegarde. Quatre se règlent par une carte de choix : panne du circuit de refroidissement, signal de détresse, défaillance d'un caisson, impact sur la coque. Deux se jouent à bord : passager clandestin à trouver en baie véhicules, alerte de pont (crise du hub). Chacun a un choix gratuit ; aucun ne peut laisser le vaisseau entre deux étoiles.
+
+**Temps.** Les mondes évoluent pendant le trajet (simulation existante, 30 jours au plus par saut) et le rapport en donne le résumé. Le journal de bord est daté. Les vivres baissent d'une unité par sept jours d'hypersommeil et d'une unité par jour éveillé ; réserve vide, l'équipage est rationné (moral −5) mais le saut n'est pas refusé. L'équipage ne vieillit pas pendant le sommeil : au-delà de trente jours cumulés, trois répliques le disent (navigatrice, messages d'Adèle Sarrazin, rapport de veille).
+
+**Restes.** Sites d'atterrissage (le choix existe, aucune mission n'en déclare plusieurs) ; art ; pose allongée du joueur ; suite du passager clandestin ; position de départ d'une partie neuve (Acheron dans le code, Cocyte dans le récit).
 
 ---
 
