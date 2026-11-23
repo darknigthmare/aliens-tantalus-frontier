@@ -87,9 +87,9 @@ async function launchMission(launch) {
 }
 /** Reaches a dedicated level's phase through its own transition (the one a cleared objective calls). */
 async function jumpToPhase(engine, phase) {
-  const level = () => phase.system === 'colony' ? engine.colonyLevelV188 : engine.stationLevelV188;
+  const level = () => phase.system === 'colony' ? engine.colonyLevelV188 : phase.system === 'queens' ? engine.queensLevelV188 : engine.stationLevelV188;
   await waitFor(() => level(), { label: 'dedicated level' });
-  const advance = () => phase.system === 'colony' ? engine.advanceColonyPhaseV188() : engine.advanceStationPhaseV188();
+  const advance = () => phase.system === 'colony' ? engine.advanceColonyPhaseV188() : phase.system === 'queens' ? engine.advanceQueensPhaseV188() : engine.advanceStationPhaseV188();
   for (let guard = 0; level().phase < phase.index && guard < 12; guard += 1) if (!advance()) break;
   // Same placement as a resume or retry at this checkpoint.
   if (engine.checkpoint) for (const [index, actor] of [engine.player, engine.coop].entries()) if (actor) {
@@ -215,7 +215,7 @@ function drawOverlays(engine) {
     for (const a of [engine.player, engine.coop, ...(engine.activeSquadActors?.() || [])].filter(Boolean)) ctx.strokeRect(a.x, a.y, a.w, a.h);
   }
   if (t.places) {
-    const level = engine.colonyLevelV188 || engine.stationLevelV188;
+    const level = engine.colonyLevelV188 || engine.stationLevelV188 || engine.queensLevelV188;
     ctx.fillStyle = 'rgba(210,140,255,.95)'; ctx.strokeStyle = 'rgba(210,140,255,.7)';
     for (const [name, value] of Object.entries(level?.places || {})) {
       const points = Array.isArray(value) ? value.filter(Number.isFinite).map(x => ({ x, y: level.places.floorY || 600 }))

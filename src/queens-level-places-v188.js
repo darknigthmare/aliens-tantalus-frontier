@@ -31,10 +31,11 @@ export function queensRouteDeckV188(engine, route) {
   const pattern = QUEENS_PLANET_ROUTES_V188[route];
   const surfaces = list(engine?.platforms).filter(entry => pattern?.test(String(entry.id)) && entry.w > 0 && Number.isFinite(entry.y));
   if (!surfaces.length) return null;
-  const under = x => surfaces.filter(entry => x >= entry.x && x <= entry.x + entry.w);
+  // `half`: half the width of a body standing there (it rests on the highest floor it overlaps).
+  const under = (x, half = 0) => surfaces.filter(entry => x + half >= entry.x && x - half <= entry.x + entry.w);
   return frozen({ route, x0: round(Math.min(...surfaces.map(entry => entry.x)) + 40), x1: round(Math.max(...surfaces.map(entry => entry.x + entry.w)) - 40),
     supported: x => under(x).length > 0,
-    floorAt: x => { const hits = under(x); return hits.length ? Math.min(...hits.map(entry => entry.y)) : null; } });
+    floorAt: (x, half = 0) => { const hits = under(x, half); return hits.length ? Math.min(...hits.map(entry => entry.y)) : null; } });
 }
 /** The route a marine stands on (feet within 40 px of its floor), or null. */
 export function queensRouteOfV188(engine, actor) {
@@ -77,7 +78,7 @@ export function queensGroundPlacesV188(engine) {
   const p = planetPlaces(engine), n = p.nodes;
   // Reinforced slabs [PROPOSÉ]: the six node floors of the surface route; the rock between them is soft.
   const slabs = frozen([n.valley, n.surfaceA, n.surfaceB, n.ruin, n.surfaceC, n.beacon].map(entry => frozen({ x0: entry.x0, x1: entry.x1 })));
-  return frozen({ ...p, slabs, convoyStart: n.valley.x - 40, lead: frozen({ x: n.valley.x + 40 }), midway: n.ruin.x, town: n.beacon.x,
+  return frozen({ ...p, slabs, convoyStart: n.valley.x - 20, lead: frozen({ x: n.valley.x - 75 }), midway: n.ruin.x, town: n.beacon.x,
     safeUntil: p.drop + 900 }); // no breach inside the insertion safe zone
 }
 
@@ -90,7 +91,8 @@ export function queensEyriePlacesV188(engine) {
   return frozen({ ...p, climb: frozen({ x: round(ladder(engine, 'planet-e08')?.x ?? 657) }), start: frozen({ x: n.ridgeEntry.x, y: n.ridgeEntry.y }),
     // Three nests hung under the overhangs of the ledges [PROPOSÉ].
     nests: frozen([frozen({ id: 'nest-1', x: n.ridgeA.x }), frozen({ id: 'nest-2', x: n.ridgeB.x + 60 }), frozen({ id: 'nest-3', x: round((n.ridgeB.x + n.ridgeC.x) / 2 + 90) })]),
-    arena, eyrieGate: n.ridgeC.x0, queenAt: arena.x1 - 80, descent: frozen({ id: 'planet-e12', edgeId: 'planet-e12', x: round(descent?.x ?? arena.x1 - 34) }) });
+    // The Queen lands at the far end of the eyrie; the gate that calls her is 1 300 px before that end (safe zone, her width).
+    arena, eyrieGate: arena.x1 - 1300, queenAt: arena.x1 - 80, descent: frozen({ id: 'planet-e12', edgeId: 'planet-e12', x: round(descent?.x ?? arena.x1 - 34) }) });
 }
 
 /** 3.1 « Atterrissage sur la peau »: the resin crust, its membranes, and the buried hatch of Ombelle Base. */
@@ -112,7 +114,7 @@ export function queensTowerPlacesV188(engine) {
 /** 3.2 « Base Ombelle »: the buried research station, on the ship template's decks. */
 export function queensOmbellePlacesV188(engine) {
   const s = stationPlacesV188(engine), { x, decks } = s;
-  return frozen({ ...s, resin: frozen({ x: x.dockDoor - 60, y: decks.low }), power: frozen({ x: x.reactor, y: decks.low }),
+  return frozen({ ...s, resin: frozen({ x: x.dockDoor - 60, y: decks.low }), power: frozen({ x: x.cargoDoor - 150, y: decks.low }), // in the casket dock, before the bulkhead it powers
     journals: frozen([frozen({ id: 'lab', x: x.crew - 90, y: decks.mid }), frozen({ id: 'manifest', x: x.aftLow - 60, y: decks.low }), frozen({ id: 'coldroom', x: x.junction - 150, y: decks.mid })]),
     registers: frozen({ x: x.bridge - 130, y: decks.top }) });
 }

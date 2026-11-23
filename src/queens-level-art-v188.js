@@ -33,6 +33,7 @@ export const QUEENS_LEVEL_ART_SLOTS_V188 = Object.freeze([
   // —— 2.5 La carte des lignées ——
   slot('queens-tower-breaker', 'wall', 31, 51, '2.5: breaker box of the relay tower (0.6 × 1 m).', 'to-define'),
   slot('queens-flight-register', 'wall', 122, 92, '2.5: flight register console of the relay tower (2.4 × 1.8 m).', 'to-define'),
+  slot('queens-rockfall', 'wall', 64, 200, '2.5: a collapsed passage of the relay tower, rock and bent plates (frame height).', 'to-define'),
   // —— 3.1 Atterrissage sur la peau ——
   slot('queens-resin-membrane', 'floor', 180, 18, '3.1: a resonant membrane stretched across the crust (3.5 m).', 'adapted'),
   slot('queens-crust-pore', 'floor', 76, 26, '3.1: a pore of the crust the hive climbs out of (1.5 m).', 'adapted'),
@@ -40,6 +41,7 @@ export const QUEENS_LEVEL_ART_SLOTS_V188 = Object.freeze([
   slot('queens-ombelle-hatch', 'wall', 122, 112, '3.1: the buried hatch of Ombelle Base under resin (2.4 × 2.2 m).', 'adapted'),
   // —— 3.2 Base Ombelle ——
   slot('queens-resin-seal', 'door', 64, 132, '3.2: resin grown over a bulkhead of the base (door height).', 'documented'),
+  slot('queens-resin-wall', 'wall', 64, 200, '3.2: hardened resin closing a passage of the base from floor to ceiling (frame height).', 'documented'),
   slot('queens-emergency-power', 'wall', 76, 64, '3.2: emergency power panel of the base (1.5 × 1.25 m).', 'to-define'),
   slot('queens-ombelle-journal', 'wall', 41, 41, '3.2: a research journal terminal of the base (0.8 m).', 'to-define'),
   slot('queens-shipping-registers', 'wall', 122, 92, '3.2: shipping registers console: eggs sent to the worlds of the Reach (2.4 × 1.8 m).', 'to-define')
@@ -122,6 +124,8 @@ export function drawQueensLevelSlotV188(ctx, id, x, bottom, o = {}) {
       case 'queens-ombelle-marker': { rect(ctx, '#8d9396', x + w / 2 - 4, y, 8, h); rect(ctx, o.done ? on : '#c9a54a', x, y + 8, w, 18); resin(ctx, x - 12, y + h - 26, w + 24, 26); code(ctx, 'OMB', x + 3, y + 21, '#101416'); break; }
       case 'queens-ombelle-hatch': { rect(ctx, '#3b4245', x, y, w, h); rect(ctx, '#101416', x + 14, y + 14, w - 28, h - 14); if (!o.done) resin(ctx, x - 8, y + h * (.1 + .7 * Math.min(1, Number(o.progress) || 0)), w + 16, h * (.9 - .7 * Math.min(1, Number(o.progress) || 0))); code(ctx, 'W-Y · OMBELLE', x + 10, y + 11, '#e6e2d2'); break; }
       case 'queens-resin-seal': { const left = 1 - Math.min(1, Number(o.progress) || 0); resin(ctx, x - 8, y + h * (1 - left), w + 16, h * left); break; }
+      case 'queens-rockfall': { rect(ctx, '#3a2a22', x, y, w, h); ctx.fillStyle = '#5a4636'; for (let i = 0; i < 6; i++) ctx.fillRect(x + (i % 2) * w * .3, y + h - 34 - i * (h / 7), w * .7, h / 8); break; }
+      case 'queens-resin-wall': { rect(ctx, '#1f1e18', x, y, w, h); ctx.strokeStyle = 'rgba(96,98,78,.7)'; ctx.lineWidth = 3; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(x + 4, y + i * h / 5); ctx.quadraticCurveTo(x + w * .8, y + (i + .5) * h / 5, x + 4, y + (i + 1) * h / 5); ctx.stroke(); } break; }
       case 'queens-emergency-power': { panel(ctx, x, y, w, h, o.done ? on : off); rect(ctx, o.done ? on : amber, x + 10, y + h - 24, (w - 20) * Math.max(0, Math.min(1, Number(o.progress) || 0)), 6); break; }
       case 'queens-ombelle-journal': { panel(ctx, x, y, w, h, o.done ? on : amber); break; }
       default: break;

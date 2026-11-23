@@ -565,6 +565,8 @@ const FORGE_TOOLING_V140 = new Set([
   // V188 dedicated Asphodèle station levels S1-S4: suite, browser QA and spec, source-only exact paths.
   'scripts/verify-station-levels-v188.mjs',
   'scripts/qa-station-levels-v188.mjs',
+  'scripts/verify-queens-levels-v188.mjs',
+  'scripts/qa-queens-levels-v188.mjs',
   'specs/009-niveaux-station',
   'specs/009-niveaux-station/spec.md',
   'specs/009-niveaux-station/plan.md',

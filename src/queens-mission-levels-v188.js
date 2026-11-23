@@ -177,6 +177,8 @@ export const QUEENS_LEVEL_TEXT_V188 = Object.freeze({
   journalManifest: t('Bordereau : caissons QZ17 chargés à destination des mondes du Reach.', 'Manifest: QZ17 caskets loaded for the worlds of the Reach.'),
   journalColdroom: t('Note : « Chambre froide verrouillée de l’intérieur. Quelqu’un y vit encore. »', 'Note: "Cold room locked from inside. Someone is still alive in there."'),
   journalsDone: t('Les journaux sont lus. Les registres d’expédition sont dans la salle du haut.', 'The journals are read. The shipping registers are in the upper room.'),
+  barrierInfo: t('Fermé de ce côté. Le chemin passe par le niveau bas.', 'Closed on this side. The way goes through the lower level.'),
+  ductInfo: t('Le conduit est obstrué.', 'The duct is blocked.'),
   registersDone: t('Registres copiés : Base Ombelle expédiait des œufs vers les mondes du Reach.', 'Registers copied: Ombelle Base shipped eggs to the worlds of the Reach.')
 });
 const TX = key => QUEENS_LEVEL_TEXT_V188[key].fr;
@@ -195,6 +197,8 @@ export const QUEENS_LEVEL_UI_V188 = Object.freeze({
   lockShutter: t('VOLET BAISSÉ PAR LE RELAIS', 'SHUTTER LOWERED BY THE RELAY'), lockTower: t('TOUR SANS COURANT · DISJONCTEURS', 'TOWER WITHOUT POWER · BREAKERS'),
   lockRegistry: t('REGISTRE DE VOL NON COPIÉ', 'FLIGHT REGISTER NOT COPIED'), lockResin: t('SAS SOUS LA RÉSINE · DÉCOUPER', 'AIRLOCK UNDER RESIN · CUT'),
   lockPower: t('BASE SANS COURANT · ALIMENTATION DE SECOURS', 'BASE WITHOUT POWER · EMERGENCY POWER'), lockRegisters: t('REGISTRES D’EXPÉDITION NON COPIÉS', 'SHIPPING REGISTERS NOT COPIED'),
+  barrierTower: t('PASSAGE EFFONDRÉ · PASSER PAR LE NIVEAU BAS', 'PASSAGE COLLAPSED · GO THROUGH THE LOWER LEVEL'), barrierOmbelle: t('RÉSINE DURCIE · PASSER PAR LE NIVEAU BAS', 'HARDENED RESIN · GO THROUGH THE LOWER LEVEL'),
+  ductBlocked: t('CONDUIT OBSTRUÉ', 'DUCT BLOCKED'),
   // Missing requirements
   missMiners: t('MINEURS NON REJOINTS', 'MINERS NOT REACHED'), missAlerts: t('RELAIS NON TENU', 'RELAY NOT HELD'), missDepart: t('CONVOI NON REJOINT', 'CONVOY NOT JOINED'),
   missConvoy: t('CONVOI HORS DE LA VILLE TROGLODYTE', 'CONVOY OUTSIDE THE CAVE TOWN'), missTrace: t('TRACE DE LA REINE NON RELEVÉE', 'QUEEN’S TRACE NOT FOUND'), missNests: t('NIDS DES CORNICHES ENCORE ACTIFS', 'LEDGE NESTS STILL ACTIVE'),
@@ -211,6 +215,18 @@ export const QUEENS_LEVEL_UI_V188 = Object.freeze({
   hudPaused: t('INTERROMPU · {0} %', 'INTERRUPTED · {0} %')
 });
 const UI = key => QUEENS_LEVEL_UI_V188[key].fr;
+
+/**
+ * Interiors (2.5, 3.2): two closed frames continue the bulkheads on the upper decks, as in the station levels, so
+ * that each bulkhead of the low deck is the one way through its section. Edge ids of the ship template graph.
+ */
+export const QUEENS_BARRIERS_V188 = Object.freeze([
+  Object.freeze({ id: 'queens-upper-frame-v188', edgeId: 'ship-e16', deck: 'top' }),
+  Object.freeze({ id: 'queens-shaft-frame-v188', edgeId: 'ship-e13', deck: 'mid' })
+]);
+const INTERIORS = Object.freeze(['queens-2-5-carte', 'queens-3-2-ombelle']);
+/** Missions whose service ducts are blocked (the shutters of 2.1 and the bulkheads of the interiors are the way through). */
+const DUCTS_BLOCKED = Object.freeze(['queens-2-1-relais', ...INTERIORS]);
 
 // —— Pure rules ——
 /** 2.1: the side each of the three packs really comes from, from the mission seed; both sides always occur. */
@@ -296,7 +312,7 @@ export function withQueensMissionLevelsV188(Base) {
       if (!places) return result;
       const progress = initialProgress(campaignId, places, options.seed);
       this.queensLevelV188 = { schema: 188, campaignId, places, phase: 0, progress, snapshot: null, checkpointId: null, runtime: this.queensFreshRuntimeV188(),
-        noise: NOISE_LEVELS.includes(campaignId) ? this.queensFreshNoiseV188() : null, message: null, lastHitAt: -Infinity, barredEdges: [], heldLadders: [] };
+        noise: NOISE_LEVELS.includes(campaignId) ? this.queensFreshNoiseV188() : null, message: null, lastHitAt: -Infinity, barredEdges: [], heldLadders: [], barriers: [] };
       this.prepareQueensLevelV188(campaignId, places);
       const saved = this.lastResumeResult?.applied ? options.resumeState?.queensLevelV188 : null;
       if (saved && saved.campaignId === campaignId && saved.schema === 188 && Number.isInteger(saved.phase) && saved.progress) {
@@ -310,7 +326,7 @@ export function withQueensMissionLevelsV188(Base) {
       return result;
     }
 
-    queensFreshRuntimeV188() { return { spawnKey: null, spawned: 0, nextSpawnAt: 0, phaseElapsed: 0, holding: null, serial: 0, tremors: [], softClock: 0, gust: null, gustClock: 0, gustCount: 0, pulseBase: null, pending: [], nextPendingAt: 0, membranes: {}, ridgeAt: null }; }
+    queensFreshRuntimeV188() { return { spawnKey: null, spawned: 0, nextSpawnAt: 0, phaseElapsed: 0, holding: null, serial: 0, tremors: [], softClock: 0, gust: null, gustClock: 0, gustCount: 0, pulseBase: (Number(this.tracker?.pulses) || 0) - (Number(this.queensLevelV188?.progress?.pulses) || 0), pending: [], nextPendingAt: 0, membranes: {}, ridgeAt: null }; }
     queensFreshNoiseV188() { return { level: 0, quiet: 0, armed: { stir: true, wake: true, alert: true }, alertClock: 0, nextWaveAt: 0, added: 0 }; }
     queensPhaseIdV188() { const level = this.queensLevelV188; return level ? queensLevelPhaseIdsV188(level.campaignId)[level.phase] || null : null; }
 
@@ -335,7 +351,20 @@ export function withQueensMissionLevelsV188(Base) {
         for (const actor of [this.player, this.coop]) if (actor) actor.inVehicle = false;
       }
       if (campaignId === 'queens-2-4-aire') this.barQueensDescentV188(true);
+      if (INTERIORS.includes(campaignId)) { level.barriers = this.buildQueensBarriersV188(places); level.barredEdges = level.barriers.map(entry => entry.edgeId); }
       this.applyQueensZoneLabelsV188(campaignId);
+    }
+    /** The two closed frames of the upper decks, as walls (they block marines, creatures and shots). */
+    buildQueensBarriersV188(places) {
+      const out = [], { decks, x, ladders } = places;
+      for (const spec of QUEENS_BARRIERS_V188) {
+        const bx = spec.deck === 'top' ? x.cargoDoor - 20 : ladders.junction - 75, floorY = spec.deck === 'top' ? decks.top : decks.mid;
+        const top = spec.deck === 'top' ? floorY - 200 : decks.top + 24;
+        const wall = { id: spec.id, x: bx, y: top, w: 40, h: floorY - top, queensBarrierV188: spec.id, edgeId: spec.edgeId };
+        this.walls = [...(this.walls || []).filter(entry => entry.id !== spec.id), wall];
+        out.push(Object.freeze({ ...spec, x: bx, y: top, w: 40, h: floorY - top, floorY }));
+      }
+      return Object.freeze(out);
     }
     /** Door plates, zone line and local plan read the place: a copy of the plan with its names (ids, art and saves unchanged). */
     applyQueensZoneLabelsV188(campaignId) {
@@ -385,14 +414,14 @@ export function withQueensMissionLevelsV188(Base) {
 
     // —— Phases, checkpoints, resume ——
     queensCheckpointPlaceV188(phaseId) {
-      const level = this.queensLevelV188, p = level.places, n = p.nodes, surface = x => [x, queensRouteDeckV188(this, 'surface')?.floorAt(x) ?? p.dropY];
+      const level = this.queensLevelV188, p = level.places, n = p.nodes, surface = x => [x, queensRouteDeckV188(this, 'surface')?.floorAt(x, 22) ?? p.dropY];
       switch (`${level.campaignId}:${phaseId}`) {
         case 'queens-2-1-relais:alerts': case 'queens-2-1-relais:extract': return [p.relay.x - 60, p.floorY];
         case 'queens-2-2-sol:crossing': return surface(p.lead.x);
         case 'queens-2-2-sol:gorge': return surface(p.midway - 60);
         case 'queens-2-2-sol:extract': return surface(p.town - 60);
         case 'queens-2-4-aire:ledges': return surface(n.valley.x - 60);
-        case 'queens-2-4-aire:eyrie': return [p.nests[2].x + 60, queensRouteDeckV188(this, 'ridge')?.floorAt(p.nests[2].x + 60) ?? n.ridgeC.y];
+        case 'queens-2-4-aire:eyrie': return [p.nests[2].x + 60, queensRouteDeckV188(this, 'ridge')?.floorAt(p.nests[2].x + 60, 22) ?? n.ridgeC.y];
         case 'queens-2-4-aire:extract': return [p.arena.x0 + 200, p.arena.y];
         case 'queens-2-5-carte:registry': return [p.x.cargoDoor + 90, p.decks.low];
         case 'queens-2-5-carte:extract': return [p.registry.x - 70, p.decks.top];
@@ -495,15 +524,17 @@ export function withQueensMissionLevelsV188(Base) {
       return catalog.find(entry => entry.id === SOURCES[kind]) || catalog.find(entry => (entry.caste === 'royal') === royal && entry.biology === 'xenomorph')
         || catalog.find(entry => entry.caste !== 'royal' && entry.biology === 'xenomorph') || { id: SOURCES[kind], name: 'Drone', biology: 'xenomorph', health: 80, damage: 12, speed: 1.2 };
     }
-    spawnQueensEnemyV188(kind, x, floorY, { boss = false, dive = false } = {}) {
+    spawnQueensEnemyV188(kind, x, floorY, { boss = false, dive = false, maxRight = null } = {}) {
       const level = this.queensLevelV188, serial = (level.runtime.serial = (level.runtime.serial || 0) + 1);
       const enemy = this.createEnemy(this.queensEnemySourceV188(kind), 1150 + level.phase * 40 + serial, x, floorY, { boss, keyCarrier: false });
       Object.assign(enemy, { alert: true, depthZ: 0, queensGraceV188: R.graceSeconds, queensLevelSpawnV188: this.queensPhaseIdV188(), queensKindV188: kind });
+      if (Number.isFinite(maxRight)) enemy.x = Math.min(enemy.x, maxRight - (enemy.w || 0)); // a wide body stays on its floor
       if (dive) {
         // A glider lands in a dive: it comes down from above the ledge, then gathers itself for the rest of the grace.
-        const side = centre(enemy) >= centre(this.player) ? 1 : -1, landX = enemy.x, landY = enemy.y;
-        enemy.queensDiveV188 = { clock: 0, fromX: landX + side * R.eyrie.diveRun, fromY: landY - R.eyrie.diveHeight, landX, landY };
-        enemy.x = enemy.queensDiveV188.fromX; enemy.y = enemy.queensDiveV188.fromY;
+        // Heights are kept at the feet: the creature scale may still resize the body.
+        const side = centre(enemy) >= centre(this.player) ? 1 : -1, landX = enemy.x, landFeet = feet(enemy);
+        enemy.queensDiveV188 = { clock: 0, fromX: landX + side * R.eyrie.diveRun, fromFeet: landFeet - R.eyrie.diveHeight, landX, landFeet };
+        enemy.x = enemy.queensDiveV188.fromX; enemy.y = enemy.queensDiveV188.fromFeet - (enemy.h || 0);
       }
       this.initializeEnemyMissionNavigation?.(enemy);
       this.enemies.push(enemy);
@@ -519,7 +550,8 @@ export function withQueensMissionLevelsV188(Base) {
       const closed = door => !door.open && door.y < floorY && door.y + door.h >= floorY - 4;
       return { x0: Math.min(...surfaces.map(entry => entry.x)) + 40, x1: Math.max(...surfaces.map(entry => entry.x + entry.w)) - 40, floorAt: () => floorY,
         supported: x => surfaces.some(entry => x >= entry.x + 24 && x <= entry.x + entry.w - 24),
-        blocked: (x, marines) => (this.doors || []).some(door => closed(door) && (x > door.x - 40 && x < door.x + door.w + 40 || marines.some(entry => between(x, entry.x, door)))) };
+        blocked: (x, marines) => (this.doors || []).some(door => closed(door) && (x > door.x - 40 && x < door.x + door.w + 40 || marines.some(entry => between(x, entry.x, door))))
+          || (this.walls || []).some(wall => wall.queensBarrierV188 && wall.y < floorY && wall.y + wall.h >= floorY - 4 && marines.some(entry => between(x, entry.x, wall))) };
     }
     /** One spawn of a plan: behind the safe zone of the marines who stand on the plan's deck, on its preferred side first. */
     updateQueensSpawnsV188(plan) {
@@ -554,8 +586,8 @@ export function withQueensMissionLevelsV188(Base) {
         if (phase === 'eyrie' && pr.queen === 'spawned') return { key: 'eyrie', total: 4, maxAlive: 2, interval: 10, first: 8, side: 'west', deck: ridge(), pool: ['runner', 'spitter'], dive: true };
       }
       if (id === 'queens-2-5-carte') {
-        if (phase === 'breakers') return { key: 'tower-stalker', total: 2, maxAlive: 1, interval: 22, first: 14, side: 'east', deck: this.queensFlatDeckV188(p.decks.mid), pool: ['runner', 'drone'] };
-        if (phase === 'registry' && pr.registry > 0) return { key: 'register-wake', total: 3, maxAlive: 2, interval: 4, first: 1, side: 'west', deck: this.queensFlatDeckV188(p.decks.top), pool: ['drone', 'runner', 'spitter'] };
+        // Copying the register wakes the miners' quarters below the register room (the next deck down, east side).
+        if (phase === 'registry' && pr.registry > 0) return { key: 'register-wake', total: 3, maxAlive: 2, interval: 4, first: 1, side: 'east', deck: this.queensFlatDeckV188(p.decks.mid), pool: ['drone', 'runner', 'spitter'] };
         if (phase === 'extract') return { key: 'tower-leave', total: 3, maxAlive: 2, interval: 8, first: 5, side: 'west', deck: this.queensFlatDeckV188(p.decks.low), pool: ['drone', 'burster', 'runner'] };
       }
       return null;
@@ -586,7 +618,7 @@ export function withQueensMissionLevelsV188(Base) {
       const dt = Math.max(0, Number(delta) || 0);
       if (enemy?.queensDiveV188) {
         const dive = enemy.queensDiveV188, share = Math.min(1, (dive.clock += dt) / R.eyrie.diveSeconds);
-        enemy.x = dive.fromX + (dive.landX - dive.fromX) * share; enemy.y = dive.fromY + (dive.landY - dive.fromY) * share; enemy.vx = 0; enemy.vy = 0;
+        enemy.x = dive.fromX + (dive.landX - dive.fromX) * share; enemy.y = dive.fromFeet + (dive.landFeet - dive.fromFeet) * share - (enemy.h || 0); enemy.vx = 0; enemy.vy = 0;
         if (share >= 1) { enemy.queensDiveV188 = null; this.onEvent?.({ type: 'queens-dive-landed-v188', enemyId: enemy.id }); }
         enemy.queensGraceV188 = Math.max(0, (enemy.queensGraceV188 || 0) - dt);
         return;
@@ -737,7 +769,6 @@ export function withQueensMissionLevelsV188(Base) {
       const level = this.queensLevelV188, pr = level.progress, p = level.places, phase = this.queensPhaseIdV188(), runtime = level.runtime, rules = R.eyrie;
       if (phase === 'trace') {
         const pulses = Number(this.tracker?.pulses) || 0;
-        if (runtime.pulseBase === null) runtime.pulseBase = pulses - pr.pulses;
         pr.pulses = Math.min(rules.pulses, Math.max(pr.pulses, pulses - runtime.pulseBase));
         if (pr.pulses >= rules.pulses) { this.queensMessageV188(TX('traceDone'), 6); this.advanceQueensPhaseV188(); }
         return;
@@ -751,7 +782,7 @@ export function withQueensMissionLevelsV188(Base) {
       }
       if (phase === 'eyrie') {
         if (!pr.queen && this.queensMarinesV188().some(actor => queensRouteOfV188(this, actor) === 'ridge' && centre(actor) >= p.eyrieGate)) {
-          const queen = this.spawnQueensEnemyV188('queen', p.queenAt, p.arena.y, { boss: true, dive: true });
+          const queen = this.spawnQueensEnemyV188('queen', p.queenAt, p.arena.y, { boss: true, dive: true, maxRight: p.arena.x1 - 40 });
           queen.queensQueenV188 = true; pr.queen = 'spawned'; this.queensMessageV188(TX('queenComes'), 5);
         } else if (pr.queen === 'spawned' && !(this.enemies || []).some(enemy => enemy.queensQueenV188 && enemy.alive)) {
           pr.queen = 'dead'; this.queensMessageV188(TX('queenDown'), 7); this.onEvent?.({ type: 'queens-flying-queen-down-v188' }); this.advanceQueensPhaseV188(); return;
@@ -802,7 +833,7 @@ export function withQueensMissionLevelsV188(Base) {
     }
     updateQueensNoiseV188(dt) {
       const level = this.queensLevelV188, noise = level.noise, rules = R.noise, pr = level.progress, runtime = level.runtime;
-      for (const actor of this.queensMarinesV188()) if (actor.grounded !== false && !actor.crouching && !actor.climbing && Math.abs(Number(actor.vx) || 0) > rules.runSpeed) {
+      for (const actor of this.queensMarinesV188()) if (!actor.crouching && !actor.climbing && Math.abs(Number(actor.vx) || 0) > rules.runSpeed) {
         this.addQueensNoiseV188(rules.runPerSecond * dt * this.queensNoiseGainV188(actor), 'steps');
       }
       const before = noise.level, next = stepQueensNoiseV188(noise, { added: noise.added, dt });
@@ -813,7 +844,7 @@ export function withQueensMissionLevelsV188(Base) {
         noise.armed[key] = false;
         if (key === 'stir') { runtime.pending.push('drone'); this.queensMessageV188(TX('noiseStir'), 3); }
         if (key === 'wake') { runtime.pending.push('drone', 'drone', 'drone'); this.queensMessageV188(TX('noiseWake'), 4); }
-        if (key === 'alert') { noise.alertClock = rules.alertSeconds; noise.nextWaveAt = 0; pr.alerts = (pr.alerts || 0) + 1; runtime.pending.push('praetorian'); this.queensMessageV188(TX('noiseAlert'), 5); }
+        if (key === 'alert') { noise.alertClock = rules.alertSeconds; noise.nextWaveAt = 0; pr.alerts = (pr.alerts || 0) + 1; runtime.pending.unshift('praetorian'); this.queensMessageV188(TX('noiseAlert'), 5); }
         this.onEvent?.({ type: 'queens-noise-threshold-v188', threshold: key, level: Math.round(noise.level) });
       }
       if (noise.alertClock > 0) {
@@ -824,12 +855,16 @@ export function withQueensMissionLevelsV188(Base) {
       }
       // What the noise woke climbs out one at a time, behind the safe zone of the marines' own route or deck.
       if (runtime.pending.length && runtime.phaseElapsed >= runtime.nextPendingAt) {
-        const lead = this.player, route = queensRouteOfV188(this, lead);
-        const deck = level.places.template === 'planet-exterior' ? queensRouteDeckV188(this, route || 'surface')
-          : this.queensFlatDeckV188([level.places.decks.low, level.places.decks.mid, level.places.decks.top].sort((a, b) => Math.abs(a - feet(lead)) - Math.abs(b - feet(lead)))[0]);
-        const x = this.queensSpawnXV188(deck, runtime.serial % 2 ? 'west' : 'east', 0);
-        if (Number.isFinite(x)) { this.spawnQueensEnemyV188(runtime.pending.shift(), x, deck.floorAt(x)); runtime.nextPendingAt = runtime.phaseElapsed + rules.spawnEvery; }
-        else runtime.nextPendingAt = runtime.phaseElapsed + 1;
+        // The marine's own route or deck first, then the nearest other one where the safe zone leaves room.
+        const lead = this.player, route = queensRouteOfV188(this, lead), decksOf = level.places.decks;
+        const decks = level.places.template === 'planet-exterior' ? [...new Set([route || 'surface', 'surface', 'ridge', 'cave'])].map(name => queensRouteDeckV188(this, name))
+          : [decksOf.low, decksOf.mid, decksOf.top].sort((a, b) => Math.abs(a - feet(lead)) - Math.abs(b - feet(lead))).map(y => this.queensFlatDeckV188(y));
+        let spawnedAt = null;
+        for (const deck of decks.filter(Boolean)) {
+          const x = this.queensSpawnXV188(deck, runtime.serial % 2 ? 'west' : 'east', 0);
+          if (Number.isFinite(x)) { this.spawnQueensEnemyV188(runtime.pending.shift(), x, deck.floorAt(x)); spawnedAt = x; break; }
+        }
+        runtime.nextPendingAt = runtime.phaseElapsed + (spawnedAt === null ? 1 : rules.spawnEvery);
       }
     }
     updateQueensSkinV188(dt) {
@@ -890,13 +925,26 @@ export function withQueensMissionLevelsV188(Base) {
         if (phase === 'journals') for (const journal of p.journals) if (!pr.journals[journal.id]) add(`journal:${journal.id}`, journal.x, journal.y, UI('readJournal'), { reach: 55 });
         if (phase === 'registers') hold('registers', p.registers.x, p.registers.y, UI('copyRegisters'), { reach: 100 });
       }
+      // Information only: why the walk ends here, and where to go.
+      for (const barrier of level.barriers || []) add(`barrier:${barrier.id}`, barrier.x + barrier.w / 2, barrier.floorY, UI(id === 'queens-2-5-carte' ? 'barrierTower' : 'barrierOmbelle'), { reach: 90 });
       return list;
     }
     interactionCandidatesV188(actor = this.player) {
       const list = super.interactionCandidatesV188(actor);
       if (!this.queensLevelV188) return list;
       const mine = this.queensCandidatesV188(actor).sort((a, b) => a.distance - b.distance);
-      return [...mine, ...list.filter(entry => !(entry.kind === 'power' || entry.kind === 'archive'))];
+      return [...mine.filter(entry => !entry.key.startsWith('barrier:')), ...list.filter(entry => !(entry.kind === 'power' || entry.kind === 'archive')), ...mine.filter(entry => entry.key.startsWith('barrier:'))];
+    }
+    /** 2.1, 2.5, 3.2: the service ducts are blocked; an entrance shows why, nobody enters (marines, allies, creatures). */
+    queensDuctsBlockedV188() { return DUCTS_BLOCKED.includes(this.queensLevelV188?.campaignId); }
+    missionVentCandidateV188(actor = this.player) {
+      const entry = super.missionVentCandidateV188?.(actor) || null;
+      if (!entry || !this.queensDuctsBlockedV188()) return entry;
+      return { ...entry, kind: 'queens-level-v188', key: 'duct-blocked', prompt: UI('ductBlocked') };
+    }
+    beginMissionVentTraversalV62(actor, options = {}) {
+      if (this.queensDuctsBlockedV188()) return null;
+      return super.beginMissionVentTraversalV62(actor, options);
     }
     interact(actor = this.player) {
       const choice = this.queensLevelV188 && this.mission?.state === 'active' ? this.selectInteractionTargetV188?.(actor) : null;
@@ -912,6 +960,8 @@ export function withQueensMissionLevelsV188(Base) {
       const level = this.queensLevelV188, pr = level.progress, key = choice.key;
       const done = (message, seconds = 3) => { if (message) this.queensMessageV188(message, seconds); this.setInteractionAnimation?.(actor, 'control-use', .6); this.audio?.ui?.(); return true; };
       if (choice.hold) { level.runtime.holding = { key, actor, paused: false, value: 0, noisy: Boolean(choice.noisy) }; this.setInteractionAnimation?.(actor, 'control-use', .6); return true; }
+      if (key === 'duct-blocked') return done(TX('ductInfo'), 2);
+      if (key.startsWith('barrier:')) return done(TX('barrierInfo'), 3);
       if (key === 'foreman') { pr.briefed = true; done(TX('echoRule'), 10); this.advanceQueensPhaseV188(); return true; }
       if (key.startsWith('shutter:')) {
         const side = key.split(':')[1]; pr.alert.choice = side; this.syncQueensDoorsV188();
@@ -988,7 +1038,7 @@ export function withQueensMissionLevelsV188(Base) {
         missing: this.queensMissingV188(), depth: this.missionDepthSectionV188?.id || null, vehicleStowed: !this.vehicle?.active,
         noise: level.noise ? { level: Math.round(level.noise.level), alert: level.noise.alertClock > 0, gain: this.queensNoiseGainV188() } : null,
         gust: level.runtime.gust ? { direction: level.runtime.gust.direction, warning: level.runtime.gust.warn > 0 } : null,
-        tremors: level.runtime.tremors.map(entry => ({ target: entry.target, x: Math.round(entry.x), clock: entry.clock })), barredEdges: [...level.barredEdges],
+        tremors: level.runtime.tremors.map(entry => ({ target: entry.target, x: Math.round(entry.x), clock: entry.clock })), barredEdges: [...level.barredEdges], barriers: (level.barriers || []).map(entry => ({ id: entry.id, x: entry.x, y: entry.y, w: entry.w, h: entry.h })),
         locks: Object.fromEntries(Object.entries(level.places.doors || {}).filter(([, door]) => door).map(([key, door]) => [key, door.queensLockV188 || null])), result: this.queensLevelResultV188() } };
     }
 
@@ -1018,7 +1068,7 @@ export function withQueensMissionLevelsV188(Base) {
         for (const nest of p.nests) slot('queens-cliff-nest', nest.x - 51, ledge(nest.x) - 96, { burnt: pr.nests[nest.id] >= 1, progress: pr.nests[nest.id] });
         slot('queens-eyrie-nest', p.arena.x1 - 330, p.arena.y);
         if (pr.queen === 'dead') slot('queens-descent-line', p.descent.x - 10, p.arena.y + 200);
-        for (const enemy of this.enemies || []) if (enemy.queensDiveV188) slot('queens-dive-shadow', enemy.queensDiveV188.landX + (enemy.w || 0) / 2 - 45, enemy.queensDiveV188.landY + (enemy.h || 0) + 6);
+        for (const enemy of this.enemies || []) if (enemy.queensDiveV188) slot('queens-dive-shadow', enemy.queensDiveV188.landX + (enemy.w || 0) / 2 - 45, enemy.queensDiveV188.landFeet + 6);
       }
       if (id === 'queens-2-5-carte') {
         for (const breaker of p.breakers) slot('queens-tower-breaker', breaker.x - 15, breaker.y - 40, { done: pr.breakers[breaker.id] });
@@ -1036,6 +1086,7 @@ export function withQueensMissionLevelsV188(Base) {
         for (const journal of p.journals) slot('queens-ombelle-journal', journal.x - 20, journal.y - 50, { done: pr.journals[journal.id] });
         slot('queens-shipping-registers', p.registers.x - 61, p.registers.y - 20, { progress: pr.registers, done: pr.registers >= 1 });
       }
+      for (const barrier of level.barriers || []) slot(id === 'queens-2-5-carte' ? 'queens-rockfall' : 'queens-resin-wall', barrier.x - 12, barrier.floorY, { w: barrier.w + 24, h: barrier.h });
     }
     /** People and floor objects, after doors and before the marines (the native authored-people hook). */
     drawForgeNpcsV158(ctx) {

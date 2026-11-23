@@ -10,6 +10,7 @@ import { ASPHODELE_ROOMS_V188 } from '../src/asphodele-hub-v188.js';
 import { CINEMATICS_V188, CINEMATIC_IDS_V188 } from '../src/story-cinematics-v188.js';
 import { COLONY_LEVEL_PHASES_V188 } from '../src/colony-mission-levels-v188.js';
 import { STATION_LEVEL_PHASES_V188 } from '../src/station-mission-levels-v188.js';
+import { QUEENS_LEVEL_PHASES_V188 } from '../src/queens-mission-levels-v188.js';
 import { ACT5_NAMES_EN_V188 } from '../src/story-act5-v188.js';
 import { colonyCampaignNameV188 } from '../src/colony-missions-v188.js';
 import { queensCampaignNameV188, QUEENS_ARC1_ORDER_V188, QUEENS_ARC2_ORDER_V188, QUEENS_ARC3_ORDER_V188, QUEENS_ARCS_V188, QUEENS_CHAPTER_IDS_V188,
@@ -171,9 +172,12 @@ export function buildDevCatalogV188() {
   add('queens-ending-egg', 'queens', L('Fin de campagne · œuf saisi, équipe évacuée pendant la crise', 'Campaign ending · seized egg, team extracted during the crisis'),
     { kind: 'view', view: 'command', ...QUEENS_ARC(3), choices: { rask: 'seize' }, queensEgg: 'extracted', queensBefore: [...QUEENS_ARC3_ORDER_V188], queensSeen: QUEENS_DEBRIEFS }, { sceneId: 'queens:ending-egg' });
   // Phase checkpoints of the dedicated levels (one checkpoint per phase)
-  for (const [table, recipeFor] of [[COLONY_LEVEL_PHASES_V188, id => COLONY_RECIPE[id]], [STATION_LEVEL_PHASES_V188, id => ({ milestone: 'act2', before: STATION_BEFORE[id] })]]) {
+  // « La Saison des Reines », arcs 2 and 3 (spec 011, T106): the arc's orbit, the missions before it in its order done.
+  const queensLevelRecipe = id => { const arc = QUEENS_ARCS_V188.find(entry => entry.order.includes(id)); return { ...QUEENS_ARC(arc.arc), queensBefore: arc.order.slice(0, arc.order.indexOf(id)) }; };
+  for (const [table, recipeFor] of [[COLONY_LEVEL_PHASES_V188, id => COLONY_RECIPE[id]], [STATION_LEVEL_PHASES_V188, id => ({ milestone: 'act2', before: STATION_BEFORE[id] })],
+    [QUEENS_LEVEL_PHASES_V188, queensLevelRecipe]]) {
     for (const [campaignId, phases] of Object.entries(table)) for (const [index, phase] of phases.entries()) {
-      const system = campaignId.startsWith('colony-') ? 'colony' : 'station';
+      const system = campaignId.startsWith('colony-') ? 'colony' : campaignId.startsWith('queens-') ? 'queens' : 'station';
       add(`checkpoint-${campaignId}-${phase.id}`, 'checkpoints', L(`${campaignLabel(campaignId).fr} · ${phase.label.fr}`, `${campaignLabel(campaignId).en} · ${phase.label.en}`),
         mission(campaignId, { ...recipeFor(campaignId), phase: { system, index, id: phase.id } }));
     }
