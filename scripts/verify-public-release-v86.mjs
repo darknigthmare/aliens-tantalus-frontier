@@ -603,6 +603,10 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/qa-dev-tools-built-v188.mjs',
   'scripts/verify-dev-tools-v188.mjs',
   'scripts/qa-dev-tools-v188.mjs',
+  // V188 shooting-range measurement pass and tuning report (2026-11-23), source-only exact paths.
+  'scripts/qa-range-measure-v188.mjs',
+  'docs/development/STAND_DE_TIR_REGLAGES_V188.md',
+  'docs/development/stand-de-tir-reglages-v188.json',
   'specs/012-outils-dev',
   'specs/012-outils-dev/spec.md',
   'specs/012-outils-dev/plan.md',

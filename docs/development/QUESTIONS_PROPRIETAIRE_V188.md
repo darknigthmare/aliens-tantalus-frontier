@@ -811,7 +811,7 @@ Aucune de ces valeurs ne certifie une fidélité « 1:1 ».
 | # | Question | Valeur appliquée | Autre possibilité |
 | --- | --- | --- | --- |
 | R9 | Moment exact de la crise de l'œuf | Réveil en orbite de TR-0, avant 3.1 : l'œuf royal « répond » au monde de la Mère | Retour de 2.4 (mort de la Reine volante) ; pendant le saut vers Echo Basin |
-| R10 | Issue « équipe évacuée » de la crise | La crise est close avec les dégâts des règles existantes du hub ; l'arc 3 s'ouvre | Réarmer la crise jusqu'à la victoire, comme l'Interlude |
+| R10 | Issue « équipe évacuée » de la crise | La crise est close avec les dégâts des règles existantes du hub ; l'arc 3 s'ouvre. **Décidé le 2026-11-23 (tour 4)** : un combat perdu se termine avec les dégâts au vaisseau (valeur confirmée) | Réarmer la crise jusqu'à la victoire, comme l'Interlude |
 | R11 | « Si Rask a été épargné » (`queens-a-rask`, §14.5) | L'annexe s'ouvre seulement si l'œuf a été laissé à Rask | L'ouvrir aussi quand l'œuf a été détruit (Rask n'est tué dans aucune branche) |
 | R12 | 2.4 « La Reine volante » sans rencontre en hauteur | Gabarit `planet-exterior`, caste royale du catalogue au sol, lignée aérienne (Runner, Spitter) | Attendre le niveau dédié ; fusionner 2.4 dans Broodstorm comme 1.3-1.4 |
 | R13 | 3.3-3.4 et CQ-05 | Une partie du chapitre « Le chant de la Reine-Mère » couvre les deux lignes ; CQ-05 se joue à son retour | Découper le chapitre ; jouer CQ-05 avant son lancement |
@@ -821,7 +821,7 @@ Aucune de ces valeurs ne certifie une fidélité « 1:1 ».
 | R17 | Quêtes `ship-q-doyle` et `ship-q-orlov` | Quêtes d'analyse avec loyauté +10 ; les réglages du smartgun et du Cheyenne sont notés sans effet en mission | Leur donner un effet chiffré (cadence, suivi, coque du Cheyenne dans Broodstorm) |
 | R18 | Echo Basin | Biomes générés `cryogenic` / `reactor` laissés tels quels | Les corriger en canyons (`badlands` / `caverns`), comme les corrections de §22.17 |
 | R19 | Objectifs de base des annexes non fixés par la bible | `queens-a-mineurs`, `queens-a-rask`, `queens-a-ombelle` : `rescue survivors` ; `queens-a-sorensen` : `escort a colony convoy` ; `queens-a-grue` : `recover black-box data` | Autres objectifs |
-| R20 | Nombre de créatures de la crise de l'œuf | Une seule (`QUEENS_EGG_CRISIS_COUNT_V188 = 1`) : un œuf, une créature, comme le disent les scènes ; le compte dérivé par le hub (cinq menaces lors de l'essai) est remplacé sur la crise créée. Le combat est donc court | Garder le compte dérivé par le hub (plus de combat, à expliquer dans les textes) ; une créature unique plus résistante |
+| R20 | Nombre de créatures de la crise de l'œuf | Une seule (`QUEENS_EGG_CRISIS_COUNT_V188 = 1`) : un œuf, une créature, comme le disent les scènes ; le compte dérivé par le hub (cinq menaces lors de l'essai) est remplacé sur la crise créée. Le combat est donc court. **Décidé le 2026-11-23 (tour 4)** : une seule créature (valeur confirmée) | Garder le compte dérivé par le hub (plus de combat, à expliquer dans les textes) ; une créature unique plus résistante |
 
 Aucune de ces valeurs ne certifie une fidélité « 1:1 ».
 
@@ -872,11 +872,11 @@ Questions ouvertes :
 
 | # | Question | Valeur appliquée | Autre possibilité |
 | --- | --- | --- | --- |
-| B-A1 | Armes dont seul le nom vient du suivi (six armes d'*Alien Resurrection*) | Ajoutées et jouables comme adaptation de classe, tout en [PROPOSÉ], étiquetées « page non relue » | Les retirer de la vente jusqu'à relecture de la source |
-| B-A2 | Familles reportées (*Fireteam Elite* 17, *Colonial Marines* 14, *Fireteam Elite 2* 16, *Alien RPG* 5, engins d'*Isolation*, comics, romans) | Non ajoutées : listes inaccessibles pendant le lot (HTTP 403/402) ou sans source au niveau de l'arme | Les ajouter sur le seul nom du suivi, comme B-A1 |
+| B-A1 | Armes dont seul le nom vient du suivi (six armes d'*Alien Resurrection*) | Ajoutées et jouables comme adaptation de classe, tout en [PROPOSÉ], étiquetées « page non relue ». **Décidé le 2026-11-23 (tour 4)** : les six armes 203–208 restent en vente | Les retirer de la vente jusqu'à relecture de la source |
+| B-A2 | Familles reportées (*Fireteam Elite* 17, *Colonial Marines* 14, *Fireteam Elite 2* 16, *Alien RPG* 5, engins d'*Isolation*, comics, romans) | Non ajoutées : listes inaccessibles pendant le lot (HTTP 403/402) ou sans source au niveau de l'arme. **Décidé le 2026-11-23 (tour 4)** : les ajouter maintenant sur le nom du suivi, tout en [PROPOSÉ] (lot parallèle) | Les ajouter sur le seul nom du suivi, comme B-A1 |
 | B-A3 | Armes des Predators (34 dossiers) | Exclues : la demande porte sur les armes humaines | Les ouvrir dans un lot « Yautja » |
-| B-A4 | Tir secondaire (lance-grenades U1 du M41A, combinaison de Ripley, F90 + SL40, M41A/2) | Non fait : touche et affichage à décider avec les réglages des commandes | Lot dédié ; touche proposée à choisir |
-| B-A5 | Capacité du VP70 | 52 (valeur de jeu) avec chargeur physique | 18 (arme réelle) : changement d'équilibrage |
+| B-A4 | Tir secondaire (lance-grenades U1 du M41A, combinaison de Ripley, F90 + SL40, M41A/2) | Non fait : touche et affichage à décider avec les réglages des commandes. **Décidé le 2026-11-23 (tour 4)** : touche dédiée réaffectable, bouton tactile et second compteur de munitions (lot parallèle) | Lot dédié ; touche proposée à choisir |
+| B-A5 | Capacité du VP70 | 52 (valeur de jeu) avec chargeur physique. **Décidé le 2026-11-23 (tour 4)** : le VP70 reste à 52 | 18 (arme réelle) : changement d'équilibrage |
 | B-A6 | Bolt Gun et harpon sonique (alimentation « single » du CSV) | Capacité de jeu inchangée, pas de pont natif | Un projectile par rechargement |
 | B-A7 | M-90 Minigun : 900 coups (liste du jeu d'origine) | Appliqué tel quel, dégâts faibles [PROPOSÉ] | Réduire pour l'équilibrage |
 | B-A8 | Engins lancés et mines (*Isolation*, GEM-80, claymore) | Aucune classe de jeu ; non ajoutés | Créer une classe « engin » |
@@ -915,7 +915,7 @@ Décisions reçues sur les questions S9-1, S9-2, S9-5 (niveaux de la station) et
 | S9-2 | **Enregistrer l'issue des récupérateurs de S1** ; en S4, négocié → Grue aide au quai ; forcé → hostile ou absente, quelle que soit la décision de la colonie | Champ additif `stationV188.s1Salvagers`, écrit une fois par la première réussite de S1. S4 : négocié → alliée (tenue 9 → 6 créatures, 3 à la fois, Grue à bord) quel que soit le prix ; forcé → **hostile** si le prix est refusé ou non décidé (2 récupérateurs armés dans la tenue), **absente** si le prix est accepté ; sauvegarde antérieure → comportement d'avant (présente si le prix est accepté) | Q-S9-6, Q-S9-7 |
 | S9-1 | **Le collier d'arrimage de S1 en profondeur**, comme C1, avec le dropship d'Echo-8 au collier ; le reste de S1 en vue de côté | Définition `station-s1-docking-collar` ; trois objets d'Echo-8 sur le plancher (emplacements des cales réemployés) ; monte-charge du collier au repos ; liste de contrôle du niveau vérifiée ; checkpoint par phase | Art propre au collier |
 | S9-5 | **Montrer les colons volontaires au quai de S4**, à la fin de la tenue | Nombre de la sauvegarde (`colonyMissionsV188.population`), six silhouettes au plus, entrée par le collier, texte avec le nombre réel ; primitive Canvas `station-volunteer-colonist` | Q-S9-8 ; silhouette définitive |
-| — | **Libellés génériques** (« Soutes dépressurisées… ») dans les niveaux de la station | Onze noms de zone FR/EN propres à la station sur les plaques, la ligne de zone et le plan local de S1-S4 | Noms à confirmer |
+| — | **Libellés génériques** (« Soutes dépressurisées… ») dans les niveaux de la station | Onze noms de zone FR/EN propres à la station sur les plaques, la ligne de zone et le plan local de S1-S4 | Noms à confirmer — **2026-11-23 (tour 4)** : conservés ; le propriétaire les relira (liste dans la section du tour 4) |
 | B6 | **Quête `ship-bioforge` « Ce qu'on garde en vie »** sur le système de face-à-face, sans tir, issue enregistrée, sans nouvelle fin, ouvrant l'accès narratif à la Bioforge | Entrée `ship-bioforge-care` ; protocole Harlow (loyauté d'Inez +5, stress de l'équipage −2) ou protocole BISHOP-9 (loyauté de BISHOP-9 +5, recherche +6) ; texte du protocole dans le laboratoire ; porte fermée jusqu'au débat, accès conservé aux sauvegardes qui ont déjà utilisé la Bioforge | B7, B8, B9 |
 | — | Correction trouvée en appliquant S9-2 | La tenue du quai de S4 ne recevait que 2 de ses 9 créatures tant que la cloison de l'anneau restait fermée (apparitions abandonnées) ; elles apparaissent désormais au bord de la zone sûre | Équilibrage de la tenue complète (S9-4) |
 
@@ -924,10 +924,10 @@ Questions ouvertes par ces décisions :
 | # | Question | Valeur appliquée | Autre possibilité |
 | --- | --- | --- | --- |
 | Q-S9-6 | Négocié en S1 mais prix refusé par la colonie : Grue aide-t-elle encore ? | Oui (l'accord de l'anneau est le sien) | Présente sans aider ; absente |
-| Q-S9-7 | Forme de l'aide de Grue | La vague est réduite ; deux récupérateurs en silhouette à la cloison | Alliés armés qui tirent (comportement d'escouade à écrire) |
+| Q-S9-7 | Forme de l'aide de Grue | La vague est réduite ; deux récupérateurs en silhouette à la cloison. **Décidé le 2026-11-23 (tour 4)** : vague allégée, les récupérateurs alliés ne tirent pas (valeur confirmée) | Alliés armés qui tirent (comportement d'escouade à écrire) |
 | Q-S9-8 | Plafond des silhouettes de colons | 6 dessinées, nombre réel dans le texte | Autant que le compte ; selon le palier de la colonie |
-| B7 | Le protocole doit-il changer une règle de la Bioforge ? | Non : texte, loyauté, stress et recherche seulement | Harlow : purge automatique en fin de session ; BISHOP-9 : un spécimen gardé pour la session suivante |
-| B8 | Quand le débat se présente-t-il ? | À la première visite à la Bioforge, dès le début de la partie | Après l'Acte I (le sceau), pour que la pièce du dossier soit disponible |
+| B7 | Le protocole doit-il changer une règle de la Bioforge ? | Non : texte, loyauté, stress et recherche seulement. **Décidé le 2026-11-23 (tour 4)** : le protocole reste un texte (valeur confirmée) | Harlow : purge automatique en fin de session ; BISHOP-9 : un spécimen gardé pour la session suivante |
+| B8 | Quand le débat se présente-t-il ? | À la première visite à la Bioforge, dès le début de la partie. **Décidé le 2026-11-23 (tour 4)** : à la première visite (valeur confirmée) | Après l'Acte I (le sceau), pour que la pièce du dossier soit disponible |
 | B9 | Peut-on rouvrir le débat ? | Non : tranché une fois | Rejouable après l'Interlude ou l'Acte IV, avec les nouvelles pièces |
 
 Aucune de ces décisions ne certifie une fidélité « 1:1 » ; les figures, objets et portraits ajoutés sont des substituts Canvas ou des PNG déjà admis.
@@ -949,7 +949,7 @@ Appliqué :
 
 Questions ouvertes :
 
-- **Q-012-1 [PRODUCTION].** Garder le nom par défaut public `labo-tantalus-v188` ou poser `ATF_DEV_TOOLS_PATH` chez l'hébergeur (recommandé si la discrétion compte) ? Dans ce cas l'adresse n'est connue que de ceux à qui elle est donnée, sans être protégée pour autant.
+- **Q-012-1 [PRODUCTION].** Garder le nom par défaut public `labo-tantalus-v188` ou poser `ATF_DEV_TOOLS_PATH` chez l'hébergeur (recommandé si la discrétion compte) ? Dans ce cas l'adresse n'est connue que de ceux à qui elle est donnée, sans être protégée pour autant. **Décidé le 2026-11-23 (tour 4)** : adresse « genre /Dev-Pages/ » — le nom par défaut devient `dev-pages` (voir la section du tour 4).
 - **Q-012-2 [PLUS TARD].** Faut-il un interrupteur de build pour publier sans les outils (par exemple une version destinée au public large), ou une protection côté hébergeur (mot de passe) ? Ni l'un ni l'autre n'est fait.
 - **Q-012-3 [PLUS TARD].** Brancher le QA sur le build dans la CI (durée ≈ 6 min avec Chromium) ?
 
@@ -979,7 +979,9 @@ Petits défauts du parcours corrigés dans le même lot :
 
 Non traités : R1 (ancien point de reprise sous le sol dans les sauvegardes existantes) et Q4 (arme de départ affichée au plan).
 
-### P-6. Carburant de la ligne principale [PRODUCTION]
+### P-6. Carburant de la ligne principale [PRODUCTION] — décidé le 2026-11-23 (tour 4)
+
+**Décision : un retour de carburant par mission réussie** (voir la section du tour 4 ci-dessous). Le texte d'origine de la question est conservé.
 
 Le stock de départ (64) couvre exactement les 16 sorties de la ligne principale (4 chacune). Une sortie ratée ou un saut le rend insuffisant avant le marché d'Asphodèle.
 
