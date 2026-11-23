@@ -49,7 +49,7 @@ export function missionFuelSourcesTextV188(language = 'fr') {
   const { mission, cap } = MISSION_FUEL_RETURN_V188;
   return language === 'en'
     ? `Fuel: +${mission} per successful mission (cells recovered in the field), up to ${cap} in the tanks; the Asphodèle market sells fuel cells. Every sortie and every jump spend some.`
-    : `Carburant : +${mission} par mission réussie (cellules récupérées sur le terrain), jusqu’à ${cap} en soute ; le marché d’Asphodèle vend des cellules. Chaque sortie et chaque saut en consomment.`;
+    : `Carburant : +${mission} par mission réussie (cellules récupérées sur le terrain), jusqu’à ${cap} dans les réservoirs ; le marché d’Asphodèle vend des cellules. Chaque sortie et chaque saut en consomment.`;
 }
 
 /** The command journal logs an operation result under its campaign id; show the campaign name. */

@@ -178,7 +178,7 @@ test('P-6 fuel: success only, capped return, market above the cap, additive to s
   // No save field is added: an older save migrates to the same shape and the rule applies to it.
   const older = migrateSave({ schema: 52 }); assert.equal(typeof older.galaxy.resources.fuel, 'number');
   assert.deepEqual(Object.keys(migrateSave(JSON.parse(JSON.stringify(createDefaultSave()))).galaxy.resources).sort(), Object.keys(createDefaultSave().galaxy.resources).sort());
-  for (const [language, pattern] of [['fr', /^Carburant : \+2 par mission réussie \(cellules récupérées sur le terrain\), jusqu’à 64 en soute ; le marché d’Asphodèle vend des cellules\./], ['en', /^Fuel: \+2 per successful mission \(cells recovered in the field\), up to 64 in the tanks; the Asphodèle market sells fuel cells\./]])
+  for (const [language, pattern] of [['fr', /^Carburant : \+2 par mission réussie \(cellules récupérées sur le terrain\), jusqu’à 64 dans les réservoirs ; le marché d’Asphodèle vend des cellules\./], ['en', /^Fuel: \+2 per successful mission \(cells recovered in the field\), up to 64 in the tanks; the Asphodèle market sells fuel cells\./]])
     assert.match(missionFuelSourcesTextV188(language), pattern);
   assert.equal(missionFuelLineV188(0, 'fr'), ''); assert.match(missionFuelLineV188(2, 'fr'), /\+2 carburant récupéré en mission/); assert.match(missionFuelLineV188(2, 'en'), /\+2 fuel recovered on the mission/);
   assert.match(app, /fuel-sources-v188/, 'the Command table carries the fuel source line');

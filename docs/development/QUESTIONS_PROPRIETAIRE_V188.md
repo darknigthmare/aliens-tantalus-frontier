@@ -1021,7 +1021,7 @@ Construit comme le retour de ravitaillement du lot précédent. Tests : `scripts
 | --- | --- | --- |
 | Retour | **+2 carburant par mission réussie [PROPOSÉ]** (`MISSION_FUEL_RETURN_V188.mission`, `src/mission-debrief-v188.js`) | Toute opération résolue en réussite par le bilan (`finalizeOperation`), rejouée ou non. Un échec ne rend rien |
 | Plafond | **Le retour ne remplit pas au-delà de 64 [PROPOSÉ]**, le stock de départ (`MISSION_FUEL_RETURN_V188.cap`) | Le marché d'Asphodèle n'est pas plafonné par cette règle ; un réservoir déjà au-dessus de 64 n'est pas réduit |
-| Source visible | Ligne sous les ressources du Commandement, FR/EN : « Carburant : +2 par mission réussie (cellules récupérées sur le terrain), jusqu’à 64 en soute ; le marché d’Asphodèle vend des cellules. Chaque sortie et chaque saut en consomment. » | `missionFuelSourcesTextV188` |
+| Source visible | Ligne sous les ressources du Commandement, FR/EN : « Carburant : +2 par mission réussie (cellules récupérées sur le terrain), jusqu’à 64 dans les réservoirs ; le marché d’Asphodèle vend des cellules. Chaque sortie et chaque saut en consomment. » | `missionFuelSourcesTextV188` |
 | Bilan | « · +2 carburant récupéré en mission » / « · +2 fuel recovered on the mission » à la suite du versement | `missionFuelLineV188` |
 | Refus de départ | Quand le carburant manque, la ligne « Ressources insuffisantes » est suivie de la phrase de source | Même emplacement que le ravitaillement |
 | Sauvegardes | Aucun champ ajouté : la règle écrit `galaxy.resources.fuel`, déjà présent | Additif |
