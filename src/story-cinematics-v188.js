@@ -14,6 +14,8 @@ import { Act5AssetLoaderV188, act5CinematicSourcesV188, drawAct5DialogueV188 } f
 import { biologicalCinematicSourcesV188, drawBiologicalBackgroundV188, drawBiologicalShotV188, drawBiologicalHelmetHudV188 } from './biological-art-v188.js';
 import { prologueCinematicSourcesV188, drawPrologueBackgroundV188, drawPrologueSetArtV188, drawPrologueShotV188 } from './prologue-art-v188.js';
 import { QUEENS_CINEMATICS_V188, drawQueensShotV188, queensCinematicSourcesV188 } from './queens-cinematics-v188.js';
+// V188 spec 015: the jump sequences (full, short, mid-route wake), Canvas placeholders.
+import { VOYAGE_CINEMATICS_V188, drawVoyageShotV188, voyageCinematicSourcesV188 } from './voyage-cinematics-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
 const shot = (seconds, kind, data = {}) => Object.freeze({ seconds, kind, ...data });
@@ -215,7 +217,9 @@ export const CINEMATICS_V188 = Object.freeze({
   // V188 spec 007: CIN-70 to CIN-72, the Asphodèle station front (station-cinematics-v188.js).
   ...STATION_CINEMATICS_V188,
   // V188 spec 011: CQ-01 to CQ-06, « La Saison des Reines » (queens-cinematics-v188.js, Canvas placeholders).
-  ...QUEENS_CINEMATICS_V188
+  ...QUEENS_CINEMATICS_V188,
+  // V188 spec 015: the jump sequence of the Tantalus (voyage-cinematics-v188.js, Canvas placeholders).
+  ...VOYAGE_CINEMATICS_V188
 });
 export const CINEMATIC_IDS_V188 = Object.freeze(Object.keys(CINEMATICS_V188));
 
@@ -810,6 +814,7 @@ export function drawCinematicFrameV188(ctx, id, time, { images = {}, language = 
     }
     default:
       if (drawQueensShotV188(ctx, current, { local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H })) break;
+      if (drawVoyageShotV188(ctx, current, { images, local, progress, lang, reducedMotion, context, caption: (text, y) => caption(ctx, text, y), W, H })) break;
       drawStationShotV188(ctx, current, { images, local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H }); break;
   }
   ctx.restore();
@@ -853,7 +858,8 @@ export class CinematicPlayerV188 {
     const biologicalSources = biologicalCinematicSourcesV188(id);
     const prologueSources = prologueCinematicSourcesV188(id);
     const queensSources = queensCinematicSourcesV188(id); // V188 spec 011: primitives only, no image source
-    const sources = new Set(stationSources || act5Sources || biologicalSources || prologueSources || queensSources || Object.values(CINEMATIC_IMAGES_V188));
+    const voyageSources = voyageCinematicSourcesV188(id); // V188 spec 015: the existing cryo bay picture only
+    const sources = new Set(stationSources || act5Sources || biologicalSources || prologueSources || queensSources || voyageSources || Object.values(CINEMATIC_IMAGES_V188));
     for (const entry of CINEMATICS_V188[id]?.shots || []) {
       const profile = entry.line?.crewId ? getNpcDialoguePortraitV168(entry.line.crewId) : null; if (profile) sources.add(profile.source);
       const colony = !entry.line?.crewId ? getColonyPortraitV188(entry.line?.speaker) : null;

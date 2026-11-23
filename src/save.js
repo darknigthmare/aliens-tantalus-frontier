@@ -2,6 +2,8 @@ import { normalizeSeenWorldIdsV188 } from './insertion-cinematic-v188.js';
 import { createColonyV188, normalizeColonyV188 } from './colony-reconstruction-v188.js';
 import { createColonyMissionsV188, normalizeColonyMissionsV188 } from './colony-missions-v188.js';
 import { createTravelMessagesV188, normalizeTravelMessagesV188 } from './travel-messages-v188.js';
+// V188 spec 015: the interstellar voyage (confirmed jump, transit, ship log, arrival summary); additive field.
+import { createVoyageV188, normalizeVoyageV188 } from './voyage-v188.js';
 import { createStationV188, normalizeStationV188 } from './station-asphodele-v188.js';
 import { createSideCampaignsV188, normalizeSideCampaignsV188 } from './side-campaign-queens-v188.js';
 import { createCrewQuestsV188, normalizeCrewQuestsV188 } from './crew-quests-v188.js';
@@ -389,6 +391,7 @@ export function createDefaultSave(profile = 1) {
     colonyV188: createColonyV188(),
     colonyMissionsV188: createColonyMissionsV188(),
     travelMessagesV188: createTravelMessagesV188(),
+    voyageV188: createVoyageV188(),
     stationV188: createStationV188(),
     sideCampaignsV188: createSideCampaignsV188(),
     crewQuestsV188: createCrewQuestsV188(),
@@ -422,6 +425,7 @@ export function createDefaultSave(profile = 1) {
       keyBindingsV188: defaultKeyBindingsV188(),
       customDifficultyV188: { ...DEFAULT_CUSTOM_DIFFICULTY_V188 },
       insertionAlwaysFullV188: false,
+      voyageAlwaysFullV188: false,
       pumpManualV188: false
     },
     statistics: { playSeconds: 0, kills: 0, shots: 0, hits: 0, deaths: 0, rescues: 0, rooms: 0, campaigns: 0, strategicActions: 0, research: 0, procurements: 0, retreats: 0 }
@@ -2488,6 +2492,8 @@ export function migrateSave(input, profile = 1) {
   // V188 colony and crew lot: additive; an older save has played no colony mission and received no late message.
   migrated.colonyMissionsV188 = normalizeColonyMissionsV188(source.colonyMissionsV188);
   migrated.travelMessagesV188 = normalizeTravelMessagesV188(source.travelMessagesV188);
+  // V188 spec 015: additive; an older save has confirmed no jump and keeps an empty ship log.
+  migrated.voyageV188 = normalizeVoyageV188(source.voyageV188);
   // V188 content gaps (spec 005): additive; an older save has not heard the station intro nor taken a quest.
   migrated.stationV188 = normalizeStationV188(source.stationV188);
   // V188 spec 011: additive; an older save has received no side-campaign call.
@@ -2508,6 +2514,8 @@ export function migrateSave(input, profile = 1) {
   migrated.settings.crewPermadeathV188 = settings.crewPermadeathV188 !== false;
   // V188 additive option: the full insertion cinematic every time (default: first visit only).
   migrated.settings.insertionAlwaysFullV188 = settings.insertionAlwaysFullV188 === true;
+  // V188 spec 015 additive option: the full jump sequence every time (default: first jump only).
+  migrated.settings.voyageAlwaysFullV188 = settings.voyageAlwaysFullV188 === true;
   // V188 additive option (owner decision 2026-11-23): manual pump for pump shotguns; automatic by default.
   migrated.settings.pumpManualV188 = settings.pumpManualV188 === true;
   migrated.settings.colorblindV188 = normalizeColorblindV188(settings.colorblindV188);
