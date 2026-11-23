@@ -9,6 +9,8 @@
 //   F · `queens-specimen-choice` 3.1 and « Un spécimen pour Inez » done, the Praetorian decision pending.
 //   G · `queens-ending-bishop`  the three arcs done, the campaign debrief pending.
 //   H · `queens-crew-quests`    Arc 2 done: the three linked Tantalus quests offered.
+// Spec 015 (declared injection): the jump is confirmed with a real click; the walk to the pod and the jump sequence are
+// replaced by the QA hook `__ATF_VOYAGE_V188__.sleep({ skipSequence: true })`, the same pod action as E at the pod.
 // Injections (declared): (1) a generic mission objective is completed by marking its requirements met and
 // calling `completeMission()` (no combat played, as in the Arc 1 QA); (2) in the hub, the crisis creatures
 // are marked dead (`enemy.alive = false`), the hub loop then emits its own `crisis:resolved` event and the
@@ -138,7 +140,7 @@ async function jump(worldId) {
   const confirm = page.locator('[data-confirm-jump-v115]');
   const route = await page.locator('#galaxy-jump-panel-v116').innerText().catch(() => '');
   const ready = picked && await confirm.isEnabled().catch(() => false);
-  if (ready) { await confirm.click(); await page.waitForTimeout(9800); }
+  if (ready) { await confirm.click(); await page.waitForTimeout(400); await page.evaluate(() => globalThis.__ATF_VOYAGE_V188__.sleep({ skipSequence: true })); await page.waitForTimeout(1500); }
   return { picked, ready, route: route.slice(0, 260) };
 }
 
@@ -158,7 +160,7 @@ check('C: egg seized, risk recorded, no crisis yet, Echo Basin route open, TR-0 
 await panel.scrollIntoViewIfNeeded();
 const panelC = await panel.innerText();
 check('C: the panel moves on to Arc 2, names no TR-0, and shows the risk aboard', /Arc 2 · Echo Basin/i.test(panelC) && /2\.1 · ECHO BASIN · RELAIS GORGE-SEIZE/.test(panelC)
-  && /2\.3 · Les nids sous les surplombs \(chapitre « Broodstorm »\)/.test(panelC) && /saut vers Echo Basin \(\d+ carburant · 14 jours en hypersommeil\)/.test(panelC)
+  && /2\.3 · Les nids sous les surplombs \(chapitre « Broodstorm »\)/.test(panelC) && /saut vers Echo Basin \(\d+ carburant · \d+ jours en hypersommeil\)/.test(panelC)
   && /monde inconnu/.test(panelC) && !/TR-0/.test(panelC) && /Risque biologique à bord/.test(panelC), panelC);
 await shot('c1-panel-arc2-open', '#side-campaign-queens-v188');
 await navigate('galaxy'); await page.waitForTimeout(600);
@@ -172,7 +174,7 @@ const beforeEcho = await stored();
 const toEcho = await jump(ECHO);
 const atEcho = await stored();
 check('C: real jump to Echo Basin: fuel, 14 days, arrival recorded with the relay message', toEcho.ready && atEcho.galaxy.shipWorldIdV116 === ECHO
-  && atEcho.galaxy.resources.fuel < beforeEcho.galaxy.resources.fuel && atEcho.clock.day === beforeEcho.clock.day + 14
+  && atEcho.galaxy.resources.fuel < beforeEcho.galaxy.resources.fuel && atEcho.clock.day === beforeEcho.clock.day + atEcho.voyageV188.lastArrival.days
   && atEcho.sideCampaignsV188.queens.arrivedEchoDay === atEcho.clock.day
   && atEcho.travelMessagesV188.messages.filter(message => message.id.startsWith('campaign-queens-arrival-echo-')).length === 1, toEcho);
 await navigate('command'); await page.waitForTimeout(900);

@@ -47,7 +47,9 @@ export const chartZoomBandV188 = scale => scale >= 22 ? 'near' : scale >= 11 ? '
 export function bodyOffsetV188(systemId, worldId, scale) {
   const system = chartSystemV188(systemId), count = system?.worldIds.length || 1, index = Math.max(0, system?.worldIds.indexOf(worldId) ?? 0);
   if (count < 2) return { dx: 0, dy: 0 };
-  const radius = clamp(scale * .55, 9, 30), angle = -Math.PI / 2 + index * (Math.PI * 2 / count);
+  // Wide enough for the buttons of the bodies not to touch: 14 px targets on the whole chart, 24 px when zoomed in.
+  const target = scale < 11 ? 14 : 24, ring = (target / 2) / Math.sin(Math.PI / count) + 1;
+  const radius = clamp(Math.max(scale * .55, ring), 8, 34), angle = -Math.PI / 2 + index * (Math.PI * 2 / count);
   return { dx: Math.cos(angle) * radius, dy: Math.sin(angle) * radius };
 }
 
@@ -115,12 +117,13 @@ export function drawStarChartV188(ctx, W, H, model = {}) {
   if (ship) { const p = at(ship.x, ship.y); drawTantalusGlyphV188(ctx, p.x + 14, p.y - 14, .5); }
   // landmarks: a diamond (the DOM button sits on it)
   for (const mark of CHART_LANDMARKS_V188) {
-    const p = at(mark.x, mark.y);
+    const star = at(mark.x, mark.y), p = { x: star.x + mark.pin[0], y: star.y + mark.pin[1] };
+    if (mark.pin[0] || mark.pin[1]) { ctx.strokeStyle = 'rgba(185,166,216,.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(star.x, star.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
     ctx.strokeStyle = '#b9a6d8'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(p.x, p.y - 9); ctx.lineTo(p.x + 9, p.y); ctx.lineTo(p.x, p.y + 9); ctx.lineTo(p.x - 9, p.y); ctx.closePath(); ctx.stroke();
   }
   // scale bar: 10 light-years
-  ctx.strokeStyle = '#8fd5a2'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(16, H - 18); ctx.lineTo(16 + 10 * view.scale, H - 18); ctx.stroke();
-  ctx.fillStyle = '#8fd5a2'; ctx.font = '11px monospace'; ctx.textAlign = 'left'; ctx.fillText(lang === 'en' ? '10 LIGHT-YEARS' : '10 ANNÉES-LUMIÈRE', 16, H - 26);
+  ctx.strokeStyle = '#8fd5a2'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(16, 34); ctx.lineTo(16 + 10 * view.scale, 34); ctx.stroke();
+  ctx.fillStyle = '#8fd5a2'; ctx.font = '11px monospace'; ctx.textAlign = 'left'; ctx.fillText(lang === 'en' ? '10 LIGHT-YEARS' : '10 ANNÉES-LUMIÈRE', 16, 26);
 }
 
 // —— Bodies ——

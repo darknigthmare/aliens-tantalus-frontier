@@ -1243,9 +1243,16 @@ html[data-ingame-stage-v188] .hub-touch-controls { visibility: hidden; }
 .star-map { touch-action: none; cursor: grab; }
 .star-map[data-dragging-v188] { cursor: grabbing; }
 .star-map:focus-visible { outline: 2px solid #e3c66f; outline-offset: -2px; }
-.star-map .world-node { z-index: 1; min-width: 24px; min-height: 24px; }
-.star-map[data-zoom-v188='far'] .world-node:not(.active):not(.in-orbit) .world-node-name-v188,
-.star-map[data-zoom-v188='mid'] .world-node.locked:not(.active) .world-node-name-v188 { display: none; }
+.star-map .world-node { z-index: 2; }
+@media (min-width: 761px) {
+  /* The button is the dot; its name hangs below and never takes a click meant for a neighbour. */
+  .star-map .world-node { width: 24px; height: 24px; padding: 0; }
+  .star-map[data-zoom-v188='far'] .world-node { width: 14px; height: 14px; }
+  .star-map .world-node .world-node-name-v188 { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); white-space: nowrap; pointer-events: none; }
+  .star-map .world-node.active, .star-map .world-node.in-orbit { z-index: 3; }
+  .star-map[data-zoom-v188='far'] .world-node:not(.active):not(.in-orbit) .world-node-name-v188,
+  .star-map[data-zoom-v188='mid'] .world-node.locked:not(.active) .world-node-name-v188 { display: none; }
+}
 .star-map .world-node.in-orbit { color: #e3c66f; }
 .landmark-node-v188 {
   position: absolute; transform: translate(-50%, -50%); z-index: 1; width: 28px; height: 28px; padding: 0;

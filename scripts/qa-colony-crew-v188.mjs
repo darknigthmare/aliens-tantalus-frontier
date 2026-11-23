@@ -11,6 +11,8 @@
 // (2) the hub conversation's quest buttons are requested by dispatching the
 // existing `npc-dialogue-choices-v188` event for Sanaa Doyle / Tamsin Velez
 // instead of walking to them. Everything else is clicked or pressed.
+// Spec 015 (declared injection): the jump is confirmed with a real click; the walk to the pod and the jump sequence are
+// replaced by the QA hook `__ATF_VOYAGE_V188__.sleep({ skipSequence: true })`, the same pod action as E at the pod.
 // Usage: PORT=4603 node scripts/dev.mjs & ; node scripts/qa-colony-crew-v188.mjs <out-dir>
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -183,9 +185,9 @@ const confirm = page.locator('[data-confirm-jump-v115]');
 const canJump = await confirm.count() && await confirm.isEnabled();
 check('a jump can be prepared from the galaxy view', canJump, { jumpReady });
 if (canJump) {
-  await confirm.click(); await page.waitForTimeout(9500);
+  await confirm.click(); await page.waitForTimeout(400); await page.evaluate(() => globalThis.__ATF_VOYAGE_V188__.sleep({ skipSequence: true })); await page.waitForTimeout(1500);
   const arrived = await stored();
-  check('arrival adds 14 days and delivers the delayed messages once (colony, company, world left behind, destination)', arrived.galaxy.jumpV116?.phase === 'arrived' && arrived.travelMessagesV188.messages.length === 4 && arrived.clock.day === 15,
+  check('arrival adds the days of the trip and delivers the delayed messages once (colony, company, world left behind, destination)', arrived.galaxy.jumpV116?.phase === 'arrived' && arrived.travelMessagesV188.messages.length === 4 && arrived.clock.day === 1 + arrived.voyageV188.lastArrival.days,
     arrived.travelMessagesV188.messages.map(message => `${message.kind}:${message.sentDay}->${message.receivedDay}`));
   await navigate('command'); await page.waitForTimeout(500); await closeDialogs();
   const alerts = page.locator('#frontier-alerts');

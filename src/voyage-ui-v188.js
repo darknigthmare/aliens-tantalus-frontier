@@ -73,7 +73,7 @@ export function createVoyageUiV188(deps) {
     const { W, H } = mapSize(), current = ensureView();
     for (const node of map.querySelectorAll('.world-node')) { const world = worldOf(node.dataset.worldId); if (!world) continue; const p = nodePlacement(world); node.style.left = `${p.left}%`; node.style.top = `${p.top}%`; }
     for (const node of map.querySelectorAll('[data-landmark-v188]')) { const mark = CHART_LANDMARKS_V188.find(entry => entry.id === node.dataset.landmarkV188); if (!mark) continue;
-      const at = chartToScreenV188(current, W, H, mark.x, mark.y); node.style.left = `${at.x / W * 100}%`; node.style.top = `${at.y / H * 100}%`; }
+      const at = chartToScreenV188(current, W, H, mark.x, mark.y); node.style.left = `${(at.x + mark.pin[0]) / W * 100}%`; node.style.top = `${(at.y + mark.pin[1]) / H * 100}%`; }
   }
   const changed = () => { placeNodes(); drawChart(); };
   /** Called by the application right after it wrote the world buttons into the map. */

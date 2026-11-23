@@ -63,7 +63,8 @@ const SEED_COUNT = 32;
 const SYSTEM_MERGES = Object.freeze({ 0: 'zeta-ii-reticuli', 1: 'zeta-ii-reticuli', 15: 'zeta-ii-reticuli', 11: 'jackson', 12: 'jackson' });
 const SYSTEM_STAR_NAMES = Object.freeze({ 'zeta-ii-reticuli': 'Zeta II Reticuli', jackson: 'Jackson', 'sys-16': 'Sol', 'sys-65': 'TR-0' });
 // Anchored positions (light-years). Zeta II Reticuli: 39 ly from Sol (DOCUMENTED distance, direction [PROPOSÉ]).
-const SYSTEM_ANCHORS = Object.freeze({ 'sys-16': [0, 0], 'zeta-ii-reticuli': [30, 25], 'sys-04': [38.5, 31.5] });
+// The Nostromo's wreck lies on the « Zeta route », towards Sol [PROPOSÉ].
+const SYSTEM_ANCHORS = Object.freeze({ 'sys-16': [0, 0], 'zeta-ii-reticuli': [30, 25], 'sys-04': [38.5, 31.5], 'sys-14': [26.4, 22] });
 const GOLDEN = 2.399963229728653;
 
 function systemIdOfIndex(index) {
@@ -265,7 +266,8 @@ export function routeSummaryV188(save, originId, destinationId) {
 
 // —— Franchise landmarks: markers that cannot be visited and open an archive card. Positions are [PROPOSÉ]
 // unless stated; every card separates what is documented, what the project adapts and what is to define. ——
-const landmark = (id, name, x, y, sectorId, card) => Object.freeze({ id, name, x, y, sectorId, ...card });
+// `pin`: pixel offset of the marker from its chart point, so a marker never covers the worlds of a system it shares.
+const landmark = (id, name, x, y, sectorId, card, pin = [0, 0]) => Object.freeze({ id, name, x, y, sectorId, pin: Object.freeze(pin), ...card });
 export const CHART_LANDMARKS_V188 = Object.freeze([
   landmark('sol', 'Sol · Terre', 0, 0, 'sol', {
     title: t('Sol · la Terre', 'Sol · Earth'),
@@ -274,7 +276,7 @@ export const CHART_LANDMARKS_V188 = Object.freeze([
     adapted: t('Dans le projet, seule la station Gateway figure au catalogue des mondes. La Terre n’est pas un lieu de jeu.',
       'In the project, only Gateway Station is in the world catalogue. Earth is not a place of play.'),
     toDefine: t('Rien : origine de la carte.', 'Nothing: the origin of the chart.'),
-    source: t('Aliens (1986).', 'Aliens (1986).') }),
+    source: t('Aliens (1986).', 'Aliens (1986).') }, [-30, -30]),
   landmark('lv-426', 'LV-426 · Acheron', 30, 25, 'zeta', {
     title: t('Zeta II Reticuli · LV-426 « Acheron »', 'Zeta II Reticuli · LV-426 "Acheron"'),
     documented: t('Le Nostromo s’y pose en 2122 et son équipage y trouve l’épave et les œufs (Alien, 1979). La colonie de Hadley’s Hope y est détruite en 2179 avec son processeur atmosphérique (Aliens, 1986). Distance à la Terre : 39 années-lumière (Colonial Marines Technical Manual, 1995, source secondaire).',
@@ -282,7 +284,7 @@ export const CHART_LANDMARKS_V188 = Object.freeze([
     adapted: t('Dans le projet, Acheron est un monde du catalogue où des opérations se jouent ; ce repère n’est que la fiche d’archive.',
       'In the project, Acheron is a catalogue world where operations are played; this marker is only the archive card.'),
     toDefine: t('La direction de Zeta II Reticuli sur la carte (seule la distance est documentée).', 'The bearing of Zeta II Reticuli on the chart (only the distance is documented).'),
-    source: t('Alien (1979) ; Aliens (1986) ; Colonial Marines Technical Manual (1995).', 'Alien (1979); Aliens (1986); Colonial Marines Technical Manual (1995).') }),
+    source: t('Alien (1979) ; Aliens (1986) ; Colonial Marines Technical Manual (1995).', 'Alien (1979); Aliens (1986); Colonial Marines Technical Manual (1995).') }, [36, -34]),
   landmark('fiorina-161', 'Fiorina 161', 8, 30, 'neroid', {
     title: t('Fiorina « Fury » 161', 'Fiorina "Fury" 161'),
     documented: t('Fonderie et pénitencier de Weyland-Yutani. La capsule de survie du Sulaco s’y écrase ; l’établissement est ensuite fermé et scellé (Alien³, 1992).',
@@ -290,7 +292,7 @@ export const CHART_LANDMARKS_V188 = Object.freeze([
     adapted: t('Dans le projet, Fiorina 161 est un monde du catalogue ; le secteur reste sous scellés jusqu’aux archives du relais QZ-18.',
       'In the project, Fiorina 161 is a catalogue world; the sector stays sealed until the QZ-18 relay archives.'),
     toDefine: t('Sa position et sa distance : aucune source retenue ne les donne.', 'Its position and distance: no retained source gives them.'),
-    source: t('Alien³ (1992).', 'Alien³ (1992).') }),
+    source: t('Alien³ (1992).', 'Alien³ (1992).') }, [-34, -30]),
   landmark('thedus', 'Thedus', 38, 13, 'zeta', {
     title: t('Thedus', 'Thedus'),
     documented: t('Point de départ du remorqueur Nostromo et de sa raffinerie avant l’escale sur LV-426. Le nom vient du scénario et de la novélisation d’Alien (1979) ; il n’est pas montré à l’écran [À VÉRIFIER].',
