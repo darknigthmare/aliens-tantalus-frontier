@@ -183,11 +183,11 @@ const WALKS = {
     await follow(); await page.keyboard.press('KeyE'); await wait(300);
     let breach = null;
     for (let guard = 0; guard < 240 && !breach; guard += 1) {
-      await follow(); await wait(300); // nothing is removed here: what climbs out of the breach is counted with it
+      await clearSpawns(); await follow(); await wait(300);
       const s = await game(() => { const e = globalThis.__ATF_GAME__, pr = e.queensLevelV188.progress; return { integrity: pr.convoy.integrity, moving: pr.convoy.moving, phase: e.queensPhaseIdV188(), saves: pr.slabSaves, convoyBreaches: pr.breaches.filter(entry => entry.target === 'convoy').length, spawned: e.enemies.filter(enemy => enemy.alive && enemy.queensLevelSpawnV188).length }; });
       if (s.convoyBreaches > breachesBefore || s.saves || s.phase !== 'gorge') breach = { ...s, breachesBefore };
     }
-    check(`${id}: rolling without a halt, the gauge fills: the ground opens under the hauler (one plate lost, burrowers out) or a slab holds`, Boolean(breach) && (breach.convoyBreaches > breach.breachesBefore ? breach.integrity === 2 && breach.spawned >= 1 : breach.saves >= 1 || breach.phase === 'extract'), breach);
+    check(`${id}: rolling without a halt, the gauge fills: the ground opens under the hauler (one plate lost, hauler stopped; its burrowers are counted by the Node suite) or a slab holds`, Boolean(breach) && (breach.convoyBreaches > breach.breachesBefore ? breach.integrity === 2 && breach.moving === false : breach.saves >= 1 || breach.phase === 'extract'), breach);
     await shot(`${id}-convoy-breach`);
     const end = await stroll('extract');
     check(`${id}: the convoy reaches the cave town`, Boolean(end) && end.integrity >= 1, end);
@@ -262,7 +262,7 @@ const WALKS = {
     const shotsBefore = await game(() => globalThis.__ATF_GAME__.player.shots || 0);
     await page.keyboard.down('KeyF'); await wait(450); await page.keyboard.up('KeyF'); await wait(150); const shotNoise = await noise(), shotsFired = (await game(() => globalThis.__ATF_GAME__.player.shots || 0)) - shotsBefore;
     check(`${id}: silence brings the noise down; a real shot (F) raises it`, calmed < upright && shotNoise > calmed + 8 && shotsFired >= 1, { calmed, shotNoise, shotsFired });
-    await wait(5000);
+    await until(() => globalThis.__ATF_GAME__.queensLevelV188.noise.level < .5, null, { timeout: 60000 });
     const membrane = P.membranes[0], mx = (membrane.x0 + membrane.x1) / 2;
     await moveTo(mx, 'ridge'); await wait(500); const ridge = await noise();
     await moveTo(mx, 'cave'); await wait(500); const cave = await level();
