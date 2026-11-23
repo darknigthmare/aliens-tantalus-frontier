@@ -14,7 +14,7 @@
 ## Lot du 2026-11-23 : page livrée cachée dans le build public (décision du propriétaire)
 
 - [x] T009 Isolation côté client : script en ligne, premier script de `index.html`, actif pour la requête exacte seulement ; `indexedDB` retiré ; arrêt si l'isolation échoue ; pont de session chargé depuis le dossier du lanceur (`devtools/dev-storage-v188.js`, `scripts/build-dev-tools-v188.mjs`)
-- [x] T010 Build : dossier caché au nom configurable (`ATF_DEV_TOOLS_PATH`, défaut `labo-tantalus-v188`), URL de la page réécrites, empreinte `devTools` sans le nom du dossier dans `build-info.json` ; serveur de développement aligné sur le même script
+- [x] T010 Build : dossier caché au nom configurable (`ATF_DEV_TOOLS_PATH`, défaut `dev-pages`), URL de la page réécrites, empreinte `devTools` sans le nom du dossier dans `build-info.json` ; serveur de développement aligné sur le même script
 - [x] T011 Vérificateurs : admission des neuf fichiers sous un seul dossier caché, scripts/specs/docs en source seulement ; `check:built` (liste, empreinte, premier script, nom du dossier absent ailleurs, hors coquille hors ligne)
 - [x] T012 Suite Node : « livré caché, isolé, non relié, non précaché » à la place de « exclu du build » ; QA Chromium sur le build servi en statique avec profil sentinelle et service worker actif (`scripts/qa-dev-tools-built-v188.mjs`)
 - [x] T013 Passe téléphone 390×844 tactile : lanceur (options repliées, cibles de 44 px), panneau DEV et stand repliables en une barre, repliés au départ ; contrôlée par le QA sur le build (ancien T106)

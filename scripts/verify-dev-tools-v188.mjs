@@ -181,7 +181,7 @@ test('admissions: the tools are shipped under one hidden directory; scripts, spe
     for (const file of DEV_TOOLS_FILES_V188) assert.equal(isPublicDistributionPathV86(`${hidden}/${file}`, { built: true }), true, file);
     for (const stray of ['notes.md', 'dev-extra-v188.js', 'sub/dev-launcher-v188.js', 'sub']) assert.equal(isPublicDistributionPathV86(`${hidden}/${stray}`, { built: true, directory: stray === 'sub' }), false, stray);
   }
-  for (const refused of ['docs', 'scripts', 'devtools', 'tests', 'short', 'Labo-Tantalus', 'a/b-c-d-e-f-g'])
+  for (const refused of ['docs', 'scripts', 'devtools', 'tests', 'short', 'Labo-Tantalus', 'Dev-Pages', 'a/b-c-d-e-f-g'])
     assert.equal(isPublicDistributionPathV86(`${refused}/dev-launcher-v188.js`, { built: true }), false, refused);
 });
 

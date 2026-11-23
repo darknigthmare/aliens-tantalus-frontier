@@ -30,6 +30,8 @@ import { getPlayerOpeningObjectiveV88 } from '../src/player-opening-v88.js';
 import { getOpeningExerciseObjectiveV89 } from '../src/opening-exercise-v89.js';
 import { EN_CATALOG_V185, EN_PATTERNS_V185 } from '../src/i18n-en-catalog-v185.js';
 import { missionV136 } from './forge-native-host-v136.mjs';
+import { MISSION_FUEL_RETURN_V188, addMissionFuelV188, applyMissionFuelReturnV188, missionFuelLineV188, missionFuelSourcesTextV188 } from '../src/mission-debrief-v188.js';
+import { tradeAsphodeleMarketV188 } from '../src/asphodele-economy-v188.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const app = read('src/app.js');
@@ -117,6 +119,73 @@ test('P-1 supplies: sources, cap, replay and site validation; the Command table 
   assert.match(app, /colonySupplySourcesTextV188\(document\.documentElement\.lang\)/);
   assert.match(app, /data-launch-refusal-v188/, 'the « insufficient resources » line is kept');
   assert.match(app, /outcome\.suppliesPaidV188/, 'the debrief names the supplies sent back');
+});
+
+// —— P-6 · fuel (owner decision 2026-11-23, round 4): a return per successful mission ——
+/** Walks the same sortie sequence on the fuel rules only: launch cost from the real brief, return from the real rule. */
+function walkMainLineFuel({ returns = true, retriesBefore = {}, spentOnJumps = 0 } = {}) {
+  const save = createDefaultSave(), trace = [];
+  save.galaxy.resources.fuel -= spentOnJumps; // declared injection: fuel spent on jumps (a jump to a danger-6 world costs 4)
+  for (const id of MAIN_LINE) {
+    const entry = campaign(id), world = worldOf(entry);
+    for (let attempt = 0; attempt <= (retriesBefore[id] || 0); attempt++) {
+      const cost = getOperationBrief(save, entry, world).cost.fuel, before = save.galaxy.resources.fuel;
+      if (before < cost) return { save, trace, deadEnd: { id, before, cost } };
+      save.galaxy.resources.fuel = before - cost;
+      const success = attempt === (retriesBefore[id] || 0);
+      const paid = returns ? applyMissionFuelReturnV188(save, { success }) : 0;
+      trace.push({ id, cost, before, paid, after: save.galaxy.resources.fuel, success });
+    }
+  }
+  return { save, trace, deadEnd: null };
+}
+
+test('P-6 fuel: the main line from a new game (64 fuel, 16 sorties at 4) keeps room for failed sorties and jumps', () => {
+  assert.equal(createDefaultSave().galaxy.resources.fuel, 64, 'a new game starts with 64 fuel');
+  assert.deepEqual({ ...MISSION_FUEL_RETURN_V188 }, { mission: 2, cap: 64 }, '[PROPOSÉ] values');
+  // Before the decision: the stock covers the 16 sorties exactly; one failed sortie stops the line at the last one.
+  const dry = walkMainLineFuel({ returns: false });
+  assert.equal(dry.deadEnd, null); assert.equal(dry.save.galaxy.resources.fuel, 0, 'exactly the starting stock');
+  assert.deepEqual(walkMainLineFuel({ returns: false, retriesBefore: { 'station-s2': 1 } }).deadEnd, { id: 'act5-port-walls', before: 0, cost: 4 });
+  // With the return: a success nets -2, the line ends with half the tanks.
+  const line = walkMainLineFuel();
+  assert.equal(line.deadEnd, null); assert.equal(line.trace.length, MAIN_LINE.length);
+  for (const step of line.trace) { assert.equal(step.cost, 4, step.id); assert.equal(step.paid, 2, step.id); assert.equal(step.after, step.before - 2, step.id); }
+  assert.equal(line.save.galaxy.resources.fuel, 32);
+  // Failed sorties pay nothing back and stay affordable: five of them, then seven (the margin of the line).
+  const five = { 'special-narrative-qz17': 1, 'station-s2': 1, 'special-apc-convoy': 1, 'special-black-cocoon': 1, 'act5-depot-queen': 1 };
+  const rough = walkMainLineFuel({ retriesBefore: five });
+  assert.equal(rough.deadEnd, null, 'five failed sorties are affordable: ' + JSON.stringify(rough.deadEnd));
+  assert.equal(rough.save.galaxy.resources.fuel, 12); assert.ok(rough.trace.filter(step => !step.success).every(step => step.paid === 0));
+  assert.equal(walkMainLineFuel({ retriesBefore: { 'station-s1': 4, 'colony-c3': 3 } }).deadEnd, null, 'seven failed sorties still pass');
+  assert.deepEqual(walkMainLineFuel({ retriesBefore: { 'station-s1': 4, 'colony-c3': 4 } }).deadEnd, { id: 'act5-port-walls', before: 2, cost: 4 }, 'the eighth does not: fuel stays a constraint');
+  // Two jumps (out and back, 4 each) and three failed sorties together.
+  assert.equal(walkMainLineFuel({ spentOnJumps: 8, retriesBefore: { 'colony-c1': 1, 'station-s3': 1, 'act5-last-run': 1 } }).deadEnd, null);
+});
+
+test('P-6 fuel: success only, capped return, market above the cap, additive to saves; Command, refusal and debrief name the source', () => {
+  const save = createDefaultSave(); save.galaxy.resources.fuel = 20;
+  assert.equal(applyMissionFuelReturnV188(save, { success: false }), 0); assert.equal(applyMissionFuelReturnV188(save, {}), 0);
+  assert.equal(save.galaxy.resources.fuel, 20, 'a failure returns nothing');
+  assert.equal(applyMissionFuelReturnV188(save, { success: true }), 2); assert.equal(save.galaxy.resources.fuel, 22);
+  save.galaxy.resources.fuel = 63; assert.equal(addMissionFuelV188(save), 1); assert.equal(save.galaxy.resources.fuel, 64, 'the return stops at the cap');
+  assert.equal(addMissionFuelV188(save), 0);
+  // The market is not capped by the return, and the return never lowers a fuller tank.
+  save.galaxy.resources.fuel = 60; save.galaxy.resources.credits = 5000;
+  assert.equal(tradeAsphodeleMarketV188(save, 'buy-fuel', { open: true }).ok, true, 'the Asphodèle market sells fuel cells');
+  assert.equal(save.galaxy.resources.fuel, 68); assert.equal(addMissionFuelV188(save), 0); assert.equal(save.galaxy.resources.fuel, 68, 'above the cap: unchanged');
+  assert.equal(addMissionFuelV188(null), 0); assert.equal(addMissionFuelV188({ galaxy: { resources: {} } }), 0, 'a save without the field is left alone');
+  // No save field is added: an older save migrates to the same shape and the rule applies to it.
+  const older = migrateSave({ schema: 52 }); assert.equal(typeof older.galaxy.resources.fuel, 'number');
+  assert.deepEqual(Object.keys(migrateSave(JSON.parse(JSON.stringify(createDefaultSave()))).galaxy.resources).sort(), Object.keys(createDefaultSave().galaxy.resources).sort());
+  for (const [language, pattern] of [['fr', /^Carburant : \+2 par mission réussie \(cellules récupérées sur le terrain\), jusqu’à 64 en soute ; le marché d’Asphodèle vend des cellules\./], ['en', /^Fuel: \+2 per successful mission \(cells recovered in the field\), up to 64 in the tanks; the Asphodèle market sells fuel cells\./]])
+    assert.match(missionFuelSourcesTextV188(language), pattern);
+  assert.equal(missionFuelLineV188(0, 'fr'), ''); assert.match(missionFuelLineV188(2, 'fr'), /\+2 carburant récupéré en mission/); assert.match(missionFuelLineV188(2, 'en'), /\+2 fuel recovered on the mission/);
+  assert.match(app, /fuel-sources-v188/, 'the Command table carries the fuel source line');
+  assert.match(app, /fuelSourcesV188\.textContent = missionFuelSourcesTextV188\(document\.documentElement\.lang\)/);
+  assert.match(app, /launchMissingV188\.some\(entry => entry\.key === 'fuel'\) \? ` \$\{escapeHtml\(missionFuelSourcesTextV188\(document\.documentElement\.lang\)\)\}`/, 'the refusal names the source when fuel is missing');
+  assert.match(app, /outcome\.fuelPaidV188 = applyMissionFuelReturnV188\(candidate, \{ success: resolvedSuccess \}\)/);
+  assert.match(app, /missionFuelLineV188\(outcome\.fuelPaidV188, document\.documentElement\.lang\)/, 'the debrief names the fuel brought back');
 });
 
 // —— P-2 · the Nacre-7 jump blocked by an open infestation chain ——

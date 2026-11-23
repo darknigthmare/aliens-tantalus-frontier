@@ -26,7 +26,7 @@ export const DEV_SESSION_SEARCH_TEST_V188 = '/[?&]atf-dev=v188(?:&|$)/.test(loca
 export const DEV_TOOLS_SOURCE_DIRECTORY_V188 = 'devtools';
 export const DEV_TOOLS_PATH_ENV_V188 = 'ATF_DEV_TOOLS_PATH';
 /** Documented default; a deployment can choose another one without committing it. */
-export const DEV_TOOLS_DEFAULT_PATH_V188 = 'labo-tantalus-v188';
+export const DEV_TOOLS_DEFAULT_PATH_V188 = 'dev-pages';
 export const DEV_TOOLS_FILES_V188 = Object.freeze([
   'dev-catalog-v188.js', 'dev-fixtures-v188.js', 'dev-launcher-v188.js', 'dev-range-metrics-v188.js', 'dev-range-v188.js',
   'dev-session-v188.js', 'dev-storage-v188.js', 'dev-v188.css', 'index.html'

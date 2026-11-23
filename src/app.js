@@ -87,7 +87,8 @@ import { PlaceablesDockV86 } from './placeables-ui-v86.js';
 import { resolveCrewDefinitionV85 } from './crew-recruitment-v85.js';
 import { squadActionLabelV188, biomeLabelV188, missionFailureLabelV188, checkpointLabelV188, missionLevelLogLineV188, alienSurvivalLogLineV188,
   objectiveActionLabelV188, insertionPhaseLabelV188 } from './mission-log-labels-v188.js';
-import { paidRewardsV188, paidRewardsLineV188, strategyLogTitleV188, rebindDeploymentOperationV188 } from './mission-debrief-v188.js';
+import { paidRewardsV188, paidRewardsLineV188, strategyLogTitleV188, rebindDeploymentOperationV188,
+  applyMissionFuelReturnV188, missionFuelLineV188, missionFuelSourcesTextV188 } from './mission-debrief-v188.js';
 import { commitCrewTransactionV85 } from './crew-transactions-v85.js';
 import { rememberCrewConversationTopicV135 } from './crew-conversation-memory-v135.js';
 import { createFieldMediaRepositoryV135 } from './field-media-v135.js';
@@ -1513,6 +1514,13 @@ function renderCommand() {
     byId('strategy-resources').after(supplySourcesV188);
   }
   supplySourcesV188.textContent = colonySupplySourcesTextV188(document.documentElement.lang);
+  // V188 owner decision 2026-11-23, round 4 (P-6): and where fuel is earned.
+  let fuelSourcesV188 = byId('fuel-sources-v188');
+  if (!fuelSourcesV188) {
+    fuelSourcesV188 = Object.assign(document.createElement('p'), { id: 'fuel-sources-v188', className: 'hint' });
+    supplySourcesV188.after(fuelSourcesV188);
+  }
+  fuelSourcesV188.textContent = missionFuelSourcesTextV188(document.documentElement.lang);
   byId('squad-summary').innerHTML = `${meter('MORAL', systems.morale)}${meter('QUARANTAINE', systems.quarantine)}${meter('COQUE', systems.hull)}<p class="detail-copy">${saveSystem.data.strategy.selectedCrewIds.length}/${MAX_SQUAD_SIZE} affectés · ${saveSystem.data.memorial.length} au mémorial</p>`;
   const crisis = saveSystem.data.hub.activeCrisis;
   byId('crisis-summary').innerHTML = crisis && !crisis.resolved
@@ -2724,7 +2732,7 @@ function renderOperationPlan() {
   const launchDisabled = recovery.canAbandon || (!brief.ready && !operation);
   // V188 full run (2026-11-22): a launch refused for resources names what is missing, under the button.
   const launchMissingV188 = !recovery.canAbandon && !operation && !brief.ready ? missingStrategicCosts(saveSystem.data, brief.cost) : [];
-  const launchRefusalV188 = launchMissingV188.length ? `<p class="hint" role="status" data-launch-refusal-v188>${escapeHtml(strategicCostRefusalV188({ missingCosts: launchMissingV188 }, document.documentElement.lang))}${launchMissingV188.some(entry => entry.key === 'supplies') ? ` ${escapeHtml(colonySupplySourcesTextV188(document.documentElement.lang))}` : ''}</p>` : '';
+  const launchRefusalV188 = launchMissingV188.length ? `<p class="hint" role="status" data-launch-refusal-v188>${escapeHtml(strategicCostRefusalV188({ missingCosts: launchMissingV188 }, document.documentElement.lang))}${launchMissingV188.some(entry => entry.key === 'supplies') ? ` ${escapeHtml(colonySupplySourcesTextV188(document.documentElement.lang))}` : ''}${launchMissingV188.some(entry => entry.key === 'fuel') ? ` ${escapeHtml(missionFuelSourcesTextV188(document.documentElement.lang))}` : ''}</p>` : '';
   const launchLabel = recovery.canAbandon ? 'REPRISE IMPOSSIBLE' : operation ? 'REPRENDRE L’OPÉRATION' : 'DÉPLOYER ECHO-9';
   const recoveryAction = recovery.canAbandon
     ? '<button id="operation-abandon-v69" class="button danger-outline wide">ARCHIVER L’OPÉRATION PERDUE</button>'
@@ -4238,6 +4246,8 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   const act5ChangeV188 = applyAct5OperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
   // V188 spec 011: a mission of « La Saison des Reines » completed while the campaign is accepted advances its arc.
   const queensChangeV188 = applyQueensOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
+  // V188 owner decision 2026-11-23, round 4 (P-6): a successful mission brings fuel back (capped return).
+  outcome.fuelPaidV188 = applyMissionFuelReturnV188(candidate, { success: resolvedSuccess });
   // V188 debrief: the amounts the hub actually receives (before the transit clock runs).
   outcome.paidV188 = paidRewardsV188(resourcesBeforeV188, candidate.galaxy.resources);
   // V188 owner decision 2026-11-23 (P-1): supplies sent back by the colony (mission, validated site level).
@@ -4572,7 +4582,7 @@ function handleGameEvent(event) {
     byId('retreat-mission').textContent = 'RETOUR À BORD';
     // V188: the extraction screen and the log name what was paid, not the native mission tally.
     if (outcome.success && engine.mission) engine.mission.paidRewardsV188 = clone(outcome.paidV188);
-    log.textContent = outcome.success ? `${outcome.result} ${paidRewardsLineV188(outcome.paidV188)}${colonySuppliesLineV188(outcome.suppliesPaidV188, document.documentElement.lang)}` : outcome.result;
+    log.textContent = outcome.success ? `${outcome.result} ${paidRewardsLineV188(outcome.paidV188)}${colonySuppliesLineV188(outcome.suppliesPaidV188, document.documentElement.lang)}${missionFuelLineV188(outcome.fuelPaidV188, document.documentElement.lang)}` : outcome.result;
     toast(outcome?.success
       ? 'Victoire persistée : monde, équipage, économie et continuité mis à jour.'
       : outcome?.result || 'Résolution enregistrée : les conditions de victoire ne sont pas remplies.');
