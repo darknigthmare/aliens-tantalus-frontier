@@ -4,7 +4,8 @@
 // squad order, as JSON for docs/development/STAND_DE_TIR_REGLAGES_V188.md.
 // Fixtures (declared): the dev session « range » built by the launcher (devtools/dev-fixtures-v188.js); targets
 // created by the range with the engine's own createEnemy: a 5000 HP dummy of `enemy-005-warrior` for the damage
-// window, then a catalogue `enemy-005-warrior` (static, behaviour off) for the time-to-kill.
+// window, then a catalogue `enemy-005-warrior` (static, behaviour off) for the time-to-kill. Distance 5 m centre to
+// centre; 1 m for melee, and inside the reach of a shorter action (flame stream 190 px: 2 m; contact tool: 1 m).
 // Injections (declared): the range API only (`setWeapon`, `spawn`, `clearTargets`, `restart`, `autoFire`,
 // `reload`, `resetMeasures`, `squad`, `squadFire`, `tune`, `measures`, `state`); the session toggle `infiniteAmmo` is left off.
 // During the weapon pass the squad holds its fire (`range.squadFire(false)`): damage and time-to-kill are the marine's weapon alone.
@@ -50,7 +51,9 @@ async function measureWeapon(id) {
     const r = globalThis.__ATF_DEV_V188__.range, e = globalThis.__ATF_V51__.engine;
     r.clearTargets(); r.setWeapon(weaponId);
     const m = r.measures(), melee = m.weapon.family === 'melee';
-    const distance = melee ? 1 : 5;
+    // 5 m by default; a weapon whose action has a shorter reach (contact tools, flame streams) is measured inside it.
+    const reach = Number(e.weaponActionProfileV131?.(e.player)?.range ?? m.actionProfile?.range);
+    const distance = melee ? 1 : Number.isFinite(reach) && reach < 5 * 51 + 40 ? Math.max(1, Math.floor((reach - 40) / 51)) : 5;
     r.spawn({ enemyId: warrior, distance, dummy: true });
     return { weapon: m.weapon, descriptor: m.descriptor, action: m.actionProfile && { kind: m.actionProfile.kind || m.actionProfile.id || null }, arsenal: m.arsenal && { feed: m.arsenal.feed, capacity: m.arsenal.capacity },
       magazine: { size: e.player.magazineSize, ammo: e.player.ammo, reserve: e.player.ammoReserve }, distance };
@@ -123,35 +126,46 @@ if (mode === 'weapons' || mode === 'all') {
 }
 
 if (mode === 'squad' || mode === 'all') {
-  // The reference rifle, a warrior dummy 12 m ahead, then every order / formation / doctrine of the V132 set.
+  // The reference rifle; the marine first walks 1.5 s to the right (real key presses) so the squad has room behind
+  // him without reaching the first bulkhead of the level; a warrior dummy 5 m ahead gives the squad something to engage. Then every order, formation and doctrine
+  // of the V132 set. `dx` is each member's distance to the marine in pixels (negative: behind him, 51 px = 1 m).
   await page.evaluate(() => globalThis.__ATF_DEV_V188__.range.squadFire(true));
   const snapshot = () => page.evaluate(() => { const r = globalThis.__ATF_DEV_V188__.range, e = globalThis.__ATF_V51__.engine, m = r.measures(), p = e.player;
     return { t: Math.round(e.animationTime * 100) / 100, player: Math.round(p.x), squad: m.squad.map(member => ({ crewId: member.crewId, team: member.team, dx: member.x - Math.round(p.x), alive: member.alive, downed: member.downed })),
-      doctrine: m.doctrine && { selectedTeam: m.doctrine.selectedTeam, formation: m.doctrine.formation, doctrine: m.doctrine.doctrine, teams: m.doctrine.teams }, squadDps: m.squadDps }; });
-  await page.evaluate(warrior => { const r = globalThis.__ATF_DEV_V188__.range; r.clearTargets(); r.setWeapon('weapon-001-m41a-pulse-rifle'); r.spawn({ enemyId: warrior, distance: 12, dummy: true }); }, WARRIOR);
-  await waitEngine(1.5);
-  const squad = { start: await snapshot(), steps: [] };
-  const step = async (label, action, value, settle = 4) => {
+      doctrine: m.doctrine && { selectedTeam: m.doctrine.selectedTeam, formation: m.doctrine.formation, doctrine: m.doctrine.doctrine, teams: m.doctrine.teams } }; });
+  const walk = async seconds => { await page.keyboard.down('KeyD'); await waitEngine(seconds); await page.keyboard.up('KeyD'); await waitEngine(0.5); };
+  await page.evaluate(() => { const r = globalThis.__ATF_DEV_V188__.range; r.clearTargets(); r.setWeapon('weapon-001-m41a-pulse-rifle'); });
+  await waitEngine(1);
+  const origin = await snapshot();
+  await walk(1.5);
+  await page.evaluate(warrior => globalThis.__ATF_DEV_V188__.range.spawn({ enemyId: warrior, distance: 5, dummy: true }), WARRIOR);
+  await waitEngine(2);
+  const squad = { origin, start: await snapshot(), walkedPx: null, steps: [] };
+  squad.walkedPx = squad.start.player - origin.player;
+  const step = async (label, action, value, settle = 4, before = null) => {
     const result = await page.evaluate(([a, v]) => { const r = globalThis.__ATF_DEV_V188__.range; r.resetMeasures(); return r.squad(a, v); }, [action, value]);
+    if (before) await before();
     await waitEngine(settle);
     const after = await snapshot();
-    const dealt = await page.evaluate(() => { const s = globalThis.__ATF_DEV_V188__.range.state; return Math.round(s.damage.filter(d => d.owner.startsWith('squad:')).reduce((n, d) => n + d.applied, 0) * 100) / 100; });
-    squad.steps.push({ label, action, value, applied: result.applied === true, reason: result.reason || null, settle, squadDamage: dealt, squadDps: Math.round(dealt / settle * 100) / 100, after });
-    console.log(JSON.stringify({ squad: label, applied: result.applied, reason: result.reason || null, dx: after.squad.map(member => member.dx), squadDps: Math.round(dealt / settle * 100) / 100 }));
+    const dealt = await page.evaluate(() => { const s = globalThis.__ATF_DEV_V188__.range.state; const mine = s.damage.filter(d => d.owner.startsWith('squad:'));
+      return { damage: Math.round(mine.reduce((n, d) => n + d.applied, 0) * 100) / 100, hits: mine.length }; });
+    squad.steps.push({ label, action, value, applied: result.applied === true, reason: result.reason || null, settle, squadDamage: dealt.damage, squadHits: dealt.hits, squadDps: Math.round(dealt.damage / settle * 100) / 100, after });
+    console.log(JSON.stringify({ squad: label, applied: result.applied, reason: result.reason || null, player: after.player, dx: after.squad.map(member => member.dx), squadDps: Math.round(dealt.damage / settle * 100) / 100 }));
   };
   await step('select-team all', 'select-team', 'all', 0.5);
-  await step('order follow', 'order', 'follow');
-  await step('order hold', 'order', 'hold');
+  await step('order follow (dummy at 5 m)', 'order', 'follow', 5);
+  for (const doctrine of ['discreet', 'defensive', 'support']) await step(`doctrine ${doctrine}`, 'doctrine', doctrine, 5);
+  for (const formation of ['column', 'spread', 'pairs']) await step(`formation ${formation}`, 'formation', formation, 4);
+  await step('order hold, then the marine walks 1 s', 'order', 'hold', 1, () => walk(1));
+  await step('order follow (catch up)', 'order', 'follow', 4);
   await step('order move (no marker)', 'order', 'move', 1);
-  await step('marker 6 m', 'marker', 6, 0.5);
+  await step('marker 3 m ahead', 'marker', 3, 0.5);
   await step('order move', 'order', 'move', 6);
   await step('order rally', 'order', 'rally', 6);
-  for (const formation of ['column', 'pairs', 'spread']) await step(`formation ${formation}`, 'formation', formation);
-  for (const doctrine of ['support', 'discreet', 'defensive']) await step(`doctrine ${doctrine}`, 'doctrine', doctrine, 5);
   await step('select-team alpha', 'select-team', 'alpha', 0.5);
-  await step('alpha hold', 'order', 'hold');
-  await step('select-team bravo', 'select-team', 'bravo', 0.5);
-  await step('bravo follow', 'order', 'follow');
+  await step('alpha hold, then the marine walks 1 s back', 'order', 'hold', 1, async () => { await page.keyboard.down('KeyA'); await waitEngine(1); await page.keyboard.up('KeyA'); await waitEngine(0.5); });
+  await step('select-team all', 'select-team', 'all', 0.5);
+  await step('order follow (catch up)', 'order', 'follow', 4);
   report.squad = squad;
 }
 await browser.close();
