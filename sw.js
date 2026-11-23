@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-tantalus-decisions-arsenal-franchise-collier-s1-debat-bioforge-reines-arcs-20261123';
+const CACHE = 'atf-v143-tantalus-decisions-arsenal-franchise-collier-s1-debat-bioforge-reines-arcs-voyage-20261123';
 const SHELL = Object.freeze([
   '/src/xeno-trials-visual-assets-v205.js',
   '/src/xeno-trials-priority-air-data-v204.js',
@@ -360,6 +360,12 @@ const SHELL = Object.freeze([
   '/src/colony-missions-v188.js',
   '/src/crew-quests-tantalus-v188.js',
   '/src/travel-messages-v188.js',
+  '/src/star-chart-v188.js',
+  '/src/voyage-v188.js',
+  '/src/voyage-cinematics-v188.js',
+  '/src/star-map-view-v188.js',
+  '/src/voyage-ui-v188.js',
+  '/src/hub-voyage-v188.js',
   '/src/colony-crew-slots-v188.js',
   '/src/colony-mission-levels-v188.js',
   '/src/colony-level-places-v188.js',

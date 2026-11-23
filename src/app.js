@@ -1647,6 +1647,8 @@ function renderStationFrontV188() {
   host.replaceChildren(...parts);
 }
 // V188 spec 011 (bible §14): « La Saison des Reines » at the briefing table.
+// V188 spec 015: the days of the same jump follow the distance from the current orbit.
+const queensJumpDaysV188 = (worldId = QUEENS_NACRE_WORLD_ID_V188) => jumpDaysBetweenV188(getShipWorldIdV116(saveSystem.data), worldId);
 function queensJumpFuelV188(worldId = QUEENS_NACRE_WORLD_ID_V188) {
   const world = WORLDS.find(entry => entry.id === worldId);
   return world ? getJumpReadinessV115(saveSystem.data, world, WORLDS).fuel : null;
@@ -1654,8 +1656,9 @@ function queensJumpFuelV188(worldId = QUEENS_NACRE_WORLD_ID_V188) {
 function renderQueensPanelV188() {
   const host = byId('side-campaign-queens-v188'); if (!host) return;
   const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
-  const snapshot = queensSnapshotV188(saveSystem.data, lang, { fuel: queensJumpFuelV188(),
+  const snapshot = queensSnapshotV188(saveSystem.data, lang, { fuel: queensJumpFuelV188(), days: queensJumpDaysV188(),
     fuelByWorld: Object.fromEntries(QUEENS_ARCS_V188.map(arc => [arc.worldId, queensJumpFuelV188(arc.worldId)])),
+    daysByWorld: Object.fromEntries(QUEENS_ARCS_V188.map(arc => [arc.worldId, queensJumpDaysV188(arc.worldId)])),
     bestiaryUnlocked: crewQuestDoneV188(saveSystem.data, 'ship-q-harlow') });
   const title = document.createElement('h4'); title.textContent = `${snapshot.heading} · ${snapshot.statusLabel.toUpperCase()}`;
   const parts = [title], hint = text => { const line = document.createElement('p'); line.className = 'hint'; line.textContent = text; parts.push(line); return line; };
@@ -1706,7 +1709,7 @@ function openQueensCallDialogV188() {
   const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
   queensSceneOpenV188 = true;
   const scene = openContentSceneDialogV188({ language: lang, loader: queensSceneLoaderV188, slot: QUEENS_CALL_DIALOG_V188.slot, title: QUEENS_CALL_DIALOG_V188.title[lang],
-    text: queensCallTextV188(saveSystem.data, lang, { fuel: queensJumpFuelV188() }),
+    text: queensCallTextV188(saveSystem.data, lang, { fuel: queensJumpFuelV188(), days: queensJumpDaysV188() }),
     options: [{ id: 'accept', label: QUEENS_CALL_DIALOG_V188.options.accept[lang] }, { id: 'later', label: QUEENS_CALL_DIALOG_V188.options.later[lang] }],
     onChoose: (choice) => {
       if (choice !== 'accept') return null;

@@ -426,7 +426,7 @@ export function createVoyageUiV188(deps) {
   }
 
   return Object.freeze({ nodePlacement, chartPercent, decorateMap, detailHtml, drawSystem, jumpPanelHtml, handleClick, handleHubAction, podAction, searchAction, onCrisisEnded,
-    reconcile, syncHub, hubObjective, openWatchReport, openOrbitView, openWakeCard, openLandmark, renderTitleOrbit, titleWorld, focusWorld, zoom,
+    reconcile, syncHub, hubObjective, select, openWatchReport, openOrbitView, openWakeCard, openLandmark, renderTitleOrbit, titleWorld, focusWorld, zoom,
     isOffChart: worldId => isWorldOffChartV188(save(), worldId), sectors: CHART_SECTORS_V188,
     view: () => ({ ...ensureView() }), resetView: () => { view = null; } });
 }

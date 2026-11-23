@@ -28,6 +28,7 @@ export const DEV_CATEGORIES_V188 = Object.freeze([
   { id: 'colony', fr: 'Colonie · Port-Méridien', en: 'Colony · Port-Méridien' },
   { id: 'station', fr: 'Station · Asphodèle', en: 'Station · Asphodèle' },
   { id: 'queens', fr: 'Saison des Reines', en: 'Season of Queens' },
+  { id: 'voyage', fr: 'Voyage interstellaire', en: 'Interstellar voyage' },
   { id: 'checkpoints', fr: 'Checkpoints de phase', en: 'Phase checkpoints' },
   { id: 'cinematics', fr: 'Cinématiques', en: 'Cinematics' },
   { id: 'special', fr: 'Opérations spéciales', en: 'Special operations' },
@@ -198,6 +199,22 @@ export function buildDevCatalogV188() {
   const story = /^(?:special-|station-|colony-|queens-|act5-)/;
   for (const item of CAMPAIGNS.filter(c => !story.test(c.id))) add(`campaign-${item.id}`, 'campaigns', L(`${item.name} · ${worldName(item.worldId)}`),
     mission(item.id, { worldId: item.worldId, ...(/^orig-asphodele-/.test(item.id) ? { milestone: 'stations' } : {}) }), { keywords: `${item.mode} ${item.worldId} ${item.objective || ''}` });
+  // Interstellar voyage (spec 015): the chart, the system view, the pod, each mid-route wake, the arrival and the orbit view.
+  // The three jump sequences (cin-voyage-full, -short, -wake) are listed with the cinematics.
+  const voyage = (id, label, launch, sceneId) => add(`voyage-${id}`, 'voyage', label, { milestone: 'act2', ...launch }, { sceneId: `voyage:${sceneId || id}`, keywords: 'voyage saut jump carte chart hypersommeil hypersleep' });
+  const CRYO = { deck: 0, roomId: 'cryo-bay', positionX: 4700, facing: 1 }, BRIDGE = { deck: 0, roomId: 'bridge', positionX: 470, facing: 1 };
+  voyage('map', L('Carte du ciel (secteurs, couloirs, zones fermées)', 'Star chart (sectors, lanes, closed zones)'), { kind: 'view', view: 'galaxy', voyage: { step: 'orbit' } });
+  voyage('system', L('Vue rapprochée d’un système (Zeta II Reticuli)', 'Close system view (Zeta II Reticuli)'), { kind: 'view', view: 'galaxy', voyage: { step: 'orbit', select: 'world-01-acheron-lv-426' } });
+  voyage('landmark', L('Fiche d’archive d’un repère (LV-426)', 'Landmark archive card (LV-426)'), { kind: 'view', view: 'galaxy', voyage: { step: 'orbit', open: 'landmark:lv-426' } });
+  voyage('table', L('Table de navigation (passerelle)', 'Navigation table (bridge)'), { kind: 'hub', hub: BRIDGE, voyage: { step: 'orbit' } });
+  voyage('pod', L('Saut confirmé · rejoindre le caisson', 'Jump confirmed · go to the pod'), { kind: 'hub', hub: { ...CRYO, positionX: 4400 }, voyage: { step: 'pending' } });
+  for (const [id, fr, en, hub] of [['breakdown', 'Panne du circuit de refroidissement', 'Cooling loop failure', CRYO], ['distress', 'Signal de détresse', 'Distress signal', CRYO],
+    ['pod-fault', 'Défaillance d’un caisson', 'Pod malfunction', CRYO], ['hull-breach', 'Impact sur la coque', 'Hull impact', CRYO],
+    ['stowaway', 'Passager clandestin (à trouver en baie véhicules)', 'Stowaway (to find in the vehicle bay)', { deck: 2, roomId: 'vehicle-bay', positionX: 4200, facing: -1 }],
+    ['intruder', 'Alerte de pont (crise à bord)', 'Deck alert (crisis aboard)', CRYO]])
+    voyage(`wake-${id}`, L(`Réveil en route · ${fr}`, `Mid-route wake · ${en}`), { kind: 'hub', hub, voyage: { step: `wake:${id}`, ...(['stowaway', 'intruder'].includes(id) ? {} : { open: 'wake-card' }) } });
+  voyage('arrival', L('Arrivée · réveil et rapport de veille de MU/TH/UR', 'Arrival · wake and MU/TH/UR’s watch report'), { kind: 'hub', hub: CRYO, voyage: { step: 'arrived', open: 'report' } });
+  voyage('orbit', L('Vue orbitale à l’arrivée', 'Orbit view on arrival'), { kind: 'hub', hub: CRYO, voyage: { step: 'arrived', open: 'orbit' } });
   // Shooting range
   add('range', 'range', L('Stand de tir (armes, équipement, escouade, cibles)', 'Shooting range (weapons, equipment, squad, targets)'),
     { kind: 'range', milestone: 'act2', campaignId: DEV_RANGE_CAMPAIGN_V188 }, { sceneId: 'range' });

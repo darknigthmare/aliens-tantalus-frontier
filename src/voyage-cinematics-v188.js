@@ -7,28 +7,30 @@
 import { drawBodyV188, drawTantalusGlyphV188 } from './star-map-view-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
-const shot = (seconds, scene, caption) => Object.freeze({ seconds, kind: 'voyage-shot', scene, caption });
+const shot = (seconds, scene, caption, detail) => Object.freeze({ seconds, kind: 'voyage-shot', scene, caption, detail });
 const CRYO_ROOM = '/assets/openai/hub/rooms/command-cryo.png';
 
+// Each shot has a fixed caption and a trip line (`detail`) filled from the context when the jump plays.
 const CAPTIONS = Object.freeze({
-  walk: t('TANTALUS · BAIE CRYOGÉNIQUE · {origin}', 'TANTALUS · CRYO BAY · {origin}'),
-  sleep: t('HYPERSOMMEIL · MU/TH/UR PREND LA VEILLE', 'HYPERSLEEP · MU/TH/UR TAKES THE WATCH'),
-  departure: t('DÉPART · {origin} · JOUR {depart}', 'DEPARTURE · {origin} · DAY {depart}'),
-  crossing: t('{ly} ANNÉES-LUMIÈRE · {days} JOURS', '{ly} LIGHT-YEARS · {days} DAYS'),
-  wake: t('ARRIVÉE · {destination} · JOUR {arrive}', 'ARRIVAL · {destination} · DAY {arrive}'),
-  alarm: t('RÉVEIL EN COURS DE ROUTE · JOUR {spent} DU TRAJET', 'MID-ROUTE WAKE · DAY {spent} OF THE TRIP')
+  walk: t('TANTALUS · BAIE CRYOGÉNIQUE', 'TANTALUS · CRYO BAY'), sleep: t('HYPERSOMMEIL · MU/TH/UR PREND LA VEILLE', 'HYPERSLEEP · MU/TH/UR TAKES THE WATCH'),
+  departure: t('DÉPART', 'DEPARTURE'), crossing: t('TRAVERSÉE', 'CROSSING'), wake: t('ARRIVÉE', 'ARRIVAL'), alarm: t('RÉVEIL EN COURS DE ROUTE', 'MID-ROUTE WAKE')
+});
+const DETAILS = Object.freeze({
+  walk: t('ORBITE DE {origin}', 'ORBIT OF {origin}'), departure: t('{origin} · JOUR {depart}', '{origin} · DAY {depart}'),
+  crossing: t('{ly} ANNÉES-LUMIÈRE · {days} JOURS', '{ly} LIGHT-YEARS · {days} DAYS'), wake: t('{destination} · JOUR {arrive}', '{destination} · DAY {arrive}'),
+  alarm: t('JOUR {spent} DU TRAJET', 'DAY {spent} OF THE TRIP')
 });
 export const VOYAGE_CINEMATICS_V188 = Object.freeze({
   // Full sequence (≈ 34 s).
   'cin-voyage-full': Object.freeze({ id: 'cin-voyage-full', title: t('Le saut', 'The jump'), music: null, shots: Object.freeze([
-    shot(7, 'pods-walk', CAPTIONS.walk), shot(6, 'hypersleep', CAPTIONS.sleep), shot(7, 'departure', CAPTIONS.departure),
-    shot(8, 'crossing', CAPTIONS.crossing), shot(6, 'wake', CAPTIONS.wake)]) }),
+    shot(7, 'pods-walk', CAPTIONS.walk, DETAILS.walk), shot(6, 'hypersleep', CAPTIONS.sleep), shot(7, 'departure', CAPTIONS.departure, DETAILS.departure),
+    shot(8, 'crossing', CAPTIONS.crossing, DETAILS.crossing), shot(6, 'wake', CAPTIONS.wake, DETAILS.wake)]) }),
   // Short sequence (≈ 8 s).
   'cin-voyage-short': Object.freeze({ id: 'cin-voyage-short', title: t('Le saut (court)', 'The jump (short)'), music: null, shots: Object.freeze([
-    shot(4, 'crossing', CAPTIONS.crossing), shot(4, 'wake', CAPTIONS.wake)]) }),
+    shot(4, 'crossing', CAPTIONS.crossing, DETAILS.crossing), shot(4, 'wake', CAPTIONS.wake, DETAILS.wake)]) }),
   // The first half of a trip cut by a mid-route wake (≈ 10 s).
   'cin-voyage-wake': Object.freeze({ id: 'cin-voyage-wake', title: t('Réveil en cours de route', 'Mid-route wake'), music: null, shots: Object.freeze([
-    shot(3, 'hypersleep', CAPTIONS.sleep), shot(3, 'crossing', CAPTIONS.crossing), shot(4, 'alarm-wake', CAPTIONS.alarm)]) })
+    shot(3, 'hypersleep', CAPTIONS.sleep), shot(3, 'crossing', CAPTIONS.crossing, DETAILS.crossing), shot(4, 'alarm-wake', CAPTIONS.alarm, DETAILS.alarm)]) })
 });
 export const VOYAGE_CINEMATIC_IDS_V188 = Object.freeze(Object.keys(VOYAGE_CINEMATICS_V188));
 /** Named placeholder slots of each shot (no dedicated file behind any of them yet). */
@@ -115,6 +117,8 @@ export function drawVoyageShotV188(ctx, current, { images = {}, local = 0, progr
     }
     default: return false;
   }
-  if (current.caption) caption(fill(current.caption[lang === 'en' ? 'en' : 'fr'], trip), 656);
+  const language = lang === 'en' ? 'en' : 'fr';
+  if (current.caption) caption(current.caption[language], 656);
+  if (current.detail && context?.voyage) caption(fill(current.detail[language], trip), 60); // the trip line, in the upper band
   return true;
 }

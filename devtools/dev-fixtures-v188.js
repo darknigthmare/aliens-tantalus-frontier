@@ -44,6 +44,8 @@ import { boardAsphodeleV188, bringRelayOnlineV188, gruePactPendingV188, chooseGr
 import { getCommandMissionsV110 } from '../src/player-surfaces-v110.js';
 import { prepareJumpV116, confirmJumpV115, JUMP_CHARGE_MS_V116 } from '../src/galaxy-jump-v115.js';
 import { startConfrontationV188 } from '../src/confrontation-v188.js';
+import { getShipWorldIdV116 } from '../src/galaxy-jump-v115.js';
+import { confirmVoyageV188, departVoyageV188, arriveVoyageV188, finalizeArrivalV188, bindWakeCrisisV188, completeWakeAboardV188, wakeEventV188 } from '../src/voyage-v188.js';
 
 export const DEV_FIXTURE_SCHEMA_V188 = 188;
 export const DEV_LETHE_WORLD_V188 = 'world-05-lethe';
@@ -371,6 +373,37 @@ function queensArc(save, ledger, arc, choices, egg) {
 }
 
 /** Builds the save for a launch descriptor (see dev-catalog-v188.js). */
+// —— Interstellar voyage (spec 015): the steps go through the voyage rules (confirm, pod, arrival). ——
+// Declared injections: the fuel is topped up; a mid-route wake is forced by `voyageV188.forceWake` (the field the
+// rules read for this purpose); the world simulation of the days of travel is not run (the summary shows no change).
+function voyageStep(save, ledger, step) {
+  if (!step || step === 'orbit') return;
+  const origin = getShipWorldIdV116(save), destination = world(origin === DEV_LETHE_WORLD_V188 ? 'world-08-pioneer-station' : DEV_LETHE_WORLD_V188);
+  save.galaxy.resources.fuel = Math.max(save.galaxy.resources.fuel, 40); ledger.injections.add('jump-fuel-topped-up');
+  if (!save.galaxy.unlockedWorldIds.includes(destination.id)) { save.galaxy.unlockedWorldIds.push(destination.id); ledger.injections.add('world-route-opened'); }
+  confirmVoyageV188(save, destination, WORLDS);
+  if (step === 'pending') return;
+  const wakeId = step.startsWith('wake:') ? step.slice(5) : null;
+  if (wakeId) {
+    if (!wakeEventV188(wakeId)) throw new Error(`fixture: unknown wake ${wakeId}`);
+    save.voyageV188.forceWake = wakeId; ledger.injections.add('voyage-wake-forced');
+  }
+  const departed = departVoyageV188(save, WORLDS);
+  ledger.injections.add('voyage-world-simulation-skipped');
+  if (wakeId) {
+    if (departed.status !== 'wake' || departed.wakeId !== wakeId) throw new Error(`fixture: wake ${wakeId} did not start (${departed.status})`);
+    if (wakeId === 'intruder') { // the hub's own crisis, as the application starts it
+      const crisis = createHubCrisis(save, { kind: 'synthetic', force: true });
+      if (crisis?.id && save.hub.activeCrisis?.id === crisis.id) { save.hub.activeCrisis.count = 1; bindWakeCrisisV188(save, crisis.id); } else completeWakeAboardV188(save);
+    }
+    return;
+  }
+  if (departed.status !== 'asleep') throw new Error(`fixture: the crew did not go under (${departed.status})`);
+  const settlement = arriveVoyageV188(save, WORLDS, DEV_NOW_V188);
+  if (settlement.status !== 'arrived') throw new Error(`fixture: arrival refused (${(settlement.reasons || []).join(', ')})`);
+  finalizeArrivalV188(save, { messages: 0 });
+}
+
 export function buildDevSaveV188(launch, options = {}) {
   const ledger = { completed: [], injections: new Set() };
   const choices = launch.choices || {};
@@ -409,6 +442,7 @@ export function buildDevSaveV188(launch, options = {}) {
     save.asphodeleHubV188 = { ...save.asphodeleHubV188, roomId: room.id, x: Math.max(24, room.doors[0].x - 22), z: 0,
       visited: [...new Set([...(save.asphodeleHubV188.visited || []), room.id])] };
   }
+  if (launch.voyage) voyageStep(save, ledger, launch.voyage.step);
   if (launch.hub) {
     Object.assign(save.hub, launch.hub, { visited: [...new Set([...save.hub.visited, launch.hub.roomId])] });
   }

@@ -99,6 +99,17 @@ async function jumpToPhase(engine, phase) {
 }
 function closeSceneDialogs() { /* Story dialogs stay: an entry targeting them expects them open. */ }
 
+// Spec 015: a voyage entry may select a world on the chart or open one of the voyage dialogs once landed.
+async function openVoyageStep(launch) {
+  const step = launch.voyage; if (!step?.open && !step?.select) return;
+  const voyage = await waitFor(() => globalThis.__ATF_VOYAGE_V188__?.ui, { label: 'voyage hook' });
+  if (step.select) voyage.select(step.select);
+  if (step.open === 'wake-card') voyage.openWakeCard();
+  else if (step.open === 'report') voyage.openWatchReport({ thenOrbit: true });
+  else if (step.open === 'orbit') voyage.openOrbitView();
+  else if (String(step.open).startsWith('landmark:')) voyage.openLandmark(String(step.open).slice(9));
+}
+
 async function runLaunch() {
   const launch = state.launch;
   if (!launch) return;
@@ -128,12 +139,12 @@ async function runLaunch() {
     if (activeView() !== 'hub') api.showView('hub');
     await waitFor(() => activeView() === 'hub' && api.hubEngine.running, { label: 'hub' });
     const hub = api.hubEngine, room = hub.isAsphodeleV188?.() ? hub.currentRoom?.()?.id : hub.currentRoom?.()?.id;
-    state.landed = launch.asphodele ? `asphodele:${room}` : `hub:${room}`; return;
+    state.landed = launch.asphodele ? `asphodele:${room}` : `hub:${room}`; await openVoyageStep(launch); return;
   }
   if (launch.kind === 'view') {
     if (launch.view === 'xenotrials') globalThis.__ATF_XENO_TRIALS_V96__?.open(); else api.showView(launch.view);
     await waitFor(() => activeView() === launch.view, { label: `view ${launch.view}` });
-    state.landed = `view:${launch.view}`; return;
+    state.landed = `view:${launch.view}`; await openVoyageStep(launch); return;
   }
   if (launch.kind === 'cinematic') {
     const story = await waitFor(() => globalThis.__ATF_STORY_V188__, { label: 'story hook' });
