@@ -91,6 +91,9 @@ export async function startDevRangeV188({ engine, api, session, log }) {
     if (!base) throw new Error('range: no captured start options');
     const weapon = tunedWeapon(range.weaponId);
     const equipment = range.equipmentIds.map(tunedEquipment).filter(Boolean);
+    // The engine clock restarts at 0 with the level: an auto-fire deadline of the previous level (an absolute
+    // engine time) would otherwise keep the trigger held for the first seconds of the new one.
+    range.autoFireUntil = 0;
     engine.stop();
     engine.start({ ...base, weapon, equipment: equipment.length ? equipment : base.equipment, resumeState: null, insertionHandoverV188: null,
       experimentalPhysicalMagazinesV167: range.physicalMagazines, userEquipmentV95: null });
