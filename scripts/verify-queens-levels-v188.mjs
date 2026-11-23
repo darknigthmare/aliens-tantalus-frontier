@@ -16,7 +16,7 @@ import { buildMissionLevelV52 } from '../src/mission-levels-v52.js';
 import { EN_CATALOG_V185, EN_PATTERNS_V185 } from '../src/i18n-en-catalog-v185.js';
 import { QUEENS_LEVEL_IDS_V188, QUEENS_LEVEL_PHASES_V188, QUEENS_LEVEL_RULES_V188 as R, QUEENS_LEVEL_TEXT_V188, QUEENS_LEVEL_UI_V188, QUEENS_ZONE_LABELS_V188,
   QUEENS_EYRIE_DEPTH_ID_V188, isQueensLevelCampaignV188, queensEchoSidesV188, queensEchoContactsV188, stepQueensVibrationV188, stepQueensNoiseV188,
-  queensNoiseCrossingsV188, queensShotNoiseV188, queensAccessV188, queensZoneLabelV188, queensLevelPhaseIdsV188 } from '../src/queens-mission-levels-v188.js';
+  queensNoiseCrossingsV188, queensShotNoiseV188, queensAccessV188, queensZoneLabelV188, queensLevelPhaseIdsV188, QUEENS_LEVEL_CASTES_V188, QUEENS_LEVEL_CASTE_IDS_V188 } from '../src/queens-mission-levels-v188.js';
 import { QUEENS_LEVEL_ART_SLOTS_V188, QUEENS_LEVEL_ART_FILES_PRESENT_V188, drawQueensLevelSlotV188 } from '../src/queens-level-art-v188.js';
 import { queensRouteDeckV188, queensRouteOfV188 } from '../src/queens-level-places-v188.js';
 import { QUEENS_ARC2_MISSIONS_V188, QUEENS_ARC3_MISSIONS_V188, queensEncounterIdsV188 } from '../src/side-campaign-queens-v188.js';
@@ -73,6 +73,7 @@ test('queens levels: data, ids, objectives and guards', () => {
   assert.deepEqual(queensEncounterIdsV188('queens-2-2-sol'), ['enemy-004-drone-big-chap', 'enemy-009-crusher', 'enemy-016-burster']);
   assert.ok(['enemy-006-runner', 'enemy-010-spitter', 'enemy-008-queen'].every(id => queensEncounterIdsV188('queens-2-4-aire').includes(id)));
   assert.deepEqual(queensEncounterIdsV188('queens-3-1-peau'), ['enemy-004-drone-big-chap', 'enemy-007-praetorian']);
+  for (const id of QUEENS_LEVEL_IDS_V188) for (const kind of QUEENS_LEVEL_CASTES_V188[id]) assert.ok(queensEncounterIdsV188(id).includes(QUEENS_LEVEL_CASTE_IDS_V188[kind]), `${id}: ${kind} is of its lineage`);
 });
 
 test('queens levels: pure rules (echo sides and contacts, vibration gauge, noise level and thresholds)', () => {
@@ -215,18 +216,21 @@ test('2.2 « Le sol qui s’ouvre »: slabs, vibration gauge, breach under the c
   // The convoy only rolls with its escort.
   const x0 = pr().convoy.x; on(x0 + 60); tick(engine, 2); assert.ok(Math.abs(pr().convoy.x - x0 - 2 * R.ground.speed) < 2);
   on(x0 + 1200); tick(engine, 2); assert.ok(Math.abs(pr().convoy.x - x0 - 2 * R.ground.speed) < 2, 'too far: it waits'); assert.ok(engine.queensHudLinesV188().includes(UI('hudEscort')));
+  on(pr().convoy.x + 60, 'ridge'); tick(engine, 1); assert.ok(Math.abs(pr().convoy.x - x0 - 2 * R.ground.speed) < 2, 'an escort on the ledges above does not count');
+  // Injection: the marine walks beside the hauler, the squad's own soft-rock clock cleared (it is tested further down).
+  const escort = () => { engine.queensLevelV188.runtime.softClock = 0; on(pr().convoy.x + 100); };
   // Inside the insertion safe zone nothing rises.
   on(pr().convoy.x); assert.ok(pr().convoy.x < places.safeUntil); tick(engine, 1); assert.equal(pr().vibration, 0);
   // Injection: the convoy is on soft rock beyond the safe zone. Rolling raises the gauge; halting holds it.
-  const soft = places.slabs[1].x1 + 60; pr().convoy.x = soft; on(soft + 300, 'ridge'); tick(engine, 2);
+  const soft = places.slabs[1].x1 + 60; pr().convoy.x = soft; escort(); tick(engine, 2);
   assert.ok(pr().vibration > .15 && pr().vibration < .25); assert.equal(engine.queensHudLinesV188()[1], UI('hudSoft'));
   on(pr().convoy.x); assert.equal(engine.getInteractionPrompt(), UI('haltConvoy')); use(); assert.equal(pr().convoy.moving, false);
-  on(pr().convoy.x + 300, 'ridge'); const held = pr().vibration; tick(engine, 2); assert.equal(pr().vibration, held, 'halted on soft rock: the gauge holds');
+  escort(); const held = pr().vibration; tick(engine, 2); assert.equal(pr().vibration, held, 'halted on soft rock: the gauge holds');
   // Injection: halted on a slab, the gauge drops.
   pr().convoy.x = (places.slabs[2].x0 + places.slabs[2].x1) / 2; tick(engine, 1);
   assert.ok(pr().vibration < held - .2); assert.equal(engine.queensHudLinesV188()[1], UI('hudSlab'));
   // Injection: gauge almost full on soft rock, far from a slab → warning, then the breach opens under the hauler.
-  pr().convoy.x = places.slabs[2].x1 + 200; pr().vibration = .995; pr().convoy.moving = true; tick(engine, .3);
+  pr().convoy.x = places.slabs[2].x1 + 200; pr().vibration = .995; pr().convoy.moving = true; escort(); tick(engine, .3);
   assert.deepEqual(engine.getSnapshot().queensLevelV188.tremors.map(entry => entry.target), ['convoy']);
   assert.equal(engine.queensLevelV188.message.text, TX('tremorConvoy'));
   tick(engine, R.ground.warnSeconds);
@@ -237,7 +241,7 @@ test('2.2 « Le sol qui s’ouvre »: slabs, vibration gauge, breach under the c
   assert.ok(out.every(enemy => ['drone', 'burster', 'crusher'].includes(enemy.queensKindV188)), 'burrowing lineage');
   run.clear();
   // Injection: gauge almost full just before a slab → the hauler reaches the slab in time, the slab holds.
-  pr().convoy.x = places.slabs[3].x0 - 60; pr().vibration = .995; pr().convoy.moving = true; on(pr().convoy.x + 300, 'ridge'); tick(engine, .3 + R.ground.warnSeconds);
+  pr().convoy.x = places.slabs[3].x0 - 60; pr().vibration = .995; pr().convoy.moving = true; escort(); tick(engine, .3 + R.ground.warnSeconds);
   assert.equal(pr().slabSaves, 1); assert.equal(pr().convoy.integrity, R.ground.integrity - 1); assert.equal(run.spawned().length, 0);
   tick(engine, 1);
   assert.equal(run.phase(), 'gorge', 'the fourth slab is the halfway point'); assert.equal(engine.checkpoint.id, 'queens-2-2-sol-gorge');
@@ -268,7 +272,7 @@ test('2.2: a convoy that loses its three plates is lost', async () => {
   on(places.lead.x); use();
   for (let hit = 0; hit < R.ground.integrity; hit += 1) {
     // Injection: gauge full on soft rock, three times.
-    run.clear(); pr().convoy.x = places.slabs[1].x1 + 200 + hit * 10; pr().vibration = 1; pr().convoy.moving = true; on(pr().convoy.x + 300, 'ridge'); tick(engine, R.ground.warnSeconds + .3);
+    run.clear(); pr().convoy.x = places.slabs[1].x1 + 200 + hit * 10; pr().vibration = 1; pr().convoy.moving = true; engine.queensLevelV188.runtime.softClock = 0; on(pr().convoy.x + 100); tick(engine, R.ground.warnSeconds + .3);
   }
   assert.equal(pr().convoy.integrity, 0); assert.equal(engine.mission.state, 'failed');
 });
@@ -463,6 +467,8 @@ test('queens levels: one checkpoint per phase on a real floor; resume and retry 
       }
     }
     assert.equal(engine.advanceQueensPhaseV188(), false);
+    // A checkpoint of the template does not replace the level's.
+    const kept = engine.checkpoint.id; engine.setCheckpoint('extraction-walkway', 4000, 300); assert.equal(engine.checkpoint.id, kept);
   }
   // Retry: progress made inside a phase is dropped, the phase starts again.
   const run = await level('queens-2-2-sol'), { engine, places, on, use } = run, pr = run.progress;

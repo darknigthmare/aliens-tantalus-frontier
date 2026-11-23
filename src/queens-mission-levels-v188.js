@@ -53,7 +53,7 @@ export const QUEENS_LEVEL_RULES_V188 = Object.freeze({
   holds: Object.freeze({ nest: 4, registry: 5, hatch: 5, resin: 5, power: 5, registers: 5 }),
   echo: Object.freeze({ alerts: 3, firstQuiet: 3, quietSeconds: 6, approachSeconds: 14, startDistance: 860, endDistance: 520, echoDistance: 640,
     fullWave: 4, thinnedWave: 2, digSeconds: 6, spawnEvery: 1.2 }),
-  ground: Object.freeze({ speed: 60, escortRadius: 420, fillSeconds: 10, drainSeconds: 4, warnSeconds: 2.5, integrity: 3, breachRadius: 90, damage: 18,
+  ground: Object.freeze({ speed: 60, escortRadius: 420, escortHeight: 150, fillSeconds: 10, drainSeconds: 4, warnSeconds: 2.5, integrity: 3, breachRadius: 90, damage: 18,
     squadSoftSeconds: 6, convoyBurrowers: 2, squadBurrowers: 1 }),
   eyrie: Object.freeze({ pulses: 2, gustEvery: 14, gustWarn: 2, gustSeconds: 3, gustPush: 150, fallDamage: 20, fallDrop: 90, diveSeconds: 1.6, diveHeight: 300, diveRun: 260 }),
   noise: Object.freeze({ max: 100, shot: 14, shotRadius: 780, runPerSecond: 7, runSpeed: 150, cutPerSecond: 6, membrane: 25, quietAfter: 1.5, decayPerSecond: 5,
@@ -62,6 +62,13 @@ export const QUEENS_LEVEL_RULES_V188 = Object.freeze({
 const R = QUEENS_LEVEL_RULES_V188;
 const SOURCES = Object.freeze({ drone: 'enemy-004-drone-big-chap', crusher: 'enemy-009-crusher', burster: 'enemy-016-burster', runner: 'enemy-006-runner',
   spitter: 'enemy-010-spitter', queen: 'enemy-008-queen', praetorian: 'enemy-007-praetorian' });
+export const QUEENS_LEVEL_CASTE_IDS_V188 = SOURCES;
+/** The castes each level spawns: all of them belong to the lineage roster the app hands to the engine (§14.3). */
+export const QUEENS_LEVEL_CASTES_V188 = Object.freeze({
+  'queens-2-1-relais': Object.freeze(['drone', 'runner', 'spitter']), 'queens-2-2-sol': Object.freeze(['drone', 'burster', 'crusher']),
+  'queens-2-4-aire': Object.freeze(['runner', 'spitter', 'queen']), 'queens-2-5-carte': Object.freeze(['drone', 'runner', 'spitter', 'burster']),
+  'queens-3-1-peau': Object.freeze(['drone', 'praetorian']), 'queens-3-2-ombelle': Object.freeze(['drone', 'praetorian'])
+});
 const t = (fr, en) => Object.freeze({ fr, en });
 const fill = (text, ...values) => values.reduce((out, value, index) => out.replace(`{${index}}`, String(value)), text);
 
@@ -312,7 +319,7 @@ export function withQueensMissionLevelsV188(Base) {
       if (!places) return result;
       const progress = initialProgress(campaignId, places, options.seed);
       this.queensLevelV188 = { schema: 188, campaignId, places, phase: 0, progress, snapshot: null, checkpointId: null, runtime: this.queensFreshRuntimeV188(),
-        noise: NOISE_LEVELS.includes(campaignId) ? this.queensFreshNoiseV188() : null, message: null, lastHitAt: -Infinity, barredEdges: [], heldLadders: [], barriers: [] };
+        noise: NOISE_LEVELS.includes(campaignId) ? this.queensFreshNoiseV188() : null, message: null, queued: [], lastHitAt: -Infinity, barredEdges: [], heldLadders: [], barriers: [] };
       this.prepareQueensLevelV188(campaignId, places);
       const saved = this.lastResumeResult?.applied ? options.resumeState?.queensLevelV188 : null;
       if (saved && saved.campaignId === campaignId && saved.schema === 188 && Number.isInteger(saved.phase) && saved.progress) {
@@ -505,6 +512,12 @@ export function withQueensMissionLevelsV188(Base) {
       this.enterQueensPhaseV188(ids[level.phase]);
       return true;
     }
+    /** One checkpoint per phase: the checkpoints of the template (walkways, generator, extraction walkway) give way to the level's. */
+    setCheckpoint(id, x, y) {
+      const level = this.queensLevelV188;
+      if (level && !String(id).startsWith(`${level.campaignId}-`)) { this.onEvent?.({ type: 'queens-template-checkpoint-ignored-v188', checkpoint: id }); return; }
+      return super.setCheckpoint(id, x, y);
+    }
     captureResumeState() {
       const state = super.captureResumeState(), level = this.queensLevelV188;
       if (!level?.snapshot) return state;
@@ -601,7 +614,7 @@ export function withQueensMissionLevelsV188(Base) {
       if (this.mission?.state !== 'active') return result;
       const dt = Math.min(.1, Math.max(0, Number(delta) || 0));
       level.runtime.phaseElapsed += dt;
-      if (level.message && (level.message.until -= dt) <= 0) level.message = null;
+      if (level.message && (level.message.until -= dt) <= 0) level.message = level.queued.shift() || null;
       switch (level.campaignId) {
         case 'queens-2-1-relais': this.updateQueensRelayV188(dt); break;
         case 'queens-2-2-sol': this.updateQueensGroundV188(dt); break;
@@ -663,7 +676,12 @@ export function withQueensMissionLevelsV188(Base) {
       if (step.progress >= 1) { level.runtime.holding = null; return true; }
       return false;
     }
-    queensMessageV188(text, seconds = 4) { if (this.queensLevelV188) this.queensLevelV188.message = { text, until: seconds }; this.pushCaption?.('mission', text); }
+    /** A line of the level; `after` queues it behind the line on screen instead of replacing it. */
+    queensMessageV188(text, seconds = 4, { after = false } = {}) {
+      const level = this.queensLevelV188;
+      if (level && after && level.message) level.queued.push({ text, until: seconds }); else if (level) { level.message = { text, until: seconds }; level.queued = []; }
+      this.pushCaption?.('mission', text);
+    }
     queensFloorAtV188(x, route = 'surface') { return queensRouteDeckV188(this, route)?.floorAt(x) ?? this.queensLevelV188?.places.dropY ?? 480; }
 
     // —— 2.1 « Relais Gorge-Seize »: the echoes ——
@@ -720,7 +738,9 @@ export function withQueensMissionLevelsV188(Base) {
       const level = this.queensLevelV188, pr = level.progress, p = level.places, phase = this.queensPhaseIdV188(), rules = R.ground, runtime = level.runtime, convoy = pr.convoy;
       if (phase !== 'crossing' && phase !== 'gorge') return;
       const marines = this.queensMarinesV188(), target = phase === 'crossing' ? p.midway : p.town;
-      const escorted = marines.some(actor => Math.abs(centre(actor) - convoy.x) <= rules.escortRadius);
+      // The escort walks the road with the hauler: within reach of it, and on the canyon floor (not on the ledges above it).
+      const road = this.queensFloorAtV188(convoy.x);
+      const escorted = marines.some(actor => Math.abs(centre(actor) - convoy.x) <= rules.escortRadius && Math.abs(feet(actor) - road) <= rules.escortHeight);
       const rolling = convoy.moving && escorted && convoy.x < target;
       runtime.escorted = escorted;
       if (rolling) convoy.x = Math.min(target, convoy.x + rules.speed * dt);
@@ -982,7 +1002,7 @@ export function withQueensMissionLevelsV188(Base) {
         const id = key.split(':')[1]; pr.journals[id] = true;
         if (this.inventory) this.inventory.intel = (Number(this.inventory.intel) || 0) + 1;
         done(TX({ lab: 'journalLab', manifest: 'journalManifest', coldroom: 'journalColdroom' }[id]), 7);
-        if (Object.values(pr.journals).every(Boolean)) { this.queensMessageV188(TX('journalsDone'), 6); this.advanceQueensPhaseV188(); }
+        if (Object.values(pr.journals).every(Boolean)) { this.queensMessageV188(TX('journalsDone'), 6, { after: true }); this.advanceQueensPhaseV188(); }
         return true;
       }
       return false;
@@ -1155,12 +1175,12 @@ export function withQueensMissionLevelsV188(Base) {
         }
         // Gauges of the set pieces: noise (thresholds marked), vibrations.
         if (level.noise) {
-          const share = level.noise.level / R.noise.max; bar(150, share, share >= .7 ? '#e15b4f' : share >= .4 ? '#e0a33a' : '#7dff9a');
-          ctx.fillStyle = '#d8e6d8'; for (const key of ['stir', 'wake']) ctx.fillRect(490 + 300 * R.noise[key] / R.noise.max, 147, 2, 16);
+          const share = level.noise.level / R.noise.max; bar(250, share, share >= .7 ? '#e15b4f' : share >= .4 ? '#e0a33a' : '#7dff9a');
+          ctx.fillStyle = '#d8e6d8'; for (const key of ['stir', 'wake']) ctx.fillRect(490 + 300 * R.noise[key] / R.noise.max, 247, 2, 16);
         }
-        if (level.campaignId === 'queens-2-2-sol' && ['crossing', 'gorge'].includes(this.queensPhaseIdV188())) bar(150, level.progress.vibration, level.progress.vibration >= .7 ? '#e15b4f' : '#e0a33a');
+        if (level.campaignId === 'queens-2-2-sol' && ['crossing', 'gorge'].includes(this.queensPhaseIdV188())) bar(250, level.progress.vibration, level.progress.vibration >= .7 ? '#e15b4f' : '#e0a33a');
         ctx.font = '700 12px monospace';
-        this.queensHudLinesV188().slice(1).forEach((line, index) => { ctx.fillStyle = '#e2d6a8'; ctx.fillText(line, 640, 190 + index * 16); });
+        this.queensHudLinesV188().slice(1).forEach((line, index) => { ctx.fillStyle = '#e2d6a8'; ctx.fillText(line, 640, 282 + index * 16); });
         if (level.message) {
           ctx.font = '14px sans-serif'; const width = Math.min(1180, (ctx.measureText?.(level.message.text)?.width || level.message.text.length * 7) + 40);
           ctx.fillStyle = 'rgba(4,12,9,.82)'; ctx.fillRect(640 - width / 2, 600, width, 28);

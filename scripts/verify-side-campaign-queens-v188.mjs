@@ -9,6 +9,7 @@
 // Injections are declared where used: the ship's orbit, the fuel stock, the operation results
 // (`applyQueensOperationResultV188` called as `finalizeOperation` calls it after a resolved success),
 // the Grue pact flag, and the hub crisis events (`crisis:resolved`, `crisis:player-down`) the hub emits.
+import { isQueensLevelCampaignV188, QUEENS_LEVEL_CASTES_V188, QUEENS_LEVEL_CASTE_IDS_V188 } from '../src/queens-mission-levels-v188.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -664,7 +665,15 @@ test('encounters: each mission meets its lineage only, admissibility before gene
     const campaign = campaignOf(id), world = worlds[campaign.queensArcV188], missionLevel = buildMissionLevelV52({ campaign, world, levelSeeds: LEVEL_SEEDS });
     const run = await fixture({ campaign, seed: 7, keepEnemies: true, options: { world, missionLevel, enemyCatalog: queensEncounterCatalogV188(id, ENEMIES) } });
     const allowed = queensEncounterCatalogV188(id, ENEMIES).map(enemy => enemy.id), spawned = run.engine.spawnedEnemiesV188;
-    assert.ok(spawned.length > 0, `${id}: enemies spawned`);
+    if (isQueensLevelCampaignV188(id)) {
+      // Dedicated levels (spec 011, T106; verify-queens-levels-v188.mjs): the template roster gives way to the level's own
+      // spawns, whose castes all resolve inside the lineage roster.
+      assert.ok(run.engine.queensLevelV188, `${id}: dedicated level`);
+      for (const kind of QUEENS_LEVEL_CASTES_V188[id]) {
+        assert.equal(run.engine.queensEnemySourceV188(kind).id, QUEENS_LEVEL_CASTE_IDS_V188[kind], `${id}: ${kind}`);
+        assert.ok(allowed.includes(QUEENS_LEVEL_CASTE_IDS_V188[kind]), `${id}: ${kind} is of the lineage`);
+      }
+    } else assert.ok(spawned.length > 0, `${id}: enemies spawned`);
     for (const enemy of spawned) assert.ok(allowed.includes(String(enemy.id).split(':')[0]), `${id}: ${enemy.id} ${enemy.name} is of the lineage`);
     assert.equal(run.engine.mission.state, 'active');
   }
