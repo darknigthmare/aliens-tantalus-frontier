@@ -989,3 +989,17 @@ Le stock de départ (64) couvre exactement les 16 sorties de la ligne principale
 - **C.** Garder : le marché d'Asphodèle est la source prévue.
 
 Aucune de ces décisions ne certifie une fidélité « 1:1 ».
+
+## Niveaux dédiés de « La Saison des Reines », arcs 2 et 3 (2026-11-23, spec 011 T106) — valeurs par défaut appliquées
+
+Décisions du propriétaire appliquées telles quelles : la crise de l'œuf reste une seule créature ; un combat de crise perdu se termine par des dégâts au vaisseau (inchangé) ; échelle des créatures (Warrior 118 px, Reine 245 px, marine 44 × 92, 1 m = 51 px) ; art en primitives Canvas derrière des emplacements nommés, sans génération d'image.
+
+Questions ouvertes, avec la valeur appliquée en attendant :
+
+- **QR-1. Brèche sous l'escouade (2.2).** La zone sûre de 900 px interdit une apparition près d'un marine ; la bible demande que le sol s'ouvre sous les pieds. Appliqué : exception pour ce seul niveau, avec 2,5 s d'avertissement, 4 s de grâce pour ce qui sort, et aucune brèche à moins de 900 px du point de pose. À confirmer ou à remplacer par une sortie à distance.
+- **QR-2. Reine volante (2.4).** Appliqué : la caste royale du catalogue, qui s'abat une fois sur l'aire puis se bat au sol dans la section en profondeur. Un combat contre une Reine en vol demande un boss propre (hors de ce lot).
+- **QR-3. Alerte de TR-0 (3.1, 3.2).** Appliqué : l'alerte ne fait jamais échouer la mission ; elle amène un Praetorian et des vagues tant que le bruit ne retombe pas. Une alerte qui fermerait la mission est possible si vous la préférez.
+- **QR-4. M577.** Appliqué : l'escouade est à pied dans les six niveaux (tour relais, route des mineurs, aiguille, croûte). À confirmer pour 2.2, dont l'objectif de base est une escorte de convoi.
+- **QR-5. Résultats des niveaux.** Lectures justes (2.1), plaques du convoi (2.2), chutes (2.4), pic de bruit (3.x) sont comptés mais ne changent ni récompense ni compte rendu. À décider.
+- **QR-6. Biomes d'Echo Basin (T111).** Non modifiés : le monde généré porte encore `cryogenic` / `reactor`, et la ligne de zone du HUD affiche « cryogénie » dans les canyons. Correction à valider, comme au §22.17.
+
