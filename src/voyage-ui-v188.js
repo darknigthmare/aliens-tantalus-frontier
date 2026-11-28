@@ -72,7 +72,7 @@ export function createVoyageUiV188(deps) {
     const map = byId('star-map'); if (!map) return;
     const { W, H } = mapSize(), current = ensureView();
     for (const node of map.querySelectorAll('.world-node')) { const world = worldOf(node.dataset.worldId); if (!world) continue; const p = nodePlacement(world); node.style.left = `${p.left}%`; node.style.top = `${p.top}%`; }
-    for (const node of map.querySelectorAll('[data-landmark-v188]')) { const mark = CHART_LANDMARKS_V188.find(entry => entry.id === node.dataset.landmarkV188); if (!mark) continue;
+    for (const node of map.querySelectorAll('.landmark-node-v188[data-landmark-v188]')) { const mark = CHART_LANDMARKS_V188.find(entry => entry.id === node.dataset.landmarkV188); if (!mark) continue;
       const at = chartToScreenV188(current, W, H, mark.x, mark.y); node.style.left = `${(at.x + mark.pin[0]) / W * 100}%`; node.style.top = `${(at.y + mark.pin[1]) / H * 100}%`; }
   }
   const changed = () => { placeNodes(); drawChart(); };
@@ -84,6 +84,9 @@ export function createVoyageUiV188(deps) {
     const marks = CHART_LANDMARKS_V188.map(mark => `<button type="button" class="landmark-node-v188" data-landmark-v188="${mark.id}" title="${escapeHtml(mark.name)} · ${labels.archive}" aria-label="${escapeHtml(mark.name)} · ${labels.archive}"><span>${escapeHtml(mark.name)}</span></button>`).join('');
     map.insertAdjacentHTML('afterbegin', `<canvas class="star-chart-canvas-v188" data-star-chart-v188 data-art-slot-v188="${VOYAGE_ART_SLOTS_V188.chart}" aria-hidden="true"></canvas>`);
     map.insertAdjacentHTML('beforeend', `${marks}<div class="chart-controls-v188" role="group" aria-label="${en() ? 'Chart view' : 'Vue de la carte'}"><button type="button" class="button compact" data-chart-zoom-v188="in" aria-label="${labels.zoomIn}">+</button><button type="button" class="button compact" data-chart-zoom-v188="out" aria-label="${labels.zoomOut}">−</button><button type="button" class="button compact" data-chart-zoom-v188="fit">${labels.fit}</button><button type="button" class="button compact" data-chart-zoom-v188="sector">${labels.sector}</button></div><p class="chart-help-v188">${labels.help}</p>`);
+    // Phones hide the pins with the chart canvas: the same archive cards stay one tap away in a strip under the map.
+    map.parentElement?.querySelector?.('[data-chart-archives-v188]')?.remove();
+    map.insertAdjacentHTML('afterend', `<nav class="chart-archives-v188" data-chart-archives-v188 aria-label="${en() ? 'Franchise landmarks: archive cards, not visitable' : 'Repères de la franchise : fiches d’archive, non visitables'}"><p class="eyebrow">${en() ? 'LANDMARKS · ARCHIVES' : 'REPÈRES · ARCHIVES'}</p>${CHART_LANDMARKS_V188.map(mark => `<button type="button" class="button compact" data-landmark-v188="${mark.id}" aria-label="${escapeHtml(mark.name)} · ${labels.archive}">${escapeHtml(mark.name)}</button>`).join('')}</nav>`);
     map.tabIndex = 0;
     if (boundHost !== map) { unbind?.(); boundHost = map; unbind = bindChartInputV188(map, { view: ensureView, size: mapSize, changed }); }
     placeNodes(); drawChart();
@@ -297,15 +300,18 @@ export function createVoyageUiV188(deps) {
       return settlement;
     });
     if (!result) { syncHub(); return Promise.resolve('refused'); }
+    // The player lies down in the pod before the sequence and gets up from it afterwards (hub sprite, T022).
+    const hub = deps.hubEngine, lieDown = () => hub?.beginPodPoseV188?.('lie') || Promise.resolve(false);
+    const getUp = () => { deps.refreshHub(); syncHub(); return hub?.beginPodPoseV188?.('rise') || Promise.resolve(false); };
     if (result.status === 'wake') {
-      const play = skipSequence ? Promise.resolve('skipped') : deps.playCinematic('cin-voyage-wake', tripContext());
-      return play.then(() => { deps.refreshHub(); syncHub(); const transit = voyageStateV188(save()).transit;
+      const play = lieDown().then(() => skipSequence ? 'skipped' : deps.playCinematic('cin-voyage-wake', tripContext()));
+      return play.then(getUp).then(() => { syncHub(); const transit = voyageStateV188(save()).transit;
         if (transit?.phase === 'card') openWakeCard(); else toast(wakeObjective()); return 'wake'; });
     }
     deps.commitCandidate(candidate => finalizeArrivalV188(candidate, { messages }));
     const sequence = voyageSequenceIdV188(save(), { alwaysFull: deps.alwaysFull(), first: result.voyage?.sequenceFirst === true });
-    const play = skipSequence ? Promise.resolve('skipped') : deps.playCinematic(sequence, tripContext());
-    return play.then(() => { deps.refreshHub(); syncHub(); renderTitleOrbit(); openWatchReport(); return 'arrived'; });
+    const play = lieDown().then(() => skipSequence ? 'skipped' : deps.playCinematic(sequence, tripContext()));
+    return play.then(getUp).then(() => { syncHub(); renderTitleOrbit(); openWatchReport(); return 'arrived'; });
   }
   /** The stowaway is found: the choice card opens. */
   function searchAction() {

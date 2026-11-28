@@ -12,6 +12,15 @@ export const VOYAGE_POD_V188 = Object.freeze({ deck: 0, roomId: 'cryo-bay', x: 4
 // The stowaway hides behind the vehicle lift (deck 2, vehicle bay: world x 3840 to 5120).
 export const VOYAGE_SEARCH_CONTACT_V188 = Object.freeze({ deck: 2, roomId: 'vehicle-bay', x: 4040, w: 60, h: 96, reach: 90, floorY: 624 });
 export const VOYAGE_HUB_SLOTS_V188 = Object.freeze({ table: 'voyage-navigation-table', search: 'voyage-wake-contact' });
+// Lying down in the pod and getting up from it, played by the hub sprite itself (spec 015 T022): the player's own
+// costume, rotated about the feet onto the capsule's bed. Seconds; reduced motion keeps a short, still change.
+export const VOYAGE_POD_POSE_V188 = Object.freeze({ lie: 1.1, rise: 1, reduced: .3, bedLift: 30 });
+const easePoseV188 = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+/** Pure: how far the player lies (0 standing, 1 flat on the bed) `elapsed` seconds into a pose. */
+export function podPoseAmountV188(phase, elapsed, duration) {
+  const t = duration > 0 ? Math.max(0, Math.min(1, elapsed / duration)) : 1, k = easePoseV188(t);
+  return phase === 'rise' ? 1 - k : phase === 'lie' ? k : 0;
+}
 
 export function withHubVoyageV188(Base) {
   if (Base.hubVoyageV188) return Base;
@@ -21,7 +30,52 @@ export function withHubVoyageV188(Base) {
     setVoyageStateV188(state = {}) {
       this.voyageHubStateV188 = { podArmed: state.podArmed === true, searchActive: state.searchActive === true, labels: { ...(state.labels || {}) } };
     }
+    /** Lies the player down in the pod (`lie`) or gets them up (`rise`). Resolves when the pose ends; never waits on a paused hub. */
+    beginPodPoseV188(phase) {
+      this.podPoseV188?.resolve?.();
+      if (!this.running || !this.player || !['lie', 'rise'].includes(phase) || this.state?.deck !== VOYAGE_POD_V188.deck || this.currentRoom?.()?.id !== VOYAGE_POD_V188.roomId) { this.podPoseV188 = null; return Promise.resolve(false); }
+      const duration = this.reducedMotion ? VOYAGE_POD_POSE_V188.reduced : VOYAGE_POD_POSE_V188[phase];
+      return new Promise(resolve => {
+        const pose = { phase, elapsed: 0, duration, resolve: null };
+        const timer = setTimeout(() => pose.resolve?.(), (duration + .6) * 1000); // a paused or stopped hub never holds the voyage
+        pose.resolve = () => { clearTimeout(timer); pose.resolve = null; if (this.podPoseV188 === pose) this.podPoseV188 = phase === 'lie' ? { ...pose, phase: 'asleep' } : null; resolve(true); };
+        this.podPoseV188 = pose;
+        this.player.x = VOYAGE_POD_V188.x + VOYAGE_POD_V188.w / 2 - this.player.w / 2;
+        this.player.vx = 0;
+      });
+    }
+    /** Ends any pose at once (the player stands again). */
+    clearPodPoseV188() { const pose = this.podPoseV188; this.podPoseV188 = null; pose?.resolve?.(); this.podPoseV188 = null; }
+    podPoseStateV188() {
+      const pose = this.podPoseV188;
+      return pose ? { phase: pose.phase, amount: pose.phase === 'asleep' ? 1 : podPoseAmountV188(pose.phase, pose.elapsed, pose.duration) } : null;
+    }
+    update(delta) {
+      const pose = this.podPoseV188;
+      if (!pose || !this.player) return super.update(delta);
+      if (this.state?.deck !== VOYAGE_POD_V188.deck || this.currentRoom?.()?.id !== VOYAGE_POD_V188.roomId) { this.clearPodPoseV188(); return super.update(delta); }
+      // Held in the pod: no walking, jumping or interaction while lying down or getting up.
+      const keys = this.keys, x = VOYAGE_POD_V188.x + VOYAGE_POD_V188.w / 2 - this.player.w / 2;
+      this.keys = new Set();
+      try { return super.update(delta); }
+      finally {
+        this.keys = keys; this.player.x = x; this.player.vx = 0;
+        if (pose.phase !== 'asleep') { pose.elapsed += Math.max(0, Number(delta) || 0); if (pose.elapsed >= pose.duration) pose.resolve?.(); }
+      }
+    }
+    drawPlayer(ctx) {
+      const pose = this.podPoseStateV188();
+      if (!pose || !ctx || !(pose.amount > 0)) return super.drawPlayer(ctx);
+      // Rotated about the feet: the head goes towards the capsule's head end, the body onto the bed.
+      const k = pose.amount, cx = this.player.x + this.player.w / 2, feet = this.player.y + this.player.h;
+      ctx.save();
+      ctx.translate(cx + this.player.h / 2 * k, feet - VOYAGE_POD_POSE_V188.bedLift * k);
+      ctx.rotate(-Math.PI / 2 * k);
+      ctx.translate(-cx, -feet);
+      try { return super.drawPlayer(ctx); } finally { ctx.restore(); }
+    }
     voyageContactV188() {
+      if (this.podPoseV188) return null;
       if (!this.running || !this.player?.alive || this.forgeSessionV141 || this.isAnnexActiveV71?.()) return null;
       if (this.onboardingActiveV84?.() && this.onboardingV84?.phase !== 'complete') return null;
       const state = this.voyageHubStateV188 || {}, room = this.currentRoom?.()?.id, center = this.player.x + this.player.w / 2;
@@ -34,6 +88,7 @@ export function withHubVoyageV188(Base) {
     }
     // The hub's own prompt line and E both read the nearest interaction: a voyage contact is one.
     nearestInteraction() {
+      if (this.podPoseV188) return null;
       const contact = this.voyageContactV188();
       if (!contact) return super.nearestInteraction();
       const labels = this.voyageHubStateV188?.labels || {};
@@ -41,6 +96,7 @@ export function withHubVoyageV188(Base) {
       return { id: contact.action, roomId: contact.roomId, kind: 'voyage', action: contact.action, description: description || contact.action };
     }
     interact() {
+      if (this.podPoseV188) return; // lying in the pod: E does nothing until the player stands
       const contact = this.voyageContactV188();
       if (contact) { this.onAction?.({ ...contact, deck: this.state.deck }); return; }
       return super.interact();

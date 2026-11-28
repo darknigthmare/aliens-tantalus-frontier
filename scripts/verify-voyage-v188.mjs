@@ -24,7 +24,7 @@ import { createVoyageV188, normalizeVoyageV188, voyageStateV188, voyageInTransit
   selectedLandingSiteV188, chooseLandingSiteV188, VOYAGE_NAVIGATOR_V188, VOYAGE_SEARCH_TARGET_V188 } from '../src/voyage-v188.js';
 import { VOYAGE_CINEMATICS_V188, VOYAGE_CINEMATIC_IDS_V188, VOYAGE_CINEMATIC_SLOTS_V188, voyageCinematicSourcesV188, voyageCinematicContextV188, drawVoyageShotV188 } from '../src/voyage-cinematics-v188.js';
 import { CINEMATICS_V188, cinematicDurationV188 } from '../src/story-cinematics-v188.js';
-import { withHubVoyageV188, VOYAGE_NAV_TABLE_V188, VOYAGE_POD_V188, VOYAGE_SEARCH_CONTACT_V188 } from '../src/hub-voyage-v188.js';
+import { withHubVoyageV188, VOYAGE_NAV_TABLE_V188, VOYAGE_POD_V188, VOYAGE_SEARCH_CONTACT_V188, VOYAGE_POD_POSE_V188, podPoseAmountV188 } from '../src/hub-voyage-v188.js';
 import { createChartViewV188, fitChartViewV188, sectorChartViewV188, chartToScreenV188, screenToChartV188, zoomChartViewV188, panChartViewV188, chartZoomBandV188,
   bodyOffsetV188, drawStarChartV188, drawSystemViewV188, drawOrbitViewV188, drawTitleOrbitV188, drawTitleDiscV188, drawBodyV188, planetPaletteV188,
   VOYAGE_ART_SLOTS_V188, CHART_ZOOM_LIMITS_V188 } from '../src/star-map-view-v188.js';
@@ -543,6 +543,54 @@ test('the hub offers the navigation table on the bridge, the pod in the cryo bay
   // Access: the navigation table on the bridge, and the shortcut from Command.
   assert.match(read('index.html'), /data-command-view="galaxy">03 \/\/ NAVIGATION<\/button>/);
   assert.match(read('src/hub-game.js'), /makeRoom\('bridge', 'Passerelle', 'navigate:galaxy'/);
+});
+
+test('the player lies down in the pod and gets up from it with the hub sprite; nothing else moves them meanwhile', async () => {
+  assert.equal(podPoseAmountV188('lie', 0, 1), 0); assert.equal(podPoseAmountV188('lie', 1, 1), 1); assert.equal(podPoseAmountV188('rise', 1, 1), 0);
+  assert.ok(podPoseAmountV188('lie', .5, 1) > 0 && podPoseAmountV188('lie', .5, 1) < 1); assert.equal(podPoseAmountV188('stand', .5, 1), 0);
+  const actions = [], drawn = [];
+  class Base { constructor() { this.keys = new Set(); } update() { if (this.keys.has('KeyD')) this.player.x += 50; } drawPlayer(ctx) { drawn.push(ctx.rotation); }
+    interact() { actions.push('base'); } nearestInteraction() { return { id: 'base' }; } currentRoom() { return { id: this.roomId }; } }
+  const hub = new (withHubVoyageV188(Base))();
+  Object.assign(hub, { running: true, reducedMotion: false, roomId: 'cryo-bay', state: { deck: 0 }, player: { alive: true, x: 4650, y: 532, w: 44, h: 92, vx: 3 }, onAction: event => actions.push(event.action) });
+  hub.setVoyageStateV188({ podArmed: true });
+  const ctx = { rotation: 0, save() {}, restore() { this.rotation = 0; }, translate() {}, rotate(angle) { this.rotation += angle; } };
+  const lying = hub.beginPodPoseV188('lie');
+  assert.equal(hub.player.x, VOYAGE_POD_V188.x + VOYAGE_POD_V188.w / 2 - 22, 'placed on the capsule'); assert.equal(hub.player.vx, 0);
+  hub.keys.add('KeyD'); hub.update(.5); assert.equal(hub.player.x, VOYAGE_POD_V188.x + VOYAGE_POD_V188.w / 2 - 22, 'no walking while lying down'); assert.ok(hub.keys.has('KeyD'), 'held keys are kept');
+  hub.interact(); assert.deepEqual(actions, [], 'E does nothing in the pod'); assert.equal(hub.nearestInteraction(), null);
+  hub.drawPlayer(ctx); assert.ok(drawn[0] < 0 && drawn[0] > -Math.PI / 2, 'half-way down');
+  hub.update(VOYAGE_POD_POSE_V188.lie); assert.equal(await lying, true); assert.equal(hub.podPoseStateV188().phase, 'asleep');
+  hub.drawPlayer(ctx); assert.ok(Math.abs(drawn[1] + Math.PI / 2) < 1e-9, 'flat on the bed while asleep');
+  const rising = hub.beginPodPoseV188('rise'); hub.update(VOYAGE_POD_POSE_V188.rise + .1); assert.equal(await rising, true);
+  assert.equal(hub.podPoseStateV188(), null, 'standing again'); hub.drawPlayer(ctx); assert.equal(drawn[2], 0);
+  hub.interact(); assert.deepEqual(actions, ['voyage:pod'], 'the pod answers again');
+  // Elsewhere, on a paused hub, or in another room, no pose is played and nothing waits.
+  hub.roomId = 'bridge'; assert.equal(await hub.beginPodPoseV188('lie'), false); hub.roomId = 'cryo-bay';
+  hub.running = false; assert.equal(await hub.beginPodPoseV188('lie'), false); hub.running = true;
+  hub.beginPodPoseV188('lie'); hub.roomId = 'bridge'; hub.update(.1); assert.equal(hub.podPoseStateV188(), null, 'leaving the room ends the pose');
+  const ui = read('src/voyage-ui-v188.js');
+  assert.match(ui, /const play = lieDown\(\)\.then\(\(\) => skipSequence \? 'skipped' : deps\.playCinematic\(sequence, tripContext\(\)\)\);/);
+  assert.match(ui, /return play\.then\(getUp\)/);
+});
+
+test('phones keep the landmark archive cards one tap away under the map', () => {
+  const ui = read('src/voyage-ui-v188.js'), css = read('styles.css');
+  assert.match(ui, /map\.insertAdjacentHTML\('afterend', `<nav class="chart-archives-v188" data-chart-archives-v188/);
+  assert.match(ui, /querySelectorAll\('\.landmark-node-v188\[data-landmark-v188\]'\)/, 'only the pins are placed on the chart');
+  assert.match(css, /\.chart-archives-v188 \{ display: none; \}\n@media \(max-width: 760px\) \{\n  \.chart-archives-v188 \{ display: flex;/);
+  assert.match(css, /\.chart-archives-v188 \.button \{ min-height: 44px; \}/);
+});
+
+test('with the per-mission fuel of the other lot (+2 per mission, capped at 64; sortie 4), the main line stays payable', () => {
+  // Declared assumption: the figures of the fuel lot, not present on this branch, are restated here; jumps come from the chart.
+  const line = [ACHERON, COCYTE, NACRE, ECHO, TR0, COCYTE], jumps = line.slice(1).map((id, i) => jumpLegV188(line[i], id).fuel);
+  assert.equal(jumps.reduce((a, b) => a + b, 0), 18);
+  let fuel = createDefaultSave(1).galaxy.resources.fuel, lowest = fuel;
+  for (const cost of jumps) { fuel -= cost; lowest = Math.min(lowest, fuel); } // worst order: every jump before any sortie
+  for (let sortie = 0; sortie < 16; sortie++) { fuel -= 4; lowest = Math.min(lowest, fuel); fuel = Math.min(64, fuel + 2); }
+  assert.equal(lowest, 12); assert.equal(fuel, 14);
+  assert.ok(lowest >= 4 * 3, 'three failed sorties (4 each, nothing back) remain payable');
 });
 
 // —— 13. Chart view and pictures ——

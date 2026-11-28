@@ -16,17 +16,19 @@
 - [x] T012 Lanceur de développement : carte, vue système, repère, table, caisson, six réveils, arrivée, vue orbitale ; les trois séquences avec les cinématiques
 - [x] T013 Suite `scripts/verify-voyage-v188.mjs` (`test:voyage:v188`) ; QA Chromium `scripts/qa-voyage-v188.mjs` (bureau et téléphone)
 - [x] T014 Bible §13.6 et §13.8, audit, questions du propriétaire, spec 011 T108
+- [x] T022 **Pose allongée** : à E devant le caisson, le sprite du hub (costume du joueur) se couche sur la capsule (1,1 s, pivot aux pieds, 0,3 s en mouvement réduit) avant la séquence et se relève après (1 s) ; aucune marche ni interaction pendant la pose ; rien n'attend un hub en pause ou une autre salle (`beginPodPoseV188`, `hub-voyage-v188.js`). Pose obtenue par rotation du sprite existant : aucune planche « allongé » dessinée.
+- [x] T031 **Repères sur téléphone** : sous 760 px, les épingles restent masquées avec la carte, mais les six fiches d'archive sont dans une bande sous la carte (cibles de 44 px).
+- [x] T032 **Carburant rendu par mission** (autre lot : +2 par mission, plafond 64, sortie 4) : la ligne principale (18 de sauts + 16 sorties) reste payable, point le plus bas 12, fin 14, même si tous les sauts précèdent les sorties ; trois sorties ratées restent payables (test).
 
 ## Reste (non fait dans ce lot)
 
 - [ ] T020 **Sites d'atterrissage** : la vue orbitale propose le choix et l'enregistre (`landingSitesV188`, `selectedLandingSiteV188`), mais aucune mission du catalogue ne déclare plusieurs sites et le point d'arrivée en mission ne lit pas encore ce choix. À raccorder par les lots de niveaux (`campaign.landingSitesV188`, lecture au lancement).
 - [ ] T021 **Art** : tous les dessins sont des substituts Canvas (`voyage-chart-backdrop`, `voyage-system-view`, `voyage-orbit-view`, `voyage-title-orbit`, `voyage-planet-disc`, `voyage-station-glyph`, `voyage-tantalus-orbit`, `voyage-navigation-table`, `voyage-wake-contact`, `voyage-cin-*`). Aucune image produite. Le disque du titre remplace l'image de planète existante par un substitut plus pauvre pour les mondes sans image.
-- [ ] T022 **Pose allongée** du joueur dans le caisson : le coucher et le lever sont montrés par la séquence, pas par le sprite du hub.
 - [ ] T023 **Passager clandestin** : cherché dans une salle du vaisseau (baie véhicules), sans annexe ni matrice CCTV ; son sort après le choix n'a pas de suite (ni recrue réelle, ni débarquement).
 - [ ] T024 **Alerte de pont** : la crise du hub est celle du système existant (un synthétique hostile) ; elle n'a pas de mise en scène propre.
 - [ ] T025 **Contrats** : la simulation existante ne fait pas évoluer de contrats ; le résumé d'arrivée rapporte infestation, stabilité, alertes et routes ouvertes.
 - [ ] T026 **Trajets de plus de 30 jours** : la date avance de toute la durée ; la simulation existante n'applique que 30 jours aux mondes par appel.
 - [ ] T027 **Vieillissement** : trois répliques seulement (navigatrice, messages d'Adèle Sarrazin, rapport de veille) ; aucune conversation du hub ne change, aucun âge n'est affiché sur les fiches.
-- [ ] T028 **Téléphone** : grille d'étiquettes courtes rangée selon la carte ; pas de carte zoomable ni de repères sous 760 px.
+- [ ] T028 **Téléphone** : grille d'étiquettes courtes rangée selon la carte ; pas de carte zoomable sous 760 px (les repères y sont en bande, T031).
 - [ ] T029 **Position de départ** : une sauvegarde neuve place le Tantalus au-dessus d'Acheron (`WORLDS[0]`) alors que l'histoire s'ouvre au-dessus de Cocyte ; l'écran titre sans partie jouée montre Cocyte. Question posée au propriétaire.
-- [ ] T030 **QA des autres lots** : `qa-colony-crew-v188.mjs` et les deux QA de « La Saison des Reines » sont adaptés au caisson (attente de 8 s remplacée par le crochet `__ATF_VOYAGE_V188__.sleep`) mais n'ont pas été rejoués dans ce lot.
+- [ ] T030 **QA des autres lots** : `qa-colony-crew-v188.mjs` et les deux QA de « La Saison des Reines » sont adaptés au caisson (attente de 8 s remplacée par le crochet `__ATF_VOYAGE_V188__.sleep`) ; voir le rapport du lot pour ceux rejoués.

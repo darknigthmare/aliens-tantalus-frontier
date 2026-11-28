@@ -1737,7 +1737,7 @@ Ligne principale : Acheron → Cocyte, 10,7 a.-l., 15 jours, 4 unités ; Cocyte 
 
 **Temps.** Les mondes évoluent pendant le trajet (simulation existante, 30 jours au plus par saut) et le rapport en donne le résumé. Le journal de bord est daté. Les vivres baissent d'une unité par sept jours d'hypersommeil et d'une unité par jour éveillé ; réserve vide, l'équipage est rationné (moral −5) mais le saut n'est pas refusé. L'équipage ne vieillit pas pendant le sommeil : au-delà de trente jours cumulés, trois répliques le disent (navigatrice, messages d'Adèle Sarrazin, rapport de veille).
 
-**Restes.** Sites d'atterrissage (le choix existe, aucune mission n'en déclare plusieurs) ; art ; pose allongée du joueur ; suite du passager clandestin ; position de départ d'une partie neuve (Acheron dans le code, Cocyte dans le récit).
+**Restes.** Sites d'atterrissage (le choix existe, aucune mission n'en déclare plusieurs) ; art (la pose allongée est le sprite du hub tourné sur la capsule, sans planche dédiée) ; suite du passager clandestin ; position de départ d'une partie neuve (Acheron dans le code, Cocyte dans le récit).
 
 ---
 

@@ -1286,3 +1286,10 @@ html[data-ingame-stage-v188] .hub-touch-controls { visibility: hidden; }
   .star-map { touch-action: auto; cursor: auto; }
   .title-orbit-label-v188 { font-size: .58rem; bottom: 2.4rem; }
 }
+/* V188 spec 015: on phones the landmark pins are hidden with the chart canvas; their archive cards stay in a strip under the map. */
+.chart-archives-v188 { display: none; }
+@media (max-width: 760px) {
+  .chart-archives-v188 { display: flex; flex-wrap: wrap; gap: 6px; margin: .5rem 0; }
+  .chart-archives-v188 .eyebrow { flex-basis: 100%; margin: 0; }
+  .chart-archives-v188 .button { min-height: 44px; }
+}

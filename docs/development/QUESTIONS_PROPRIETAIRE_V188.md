@@ -999,14 +999,14 @@ Les douze décisions du 2026-11-23 sont appliquées ; détail dans `specs/015-vo
 | 1 | Durée selon la distance | Positions en table séparée, années-lumière, 0,74 a.-l./jour (classe Conestoga, *Colonial Marines Technical Manual*, source secondaire) | Positions à valider |
 | 2 | Carburant selon la distance | `jumpFuelCostV188` ; coût et réservoir restant avant de confirmer ; ligne principale : 18 unités | À accorder avec le carburant rendu par mission (V-2) |
 | 3 | Routes mixtes | Saut libre, couloirs et escales, portée du réservoir, zones fermées, raisons affichées | Zones fermées à valider (V-3) |
-| 4 | Carte du ciel et vue système | Carte des secteurs zoomable, vue rapprochée ; téléphone inchangé dans son principe | Art |
+| 4 | Carte du ciel et vue système | Carte des secteurs zoomable, vue rapprochée ; téléphone inchangé dans son principe, repères en bande sous la carte | Art ; zoom sur téléphone |
 | 5 | Repères de la franchise | Six fiches d'archive | Thedus à vérifier (V-4) |
 | 6 | Séquence de saut | Complète puis courte, passable, réglage | Art |
 | 7 | Événements en route | Messages existants ; six réveils | V-5 |
 | 8 | Conséquences du temps | Résumé, journal daté, vieillissement, vivres | V-6 |
 | 9 | Arrivée | Rapport, vue orbitale, titre | Sites d'atterrissage (V-7) |
 | 10 | Accès | Table de navigation, Mara Vega, raccourci du Commandement | V-8 |
-| 11 | Salle d'hypersommeil | Confirmation, marche au caisson, réveil sur place, rapport de MU/TH/UR | Pose allongée |
+| 11 | Salle d'hypersommeil | Confirmation, marche au caisson, le joueur s'y couche (sprite du hub) et s'y relève, rapport de MU/TH/UR | Planche « allongé » à dessiner |
 | 12 | Unités | Années-lumière, jours | — |
 
 ### V-1. Position de départ [RÉCIT]
@@ -1017,7 +1017,7 @@ Une partie neuve place le Tantalus au-dessus d'Acheron / LV-426 (premier monde d
 
 ### V-2. Tarifs du carburant [PRODUCTION]
 
-Tarifs par année-lumière : 0,5 dans un secteur, 0,3 en couloir, 1 hors couloir. Ils rendent les sauts du Reach un peu moins chers que l'ancienne règle (2 à 5 au lieu de 3 à 6). À régler une fois connu le carburant rendu par mission.
+Tarifs par année-lumière : 0,5 dans un secteur, 0,3 en couloir, 1 hors couloir. Ils rendent les sauts du Reach un peu moins chers que l'ancienne règle (2 à 5 au lieu de 3 à 6). Avec le carburant rendu par mission de l'autre lot (+2 par mission, plafond 64, sortie 4), la ligne principale (18 de sauts, 16 sorties) reste payable : point le plus bas 12 et fin à 14, même si tous les sauts précèdent les sorties ; trois sorties ratées restent payables. **Question :** garder ces tarifs ?
 
 ### V-3. Zones fermées [RÉCIT]
 

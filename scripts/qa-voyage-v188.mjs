@@ -4,7 +4,8 @@
 // Fixtures (declared):
 //   A/B/D: createDefaultSave() with needsPlayerCreationV84 = false, statistics.playSeconds = 600, the Tantalus above
 //          Cocyte (worldId / galaxy.shipWorldIdV116), Port-Méridien's quay sequence complete (receipt of port-meridien-v90.js),
-//          every cinematic marked seen (no auto-play), Nacre-7's route open, the hub pose on the bridge; written to
+//          every cinematic marked seen (no auto-play), Nacre-7's route open, the hub pose on the bridge, a creation time
+//          whose second jump draws no mid-route wake (wakes are deterministic per save); written to
 //          localStorage before the page loads.
 //   C:     the dev launcher fixtures `voyage-wake-*` (devtools/dev-fixtures-v188.js; their own injections are listed
 //          in the report: forced wake, fuel topped up, no world simulation for the first half of the trip).
@@ -18,7 +19,7 @@ import { createRequire } from 'node:module';
 import { createDefaultSave } from '../src/save.js';
 import { CINEMATIC_IDS_V188 } from '../src/story-cinematics-v188.js';
 import { jumpLegV188 } from '../src/star-chart-v188.js';
-import { voyageSuppliesCostV188, WAKE_EVENTS_V188 } from '../src/voyage-v188.js';
+import { voyageSuppliesCostV188, WAKE_EVENTS_V188, plannedWakeV188 } from '../src/voyage-v188.js';
 import { buildDevCatalogV188 } from '../devtools/dev-catalog-v188.js';
 import { buildDevSessionV188 } from '../devtools/dev-fixtures-v188.js';
 
@@ -39,6 +40,9 @@ function fixture() {
     civiliansX: [2100, 2155, 2210], following: false, receipt: 'port-meridien:quai-des-vivants:v90' };
   save.storyCampaignV188.cinematicsSeen = [...CINEMATIC_IDS_V188];
   Object.assign(save.hub, { deck: 0, roomId: 'bridge', positionX: 300, facing: 1 });
+  // Wakes are drawn from the save's creation time: pick one whose second jump (Nacre-7 → Cocyte) has no wake, so section A
+  // always plays the short sequence (the wakes themselves are section C).
+  for (let n = 0; n < 200 && plannedWakeV188({ ...save, voyageV188: { ...save.voyageV188, jumps: 1 } }, NACRE, COCYTE); n++) save.createdAt = 1795000000000 + n;
   return save;
 }
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome' });
@@ -67,7 +71,7 @@ async function skipSequence(page, expectTitle) {
   await page.waitForFunction(() => document.querySelector('.cinematic-v188'), null, { timeout: 8000 }).catch(() => {});
   const title = await page.evaluate(() => document.querySelector('.cinematic-v188')?.getAttribute('aria-label') || null);
   await page.waitForTimeout(1600);
-  await page.keyboard.press('Escape'); await page.waitForTimeout(900);
+  await page.keyboard.press('Escape'); await page.waitForTimeout(2000); // the player then gets up from the pod (about 1 s)
   return { title, matched: title === expectTitle, gone: !(await page.evaluate(() => Boolean(document.querySelector('.cinematic-v188')))) };
 }
 
@@ -106,7 +110,7 @@ async function skipSequence(page, expectTitle) {
   check('A chart: « CARTE ENTIÈRE » shows every sector', fit.zoom === 'far' && fit.scale < 8, fit);
   await shot(page, 'a04-chart-whole');
   // A landmark opens an archive card and is not a destination.
-  await page.locator('[data-landmark-v188="lv-426"]').click(); await page.waitForTimeout(400);
+  await page.locator('.landmark-node-v188[data-landmark-v188="lv-426"]').click(); await page.waitForTimeout(400);
   const card = await dialogText(page);
   check('A landmark: LV-426 opens an archive card with its sources, and is not a destination', /ARCHIVE · Zeta II Reticuli · LV-426/.test(card || '') && /PAS UNE DESTINATION/.test(card) && /DOCUMENTÉ —/.test(card) && /ADAPTATION DU PROJET —/.test(card)
     && /À DÉFINIR —/.test(card) && /Alien \(1979\)/.test(card) && /pas une reproduction 1:1/.test(card), (card || '').slice(0, 400));
@@ -140,6 +144,12 @@ async function skipSequence(page, expectTitle) {
   check('A hub: the player walks from the bridge to the pod in the cryo bay', atPod.contact === 'voyage:pod' && atPod.room === 'cryo-bay' && /S’allonger dans votre caisson/.test(atPod.prompt || ''), atPod);
   await shot(page, 'a09-cryo-bay-pod');
   await page.keyboard.press('KeyE');
+  await page.waitForTimeout(450);
+  const lying = await page.evaluate(() => ({ pose: globalThis.__ATF_HUB__.podPoseStateV188?.() || null, x: Math.round(globalThis.__ATF_HUB__.player.x), cinematic: Boolean(document.querySelector('.cinematic-v188')) }));
+  await shot(page, 'a09b-lying-down');
+  await page.keyboard.down('KeyA'); await page.waitForTimeout(300); await page.keyboard.up('KeyA');
+  const held = await page.evaluate(() => Math.round(globalThis.__ATF_HUB__.player.x));
+  check('A pod: the player lies down in the capsule before the sequence and cannot walk away', lying.pose?.phase === 'lie' && lying.pose.amount > 0 && !lying.cinematic && held === lying.x, { lying, held });
   await page.waitForFunction(() => document.querySelector('.cinematic-v188'), null, { timeout: 8000 });
   const sequenceTitle = await page.evaluate(() => document.querySelector('.cinematic-v188')?.getAttribute('aria-label'));
   await page.waitForTimeout(2500); await shot(page, 'a10-sequence-walk');
@@ -147,7 +157,12 @@ async function skipSequence(page, expectTitle) {
   await page.keyboard.press('Space'); await page.waitForTimeout(1500); await shot(page, 'a12-sequence-departure');
   await page.keyboard.press('Space'); await page.waitForTimeout(1500); await shot(page, 'a13-sequence-crossing');
   await page.keyboard.press('Space'); await page.waitForTimeout(1500); await shot(page, 'a14-sequence-wake');
-  await page.keyboard.press('Escape'); await page.waitForTimeout(1200);
+  await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+  const rising = await page.evaluate(() => globalThis.__ATF_HUB__.podPoseStateV188?.() || null);
+  await shot(page, 'a14b-getting-up');
+  await page.waitForTimeout(1500);
+  const standing = await page.evaluate(() => globalThis.__ATF_HUB__.podPoseStateV188?.() || null);
+  check('A pod: after the sequence the player gets up from the same capsule, then stands', rising?.phase === 'rise' && standing === null, { rising, standing });
   check('A sequence: the first jump plays the full sequence, which can be advanced and skipped', sequenceTitle === 'Le saut' && !(await page.evaluate(() => Boolean(document.querySelector('.cinematic-v188')))), sequenceTitle);
   const arrived = await stored(page), reportText = await dialogText(page);
   check('A arrival: fuel, days and supplies are debited once; the ship orbits Nacre-7; the player wakes at the pod',
@@ -262,6 +277,14 @@ for (const event of WAKE_EVENTS_V188) {
       controls: getComputedStyle(map.querySelector('.chart-controls-v188')).display, scroll: document.documentElement.scrollWidth <= innerWidth + 1 }; });
   check('D phone map: short labels on a grid of 44 px targets, no overlap, no sideways scroll', grid.nodes === 64 && grid.minW >= 44 && grid.minH >= 44 && !grid.overlap && grid.code !== 'none' && grid.canvas === 'none' && grid.controls === 'none' && grid.scroll, grid);
   await shot(page, 'd02-phone-map');
+  const strip = await page.evaluate(() => { const nav = document.querySelector('[data-chart-archives-v188]'), buttons = [...(nav?.querySelectorAll('[data-landmark-v188]') || [])];
+    return { shown: nav ? getComputedStyle(nav).display : 'none', count: buttons.length, minH: Math.min(...buttons.map(button => button.getBoundingClientRect().height)), scroll: document.documentElement.scrollWidth <= innerWidth + 1 }; });
+  check('D phone landmarks: the archive cards stay reachable in a strip under the map (44 px targets)', strip.shown === 'flex' && strip.count === 6 && strip.minH >= 44 && strip.scroll, strip);
+  await page.locator('[data-chart-archives-v188] [data-landmark-v188="lv-426"]').scrollIntoViewIfNeeded(); await page.tap('[data-chart-archives-v188] [data-landmark-v188="lv-426"]'); await page.waitForTimeout(500);
+  const phoneCard = await dialogText(page);
+  check('D phone landmarks: a tap opens the archive card with its source', /ARCHIVE · /.test(phoneCard || '') && /SOURCE/i.test(phoneCard || ''), (phoneCard || '').slice(0, 200));
+  await shot(page, 'd02b-phone-archive');
+  await page.locator('dialog.content-scene-v188 [data-content-dismiss-v188]').tap().catch(() => {}); await page.waitForTimeout(300);
   await page.tap(`.world-node[data-world-id="${NACRE}"]`); await page.waitForTimeout(500);
   const sheet = await page.evaluate(() => { const layout = document.querySelector('.galaxy-layout'), detail = document.getElementById('world-detail'), confirm = detail.querySelector('[data-confirm-jump-v115]'), box = confirm?.getBoundingClientRect();
     return { open: layout.classList.contains('world-sheet-open-v188'), role: detail.getAttribute('role'), system: Boolean(detail.querySelector('[data-system-canvas-v188]')), route: detail.querySelector('[data-voyage-route-v188]')?.textContent || '',
