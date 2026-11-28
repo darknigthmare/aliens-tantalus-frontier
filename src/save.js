@@ -15,7 +15,7 @@ import { createReactiveLinesV188, normalizeReactiveLinesV188 } from './reactive-
 import { normalizeColorblindV188, normalizeTextScaleV188, normalizeKeyBindingsV188, defaultKeyBindingsV188 } from './accessibility-v188.js';
 import { spareCrewMemberV188, normalizeOriginV188, normalizeCustomDifficultyV188, DEFAULT_CUSTOM_DIFFICULTY_V188,
   crewConvalescingV188, crewConvalescenceDayV188, releaseConvalescentCrewV188 } from './run-options-v188.js';
-import { createStoryCampaignV188, normalizeStoryCampaignV188 } from './story-campaign-v188.js';
+import { createStoryCampaignV188, normalizeStoryCampaignV188, storyChapterDoneV188 } from './story-campaign-v188.js';
 import { COSTUMES, CREW, RELEASE, VEHICLES, WORLDS, CAMPAIGNS, WEAPONS, EQUIPMENT } from './content.js';
 import { createArbiterCampaignProgressV190, normalizeArbiterCampaignProgressV190, getArbiterMissionV190,
   arbiterCampaignAccessV190, validateArbiterCompletionV190, recordArbiterCampaignReturnV190 } from './xeno-arbiter-campaign-v190.js';
@@ -2079,6 +2079,9 @@ export function resolveOperation(save, { success, kills = 0, reason = success ? 
     worldState.quarantine = clamp(worldState.quarantine + (containment ? 8 : 4));
     if (worldState.stability >= 70 && worldState.infestation <= 35) worldState.colonyLevel = Math.min(100, worldState.colonyLevel + 1);
     if (!save.galaxy.completedCampaignIds.includes(operation.campaignId)) save.galaxy.completedCampaignIds.push(operation.campaignId);
+    // Playthrough 2026-11-28: a finished main-line chapter no longer stays the planned operation, or the Command
+    // « CONTINUER / DÉPLOYER » relaunched it instead of the next story step. A later explicit choice still replays it.
+    if (save.strategy.plannedCampaignId === operation.campaignId && storyChapterDoneV188(save, operation.campaignId)) save.strategy.plannedCampaignId = null;
     if (arbiterReturn) save.xenoArbiterV190 = arbiterReturn.state;
     const crew = save.crew.filter((member) => operation.crewIds.includes(member.id));
     crew.forEach((member) => {

@@ -4,9 +4,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createDefaultSave } from '../src/save.js';
-import { CAMPAIGNS } from '../src/content.js';
-import { deriveStoryCampaignV188, STORY_ACT_ONE_CAMPAIGN_ID_V188 } from '../src/story-campaign-v188.js';
+import { createDefaultSave, beginOperation, resolveOperation } from '../src/save.js';
+import { CAMPAIGNS, WORLDS } from '../src/content.js';
+import { deriveStoryCampaignV188, storyChapterDoneV188, STORY_ACT_ONE_CAMPAIGN_ID_V188, STORY_RELAY_CAMPAIGN_ID_V188 } from '../src/story-campaign-v188.js';
 
 const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
 const fnBody = name => { const start = app.indexOf(`function ${name}(`); assert.ok(start >= 0, name); return app.slice(start, app.indexOf('\n}\n', start) + 2); };
@@ -17,7 +17,8 @@ const quayDone = save => {
   save.needsPlayerCreationV84 = false;
   if (save.onboardingV84) save.onboardingV84.phase = 'complete';
   save.openingV88 = { ...(save.openingV88 || {}), phase: 'ready' };
-  save.portMeridienV90 = { schema: 90, phase: 'complete' };
+  save.portMeridienV90 = { schema: 90, phase: 'complete', revision: 9, freight: 'medical', x: 2310, y: 532, facing: 1, climbing: false, z: 0,
+    civiliansX: [2100, 2155, 2210], following: false, receipt: 'port-meridien:quai-des-vivants:v90' };
   return save;
 };
 
@@ -47,6 +48,25 @@ test('operation plan: the player’s plan and the operation under way still come
   assert.equal(resolver(save)().campaign.id, 'special-archive-relay');
   save.strategy.plannedCampaignId = 'no-such-campaign';
   assert.equal(resolver(save)().campaign.id, STORY_ACT_ONE_CAMPAIGN_ID_V188);
+});
+
+// Found right after: QZ-17 done, the plan still held QZ-17 and « CONTINUER / DÉPLOYER » relaunched the finished
+// chapter while the briefing objective asked for QZ-18. A plan left on a finished main-line chapter now gives way.
+test('operation plan: a finished main-line chapter leaves the plan, so the next story step is offered', () => {
+  const save = quayDone(createDefaultSave());
+  save.strategy.plannedCampaignId = STORY_ACT_ONE_CAMPAIGN_ID_V188;
+  const qz17 = CAMPAIGNS.find(entry => entry.id === STORY_ACT_ONE_CAMPAIGN_ID_V188);
+  assert.equal(beginOperation(save, qz17, WORLDS.find(world => world.id === qz17.worldId)).ok, true);
+  resolveOperation(save, { success: true, kills: 3 });
+  assert.ok(save.galaxy.completedCampaignIds.includes(STORY_ACT_ONE_CAMPAIGN_ID_V188));
+  assert.equal(storyChapterDoneV188(save, STORY_ACT_ONE_CAMPAIGN_ID_V188), true);
+  assert.equal(save.strategy.plannedCampaignId, null, 'the finished chapter is no longer the plan');
+  assert.equal(resolver(save)().campaign.id, STORY_RELAY_CAMPAIGN_ID_V188, 'the hero button goes to QZ-18');
+  // A later explicit choice of the finished chapter (replay) is kept.
+  save.strategy.plannedCampaignId = STORY_ACT_ONE_CAMPAIGN_ID_V188;
+  assert.equal(resolver(save)().campaign.id, STORY_ACT_ONE_CAMPAIGN_ID_V188);
+  // A repeatable operation is not a main-line chapter.
+  assert.equal(storyChapterDoneV188({ galaxy: { completedCampaignIds: ['pair-005-frontier'] } }, 'pair-005-frontier'), false);
 });
 
 test('operation plan: the plan renderer and the hero launch share the same choice', () => {
