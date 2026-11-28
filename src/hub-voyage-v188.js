@@ -100,6 +100,13 @@ export function withHubVoyageV188(Base) {
       return { id: contact.action, roomId: contact.roomId, kind: 'voyage', action: contact.action, description: description || contact.action,
         interactionPriority: 110, interactionBounds };
     }
+    // Playthrough 2026-11-28: at the stowaway search spot the line still read « E — ENTRER DANS SOUTE · LOGISTIQUE »
+    // (annex door next to it) while E ran the search. The prompt follows interact(): a voyage contact comes first.
+    statusPrompt() {
+      const contact = !this.podPoseV188 && this.voyageContactV188();
+      if (!contact || this.enemies?.some?.(enemy => enemy.alive)) return super.statusPrompt();
+      return `E — ${this.nearestInteraction().description}`;
+    }
     interact() {
       if (this.podPoseV188) return; // lying in the pod: E does nothing until the player stands
       const contact = this.voyageContactV188();

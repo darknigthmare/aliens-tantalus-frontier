@@ -117,7 +117,7 @@ test('voyage contacts: the pod, the navigation table and the wake search draw th
   const v52 = readFileSync(new URL('../src/hub-v52-runtime.js', import.meta.url), 'utf8');
   assert.match(v52, /const strong = Number\(physical\?\.interactionPriority \|\| 0\) >= 100;/, 'the hub prompt rule this test mirrors');
   // The real rule of hub-v52-runtime.js statusPrompt(), with no crew member in reach.
-  class Base { statusPrompt() { return ''; } nearestInteraction() { return null; } nearestHubNpc() { return null; } currentRoom() { return { id: this.roomId }; }
+  class Base { statusPrompt() { return 'E — ENTRER DANS SOUTE · LOGISTIQUE'; } nearestInteraction() { return null; } nearestHubNpc() { return null; } currentRoom() { return { id: this.roomId }; }
     hubPrompt() { const physical = this.nearestInteraction(); const strong = Number(physical?.interactionPriority || 0) >= 100; return strong ? `E — ${physical.description}` : this.statusPrompt(); } }
   const Hub = withHubVoyageV188(Base), hub = new Hub();
   Object.assign(hub, { running: true, player: { alive: true, x: 0, w: 44 }, state: { deck: 0 }, roomId: 'cryo-bay' });
@@ -128,5 +128,7 @@ test('voyage contacts: the pod, the navigation table and the wake search draw th
     assert.ok(contact.interactionPriority >= 100, `${spot.roomId}: priority station`);
     assert.ok(contact.interactionBounds && contact.interactionBounds.x <= hub.player.x + 22 && contact.interactionBounds.x + contact.interactionBounds.w >= hub.player.x + 22, `${spot.roomId}: bounds around the contact`);
     assert.match(hub.hubPrompt(), text, `${spot.roomId}: prompt drawn`);
+    // The prompt line follows E: the annex door next to the stowaway spot no longer takes the line.
+    assert.match(hub.statusPrompt(), text, `${spot.roomId}: status prompt`);
   }
 });
