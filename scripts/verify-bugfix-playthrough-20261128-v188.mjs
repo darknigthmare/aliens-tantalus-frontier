@@ -56,3 +56,33 @@ test('operation plan: the plan renderer and the hero launch share the same choic
   assert.doesNotMatch(render, /\n  saveSystem\.data\.strategy\.plannedCampaignId = campaign\.id;/);
   assert.match(launch, /resolveOperationPlanV188\(\)\.campaign/);
 });
+
+// Found in QZ-17 (« Soutes dépressurisées »): crossing the vacuum strip drains the oxygen to 0 and
+// records `lastHazard = 'vacuum'`. Oxygen only regenerated while lastHazard was not 'vacuum', and
+// nothing cleared it once the marine left the strip: far from the breach the marine kept losing
+// 8 HP every 0.72 s until downed, and a checkpoint restart (power node, x 2510) died again the
+// same way — a death loop. Oxygen now refills whenever the marine is out of every active vacuum.
+test('vacuum: once out of the breach the oxygen refills and the marine stops suffocating (QZ-17)', async () => {
+  const { fixture, tick } = await import('./engine-host-v188.mjs');
+  const { CAMPAIGNS: list, WORLDS } = await import('../src/content.js');
+  const entry = list.find(candidate => candidate.id === 'special-narrative-qz17');
+  const world = WORLDS.find(candidate => candidate.id === entry.worldId) || WORLDS[0];
+  const { engine } = await fixture({ campaign: entry, options: { world } });
+  // The host fixture clears the hazards: the QZ-17 strip seen on the real page (x 1324, y 848, 195 × 20) is restored.
+  const vacuum = { id: 'qz17-breach', kind: 'vacuum', x: 1324, y: 848, w: 195, h: 20, active: true };
+  engine.hazards = [vacuum];
+  engine.enemies = []; engine.hostileProjectiles = [];
+  // Inside the strip: oxygen drains.
+  Object.assign(engine.player, { x: vacuum.x + vacuum.w / 2 - engine.player.w / 2, y: vacuum.y + vacuum.h - engine.player.h + 10, vx: 0, vy: 0 });
+  engine.player.health = 1e6; engine.player.maxHealth = 1e6;
+  for (let i = 0; i < 400 && engine.environmentStatus.oxygen > 0; i++) { engine.player.x = vacuum.x + vacuum.w / 2 - engine.player.w / 2; tick(engine, 0.05); }
+  assert.equal(engine.environmentStatus.oxygen, 0, 'the breach empties the oxygen');
+  assert.equal(engine.environmentStatus.lastHazard, 'vacuum');
+  // Out of the strip (power node checkpoint, far to the right): no more suffocation, oxygen refills.
+  engine.player.maxHealth = 100; engine.player.health = 55;
+  Object.assign(engine.player, { x: vacuum.x + vacuum.w + 900, vx: 0, vy: 0 });
+  tick(engine, 4);
+  assert.equal(engine.player.health, 55, 'no vacuum damage away from the breach');
+  assert.ok(engine.environmentStatus.oxygen > 0, 'oxygen refills away from the breach');
+  assert.equal(engine.mission.state, 'active');
+});
