@@ -7924,7 +7924,21 @@ export const EN_CATALOG_V185 = Object.freeze({
 "MUR RECONSTRUIT · PORTE EST": "REBUILT WALL · EAST GATE",
 "EMBARQUEMENT SUSPENDU · ZONE MENACÉE": "BOARDING SUSPENDED · ZONE UNDER THREAT",
 "EMBARQUEMENT EN COURS": "BOARDING IN PROGRESS",
-"PORTE EST OUVERTE · BRÈCHE NORD OUVERTE": "EAST GATE OPEN · NORTH BREACH OPEN"
+"PORTE EST OUVERTE · BRÈCHE NORD OUVERTE": "EAST GATE OPEN · NORTH BREACH OPEN",
+// V188 campaign combat, lot C: the Interlude hunt aboard (hub-interlude-hunt-v188.js).
+"Coupure de courant au pont 2. Tableau de l’atelier : router l’énergie. Les cloisons se soudent (E maintenu).": "Power cut on deck 2. Workshop junction: route the power. Bulkheads can be welded (hold E).",
+"Une soudure cède : la créature passe la cloison !": "A weld gives way: the creature is through the bulkhead!",
+"Cloison soudée.": "Bulkhead welded.",
+"Soudure défaite.": "Weld undone.",
+"Énergie vers les lumières : le pont 2 s’éclaire.": "Power to the lights: deck 2 lights up.",
+"Énergie vers les caméras : chaque menace est signalée.": "Power to the cameras: every threat is marked.",
+"Énergie vers les cloisons : fermées, elles retiennent les créatures.": "Power to the bulkheads: closed, they hold the creatures back.",
+"COUPÉ": "CUT",
+"LUMIÈRES": "LIGHTS",
+"CAMÉRAS": "CAMERAS",
+"CLOISONS": "BULKHEADS",
+"E (MAINTENIR) — SOUDER LA CLOISON": "E (HOLD) — WELD THE BULKHEAD",
+"CAMÉRAS · AUCUN MOUVEMENT": "CAMERAS · NO MOVEMENT"
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).
@@ -8621,5 +8635,12 @@ export const EN_PATTERNS_V185 = Object.freeze({
 "COLONNE {0} · ARRÊTÉE": "COLUMN {0} · HALTED",
 "COLONNE {0} · EN MARCHE": "COLUMN {0} · MOVING",
 "SENTINELLE {0} · DÉTRUITE": "SENTRY {0} · DESTROYED",
-"SENTINELLE {0} · MUNITIONS {1} · PV {2}": "SENTRY {0} · AMMO {1} · HP {2}"
+"SENTINELLE {0} · MUNITIONS {1} · PV {2}": "SENTRY {0} · AMMO {1} · HP {2}",
+// V188 campaign combat, lot C: the Interlude hunt aboard (hub-interlude-hunt-v188.js).
+"E — ROUTER L’ÉNERGIE · {0} → {1}": "E — ROUTE THE POWER · {0} → {1}",
+"E (MAINTENIR) — SOUDER LA CLOISON · {0} %": "E (HOLD) — WELD THE BULKHEAD · {0} %",
+"E (MAINTENIR) — DESSOUDER LA CLOISON · SOUDURE {0} %": "E (HOLD) — CUT THE WELD · WELD {0} %",
+"E (MAINTENIR) — DESSOUDER LA CLOISON · SOUDURE {0} % · {1} %": "E (HOLD) — CUT THE WELD · WELD {0} % · {1} %",
+"ÉNERGIE · {0} · CLOISONS SOUDÉES {1}/{2}": "POWER · {0} · WELDED BULKHEADS {1}/{2}",
+"CAMÉRAS · {0}": "CAMERAS · {0}"
 });

@@ -372,6 +372,7 @@ const SHELL = Object.freeze([
   '/src/colony-crew-slots-v188.js',
   '/src/colony-mission-levels-v188.js',
   '/src/colony-siege-v188.js',
+  '/src/hub-interlude-hunt-v188.js',
   '/src/colony-level-places-v188.js',
   '/src/colony-level-art-v188.js',
   '/src/station-mission-levels-v188.js',

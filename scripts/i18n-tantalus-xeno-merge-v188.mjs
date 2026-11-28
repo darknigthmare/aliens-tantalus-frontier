@@ -1342,7 +1342,20 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "MUR RECONSTRUIT · PORTE EST",
       "EMBARQUEMENT SUSPENDU · ZONE MENACÉE",
       "EMBARQUEMENT EN COURS",
-      "PORTE EST OUVERTE · BRÈCHE NORD OUVERTE"
+      "PORTE EST OUVERTE · BRÈCHE NORD OUVERTE",
+      "Coupure de courant au pont 2. Tableau de l’atelier : router l’énergie. Les cloisons se soudent (E maintenu).",
+      "Une soudure cède : la créature passe la cloison !",
+      "Cloison soudée.",
+      "Soudure défaite.",
+      "Énergie vers les lumières : le pont 2 s’éclaire.",
+      "Énergie vers les caméras : chaque menace est signalée.",
+      "Énergie vers les cloisons : fermées, elles retiennent les créatures.",
+      "COUPÉ",
+      "LUMIÈRES",
+      "CAMÉRAS",
+      "CLOISONS",
+      "E (MAINTENIR) — SOUDER LA CLOISON",
+      "CAMÉRAS · AUCUN MOUVEMENT"
     ],
     "changed": {
       "Extraire le renseignement synthétique": {
@@ -1523,7 +1536,13 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "COLONNE {0} · ARRÊTÉE",
       "COLONNE {0} · EN MARCHE",
       "SENTINELLE {0} · DÉTRUITE",
-      "SENTINELLE {0} · MUNITIONS {1} · PV {2}"
+      "SENTINELLE {0} · MUNITIONS {1} · PV {2}",
+      "E — ROUTER L’ÉNERGIE · {0} → {1}",
+      "E (MAINTENIR) — SOUDER LA CLOISON · {0} %",
+      "E (MAINTENIR) — DESSOUDER LA CLOISON · SOUDURE {0} %",
+      "E (MAINTENIR) — DESSOUDER LA CLOISON · SOUDURE {0} % · {1} %",
+      "ÉNERGIE · {0} · CLOISONS SOUDÉES {1}/{2}",
+      "CAMÉRAS · {0}"
     ],
     "changed": {
       "TEMPS {0} S · VISÉE {1}": {
