@@ -19,6 +19,7 @@ import { blockedByFootprintV188 } from './hub-depth-rooms-v188.js';
 import { selectMissionTemplateV52 } from './mission-levels-v52.js';
 import { colonyC1PlacesV188 } from './colony-level-places-v188.js';
 import { stationS1PlacesV188 } from './station-level-places-v188.js';
+import { queensEyriePlacesV188 } from './queens-level-places-v188.js';
 
 export const DEPTH_HOLD_LANE_MIN_V188 = 20;
 export const DEPTH_HOLD_Z_PER_METRE_V188 = 22;
@@ -255,6 +256,21 @@ export const DEPTH_HOLD_DEFINITIONS_V188 = Object.freeze([
       ], bounds, features, this);
       return { props: placed, bay: null, skipped };
     },
+    sleeperSlots: Object.freeze([])
+  }),
+  // V188 « La Saison des Reines », 2.4 « La Reine volante » (spec 011, T106): the eyrie at the top of the needle, the
+  // flat ledge that ends the ridge route of the planet template (queens-level-places-v188.js), is a depth section:
+  // the Queen is fought there in 2.5D, the ledges below stay side view. Bare rock: no floor object [PROPOSÉ]; the
+  // nest stands on the wall (art of the level). The big castes span its whole depth, as in every hold.
+  Object.freeze({
+    id: 'queens-2-4-eyrie', spec: 'queens-levels', campaignIds: Object.freeze(['queens-2-4-aire']),
+    zoneId: null, zMin: -80, zMax: 0, doorBand: 20, interactBand: 24, speed: 150, railCovers: false, bigCastes: 'span', deckPerspectiveSpan: 640,
+    bounds(engine) {
+      const { arena } = queensEyriePlacesV188(engine);
+      const floor = list(engine?.platforms).some(entry => entry.id === 'planet-e12-from-approach' && Math.abs(entry.y - arena.y) < 1);
+      return floor && arena.x1 - arena.x0 > 300 ? { x0: arena.x0, x1: arena.x1, floorY: arena.y } : null;
+    },
+    layout() { return { props: [], bay: null, skipped: [] }; },
     sleeperSlots: Object.freeze([])
   })
 ]);
