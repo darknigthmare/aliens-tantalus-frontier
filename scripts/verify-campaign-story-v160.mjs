@@ -1,4 +1,5 @@
 import { colonyPreparationCrewV188 } from '../src/colony-mission-levels-v188.js';
+import { missionLoadoutVerdictV188 } from '../src/mission-register-v188.js';
 import test from 'node:test';
 import { deriveStoryCampaignV188, markStoryDebriefSeenV188, markStoryCinematicSeenV188,
   normalizeStoryCampaignV188, interludeDueV188, STORY_RELAY_CAMPAIGN_ID_V188 } from '../src/story-campaign-v188.js';
@@ -521,7 +522,7 @@ test('PR15: the actual app review callback restores focus to the replaced topic 
     root.replaceChildren(); resets.push(document.activeElement);
     launch = document.createElement('button'); root.append(launch);
   } });
-  const dependencies = { saveSystem: system, deriveStoryCampaignV188, markStoryDebriefSeenV188, campaignObjectiveLabelV188, researchBonusRowV188: () => '', colonyPreparationCrewV188, STORY_RELAY_CAMPAIGN_ID_V188, clone, preserveCampaignStoryReturnV160,
+  const dependencies = { saveSystem: system, deriveStoryCampaignV188, markStoryDebriefSeenV188, campaignObjectiveLabelV188, researchBonusRowV188: () => '', missionLoadoutVerdictV188, colonyPreparationCrewV188, STORY_RELAY_CAMPAIGN_ID_V188, clone, preserveCampaignStoryReturnV160,
     // Supply the actual archive selectors used by the extracted production
     // renderer; its initial cut is explicit and this report remains QZ-18.
     FIORINA_CUTS_V114, isFiorinaCampaignV114, fiorinaCutForOperationV114, pendingFiorinaCutV114: 'theatrical',
@@ -863,7 +864,7 @@ async function driveNativeReturnConsultation({ seen = [], alreadyDebriefed = fal
     renderColonyReconstructionV188() {}, renderStationFrontV188() {}, renderQueensPanelV188() {}, renderCrewQuestsPanelV188() {}, renderAct5PanelV188() {},
     preserveCampaignStoryReturnV160, preserveConvoyReturnHistoryV162, preserveLetheContinuityV163,
     mountCampaignDebriefV160, mountCampaignDebriefV161, mountConvoyReturnHistoryV162, mountLetheContinuityV163,
-    recordCampaignStoryReviewV160, recordLetheContinuityReviewV163, campaignObjectiveLabelV188, researchBonusRowV188: () => '', colonyPreparationCrewV188,
+    recordCampaignStoryReviewV160, recordLetheContinuityReviewV163, campaignObjectiveLabelV188, researchBonusRowV188: () => '', missionLoadoutVerdictV188, colonyPreparationCrewV188,
     getOperationBrief: () => ({ crewIds: [], ready: true, risk: 0, hours: 0 }), resolveCrewDefinitionV85: member => member,
     getSpecialOperationByCampaignIdV67: () => null, isSoloSpecialOperationV131: () => true,
     getAlphaBravoStrategicRecoveryV69: () => ({ canAbandon: false }),
