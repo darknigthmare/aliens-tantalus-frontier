@@ -1,4 +1,6 @@
 import { stableMissionHashV52 } from './mission-levels-v52.js';
+import { missionRegisterProfileV188, resolveMissionRegisterV188 } from './mission-register-v188.js';
+import { INSERTION_SAFE_ZONE_V188 } from './insertion-safe-zone-v188.js';
 
 // Occasional bounded pressure in ordinary missions. Campaign controllers own
 // their own populations; no new canonical caste or dedicated artwork is claimed.
@@ -6,6 +8,35 @@ export const HORDE_DIRECTOR_V132 = Object.freeze({ schema: 132, firstWave: 45, f
   emissionInterval: .55, waveSize: 10, maxWaves: 3, maxTotal: 30, maxLive: 12,
   maxGlobalLive: 48, maxStored: 96, maxPool: 12, duration: 240, impactInterval: .85,
   profiles: Object.freeze(['enemy-004-drone-big-chap', 'enemy-005-warrior', 'enemy-006-runner']) });
+
+/** V188 — owner decision of 2026-11-28 (CB-1 answer B, extended): Act I (QZ-17) also gets the rear entries
+ * (enemy-tactics-v130.js) and this director, on top of the squad orders. Its written encounters stay the backbone.
+ * Rules for a story chapter [PROPOSÉ]:
+ * - waves: `waveSize` × the register's spawn multiplier (Horror ×0.5: 5 per wave, 15 at most); the tension director
+ *   (tension-director-v188.js) already holds a wave outside its build phase and stretches the cooldown by the same rate;
+ * - insertion: never inside the 900 px safe radius around the insertion anchor, never during the 4 s grace;
+ * - depth hold: never an entrance over the hold floor (its sleepers and lanes keep their staging; the horde castes are
+ *   not wide castes, and the prowler cap of the hold applies as everywhere);
+ * - written beats: a mission-level spawn armed by an event (the cargo decompression, the bridge ambush) closes its
+ *   zone while it is pending and while it runs (its creatures awake, or less than `beatQuietSeconds` since it fired);
+ *   no wave starts while a beat runs anywhere. Other `special-*` chapters are unchanged. */
+export const STORY_PRESSURE_CHAPTERS_V188 = Object.freeze(['special-narrative-qz17']);
+export const storyPressureChapterV188 = id => STORY_PRESSURE_CHAPTERS_V188.includes(String(id || ''));
+export const STORY_PRESSURE_V188 = Object.freeze({ schema: 188, safeRadius: INSERTION_SAFE_ZONE_V188.radius, holdMargin: 60, beatQuietSeconds: 20, retrySeconds: 2 });
+/** Pure: the wave size of a campaign (10 outside the story chapters; register multiplier inside, 1-10). */
+export function hordeWaveSizeV188(campaign) {
+  if (!storyPressureChapterV188(campaign?.id)) return HORDE_DIRECTOR_V132.waveSize;
+  const multiplier = missionRegisterProfileV188(resolveMissionRegisterV188(campaign)).spawnMultiplier;
+  return Math.max(0, Math.min(HORDE_DIRECTOR_V132.waveSize, Math.round(HORDE_DIRECTOR_V132.waveSize * (Number(multiplier) || 0))));
+}
+/** Pure: why an entrance is closed to story pressure (rear entry or horde), or null when it is open. */
+export function storyEntranceClosedV188(entrance, { insertion = null, section = null, beats = [] } = {}) {
+  const rules = STORY_PRESSURE_V188, cx = entrance.x + entrance.w / 2;
+  if (insertion && Number.isFinite(insertion.x) && Math.hypot(cx - insertion.x, entrance.floorY - insertion.y) < rules.safeRadius) return 'insertion';
+  if (section && cx >= section.x0 - rules.holdMargin && cx <= section.x1 + rules.holdMargin && Math.abs(entrance.floorY - section.floorY) < 8) return 'depth-hold';
+  if (beats.some(beat => beat.state !== 'resolved' && beat.zoneId && beat.zoneId === entrance.zoneId)) return 'written-beat';
+  return null;
+}
 const list = value => Array.isArray(value) ? value : [];
 const clone = value => structuredClone(value);
 const finite = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
@@ -26,16 +57,18 @@ export function hordeDirectorEligibleV132(options = {}, engine = null) {
     // The V88 flag installs contextual enemies in ordinary human missions.
     // Only an actual player Neuro transformation excludes this director.
     && !engine?.editorMode && !options.neuroProfile && !options.neuroMode && !engine?.neuro?.active
-    && !campaign.specialOperationId && Boolean(campaign.id) && !/^(special-|qa-|editor-|custom-)/i.test(campaign.id)
+    && Boolean(campaign.id) && (storyPressureChapterV188(campaign.id) ? hordeWaveSizeV188(campaign) > 0
+      : !campaign.specialOperationId && !/^(special-|qa-|editor-|custom-)/i.test(campaign.id))
     && !/hub|dojo|bioforge|arena|preview|sandbox/i.test(`${scene}:${campaign.id}:${campaign.mode || ''}`)
     && !['isHiveMissionV131', 'isMechaMissionV131', 'isEcosystemMissionV131', 'isLegacyMissionV131',
       'isC12HordeV121', 'isApcConvoyV121', 'isBlackCocoonV121', 'isArchiveRelayV122', 'isCargoBrutalV67']
       .some(method => engine?.[method]?.());
 }
 
-function initial(signature, identity) {
+function initial(signature, identity, waveSize = HORDE_DIRECTOR_V132.waveSize) {
   const token = stamp(signature, identity), hash = Number.parseInt(token, 16), firstWarningAt = 45 + hash % 36, eventSelected = hash % 5 !== 0;
-  return { schema: 132, signature, identity: { ...identity }, stamp: token, elapsed: 0, firstWarningAt, eventSelected,
+  // V188: a story chapter stores its smaller wave (register multiplier); a generic mission keeps the V132 shape.
+  return { schema: 132, ...(waveSize !== HORDE_DIRECTOR_V132.waveSize ? { waveSize } : {}), signature, identity: { ...identity }, stamp: token, elapsed: 0, firstWarningAt, eventSelected,
     nextWave: firstWarningAt, phase: eventSelected ? 'waiting' : 'exhausted', wave: 0, waveEmitted: 0, emitted: 0,
     killed: 0, retired: 0, cancelled: 0, warningRemaining: 0, emissionClock: 0, impactCooldown: 0,
     entrances: [], actors: [], peakLive: 0, peakStored: 0, checks: 0, blocked: 0, impacts: 0, recycled: 0 };
@@ -48,9 +81,12 @@ export function validateHordeDirectorV132(raw, context = {}) {
     || identityKeys.filter(key => key !== 'seed').some(key => typeof raw.identity[key] !== 'string' || raw.identity[key].length > 160)
     || raw.stamp !== stamp(raw.signature, raw.identity) || context.signature && raw.signature !== context.signature
     || context.identity && !sameIdentity(raw.identity, context.identity)) return { valid: false, reason: 'horde-signature-mismatch-v132' };
-  const fields = { elapsed: [0, limits.duration], nextWave: [0, 604800], wave: [0, limits.maxWaves], waveEmitted: [0, limits.waveSize],
-    emitted: [0, limits.maxTotal], killed: [0, limits.maxTotal], retired: [0, limits.maxTotal], cancelled: [0, limits.maxTotal],
-    warningRemaining: [0, limits.warning], emissionClock: [0, limits.emissionInterval], impactCooldown: [0, limits.impactInterval],
+  const waveSize = raw.waveSize ?? limits.waveSize;
+  if (!Number.isInteger(waveSize) || waveSize < 1 || waveSize > limits.waveSize || raw.waveSize === limits.waveSize
+    || Number.isInteger(context.waveSize) && context.waveSize !== waveSize) return { valid: false, reason: 'horde-progress-inconsistent-v132' };
+  const fields = { elapsed: [0, limits.duration], nextWave: [0, 604800], wave: [0, limits.maxWaves],
+    emitted: [0, limits.maxWaves * waveSize], killed: [0, limits.maxTotal], retired: [0, limits.maxTotal], cancelled: [0, limits.maxTotal],
+    waveEmitted: [0, waveSize], warningRemaining: [0, limits.warning], emissionClock: [0, limits.emissionInterval], impactCooldown: [0, limits.impactInterval],
     peakLive: [0, limits.maxLive], peakStored: [0, limits.maxStored], checks: [0, 1e9], blocked: [0, 1e9], impacts: [0, 1e9], recycled: [0, limits.maxTotal] };
   if (!phaseNames.includes(raw.phase) || Object.entries(fields).some(([key, range]) => !finite(raw[key], ...range))
     || raw.firstWarningAt !== 45 + Number.parseInt(raw.stamp, 16) % 36 || raw.eventSelected !== (Number.parseInt(raw.stamp, 16) % 5 !== 0)
@@ -64,15 +100,15 @@ export function validateHordeDirectorV132(raw, context = {}) {
     || raw.actors.filter(actor => !actor.alive).length + raw.retired !== raw.killed
     || raw.actors.filter(actor => actor.alive).length > limits.maxLive
     || raw.wave === 0 && (raw.emitted || raw.entrances.length || !['waiting', 'exhausted'].includes(raw.phase))
-    || raw.wave > 0 && !raw.entrances.length || raw.emitted > raw.wave * limits.waveSize
-    || raw.waveEmitted > raw.emitted || raw.emitted !== Math.max(0, raw.wave - 1) * limits.waveSize + raw.waveEmitted
+    || raw.wave > 0 && !raw.entrances.length || raw.emitted > raw.wave * waveSize
+    || raw.waveEmitted > raw.emitted || raw.emitted !== Math.max(0, raw.wave - 1) * waveSize + raw.waveEmitted
     || raw.wave > 0 && raw.elapsed < raw.firstWarningAt
     || raw.elapsed === limits.duration && raw.phase !== 'exhausted'
     || raw.phase === 'warning' && (raw.warningRemaining <= 0 || raw.waveEmitted !== 0)
-    || raw.phase === 'emitting' && (raw.warningRemaining !== 0 || raw.waveEmitted >= limits.waveSize)
-    || raw.phase === 'waiting' && raw.wave !== 0 || raw.phase === 'cooldown' && (raw.warningRemaining !== 0 || raw.waveEmitted !== limits.waveSize)
+    || raw.phase === 'emitting' && (raw.warningRemaining !== 0 || raw.waveEmitted >= waveSize)
+    || raw.phase === 'waiting' && raw.wave !== 0 || raw.phase === 'cooldown' && (raw.warningRemaining !== 0 || raw.waveEmitted !== waveSize)
     || raw.phase === 'exhausted' && raw.eventSelected && raw.elapsed < limits.duration
-      && (raw.wave !== limits.maxWaves || raw.waveEmitted !== limits.waveSize))
+      && (raw.wave !== limits.maxWaves || raw.waveEmitted !== waveSize))
     return { valid: false, reason: 'horde-progress-inconsistent-v132' };
   const bounds = context.bounds || { width: 6200, height: 1200 }, descriptors = list(context.enemies);
   for (const actor of raw.actors) {
@@ -161,8 +197,25 @@ export function withHordeDirectorV132(Base) {
       }
       if (!this.rearEntrancesV130.length) { this.hordeDirectorReasonV132 = 'no-physical-entrance'; return false; }
       if (this.hordeDirectorV132?.signature === plan.signature) return true;
-      this.hordeDirectorV132 = initial(plan.signature, this.resumeIdentity); this.hordeDirectorReasonV132 = null;
+      this.hordeDirectorV132 = initial(plan.signature, this.resumeIdentity, this.hordeWaveSizeV188()); this.hordeDirectorReasonV132 = null;
       return true;
+    }
+    hordeWaveSizeV188() { return hordeWaveSizeV188(this.hordeOptionsV132?.campaign || this.campaign); }
+    storyPressureActiveV188() { return storyPressureChapterV188((this.hordeOptionsV132?.campaign || this.campaign)?.id); }
+    /** The written beats of the level: spawns armed by an event (pending, running, resolved). */
+    writtenBeatsV188() {
+      const now = Number(this.mission?.elapsed) || 0, enemies = list(this.enemies);
+      return [...(this.missionLevelSpawns?.values?.() || [])].filter(spawn => spawn.triggerEventId).map(spawn => {
+        const awake = enemies.some(enemy => enemy.levelSpawnId === spawn.id && enemy.alive && !enemy.dormant);
+        const state = !spawn.active ? 'pending' : awake || now - (Number(spawn.activatedAt) || 0) < STORY_PRESSURE_V188.beatQuietSeconds ? 'running' : 'resolved';
+        return { id: spawn.id, zoneId: spawn.zoneId, state };
+      });
+    }
+    /** Why an entrance is closed to the story pressure of this chapter (null: open, or not a story chapter). */
+    storyEntranceClosedV188(entrance) {
+      if (!this.storyPressureActiveV188()) return null;
+      return storyEntranceClosedV188(entrance, { insertion: this.missionLevelRuntime?.anchors?.spawn || null,
+        section: this.missionDepthSectionV188 || null, beats: this.writtenBeatsV188() });
     }
     hordeSimulationActiveV132() {
       return Boolean(this.hordeDirectorV132 && this.running && !this.paused && !this.enemyAtlasLoadingPausedV65
@@ -171,7 +224,7 @@ export function withHordeDirectorV132(Base) {
     hordeContextV132(raw) {
       return { signature: this.missionLevelRuntime?.signature, identity: this.resumeIdentity,
         entrances: this.rearEntrancesForTacticsV130?.() || [], profiles: [...(this.hordeProfilesV132?.keys() || [])],
-        bounds: this.missionLevelBounds, bodies: this.hordeBodiesV132, ...(raw ? { enemies: raw.enemies, drops: raw.drops } : {}) };
+        bounds: this.missionLevelBounds, bodies: this.hordeBodiesV132, waveSize: this.hordeWaveSizeV188(), ...(raw ? { enemies: raw.enemies, drops: raw.drops } : {}) };
     }
     selectHordeEntrancesV132() {
       const state = this.hordeDirectorV132;
@@ -179,6 +232,7 @@ export function withHordeDirectorV132(Base) {
       const targets = this.tacticsTargetsV130().filter(box), camera = this.camera || { x: 0, y: 0 };
       return this.rearEntrancesForTacticsV130().filter(entrance => {
         state.checks++;
+        if (this.storyEntranceClosedV188(entrance)) return false;
         return probes.some(probe => this.rearThresholdValidV130(probe, entrance, { occupied: true })) && targets.some(actor => {
           const p = center(actor); return Math.hypot(p.x - entrance.x - entrance.w / 2, actor.y + actor.h - entrance.floorY) < 850;
         });
@@ -191,6 +245,10 @@ export function withHordeDirectorV132(Base) {
     beginHordeWarningV132() {
       const state = this.hordeDirectorV132, limits = HORDE_DIRECTOR_V132;
       if (state.wave >= limits.maxWaves || state.emitted >= limits.maxTotal) { state.phase = 'exhausted'; return false; }
+      // Story chapter: never during the insertion grace, never while a written beat runs.
+      if (this.storyPressureActiveV188() && (this.insertionGraceActiveV188?.() || this.writtenBeatsV188().some(beat => beat.state === 'running'))) {
+        state.blocked++; state.nextWave = state.elapsed + STORY_PRESSURE_V188.retrySeconds; return false;
+      }
       const entrances = this.selectHordeEntrancesV132();
       if (!entrances.length) { state.blocked++; state.nextWave = state.elapsed + 2; return false; }
       state.wave++; state.waveEmitted = 0; state.entrances = entrances; state.phase = 'warning'; state.warningRemaining = limits.warning;
@@ -231,7 +289,7 @@ export function withHordeDirectorV132(Base) {
       const id = `horde-v132-${state.stamp}-${state.emitted + 1}`;
       const actor = this.createHordeActorV132(profileId, id, entrance); if (!actor) { state.blocked++; return false; }
       state.emitted++; state.waveEmitted++; state.emissionClock = limits.emissionInterval;
-      if (state.waveEmitted === limits.waveSize) { state.phase = state.wave >= limits.maxWaves ? 'exhausted' : 'cooldown'; state.nextWave = state.elapsed + limits.interval; }
+      if (state.waveEmitted === (state.waveSize ?? limits.waveSize)) { state.phase = state.wave >= limits.maxWaves ? 'exhausted' : 'cooldown'; state.nextWave = state.elapsed + limits.interval; }
       this.syncHordeActorsV132();
       this.onEvent?.({ type: 'horde-delivery-v132', wave: state.wave, enemyId: id, entranceId: entrance.id });
       return true;
@@ -327,7 +385,7 @@ export function withHordeDirectorV132(Base) {
         const previousEnemies = this.enemies;
         this.enemies = this.enemies.filter(enemy => !own(enemy));
         const result = super.applyResumeState(raw);
-        if (result?.applied) { this.hordeDirectorV132 = initial(this.missionLevelRuntime.signature, this.resumeIdentity);
+        if (result?.applied) { this.hordeDirectorV132 = initial(this.missionLevelRuntime.signature, this.resumeIdentity, this.hordeWaveSizeV188());
           this.hordeDirectorV132.nextWave = Math.max(this.hordeDirectorV132.firstWarningAt, (Number(raw.mission?.elapsed) || 0) + 10);
           this.hordeDirectorV132.elapsed = Math.min(HORDE_DIRECTOR_V132.duration, Number(raw.mission?.elapsed) || 0);
           if (this.hordeDirectorV132.elapsed === HORDE_DIRECTOR_V132.duration) this.hordeDirectorV132.phase = 'exhausted';

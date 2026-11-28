@@ -31,9 +31,38 @@
 // |         | that carries facehuggers on its back and throws them at hosts    | 2 at most drop when it dies; 4 alive at once    | brood on its back    |
 // The released facehuggers are ordinary `enemy-002-facehugger` actors: their own specialised
 // runtime (enemy-facehugger-combat-v65.js) drives them, this layer never does.
+//
+// Lot D (owner decision of 2026-11-28, in this order). Admissibility first: the registry profile AND the catalogue
+// identity (`biologicalBase`, legacy id), never a specialised runtime (SPECIALIZED of enemy-behavior-registry-v119.js:
+// Burster, the exact Prowler, Korari…), never a boss or a horde actor, xenomorph family only.
+// | caste      | documented by the source                                   | adapted by the project                          | to define               |
+// | boiler     | Aliens: Colonial Marines (2013): a swollen caste that       | base AI: detonates on contact (one target). This| acid pool left on the   |
+// |            | bursts into acid near marines                               | layer: the burst also hits every other marine   | floor; final burst art  |
+// |            |                                                             | within 130 px (×0.6), and dying from any other  |                         |
+// |            |                                                             | cause bursts (×0.75); it walks toward the       |                         |
+// |            |                                                             | marine with the most mates within 160 px        |                         |
+// | praetorian | Aliens versus Predator 2 (2001), Aliens vs. Predator (2010):| stays within 420 px of a live Queen within      | breaking welded doors   |
+// |            | a large crested royal guard of the Queen                    | 900 px unless a marine comes within 320 px of   | of the survival         |
+// |            |                                                             | her; telegraphed charge (0.6 s, then 330 px/s   | operation (V70)         |
+// |            |                                                             | for 0.9 s) stopped by walls and doors; strikes  |                         |
+// |            |                                                             | placed sentries, traps and barriers (×3), claws |                         |
+// |            |                                                             | a siege breach or a weld as three creatures     |                         |
+// | crawler    | Aliens: Colonial Marines (2013): the Lurker, a low caste    | « Rampant » (owner's label) = the Lurker lines  | the name « Crawler » has|
+// |            | that moves along walls and ceilings and ambushes            | of the catalogue: every one clings under a real | no catalogue entry: the |
+// |            |                                                             | platform (story chapters: Act I only), drops    | mapping to the Lurker   |
+// |            |                                                             | on a marine passing below and strikes on        | lines is to confirm     |
+// |            |                                                             | landing; takes a vent within 260 px when its    |                         |
+// |            |                                                             | target is 420 px away or on another deck        |                         |
+// | stalker    | none: Reef Stalker and Caravan Stalker are project concept  | « Chasseur » = the Stalker lines: never walks   | a documented stalker    |
+// |            | lines (bible §54, concepts ACM and Crucible)                | into the marine's facing (holds, backs off      | caste of the franchise  |
+// |            |                                                             | under 200 px), flanks through a vent after      |                         |
+// |            |                                                             | 1.5 s watched, rushes when his back is turned   |                         |
+// |            |                                                             | and strikes from behind (×1.3)                  |                         |
 
 import { isEnemyBatchCombatV66 } from './enemy-batch-combat-v66.js';
 import { ENEMIES } from './content.js';
+import { COLONY_SIEGE_RULES_V188 } from './colony-siege-v188.js';
+import { INTERLUDE_HUNT_RULES_V188 } from './hub-interlude-hunt-v188.js';
 
 export const CASTE_BEHAVIORS_V188 = Object.freeze({
   schema: 188,
@@ -46,7 +75,15 @@ export const CASTE_BEHAVIORS_V188 = Object.freeze({
   warrior: Object.freeze({ packRadius: 520, floorTolerance: 60, surgeFactor: 1.35, surgeSeconds: .8, cooldown: 4 }),
   spitter: Object.freeze({ minDistance: 150, backoffSpeed: 80, backoffSeconds: 1.2, cooldown: 2.5, fallbackPreferred: 290, verticalBand: 120 }),
   carrier: Object.freeze({ brood: 3, releaseMin: 150, releaseMax: 420, firstRelease: 1.5, interval: 6, deathDrop: 2, maxLive: 4,
-    broodProfileId: 'enemy-002-facehugger', serialBase: 700 })
+    broodProfileId: 'enemy-002-facehugger', serialBase: 700 }),
+  // Lot D [PROPOSÉ]
+  boiler: Object.freeze({ burstRadius: 130, contactShare: .6, deathShare: .75, groupRadius: 160, seekRange: 900, verticalBand: 120 }),
+  praetorian: Object.freeze({ guardRadius: 900, leash: 420, interceptRadius: 320, chargeMin: 170, chargeMax: 440, verticalBand: 60,
+    telegraph: .6, chargeSeconds: .9, chargeSpeed: 330, chargeDamage: 1.25, cooldown: 7, breakDamage: 3, breakInterval: .9, breakReach: 24, claws: 3 }),
+  crawler: Object.freeze({ dropReach: 110, landingReach: 90, ventMinDistance: 420, ventFloorGap: 120, ventReach: 260, ventCooldown: 8,
+    triggerDistance: 200, lungeFactor: 1.6, lungeSeconds: .5 }),
+  stalker: Object.freeze({ watchDistance: 480, keepAway: 200, backoffSpeed: 80, flankAfter: 1.5, ventReach: 260, flankOffset: 220, ventCooldown: 10,
+    dashFactor: 1.5, backStrike: 1.3, verticalBand: 120 })
 });
 
 /** Story chapters whose written staging admits a ceiling drone [PROPOSÉ]: Act I (Horror, « peu de combats, beaucoup
@@ -85,10 +122,27 @@ export function isCarrierCasteV188(enemy) {
  * rule; the spitter must really spit in this runtime (`behavior === 'spitter'`) and have NO specialised contract:
  * the exact Spitter (`enemy-010-spitter`, enemy-batch-combat-v66.js) already keeps 180-480 px by its own contract,
  * so this layer only gives the same discipline to the spitting castes without one (Reef Spitter and variants). */
+/** Lot D identities: the registry profile and the catalogue line together; never a specialised runtime, xenomorphs only. */
+const lineOfV188 = enemy => {
+  const profile = enemy?.behaviorProfileV119;
+  if (!profile || profile.specializedRuntime || !['xenomorph', 'to-define'].includes(profile.family ?? 'xenomorph')) return null;
+  return `${profile.biologicalBase || ''} ${profile.profileId || ''} ${enemy.profileId || enemy.id || ''}`.toLowerCase();
+};
+export function isBoilerCasteV188(enemy) { const line = lineOfV188(enemy); return Boolean(line && enemy.behaviorProfileV119.id === 'explosive' && /\bboiler\b/.test(line)); }
+export function isPraetorianCasteV188(enemy) { const line = lineOfV188(enemy); return Boolean(line && enemy.behaviorProfileV119.id === 'guardian' && /\bpraetorian\b/.test(line)); }
+/** « Crawler / Rampant »: the Lurker lines (Lurker, Arcology Lurker and their variants). */
+export function isCrawlerCasteV188(enemy) { const line = lineOfV188(enemy); return Boolean(line && enemy.behaviorProfileV119.id === 'ambusher' && /\blurker\b/.test(line)); }
+/** « Stalker / Chasseur »: the Stalker lines (Reef Stalker, Caravan Stalker and their variants); Korari is fauna and specialised. */
+export function isStalkerCasteV188(enemy) { const line = lineOfV188(enemy); return Boolean(line && ['ambusher', 'drone'].includes(enemy.behaviorProfileV119.id) && /\bstalker\b/.test(line)); }
+
 export function casteBehaviorIdV188(enemy) {
   if (!enemy || enemy.isBoss || enemy.hordeV132) return null;
   const profile = enemy.behaviorProfileV119, id = profile?.id;
+  if (isStalkerCasteV188(enemy)) return 'stalker';
+  if (isCrawlerCasteV188(enemy)) return 'crawler';
   if (['drone', 'runner', 'ambusher'].includes(id)) return id;
+  if (isBoilerCasteV188(enemy)) return 'boiler';
+  if (isPraetorianCasteV188(enemy)) return 'praetorian';
   if (id === 'warrior') return PACK_BEHAVIORS_V188[profile.packBehavior]?.consumer === 'warrior-surge' ? 'warrior' : null;
   if (id === 'acid') return enemy.behavior === 'spitter' && !isEnemyBatchCombatV66(enemy) ? 'spitter' : null;
   return isCarrierCasteV188(enemy) ? 'carrier' : null;
@@ -147,9 +201,12 @@ export function withCasteBehaviorsV188(Base) {
     }
     supportBoundsV188(enemy) {
       const foot = finite(enemy.y) + finite(enemy.h), x = centerX(enemy);
-      const surface = (Array.isArray(this.platforms) ? this.platforms : []).find(p => !p.lift && Math.abs(finite(p.y) - foot) < 4
-        && x >= p.x && x <= p.x + p.w);
-      return surface ? { min: surface.x, max: surface.x + surface.w - finite(enemy.w) } : null;
+      // Contiguous slabs of the same floor line are one support (a floor is often built of short slabs; lot D).
+      const spans = (Array.isArray(this.platforms) ? this.platforms : []).filter(p => !p.lift && !p.destroyed && Math.abs(finite(p.y) - foot) < 4 && finite(p.w) > 0)
+        .map(p => ({ left: finite(p.x), right: finite(p.x) + finite(p.w) })).sort((a, b) => a.left - b.left), merged = [];
+      for (const span of spans) { const last = merged.at(-1); if (last && span.left <= last.right + .5) last.right = Math.max(last.right, span.right); else merged.push({ ...span }); }
+      const surface = merged.find(span => x >= span.left && x <= span.right);
+      return surface ? { min: surface.left, max: surface.right - finite(enemy.w) } : null;
     }
     stepOnSupportV188(enemy, dx) {
       const bounds = this.supportBoundsV188(enemy); if (!bounds || !dx) return 0;
@@ -184,8 +241,10 @@ export function withCasteBehaviorsV188(Base) {
       if (this.isHiveMissionV131?.() || campaignId.startsWith('special-') && !CEILING_STORY_CHAPTERS_V188.includes(campaignId)) return;
       let index = 0;
       for (const enemy of Array.isArray(this.enemies) ? this.enemies : []) {
-        if (casteBehaviorIdV188(enemy) !== 'drone' || !enemy.alive || enemy.dormant) continue;
-        if (index++ % CASTE_BEHAVIORS_V188.ceiling.everyNth !== 0) continue;
+        const caste = casteBehaviorIdV188(enemy);
+        if (!['drone', 'crawler'].includes(caste) || !enemy.alive || enemy.dormant) continue;
+        // One drone in three; every crawler (« Rampant », lot D) looks for a ceiling.
+        if (caste === 'drone' && index++ % CASTE_BEHAVIORS_V188.ceiling.everyNth !== 0) continue;
         const anchor = this.ceilingAnchorV188(enemy); if (!anchor) continue;
         const floorY = feetY(enemy);
         enemy.y = finite(anchor.y) + finite(anchor.h, 0);
@@ -255,7 +314,9 @@ export function withCasteBehaviorsV188(Base) {
       return brood;
     }
     defeatEnemy(enemy, owner) {
+      const boiler = enemy?.alive && casteBehaviorIdV188(enemy) === 'boiler' && this.boilerDetonatingV188 !== enemy;
       const carrier = enemy?.alive && casteBehaviorIdV188(enemy) === 'carrier', result = super.defeatEnemy(enemy, owner);
+      if (boiler && !enemy.alive) this.boilerBurstV188(enemy, CASTE_BEHAVIORS_V188.boiler.deathShare, null, 'death');
       if (carrier && !enemy.alive && !this.insertionGraceActiveV188?.()) {
         const rules = CASTE_BEHAVIORS_V188.carrier;
         const drop = Math.max(0, Math.min(rules.deathDrop, this.carrierRemainingV188(enemy), rules.maxLive - this.carrierBroodLiveV188()));
@@ -273,16 +334,41 @@ export function withCasteBehaviorsV188(Base) {
         if (this.casteStatsV188) this.casteStatsV188.ceiling = Math.max(0, finite(this.casteStatsV188.ceiling) - 1);
       }
       if (enemy?.casteV188?.mode === 'ceiling') {
-        const player = this.player, rules = CASTE_BEHAVIORS_V188.ceiling;
-        const below = player && finite(player.y) > finite(enemy.y) && Math.abs(centerX(player) - centerX(enemy)) <= rules.dropReach;
+        const player = this.player, crawler = casteBehaviorIdV188(enemy) === 'crawler';
+        const reach = crawler ? CASTE_BEHAVIORS_V188.crawler.dropReach : CASTE_BEHAVIORS_V188.ceiling.dropReach;
+        const below = player && finite(player.y) > finite(enemy.y) && Math.abs(centerX(player) - centerX(enemy)) <= reach;
         if (enemy.alive && !below && !(enemy.hurtClock > 0)) { enemy.vx = 0; enemy.vy = 0; return undefined; }
-        enemy.casteV188.mode = 'idle'; enemy.alert = true; enemy.revealed = Math.max(finite(enemy.revealed), 1);
+        enemy.casteV188.mode = 'idle'; enemy.casteV188.falling = true; enemy.alert = true; enemy.revealed = Math.max(finite(enemy.revealed), 1);
+        // A crawler drops ON the marine: it lines up over him (never further than its reach) and strikes on landing.
+        if (crawler && below && enemy.alive && !this.insertionGraceActiveV188?.()) {
+          const hang = finite(enemy.casteV188.hangX, enemy.x);
+          enemy.x = Math.max(hang - reach, Math.min(hang + reach, centerX(player) - finite(enemy.w) / 2));
+          enemy.casteV188.landing = true; enemy.casteV188.triggered = true;
+        }
         this.onEvent?.({ type: 'ceiling-drop-v188', enemyId: enemy.id });
         this.pushCaption?.('danger', 'Au plafond !');
       }
       const caste = casteBehaviorIdV188(enemy), beforeX = enemy?.x;
-      const result = super.updateEnemy(enemy, delta);
-      if (!caste || !enemy.alive || enemy.dormant || !Number.isFinite(delta) || delta <= 0 || !this.player) return result;
+      const striker = this.casteStrikerV188; this.casteStrikerV188 = caste ? enemy : null;
+      let result; try { result = super.updateEnemy(enemy, delta); } finally { this.casteStrikerV188 = striker; }
+      if (!caste || !enemy.alive || enemy.dormant || enemy.ventTransit || !Number.isFinite(delta) || delta <= 0 || !this.player) return result;
+      // After a ceiling drop the body is back on a floor once its feet meet a support (the runtime does not set
+      // `grounded` back for an enemy; without this the layer stayed off for a dropped drone). Lot D.
+      if (enemy.casteV188?.falling && this.supportBoundsV188(enemy)) { enemy.casteV188.falling = false; enemy.grounded = true; }
+      // Crawler landing (lot D): the first grounded update after the drop strikes a marine right under it.
+      if (caste === 'crawler' && enemy.casteV188?.landing && !enemy.casteV188.falling) {
+        enemy.casteV188.landing = false;
+        const player = this.player, rules = CASTE_BEHAVIORS_V188.crawler;
+        if (!this.insertionGraceActiveV188?.() && Math.abs(centerX(player) - centerX(enemy)) <= rules.landingReach && Math.abs(feetY(player) - feetY(enemy)) < 40) {
+          this.damagePlayer?.(player, Math.max(1, Math.round(finite(enemy.damage, 14))), { source: `${enemy.name || 'Lurker'}:ceiling-drop` });
+          const stats = this.casteStatsV188 ||= { drone: 0, runner: 0, ambusher: 0 }; stats.crawlerDrop = (stats.crawlerDrop || 0) + 1;
+          this.onEvent?.({ type: 'caste-crawler-landing-v188', enemyId: enemy.id });
+        }
+      }
+      // A charge ends when the base AI takes over with its own attack.
+      if (caste === 'praetorian' && enemy.casteV188?.mode === 'charge' && (enemy.attacking || enemy.pendingMelee)) {
+        enemy.casteV188.mode = 'idle'; enemy.casteV188.cooldown = CASTE_BEHAVIORS_V188.praetorian.cooldown;
+      }
       // Warrior: striking or being hit calls the pack (rising edge), whatever this warrior is doing.
       if (caste === 'warrior') {
         // The hit clock is set between two updates (weapon runtime): the edge is read against the previous update.
@@ -350,6 +436,67 @@ export function withCasteBehaviorsV188(Base) {
           // Maintain the line of fire: inside its band it does not close in any further.
           enemy.x = beforeX; state.holding = true;
         } else state.holding = false;
+      } else if (caste === 'boiler') {
+        // Seeks groups: walks toward the marine with the most mates around him, when the base AI heads the other way.
+        if (!enemyAwareV188(enemy) || this.insertionGraceActiveV188?.()) return result;
+        const group = this.boilerGroupTargetV188(enemy);
+        if (!group) { state.mode = 'idle'; return result; }
+        const want = Math.sign(centerX(group.actor) - centerX(enemy)), moved = enemy.x - beforeX;
+        if (want && Math.sign(moved) !== want && Math.abs(centerX(group.actor) - centerX(enemy)) > 20) {
+          enemy.x = beforeX; this.stepOnSupportV188(enemy, want * Math.max(40, finite(enemy.speed, 90)) * delta); enemy.facing = want;
+        }
+        if (state.mode !== 'seek') {
+          state.mode = 'seek'; stats.boilerSeek = (stats.boilerSeek || 0) + 1;
+          this.onEvent?.({ type: 'caste-boiler-seek-v188', enemyId: enemy.id, targetId: group.actor.crewId || group.actor.id || 'player', group: group.count });
+        }
+      } else if (caste === 'praetorian') {
+        this.updatePraetorianV188(enemy, state, rules, { delta, beforeX, distance, away, stats });
+      } else if (caste === 'crawler') {
+        state.ventClock = Math.max(0, finite(state.ventClock) - delta);
+        const far = distance >= rules.ventMinDistance || Math.abs(feetY(player) - feetY(enemy)) > rules.ventFloorGap;
+        if (far && state.ventClock === 0 && enemyAwareV188(enemy) && !this.insertionGraceActiveV188?.() && !this.isHiveMissionV131?.()) {
+          state.ventClock = rules.ventCooldown;
+          if (this.casteVentV188(enemy, { x: centerX(player), y: feetY(player), depth: 0 }, rules.ventReach)) {
+            stats.crawlerVent = (stats.crawlerVent || 0) + 1; this.onEvent?.({ type: 'caste-crawler-vent-v188', enemyId: enemy.id });
+            return result;
+          }
+        }
+        // On the floor it keeps the ambush of the Lurker: still until close, then a lunge.
+        if (!state.triggered && (distance <= rules.triggerDistance || enemy.hurtClock > 0)) {
+          state.triggered = true; state.mode = 'lunge'; state.clock = rules.lungeSeconds; stats.crawler = (stats.crawler || 0) + 1;
+        }
+        if (!state.triggered) enemy.x = beforeX;
+        else if (state.mode === 'lunge') {
+          this.stepOnSupportV188(enemy, (enemy.x - beforeX) * (rules.lungeFactor - 1));
+          if (state.clock === 0) state.mode = 'idle';
+        }
+      } else if (caste === 'stalker') {
+        state.ventClock = Math.max(0, finite(state.ventClock) - delta);
+        const level = Math.abs(feetY(enemy) - feetY(player)) <= rules.verticalBand;
+        if (!enemyAwareV188(enemy) || !level) { state.mode = 'idle'; state.watched = 0; return result; }
+        if (playerWatchesV188(player, enemy, rules.watchDistance)) {
+          // Never into the marine's facing: it holds, gives ground under 200 px, then flanks through a vent.
+          state.watched = finite(state.watched) + delta; enemy.x = beforeX;
+          if (distance < rules.keepAway) this.stepOnSupportV188(enemy, away * rules.backoffSpeed * delta);
+          enemy.facing = -away;
+          if (state.mode !== 'avoid' && state.mode !== 'flank') {
+            state.mode = 'avoid'; stats.stalker = (stats.stalker || 0) + 1; this.onEvent?.({ type: 'caste-stalker-avoid-v188', enemyId: enemy.id });
+          }
+          if (state.watched >= rules.flankAfter && state.ventClock === 0 && !this.insertionGraceActiveV188?.() && !this.isHiveMissionV131?.()) {
+            state.ventClock = rules.ventCooldown;
+            const behind = centerX(player) - (player.facing < 0 ? -1 : 1) * rules.flankOffset;
+            if (this.casteVentV188(enemy, { x: behind, y: feetY(player), depth: 0 }, rules.ventReach)) {
+              state.mode = 'flank'; stats.stalkerFlank = (stats.stalkerFlank || 0) + 1;
+              this.onEvent?.({ type: 'caste-stalker-flank-v188', enemyId: enemy.id });
+            }
+          }
+        } else {
+          state.watched = 0;
+          if (distance <= rules.watchDistance) {
+            this.stepOnSupportV188(enemy, (enemy.x - beforeX) * (rules.dashFactor - 1));
+            if (state.mode !== 'rush') { state.mode = 'rush'; stats.stalkerRush = (stats.stalkerRush || 0) + 1; }
+          } else state.mode = 'idle';
+        }
       } else if (caste === 'carrier') {
         if (!Number.isFinite(state.releaseClock)) state.releaseClock = rules.firstRelease;
         const aware = enemyAwareV188(enemy);
@@ -365,6 +512,173 @@ export function withCasteBehaviorsV188(Base) {
         }
       }
       return result;
+    }
+    // —— Lot D helpers ——
+    /** Marines a caste can reach: the player, the co-op marine and the AI squad, alive, standing, outside vehicles and vents. */
+    casteMarinesV188() {
+      // The squad list itself, not activeSquadActors(): an acid burst or a charge does not depend on what one enemy perceives.
+      const coopCrewId = this.coopEnabled ? this.coop?.operatorId : null;
+      const squad = (Array.isArray(this.squadActors) ? this.squadActors : []).filter(member => !coopCrewId || member.crewId !== coopCrewId);
+      return [this.player, this.coopEnabled ? this.coop : null, ...squad]
+        .filter(actor => actor && actor.alive !== false && !actor.downed && !actor.inVehicle && !actor.ventTransit);
+    }
+    casteHitMarineV188(actor, amount, source) {
+      if (actor === this.player || actor === this.coop) return this.damagePlayer?.(actor, amount, { bypassCover: true, source });
+      return this.damageSquadMember?.(actor, amount, { source });
+    }
+    /** Back strike of a stalker: its blow lands on a marine whose back is turned to it. */
+    damagePlayer(actor, amount, options = {}) {
+      const striker = this.casteStrikerV188;
+      if (striker && amount > 0 && actor && casteBehaviorIdV188(striker) === 'stalker'
+        && Math.sign(centerX(striker) - centerX(actor)) !== (actor.facing < 0 ? -1 : 1)) {
+        const stats = this.casteStatsV188 ||= { drone: 0, runner: 0, ambusher: 0 }; stats.stalkerBackStrike = (stats.stalkerBackStrike || 0) + 1;
+        this.onEvent?.({ type: 'caste-stalker-back-strike-v188', enemyId: striker.id });
+        return super.damagePlayer(actor, Math.round(amount * CASTE_BEHAVIORS_V188.stalker.backStrike), options);
+      }
+      return super.damagePlayer(actor, amount, options);
+    }
+    /** An automatic vent traversal (the V62 network) from an entrance within reach, toward a target point. */
+    casteVentV188(enemy, targetPosition, reach) {
+      const network = this.missionVentNetworkV62;
+      if (!network || typeof this.beginMissionVentTraversalV62 !== 'function') return false;
+      const from = { x: centerX(enemy), y: feetY(enemy) };
+      const entrance = (Array.isArray(network.entrances) ? network.entrances : []).map(entry => ({ entry,
+        d: Math.hypot(from.x - finite(entry.worldPosition?.x), from.y - finite(entry.worldPosition?.y)) }))
+        .filter(item => item.d <= reach).sort((a, b) => a.d - b.d)[0]?.entry;
+      if (!entrance) return false;
+      return Boolean(this.beginMissionVentTraversalV62(enemy, { entranceId: entrance.id, actorKind: 'enemy', targetPosition, maximumDistance: reach, automatic: true }));
+    }
+    /** Boiler: the marine with the most mates within 160 px, on its deck and in range; null without a group. */
+    boilerGroupTargetV188(enemy) {
+      const rules = CASTE_BEHAVIORS_V188.boiler;
+      const marines = this.casteMarinesV188().filter(actor => Math.abs(feetY(actor) - feetY(enemy)) <= rules.verticalBand
+        && Math.abs(centerX(actor) - centerX(enemy)) <= rules.seekRange);
+      const ranked = marines.map(actor => ({ actor, count: marines.filter(other => Math.abs(centerX(other) - centerX(actor)) <= rules.groupRadius).length,
+        d: Math.abs(centerX(actor) - centerX(enemy)) })).sort((a, b) => b.count - a.count || a.d - b.d);
+      return ranked[0]?.count >= 2 ? ranked[0] : null;
+    }
+    boilerBurstV188(enemy, share, exclude = null, reason = 'death') {
+      if (this.insertionGraceActiveV188?.()) return 0;
+      const rules = CASTE_BEHAVIORS_V188.boiler, blast = Math.max(20, Math.round(finite(enemy.damage, 16) * 1.35));
+      const amount = Math.max(1, Math.round(blast * share)), cx = centerX(enemy), cy = finite(enemy.y) + finite(enemy.h) / 2;
+      let hit = 0;
+      for (const actor of this.casteMarinesV188()) {
+        if (actor === exclude || Math.hypot(centerX(actor) - cx, finite(actor.y) + finite(actor.h) / 2 - cy) > rules.burstRadius) continue;
+        this.casteHitMarineV188(actor, amount, `${enemy.name || 'Boiler'}:acid-burst`); hit++;
+      }
+      for (let index = 0; index < 5; index++) this.spawnImpact?.(cx + (index - 2) * 18, cy - 10 + (index % 2) * 14, '#b7cf4c');
+      const stats = this.casteStatsV188 ||= { drone: 0, runner: 0, ambusher: 0 }; stats.boiler = (stats.boiler || 0) + 1;
+      if (stats.boiler === 1) this.pushCaption?.('danger', 'Boiler : giclée d’acide !');
+      this.onEvent?.({ type: 'caste-boiler-burst-v188', enemyId: enemy.id, reason, hit, damage: amount });
+      return hit;
+    }
+    detonateEnemy(enemy, target) {
+      if (!enemy?.alive || casteBehaviorIdV188(enemy) !== 'boiler') return super.detonateEnemy(enemy, target);
+      const previous = this.boilerDetonatingV188; this.boilerDetonatingV188 = enemy;
+      let result; try { result = super.detonateEnemy(enemy, target); } finally { this.boilerDetonatingV188 = previous; }
+      if (result) this.boilerBurstV188(enemy, CASTE_BEHAVIORS_V188.boiler.contactShare, target, 'contact');
+      return result;
+    }
+    /** Praetorian: the nearest live Queen it guards (registry profile `royal`), within 900 px. */
+    praetorianQueenV188(enemy) {
+      const rules = CASTE_BEHAVIORS_V188.praetorian;
+      return (Array.isArray(this.enemies) ? this.enemies : []).filter(other => other !== enemy && other.alive && !other.dormant
+        && other.behaviorProfileV119?.id === 'royal' && Math.hypot(centerX(other) - centerX(enemy), feetY(other) - feetY(enemy)) <= rules.guardRadius)
+        .sort((a, b) => Math.abs(centerX(a) - centerX(enemy)) - Math.abs(centerX(b) - centerX(enemy)))[0] || null;
+    }
+    /** Placed objects a praetorian can smash (sentries, traps, barriers…): live, on its deck, within `reach` px of its body. */
+    praetorianPlaceableV188(enemy, reach) {
+      const instances = Array.isArray(this.placeablesV86?.instances) ? this.placeablesV86.instances : [];
+      return instances.filter(item => item && item.onGround === true && ['deployed', 'spent'].includes(item.status) && finite(item.health) > 0
+        && Math.abs(finite(item.y) + finite(item.h) - feetY(enemy)) < 30
+        && finite(item.x) - (finite(enemy.x) + finite(enemy.w)) <= reach && finite(enemy.x) - (finite(item.x) + finite(item.w)) <= reach)
+        .sort((a, b) => Math.abs(finite(a.x) + finite(a.w) / 2 - centerX(enemy)) - Math.abs(finite(b.x) + finite(b.w) / 2 - centerX(enemy)))[0] || null;
+    }
+    praetorianBreakV188(enemy, instanceId, factor = 1) {
+      const amount = Math.round(finite(enemy.damage, 20) * CASTE_BEHAVIORS_V188.praetorian.breakDamage * factor);
+      const dealt = typeof this.damagePlaceableV86 === 'function' ? this.damagePlaceableV86(instanceId, amount, { owner: enemy, enemyId: enemy.id, kind: 'praetorian-break' }) : 0;
+      if (dealt > 0) {
+        const stats = this.casteStatsV188 ||= { drone: 0, runner: 0, ambusher: 0 }; stats.praetorianBreak = (stats.praetorianBreak || 0) + 1;
+        this.onEvent?.({ type: 'caste-praetorian-break-v188', enemyId: enemy.id, instanceId, damage: dealt });
+      }
+      return dealt;
+    }
+    /** Walls and closed doors the charge cannot pass (a placed barrier is one of the walls). */
+    praetorianBlockerV188(box, previous) {
+      const overlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+      const valid = item => item && !item.destroyed && [item.x, item.y, item.w, item.h].every(Number.isFinite) && item.w > 0 && item.h > 0;
+      const doors = (Array.isArray(this.doors) ? this.doors : []).filter(door => valid(door) && !door.lift && (Number.isFinite(door.progress) ? door.progress < .82 : !door.open))
+        .map(door => typeof this.getDoorRenderState === 'function' ? this.getDoorRenderState(door, { open: false }) || door : door);
+      return [...(Array.isArray(this.walls) ? this.walls : []), ...doors].find(item => valid(item) && overlap(box, item) && !overlap(previous, item)) || null;
+    }
+    updatePraetorianV188(enemy, state, rules, { delta, beforeX, distance, away, stats }) {
+      const player = this.player, grace = Boolean(this.insertionGraceActiveV188?.());
+      state.breakClock = Math.max(0, finite(state.breakClock) - delta);
+      if (state.mode === 'telegraph') {
+        enemy.x = beforeX; enemy.facing = state.dir;
+        if (state.clock === 0) { state.mode = grace ? 'idle' : 'charge'; state.clock = rules.chargeSeconds; }
+        return;
+      }
+      if (state.mode === 'charge') {
+        enemy.x = beforeX; enemy.facing = state.dir;
+        const previous = { x: enemy.x, y: finite(enemy.y), w: finite(enemy.w), h: finite(enemy.h) };
+        const moved = grace ? 0 : this.stepOnSupportV188(enemy, state.dir * rules.chargeSpeed * delta);
+        const blocker = moved ? this.praetorianBlockerV188({ ...previous, x: enemy.x }, previous) : null;
+        let done = !moved || state.clock === 0;
+        if (blocker) { enemy.x = previous.x; done = true; if (blocker.placeableInstanceIdV132) this.praetorianBreakV188(enemy, blocker.placeableInstanceIdV132, 2); }
+        const rammed = !done && this.praetorianPlaceableV188(enemy, 0);
+        if (rammed) { this.praetorianBreakV188(enemy, rammed.instanceId, 2); done = true; }
+        if (!done && !state.hit && Math.abs(centerX(player) - centerX(enemy)) <= (finite(player.w) + finite(enemy.w)) / 2 && Math.abs(feetY(player) - feetY(enemy)) <= rules.verticalBand) {
+          state.hit = true; done = true;
+          this.damagePlayer?.(player, Math.round(finite(enemy.damage, 20) * rules.chargeDamage), { source: `${enemy.name || 'Praetorian'}:charge` });
+          stats.praetorianChargeHit = (stats.praetorianChargeHit || 0) + 1;
+        }
+        if (done) { state.mode = 'idle'; state.cooldown = rules.cooldown; }
+        return;
+      }
+      // Guard of the Queen: it keeps to her side unless a marine comes near her.
+      const queen = this.praetorianQueenV188(enemy);
+      const intruder = queen && this.casteMarinesV188().some(actor => Math.hypot(centerX(actor) - centerX(queen), feetY(actor) - feetY(queen)) <= rules.interceptRadius);
+      state.guarding = queen?.id || null;
+      if (queen && !intruder) {
+        const gap = Math.abs(centerX(enemy) - centerX(queen)), before = Math.abs(beforeX + finite(enemy.w) / 2 - centerX(queen));
+        if (gap > rules.leash && gap >= before) {
+          enemy.x = beforeX; this.stepOnSupportV188(enemy, Math.sign(centerX(queen) - centerX(enemy)) * Math.max(40, finite(enemy.speed, 80)) * delta);
+          if (state.mode !== 'guard') { state.mode = 'guard'; stats.praetorianGuard = (stats.praetorianGuard || 0) + 1; this.onEvent?.({ type: 'caste-praetorian-guard-v188', enemyId: enemy.id, queenId: queen.id }); }
+          return;
+        }
+      }
+      if (state.mode === 'guard') state.mode = 'idle';
+      // Structures in its way: it stops and smashes them.
+      const structure = this.praetorianPlaceableV188(enemy, rules.breakReach);
+      if (structure) {
+        enemy.x = beforeX; enemy.facing = Math.sign(finite(structure.x) + finite(structure.w) / 2 - centerX(enemy)) || enemy.facing;
+        if (state.breakClock === 0 && !grace) { state.breakClock = rules.breakInterval; this.praetorianBreakV188(enemy, structure.instanceId, 1); }
+        return;
+      }
+      // Siege breach and welds: a praetorian claws as three creatures (the owners of those states keep their rules).
+      if (!grace) this.praetorianClawV188(enemy, delta);
+      // Telegraphed charge on the marine of its deck.
+      if (!grace && state.cooldown === 0 && enemyAwareV188(enemy) && Math.abs(feetY(player) - feetY(enemy)) <= rules.verticalBand
+        && distance >= rules.chargeMin && distance <= rules.chargeMax && (!queen || intruder)) {
+        enemy.x = beforeX; state.mode = 'telegraph'; state.clock = rules.telegraph; state.dir = -away; state.hit = false; enemy.facing = state.dir;
+        stats.praetorianCharge = (stats.praetorianCharge || 0) + 1;
+        if (stats.praetorianCharge === 1) this.pushCaption?.('danger', 'Praetorian : elle charge !');
+        this.onEvent?.({ type: 'caste-praetorian-charge-v188', enemyId: enemy.id });
+      }
+    }
+    praetorianClawV188(enemy, delta) {
+      const extra = CASTE_BEHAVIORS_V188.praetorian.claws - 1;
+      const gate = this.colonySiegeV188?.progress?.breaches?.[0];
+      if (enemy.colonySiegeClawV188 && gate && Number.isFinite(gate.integrity)) gate.integrity = Math.max(0, gate.integrity - extra * COLONY_SIEGE_RULES_V188.breach.claw * delta);
+      const welds = this.interludeHuntV188?.welds;
+      if (welds && typeof welds === 'object' && enemy.attacking) for (const door of Array.isArray(this.doors) ? this.doors : []) {
+        const weld = welds[door.id];
+        if (weld && Number.isFinite(weld.integrity) && Math.abs(finite(door.x) - centerX(enemy)) <= finite(enemy.w) / 2 + 20) {
+          // Never to zero here: the hunt's own step breaks the weld and announces it.
+          weld.integrity = Math.max(.001, weld.integrity - extra * INTERLUDE_HUNT_RULES_V188.clawPerSecond * delta);
+        }
+      }
     }
     getSnapshot() {
       const snapshot = super.getSnapshot();
