@@ -221,7 +221,7 @@ export function buildDevCatalogV188() {
   voyage('orbit', L('Vue orbitale à l’arrivée', 'Orbit view on arrival'), { kind: 'hub', hub: CRYO, voyage: { step: 'arrived', open: 'orbit' } });
   // Owner decisions of 2026-11-28: the stowaway's fate (V-5), the landing sites (V-7), the phone chart (same entry 'voyage-map').
   voyage('stowaway-aboard', L('Passager clandestin inscrit au manifeste · sa quête (baie véhicules)', 'Stowaway entered on the manifest · his quest (vehicle bay)'),
-    { kind: 'hub', hub: { deck: 2, roomId: 'vehicle-bay', positionX: 4220, facing: 1 }, voyage: { step: 'stowaway:enlist' } });
+    { kind: 'hub', hub: { deck: 2, roomId: 'vehicle-bay', positionX: 3960, facing: 1 }, voyage: { step: 'stowaway:enlist' } });
   voyage('stowaway-ashore', L('Passager clandestin débarqué · son message au trajet suivant', 'Stowaway put ashore · his message on the next trip'),
     { kind: 'view', view: 'command', voyage: { step: 'stowaway:ashore' } });
   for (const [id, campaignId, site, fr, en] of [['contract', 'colony-l-murs', 'aire', 'Contrat de Port-Méridien · aire d’évacuation', 'Port-Méridien contract · evacuation pad'],

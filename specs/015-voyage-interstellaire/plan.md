@@ -16,6 +16,9 @@
 | Hub | `src/hub-voyage-v188.js` (nouveau mixin) | Ajouté en fin de la liste `NativeHubGame` : la chaîne épinglée `withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubEcho8LockerV188(NativeHubGame)))` est inchangée |
 | Application | `src/app.js` | Positions et panneau de navigation délégués à l'interface ; même bouton `data-confirm-jump-v115` ; extras d'arrivée partagés (`settleJumpArrivalExtrasV188`) entre l'ancien compte à rebours et le caisson |
 | Lanceur de développement | `devtools/dev-catalog-v188.js`, `dev-fixtures-v188.js`, `dev-session-v188.js` | Catégorie « Voyage interstellaire » ; les étapes passent par les règles du voyage ; neuf fichiers |
+| Sites d'atterrissage (2026-11-28) | `src/landing-sites-v188.js` (nouveau, pur) | `voyage-v188.js` lit le catalogue ; `app.js` passe `landingSiteV188` à `engine.start` ; `game-v52-level-runtime.js` place l'équipe au nœud du site et toutes les vagues derrière la zone sûre depuis ce point |
+| Passager clandestin (2026-11-28) | `src/voyage-stowaway-v188.js` (nouveau, pur) | Quête ajoutée en fin de `CREW_QUESTS_ALL_V188` ; message `stowaway` de `travel-messages-v188.js` ; PNJ et contact dans `hub-voyage-v188.js` ; dialogue dans `voyage-ui-v188.js` |
+| Carte sur téléphone (2026-11-28) | `styles.css`, `star-map-view-v188.js` | Plus de grille ni de carte masquée sous 760 px ; le geste qui se termine sur un monde ne le sélectionne pas |
 | Hors ligne / distribution | `sw.js` (6 modules, cache renommé), `scripts/verify-public-release-v86.mjs` (chemins source exacts) | `verify-audit-v143.mjs` suit le nom de cache |
 
 ## Déroulement d'un saut

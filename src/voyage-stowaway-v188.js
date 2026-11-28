@@ -15,8 +15,8 @@ const step = (prompt, options, explain) => Object.freeze({ prompt, options: Obje
 export const VOYAGE_STOWAWAY_ID_V188 = 'voyage-stowaway-v188';
 export const VOYAGE_STOWAWAY_NAME_V188 = 'Ilan Varga'; // [PROPOSÉ]
 export const VOYAGE_STOWAWAY_QUEST_ID_V188 = 'ship-stowaway';
-/** Where he works once aboard: the vehicle bay (deck 2), by the lift where he was found. */
-export const VOYAGE_STOWAWAY_NPC_V188 = Object.freeze({ deck: 2, roomId: 'vehicle-bay', x: 4300, w: 40, h: 92, reach: 90, floorY: 624 });
+/** Where he works once aboard: the vehicle bay (deck 2), at the parked M577, clear of the logistics door. */
+export const VOYAGE_STOWAWAY_NPC_V188 = Object.freeze({ deck: 2, roomId: 'vehicle-bay', x: 4640, w: 40, h: 92, reach: 80, floorY: 624 });
 export const VOYAGE_STOWAWAY_FATES_V188 = Object.freeze(['aboard', 'confined', 'ashore']);
 
 /** The record, as voyage-v188.js normalises it, read straight from a save (null when there is none). */

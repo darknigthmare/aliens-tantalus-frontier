@@ -1173,6 +1173,25 @@ La vue orbitale sait proposer et enregistrer un site, mais aucune mission n'en d
 
 Mara Vega, déjà postée sur la passerelle, commente la route. **Question :** est-ce elle, ou un autre membre d'équipage doit-il tenir la navigation ?
 
+### Décisions du propriétaire du 2026-11-28 (voyage) — appliquées
+
+- **V-1 → A.** Une partie neuve commence en orbite au-dessus de Cocyte. Le premier saut vers Acheron reste possible (Cocyte → Acheron, couloir). Additif : une sauvegarde existante garde son orbite ; aucun vaisseau déjà placé n'est déplacé (`createDefaultSave`, `migrateSave` inchangé pour les anciennes). Suite `verify-voyage-decisions-v188.mjs`.
+- **V-7 → « 1 et 2 ».** Deux sites d'atterrissage **[PROPOSÉ]** par gabarit (`src/landing-sites-v188.js`), choisis et enregistrés dans la vue orbitale, lus au lancement : point d'arrivée et checkpoint d'insertion au nœud du site, distance à l'objectif affichée, premier contact placé à partir du nouveau point (zone sûre de 900 px pour toutes les vagues, grâce de 4 s). Proposés pour 483 missions sur 527 : annexes et contrats des trois fronts, opérations génériques, missions d'histoire sans niveau dédié, et C1 et C3 parmi les niveaux dédiés. Un seul site, raison consignée : C2, C4, S1-S4, les six niveaux dédiés des arcs 2 et 3 des Reines, QZ-17 ; arrivée mise en scène : opérations spéciales, courses de l'Acte V, chapitres de fin, Fiorina. Modules Forge figés intacts. Suite `verify-landing-sites-v188.mjs` (dont la zone sûre depuis chaque site de chaque mission).
+- **V-5 → suite donnée au passager.** Inscrit au manifeste : PNJ du vaisseau en baie véhicules, quête d'équipage « La caisse du quai 4 » (règles des quêtes existantes). Consigné : débarqué à l'arrivée du trajet, message en retard au trajet suivant. Champ additif `voyageV188.stowaway`.
+- **Carte sur téléphone.** Même carte que sur ordinateur (pincer, glisser), fiche en bas d'écran conservée ; clavier et souris inchangés.
+
+### V-7b. Niveaux dédiés à un seul site [NIVEAUX]
+
+C2, C4, S1-S4, les six niveaux dédiés des arcs 2 et 3 des Reines et QZ-17 gardent leur arrivée : leur progression écrite part du point d'insertion (ordre des ponts, cloisons scellées, convoi, ascension, membranes, quai). Leur donner une autre entrée demande d'écrire une autre progression ou une nouvelle ouverture dans la géométrie. **Question :** les garder ainsi, ou commander pour certains une seconde entrée écrite (laquelle d'abord) ?
+
+### V-7c. Troisième site [NIVEAUX]
+
+Aucun troisième nœud des gabarits ne tient la zone sûre de 900 px : la balise de la planète (gardienne apex à 150 px), le sas d'ingénierie du vaisseau (rôdeurs à 364 px), la trappe de la galerie technique de la colonie (rôdeur de l'entrepôt à 665 px). **Options :** **A.** Deux sites. **B.** Déplacer ces rencontres quand le site est choisi (change le niveau). **C.** Réduire la zone sûre pour ces sites.
+
+### V-5b. Passager clandestin [RÉCIT]
+
+Nom **[PROPOSÉ]** : Ilan Varga, colon de Port-Méridien monté dans une caisse du quai 4 ; sa quête le relie au dossier QZ17 (une caisse voisine, contrôlée au transit d'Asphodèle, ouverte de l'intérieur) ; récompense recherche +3 ; aucun rôle en mission. La fréquence des réveils (18 sur 100) n'a pas reçu de réponse et reste inchangée. **Question :** nom, lien au dossier et fréquence conviennent-ils ?
+
 ## Combat de la campagne, lots A et B (2026-11-28) — valeurs par défaut appliquées et questions ouvertes
 
 Détail des règles et des valeurs : bible §56.21. Toutes les valeurs chiffrées sont **[PROPOSÉ]**.
