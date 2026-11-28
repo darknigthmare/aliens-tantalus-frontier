@@ -163,6 +163,8 @@ export function createVoyageUiV188(deps) {
     }
     const arrival = state.lastArrival;
     if (arrival && arrival.destinationId === orbitId) parts.push(`<div class="button-row"><button class="button compact" data-voyage-report-v188>${en() ? 'WATCH REPORT' : 'RAPPORT DE VEILLE'}</button><button class="button compact" data-voyage-orbit-v188>${en() ? 'ORBIT VIEW' : 'VUE ORBITALE'}</button></div>`);
+    // Spec 015 (V-7, 2026-11-28): the landing site is chosen in the orbit view, so it stays open in orbit even before any jump (a new game above Cocyte).
+    else if (!state.transit) parts.push(`<div class="button-row"><button class="button compact" data-voyage-orbit-v188>${en() ? 'ORBIT VIEW · LANDING SITE' : 'VUE ORBITALE · SITE D’ATTERRISSAGE'}</button></div>`);
     const log = voyageLogV188(data, lang(), nameOf, 8);
     parts.push(`<details class="voyage-log-v188" data-voyage-log-v188><summary>${VOYAGE_LOG_HEADING_V188[lang()]} (${log.length})</summary>${log.length ? `<ol>${log.map(entry => `<li><span>${escapeHtml(entry.date)}</span> ${escapeHtml(entry.text)}</li>`).join('')}</ol>` : `<p class="detail-copy">${en() ? 'No entry yet.' : 'Aucune entrée.'}</p>`}<p class="detail-copy">${escapeHtml(TANTALUS_SPEED_SOURCE_V188[lang()])}</p></details>`);
     return `<section id="galaxy-jump-panel-v116" class="galaxy-jump-v115 voyage-panel-v188">${parts.join('')}</section>`;

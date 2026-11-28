@@ -6,12 +6,10 @@
 // Fixtures (declared):
 //   A: createDefaultSave() with needsPlayerCreationV84 = false and scene 'hub' (a new game after creation).
 //   B: the dev fixture `voyage-landing-contract` (devtools/dev-fixtures-v188.js: veteran save, colony tier restored,
-//      contract colony-l-murs planned) with `voyageV188.landingSites` cleared, and an arrival above Cocyte
-//      (`voyageV188.lastArrival`, origin Acheron) so that the orbit view has a trip to report.
+//      contract colony-l-murs planned) with `voyageV188.landingSites` cleared and the Tantalus above Cocyte.
 //   C, D, E: the dev launcher entries themselves (`voyage-landing-contract`, `voyage-landing-c1`,
 //      `colony-contract-colony-l-murs`, `voyage-stowaway-aboard`, `voyage-map`), with their own declared injections.
-// Injections (declared): B opens the orbit view through the QA hook `__ATF_VOYAGE_V188__.ui.openOrbitView()` (the
-// same function as the « VUE ORBITALE » button); every other step uses the page's own controls.
+// Injections (declared): none beyond the fixtures; every step uses the page's own controls.
 // Usage: PORT=4911 node scripts/dev.mjs & ; BASE_URL=http://127.0.0.1:4911/ node scripts/qa-voyage-decisions-v188.mjs <out-dir>
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -69,11 +67,12 @@ const catalog = buildDevCatalogV188(), entry = id => catalog.find(item => item.i
   const save = createDefaultSave(1); save.needsPlayerCreationV84 = false; save.scene = 'hub';
   await openGame(page, { 'atf-v47-profile-1': JSON.stringify(save) });
   const title = await page.evaluate(() => document.getElementById('title-orbit-label-v188')?.textContent || '');
-  await page.evaluate(() => document.querySelector('[data-view="galaxy"]')?.click());
+  await page.locator('[data-view="galaxy"]').first().click();
   await page.waitForTimeout(800);
   const orbit = await page.evaluate(() => document.querySelector('#star-map .world-node.in-orbit')?.dataset.worldId || null);
   check('A new game: the Tantalus is in orbit above Cocyte on the chart', orbit === COCYTE, { orbit, title });
-  const acheron = await page.evaluate(() => { document.querySelector('#star-map [data-world-id="world-01-acheron-lv-426"]')?.click(); return true; });
+  await page.fill('#world-search', 'Acheron'); await page.waitForTimeout(500);
+  const acheron = await page.locator('#star-map [data-world-id="world-01-acheron-lv-426"]').click().then(() => true, () => false);
   await page.waitForTimeout(500);
   const panel = await page.evaluate(() => document.getElementById('galaxy-jump-panel-v116')?.innerText || '');
   check('A new game: Acheron is a jump from Cocyte (route line and cost shown)', acheron && /Cocyte/.test(panel) && /carburant|fuel/i.test(panel), panel.slice(0, 240));
@@ -85,11 +84,11 @@ const catalog = buildDevCatalogV188(), entry = id => catalog.find(item => item.i
   const page = await context();
   const session = buildDevSessionV188(entry('voyage-landing-contract')), save = JSON.parse(session.storage[DEV_PROFILE_KEY_V188]);
   save.voyageV188.landingSites = {}; save.scene = 'hub';
-  save.galaxy.shipWorldIdV116 = COCYTE;
-  save.voyageV188.lastArrival = { jumpAt: 1, originId: 'world-01-acheron-lv-426', destinationId: COCYTE, departDay: 1, arriveDay: 16, days: 15, ly: 10.7, kind: 'lane', fuel: 4, supplies: 3,
-    rationed: false, wakeId: null, choiceId: null, messages: 0, changes: [], unlocks: 0, alerts: 0, reportSeen: true, orbitSeen: false };
+  save.galaxy.shipWorldIdV116 = COCYTE; save.voyageV188.lastArrival = null;
   await openGame(page, { ...session.storage, [DEV_PROFILE_KEY_V188]: JSON.stringify(save) });
-  await page.evaluate(() => globalThis.__ATF_VOYAGE_V188__.ui.openOrbitView());
+  await page.locator('[data-view="galaxy"]').first().click(); await page.waitForTimeout(800);
+  await page.locator(`#star-map [data-world-id="${COCYTE}"]`).click(); await page.waitForTimeout(500);
+  await page.locator('[data-voyage-orbit-v188]').click();
   await page.waitForSelector('dialog.content-scene-v188');
   const before = await dialogText(page);
   check('B orbit view: both sites of the contract, with their way in and the distance to the objective', /Périmètre ouest/.test(before) && /Aire d’évacuation/.test(before) && /objectif à \d+ m/.test(before), before);

@@ -173,6 +173,7 @@ test('wiring: launch hook, engine hook, orbit view, release admission', () => {
   assert.match(runtime, /this\.landingSiteOptionV188 = options\.missionLevel && !options\.editorProject && !options\.forgePlaytest && !options\.forgeSessionV141/);
   assert.match(runtime, /const spawn = this\.landingSiteV188 \|\| plan\.anchors\.spawn;/);
   assert.match(ui, /landingSiteTemplateDistancesV188\(campaign\)/);
-  assert.match(read('sw.js'), /'\.\/src\/landing-sites-v188\.js'/);
+  assert.match(ui, /else if \(!state\.transit\) parts\.push\(`<div class="button-row"><button class="button compact" data-voyage-orbit-v188>/, 'the orbit view (and its site choice) is open in orbit before any jump');
+  assert.match(read('sw.js'), /'\/src\/landing-sites-v188\.js'/); assert.match(read('sw.js'), /'\/src\/voyage-stowaway-v188\.js'/);
   assert.match(read('package.json'), /"test:landing-sites:v188": "node --test scripts\/verify-landing-sites-v188\.mjs"/);
 });
