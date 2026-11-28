@@ -994,11 +994,11 @@ Aucune de ces décisions ne certifie une fidélité « 1:1 ».
 
 Demande : mouvement de chaque partie du corps plus réaliste, « moins comique et pantin ». Détail, mesures et planches : `docs/development/PLAYER_MOTION_V188.md`.
 
-**Appliqué par défaut** (présentation seule ; boîte de collision, ligne des pieds, proportions, poignée, bouche du canon et origine du tir inchangées et testées comme telles) : roulis des bottes (talon, pointe), inclinaison de la colonne à l'accélération, au freinage et à la réception, contre-rotation des épaules, tête stabilisée, sac en retard, respiration, demi-tour adouci, balancement des bras à mains vides dans le hub. Le réglage « mouvement réduit » retire l'ensemble. Toutes les amplitudes sont des valeurs [PROPOSÉ].
+**Appliqué par défaut** (présentation seule ; boîte de collision, ligne des pieds, proportions, poignée, bouche du canon et origine du tir inchangées et testées comme telles) : roulis des bottes (talon, pointe), jambes en foulée pendant un saut avec élan, inclinaison de la colonne à l'accélération, au freinage et à la réception, contre-rotation des épaules, tête stabilisée, sac en retard, respiration, demi-tour adouci, balancement des bras à mains vides dans le hub. Le réglage « mouvement réduit » retire l'ensemble. Toutes les amplitudes sont des valeurs [PROPOSÉ].
 
 ### Q-M1. Pose en l'air [PRÉSENTATION + JOUABILITÉ]
 
-En saut, le marine se replie en boule (images 9 et 10 de l'atlas) ; c'est la pose la plus « comique » restante. La remplacer change la hauteur des épaules, donc la hauteur de tir pendant un saut (environ 20 px).
+En saut, l'image du torse (images 9 et 10 de l'atlas) est abaissée : la hanche n'est qu'à 28 px du bas de la boîte de collision. Depuis le 2026-11-28, un saut avec élan sépare les jambes (genou avant monté, jambe arrière tendue) au lieu de les replier en boule ; un saut sur place garde le repli, et le torse reste ramassé. Le redresser change la hauteur des épaules, donc la hauteur de tir pendant un saut (environ 20 px).
 
 **Options :**
 - **A.** Garder la pose et la hauteur de tir actuelles.

@@ -6,7 +6,7 @@ Ce document décrit l'état relevé avant modification, ce qui a été changé, 
 
 - Module ajouté : [`src/player-motion-v188.js`](../../src/player-motion-v188.js).
 - Raccordements : [`player-locomotion-rig-v129.js`](../../src/player-locomotion-rig-v129.js), [`player-modular-rig-v126.js`](../../src/player-modular-rig-v126.js), [`player-appearance-runtime-v126.js`](../../src/player-appearance-runtime-v126.js) (missions), [`player-appearance-hub-v126.js`](../../src/player-appearance-hub-v126.js) (hub).
-- Contrôles : `node --test scripts/verify-player-motion-v188.mjs` (inclus dans `test:priorities:v188`, donc dans `npm run test:all`) ; capture navigateur `scripts/qa-player-motion-v188.mjs`.
+- Contrôles : `node --test scripts/verify-player-motion-v188.mjs` (14 tests, inclus dans `test:priorities:v188`, donc dans `npm run test:all`) ; capture navigateur `scripts/qa-player-motion-v188.mjs`.
 
 ## 1. Chaîne de pose relevée avant de modifier
 
@@ -56,6 +56,7 @@ Toutes les amplitudes sont des réglages du projet **[PROPOSÉ]**, choisis dans 
 | --- | --- | --- | --- |
 | Pieds | Attaque du talon (pointe relevée, pivot au talon) puis mise à plat ; lever du talon en fin d'appui (pivot à la pointe) jusqu'au décollage, relâché en début de balancement. Vitesse angulaire bornée | pointe relevée 0,26 rad (marche) / 0,16 (course) ; talon levé 0,36 / 0,52 rad ; 12 rad/s au plus | roulis −0,26…+0,52 rad ; pas ≤ 0,2 rad/image ; pivot fixe à 1e-8 px près |
 | Tibias, cuisses | Inchangés dans leur méthode ; le genou plie davantage en fin d'appui parce que la cheville monte | — | flexion ≤ 81° (borne testée : 150°) |
+| Jambes en l'air (saut avec élan) | Au lieu de replier les deux tibias sous le torse de saut, les jambes se séparent : genou avant monté, jambe arrière longue derrière la hanche, pointe tendue ; en descente, les deux pieds vont chercher le pont. Introduit sur 0,18 s après l'appel (temps de simulation) : l'image d'appel est celle du V129. Saut sur place : repli V129 inchangé ; saut en reculant : 30 % | avant 30 px canoniques / garde 26 ; arrière 58 / 24, pointe 0,45 rad (montée) ; 20 / 8 et 24 / 10 (descente) | cuisse arrière −26° (derrière la hanche) au lieu de +25° (devant), genou arrière 95° au lieu de 150° ; genou avant ≤ 145° ; bottes ≥ 1 px au-dessus du bas de la boîte de collision ; ≤ 3,6 px/image par articulation par rapport à la hanche ; poche de service sur la cuisse V129 |
 | Bassin | Inchangé (hauteur et transfert appartiennent au cadre de l'arme) | — | identique octet pour octet |
 | Colonne, torse | Inclinaison autour de la ceinture : vers l'avant à l'accélération, vers l'arrière au freinage, compression à la réception, impulsion en s'accroupissant et en se relevant. Ressort amorti critique, temps de simulation | 15 rad/s ; ≤ 0,13 rad ; 0,12 rad pour 1500 px/s² | 0,077 rad au plus sur le parcours de test (≈ 4,4°) ; ≤ 0,026 rad/image |
 | Épaules | Contre-rotation opposée aux jambes résolues (cisaillement avant/arrière des deux épaules) ; ×0,45 avec une arme tenue ; au demi-tour, la ligne d'épaules se resserre puis se rouvre | 3,2 px source ; resserrement 42 % sur 0,16 s | décalage d'épaule dessinée ≤ 3,3 px ; ≤ 0,81 px/image hors changement d'image |
@@ -76,9 +77,11 @@ Toutes les amplitudes sont des réglages du projet **[PROPOSÉ]**, choisis dans 
 
 La foulée, la part d'appui et la cadence viennent du module V133/V136 existant, non modifié : la distance parcourue pilote déjà la phase, d'où l'absence de glissement.
 
-### Capture navigateur (Chromium, `scripts/qa-player-motion-v188.mjs`, 58 contrôles réussis)
+### Capture navigateur (Chromium, `scripts/qa-player-motion-v188.mjs`, 58 contrôles réussis, relancée le 2026-11-28 après l'ajout des jambes en l'air)
 
 Planches avant/après (6 images par ligne, ×2) : [mission](PLAYER_MOTION_V188_MISSION.jpg) — course, demi-tour, saut ; [hub](PLAYER_MOTION_V188_HUB.jpg) — marche, course.
+
+Planches complémentaires regardées sans être versées au dépôt (même lanceur, même méthode avant/après) : course vers la gauche en tenue utilitaire, saut vers la droite (marine) et vers la gauche (utilitaire), accroupi, échelle de mission, et salle en profondeur du hub (hangar du pont 3 : marche des deux côtés, déplacement en profondeur). Constats : la jambe arrière tendue casse la silhouette « en boule » pendant la montée ; les deux tenues et les deux sens donnent la même pose miroir ; l'échelle et le déplacement en profondeur ne changent pas (état neutre ou chemin inchangé). Les conduits (`ventTransit`) passent par la même pose de transit que l'échelle, où l'état V188 est neutre ; ils n'ont pas été capturés.
 
 | Scénario | Roulis (rad) | Inclinaison max (rad) | Épaule dessinée : décalage max / par image (px) | Erreur main-cible | Cadre de l'arme identique |
 | --- | --- | --- | --- | --- | --- |
@@ -87,7 +90,7 @@ Planches avant/après (6 images par ligne, ×2) : [mission](PLAYER_MOTION_V188_M
 | départ-arrêt | −0,20…+0,52 | 0,060 | 1,05 / 0,13 | 0 | oui (72) |
 | demi-tour | −0,16…+0,52 | 0,077 | 3,22 / 0,48 | 0 | oui (66) |
 | accroupi | −0,13…+0,18 | 0,052 | 0,95 / 0,40 | 0 | oui (72) |
-| saut | −0,16…+0,50 | 0,061 | 1,05 / 0,21 | 0 | oui (94) |
+| saut | −0,16…+0,50 | 0,061 | 1,05 / 0,21 | 0 | oui (94), jambes en l'air comprises |
 | visée, tir, course-tir | — | ≤ 0,060 | ≤ 1,05 / ≤ 0,14 | 0 | oui (56, 48, 64) |
 | coup reçu | 0 | 0 | 0,28 / 0,25 | 0 (1 réduction) | oui (37) |
 | échelle | 0 | 0 | 0 | 0 | état neutre (pose de transit) |
@@ -98,14 +101,16 @@ Planches avant/après (6 images par ligne, ×2) : [mission](PLAYER_MOTION_V188_M
 ## 5. Performance (mesurée)
 
 - **Résolution et composition d'un opérateur, Node 22, 98 poses de course avec fusil M41A** (médiane de 9 séries, contexte Canvas simulé) : 80–86 µs avant, 118–121 µs après, plus 1,5–3 µs d'observation par pas : **environ +0,04 ms par opérateur et par image**, soit 0,2 % d'une image à 60 Hz.
-- **Image complète dans Chromium sans accélération matérielle** (240 `draw()` de la même scène en pause, après chaque scénario) : 18,7–24,7 ms avant, 19,2–26,3 ms après en mission ; 33,1–35,6 ms avant, 29,7–39,0 ms après dans le hub. L'écart entre deux séries identiques dépasse l'écart avant/après : **aucune différence mesurable à cette échelle**, aucun gain n'est annoncé.
+- Même mesure relancée le 2026-11-28 sur une machine chargée (autres travaux en parallèle) : course 104 → 167 µs, plus 8 µs d'observation ; 80 poses en l'air 171 → 221 µs, plus 1,4 µs. **+0,05 à +0,07 ms par opérateur et par image** ; les valeurs absolues dépendent de la charge, l'écart reste sous 0,5 % d'une image à 60 Hz.
+- **Image complète dans Chromium sans accélération matérielle** (240 `draw()` de la même scène en pause, après chaque scénario) : 18,7–24,7 ms avant, 19,2–26,3 ms après en mission ; 33,1–35,6 ms avant, 29,7–39,0 ms après dans le hub. Relance du 2026-11-28 (avec les jambes en l'air, machine chargée) : 19,1–37,1 ms avant, 20,2–35,2 ms après en mission ; 33,1–41,6 ms avant, 35,2–38,4 ms après dans le hub ; saut seul 20,2 → 23,2 ms, course 28,2 → 22,8 ms. L'écart entre deux séries identiques dépasse l'écart avant/après : **aucune différence mesurable à cette échelle**, aucun gain n'est annoncé.
 
 ## 6. Ce qui reste raide, et pourquoi
 
 L'art est un assemblage de pièces Canvas (torse en 3 familles d'images, tête, bras, jambes articulées), pas une animation dessinée image par image.
 
 1. **Changement d'image du torse en une image** : accroupi (25 px), appel et réception du saut (20 px), tir depuis le repos, coup reçu, mêlée (6 px). Ces images déterminent les épaules donc la bouche du canon : les lisser déplacerait l'origine du tir ou détacherait les mains. Le V188 n'ajoute qu'une impulsion d'inclinaison autour de ces instants.
-2. **Pose en l'air repliée en boule** (images 9 et 10 de l'atlas, jambes très fléchies sous un torse abaissé) : c'est la partie la plus « comique » restante. La corriger demande une autre image de torse en l'air, donc une autre hauteur d'épaule pour les tirs en saut — question Q-M1.
+2. **Torse de saut abaissé** (images 9 et 10 de l'atlas) : la hanche n'est qu'à 28 px du bas de la boîte de collision en montée (52 px debout). Les jambes ne se replient plus en boule quand il y a de l'élan, mais le genou avant reste très plié (≤ 145°) faute de place, et un saut sur place garde le repli V129. Redresser le torse change la hauteur d'épaule, donc la hauteur de tir pendant un saut — question Q-M1.
+2 bis. **Appel et réception** : les jambes changent encore de pose en une image à l'appel et à la réception (genou et cheville de 10 à 36 px par rapport au corps, valeurs identiques au V129 à l'appel), parce que la hauteur de hanche suit l'image du torse qui change elle-même d'un coup (Q-M2). Le V188 évite seulement d'y ajouter un saut supplémentaire (introduction progressive de la foulée en l'air).
 3. **Demi-tour** : le miroir reste instantané (l'arme tire aussitôt dans le nouveau sens) ; seule la ligne d'épaules est adoucie pendant 0,16 s. La tête et les jambes basculent d'un coup.
 4. **Torse à l'arrêt** : la respiration reste sous le pixel aux épaules (±0,6 px à 92 px de haut).
 5. **Hub** : l'image de torse de marche est penchée vers l'avant ; avec de grandes foulées à 270 px/s, la silhouette reste voûtée. Le balancement des bras et le roulis des bottes l'atténuent sans changer l'image.
