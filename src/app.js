@@ -21,6 +21,7 @@ import { filterColonyCampaignsV188, colonyLockReasonV188, colonyLockTextV188, ap
   chooseColonyC4V188, chooseColonyGrueV188, COLONY_DECISION_TEXT_V188, COLONY_GRUE_CHOICES_V188, colonyCampaignNameV188 } from './colony-missions-v188.js';
 import { applyColonyLevelResultV188, COLONY_STREET_NO_APC_IDS_V188, colonyPreparationCrewV188 } from './colony-mission-levels-v188.js';
 import { colonySiegeSetupV188 } from './colony-siege-v188.js';
+import { filterStoryQuaiNordCampaignsV188, storyQuaiNordLockReasonV188, storyQuaiNordLockTextV188, applyStoryQuaiNordResultV188 } from './story-quai-nord-v188.js';
 // V188 campaign combat lot C: welding, power routing, cameras and acid in the Interlude hunt (deck 2).
 import { withHubInterludeHuntV188 } from './hub-interlude-hunt-v188.js';
 import { openContentSceneDialogV188 } from './content-gap-ui-v188.js';
@@ -2177,7 +2178,7 @@ function openKesslerTagDialogV188(notes) {
 }
 // —— V188 spec 006 (bible §5.6-§5.8): Act V « Non viable » ——
 // Hoisted helpers: the briefing table and the mission lists read them during the first render.
-function unlockedCampaignsV188(list) { return filterQueensCampaignsV188(saveSystem.data, filterColonyCampaignsV188(saveSystem.data, filterAct5CampaignsV188(saveSystem.data, filterUnlockedCampaignsV188(saveSystem.data, list)))); }
+function unlockedCampaignsV188(list) { return filterStoryQuaiNordCampaignsV188(saveSystem.data, filterQueensCampaignsV188(saveSystem.data, filterColonyCampaignsV188(saveSystem.data, filterAct5CampaignsV188(saveSystem.data, filterUnlockedCampaignsV188(saveSystem.data, list))))); }
 function storyStateV188() { return deriveStoryWithAct5V188(saveSystem.data, { language: document.documentElement.lang === 'en' ? 'en' : 'fr' }); }
 function act5LangV188() { return document.documentElement.lang === 'en' ? 'en' : 'fr'; }
 let act5LoaderInstanceV188 = null;
@@ -4039,6 +4040,7 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
     act5RaceV188: act5ConvoySetupV188(saveSystem.data, campaign.id),
     // V188 campaign combat lot C: the walls level, Sanaa's turrets and the recovery attempt of the night of the walls.
     colonySiegeV188: colonySiegeSetupV188(saveSystem.data, campaign.id),
+    storyQuaiNordV188: { completed: [...(saveSystem.data.galaxy?.completedCampaignIds || [])].filter(id => id === 'story-quai-nord') },
     arbiterProgressV190: saveSystem.data.xenoArbiterV190,
     seed: levelSeed.seed,
     world: { ...world, ...worldState },
@@ -4232,6 +4234,9 @@ function launchCampaign(campaign = null) {
   // V188 spec 011: « La Saison des Reines » follows its call, the Tantalus orbit of Nacre-7 and the arc order.
   const queensLockV188 = activeOperation ? null : queensLockReasonV188(saveSystem.data, campaign.id);
   if (queensLockV188) { toast(queensLockTextV188(queensLockV188, document.documentElement.lang)); return false; }
+  // V188 campaign combat lot C: « Le quai nord » opens after Act II (bible §5.10).
+  const quaiNordLockV188 = activeOperation ? null : storyQuaiNordLockReasonV188(saveSystem.data, campaign.id);
+  if (quaiNordLockV188) { toast(storyQuaiNordLockTextV188(quaiNordLockV188, document.documentElement.lang)); return false; }
   // Act III moral choice (bible §5.3): the M577 manifest is signed before the convoy leaves.
   if (!activeOperation && campaign.id === 'special-apc-convoy' && !normalizeStoryCampaignV188(saveSystem.data.storyCampaignV188).m577Manifest) {
     openM577ManifestDialogV188({ language: document.documentElement.lang, onConfirm: (manifest) => {
@@ -4390,6 +4395,7 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   // V188 spec 006: the bridge default if the choice never showed.
   // V188 campaign combat lot C: what the night of the walls or the evacuation left (losses, recovery attempt), once.
   applyAct5SiegeResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.colonySiegeResultV188?.() || null });
+  applyStoryQuaiNordResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.storyQuaiNordResultV188?.() || null });
   const act5ChangeV188 = applyAct5OperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
   // V188 spec 011: a mission of « La Saison des Reines » completed while the campaign is accepted advances its arc.
   const queensChangeV188 = applyQueensOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });

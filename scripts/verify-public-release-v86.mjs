@@ -485,6 +485,8 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-combat-rules-v188.mjs',
   'scripts/verify-colony-siege-v188.mjs',
   'scripts/verify-interlude-hunt-v188.mjs',
+  'scripts/verify-story-quai-nord-v188.mjs',
+  'scripts/qa-campaign-sieges-v188.mjs',
   'scripts/verify-origin-abilities-v188.mjs',
   'scripts/verify-story-cinematics-v188.mjs',
   'scripts/verify-story-dossier-v188.mjs',

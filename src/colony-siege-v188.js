@@ -50,7 +50,7 @@ export const COLONY_SIEGE_SENTRY_CATALOG_ID_V188 = 'equipment-020-portable-sentr
 export const COLONY_SIEGE_RULES_V188 = Object.freeze({
   pxPerMetre: 51, safeZonePx: 900, graceSeconds: 4, reach: 76, band: 24, damagePause: .9,
   prepareSeconds: 50,
-  breach: Object.freeze({ base: 60, perWallLevel: 20, claw: 5, repairPerSecond: 20, reopenFraction: .5, face: 22 }),
+  breach: Object.freeze({ base: 60, perWallLevel: 20, claw: 2, repairPerSecond: 20, reopenFraction: .5, face: 22 }),
   sentry: Object.freeze({ base: 1, wallsTier3: 2, sanaa: 2, minGap: 90, breachGap: 110, repairSeconds: 3, belts: 3, sanaaBelts: 2, rearmHealth: 50 }),
   shelter: Object.freeze({ people: 12, radius: 170, lossEvery: 4 }),
   flare: Object.freeze({ count: 3, seconds: 20, radius: 520, slow: .7, throwPx: 420 }),

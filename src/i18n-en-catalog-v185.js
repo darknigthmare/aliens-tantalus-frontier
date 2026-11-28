@@ -7938,7 +7938,32 @@ export const EN_CATALOG_V185 = Object.freeze({
 "CAMÉRAS": "CAMERAS",
 "CLOISONS": "BULKHEADS",
 "E (MAINTENIR) — SOUDER LA CLOISON": "E (HOLD) — WELD THE BULKHEAD",
-"CAMÉRAS · AUCUN MOUVEMENT": "CAMERAS · NO MOVEMENT"
+"CAMÉRAS · AUCUN MOUVEMENT": "CAMERAS · NO MOVEMENT",
+// V188 campaign combat, lot C: the added main mission « Le quai nord » (story-quai-nord-v188.js).
+"QZ-18 · LE QUAI NORD": "QZ-18 · THE NORTH QUAY",
+"Retour au quai nord de QZ-18, d’où la navette est partie à 18:54 sans les blessés. Asha Mbaye a lu les noms du message libéré.": "Back to the QZ-18 north quay, where the shuttle left at 18:54 without the wounded. Asha Mbaye has read the names in the released message.",
+"Chercher le personnel du message libéré sur la dalle du quai nord. Rétablir l’énergie du quai ouvre la chambre froide, mais le générateur fait du bruit.": "Look for the staff named in the released message on the north quay apron. Restoring the quay’s power opens the cold room, but the generator is loud.",
+"Chercher le personnel du message": "Find the staff of the message",
+"Rétablir l’énergie du quai": "Restore the quay’s power",
+"Ouvrir la chambre froide": "Open the cold room",
+"Ramener les survivants au dropship": "Bring the survivors to the dropship",
+"Asha Mbaye (radio) : « Le message parlait du quai nord. Des noms. Cherchez-les. »": "Asha Mbaye (radio): \"The message spoke of the north quay. Names. Find them.\"",
+"Énergie du quai rétablie. Le générateur tourne fort : ils l’entendent. La chambre froide est ouverte.": "Quay power restored. The generator is running loud: they can hear it. The cold room is open.",
+"Un survivant est emporté dans le noir.": "A survivor is dragged into the dark.",
+"E  LIRE LES NOMS À LA CRAIE": "E  READ THE CHALK NAMES",
+"PORTE BLINDÉE · ÉNERGIE DU QUAI COUPÉE": "ARMOURED DOOR · QUAY POWER CUT",
+"E  OUVRIR LA CHAMBRE FROIDE": "E  OPEN THE COLD ROOM",
+"E  EXAMINER LA CIVIÈRE": "E  EXAMINE THE STRETCHER",
+"Des noms à la craie sur la porte blindée : le personnel s’est enfermé dans la chambre froide. Il faut l’énergie du quai.": "Names in chalk on the armoured door: the staff locked themselves in the cold room. The quay needs power.",
+"La porte blindée ne s’ouvre pas sans l’énergie du quai.": "The armoured door will not open without the quay’s power.",
+"Une civière, restée au bord du quai. L’étiquette porte l’heure : 18:54.": "A stretcher, left at the edge of the quay. The tag reads the time: 18:54.",
+"Chambre froide ouverte : trop tard, personne n’a tenu. Rejoindre le dropship.": "Cold room open: too late, nobody held out. Reach the dropship.",
+"PERSONNEL NON TROUVÉ": "STAFF NOT FOUND",
+"ÉNERGIE DU QUAI COUPÉE": "QUAY POWER CUT",
+"CHAMBRE FROIDE FERMÉE": "COLD ROOM CLOSED",
+"SURVIVANTS PAS ENCORE À BORD": "SURVIVORS NOT ABOARD YET",
+"RÉTABLIR L’ÉNERGIE DU QUAI": "RESTORE THE QUAY’S POWER",
+"Ouvre après l’Acte II (QZ-18) : Asha Mbaye attend le message libéré.": "Opens after Act II (QZ-18): Asha Mbaye is waiting for the released message."
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).
@@ -8642,5 +8667,11 @@ export const EN_PATTERNS_V185 = Object.freeze({
 "E (MAINTENIR) — DESSOUDER LA CLOISON · SOUDURE {0} %": "E (HOLD) — CUT THE WELD · WELD {0} %",
 "E (MAINTENIR) — DESSOUDER LA CLOISON · SOUDURE {0} % · {1} %": "E (HOLD) — CUT THE WELD · WELD {0} % · {1} %",
 "ÉNERGIE · {0} · CLOISONS SOUDÉES {1}/{2}": "POWER · {0} · WELDED BULKHEADS {1}/{2}",
-"CAMÉRAS · {0}": "CAMERAS · {0}"
+"CAMÉRAS · {0}": "CAMERAS · {0}",
+// V188 campaign combat, lot C: the added main mission « Le quai nord » (story-quai-nord-v188.js).
+"E (MAINTENIR)  RÉTABLIR L’ÉNERGIE DU QUAI · {0} %": "E (HOLD)  RESTORE THE QUAY’S POWER · {0} %",
+"E  RÉTABLIR L’ÉNERGIE DU QUAI · INTERROMPU {0} %": "E  RESTORE THE QUAY’S POWER · INTERRUPTED {0} %",
+"Chambre froide ouverte : {0} survivant(s). Les ramener au dropship.": "Cold room open: {0} survivor(s). Bring them to the dropship.",
+"ÉNERGIE DU QUAI {0} %": "QUAY POWER {0} %",
+"SURVIVANTS À BORD {0}/{1}": "SURVIVORS ABOARD {0}/{1}"
 });

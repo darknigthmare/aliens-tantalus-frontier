@@ -81,12 +81,12 @@ test('siege: ids, phases, rules and the launch setup read from the save', () => 
 });
 
 test('siege: pure rules (breach step, gate spawn outside the wall and the safe zone)', () => {
-  let step = stepBreachV188({ integrity: 10, max: 100, breached: false }, { clawing: 2, dt: 1 });
+  let step = stepBreachV188({ integrity: 4, max: 100, breached: false }, { clawing: 2, dt: 1 });
   assert.deepEqual(step, { integrity: 0, breached: true, event: 'breached' });
   step = stepBreachV188({ integrity: 40, max: 100, breached: true }, { repairing: true, dt: .5 });
   assert.equal(step.breached, false); assert.equal(step.event, 'sealed', 'a repaired breach above half closes again');
   step = stepBreachV188({ integrity: 30, max: 100, breached: true }, { repairing: true, clawing: 1, dt: .5 });
-  assert.equal(step.breached, true); assert.equal(step.integrity, 37.5, 'clawing and repair add up');
+  assert.equal(step.breached, true); assert.equal(step.integrity, 39, 'clawing and repair add up');
   const x = colonySiegeGateSpawnXV188({ marines: [{ x: 2900 }], wallX: 3099, streetEnd: 5005 });
   assert.ok(x - 2900 >= 900 && x > 3099 + 500);
   assert.equal(colonySiegeGateSpawnXV188({ marines: [{ x: 4400 }], wallX: 3099, streetEnd: 5005 }), null, 'no room: no spawn');
@@ -280,7 +280,7 @@ test('evacuation: three columns walk to the boarding zone, halt before a creatur
 
 test('siege: chain position, admission, catalogue and dev launcher', () => {
   const runtime = read('src/game-production-runtime.js');
-  assert.match(runtime, /withArbiterCampaignRuntimeV190\(withColonySiegeV188\(withMagazineRecoveryWorldV168\(/);
+  assert.match(runtime, /withArbiterCampaignRuntimeV190\(withColonySiegeV188\(withStoryQuaiNordV188\(withMagazineRecoveryWorldV168\(/);
   assert.match(runtime, /withFootstepCuesV188\(withColonyMissionLevelsV188\(withMissionObjectivePanelV188\(/, 'pinned adjacencies kept');
   assert.match(runtime, /withTensionDirectorV188\(withQueensMissionLevelsV188\(withArbiterCampaignRuntimeV190\(/);
   assert.match(read('sw.js'), /'\/src\/colony-siege-v188\.js'/);

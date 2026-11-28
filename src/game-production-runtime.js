@@ -76,6 +76,7 @@ import { beginQueenMotherGuardStepV188, finishQueenMotherGuardStepV188 } from '.
 import { withArbiterCampaignRuntimeV190 } from './xeno-arbiter-runtime-v190.js';
 import { withAct5ConvoyRaceV188 } from './act5-convoy-race-runtime-v188.js';
 import { withColonySiegeV188 } from './colony-siege-v188.js';
+import { withStoryQuaiNordV188 } from './story-quai-nord-v188.js';
 
 export * from './game-production-core.js';
 
@@ -137,12 +138,13 @@ export function buildEnemyEncounterEligibility(enemy = {}, context = {}) {
 // The siege of C5 « La nuit des murs » and the Act V evacuation (V188 campaign combat lot C,
 // colony-siege-v188.js) sit just inside the Arbiter runtime, above the magazine recovery world: under
 // every V188 presentation layer (handover, depth, castes, insertion safe zone, combat feel, tension
-// director), whose order and pinned adjacencies are unchanged.
+// director), whose order and pinned adjacencies are unchanged. The added main mission « Le quai nord »
+// (story-quai-nord-v188.js, same lot) sits just inside it, on the same terms.
 // The in-level dropship handover (V188) wraps every mission layer: while it
 // withholds control nothing below it runs, so mission time (and with it the
 // insertion grace) only starts when control is given, and it can hold the
 // mission-complete event of any mode until the boarding is over.
-export class GameEngine extends withMissionDropshipHandoverV188(withMissionDepthRoomsV188(withQz17LevelDressingV188(withCasteBehaviorsV188(withInsertionSafeZoneV188(withRunOptionsRuntimeV188(withAsphodeleMissionDressingV188(withVfxV188(withFranchiseFidelityV188(withGameplayGapsV188(withCombatFeelV188(withCreatureScaleV188(withFootstepCuesV188(withColonyMissionLevelsV188(withMissionObjectivePanelV188(withStationMissionLevelsV188(withTensionDirectorV188(withQueensMissionLevelsV188(withArbiterCampaignRuntimeV190(withColonySiegeV188(withMagazineRecoveryWorldV168(withSecondaryFireV188(withArsenalFeedsV188(withMotionTrackerV160(withArchiveRelayPresentationV160(withAlien3ProductionV115(withForgeDecorationV141(withForgeMissionRuntimeV141(withMissionLayerMatteV188(V158ProductionEngine))))))))))))))))))))))))))))) {
+export class GameEngine extends withMissionDropshipHandoverV188(withMissionDepthRoomsV188(withQz17LevelDressingV188(withCasteBehaviorsV188(withInsertionSafeZoneV188(withRunOptionsRuntimeV188(withAsphodeleMissionDressingV188(withVfxV188(withFranchiseFidelityV188(withGameplayGapsV188(withCombatFeelV188(withCreatureScaleV188(withFootstepCuesV188(withColonyMissionLevelsV188(withMissionObjectivePanelV188(withStationMissionLevelsV188(withTensionDirectorV188(withQueensMissionLevelsV188(withArbiterCampaignRuntimeV190(withColonySiegeV188(withStoryQuaiNordV188(withMagazineRecoveryWorldV168(withSecondaryFireV188(withArsenalFeedsV188(withMotionTrackerV160(withArchiveRelayPresentationV160(withAlien3ProductionV115(withForgeDecorationV141(withForgeMissionRuntimeV141(withMissionLayerMatteV188(V158ProductionEngine)))))))))))))))))))))))))))))) {
   updateEnemy(actor, delta) {
     // Observe final accepted displacement after every existing wrapper,
     // including insertion grace and depth holds. Their order is unchanged.

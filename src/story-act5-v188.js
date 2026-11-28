@@ -11,6 +11,7 @@ import { storyDossierV188, finalChoiceOptionsV188, resolveFinalChoiceV188, FINAL
 import { asphodeleRetakenV188, normalizeStationV188, kesslerTagRecoveredV188 } from './station-asphodele-v188.js';
 import { colonyRescuedV188, colonyTierV188 } from './colony-reconstruction-v188.js';
 import { confrontationOutcomeV188, confrontationDecisionV188, startConfrontationV188, confrontationStateV188 } from './confrontation-v188.js';
+import { normalizeStoryQuaiNordV188 } from './story-quai-nord-state-v188.js';
 import { createAct5V188, normalizeAct5V188, normalizeAct5ConvoyV188, normalizeAct5SiegeV188, ACT5_OPTION_IDS_V188, ACT5_TRAILER_IDS_V188, ACT5_DROP_CAUSES_V188 } from './story-act5-state-v188.js';
 
 export * from './story-act5-state-v188.js';
@@ -467,10 +468,12 @@ export function act5EndingSummaryV188(save, language = 'fr') {
     charterKept: ending === 'relay-speaks' && tier === 'autonomous', tier, containersBroughtBack: act5ContainersBroughtBackV188(save),
     restitution: act5RestitutionHeldV188(save), freightLost: Boolean(act5FreightLossV188(save)) });
 }
-/** CIN-61: the real sum of the campaign's rescues (quay civilians, M577 colonists, late colonists), less the
- * colonists lost during the night of the walls or the evacuation (V188 lot C, additive `siegeV188`). */
+/** CIN-61: the real sum of the campaign's rescues (quay civilians, M577 colonists, late colonists, the north-quay
+ * survivors of `story-quai-nord`), less the colonists lost during the night of the walls or the evacuation
+ * (V188 lot C, additive `quaiNordV188` and `siegeV188`). */
 export function act5RollCallV188(save) {
-  return Math.max(0, colonyRescuedV188(save) + act5LateColonistsSavedV188(save) - (act5StateV188(save).siegeV188?.losses || 0));
+  const quaiNord = normalizeStoryQuaiNordV188(save?.storyCampaignV188?.quaiNordV188)?.survivors || 0;
+  return Math.max(0, colonyRescuedV188(save) + act5LateColonistsSavedV188(save) + quaiNord - (act5StateV188(save).siegeV188?.losses || 0));
 }
 
 // —— Epilogue (§5.8, Q5 A: playable aboard the Tantalus, fixed shots elsewhere) ——

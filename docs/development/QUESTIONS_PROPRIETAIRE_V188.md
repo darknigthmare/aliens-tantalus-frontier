@@ -1254,3 +1254,42 @@ Ils sont dessinés depuis des atlas d'images complètes : aucune pièce séparé
 - **A.** Ne rien changer.
 - **B.** Rig modulaire pour les quatre coéquipiers d'abord.
 
+## Combat de la campagne, lot C : sièges et missions (2026-11-28) — valeurs par défaut appliquées et questions ouvertes
+
+Détail des règles et des valeurs : bible §56.22. Toutes les valeurs chiffrées sont **[PROPOSÉ]**.
+
+Décisions et défauts appliqués :
+
+| Point | Appliqué | Code |
+| --- | --- | --- |
+| Question 5 de l'audit combat (C5) | Le niveau des Murs et sas et l'avantage de Sanaa deviennent de vraies sentinelles et l'intégrité des brèches ; « jusqu'à l'aube » = trois vagues écrites | `src/colony-siege-v188.js` |
+| Question 6 (Interlude) | La crise du hub au pont 2 est gardée (décision du 2026-11-23) et reçoit soudure, routage, caméras et acide ; la récupération de la créature capturée est jouée pendant C5 (§5.7.1) | `src/hub-interlude-hunt-v188.js` |
+| Question 14 (ordre) | C5 et l'évacuation d'abord, puis l'Interlude, puis « Le quai nord » | — |
+| Récupérateurs armés de S4 (Q-S9-7) | Décision du propriétaire : ils ne tirent pas ; inchangé | — |
+
+Questions que seul le propriétaire peut trancher :
+
+### LC-1. Bonus de lancement de C5 [ÉQUILIBRAGE]
+Les sentinelles et l'intégrité du mur viennent maintenant du niveau des Murs et sas et de Sanaa ; les anciens bonus (+40 munitions / blindage 60 / +80 munitions, et +120 munitions de Sanaa) restent appliqués en plus.
+- **A.** Garder les deux. **(Recommandé)** — rien ne change pour les sauvegardes en cours.
+- **B.** Retirer les bonus de munitions de C5 (le blindage reste).
+
+### LC-2. Pertes de la nuit [RÉCIT]
+Les colons perdus dans l'abri ou les colonnes sont retirés de l'appel de CIN-61 (jamais sous zéro).
+- **A.** Garder, sans autre effet. **(Recommandé)**
+- **B.** Retirer aussi de la stabilité ou de la population de Port-Méridien.
+
+### LC-3. Admettre de nouvelles missions au catalogue des campagnes [PRODUCTION]
+Le reçu historique de `scripts/audit-tantalus-priorities-v188.mjs` épingle 527 campagnes, Fiorina en dernier ; « Le quai nord » est jouable par sa couche mais n'apparaît pas dans les opérations.
+- **A.** Autoriser un successeur de reçu revu qui admet les missions du §5.9-§5.10 après Fiorina. **(Recommandé)**
+- **B.** Garder le catalogue figé ; les missions ajoutées attendent une autre version.
+
+### LC-4. Sauvegarde de la traque de l'Interlude [PRODUCTION]
+Les soudures et le routage vivent dans la session.
+- **A.** Garder ainsi (la crise et ses menaces restent sauvegardées). **(Recommandé)**
+- **B.** Les sauvegarder dans l'état du hub (champ additif).
+
+### LC-5. Équipements spécifiques [PLUS TARD]
+Perche de capture, capteurs sismiques et scanner de contamination gardent leur effet générique.
+- **A.** Capteurs sismiques : révéler ce qui bouge sous le sol et dans les conduits ; scanner : révéler les hôtes et les porteurs. **(Recommandé)**
+- **B.** Garder les effets génériques.

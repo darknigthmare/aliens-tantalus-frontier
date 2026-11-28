@@ -1355,7 +1355,31 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "CAMÉRAS",
       "CLOISONS",
       "E (MAINTENIR) — SOUDER LA CLOISON",
-      "CAMÉRAS · AUCUN MOUVEMENT"
+      "CAMÉRAS · AUCUN MOUVEMENT",
+      "QZ-18 · LE QUAI NORD",
+      "Retour au quai nord de QZ-18, d’où la navette est partie à 18:54 sans les blessés. Asha Mbaye a lu les noms du message libéré.",
+      "Chercher le personnel du message libéré sur la dalle du quai nord. Rétablir l’énergie du quai ouvre la chambre froide, mais le générateur fait du bruit.",
+      "Chercher le personnel du message",
+      "Rétablir l’énergie du quai",
+      "Ouvrir la chambre froide",
+      "Ramener les survivants au dropship",
+      "Asha Mbaye (radio) : « Le message parlait du quai nord. Des noms. Cherchez-les. »",
+      "Énergie du quai rétablie. Le générateur tourne fort : ils l’entendent. La chambre froide est ouverte.",
+      "Un survivant est emporté dans le noir.",
+      "E  LIRE LES NOMS À LA CRAIE",
+      "PORTE BLINDÉE · ÉNERGIE DU QUAI COUPÉE",
+      "E  OUVRIR LA CHAMBRE FROIDE",
+      "E  EXAMINER LA CIVIÈRE",
+      "Des noms à la craie sur la porte blindée : le personnel s’est enfermé dans la chambre froide. Il faut l’énergie du quai.",
+      "La porte blindée ne s’ouvre pas sans l’énergie du quai.",
+      "Une civière, restée au bord du quai. L’étiquette porte l’heure : 18:54.",
+      "Chambre froide ouverte : trop tard, personne n’a tenu. Rejoindre le dropship.",
+      "PERSONNEL NON TROUVÉ",
+      "ÉNERGIE DU QUAI COUPÉE",
+      "CHAMBRE FROIDE FERMÉE",
+      "SURVIVANTS PAS ENCORE À BORD",
+      "RÉTABLIR L’ÉNERGIE DU QUAI",
+      "Ouvre après l’Acte II (QZ-18) : Asha Mbaye attend le message libéré."
     ],
     "changed": {
       "Extraire le renseignement synthétique": {
@@ -1542,7 +1566,12 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "E (MAINTENIR) — DESSOUDER LA CLOISON · SOUDURE {0} %",
       "E (MAINTENIR) — DESSOUDER LA CLOISON · SOUDURE {0} % · {1} %",
       "ÉNERGIE · {0} · CLOISONS SOUDÉES {1}/{2}",
-      "CAMÉRAS · {0}"
+      "CAMÉRAS · {0}",
+      "E (MAINTENIR)  RÉTABLIR L’ÉNERGIE DU QUAI · {0} %",
+      "E  RÉTABLIR L’ÉNERGIE DU QUAI · INTERROMPU {0} %",
+      "Chambre froide ouverte : {0} survivant(s). Les ramener au dropship.",
+      "ÉNERGIE DU QUAI {0} %",
+      "SURVIVANTS À BORD {0}/{1}"
     ],
     "changed": {
       "TEMPS {0} S · VISÉE {1}": {
