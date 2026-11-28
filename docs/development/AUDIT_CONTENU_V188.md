@@ -793,21 +793,22 @@ Détail : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « tour 4 �
 Rien n'est déclaré « 1:1 » ; les valeurs réglées sont des réglages de jeu, pas des caractéristiques de la franchise.
 ## Voyage interstellaire et carte du ciel (2026-11-23, spec 015)
 
-Détail : `specs/015-voyage-interstellaire/` ; bible §13.8 ; tests `scripts/verify-voyage-v188.mjs` (`test:voyage:v188`) ; QA Chromium `scripts/qa-voyage-v188.mjs`.
+Détail : `specs/015-voyage-interstellaire/` ; bible §13.8 ; tests `scripts/verify-voyage-v188.mjs` (`test:voyage:v188`), `scripts/verify-landing-sites-v188.mjs` et `scripts/verify-voyage-decisions-v188.mjs` (décisions du 2026-11-28) ; QA Chromium `scripts/qa-voyage-v188.mjs` et `scripts/qa-voyage-decisions-v188.mjs`.
 
 | Sujet | Fait | Reste |
 | --- | --- | --- |
 | Positions et distances | Table séparée : 65 mondes, 30 systèmes, 11 secteurs, en années-lumière ; catalogue inchangé | Positions **[PROPOSÉ]** sauf la distance Sol – Zeta II Reticuli |
 | Durée et carburant | Selon la distance ; une seule fonction de coût ; affichés avant le départ avec le réservoir restant | Tarifs **[PROPOSÉ]** à régler avec le carburant rendu par mission |
 | Routes | Saut libre, couloirs et escales, portée du réservoir, deux zones fermées ; raison et marche à suivre pour chaque refus | Zones fermées **[PROPOSÉ]** |
-| Carte | Carte des secteurs zoomable (clavier, souris, toucher), vue rapprochée du système | **Art en substituts Canvas** ; téléphone : grille d'étiquettes, sans zoom (repères en bande sous la carte) |
+| Carte | Carte des secteurs zoomable (clavier, souris, toucher), vue rapprochée du système ; téléphone (2026-11-28) : même carte, pincer et glisser, fiche en bas d'écran | **Art en substituts Canvas** |
 | Repères | Six fiches d'archive sourcées, non visitables | Thedus **[À VÉRIFIER]** |
 | Séquence de saut | Complète, courte, réveil ; passable ; réglage | **Art en substituts Canvas** |
-| Réveils en route | Six événements, tirage déterministe, jamais bloquants | Suite du passager clandestin ; mise en scène de l'alerte de pont |
+| Réveils en route | Six événements, tirage déterministe, jamais bloquants ; passager clandestin (2026-11-28) : PNJ à bord avec une quête, ou débarqué puis message au trajet suivant | Mise en scène de l'alerte de pont ; **passager dessiné en primitives** |
 | Temps | Résumé des mondes, journal daté, vivres, vieillissement (trois répliques) | Contrats non simulés ; simulation plafonnée à 30 jours par saut |
-| Arrivée | Rapport de veille, vue orbitale, monde en orbite derrière le titre | **Sites d'atterrissage non raccordés aux missions** |
+| Arrivée | Rapport de veille, vue orbitale, monde en orbite derrière le titre ; sites d'atterrissage (2026-11-28) : deux par gabarit, lus au lancement (point d'arrivée, distance, premier contact), 483 missions sur 527 dont C1 et C3 | Un seul site pour C2, C4, S1-S4, les niveaux dédiés des arcs 2-3 des Reines et QZ-17 (raisons consignées) ; pas de troisième site |
 | Accès et caisson | Table de navigation sur la passerelle, caisson en baie cryogénique, raccourci du Commandement ; le sprite du hub se couche dans la capsule et s'en relève | Pose par rotation du sprite : aucune planche « allongé » dessinée |
-| Sauvegardes | Champ additif, reprise à chaque étape, ancien compte à rebours conservé | — |
+| Sauvegardes | Champ additif, reprise à chaque étape, ancien compte à rebours conservé ; `landingSites` et `stowaway` additifs | — |
+| Départ d'une partie neuve | 2026-11-28 : en orbite au-dessus de Cocyte ; anciennes sauvegardes inchangées | — |
 
 ## Combat de la campagne, lots A et B (2026-11-28)
 

@@ -5,7 +5,8 @@ import { startCrewDebateV188, concludeCrewDebateV188, bioforgeCarePolicyV188, bi
 import { jumpRouteTextV188, applyJumpTravelTimeV188, jumpArrivalTextV188, infestationJumpGuidanceV188, jumpDaysBetweenV188 } from './galaxy-travel-v188.js';
 // V188 spec 015: interstellar voyage (star chart, navigation table, pod, mid-route wakes, watch report, orbit view, title backdrop).
 import { createVoyageUiV188 } from './voyage-ui-v188.js';
-import { voyageInTransitV188, voyagePendingV188, ageingLineV188 } from './voyage-v188.js';
+import { voyageInTransitV188, voyagePendingV188, ageingLineV188, selectedLandingSiteV188 } from './voyage-v188.js';
+import { landingSiteRuntimeV188 } from './landing-sites-v188.js';
 import { withHubVoyageV188 } from './hub-voyage-v188.js';
 import { deliverTravelMessagesV188, travelMessagesListV188, travelArrivalNoticeV188, TRAVEL_MESSAGES_TEXT_V188, pushCampaignTravelMessageV188 } from './travel-messages-v188.js';
 // V188 spec 011: « La Saison des Reines », first side campaign (call, travel, the three arcs, choices, debriefs, the seized egg's crisis).
@@ -4030,6 +4031,7 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
   }
   engine.setCoop(isFiorinaCampaignV114(campaign) ? false : saveSystem.data.settings.coop);
   missionOwnerV78 = { epoch: profileEpochV78, profile: saveSystem.profile, timeline: saveSystem.data.createdAt, operationId: saveSystem.data.strategy.currentOperation?.id };
+  const landingSiteV188 = landingSiteRuntimeV188(campaign, missionLevel, selectedLandingSiteV188(saveSystem.data, campaign));
   engine.start({
     userCasteCampaignV88: !getSpecialOperationByCampaignIdV67(campaign.id)
       && !getArbiterMissionV190(campaign.id)
@@ -4072,6 +4074,8 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
     editorProject: null,
     // V188 contract with the engine: the in-level landing (dropship settles, ramp, marines or M577).
     insertionHandoverV188,
+    // Spec 015 (V-7): the landing site chosen from the orbit view (null: the template's own insertion).
+    landingSiteV188,
     strategicBriefing: deployment.operation,
     playerIdentityV84: deployment.operation.playerIdentityV84 || null,
     resumeState: operationLoadout.resumeState,

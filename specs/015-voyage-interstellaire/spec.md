@@ -30,6 +30,13 @@ Avant ce lot, un saut coûtait `2 + ⌈danger/3⌉` unités de carburant et 14 j
 
 Rien n'est « 1:1 ». **Documenté** : distance Sol – Zeta II Reticuli (39 années-lumière, *Colonial Marines Technical Manual* ; étoile réelle à 39,3 a.-l.) ; LV-426 et LV-223 dans ce système (*Alien*, *Prometheus*) ; vitesse de 0,74 a.-l./jour pour la classe Conestoga (même manuel, source secondaire) ; faits des fiches d'archive, chacun avec sa source. **Adapté** : carte plane, Sol à l'origine ; mondes du catalogue jouables là où la franchise ne montre qu'un lieu ; Jackson's Star et Renaissance Station dans un même système. **[PROPOSÉ]** : toutes les autres positions, les contours des secteurs, les couloirs, les tarifs, les zones fermées, les réveils et leurs textes, la navigatrice. **À définir** : position de Fiorina 161, de Thedus (nom issu du scénario et de la novélisation, **[À VÉRIFIER]**) et d'Origae-6.
 
+## Décisions du 2026-11-28
+
+- **FR-018 Départ.** Une partie neuve commence en orbite au-dessus de Cocyte ; une sauvegarde existante garde son orbite.
+- **FR-019 Sites d'atterrissage.** Les missions annexes, les contrats, les opérations génériques et les missions d'histoire dont le niveau a une autre entrée offrent deux sites ; le site enregistré dans la vue orbitale fixe le point d'arrivée, la distance à l'objectif et le premier contact, sans quitter la zone sûre de 900 px ni la grâce de 4 s. Une mission d'histoire qui ne peut pas en avoir plusieurs garde le sien, raison consignée.
+- **FR-020 Passager clandestin.** Inscrit au manifeste, il devient un PNJ du vaisseau avec une courte quête d'équipage ; consigné, il est débarqué et écrit plus tard. Champ additif.
+- **FR-021 Carte sur téléphone.** Même carte que sur ordinateur : pincer, glisser ; fiche en bas d'écran.
+
 ## Hors périmètre
 
-Armes, niveaux de « La Saison des Reines », carburant rendu par mission et stand de tir (autres lots en cours) ; sites d'atterrissage propres aux missions (aucune mission du catalogue n'en déclare plusieurs : voir `tasks.md`).
+Armes, niveaux de « La Saison des Reines », carburant rendu par mission et stand de tir (autres lots en cours) ; nouvelles géométries ou progressions écrites pour donner une seconde entrée aux niveaux dédiés qui n'en ont qu'une (question V-7b).

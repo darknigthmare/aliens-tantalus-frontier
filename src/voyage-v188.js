@@ -10,6 +10,7 @@
 import { WORLDS } from './content-core-v50.js';
 import { getJumpReadinessV115, prepareJumpV116, confirmJumpV115, getShipWorldIdV116, JUMP_CHARGE_MS_V116 } from './galaxy-jump-v115.js';
 import { applyJumpTravelTimeV188, infestationJumpGuidanceV188 } from './galaxy-travel-v188.js';
+import { landingSiteCatalogueV188 } from './landing-sites-v188.js';
 import { jumpLegV188, closedZoneForWorldV188, isWorldOffChartV188, legKindTextV188, tankRangeLyV188, chartSectorV188, worldChartPositionV188 } from './star-chart-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
@@ -111,7 +112,14 @@ export const JUMP_SAFETY_FLOORS_V188 = Object.freeze({ hull: 30, power: 35, oxyg
 // —— State ——
 export function createVoyageV188() {
   return { schema: 188, jumps: 0, sleepDays: 0, awakeDays: 0, lastWakeJump: 0, wakeSeen: [], sequenceSeen: false,
-    pending: null, transit: null, lastArrival: null, log: [], landingSites: {}, forceWake: null };
+    pending: null, transit: null, lastArrival: null, log: [], landingSites: {}, forceWake: null, stowaway: null };
+}
+// Owner decision V-5 (2026-11-28): the fate of the stowaway after the wake (voyage-stowaway-v188.js).
+// `{ fate: 'aboard' | 'confined' | 'ashore', day, jump, worldId, messaged }`; additive, null before the wake.
+function normalizeStowaway(raw) {
+  if (!raw || typeof raw !== 'object' || !['aboard', 'confined', 'ashore'].includes(raw.fate)) return null;
+  return { fate: raw.fate, day: int(raw.day, 1, 1e6, 1), jump: int(raw.jump, 0, 1e6), worldId: raw.fate === 'ashore' && worldKnown(raw.worldId) ? raw.worldId : null,
+    messaged: raw.fate === 'ashore' && raw.messaged === true };
 }
 const dayOf = save => Math.max(1, Math.floor(Number(save?.clock?.day) || 1));
 const hourOf = save => clamp(Math.floor(Number(save?.clock?.hour) || 0), 0, 23);
@@ -154,12 +162,13 @@ export function normalizeVoyageV188(raw) {
     state.pending = null;
   }
   state.lastArrival = normalizeArrival(raw.lastArrival);
+  state.stowaway = normalizeStowaway(raw.stowaway);
   state.log = (Array.isArray(raw.log) ? raw.log : []).filter(entry => entry && typeof entry === 'object' && ['confirm', 'cancel', 'depart', 'wake', 'choice', 'arrive', 'ration'].includes(entry.kind))
     .map(entry => ({ day: int(entry.day, 1, 1e6, 1), hour: int(entry.hour, 0, 23), kind: entry.kind,
       ...(worldKnown(entry.a) ? { a: entry.a } : {}), ...(worldKnown(entry.b) ? { b: entry.b } : {}),
       ...(Number.isFinite(Number(entry.n)) ? { n: Math.round(Number(entry.n) * 10) / 10 } : {}), ...(Number.isFinite(Number(entry.m)) ? { m: Math.round(Number(entry.m)) } : {}),
       ...(typeof entry.x === 'string' ? { x: entry.x.slice(0, 40) } : {}) })).slice(-VOYAGE_LOG_MAX_V188);
-  for (const [campaignId, siteId] of Object.entries(raw.landingSites && typeof raw.landingSites === 'object' ? raw.landingSites : {}).slice(0, 64))
+  for (const [campaignId, siteId] of Object.entries(raw.landingSites && typeof raw.landingSites === 'object' ? raw.landingSites : {}).slice(-64))
     if (/^[a-z0-9-]{1,80}$/.test(campaignId) && typeof siteId === 'string' && /^[a-z0-9-]{1,40}$/.test(siteId)) state.landingSites[campaignId] = siteId;
   return state;
 }
@@ -272,7 +281,9 @@ export function resolveWakeChoiceV188(save, choiceId, language = 'fr') {
   for (const [key, delta] of Object.entries(picked.effects.resources || {})) if (save.galaxy?.resources && Number.isFinite(Number(save.galaxy.resources[key]))) save.galaxy.resources[key] = Math.max(0, Number(save.galaxy.resources[key]) + delta);
   const extra = Math.max(0, Math.floor(Number(picked.effects.days) || 0));
   if (extra) addDays(save, extra);
-  write(save, next => { next.transit.phase = 'resolved'; next.transit.choiceId = picked.id; next.transit.extraDays = extra; logEntry(next, save, { kind: 'choice', x: `${event.id}:${picked.id}` }); });
+  write(save, next => { next.transit.phase = 'resolved'; next.transit.choiceId = picked.id; next.transit.extraDays = extra; logEntry(next, save, { kind: 'choice', x: `${event.id}:${picked.id}` });
+    // V-5: entered on the manifest he stays aboard; confined, he is put ashore at the arrival of this trip.
+    if (event.id === 'stowaway') next.stowaway = { fate: picked.id === 'enlist' ? 'aboard' : 'confined', day: dayOf(save), jump: next.jumps, worldId: null, messaged: false }; });
   return { status: 'resolved', result: picked.result[L(language)], extraDays: extra };
 }
 /**
@@ -313,6 +324,7 @@ export function arriveVoyageV188(save, worlds = WORLDS, now = Date.now()) {
   const arriveDay = dayOf(save), sequenceFirst = !state.sequenceSeen;
   write(save, next => {
     next.transit = null; next.pending = null; next.jumps += 1; next.sleepDays += asleep; next.awakeDays += awake; next.sequenceSeen = true;
+    if (next.stowaway?.fate === 'confined') next.stowaway = { fate: 'ashore', day: arriveDay, jump: next.jumps, worldId: transit.destinationId, messaged: false };
     next.lastArrival = { jumpAt: save.galaxy.jumpV116.completedAt, originId: transit.originId, destinationId: transit.destinationId, departDay: transit.departDay, arriveDay,
       days: transit.days + transit.extraDays, ly: leg?.ly ?? 0, kind: leg?.kind || 'sector', fuel: settlement.fuel, supplies: Math.min(supplies, Math.round(stock)), rationed,
       wakeId: transit.wakeId, choiceId: transit.choiceId, messages: 0, changes: [], unlocks: 0, alerts: 0, before, reportSeen: false, orbitSeen: false };
@@ -553,13 +565,14 @@ export function worldSectorNameV188(worldId, language = 'fr') {
   return chartSectorV188(worldChartPositionV188(worldId)?.sectorId)?.name[L(language)] || '';
 }
 
-// —— Landing sites (orbit view). A mission offers a choice only when it declares at least two sites
-// (`campaign.landingSitesV188`: `[{ id, name: { fr, en }, note: { fr, en } }]`). No mission of the current
-// catalogue declares any: the hook, the choice and its persistence are ready for the level lots. ——
+// —— Landing sites (orbit view). A mission offers a choice only when it has at least two sites: an explicit
+// declaration (`campaign.landingSitesV188`: `[{ id, name: { fr, en }, note: { fr, en } }]`), else the catalogue of
+// landing-sites-v188.js (owner decision V-7, 2026-11-28: colony missions, contracts, generic operations and the
+// story missions whose level has another way in). The engine reads the choice at launch (app.js). ——
 export function landingSitesV188(campaign, language = 'fr') {
-  const lang = L(language), list = Array.isArray(campaign?.landingSitesV188) ? campaign.landingSitesV188 : [];
+  const lang = L(language), list = Array.isArray(campaign?.landingSitesV188) ? campaign.landingSitesV188 : landingSiteCatalogueV188(campaign);
   const sites = list.filter(site => site && /^[a-z0-9-]{1,40}$/.test(String(site.id)) && site.name?.fr && site.name?.en)
-    .map(site => Object.freeze({ id: site.id, name: site.name[lang], note: site.note?.[lang] || '' }));
+    .map(site => Object.freeze({ id: site.id, name: site.name[lang], note: site.note?.[lang] || '', entry: ['ramp', 'hatch', 'airlock'].includes(site.entry) ? site.entry : null }));
   return sites.length >= 2 ? sites : [];
 }
 /** The site chosen for a mission (the first one by default), or null when the mission has a single site. */

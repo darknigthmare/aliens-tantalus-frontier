@@ -649,7 +649,12 @@ test('the orbit view offers a landing site only where a mission declares several
   assert.equal(selectedLandingSiteV188(save, several), 'pad', 'the first site by default');
   assert.equal(chooseLandingSiteV188(save, several, 'nope'), false); assert.equal(chooseLandingSiteV188(save, several, 'ridge'), true);
   assert.equal(selectedLandingSiteV188(migrateSave(JSON.parse(JSON.stringify(save)), 1), several), 'ridge');
-  assert.equal(CAMPAIGNS.some(entry => Array.isArray(entry.landingSitesV188)), false, 'no mission of the current catalogue declares several sites (spec 015 tasks, remainder)');
+  // Owner decision V-7 (2026-11-28): the catalogue of landing-sites-v188.js offers the choice (scripts/verify-landing-sites-v188.mjs).
+  assert.equal(CAMPAIGNS.some(entry => Array.isArray(entry.landingSitesV188)), false, 'no mission declares its own list: the sites come from the catalogue');
+  const murs = CAMPAIGNS.find(entry => entry.id === 'colony-l-murs');
+  assert.deepEqual(landingSitesV188(murs, 'en').map(site => [site.id, site.entry]), [['perimetre', 'ramp'], ['aire', 'ramp']]);
+  assert.equal(selectedLandingSiteV188(save, murs), 'perimetre'); assert.equal(chooseLandingSiteV188(save, murs, 'aire'), true);
+  assert.equal(selectedLandingSiteV188(migrateSave(JSON.parse(JSON.stringify(save)), 1), murs), 'aire');
 });
 
 // —— 15. Wiring: interface, title, dev tools, release ——
@@ -668,7 +673,8 @@ test('the interface is wired through the application’s transactions and keeps 
   const html = read('index.html'), css = read('styles.css');
   assert.match(html, /<canvas id="title-orbit-v188" class="title-orbit-v188" data-art-slot-v188="voyage-title-orbit" aria-hidden="true"><\/canvas>/);
   assert.match(html, /<p id="title-orbit-label-v188" class="title-orbit-label-v188"><\/p>/);
-  assert.match(css, /@media \(max-width: 760px\) \{\n  \.star-chart-canvas-v188, \.chart-controls-v188, \.chart-help-v188, \.landmark-node-v188 \{ display: none; \}/, 'the phone keeps short labels and the bottom sheet');
+  // Owner decision 2026-11-28: the phone shows the same zoomable chart (scripts/verify-voyage-decisions-v188.mjs).
+  assert.doesNotMatch(css, /\.star-chart-canvas-v188, \.chart-controls-v188, \.chart-help-v188, \.landmark-node-v188 \{ display: none; \}/, 'the phone keeps the chart');
 });
 
 test('the dev launcher lists the map, the system view, the sequences, each wake event, the arrival and the orbit view; devtools keeps nine files', () => {

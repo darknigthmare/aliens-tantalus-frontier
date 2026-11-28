@@ -222,6 +222,18 @@ export function buildDevCatalogV188() {
     voyage(`wake-${id}`, L(`Réveil en route · ${fr}`, `Mid-route wake · ${en}`), { kind: 'hub', hub, voyage: { step: `wake:${id}`, ...(['stowaway', 'intruder'].includes(id) ? {} : { open: 'wake-card' }) } });
   voyage('arrival', L('Arrivée · réveil et rapport de veille de MU/TH/UR', 'Arrival · wake and MU/TH/UR’s watch report'), { kind: 'hub', hub: CRYO, voyage: { step: 'arrived', open: 'report' } });
   voyage('orbit', L('Vue orbitale à l’arrivée', 'Orbit view on arrival'), { kind: 'hub', hub: CRYO, voyage: { step: 'arrived', open: 'orbit' } });
+  // Owner decisions of 2026-11-28: the stowaway's fate (V-5), the landing sites (V-7), the phone chart (same entry 'voyage-map').
+  voyage('stowaway-aboard', L('Passager clandestin inscrit au manifeste · sa quête (baie véhicules)', 'Stowaway entered on the manifest · his quest (vehicle bay)'),
+    { kind: 'hub', hub: { deck: 2, roomId: 'vehicle-bay', positionX: 3960, facing: 1 }, voyage: { step: 'stowaway:enlist' } });
+  voyage('stowaway-ashore', L('Passager clandestin débarqué · son message au trajet suivant', 'Stowaway put ashore · his message on the next trip'),
+    { kind: 'view', view: 'command', voyage: { step: 'stowaway:ashore' } });
+  for (const [id, campaignId, site, fr, en] of [['contract', 'colony-l-murs', 'aire', 'Contrat de Port-Méridien · aire d’évacuation', 'Port-Méridien contract · evacuation pad'],
+    ['planet', 'colony-a-balise', 'plateau', 'Mission annexe · plateau exposé', 'Side mission · exposed plateau'],
+    ['ship', 'station-c-conduits', 'sas-arriere', 'Contrat d’Asphodèle · sas extérieur arrière', 'Asphodèle contract · aft outer airlock'],
+    ['c1', 'colony-c1', 'aire', 'C1 « Tenir le port » · plate-forme d’évacuation', 'C1 “Hold the port” · evacuation platform']])
+    add(`voyage-landing-${id}`, 'voyage', L(`Site d’atterrissage · ${fr}`, `Landing site · ${en}`),
+      { ...mission(campaignId, id === 'c1' ? COLONY_RECIPE['colony-c1'] : id === 'contract' ? { milestone: 'act4', colonyTier: 'restored' } : id === 'planet' ? sideColonyRecipe(campaignId) : { milestone: 'stations' }), landingSite: site },
+      { sceneId: `mission:${campaignId}#site-${site}`, keywords: 'voyage atterrissage landing site orbite orbit' });
   // Shooting range
   add('range', 'range', L('Stand de tir (armes, équipement, escouade, cibles)', 'Shooting range (weapons, equipment, squad, targets)'),
     { kind: 'range', milestone: 'act2', campaignId: DEV_RANGE_CAMPAIGN_V188 }, { sceneId: 'range' });

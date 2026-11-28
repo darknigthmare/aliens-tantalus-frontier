@@ -1,0 +1,167 @@
+// V188 spec 015 — landing sites (owner decision V-7 of 2026-11-28, answer « 1 et 2 »): colony missions,
+// contracts and the generic operations offer two sites, and so do the story missions whose
+// dedicated level has room for another way in. The site is chosen and saved from the orbit view
+// (`voyageV188.landingSites`, voyage-v188.js) and changes real play: the mission starts at the site's
+// node of the level graph (entry point and phase-0 checkpoint), the distance to the objective follows,
+// and the first wave changes (the patrols and waves are placed from the new insertion point, behind the
+// 900 px safe zone, so the first contact is not the same group nor at the same place).
+//
+// Pure data and rules; no DOM. The engine reads `options.landingSiteV188` (game-v52-level-runtime.js);
+// the application builds it with `landingSiteRuntimeV188` when it launches a mission (app.js).
+// The default site is the template's own insertion: choosing it changes nothing (the option is null).
+//
+// Entries (level checklist, AGENTS.md): 'ramp', open sky above the node, where the UD-4L lands and the squad walks
+// down its ramp as on the default site; 'airlock', a docking on the hull (space places), the handover's docking
+// collar at the node. A site is kept only where the squad lands at least 900 px from every hostile placed at
+// insertion (patrols, boss, lurkers at rear doorways that wake within 920 px): refused were the planet beacon (the
+// apex guardian waits there), the ship's engineering airlock (lurkers above the reactor) and the colony's utility
+// gallery hatch (the warehouse doorway lurker is 665 px away).
+// Distances in metres at 51 px per metre. Names, notes and effects are [PROPOSÉ].
+
+import { WORLDS } from './content-core-v50.js';
+import { selectMissionTemplateV52, MISSION_LEVEL_TEMPLATES_V52 } from './mission-levels-v52.js';
+
+const t = (fr, en) => Object.freeze({ fr, en });
+const L = language => language === 'en' ? 'en' : 'fr';
+const PX_PER_METRE = 51;
+
+/** Sites of each generic template, the template's own insertion first (index 0 is the default). */
+export const LANDING_TEMPLATE_SITES_V188 = Object.freeze({
+  'colony-multiroute': Object.freeze([
+    Object.freeze({ id: 'perimetre', nodeId: 'colony-spawn', entry: 'ramp', name: t('Périmètre ouest', 'West perimeter'),
+      note: t('le site habituel : la patrouille de la porte veille, le générateur se rejoint par les galeries', 'the usual site: the gate patrol is awake, the generator is reached through the galleries') }),
+    Object.freeze({ id: 'aire', nodeId: 'colony-extraction', entry: 'ramp', name: t('Aire d’évacuation', 'Evacuation pad'),
+      note: t('à l’est, sur l’aire : l’extraction est à deux pas, l’objectif loin à l’ouest, la sécurité sur la route', 'east, on the pad: extraction is close by, the objective far to the west, security on the way') })
+  ]),
+  'planet-exterior': Object.freeze([
+    Object.freeze({ id: 'vallee', nodeId: 'planet-spawn', entry: 'ramp', name: t('Vallée d’insertion', 'Insertion valley'),
+      note: t('le site habituel, à l’abri du relief', 'the usual site, sheltered by the terrain') }),
+    Object.freeze({ id: 'plateau', nodeId: 'planet-surface-b', entry: 'ramp', name: t('Plateau exposé', 'Exposed plateau'),
+      note: t('près de l’objectif, mais la tempête et la faune du plateau se lèvent dès l’atterrissage', 'close to the objective, but the storm and the plateau fauna rise as soon as you land'),
+      // Ceto: the reef predator of the tidal basin waits 360-390 px under the plateau.
+      refuseWorlds: Object.freeze(['world-10-ceto']) })
+  ]),
+  'ship-interior-vertical': Object.freeze([
+    Object.freeze({ id: 'amarrage', nodeId: 'ship-spawn', entry: 'airlock', name: t('Tube d’amarrage', 'Docking tube'),
+      note: t('le site habituel, à la proue', 'the usual site, at the bow') }),
+    Object.freeze({ id: 'sas-arriere', nodeId: 'ship-extraction', entry: 'airlock', name: t('Sas extérieur arrière', 'Aft outer airlock'),
+      note: t('à côté de l’extraction : l’objectif est à mi-vaisseau, et le gardien de la jonction est sur la route', 'next to extraction: the objective is amidships, and the junction guardian is on the way') })
+  ])
+});
+
+/** Story missions with a dedicated level that keep a single site, with the reason (owner question V-7b). */
+export const LANDING_SINGLE_SITE_REASONS_V188 = Object.freeze({
+  'colony-c2': t('le processeur se traverse de bas en haut : l’arrivée par le pont du bas est la seule qui garde la passerelle, les conduits et le nid dans l’ordre', 'the processor is crossed bottom to top: the low-deck arrival is the only one that keeps the gantry, the ducts and the nest in order'),
+  'colony-c4': t('la porte de sécurité est scellée, la grille et la porte du toit soudées : une arrivée à l’est tomberait sur le rassemblement avant les indices des dortoirs', 'the security gate is sealed, the grate and the roof door welded: an eastern arrival would reach the gathering before the dormitory clues'),
+  'station-s1': t('l’arrimage au collier d’Echo-8 est la mission elle-même', 'docking at Echo-8’s collar is the mission itself'),
+  'station-s2': t('chaque cloison du pont bas est le seul passage de sa section : une autre entrée sauterait des sections', 'each low-deck bulkhead is the only way through its section: another entry would skip sections'),
+  'station-s3': t('chaque cloison du pont bas est le seul passage de sa section : une autre entrée sauterait des sections', 'each low-deck bulkhead is the only way through its section: another entry would skip sections'),
+  'station-s4': t('la défense du quai part du quai d’amarrage : c’est là que les colons arrivent', 'the dock hold starts from the docking quay: that is where the colonists arrive'),
+  'queens-2-1-relais': t('le relais se tient entre ses deux volets : la meute arrive de chaque côté', 'the relay is held between its two shutters: a pack comes from each side'),
+  'queens-2-2-sol': t('le convoi des mineurs part de la vallée', 'the miners’ convoy leaves from the valley'),
+  'queens-2-4-aire': t('l’ascension de l’aiguille commence au pied de la crête', 'the climb of the needle starts at the foot of the ridge'),
+  'queens-2-5-carte': t('les ponts de la tour se remontent dans l’ordre', 'the tower decks are climbed in order'),
+  'queens-3-1-peau': t('les membranes de la croûte sont placées sur la route depuis la vallée ; une autre arrivée en sauterait', 'the crust membranes are placed on the route from the valley; another arrival would skip some'),
+  'queens-3-2-ombelle': t('la base enterrée s’ouvre par son quai à caissons', 'the buried base opens through its casket dock'),
+  'special-narrative-qz17': t('QZ-17 garde son insertion par les quais et ses rencontres écrites', 'QZ-17 keeps its docks insertion and its written encounters')
+});
+
+/** Story missions with a dedicated level that do get a choice: the sites of their template they keep, and their own wording. */
+const STORY_SITES_V188 = Object.freeze({
+  'colony-c1': Object.freeze({ sites: Object.freeze(['perimetre', 'aire']), objectiveNodeId: 'colony-street-a', names: Object.freeze({
+    perimetre: Object.freeze({ name: t('Quai du port', 'Port quay'), note: t('le site habituel : l’entrepôt QZ17-04 est à vingt mètres', 'the usual site: the QZ17-04 warehouse is twenty metres away') }),
+    aire: Object.freeze({ name: t('Plate-forme d’évacuation', 'Evacuation platform'), note: t('posé là où les patients doivent aller : l’entrepôt est au bout de la rue, la première vague arrive par l’ouest', 'set down where the patients must go: the warehouse is at the far end of the street, the first wave comes from the west') }) }) }),
+  'colony-c3': Object.freeze({ sites: Object.freeze(['perimetre', 'aire']), objectiveNodeId: 'colony-gate', names: Object.freeze({
+    perimetre: Object.freeze({ name: t('Quai du M577', 'M577 quay'), note: t('le site habituel : les rescapés descendent du M577 à côté', 'the usual site: the survivors climb down from the M577 next to it') }),
+    aire: Object.freeze({ name: t('Plate-forme d’évacuation', 'Evacuation platform'), note: t('à l’est, devant l’infirmerie de Noor : il faut traverser la rue pour accueillir le convoi', 'east, by Noor’s infirmary: you must cross the street to receive the convoy') }) }) })
+});
+/** Ids of the dedicated story levels (kept here so the policy reads one list; the level modules keep their own). */
+const DEDICATED_LEVEL_IDS_V188 = Object.freeze(['colony-c1', 'colony-c2', 'colony-c3', 'colony-c4', 'station-s1', 'station-s2', 'station-s3', 'station-s4',
+  'queens-2-1-relais', 'queens-2-2-sol', 'queens-2-4-aire', 'queens-2-5-carte', 'queens-3-1-peau', 'queens-3-2-ombelle']);
+/** Missions whose arrival belongs to their own staging (special operations, Act V races, Fiorina): one site, nothing offered. */
+const STAGED_ARRIVAL = /^(?:special-|fiorina-)/;
+const STAGED_IDS_V188 = Object.freeze(['act5-last-run', 'act5-depot-queen']);
+
+/** The template a launch of this campaign builds (its own, else the one its world selects, as buildMissionLevelV52 does). */
+const templateOf = campaign => typeof campaign?.templateId === 'string' && campaign.templateId ? campaign.templateId
+  : campaign?.id ? selectMissionTemplateV52({ campaign, world: WORLDS.find(world => world.id === campaign.worldId) || {} }) : null;
+const valid = id => typeof id === 'string' && /^[a-z0-9-]{1,40}$/.test(id);
+
+/** The sites a mission offers (frozen `{ id, nodeId, entry, name:{fr,en}, note:{fr,en} }`), [] when it keeps one. */
+export function landingSiteCatalogueV188(campaign) {
+  const id = campaign?.id;
+  if (typeof id !== 'string' || !WORLDS.some(world => world.id === campaign.worldId)) return [];
+  if (Array.isArray(campaign?.landingSitesV188)) return []; // an explicit declaration is read by voyage-v188.js as before
+  if (LANDING_SINGLE_SITE_REASONS_V188[id] || STAGED_IDS_V188.includes(id) || STAGED_ARRIVAL.test(id)) return [];
+  const template = LANDING_TEMPLATE_SITES_V188[templateOf(campaign)];
+  if (!template) return [];
+  const story = STORY_SITES_V188[id];
+  if (DEDICATED_LEVEL_IDS_V188.includes(id) && !story) return [];
+  const admitted = template.filter(site => !site.refuseWorlds?.includes(campaign.worldId));
+  if (!story) return admitted.length >= 2 ? admitted : [];
+  const sites = story.sites.map(siteId => admitted.find(site => site.id === siteId)).filter(Boolean);
+  return sites.length >= 2 ? Object.freeze(sites.map(site => Object.freeze({ ...site, ...(story.names[site.id] || {}) }))) : [];
+}
+/** Why a mission keeps a single site (FR/EN), or null when it offers several or is a plain staged arrival. */
+export function landingSingleSiteReasonV188(campaignId, language = 'fr') {
+  return LANDING_SINGLE_SITE_REASONS_V188[campaignId]?.[L(language)] || null;
+}
+export const landingObjectiveNodeIdV188 = campaign => STORY_SITES_V188[campaign?.id]?.objectiveNodeId || null;
+
+/** Shortest walk along the level graph from one node to another, in px (straight segments), or null. */
+export function landingGraphDistanceV188(plan, fromId, toId) {
+  const nodes = new Map((plan?.graph?.nodes || []).map(node => [node.id, node]));
+  if (!nodes.has(fromId) || !nodes.has(toId)) return null;
+  const links = new Map([...nodes.keys()].map(id => [id, []]));
+  for (const edge of plan.graph.edges || []) if (nodes.has(edge.from) && nodes.has(edge.to)) {
+    const a = nodes.get(edge.from), b = nodes.get(edge.to), length = Math.hypot(a.x - b.x, a.y - b.y);
+    links.get(edge.from).push([edge.to, length]); links.get(edge.to).push([edge.from, length]);
+  }
+  const best = new Map([[fromId, 0]]), open = [fromId];
+  while (open.length) {
+    open.sort((a, b) => best.get(a) - best.get(b));
+    const id = open.shift();
+    if (id === toId) return Math.round(best.get(id));
+    for (const [next, length] of links.get(id)) {
+      const total = best.get(id) + length;
+      if (!best.has(next) || total < best.get(next)) { best.set(next, total); if (!open.includes(next)) open.push(next); }
+    }
+  }
+  return null;
+}
+/** Metres from each site to the mission's objective node, on a plan of the mission's template (rounded to 5 m). */
+export function landingSiteDistancesV188(campaign, plan) {
+  const objective = landingObjectiveNodeIdV188(campaign) || plan?.anchors?.['objective-primary']?.nodeId;
+  return Object.fromEntries(landingSiteCatalogueV188(campaign).map(site => {
+    const px = landingGraphDistanceV188(plan, site.nodeId, objective);
+    return [site.id, px === null ? null : Math.max(5, Math.round(px / PX_PER_METRE / 5) * 5)];
+  }));
+}
+/**
+ * The engine option for a launch: `{ id, nodeId, entry }`, or null for the default site, a mission
+ * without a choice, a site the plan does not hold, or an unknown choice. `chosenId` is the saved choice.
+ */
+export function landingSiteRuntimeV188(campaign, plan, chosenId) {
+  const sites = landingSiteCatalogueV188(campaign);
+  if (sites.length < 2 || !valid(chosenId)) return null;
+  const index = sites.findIndex(site => site.id === chosenId);
+  if (index <= 0 || plan?.templateId !== templateOf(campaign)) return null;
+  const site = sites[index];
+  if (!(plan?.graph?.nodes || []).some(node => node.id === site.nodeId)) return null;
+  return Object.freeze({ id: site.id, nodeId: site.nodeId, entry: site.entry });
+}
+/** Validates the engine option against a level plan (the runtime copy): the node the squad stands on, or null. */
+export function landingSitePointV188(plan, option) {
+  if (!option || !valid(option.id) || typeof option.nodeId !== 'string') return null;
+  const node = (plan?.graph?.nodes || []).find(entry => entry.id === option.nodeId);
+  if (!node || node.anchor === 'spawn') return null;
+  return Object.freeze({ nodeId: node.id, x: node.x, y: node.y, zoneId: node.zoneId, siteId: option.id, entry: option.entry });
+}
+/** Same distances measured on the template itself (orbit view: no level is built before the launch). */
+export function landingSiteTemplateDistancesV188(campaign) {
+  const template = MISSION_LEVEL_TEMPLATES_V52[templateOf(campaign)];
+  if (!template?.nodes) return {};
+  const objective = template.nodes.find(node => node.anchor === 'objective-primary');
+  return landingSiteDistancesV188(campaign, { graph: { nodes: template.nodes, edges: template.edges || [] },
+    anchors: objective ? { 'objective-primary': { nodeId: objective.id } } : {} });
+}

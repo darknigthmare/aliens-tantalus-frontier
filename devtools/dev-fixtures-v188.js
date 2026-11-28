@@ -45,7 +45,8 @@ import { getCommandMissionsV110 } from '../src/player-surfaces-v110.js';
 import { prepareJumpV116, confirmJumpV115, JUMP_CHARGE_MS_V116 } from '../src/galaxy-jump-v115.js';
 import { startConfrontationV188 } from '../src/confrontation-v188.js';
 import { getShipWorldIdV116 } from '../src/galaxy-jump-v115.js';
-import { confirmVoyageV188, departVoyageV188, arriveVoyageV188, finalizeArrivalV188, bindWakeCrisisV188, completeWakeAboardV188, wakeEventV188 } from '../src/voyage-v188.js';
+import { confirmVoyageV188, departVoyageV188, arriveVoyageV188, finalizeArrivalV188, bindWakeCrisisV188, completeWakeAboardV188, wakeEventV188, resolveWakeChoiceV188, chooseLandingSiteV188 } from '../src/voyage-v188.js';
+import { deliverTravelMessagesV188 } from '../src/travel-messages-v188.js';
 
 export const DEV_FIXTURE_SCHEMA_V188 = 188;
 export const DEV_LETHE_WORLD_V188 = 'world-05-lethe';
@@ -378,6 +379,25 @@ function queensArc(save, ledger, arc, choices, egg) {
 // rules read for this purpose); the world simulation of the days of travel is not run (the summary shows no change).
 function voyageStep(save, ledger, step) {
   if (!step || step === 'orbit') return;
+  // Owner decision V-5 (2026-11-28): the stowaway's fate, played through the rules (wake, search, choice, arrival).
+  // 'stowaway:enlist' leaves him aboard; 'stowaway:ashore' confines him, sets him ashore, then plays one more jump
+  // so that his travel message arrives (delivered as the application delivers it on arrival).
+  if (step.startsWith('stowaway:')) {
+    const fate = step.slice(9);
+    voyageStep(save, ledger, 'wake:stowaway');
+    if (!completeWakeAboardV188(save)) throw new Error('fixture: the stowaway was not found');
+    resolveWakeChoiceV188(save, fate === 'enlist' ? 'enlist' : 'confine');
+    const settled = arriveVoyageV188(save, WORLDS, DEV_NOW_V188);
+    if (settled.status !== 'arrived') throw new Error(`fixture: arrival refused (${(settled.reasons || []).join(', ')})`);
+    finalizeArrivalV188(save, { messages: 0 });
+    if (fate === 'ashore') {
+      voyageStep(save, ledger, 'arrived');
+      const settlement = { status: 'arrived' };
+      ledger.injections.add('travel-messages-delivered');
+      finalizeArrivalV188(save, { messages: deliverTravelMessagesV188(save, settlement).length });
+    }
+    return;
+  }
   const origin = getShipWorldIdV116(save), destination = world(origin === DEV_LETHE_WORLD_V188 ? 'world-08-pioneer-station' : DEV_LETHE_WORLD_V188);
   save.galaxy.resources.fuel = Math.max(save.galaxy.resources.fuel, 40); ledger.injections.add('jump-fuel-topped-up');
   if (!save.galaxy.unlockedWorldIds.includes(destination.id)) { save.galaxy.unlockedWorldIds.push(destination.id); ledger.injections.add('world-route-opened'); }
@@ -443,6 +463,12 @@ export function buildDevSaveV188(launch, options = {}) {
       visited: [...new Set([...(save.asphodeleHubV188.visited || []), room.id])] };
   }
   if (launch.voyage) voyageStep(save, ledger, launch.voyage.step);
+  // Spec 015 (V-7): a landing site chosen as the orbit view records it (a declared choice, not a bypass).
+  if (launch.landingSite) {
+    const campaign = CAMPAIGNS.find(entry => entry.id === launch.campaignId);
+    if (!campaign || !chooseLandingSiteV188(save, campaign, launch.landingSite)) throw new Error(`fixture: ${launch.campaignId} has no landing site ${launch.landingSite}`);
+    ledger.injections.add('landing-site-chosen');
+  }
   if (launch.hub) {
     Object.assign(save.hub, launch.hub, { visited: [...new Set([...save.hub.visited, launch.hub.roomId])] });
   }
