@@ -433,7 +433,6 @@ export function withColonySiegeV188(Base) {
         }
         if (step.event === 'sealed') { this.colonySiegeMessageV188(breach.id === 'gate' ? 'Porte est réparée : le mur tient.' : 'Brèche nord colmatée.', 3); this.onEvent?.({ type: 'colony-siege-sealed-v188', breach: breach.id }); }
       }
-      for (const enemy of this.enemies || []) enemy.colonySiegeClawV188 = false;
       // A rebuilt wall: marines do not walk through it while the gate holds.
       if (!gate.breached) for (const actor of this.colonySiegeMarinesV188()) if (actor.x + actor.w > p.wallX - R.breach.face) { actor.x = p.wallX - R.breach.face - actor.w; actor.vx = Math.min(0, actor.vx || 0); }
       this.updateColonySiegeShelterV188(dt);
@@ -526,6 +525,7 @@ export function withColonySiegeV188(Base) {
       if (enemy?.colonySiegeV188 && enemy.alive) this.driveColonySiegeEnemyV188(enemy);
       const result = super.updateEnemy(enemy, delta), s = this.colonySiegeV188;
       // The rebuilt wall holds every creature of the outside until the east gate gives way (every deck: the wall is full height).
+      if (enemy) enemy.colonySiegeClawV188 = false; // set again below while it is held at the wall this frame
       if (s?.campaignId === 'act5-port-walls' && enemy?.alive && enemy.colonySiegeV188?.side === 'out') {
         const face = s.places.wallX + R.breach.face;
         if (s.progress.breaches[0].breached) { if (enemy.x < face) enemy.colonySiegeV188.side = 'in'; }

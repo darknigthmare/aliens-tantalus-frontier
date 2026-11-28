@@ -89,11 +89,11 @@ if (!only || only === 'siege') {
   state = await siegeState();
   check('siege: the wall stops the marine (real D key)', state.player < state.places.wallX && state.player > state.places.wallX - 120, { player: state.player, wallX: state.places.wallX });
   // Deploy the sentry 450 px inside, facing east (real keys).
-  await walkTo('engine', state.places.wallX - 460, 12); await press('KeyD', 40);
+  await walkTo('engine', state.places.wallX - 190, 12); await press('KeyD', 40); // within the sentry's 620 px of the wall face, clear of the crate and the street-b supply
   state = await siegeState(); observe('siege: prompt before deploy', state.prompt);
   await press('KeyE'); await page.waitForTimeout(500);
   state = await siegeState();
-  check('siege: E deploys a portable sentry on the wall', state.sentries.length === 1 && state.sentries[0].status === 'deployed', state.sentries);
+  check('siege: E deploys a portable sentry on the wall', state.sentries.length === 1 && state.sentries[0]?.status === 'deployed', state.sentries);
   check('siege: the night starts once the sentries are mounted', state.phase === 'dusk', state.phase);
   // Belt from the crate, fire a flare.
   await walkTo('engine', state.places.crate, 20); await press('KeyE');
@@ -110,7 +110,7 @@ if (!only || only === 'siege') {
   await page.keyboard.down('KeyF'); await page.waitForTimeout(4000); await page.keyboard.up('KeyF');
   state = await siegeState();
   observe('siege: after firing over the wall', { enemies: state.enemies, sentries: state.sentries, hud: state.hud });
-  check('siege: the sentry fires at the wave (ammo spent)', state.sentries[0].ammo < 150, state.sentries);
+  check('siege: the sentry fires at the wave (ammo spent)', (state.sentries[0]?.ammo ?? 150) < 150, state.sentries);
   // Repair the gate (E held).
   if (state.progress.breaches[0].integrity < state.progress.breaches[0].max) {
     await walkTo('engine', state.places.wallX - 40, 20); const before = (await siegeState()).progress.breaches[0].integrity;
