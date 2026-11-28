@@ -25,7 +25,7 @@ export async function startDevRangeV188({ engine, api, session, log }) {
   const range = {
     weaponId: engine.weaponRuntime?.id || WEAPONS[0].id, equipmentIds: [], physicalMagazines: false,
     targets: [], records: [], shots: [], damage: [], reloads: [], spread: [], events: [], cues: [], trails: new Map(), autoFireUntil: 0, serial: 0,
-    overrides: { weapon: {}, equipment: {}, enemy: {} }, lastSquadResult: null, restarts: 0
+    overrides: { weapon: {}, equipment: {}, enemy: {} }, lastSquadResult: null, restarts: 0, squadCeaseFire: false
   };
   const now = () => engine.animationTime || 0;
   const player = () => engine.player;
@@ -91,6 +91,9 @@ export async function startDevRangeV188({ engine, api, session, log }) {
     if (!base) throw new Error('range: no captured start options');
     const weapon = tunedWeapon(range.weaponId);
     const equipment = range.equipmentIds.map(tunedEquipment).filter(Boolean);
+    // The engine clock restarts at 0 with the level: an auto-fire deadline of the previous level (an absolute
+    // engine time) would otherwise keep the trigger held for the first seconds of the new one.
+    range.autoFireUntil = 0;
     engine.stop();
     engine.start({ ...base, weapon, equipment: equipment.length ? equipment : base.equipment, resumeState: null, insertionHandoverV188: null,
       experimentalPhysicalMagazinesV167: range.physicalMagazines, userEquipmentV95: null });
@@ -138,6 +141,9 @@ export async function startDevRangeV188({ engine, api, session, log }) {
     }
     const last = range.reloads.at(-1);
     if (last && last.end === null && !player()?.reloading) last.end = t;
+    // Isolated weapon measure: the squad holds its fire (both squad fire paths wait on `fireClock`), so a
+    // time-to-kill is the marine's weapon alone. Movement, orders and support are untouched.
+    if (range.squadCeaseFire) for (const member of engine.activeSquadActors?.() || []) member.fireClock = Math.max(Number(member.fireClock) || 0, 0.5);
     if (range.autoFireUntil > t) engine.fire(player());
     // Spec 014 lot C: the secondary fire is held through the game's own action code, like the key, the touch button and the pad.
     if (range.secondaryUntil > t) engine.keys?.add('KeyN'); else if (range.secondaryUntil) { engine.keys?.delete('KeyN'); range.secondaryUntil = 0; }
@@ -221,6 +227,7 @@ export async function startDevRangeV188({ engine, api, session, log }) {
     setWeapon(id) { if (!catalogWeapon(id)) throw new Error(`range: unknown weapon ${id}`); range.weaponId = id; restart(); return engine.weaponRuntime?.id; },
     setEquipment(ids, { physicalMagazines = range.physicalMagazines } = {}) { range.equipmentIds = ids.filter(id => EQUIPMENT.some(entry => entry.id === id)); range.physicalMagazines = Boolean(physicalMagazines); restart(); },
     useEquipment(id) { const used = engine.useEquipment?.(id); log('equipment-use', { id, used: Boolean(used) }); return used; },
+    squadFire(enabled = true) { range.squadCeaseFire = !enabled; log('squad-fire', { enabled: Boolean(enabled) }); return !range.squadCeaseFire; },
     autoFire(seconds = 2) { range.autoFireUntil = now() + Math.max(0, Number(seconds) || 0); },
     /** Hold the secondary-fire action for `seconds` (0.1 = one press). */
     secondaryFire(seconds = 0.1) { range.secondaryUntil = now() + Math.max(0, Number(seconds) || 0); return engine.getSecondaryFireStateV188?.() || null; },
@@ -256,6 +263,7 @@ function mountPanel(range) {
       <div class="atf-dev-row">${['all', 'alpha', 'bravo'].map(team => `<button type="button" data-range-squad="select-team" data-value="${team}">Équipe ${team}</button>`).join('')}</div>
       <div class="atf-dev-row">${SQUAD_FORMATIONS_V132.map(o => `<button type="button" data-range-squad="formation" data-value="${o.id}">${escapeHtml(o.label)}</button>`).join('')}</div>
       <div class="atf-dev-row">${SQUAD_DOCTRINES_V132.map(o => `<button type="button" data-range-squad="doctrine" data-value="${o.id}">${escapeHtml(o.label)}</button>`).join('')}</div>
+      <label><input type="checkbox" data-range-ceasefire> Cessez-le-feu de l’escouade (mesure de l’arme du marine seule)</label>
       <pre data-range-squad-out></pre></section>
     <section data-range-panel="targets" hidden><label>Caste <select data-range-caste>${casteOptions}</select></label> <label>Distance (m) <input type="number" min="1" max="40" step="1" value="10" data-range-distance></label>
       <label><input type="checkbox" data-range-behaviour> Comportement actif</label> <label>Mouvement <select data-range-motion><option value="static">Fixe</option><option value="patrol">Va-et-vient ±2 m</option></select></label>
@@ -318,6 +326,7 @@ function mountPanel(range) {
     link.download = `tantalus-range-tuning-${Date.now()}.json`; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
   panel.querySelector('[data-range-tab="tuning"]').addEventListener('click', tuningForm);
+  $('[data-range-ceasefire]').addEventListener('change', event => range.squadFire(!event.target.checked));
   setInterval(() => {
     if (panel.querySelector('[data-range-panel="measures"]').hidden && panel.querySelector('[data-range-panel="targets"]').hidden
       && panel.querySelector('[data-range-panel="log"]').hidden) return;

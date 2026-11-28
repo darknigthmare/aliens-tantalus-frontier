@@ -722,7 +722,7 @@ Restent ouverts : la crise de l'Interlude sur le pont du joueur, l'ancien point 
 
 ## Outils de développement : lanceur de scènes et stand de tir (2026-11-22, spec 012)
 
-Outil de développement, pas du contenu joueur. Livré : lanceur caché (`/devtools/` sur `npm run dev` ; dans le build public sous un dossier discret, `labo-tantalus-v188` par défaut ou `ATF_DEV_TOOLS_PATH`, depuis la décision du propriétaire du 2026-11-23 ; environ 650 entrées générées depuis les registres : prologue, hubs Tantalus et Asphodèle, campagne principale, fins, colonie, station, Saison des Reines, cinématiques, opérations spéciales, toutes les campagnes, checkpoints de phase des niveaux dédiés), fixtures construites par les règles du jeu et validées (`migrateSave`, `inspectSaveSlotV78`), stockage isolé, options et surcouches, stand de tir dans le moteur réel avec mesures et export des réglages. Livré caché dans le build public : discrétion sans contrôle d'accès, isolation côté client par le premier script de `index.html` (actif pour `?atf-dev=v188` seulement), hors précache du service worker, panneaux utilisables au doigt à 390×844 (émulation Chromium). Non livré (spec 012, `tasks.md`) : essai sur l'hébergeur et sur un téléphone réels, contrôle d'accès, checkpoints internes de la course du convoi et des chapitres V131, retours ARBITER 02-06 (reçus runtime), réglage des ordres d'escouade gelés, traces des tirs instantanés, surcouches en profondeur.
+Outil de développement, pas du contenu joueur. Livré : lanceur caché (`/devtools/` sur `npm run dev` ; dans le build public sous un dossier discret, `dev-pages` par défaut ou `ATF_DEV_TOOLS_PATH`, depuis la décision du propriétaire du 2026-11-23 ; environ 650 entrées générées depuis les registres : prologue, hubs Tantalus et Asphodèle, campagne principale, fins, colonie, station, Saison des Reines, cinématiques, opérations spéciales, toutes les campagnes, checkpoints de phase des niveaux dédiés), fixtures construites par les règles du jeu et validées (`migrateSave`, `inspectSaveSlotV78`), stockage isolé, options et surcouches, stand de tir dans le moteur réel avec mesures et export des réglages. Livré caché dans le build public : discrétion sans contrôle d'accès, isolation côté client par le premier script de `index.html` (actif pour `?atf-dev=v188` seulement), hors précache du service worker, panneaux utilisables au doigt à 390×844 (émulation Chromium). Non livré (spec 012, `tasks.md`) : essai sur l'hébergeur et sur un téléphone réels, contrôle d'accès, checkpoints internes de la course du convoi et des chapitres V131, retours ARBITER 02-06 (reçus runtime), réglage des ordres d'escouade gelés, traces des tirs instantanés, surcouches en profondeur.
 
 ## Bioforge — laboratoire de confinement (2026-11-22)
 
@@ -764,7 +764,8 @@ Détail : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-
 
 | Sujet | Fait | Reste |
 | --- | --- | --- |
-| Ravitaillement (P-1) | La colonie rend du ravitaillement (+8 par mission réussie, +4 par niveau de chantier validé, **[PROPOSÉ]**) ; sources affichées au Commandement ; refus de départ conservé ; simulation de la ligne principale testée | Carburant non décidé (stock de départ égal au coût des 16 sorties) ; équilibrage non éprouvé en partie réelle |
+| Ravitaillement (P-1) | La colonie rend du ravitaillement (+8 par mission réussie, +4 par niveau de chantier validé, **[PROPOSÉ]**) ; sources affichées au Commandement ; refus de départ conservé ; simulation de la ligne principale testée | Carburant : décidé au tour 4 (ligne suivante) ; équilibrage non éprouvé en partie réelle |
+| Carburant (P-6, tour 4) | Chaque mission réussie rend 2 de carburant **[PROPOSÉ]**, sans remplir au-delà de 64 ; source affichée au Commandement, au refus de départ et au bilan (FR/EN) ; simulation de la ligne principale testée (sept sorties ratées payables, la huitième bloque) | Valeur non éprouvée en partie réelle |
 | Saut bloqué par l'infestation (P-2) | Blocage conservé ; raison et marche à suivre affichées à la carte galactique (FR/EN) | Pas de mission dédiée ; clôture de la chaîne non rejouée de bout en bout |
 | Ordre des actes (P-3) | Acte I recommandé avant l'Acte II ; QZ-18 non verrouillé | Ouverture du conseil avant C4 et de l'Interlude avant C3 inchangée |
 | Interlude (P-4) | Crise liée au pont 2, menaces en attente nommées au relevé du hub | Autres crises du hub inchangées |
@@ -775,3 +776,18 @@ Détail : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-
 | Petits défauts du parcours | Texte de l'objectif P-2 unifié, groupe de commandes du pupitre réellement masqué, conflit de profil affiché, boutons du verdict QZ-17 distincts | R1 (anciennes sauvegardes), Q4 (arme affichée au plan) |
 
 Vérifié dans Chromium sur le lanceur de développement (stockage isolé) : objectif et étoile de fin de prologue, ligne des sources au Commandement, panneau de saut, plaque et achat de l'Ithaca 37, réglage et bouton de pompe, pompe manuelle en mission (QZ-17), crise de l'Interlude selon le pont. Injections déclarées dans le rapport de livraison.
+
+## Tour 4 des décisions et passe de réglage du stand de tir (23 novembre 2026)
+
+Détail : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « tour 4 ») et `docs/development/STAND_DE_TIR_REGLAGES_V188.md`.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| Décisions du tour 4 | Consignées ; les questions correspondantes sont annotées comme décidées | Armes restantes de la franchise et tir secondaire : lot parallèle |
+| Carburant | Retour de 2 par mission réussie **[PROPOSÉ]**, plafonné à 64 | Non éprouvé en partie réelle |
+| Page de développement | Nom par défaut `dev-pages` ; l'adresse s'écrit en minuscules | `/Dev-Pages/` n'est pas servi : aucune redirection, faute de déploiement pour la vérifier (Q-012-4) |
+| Stand de tir | Panne intermittente du QA expliquée et corrigée (tir automatique conservé à la relance) ; cessez-le-feu de l'escouade ; script de mesure `scripts/qa-range-measure-v188.mjs` | — |
+| Réglage des armes | 219 armes mesurées (cadence, DPS, temps pour tuer un guerrier, rechargement, dispersion) ; plombs contre le blindage corrigés ; 27 valeurs **[PROPOSÉ]** avec mesures avant/après | Finitions générées non relues (Q-RT-1) ; une seule cible et une seule distance ; recul non relevé pour les armes 194 à 235 (pas de pose d'arme tenue) |
+| Ordres d'escouade | Mesurés (suivre, tenir, avancer, se regrouper, formations, doctrines) | Trois comportements à revoir, non modifiés (Q-RT-4) |
+
+Rien n'est déclaré « 1:1 » ; les valeurs réglées sont des réglages de jeu, pas des caractéristiques de la franchise.

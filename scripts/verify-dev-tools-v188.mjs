@@ -181,7 +181,7 @@ test('admissions: the tools are shipped under one hidden directory; scripts, spe
     for (const file of DEV_TOOLS_FILES_V188) assert.equal(isPublicDistributionPathV86(`${hidden}/${file}`, { built: true }), true, file);
     for (const stray of ['notes.md', 'dev-extra-v188.js', 'sub/dev-launcher-v188.js', 'sub']) assert.equal(isPublicDistributionPathV86(`${hidden}/${stray}`, { built: true, directory: stray === 'sub' }), false, stray);
   }
-  for (const refused of ['docs', 'scripts', 'devtools', 'tests', 'short', 'Labo-Tantalus', 'a/b-c-d-e-f-g'])
+  for (const refused of ['docs', 'scripts', 'devtools', 'tests', 'short', 'Labo-Tantalus', 'Dev-Pages', 'a/b-c-d-e-f-g'])
     assert.equal(isPublicDistributionPathV86(`${refused}/dev-launcher-v188.js`, { built: true }), false, refused);
 });
 
@@ -377,4 +377,59 @@ test('the shooting range reuses the real runtime and catalogues', () => {
     assert.ok(source.includes(hook), hook);
   for (const catalogue of ['WEAPONS', 'EQUIPMENT', 'ENEMIES', 'SQUAD_ORDERS_V132', 'PLACEABLE_CATALOG_V86']) assert.ok(source.includes(catalogue), catalogue);
   assert.doesNotMatch(source, /writeFile|localStorage\.setItem/, 'tuning is exported for review, never written to the sources or the profile');
+});
+
+// —— Range tuning pass of 2026-11-23 (docs/development/STAND_DE_TIR_REGLAGES_V188.md) ——
+test('range: a level restart cancels the auto-fire, the squad can hold its fire, the arsenal QA waits on the engine clock', () => {
+  const source = readFileSync(new URL('../devtools/dev-range-v188.js', import.meta.url), 'utf8');
+  // The auto-fire deadline is an absolute engine time and the engine clock restarts with the level.
+  const restart = source.slice(source.indexOf('function restart()'), source.indexOf('function clearHostiles()'));
+  assert.ok(restart.indexOf('range.autoFireUntil = 0;') > 0 && restart.indexOf('range.autoFireUntil = 0;') < restart.indexOf('engine.stop();'), 'cancelled before the level restarts');
+  assert.match(source, /if \(range\.squadCeaseFire\) for \(const member of engine\.activeSquadActors\?\.\(\) \|\| \[\]\) member\.fireClock = Math\.max\(Number\(member\.fireClock\) \|\| 0, 0\.5\);/);
+  assert.match(source, /squadFire\(enabled = true\) \{ range\.squadCeaseFire = !enabled;/);
+  assert.match(source, /data-range-ceasefire/);
+  const qa = readFileSync(new URL('./qa-dev-tools-v188.mjs', import.meta.url), 'utf8');
+  assert.match(qa, /engine\.animationTime > globalThis\.__ATF_DEV_V188__\.range\.state\.autoFireUntil \+ 0\.3/, 'engine clock, not wall clock');
+  assert.match(qa, /nothing fired before the measured window/);
+  assert.doesNotMatch(qa.slice(qa.indexOf('range-arsenal: landed'), qa.indexOf('Shooting range: 3 weapons')), /waitForTimeout\((?:4100|2900)\)/, 'no wall-clock wait around the measured window');
+});
+
+test('range tuning: the [PROPOSÉ] table is applied to the catalogue, matches the exported diff and touches nothing else', async () => {
+  const { WEAPON_RANGE_TUNING_V188 } = await import('../src/content-core-v50.js');
+  const { createDefaultSave, getProcurementQuote } = await import('../src/save.js');
+  const report = JSON.parse(readFileSync(new URL('../docs/development/stand-de-tir-reglages-v188.json', import.meta.url), 'utf8'));
+  const text = readFileSync(new URL('../docs/development/STAND_DE_TIR_REGLAGES_V188.md', import.meta.url), 'utf8');
+  const ids = Object.keys(WEAPON_RANGE_TUNING_V188);
+  assert.equal(ids.length, 27); assert.equal(report.status, 'PROPOSÉ'); assert.equal(report.diff.tool, 'tantalus-dev-range'); assert.equal(report.diff.count, 27);
+  assert.deepEqual(Object.keys(report.diff.changes.weapon).sort(), [...ids].sort(), 'the exported diff and the table name the same weapons');
+  for (const id of ids) {
+    const weapon = WEAPONS.find(entry => entry.id === id), change = report.diff.changes.weapon[id], row = report.tuned.find(entry => entry.id === id);
+    assert.ok(weapon, id); assert.ok(text.includes(`\`${id}\``), `the report lists ${id}`);
+    assert.deepEqual(Object.keys(change), Object.keys(WEAPON_RANGE_TUNING_V188[id]), id);
+    for (const [field, value] of Object.entries(WEAPON_RANGE_TUNING_V188[id])) {
+      assert.ok(['damage', 'fireRate'].includes(field), 'only damage or cadence is tuned');
+      assert.equal(weapon[field], value, `${id}.${field} applied`); assert.equal(change[field].to, value); assert.notEqual(change[field].from, value);
+      assert.equal(row.before[field], change[field].from, 'the « from » value is the one the range measured before');
+    }
+    // Every tuned weapon has a before and an after measurement, and ends inside the band (kills, 5 s at most, under the smartgun).
+    assert.equal(row.after.warriorKilled, true, id); assert.ok(row.after.warriorTtk <= 5, `${id}: ${row.after.warriorTtk} s`);
+    assert.ok(row.after.sustainedDps <= 268.48, `${id}: ${row.after.sustainedDps}`);
+    assert.ok(!row.before.warriorKilled || row.before.warriorTtk > 4 || row.before.sustainedDps > 268.48 || row.before.burstDps > 290.25, `${id} was measured out of band`);
+    const quote = getProcurementQuote(createDefaultSave(), 'weapon', weapon);
+    assert.ok(Number.isInteger(quote.credits) && quote.credits > 0, 'the armory price rule still applies');
+  }
+  // Untouched: the reviewed M41A, the reloads, and damage and cadence of every weapon outside the table.
+  const rifle = WEAPONS.find(entry => entry.id === 'weapon-001-m41a-pulse-rifle');
+  assert.deepEqual([rifle.damage, rifle.fireRate, rifle.magazine, rifle.reload, rifle.statsPolicy], [20, 7.7, 99, 1.45, 'm41a-reviewed-v77']);
+  assert.equal(report.baseline.length, 219, 'every weapon of the catalogue at the date of the pass was measured');
+  for (const row of report.baseline) {
+    const weapon = WEAPONS.find(entry => entry.id === row.id); assert.ok(weapon, row.id);
+    assert.equal(Math.round(weapon.reload * 100) / 100, row.reloadCatalogue, `${row.id}: reload unchanged`);
+    if (!WEAPON_RANGE_TUNING_V188[row.id]) { assert.equal(weapon.damage, row.damage, `${row.id}: damage unchanged`); assert.equal(weapon.fireRate, row.fireRate, `${row.id}: cadence unchanged`); }
+  }
+  assert.deepEqual(WEAPONS.slice(0, 219).map(entry => entry.id).sort(), report.baseline.map(row => row.id).sort(), 'the first 219 catalogue ids are the measured ones');
+  // The scatter fix alone is documented with its own measurement step.
+  assert.ok(report.scatterArmourFixOnly.length >= 9 && report.scatterArmourFixOnly.every(row => row.afterArmourFix.warriorKilled && (!row.before.warriorKilled || row.before.warriorTtk > row.afterArmourFix.warriorTtk)));
+  assert.equal(report.squad.steps.find(step => step.label === 'order move (no marker)').applied, false);
+  assert.match(text, /\[PROPOSÉ\]/); assert.match(text, /rien ici ne certifie une fidélité « 1:1 »/);
 });

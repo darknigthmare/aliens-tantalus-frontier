@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-tantalus-arsenal-lot-c-reines-niveaux-fiorina-sprites-v116-20261128';
+const CACHE = 'atf-v143-tantalus-arsenal-lot-c-reines-niveaux-reglages-carburant-20261128';
 const SHELL = Object.freeze([
   '/src/dlc-menu.js',
   '/src/xeno-trials-visual-assets-v205.js',

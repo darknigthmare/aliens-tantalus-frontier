@@ -869,3 +869,13 @@ Tests : `scripts/verify-owner-decisions-20261123-v188.mjs`.
 | C-C | Tests, QA navigateur, documents, i18n, cache, admissions | Fait : `scripts/verify-weapon-franchise-lot-c-v188.mjs`, `scripts/qa-arsenal-lot-c-v188.mjs` |
 
 Hypothèses prises pour le lot C : voir les questions C-1 à C-8.
+
+## Passe de réglage du stand de tir (2026-11-23)
+
+Mesures de toutes les armes du catalogue (219) au stand de tir et réglages qui en découlent : `docs/development/STAND_DE_TIR_REGLAGES_V188.md`. Ce qui touche ce document :
+
+- **Fusils à plombs** : les plombs d'une cartouche partagent une seule déduction de blindage (avant : 1 dégât par plomb sur un guerrier). Dégâts **[PROPOSÉ]** relevés pour 148, 167, 194, 195, 206 et 214.
+- **Lanceurs à une roquette par tube** (décision A2) : dégâts **[PROPOSÉ]** 150 (M6B), 165 (M83 SADAR), 180 (M5 RPG), finitions comprises ; une roquette tue un guerrier.
+- **Autres valeurs [PROPOSÉ]** : Type 99 (28), L59 (22), M-90 (20), Ripper (60), hache d'incendie (46), M39 (30), F44AA (30), cadence du M42A (2/s) et de la Cryo Lance (4/s).
+
+Ces valeurs sont des réglages de jeu mesurés, pas des caractéristiques de la franchise ; `canonExact` reste faux partout.

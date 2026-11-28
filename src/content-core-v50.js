@@ -234,6 +234,33 @@ const weaponSeeds = [
   ['Cryo Lance', 'cryo', 'Frontier'], ['Pathogen Containment Projector', 'chemical', 'Frontier']
 ];
 const weaponMarks = ['Standard', 'Field', 'Veteran', 'Prototype'];
+// V188 shooting-range tuning pass of 2026-11-23 (docs/development/STAND_DE_TIR_REGLAGES_V188.md). Every value is
+// [PROPOSÉ] gameplay tuning, never a franchise statistic; each entry answers a measurement of the dev range
+// (time-to-kill on `enemy-005-warrior`, damage per second) and is listed with its before/after in the report.
+// Ids, names and every other field are unchanged; nothing is stored in a save.
+const rocketTuningV188 = (slug, number, damage) => [number, number + 40, number + 80, number + 120].map((n, mark) =>
+  [`weapon-${String(n).padStart(3, '0')}-${slug}${['', '-field', '-veteran', '-prototype'][mark]}`, Object.freeze({ damage })]);
+export const WEAPON_RANGE_TUNING_V188 = Object.freeze(Object.fromEntries([
+  // One rocket per tube (owner decision A2): a rocket now kills a warrior; the finishes take the damage of their base.
+  ...rocketTuningV188('m6b-rocket-launcher', 10, 150), ...rocketTuningV188('m83-sadar', 11, 165), ...rocketTuningV188('m5-rpg', 12, 180),
+  // Could not kill a warrior, or took more than 5 s: per-hit damage under the flat armour share, or two charges per reload.
+  ['weapon-152-type-99-incinerator', Object.freeze({ damage: 28 })], ['weapon-150-l59-minigun', Object.freeze({ damage: 22 })],
+  ['weapon-235-m-90-minigun', Object.freeze({ damage: 20 })], ['weapon-036-ripper-acid-projector', Object.freeze({ damage: 60 })],
+  ['weapon-031-fire-axe', Object.freeze({ damage: 46 })],
+  // Pump and automatic shotguns still above 5 s once a shell's pellets share the armour deduction: four to six shells per warrior.
+  ['weapon-194-hicks-ithaca-37-shotgun', Object.freeze({ damage: 56 })], ['weapon-195-sevastopol-pump-shotgun', Object.freeze({ damage: 54 })],
+  ['weapon-206-vriess-collapsible-shotgun', Object.freeze({ damage: 54 })], ['weapon-214-covenant-remington-870-short', Object.freeze({ damage: 55 })],
+  ['weapon-148-type-76-auto-shotgun', Object.freeze({ damage: 40 })], ['weapon-167-dkt-59-misha', Object.freeze({ damage: 44 })],
+  // Above the M56 smartgun (the ceiling kept for a hand weapon): brought under it.
+  ['weapon-008-m39-submachine-gun', Object.freeze({ damage: 30 })], ['weapon-009-m42a-scope-rifle', Object.freeze({ fireRate: 2 })],
+  ['weapon-017-f44aa-pulse-rifle', Object.freeze({ damage: 30 })], ['weapon-039-cryo-lance', Object.freeze({ fireRate: 4 })]
+]));
+const rangeTunedV188 = weapon => {
+  const tuning = WEAPON_RANGE_TUNING_V188[weapon.id];
+  if (!tuning) return weapon;
+  const tuned = { ...weapon, ...tuning };
+  return Object.isFrozen(weapon) ? Object.freeze(tuned) : tuned;
+};
 // Append sourced additions after the historical range; do not renumber saves.
 export const WEAPONS = Object.freeze([...Array.from({ length: 146 }, (_, index) => {
   const seed = weaponSeeds[index % weaponSeeds.length];
@@ -257,7 +284,7 @@ export const WEAPONS = Object.freeze([...Array.from({ length: 146 }, (_, index) 
 }), ...WEAPONS_ADDITIONS_V116, ...ADMITTED_WEAPON_ADDITIONS_V121, ...ADMITTED_WEAPON_ADDITIONS_V122,
   // V188 (spec 014): franchise additions without a native plaque, sold behind a provisional drawn plaque since
   // the owner decision of 2026-11-23 (`admissionV188`, weapon-provisional-plaque-v188.js).
-  ...WEAPON_CATALOG_ADDITIONS_V188]);
+  ...WEAPON_CATALOG_ADDITIONS_V188].map(rangeTunedV188));
 
 const equipmentSeeds = [
   'Motion Tracker', 'Access Tuner', 'Maintenance Jack', 'Cutting Torch', 'Flashlight', 'Medkit',
