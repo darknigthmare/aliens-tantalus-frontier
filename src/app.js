@@ -2800,15 +2800,11 @@ function renderOperationPlan() {
     const letheChanged = preserveLetheContinuityV163(candidate).changed;
     if (storyChanged || convoyChanged || letheChanged) saveSystem.commit(candidate);
   } catch (error) { toast(error.message); }
-  let campaign = CAMPAIGNS.find((entry) => entry.id === saveSystem.data.strategy.currentOperation?.campaignId)
-    || CAMPAIGNS.find((entry) => entry.id === saveSystem.data.strategy.plannedCampaignId)
-    // V188: the first-hour slice routes the briefing to QZ-18 (bible §53.1).
-    // V188 spec 006: during Act V, its next final mission.
-    || CAMPAIGNS.find((entry) => entry.id === storyStateV188().recommendedCampaignId)
-    || CAMPAIGNS.find((entry) => entry.id === deriveStoryCampaignV188(saveSystem.data).recommendedCampaignId)
-    || CAMPAIGNS.find((entry) => saveSystem.data.galaxy.unlockedWorldIds.includes(entry.worldId));
+  // V188: the first-hour slice routes the briefing to its story chapter; spec 006: during Act V, its next final mission.
+  // Playthrough 2026-11-28: the generic fallback is displayed but never stored as the plan.
+  const { campaign, persist: planPersistV188 } = resolveOperationPlanV188();
   if (!campaign) return;
-  saveSystem.data.strategy.plannedCampaignId = campaign.id;
+  if (planPersistV188) saveSystem.data.strategy.plannedCampaignId = campaign.id;
   const operationWorldId = saveSystem.data.strategy.currentOperation?.worldId;
   const world = WORLDS.find((entry) => entry.id === (operationWorldId || campaign.worldId)) || WORLDS[0];
   const brief = getOperationBrief(saveSystem.data, campaign, world);
@@ -2942,6 +2938,18 @@ function renderOperationPlan() {
   renderCommandMissionsV110();
 }
 
+/** The campaign the operation plan shows, and whether it may be kept as the planned one: the operation under
+ * way, the player's plan, the story recommendations (first-hour slice, Act V), then a generic fallback (the first
+ * campaign of an unlocked world). Playthrough 2026-11-28: the fallback is only displayed. Stored during the
+ * prologue, it outranked the Act I recommendation, and the Command hero button launched it instead of QZ-17.
+ * Shared by the operation plan and launchCampaign(). */
+function resolveOperationPlanV188() {
+  const data = saveSystem.data, find = id => (typeof id === 'string' && id ? CAMPAIGNS.find(entry => entry.id === id) : null) || null;
+  const chosen = find(data.strategy.currentOperation?.campaignId) || find(data.strategy.plannedCampaignId)
+    || find(storyStateV188().recommendedCampaignId) || find(deriveStoryCampaignV188(data).recommendedCampaignId);
+  if (chosen) return { campaign: chosen, persist: true };
+  return { campaign: CAMPAIGNS.find(entry => data.galaxy.unlockedWorldIds.includes(entry.worldId)) || null, persist: false };
+}
 function procurementActionsV62(record) {
   const kind = record.catalog === 'weapons' ? 'weapon'
     : record.catalog === 'equipment' ? 'equipment'
@@ -4213,7 +4221,8 @@ function launchCampaign(campaign = null) {
   const resumedCampaign = activeOperation
     ? CAMPAIGNS.find((entry) => entry.id === activeOperation.campaignId)
     : null;
-  campaign = resumedCampaign || campaign || CAMPAIGNS.find((entry) => entry.id === saveSystem.data.strategy.plannedCampaignId);
+  // Playthrough 2026-11-28: same choice as the operation plan (planned, then the story recommendation, then the fallback).
+  campaign = resumedCampaign || campaign || resolveOperationPlanV188().campaign;
   if (!campaign) return false;
   // V188 spec 005: the station missions follow their order (intro, S1 → S4, CASSIUS after S2).
   const stationLockV188 = activeOperation ? null : stationLockReasonV188(saveSystem.data, campaign.id);
