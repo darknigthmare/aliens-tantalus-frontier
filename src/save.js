@@ -427,7 +427,8 @@ export function createDefaultSave(profile = 1) {
       customDifficultyV188: { ...DEFAULT_CUSTOM_DIFFICULTY_V188 },
       insertionAlwaysFullV188: false,
       voyageAlwaysFullV188: false,
-      pumpManualV188: false
+      pumpManualV188: false,
+      squadRigV188: true
     },
     statistics: { playSeconds: 0, kills: 0, shots: 0, hits: 0, deaths: 0, rescues: 0, rooms: 0, campaigns: 0, strategicActions: 0, research: 0, procurements: 0, retreats: 0 }
   };
@@ -2523,6 +2524,8 @@ export function migrateSave(input, profile = 1) {
   migrated.settings.voyageAlwaysFullV188 = settings.voyageAlwaysFullV188 === true;
   // V188 additive option (owner decision 2026-11-23): manual pump for pump shotguns; automatic by default.
   migrated.settings.pumpManualV188 = settings.pumpManualV188 === true;
+  // V188 additive option (owner decision 2026-11-28, Q-M4): squad mates on the articulated rig; on unless turned off.
+  migrated.settings.squadRigV188 = settings.squadRigV188 !== false;
   migrated.settings.colorblindV188 = normalizeColorblindV188(settings.colorblindV188);
   migrated.settings.textScaleV188 = normalizeTextScaleV188(settings.textScaleV188);
   migrated.settings.keyBindingsV188 = normalizeKeyBindingsV188(settings.keyBindingsV188);

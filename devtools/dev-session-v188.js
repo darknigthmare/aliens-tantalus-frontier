@@ -28,7 +28,7 @@ const activeView = () => document.querySelector('.view.active')?.dataset.panel |
 const state = {
   status: session.active ? 'booting' : 'no-session', entryId: session.entryId, launch: session.launch,
   landed: null, error: null, log: [], toggles: { godMode: false, infiniteAmmo: false, reveal: false, timeScale: 1, colliders: false,
-    places: false, spawnZones: false, footLine: false, noSpawns: false, ...(session.toggles || {}) }
+    places: false, spawnZones: false, footLine: false, noSpawns: false, squadLegacyAtlas: false, ...(session.toggles || {}) }
 };
 try { state.expected = session.launch ? expectedLandedV188(session.launch, JSON.parse(globalThis.localStorage.getItem('atf-v47-profile-1') || 'null')) : null; } catch { state.expected = null; }
 const log = (type, detail = {}) => { state.log.push({ t: Math.round(performance.now()), type, ...detail }); if (state.log.length > 400) state.log.shift(); };
@@ -159,6 +159,8 @@ async function runLaunch() {
 function applyToggles() {
   const api = globalThis.__ATF_V51__; if (!api) return;
   const engine = api.engine, t = state.toggles;
+  // Owner switch Q-M4 (2026-11-28): force the former atlas squad renderer for comparison (dev only, never saved).
+  if (engine) engine.squadRigDevOffV188 = Boolean(t.squadLegacyAtlas);
   if (engine?.running) {
     for (const actor of [engine.player, engine.coop].filter(Boolean)) {
       if (t.godMode) { actor.health = Math.max(actor.health || 0, actor.maxHealth || 100); actor.armor = Math.max(actor.armor || 0, actor.maxArmor || 50); actor.downed = false; actor.bleedOut = 0; }
@@ -259,7 +261,8 @@ function drawOverlays(engine) {
 
 // —— Dev HUD (dev page only; player screens are untouched) ——
 const TOGGLE_LABELS = [['godMode', 'Mode dieu'], ['infiniteAmmo', 'Munitions infinies'], ['reveal', 'Révéler (carte, hostiles)'], ['noSpawns', 'Aucune apparition'],
-  ['colliders', 'Collisions'], ['places', 'Lieux et checkpoint'], ['spawnZones', 'Zones d’apparition'], ['footLine', 'Ligne des pieds et attaches']];
+  ['colliders', 'Collisions'], ['places', 'Lieux et checkpoint'], ['spawnZones', 'Zones d’apparition'], ['footLine', 'Ligne des pieds et attaches'],
+  ['squadLegacyAtlas', 'Coéquipiers : ancien rendu (atlas)']];
 function mountHud() {
   const style = document.createElement('link'); style.rel = 'stylesheet'; style.href = new URL('./dev-v188.css', import.meta.url).href; document.head.append(style);
   const hud = document.createElement('aside'); hud.id = 'atf-dev-hud-v188'; hud.className = 'atf-dev-hud-v188'; hud.setAttribute('aria-label', 'Outils de développement');

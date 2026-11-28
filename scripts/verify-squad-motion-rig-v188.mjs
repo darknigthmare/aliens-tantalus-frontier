@@ -267,3 +267,23 @@ test('reduced motion: the rig draws without secondary motion or posture state; s
   const a = await drive(squadFixture(), WALK), b = await drive(squadFixture(), WALK);
   assert.equal(JSON.stringify(a), JSON.stringify(b), 'deterministic');
 });
+
+import { readFileSync } from 'node:fs';
+import { createDefaultSave, migrateSave } from '../src/save.js';
+import { EN_CATALOG_V185 } from '../src/i18n-en-catalog-v185.js';
+
+test('Options: additive saved setting (default ON, older saves ON, only false turns it off), FR/EN label, live wiring, dev toggle', () => {
+  assert.equal(createDefaultSave().settings.squadRigV188, true);
+  assert.equal(migrateSave({ schema: 52 }).settings.squadRigV188, true, 'older saves get the new motion');
+  assert.equal(migrateSave({ schema: 52, settings: { squadRigV188: false } }).settings.squadRigV188, false);
+  assert.equal(migrateSave({ schema: 52, settings: { squadRigV188: 'no' } }).settings.squadRigV188, true, 'only a real false turns it off');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /<input id="setting-squad-rig-v188" type="checkbox"> Coéquipiers : mouvement articulé réaliste<\/label>/);
+  assert.equal(EN_CATALOG_V185['Coéquipiers : mouvement articulé réaliste'], 'Squad mates: realistic articulated motion');
+  const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+  assert.match(app, /'setting-squad-rig-v188': \['squadRigV188', \(element\) => element\.checked\]/);
+  assert.match(app, /engine\.squadMotionSettingV188 = \{ enabled: \(\) => saveSystem\.data\?\.settings\?\.squadRigV188 !== false \}/);
+  const dev = readFileSync(new URL('../devtools/dev-session-v188.js', import.meta.url), 'utf8');
+  assert.match(dev, /engine\.squadRigDevOffV188 = Boolean\(t\.squadLegacyAtlas\)/);
+  assert.match(dev, /\['squadLegacyAtlas', 'Coéquipiers : ancien rendu \(atlas\)'\]/);
+});
