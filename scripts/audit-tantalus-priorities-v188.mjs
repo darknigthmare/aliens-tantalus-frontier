@@ -1208,11 +1208,11 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "docs/development/AUDIT_CONTENU_V188.md": {
     "previousSha256": "68d3f8c15a10195a773b0ec826d32341d01f7b554bef1370777dfbee219e3923",
-    "currentSha256": "1c8da889e918d3aa28a00a1646093841b51c510cc36a865746d1ae52df4c4ad0"
+    "currentSha256": "122b790a6eb022ae4e49f5d1a3af0d4e3c9ae131d389e3c7f676a49f5038e75f"
   },
   "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
     "previousSha256": "15018c92727c164872514278c03acb8ffab23ab0d1501b8ba663018caf497951",
-    "currentSha256": "da9a09b8eb8c2a02c885b71339a7d1d366dd88bf7ed6271525e52d89b8cf9867"
+    "currentSha256": "d7b4026a211d296e88b1b59965a64bc5d364e05d2581fefa42408e979718221b"
   },
   "docs/development/VFX_V188.md": {
     "previousSha256": "09b74ce7f2c596b5e038100cecc4bc5c1ea2ef368fcbbb14cdcbc48bf61efb00",
@@ -1220,15 +1220,15 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
     "previousSha256": "d03dcc6e75b22a69890b389d5c0ef84311d5ea2e12d9dbe8233c2ff78bd419cb",
-    "currentSha256": "aa4681a3a1eec25fb8bb2ef4502fd0a0dbcffd10bb57a8092b3fbc559bfc51b2"
+    "currentSha256": "e74a6c39b2e4e85f658680578b4e0d03963bc8a42d642638dae4551c302b837c"
   },
   "index.html": {
     "previousSha256": "3ef0afc6493e26c7c483549ad2df64b59c96fcb5beaa8b1f2c35a99400fd35de",
-    "currentSha256": "1ab4a1fd0e2a090c287e501e12f6476a15644ca8455a1689133fc1bbeae7f2fd"
+    "currentSha256": "dd4f1fb7e5f749a566c816f50074aeb39c73b5dc10813da3276dacb40e0d61f7"
   },
   "package.json": {
     "previousSha256": "b74e5e7d949a29976fb562f1a8215a01426a1b950301cc37b25939421e2becf1",
-    "currentSha256": "6d261eda040a57d60f8b4039443517a0cfeddd55b657c77ae87d2c8f486a39be"
+    "currentSha256": "eb1c37bdbae659a5cdb01ddee38fc5f70cb7bf64b24e5205f043b9c6b19d2474"
   },
   "scripts/audit-native-qa-resources-v187.mjs": {
     "previousSha256": "11c877212a478982dcfc0157e54a66ac478812ab35c4fda44cf31b5bfc23f28a",
@@ -1240,7 +1240,7 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "scripts/build-asset-filter.mjs": {
     "previousSha256": "dbdc1d49628142db4953ebce8e752fb351cb05b1224db29ba3e7c1aa795a898e",
-    "currentSha256": "384b67baf7303dd12f74e90836510fd2a884068a18ceaf96cc89412a0ce50073"
+    "currentSha256": "088d0ede8a8460c2b56329f3372e2b4c77d62b6b4a51d8dc65a16d2b180d2785"
   },
   "scripts/build-release-v143.mjs": {
     "previousSha256": "43973fc01590bd92556bee1a3d0ccbc109be7c5f8cf96e0ae2da662eb1530e95",
@@ -1248,11 +1248,19 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "scripts/build.mjs": {
     "previousSha256": "99314d444b6866c54f3c9552919e083c303cf300840de5baaddebf9426e681be",
-    "currentSha256": "fa817256bc9832c9390055ddab431e8dd9e1320b273904c39f2489ff6807ab12"
+    "currentSha256": "893e645ce5ff0501463827596d8ee7203bc68df9aee4aa372126dcd9228f6054"
   },
   "scripts/dev.mjs": {
     "previousSha256": "d0788bdc0244f0d5cdfd8e20add46f15d0a79703559cd85d5088e3a0de31d6a4",
     "currentSha256": "46408dcc478c5960f1428a44c8b1cdd54fdf89e9553a57d87756e7a47c0d51a0"
+  },
+  "scripts/project-recovery-admission-20261116.mjs": {
+    "previousSha256": "fa39d7552b6d82c1e6f8ce9af22bd692729218fcb4ebfb7ee21152f56f7bd1b0",
+    "currentSha256": "73ff36202bc61679dca1536e74bdfed822524e72a4ad868ce0525566d8f96e7f"
+  },
+  "scripts/qa-title-compositions-v163.py": {
+    "previousSha256": "e5ea9bd5a6dddf15ad3c4993f7233ff1ec3f8aac497ab815e16b19df86d381d3",
+    "currentSha256": "445a89180014a070ba7a99c43951f281b6b7763a6b5cf5817c18d1b99310771f"
   },
   "scripts/qa-xeno-trials-capture-v163.py": {
     "previousSha256": "a6b4653534000439a743fd24455c01cfc73c4926b8ea8e28c77e770d675f8146",
@@ -1264,11 +1272,15 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "scripts/verify-act5-endings-v188.mjs": {
     "previousSha256": "104b74cf27bdc521269d387cb13dcc69852eb9525767ce6da8820eb1d7b42c83",
-    "currentSha256": "88dd846ac4a5cab51d9563ab6a31b434d96f678603644355b864798876e77214"
+    "currentSha256": "3f24ce7b499bc15f67cab2ae8b4763c1e46b66712cd864bdbab7596ffbfc1918"
   },
   "scripts/verify-audit-continuation-v157.mjs": {
     "previousSha256": "a92ffa1c385c12159293a1d18d36c881180f48291bc58947076ed2f7b67784d3",
-    "currentSha256": "73cf9f322340a7d4e68e58bb772f74e6b9e54d14383b4fb72f8bf299ad0d3d8a"
+    "currentSha256": "a064c967dbd77143d24dbdab24134a0174cefaec30ac23efd42d4b9399afe15d"
+  },
+  "scripts/verify-audit-continuation-v158.mjs": {
+    "previousSha256": "09977386675167a50d8e399532c948c344d753237ca50383d93bb5cda112fc68",
+    "currentSha256": "8181ebe5a7dbf226d09ce1ffa27e61ba7571dbc80da100ceecf8099df870e5db"
   },
   "scripts/verify-audit-continuation-v163.mjs": {
     "previousSha256": "7d1f368a4a6e5b3f8ae8a5161c8a8d819e32c33a14013dfed2ef8a1bb16cbd29",
@@ -1276,15 +1288,23 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "scripts/verify-audit-v143.mjs": {
     "previousSha256": "38cc0350f341d18a3536944e19391285e4756195e3c82af6e923d4072a615d08",
-    "currentSha256": "efd454272d2a8e251a8e6b2a7a82f9894eee47b3923a9a027bacb18a8a0202e4"
+    "currentSha256": "cc990de2248069b1a15717e39c6cccbb24005daba64aec6a5bd7548d21268bb4"
+  },
+  "scripts/verify-black-cocoon-presentation-v158.mjs": {
+    "previousSha256": "cb52f555918b941d0eed87a3e4b10fcfdab8563536e47187b8b42dad3db6e930",
+    "currentSha256": "2a84cef425228efbb08185a9886dd8be0aa11667804d22ce438d17f95d603290"
+  },
+  "scripts/verify-bugfix-texts-v188.mjs": {
+    "previousSha256": "5bbe708480dd47281fbd99f3a38867544744d35deeb911d800c3465dcee0ac87",
+    "currentSha256": "7052e4a38e779171aacb38269ce9c5b8012e2bdb18919fb07e0aae1bc49c9e85"
   },
   "scripts/verify-campaign-lethe-v163.mjs": {
     "previousSha256": "fb8cbbd3dd9d6fb4f356a3e167f9537cf0f04619e6cb94feaebb5de5cca7cdde",
-    "currentSha256": "e46391c24e1a4cbda36560a96f2908966feb8f6fa4c0ba91545b587648ee71a2"
+    "currentSha256": "0c3b7137b88e47dd7bea63fac4b036e01222825ee14c968f484e2d9d5cf74128"
   },
   "scripts/verify-campaign-story-v160.mjs": {
     "previousSha256": "147d29402ef405c00b52f8453f991373c7ab869651d6b36046b54ee1c6340863",
-    "currentSha256": "e4daf40c32350565282c09a4cde2f1e50bc34e144f508ef0f12f9c512699aaf4"
+    "currentSha256": "67d20a74baeb2cbd1191ae13b4c9e19251a95192fd20ca0a234f5d74b4caf633"
   },
   "scripts/verify-capture-observation-v177.mjs": {
     "previousSha256": "e44f384d7d3a27f4dc17a9ef67ee9b84e076976c5bda46d2a265ac06a1944742",
@@ -1292,7 +1312,7 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "scripts/verify-colony-crew-v188.mjs": {
     "previousSha256": "b5a676c106ebef34cad714d87706ccc628617a6ae1998b42ea2130be91b880b1",
-    "currentSha256": "912fdacd502be953cae671169f4917788d078a45106f07a649917d363d3e220f"
+    "currentSha256": "07ca934406c79277efa9b231aa7ded7b2b1d996b760a3695506584c8f38cdf0b"
   },
   "scripts/verify-depth-holds-v188.mjs": {
     "previousSha256": "4f372e48c2a48bbba551b20f9268b121c313e2e0871fc9b0e0385886687dc1ae",
@@ -1308,11 +1328,15 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "scripts/verify-i18n-audit-v186.mjs": {
     "previousSha256": "a3efc37fd10216930c26e9afb54c52d6a6b71050c233db87b5b1c224748c166a",
-    "currentSha256": "4abcfb2e30d5cc770e9299c5af4b766fc5b1f20de1628f4f7a17b611ce428263"
+    "currentSha256": "e5f7aa243560e71abc887090b4f8e1b2918ad190575737f5e596025b9fd37d02"
+  },
+  "scripts/verify-insertion-cinematic-v188.mjs": {
+    "previousSha256": "b150ff21f8799a1192d63c25d471cf4647f9a3014880da2ca858e681ddb9fec4",
+    "currentSha256": "826d09e4d4ed2074dd36f68df0836ddaac5e89132e7501b8b4e3081944233de0"
   },
   "scripts/verify-native-qa-resources-v187.mjs": {
     "previousSha256": "eead35d778af227d4a7809baa0fc10ff0ddec0d4fc3f07f2cef8b6d7cf6c63b6",
-    "currentSha256": "05367a5372ae834063f6fce495b70d431553977c46efef28337921eb71525bde"
+    "currentSha256": "e740cb5d3567c64788787ba1e0c5d7f09813ac3d4da06f7697eb35914a6d682e"
   },
   "scripts/verify-operation-receipts-v131.mjs": {
     "previousSha256": "e79efcafd50f530d3ecf6815455cfd655648e5a42b17b7ec5053c336f8096b7f",
@@ -1322,9 +1346,13 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
     "previousSha256": "c9b95499f14f7fd09eea47276d053fd4b2784183dcb3f1b5c8461f58ea9b28b9",
     "currentSha256": "76cfe403d715cb36ccdfcffdf9bdd7e40145b8727aec89b21a176e4be274d16d"
   },
+  "scripts/verify-project-recovery-admission-20261116.mjs": {
+    "previousSha256": "1615d5f44cae8932cf1faa36c1030b9b7c9d41ddee99837d990873aea54207d2",
+    "currentSha256": "75e4ed571ffaeed779b4f00c35090e58639664a682303a39ceb8cdb37a757bab"
+  },
   "scripts/verify-public-release-v86.mjs": {
     "previousSha256": "d3db745228acb958a138e62562fe4ea056dbc8f7bd61ca9cf203df74eaf62ca0",
-    "currentSha256": "c5f3c645310d030cf6f4e9b89d5a6b4012f30b61d06fe3f3af9fcfb73582e9ae"
+    "currentSha256": "5f77e6521ece02e7f7160c5311def4ce0c2fc7d7b9cf8984f6aae6e498718b55"
   },
   "scripts/verify-release-artifact-v143.mjs": {
     "previousSha256": "09254927c58489597131b98f3c0dc26159ec01c8265045299f52bf73819e2e60",
@@ -1340,7 +1368,7 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "scripts/verify-tantalus-priorities-v188.mjs": {
     "previousSha256": "9496d07fe2693a3c92d35a9050a4a984c67d0fbaa3855029e2997678b2eb440d",
-    "currentSha256": "cc0bda305eec62e3577e72091d2b6b7ca38a71d238950698f614e88b6ae84fc8"
+    "currentSha256": "97590d68b595a1a7f5519f386e91ceae39fcef87dcc7087006ed7955dd0ff5a3"
   },
   "scripts/verify-weapon-feed-admission-v193.mjs": {
     "previousSha256": "141aabd5d03fa261ab83b6614633032f5ad053dc8ecc6f3a5cf856487a8d015f",
@@ -1372,7 +1400,7 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "src/app.js": {
     "previousSha256": "2db6b8019a1e5fd30d96a43f89f09da34d1246c7127e2e89bd2d3cbab6735968",
-    "currentSha256": "da0588f8b64d8a1afd8f2e5ac3871cdc17336369fd87a743a1d9ae807b664798"
+    "currentSha256": "e3b968211e54bd08eed24b828780a7da0342bc3900541869d7ffb1face1af789"
   },
   "src/bioforge-level-v80.js": {
     "previousSha256": "6f29d2e2b09c65748d142fedbfac1b2016666889e4dffdcfdc8c9cd77d08e896",
@@ -1408,7 +1436,7 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "src/content.js": {
     "previousSha256": "fa090839aedabdc5fbbc56b7205258e47b38fa313198293a56e81f6566d43494",
-    "currentSha256": "05844898c856f7142195a9abde62b99af25f1764f3d07e1803c90a9a1f833907"
+    "currentSha256": "48376e6a33ef8fc6e71297df60723fa40724c12958b606b90fd7373715c08197"
   },
   "src/crew-quests-tantalus-v188.js": {
     "previousSha256": "12917cb0645f84541dd47340e2d31f5079a1d927ce659f4e4fbf79db2b87faa5",
@@ -1436,7 +1464,7 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "src/game-production-runtime.js": {
     "previousSha256": "48604c22ea4a37dc33270a190bc9e8b4a36a8edd35c9e0d2707d2d90866055bb",
-    "currentSha256": "c82536440c96ef5c08a683c34949d70644a347c1b3b1e9e03be20bad64f91658"
+    "currentSha256": "d8e3ac6670b951450ee375cf982bef5d43493a43e89d604666af41914dd64766"
   },
   "src/game-v52-level-runtime.js": {
     "previousSha256": "ec3e2ecf4bdf90d9cdeaf6c432343123785376a2aedcc9be08517592fff10cf7",
@@ -1456,7 +1484,7 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "src/i18n-en-catalog-v185.js": {
     "previousSha256": "11a0ec21f4ac8a04b65af1a3532d190996eed9c806fdbede9a9334975dc8e5dd",
-    "currentSha256": "f503f6e7edbbbb4ea3acd0f583c1c102bc54e10fa829d4e1fb089bf32825d763"
+    "currentSha256": "dc88d2ff0d09e81aebf9a8c90674aa37139a08ba45aa2abc75360ca369108096"
   },
   "src/i18n-v185.js": {
     "previousSha256": "5ca3bcd1416f0a342af209493b0d7e41613ac4a5efa8972ee6a451eda1502737",
@@ -1478,6 +1506,10 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
     "previousSha256": "b55874f7a3b8d7eeb933cdaedce431517920d60dd18b46895088dc4e211d5591",
     "currentSha256": "c875da1636078baa8ef2e84059112579d7d6945eef75b23430cd29dfb32fa2ce"
   },
+  "src/mission-levels-v52.js": {
+    "previousSha256": "4f33164a2e69a6cb651d9bce57ff17ad68a7e2b3a77d02c648b49b32fc39584a",
+    "currentSha256": "a7b794677c19b215f27dc0bc7443a73029af34413e086e034f918e787f16475a"
+  },
   "src/narrative-archives-ui-v68.js": {
     "previousSha256": "49b3dfd7770d956a639fab3bd80f2ae17f1cc45257ff9e18d5bf2859db43eec7",
     "currentSha256": "366c57bdde12d902c746084e07aa1ad9ed7482c37200d6cc6c0af6e0ffa53360"
@@ -1490,6 +1522,22 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
     "previousSha256": "19277a8baf22b6692990c159041e172ea7ea9e97dbefd00a7ad4f12a77b78e0f",
     "currentSha256": "85c53eefad8b99d91ca9706bf042809e1ec0c0397dc635bda79e49650b1705e9"
   },
+  "src/player-appearance-hub-v126.js": {
+    "previousSha256": "5ac92a42bfa418da225a666cadba14299ce49896647498a488b229808bf9b8ea",
+    "currentSha256": "428c1ad9d7d2c063ddc222f1e3cbe8902879785e7b04e680e308e903e3a84524"
+  },
+  "src/player-appearance-runtime-v126.js": {
+    "previousSha256": "8bb9769611a9c117fdebd039343d59a57e2e3c9c97a508224134c079cf1b5c11",
+    "currentSha256": "fef2d508cce7b456497b315fc649496bb91e74e1b1df9e35d07452a6170a816a"
+  },
+  "src/player-locomotion-rig-v129.js": {
+    "previousSha256": "e3001bebca64500ccd12a0ba50fc3c16fe1700acbf89845a694f52e16f62bd06",
+    "currentSha256": "d98886f9178355bea3ea48d688b1a38b83dd82ab600341157955f2991294de84"
+  },
+  "src/player-modular-rig-v126.js": {
+    "previousSha256": "a63248ee1295dd786ac030c3825e596fe4927f202c4cf7ccd82b5c9d9a4699c5",
+    "currentSha256": "aaa766dac34c75ee5f67d1e7dcd62cac882fc8a2923f98a135cc305a306d8d6d"
+  },
   "src/player-opening-v88.js": {
     "previousSha256": "a4cc7f5046776d86d66f0fe73097b8012722fd8454765050cdc3dcb2b128c9b9",
     "currentSha256": "0cccf6652bb115eb889faf974469edae8a7756746822c513414cb2659aedf18a"
@@ -1501,6 +1549,10 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   "src/save.js": {
     "previousSha256": "6b8a71b39143f289775ad5b8a497fbdbcddacec774bb2387904d030274c1f125",
     "currentSha256": "e16e36c0a6eed2aea9adc2a515420945dc05dcc967e07482ec6333859d483bb5"
+  },
+  "src/special-operations-v131.js": {
+    "previousSha256": "433ddc7b821c98b973c10fc9e3aa39bc66c77e8cf9364dd9f1a25d03b70b08af",
+    "currentSha256": "b7cd05a89ca5aa86b3c46244234cb197e6c0044437ba65c038b8bfc3c8827391"
   },
   "src/station-asphodele-v188.js": {
     "previousSha256": "274a04607eeeae6eabe73e84607b5b4b42924e0b732f0a3f2cddc804a349e27e",
@@ -1521,6 +1573,10 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   "src/story-cinematics-v188.js": {
     "previousSha256": "6f1715c07ce920fc375eeb2fb3668b6826ac437cf8b61daf854fdb753556e47f",
     "currentSha256": "2764a44d87b1ee1a7af28eb06f02ceff18f3b37752b938738334754c7b80661a"
+  },
+  "src/title-screen-v61.js": {
+    "previousSha256": "e0c10ca738df12c78b48a24d79cb049aea2ac3e1c08ec270d3eed750fe267342",
+    "currentSha256": "e42c89ca57f24e74366a06ee9c458c2c563b783d3533c7f92e9f710a0434807c"
   },
   "src/travel-messages-v188.js": {
     "previousSha256": "70bcc68559aa9c37ecf90dfdba9dc575e4d6038e7d212abe55683c7e4652fa62",
@@ -1616,7 +1672,7 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "sw.js": {
     "previousSha256": "41c8c1094fd4ae3edd95abb3d3921de4342e6475aed0eada96f97f0c36321eb4",
-    "currentSha256": "31a06e95264d7280f823c1a78d6cebacb67260ea5468e8466e4bb2cbe0e916a5"
+    "currentSha256": "fb295b3a0ec06730c79d6d6dff80c61c2d6a48ddfc7c1b0affa919a7cd05863b"
   },
   "xeno-trials-fullscreen-v119.css": {
     "previousSha256": "972fb0679d394bfb5426a84cc748657a72ca0d567cad037899fd010819800712",
