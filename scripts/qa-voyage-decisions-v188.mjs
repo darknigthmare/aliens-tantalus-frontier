@@ -4,9 +4,9 @@
 // Real inputs: mouse clicks in the navigation and the dialogs, keyboard walk in the hub (A/D, E) and in the
 // mission (D), CDP touch events on the phone chart (two-finger pinch, one-finger drag, tap).
 // Fixtures (declared):
-//   A: createDefaultSave() with needsPlayerCreationV84 = false and scene 'hub' (a new game after creation).
+//   A: createDefaultSave() with needsPlayerCreationV84 = false, scene 'hub', on the bridge near the navigation table.
 //   B: the dev fixture `voyage-landing-contract` (devtools/dev-fixtures-v188.js: veteran save, colony tier restored,
-//      contract colony-l-murs planned) with `voyageV188.landingSites` cleared and the Tantalus above Cocyte.
+//      contract colony-l-murs planned) with `voyageV188.landingSites` cleared, the Tantalus above Cocyte, the hub on the bridge.
 //   C, D, E: the dev launcher entries themselves (`voyage-landing-contract`, `voyage-landing-c1`,
 //      `colony-contract-colony-l-murs`, `voyage-stowaway-aboard`, `voyage-map`), with their own declared injections.
 // Injections (declared): none beyond the fixtures; every step uses the page's own controls.
@@ -60,17 +60,26 @@ const hubState = page => page.evaluate(() => { const hub = globalThis.__ATF_HUB_
 const dialogText = page => page.evaluate(() => document.querySelector('dialog.content-scene-v188')?.innerText || null);
 const stored = page => page.evaluate(() => JSON.parse(localStorage.getItem('atf-v47-profile-1')));
 const catalog = buildDevCatalogV188(), entry = id => catalog.find(item => item.id === id);
+// The real route to the chart: walk to the bridge navigation table (D) and use it (E).
+async function toGalaxy(page) {
+  let state = await hubState(page);
+  await page.keyboard.down('KeyD');
+  for (let i = 0; i < 80 && state.contact !== 'voyage:navigation'; i++) { await page.waitForTimeout(150); state = await hubState(page); }
+  await page.keyboard.up('KeyD'); await page.waitForTimeout(200);
+  await page.keyboard.press('KeyE'); await page.waitForTimeout(900);
+  return state;
+}
+const onBridge = save => { save.scene = 'hub'; Object.assign(save.hub, { deck: 0, roomId: 'bridge', positionX: 300, facing: 1 }); return save; };
 
 // ———————— A. V-1: a new game orbits Cocyte ————————
 {
   const page = await context();
-  const save = createDefaultSave(1); save.needsPlayerCreationV84 = false; save.scene = 'hub';
+  const save = onBridge(createDefaultSave(1)); save.needsPlayerCreationV84 = false;
   await openGame(page, { 'atf-v47-profile-1': JSON.stringify(save) });
   const title = await page.evaluate(() => document.getElementById('title-orbit-label-v188')?.textContent || '');
-  await page.locator('[data-view="galaxy"]').first().click();
-  await page.waitForTimeout(800);
+  const table = await toGalaxy(page);
   const orbit = await page.evaluate(() => document.querySelector('#star-map .world-node.in-orbit')?.dataset.worldId || null);
-  check('A new game: the Tantalus is in orbit above Cocyte on the chart', orbit === COCYTE, { orbit, title });
+  check('A new game: the Tantalus is in orbit above Cocyte on the chart (reached by the bridge table)', orbit === COCYTE, { orbit, title, table });
   await page.fill('#world-search', 'Acheron'); await page.waitForTimeout(500);
   const acheron = await page.locator('#star-map [data-world-id="world-01-acheron-lv-426"]').click().then(() => true, () => false);
   await page.waitForTimeout(500);
@@ -83,10 +92,10 @@ const catalog = buildDevCatalogV188(), entry = id => catalog.find(item => item.i
 {
   const page = await context();
   const session = buildDevSessionV188(entry('voyage-landing-contract')), save = JSON.parse(session.storage[DEV_PROFILE_KEY_V188]);
-  save.voyageV188.landingSites = {}; save.scene = 'hub';
+  save.voyageV188.landingSites = {}; onBridge(save);
   save.galaxy.shipWorldIdV116 = COCYTE; save.voyageV188.lastArrival = null;
   await openGame(page, { ...session.storage, [DEV_PROFILE_KEY_V188]: JSON.stringify(save) });
-  await page.locator('[data-view="galaxy"]').first().click(); await page.waitForTimeout(800);
+  await toGalaxy(page);
   await page.locator(`#star-map [data-world-id="${COCYTE}"]`).click(); await page.waitForTimeout(500);
   await page.locator('[data-voyage-orbit-v188]').click();
   await page.waitForSelector('dialog.content-scene-v188');
