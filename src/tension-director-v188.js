@@ -12,6 +12,53 @@ export const TENSION_DIRECTOR_V188 = Object.freeze({
   falseEchoSources: Object.freeze(['ventilation', 'porte', 'machine'])
 });
 
+// Authored encounters (story chapters, colony C1-C4, station S1-S4) paced by the director
+// (bible §0.3, §56.4) [PROPOSÉ]. The director never fabricates or removes an authored
+// creature: it defers the next one during a peak or a relax, and stretches or tightens the
+// authored interval by the register multiplier (0.5 / 0.8 / 1.2). A deferred spawn is
+// retried every `retrySeconds`; after `relaxSeconds + holdCapExtra` of continuous refusal one
+// spawn is let through, so a written phase is slowed down, never blocked. Plans marked
+// `scripted` (an ambush sprung by the player, a scripted peak) are left exactly as written.
+export const AUTHORED_PACING_V188 = Object.freeze({ retrySeconds: 2, holdCapExtra: 10, minPace: .25, maxPace: 3,
+  vehicleDamageWeight: .5 });
+
+export function createAuthoredPacingV188() { return { heldSince: null, deferred: 0, released: 0 }; }
+
+/** Pure verdict for one authored spawn at mission time `now`. */
+export function authoredSpawnGateV188(tension, pacing, now) {
+  const profile = missionRegisterProfileV188(tension?.register);
+  if (!tension || tensionAllowsSpawnV188(tension)) { if (pacing) pacing.heldSince = null; return { allowed: true, reason: 'build' }; }
+  if (!(profile.spawnMultiplier > 0)) return { allowed: false, reason: 'calm' };
+  if (pacing.heldSince === null) pacing.heldSince = now;
+  if (now - pacing.heldSince >= profile.relaxSeconds + AUTHORED_PACING_V188.holdCapExtra) {
+    pacing.heldSince = now; pacing.released += 1; return { allowed: true, reason: 'hold-cap' };
+  }
+  pacing.deferred += 1; return { allowed: false, reason: tension.phase };
+}
+
+/** Rate of authored and generic waves: register multiplier × custom "alert frequency". */
+export function authoredSpawnPaceV188(register, alertFrequency = 1) {
+  const multiplier = missionRegisterProfileV188(register).spawnMultiplier, frequency = Number.isFinite(alertFrequency) && alertFrequency > 0 ? alertFrequency : 1;
+  return multiplier > 0 ? Math.max(AUTHORED_PACING_V188.minPace, Math.min(AUTHORED_PACING_V188.maxPace, multiplier * frequency)) : 0;
+}
+
+const boxCentre = item => ({ x: (Number(item?.x) || 0) + (Number(item?.w) || 0) / 2, y: (Number(item?.y) || 0) + (Number(item?.h) || 0) });
+
+/** False echo tied to a real object of the level (§56.4: « dans la direction d'une source plausible »).
+ * A source inside the 300-600 px band carries the echo itself; otherwise the echo is placed in the band,
+ * in the direction of the nearest real source. Without any source the caller keeps the random placement. */
+export function pickFalseEchoSourceV188({ origin, sources = [], random = Math.random, rules = TENSION_DIRECTOR_V188.falseEcho, radiusScale = 1 } = {}) {
+  const max = rules.minDistance + (rules.maxDistance - rules.minDistance) * Math.max(0, Math.min(1, radiusScale));
+  const ranked = sources.filter(entry => entry && Number.isFinite(entry.x) && Number.isFinite(entry.y) && TENSION_DIRECTOR_V188.falseEchoSources.includes(entry.source))
+    .map(entry => ({ ...entry, distance: Math.hypot(entry.x - origin.x, entry.y - origin.y) })).sort((a, b) => a.distance - b.distance || String(a.id).localeCompare(String(b.id)));
+  if (!ranked.length) return null;
+  const inBand = ranked.filter(entry => entry.distance >= rules.minDistance && entry.distance <= max);
+  if (inBand.length) { const chosen = inBand[Math.floor(random() * inBand.length) % inBand.length]; return { ...chosen, anchored: true }; }
+  const nearest = ranked[0], direction = Math.sign(nearest.x - origin.x) || (random() < .5 ? -1 : 1);
+  const distance = rules.minDistance + (max - rules.minDistance) * random();
+  return { id: nearest.id, source: nearest.source, x: origin.x + direction * distance, y: origin.y, distance, anchored: false };
+}
+
 const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
 import { placeWorldLabelV188 } from './world-label-layout-v188.js';
 const finite = (n, fallback = 0) => Number.isFinite(n) ? n : fallback;
@@ -74,7 +121,59 @@ export function withTensionDirectorV188(Base) {
       let hash = 2166136261; for (const char of seed) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
       this.falseEchoRandomV188 = seededRandomV188(hash >>> 0);
       this.nextFalseEchoAtV188 = scheduleFalseEchoV188(0, this.falseEchoRandomV188);
-      return super.start(options);
+      this.authoredPacingV188 = createAuthoredPacingV188(); this.hordePacedWaveV188 = 0;
+      const result = super.start(options);
+      const pacing = options.resumeState?.tensionPacingV188;
+      if (pacing && this.lastResumeResult?.applied !== false && Number.isInteger(pacing.hordeWave) && pacing.hordeWave >= 0) this.hordePacedWaveV188 = pacing.hordeWave;
+      return result;
+    }
+    captureResumeState() {
+      const state = super.captureResumeState();
+      return state && typeof state === 'object' ? { ...state, tensionPacingV188: { schema: 188, hordeWave: this.hordePacedWaveV188 || 0 } } : state;
+    }
+    // —— Authored encounters paced by the director ——
+    /** May the next authored creature appear now? `scripted` plans are never deferred. */
+    authoredSpawnAllowedV188(scripted = false) {
+      if (scripted || !this.tensionV188) return true;
+      const pacing = this.authoredPacingV188 ||= createAuthoredPacingV188(), held = pacing.heldSince !== null;
+      const verdict = authoredSpawnGateV188(this.tensionV188, pacing, this.missionElapsedV188());
+      if (!verdict.allowed && !held) this.onEvent?.({ type: 'tension-spawn-held-v188', phase: this.tensionV188.phase, register: this.missionRegisterV188 });
+      if (verdict.allowed && verdict.reason === 'hold-cap') this.onEvent?.({ type: 'tension-spawn-released-v188', register: this.missionRegisterV188 });
+      return verdict.allowed;
+    }
+    authoredSpawnPaceV188() { return authoredSpawnPaceV188(this.missionRegisterV188, this.alertFrequencyV188); }
+    /** The authored interval at the register's rate (Horror ×2, Tension ×1.25, Action ÷1.2). */
+    authoredSpawnIntervalV188(seconds, scripted = false) {
+      const pace = this.authoredSpawnPaceV188();
+      return scripted || !(pace > 0) || !Number.isFinite(seconds) ? seconds : seconds / pace;
+    }
+    // Act III convoy: the 9 s road waves follow the director; the Crusher and Queen barrages are scripted.
+    spawnApcConvoyWaveV121() {
+      const state = this.apcConvoyV121;
+      if (state && !this.authoredSpawnAllowedV188()) { state.nextWaveAt = state.elapsed + AUTHORED_PACING_V188.retrySeconds; return 0; }
+      const count = super.spawnApcConvoyWaveV121();
+      if (state && Number.isFinite(state.nextWaveAt) && state.nextWaveAt > state.elapsed) state.nextWaveAt = state.elapsed + this.authoredSpawnIntervalV188(state.nextWaveAt - state.elapsed);
+      return count;
+    }
+    // Act IV hold: a deferred wave is given back to the chapter's counter; the watcher stays scripted.
+    spawnBlackCocoonWaveV121() {
+      const state = this.blackCocoonV121;
+      if (state && !this.authoredSpawnAllowedV188()) {
+        state.wavesSpawned = Math.max(0, state.wavesSpawned - 1);
+        state.nextWaveAt = Math.min(120, state.extractionElapsed + AUTHORED_PACING_V188.retrySeconds); return 0;
+      }
+      const count = super.spawnBlackCocoonWaveV121();
+      if (state && Number.isFinite(state.nextWaveAt) && state.nextWaveAt > state.extractionElapsed) {
+        state.nextWaveAt = Math.min(120, state.extractionElapsed + this.authoredSpawnIntervalV188(state.nextWaveAt - state.extractionElapsed));
+      }
+      return count;
+    }
+    // A hull hit on the vehicle the marine rides raises the tension like a wound, at half weight.
+    damageVehicle(amount, source) {
+      const before = finite(this.vehicle?.hull), result = super.damageVehicle(amount, source);
+      const lost = before - finite(this.vehicle?.hull, before);
+      if (lost > 0 && this.player?.inVehicle) { this.pendingDamageV188 = finite(this.pendingDamageV188) + lost * AUTHORED_PACING_V188.vehicleDamageWeight; this.lastDamageAtV188 = this.missionElapsedV188(); }
+      return result;
     }
     missionElapsedV188() { return finite(this.mission?.elapsed); }
     damagePlayer(player, amount, options = {}) {
@@ -112,8 +211,27 @@ export function withTensionDirectorV188(Base) {
         intensity: Math.round(this.tensionV188.intensity) });
       this.advanceTerminalSaveV188(step);
       this.advanceFalseEchoV188(now);
+      this.paceHordeCooldownV188();
       return result;
     }
+    // Generic horde waves: the cooldown between two waves follows the same rate, once per wave.
+    // The first warning keeps its own rule (never before 45 s, insertion decision of 2026-11-14).
+    paceHordeCooldownV188() {
+      const horde = this.hordeDirectorV132, pace = this.authoredSpawnPaceV188();
+      if (!horde || horde.phase !== 'cooldown' || !(horde.wave > (this.hordePacedWaveV188 || 0)) || !(pace > 0)) return;
+      this.hordePacedWaveV188 = horde.wave;
+      if (pace !== 1 && horde.nextWave > horde.elapsed) horde.nextWave = horde.elapsed + (horde.nextWave - horde.elapsed) / pace;
+    }
+    /** Real objects of the level that can explain an echo: vents, doors, machines (power node, archive terminal, lifts). */
+    falseEchoSourcesV188() {
+      const list = [], add = (source, item, id) => { if (item && Number.isFinite(item.x) && Number.isFinite(item.y)) list.push({ id: String(item.id || id), source, ...boxCentre(item) }); };
+      for (const [index, vent] of (Array.isArray(this.vents) ? this.vents : []).entries()) add('ventilation', vent, `vent-${index}`);
+      for (const [index, door] of (Array.isArray(this.doors) ? this.doors : []).entries()) add('porte', door, `door-${index}`);
+      for (const [index, lift] of (Array.isArray(this.lifts) ? this.lifts : []).entries()) add('machine', lift, `lift-${index}`);
+      add('machine', this.powerNode, 'power-node'); add('machine', this.archiveTerminal, 'archive-terminal');
+      return list;
+    }
+    falseEchoRadiusScaleV188() { return 1; }
     // —— Motion tracker false echoes (horror / tension only) ——
     advanceFalseEchoV188(now) {
       const profile = missionRegisterProfileV188(this.missionRegisterV188), rules = TENSION_DIRECTOR_V188.falseEcho;
@@ -128,18 +246,25 @@ export function withTensionDirectorV188(Base) {
         }
         if (now - echo.startedAt > rules.revealWindow) this.falseEchoV188 = null;
       }
-      if (!profile.falseEchoes || this.falseEchoV188 || now < this.nextFalseEchoAtV188) return;
+      if (!profile.falseEchoes || this.falseEchoesDisabledV188 || this.falseEchoV188 || now < this.nextFalseEchoAtV188) return;
       if (now - this.lastRealContactAtV188 < rules.quietContactSeconds || !this.player) {
         this.nextFalseEchoAtV188 = now + 5; return;
       }
       const random = this.falseEchoRandomV188, sources = TENSION_DIRECTOR_V188.falseEchoSources;
-      const direction = random() < .5 ? -1 : 1, distance = rules.minDistance + (rules.maxDistance - rules.minDistance) * random();
-      const px = finite(this.player.x) + finite(this.player.w) / 2;
-      this.falseEchoV188 = { id: `false-echo-v188-${Math.round(now * 10)}`, x: px + direction * distance,
-        y: finite(this.player.y) + finite(this.player.h), startedAt: now,
-        source: sources[Math.floor(random() * sources.length) % sources.length], revealed: false };
+      const px = finite(this.player.x) + finite(this.player.w) / 2, py = finite(this.player.y) + finite(this.player.h);
+      const radiusScale = this.falseEchoRadiusScaleV188();
+      const real = pickFalseEchoSourceV188({ origin: { x: px, y: py }, sources: this.falseEchoSourcesV188(), random, radiusScale });
+      if (real) {
+        this.falseEchoV188 = { id: `false-echo-v188-${Math.round(now * 10)}`, x: real.x, y: real.y, startedAt: now,
+          source: real.source, sourceId: real.id, anchored: real.anchored, revealed: false };
+      } else {
+        // A level without a vent, a door or a machine: the former free placement.
+        const direction = random() < .5 ? -1 : 1, distance = rules.minDistance + (rules.maxDistance - rules.minDistance) * radiusScale * random();
+        this.falseEchoV188 = { id: `false-echo-v188-${Math.round(now * 10)}`, x: px + direction * distance, y: py, startedAt: now,
+          source: sources[Math.floor(random() * sources.length) % sources.length], sourceId: null, anchored: false, revealed: false };
+      }
       this.nextFalseEchoAtV188 = scheduleFalseEchoV188(now, random);
-      this.onEvent?.({ type: 'false-echo-v188', source: this.falseEchoV188.source });
+      this.onEvent?.({ type: 'false-echo-v188', source: this.falseEchoV188.source, sourceId: this.falseEchoV188.sourceId, anchored: this.falseEchoV188.anchored });
     }
     motionTrackerSnapshotV160() {
       const model = super.motionTrackerSnapshotV160();

@@ -70,7 +70,7 @@ test('origin-09 extends a timed escape by 10 s', async () => {
   assert.equal(engine.objectiveRuntime.timeLimit, 115); engine.stop();
 });
 
-test('origin-10 opens one security door once; origin-14 opens one tool-locked vent without the torch', async () => {
+test('origin-10 opens one security door once; origin-14 opens every tool-locked vent without the torch', async () => {
   const { engine } = await withOrigin('origin-10');
   const p = engine.player, door = { id: 'sec-1', x: p.x + 40, y: p.y, w: 30, h: 120, open: false, lockedBy: 'security' };
   const second = { ...door, id: 'sec-2' };
@@ -84,10 +84,13 @@ test('origin-10 opens one security door once; origin-14 opens one tool-locked ve
   const vent = { id: 'v', x: q.x + 20, y: q.y, w: 40, h: 40, requiresTool: true, open: false, targetX: q.x + 300, targetY: q.y };
   t.vents = [vent]; let cutterDuringInteract = null;
   stub(t, 'interact', function () { cutterDuringInteract = this.inventory.cutter; return true; }, () => t.interact(q));
-  assert.equal(cutterDuringInteract, true, 'the base vent rule sees a torch for this one vent');
+  assert.equal(cutterDuringInteract, true, 'the base vent rule sees a torch for this vent');
   assert.equal(t.inventory.cutter, false, 'no torch is kept'); assert.equal(t.toolFreeUsedV188, true);
+  // « Casiers sans outil » is not a once-per-mission ability (bible §56.4): the next tool-locked access opens too.
   cutterDuringInteract = null; stub(t, 'interact', function () { cutterDuringInteract = this.inventory.cutter; return true; }, () => t.interact(q));
-  assert.equal(cutterDuringInteract, false, 'only once per mission');
+  assert.equal(cutterDuringInteract, true, 'every tool-locked access of the mission'); assert.equal(t.toolFreeCountV188, 2);
+  vent.open = true; cutterDuringInteract = null; stub(t, 'interact', function () { cutterDuringInteract = this.inventory.cutter; return true; }, () => t.interact(q));
+  assert.equal(cutterDuringInteract, false, 'an open vent needs nothing');
   t.stop();
 });
 

@@ -3425,6 +3425,7 @@ function renderProfiles() {
     const element = byId(`setting-custom-${key}-v188`);
     if (element) element.value = saveSystem.data.settings.customDifficultyV188?.[key] ?? 1;
   }
+  if (byId('setting-custom-noFalseAlarms-v188')) byId('setting-custom-noFalseAlarms-v188').checked = saveSystem.data.settings.customDifficultyV188?.noFalseAlarms === true;
   if (byId('setting-custom-v188')) byId('setting-custom-v188').hidden = saveSystem.data.settings.difficulty !== 'custom';
   byId('setting-coop').checked = saveSystem.data.settings.coop;
   byId('setting-motion').checked = saveSystem.data.settings.reducedMotion;
@@ -5801,6 +5802,13 @@ function bind() {
       } catch (error) { renderProfiles(); toast(error.message); }
     };
   }
+  // V188 (Q72 default): the custom difficulty can switch the motion-tracker false echoes off.
+  if (byId('setting-custom-noFalseAlarms-v188')) byId('setting-custom-noFalseAlarms-v188').onchange = event => {
+    try {
+      const customDifficultyV188 = normalizeCustomDifficultyV188({ ...saveSystem.data.settings.customDifficultyV188, noFalseAlarms: event.target.checked === true });
+      saveSystem.commit({ settings: { ...saveSystem.data.settings, customDifficultyV188: { ...customDifficultyV188 } } }); renderProfiles();
+    } catch (error) { renderProfiles(); toast(error.message); }
+  };
   for (const [id, [key, read]] of Object.entries(settingBindings)) byId(id).onchange = (event) => {
     try {
       saveSystem.commit({ settings: { ...saveSystem.data.settings, [key]: read(event.target) } }); applyRuntimeSettings();

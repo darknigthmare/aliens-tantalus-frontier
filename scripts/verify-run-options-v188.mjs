@@ -54,7 +54,7 @@ test('the real resolveOperation kills the lead with permadeath and spares it wit
 
 test('custom difficulty is bounded, its reward follows the challenge and it scales enemies', () => {
   assert.deepEqual(normalizeCustomDifficultyV188({ enemyHealth: 9, enemyDamage: 1.5, enemySpeed: 'x' }),
-    { enemyHealth: 1, enemyDamage: 1.5, enemySpeed: 1, spawnMultiplier: 1, ammoFound: 1, alertFrequency: 1 });
+    { enemyHealth: 1, enemyDamage: 1.5, enemySpeed: 1, spawnMultiplier: 1, ammoFound: 1, alertFrequency: 1, noFalseAlarms: false });
   assert.equal(customRewardMultiplierV188({}), 1);
   assert.ok(customRewardMultiplierV188({ enemyHealth: 2, enemyDamage: 2, ammoFound: .5 }) > 1);
   assert.ok(customRewardMultiplierV188({ enemyHealth: .5, enemyDamage: .5, ammoFound: 2 }) < 1);
@@ -63,13 +63,14 @@ test('custom difficulty is bounded, its reward follows the challenge and it scal
 });
 
 test('production engine: custom tuning applies to enemies, ammo drops and origin abilities', async () => {
+  // Bounds of Q40 (50-150 %): a value stored at 200 % by a former version is brought to 150 %.
   const strong = await fixture({ options: { difficulty: 'custom', customDifficultyV188: { enemyHealth: 2, ammoFound: 2 }, originV188: 'origin-18' } });
-  assert.equal(strong.engine.difficultyRuntime.id, 'custom'); assert.equal(strong.engine.difficultyRuntime.enemyHealth, 2);
+  assert.equal(strong.engine.difficultyRuntime.id, 'custom'); assert.equal(strong.engine.difficultyRuntime.enemyHealth, 1.5);
   const standardHp = buildEnemyRuntime({ health: 100 }, 'standard').health, customHp = buildEnemyRuntime({ health: 100 }, 'custom').health;
-  assert.equal(customHp, standardHp * 2);
+  assert.equal(customHp, standardHp * 1.5);
   const enemy = { id: 'drop-test', x: 900, y: 500, w: 40, h: 60, alive: true, health: 1, reward: 10, isBoss: false };
   strong.engine.random = () => 0; strong.engine.enemies = [enemy]; strong.engine.defeatEnemy(enemy);
-  assert.equal(strong.engine.drops.find(drop => drop.id === 'ammo-drop-test').amount, 16, 'ammo found ×2');
+  assert.equal(strong.engine.drops.find(drop => drop.id === 'ammo-drop-test').amount, 12, 'ammo found ×1.5 (tension register: ×1)');
   assert.equal(strong.engine.originV188.id, 'origin-18');
   strong.engine.stop();
   const relay = await fixture({ campaign: { ...CAMPAIGNS[0], registerV188: 'horror' }, options: { originV188: 'origin-13' } });

@@ -18,7 +18,7 @@ export const ORIGINS_V188 = Object.freeze([
   o('origin-10', 'Ancien agent de sécurité de la compagnie', 'Former company security officer', 'Codes périmés : une porte de la compagnie par mission', 'Expired codes: one company door per mission', { companyDoors: 1 }),
   o('origin-11', 'Transfuge de l’UPP', 'UPP defector', 'Matériel de l’Union : +10 % de dégâts avec les armes UPP', 'Union gear: +10% damage with UPP weapons', { uppDamage: .1 }),
   o('origin-12', 'Récupérateur de frontière', 'Frontier salvager', 'Fouille : matériaux +10 %', 'Scavenging: materials +10%', { salvage: .1 }),
-  o('origin-13', 'Opérateur de relais', 'Relay operator', 'Triangulation : faux échos identifiés', 'Triangulation: false echoes identified', { falseEchoIdentified: true }),
+  o('origin-13', 'Opérateur de relais', 'Relay operator', 'Triangulation : faux échos identifiés, rayon −30 %', 'Triangulation: false echoes identified, radius −30%', { falseEchoIdentified: true, falseEchoRadius: -.3 }),
   o('origin-14', 'Condamnation commuée en engagement', 'Sentence commuted to enlistment', 'Débrouille : casiers sans outil', 'Resourceful: lockers without tools', { lockers: true }),
   o('origin-15', 'Mécanicien de blindés', 'Armoured vehicle mechanic', 'Atelier : réparation M577 et tourelles +20 %', 'Workshop: M577 and turret repair +20%', { vehicleRepair: .2 }),
   o('origin-16', 'Biologiste de terrain', 'Field biologist', 'Échantillons : +1 échantillon biologique par mission réussie', 'Samples: +1 biological sample per successful mission', { cleanSample: 1 }),
@@ -75,6 +75,29 @@ export function normalizeCrewPermadeathV188(previous, requested) {
 
 /** With permadeath off, a member at 0 HP survives with a grave wound.
  * Returns true when the member was spared (caller skips the memorial). */
+/** Last day of convalescence of a grave wound (0 when the member has none). */
+export function crewConvalescenceDayV188(member) {
+  let day = 0;
+  for (const injury of Array.isArray(member?.injuries) ? member.injuries : []) {
+    if (injury?.type === 'grave-wound' && Number.isFinite(injury.convalescenceUntilDay)) day = Math.max(day, injury.convalescenceUntilDay);
+  }
+  return day;
+}
+/** A grave wound keeps its member off the roster until its convalescence day, whatever the care given. */
+export function crewConvalescingV188(member, day) {
+  return member?.status === 'injured' && crewConvalescenceDayV188(member) > (Number(day) || 1);
+}
+/** Called when the strategic clock moves: convalescents whose day has come and who are healed return to duty. */
+export function releaseConvalescentCrewV188(save) {
+  const day = Number(save?.clock?.day) || 1, released = [];
+  for (const member of Array.isArray(save?.crew) ? save.crew : []) {
+    const until = crewConvalescenceDayV188(member);
+    if (until > 0 && member.status === 'injured' && until <= day && (Number(member.health) || 0) >= 70) {
+      member.status = 'active'; released.push(member.id);
+    }
+  }
+  return released;
+}
 export function spareCrewMemberV188(save, member, { operationId = null } = {}) {
   if (!member || crewPermadeathEnabledV188(save)) return false;
   member.health = Math.max(1, Number(member.health) || 0);
@@ -88,20 +111,37 @@ export function spareCrewMemberV188(save, member, { operationId = null } = {}) {
 }
 
 // —— Custom difficulty (§55.4) ——
+// Bounds: 50 % to 150 % of `standard` for each setting (Q40, default answer A); enemy speed keeps its
+// narrower 80-125 %. Meaning of the two V188 settings:
+// - `ammoFound`: ammunition found in the mission (crates and enemy drops), multiplied with the register rule;
+// - `alertFrequency`: how often alerts come — the gap between two motion-tracker false echoes, between two
+//   generic horde waves and between two creatures of a written phase is divided by it (the director's peak
+//   and guaranteed relax still apply). The number of creatures stays with `spawnMultiplier`.
+// - `noFalseAlarms` (Q72, default answer A): switches the false echoes off. An accessibility switch: it does
+//   not change the reward.
 export const CUSTOM_DIFFICULTY_BOUNDS_V188 = Object.freeze({
+  enemyHealth: [.5, 1.5], enemyDamage: [.5, 1.5], enemySpeed: [.8, 1.25], spawnMultiplier: [.5, 1.5],
+  ammoFound: [.5, 1.5], alertFrequency: [.5, 1.5]
+});
+/** Bounds shipped before the Q40 default was applied; a value saved inside them is brought to the nearest new bound. */
+export const CUSTOM_DIFFICULTY_LEGACY_BOUNDS_V188 = Object.freeze({
   enemyHealth: [.5, 2], enemyDamage: [.5, 2], enemySpeed: [.8, 1.25], spawnMultiplier: [.5, 2],
   ammoFound: [.5, 2], alertFrequency: [.5, 2]
 });
 export const DEFAULT_CUSTOM_DIFFICULTY_V188 = Object.freeze({ enemyHealth: 1, enemyDamage: 1, enemySpeed: 1,
-  spawnMultiplier: 1, ammoFound: 1, alertFrequency: 1 });
+  spawnMultiplier: 1, ammoFound: 1, alertFrequency: 1, noFalseAlarms: false });
 
-/** Out-of-bounds or non-numeric values fall back to standard (1). */
+/** A value inside the bounds is kept; a value a former version accepted (up to 200 %) is brought to the nearest
+ * bound, so a stored choice keeps its direction; anything else (never valid, non-numeric) falls back to standard (1). */
 export function normalizeCustomDifficultyV188(raw) {
   const result = {};
   for (const [key, [low, high]] of Object.entries(CUSTOM_DIFFICULTY_BOUNDS_V188)) {
-    const value = Number(raw?.[key]);
-    result[key] = Number.isFinite(value) && value >= low && value <= high ? Math.round(value * 100) / 100 : 1;
+    const value = Number(raw?.[key]), [legacyLow, legacyHigh] = CUSTOM_DIFFICULTY_LEGACY_BOUNDS_V188[key];
+    const typed = raw?.[key] !== null && raw?.[key] !== '' && typeof raw?.[key] !== 'boolean' && Number.isFinite(value);
+    result[key] = typed && value >= low && value <= high ? Math.round(value * 100) / 100
+      : typed && value >= legacyLow && value <= legacyHigh ? Math.max(low, Math.min(high, value)) : 1;
   }
+  result.noFalseAlarms = raw?.noFalseAlarms === true;
   return Object.freeze(result);
 }
 
@@ -116,7 +156,7 @@ export function buildCustomDifficultyV188(custom) {
   const c = normalizeCustomDifficultyV188(custom);
   return Object.freeze({ id: 'custom', enemyHealth: c.enemyHealth, enemyDamage: c.enemyDamage, enemySpeed: c.enemySpeed,
     spawnMultiplier: c.spawnMultiplier, rewardMultiplier: customRewardMultiplierV188(c), ammoFound: c.ammoFound,
-    alertFrequency: c.alertFrequency });
+    alertFrequency: c.alertFrequency, noFalseAlarms: c.noFalseAlarms });
 }
 
 // The active custom tuning of the running mission (one mission engine at a time).
