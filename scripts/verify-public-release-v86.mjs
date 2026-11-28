@@ -591,6 +591,12 @@ const FORGE_TOOLING_V140 = new Set([
   'specs/013-bioforge/spec.md',
   'specs/013-bioforge/plan.md',
   'specs/013-bioforge/tasks.md',
+  // V188 secondary motion of the modular marine: note, contact sheets, suite and browser capture, source-only exact paths.
+  'docs/development/PLAYER_MOTION_V188.md',
+  'docs/development/PLAYER_MOTION_V188_MISSION.jpg',
+  'docs/development/PLAYER_MOTION_V188_HUB.jpg',
+  'scripts/verify-player-motion-v188.mjs',
+  'scripts/qa-player-motion-v188.mjs',
   // V188 developer tools (spec 012): hidden scene launcher and shooting range. Source admission of
   // the exact paths; since the owner decision of 2026-11-23 the devtools/ files are also shipped,
   // under one hidden directory (see DEV_TOOLS_FILES_V188 below). Scripts, specs and docs stay source-only.
