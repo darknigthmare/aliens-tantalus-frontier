@@ -273,3 +273,26 @@
 .xt-tournament-setup-v233 fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0}
 .xt-tournament-setup-v233 fieldset p{grid-column:1/-1}
 @media(max-width:650px){.xt-tournament-bracket-v233{grid-template-columns:1fr}.xt-tournament-setup-v233 fieldset{grid-template-columns:1fr}.xt-exhibition-protocols-v233{padding:12px}}
+
+/* Keyboard editor and evidence archive stay in terminal and pause views. */
+.xt-bindings-editor-v234{min-width:0;box-sizing:border-box;width:100%;border-top:1px solid #6d7d68;margin-top:22px;padding-top:18px}
+.xt-bindings-table-wrap-v234{max-width:100%;overflow:auto;border:1px solid #526259}
+.xt-bindings-table-v234{border-collapse:collapse;width:100%;font-size:.85rem}
+.xt-bindings-table-v234 th,.xt-bindings-table-v234 td{padding:9px 12px;border-bottom:1px solid #3a4b42;text-align:left}
+.xt-binding-key-v234{min-width:95px;min-height:40px;border:1px solid #7b826b;background:#0c1913;color:#d5dfc9;padding:8px}
+.xt-binding-key-v234:focus-visible,.xt-binding-key-v234[data-xt-bind-pending]{outline:2px solid #dcc784;outline-offset:3px}
+#xeno-trials-v96[data-xt-step="combat"] .xt-bindings-editor-v234 > .xt-actions{position:static;inset:auto;width:auto;max-width:100%;margin:12px 0 0}
+.xt-archive-connections-v234{display:block;width:100%;height:auto;margin:20px 0;background:#07130e;border:1px solid #465e4e}
+.xt-archive-grid-v234{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0}
+.xt-archive-card-v234{padding:18px;border:1px solid #4d6557;background:#07130d;min-width:0}
+.xt-archive-card-v234[data-state="ready"]{border-color:#d3b76a}.xt-archive-card-v234[data-state="collected"]{border-color:#a8c99b}
+.xt-archive-card-v234[data-state="hidden"]{opacity:.6}.xt-archive-card-v234 h4{font-size:1rem;overflow-wrap:anywhere}
+.xt-archive-card-v234 p{font-size:.8rem;line-height:1.5}.xt-archive-card-v234 button{max-width:100%;white-space:normal}
+.xt-archive-reader-v234,.xt-archive-log-v234{padding:20px;border:1px solid #7a866d;background:#ced6a308;margin-top:20px;line-height:1.65}
+.xt-archive-links-v234{font-size:.8rem;line-height:1.6;color:#adbfac}
+.xt-archive-log-v234 li{margin:12px 0}
+.xt-match-hud[data-coop="true"] .xt-horde-telemetry{grid-column:1/-1;grid-row:2;display:flex;flex-direction:row;align-items:center;justify-content:space-between;text-align:center;gap:8px}
+.xt-match-hud[data-coop="true"] .xt-horde-link{display:none}
+.xt-match-hud[data-coop="true"] .xt-horde-counter-row{gap:12px}
+.xt-match-hud[data-coop="true"] .xt-horde-telemetry progress{max-width:120px}
+@media(max-width:650px){.xt-archive-grid-v234{grid-template-columns:1fr}.xt-archive-card-v234{padding:14px}.xt-bindings-table-v234 th,.xt-bindings-table-v234 td{padding:6px}.xt-binding-key-v234{min-width:70px;font-size:.8rem}.xt-match-hud[data-coop="true"] .xt-horde-telemetry{font-size:8px;gap:4px}}

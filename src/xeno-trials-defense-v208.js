@@ -48,7 +48,7 @@ export function validXenoTrialsParryEventV208(match, event) {
     if (witness?.type !== 'attack' || witness.side !== event.attacker || witness.tick > event.tick) return false;
   }
   if (!match.hordeV180) return event.targetInstanceV180 === undefined && event.attackerInstanceV180 === undefined;
-  const instanceMatches = (side, instance) => side === 'player' ? instance === 'player'
+  const instanceMatches = (side, instance) => side === 'player' ? instance === 'player' || Boolean(match.coopV234 && instance === 'coop-p2')
     : /^horde-[1-9]\d*$/.test(instance) && Number(instance.slice(6)) <= match.hordeV180.serial;
   return instanceMatches(event.side, event.targetInstanceV180) && instanceMatches(event.attacker, event.attackerInstanceV180)
     && (witness?.attackerInstanceV180 === undefined || witness.attackerInstanceV180 === event.attackerInstanceV180);

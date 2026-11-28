@@ -41,14 +41,61 @@ async function nativeExitHost({ exit = true, fullscreen = false, touch = false }
     }, requestAnimationFrame: fn => { queue.set(++serial, fn); return serial; }, cancelAnimationFrame: id => queue.delete(id),
     onState: s => ui?.updateMatch(s), onResult: r => { results.push(structuredClone(r)); assert.equal(ui.finish(r), true); } });
   const elements = new Map([['canvas', canvas]]), attributes = new Map();
-  const modalControls = new Set(['resume-overlay', 'pause-commands', 'audio-toggle', 'retry-checkpoint-overlay',
-    'practice-restart', 'abandon-overlay', 'commands-back']);
-  const element = key => {
-    if (!elements.has(key)) elements.set(key, target({ tagName: 'BUTTON', hidden: false, disabled: false, dataset: { xt: key },
-      setAttribute() {}, contains(node) { return node === this || key === 'pause-overlay' && modalControls.has(node?.dataset?.xt); },
-      closest(selector) { return selector.split(',').some(s => s.trim() === `[data-xt="${key}"]`) ? this : null; },
+  // The declared DOM double models modal document order, hidden ancestors and
+  // generated binding controls. It does not claim browser layout or CSS tests.
+  const childKeys = { 'pause-overlay': ['pause-main', 'controls'],
+    'pause-main': ['resume-overlay', 'replay-controls', 'exhibition-leave', 'pause-commands', 'audio-toggle',
+      'retry-checkpoint-overlay', 'practice-restart', 'abandon-overlay'],
+    'replay-controls': ['replay-position', 'replay-restart'], controls: ['commands-back', 'bindings-editor'] };
+  const parents = new Map(Object.entries(childKeys).flatMap(([parent, children]) => children.map(child => [child, parent])));
+  const tagNames = { 'pause-overlay': 'SECTION', 'pause-main': 'DIV', controls: 'SECTION',
+    'replay-controls': 'DIV', 'replay-position': 'INPUT', 'bindings-editor': 'DIV' };
+  const matches = (node, selector) => selector.split(',').some(part => {
+    const item = part.trim();
+    if (item === '[hidden]') return node.hidden;
+    if (item === '[tabindex]:not([tabindex="-1"])') return node.hasAttribute('tabindex') && node.getAttribute('tabindex') !== '-1';
+    if (item === 'a[href]') return node.tagName === 'A' && node.hasAttribute('href');
+    const attr = /^\[([^=\]]+)(?:="([^"]*)")?\]$/.exec(item);
+    return attr ? node.hasAttribute(attr[1]) && (attr[2] === undefined || node.getAttribute(attr[1]) === attr[2])
+      : node.tagName === item.toUpperCase();
+  });
+  const descendants = node => [...node.children || []].flatMap(child => [child, ...descendants(child)]);
+  const makeNode = (tagName, attributes = {}, parentElement = null) => {
+    const attrs = new Map(Object.entries(attributes));
+    const node = target({ tagName, parentElement, hidden: attrs.has('hidden'), disabled: attrs.has('disabled'),
+      children: [], dataset: Object.fromEntries([...attrs].filter(([key]) => key.startsWith('data-')).map(([key, value]) =>
+        [key.slice(5).replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), value])),
+      setAttribute(key, value) { attrs.set(key, String(value)); }, getAttribute: key => attrs.get(key) ?? null,
+      hasAttribute: key => attrs.has(key),
+      contains(other) { for (let ancestor = other; ancestor; ancestor = ancestor.parentElement) if (ancestor === this) return true; return false; },
+      closest(selector) { for (let ancestor = this; ancestor; ancestor = ancestor.parentElement) if (matches(ancestor, selector)) return ancestor; return null; },
+      getClientRects() { return this.closest('[hidden]') ? [] : [{ left: 0, top: 0, width: 100, height: 30 }]; },
+      querySelectorAll(selector) { return descendants(this).filter(child => matches(child, selector)); },
+      querySelector(selector) { return this.querySelectorAll(selector)[0] || null; },
       click() { this.onclick?.({ target: this }); },
-      focus() { document.activeElement = this; document.emit('focusin', { target: this }); } }));
+      focus() { document.activeElement = this; document.emit('focusin', { target: this }); } });
+    let markup = '';
+    Object.defineProperty(node, 'innerHTML', { get: () => markup, set(value) {
+      markup = String(value); this.children = [];
+      // Parse generated editor tags into a tree so tabindex, button order and
+      // hidden wrappers participate in the same focus query as static controls.
+      const stack = [this], voidTags = new Set(['AREA', 'BASE', 'BR', 'COL', 'EMBED', 'HR', 'IMG', 'INPUT', 'LINK', 'META', 'PARAM', 'SOURCE', 'TRACK', 'WBR']);
+      for (const token of markup.matchAll(/<\/?([a-z][a-z0-9-]*)\b([^>]*)>/gi)) {
+        if (token[0][1] === '/') { if (stack.length > 1) stack.pop(); continue; }
+        const attributes = Object.fromEntries([...token[2].matchAll(/([^\s=/>]+)(?:\s*=\s*"([^"]*)")?/g)].map(match => [match[1], match[2] ?? '']));
+        const child = makeNode(token[1].toUpperCase(), attributes, stack.at(-1));
+        stack.at(-1).children.push(child);
+        if (!voidTags.has(child.tagName) && !token[0].endsWith('/>')) stack.push(child);
+      }
+    } });
+    return node;
+  };
+  const element = key => {
+    if (!elements.has(key)) {
+      const node = makeNode(tagNames[key] || 'BUTTON', { 'data-xt': key }); elements.set(key, node);
+      if (parents.has(key)) node.parentElement = element(parents.get(key));
+      if (childKeys[key]) Object.defineProperty(node, 'children', { get: () => childKeys[key].map(element) });
+    }
     return elements.get(key);
   };
   element('form').elements = new Proxy({}, { get: (_, key) => element(`form-${String(key)}`) });
@@ -208,10 +255,18 @@ test('the pause commands keep the fight frozen, trap Tab, and give Escape to the
   assert.equal(main.hidden, true);
   assert.equal(attributes.get('aria-labelledby'), 'xeno-trials-commands-title-v217');
   assert.equal(h.document.activeElement, back);
-  for (const shiftKey of [false, true]) {
-    assert.equal(h.document.emit('keydown', { code: 'Tab', shiftKey, target: back }).defaultPrevented, true);
-    assert.equal(h.document.activeElement, back);
-  }
+  const editor = h.element('bindings-editor'), resetBindings = editor.querySelector('[data-xt-bind-reset]');
+  assert.ok(resetBindings, 'the actual generated binding editor participates in the dialog focus order');
+  assert.equal(h.element('resume-overlay').closest('[hidden]'), main);
+  assert.equal(h.element('resume-overlay').getClientRects().length, 0);
+  assert.equal(resetBindings.closest('[hidden]'), null);
+  assert.equal(h.document.emit('keydown', { code: 'Tab', shiftKey: true, target: back }).defaultPrevented, true);
+  assert.equal(h.document.activeElement, resetBindings);
+  assert.equal(h.document.emit('keydown', { code: 'Tab', target: resetBindings }).defaultPrevented, true);
+  assert.equal(h.document.activeElement, back);
+  // Intermediate focus uses the browser's ordinary Tab default; the trap only
+  // prevents escape at either boundary of the complete controls/editor page.
+  assert.equal(h.document.emit('keydown', { code: 'Tab', target: back }).defaultPrevented, false);
   h.canvas.focus();
   assert.equal(h.document.activeElement, h.canvas);
   assert.equal(h.document.emit('keydown', { code: 'Tab', target: h.canvas }).defaultPrevented, true);

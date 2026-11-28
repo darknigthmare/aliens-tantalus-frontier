@@ -1,3 +1,4 @@
+import { XENO_TRIALS_ADVANCED_TRAINING_V234 } from './xeno-trials-advanced-training-v234.js';
 import { normalizeXenoTrialsResearchLabProgressV209 } from './xeno-trials-research-lab-v209.js';
 import { normalizeXenoTrialsRecordingV209 } from './xeno-trials-practice-v209.js';
 import { normalizeXenoTrialsSandboxV208 } from './xeno-trials-practice-v208.js';
@@ -118,6 +119,8 @@ export function normalizeXenoTrialsProgressV96(value) {
       if (checkpoint) base.pending.duelCheckpointV197 = checkpoint;
     }
   }
+  if (Array.isArray(value.advancedTrainingClearedV234)) base.advancedTrainingClearedV234 = [...new Set(value.advancedTrainingClearedV234)]
+    .filter(id => XENO_TRIALS_ADVANCED_TRAINING_V234.some(entry => entry.id === id));
   return base;
 }
 
@@ -224,7 +227,7 @@ export function unlockXenoTrialsFighterV96(value, id) {
 
 export function beginXenoTrialsV96(value, configuration, { arbiterProgressV190, standaloneV207 } = {}) {
   const state = normalizeXenoTrialsProgressV96(value);
-  if (configuration?.exhibitionV232 || configuration?.replayV232 || configuration?.readOnly)
+  if (configuration?.coopV234 || configuration?.exhibitionV232 || configuration?.replayV232 || configuration?.readOnly)
     return { applied: false, state, reason: 'exhibition-no-progression' };
   if (state.pending) return { applied: false, state, reason: 'pending-duel' };
   const config = normalizeXenoTrialsConfigV96(configuration);
@@ -351,7 +354,7 @@ export function settleXenoTrialsV96(value, result) {
     && result?.activityV119?.id === ticket.config.activityV119.id
     && record(result?.rulesV119) && JSON.stringify(normalizeXenoTrialsRulesV119(result.rulesV119)) === JSON.stringify(ticket.config.rulesV119)
     && record(result?.playerStats) && ['hits', 'damage', 'blocks', 'specials'].every(k => Number.isInteger(result.playerStats[k]) && result.playerStats[k] >= 0);
-  if (result?.exhibitionV232 || result?.replayV232 || result?.rewardEligible === false || result?.readOnly
+  if (result?.coopV234 || result?.exhibitionV232 || result?.replayV232 || result?.rewardEligible === false || result?.readOnly
     || !ticket || result?.completed !== true || result.matchId !== ticket.matchId
     || !modeMatches || !checkpointMatches || !isXenoTrialsDuelResultForwardV197(ticket.duelCheckpointV197, result)
     || !['player', 'opponent', 'draw'].includes(result.winner)
@@ -384,4 +387,14 @@ export function renewXenoTrialsContractsV119(value) {
   const state = normalizeXenoTrialsProgressV96(value);
   if (state.pending || state.modesV119.challengeRun || state.modesV119.contractCycle >= 1000000) return { applied: false, state, reason: 'evaluation-in-progress' };
   state.modesV119.contractCycle++; return { applied: true, state };
+}
+
+/** Advanced workshops award a local completion mark only. */
+export function completeXenoTrialsAdvancedTrainingV234(value, id) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  if (!XENO_TRIALS_ADVANCED_TRAINING_V234.some(entry => entry.id === id) || state.pending)
+    return { applied: false, state, reason: 'advanced-workshop-unavailable' };
+  if (state.advancedTrainingClearedV234?.includes(id)) return { applied: false, state, reason: 'already-complete' };
+  state.advancedTrainingClearedV234 = [...(state.advancedTrainingClearedV234 || []), id];
+  return { applied: true, state };
 }

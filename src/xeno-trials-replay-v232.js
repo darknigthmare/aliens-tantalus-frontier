@@ -1,3 +1,4 @@
+import { normalizeXenoTrialsCoopV234, XENO_TRIALS_COOP_PROTOCOLS_V234 } from './xeno-trials-coop-v234.js';
 import { validateXenoTrialsAssistProfilesV233 } from './xeno-trials-assist-profiles-v233.js';
 import { XENO_TRIALS_FIGHTERS_V96, XENO_TRIALS_STAGES_V96, XENO_TRIALS_FACTIONS_V96 } from './xeno-trials-data-v96.js';
 import { createXenoTrialsMatchV96, stepXenoTrialsMatchV96, nextXenoTrialsRoundV96,
@@ -17,7 +18,7 @@ export const XENO_TRIALS_REPLAY_LIMITS_V232 = Object.freeze({
 // SHA-256 of the sorted, transitive ES-module source closure of the native
 // engine. The verifier can refresh this line with --update-source-hash after a
 // deliberate engine change; older source identities are never played silently.
-export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = 'e06c2799543d1ed845b3a339d579f3ca1583ccd0f03798f05c446f6f8fc62490';
+export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '4f2bbfc5c66e447351563b334ae8bb342aa80647451787280d927ba786b86878';
 export const XENO_TRIALS_REPLAY_ACTIONS_V232 = Object.freeze([
   'left', 'right', 'jump', 'guard', 'light', 'heavy', 'special', 'super',
   'crouch', 'evade', 'antiAir', 'parry', 'signature2', 'signature3', 'tag', 'assist', 'interact',
@@ -103,7 +104,12 @@ function validExhibition(value) {
   return [value.playerTeam, value.opponentTeam].every(team => Array.isArray(team) && team.length === count && team.every(validMember));
 }
 function normalizedConfig(value) {
-  const names = value?.exhibitionV232 ? [...CONFIG_KEYS, 'exhibitionV232'] : CONFIG_KEYS;
+  const names = [...CONFIG_KEYS, ...['exhibitionV232', 'coopV234', 'hordeV180'].filter(key => Object.hasOwn(value || {}, key))];
+  const coop = value?.coopV234;
+  if (coop && (!keys(coop, ['partnerId', 'partnerVariant', 'protocolId']) || !validMember({ id: coop.partnerId, variant: coop.partnerVariant })
+    || !normalizeXenoTrialsCoopV234(value) || value.exhibitionV232 || !keys(value.hordeV180, ['protocolId'])
+    || value.hordeV180.protocolId !== coop.protocolId)) return null;
+  if (!coop && Object.hasOwn(value || {}, 'hordeV180')) return null;
   if (!keys(value, names) || !IDS.has(value.playerId) || !IDS.has(value.opponentId)
     || !validMember({ id: value.playerId, variant: value.playerVariant })
     || !validMember({ id: value.opponentId, variant: value.opponentVariant })
@@ -111,7 +117,7 @@ function normalizedConfig(value) {
     || !XENO_TRIALS_FACTIONS_V96.some(f => f.id === value.factionId)
     || !['easy', 'normal', 'hard'].includes(value.difficulty)
     || !integer(value.seed, 1, 0xffffffff) || !integer(value.roundsToWin, 1, 3)
-    || !number(value.roundSeconds, 15, 180) || !number(value.introSeconds, 0, 5)
+    || !number(value.roundSeconds, 15, coop ? Math.max(...XENO_TRIALS_COOP_PROTOCOLS_V234.map(protocol => protocol.roundSeconds)) : 180) || !number(value.introSeconds, 0, 5)
     || typeof value.holdRoundTransition !== 'boolean' || typeof value.matchId !== 'string' || !/^[a-zA-Z0-9_-]{1,96}$/.test(value.matchId)
     || !keys(value.rulesV119, RULE_KEYS) || value.exhibitionV232 && !validExhibition(value.exhibitionV232)) return null;
   // Canonicalization also checks all rules and the active/team identities.

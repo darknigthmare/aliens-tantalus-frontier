@@ -137,8 +137,8 @@ export function renderReplayArchiveV232(records) {
       const config = record.config || {}, stage = STAGES.find(entry => entry.id === config.stageId);
       const ticks = Number.isSafeInteger(record.ticks) && record.ticks >= 0 ? record.ticks : 0;
       const seconds = Math.floor(ticks / 120), duration = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-      const format = config.exhibitionV232?.mode === 'tag' ? 'Relais' : 'Duel';
-      return `<li data-xt-replay-id="${escapeHtml(record.id)}"><div><strong>${escapeHtml(label(config.playerId, config.playerVariant))} / ${escapeHtml(label(config.opponentId, config.opponentVariant))}</strong><p>${format} · ${escapeHtml(stage?.label || 'Environnement non identifié')} · ${duration} · ${record.complete === true ? 'Combat terminé' : 'Observation interrompue'}</p></div><div class="xt-actions"><button type="button" class="button" data-xt-replay-play="${escapeHtml(record.id)}">REVOIR</button><button type="button" class="button danger-outline" data-xt-replay-delete="${escapeHtml(record.id)}">EFFACER</button></div></li>`;
+      const format = config.coopV234 ? 'Horde coopérative' : config.exhibitionV232?.mode === 'tag' ? 'Relais' : 'Duel';
+      return `<li data-xt-replay-id="${escapeHtml(record.id)}"><div><strong>${escapeHtml(label(config.playerId, config.playerVariant))} / ${escapeHtml(label(config.coopV234?.partnerId || config.opponentId, config.coopV234?.partnerVariant ?? config.opponentVariant))}</strong><p>${format} · ${escapeHtml(stage?.label || 'Environnement non identifié')} · ${duration} · ${record.complete === true ? 'Combat terminé' : 'Observation interrompue'}</p></div><div class="xt-actions"><button type="button" class="button" data-xt-replay-play="${escapeHtml(record.id)}">REVOIR</button><button type="button" class="button danger-outline" data-xt-replay-delete="${escapeHtml(record.id)}">EFFACER</button></div></li>`;
     }).join('')}</ul>` : '<p>Aucun combat conservé. Activez l’enregistrement avant d’engager une évaluation libre.</p>'}
     <p class="xt-notice">Lecture d’archive uniquement. Les enregistrements ne délivrent aucune récompense.</p></section>`;
 }

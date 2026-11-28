@@ -1,6 +1,15 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-xeno-trials-tournament-clash-v233';
+const CACHE = 'atf-v143-xeno-trials-coop-training-v234';
 const SHELL = Object.freeze([
+  '/src/xeno-trials-coop-v234.js',
+  '/src/xeno-trials-coop-ui-v234.js',
+  '/src/xeno-trials-bindings-v234.js',
+  '/src/xeno-trials-bindings-ui-v234.js',
+  '/src/xeno-trials-advanced-training-v234.js',
+  '/src/xeno-trials-advanced-training-ui-v234.js',
+  '/src/xeno-trials-archive-map-v234.js',
+  '/src/xeno-trials-character-routes-v234.js',
+
   '/src/xeno-trials-power-v227.js',
   '/src/xeno-trials-deflector-calibration-v226.js',
   '/src/xeno-trials-practice-v226.js',

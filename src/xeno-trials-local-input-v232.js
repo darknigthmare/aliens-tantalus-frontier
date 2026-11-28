@@ -1,3 +1,5 @@
+import { getXenoTrialsPlayerKeysV234 } from './xeno-trials-bindings-v234.js';
+
 /** Two human input owners for a local exhibition. All dependencies are injected;
  * this module never creates a match, selects an AI or reads/writes progression.
  * The runtime must pass getOpponentInput() as the engine's fourth argument even
@@ -84,9 +86,31 @@ export function createXenoTrialsLocalInputV232(options = {}) {
   if (typeof requestFrame === 'function' && typeof cancelFrame !== 'function')
     throw new TypeError('Local input scheduling requires cancellation');
   let stopped = false, releasing = false, raf = null, unavailable = null;
-  const sideForKey = code => opponentEnabled && owns(XENO_TRIALS_LOCAL_OPPONENT_KEYS_V232, code) ? 'opponent'
-    : owns(XENO_TRIALS_LOCAL_PLAYER_TEAM_KEYS_V232, code) ? 'player' : null;
-  const ownsKey = code => sideForKey(code) !== null;
+  let mappingUpdate = false, mappingFingerprint = null;
+  let mappings = { player: XENO_TRIALS_LOCAL_PLAYER_TEAM_KEYS_V232,
+    opponent: opponentEnabled ? XENO_TRIALS_LOCAL_OPPONENT_KEYS_V232 : {} };
+  const sideForKey = code => opponentEnabled && owns(mappings.opponent, code) ? 'opponent'
+    : owns(mappings.player, code) ? 'player' : null;
+  function synchronizeBindings(notify = true) {
+    if (mappingUpdate || stopped) return;
+    let profile;
+    try { profile = typeof options.getBindingsV234 === 'function' ? options.getBindingsV234() : options.bindingsV234; }
+    catch { profile = {}; }
+    const mode = opponentEnabled ? 'local' : 'solo';
+    const player = getXenoTrialsPlayerKeysV234(profile, { side: 'player', mode, team: true });
+    const next = { player: Object.fromEntries(Object.entries(player).filter(([, action]) => ['tag', 'assist'].includes(action))),
+      opponent: opponentEnabled ? getXenoTrialsPlayerKeysV234(profile, { side: 'opponent', mode, team: true }) : {} };
+    const fingerprint = JSON.stringify(next);
+    if (fingerprint === mappingFingerprint) return;
+    mappingUpdate = true;
+    try {
+      // A preference edit is a new physical owner. It cannot reinterpret a
+      // currently held key or carry a pad press out of the commands screen.
+      if (notify && mappingFingerprint !== null) release('bindings-change');
+      mappings = next; mappingFingerprint = fingerprint;
+    } finally { mappingUpdate = false; }
+  }
+  const ownsKey = code => { synchronizeBindings(); return sideForKey(code) !== null; };
   const focusTarget = target => {
     if (typeof options.isFocusTarget === 'function') {
       try { return options.isFocusTarget(target) === true; } catch { return false; }
@@ -101,13 +125,14 @@ export function createXenoTrialsLocalInputV232(options = {}) {
     return !stopped && focused() && !safeBool(options.isPaused, false) && safeBool(options.acceptsControls, true);
   }
   function getInput(side, latch = true) {
+    synchronizeBindings();
     if (side === 'opponent' && !opponentEnabled) return empty();
     if (!available()) {
       if (!stopped && latch) synchronizeAvailability();
       return empty();
     }
     const result = { ...slots[side].input };
-    const mapping = side === 'opponent' ? XENO_TRIALS_LOCAL_OPPONENT_KEYS_V232 : XENO_TRIALS_LOCAL_PLAYER_TEAM_KEYS_V232;
+    const mapping = mappings[side];
     for (const code of held) if (owns(mapping, code)) result[mapping[code]] = true;
     return normal(result);
   }
@@ -147,8 +172,12 @@ export function createXenoTrialsLocalInputV232(options = {}) {
     else if (!blocked.has(event.code)) held.add(event.code);
   }
   function keyup(event) {
-    if (stopped || !ownsKey(event.code)) return;
-    held.delete(event.code); blocked.delete(event.code); emitRelease('keyup', sideForKey(event.code));
+    if (stopped) return;
+    synchronizeBindings();
+    const side = sideForKey(event.code);
+    if (!side && !held.has(event.code) && !blocked.has(event.code)) return;
+    held.delete(event.code); blocked.delete(event.code);
+    if (side) emitRelease('keyup', side);
   }
   function disconnect(slot, side, notify = true) {
     if (!slot.connected) return false;
@@ -224,6 +253,7 @@ export function createXenoTrialsLocalInputV232(options = {}) {
     held.clear(); blocked.clear();
     return true;
   }
+  synchronizeBindings(false);
   listen(host, 'keydown', keydown); listen(host, 'keyup', keyup);
   for (const type of ['blur', 'pagehide']) listen(host, type, () => release(type));
   listen(doc, 'visibilitychange', () => { if (doc.hidden) release('visibility'); });
@@ -238,6 +268,6 @@ export function createXenoTrialsLocalInputV232(options = {}) {
   });
   if (typeof requestFrame === 'function') raf = requestFrame(frame);
   return Object.freeze({ getOpponentInput: () => getInput('opponent'), getPlayerInput: () => getInput('player'),
-    ownsKey, ownsOpponentKey: code => opponentEnabled && owns(XENO_TRIALS_LOCAL_OPPONENT_KEYS_V232, code),
+    ownsKey, ownsOpponentKey: code => { synchronizeBindings(); return opponentEnabled && owns(mappings.opponent, code); },
     release, stop, poll, view });
 }

@@ -50,6 +50,8 @@ import { initializeXenoTrialsAssistsV232, stepXenoTrialsAssistsV232, collectXeno
 import { normalizeXenoTrialsAssistProfilesV233 } from './xeno-trials-assist-profiles-v233.js';
 import { initializeXenoTrialsClashV233, resetXenoTrialsClashV233, maybeBeginXenoTrialsClashV233,
   stepXenoTrialsClashV233, gateXenoTrialsClashV233 } from './xeno-trials-clash-v233.js';
+import { normalizeXenoTrialsCoopV234, initializeXenoTrialsCoopV234, stepXenoTrialsCoopV234,
+  gateXenoTrialsCoopV234 } from './xeno-trials-coop-v234.js';
 export { XENO_TRIALS_ATTACKS_V96 } from './xeno-trials-combat-contract-v186.js';
 
 export const XENO_TRIALS_STEP_V96 = 1 / 120;
@@ -85,6 +87,7 @@ function makeFighter(side, id, variant) {
 
 /** Pure local match state. No clock, DOM, randomness source or save side effects. */
 export function createXenoTrialsMatchV96(config = {}) {
+  const coop = normalizeXenoTrialsCoopV234(config);
   const exhibition = normalizeXenoTrialsExhibitionV232(config);
   if (exhibition) {
     const profiles = normalizeXenoTrialsAssistProfilesV233(config.exhibitionV232);
@@ -94,7 +97,7 @@ export function createXenoTrialsMatchV96(config = {}) {
       exhibition.clashV233 = { mode: clash.mode };
   }
   const operation = getXenoTrialsOperationV188(config.activityV119?.branch === 'operations' ? config.activityV119.id : config.operationV188?.id);
-  const hordeProtocol = getXenoTrialsHordeProtocolV180(operation?.hordeProtocolId || (config.activityV119?.branch === 'horde'
+  const hordeProtocol = getXenoTrialsHordeProtocolV180(coop?.protocolId || operation?.hordeProtocolId || (config.activityV119?.branch === 'horde'
     ? config.activityV119.id : config.hordeV180?.protocolId));
   const playerId = exhibition?.playerTeam[0].id || getXenoTrialsFighterV96(config.playerId)?.id || 'warrior';
   const opponentId = exhibition?.opponentTeam[0].id || hordeProtocol?.opponentIds[0] || getXenoTrialsFighterV96(config.opponentId)?.id || 'arachnoid';
@@ -112,6 +115,7 @@ export function createXenoTrialsMatchV96(config = {}) {
     roundsToWin: hordeProtocol ? 1 : clamp(Math.trunc(finite(config.roundsToWin, 2)), 1, 3), roundSeconds: operation?.roundSeconds || hordeProtocol?.roundSeconds || rulesV119.timeLimitSeconds || clamp(finite(config.roundSeconds, 99), 15, 180), seed,
     rulesV119,
     ...(exhibition ? { exhibitionV232: exhibition } : {}),
+    ...(coop ? { coopV234: coop } : {}),
     ...(hordeProtocol ? { hordeV180: { protocolId: hordeProtocol.id } } : {}),
     ...(operation ? { operationV188: { id: operation.id } } : {}),
     ...(config.activityV119 && ['campaign', 'contracts', 'challenges', 'on-demand', 'horde', 'operations', XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231].includes(config.activityV119.branch)
@@ -137,7 +141,8 @@ export function createXenoTrialsMatchV96(config = {}) {
       match.operationV188 = createXenoTrialsOperationStateV188(operation.id, match.config);
       match.stageHazardsV188 = createXenoTrialsStageHazardsV188(match.config.stageId, match.config.seed, match.tick, operation.id);
     }
-    advanceXenoTrialsHordeDirectorV180(match, (id, wave, serial, slot) => makeHordeFighterV180(match, id, wave, serial, slot));
+    if (coop) initializeXenoTrialsCoopV234(match, coopNativeV234(match));
+    else advanceXenoTrialsHordeDirectorV180(match, (id, wave, serial, slot) => makeHordeFighterV180(match, id, wave, serial, slot));
   } else resolveXenoTrialsBodiesV105(match.fighters[0], match.fighters[1], 1);
   if (exhibition?.mode === 'tag') {
     initializeXenoTrialsTagV232(match, exhibitionNativeV232(match));
@@ -302,6 +307,11 @@ export function nextXenoTrialsRoundV96(match) {
 }
 export function setXenoTrialsPausedV96(match, paused) {
   if (!match || match.phase === 'match-over') return false;
+  if (match.coopV234) {
+    if (paused === true) gateXenoTrialsCoopV234(match, coopNativeV234(match));
+    match.paused = paused === true; match.accumulator = 0;
+    return true;
+  }
   if (paused === true && match.tagV232) {
     gateXenoTrialsTagV232(match); gateXenoTrialsAssistsV232(match);
     cancelXenoTrialsAssistsV232(match, 'pause', exhibitionNativeV232(match));
@@ -328,7 +338,7 @@ export function setXenoTrialsPausedV96(match, paused) {
  * the simulation. Only edge/rearm flags are changed, never pose/HP/resources. */
 export function releaseXenoTrialsControlsV150(match, side, controls = {}) {
   if (!match || match.phase === 'match-over' || !['player', 'opponent'].includes(side)) return false;
-  const fighter = match.fighters.find(f => f.side === side);
+  const fighter = match.coopV234 ? match.fighters.find(f => f.controlSideV234 === side) : match.fighters.find(f => f.side === side);
   if (!fighter) return false;
   if (match.tagV232) {
     releaseXenoTrialsTagControlsV232(match, side, controls);
@@ -681,6 +691,7 @@ function collectAttack(match, fighter, enemy, impacts) {
     ...(grappleCandidateV153 ? { grappleCandidateV153: attack.id } : {}) });
 }
 function applyImpact(match, impact) {
+  if (match.coopV234 && impact.from.side === impact.to.side) return;
   // Assists expose the admitted reserve body, but a side-based grapple must
   // never bind its active teammate in place of that reserve.
   if (impact.to.assistV232 && impact.grappleCandidateV153) impact = { ...impact, grappleCandidateV153: undefined };
@@ -756,9 +767,9 @@ function applyImpact(match, impact) {
   if (floorRecoveryV212) startXenoTrialsGroundRecoveryV211(match, to);
 }
 
-function makeHordeFighterV180(match, id, wave, serial, slotIndex) {
+function makeHordeFighterV180(match, id, wave, serial, slotIndex, anchor = match.fighters[0]) {
   const fighter = makeFighter('opponent', id);
-  const player = match.fighters[0], gate = getXenoTrialsHordeGateV213(wave, slotIndex);
+  const player = anchor, gate = getXenoTrialsHordeGateV213(wave, slotIndex);
   if (gate) fighter.x = gate.x;
   else {
     const direction = serial % 2 ? 1 : -1;
@@ -857,9 +868,12 @@ function stepHordeProjectilesV180(match, dt, impacts) {
     }
     if (travel > 0 && (projectile.life <= 0 || ground !== Infinity)) {
       const fraction = first ? first.fraction : Math.min(1, ground);
+      const residueSerialV234 = match.coopV234 ? match.serial : null;
       depositXenoTrialsAcidV152(match, projectile, getXenoTrialsFighterV96(owner.id),
         previous.x + (projectile.x - previous.x) * fraction,
         Math.max(0, previous.y + (projectile.y - previous.y) * fraction), XENO_TRIALS_ARENA_V96);
+      if (match.coopV234) for (const key of ['acidDropsV152', 'acidPoolsV152'])
+        for (const residue of match[key] || []) if (residue.id > residueSerialV234) residue.ownerInstanceV234 = owner.instanceIdV180;
     }
     if (projectile.signatureIdV147 && projectile.y < 0) projectile.life = 0;
   }
@@ -959,7 +973,69 @@ function fixedHordeStepV180(match, playerControls, opponentControls, dt) {
   }
 }
 
+function stepCoopAcidV234(match, dt) {
+  if (!match.acidPoolsV152?.length && !match.acidDropsV152?.length) return;
+  const owners = new Map(match.fighters.filter(actor => actor.hp > 0).map(actor => [actor.instanceIdV180, actor]));
+  const residueOwners = new Map();
+  for (const key of ['acidDropsV152', 'acidPoolsV152']) if (match[key]) {
+    match[key] = match[key].filter(residue => owners.has(residue.ownerInstanceV234));
+    for (const residue of match[key]) residueOwners.set(residue.id, residue.ownerInstanceV234);
+  }
+  const advanced = { ...match, fighters: [] };
+  stepXenoTrialsAcidV152(advanced, dt, getXenoTrialsBodyBoundsV105, XENO_TRIALS_ARENA_V96, () => {}, () => {});
+  match.serial = advanced.serial;
+  for (const key of ['acidDropsV152', 'acidPoolsV152']) if (advanced[key]) {
+    match[key] = advanced[key];
+    for (const residue of match[key]) residue.ownerInstanceV234 = residueOwners.get(residue.id);
+  }
+  const cadence = match.coopV234.acidNextHitByInstance;
+  for (const instanceId of Object.keys(cadence)) if (!owners.has(instanceId)) delete cadence[instanceId];
+  for (const target of match.fighters.filter(actor => actor.hp > 0)) {
+    const other = match.fighters.find(actor => actor.side !== target.side);
+    if (!other) continue;
+    const view = { ...match, fighters: [target, { ...other, hp: 0 }], acidDropsV152: [],
+      acidNextHitV152: { [target.side]: cadence[target.instanceIdV180] || 0 } };
+    stepXenoTrialsAcidV152(view, dt, getXenoTrialsBodyBoundsV105, XENO_TRIALS_ARENA_V96, impact => {
+      const pool = match.acidPoolsV152?.find(residue => residue.id === impact.poolIdV152);
+      const owner = owners.get(pool?.ownerInstanceV234);
+      if (owner) applyImpact(match, { ...impact, from: owner });
+    }, (type, details) => event(match, type, { ...details, targetInstanceV180: target.instanceIdV180 }));
+    cadence[target.instanceIdV180] = view.acidNextHitV152?.[target.side] || 0;
+  }
+}
+
+function coopNativeV234(match, dt = XENO_TRIALS_STEP_V96) {
+  const native = exhibitionNativeV232(match, dt);
+  return { ...native,
+    spawnEnemy: (id, wave, serial, slot) => makeHordeFighterV180(match, id, wave, serial, slot,
+      match.fighters.find(actor => actor.side === 'player' && actor.hp > 0) || match.fighters[0]),
+    gateFighter(fighter, controls) {
+      fighter.rearmControls = controls === undefined ? releaseGate(fighter) : baseInput(controls);
+      gateXenoTrialsMovesetV207(fighter, controls); gateXenoTrialsParryV208(fighter, controls);
+    },
+    cpuInput(enemy, target, interval, canEngage) {
+      const pair = { ...match, fighters: [target, enemy], ai: enemy.aiV180 };
+      const controls = aiInput(pair, interval, match, canEngage);
+      enemy.aiV180 = pair.ai;
+      enemy.targetInstanceV234 = target.instanceIdV180;
+      return reactToLowStrikeV207(match, enemy, target, controls);
+    },
+    collectAttack: (fighter, targets, impacts) => collectHordeAttackV180(match, fighter, targets, impacts),
+    stepProjectiles: (interval, impacts) => stepHordeProjectilesV180(match, interval, impacts),
+    resolveBodies: resolveXenoTrialsBodiesV105,
+    livingCastes: () => new Map(match.fighters.filter(fighter => fighter.hp > 0)
+      .map(fighter => [fighter, getXenoTrialsCasteV151(getXenoTrialsFighterV96(fighter.id))])),
+    stepAcid: interval => stepCoopAcidV234(match, interval),
+    deathBursts: living => collectXenoTrialsDeathBurstsV151(match, living, getXenoTrialsBodyBoundsV105,
+      impact => applyImpact(match, impact), native.event),
+    clearHazards() {
+      clearXenoTrialsAcidV152(match); clearXenoTrialsGrappleV153(match);
+      match.coopV234.acidNextHitByInstance = {};
+    } };
+}
+
 function fixedStep(match, playerControls, opponentControls, dt) {
+  if (match.coopV234) { stepXenoTrialsCoopV234(match, playerControls, opponentControls, dt, coopNativeV234(match, dt)); return; }
   if (match.hordeV180) { fixedHordeStepV180(match, playerControls, opponentControls, dt); return; }
   match.tick++;
   if (match.synthEffectsV110) match.synthEffectsV110 = match.synthEffectsV110.map(effect => ({ ...effect, life: effect.life - dt })).filter(effect => effect.life > 0);
@@ -1123,10 +1199,12 @@ function fixedStep(match, playerControls, opponentControls, dt) {
 }
 
 /** dt is in seconds; one call accepts at most 250ms, discarding stall debt.
- * Browser blur pauses independently. Null opponent input selects deterministic AI. */
+ * Browser blur pauses independently. Null opponent input selects deterministic
+ * AI in duels; cooperative mode reserves this input for the second human and
+ * keeps every enemy on its own native CPU, including when P2 is neutral. */
 export function stepXenoTrialsMatchV96(match, dt, playerInput = {}, opponentInput = null) {
   if (!match || match.paused || match.phase === 'match-over' || !Number.isFinite(dt) || dt <= 0) return match;
-  const source = opponentInput === null ? 'cpu' : 'direct';
+  const source = (match.coopV234 || opponentInput === null) ? 'cpu' : 'direct';
   if (source === 'cpu' && match.opponentInputSourceV163 === 'direct') {
     for (const cpu of match.fighters.filter(fighter => fighter.side === 'opponent')) {
       cpu.rearmControls = emptyInput(); releaseXenoTrialsMovesetV207(cpu, {}); releaseXenoTrialsParryV208(cpu, {});
@@ -1135,7 +1213,7 @@ export function stepXenoTrialsMatchV96(match, dt, playerInput = {}, opponentInpu
   match.opponentInputSourceV163 = source;
   match.accumulator += Math.min(dt, .25);
   const a = input(playerInput, Boolean(match.operationV188), Boolean(match.config.exhibitionV232));
-  const b = opponentInput === null ? null : input(opponentInput, false, Boolean(match.config.exhibitionV232));
+  const b = opponentInput === null && !match.coopV234 ? null : input(opponentInput, false, Boolean(match.config.exhibitionV232));
   while (match.accumulator + 1e-10 >= XENO_TRIALS_STEP_V96) {
     match.accumulator = Math.max(0, match.accumulator - XENO_TRIALS_STEP_V96);
     fixedStep(match, a, b, XENO_TRIALS_STEP_V96);
@@ -1155,6 +1233,7 @@ export function getXenoTrialsSnapshotV96(match) {
  * paused state leaves activation with its runtime owner; no result is replayed.
  * Save-owner and match-ticket authorization remain the progression layer's job. */
 export function restoreXenoTrialsHordeMatchV180(snapshot) {
+  if (snapshot?.coopV234 || snapshot?.config?.coopV234) return null;
   if (snapshot?.config?.activityV119?.branch === 'operations') {
     return createXenoTrialsHordeCheckpointV186(snapshot, snapshot.config)?.snapshot || null;
   }
