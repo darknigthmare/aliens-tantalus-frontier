@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createDefaultSave, migrateSave } from '../src/save.js';
 import { CAMPAIGNS, CONTENT_COUNTS, CONTENT_TARGETS, validateContent } from '../src/content.js';
-import { projectFiorinaHistoricalCampaignsV188 } from './audit-tantalus-priorities-v188.mjs';
+import { projectTantalusHistoricalCampaignsV188 as projectFiorinaHistoricalCampaignsV188, TANTALUS_CAMPAIGN_COUNT_V188 } from './audit-campaigns-after-fiorina-v188.mjs';
 import { selectMissionTemplateV52, MISSION_TEMPLATE_IDS_V52 } from '../src/mission-levels-v52.js';
 import { resolveMissionRegisterV188 } from '../src/mission-register-v188.js';
 import {
@@ -48,7 +48,7 @@ const restored = save => { const colony = normalizeColonyV188(save.colonyV188); 
 test('colony content: C1-C4, 7 side missions, 8 contracts on Cocyte from existing templates, §0.3 registers, C5 = act5-port-walls', () => {
   assert.equal(validateContent().ok, true);
   assert.equal(projectFiorinaHistoricalCampaignsV188(CAMPAIGNS).length, 526);
-  assert.equal(CAMPAIGNS.length, 527);
+  assert.equal(CAMPAIGNS.length, TANTALUS_CAMPAIGN_COUNT_V188); // 527 + the reviewed missions after Fiorina (LC-3).
   assert.equal(CONTENT_COUNTS.campaigns, CAMPAIGNS.length);
   assert.deepEqual(COLONY_MAIN_MISSIONS_V188.map(entry => entry.id), ['colony-c1', 'colony-c2', 'colony-c3', 'colony-c4']);
   assert.deepEqual(COLONY_SIDE_MISSIONS_V188.map(entry => entry.id), ['colony-a-quai', 'colony-a-ferro', 'colony-a-abri', 'colony-a-seegson', 'colony-a-balise', 'colony-a-crucible', 'colony-a-converti']);

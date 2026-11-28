@@ -7,6 +7,7 @@ import { currentLanguageV185 } from './i18n-v185.js';
 import { normalizeAct5V188 } from './story-act5-state-v188.js';
 import { normalizeConfrontationsV188 } from './confrontation-state-v188.js';
 import { normalizeStoryQuaiNordV188 } from './story-quai-nord-state-v188.js';
+import { normalizeMireArchivesV188 } from './mission-classes-v188.js';
 
 export const STORY_RELAY_CAMPAIGN_ID_V188 = 'special-archive-relay';
 export const STORY_ACT_ONE_CAMPAIGN_ID_V188 = 'special-narrative-qz17';
@@ -57,6 +58,9 @@ export function normalizeStoryCampaignV188(raw) {
   // « Le quai nord » (V188 campaign combat lot C): additive, present only once the mission succeeded.
   const quaiNord = normalizeStoryQuaiNordV188(raw.quaiNordV188);
   if (quaiNord) base.quaiNordV188 = quaiNord;
+  // Faithful MIRE archives already paid to the campaign (owner decision A, 2026-11-28): additive.
+  const mireArchives = normalizeMireArchivesV188(raw.mireArchivesV188);
+  if (mireArchives) base.mireArchivesV188 = mireArchives;
   const confrontations = normalizeConfrontationsV188(raw.confrontationsV188);
   if (confrontations) base.confrontationsV188 = confrontations;
   return base;

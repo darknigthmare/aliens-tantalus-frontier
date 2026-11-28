@@ -1317,3 +1317,15 @@ Les soudures et le routage vivent dans la session.
 Perche de capture, capteurs sismiques et scanner de contamination gardent leur effet générique.
 - **A.** Capteurs sismiques : révéler ce qui bouge sous le sol et dans les conduits ; scanner : révéler les hôtes et les porteurs. **(Recommandé)**
 - **B.** Garder les effets génériques.
+
+## Décisions du propriétaire du 2026-11-28 : classes de missions, catalogue après Fiorina, lot C et missions du §5.9-§5.10
+
+### A. Archives MIRE et annexes — appliqué
+
+Seules les reconstitutions fidèles d'une œuvre, avec ses personnages, sont des **archives MIRE** : `special-alien3-fiorina-161` et `special-nostromo-v131`. Elles se jouent à part comme aujourd'hui (en code : opération solo, sans escouade ni dotation — il n'existe pas d'emplacement de sauvegarde séparé) et rapportent à la campagne, une fois, **+300 crédits, +6 recherche et leur fiche d'archive [PROPOSÉ]** ; plus aucune conséquence de monde, de chantier ni de quête n'en revient. Préquelles, suites et héritages sont des **annexes** de la campagne réelle ; les 206 reconstitutions générées (anciennes « archives originales », escouade du joueur) en font partie. Classement complet : `docs/development/MISSION_CLASSES_V188.md` ; bible §21.2 (règle 5, amendée et datée) et §21.4. Identifiants, modes et sauvegardes inchangés ; aucune archive originale n'a jamais tourné dans une sauvegarde isolée, il n'y a donc rien à fermer.
+
+Questions ouvertes :
+
+- **MC-1 — Noms générés.** Les 206 annexes générées s'appellent encore « … — Adaptation MIRE 001 » (et les échos « … — Écho 001 »). **A.** Garder les noms (la classe s'affiche en tête de carte). **(Recommandé : aucun texte de sauvegarde ne change)** **B.** Renommer à l'affichage en « Annexe … ».
+- **MC-2 — Déblocage de l'archive.** La décision mentionne un déblocage possible ; les protocoles MIRE (§26.9) ne sont pas construits. **A.** Récompense = crédits + recherche + fiche, sans déblocage. **(Appliqué par défaut)** **B.** Débloquer un protocole MIRE par archive quand ils existeront (Fiorina → « Fonderie »).
+- **MC-3 — Dates non confirmées.** 15 œuvres du catalogue généré n'ont pas d'année confirmée (*AVP 2000*, *Dark Horse*, *Kenner*…) ; leurs échos sont classés héritage par défaut **[PROPOSÉ]**, sans date inventée (§21.2 règle 6). Si *AVP 2000* désigne *Aliens versus Predator 2* (2230), ses huit échos deviendraient des préquelles.

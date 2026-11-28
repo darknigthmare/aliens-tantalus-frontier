@@ -2464,6 +2464,7 @@ Le jeu se déroule en **2204** (`year: 2204` dans les campagnes du code). Chaque
 3. **Une préquelle ne change pas l'avenir connu.** Le joueur peut sauver des personnes que l'œuvre ne mentionne pas, comprendre une origine, retarder sans empêcher. Ce qui arrive dans l'œuvre arrive quand même.
 4. **Un héritage respecte l'état final de l'œuvre.** Un lieu détruit reste détruit ; on visite ses restes.
 5. **Une archive MIRE est une reconstitution, de deux types (validé le 2026-11-05).** Les **archives fidèles** reconstituent au plus près les événements connus d'une œuvre, avec ses personnages. Les **archives originales** sont des préquelles ou suites avec des personnages originaux. Dans les deux cas, le jeu les présente comme des modèles de la compagnie.
+   **Décision du propriétaire du 2026-11-28 (remplace la phrase sur les deux types, gardée ci-dessus pour l'historique) :** seules les missions qui rejouent une œuvre connue (film, bande dessinée, jeu vidéo, roman), en reconstitution fidèle avec ses personnages, sont des **archives MIRE**. Elles se jouent à part comme aujourd'hui et **comptent aussi pour la campagne** : à la première réussite, une récompense appliquée une seule fois (+300 crédits, +6 recherche et la fiche d'archive **[PROPOSÉ]**), sans rien importer d'autre de l'archive. Les préquelles, suites et héritages (personnages originaux, avant ou après l'œuvre) sont des **missions annexes** jouées dans la campagne réelle ; les anciennes « archives originales » en font partie. Classement de tout le catalogue : §21.4 et `docs/development/MISSION_CLASSES_V188.md`. Identifiants et sauvegardes inchangés.
 6. **Une date non confirmée n'est pas inventée.** Pour BG-386, Ryushi et LV-742, le propriétaire a fixé le mode **héritage** (validé le 2026-11-05) : leurs événements ont eu lieu avant 2204.
 7. **Les Yautja (validé le 2026-11-05)** restent surtout à l'état de traces (ruines, trophées, armes abandonnées). Ils peuvent **apparaître brièvement** dans des lieux adaptés, sans que les missions soient centrées sur eux. Une **mission dédiée** fait le lien avec *Yautja : la Longue Chasse* (§22.16).
 
@@ -2493,6 +2494,22 @@ Les dates des films sont celles indiquées dans les films eux-mêmes ; elles n'o
 **Freya's Prospect (validé le 2026-11-05) :** fusionné avec BG-386, dont il devient la colonie principale. L'emplacement `world-11-freya-s-prospect` devient un **nouveau monde glacé original**, nom proposé **Hiémale (TR-311)**, identifiant technique conservé.
 
 **Attributs générés (validé le 2026-11-05) :** les biomes et atmosphères des mondes de la franchise seront corrigés à la main (§22.17). Les autres mondes gardent leurs valeurs générées.
+
+### 21.4 Classement du catalogue — décision du 2026-11-28 — [PARTIEL] V188
+
+Code : `src/mission-classes-v188.js` ; détail par mission : `docs/development/MISSION_CLASSES_V188.md` ; suite `scripts/verify-mission-classes-v188.mjs`. La classe est dérivée à la lecture : identifiants, modes et sauvegardes inchangés.
+
+| Classe | Missions du catalogue (527 avant les missions du §5.9-§5.10) | Changement |
+| --- | --- | --- |
+| Archive MIRE (fidèle) | 2 : `special-alien3-fiorina-161` (*Alien 3*), `special-nostromo-v131` (*Alien*, Mire Archive 001) | Récompense unique ; plus de conséquence sur le monde porteur (Fiorina modifiait Cocyte), ni de chantier, ni de composant de quête |
+| Annexe · ancienne archive originale | 206 reconstitutions générées `pair-NNN-mire` (escouade du joueur, histoire non écrite) | Groupe « Annexes » ; déjà jouées dans la campagne réelle |
+| Annexe · héritage | 212 (échos `pair-NNN-frontier`, signatures sur des mondes ou sites de la franchise) | Étiquette |
+| Annexe · préquelle | 10 (échos d'*Alien Resurrection*, signatures sur LV-1201 et l'USM Auriga) | Étiquette |
+| Campagne (sans lien franchise) | 97, plus les missions ajoutées du §5.9-§5.10 | — |
+
+Les chaînes Héritage du §22 (`legacy-*`) et les archives détaillées du §26 (`mire-*`) ne sont **pas** au catalogue : elles restent à créer. Quand elles le seront, les archives fidèles du §26.10 (`mire-fidele-*`) seront de classe *archive MIRE* ; les archives originales du §26.3-§26.7 et `mire-nostromo-b` deviennent des **annexes** (personnages originaux), à jouer dans la campagne réelle — leurs identifiants proposés restent valables. Le « socle commun » du §35 (filtre « modèle », écran `MODÈLE INTERROMPU`, indice de fidélité) ne s'applique plus qu'aux archives fidèles.
+
+En code, il n'existe pas d'emplacement de sauvegarde séparé : « à part » veut dire une opération solo, sans escouade ni dotation, dont seule la récompense ci-dessus revient à la campagne (et la paie propre de l'opération, inchangée).
 
 ---
 
@@ -2973,6 +2990,7 @@ Le propriétaire veut **les deux** : des archives **fidèles à 100 % aux évén
 - Chaque archive fidèle demande les **personnages de l'œuvre** (planches, portraits), ses **lieux** reconstitués et son **découpage** en chapitres, à établir œuvre par œuvre. La Partie IV ne les comptait pas : ils s'ajoutent au §44.1.
 - Le dépôt indique être « préparé pour un titulaire de licence de la franchise » (`LICENSE_NOTICE.md`). Reproduire fidèlement des œuvres relève de cette licence et du propriétaire ; cette bible ne le vérifie pas.
 - Les règles 1 et 2 du §21.2 ne s'appliquent pas aux archives fidèles.
+- **Décision du 2026-11-28 :** les archives originales ci-dessus deviennent des **missions annexes** jouées dans la campagne réelle (identifiants proposés gardés) ; seules les archives fidèles restent des archives MIRE, avec une récompense unique pour la campagne (§21.2 règle 5, §21.4). La phrase du §26.1 « aucune ressource n'y est gagnée » ne vaut plus pour les archives fidèles (récompense unique) ni pour les annexes.
 
 
 ---
@@ -3305,6 +3323,8 @@ Elles se jouent surtout au hub, avec des PNJ **[PRÉSENT]**. Besoins **[À CRÉE
 ---
 
 ## 35. Archives MIRE — besoins par archive
+
+**Décision du 2026-11-28 :** les archives 002 à 006 et l'option B de 001 sont désormais des annexes (§21.4) ; le socle commun ne concerne plus que les archives fidèles (§26.10).
 
 **Socle commun [À CRÉER] :** filtre visuel « modèle » (zones peu documentées moins nettes), écran de coupure `MODÈLE INTERROMPU`, interface d'indice de fidélité, interface de choix de protocole.
 

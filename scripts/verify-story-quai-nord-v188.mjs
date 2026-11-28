@@ -30,9 +30,10 @@ async function quay(extra = {}) {
 }
 
 test('north quay: the campaign entry, its register, its lock and its pure rules', () => {
-  // Not admitted to CAMPAIGNS yet: the reviewed Fiorina receipt (scripts/audit-tantalus-priorities-v188.mjs, historical)
-  // pins 527 campaigns with Fiorina last; admitting a 528th needs a reviewed successor (owner question LC-3).
-  assert.equal(CAMPAIGNS.some(entry => entry.id === STORY_QUAI_NORD_ID_V188), false);
+  // Admitted after Fiorina by the reviewed link (owner decision LC-3, 2026-11-28; scripts/audit-campaigns-after-fiorina-v188.mjs):
+  // listed in the operations once Act II is done, launched like any campaign, outcome recorded by finalizeOperation.
+  assert.deepEqual(CAMPAIGNS.filter(entry => entry.id === STORY_QUAI_NORD_ID_V188), [STORY_QUAI_NORD_CAMPAIGN_V188]);
+  assert.match(read('src/app.js'), /filterStoryQuaiNordCampaignsV188\(saveSystem\.data, list\)/);
   const campaign = STORY_QUAI_NORD_CAMPAIGN_V188; assert.equal(campaign.templateId, 'colony-multiroute'); assert.equal(campaign.worldId, 'world-05-lethe');
   assert.equal(campaign.registerV188, 'horror', 'bible §5.9: Horror');
   assert.equal(resolveMissionRegisterV188(campaign), 'horror');

@@ -20,18 +20,14 @@
 import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { normalizeStoryQuaiNordV188, STORY_QUAI_NORD_MAX_SURVIVORS_V188 } from './story-quai-nord-state-v188.js';
+import { STORY_QUAI_NORD_CAMPAIGN_V188 } from './added-missions-catalog-v188.js';
 
 export { normalizeStoryQuaiNordV188 };
 
 export const STORY_QUAI_NORD_ID_V188 = 'story-quai-nord';
 export const STORY_QUAI_NORD_AFTER_V188 = 'special-archive-relay'; // Acte II (QZ-18)
-export const STORY_QUAI_NORD_CAMPAIGN_V188 = Object.freeze({
-  id: STORY_QUAI_NORD_ID_V188, pairId: null, mode: 'FRONTIER', name: 'QZ-18 · LE QUAI NORD', source: 'Tantalus Frontier', worldId: 'world-05-lethe',
-  objective: 'restore atmospheric processing', year: 2204, canon: 'project-continuity', routes: 2, templateId: 'colony-multiroute', registerV188: 'horror',
-  storyAddedV188: true,
-  summary: 'Retour au quai nord de QZ-18, d’où la navette est partie à 18:54 sans les blessés. Asha Mbaye a lu les noms du message libéré.',
-  description: 'Chercher le personnel du message libéré sur la dalle du quai nord. Rétablir l’énergie du quai ouvre la chambre froide, mais le générateur fait du bruit.'
-});
+// The catalogue entry lives in the pure catalogue module (admitted after Fiorina, owner decision LC-3 of 2026-11-28).
+export { STORY_QUAI_NORD_CAMPAIGN_V188 };
 export const STORY_QUAI_NORD_NAME_EN_V188 = 'QZ-18 · THE NORTH QUAY';
 export const isStoryQuaiNordV188 = campaign => (typeof campaign === 'string' ? campaign : campaign?.id) === STORY_QUAI_NORD_ID_V188;
 

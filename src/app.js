@@ -243,6 +243,7 @@ import { createUserReferenceEffectsGalleryV95 } from './user-reference-effects-v
 import { createUserReferenceLibraryV100 } from './user-reference-library-v100.js';
 import { createUserSpecimenBenchV106 } from './user-specimen-bench-v106.js';
 import { installAutoTranslationV185 } from './i18n-auto-v185.js';
+import { classifyMissionV188, missionClassLabelV188, campaignMatchesFilterV188, MISSION_CLASS_FILTERS_V188, mireArchiveIsolatedV188, applyMireArchiveRewardV188, mireArchiveRewardTextV188, mireArchivePlanNoticeV188 } from './mission-classes-v188.js';
 import { GALAXY_PHONE_QUERY_V188, snapWorldsToPhoneGridV188, worldShortCodeV188 } from './galaxy-map-mobile-v188.js';
 import { tV185, tFromFrenchV185, tKeepFrenchV185, translateHubPromptV185, initLanguageV185, setLanguageV185, currentLanguageV185, STRINGS_V185, LANGUAGE_EVENT_V185 } from './i18n-v185.js';
 
@@ -2718,18 +2719,34 @@ function planArbiterMissionV190(campaignId) {
   } catch (error) { toast(error.message); return false; }
 }
 
+// V188 owner decision A: the filter keeps its values; `MIRE` now names the faithful archives and an annex group is added.
+function relabelCampaignFiltersV188() {
+  const select = byId('campaign-mode');
+  if (!select) return;
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
+  for (const entry of MISSION_CLASS_FILTERS_V188) {
+    let option = [...select.options].find(item => item.value === entry.value);
+    if (!option) { option = document.createElement('option'); option.value = entry.value; select.insertBefore(option, select.options[2] || null); }
+    if (option.textContent !== entry.label[lang]) option.textContent = entry.label[lang];
+  }
+}
+
 function renderCampaigns() {
   const mode = byId('campaign-mode').value;
   const term = byId('campaign-search').value.trim().toLowerCase();
   // V188 spec 005: a locked station mission is not offered.
-  const campaigns = unlockedCampaignsV188(CAMPAIGNS).filter((campaign) => (mode === 'all' || campaign.mode === mode) && JSON.stringify(campaign).toLowerCase().includes(term));
+  // V188 owner decision A (2026-11-28): `MIRE` lists the faithful archives, `class:annex` the annexes; other modes unchanged.
+  relabelCampaignFiltersV188();
+  const campaigns = unlockedCampaignsV188(CAMPAIGNS).filter((campaign) => campaignMatchesFilterV188(campaign, mode, WORLDS) && JSON.stringify(campaign).toLowerCase().includes(term));
   byId('campaign-list').innerHTML = campaigns.map((campaign, index) => {
     const world = WORLDS.find((entry) => entry.id === campaign.worldId);
     const unlocked = saveSystem.data.galaxy.unlockedWorldIds.includes(campaign.worldId)
       && (!getArbiterMissionV190(campaign.id) || arbiterCampaignAccessV190(saveSystem.data.xenoArbiterV190, campaign.id).available);
     const planned = saveSystem.data.strategy.plannedCampaignId === campaign.id;
     const completed = saveSystem.data.galaxy.completedCampaignIds.includes(campaign.id);
-    return `<article class="catalog-card ${planned ? 'selected' : ''}" data-index="${index + 1}"><span class="eyebrow">${escapeHtml(campaign.mode)} · ${escapeHtml(campaign.source)}</span><h3>${escapeHtml(campaign.name)}</h3><p>${escapeHtml(campaign.summary)}</p><div class="mini-tags"><span>${escapeHtml(campaign.archiveWorld?.name || world?.name || 'Frontier')}</span><span>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))}</span><span>${campaign.routes} routes</span><span>${completed ? 'ACCOMPLIE' : unlocked ? 'OUVERTE' : 'VERROUILLÉE'}</span></div><footer><span>${escapeHtml(campaign.canon)}</span><button class="button compact" data-plan-campaign="${campaign.id}" ${unlocked ? '' : 'disabled'}>${planned ? 'PLANIFIÉE' : 'PLANIFIER'}</button></footer></article>`;
+    const classV188 = classifyMissionV188(campaign, WORLDS).classId;
+    const eyebrowV188 = classV188 === 'campaign' ? campaign.mode : missionClassLabelV188(classV188, document.documentElement.lang);
+    return `<article class="catalog-card ${planned ? 'selected' : ''}" data-index="${index + 1}" data-mission-class-v188="${classV188}"><span class="eyebrow">${escapeHtml(eyebrowV188)} · ${escapeHtml(campaign.source)}</span><h3>${escapeHtml(campaign.name)}</h3><p>${escapeHtml(campaign.summary)}</p><div class="mini-tags"><span>${escapeHtml(campaign.archiveWorld?.name || world?.name || 'Frontier')}</span><span>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))}</span><span>${campaign.routes} routes</span><span>${completed ? 'ACCOMPLIE' : unlocked ? 'OUVERTE' : 'VERROUILLÉE'}</span></div><footer><span>${escapeHtml(campaign.canon)}</span><button class="button compact" data-plan-campaign="${campaign.id}" ${unlocked ? '' : 'disabled'}>${planned ? 'PLANIFIÉE' : 'PLANIFIER'}</button></footer></article>`;
   }).join('');
   renderSpecialOperationsV67(term);
   renderOperationPlan();
@@ -2862,9 +2879,11 @@ function renderOperationPlan() {
   const soloNoticeV121 = soloOperationV121
     ? `<div class="special-operation-notice"><span>INSERTION SOLO</span><b>${convoyOperationV121 ? 'M577 FOURNI · CONVOI À UN OPÉRATEUR' : 'INSERTION À PIED · AUCUN VÉHICULE'}</b><p>${arbiterMissionV190 ? 'ARBITER : relevez les preuves locales dans l’ordre, puis confirmez l’extraction au sas. Tout module AB-40 retrouvé doit rester sous scellés.' : campaign.id === BLACK_COCOON_CAMPAIGN_V121.id ? 'Captivité, récupération du matériel, sortie du complexe puis confinement à bord.' : convoyOperationV121 ? 'Conduite et tourelle du M577 imposé. La sélection générale de véhicule ne remplace pas le convoi.' : campaign.id === ARCHIVE_RELAY_CAMPAIGN_V122.id ? 'Enquête originale du Tantalus : PDA, relais électrique, six documents départementaux et confrontation. Aucune identité personnelle ne peut être déduite du badge seul.' : 'Survivre au sas C-12, tenir la défense puis rejoindre l’extraction.'} Aucun binôme physique déployé. Les bonus dépendent du bilan réel.</p></div>`
     : '';
-  const specialNotice = specialOperation
+  // V188 owner decision A: a faithful MIRE archive says what it brings back to the campaign (once).
+  const mireNoticeV188 = mireArchivePlanNoticeV188(saveSystem.data, campaign.id, document.documentElement.lang);
+  const specialNotice = (specialOperation
     ? `<div class="special-operation-notice"><span>ORDRE PRIORITAIRE</span><b>${escapeHtml(specialOperation.promisedTitle)}</b><p>${specialNoticeCopy}</p></div>`
-    : soloNoticeV121;
+    : soloNoticeV121) + (mireNoticeV188 ? `<div class="special-operation-notice" data-mire-archive-v188><span>${escapeHtml(missionClassLabelV188('mire-faithful', document.documentElement.lang))}</span><p>${escapeHtml(mireNoticeV188)}</p></div>` : '');
   // V188 mission loadout rule (bible §6.2, `colony-a-abri`): said in the plan, never a hidden swap.
   const loadoutVerdictV188 = missionLoadoutVerdictV188(campaign, weapon);
   const loadoutNoticeV188 = loadoutVerdictV188.rule
@@ -4380,7 +4399,10 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   });
   const resolvedSuccess = outcome?.ok ? outcome.success !== false : false;
   if (!outcome?.ok) return outcome;
-  if (campaign && world) applyCampaignConsequence(candidate, campaign, world, { success: resolvedSuccess });
+  // V188 owner decision A (2026-11-28): a faithful MIRE archive brings back only its reward, once; no world consequence.
+  const mireIsolatedV188 = mireArchiveIsolatedV188(operation.campaignId);
+  if (campaign && world && !mireIsolatedV188) applyCampaignConsequence(candidate, campaign, world, { success: resolvedSuccess });
+  const mireRewardV188 = applyMireArchiveRewardV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
   // V188 colony lot (bible §6.2): a colony mission pays its colony reward once; a contract validates its own site.
   const colonyMissionV188 = applyColonyMissionResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
   // V188 dedicated colony levels: converts killed in C4 cost Port-Méridien stability [PROPOSÉ]; the C4 decision is unchanged.
@@ -4388,9 +4410,9 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   // V188 station levels (owner decision 2026-11-23, S9-2): the first successful S1 records how Grue's salvagers were passed; S4 reads it.
   applyStationLevelResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.stationLevelResultV188?.() || null });
   // V188 reconstruction (bible §6.3): an operation on Cocyte validates or damages a site.
-  const colonyChangeV188 = applyColonyOperationResultV188(candidate, { success: resolvedSuccess, worldId: operation.worldId || campaign?.worldId });
+  const colonyChangeV188 = mireIsolatedV188 ? null : applyColonyOperationResultV188(candidate, { success: resolvedSuccess, worldId: operation.worldId || campaign?.worldId });
   // V188 crew quests (bible §8.1): DAVID-8R's relay components come back from successful operations on Cocyte.
-  const questChangeV188 = applyCrewQuestOperationResultV188(candidate, { success: resolvedSuccess, worldId: operation.worldId || campaign?.worldId, objective: campaign?.objective || null, campaignId: operation.campaignId });
+  const questChangeV188 = mireIsolatedV188 ? [] : applyCrewQuestOperationResultV188(candidate, { success: resolvedSuccess, worldId: operation.worldId || campaign?.worldId, objective: campaign?.objective || null, campaignId: operation.campaignId });
   // V188 spec 007: a successful station contract adds one to its counter (« Relais en dérive » ×3 opens the relay room).
   const asphodeleContractV188 = applyAsphodeleOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, operationId: operation.id });
   // V188 spec 006: the bridge default if the choice never showed.
@@ -4424,6 +4446,7 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   if (colonyMissionV188?.site) toast(document.documentElement.lang === 'en' ? `Port-Méridien: ${colonySiteV188(colonyMissionV188.site.site)} level ${colonyMissionV188.site.level} validated by ${colonyCampaignNameV188(operation.campaignId, 'en')}.` : `Port-Méridien : ${colonySiteV188(colonyMissionV188.site.site)} niveau ${colonyMissionV188.site.level} validé par ${colonyCampaignNameV188(operation.campaignId, 'fr')}.`);
   if (colonyMissionV188?.population) toast(document.documentElement.lang === 'en' ? `Port-Méridien: +${colonyMissionV188.population} people for the sites.` : `Port-Méridien : +${colonyMissionV188.population} personnes pour les chantiers.`);
   if (colonyChangeV188?.damaged) toast(document.documentElement.lang === 'en' ? `Port-Méridien: a site lost one functioning level (${colonySiteV188(colonyChangeV188.damaged)}).` : `Port-Méridien : un chantier perd un niveau de fonctionnement (${colonySiteV188(colonyChangeV188.damaged)}).`);
+  if (mireRewardV188) toast(mireArchiveRewardTextV188(mireRewardV188, document.documentElement.lang));
   if (asphodeleContractV188) toast(asphodeleContractEffectTextV188(candidate, asphodeleContractV188, document.documentElement.lang === 'en' ? 'en' : 'fr'));
   if (queensChangeV188?.kind === 'contract') toast(document.documentElement.lang === 'en' ? `${world?.name || 'Nacre-7'}: local contract done (${queensCampaignNameV188(operation.campaignId, 'en')} ×${queensChangeV188.count}).` : `${world?.name || 'Nacre-7'} : contrat local accompli (${queensCampaignNameV188(operation.campaignId, 'fr')} ×${queensChangeV188.count}).`);
   if (act5ChangeV188?.kind === 'bridge-default') toast(ACT5_BRIDGE_TEXT_V188.results.timeout[document.documentElement.lang === 'en' ? 'en' : 'fr']);

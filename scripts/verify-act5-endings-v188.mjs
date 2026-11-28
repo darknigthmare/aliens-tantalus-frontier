@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createDefaultSave, migrateSave } from '../src/save.js';
 import { CAMPAIGNS, CONTENT_COUNTS, CONTENT_TARGETS, validateContent } from '../src/content.js';
-import { projectFiorinaHistoricalCampaignsV188 } from './audit-tantalus-priorities-v188.mjs';
+import { projectTantalusHistoricalCampaignsV188 as projectFiorinaHistoricalCampaignsV188, TANTALUS_CAMPAIGN_COUNT_V188 } from './audit-campaigns-after-fiorina-v188.mjs';
 import { selectMissionTemplateV52 } from '../src/mission-levels-v52.js';
 import { resolveMissionRegisterV188 } from '../src/mission-register-v188.js';
 import { normalizeStoryCampaignV188 } from '../src/story-campaign-v188.js';
@@ -87,7 +87,7 @@ test('content: five Act V missions on Cocyte from existing templates, registers,
   assert.deepEqual(ACT5_CAMPAIGN_IDS_V188, ['act5-last-run', 'act5-depot-queen', 'act5-port-walls', 'act5-evacuation']);
   assert.equal(validateContent().ok, true);
   assert.equal(projectFiorinaHistoricalCampaignsV188(CAMPAIGNS).length, 526); // Original Tantalus, Arbiter and Queens catalog.
-  assert.equal(CAMPAIGNS.length, 527);
+  assert.equal(CAMPAIGNS.length, TANTALUS_CAMPAIGN_COUNT_V188); // 527 + the reviewed missions after Fiorina (LC-3).
   assert.equal(CONTENT_COUNTS.campaigns, CAMPAIGNS.length);
   assert.equal(CONTENT_TARGETS.campaigns, CAMPAIGNS.length);
   for (const campaign of ACT5_CAMPAIGNS_V188) {
