@@ -86,3 +86,27 @@ test('vacuum: once out of the breach the oxygen refills and the marine stops suf
   assert.ok(engine.environmentStatus.oxygen > 0, 'oxygen refills away from the breach');
   assert.equal(engine.mission.state, 'active');
 });
+
+// Found at the pod after « CONFIRMER LE SAUT » (spec 015): standing at the cryo bay capsule, E lay the
+// marine down but no prompt was drawn (« CAISSON PRÊT · SAUT CONFIRMÉ » above the pod, an empty prompt
+// line). The hub only draws a station prompt for a contact of priority 100 or more
+// (hubInteractionChoiceV188, hub-v52-runtime.js); the voyage contacts (pod, navigation table, mid-route
+// search) carried no priority. They now carry the opening contact's priority and their own bounds.
+test('voyage contacts: the pod, the navigation table and the wake search draw their prompt', async () => {
+  const { withHubVoyageV188, VOYAGE_POD_V188, VOYAGE_NAV_TABLE_V188, VOYAGE_SEARCH_CONTACT_V188 } = await import('../src/hub-voyage-v188.js');
+  const v52 = readFileSync(new URL('../src/hub-v52-runtime.js', import.meta.url), 'utf8');
+  assert.match(v52, /const strong = Number\(physical\?\.interactionPriority \|\| 0\) >= 100;/, 'the hub prompt rule this test mirrors');
+  // The real rule of hub-v52-runtime.js statusPrompt(), with no crew member in reach.
+  class Base { statusPrompt() { return ''; } nearestInteraction() { return null; } nearestHubNpc() { return null; } currentRoom() { return { id: this.roomId }; }
+    hubPrompt() { const physical = this.nearestInteraction(); const strong = Number(physical?.interactionPriority || 0) >= 100; return strong ? `E — ${physical.description}` : this.statusPrompt(); } }
+  const Hub = withHubVoyageV188(Base), hub = new Hub();
+  Object.assign(hub, { running: true, player: { alive: true, x: 0, w: 44 }, state: { deck: 0 }, roomId: 'cryo-bay' });
+  hub.setVoyageStateV188({ podArmed: true, searchActive: true, labels: { table: 'Table de navigation : tracer une route', podArmed: 'S’allonger dans votre caisson d’hypersommeil', search: 'Fouiller la baie' } });
+  for (const [spot, text] of [[VOYAGE_POD_V188, /S’allonger dans votre caisson/], [VOYAGE_NAV_TABLE_V188, /Table de navigation/], [VOYAGE_SEARCH_CONTACT_V188, /Fouiller la baie/]]) {
+    hub.state.deck = spot.deck; hub.roomId = spot.roomId; hub.player.x = spot.x + spot.w / 2 - 22;
+    const contact = hub.nearestInteraction();
+    assert.ok(contact.interactionPriority >= 100, `${spot.roomId}: priority station`);
+    assert.ok(contact.interactionBounds && contact.interactionBounds.x <= hub.player.x + 22 && contact.interactionBounds.x + contact.interactionBounds.w >= hub.player.x + 22, `${spot.roomId}: bounds around the contact`);
+    assert.match(hub.hubPrompt(), text, `${spot.roomId}: prompt drawn`);
+  }
+});

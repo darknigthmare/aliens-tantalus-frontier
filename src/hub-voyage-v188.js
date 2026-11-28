@@ -93,7 +93,12 @@ export function withHubVoyageV188(Base) {
       if (!contact) return super.nearestInteraction();
       const labels = this.voyageHubStateV188?.labels || {};
       const description = contact.action === 'voyage:pod' ? labels.podArmed : contact.action === 'voyage:wake-search' ? labels.search : labels.table;
-      return { id: contact.action, roomId: contact.roomId, kind: 'voyage', action: contact.action, description: description || contact.action };
+      // Playthrough 2026-11-28: the hub draws a station prompt only for a priority contact (>= 100, hub-v52-runtime.js);
+      // without it E worked at the pod but no prompt was shown. Same priority as the opening contacts, own bounds.
+      const spot = contact.action === 'voyage:pod' ? VOYAGE_POD_V188 : contact.action === 'voyage:wake-search' ? VOYAGE_SEARCH_CONTACT_V188 : VOYAGE_NAV_TABLE_V188;
+      const interactionBounds = { x: spot.x + spot.w / 2 - spot.reach, y: spot.floorY - spot.h, w: spot.reach * 2, h: spot.h };
+      return { id: contact.action, roomId: contact.roomId, kind: 'voyage', action: contact.action, description: description || contact.action,
+        interactionPriority: 110, interactionBounds };
     }
     interact() {
       if (this.podPoseV188) return; // lying in the pod: E does nothing until the player stands
