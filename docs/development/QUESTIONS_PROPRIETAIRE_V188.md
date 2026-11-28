@@ -1214,3 +1214,43 @@ Praetorian, Boiler et Crusher gardent leur IA de base.
 Les missions n'ont pas d'objet « casier » et le M577 n'a pas de réparation jouable en mission. Adaptation appliquée : origine 14 ouvre sans chalumeau tous les accès verrouillés par outil ; origine 15 accélère la pose et le repli de la tourelle portative (+20 %) et les plans de réparation de terrain.
 - **A.** Garder ces adaptations jusqu'à l'ajout de casiers et d'une réparation du M577. **(Recommandé)**
 - **B.** Ajouter des casiers aux missions de colonie et de station.
+## Mouvement du corps du joueur (2026-11-28) — valeurs par défaut appliquées et questions ouvertes
+
+Demande : mouvement de chaque partie du corps plus réaliste, « moins comique et pantin ». Détail, mesures et planches : `docs/development/PLAYER_MOTION_V188.md`.
+
+**Appliqué par défaut** (présentation seule ; boîte de collision, ligne des pieds, proportions, poignée, bouche du canon et origine du tir inchangées et testées comme telles) : roulis des bottes (talon, pointe), jambes en foulée pendant un saut avec élan, inclinaison de la colonne à l'accélération, au freinage et à la réception, contre-rotation des épaules, tête stabilisée, sac en retard, respiration, demi-tour adouci, balancement des bras à mains vides dans le hub. Le réglage « mouvement réduit » retire l'ensemble. Toutes les amplitudes sont des valeurs [PROPOSÉ].
+
+### Q-M1. Pose en l'air [PRÉSENTATION + JOUABILITÉ]
+
+En saut, l'image du torse (images 9 et 10 de l'atlas) est abaissée : la hanche n'est qu'à 28 px du bas de la boîte de collision. Depuis le 2026-11-28, un saut avec élan sépare les jambes (genou avant monté, jambe arrière tendue) au lieu de les replier en boule ; un saut sur place garde le repli, et le torse reste ramassé. Le redresser change la hauteur des épaules, donc la hauteur de tir pendant un saut (environ 20 px).
+
+**Options :**
+- **A.** Garder la pose et la hauteur de tir actuelles.
+- **B.** Torse droit en l'air, jambes à demi fléchies ; les tirs en saut partent environ 20 px plus haut (à tester sur les rencontres).
+- **C.** Produire une image de torse en l'air dédiée (art à créer, emplacement nommé en attendant).
+
+### Q-M2. Changements de posture [JOUABILITÉ]
+
+S'accroupir, se relever, tirer depuis le repos et recevoir un coup changent l'image du torse en une image (6 à 25 px aux épaules). Les adoucir demande soit de faire glisser l'arme avec le corps pendant 0,1 s environ (la bouche du canon suit, le tir part d'une position intermédiaire), soit de garder le changement instantané.
+
+**Options :**
+- **A.** Garder l'instantané (réponse immédiate, état actuel).
+- **B.** Transition de 0,08 à 0,12 s, arme comprise.
+
+### Q-M3. Amplitude générale [PRÉSENTATION]
+
+Les valeurs choisies restent discrètes à 92 px de haut (inclinaison de 3 à 4°, épaule dessinée déplacée de 1 px en course, 3 px au demi-tour).
+
+**Options :**
+- **A.** Garder.
+- **B.** Plus marqué (environ ×1,5).
+- **C.** Plus sobre (environ ×0,6).
+
+### Q-M4. Coéquipiers, PNJ et ennemis humains [PRODUCTION]
+
+Ils sont dessinés depuis des atlas d'images complètes : aucune pièce séparée à faire rouler ou incliner. Les rapprocher du joueur demande un rig modulaire par personnage (pièces à produire).
+
+**Options :**
+- **A.** Ne rien changer.
+- **B.** Rig modulaire pour les quatre coéquipiers d'abord.
+

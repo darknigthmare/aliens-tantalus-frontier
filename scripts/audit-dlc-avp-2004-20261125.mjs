@@ -654,11 +654,11 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   },
   "docs/development/AUDIT_CONTENU_V188.md": {
     "previousSha256": "1c8da889e918d3aa28a00a1646093841b51c510cc36a865746d1ae52df4c4ad0",
-    "currentSha256": "3c06b08bb7d031c6ed36b70125f4a7b4e05f36f775d161aec52b3d39cebe2ab9"
+    "currentSha256": "a1e501ebb9e17aad730740de62bdc253e04083265cccb999024fe5130231188f"
   },
   "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
     "previousSha256": "da9a09b8eb8c2a02c885b71339a7d1d366dd88bf7ed6271525e52d89b8cf9867",
-    "currentSha256": "a6beee8e7a571913a01a07fd6ed854f54bc1fc4b5fa6f9138b7902e611ba59f4"
+    "currentSha256": "e13644b82bc2f525fa357f0d8e07607ac20639ec2ae4c5ae0876abd7553c397e"
   },
   "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
     "previousSha256": "e74a6c39b2e4e85f658680578b4e0d03963bc8a42d642638dae4551c302b837c",
@@ -670,7 +670,7 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   },
   "package.json": {
     "previousSha256": "ee46a793dcfed996d8177bf2141bf33e145fbfc22855d6776cf99e3c561439dc",
-    "currentSha256": "7e4716743ab8e020e5c3ff618ee3d8f528779d67fc4cdbbdbb95a2fae030ced9"
+    "currentSha256": "b0fae156d8131330ec68a8025600b120338946fbf630333ab3b220c80e909113"
   },
   "scripts/build-dev-tools-v188.mjs": {
     "previousSha256": "73c7963635cfadc00bf2819df2ba6282d8a299025efb767cc8fc8bd28c8c2afa",
@@ -686,7 +686,7 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   },
   "scripts/verify-audit-v143.mjs": {
     "previousSha256": "2ceca7377c3b9bf11caf572369efa4b6ec4f8ec7a51a4358fe907e12c8d77882",
-    "currentSha256": "5447cbff400125d9340cf21032903cfa6ef158438309e3bd7024e88c3a6dc10b"
+    "currentSha256": "59d1c3afe09325565fcd0acf0a59b8292558b40e3811de22fc65187e0d31ef88"
   },
   "scripts/verify-campaign-lethe-v163.mjs": {
     "previousSha256": "0c3b7137b88e47dd7bea63fac4b036e01222825ee14c968f484e2d9d5cf74128",
@@ -706,7 +706,7 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   },
   "scripts/verify-public-release-v86.mjs": {
     "previousSha256": "a1539aeab9240e04cae927d11a50a6c1dccfe36157ab487fb715539458f5158c",
-    "currentSha256": "88957326ac3a5b3e876395f52946b5548ab72e89dfd1e4684b068f09c82b1236"
+    "currentSha256": "1ff56e607d194ed2b4ac7fa73b8a577e800ceae243adbabde450e40730fbca25"
   },
   "scripts/verify-story-cinematics-v188.mjs": {
     "previousSha256": "731fe5fd02115e9de41ccff3a8720c09d67a777d0719a8551066f1d3e14e8672",
@@ -744,6 +744,18 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
     "previousSha256": "c564966b27980c6733b7024fa832e6b8dd64e4441b08104a50f4c43e459d49b4",
     "currentSha256": "0d6252eb313f953b3d032b2fdc81b92ca038b3d38f262dc37db3e24469d90a71"
   },
+  "src/player-appearance-runtime-v126.js": {
+    "previousSha256": "8bb9769611a9c117fdebd039343d59a57e2e3c9c97a508224134c079cf1b5c11",
+    "currentSha256": "fef2d508cce7b456497b315fc649496bb91e74e1b1df9e35d07452a6170a816a"
+  },
+  "src/player-locomotion-rig-v129.js": {
+    "previousSha256": "e3001bebca64500ccd12a0ba50fc3c16fe1700acbf89845a694f52e16f62bd06",
+    "currentSha256": "556fd4f094d50e15949c9c76b1892c007d6715b875581b1914c01774344d2d7b"
+  },
+  "src/player-modular-rig-v126.js": {
+    "previousSha256": "a63248ee1295dd786ac030c3825e596fe4927f202c4cf7ccd82b5c9d9a4699c5",
+    "currentSha256": "aaa766dac34c75ee5f67d1e7dcd62cac882fc8a2923f98a135cc305a306d8d6d"
+  },
   "src/save.js": {
     "previousSha256": "e16e36c0a6eed2aea9adc2a515420945dc05dcc967e07482ec6333859d483bb5",
     "currentSha256": "8ff131812230541890ba0ec3a18155c74d4b2456ac7e621e61cfaa9bd874ad3f"
@@ -770,7 +782,7 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   },
   "sw.js": {
     "previousSha256": "03d20c98eeadc1ff223ca2a43efec81c9e38ad0bb85aef18c9412917783f1145",
-    "currentSha256": "562438f9ba3835328646417e5341c6366ec60dc6558bd866a6d6728e7644e370"
+    "currentSha256": "059c119027c132378e57a72ba453d8cfa29c1bc7d637902308eb3595c7528fdb"
   }
 }).map(([path, receipt]) => [path, Object.freeze(receipt)])
 ));

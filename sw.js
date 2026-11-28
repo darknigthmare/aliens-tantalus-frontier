@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-tantalus-arsenal-reines-reglages-voyage-combat-campagne-20261128';
+const CACHE = 'atf-v143-tantalus-arsenal-reines-voyage-combat-mouvement-joueur-20261128';
 const SHELL = Object.freeze([
   '/src/dlc-menu.js',
   '/src/xeno-trials-visual-assets-v205.js',
@@ -686,6 +686,7 @@ const SHELL = Object.freeze([
   '/src/player-field-actions-v124.js',
   '/src/player-gait-v133.js',
   '/src/player-locomotion-rig-v129.js',
+  '/src/player-motion-v188.js',
   '/src/player-modular-rig-v126.js',
   '/src/player-onboarding-v84.js',
   '/src/player-opening-v88.js',

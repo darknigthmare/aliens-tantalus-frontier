@@ -11,6 +11,7 @@ import { PLAYER_COLONIAL_LEG_DEFINITIONS_V129 } from './player-colonial-art-v129
 import { getPlayerColonialTorsoWithVariantsV141 } from './player-colonial-art-v141.js';
 import { getPlayerCostumeTorsoV165, PLAYER_COSTUME_LEG_DEFINITIONS_V165 } from './player-costume-parts-v165.js';
 import { getHubLadderMountV139 } from './hub-support-planes-v139.js';
+import { advancePlayerMotionStateV188, playerMotionVisualV188 } from './player-motion-v188.js';
 
 const CLOTHING_LEG_DEFINITIONS_V165 = Object.freeze({
   ...PLAYER_COLONIAL_LEG_DEFINITIONS_V129, ...PLAYER_COSTUME_LEG_DEFINITIONS_V165
@@ -45,6 +46,7 @@ function observeHubLocomotion(hub) {
 function decorateHubBody(hub, bodyRig) {
   return resolvePlayerLocomotionRigV129({ actor: hub.player, bodyRig, appearance: hub.player?.appearanceV126,
     images: hub.playerSheets, locomotionState: hub.player?.playerLocomotionStateV129,
+    motionState: hub.player?.playerMotionStateV188,
     legDefinitions: CLOTHING_LEG_DEFINITIONS_V165, groundSupport: hubGroundSupport(hub) }).bodyRig;
 }
 
@@ -110,6 +112,7 @@ export function prepareHubPlayerAppearanceV126(hub) {
   hub.player.playerLocomotionVisualV129 = null;
   delete hub.player.playerTransitStateV128;
   delete hub.player.playerLocomotionStateV129;
+  delete hub.player.playerMotionStateV188;
   hub.player.playerTransitStateV128 = hubTransitOptions(hub).transitState;
   hub.player.playerLocomotionStateV129 = observeHubLocomotion(hub);
   delete hub.player.weaponRigMotionV125;
@@ -127,6 +130,11 @@ export function advanceHubPlayerAppearanceV126(hub) {
   if (!hub.running || !actor) return;
   actor.playerTransitStateV128 = hubTransitOptions(hub).transitState;
   actor.playerLocomotionStateV129 = observeHubLocomotion(hub);
+  // Secondary motion (V188): same observation point; none under reduced motion.
+  actor.playerMotionStateV188 = advancePlayerMotionStateV188(actor.playerMotionStateV188, actor,
+    finite(hub.animationTime), { context: hubAppearanceContext(hub), locomotionState: actor.playerLocomotionStateV129,
+      reducedMotion: Boolean(hub.reducedMotion) });
+  if (!actor.playerMotionStateV188) actor.playerMotionVisualV188 = null;
   const x = finite(actor.x), y = finite(actor.y), time = finite(hub.animationTime);
   let motion = actor.weaponRigMotionV125;
   if (!motion || time < motion.time || Math.hypot(x - motion.x, y - motion.y) > 160) {
@@ -157,6 +165,7 @@ export function drawHubPlayerAppearanceV126(hub, ctx, sample = null) {
   hub.player.playerActionVisualV127 = hub.player.playerAppearanceVisualV126.action;
   hub.player.playerTransitVisualV128 = hub.player.playerAppearanceVisualV126.transit;
   hub.player.playerLocomotionVisualV129 = hub.player.playerAppearanceVisualV126.locomotion;
+  hub.player.playerMotionVisualV188 = playerMotionVisualV188(render);
   return render.drawn ? render : null;
 }
 
@@ -181,5 +190,6 @@ export function releaseHubPlayerAppearanceV126(hub) {
     hub.player.playerLocomotionVisualV129 = null;
     delete hub.player.playerTransitStateV128;
     delete hub.player.playerLocomotionStateV129;
+    delete hub.player.playerMotionStateV188;
   }
 }

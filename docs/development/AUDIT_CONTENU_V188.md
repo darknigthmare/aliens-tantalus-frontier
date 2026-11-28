@@ -825,3 +825,20 @@ Détail : bible §56.21 ; défauts appliqués et questions : `docs/development/Q
 | Origines | 02 sur la vraie jauge de panique de C3 ; 13 rayon −30 % ; 14 et 15 par adaptation (pas de casier ni de réparation du M577 en mission) | CB-5 |
 
 Rien n'est déclaré « 1:1 » : sources citées et adaptations séparées dans le module `src/caste-behaviors-v188.js` et au §56.21. Hors lot : siège de C5, chasse de l'Interlude, missions validées du §5.9-§5.10 (lot C).
+## Mouvement du corps du joueur (2026-11-28)
+
+Détail : `docs/development/PLAYER_MOTION_V188.md`. Questions ouvertes Q-M1 à Q-M4 dans `QUESTIONS_PROPRIETAIRE_V188.md`.
+
+| Élément | État | Reste à faire |
+| --- | --- | --- |
+| Bottes | Attaque du talon et lever du talon autour d'un contact fixe, vitesse angulaire bornée | — |
+| Colonne, épaules, tête, sac | Inclinaison, contre-rotation, tête stabilisée, sac en retard : **présentation seule**, cadre de l'arme inchangé | Amplitude à valider (Q-M3) |
+| Bras à mains vides (hub) | Balancement opposé aux jambes, selon la vitesse, coude plié | — |
+| Repos | Respiration du torse, plus forte après l'effort | Reste sous le pixel aux épaules |
+| Saut | Avec élan : jambes en foulée en l'air (genou avant monté, jambe arrière tendue), introduites sur 0,18 s ; compression à la réception. Sur place : repli V129 | **Torse de saut abaissé conservé**, appel et réception toujours en une image (Q-M1, Q-M2) |
+| Accroupi, tir, coup reçu | Changement d'image toujours instantané | Q-M2 |
+| Échelles, conduits, capsules, tenue HADAL, costumes dédiés | Inchangés | Non couverts |
+| Coéquipiers, PNJ, ennemis humains | Inchangés (atlas d'images) | Q-M4 |
+| Mouvement réduit | Retire tout le mouvement ajouté | — |
+
+Vérifié : suite Node `verify-player-motion-v188.mjs` (14 tests), capture Chromium sur le lanceur de développement (58 contrôles, stockage isolé, injections déclarées dans le script), planches complémentaires regardées (deux sens, tenue utilitaire, échelle, salle en profondeur du hub). Aucun gain de performance annoncé : +0,04 à +0,07 ms par opérateur et par image mesuré en Node selon la charge, non mesurable sur l'image complète.

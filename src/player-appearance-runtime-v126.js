@@ -6,6 +6,7 @@ import { resolveHeldWeaponProfileV125 } from './held-weapon-profiles-v125.js';
 import { resolvePlayerActionStateV127, resolvePlayerActionRigV127, drawPlayerActionRigV127 } from './player-action-rig-v127.js';
 import { advancePlayerTransitStateV128, resolvePlayerTransitRigV128, drawPlayerTransitRigV128 } from './player-transit-rig-v128.js';
 import { advancePlayerLocomotionStateV129, resolvePlayerLocomotionRigV129 } from './player-locomotion-rig-v129.js';
+import { advancePlayerMotionStateV188, playerMotionVisualV188 } from './player-motion-v188.js';
 import { PLAYER_COLONIAL_LEG_DEFINITIONS_V129 } from './player-colonial-art-v129.js';
 import { getPlayerColonialTorsoWithVariantsV141 } from './player-colonial-art-v141.js';
 import { getPlayerCostumeTorsoV165, PLAYER_COSTUME_LEG_DEFINITIONS_V165 } from './player-costume-parts-v165.js';
@@ -155,6 +156,14 @@ export function withPlayerAppearanceV126(Base) {
       return `${this.playerWeaponSurfaceV125()}:${this.missionLevelRuntime?.currentRoomId || this.activeRoomId || this.room || ''}`;
     }
 
+    /** Secondary motion (V188) follows the same single observation per
+     * simulation step. Reduced motion keeps no state: the V129 body is drawn. */
+    observePlayerMotionV188(actor) {
+      return advancePlayerMotionStateV188(actor?.playerMotionStateV188, actor, finite(this.animationTime), {
+        context: this.playerAppearanceContextV129(), locomotionState: actor?.playerLocomotionStateV129,
+        reducedMotion: Boolean(this.accessibilityRuntime?.reducedMotion || this.reducedMotion) });
+    }
+
     observePlayerLocomotionV129(actor) {
       return advancePlayerLocomotionStateV129(actor?.playerLocomotionStateV129, actor, finite(this.animationTime), {
         context: this.playerAppearanceContextV129(), surface: this.playerWeaponSurfaceV125()
@@ -167,6 +176,7 @@ export function withPlayerAppearanceV126(Base) {
       const registered = adaptHadalPlayerBodyV188(base, { context });
       return resolvePlayerLocomotionRigV129({ actor, bodyRig: registered, appearance: actor?.appearanceV126,
         images: this.images, locomotionState: actor?.playerLocomotionStateV129,
+        motionState: actor?.playerMotionStateV188,
         legDefinitions: this.playerAppearanceLegDefinitionsV188(context),
         groundSupport: playerAppearanceGroundSupportV129(actor,
           [...(this.platforms || []), ...(this.walls || []), ...(this.covers || []),
@@ -178,6 +188,8 @@ export function withPlayerAppearanceV126(Base) {
       if (actor) {
         actor.playerTransitStateV128 = this.observePlayerTransitV128(actor);
         actor.playerLocomotionStateV129 = this.observePlayerLocomotionV129(actor);
+        actor.playerMotionStateV188 = this.observePlayerMotionV188(actor);
+        if (!actor.playerMotionStateV188) actor.playerMotionVisualV188 = null;
       }
       return motion;
     }
@@ -297,6 +309,7 @@ export function withPlayerAppearanceV126(Base) {
       actor.playerAppearanceVisualV126 = playerAppearanceStatusV126({ actor,
         bodyRig, images: this.images, render });
       actor.playerLocomotionVisualV129 = actor.playerAppearanceVisualV126.locomotion;
+      actor.playerMotionVisualV188 = playerMotionVisualV188(render);
       return render.drawn ? render : super.drawPlayerBodyCompositionV125(ctx, actor, { ...options, bodyRig });
     }
 
@@ -331,6 +344,7 @@ export function withPlayerAppearanceV126(Base) {
         actor.playerAppearanceVisualV126 = status;
         actor.playerActionVisualV127 = status.action;
         actor.playerLocomotionVisualV129 = status.locomotion;
+        actor.playerMotionVisualV188 = playerMotionVisualV188(render);
         actor.heldWeaponVisualV125 = null;
         actor.heldWeaponVisualV95 = null;
         return render.drawn ? render : null;
@@ -355,6 +369,7 @@ export function withPlayerAppearanceV126(Base) {
       actor.playerAppearanceVisualV126 = playerAppearanceStatusV126({ actor,
         bodyRig: readyBody, images: this.images, render });
       actor.playerLocomotionVisualV129 = actor.playerAppearanceVisualV126.locomotion;
+      actor.playerMotionVisualV188 = playerMotionVisualV188(render);
       actor.heldWeaponVisualV125 = null;
       return render.drawn ? render : null;
     }
@@ -377,6 +392,7 @@ export function withPlayerAppearanceV126(Base) {
       for (const actor of [this.player, this.coop].filter(Boolean)) {
         delete actor.playerTransitStateV128;
         delete actor.playerLocomotionStateV129;
+        delete actor.playerMotionStateV188;
         actor.playerTransitVisualV128 = null;
         actor.playerLocomotionVisualV129 = null;
         actor.playerTransitStateV128 = this.observePlayerTransitV128(actor);
@@ -396,6 +412,7 @@ export function withPlayerAppearanceV126(Base) {
         actor.playerLocomotionVisualV129 = null;
         delete actor.playerTransitStateV128;
         delete actor.playerLocomotionStateV129;
+        delete actor.playerMotionStateV188;
       }
     }
 

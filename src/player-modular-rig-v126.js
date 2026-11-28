@@ -13,6 +13,7 @@ import { getPlayerCostumeTorsoV165, getPlayerCostumeArmsV165,
 import { PLAYER_HUMAN_PROPORTIONS_V160, PLAYER_MODULAR_SOURCE_ANCHORS_V160 } from './player-human-proportions-v160.js';
 import { HADAL_PLAYER_ART_V188, HADAL_PLAYER_PARTS_V188, HADAL_PLAYER_RENDER_SLOTS_V188,
   hadalPlayerArtReadyV188 } from './hadal-player-art-v188.js';
+import { presentPlayerMotionBodyV188, playerEmptyHandSwingV188 } from './player-motion-v188.js';
 
 const freeze = value => {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -213,7 +214,8 @@ export function resolvePlayerModularRigV126({bodyRig,appearance,images}={}) {
   const upright=anatomical.family==='upright', headPart=PLAYER_MODULAR_RIG_PARTS_V126.head[upright?'upright':'forward'];
   const headScale=PLAYER_HUMAN_PROPORTIONS_V160.headAttachmentScale;
   const headMatrix=compose(m,attachment(headPart.neck,anatomical.neck,headScale,headScale,finite(anatomical.headAngle)));
-  const lean=Math.atan2(anatomical.neck.x-anatomical.waist.x,anatomical.waist.y-anatomical.neck.y);
+  // The pack follows the spine late (V188 presentation); zero without it.
+  const lean=Math.atan2(anatomical.neck.x-anatomical.waist.x,anatomical.waist.y-anatomical.neck.y)+finite(bodyRig.motionPackAngleV188);
   const layers=[];
   if(slots.back) {
     const colonialBack=getPlayerColonialBackV129(slots.back,bodyRig.facing);
@@ -306,8 +308,13 @@ export function createPlayerNeutralPoseV126(bodyRig) {
   // without observed locomotion keeps its neutral pose instead of inventing
   // a walk from its velocity or the wall clock.
   const sway=active?Math.sin((gait.phase-gait.presentationV136.duty/2)*Math.PI*2)*4*s*envelope:0;
-  const grip=point(bodyRig.shoulders.near.x+f*8*s+sway,bodyRig.shoulders.near.y+55*s);
-  const support=point(bodyRig.shoulders.far.x-f*8*s-sway,bodyRig.shoulders.far.y+55*s);
+  // With observed V188 motion each hand opposes the solved leg, travels
+  // further with speed and folds its forearm on the forward swing.
+  const swing=playerEmptyHandSwingV188(bodyRig);
+  const grip=swing?point(bodyRig.shoulders.near.x+f*8*s+swing.near.x,bodyRig.shoulders.near.y+55*s+swing.near.y)
+    :point(bodyRig.shoulders.near.x+f*8*s+sway,bodyRig.shoulders.near.y+55*s);
+  const support=swing?point(bodyRig.shoulders.far.x-f*8*s+swing.far.x,bodyRig.shoulders.far.y+55*s+swing.far.y)
+    :point(bodyRig.shoulders.far.x-f*8*s-sway,bodyRig.shoulders.far.y+55*s);
   return freeze({unarmed:true,visible:false,grip,support,serviceHand:support,translation:point(0,0)});
 }
 
@@ -340,9 +347,16 @@ function drawLayer(ctx,images,l) {
  * falls back before any draw, as does a missing image, never a half body.
  */
 export function drawPlayerModularRigV126(ctx,options={}) {
-  const resolved=resolvePlayerModularRigV126(options),bodyRig=options.bodyRig;
   const hasWeapon=options.weaponPose!=null,hasCallback=typeof options.drawWeapon==='function';
   const hasAction=options.handPose!=null;
+  // V188: the drawn torso, head, pack and shoulders may lean, twist and
+  // breathe around the belt. The weapon/action pose was resolved on the
+  // unchanged frame and stays where it is; the arms reach it from the drawn
+  // shoulders. Without an observed motion state this is the same object.
+  const bodyRig=presentPlayerMotionBodyV188(options.bodyRig,{pose:hasAction?options.handPose:hasWeapon?options.weaponPose:null,armed:hasWeapon});
+  // `bodyRig` in the result stays the authoritative frame shared with accepted
+  // shots; the drawn one is reported beside it.
+  const resolved={...resolvePlayerModularRigV126(bodyRig===options.bodyRig?options:{...options,bodyRig}),bodyRig:options.bodyRig};
   const invalidWeapon=hasWeapon!==hasCallback || hasWeapon && options.weaponPose.visible===false
     || hasAction && (hasWeapon || hasCallback);
   const reason=!resolved.eligible || !resolved.ready ? resolved.reason
@@ -384,6 +398,7 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   drawArm('near','fore');drawArm('far','hand');drawArm('near','hand');
   ctx.restore();
   return {...resolved,drawn:true,fallback:false,reason:null,fallbackReason:null,arms,layers,
+    motionV188:bodyRig.presentedV188||null,drawnBodyRigV188:bodyRig===options.bodyRig?null:bodyRig,
     sheetId:`player.echo9-marine.modular-v126.${bodyRig.atlas}`,frame:bodyRig.frame,
     facing:bodyRig.facing,pivot:bodyRig.pivot,unarmed:!hasWeapon,
     effectiveSlots:{...(resolved.effectiveSlots || resolved.requestedSlots)},hiddenBakedParts:['head','helmet','torso','arms','back']};
