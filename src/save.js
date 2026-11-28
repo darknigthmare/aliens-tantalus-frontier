@@ -1,7 +1,7 @@
 import { normalizeSeenWorldIdsV188 } from './insertion-cinematic-v188.js';
 import { createColonyV188, normalizeColonyV188 } from './colony-reconstruction-v188.js';
 import { createColonyMissionsV188, normalizeColonyMissionsV188 } from './colony-missions-v188.js';
-import { createTravelMessagesV188, normalizeTravelMessagesV188 } from './travel-messages-v188.js';
+import { createTravelMessagesV188, normalizeTravelMessagesV188, COCYTE_WORLD_ID_V188 } from './travel-messages-v188.js';
 // V188 spec 015: the interstellar voyage (confirmed jump, transit, ship log, arrival summary); additive field.
 import { createVoyageV188, normalizeVoyageV188 } from './voyage-v188.js';
 import { createStationV188, normalizeStationV188 } from './station-asphodele-v188.js';
@@ -378,7 +378,9 @@ export function createDefaultSave(profile = 1) {
       alerts: [],
       diplomacyWindows: {},
       jumpV116: null,
-      shipWorldIdV116: WORLDS[0].id,
+      // Owner decision 2026-11-28 (V-1): a new game starts in orbit above Cocyte, where the story opens.
+      // Additive: an older save keeps its own orbit (migrateSave reads it, or its worldId).
+      shipWorldIdV116: WORLDS.some(world => world.id === COCYTE_WORLD_ID_V188) ? COCYTE_WORLD_ID_V188 : WORLDS[0].id,
       resources: { credits: 3200, alloy: 80, fuel: 64, medical: 22, research: 0, pathogen: 0 }
     },
     strategy: createStrategyState(),
