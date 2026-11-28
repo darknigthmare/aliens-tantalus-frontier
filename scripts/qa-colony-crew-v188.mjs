@@ -8,6 +8,8 @@
 //   worldId / galaxy.shipWorldIdV116 = world-05-lethe, hub pose in the drop hangar.
 // Injections (declared): (1) the mission objective is completed by setting the
 // engine's objective state and calling `completeMission()` (no combat played);
+// (1b) C1 is a dedicated level since 2026-11-21: before (1), its phases are advanced to
+// extraction with the level's own `advanceColonyPhaseV188()`;
 // (2) the hub conversation's quest buttons are requested by dispatching the
 // existing `npc-dialogue-choices-v188` event for Sanaa Doyle / Tamsin Velez
 // instead of walking to them. Everything else is clicked or pressed.
@@ -20,6 +22,7 @@ import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { createDefaultSave } from '../src/save.js';
 import { CINEMATIC_IDS_V188 } from '../src/story-cinematics-v188.js';
+import { CREW_QUEST_IDS_V188 } from '../src/crew-quests-v188.js';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('/opt/node-tools/node_modules/playwright');
@@ -120,6 +123,10 @@ await shot('03-c1-mission');
 const completed = await page.evaluate(() => {
   const engine = globalThis.__ATF_GAME__;
   if (!engine?.mission) return { ok: false, reason: 'no mission' };
+  // Since the dedicated colony levels (2026-11-21), C1 completes only from its own extraction phase:
+  // the level's phases are advanced with its own method (declared injection, no combat played).
+  let advanced = 0;
+  while (engine.colonyLevelV188 && engine.colonyPhaseIdV188() !== 'extract' && engine.advanceColonyPhaseV188() && advanced < 8) advanced += 1;
   engine.objectiveState.complete = true; if (engine.objective) engine.objective.complete = true;
   const missing = engine.missingObjectiveRequirement?.();
   return { ok: engine.completeMission(), missing, template: engine.missionPlan?.templateId || null };
@@ -180,7 +187,8 @@ if (doyle?.some(entry => entry.id === 'ship-doyle')) {
 }
 await navigate('command'); await page.waitForTimeout(400); await closeDialogs();
 const quests = await page.locator('#crew-quests-v188').innerText();
-check('briefing-table quest list shows 16 quests with Doyle in progress', (quests.match(/^[■▣□]/gm) || []).length === 16 && /▣ Sanaa Doyle · Les sentinelles — en cours \(0\/2\)/.test(quests), quests.slice(0, 300));
+// The list holds every crew quest (16 until the Saison des Reines quests of 2026-11-23, now read from the module).
+check(`briefing-table quest list shows ${CREW_QUEST_IDS_V188.length} quests with Doyle in progress`, (quests.match(/^[■▣□]/gm) || []).length === CREW_QUEST_IDS_V188.length && /▣ Sanaa Doyle · Les sentinelles — en cours \(0\/2\)/.test(quests), quests.slice(0, 300));
 await page.locator('#crew-quests-v188').scrollIntoViewIfNeeded(); await shot('07-crew-quests', '#crew-quests-v188');
 
 // —— 5. A galactic jump: delayed messages in the existing alert log, FR then EN ——
