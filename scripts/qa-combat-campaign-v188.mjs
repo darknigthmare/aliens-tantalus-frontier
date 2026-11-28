@@ -53,12 +53,14 @@ const SQUAD_ENTRIES = [
 ];
 if (!only || only === 'squad') for (const [id, expected] of SQUAD_ENTRIES) {
   let snap;
-  try { snap = await launch(id); } catch (error) { check(`${id}: launched`, false, error.message); continue; }
+  try { snap = await launch(id); if (snap.status !== 'ready') snap = await launch(id); } // one retry: a busy machine can outlast the launcher's wait
+  catch (error) { check(`${id}: launched`, false, error.message); continue; }
   if (snap.status !== 'ready') { check(`${id}: launched`, false, snap); continue; }
-  await page.waitForTimeout(1500);
+  // The insertion descends for a few seconds: orders need the marine on a stable floor (V124 field-action rule).
+  await page.waitForFunction(() => { const engine = globalThis.__ATF_V51__.engine; return engine.player?.grounded && engine.mission?.elapsed > .5; }, null, { timeout: 60000 }).catch(() => {});
   const before = await page.evaluate(() => {
     const engine = globalThis.__ATF_V51__.engine;
-    return { campaign: engine.campaign?.id, doctrine: Boolean(engine.squadDoctrineV132), squad: (engine.squad || []).filter(member => member.alive).length,
+    return { campaign: engine.campaign?.id, doctrine: Boolean(engine.squadDoctrineV132), squad: (engine.squadActorsV132?.() || []).length,
       button: !document.getElementById('mission-squad-command-v132')?.hidden };
   });
   await blur(); await page.keyboard.press('KeyC'); await page.waitForTimeout(400);

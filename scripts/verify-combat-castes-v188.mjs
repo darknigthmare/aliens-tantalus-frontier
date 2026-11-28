@@ -210,18 +210,33 @@ test('production engine: a carrier releases real facehuggers one at a time, the 
   engine.stop();
 });
 
-test('production engine: the live cap holds, and a mission without a facehugger profile keeps the brood on the carrier', async () => {
+test('production engine: the live cap holds; the brood comes from the content catalogue when the mission did not select a facehugger; authored encounters keep it', async () => {
   const { engine, enemies } = await arena([CARRIER, CARRIER], [280, 340]);
   enemies.forEach(enemy => { enemy.speed = 0; });
   tick(engine, 30);
   assert.ok(engine.carrierBroodLiveV188() <= CASTE_BEHAVIORS_V188.carrier.maxLive, 'never more than four alive at once');
   assert.ok(engine.enemies.filter(enemy => enemy.carrierBroodV188).length >= 4);
   engine.stop();
+  // Injection: the mission's selected catalogue holds no facehugger (340 of the 368 campaigns that select a carrier).
   const bare = await arena([CARRIER], [300]);
   bare.engine.v52EnemyCatalog = []; bare.engine.objectiveEnemyCatalog = []; bare.enemies[0].speed = 0;
+  assert.equal(bare.engine.carrierBroodSourceV188()?.id, 'enemy-002-facehugger', 'the carrier’s own cargo, from content.js');
   tick(bare.engine, 8);
-  assert.equal(bare.engine.enemies.length, 1); assert.equal(bare.engine.carrierRemainingV188(bare.enemies[0]), 3);
+  assert.ok(bare.engine.enemies.some(enemy => enemy.carrierBroodV188), 'it still releases');
   bare.engine.stop();
+  // Injection: the same scene marked as a Forge playtest, an editor project, a hive-control mission.
+  // (The hive flag is only read by the source lookup here: a fake hive state would not run the hive update.)
+  const hive = await arena([CARRIER], [300]);
+  hive.engine.v52EnemyCatalog = []; hive.engine.objectiveEnemyCatalog = []; hive.engine.isHiveMissionV131 = () => true;
+  assert.equal(hive.engine.carrierBroodSourceV188(), null, 'hive-control mission'); delete hive.engine.isHiveMissionV131; hive.engine.stop();
+  for (const mark of [engine => { engine.forgeSessionV141 = { project: {} }; }, engine => { engine.editorProjectKind = 'mission'; }]) {
+    const authored = await arena([CARRIER], [300]);
+    authored.engine.v52EnemyCatalog = []; authored.engine.objectiveEnemyCatalog = []; authored.enemies[0].speed = 0; mark(authored.engine);
+    assert.equal(authored.engine.carrierBroodSourceV188(), null);
+    tick(authored.engine, 8);
+    assert.equal(authored.engine.enemies.length, 1); assert.equal(authored.engine.carrierRemainingV188(authored.enemies[0]), 3, 'authored encounters: the brood stays on its back');
+    authored.engine.stop();
+  }
 });
 
 test('drone: the marine’s lamp makes it back off from further away (« fuit la lumière »)', async () => {

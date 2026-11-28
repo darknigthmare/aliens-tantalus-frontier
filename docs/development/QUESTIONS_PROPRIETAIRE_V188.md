@@ -989,3 +989,45 @@ Le stock de départ (64) couvre exactement les 16 sorties de la ligne principale
 - **C.** Garder : le marché d'Asphodèle est la source prévue.
 
 Aucune de ces décisions ne certifie une fidélité « 1:1 ».
+
+## Combat de la campagne, lots A et B (2026-11-28) — valeurs par défaut appliquées et questions ouvertes
+
+Détail des règles et des valeurs : bible §56.21. Toutes les valeurs chiffrées sont **[PROPOSÉ]**.
+
+Réponses par défaut (« Recommandé ») appliquées en attendant une réponse :
+
+| Question | Défaut appliqué | Code |
+| --- | --- | --- |
+| 35 | Trois rôdeurs au plus gardent leur rythme dans une cale en profondeur ; les suivants prennent la file ordinaire | `PROWLER_HOLD_CAP_V188`, `src/mission-depth-v188.js` |
+| 40 | Bornes 50-150 % de la difficulté à la carte (vitesse 80-125 %) ; anciennes valeurs ramenées dans les bornes | `src/run-options-v188.js` |
+| 41 | −30 % de munitions trouvées en Horreur (−15 % en Histoire), sur les caisses et le butin, jamais sur le chargement de départ ; Action +20 % et un chargeur à chaque checkpoint | `REGISTER_RESOURCES_V188`, `src/mission-register-v188.js` |
+| 50 | Guerrier et cracheur spécialisés ; le porteur lâche aussi ses facehuggers | `src/caste-behaviors-v188.js` |
+| 56 | « Ressources rares » couvert par le réglage « munitions trouvées » (minimum 50 %) ; pas de réglage séparé | — |
+| 72 | Option « sans fausses alertes du détecteur » dans la difficulté à la carte | `src/run-options-runtime-v188.js` |
+
+Questions que seul le propriétaire peut trancher :
+
+### CB-1. Ordres d'escouade, entrées arrière et horde dans les chapitres d'histoire [PRODUCTION]
+Défaut appliqué : ordres ouverts dans l'Acte I (seul chapitre `special-*` avec des marines IA) ; entrées arrière par conduit et directeur de horde restent hors des chapitres `special-*`, qui gardent leurs rencontres écrites (décision du 2026-11-14).
+- **A.** Garder ainsi. **(Recommandé)**
+- **B.** Ouvrir aussi les entrées arrière dans l'Acte I.
+
+### CB-2. Drones au plafond dans les chapitres d'histoire [PLUS TARD]
+Défaut appliqué : Acte I seulement (registre Horreur), jamais au-dessus de la cale en profondeur.
+- **A.** Garder l'Acte I seul. **(Recommandé)**
+- **B.** Ajouter le Cocon noir (Acte IV).
+
+### CB-3. Facehuggers du porteur hors du catalogue de la mission [PRODUCTION]
+Défaut appliqué : le porteur lâche ses facehuggers même quand la sélection de rencontres de la mission n'en contient pas (c'est sa charge) ; jamais dans la Forge, l'éditeur ni les missions de ruche.
+- **A.** Garder. **(Recommandé)**
+- **B.** Seulement quand la mission a déjà des facehuggers (le porteur garderait sa charge dans 340 campagnes sur 368).
+
+### CB-4. Castes suivantes [PLUS TARD]
+Praetorian, Boiler et Crusher gardent leur IA de base.
+- **A.** Boiler ensuite (explosion au contact), puis Praetorian. **(Recommandé)**
+- **B.** Crusher ensuite.
+
+### CB-5. Origines 14 et 15 [PLUS TARD]
+Les missions n'ont pas d'objet « casier » et le M577 n'a pas de réparation jouable en mission. Adaptation appliquée : origine 14 ouvre sans chalumeau tous les accès verrouillés par outil ; origine 15 accélère la pose et le repli de la tourelle portative (+20 %) et les plans de réparation de terrain.
+- **A.** Garder ces adaptations jusqu'à l'ajout de casiers et d'une réparation du M577. **(Recommandé)**
+- **B.** Ajouter des casiers aux missions de colonie et de station.

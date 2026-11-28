@@ -158,7 +158,8 @@ function applyToggles() {
       }
     }
     if (t.reveal) for (const enemy of engine.enemies || []) if (enemy.alive) enemy.revealed = Math.max(enemy.revealed || 0, 1);
-    if (t.noSpawns) engine.enemies = (engine.enemies || []).filter(enemy => enemy.devRangeV188);
+    // Range targets stay, with the facehuggers a range Carrier releases (its own behaviour, src/caste-behaviors-v188.js).
+    if (t.noSpawns) engine.enemies = (engine.enemies || []).filter(enemy => enemy.devRangeV188 || String(enemy.carrierBroodV188 || '').startsWith('dev-range-'));
     if (t.noSpawns && engine.hordeDirectorV132) engine.hordeDirectorV132.phase = 'exhausted';
   }
   const hub = api.hubEngine;

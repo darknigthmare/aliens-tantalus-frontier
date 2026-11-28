@@ -757,3 +757,20 @@ Détail : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-
 | Petits défauts du parcours | Texte de l'objectif P-2 unifié, groupe de commandes du pupitre réellement masqué, conflit de profil affiché, boutons du verdict QZ-17 distincts | R1 (anciennes sauvegardes), Q4 (arme affichée au plan) |
 
 Vérifié dans Chromium sur le lanceur de développement (stockage isolé) : objectif et étoile de fin de prologue, ligne des sources au Commandement, panneau de saut, plaque et achat de l'Ithaca 37, réglage et bouton de pompe, pompe manuelle en mission (QZ-17), crise de l'Interlude selon le pont. Injections déclarées dans le rapport de livraison.
+
+## Combat de la campagne, lots A et B (2026-11-28)
+
+Détail : bible §56.21 ; défauts appliqués et questions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-28). Valeurs **[PROPOSÉ]**.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| Directeur de tension | Phases écrites de C1-C4, S1-S4, convoi de l'Acte III et tenue de l'Acte IV rythmées par le registre (0,5 / 0,8 / 1,2) ; pics et embuscades écrits inchangés | Chapitres QZ-17, QZ-18, C-12, Cocon noir : rencontres écrites (décision du 2026-11-14) |
+| Ressources du registre | Horreur −30 % trouvé (−15 % en Histoire), Action +20 % et ravitaillement par checkpoint ; affiché au panneau d'objectif | Mesure en test de jeu |
+| Difficulté à la carte | Bornes 50-150 %, option sans fausses alertes, alertes étendues aux vagues et phases écrites | — |
+| Faux échos | Portés par une ventilation, une porte ou une machine du niveau | — |
+| Castes | Guerrier (meute), cracheur sans contrat propre (ligne de tir), porteur (facehuggers réels), drone à la lampe ; drones au plafond dans l'Acte I ; `packBehavior` lu | Praetorian, Boiler, Crusher, chestburster ; **art non livré** de la portée du porteur (placeholder Canvas `caste-carrier-brood-v188`) |
+| Escouade | Ordres ouverts dans l'Acte I ; vérifiés accessibles dans C1-C4, S1-S4 et les deux missions à pied de l'Acte V | Entrées arrière et horde hors des chapitres `special-*` (CB-1) ; alliés armés de S4 (Q-S9-7) |
+| Règles de mission | `colony-a-abri` sans arme lourde (M41A remis, annoncé) ; convalescence des blessures graves appliquée ; trois rôdeurs au plus en cale | — |
+| Origines | 02 sur la vraie jauge de panique de C3 ; 13 rayon −30 % ; 14 et 15 par adaptation (pas de casier ni de réparation du M577 en mission) | CB-5 |
+
+Rien n'est déclaré « 1:1 » : sources citées et adaptations séparées dans le module `src/caste-behaviors-v188.js` et au §56.21. Hors lot : siège de C5, chasse de l'Interlude, missions validées du §5.9-§5.10 (lot C).

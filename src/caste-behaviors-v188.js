@@ -33,6 +33,7 @@
 // runtime (enemy-facehugger-combat-v65.js) drives them, this layer never does.
 
 import { isEnemyBatchCombatV66 } from './enemy-batch-combat-v66.js';
+import { ENEMIES } from './content.js';
 
 export const CASTE_BEHAVIORS_V188 = Object.freeze({
   schema: 188,
@@ -221,13 +222,18 @@ export function withCasteBehaviorsV188(Base) {
     // —— Carrier brood ——
     carrierRemainingV188(enemy) { return Math.max(0, CASTE_BEHAVIORS_V188.carrier.brood - finite(this.carrierReleasesV188?.[enemy?.id])); }
     carrierBroodLiveV188() { return (Array.isArray(this.enemies) ? this.enemies : []).filter(other => other.alive && other.carrierBroodV188).length; }
+    /** The facehugger profile a carrier releases. The mission's selected catalogue first; otherwise the content
+     * catalogue's own entry: the brood is the carrier's cargo, not a new encounter of the mission (the encounter
+     * selection keeps a facehugger with only 28 of the 368 campaigns that select a carrier, measured on content.js).
+     * Forge playtests, editor projects and hive-control missions keep their authored encounters: no extra actor. */
     carrierBroodSourceV188() {
       const id = CASTE_BEHAVIORS_V188.carrier.broodProfileId;
       for (const catalog of [this.v52EnemyCatalog, this.objectiveEnemyCatalog]) {
         const found = Array.isArray(catalog) ? catalog.find(entry => entry?.id === id) : null;
         if (found) return found;
       }
-      return null; // no admitted facehugger profile in this mission: the carrier keeps its brood
+      if (this.forgeSessionV141 || this.editorProjectKind || this.isHiveMissionV131?.()) return null;
+      return ENEMIES.find(entry => entry.id === id) || null; // no profile at all: the carrier keeps its brood
     }
     releaseCarrierBroodV188(carrier, reason = 'release') {
       const source = this.carrierBroodSourceV188(), rules = CASTE_BEHAVIORS_V188.carrier;

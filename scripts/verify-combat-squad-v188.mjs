@@ -1,8 +1,8 @@
 // V188 — campaign combat, lot B item 5: squad orders in the story chapters (bible §1.3 rule 6, §9.1).
-// Browser finding (Chromium, dev launcher, 2026-11-28, scripts/qa-combat-campaign-v188.mjs): the orders dock was
-// reachable in C1-C4, S1-S4, act5-port-walls and act5-evacuation; it was hidden in Act I (QZ-17) although three AI
-// marines are deployed there. QZ-18, C-12 and the Black Cocoon deploy no squad (solo by their sheet); the Act III
-// convoy and the two Act V race missions are vehicle scenes without a squad.
+// Before this lot the V132 guard refused every `special-*` id, Act I (QZ-17) included although three AI marines are
+// deployed there; C1-C4, S1-S4 and Act V ids were already admitted. Browser check after the change (Chromium, dev
+// launcher, 2026-11-28, scripts/qa-combat-campaign-v188.mjs): orders applied in Act I, C1-C4, S1-S4, act5-port-walls and
+// act5-evacuation; no dock in QZ-18, C-12, the Black Cocoon (solo by their sheet) and the two Act V race missions.
 // Fixtures: production GameEngine in Node (engine-host-v188.mjs); the crew is the default save's first four members.
 import test from 'node:test';
 import assert from 'node:assert/strict';

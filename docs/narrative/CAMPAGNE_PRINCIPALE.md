@@ -4778,7 +4778,7 @@ Les lots 2 à 6 modifient la sauvegarde : chacun demande la levée de protection
 | P0-3 | Emplacements musicaux alerte, boss, fins et retour au calme, avec leurs points d'accroche | §53.2, §55.7 | Fait (V188) : emplacements et accroches, `ending` compris ; morceaux Flow attendus du propriétaire |
 | P0-4 | Écran d'objectif toujours accessible, en mission comme au hub | §53.9 | Fait (V188) : pause et touche M, FR/EN |
 | P0-5 | Réglage du tir (recul, impact, réaction, son), mesuré avant et après sur une même scène | §53.3 | Fait (V188), mesuré avant/après ; ressenti à confirmer en test de jeu |
-| P0-6 | Directeur de tension piloté par le registre | §53.3, §55.7 | Fait (V188) |
+| P0-6 | Directeur de tension piloté par le registre | §53.3, §55.7 | Fait (V188) ; étendu le 2026-11-28 aux phases écrites de C1-C4, S1-S4, au convoi de l'Acte III et à la tenue de l'Acte IV, avec les multiplicateurs du registre (§56.21) |
 | P0-7 | Fausses alertes du détecteur de mouvement | §53.3, §14.5, §7.2 | Fait (V188) |
 | P0-8 | Registre de mission (champ de la fiche) et sauvegarde en mission selon le registre : terminaux et sauvegarde libre hors combat | §0.3, §55.3, §55.7 | Fait (V188) : terminal placeholder dessiné au checkpoint sécurisé ; art définitif à produire |
 
@@ -4786,10 +4786,10 @@ Les lots 2 à 6 modifient la sauvegarde : chacun demande la levée de protection
 
 | # | Tâche | Source | Statut |
 | --- | --- | --- | --- |
-| P1-1 | Comportements propres à chaque caste : plafond, contournement, fuite de la lumière, embuscade | §53.3 | Fait (V188) : drone (recul, plafond), rôdeur, embusqué |
+| P1-1 | Comportements propres à chaque caste : plafond, contournement, fuite de la lumière, embuscade | §53.3 | Partiel (V188) : drone (recul, lampe, plafond), rôdeur, embusqué ; guerrier (meute), cracheur sans contrat propre (ligne de tir) et porteur (facehuggers) le 2026-11-28 (§56.21). Restent : Praetorian, Boiler, Crusher, chestburster ; art du porteur chargé (placeholder Canvas) |
 | P1-2 | Mort définitive de l'équipage optionnelle, choisie à la création de la partie | §55.5 | Fait (V188) |
-| P1-3 | Origines d'Echo-9 : choix au créateur et capacités bornées | §2.4, §55.6 | Fait (V188) : 19 capacités raccordées, dont 03, 11 et 16 selon les propositions du §56.6 ; fil caviardé lié à Asphodèle |
-| P1-4 | Difficulté à la carte (`custom`) | §55.4 | Fait (V188) |
+| P1-3 | Origines d'Echo-9 : choix au créateur et capacités bornées | §2.4, §55.6 | Fait (V188) : 19 capacités raccordées, dont 03, 11 et 16 selon les propositions du §56.6 ; fil caviardé lié à Asphodèle. 02, 13, 14 et 15 raccordées à leur effet réel ou à l'adaptation la plus proche le 2026-11-28 (§56.21) |
+| P1-4 | Difficulté à la carte (`custom`) | §55.4 | Fait (V188) ; bornes 50-150 % (Q40 A), option « sans fausses alertes » (Q72 A) et fréquence des alertes étendue aux vagues et phases écrites le 2026-11-28 (§56.21) |
 | P1-5 | Accessibilité : mode daltonien, taille du texte, sous-titres des sons importants, remappage des commandes | §53.8 | Fait (V188) ; palette Canvas dédiée pour les signaux d'état (§56.10) |
 | P1-6 | Répliques réactives : mission ratée, colon mort, retour blessé | §53.6 | Fait (V188) : notification au retour et reprise au mess pendant 3 jours |
 
@@ -5242,6 +5242,41 @@ Les effets de neutralisation restent ceux du chapitre : un seul indice est coch�
 Le nom et la barre restent dans leur passage natif. Un éventuel avertissement résiduel conserve l'ellipse target inclinée à +0,18 radian, sans pointes royales ; cet état de compatibilité n'ajoute aucune attaque. Le corps neutralisé garde l'alpha natif 0,3 et la durée de 1,2 seconde, avec sa faible hauteur et les occultations possibles du monde. Les bornes de visibilité sont conservatrices et ne modifient ni collision, ni portée, ni ordre des acteurs.
 
 L'adulte, les gardes et les trois cibles locales disposent ainsi d'un habillage illustré. Cela ne définit pas les « trois castes reliées » de l'arc proposé, ne produit ni les ondes, ni la vibration collective CQ-05, ni les lieux ou rencontres étendus de TR-0. `complete-royal-cast` demeure ouverte, avec 21 opérations jouables, 19 partielles et deux effectives ; aucune déclaration canonique n'est promue. Les [sources et choix de création](../development/QUEEN_MOTHER_CHOIR_ART_PROVENANCE_20261117.json), la [planche intégrée](../development/QUEEN_MOTHER_CHOIR_ART_OVERVIEW_20261117.png) et la [QA](../development/QUEEN_MOTHER_CHOIR_ART_QA_20261117.md) distinguent les prototypes de placement, les événements natifs, les rendus observés et leurs limites.
+
+### 56.21 Combat de la campagne : registre, castes, escouade, règles de mission (V188, 2026-11-28) — [PROPOSÉ]
+
+Lot « combat de la campagne » (hors Xeno Trials). Toutes les valeurs sont inventées par le projet et réglables après les tests de jeu ; aucune ne vient d'une source franchise. Les réponses par défaut appliquées sont listées dans `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-28).
+
+**Le registre pilote le combat (lot A).**
+
+- Directeur de tension (`src/tension-director-v188.js`) : les phases écrites de C1-C4, S1-S4, la route du convoi de l'Acte III et la tenue de l'Acte IV passent par la montée, le pic et la relâche du §56.4, comme les vagues génériques ; les multiplicateurs 0,5 / 0,8 / 1,2 règlent l'intervalle entre deux apparitions. Les pics et embuscades écrits (plans `scripted`) restent tels quels. QZ-17, QZ-18, C-12 et le Cocon noir gardent leurs rencontres écrites (décision du 2026-11-14, §56.4).
+- Ressources du registre (§0.3, Q41 A) : munitions trouvées (caisses et butin) **−30 %** en Horreur (**−15 %** en difficulté Histoire) ; **+20 %** en Action et **un chargeur** de ravitaillement à chaque nouveau checkpoint de phase. Le chargement de départ n'est jamais touché. La règle est affichée dans le panneau d'objectif et annoncée à l'insertion.
+- Difficulté à la carte : bornes **50-150 %** (vitesse 80-125 %), valeurs enregistrées ramenées dans les bornes ; la fréquence des alertes règle les faux échos, les vagues et le rythme des phases écrites ; option « sans fausses alertes du détecteur ».
+- Faux échos : portés par une ventilation, une porte ou une machine réelle du niveau dans la bande de 300-600 px, sinon placés vers la plus proche.
+
+**Castes (lot B, Q50 A).** Admissibilité vérifiée avant toute logique commune : boss et acteurs de horde jamais ; contrats spécialisés respectés (le Spitter exact `enemy-010-spitter` garde son contrat de 180-480 px, les facehuggers gardent leur runtime V65). Couche : `src/caste-behaviors-v188.js`, sous les salles en profondeur et au-dessus de la zone sûre d'insertion (la grâce de 4 s retient aussi ces mouvements).
+
+| Caste | Documenté par la source | Adaptation du projet [PROPOSÉ] | À définir |
+| --- | --- | --- | --- |
+| Guerrier (`packBehavior: pressure-coordination`) | *Aliens* (1986) : les guerriers attaquent en groupe, de plusieurs côtés, et continuent quand d'autres tombent | Quand un guerrier frappe ou est touché, ses compagnons à moins de **520 px** sur le même sol foncent **0,8 s** (pas ×**1,35**) ; **4 s** entre deux élans | Contournement par les conduits (les entrées arrière V130 existent déjà) |
+| Cracheur (sans contrat propre, ex. Reef Spitter) | *Aliens: Colonial Marines* (2013), *Aliens: Fireteam Elite* (2021) : caste qui crache l'acide à distance et évite le contact | Tient sa ligne à la portée préférée du registre (**290 px**) et recule sous **150 px** (au plus **1,2 s**, puis **2,5 s** avant un nouveau recul) | Flaque d'acide d'un crachat manqué |
+| Porteur (Carrier, profil `guardian`) | *Aliens versus Predator: Extinction* (2003) : caste de transport qui porte des facehuggers sur le dos et les lance vers les hôtes | Porte **3** facehuggers ; en lâche un toutes les **6 s** (premier après **1,5 s** d'alerte) entre **150 et 420 px** ; **2** au plus tombent à sa mort ; **4** vivants au plus ; jamais pendant la grâce d'insertion ; décompte conservé en reprise | Art définitif de la portée sur le dos (placeholder Canvas `caste-carrier-brood-v188`) |
+| Drone | *Alien* (1979), *Aliens* (1986) : plafonds et conduits | Recule devant l'arme pointée (**240 px**), de plus loin lampe allumée (×**1,5**) ; un drone sur trois au plafond sous une plateforme réelle à **200-420 px** | — |
+
+Les facehuggers lâchés sont de vrais acteurs `enemy-002-facehugger` : le catalogue de la mission d'abord, sinon l'entrée du catalogue du jeu (c'est la charge du porteur, pas une nouvelle rencontre ; la sélection de rencontres ne garde un facehugger qu'avec 28 des 368 campagnes qui sélectionnent un porteur). Les essais de la Forge, les projets d'éditeur et les missions de contrôle de ruche n'en ajoutent jamais. `packBehavior` a désormais un lecteur déclaré pour chaque valeur (`PACK_BEHAVIORS_V188`). Drones au plafond dans les chapitres d'histoire : **Acte I (QZ-17)** seulement (registre Horreur, « peu de combats, beaucoup de signes ») ; jamais au-dessus de la cale en profondeur. Praetorian, Boiler et Crusher gardent leur IA de base.
+
+**Escouade dans les chapitres (lot B).** Les identifiants de C1-C4, S1-S4 et de l'Acte V ne commencent pas par `special-` : le garde V132 (`src/squad-doctrine-v132.js`) les admettait déjà, et il refusait l'Acte I alors que trois marines IA y sont déployés. Les ordres sont ouverts dans l'Acte I (`SQUAD_STORY_CHAPTERS_V188`). Vérifié dans Chromium (`scripts/qa-combat-campaign-v188.mjs`, touche C puis « Tenir la position » cliqué) : ordres appliqués dans l'Acte I, C1-C4, S1-S4, `act5-port-walls` et `act5-evacuation` ; aucun panneau dans QZ-18, C-12, le Cocon noir, `act5-last-run` et `act5-depot-queen`. Le convoi de l'Acte III n'a pas pu être ouvert par le lanceur de développement (attente expirée, non vérifié dans le navigateur). QZ-18, C-12 et le Cocon noir sont solo par leur fiche ; le convoi de l'Acte III et la course de l'Acte V sont des scènes de véhicule. Les entrées arrière par conduit et le directeur de horde restent hors des chapitres `special-*` : ils y changeraient les rencontres écrites.
+
+**Règles de mission et origines (lot B).**
+
+- `colony-a-abri` : « pas d'arme lourde au milieu des civils » appliqué. Une arme lourde (smartgun, lance-flammes, lanceurs, tourelle, armatures lourdes, lue sur l'arme et non sur l'étiquette `heavy` générée) reste à bord ; le fusil M41A de dotation est remis, c'est annoncé au plan d'opération et à l'insertion ; la sauvegarde n'est pas touchée.
+- Blessure grave (§55.5) : `convalescenceUntilDay` est lu ; soins et rotation ne rendent plus le membre actif avant ce jour (**3 jours** de jeu) ; l'horloge stratégique le libère ensuite s'il est soigné.
+- Cales en profondeur (Q35 A) : **trois** rôdeurs au plus gardent leur propre rythme ; les autres prennent la file ordinaire (un seul au corps à corps, les autres à 150 px).
+- Origine 02 : la montée de la jauge de panique réelle de C3 est **25 %** plus lente (la décrue ne change pas). Origine 13 : faux échos identifiés et rayon **−30 %**. Origine 14 : adaptation, les missions n'ont pas encore d'objet « casier » ; tous les accès verrouillés par outil (grilles de conduit) s'ouvrent sans chalumeau. Origine 15 : adaptation, pose et repli de la tourelle portative **20 %** plus rapides, en plus des plans de réparation de terrain ; le M577 n'a pas encore de réparation jouable en mission.
+
+Tests : `scripts/verify-combat-register-v188.mjs`, `scripts/verify-combat-castes-v188.mjs`, `scripts/verify-combat-squad-v188.mjs`, `scripts/verify-combat-rules-v188.mjs` ; QA navigateur `scripts/qa-combat-campaign-v188.mjs`. Lanceur de développement : le stand de tir propose le Reef Spitter comme cible ; un porteur du stand y lâche ses facehuggers.
+
+Reste à faire : siège dédié de C5, chasse de l'Interlude, missions principales validées du §5.9-§5.10 (lot C) ; castes restantes ; alliés armés de S4 (Q-S9-7).
 
 ---
 
