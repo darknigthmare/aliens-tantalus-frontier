@@ -219,6 +219,18 @@ const deaconHeavyFramesV232 = atlasFramesV232('deacon-heavy', [
   ['contact', [73, 557, 986, 1016], 470, 982],
   ['recovery', [135, 1053, 922, 1482], 500, 1477]
 ]);
+const atlasFramesV233 = (name, entries) => Object.freeze(entries.map(([phase, bounds, rootX, rootY]) =>
+  Object.freeze({ ...poseFrame([phase, `/assets/openai/xeno-trials-v233/characters/${name}-atlas-v233.png`, bounds, rootX]), rootY })));
+const neomorphLightFramesV233 = atlasFramesV233('neomorph-light', [
+  ['windup', [23, 21, 986, 544], 530, 466],
+  ['contact', [79, 549, 988, 1002], 515, 947],
+  ['recovery', [57, 1004, 922, 1518], 520, 1450]
+]);
+const neomorphHeavyFramesV233 = atlasFramesV233('neomorph-heavy', [
+  ['windup', [25, 23, 884, 578], 500, 464],
+  ['contact', [39, 579, 968, 1036], 510, 943],
+  ['recovery', [33, 1037, 954, 1527], 510, 1450]
+]);
 const pantherSource = ['pose-v94-kenner-panther', '/assets/openai/sprites/static-enemy-v94/kenner-panther-neca.png',
   '575f23d532b10eb34f2dd0df9e8a860e1511cdecf4e7ab20eb5fa7742acc549c', 1310, 1201];
 const arachnoidSource = ['castes-game_avp_capcom_arachnoid', artPath,
@@ -259,6 +271,8 @@ const bigChapSourceV232 = ['v209-big-chap', '/assets/openai/sprites/normalized/e
   'fcbe7d2625a8878afc5d91fc34636d27f8ac6f4f40ed34bebf052a5883ccd9fb', 256, 256];
 const deaconSourceV232 = ['castes-film_deacon_2012', '/assets/user/castes-v87/film_deacon_2012.png',
   '6788ba772edfcb4b7989b1fa55606670c610a9fec74230316b5e36c906048853', 1536, 1024];
+const neomorphSourceV233 = ['castes-film_neomorph_2017', '/assets/user/castes-v87/film_neomorph_2017.png',
+  '0b1670263a48fb16f17e83adc3a3608eacba9f1f146818466e99f9cf1d4c1f84', 1536, 1024];
 
 const groundedActions = Object.freeze([
   ['panther', {
@@ -464,6 +478,18 @@ const groundedActions = Object.freeze([
     id: 'deacon-heavy-v232', action: 'heavy', revision: 232, animation: 'painted-deacon-heavy-poses-v232',
     source: deaconSourceV232, textureWidth: 1024, textureHeight: 1536, density: 984 / 434,
     frames: deaconHeavyFramesV232, limitations: ['three-painted-poses', 'measured-toe-anchor', 'project-adaptation']
+  }],
+  ['mire-v209-neomorph', {
+    id: 'neomorph-light-v233', action: 'light', revision: 233, animation: 'painted-neomorph-light-poses-v233',
+    source: neomorphSourceV233, sourceRectV233: Object.freeze([0, 0, 1536, 1024]),
+    textureWidth: 1024, textureHeight: 1536, density: 916 / 366,
+    frames: neomorphLightFramesV233, limitations: ['three-painted-poses', 'measured-toe-anchor', 'project-adaptation']
+  }],
+  ['mire-v209-neomorph', {
+    id: 'neomorph-heavy-v233', action: 'heavy', revision: 233, animation: 'painted-neomorph-heavy-poses-v233',
+    source: neomorphSourceV233, sourceRectV233: Object.freeze([0, 0, 1536, 1024]),
+    textureWidth: 1024, textureHeight: 1536, density: 916 / 360,
+    frames: neomorphHeavyFramesV233, limitations: ['three-painted-poses', 'measured-toe-anchor', 'project-adaptation']
   }]
 ].map(([fighterId, entry]) => Object.freeze({ ...entry, fighterId, source: Object.freeze(entry.source), limitations: Object.freeze(entry.limitations),
   paths: Object.freeze([...new Set(entry.frames.filter(Boolean).map(frame => frame.path))]) })));
@@ -482,10 +508,13 @@ export function getXenoTrialsGroundedPaintedActionsV223(fighter, art) {
     if (entry.fighterId !== fighter.id || (entry.variant ?? null) !== (fighter.variant ?? null)
       || entry.variant && entry.variant !== art.visualStateV95) return false;
     const [profileId, path, sha256, width, height, sourceFacing = 1] = entry.source;
+    const sourceRectV233 = Object.hasOwn(art, 'sourceRectV209') ? art.sourceRectV209 : [0, 0, width, height];
     return art.profileId === profileId && art.path === path && sourceHash === sha256 && art.sourceFacing === sourceFacing
       && art.sourceWidth === width && art.sourceHeight === height
       && (!entry.sourceRectV232 || Array.isArray(art.sourceRectV209) && art.sourceRectV209.length === 4
-        && entry.sourceRectV232.every((value, index) => value === art.sourceRectV209[index]));
+        && entry.sourceRectV232.every((value, index) => value === art.sourceRectV209[index]))
+      && (!entry.sourceRectV233 || Array.isArray(sourceRectV233) && sourceRectV233.length === 4
+        && entry.sourceRectV233.every((value, index) => value === sourceRectV233[index]));
   });
 }
 

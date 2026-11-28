@@ -1,3 +1,4 @@
+import { validateXenoTrialsAssistProfilesV233 } from './xeno-trials-assist-profiles-v233.js';
 import { XENO_TRIALS_FIGHTERS_V96, XENO_TRIALS_STAGES_V96, XENO_TRIALS_FACTIONS_V96 } from './xeno-trials-data-v96.js';
 import { createXenoTrialsMatchV96, stepXenoTrialsMatchV96, nextXenoTrialsRoundV96,
   setXenoTrialsPausedV96, releaseXenoTrialsControlsV150, getXenoTrialsSnapshotV96 } from './xeno-trials-engine-v96.js';
@@ -16,7 +17,7 @@ export const XENO_TRIALS_REPLAY_LIMITS_V232 = Object.freeze({
 // SHA-256 of the sorted, transitive ES-module source closure of the native
 // engine. The verifier can refresh this line with --update-source-hash after a
 // deliberate engine change; older source identities are never played silently.
-export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '8e98772f1c698e8079e7c9a869df8cb6014e57aad77f4854b0b3b93861b20f5f';
+export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = 'e06c2799543d1ed845b3a339d579f3ca1583ccd0f03798f05c446f6f8fc62490';
 export const XENO_TRIALS_REPLAY_ACTIONS_V232 = Object.freeze([
   'left', 'right', 'jump', 'guard', 'light', 'heavy', 'special', 'super',
   'crouch', 'evade', 'antiAir', 'parry', 'signature2', 'signature3', 'tag', 'assist', 'interact',
@@ -91,7 +92,12 @@ function validMember(member) {
   return definition.variants.length ? definition.variants.includes(member.variant) : member.variant === null;
 }
 function validExhibition(value) {
-  if (!keys(value, ['mode', 'assists', 'controls', 'playerTeam', 'opponentTeam']) || !['duel', 'tag'].includes(value.mode)
+  const optional = ['assistProfilesV233', 'clashV233'].filter(key => Object.hasOwn(value || {}, key));
+  if (Object.hasOwn(value || {}, 'assistProfilesV233') && (value.mode !== 'tag' || value.assists !== true
+    || !validateXenoTrialsAssistProfilesV233(value.assistProfilesV233))) return false;
+  if (Object.hasOwn(value || {}, 'clashV233') && (!keys(value.clashV233, ['mode'])
+    || !['timing', 'auto'].includes(value.clashV233.mode))) return false;
+  if (!keys(value, ['mode', 'assists', 'controls', 'playerTeam', 'opponentTeam', ...optional]) || !['duel', 'tag'].includes(value.mode)
     || typeof value.assists !== 'boolean' || value.mode === 'duel' && value.assists || !['cpu', 'local'].includes(value.controls)) return false;
   const count = value.mode === 'tag' ? 2 : 1;
   return [value.playerTeam, value.opponentTeam].every(team => Array.isArray(team) && team.length === count && team.every(validMember));

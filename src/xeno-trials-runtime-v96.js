@@ -1,3 +1,5 @@
+import { getXenoTrialsClashViewV233 } from './xeno-trials-clash-v233.js';
+import { drawXenoTrialsClashV233, getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';
 import { createXenoTrialsLocalInputV232 } from './xeno-trials-local-input-v232.js';
 import { getXenoTrialsTagViewV232 } from './xeno-trials-tag-v232.js';
 import { getXenoTrialsAssistViewV232, getXenoTrialsAssistActorsV232 } from './xeno-trials-assists-v232.js';
@@ -242,6 +244,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   let operationSceneV203 = null;
   let operationSceneV204 = null;
   const snapshot = () => ({ ...getXenoTrialsSnapshotV96(match), presentation: presentationView(),
+    ...(match.clashV233 ? { clashViewV233: getXenoTrialsClashViewV233(match) } : {}),
     ...(exhibitionV232 ? { exhibitionViewV232: { format: exhibitionV232.mode, controls: exhibitionV232.controls,
       tag: getXenoTrialsTagViewV232(match), assists: getXenoTrialsAssistViewV232(match),
       local: localInputV232?.view() || null } } : {}),
@@ -970,6 +973,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     } else if (showPresentation && ['countdown', 'fight'].includes(intro.phase)) {
       text(intro.countdown ? String(intro.countdown) : 'COMBAT', 500, 235, 54, '#efe8cb', 'center');
     }
+    drawXenoTrialsClashV233(context, getXenoTrialsClashViewV233(match), { language: currentLanguageV185() });
     const resultHeading = match.result?.winner === 'player' ? 'VICTOIRE' : match.result?.winner === 'opponent' ? 'DÉFAITE' : 'ÉGALITÉ';
     if (match.result && outroPlaying() && !isPaused()) {
       context.fillStyle = '#061019df'; context.fillRect(360, 481, 280, 41);
@@ -1126,7 +1130,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
         if (!bounds.width || !bounds.height) return;
         const column = clamp(Math.floor(4 * (event.clientX - bounds.left) / bounds.width), 0, 3);
         const row = clamp(Math.floor(4 * (event.clientY - bounds.top) / bounds.height), 0, 3);
-        heldPointers.set(event.pointerId, XENO_TRIALS_TOUCH_ZONES_V217[row * 4 + column]);
+        heldPointers.set(event.pointerId, getXenoTrialsTouchZonesV233(match.config, XENO_TRIALS_TOUCH_ZONES_V217)[row * 4 + column]);
       };
       listen(canvas, 'pointerdown', event => {
         if (event.pointerType !== 'touch' || !acceptsControls()) return;

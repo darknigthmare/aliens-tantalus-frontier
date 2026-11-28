@@ -73,7 +73,8 @@ test('four exact native PNGs contain twelve complete isolated alpha crops and me
   ]);
   await verifyXenoPoseAdmissionsV209(new URL('../', import.meta.url).pathname);
   assert.deepEqual(assets().filter(path => path.startsWith(folder)), manifest.files.map(entry => entry.path));
-  const legacyPaths = assets().filter(path => !path.startsWith(folder));
+  const legacyPaths = assets().filter(path => !path.startsWith(folder)
+    && !path.startsWith('/assets/openai/xeno-trials-v233/characters/'));
   assert.equal(legacyPaths.length, 86);
   assert.equal(hash(JSON.stringify(legacyPaths)), 'bab606532f02d1edb3cb162763d032ba9ada8e9bfe606f33af7071e0e44d8971');
   for (const entry of manifest.files) {

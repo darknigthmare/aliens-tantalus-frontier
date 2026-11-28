@@ -1,6 +1,6 @@
-import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V232 as branch,
-  XENO_TRIALS_CHARACTER_ROUTES_V232,
-  resolveXenoTrialsCharacterRouteChapterV232 } from './xeno-trials-character-routes-v232.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V233 as branch,
+  XENO_TRIALS_CHARACTER_ROUTES_V233,
+  resolveXenoTrialsCharacterRouteChapterV233 } from './xeno-trials-character-routes-v233.js';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
@@ -35,7 +35,7 @@ export function routeRuleTextV231(french, language) {
 export function canUseXenoTrialsCharacterRouteFighterV231(state, id, activity) {
   if (state?.unlocked?.includes(id)) return true;
   if (activity?.branch !== branch) return false;
-  const chapter = resolveXenoTrialsCharacterRouteChapterV232(activity.id, state?.modesV119);
+  const chapter = resolveXenoTrialsCharacterRouteChapterV233(activity.id, state?.modesV119);
   return Boolean(chapter && chapter.forcedPlayerId === id && activity.forcedPlayerId === id);
 }
 
@@ -43,7 +43,7 @@ export function renderXenoTrialsCharacterRouteStoryV231(view, language = 'fr', i
   if (!view) return '';
   const english = language === 'en';
   const text = key => escape(routeTextV231(view, key, language));
-  const route = XENO_TRIALS_CHARACTER_ROUTES_V232.find(entry => entry.id === view.id);
+  const route = XENO_TRIALS_CHARACTER_ROUTES_V233.find(entry => entry.id === view.id);
   const specimen = escape(route ? routeTextV231(route, 'label', language).split(' · ')[0] : english ? 'Specimen' : 'Spécimen');
   const logs = view.chapters.filter(chapter => chapter.cleared).map(chapter =>
     `<li><strong>${escape(routeTextV231(chapter, 'act', language))}</strong><p>${escape(routeTextV231(chapter, 'event', language))}</p></li>`).join('');

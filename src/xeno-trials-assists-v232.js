@@ -8,10 +8,11 @@ import { clearXenoTrialsMovePoseV207, XENO_TRIALS_MOVE_CONTROLS_V207 } from './x
 import { clearXenoTrialsMovementV210 } from './xeno-trials-movement-v210.js';
 import { clearXenoTrialsGroundRecoveryV211 } from './xeno-trials-defense-v211.js';
 import { clearXenoTrialsParryV208, isXenoTrialsParryingV208 } from './xeno-trials-defense-v208.js';
+import { getXenoTrialsAssistProfileV233 } from './xeno-trials-assist-profiles-v233.js';
 
 /** A MIRE exhibition rule, not a canonical ability or an additional fighter.
- * A reserve member enters once, performs its existing grounded light, and
- * withdraws. The engine supplies the SAME stepping/contact/impact algorithms
+ * A reserve member enters once, performs its existing grounded light (or its
+ * preselected native V233 profile), and withdraws. The engine supplies the SAME stepping/contact/impact algorithms
  * used by active fighters. This module never computes or deducts hit damage.
  * All durations below are simulation steps at the native 120 Hz. */
 export const XENO_TRIALS_ASSISTS_V232 = Object.freeze({
@@ -34,6 +35,9 @@ const actorOf = (match, side) => {
   const deployment = match?.assistsV232?.sides?.[side]?.deployment;
   return deployment ? teamOf(match, side)?.members?.[deployment.memberIndex] || null : null;
 };
+const profileOf = (match, side, actor) => getXenoTrialsAssistProfileV233(match, side,
+  actor ? getXenoTrialsFighterV96(actor.id) : null);
+const limitsOf = (match, side, actor) => ({ ...XENO_TRIALS_ASSISTS_V232, ...profileOf(match, side, actor) });
 const isExhibition = match => match?.config?.exhibitionV232?.mode === 'tag'
   && match.config.exhibitionV232.assists === true && Boolean(match.tagV232)
   && !match.config.activityV119 && !match.hordeV180 && !match.operationV188
@@ -83,16 +87,21 @@ export function resetXenoTrialsAssistsV232(match) {
 export function getXenoTrialsAssistReadinessV232(match, side) {
   const state = match?.assistsV232?.sides?.[side], team = teamOf(match, side);
   const owner = activeOf(match, side), reserve = team?.members?.[1 - team.activeIndex];
-  const meter = getXenoTrialsSuperMeterV148(owner), limits = XENO_TRIALS_ASSISTS_V232;
+  const profile = profileOf(match, side, reserve);
+  const meter = getXenoTrialsSuperMeterV148(owner), limits = limitsOf(match, side, reserve);
   const answer = reason => ({ supported: isExhibition(match) && Boolean(state), ready: reason === null,
     reason, meter, meterCost: limits.meterCost, cooldownTicks: state?.cooldown || 0,
     reserveId: reserve?.id || null, reserveHp: reserve?.hp ?? 0,
     ownerInstanceId: owner?.instanceIdV232 || null,
-    reserveInstanceId: reserve?.instanceIdV232 || null });
+    reserveInstanceId: reserve?.instanceIdV232 || null,
+    ...(profile ? { profileV233: profile.id, attackKindV233: profile.attackKind,
+      eligibleV233: profile.eligible, staminaCostV233: profile.staminaCost,
+      profileCooldownTicksV233: profile.cooldownTicks } : {}) });
   if (!isExhibition(match) || !state || team?.members?.length !== 2) return answer('unavailable');
   if (match.paused || match.phase !== 'active' || match.presentation?.blocksSimulation) return answer('inactive');
   if (!owner || owner.hp <= 0 || !activeOf(match, opposite(side))?.hp) return answer('inactive');
   if (!reserve || reserve.hp <= 0) return answer('reserve-ko');
+  if (profile && !profile.eligible) return answer('profile-unavailable');
   if (state.deployment || team.transition || team.cooldown > 0) return answer('team-busy');
   if (state.cooldown > 0) return answer('cooldown');
   if (owner.attack || owner.guard || owner.stun > 0 || owner.y !== 0 || owner.vy !== 0
@@ -101,8 +110,13 @@ export function getXenoTrialsAssistReadinessV232(match, side) {
     || match.grappleV153) return answer('busy');
   if (reserve.stun > 0 || reserve.attack || reserve.y !== 0 || reserve.vy !== 0) return answer('reserve-busy');
   if (meter < limits.meterCost) return answer('meter');
-  const light = getXenoTrialsAttackV147(getXenoTrialsFighterV96(reserve.id), 'light', XENO_TRIALS_ATTACKS_V96.light);
-  if (!light || reserve.stamina < light.cost) return answer('stamina');
+  const attack = getXenoTrialsAttackV147(getXenoTrialsFighterV96(reserve.id), limits.attackKind, XENO_TRIALS_ATTACKS_V96[limits.attackKind]);
+  if (!attack || reserve.stamina < attack.cost) return answer('stamina');
+  if (profile?.attackKind === 'special') {
+    if (reserve.specialCooldown > 0) return answer('special-cooldown');
+    const rules = match.config.rulesV119;
+    if (rules?.noSpecial || match.config.roundSeconds - match.timeRemaining < (rules?.specialLockSeconds || 0)) return answer('special-restricted');
+  }
   return answer(null);
 }
 
@@ -137,8 +151,11 @@ function finish(match, side, reason, native) {
     ownerInstanceId: deployment.ownerInstanceId, bornTick: deployment.bornTick,
     endedTick: match.tick, attackId: deployment.attackId || null,
     damage: deployment.damage, receivedDamage: deployment.receivedDamage,
-    hp: actor?.hp ?? 0, meterSpent: XENO_TRIALS_ASSISTS_V232.meterCost };
+    hp: actor?.hp ?? 0, meterSpent: deployment.profileV233?.meterCost ?? XENO_TRIALS_ASSISTS_V232.meterCost,
+    ...(deployment.profileV233 ? { profileV233: deployment.profileV233.id,
+      attackKindV233: deployment.profileV233.attackKind } : {}) };
   emit(match, native, 'assist-end-v232', { ...state.lastReceipt });
+  if (deployment.profileV233) native?.retireAssist?.(deployment.instanceId);
   if (actor) { clearPose(actor); delete actor.assistV232; }
   state.deployment = null;
 }
@@ -160,9 +177,10 @@ export function cancelXenoTrialsAssistsV232(match, reason = 'cancelled', native)
   return changed;
 }
 function start(match, side, native) {
-  const limits = XENO_TRIALS_ASSISTS_V232, state = match.assistsV232.sides[side];
+  const state = match.assistsV232.sides[side];
   const team = teamOf(match, side), owner = activeOf(match, side), memberIndex = 1 - team.activeIndex;
   const actor = team.members[memberIndex], direction = owner.facing < 0 ? -1 : 1;
+  const profile = profileOf(match, side, actor), limits = limitsOf(match, side, actor);
   const arena = native?.arena || XENO_TRIALS_ARENA_V105;
   const origin = clamp(owner.x - direction * limits.retreatDistance, arena.left, arena.right);
   const destination = clamp(owner.x + direction * limits.entryAdvance, arena.left, arena.right);
@@ -176,14 +194,17 @@ function start(match, side, native) {
   state.deployment = { instanceId, memberIndex, memberInstanceId: actor.instanceIdV232,
     ownerInstanceId: owner.instanceIdV232, bornTick: match.tick, stage: 'entry', stageTicks: 0,
     ticks: 0, direction, origin, travel, attackId: null, contact: false, interrupted: false,
-    damage: 0, receivedDamage: 0, observed: observe(actor), eventAfter: match.serial };
+    damage: 0, receivedDamage: 0, observed: observe(actor), eventAfter: match.serial,
+    ...(profile ? { profileV233: profile } : {}) };
   actor.assistV232 = { instanceId, side, ownerInstanceId: owner.instanceIdV232,
     memberInstanceId: actor.instanceIdV232, memberIndex, bornTick: match.tick,
-    stage: 'entry', stageTicks: 0, ticks: 0, attackKind: 'light',
+    stage: 'entry', stageTicks: 0, ticks: 0, attackKind: limits.attackKind,
+    ...(profile ? { profileV233: profile.id } : {}),
     evidence: limits.evidence, canonExact: false };
   emit(match, native, 'assist-start-v232', { side, instanceId, memberInstanceId: actor.instanceIdV232,
     ownerInstanceId: owner.instanceIdV232, fighterId: actor.id, meterBefore,
-    meterAfter: owner.superMeterV148, meterCost: limits.meterCost, cooldownTicks: state.cooldown });
+    meterAfter: owner.superMeterV148, meterCost: limits.meterCost, cooldownTicks: state.cooldown,
+    ...(profile ? { profileV233: profile.id, attackKindV233: profile.attackKind } : {}) });
 }
 
 /** Engine calls once before contact collection on each active fixed step.
@@ -215,21 +236,24 @@ export function stepXenoTrialsAssistsV232(match, inputsBySide = {}, native = {})
     if (!deployment || !actor) continue;
     if (activeOf(match, side)?.hp <= 0 || !activeOf(match, opposite(side))?.hp || match.grappleV153
       || teamOf(match, side).transition) { finish(match, side, 'team-inactive', native); continue; }
-    const target = activeOf(match, opposite(side)), limits = XENO_TRIALS_ASSISTS_V232;
+    const target = activeOf(match, opposite(side)), limits = { ...XENO_TRIALS_ASSISTS_V232, ...deployment.profileV233 };
     const arena = native.arena || XENO_TRIALS_ARENA_V105;
     deployment.ticks++; deployment.stageTicks++;
     const command = neutral();
-    if (deployment.stage === 'attack' && !deployment.attackId) command.light = true;
+    if (deployment.stage === 'attack' && !deployment.attackId) command[limits.attackKind] = true;
     native.fighterStep(actor, target, command, native.dt || 1 / 120);
     if (deployment.stage === 'entry') {
       if (actor.stun <= 0) actor.x = clamp(actor.x + deployment.direction * deployment.travel / limits.entryTicks, arena.left, arena.right);
       if (deployment.stageTicks >= limits.entryTicks) { deployment.stage = 'attack'; deployment.stageTicks = 0; }
     } else if (deployment.stage === 'attack') {
-      if (!deployment.attackId && actor.attack?.kind === 'light') {
+      if (!deployment.attackId && actor.attack?.kind === limits.attackKind) {
         deployment.attackId = actor.attack.id; state.stats.attacks++;
         emit(match, native, 'assist-attack-v232', { side, instanceId: deployment.instanceId,
-          memberInstanceId: actor.instanceIdV232, attackId: deployment.attackId, kind: 'light' });
-      } else if (!actor.attack) beginExit(match, side, deployment.attackId ? 'complete' : 'action-rejected', native);
+          memberInstanceId: actor.instanceIdV232, attackId: deployment.attackId, kind: limits.attackKind,
+          ...(deployment.profileV233 ? { profileV233: deployment.profileV233.id } : {}) });
+      } else if (!actor.attack && !(deployment.profileV233?.id === 'special'
+        && native.pendingAssistProjectiles?.(deployment.instanceId)))
+        beginExit(match, side, deployment.attackId ? 'complete' : 'action-rejected', native);
     } else if (deployment.stage === 'exit') {
       if (actor.stun <= 0) actor.x = clamp(actor.x - deployment.direction * limits.exitDistance / limits.exitTicks, arena.left, arena.right);
       if (deployment.stageTicks >= limits.exitTicks) { finish(match, side, deployment.exitReason || 'complete', native); continue; }
@@ -242,7 +266,7 @@ export function collectXenoTrialsAssistImpactsV232(match, impacts, native) {
   const exposed = getXenoTrialsAssistActorsV232(match);
   for (const actor of exposed) {
     const target = activeOf(match, opposite(actor.side));
-    if (actor.attack?.kind !== 'light' || !target || target.hp <= 0) continue;
+    if (actor.attack?.kind !== actor.assistV232.attackKind || !target || target.hp <= 0) continue;
     const origin = getXenoTrialsBodyBoundsV105(actor).center;
     const score = receiver => {
       const distance = (getXenoTrialsBodyBoundsV105(receiver).center - origin) * actor.attack.facing;
@@ -266,7 +290,7 @@ export function afterXenoTrialsAssistsV232(match, native) {
     state.stats.hits += hits; state.stats.damage += damage; state.stats.receivedDamage += receivedDamage;
     deployment.damage += damage; deployment.receivedDamage += receivedDamage;
     if (hits) deployment.contact = true;
-    // The bounded native event ring still contains this step's light/parry.
+    // The bounded native event ring still contains this step's native contact.
     const receipts = match.events.filter(row => row.id > deployment.eventAfter);
     for (const receipt of receipts) {
       if (receipt.type === 'parry-v208' && receipt.attackIdV208 === deployment.attackId) {
@@ -301,9 +325,10 @@ export function askXenoTrialsAssistV232(match, side) {
   const owner = activeOf(match, side), target = activeOf(match, opposite(side));
   const gap = getXenoTrialsBodyGapV105(owner, target, owner.facing);
   const team = teamOf(match, side), partner = team.members[1 - team.activeIndex];
-  const light = getXenoTrialsAttackV147(getXenoTrialsFighterV96(partner.id), 'light', XENO_TRIALS_ATTACKS_V96.light);
+  const limits = limitsOf(match, side, partner);
+  const attack = getXenoTrialsAttackV147(getXenoTrialsFighterV96(partner.id), limits.attackKind, XENO_TRIALS_ATTACKS_V96[limits.attackKind]);
   return match.tick % 37 === (side === 'player' ? 7 : 19) && target.y === 0
-    && gap >= 0 && gap <= light.reach * getXenoTrialsFighterV96(partner.id).reach + XENO_TRIALS_ASSISTS_V232.entryAdvance;
+    && gap >= 0 && gap <= attack.reach * getXenoTrialsFighterV96(partner.id).reach + XENO_TRIALS_ASSISTS_V232.entryAdvance;
 }
 export function getXenoTrialsAssistViewV232(match) {
   if (!match?.assistsV232) return null;
@@ -316,6 +341,6 @@ export function getXenoTrialsAssistViewV232(match) {
         actor: actor ? { ...actor.assistV232, id: actor.id, variant: actor.variant,
           x: actor.x, y: actor.y, facing: actor.facing, hp: actor.hp,
           stamina: actor.stamina, attack: actor.attack ? { ...actor.attack } : null,
-          remainingTicks: Math.max(0, XENO_TRIALS_ASSISTS_V232.maximumTicks - state.deployment.ticks) } : null }];
+          remainingTicks: Math.max(0, (state.deployment.profileV233?.maximumTicks ?? XENO_TRIALS_ASSISTS_V232.maximumTicks) - state.deployment.ticks) } : null }];
     })) };
 }

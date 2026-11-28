@@ -256,3 +256,20 @@
 .xt-replay-controls-v232 input{width:100%}
 @media(max-width:650px){.xt-exhibition-teams-v232{grid-template-columns:1fr}.xt-replay-archive-v232 li{align-items:start;flex-direction:column}.xt-exhibition-v232{padding:16px}.xt-exhibition-teams-v232 fieldset{padding:12px}}
 #xeno-trials-v96 .xt-exhibition-form-v232 > .xt-actions{grid-area:auto}
+
+/* Original MIRE tournament and optional engagement protocols. */
+.xt-exhibition-protocols-v233{border:1px solid #5b6d63;padding:18px;background:#d9c78606}
+.xt-exhibition-protocols-v233 p{font-size:.85rem;line-height:1.6;color:#adbfba}
+.xt-tournament-v233{margin-top:28px;padding-top:22px;border-top:1px solid #687265}
+.xt-tournament-bracket-v233{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}
+.xt-tournament-bracket-v233 section{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.xt-tournament-bracket-v233 h4{font-size:.8rem;color:#dac386;letter-spacing:.08em}
+.xt-tournament-bracket-v233 ol{display:grid;align-content:center;gap:16px;list-style:none;padding:0}
+.xt-tournament-bracket-v233 li{padding:14px;border:1px solid #52615b;background:#051010;min-height:96px}
+.xt-tournament-bracket-v233 li[data-kind="ready"]{border-color:#c2aa6b;background:#a58a3c12}
+.xt-tournament-bracket-v233 li[data-kind="played"]{border-color:#7a9c85}
+.xt-tournament-bracket-v233 strong{font-size:.85rem;line-height:1.45;overflow-wrap:anywhere}
+.xt-tournament-bracket-v233 p{font-size:.75rem;color:#a8b7af;margin:10px 0 0}
+.xt-tournament-setup-v233 fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0}
+.xt-tournament-setup-v233 fieldset p{grid-column:1/-1}
+@media(max-width:650px){.xt-tournament-bracket-v233{grid-template-columns:1fr}.xt-tournament-setup-v233 fieldset{grid-template-columns:1fr}.xt-exhibition-protocols-v233{padding:12px}}

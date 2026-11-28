@@ -786,6 +786,7 @@ function setupXenoTrialsUiV96() {
       if (dossier) { dossier.open = true; dossier.querySelector('summary')?.focus({ preventScroll: true }); dossier.scrollIntoView?.({ block: 'nearest' }); }
     },
     getProgress: () => saveSystem.data.xenoTrialsV96,
+    getOwnerIdV233: () => `${saveSystem.profile}:${saveSystem.data.createdAt}`,
     canCommit: () => ownsTimelineV84(xenoTrialsOwnerV96) && activeView === 'xenotrials' && !creatorOwnerV84,
     onCommit: state => { saveSystem.commit({ xenoTrialsV96: state }); renderClock(); },
     onReturn: () => showView('hub')

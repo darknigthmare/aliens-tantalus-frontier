@@ -5,8 +5,9 @@ import { getXenoTrialsHordeProtocolV180 } from './xeno-trials-horde-v180.js';
 import { getXenoTrialsOperationV188 } from './xeno-trials-operations-v188.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231, normalizeXenoTrialsCharacterRouteClearsV231,
   XENO_TRIALS_BIG_CHAP_ROUTE_V231 } from './xeno-trials-character-routes-v231.js';
-import { normalizeXenoTrialsCharacterRouteClearsV232,
-  resolveXenoTrialsCharacterRouteChapterV232 } from './xeno-trials-character-routes-v232.js';
+import { normalizeXenoTrialsCharacterRouteClearsV232 } from './xeno-trials-character-routes-v232.js';
+import { XENO_TRIALS_NEW_CHARACTER_ROUTES_V233, normalizeXenoTrialsCharacterRouteClearsV233,
+  resolveXenoTrialsCharacterRouteChapterV233 } from './xeno-trials-character-routes-v233.js';
 
 // Authored simulation curriculum: these incidents belong to Tantalus, not film canon.
 export const XENO_TRIALS_BRANCHES_V119 = Object.freeze([
@@ -72,6 +73,8 @@ export function normalizeXenoTrialsModesProgressV119(value) {
   if (routeClears.length) base.characterRoutesClearedV231 = routeClears;
   const routeClearsV232 = normalizeXenoTrialsCharacterRouteClearsV232(value.characterRoutesClearedV232);
   if (Object.keys(routeClearsV232).length) base.characterRoutesClearedV232 = routeClearsV232;
+  const routeClearsV233 = normalizeXenoTrialsCharacterRouteClearsV233(value.characterRoutesClearedV233);
+  if (Object.keys(routeClearsV233).length) base.characterRoutesClearedV233 = routeClearsV233;
   base.challengesCleared = ids('challengesCleared').filter(id => XENO_TRIALS_CHALLENGES_V119.some(c => c.id === id));
   base.hordeCleared = ids('hordeCleared').filter(id => getXenoTrialsHordeProtocolV180(id));
   base.operationsCleared = ids('operationsCleared').filter(id => getXenoTrialsOperationV188(id));
@@ -145,7 +148,7 @@ export function resolveXenoTrialsActivityV119(activity, modesValue) {
     return entry && isXenoTrialsMissionOpenV119(entry.id, modes) ? { ...entry, branch: 'campaign' } : null;
   }
   if (activity.branch === XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231)
-    return resolveXenoTrialsCharacterRouteChapterV232(activity.id, modes);
+    return resolveXenoTrialsCharacterRouteChapterV233(activity.id, modes);
   if (activity.branch === 'contracts') {
     const parsed = /^xtc119-(\d+)-[0-4]$/.exec(activity.id || '');
     if (!parsed) return null;
@@ -199,6 +202,9 @@ export function settleXenoTrialsActivityV119(modesValue, config, result) {
   } else if (activity.branch === XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 && !activity.cleared) {
     if (activity.routeId === XENO_TRIALS_BIG_CHAP_ROUTE_V231.id)
       modes.characterRoutesClearedV231 = [...(modes.characterRoutesClearedV231 || []), activity.id];
+    else if (XENO_TRIALS_NEW_CHARACTER_ROUTES_V233.some(route => route.id === activity.routeId))
+      modes.characterRoutesClearedV233 = { ...modes.characterRoutesClearedV233,
+        [activity.routeId]: [...(modes.characterRoutesClearedV233?.[activity.routeId] || []), activity.id] };
     else modes.characterRoutesClearedV232 = { ...modes.characterRoutesClearedV232,
       [activity.routeId]: [...(modes.characterRoutesClearedV232?.[activity.routeId] || []), activity.id] };
     receipt.bonus = activity.reward;

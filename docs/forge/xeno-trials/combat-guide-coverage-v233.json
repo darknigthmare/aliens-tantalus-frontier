@@ -1,0 +1,305 @@
+{
+  "baseline": "9ce0c411f459b325e38d781f35febb9603e4ee83",
+  "sourceDocuments": [
+    {
+      "file": "Combat_Games_Extension_01_Tag_Taunts_Bonus_v1.0.txt",
+      "sha256": "fc0b6b418218a757bf4980cc02111529445b1d683b151618970020e8d6433c83"
+    },
+    {
+      "file": "Combat_Games_Extension_02_Slots_Verrouilles_Deblocages_Abonnes_v1.0.txt",
+      "sha256": "b55e17f4abe75920d8d1c9e2e17057ce9831cf60c470ae537c584b3b9cd188f0"
+    },
+    {
+      "file": "Combat_Games_Guide_General_v1.0.txt",
+      "sha256": "11d47b890fb1dbcc5cb194349f375786a823a98b8544db76d7d23c9c7e11deea"
+    }
+  ],
+  "globalCompletionClaim": false,
+  "canonExactApproval": false,
+  "roster": {
+    "previous": 202,
+    "current": 202,
+    "researchModels": 15,
+    "researchOverlap": 13,
+    "uniqueIdentities": 204,
+    "uniqueAppearances": 205,
+    "newCharacterDrawings": 0,
+    "newPresentationDrawings": 0,
+    "previousNewPresentationDrawings": 2,
+    "newCombatPhases": 6,
+    "newCombatTextures": 2,
+    "newIndividualChapters": 12
+  },
+  "rows": [
+    {
+      "source": "general",
+      "sections": "01-03,17",
+      "id": "identity",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-data-v96.js",
+        "src/xeno-trials-recruits-v230.js"
+      ],
+      "assessment": "202 roster models/204 unique identities. Striker posture, movement role and family corrected; AvP edition disambiguated. No global canonical fidelity approval."
+    },
+    {
+      "source": "general",
+      "sections": "04-05",
+      "id": "combat",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-engine-v96.js",
+        "src/xeno-trials-moveset-v207.js",
+        "src/xeno-trials-recruit-kits-v231.js"
+      ],
+      "assessment": "202 selectable identities each resolve H/O and Super I/II; 38 new commands. Ordinary moves, contact choreography and animation are still partial."
+    },
+    {
+      "source": "general",
+      "sections": "06",
+      "id": "supers-finishers",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-supers-v148.js",
+        "src/xeno-trials-finishers-v207.js"
+      ],
+      "assessment": "Signed outcomes and restricted supported contacts; not a complete painted finisher for every target."
+    },
+    {
+      "source": "general",
+      "sections": "07,18",
+      "id": "presentation",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-poses-v209.js",
+        "docs/forge/xeno-trials/combat-art-v233.json"
+      ],
+      "assessment": "Two Neomorph light/heavy combat atlases add six painted phases. Predalien AVPR and Queen generation requests were refused by the image provider and were not retried. No exact canonical visual approval or full animation closure."
+    },
+    {
+      "source": "general",
+      "sections": "08",
+      "id": "individual-stories",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-character-routes-v233.js",
+        "scripts/verify-xeno-trials-character-routes-v233.mjs"
+      ],
+      "assessment": "Seven four-chapter individual routes. New Predalien AVPR, Aliens Queen and Covenant David comparisons add twelve authored bilingual chapters, targeted loan, unique rewards and permanent final grants. Routes V231/V232 and genuine V231 checkpoints remain compatible; other identities remain open."
+    },
+    {
+      "source": "general",
+      "sections": "09-10",
+      "id": "campaign",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-arbiter-campaign-v190.js",
+        "src/xeno-trials-modes-v119.js"
+      ],
+      "assessment": "Integrated AB-40 investigation and standalone MIRE campaign exist; chapter art and narrative scenes remain partial."
+    },
+    {
+      "source": "general",
+      "sections": "11-12",
+      "id": "bosses-modes",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-tournament-v233.js",
+        "src/xeno-trials-ui-v96.js"
+      ],
+      "assessment": "Eight-entry local MIRE elimination bracket with three native operator bouts and explicitly labelled deterministic offscreen projections. Bounded independent sessions, stable per-round seed on restart, owner gates and no campaign rewards. Co-op remains open."
+    },
+    {
+      "source": "general",
+      "sections": "13-16",
+      "id": "arenas",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-stage-hazards-v188.js",
+        "src/xeno-trials-stage-events-v211.js"
+      ],
+      "assessment": "131 arenas; contextual hazards do not provide all possible physical linked-arena transitions."
+    },
+    {
+      "source": "general",
+      "sections": "19-22",
+      "id": "interface-training-accessibility",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-ui-v96.js",
+        "src/xeno-trials-exhibition-presentation-v233.js"
+      ],
+      "assessment": "Contextual Escape controls, team relay/support touch regions, source-based support choices, reduced-motion-safe timing instrument and automatic Clash option. Full simultaneous keyboard/gamepad/screenreader certification and dedicated new objective drills remain open."
+    },
+    {
+      "source": "general",
+      "sections": "23",
+      "id": "network-replays",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-replay-v232.js",
+        "src/xeno-trials-runtime-v96.js"
+      ],
+      "assessment": "Exhibition replay admission covers V233 assist and Clash configurations and tournament bouts, with native resimulation. Online and rollback remain absent; source identity changes intentionally invalidate incompatible archives."
+    },
+    {
+      "source": "general",
+      "sections": "24-29",
+      "id": "progression-validation",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-progress-v96.js",
+        "scripts/test-release-v143.mjs"
+      ],
+      "assessment": "Persistent local authorization and signed receipts; production completeness is distinct from playable mechanics."
+    },
+    {
+      "source": "extension01",
+      "sections": "33-38",
+      "id": "teams-tag-assists",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-assists-v232.js",
+        "src/xeno-trials-assist-profiles-v233.js"
+      ],
+      "assessment": "Existing 2v2 relay plus native light/heavy/projectile reserve profiles. Projectile profile only for32 actual existing kits, physical ownership and wounds, exact-cost and cleanup. No invented arsenal. Team campaign/horde and assist-target riposte remain open."
+    },
+    {
+      "source": "extension01",
+      "sections": "31-32",
+      "id": "taunts-selection",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-selection-motion-v230.js",
+        "src/xeno-trials-presentation-v211.js"
+      ],
+      "assessment": "Existing taunts and selection choreography; no new advantage or unique painted sequence for every actor."
+    },
+    {
+      "source": "extension01",
+      "sections": "39",
+      "id": "clash",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-clash-v233.js",
+        "src/xeno-trials-exhibition-presentation-v233.js",
+        "scripts/verify-xeno-trials-clash-v233.mjs"
+      ],
+      "assessment": "Opt-in MIRE confrontation for simultaneous grounded heavy contacts. One timed light response, independent deterministic CPU response, automatic separation alternative, bounded fixed-step scene and native winner impact without bonus. Timer and external action clocks held. Every third-party projectile/residue/assist blocks opening. Other Clash compatibility groups remain open."
+    },
+    {
+      "source": "extension01",
+      "sections": "42-43",
+      "id": "bonus-stages",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-horde-v180.js",
+        "src/xeno-trials-research-lab-v209.js"
+      ],
+      "assessment": "Existing horde minigames, physical operations and laboratories. No explorable Krypt expansion in this lot."
+    },
+    {
+      "source": "extension02",
+      "sections": "50-53,63",
+      "id": "slots-discovery",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-ui-v96.js",
+        "src/xeno-trials-progress-v96.js"
+      ],
+      "assessment": "Visible locked dossiers and permanent CR purchases; no fully hidden secret identity state."
+    },
+    {
+      "source": "extension02",
+      "sections": "54-56",
+      "id": "costumes-stages-routes",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-archive-access-v207.js"
+      ],
+      "assessment": "Two Arachnoid palettes and archive gates; costume-specific acquisitions and arena rights remain partial."
+    },
+    {
+      "source": "extension02",
+      "sections": "57-58,64-65",
+      "id": "local-acquisition",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-progress-v96.js",
+        "src/xeno-trials-character-routes-v232.js"
+      ],
+      "assessment": "Permanent credit purchases and four route-final authorizations; old checkpoints and previously purchased final rewards remain idempotent. Exhibitions and replay verdicts cannot settle a progression ticket."
+    },
+    {
+      "source": "extension02",
+      "sections": "59-62,66-67",
+      "id": "subscriber-access",
+      "status": "deferred",
+      "evidence": [
+        "src/xeno-trials-offline-v223.js"
+      ],
+      "assessment": "No verified external membership service; offline media availability is distinct from entitlement. Expiry in online/tag modes is not applicable while those modes are absent."
+    },
+    {
+      "source": "extension01",
+      "sections": "40-41",
+      "id": "entities-projectile-ownership",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-engine-v96.js",
+        "src/xeno-trials-assists-v232.js"
+      ],
+      "assessment": "Reserve instance and member ownership retained for native projectile and acid effects. Removal/cancellation cleans only that deployment. No separate trap-selection system."
+    },
+    {
+      "source": "extension01",
+      "sections": "44-49",
+      "id": "extension-production-validation",
+      "status": "adapted",
+      "evidence": [
+        "scripts/verify-xeno-trials-runtime-v233.mjs",
+        "scripts/verify-xeno-trials-assist-profiles-v233.mjs"
+      ],
+      "assessment": "Runtime, ownership, native contacts, input rearm, bounded configurations and source/build receipts tested independently. Character-by-character complete drawings remain open."
+    }
+  ],
+  "v231": {
+    "selectableCharacters": 202,
+    "specializedCommands": 808,
+    "newCommands": 38,
+    "newSignatureCommands": 12,
+    "newSupers": 26,
+    "individualRoutes": 1,
+    "routeChapters": 4,
+    "finaleUnlock": "mire-v209-bigchap",
+    "sourceCheckpointFixtures": 20,
+    "newPngFiles": 5,
+    "newNeutralBodies": 2,
+    "newPresentedStates": 3,
+    "scorchedNewDrawing": "blocked-by-generation-tool",
+    "canonExact": false,
+    "strikerOriginalMireRoleAdaptation": true,
+    "predalienFilmReferenceVisualReview": "provisional-text-reference-only",
+    "coldOfflineProductChanges": 0,
+    "coldOfflineCause": "test-closed-browser-before-worker-install-completed",
+    "v230ColdOfflineBaselinePassed": 19,
+    "v231ColdOfflineProof": "separate-exact-artifact-check-required"
+  },
+  "revision": 233,
+  "deliveryScope": {
+    "newSelectableIdentities": 0,
+    "newIndividualChapters": 12,
+    "newCombatPhases": 6,
+    "newCombatTextures": 2,
+    "exhibitionOnlyNewCombatProtocols": true,
+    "newModes": [
+      "local-eight-entry-tournament",
+      "optional-heavy-clash"
+    ],
+    "projectileAssistEligibleKits": 32,
+    "networkService": false,
+    "subscriptionService": false,
+    "fullBibleCompletion": false
+  },
+  "sectionMapCorrection": "V232 Extension01 ranges were approximate and incorrect. V233 uses actual numbered headings:31-32 taunts,33-38 teams,39 Clash,40-41 entities,42-43 bonus/Krypt,44-49 production/interface/validation. V232 kept immutable as historical evidence."
+}

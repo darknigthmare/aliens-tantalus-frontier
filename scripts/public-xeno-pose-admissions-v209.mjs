@@ -8,8 +8,10 @@ import { getXenoTrialsPoseAssetsV209 } from '../src/xeno-trials-poses-v209.js';
 
 const rootDirectory = 'assets/openai/xeno-trials-v209';
 const rootDirectoryV232 = 'assets/openai/xeno-trials-v232';
+const rootDirectoryV233 = 'assets/openai/xeno-trials-v233';
 export const PUBLIC_XENO_POSE_DIRECTORIES_V209 = Object.freeze([
-  rootDirectory, rootDirectory + '/characters', rootDirectoryV232, rootDirectoryV232 + '/characters'
+  rootDirectory, rootDirectory + '/characters', rootDirectoryV232, rootDirectoryV232 + '/characters',
+  rootDirectoryV233, rootDirectoryV233 + '/characters'
 ]);
 const approvedV205 = ['grid-heavy-impact.png', 'arachnoid-light-windup.png', 'arachnoid-light-impact.png', 'arachnoid-light-recovery.png',
   'arachnoid-special-windup.png', 'arachnoid-special-recovery.png'];
@@ -99,6 +101,10 @@ const generatedV232 = [
   ['deacon-light-atlas-v232.png', '7747c023bb2884cf0c614c6807c8eda19268fdb65a663f355512ac7fbc502d8c'],
   ['deacon-heavy-atlas-v232.png', 'c72d5c5150b5807cee358ac69f19f4f81ef0d690330afd8f54a4107c4979c049']
 ];
+const generatedV233 = [
+  ['neomorph-light-atlas-v233.png', '67df3649e09ed8d7cdda1ccc3111b9cbb9a83007d675b6a0380ebb5bf5a0081f'],
+  ['neomorph-heavy-atlas-v233.png', '946137da9735d2eb778b578a13007c2d23971e4efdd7d7129a7bcd15c90fcc8d']
+];
 const approved = new Map([
   ...[
     [205, approvedV205, XENO_VISUAL_ASSETS_NEW_INPUTS_V205], [206, approvedV206, XENO_PRODUCTION_ASSETS_NEW_INPUTS_V206]
@@ -112,10 +118,11 @@ const approved = new Map([
   ...generatedV228,
   ...generatedV229
 ].map(([name, sha256]) => [`${rootDirectory}/characters/${name}`, sha256]).concat(
-  generatedV232.map(([name, sha256]) => [`${rootDirectoryV232}/characters/${name}`, sha256])));
+  generatedV232.map(([name, sha256]) => [`${rootDirectoryV232}/characters/${name}`, sha256]),
+  generatedV233.map(([name, sha256]) => [`${rootDirectoryV233}/characters/${name}`, sha256])));
 
 export function publicXenoPosePathAdmissionV209(path, { directory = false } = {}) {
-  if (![rootDirectory, rootDirectoryV232].some(root => path === root || path.startsWith(root + '/'))) return null;
+  if (![rootDirectory, rootDirectoryV232, rootDirectoryV233].some(root => path === root || path.startsWith(root + '/'))) return null;
   return directory ? PUBLIC_XENO_POSE_DIRECTORIES_V209.includes(path) : approved.has(path);
 }
 

@@ -47,6 +47,9 @@ import { initializeXenoTrialsAssistsV232, stepXenoTrialsAssistsV232, collectXeno
   afterXenoTrialsAssistsV232, cancelXenoTrialsAssistsV232, getXenoTrialsAssistActorsV232,
   gateXenoTrialsAssistsV232, releaseXenoTrialsAssistControlsV232, resetXenoTrialsAssistsV232,
   askXenoTrialsAssistV232 } from './xeno-trials-assists-v232.js';
+import { normalizeXenoTrialsAssistProfilesV233 } from './xeno-trials-assist-profiles-v233.js';
+import { initializeXenoTrialsClashV233, resetXenoTrialsClashV233, maybeBeginXenoTrialsClashV233,
+  stepXenoTrialsClashV233, gateXenoTrialsClashV233 } from './xeno-trials-clash-v233.js';
 export { XENO_TRIALS_ATTACKS_V96 } from './xeno-trials-combat-contract-v186.js';
 
 export const XENO_TRIALS_STEP_V96 = 1 / 120;
@@ -83,6 +86,13 @@ function makeFighter(side, id, variant) {
 /** Pure local match state. No clock, DOM, randomness source or save side effects. */
 export function createXenoTrialsMatchV96(config = {}) {
   const exhibition = normalizeXenoTrialsExhibitionV232(config);
+  if (exhibition) {
+    const profiles = normalizeXenoTrialsAssistProfilesV233(config.exhibitionV232);
+    if (profiles) exhibition.assistProfilesV233 = profiles;
+    const clash = config.exhibitionV232.clashV233;
+    if (clash && typeof clash === 'object' && ['timing', 'auto'].includes(clash.mode))
+      exhibition.clashV233 = { mode: clash.mode };
+  }
   const operation = getXenoTrialsOperationV188(config.activityV119?.branch === 'operations' ? config.activityV119.id : config.operationV188?.id);
   const hordeProtocol = getXenoTrialsHordeProtocolV180(operation?.hordeProtocolId || (config.activityV119?.branch === 'horde'
     ? config.activityV119.id : config.hordeV180?.protocolId));
@@ -133,6 +143,7 @@ export function createXenoTrialsMatchV96(config = {}) {
     initializeXenoTrialsTagV232(match, exhibitionNativeV232(match));
     initializeXenoTrialsAssistsV232(match);
   }
+  initializeXenoTrialsClashV233(match);
   return match;
 }
 function event(match, type, extra = {}) {
@@ -141,8 +152,17 @@ function event(match, type, extra = {}) {
 }
 function exhibitionNativeV232(match, dt = XENO_TRIALS_STEP_V96) {
   return { dt, arena: XENO_TRIALS_ARENA_V96, makeFighter,
+    applyImpact: impact => applyImpact(match, impact),
     fighterStep: (fighter, target, controls, interval = dt) => fighterStep(match, fighter, target, controls, interval),
     collectAttack: (fighter, target, impacts) => collectExhibitionAttackV232(match, fighter, target, impacts),
+    pendingAssistProjectiles: instanceId => match.projectiles.some(projectile => projectile.ownerAssistInstanceV233 === instanceId && projectile.life > 0),
+    retireAssist(instanceId) {
+      // The V233 assist owns only its own finite deployment effects. Cancelling
+      // it cannot retire an active teammate's shot or a previous deployment.
+      match.projectiles = match.projectiles.filter(projectile => projectile.ownerAssistInstanceV233 !== instanceId);
+      for (const key of ['acidDropsV152', 'acidPoolsV152']) if (match[key])
+        match[key] = match[key].filter(effect => effect.ownerAssistInstanceV233 !== instanceId);
+    },
     event: (type, details) => event(match, type, details),
     clearGrapple: () => clearXenoTrialsGrappleV153(match),
     clearFighter(fighter) {
@@ -157,7 +177,13 @@ function exhibitionNativeV232(match, dt = XENO_TRIALS_STEP_V96) {
 function collectExhibitionAttackV232(match, fighter, target, impacts) {
   const start = match.projectiles.length;
   collectAttack(match, fighter, target, impacts);
-  for (const projectile of match.projectiles.slice(start)) projectile.ownerMemberV232 = fighter.instanceIdV232;
+  for (const projectile of match.projectiles.slice(start)) {
+    projectile.ownerMemberV232 = fighter.instanceIdV232;
+    if (fighter.assistV232?.profileV233) {
+      projectile.ownerAssistInstanceV233 = fighter.assistV232.instanceId;
+      projectile.assistOwnerInstanceV233 = fighter.assistV232.ownerInstanceId;
+    }
+  }
 }
 function exhibitionMembersV232(match) {
   return Object.values(match.tagV232.teams).flatMap(team => team.members);
@@ -166,19 +192,29 @@ function depositExhibitionAcidV232(match, projectile, owner, x, y) {
   const serial = match.serial;
   depositXenoTrialsAcidV152(match, projectile, getXenoTrialsFighterV96(owner.id), x, y, XENO_TRIALS_ARENA_V96);
   if (projectile.ownerMemberV232) for (const key of ['acidDropsV152', 'acidPoolsV152'])
-    for (const effect of match[key] || []) if (effect.id > serial) effect.ownerMemberV232 = projectile.ownerMemberV232;
+    for (const effect of match[key] || []) if (effect.id > serial) {
+      effect.ownerMemberV232 = projectile.ownerMemberV232;
+      if (projectile.ownerAssistInstanceV233) {
+        effect.ownerAssistInstanceV233 = projectile.ownerAssistInstanceV233;
+        effect.assistOwnerInstanceV233 = projectile.assistOwnerInstanceV233;
+      }
+    }
 }
 function stepExhibitionAcidV232(match, dt) {
   // Advance falling/settling residue once. Contact cadence belongs to each
   // member, so a replacement cannot inherit or erase another member's exposure.
   const residueOwners = new Map([...(match.acidDropsV152 || []), ...(match.acidPoolsV152 || [])]
     .map(effect => [effect.id, effect.ownerMemberV232]));
+  const assistOwners = new Map([...(match.acidDropsV152 || []), ...(match.acidPoolsV152 || [])]
+    .filter(effect => effect.ownerAssistInstanceV233).map(effect => [effect.id, {
+      ownerAssistInstanceV233: effect.ownerAssistInstanceV233, assistOwnerInstanceV233: effect.assistOwnerInstanceV233 }]));
   const advanced = { ...match, fighters: [] };
   stepXenoTrialsAcidV152(advanced, dt, getXenoTrialsBodyBoundsV105, XENO_TRIALS_ARENA_V96, () => {}, () => {});
   match.serial = advanced.serial;
   for (const key of ['acidDropsV152', 'acidPoolsV152']) if (advanced[key]) {
     match[key] = advanced[key];
     for (const effect of match[key]) if (residueOwners.get(effect.id)) effect.ownerMemberV232 = residueOwners.get(effect.id);
+    for (const effect of match[key]) if (assistOwners.has(effect.id)) Object.assign(effect, assistOwners.get(effect.id));
   }
   const cadence = match.tagV232.acidNextHitByMember ||= {};
   for (const target of [...match.fighters, ...getXenoTrialsAssistActorsV232(match)]) {
@@ -194,6 +230,7 @@ function stepExhibitionAcidV232(match, dt) {
   }
 }
 function finishRound(match, reason) {
+  gateXenoTrialsClashV233(match, undefined, exhibitionNativeV232(match));
   clearXenoTrialsGrappleV153(match);
   const [a, b] = match.fighters;
   const hpLimit = match.config.rulesV119?.initialHp;
@@ -260,6 +297,7 @@ export function nextXenoTrialsRoundV96(match) {
     resetXenoTrialsTagV232(match, exhibitionNativeV232(match));
     initializeXenoTrialsAssistsV232(match);
   }
+  if (match.clashV233) resetXenoTrialsClashV233(match);
   event(match, 'round-start', { round: match.round }); return true;
 }
 export function setXenoTrialsPausedV96(match, paused) {
@@ -282,7 +320,9 @@ export function setXenoTrialsPausedV96(match, paused) {
   if (match.opponentInputSourceV163 !== 'direct') {
     for (const cpu of match.fighters.filter(fighter => fighter.side === 'opponent')) cpu.rearmControls = emptyInput();
   }
-  match.paused = paused === true; match.accumulator = 0; return true;
+  match.paused = paused === true; match.accumulator = 0;
+  if (match.paused) gateXenoTrialsClashV233(match, undefined, exhibitionNativeV232(match));
+  return true;
 }
 /** Account for source releases during a blocked presentation without advancing
  * the simulation. Only edge/rearm flags are changed, never pose/HP/resources. */
@@ -924,6 +964,7 @@ function fixedStep(match, playerControls, opponentControls, dt) {
   match.tick++;
   if (match.synthEffectsV110) match.synthEffectsV110 = match.synthEffectsV110.map(effect => ({ ...effect, life: effect.life - dt })).filter(effect => effect.life > 0);
   if (match.phase !== 'active') {
+    gateXenoTrialsClashV233(match, { player: playerControls, opponent: opponentControls }, exhibitionNativeV232(match, dt));
     if (match.tagV232) {
       gateXenoTrialsTagV232(match, { player: playerControls, opponent: opponentControls });
       gateXenoTrialsAssistsV232(match, { player: playerControls, opponent: opponentControls });
@@ -943,6 +984,30 @@ function fixedStep(match, playerControls, opponentControls, dt) {
       }
     }
     return;
+  }
+  if (match.clashV233?.active) {
+    const native = exhibitionNativeV232(match, dt);
+    // Absolute deadlines must hold with the countdown timers while the scene
+    // owns this tick. Advancing match.tick alone must not make a tag/parry ready.
+    for (const team of Object.values(match.tagV232?.teams || {}))
+      if (team.cooldownUntilTick >= match.tick) team.cooldownUntilTick++;
+    const actors = match.tagV232 ? exhibitionMembersV232(match) : match.fighters;
+    for (const actor of actors) if (actor.parryV208?.readyTick >= match.tick)
+      actor.parryV208.readyTick++;
+    const living = new Map(match.fighters.filter(fighter => fighter.hp > 0)
+      .map(fighter => [fighter, getXenoTrialsCasteV151(getXenoTrialsFighterV96(fighter.id))]));
+    if (stepXenoTrialsClashV233(match, { player: playerControls, opponent: opponentControls }, dt, native)) {
+      gateXenoTrialsTagV232(match, { player: playerControls, opponent: opponentControls });
+      gateXenoTrialsAssistsV232(match, { player: playerControls, opponent: opponentControls });
+      collectXenoTrialsDeathBurstsV151(match, living, getXenoTrialsBodyBoundsV105,
+        impact => applyImpact(match, impact), (type, details) => event(match, type, details));
+      if (match.tagV232) afterXenoTrialsTagV232(match, native);
+      const verdict = getXenoTrialsTagVerdictV232(match);
+      const playerKo = verdict ? !verdict.alive.player : match.fighters[0].hp <= 0;
+      const opponentKo = verdict ? !verdict.alive.opponent : match.fighters[1].hp <= 0;
+      if (playerKo || opponentKo) finishRound(match, playerKo && opponentKo ? 'double-ko' : 'ko');
+      return;
+    }
   }
   if (match.tagV232) {
     const native = exhibitionNativeV232(match, dt);
@@ -1024,6 +1089,13 @@ function fixedStep(match, playerControls, opponentControls, dt) {
     if (projectile.signatureIdV147 && projectile.y < 0) projectile.life = 0;
   }
   match.projectiles = match.projectiles.filter(p => p.life > 0 && p.x > XENO_TRIALS_ARENA_V96.left - 200 && p.x < XENO_TRIALS_ARENA_V96.right + 200);
+  const clashStartedV233 = maybeBeginXenoTrialsClashV233(match, impacts, {
+    ...exhibitionNativeV232(match, dt), inputsBySide: { player: playerControls, opponent: opponentControls },
+    thirdPartyContact: impacts.some(impact => !impact.meleeAttackIdV208)
+  });
+  // Admission already excluded all other contacts/effects. The opening tick
+  // belongs to the scene too, including at the final instant of the round.
+  if (clashStartedV233) return;
   for (const impact of impacts) applyImpact(match, impact);
   if (match.tagV232) stepExhibitionAcidV232(match, dt);
   else stepXenoTrialsAcidV152(match, dt, getXenoTrialsBodyBoundsV105, XENO_TRIALS_ARENA_V96,
