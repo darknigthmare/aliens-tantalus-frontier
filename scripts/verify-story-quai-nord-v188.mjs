@@ -129,7 +129,7 @@ test('north quay: a late cold room holds fewer survivors (none past 11 min)', as
 test('north quay: wiring and catalogue', () => {
   const runtime = read('src/game-production-runtime.js'), app = read('src/app.js');
   assert.match(runtime, /withColonySiegeV188\(withStoryQuaiNordV188\(withMagazineRecoveryWorldV168\(/);
-  assert.match(app, /filterStoryQuaiNordCampaignsV188\(saveSystem\.data, filterQueensCampaignsV188\(/);
+  assert.match(app, /filterUnlockedCampaignsV188\(saveSystem\.data, filterStoryQuaiNordCampaignsV188\(saveSystem\.data, list\)\)/);
   assert.match(app, /applyStoryQuaiNordResultV188\(candidate, \{ success: resolvedSuccess, campaignId: operation\.campaignId, result: engine\.storyQuaiNordResultV188\?\.\(\) \|\| null \}\)/);
   assert.match(read('sw.js'), /'\/src\/story-quai-nord-v188\.js'/); assert.match(read('sw.js'), /'\/src\/story-quai-nord-state-v188\.js'/);
   for (const text of ['QZ-18 · LE QUAI NORD', 'Chercher le personnel du message', 'E  LIRE LES NOMS À LA CRAIE', 'E (MAINTENIR)  RÉTABLIR L’ÉNERGIE DU QUAI · {0} %',

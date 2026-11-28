@@ -718,7 +718,7 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   },
   "src/app.js": {
     "previousSha256": "e3b968211e54bd08eed24b828780a7da0342bc3900541869d7ffb1face1af789",
-    "currentSha256": "1364cd8e70ecfcb4e842ca26c9b40bdc587dc7df47360fd8b86d9ee9ed2869b1"
+    "currentSha256": "241e5e9901715c2494d754af8e44578b6d48cff0425e79ba2fda9ae8e205b83e"
   },
   "src/content-core-v50.js": {
     "previousSha256": "e3a8b6cdca97229781e01c42b6ff27cb38c21481aaa92d1766eec137c881086e",
@@ -743,6 +743,10 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   "src/mission-input-v77.js": {
     "previousSha256": "c564966b27980c6733b7024fa832e6b8dd64e4441b08104a50f4c43e459d49b4",
     "currentSha256": "0d6252eb313f953b3d032b2fdc81b92ca038b3d38f262dc37db3e24469d90a71"
+  },
+  "src/player-appearance-hub-v126.js": {
+    "previousSha256": "5ac92a42bfa418da225a666cadba14299ce49896647498a488b229808bf9b8ea",
+    "currentSha256": "428c1ad9d7d2c063ddc222f1e3cbe8902879785e7b04e680e308e903e3a84524"
   },
   "src/player-appearance-runtime-v126.js": {
     "previousSha256": "8bb9769611a9c117fdebd039343d59a57e2e3c9c97a508224134c079cf1b5c11",
