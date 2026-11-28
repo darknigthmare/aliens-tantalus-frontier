@@ -14,8 +14,10 @@
 //   marine comme pour les créatures ; celles qui s'y heurtent l'entament, la
 //   soudure finit par céder ; on peut la défaire (E maintenu) ;
 // - acide persistant : une créature abattue laisse une flaque qui brûle.
-// Les autres crises du hub ne changent pas. État de la traque en mémoire de la
-// session (une reprise retrouve la crise et ses menaces, pas les soudures).
+// Les autres crises du hub ne changent pas. Décision du propriétaire LC-4
+// (2026-11-28) : le routage et les soudures (avec leur intégrité) sont sauvegardés
+// dans la crise du hub (`hub.activeCrisis.interludeHuntV188`, champ additif) et
+// retrouvés à la reprise ; l'acide et la soudure en cours restent de la session.
 // Toutes les valeurs sont [PROPOSÉ].
 //
 // Fidélité (aucune fidélité « 1:1 ») — documenté : portes soudées et conduits
@@ -49,6 +51,20 @@ export function interludeBlockingDoorsV188(doors, hunt) {
   return (Array.isArray(doors) ? doors : []).filter(door => !door.lift && (hunt?.welds?.[door.id]?.integrity > 0 || (hunt?.route === 'doors' && !(door.progress >= .82))));
 }
 
+/** LC-4: the saved part of the hunt (route and welds), or null when there is nothing valid for this crisis. */
+export function normalizeInterludeHuntRecordV188(raw, crisisId) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw) || raw.schema !== 188 || typeof crisisId !== 'string' || raw.crisisId !== crisisId) return null;
+  const route = raw.route === 'off' || R.routes.includes(raw.route) ? raw.route : 'off';
+  const welds = {};
+  for (const [id, weld] of Object.entries(raw.welds && typeof raw.welds === 'object' && !Array.isArray(raw.welds) ? raw.welds : {})) {
+    const integrity = Math.round(Number(weld?.integrity));
+    if (!/^[a-z0-9:_-]{1,80}$/i.test(id) || !Number.isFinite(integrity) || integrity <= 0 || Object.keys(welds).length >= R.maxWelds) continue;
+    welds[id] = { integrity: Math.min(R.weldIntegrity, integrity) };
+  }
+  return { schema: 188, crisisId, route, welds };
+}
+export const interludeHuntRecordV188 = hunt => hunt ? normalizeInterludeHuntRecordV188({ schema: 188, crisisId: hunt.crisisId, route: hunt.route, welds: hunt.welds }, hunt.crisisId) : null;
+
 const centre = actor => actor.x + actor.w / 2;
 
 export function withHubInterludeHuntV188(Base) {
@@ -63,9 +79,20 @@ export function withHubInterludeHuntV188(Base) {
     interludeHuntV188State() {
       if (!this.crisis?.active || this.crisis.deckV188 !== INTERLUDE_HUNT_DECK_V188) { this.interludeHuntV188 = null; return null; }
       if (!this.interludeHuntV188 || this.interludeHuntV188.crisisId !== this.crisis.id) {
-        this.interludeHuntV188 = { crisisId: this.crisis.id, route: 'off', welds: {}, acid: [], holding: null, announced: false, message: null };
+        // LC-4: a resumed crisis finds its route and its welds again (the power cut was already announced).
+        const saved = normalizeInterludeHuntRecordV188(this.state?.activeCrisis?.interludeHuntV188, this.crisis.id);
+        this.interludeHuntV188 = { crisisId: this.crisis.id, route: saved?.route || 'off', welds: saved ? { ...saved.welds } : {}, acid: [], holding: null, announced: Boolean(saved), message: null };
+        if (saved) this.onAction?.({ action: 'interlude-hunt:resumed', route: saved.route, welds: Object.keys(saved.welds).length });
       }
       return this.interludeHuntV188;
+    }
+    /** LC-4: writes the route and the welds into the saved crisis (persisted with the hub), then asks for a save when `now`. */
+    storeInterludeHuntV188({ now = true } = {}) {
+      const hunt = this.interludeHuntV188, crisis = this.state?.activeCrisis;
+      if (!hunt || !crisis || typeof crisis !== 'object' || crisis.id !== hunt.crisisId) return false;
+      crisis.interludeHuntV188 = interludeHuntRecordV188(hunt);
+      if (now) this.persist?.();
+      return true;
     }
     /** The power junction stands in the workshop (room 3 of deck 2). */
     interludeHuntPanelXV188() { return (2 + .3) * HUB_WORLD.roomWidth; }
@@ -99,7 +126,8 @@ export function withHubInterludeHuntV188(Base) {
         if (weld) {
           const step = stepInterludeWeldV188(weld.integrity, { clawing: 1, dt });
           weld.integrity = step.integrity;
-          if (step.broken) { delete hunt.welds[door.id]; this.interludeHuntMessageV188('Une soudure cède : la créature passe la cloison !', 4); this.onAction?.({ action: 'interlude-hunt:weld-broken', doorId: door.id }); }
+          if (step.broken) { delete hunt.welds[door.id]; this.storeInterludeHuntV188(); this.interludeHuntMessageV188('Une soudure cède : la créature passe la cloison !', 4); this.onAction?.({ action: 'interlude-hunt:weld-broken', doorId: door.id }); }
+          else if (Math.floor(step.integrity / 10) !== Math.floor((step.integrity + R.clawPerSecond * dt) / 10)) this.storeInterludeHuntV188({ now: false });
         }
       }
       // A welded bulkhead stays shut for the marine too.
@@ -133,9 +161,9 @@ export function withHubInterludeHuntV188(Base) {
       if (holding.progress < 1) return;
       hunt.holding = null;
       if (holding.kind === 'weld') {
-        hunt.welds[door.id] = { integrity: R.weldIntegrity }; door.progress = 0;
+        hunt.welds[door.id] = { integrity: R.weldIntegrity }; door.progress = 0; this.storeInterludeHuntV188();
         this.interludeHuntMessageV188('Cloison soudée.', 3); this.onAction?.({ action: 'interlude-hunt:welded', doorId: door.id });
-      } else { delete hunt.welds[door.id]; this.interludeHuntMessageV188('Soudure défaite.', 3); this.onAction?.({ action: 'interlude-hunt:unwelded', doorId: door.id }); }
+      } else { delete hunt.welds[door.id]; this.storeInterludeHuntV188(); this.interludeHuntMessageV188('Soudure défaite.', 3); this.onAction?.({ action: 'interlude-hunt:unwelded', doorId: door.id }); }
     }
     /** What E does during the hunt, or null (then the hub's own interaction runs). */
     interludeHuntActionV188() {
@@ -155,7 +183,7 @@ export function withHubInterludeHuntV188(Base) {
       if (!action) return super.interact();
       const hunt = this.interludeHuntV188;
       if (action.kind === 'route') {
-        hunt.route = nextInterludeRouteV188(hunt.route);
+        hunt.route = nextInterludeRouteV188(hunt.route); this.storeInterludeHuntV188();
         this.audio?.ui?.();
         this.interludeHuntMessageV188({ lights: 'Énergie vers les lumières : le pont 2 s’éclaire.', cameras: 'Énergie vers les caméras : chaque menace est signalée.', doors: 'Énergie vers les cloisons : fermées, elles retiennent les créatures.' }[hunt.route], 4);
         this.onAction?.({ action: 'interlude-hunt:route', route: hunt.route });

@@ -65,7 +65,7 @@ test('siege: ids, phases, rules and the launch setup read from the save', () => 
   }
   assert.equal(isColonySiegeCampaignV188('colony-c1'), false); assert.equal(isColonySiegeCampaignV188('colony-l-murs'), false, 'the wall round contract keeps its template');
   assert.equal(R.safeZonePx, 900); assert.equal(R.graceSeconds, 4); assert.equal(R.pxPerMetre, 51);
-  // Walls level and Sanaa's turrets become real defence [PROPOSÉ]; the launch bonuses are unchanged.
+  // Walls level and Sanaa's turrets become real defence [PROPOSÉ]; the launch bonuses are retired (LC-1, 2026-11-28).
   assert.deepEqual(colonySiegeDefenceV188({ wallsLevel: 0 }), { breachMax: 60, sentries: 1, belts: 3 });
   assert.deepEqual(colonySiegeDefenceV188({ wallsLevel: 3, turrets: true }), { breachMax: 120, sentries: 5, belts: 5 });
   assert.deepEqual(colonyC5LaunchBonusV188(3), { level: 3, ammo: 120, armour: 60 });
@@ -75,9 +75,10 @@ test('siege: ids, phases, rules and the launch setup read from the save', () => 
   assert.equal(colonySiegeSetupV188(act5Save({ captured: true, done: ['act5-port-walls'] }), 'act5-port-walls').recoveryAttempt, false, 'a replay has no story effect');
   assert.equal(colonySiegeSetupV188(act5Save({ option: 'cede' }), 'act5-evacuation').recoveryAttempt, false);
   assert.equal(colonySiegeSetupV188(act5Save(), 'colony-c1'), null);
-  // The walls bonus of the launch is still applied once by the app (unchanged rule).
-  const save = act5Save({ walls: 1 }); save.player.ammo = { primary: 10 };
-  assert.equal(applyColonyC5LaunchV188(save, 'act5-port-walls').ammo, 40); assert.equal(save.player.ammo.primary, 50);
+  // Owner decision LC-1 (2026-11-28): no walls bonus at launch, and no +120 from Sanaa in the two siege missions.
+  const save = act5Save({ walls: 1, advantages: ['turrets'] }); save.player.ammo = { primary: 10 };
+  assert.equal(applyColonyC5LaunchV188(save, 'act5-port-walls').ammo, 0); assert.equal(save.player.ammo.primary, 10);
+  assert.equal(applyColonyC5LaunchV188(save, 'act5-port-walls').level, 1, 'the level is still reported');
 });
 
 test('siege: pure rules (breach step, gate spawn outside the wall and the safe zone)', () => {
@@ -280,7 +281,7 @@ test('evacuation: three columns walk to the boarding zone, halt before a creatur
 
 test('siege: chain position, admission, catalogue and dev launcher', () => {
   const runtime = read('src/game-production-runtime.js');
-  assert.match(runtime, /withArbiterCampaignRuntimeV190\(withColonySiegeV188\(withStoryQuaiNordV188\(withMagazineRecoveryWorldV168\(/);
+  assert.match(runtime, /withArbiterCampaignRuntimeV190\(withColonySiegeV188\(withStoryQuaiNordV188\(withFieldEquipmentV188\(withMagazineRecoveryWorldV168\(/);
   assert.match(runtime, /withFootstepCuesV188\(withColonyMissionLevelsV188\(withMissionObjectivePanelV188\(/, 'pinned adjacencies kept');
   assert.match(runtime, /withTensionDirectorV188\(withQueensMissionLevelsV188\(withArbiterCampaignRuntimeV190\(/);
   assert.match(read('sw.js'), /'\/src\/colony-siege-v188\.js'/);

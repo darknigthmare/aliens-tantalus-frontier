@@ -1329,3 +1329,14 @@ Questions ouvertes :
 - **MC-1 — Noms générés.** Les 206 annexes générées s'appellent encore « … — Adaptation MIRE 001 » (et les échos « … — Écho 001 »). **A.** Garder les noms (la classe s'affiche en tête de carte). **(Recommandé : aucun texte de sauvegarde ne change)** **B.** Renommer à l'affichage en « Annexe … ».
 - **MC-2 — Déblocage de l'archive.** La décision mentionne un déblocage possible ; les protocoles MIRE (§26.9) ne sont pas construits. **A.** Récompense = crédits + recherche + fiche, sans déblocage. **(Appliqué par défaut)** **B.** Débloquer un protocole MIRE par archive quand ils existeront (Fiorina → « Fonderie »).
 - **MC-3 — Dates non confirmées.** 15 œuvres du catalogue généré n'ont pas d'année confirmée (*AVP 2000*, *Dark Horse*, *Kenner*…) ; leurs échos sont classés héritage par défaut **[PROPOSÉ]**, sans date inventée (§21.2 règle 6). Si *AVP 2000* désigne *Aliens versus Predator 2* (2230), ses huit échos deviendraient des préquelles.
+
+### B. LC-3 — catalogue après Fiorina — appliqué
+
+Nouveau lien revu `scripts/audit-campaigns-after-fiorina-v188.mjs`, dans le style des liens existants : données gelées, empreinte exacte de la déclaration JSON canonique de chaque campagne ajoutée (sans champ caché, accesseur ni trou), position fixe après Fiorina, identités uniques ; puis le reçu historique `FIORINA_HISTORICAL_CAMPAIGNS_V188`, inchangé, reçoit le préfixe exact de 527 lignes. Aucun reçu historique n'est réécrit ; le reçu seul refuse toujours le catalogue étendu et les octets modifiés (suite `verify-campaigns-after-fiorina-v188.mjs`). `story-quai-nord` est au catalogue : verrou (après l'Acte II), liste, lancement et issue par le raccordement existant.
+
+### C. Lot C — appliqué
+
+- **LC-1 → B étendu** : bonus de lancement des murs retiré (munitions et blindage) ; +120 de Sanaa retiré dans les **deux** missions de siège (C5 et l'évacuation : ses tourelles y sont déjà des sentinelles et des bandes), gardé dans *Dernier départ* et *La Reine du dépôt*. **LC-1b** : si le propriétaire voulait le retirer seulement de C5, rendre l'évacuation (une ligne dans `applyAct5LaunchAdvantagesV188`).
+- **LC-2 → B** : pertes retirées de l'appel et de la population de Port-Méridien (jamais sous zéro) ; pas d'effet sur la stabilité (non demandé).
+- **LC-4 → B** : routage et soudures sauvegardés dans la crise du hub (champ additif), retrouvés à la reprise.
+- **LC-5 → A** : perche 10 s sur facehugger / petite créature ; capteurs sismiques 1 600 px (conduits, sous le sol, pas lourds) ; scanner de contamination 900 px (porteurs, contaminés). Valeurs **[PROPOSÉ]**. **LC-5b** : le scanner désigne le porteur de C3 à distance (marqueur), sans valider le contrôle au poste de Noor ; dire si cela facilite trop C3.

@@ -146,15 +146,16 @@ test('annex and contract effects: research, alloy, population (active-site limit
   assert.equal(after.pieces.some(piece => piece.unavailable), false, 'every piece of the file is playable');
 });
 
-test('C5 « La nuit des murs » is act5-port-walls: the walls set the launch bonus, once per launch; its reward is paid once', () => {
+test('C5 « La nuit des murs » is act5-port-walls: the launch bonus is retired (LC-1); its reward is paid once', () => {
   assert.deepEqual(colonyC5LaunchBonusV188(0), { level: 0, ammo: 0, armour: 0 });
   assert.deepEqual(colonyC5LaunchBonusV188(1), { level: 1, ammo: 40, armour: 0 });
   assert.deepEqual(colonyC5LaunchBonusV188(3), { level: 3, ammo: 120, armour: 60 });
   const save = actOne(); save.colonyV188 = { schema: 188, sites: { ...sites(save), walls: { invested: 3, validated: 2 } } };
   save.player.ammo = { primary: 100 }; save.player.armor = 10;
   assert.equal(applyColonyC5LaunchV188(save, 'colony-c1'), null);
-  assert.deepEqual(applyColonyC5LaunchV188(save, COLONY_C5_CAMPAIGN_ID_V188), { level: 2, ammo: 40, armour: 60 });
-  assert.equal(save.player.ammo.primary, 140); assert.equal(save.player.armor, 60);
+  // Owner decision LC-1 (2026-11-28): the walls act through the siege (sentries, integrity, belts); the launch gives nothing.
+  assert.deepEqual(applyColonyC5LaunchV188(save, COLONY_C5_CAMPAIGN_ID_V188), { level: 2, ammo: 0, armour: 0 });
+  assert.equal(save.player.ammo.primary, 100); assert.equal(save.player.armor, 10);
   const reward = win(save, COLONY_C5_CAMPAIGN_ID_V188);
   assert.deepEqual(reward.site, { site: 'walls', level: 3 }, 'the paid north-wall turrets are validated by C5');
   assert.equal(applyColonyMissionResultV188(save, { success: true, campaignId: COLONY_C5_CAMPAIGN_ID_V188 }).kind, 'replay');

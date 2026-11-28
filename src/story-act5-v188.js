@@ -121,7 +121,7 @@ export const act5FinalMissionsDoneV188 = save => {
 export const ACT5_ADVISORS_V188 = Object.freeze([
   Object.freeze({ advantage: 'turrets', crewId: 'crew-07-sanaa-doyle', name: 'Sanaa Doyle',
     line: t('« Mes tourelles du quai nord ont encore leurs bandes. Je les démonte et je les monte sur le mur. »', '"My north-quay turrets still have their belts. I’ll strip them and mount them on the wall."'),
-    effect: t('Munitions +120 au départ de chaque mission finale', 'Ammunition +120 at the start of each final mission') }),
+    effect: t('Munitions +120 au départ de Dernier départ et de La Reine du dépôt ; au siège, ses tourelles deviennent des sentinelles et des bandes', 'Ammunition +120 at the start of Last Run and The Depot Queen; in the siege, her turrets become sentries and belts') }),
   Object.freeze({ advantage: 'armour', crewId: 'crew-16-cal-mercer', name: 'Cal Mercer',
     line: t('« Je renforce tout ce qui roule et tout ce qui marche. Le M577 d’abord, vos plaques ensuite. »', '"I’ll reinforce everything that rolls and everything that walks. The M577 first, your plates next."'),
     effect: t('Blindage porté à 100 au départ de chaque mission finale', 'Armour raised to 100 at the start of each final mission') }),
@@ -238,7 +238,9 @@ export function applyAct5LaunchAdvantagesV188(save, campaignId) {
   const state = act5StateV188(save);
   if (state.phase !== 'final' || !state.decision || !act5MissionPathV188(state.decision.option).includes(campaignId) || !save?.player) return [];
   const applied = [];
-  if (state.advantages.includes('turrets') && save.player.ammo && typeof save.player.ammo === 'object') {
+  // Owner decision LC-1 (2026-11-28): in the two siege missions Sanaa's turrets act as sentries and belts
+  // (colony-siege-v188.js), so the +120 launch ammunition is not given there any more.
+  if (state.advantages.includes('turrets') && !['act5-port-walls', 'act5-evacuation'].includes(campaignId) && save.player.ammo && typeof save.player.ammo === 'object') {
     save.player.ammo.primary = (Number(save.player.ammo.primary) || 0) + 120; applied.push('turrets');
   }
   if (state.advantages.includes('armour')) { save.player.armor = Math.max(Number(save.player.armor) || 0, 100); applied.push('armour'); }

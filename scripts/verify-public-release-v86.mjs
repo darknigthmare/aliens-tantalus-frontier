@@ -489,6 +489,9 @@ const FORGE_TOOLING_V140 = new Set([
   // V188 owner decisions of 2026-11-28 (mission classes, audit link, missions of bible §5.9-§5.10): source-only exact paths.
   'docs/development/MISSION_CLASSES_V188.md',
   'scripts/verify-mission-classes-v188.mjs',
+  'scripts/audit-campaigns-after-fiorina-v188.mjs',
+  'scripts/verify-campaigns-after-fiorina-v188.mjs',
+  'scripts/verify-lot-c-decisions-v188.mjs',
   'scripts/qa-campaign-sieges-v188.mjs',
   'scripts/verify-origin-abilities-v188.mjs',
   'scripts/verify-story-cinematics-v188.mjs',

@@ -1646,7 +1646,9 @@ function renderColonyReconstructionV188() {
   const missionsV188 = colonyMissionsPanelPartsV188(lang);
   if (!snapshot.open) { const hint = document.createElement('p'); hint.className = 'hint'; hint.textContent = COLONY_REASONS_V188[lang].locked; host.replaceChildren(title, hint, ...missionsV188); return; }
   const info = document.createElement('p'); info.className = 'hint';
-  info.textContent = en ? `Active sites ${snapshot.active}/${snapshot.activeLimit} · people brought back: ${snapshot.rescued}` : `Chantiers actifs ${snapshot.active}/${snapshot.activeLimit} · personnes ramenées : ${snapshot.rescued}`;
+  // V188 owner decision LC-2 (2026-11-28): the night's losses are said and taken from the population.
+  const lossesV188 = snapshot.nightLosses ? (en ? ` · lost during the night: ${snapshot.nightLosses} · population ${snapshot.population}` : ` · perdus pendant la nuit : ${snapshot.nightLosses} · population ${snapshot.population}`) : '';
+  info.textContent = (en ? `Active sites ${snapshot.active}/${snapshot.activeLimit} · people brought back: ${snapshot.rescued}` : `Chantiers actifs ${snapshot.active}/${snapshot.activeLimit} · personnes ramenées : ${snapshot.rescued}`) + lossesV188;
   const list = document.createElement('ul');
   for (const entry of snapshot.sites) {
     const item = document.createElement('li'), label = document.createElement('span');
@@ -4339,7 +4341,8 @@ function launchCampaign(campaign = null) {
   }
   if (colonyC5V188) {
     const en = document.documentElement.lang === 'en';
-    toast(colonyC5V188.level ? `${en ? 'C5 · Night of the walls: walls level' : 'C5 · La nuit des murs : murs niveau'} ${colonyC5V188.level}${colonyC5V188.ammo ? ` · +${colonyC5V188.ammo} ${en ? 'ammunition' : 'munitions'}` : ''}${colonyC5V188.armour ? ` · ${en ? 'armour' : 'blindage'} ${colonyC5V188.armour}` : ''}.`
+    // Owner decision LC-1 (2026-11-28): no launch bonus; the walls level is told and acts through the siege sentries.
+    toast(colonyC5V188.level ? `${en ? 'C5 · Night of the walls: walls level' : 'C5 · La nuit des murs : murs niveau'} ${colonyC5V188.level} · ${en ? 'sentries and wall integrity on the wall' : 'sentinelles et intégrité du mur'}${colonyC5V188.ammo ? ` · +${colonyC5V188.ammo} ${en ? 'ammunition' : 'munitions'}` : ''}${colonyC5V188.armour ? ` · ${en ? 'armour' : 'blindage'} ${colonyC5V188.armour}` : ''}.`
       : (en ? 'C5 · Night of the walls: no rebuilt wall, the port holds with what it has.' : 'C5 · La nuit des murs : aucun mur reconstruit, le port tient avec ce qu’il a.'));
   }
   byId('mission-title').textContent = campaign.name;
