@@ -7,9 +7,14 @@
 // A reload after arrival cannot charge the days twice: the jump receipt
 // (`galaxy.jumpV116`, phase `arrived`) is the only trigger and it is read once.
 
+// V188 spec 015 (owner decision 2026-11-23): the days now depend on the distance (`star-chart-v188.js`,
+// light-years at the Tantalus cruise speed). `JUMP_TRAVEL_DAYS_V188` stays as the fallback for a jump whose
+// worlds the chart does not know.
+import { jumpTravelDaysV188 } from './star-chart-v188.js';
+
 const t = (fr, en) => Object.freeze({ fr, en });
 
-// [PROPOSÉ] « un trajet entre systèmes prend des semaines » (§13.2): 14 days, the same for every jump.
+// [PROPOSÉ] « un trajet entre systèmes prend des semaines » (§13.2): 14 days when the distance is unknown.
 export const JUMP_TRAVEL_DAYS_V188 = 14;
 export const JUMP_TRAVEL_HOURS_V188 = JUMP_TRAVEL_DAYS_V188 * 24;
 
@@ -21,26 +26,34 @@ const TEXT = Object.freeze({
 });
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ''));
 
-/** Cost shown before departure (Q21). */
+/** Days in hypersleep between two worlds (distance on the chart); 14 when the chart does not know them. */
+export function jumpDaysBetweenV188(originId, destinationId) {
+  return jumpTravelDaysV188(originId, destinationId) ?? JUMP_TRAVEL_DAYS_V188;
+}
+/** Cost shown before departure (Q21). `readiness.days` wins when the caller resolved the route. */
 export function jumpTravelCostV188(readiness) {
-  return Object.freeze({ fuel: Math.max(0, Number(readiness?.fuel) || 0), days: JUMP_TRAVEL_DAYS_V188, hours: JUMP_TRAVEL_HOURS_V188 });
+  const days = Number.isFinite(Number(readiness?.days)) && Number(readiness.days) > 0 ? Math.round(Number(readiness.days)) : JUMP_TRAVEL_DAYS_V188;
+  return Object.freeze({ fuel: Math.max(0, Number(readiness?.fuel) || 0), days, hours: days * 24 });
 }
 export function jumpRouteTextV188(readiness, language = 'fr') {
   const cost = jumpTravelCostV188(readiness);
   return fill(TEXT.route[language === 'en' ? 'en' : 'fr'], cost);
 }
-export function jumpArrivalTextV188(language = 'fr') {
-  return fill(TEXT.arrived[language === 'en' ? 'en' : 'fr'], { days: JUMP_TRAVEL_DAYS_V188 });
+export function jumpArrivalTextV188(language = 'fr', days = JUMP_TRAVEL_DAYS_V188) {
+  return fill(TEXT.arrived[language === 'en' ? 'en' : 'fr'], { days });
 }
 
-/** Mutates the candidate save after `confirmJumpV115` returned 'arrived'. Returns the hours added (0 otherwise). */
-export function applyJumpTravelTimeV188(save, settlement) {
+/** Mutates the candidate save after `confirmJumpV115` returned 'arrived'. Returns the hours added (0 otherwise).
+ * `alreadySpentDays` (spec 015): days of the trip already added to the clock before a mid-route wake. */
+export function applyJumpTravelTimeV188(save, settlement, { alreadySpentDays = 0 } = {}) {
   if (settlement?.status !== 'arrived' || save?.galaxy?.jumpV116?.phase !== 'arrived' || !save.clock) return 0;
   if (save.galaxy.jumpV116.travelDaysV188 !== undefined) return 0;
-  const total = (save.clock.day - 1) * 24 + save.clock.hour + JUMP_TRAVEL_HOURS_V188;
+  const jump = save.galaxy.jumpV116, days = jumpDaysBetweenV188(jump.originWorldId, jump.destinationId);
+  const hours = Math.max(0, days - Math.max(0, Math.floor(Number(alreadySpentDays) || 0))) * 24;
+  const total = (save.clock.day - 1) * 24 + save.clock.hour + hours;
   save.clock.day = Math.floor(total / 24) + 1; save.clock.hour = Math.round((total % 24) * 100) / 100;
-  save.galaxy.jumpV116 = { ...save.galaxy.jumpV116, travelDaysV188: JUMP_TRAVEL_DAYS_V188 };
-  return JUMP_TRAVEL_HOURS_V188;
+  save.galaxy.jumpV116 = { ...jump, travelDaysV188: days };
+  return hours || days * 24;
 }
 
 // —— Owner decision 2026-11-23 (P-2): the jump stays blocked by an open infestation chain, but the map says

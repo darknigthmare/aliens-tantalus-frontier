@@ -65,7 +65,9 @@ export function deliverTravelMessagesV188(save, settlement, { relayRoomReady = r
   if (settlement?.status !== 'arrived' || jump?.phase !== 'arrived' || !Number.isSafeInteger(jump.completedAt) || !save.clock) return [];
   const state = normalizeTravelMessagesV188(save.travelMessagesV188);
   if (state.lastJumpAt === jump.completedAt) return [];
-  const arrival = Math.max(1, Math.floor(Number(save.clock.day) || 1)), departure = Math.max(1, arrival - JUMP_TRAVEL_DAYS_V188);
+  // Spec 015: the days of this jump are on its receipt (`travelDaysV188`, distance on the chart); 14 for an older receipt.
+  const travelDays = Number.isFinite(Number(jump.travelDaysV188)) ? Math.max(1, Math.round(Number(jump.travelDaysV188))) : JUMP_TRAVEL_DAYS_V188;
+  const arrival = Math.max(1, Math.floor(Number(save.clock.day) || 1)), departure = Math.max(1, arrival - travelDays);
   const origin = jump.originWorldId || null, destination = jump.destinationId || save.galaxy.shipWorldIdV116 || null;
   const done = save?.galaxy?.completedCampaignIds || [];
   const added = [];

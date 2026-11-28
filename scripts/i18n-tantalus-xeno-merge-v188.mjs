@@ -1284,7 +1284,14 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "Alimentation de secours",
       "Laboratoires",
       "Salle des registres",
-      "Sortie sous la résine"
+      "Sortie sous la résine",
+      "Sauts : toujours la séquence complète",
+      "Trajet en cours",
+      "Aucun saut confirmé à annuler",
+      "Aucun choix en attente",
+      "Choix inconnu",
+      "Zone en quarantaine",
+      "Zone interdite"
     ],
     "changed": {
       "Extraire le renseignement synthétique": {

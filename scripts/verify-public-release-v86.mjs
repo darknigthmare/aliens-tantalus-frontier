@@ -632,6 +632,13 @@ const FORGE_TOOLING_V140 = new Set([
   'specs/014-arsenal/spec.md',
   'specs/014-arsenal/plan.md',
   'specs/014-arsenal/tasks.md',
+  // V188 interstellar voyage (spec 015): suite, browser QA and spec, source-only exact paths.
+  'scripts/verify-voyage-v188.mjs',
+  'scripts/qa-voyage-v188.mjs',
+  'specs/015-voyage-interstellaire',
+  'specs/015-voyage-interstellaire/spec.md',
+  'specs/015-voyage-interstellaire/plan.md',
+  'specs/015-voyage-interstellaire/tasks.md',
   'docs/development/INSERTION_ART_SLOTS_V188.md',
   'docs/development/INSERTION_ART_PROVENANCE_20261116.json',
   'docs/development/INSERTION_ART_QA_20261116.md',

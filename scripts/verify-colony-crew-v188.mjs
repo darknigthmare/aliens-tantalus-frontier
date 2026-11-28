@@ -26,7 +26,7 @@ import {
 } from '../src/crew-quests-v188.js';
 import { CREW_QUESTS_TANTALUS_V188 } from '../src/crew-quests-tantalus-v188.js';
 import { ACT5_ADVISORS_V188, ACT5_SOLID_TRUST_V188 } from '../src/story-act5-v188.js';
-import { applyJumpTravelTimeV188 } from '../src/galaxy-travel-v188.js';
+import { applyJumpTravelTimeV188, jumpDaysBetweenV188 } from '../src/galaxy-travel-v188.js';
 import { deliverTravelMessagesV188, travelMessagesListV188, normalizeTravelMessagesV188, travelArrivalNoticeV188, TRAVEL_MESSAGES_MAX_V188 } from '../src/travel-messages-v188.js';
 import { COLONY_CREW_SLOTS_V188, COLONY_CREW_FILES_PRESENT_V188, COLONY_CREW_EVIDENCE_IDS_V188,
   ColonyCrewAssetLoaderV188, getColonyCrewSlotV188 } from '../src/colony-crew-slots-v188.js';
@@ -302,7 +302,8 @@ test('travel: messages that followed the Tantalus arrive once per jump, dated, i
   applyJumpTravelTimeV188(save, { status: 'arrived' });
   const added = deliverTravelMessagesV188(save, { status: 'arrived' }, { relayRoomReady: true });
   assert.deepEqual(added.map(entry => entry.kind), ['colony', 'asphodele', 'company', 'origin', 'destination']);
-  for (const message of added) { assert.equal(message.receivedDay, 17); assert.ok(message.sentDay < 17 && message.sentDay >= 3, message.kind); }
+  const arrivalDay = 3 + jumpDaysBetweenV188(COCYTE, 'world-01-acheron-lv-426'); // spec 015: the days follow the distance
+  for (const message of added) { assert.equal(message.receivedDay, arrivalDay); assert.ok(message.sentDay < arrivalDay && message.sentDay >= 3, message.kind); }
   assert.equal(added.find(entry => entry.kind === 'colony').receivedDay - added.find(entry => entry.kind === 'colony').sentDay, 2, 'relayed by Asphodèle');
   assert.deepEqual(deliverTravelMessagesV188(save, { status: 'arrived' }), [], 'never twice for the same jump');
   save.galaxy.worldState['world-01-acheron-lv-426'].infestation = 99;

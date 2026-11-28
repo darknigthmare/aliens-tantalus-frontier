@@ -7863,7 +7863,15 @@ export const EN_CATALOG_V185 = Object.freeze({
 "Alimentation de secours": "Emergency power",
 "Laboratoires": "Laboratories",
 "Salle des registres": "Register room",
-"Sortie sous la résine": "Exit under the resin"
+"Sortie sous la résine": "Exit under the resin",
+// V188 interstellar voyage, spec 015 (reviewed through i18n-catalog-maintenance-v186 merge).
+"Sauts : toujours la séquence complète": "Jumps: always the full sequence",
+"Trajet en cours": "Trip under way",
+"Aucun saut confirmé à annuler": "No confirmed jump to cancel",
+"Aucun choix en attente": "No choice pending",
+"Choix inconnu": "Unknown choice",
+"Zone en quarantaine": "Quarantined zone",
+"Zone interdite": "Forbidden zone"
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).

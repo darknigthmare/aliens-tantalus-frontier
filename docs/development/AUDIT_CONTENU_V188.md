@@ -791,3 +791,21 @@ Détail : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « tour 4 �
 | Ordres d'escouade | Mesurés (suivre, tenir, avancer, se regrouper, formations, doctrines) | Trois comportements à revoir, non modifiés (Q-RT-4) |
 
 Rien n'est déclaré « 1:1 » ; les valeurs réglées sont des réglages de jeu, pas des caractéristiques de la franchise.
+## Voyage interstellaire et carte du ciel (2026-11-23, spec 015)
+
+Détail : `specs/015-voyage-interstellaire/` ; bible §13.8 ; tests `scripts/verify-voyage-v188.mjs` (`test:voyage:v188`) ; QA Chromium `scripts/qa-voyage-v188.mjs`.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| Positions et distances | Table séparée : 65 mondes, 30 systèmes, 11 secteurs, en années-lumière ; catalogue inchangé | Positions **[PROPOSÉ]** sauf la distance Sol – Zeta II Reticuli |
+| Durée et carburant | Selon la distance ; une seule fonction de coût ; affichés avant le départ avec le réservoir restant | Tarifs **[PROPOSÉ]** à régler avec le carburant rendu par mission |
+| Routes | Saut libre, couloirs et escales, portée du réservoir, deux zones fermées ; raison et marche à suivre pour chaque refus | Zones fermées **[PROPOSÉ]** |
+| Carte | Carte des secteurs zoomable (clavier, souris, toucher), vue rapprochée du système | **Art en substituts Canvas** ; téléphone : grille d'étiquettes, sans zoom (repères en bande sous la carte) |
+| Repères | Six fiches d'archive sourcées, non visitables | Thedus **[À VÉRIFIER]** |
+| Séquence de saut | Complète, courte, réveil ; passable ; réglage | **Art en substituts Canvas** |
+| Réveils en route | Six événements, tirage déterministe, jamais bloquants | Suite du passager clandestin ; mise en scène de l'alerte de pont |
+| Temps | Résumé des mondes, journal daté, vivres, vieillissement (trois répliques) | Contrats non simulés ; simulation plafonnée à 30 jours par saut |
+| Arrivée | Rapport de veille, vue orbitale, monde en orbite derrière le titre | **Sites d'atterrissage non raccordés aux missions** |
+| Accès et caisson | Table de navigation sur la passerelle, caisson en baie cryogénique, raccourci du Commandement ; le sprite du hub se couche dans la capsule et s'en relève | Pose par rotation du sprite : aucune planche « allongé » dessinée |
+| Sauvegardes | Champ additif, reprise à chaque étape, ancien compte à rebours conservé | — |
+
