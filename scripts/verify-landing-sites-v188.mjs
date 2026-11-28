@@ -15,6 +15,7 @@ import { LANDING_TEMPLATE_SITES_V188, LANDING_SINGLE_SITE_REASONS_V188, landingS
 import { landingSitesV188, selectedLandingSiteV188, chooseLandingSiteV188, normalizeVoyageV188 } from '../src/voyage-v188.js';
 import { createDefaultSave, migrateSave } from '../src/save.js';
 import { DROPSHIP_HANDOVER_SKIPS_V188 } from '../src/mission-dropship-handover-v188.js';
+import { VEHICLES } from '../src/content-core-v50.js';
 import { STORY_ENDING_CHAPTERS_V188 } from '../src/story-campaign-v188.js';
 import { INSERTION_SAFE_ZONE_V188 } from '../src/insertion-safe-zone-v188.js';
 import { COLONY_LEVEL_IDS_V188 } from '../src/colony-mission-levels-v188.js';
@@ -144,6 +145,27 @@ test('safe zone: from every alternative site of every mission, no hostile placed
     }
   }
   assert.ok(checked > 450, `${checked} launches`);
+});
+
+test('in-level handover at the site: the UD-4L lands (foot and M577) or docks there, and hands over control on the site', async () => {
+  const handover = (mode, placeType) => ({ mode, placeType, dropshipId: 'ud4l', short: false });
+  for (const [id, siteId, extra] of [['pair-001-frontier', 'aire', { insertionHandoverV188: handover('foot', 'atmosphere') }],
+    ['pair-006-frontier', 'plateau', { vehicle: VEHICLES[0], insertionHandoverV188: handover('apc', 'atmosphere') }],
+    ['pair-001-mire', 'sas-arriere', { insertionHandoverV188: handover('foot', 'space') }]]) {
+    const campaign = campaignOf(id), world = worldOf(campaign), missionLevel = planOf(campaign), option = landingSiteRuntimeV188(campaign, missionLevel, siteId);
+    const { engine } = await fixture({ campaign, seed: missionLevel.levelSeed.seed, keepEnemies: true,
+      options: { world, missionLevel, levelSeed: missionLevel.levelSeed, operationId: `op-${id}`, landingSiteV188: option, ...extra } });
+    const node = engine.missionLevelRuntime.graph.nodes.find(entry => entry.id === option.nodeId), final = feet(engine.player);
+    tick(engine, .1);
+    const seq = engine.handoverV188;
+    assert.ok(seq?.kind === 'insertion', `${id}: the handover plays`);
+    if (extra.insertionHandoverV188.placeType === 'space') assert.ok(Math.abs(seq.collar.x + 96 - node.x) <= 2, 'the docking collar at the site');
+    else assert.ok(seq.ship && Math.abs(seq.groundY - node.y) <= 1, 'the dropship settles on the site floor');
+    if (seq.apc) assert.ok(seq.apc.finalX >= 0 && seq.apc.finalX + seq.apc.w <= engine.missionLevelBounds.width, 'the M577 stays inside the level');
+    tick(engine, seq.controlAt - seq.t + .05);
+    assert.equal(seq.blocking, false); assert.deepEqual(feet(engine.player), final, `${id}: control given on the site`);
+    assert.equal(engine.player.alive, true);
+  }
 });
 
 test('story levels C1 and C3: the dedicated phases start from the evacuation platform', async () => {
