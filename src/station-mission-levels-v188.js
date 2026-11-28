@@ -480,6 +480,8 @@ export function withStationMissionLevelsV188(Base) {
       if (runtime.spawnKey !== plan.key) { runtime.spawnKey = plan.key; runtime.spawned = 0; runtime.nextSpawnAt = runtime.phaseElapsed + (plan.first ?? 3); }
       const alive = (this.enemies || []).filter(enemy => enemy.alive && enemy.stationLevelSpawnV188 === this.stationPhaseIdV188()).length;
       if (runtime.spawned >= plan.total || alive >= plan.maxAlive || runtime.phaseElapsed < runtime.nextSpawnAt) return;
+      // The tension director paces the written phase (bible §0.3, §56.4); `scripted` plans stay as written.
+      if (this.authoredSpawnAllowedV188?.(plan.scripted === true) === false) { runtime.nextSpawnAt = runtime.phaseElapsed + 2; return; }
       const deck = this.stationDeckV188(plan.y), marines = this.stationMarinesV188();
       if (!deck || !marines.length) return;
       const same = marines.filter(actor => Math.abs(feet(actor) - plan.y) < 40).map(actor => ({ x: centre(actor) }));
@@ -492,20 +494,20 @@ export function withStationMissionLevelsV188(Base) {
       if (!Number.isFinite(x) && runtime.spawned % 3) x = stationSpawnXV188({ marines: reference, side: plan.side, deck, offset: 0, blocked });
       if (!Number.isFinite(x)) { runtime.nextSpawnAt = runtime.phaseElapsed + 1; return; }
       this.spawnStationEnemyV188(plan.pool || 'drone', x, plan.y);
-      runtime.spawned += 1; runtime.nextSpawnAt = runtime.phaseElapsed + plan.interval;
+      runtime.spawned += 1; runtime.nextSpawnAt = runtime.phaseElapsed + (this.authoredSpawnIntervalV188?.(plan.interval, plan.scripted === true) ?? plan.interval);
     }
     /** [PROPOSÉ] encounter of each phase: few stalkers in the horror levels, waves in S4. */
     stationSpawnPlanV188() {
       const level = this.stationLevelV188, phase = this.stationPhaseIdV188(), pr = level.progress, { decks } = level.places, id = level.campaignId;
       if (id === 'station-s1') {
-        if (phase === 'ring' && pr.salvagers === 'forced') return { key: 'salvagers', total: 3, maxAlive: 3, interval: 2, first: 2, side: 'east', y: decks.low, pool: 'salvager' };
+        if (phase === 'ring' && pr.salvagers === 'forced') return { key: 'salvagers', total: 3, maxAlive: 3, interval: 2, first: 2, side: 'east', y: decks.low, pool: 'salvager', scripted: true };
         if (phase === 'ring') return { key: 'ring-stalker', total: 2, maxAlive: 1, interval: 25, first: 14, side: 'east', y: decks.low };
         if (phase === 'control') return { key: 'control', total: 3, maxAlive: 2, interval: 10, first: 6, side: 'west', y: decks.top };
         return phase === 'extract' ? { key: 'extract', total: 2, maxAlive: 2, interval: 12, first: 5, side: 'west', y: decks.low } : null;
       }
       if (id === 'station-s2') {
         if (phase === 'sectors') return { key: 'sectors', total: 2, maxAlive: 1, interval: 20, first: 15, side: 'east', y: decks.low };
-        if (phase === 'cassius') return { key: 'wake', total: 3, maxAlive: 3, interval: 1.5, first: 1, side: 'east', y: decks.low };
+        if (phase === 'cassius') return { key: 'wake', total: 3, maxAlive: 3, interval: 1.5, first: 1, side: 'east', y: decks.low, scripted: true };
         return phase === 'extract' ? { key: 'extract', total: 3, maxAlive: 2, interval: 8, first: 6, side: 'west', y: decks.low } : null;
       }
       if (id === 'station-s3') {
@@ -515,7 +517,7 @@ export function withStationMissionLevelsV188(Base) {
         if (phase === 'escape') return { key: 'confined', total: (pr.routes.includes('vents') ? 4 : 6) + (forced ? 2 : 0), maxAlive: 3, interval: 4, first: 2, side: 'west', y: decks.low };
         return phase === 'extract' ? { key: 'pursuit', total: 2, maxAlive: 2, interval: 6, first: 3, side: 'west', y: decks.low } : null;
       }
-      if (phase === 'nest' && pr.purge > 0) return { key: 'nest-wake', total: 2, maxAlive: 2, interval: 3, first: 1, side: 'west', y: decks.mid };
+      if (phase === 'nest' && pr.purge > 0) return { key: 'nest-wake', total: 2, maxAlive: 2, interval: 3, first: 1, side: 'west', y: decks.mid, scripted: true };
       if (phase === 'pressure') return { key: 'pressure', total: 3, maxAlive: 2, interval: 14, first: 10, side: 'east', y: decks.mid };
       if (phase === 'hold') {
         // S9-2 [PROPOSÉ]: allied salvagers thin the hold; hostile ones take two places of it.

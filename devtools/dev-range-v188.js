@@ -19,6 +19,8 @@ const CASTE_REPRESENTATIVES = (() => {
   for (const enemy of ENEMIES) if (!byCaste.has(enemy.caste)) byCaste.set(enemy.caste, enemy);
   return [...byCaste.values()];
 })();
+/** Range targets that show a campaign caste behaviour the representatives above do not carry (lot B, item 4). */
+export const CAMPAIGN_CASTE_TARGETS_V188 = Object.freeze(['enemy-028-reef-spitter'].map(id => ENEMIES.find(entry => entry.id === id)).filter(Boolean));
 const AUDIO_SKIP = new Set(['constructor', 'prepare', 'unlock', 'setScene', 'update', 'tick']);
 
 export async function startDevRangeV188({ engine, api, session, log }) {
@@ -103,7 +105,8 @@ export async function startDevRangeV188({ engine, api, session, log }) {
     log('range-restart', { weapon: weapon.id, equipment: equipment.map(item => item.id) });
   }
   function clearHostiles() {
-    engine.enemies = (engine.enemies || []).filter(enemy => enemy.devRangeV188);
+    // A range Carrier's released facehuggers stay: they are part of the target's behaviour (src/caste-behaviors-v188.js).
+    engine.enemies = (engine.enemies || []).filter(enemy => enemy.devRangeV188 || String(enemy.carrierBroodV188 || '').startsWith('dev-range-'));
     if (engine.hordeDirectorV132) engine.hordeDirectorV132.phase = 'exhausted';
   }
   function groundAt(x) {
@@ -249,7 +252,10 @@ function mountPanel(range) {
   const tabs = [['weapons', 'Armes'], ['equipment', 'Équipement'], ['squad', 'Escouade'], ['targets', 'Cibles'], ['measures', 'Mesures'], ['tuning', 'Réglages'], ['log', 'Journal']];
   const weaponOptions = WEAPONS.map(entry => `<option value="${entry.id}">${escapeHtml(entry.name)} · ${escapeHtml(entry.family)}${(entry.tags || []).length ? ` · ${escapeHtml(entry.tags.join('/'))}` : ''}</option>`).join('');
   const equipmentOptions = EQUIPMENT.map(entry => `<option value="${entry.id}">${escapeHtml(entry.name)} · ${escapeHtml(entry.grade)} · ${escapeHtml(entry.utility)}</option>`).join('');
-  const casteOptions = CASTE_REPRESENTATIVES.map(entry => `<option value="${entry.id}">${escapeHtml(entry.caste)} · ${escapeHtml(entry.name)}</option>`).join('');
+  // Campaign caste behaviours (src/caste-behaviors-v188.js): the exact Spitter keeps its own contract, so the Reef Spitter
+  // (a spitting caste without one) is listed after the representatives to see the « keep the line of fire » rule.
+  const casteOptions = [...CASTE_REPRESENTATIVES, ...CAMPAIGN_CASTE_TARGETS_V188.filter(entry => !CASTE_REPRESENTATIVES.includes(entry))]
+    .map(entry => `<option value="${entry.id}">${escapeHtml(entry.caste)} · ${escapeHtml(entry.name)}</option>`).join('');
   const placeables = [...PLACEABLE_CATALOG_V86, ...PLACEABLE_EXTENSION_CATALOG_V132].map(entry => escapeHtml(entry.catalogId || entry.id || entry.name)).join(', ');
   panel.innerHTML = `<nav role="tablist">${tabs.map(([id, label], index) => `<button type="button" role="tab" data-range-tab="${id}" aria-selected="${index === 0}">${label}</button>`).join('')}<button type="button" data-range-collapse aria-expanded="true" aria-label="Replier ou déplier le stand">▾</button></nav>
     <section data-range-panel="weapons"><label>Arme <select data-range-weapon>${weaponOptions}</select></label> <button type="button" data-range-equip-weapon>Équiper (relance du niveau)</button>

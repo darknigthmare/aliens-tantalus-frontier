@@ -50,6 +50,7 @@ import { withHubPrologueRoomsV188 } from './hub-prologue-rooms-v188.js';
 import { detectReactiveTriggersV188, selectReactiveLinesV188 } from './reactive-lines-v188.js';
 import { applyAccessibilityV188, installKeyRemapV188, mountKeyBindingsUiV188, normalizeKeyBindingsV188, soundCaptionV188 } from './accessibility-v188.js';
 import { spareCrewMemberV188, normalizeCrewPermadeathV188, normalizeCustomDifficultyV188, normalizeOriginV188, CUSTOM_DIFFICULTY_BOUNDS_V188 } from './run-options-v188.js';
+import { missionLoadoutVerdictV188 } from './mission-register-v188.js';
 import { cueForGameEventV188, casteCueV188 } from './audio-cues-v188.js';
 import { deriveStoryCampaignV188, markStoryDebriefSeenV188, markStoryCinematicSeenV188, STORY_RELAY_CAMPAIGN_ID_V188, storyEndingReachedV188, resolveM577ManifestV188, normalizeStoryCampaignV188, startInterludeV188, interludeCrisisDeckBoundV188, interludeCrisisClearedV188, resolveInterludeV188, rescueJunParkV188, interludeChoicePendingV188, interludeDueV188, markStoryBeatSeenV188, reconcileInterludeCrisisV188 } from './story-campaign-v188.js';
 import { InGameStagingV188, STAGED_BEATS_V188 } from './ingame-staging-v188.js';
@@ -2860,11 +2861,17 @@ function renderOperationPlan() {
   const specialNotice = specialOperation
     ? `<div class="special-operation-notice"><span>ORDRE PRIORITAIRE</span><b>${escapeHtml(specialOperation.promisedTitle)}</b><p>${specialNoticeCopy}</p></div>`
     : soloNoticeV121;
+  // V188 mission loadout rule (bible §6.2, `colony-a-abri`): said in the plan, never a hidden swap.
+  const loadoutVerdictV188 = missionLoadoutVerdictV188(campaign, weapon);
+  const loadoutNoticeV188 = loadoutVerdictV188.rule
+    ? `<div class="special-operation-notice" data-loadout-rule-v188="${loadoutVerdictV188.allowed ? 'allowed' : 'replaced'}"><span>RÈGLE DE MISSION</span><b>PAS D’ARME LOURDE EN ZONE CIVILE</b><p>${loadoutVerdictV188.allowed
+      ? 'Arme autorisée pour cette mission.' : `${escapeHtml(weapon?.name || 'Arme lourde')} reste à bord · fusil M41A de dotation pour cette mission.`}</p></div>`
+    : '';
   const fiorinaCutV114 = operation ? fiorinaCutForOperationV114(operation) : pendingFiorinaCutV114;
   const fiorinaSelectorV114 = fiorinaV114
     ? `<label class="field" for="fiorina-cut-v114">VERSION DE L’ARCHIVE<select id="fiorina-cut-v114" ${operation ? 'disabled' : ''}>${FIORINA_CUTS_V114.map(cut => `<option value="${cut.id}" ${cut.id === fiorinaCutV114 ? 'selected' : ''}>${escapeHtml(cut.label)} · ${escapeHtml(cut.detail)}</option>`).join('')}</select></label>`
     : '';
-  byId('operation-plan').innerHTML = `<span class="eyebrow">PLAN OPÉRATIONNEL · ${escapeHtml(campaign.mode)}</span><h3>${escapeHtml(campaign.name)}</h3><p>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))} · ${escapeHtml(campaign.archiveWorld?.name || world.name)}</p>${specialNotice}${fiorinaSelectorV114}${recoveryNotice}<div class="operation-risk"><b>${brief.risk}%</b><span>RISQUE</span></div><div class="data-list"><span>TRANSIT</span><b>${brief.hours} h</b><span>COÛT</span><b>${formatCost(brief.cost)}</b><span>RÉCOMPENSE</span><b>${formatCost(brief.reward)}</b>${researchBonusRowV188(campaign)}<span>ESCOUADE</span><b>${fiorinaV114 ? 'RIPLEY · ARCHIVE SOLO' : soloOperationV121 ? 'UN OPÉRATEUR · SOLO' : escapeHtml(crewNames.join(', ') || 'AUCUNE')}</b>${soloOperationV121 ? '' : unavailableCrewRowsV188}<span>ARME</span><b>${fiorinaV114 ? 'FUSÉES DE DIVERSION' : escapeHtml(weapon?.name || 'AUCUNE')}</b><span>ÉQUIPEMENT</span><b>${fiorinaV114 ? 'OUTILS RÉCUPÉRÉS SUR PLACE' : escapeHtml(equipment.join(', ') || 'AUCUN')}</b><span>VÉHICULE</span><b>${escapeHtml(vehicle?.name || 'AUCUN')}${issuedVehicle ? ' · FOURNI SUR ZONE' : ''}</b></div><div class="button-row"><button id="operation-launch" class="button primary wide" ${launchDisabled ? 'disabled' : ''}>${launchLabel}</button>${recoveryAction}</div>${launchRefusalV188}`;
+  byId('operation-plan').innerHTML = `<span class="eyebrow">PLAN OPÉRATIONNEL · ${escapeHtml(campaign.mode)}</span><h3>${escapeHtml(campaign.name)}</h3><p>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))} · ${escapeHtml(campaign.archiveWorld?.name || world.name)}</p>${specialNotice}${loadoutNoticeV188}${fiorinaSelectorV114}${recoveryNotice}<div class="operation-risk"><b>${brief.risk}%</b><span>RISQUE</span></div><div class="data-list"><span>TRANSIT</span><b>${brief.hours} h</b><span>COÛT</span><b>${formatCost(brief.cost)}</b><span>RÉCOMPENSE</span><b>${formatCost(brief.reward)}</b>${researchBonusRowV188(campaign)}<span>ESCOUADE</span><b>${fiorinaV114 ? 'RIPLEY · ARCHIVE SOLO' : soloOperationV121 ? 'UN OPÉRATEUR · SOLO' : escapeHtml(crewNames.join(', ') || 'AUCUNE')}</b>${soloOperationV121 ? '' : unavailableCrewRowsV188}<span>ARME</span><b>${fiorinaV114 ? 'FUSÉES DE DIVERSION' : escapeHtml(weapon?.name || 'AUCUNE')}</b><span>ÉQUIPEMENT</span><b>${fiorinaV114 ? 'OUTILS RÉCUPÉRÉS SUR PLACE' : escapeHtml(equipment.join(', ') || 'AUCUN')}</b><span>VÉHICULE</span><b>${escapeHtml(vehicle?.name || 'AUCUN')}${issuedVehicle ? ' · FOURNI SUR ZONE' : ''}</b></div><div class="button-row"><button id="operation-launch" class="button primary wide" ${launchDisabled ? 'disabled' : ''}>${launchLabel}</button>${recoveryAction}</div>${launchRefusalV188}`;
   byId('operation-launch').onclick = () => launchCampaign(campaign);
   if (fiorinaV114 && !operation) byId('fiorina-cut-v114').onchange = event => {
     pendingFiorinaCutV114 = event.target.value === 'assembly' ? 'assembly' : 'theatrical';
@@ -3472,6 +3479,7 @@ function renderProfiles() {
     const element = byId(`setting-custom-${key}-v188`);
     if (element) element.value = saveSystem.data.settings.customDifficultyV188?.[key] ?? 1;
   }
+  if (byId('setting-custom-noFalseAlarms-v188')) byId('setting-custom-noFalseAlarms-v188').checked = saveSystem.data.settings.customDifficultyV188?.noFalseAlarms === true;
   if (byId('setting-custom-v188')) byId('setting-custom-v188').hidden = saveSystem.data.settings.difficulty !== 'custom';
   byId('setting-coop').checked = saveSystem.data.settings.coop;
   byId('setting-motion').checked = saveSystem.data.settings.reducedMotion;
@@ -5863,6 +5871,13 @@ function bind() {
       } catch (error) { renderProfiles(); toast(error.message); }
     };
   }
+  // V188 (Q72 default): the custom difficulty can switch the motion-tracker false echoes off.
+  if (byId('setting-custom-noFalseAlarms-v188')) byId('setting-custom-noFalseAlarms-v188').onchange = event => {
+    try {
+      const customDifficultyV188 = normalizeCustomDifficultyV188({ ...saveSystem.data.settings.customDifficultyV188, noFalseAlarms: event.target.checked === true });
+      saveSystem.commit({ settings: { ...saveSystem.data.settings, customDifficultyV188: { ...customDifficultyV188 } } }); renderProfiles();
+    } catch (error) { renderProfiles(); toast(error.message); }
+  };
   for (const [id, [key, read]] of Object.entries(settingBindings)) byId(id).onchange = (event) => {
     try {
       saveSystem.commit({ settings: { ...saveSystem.data.settings, [key]: read(event.target) } }); applyRuntimeSettings();

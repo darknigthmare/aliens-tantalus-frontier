@@ -146,8 +146,10 @@ export function stepHeldInteractionV188(progress, { held = false, inReach = fals
   return { progress: paused ? value : Math.min(1, value + Math.max(0, dt) / Math.max(.1, seconds)), paused };
 }
 /** Panic meter step (C3): aiming at or running near civilians raises it; it decays otherwise. */
-export function stepPanicV188(panic, { aimingAtCivilian = false, runningNearCivilian = false, dt = 0 } = {}) {
-  const rules = R.panic, rise = (aimingAtCivilian ? rules.aim : 0) + (runningNearCivilian ? rules.run : 0);
+export function stepPanicV188(panic, { aimingAtCivilian = false, runningNearCivilian = false, dt = 0, riseScale = 1 } = {}) {
+  // `riseScale`: origin-02 « Calmer les civils » slows the rise (−25 %); the decay is not changed.
+  const rules = R.panic, scale = Number.isFinite(riseScale) && riseScale > 0 ? riseScale : 1;
+  const rise = ((aimingAtCivilian ? rules.aim : 0) + (runningNearCivilian ? rules.run : 0)) * scale;
   const next = Math.max(0, Math.min(rules.threshold, (Number(panic) || 0) + (rise ? rise : -rules.decay) * Math.max(0, dt)));
   return { panic: next, scatter: next >= rules.threshold };
 }
@@ -433,6 +435,9 @@ export function withColonyMissionLevelsV188(Base) {
       if (runtime.spawnKey !== plan.key) { runtime.spawnKey = plan.key; runtime.spawned = 0; runtime.nextSpawnAt = runtime.phaseElapsed + (plan.first ?? 3); }
       const alive = (this.enemies || []).filter(enemy => enemy.alive && enemy.colonyLevelSpawnV188 === this.colonyPhaseIdV188()).length;
       if (runtime.spawned >= plan.total || alive >= plan.maxAlive || runtime.phaseElapsed < runtime.nextSpawnAt) return;
+      // The tension director paces the written phase (bible §0.3, §56.4): no new creature during a peak or a relax.
+      // A plan marked `scripted` (an ambush the player springs, the authored peak of a weld) is left as written.
+      if (this.authoredSpawnAllowedV188?.(plan.scripted === true) === false) { runtime.nextSpawnAt = runtime.phaseElapsed + 2; return; }
       const deck = this.colonyDeckV188(plan.y), marines = this.colonyMarinesV188().filter(actor => Math.abs(feet(actor) - plan.y) < 40).map(actor => ({ x: centre(actor) }));
       if (!deck) return;
       const reference = marines.length ? marines : this.colonyMarinesV188().map(actor => ({ x: centre(actor) }));
@@ -440,7 +445,7 @@ export function withColonyMissionLevelsV188(Base) {
         blocked: candidate => !deck.supported(candidate) || reference.some(entry => deck.closedBetween(candidate, entry.x)) });
       if (!Number.isFinite(x)) { runtime.nextSpawnAt = runtime.phaseElapsed + 1; return; }
       this.spawnColonyEnemyV188(plan.pool || 'drone', x, plan.y, { index: runtime.spawned });
-      runtime.spawned += 1; runtime.nextSpawnAt = runtime.phaseElapsed + plan.interval;
+      runtime.spawned += 1; runtime.nextSpawnAt = runtime.phaseElapsed + (this.authoredSpawnIntervalV188?.(plan.interval, plan.scripted === true) ?? plan.interval);
     }
     colonySpawnPlanV188() {
       const level = this.colonyLevelV188, phase = this.colonyPhaseIdV188(), pr = level.progress, p = level.places, id = level.campaignId;
@@ -449,12 +454,12 @@ export function withColonyMissionLevelsV188(Base) {
         if (phase === 'contain') return { key: 'contain', total: 4, maxAlive: 2, interval: 9, first: 6, side: 'east', y: street };
         if (phase === 'evacuate') return pr.civilians.some(entry => entry.state === 'follow') ? { key: 'evacuate', total: 6, maxAlive: 3, interval: 7, first: 4, side: 'west', y: street } : null;
         if (phase === 'weld') return pr.weldA < 1 ? { key: 'weld-a', total: 4, maxAlive: 3, interval: 6, first: 8, side: 'west', y: street }
-          : { key: 'weld-b-peak', total: 8, maxAlive: 5, interval: 2.2, first: 1.5, side: 'east', y: street, pool: 'drone' };
+          : { key: 'weld-b-peak', total: 8, maxAlive: 5, interval: 2.2, first: 1.5, side: 'east', y: street, pool: 'drone', scripted: true };
         return null; // a quiet run to extraction
       }
       if (id === 'colony-c2') {
-        if (phase === 'ducts' && pr.ambush) return { key: 'ducts-ambush', total: 3, maxAlive: 3, interval: 1.2, first: .5, side: 'east', y: p.decks.mid };
-        if (phase === 'nest' && pr.purge >= 1) return { key: 'nest-wake', total: 3, maxAlive: 3, interval: 1.5, first: .5, side: 'west', y: p.decks.low };
+        if (phase === 'ducts' && pr.ambush) return { key: 'ducts-ambush', total: 3, maxAlive: 3, interval: 1.2, first: .5, side: 'east', y: p.decks.mid, scripted: true };
+        if (phase === 'nest' && pr.purge >= 1) return { key: 'nest-wake', total: 3, maxAlive: 3, interval: 1.5, first: .5, side: 'west', y: p.decks.low, scripted: true };
         if (phase === 'extract') return { key: 'surge', total: 4, maxAlive: 3, interval: 5, first: 3, side: 'west', y: p.decks.low };
         return null;
       }
@@ -675,7 +680,8 @@ export function withColonyMissionLevelsV188(Base) {
       });
       // Aiming at someone: the aim lock held (Shift) or a shot just fired, towards them; a mouse cursor alone is not a threat.
       const aiming = Boolean(actor && (this.keys?.has(actor.coop ? 'ShiftRight' : 'ShiftLeft') || actor.aimLockedV124 || actor.fireClock > 0 || this.keys?.has(actor.coop ? 'KeyO' : 'KeyF')));
-      const step = stepPanicV188(pr.panic, { aimingAtCivilian: aiming && near(R.panic.aimRange, true), runningNearCivilian: Math.abs(Number(actor?.vx) || 0) > R.panic.runSpeed && near(R.panic.runRange, false), dt });
+      const step = stepPanicV188(pr.panic, { aimingAtCivilian: aiming && near(R.panic.aimRange, true), runningNearCivilian: Math.abs(Number(actor?.vx) || 0) > R.panic.runSpeed && near(R.panic.runRange, false), dt,
+        riseScale: 1 + (Number(this.originValueV188?.('civilianPanic')) || 0) });
       pr.panic = step.panic;
       if (step.scatter) {
         pr.panic = R.panic.afterScatter; pr.scatters += 1;

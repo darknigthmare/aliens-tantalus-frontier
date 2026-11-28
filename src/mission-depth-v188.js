@@ -27,6 +27,9 @@ export const SQUAD_DEPTH_LANES_V188 = Object.freeze([-14, 14, -26, 26]);
  * (ambusher, runner) are never held.
  */
 export const ENEMY_DEPTH_SPREAD_V188 = Object.freeze({ offsets: Object.freeze([0, 10, -10, 16, -16]), engaged: 1, holdDistance: 150, hysteresis: 40 });
+/** Q35 (default answer A) [PROPOSÉ]: at most three prowlers act with their own timing in a hold at once; the
+ * others take a place in the ordinary queue (they wait at `holdDistance` until one of the three falls). */
+export const PROWLER_HOLD_CAP_V188 = 3;
 const rangedCaste = enemy => Boolean(enemy?.isBoss || ['spitter', 'shooter'].includes(enemy?.behavior));
 const ownTiming = enemy => ['ambusher', 'runner'].includes(enemy?.behaviorProfileV119?.id);
 const centreOf = actor => actor.x + (actor.w || 0) / 2;
@@ -201,6 +204,7 @@ export function withMissionDepthRoomsV188(Base) {
       const rules = ENEMY_DEPTH_SPREAD_V188;
       const marines = [this.player, this.coopEnabled ? this.coop : null].filter(actor => actor?.alive !== false && inDepthSectionV188(section, actor));
       const groups = new Map(marines.map(marine => [marine, []]));
+      let prowlers = 0, held = 0; this.prowlersHeldV188 = 0;
       for (const enemy of this.enemies || []) {
         if (!marines.length || !enemy.alive || enemy.dormant || this.spansDepthV188(enemy) || !inDepthSectionV188(section, enemy)) { enemy.depthSpreadV188 = null; continue; }
         const target = [...marines].sort((a, b) => Math.abs(centreOf(a) - centreOf(enemy)) - Math.abs(centreOf(b) - centreOf(enemy)))[0];
@@ -212,7 +216,10 @@ export function withMissionDepthRoomsV188(Base) {
         list.sort((a, b) => key(a) - key(b) || String(a.id).localeCompare(String(b.id)));
         let engaged = 0;
         list.forEach((enemy, rank) => {
-          const free = rangedCaste(enemy) || ownTiming(enemy) || enemy.staggerClock > 0;
+          const prowler = enemy.behaviorProfileV119?.id === 'ambusher';
+          const capped = prowler && ++prowlers > PROWLER_HOLD_CAP_V188;
+          if (capped) this.prowlersHeldV188 = held += 1;
+          const free = rangedCaste(enemy) || (ownTiming(enemy) && !capped) || enemy.staggerClock > 0;
           const engage = free || engaged < rules.engaged;
           if (engage && !free) engaged++;
           enemy.depthSpreadV188 = { target: marine, rank, offset: rules.offsets[rank % rules.offsets.length], engaged: engage, hold: !engage };

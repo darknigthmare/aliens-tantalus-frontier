@@ -7871,7 +7871,14 @@ export const EN_CATALOG_V185 = Object.freeze({
 "Aucun choix en attente": "No choice pending",
 "Choix inconnu": "Unknown choice",
 "Zone en quarantaine": "Quarantined zone",
-"Zone interdite": "Forbidden zone"
+"Zone interdite": "Forbidden zone",
+// V188 campaign combat, lots A and B (reviewed through i18n-catalog-maintenance-v186 merge).
+"Porteur : il lâche ses parasites !": "Carrier: it is releasing its parasites!",
+"RÈGLE DE MISSION": "MISSION RULE",
+"PAS D’ARME LOURDE EN ZONE CIVILE": "NO HEAVY WEAPON IN CIVILIAN AREAS",
+"Arme autorisée pour cette mission.": "Weapon allowed for this mission.",
+"Sans fausses alertes du détecteur": "No motion tracker false alarms",
+"Chaque réglage va de 50 % à 150 % du niveau Standard. Les alertes regroupent les faux échos, les vagues et le rythme des phases écrites.": "Each setting ranges from 50% to 150% of the Standard level. Alerts cover false echoes, waves and the pace of written phases."
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).
@@ -8539,5 +8546,7 @@ export const EN_PATTERNS_V185 = Object.freeze({
 "DISJONCTEURS {0}/2": "BREAKERS {0}/2",
 "BRUIT {0} %": "NOISE {0} %",
 "ALERTE PLANÉTAIRE {0} s": "PLANETARY ALERT {0} s",
-"JOURNAUX {0}/3": "JOURNALS {0}/3"
+"JOURNAUX {0}/3": "JOURNALS {0}/3",
+// V188 campaign combat, lot B: mission loadout rule of `colony-a-abri`.
+"{0} reste à bord · fusil M41A de dotation pour cette mission.": "{0} stays aboard · standard-issue M41A rifle for this mission."
 });

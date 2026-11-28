@@ -1291,7 +1291,13 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "Aucun choix en attente",
       "Choix inconnu",
       "Zone en quarantaine",
-      "Zone interdite"
+      "Zone interdite",
+      "Porteur : il lâche ses parasites !",
+      "RÈGLE DE MISSION",
+      "PAS D’ARME LOURDE EN ZONE CIVILE",
+      "Arme autorisée pour cette mission.",
+      "Sans fausses alertes du détecteur",
+      "Chaque réglage va de 50 % à 150 % du niveau Standard. Les alertes regroupent les faux échos, les vagues et le rythme des phases écrites."
     ],
     "changed": {
       "Extraire le renseignement synthétique": {
@@ -1445,7 +1451,8 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "DISJONCTEURS {0}/2",
       "BRUIT {0} %",
       "ALERTE PLANÉTAIRE {0} s",
-      "JOURNAUX {0}/3"
+      "JOURNAUX {0}/3",
+      "{0} reste à bord · fusil M41A de dotation pour cette mission."
     ],
     "changed": {
       "TEMPS {0} S · VISÉE {1}": {

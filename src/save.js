@@ -13,7 +13,8 @@ import { cheyenneFuelSavingV188 } from './asphodele-economy-v188.js';
 import { normalizeHubDepthV188 } from './hub-depth-rooms-v188.js';
 import { createReactiveLinesV188, normalizeReactiveLinesV188 } from './reactive-lines-v188.js';
 import { normalizeColorblindV188, normalizeTextScaleV188, normalizeKeyBindingsV188, defaultKeyBindingsV188 } from './accessibility-v188.js';
-import { spareCrewMemberV188, normalizeOriginV188, normalizeCustomDifficultyV188, DEFAULT_CUSTOM_DIFFICULTY_V188 } from './run-options-v188.js';
+import { spareCrewMemberV188, normalizeOriginV188, normalizeCustomDifficultyV188, DEFAULT_CUSTOM_DIFFICULTY_V188,
+  crewConvalescingV188, crewConvalescenceDayV188, releaseConvalescentCrewV188 } from './run-options-v188.js';
 import { createStoryCampaignV188, normalizeStoryCampaignV188 } from './story-campaign-v188.js';
 import { COSTUMES, CREW, RELEASE, VEHICLES, WORLDS, CAMPAIGNS, WEAPONS, EQUIPMENT } from './content.js';
 import { createArbiterCampaignProgressV190, normalizeArbiterCampaignProgressV190, getArbiterMissionV190,
@@ -869,6 +870,8 @@ export function advanceStrategicClock(save, hours) {
   const next = Math.max(0, (save.clock.day - 1) * 24 + save.clock.hour + Math.max(0, Number(hours) || 0));
   save.clock.day = Math.floor(next / 24) + 1;
   save.clock.hour = Math.round((next % 24) * 100) / 100;
+  // V188 (bible §55.5): a grave wound ends its convalescence when its day comes.
+  releaseConvalescentCrewV188(save);
   return save.clock;
 }
 
@@ -1175,7 +1178,7 @@ export function executeStrategicAction(save, actionId) {
       member.health = clamp(member.health + healing);
       member.stress = clamp(member.stress - 24);
       member.fatigue = clamp(member.fatigue - 30);
-      if (['injured', 'recovering'].includes(member.status) && member.health >= 70) member.status = 'active';
+      if (['injured', 'recovering'].includes(member.status) && member.health >= 70 && !crewConvalescingV188(member, save.clock.day)) member.status = 'active';
     }
     save.hub.systems.morale = clamp(save.hub.systems.morale + (incident ? 3 : 7));
     result = 'Rotation terminée : santé +' + healing + ', stress -24, fatigue -30.';
@@ -1497,10 +1500,12 @@ export function treatCrewMember(save, crewId) {
   member.health = clamp(member.health + healing);
   member.stress = clamp(member.stress - 12);
   member.fatigue = clamp(member.fatigue - 15);
-  if (['injured', 'recovering'].includes(member.status) && member.health >= 70) member.status = 'active';
+  const convalescentV188 = crewConvalescingV188(member, save.clock.day);
+  if (['injured', 'recovering'].includes(member.status) && member.health >= 70 && !convalescentV188) member.status = 'active';
   strategy.serial += 1;
   advanceStrategicClock(save, 1);
-  addStrategyLog(save, { type: 'medical', title: 'Traitement individuel', risk: 0, incident: false, result: crewId + ' stabilisé : santé +' + healing + '.' });
+  addStrategyLog(save, { type: 'medical', title: 'Traitement individuel', risk: 0, incident: false, result: crewId + ' stabilisé : santé +' + healing + '.'
+    + (convalescentV188 && member.status === 'injured' ? ' Blessure grave : convalescence jusqu’au jour ' + crewConvalescenceDayV188(member) + '.' : '') });
   return member;
 }
 
