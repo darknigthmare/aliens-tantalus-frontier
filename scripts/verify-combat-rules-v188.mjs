@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CAMPAIGNS, WORLDS, LEVEL_SEEDS, WEAPONS, ENEMIES } from '../src/content.js';
 import { buildMissionLevelV52 } from '../src/mission-levels-v52.js';
-import { createDefaultSave, advanceStrategicClock, treatCrewMember, performStrategicAction, STRATEGIC_ACTIONS } from '../src/save.js';
+import { createDefaultSave, advanceStrategicClock, treatCrewMember, executeStrategicAction, COMMAND_ACTIONS, missingStrategicCosts } from '../src/save.js';
 import { ORIGINS_V188, spareCrewMemberV188, crewConvalescenceDayV188, crewConvalescingV188, releaseConvalescentCrewV188,
   GRAVE_WOUND_CONVALESCENCE_DAYS_V188 } from '../src/run-options-v188.js';
 import { MISSION_LOADOUT_RULES_V188, isHeavyWeaponV188, missionLoadoutVerdictV188 } from '../src/mission-register-v188.js';
@@ -40,12 +40,13 @@ test('origin-02 in the production C3 level: aiming at the rescued raises the gau
     options.missionLevel = buildMissionLevelV52({ ...options, templateId: item.templateId, levelSeeds: LEVEL_SEEDS });
     const { engine } = await fixture({ campaign: item, seed: 4242, options });
     const level = engine.colonyLevelV188, pr = level.progress, p = engine.player; assert.ok(level, 'dedicated C3 level');
-    // Injection: the convoy phase with one civilian following, the marine facing them at 200 px with the aim key held.
-    while (engine.colonyPhaseIdV188() !== 'convoy' && level.phase < 6) engine.advanceColonyPhaseV188();
-    assert.equal(engine.colonyPhaseIdV188(), 'convoy');
+    // Injection: the scan phase (the queue of rescued), one of them moved 200 px in front of the marine; the aim key
+    // (Shift, the real binding the level reads) is held for one second.
+    engine.advanceColonyPhaseV188();
+    assert.equal(engine.colonyPhaseIdV188(), 'scan');
     Object.assign(p, { y: level.places.floorY - p.h, grounded: true, facing: 1, vx: 0 });
     const civilian = pr.civilians.find(entry => !['noor', 'ward'].includes(entry.state)) || pr.civilians[0];
-    civilian.state = 'follow'; civilian.x = p.x + p.w / 2 + 200; pr.panic = 0;
+    civilian.state = 'queue'; civilian.x = p.x + p.w / 2 + 200; pr.panic = 0;
     engine.keys.add('ShiftLeft'); tick(engine, 1); engine.keys.delete('ShiftLeft');
     const panic = pr.panic; engine.stop(); return panic;
   };
@@ -108,8 +109,11 @@ test('a grave wound keeps its member off duty until its convalescence day, whate
   assert.ok(member.health >= 70, 'treated'); assert.equal(member.status, 'injured', 'still convalescent');
   assert.match(save.strategy.log.at(-1)?.result || save.strategy.log[0]?.result || '', /convalescence jusqu’au jour \d+/, 'the treatment log says until when');
   // A crew rotation does not return a convalescent either.
-  const rotation = STRATEGIC_ACTIONS.find(action => action.id === 'crew-rotation');
-  if (rotation && save.clock.day < until) { try { performStrategicAction(save, rotation.id); } catch { /* resources of the default save */ } assert.equal(save.clock.day < until ? member.status : 'injured', 'injured'); }
+  const rotation = COMMAND_ACTIONS.find(action => action.id === 'crew-rotation'); assert.ok(rotation);
+  if (save.clock.day < until - 1) {
+    assert.deepEqual(missingStrategicCosts(save, rotation.cost), [], 'the default save can pay a rotation');
+    executeStrategicAction(save, rotation.id); assert.equal(member.status, 'injured', 'a rotation does not end a convalescence');
+  }
   // The day comes: the strategic clock releases the healed convalescent.
   advanceStrategicClock(save, 24 * (until - save.clock.day) + .5);
   assert.ok(save.clock.day >= until); assert.equal(member.status, 'active'); assert.equal(crewConvalescingV188(member, save.clock.day), false);
@@ -170,9 +174,9 @@ test('depth hold: at most three prowlers act with their own timing; the others w
   assert.equal(PROWLER_HOLD_CAP_V188, 3);
   const { engine } = await fixture({ campaign: campaign('special-narrative-qz17'), seed: 7 });
   const section = engine.missionDepthSectionV188, p = engine.player; assert.ok(section, 'the QZ-17 cargo hold');
-  // Injection: the marine and five prowlers on the hold floor, at increasing distance.
+  // Injection: the marine and five prowlers on the hold floor (582 px wide), at increasing distance.
   Object.assign(p, { x: section.x0 + 120, y: section.floorY - p.h, grounded: true, depthZ: 0, alive: true });
-  const prowler = (index, profile = ENEMY_BEHAVIOR_PROFILES_V119.ambusher) => ({ id: `prowler-${index}`, x: p.x + 220 + index * 70, y: section.floorY - 67, w: 38, h: 67,
+  const prowler = (index, profile = ENEMY_BEHAVIOR_PROFILES_V119.ambusher) => ({ id: `prowler-${index}`, x: p.x + 160 + index * 55, y: section.floorY - 67, w: 38, h: 67,
     alive: true, dormant: false, alert: true, behaviorProfileV119: profile, staggerClock: 0, depthZ: 0 });
   engine.enemies = [0, 1, 2, 3, 4].map(index => prowler(index));
   engine.assignEnemyDepthSpreadV188(section);

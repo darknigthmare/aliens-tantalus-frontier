@@ -7642,7 +7642,14 @@ export const EN_CATALOG_V185 = Object.freeze({
 "Capturer un Praetorian vivant. Inez veut comprendre ; BISHOP-9 veut préserver.": "Capture a live Praetorian. Inez wants to understand; BISHOP-9 wants to preserve.",
 "Capturer un Praetorian vivant à la surface de TR-0 et le ramener en caisson. Inez veut comprendre la lignée ; BISHOP-9 veut préserver le spécimen. Il faudra dire qui le garde.": "Capture a live Praetorian on the surface of TR-0 and bring it back in a case. Inez wants to understand the lineage; BISHOP-9 wants to preserve the specimen. Someone will have to say who keeps it.",
 "ruche-monde absente des cartes civiles : surface vivante, organes, Base Ombelle sous la résine": "hive world absent from civilian charts: living surface, organs, Ombelle Base under the resin",
-"65 MONDES // COLONIES SIMULÉES": "65 WORLDS // SIMULATED COLONIES"
+"65 MONDES // COLONIES SIMULÉES": "65 WORLDS // SIMULATED COLONIES",
+// V188 campaign combat, lots A and B (reviewed through i18n-catalog-maintenance-v186 merge).
+"Porteur : il lâche ses parasites !": "Carrier: it is releasing its parasites!",
+"RÈGLE DE MISSION": "MISSION RULE",
+"PAS D’ARME LOURDE EN ZONE CIVILE": "NO HEAVY WEAPON IN CIVILIAN AREAS",
+"Arme autorisée pour cette mission.": "Weapon allowed for this mission.",
+"Sans fausses alertes du détecteur": "No motion tracker false alarms",
+"Chaque réglage va de 50 % à 150 % du niveau Standard. Les alertes regroupent les faux échos, les vagues et le rythme des phases écrites.": "Each setting ranges from 50% to 150% of the Standard level. Alerts cover false echoes, waves and the pace of written phases."
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).
@@ -8299,5 +8306,7 @@ export const EN_PATTERNS_V185 = Object.freeze({
 // V188 owner decisions of 2026-11-23 (reviewed through i18n-catalog-maintenance-v186 merge).
 "CONFIRMER · {0}": "CONFIRM · {0}",
 // V188 franchise arsenal, spec 014 lot B.
-"{0} — plaque provisoire dessinée, illustration à produire": "{0} — provisional drawn plate, artwork to be produced"
+"{0} — plaque provisoire dessinée, illustration à produire": "{0} — provisional drawn plate, artwork to be produced",
+// V188 campaign combat, lot B: mission loadout rule of `colony-a-abri`.
+"{0} reste à bord · fusil M41A de dotation pour cette mission.": "{0} stays aboard · standard-issue M41A rifle for this mission."
 });

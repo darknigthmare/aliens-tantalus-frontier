@@ -1067,7 +1067,13 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "Capturer un Praetorian vivant. Inez veut comprendre ; BISHOP-9 veut préserver.",
       "Capturer un Praetorian vivant à la surface de TR-0 et le ramener en caisson. Inez veut comprendre la lignée ; BISHOP-9 veut préserver le spécimen. Il faudra dire qui le garde.",
       "ruche-monde absente des cartes civiles : surface vivante, organes, Base Ombelle sous la résine",
-      "65 MONDES // COLONIES SIMULÉES"
+      "65 MONDES // COLONIES SIMULÉES",
+      "Porteur : il lâche ses parasites !",
+      "RÈGLE DE MISSION",
+      "PAS D’ARME LOURDE EN ZONE CIVILE",
+      "Arme autorisée pour cette mission.",
+      "Sans fausses alertes du détecteur",
+      "Chaque réglage va de 50 % à 150 % du niveau Standard. Les alertes regroupent les faux échos, les vagues et le rythme des phases écrites."
     ],
     "changed": {
       "Extraire le renseignement synthétique": {
@@ -1211,7 +1217,8 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "DÉCONTAMINATION {0} %",
       "L’équipe technique du Tantalus est à bord, suivie de {0} colon(s) volontaire(s) de Port-Méridien. Asphodèle est reprise.",
       "L’équipe technique du Tantalus, les récupérateurs de Grue et {0} colon(s) volontaire(s) de Port-Méridien sont à bord. Asphodèle est reprise.",
-      "CONFIRMER · {0}"
+      "CONFIRMER · {0}",
+      "{0} reste à bord · fusil M41A de dotation pour cette mission."
     ],
     "changed": {
       "TEMPS {0} S · VISÉE {1}": {

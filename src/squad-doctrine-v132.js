@@ -17,7 +17,7 @@ export const SQUAD_DOCTRINES_V132 = Object.freeze([
 /** V188 (bible §1.3 rule 6, §9.1): story chapters that deploy an AI squad also get its orders. Act I (QZ-17) is the
  * only `special-*` chapter with marines at Echo-9's side; QZ-18, C-12 and the Black Cocoon are solo by their sheet,
  * the Act III convoy is a vehicle scene. Rear vent entries and the horde director stay off there: those chapters
- * keep their written encounters (owner decision of 2026-11-15). */
+ * keep their written encounters and positions (owner decision of 2026-11-14, bible §56.4 insertion safe zone). */
 export const SQUAD_STORY_CHAPTERS_V188 = Object.freeze(['special-narrative-qz17']);
 export const squadStoryChapterV188 = id => SQUAD_STORY_CHAPTERS_V188.includes(String(id || ''));
 const list = value => Array.isArray(value) ? value : [];

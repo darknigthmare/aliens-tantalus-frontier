@@ -479,6 +479,10 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-accessibility-v188.mjs',
   'scripts/verify-reactive-lines-v188.mjs',
   'scripts/verify-caste-behaviors-v188.mjs',
+  'scripts/verify-combat-register-v188.mjs',
+  'scripts/verify-combat-castes-v188.mjs',
+  'scripts/verify-combat-squad-v188.mjs',
+  'scripts/verify-combat-rules-v188.mjs',
   'scripts/verify-origin-abilities-v188.mjs',
   'scripts/verify-story-cinematics-v188.mjs',
   'scripts/verify-story-dossier-v188.mjs',
@@ -561,6 +565,7 @@ const FORGE_TOOLING_V140 = new Set([
   // V188 dedicated colony levels C1-C4: suite and spec, source-only exact paths.
   'scripts/verify-colony-levels-v188.mjs',
   'scripts/qa-colony-levels-v188.mjs',
+  'scripts/qa-combat-campaign-v188.mjs',
   // V188 the M577 to scale everywhere (owner decisions 2026-11-22, round 2): suite and browser pass, source-only exact paths.
   'scripts/verify-m577-everywhere-v188.mjs',
   'scripts/qa-apc-levels-v188.mjs',
