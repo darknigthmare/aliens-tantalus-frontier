@@ -14,6 +14,7 @@ import { voyageStateV188, confirmVoyageV188, cancelVoyageV188, departVoyageV188,
   navigatorCommentV188, voyageLogV188, VOYAGE_LOG_HEADING_V188, watchReportV188, worldSectorNameV188, voyageSuppliesCostV188, landingSitesV188, selectedLandingSiteV188,
   chooseLandingSiteV188, crewAgeGapV188 } from './voyage-v188.js';
 import { voyageCinematicContextV188 } from './voyage-cinematics-v188.js';
+import { landingSiteTemplateDistancesV188, landingSingleSiteReasonV188 } from './landing-sites-v188.js';
 
 const STORY_START_WORLD_ID = 'world-05-lethe'; // Cocyte: where the story opens (bible §1); the title's default without a played save
 
@@ -229,8 +230,12 @@ export function createVoyageUiV188(deps) {
     const campaign = deps.plannedCampaign?.(world.id) || null;
     const build = (note = null) => {
       const sites = landingSitesV188(campaign, lang()), chosen = selectedLandingSiteV188(save(), campaign), lines = orbitText(world);
+      // Spec 015 (V-7): each site with its way in and its walking distance to the objective (level graph, 51 px per metre).
+      const metres = sites.length ? landingSiteTemplateDistancesV188(campaign) : {};
+      const entry = site => site.entry === 'airlock' ? (en() ? 'airlock' : 'sas') : site.entry === 'ramp' ? (en() ? 'dropship ramp' : 'rampe du dropship') : '';
       if (sites.length) lines.push(en() ? `Landing site for « ${campaign.name} »: ${sites.find(site => site.id === chosen)?.name}.` : `Site d’atterrissage pour « ${campaign.name} » : ${sites.find(site => site.id === chosen)?.name}.`,
-        ...sites.map(site => `· ${site.name}${site.note ? ` : ${site.note}` : ''}`));
+        ...sites.map(site => `${site.id === chosen ? '▶' : '·'} ${site.name}${entry(site) ? ` (${entry(site)}${Number.isFinite(metres[site.id]) ? `, ${en() ? 'objective at' : 'objectif à'} ${metres[site.id]} m` : ''})` : ''}${site.note ? ` : ${site.note}` : ''}`));
+      else if (campaign && landingSingleSiteReasonV188(campaign.id, lang())) lines.push(`${en() ? 'Landing: a single site for this mission' : 'Atterrissage : un seul site pour cette mission'} (${landingSingleSiteReasonV188(campaign.id, lang())}).`);
       else lines.push(en() ? 'Landing: a single site is charted for the operations of this world.' : 'Atterrissage : un seul site est relevé pour les opérations de ce monde.');
       return { text: lines.join('\n'), feedback: note,
         options: [...sites.filter(site => site.id !== chosen).map(site => ({ id: `site:${site.id}`, label: `${en() ? 'LAND AT' : 'POSER À'} : ${site.name}` })), { id: 'continue', label: en() ? 'CONTINUE' : 'CONTINUER' }] };

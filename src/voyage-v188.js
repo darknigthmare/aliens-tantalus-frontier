@@ -10,6 +10,7 @@
 import { WORLDS } from './content-core-v50.js';
 import { getJumpReadinessV115, prepareJumpV116, confirmJumpV115, getShipWorldIdV116, JUMP_CHARGE_MS_V116 } from './galaxy-jump-v115.js';
 import { applyJumpTravelTimeV188, infestationJumpGuidanceV188 } from './galaxy-travel-v188.js';
+import { landingSiteCatalogueV188 } from './landing-sites-v188.js';
 import { jumpLegV188, closedZoneForWorldV188, isWorldOffChartV188, legKindTextV188, tankRangeLyV188, chartSectorV188, worldChartPositionV188 } from './star-chart-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
@@ -159,7 +160,7 @@ export function normalizeVoyageV188(raw) {
       ...(worldKnown(entry.a) ? { a: entry.a } : {}), ...(worldKnown(entry.b) ? { b: entry.b } : {}),
       ...(Number.isFinite(Number(entry.n)) ? { n: Math.round(Number(entry.n) * 10) / 10 } : {}), ...(Number.isFinite(Number(entry.m)) ? { m: Math.round(Number(entry.m)) } : {}),
       ...(typeof entry.x === 'string' ? { x: entry.x.slice(0, 40) } : {}) })).slice(-VOYAGE_LOG_MAX_V188);
-  for (const [campaignId, siteId] of Object.entries(raw.landingSites && typeof raw.landingSites === 'object' ? raw.landingSites : {}).slice(0, 64))
+  for (const [campaignId, siteId] of Object.entries(raw.landingSites && typeof raw.landingSites === 'object' ? raw.landingSites : {}).slice(-64))
     if (/^[a-z0-9-]{1,80}$/.test(campaignId) && typeof siteId === 'string' && /^[a-z0-9-]{1,40}$/.test(siteId)) state.landingSites[campaignId] = siteId;
   return state;
 }
@@ -553,13 +554,14 @@ export function worldSectorNameV188(worldId, language = 'fr') {
   return chartSectorV188(worldChartPositionV188(worldId)?.sectorId)?.name[L(language)] || '';
 }
 
-// —— Landing sites (orbit view). A mission offers a choice only when it declares at least two sites
-// (`campaign.landingSitesV188`: `[{ id, name: { fr, en }, note: { fr, en } }]`). No mission of the current
-// catalogue declares any: the hook, the choice and its persistence are ready for the level lots. ——
+// —— Landing sites (orbit view). A mission offers a choice only when it has at least two sites: an explicit
+// declaration (`campaign.landingSitesV188`: `[{ id, name: { fr, en }, note: { fr, en } }]`), else the catalogue of
+// landing-sites-v188.js (owner decision V-7, 2026-11-28: colony missions, contracts, generic operations and the
+// story missions whose level has another way in). The engine reads the choice at launch (app.js). ——
 export function landingSitesV188(campaign, language = 'fr') {
-  const lang = L(language), list = Array.isArray(campaign?.landingSitesV188) ? campaign.landingSitesV188 : [];
+  const lang = L(language), list = Array.isArray(campaign?.landingSitesV188) ? campaign.landingSitesV188 : landingSiteCatalogueV188(campaign);
   const sites = list.filter(site => site && /^[a-z0-9-]{1,40}$/.test(String(site.id)) && site.name?.fr && site.name?.en)
-    .map(site => Object.freeze({ id: site.id, name: site.name[lang], note: site.note?.[lang] || '' }));
+    .map(site => Object.freeze({ id: site.id, name: site.name[lang], note: site.note?.[lang] || '', entry: ['ramp', 'hatch', 'airlock'].includes(site.entry) ? site.entry : null }));
   return sites.length >= 2 ? sites : [];
 }
 /** The site chosen for a mission (the first one by default), or null when the mission has a single site. */
