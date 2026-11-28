@@ -7878,7 +7878,9 @@ export const EN_CATALOG_V185 = Object.freeze({
 "PAS D’ARME LOURDE EN ZONE CIVILE": "NO HEAVY WEAPON IN CIVILIAN AREAS",
 "Arme autorisée pour cette mission.": "Weapon allowed for this mission.",
 "Sans fausses alertes du détecteur": "No motion tracker false alarms",
-"Chaque réglage va de 50 % à 150 % du niveau Standard. Les alertes regroupent les faux échos, les vagues et le rythme des phases écrites.": "Each setting ranges from 50% to 150% of the Standard level. Alerts cover false echoes, waves and the pace of written phases."
+"Chaque réglage va de 50 % à 150 % du niveau Standard. Les alertes regroupent les faux échos, les vagues et le rythme des phases écrites.": "Each setting ranges from 50% to 150% of the Standard level. Alerts cover false echoes, waves and the pace of written phases.",
+// V188 owner decision of 2026-11-28 (Q-M4, reviewed through i18n-catalog-maintenance-v186 merge).
+"Coéquipiers : mouvement articulé réaliste": "Squad mates: realistic articulated motion"
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).

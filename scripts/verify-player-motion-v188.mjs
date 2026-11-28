@@ -320,7 +320,9 @@ test('airborne legs: a running jump splits into a stride, eased in from take-off
     assert.ok(air > 30, `${air} airborne frames`);
     assert.ok(trail < -15, `trailing thigh behind the hip (${trail}°)`);
     assert.ok(lead > 60, `lead knee driven forward (${lead}°)`);
-    assert.ok(step < 4, `airborne joint step ${step} px/frame`);
+    // Upright jump torso (Q-M1, 2026-11-28): the hip is 20 px higher, the legs hang longer and
+    // the same angular blend moves the joints a little farther (measured 4.18 px/frame).
+    assert.ok(step < 4.5, `airborne joint step ${step} px/frame`);
     report[move] = { trail, lead, step };
   }
   // A standing jump keeps the V129 tuck exactly.

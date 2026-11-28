@@ -53,14 +53,14 @@ export const PLAYER_MOTION_V188 = freeze({
     // cannot snap a boot; steady running stays below it.
     maximumRate: 12 },
   armSwing: { walk: 9, run: 14, elbowLiftWalk: 2, elbowLiftRun: 7 },
-  // Airborne legs (canonical pixels, before scale). The V129 jump folds both
-  // shins straight under the lowered jump torso (knees ~150°). With forward
-  // travel the legs split instead: the lead knee rises in front, the trailing
+  // Airborne legs (canonical pixels, before scale), retuned on 2026-11-28 for the
+  // upright jump torso (Q-M1: hip about 48 px above the hitbox bottom instead of 28).
+  // With forward travel the legs split: the lead knee rises in front, the trailing
   // leg stays long behind with the toe pointed, then both reach for the deck
   // while falling. Feet never go below the hitbox bottom.
   airborne: { speedReference: 200, backwardTravel: .3, reachMargin: .94, deckMargin: 1, blendIn: .18,
-    rise: { leadForward: 30, leadClearance: 26, trailBack: 58, trailClearance: 24, trailToe: .45 },
-    fall: { leadForward: 20, leadClearance: 8, trailBack: 24, trailClearance: 10, trailToe: .1 } },
+    rise: { leadForward: 32, leadClearance: 36, trailBack: 62, trailClearance: 38, trailToe: .45 },
+    fall: { leadForward: 22, leadClearance: 14, trailBack: 28, trailClearance: 16, trailToe: .1 } },
   forwardResponse: .08, maximumGap: .25, teleport: 160
 });
 const M = PLAYER_MOTION_V188;
@@ -194,6 +194,8 @@ export function playerAirborneFeetV188(state, { hips, floor, scale = 1, facing =
   // instead of jumping straight to the split.
   const since = Number.isFinite(state.airborneAt) ? finite(state.time) - state.airborneAt : A.blendIn;
   const h = smoothHumanStepV136(Math.abs(finite(vx)) / A.speedReference) * forward * smoothHumanStepV136(since / A.blendIn);
+  // No split (standing jump, take-off frame): the V129 tuck is kept exactly.
+  if (!(h > 0)) return null;
   const fall = clamp(base.extension), R = A.rise, F = A.fall, at = (key) => R[key] + (F[key] - R[key]) * fall;
   const toward = (from, to) => from + (to - from) * h;
   const wanted = {

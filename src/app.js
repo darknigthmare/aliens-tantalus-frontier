@@ -3487,6 +3487,7 @@ function renderProfiles() {
   if (byId('setting-insertion-full-v188')) byId('setting-insertion-full-v188').checked = saveSystem.data.settings.insertionAlwaysFullV188 === true;
   if (byId('setting-voyage-full-v188')) byId('setting-voyage-full-v188').checked = saveSystem.data.settings.voyageAlwaysFullV188 === true;
   if (byId('setting-pump-manual-v188')) byId('setting-pump-manual-v188').checked = saveSystem.data.settings.pumpManualV188 === true;
+  if (byId('setting-squad-rig-v188')) byId('setting-squad-rig-v188').checked = saveSystem.data.settings.squadRigV188 !== false;
   syncPumpTouchButtonV188();
   byId('setting-quality').value = saveSystem.data.settings.quality || 'high';
   byId('setting-contrast').value = saveSystem.data.settings.contrast || 'standard';
@@ -5532,6 +5533,8 @@ function setupRuntimeControls() {
     language: () => document.documentElement.lang,
     keyLabel: () => String(normalizeKeyBindingsV188(saveSystem.data?.settings?.keyBindingsV188).pump || '').replace(/^(Key|Digit)/, '') || '—'
   };
+  // V188 owner decision 2026-11-28 (Q-M4): squad mates on the articulated rig; the engine reads the setting live.
+  engine.squadMotionSettingV188 = { enabled: () => saveSystem.data?.settings?.squadRigV188 !== false };
   if (byId('mission-pump-v188')) byId('mission-pump-v188').onclick = () => engine.requestPumpV188?.(engine.player);
   // V188 lot C: secondary fire — key label for the HUD counter; the touch button exists only while the held weapon has a secondary.
   engine.secondaryInputV188 = {
@@ -5851,6 +5854,7 @@ function bind() {
     'setting-insertion-full-v188': ['insertionAlwaysFullV188', (element) => element.checked],
     'setting-voyage-full-v188': ['voyageAlwaysFullV188', (element) => element.checked],
     'setting-pump-manual-v188': ['pumpManualV188', (element) => element.checked],
+    'setting-squad-rig-v188': ['squadRigV188', (element) => element.checked],
     'setting-text-scale-v188': ['textScaleV188', (element) => Number(element.value)]
   };
   // V188 complete J1 key remapping (§53.8): capture-phase translation layer.

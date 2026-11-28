@@ -168,7 +168,17 @@ function selectPose(actor, timeSeconds, reducedMotion, motion) {
   // V52's cosmetic clock is assigned afterwards; waiting for it would fire the
   // first hip shot from idle and draw it from a different combat shoulder.
   const acceptedShot = Number.isFinite(shotAt) && timeSeconds >= shotAt && timeSeconds - shotAt < .34;
-  if (actor.grounded === false) return { atlas: 'locomotion', frame: finite(actor.vy) < -35 ? 9 : 10, gait: 'airborne', moving: true };
+  if (actor.grounded === false) {
+    // Owner decision Q-M1 (2026-11-28): the torso stays upright in a jump.
+    // The upper pose is the one the same operator would show on the deck
+    // (travel, idle or aim/fire), so take-off and landing keep one torso and
+    // an airborne shot leaves about 20 px higher than from the former lowered
+    // jump torso. The collision box and the feet line do not change; the
+    // former jump frame remains the lower half of a complete native fallback.
+    const upright = selectPose({ ...actor, grounded: true, crouching: false, coverV124: null }, timeSeconds, reducedMotion, motion);
+    return { ...upright, gait: 'airborne', moving: true, uprightJumpV188: true,
+      ...(upright.atlas === 'locomotion' ? { nativeFallbackFrameV188: finite(actor.vy) < -35 ? 9 : 10 } : {}) };
+  }
   if (actor.crouching && actor.coverV124?.peeking) {
     // The reviewed combat torso has flexed knees. A real pose change preserves
     // the head, chest and legs; scaling a crouch taller visibly stretched them.

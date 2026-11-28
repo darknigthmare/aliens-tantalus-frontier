@@ -1297,7 +1297,8 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "PAS D’ARME LOURDE EN ZONE CIVILE",
       "Arme autorisée pour cette mission.",
       "Sans fausses alertes du détecteur",
-      "Chaque réglage va de 50 % à 150 % du niveau Standard. Les alertes regroupent les faux échos, les vagues et le rythme des phases écrites."
+      "Chaque réglage va de 50 % à 150 % du niveau Standard. Les alertes regroupent les faux échos, les vagues et le rythme des phases écrites.",
+      "Coéquipiers : mouvement articulé réaliste"
     ],
     "changed": {
       "Extraire le renseignement synthétique": {

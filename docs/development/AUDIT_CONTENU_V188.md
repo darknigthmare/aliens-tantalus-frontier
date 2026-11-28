@@ -827,7 +827,7 @@ Détail : bible §56.21 ; défauts appliqués et questions : `docs/development/Q
 Rien n'est déclaré « 1:1 » : sources citées et adaptations séparées dans le module `src/caste-behaviors-v188.js` et au §56.21. Hors lot : siège de C5, chasse de l'Interlude, missions validées du §5.9-§5.10 (lot C).
 ## Mouvement du corps du joueur (2026-11-28)
 
-Détail : `docs/development/PLAYER_MOTION_V188.md`. Questions ouvertes Q-M1 à Q-M4 dans `QUESTIONS_PROPRIETAIRE_V188.md`.
+Détail : `docs/development/PLAYER_MOTION_V188.md`. Décisions du propriétaire du 2026-11-28 (Q-M1 B, Q-M2 B, Q-M3 A, Q-M4 B derrière un interrupteur) appliquées ; questions ouvertes Q-M5 et Q-M6 dans `QUESTIONS_PROPRIETAIRE_V188.md`.
 
 | Élément | État | Reste à faire |
 | --- | --- | --- |
@@ -835,10 +835,13 @@ Détail : `docs/development/PLAYER_MOTION_V188.md`. Questions ouvertes Q-M1 à Q
 | Colonne, épaules, tête, sac | Inclinaison, contre-rotation, tête stabilisée, sac en retard : **présentation seule**, cadre de l'arme inchangé | Amplitude à valider (Q-M3) |
 | Bras à mains vides (hub) | Balancement opposé aux jambes, selon la vitesse, coude plié | — |
 | Repos | Respiration du torse, plus forte après l'effort | Reste sous le pixel aux épaules |
-| Saut | Avec élan : jambes en foulée en l'air (genou avant monté, jambe arrière tendue), introduites sur 0,18 s ; compression à la réception. Sur place : repli V129 | **Torse de saut abaissé conservé**, appel et réception toujours en une image (Q-M1, Q-M2) |
-| Accroupi, tir, coup reçu | Changement d'image toujours instantané | Q-M2 |
+| Saut | **Torse droit en l'air (Q-M1)** : tir en saut à la hauteur du sol (environ 20 px plus haut qu'avec l'ancien torse abaissé). Avec élan : jambes en foulée, réglées pour la hanche plus haute ; appel et réception en 0,10 s (bottes dessinées) | Image de torse en l'air dédiée non produite |
+| Accroupi, tir, coup reçu | **Transition de 0,10 s [PROPOSÉ] (Q-M2)** : état et entrée immédiats, torse, bassin et arme recalés progressivement ; le tir part de la bouche dessinée | Durée à confirmer en jeu |
 | Échelles, conduits, capsules, tenue HADAL, costumes dédiés | Inchangés | Non couverts |
-| Coéquipiers, PNJ, ennemis humains | Inchangés (atlas d'images) | Q-M4 |
+| Coéquipiers | **Recrues V85 (uniforme Echo9) sur le rig modulaire**, interrupteur Options (activé par défaut) et panneau DEV ; coupé = ancien rendu identique | Coéquipiers nommés sur leurs atlas (Q-M5) ; origine des tirs de l'IA inchangée (Q-M6) ; coût mesuré ≈ 0,35 ms par coéquipier et par image |
+| PNJ, ennemis humains | Inchangés (atlas d'images) | PNJ : étape suivante (même interrupteur) ; ennemis humains hors champ |
 | Mouvement réduit | Retire tout le mouvement ajouté | — |
 
 Vérifié : suite Node `verify-player-motion-v188.mjs` (14 tests), capture Chromium sur le lanceur de développement (58 contrôles, stockage isolé, injections déclarées dans le script), planches complémentaires regardées (deux sens, tenue utilitaire, échelle, salle en profondeur du hub). Aucun gain de performance annoncé : +0,04 à +0,07 ms par opérateur et par image mesuré en Node selon la charge, non mesurable sur l'image complète.
+
+Décisions du 2026-11-28 vérifiées : `verify-player-posture-v188.mjs` (5 tests : accroupi/relevé, tir depuis le repos, saut, mouvement réduit, déterminisme), `verify-squad-motion-rig-v188.mjs` (5 tests : interrupteur, rig actif, équivalence de l'ancien rendu coupé, mouvement réduit, réglage Options), capture Chromium `scripts/qa-posture-squad-v188.mjs` (9 contrôles, lanceur de développement, escouade de recrues injectée). Temps d'image de la même scène (3 recrues) : médianes 28,1 ms avant, 26,9 ms après, écart inférieur au bruit ; dessin de l'escouade seule 0,06 → 1,07 ms.

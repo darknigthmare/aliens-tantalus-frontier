@@ -7,6 +7,7 @@ import { resolvePlayerActionStateV127, resolvePlayerActionRigV127, drawPlayerAct
 import { advancePlayerTransitStateV128, resolvePlayerTransitRigV128, drawPlayerTransitRigV128 } from './player-transit-rig-v128.js';
 import { advancePlayerLocomotionStateV129, resolvePlayerLocomotionRigV129 } from './player-locomotion-rig-v129.js';
 import { advancePlayerMotionStateV188, playerMotionVisualV188 } from './player-motion-v188.js';
+import { advancePlayerPostureStateV188 } from './player-posture-v188.js';
 import { PLAYER_COLONIAL_LEG_DEFINITIONS_V129 } from './player-colonial-art-v129.js';
 import { getPlayerColonialTorsoWithVariantsV141 } from './player-colonial-art-v141.js';
 import { getPlayerCostumeTorsoV165, PLAYER_COSTUME_LEG_DEFINITIONS_V165 } from './player-costume-parts-v165.js';
@@ -176,7 +177,7 @@ export function withPlayerAppearanceV126(Base) {
       const registered = adaptHadalPlayerBodyV188(base, { context });
       return resolvePlayerLocomotionRigV129({ actor, bodyRig: registered, appearance: actor?.appearanceV126,
         images: this.images, locomotionState: actor?.playerLocomotionStateV129,
-        motionState: actor?.playerMotionStateV188,
+        motionState: actor?.playerMotionStateV188, postureState: actor?.playerPostureStateV188,
         legDefinitions: this.playerAppearanceLegDefinitionsV188(context),
         groundSupport: playerAppearanceGroundSupportV129(actor,
           [...(this.platforms || []), ...(this.walls || []), ...(this.covers || []),
@@ -190,8 +191,20 @@ export function withPlayerAppearanceV126(Base) {
         actor.playerLocomotionStateV129 = this.observePlayerLocomotionV129(actor);
         actor.playerMotionStateV188 = this.observePlayerMotionV188(actor);
         if (!actor.playerMotionStateV188) actor.playerMotionVisualV188 = null;
+        if (!this.playerPostureShotV188) actor.playerPostureStateV188 = this.observePlayerPostureV188(actor);
       }
       return motion;
+    }
+
+    /** Posture transitions (V188, Q-M2) observe the body admitted for this
+     * step, before any posture offset. Reduced motion keeps no state. */
+    observePlayerPostureV188(actor) {
+      const reducedMotion = Boolean(this.accessibilityRuntime?.reducedMotion || this.reducedMotion);
+      if (reducedMotion || !actor) return null;
+      const body = this.resolvePlayerAppearanceBodyV126(actor);
+      return advancePlayerPostureStateV188(actor.playerPostureStateV188, actor, finite(this.animationTime), {
+        context: this.playerAppearanceContextV129(), bodyRig: body?.baseBodyRigV160 || body,
+        legs: body?.locomotionV129?.legs || null });
     }
 
     resolvePlayerAppearanceTransitV128(actor = this.player, options = {}) {
@@ -231,6 +244,17 @@ export function withPlayerAppearanceV126(Base) {
       return actor;
     }
 
+    /** V188 posture transitions draw (and fire from) an intermediate torso.
+     * A round is still refused when the settled pose would be obstructed:
+     * the transition never lets a shot pass through a close wall or barrier. */
+    playerWeaponFireBlockedV160(actor = this.player, aim = null) {
+      if (super.playerWeaponFireBlockedV160(actor, aim)) return true;
+      const state = actor?.playerPostureStateV188;
+      if (!state) return false;
+      actor.playerPostureStateV188 = null;
+      try { return super.playerWeaponFireBlockedV160(actor, aim); } finally { actor.playerPostureStateV188 = state; }
+    }
+
     beginPlayerWeaponShotV125(actor) {
       // Gameplay already accepted this response shot. End only Echo9's
       // cosmetic injury pose before V125 resolves the authoritative muzzle;
@@ -238,7 +262,10 @@ export function withPlayerAppearanceV126(Base) {
       // Otherwise an allowed shot could leave an apparently holstered weapon.
       const preview = this.previewPlayerWeaponActorV160(actor);
       if (preview !== actor) actor.v52HurtClock = preview.v52HurtClock;
-      return super.beginPlayerWeaponShotV125(actor);
+      // The posture state is observed by the simulation step only: the shot,
+      // its admission preview and the next draw read the same state (V188).
+      this.playerPostureShotV188 = true;
+      try { return super.beginPlayerWeaponShotV125(actor); } finally { this.playerPostureShotV188 = false; }
     }
 
     collectPlayerWeaponAssetsV125() {
@@ -393,6 +420,7 @@ export function withPlayerAppearanceV126(Base) {
         delete actor.playerTransitStateV128;
         delete actor.playerLocomotionStateV129;
         delete actor.playerMotionStateV188;
+        delete actor.playerPostureStateV188;
         actor.playerTransitVisualV128 = null;
         actor.playerLocomotionVisualV129 = null;
         actor.playerTransitStateV128 = this.observePlayerTransitV128(actor);
@@ -413,6 +441,7 @@ export function withPlayerAppearanceV126(Base) {
         delete actor.playerTransitStateV128;
         delete actor.playerLocomotionStateV129;
         delete actor.playerMotionStateV188;
+        delete actor.playerPostureStateV188;
       }
     }
 
