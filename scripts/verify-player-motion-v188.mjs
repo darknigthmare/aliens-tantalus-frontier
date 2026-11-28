@@ -255,6 +255,10 @@ test('deterministic, pure and stable across frame rates; resets on teleports, sc
   assert.equal(advancePlayerMotionStateV188(moving.state, { ...moving.actor, climbing: true }, moving.time + DT).pitch, 0);
   assert.equal(advancePlayerMotionStateV188(moving.state, moving.actor, moving.time + 2).reseeded, true);
   assert.equal(advancePlayerMotionStateV188(null, { x: NaN, y: 0 }, 0), null);
+  // Serializable state (Forge checkpoint graph, JSON): only finite numbers, booleans, strings and null.
+  const finiteOnly = value => value === null || ['boolean', 'string'].includes(typeof value) || (typeof value === 'number' ? Number.isFinite(value)
+    : typeof value === 'object' && Object.values(value).every(finiteOnly));
+  for (const frame of first) assert.ok(finiteOnly(frame.state), `finite state at ${frame.time}`);
 });
 
 test('mirrored travel gives mirrored motion', () => {

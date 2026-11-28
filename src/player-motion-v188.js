@@ -80,7 +80,7 @@ function spring(position, velocity, target, frequency, damping, seconds) {
 const neutral = (actor, time, context) => ({ schema: 188, context, time,
   x: finite(actor.x), y: finite(actor.y), vx: finite(actor.vx), vy: finite(actor.vy),
   facing: facingOf(actor), grounded: actor.grounded === true, crouching: Boolean(actor.crouching),
-  pitch: 0, pitchVelocity: 0, pack: 0, packVelocity: 0, turnAt: -Infinity, airborneAt: actor.grounded === true ? null : time,
+  pitch: 0, pitchVelocity: 0, pack: 0, packVelocity: 0, turnAt: null, airborneAt: actor.grounded === true ? null : time,
   breathPhase: 0, exertion: 0, forward: 1, acceleration: 0, roll: { near: 0, far: 0 }, reseeded: true });
 
 const cycle = value => (value % 1 + 1) % 1;
@@ -218,7 +218,9 @@ export function playerAirborneFeetV188(state, { hips, floor, scale = 1, facing =
 export function samplePlayerMotionV188(state, { timeSeconds, facing = 1, belt = null, legs = null,
   stride = 0, envelope = 0, run = 0, grounded = true } = {}) {
   if (state?.schema !== 188 || !validPoint(belt)) return null;
-  const since = finite(timeSeconds, state.time) - state.turnAt;
+  // `turnAt` is null until a turn: every field stays finite or null, so the
+  // state survives JSON and the Forge checkpoint graph encoder.
+  const since = Number.isFinite(state.turnAt) ? finite(timeSeconds, state.time) - state.turnAt : Infinity;
   const twist = since >= 0 && since < M.turn.duration ? 1 - smoothHumanStepV136(since / M.turn.duration) : 0;
   const reach = legs && stride > 0 && grounded
     ? Math.tanh((legs.near.ankle.x - legs.far.ankle.x) * (facing < 0 ? -1 : 1) / (stride * .25)) : 0;
