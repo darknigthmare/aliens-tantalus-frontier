@@ -38,6 +38,7 @@ import { withPlayerFieldActionsV124 } from './player-field-actions-v124.js';
 import { withWeaponEffectsV124 } from './weapon-effects-runtime-v124.js';
 import { withPlayerWeaponRigV125 } from './player-weapon-runtime-v125.js';
 import { withPlayerAppearanceV126 } from './player-appearance-runtime-v126.js';
+import { withSquadMotionRigV188 } from './squad-motion-rig-v188.js';
 import { withDirectionalAimV130 } from './directional-aim-v130.js';
 import { withVerticalWorldV130 } from './vertical-world-v130.js';
 import { withDestructibleSceneryV130 } from './destructible-scenery-v130.js';
@@ -90,7 +91,8 @@ const V121ProductionEngine = withC12HordeRuntimeV121(withApcConvoyRuntimeV121(wi
 const V122ProductionEngine = withArchiveRelayRuntimeV122(V121ProductionEngine);
 const V124ProductionEngine = withWeaponEffectsV124(withPlayerFieldActionsV124(V122ProductionEngine));
 const V125ProductionEngine = withPlayerWeaponRigV125(V124ProductionEngine);
-const V126ProductionEngine = withPlayerAppearanceV126(V125ProductionEngine);
+// V188 (owner decision Q-M4): Echo9 squad mates on the same modular rig, behind an Options switch.
+const V126ProductionEngine = withSquadMotionRigV188(withPlayerAppearanceV126(V125ProductionEngine));
 const V130ProductionEngine = withDirectionalAimV130(withWeaponActionsV130(withEnemyTacticsV130(
   withDestructibleSceneryV130(withVerticalWorldV130(V126ProductionEngine)))));
 const V131ProductionEngine = withLegacyMissionsV131(withEcosystemMissionsV131(withMechaMissionsV131(
