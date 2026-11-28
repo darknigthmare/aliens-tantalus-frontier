@@ -714,7 +714,7 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   },
   "scripts/verify-story-slice-v188.mjs": {
     "previousSha256": "7f424604fbe82fa455bbc11db7b54b381942eaf3a305904569ed76208f306676",
-    "currentSha256": "971a67a54c496e5de06b7dee5bbb2944e9cc1073a4fa12b4818c859244664b34"
+    "currentSha256": "9bab9b00f3cbe16c13caaa19bf772fba409ea6bad2f33ed7d1c4c5de25b6baeb"
   },
   "src/accessibility-v188.js": {
     "previousSha256": "13fda44f9d159d26c66371fe98bb9eb49a7a714a4b13cadfaa211842d7b4529c",
@@ -722,7 +722,7 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   },
   "src/app.js": {
     "previousSha256": "e3b968211e54bd08eed24b828780a7da0342bc3900541869d7ffb1face1af789",
-    "currentSha256": "c2b83d9cb7db0d836fbd959c9f5849bb12f71b365f72cafe5c130bb51e7d2510"
+    "currentSha256": "95985cb5b04c353f0e1f326085213a2e0dfc3b6591d278758ee1619ea74a9ab0"
   },
   "src/content-core-v50.js": {
     "previousSha256": "e3a8b6cdca97229781e01c42b6ff27cb38c21481aaa92d1766eec137c881086e",
@@ -752,6 +752,10 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
     "previousSha256": "c564966b27980c6733b7024fa832e6b8dd64e4441b08104a50f4c43e459d49b4",
     "currentSha256": "0d6252eb313f953b3d032b2fdc81b92ca038b3d38f262dc37db3e24469d90a71"
   },
+  "src/player-appearance-hub-v126.js": {
+    "previousSha256": "5ac92a42bfa418da225a666cadba14299ce49896647498a488b229808bf9b8ea",
+    "currentSha256": "428c1ad9d7d2c063ddc222f1e3cbe8902879785e7b04e680e308e903e3a84524"
+  },
   "src/player-appearance-runtime-v126.js": {
     "previousSha256": "8bb9769611a9c117fdebd039343d59a57e2e3c9c97a508224134c079cf1b5c11",
     "currentSha256": "fef2d508cce7b456497b315fc649496bb91e74e1b1df9e35d07452a6170a816a"
@@ -766,7 +770,7 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   },
   "src/save.js": {
     "previousSha256": "e16e36c0a6eed2aea9adc2a515420945dc05dcc967e07482ec6333859d483bb5",
-    "currentSha256": "53f8fe65d534fddb23bc7f4cc1fafd62ff12161983e148de0269d42b79d68018"
+    "currentSha256": "8ff131812230541890ba0ec3a18155c74d4b2456ac7e621e61cfaa9bd874ad3f"
   },
   "src/story-campaign-v188.js": {
     "previousSha256": "bcd8e29ed1b086f00e03aa5c6e8991986528f239f05937b66e33ea625d564b1a",

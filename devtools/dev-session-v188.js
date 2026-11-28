@@ -66,7 +66,12 @@ async function launchMission(launch) {
   await skipCinematics();
   closeSceneDialogs();
   const accepted = api.launchCampaign(campaign);
-  if (!accepted && !document.querySelector('dialog[open]')) throw new Error(`launchCampaign refused ${campaign.id}`);
+  // Act III: the M577 manifest is signed before the convoy leaves (app.js launchCampaign). The launcher signs the
+  // dialog's default manifest like a player pressing its confirm button; the launch then proceeds (playthrough 2026-11-28:
+  // « main-act3-convoy » used to wait on this dialog until its timeout).
+  const manifestConfirm = !accepted && document.querySelector('dialog[open] [data-m577-confirm]');
+  if (manifestConfirm) manifestConfirm.click();
+  if (!accepted && !manifestConfirm && !document.querySelector('dialog[open]')) throw new Error(`launchCampaign refused ${campaign.id}`);
   // The insertion (briefing card and in-level landing) is the real one; it is skipped like a player would.
   let lastClick = 0;
   await waitFor(() => {

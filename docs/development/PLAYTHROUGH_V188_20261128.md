@@ -83,8 +83,11 @@ Aucune injection dans le prologue, la crise à bord, le saut interstellaire, l'a
   n'était pas « vacuum », valeur jamais effacée. Correction (`src/game-final-runtime.js`) : recharge dès que le marine
   (ou le véhicule) est hors de toute brèche active. Vérifié dans la page (reprise à 55 PV stable, oxygène qui remonte).
 - **D3 · P1 · Un chapitre principal terminé restait planifié.** Après QZ-17, le bouton relançait QZ-17 alors que
-  l'objectif demandait QZ-18. Correction (`src/save.js`, `resolveOperation`) : un chapitre de la ligne principale
-  terminé (`storyChapterDoneV188`, `src/story-campaign-v188.js`) quitte le plan ; un choix explicite ultérieur le rejoue toujours.
+  l'objectif demandait QZ-18. Correction (`src/app.js`) : pour « CONTINUER / DÉPLOYER » seulement, un plan resté sur un
+  chapitre de la ligne principale terminé (`storyChapterDoneV188`, `src/story-campaign-v188.js`) cède la place à l'étape
+  suivante du récit. La vue du plan garde ce chapitre et son retour (continuité de Léthé, consultation du retour de QZ-18) ;
+  son bouton de lancement le rejoue toujours. Une première version qui vidait le plan à la fin de la mission cassait ces vues
+  (`verify-campaign-lethe-v163.mjs`) : abandonnée.
 - **D4 · P1 · Aucune invite au caisson d'hypersommeil, à la table de navigation et à la fouille de réveil.**
   Après « CONFIRMER LE SAUT », au caisson : « CAISSON PRÊT · SAUT CONFIRMÉ » mais ligne d'invite vide (E fonctionnait).
   Capture : `pt1128/shots/63-pod.jpg`. Cause : le hub ne dessine l'invite d'un poste que pour un contact de priorité ≥ 100
@@ -92,6 +95,11 @@ Aucune injection dans le prologue, la crise à bord, le saut interstellaire, l'a
   Correction (`src/hub-voyage-v188.js`) : priorité 110 et bornes propres.
 - **D5 · P2 · Invite fausse à la fouille du passager clandestin.** La ligne affichait « ENTRER DANS SOUTE · LOGISTIQUE »
   (porte d'annexe voisine) alors que E lançait la fouille. Correction : `statusPrompt()` du voyage suit `interact()`.
+- **D6 · P2 (outil de développement) · L'entrée « main-act3-convoy » du lanceur attendait jusqu'au délai.**
+  Trouvé en rejouant `qa-combat-campaign-v188.mjs` (partie escouade, 17/18 deux fois). Cause : la sauvegarde construite
+  ne signe pas le manifeste du M577 (seul un convoi terminé le signe) ; `launchCampaign` ouvre alors la boîte du manifeste et
+  la session attendait une insertion. Correction (`devtools/dev-session-v188.js`) : le lanceur signe le manifeste par défaut
+  avec le bouton de confirmation de la boîte, comme un joueur. Vérifié : l'entrée atterrit sur `mission:special-apc-convoy`.
 - **QA · `qa-colony-crew-v188.mjs`** s'arrêtait à « ENTREPÔT NON CONFINÉ » : depuis les niveaux de colonie dédiés
   (2026-11-21), `missingObjectiveRequirement()` exige la phase d'extraction de C1 ; l'injection déclarée avance désormais
   les phases par `advanceColonyPhaseV188()`. Le compte des quêtes (16) est lu du module (20 depuis la Saison des Reines). 20/20.
@@ -125,14 +133,15 @@ QZ-18, C1–C5 (hors QA colonie et C1 au téléphone), l'Interlude, S1–S3 (col
 le conseil de guerre, l'Acte V, la fin et les arcs 1 à 3 de « La Saison des Reines » n'ont pas été joués de bout en bout.
 Le lanceur a chargé sans erreur de page : conseil de guerre, Acte V (dernier départ), générique, appel de la Saison,
 niveaux 2.1, 2.2, 2.4, 3.1 (bruit : marche +7/s debout, tir +14, mesurés au clavier), 3.2, crise des œufs, réveils en route.
-Le temps est allé aux défauts trouvés dans le premier tiers (cinq corrections).
+Le temps est allé aux défauts trouvés dans le premier tiers et au voyage (six corrections).
 
 ## QA rejouées
 
 - `qa-colony-crew-v188.mjs` : 20/20 (après correction du script).
 - `qa-colony-levels-v188.mjs colony-c1,colony-c2,colony-c4` : 34/34.
 - `qa-dev-tools-v188.mjs … range-arsenal` : 87/87, aucune erreur console.
-- `qa-combat-campaign-v188.mjs` : voir le rapport de livraison.
+- `qa-combat-campaign-v188.mjs` : 22/23 (castes : poussée du guerrier, recul du cracheur, facehuggers du porteur, tous
+  réussis) ; l'échec unique était D6, corrigé (l'entrée du convoi atterrit ensuite ; la QA complète n'a pas été relancée).
 
 ## Vérifications
 

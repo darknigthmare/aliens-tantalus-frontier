@@ -84,7 +84,7 @@ test('app routes the briefing to the story recommendation and marks the debrief 
   const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
   // Since the playthrough of 2026-11-28 the order lives in resolveOperationPlanV188() (shared with the hero launch).
   const resolver = app.indexOf('function resolveOperationPlanV188() {');
-  const plan = app.indexOf('find(data.strategy.plannedCampaignId)', resolver), story = app.indexOf('find(deriveStoryCampaignV188(data).recommendedCampaignId)', plan);
+  const plan = app.indexOf('find(planned)', resolver), story = app.indexOf('find(deriveStoryCampaignV188(data).recommendedCampaignId)', plan);
   const fallback = app.indexOf('galaxy.unlockedWorldIds.includes(entry.worldId))', plan);
   assert.ok(plan > 0 && story > plan && fallback > story, 'planned → story → first unlocked');
   assert.match(app, /markStoryDebriefSeenV188\(candidate, STORY_RELAY_CAMPAIGN_ID_V188\)/);
