@@ -972,7 +972,8 @@ function showView(name) {
         catch (error) { console.warn('[interlude] reconcile', error); }
       }
       hubEngine.kesslerTagInLockerV188 = kesslerTagInLockerV188(saveSystem.data);
-      if (!standaloneContext && ownsTimelineV84(hubOwnerV84)) { voyageUiV188.reconcile(); voyageUiV188.syncHub(); } // V188 spec 015
+      // V188 spec 015: a confirmed jump or a mid-route wake is recalled when the player enters the ship.
+      if (!standaloneContext && ownsTimelineV84(hubOwnerV84)) { voyageUiV188.reconcile(); voyageUiV188.syncHub(); const voyageObjectiveV188 = voyageUiV188.hubObjective(); if (voyageObjectiveV188 && activeView !== 'hub') toast(voyageObjectiveV188); }
       hubEngine.start(saveSystem.data.hub, { routineContextV62: getHubRoutineContextV62(), onboardingV84: saveSystem.data.onboardingV84, openingV88: saveSystem.data.openingV88, openingExerciseV89: saveSystem.data.openingExerciseV89, portMeridienV90: saveSystem.data.portMeridienV90,
         trainingOperatorIdV132: getHubTrainingOperatorIdV132(saveSystem.data), asphodeleSaveViewV188: standaloneContext ? null : asphodeleSaveViewV188(saveSystem.data) });
     }

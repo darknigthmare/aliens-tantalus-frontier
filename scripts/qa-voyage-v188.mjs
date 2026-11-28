@@ -275,6 +275,27 @@ for (const event of WAKE_EVENTS_V188) {
   await context.close();
 }
 
+// ———————————————— E. English ————————————————
+{
+  const save = fixture(); save.settings.language = 'en';
+  const { context, page } = await open({ 'atf-v47-profile-1': JSON.stringify(save), 'atf-language-v185': 'en' });
+  const label = await page.evaluate(() => document.getElementById('title-orbit-label-v188')?.textContent);
+  await enter(page);
+  await page.evaluate(() => globalThis.__ATF_V51__.showView('galaxy')); await page.waitForTimeout(900);
+  await page.locator(`.world-node[data-world-id="${NACRE}"]`).click(); await page.waitForTimeout(400);
+  const panel = await page.locator('#galaxy-jump-panel-v116').innerText();
+  await page.locator(`.world-node[data-world-id="${FIORINA}"]`).click({ force: true }).catch(() => {});
+  await page.evaluate(id => globalThis.__ATF_VOYAGE_V188__.ui.select(id), FIORINA); await page.waitForTimeout(300);
+  const sealed = await page.locator('#galaxy-jump-panel-v116').innerText();
+  await page.evaluate(() => globalThis.__ATF_VOYAGE_V188__.ui.openLandmark('fiorina-161')); await page.waitForTimeout(300);
+  const card = await dialogText(page);
+  check('E English: title label, route line, navigator, closed zone and archive card are in English', /IN ORBIT · Cocyte/.test(label || '') && /FREE JUMP INSIDE THE SECTOR · [\d.]+ light-years · \d+ days in hypersleep · \d+ fuel units · tank 64 → \d+/.test(panel)
+    && /CONFIRM THE JUMP/.test(panel) && /Free jump inside the sector/.test(panel) && /To do: complete "The last relay"/.test(sealed) && /DOCUMENTED —/.test(card || '') && /not a 1:1 reproduction/.test(card || ''),
+    { label, panel: panel.slice(0, 260), sealed: sealed.slice(0, 200), card: (card || '').slice(0, 160) });
+  await shot(page, 'e01-english');
+  await context.close();
+}
+
 await browser.close();
 report.passed = report.checks.filter(entry => entry.passed).length; report.failed = report.checks.length - report.passed;
 await writeFile(join(out, 'report.json'), JSON.stringify(report, null, 2));
