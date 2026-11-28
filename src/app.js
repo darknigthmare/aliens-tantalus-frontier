@@ -20,6 +20,7 @@ import { filterColonyCampaignsV188, colonyLockReasonV188, colonyLockTextV188, ap
   colonyReturnSceneDueV188, markColonySceneSeenV188, COLONY_SCENES_V188, colonyC4DecisionPendingV188, colonyGrueDecisionPendingV188, colonyC4OptionsV188,
   chooseColonyC4V188, chooseColonyGrueV188, COLONY_DECISION_TEXT_V188, COLONY_GRUE_CHOICES_V188, colonyCampaignNameV188 } from './colony-missions-v188.js';
 import { applyColonyLevelResultV188, COLONY_STREET_NO_APC_IDS_V188, colonyPreparationCrewV188 } from './colony-mission-levels-v188.js';
+import { colonySiegeSetupV188 } from './colony-siege-v188.js';
 import { openContentSceneDialogV188 } from './content-gap-ui-v188.js';
 import { withHubAsphodeleV188 } from './hub-asphodele-v188.js';
 import { asphodeleSaveViewV188, asphodeleShuttleStatusV188, boardAsphodeleV188, returnToTantalusV188, leaveAsphodeleForOperationV188, normalizeAsphodeleHubV188,
@@ -31,7 +32,7 @@ import { ASPHODELE_SIDE_MISSIONS_V188, ASPHODELE_CONTRACTS_V188, ASPHODELE_SIDE_
 import { asphodeleMarketViewV188, tradeAsphodeleMarketV188, upgradeCheyenneV188, nextCheyenneUpgradeV188, cheyenneFuelSavingV188, settleQuartersV188, medbayPatientV188,
   asphodeleServiceTextV188, asphodeleRefusalTextV188 } from './asphodele-economy-v188.js';
 import { autoTranslateV185 } from './i18n-auto-v185.js';
-import { filterAct5CampaignsV188, act5LockReasonV188, act5LockTextV188, applyAct5LaunchAdvantagesV188, applyAct5OperationResultV188, act5TableActionV188,
+import { filterAct5CampaignsV188, act5LockReasonV188, act5LockTextV188, applyAct5LaunchAdvantagesV188, applyAct5OperationResultV188, applyAct5SiegeResultV188, act5TableActionV188,
   startAct5CouncilV188, act5CouncilV188, decideAct5V188, advanceAct5ToEndingV188, act5EndingSummaryV188, finishAct5EndingV188, finishAct5EpilogueV188,
   finishAct5CreditsV188, act5StateV188, act5BridgeDueV188, act5BridgeSecondsV188, chooseAct5BridgeV188, ACT5_BRIDGE_TEXT_V188, ACT5_STANDOFF_TEXT_V188,
   act5CrewEpilogueLineV188, markAct5EpilogueTalkV188, act5LockerLabelV188, act5CinematicContextV188, deriveStoryWithAct5V188, act5SnapshotV188,
@@ -4034,6 +4035,8 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
     alien3CutV114: isFiorinaCampaignV114(campaign) ? fiorinaCutForOperationV114(deployment.operation) : undefined,
     // V188 Act V convoy race: towed trailers from the M577 manifest and the decisions already recorded.
     act5RaceV188: act5ConvoySetupV188(saveSystem.data, campaign.id),
+    // V188 campaign combat lot C: the walls level, Sanaa's turrets and the recovery attempt of the night of the walls.
+    colonySiegeV188: colonySiegeSetupV188(saveSystem.data, campaign.id),
     arbiterProgressV190: saveSystem.data.xenoArbiterV190,
     seed: levelSeed.seed,
     world: { ...world, ...worldState },
@@ -4383,6 +4386,8 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   // V188 spec 007: a successful station contract adds one to its counter (« Relais en dérive » ×3 opens the relay room).
   const asphodeleContractV188 = applyAsphodeleOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, operationId: operation.id });
   // V188 spec 006: the bridge default if the choice never showed.
+  // V188 campaign combat lot C: what the night of the walls or the evacuation left (losses, recovery attempt), once.
+  applyAct5SiegeResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.colonySiegeResultV188?.() || null });
   const act5ChangeV188 = applyAct5OperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
   // V188 spec 011: a mission of « La Saison des Reines » completed while the campaign is accepted advances its arc.
   const queensChangeV188 = applyQueensOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });

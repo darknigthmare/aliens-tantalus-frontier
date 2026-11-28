@@ -483,6 +483,7 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-combat-castes-v188.mjs',
   'scripts/verify-combat-squad-v188.mjs',
   'scripts/verify-combat-rules-v188.mjs',
+  'scripts/verify-colony-siege-v188.mjs',
   'scripts/verify-origin-abilities-v188.mjs',
   'scripts/verify-story-cinematics-v188.mjs',
   'scripts/verify-story-dossier-v188.mjs',
