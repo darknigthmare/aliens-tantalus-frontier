@@ -90,7 +90,7 @@ const valid = id => typeof id === 'string' && /^[a-z0-9-]{1,40}$/.test(id);
 /** The sites a mission offers (frozen `{ id, nodeId, entry, name:{fr,en}, note:{fr,en} }`), [] when it keeps one. */
 export function landingSiteCatalogueV188(campaign) {
   const id = campaign?.id;
-  if (typeof id !== 'string') return [];
+  if (typeof id !== 'string' || !WORLDS.some(world => world.id === campaign.worldId)) return [];
   if (Array.isArray(campaign?.landingSitesV188)) return []; // an explicit declaration is read by voyage-v188.js as before
   if (LANDING_SINGLE_SITE_REASONS_V188[id] || STAGED_IDS_V188.includes(id) || STAGED_ARRIVAL.test(id)) return [];
   const template = LANDING_TEMPLATE_SITES_V188[templateOf(campaign)];

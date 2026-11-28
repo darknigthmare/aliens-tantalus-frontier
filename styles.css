@@ -381,17 +381,16 @@
   filter: grayscale(1);
 }
 
-/* V188 galaxy map: desktop shows the full name; phones show a short code on a
-   snapped chart grid (44 px targets) and the detail opens as a bottom sheet. */
+/* V188 galaxy map: desktop shows the full name; phones show a short code
+   (44 px targets) and the detail opens as a bottom sheet. Spec 015, owner decision
+   of 2026-11-28: the phone shows the same star chart as the desktop (pinch to zoom,
+   drag to pan); the world buttons keep the chart positions instead of a snapped grid. */
 .world-node-code-v188,
 .world-sheet-close-v188 { display: none; }
 
 @media (max-width: 760px) {
   .star-map { min-height: 520px; }
   .world-node {
-    left: calc((var(--cell-col, 0) + .5) * 100% / var(--cell-columns, 7)) !important;
-    top: calc((var(--cell-row, 0) + .5) * 100% / var(--cell-rows, 10)) !important;
-    width: calc(100% / var(--cell-columns, 7) - 2px);
     min-width: 44px;
     min-height: 44px;
     padding: 2px 0;
@@ -1282,11 +1281,14 @@ html[data-ingame-stage-v188] .hub-touch-controls { visibility: hidden; }
 .title-orbit-disc-v188 { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .title-orbit-label-v188 { position: absolute; left: 50%; bottom: 3.2rem; transform: translateX(-50%); z-index: 3; margin: 0; color: #b8c6bc; font: .68rem var(--mono); letter-spacing: .12em; white-space: nowrap; pointer-events: none; }
 @media (max-width: 760px) {
-  .star-chart-canvas-v188, .chart-controls-v188, .chart-help-v188, .landmark-node-v188 { display: none; }
-  .star-map { touch-action: auto; cursor: auto; }
+  /* Owner decision 2026-11-28: the chart canvas, its controls and the landmark pins stay on phones; one finger pans, two pinch. */
+  .chart-controls-v188 { right: 6px; top: 6px; gap: 4px; }
+  .chart-controls-v188 .button { min-width: 44px; min-height: 44px; padding: .4rem .5rem; }
+  .chart-help-v188 { right: 6px; left: 6px; bottom: 4px; text-align: right; }
+  .landmark-node-v188 { width: 44px; height: 44px; }
   .title-orbit-label-v188 { font-size: .58rem; bottom: 2.4rem; }
 }
-/* V188 spec 015: on phones the landmark pins are hidden with the chart canvas; their archive cards stay in a strip under the map. */
+/* V188 spec 015: the landmark archive cards also stay in a strip under the map on phones (44 px targets). */
 .chart-archives-v188 { display: none; }
 @media (max-width: 760px) {
   .chart-archives-v188 { display: flex; flex-wrap: wrap; gap: 6px; margin: .5rem 0; }

@@ -15,6 +15,8 @@ import { voyageStateV188, confirmVoyageV188, cancelVoyageV188, departVoyageV188,
   chooseLandingSiteV188, crewAgeGapV188 } from './voyage-v188.js';
 import { voyageCinematicContextV188 } from './voyage-cinematics-v188.js';
 import { landingSiteTemplateDistancesV188, landingSingleSiteReasonV188 } from './landing-sites-v188.js';
+import { VOYAGE_STOWAWAY_ID_V188, VOYAGE_STOWAWAY_NAME_V188, VOYAGE_STOWAWAY_TEXT_V188, VOYAGE_STOWAWAY_QUEST_ID_V188, stowawayAboardV188 } from './voyage-stowaway-v188.js';
+import { crewQuestActionsV188, acceptCrewQuestV188, crewQuestStepV188, answerCrewQuestStepV188, crewQuestDoneV188, getCrewQuestV188 } from './crew-quests-v188.js';
 
 const STORY_START_WORLD_ID = 'world-05-lethe'; // Cocyte: where the story opens (bible §1); the title's default without a played save
 
@@ -341,8 +343,9 @@ export function createVoyageUiV188(deps) {
   function syncHub() {
     const state = voyageStateV188(save()), transit = state.transit;
     deps.hubEngine?.setVoyageStateV188?.({ podArmed: Boolean(state.pending) || (Boolean(transit) && transit.phase !== 'aboard'),
-      searchActive: transit?.wakeId === 'stowaway' && transit.phase === 'aboard',
-      labels: { table: voyageTextV188('tablePrompt', lang()), podArmed: voyageTextV188('podPrompt', lang()), pod: voyageTextV188('podIdle', lang()), search: voyageTextV188('searchPrompt', lang()) } });
+      searchActive: transit?.wakeId === 'stowaway' && transit.phase === 'aboard', stowawayAboard: stowawayAboardV188(save()),
+      labels: { table: voyageTextV188('tablePrompt', lang()), podArmed: voyageTextV188('podPrompt', lang()), pod: voyageTextV188('podIdle', lang()), search: voyageTextV188('searchPrompt', lang()),
+        stowaway: VOYAGE_STOWAWAY_TEXT_V188.prompt[lang()], stowawayName: VOYAGE_STOWAWAY_NAME_V188.toUpperCase() } });
   }
   /** The objective line of the hub while a voyage step waits for the player, or ''. */
   function hubObjective() {
@@ -361,7 +364,35 @@ export function createVoyageUiV188(deps) {
     }
     if (interaction?.action === 'voyage:pod') { void podAction(); return true; }
     if (interaction?.action === 'voyage:wake-search') { searchAction(); return true; }
+    if (interaction?.action === 'voyage:stowaway') { openStowaway(); return true; }
     return false;
+  }
+  // —— The stowaway aboard (owner decision V-5): his crew quest, through the crew quest rules ——
+  function openStowaway() {
+    if (!stowawayAboardV188(save())) return null;
+    const quest = getCrewQuestV188(VOYAGE_STOWAWAY_QUEST_ID_V188), T = key => VOYAGE_STOWAWAY_TEXT_V188[key][lang()];
+    const view = (note = null) => {
+      const data = save(), step = crewQuestStepV188(data, quest.id, lang()), offered = crewQuestActionsV188(data, VOYAGE_STOWAWAY_ID_V188, lang()).find(entry => entry.action === 'accept');
+      if (crewQuestDoneV188(data, quest.id)) return { text: [note, T('done')].filter(Boolean).join('\n'), options: [] };
+      if (offered) return { text: [T('role'), quest.offer[lang()]].join('\n'), options: [{ id: 'accept', label: T('accept') }, { id: 'later', label: T('later') }] };
+      if (step) return { text: [note, `${quest.title[lang()]} · ${step.index + 1}/${step.total}`, step.prompt].filter(Boolean).join('\n'), options: step.options.map(entry => ({ id: `answer:${entry.id}`, label: entry.label })) };
+      return { text: T('idle'), options: [] };
+    };
+    const first = view();
+    return openDialog({ slot: 'voyage-stowaway-npc', title: `${VOYAGE_STOWAWAY_NAME_V188.toUpperCase()} · ${en() ? 'STOWAWAY' : 'PASSAGER CLANDESTIN'}`, text: first.text, options: first.options,
+      dismissLabel: en() ? 'CLOSE' : 'FERMER',
+      onChoose: id => {
+        if (id === 'later') return null;
+        if (id === 'accept') { deps.commitCandidate(candidate => acceptCrewQuestV188(candidate, quest.id)); return view(); }
+        if (String(id).startsWith('answer:')) {
+          let result = null;
+          deps.commitCandidate(candidate => { result = answerCrewQuestStepV188(candidate, quest.id, String(id).slice(7), lang()); return result?.ok === true; });
+          if (!result?.ok) return view();
+          syncHub();
+          return view(result.done ? `${result.explain}\n${result.completion}` : result.explain);
+        }
+        return null;
+      } });
   }
   function openLandmark(id) {
     const card = landmarkCardV188(id, lang());
@@ -437,7 +468,7 @@ export function createVoyageUiV188(deps) {
   }
 
   return Object.freeze({ nodePlacement, chartPercent, decorateMap, detailHtml, drawSystem, jumpPanelHtml, handleClick, handleHubAction, podAction, searchAction, onCrisisEnded,
-    reconcile, syncHub, hubObjective, select, openWatchReport, openOrbitView, openWakeCard, openLandmark, renderTitleOrbit, titleWorld, focusWorld, zoom,
+    reconcile, syncHub, hubObjective, select, openWatchReport, openOrbitView, openWakeCard, openLandmark, openStowaway, renderTitleOrbit, titleWorld, focusWorld, zoom,
     isOffChart: worldId => isWorldOffChartV188(save(), worldId), sectors: CHART_SECTORS_V188,
     view: () => ({ ...ensureView() }), resetView: () => { view = null; } });
 }

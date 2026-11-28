@@ -6,12 +6,15 @@
 // The contacts move no actor, open no door and grant nothing: E reports the contact to the application,
 // which owns the rules (`voyage-v188.js`). Same pattern as `hub-echo8-locker-v188.js`.
 
+// Owner decision V-5 (2026-11-28): the stowaway entered on the manifest works in the vehicle bay (voyage-stowaway-v188.js).
+import { VOYAGE_STOWAWAY_NPC_V188 } from './voyage-stowaway-v188.js';
+
 export const VOYAGE_NAV_TABLE_V188 = Object.freeze({ deck: 0, roomId: 'bridge', x: 400, w: 170, h: 54, reach: 110, floorY: 624 });
 // The cryo bay's capsule art stands on the room's interaction point (world x 4720, collider 188 px wide).
 export const VOYAGE_POD_V188 = Object.freeze({ deck: 0, roomId: 'cryo-bay', x: 4626, w: 188, h: 58, reach: 84, floorY: 624 });
 // The stowaway hides behind the vehicle lift (deck 2, vehicle bay: world x 3840 to 5120).
 export const VOYAGE_SEARCH_CONTACT_V188 = Object.freeze({ deck: 2, roomId: 'vehicle-bay', x: 4040, w: 60, h: 96, reach: 90, floorY: 624 });
-export const VOYAGE_HUB_SLOTS_V188 = Object.freeze({ table: 'voyage-navigation-table', search: 'voyage-wake-contact' });
+export const VOYAGE_HUB_SLOTS_V188 = Object.freeze({ table: 'voyage-navigation-table', search: 'voyage-wake-contact', stowaway: 'voyage-stowaway-npc' });
 // Lying down in the pod and getting up from it, played by the hub sprite itself (spec 015 T022): the player's own
 // costume, rotated about the feet onto the capsule's bed. Seconds; reduced motion keeps a short, still change.
 export const VOYAGE_POD_POSE_V188 = Object.freeze({ lie: 1.1, rise: 1, reduced: .3, bedLift: 30 });
@@ -26,9 +29,9 @@ export function withHubVoyageV188(Base) {
   if (Base.hubVoyageV188) return Base;
   return class HubVoyageV188 extends Base {
     static hubVoyageV188 = true;
-    /** `state`: `{ podArmed, searchActive, labels: { table, pod, podArmed, search } }`, set by the application on every save change. */
+    /** `state`: `{ podArmed, searchActive, stowawayAboard, labels: { table, pod, podArmed, search, stowaway } }`, set by the application on every save change. */
     setVoyageStateV188(state = {}) {
-      this.voyageHubStateV188 = { podArmed: state.podArmed === true, searchActive: state.searchActive === true, labels: { ...(state.labels || {}) } };
+      this.voyageHubStateV188 = { podArmed: state.podArmed === true, searchActive: state.searchActive === true, stowawayAboard: state.stowawayAboard === true, labels: { ...(state.labels || {}) } };
     }
     /** Lies the player down in the pod (`lie`) or gets them up (`rise`). Resolves when the pose ends; never waits on a paused hub. */
     beginPodPoseV188(phase) {
@@ -83,6 +86,7 @@ export function withHubVoyageV188(Base) {
       // The pod only takes the interaction when a jump waits for it: otherwise the cryo bay keeps its own station.
       if (state.podArmed && near(VOYAGE_POD_V188)) return { action: 'voyage:pod', roomId: VOYAGE_POD_V188.roomId };
       if (state.searchActive && near(VOYAGE_SEARCH_CONTACT_V188)) return { action: 'voyage:wake-search', roomId: VOYAGE_SEARCH_CONTACT_V188.roomId };
+      if (state.stowawayAboard && !state.searchActive && near(VOYAGE_STOWAWAY_NPC_V188)) return { action: 'voyage:stowaway', roomId: VOYAGE_STOWAWAY_NPC_V188.roomId };
       if (near(VOYAGE_NAV_TABLE_V188)) return { action: 'voyage:navigation', roomId: VOYAGE_NAV_TABLE_V188.roomId };
       return null;
     }
@@ -92,7 +96,7 @@ export function withHubVoyageV188(Base) {
       const contact = this.voyageContactV188();
       if (!contact) return super.nearestInteraction();
       const labels = this.voyageHubStateV188?.labels || {};
-      const description = contact.action === 'voyage:pod' ? labels.podArmed : contact.action === 'voyage:wake-search' ? labels.search : labels.table;
+      const description = contact.action === 'voyage:pod' ? labels.podArmed : contact.action === 'voyage:wake-search' ? labels.search : contact.action === 'voyage:stowaway' ? labels.stowaway : labels.table;
       return { id: contact.action, roomId: contact.roomId, kind: 'voyage', action: contact.action, description: description || contact.action };
     }
     interact() {
@@ -126,6 +130,15 @@ export function withHubVoyageV188(Base) {
         const { x, w, h, floorY } = VOYAGE_SEARCH_CONTACT_V188, top = floorY - h;
         ctx.fillStyle = '#2a2f2a'; ctx.fillRect(x - 30, floorY - 46, 60, 46); ctx.strokeStyle = '#4a554a'; ctx.strokeRect(x - 30, floorY - 46, 60, 46); // freight crate
         ctx.fillStyle = '#0c1010'; ctx.beginPath(); ctx.ellipse(x + w * .62, top + 38, 11, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(x + w * .62 - 13, top + 48, 26, 48); // crouched figure
+      }
+      if (state.stowawayAboard && !state.searchActive && room?.id === VOYAGE_STOWAWAY_NPC_V188.roomId && deck === VOYAGE_STOWAWAY_NPC_V188.deck) {
+        // Slot `voyage-stowaway-npc`: the volunteer at work by the lift, in colony overalls (placeholder primitives, no sheet drawn).
+        const { x, w, h, floorY } = VOYAGE_STOWAWAY_NPC_V188, top = floorY - h, cx = x + w / 2;
+        ctx.fillStyle = '#3a3428'; ctx.fillRect(cx - 12, top + 26, 24, 40); // overalls
+        ctx.fillStyle = '#2a2620'; ctx.fillRect(cx - 11, top + 66, 9, 26); ctx.fillRect(cx + 2, top + 66, 9, 26); // legs
+        ctx.fillStyle = '#b08a68'; ctx.beginPath(); ctx.arc(cx, top + 14, 11, 0, Math.PI * 2); ctx.fill(); // head
+        ctx.fillStyle = '#5a4b36'; ctx.fillRect(cx + 12, top + 40, 22, 6); // grease gun
+        ctx.fillStyle = '#d0ae61'; ctx.font = '700 10px monospace'; ctx.textAlign = 'center'; ctx.fillText(state.labels?.stowawayName || 'ILAN VARGA', cx, top - 8);
       }
       ctx.restore();
       return result;

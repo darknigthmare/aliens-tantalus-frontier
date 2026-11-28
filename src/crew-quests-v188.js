@@ -11,6 +11,7 @@ import { CREW_QUESTS_TANTALUS_V188, CREW_QUESTS_SHIP_LIFE_V188, BIOFORGE_CARE_QU
 import { startConfrontationV188, confrontationStateV188, confrontationOutcomeV188, getConfrontationV188 } from './confrontation-v188.js';
 import { addColonyPopulationV188, advanceColonySiteV188 } from './colony-missions-v188.js';
 import { QUEENS_CREW_QUESTS_V188 } from './queens-crew-quests-v188.js';
+import { VOYAGE_STOWAWAY_QUEST_V188 } from './voyage-stowaway-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
 const has = (list, id) => Array.isArray(list) && list.includes(id);
@@ -123,7 +124,8 @@ export const CREW_QUESTS_V188 = Object.freeze([
 // Owner decision 2026-11-23: the first §8.2 ship-life quest (`ship-bioforge`, a debate) joins the same list and save field.
 // V188 spec 011 (bible §14.9): the three quests tied to « La Saison des Reines » (queens-crew-quests-v188.js),
 // appended last: a second quest for Doyle, Orlov and Harlow, offered after the campaign's Arc 2.
-export const CREW_QUESTS_ALL_V188 = Object.freeze([...CREW_QUESTS_V188, ...CREW_QUESTS_TANTALUS_V188, ...CREW_QUESTS_SHIP_LIFE_V188, ...QUEENS_CREW_QUESTS_V188]);
+// V188 spec 015 (owner decision V-5, 2026-11-28): the stowaway entered on the manifest (voyage-stowaway-v188.js), appended last.
+export const CREW_QUESTS_ALL_V188 = Object.freeze([...CREW_QUESTS_V188, ...CREW_QUESTS_TANTALUS_V188, ...CREW_QUESTS_SHIP_LIFE_V188, ...QUEENS_CREW_QUESTS_V188, VOYAGE_STOWAWAY_QUEST_V188]);
 export const CREW_QUEST_IDS_V188 = Object.freeze(CREW_QUESTS_ALL_V188.map(quest => quest.id));
 const QUEST = new Map(CREW_QUESTS_ALL_V188.map(quest => [quest.id, quest]));
 export const getCrewQuestV188 = id => QUEST.get(id) || null;

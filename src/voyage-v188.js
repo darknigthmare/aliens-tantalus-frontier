@@ -112,7 +112,14 @@ export const JUMP_SAFETY_FLOORS_V188 = Object.freeze({ hull: 30, power: 35, oxyg
 // —— State ——
 export function createVoyageV188() {
   return { schema: 188, jumps: 0, sleepDays: 0, awakeDays: 0, lastWakeJump: 0, wakeSeen: [], sequenceSeen: false,
-    pending: null, transit: null, lastArrival: null, log: [], landingSites: {}, forceWake: null };
+    pending: null, transit: null, lastArrival: null, log: [], landingSites: {}, forceWake: null, stowaway: null };
+}
+// Owner decision V-5 (2026-11-28): the fate of the stowaway after the wake (voyage-stowaway-v188.js).
+// `{ fate: 'aboard' | 'confined' | 'ashore', day, jump, worldId, messaged }`; additive, null before the wake.
+function normalizeStowaway(raw) {
+  if (!raw || typeof raw !== 'object' || !['aboard', 'confined', 'ashore'].includes(raw.fate)) return null;
+  return { fate: raw.fate, day: int(raw.day, 1, 1e6, 1), jump: int(raw.jump, 0, 1e6), worldId: raw.fate === 'ashore' && worldKnown(raw.worldId) ? raw.worldId : null,
+    messaged: raw.fate === 'ashore' && raw.messaged === true };
 }
 const dayOf = save => Math.max(1, Math.floor(Number(save?.clock?.day) || 1));
 const hourOf = save => clamp(Math.floor(Number(save?.clock?.hour) || 0), 0, 23);
@@ -155,6 +162,7 @@ export function normalizeVoyageV188(raw) {
     state.pending = null;
   }
   state.lastArrival = normalizeArrival(raw.lastArrival);
+  state.stowaway = normalizeStowaway(raw.stowaway);
   state.log = (Array.isArray(raw.log) ? raw.log : []).filter(entry => entry && typeof entry === 'object' && ['confirm', 'cancel', 'depart', 'wake', 'choice', 'arrive', 'ration'].includes(entry.kind))
     .map(entry => ({ day: int(entry.day, 1, 1e6, 1), hour: int(entry.hour, 0, 23), kind: entry.kind,
       ...(worldKnown(entry.a) ? { a: entry.a } : {}), ...(worldKnown(entry.b) ? { b: entry.b } : {}),
@@ -273,7 +281,9 @@ export function resolveWakeChoiceV188(save, choiceId, language = 'fr') {
   for (const [key, delta] of Object.entries(picked.effects.resources || {})) if (save.galaxy?.resources && Number.isFinite(Number(save.galaxy.resources[key]))) save.galaxy.resources[key] = Math.max(0, Number(save.galaxy.resources[key]) + delta);
   const extra = Math.max(0, Math.floor(Number(picked.effects.days) || 0));
   if (extra) addDays(save, extra);
-  write(save, next => { next.transit.phase = 'resolved'; next.transit.choiceId = picked.id; next.transit.extraDays = extra; logEntry(next, save, { kind: 'choice', x: `${event.id}:${picked.id}` }); });
+  write(save, next => { next.transit.phase = 'resolved'; next.transit.choiceId = picked.id; next.transit.extraDays = extra; logEntry(next, save, { kind: 'choice', x: `${event.id}:${picked.id}` });
+    // V-5: entered on the manifest he stays aboard; confined, he is put ashore at the arrival of this trip.
+    if (event.id === 'stowaway') next.stowaway = { fate: picked.id === 'enlist' ? 'aboard' : 'confined', day: dayOf(save), jump: next.jumps, worldId: null, messaged: false }; });
   return { status: 'resolved', result: picked.result[L(language)], extraDays: extra };
 }
 /**
@@ -314,6 +324,7 @@ export function arriveVoyageV188(save, worlds = WORLDS, now = Date.now()) {
   const arriveDay = dayOf(save), sequenceFirst = !state.sequenceSeen;
   write(save, next => {
     next.transit = null; next.pending = null; next.jumps += 1; next.sleepDays += asleep; next.awakeDays += awake; next.sequenceSeen = true;
+    if (next.stowaway?.fate === 'confined') next.stowaway = { fate: 'ashore', day: arriveDay, jump: next.jumps, worldId: transit.destinationId, messaged: false };
     next.lastArrival = { jumpAt: save.galaxy.jumpV116.completedAt, originId: transit.originId, destinationId: transit.destinationId, departDay: transit.departDay, arriveDay,
       days: transit.days + transit.extraDays, ly: leg?.ly ?? 0, kind: leg?.kind || 'sector', fuel: settlement.fuel, supplies: Math.min(supplies, Math.round(stock)), rationed,
       wakeId: transit.wakeId, choiceId: transit.choiceId, messages: 0, changes: [], unlocks: 0, alerts: 0, before, reportSeen: false, orbitSeen: false };

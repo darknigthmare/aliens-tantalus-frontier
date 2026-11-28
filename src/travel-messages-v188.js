@@ -12,13 +12,15 @@
 import { JUMP_TRAVEL_DAYS_V188 } from './galaxy-travel-v188.js';
 // V188 spec 011: the side-campaign calls (kind 'campaign') use the same journal; texts in the campaign module.
 import { QUEENS_MESSAGE_TEXT_V188, queensMessageVariantV188 } from './side-campaign-queens-v188.js';
+// V188 spec 015 (owner decision V-5): the stowaway put ashore writes once, on a later trip.
+import { VOYAGE_STOWAWAY_MESSAGE_V188, voyageStowawayV188 } from './voyage-stowaway-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
 const L = language => language === 'en' ? 'en' : 'fr';
 const has = (list, id) => Array.isArray(list) && list.includes(id);
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ''));
 
-export const TRAVEL_MESSAGE_KINDS_V188 = Object.freeze(['colony', 'asphodele', 'company', 'origin', 'destination', 'campaign']);
+export const TRAVEL_MESSAGE_KINDS_V188 = Object.freeze(['colony', 'asphodele', 'company', 'origin', 'destination', 'campaign', 'stowaway']);
 export const TRAVEL_MESSAGES_MAX_V188 = 30;
 export const COCYTE_WORLD_ID_V188 = 'world-05-lethe';
 // [PROPOSÉ] delays: by the QZ network a call loses days; through Asphodèle's relay room it loses fewer;
@@ -38,6 +40,7 @@ export function normalizeTravelMessagesV188(raw) {
     if (sentDay === null || receivedDay === null || receivedDay < sentDay) continue;
     const values = {};
     for (const key of ['infestation', 'stability', 'calls']) { const value = finite(entry.values?.[key], 0, 999); if (value !== null) values[key] = Math.round(value); }
+    if (entry.kind === 'stowaway') { const ashore = finite(entry.values?.ashore, 1, 1e6); if (ashore !== null) values.ashore = Math.floor(ashore); }
     if (typeof entry.values?.tier === 'string' && /^[a-z]{1,16}$/.test(entry.values.tier)) values.tier = entry.values.tier;
     const worldId = typeof entry.worldId === 'string' && /^[a-z0-9-]{1,64}$/.test(entry.worldId) ? entry.worldId : null;
     state.messages.push({ id: typeof entry.id === 'string' ? entry.id.slice(0, 80) : `${entry.kind}-${sentDay}`, kind: entry.kind, worldId,
@@ -89,6 +92,12 @@ export function deliverTravelMessagesV188(save, settlement, { relayRoomReady = r
   if (origin && origin !== destination) push('origin', origin, departure + TRAVEL_DELAYS_V188.origin, 'after', { infestation: worldOf(save, origin)?.infestation, stability: worldOf(save, origin)?.stability });
   // The call from the destination is already old: the situation at arrival is worse than the message.
   if (destination) push('destination', destination, arrival - TRAVEL_DELAYS_V188.destination, 'after', { infestation: worldOf(save, destination)?.infestation, stability: worldOf(save, destination)?.stability });
+  // The stowaway put ashore on an earlier trip writes once (the trip that set him ashore brings nothing).
+  const stowaway = voyageStowawayV188(save), jumps = Math.floor(Number(save?.voyageV188?.jumps) || 0);
+  if (stowaway?.fate === 'ashore' && stowaway.worldId && stowaway.messaged !== true && jumps > (Number(stowaway.jump) || 0)) {
+    push('stowaway', stowaway.worldId, Math.max(Number(stowaway.day) || 1, arrival - TRAVEL_DELAYS_V188.origin), 'during', { ashore: Number(stowaway.day) || 1 });
+    save.voyageV188.stowaway = { ...stowaway, messaged: true };
+  }
   state.lastJumpAt = jump.completedAt;
   state.messages = [...state.messages, ...added];
   save.travelMessagesV188 = normalizeTravelMessagesV188(state);
@@ -111,7 +120,8 @@ const TEXT = Object.freeze({
       'Bulletin of day {sent}: infestation {infestation}%, stability {stability}%. Today: infestation {nowInfestation}%.') }),
   destination: Object.freeze({ from: t('{world} · appel reçu à l’arrivée', '{world} · call received on arrival'),
     body: t('Appel daté du jour {sent} : infestation {infestation} %. À l’arrivée, {delay} jours plus tard : {nowInfestation} %.',
-      'Call dated day {sent}: infestation {infestation}%. On arrival, {delay} days later: {nowInfestation}%.') })
+      'Call dated day {sent}: infestation {infestation}%. On arrival, {delay} days later: {nowInfestation}%.') }),
+  stowaway: VOYAGE_STOWAWAY_MESSAGE_V188
 });
 export const TRAVEL_MESSAGES_TEXT_V188 = Object.freeze({
   heading: t('MESSAGES REÇUS EN RETARD', 'MESSAGES RECEIVED LATE'),

@@ -245,19 +245,22 @@ export function drawTitleDiscV188(ctx, size, model = {}) {
  * + and − zoom, 0 shows the whole chart. Returns a function that removes the listeners.
  */
 export function bindChartInputV188(host, api) {
-  const pointers = new Map(); let pinch = 0, moved = 0;
+  const pointers = new Map(); let pinch = 0, moved = 0, gestureEndedAt = -Infinity, gestured = false;
   const local = event => { const box = host.getBoundingClientRect(); return { x: event.clientX - box.left, y: event.clientY - box.top }; };
   const down = event => { if (event.target.closest?.('button') && event.pointerType === 'mouse') return; pointers.set(event.pointerId, local(event)); moved = 0;
     if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); } };
   const move = event => {
     const before = pointers.get(event.pointerId); if (!before) return;
     const now = local(event), { W, H } = api.size();
-    if (pointers.size === 1) { const dx = now.x - before.x, dy = now.y - before.y; moved += Math.abs(dx) + Math.abs(dy); if (moved > 6) { panChartViewV188(api.view(), dx, dy); pointers.set(event.pointerId, now); api.changed(); host.dataset.draggingV188 = 'true'; } return; }
+    if (pointers.size === 1) { const dx = now.x - before.x, dy = now.y - before.y; moved += Math.abs(dx) + Math.abs(dy); if (moved > 6) { panChartViewV188(api.view(), dx, dy); pointers.set(event.pointerId, now); api.changed(); host.dataset.draggingV188 = 'true'; gestured = true; } return; }
     pointers.set(event.pointerId, now);
     if (pointers.size === 2) { const [a, b] = [...pointers.values()], distance = Math.hypot(a.x - b.x, a.y - b.y);
-      if (pinch > 0 && distance > 0) { zoomChartViewV188(api.view(), distance / pinch, W, H, (a.x + b.x) / 2, (a.y + b.y) / 2); api.changed(); } pinch = distance; }
+      if (pinch > 0 && distance > 0) { zoomChartViewV188(api.view(), distance / pinch, W, H, (a.x + b.x) / 2, (a.y + b.y) / 2); api.changed(); host.dataset.draggingV188 = 'true'; gestured = true; } pinch = distance; }
   };
-  const up = event => { pointers.delete(event.pointerId); if (pointers.size < 2) pinch = 0; if (!pointers.size) setTimeout(() => { delete host.dataset.draggingV188; }, 0); };
+  const up = event => { pointers.delete(event.pointerId); if (pointers.size < 2) pinch = 0;
+    if (!pointers.size) { if (gestured) gestureEndedAt = Date.now(); gestured = false; setTimeout(() => { delete host.dataset.draggingV188; }, 0); } };
+  // Spec 015 (owner decision 2026-11-28, phone chart): the tap that ends a pan or a pinch never selects the world under the finger.
+  const click = event => { if (Date.now() - gestureEndedAt < 350) { event.preventDefault(); event.stopPropagation(); gestureEndedAt = -Infinity; } };
   const wheel = event => { event.preventDefault(); const point = local(event), { W, H } = api.size(); zoomChartViewV188(api.view(), event.deltaY < 0 ? CHART_ZOOM_LIMITS_V188.step : 1 / CHART_ZOOM_LIMITS_V188.step, W, H, point.x, point.y); api.changed(); };
   const key = event => {
     if (event.target.closest?.('input, select, textarea')) return;
@@ -270,5 +273,7 @@ export function bindChartInputV188(host, api) {
   };
   host.addEventListener('pointerdown', down); host.addEventListener('pointermove', move); host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
   host.addEventListener('pointerleave', up); host.addEventListener('wheel', wheel, { passive: false }); host.addEventListener('keydown', key);
-  return () => { for (const [name, handler] of [['pointerdown', down], ['pointermove', move], ['pointerup', up], ['pointercancel', up], ['pointerleave', up], ['wheel', wheel], ['keydown', key]]) host.removeEventListener(name, handler); };
+  host.addEventListener('click', click, true);
+  return () => { for (const [name, handler] of [['pointerdown', down], ['pointermove', move], ['pointerup', up], ['pointercancel', up], ['pointerleave', up], ['wheel', wheel], ['keydown', key]]) host.removeEventListener(name, handler);
+    host.removeEventListener('click', click, true); };
 }

@@ -208,8 +208,9 @@ test('crew quests: the twelve other §8.1 quests, one per remaining crew member,
   // Sixteen §8.1 quests, then the §8.2 ship-life quest `ship-bioforge` (owner decision 2026-11-23; verify-confrontation-v188.mjs),
   // then the three quests of « La Saison des Reines » (§14.9, spec 011): a second quest for Doyle, Orlov and Harlow,
   // covered by scripts/verify-side-campaign-queens-v188.mjs.
-  assert.equal(CREW_QUESTS_ALL_V188.length, 20); assert.equal(CREW_QUESTS_ALL_V188[16].id, 'ship-bioforge');
-  assert.deepEqual(CREW_QUESTS_ALL_V188.slice(17).map(quest => quest.id), ['ship-q-doyle', 'ship-q-orlov', 'ship-q-harlow']);
+  assert.equal(CREW_QUESTS_ALL_V188.length, 21); assert.equal(CREW_QUESTS_ALL_V188[16].id, 'ship-bioforge');
+  assert.equal(CREW_QUESTS_ALL_V188.at(-1).id, 'ship-stowaway', 'spec 015 V-5: the stowaway, appended last');
+  assert.deepEqual(CREW_QUESTS_ALL_V188.slice(17, 20).map(quest => quest.id), ['ship-q-doyle', 'ship-q-orlov', 'ship-q-harlow']);
   assert.deepEqual(CREW_QUESTS_V188.map(quest => quest.id), ['ship-rook', 'ship-vega', 'ship-harlow', 'ship-david'], 'spec 005 list unchanged');
   assert.equal(new Set(CREW_QUESTS_ALL_V188.slice(0, 16).map(quest => quest.crewId)).size, 16, 'one §8.1 quest per crew member');
   assert.deepEqual(CREW_QUESTS_TANTALUS_V188.slice(0, 4).map(quest => quest.crewId), ACT5_ADVISORS_V188.map(entry => entry.crewId).sort((a, b) =>
