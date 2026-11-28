@@ -8,7 +8,8 @@
 // Injections (declared): (1) the focused DEV control is blurred before the C key (the game ignores keys typed in a
 // form control); (2) the engine is READ through `__ATF_V51__.engine` (squad state, caste counters, enemies), never
 // written; (3) in the range, the marine is turned to face the targets with the real A/D keys only.
-// Usage: PORT=4871 node scripts/dev.mjs & ; BASE_URL=http://127.0.0.1:4871/ node scripts/qa-combat-campaign-v188.mjs <out-dir> [squad|castes]
+// Usage: PORT=4871 node scripts/dev.mjs & ; BASE_URL=http://127.0.0.1:4871/ node scripts/qa-combat-campaign-v188.mjs <out-dir> [squad|castes|lot-d]
+// The `lot-d` mode runs only when named (owner decision of 2026-11-28: four castes, Act I rear entries and horde).
 import { createRequire } from 'node:module';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -129,6 +130,66 @@ if (!only || only === 'castes') {
   // real platform 200-420 px above a drone's floor; reported as an observation (it depends on the generated level).
   const act1 = await launch('main-act1-qz17');
   if (act1.status === 'ready') observe('Act I: ceiling drones attached at start', await page.evaluate(() => globalThis.__ATF_V51__.engine.casteStatsV188?.ceiling || 0));
+}
+
+// —— Lot D (owner decision of 2026-11-28): Boiler, Praetorian, Lurker « Rampant », Stalker « Chasseur » on the range;
+// Act I with its rear entries and the horde director. Same fixtures and injections as above (the engine is read, never
+// written); real inputs: the Cibles tab and its controls, F held to fire, A/D to face or turn the back.
+if (only === 'lot-d') {
+  const snap = await launch('range');
+  check('lot D range: landed', snap.status === 'ready' && snap.landed === 'range', snap);
+  await page.locator('[data-dev-toggle="godMode"]').check();
+  const face = async key => { await blur(); await page.keyboard.down(key); await page.waitForTimeout(120); await page.keyboard.up(key); await page.waitForTimeout(150); };
+  // Boiler at 3 m, behaviour on: it bursts on contact, or when it dies (the marine fires, F held).
+  await spawn('enemy-014-boiler', 3); await page.waitForTimeout(1500);
+  await blur(); await page.keyboard.down('KeyF'); await page.waitForTimeout(4000); await page.keyboard.up('KeyF'); await page.waitForTimeout(300);
+  const boiler = await casteState();
+  check('range Boiler: acid burst counted (contact or death)', (boiler.stats.boiler || 0) >= 1, boiler);
+  await shot('lot-d-boiler'); await clearTargets();
+  // Praetorian at 6 m (306 px, inside 170-440 px): telegraph then charge.
+  await face('KeyD');
+  await spawn('enemy-007-praetorian', 6); await page.waitForTimeout(2500);
+  const praetorian = await casteState();
+  check('range Praetorian: telegraphed charge counted', (praetorian.stats.praetorianCharge || 0) >= 1, praetorian);
+  await shot('lot-d-praetorian'); await clearTargets();
+  // Lurker « Rampant » at 3 m: the floor ambush lunges (the range level has no ceiling platform over the targets).
+  await spawn('enemy-011-lurker', 3); await page.waitForTimeout(1500);
+  const lurker = await casteState();
+  check('range Lurker « Rampant »: crawler rule live (ambush lunge, vent or drop counted)',
+    (lurker.stats.crawler || 0) + (lurker.stats.crawlerVent || 0) + (lurker.stats.crawlerDrop || 0) >= 1, lurker);
+  await clearTargets();
+  // Reef Stalker « Chasseur » at 7 m while the marine faces it, then the marine turns his back (A).
+  await face('KeyD');
+  await spawn('enemy-027-reef-stalker', 7); await page.waitForTimeout(1500);
+  const watched = await casteState();
+  check('range Stalker: it does not walk into the marine’s facing (avoid counted)', (watched.stats.stalker || 0) >= 1, watched);
+  await face('KeyA'); await page.waitForTimeout(800);
+  const back = await casteState();
+  check('range Stalker: back turned, it rushes', (back.stats.stalkerRush || 0) >= 1, back);
+  await shot('lot-d-stalker'); await clearTargets();
+  await page.locator('[data-dev-exit]').click().catch(() => {});
+  // Act I: the horde director at the horror rate, rear entries only at open doorways, nothing during the grace.
+  const act1 = await launch('main-act1-qz17');
+  check('Act I: launched', act1.status === 'ready', act1);
+  if (act1.status === 'ready') {
+    const start = await page.evaluate(() => {
+      const e = globalThis.__ATF_V51__.engine, h = e.hordeDirectorV132;
+      return { campaign: e.campaign?.id, register: e.missionRegisterV188, horde: h ? { waveSize: h.waveSize ?? 10, eventSelected: h.eventSelected, firstWarningAt: h.firstWarningAt, phase: h.phase } : null,
+        reason: e.hordeDirectorReasonV132, rear: e.enemies.filter(x => x.rearEntryV130).map(x => ({ id: x.id, entrance: x.rearEntryV130.entranceId, spawn: x.levelSpawnId })),
+        closed: Object.fromEntries((e.rearEntrancesForTacticsV130?.() || []).map(x => [x.id, typeof e.storyEntranceClosedV188 === 'function' ? e.storyEntranceClosedV188(x) : 'n/a'])),
+        grace: Boolean(e.insertionGraceV188), squad: Boolean(e.squadDoctrineV132), caste: { ...(e.casteStatsV188 || {}) } };
+    });
+    check('Act I: horde director configured at the horror rate (5 per wave)', start.horde?.waveSize === 5 && start.register === 'horror', start);
+    check('Act I: rear entries only at open doorways (hold, cargo and bridge closed)', start.rear.every(x => start.closed[x.entrance] === null)
+      && start.closed['ship-cargo-rear-v130'] === 'depth-hold' && start.closed['ship-bridge-rear-v130'] === 'written-beat', start);
+    check('Act I: squad orders still live', start.squad, start);
+    await page.waitForFunction(() => { const e = globalThis.__ATF_V51__.engine; return e.player?.grounded && e.mission?.elapsed > .5; }, null, { timeout: 60000 }).catch(() => {});
+    await blur(); await page.keyboard.down('KeyD'); await page.waitForTimeout(3000); await page.keyboard.up('KeyD');
+    const walked = await page.evaluate(() => { const e = globalThis.__ATF_V51__.engine; return { x: Math.round(e.player.x), elapsed: Math.round(e.mission.elapsed * 10) / 10,
+      horde: e.hordeDirectorV132 && { phase: e.hordeDirectorV132.phase, waves: e.hordeDirectorV132.wave, emitted: e.hordeDirectorV132.emitted }, health: Math.round(e.player.health) }; });
+    check('Act I: the marine walks (real D key) and no wave is announced in the first seconds', walked.horde && walked.horde.waves === 0 && walked.x > 0, walked);
+    await shot('lot-d-act1');
+  }
 }
 
 await browser.close();

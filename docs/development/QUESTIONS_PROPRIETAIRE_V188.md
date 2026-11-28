@@ -1114,9 +1114,9 @@ Questions ouvertes par la passe :
 
 | # | Question | Valeur appliquée | Autre possibilité |
 | --- | --- | --- | --- |
-| Q-RT-1 | Finitions (Field, Veteran, Prototype) aux caractéristiques tirées au hasard : 20 dépassent le Smartgun (M41A — Field : 389 de DPS soutenu pour 85 au modèle de base) | Non modifiées, sauf les neuf finitions de lanceur | Les dériver du modèle de base (±10 à 20 % selon la finition) |
+| Q-RT-1 | Finitions (Field, Veteran, Prototype) aux caractéristiques tirées au hasard : 20 dépassent le Smartgun (M41A — Field : 389 de DPS soutenu pour 85 au modèle de base) | Non modifiées, sauf les neuf finitions de lanceur | Les dériver du modèle de base (±10 à 20 % selon la finition) — **décidé le 2026-11-28 : dérivées, +5 / +10 / +15 % (section « lot D »)** |
 | Q-RT-2 | Armes faibles par nature : aiguillon électrique (9,97 s), zip gun (7,82 s), pistolet laser du Nostromo (6,61 s), pistolet de cow-boy (5,27 s) | Non modifiées | Les relever sous 5 s |
-| Q-RT-3 | Plafond des armes tenues | Le M56 Smartgun (268 de DPS soutenu) | Autre plafond |
+| Q-RT-3 | Plafond des armes tenues | Le M56 Smartgun (268 de DPS soutenu) | Autre plafond — **décidé le 2026-11-28 : le M56 reste le plafond ; seules les armes lourdes, les lanceurs et les lance-flammes peuvent le dépasser** |
 | Q-RT-4 | Ordres d'escouade : équipiers superposés après « se regrouper », repère accepté derrière une cloison, « suivre » lent après un recul avec cible en vue | Constatés dans un seul scénario, non modifiés | Lot dédié avec reproduction |
 
 Aucune de ces décisions ne certifie une fidélité « 1:1 ».
@@ -1195,6 +1195,8 @@ Défaut appliqué : ordres ouverts dans l'Acte I (seul chapitre `special-*` avec
 - **A.** Garder ainsi. **(Recommandé)**
 - **B.** Ouvrir aussi les entrées arrière dans l'Acte I.
 
+**Décidé par le propriétaire le 2026-11-28 : B, étendu au directeur de horde** (section « lot D » ci-dessous).
+
 ### CB-2. Drones au plafond dans les chapitres d'histoire [PLUS TARD]
 Défaut appliqué : Acte I seulement (registre Horreur), jamais au-dessus de la cale en profondeur.
 - **A.** Garder l'Acte I seul. **(Recommandé)**
@@ -1209,6 +1211,8 @@ Défaut appliqué : le porteur lâche ses facehuggers même quand la sélection 
 Praetorian, Boiler et Crusher gardent leur IA de base.
 - **A.** Boiler ensuite (explosion au contact), puis Praetorian. **(Recommandé)**
 - **B.** Crusher ensuite.
+
+**Décidé par le propriétaire le 2026-11-28 :** Boiler, Praetorian, « Rampant » (Crawler) et « Chasseur » (Stalker), dans cet ordre (section « lot D » ci-dessous) ; le Crusher attend.
 
 ### CB-5. Origines 14 et 15 [PLUS TARD]
 Les missions n'ont pas d'objet « casier » et le M577 n'a pas de réparation jouable en mission. Adaptation appliquée : origine 14 ouvre sans chalumeau tous les accès verrouillés par outil ; origine 15 accélère la pose et le repli de la tourelle portative (+20 %) et les plans de réparation de terrain.

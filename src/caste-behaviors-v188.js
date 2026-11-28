@@ -57,7 +57,8 @@
 // |            | lines (bible §54, concepts ACM and Crucible)                | into the marine's facing (holds, backs off      | caste of the franchise  |
 // |            |                                                             | under 200 px), flanks through a vent after      |                         |
 // |            |                                                             | 1.5 s watched, rushes when his back is turned   |                         |
-// |            |                                                             | and strikes from behind (×1.3)                  |                         |
+// |            |                                                             | and strikes from behind (×1.3); watched 6 s     |                         |
+// |            |                                                             | with no way round, it presses in all the same   |                         |
 
 import { isEnemyBatchCombatV66 } from './enemy-batch-combat-v66.js';
 import { ENEMIES } from './content.js';
@@ -83,7 +84,7 @@ export const CASTE_BEHAVIORS_V188 = Object.freeze({
   crawler: Object.freeze({ dropReach: 110, landingReach: 90, ventMinDistance: 420, ventFloorGap: 120, ventReach: 260, ventCooldown: 8,
     triggerDistance: 200, lungeFactor: 1.6, lungeSeconds: .5 }),
   stalker: Object.freeze({ watchDistance: 480, keepAway: 200, backoffSpeed: 80, flankAfter: 1.5, ventReach: 260, flankOffset: 220, ventCooldown: 10,
-    dashFactor: 1.5, backStrike: 1.3, verticalBand: 120 })
+    dashFactor: 1.5, backStrike: 1.3, verticalBand: 120, patience: 6 })
 });
 
 /** Story chapters whose written staging admits a ceiling drone [PROPOSÉ]: Act I (Horror, « peu de combats, beaucoup
@@ -442,7 +443,7 @@ export function withCasteBehaviorsV188(Base) {
         const group = this.boilerGroupTargetV188(enemy);
         if (!group) { state.mode = 'idle'; return result; }
         const want = Math.sign(centerX(group.actor) - centerX(enemy)), moved = enemy.x - beforeX;
-        if (want && Math.sign(moved) !== want && Math.abs(centerX(group.actor) - centerX(enemy)) > 20) {
+        if (want && Math.sign(moved) !== want && Math.abs(centerX(group.actor) - centerX(enemy)) > 20 && this.supportBoundsV188(enemy)) {
           enemy.x = beforeX; this.stepOnSupportV188(enemy, want * Math.max(40, finite(enemy.speed, 90)) * delta); enemy.facing = want;
         }
         if (state.mode !== 'seek') {
@@ -475,8 +476,14 @@ export function withCasteBehaviorsV188(Base) {
         const level = Math.abs(feetY(enemy) - feetY(player)) <= rules.verticalBand;
         if (!enemyAwareV188(enemy) || !level) { state.mode = 'idle'; state.watched = 0; return result; }
         if (playerWatchesV188(player, enemy, rules.watchDistance)) {
-          // Never into the marine's facing: it holds, gives ground under 200 px, then flanks through a vent.
-          state.watched = finite(state.watched) + delta; enemy.x = beforeX;
+          // Never into the marine's facing: it holds, gives ground under 200 px, then flanks through a vent. Watched for
+          // 6 s with no way round, it presses in all the same (no endless stand-off in front of a still marine).
+          state.watched = finite(state.watched) + delta;
+          if (state.watched >= rules.patience) {
+            if (state.mode !== 'press') { state.mode = 'press'; stats.stalkerPress = (stats.stalkerPress || 0) + 1; }
+            return result;
+          }
+          enemy.x = beforeX;
           if (distance < rules.keepAway) this.stepOnSupportV188(enemy, away * rules.backoffSpeed * delta);
           enemy.facing = -away;
           if (state.mode !== 'avoid' && state.mode !== 'flank') {
@@ -642,7 +649,7 @@ export function withCasteBehaviorsV188(Base) {
       state.guarding = queen?.id || null;
       if (queen && !intruder) {
         const gap = Math.abs(centerX(enemy) - centerX(queen)), before = Math.abs(beforeX + finite(enemy.w) / 2 - centerX(queen));
-        if (gap > rules.leash && gap >= before) {
+        if (gap > rules.leash && gap >= before && this.supportBoundsV188(enemy)) {
           enemy.x = beforeX; this.stepOnSupportV188(enemy, Math.sign(centerX(queen) - centerX(enemy)) * Math.max(40, finite(enemy.speed, 80)) * delta);
           if (state.mode !== 'guard') { state.mode = 'guard'; stats.praetorianGuard = (stats.praetorianGuard || 0) + 1; this.onEvent?.({ type: 'caste-praetorian-guard-v188', enemyId: enemy.id, queenId: queen.id }); }
           return;

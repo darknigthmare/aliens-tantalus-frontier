@@ -1380,7 +1380,9 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "CHAMBRE FROIDE FERMÉE",
       "SURVIVANTS PAS ENCORE À BORD",
       "RÉTABLIR L’ÉNERGIE DU QUAI",
-      "Ouvre après l’Acte II (QZ-18) : Asha Mbaye attend le message libéré."
+      "Ouvre après l’Acte II (QZ-18) : Asha Mbaye attend le message libéré.",
+      "Boiler : giclée d’acide !",
+      "Praetorian : elle charge !"
     ],
     "changed": {
       "Extraire le renseignement synthétique": {

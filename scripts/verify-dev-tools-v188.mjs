@@ -408,7 +408,10 @@ test('range tuning: the [PROPOSÉ] table is applied to the catalogue, matches th
     assert.deepEqual(Object.keys(change), Object.keys(WEAPON_RANGE_TUNING_V188[id]), id);
     for (const [field, value] of Object.entries(WEAPON_RANGE_TUNING_V188[id])) {
       assert.ok(['damage', 'fireRate'].includes(field), 'only damage or cadence is tuned');
-      assert.equal(weapon[field], value, `${id}.${field} applied`); assert.equal(change[field].to, value); assert.notEqual(change[field].from, value);
+      // Since the finish pass of 2026-11-28 a finish takes its base's damage + 5 / 10 / 15 % (the table row is history).
+      if (weapon.finishV188) assert.equal(weapon[field], Math.round(WEAPONS.find(entry => entry.id === weapon.finishV188.baseId)[field] * (1 + weapon.finishV188.bonus)), `${id}.${field} derived`);
+      else assert.equal(weapon[field], value, `${id}.${field} applied`);
+      assert.equal(change[field].to, value); assert.notEqual(change[field].from, value);
       assert.equal(row.before[field], change[field].from, 'the « from » value is the one the range measured before');
     }
     // Every tuned weapon has a before and an after measurement, and ends inside the band (kills, 5 s at most, under the smartgun).
@@ -424,6 +427,7 @@ test('range tuning: the [PROPOSÉ] table is applied to the catalogue, matches th
   assert.equal(report.baseline.length, 219, 'every weapon of the catalogue at the date of the pass was measured');
   for (const row of report.baseline) {
     const weapon = WEAPONS.find(entry => entry.id === row.id); assert.ok(weapon, row.id);
+    if (weapon.finishV188) continue; // finishes: derived from their base since 2026-11-28 (test below)
     assert.equal(Math.round(weapon.reload * 100) / 100, row.reloadCatalogue, `${row.id}: reload unchanged`);
     if (!WEAPON_RANGE_TUNING_V188[row.id]) { assert.equal(weapon.damage, row.damage, `${row.id}: damage unchanged`); assert.equal(weapon.fireRate, row.fireRate, `${row.id}: cadence unchanged`); }
   }

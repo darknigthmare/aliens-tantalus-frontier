@@ -261,6 +261,30 @@ const rangeTunedV188 = weapon => {
   const tuned = { ...weapon, ...tuning };
   return Object.isFrozen(weapon) ? Object.freeze(tuned) : tuned;
 };
+// V188 — finishes derived from their base model (owner decision of 2026-11-28, answer to Q-RT-1) [PROPOSÉ]. Until this
+// pass a Field, Veteran or Prototype finish had generated statistics unrelated to its base (M41A — Field: 389 of
+// sustained DPS for 85 on the base). A finish now takes every combat statistic of its base model, after the range
+// tuning above (cadence, capacity, reload, penetration), and its damage is the base damage + 5 / 10 / 15 %. Ids, names,
+// rarity and every other field are unchanged; nothing is stored in a save; the armoury price follows (src/save.js).
+// Owner rule: the M56 smartgun stays the ceiling of hand-held weapons. Only the heavy weapons, launchers and
+// flamethrowers (WEAPON_CEILING_EXEMPT_V188) may exceed it; a hand-held finish whose measured damage per second would
+// cross it is capped (WEAPON_FINISH_CEILING_CAP_V188, measured on the dev range, docs/development/STAND_DE_TIR_REGLAGES_V188.md).
+export const WEAPON_FINISH_BONUS_V188 = Object.freeze({ Field: .05, Veteran: .1, Prototype: .15 });
+export const WEAPON_CEILING_ID_V188 = 'weapon-005-m56-smartgun';
+export const WEAPON_CEILING_EXEMPT_V188 = weapon => ['smart', 'flame', 'explosive', 'sentry'].includes(weapon?.family)
+  || /smart ?gun|minigun|autocannon|heavy (?:pulse|assault)|incinerator|flamethrower|launcher|sadar|rpg|plasma discharger/i.test(String(weapon?.name || ''));
+/** Damage caps of the hand-held finishes that would otherwise exceed the M56 smartgun (measured). */
+export const WEAPON_FINISH_CEILING_CAP_V188 = Object.freeze({});
+const finishDerivedV188 = (weapon, index, catalogue) => {
+  const bonus = index >= 40 && index < 146 ? WEAPON_FINISH_BONUS_V188[weapon.mark] : undefined;
+  if (!Number.isFinite(bonus)) return weapon;
+  const base = catalogue[index % 40];
+  const derived = Math.round(base.damage * (1 + bonus)), cap = WEAPON_FINISH_CEILING_CAP_V188[weapon.id];
+  const finished = { ...weapon, damage: Number.isFinite(cap) ? Math.min(derived, cap) : derived, fireRate: base.fireRate, magazine: base.magazine,
+    reload: base.reload, penetration: base.penetration,
+    finishV188: Object.freeze({ baseId: base.id, bonus, capped: Number.isFinite(cap) && cap < derived }) };
+  return Object.isFrozen(weapon) ? Object.freeze(finished) : finished;
+};
 // Append sourced additions after the historical range; do not renumber saves.
 export const WEAPONS = Object.freeze([...Array.from({ length: 146 }, (_, index) => {
   const seed = weaponSeeds[index % weaponSeeds.length];
@@ -284,7 +308,7 @@ export const WEAPONS = Object.freeze([...Array.from({ length: 146 }, (_, index) 
 }), ...WEAPONS_ADDITIONS_V116, ...ADMITTED_WEAPON_ADDITIONS_V121, ...ADMITTED_WEAPON_ADDITIONS_V122,
   // V188 (spec 014): franchise additions without a native plaque, sold behind a provisional drawn plaque since
   // the owner decision of 2026-11-23 (`admissionV188`, weapon-provisional-plaque-v188.js).
-  ...WEAPON_CATALOG_ADDITIONS_V188].map(rangeTunedV188));
+  ...WEAPON_CATALOG_ADDITIONS_V188].map(rangeTunedV188).map(finishDerivedV188));
 
 const equipmentSeeds = [
   'Motion Tracker', 'Access Tuner', 'Maintenance Jack', 'Cutting Torch', 'Flashlight', 'Medkit',
