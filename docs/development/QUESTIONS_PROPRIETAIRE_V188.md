@@ -1254,3 +1254,27 @@ Ils sont dessinés depuis des atlas d'images complètes : aucune pièce séparé
 - **A.** Ne rien changer.
 - **B.** Rig modulaire pour les quatre coéquipiers d'abord.
 
+
+### Décisions du propriétaire du 2026-11-28 (mouvement) — appliquées
+
+- **Q-M1 → B.** Torse droit en l'air. L'image du torse en saut est celle que l'opérateur aurait au sol (marche, repos, visée ou tir) ; l'ancienne image abaissée ne sert plus qu'au bas du corps d'un repli natif complet. Mesuré (suite `verify-player-posture-v188.mjs`) : bouche du canon à 66,1 px au-dessus de la ligne des pieds au sol comme en l'air (l'ancien torse de saut abaissait les épaules d'environ 20 px). Boîte de collision, ligne des pieds et bottes au-dessus du bas de la boîte inchangées et testées. Jambes en l'air réglées de nouveau pour la hanche plus haute [PROPOSÉ].
+- **Q-M2 → B.** Transition de **0,10 s [PROPOSÉ]** (plage 0,08–0,12 s choisie par le propriétaire) entre images du torse : s'accroupir, se relever, appel, réception, tir depuis le repos, coup reçu. L'état change aussitôt (entrée, boîte, choix d'image, acceptation du tir) ; seul le recalage du torse, du bassin et de l'arme est progressif. La bouche du canon suit le torse dessiné et **le tir part de la bouche dessinée**, y compris pendant la transition (testé à 1e-7 px). À l'appel et à la réception, les bottes dessinées partent de là où elles étaient sur la même durée ; les contacts certifiés ne bougent pas.
+- **Q-M3 → A.** Amplitudes gardées.
+- **Q-M4 → B, derrière un interrupteur.** Réglage additif dans Options, « Coéquipiers : mouvement articulé réaliste » / « Squad mates: realistic articulated motion », activé par défaut (sauvegarde : `settings.squadRigV188`, seul `false` le coupe) ; bascule du panneau DEV « Coéquipiers : ancien rendu (atlas) ». Coupé : l'ancien rendu est appelé tel quel (appels de dessin identiques, testé) et aucun champ V188 n'est écrit. Les PNJ du vaisseau ne sont pas faits (étape suivante, même interrupteur) ; les ennemis humains sont hors champ.
+
+### Q-M5. Coéquipiers nommés (identité) [PRODUCTION]
+
+Le rig modulaire est appliqué aux coéquipiers dont l'identité **est** l'uniforme Echo9 standard (recrues V85, dessinées jusqu'ici avec l'atlas du joueur). Les coéquipiers nommés (Mara Vega, Rook, Bishop-9…) ont leur visage, leur casquette et leur treillis seulement dans leurs atlas ; les pièces modulaires ne savent pas les reproduire, et la consigne demande de garder couleurs et identités. Ils restent sur leur atlas.
+
+**Options :**
+- **A.** Les garder sur leurs atlas. **(Recommandé tant que les pièces n'existent pas)**
+- **B.** Corps modulaire Echo9 + marquage d'épaule pour eux aussi (perte de visage et de treillis).
+- **C.** Produire par coéquipier une tête et un torse modulaires (art à créer, emplacements nommés en attendant).
+
+### Q-M6. Origine des tirs des coéquipiers [JOUABILITÉ]
+
+Le tir des coéquipiers part toujours de l'IA (centre de la boîte, 36 px sous le haut, + 22 px), comme avec l'atlas ; avec le rig, la bouche dessinée est ailleurs (environ 66 px au-dessus des pieds, plus en avant). Le combat est hors de ce lot.
+
+**Options :**
+- **A.** Garder l'origine de l'IA.
+- **B.** Faire partir le tir de la bouche dessinée quand le rig est actif (lot combat).

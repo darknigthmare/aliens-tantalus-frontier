@@ -108,9 +108,9 @@ Planches complémentaires regardées sans être versées au dépôt (même lance
 
 L'art est un assemblage de pièces Canvas (torse en 3 familles d'images, tête, bras, jambes articulées), pas une animation dessinée image par image.
 
-1. **Changement d'image du torse en une image** : accroupi (25 px), appel et réception du saut (20 px), tir depuis le repos, coup reçu, mêlée (6 px). Ces images déterminent les épaules donc la bouche du canon : les lisser déplacerait l'origine du tir ou détacherait les mains. Le V188 n'ajoute qu'une impulsion d'inclinaison autour de ces instants.
-2. **Torse de saut abaissé** (images 9 et 10 de l'atlas) : la hanche n'est qu'à 28 px du bas de la boîte de collision en montée (52 px debout). Les jambes ne se replient plus en boule quand il y a de l'élan, mais le genou avant reste très plié (≤ 145°) faute de place, et un saut sur place garde le repli V129. Redresser le torse change la hauteur d'épaule, donc la hauteur de tir pendant un saut — question Q-M1.
-2 bis. **Appel et réception** : les jambes changent encore de pose en une image à l'appel et à la réception (genou et cheville de 10 à 36 px par rapport au corps, valeurs identiques au V129 à l'appel), parce que la hauteur de hanche suit l'image du torse qui change elle-même d'un coup (Q-M2). Le V188 évite seulement d'y ajouter un saut supplémentaire (introduction progressive de la foulée en l'air).
+1. *(Traité le 2026-11-28, Q-M2, § 11.)* **Changement d'image du torse en une image** : accroupi (25 px), appel et réception du saut (20 px), tir depuis le repos, coup reçu, mêlée (6 px). Ces images déterminent les épaules donc la bouche du canon : les lisser déplacerait l'origine du tir ou détacherait les mains. Le V188 n'ajoute qu'une impulsion d'inclinaison autour de ces instants.
+2. *(Traité le 2026-11-28, Q-M1, § 11 : torse droit en l'air.)* **Torse de saut abaissé** (images 9 et 10 de l'atlas) : la hanche n'est qu'à 28 px du bas de la boîte de collision en montée (52 px debout). Les jambes ne se replient plus en boule quand il y a de l'élan, mais le genou avant reste très plié (≤ 145°) faute de place, et un saut sur place garde le repli V129. Redresser le torse change la hauteur d'épaule, donc la hauteur de tir pendant un saut — question Q-M1.
+2 bis. *(Traité le 2026-11-28, § 11 : bottes dessinées fondues sur 0,10 s.)* **Appel et réception** : les jambes changent encore de pose en une image à l'appel et à la réception (genou et cheville de 10 à 36 px par rapport au corps, valeurs identiques au V129 à l'appel), parce que la hauteur de hanche suit l'image du torse qui change elle-même d'un coup (Q-M2). Le V188 évite seulement d'y ajouter un saut supplémentaire (introduction progressive de la foulée en l'air).
 3. **Demi-tour** : le miroir reste instantané (l'arme tire aussitôt dans le nouveau sens) ; seule la ligne d'épaules est adoucie pendant 0,16 s. La tête et les jambes basculent d'un coup.
 4. **Torse à l'arrêt** : la respiration reste sous le pixel aux épaules (±0,6 px à 92 px de haut).
 5. **Hub** : l'image de torse de marche est penchée vers l'avant ; avec de grandes foulées à 270 px/s, la silhouette reste voûtée. Le balancement des bras et le roulis des bottes l'atténuent sans changer l'image.
@@ -120,7 +120,7 @@ L'art est un assemblage de pièces Canvas (torse en 3 familles d'images, tête, 
 
 ## 7. Non couvert
 
-- **Coéquipiers, PNJ humains, ennemis humains** : ils sont dessinés depuis des atlas d'images (`human-patrol-animation-v133.js` avance une image d'atlas selon la distance) ; il n'y a ni jambes résolues ni épaules séparées à faire rouler ou incliner. Le code partagé (`human-motion-v136.js`) n'est pas modifié. Les grimpeurs PNJ (`npc-*-climb-rig-v165`) gardent leurs contacts d'échelle.
+- *(2026-11-28 : les recrues V85 de l'escouade passent sur le rig, § 11.)* **Coéquipiers, PNJ humains, ennemis humains** : ils sont dessinés depuis des atlas d'images (`human-patrol-animation-v133.js` avance une image d'atlas selon la distance) ; il n'y a ni jambes résolues ni épaules séparées à faire rouler ou incliner. Le code partagé (`human-motion-v136.js`) n'est pas modifié. Les grimpeurs PNJ (`npc-*-climb-rig-v165`) gardent leurs contacts d'échelle.
 - **Échelles, conduits, blessé au sol, réanimation, capsules** (`player-transit-rig-v128.js`) : poses à contacts imposés, inchangées ; l'état V188 est neutre pendant ces phases.
 - **Tenue HADAL** (`hadal-player-art-v188.js`) : ses matrices de torse et de casque sont précalculées ; seul le roulis des bottes s'applique.
 - **Costumes dédiés** (`player-costume-skins-v119.js`), armure personnalisée, forme neuro-xéno : ce ne sont pas des corps modulaires.
@@ -146,4 +146,45 @@ Sources générales utilisées pour les ordres de grandeur ; citées de mémoire
 
 ## 10. Questions au propriétaire
 
-Consignées dans `QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-28) : pose en l'air (Q-M1), lissage des changements de posture avec l'arme (Q-M2), amplitude générale (Q-M3), PNJ et coéquipiers (Q-M4).
+Consignées dans `QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-28) : pose en l'air (Q-M1), lissage des changements de posture avec l'arme (Q-M2), amplitude générale (Q-M3), PNJ et coéquipiers (Q-M4) — tranchées le 2026-11-28 (§ 11). Ouvertes : coéquipiers nommés (Q-M5), origine des tirs des coéquipiers (Q-M6).
+
+## 11. Décisions du propriétaire du 2026-11-28
+
+Q-M1 B (torse droit en l'air), Q-M2 B (transition de 0,08 à 0,12 s, arme comprise, tir depuis la bouche dessinée), Q-M3 A (amplitudes gardées), Q-M4 B (coéquipiers sur le même rig, derrière un interrupteur). Contrôles : `node --test scripts/verify-player-posture-v188.mjs scripts/verify-squad-motion-rig-v188.mjs` (dans `test:priorities:v188`) ; capture `scripts/qa-posture-squad-v188.mjs`.
+
+### Transitions de posture (Q-M2) — [`src/player-posture-v188.js`](../../src/player-posture-v188.js)
+
+- Familles : debout (déplacement, repos), visée/tir, accroupi, accroupi en couverture, en l'air, coup reçu. Les autres actions, les transits (échelles, conduits, capsules) et la tenue HADAL gardent leur minutage.
+- L'état est observé une fois par pas de simulation (pas par le tir ni par un dessin). Au changement de famille, l'écart entre l'épaule dessinée et celle de la nouvelle image est mémorisé, puis effacé en **0,10 s [PROPOSÉ]** (courbe en S). L'écart s'applique au cadre partagé dans `resolvePlayerLocomotionRigV129` : bassin (jambes résolues sur les mêmes contacts), torse, épaules, poignée neutre. Ce cadre sert au dessin **et** au tir : la bouche du canon et l'origine du tir accepté restent identiques (écart < 1e-7 px testé à chaque image, y compris un second tir en pleine transition).
+- Jambes presque tendues : la part de l'écart qu'elles ne peuvent pas lever est portée par le haut du corps seul (quelques pixels pendant moins de 0,1 s).
+- Un changement pas encore observé (tir accepté entre deux pas) démarre à 0 au même instant pour le tir et pour l'image suivante ; un état d'une autre horloge (> 0,05 s, saut de temps scripté) ne décale rien.
+- Appel et réception : les bottes **dessinées** partent de là où elles étaient et rejoignent leur cible en 0,10 s ; contacts certifiés, poche de service et cadre de l'arme suivent la cible.
+
+| Mesure (Node, moteur de production, 60 images/s) | Avant | Après |
+| --- | --- | --- |
+| Accroupi/relevé : plus grand pas d'une articulation par image (épaule, hanche, genou, cheville, relatif aux pieds) | 28,2 px (épaule) | 8,8 px (genou) |
+| Tir depuis le repos : saut d'épaule au tir | 6 px | < 0,5 px au tir, < 3 px par image ensuite |
+| Saut avec élan : plus grand pas d'articulation (appel, réception) | 10 à 36 px (§ 6) | 6,2 px |
+| Contacts plantés pendant la transition | — | glissement < 1e-6 px |
+| Mains sur l'arme | 0 | < 1e-6 px |
+
+Chromium (`qa-posture-squad-v188.mjs`, même lanceur, mêmes entrées) : pas d'épaule maximal 27,95 → 8,16 px (accroupi), 6,10 → 1,76 px (tir depuis le repos) ; drapeaux d'accroupi et de sol identiques image par image.
+
+### Torse droit en l'air (Q-M1)
+
+`selectPose` (`player-body-rig-v125.js`) choisit en l'air l'image du haut du corps qu'aurait l'opérateur au sol (déplacement, repos, visée ou tir). La hanche passe d'environ 28 px à 48 px au-dessus du bas de la boîte ; la bouche du canon reste à 66,1 px au-dessus de la ligne des pieds (66,0–66,1 px en l'air, 66,1 px au sol) : les tirs en saut partent **environ 20 px plus haut** qu'avec l'ancien torse abaissé, comme accepté. Boîte de collision et ligne des pieds inchangées ; bottes ≥ 0,5 px au-dessus du bas de la boîte (testé). Jambes en l'air réglées de nouveau [PROPOSÉ] : cuisse arrière −22° (derrière la hanche), genou avant monté à 77° ; pas d'articulation en l'air ≤ 4,2 px/image. L'ancienne image 9/10 reste le bas du corps du repli natif complet.
+
+### Coéquipiers sur le rig (Q-M4) — [`src/squad-motion-rig-v188.js`](../../src/squad-motion-rig-v188.js)
+
+- **Qui** : les coéquipiers dont l'identité est l'uniforme Echo9 standard (recrues V85, déjà dessinées avec l'atlas du joueur), avec les pièces V126 par défaut et leur marquage d'épaule V110. Les coéquipiers nommés gardent leur atlas (visage, casquette, treillis : Q-M5). Les PNJ du vaisseau ne sont pas faits ; les ennemis humains sont hors champ.
+- **Quoi** : même chaîne que le joueur — torse V125, jambes V129 sur contacts fixes, mouvement secondaire V188, transitions de posture, arme tenue par `getHeldWeaponPoseV125` (arme de la dotation V85, ou M41A comme l'atlas ; mains vides si la recrue n'a pas d'arme). Visée vers l'ennemi le plus proche à portée, recul au tir observé (compteur de tirs). L'orientation **dessinée** ignore une hésitation de l'IA de quelques images (0,2 s ou 60 px/s [PROPOSÉ]) ; l'orientation de l'IA est inchangée.
+- **Inchangé** : IA, boîte 40 × 90, santé, armes, origine des tirs (Q-M6), sauvegardes. L'échantillon d'atlas est toujours pris et sa tenue de compte (`spriteHitbox`, `spritePivot`, `humanVisualV133`) écrite à l'identique (testé sur toute une séquence, interrupteur ouvert et fermé). Échelle : même stature que le joueur, comme l'atlas du joueur l'imposait déjà.
+- **Interrupteur** : Options, « Coéquipiers : mouvement articulé réaliste » (FR/EN), activé par défaut, sauvegarde additive `settings.squadRigV188` (seul `false` le coupe ; anciennes sauvegardes : activé) ; panneau DEV « Coéquipiers : ancien rendu (atlas) ». Coupé : l'ancien `drawSquadActor` est appelé tel quel — mêmes appels de dessin, octet pour octet (testé contre la méthode d'origine), aucun champ `squadRig*` écrit.
+- **Images** : les pièces et armes de l'escouade s'ajoutent au cache partagé dans sa limite (16) après celles des opérateurs ; tant qu'une image manque, l'atlas est dessiné.
+- Mesures (Node, 3 recrues, marche puis arrêt) : 504 images articulées, genou ≤ 93,7°, glissement des contacts plantés 3,6e-13 px, erreur main-arme 0, pas d'articulation ≤ 14,7 px/image hors demi-tour (un demi-tour est un miroir en une image, comme pour le joueur) et hors recalage de formation de l'IA (> 8 px en une image).
+
+### Performance (mesurée, sans annonce de gain)
+
+Chromium sans accélération matérielle, même scène (stand de tir, 3 recrues, marche), séries alternées de 120 images (mise à jour 1/60 s + dessin) : médianes 28,1 ms avant (posture coupée, interrupteur coupé) et 26,9 ms après ; séries de 23,4 à 33,1 ms dans les deux cas : **différence non mesurable** à cette échelle. Dessin de l'escouade seul (même image, 200 répétitions) : **0,06 ms avec l'atlas, 1,07 ms avec le rig**, soit environ 0,35 ms par coéquipier et par image, plus une résolution du corps par coéquipier et par pas pour l'observation de posture. C'est le coût à surveiller si l'escouade grandit ou sur mobile.
+
+Planches avant/après (non versées au dépôt) : transitions (accroupi, tir depuis le repos, saut) et escouade interrupteur coupé/ouvert, produites par `qa-posture-squad-v188.mjs`.
