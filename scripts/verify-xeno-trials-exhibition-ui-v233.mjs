@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createXenoTrialsProgressV96 } from '../src/xeno-trials-progress-v96.js';
+import { createXenoTrialsProgressV96, normalizeXenoTrialsProgressV96 } from '../src/xeno-trials-progress-v96.js';
 import { XENO_TRIALS_FIGHTERS_V96 as FIGHTERS } from '../src/xeno-trials-data-v96.js';
 import { buildExhibitionConfigV232 } from '../src/xeno-trials-exhibition-ui-v232.js';
 import { buildExhibitionConfigV233, renderXenoTrialsExhibitionFormV233,
@@ -10,6 +10,7 @@ import { createXenoTrialsMatchV96, stepXenoTrialsMatchV96 } from '../src/xeno-tr
 import { createXenoTrialsReplayRecorderV232, verifyXenoTrialsReplayV232 } from '../src/xeno-trials-replay-v232.js';
 import { drawXenoTrialsClashV233 } from '../src/xeno-trials-exhibition-presentation-v233.js';
 import { XenoTrialsUiV96 } from '../src/xeno-trials-ui-v96.js';
+import { SaveSystem } from '../src/save.js';
 import { createXenoTrialsTournamentSessionV233, beginXenoTrialsTournamentBoutV233,
   saveXenoTrialsTournamentSessionV233, loadXenoTrialsTournamentSessionV233 } from '../src/xeno-trials-tournament-v233.js';
 
@@ -126,4 +127,43 @@ test('a profile owner change cannot publish an in-memory tournament result to th
   assert.equal(ui.retryTournamentSaveV233(), false);
   assert.equal(ui.finishTournamentV233({ run, ownerId }, result), false);
   assert.ok(ui.unsavedTournamentV233);
+});
+
+const tournamentFields = { player: 'warrior::', stage0: 'containment-deck', stage1: '', stage2: '',
+  seed: '233', difficulty: 'easy', roundsToWin: '1', roundSeconds: '30', record: true };
+
+test('creating a tournament anchors an empty real campaign timeline before its separate bracket and survives reload', () => {
+  const { ui, storage } = tournamentUiFixture(), save = new SaveSystem(storage);
+  save.load(1); assert.equal(save.readSlotV78(1).status, 'empty');
+  const before = JSON.stringify(normalizeXenoTrialsProgressV96(save.data.xenoTrialsV96)), timeline = save.data.createdAt;
+  ui.getProgress = () => save.data.xenoTrialsV96;
+  ui.getOwnerIdV233 = () => `${save.profile}:${save.data.createdAt}`;
+  let anchors = 0;
+  ui.ensureTournamentOwnerV233 = () => {
+    if (save.readSlotV78(save.profile).status === 'empty') { save.commit(); anchors++; }
+    return true;
+  };
+  assert.equal(ui.createTournamentV233(tournamentFields), true);
+  assert.equal(anchors, 1); assert.equal(save.readSlotV78(1).status, 'ready');
+  assert.equal(JSON.stringify(normalizeXenoTrialsProgressV96(save.data.xenoTrialsV96)), before);
+  const reloaded = new SaveSystem(storage); reloaded.load(1);
+  assert.equal(reloaded.data.createdAt, timeline);
+  assert.equal(JSON.stringify(normalizeXenoTrialsProgressV96(reloaded.data.xenoTrialsV96)), before);
+  ui.getProgress = () => reloaded.data.xenoTrialsV96;
+  ui.getOwnerIdV233 = () => `${reloaded.profile}:${reloaded.data.createdAt}`;
+  ui.renderTournamentsV233();
+  assert.match(ui.el('tournament-panel').innerHTML, /data-xt-tournament-start=/);
+  assert.equal(ui.createTournamentV233({ ...tournamentFields, seed: '234' }), true);
+  assert.equal(anchors, 1);
+});
+
+test('an unsuccessful owner anchor cannot leave a bracket attached to an ephemeral campaign', () => {
+  const { ui, storage } = tournamentUiFixture();
+  ui.ensureTournamentOwnerV233 = () => { throw Error('campaign storage unavailable'); };
+  const before = storage.getItem('atf:xeno-trials:tournaments:v233');
+  assert.equal(ui.createTournamentV233(tournamentFields), false);
+  assert.equal(storage.getItem('atf:xeno-trials:tournaments:v233'), before);
+  ui.ensureTournamentOwnerV233 = () => false;
+  assert.equal(ui.createTournamentV233(tournamentFields), false);
+  assert.equal(storage.getItem('atf:xeno-trials:tournaments:v233'), before);
 });

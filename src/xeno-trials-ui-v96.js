@@ -174,9 +174,9 @@ const RESULT_RETRY_DELAY_MS = 500;
 /** UI owns no campaign money and never writes outside its current save owner. */
 export class XenoTrialsUiV96 {
   constructor({ root, getProgress, onCommit, canCommit, onReturn, audioDirector = null, getCampaignProgress = () => null,
-    onOpenArbiterDossier = null, standaloneV207 = false, offlineDuels = null, getReducedMotion = () => false, getOwnerIdV233 = () => standaloneV207 ? 'standalone-v1' : 'campaign-default' }) {
+    onOpenArbiterDossier = null, standaloneV207 = false, offlineDuels = null, getReducedMotion = () => false, getOwnerIdV233 = () => standaloneV207 ? 'standalone-v1' : 'campaign-default', ensureTournamentOwnerV233 = () => true }) {
     Object.assign(this, { root, getProgress, onCommit, canCommit, onReturn, audioDirector, getCampaignProgress, onOpenArbiterDossier,
-      standaloneV207, offlineDuels, getReducedMotion, getOwnerIdV233 });
+      standaloneV207, offlineDuels, getReducedMotion, getOwnerIdV233, ensureTournamentOwnerV233 });
     this.selectionMotionV230 = createXenoTrialsSelectionMotionV230({ document: root.ownerDocument, getReducedMotion,
       getPlate: getXenoTrialsPresentationPlateV230 });
     this.offlineSelectionV223 = null;
@@ -511,16 +511,10 @@ export class XenoTrialsUiV96 {
       if (!this.active || !this.canCommit() || this.selectionStep !== 'tournament' || this.state().pending || this.isRunning() || this.unsavedTournamentV233) return;
       const fields = Object.fromEntries([...event.target.querySelectorAll('[data-xt-tournament]')].map(field =>
         [field.dataset.xtTournament, field.type === 'checkbox' ? field.checked : field.value]));
-      const [playerId, variant] = String(fields.player || '').split('::');
-      const session = createXenoTrialsTournamentSessionV233({ playerId, playerVariant: variant || null,
-        stageIds: [fields.stage0, fields.stage1, fields.stage2].filter(Boolean), seed: Number(fields.seed),
-        roundsToWin: Number(fields.roundsToWin), roundSeconds: Number(fields.roundSeconds),
-        difficulty: fields.difficulty, record: fields.record }, this.state(), this.tournamentOwnerV233());
-      if (!session || !this.saveTournamentV233(session)) {
+      if (!this.createTournamentV233(fields)) {
         const status = event.target.querySelector('[data-xt-tournament-status]');
-        if (status) status.textContent = 'Tableau non créé : vérifiez la sélection et le stockage local.'; return;
+        if (status) status.textContent = 'Tableau non créé : vérifiez la sélection et le stockage local.';
       }
-      this.renderTournamentsV233();
     });
     this.el('tournament-retry').onclick = () => this.retryTournamentSaveV233();
     this.el('character-route-select').addEventListener('change', event => {
@@ -690,6 +684,20 @@ export class XenoTrialsUiV96 {
       if (this.runtime && !this.unsavedResult) this.runtime.saveCheckpoint?.();
     };
     this.updateOpponents(); this.restorePendingSelection(); this.render();
+  }
+  createTournamentV233(fields) {
+    if (!this.active || !this.canCommit() || this.state().pending || this.isRunning() || this.unsavedTournamentV233) return false;
+    // A fresh campaign has no persistent timeline yet. Its owner must exist
+    // before a separately stored bracket can refer to that timeline.
+    try { if (this.ensureTournamentOwnerV233?.() === false) return false; } catch { return false; }
+    if (!this.canCommit()) return false;
+    const [playerId, variant] = String(fields.player || '').split('::');
+    const session = createXenoTrialsTournamentSessionV233({ playerId, playerVariant: variant || null,
+      stageIds: [fields.stage0, fields.stage1, fields.stage2].filter(Boolean), seed: Number(fields.seed),
+      roundsToWin: Number(fields.roundsToWin), roundSeconds: Number(fields.roundSeconds),
+      difficulty: fields.difficulty, record: fields.record }, this.state(), this.tournamentOwnerV233());
+    if (!session || !this.saveTournamentV233(session)) return false;
+    this.renderTournamentsV233(); return true;
   }
   tournamentOwnerV233() { return { ownerId: this.getOwnerIdV233() }; }
   saveTournamentV233(session) {
