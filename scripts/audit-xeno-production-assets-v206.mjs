@@ -490,7 +490,7 @@ export const XENO_TRIALS_TANTALUS_JOIN_V206 = freezeJoin({ baseline: 'fa2d62feed
   },
   "src/app.js": {
     "previousSha256": "570a0bb52c52a92eefe596408ec6fb54f446c77998d69b80c4332576783a6c30",
-    "currentSha256": "ccd7dd89db8181bca4c325ffb01fdcc94a736a58d4f29dffc5875554ab8fb0ba"
+    "currentSha256": "b51c128bd5b5875b1940fff4c5331563ebb87902946c142151fb173bf5ea7b0c"
   },
   "src/archive-relay-presentation-v160.js": {
     "previousSha256": "e628ccee6aa0a2ee40eea1fdd3b66b11800c3185c39bbd91c18d662c05749a30",

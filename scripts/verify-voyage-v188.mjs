@@ -537,7 +537,7 @@ test('the hub offers the navigation table on the bridge, the pod in the cryo bay
   assert.deepEqual(drawn, ['bridge', 'cryo-bay', 'vehicle-bay'], 'the room keeps its own prop');
   // Composition: inside the native list, so the pinned outer chain is unchanged.
   const app = read('src/app.js');
-  assert.match(app, /withHubLiftTransitV163,\n  withHubVoyageV188 [^\n]*\n\]\.reduce\(\(Game, decorate\) => decorate\(Game\), HubGameV88\)/);
+  assert.match(app, /withHubLiftTransitV163,\n  withHubVoyageV188\n\]\.reduce\(\(Game, decorate\) => decorate\(Game\), HubGameV88\)/);
   assert.match(app, /withForgeShipRuntimeV141\(withHubPrologueRoomsV188\(withHubEcho8LockerV188\(NativeHubGame\)\)\)/);
   assert.match(app, /if \(interaction\.action\.startsWith\('voyage:'\)\) return voyageUiV188\.handleHubAction\(interaction\);/);
   // Access: the navigation table on the bridge, and the shortcut from Command.

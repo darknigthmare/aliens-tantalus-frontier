@@ -1375,7 +1375,7 @@ export const TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 = freeze({ baseline: '0d1
   },
   "src/app.js": {
     "previousSha256": "2db6b8019a1e5fd30d96a43f89f09da34d1246c7127e2e89bd2d3cbab6735968",
-    "currentSha256": "ccd7dd89db8181bca4c325ffb01fdcc94a736a58d4f29dffc5875554ab8fb0ba"
+    "currentSha256": "b51c128bd5b5875b1940fff4c5331563ebb87902946c142151fb173bf5ea7b0c"
   },
   "src/bioforge-level-v80.js": {
     "previousSha256": "6f29d2e2b09c65748d142fedbfac1b2016666889e4dffdcfdc8c9cd77d08e896",
