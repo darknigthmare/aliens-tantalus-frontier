@@ -20,6 +20,10 @@ import { filterColonyCampaignsV188, colonyLockReasonV188, colonyLockTextV188, ap
   colonyReturnSceneDueV188, markColonySceneSeenV188, COLONY_SCENES_V188, colonyC4DecisionPendingV188, colonyGrueDecisionPendingV188, colonyC4OptionsV188,
   chooseColonyC4V188, chooseColonyGrueV188, COLONY_DECISION_TEXT_V188, COLONY_GRUE_CHOICES_V188, colonyCampaignNameV188 } from './colony-missions-v188.js';
 import { applyColonyLevelResultV188, COLONY_STREET_NO_APC_IDS_V188, colonyPreparationCrewV188 } from './colony-mission-levels-v188.js';
+import { colonySiegeSetupV188 } from './colony-siege-v188.js';
+import { filterStoryQuaiNordCampaignsV188, storyQuaiNordLockReasonV188, storyQuaiNordLockTextV188, applyStoryQuaiNordResultV188 } from './story-quai-nord-v188.js';
+// V188 campaign combat lot C: welding, power routing, cameras and acid in the Interlude hunt (deck 2).
+import { withHubInterludeHuntV188 } from './hub-interlude-hunt-v188.js';
 import { openContentSceneDialogV188 } from './content-gap-ui-v188.js';
 import { withHubAsphodeleV188 } from './hub-asphodele-v188.js';
 import { asphodeleSaveViewV188, asphodeleShuttleStatusV188, boardAsphodeleV188, returnToTantalusV188, leaveAsphodeleForOperationV188, normalizeAsphodeleHubV188,
@@ -31,7 +35,7 @@ import { ASPHODELE_SIDE_MISSIONS_V188, ASPHODELE_CONTRACTS_V188, ASPHODELE_SIDE_
 import { asphodeleMarketViewV188, tradeAsphodeleMarketV188, upgradeCheyenneV188, nextCheyenneUpgradeV188, cheyenneFuelSavingV188, settleQuartersV188, medbayPatientV188,
   asphodeleServiceTextV188, asphodeleRefusalTextV188 } from './asphodele-economy-v188.js';
 import { autoTranslateV185 } from './i18n-auto-v185.js';
-import { filterAct5CampaignsV188, act5LockReasonV188, act5LockTextV188, applyAct5LaunchAdvantagesV188, applyAct5OperationResultV188, act5TableActionV188,
+import { filterAct5CampaignsV188, act5LockReasonV188, act5LockTextV188, applyAct5LaunchAdvantagesV188, applyAct5OperationResultV188, applyAct5SiegeResultV188, act5TableActionV188,
   startAct5CouncilV188, act5CouncilV188, decideAct5V188, advanceAct5ToEndingV188, act5EndingSummaryV188, finishAct5EndingV188, finishAct5EpilogueV188,
   finishAct5CreditsV188, act5StateV188, act5BridgeDueV188, act5BridgeSecondsV188, chooseAct5BridgeV188, ACT5_BRIDGE_TEXT_V188, ACT5_STANDOFF_TEXT_V188,
   act5CrewEpilogueLineV188, markAct5EpilogueTalkV188, act5LockerLabelV188, act5CinematicContextV188, deriveStoryWithAct5V188, act5SnapshotV188,
@@ -372,7 +376,7 @@ const NativeHubGame = [
   withHubDestinationSignsV138, withHubNpcInterdeckRoutesV165, withHubNpcInterdeckPassageV165, withHubNpcStationRelaysV166, withHubLiftTransitV163,
   withHubVoyageV188
 ].reduce((Game, decorate) => decorate(Game), HubGameV88);
-const HubGame = withHubArmoryStorefrontV169(withHubDepthRoomsV188(withHubMotionTrackerV160(withForgeDecorationV141(withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubEcho8LockerV188(NativeHubGame)))))));
+const HubGame = withHubArmoryStorefrontV169(withHubDepthRoomsV188(withHubMotionTrackerV160(withHubInterludeHuntV188(withForgeDecorationV141(withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubEcho8LockerV188(NativeHubGame))))))));
 // V188 spec 007: the Asphodèle second hub owns the location while the marine is aboard the station (outermost, like a ground location).
 const StationHubGameV188 = withHubAsphodeleV188(HubGame);
 const hubEngine = new StationHubGameV188(byId('hub-canvas'), {
@@ -2174,7 +2178,7 @@ function openKesslerTagDialogV188(notes) {
 }
 // —— V188 spec 006 (bible §5.6-§5.8): Act V « Non viable » ——
 // Hoisted helpers: the briefing table and the mission lists read them during the first render.
-function unlockedCampaignsV188(list) { return filterQueensCampaignsV188(saveSystem.data, filterColonyCampaignsV188(saveSystem.data, filterAct5CampaignsV188(saveSystem.data, filterUnlockedCampaignsV188(saveSystem.data, list)))); }
+function unlockedCampaignsV188(list) { return filterQueensCampaignsV188(saveSystem.data, filterColonyCampaignsV188(saveSystem.data, filterAct5CampaignsV188(saveSystem.data, filterUnlockedCampaignsV188(saveSystem.data, filterStoryQuaiNordCampaignsV188(saveSystem.data, list))))); }
 function storyStateV188() { return deriveStoryWithAct5V188(saveSystem.data, { language: document.documentElement.lang === 'en' ? 'en' : 'fr' }); }
 function act5LangV188() { return document.documentElement.lang === 'en' ? 'en' : 'fr'; }
 let act5LoaderInstanceV188 = null;
@@ -4035,6 +4039,9 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
     alien3CutV114: isFiorinaCampaignV114(campaign) ? fiorinaCutForOperationV114(deployment.operation) : undefined,
     // V188 Act V convoy race: towed trailers from the M577 manifest and the decisions already recorded.
     act5RaceV188: act5ConvoySetupV188(saveSystem.data, campaign.id),
+    // V188 campaign combat lot C: the walls level, Sanaa's turrets and the recovery attempt of the night of the walls.
+    colonySiegeV188: colonySiegeSetupV188(saveSystem.data, campaign.id),
+    storyQuaiNordV188: { completed: [...(saveSystem.data.galaxy?.completedCampaignIds || [])].filter(id => id === 'story-quai-nord') },
     arbiterProgressV190: saveSystem.data.xenoArbiterV190,
     seed: levelSeed.seed,
     world: { ...world, ...worldState },
@@ -4228,6 +4235,9 @@ function launchCampaign(campaign = null) {
   // V188 spec 011: « La Saison des Reines » follows its call, the Tantalus orbit of Nacre-7 and the arc order.
   const queensLockV188 = activeOperation ? null : queensLockReasonV188(saveSystem.data, campaign.id);
   if (queensLockV188) { toast(queensLockTextV188(queensLockV188, document.documentElement.lang)); return false; }
+  // V188 campaign combat lot C: « Le quai nord » opens after Act II (bible §5.10).
+  const quaiNordLockV188 = activeOperation ? null : storyQuaiNordLockReasonV188(saveSystem.data, campaign.id);
+  if (quaiNordLockV188) { toast(storyQuaiNordLockTextV188(quaiNordLockV188, document.documentElement.lang)); return false; }
   // Act III moral choice (bible §5.3): the M577 manifest is signed before the convoy leaves.
   if (!activeOperation && campaign.id === 'special-apc-convoy' && !normalizeStoryCampaignV188(saveSystem.data.storyCampaignV188).m577Manifest) {
     openM577ManifestDialogV188({ language: document.documentElement.lang, onConfirm: (manifest) => {
@@ -4384,6 +4394,9 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   // V188 spec 007: a successful station contract adds one to its counter (« Relais en dérive » ×3 opens the relay room).
   const asphodeleContractV188 = applyAsphodeleOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, operationId: operation.id });
   // V188 spec 006: the bridge default if the choice never showed.
+  // V188 campaign combat lot C: what the night of the walls or the evacuation left (losses, recovery attempt), once.
+  applyAct5SiegeResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.colonySiegeResultV188?.() || null });
+  applyStoryQuaiNordResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.storyQuaiNordResultV188?.() || null });
   const act5ChangeV188 = applyAct5OperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
   // V188 spec 011: a mission of « La Saison des Reines » completed while the campaign is accepted advances its arc.
   const queensChangeV188 = applyQueensOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });

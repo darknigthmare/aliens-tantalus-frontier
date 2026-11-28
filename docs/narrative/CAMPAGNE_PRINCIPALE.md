@@ -696,7 +696,7 @@ Le projet référence déjà une « Ruche expérimentale du Tantalus » (`hive-m
 
 1. **Déclencheur** : un conteneur ramené s'est ouvert en quarantaine. Sans conteneur, le blessé du prologue, gardé en observation, n'était pas seulement malade.
 2. **CIN-40 « Jun Park ne répond plus »** : alerte au support-vie ; les PNJ passent en routine `alert` (`NPC_ROUTINE_PHASES_V62`).
-3. Traque dans les ponts 2 et 3 avec les systèmes de survie **[EXISTANT]** comme système (soudure de portes, routage d'énergie, caméras, acide persistant).
+3. Traque dans les ponts 2 et 3 avec les systèmes de survie **[EXISTANT]** comme système (soudure de portes, routage d'énergie, caméras, acide persistant). **[PARTIEL] V188 (2026-11-28)** : au pont 2, pendant la crise de l'Interlude, coupure de courant, routage (lumières / caméras / cloisons), soudure des cloisons et acide persistant sont joués (§56.22) ; le pont 3 garde le sauvetage de Jun Park par les conduits.
 4. Sauver Jun Park dans les conduits.
 5. **Choix** : détruire la créature, ou la capturer pour Inez et BISHOP-9.
 6. **CIN-41 « Ce que BISHOP-9 savait »** : les journaux de quarantaine montrent que BISHOP-9 a ralenti la procédure d'incinération, conformément à sa directive de préservation. Il ne l'a pas cachée ; personne ne l'a interrogé. Sa confiance baisse d'un niveau (`NPC_TRUST_LEVELS_V62`).
@@ -730,7 +730,7 @@ Le projet référence déjà une « Ruche expérimentale du Tantalus » (`hive-m
 4. Course APC **[PARTIEL] V188** : `act5-last-run`, M577 et deux remorques attelées (§5.11).
 5. Point médian **[PARTIEL] V188** : le pont cède sous les deux remorques ; lâcher celle du fret ou celle des colons en retard, en conduisant.
 6. Poursuite de Reine **[PARTIEL] V188** : `act5-depot-queen`, la Reine du dépôt poursuit le convoi ; sprite à produire (substitut Canvas).
-7. Arrivée aux murs de Port-Méridien : la course débouche sur C5 (§6.2).
+7. Arrivée aux murs de Port-Méridien : la course débouche sur C5 (§6.2). **[PARTIEL] V188 (2026-11-28)** : siège jouable, évacuation jouable sur la ligne « Céder » (§56.22).
 8. Si la colonie est protégée : face-à-face au quai avec l'équipe de récupération. Le joueur ne gagne pas en tirant : il gagne si le dossier est assez solide pour que les commandos reçoivent l'ordre de se retirer (ou si l'ICC est saisie via Asphodèle, §7). **[PARTIEL] V188 (spec 010, 2026-11-22)** : avec *Tenir la colonie*, ce face-à-face est une audience sans tir avec la Directrice Halloran, par la liaison QZ du quai (§5.11, « Audience au quai »).
 
 **CIN-61 « Les portes du port »** : Rook fait l'appel des colons arrivés. Le nombre affiché est la somme réelle des sauvetages de la campagne.
@@ -792,7 +792,7 @@ Le conseil de guerre et les fins sont jouables depuis V188 (spec 006) : §5.11.
 | Choix cumulé | Effet sur le choix final |
 | --- | --- |
 | Conteneurs ramenés à l'Acte III (`story-m577-manifest`) | Chaque conteneur à bord est une pièce que la compagnie réclame : avec 2 ou 3 conteneurs, *Céder le dépôt* est présenté par Halloran comme « restitution » et ne coûte aucun moral à l'équipage. **Décision du 2026-11-22** : les conteneurs voyagent dans la remorque de fret de l'Acte V ; si elle est lâchée (au pont, choix ou délai, ou plus tard sur la route), ils ne comptent plus comme ramenés. Halloran ne parle alors plus de « restitution » : la cession coûte le moral de *Céder* sans restitution (une fois, au passage à la fin) et la fin comme l'épilogue mentionnent le fret perdu (§5.11). |
-| Créature capturée à l'Interlude (`story-quarantine-outcome` = `captured`) | Halloran l'exige en plus du dépôt ; *Tenir la colonie* déclenche une tentative de récupération à bord du Tantalus pendant C5. |
+| Créature capturée à l'Interlude (`story-quarantine-outcome` = `captured`) | Halloran l'exige en plus du dépôt ; *Tenir la colonie* déclenche une tentative de récupération à bord du Tantalus pendant C5. **[PARTIEL] V188 (2026-11-28)** : jouée pendant la dernière vague de C5, verrouillage à distance à la liaison du quai ; issue `repelled` ou `taken` lue par la fin et l'épilogue (§56.22). |
 | Palier de la colonie (§6.3) | Avec *Autonome*, la clause de non-viabilité tombe dans « Le relais parle ». En dessous, la charte est seulement suspendue en attente d'enquête. |
 | Choix CASSIUS (S2-S4) | CASSIUS conservé : il confirme les ordres de livraison devant Halloran (réplique au conseil). Effacé : la pièce *Ordres de livraison archivés par CASSIUS* n'est acquise que si elle a été récupérée en S2. |
 | Confiance de Vega | En dessous de *operationnel*, la recommandation n'est pas suivie : Vega décide (§5.6, étape 2). |
@@ -860,7 +860,7 @@ Les nouvelles missions ne réutilisent aucun identifiant existant et ne changent
 
 Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme au §28.
 
-#### `story-quai-nord` · Le quai nord (Horreur, ≈ 35 min)
+#### `story-quai-nord` · Le quai nord (Horreur, ≈ 35 min) — [PARTIEL] V188 (couche jouable, non admise au catalogue des campagnes, §56.22)
 
 **Placement :** après l'Acte II, avant C2. **Donneur :** Asha Mbaye, qui a lu le message libéré (CIN-20).
 
@@ -1034,7 +1034,7 @@ C'est ce qui relie la reconstruction à l'intrigue : **chaque chantier terminé 
 | `colony-c2` | **L'air du port** | Après Acte II | Le processeur atmosphérique tombe : des drones ont niché dans sa chaleur. Descendre dans ses niveaux techniques avec Jun Park, purger le nid, relancer le processeur. Débloque la reconstruction. | `restore atmospheric processing` | Processeur atmosphérique, nid dans la chaleur. |
 | `colony-c3` | **Le convoi des rescapés** | Pendant Acte III | Les ouvriers ramenés par le M577 arrivent. Contrôle biologique de chacun ; un arrivant porte un embryon. Le repérer sans provoquer de panique et l'amener à Noor avant l'éclosion. | `rescue survivors` | Gestation, contrôle biologique, compte à rebours de l'éclosion. |
 | `colony-c4` | **Le culte du port** | Après Acte IV | Des colons convertis aux Children of the Perfected Host ouvrent les sas la nuit et livrent des « élus » aux galeries. Enquêter (méthode de l'Acte II), puis choisir : arrestation par les Marshals, exil ou médiation par Adèle. | `navigate the vent network` | Culte des organismes, hôtes volontaires. |
-| `colony-c5` | **La nuit des murs** | Fin de l'Acte V | Les rescapés du dernier convoi franchissent les portes ; la ruche du dépôt suit. Tenir les murs reconstruits jusqu'à l'aube. Le niveau des chantiers détermine la difficulté. | `hold the extraction zone` | Siège, tourelles sentinelles, détecteur de mouvement. |
+| `colony-c5` | **La nuit des murs** (**[PARTIEL] V188** : siège jouable, §56.22) | Fin de l'Acte V | Les rescapés du dernier convoi franchissent les portes ; la ruche du dépôt suit. Tenir les murs reconstruits jusqu'à l'aube. Le niveau des chantiers détermine la difficulté. | `hold the extraction zone` | Siège, tourelles sentinelles, détecteur de mouvement. |
 
 **Annexes**
 
@@ -1120,7 +1120,7 @@ Contrats et chantiers [PROPOSÉ] : Purge du réservoir → Énergie (nid contre 
 
 **Règles appliquées.** Après C1, une opération ordinaire sur Cocyte ne valide plus de niveau ; seule une mission locale le fait (§6.3) ; une mission ratée endommage toujours un chantier. Chaque mission principale ou annexe ne paie qu'une fois (un rejouage ne change rien) ; les contrats se répètent. Les volontaires (annexes, contrats, quête d'Asha) relèvent la limite de chantiers actifs mais ne comptent pas dans l'appel de CIN-61. Au retour, une scène par mission s'ouvre une fois à la table tactique ; la décision de C4 et celle de Grue ne se referment pas avant d'être prises et ne se reprennent pas. La table de reconstruction liste les missions, leur chantier, les contrats ×n, les volontaires et le bonus de C5.
 
-**C5 [PROPOSÉ].** Le niveau validé des Murs et sas règle la défense au lancement de `act5-port-walls` (une fois par lancement, pas à la reprise) : sas soudés +40 munitions ; mur nord blindage 60 ; tourelles sentinelles +80 munitions.
+**C5 [PROPOSÉ].** Le niveau validé des Murs et sas règle la défense au lancement de `act5-port-walls` (une fois par lancement, pas à la reprise) : sas soudés +40 munitions ; mur nord blindage 60 ; tourelles sentinelles +80 munitions. **V188 lot C (2026-11-28)** : C5 est désormais un siège joué (mur, brèches, sentinelles posées, vagues, fusées, tentative de récupération) ; le niveau des murs y règle aussi l'intégrité des brèches et le nombre de sentinelles, les tourelles de Sanaa deviennent deux sentinelles et deux bandes (§56.22).
 
 **Décisions [PROPOSÉ].** C4 : Marshals (stabilité +4, quarantaine +2), exil (stabilité +2, infestation +3), médiation d'Adèle si le frère a été ramené (stabilité +6, 2 volontaires). Grue : accepter (alliage +60, stabilité −2) ou refuser (stabilité +2).
 
@@ -5327,6 +5327,37 @@ Tests : `scripts/verify-combat-register-v188.mjs`, `scripts/verify-combat-castes
 Reste à faire : siège dédié de C5, chasse de l'Interlude, missions principales validées du §5.9-§5.10 (lot C) ; castes restantes ; alliés armés de S4 (Q-S9-7).
 
 ---
+
+### 56.22 Combat de la campagne, lot C : sièges, traque de l'Interlude, mission ajoutée (V188, 2026-11-28) — [PROPOSÉ]
+
+Lot « combat de la campagne » (hors Xeno Trials), suite des lots A et B (§56.21). Toutes les valeurs sont inventées par le projet et réglables après les tests de jeu. Défauts et questions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « lot C » du 2026-11-28). Aucune fidélité « 1:1 » : documenté — portes soudées, sentinelles UA 571-C à compteur de munitions et fusées éclairantes des marines (*Aliens*, 1986, et son édition spéciale, 1991), sang acide (*Alien*, 1979) ; adapté par le projet — mur reconstruit, brèche nord, tourelles de Sanaa, liaison du quai, colonnes d'évacuation, tableau de routage à trois voies, chambre froide du quai nord ; à définir — l'art de tous les emplacements (primitives Canvas nommées, aucune image générée).
+
+**C5 « La nuit des murs » (`act5-port-walls`) — [PARTIEL] V188.** Couche `src/colony-siege-v188.js` sur le gabarit `colony-multiroute` (identifiant, objectif, récompense, avantages du conseil et bonus de lancement des murs du §6.4 inchangés). Phases : monter les sentinelles (50 s au plus) → tenir la porte est → tenir la brèche nord → tenir jusqu'à l'aube → rejoindre le quai à l'aube (l'extraction passe au quai, où suit le face-à-face existant). Un checkpoint par phase, écrit à son début (reprise additive `colonySiegeV188`) ; toute apparition à 900 px au moins de chaque marine, 4 s de grâce ; vagues écrites rythmées par le directeur de tension (registre Action) ; directeur de horde générique coupé pour ces deux missions.
+
+| Élément | Règle [PROPOSÉ] |
+| --- | --- |
+| Mur reconstruit | à la porte est (le sas de sécurité du gabarit), sur toute la hauteur : il arrête les créatures du dehors et le marine ; on tire par-dessus ; intégrité **60 + 20 × niveau des Murs et sas** ; chaque créature au mur retire **2 / s** ; brèche à 0, refermée au-dessus de la moitié |
+| Brèche nord | dans le mur du fond près de l'entrepôt (≈ 1 800 px de la porte) ; les créatures s'y rassemblent et la griffent ; ouverte, elles passent une à une, jamais à moins de 900 px d'un marine ; retenues plus de 10 s, elles contournent par la porte est |
+| Réparation | E maintenu, **+20 / s**, mise en pause par un coup, jamais remise à zéro |
+| Sentinelles | les sentinelles portables du projet (`equipment-020-portable-sentry`, runtime V86 : arc ±60°, 620 px, 150 cartouches, 100 PV, attaquées au contact) ; nombre **1 + 2 au niveau 3 des murs + 2 avec les tourelles de Sanaa** ; posées par le joueur sur la rue à l'intérieur du mur ; pivot de l'arc (E) ; recharge par **bande** prise à la caisse du mur (**3**, **+2** avec Sanaa) ; réparation maintenue (**3 s**), remontée d'une sentinelle détruite à **50 PV** |
+| Fusées éclairantes | **3** au coffre du mur ; **20 s** de lumière à 420 px au-delà du mur, rayon **520 px** : créatures révélées et ralenties (×0,7) ; nuit sur le mur (lampe) jusqu'à l'aube |
+| Abri | **12** colons sur la place ; une créature dans l'abri en emporte un toutes les **4 s** |
+| Vagues | porte : 6 / 4 / 8 (3, 2, 4 à la fois) ; brèche nord : 5 puis 4 ; guerriers dans la dernière |
+| Tentative de récupération (§5.7.1) | ligne « Tenir » avec créature capturée : pendant la dernière vague, BISHOP-9 signale l'équipe de la compagnie au sas du laboratoire ; **75 s** pour verrouiller à distance (E maintenu **5 s** à la liaison du quai, loin du mur) ; sinon la créature est emportée |
+
+Issue enregistrée une fois (première réussite, pas au rejeu) : `storyCampaignV188.act5.siegeV188` = mission, pertes, brèches, sentinelles perdues, embarqués, récupération (`repelled` | `taken`). Lue par l'appel de CIN-61 (pertes retirées, jamais sous zéro), par la fin (« L'équipage la repousse au sas du laboratoire » ou « … force la cellule … et emporte la créature ») et par l'épilogue (« La cellule du laboratoire est vide »). Les anciennes sauvegardes n'ont pas le champ : textes et appel inchangés. Le bonus de lancement des murs (+40 / 60 / +80) et les +120 munitions de Sanaa restent appliqués (question LC-1).
+
+**Évacuation (`act5-evacuation`, ligne « Céder ») — [PARTIEL] V188.** Même couche : trois colonnes de **4** colons marchent seules de l'abri à la zone d'embarquement (**120 px/s**) quand le marine donne le départ (E) ; une colonne s'arrête devant une créature à moins de **260 px** ; une créature au contact emporte un colon (un par contact) ; l'embarquement (**28 s** par colonne) est suspendu tant qu'une créature est à moins de 300 px de la zone ; trois départs, puis le marine embarque dans le dernier. État lisible : `DÉPART n/3 · EMBARQUÉS n/12 · PERTES n`, colonne en marche ou arrêtée, embarquement en cours ou suspendu. Mêmes sentinelles, bandes et règles d'apparition ; issue dans `siegeV188` (pertes lues par l'appel).
+
+**Traque de l'Interlude à bord (§5.4 étape 3) — [PARTIEL] V188.** Couche du hub `src/hub-interlude-hunt-v188.js`. La crise reste la crise du hub liée au pont 2 (décision du 2026-11-23). Sur ce pont et pendant cette crise seulement : coupure de courant (pont dans le noir, lampe) ; tableau de routage dans l'atelier, une voie à la fois — **lumières**, **caméras** (chaque menace signalée, relevé par salle), **cloisons** (fermées, elles retiennent les créatures ; seul le marine les ouvre en approchant) ; soudure d'une cloison (E maintenu **3 s**, **2** au plus, défaite en **2 s**) qui arrête marine et créatures et cède sous les griffes (**9 / s**) ; acide persistant à la mort d'une créature (**6 s**, **5 PV**, 6 flaques au plus). Les autres crises du hub ne changent pas. Limite : soudures et routage vivent dans la session (une reprise retrouve la crise et ses menaces, pas les soudures). La tentative de récupération de la créature capturée est jouée pendant C5 (ci-dessus), comme le prévoit le §5.7.1.
+
+**Mission ajoutée `story-quai-nord` « Le quai nord » (§5.10) — [PARTIEL] V188, non raccordée à la liste des opérations.** Couche `src/story-quai-nord-v188.js` (registre Horreur, gabarit `colony-multiroute` de l'Acte II ; la rue tient lieu de dalle du quai nord) : civière de 18:54 → noms à la craie sur la porte blindée → rétablir l'énergie du quai (E maintenu **8 s**) : le générateur fait du bruit (**12,5 % / s**, évènements de bruit de rayon **1 100 px** pour la perception des créatures) et attire les drones (un toutes les **4 s** pendant la remise en route, **9 s** ensuite, 3 à la fois) → la chambre froide s'ouvre : **4** survivants, un de moins par **90 s** au-delà de **5 min** → les ramener au dropship (une créature au contact en emporte un). Issue additive `storyCampaignV188.quaiNordV188.survivors` (0-4), ajoutée à l'appel de CIN-61 ; aucune pièce de dossier. Verrou : après l'Acte II. **Non raccordé** : l'entrée de campagne n'est pas admise dans `CAMPAIGNS`, dont le nombre (527, Fiorina en dernier) est épinglé par le reçu historique de `scripts/audit-tantalus-priorities-v188.mjs` ; l'admettre demande un successeur de reçu revu (question LC-3). Le verrou, le filtre de liste, l'option de lancement et l'enregistrement de l'issue sont déjà branchés dans `src/app.js` et s'activeront avec l'admission.
+
+**Reste du §5.9-§5.10 (non construit).** `story-route-depot` (patrouille contournée par le fossé ou nettoyée dans le bruit, `story-depot-approach`), `story-moyeu` (gravité réduite par palier : aucune mécanique de gravité variable dans le moteur), `story-recuperation` (observation sans être vu, avantages du conseil de guerre), et les huit annexes (`colony-a-ecole`, `colony-a-pluie`, `colony-a-registre`, `colony-a-ferme`, `station-a-kessler`, `station-a-ivarsson`, `station-a-anneau`, `station-a-sas`) : même blocage d'admission au catalogue des campagnes, plus leurs mécaniques propres. Cinématiques CIN-21, CIN-59, CIN-73 non faites.
+
+**Petits points du lot.** Fusées éclairantes : faites pour C5 (ci-dessus), pas d'objet d'inventaire. Perche de capture, capteurs sismiques et scanner de contamination : toujours l'effet générique (`live-restraint`, `deep-scan`) — non faits dans ce lot. Récupérateurs armés de S4 : décision du propriétaire, ils ne tirent pas ; inchangé.
+
+Vérifications : `scripts/verify-colony-siege-v188.mjs`, `scripts/verify-interlude-hunt-v188.mjs`, `scripts/verify-story-quai-nord-v188.mjs` (suite `test:priorities:v188`) ; QA Chromium `scripts/qa-campaign-sieges-v188.mjs` (siège, évacuation, traque, touches réelles par le lanceur de développement).
 
 ## Annexe de production — DLC Alien: Covenant V0.14
 

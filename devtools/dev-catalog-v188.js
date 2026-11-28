@@ -127,6 +127,9 @@ export function buildDevCatalogV188() {
   // Colony (§6)
   for (const id of ['colony-c1', 'colony-c2', 'colony-c3', 'colony-c4']) add(`colony-${id.slice(7)}`, 'colony', campaignLabel(id), mission(id, COLONY_RECIPE[id]));
   add('colony-c5', 'colony', L('C5 · La nuit des murs (Acte V · Les portes du port)', 'C5 · Night of the walls (Act V · The port gates)'), mission('act5-port-walls', { milestone: 'act5-final', before: ['act5-last-run', 'act5-depot-queen'] }), { sceneId: 'mission:act5-port-walls' });
+  // V188 campaign combat lot C: the siege with the captured creature (« Tenir » line): the recovery attempt aboard the Tantalus.
+  add('colony-c5-recovery', 'colony', L('C5 · La nuit des murs · créature capturée (récupération à bord)', 'C5 · Night of the walls · captured creature (recovery aboard)'),
+    mission('act5-port-walls', { milestone: 'act5-final', choices: { interlude: 'captured', line: 'hold' }, before: ['act5-last-run', 'act5-depot-queen'] }), { sceneId: 'mission:act5-port-walls#recovery' });
   add('colony-c4-decision', 'colony', L('C4 · Décision sur les convertis', 'C4 · Decision on the converts'), { kind: 'view', view: 'command', milestone: 'act4', before: ['colony-c3', 'colony-c4'], choices: { c4: false } }, { sceneId: 'colony:c4-decision' });
   for (const id of CAMPAIGNS.filter(c => /^colony-a-/.test(c.id)).map(c => c.id)) add(`colony-side-${id}`, 'colony', campaignLabel(id), mission(id, sideColonyRecipe(id)));
   for (const id of CAMPAIGNS.filter(c => /^colony-l-/.test(c.id)).map(c => c.id)) add(`colony-contract-${id}`, 'colony', campaignLabel(id), mission(id, { milestone: 'act4', colonyTier: 'restored' }));

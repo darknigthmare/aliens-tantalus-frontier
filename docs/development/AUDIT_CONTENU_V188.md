@@ -825,6 +825,21 @@ Détail : bible §56.21 ; défauts appliqués et questions : `docs/development/Q
 | Origines | 02 sur la vraie jauge de panique de C3 ; 13 rayon −30 % ; 14 et 15 par adaptation (pas de casier ni de réparation du M577 en mission) | CB-5 |
 
 Rien n'est déclaré « 1:1 » : sources citées et adaptations séparées dans le module `src/caste-behaviors-v188.js` et au §56.21. Hors lot : siège de C5, chasse de l'Interlude, missions validées du §5.9-§5.10 (lot C).
+## Combat de la campagne, lot C : sièges et missions (2026-11-28)
+
+Détail : bible §56.22 ; défauts appliqués et questions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « lot C » du 2026-11-28). Valeurs **[PROPOSÉ]**. Art : primitives Canvas nommées, aucune image produite ; un emplacement en primitive n'est pas un art terminé.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| C5 « La nuit des murs » (`act5-port-walls`) | Siège joué : mur reconstruit à la porte est, brèche nord, intégrité griffée / réparée, sentinelles portables V86 posées par le joueur (nombre selon les Murs et sas et Sanaa), bandes, réparation, pivot, fusées éclairantes, abri et pertes, vagues rythmées par le directeur de tension, tentative de récupération jouée (ligne « Tenir » + créature capturée) ; issue additive `act5.siegeV188` lue par l'appel, la fin et l'épilogue | Art du mur, de la brèche, de la caisse, du coffre de fusées, de la liaison ; voix ; mesure en test de jeu ; bonus de lancement des murs conservé en plus (LC-1) |
+| Évacuation (`act5-evacuation`) | Trois colonnes escortées, arrêt devant une créature, embarquement suspendu si la zone est menacée, pertes comptées, état lisible ; issue dans `siegeV188` | Art de la navette et de la zone ; effet des pertes sur le palier de la colonie (LC-2) |
+| Traque de l'Interlude (pont 2) | Coupure de courant, routage lumières / caméras / cloisons, caméras par salle, soudure des cloisons (2 au plus) qui cèdent sous les griffes, cloisons alimentées, acide persistant | Soudures et routage non sauvegardés (une reprise les perd) ; pont 3 sans ces systèmes ; art du tableau et des cordons de soudure |
+| Mission ajoutée `story-quai-nord` | Couche jouable et testée (bruit du générateur qui attire les drones, chambre froide, 0-4 survivants, issue additive lue par l'appel) | **Non accessible en jeu** : `CAMPAIGNS` épinglé à 527 par le reçu historique Fiorina (LC-3) ; décor, CIN-21 |
+| Autres missions du §5.9-§5.10 | — | `story-route-depot`, `story-moyeu`, `story-recuperation` et les huit annexes : non construites (même blocage, mécaniques propres : gravité variable, observation) |
+| Petits points | Fusées éclairantes (dans C5) | Perche de capture, capteurs sismiques, scanner de contamination : effets génériques ; récupérateurs de S4 : ne tirent pas (décision du propriétaire), inchangé |
+
+Vérifications : `scripts/verify-colony-siege-v188.mjs`, `scripts/verify-interlude-hunt-v188.mjs`, `scripts/verify-story-quai-nord-v188.mjs` ; QA Chromium `scripts/qa-campaign-sieges-v188.mjs` (lanceur de développement, entrées `colony-c5-recovery`, `main-act5-evacuation`, `main-interlude-alert`).
+
 ## Mouvement du corps du joueur (2026-11-28)
 
 Détail : `docs/development/PLAYER_MOTION_V188.md`. Décisions du propriétaire du 2026-11-28 (Q-M1 B, Q-M2 B, Q-M3 A, Q-M4 B derrière un interrupteur) appliquées ; questions ouvertes Q-M5 et Q-M6 dans `QUESTIONS_PROPRIETAIRE_V188.md`.
