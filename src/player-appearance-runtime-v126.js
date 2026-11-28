@@ -244,6 +244,17 @@ export function withPlayerAppearanceV126(Base) {
       return actor;
     }
 
+    /** V188 posture transitions draw (and fire from) an intermediate torso.
+     * A round is still refused when the settled pose would be obstructed:
+     * the transition never lets a shot pass through a close wall or barrier. */
+    playerWeaponFireBlockedV160(actor = this.player, aim = null) {
+      if (super.playerWeaponFireBlockedV160(actor, aim)) return true;
+      const state = actor?.playerPostureStateV188;
+      if (!state) return false;
+      actor.playerPostureStateV188 = null;
+      try { return super.playerWeaponFireBlockedV160(actor, aim); } finally { actor.playerPostureStateV188 = state; }
+    }
+
     beginPlayerWeaponShotV125(actor) {
       // Gameplay already accepted this response shot. End only Echo9's
       // cosmetic injury pose before V125 resolves the authoritative muzzle;
