@@ -35,7 +35,7 @@ export const PLAYER_POSTURE_V188 = freeze({
   // A larger registration gap is not a posture change (scene, art fallback):
   // it is drawn at once, as before.
   maximumOffset: 48,
-  maximumGap: .25, teleport: 160,
+  maximumGap: .25, teleport: 160, sampleWindow: .05,
   families: ['stand', 'combat', 'crouch', 'cover-peek', 'air', 'hurt']
 });
 const P = PLAYER_POSTURE_V188;
@@ -66,6 +66,11 @@ const displayed = (state, timeSeconds) => {
   const k = remaining(state, timeSeconds);
   return point(state.raw.x + state.offset.x * k, state.raw.y + state.offset.y * k);
 };
+// The simulation observes the state at the end of every step, so a draw or a
+// shot reads a state of the same step. One from another clock (scene reset,
+// scripted time jump, a host that does not run the step) offsets nothing.
+const stale = (state, timeSeconds) => !Number.isFinite(timeSeconds) || timeSeconds < state.time
+  || timeSeconds - state.time > P.sampleWindow;
 const bounded = offset => Math.hypot(offset.x, offset.y) <= P.maximumOffset ? offset : point(0, 0);
 
 const FOOT_POINTS = ['ankle', 'sole', 'heel', 'toe'];
@@ -112,7 +117,7 @@ export function advancePlayerPostureStateV188(previous, actor, timeSeconds,
  * weight (1 → 0 over the duration), or null. Only the drawn boots use it: the
  * certified contacts, the pelvis and the weapon frame do not. */
 export function samplePlayerPostureFeetV188(state, bodyRig, timeSeconds = bodyRig?.timeSeconds) {
-  if (state?.schema !== 188 || state.kind !== 'posture' || !state.feetFrom || !bodyRig?.pivot) return null;
+  if (state?.schema !== 188 || state.kind !== 'posture' || !state.feetFrom || !bodyRig?.pivot || stale(state, timeSeconds)) return null;
   const since = finite(timeSeconds, state.time) - state.feetAt;
   if (!(since >= 0 && since < P.duration)) return null;
   const k = 1 - smoothHumanStepV136(since / P.duration), f = bodyRig.facing < 0 ? -1 : 1;
@@ -126,7 +131,7 @@ export function samplePlayerPostureFeetV188(state, bodyRig, timeSeconds = bodyRi
  * simulation steps) starts here at progress 0, so the accepted shot and the
  * next draw use the same registration. */
 export function samplePlayerPostureOffsetV188(state, bodyRig, timeSeconds = bodyRig?.timeSeconds) {
-  if (state?.schema !== 188 || state.kind !== 'posture' || !state.family || !state.raw) return null;
+  if (state?.schema !== 188 || state.kind !== 'posture' || !state.family || !state.raw || stale(state, timeSeconds)) return null;
   const family = playerPostureFamilyV188(bodyRig);
   if (!family) return null;
   const raw = playerPostureVectorV188(bodyRig), f = bodyRig.facing < 0 ? -1 : 1;

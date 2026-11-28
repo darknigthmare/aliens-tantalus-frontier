@@ -191,7 +191,7 @@ export function withPlayerAppearanceV126(Base) {
         actor.playerLocomotionStateV129 = this.observePlayerLocomotionV129(actor);
         actor.playerMotionStateV188 = this.observePlayerMotionV188(actor);
         if (!actor.playerMotionStateV188) actor.playerMotionVisualV188 = null;
-        actor.playerPostureStateV188 = this.observePlayerPostureV188(actor);
+        if (!this.playerPostureShotV188) actor.playerPostureStateV188 = this.observePlayerPostureV188(actor);
       }
       return motion;
     }
@@ -251,7 +251,10 @@ export function withPlayerAppearanceV126(Base) {
       // Otherwise an allowed shot could leave an apparently holstered weapon.
       const preview = this.previewPlayerWeaponActorV160(actor);
       if (preview !== actor) actor.v52HurtClock = preview.v52HurtClock;
-      return super.beginPlayerWeaponShotV125(actor);
+      // The posture state is observed by the simulation step only: the shot,
+      // its admission preview and the next draw read the same state (V188).
+      this.playerPostureShotV188 = true;
+      try { return super.beginPlayerWeaponShotV125(actor); } finally { this.playerPostureShotV188 = false; }
     }
 
     collectPlayerWeaponAssetsV125() {
