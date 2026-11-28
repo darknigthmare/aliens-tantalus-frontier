@@ -354,7 +354,9 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   // unchanged frame and stays where it is; the arms reach it from the drawn
   // shoulders. Without an observed motion state this is the same object.
   const bodyRig=presentPlayerMotionBodyV188(options.bodyRig,{pose:hasAction?options.handPose:hasWeapon?options.weaponPose:null,armed:hasWeapon});
-  const resolved=resolvePlayerModularRigV126(bodyRig===options.bodyRig?options:{...options,bodyRig});
+  // `bodyRig` in the result stays the authoritative frame shared with accepted
+  // shots; the drawn one is reported beside it.
+  const resolved={...resolvePlayerModularRigV126(bodyRig===options.bodyRig?options:{...options,bodyRig}),bodyRig:options.bodyRig};
   const invalidWeapon=hasWeapon!==hasCallback || hasWeapon && options.weaponPose.visible===false
     || hasAction && (hasWeapon || hasCallback);
   const reason=!resolved.eligible || !resolved.ready ? resolved.reason
@@ -396,7 +398,7 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   drawArm('near','fore');drawArm('far','hand');drawArm('near','hand');
   ctx.restore();
   return {...resolved,drawn:true,fallback:false,reason:null,fallbackReason:null,arms,layers,
-    motionV188:bodyRig.presentedV188||null,
+    motionV188:bodyRig.presentedV188||null,drawnBodyRigV188:bodyRig===options.bodyRig?null:bodyRig,
     sheetId:`player.echo9-marine.modular-v126.${bodyRig.atlas}`,frame:bodyRig.frame,
     facing:bodyRig.facing,pivot:bodyRig.pivot,unarmed:!hasWeapon,
     effectiveSlots:{...(resolved.effectiveSlots || resolved.requestedSlots)},hiddenBakedParts:['head','helmet','torso','arms','back']};

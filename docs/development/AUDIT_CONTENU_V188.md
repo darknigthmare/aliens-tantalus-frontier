@@ -757,3 +757,21 @@ Détail : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-
 | Petits défauts du parcours | Texte de l'objectif P-2 unifié, groupe de commandes du pupitre réellement masqué, conflit de profil affiché, boutons du verdict QZ-17 distincts | R1 (anciennes sauvegardes), Q4 (arme affichée au plan) |
 
 Vérifié dans Chromium sur le lanceur de développement (stockage isolé) : objectif et étoile de fin de prologue, ligne des sources au Commandement, panneau de saut, plaque et achat de l'Ithaca 37, réglage et bouton de pompe, pompe manuelle en mission (QZ-17), crise de l'Interlude selon le pont. Injections déclarées dans le rapport de livraison.
+
+## Mouvement du corps du joueur (2026-11-28)
+
+Détail : `docs/development/PLAYER_MOTION_V188.md`. Questions ouvertes Q-M1 à Q-M4 dans `QUESTIONS_PROPRIETAIRE_V188.md`.
+
+| Élément | État | Reste à faire |
+| --- | --- | --- |
+| Bottes | Attaque du talon et lever du talon autour d'un contact fixe, vitesse angulaire bornée | — |
+| Colonne, épaules, tête, sac | Inclinaison, contre-rotation, tête stabilisée, sac en retard : **présentation seule**, cadre de l'arme inchangé | Amplitude à valider (Q-M3) |
+| Bras à mains vides (hub) | Balancement opposé aux jambes, selon la vitesse, coude plié | — |
+| Repos | Respiration du torse, plus forte après l'effort | Reste sous le pixel aux épaules |
+| Saut | Inchangé hors compression à la réception | **Pose en boule conservée** (Q-M1) |
+| Accroupi, tir, coup reçu | Changement d'image toujours instantané | Q-M2 |
+| Échelles, conduits, capsules, tenue HADAL, costumes dédiés | Inchangés | Non couverts |
+| Coéquipiers, PNJ, ennemis humains | Inchangés (atlas d'images) | Q-M4 |
+| Mouvement réduit | Retire tout le mouvement ajouté | — |
+
+Vérifié : suite Node `verify-player-motion-v188.mjs` (13 tests), capture Chromium sur le lanceur de développement (58 contrôles, stockage isolé, injections déclarées dans le script). Aucun gain de performance annoncé : +0,04 ms par opérateur et par image mesuré en Node, non mesurable sur l'image complète.

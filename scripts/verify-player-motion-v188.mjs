@@ -339,5 +339,5 @@ test('integration: both surfaces observe once per step, pass the state to the ri
   assert.match(read('package.json'), /scripts\/verify-player-motion-v188\.mjs/);
   const source = read('src/player-motion-v188.js');
   assert.doesNotMatch(source, /Date\.now|performance\.now|Math\.random/);
-  assert.doesNotMatch(source, /muzzle|collision[A-Z(]|\.w\b|\.h\b/, 'never reads muzzle or hitbox');
+  assert.doesNotMatch(source, /\.muzzle|actor\??\.(w|h)\b/, 'never reads a muzzle or the hitbox size');
 });

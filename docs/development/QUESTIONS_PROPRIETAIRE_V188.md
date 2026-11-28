@@ -989,3 +989,44 @@ Le stock de départ (64) couvre exactement les 16 sorties de la ligne principale
 - **C.** Garder : le marché d'Asphodèle est la source prévue.
 
 Aucune de ces décisions ne certifie une fidélité « 1:1 ».
+
+## Mouvement du corps du joueur (2026-11-28) — valeurs par défaut appliquées et questions ouvertes
+
+Demande : mouvement de chaque partie du corps plus réaliste, « moins comique et pantin ». Détail, mesures et planches : `docs/development/PLAYER_MOTION_V188.md`.
+
+**Appliqué par défaut** (présentation seule ; boîte de collision, ligne des pieds, proportions, poignée, bouche du canon et origine du tir inchangées et testées comme telles) : roulis des bottes (talon, pointe), inclinaison de la colonne à l'accélération, au freinage et à la réception, contre-rotation des épaules, tête stabilisée, sac en retard, respiration, demi-tour adouci, balancement des bras à mains vides dans le hub. Le réglage « mouvement réduit » retire l'ensemble. Toutes les amplitudes sont des valeurs [PROPOSÉ].
+
+### Q-M1. Pose en l'air [PRÉSENTATION + JOUABILITÉ]
+
+En saut, le marine se replie en boule (images 9 et 10 de l'atlas) ; c'est la pose la plus « comique » restante. La remplacer change la hauteur des épaules, donc la hauteur de tir pendant un saut (environ 20 px).
+
+**Options :**
+- **A.** Garder la pose et la hauteur de tir actuelles.
+- **B.** Torse droit en l'air, jambes à demi fléchies ; les tirs en saut partent environ 20 px plus haut (à tester sur les rencontres).
+- **C.** Produire une image de torse en l'air dédiée (art à créer, emplacement nommé en attendant).
+
+### Q-M2. Changements de posture [JOUABILITÉ]
+
+S'accroupir, se relever, tirer depuis le repos et recevoir un coup changent l'image du torse en une image (6 à 25 px aux épaules). Les adoucir demande soit de faire glisser l'arme avec le corps pendant 0,1 s environ (la bouche du canon suit, le tir part d'une position intermédiaire), soit de garder le changement instantané.
+
+**Options :**
+- **A.** Garder l'instantané (réponse immédiate, état actuel).
+- **B.** Transition de 0,08 à 0,12 s, arme comprise.
+
+### Q-M3. Amplitude générale [PRÉSENTATION]
+
+Les valeurs choisies restent discrètes à 92 px de haut (inclinaison de 3 à 4°, épaule dessinée déplacée de 1 px en course, 3 px au demi-tour).
+
+**Options :**
+- **A.** Garder.
+- **B.** Plus marqué (environ ×1,5).
+- **C.** Plus sobre (environ ×0,6).
+
+### Q-M4. Coéquipiers, PNJ et ennemis humains [PRODUCTION]
+
+Ils sont dessinés depuis des atlas d'images complètes : aucune pièce séparée à faire rouler ou incliner. Les rapprocher du joueur demande un rig modulaire par personnage (pièces à produire).
+
+**Options :**
+- **A.** Ne rien changer.
+- **B.** Rig modulaire pour les quatre coéquipiers d'abord.
+

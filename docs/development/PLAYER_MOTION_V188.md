@@ -1,0 +1,144 @@
+# Mouvement du corps du joueur — V188
+
+Demande du propriétaire : améliorer le mouvement de chaque partie du corps du joueur pour qu'il soit plus réaliste, « moins comique et pantin ».
+
+Ce document décrit l'état relevé avant modification, ce qui a été changé, les mesures avant/après et ce qui reste raide. Il reste un fichier source (admission exacte dans `scripts/verify-public-release-v86.mjs`, exclu du build public).
+
+- Module ajouté : [`src/player-motion-v188.js`](../../src/player-motion-v188.js).
+- Raccordements : [`player-locomotion-rig-v129.js`](../../src/player-locomotion-rig-v129.js), [`player-modular-rig-v126.js`](../../src/player-modular-rig-v126.js), [`player-appearance-runtime-v126.js`](../../src/player-appearance-runtime-v126.js) (missions), [`player-appearance-hub-v126.js`](../../src/player-appearance-hub-v126.js) (hub).
+- Contrôles : `node --test scripts/verify-player-motion-v188.mjs` (inclus dans `test:priorities:v188`, donc dans `npm run test:all`) ; capture navigateur `scripts/qa-player-motion-v188.mjs`.
+
+## 1. Chaîne de pose relevée avant de modifier
+
+`src/app.js` → `GameEngine` de `game-production-runtime.js` → mixin `withPlayerAppearanceV126` (au-dessus de `withPlayerWeaponRigV125`).
+
+1. Après la physique, `advancePlayerWeaponActorV125` observe une fois par pas : distance parcourue (V125), transit (V128), marche (`advancePlayerLocomotionStateV129`).
+2. `resolvePlayerBodyRigV125` choisit une image du torse (atlas locomotion ou combat), sa matrice, les épaules.
+3. `resolvePlayerLocomotionRigV129` pose les pieds dans le monde (contacts fixes pendant l'appui), résout les jambes par cinématique inverse, déplace d'un bloc le haut du corps avec le bassin (`weightTransferV160`). **Ce cadre décoré sert aussi à l'arme** : poignée, bouche du canon et origine du tir acceptée en dépendent.
+4. `getHeldWeaponPoseV125` place l'arme ; `drawPlayerModularRigV126` compose dos, bras, jambes, tête, torse, casque, arme, mains.
+5. Le hub suit le même chemin par `player-appearance-hub-v126.js` (mains vides). Échelles, conduits, blessé au sol : `player-transit-rig-v128.js`. Mêlée, outils, coup reçu : `player-action-rig-v127.js`.
+
+## 2. Ce qui faisait « pantin » (relevé sur planches et mesures)
+
+Fixtures : lanceur de développement (`/devtools/`, stockage isolé), entrées « Stand de tir » et « Armurerie » ; Chromium ; pas à pas à 1/60 s. Vitesses réelles : 245 px/s en mission (4,8 m/s à 51 px/m : une course), 270 px/s (marche) et 370 px/s (course) dans le hub.
+
+| Partie | Constat avant (V129) | Mesure |
+| --- | --- | --- |
+| Pieds | Botte toujours à plat, y compris la jambe arrière au décollage : effet de palette | roulis de cheville 0 rad en appui, −0,15 rad au plus en l'air |
+| Tibias, cuisses | Déjà résolus par cinématique inverse sur contacts fixes ; genou correct | glissement des appuis < 0,01 px |
+| Bassin | Déjà mobile : descend quand les pieds s'écartent | 5,1 px d'amplitude verticale en course |
+| Colonne, torse | Bloc rigide translaté avec le bassin ; aucune inclinaison à l'accélération, au freinage, à la réception | rotation ajoutée : 0 |
+| Épaules | Aucune contre-rotation ; au demi-tour, miroir complet en une image | — |
+| Tête, cou | Verrouillés sur le torse | — |
+| Sac, équipement | Collés au torse, aucun retard | — |
+| Bras, mains (hub, mains vides) | Balancier sinusoïdal de ±2 px, coude figé, quelle que soit la vitesse | ±2 px |
+| Mains sur l'arme | Tenues par cinématique inverse : correct | erreur main-cible 0 px |
+| Repos | 4 images quasi identiques à 2 Hz, respiration : échelle uniforme de 0,25 % | épaule : 0,3 px |
+| Accroupi, saut | Changement d'image du torse en une image | saut d'épaule de 25 px (accroupi), 20 px (appel et réception) |
+| Tir, coup reçu, mêlée | Changement d'image du torse en une image | saut d'épaule de 6 px |
+
+## 3. Principe retenu : mouvement secondaire, cadre de l'arme intact
+
+La consigne interdit de changer le temps de réponse, les boîtes de collision, la ligne des pieds, les proportions (44 × 92 px) et la position de la bouche du canon sans preuve. Le choix fait ici est de **ne pas les toucher du tout** :
+
+- le cadre V125/V129 (matrice, épaules, transfert de poids, poignée neutre, poche, donc poignée, bouche et origine du tir) est calculé exactement comme avant ;
+- le module V188 ajoute une **présentation** : le torse, la tête, le sac et les épaules *dessinés* peuvent s'incliner, se vriller et respirer autour de la ceinture ; les bottes roulent autour d'un point de contact qui ne bouge pas ;
+- l'arme reste où elle est ; les bras la rejoignent depuis les épaules dessinées. Si un bras n'atteignait plus sa cible, le déplacement est réduit (recherche par dichotomie) jusqu'à ce que les deux mains tiennent ; si le cadre d'origine n'atteignait déjà pas, rien n'est ajouté ;
+- sans état observé (tests du contrat V129, aperçus, **mouvement réduit**), le corps dessiné est l'objet d'origine, sans copie.
+
+L'état (`actor.playerMotionStateV188`) est observé une fois par pas de simulation, au même endroit que la marche : une pause, un redessin ou un instantané ne font rien avancer. Changement de salle, reprise, téléportation (> 160 px), échelle, conduit, véhicule, joueur à terre : retour au neutre.
+
+## 4. Ce qui change, partie par partie
+
+Toutes les amplitudes sont des réglages du projet **[PROPOSÉ]**, choisis dans les ordres de grandeur des références (§ 7) ; aucune n'est une mesure de film ou de capture de mouvement.
+
+| Partie | Changement | Valeurs [PROPOSÉ] | Mesure après |
+| --- | --- | --- | --- |
+| Pieds | Attaque du talon (pointe relevée, pivot au talon) puis mise à plat ; lever du talon en fin d'appui (pivot à la pointe) jusqu'au décollage, relâché en début de balancement. Vitesse angulaire bornée | pointe relevée 0,26 rad (marche) / 0,16 (course) ; talon levé 0,36 / 0,52 rad ; 12 rad/s au plus | roulis −0,26…+0,52 rad ; pas ≤ 0,2 rad/image ; pivot fixe à 1e-8 px près |
+| Tibias, cuisses | Inchangés dans leur méthode ; le genou plie davantage en fin d'appui parce que la cheville monte | — | flexion ≤ 81° (borne testée : 150°) |
+| Bassin | Inchangé (hauteur et transfert appartiennent au cadre de l'arme) | — | identique octet pour octet |
+| Colonne, torse | Inclinaison autour de la ceinture : vers l'avant à l'accélération, vers l'arrière au freinage, compression à la réception, impulsion en s'accroupissant et en se relevant. Ressort amorti critique, temps de simulation | 15 rad/s ; ≤ 0,13 rad ; 0,12 rad pour 1500 px/s² | 0,077 rad au plus sur le parcours de test (≈ 4,4°) ; ≤ 0,026 rad/image |
+| Épaules | Contre-rotation opposée aux jambes résolues (cisaillement avant/arrière des deux épaules) ; ×0,45 avec une arme tenue ; au demi-tour, la ligne d'épaules se resserre puis se rouvre | 3,2 px source ; resserrement 42 % sur 0,16 s | décalage d'épaule dessinée ≤ 3,3 px ; ≤ 0,81 px/image hors changement d'image |
+| Tête, cou | Contre-rotation de 75 % de l'inclinaison du torse : la tête reste presque droite | 0,75 | — |
+| Sac | Suit la colonne en retard, avec un dépassement (ressort sous-amorti) | 10 rad/s, amortissement 0,5, ≤ 0,09 rad | ≤ 0,006 rad/image |
+| Bras, mains vides (hub) | Opposés aux jambes résolues, amplitude selon la vitesse, avant-bras qui se replie à l'avant | 9 px canoniques (marche) à 14 (course) | ±4,4 px (marche lente) à ±5,9 px (course), contre ±2 px |
+| Mains sur l'arme | Cibles inchangées ; bras résolus depuis les épaules dessinées | — | 73 602 poses (174 armes portables × 3 visées × parcours) : erreur ≤ 2e-6 px ; déplacement réduit dans 193 cas |
+| Repos | Respiration : étirement vertical du torse autour de la ceinture ; fréquence et amplitude montent après l'effort et retombent | 0,25 Hz au repos, +0,30 Hz après une course ; ±2 % à ±3,6 % | épaule ±0,6 px au repos |
+
+### Mesures de démarche (suite Node, pas de navigateur)
+
+| Vitesse | Foulée (cycle) | Appui | Pas/s | Glissement des appuis | Roulis | Genou max | Main vide |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 60 px/s | 73,6 px | 54 % | 1,63 | 1e-13 px | −0,26…+0,36 rad | 63,5° | ±4,4 px |
+| 110 px/s | 74,6 px | 53 % | 2,95 | 8e-9 px | −0,26…+0,36 rad | 64,2° | ±4,4 px |
+| 245 px/s (mission) | 156,4 px | 25 % | 3,13 | 3e-13 px | −0,16…+0,52 rad | 80,9° | ±5,9 px |
+| 370 px/s (hub) | 156,4 px | 25 % | 4,73 | 3e-13 px | −0,16…+0,52 rad | 80,9° | ±5,9 px |
+
+La foulée, la part d'appui et la cadence viennent du module V133/V136 existant, non modifié : la distance parcourue pilote déjà la phase, d'où l'absence de glissement.
+
+### Capture navigateur (Chromium, `scripts/qa-player-motion-v188.mjs`, 58 contrôles réussis)
+
+Planches avant/après (6 images par ligne, ×2) : [mission](PLAYER_MOTION_V188_MISSION.jpg) — course, demi-tour, saut ; [hub](PLAYER_MOTION_V188_HUB.jpg) — marche, course.
+
+| Scénario | Roulis (rad) | Inclinaison max (rad) | Épaule dessinée : décalage max / par image (px) | Erreur main-cible | Cadre de l'arme identique |
+| --- | --- | --- | --- | --- | --- |
+| repos | 0 | 0 | 0,16 / 0,004 | 0 | oui (120 images) |
+| course | −0,16…+0,52 | 0,060 | 1,05 / 0,13 | 0 | oui (56) |
+| départ-arrêt | −0,20…+0,52 | 0,060 | 1,05 / 0,13 | 0 | oui (72) |
+| demi-tour | −0,16…+0,52 | 0,077 | 3,22 / 0,48 | 0 | oui (66) |
+| accroupi | −0,13…+0,18 | 0,052 | 0,95 / 0,40 | 0 | oui (72) |
+| saut | −0,16…+0,50 | 0,061 | 1,05 / 0,21 | 0 | oui (94) |
+| visée, tir, course-tir | — | ≤ 0,060 | ≤ 1,05 / ≤ 0,14 | 0 | oui (56, 48, 64) |
+| coup reçu | 0 | 0 | 0,28 / 0,25 | 0 (1 réduction) | oui (37) |
+| échelle | 0 | 0 | 0 | 0 | état neutre (pose de transit) |
+| hub marche / demi-tour / course | −0,23…+0,52 | ≤ 0,077 | ≤ 3,40 / ≤ 0,37 | 0 | sans objet (mains vides) |
+
+« Cadre de l'arme identique » compare, sur la même image et le même acteur, matrice, épaules, poignée neutre, poche, sprite, image et transfert de poids résolus avec et sans l'état V188.
+
+## 5. Performance (mesurée)
+
+- **Résolution et composition d'un opérateur, Node 22, 98 poses de course avec fusil M41A** (médiane de 9 séries, contexte Canvas simulé) : 80–86 µs avant, 118–121 µs après, plus 1,5–3 µs d'observation par pas : **environ +0,04 ms par opérateur et par image**, soit 0,2 % d'une image à 60 Hz.
+- **Image complète dans Chromium sans accélération matérielle** (240 `draw()` de la même scène en pause, après chaque scénario) : 18,7–24,7 ms avant, 19,2–26,3 ms après en mission ; 33,1–35,6 ms avant, 29,7–39,0 ms après dans le hub. L'écart entre deux séries identiques dépasse l'écart avant/après : **aucune différence mesurable à cette échelle**, aucun gain n'est annoncé.
+
+## 6. Ce qui reste raide, et pourquoi
+
+L'art est un assemblage de pièces Canvas (torse en 3 familles d'images, tête, bras, jambes articulées), pas une animation dessinée image par image.
+
+1. **Changement d'image du torse en une image** : accroupi (25 px), appel et réception du saut (20 px), tir depuis le repos, coup reçu, mêlée (6 px). Ces images déterminent les épaules donc la bouche du canon : les lisser déplacerait l'origine du tir ou détacherait les mains. Le V188 n'ajoute qu'une impulsion d'inclinaison autour de ces instants.
+2. **Pose en l'air repliée en boule** (images 9 et 10 de l'atlas, jambes très fléchies sous un torse abaissé) : c'est la partie la plus « comique » restante. La corriger demande une autre image de torse en l'air, donc une autre hauteur d'épaule pour les tirs en saut — question Q-M1.
+3. **Demi-tour** : le miroir reste instantané (l'arme tire aussitôt dans le nouveau sens) ; seule la ligne d'épaules est adoucie pendant 0,16 s. La tête et les jambes basculent d'un coup.
+4. **Torse à l'arrêt** : la respiration reste sous le pixel aux épaules (±0,6 px à 92 px de haut).
+5. **Hub** : l'image de torse de marche est penchée vers l'avant ; avec de grandes foulées à 270 px/s, la silhouette reste voûtée. Le balancement des bras et le roulis des bottes l'atténuent sans changer l'image.
+6. **Recul de l'arme** : inchangé (géré par `held-weapon-renderer-v125.js`, lot « armes » en parallèle).
+7. **Genou près du sol en accroupi** : quand la correction de garde au sol existante déplace une botte, son roulis est abandonné pour cette image.
+8. Défaut **préexistant** observé, non corrigé : un déplacement imposé de moins de 160 px sans vitesse (téléportation courte par script) laisse les contacts des pieds à l'ancien endroit jusqu'au pas suivant. Aucun parcours de jeu connu ne le produit ; la capture le contourne en repartant d'un état neuf.
+
+## 7. Non couvert
+
+- **Coéquipiers, PNJ humains, ennemis humains** : ils sont dessinés depuis des atlas d'images (`human-patrol-animation-v133.js` avance une image d'atlas selon la distance) ; il n'y a ni jambes résolues ni épaules séparées à faire rouler ou incliner. Le code partagé (`human-motion-v136.js`) n'est pas modifié. Les grimpeurs PNJ (`npc-*-climb-rig-v165`) gardent leurs contacts d'échelle.
+- **Échelles, conduits, blessé au sol, réanimation, capsules** (`player-transit-rig-v128.js`) : poses à contacts imposés, inchangées ; l'état V188 est neutre pendant ces phases.
+- **Tenue HADAL** (`hadal-player-art-v188.js`) : ses matrices de torse et de casque sont précalculées ; seul le roulis des bottes s'applique.
+- **Costumes dédiés** (`player-costume-skins-v119.js`), armure personnalisée, forme neuro-xéno : ce ne sont pas des corps modulaires.
+- **Aperçu de l'armurerie** (`player-appearance-preview-v126.js`) et scène du cocon noir : sans état observé, donc rendu V129.
+- **Salles en profondeur (2,5D)** : même chemin de dessin que les missions ; non capturées séparément.
+- Tenues : la suite dessine les deux jeux de pièces V126 (marine, utilitaire) sur mission et hub et compare la liste des calques au rendu V129 ; les pièces coloniales et de costume V165 passent par la même attache en triangle du torse mais n'ont pas été capturées une à une.
+
+## 8. Accessibilité
+
+Le réglage « mouvement réduit » du jeu (`accessibilityRuntime.reducedMotion`, `hub.reducedMotion`) supprime l'état V188 : aucun roulis, aucune inclinaison, aucune respiration ajoutée. Vérifié dans la suite Node (rendu identique au V129, comparaison JSON complète) et dans Chromium.
+
+## 9. Références
+
+Sources générales utilisées pour les ordres de grandeur ; citées de mémoire, pages et valeurs exactes **à vérifier** avant toute affirmation plus forte.
+
+- J. Perry, J. Burnfield, *Gait Analysis: Normal and Pathological Function*, 2e éd., 2010 — phases d'appui et de balancement, bascules du talon, de la cheville et de l'avant-pied.
+- D. A. Winter, *Biomechanics and Motor Control of Human Movement*, 4e éd., 2009 — amplitudes articulaires de la marche.
+- J. Saunders, V. Inman, H. Eberhart, « The major determinants in normal and pathological gait », *J. Bone Joint Surg.*, 1953 — oscillation verticale du bassin, deux fois par cycle.
+- T. Novacheck, « The biomechanics of running », *Gait & Posture*, 1998 — appui court et phases de vol en course.
+- T. Pozzo, A. Berthoz, L. Lefort, « Head stabilization during various locomotor tasks in humans », *Exp. Brain Res.*, 1990 — stabilisation de la tête.
+- F. Thomas, O. Johnston, *The Illusion of Life*, 1981 ; R. Williams, *The Animator's Survival Kit*, 2001 — anticipation courte, chevauchement, mouvement entraîné.
+- Guides du projet : `create-game-assets` et `game-feel` (révision figée dans `GAMEDEV_GUIDANCE.md`).
+
+## 10. Questions au propriétaire
+
+Consignées dans `QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-28) : pose en l'air (Q-M1), lissage des changements de posture avec l'arme (Q-M2), amplitude générale (Q-M3), PNJ et coéquipiers (Q-M4).

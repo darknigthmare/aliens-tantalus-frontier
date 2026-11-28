@@ -37,16 +37,16 @@ export const PLAYER_MOTION_V188 = freeze({
   schema: 188,
   // Spine pitch (radians, world sign: positive leans towards +x).
   pitch: { frequency: 15, damping: 1, maximum: .13,
-    accelerationReference: 1500, accelerationLean: .085,
+    accelerationReference: 1500, accelerationLean: .12,
     landingKick: 4, landingSpeedReference: 900, takeoffKick: 1.1, postureKick: 1.7 },
   // Pack and loose gear follow the spine late and overshoot once.
   pack: { frequency: 10, damping: .5, maximum: .09 },
   head: { stabilisation: .75 },
   turn: { duration: .16, narrowing: .42 },
-  breath: { restRate: .25, exertionRate: .3, restAmplitude: .016, exertionAmplitude: .016,
+  breath: { restRate: .25, exertionRate: .3, restAmplitude: .02, exertionAmplitude: .016,
     exertionRise: 3, exertionFall: 6 },
   // Source pixels of the native 1254 px torso page (1.3 per canonical pixel).
-  counterRotation: { sourcePixels: 2.6, twoHandedWeapon: .45 },
+  counterRotation: { sourcePixels: 3.2, twoHandedWeapon: .45 },
   footRoll: { toeOffWalk: .36, toeOffRun: .52, heelStrikeWalk: .26, heelStrikeRun: .16,
     heelOffStartWalk: .55, heelOffStartRun: .2, releaseEnd: .4, strikeStart: .7, flattenEnd: .16, crouchFactor: .5,
     // Ankle angular speed limit (rad/s): reversals, posture changes and stops
@@ -256,6 +256,6 @@ export function playerMotionVisualV188(render) {
   if (!render?.drawn || !render.arms) return null;
   const arm = value => value ? { shoulder: value.shoulder, elbow: value.elbow, hand: value.hand, target: value.target,
     reachError: value.reachError, reachClamped: value.reachClamped, flexionDegrees: value.flexionDegrees } : null;
-  return { schema: 188, presented: render.motionV188 || null, shoulders: render.bodyRig?.shoulders || null,
+  return { schema: 188, presented: render.motionV188 || null, shoulders: (render.drawnBodyRigV188 || render.bodyRig)?.shoulders || null,
     arms: { near: arm(render.arms.near), far: arm(render.arms.far) } };
 }
