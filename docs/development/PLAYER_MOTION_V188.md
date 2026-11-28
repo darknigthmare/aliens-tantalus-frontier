@@ -46,7 +46,7 @@ La consigne interdit de changer le temps de réponse, les boîtes de collision, 
 - l'arme reste où elle est ; les bras la rejoignent depuis les épaules dessinées. Si un bras n'atteignait plus sa cible, le déplacement est réduit (recherche par dichotomie) jusqu'à ce que les deux mains tiennent ; si le cadre d'origine n'atteignait déjà pas, rien n'est ajouté ;
 - sans état observé (tests du contrat V129, aperçus, **mouvement réduit**), le corps dessiné est l'objet d'origine, sans copie.
 
-L'état (`actor.playerMotionStateV188`) est observé une fois par pas de simulation, au même endroit que la marche : une pause, un redessin ou un instantané ne font rien avancer. Changement de salle, reprise, téléportation (> 160 px), échelle, conduit, véhicule, joueur à terre : retour au neutre.
+L'état (`actor.playerMotionStateV188`) est observé une fois par pas de simulation, au même endroit que la marche : une pause, un redessin ou un instantané ne font rien avancer. Changement de salle, reprise, téléportation (> 160 px), échelle, conduit, véhicule, joueur à terre : retour au neutre. L'état ne contient que des nombres finis, des booléens et `null` (pas de `-Infinity`) : un opérateur copié reste encodable par le checkpoint de playtest Forge et par JSON (`verify-forge-playtest-checkpoint-v157` ; test dédié dans la suite V188).
 
 ## 4. Ce qui change, partie par partie
 
