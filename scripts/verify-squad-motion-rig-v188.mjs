@@ -4,7 +4,7 @@ import { openSync, readSync, closeSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GameEngine } from '../src/game-production-runtime.js';
-import { WORLDS, CAMPAIGNS, WEAPONS, ENEMIES } from '../src/content.js';
+import { WORLDS, CAMPAIGNS, WEAPONS, ENEMIES, CREW } from '../src/content.js';
 import { resolveCombatAimV83 } from '../src/combat-aim-v83.js';
 import { PLAYER_POSTURE_V188, advancePlayerPostureStateV188, samplePlayerPostureOffsetV188 } from '../src/player-posture-v188.js';
 
@@ -137,11 +137,14 @@ function advance(engine, seconds, rate = 120) {
 import { createRecruitmentV85 } from '../src/crew-recruitment-v85.js';
 import { squadRigEligibleIdentityV188, SQUAD_MOTION_RIG_V188 } from '../src/squad-motion-rig-v188.js';
 
+// Named crew (Q-M5): the first catalogue entry is the embodied operator in this fixture; three named mates follow.
+const NAMED_CREW = () => CREW.filter(member => ['crew-01-mara-vega', 'crew-05-bishop-9', 'crew-02-tamsin-velez', 'crew-13-pablo-reyes'].includes(member.id))
+  .map(member => ({ ...member }));
 const recruits = [...createRecruitmentV85(85001).candidates, ...createRecruitmentV85(85002).candidates]
   .map(profile => ({ id: profile.id, name: profile.name, recruitV85: profile, status: 'active', health: 100, stress: 0, fatigue: 0, specialty: 'assault' }));
 
-function squadFixture({ enabled = true, devOff = false, reducedMotion = false } = {}) {
-  const subject = fixture({ crew: recruits.slice(0, 4) });
+function squadFixture({ enabled = true, devOff = false, reducedMotion = false, crew = recruits.slice(0, 4) } = {}) {
+  const subject = fixture({ crew });
   subject.engine.squadMotionSettingV188 = { enabled: () => enabled };
   subject.engine.squadRigDevOffV188 = devOff;
   subject.engine.reducedMotion = reducedMotion;
@@ -182,8 +185,9 @@ test('the switch defaults ON and is an additive setting; the dev panel forces it
   assert.ok(squad(subject).length >= 3 && squad(subject).every(squadRigEligibleIdentityV188), 'recruits wear the Echo9 uniform');
 });
 
-test('ON: recruits are drawn on the articulated rig with planted contacts, held weapons and unchanged gameplay', async () => {
-  const on = await drive(squadFixture(), WALK), off = await drive(squadFixture({ enabled: false }), WALK);
+for (const [label, crew] of [['recruits', null], ['named crew (Q-M5)', NAMED_CREW]]) test(`ON: ${label} are drawn on the articulated rig with planted contacts, held weapons and unchanged gameplay`, async () => {
+  const roster = () => crew ? { crew: crew() } : {};
+  const on = await drive(squadFixture(roster()), WALK), off = await drive(squadFixture({ enabled: false, ...roster() }), WALK);
   assert.equal(on.length, off.length);
   let rigFrames = 0, worstStep = 0, worstKnee = 0, worstReach = 0, slide = 0;
   const flexion = leg => { const a = { x: leg.knee.x - leg.hip.x, y: leg.knee.y - leg.hip.y }, b = { x: leg.ankle.x - leg.knee.x, y: leg.ankle.y - leg.knee.y };
@@ -222,11 +226,19 @@ test('ON: recruits are drawn on the articulated rig with planted contacts, held 
   if (process.env.SQUAD_DEBUG) console.log('# sources', JSON.stringify([...new Set(on.flatMap(f => f.draws.map(d => d[0])))]));
   assert.ok(on.some(frame => frame.draws.some(([source]) => /\/equipment\/|\/weapons\//.test(source || ''))), 'a held weapon is drawn');
   assert.ok(off.every(frame => frame.draws.every(([source]) => !/rig-v12|\/equipment\/|\/weapons\//.test(source || ''))), 'OFF draws the atlases only');
-  console.log(`# squad rig: ${rigFrames} member-frames, knee <= ${worstKnee.toFixed(1)} deg, contact slide ${slide.toExponential(1)} px, joint step <= ${worstStep.toFixed(2)} px/frame, hand error ${worstReach.toExponential(1)} px`);
+  if (crew) {
+    // Every articulated named mate carries its own likeness and named slots; no atlas, bare head or Echo9 torso is painted.
+    const likeness = on.flatMap(frame => frame.members.map(member => member.visual?.likeness).filter(Boolean));
+    assert.equal(likeness.length, rigFrames);
+    assert.ok(likeness.every(entry => /^crew-\d\d-/.test(entry.crewId) && entry.slots.head === `crew.${entry.crewId.replace(/^crew-\d\d-/, '')}.head.v188`));
+    assert.ok(on.every(frame => frame.draws.every(([source]) => !/\/npcs\/|rig-v12[56]|colonial|costume/.test(source || ''))), 'ON paints the likeness, not the atlas or the Echo9 pieces');
+    assert.ok(off.some(frame => frame.draws.some(([source]) => /\/npcs\//.test(source || ''))), 'OFF draws the named atlases');
+  }
+  console.log(`# squad rig (${label}): ${rigFrames} member-frames, knee <= ${worstKnee.toFixed(1)} deg, contact slide ${slide.toExponential(1)} px, joint step <= ${worstStep.toFixed(2)} px/frame, hand error ${worstReach.toExponential(1)} px`);
 });
 
 test('OFF (Options or dev panel): the old path draws byte for byte and writes no V188 field', async () => {
-  for (const options of [{ enabled: false }, { devOff: true }]) {
+  for (const options of [{ enabled: false }, { devOff: true }, { enabled: false, crew: NAMED_CREW() }, { devOff: true, crew: NAMED_CREW() }]) {
     const subject = squadFixture(options);
     let proto = Object.getPrototypeOf(subject.engine);
     while (proto && !Object.hasOwn(proto, 'squadRigActiveV188')) proto = Object.getPrototypeOf(proto);

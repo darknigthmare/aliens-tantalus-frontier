@@ -13,6 +13,8 @@ import { drawEcho9MarkingV110 } from './echo9-personnel-v110.js';
 import { playerAppearanceGroundSupportV129, PLAYER_APPEARANCE_IMAGE_LIMIT_V129 } from './player-appearance-runtime-v126.js';
 import { PLAYER_COLONIAL_LEG_DEFINITIONS_V129 } from './player-colonial-art-v129.js';
 import { PLAYER_COSTUME_LEG_DEFINITIONS_V165 } from './player-costume-parts-v165.js';
+import { firstProjectileObstacleV83 } from './projectile-collision-v83.js';
+import { squadCrewLikenessV188, squadCrewIdentityPainterV188 } from './squad-crew-likeness-v188.js';
 
 /** Squad mates on the player's modular rig (V188, owner decision Q-M4 of
  * 2026-11-28), behind a switch the owner can turn off.
@@ -26,9 +28,16 @@ import { PLAYER_COSTUME_LEG_DEFINITIONS_V165 } from './player-costume-parts-v165
  * transitions, the same held-weapon pose as the player.
  *
  * Eligible: squad mates whose identity art IS the Echo9 standard uniform
- * (recruits V85, or a squad actor on the player's Echo9 atlas). Named crew
- * keep their own atlases: their faces, caps and fatigues exist only there and
- * the modular pieces cannot reproduce them (owner question Q-M5).
+ * (recruits V85, or a squad actor on the player's Echo9 atlas) and, since the
+ * owner decision Q-M5 of 2026-11-28, the sixteen named crew: same rig and
+ * motion, with a head, torso, arms and legs in their own likeness painted
+ * behind named slots (squad-crew-likeness-v188.js).
+ *
+ * Shots (owner decision Q-M6): with the rig drawn, a squad round leaves from
+ * the drawn muzzle and passes through the point the AI aimed at, at the
+ * target's range; when the way from the old AI origin or from the drawn
+ * shoulder to that muzzle is obstructed, or with the switch off, the old AI
+ * origin and direction are kept unchanged.
  *
  * Switch OFF (Options, or the dev panel): the old path runs unchanged and no
  * V188 field is written on the squad actors.
@@ -44,18 +53,41 @@ const SILENT_CONTEXT = new Proxy({}, { get: (target, key) => key in target ? tar
 export const SQUAD_MOTION_RIG_V188 = Object.freeze({ schema: 188, settingKey: 'squadRigV188', defaultEnabled: true,
   surface: 'mission', walkThreshold: 12, crouchThreshold: 8,
   // [PROPOSÉ] presentation hysteresis of the drawn facing (AI facing unchanged).
-  facingHold: Object.freeze({ seconds: .2, speed: 60 }) });
+  facingHold: Object.freeze({ seconds: .2, speed: 60 }),
+  // [PROPOSÉ] presentation only: the speed that shapes the drawn stride rises
+  // toward the AI speed with the player's own ground response (16 per second),
+  // never below the speed actually travelled. An AI that sets full speed while
+  // its mate is still held on its slot no longer opens a full stride in one frame.
+  startResponse: 16 });
 
-/** True when this squad actor's identity is the Echo9 standard uniform. */
-export function squadRigEligibleIdentityV188(member) {
-  return Boolean(member?.squadMember && hasCrewUniformV85(member));
+/** The named likeness drawn on the rig, or null (Echo9 uniform, or unknown). */
+export function squadRigLikenessV188(member) {
+  return member?.squadMember && !hasCrewUniformV85(member) ? squadCrewLikenessV188(member) : null;
 }
 
-/** The weapon the old atlas shows or the crew loadout issues; null when unarmed. */
+/** True when this squad actor's identity is the Echo9 standard uniform or a named likeness. */
+export function squadRigEligibleIdentityV188(member) {
+  return Boolean(member?.squadMember && (hasCrewUniformV85(member) || squadRigLikenessV188(member)));
+}
+
+const NAMED_APPEARANCE = new Map();
+/** Cosmetic V126 selection: the Echo9 standard, or for a named mate no
+ * helmet or mask (the likeness paints head, torso, arms and legs) and the
+ * pack its atlas carries. */
+export function squadRigAppearanceV188(member) {
+  const look = squadRigLikenessV188(member);
+  if (!look) return SQUAD_APPEARANCE;
+  if (!NAMED_APPEARANCE.has(look.crewId)) NAMED_APPEARANCE.set(look.crewId, normalizePlayerAppearanceV126({ schema: 126,
+    slots: { ...SQUAD_APPEARANCE.slots, helmet: null, mask: null, back: look.back || null } }));
+  return NAMED_APPEARANCE.get(look.crewId);
+}
+
+/** The weapon the old atlas shows or the crew loadout issues; null when unarmed.
+ * A named mate holds the weapon of its mission atlas (presentation only). */
 export function squadRigWeaponV188(member) {
   const state = member?.crewV85;
   if (state?.personalEquipment) return state.weaponRuntime ? resolveHeldWeaponProfileV125(state.weaponRuntime) : null;
-  return resolveHeldWeaponProfileV125(ATLAS_RIFLE);
+  return resolveHeldWeaponProfileV125(squadRigLikenessV188(member)?.weapon || ATLAS_RIFLE);
 }
 
 export function withSquadMotionRigV188(Base) {
@@ -100,14 +132,18 @@ export function withSquadMotionRigV188(Base) {
         aim = Math.sign(x) === facing || Math.abs(x) < 1e-6 ? { x, y, facing } : { x: facing * Math.abs(x), y, facing };
       }
       const motion = member.squadRigMotionV188 || { distance: 0, shotAt: -Infinity };
-      return { x: member.x, y: member.y, w: member.w, h: member.h, vx: finite(member.vx), vy: finite(member.vy), facing,
+      // Stride speed: observed per step (startResponse); a mate moved since then strides at least at walking pace.
+      const aiSpeed = Math.abs(finite(member.vx)), walk = (member.crouching ? SQUAD_MOTION_RIG_V188.crouchThreshold : SQUAD_MOTION_RIG_V188.walkThreshold) + 4;
+      const gaitSpeed = !Number.isFinite(motion.gaitSpeed) ? aiSpeed
+        : Math.min(aiSpeed, Math.max(motion.gaitSpeed, Number.isFinite(motion.x) && member.x !== motion.x ? walk : 0));
+      return { x: member.x, y: member.y, w: member.w, h: member.h, vx: Math.sign(finite(member.vx)) * gaitSpeed, vy: finite(member.vy), facing,
         grounded: member.grounded !== false, crouching: Boolean(member.crouching), alive: true, downed: false,
         climbing: false, inVehicle: false, ventTransit: false, vehicleAccessPhase: null,
         weaponRigMotionV125: { schema: 125, weaponId: motion.weaponId ?? null, distance: motion.distance,
           shotAt: motion.shotAt, time: motion.time ?? 0, x: member.x, y: member.y },
         aimingV124: Boolean(target), combatAimV83: aim, v52FireClock: finite(member.v52FireClock),
         reloading: Boolean(member.reloading), tacticalReload: member.tacticalReload || null,
-        appearanceV126: SQUAD_APPEARANCE, spriteId: 'player.echo9-marine.locomotion', operatorId: member.crewId };
+        appearanceV126: squadRigAppearanceV188(member), spriteId: 'player.echo9-marine.locomotion', operatorId: member.crewId };
     }
 
     /** One observation per simulation step (travelled distance, accepted
@@ -116,6 +152,11 @@ export function withSquadMotionRigV188(Base) {
       if (!this.squadRigActiveV188(member)) return;
       const now = finite(this.animationTime), weapon = squadRigWeaponV188(member);
       let motion = member.squadRigMotionV188;
+      const aiSpeed = Math.abs(finite(member.vx)), stepTime = motion ? now - motion.time : 0;
+      const stepSpeed = motion && stepTime > 0 ? Math.abs(member.x - motion.x) / stepTime : null;
+      const gaitSpeed = !motion || !Number.isFinite(motion.gaitSpeed) ? aiSpeed : stepSpeed === null ? Math.min(aiSpeed, motion.gaitSpeed)
+        : Math.min(aiSpeed, Math.max(stepSpeed, stepSpeed < 1e-6 ? 0
+          : motion.gaitSpeed + (aiSpeed - motion.gaitSpeed) * Math.min(1, SQUAD_MOTION_RIG_V188.startResponse * stepTime)));
       if (!motion || now < motion.time || Math.hypot(member.x - motion.x, member.y - motion.y) > 160
         || motion.weaponId !== (weapon?.weaponId || null)) {
         motion = { distance: 0, shotAt: -Infinity, shots: finite(member.shots), time: now, x: member.x, y: member.y,
@@ -133,7 +174,7 @@ export function withSquadMotionRigV188(Base) {
       const since = motion.wantedFacing === wanted && Number.isFinite(motion.wantedSince) ? motion.wantedSince : now;
       const turn = !Number.isFinite(motion.facing) || motion.facing === wanted || Boolean(this.squadRigTargetV188(member))
         || Math.abs(finite(member.vx)) >= H.speed || now - since >= H.seconds;
-      motion = { ...motion, facing: turn ? wanted : motion.facing, wantedFacing: wanted, wantedSince: since };
+      motion = { ...motion, facing: turn ? wanted : motion.facing, wantedFacing: wanted, wantedSince: since, gaitSpeed };
       member.squadRigMotionV188 = motion;
       const actor = this.squadRigActorV188(member), context = this.squadRigContextV188(), reducedMotion = this.squadRigReducedMotionV188();
       member.squadRigLocomotionV188 = advancePlayerLocomotionStateV129(member.squadRigLocomotionV188, actor, now,
@@ -156,7 +197,7 @@ export function withSquadMotionRigV188(Base) {
       const base = resolvePlayerBodyRigV125({ actor, surface: SQUAD_MOTION_RIG_V188.surface, images: this.images,
         timeSeconds: finite(this.animationTime), reducedMotion: this.squadRigReducedMotionV188() });
       if (!base.eligible) return null;
-      return resolvePlayerLocomotionRigV129({ actor, bodyRig: base, appearance: SQUAD_APPEARANCE, images: this.images,
+      return resolvePlayerLocomotionRigV129({ actor, bodyRig: base, appearance: squadRigAppearanceV188(member), images: this.images,
         locomotionState: member.squadRigLocomotionV188, motionState: member.squadRigSecondaryV188,
         postureState: member.squadRigPostureV188, legDefinitions: LEG_DEFINITIONS,
         groundSupport: playerAppearanceGroundSupportV129(actor, [...(this.platforms || []), ...(this.walls || []),
@@ -194,6 +235,51 @@ export function withSquadMotionRigV188(Base) {
       return pose ? { actor, bodyRig, pose, image } : null;
     }
 
+    /** Q-M6: move a committed squad round to the drawn muzzle. Observes the
+     * shot first (as the next drawn frame will), then resolves the same pose
+     * the draw resolves. Returns the decision; never throws. */
+    relocateSquadShotV188(member, bullet) {
+      if (!this.squadRigActiveV188(member) || !bullet || bullet.owner !== member || bullet.squadRigShotV188) return null;
+      if (![bullet.x, bullet.y, bullet.vx, bullet.vy].every(Number.isFinite)) return null;
+      this.observeSquadRigV188(member);
+      const rig = this.resolveSquadRigDrawV188(member), muzzle = rig?.pose?.muzzle, shoulder = rig?.bodyRig?.shoulders?.near;
+      const decision = { origin: 'ai', from: { x: bullet.x, y: bullet.y }, muzzle: muzzle ? { x: muzzle.x, y: muzzle.y } : null };
+      bullet.squadRigShotV188 = decision;
+      if (!muzzle || !Number.isFinite(muzzle.x) || !Number.isFinite(muzzle.y) || !shoulder) return decision;
+      const world = { walls: [...(this.walls || []), ...(this.covers || [])].filter(entry => !entry?.destroyed),
+        doors: this.closedDoorColliders?.() || this.doors || [], platforms: [...new Set([...(this.platforms || []), ...(this.lifts || [])])],
+        bounds: this.missionLevelBounds || { width: 6200, height: 1080 } };
+      // Never let the drawn muzzle carry a round across a wall, door or cover
+      // the AI origin was on the other side of.
+      for (const start of [decision.from, shoulder]) {
+        if (firstProjectileObstacleV83({ x: start.x, y: start.y, w: 0, h: 0 }, { x: muzzle.x - start.x, y: muzzle.y - start.y }, world)) {
+          decision.reason = 'obstructed'; return decision;
+        }
+      }
+      const speed = Math.hypot(bullet.vx, bullet.vy), dir = { x: bullet.vx / speed, y: bullet.vy / speed };
+      const pivot = { x: finite(bullet.pivotX, bullet.x), y: finite(bullet.pivotY, bullet.y) };
+      // The AI aimed its ray at the target: keep the point of that ray at the
+      // target's range, so the same round meets the same point.
+      const target = this.squadRigTargetV188(member);
+      let aimed = dir;
+      if (target) {
+        const reach = (target.x + target.w / 2 - pivot.x) * dir.x + (target.y + target.h / 2 - pivot.y) * dir.y;
+        const point = { x: pivot.x + dir.x * reach, y: pivot.y + dir.y * reach };
+        const dx = point.x - muzzle.x, dy = point.y - muzzle.y, length = Math.hypot(dx, dy);
+        if (length > 1e-6 && (dx * dir.x + dy * dir.y) / length > .9) aimed = { x: dx / length, y: dy / length };
+      }
+      Object.assign(bullet, { x: muzzle.x, y: muzzle.y, vx: aimed.x * speed, vy: aimed.y * speed,
+        angleRadians: Math.atan2(aimed.y, aimed.x), pivotX: shoulder.x, pivotY: shoulder.y,
+        barrelLength: Math.hypot(muzzle.x - shoulder.x, muzzle.y - shoulder.y) });
+      decision.origin = 'drawn-muzzle';
+      return decision;
+    }
+
+    emitCommittedWeaponShotV124(actor, bullet, ...rest) {
+      if (!rest[1]?.auxiliary && actor?.squadMember && this.squadMotionRigEnabledV188()) this.relocateSquadShotV188(actor, bullet);
+      return super.emitCommittedWeaponShotV124(actor, bullet, ...rest);
+    }
+
     drawSquadActor(ctx, member) {
       const rig = this.resolveSquadRigDrawV188(member);
       if (!rig) {
@@ -207,7 +293,9 @@ export function withSquadMotionRigV188(Base) {
         physicalContext: String(this.missionLevelRuntime?.currentRoomId || this.activeRoomId || this.room || '') });
       const atlasReady = this.drawSpriteSample(SILENT_CONTEXT, sample, member);
       ctx.save();
-      const render = drawPlayerModularRigV126(ctx, { bodyRig: rig.bodyRig, appearance: SQUAD_APPEARANCE, images: this.images,
+      const painter = squadCrewIdentityPainterV188(squadRigLikenessV188(member));
+      const render = drawPlayerModularRigV126(ctx, { bodyRig: rig.bodyRig, appearance: squadRigAppearanceV188(member), images: this.images,
+        ...(painter ? { identityV188: painter } : {}),
         ...(rig.pose ? { weaponPose: rig.pose, drawWeapon: () => drawHeldWeaponV125(ctx, rig.image, rig.pose) } : {}) });
       if (render.drawn) drawEcho9MarkingV110(ctx, member);
       ctx.restore();
@@ -225,7 +313,8 @@ export function withSquadMotionRigV188(Base) {
           muzzle: rig.pose ? { x: rig.pose.muzzle.x, y: rig.pose.muzzle.y } : null,
           legs: rig.bodyRig.locomotionV129?.legs || null, contacts: rig.bodyRig.locomotionV129?.contacts || null,
           reachError: Math.max(finite(render.arms?.near?.reachError), finite(render.arms?.far?.reachError)),
-          posture: rig.bodyRig.postureV188 || null, time: finite(this.animationTime) };
+          posture: rig.bodyRig.postureV188 || null, time: finite(this.animationTime),
+          likeness: painter ? { crewId: painter.crewId, slots: { ...painter.slots } } : null };
       }
       // Health bar and telemetry, exactly as the old path draws them.
       ctx.fillStyle = 'rgba(2,8,6,.82)'; ctx.fillRect(member.x - 2, member.y - 17, member.w + 4, 5);
