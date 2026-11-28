@@ -10,7 +10,7 @@
 //   G · `queens-ending-bishop`  the three arcs done, the campaign debrief pending.
 //   H · `queens-crew-quests`    Arc 2 done: the three linked Tantalus quests offered.
 // Spec 015 (declared injection): the jump is confirmed with a real click; the walk to the pod and the jump sequence are
-// replaced by the QA hook `__ATF_VOYAGE_V188__.sleep({ skipSequence: true })`, the same pod action as E at the pod.
+// replaced by the QA hook `__ATF_VOYAGE_V188__.sleep({ skipSequence: true })`, the same pod action as E at the pod; then MU/TH/UR's watch report is closed by a click on its button.
 // Injections (declared): (1) a generic mission objective is completed by marking its requirements met and
 // calling `completeMission()` (no combat played, as in the Arc 1 QA); (2) in the hub, the crisis creatures
 // are marked dead (`enemy.alive = false`), the hub loop then emits its own `crisis:resolved` event and the
@@ -48,6 +48,15 @@ const page = await context.newPage(); page.setDefaultTimeout(30000);
 page.on('pageerror', error => report.pageErrors.push(error.message));
 page.on('console', message => { if (message.type() === 'error') report.consoleErrors.push(message.text().slice(0, 300)); });
 const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('atf-v47-profile-1')));
+// Spec 015: after the pod hook, MU/TH/UR's watch report opens (modal), as it does when the player wakes in the cryo bay.
+// The player closes it before going anywhere: the QA does the same with a real click on its FERMER / CLOSE button.
+async function closeVoyageReportV188() {
+  for (let i = 0; i < 3; i++) {
+    const close = page.locator('dialog.content-scene-v188').filter({ hasText: /MU\/TH\/UR · (RAPPORT DE VEILLE|WATCH REPORT)/ }).locator('[data-content-dismiss-v188]');
+    if (!(await close.count())) break;
+    await close.first().click(); await page.waitForTimeout(300);
+  }
+}
 const queens = async () => (await stored()).sideCampaignsV188.queens;
 const shot = async (name, locator = null) => { const file = join(out, `${name}.png`); await (locator ? page.locator(locator).screenshot({ path: file }) : page.screenshot({ path: file })); report.shots.push(file); };
 async function navigate(view) {
@@ -140,7 +149,7 @@ async function jump(worldId) {
   const confirm = page.locator('[data-confirm-jump-v115]');
   const route = await page.locator('#galaxy-jump-panel-v116').innerText().catch(() => '');
   const ready = picked && await confirm.isEnabled().catch(() => false);
-  if (ready) { await confirm.click(); await page.waitForTimeout(400); await page.evaluate(() => globalThis.__ATF_VOYAGE_V188__.sleep({ skipSequence: true })); await page.waitForTimeout(1500); }
+  if (ready) { await confirm.click(); await page.waitForTimeout(400); await page.evaluate(() => globalThis.__ATF_VOYAGE_V188__.sleep({ skipSequence: true })); await page.waitForTimeout(1500); await closeVoyageReportV188(); }
   return { picked, ready, route: route.slice(0, 260) };
 }
 
