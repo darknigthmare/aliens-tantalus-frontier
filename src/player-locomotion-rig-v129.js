@@ -7,7 +7,7 @@ import { HUMAN_LEG_DIMENSIONS_V136, HUMAN_PELVIS_HEIGHT_V136, humanFootSwingV136
   smoothHumanStepV136 } from './human-motion-v136.js';
 import { PLAYER_HUMAN_PROPORTIONS_V160, getPlayerTorsoAxisV160 } from './player-human-proportions-v160.js';
 import { finalizeHadalPlayerBodyV188 } from './hadal-player-art-v188.js';
-import { rollPlayerFootV188, samplePlayerMotionV188 } from './player-motion-v188.js';
+import { PLAYER_MOTION_V188, playerAirborneFeetV188, rollPlayerFootV188, samplePlayerMotionV188 } from './player-motion-v188.js';
 
 const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
 const clamp = (value, low = 0, high = 1) => Math.max(low, Math.min(high, finite(value, low)));
@@ -384,9 +384,28 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     }
     requestedFeet[side] = { foot, contact };
   }
+  // V188 presentation: with forward travel the airborne legs split into a
+  // stride instead of folding both shins under the jump torso. Only the drawn
+  // legs use it; the V129 feet (and the service pouch bound to that thigh)
+  // stay as above, and nothing changes without an observed state.
+  const motion = motionState?.schema === 188 ? motionState : null;
+  if (motion && !grounded && !bodyRig.actionV127) {
+    const extension = smooth((finite(actor.vy) + 80) / 240);
+    const base = { extension,
+      near: { forward: 12, clearance: mix(20, 3, extension), angle: mix(-.12, .04, extension) },
+      far: { forward: -8, clearance: mix(30, 8, extension), angle: mix(-.12, .04, extension) } };
+    const air = playerAirborneFeetV188(motion, { hips, floor, scale: s, facing: f, vx: actor.vx, base,
+      legReach: (C.upperLeg + C.lowerLeg) * s });
+    if (air) for (const side of ['near', 'far']) {
+      let foot = footFromSole(air[side].sole, s, f, air[side].angle);
+      // A pointed toe must not dip below the hitbox bottom either.
+      const lowest = Math.max(foot.heel.y, foot.toe.y, foot.sole.y), limit = floor - PLAYER_MOTION_V188.airborne.deckMargin * s;
+      if (lowest > limit) foot = footFromSole(point(air[side].sole.x, air[side].sole.y - (lowest - limit)), s, f, air[side].angle);
+      requestedFeet[side].airV188 = { ...foot, airSplitV188: air.split };
+    }
+  }
   // V188 secondary motion is opt-in: without an observed state (tests of the
   // V129 contract, reduced motion, previews) the legacy flat boots remain.
-  const motion = motionState?.schema === 188 ? motionState : null;
   const runBlend = smoothHumanStepV136((Math.abs(finite(actor.vx)) - 100) / 90);
   if (motion?.roll && grounded && !staticAction) {
     // The ankle angles are observed with the gait (rate-limited, simulation
@@ -420,7 +439,7 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
   }
   for (const side of ['near', 'far']) {
     let { foot, contact } = requestedFeet[side];
-    foot = requestedFeet[side].rolledV188 || foot;
+    foot = requestedFeet[side].rolledV188 || requestedFeet[side].airV188 || foot;
     let leg = solveLeg(hips[side], foot, s, f), clearanceAdjusted = false;
     // The original authored crouch can put a knee close to the deck. Move a
     // too-deep free foot slightly forward, instead of stretching a shin,
@@ -482,7 +501,7 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
   // away during moving reloads. Bind it to the same rigid femur as its pixels.
   // The service hand's pouch target belongs to the weapon frame: with a V188
   // rolled boot it keeps the flat-foot thigh, within a few pixels of the drawn one.
-  const pocketLeg = requestedFeet.far.rolledV188?.flatSoleV188 && !legs.far.clearanceAdjusted
+  const pocketLeg = (requestedFeet.far.rolledV188?.flatSoleV188 && !legs.far.clearanceAdjusted) || requestedFeet.far.airV188
     ? solveLeg(hips.far, requestedFeet.far.foot, s, f) : legs.far, pocketFraction = PLAYER_HUMAN_PROPORTIONS_V160.servicePouchThighFraction;
   const servicePouch = point(pocketLeg.hip.x + (pocketLeg.knee.x - pocketLeg.hip.x) * pocketFraction,
     pocketLeg.hip.y + (pocketLeg.knee.y - pocketLeg.hip.y) * pocketFraction);

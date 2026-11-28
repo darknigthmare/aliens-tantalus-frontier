@@ -53,6 +53,14 @@ export const PLAYER_MOTION_V188 = freeze({
     // cannot snap a boot; steady running stays below it.
     maximumRate: 12 },
   armSwing: { walk: 9, run: 14, elbowLiftWalk: 2, elbowLiftRun: 7 },
+  // Airborne legs (canonical pixels, before scale). The V129 jump folds both
+  // shins straight under the lowered jump torso (knees ~150°). With forward
+  // travel the legs split instead: the lead knee rises in front, the trailing
+  // leg stays long behind with the toe pointed, then both reach for the deck
+  // while falling. Feet never go below the hitbox bottom.
+  airborne: { speedReference: 200, backwardTravel: .3, reachMargin: .94, deckMargin: 1, blendIn: .18,
+    rise: { leadForward: 30, leadClearance: 26, trailBack: 58, trailClearance: 24, trailToe: .45 },
+    fall: { leadForward: 20, leadClearance: 8, trailBack: 24, trailClearance: 10, trailToe: .1 } },
   forwardResponse: .08, maximumGap: .25, teleport: 160
 });
 const M = PLAYER_MOTION_V188;
@@ -72,7 +80,7 @@ function spring(position, velocity, target, frequency, damping, seconds) {
 const neutral = (actor, time, context) => ({ schema: 188, context, time,
   x: finite(actor.x), y: finite(actor.y), vx: finite(actor.vx), vy: finite(actor.vy),
   facing: facingOf(actor), grounded: actor.grounded === true, crouching: Boolean(actor.crouching),
-  pitch: 0, pitchVelocity: 0, pack: 0, packVelocity: 0, turnAt: -Infinity,
+  pitch: 0, pitchVelocity: 0, pack: 0, packVelocity: 0, turnAt: -Infinity, airborneAt: actor.grounded === true ? null : time,
   breathPhase: 0, exertion: 0, forward: 1, acceleration: 0, roll: { near: 0, far: 0 }, reseeded: true });
 
 const cycle = value => (value % 1 + 1) % 1;
@@ -137,6 +145,7 @@ export function advancePlayerMotionStateV188(previous, actor, timeSeconds,
     before[side] + clamp(wantedRoll[side] - before[side], -limit, limit)]));
   return freeze({ schema: 188, context, time: timeSeconds, x: actor.x, y: actor.y, vx, vy, facing, grounded, crouching,
     pitch, pitchVelocity, pack, packVelocity, turnAt: facing !== prior.facing ? timeSeconds : prior.turnAt,
+    airborneAt: grounded ? null : prior.grounded ? timeSeconds : prior.airborneAt ?? timeSeconds,
     breathPhase, exertion, forward, acceleration, roll, reseeded: false });
 }
 
@@ -170,6 +179,39 @@ export function rollPlayerFootV188(foot, roll, facing = 1) {
     pivot.y + sin * (p.x - pivot.x) + cos * (p.y - pivot.y));
   return { ...foot, ankle: turn(foot.ankle), sole: turn(foot.sole), heel: turn(foot.heel), toe: turn(foot.toe),
     flatSoleV188: point(foot.sole.x, foot.sole.y), rollV188: roll, pivotV188: roll > 0 ? 'toe' : 'heel' };
+}
+
+/** Airborne sole targets for the drawn legs. `base` holds the V129 targets
+ * ({ sole, clearance, forward, angle } per side, canonical pixels), which the
+ * service pouch and every non-presented consumer keep using. Travel in the
+ * facing direction blends them towards a split stride; a standing or backward
+ * jump keeps (most of) the V129 tuck. Returns world soles and foot angles. */
+export function playerAirborneFeetV188(state, { hips, floor, scale = 1, facing = 1, vx = 0, base, legReach } = {}) {
+  if (state?.schema !== 188 || !validPoint(hips?.near) || !validPoint(hips?.far) || !Number.isFinite(floor) || !base) return null;
+  const A = M.airborne, f = facing < 0 ? -1 : 1, s = finite(scale, 1);
+  const forward = Math.sign(finite(vx)) === f ? 1 : A.backwardTravel;
+  // Eased in from take-off (simulation time): the push-off leg leaves the deck
+  // instead of jumping straight to the split.
+  const since = Number.isFinite(state.airborneAt) ? finite(state.time) - state.airborneAt : A.blendIn;
+  const h = smoothHumanStepV136(Math.abs(finite(vx)) / A.speedReference) * forward * smoothHumanStepV136(since / A.blendIn);
+  const fall = clamp(base.extension), R = A.rise, F = A.fall, at = (key) => R[key] + (F[key] - R[key]) * fall;
+  const toward = (from, to) => from + (to - from) * h;
+  const wanted = {
+    near: { forward: toward(base.near.forward, at('leadForward')), clearance: toward(base.near.clearance, at('leadClearance')),
+      angle: base.near.angle },
+    far: { forward: toward(base.far.forward, -at('trailBack')), clearance: toward(base.far.clearance, at('trailClearance')),
+      angle: toward(base.far.angle, at('trailToe')) }
+  };
+  const out = {};
+  for (const side of ['near', 'far']) {
+    const w = wanted[side], hip = hips[side];
+    let dx = f * w.forward * s, y = floor - Math.max(A.deckMargin, w.clearance) * s;
+    // Stay inside the leg's reach: shorten the horizontal part, never the drop.
+    const limit = finite(legReach, Infinity) * A.reachMargin, dy = y - hip.y;
+    if (Math.hypot(dx, dy) > limit && limit > Math.abs(dy)) dx = Math.sign(dx) * Math.sqrt(limit * limit - dy * dy);
+    out[side] = { sole: point(hip.x + dx, y), angle: w.angle };
+  }
+  return { ...out, split: h };
 }
 
 /** Channels for one drawn body, from the observed state and the solved legs. */

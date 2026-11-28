@@ -282,6 +282,50 @@ test('landing, braking and breathing move the spine in the expected direction an
   assert.ok(idle.every(f => f.state.pitch === 0), 'idle spine is otherwise still');
 });
 
+test('airborne legs: a running jump splits into a stride, eased in from take-off, never below the hitbox', () => {
+  const script = move => [[.3, {}], [.5, { move }], [.75, { move, jump: true }], [.3, { move }]];
+  const thigh = (leg, f) => Math.atan2(f * (leg.knee.x - leg.hip.x), leg.knee.y - leg.hip.y) * 180 / Math.PI;
+  const flexion = leg => { const a = { x: leg.knee.x - leg.hip.x, y: leg.knee.y - leg.hip.y }, b = { x: leg.ankle.x - leg.knee.x, y: leg.ankle.y - leg.knee.y };
+    return Math.acos(Math.max(-1, Math.min(1, (a.x * b.x + a.y * b.y) / Math.hypot(a.x, a.y) / Math.hypot(b.x, b.y)))) * 180 / Math.PI; };
+  const report = {};
+  for (const move of [1, -1]) {
+    const legacy = simulate(script(move), { motion: false, facing: move }), moved = simulate(script(move), { facing: move });
+    let trail = Infinity, lead = -Infinity, air = 0, step = 0;
+    for (let n = 0; n < moved.length; n++) {
+      const { actor, rig } = moved[n], f = actor.facing, floor = actor.y + actor.h;
+      // The service pouch and the weapon frame keep the V129 legs (also covered above, per weapon).
+      assert.equal(JSON.stringify(rig.bodyRig.pouch), JSON.stringify(legacy[n].rig.bodyRig.pouch));
+      if (actor.grounded) continue;
+      air++;
+      for (const side of ['near', 'far']) {
+        const leg = rig.legs[side];
+        assert.equal(leg.reachClamped, false);
+        assert.ok(Math.max(leg.sole.y, leg.heel.y, leg.toe.y) <= floor - rig.bodyRig.scale + 1e-6, 'airborne boot above the hitbox bottom');
+        assert.ok(flexion(leg) <= 150, `airborne knee ${flexion(leg)}`);
+      }
+      trail = Math.min(trail, thigh(rig.legs.far, f)); lead = Math.max(lead, thigh(rig.legs.near, f));
+      const prior = moved[n - 1];
+      if (!prior.actor.grounded && prior.base.frame === moved[n].base.frame) for (const side of ['near', 'far']) for (const joint of ['knee', 'ankle']) {
+        // Relative to the hip: a joint never jumps inside one airborne torso frame.
+        const now = rig.legs[side], old = prior.rig.legs[side];
+        step = Math.max(step, Math.hypot(now[joint].x - now.hip.x - (old[joint].x - old.hip.x), now[joint].y - now.hip.y - (old[joint].y - old.hip.y)));
+      }
+      // Take-off frame: identical to V129, the split is eased in afterwards.
+      if (prior.actor.grounded) assert.equal(JSON.stringify(rig.legs), JSON.stringify(legacy[n].rig.legs));
+    }
+    assert.ok(air > 30, `${air} airborne frames`);
+    assert.ok(trail < -15, `trailing thigh behind the hip (${trail}°)`);
+    assert.ok(lead > 60, `lead knee driven forward (${lead}°)`);
+    assert.ok(step < 4, `airborne joint step ${step} px/frame`);
+    report[move] = { trail, lead, step };
+  }
+  // A standing jump keeps the V129 tuck exactly.
+  const still = simulate([[.3, {}], [.75, { jump: true }]]), stillLegacy = simulate([[.3, {}], [.75, { jump: true }]], { motion: false });
+  for (let n = 0; n < still.length; n++) if (!still[n].actor.grounded)
+    assert.equal(JSON.stringify(still[n].rig.legs), JSON.stringify(stillLegacy[n].rig.legs));
+  assert.ok(Math.abs(report[1].trail - report[-1].trail) < 1e-6, 'mirrored');
+});
+
 test('ankle roll helper: zero mid-stance, continuous at toe-off and heel strike, pivot fixed', () => {
   assert.equal(playerFootRollV188({ swinging: false, stance: .4 }), 0);
   const toeOff = playerFootRollV188({ swinging: false, stance: 1 }), release = playerFootRollV188({ swinging: true, swing: 0 });
