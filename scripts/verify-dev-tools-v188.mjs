@@ -437,3 +437,33 @@ test('range tuning: the [PROPOSÉ] table is applied to the catalogue, matches th
   assert.equal(report.squad.steps.find(step => step.label === 'order move (no marker)').applied, false);
   assert.match(text, /\[PROPOSÉ\]/); assert.match(text, /rien ici ne certifie une fidélité « 1:1 »/);
 });
+
+test('finish pass (owner decision of 2026-11-28): every finish derived from its base; the M56 stays the ceiling of hand-held weapons, measured', async () => {
+  const { WEAPON_FINISH_BONUS_V188, WEAPON_CEILING_EXEMPT_V188, WEAPON_CEILING_ID_V188, WEAPON_FINISH_CEILING_CAP_V188 } = await import('../src/content-core-v50.js');
+  const { createDefaultSave, getProcurementQuote } = await import('../src/save.js');
+  const report = JSON.parse(readFileSync(new URL('../docs/development/stand-de-tir-reglages-v188.json', import.meta.url), 'utf8'));
+  const text = readFileSync(new URL('../docs/development/STAND_DE_TIR_REGLAGES_V188.md', import.meta.url), 'utf8');
+  assert.deepEqual({ ...WEAPON_FINISH_BONUS_V188 }, { Field: .05, Veteran: .1, Prototype: .15 });
+  assert.equal(WEAPONS.filter(weapon => weapon.finishV188).length, 106);
+  for (const [index, weapon] of WEAPONS.entries()) {
+    if (index < 40 || index >= 146) { assert.equal(weapon.finishV188, undefined, weapon.id); continue; }
+    const base = WEAPONS[index % 40]; assert.equal(weapon.finishV188.baseId, base.id);
+    for (const field of ['fireRate', 'magazine', 'reload', 'penetration']) assert.equal(weapon[field], base[field], `${weapon.id}.${field}`);
+    const derived = Math.round(base.damage * (1 + WEAPON_FINISH_BONUS_V188[weapon.mark])), cap = WEAPON_FINISH_CEILING_CAP_V188[weapon.id];
+    assert.equal(weapon.damage, Number.isFinite(cap) ? Math.min(derived, cap) : derived, weapon.id);
+  }
+  const pass = report.finishesV188; assert.equal(pass.status, 'PROPOSÉ');
+  assert.deepEqual(pass.rows.map(row => row.id), WEAPONS.map(weapon => weapon.id), 'every catalogue weapon measured, ids and order kept');
+  const ceiling = pass.rows.find(row => row.id === WEAPON_CEILING_ID_V188).after;
+  assert.equal(pass.ceiling.sustainedDps, ceiling.sustainedDps);
+  const save = createDefaultSave();
+  for (const row of pass.rows) {
+    const weapon = WEAPONS.find(entry => entry.id === row.id);
+    assert.ok(row.after, `${row.id} measured`); assert.equal(row.after.damage, weapon.damage, `${row.id}: measured with its current damage`);
+    assert.equal(row.handHeld, !WEAPON_CEILING_EXEMPT_V188(weapon));
+    if (row.handHeld) assert.ok(row.after.sustainedDps <= ceiling.sustainedDps && row.after.burstDps <= ceiling.burstDps, `${row.id}: ${row.after.sustainedDps} / ${row.after.burstDps}`);
+    assert.equal(row.price.after, getProcurementQuote(save, 'weapon', weapon).credits, `${row.id}: price follows the stats`);
+    if (row.finish) { assert.ok(row.before, `${row.id}: measured before`); assert.ok(text.includes(`\`${row.id}\``), `the report lists ${row.id}`); }
+  }
+  assert.match(text, /## Finitions dérivées du modèle de base/);
+});

@@ -274,7 +274,10 @@ export const WEAPON_CEILING_ID_V188 = 'weapon-005-m56-smartgun';
 export const WEAPON_CEILING_EXEMPT_V188 = weapon => ['smart', 'flame', 'explosive', 'sentry'].includes(weapon?.family)
   || /smart ?gun|minigun|autocannon|heavy (?:pulse|assault)|incinerator|flamethrower|launcher|sadar|rpg|plasma discharger/i.test(String(weapon?.name || ''));
 /** Damage caps of the hand-held finishes that would otherwise exceed the M56 smartgun (measured). */
-export const WEAPON_FINISH_CEILING_CAP_V188 = Object.freeze({});
+export const WEAPON_FINISH_CEILING_CAP_V188 = Object.freeze({
+  // Derived 79 / 74 / 35 measured 271.4 / 262.7 / 263.6 of sustained DPS against 261.2 for the M56 in the same pass.
+  'weapon-114-sonic-harpoon-veteran': 74, 'weapon-119-cryo-lance-veteran': 71, 'weapon-137-f44aa-pulse-rifle-prototype': 33
+});
 const finishDerivedV188 = (weapon, index, catalogue) => {
   const bonus = index >= 40 && index < 146 ? WEAPON_FINISH_BONUS_V188[weapon.mark] : undefined;
   if (!Number.isFinite(bonus)) return weapon;

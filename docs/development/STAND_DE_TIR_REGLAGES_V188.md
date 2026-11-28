@@ -173,6 +173,128 @@ Constats :
 
 ## Questions
 
-- **Q-RT-1 [PRODUCTION].** Finitions (Field, Veteran, Prototype) : leurs caractéristiques sont tirées au hasard et dépassent souvent le modèle de base (M41A — Field : 60 dégâts pour 20). Les dériver du modèle de base (par exemple ±10 à 20 % selon la finition) ?
+- **Q-RT-1 [PRODUCTION].** Finitions (Field, Veteran, Prototype) : leurs caractéristiques sont tirées au hasard et dépassent souvent le modèle de base (M41A — Field : 60 dégâts pour 20). Les dériver du modèle de base (par exemple ±10 à 20 % selon la finition) ? **Décidé le 2026-11-28 : dérivées, +5 / +10 / +15 % (section suivante).**
 - **Q-RT-2 [PRODUCTION].** Armes faibles par nature (aiguillon, zip gun, pistolet laser, pistolet de cow-boy) : les laisser sous la norme ou les relever ?
-- **Q-RT-3 [PLUS TARD].** Plafond : garder le M56 Smartgun comme arme tenue la plus puissante ?
+- **Q-RT-3 [PLUS TARD].** Plafond : garder le M56 Smartgun comme arme tenue la plus puissante ? **Décidé le 2026-11-28 : oui ; seules les armes lourdes, les lanceurs et les lance-flammes peuvent le dépasser.**
+
+## Finitions dérivées du modèle de base — passe du 28 novembre 2026
+
+Décision du propriétaire du 2026-11-28 (réponse à Q-RT-1 et Q-RT-3). Valeurs **[PROPOSÉ]** ; mesures complètes et ligne par arme : `finishesV188` dans [`stand-de-tir-reglages-v188.json`](stand-de-tir-reglages-v188.json).
+
+- **Règle.** Une finition Field, Veteran ou Prototype prend toutes les caractéristiques de combat de son modèle de base, après le réglage du stand (cadence, chargeur, rechargement, pénétration) ; ses dégâts valent ceux du modèle **+5 %**, **+10 %** ou **+15 %** (arrondis). Code : `WEAPON_FINISH_BONUS_V188` et l'étape `finishDerivedV188`, après `rangeTunedV188` (`src/content-core-v50.js`). Identifiants, noms, rareté et autres champs inchangés ; les armes des lots B et C restent dans le tableau `WEAPONS`, avant les deux étapes ; rien n'est écrit dans une sauvegarde.
+- **Plafond.** Le M56 Smartgun reste le plafond des armes tenues. Seules les armes lourdes, les lanceurs et les lance-flammes (`WEAPON_CEILING_EXEMPT_V188` : familles smart, flame, explosive, sentry et noms d'armes lourdes) peuvent le dépasser. M56 dans cette passe : **261,23** de DPS soutenu, **275,74** en rafale (268,48 et 290,25 au relevé du 23 : écart de répétition d'environ 3 %). Trois finitions dérivées le dépassaient et sont plafonnées (`WEAPON_FINISH_CEILING_CAP_V188`) : Sonic Harpoon — Veteran 79 → **74** de dégâts (271,44 → 252,27), Cryo Lance — Veteran 74 → **71** (262,74 → 251,24), F44AA — Prototype 35 → **33** (263,63 → 243,96). Arme tenue la plus forte après la passe : `weapon-074-sonic-harpoon-field` (259,94 soutenu) ; en rafale : `weapon-128-m39-submachine-gun-prototype` (264,62).
+- **Avant.** 13 finitions dépassaient le M56 en DPS soutenu, dont 10 armes tenues (M41A — Field : 388,57 pour 84,64 au modèle de base). **Après : aucune arme tenue au-dessus du M56.**
+- **Effet mesuré sur le guerrier blindé.** Le blindage retire une part fixe par impact : +5 % de dégâts donnent plus de +5 % de DPS. Rapport au modèle de base (DPS soutenu) : Field 1,04 / 1,06 / 1,13 (min / médiane / max) ; Veteran 1,03 / 1,12 / 1,2 ; Prototype 1,11 / 1,18 / 1,27. Toutes les finitions tuent le guerrier en moins de 5 s.
+- **Modèles de base et ajouts.** Les 283 armes sont remesurées (113 + 64 modèles de base et ajouts des lots B et C, 106 finitions) ; aucun modèle de base ni ajout tenu ne dépasse le M56 ; les 64 ajouts n'avaient pas de relevé de départ et sont mesurés avant et après (aucun changement de leurs valeurs).
+- **Prix d'armurerie.** La règle existante (`getProcurementQuote`, `src/save.js` : dégâts, chargeur, pénétration, rareté) n'est pas modifiée ; les finitions prenant le chargeur et la pénétration de leur modèle, **62** prix montent (au total +11380 crédits), **42** baissent (-7190 crédits), 2 restent égaux. Question LD-5.
+
+| Finition | Modèle | Dégâts avant → après | Cadence avant → après | Chargeur avant → après | DPS soutenu avant → après | TTK guerrier avant → après | Prix avant → après |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `weapon-041-m41a-pulse-rifle-field` | `weapon-001-m41a-pulse-rifle` (+5 %) | 60 → 21 | 7,7 → 7,7 | 99 → 99 | 388,57 → 93,94 | 0,27 s → 1,35 s | 850 → 540 |
+| `weapon-042-m41a2-pulse-rifle-field` | `weapon-002-m41a2-pulse-rifle` (+5 %) | 57 → 43 | 11,3 → 3,3 | 5 → 18 | 122,02 → 104,43 | 0,2 s → 1,01 s | 850 → 750 |
+| `weapon-043-m4a3-service-pistol-field` | `weapon-003-m4a3-service-pistol` (+5 %) | 47 → 37 | 12,6 → 4,6 | 22 → 35 | 245,8 → 124,84 | 0,27 s → 0,91 s | 1120 → 1030 |
+| `weapon-044-vp70-combat-pistol-field` | `weapon-004-vp70-combat-pistol` (+5 %) | 27 → 37 | 2,9 → 5,9 | 39 → 52 | 53,3 → 153,65 | 2,49 s → 0,74 s | 740 → 860 |
+| `weapon-045-m56-smartgun-field` | `weapon-005-m56-smartgun` (+5 %) | 27 → 54 | 4,2 → 7,2 | 56 → 69 | 74,9 → 279,23 | 1,83 s → 0,34 s | 840 → 1120 |
+| `weapon-046-m240-incinerator-unit-field` | `weapon-006-m240-incinerator-unit` (+5 %) | 15 → 62 | 5,5 → 8,5 | 73 → 86 | 24 → 180,5 | 5,07 s → 0,25 s | 440 → 840 |
+| `weapon-047-m37a2-pump-shotgun-field` | `weapon-007-m37a2-pump-shotgun` (+5 %) | 49 → 60 | 6,8 → 9,8 | 90 → 4 | 8 → 54,94 | non tué en 20 s → 1,42 s | 980 → 880 |
+| `weapon-048-m39-submachine-gun-field` | `weapon-008-m39-submachine-gun` (+5 %) | 26 → 32 | 8,1 → 11,1 | 8 → 21 | 47,49 → 123,02 | 0,97 s → 0,5 s | 810 → 920 |
+| `weapon-049-m42a-scope-rifle-field` | `weapon-009-m42a-scope-rifle` (+5 %) | 55 → 66 | 9,4 → 2 | 25 → 38 | 312,07 → 115,62 | 0,27 s → 1,01 s | 960 → 1090 |
+| `weapon-050-m6b-rocket-launcher-field` | `weapon-010-m6b-rocket-launcher` (+5 %) | 150 → 158 | 10,7 → 2,7 | 42 → 55 | 16,48 → 72,74 | 8,36 s → 0 s | 1940 → 2040 |
+| `weapon-051-m83-sadar-field` | `weapon-011-m83-sadar` (+5 %) | 165 → 173 | 12 → 4 | 59 → 72 | 7,68 → 80,08 | non tué en 20 s → 0 s | 1610 → 1700 |
+| `weapon-052-m5-rpg-field` | `weapon-012-m5-rpg` (+5 %) | 180 → 189 | 2,3 → 5,3 | 76 → 89 | 4,14 → 58,6 | non tué en 20 s → 0 s | 2220 → 2340 |
+| `weapon-053-m94-impact-grenade-field` | `weapon-013-m94-impact-grenade` (+5 %) | 48 → 50 | 3,6 → 6,6 | 93 → 7 | 125,67 → 99,12 | 0,93 s → 0,88 s | 1350 → 1110 |
+| `weapon-054-m40-hedp-grenade-field` | `weapon-014-m40-hedp-grenade` (+5 %) | 29 → 68 | 4,9 → 7,9 | 11 → 24 | 17,35 → 54,81 | 6,83 s → 1,56 s | 690 → 1080 |
+| `weapon-055-ua-571-c-sentry-gun-field` | `weapon-015-ua-571-c-sentry-gun` (+5 %) | 28 → 46 | 6,2 → 9,2 | 28 → 41 | 94,99 → 262,1 | 1,02 s → 0,39 s | 780 → 980 |
+| `weapon-056-heavy-pulse-rifle-field` | `weapon-016-heavy-pulse-rifle` (+5 %) | 38 → 32 | 7,5 → 10,5 | 45 → 58 | 203,7 → 230,16 | 0,58 s → 0,47 s | 570 → 550 |
+| `weapon-057-f44aa-pulse-rifle-field` | `weapon-017-f44aa-pulse-rifle` (+5 %) | 34 → 32 | 8,8 → 11,8 | 62 → 75 | 202,18 → 234,13 | 0,64 s → 0,51 s | 770 → 780 |
+| `weapon-058-type-88-heavy-assault-rifle-field` | `weapon-018-type-88-heavy-assault-rifle` (+5 %) | 54 → 48 | 10,1 → 2,1 | 79 → 92 | 458,1 → 79,62 | 0,23 s → 1,52 s | 1390 → 1350 |
+| `weapon-059-ak-4047-pulse-rifle-field` | `weapon-019-ak-4047-pulse-rifle` (+5 %) | 54 → 48 | 11,4 → 3,4 | 96 → 10 | 442,83 → 86,26 | 0,18 s → 0,91 s | 1110 → 860 |
+| `weapon-060-es-4-electroshock-pistol-field` | `weapon-020-es-4-electroshock-pistol` (+5 %) | 72 → 29 | 12,7 → 4,7 | 14 → 27 | 155,26 → 66,7 | 0,42 s → 1,16 s | 1160 → 790 |
+| `weapon-061-357-magnum-revolver-field` | `weapon-021-357-magnum-revolver` (+5 %) | 53 → 30 | 3 → 6 | 31 → 44 | 97,09 → 76,34 | 1,07 s → 1,8 s | 660 → 500 |
+| `weapon-062-bolt-gun-field` | `weapon-022-bolt-gun` (+5 %) | 26 → 40 | 4,3 → 7,3 | 48 → 61 | 68,27 → 121,94 | 1,82 s → 1,08 s | 650 → 820 |
+| `weapon-063-compound-bow-field` | `weapon-023-compound-bow` (+5 %) | 57 → 51 | 5,6 → 8,6 | 65 → 78 | 65,08 → 57,08 | 1,57 s → 2,31 s | 1380 → 1340 |
+| `weapon-064-harpoon-gun-field` | `weapon-024-harpoon-gun` (+5 %) | 34 → 48 | 6,9 → 9,9 | 82 → 95 | 98,94 → 152,6 | 1,29 s → 0,79 s | 900 → 1060 |
+| `weapon-065-plasma-rifle-field` | `weapon-025-plasma-rifle` (+5 %) | 28 → 38 | 8,2 → 11,2 | 99 → 13 | 67,62 → 103,04 | 0,85 s → 0,41 s | 950 → 840 |
+| `weapon-066-combi-stick-field` | `weapon-026-combi-stick` (+5 %) | 65 → 43 | 9,5 → 12,5 | 17 → 30 | 121,12 → 67,8 | 1,02 s → 2,02 s | 730 → 580 |
+| `weapon-067-smart-disc-field` | `weapon-027-smart-disc` (+5 %) | 49 → 30 | 10,8 → 2,8 | 34 → 47 | 53,2 → 27,87 | 2,29 s → 4,58 s | 840 → 690 |
+| `weapon-068-wrist-blades-field` | `weapon-028-wrist-blades` (+5 %) | 64 → 59 | 12,1 → 4,1 | 51 → 64 | 118,95 → 99,8 | 1,03 s → 1,04 s | 1420 → 1400 |
+| `weapon-069-cutting-torch-field` | `weapon-029-cutting-torch` (+5 %) | 65 → 43 | 2,4 → 5,4 | 68 → 81 | 83,85 → 50,85 | 1,33 s → 2,72 s | 1150 → 980 |
+| `weapon-070-maintenance-jack-field` | `weapon-030-maintenance-jack` (+5 %) | 54 → 82 | 3,7 → 6,7 | 85 → 98 | 97,28 → 145,8 | 1,5 s → 0,54 s | 1150 → 1440 |
+| `weapon-071-fire-axe-field` | `weapon-031-fire-axe` (+5 %) | 48 → 48 | 5 → 8 | 3 → 16 | 84,28 → 77,8 | 1,5 s → 1,55 s | 560 → 590 |
+| `weapon-072-combat-knife-field` | `weapon-032-combat-knife` (+5 %) | 42 → 53 | 6,3 → 9,3 | 20 → 33 | 71,28 → 87,8 | 2 s → 1,53 s | 740 → 880 |
+| `weapon-073-stun-baton-field` | `weapon-033-stun-baton` (+5 %) | 44 → 76 | 7,6 → 10,6 | 37 → 50 | 52,35 → 100,35 | 2,02 s → 1,38 s | 1130 → 1570 |
+| `weapon-074-sonic-harpoon-field` | `weapon-034-sonic-harpoon` (+5 %) | 44 → 76 | 8,9 → 11,9 | 54 → 67 | 137,27 → 259,94 | 0,75 s → 0,54 s | 930 → 1250 |
+| `weapon-075-neuro-link-disruptor-field` | `weapon-035-neuro-link-disruptor` (+5 %) | 70 → 78 | 10,2 → 2,2 | 71 → 84 | 215,13 → 157,17 | 0,4 s → 0,47 s | 1270 → 1370 |
+| `weapon-076-ripper-acid-projector-field` | `weapon-036-ripper-acid-projector` (+5 %) | 27 → 63 | 11,5 → 3,5 | 88 → 2 | 150,28 → 43,41 | 0,85 s → 3,5 s | 570 → 680 |
+| `weapon-077-reef-caster-field` | `weapon-037-reef-caster` (+5 %) | 19 → 33 | 12,8 → 4,8 | 6 → 19 | 60,66 → 117,72 | 2,03 s → 0,91 s | 480 → 650 |
+| `weapon-078-foundry-nailgun-field` | `weapon-038-foundry-nailgun` (+5 %) | 37 → 56 | 3,1 → 6,1 | 23 → 36 | 86,43 → 183,27 | 1,38 s → 0,54 s | 990 → 1280 |
+| `weapon-079-cryo-lance-field` | `weapon-039-cryo-lance` (+5 %) | 63 → 70 | 4,4 → 4 | 40 → 53 | 239,75 → 247,4 | 0,48 s → 0,54 s | 1070 → 1160 |
+| `weapon-080-pathogen-containment-projector-field` | `weapon-040-pathogen-containment-projector` (+5 %) | 34 → 32 | 5,7 → 8,7 | 57 → 70 | 151,62 → 163,24 | 0,79 s → 0,84 s | 910 → 920 |
+| `weapon-081-m41a-pulse-rifle-veteran` | `weapon-001-m41a-pulse-rifle` (+10 %) | 61 → 22 | 7,7 → 7,7 | 99 → 99 | 387,27 → 101,27 | 0,27 s → 1,23 s | 860 → 550 |
+| `weapon-082-m41a2-pulse-rifle-veteran` | `weapon-002-m41a2-pulse-rifle` (+10 %) | 50 → 45 | 8,3 → 3,3 | 91 → 18 | 299,64 → 110,43 | 0,4 s → 0,99 s | 990 → 770 |
+| `weapon-083-m4a3-service-pistol-veteran` | `weapon-003-m4a3-service-pistol` (+10 %) | 30 → 39 | 9,6 → 4,6 | 9 → 35 | 65,43 → 133,51 | 0,76 s → 0,91 s | 860 → 1060 |
+| `weapon-084-vp70-combat-pistol-veteran` | `weapon-004-vp70-combat-pistol` (+10 %) | 56 → 39 | 10,9 → 5,9 | 26 → 52 | 231,08 → 159,18 | 0,22 s → 0,76 s | 970 → 880 |
+| `weapon-085-m56-smartgun-veteran` | `weapon-005-m56-smartgun` (+10 %) | 34 → 56 | 12,2 → 7,2 | 43 → 69 | 234,42 → 291,23 | 0,48 s → 0,3 s | 870 → 1140 |
+| `weapon-086-m240-incinerator-unit-veteran` | `weapon-006-m240-incinerator-unit` (+10 %) | 26 → 65 | 2,5 → 8,5 | 60 → 86 | 60,5 → 190,5 | 0,79 s → 0,24 s | 500 → 870 |
+| `weapon-087-m37a2-pump-shotgun-veteran` | `weapon-007-m37a2-pump-shotgun` (+10 %) | 22 → 63 | 3,8 → 9,8 | 77 → 4 | 8 → 58,15 | non tué en 20 s → 1,35 s | 680 → 910 |
+| `weapon-088-m39-submachine-gun-veteran` | `weapon-008-m39-submachine-gun` (+10 %) | 35 → 33 | 5,1 → 11,1 | 94 → 21 | 129,58 → 128,18 | 1,03 s → 0,51 s | 1190 → 940 |
+| `weapon-089-m42a-scope-rifle-veteran` | `weapon-009-m42a-scope-rifle` (+10 %) | 68 → 69 | 6,4 → 2 | 12 → 38 | 249,21 → 121,62 | 0,37 s → 1,03 s | 1050 → 1120 |
+| `weapon-090-m6b-rocket-launcher-veteran` | `weapon-010-m6b-rocket-launcher` (+10 %) | 150 → 165 | 7,7 → 2,7 | 29 → 55 | 29,69 → 76,16 | 4,11 s → 0 s | 1910 → 2110 |
+| `weapon-091-m83-sadar-veteran` | `weapon-011-m83-sadar` (+10 %) | 165 → 182 | 9 → 4 | 46 → 72 | 9,15 → 84,48 | 19,4 s → 0 s | 1590 → 1770 |
+| `weapon-092-m5-rpg-veteran` | `weapon-012-m5-rpg` (+10 %) | 180 → 198 | 10,3 → 5,3 | 63 → 89 | 9,03 → 61,54 | 17,43 s → 0 s | 2190 → 2430 |
+| `weapon-093-m94-impact-grenade-veteran` | `weapon-013-m94-impact-grenade` (+10 %) | 29 → 53 | 11,6 → 6,6 | 80 → 7 | 63,92 → 99,34 | 2,14 s → 0,9 s | 1070 → 1150 |
+| `weapon-094-m40-hedp-grenade-veteran` | `weapon-014-m40-hedp-grenade` (+10 %) | 58 → 72 | 12,9 → 7,9 | 97 → 24 | 45,16 → 58,52 | 2,3 s → 1,49 s | 1150 → 1110 |
+| `weapon-095-ua-571-c-sentry-gun-veteran` | `weapon-015-ua-571-c-sentry-gun` (+10 %) | 53 → 48 | 3,2 → 9,2 | 15 → 41 | 113,39 → 275,77 | 1,02 s → 0,4 s | 980 → 1000 |
+| `weapon-096-heavy-pulse-rifle-veteran` | `weapon-016-heavy-pulse-rifle` (+10 %) | 35 → 33 | 4,5 → 10,5 | 32 → 58 | 111,71 → 239,83 | 1,21 s → 0,51 s | 520 → 550 |
+| `weapon-097-f44aa-pulse-rifle-veteran` | `weapon-017-f44aa-pulse-rifle` (+10 %) | 69 → 33 | 5,8 → 11,8 | 49 → 75 | 314,18 → 243,96 | 0,4 s → 0,55 s | 1070 → 790 |
+| `weapon-098-type-88-heavy-assault-rifle-veteran` | `weapon-018-type-88-heavy-assault-rifle` (+10 %) | 71 → 51 | 7,1 → 2,1 | 66 → 92 | 387,33 → 85,62 | 0,34 s → 1,52 s | 1560 → 1390 |
+| `weapon-099-ak-4047-pulse-rifle-veteran` | `weapon-019-ak-4047-pulse-rifle` (+10 %) | 25 → 51 | 8,4 → 3,4 | 83 → 10 | 123,27 → 92,75 | 1,16 s → 0,91 s | 820 → 890 |
+| `weapon-100-es-4-electroshock-pistol-veteran` | `weapon-020-es-4-electroshock-pistol` (+10 %) | 33 → 31 | 9,7 → 4,7 | 1 → 27 | 9,18 → 76,62 | 12,51 s → 1,17 s | 770 → 810 |
+| `weapon-101-357-magnum-revolver-veteran` | `weapon-021-357-magnum-revolver` (+10 %) | 64 → 32 | 11 → 6 | 18 → 44 | 241,84 → 83,34 | 0,23 s → 0,81 s | 720 → 520 |
+| `weapon-102-bolt-gun-veteran` | `weapon-022-bolt-gun` (+10 %) | 69 → 42 | 12,3 → 7,3 | 35 → 61 | 243,24 → 129,6 | 0,5 s → 1,07 s | 1040 → 840 |
+| `weapon-103-compound-bow-veteran` | `weapon-023-compound-bow` (+10 %) | 56 → 54 | 2,6 → 8,6 | 52 → 78 | 63,75 → 61,08 | 1,52 s → 1,55 s | 1330 → 1380 |
+| `weapon-104-harpoon-gun-veteran` | `weapon-024-harpoon-gun` (+10 %) | 33 → 51 | 3,9 → 9,9 | 69 → 95 | 90,97 → 164,1 | 1,42 s → 0,81 s | 860 → 1080 |
+| `weapon-105-plasma-rifle-veteran` | `weapon-025-plasma-rifle` (+10 %) | 33 → 40 | 5,2 → 11,2 | 86 → 13 | 87,21 → 109,38 | 0,83 s → 0,34 s | 960 → 860 |
+| `weapon-106-combi-stick-veteran` | `weapon-026-combi-stick` (+10 %) | 16 → 45 | 6,5 → 12,5 | 4 → 30 | 14,95 → 71,8 | 9,41 s → 1,55 s | 310 → 590 |
+| `weapon-107-smart-disc-veteran` | `weapon-027-smart-disc` (+10 %) | 66 → 32 | 7,8 → 2,8 | 21 → 47 | 75,87 → 30,53 | 1,51 s → 3,77 s | 980 → 710 |
+| `weapon-108-wrist-blades-veteran` | `weapon-028-wrist-blades` (+10 %) | 65 → 62 | 9,1 → 4,1 | 38 → 64 | 121,12 → 105,8 | 1,04 s → 1,04 s | 1400 → 1440 |
+| `weapon-109-cutting-torch-veteran` | `weapon-029-cutting-torch` (+10 %) | 66 → 45 | 10,4 → 5,4 | 55 → 81 | 94,83 → 53,85 | 1,35 s → 2,04 s | 1130 → 1000 |
+| `weapon-110-maintenance-jack-veteran` | `weapon-030-maintenance-jack` (+10 %) | 51 → 86 | 11,7 → 6,7 | 72 → 98 | 90,78 → 153,8 | 1,52 s → 0,54 s | 1100 → 1480 |
+| `weapon-111-fire-axe-veteran` | `weapon-031-fire-axe` (+10 %) | 57 → 51 | 2 → 8 | 89 → 16 | 103,78 → 83,8 | 1,02 s → 1,55 s | 810 → 610 |
+| `weapon-112-combat-knife-veteran` | `weapon-032-combat-knife` (+10 %) | 45 → 55 | 3,3 → 9,3 | 7 → 33 | 77,78 → 91,8 | 1,54 s → 1,03 s | 740 → 900 |
+| `weapon-113-stun-baton-veteran` | `weapon-033-stun-baton` (+10 %) | 57 → 79 | 4,6 → 10,6 | 24 → 50 | 79,83 → 104,85 | 1,36 s → 0,71 s | 1250 → 1610 |
+| `weapon-114-sonic-harpoon-veteran` (plafonnée) | `weapon-034-sonic-harpoon` (+10 %) | 75 → 74 | 5,9 → 11,9 | 41 → 67 | 256,1 → 252,27 | 0,54 s → 0,54 s | 1180 → 1230 |
+| `weapon-115-neuro-link-disruptor-veteran` | `weapon-035-neuro-link-disruptor` (+10 %) | 47 → 81 | 7,2 → 2,2 | 58 → 84 | 131,54 → 163,67 | 0,62 s → 0,47 s | 1030 → 1400 |
+| `weapon-116-ripper-acid-projector-veteran` | `weapon-036-ripper-acid-projector` (+10 %) | 66 → 66 | 8,5 → 3,5 | 75 → 2 | 377,78 → 45,41 | 0,37 s → 3,23 s | 850 → 710 |
+| `weapon-117-reef-caster-veteran` | `weapon-037-reef-caster` (+10 %) | 40 → 34 | 9,8 → 4,8 | 92 → 19 | 226,11 → 121,39 | 0,51 s → 0,93 s | 900 → 660 |
+| `weapon-118-foundry-nailgun-veteran` | `weapon-038-foundry-nailgun` (+10 %) | 52 → 58 | 11,1 → 6,1 | 10 → 36 | 131,43 → 190,94 | 0,75 s → 0,54 s | 1140 → 1300 |
+| `weapon-119-cryo-lance-veteran` (plafonnée) | `weapon-039-cryo-lance` (+10 %) | 48 → 71 | 12,4 → 4 | 27 → 53 | 191,43 → 251,24 | 0,58 s → 0,52 s | 900 → 1170 |
+| `weapon-120-pathogen-containment-projector-veteran` | `weapon-040-pathogen-containment-projector` (+10 %) | 39 → 33 | 2,7 → 8,7 | 44 → 70 | 93,44 → 169,24 | 1,15 s → 0,67 s | 920 → 930 |
+| `weapon-121-m41a-pulse-rifle-prototype` | `weapon-001-m41a-pulse-rifle` (+15 %) | 46 → 23 | 7,7 → 7,7 | 99 → 99 | 277,27 → 108,61 | 0,41 s → 1,21 s | 740 → 560 |
+| `weapon-122-m41a2-pulse-rifle-prototype` | `weapon-002-m41a2-pulse-rifle` (+15 %) | 27 → 47 | 5,3 → 3,3 | 78 → 18 | 90,92 → 116,43 | 1,46 s → 0,98 s | 740 → 780 |
+| `weapon-123-m4a3-service-pistol-prototype` | `weapon-003-m4a3-service-pistol` (+15 %) | 57 → 40 | 6,6 → 4,6 | 95 → 35 | 284,72 → 137,84 | 0,35 s → 0,92 s | 1470 → 1070 |
+| `weapon-124-vp70-combat-pistol-prototype` | `weapon-004-vp70-combat-pistol` (+15 %) | 41 → 40 | 7,9 → 5,9 | 13 → 52 | 125,77 → 164,35 | 0,53 s → 0,74 s | 800 → 880 |
+| `weapon-125-m56-smartgun-prototype` | `weapon-005-m56-smartgun` (+15 %) | 69 → 59 | 9,2 → 7,2 | 30 → 69 | 430,77 → 309,23 | 0,25 s → 0,34 s | 1170 → 1160 |
+| `weapon-126-m240-incinerator-unit-prototype` | `weapon-006-m240-incinerator-unit` (+15 %) | 25 → 68 | 10,5 → 8,5 | 47 → 86 | 57,17 → 200,5 | 0,86 s → 0,27 s | 470 → 890 |
+| `weapon-127-m37a2-pump-shotgun-prototype` | `weapon-007-m37a2-pump-shotgun` (+15 %) | 51 → 66 | 11,8 → 9,8 | 64 → 4 | 8 → 61,48 | non tué en 20 s → 0,98 s | 940 → 940 |
+| `weapon-128-m39-submachine-gun-prototype` | `weapon-008-m39-submachine-gun` (+15 %) | 36 → 35 | 2,1 → 11,1 | 81 → 21 | 60,26 → 138,52 | 1,94 s → 0,47 s | 1160 → 960 |
+| `weapon-129-m42a-scope-rifle-prototype` | `weapon-009-m42a-scope-rifle` (+15 %) | 61 → 72 | 3,4 → 2 | 98 → 38 | 176,03 → 127,62 | 0,6 s → 1,01 s | 1180 → 1150 |
+| `weapon-130-m6b-rocket-launcher-prototype` | `weapon-010-m6b-rocket-launcher` (+15 %) | 150 → 173 | 4,7 → 2,7 | 16 → 55 | 19,42 → 80,08 | 6,2 s → 0 s | 1880 → 2180 |
+| `weapon-131-m83-sadar-prototype` | `weapon-011-m83-sadar` (+15 %) | 165 → 190 | 6 → 4 | 33 → 72 | 8,66 → 88,39 | 19,49 s → 0 s | 1560 → 1840 |
+| `weapon-132-m5-rpg-prototype` | `weapon-012-m5-rpg` (+15 %) | 180 → 207 | 7,3 → 5,3 | 50 → 89 | 13,92 → 64,47 | 10,38 s → 0 s | 2160 → 2520 |
+| `weapon-133-m94-impact-grenade-prototype` | `weapon-013-m94-impact-grenade` (+15 %) | 30 → 55 | 8,6 → 6,6 | 67 → 7 | 67,17 → 111,31 | 1,86 s → 0,88 s | 1040 → 1170 |
+| `weapon-134-m40-hedp-grenade-prototype` | `weapon-014-m40-hedp-grenade` (+15 %) | 35 → 75 | 9,9 → 7,9 | 84 → 24 | 23,06 → 61,59 | 4,58 s → 1,54 s | 910 → 1140 |
+| `weapon-135-ua-571-c-sentry-gun-prototype` | `weapon-015-ua-571-c-sentry-gun` (+15 %) | 46 → 51 | 11,2 → 9,2 | 2 → 41 | 12,79 → 296,27 | non tué en 20 s → 0,4 s | 890 → 1030 |
+| `weapon-136-heavy-pulse-rifle-prototype` | `weapon-016-heavy-pulse-rifle` (+15 %) | 16 → 35 | 12,5 → 10,5 | 19 → 58 | 41,65 → 259,16 | 1,6 s → 0,51 s | 340 → 570 |
+| `weapon-137-f44aa-pulse-rifle-prototype` (plafonnée) | `weapon-017-f44aa-pulse-rifle` (+15 %) | 64 → 33 | 2,8 → 11,8 | 36 → 75 | 148,83 → 243,96 | 0,77 s → 0,51 s | 990 → 790 |
+| `weapon-138-type-88-heavy-assault-rifle-prototype` | `weapon-018-type-88-heavy-assault-rifle` (+15 %) | 72 → 53 | 4,1 → 2,1 | 53 → 92 | 244,6 → 89,62 | 0,52 s → 1,52 s | 1530 → 1410 |
+| `weapon-139-ak-4047-pulse-rifle-prototype` | `weapon-019-ak-4047-pulse-rifle` (+15 %) | 68 → 53 | 5,4 → 3,4 | 70 → 10 | 299,05 → 97,09 | 0,4 s → 0,91 s | 1180 → 910 |
+| `weapon-140-es-4-electroshock-pistol-prototype` | `weapon-020-es-4-electroshock-pistol` (+15 %) | 30 → 32 | 6,7 → 4,7 | 87 → 27 | 77,71 → 75,2 | 1,12 s → 1,18 s | 940 → 820 |
+| `weapon-141-357-magnum-revolver-prototype` | `weapon-021-357-magnum-revolver` (+15 %) | 43 → 33 | 8 → 6 | 5 → 44 | 133,44 → 86,84 | 0,38 s → 0,81 s | 530 → 530 |
+| `weapon-142-bolt-gun-prototype` | `weapon-022-bolt-gun` (+15 %) | 40 → 44 | 9,3 → 7,3 | 22 → 61 | 116,64 → 137,27 | 1,05 s → 0,81 s | 730 → 860 |
+| `weapon-143-compound-bow-prototype` | `weapon-023-compound-bow` (+15 %) | 71 → 56 | 10,6 → 8,6 | 39 → 78 | 83,75 → 63,75 | 1,56 s → 1,56 s | 1470 → 1410 |
+| `weapon-144-harpoon-gun-prototype` | `weapon-024-harpoon-gun` (+15 %) | 24 → 53 | 11,9 → 9,9 | 56 → 95 | 60,61 → 171,77 | 2,09 s → 0,81 s | 750 → 1100 |
+| `weapon-145-plasma-rifle-prototype` | `weapon-025-plasma-rifle` (+15 %) | 74 → 41 | 2,2 → 11,2 | 73 → 13 | 148,5 → 112,54 | 0,48 s → 0,31 s | 1310 → 870 |
+| `weapon-146-combi-stick-prototype` | `weapon-026-combi-stick` (+15 %) | 23 → 47 | 3,5 → 12,5 | 90 → 30 | 30,12 → 75,8 | 4,49 s → 1,55 s | 540 → 610 |
+
+Limites : une cible (guerrier, 137 PV, blindage 26) à une distance par arme ; une mesure par arme, le M56 mesuré deux fois dans la passe (261,23 les deux fois) ; le plafond est jugé sur le DPS soutenu et la rafale de ce même relevé.

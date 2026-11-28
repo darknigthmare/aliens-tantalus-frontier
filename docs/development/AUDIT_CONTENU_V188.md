@@ -860,3 +860,19 @@ Détail : `docs/development/PLAYER_MOTION_V188.md`. Décisions du propriétaire 
 Vérifié : suite Node `verify-player-motion-v188.mjs` (14 tests), capture Chromium sur le lanceur de développement (58 contrôles, stockage isolé, injections déclarées dans le script), planches complémentaires regardées (deux sens, tenue utilitaire, échelle, salle en profondeur du hub). Aucun gain de performance annoncé : +0,04 à +0,07 ms par opérateur et par image mesuré en Node selon la charge, non mesurable sur l'image complète.
 
 Décisions du 2026-11-28 vérifiées : `verify-player-posture-v188.mjs` (5 tests : accroupi/relevé, tir depuis le repos, saut, mouvement réduit, déterminisme), `verify-squad-motion-rig-v188.mjs` (5 tests : interrupteur, rig actif, équivalence de l'ancien rendu coupé, mouvement réduit, réglage Options), capture Chromium `scripts/qa-posture-squad-v188.mjs` (9 contrôles, lanceur de développement, escouade de recrues injectée). Temps d'image de la même scène (3 recrues) : médianes 28,1 ms avant, 26,9 ms après, écart inférieur au bruit ; dessin de l'escouade seule 0,06 → 1,07 ms.
+
+## Combat de la campagne, lot D : Acte I, quatre castes, finitions d'armes (2026-11-28)
+
+Détail : bible §56.23 ; décisions et questions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « lot D ») ; armes : `docs/development/STAND_DE_TIR_REGLAGES_V188.md`. Valeurs **[PROPOSÉ]**. Aucune image produite.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| Acte I : entrées arrière et horde | Directeur de horde admis pour QZ-17 seul : vagues de 5 (Horreur ×0,5), rythmées par le directeur de tension, hors grâce, hors rayon de 900 px de l'insertion, hors cale, jamais pendant une scène écrite ; une patrouille écrite éveillée peut passer par la porte arrière ouverte (pont d'habitation) ; reprise : taille de vague sauvegardée et validée | Autres chapitres `special-*` inchangés ; horde absente d'une partie sur cinq (LD-4) ; mesure en partie réelle complète non faite |
+| Boiler | Giclée d'acide au contact (autres marines à 130 px) et à la mort ; cherche les groupes | Flaque d'acide, art de l'éclatement |
+| Praetorian | Garde de la Reine (laisse de 420 px), charge annoncée arrêtée par murs et portes, frappe sentinelles, pièges et barrières posés, griffe brèches de siège et soudures ×3 | Portes soudées de l'opération de survie V70 |
+| « Rampant » (lignées Lurker) | Plafond pour chacun, chute alignée et frappe à l'atterrissage, conduits V62, embuscade au sol | Correspondance du nom à confirmer (LD-1) ; aucun art de pose au plafond (dessin retourné existant) |
+| « Chasseur » (lignées Stalker) | Évite le regard, recule, contourne par conduit, avance quand même après 6 s sans détour, fonce dans le dos, coup dans le dos ×1,3 | Pas de caste documentée de la franchise (LD-2) |
+| Corrections trouvées | Ennemi tombé du plafond reposé au sol (la couche des castes restait coupée) ; pas de caste sur un sol de dalles contiguës | — |
+| Finitions d'armes | Dérivées du modèle de base (+5 / +10 / +15 %) ; 283 armes remesurées ; plus aucune arme tenue au-dessus du M56 (trois finitions plafonnées) ; prix : 62 hausses, 42 baisses | Smartgun et ses finitions au-dessus du modèle (LD-3) ; prix (LD-5) ; une seule cible |
+
+Vérifications : `scripts/verify-combat-castes-v188.mjs`, `scripts/verify-combat-squad-v188.mjs`, `scripts/verify-dev-tools-v188.mjs` ; QA Chromium `scripts/qa-combat-campaign-v188.mjs <sortie> lot-d` (12/12 : stand de tir, Acte I) ; mesures `scripts/qa-range-measure-v188.mjs`.
