@@ -1,3 +1,4 @@
+import { getXenoTrialsCurrentStageV239 } from './xeno-trials-stage-links-v239.js';
 import { getXenoTrialsArtV96 } from './xeno-trials-data-v96.js';
 import { XENO_TRIALS_ARENA_V105, XENO_TRIALS_CONTACT_GAP_V105, getXenoTrialsBodyBoundsV105 } from './xeno-trials-geometry-v105.js';
 import { getXenoTrialsIsolationFixtureV211, getXenoTrialsMeasuredContactFinisherV211,
@@ -72,8 +73,8 @@ export function getXenoTrialsFinisherGaitV212(fighter, images, includeV197 = fal
 /** The verdict remains at its native root. The optional scene can reach one
  * pre-existing floor device along a measured, unobstructed ground segment. */
 export function getXenoTrialsIsolationApproachV212(match, attacker, target, images) {
-  const stageId = match.config.stageId;
-  if (match.result.stageId !== stageId) return null;
+  const stageId = getXenoTrialsCurrentStageV239(match);
+  if (match.result.stageId !== match.config.stageId) return null;
   const source = getXenoTrialsBodyBoundsV105(attacker), body = getXenoTrialsBodyBoundsV105(target);
   const direction = Math.sign(target.x - attacker.x);
   if (!direction || attacker.facing !== direction) return null;

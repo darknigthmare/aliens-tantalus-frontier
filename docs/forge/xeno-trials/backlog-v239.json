@@ -126,7 +126,7 @@
         "scripts/verify-xeno-trials-pad-bindings-v235.mjs",
         "src/xeno-trials-input-buffer-v239.js"
       ],
-      "remaining": "Le tampon frontal V239 et ses raccordements passent les contrôles de pressions brèves, maintiens, accords, réarmement et frontières pause/menu/focus sur deux opérateurs. Le relâchement pointerup hors bouton et le recentrage de la caméra sont couverts par doubles hôte. Les distributions, parcours navigateur et appareils physiques restent des preuves distinctes ; autres dispositions et accessibilité exhaustive restent ouvertes.",
+      "remaining": "Le tampon frontal V239 et ses raccordements passent les contrôles de pressions brèves, maintiens, accords, réarmement et frontières pause/menu/focus sur deux opérateurs. Le relâchement pointerup hors bouton et le recentrage de la caméra sont couverts par doubles hôte. Les distributions, parcours navigateur et appareils physiques restent des preuves distinctes ; autres dispositions et accessibilité exhaustive restent ouvertes. Le diagnostic frontal est exposé séparément par getInputStateV239(), sans mutation du snapshot de combat après verdict.",
       "acceptance": "Aucune commande conservée après pause, changement de côté, débranchement ou reprise ; aucune dépense pour refus.",
       "historicalValidationIds": [
         "XT234-BINDINGS-NODE",
@@ -138,7 +138,7 @@
       ],
       "currentValidationIds": [
         "XT239-DOCUMENTARY",
-        "XT239-NATIVE-SCOPED-SUITES"
+        "XT239-C1-NATIVE-SCOPED-SUITES"
       ]
     },
     {
@@ -341,7 +341,7 @@
       ],
       "currentValidationIds": [
         "XT239-DOCUMENTARY",
-        "XT239-NATIVE-SCOPED-SUITES"
+        "XT239-C1-NATIVE-SCOPED-SUITES"
       ]
     },
     {
@@ -571,12 +571,20 @@
       "status": "enCours",
       "disposition": "adaptée",
       "runtimeEvidence": [
-        "src/xeno-trials-finishers-v207.js"
+        "src/xeno-trials-finishers-v207.js",
+        "src/xeno-trials-finishers-v208.js",
+        "src/xeno-trials-finishers-v209.js",
+        "src/xeno-trials-finishers-v210.js",
+        "src/xeno-trials-finishers-v211.js",
+        "src/xeno-trials-finishers-v212.js",
+        "src/xeno-trials-finishers-v221.js",
+        "src/xeno-trials-finishers-v222.js"
       ],
-      "remaining": "Les séquences peintes et contacts dédiés restent partiels ; une neutralisation de repli n’est pas une scène exclusive.",
+      "remaining": "C1 relie huit couches de finitions à la fixture réelle du secteur courant après transit, en préservant configuration, verdict et provenance d’origine. Les voyages natifs et projections ont des preuves distinctes ; scènes peintes, contacts et variantes dédiés restent partiels.",
       "acceptance": "Uniquement après résultat terminal ; pas de vainqueur fictif, redimensionnement caché ou modification du règlement.",
       "currentValidationIds": [
-        "XT239-DOCUMENTARY"
+        "XT239-DOCUMENTARY",
+        "XT239-C1-NATIVE-SCOPED-SUITES"
       ],
       "historicalValidationIds": []
     },
@@ -770,13 +778,21 @@
         "src/xeno-trials-engine-v96.js",
         "src/xeno-trials-transit-art-v239.js",
         "assets/openai/xeno-trials-v239/architecture/mire-transit-frame.png",
-        "src/xeno-trials-scale-v110.js"
+        "src/xeno-trials-scale-v110.js",
+        "src/xeno-trials-finishers-v207.js",
+        "src/xeno-trials-finishers-v208.js",
+        "src/xeno-trials-finishers-v209.js",
+        "src/xeno-trials-finishers-v210.js",
+        "src/xeno-trials-finishers-v211.js",
+        "src/xeno-trials-finishers-v212.js",
+        "src/xeno-trials-finishers-v221.js",
+        "src/xeno-trials-finishers-v222.js"
       ],
-      "remaining": "Premier lien original MIRE Confinement/Soute intégré dans le moteur en duel libre local, opt-in sans assistances ni Clash : marche réelle des deux corps, silhouettes natives complètes (queues comprises), double interaction fraîche, transit borné et arrivée réciproque. Les contrôles natifs ne remplacent pas les parcours sur distributions, UI/relecture/rechargement, tous les autres graphes franchise et modes restant ouverts.",
+      "remaining": "Premier lien original MIRE Confinement/Soute intégré dans le moteur en duel libre local, opt-in sans assistances ni Clash : marche réelle des deux corps, silhouettes natives complètes (queues comprises), double interaction fraîche, transit borné et arrivée réciproque. Les contrôles natifs ne remplacent pas les parcours sur distributions, UI/relecture/rechargement, tous les autres graphes franchise et modes restant ouverts. C1 résout les balises et fixtures de finition dans le secteur réellement courant ; la configuration, le verdict et leur provenance d’origine restent immuables. Les autres parcours de finition et graphes restent ouverts.",
       "acceptance": "Destination chargée, arrivée dégagée, état/chrono/combo conservés, KO/double déclenchement/reprise testés.",
       "currentValidationIds": [
         "XT239-DOCUMENTARY",
-        "XT239-NATIVE-SCOPED-SUITES"
+        "XT239-C1-NATIVE-SCOPED-SUITES"
       ],
       "historicalValidationIds": []
     },
@@ -998,7 +1014,7 @@
       "acceptance": "Arrivée/action/sortie/récupération, coups/KO, dépense exacte, budget unique et nettoyage par propriétaire vérifiés.",
       "currentValidationIds": [
         "XT239-DOCUMENTARY",
-        "XT239-NATIVE-SCOPED-SUITES"
+        "XT239-C1-NATIVE-SCOPED-SUITES"
       ],
       "historicalValidationIds": []
     },
@@ -86115,8 +86131,8 @@
       "reportedBy": "/root/release_v239",
       "scopeAllRequirements": true,
       "execution": "python /workspace/tantalus-inventory/reprise-v239/audit/check-docs-v239.py",
-      "checks": 12357,
-      "markdownLinks": 10,
+      "checks": 12374,
+      "markdownLinks": 11,
       "externalSourceHashes": 3,
       "sourceObjectsUnchanged": 6,
       "scope": "Source structures, immutable source objects, mappings, runtime paths and route/roster identity only; no gameplay/browser/build/freeze acceptance.",
@@ -86125,41 +86141,54 @@
       "sourceProofPath": "/workspace/tantalus-inventory/reprise-v239/audit/documentary-check.json"
     },
     {
-      "id": "XT239-NATIVE-SCOPED-SUITES",
-      "kind": "focused-native-source-suites",
+      "id": "XT239-C1-NATIVE-SCOPED-SUITES",
+      "kind": "grouped-native-source-tests",
       "status": "passed-source-only",
       "reportedBy": "/root",
       "requirementIds": [
         "XT-P0-INPUT",
         "XT-P0-UI",
         "XT-P1-STAGE-LINKS",
+        "XT-P1-FINISHERS",
         "XT-P2-ASSISTS"
       ],
-      "newCases": 140,
+      "newCases": 146,
       "suiteCases": {
         "inputBuffer": 64,
-        "runtime": 19,
-        "stageLinks": 22,
+        "runtime": 20,
+        "stageLinks": 27,
         "assistCounterplay": 16,
         "transitArt": 8,
         "ui": 11
       },
-      "singleGroupedExecution": false,
+      "singleGroupedExecution": true,
       "historicalCasesNotAdded": true,
       "sourceHash": "4b694b2d7c7ec2b52cef09f8b54e0fa10d1f1d2e03bdf9fe06f8ee3660ad2da5",
       "nativeCoreModules": 134,
-      "scope": "Six scoped suites pass on stable source. Final full native/historical suites, committed packages, browser and publication remain separate. Focused reruns are never added to the final total.",
-      "sourceProofPath": "/workspace/tantalus-inventory/reprise-v239/input/integration-pointer-final-tests.log",
-      "sourceProofSha256": "b5ae2476eb5e260941f153b07cbce7f0c6012fb13a19fc660b2caa8681ac7d17",
-      "inputAndRuntimeCasesInThisLog": 83,
-      "uiCasesReportedByRoot": 11,
+      "scope": "One grouped run of six source suites passes146newcases on stable C1code. Earlier focused/historical subgroups are not added. C0 acceptance is not transferred. Full committed C1 native/history runs, packages, browser and publication remain separate.",
       "fixtures": [
         "DOM/RAF/Canvas/images/clock host doubles",
         "Initial signed assist positions and gauges; one reserve low-HP fixture",
-        "Detached malformed geometry/proof rejection fixtures"
+        "Detached malformed geometry/proof rejection fixtures",
+        "Detached finisher projections are distinct from the two true-spawn destination journeys",
+        "Declared one-HP exhibition configurations for two true-spawn destination-finisher journeys; no mid-match HP injection"
       ],
+      "sourceProofPath": "/workspace/tantalus-inventory/reprise-v239/audit/c1-current-focused.log",
+      "inputAndRuntimeNewCases": 84,
+      "includedHistoricalCasesInInputLog": 31,
+      "finisherProofPath": "/workspace/tantalus-inventory/reprise-v239/assists/c1-public-focused.tap",
+      "finisherFocusedCases": 167,
+      "stageCasesIncludedInFinisherFocus": 27,
+      "otherHistoricalCasesIncludedInFinisherFocus": 140,
+      "canonicalNativeCoreUnchangedFromC0": true,
+      "coreEquivalenceProof": "/workspace/tantalus-inventory/reprise-v239/assists/c1-native-core-equivalence.json",
       "finalBuildAcceptanceClaim": false,
-      "browserAcceptanceClaim": false
+      "browserAcceptanceClaim": false,
+      "execution": "npm run test:trials:v239",
+      "checks": 146,
+      "sourceProofSha256": "3ec83d4e17b51b36a9f57492ba2a020f020d73f98b5a9177017df961f18fc6bf",
+      "includedHistoricalCasesInGroupedRun": 0,
+      "inputLegacyFocusedLog": "/workspace/tantalus-inventory/reprise-v239/input/c1-public-native-tests.log"
     }
   ],
   "statistics": {
@@ -86486,15 +86515,11 @@
     "physicalDeviceCertification": false,
     "physicalGamepadCertification": false,
     "targetedResultsAreNotAdditive": true,
-    "currentV239Evidence": "140 nouveaux cas ciblés passent dans six suites sources : 64 commandes + 19 runtime + 22 passages + 16 contre-jeu + 8 sprite + 11 interface. Ces exécutions ne sont ni annoncées comme un groupe final ni additionnées aux futurs totaux. Le noyau 4b694b2d…ad2da5 couvre 134 modules. Vérifications complètes committées, distributions, navigateur, hors connexion et publication restent distincts.",
+    "currentV239Evidence": "Le groupe source C1 des six suites passe 146 nouveaux cas : 64 commandes + 20 runtime + 27 passages/finitions + 16 contre-jeu + 8 sprite + 11 interface. Ce sous-groupe ne s’ajoute pas au total des régressions complètes. Noyau 4b694b2d…ad2da5/134 inchangé ; C0 gameplay 3527/3528 (un échec) et historique246pass restent archivés sans transfert. Les preuves complètes committées, distributions, navigateur, hors connexion et publication restent distinctes.",
     "sourcePolicy": {
-      "status": "passed",
-      "scope": "Pre-freeze source admission only; not final build or frozen-byte acceptance.",
-      "files": 5033,
-      "assets": 1848,
-      "privateDocuments": 0,
-      "log": "/workspace/tantalus-inventory/reprise-v239/audit/source-check-pre-freeze.log",
-      "logSha256": "0128aa0b2d54302419101f5fcb16aa6ed676df5f36348bb5c9ad9e9aa6b9a902"
+      "status": "pending-current-C1-candidate",
+      "historicalC0ResultTransferred": false,
+      "scope": "The frozen C1 source check will be recorded separately after source freeze."
     },
     "nativeSourceHash": "4b694b2d7c7ec2b52cef09f8b54e0fa10d1f1d2e03bdf9fe06f8ee3660ad2da5",
     "nativeCoreModules": 134
@@ -87098,7 +87123,8 @@
     "historicalV237": "historicalV237.validations",
     "currentRevision": 239,
     "currentResultsTransferredFromPriorRevision": false,
-    "historicalV238": "historicalV238.validations"
+    "historicalV238": "historicalV238.validations",
+    "historicalC0V239": "historicalC0V239.validations"
   },
   "historicalV235": {
     "scope": "Historical V235 observations and published delivery; no result or closure transfers to current V236 bytes.",
@@ -89771,7 +89797,7 @@
       ],
       "validationIds": [
         "XT239-DOCUMENTARY",
-        "XT239-NATIVE-SCOPED-SUITES"
+        "XT239-C1-NATIVE-SCOPED-SUITES"
       ],
       "physicalDevicesCertified": false,
       "maximumEdgesPerSide": 64,
@@ -89779,7 +89805,10 @@
       "keyboardOwners": 2,
       "simulationStepHz": 120,
       "neutralReleaseBetweenTaps": true,
-      "frontendPointerReleaseOutsideButton": true
+      "frontendPointerReleaseOutsideButton": true,
+      "frontendDiagnosticPort": "getInputStateV239",
+      "frontendDiagnosticsInBattleSnapshot": false,
+      "postVerdictBattleSnapshotImmutable": true
     },
     {
       "id": "XT239-STAGE-LINKS",
@@ -89791,11 +89820,19 @@
         "src/xeno-trials-stage-links-v239.js",
         "src/xeno-trials-engine-v96.js",
         "src/xeno-trials-transit-art-v239.js",
-        "src/xeno-trials-scale-v110.js"
+        "src/xeno-trials-scale-v110.js",
+        "src/xeno-trials-finishers-v207.js",
+        "src/xeno-trials-finishers-v208.js",
+        "src/xeno-trials-finishers-v209.js",
+        "src/xeno-trials-finishers-v210.js",
+        "src/xeno-trials-finishers-v211.js",
+        "src/xeno-trials-finishers-v212.js",
+        "src/xeno-trials-finishers-v221.js",
+        "src/xeno-trials-finishers-v222.js"
       ],
       "validationIds": [
         "XT239-DOCUMENTARY",
-        "XT239-NATIVE-SCOPED-SUITES"
+        "XT239-C1-NATIVE-SCOPED-SUITES"
       ],
       "newArenas": 0,
       "canonExactApproval": false,
@@ -89817,7 +89854,10 @@
         -1800,
         1800
       ],
-      "completeBaseSilhouettesIncludingTails": true
+      "completeBaseSilhouettesIncludingTails": true,
+      "currentStageFinisherFixturesResolved": true,
+      "originConfigAndResultProvenancePreserved": true,
+      "finishersDisabledAfterTransit": false
     },
     {
       "id": "XT239-ASSIST-COUNTERPLAY",
@@ -89832,7 +89872,7 @@
       ],
       "validationIds": [
         "XT239-DOCUMENTARY",
-        "XT239-NATIVE-SCOPED-SUITES"
+        "XT239-C1-NATIVE-SCOPED-SUITES"
       ],
       "newRosterModels": 0,
       "recoveryTicks": 42,
@@ -89860,7 +89900,7 @@
       ],
       "validationIds": [
         "XT239-DOCUMENTARY",
-        "XT239-NATIVE-SCOPED-SUITES"
+        "XT239-C1-NATIVE-SCOPED-SUITES"
       ],
       "newCharacterDrawings": 0,
       "newPaintedCombatPhases": 0,
@@ -89883,44 +89923,144 @@
   ],
   "earlierV239TargetedEvidence": [
     {
-      "kind": "native-passages",
-      "cases": 22,
+      "kind": "c1-input-runtime-and-legacy",
+      "totalCases": 115,
+      "newInputCases": 64,
+      "newRuntimeCases": 20,
+      "includedHistoricalCases": 31,
       "status": "passed-source-only",
-      "log": "/workspace/tantalus-inventory/reprise-v239/stages/native.tap",
-      "notAdditiveToFinalGroup": true,
-      "scope": "True-spawn native walks both directions, reciprocal arrival, strict replay, legitimate damage/KO, lifecycle and negative fixtures; JSON test snapshot is not public UI restore. A live parry opening or outstanding absolute parry cooldown blocks passage; transit cannot accelerate its next admission."
+      "log": "/workspace/tantalus-inventory/reprise-v239/input/c1-public-native-tests.log",
+      "notAdditiveToFinalGroup": true
     },
     {
-      "kind": "native-assist-counterplay",
-      "newCases": 16,
-      "includedHistoricalCases": 34,
-      "totalCases": 50,
+      "kind": "c1-stage-finishers-and-replay",
+      "totalCases": 167,
+      "stageCases": 27,
+      "includedOtherHistoricalCases": 140,
       "status": "passed-source-only",
-      "log": "/workspace/tantalus-inventory/reprise-v239/assists/native-focused.tap",
+      "log": "/workspace/tantalus-inventory/reprise-v239/assists/c1-public-focused.tap",
       "notAdditiveToFinalGroup": true,
-      "fixtures": [
-        "Initial signed positions and full gauge",
-        "One initial reserve low-HP fixture",
-        "Malformed detached negative proofs"
-      ],
-      "scope": "Canonical replay separately earns gauge by12native light hits; two light/heavy fixtures and warrior replay show0active counter-contact damage. No blanket immunity from native caste effects."
-    },
-    {
-      "kind": "transit-art",
-      "cases": 8,
-      "status": "passed-source-only",
-      "log": "/workspace/tantalus-inventory/reprise-v239/art/node-transit-art-v239.log",
-      "logSha256": "26dd2d6a60dc44734047acd9eb3227a9bad6ba8a6aa448c5695421494d4b8b25",
-      "notAdditiveToFinalGroup": true,
-      "scope": "PNG hash/alpha/native-clearance dimensions, threshold anchoring and renderer host fixtures; isolated contact sheet is not gameplay."
-    },
-    {
-      "kind": "ui",
-      "cases": 11,
-      "status": "passed-source-only",
-      "reportedBy": "/root",
-      "notAdditiveToFinalGroup": true,
-      "scope": "Exhibition boundary, schema/replay and UI fixture checks; no browser or package acceptance."
+      "twoDestinationJourneysStartAtTrueSpawns": true,
+      "finisherProjectionFixturesAreNotAdditionalJourneys": true
     }
-  ]
+  ],
+  "historicalC0V239": {
+    "sourceCommit": "e57d2cbfd2ce71ae9e2d0740bbd6c2c2efdcc63e",
+    "published": false,
+    "validations": [
+      {
+        "id": "XT239-DOCUMENTARY",
+        "kind": "source-documentation-audit",
+        "status": "passed",
+        "reportedBy": "/root/release_v239",
+        "scopeAllRequirements": true,
+        "execution": "python /workspace/tantalus-inventory/reprise-v239/audit/check-docs-v239.py",
+        "checks": 12357,
+        "markdownLinks": 10,
+        "externalSourceHashes": 3,
+        "sourceObjectsUnchanged": 6,
+        "scope": "Source structures, immutable source objects, mappings, runtime paths and route/roster identity only; no gameplay/browser/build/freeze acceptance.",
+        "gameplayTestsRun": false,
+        "receiptFreezeExecuted": false,
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v239/audit/documentary-check.json"
+      },
+      {
+        "id": "XT239-NATIVE-SCOPED-SUITES",
+        "kind": "focused-native-source-suites",
+        "status": "passed-source-only",
+        "reportedBy": "/root",
+        "requirementIds": [
+          "XT-P0-INPUT",
+          "XT-P0-UI",
+          "XT-P1-STAGE-LINKS",
+          "XT-P2-ASSISTS"
+        ],
+        "newCases": 140,
+        "suiteCases": {
+          "inputBuffer": 64,
+          "runtime": 19,
+          "stageLinks": 22,
+          "assistCounterplay": 16,
+          "transitArt": 8,
+          "ui": 11
+        },
+        "singleGroupedExecution": false,
+        "historicalCasesNotAdded": true,
+        "sourceHash": "4b694b2d7c7ec2b52cef09f8b54e0fa10d1f1d2e03bdf9fe06f8ee3660ad2da5",
+        "nativeCoreModules": 134,
+        "scope": "Six scoped suites pass on stable source. Final full native/historical suites, committed packages, browser and publication remain separate. Focused reruns are never added to the final total.",
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v239/input/integration-pointer-final-tests.log",
+        "sourceProofSha256": "b5ae2476eb5e260941f153b07cbce7f0c6012fb13a19fc660b2caa8681ac7d17",
+        "inputAndRuntimeCasesInThisLog": 83,
+        "uiCasesReportedByRoot": 11,
+        "fixtures": [
+          "DOM/RAF/Canvas/images/clock host doubles",
+          "Initial signed assist positions and gauges; one reserve low-HP fixture",
+          "Detached malformed geometry/proof rejection fixtures"
+        ],
+        "finalBuildAcceptanceClaim": false,
+        "browserAcceptanceClaim": false
+      }
+    ],
+    "earlierV239TargetedEvidence": [
+      {
+        "kind": "native-passages",
+        "cases": 22,
+        "status": "passed-source-only",
+        "log": "/workspace/tantalus-inventory/reprise-v239/stages/native.tap",
+        "notAdditiveToFinalGroup": true,
+        "scope": "True-spawn native walks both directions, reciprocal arrival, strict replay, legitimate damage/KO, lifecycle and negative fixtures; JSON test snapshot is not public UI restore. A live parry opening or outstanding absolute parry cooldown blocks passage; transit cannot accelerate its next admission."
+      },
+      {
+        "kind": "native-assist-counterplay",
+        "newCases": 16,
+        "includedHistoricalCases": 34,
+        "totalCases": 50,
+        "status": "passed-source-only",
+        "log": "/workspace/tantalus-inventory/reprise-v239/assists/native-focused.tap",
+        "notAdditiveToFinalGroup": true,
+        "fixtures": [
+          "Initial signed positions and full gauge",
+          "One initial reserve low-HP fixture",
+          "Malformed detached negative proofs"
+        ],
+        "scope": "Canonical replay separately earns gauge by12native light hits; two light/heavy fixtures and warrior replay show0active counter-contact damage. No blanket immunity from native caste effects."
+      },
+      {
+        "kind": "transit-art",
+        "cases": 8,
+        "status": "passed-source-only",
+        "log": "/workspace/tantalus-inventory/reprise-v239/art/node-transit-art-v239.log",
+        "logSha256": "26dd2d6a60dc44734047acd9eb3227a9bad6ba8a6aa448c5695421494d4b8b25",
+        "notAdditiveToFinalGroup": true,
+        "scope": "PNG hash/alpha/native-clearance dimensions, threshold anchoring and renderer host fixtures; isolated contact sheet is not gameplay."
+      },
+      {
+        "kind": "ui",
+        "cases": 11,
+        "status": "passed-source-only",
+        "reportedBy": "/root",
+        "notAdditiveToFinalGroup": true,
+        "scope": "Exhibition boundary, schema/replay and UI fixture checks; no browser or package acceptance."
+      }
+    ],
+    "native": {
+      "tests": 3528,
+      "pass": 3527,
+      "fail": 1,
+      "failure": "Legacy V157 post-verdict battle snapshot included mutable frontend input diagnostics.",
+      "log": "/workspace/tantalus-inventory/reprise-v239/audit/c0/final-native.log",
+      "sha256": "552e429d8069870e8910861e340fade87136dfdb5cfe9f187e0aeafb2025c77a"
+    },
+    "history": {
+      "tests": 246,
+      "pass": 246,
+      "fail": 0,
+      "log": "/workspace/tantalus-inventory/reprise-v239/audit/c0/final-history.log",
+      "sha256": "7f5391db15a548f3d066d94cad7bc0c289994d84b24dedb82a3f55b93da1b6dc",
+      "finishedNaturally": true
+    },
+    "resultsTransferredToC1": false,
+    "scope": "Preserved candidate evidence only. C0 native run failed; its history success is not a C1 acceptance."
+  }
 }

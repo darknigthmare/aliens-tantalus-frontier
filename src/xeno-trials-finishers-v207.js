@@ -1,3 +1,4 @@
+import { getXenoTrialsCurrentStageV239 } from './xeno-trials-stage-links-v239.js';
 import { getXenoTrialsFighterV96 } from './xeno-trials-data-v96.js';
 import { getXenoTrialsFloorLockV207 } from './xeno-trials-capture-v163.js';
 import { hasXenoTrialsGrappleV153, isXenoTrialsGrappleTargetV153 } from './xeno-trials-grapple-v153.js';
@@ -27,7 +28,7 @@ function makeOffer(candidate, alternatives, phase = 'offered') {
 /** Optional displays share a post-verdict clock and use the terminal geometry. */
 export function createXenoTrialsFinisherV207(match, images, reducedMotion = false, neutralFallback = false, landing = null) {
   if (reducedMotion || match?.phase !== 'match-over' || match.hordeV180 || match.operationV188
-    || !match.result?.completed || match.result.winner !== 'player' || match.result.reason !== 'ko'
+    || !match.result?.completed || match.result.stageId !== match.config?.stageId || match.result.winner !== 'player' || match.result.reason !== 'ko'
     || match.result.matchId !== match.config?.matchId || match.result.durationTicks !== match.tick
     || match.fighters?.length !== 2) return null;
   const attacker = match.fighters.find(fighter => fighter.side === 'player');
@@ -57,7 +58,7 @@ export function createXenoTrialsFinisherV207(match, images, reducedMotion = fals
       if (!candidates.some(candidate => candidate.id === fallback.id)) candidates.push(fallback);
     }
     if (candidates.length === 1 && candidates[0].kind === 'seal') {
-      const crossScan = getXenoTrialsCrossScanV222(match, attacker, target, getXenoTrialsIsolationFixturesV211(match.config.stageId));
+      const crossScan = getXenoTrialsCrossScanV222(match, attacker, target, getXenoTrialsIsolationFixturesV211(getXenoTrialsCurrentStageV239(match)));
       if (crossScan) candidates.push(crossScan);
     }
   }

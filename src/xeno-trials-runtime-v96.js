@@ -354,7 +354,6 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     bossV186: hordeProtocol ? getXenoTrialsHordeBossViewV186(hordeProtocol, match.hordeV180, match.fighters) : null,
     defeatedViewsV186: hordeProtocol ? defeatedBodiesV186().map(ghost => ({ id: ghost.fighter.id,
       instanceId: ghost.fighter.instanceIdV180, cue: { ...ghost.cue }, opacity: ghost.opacity })) : [],
-    inputBufferV239: inputBufferV239.view(),
     paused: isPaused(), canSkipSequenceV212: canSkipSequence(), outroV155: outroV155 ? JSON.parse(JSON.stringify(outroV155)) : null,
     terminalV156: terminalV156 ? JSON.parse(JSON.stringify(terminalV156)) : null,
     tauntV156: tauntV156 ? JSON.parse(JSON.stringify(tauntV156)) : null,
@@ -1130,7 +1129,9 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       text(`MANCHE ${match.round}`, 500, 96, 12, '#b4c4d2', 'center');
     }
     if (stageLink) {
-      const line = stageLink.transit ? 'TRANSIT AUTORISÉ' : stageLink.cooldownTicks > 0 ? 'PRESSURISATION'
+      const line = match.phase === 'match-over' ? 'ÉVALUATION TERMINÉE' : isPaused() ? 'LIAISON SUSPENDUE'
+        : match.phase !== 'active' ? 'LIAISON EN ATTENTE'
+        : stageLink.transit ? 'TRANSIT AUTORISÉ' : stageLink.cooldownTicks > 0 ? 'PRESSURISATION'
         : stageLink.ready ? `BAIE DISPONIBLE · OPÉRATEURS ${Number(stageLink.approvals.player) + Number(stageLink.approvals.opponent)} / 2`
           : 'REJOINDRE LA BAIE DE TRANSIT';
       // Sector telemetry belongs to the game screen. Command bindings stay in
@@ -1732,6 +1733,9 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       clearInputs(); bindingsOverrideV234 = profile; localInputV232?.release('bindings-change'); return true;
     },
     getState() { return snapshot(); },
+    // Frontend queues have their own read-only diagnostic port. Rejected menu
+    // events may change admission without changing the combat snapshot.
+    getInputStateV239() { return inputBufferV239.view(); },
     setPracticeRecordingV209(active) {
       if (stopped || !acceptsControls() || !practiceV207?.recordingV209) return false;
       return active ? practiceV207.recordingV209.start() : practiceV207.recordingV209.stop();

@@ -1,3 +1,4 @@
+import { getXenoTrialsCurrentStageV239 } from './xeno-trials-stage-links-v239.js';
 import { XENO_TRIALS_ARENA_V105, XENO_TRIALS_CONTACT_GAP_V105, getXenoTrialsBodyBoundsV105 } from './xeno-trials-geometry-v105.js';
 import { getXenoTrialsRenderMetricsV110 } from './xeno-trials-scale-v110.js';
 import { getXenoTrialsFinisherFixturesV210 } from './xeno-trials-finishers-v210.js';
@@ -10,8 +11,8 @@ const { floor, left: arenaLeft, right: arenaRight } = XENO_TRIALS_ARENA_V105;
 /** A victor already on the perimeter moves out of the device's footprint.
  * The scenery responds after the approach, while both engine roots stay put. */
 export function getXenoTrialsFixtureWithdrawalV221(match, attacker, target, images) {
-  const stageId = match.config.stageId;
-  if (match.result.stageId !== stageId) return null;
+  const stageId = getXenoTrialsCurrentStageV239(match);
+  if (match.result.stageId !== match.config.stageId) return null;
   const fixtures = getXenoTrialsFinisherFixturesV210(stageId);
   if (!fixtures.length) return null;
   const direction = Math.sign(target.x - attacker.x);

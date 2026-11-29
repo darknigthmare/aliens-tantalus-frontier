@@ -1,3 +1,4 @@
+import { getXenoTrialsCurrentStageV239 } from './xeno-trials-stage-links-v239.js';
 import { getXenoTrialsArtV96, getXenoTrialsFighterV96, XENO_TRIALS_FIGHTERS_V96, XENO_TRIALS_STAGES_V96 } from './xeno-trials-data-v96.js';
 import { getXenoTrialsBodyBoundsV105, XENO_TRIALS_ARENA_V105 } from './xeno-trials-geometry-v105.js';
 import { getXenoTrialsGroundSupportLockV210 } from './xeno-trials-capture-v163.js';
@@ -89,8 +90,8 @@ export function getXenoTrialsMeasuredContactFinisherV211(attacker, target, image
 /** Safe control from the Bible's compatibility table. The scanner observes
  * the terminal position through either caster; it never poses either body. */
 export function getXenoTrialsNeutralFinishersV211(match, attacker, target) {
-  const stage = match.config.stageId;
-  if (match.result.stageId !== stage || !stages.has(stage) || !roster.has(attacker.id) || !roster.has(target.id)) return [];
+  const stage = getXenoTrialsCurrentStageV239(match);
+  if (match.result.stageId !== match.config.stageId || !stages.has(stage) || !roster.has(attacker.id) || !roster.has(target.id)) return [];
   const source = getXenoTrialsBodyBoundsV105(attacker), body = getXenoTrialsBodyBoundsV105(target);
   const lock = { neutral: true, target, attacker, left: body.left, right: body.right };
   const fin1 = { id: `${attacker.id}::fin1`, kind: 'seal', timing: sealTiming, lock };

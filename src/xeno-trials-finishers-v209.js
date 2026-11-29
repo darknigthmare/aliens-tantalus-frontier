@@ -1,3 +1,4 @@
+import { getXenoTrialsCurrentStageV239 } from './xeno-trials-stage-links-v239.js';
 import { getXenoTrialsFighterV96, getXenoTrialsArtV96 } from './xeno-trials-data-v96.js';
 import { getXenoTrialsCircuitLockV208, getXenoTrialsSupportLockV209 } from './xeno-trials-capture-v163.js';
 import { XENO_TRIALS_ARENA_V105 } from './xeno-trials-geometry-v105.js';
@@ -50,8 +51,8 @@ export const XENO_TRIALS_FINISHER_COPY_V209 = Object.freeze({
 export function getXenoTrialsExtendedFinisherV209(match, attacker, target, images) {
   const definition = getXenoTrialsFighterV96(attacker.id);
   if (hasXenoTrialsGrappleV153(definition)) {
-    const stageId = match.config.stageId;
-    if (match.result.stageId !== stageId) return null;
+    const stageId = getXenoTrialsCurrentStageV239(match);
+    if (match.result.stageId !== match.config.stageId) return null;
     for (const fixture of getXenoTrialsFinisherFixturesV209(stageId)) {
       const lock = getXenoTrialsCircuitLockV208(attacker, target, images, fixture);
       if (lock) return { id: 'prowler::fin2', kind: fixture.kind, timing: timings[fixture.kind], lock };

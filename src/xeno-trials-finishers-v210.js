@@ -1,3 +1,4 @@
+import { getXenoTrialsCurrentStageV239 } from './xeno-trials-stage-links-v239.js';
 import { getXenoTrialsFighterV96, getXenoTrialsArtV96 } from './xeno-trials-data-v96.js';
 import { getXenoTrialsGroundSupportLockV210, getXenoTrialsFixtureSupportLockV210 } from './xeno-trials-capture-v163.js';
 import { XENO_TRIALS_ARENA_V105 } from './xeno-trials-geometry-v105.js';
@@ -71,8 +72,8 @@ export const XENO_TRIALS_FINISHER_COPY_V210 = Object.freeze({
 export function getXenoTrialsExtendedFinisherV210(match, attacker, target, images) {
   const motion = motions.get(attacker.id);
   const support = groundContacts.get(attacker.id)?.[target.id];
-  const stage = match.config.stageId;
-  const station = match.result.stageId === stage && fixtures.get(stage);
+  const stage = getXenoTrialsCurrentStageV239(match);
+  const station = match.result.stageId === match.config.stageId ? fixtures.get(stage) : null;
   const eligibleStation = station?.actors.includes(attacker.id);
   if (!motion || !Number.isInteger(support) && !eligibleStation) return null;
   const definition = getXenoTrialsFighterV96(attacker.id);

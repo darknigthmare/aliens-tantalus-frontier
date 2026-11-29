@@ -1,3 +1,5 @@
+import { createXenoTrialsFinisherV207, activateXenoTrialsFinisherV207, advanceXenoTrialsFinisherV207, getXenoTrialsFinisherViewV207 } from '../src/xeno-trials-finishers-v207.js';
+import { getXenoTrialsIsolationFixturesV211, drawXenoTrialsNeutralFinisherV211 } from '../src/xeno-trials-finishers-v211.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHash } from 'node:crypto';
@@ -317,4 +319,105 @@ test('strict replay records and reloads the genuinely walked round trip without 
   assert.equal(player.getView().verified, true);
   assert.equal(player.getDigest(), hashXenoTrialsReplayStateV232(f.match));
   assert.equal(player.getState().stageLinksV239.passes, 2);
+});
+
+// V239 composition: fixture selection follows the physically reached sector;
+// verdict provenance remains the immutable original match stage.
+for (const origin of ['containment-deck', 'tantalus-cargo']) {
+  test(`native passage ${origin} reaches, defeats and activates the destination fixture without changing the verdict`, () => {
+    // Normal one-HP initial rule only; no later position, HP, gauge or result
+    // injection. Every walk, passage and KO comes from the public engine.
+    const f = fixture({ stageId: origin, roundsToWin: 1, rulesV119: { initialHp: 1, noSpecial: true } });
+    f.approach(); f.pass();
+    const destination = getXenoTrialsCurrentStageV239(f.match);
+    const destinationFixtures = getXenoTrialsIsolationFixturesV211(destination);
+    const anchor = destinationFixtures[0].x;
+    if (f.match.fighters[1].x > anchor) { f.walk(0, anchor - 260); f.walk(1, anchor - 20); }
+    else f.walk(1, anchor - 20);
+    let budget = 2400;
+    while (getXenoTrialsBodyGapV105(f.match.fighters[0], f.match.fighters[1], 1) > 6) {
+      assert.ok(budget-- > 0); f.step({ right: true });
+    }
+    while (f.match.phase === 'active') { assert.ok(budget-- > 0); f.step({ light: f.match.tick % 3 === 0 }); }
+    assert.equal(f.match.phase, 'match-over'); assert.equal(f.match.result.winner, 'player');
+    assert.equal(f.match.config.stageId, origin); assert.equal(f.match.result.stageId, origin);
+    const before = JSON.stringify(f.match);
+    const offer = createXenoTrialsFinisherV207(f.match, new Map(), false, true);
+    const candidate = [offer, ...offer.alternatives].find(value => value.lock.fixture);
+    assert.ok(candidate); assert.ok(destinationFixtures.includes(candidate.lock.fixture));
+    assert.ok(candidate.lock.fixture.id.startsWith(destination));
+    const activated = activateXenoTrialsFinisherV207(offer, candidate.id);
+    const held = advanceXenoTrialsFinisherV207(activated, activated.timing.approachMs + 1);
+    // Canvas command fixture validates draw coordinates, not browser pixels.
+    const ctx = new Proxy({ globalAlpha: 1 }, { get: (target, key) => key in target ? target[key] : () => {},
+      set: (target, key, value) => (target[key] = value, true) });
+    const effect = drawXenoTrialsNeutralFinisherV211(ctx, destination, getXenoTrialsFinisherViewV207(held), false);
+    assert.equal(effect.fixtureId, candidate.lock.fixture.id); assert.equal(effect.contact, true);
+    assert.equal(effect.left, candidate.lock.fixture.left); assert.equal(effect.right, candidate.lock.fixture.right);
+    assert.equal(JSON.stringify(f.match), before);
+  });
+}
+
+// Detached terminal projections below test admission/identity only. They are
+// explicitly not player journeys or earned combat receipts.
+function terminalFinisherProjectionV239(origin, destination, x, targetId = 'defender') {
+  const match = createXenoTrialsMatchV96(config({ stageId: origin, opponentId: targetId, roundsToWin: 1 }));
+  match.phase = 'match-over'; match.fighters[0].x = x - 190; match.fighters[0].facing = 1;
+  match.fighters[1].x = x; match.fighters[1].hp = 0;
+  match.stageLinksV239.currentStageId = destination; match.stageLinksV239.passes = 1;
+  match.result = { completed: true, winner: 'player', reason: 'ko', stageId: origin,
+    matchId: match.config.matchId, durationTicks: match.tick,
+    playerId: match.fighters[0].id, opponentId: match.fighters[1].id };
+  return match;
+}
+
+test('detached destination cross-scan projections use the exact visible fixture objects in both directions', () => {
+  const ctx = new Proxy({ globalAlpha: 1 }, { get: (target, key) => key in target ? target[key] : () => {},
+    set: (target, key, value) => (target[key] = value, true) });
+  for (const [origin, destination] of [['containment-deck', 'tantalus-cargo'], ['tantalus-cargo', 'containment-deck']]) {
+    let found = false;
+    for (let x = 450; x < 650 && !found; x++) {
+      const match = terminalFinisherProjectionV239(origin, destination, x);
+      const before = JSON.stringify(match);
+      const offer = createXenoTrialsFinisherV207(match, new Map(), false, true);
+      const crossScan = [offer, ...offer.alternatives].find(value => value.lock.crossScanV222);
+      if (!crossScan) continue;
+      const visible = getXenoTrialsIsolationFixturesV211(destination);
+      assert.ok(crossScan.lock.crossScanV222.fixtures.every(value => visible.includes(value)));
+      const playing = activateXenoTrialsFinisherV207(offer, crossScan.id);
+      const held = advanceXenoTrialsFinisherV207(playing, playing.timing.approachMs + 1);
+      const drawn = drawXenoTrialsNeutralFinisherV211(ctx, destination, getXenoTrialsFinisherViewV207(held), false);
+      assert.ok(drawn); assert.deepEqual(drawn.crossScanV222.fixtureIds, visible.map(value => value.id));
+      assert.equal(JSON.stringify(match), before); found = true;
+    }
+    assert.equal(found, true);
+  }
+});
+
+test('detached isolation projections select and draw the exact destination fixture in both directions', () => {
+  const ctx = new Proxy({ globalAlpha: 1 }, { get: (target, key) => key in target ? target[key] : () => {},
+    set: (target, key, value) => (target[key] = value, true) });
+  for (const [origin, destination] of [['containment-deck', 'tantalus-cargo'], ['tantalus-cargo', 'containment-deck']]) {
+    const match = terminalFinisherProjectionV239(origin, destination, 400, 'runner');
+    const before = JSON.stringify(match);
+    const offer = createXenoTrialsFinisherV207(match, new Map(), false, true);
+    const candidate = [offer, ...offer.alternatives].find(value => value.lock.fixture);
+    assert.ok(candidate); assert.ok(getXenoTrialsIsolationFixturesV211(destination).includes(candidate.lock.fixture));
+    const active = activateXenoTrialsFinisherV207(offer, candidate.id);
+    const held = advanceXenoTrialsFinisherV207(active, active.timing.approachMs + 1);
+    const drawn = drawXenoTrialsNeutralFinisherV211(ctx, destination, getXenoTrialsFinisherViewV207(held), false);
+    assert.ok(drawn); assert.equal(drawn.fixtureId, candidate.lock.fixture.id);
+    assert.equal(drawn.left, candidate.lock.fixture.left); assert.equal(drawn.right, candidate.lock.fixture.right);
+    assert.equal(JSON.stringify(match), before);
+  }
+});
+
+test('detached destination fixture admission preserves the original verdict-stage guard', () => {
+  const match = terminalFinisherProjectionV239('containment-deck', 'tantalus-cargo', 400, 'runner');
+  const valid = createXenoTrialsFinisherV207(match, new Map(), false, true);
+  assert.ok(valid.alternatives.some(candidate => candidate.lock.fixture?.id.startsWith('tantalus-cargo')));
+  // Negative tampering fixture only: borrowing the destination as provenance
+  // must not authorize any stage fixture or neutral verdict control.
+  match.result.stageId = 'tantalus-cargo';
+  assert.equal(createXenoTrialsFinisherV207(match, new Map(), false, true), null);
 });
