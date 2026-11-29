@@ -137,6 +137,12 @@ export function deriveStoryCampaignV188(save, { language = null } = {}) {
 // all four opens Act V « Non viable » (story-act5-v188.js, spec 006); the
 // briefing table keeps the ending theme from that threshold on.
 export const STORY_ENDING_CHAPTERS_V188 = Object.freeze(['special-archive-relay', 'special-apc-convoy', 'special-c12-horde', 'special-black-cocoon']);
+/** A main-line chapter (Acts I-IV) already completed: a plan left on it no longer stands for the next step
+ * (playthrough 2026-11-28: the Command hero button relaunched a finished QZ-17 instead of QZ-18). */
+export function storyChapterDoneV188(save, campaignId) {
+  const completed = Array.isArray(save?.galaxy?.completedCampaignIds) ? save.galaxy.completedCampaignIds : [];
+  return [STORY_ACT_ONE_CAMPAIGN_ID_V188, ...STORY_ENDING_CHAPTERS_V188].includes(campaignId) && completed.includes(campaignId);
+}
 export function storyEndingReachedV188(save) {
   const completed = Array.isArray(save?.galaxy?.completedCampaignIds) ? save.galaxy.completedCampaignIds : [];
   return STORY_ENDING_CHAPTERS_V188.every(id => completed.includes(id));

@@ -778,6 +778,9 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-bugfix-full-run-v188.mjs',
   'scripts/verify-owner-decisions-20261123-v188.mjs',
   'docs/development/PLAYTHROUGH_V188_20261122.md',
+  // V188 browser playthrough of 2026-11-28 (regressions + run log), source-only exact paths.
+  'scripts/verify-bugfix-playthrough-20261128-v188.mjs',
+  'docs/development/PLAYTHROUGH_V188_20261128.md',
   // V188 mission VFX pass (slots + sourcing table), source-only exact paths.
   'scripts/verify-vfx-v188.mjs',
   'docs/development/VFX_V188.md',
