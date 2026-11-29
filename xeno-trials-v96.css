@@ -328,6 +328,21 @@
 /* Subordinate MIRE observations appear only during introductions and verdicts. */
 .xt-relation-callout-v237{position:absolute;z-index:8;bottom:18%;left:50%;transform:translateX(-50%);width:min(640px,78%);max-height:36%;overflow:hidden;padding:14px 20px;border-left:2px solid #c8b96d;background:#08110fea;color:#dce7d8;pointer-events:none;text-align:left;box-sizing:border-box}
 .xt-relation-callout-v237[hidden]{display:none}
+.xt-lab-sequences-v238{margin-top:12px;padding-top:12px;border-top:1px solid #57704c;min-width:0}
+#xeno-trials-v96 [data-xt="character-route-picker"]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#xeno-trials-v96 [data-xt="character-route-select"]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
+.xt-lab-sequences-v238 h3{font-size:12px;letter-spacing:.08em}.xt-lab-sequences-v238 p{font-size:11px;line-height:1.45}
+.xt-lab-sequence-actions-v238{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.xt-lab-sequence-actions-v238 .button{min-width:0;min-height:44px;white-space:normal;padding:8px;font-size:9px;overflow-wrap:anywhere}
+.xt-team-finish-v238{position:absolute;z-index:9;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,92%);box-sizing:border-box;padding:8px 12px;border-left:2px solid #c8b96d;background:#08110ff2;color:#dce7d8;text-align:center}
+.xt-team-finish-v238[hidden]{display:none}.xt-team-finish-v238 strong{font-size:11px;letter-spacing:.08em}.xt-team-finish-v238 p{font:10px/1.25 monospace;margin:5px 0}
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] .xt-team-finish-v238{bottom:0;padding:2px 4px;pointer-events:none}
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] .xt-team-finish-v238 strong{display:none}
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] .xt-team-finish-v238 p{margin:0;font:9px/1.2 monospace}
+.xt-team-finish-actions-v238{display:flex;justify-content:center;gap:8px}.xt-team-finish-actions-v238 .button{min-height:44px;min-width:0;padding:6px 10px;font-size:9px;white-space:normal}
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-free-verdict="true"] .xt-result{display:none}
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="offered"] [data-xt="new-duel"],.xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] [data-xt="new-duel"]{display:none}
+@media(max-height:520px){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-free-verdict="true"] [data-xt="new-duel"]{bottom:max(58px,calc(env(safe-area-inset-bottom) + 58px))}.xt-team-finish-v238{padding:5px 10px;bottom:7px}}
 /* A free exhibition has no settlement receipt: its native victory title and
    relation are the verdict. Keep the return action clear on short tablets. */
 .xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-relation-verdict="true"] .xt-result{display:none}

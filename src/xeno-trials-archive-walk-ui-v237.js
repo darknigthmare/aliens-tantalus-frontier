@@ -111,6 +111,9 @@ export function createXenoTrialsArchiveWalkRuntimeV237(container, options = {}) 
     const input = controls();
     drawXenoTrialsArchiveWalkV237(context, current, { width, visibleWidth,
       walking: !paused && input.left !== input.right });
+    // Optional original-MIRE presentation layers receive detached geometry;
+    // the ordinary V237 path has no hook and keeps its existing rendering.
+    options.onDraw?.(context, copy(current), { width, visibleWidth });
     q('room').textContent = `${current.sector} / ${current.label} · CANAL ${current.index} / ${current.total}`;
     q('interact').textContent = current.interaction?.label || 'APPROCHEZ D’UNE PORTE OU DE LA CONSOLE';
     q('interact').disabled = paused || !validOwner() || current.evaluationInProgress;
@@ -135,7 +138,24 @@ export function createXenoTrialsArchiveWalkRuntimeV237(container, options = {}) 
   }
   function advance(dt, input) {
     if (!validOwner() || paused || !available()) return false;
-    const next = stepXenoTrialsArchiveWalkV237(state, dt, input, options.getMap(), options.getProfile(), { ownerId });
+    let next, intercepted = null;
+    // Resolve optional local interactions at the physically moved point, only
+    // on a fresh edge. A handled edge cannot fall through to a claim or repeat
+    // while the real key remains held. Ordinary input uses the unchanged step.
+    if (typeof options.onInteract === 'function' && input.interact === true && !state.interactHeld) {
+      const moved = stepXenoTrialsArchiveWalkV237(state, dt, { ...input, interact: false }, options.getMap(), options.getProfile(), { ownerId });
+      const current = moved.state && getXenoTrialsArchiveWalkViewV237(moved.state, options.getMap(), options.getProfile(), { ownerId });
+      if (current && !current.evaluationInProgress) {
+        try { intercepted = options.onInteract({ state: copy(moved.state), view: copy(current) }); }
+        catch { intercepted = { handled: true, notice: 'Interaction interrompue. Relâchez puis réessayez.' }; }
+      }
+      if (!validOwner()) { stop(); return false; }
+      if (intercepted?.handled === true) {
+        next = { state: { ...moved.state, interactHeld: true }, action: null, reason: null };
+        notice = typeof intercepted.notice === 'string' ? intercepted.notice.slice(0, 240) : '';
+      }
+    }
+    next ||= stepXenoTrialsArchiveWalkV237(state, dt, input, options.getMap(), options.getProfile(), { ownerId });
     if (!next.state) { stop(); return false; }
     if (next.action) {
       let accepted = false;
@@ -146,7 +166,7 @@ export function createXenoTrialsArchiveWalkRuntimeV237(container, options = {}) 
         && (next.action.kind !== 'claim' || map?.claims?.includes(next.action.id));
       state = confirmed ? next.state : next.action.rejectedState;
       notice = confirmed ? next.action.kind === 'select' ? 'LIAISON FRANCHIE · ARRIVÉE DÉGAGÉE.' : 'FRAGMENT CONSERVÉ.' : reasons['host-refused'];
-    } else { state = next.state; if (next.reason) notice = reasons[next.reason] || 'Parcours indisponible.'; else if (input.left || input.right) notice = ''; }
+    } else { state = next.state; if (next.reason) notice = reasons[next.reason] || 'Parcours indisponible.'; else if (!intercepted?.handled && (input.left || input.right)) notice = ''; }
     return render();
   }
   function interact() {

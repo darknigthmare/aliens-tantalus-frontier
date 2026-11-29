@@ -9,8 +9,9 @@ import { normalizeXenoTrialsCharacterRouteClearsV232 } from './xeno-trials-chara
 import { XENO_TRIALS_NEW_CHARACTER_ROUTES_V233, normalizeXenoTrialsCharacterRouteClearsV233 } from './xeno-trials-character-routes-v233.js';
 import { XENO_TRIALS_NEW_CHARACTER_ROUTES_V234, normalizeXenoTrialsCharacterRouteClearsV234 } from './xeno-trials-character-routes-v234.js';
 import { XENO_TRIALS_NEW_CHARACTER_ROUTES_V235, normalizeXenoTrialsCharacterRouteClearsV235 } from './xeno-trials-character-routes-v235.js';
-import { XENO_TRIALS_NEW_CHARACTER_ROUTES_V236, normalizeXenoTrialsCharacterRouteClearsV236,
-  resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v236.js';
+import { XENO_TRIALS_NEW_CHARACTER_ROUTES_V236, normalizeXenoTrialsCharacterRouteClearsV236 } from './xeno-trials-character-routes-v236.js';
+import { XENO_TRIALS_NEW_CHARACTER_ROUTES_V238, normalizeXenoTrialsCharacterRouteClearsV238,
+  resolveXenoTrialsCharacterRouteChapterV238 } from './xeno-trials-character-routes-v238.js';
 
 // Authored simulation curriculum: these incidents belong to Tantalus, not film canon.
 export const XENO_TRIALS_BRANCHES_V119 = Object.freeze([
@@ -84,6 +85,8 @@ export function normalizeXenoTrialsModesProgressV119(value) {
   if (Object.keys(routeClearsV235).length) base.characterRoutesClearedV235 = routeClearsV235;
   const routeClearsV236 = normalizeXenoTrialsCharacterRouteClearsV236(value.characterRoutesClearedV236);
   if (Object.keys(routeClearsV236).length) base.characterRoutesClearedV236 = routeClearsV236;
+  const routeClearsV238 = normalizeXenoTrialsCharacterRouteClearsV238(value.characterRoutesClearedV238);
+  if (Object.keys(routeClearsV238).length) base.characterRoutesClearedV238 = routeClearsV238;
   base.challengesCleared = ids('challengesCleared').filter(id => XENO_TRIALS_CHALLENGES_V119.some(c => c.id === id));
   base.hordeCleared = ids('hordeCleared').filter(id => getXenoTrialsHordeProtocolV180(id));
   base.operationsCleared = ids('operationsCleared').filter(id => getXenoTrialsOperationV188(id));
@@ -157,7 +160,7 @@ export function resolveXenoTrialsActivityV119(activity, modesValue) {
     return entry && isXenoTrialsMissionOpenV119(entry.id, modes) ? { ...entry, branch: 'campaign' } : null;
   }
   if (activity.branch === XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231)
-    return resolveXenoTrialsCharacterRouteChapterV236(activity.id, modes);
+    return resolveXenoTrialsCharacterRouteChapterV238(activity.id, modes);
   if (activity.branch === 'contracts') {
     const parsed = /^xtc119-(\d+)-[0-4]$/.exec(activity.id || '');
     if (!parsed) return null;
@@ -211,6 +214,9 @@ export function settleXenoTrialsActivityV119(modesValue, config, result) {
   } else if (activity.branch === XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 && !activity.cleared) {
     if (activity.routeId === XENO_TRIALS_BIG_CHAP_ROUTE_V231.id)
       modes.characterRoutesClearedV231 = [...(modes.characterRoutesClearedV231 || []), activity.id];
+    else if (XENO_TRIALS_NEW_CHARACTER_ROUTES_V238.some(route => route.id === activity.routeId))
+      modes.characterRoutesClearedV238 = { ...modes.characterRoutesClearedV238,
+        [activity.routeId]: [...(modes.characterRoutesClearedV238?.[activity.routeId] || []), activity.id] };
     else if (XENO_TRIALS_NEW_CHARACTER_ROUTES_V236.some(route => route.id === activity.routeId))
       modes.characterRoutesClearedV236 = { ...modes.characterRoutesClearedV236,
         [activity.routeId]: [...(modes.characterRoutesClearedV236?.[activity.routeId] || []), activity.id] };

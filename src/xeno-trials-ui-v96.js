@@ -11,13 +11,16 @@ import { getXenoTrialsAdvancedTrainingConfigV235 as getXenoTrialsAdvancedTrainin
 import { renderXenoTrialsAdvancedTrainingBoardV235 as renderXenoTrialsAdvancedTrainingBoardV234, readXenoTrialsAdvancedTrainingSelectionV235 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-advanced-training-ui-v235.js';
 import { createXenoTrialsArchiveMapV234, loadXenoTrialsArchiveMapV234, saveXenoTrialsArchiveMapV234,
   selectXenoTrialsArchiveNodeV234, claimXenoTrialsArchiveFragmentV234, renderXenoTrialsArchiveMapV234 } from './xeno-trials-archive-map-v234.js';
-import { XENO_TRIALS_CHARACTER_ROUTES_V236 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV236 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v236.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_V238 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV238 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v238.js';
 import { renderReplayArchiveV232 } from './xeno-trials-exhibition-ui-v232.js';
 import { renderXenoTrialsExhibitionFormV237 as renderXenoTrialsExhibitionFormV233, buildExhibitionConfigV237 as buildExhibitionConfigV233, readXenoTrialsExhibitionSelectionV237 as readXenoTrialsExhibitionSelectionV233 } from './xeno-trials-exhibition-ui-v237.js';
 import { getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';
 import { getXenoTrialsRelationViewV237 } from './xeno-trials-relations-v237.js';
 import { renderXenoTrialsRelationV237 } from './xeno-trials-relations-ui-v237.js';
 import { renderXenoTrialsArchiveWalkV237, createXenoTrialsArchiveWalkRuntimeV237 } from './xeno-trials-archive-walk-ui-v237.js';
+import { renderXenoTrialsArchiveSurveyV238, createXenoTrialsArchiveSurveyRuntimeV238 } from './xeno-trials-archive-survey-ui-v238.js';
+import { loadXenoTrialsLabSequenceBankV238, saveXenoTrialsLabSequenceBankV238,
+  clearBlockedXenoTrialsLabSequenceArchiveV238 } from './xeno-trials-lab-sequences-v238.js';
 import { createXenoTrialsTournamentSessionV233, beginXenoTrialsTournamentBoutV233, settleXenoTrialsTournamentBoutV233,
   listXenoTrialsTournamentSessionsV233, loadXenoTrialsTournamentSessionV233, saveXenoTrialsTournamentSessionV233,
   deleteXenoTrialsTournamentSessionV233, abandonXenoTrialsTournamentSessionV233,
@@ -97,6 +100,7 @@ const requestedRulesV119 = value => ({ 'no-special': { noSpecial: true }, 'one-h
 const roleLabel = { balanced: 'Polyvalent', agile: 'Mobile', tank: 'Défensif', ranged: 'Distance' };
 const drawnActionLabels = { super: 'Super dessiné', 'air-combat': 'Frappes aériennes dessinées', 'ground-special': 'Spéciale dessinée' };
 const isOutroPlaying = state => ['offered', 'playing'].includes(state?.finisherV207?.phase)
+  || ['offered', 'playing'].includes(state?.teamFinisherV238?.phase)
   || [state?.outroV155, state?.terminalV156, state?.exitV157, state?.landingV157].some(sequence => sequence?.phase === 'playing');
 export const XENO_TRIALS_STAGE_MEDIA_V192 = Object.freeze([
   ['all', 'Tous les supports'], ['film', 'Films'], ['series', 'Série'], ['game', 'Jeux vidéo'],
@@ -319,6 +323,7 @@ export class XenoTrialsUiV96 {
       </header>
       <div class="xt-arena"><div class="xt-arena-screen">
       <canvas width="1000" height="560" tabindex="0" data-xt="canvas" aria-label="Arène de combat Xeno Trials" aria-describedby="xeno-trials-help-v96"></canvas><div data-xt="relation-callout" class="xt-relation-callout-v237" hidden></div>
+      <section data-xt="team-finish" class="xt-team-finish-v238" hidden aria-label="Consignation conjointe MIRE"><strong>CONSIGNATION CONJOINTE MIRE</strong><p data-xt="team-finish-status" role="status" aria-live="polite"></p><div class="xt-team-finish-actions-v238"><button type="button" class="button" data-xt="team-finish-j1" aria-keyshortcuts="F">VALIDER · OPÉRATEUR 1</button><button type="button" class="button" data-xt="team-finish-j2" aria-keyshortcuts="NumpadEnter">VALIDER · OPÉRATEUR 2</button></div></section>
       <div class="xt-match-hud" data-xt="combat-hud" role="group" aria-label="État du duel">
         ${['player', 'opponent'].map((side, i) => `<div class="xt-vitals xt-vitals-${side}" data-xt="${side}-vitals"><span class="xt-side">${i ? 'ADVERSAIRE' : 'VOUS'}</span><strong data-xt="${side}-name"></strong>
         <span class="xt-vital-value" data-xt="${side}-hp-value"></span><progress class="xt-hp-meter" data-xt="${side}-hp" max="1" value="1" aria-label="Santé ${i ? 'adversaire' : 'joueur'}"></progress>
@@ -345,6 +350,7 @@ export class XenoTrialsUiV96 {
           <button type="button" class="button primary" data-xt="practice-repeat">REJOUER</button>
           <button type="button" class="button" data-xt="practice-list">RETOUR AUX ATELIERS</button>
           <button type="button" class="button" data-xt="practice-save" hidden>RÉESSAYER LA SAUVEGARDE</button>
+          <button type="button" class="button primary" data-xt="practice-sequence-commit" hidden>CONSERVER LA SÉQUENCE</button>
         </div>
       </section>
       <section data-xt="advanced-hud" class="xt-practice-hud-v207" hidden><h3 data-xt="advanced-title"></h3><progress data-xt="advanced-progress" max="1" value="0" aria-label="Objectifs de l’atelier"></progress><p data-xt="advanced-tip"></p><p data-xt="advanced-cue" role="status"></p><div class="xt-actions" data-xt="advanced-actions" hidden><button type="button" class="button primary" data-xt="advanced-save" hidden>CONSERVER LA CERTIFICATION</button><button type="button" class="button" data-xt="advanced-repeat">REJOUER L’ATELIER</button><button type="button" class="button" data-xt="advanced-leave">RETOUR AUX ATELIERS</button></div></section><p data-xt="health" class="xt-sr-only" aria-label="Santé et endurance des combattants"></p>
@@ -397,7 +403,15 @@ export class XenoTrialsUiV96 {
           <p>${moveHint}</p><p>${parryHint}</p>
           <p>Selon le spécimen, maintenez Garde en reculant pour bloquer. Si votre garde cède, relâchez-la et pressez-la de nouveau au signal de redressement.</p>
         </section>
-        <section data-xt="lab-controls" id="xt-lab-v236" class="xt-command-list" hidden><div class="xt-command-heading"><h2 id="xt-lab-title-v236">LABORATOIRE MIRE</h2><button type="button" class="button" data-xt="lab-back">← RETOUR À LA PAUSE</button></div><p>Observez le mouvement, la portée et les ouvertures. Ces réglages appartiennent au banc libre.</p><label>Vitesse de simulation<select data-xt="lab-speed"><option value="1">Normale · 100 %</option><option value="0.5">Ralenti · 50 %</option><option value="0.25">Ralenti · 25 %</option></select></label><label><input type="checkbox" data-xt="lab-diagnostics"> ANALYSE DES CONTACTS</label><p data-xt="lab-diagnostics-help" hidden>Bleu : corps · Vert : zone vulnérable · Orange : portée de frappe. Les zones représentent les volumes de simulation MIRE ; les contacts non représentés sont signalés.</p><button type="button" class="button" data-xt="lab-step">AVANCER D’UNE IMAGE</button><p data-xt="lab-status" role="status" aria-live="polite"></p><p data-xt="lab-frame-data" hidden></p></section>
+        <section data-xt="lab-controls" id="xt-lab-v236" class="xt-command-list" hidden><div class="xt-command-heading"><h2 id="xt-lab-title-v236">LABORATOIRE MIRE</h2><button type="button" class="button" data-xt="lab-back">← RETOUR À LA PAUSE</button></div><p>Observez le mouvement, la portée et les ouvertures. Ces réglages appartiennent au banc libre.</p><label>Vitesse de simulation<select data-xt="lab-speed"><option value="1">Normale · 100 %</option><option value="0.5">Ralenti · 50 %</option><option value="0.25">Ralenti · 25 %</option></select></label><label><input type="checkbox" data-xt="lab-diagnostics"> ANALYSE DES CONTACTS</label><p data-xt="lab-diagnostics-help" hidden>Bleu : corps · Vert : zone vulnérable · Orange : portée de frappe. Les zones représentent les volumes de simulation MIRE ; les contacts non représentés sont signalés.</p><button type="button" class="button" data-xt="lab-step">AVANCER D’UNE IMAGE</button><p data-xt="lab-status" role="status" aria-live="polite"></p><p data-xt="lab-frame-data" hidden></p>
+          <section data-xt="lab-sequences" class="xt-lab-sequences-v238" hidden aria-label="Cellules de mouvements">
+            <h3>CELLULES DE MOUVEMENTS</h3><p>Enregistrez vos commandes, puis faites-les reproduire par le mannequin. Les cellules restent dans la mémoire locale du terminal.</p>
+            <label>Cellule<select data-xt="lab-sequence-slot"><option value="0">Cellule 1</option><option value="1">Cellule 2</option><option value="2">Cellule 3</option></select></label>
+            <label>Ordre de lecture<select data-xt="lab-sequence-mode"><option value="slot">Cellule choisie</option><option value="ordered">Alternance</option><option value="random">Ordre aléatoire</option></select></label>
+            <div class="xt-lab-sequence-actions-v238"><button type="button" class="button" data-xt="lab-sequence-record">ENREGISTRER</button><button type="button" class="button" data-xt="lab-sequence-stop">TERMINER LE RELEVÉ</button><button type="button" class="button primary" data-xt="lab-sequence-commit">CONSERVER</button><button type="button" class="button" data-xt="lab-sequence-play">LIRE SUR LE MANNEQUIN</button><button type="button" class="button" data-xt="lab-sequence-stop-play">ARRÊTER LA LECTURE</button><button type="button" class="button" data-xt="lab-sequence-import">IMPORTER LE RELEVÉ HISTORIQUE</button><button type="button" class="button" data-xt="lab-sequence-discard">ABANDONNER LE RELEVÉ</button><button type="button" class="button" data-xt="lab-sequence-clear">EFFACER CETTE CELLULE</button></div>
+            <button type="button" class="button danger-outline" data-xt="lab-sequence-clear-blocked" hidden>EFFACER TOUTES LES CELLULES LOCALES</button>
+            <p data-xt="lab-sequence-status" role="status" aria-live="polite"></p>
+          </section></section>
       </section></section>
       <button type="button" class="button" data-xt="tournament-retry" hidden>RÉESSAYER LA SAUVEGARDE DU TABLEAU</button><button type="button" class="button" data-xt="new-duel" hidden>PRÉPARER UN AUTRE DUEL</button>
       <div data-xt="result" class="xt-result" role="status" aria-live="polite"></div>
@@ -494,6 +508,7 @@ export class XenoTrialsUiV96 {
     });
     this.root.addEventListener('click', event => {
       if (event.target.closest('[data-xt-archive-walk-open]')) { this.openArchiveWalkV237(); return; }
+      if (event.target.closest('[data-xt-archive-survey-open]')) { this.openArchiveWalkV237(true); return; }
       if (event.target.closest('[data-xt-coop-resume]')) { void this.resumeCoopV236(event); return; }
       if (event.target.closest('[data-xt-coop-forget]')) { this.forgetCoopV236(); return; }
       if (event.target.closest('[data-xt-coop-open]')) { this.openCoopV234(); return; }
@@ -670,6 +685,12 @@ export class XenoTrialsUiV96 {
     this.el('lab-diagnostics').onchange = event => {
       if (this.canEditLabV236()) this.runtime.setLabDiagnosticsV237(event.target.checked);
     };
+    for (const action of ['record', 'stop', 'commit', 'play', 'stop-play', 'clear', 'import', 'discard'])
+      this.el(`lab-sequence-${action}`).onclick = () => this.editLabSequenceV238(action);
+    for (const field of ['slot', 'mode']) this.el(`lab-sequence-${field}`).onchange = () =>
+      this.updateLabSequencesV238(this.runtime?.getState());
+    this.el('practice-sequence-commit').onclick = () => this.editLabSequenceV238('commit');
+    this.el('lab-sequence-clear-blocked').onclick = () => this.clearBlockedLabSequencesV238();
     this.el('replay-takeover').onclick = event => this.takeoverReplayV237(event);
     this.el('lab-step').onclick = () => {
       if (this.canEditLabV236()) this.runtime.stepLabFrameV236();
@@ -784,6 +805,8 @@ export class XenoTrialsUiV96 {
     this.el('next').onclick = () => this.runtime?.nextRound();
     this.el('skip-sequence').onclick = () => this.runtime?.skipSequence();
     this.el('finisher').onclick = () => this.runtime?.activateFinisher();
+    this.el('team-finish-j1').onclick = () => this.runtime?.confirmTeamFinishV238?.('player');
+    this.el('team-finish-j2').onclick = () => this.runtime?.confirmTeamFinishV238?.('opponent');
     this.el('finisher-alternative').onclick = () => {
       const alternate = this.runtime?.getState().finisherV207?.alternatives?.[0];
       if (alternate) this.runtime.activateFinisher(alternate.id);
@@ -972,19 +995,19 @@ export class XenoTrialsUiV96 {
     this.renderArchivesV234(); this.render(); this.root.scrollTop = 0; return true;
   }
   renderArchivesV234() {
-    this.el('archive-panel').innerHTML = '<button type="button" class="button primary" data-xt-archive-walk-open>EXPLORER LES ARCHIVES</button>'
+    this.el('archive-panel').innerHTML = '<div class="xt-actions"><button type="button" class="button primary" data-xt-archive-walk-open>EXPLORER LES ARCHIVES</button><button type="button" class="button" data-xt-archive-survey-open>RECONSTITUER LES RELEVÉS</button></div>'
       + (this.archivePendingV234 ? '<button type="button" class="button primary" data-xt-archive-retry>RÉESSAYER LA CONSERVATION DU FRAGMENT</button>' : '')
       + renderXenoTrialsArchiveMapV234(this.archiveStateV234, this.state(), this.tournamentOwnerV233());
   }
-  openArchiveWalkV237() {
+  openArchiveWalkV237(survey = false) {
     if (!this.active || !this.canCommit() || this.selectionStep !== 'archives' || this.state().pending || this.archivePendingV234) return false;
     try { if (this.ensureTournamentOwnerV233?.() === false) return false; } catch { return false; }
     const ownerId = this.getOwnerIdV233();
     if (this.archiveStateV234?.ownerId !== ownerId) this.archiveStateV234 = loadXenoTrialsArchiveMapV234(this.replayStorageV232(), this.state(), { ownerId })
       || createXenoTrialsArchiveMapV234({ ownerId });
     this.selectionStep = 'archive-walk'; this.render();
-    this.el('archive-walk-panel').innerHTML = renderXenoTrialsArchiveWalkV237(this.archiveStateV234, this.state(), { ownerId });
-    this.archiveWalkRuntimeV237 = createXenoTrialsArchiveWalkRuntimeV237(this.el('archive-walk-panel'), {
+    this.el('archive-walk-panel').innerHTML = (survey === true ? renderXenoTrialsArchiveSurveyV238 : renderXenoTrialsArchiveWalkV237)(this.archiveStateV234, this.state(), { ownerId });
+    this.archiveWalkRuntimeV237 = (survey === true ? createXenoTrialsArchiveSurveyRuntimeV238 : createXenoTrialsArchiveWalkRuntimeV237)(this.el('archive-walk-panel'), {
       getMap: () => this.archiveStateV234, getProfile: () => this.state(), getOwnerId: () => this.getOwnerIdV233(),
       canAct: () => this.active && this.canCommit() && this.selectionStep === 'archive-walk'
         && !this.state().pending && !this.archivePendingV234 && ownerId === this.getOwnerIdV233(),
@@ -1577,6 +1600,7 @@ export class XenoTrialsUiV96 {
     this.cancelResultRetry();
     this.runtime?.stop();
     this.activeReplayV237 = null; this.takeoverContextV237 = null; this.relationSignatureV237 = null;
+    this.labSequenceOwnerV238 = null; this.labSequenceStorageIssueV238 = null;
     this.el('relation-callout').hidden = true;
     this.coopOwnerV236 = null;
     this.el('pause-overlay').hidden = true;
@@ -1584,6 +1608,8 @@ export class XenoTrialsUiV96 {
     this.root.removeAttribute('data-xt-paused');
     this.root.removeAttribute('data-xt-outro');
     this.root.removeAttribute('data-xt-relation-verdict');
+    this.root.removeAttribute('data-xt-free-verdict'); this.root.removeAttribute('data-xt-team-finish');
+    this.el('team-finish').hidden = true;
     this.el('skip-sequence').hidden = true;
     this.el('finisher').hidden = this.el('finisher-alternative').hidden = true;
     this.el('finisher').disabled = this.el('finisher-alternative').disabled = true;
@@ -1606,6 +1632,59 @@ export class XenoTrialsUiV96 {
   canEditLabV236() {
     return Boolean(this.active && this.canCommit() && this.selectionStep === 'combat'
       && !this.el('lab-controls').hidden && this.runtime?.getState().labV236?.paused);
+  }
+  editLabSequenceV238(action) {
+    if (!this.active || !this.canCommit() || this.selectionStep !== 'combat' || this.state().pending) return false;
+    const snapshot = this.runtime?.getState();
+    const terminalSave = ['commit', 'discard'].includes(action) && snapshot?.phase === 'match-over';
+    if (!terminalSave && !this.canEditLabV236()) return false;
+    const value = { slot: Number(this.el('lab-sequence-slot').value) };
+    if (action === 'play') value.mode = this.el('lab-sequence-mode').value;
+    const applied = this.runtime?.labSequenceActionV238(action, value) === true;
+    this.updateLabSequencesV238(this.runtime?.getState());
+    return applied;
+  }
+  clearBlockedLabSequencesV238() {
+    if (!this.canEditLabV236() || this.state().pending || !this.runtime?.getState().labSequencesV238?.enabled
+      || this.labSequenceOwnerV238 !== this.getOwnerIdV233()) return false;
+    const receipt = clearBlockedXenoTrialsLabSequenceArchiveV238(this.replayStorageV232());
+    if (receipt.cleared) this.labSequenceStorageIssueV238 = null;
+    this.updateLabSequencesV238(this.runtime.getState()); return receipt.cleared;
+  }
+  updateLabSequencesV238(snapshot) {
+    const view = snapshot?.labSequencesV238;
+    this.el('lab-sequences').hidden = !view;
+    this.el('practice-sequence-commit').hidden = !view?.enabled || view.state !== 'ready' || snapshot?.phase !== 'match-over';
+    if (!view) return;
+    const selected = Number(this.el('lab-sequence-slot').value), slot = view.slots.find(row => row.slot === selected);
+    const paused = Boolean(view.enabled && snapshot.labV236?.paused), busy = ['recording', 'ready', 'playing'].includes(view.state);
+    this.el('lab-sequence-record').disabled = !paused || busy;
+    this.el('lab-sequence-stop').disabled = !paused || view.state !== 'recording';
+    this.el('lab-sequence-commit').disabled = !paused || view.state !== 'ready';
+    this.el('lab-sequence-play').disabled = !paused || ['recording', 'ready'].includes(view.state)
+      || !view.slots.some(row => row.available) || this.el('lab-sequence-mode').value === 'slot' && !slot?.available;
+    this.el('lab-sequence-stop-play').disabled = !paused || view.state !== 'playing';
+    this.el('lab-sequence-clear').disabled = !paused || busy || !slot?.available;
+    this.el('lab-sequence-import').disabled = !paused || busy || !view.legacyAvailable;
+    this.el('lab-sequence-discard').disabled = !paused || !busy;
+    this.el('lab-sequence-clear-blocked').hidden = view.storageIssue !== 'archive-invalid';
+    this.el('lab-sequence-clear-blocked').disabled = !paused;
+    for (const option of this.el('lab-sequence-slot').options || []) {
+      const entry = view.slots.find(row => row.slot === Number(option.value));
+      const label = `Cellule ${Number(option.value) + 1} · ${entry?.available ? `${(entry.ticks / 120).toFixed(1)} s` : view.storageIssue ? 'non chargée' : 'vide'}`;
+      if (option.textContent !== label) option.textContent = label;
+    }
+    const line = view.state === 'recording' ? `Relevé en cours · ${(view.captureTicks / 120).toFixed(1)} / 8 s. Reprenez le combat pour enregistrer.`
+      : view.state === 'ready' ? `Relevé prêt · ${(view.readyTicks / 120).toFixed(1)} s · cellule ${view.selectedSlot + 1}. Conservez-le avant de quitter.`
+        : view.state === 'playing' ? `Lecture ${view.playingSlot === null ? 'en préparation' : `cellule ${view.playingSlot + 1}`} · ${view.loops} boucle${view.loops === 1 ? '' : 's'}.`
+          : view.enabled ? 'Choisissez une cellule pour préparer un relevé ou une lecture.' : 'Laboratoire indisponible pour ce profil.';
+    const error = view.error === 'capture-too-short' ? ' Relevez au moins 0,2 s de commandes.'
+      : view.error === 'commit-failed' ? ' Mémoire non conservée : réessayez. Le relevé reste prêt dans cette session.'
+        : view.error === 'owner-changed' ? ' Le profil a changé. Rouvrez le laboratoire.' : '';
+    const memory = view.storageIssue === 'archive-invalid' ? 'Mémoire locale illisible et conservée. Son effacement supprime toutes les cellules locales des profils. '
+      : view.storageIssue === 'storage-unavailable' ? 'Mémoire locale indisponible. ' : '';
+    this.el('lab-sequence-status').textContent = memory + line + error;
+    this.el('practice-sequence-commit').textContent = `CONSERVER LA SÉQUENCE · CELLULE ${view.selectedSlot + 1}`;
   }
   setLabControlsV236(show) {
     if (show && (!this.active || !this.runtime?.getState().labV236?.paused)) return false;
@@ -1689,7 +1768,7 @@ export class XenoTrialsUiV96 {
     if (!config || !this.active || !this.canCommit() || this.isRunning() && !replacingPausedReplay && !repeatingFork || this.unsavedResult) return false;
     const freeV232 = Boolean(config.exhibitionV232 || config.coopV234 || replayV232);
     if (freeV232 && (this.state().pending || practiceV207)) return false;
-    if (config.coopV234) {
+    if (config.coopV234 || practiceV207 === XENO_TRIALS_SANDBOX_ID_V208 || takeoverV237) {
       try { if (this.ensureTournamentOwnerV233?.() === false) return false; } catch { return false; }
       if (!this.canCommit()) return false;
     }
@@ -1698,6 +1777,11 @@ export class XenoTrialsUiV96 {
     this.takeoverContextV237 = takeoverV237;
     if (takeoverV237) this.branchV119 = 'practice';
     const coopOwnerV236 = config.coopV234 && !replayV232 ? this.getOwnerIdV233() : null;
+    const labOwnerV238 = practiceV207 === XENO_TRIALS_SANDBOX_ID_V208 || takeoverV237 ? this.getOwnerIdV233() : null;
+    const labLoadedV238 = labOwnerV238 ? loadXenoTrialsLabSequenceBankV238(this.replayStorageV232(), labOwnerV238) : null;
+    const labBankV238 = labLoadedV238?.bank || null;
+    this.labSequenceOwnerV238 = labOwnerV238;
+    this.labSequenceStorageIssueV238 = ['archive-invalid', 'storage-unavailable'].includes(labLoadedV238?.reason) ? labLoadedV238.reason : null;
     let coopSavedReplayIdV236 = coopCheckpointV236?.replay.id || null;
     this.coopOwnerV236 = coopOwnerV236; this.el('coop-save-status').textContent = '';
     this.activeAdvancedOwnerV234 = advancedTrainingV234 ? this.getOwnerIdV233() : null;
@@ -1706,6 +1790,18 @@ export class XenoTrialsUiV96 {
     try {
     const ticket = practiceV207 || freeV232 ? null : this.state().pending;
     const runtime = createXenoTrialsRuntimeV96({ replayV232, advancedTrainingV234, coopCheckpointV236, takeoverV237,
+      labOwnerV238, labBankV238, getLabOwnerV238: () => this.getOwnerIdV233(),
+      getLabSequenceIssueV238: () => this.labSequenceStorageIssueV238,
+      canUseLabSequencesV238: () => this.active && generation === this.generation && this.canCommit() && !this.state().pending,
+      onLabSequenceBankV238: bank => {
+        if (!this.active || generation !== this.generation || !this.canCommit() || this.state().pending
+          || labOwnerV238 !== this.getOwnerIdV233()) return false;
+        const saved = saveXenoTrialsLabSequenceBankV238(this.replayStorageV232(), labOwnerV238, bank).saved;
+        if (saved) this.labSequenceStorageIssueV238 = null;
+        return saved;
+      },
+      teamFinisherV238: !tournamentRunV233 && !replayV232 && !takeoverV237 && !advancedTrainingV234
+        && config.exhibitionV232?.mode === 'tag' && config.exhibitionV232?.controls === 'local',
       takeoverOwnerV237: this.getOwnerIdV233(), takeoverProfileV237: takeoverV237 ? this.state() : null,
       coopOwnerV236, coopProfileV236: coopOwnerV236 ? this.state() : null,
       onCoopCheckpointV236: record => {
@@ -1879,7 +1975,10 @@ export class XenoTrialsUiV96 {
     const relationPhase = snapshot.paused ? null : ['intro-player', 'intro-opponent'].includes(snapshot.presentation?.phase) ? 'intro'
       : snapshot.phase === 'match-over' && !isOutroPlaying(snapshot) ? ({ player: 'victory', opponent: 'defeat', draw: 'draw' }[snapshot.result?.winner]) : null;
     const freeRelationVerdict = Boolean(snapshot.config?.exhibitionV232
+      && !snapshot.replayV232 && !snapshot.takeoverV237 && !snapshot.practiceV207
       && !this.activeTournamentRunV233 && !this.unsavedTournamentV233 && !this.unsavedResult);
+    this.root.setAttribute('data-xt-free-verdict', String(Boolean(freeRelationVerdict && !snapshot.paused
+      && snapshot.phase === 'match-over' && snapshot.result?.completed === true)));
     const relation = relationPhase && (relationPhase === 'intro' || freeRelationVerdict)
       ? getXenoTrialsRelationViewV237(snapshot, { phase: relationPhase, language: currentLanguageV185() }) : null;
     // Free exhibitions already show their native canvas verdict. Keep their
@@ -1927,6 +2026,7 @@ export class XenoTrialsUiV96 {
     this.el('lab-step').disabled = !lab?.canStepFrame;
     if (lab) this.el('lab-status').textContent = `Vitesse ${Math.round(lab.speed * 100)} % · ${lab.frameSteps} image${lab.frameSteps === 1 ? '' : 's'} avancée${lab.frameSteps === 1 ? '' : 's'} en pause.`;
     this.updatePracticeV207(practice);
+    this.updateLabSequencesV238(snapshot);
     this.updatePracticeTelemetryV209(practice, snapshot.paused);
     const audio = snapshot.audioV189;
     this.el('audio-toggle').disabled = !audio?.supported || Boolean(this.unsavedResult);
@@ -2167,6 +2267,18 @@ export class XenoTrialsUiV96 {
     if (this.lastStatus !== text && !this.unsavedResult) { this.message(text); this.lastStatus = text; }
     this.el('next').hidden = Boolean(replay || horde) || snapshot.phase !== 'round-over';
     const outroPlaying = isOutroPlaying(snapshot);
+    const team = snapshot.teamFinisherV238, teamActive = ['offered', 'playing'].includes(team?.phase);
+    this.root.setAttribute('data-xt-team-finish', teamActive ? team.phase : 'none');
+    this.el('team-finish').hidden = !teamActive;
+    for (const [operator, side] of [['j1', 'player'], ['j2', 'opponent']]) {
+      this.el(`team-finish-${operator}`).hidden = team?.phase !== 'offered';
+      this.el(`team-finish-${operator}`).disabled = Boolean(snapshot.paused || team?.confirmed?.[side] || team?.phase !== 'offered');
+    }
+    if (!snapshot.paused && team?.phase !== 'offered'
+      && [this.el('team-finish-j1'), this.el('team-finish-j2')].includes(this.root.ownerDocument?.activeElement))
+      this.el('canvas').focus({ preventScroll: true });
+    if (teamActive) this.el('team-finish-status').textContent = team.phase === 'playing' ? 'DOUBLE ACCRÉDITATION · ISOLEMENT EN COURS'
+      : `${team.confirmed.player ? 'OPÉRATEUR 1 VALIDÉ' : 'ACCRÉDITATION 1 REQUISE'} · ${team.confirmed.opponent ? 'OPÉRATEUR 2 VALIDÉ' : 'ACCRÉDITATION 2 REQUISE'} · ${Math.ceil(team.remainingMs / 1000)} s`;
     const canActivateFinisher = Boolean(snapshot.canActivateFinisherV207 && !this.unsavedResult);
     const finisherButton = this.el('finisher');
     const alternativeButton = this.el('finisher-alternative');
@@ -2200,7 +2312,7 @@ export class XenoTrialsUiV96 {
     this.root.setAttribute('data-xt-outro',String(outroPlaying));
     const skip = this.el('skip-sequence');
     skip.hidden = skip.disabled = !snapshot.canSkipSequenceV212;
-    skip.textContent = outroPlaying ? 'PASSER LA SÉQUENCE FINALE'
+    skip.textContent = team?.phase === 'offered' ? 'PASSER LA CONSIGNATION' : outroPlaying ? 'PASSER LA SÉQUENCE FINALE'
       : practice?.awaitingOutroV211 ? 'FERMER LA PRÉSENTATION FINALE' : 'PASSER LA PRÉSENTATION';
     this.el('pause').disabled = Boolean(advanced && advanced.state !== 'active' || !replay && (practice && practice.state !== 'active' || snapshot.phase === 'match-over' && !outroPlaying || this.unsavedResult));
     this.el('pause').textContent = snapshot.paused ? 'REPRENDRE' : 'PAUSE';

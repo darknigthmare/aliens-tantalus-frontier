@@ -4,6 +4,10 @@ import { resumeXenoTrialsCoopCheckpointV236 } from './xeno-trials-coop-checkpoin
 import { getXenoTrialsDuoViewV236 } from './xeno-trials-duo-v236.js';
 import { createXenoTrialsReplayTakeoverV237 } from './xeno-trials-replay-takeover-v237.js';
 import { getXenoTrialsLabDiagnosticsV237, drawXenoTrialsLabDiagnosticsV237 } from './xeno-trials-lab-diagnostics-v237.js';
+import { createXenoTrialsLabSequencesV238 } from './xeno-trials-lab-sequences-v238.js';
+import { createXenoTrialsTeamFinisherV238, confirmXenoTrialsTeamFinisherV238, advanceXenoTrialsTeamFinisherV238,
+  pauseXenoTrialsTeamFinisherV238, skipXenoTrialsTeamFinisherV238, getXenoTrialsTeamFinisherStateV238,
+  getXenoTrialsTeamFinisherViewV238, drawXenoTrialsTeamFinisherLinksV238 } from './xeno-trials-team-finisher-v238.js';
 import { getXenoTrialsPlayerKeysV234, validateXenoTrialsBindingsV234 } from './xeno-trials-bindings-v234.js';
 import { validateXenoTrialsPadBindingsV235 } from './xeno-trials-pad-bindings-v235.js';
 import { createXenoTrialsAdvancedTrainingObserverV235 as createXenoTrialsAdvancedTrainingObserverV234 } from './xeno-trials-advanced-training-v235.js';
@@ -260,6 +264,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   let checkpointStatus = { saved: Boolean(restored), tick: restored?.tick || null, reason: restored ? 'restored' : null }, checkpointing = false;
   let checkpointRetry = null;
   let finisherV207 = null, finisherViewV207 = null;
+  let teamFinisherV238 = null, teamFinisherDrawV238 = null;
   let finisherFixturesV208 = [], neutralFinisherV211 = null;
   const displayScale = getXenoTrialsDisplayScaleV110(teamFightersV232());
   const introPlateV230 = fighter => !restored && !practiceV207 && !hordeProtocol && !match.operationV188
@@ -293,8 +298,9 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   let cameraView = camera.getState(), frameDelta = 0;
   let presentation = (replayPlayerV232 || restored || practiceV207 && !practiceV207.showIntroV210) ? { phase: 'active', elapsedMs: 0, round: match.round } : createXenoPresentationV97(), outroV155 = null, terminalV156 = null, tauntV156 = null, exitV157 = null, landingV157 = null;
   const finisherPendingV207 = () => ['landing', 'offered', 'playing'].includes(finisherV207?.phase);
-  const outroPlaying = () => finisherPendingV207() || outroV155?.phase === 'playing' || terminalV156?.phase === 'playing' || exitV157?.phase === 'playing' || landingV157?.phase === 'playing';
-  const isPaused = () => replayPlayerV232 ? replayPlayerV232.getView().paused : match.paused || finisherV207?.paused === true || outroV155?.paused === true || terminalV156?.paused === true || exitV157?.paused === true || landingV157?.paused === true;
+  const teamFinisherPendingV238 = () => ['offered', 'playing'].includes(teamFinisherV238?.phase);
+  const outroPlaying = () => teamFinisherPendingV238() || finisherPendingV207() || outroV155?.phase === 'playing' || terminalV156?.phase === 'playing' || exitV157?.phase === 'playing' || landingV157?.phase === 'playing';
+  const isPaused = () => replayPlayerV232 ? replayPlayerV232.getView().paused : match.paused || teamFinisherV238?.paused === true || finisherV207?.paused === true || outroV155?.paused === true || terminalV156?.paused === true || exitV157?.paused === true || landingV157?.paused === true;
   const presentationView = () => getXenoPresentationViewV97(presentation);
   const reduceMotion = () => options.reducedMotion === true || host?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true
     || doc?.documentElement?.classList?.contains?.('reduced-motion') === true;
@@ -321,6 +327,8 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       paused: isPaused(), canSetSpeed: canEditLabV236(), canStepFrame: canEditLabV236()
         && !outroPlaying() && tauntV156?.phase !== 'playing', rewardEligible: false } } : {}),
     ...(labV236?.diagnostics ? { labDiagnosticsV237: getXenoTrialsLabDiagnosticsV237(match) } : {}),
+    ...(labSequencesV238 ? { labSequencesV238: { ...labSequencesV238.view(),
+      storageIssue: options.getLabSequenceIssueV238?.() || null } } : {}),
     ...(takeoverV237 ? { takeoverV237: { ...takeoverV237.provenance, rewardEligible: false } } : {}),
     ...(coopV234 ? { coopViewV234: getXenoTrialsCoopViewV234(match), localInputV234: localInputV232?.view() || null } : {}),
     ...(coopV234 && !replayPlayerV232 ? { coopCheckpointV236: { ...coopCheckpointStatusV236,
@@ -347,6 +355,8 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     exitV157: exitV157 ? JSON.parse(JSON.stringify(exitV157)) : null,
     landingV157: landingV157 ? JSON.parse(JSON.stringify(landingV157)) : null,
     finisherV207: getXenoTrialsFinisherStateV207(finisherV207),
+    ...(teamFinisherV238 ? { teamFinisherV238: getXenoTrialsTeamFinisherStateV238(teamFinisherV238),
+      teamFinisherDrawV238: teamFinisherDrawV238 ? JSON.parse(JSON.stringify(teamFinisherDrawV238)) : null } : {}),
     ...(neutralFinisherV211 ? { neutralFinisherV211 } : {}),
     finisherFixturesV208: finisherFixturesV208.map(fixture => ({ ...fixture })),
     canActivateFinisherV207: canActivateFinisher(),
@@ -383,6 +393,14 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   const acceptsControls = () => running && loaded && !stopped && !assetFailure && !match.paused
     && match.phase === 'active' && (!advancedTrainingV234 || advancedTrainingV234.view().state === 'active') && windowAvailable() && !presentationView().blocksSimulation;
   let emittedResult = false, notifyElapsed = 0, lastStatus = '', assetFailure = false;
+  const labSequencesV238 = labV236 && typeof options.labOwnerV238 === 'string'
+    ? createXenoTrialsLabSequencesV238({ ownerId: options.labOwnerV238,
+      getOwnerId: options.getLabOwnerV238 || (() => options.labOwnerV238),
+      canAct: () => loaded && !stopped && !assetFailure && windowAvailable()
+        && options.canUseLabSequencesV238?.() !== false,
+      bank: options.labBankV238, legacyRecording: options.practiceRecordingV209,
+      seed: (match.config.seed >>> 0) || 238,
+      onCommitBank: typeof options.onLabSequenceBankV238 === 'function' ? options.onLabSequenceBankV238 : () => false }) : null;
   let lastGroundBreakState = null, lastGroundRecoveryHint = '', lastPlayerSuperReady = false;
   let lastPlayerParryCue = '';
   const originalSize = { width: canvas.width, height: canvas.height };
@@ -409,6 +427,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     target.addEventListener(type, handler, settings); listeners.push(() => target.removeEventListener(type, handler, settings));
   }
   function clearInputs() {
+    labSequencesV238?.suspend();
     heldKeys.clear(); buttonKeys.clear(); heldPointers.clear(); for (const key of ACTIONS) virtual[key] = false;
     gamepadInput = {}; gamepad.reset();
     localInputV232?.release('runtime-clear');
@@ -874,15 +893,38 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       contactKey: lock.contactKey, ...(lock.supportKeys ? { supportKeys: lock.supportKeys } : {}),
       ...(lock.fixture ? { fixtureId: lock.fixture.id } : {}) } });
   }
+  function drawTeamActorV238(actor) {
+    const fighter = actor.fighter, definition = getXenoTrialsFighterV96(fighter.id);
+    const art = getXenoTrialsArtV96(fighter.id, fighter.variant), image = images.get(art.path);
+    if (!image || image.complete === false) return null;
+    const metrics = getXenoTrialsRenderMetricsV110(fighter.id, fighter.variant, displayScale);
+    const rig = getXenoTrialsRuntimeArticulatedRig(definition, art) || getXenoTrialsRigV154(definition, art);
+    const pose = rig && sampleXenoTrialsRigV154(rig, actor.cue, reduceMotion());
+    const ground = XENO_TRIALS_ARENA_V96.floor - fighter.y;
+    const drawn = pose && drawXenoTrialsRigV154(context, rig, image, pose, metrics, fighter.x, ground, fighter.facing);
+    if (!drawn) {
+      context.save(); context.translate(fighter.x, ground); context.scale(fighter.facing * metrics.sourceFacing, 1);
+      context.drawImage(image, -metrics.width * metrics.pivotX, -metrics.height * metrics.bottom, metrics.width, metrics.height);
+      context.restore();
+    }
+    const receipt = { ...(drawn || {}), role: actor.role, id: fighter.id, variant: fighter.variant,
+      memberInstanceId: fighter.instanceIdV232, x: fighter.x, y: fighter.y, ground, facing: fighter.facing,
+      artPath: art.path, mode: drawn ? 'native-intro-rig' : 'native-neutral-source',
+      teamFinisherV238: { id: teamFinisherV238.id, role: actor.role, newPaintedChoreography: false } };
+    rigDrawsV154.set(`team:${fighter.instanceIdV232}`, receipt); return receipt;
+  }
   function render() {
     if (stopped) return;
     reactions.refresh(match);
     rigDrawsV154.clear();
     finisherViewV207 = getXenoTrialsFinisherViewV207(finisherV207);
+    const teamViewV238 = getXenoTrialsTeamFinisherViewV238(teamFinisherV238);
+    const reserveV238 = teamViewV238?.actors.find(actor => actor.role === 'reserve')?.fighter;
+    teamFinisherDrawV238 = null;
     captureViewV163=(!hordeProtocol&&!exitV157&&!outroPlaying()&&!presentationView().blocksSimulation)?getXenoTrialsCaptureViewV163(match,images,reduceMotion()):null;
     groundGripPoseV213 = hordeProtocol || presentationView().blocksSimulation ? null
       : getXenoTrialsGroundGripPoseV213(match, images, displayScale, reduceMotion());
-    if(!exitV157)cameraView = camera.update([...match.fighters.filter(f => !f.eliminatedV234), ...getXenoTrialsAssistActorsV232(match)], frameDelta); frameDelta = 0;
+    if(!exitV157)cameraView = camera.update([...match.fighters.filter(f => !f.eliminatedV234), ...getXenoTrialsAssistActorsV232(match), ...(reserveV238 ? [reserveV238] : [])], frameDelta); frameDelta = 0;
     canvas.setAttribute?.('data-xeno-camera-zoom-v119', String(cameraView.zoom));
     drawArena();
     context.save(); context.translate(cameraView.translateX, cameraView.translateY); context.scale(cameraView.zoom, cameraView.zoom);
@@ -892,7 +934,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       ...drawXenoTrialsFinisherFixturesV210(context, stage.id, finisherViewV207)
     ];
     neutralFinisherV211 = !hordeProtocol && !match.operationV188
-      ? drawXenoTrialsNeutralFinisherV211(context, stage.id, finisherViewV207, reduceMotion()) : null;
+      ? drawXenoTrialsNeutralFinisherV211(context, stage.id, teamViewV238?.neutralView || finisherViewV207, reduceMotion()) : null;
     const operationRear = drawXenoTrialsOperationV188(context, match, XENO_TRIALS_ARENA_V96, { plane: 'rear', reducedMotion: reduceMotion() });
     operationSceneV202 = operationRear?.beacons ? operationRear : null;
     operationSceneV203 = operationRear?.extraction ?? null;
@@ -908,6 +950,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     const pairedAttacker = finisherViewV207?.lock.attacker ?? captureViewV163?.attacker ?? groundGripPoseV213?.attacker;
     for (const fighter of [...match.fighters.filter(f => !f.eliminatedV234), ...getXenoTrialsAssistActorsV232(match)].sort((a, b) => pairedAttacker
       ? Number(a === pairedAttacker) - Number(b === pairedAttacker) : a.y - b.y)) {
+      if (teamViewV238?.actors.some(actor => actor.fighter.instanceIdV232 === fighter.instanceIdV232)) continue;
       if (finisherViewV207 && !finisherViewV207.lock.neutral) drawFinisherFighter(fighter);
       else if (finisherViewV207?.lock.approachV212 && fighter === pairedAttacker) {
         const metrics = getXenoTrialsRenderMetricsV110(fighter.id, fighter.variant, displayScale);
@@ -915,6 +958,13 @@ export function createXenoTrialsRuntimeV96(options = {}) {
         if (approach) rigDrawsV154.set(fighter.side, approach);
         else drawFighter(fighter);
       } else drawFighter(fighter);
+    }
+    if (teamViewV238) {
+      const actors = [...teamViewV238.actors].reverse().map(actor => drawTeamActorV238(actor)).filter(Boolean);
+      const links = drawXenoTrialsTeamFinisherLinksV238(context, teamViewV238,
+        { floor: XENO_TRIALS_ARENA_V96.floor, reducedMotion: reduceMotion() });
+      teamFinisherDrawV238 = { actors, links, fixture: neutralFinisherV211,
+        participantMotion: 'stationary-native-terminal-pivots' };
     }
     const gripContactDrawn = groundGripPoseV213?.contact
       && groundGripPoseV213.actors.every(({ fighter }) => rigDrawsV154.get(fighter.side)?.groundGripV213);
@@ -1081,6 +1131,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       || match.phase === 'match-over' && !outroPlaying()) return false;
     for (const key of heldKeys) blockedKeys.add(key);
     clearInputs();
+    teamFinisherV238 = pauseXenoTrialsTeamFinisherV238(teamFinisherV238, true);
     if (match.phase === 'match-over') { if(outroV155)outroV155 = {...outroV155,paused:true}; if(terminalV156)terminalV156={...terminalV156,paused:true}; if(exitV157)exitV157={...exitV157,paused:true}; if(landingV157)landingV157={...landingV157,paused:true}; finisherV207=pauseXenoTrialsFinisherV207(finisherV207,true); }
     else setPausedV232(true);
     previousTime = null; frameDelta = 0;
@@ -1107,7 +1158,10 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     // movement state. No observer/callback sees the temporary unpaused state.
     match.paused = false; match.accumulator = 0;
     try {
-      stepXenoTrialsMatchV96(match, XENO_TRIALS_STEP_V96, input, practiceV207.opponentInput(input));
+      const sequenceInput = labSequencesV238?.beforeStep(match, input);
+      stepXenoTrialsMatchV96(match, XENO_TRIALS_STEP_V96, input,
+        sequenceInput === undefined ? practiceV207.opponentInput(input) : sequenceInput);
+      labSequencesV238?.afterStep(match, input);
       practiceV207.observe(input, match.tick !== before);
     } finally { match.paused = true; match.accumulator = 0; previousTime = null; }
     if (match.tick === before) return false;
@@ -1128,6 +1182,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       || match.phase === 'match-over' && !outroPlaying()) return false;
     clearInputs();
     if (gamepadRaf !== null) cancelFrame(gamepadRaf); gamepadRaf = null;
+    teamFinisherV238 = pauseXenoTrialsTeamFinisherV238(teamFinisherV238, false);
     if (match.phase === 'match-over') { if(outroV155)outroV155 = {...outroV155,paused:false}; if(terminalV156)terminalV156={...terminalV156,paused:false}; if(exitV157)exitV157={...exitV157,paused:false}; if(landingV157)landingV157={...landingV157,paused:false}; finisherV207=pauseXenoTrialsFinisherV207(finisherV207,false); }
     else setPausedV232(false);
     if (practiceV207) releaseControlsV232('opponent', {});
@@ -1143,9 +1198,14 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   }
   function skipSequence() {
     if (!canSkipSequence()) return false;
+    if (teamFinisherPendingV238() && teamFinisherV238.phase === 'offered') {
+      teamFinisherV238 = skipXenoTrialsTeamFinisherV238(teamFinisherV238);
+      clearInputs(); previousTime = null; render(); notify(true); return true;
+    }
     let changed = false;
     if (outroPlaying() || practiceV207?.canCloseOutroV211()) {
       finisherV207 = skipXenoTrialsFinisherV207(finisherV207);
+      teamFinisherV238 = skipXenoTrialsTeamFinisherV238(teamFinisherV238);
       outroV155 = skipXenoTrialsOutroV155(outroV155); terminalV156=skipXenoTrialsOutroV155(terminalV156); exitV157=skipXenoTrialsOutroV155(exitV157); landingV157=skipXenoTrialsOutroV155(landingV157); running = false; changed = true;
       if (raf !== null) cancelFrame(raf); raf = null;
       if (!practiceV207?.terminalFinishedV221(finisherV207, { explicitSkip: true, reducedMotion: reduceMotion() }))
@@ -1162,8 +1222,20 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     render(); notify(true); return true;
   }
   function canActivateFinisher() {
-    return (emittedResult || practiceV207?.allowsFinisherV221() === true) && running && !stopped && !assetFailure && !isPaused() && !reduceMotion() && windowAvailable()
+    return !teamFinisherPendingV238() && (emittedResult || practiceV207?.allowsFinisherV221() === true) && running && !stopped && !assetFailure && !isPaused() && !reduceMotion() && windowAvailable()
       && finisherV207?.phase === 'offered' && options.canActivateFinisher?.() !== false;
+  }
+  function confirmTeamFinishV238(side) {
+    if (!emittedResult || !running || !loaded || stopped || assetFailure || isPaused() || !windowAvailable()
+      || reduceMotion() || options.canActivateFinisher?.() === false || teamFinisherV238?.phase !== 'offered') return false;
+    const next = confirmXenoTrialsTeamFinisherV238(teamFinisherV238, side);
+    if (next === teamFinisherV238) return false;
+    teamFinisherV238 = next; previousTime = null; render(); notify(true); return true;
+  }
+  function closeTeamPresentationV238() {
+    finisherV207 = skipXenoTrialsFinisherV207(finisherV207);
+    outroV155 = skipXenoTrialsOutroV155(outroV155); terminalV156 = skipXenoTrialsOutroV155(terminalV156);
+    exitV157 = skipXenoTrialsOutroV155(exitV157); landingV157 = skipXenoTrialsOutroV155(landingV157);
   }
   function activateFinisher(id) {
     if (!canActivateFinisher()) return false;
@@ -1183,11 +1255,14 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   }
   function keydown(event) {
     if (replayPlayerV232 && !['KeyP', 'Escape'].includes(event.code)) return;
-    if (localInputV232?.ownsOpponentKey(event.code)) return;
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
     const tag = String(event.target?.tagName || '').toLowerCase();
     if (['input', 'select', 'textarea'].includes(tag) || event.target?.isContentEditable
       || event.target?.closest?.('input, select, textarea, [contenteditable]:not([contenteditable="false"])')) return;
+    if (teamFinisherV238?.phase === 'offered' && ['KeyF', 'NumpadEnter'].includes(event.code)) {
+      event.preventDefault?.(); if (!event.repeat) confirmTeamFinishV238(event.code === 'KeyF' ? 'player' : 'opponent'); return;
+    }
+    if (localInputV232?.ownsOpponentKey(event.code)) return;
     if (!event.repeat && (keyActionV232(event.code) || ['KeyP', 'Escape', 'KeyT'].includes(event.code))) void sound.unlock(event);
     if (['KeyP', 'Escape'].includes(event.code)) {
       event.preventDefault?.(); if (!event.repeat) isPaused() ? resume() : pause(); return;
@@ -1222,6 +1297,8 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       const fullscreen = target?.closest?.('[data-xt="tablet-fullscreen"]');
       const finishing = finisherV207?.phase === 'offered'
         && target?.closest?.('[data-xt="finisher"], [data-xt="finisher-alternative"]');
+      const teamFinishing = teamFinisherV238?.phase === 'offered'
+        && target?.closest?.('[data-xt="team-finish-j1"], [data-xt="team-finish-j2"]');
       if (returning || fullscreen) {
         // Tablet controls stay activatable while held combat inputs are released.
         for (const key of heldKeys) blockedKeys.add(key);
@@ -1229,7 +1306,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       }
       // Accessible combat buttons and native round transitions own their
       // explicit activation. Their focus must not insert a competing pause.
-      if (target === canvas || returning || fullscreen || finishing || control && options.controlsRoot?.contains(control)
+      if (target === canvas || returning || fullscreen || finishing || teamFinishing || control && options.controlsRoot?.contains(control)
         || target?.closest?.('[data-xt="pause"], [data-xt="resume-overlay"], [data-xt="skip-sequence"], [data-xt="taunt"], [data-xt="next"], [data-xt="practice-record"], [data-xt="practice-telemetry-toggle"]')) return;
       pause();
     });
@@ -1315,16 +1392,20 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     frameDelta = dt;
     previousTime = timestamp;
     if (checkpointRetry) checkpointRetry.delay -= dt;
-    if (match.phase === 'match-over' && (outroV155 || terminalV156 || exitV157 || landingV157 || finisherPendingV207())) {
+    if (match.phase === 'match-over' && (teamFinisherPendingV238() || outroV155 || terminalV156 || exitV157 || landingV157 || finisherPendingV207())) {
       // A separate finite presentation clock. The completed engine/result are
       // immutable; the result callback was already delivered before this frame.
       frameDelta = 0;
       if (reduceMotion()) {
+        teamFinisherV238 = skipXenoTrialsTeamFinisherV238(teamFinisherV238);
         finisherV207 = skipXenoTrialsFinisherV207(finisherV207);
         if(outroV155)outroV155 = {...skipXenoTrialsOutroV155(outroV155),reducedMotion:true};
         if(terminalV156)terminalV156 = {...skipXenoTrialsOutroV155(terminalV156),reducedMotion:true};
         if(exitV157)exitV157={...skipXenoTrialsOutroV155(exitV157),reducedMotion:true};
         if(landingV157)landingV157={...skipXenoTrialsOutroV155(landingV157),reducedMotion:true};
+      } else if (teamFinisherPendingV238()) {
+        teamFinisherV238 = advanceXenoTrialsTeamFinisherV238(teamFinisherV238, dt * 1000);
+        if (teamFinisherV238.phase === 'complete') closeTeamPresentationV238();
       } else if (finisherV207?.phase === 'playing') {
         finisherV207 = advanceXenoTrialsFinisherV207(finisherV207, dt * 1000);
         if (finisherV207.phase === 'complete') {
@@ -1394,7 +1475,10 @@ export function createXenoTrialsRuntimeV96(options = {}) {
         else {
           for (let interval = dt; interval > 1e-10 && practiceV207.active; interval -= XENO_TRIALS_STEP_V96) {
             const tick = match.tick, active = match.phase === 'active';
-            stepXenoTrialsMatchV96(match, Math.min(interval, XENO_TRIALS_STEP_V96), playerInput, practiceV207.opponentInput(playerInput));
+            const sequenceInput = labSequencesV238?.beforeStep(match, playerInput);
+            stepXenoTrialsMatchV96(match, Math.min(interval, XENO_TRIALS_STEP_V96), playerInput,
+              sequenceInput === undefined ? practiceV207.opponentInput(playerInput) : sequenceInput);
+            labSequencesV238?.afterStep(match, playerInput);
             practiceV207.observe(playerInput, active && match.tick !== tick);
           }
           if (!practiceV207.active) {
@@ -1412,6 +1496,9 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       if (roundStarted) prepareRoundPresentation();
       if (match.phase === 'match-over' && !hordeProtocol) {
         const reducedMotion = reduceMotion();
+        if (options.teamFinisherV238 === true && !replayPlayerV232 && !restored && !practiceV207 && !advancedTrainingV234
+          && !takeoverV237 && !coopV234 && options.canActivateFinisher?.() !== false)
+          teamFinisherV238 = createXenoTrialsTeamFinisherV238(match, { reducedMotion });
         if (!practiceV207) exitV157 = createXenoTrialsSurvivalExitV225(match, cameraView, reducedMotion, images);
         if (!exitV157) {
           outroV155 = createXenoTrialsPilotOutroV197(match, createXenoTrialsOutroV155(match, reducedMotion, images), reducedMotion);
@@ -1514,16 +1601,28 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       if (!isPaused()) pause();
       saveCoopCheckpointV236('stop');
     }
-    checkpointNow('stop'); finishReplayV232(); localInputV232?.stop(); sound.stop();
+    checkpointNow('stop'); finishReplayV232(); localInputV232?.stop(); labSequencesV238?.stop(); sound.stop();
     stopped = true; running = false; outroV155 = null; terminalV156=null; tauntV156=null; exitV157=null; landingV157=null;
     finisherV207 = null; finisherViewV207 = null; finisherFixturesV208 = []; neutralFinisherV211 = null;
+    teamFinisherV238 = null; teamFinisherDrawV238 = null;
     clearInputs(); if (raf !== null) cancelFrame(raf); raf = null;
     if (gamepadRaf !== null) cancelFrame(gamepadRaf); gamepadRaf = null; reactions.clear();
     for (const cancel of [...pendingLoads]) cancel();
     for (const remove of listeners.splice(0)) remove(); images.clear(); rigDrawsV154.clear(); captureViewV163=null; groundGripPoseV213=null;
     canvas.width = originalSize.width; canvas.height = originalSize.height;
   }
-  return Object.freeze({ start, pause, resume, stop, skipSequence, taunt, activateFinisher,
+  return Object.freeze({ start, pause, resume, stop, skipSequence, taunt, activateFinisher, confirmTeamFinishV238,
+    labSequenceActionV238(action, value = {}) {
+      if (!labSequencesV238 || !value || typeof value !== 'object' || Array.isArray(value)) return false;
+      const terminalSave = ['commit', 'discard'].includes(action) && match.phase === 'match-over';
+      if (!terminalSave && !canEditLabV236()) return false;
+      const actions = { record: () => labSequencesV238.startCapture(value.slot), stop: () => labSequencesV238.stopCapture(),
+        commit: () => labSequencesV238.commitCapture(), import: () => labSequencesV238.importLegacy(value.slot),
+        play: () => labSequencesV238.startPlayback(value), 'stop-play': () => labSequencesV238.stopPlayback(),
+        clear: () => labSequencesV238.clearSlot(value.slot), discard: () => labSequencesV238.reset() };
+      if (!Object.hasOwn(actions, action)) return false;
+      const applied = actions[action](); if (!stopped) { render(); notify(true); } return applied;
+    },
     setLabDiagnosticsV237(enabled) {
       if (typeof enabled !== 'boolean' || !canEditLabV236()) return false;
       labV236.diagnostics = enabled; render(); notify(true); return true;
