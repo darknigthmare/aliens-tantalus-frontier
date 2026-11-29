@@ -9,6 +9,7 @@ import { clearXenoTrialsMovementV210 } from './xeno-trials-movement-v210.js';
 import { clearXenoTrialsGroundRecoveryV211 } from './xeno-trials-defense-v211.js';
 import { clearXenoTrialsParryV208, isXenoTrialsParryingV208 } from './xeno-trials-defense-v208.js';
 import { getXenoTrialsAssistProfileV233, getXenoTrialsAssistProfilesV233 } from './xeno-trials-assist-profiles-v233.js';
+import { XENO_TRIALS_ASSIST_COUNTERPLAY_V239 } from './xeno-trials-assist-counterplay-v239.js';
 
 /** A MIRE exhibition rule, not a canonical ability or an additional fighter.
  * A reserve member enters once, performs its existing grounded light (or its
@@ -143,6 +144,8 @@ function finish(match, side, reason, native) {
   const state = match.assistsV232.sides[side], deployment = state.deployment;
   const actor = actorOf(match, side);
   if (!deployment) return;
+  for (const fighter of match.fighters) if (deployment.counterplayV239
+    && fighter.parryV208?.openingId === deployment.counterplayV239.parryId) fighter.parryV208.openingId = 0;
   if (reason === 'complete' || reason === 'interrupted' || reason === 'parried') state.stats.completed++;
   else state.stats.cancelled++;
   if (deployment.attackId && !deployment.contact) state.stats.whiffs++;
@@ -163,6 +166,8 @@ function finish(match, side, reason, native) {
 function beginExit(match, side, reason, native) {
   const state = match.assistsV232.sides[side], deployment = state.deployment, actor = actorOf(match, side);
   if (!deployment || deployment.stage === 'exit') return;
+  for (const fighter of match.fighters) if (deployment.counterplayV239
+    && fighter.parryV208?.openingId === deployment.counterplayV239.parryId) fighter.parryV208.openingId = 0;
   deployment.stage = 'exit'; deployment.stageTicks = 0; deployment.exitReason = reason;
   actor.attack = null; actor.guard = false;
   actor.assistV232.stage = 'exit'; actor.assistV232.stageTicks = 0;
@@ -288,6 +293,9 @@ export function stepXenoTrialsAssistsV232(match, inputsBySide = {}, native = {})
     } else if (deployment.stage === 'exit') {
       if (actor.stun <= 0) actor.x = clamp(actor.x - deployment.direction * limits.exitDistance / limits.exitTicks, arena.left, arena.right);
       if (deployment.stageTicks >= limits.exitTicks) { finish(match, side, deployment.exitReason || 'complete', native); continue; }
+    } else if (deployment.stage === 'parried-v239'
+      && match.tick - deployment.counterplayV239.tick >= XENO_TRIALS_ASSIST_COUNTERPLAY_V239.recoveryTicks) {
+      beginExit(match, side, 'parried', native);
     }
     if (deployment.ticks >= limits.maximumTicks) { finish(match, side, 'timeout', native); continue; }
     Object.assign(actor.assistV232, { stage: deployment.stage, stageTicks: deployment.stageTicks, ticks: deployment.ticks });
@@ -326,7 +334,19 @@ export function afterXenoTrialsAssistsV232(match, native) {
     for (const receipt of receipts) {
       if (receipt.type === 'parry-v208' && receipt.attackIdV208 === deployment.attackId) {
         state.stats.parriesReceived++; deployment.contact = true;
-        beginExit(match, side, 'parried', native);
+        // A side-only opening could strike the absent active teammate. Keep
+        // the exposed native body for a bounded, vulnerable recovery instead.
+        if (receipt.attackerAssistInstanceV232 === deployment.instanceId
+          && receipt.attackerInstanceV232 === actor.instanceIdV232) {
+          deployment.counterplayV239 = { parryId: receipt.id, tick: receipt.tick,
+            defenderInstanceId: receipt.targetInstanceV232 };
+          deployment.stage = 'parried-v239'; deployment.stageTicks = 0;
+          actor.attack = null; actor.guard = false;
+          Object.assign(actor.assistV232, { stage: deployment.stage, stageTicks: 0 });
+          emit(match, native, 'assist-counter-window-v239', { side, instanceId: deployment.instanceId,
+            memberInstanceId: actor.instanceIdV232, targetInstanceV232: receipt.targetInstanceV232,
+            parryId: receipt.id, recoveryTicks: XENO_TRIALS_ASSIST_COUNTERPLAY_V239.recoveryTicks });
+        } else beginExit(match, side, 'parried', native);
       }
       if (receipt.type === 'block' && receipt.attackerInstanceV232 === actor.instanceIdV232) state.stats.blocksReceived++;
     }

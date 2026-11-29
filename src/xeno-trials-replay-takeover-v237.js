@@ -21,7 +21,7 @@ export function createXenoTrialsReplayTakeoverV237(value, position, profile, opt
   if (!XENO_TRIALS_REPLAY_TAKEOVER_V237.behaviors.includes(behavior)) return null;
   const replay = normalizeXenoTrialsReplayV232(value), config = replay?.config, exhibition = config?.exhibitionV232;
   if (!replay || !exhibition || exhibition.mode !== 'duel' || exhibition.assists !== false
-    || exhibition.clashV233 || exhibition.duoV236 || config.coopV234 || config.hordeV180
+    || exhibition.clashV233 || exhibition.duoV236 || exhibition.stageLinksV239 || config.coopV234 || config.hordeV180
     || config.operationV188 || config.activityV119) return null;
   const owned = new Set(profile.unlocked);
   if (!owned.has(config.playerId) || !owned.has(config.opponentId)) return null;

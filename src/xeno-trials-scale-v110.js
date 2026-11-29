@@ -67,5 +67,16 @@ export function createXenoTrialsCameraV119(fighters, viewport = { width: 1000, h
       translateY: camera.floor - 450 * camera.zoom, pixelsPerMeter: 90 * camera.zoom };
   };
   update(fighters);
-  return Object.freeze({ update, getState: () => update(fighters) });
+  return Object.freeze({ update, getState: () => update(fighters),
+    // Accepted sector passages translate the whole world reference. Translate
+    // camera memory by the same amount before fitting, retaining combat scale
+    // and velocity history instead of interpreting the passage as a sprint.
+    rebase(deltaX) {
+      if (!Number.isFinite(deltaX)) return false;
+      camera.center += deltaX;
+      if (camera.previousCenter !== null) camera.previousCenter += deltaX;
+      return true;
+    },
+    reset() { camera.initialized = false; camera.previousCenter = null; }
+  });
 }

@@ -2,6 +2,8 @@ import { getXenoTrialsSuperMeterV148, getXenoTrialsSuperV148 } from './xeno-tria
 import { XENO_TRIALS_PARRY_V208, getXenoTrialsParryOpeningV208, getXenoTrialsParryReceiptV208 } from './xeno-trials-defense-v208.js';
 import { getXenoTrialsPhysicalCounter } from './xeno-trials-super-kits-v209.js';
 import { XENO_TRIALS_EXPLODER_COUNTER_V211 } from './xeno-trials-super-kits-v211.js';
+import { getXenoTrialsAssistCounterplayActorV239, isXenoTrialsAssistCounterplayTargetV239,
+  isXenoTrialsAssistCounterplayProofV239 } from './xeno-trials-assist-counterplay-v239.js';
 
 export const XENO_TRIALS_RIPOSTE_KIND_V208 = 'super-riposte';
 
@@ -47,7 +49,9 @@ export function getXenoTrialsRiposteReadinessV208(match, fighter, definition) {
     label: move?.label ?? null, labelEn: move?.labelEn ?? null, description: move?.description ?? null,
     descriptionEn: move?.descriptionEn ?? null, meter, maximum: 100, ready: reason === null,
     reason, remainingTicks: receipt ? Math.max(0, receipt.tick + XENO_TRIALS_PARRY_V208.openingTicks - match.tick) : 0,
-    receipt, attacker });
+    receipt, attacker, ...(receipt?.attackerAssistInstanceV232 !== undefined ? {
+      targetKindV239: 'assist', targetInstanceV239: receipt.attackerAssistInstanceV232,
+      targetMemberInstanceV239: receipt.attackerInstanceV232 } : {}) });
   if (!move) return answer('unavailable');
   if (!match || !fighter || match.paused || match.phase !== 'active' || match.presentation?.blocksSimulation || fighter.hp <= 0)
     return answer('inactive');
@@ -55,7 +59,9 @@ export function getXenoTrialsRiposteReadinessV208(match, fighter, definition) {
   if (match.config.roundSeconds - match.timeRemaining < (match.config.rulesV119?.specialLockSeconds || 0)) return answer('locked');
   const receipt = getXenoTrialsParryReceiptV208(match, fighter);
   const attacker = receipt && getXenoTrialsParryOpeningV208(match, fighter);
-  if (!attacker || attacker.attack?.id !== receipt.attackIdV208) return answer('parry');
+  if (!attacker || (receipt.attackerAssistInstanceV232 !== undefined
+    ? getXenoTrialsAssistCounterplayActorV239(match, receipt) !== attacker
+    : attacker.attack?.id !== receipt.attackIdV208)) return answer('parry');
   if (fighter.attack || fighter.stun > 0 || fighter.y > 0 || fighter.movesetV207?.evade) return answer('busy', receipt, attacker);
   if (fighter.specialCooldown > 0) return answer('cooldown', receipt, attacker);
   if (meter < move.meterCost) return answer('meter', receipt, attacker);
@@ -72,11 +78,13 @@ export function getXenoTrialsRiposteStatusV208(state, language = 'fr') {
   const translated = { parry: 'Successful parry required', inactive: 'Paused', rules: 'Disabled by rules',
     locked: 'Locked', busy: 'Action in progress', cooldown: 'Recovering', meter: 'Insufficient meter', stamina: 'Insufficient stamina' };
   return english
-    ? `${state.labelEn} · ${state.ready ? 'Guard + Super' : translated[state.reason] || 'Unavailable'}`
-    : `${state.label} · ${state.ready ? 'Garde + Super' : french[state.reason] || 'Indisponible'}`;
+    ? `${state.labelEn}${state.targetKindV239 === 'assist' ? ' · Exposed support' : ''} · ${state.ready ? 'Guard + Super' : translated[state.reason] || 'Unavailable'}`
+    : `${state.label}${state.targetKindV239 === 'assist' ? ' · Soutien exposé' : ''} · ${state.ready ? 'Garde + Super' : french[state.reason] || 'Indisponible'}`;
 }
 
 export function isXenoTrialsRiposteTargetV208(attack, enemy) {
+  if (attack.riposteV208?.target?.startsWith('assist-'))
+    return isXenoTrialsAssistCounterplayTargetV239(attack.riposteV208.target, enemy);
   return attack.riposteV208?.target === (enemy.instanceIdV180 ?? enemy.side);
 }
 
@@ -97,8 +105,9 @@ export function validXenoTrialsRiposteAttackV208(attack, fighter, match, move) {
   if (Math.abs(attack.age * 120 - ticks) > 1e-8 || proof.tick > launchTick
     || launchTick - proof.tick >= XENO_TRIALS_PARRY_V208.openingTicks) return false;
   const expectedSide = fighter.side === 'player' ? 'opponent' : 'player';
+  const assist = isXenoTrialsAssistCounterplayProofV239(match, proof.target, expectedSide);
   if (!match.hordeV180 || expectedSide === 'player') {
-    if (proof.target !== expectedSide) return false;
+    if (proof.target !== expectedSide && !assist) return false;
   } else if (!/^horde-[1-9]\d*$/.test(proof.target) || Number(proof.target.slice(6)) > match.hordeV180.serial) return false;
   const events = match.events;
   if (!Array.isArray(events)) return false;
@@ -112,6 +121,8 @@ export function validXenoTrialsRiposteAttackV208(attack, fighter, match, move) {
   if (parry) {
     if (parry.type !== 'parry-v208' || parry.tick !== proof.tick || parry.attackIdV208 !== proof.attackId
       || parry.side !== fighter.side || parry.attacker !== expectedSide || parry.damage !== 0
+      || assist && (parry.attackerAssistInstanceV232 !== proof.target || parry.targetInstanceV232 !== fighter.instanceIdV232)
+      || !assist && parry.attackerAssistInstanceV232 !== undefined
       || match.hordeV180 && (parry.attackerInstanceV180 !== proof.target || parry.targetInstanceV180 !== (fighter.instanceIdV180 ?? fighter.side)))
       return false;
   } else if (!Number.isInteger(events[0]?.id) || proof.parryId >= events[0].id) return false;

@@ -16,6 +16,7 @@ import { getXenoTrialsResearchLabAssetsV209 } from '../src/xeno-trials-research-
 import { XENO_TRIALS_RESEARCH_FIGHTERS_V210, getXenoTrialsResearchAssetsV210 } from '../src/xeno-trials-research-v210.js';
 import { XENO_TRIALS_RESEARCH_MEDIA_V210 } from '../src/xeno-trials-research-media-v210.js';
 import { XENO_TRIALS_MENU_ASSETS_V222 } from '../src/xeno-trials-menu-media-v222.js';
+import { XENO_TRIALS_TRANSIT_ASSETS_V239 } from '../src/xeno-trials-transit-art-v239.js';
 import { XENO_TRIALS_FIGHT_EFFECTS_V223, getXenoTrialsArenaAssetsV223 as stageAssets,
   getXenoTrialsFighterAssetsV223 as fighterAssets } from '../src/xeno-trials-offline-v223.js';
 import { xenoTrialsOfflineWorkerV223 } from './xeno-trials-offline-worker-v223.mjs';
@@ -25,7 +26,7 @@ const entryModule = 'src/xeno-trials-standalone.js';
 const launchPage = 'xeno-trials.html';
 const digest = value => createHash('sha256').update(value).digest('hex');
 
-export const XENO_TRIALS_BUILD_REVISION = 238;
+export const XENO_TRIALS_BUILD_REVISION = 239;
 export const xenoTrialsCacheName = fingerprint => `atf-trials-v${XENO_TRIALS_BUILD_REVISION}-${fingerprint.slice(0, 24)}`;
 
 const icons = [192, 512].flatMap(size => ['any', 'maskable'].map(purpose => ({
@@ -72,7 +73,8 @@ export async function planXenoTrialsBuildV207(base, info) {
   const researchMenuMedia = getXenoTrialsResearchAssetsV210()
     .map(path => required(path.slice(1)));
   const menuMedia = XENO_TRIALS_MENU_ASSETS_V222.map(path => required(path.slice(1)));
-  const assets = new Set([...bootstrapArt, ...audioAssets, ...poseAssets, ...researchAssets, ...researchMedia, ...menuMedia]);
+  const transitMedia = XENO_TRIALS_TRANSIT_ASSETS_V239.map(path => required(path.slice(1)));
+  const assets = new Set([...bootstrapArt, ...audioAssets, ...poseAssets, ...researchAssets, ...researchMedia, ...menuMedia, ...transitMedia]);
   for (const path of modules) {
     assert.notEqual(path, 'src/app.js', 'The Trials package cannot boot the campaign application.');
     const code = await readFile(join(base, path), 'utf8');
@@ -114,7 +116,7 @@ export async function planXenoTrialsBuildV207(base, info) {
     ...[...entranceStages].flatMap(stageAssets)
   ].map(path => required(path.slice(1)));
   const copyPaths = [...new Set([...modules, ...css, ...assets, required('LICENSE_NOTICE.md')])].sort();
-  const shellPaths = [manifestPath, audioManifest, ...modules, ...css, ...bootstrapArt, ...starterArt, ...poseAssets, ...researchMedia, ...researchMenuMedia, ...menuMedia]
+  const shellPaths = [manifestPath, audioManifest, ...modules, ...css, ...bootstrapArt, ...starterArt, ...poseAssets, ...researchMedia, ...researchMenuMedia, ...menuMedia, ...transitMedia]
     .map(path => '/' + path);
   // AudioAssetBankV77 uses the stamped sound hash in the request URL.
   const audioUrls = audioSources.map(({ path, sha256 }) => `${path}?v=${sha256.slice(0, 16)}`);

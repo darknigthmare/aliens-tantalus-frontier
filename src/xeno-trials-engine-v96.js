@@ -56,6 +56,9 @@ import { normalizeXenoTrialsCoopV235 } from './xeno-trials-coop-v235.js';
 import { initializeXenoTrialsDuoV236, stepXenoTrialsDuoV236, observeXenoTrialsDuoLaunchV236,
   afterXenoTrialsDuoV236, gateXenoTrialsDuoV236, releaseXenoTrialsDuoControlsV236,
   resetXenoTrialsDuoV236 } from './xeno-trials-duo-v236.js';
+import { XENO_TRIALS_STAGE_LINKS_V239, initializeXenoTrialsStageLinksV239, stepXenoTrialsStageLinksV239,
+  gateXenoTrialsStageLinksV239, releaseXenoTrialsStageLinkControlsV239,
+  resetXenoTrialsStageLinksV239 } from './xeno-trials-stage-links-v239.js';
 export { XENO_TRIALS_ATTACKS_V96 } from './xeno-trials-combat-contract-v186.js';
 
 export const XENO_TRIALS_STEP_V96 = 1 / 120;
@@ -101,6 +104,11 @@ export function createXenoTrialsMatchV96(config = {}) {
       exhibition.clashV233 = { mode: clash.mode, ...(clash.airHeavyV237 === true ? { airHeavyV237: true } : {}) };
     if (exhibition.mode === 'tag' && exhibition.assists && exhibition.controls === 'local'
       && config.exhibitionV232.duoV236 === true) exhibition.duoV236 = true;
+    if (config.exhibitionV232.stageLinksV239 === true && exhibition.mode === 'duel'
+      && exhibition.controls === 'local' && config.exhibitionV232.assists !== true
+      && !config.exhibitionV232.clashV233 && !config.coopV234
+      && !config.activityV119 && !config.hordeV180 && !config.operationV188
+      && XENO_TRIALS_STAGE_LINKS_V239.stageIds.includes(config.stageId)) exhibition.stageLinksV239 = true;
   }
   const operation = getXenoTrialsOperationV188(config.activityV119?.branch === 'operations' ? config.activityV119.id : config.operationV188?.id);
   const hordeProtocol = getXenoTrialsHordeProtocolV180(coop?.protocolId || operation?.hordeProtocolId || (config.activityV119?.branch === 'horde'
@@ -156,6 +164,7 @@ export function createXenoTrialsMatchV96(config = {}) {
   }
   initializeXenoTrialsClashV233(match);
   initializeXenoTrialsDuoV236(match);
+  initializeXenoTrialsStageLinksV239(match);
   return match;
 }
 function event(match, type, extra = {}) {
@@ -312,10 +321,12 @@ export function nextXenoTrialsRoundV96(match) {
   }
   if (match.clashV233) resetXenoTrialsClashV233(match);
   resetXenoTrialsDuoV236(match);
+  resetXenoTrialsStageLinksV239(match);
   event(match, 'round-start', { round: match.round }); return true;
 }
 export function setXenoTrialsPausedV96(match, paused) {
   if (!match || match.phase === 'match-over') return false;
+  if (paused === true) gateXenoTrialsStageLinksV239(match);
   if (match.coopV234) {
     if (paused === true) gateXenoTrialsCoopV234(match, coopNativeV234(match));
     match.paused = paused === true; match.accumulator = 0;
@@ -350,6 +361,7 @@ export function releaseXenoTrialsControlsV150(match, side, controls = {}) {
   if (!match || match.phase === 'match-over' || !['player', 'opponent'].includes(side)) return false;
   const fighter = match.coopV234 ? match.fighters.find(f => f.controlSideV234 === side) : match.fighters.find(f => f.side === side);
   if (!fighter) return false;
+  releaseXenoTrialsStageLinkControlsV239(match, side, controls);
   if (match.tagV232) {
     releaseXenoTrialsTagControlsV232(match, side, controls);
     releaseXenoTrialsAssistControlsV232(match, side, controls);
@@ -391,7 +403,7 @@ function launchRiposteV208(match, fighter, definition) {
   clearXenoTrialsMovePoseV207(fighter);
   fighter.facing = attacker.x >= fighter.x ? 1 : -1;
   fighter.attack = { kind: XENO_TRIALS_RIPOSTE_KIND_V208, age: 0, hit: false, emitted: false,
-    facing: fighter.facing, id: ++match.serial, riposteV208: { target: attacker.instanceIdV180 ?? attacker.side,
+    facing: fighter.facing, id: ++match.serial, riposteV208: { target: attacker.assistV232?.instanceId ?? attacker.instanceIdV180 ?? attacker.side,
       parryId: receipt.id, tick: receipt.tick, attackId: receipt.attackIdV208 } };
   fighter.superMeterV148 = 0;
   fighter.stamina -= move.spec.cost;
@@ -719,9 +731,7 @@ function applyImpact(match, impact) {
   const parry = resolveXenoTrialsParryV208(match, impact);
   if (parry) {
     if (from.assistV232) {
-      // The native riposte contract addresses a side. The exposed reserve can
-      // be parried, but must never grant a counter against its absent teammate.
-      to.parryV208.openingId = 0;
+      // Preserve the native opening; V239 resolves the exact exposed deployment.
       event(match, 'parry-v208', { ...parry, attackerInstanceV232: from.instanceIdV232,
         attackerAssistInstanceV232: from.assistV232.instanceId, targetInstanceV232: to.instanceIdV232 });
     } else event(match, 'parry-v208', parry);
@@ -1056,6 +1066,7 @@ function fixedStep(match, playerControls, opponentControls, dt) {
   if (match.hordeV180) { fixedHordeStepV180(match, playerControls, opponentControls, dt); return; }
   match.tick++;
   if (match.synthEffectsV110) match.synthEffectsV110 = match.synthEffectsV110.map(effect => ({ ...effect, life: effect.life - dt })).filter(effect => effect.life > 0);
+  if (stepXenoTrialsStageLinksV239(match, { player: playerControls, opponent: opponentControls }, exhibitionNativeV232(match, dt))) return;
   if (match.phase !== 'active') {
     if (match.duoV236) gateXenoTrialsDuoV236(match, { player: playerControls, opponent: opponentControls }, exhibitionNativeV232(match, dt));
     gateXenoTrialsClashV233(match, { player: playerControls, opponent: opponentControls }, exhibitionNativeV232(match, dt));
@@ -1235,8 +1246,8 @@ export function stepXenoTrialsMatchV96(match, dt, playerInput = {}, opponentInpu
   }
   match.opponentInputSourceV163 = source;
   match.accumulator += Math.min(dt, .25);
-  const a = input(playerInput, Boolean(match.operationV188), Boolean(match.config.exhibitionV232));
-  const b = opponentInput === null && !match.coopV234 ? null : input(opponentInput, false, Boolean(match.config.exhibitionV232));
+  const a = input(playerInput, Boolean(match.operationV188 || match.stageLinksV239), Boolean(match.config.exhibitionV232));
+  const b = opponentInput === null && !match.coopV234 ? null : input(opponentInput, Boolean(match.stageLinksV239), Boolean(match.config.exhibitionV232));
   while (match.accumulator + 1e-10 >= XENO_TRIALS_STEP_V96) {
     match.accumulator = Math.max(0, match.accumulator - XENO_TRIALS_STEP_V96);
     fixedStep(match, a, b, XENO_TRIALS_STEP_V96);

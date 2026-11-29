@@ -1,6 +1,12 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-xeno-trials-lab-sequences-team-consignment-routes-survey-v238';
+const CACHE = 'atf-v143-xeno-trials-input-stage-transit-assist-counterplay-v239';
 const SHELL = Object.freeze([
+  '/src/xeno-trials-exhibition-ui-v239.js',
+  '/assets/openai/xeno-trials-v239/architecture/mire-transit-frame.png',
+  '/src/xeno-trials-input-buffer-v239.js',
+  '/src/xeno-trials-stage-links-v239.js',
+  '/src/xeno-trials-assist-counterplay-v239.js',
+  '/src/xeno-trials-transit-art-v239.js',
   '/src/xeno-trials-lab-sequences-v238.js',
   '/src/xeno-trials-team-finisher-v238.js',
   '/src/xeno-trials-character-routes-v238.js',

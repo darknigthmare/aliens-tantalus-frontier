@@ -1,3 +1,5 @@
+import { getXenoTrialsAssistCounterplayActorV239 } from './xeno-trials-assist-counterplay-v239.js';
+
 export const XENO_TRIALS_PARRY_V208 = Object.freeze({ cost: 9, activeTicks: 8, cooldownTicks: 36, openingTicks: 42 });
 
 const instanceOf = fighter => fighter.instanceIdV180 || fighter.side;
@@ -35,18 +37,20 @@ export function isXenoTrialsParryingV208(match, fighter) {
 }
 
 export function validXenoTrialsParryEventV208(match, event) {
+  const assist = event?.attackerAssistInstanceV232 !== undefined;
   if (!event || event.type !== 'parry-v208' || !Number.isSafeInteger(event.id) || event.id < 2 || event.id > match.serial
     || !Number.isSafeInteger(event.tick) || event.tick < 1 || event.tick > match.tick
     || !Number.isSafeInteger(event.attackIdV208) || event.attackIdV208 < 1 || event.attackIdV208 >= event.id
     || event.damage !== 0 || !['player', 'opponent'].includes(event.side)
     || !['player', 'opponent'].includes(event.attacker) || event.side === event.attacker
-    || Object.keys(event).length !== (match.hordeV180 ? 9 : 7) || !Array.isArray(match.events)) return false;
+    || Object.keys(event).length !== (assist ? 10 : match.hordeV180 ? 9 : 7) || !Array.isArray(match.events)) return false;
   const witnessId = event.attackIdV208 + 1;
   if (witnessId >= event.id) return false;
   const witness = match.events.find(row => row?.id === witnessId);
   if (match.events[0]?.id <= witnessId) {
     if (witness?.type !== 'attack' || witness.side !== event.attacker || witness.tick > event.tick) return false;
   }
+  if (assist) return !match.hordeV180 && Boolean(getXenoTrialsAssistCounterplayActorV239(match, event));
   if (!match.hordeV180) return event.targetInstanceV180 === undefined && event.attackerInstanceV180 === undefined;
   const instanceMatches = (side, instance) => side === 'player' ? instance === 'player' || Boolean(match.coopV234 && instance === 'coop-p2')
     : /^horde-[1-9]\d*$/.test(instance) && Number(instance.slice(6)) <= match.hordeV180.serial;
@@ -64,8 +68,10 @@ export function getXenoTrialsParryReceiptV208(match, fighter) {
   return receipt;
 }
 
-const findAttacker = (match, receipt) => match.fighters.find(source => source.hp > 0 && source.side === receipt.attacker
-  && (!match.hordeV180 || instanceOf(source) === receipt.attackerInstanceV180)) || null;
+const findAttacker = (match, receipt) => receipt.attackerAssistInstanceV232 !== undefined
+  ? getXenoTrialsAssistCounterplayActorV239(match, receipt)
+  : match.fighters.find(source => source.hp > 0 && source.side === receipt.attacker
+    && (!match.hordeV180 || instanceOf(source) === receipt.attackerInstanceV180)) || null;
 
 export function getXenoTrialsParryOpeningV208(match, fighter) {
   const receipt = getXenoTrialsParryReceiptV208(match, fighter);

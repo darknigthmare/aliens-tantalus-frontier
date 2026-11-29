@@ -127,7 +127,7 @@ export function createXenoTrialsLocalInputV232(options = {}) {
   function available() {
     return !stopped && focused() && !safeBool(options.isPaused, false) && safeBool(options.acceptsControls, true);
   }
-  function getInput(side, latch = true) {
+  function getInput(side, latch = true, keyboard = true) {
     synchronizeBindings();
     synchronizePadBindings();
     if (side === 'opponent' && !opponentEnabled) return empty();
@@ -137,7 +137,7 @@ export function createXenoTrialsLocalInputV232(options = {}) {
     }
     const result = { ...slots[side].input };
     const mapping = mappings[side];
-    for (const code of held) if (owns(mapping, code)) result[mapping[code]] = true;
+    if (keyboard) for (const code of held) if (owns(mapping, code)) result[mapping[code]] = true;
     return normal(result);
   }
   function emitRelease(reason, side = null) {
@@ -148,6 +148,7 @@ export function createXenoTrialsLocalInputV232(options = {}) {
     if (stopped || releasing) return false;
     releasing = true;
     try {
+      options.inputBufferV239?.suspend(reason);
       for (const code of held) blocked.add(code);
       held.clear();
       for (const slot of Object.values(slots)) {
@@ -169,9 +170,14 @@ export function createXenoTrialsLocalInputV232(options = {}) {
     if (stopped || !ownsKey(event.code)) return;
     const accepted = synchronizeAvailability();
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || !focusTarget(event.target)) {
-      held.delete(event.code); blocked.add(event.code); emitRelease('key-target', sideForKey(event.code)); return;
+      const side = sideForKey(event.code);
+      options.inputBufferV239?.press(side, `key:${event.code}`, mappings[side]?.[event.code], { accepted: false, repeat: event.repeat === true });
+      held.delete(event.code); blocked.add(event.code); emitRelease('key-target', side); return;
     }
     event.preventDefault?.();
+    const side = sideForKey(event.code);
+    options.inputBufferV239?.press(side, `key:${event.code}`, mappings[side]?.[event.code],
+      { accepted: accepted && !blocked.has(event.code), repeat: event.repeat === true });
     if (!accepted || event.repeat && !held.has(event.code)) blocked.add(event.code);
     else if (!blocked.has(event.code)) held.add(event.code);
   }
@@ -180,6 +186,7 @@ export function createXenoTrialsLocalInputV232(options = {}) {
     synchronizeBindings();
     const side = sideForKey(event.code);
     if (!side && !held.has(event.code) && !blocked.has(event.code)) return;
+    options.inputBufferV239?.release(side, `key:${event.code}`);
     held.delete(event.code); blocked.delete(event.code);
     if (side) emitRelease('keyup', side);
   }
@@ -297,7 +304,7 @@ export function createXenoTrialsLocalInputV232(options = {}) {
     }
   });
   if (typeof requestFrame === 'function') raf = requestFrame(frame);
-  return Object.freeze({ getOpponentInput: () => getInput('opponent'), getPlayerInput: () => getInput('player'),
+  return Object.freeze({ getOpponentInput: (read = {}) => getInput('opponent', true, read.keyboard !== false), getPlayerInput: (read = {}) => getInput('player', true, read.keyboard !== false),
     ownsKey, ownsOpponentKey: code => { synchronizeBindings(); return opponentEnabled && owns(mappings.opponent, code); },
     release, stop, poll, view });
 }

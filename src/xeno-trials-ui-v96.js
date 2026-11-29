@@ -13,7 +13,7 @@ import { createXenoTrialsArchiveMapV234, loadXenoTrialsArchiveMapV234, saveXenoT
   selectXenoTrialsArchiveNodeV234, claimXenoTrialsArchiveFragmentV234, renderXenoTrialsArchiveMapV234 } from './xeno-trials-archive-map-v234.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_V238 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV238 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v238.js';
 import { renderReplayArchiveV232 } from './xeno-trials-exhibition-ui-v232.js';
-import { renderXenoTrialsExhibitionFormV237 as renderXenoTrialsExhibitionFormV233, buildExhibitionConfigV237 as buildExhibitionConfigV233, readXenoTrialsExhibitionSelectionV237 as readXenoTrialsExhibitionSelectionV233 } from './xeno-trials-exhibition-ui-v237.js';
+import { renderXenoTrialsExhibitionFormV239 as renderXenoTrialsExhibitionFormV233, buildExhibitionConfigV239 as buildExhibitionConfigV233, readXenoTrialsExhibitionSelectionV239 as readXenoTrialsExhibitionSelectionV233 } from './xeno-trials-exhibition-ui-v239.js';
 import { getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';
 import { getXenoTrialsRelationViewV237 } from './xeno-trials-relations-v237.js';
 import { renderXenoTrialsRelationV237 } from './xeno-trials-relations-ui-v237.js';
@@ -399,7 +399,7 @@ export class XenoTrialsUiV96 {
               <p>Les attaques et interactions dépendent du spécimen et de l’épreuve.</p>
             </section>
           </div>
-          <div data-xt="bindings-editor"></div><div data-xt="pad-bindings-editor"></div><p data-xt="mode-help"></p><p data-xt="duo-help" hidden></p><p data-xt="operation-orders" hidden></p>
+          <div data-xt="bindings-editor"></div><div data-xt="pad-bindings-editor"></div><p data-xt="mode-help"></p><p data-xt="duo-help" hidden></p><p data-xt="stage-links-help" hidden></p><p data-xt="operation-orders" hidden></p>
           <p>${moveHint}</p><p>${parryHint}</p>
           <p>Selon le spécimen, maintenez Garde en reculant pour bloquer. Si votre garde cède, relâchez-la et pressez-la de nouveau au signal de redressement.</p>
         </section>
@@ -1133,7 +1133,7 @@ export class XenoTrialsUiV96 {
     const profile = this.state();
     return Boolean(this.active && this.canCommit() && this.selectionStep === 'combat' && !profile.pending
       && source.ownerId === this.getOwnerIdV233() && snapshot.paused
-      && config?.exhibitionV232?.mode === 'duel' && !config.exhibitionV232.clashV233
+      && config?.exhibitionV232?.mode === 'duel' && !config.exhibitionV232.clashV233 && !config.exhibitionV232.stageLinksV239
       && snapshot.phase === 'active' && snapshot.fighters.length === 2 && snapshot.fighters.every(f => f.hp > 0 && profile.unlocked.includes(f.id)));
   }
   takeoverReplayV237(event) {
@@ -2052,7 +2052,9 @@ export class XenoTrialsUiV96 {
     this.el('operation-input-hint').hidden = this.el('operation-orders').hidden = !operation;
     if (operation) this.el('operation-orders').textContent = operation.orders;
     const interactControl = this.root.querySelector('[data-xeno-action="interact"]');
-    if (interactControl) interactControl.hidden = !operation;
+    if (interactControl) interactControl.hidden = !operation && !snapshot.stageLinksViewV239;
+    this.el('stage-links-help').hidden = !snapshot.stageLinksViewV239;
+    if (snapshot.stageLinksViewV239) this.el('stage-links-help').textContent = 'LIAISON DES SECTEURS · Rejoignez la baie ensemble, au sol et sans attaquer. Chaque opérateur confirme avec sa commande Interagir, indiquée dans Commandes. Chaque accord expire après 1,5 seconde. Les PV et les ressources restent engagés pendant le transit.';
     if (operation) {
       this.el('operation-title').textContent = operation.title;
       this.el('operation-phase').textContent = snapshot.paused ? 'PAUSE' : operation.phase;
@@ -2236,7 +2238,7 @@ export class XenoTrialsUiV96 {
         const counter = escape === 'ready' ? 'CONTRE · GARDE + RAPIDE' : escape === 'committed' ? 'MAINTENEZ GARDE'
           : escape === 'failed' ? 'GARDE · SORTIE STANDARD' : '';
         const recoveryHint = getXenoTrialsGroundRecoveryHintV218(snapshot, fighter);
-        const notice = counter || recoveryHint || (riposte.ready ? 'RIPOSTE · GARDE + SUPER' : parry.openingTicks > 0 ? 'OUVERTURE' : parry.active ? 'PARADE' : '');
+        const notice = counter || recoveryHint || (riposte.ready ? riposte.targetKindV239 === 'assist' ? 'RIPOSTE SOUTIEN · GARDE + SUPER' : 'RIPOSTE · GARDE + SUPER' : parry.openingTicks > 0 ? 'OUVERTURE' : parry.active ? 'PARADE' : '');
         if (this.lastParryNoticeV208 !== notice) {
           this.lastParryNoticeV208 = notice;
           hint.hidden = !notice;

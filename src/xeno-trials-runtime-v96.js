@@ -1,3 +1,6 @@
+import { getXenoTrialsCurrentStageV239, getXenoTrialsStageLinksViewV239, XENO_TRIALS_STAGE_LINKS_V239 } from './xeno-trials-stage-links-v239.js';
+import { XENO_TRIALS_TRANSIT_ART_V239, drawXenoTrialsTransitArtV239 } from './xeno-trials-transit-art-v239.js';
+import { createXenoTrialsInputBufferV239 } from './xeno-trials-input-buffer-v239.js';
 import { getXenoTrialsCoopViewV235 as getXenoTrialsCoopViewV234 } from './xeno-trials-coop-v235.js';
 import { getXenoTrialsCoopActorsV234 } from './xeno-trials-coop-v234.js';
 import { resumeXenoTrialsCoopCheckpointV236 } from './xeno-trials-coop-checkpoint-v236.js';
@@ -314,7 +317,9 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   let operationSceneV202 = null;
   let operationSceneV203 = null;
   let operationSceneV204 = null;
-  const snapshot = () => ({ ...getXenoTrialsSnapshotV96(match), presentation: presentationView(),
+  const snapshot = () => ({ ...getXenoTrialsSnapshotV96(match),
+    currentStageIdV239: getXenoTrialsCurrentStageV239(match), stageLinksViewV239: getXenoTrialsStageLinksViewV239(match),
+    transitDrawV239: transitDrawV239 ? { ...transitDrawV239 } : null, presentation: presentationView(),
     ...(match.clashV233 ? { clashViewV233: getXenoTrialsClashViewV233(match) } : {}),
     ...(match.duoV236 ? { duoViewV236: getXenoTrialsDuoViewV236(match) } : {}),
     ...(exhibitionV232 ? { exhibitionViewV232: { format: exhibitionV232.mode, controls: exhibitionV232.controls,
@@ -349,6 +354,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     bossV186: hordeProtocol ? getXenoTrialsHordeBossViewV186(hordeProtocol, match.hordeV180, match.fighters) : null,
     defeatedViewsV186: hordeProtocol ? defeatedBodiesV186().map(ghost => ({ id: ghost.fighter.id,
       instanceId: ghost.fighter.instanceIdV180, cue: { ...ghost.cue }, opacity: ghost.opacity })) : [],
+    inputBufferV239: inputBufferV239.view(),
     paused: isPaused(), canSkipSequenceV212: canSkipSequence(), outroV155: outroV155 ? JSON.parse(JSON.stringify(outroV155)) : null,
     terminalV156: terminalV156 ? JSON.parse(JSON.stringify(terminalV156)) : null,
     tauntV156: tauntV156 ? JSON.parse(JSON.stringify(tauntV156)) : null,
@@ -383,6 +389,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       return { side: fighter.side, id: signature?.id || null, canonExact: false, animation: signature?.animation || null };
     }),
     stageVisual: !stage.backdrop ? 'procedural' : images.has(stage.backdrop) ? 'backdrop-ready' : loaded ? 'procedural-fallback' : 'loading' });
+  const inputBufferV239 = createXenoTrialsInputBufferV239();
   const images = new Map(), buttonKeys = new Map(), heldKeys = new Set(), blockedKeys = new Set(), heldPointers = new Map(), pendingLoads = new Set(), virtual = {}, listeners = [];
   const observedMovement = createEnemyImportMotionTrackerV107();
   let running = false, stopped = false, loaded = false, loading = null, raf = null, previousTime = null, exited = false;
@@ -404,8 +411,10 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   let lastGroundBreakState = null, lastGroundRecoveryHint = '', lastPlayerSuperReady = false;
   let lastPlayerParryCue = '';
   const originalSize = { width: canvas.width, height: canvas.height };
-  const stage = XENO_TRIALS_STAGES_V96.find(s => s.id === match.config.stageId);
-  const observeStageV211 = createXenoTrialsStageEventsV211(stage.id, match, XENO_TRIALS_ARENA_V96);
+  let stage = XENO_TRIALS_STAGES_V96.find(s => s.id === getXenoTrialsCurrentStageV239(match));
+  let cameraPassesV239 = match.stageLinksV239?.passes ?? 0, cameraRoundV239 = match.round;
+  let transitDrawV239 = null;
+  let observeStageV211 = createXenoTrialsStageEventsV211(stage.id, match, XENO_TRIALS_ARENA_V96);
   canvas.width = XENO_TRIALS_ARENA_V96.width; canvas.height = XENO_TRIALS_ARENA_V96.height;
   canvas.setAttribute?.('data-xeno-display-scale-v110', String(displayScale));
   canvas.tabIndex = 0; canvas.setAttribute?.('aria-label', 'Xeno Trials : duel 2D. Flèches pour se déplacer, J K L pour attaquer, I pour le super chargé, S pour la garde, T pour un défi de présentation, P pour la pause.');
@@ -414,7 +423,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     window: host, document: doc, canvas, readGamepads, acceptsControls,
     getBindingsV234: readBindingsV234,
     getPadBindingsV235: readPadBindingsV235,
-    teamEnabledV235: exhibitionV232?.mode === 'tag', allowInteractV235: false,
+    teamEnabledV235: exhibitionV232?.mode === 'tag', allowInteractV235: Boolean(match.stageLinksV239), inputBufferV239,
     opponentEnabled: Boolean(coopV234 || exhibitionV232?.controls === 'local'),
     opponentGamepadIndex: coopV234 || exhibitionV232?.controls === 'local' ? 1 : null,
     isPaused, isFocused: windowAvailable, requestAnimationFrame: requestFrame, cancelAnimationFrame: cancelFrame,
@@ -427,6 +436,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     target.addEventListener(type, handler, settings); listeners.push(() => target.removeEventListener(type, handler, settings));
   }
   function clearInputs() {
+    inputBufferV239.suspend('runtime-clear');
     labSequencesV238?.suspend();
     heldKeys.clear(); buttonKeys.clear(); heldPointers.clear(); for (const key of ACTIONS) virtual[key] = false;
     gamepadInput = {}; gamepad.reset();
@@ -435,14 +445,14 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     const captures = [...pointerOwners]; pointerOwners.clear();
     for (const [id, button] of captures) { try { button.releasePointerCapture?.(id); } catch {} }
   }
-  function controls() {
+  function controls(buffered = false) {
     const result = { ...virtual };
-    const local = localInputV232?.getPlayerInput();
+    const local = localInputV232?.getPlayerInput({ keyboard: !buffered });
     if (local) for (const action of ACTIONS) if (local[action]) result[action] = true;
     for (const action of ACTIONS) if (gamepadInput[action]) result[action] = true;
-    for (const key of heldKeys) if (keyActionV232(key)) result[keyActionV232(key)] = true;
-    for (const action of heldPointers.values()) result[action] = true;
-    for (const action of buttonKeys.values()) result[action] = true;
+    if (!buffered) for (const key of heldKeys) if (keyActionV232(key)) result[keyActionV232(key)] = true;
+    if (!buffered) for (const action of heldPointers.values()) result[action] = true;
+    if (!buffered) for (const action of buttonKeys.values()) result[action] = true;
     return result;
   }
   function checkpointNow(reason = 'periodic') {
@@ -915,6 +925,20 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   }
   function render() {
     if (stopped) return;
+    const currentStageId = getXenoTrialsCurrentStageV239(match);
+    const passes = match.stageLinksV239?.passes ?? 0;
+    if (match.stageLinksV239 && (passes !== cameraPassesV239 || match.round !== cameraRoundV239)) {
+      const portal = XENO_TRIALS_STAGE_LINKS_V239.portals[stage.id];
+      if (passes === cameraPassesV239 + 1 && match.round === cameraRoundV239
+        && portal?.targetStageId === currentStageId) camera.rebase(portal.arrivalX - portal.x);
+      else camera.reset();
+      cameraPassesV239 = passes; cameraRoundV239 = match.round;
+    }
+    if (stage.id !== currentStageId) {
+      stage = XENO_TRIALS_STAGES_V96.find(entry => entry.id === currentStageId);
+      observeStageV211 = createXenoTrialsStageEventsV211(stage.id, match, XENO_TRIALS_ARENA_V96);
+      stageEventsV211 = null;
+    }
     reactions.refresh(match);
     rigDrawsV154.clear();
     finisherViewV207 = getXenoTrialsFinisherViewV207(finisherV207);
@@ -928,6 +952,24 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     canvas.setAttribute?.('data-xeno-camera-zoom-v119', String(cameraView.zoom));
     drawArena();
     context.save(); context.translate(cameraView.translateX, cameraView.translateY); context.scale(cameraView.zoom, cameraView.zoom);
+    const stageLink = getXenoTrialsStageLinksViewV239(match);
+    transitDrawV239 = null;
+    if (stageLink) {
+      const state = stageLink.transit ? 'transit' : stageLink.cooldownTicks > 0 ? 'cooldown'
+        : Object.values(stageLink.approvals).some(Boolean) ? 'armed' : stageLink.ready ? 'ready' : 'closed';
+      transitDrawV239 = drawXenoTrialsTransitArtV239(context, {
+        image: images.get(XENO_TRIALS_TRANSIT_ART_V239.path), x: stageLink.portal.x,
+        groundY: XENO_TRIALS_ARENA_V96.floor, state, label: stageLink.portal.label,
+        timeMs: match.tick * XENO_TRIALS_STEP_V96 * 1000, reducedMotion: reduceMotion() });
+      // Optional painted hardware may fail to load. The visible threshold and
+      // frame remain at the same native portal; no invisible passage is needed.
+      if (!transitDrawV239) {
+        const x = stageLink.portal.x, y = XENO_TRIALS_ARENA_V96.floor;
+        context.strokeStyle = stageLink.ready ? '#83d9b4' : '#dfb15b'; context.lineWidth = 12;
+        context.strokeRect(x - 310, y - 420, 620, 420);
+        text(stageLink.portal.label, x, y - 440, 16, '#dfb15b', 'center', 560);
+      }
+    }
     finisherFixturesV208 = hordeProtocol ? [] : [
       ...drawXenoTrialsFinisherFixturesV208(context, stage.id, finisherViewV207),
       ...drawXenoTrialsFinisherFixturesV209(context, stage.id, finisherViewV207),
@@ -1086,6 +1128,14 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     if (!hordeProtocol && options.htmlHud !== true) {
       text(`${Math.ceil(match.timeRemaining)}`, 500, 61, 32, '#eee3bd', 'center');
       text(`MANCHE ${match.round}`, 500, 96, 12, '#b4c4d2', 'center');
+    }
+    if (stageLink) {
+      const line = stageLink.transit ? 'TRANSIT AUTORISÉ' : stageLink.cooldownTicks > 0 ? 'PRESSURISATION'
+        : stageLink.ready ? `BAIE DISPONIBLE · OPÉRATEURS ${Number(stageLink.approvals.player) + Number(stageLink.approvals.opponent)} / 2`
+          : 'REJOINDRE LA BAIE DE TRANSIT';
+      // Sector telemetry belongs to the game screen. Command bindings stay in
+      // the pause menu, alongside the other fighting-game controls.
+      text(`${stage.label} · ${line}`, 500, 144, 12, '#b5d9d5', 'center', 760);
     }
     const intro = presentationView();
     // A short round can finish before the fight signal fades. Terminal and
@@ -1255,10 +1305,15 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   }
   function keydown(event) {
     if (replayPlayerV232 && !['KeyP', 'Escape'].includes(event.code)) return;
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    const rejectPressV239 = () => {
+      const action = keyActionV232(event.code);
+      if (action && !localInputV232?.ownsKey(event.code)) inputBufferV239.press('player', `key:${event.code}`, action,
+        { accepted: false, repeat: event.repeat === true });
+    };
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) { rejectPressV239(); return; }
     const tag = String(event.target?.tagName || '').toLowerCase();
     if (['input', 'select', 'textarea'].includes(tag) || event.target?.isContentEditable
-      || event.target?.closest?.('input, select, textarea, [contenteditable]:not([contenteditable="false"])')) return;
+      || event.target?.closest?.('input, select, textarea, [contenteditable]:not([contenteditable="false"])')) { rejectPressV239(); return; }
     if (teamFinisherV238?.phase === 'offered' && ['KeyF', 'NumpadEnter'].includes(event.code)) {
       event.preventDefault?.(); if (!event.repeat) confirmTeamFinishV238(event.code === 'KeyF' ? 'player' : 'opponent'); return;
     }
@@ -1273,9 +1328,11 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     // Native menu buttons keep Space/Enter activation. Combat control buttons
     // have their own root handler; bubbling must never add a second jump/input.
     if (['button', 'a', 'summary'].includes(tag)
-      || event.target?.closest?.('button, a[href], summary, [role="button"], [role="link"]')) return;
+      || event.target?.closest?.('button, a[href], summary, [role="button"], [role="link"]')) { rejectPressV239(); return; }
     if (event.code === 'KeyT') { event.preventDefault?.(); if(!event.repeat)taunt(); return; }
     if (keyActionV232(event.code)) {
+      inputBufferV239.press('player', `key:${event.code}`, keyActionV232(event.code),
+        { accepted: acceptsControls() && !blockedKeys.has(event.code), repeat: event.repeat === true });
       event.preventDefault?.();
       // Repeats originating in a menu or during an unavailable phase cannot
       // manufacture a fresh combat press after focus/countdown returns.
@@ -1285,7 +1342,16 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   }
   function registerInputs() {
     listen(host, 'keydown', keydown);
-    listen(host, 'keyup', event => { heldKeys.delete(event.code); blockedKeys.delete(event.code); buttonKeys.delete(event.code); if (replayPlayerV232 || localInputV232?.ownsOpponentKey(event.code)) return; releaseControlsV232('player', controls()); });
+    listen(host, 'keyup', event => { inputBufferV239.release(null, `key:${event.code}`); inputBufferV239.release('player', `button:${event.code}`); heldKeys.delete(event.code); blockedKeys.delete(event.code); buttonKeys.delete(event.code); if (replayPlayerV232 || localInputV232?.ownsOpponentKey(event.code)) return; releaseControlsV232('player', controls()); });
+    // A pause can release pointer capture and clear its former owner. The real
+    // contact may subsequently end outside that element; retain its quarantine
+    // until this physical release, then admit the next contact with the same ID.
+    for (const type of ['pointerup', 'pointercancel']) listen(host, type, event => {
+      inputBufferV239.release('player', `pointer:${event.pointerId}`);
+      const released = heldPointers.delete(event.pointerId);
+      pointerOwners.delete(event.pointerId);
+      if (released) releaseControlsV232('player', controls());
+    });
     listen(host, 'blur', pause);
     listen(host, 'focus', () => { if (isPaused()) { pollGamepad(); armPausedGamepad(); } });
     listen(host, 'pagehide', () => { if (!pause()) checkpointNow('pagehide'); });
@@ -1317,7 +1383,12 @@ export function createXenoTrialsRuntimeV96(options = {}) {
         if (!bounds.width || !bounds.height) return;
         const column = clamp(Math.floor(4 * (event.clientX - bounds.left) / bounds.width), 0, 3);
         const row = clamp(Math.floor(4 * (event.clientY - bounds.top) / bounds.height), 0, 3);
-        heldPointers.set(event.pointerId, getXenoTrialsTouchZonesV233(match.config, XENO_TRIALS_TOUCH_ZONES_V217)[row * 4 + column]);
+        const action = getXenoTrialsTouchZonesV233(match.config, XENO_TRIALS_TOUCH_ZONES_V217)[row * 4 + column];
+        if (heldPointers.get(event.pointerId) !== action) {
+          inputBufferV239.release('player', `pointer:${event.pointerId}`);
+          inputBufferV239.press('player', `pointer:${event.pointerId}`, action, { accepted: acceptsControls() });
+        }
+        heldPointers.set(event.pointerId, action);
       };
       listen(canvas, 'pointerdown', event => {
         if (event.pointerType !== 'touch' || !acceptsControls()) return;
@@ -1331,6 +1402,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       });
       for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) listen(canvas, type, event => {
         if (pointerOwners.get(event.pointerId) !== canvas) return;
+        inputBufferV239.release('player', `pointer:${event.pointerId}`);
         heldPointers.delete(event.pointerId);
         pointerOwners.delete(event.pointerId);
         releaseControlsV232('player', controls());
@@ -1343,16 +1415,19 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       const action = button?.getAttribute('data-xeno-action');
       if (!ACTIONS.has(action) || !root.contains(button)) return;
       event.preventDefault?.(); event.stopPropagation?.();
+      inputBufferV239.press('player', `button:${event.code}`, action,
+        { accepted: acceptsControls(), repeat: event.repeat === true });
       if (!event.repeat && acceptsControls()) { void sound.unlock(event); buttonKeys.set(event.code, action); }
     });
     listen(root, 'keyup', event => {
       if (!['Space', 'Enter'].includes(event.code)) return;
       // Keyup may target a different button after keyboard focus moves.
+      inputBufferV239.release('player', `button:${event.code}`);
       const released = buttonKeys.delete(event.code);
       releaseControlsV232('player', controls());
       if (released) { event.preventDefault?.(); event.stopPropagation?.(); }
     });
-    listen(root, 'focusout', () => { buttonKeys.clear(); releaseControlsV232('player', controls()); });
+    listen(root, 'focusout', () => { inputBufferV239.suspend('button-focus'); buttonKeys.clear(); releaseControlsV232('player', controls()); });
     listen(root, 'pointerdown', event => {
       // Secondary mouse/pen buttons retain their native meaning; multi-touch
       // contacts use button 0 and must not be rejected by isPrimary.
@@ -1361,10 +1436,12 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       const action = button?.getAttribute('data-xeno-action');
       if (!ACTIONS.has(action) || !root.contains(button) || !acceptsControls()) return;
       void sound.unlock(event);
+      inputBufferV239.press('player', `pointer:${event.pointerId}`, action);
       event.preventDefault?.(); heldPointers.set(event.pointerId, action); pointerOwners.set(event.pointerId, button);
       try { button.setPointerCapture?.(event.pointerId); } catch {}
     });
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) listen(root, type, event => {
+      inputBufferV239.release('player', `pointer:${event.pointerId}`);
       heldPointers.delete(event.pointerId); pointerOwners.delete(event.pointerId);
       releaseControlsV232('player', controls());
     });
@@ -1451,43 +1528,43 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       presentation = advanceXenoPresentationV97(presentation, dt * (tutorialIntro ? 400 : 1000), match.paused || doc?.hidden || !loaded);
       if (wasBlocking && !presentationView().blocksSimulation) clearInputs();
       if (!wasBlocking) {
-        const playerInput = controls();
-        if (advancedTrainingV234) {
-          for (let interval = dt; interval > 1e-10 && advancedTrainingV234.view().state === 'active'; interval -= XENO_TRIALS_STEP_V96) {
-            const before = match.tick, active = match.phase === 'active';
+        // Event edges are consumed at the native clock, including when one RAF
+        // contains several simulation ticks. Pads and virtual held state are
+        // merged independently and never receive manufactured release edges.
+        for (let interval = dt; interval > 1e-10; interval -= XENO_TRIALS_STEP_V96) {
+          if (advancedTrainingV234 && advancedTrainingV234.view().state !== 'active'
+            || practiceV207 && !practiceV207.active) break;
+          const tick = match.tick, active = match.phase === 'active';
+          let opponent = coopV234 || exhibitionV232?.controls === 'local'
+            ? localInputV232.getOpponentInput({ keyboard: false }) : null;
+          const retained = inputBufferV239.beforeStep(match, controls(true), opponent);
+          const playerInput = retained.playerInput;
+          opponent = retained.opponentInput;
+          if (advancedTrainingV234) {
             const teacher = match.fighters.find(fighter => fighter.side === 'opponent');
             const teacherRelease = options.advancedCoachV234 !== false
               && Object.values(teacher?.rearmControls || {}).some(Boolean);
             const taught = teacherRelease ? {} : advancedTrainingV234.opponentInput(playerInput);
-            const opponent = taught === undefined ? localInputV232?.getOpponentInput() ?? null : taught;
-            stepXenoTrialsMatchV96(match, Math.min(interval, XENO_TRIALS_STEP_V96), playerInput, opponent);
-            advancedTrainingV234.observe(playerInput, active && match.tick !== before);
+            if (taught !== undefined) opponent = taught;
+          } else if (practiceV207) {
+            const sequence = labSequencesV238?.beforeStep(match, playerInput);
+            opponent = sequence === undefined ? practiceV207.opponentInput(playerInput) : sequence;
           }
-          if (advancedTrainingV234.view().state !== 'active') {
-            running = false; clearInputs(); render(); notify(true); return;
-          }
-        } else if (!practiceV207) {
-          const opponentInput = coopV234 || exhibitionV232?.controls === 'local' ? localInputV232.getOpponentInput() : null;
-          const recorded = replayRecorderV232?.beforeStep(match, dt, playerInput, opponentInput);
-          stepXenoTrialsMatchV96(match, dt, playerInput, opponentInput);
+          const step = Math.min(interval, XENO_TRIALS_STEP_V96);
+          const recorded = !practiceV207 && !advancedTrainingV234
+            && replayRecorderV232?.beforeStep(match, step, playerInput, opponent);
+          stepXenoTrialsMatchV96(match, step, playerInput, opponent);
+          inputBufferV239.afterStep(match);
           if (recorded) replayRecorderV232.afterStep(match);
-        }
-        else {
-          for (let interval = dt; interval > 1e-10 && practiceV207.active; interval -= XENO_TRIALS_STEP_V96) {
-            const tick = match.tick, active = match.phase === 'active';
-            const sequenceInput = labSequencesV238?.beforeStep(match, playerInput);
-            stepXenoTrialsMatchV96(match, Math.min(interval, XENO_TRIALS_STEP_V96), playerInput,
-              sequenceInput === undefined ? practiceV207.opponentInput(playerInput) : sequenceInput);
+          if (advancedTrainingV234) advancedTrainingV234.observe(playerInput, active && match.tick !== tick);
+          if (practiceV207) {
             labSequencesV238?.afterStep(match, playerInput);
             practiceV207.observe(playerInput, active && match.tick !== tick);
           }
-          if (!practiceV207.active) {
-            running = false;
-            clearInputs();
-            render();
-            notify(true);
-            return;
-          }
+        }
+        if (advancedTrainingV234 && advancedTrainingV234.view().state !== 'active'
+          || practiceV207 && !practiceV207.active) {
+          running = false; clearInputs(); render(); notify(true); return;
         }
       }
       tauntV156=advanceXenoTrialsTauntV156(tauntV156,match,dt*1000,controls(),reduceMotion());
@@ -1553,8 +1630,13 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       if (stopped) return false;
       const preloadFighters = hordeProtocol ? [...(coopV234 ? match.fighters.slice(0, 2) : [match.fighters[0]]), ...hordeProtocol.opponentIds.map(id => ({ id }))] : teamFightersV232();
       const paths = [...new Set(preloadFighters.map(f => getXenoTrialsArtV96(f.id, f.variant).path))];
-      const allPaths = [...new Set([...paths,...(stage.backdrop?[stage.backdrop]:[]),...getXenoTrialsStageAssetsV180(stage.id),...getXenoTrialsStageAssetsV190(stage.id),
-        ...getXenoTrialsFranchiseStageAssetsV192(stage.id),
+      const preloadStagesV239 = match.stageLinksV239 ? XENO_TRIALS_STAGE_LINKS_V239.stageIds
+        .map(id => XENO_TRIALS_STAGES_V96.find(entry => entry.id === id)) : [stage];
+      const allPaths = [...new Set([...paths,
+        ...preloadStagesV239.flatMap(entry => [...(entry.backdrop ? [entry.backdrop] : []),
+          ...getXenoTrialsStageAssetsV180(entry.id), ...getXenoTrialsStageAssetsV190(entry.id),
+          ...getXenoTrialsFranchiseStageAssetsV192(entry.id)]),
+        ...(match.stageLinksV239 ? [XENO_TRIALS_TRANSIT_ART_V239.path] : []),
         ...preloadFighters.flatMap(fighter => [introPlateV230(fighter)?.path, victoryPlateV231(fighter)?.path]).filter(Boolean),
         ...preloadFighters.flatMap(fighter => getXenoTrialsPoseAssetsV209(fighter, getXenoTrialsArtV96(fighter.id, fighter.variant))),
         ...(hordeProtocol ? [] : getXenoTrialsCaptureAssetsV163(teamFightersV232()))])];
@@ -1605,7 +1687,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     stopped = true; running = false; outroV155 = null; terminalV156=null; tauntV156=null; exitV157=null; landingV157=null;
     finisherV207 = null; finisherViewV207 = null; finisherFixturesV208 = []; neutralFinisherV211 = null;
     teamFinisherV238 = null; teamFinisherDrawV238 = null;
-    clearInputs(); if (raf !== null) cancelFrame(raf); raf = null;
+    clearInputs(); inputBufferV239.stop(); if (raf !== null) cancelFrame(raf); raf = null;
     if (gamepadRaf !== null) cancelFrame(gamepadRaf); gamepadRaf = null; reactions.clear();
     for (const cancel of [...pendingLoads]) cancel();
     for (const remove of listeners.splice(0)) remove(); images.clear(); rigDrawsV154.clear(); captureViewV163=null; groundGripPoseV213=null;
@@ -1660,6 +1742,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     seekReplayV232(position) {
       if (stopped || !replayPlayerV232 || !replayPlayerV232.seek(position)) return false;
       refreshReplayMatchV232(); previousTime = null; frameDelta = 0;
+      if (match.stageLinksV239) camera.reset();
       if (raf !== null) cancelFrame(raf); raf = null;
       reactions.clear(); rigDrawsV154.clear(); render(); notify(true); return true;
     },

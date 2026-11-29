@@ -18,7 +18,7 @@ export const XENO_TRIALS_REPLAY_LIMITS_V232 = Object.freeze({
 // SHA-256 of the sorted, transitive ES-module source closure of the native
 // engine. The verifier can refresh this line with --update-source-hash after a
 // deliberate engine change; older source identities are never played silently.
-export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = 'e5ecb4fbd599f92b05ccfb6135fba558503fc7d3620c82af9e8ca3b648f84946';
+export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '4b694b2d7c7ec2b52cef09f8b54e0fa10d1f1d2e03bdf9fe06f8ee3660ad2da5';
 export const XENO_TRIALS_REPLAY_ACTIONS_V232 = Object.freeze([
   'left', 'right', 'jump', 'guard', 'light', 'heavy', 'special', 'super',
   'crouch', 'evade', 'antiAir', 'parry', 'signature2', 'signature3', 'tag', 'assist', 'interact',
@@ -93,7 +93,9 @@ function validMember(member) {
   return definition.variants.length ? definition.variants.includes(member.variant) : member.variant === null;
 }
 function validExhibition(value) {
-  const optional = ['assistProfilesV233', 'clashV233', 'duoV236'].filter(key => Object.hasOwn(value || {}, key));
+  const optional = ['assistProfilesV233', 'clashV233', 'duoV236', 'stageLinksV239'].filter(key => Object.hasOwn(value || {}, key));
+  if (Object.hasOwn(value || {}, 'stageLinksV239') && (value.stageLinksV239 !== true
+    || value.mode !== 'duel' || value.controls !== 'local' || value.assists !== false || value.clashV233)) return false;
   if (Object.hasOwn(value || {}, 'duoV236') && (value.duoV236 !== true || value.mode !== 'tag'
     || value.controls !== 'local' || value.assists !== true)) return false;
   if (Object.hasOwn(value || {}, 'assistProfilesV233') && (value.mode !== 'tag' || value.assists !== true
