@@ -23,7 +23,7 @@ export const XENO_TRIALS_SUCCESSORS_V234 = freeze({
   },
   "scripts/audit-xeno-trials-v233.mjs": {
     "kind": "tooling",
-    "sha256": "19a226229d9a337c340a4f5a79570e03ebf270a764a61208a0649a0ed5cd0084",
+    "sha256": "a0c4f169c7289f2be5f5b2dcbee07b9e614ec3babb5794c738deb436ca40d29b",
     "previousSha256": "7ee047e803ebed5775c5058acaecfcd7c7213aef4de9d373d308d3d26b3a500a"
   },
   "scripts/build-xeno-trials-v207.mjs": {
