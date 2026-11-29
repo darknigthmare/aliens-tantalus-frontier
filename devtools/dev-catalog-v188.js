@@ -120,6 +120,16 @@ export function buildDevCatalogV188() {
   main('main-story-moyeu', L('Entre S3 et S4 · Le moyeu (gravité réduite)', 'Between S3 and S4 · The hub (low gravity)'), mission('story-moyeu', { milestone: 'stations' }));
   main('main-story-recuperation', L('Début de l’Acte V · L’atterrissage (observation)', 'Start of Act V · The landing (observation)'), mission('story-recuperation', { milestone: 'council' }));
   main('main-council', L('Acte V · Conseil de guerre (table tactique)', 'Act V · War council (tactical table)'), { kind: 'view', view: 'command', milestone: 'council' }, { sceneId: 'act5:council' });
+  // Owner decision MD-1 (2026-11-29): the later effects of the added missions, where they apply.
+  main('main-aftermath-command', L('Suites des missions ajoutées (Commandement)', 'Added missions aftermath (Command)'),
+    { kind: 'view', view: 'command', milestone: 'council', before: ['story-quai-nord', 'colony-c3', 'story-route-depot', 'story-moyeu', 'story-recuperation', 'colony-a-ecole', 'colony-a-pluie', 'colony-a-registre', 'station-a-sas', 'station-a-kessler', 'station-a-journaux', 'station-a-ivarsson'] },
+    { sceneId: 'aftermath:command', keywords: 'suites aftermath md-1 conseil council' });
+  main('main-aftermath-act4', L('Acte IV après « La route du dépôt » (sortie repérée)', 'Act IV after "The depot road" (scouted exit)'),
+    mission('special-black-cocoon', { milestone: 'interlude', before: ['station-s2', 'colony-c2', 'colony-c3', 'story-route-depot'], choices: { added: { 'story-route-depot': { approach: 'fence' } } } }), { sceneId: 'mission:special-black-cocoon#aftermath', keywords: 'suites aftermath md-1' });
+  main('main-aftermath-s4', L('S4 après « Le moyeu » (remise en pression amorcée)', 'S4 after "The hub" (repressurisation primed)'),
+    mission('station-s4', { milestone: 'act2', before: ['station-s1', 'station-s2', 'station-s3', 'story-moyeu'] }), { sceneId: 'mission:station-s4#aftermath', keywords: 'suites aftermath md-1' });
+  main('main-aftermath-locker', L('Casier ECHO-8 après « Le casier de Kessler »', 'ECHO-8 locker after "Kessler’s locker"'),
+    { kind: 'hub', milestone: 'act2', before: ['station-s1', 'station-s2', 'station-s3', 'station-a-kessler'], hub: { deck: 0, roomId: 'cryo-bay', positionX: 3900, facing: 1 } }, { sceneId: 'aftermath:locker', keywords: 'suites aftermath md-1 kessler' });
   main('main-act5-last-run', L('Acte V · Course du convoi · Dernier départ', 'Act V · Convoy race · Last departure'), mission('act5-last-run', { milestone: 'act5-final' }));
   main('main-act5-depot-queen', L('Acte V · La Reine du dépôt', 'Act V · The Depot Queen'), mission('act5-depot-queen', { milestone: 'act5-final', before: ['act5-last-run'] }));
   main('main-act5-port-walls', L('Acte V · Les portes du port (C5 · La nuit des murs)', 'Act V · The port gates (C5 · Night of the walls)'), mission('act5-port-walls', { milestone: 'act5-final', before: ['act5-last-run', 'act5-depot-queen'] }));
@@ -242,9 +252,13 @@ export function buildDevCatalogV188() {
   for (const [id, campaignId, site, fr, en] of [['contract', 'colony-l-murs', 'aire', 'Contrat de Port-Méridien · aire d’évacuation', 'Port-Méridien contract · evacuation pad'],
     ['planet', 'colony-a-balise', 'plateau', 'Mission annexe · plateau exposé', 'Side mission · exposed plateau'],
     ['ship', 'station-c-conduits', 'sas-arriere', 'Contrat d’Asphodèle · sas extérieur arrière', 'Asphodèle contract · aft outer airlock'],
-    ['c1', 'colony-c1', 'aire', 'C1 « Tenir le port » · plate-forme d’évacuation', 'C1 “Hold the port” · evacuation platform']])
+    ['c1', 'colony-c1', 'aire', 'C1 « Tenir le port » · plate-forme d’évacuation', 'C1 “Hold the port” · evacuation platform'],
+    // Owner decision V-7b (2026-11-29): the second, purpose-built entries of S4 and 2.1.
+    ['s4', 'station-s4', 'sas-arriere', 'S4 « Le hub Asphodèle » · sas de service arrière', 'S4 “The Asphodèle hub” · aft service airlock'],
+    ['relais', 'queens-2-1-relais', 'aire', '2.1 « Relais Gorge-Seize » · plate-forme d’envol', '2.1 “Gorge-Seize relay” · flight platform']])
     add(`voyage-landing-${id}`, 'voyage', L(`Site d’atterrissage · ${fr}`, `Landing site · ${en}`),
-      { ...mission(campaignId, id === 'c1' ? COLONY_RECIPE['colony-c1'] : id === 'contract' ? { milestone: 'act4', colonyTier: 'restored' } : id === 'planet' ? sideColonyRecipe(campaignId) : { milestone: 'stations' }), landingSite: site },
+      { ...mission(campaignId, id === 'c1' ? COLONY_RECIPE['colony-c1'] : id === 'contract' ? { milestone: 'act4', colonyTier: 'restored' } : id === 'planet' ? sideColonyRecipe(campaignId)
+        : id === 's4' ? { milestone: 'act2', before: STATION_BEFORE['station-s4'] } : id === 'relais' ? { ...QUEENS_ARC(2), queensBefore: [] } : { milestone: 'stations' }), landingSite: site },
       { sceneId: `mission:${campaignId}#site-${site}`, keywords: 'voyage atterrissage landing site orbite orbit' });
   // Shooting range
   add('range', 'range', L('Stand de tir (armes, équipement, escouade, cibles)', 'Shooting range (weapons, equipment, squad, targets)'),

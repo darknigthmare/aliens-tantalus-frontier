@@ -63,7 +63,9 @@ export function finalChoiceOptionsV188(save, { asphodeleRetaken = asphodeleRetak
 export function resolveFinalChoiceV188(save, recommended, context = {}) {
   const { dossier, options } = finalChoiceOptionsV188(save, context);
   const vega = save?.crew?.find?.(member => member.id === 'crew-01-mara-vega');
-  const followed = Number(vega?.loyalty) >= 55 && options.some(option => option.id === recommended);
+  // MD-1 (2026-11-29): the written order photographed in « L'atterrissage » lowers Vega's threshold (context.vegaThresholdV188).
+  const threshold = Number.isFinite(context.vegaThresholdV188) ? context.vegaThresholdV188 : 55;
+  const followed = Number(vega?.loyalty) >= threshold && options.some(option => option.id === recommended);
   let chosen = followed ? recommended : dossier.count >= 5 ? (options.some(option => option.id === 'transmit') ? 'transmit' : 'hold') : 'cede';
   if (!options.some(option => option.id === chosen)) chosen = 'hold';
   return Object.freeze({ option: chosen, ending: FINAL_OPTIONS_V188[chosen].ending, decidedBy: followed ? 'echo-9' : 'vega', dossierCount: dossier.count });

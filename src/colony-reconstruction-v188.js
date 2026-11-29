@@ -92,8 +92,14 @@ export function colonyNightLossesV188(save) {
   const value = Math.floor(Number(save?.storyCampaignV188?.act5?.siegeV188?.losses));
   return Number.isFinite(value) ? Math.max(0, Math.min(99, value)) : 0;
 }
-/** Port-Méridien's population: rescued + added, minus the night's losses, never below zero. */
-export function colonyPopulationV188(save) { return Math.max(0, colonyRescuedV188(save) + colonyPopulationBonusRawV188(save) - colonyNightLossesV188(save)); }
+/** Owner decision MD-1 (2026-11-29), outcome (l): the survivors « Le quai nord » brought back settle in Port-Méridien
+ * (`storyCampaignV188.quaiNordV188.survivors`, 0-4, read raw here; they were already counted at the roll call). */
+export function colonyQuaiNordSettlersV188(save) {
+  const value = Math.floor(Number(save?.storyCampaignV188?.quaiNordV188?.survivors));
+  return Number.isFinite(value) ? Math.max(0, Math.min(4, value)) : 0;
+}
+/** Port-Méridien's population: rescued + added + the north-quay settlers, minus the night's losses, never below zero. */
+export function colonyPopulationV188(save) { return Math.max(0, colonyRescuedV188(save) + colonyPopulationBonusRawV188(save) + colonyQuaiNordSettlersV188(save) - colonyNightLossesV188(save)); }
 /** Active sites (invested above validated) allowed: 1 + one per two people of the population [PROPOSÉ]. */
 export function colonyActiveLimitV188(save) { return 1 + Math.floor(colonyPopulationV188(save) / 2); }
 /** Q25 A (bible §6.3): once C1 « Tenir le port » is done, a level is validated only by a local mission

@@ -854,6 +854,18 @@ Détail : bible §21.2 (règle 5), §21.4, §56.23 ; classement : `docs/developm
 
 Vérifications : suites `verify-mission-classes-v188.mjs`, `verify-campaigns-after-fiorina-v188.mjs`, `verify-lot-c-decisions-v188.mjs`, `verify-added-missions-v188.mjs` ; parcours Chromium `scripts/qa-owner-decisions-20261128-v188.mjs` (lanceur de développement, touches réelles).
 
+## Décisions du propriétaire du 2026-11-29 : suites des missions ajoutées, noms des annexes, secondes entrées
+
+Détail : bible §56.24 ; décisions : `QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-29). Valeurs **[PROPOSÉ]**. Aucune image produite.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| MD-1 · issues des onze missions ajoutées et du *Quai nord* | Douze suites lues dans les enregistrements existants (aucun champ nouveau) et annoncées : Acte IV (sortie repérée à moitié faite), S4 (vanne de jonction ouverte), conseil (+3 s au pont, +20 blindage, Vega dès 50), casier ECHO-8 (effets de Kessler dessinés en primitives, note), marché de Grue (stock), sécurité de la station (+10), briefing du *Converti*, témoignage de Wren (page arrachée), front d'Asphodèle (Ivarsson), population (*Quai nord*) ; panneau « SUITES DES MISSIONS » au Commandement | Scène de classe dessinée au hub de Port-Méridien ; CASSIUS pendant la montée du *Moyeu* ; MD-4, MD-5 |
+| MC-1 · noms des 206 annexes | Couche d'affichage par identifiant (lieu, type, époque), FR/EN, 206 noms uniques, échantillon relu | Échos `pair-NNN-frontier` (MC-1b) |
+| V-7b · secondes entrées | S4 (sas de service arrière, collier d'arrimage) et 2.1 (plate-forme d'envol, volet est) | QZ-17 (V-7d), 3.1 et S2 (V-7e) ; troisième site (V-7c) |
+
+Vérifications : `scripts/verify-added-outcomes-v188.mjs`, `scripts/verify-annex-names-v188.mjs`, `scripts/verify-second-entries-v188.mjs`, `scripts/verify-landing-sites-v188.mjs` (mise à jour) ; parcours Chromium `scripts/qa-aftermath-entries-v188.mjs` (lanceur de développement, entrées `main-aftermath-*`, `voyage-landing-s4`, `voyage-landing-relais`, touches réelles).
+
 ## Mouvement du corps du joueur (2026-11-28)
 
 Détail : `docs/development/PLAYER_MOTION_V188.md`. Décisions du propriétaire du 2026-11-28 (Q-M1 B, Q-M2 B, Q-M3 A, Q-M4 B derrière un interrupteur) appliquées ; Q-M5 (C) et Q-M6 (B) appliquées le même jour (§ 12) ; questions ouvertes Q-M7 et Q-M8 dans `QUESTIONS_PROPRIETAIRE_V188.md`.

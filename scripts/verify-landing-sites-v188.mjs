@@ -57,7 +57,10 @@ test('policy: colony missions, contracts and generic operations offer the choice
   assert.deepEqual(landingSiteCatalogueV188(campaignOf('colony-c1')).map(site => site.id), ['perimetre', 'aire']);
   assert.deepEqual(landingSiteCatalogueV188(campaignOf('colony-c3')).map(site => site.id), ['perimetre', 'aire']);
   assert.equal(landingSiteCatalogueV188(campaignOf('colony-c1'))[0].name.fr, 'Quai du port', 'story wording');
-  for (const id of [...COLONY_LEVEL_IDS_V188, ...STATION_LEVEL_IDS_V188, ...QUEENS_LEVEL_IDS_V188].filter(id => !['colony-c1', 'colony-c3'].includes(id))) {
+  // V-7b (2026-11-29): S4 and 2.1 received a second, purpose-built entry (scripts/verify-second-entries-v188.mjs).
+  assert.deepEqual(landingSiteCatalogueV188(campaignOf('station-s4')).map(site => site.id), ['amarrage', 'sas-arriere']);
+  assert.deepEqual(landingSiteCatalogueV188(campaignOf('queens-2-1-relais')).map(site => site.id), ['perimetre', 'aire']);
+  for (const id of [...COLONY_LEVEL_IDS_V188, ...STATION_LEVEL_IDS_V188, ...QUEENS_LEVEL_IDS_V188].filter(id => !['colony-c1', 'colony-c3', 'station-s4', 'queens-2-1-relais'].includes(id))) {
     assert.equal(offered(id), 0, id); assert.ok(landingSingleSiteReasonV188(id, 'fr') && landingSingleSiteReasonV188(id, 'en'), `${id}: the reason is recorded`);
   }
   // Their own insertion (QZ-17, QZ-18, cocoon, mecha, legacy), the story endings, the Act V races, Fiorina and every special operation.

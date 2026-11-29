@@ -56,15 +56,17 @@ export const LANDING_SINGLE_SITE_REASONS_V188 = Object.freeze({
   'station-s1': t('l’arrimage au collier d’Echo-8 est la mission elle-même', 'docking at Echo-8’s collar is the mission itself'),
   'station-s2': t('chaque cloison du pont bas est le seul passage de sa section : une autre entrée sauterait des sections', 'each low-deck bulkhead is the only way through its section: another entry would skip sections'),
   'station-s3': t('chaque cloison du pont bas est le seul passage de sa section : une autre entrée sauterait des sections', 'each low-deck bulkhead is the only way through its section: another entry would skip sections'),
-  'station-s4': t('la défense du quai part du quai d’amarrage : c’est là que les colons arrivent', 'the dock hold starts from the docking quay: that is where the colonists arrive'),
-  'queens-2-1-relais': t('le relais se tient entre ses deux volets : la meute arrive de chaque côté', 'the relay is held between its two shutters: a pack comes from each side'),
   'queens-2-2-sol': t('le convoi des mineurs part de la vallée', 'the miners’ convoy leaves from the valley'),
   'queens-2-4-aire': t('l’ascension de l’aiguille commence au pied de la crête', 'the climb of the needle starts at the foot of the ridge'),
   'queens-2-5-carte': t('les ponts de la tour se remontent dans l’ordre', 'the tower decks are climbed in order'),
   'queens-3-1-peau': t('les membranes de la croûte sont placées sur la route depuis la vallée ; une autre arrivée en sauterait', 'the crust membranes are placed on the route from the valley; another arrival would skip some'),
   'queens-3-2-ombelle': t('la base enterrée s’ouvre par son quai à caissons', 'the buried base opens through its casket dock'),
-  'special-narrative-qz17': t('QZ-17 garde son insertion par les quais et ses rencontres écrites', 'QZ-17 keeps its docks insertion and its written encounters')
+  'special-narrative-qz17': t('QZ-17 garde son insertion par les quais : CIN-10 et le tableau du tube d’amarrage (« Quatre accès. Aucun ne répond. ») partent de là, et une arrivée par le sas arrière laisserait la cale QZ17 et ses rencontres écrites derrière l’escouade',
+    'QZ-17 keeps its docks insertion: CIN-10 and the docking-tube board ("Four accesses. None answers.") start there, and an arrival through the aft airlock would leave the QZ17 hold and its written encounters behind the squad')
 });
+// Owner decision V-7b of 2026-11-29: a second, purpose-built entry for the dedicated levels where it is credible
+// (S4 « Le hub Asphodèle » by the aft service airlock, 2.1 « Relais Gorge-Seize » by the east flight platform).
+// The other dedicated levels keep a single site, their reason above updated the same day.
 
 /** Story missions with a dedicated level that do get a choice: the sites of their template they keep, and their own wording. */
 const STORY_SITES_V188 = Object.freeze({
@@ -73,7 +75,17 @@ const STORY_SITES_V188 = Object.freeze({
     aire: Object.freeze({ name: t('Plate-forme d’évacuation', 'Evacuation platform'), note: t('posé là où les patients doivent aller : l’entrepôt est au bout de la rue, la première vague arrive par l’ouest', 'set down where the patients must go: the warehouse is at the far end of the street, the first wave comes from the west') }) }) }),
   'colony-c3': Object.freeze({ sites: Object.freeze(['perimetre', 'aire']), objectiveNodeId: 'colony-gate', names: Object.freeze({
     perimetre: Object.freeze({ name: t('Quai du M577', 'M577 quay'), note: t('le site habituel : les rescapés descendent du M577 à côté', 'the usual site: the survivors climb down from the M577 next to it') }),
-    aire: Object.freeze({ name: t('Plate-forme d’évacuation', 'Evacuation platform'), note: t('à l’est, devant l’infirmerie de Noor : il faut traverser la rue pour accueillir le convoi', 'east, by Noor’s infirmary: you must cross the street to receive the convoy') }) }) })
+    aire: Object.freeze({ name: t('Plate-forme d’évacuation', 'Evacuation platform'), note: t('à l’est, devant l’infirmerie de Noor : il faut traverser la rue pour accueillir le convoi', 'east, by Noor’s infirmary: you must cross the street to receive the convoy') }) }) }),
+  // V-7b: the shuttle docks at the aft service airlock, under the junction shaft. The nest is close; the dock the
+  // squad must hold for the technical team is at the far end (bow): the phases keep their order, the way changes.
+  'station-s4': Object.freeze({ sites: Object.freeze(['amarrage', 'sas-arriere']), objectiveNodeId: 'ship-junction', names: Object.freeze({
+    amarrage: Object.freeze({ name: t('Quai d’arrimage', 'Docking quay'), note: t('le site habituel : le quai que l’escouade tiendra ; le nid est au fond de la station', 'the usual site: the quay the squad will hold; the nest is at the far end of the station') }),
+    'sas-arriere': Object.freeze({ name: t('Sas de service arrière', 'Aft service airlock'), note: t('arrimé à l’arrière, sous le puits de jonction : le nid est tout près, le quai à tenir à l’autre bout de la station', 'docked aft, under the junction shaft: the nest is close, the quay to hold at the other end of the station') }) }) }),
+  // V-7b: Orlov sets down on the east flight platform, where he will take the miners off; the squad walks in through
+  // the east storm shutter. The relay and its two shutters are unchanged; a pack still comes from each side.
+  'queens-2-1-relais': Object.freeze({ sites: Object.freeze(['perimetre', 'aire']), objectiveNodeId: 'colony-plaza', names: Object.freeze({
+    perimetre: Object.freeze({ name: t('Volet ouest', 'West shutter'), note: t('le site habituel : on entre par le volet ouest ; l’extraction d’Orlov est à l’est, après le relais', 'the usual site: in through the west shutter; Orlov’s extraction is east, past the relay') }),
+    aire: Object.freeze({ name: t('Plate-forme d’envol', 'Flight platform'), note: t('à l’est, là où Orlov reprendra les mineurs : on entre par le volet est, le relais est à soixante mètres', 'east, where Orlov will take the miners off: in through the east shutter, the relay is sixty metres away') }) }) })
 });
 /** Ids of the dedicated story levels (kept here so the policy reads one list; the level modules keep their own). */
 const DEDICATED_LEVEL_IDS_V188 = Object.freeze(['colony-c1', 'colony-c2', 'colony-c3', 'colony-c4', 'station-s1', 'station-s2', 'station-s3', 'station-s4',

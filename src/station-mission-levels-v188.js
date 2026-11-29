@@ -47,6 +47,8 @@ import { normalizeStationV188, stationGrueAtDockV188, recordStationS1SalvagersV1
 import { asphodeleMissionLayoutV188, drawAsphodeleMissionSlotV188, drawAsphodeleHazardBandV188, ASPHODELE_MISSION_SLOT_IDS_V188 } from './asphodele-mission-dressing-v188.js';
 import { AsphodeleHubAssetLoaderV188 } from './asphodele-hub-slots-v188.js';
 import { CASSIUS_INTERROGATION_V188 } from './confrontation-entries-v188.js';
+import { addedS4PressurePrimedV188, addedOutcomeRadioV188, ADDED_S4_PRIMED_VALVE_V188 } from './added-mission-outcomes-v188.js';
+import { currentLanguageV185 } from './i18n-v185.js';
 
 export const STATION_LEVEL_IDS_V188 = Object.freeze(['station-s1', 'station-s2', 'station-s3', 'station-s4']);
 /** Spec 010 hearing played in S2, after the reactor restart and before the existing CASSIUS decision. */
@@ -280,6 +282,15 @@ export function withStationMissionLevelsV188(Base) {
         this.syncStationDoorsV188();
         const first = { 'station-s1': 's1Start', 'station-s2': 's2Start', 'station-s4': 's4Start' }[campaignId];
         if (first) this.stationMessageV188(TX(first), 6);
+      }
+      // Owner decision MD-1 (2026-11-29), outcome (b): « Le moyeu » primed the repressurisation at CASSIUS's core:
+      // S4 starts with the junction valve open (live progress and phase snapshot, so a retry or a resume keeps it).
+      if (campaignId === 'station-s4' && addedS4PressurePrimedV188(save)) {
+        for (const target of [this.stationLevelV188.progress, this.stationLevelV188.snapshot?.progress]) if (target?.valves) target.valves[ADDED_S4_PRIMED_VALVE_V188] = 1;
+        this.stationLevelV188.primedV188 = true;
+        const radio = addedOutcomeRadioV188(save, 'station-s4', (() => { try { return currentLanguageV185() === 'en' ? 'en' : 'fr'; } catch { return 'fr'; } })());
+        if (radio) this.pushCaption?.('mission', radio);
+        this.onEvent?.({ type: 'added-outcome-applied-v188', outcome: 's4-primed', campaignId, valve: ADDED_S4_PRIMED_VALVE_V188 });
       }
       this.onEvent?.({ type: 'station-level-ready-v188', campaignId, phase: this.stationPhaseIdV188() });
       return result;

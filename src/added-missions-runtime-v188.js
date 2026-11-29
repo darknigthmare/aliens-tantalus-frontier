@@ -11,6 +11,7 @@
 import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
+import { addedDepotExitV188, addedOutcomeRadioV188 } from './added-mission-outcomes-v188.js';
 import { ADDED_MISSION_RULES_V188 as R, addedMissionSpecV188, isAddedMissionV188, addedMissionResultRecordV188, addedGravityAtV188, stepDetectionV188 } from './added-missions-v188.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
@@ -39,7 +40,9 @@ export function withAddedMissionsV188(Base) {
     start(options = {}) {
       this.addedMissionV188 = null;
       const spec = !options.editorProject ? addedMissionSpecV188(options.campaign) : null;
+      this.addedDepotExitV188 = null;
       const result = super.start(spec ? { ...options, hordeDirectorV132: false } : options);
+      if (!spec && !options.editorProject) this.applyAddedDepotExitV188(options);
       if (!spec || !this.missionLevelRuntime || this.editorMode) return result;
       const places = addedMissionPlacesV188(this);
       const replay = Array.isArray(options.addedMissionsV188?.completed) && options.addedMissionsV188.completed.includes(spec.id);
@@ -59,6 +62,23 @@ export function withAddedMissionsV188(Base) {
       else { this.addedMissionV188.snapshot = { phase: 0, progress: clone(this.addedMissionV188.progress) }; this.enterAddedPhaseV188(); }
       this.addedMessageV188(tx(spec.intro), 6);
       return result;
+    }
+    /**
+     * Owner decision MD-1 (2026-11-29), outcome (a): « La route du dépôt » scouted one surface exit of Act IV
+     * (drain → cooling valve, fence → industrial ladder). It starts half done, in the live state and in the
+     * phase checkpoint (a retry or a resume keeps it), marked « REPÉRÉE » and announced by Harlow.
+     */
+    applyAddedDepotExitV188(options) {
+      const state = this.blackCocoonV121, exit = this.isBlackCocoonV121?.() ? addedDepotExitV188(options.narrativeArchiveSave) : null;
+      if (!state || !exit) return null;
+      this.addedDepotExitV188 = exit;
+      const preset = target => { if (target && !target.route && !(Number(target[exit.progressKey]) >= exit.preset)) target[exit.progressKey] = exit.preset; };
+      preset(state);
+      preset(this.blackCocoonCheckpointV121?.specialOperation?.blackCocoonV121);
+      const radio = addedOutcomeRadioV188(options.narrativeArchiveSave, 'special-black-cocoon', lang());
+      if (radio && !state.surfaceReached) this.pushCaption?.('mission', radio);
+      this.onEvent?.({ type: 'added-outcome-applied-v188', outcome: 'depot-exit', campaignId: 'special-black-cocoon', route: exit.route, preset: exit.preset });
+      return exit;
     }
     addedFreshRuntimeV188() { return { phaseElapsed: 0, nextSpawnAt: null, spawned: 0, serial: 0, holding: null, sentryClock: 0, defence: null }; }
     addedPhaseV188() { const m = this.addedMissionV188; return m ? m.spec.phases[m.phase] : null; }
@@ -373,6 +393,13 @@ export function withAddedMissionsV188(Base) {
     /** Slots added-mission-<id>-<step> (markers), -stall, -commando, -sentry, -debris, -follower: Canvas primitives, art to create. */
     drawForgeNpcsV158(ctx) {
       super.drawForgeNpcsV158?.(ctx);
+      const exit = this.addedDepotExitV188, bc = this.blackCocoonV121;
+      if (exit && ctx && bc?.relayContact && !bc.surfaceReached && this.blackCocoonPropsV121?.[exit.prop]) {
+        const prop = this.blackCocoonPropsV121[exit.prop];
+        ctx.save(); ctx.textAlign = 'center'; ctx.font = '700 11px monospace'; ctx.fillStyle = '#e9d07a';
+        ctx.fillText(lang() === 'en' ? 'SCOUTED · HALF DONE' : 'REPÉRÉE · À MOITIÉ PRÊTE', prop.x, prop.groundY - prop.h - 14);
+        ctx.strokeStyle = '#e9d07a'; ctx.setLineDash([6, 4]); ctx.strokeRect(prop.x - prop.w / 2 - 6, prop.groundY - prop.h - 6, prop.w + 12, prop.h + 6); ctx.restore();
+      }
       const m = this.addedMissionV188;
       if (!m || !ctx) return;
       const p = m.places, pr = m.progress, y = p.floorY, ph = this.addedPhaseV188();

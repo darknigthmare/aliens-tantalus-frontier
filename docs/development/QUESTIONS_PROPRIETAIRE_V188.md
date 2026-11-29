@@ -1419,3 +1419,49 @@ Onze missions jouables sur une couche commune (bible §56.23) : `story-route-dep
 - **MD-1 — Issues à raccorder.** Les issues sont enregistrées une fois mais pas encore lues : (a) approche `drain` / `fence` → point de départ de la sortie de l'Acte IV ; (b) remise en pression amorcée → début de S4 ; (c) renseignements de *L'atterrissage* → avantages du conseil de guerre ; (d) effets de Kessler → casier d'Echo-8 au Tantalus ; (e) étals tenus → commerce de Grue ; (f) sas 7 → sécurité de la station. **A.** Les raccorder au prochain lot (recommandé, une fonction de lecture existe pour a, b, c). **B.** Garder l'enregistrement seul.
 - **MD-2 — « Le sas 7 » sans placement.** Ouvert après S1 par défaut. Confirmer ou placer.
 - **MD-3 — Gravité de « Le moyeu ».** Paliers 1 → 0,3 et marche ×0,7 au plus bas : à régler en test de jeu ; l'effet est limité au marine (pas aux créatures ni aux débris, qui ne sont que dessinés).
+
+## Décisions du propriétaire du 2026-11-29 : suites des missions ajoutées (MD-1), noms des annexes (MC-1), secondes entrées (V-7b) — appliquées
+
+Valeurs **[PROPOSÉ]**, réglables sans nouvelle décision. Code : `src/added-mission-outcomes-v188.js`, `src/annex-mission-names-v188.js`, `src/landing-sites-v188.js`. Suites : `scripts/verify-added-outcomes-v188.mjs`, `scripts/verify-annex-names-v188.mjs`, `scripts/verify-second-entries-v188.mjs` ; parcours Chromium `scripts/qa-aftermath-entries-v188.mjs` (lanceur de développement, touches réelles). Détail : bible §56.24.
+
+### MD-1 → A (toutes les issues raccordées, annoncées)
+
+Rien de nouveau n'est écrit dans la sauvegarde : chaque effet se lit dans l'enregistrement déjà gardé à la première réussite (`storyCampaignV188.addedMissionsV188`, `quaiNordV188`, champs additifs). Une ancienne sauvegarde sans eux joue comme avant ; une partie qui a déjà réussi une mission reçoit l'effet tout de suite. Chaque suite est listée au Commandement (« SUITES DES MISSIONS ») et annoncée là où elle joue :
+
+| Mission | Issue | Effet visible | Annonce |
+| --- | --- | --- | --- |
+| *La route du dépôt* | `drain` / `fence` | Acte IV : la sortie repérée part à moitié faite (fossé → vanne du circuit de refroidissement 1,5 s sur 3 ; clôture → échelle industrielle 3 s sur 6), état vivant et checkpoint | Plan d'opération (« SUITE »), réplique radio de Harlow, repère « REPÉRÉE » sur la sortie |
+| *Le moyeu* | remise en pression amorcée | S4 : la vanne de jonction (cœur de CASSIUS) est ouverte, il reste deux vannes de secteur | Plan d'opération, réplique de Kwan |
+| *L'atterrissage* | effectifs / matériel / ordre écrit | Conseil : +3 s au pont ; +20 blindage au départ des missions finales (plafond 100, sans effet si Cal l'a déjà porté à 100) ; Vega suit Echo-9 dès 50 de confiance au lieu de 55 | Lignes « L'ATTERRISSAGE » au conseil, toast au départ |
+| *Le casier de Kessler* | effets ramenés | Casier ECHO-8 du Tantalus : photos et lettre dessinées, note lisible (E) avec la réplique de Tamsin Velez | Note du casier |
+| *La nuit de l'anneau* | étals tenus 0-3 | Marché de Grue : stock d'achat +0 / +1 / +1 / +2 par cycle | Phrase d'ouverture du marché |
+| *Le sas 7* | nid purgé | Sécurité de la station +10 (−1 de risque sur les opérations d'Asphodèle, règle existante) | Panneau des suites |
+| *La salle de classe* | école rouverte | Stabilité +2 (déjà au compte rendu) ; la classe dans la salle commune | Panneau des suites |
+| *Les citernes* | citerne scellée | Vivres +6 (déjà) ; briefing du *Converti* (`colony-a-ferro`) : l'eau écartée, la piste des hôtes se confirme | Plan d'opération |
+| *Le registre du port* | page manquante | Pièce « Témoignage de Tomas Wren » du dossier : « une page arrachée au registre » (aucune nouvelle pièce) ; briefing de *Ce que le quai a vu* | Dossier QZ17, plan d'opération |
+| *La dernière ferme* | famille, semences | Population et vivres (déjà) | Panneau des suites |
+| *L'administratrice* | bureau fouillé | Front d'Asphodèle au Commandement : ce qu'Ivarsson a signé et ce qu'on lui a refusé (aucune nouvelle pièce) | Front d'Asphodèle |
+| *Le quai nord* | 0-4 survivants | Population de Port-Méridien (lecture, donc aussi pour une partie déjà jouée) ; ils restaient comptés à l'appel de CIN-61 | Panneau des suites |
+
+Non fait : la scène de classe **dessinée** au hub de Port-Méridien (§5.10) ; CASSIUS qui parle pendant la montée du *Moyeu* ; l'interprétation de « point de départ de la sortie de l'Acte IV » est une adaptation (sortie à moitié préparée), voir MD-4.
+
+- **MD-4 — Point de départ de l'Acte IV.** Appliqué : la sortie repérée (fossé → vanne, clôture → échelle) part à moitié faite. **A.** Garder. **(Appliqué)** **B.** Déplacer en plus le point d'arrivée en surface (Delta) selon l'approche (demande une autre géométrie de la surface).
+- **MD-5 — Ordre écrit.** Vega suit dès 50 au lieu de 55 : dire si l'ordre écrit doit plutôt peser dans l'audience du quai (crédibilité).
+
+### MC-1 → noms propres (couche d'affichage)
+
+Les 206 annexes générées (`pair-NNN-mire`) s'affichent sous un nom propre FR/EN, généré de façon déterministe à partir du **lieu** (nom du monde porteur, sans suffixe de site frontalier, et un site de son premier biome), du **type** de mission (16 objectifs, trois titres chacun) et de l'**époque** (écart entre 2204 et l'année de l'œuvre : « 82 ans après », « 177 ans avant » ; rien pour une œuvre sans date, §21.2 règle 6). Exemples : « USCSS Nostromo · Personne ne répond à l'anneau extérieur, 82 ans après » / “USCSS Nostromo · No Answer at the Outer Ring, 82 years on” ; « Fiorina 161 · Le confinement de la fonderie, 25 ans après » ; « New Galveston · Les filtres de la fonderie ». Aucun titre de scène ni d'œuvre, aucun personnage (contrôle dans la suite) ; 206 noms uniques. Les déclarations du catalogue (épinglées par le reçu Fiorina) et les sauvegardes ne changent pas : le nom est lu à l'affichage (cartes, liste du Commandement, plan, titre de mission, journal stratégique). Un échantillon d'environ quarante noms a été relu à l'œil le 2026-11-29 ; « Walling {site} » a été corrigé en « Walling the Nest at {site} ».
+
+- **MC-1b — Échos.** Les 206 échos `pair-NNN-frontier` gardent « … — Écho 001 ». Les renommer de la même façon ?
+
+### V-7b → secondes entrées où elles tiennent
+
+| Niveau | Seconde entrée | Ce que le joueur voit et utilise | Rencontres |
+| --- | --- | --- | --- |
+| S4 « Le hub Asphodèle » | **Sas de service arrière** (nœud `ship-extraction`) | Collier d'arrimage sur le sas ; le sas extérieur et la cloison arrière s'ouvrent à E ; le nid est tout près, le quai à tenir à l'autre bout | Inchangées : les vagues des phases sont déjà placées derrière 900 px du marine, 4 s de grâce |
+| 2.1 « Relais Gorge-Seize » | **Plate-forme d'envol** (nœud `colony-extraction`) | Le UD-4L d'Orlov se pose sur la plate-forme où il reprendra les mineurs ; on entre par le volet est (ouvert avant les alertes) | Inchangées (meutes appelées au relais, derrière la zone sûre) |
+
+Un checkpoint par phase inchangé ; accès logique (verrous inchangés), passage physique (marche réelle jusqu'au premier objectif), arrivée (point et checkpoint d'insertion au site), aller-retour (retour au site, extraction atteignable) et reprise (checkpoint de phase restauré avec le site) vérifiés. Gardent un site, raison mise à jour ou maintenue : C2, C4, S1, S2, S3, 2.2, 2.4, 2.5, 3.1, 3.2 et QZ-17.
+
+- **QZ-17 (point d'entrée seul).** Aucun fichier de QZ-17 n'est modifié par ce lot (la bande électrique, la console du verdict et l'échelle sont traitées en parallèle). Seule la raison du site unique change : CIN-10 et le tableau du tube d'amarrage (« Quatre accès. Aucun ne répond. ») partent du quai ; une arrivée par le sas arrière contredirait le tableau et laisserait la cale derrière l'escouade. **V-7d — Question :** faut-il une entrée arrière pour QZ-17 (alors réécrire le tableau à cinq accès et revoir les rencontres de la cale) ?
+- **V-7e — Suivants possibles.** 3.1 par le plateau (une membrane de moins, atterrissage bruyant) et S2 par le sas arrière (demande de réordonner les disjoncteurs) restent possibles ; dire si on les fait.

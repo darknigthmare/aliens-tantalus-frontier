@@ -5444,7 +5444,30 @@ Valeurs **[PROPOSÉ]**. Suite : `scripts/verify-lot-c-decisions-v188.mjs`.
 | `station-a-anneau` | après *Le pacte de l'anneau* | marché → défense 75 s → retour | trois étals à intégrité, griffés à 6/s par créature | `stalls` tenus (0-3) |
 | `station-a-sas` | après S1 | sas → gaine → retour | nid de 3 créatures à purger dans la gaine | `purged` |
 
-Sauvegarde additive `storyCampaignV188.addedMissionsV188[id]` (absente des anciennes sauvegardes, normalisée), écrite à la première réussite seulement ; une rejouée n'écrit rien. **Non raccordé** (enregistré, pas encore lu) : l'approche du dépôt ne change pas encore le départ de la sortie de l'Acte IV ; la remise en pression amorcée n'est pas lue par S4 ; les renseignements de *L'atterrissage* ne sont pas encore des avantages du conseil de guerre ; les effets de Kessler ne remplissent pas le casier d'Echo-8 ; commerce de Grue et sécurité de la station inchangés. Non produits : CIN-21, CIN-50 (dégradation), CIN-59, CIN-73 ; décors, PNJ, commandos et transport de la compagnie (primitives) ; points de checkpoint de ces missions dans le lanceur de développement (entrées de mission seulement).
+Sauvegarde additive `storyCampaignV188.addedMissionsV188[id]` (absente des anciennes sauvegardes, normalisée), écrite à la première réussite seulement ; une rejouée n'écrit rien. ~~**Non raccordé**~~ *Raccordé le 2026-11-29 (décision MD-1, §56.24) : chaque issue a une suite visible et annoncée.* Non produits : CIN-21, CIN-50 (dégradation), CIN-59, CIN-73 ; décors, PNJ, commandos et transport de la compagnie (primitives) ; points de checkpoint de ces missions dans le lanceur de développement (entrées de mission seulement).
+
+### 56.24 Décisions du propriétaire du 2026-11-29 : suites des missions ajoutées, noms des annexes, secondes entrées — [PARTIEL] V188
+
+Valeurs et textes **[PROPOSÉ]**. Questions et tableau complet : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-29). Aucune image produite ; aucune fidélité « 1:1 ».
+
+**MD-1 — suites (`src/added-mission-outcomes-v188.js`).** Lues dans les enregistrements existants (`addedMissionsV188`, `quaiNordV188`), rien de nouveau dans la sauvegarde ; listées au Commandement (« SUITES DES MISSIONS ») et annoncées là où elles jouent :
+
+- *La route du dépôt* → Acte IV : la sortie repérée part à moitié faite (fossé → vanne du circuit de refroidissement, clôture → échelle industrielle), état et checkpoint ; plan d'opération, réplique de Harlow, repère sur la sortie. Adaptation de « change le point de départ de la sortie » (§5.10) ; le point Delta n'est pas déplacé (MD-4).
+- *Le moyeu* → S4 : vanne de jonction ouverte au départ, deux vannes restent ; plan, réplique de Kwan.
+- *L'atterrissage* → conseil de guerre : effectifs comptés +3 s au pont ; matériel identifié +20 blindage au départ des missions finales (plafond 100) ; ordre écrit : Vega suit Echo-9 dès 50 de confiance au lieu de 55. L'ordre écrit reste hors dossier (§5.10).
+- *Le casier de Kessler* → casier ECHO-8 du Tantalus : photos et lettre (primitives), note avec la réplique de Tamsin Velez.
+- *La nuit de l'anneau* → marché de Grue : +0 / +1 / +1 / +2 au stock de chaque achat par cycle (0-3 étals).
+- *Le sas 7* → sécurité de la station +10 (−1 de risque sur les opérations d'Asphodèle).
+- *La salle de classe*, *Les citernes*, *La dernière ferme* : effets déjà appliqués au compte rendu, désormais listés ; *Les citernes* complètent aussi le briefing du *Converti* (`colony-a-ferro`).
+- *Le registre du port* → la pièce « Témoignage de Tomas Wren » porte « une page arrachée au registre » ; *L'administratrice* → front d'Asphodèle (aucune nouvelle pièce, le dossier reste à 7).
+- *Le quai nord* → population de Port-Méridien (lecture : vaut aussi pour une partie déjà jouée) ; l'appel de CIN-61 les comptait déjà.
+- Non fait : scène de classe dessinée au hub de Port-Méridien ; CASSIUS pendant la montée du *Moyeu*.
+
+**MC-1 — noms des annexes (`src/annex-mission-names-v188.js`).** Les 206 anciennes archives originales (`pair-NNN-mire`) s'affichent sous un nom propre FR/EN : lieu · type de mission, époque depuis 2204 (« Fiorina 161 · Le confinement de la fonderie, 25 ans après »). Identifiants, déclarations du catalogue (reçu Fiorina) et sauvegardes inchangés ; règles du §21.2 respectées (aucun titre de scène ni personnage, aucune date inventée). Liste : `docs/development/MISSION_CLASSES_V188.md`.
+
+**V-7b — secondes entrées (`src/landing-sites-v188.js`).** S4 par le **sas de service arrière** (collier d'arrimage ; le nid est proche, le quai à tenir à l'autre bout) ; 2.1 par la **plate-forme d'envol** d'Orlov (volet est). Rencontres inchangées (déjà derrière 900 px du marine, 4 s de grâce), un checkpoint par phase, accès, passage, arrivée, aller-retour et reprise vérifiés. Gardent un site, raison consignée : C2, C4, S1-S3, 2.2, 2.4, 2.5, 3.1, 3.2, QZ-17 (point d'entrée seul ; question V-7d).
+
+Vérifications : `scripts/verify-added-outcomes-v188.mjs`, `scripts/verify-annex-names-v188.mjs`, `scripts/verify-second-entries-v188.mjs` ; QA `scripts/qa-aftermath-entries-v188.mjs`.
 
 ## Annexe de production — DLC Alien: Covenant V0.14
 

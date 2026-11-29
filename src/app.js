@@ -245,6 +245,8 @@ import { createUserReferenceLibraryV100 } from './user-reference-library-v100.js
 import { createUserSpecimenBenchV106 } from './user-specimen-bench-v106.js';
 import { installAutoTranslationV185 } from './i18n-auto-v185.js';
 import { filterAddedMissionsV188, addedMissionLockReasonV188, addedMissionLockTextV188, applyAddedMissionResultV188, ADDED_MISSION_IDS_V188 } from './added-missions-v188.js';
+import { bindAnnexMissionNamesV188, annexMissionNameV188 } from './annex-mission-names-v188.js';
+import { addedKesslerBelongingsV188, addedGrueStockBonusV188, addedMarketLeadV188, addedOutcomeLinesV188, addedOutcomePlanNoticeV188, addedWrenDetailV188, addedIvarssonFrontV188 } from './added-mission-outcomes-v188.js';
 import { classifyMissionV188, missionClassLabelV188, campaignMatchesFilterV188, MISSION_CLASS_FILTERS_V188, mireArchiveIsolatedV188, applyMireArchiveRewardV188, mireArchiveRewardTextV188, mireArchivePlanNoticeV188 } from './mission-classes-v188.js';
 import { GALAXY_PHONE_QUERY_V188, snapWorldsToPhoneGridV188, worldShortCodeV188 } from './galaxy-map-mobile-v188.js';
 import { tV185, tFromFrenchV185, tKeepFrenchV185, translateHubPromptV185, initLanguageV185, setLanguageV185, currentLanguageV185, STRINGS_V185, LANGUAGE_EVENT_V185 } from './i18n-v185.js';
@@ -985,6 +987,7 @@ function showView(name) {
         catch (error) { console.warn('[interlude] reconcile', error); }
       }
       hubEngine.kesslerTagInLockerV188 = kesslerTagInLockerV188(saveSystem.data);
+      hubEngine.kesslerBelongingsV188 = addedKesslerBelongingsV188(saveSystem.data); // MD-1 (d)
       // V188 spec 015: a confirmed jump or a mid-route wake is recalled when the player enters the ship.
       if (!standaloneContext && ownsTimelineV84(hubOwnerV84)) { voyageUiV188.reconcile(); voyageUiV188.syncHub(); const voyageObjectiveV188 = voyageUiV188.hubObjective(); if (voyageObjectiveV188 && activeView !== 'hub') toast(voyageObjectiveV188); }
       hubEngine.start(saveSystem.data.hub, { routineContextV62: getHubRoutineContextV62(), onboardingV84: saveSystem.data.onboardingV84, openingV88: saveSystem.data.openingV88, openingExerciseV89: saveSystem.data.openingExerciseV89, portMeridienV90: saveSystem.data.portMeridienV90,
@@ -1728,7 +1731,19 @@ function renderStationFrontV188() {
   const hubLineV188 = asphodeleHubSummaryV188(saveSystem.data, en ? 'en' : 'fr');
   if (hubLineV188) { const line = document.createElement('p'); line.className = 'hint'; line.dataset.asphodeleHubV188 = 'true'; line.textContent = hubLineV188; parts.push(line); }
   if (snapshot.hint) { const line = document.createElement('p'); line.className = 'hint'; line.textContent = snapshot.hint; parts.push(line); }
+  const ivarssonV188 = addedIvarssonFrontV188(saveSystem.data, en ? 'en' : 'fr'); // MD-1 (k)
+  if (ivarssonV188) { const line = document.createElement('p'); line.className = 'hint'; line.dataset.addedOutcomeV188 = 'station-a-ivarsson'; line.textContent = ivarssonV188; parts.push(line); }
   host.replaceChildren(...parts);
+}
+/** Owner decision MD-1 (2026-11-29): the Command panel « Suites des missions » lists each recorded outcome of the added missions and where it applies. */
+function renderAddedOutcomesPanelV188() {
+  const host = byId('added-outcomes-v188'); if (!host) return;
+  const en = document.documentElement.lang === 'en', lines = addedOutcomeLinesV188(saveSystem.data, en ? 'en' : 'fr');
+  host.hidden = !lines.length;
+  const title = document.createElement('h4'); title.textContent = en ? 'MISSION AFTERMATH' : 'SUITES DES MISSIONS';
+  const list = document.createElement('ul');
+  for (const line of lines) { const item = document.createElement('li'); item.dataset.held = 'true'; item.dataset.addedOutcomeV188 = line.id; item.textContent = `■ ${line.text}`; list.append(item); }
+  host.replaceChildren(title, list);
 }
 // V188 spec 011 (bible §14): « La Saison des Reines » at the briefing table.
 // V188 spec 015: the days of the same jump follow the distance from the current orbit.
@@ -1887,7 +1902,11 @@ function renderCrewQuestsPanelV188() {
 }
 // Commits a candidate save; returns false (with a toast) when the write is refused.
 /** A mission name in the chosen language (catalogue entry), before any prefix such as « ★ » is added. */
+// V188 owner decision MC-1 (2026-11-29): the 206 former original archives read their annex name (display layer, ids and catalogue untouched).
+bindAnnexMissionNamesV188(CAMPAIGNS, WORLDS);
+const annexNameV188 = campaign => annexMissionNameV188(campaign, document.documentElement.lang);
 function missionNameV188(campaign) {
+  const annex = annexNameV188(campaign); if (annex) return annex;
   const name = campaign?.name || '';
   return document.documentElement.lang === 'en' ? autoTranslateV185(name) : name;
 }
@@ -2101,10 +2120,11 @@ function openAsphodeleServiceV188(action) {
   const close = { id: 'close', label: asphodeleTextV188('close', lang) };
   const done = text => ({ text, options: [close] });
   if (action === 'market') {
-    const workforce = () => asphodeleStationIndicesV188(saveSystem.data).workforce;
+    // MD-1 (e): the stalls held on the night of the ring add to Grue's purchase stock (same rule as the synthetics' workforce).
+    const workforce = () => asphodeleStationIndicesV188(saveSystem.data).workforce + addedGrueStockBonusV188(saveSystem.data);
     const view = (lead = null) => {
       const offers = asphodeleMarketViewV188(saveSystem.data, { workforce: workforce() });
-      return { text: [lead || S('marketIntro', { day: saveSystem.data.clock.day }), asphodeleTextV188('market', lang)].join(' '),
+      return { text: [lead || S('marketIntro', { day: saveSystem.data.clock.day }), addedMarketLeadV188(saveSystem.data, lang), asphodeleTextV188('market', lang)].filter(Boolean).join(' '),
         options: [...offers.map(entry => ({ id: entry.id, label: `${entry.label[lang]} · ${formatCost(entry.cost)} → ${formatCost(entry.gain)} · ${entry.remaining}/${entry.stock}` })), close] };
     };
     return openAsphodeleDialogV188({ title: S('marketTitle'), ...view(), onChoose: (id) => {
@@ -2504,7 +2524,8 @@ function renderCommandMissionsV110() {
     const list = document.createElement('ul');
     for (const piece of dossier.pieces) {
       const item = document.createElement('li'); item.dataset.held = String(piece.held);
-      item.textContent = `${piece.held ? '■' : '□'} ${piece.label}${piece.unavailable ? (en ? ' (not playable yet)' : ' (pas encore jouable)') : ''}`;
+      const detailV188 = piece.id === 'wren-testimony' && piece.held ? addedWrenDetailV188(saveSystem.data, en ? 'en' : 'fr') : ''; // MD-1 (i)
+      item.textContent = `${piece.held ? '■' : '□'} ${piece.label}${detailV188 ? ` · ${detailV188}` : ''}${piece.unavailable ? (en ? ' (not playable yet)' : ' (pas encore jouable)') : ''}`;
       list.append(item);
     }
     const signer = document.createElement('p'); signer.className = 'hint';
@@ -2516,6 +2537,7 @@ function renderCommandMissionsV110() {
   renderQueensPanelV188();
   renderCrewQuestsPanelV188();
   renderAct5PanelV188();
+  renderAddedOutcomesPanelV188();
   byId('command-mission-status-v110').textContent = active ? 'MISSION ACTIVE · manifeste verrouillé'
     : `${missions.length} ordres reçus. Sélectionnez une affectation pour consulter son manifeste.`;
   // V188 owner decision 2026-11-23 (P-3): the Lethe notebook lists its four chapters and starts at QZ-18.
@@ -2536,7 +2558,7 @@ function renderStrategy() {
     return `<article class="strategy-card ${complete ? 'completed' : ''}"><div><span class="eyebrow">R&D · ${project.hours}H</span><h4>${escapeHtml(project.name)}</h4><p>${escapeHtml(project.description)}</p></div><footer><span>${complete ? 'ACTIF' : formatCost(project.cost)}</span><button class="button compact" data-research-id="${project.id}" ${!locked && !complete && canAfford(saveSystem.data, project.cost) ? '' : 'disabled'}>${complete ? 'TERMINÉ' : 'RECHERCHER'}</button></footer></article>`;
   }).join('');
   // V188: an operation result is logged under its campaign id; the journal shows the campaign name.
-  byId('strategy-log').innerHTML = saveSystem.data.strategy.log.slice(0, 10).map((entry) => `<article class="strategy-log-entry ${entry.incident ? 'danger' : ''}"><span>${currentLanguageV185() === 'en' ? 'D' : 'J'}${entry.day} · ${entry.risk || 0}%</span><strong>${escapeHtml(strategyLogTextV188(strategyLogTitleV188(entry, CAMPAIGNS)))}</strong><p>${escapeHtml(strategyLogTextV188(entry.result))}</p></article>`).join('') || '<p class="detail-copy">Le journal attend votre première décision.</p>';
+  byId('strategy-log').innerHTML = saveSystem.data.strategy.log.slice(0, 10).map((entry) => `<article class="strategy-log-entry ${entry.incident ? 'danger' : ''}"><span>${currentLanguageV185() === 'en' ? 'D' : 'J'}${entry.day} · ${entry.risk || 0}%</span><strong>${annexNameV188(entry?.title) ? escapeHtml(annexNameV188(entry.title)) : escapeHtml(strategyLogTextV188(strategyLogTitleV188(entry, CAMPAIGNS)))}</strong><p>${escapeHtml(strategyLogTextV188(entry.result))}</p></article>`).join('') || '<p class="detail-copy">Le journal attend votre première décision.</p>';
 }
 
 function renderModules() {
@@ -2750,7 +2772,7 @@ function renderCampaigns() {
     const completed = saveSystem.data.galaxy.completedCampaignIds.includes(campaign.id);
     const classV188 = classifyMissionV188(campaign, WORLDS).classId;
     const eyebrowV188 = classV188 === 'campaign' ? campaign.mode : missionClassLabelV188(classV188, document.documentElement.lang);
-    return `<article class="catalog-card ${planned ? 'selected' : ''}" data-index="${index + 1}" data-mission-class-v188="${classV188}"><span class="eyebrow">${escapeHtml(eyebrowV188)} · ${escapeHtml(campaign.source)}</span><h3>${escapeHtml(campaign.name)}</h3><p>${escapeHtml(campaign.summary)}</p><div class="mini-tags"><span>${escapeHtml(campaign.archiveWorld?.name || world?.name || 'Frontier')}</span><span>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))}</span><span>${campaign.routes} routes</span><span>${completed ? 'ACCOMPLIE' : unlocked ? 'OUVERTE' : 'VERROUILLÉE'}</span></div><footer><span>${escapeHtml(campaign.canon)}</span><button class="button compact" data-plan-campaign="${campaign.id}" ${unlocked ? '' : 'disabled'}>${planned ? 'PLANIFIÉE' : 'PLANIFIER'}</button></footer></article>`;
+    return `<article class="catalog-card ${planned ? 'selected' : ''}" data-index="${index + 1}" data-mission-class-v188="${classV188}"><span class="eyebrow">${escapeHtml(eyebrowV188)} · ${escapeHtml(campaign.source)}</span><h3>${escapeHtml(annexNameV188(campaign) || campaign.name)}</h3><p>${escapeHtml(campaign.summary)}</p><div class="mini-tags"><span>${escapeHtml(campaign.archiveWorld?.name || world?.name || 'Frontier')}</span><span>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))}</span><span>${campaign.routes} routes</span><span>${completed ? 'ACCOMPLIE' : unlocked ? 'OUVERTE' : 'VERROUILLÉE'}</span></div><footer><span>${escapeHtml(campaign.canon)}</span><button class="button compact" data-plan-campaign="${campaign.id}" ${unlocked ? '' : 'disabled'}>${planned ? 'PLANIFIÉE' : 'PLANIFIER'}</button></footer></article>`;
   }).join('');
   renderSpecialOperationsV67(term);
   renderOperationPlan();
@@ -2883,7 +2905,9 @@ function renderOperationPlan() {
   const mireNoticeV188 = mireArchivePlanNoticeV188(saveSystem.data, campaign.id, document.documentElement?.lang);
   const specialNotice = (specialOperation
     ? `<div class="special-operation-notice"><span>ORDRE PRIORITAIRE</span><b>${escapeHtml(specialOperation.promisedTitle)}</b><p>${specialNoticeCopy}</p></div>`
-    : soloNoticeV121) + (mireNoticeV188 ? `<div class="special-operation-notice" data-mire-archive-v188><span>${escapeHtml(missionClassLabelV188('mire-faithful', document.documentElement?.lang))}</span><p>${escapeHtml(mireNoticeV188)}</p></div>` : '');
+    : soloNoticeV121) + (mireNoticeV188 ? `<div class="special-operation-notice" data-mire-archive-v188><span>${escapeHtml(missionClassLabelV188('mire-faithful', document.documentElement?.lang))}</span><p>${escapeHtml(mireNoticeV188)}</p></div>` : '')
+    // MD-1 (2026-11-29): an earlier added mission changes this one; the plan says how.
+    + ((outcome) => outcome ? `<div class="special-operation-notice" data-added-outcome-v188="${escapeHtml(campaign.id)}"><span>${document.documentElement?.lang === 'en' ? 'AFTERMATH' : 'SUITE'}</span><p>${escapeHtml(outcome)}</p></div>` : '')(addedOutcomePlanNoticeV188(saveSystem.data, campaign.id, document.documentElement?.lang));
   // V188 mission loadout rule (bible §6.2, `colony-a-abri`): said in the plan, never a hidden swap.
   const loadoutVerdictV188 = missionLoadoutVerdictV188(campaign, weapon);
   const loadoutNoticeV188 = loadoutVerdictV188.rule
@@ -2894,7 +2918,7 @@ function renderOperationPlan() {
   const fiorinaSelectorV114 = fiorinaV114
     ? `<label class="field" for="fiorina-cut-v114">VERSION DE L’ARCHIVE<select id="fiorina-cut-v114" ${operation ? 'disabled' : ''}>${FIORINA_CUTS_V114.map(cut => `<option value="${cut.id}" ${cut.id === fiorinaCutV114 ? 'selected' : ''}>${escapeHtml(cut.label)} · ${escapeHtml(cut.detail)}</option>`).join('')}</select></label>`
     : '';
-  byId('operation-plan').innerHTML = `<span class="eyebrow">PLAN OPÉRATIONNEL · ${escapeHtml(campaign.mode)}</span><h3>${escapeHtml(campaign.name)}</h3><p>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))} · ${escapeHtml(campaign.archiveWorld?.name || world.name)}</p>${specialNotice}${loadoutNoticeV188}${fiorinaSelectorV114}${recoveryNotice}<div class="operation-risk"><b>${brief.risk}%</b><span>RISQUE</span></div><div class="data-list"><span>TRANSIT</span><b>${brief.hours} h</b><span>COÛT</span><b>${formatCost(brief.cost)}</b><span>RÉCOMPENSE</span><b>${formatCost(brief.reward)}</b>${researchBonusRowV188(campaign)}<span>ESCOUADE</span><b>${fiorinaV114 ? 'RIPLEY · ARCHIVE SOLO' : soloOperationV121 ? 'UN OPÉRATEUR · SOLO' : escapeHtml(crewNames.join(', ') || 'AUCUNE')}</b>${soloOperationV121 ? '' : unavailableCrewRowsV188}<span>ARME</span><b>${fiorinaV114 ? 'FUSÉES DE DIVERSION' : escapeHtml(weapon?.name || 'AUCUNE')}</b><span>ÉQUIPEMENT</span><b>${fiorinaV114 ? 'OUTILS RÉCUPÉRÉS SUR PLACE' : escapeHtml(equipment.join(', ') || 'AUCUN')}</b><span>VÉHICULE</span><b>${escapeHtml(vehicle?.name || 'AUCUN')}${issuedVehicle ? ' · FOURNI SUR ZONE' : ''}</b></div><div class="button-row"><button id="operation-launch" class="button primary wide" ${launchDisabled ? 'disabled' : ''}>${launchLabel}</button>${recoveryAction}</div>${launchRefusalV188}`;
+  byId('operation-plan').innerHTML = `<span class="eyebrow">PLAN OPÉRATIONNEL · ${escapeHtml(campaign.mode)}</span><h3>${escapeHtml(annexNameV188(campaign) || campaign.name)}</h3><p>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))} · ${escapeHtml(campaign.archiveWorld?.name || world.name)}</p>${specialNotice}${loadoutNoticeV188}${fiorinaSelectorV114}${recoveryNotice}<div class="operation-risk"><b>${brief.risk}%</b><span>RISQUE</span></div><div class="data-list"><span>TRANSIT</span><b>${brief.hours} h</b><span>COÛT</span><b>${formatCost(brief.cost)}</b><span>RÉCOMPENSE</span><b>${formatCost(brief.reward)}</b>${researchBonusRowV188(campaign)}<span>ESCOUADE</span><b>${fiorinaV114 ? 'RIPLEY · ARCHIVE SOLO' : soloOperationV121 ? 'UN OPÉRATEUR · SOLO' : escapeHtml(crewNames.join(', ') || 'AUCUNE')}</b>${soloOperationV121 ? '' : unavailableCrewRowsV188}<span>ARME</span><b>${fiorinaV114 ? 'FUSÉES DE DIVERSION' : escapeHtml(weapon?.name || 'AUCUNE')}</b><span>ÉQUIPEMENT</span><b>${fiorinaV114 ? 'OUTILS RÉCUPÉRÉS SUR PLACE' : escapeHtml(equipment.join(', ') || 'AUCUN')}</b><span>VÉHICULE</span><b>${escapeHtml(vehicle?.name || 'AUCUN')}${issuedVehicle ? ' · FOURNI SUR ZONE' : ''}</b></div><div class="button-row"><button id="operation-launch" class="button primary wide" ${launchDisabled ? 'disabled' : ''}>${launchLabel}</button>${recoveryAction}</div>${launchRefusalV188}`;
   byId('operation-launch').onclick = () => launchCampaign(campaign);
   if (fiorinaV114 && !operation) byId('fiorina-cut-v114').onchange = event => {
     pendingFiorinaCutV114 = event.target.value === 'assembly' ? 'assembly' : 'theatrical';
@@ -4359,7 +4383,7 @@ function launchCampaign(campaign = null) {
   const colonyC5V188 = deployment.resumed ? null : applyColonyC5LaunchV188(saveSystem.data, campaign.id);
   saveSystem.commit();
   if (act5AdvantagesV188.length) {
-    const en = document.documentElement.lang === 'en', labels = { turrets: en ? 'Sanaa’s turret belts (+120 ammunition)' : 'bandes des tourelles de Sanaa (+120 munitions)', armour: en ? 'Cal’s plates (armour 100)' : 'plaques de Cal (blindage 100)' };
+    const en = document.documentElement.lang === 'en', labels = { turrets: en ? 'Sanaa’s turret belts (+120 ammunition)' : 'bandes des tourelles de Sanaa (+120 munitions)', armour: en ? 'Cal’s plates (armour 100)' : 'plaques de Cal (blindage 100)', 'intel-gear': en ? 'gear identified at the landing (+20 armour)' : 'matériel identifié à l’atterrissage (+20 blindage)' };
     toast(`${en ? 'War council' : 'Conseil de guerre'} : ${act5AdvantagesV188.map(id => labels[id]).join(', ')}.`);
   }
   if (colonyC5V188) {
@@ -4368,7 +4392,7 @@ function launchCampaign(campaign = null) {
     toast(colonyC5V188.level ? `${en ? 'C5 · Night of the walls: walls level' : 'C5 · La nuit des murs : murs niveau'} ${colonyC5V188.level} · ${en ? 'sentries and wall integrity on the wall' : 'sentinelles et intégrité du mur'}${colonyC5V188.ammo ? ` · +${colonyC5V188.ammo} ${en ? 'ammunition' : 'munitions'}` : ''}${colonyC5V188.armour ? ` · ${en ? 'armour' : 'blindage'} ${colonyC5V188.armour}` : ''}.`
       : (en ? 'C5 · Night of the walls: no rebuilt wall, the port holds with what it has.' : 'C5 · La nuit des murs : aucun mur reconstruit, le port tient avec ce qu’il a.'));
   }
-  byId('mission-title').textContent = campaign.name;
+  byId('mission-title').textContent = annexNameV188(campaign) || campaign.name;
   pendingResolutionV121 = null;
   byId('retreat-mission').textContent = 'BATTRE EN RETRAITE';
   delete byId('mission-log').dataset.radioUntilV121;

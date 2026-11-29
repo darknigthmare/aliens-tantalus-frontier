@@ -12,6 +12,8 @@ import { asphodeleRetakenV188, normalizeStationV188, kesslerTagRecoveredV188 } f
 import { colonyRescuedV188, colonyTierV188 } from './colony-reconstruction-v188.js';
 import { confrontationOutcomeV188, confrontationDecisionV188, startConfrontationV188, confrontationStateV188 } from './confrontation-v188.js';
 import { normalizeStoryQuaiNordV188 } from './story-quai-nord-state-v188.js';
+// Owner decision MD-1 (2026-11-29), outcome (c): what « L'atterrissage » brought back is read at the council.
+import { addedCouncilIntelV188, addedCouncilLinesV188 } from './added-mission-outcomes-v188.js';
 import { createAct5V188, normalizeAct5V188, normalizeAct5ConvoyV188, normalizeAct5SiegeV188, ACT5_OPTION_IDS_V188, ACT5_TRAILER_IDS_V188, ACT5_DROP_CAUSES_V188 } from './story-act5-state-v188.js';
 
 export * from './story-act5-state-v188.js';
@@ -174,6 +176,7 @@ export function act5CouncilV188(save, language = 'fr', context = {}) {
   if (cassius === 'erase') extra.push(COUNCIL_TEXT.cassiusErased[lang]);
   if (origin === 'origin-03') extra.push(COUNCIL_TEXT.origin03[lang]);
   if (origin === 'origin-10') extra.push(COUNCIL_TEXT.origin10[lang]);
+  extra.push(...addedCouncilLinesV188(save, lang));
   const closed = [];
   if (!options.some(option => option.id === 'transmit')) {
     if (!asphodeleRetakenV188(save)) closed.push(OPTION_TEXT.needRetake[lang]);
@@ -193,7 +196,7 @@ export function act5CouncilV188(save, language = 'fr', context = {}) {
   return Object.freeze({ title: COUNCIL_TEXT.title[lang], situation: COUNCIL_TEXT.situation[lang], advisors: Object.freeze(advisors),
     extra: Object.freeze(extra), recommend: COUNCIL_TEXT.recommend[lang], dossier, options: Object.freeze(list),
     transmitClosed: closed.length ? `${OPTION_TEXT.transmitClosed[lang]} ${closed.join(' ; ')}.` : null,
-    vegaLoyalty: vega, vegaFollows: vega >= ACT5_VEGA_THRESHOLD_V188 });
+    vegaLoyalty: vega, vegaFollows: vega >= addedCouncilIntelV188(save).vegaThreshold });
 }
 
 /** Opens the council once Act V is due. Mutates the candidate save; true when it changed. */
@@ -215,7 +218,7 @@ export function decideAct5V188(save, recommended, language = 'fr', context = {})
   if (state.phase !== 'council' || !ACT5_OPTION_IDS_V188.includes(recommended)) return null;
   const { dossier, options } = act5FinalOptionsV188(save, context);
   if (!options.some(option => option.id === recommended)) return null;
-  const resolved = resolveFinalChoiceV188(save, recommended, context);
+  const resolved = resolveFinalChoiceV188(save, recommended, { ...context, vegaThresholdV188: addedCouncilIntelV188(save).vegaThreshold });
   const chosen = options.find(option => option.id === resolved.option) || {};
   const council = act5CouncilV188(save, lang, context);
   const decision = { option: resolved.option, ending: resolved.ending, decidedBy: resolved.decidedBy, dossierCount: dossier.count,
@@ -244,11 +247,14 @@ export function applyAct5LaunchAdvantagesV188(save, campaignId) {
     save.player.ammo.primary = (Number(save.player.ammo.primary) || 0) + 120; applied.push('turrets');
   }
   if (state.advantages.includes('armour')) { save.player.armor = Math.max(Number(save.player.armor) || 0, 100); applied.push('armour'); }
+  // MD-1 (c): the gear identified at the landing (« L'atterrissage ») is worth +20 armour, never above 100 [PROPOSÉ].
+  const gear = addedCouncilIntelV188(save).armour;
+  if (gear && !applied.includes('armour')) { save.player.armor = Math.min(100, Math.max(0, Number(save.player.armor) || 0) + gear); applied.push('intel-gear'); }
   return applied;
 }
 
 export const act5BridgeDueV188 = (save, campaignId) => campaignId === 'act5-last-run' && act5StateV188(save).phase === 'final' && !act5StateV188(save).bridge;
-export const act5BridgeSecondsV188 = save => ACT5_BRIDGE_SECONDS_V188 + (act5StateV188(save).advantages.includes('window') ? 6 : 0);
+export const act5BridgeSecondsV188 = save => ACT5_BRIDGE_SECONDS_V188 + (act5StateV188(save).advantages.includes('window') ? 6 : 0) + addedCouncilIntelV188(save).bridgeSeconds;
 export const ACT5_BRIDGE_TEXT_V188 = Object.freeze({
   title: t('Le pont cède', 'The bridge gives way'),
   text: t('Le tablier s’affaisse sous la deuxième remorque. Cal : « Je ne passe pas avec les deux ! » Il faut en lâcher une, maintenant.',

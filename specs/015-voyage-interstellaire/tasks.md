@@ -27,7 +27,8 @@
 
 ## Reste (non fait dans ce lot)
 
-- [ ] T020 **Sites d'atterrissage, suite** : raccordés le 2026-11-28 (T034). Restent : une seconde entrée écrite pour les niveaux dédiés qui n'ont qu'un site (V-7b) et un troisième site par gabarit (V-7c : aucun nœud ne tenait la zone sûre).
+- [ ] T020 **Sites d'atterrissage, suite** : raccordés le 2026-11-28 (T034). V-7b fait le 2026-11-29 (T035). Reste : un troisième site par gabarit (V-7c : aucun nœud ne tenait la zone sûre), et les secondes entrées encore en question (V-7d QZ-17, V-7e 3.1 et S2).
+- [x] T035 **Secondes entrées des niveaux dédiés** (décision V-7b du 2026-11-29) : S4 par le sas de service arrière (collier d'arrimage, sas extérieur et cloison arrière à E) et 2.1 par la plate-forme d'envol (UD-4L, volet est) ; checkpoints par phase, zone sûre de 900 px et 4 s de grâce inchangés ; raisons du site unique mises à jour pour les autres (QZ-17 : point d'entrée seul, aucun fichier de QZ-17 modifié). `scripts/verify-second-entries-v188.mjs`, `scripts/verify-landing-sites-v188.mjs`, QA `scripts/qa-aftermath-entries-v188.mjs` (entrées `voyage-landing-s4`, `voyage-landing-relais`).
 - [ ] T021 **Art** : tous les dessins sont des substituts Canvas (`voyage-chart-backdrop`, `voyage-system-view`, `voyage-orbit-view`, `voyage-title-orbit`, `voyage-planet-disc`, `voyage-station-glyph`, `voyage-tantalus-orbit`, `voyage-navigation-table`, `voyage-wake-contact`, `voyage-cin-*`). Aucune image produite. Le disque du titre remplace l'image de planète existante par un substitut plus pauvre pour les mondes sans image.
 - [ ] T023 **Passager clandestin, art** : sa suite est faite (T035) ; il reste cherché sans annexe ni matrice CCTV et dessiné en primitives, sans planche ; il n'est pas une recrue de mission.
 - [ ] T024 **Alerte de pont** : la crise du hub est celle du système existant (un synthétique hostile) ; elle n'a pas de mise en scène propre.

@@ -44,6 +44,8 @@ import { boardAsphodeleV188, bringRelayOnlineV188, gruePactPendingV188, chooseGr
 import { getCommandMissionsV110 } from '../src/player-surfaces-v110.js';
 import { prepareJumpV116, confirmJumpV115, JUMP_CHARGE_MS_V116 } from '../src/galaxy-jump-v115.js';
 import { startConfrontationV188 } from '../src/confrontation-v188.js';
+import { applyAddedMissionResultV188, isAddedMissionV188 } from '../src/added-missions-v188.js';
+import { applyStoryQuaiNordResultV188 } from '../src/story-quai-nord-v188.js';
 import { getShipWorldIdV116 } from '../src/galaxy-jump-v115.js';
 import { confirmVoyageV188, departVoyageV188, arriveVoyageV188, finalizeArrivalV188, bindWakeCrisisV188, completeWakeAboardV188, wakeEventV188, resolveWakeChoiceV188, chooseLandingSiteV188 } from '../src/voyage-v188.js';
 import { deliverTravelMessagesV188 } from '../src/travel-messages-v188.js';
@@ -221,6 +223,12 @@ function applyPendingDecisions(save, choices) {
 export const devRepeatableCampaignV188 = id => Boolean(campaign(id)?.replayableV188) || /^(?:station-c-|colony-l-|queens-l-)/.test(id);
 
 /** Marks one campaign done if, and only if, the game would let it start now. */
+// Owner decision MD-1 (2026-11-29): an added mission completed by a fixture records the outcome its debrief would
+// (applyAddedMissionResultV188, the game rule). Declared defaults [PROPOSÉ for the fixtures]; `choices.added[id]` overrides.
+const DEV_ADDED_RECORDS_V188 = Object.freeze({ 'story-route-depot': { approach: 'drain' }, 'story-moyeu': { pressurePrimed: true },
+  'story-recuperation': { intel: ['count', 'gear', 'order'], spotted: false }, 'colony-a-ecole': { classroom: true }, 'colony-a-pluie': { sealed: true },
+  'colony-a-registre': { pageMissing: true }, 'colony-a-ferme': { family: 3, seeds: true }, 'station-a-kessler': { effects: true },
+  'station-a-ivarsson': { read: true }, 'station-a-anneau': { stalls: 3 }, 'station-a-sas': { purged: true } });
 export function devCompleteCampaignV188(save, id, ledger, choices = {}) {
   if (completed(save).includes(id) && !devRepeatableCampaignV188(id)) return;
   const block = devCampaignBlockV188(save, id);
@@ -230,8 +238,14 @@ export function devCompleteCampaignV188(save, id, ledger, choices = {}) {
     const story = normalizeStoryCampaignV188(save.storyCampaignV188);
     story.m577Manifest = m577ManifestFromContainersV188(choices.containers ?? 2); save.storyCampaignV188 = story;
   }
+  const firstAddedV188 = isAddedMissionV188(id) && !completed(save).includes(id);
   if (!completed(save).includes(id)) completed(save).push(id);
   ledger.completed.push(id);
+  if (id === 'story-quai-nord' && !save.storyCampaignV188?.quaiNordV188) applyStoryQuaiNordResultV188(save, { success: true, campaignId: id, result: { campaignId: id, survivors: choices.quaiNordSurvivors ?? 3 } });
+  if (firstAddedV188) {
+    const record = choices.added?.[id] || DEV_ADDED_RECORDS_V188[id];
+    if (!applyAddedMissionResultV188(save, { success: true, campaignId: id, result: { campaignId: id, record } })) throw new Error(`fixture: ${id} outcome refused`);
+  }
   const operationId = `operation-dev-${ledger.completed.length}-${id}`;
   const worldId = campaign(id).worldId;
   applyColonyMissionResultV188(save, { success: true, campaignId: id });
