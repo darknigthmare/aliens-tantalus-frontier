@@ -293,7 +293,8 @@ export function withSquadMotionRigV188(Base) {
         physicalContext: String(this.missionLevelRuntime?.currentRoomId || this.activeRoomId || this.room || '') });
       const atlasReady = this.drawSpriteSample(SILENT_CONTEXT, sample, member);
       ctx.save();
-      const painter = squadCrewIdentityPainterV188(squadRigLikenessV188(member));
+      // Q-M9: a mate holding the M56 on its harness (Sanaa Doyle) wears the smartgun sight.
+      const painter = squadCrewIdentityPainterV188(squadRigLikenessV188(member), { headSight: rig.pose?.gripStyleV188 === 'hip-harness' });
       const render = drawPlayerModularRigV126(ctx, { bodyRig: rig.bodyRig, appearance: squadRigAppearanceV188(member), images: this.images,
         ...(painter ? { identityV188: painter } : {}),
         ...(rig.pose ? { weaponPose: rig.pose, drawWeapon: () => drawHeldWeaponV125(ctx, rig.image, rig.pose) } : {}) });
@@ -314,7 +315,8 @@ export function withSquadMotionRigV188(Base) {
           legs: rig.bodyRig.locomotionV129?.legs || null, contacts: rig.bodyRig.locomotionV129?.contacts || null,
           reachError: Math.max(finite(render.arms?.near?.reachError), finite(render.arms?.far?.reachError)),
           posture: rig.bodyRig.postureV188 || null, time: finite(this.animationTime),
-          likeness: painter ? { crewId: painter.crewId, slots: { ...painter.slots } } : null };
+          likeness: painter ? { crewId: painter.crewId, slots: { ...painter.slots } } : null,
+          ...(painter?.headSightV188 ? { headSightV188: painter.headSightV188 } : {}) };
       }
       // Health bar and telemetry, exactly as the old path draws them.
       ctx.fillStyle = 'rgba(2,8,6,.82)'; ctx.fillRect(member.x - 2, member.y - 17, member.w + 4, 5);

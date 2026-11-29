@@ -1,6 +1,6 @@
 import { normalizePlayerAppearanceV126 } from './player-appearance-v126.js';
 import { resolvePlayerBodyRigV125 } from './player-body-rig-v125.js';
-import { resolvePlayerModularRigV126, drawPlayerModularRigV126 } from './player-modular-rig-v126.js';
+import { resolvePlayerModularRigV126, drawPlayerModularRigV126, PLAYER_MODULAR_RIG_PARTS_V126 } from './player-modular-rig-v126.js';
 import { WeaponImageCacheV125 } from './weapon-image-cache-v125.js';
 import { playerAppearanceStatusV126, playerAppearanceVisualIsCurrentV129,
   playerAppearanceGroundSupportV129, PLAYER_APPEARANCE_IMAGE_LIMIT_V129 } from './player-appearance-runtime-v126.js';
@@ -12,6 +12,7 @@ import { getPlayerColonialTorsoWithVariantsV141 } from './player-colonial-art-v1
 import { getPlayerCostumeTorsoV165, PLAYER_COSTUME_LEG_DEFINITIONS_V165 } from './player-costume-parts-v165.js';
 import { getHubLadderMountV139 } from './hub-support-planes-v139.js';
 import { advancePlayerMotionStateV188, playerMotionVisualV188 } from './player-motion-v188.js';
+import { smartgunHeadFromRenderV188, smartgunHeadSightGeometryV188, drawSmartgunHeadSightV188, M56_HEAD_SIGHT_SLOT_V188 } from './held-grip-styles-v188.js';
 
 const CLOTHING_LEG_DEFINITIONS_V165 = Object.freeze({
   ...PLAYER_COLONIAL_LEG_DEFINITIONS_V129, ...PLAYER_COSTUME_LEG_DEFINITIONS_V165
@@ -166,6 +167,11 @@ export function drawHubPlayerAppearanceV126(hub, ctx, sample = null) {
   hub.player.playerTransitVisualV128 = hub.player.playerAppearanceVisualV126.transit;
   hub.player.playerLocomotionVisualV129 = hub.player.playerAppearanceVisualV126.locomotion;
   hub.player.playerMotionVisualV188 = playerMotionVisualV188(render);
+  // Q-M9 (2026-11-29): with the M56 equipped (`hub.playerSmartgunSightV188`, set by the app from the loadout) the player
+  // wears the smartgun sight in the hub too, swung up above the brow (no weapon is held aboard).
+  const sight = render.drawn && hub.playerSmartgunSightV188 === true
+    ? smartgunHeadSightGeometryV188(smartgunHeadFromRenderV188(render, PLAYER_MODULAR_RIG_PARTS_V126.head), { raised: true }) : null;
+  hub.player.headSightV188 = sight && drawSmartgunHeadSightV188(ctx, sight) ? { slot: M56_HEAD_SIGHT_SLOT_V188, raised: true, eyepiece: { ...sight.eyepiece } } : null;
   return render.drawn ? render : null;
 }
 

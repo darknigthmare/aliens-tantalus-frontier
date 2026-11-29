@@ -67,7 +67,7 @@ import { isEnemyBatchCombatV66 } from './enemy-batch-combat-v66.js';
 import { ENEMIES } from './content.js';
 import { COLONY_SIEGE_RULES_V188 } from './colony-siege-v188.js';
 import { INTERLUDE_HUNT_RULES_V188 } from './hub-interlude-hunt-v188.js';
-import { CRAWLER_ID_V188, CRAWLER_CASTE_V188, applyCrawlerBodyV188, crawlerCampaignAdmittedV188, drawCrawlerPlaceholderV188 } from './crawler-caste-v188.js';
+import { CRAWLER_ID_V188, CRAWLER_CASTE_V188, applyCrawlerBodyV188, crawlerCampaignAdmittedV188, drawCrawlerPlaceholderV188, crawlerAmbientChapterV188 } from './crawler-caste-v188.js';
 
 export const CASTE_BEHAVIORS_V188 = Object.freeze({
   schema: 188,
@@ -282,17 +282,71 @@ export function withCasteBehaviorsV188(Base) {
     }
     start(options = {}) {
       this.carrierReleasesV188 = {}; this.carrierSerialV188 = 0;
+      this.crawlerAmbientV188 = null;
       const result = super.start(options);
       const saved = options.resumeState?.casteBehaviorsV188;
       if (saved && typeof saved === 'object' && saved.schema === 188 && saved.carrierReleases && typeof saved.carrierReleases === 'object') {
         for (const [id, count] of Object.entries(saved.carrierReleases).slice(0, 64)) if (Number.isInteger(count) && count >= 0 && count <= CASTE_BEHAVIORS_V188.carrier.brood) this.carrierReleasesV188[id] = count;
       }
       this.attachCeilingDronesV188();
+      this.prepareCrawlerAmbientV188(options, saved);
       return result;
     }
     captureResumeState() {
-      const state = super.captureResumeState();
-      return state && typeof state === 'object' ? { ...state, casteBehaviorsV188: { schema: 188, carrierReleases: { ...(this.carrierReleasesV188 || {}) } } } : state;
+      const state = super.captureResumeState(), ambient = this.crawlerAmbientV188;
+      return state && typeof state === 'object' ? { ...state, casteBehaviorsV188: { schema: 188, carrierReleases: { ...(this.carrierReleasesV188 || {}) },
+        ...(ambient ? { crawlerAmbient: { spawned: ambient.spawned } } : {}) } } : state;
+    }
+    /** LD-7 (2026-11-29): the ambient Rampant of the colony and station chapters (crawler-caste-v188.js `ambient`). */
+    prepareCrawlerAmbientV188(options = {}, saved = null) {
+      const rules = CRAWLER_CASTE_V188.ambient;
+      if (!crawlerAmbientChapterV188(options.campaign) || options.editorProject || options.forgePlaytest || options.forgeSessionV141 || this.editorMode) return null;
+      const vents = (Array.isArray(this.vents) ? this.vents : []).filter(vent => Number.isFinite(vent?.x) && Number.isFinite(vent?.y));
+      if (!vents.length) return null;
+      const previous = Number(saved?.crawlerAmbient?.spawned);
+      const spawned = this.lastResumeResult?.applied && Number.isInteger(previous) && previous >= 0 ? Math.min(rules.total, previous) : 0;
+      this.crawlerAmbientV188 = { schema: 188, spawned, nextAt: rules.firstAfter + spawned * rules.every, held: 0, ids: [] };
+      return this.crawlerAmbientV188;
+    }
+    /** A vent mouth of the level where an ambient Rampant may climb out now: floor under it, the safe zone kept from every
+     * marine, outside any depth-hold section. Farthest candidate within 1800 px first (heard, then seen). */
+    crawlerAmbientVentV188() {
+      const rules = CRAWLER_CASTE_V188.ambient, marines = [this.player, this.coopEnabled ? this.coop : null].filter(actor => actor && actor.alive !== false);
+      if (!marines.length) return null;
+      const section = this.missionDepthSectionV188;
+      const candidates = (this.vents || []).map(vent => ({ vent, x: finite(vent.x) + finite(vent.w) / 2, floorY: finite(vent.y) + finite(vent.h) }))
+        .filter(entry => (this.platforms || []).some(p => !p.lift && entry.x >= p.x && entry.x <= p.x + p.w && Math.abs(finite(p.y) - entry.floorY) < 6))
+        .filter(entry => !section || entry.x < section.x0 - 60 || entry.x > section.x1 + 60)
+        .map(entry => ({ ...entry, distance: Math.min(...marines.map(actor => Math.hypot(centerX(actor) - entry.x, finite(actor.y) + finite(actor.h) - entry.floorY))) }))
+        .filter(entry => entry.distance >= rules.safeZone)
+        .sort((a, b) => (a.distance <= 1800) === (b.distance <= 1800) ? a.distance - b.distance : a.distance <= 1800 ? -1 : 1);
+      return candidates[0] || null;
+    }
+    advanceCrawlerAmbientV188() {
+      const ambient = this.crawlerAmbientV188, rules = CRAWLER_CASTE_V188.ambient;
+      if (!ambient || this.mission?.state !== 'active' || ambient.spawned >= rules.total) return null;
+      const now = finite(this.mission?.elapsed);
+      if (now < ambient.nextAt || this.insertionGraceActiveV188?.()) return null;
+      const alive = (this.enemies || []).filter(enemy => enemy.crawlerAmbientV188 && enemy.alive).length;
+      if (alive >= rules.maxAlive) { ambient.nextAt = now + rules.retry; return null; }
+      if (this.authoredSpawnAllowedV188 && !this.authoredSpawnAllowedV188(false)) { ambient.held++; ambient.nextAt = now + rules.retry; return null; }
+      const spot = this.crawlerAmbientVentV188(), source = ENEMIES.find(entry => entry.id === CRAWLER_ID_V188);
+      if (!spot || !source || typeof this.createEnemy !== 'function') { ambient.nextAt = now + rules.retry; return null; }
+      const index = rules.serialBase + ambient.spawned;
+      const enemy = this.createEnemy(source, index, spot.x, spot.floorY, { boss: false, keyCarrier: false });
+      if (!enemy) { ambient.nextAt = now + rules.retry; return null; }
+      Object.assign(enemy, { id: `${CRAWLER_ID_V188}:ambient:${index}`, x: spot.x - enemy.w / 2, y: spot.floorY - enemy.h, groundY: spot.floorY, spawnX: spot.x - enemy.w / 2,
+        dormant: false, alive: true, alert: true, deathClock: 0, keyCarrier: false, crawlerAmbientV188: true, levelSpawnId: 'crawler-ambient-v188', ambientVentIdV188: spot.vent.id || null });
+      this.initializeEnemyMissionNavigation?.(enemy);
+      (this.enemies ||= []).push(enemy);
+      ambient.spawned++; ambient.ids.push(enemy.id); ambient.nextAt = now + rules.every;
+      this.onEvent?.({ type: 'crawler-ambient-spawn-v188', enemyId: enemy.id, ventId: spot.vent.id || null, x: Math.round(spot.x), distance: Math.round(spot.distance) });
+      return enemy;
+    }
+    update(delta) {
+      const result = super.update(delta);
+      if (this.crawlerAmbientV188 && this.running !== false && !this.paused) this.advanceCrawlerAmbientV188();
+      return result;
     }
     ceilingAnchorV188(enemy) {
       const rules = CASTE_BEHAVIORS_V188.ceiling, foot = finite(enemy.y) + finite(enemy.h), x = centerX(enemy);

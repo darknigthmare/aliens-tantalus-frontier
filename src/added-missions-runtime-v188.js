@@ -40,7 +40,7 @@ export function withAddedMissionsV188(Base) {
     start(options = {}) {
       this.addedMissionV188 = null;
       const spec = !options.editorProject ? addedMissionSpecV188(options.campaign) : null;
-      this.addedDepotExitV188 = null;
+      this.addedDepotExitV188 = null; this.addedDepotArrivalV188 = null;
       const result = super.start(spec ? { ...options, hordeDirectorV132: false } : options);
       if (!spec && !options.editorProject) this.applyAddedDepotExitV188(options);
       if (!spec || !this.missionLevelRuntime || this.editorMode) return result;
@@ -75,10 +75,75 @@ export function withAddedMissionsV188(Base) {
       const preset = target => { if (target && !target.route && !(Number(target[exit.progressKey]) >= exit.preset)) target[exit.progressKey] = exit.preset; };
       preset(state);
       preset(this.blackCocoonCheckpointV121?.specialOperation?.blackCocoonV121);
+      this.placeAddedDepotArrivalV188(exit);
       const radio = addedOutcomeRadioV188(options.narrativeArchiveSave, 'special-black-cocoon', lang());
       if (radio && !state.surfaceReached) this.pushCaption?.('mission', radio);
       this.onEvent?.({ type: 'added-outcome-applied-v188', outcome: 'depot-exit', campaignId: 'special-black-cocoon', route: exit.route, preset: exit.preset });
       return exit;
+    }
+    /**
+     * Owner decision MD-4 (2026-11-29, answer B): the surface arrival point of Act IV also moves with the approach
+     * scouted on the depot road. Taken by its scouted route, the squad comes up by the drained ditch (drain: a culvert
+     * under the security block, drained by the cooling valve, and a ladder up to the ditch, x ≈ colony-security + 400)
+     * or by the head of the industrial ladder (fence: colony-e19). The other route keeps the original surface point.
+     * At the arrival: the 900 px safe zone (unalerted creatures within it go back down the tunnel, past 900 px), 4 s of
+     * grace for an alerted one, and the Black Cocoon surface checkpoint taken there (re-captured after the move).
+     * The extraction (Kappa) and Delta are unchanged. Values [PROPOSÉ].
+     */
+    placeAddedDepotArrivalV188(exit) {
+      const props = this.blackCocoonPropsV121, geometry = this.blackCocoonColonyGeometryV121;
+      if (!exit || !props?.surface || !geometry) return null;
+      // The arrival stands off the ladder head (past the 145 px reach of the surface check): reached on foot, never mid-climb.
+      const OFF_LADDER = 160, surface = props.surface, groundY = surface.groundY, ladders = geometry.ladders || [];
+      let arrival;
+      if (exit.approach === 'fence') {
+        const ladder = ladders.find(entry => entry.id === 'colony-e19');
+        if (!ladder) return null;
+        arrival = { kind: 'industrial-ladder', route: 'industrial', x: Math.round(ladder.x + OFF_LADDER), groundY: ladder.top ?? groundY, radius: 100, ladderId: ladder.id };
+      } else {
+        const tunnel = (geometry.platforms || []).find(entry => entry.id === 'bc121-continuous-tunnel');
+        if (!tunnel) return null;
+        const x = Math.round(surface.x - 80 + 400), culvert = { id: 'bc188-drained-culvert', x: tunnel.x + tunnel.w - 30, y: tunnel.y, w: x + 60 - (tunnel.x + tunnel.w - 30), h: tunnel.h,
+          zoneId: 'colony-utility', kind: 'route-bridge', floor: false, art: 'catwalk', addedDepotV188: true };
+        const ladder = { id: 'bc188-ditch-ladder', x, top: groundY, bottom: tunnel.y, w: 42, kind: 'ladder', fromNodeId: 'colony-security-low', toNodeId: 'colony-pad', addedDepotV188: true };
+        geometry.platforms = [...geometry.platforms.filter(entry => entry.id !== culvert.id), culvert];
+        geometry.ladders = [...geometry.ladders.filter(entry => entry.id !== ladder.id), ladder];
+        arrival = { kind: 'ditch', route: 'cooling', x: x + OFF_LADDER, ladderX: x, groundY, radius: 100, ladderId: ladder.id, culvert };
+      }
+      this.addedDepotArrivalV188 = { ...arrival, original: { x: surface.x, groundY: surface.groundY }, applied: Boolean(this.blackCocoonV121?.surfaceReached) };
+      this.syncBlackCocoonWorldV121();
+      return this.addedDepotArrivalV188;
+    }
+    syncBlackCocoonWorldV121() {
+      super.syncBlackCocoonWorldV121?.();
+      const arrival = this.addedDepotArrivalV188, state = this.blackCocoonV121, props = this.blackCocoonPropsV121;
+      if (!arrival || !state || !props?.surface) return;
+      // The ditch ladder answers once the cooling circuit is drained (the scouted valve opened), as e19 once restored.
+      if (!state.boarded && arrival.kind === 'ditch' && state.route !== 'cooling') this.ladders = (this.ladders || []).filter(entry => entry.id !== arrival.ladderId);
+      const scouted = state.route === arrival.route;
+      Object.assign(props.surface, scouted ? { x: arrival.x, groundY: arrival.groundY, arrivalV188: arrival.kind } : { ...arrival.original, arrivalV188: null });
+    }
+    /** MD-4: once, when the surface is reached by the scouted route: safe zone, grace and the checkpoint at the arrival. */
+    updateAddedDepotArrivalV188() {
+      const arrival = this.addedDepotArrivalV188, state = this.blackCocoonV121;
+      if (!arrival || arrival.applied || !state?.surfaceReached || this.mission?.state !== 'active') return null;
+      arrival.applied = true;
+      if (state.route !== arrival.route) return null;
+      const radius = 900, moved = [], held = [];
+      const tunnel = (this.platforms || []).find(entry => entry.id === 'bc121-continuous-tunnel');
+      for (const enemy of this.enemies || []) {
+        if (!enemy?.alive || enemy.isBoss || Math.abs(centre(enemy) - arrival.x) >= radius) continue;
+        if (enemy.alert) { held.push(enemy.id); continue; }
+        const x = Math.max((tunnel?.x ?? 520) + 20, arrival.x - radius - 40 - enemy.w / 2);
+        Object.assign(enemy, { x, y: (tunnel?.y ?? feet(enemy)) - enemy.h, vx: 0, vy: 0, spawnX: x, groundY: tunnel?.y ?? enemy.groundY });
+        this.initializeEnemyMissionNavigation?.(enemy);
+        moved.push(enemy.id);
+      }
+      this.insertionGraceV188 = { remaining: 4, total: 4, surfaceArrivalV188: true };
+      this.checkpoint = { id: 'insertion', x: this.player.x, y: this.player.y };
+      this.blackCocoonCheckpointV121 = this.captureBlackCocoonCheckpointV121?.() || this.blackCocoonCheckpointV121;
+      this.onEvent?.({ type: 'added-depot-arrival-v188', arrival: arrival.kind, x: arrival.x, moved, held });
+      return { moved, held };
     }
     addedFreshRuntimeV188() { return { phaseElapsed: 0, nextSpawnAt: null, spawned: 0, serial: 0, holding: null, sentryClock: 0, defence: null }; }
     addedPhaseV188() { const m = this.addedMissionV188; return m ? m.spec.phases[m.phase] : null; }
@@ -168,7 +233,7 @@ export function withAddedMissionsV188(Base) {
 
     update(delta) {
       const m = this.addedMissionV188;
-      if (!m) return super.update(delta);
+      if (!m) { const result = super.update(delta); if (this.addedDepotArrivalV188) this.updateAddedDepotArrivalV188(); return result; }
       const result = super.update(delta);
       if (this.mission?.state !== 'active') return result;
       const dt = Math.min(.1, Math.max(0, Number(delta) || 0)), pr = m.progress, ph = this.addedPhaseV188(), p = m.places;
@@ -400,6 +465,8 @@ export function withAddedMissionsV188(Base) {
         ctx.fillText(lang() === 'en' ? 'SCOUTED · HALF DONE' : 'REPÉRÉE · À MOITIÉ PRÊTE', prop.x, prop.groundY - prop.h - 14);
         ctx.strokeStyle = '#e9d07a'; ctx.setLineDash([6, 4]); ctx.strokeRect(prop.x - prop.w / 2 - 6, prop.groundY - prop.h - 6, prop.w + 12, prop.h + 6); ctx.restore();
       }
+      const arrival = this.addedDepotArrivalV188;
+      if (arrival && ctx && bc && !bc.boarded) drawAddedDepotArrivalV188(ctx, arrival, { drained: bc.route === 'cooling', english: lang() === 'en' });
       const m = this.addedMissionV188;
       if (!m || !ctx) return;
       const p = m.places, pr = m.progress, y = p.floorY, ph = this.addedPhaseV188();
@@ -443,3 +510,28 @@ export function withAddedMissionsV188(Base) {
   };
 }
 export { isAddedMissionV188 };
+
+/** MD-4 slot `added-depot-arrival-<kind>` (Canvas primitives, no image): the drained culvert, its ladder and the ditch
+ * (drain), or the « TÊTE D’ÉCHELLE » plate at the head of the industrial ladder (fence). World coordinates. */
+export function drawAddedDepotArrivalV188(ctx, arrival, { drained = false, english = false } = {}) {
+  if (!ctx?.save || !arrival) return false;
+  ctx.save();
+  try {
+    ctx.font = '700 10px monospace'; ctx.textAlign = 'center';
+    if (arrival.kind === 'ditch') {
+      const c = arrival.culvert, x = arrival.ladderX ?? arrival.x - 160, top = arrival.groundY, bottom = c ? c.y : top + 100;
+      if (c) { ctx.fillStyle = '#1a1f1d'; ctx.fillRect(c.x, c.y - 46, c.w, 46); ctx.fillStyle = drained ? '#2c3430' : '#22323a'; ctx.fillRect(c.x, c.y - 10, c.w, 10);
+        ctx.strokeStyle = '#4a5550'; ctx.lineWidth = 2; for (let rx = c.x + 30; rx < c.x + c.w; rx += 60) { ctx.beginPath(); ctx.moveTo(rx, c.y - 46); ctx.lineTo(rx, c.y); ctx.stroke(); } }
+      ctx.fillStyle = '#121615'; ctx.fillRect(x - 46, top - 6, 92, 10); // the ditch cut into the surface
+      ctx.strokeStyle = '#7a8178'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x - 16, top); ctx.lineTo(x - 16, bottom); ctx.moveTo(x + 16, top); ctx.lineTo(x + 16, bottom); ctx.stroke();
+      ctx.lineWidth = 2; for (let ry = top + 12; ry < bottom; ry += 20) { ctx.beginPath(); ctx.moveTo(x - 16, ry); ctx.lineTo(x + 16, ry); ctx.stroke(); }
+      ctx.fillStyle = drained ? '#9fd18b' : '#d8c27a';
+      ctx.fillText(english ? (drained ? 'DRAINAGE DITCH · DRAINED' : 'DRAINAGE DITCH · FLOODED') : (drained ? 'FOSSÉ DE DRAINAGE · VIDÉ' : 'FOSSÉ DE DRAINAGE · EN EAU'), x, top - 14);
+    } else {
+      ctx.fillStyle = '#2a2f2b'; ctx.fillRect(arrival.x - 40, arrival.groundY - 30, 80, 16);
+      ctx.fillStyle = '#d8c27a'; ctx.fillText(english ? 'LADDER HEAD' : 'TÊTE D’ÉCHELLE', arrival.x, arrival.groundY - 18);
+    }
+    return true;
+  } catch { return false; } finally { ctx.restore(); }
+}

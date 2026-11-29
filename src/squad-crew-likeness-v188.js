@@ -14,6 +14,8 @@
  * Presentation only: AI, collision box (40 × 90), health, weapons and saves are
  * not read or written here.
  */
+import { M56_HEAD_SIGHT_SLOT_V188, smartgunHeadSightGeometryV188, drawSmartgunHeadSightV188 } from './held-grip-styles-v188.js';
+
 const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
 const freeze = value => {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) { Object.values(value).forEach(freeze); Object.freeze(value); }
@@ -316,11 +318,16 @@ export function drawSquadCrewLegsV188(ctx, look, { legs, scale = .5 }) {
   return true;
 }
 
-/** The painter handed to drawPlayerModularRigV126 (`identityV188`). */
-export function squadCrewIdentityPainterV188(look) {
+/** The painter handed to drawPlayerModularRigV126 (`identityV188`). Owner decision Q-M9 (2026-11-29): with
+ * `headSight` (the mate holds the M56 on its harness: Sanaa Doyle) the smartgun sight is drawn over the painted head. */
+export function squadCrewIdentityPainterV188(look, { headSight = false } = {}) {
   if (!look) return null;
-  return { crewId: look.crewId, slots: look.slots,
-    drawHead: (ctx, geometry) => drawSquadCrewHeadV188(ctx, look, geometry),
+  return { crewId: look.crewId, slots: look.slots, ...(headSight ? { headSightV188: M56_HEAD_SIGHT_SLOT_V188 } : {}),
+    drawHead: (ctx, geometry) => {
+      const drawn = drawSquadCrewHeadV188(ctx, look, geometry);
+      if (drawn && headSight) drawSmartgunHeadSightV188(ctx, smartgunHeadSightGeometryV188({ ear: geometry.ear, nose: geometry.nose, facing: geometry.facing }));
+      return drawn;
+    },
     drawTorso: (ctx, geometry) => drawSquadCrewTorsoV188(ctx, look, geometry),
     drawArm: (ctx, arm) => drawSquadCrewArmV188(ctx, look, arm),
     drawLegs: (ctx, legs) => drawSquadCrewLegsV188(ctx, look, legs) };
