@@ -104,27 +104,31 @@ Aucune injection dans le prologue, la crise à bord, le saut interstellaire, l'a
   (2026-11-21), `missingObjectiveRequirement()` exige la phase d'extraction de C1 ; l'injection déclarée avance désormais
   les phases par `advanceColonyPhaseV188()`. Le compte des quêtes (16) est lu du module (20 depuis la Saison des Reines). 20/20.
 
-## Problèmes restants (non corrigés)
+## Problèmes restants
 
-- **R1 · P1 · Escouade morte à l'Acte I, mort définitive par défaut.** Après deux morts du marine et une retraite, Velez,
+État au 2026-11-29 : R1-R6, R8 et la touche 2 sont corrigés selon les décisions du propriétaire
+(`docs/development/QUESTIONS_PROPRIETAIRE_V188.md`, section du 2026-11-29 ; tests
+`scripts/verify-bugfix-owner-20261129-v188.mjs`). R7 et R9 restent ouverts. Chaque entrée garde sa reproduction d'origine.
+
+- **R1 · P1 · Escouade morte à l'Acte I, mort définitive par défaut.** — **Corrigé le 2026-11-29** : personnages du récit blessés graves au lieu de morts, sauvegardes restaurées avec un message, bouton et Echo-9 explicites. Après deux morts du marine et une retraite, Velez,
   Kwan et Okafor sont « Mémorial ». Ils restent affectés : la fiche dit « PRÊTS POUR LA RELÈVE · 4 affectés » ; le bouton du
   Commandement ne dit que « Aucun membre actif dans l'escouade. » sans renvoyer vers Echo-9 (réaffectation possible à la main ;
   Vega, blessée, ne peut pas quitter l'escouade : « escouade minimale »). Question au propriétaire : personnages du récit épargnés ?
-- **R2 · P2 · Arc électrique de QZ-17 (x 4311, 160 px).** Plus long qu'un saut en course (≈ 176 px depuis le bord sûr) :
+- **R2 · P2 · Arc électrique de QZ-17 (x 4311, 160 px).** — **Corrigé le 2026-11-29** : bande de 96 px, disjoncteur 5 s, saut en course chronométré. Plus long qu'un saut en course (≈ 176 px depuis le bord sûr) :
   au moins deux décharges (48 PV) ; la reprise au checkpoint rend 55 PV. Non rééquilibré (hors périmètre).
-- **R3 · P2 · QZ-17 annonce « EXTRACTION DISPONIBLE »** alors que le sas arrière exige un verdict donné aux Archives,
+- **R3 · P2 · QZ-17 annonce « EXTRACTION DISPONIBLE »** (**corrigé le 2026-11-29** : console de transit sur place, échelle déplacée, cloison jusqu'au pont supérieur) alors que le sas arrière exige un verdict donné aux Archives,
   hors mission (retraite puis redéploiement). L'échelle x 3831 descend à l'est du sas verrouillé (le sas extérieur reste fermé).
-- **R4 · P2 · Le panneau d'insertion remplace ses boutons en continu** (nœud changé en moins de 500 ms) : Playwright les voit
+- **R4 · P2 · Le panneau d'insertion remplace ses boutons en continu** (**corrigé le 2026-11-29**) (nœud changé en moins de 500 ms) : Playwright les voit
   « instables » ; un clic humain qui chevauche un rendu peut se perdre.
-- **R5 · P2 · Crise à bord sur le pont du joueur** : la crise enregistrée « pont 1, médical » apparaît en salle de briefing (pont 0). Suite de R2 du 22 novembre, corrigé seulement pour l'Interlude.
-- **R6 · P2 · Saut confirmé : le panneau d'objectif du hub garde l'objectif QZ-18** ; seul le message et la carte disent de rejoindre le caisson.
+- **R5 · P2 · Crise à bord sur le pont du joueur** (**corrigé le 2026-11-29**) : la crise enregistrée « pont 1, médical » apparaît en salle de briefing (pont 0). Suite de R2 du 22 novembre, corrigé seulement pour l'Interlude.
+- **R6 · P2 · Saut confirmé : le panneau d'objectif du hub garde l'objectif QZ-18** (**corrigé le 2026-11-29**) ; seul le message et la carte disent de rejoindre le caisson.
 - **R7 · Question · Orbite de départ** : une nouvelle partie orbite Acheron (écran titre « EN ORBITE · Acheron ») alors que
   le prologue et l'Acte I se passent à Cocyte ; les opérations partent vers Cocyte sans saut.
-- **R8 · Question (équilibrage) · Simulation pendant le sommeil** : 15 jours de saut font passer Acheron, Katanga, Purdan et
+- **R8 · Question (équilibrage) · Simulation pendant le sommeil** (**décidé le 2026-11-29** : infestation deux fois plus lente pendant un trajet) : 15 jours de saut font passer Acheron, Katanga, Purdan et
   USM Auriga à 100 % d'infestation et Cocyte de 29 à 65 %.
 - **R9 · Q4 du 22 novembre toujours ouverte** : QZ-17 part au M4A3 ; le M41A ramassé dans le niveau ne change que le mode
   (`weaponMode`), le sous-titre reste « M4A3 Service Pistol ».
-- **Non confirmé** : la touche 2 (« Medkit 6/6 ») n'a pas rendu de PV pendant deux essais ; le drone suspendu sous la
+- **Touche 2 confirmée et corrigée le 2026-11-29** : le dock numérotait ses objets sans touche chiffrée (le médikit est sur H) ; les touches 1-9 utilisent l'objet du même numéro. Toujours non confirmé : le drone suspendu sous la
   passerelle de QZ-17 n'a pas été touché au fusil à pompe (visée du pilote probable).
 
 ## Ce qui n'a pas été joué
@@ -142,6 +146,27 @@ Le temps est allé aux défauts trouvés dans le premier tiers et au voyage (six
 - `qa-dev-tools-v188.mjs … range-arsenal` : 87/87, aucune erreur console.
 - `qa-combat-campaign-v188.mjs` : 22/23 (castes : poussée du guerrier, recul du cracheur, facehuggers du porteur, tous
   réussis) ; l'échec unique était D6, corrigé (l'entrée du convoi atterrit ensuite ; la QA complète n'a pas été relancée).
+
+## Corrections du 2026-11-29 (décisions du propriétaire) — QA navigateur
+
+Serveur `PORT=4951 node scripts/dev.mjs`, Chromium `chromium-1243`, scripts de QA hors dépôt (supprimés après usage).
+
+- **QZ-17 (R2, R3)** — fixture : entrée du lanceur `main-act1-qz17` (stockage d'onglet isolé). Entrées réelles : D maintenu,
+  Espace, E, clic souris sur le bouton de verdict des archives de mission. Injections déclarées : M1 (téléportation du marine
+  vers des lieux lus dans le niveau), M2 (`engine.enemies = []`), O1 (objectifs alimentation, route, menace, archive marqués
+  faits), L1 (les quatre pièces de QZ-17 découvertes et lues dans le registre par les fonctions du jeu). 16/16 : mur de cloison
+  (marche et saut en course arrêtés à l'ouest), bande sous tension qui choque à pied, disjoncteur à E (invite et décompte), bande
+  coupée franchie à pied sans dégât, retour du courant, saut en course chronométré à la touche Espace (franchi au premier essai),
+  console avant les preuves, HUD « VERDICT QZ-17 À RENDRE · CONSOLE DE TRANSIT », E qui ouvre les archives de mission, verdict
+  « quarantaine » cliqué et enregistré dans la sauvegarde que lit l'écran Archives, cloison ouverte, HUD « EXTRACTION DISPONIBLE »
+  seulement après. Aucune erreur de page.
+- **Echo-9 (R1)** — fixture : `devVeteranSaveV188` avec l'escouade du 28 novembre (Velez, Kwan, Okafor morts au combat dans
+  QZ-17, Vega blessée), écrite au profil 1 d'un contexte neuf avant le chargement (migrée par le jeu). Entrées réelles : clics
+  (titre, Continuer, Commandement, CONTINUER / DÉPLOYER, Echo-9, COMPRIS), rechargement. Aucune injection dans le moteur. 8/8 :
+  trois blessés graves hors du mémorial, résumé du Commandement, message du bouton (convalescents avec leur jour, Vega à soigner,
+  remplaçants d'Echo-9), aucune opération lancée, bandeau « ESCOUADE À RECOMPOSER », message unique fermé par COMPRIS et
+  sauvegardé, rien de rejoué au rechargement.
+- R4, R5, R6, R8 et la touche 2 sont couverts par les tests Node (pas de QA navigateur dédiée).
 
 ## Vérifications
 
