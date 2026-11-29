@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-tantalus-arsenal-reines-voyage-combat-escouade-sieges-sites-20261128';
+const CACHE = 'atf-v143-tantalus-arsenal-reines-voyage-combat-escouade-sieges-sites-partie-castes-classes-20261129';
 const SHELL = Object.freeze([
   '/src/dlc-menu.js',
   '/src/xeno-trials-visual-assets-v205.js',
@@ -377,6 +377,11 @@ const SHELL = Object.freeze([
   '/src/hub-interlude-hunt-v188.js',
   '/src/story-quai-nord-v188.js',
   '/src/story-quai-nord-state-v188.js',
+  '/src/mission-classes-v188.js',
+  '/src/added-missions-catalog-v188.js',
+  '/src/field-equipment-v188.js',
+  '/src/added-missions-v188.js',
+  '/src/added-missions-runtime-v188.js',
   '/src/colony-level-places-v188.js',
   '/src/colony-level-art-v188.js',
   '/src/station-mission-levels-v188.js',

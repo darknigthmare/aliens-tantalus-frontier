@@ -832,14 +832,27 @@ Détail : bible §56.22 ; défauts appliqués et questions : `docs/development/Q
 
 | Sujet | Fait | Reste |
 | --- | --- | --- |
-| C5 « La nuit des murs » (`act5-port-walls`) | Siège joué : mur reconstruit à la porte est, brèche nord, intégrité griffée / réparée, sentinelles portables V86 posées par le joueur (nombre selon les Murs et sas et Sanaa), bandes, réparation, pivot, fusées éclairantes, abri et pertes, vagues rythmées par le directeur de tension, tentative de récupération jouée (ligne « Tenir » + créature capturée) ; issue additive `act5.siegeV188` lue par l'appel, la fin et l'épilogue | Art du mur, de la brèche, de la caisse, du coffre de fusées, de la liaison ; voix ; mesure en test de jeu ; bonus de lancement des murs conservé en plus (LC-1) |
-| Évacuation (`act5-evacuation`) | Trois colonnes escortées, arrêt devant une créature, embarquement suspendu si la zone est menacée, pertes comptées, état lisible ; issue dans `siegeV188` | Art de la navette et de la zone ; effet des pertes sur le palier de la colonie (LC-2) |
-| Traque de l'Interlude (pont 2) | Coupure de courant, routage lumières / caméras / cloisons, caméras par salle, soudure des cloisons (2 au plus) qui cèdent sous les griffes, cloisons alimentées, acide persistant | Soudures et routage non sauvegardés (une reprise les perd) ; pont 3 sans ces systèmes ; art du tableau et des cordons de soudure |
-| Mission ajoutée `story-quai-nord` | Couche jouable et testée (bruit du générateur qui attire les drones, chambre froide, 0-4 survivants, issue additive lue par l'appel) | **Non accessible en jeu** : `CAMPAIGNS` épinglé à 527 par le reçu historique Fiorina (LC-3) ; décor, CIN-21 |
-| Autres missions du §5.9-§5.10 | — | `story-route-depot`, `story-moyeu`, `story-recuperation` et les huit annexes : non construites (même blocage, mécaniques propres : gravité variable, observation) |
-| Petits points | Fusées éclairantes (dans C5) | Perche de capture, capteurs sismiques, scanner de contamination : effets génériques ; récupérateurs de S4 : ne tirent pas (décision du propriétaire), inchangé |
+| C5 « La nuit des murs » (`act5-port-walls`) | Siège joué : mur reconstruit à la porte est, brèche nord, intégrité griffée / réparée, sentinelles portables V86 posées par le joueur (nombre selon les Murs et sas et Sanaa), bandes, réparation, pivot, fusées éclairantes, abri et pertes, vagues rythmées par le directeur de tension, tentative de récupération jouée (ligne « Tenir » + créature capturée) ; issue additive `act5.siegeV188` lue par l'appel, la fin et l'épilogue | Art du mur, de la brèche, de la caisse, du coffre de fusées, de la liaison ; voix ; mesure en test de jeu. Bonus de lancement des murs et +120 de Sanaa au siège **retirés** (LC-1, 2026-11-28) |
+| Évacuation (`act5-evacuation`) | Trois colonnes escortées, arrêt devant une créature, embarquement suspendu si la zone est menacée, pertes comptées, état lisible ; issue dans `siegeV188` | Art de la navette et de la zone. Pertes retirées de l'appel **et de la population** de Port-Méridien (LC-2, 2026-11-28) |
+| Traque de l'Interlude (pont 2) | Coupure de courant, routage lumières / caméras / cloisons, caméras par salle, soudure des cloisons (2 au plus) qui cèdent sous les griffes, cloisons alimentées, acide persistant | Soudures et routage **sauvegardés** dans la crise du hub (LC-4, 2026-11-28) ; acide de session ; pont 3 sans ces systèmes ; art du tableau et des cordons de soudure |
+| Mission ajoutée `story-quai-nord` | Couche jouable et testée (bruit du générateur qui attire les drones, chambre froide, 0-4 survivants, issue additive lue par l'appel) | **Admise au catalogue** après Fiorina par le lien revu `scripts/audit-campaigns-after-fiorina-v188.mjs` (LC-3, 2026-11-28) : verrou, liste, lancement, issue ; décor, CIN-21 |
+| Autres missions du §5.9-§5.10 | **Construites en [PARTIEL] le 2026-11-28** (couche `src/added-missions-runtime-v188.js`, bible §56.23) : `story-route-depot` (fossé ou patrouille), `story-moyeu` (gravité variable propre à la mission), `story-recuperation` (observation sans être vu), les huit annexes ; admises au catalogue (LC-3) | Issues enregistrées mais pas encore lues (départ de l'Acte IV, S4, conseil de guerre, casier d'Echo-8, Grue, sécurité) ; décors, PNJ, commandos, CIN-21/50/59/73 ; checkpoints de phase dans le lanceur |
+| Petits points | Fusées éclairantes (dans C5) | Perche de capture, capteurs sismiques, scanner de contamination : **effets propres** (LC-5, 2026-11-28, `src/field-equipment-v188.js`), marqueurs en primitives ; récupérateurs de S4 : ne tirent pas (décision du propriétaire), inchangé |
 
 Vérifications : `scripts/verify-colony-siege-v188.mjs`, `scripts/verify-interlude-hunt-v188.mjs`, `scripts/verify-story-quai-nord-v188.mjs` ; QA Chromium `scripts/qa-campaign-sieges-v188.mjs` (lanceur de développement, entrées `colony-c5-recovery`, `main-act5-evacuation`, `main-interlude-alert`).
+
+## Décisions du propriétaire du 2026-11-28 : classes de missions, catalogue après Fiorina, lot C, missions du §5.9-§5.10
+
+Détail : bible §21.2 (règle 5), §21.4, §56.23 ; classement : `docs/development/MISSION_CLASSES_V188.md` ; défauts et questions : `QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-28). Valeurs **[PROPOSÉ]**.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| A · Archives MIRE / annexes | Classe dérivée pour les 539 campagnes : 2 archives MIRE fidèles (Fiorina, Nostromo), 212 héritages, 10 préquelles, 206 anciennes archives originales devenues annexes, 109 campagnes sans lien franchise ; récompense unique d'archive (+300 crédits, +6 recherche, fiche) ; plus de conséquence de monde, de chantier ni de quête depuis une archive ; filtre et étiquettes | Pas d'emplacement de sauvegarde séparé en code ; noms générés « Adaptation MIRE » gardés (MC-1) ; déblocage non construit (MC-2) ; chaînes §22 et archives §26 non construites |
+| B · LC-3 | Lien revu `scripts/audit-campaigns-after-fiorina-v188.mjs` ; reçu Fiorina inchangé ; 12 campagnes admises après Fiorina | Toute nouvelle campagne demande sa ligne revue |
+| C · LC-1, LC-2, LC-4, LC-5 | Voir le tableau du lot C ci-dessus (mis à jour) | Mesure en test de jeu |
+| D · missions du §5.9-§5.10 | Onze missions jouables en [PARTIEL] | Voir la ligne « Autres missions » ci-dessus |
+
+Vérifications : suites `verify-mission-classes-v188.mjs`, `verify-campaigns-after-fiorina-v188.mjs`, `verify-lot-c-decisions-v188.mjs`, `verify-added-missions-v188.mjs` ; parcours Chromium `scripts/qa-owner-decisions-20261128-v188.mjs` (lanceur de développement, touches réelles).
 
 ## Mouvement du corps du joueur (2026-11-28)
 

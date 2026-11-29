@@ -1379,3 +1379,33 @@ Le directeur de horde existant ne tire un évènement que dans quatre missions s
 Le prix d'armurerie suit dégâts, chargeur, pénétration et rareté. Les finitions prennent le chargeur et la pénétration du modèle de base, et gardent leur rareté : 62 prix montent (+11 380 crédits au total), 42 baissent (−7 190), 2 restent égaux.
 - **A.** Garder la règle de prix existante. **(Recommandé)**
 - **B.** Fixer le prix d'une finition à celui du modèle de base + 10 / 20 / 30 %.
+## Décisions du propriétaire du 2026-11-28 : classes de missions, catalogue après Fiorina, lot C et missions du §5.9-§5.10
+
+### A. Archives MIRE et annexes — appliqué
+
+Seules les reconstitutions fidèles d'une œuvre, avec ses personnages, sont des **archives MIRE** : `special-alien3-fiorina-161` et `special-nostromo-v131`. Elles se jouent à part comme aujourd'hui (en code : opération solo, sans escouade ni dotation — il n'existe pas d'emplacement de sauvegarde séparé) et rapportent à la campagne, une fois, **+300 crédits, +6 recherche et leur fiche d'archive [PROPOSÉ]** ; plus aucune conséquence de monde, de chantier ni de quête n'en revient. Préquelles, suites et héritages sont des **annexes** de la campagne réelle ; les 206 reconstitutions générées (anciennes « archives originales », escouade du joueur) en font partie. Classement complet : `docs/development/MISSION_CLASSES_V188.md` ; bible §21.2 (règle 5, amendée et datée) et §21.4. Identifiants, modes et sauvegardes inchangés ; aucune archive originale n'a jamais tourné dans une sauvegarde isolée, il n'y a donc rien à fermer.
+
+Questions ouvertes :
+
+- **MC-1 — Noms générés.** Les 206 annexes générées s'appellent encore « … — Adaptation MIRE 001 » (et les échos « … — Écho 001 »). **A.** Garder les noms (la classe s'affiche en tête de carte). **(Recommandé : aucun texte de sauvegarde ne change)** **B.** Renommer à l'affichage en « Annexe … ».
+- **MC-2 — Déblocage de l'archive.** La décision mentionne un déblocage possible ; les protocoles MIRE (§26.9) ne sont pas construits. **A.** Récompense = crédits + recherche + fiche, sans déblocage. **(Appliqué par défaut)** **B.** Débloquer un protocole MIRE par archive quand ils existeront (Fiorina → « Fonderie »).
+- **MC-3 — Dates non confirmées.** 15 œuvres du catalogue généré n'ont pas d'année confirmée (*AVP 2000*, *Dark Horse*, *Kenner*…) ; leurs échos sont classés héritage par défaut **[PROPOSÉ]**, sans date inventée (§21.2 règle 6). Si *AVP 2000* désigne *Aliens versus Predator 2* (2230), ses huit échos deviendraient des préquelles.
+
+### B. LC-3 — catalogue après Fiorina — appliqué
+
+Nouveau lien revu `scripts/audit-campaigns-after-fiorina-v188.mjs`, dans le style des liens existants : données gelées, empreinte exacte de la déclaration JSON canonique de chaque campagne ajoutée (sans champ caché, accesseur ni trou), position fixe après Fiorina, identités uniques ; puis le reçu historique `FIORINA_HISTORICAL_CAMPAIGNS_V188`, inchangé, reçoit le préfixe exact de 527 lignes. Aucun reçu historique n'est réécrit ; le reçu seul refuse toujours le catalogue étendu et les octets modifiés (suite `verify-campaigns-after-fiorina-v188.mjs`). `story-quai-nord` est au catalogue : verrou (après l'Acte II), liste, lancement et issue par le raccordement existant.
+
+### C. Lot C — appliqué
+
+- **LC-1 → B étendu** : bonus de lancement des murs retiré (munitions et blindage) ; +120 de Sanaa retiré dans les **deux** missions de siège (C5 et l'évacuation : ses tourelles y sont déjà des sentinelles et des bandes), gardé dans *Dernier départ* et *La Reine du dépôt*. **LC-1b** : si le propriétaire voulait le retirer seulement de C5, rendre l'évacuation (une ligne dans `applyAct5LaunchAdvantagesV188`).
+- **LC-2 → B** : pertes retirées de l'appel et de la population de Port-Méridien (jamais sous zéro) ; pas d'effet sur la stabilité (non demandé).
+- **LC-4 → B** : routage et soudures sauvegardés dans la crise du hub (champ additif), retrouvés à la reprise.
+- **LC-5 → A** : perche 10 s sur facehugger / petite créature ; capteurs sismiques 1 600 px (conduits, sous le sol, pas lourds) ; scanner de contamination 900 px (porteurs, contaminés). Valeurs **[PROPOSÉ]**. **LC-5b** : le scanner désigne le porteur de C3 à distance (marqueur), sans valider le contrôle au poste de Noor ; dire si cela facilite trop C3.
+
+### D. Missions du §5.9-§5.10 — construites en [PARTIEL] (défauts appliqués)
+
+Onze missions jouables sur une couche commune (bible §56.23) : `story-route-depot`, `story-moyeu`, `story-recuperation` et les huit annexes. Défauts appliqués **[PROPOSÉ]** : gabarit de la rue de la colonie pour Cocyte et pont inférieur du vaisseau pour Asphodèle (décors en primitives) ; verrous de placement : C3, S3, seuil de l'Acte V, C1, C2, Acte II, *La balise du hameau*, S3, *Les journaux de l'équipage*, *Le pacte de l'anneau*, S1 (le §5.9 ne place pas « Le sas 7 »). Questions :
+
+- **MD-1 — Issues à raccorder.** Les issues sont enregistrées une fois mais pas encore lues : (a) approche `drain` / `fence` → point de départ de la sortie de l'Acte IV ; (b) remise en pression amorcée → début de S4 ; (c) renseignements de *L'atterrissage* → avantages du conseil de guerre ; (d) effets de Kessler → casier d'Echo-8 au Tantalus ; (e) étals tenus → commerce de Grue ; (f) sas 7 → sécurité de la station. **A.** Les raccorder au prochain lot (recommandé, une fonction de lecture existe pour a, b, c). **B.** Garder l'enregistrement seul.
+- **MD-2 — « Le sas 7 » sans placement.** Ouvert après S1 par défaut. Confirmer ou placer.
+- **MD-3 — Gravité de « Le moyeu ».** Paliers 1 → 0,3 et marche ×0,7 au plus bas : à régler en test de jeu ; l'effet est limité au marine (pas aux créatures ni aux débris, qui ne sont que dessinés).

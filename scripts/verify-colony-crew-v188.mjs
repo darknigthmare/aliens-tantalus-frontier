@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createDefaultSave, migrateSave } from '../src/save.js';
 import { CAMPAIGNS, CONTENT_COUNTS, CONTENT_TARGETS, validateContent } from '../src/content.js';
-import { projectFiorinaHistoricalCampaignsV188 } from './audit-tantalus-priorities-v188.mjs';
+import { projectTantalusHistoricalCampaignsV188 as projectFiorinaHistoricalCampaignsV188, TANTALUS_CAMPAIGN_COUNT_V188 } from './audit-campaigns-after-fiorina-v188.mjs';
 import { selectMissionTemplateV52, MISSION_TEMPLATE_IDS_V52 } from '../src/mission-levels-v52.js';
 import { resolveMissionRegisterV188 } from '../src/mission-register-v188.js';
 import {
@@ -48,7 +48,7 @@ const restored = save => { const colony = normalizeColonyV188(save.colonyV188); 
 test('colony content: C1-C4, 7 side missions, 8 contracts on Cocyte from existing templates, §0.3 registers, C5 = act5-port-walls', () => {
   assert.equal(validateContent().ok, true);
   assert.equal(projectFiorinaHistoricalCampaignsV188(CAMPAIGNS).length, 526);
-  assert.equal(CAMPAIGNS.length, 527);
+  assert.equal(CAMPAIGNS.length, TANTALUS_CAMPAIGN_COUNT_V188); // 527 + the reviewed missions after Fiorina (LC-3).
   assert.equal(CONTENT_COUNTS.campaigns, CAMPAIGNS.length);
   assert.deepEqual(COLONY_MAIN_MISSIONS_V188.map(entry => entry.id), ['colony-c1', 'colony-c2', 'colony-c3', 'colony-c4']);
   assert.deepEqual(COLONY_SIDE_MISSIONS_V188.map(entry => entry.id), ['colony-a-quai', 'colony-a-ferro', 'colony-a-abri', 'colony-a-seegson', 'colony-a-balise', 'colony-a-crucible', 'colony-a-converti']);
@@ -146,15 +146,16 @@ test('annex and contract effects: research, alloy, population (active-site limit
   assert.equal(after.pieces.some(piece => piece.unavailable), false, 'every piece of the file is playable');
 });
 
-test('C5 « La nuit des murs » is act5-port-walls: the walls set the launch bonus, once per launch; its reward is paid once', () => {
+test('C5 « La nuit des murs » is act5-port-walls: the launch bonus is retired (LC-1); its reward is paid once', () => {
   assert.deepEqual(colonyC5LaunchBonusV188(0), { level: 0, ammo: 0, armour: 0 });
   assert.deepEqual(colonyC5LaunchBonusV188(1), { level: 1, ammo: 40, armour: 0 });
   assert.deepEqual(colonyC5LaunchBonusV188(3), { level: 3, ammo: 120, armour: 60 });
   const save = actOne(); save.colonyV188 = { schema: 188, sites: { ...sites(save), walls: { invested: 3, validated: 2 } } };
   save.player.ammo = { primary: 100 }; save.player.armor = 10;
   assert.equal(applyColonyC5LaunchV188(save, 'colony-c1'), null);
-  assert.deepEqual(applyColonyC5LaunchV188(save, COLONY_C5_CAMPAIGN_ID_V188), { level: 2, ammo: 40, armour: 60 });
-  assert.equal(save.player.ammo.primary, 140); assert.equal(save.player.armor, 60);
+  // Owner decision LC-1 (2026-11-28): the walls act through the siege (sentries, integrity, belts); the launch gives nothing.
+  assert.deepEqual(applyColonyC5LaunchV188(save, COLONY_C5_CAMPAIGN_ID_V188), { level: 2, ammo: 0, armour: 0 });
+  assert.equal(save.player.ammo.primary, 100); assert.equal(save.player.armor, 10);
   const reward = win(save, COLONY_C5_CAMPAIGN_ID_V188);
   assert.deepEqual(reward.site, { site: 'walls', level: 3 }, 'the paid north-wall turrets are validated by C5');
   assert.equal(applyColonyMissionResultV188(save, { success: true, campaignId: COLONY_C5_CAMPAIGN_ID_V188 }).kind, 'replay');

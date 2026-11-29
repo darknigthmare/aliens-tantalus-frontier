@@ -1,5 +1,7 @@
 import { colonyPreparationCrewV188 } from '../src/colony-mission-levels-v188.js';
 import { missionLoadoutVerdictV188 } from '../src/mission-register-v188.js';
+// V188 owner decision A: the operation plan names what a faithful MIRE archive brings back (renderOperationPlan).
+import { mireArchivePlanNoticeV188, missionClassLabelV188 } from '../src/mission-classes-v188.js';
 import test from 'node:test';
 import { deriveStoryCampaignV188, markStoryDebriefSeenV188, STORY_RELAY_CAMPAIGN_ID_V188 } from '../src/story-campaign-v188.js';
 import { campaignObjectiveLabelV188 } from '../src/mission-objective-panel-v188.js';
@@ -326,7 +328,7 @@ test('the actual app renderer atomically selects plans and records readings whil
   Object.defineProperty(root, 'innerHTML', { set() {
     root.replaceChildren(); launch = document.createElement('button'); root.append(launch);
   } });
-  const dependencies = { saveSystem: system, deriveStoryCampaignV188, markStoryDebriefSeenV188, STORY_RELAY_CAMPAIGN_ID_V188, campaignObjectiveLabelV188, researchBonusRowV188: () => '', missionLoadoutVerdictV188, colonyPreparationCrewV188, clone, CAMPAIGNS, WORLDS, CREW, WEAPONS, EQUIPMENT, VEHICLES,
+  const dependencies = { saveSystem: system, deriveStoryCampaignV188, markStoryDebriefSeenV188, STORY_RELAY_CAMPAIGN_ID_V188, campaignObjectiveLabelV188, researchBonusRowV188: () => '', missionLoadoutVerdictV188, mireArchivePlanNoticeV188, missionClassLabelV188, colonyPreparationCrewV188, clone, CAMPAIGNS, WORLDS, CREW, WEAPONS, EQUIPMENT, VEHICLES,
     // Real archive selectors, with the app's explicit initial cut. This legacy
     // renderer still exercises its own campaign and never launches Fiorina.
     FIORINA_CUTS_V114, isFiorinaCampaignV114, fiorinaCutForOperationV114, pendingFiorinaCutV114: 'theatrical',

@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import { CAMPAIGNS, CONTENT_COUNTS, CONTENT_TARGETS, WORLDS, validateContent, RELEASE } from '../src/content.js';
-import { projectFiorinaHistoricalCampaignsV188 } from './audit-tantalus-priorities-v188.mjs';
+import { projectTantalusHistoricalCampaignsV188 as projectFiorinaHistoricalCampaignsV188, TANTALUS_CAMPAIGN_COUNT_V188 } from './audit-campaigns-after-fiorina-v188.mjs';
 import { CAMPAIGNS as BEFORE } from '../src/content-core-v50.js';
 import { MIRE_SETTINGS_V143, MIRE_PENDING_SOURCES_V143, buildMireCampaignsV143, validateMireCampaignsV143 } from '../src/mire-settings-v143.js';
 import { APP_RELEASE_V143 } from '../src/release-info-v143.js';
@@ -105,7 +105,7 @@ test('MIRE keeps every stable ID and leaves original Frontier operations untouch
   for (let i = 0; i < BEFORE.length; i++) if (BEFORE[i].mode !== 'MIRE') assert.equal(mapped[i], BEFORE[i]);
   assert.equal(validateContent().ok, true);
   const historicalCampaigns = projectFiorinaHistoricalCampaignsV188(CAMPAIGNS);
-  assert.equal(CAMPAIGNS.length, 527);
+  assert.equal(CAMPAIGNS.length, TANTALUS_CAMPAIGN_COUNT_V188); // 527 + the reviewed missions after Fiorina (LC-3).
   assert.equal(CONTENT_COUNTS.campaigns, CAMPAIGNS.length);
   assert.equal(CONTENT_TARGETS.campaigns, CAMPAIGNS.length);
   const historical = [...buildCampaignsWithSpecialOperationsV67(mapped), BLACK_COCOON_CAMPAIGN_V121,
@@ -123,7 +123,7 @@ test('MIRE keeps every stable ID and leaves original Frontier operations untouch
   assert.deepEqual(historicalCampaigns.slice(502, 526), QUEENS_CAMPAIGNS_V188);
   assert.equal(historicalCampaigns.length, 526);
   assert.equal(new Set(historicalCampaigns.map(c => c.id)).size, 526);
-  assert.equal(new Set(CAMPAIGNS.map(c => c.id)).size, 527);
+  assert.equal(new Set(CAMPAIGNS.map(c => c.id)).size, TANTALUS_CAMPAIGN_COUNT_V188);
 });
 for (const source of MIRE_SETTINGS_V143) test(`MIRE setting: ${source.source}`, () => {
   const entries = CAMPAIGNS.filter(c => c.mode === 'MIRE' && c.source === source.source);
@@ -273,7 +273,7 @@ test('colony cards: invalid and newly private responses cannot leave a usable ca
 });
 test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matriarch, MANTA, HADAL, Broodstorm, Queen Mother and adapted guards stay lazy through installation and survive a later network interruption', async () => {
   const h = host();
-  assert.equal(h.api.CACHE, 'atf-v143-tantalus-arsenal-reines-voyage-combat-escouade-sieges-sites-20261128');
+  assert.equal(h.api.CACHE, 'atf-v143-tantalus-arsenal-reines-voyage-combat-escouade-sieges-sites-partie-castes-classes-20261129');
   await h.dispatch('install');
   const cache = await h.caches.open(h.api.CACHE);
   assert.equal(h.api.SHELL.filter(path => path === '/src/biological-art-v188.js').length, 1,

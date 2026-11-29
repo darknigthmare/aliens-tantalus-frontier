@@ -23,6 +23,8 @@ import { collectReleaseTestsV143 } from './test-release-v143.mjs';
 import { SPECIAL_OPERATIONS_V131 as operations, SPECIAL_OPERATION_COUNTS_V131 as operationCounts } from '../src/special-operations-v131.js';
 import { CAMPAIGNS, CONTENT_COUNTS, CONTENT_TARGETS } from '../src/content.js';
 import { AVP_HOST_SUCCESSORS_20261125 } from './audit-dlc-avp-2004-20261125.mjs';
+// V188 owner decision LC-3 (2026-11-28): reviewed campaigns after Fiorina, then the unchanged historical receipt.
+import { projectCampaignsAfterFiorinaV188, TANTALUS_CAMPAIGN_COUNT_V188 } from './audit-campaigns-after-fiorina-v188.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -72,11 +74,11 @@ test('Fiorina projects the live registry and campaign catalog to their historica
   assert.equal(JSON.stringify(operations), beforeRows);
   assert.equal(JSON.stringify(operationCounts), beforeCounts);
   const beforeCampaigns = JSON.stringify(CAMPAIGNS);
-  const campaigns = projectFiorinaHistoricalCampaignsV188(CAMPAIGNS);
+  const campaigns = projectFiorinaHistoricalCampaignsV188(projectCampaignsAfterFiorinaV188(CAMPAIGNS));
   assert.equal(campaigns.length, 526);
-  assert.equal(CAMPAIGNS.length, 527);
-  assert.equal(CONTENT_COUNTS.campaigns, 527);
-  assert.equal(CONTENT_TARGETS.campaigns, 527);
+  assert.equal(CAMPAIGNS.length, TANTALUS_CAMPAIGN_COUNT_V188);
+  assert.equal(CONTENT_COUNTS.campaigns, TANTALUS_CAMPAIGN_COUNT_V188);
+  assert.equal(CONTENT_TARGETS.campaigns, TANTALUS_CAMPAIGN_COUNT_V188);
   assert.ok(campaigns.every((campaign, index) => campaign === CAMPAIGNS[index]));
   assert.ok(Object.isFrozen(campaigns));
   assert.equal(JSON.stringify(CAMPAIGNS), beforeCampaigns);
@@ -119,7 +121,8 @@ test('Fiorina projection rejects unreviewed additions, deceptive declarations, i
     ['additional campaign', rows => { rows.push({ ...rows[0], id: 'unreviewed-campaign' }); }],
     ['duplicate historical campaign identity', rows => { rows[1].id = rows[0].id; }],
   ]) {
-    const campaigns = structuredClone(CAMPAIGNS); mutate(campaigns);
+    // The historical receipt is applied to the exact 527-row prefix it was written for.
+    const campaigns = structuredClone(projectCampaignsAfterFiorinaV188(CAMPAIGNS)); mutate(campaigns);
     assert.throws(() => projectFiorinaHistoricalCampaignsV188(campaigns), undefined, reason);
   }
   const changed = clone();
