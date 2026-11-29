@@ -14,7 +14,8 @@ import { normalizeHubDepthV188 } from './hub-depth-rooms-v188.js';
 import { createReactiveLinesV188, normalizeReactiveLinesV188 } from './reactive-lines-v188.js';
 import { normalizeColorblindV188, normalizeTextScaleV188, normalizeKeyBindingsV188, defaultKeyBindingsV188 } from './accessibility-v188.js';
 import { spareCrewMemberV188, normalizeOriginV188, normalizeCustomDifficultyV188, DEFAULT_CUSTOM_DIFFICULTY_V188,
-  crewConvalescingV188, crewConvalescenceDayV188, releaseConvalescentCrewV188 } from './run-options-v188.js';
+  crewConvalescingV188, crewConvalescenceDayV188, releaseConvalescentCrewV188, restoreStoryCrewCombatDeathsV188,
+  normalizeStoryCrewRestoredV188, GRAVE_WOUND_CONVALESCENCE_DAYS_V188 } from './run-options-v188.js';
 import { createStoryCampaignV188, normalizeStoryCampaignV188 } from './story-campaign-v188.js';
 import { COSTUMES, CREW, RELEASE, VEHICLES, WORLDS, CAMPAIGNS, WEAPONS, EQUIPMENT } from './content.js';
 import { createArbiterCampaignProgressV190, normalizeArbiterCampaignProgressV190, getArbiterMissionV190,
@@ -410,6 +411,8 @@ export function createDefaultSave(profile = 1) {
     shipPortV1: createShipPortStateV87(),
     editor: { projects: [], activeProjectId: null },
     memorial: [],
+    // V188 owner decision 2026-11-29 (R1): story characters restored from an older combat death (none in a new game).
+    storyCrewRestoredV188: { schema: 1, entries: [], noticeRead: true },
     settings: {
       language: 'fr',
       difficulty: 'standard',
@@ -1272,7 +1275,7 @@ export function assignCrewMember(save, crewId) {
   const member = save.crew.find((entry) => entry.id === crewId);
   if (!member) throw new Error('Membre Echo-9 inconnu.');
   if (strategy.selectedCrewIds.includes(crewId)) {
-    if (strategy.selectedCrewIds.length <= 1) throw new Error('Escouade minimale : un membre.');
+    if (strategy.selectedCrewIds.length <= 1) throw new Error('Escouade minimale : un membre. Affectez d’abord un membre disponible, puis retirez celui-ci.');
     strategy.selectedCrewIds = strategy.selectedCrewIds.filter((id) => id !== crewId);
     return { assigned: false, crewId };
   }
@@ -2510,6 +2513,15 @@ export function migrateSave(input, profile = 1) {
   // V188 spec 007: additive; an older save is aboard the Tantalus, with no contract done.
   migrated.asphodeleHubV188 = normalizeAsphodeleHubV188(source.asphodeleHubV188);
   migrated.memorial = Array.isArray(source.memorial) ? source.memorial.filter(isRecord).slice(0, 512) : base.memorial;
+  // V188 owner decision 2026-11-29 (playthrough R1), additive: a story character an older version let die in
+  // combat comes back gravely wounded; the record keeps who and why until the notice has been read once.
+  const restoredStoryCrewV188 = restoreStoryCrewCombatDeathsV188(migrated);
+  const storyCrewRestoredV188 = normalizeStoryCrewRestoredV188(source.storyCrewRestoredV188);
+  migrated.storyCrewRestoredV188 = restoredStoryCrewV188.length ? { schema: 1, noticeRead: false, entries: [
+    ...storyCrewRestoredV188.entries.filter((entry) => !restoredStoryCrewV188.some((item) => item.crewId === entry.crewId)),
+    ...restoredStoryCrewV188].slice(-16) } : storyCrewRestoredV188;
+  if (restoredStoryCrewV188.length) addStrategyLog(migrated, { type: 'medical', title: 'Registre Echo-9 corrigé', risk: 0, incident: false,
+    result: restoredStoryCrewV188.map((entry) => entry.crewId).join(', ') + ' : blessure grave, convalescence ' + GRAVE_WOUND_CONVALESCENCE_DAYS_V188 + ' jours.' });
   const settings = isRecord(source.settings) ? source.settings : {};
   migrated.settings = { ...base.settings, ...settings };
   for (const key of ['subtitles', 'reducedMotion', 'coop']) migrated.settings[key] = typeof settings[key] === 'boolean' ? settings[key] : base.settings[key];

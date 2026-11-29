@@ -54,7 +54,7 @@ import { withHubEcho8LockerV188, echo8LockerNotesV188 } from './hub-echo8-locker
 import { withHubPrologueRoomsV188 } from './hub-prologue-rooms-v188.js';
 import { detectReactiveTriggersV188, selectReactiveLinesV188 } from './reactive-lines-v188.js';
 import { applyAccessibilityV188, installKeyRemapV188, mountKeyBindingsUiV188, normalizeKeyBindingsV188, soundCaptionV188 } from './accessibility-v188.js';
-import { spareCrewMemberV188, normalizeCrewPermadeathV188, normalizeCustomDifficultyV188, normalizeOriginV188, CUSTOM_DIFFICULTY_BOUNDS_V188 } from './run-options-v188.js';
+import { spareCrewMemberV188, squadAvailabilityV188, squadUnavailableMessageV188, storyCrewRestoredNoticeV188, acknowledgeStoryCrewRestoredV188, normalizeStoryCrewRestoredV188, normalizeCrewPermadeathV188, normalizeCustomDifficultyV188, normalizeOriginV188, CUSTOM_DIFFICULTY_BOUNDS_V188 } from './run-options-v188.js';
 import { missionLoadoutVerdictV188 } from './mission-register-v188.js';
 import { cueForGameEventV188, casteCueV188 } from './audio-cues-v188.js';
 import { deriveStoryCampaignV188, storyChapterDoneV188, markStoryDebriefSeenV188, markStoryCinematicSeenV188, STORY_RELAY_CAMPAIGN_ID_V188, storyEndingReachedV188, resolveM577ManifestV188, normalizeStoryCampaignV188, startInterludeV188, interludeCrisisDeckBoundV188, interludeCrisisClearedV188, resolveInterludeV188, rescueJunParkV188, interludeChoicePendingV188, interludeDueV188, markStoryBeatSeenV188, reconcileInterludeCrisisV188 } from './story-campaign-v188.js';
@@ -1620,7 +1620,7 @@ function renderCommand() {
     supplySourcesV188.after(fuelSourcesV188);
   }
   fuelSourcesV188.textContent = missionFuelSourcesTextV188(document.documentElement.lang);
-  byId('squad-summary').innerHTML = `${meter('MORAL', systems.morale)}${meter('QUARANTAINE', systems.quarantine)}${meter('COQUE', systems.hull)}<p class="detail-copy">${saveSystem.data.strategy.selectedCrewIds.length}/${MAX_SQUAD_SIZE} affectés · ${saveSystem.data.memorial.length} au mémorial</p>`;
+  byId('squad-summary').innerHTML = `${meter('MORAL', systems.morale)}${meter('QUARANTAINE', systems.quarantine)}${meter('COQUE', systems.hull)}<p class="detail-copy">${saveSystem.data.strategy.selectedCrewIds.length}/${MAX_SQUAD_SIZE} affectés · ${saveSystem.data.memorial.length} au mémorial</p>${squadSummaryNoteV188()}`;
   const crisis = saveSystem.data.hub.activeCrisis;
   byId('crisis-summary').innerHTML = crisis && !crisis.resolved
     ? `<span class="chip danger">INCIDENT ${escapeHtml(crisis.kind).toUpperCase()}</span><h3>Pont ${crisis.deck + 1} · ${escapeHtml(crisis.roomId)}</h3><p>${crisis.count} menaces doivent être combattues dans le niveau du Tantalus.</p><button class="button primary" data-open-hub>INTERVENIR À PIED</button>`
@@ -3318,6 +3318,8 @@ function runCrewActionV85(action, args, owner) {
       catalog: CREW, campaignCatalog: CAMPAIGNS, equipmentCatalog: [...WEAPONS, ...EQUIPMENT]
     }),
     transfer: transferCrewGearV85, assign: assignCrewMember, treat: treatCrewMember, marking: setEcho9MarkingV110,
+    // Owner decision 2026-11-29 (R1): the one-time notice of story characters restored from an older save.
+    'story-crew-notice': (save) => acknowledgeStoryCrewRestoredV188(save),
     'archive-select': (save, id) => { const result = selectPremiumDossierV119(save, id); if (!result.ok) throw new Error('Reconstitution MIRE réussie nécessaire.'); return result; } };
   const result = commitCrewTransactionV85({ saveSystem, owner, ownsOwner: ownsTimelineV84,
     action: actions[action], args, prepare: ensureAdvancedState,
@@ -4296,6 +4298,10 @@ function launchCampaign(campaign = null) {
   const fiorinaV114 = isFiorinaCampaignV114(campaign);
   const missionWorld = fiorinaV114 ? fiorinaArchiveWorldV114(world) : world;
   const before = absoluteHours(saveSystem.data.clock);
+  if (!activeOperation && !squadAvailabilityNowV188().ready.length) {
+    toast(squadUnavailableMessageV188(squadAvailabilityNowV188(), document.documentElement.lang === 'en' ? 'en' : 'fr'));
+    renderOperationPlan(); return false;
+  }
   let deployment;
   try {
     deployment = beginOperation(saveSystem.data, campaign, world);
@@ -4401,6 +4407,21 @@ function strategyLogTextV188(text) {
 }
 
 // Mission log: a crew id (crew-04-noor-okafor) is shown by the member's name.
+// Playthrough 2026-11-28 R1: the Command summary and the hero button say who can leave, who convalesces
+// and that Echo-9 can field a replacement, instead of a bare « Aucun membre actif ».
+function squadAvailabilityNowV188() { return squadAvailabilityV188(saveSystem.data, (member) => crewDisplayNameV188(member.id)); }
+function squadSummaryNoteV188() {
+  const availability = squadAvailabilityNowV188(), en = document.documentElement.lang === 'en';
+  const counts = `<p class="detail-copy" data-squad-availability-v188>${en
+    ? `${availability.ready.length} ready · ${availability.convalescent.length} convalescent · ${availability.reserve.length} available at Echo-9`
+    : `${availability.ready.length} prêts · ${availability.convalescent.length} en convalescence · ${availability.reserve.length} disponibles à Echo-9`}</p>`;
+  const restored = normalizeStoryCrewRestoredV188(saveSystem.data.storyCrewRestoredV188);
+  const notice = restored.noticeRead ? '' : `<p class="detail-copy" role="status" data-story-crew-restored-v188>${escapeHtml(
+    storyCrewRestoredNoticeV188(restored, en ? 'en' : 'fr', crewDisplayNameV188))}</p>`;
+  return availability.ready.length ? counts + notice
+    : `${counts}${notice}<p class="detail-copy warning" role="status" data-squad-unavailable-v188>${escapeHtml(squadUnavailableMessageV188(availability, en ? 'en' : 'fr'))}</p>`;
+}
+
 function crewDisplayNameV188(id) {
   if (!id) return 'allié';
   return resolveCrewDefinitionV85(saveSystem.data.crew.find((member) => member.id === id) || { id }, CREW)?.name

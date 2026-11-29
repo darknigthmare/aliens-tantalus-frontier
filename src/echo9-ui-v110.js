@@ -1,6 +1,7 @@
 import { CrewUiV85, buildCrewUiModelV85 } from './crew-ui-v85.js';
 import { APTITUDE_DEFINITIONS_V85 } from './crew-recruitment-v85.js';
 import { CREW_SPRITE_IDS, resolveSpriteSheet } from './sprite-animation-runtime.js';
+import { squadAvailabilityV188, squadUnavailableMessageV188, storyCrewRestoredNoticeV188, normalizeStoryCrewRestoredV188 } from './run-options-v188.js';
 import { ECHO9_MARKINGS_V110, getEcho9MarkingV110, selectEcho9PersonnelV110, echo9SignalV110 } from './echo9-personnel-v110.js';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -77,8 +78,16 @@ export class Echo9UiV110 extends CrewUiV85 {
     this.root.dataset.reducedMotion = save.settings?.reducedMotion ? 'true' : 'false';
     const ready = this.model.members.filter(member => member.status === 'active').length;
     const injured = this.model.members.filter(member => member.status !== 'deceased' && (member.health < 70 || member.stress >= 65 || member.fatigue >= 65)).length;
-    this.root.innerHTML = `<section class="echo9-command-strip-v110" aria-label="État du détachement"><div><span class="eyebrow">USS TANTALUS · PERSONNEL</span><strong>PRÊTS POUR LA RELÈVE</strong><p>${this.model.active.length} affectés · ${ready} disponibles${injured ? ` · ${injured} à surveiller` : ''}</p></div><div class="button-row">${this.playerWardrobe ? '<button type="button" class="button" data-echo9-player-wardrobe>MON VESTIAIRE</button>' : ''}<button type="button" class="button" data-v85-tab="candidates">RECRUTEMENT · ${this.model.candidates.length}</button></div></section>
-      ${this.model.locked ? '<p class="echo9-lock-v110" role="status">MANIFESTE VERROUILLÉ · Consultation disponible. Modifications après votre retour ou la fin de l’accueil.</p>' : ''}
+    // Playthrough 2026-11-28 R1: the strip says whether the assigned squad can leave and who convalesces.
+    const lang = this.document.documentElement?.lang === 'en' ? 'en' : 'fr';
+    const availability = squadAvailabilityV188(save, member => member.name || member.id);
+    const convalescing = availability.convalescent.length ? ` · ${availability.convalescent.length} en convalescence` : '';
+    const squadBlocked = !availability.ready.length;
+    const restored = normalizeStoryCrewRestoredV188(save.storyCrewRestoredV188);
+    const restoredNotice = restored.noticeRead ? '' : `<p class="echo9-lock-v110" role="status" data-story-crew-restored-v188>${esc(storyCrewRestoredNoticeV188(restored, lang,
+      id => save.crew?.find(member => member.id === id)?.name || id))} <button type="button" class="button" data-v85-action="story-crew-notice" data-v85-id="notice">${lang === 'en' ? 'UNDERSTOOD' : 'COMPRIS'}</button></p>`;
+    this.root.innerHTML = `<section class="echo9-command-strip-v110" aria-label="État du détachement"><div><span class="eyebrow">USS TANTALUS · PERSONNEL</span><strong>${squadBlocked ? 'ESCOUADE À RECOMPOSER' : 'PRÊTS POUR LA RELÈVE'}</strong><p>${this.model.active.length} affectés · ${ready} disponibles${injured ? ` · ${injured} à surveiller` : ''}${convalescing}</p>${squadBlocked ? `<p data-squad-unavailable-v188>${esc(squadUnavailableMessageV188(availability, lang))}</p>` : ''}</div><div class="button-row">${this.playerWardrobe ? '<button type="button" class="button" data-echo9-player-wardrobe>MON VESTIAIRE</button>' : ''}<button type="button" class="button" data-v85-tab="candidates">RECRUTEMENT · ${this.model.candidates.length}</button></div></section>
+      ${restoredNotice}${this.model.locked ? '<p class="echo9-lock-v110" role="status">MANIFESTE VERROUILLÉ · Consultation disponible. Modifications après votre retour ou la fin de l’accueil.</p>' : ''}
       <div class="echo9-controls-v110"><div class="crew-tabs-v85" role="group" aria-label="Effectifs Echo-9">${[['overview', 'Équipe & réserve'], ['active', 'Équipe active'], ['reserve', 'Réserve'], ['candidates', 'Candidats'], ['archives', 'Archives']].map(([id, label]) => `<button type="button" class="button ${this.tab === id ? 'primary' : ''}" data-v85-tab="${id}" aria-pressed="${this.tab === id}">${label}${id !== 'overview' ? ` · ${this.model[id].length}` : ''}</button>`).join('')}</div>
       <div class="echo9-filters-v110"><label>RECHERCHER<input type="search" data-echo9-search value="${esc(this.filters.query)}" placeholder="Nom, indicatif, spécialité…" maxlength="100"></label><label>PERSONNEL<select data-echo9-filter="species">${[['all', 'Tous'], ['human', 'Humains'], ['synthetic', 'Synthétiques']].map(([id, name]) => `<option value="${id}" ${this.filters.species === id ? 'selected' : ''}>${name}</option>`).join('')}</select></label><label>TRIER<select data-echo9-filter="sort">${[['name', 'Nom'], ['health', 'Santé la plus basse'], ['stress', 'Stress le plus haut'], ['fatigue', 'Fatigue la plus haute']].map(([id, name]) => `<option value="${id}" ${this.filters.sort === id ? 'selected' : ''}>${name}</option>`).join('')}</select></label></div></div>
       <div data-echo9-lists></div><p class="echo9-signal-note-v110">Signaux d’état : indicateurs de campagne, actualisés après vos actions.</p><p class="crew-action-status-v85" role="status" aria-live="polite"></p>`;

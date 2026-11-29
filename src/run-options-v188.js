@@ -73,8 +73,6 @@ export function normalizeCrewPermadeathV188(previous, requested) {
   return before ? requested !== false : false;
 }
 
-/** With permadeath off, a member at 0 HP survives with a grave wound.
- * Returns true when the member was spared (caller skips the memorial). */
 /** Last day of convalescence of a grave wound (0 when the member has none). */
 export function crewConvalescenceDayV188(member) {
   let day = 0;
@@ -98,8 +96,105 @@ export function releaseConvalescentCrewV188(save) {
   }
   return released;
 }
+// —— Story characters (owner decision 2026-11-29, R1 of the 2026-11-28 playthrough) ——
+// The named Echo-9 roster (content-core CREW) carries the story: combat never kills them, whatever the
+// permadeath option. At 0 HP they fall gravely wounded into the convalescence above; generated recruits stay
+// mortal under permadeath. A story character dies only through a scripted choice (recordScriptedCrewDeathV188).
+export const STORY_CREW_IDS_V188 = Object.freeze(['crew-01-mara-vega', 'crew-02-tamsin-velez', 'crew-03-idris-kwan',
+  'crew-04-noor-okafor', 'crew-05-bishop-9', 'crew-06-rook', 'crew-07-sanaa-doyle', 'crew-08-maksim-orlov',
+  'crew-09-inez-harlow', 'crew-10-david-8r', 'crew-11-jun-park', 'crew-12-asha-mbaye', 'crew-13-pablo-reyes',
+  'crew-14-echo-a', 'crew-15-leila-s-rensen', 'crew-16-cal-mercer']);
+const STORY_CREW_SET_V188 = new Set(STORY_CREW_IDS_V188);
+export const SCRIPTED_DEATH_REASON_V188 = 'scripted-choice';
+export function storyCrewMemberV188(member) {
+  return Boolean(member && !member.recruitV85 && STORY_CREW_SET_V188.has(member.id));
+}
+/** The only way a story character dies: a written choice of the story (none is written yet). */
+export function recordScriptedCrewDeathV188(save, member, { choiceId, campaignId = null, operationId = null } = {}) {
+  if (!member || !storyCrewMemberV188(member) || typeof choiceId !== 'string' || !choiceId) return false;
+  member.health = 0; member.status = 'deceased';
+  save.memorial = Array.isArray(save.memorial) ? save.memorial : [];
+  save.memorial.push({ crewId: member.id, day: Number(save?.clock?.day) || 1, campaignId, operationId,
+    reason: SCRIPTED_DEATH_REASON_V188, choiceId });
+  return true;
+}
+
+/** Saves made before the 2026-11-29 decision: a story character the memorial records as killed in combat
+ * comes back gravely wounded (convalescence from the load day); a scripted death, or a death the memorial
+ * does not explain, is kept. Returns the restored entries; the caller records them for a one-time notice. */
+export function restoreStoryCrewCombatDeathsV188(save) {
+  const memorial = Array.isArray(save?.memorial) ? save.memorial : [];
+  const day = Number(save?.clock?.day) || 1, restored = [];
+  for (const member of Array.isArray(save?.crew) ? save.crew : []) {
+    if (member?.status !== 'deceased' || !storyCrewMemberV188(member)) continue;
+    const records = memorial.filter((entry) => entry?.crewId === member.id);
+    if (!records.length || records.some((entry) => entry.reason === SCRIPTED_DEATH_REASON_V188)) continue;
+    member.status = 'injured'; member.health = Math.max(1, Math.min(100, Number(member.health) || 0), 20);
+    member.injuries = Array.isArray(member.injuries) ? member.injuries : [];
+    member.injuries.push({ type: 'grave-wound', day, severity: 100, operationId: records.at(-1).operationId || null,
+      convalescenceUntilDay: day + GRAVE_WOUND_CONVALESCENCE_DAYS_V188, restoredV188: true });
+    member.injuries = member.injuries.slice(-64);
+    restored.push({ crewId: member.id, day, reason: String(records.at(-1).reason || 'combat').slice(0, 40),
+      campaignId: typeof records.at(-1).campaignId === 'string' ? records.at(-1).campaignId : null });
+  }
+  if (restored.length) save.memorial = memorial.filter((entry) => !restored.some((item) => item.crewId === entry?.crewId));
+  return restored;
+}
+/** Additive record of the restoration: kept until the player has read its notice once. */
+export function normalizeStoryCrewRestoredV188(raw) {
+  const entries = Array.isArray(raw?.entries) ? raw.entries.filter((entry) => STORY_CREW_SET_V188.has(entry?.crewId))
+    .slice(0, 16).map((entry) => ({ crewId: entry.crewId, day: Math.max(1, Math.floor(Number(entry.day) || 1)),
+      reason: String(entry.reason || 'combat').slice(0, 40), campaignId: typeof entry.campaignId === 'string' ? entry.campaignId.slice(0, 120) : null })) : [];
+  return { schema: 1, entries, noticeRead: raw?.noticeRead === true || !entries.length };
+}
+export function acknowledgeStoryCrewRestoredV188(save) {
+  save.storyCrewRestoredV188 = { ...normalizeStoryCrewRestoredV188(save.storyCrewRestoredV188), noticeRead: true };
+  return save.storyCrewRestoredV188;
+}
+
+/** Why the selected squad cannot leave, in plain words (hero button and Echo-9 strip). */
+export function squadAvailabilityV188(save, nameOf = (member) => member?.name || member?.id) {
+  const selected = new Set(Array.isArray(save?.strategy?.selectedCrewIds) ? save.strategy.selectedCrewIds : []);
+  const day = Number(save?.clock?.day) || 1, crew = Array.isArray(save?.crew) ? save.crew : [];
+  const ready = [], convalescent = [], wounded = [], fallen = [], reserve = [];
+  for (const member of crew) {
+    const entry = { id: member.id, name: nameOf(member), untilDay: crewConvalescenceDayV188(member) };
+    if (selected.has(member.id)) {
+      if (member.status === 'active') ready.push(entry);
+      else if (member.status === 'deceased') fallen.push(entry);
+      else if (crewConvalescingV188(member, day)) convalescent.push(entry);
+      else wounded.push(entry);
+    } else if (member.status === 'active') reserve.push(entry);
+  }
+  return { day, ready, convalescent, wounded, fallen, reserve };
+}
+export function squadUnavailableMessageV188(availability, language = 'fr') {
+  const a = availability, en = language === 'en', names = (list) => list.map((entry) => entry.name).join(', ');
+  const parts = [en ? 'No member of the squad is available.' : 'Aucun membre de l’escouade n’est disponible.'];
+  if (a.convalescent.length) parts.push((en ? 'Convalescent: ' : 'En convalescence : ')
+    + a.convalescent.map((entry) => `${entry.name} (${en ? 'day' : 'jour'} ${entry.untilDay})`).join(', ') + '.');
+  if (a.wounded.length) parts.push((en ? 'Wounded, to be treated: ' : 'Blessés à soigner : ') + names(a.wounded) + '.');
+  if (a.fallen.length) parts.push((en ? 'At the memorial: ' : 'Au mémorial : ') + names(a.fallen) + '.');
+  const reserve = names(a.reserve.slice(0, 4)) + (a.reserve.length > 4 ? '…' : '');
+  parts.push(a.reserve.length ? (en ? `Available at Echo-9: ${reserve}. Assign them in Echo-9 (Personnel).`
+    : `Disponibles à Echo-9 : ${reserve}. Affectez-les dans Echo-9 (Personnel).`)
+    : en ? 'No replacement available at Echo-9: treat the team or recruit.' : 'Aucun remplaçant disponible à Echo-9 : soignez l’équipe ou recrutez.');
+  return parts.join(' ');
+}
+/** One-time notice for a save whose story characters were restored (FR and EN). */
+export function storyCrewRestoredNoticeV188(record, language = 'fr', nameOf = (id) => id) {
+  const entries = normalizeStoryCrewRestoredV188(record).entries;
+  if (!entries.length) return '';
+  const names = entries.map((entry) => nameOf(entry.crewId)).join(', ');
+  return language === 'en'
+    ? `Echo-9 record corrected: ${names} survived their wounds. Story characters are no longer killed in combat; they come back gravely wounded and convalesce for ${GRAVE_WOUND_CONVALESCENCE_DAYS_V188} days. Recruits stay mortal.`
+    : `Registre Echo-9 corrigé : ${names} ont survécu à leurs blessures. Les personnages du récit ne meurent plus au combat ; ils reviennent grièvement blessés et restent ${GRAVE_WOUND_CONVALESCENCE_DAYS_V188} jours en convalescence. Les recrues restent mortelles.`;
+}
+
+/** With permadeath off, or for a story character, a member at 0 HP survives with a grave wound.
+ * Returns true when the member was spared (caller skips the memorial). */
 export function spareCrewMemberV188(save, member, { operationId = null } = {}) {
-  if (!member || crewPermadeathEnabledV188(save)) return false;
+  if (!member || (crewPermadeathEnabledV188(save) && !storyCrewMemberV188(member))) return false;
   member.health = Math.max(1, Number(member.health) || 0);
   member.status = 'injured';
   member.injuries = Array.isArray(member.injuries) ? member.injuries : [];
