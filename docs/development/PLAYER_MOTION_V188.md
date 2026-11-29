@@ -146,7 +146,7 @@ Sources générales utilisées pour les ordres de grandeur ; citées de mémoire
 
 ## 10. Questions au propriétaire
 
-Consignées dans `QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-28) : pose en l'air (Q-M1), lissage des changements de posture avec l'arme (Q-M2), amplitude générale (Q-M3), PNJ et coéquipiers (Q-M4) — tranchées le 2026-11-28 (§ 11). Ouvertes : coéquipiers nommés (Q-M5), origine des tirs des coéquipiers (Q-M6).
+Consignées dans `QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-28) : pose en l'air (Q-M1), lissage des changements de posture avec l'arme (Q-M2), amplitude générale (Q-M3), PNJ et coéquipiers (Q-M4) — tranchées le 2026-11-28 (§ 11) ; coéquipiers nommés (Q-M5) et origine des tirs des coéquipiers (Q-M6), tranchées le même jour (§ 12). Ouvertes : smartgun tenu de Sanaa Doyle (Q-M7), pistolet à une main (Q-M8).
 
 ## 11. Décisions du propriétaire du 2026-11-28
 
@@ -177,15 +177,82 @@ Chromium (`qa-posture-squad-v188.mjs`, même lanceur, mêmes entrées) : pas d'�
 
 ### Coéquipiers sur le rig (Q-M4) — [`src/squad-motion-rig-v188.js`](../../src/squad-motion-rig-v188.js)
 
-- **Qui** : les coéquipiers dont l'identité est l'uniforme Echo9 standard (recrues V85, déjà dessinées avec l'atlas du joueur), avec les pièces V126 par défaut et leur marquage d'épaule V110. Les coéquipiers nommés gardent leur atlas (visage, casquette, treillis : Q-M5). Les PNJ du vaisseau ne sont pas faits ; les ennemis humains sont hors champ.
+- **Qui** : les coéquipiers dont l'identité est l'uniforme Echo9 standard (recrues V85, déjà dessinées avec l'atlas du joueur), avec les pièces V126 par défaut et leur marquage d'épaule V110. Depuis Q-M5 (§ 12), les seize coéquipiers nommés aussi, avec leur propre apparence. Les PNJ du vaisseau ne sont pas faits ; les ennemis humains sont hors champ.
 - **Quoi** : même chaîne que le joueur — torse V125, jambes V129 sur contacts fixes, mouvement secondaire V188, transitions de posture, arme tenue par `getHeldWeaponPoseV125` (arme de la dotation V85, ou M41A comme l'atlas ; mains vides si la recrue n'a pas d'arme). Visée vers l'ennemi le plus proche à portée, recul au tir observé (compteur de tirs). L'orientation **dessinée** ignore une hésitation de l'IA de quelques images (0,2 s ou 60 px/s [PROPOSÉ]) ; l'orientation de l'IA est inchangée.
-- **Inchangé** : IA, boîte 40 × 90, santé, armes, origine des tirs (Q-M6), sauvegardes. L'échantillon d'atlas est toujours pris et sa tenue de compte (`spriteHitbox`, `spritePivot`, `humanVisualV133`) écrite à l'identique (testé sur toute une séquence, interrupteur ouvert et fermé). Échelle : même stature que le joueur, comme l'atlas du joueur l'imposait déjà.
+- **Inchangé** : IA, boîte 40 × 90, santé, armes, sauvegardes ; l'origine des tirs suit la bouche dessinée depuis Q-M6 (§ 12). L'échantillon d'atlas est toujours pris et sa tenue de compte (`spriteHitbox`, `spritePivot`, `humanVisualV133`) écrite à l'identique (testé sur toute une séquence, interrupteur ouvert et fermé). Échelle : même stature que le joueur, comme l'atlas du joueur l'imposait déjà.
 - **Interrupteur** : Options, « Coéquipiers : mouvement articulé réaliste » (FR/EN), activé par défaut, sauvegarde additive `settings.squadRigV188` (seul `false` le coupe ; anciennes sauvegardes : activé) ; panneau DEV « Coéquipiers : ancien rendu (atlas) ». Coupé : l'ancien `drawSquadActor` est appelé tel quel — mêmes appels de dessin, octet pour octet (testé contre la méthode d'origine), aucun champ `squadRig*` écrit.
 - **Images** : les pièces et armes de l'escouade s'ajoutent au cache partagé dans sa limite (16) après celles des opérateurs ; tant qu'une image manque, l'atlas est dessiné.
-- Mesures (Node, 3 recrues, marche puis arrêt) : 504 images articulées, genou ≤ 93,7°, glissement des contacts plantés 3,6e-13 px, erreur main-arme 0, pas d'articulation ≤ 14,7 px/image hors demi-tour (un demi-tour est un miroir en une image, comme pour le joueur) et hors recalage de formation de l'IA (> 8 px en une image).
+- Mesures (Node, 3 recrues, marche puis arrêt) : 504 images articulées, genou ≤ 93,7°, glissement des contacts plantés 3,6e-13 px, erreur main-arme 0, pas d'articulation ≤ 14,7 px/image (12,8 px depuis la montée de foulée du § 12) hors demi-tour (un demi-tour est un miroir en une image, comme pour le joueur) et hors recalage de formation de l'IA (> 8 px en une image).
 
 ### Performance (mesurée, sans annonce de gain)
 
 Chromium sans accélération matérielle, même scène (stand de tir, 3 recrues, marche), séries alternées de 120 images (mise à jour 1/60 s + dessin) : médianes 28,1 ms avant (posture coupée, interrupteur coupé) et 26,9 ms après ; séries de 23,4 à 33,1 ms dans les deux cas : **différence non mesurable** à cette échelle. Dessin de l'escouade seul (même image, 200 répétitions) : **0,06 ms avec l'atlas, 1,07 ms avec le rig**, soit environ 0,35 ms par coéquipier et par image, plus une résolution du corps par coéquipier et par pas pour l'observation de posture. C'est le coût à surveiller si l'escouade grandit ou sur mobile.
 
 Planches avant/après (non versées au dépôt) : transitions (accroupi, tir depuis le repos, saut) et escouade interrupteur coupé/ouvert, produites par `qa-posture-squad-v188.mjs`.
+
+## 12. Décisions du propriétaire du 2026-11-28 : coéquipiers nommés (Q-M5) et origine de leurs tirs (Q-M6)
+
+Q-M5 : une tête et un torse modulaires par coéquipier nommé, à sa ressemblance, derrière des **emplacements nommés** pour l'art définitif qu'une autre IA produira ; même rig et même mouvement que les recrues, sous le même interrupteur. Q-M6 : interrupteur ouvert, les tirs partent de la bouche dessinée ; coupé, l'ancienne origine de l'IA.
+
+Modules : [`src/squad-crew-likeness-v188.js`](../../src/squad-crew-likeness-v188.js) (apparences, emplacements, peintres Canvas) ; [`src/squad-motion-rig-v188.js`](../../src/squad-motion-rig-v188.js) (admission, tenue V126, arme tenue, origine des tirs) ; [`src/player-modular-rig-v126.js`](../../src/player-modular-rig-v126.js) reçoit une option `identityV188` facultative (sans elle, dessin inchangé).
+
+### Ce qui est dessiné
+
+Sources : les atlas du projet de chaque personnage (`assets/openai/sprites/normalized/npcs/<nom>-locomotion-sheet.png` et `-mission-sheet.png`, créations du projet et non canon de la franchise : `Alien_Base_Import_Status.csv`, « project-original-not-franchise-canon ») et le tableau de l'équipage de la bible (`docs/narrative/CAMPAGNE_PRINCIPALE.md` : rang, rôle, espèce). **Documenté** = relevé à l'œil sur l'atlas ; **adapté** = primitives Canvas (formes et couleurs simplifiées) ; **à définir** = l'art définitif des emplacements ; formes de grade et de métier [PROPOSÉ]. Aucune ressemblance « 1:1 » n'est revendiquée.
+
+| Personnage | Tête (relevée sur l'atlas, adaptée) | Torse, bras, jambes | Marque [PROPOSÉ] | Arme tenue (atlas de mission) |
+| --- | --- | --- | --- | --- |
+| Mara Vega | peau mate, chignon brun foncé, casquette de terrain olive, casque-micro | veste olive, gilet pare-balles noir liseré rouge, treillis olive, genouillères | commandante : deux barrettes dorées au col | M41A |
+| Tamsin Velez | peau mate, chignon auburn, casque olive, casque-micro | veste olive, gilet noir, écusson bordeaux | sergente : deux chevrons à l'épaule | M41A |
+| Idris Kwan | peau foncée, cheveux courts, lunettes de protection sur le front | combinaison bleue, harnais olive, pantalon bleu, bottes brunes | ingénieur : écusson orange | pistolet M4A3 |
+| Noor Okafor | peau foncée, tresse, casquette kaki | tenue claire crème, sac de terrain | soignant : croix sur pastille verte | M41A |
+| BISHOP-9 | **synthétique** : peau très pâle, cheveux noirs plaqués, œil clair, couture au cou | uniforme bleu marine, plastron gris clair, diode cyan au col, mains nues pâles | — | pistolet M4A3 |
+| Rook | peau foncée, casquette de patrouille noire | treillis presque noir, gilet noir, témoin cyan, sac | reconnaissance | M41A |
+| Sanaa Doyle | peau foncée, cheveux courts bouclés, casque-micro | veste olive, gilet noir, témoins orange du harnais, sac | smartgunner | M41A (aucun profil d'arme tenue M56) |
+| Maksim Orlov | peau claire, barbe brune, casque de vol gris, visière orange relevée, micro | combinaison de vol marine à bandes orange, harnais | pilote : bande orange | pistolet M4A3 |
+| Inez Harlow | peau mate, chignon, tête nue | combinaison claire à panneaux sarcelle, col métallique, gants sarcelle | science | M41A |
+| DAVID-8R | **synthétique** : peau très pâle, cheveux blond cendré coiffés en arrière, couture au cou, éraflure au front (« récupéré ») | veste anthracite, plastron gris | — | M41A |
+| Jun Park | peau claire, cheveux noirs, lunettes à verres verts sur la tête | combinaison sarcelle sombre, bandoulière | technicien | M41A |
+| Asha Mbaye | peau foncée, tresses en chignon, oreillette blanche | veste ardoise à liseré cuivré, bandoulière, pantalon olive | liaison | M41A |
+| Pablo Reyes | peau mate, dégradé court, moustache | veste matelassée olive, col noir, cordon orange en travers | démolition | M41A |
+| ECHO-A | **synthétique** : peau foncée, crâne rasé, implant cyan à la tempe | tenue tactique noire, gilet, témoin cyan | — | M41A |
+| Leila Sørensen | peau claire, tresse blonde, capuche grise | veste gris-vert, témoins cyan, pantalon bleu-gris | éclaireuse | M41A |
+| Cal Mercer | peau claire, cheveux et barbe auburn, lunettes ambrées sur le front | combinaison anthracite à empiècement ocre, bandoulière | chef véhicules | M41A |
+
+L'arme tenue n'est que présentation : l'arme de jeu, ses dégâts et sa cadence ne changent pas. Sac de terrain V126 pour Noor, Rook et Sanaa (leurs atlas en portent un) ; ni casque ni masque V126 pour les nommés (la tête peinte les remplace). Le marquage d'épaule V110 est dessiné comme avant.
+
+### Emplacements nommés (pour l'art définitif)
+
+Quatre par personnage, 64 au total (`SQUAD_CREW_ART_SLOTS_V188`) : `crew.<nom>.head.v188`, `crew.<nom>.torso.v188`, `crew.<nom>.arms.v188`, `crew.<nom>.legs.v188` (par exemple `crew.bishop-9.head.v188`). État : `awaiting-final-art`, aucune image. Contrat (`SQUAD_CREW_SLOT_CONTRACT_V188`) : les ancres des pièces V126, V125 et V129 — tête (cou, oreille, nez, profil vers +x), torse (épaules proche et lointaine, taille ; veste au-dessus de la ceinture articulée), bras (proximal et distal par segment et main), jambes (hanche, genou, cheville, talon, pointe). L'art définitif pourra se brancher sur les mêmes transformations (attache et triangle) ; ce branchement n'est pas écrit tant qu'aucune image n'existe.
+
+### Interrupteur, ordre de dessin, ce qui ne change pas
+
+- Même interrupteur que Q-M4 (`settings.squadRigV188`, panneau DEV). **Coupé** : l'ancien `drawSquadActor` (atlas nommé) est appelé tel quel — appels de dessin identiques octet pour octet, testé pour les recrues **et** les nommés, par Options comme par le panneau DEV ; aucun champ `squadRig*` écrit ; aucun tir déplacé.
+- Ouvert : bras lointain, bras proche, jambes résolues (pantalon, poche, genouillère, botte sur les contacts certifiés), torse, tête, arme, avant-bras et mains proches : l'ordre V126. La tenue de compte de l'atlas (`spriteHitbox`, `spritePivot`) reste écrite à l'identique.
+- IA, boîte 40 × 90, santé, armes, sauvegardes : inchangés (aucun champ de sauvegarde ajouté).
+- Foulée : la vitesse qui forme la foulée dessinée monte vers celle de l'IA avec la réponse au sol du joueur (16 par seconde) [PROPOSÉ], jamais sous la vitesse réellement parcourue. Raison mesurée : l'IA des nommés fixe 215 px/s alors que le coéquipier est encore tenu à sa place ; au premier déplacement, la jambe s'ouvrait de 22,7 px en une image. Après : ≤ 13,1 px (nommés) et 12,8 px (recrues, contre 14,7) ; genou, glissement et mains inchangés.
+
+### Origine des tirs (Q-M6)
+
+- Ouvert, rig dessiné : quand l'IA engage un tir (`emitCommittedWeaponShotV124`, même chemin pour la règle V52 des nommés et la dotation V85 des recrues), le tir est observé comme pour l'image suivante, la pose dessinée est résolue et la balle part de la **bouche dessinée** ; sa direction passe par le point que visait l'IA à la distance de la cible, donc la balle atteint le même point (vitesse, dégâts, pénétration inchangés).
+- Garde : si le chemin de l'ancienne origine de l'IA, ou de l'épaule dessinée, jusqu'à la bouche croise un mur, une couverture ou une porte fermée, l'ancienne origine et l'ancienne direction sont gardées (`reason: 'obstructed'`). Aucune balle ne franchit ainsi un obstacle que l'ancienne origine avait devant elle.
+- Coupé, ou rig non dessiné (image manquante, véhicule, échelle, à terre) : ancienne origine (centre de la boîte, 36 px sous le haut, + 22 px), inchangée.
+- Hauteur : bouche à 66 px au-dessus des pieds (pistolet 67,6 px), contre environ 54 px pour l'ancienne origine.
+- Les armes à action V130 des recrues (lancer, outils) gardent leur origine propre.
+
+### Mesures
+
+- Node (`verify-squad-motion-rig-v188.mjs`, 11 tests) : nommés (Mara Vega incarnée ; BISHOP-9, Tamsin Velez, Pablo Reyes en coéquipiers), marche puis arrêt : 504 images articulées, genou ≤ 89,3°, glissement des contacts 2,8e-13 px, erreur main-arme 0, pas d'articulation ≤ 13,1 px/image ; mêmes états de jeu interrupteur ouvert et coupé ; déterminisme ; mouvement réduit.
+- Tirs sur une cible immobile (dégâts 0, vitesse 0) : nommés 10 balles, recrues 50 balles ; origine égale à la bouche dessinée (écart 0, seuil 1e-6 px) ; mêmes tireurs dans le même ordre ; dégâts identiques ouvert et coupé (203 et 757,9) ; joueur et escouade intacts (pas de tir ami, ouvert comme coupé). Mur entre l'escouade et la cible : 0 dégât ouvert et coupé, aucune balle ne part au-delà. Rebord fin entre l'origine de l'IA et la bouche : origine de l'IA gardée, aucune balle déplacée à travers.
+- Chromium (`scripts/qa-squad-likeness-v188.mjs`, lanceur de développement, stockage isolé, 4 contrôles) : planches des 16 personnages, atlas et rig côte à côte à l'échelle du jeu (repos, marche) et ×3. Temps d'image, même scène en pause, escouade complète de **quatre nommés** (Mara Vega, BISHOP-9, Rook, Sanaa Doyle), séries alternées de 120 images : médianes 32,2 ms coupé et 30,7 ms ouvert, séries de 28,1 à 36,6 ms dans les deux cas : **différence non mesurable** à cette échelle. Dessin de l'escouade seule : 0,04 ms (atlas) → 1,44 ms (rig), soit **0,35 ms par coéquipier et par image**, comme les recrues.
+- `qa-posture-squad-v188.mjs` relancé : 9 contrôles sur 9.
+
+### Limites
+
+- Têtes et visages en primitives : lisibles par la couleur de peau, la coiffure, le couvre-chef et la tenue, sans traits fins. La tête suit les proportions du rig, plus petite que celle, stylisée, des atlas ; silhouette plus élancée que l'atlas (stature du joueur, comme les recrues).
+- Le pistolet est tenu à deux mains par le solveur du joueur ; l'atlas de BISHOP-9 le tient à une main.
+- Smartgun de Sanaa Doyle non tenu (pas de profil d'arme tenue M56) : M41A en attendant.
+- Bras proche : V126 le dessine sous le torse ; une épaule peinte porte l'écusson ou les chevrons.
+- PNJ du vaisseau (hub) : non faits.
+
+Planches (non versées au dépôt) : `SQUAD_LIKENESS_V188_A.jpg` (Vega à Orlov) et `SQUAD_LIKENESS_V188_B.jpg` (Harlow à Mercer), produites par `qa-squad-likeness-v188.mjs`.

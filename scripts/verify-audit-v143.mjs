@@ -273,7 +273,7 @@ test('colony cards: invalid and newly private responses cannot leave a usable ca
 });
 test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matriarch, MANTA, HADAL, Broodstorm, Queen Mother and adapted guards stay lazy through installation and survive a later network interruption', async () => {
   const h = host();
-  assert.equal(h.api.CACHE, 'atf-v143-tantalus-arsenal-reines-voyage-combat-escouade-sieges-sites-partie-castes-classes-20261129');
+  assert.equal(h.api.CACHE, 'atf-v143-tantalus-arsenal-reines-voyage-combat-escouade-sieges-sites-partie-castes-classes-equipage-20261129');
   await h.dispatch('install');
   const cache = await h.caches.open(h.api.CACHE);
   assert.equal(h.api.SHELL.filter(path => path === '/src/biological-art-v188.js').length, 1,
