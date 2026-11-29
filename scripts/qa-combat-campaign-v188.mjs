@@ -132,7 +132,7 @@ if (!only || only === 'castes') {
   if (act1.status === 'ready') observe('Act I: ceiling drones attached at start', await page.evaluate(() => globalThis.__ATF_V51__.engine.casteStatsV188?.ceiling || 0));
 }
 
-// —— Lot D (owner decision of 2026-11-28): Boiler, Praetorian, Lurker « Rampant », Stalker « Chasseur » on the range;
+// —— Lot D (owner decision of 2026-11-28): Boiler, Praetorian, « Rampant » (own caste since LD-1, 2026-11-29), Stalker « Chasseur » on the range;
 // Act I with its rear entries and the horde director. Same fixtures and injections as above (the engine is read, never
 // written); real inputs: the Cibles tab and its controls, F held to fire, A/D to face or turn the back.
 if (only === 'lot-d') {
@@ -152,10 +152,11 @@ if (only === 'lot-d') {
   const praetorian = await casteState();
   check('range Praetorian: telegraphed charge counted', (praetorian.stats.praetorianCharge || 0) >= 1, praetorian);
   await shot('lot-d-praetorian'); await clearTargets();
-  // Lurker « Rampant » at 3 m: the floor ambush lunges (the range level has no ceiling platform over the targets).
-  await spawn('enemy-011-lurker', 3); await page.waitForTimeout(1500);
+  // « Rampant » at 3 m: its own catalogue caste since LD-1 of 2026-11-29 (`enemy-572-crawler`); the floor ambush lunges
+  // (the range level has no ceiling platform over the targets). The Lurker is an ambusher again.
+  await spawn('enemy-572-crawler', 3); await page.waitForTimeout(1500);
   const lurker = await casteState();
-  check('range Lurker « Rampant »: crawler rule live (ambush lunge, vent or drop counted)',
+  check('range « Rampant »: crawler rule live (ambush lunge, vent or drop counted)',
     (lurker.stats.crawler || 0) + (lurker.stats.crawlerVent || 0) + (lurker.stats.crawlerDrop || 0) >= 1, lurker);
   await clearTargets();
   // Reef Stalker « Chasseur » at 7 m while the marine faces it, then the marine turns his back (A).

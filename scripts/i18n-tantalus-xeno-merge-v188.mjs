@@ -1421,7 +1421,12 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "VERDICT QZ-17 À RENDRE · CONSOLE DE TRANSIT",
       "Escouade minimale : un membre. Affectez d’abord un membre disponible, puis retirez celui-ci.",
       "Registre Echo-9 corrigé",
-      "Équipement indisponible pour le moment."
+      "Équipement indisponible pour le moment.",
+      "Rampant : plafond, chute et conduits",
+      "Xénomorphe bas qui avance à quatre pattes. Il se pend sous les passerelles, se laisse tomber sur un marine qui passe dessous et frappe en touchant le sol ; loin de sa proie, il prend un conduit.",
+      "Aucune caste nommée « Rampant » n’est documentée ; le comportement s’inspire des conduits d’Alien (1979), du plafond d’Aliens (1986) et du Lurker d’Aliens: Colonial Marines (2013). Adaptation du projet ; art provisoire.",
+      "Projet (caste « Rampant », décision du propriétaire du 2026-11-29)",
+      "Rampant"
     ],
     "changed": {
       "Extraire le renseignement synthétique": {

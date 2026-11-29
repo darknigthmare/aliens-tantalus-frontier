@@ -261,7 +261,8 @@ test('crouch and stand: the state changes at once, the drawn torso and weapon bl
 });
 
 test('fire from idle: the projectile leaves from the drawn muzzle while the torso blends to the aim image', async () => {
-  for (const weapon of [ID.vp70, ID.rifle]) {
+  // Q-M7 / Q-M8 (2026-11-29): the one-handed pistol grip and the M56 on its hip harness keep the same contract.
+  for (const weapon of [ID.vp70, ID.rifle, 'weapon-005-m56-smartgun']) {
     const { subject } = await run([[.6, []]], { weapon });
     const { engine, actor } = subject;
     const idle = record(subject);

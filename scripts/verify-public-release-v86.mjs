@@ -624,6 +624,10 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-squad-motion-rig-v188.mjs',
   'scripts/qa-posture-squad-v188.mjs',
   'scripts/qa-squad-likeness-v188.mjs',
+  // V188 owner decisions of 2026-11-29 (« Rampant » caste, Act I horde, finish prices, M56 harness, one-handed pistol).
+  'scripts/verify-crawler-caste-v188.mjs',
+  'scripts/verify-owner-decisions-20261129-v188.mjs',
+  'scripts/qa-owner-decisions-20261129-v188.mjs',
   // V188 developer tools (spec 012): hidden scene launcher and shooting range. Source admission of
   // the exact paths; since the owner decision of 2026-11-23 the devtools/ files are also shipped,
   // under one hidden directory (see DEV_TOOLS_FILES_V188 below). Scripts, specs and docs stay source-only.

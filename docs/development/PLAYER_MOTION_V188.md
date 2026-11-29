@@ -250,9 +250,20 @@ Quatre par personnage, 64 au total (`SQUAD_CREW_ART_SLOTS_V188`) : `crew.<nom>.h
 ### Limites
 
 - Têtes et visages en primitives : lisibles par la couleur de peau, la coiffure, le couvre-chef et la tenue, sans traits fins. La tête suit les proportions du rig, plus petite que celle, stylisée, des atlas ; silhouette plus élancée que l'atlas (stature du joueur, comme les recrues).
-- Le pistolet est tenu à deux mains par le solveur du joueur ; l'atlas de BISHOP-9 le tient à une main.
-- Smartgun de Sanaa Doyle non tenu (pas de profil d'arme tenue M56) : M41A en attendant.
+- ~~Le pistolet est tenu à deux mains par le solveur du joueur ; l'atlas de BISHOP-9 le tient à une main.~~ Prise à une main depuis le 2026-11-29 (§ 13).
+- ~~Smartgun de Sanaa Doyle non tenu (pas de profil d'arme tenue M56) : M41A en attendant.~~ M56 à la hanche sur son harnais depuis le 2026-11-29 (§ 13).
 - Bras proche : V126 le dessine sous le torse ; une épaule peinte porte l'écusson ou les chevrons.
 - PNJ du vaisseau (hub) : non faits.
 
 Planches (non versées au dépôt) : `SQUAD_LIKENESS_V188_A.jpg` (Vega à Orlov) et `SQUAD_LIKENESS_V188_B.jpg` (Harlow à Mercer), produites par `qa-squad-likeness-v188.mjs`.
+
+## 13. Décisions du propriétaire du 2026-11-29 : Smartgun tenu (Q-M7) et pistolet à une main (Q-M8)
+
+Module : [`src/held-grip-styles-v188.js`](../../src/held-grip-styles-v188.js), appelé par `getHeldWeaponPoseV125` (`src/held-weapon-renderer-v125.js`) : la même pose sert au dessin, aux mains et au tir accepté, pour le joueur (mission, hub, aperçu) et les coéquipiers du rig. Valeurs **[PROPOSÉ]**.
+
+- **Q-M8 (pistolets, 30 profils à une main)** : la poignée est au bout du bras proche tendu (0,86 × la longueur du bras) sur la ligne de visée, 2 % de la stature plus bas ; la main libre reste au repos à la hanche (repos existant du solveur quand l'arme n'a pas de point d'appui), dessinée en main détendue. BISHOP-9, Idris Kwan et Maksim Orlov sur le rig ; le joueur quand il équipe un pistolet.
+- **Q-M7 (M56 Smartgun et ses trois finitions)** : poignée arrière basse à la hanche (25 % de la stature sous l'épaule, ± 6 % avec la visée verticale ; l'arme tourne autour de la poignée), main d'appui sur la poignée avant ; harnais en primitives Canvas derrière l'emplacement nommé `weapon.m56-smartgun.harness.v188` (`awaiting-final-art`) : sangle de l'épaule lointaine à la hanche, plaque de hanche, bras articulé à deux segments jusqu'au point de fixation sous l'arme (pixel 820 × 560 de l'image du M56). La fixation suit l'arme (y compris quand un obstacle la recule), la plaque reste sur le corps. Sanaa Doyle tient désormais le M56 sur le rig. Fidélité : documenté — *Aliens* (1986), smartgunners au harnais à bras articulé ; adapté — profil simplifié ; à définir — art du harnais, viseur de tête.
+- **Mesures** (Node, moteur de production) : erreur main-arme **0** (deux mains pour le M56, main proche pour le pistolet) ; bouche du canon à 71 px au-dessus des pieds pour le pistolet tendu (67,6 px avant), à 44-46 px pour le M56 à la hanche (environ 66 px pour une arme longue tenue à l'épaule) : les tirs du Smartgun partent environ **20 px plus bas** ; tir accepté parti de la bouche dessinée (écart 0) ; mouvement réduit : aucun recul, harnais à moins d'un pixel ; interrupteur des coéquipiers coupé : ancien rendu identique octet pour octet (Sanaa, BISHOP-9, Kwan).
+- **Chromium** (`scripts/qa-owner-decisions-20261129-v188.mjs rig`, lanceur, touches réelles F et D, armes choisies dans l'onglet Armes du stand) : tirs du M56 et du pistolet depuis la bouche dessinée (écart 0) ; Sanaa, BISHOP-9 et Kwan sur le rig, mains sur leurs contacts ; planche de contact atlas / rig (non versée au dépôt).
+- **Limites** : la main d'appui du M56 tient la poignée avant dessinée sur l'image native (point existant du profil) ; le bras articulé ne porte pas l'arme physiquement (présentation) ; l'aperçu du hub prend aussi la nouvelle prise.
+

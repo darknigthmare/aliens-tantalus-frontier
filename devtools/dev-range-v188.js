@@ -21,8 +21,9 @@ const CASTE_REPRESENTATIVES = (() => {
 })();
 /** Range targets that show a campaign caste behaviour the representatives above do not carry (lot B, item 4; lot D:
  * the Stalker lines « Chasseur »). Boiler (`explosive`), Praetorian (`guardian`, with the Queen `royal` it guards) and
- * Lurker « Rampant » (`ambush`) are already representatives. */
-export const CAMPAIGN_CASTE_TARGETS_V188 = Object.freeze(['enemy-028-reef-spitter', 'enemy-027-reef-stalker', 'enemy-034-caravan-stalker']
+ * the Lurker (`ambush`) are already representatives; the « Rampant » (`enemy-572-crawler`, owner decision LD-1 of
+ * 2026-11-29) is one too (caste `crawler`) and is listed here by name. */
+export const CAMPAIGN_CASTE_TARGETS_V188 = Object.freeze(['enemy-028-reef-spitter', 'enemy-027-reef-stalker', 'enemy-034-caravan-stalker', 'enemy-572-crawler']
   .map(id => ENEMIES.find(entry => entry.id === id)).filter(Boolean));
 const AUDIO_SKIP = new Set(['constructor', 'prepare', 'unlock', 'setScene', 'update', 'tick']);
 

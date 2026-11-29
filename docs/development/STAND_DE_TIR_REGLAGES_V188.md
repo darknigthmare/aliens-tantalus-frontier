@@ -298,3 +298,120 @@ Décision du propriétaire du 2026-11-28 (réponse à Q-RT-1 et Q-RT-3). Valeurs
 | `weapon-146-combi-stick-prototype` | `weapon-026-combi-stick` (+15 %) | 23 → 47 | 3,5 → 12,5 | 90 → 30 | 30,12 → 75,8 | 4,49 s → 1,55 s | 540 → 610 |
 
 Limites : une cible (guerrier, 137 PV, blindage 26) à une distance par arme ; une mesure par arme, le M56 mesuré deux fois dans la passe (261,23 les deux fois) ; le plafond est jugé sur le DPS soutenu et la rafale de ce même relevé.
+
+## Prix des finitions (LD-5) — décision du propriétaire du 29 novembre 2026
+
+Décision LD-5 → B. Valeurs **[PROPOSÉ]** ; données : `finishesV188.pricesLd5V188` dans [`stand-de-tir-reglages-v188.json`](stand-de-tir-reglages-v188.json) (et `price.lotD` / `price.after` de chaque ligne de finition).
+
+- **Règle.** Le prix d'armurerie d'une finition est celui de son modèle de base (même règle `getProcurementQuote`, `src/save.js` : dégâts, chargeur, pénétration et **rareté du modèle**) majoré de **10 %** (Field), **20 %** (Veteran) ou **30 %** (Prototype), arrondi à la dizaine supérieure ; la remise de la recherche « logistique du vaisseau » s'applique comme avant. Code : `WEAPON_FINISH_PRICE_BONUS_V188` (`src/content-core-v50.js`). Les statistiques de combat ne changent pas (passe du 28 novembre).
+- **Changement par rapport à la règle du lot D** (prix calculé sur la finition elle-même, colonne « Prix » du tableau ci-dessus) : **106 hausses**, au total **+14 630 crédits** ; **aucune baisse**, aucun prix égal. Par finition, somme des prix : Field 41 610 → 44 570 (40 armes), Veteran 42 660 → 48 640 (40), Prototype 28 150 → 33 840 (26). Raison : chaque finition a la même rareté que son modèle et en prend le chargeur et la pénétration ; seuls ses dégâts (+5 / +10 / +15 %) pesaient dans l'ancien prix, soit quelques pour cent de plus que le modèle, alors que la nouvelle majoration est de 10 à 30 %.
+- **Inchangés** : les 113 modèles de base et les 64 ajouts des lots B et C.
+
+| Finition | Marque | Prix du modèle | Prix lot D | Prix LD-5 | Écart |
+| --- | --- | --- | --- | --- | --- |
+| `weapon-041-m41a-pulse-rifle-field` | Field | 530 | 540 | 590 | +50 |
+| `weapon-042-m41a2-pulse-rifle-field` | Field | 730 | 750 | 800 | +50 |
+| `weapon-043-m4a3-service-pistol-field` | Field | 1010 | 1030 | 1110 | +80 |
+| `weapon-044-vp70-combat-pistol-field` | Field | 840 | 860 | 920 | +60 |
+| `weapon-045-m56-smartgun-field` | Field | 1090 | 1120 | 1200 | +80 |
+| `weapon-046-m240-incinerator-unit-field` | Field | 820 | 840 | 900 | +60 |
+| `weapon-047-m37a2-pump-shotgun-field` | Field | 850 | 880 | 930 | +50 |
+| `weapon-048-m39-submachine-gun-field` | Field | 900 | 920 | 990 | +70 |
+| `weapon-049-m42a-scope-rifle-field` | Field | 1060 | 1090 | 1170 | +80 |
+| `weapon-050-m6b-rocket-launcher-field` | Field | 1970 | 2040 | 2170 | +130 |
+| `weapon-051-m83-sadar-field` | Field | 1640 | 1700 | 1800 | +100 |
+| `weapon-052-m5-rpg-field` | Field | 2260 | 2340 | 2480 | +140 |
+| `weapon-053-m94-impact-grenade-field` | Field | 1080 | 1110 | 1190 | +80 |
+| `weapon-054-m40-hedp-grenade-field` | Field | 1050 | 1080 | 1150 | +70 |
+| `weapon-055-ua-571-c-sentry-gun-field` | Field | 960 | 980 | 1060 | +80 |
+| `weapon-056-heavy-pulse-rifle-field` | Field | 530 | 550 | 580 | +30 |
+| `weapon-057-f44aa-pulse-rifle-field` | Field | 760 | 780 | 830 | +50 |
+| `weapon-058-type-88-heavy-assault-rifle-field` | Field | 1330 | 1350 | 1460 | +110 |
+| `weapon-059-ak-4047-pulse-rifle-field` | Field | 840 | 860 | 930 | +70 |
+| `weapon-060-es-4-electroshock-pistol-field` | Field | 780 | 790 | 860 | +70 |
+| `weapon-061-357-magnum-revolver-field` | Field | 490 | 500 | 540 | +40 |
+| `weapon-062-bolt-gun-field` | Field | 800 | 820 | 880 | +60 |
+| `weapon-063-compound-bow-field` | Field | 1320 | 1340 | 1450 | +110 |
+| `weapon-064-harpoon-gun-field` | Field | 1040 | 1060 | 1140 | +80 |
+| `weapon-065-plasma-rifle-field` | Field | 820 | 840 | 910 | +70 |
+| `weapon-066-combi-stick-field` | Field | 560 | 580 | 620 | +40 |
+| `weapon-067-smart-disc-field` | Field | 680 | 690 | 750 | +60 |
+| `weapon-068-wrist-blades-field` | Field | 1360 | 1400 | 1500 | +100 |
+| `weapon-069-cutting-torch-field` | Field | 960 | 980 | 1060 | +80 |
+| `weapon-070-maintenance-jack-field` | Field | 1410 | 1440 | 1550 | +110 |
+| `weapon-071-fire-axe-field` | Field | 570 | 590 | 630 | +40 |
+| `weapon-072-combat-knife-field` | Field | 850 | 880 | 940 | +60 |
+| `weapon-073-stun-baton-field` | Field | 1520 | 1570 | 1670 | +100 |
+| `weapon-074-sonic-harpoon-field` | Field | 1210 | 1250 | 1330 | +80 |
+| `weapon-075-neuro-link-disruptor-field` | Field | 1340 | 1370 | 1470 | +100 |
+| `weapon-076-ripper-acid-projector-field` | Field | 660 | 680 | 720 | +40 |
+| `weapon-077-reef-caster-field` | Field | 630 | 650 | 690 | +40 |
+| `weapon-078-foundry-nailgun-field` | Field | 1240 | 1280 | 1360 | +80 |
+| `weapon-079-cryo-lance-field` | Field | 1140 | 1160 | 1250 | +90 |
+| `weapon-080-pathogen-containment-projector-field` | Field | 900 | 920 | 990 | +70 |
+| `weapon-081-m41a-pulse-rifle-veteran` | Veteran | 530 | 550 | 640 | +90 |
+| `weapon-082-m41a2-pulse-rifle-veteran` | Veteran | 730 | 770 | 870 | +100 |
+| `weapon-083-m4a3-service-pistol-veteran` | Veteran | 1010 | 1060 | 1210 | +150 |
+| `weapon-084-vp70-combat-pistol-veteran` | Veteran | 840 | 880 | 1010 | +130 |
+| `weapon-085-m56-smartgun-veteran` | Veteran | 1090 | 1140 | 1310 | +170 |
+| `weapon-086-m240-incinerator-unit-veteran` | Veteran | 820 | 870 | 980 | +110 |
+| `weapon-087-m37a2-pump-shotgun-veteran` | Veteran | 850 | 910 | 1020 | +110 |
+| `weapon-088-m39-submachine-gun-veteran` | Veteran | 900 | 940 | 1080 | +140 |
+| `weapon-089-m42a-scope-rifle-veteran` | Veteran | 1060 | 1120 | 1280 | +160 |
+| `weapon-090-m6b-rocket-launcher-veteran` | Veteran | 1970 | 2110 | 2360 | +250 |
+| `weapon-091-m83-sadar-veteran` | Veteran | 1640 | 1770 | 1970 | +200 |
+| `weapon-092-m5-rpg-veteran` | Veteran | 2260 | 2430 | 2710 | +280 |
+| `weapon-093-m94-impact-grenade-veteran` | Veteran | 1080 | 1150 | 1300 | +150 |
+| `weapon-094-m40-hedp-grenade-veteran` | Veteran | 1050 | 1110 | 1260 | +150 |
+| `weapon-095-ua-571-c-sentry-gun-veteran` | Veteran | 960 | 1000 | 1150 | +150 |
+| `weapon-096-heavy-pulse-rifle-veteran` | Veteran | 530 | 550 | 640 | +90 |
+| `weapon-097-f44aa-pulse-rifle-veteran` | Veteran | 760 | 790 | 910 | +120 |
+| `weapon-098-type-88-heavy-assault-rifle-veteran` | Veteran | 1330 | 1390 | 1590 | +200 |
+| `weapon-099-ak-4047-pulse-rifle-veteran` | Veteran | 840 | 890 | 1010 | +120 |
+| `weapon-100-es-4-electroshock-pistol-veteran` | Veteran | 780 | 810 | 940 | +130 |
+| `weapon-101-357-magnum-revolver-veteran` | Veteran | 490 | 520 | 590 | +70 |
+| `weapon-102-bolt-gun-veteran` | Veteran | 800 | 840 | 960 | +120 |
+| `weapon-103-compound-bow-veteran` | Veteran | 1320 | 1380 | 1580 | +200 |
+| `weapon-104-harpoon-gun-veteran` | Veteran | 1040 | 1080 | 1250 | +170 |
+| `weapon-105-plasma-rifle-veteran` | Veteran | 820 | 860 | 990 | +130 |
+| `weapon-106-combi-stick-veteran` | Veteran | 560 | 590 | 670 | +80 |
+| `weapon-107-smart-disc-veteran` | Veteran | 680 | 710 | 810 | +100 |
+| `weapon-108-wrist-blades-veteran` | Veteran | 1360 | 1440 | 1640 | +200 |
+| `weapon-109-cutting-torch-veteran` | Veteran | 960 | 1000 | 1150 | +150 |
+| `weapon-110-maintenance-jack-veteran` | Veteran | 1410 | 1480 | 1690 | +210 |
+| `weapon-111-fire-axe-veteran` | Veteran | 570 | 610 | 690 | +80 |
+| `weapon-112-combat-knife-veteran` | Veteran | 850 | 900 | 1020 | +120 |
+| `weapon-113-stun-baton-veteran` | Veteran | 1520 | 1610 | 1830 | +220 |
+| `weapon-114-sonic-harpoon-veteran` | Veteran | 1210 | 1230 | 1460 | +230 |
+| `weapon-115-neuro-link-disruptor-veteran` | Veteran | 1340 | 1400 | 1600 | +200 |
+| `weapon-116-ripper-acid-projector-veteran` | Veteran | 660 | 710 | 790 | +80 |
+| `weapon-117-reef-caster-veteran` | Veteran | 630 | 660 | 760 | +100 |
+| `weapon-118-foundry-nailgun-veteran` | Veteran | 1240 | 1300 | 1480 | +180 |
+| `weapon-119-cryo-lance-veteran` | Veteran | 1140 | 1170 | 1360 | +190 |
+| `weapon-120-pathogen-containment-projector-veteran` | Veteran | 900 | 930 | 1080 | +150 |
+| `weapon-121-m41a-pulse-rifle-prototype` | Prototype | 530 | 560 | 690 | +130 |
+| `weapon-122-m41a2-pulse-rifle-prototype` | Prototype | 730 | 780 | 940 | +160 |
+| `weapon-123-m4a3-service-pistol-prototype` | Prototype | 1010 | 1070 | 1310 | +240 |
+| `weapon-124-vp70-combat-pistol-prototype` | Prototype | 840 | 880 | 1090 | +210 |
+| `weapon-125-m56-smartgun-prototype` | Prototype | 1090 | 1160 | 1420 | +260 |
+| `weapon-126-m240-incinerator-unit-prototype` | Prototype | 820 | 890 | 1060 | +170 |
+| `weapon-127-m37a2-pump-shotgun-prototype` | Prototype | 850 | 940 | 1100 | +160 |
+| `weapon-128-m39-submachine-gun-prototype` | Prototype | 900 | 960 | 1170 | +210 |
+| `weapon-129-m42a-scope-rifle-prototype` | Prototype | 1060 | 1150 | 1380 | +230 |
+| `weapon-130-m6b-rocket-launcher-prototype` | Prototype | 1970 | 2180 | 2560 | +380 |
+| `weapon-131-m83-sadar-prototype` | Prototype | 1640 | 1840 | 2130 | +290 |
+| `weapon-132-m5-rpg-prototype` | Prototype | 2260 | 2520 | 2930 | +410 |
+| `weapon-133-m94-impact-grenade-prototype` | Prototype | 1080 | 1170 | 1410 | +240 |
+| `weapon-134-m40-hedp-grenade-prototype` | Prototype | 1050 | 1140 | 1360 | +220 |
+| `weapon-135-ua-571-c-sentry-gun-prototype` | Prototype | 960 | 1030 | 1250 | +220 |
+| `weapon-136-heavy-pulse-rifle-prototype` | Prototype | 530 | 570 | 690 | +120 |
+| `weapon-137-f44aa-pulse-rifle-prototype` | Prototype | 760 | 790 | 980 | +190 |
+| `weapon-138-type-88-heavy-assault-rifle-prototype` | Prototype | 1330 | 1410 | 1720 | +310 |
+| `weapon-139-ak-4047-pulse-rifle-prototype` | Prototype | 840 | 910 | 1090 | +180 |
+| `weapon-140-es-4-electroshock-pistol-prototype` | Prototype | 780 | 820 | 1020 | +200 |
+| `weapon-141-357-magnum-revolver-prototype` | Prototype | 490 | 530 | 640 | +110 |
+| `weapon-142-bolt-gun-prototype` | Prototype | 800 | 860 | 1040 | +180 |
+| `weapon-143-compound-bow-prototype` | Prototype | 1320 | 1410 | 1710 | +300 |
+| `weapon-144-harpoon-gun-prototype` | Prototype | 1040 | 1100 | 1350 | +250 |
+| `weapon-145-plasma-rifle-prototype` | Prototype | 820 | 870 | 1070 | +200 |
+| `weapon-146-combi-stick-prototype` | Prototype | 560 | 610 | 730 | +120 |

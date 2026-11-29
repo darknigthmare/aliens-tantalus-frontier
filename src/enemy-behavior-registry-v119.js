@@ -61,7 +61,9 @@ const IDENTITIES = freeze({
   Abomination: 'hybrid-boss', 'Pathogen Mimic': 'ambusher', 'Working Joe': 'synth-melee', 'Combat Synthetic': 'synth',
   'Weyland-Yutani Commando': 'human', 'UPP Vanguard': 'human', 'Seegson Security': 'human', 'Colonial Raider': 'human',
   'ATARAX Controller': 'human', 'Cult Host': 'human', 'Wild Boar Host': 'fauna', 'Korari Stalker': 'ambusher',
-  'Ceto Reef Predator': 'aquatic', 'Tantalus Tunnel Vermin': 'fauna', Newborn: 'grappler', Offspring: 'reach-hunter', Predalien: 'hybrid-boss'
+  'Ceto Reef Predator': 'aquatic', 'Tantalus Tunnel Vermin': 'fauna', Newborn: 'grappler', Offspring: 'reach-hunter', Predalien: 'hybrid-boss',
+  // V188 (LD-1, 2026-11-29): the « Rampant » caste appended to the catalogue; its campaign rule is caste-behaviors-v188.js.
+  Crawler: 'ambusher'
 });
 const SOURCE_SUFFIXES = freeze([
   ['facehugger', 'parasite'], ['chestburster', 'juvenile'], ['ovomorph', 'egg-cycle'], ['ovomorphe', 'egg-cycle'],

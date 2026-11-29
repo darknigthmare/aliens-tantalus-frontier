@@ -8009,7 +8009,13 @@ export const EN_CATALOG_V185 = Object.freeze({
 "VERDICT QZ-17 À RENDRE · CONSOLE DE TRANSIT": "QZ-17 VERDICT TO GIVE · TRANSIT CONSOLE",
 "Escouade minimale : un membre. Affectez d’abord un membre disponible, puis retirez celui-ci.": "Minimum squad: one member. Assign an available member first, then remove this one.",
 "Registre Echo-9 corrigé": "Echo-9 record corrected",
-"Équipement indisponible pour le moment.": "Equipment unavailable for now."
+"Équipement indisponible pour le moment.": "Equipment unavailable for now.",
+// V188 owner decision LD-1 of 2026-11-29: the « Rampant » (Crawler) caste in the bestiary (crawler-caste-v188.js).
+"Rampant : plafond, chute et conduits": "Crawler: ceiling, drop and vents",
+"Xénomorphe bas qui avance à quatre pattes. Il se pend sous les passerelles, se laisse tomber sur un marine qui passe dessous et frappe en touchant le sol ; loin de sa proie, il prend un conduit.": "A low xenomorph that moves on all fours. It hangs under catwalks, drops on a marine passing below and strikes as it lands; far from its prey, it takes a vent.",
+"Aucune caste nommée « Rampant » n’est documentée ; le comportement s’inspire des conduits d’Alien (1979), du plafond d’Aliens (1986) et du Lurker d’Aliens: Colonial Marines (2013). Adaptation du projet ; art provisoire.": "No caste named “Crawler” is documented; the behaviour draws on the ducts of Alien (1979), the ceiling of Aliens (1986) and the Lurker of Aliens: Colonial Marines (2013). Project adaptation; placeholder art.",
+"Projet (caste « Rampant », décision du propriétaire du 2026-11-29)": "Project (« Crawler » caste, owner decision of 2026-11-29)",
+"Rampant": "Crawler"
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).
