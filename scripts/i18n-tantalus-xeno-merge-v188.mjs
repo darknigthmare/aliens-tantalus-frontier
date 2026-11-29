@@ -1423,7 +1423,8 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "Registre Echo-9 corrigé",
       "Équipement indisponible pour le moment.",
       "· {0} en convalescence",
-      "{0} : blessure grave, convalescence {1} jours."
+      "{0} : blessure grave, convalescence {1} jours.",
+      "Convalescence · jour {0}"
     ],
     "changed": {
       "Extraire le renseignement synthétique": {

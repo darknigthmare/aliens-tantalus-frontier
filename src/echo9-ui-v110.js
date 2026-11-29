@@ -1,7 +1,7 @@
 import { CrewUiV85, buildCrewUiModelV85 } from './crew-ui-v85.js';
 import { APTITUDE_DEFINITIONS_V85 } from './crew-recruitment-v85.js';
 import { CREW_SPRITE_IDS, resolveSpriteSheet } from './sprite-animation-runtime.js';
-import { squadAvailabilityV188, squadUnavailableMessageV188, storyCrewRestoredNoticeV188, normalizeStoryCrewRestoredV188 } from './run-options-v188.js';
+import { squadAvailabilityV188, squadUnavailableMessageV188, storyCrewRestoredNoticeV188, normalizeStoryCrewRestoredV188, crewConvalescenceDayV188 } from './run-options-v188.js';
 import { ECHO9_MARKINGS_V110, getEcho9MarkingV110, selectEcho9PersonnelV110, echo9SignalV110 } from './echo9-personnel-v110.js';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -9,7 +9,9 @@ const list = value => Array.isArray(value) ? value : [];
 const amount = value => Number.isFinite(Number(value)) ? Math.round(Number(value)) : 0;
 const cost = value => Object.entries(value || {}).map(([key, count]) => `${amount(count)} ${key === 'credits' ? 'CR' : key === 'supplies' ? 'ravitaillement' : key}`).join(' + ');
 const aptitude = (member, id) => member.aptitudesV85?.[id] ?? member.recruitV85?.aptitudes?.[id] ?? 50;
-const statusName = status => ({ active: 'Disponible', wounded: 'Blessé', recovering: 'Récupération', deceased: 'Mémorial', missing: 'Porté disparu', candidat: 'Candidature' }[status] || 'Indisponible');
+const statusName = status => ({ active: 'Disponible', wounded: 'Blessé', injured: 'Blessé', recovering: 'Récupération', deceased: 'Mémorial', missing: 'Porté disparu', candidat: 'Candidature' }[status] || 'Indisponible');
+// R1 (2026-11-29): a grave wound names its convalescence day on the card.
+const dutyName = member => { const day = crewConvalescenceDayV188(member); return member.status === 'injured' && day ? `Convalescence · jour ${day}` : statusName(member.status); };
 
 export function getEcho9ServiceImageV110(member) {
   const sheetId = CREW_SPRITE_IDS[member?.id] || (member?.recruitV85 || member?.candidate ? 'player.echo9-marine.locomotion' : null);
@@ -113,7 +115,7 @@ export class Echo9UiV110 extends CrewUiV85 {
     const identity = member.identityV119;
     const ranked = [...APTITUDE_DEFINITIONS_V85].sort((a, b) => aptitude(member, b.id) - aptitude(member, a.id));
     const disabled = this.model.locked;
-    return `<article class="crew-card echo9-card-v110 ${member.selected ? 'selected' : ''}" data-v85-member="${esc(member.id)}"><div class="echo9-card-heading-v110">${imageMarkup(member)}<div><span class="eyebrow">${esc(member.role || 'Marine')} · ${member.species === 'synthetic' ? 'SYNTHÉTIQUE' : 'HUMAIN'}</span><h3>${esc(member.name)}</h3>${member.callsign ? `<p class="echo9-callsign-v110">« ${esc(member.callsign)} »</p>` : ''}<span class="echo9-duty-v110">${esc(statusName(member.status))}</span>${profile ? `<p class="echo9-background-v110">${esc(profile.background.activity)}</p>` : `<p class="echo9-background-v110">${esc(member.specialty || member.role || 'Personnel permanent')}</p>`}</div></div>
+    return `<article class="crew-card echo9-card-v110 ${member.selected ? 'selected' : ''}" data-v85-member="${esc(member.id)}"><div class="echo9-card-heading-v110">${imageMarkup(member)}<div><span class="eyebrow">${esc(member.role || 'Marine')} · ${member.species === 'synthetic' ? 'SYNTHÉTIQUE' : 'HUMAIN'}</span><h3>${esc(member.name)}</h3>${member.callsign ? `<p class="echo9-callsign-v110">« ${esc(member.callsign)} »</p>` : ''}<span class="echo9-duty-v110">${esc(dutyName(member))}</span>${profile ? `<p class="echo9-background-v110">${esc(profile.background.activity)}</p>` : `<p class="echo9-background-v110">${esc(member.specialty || member.role || 'Personnel permanent')}</p>`}</div></div>
       ${identity ? `<div class="crew-identity-v119"><strong>${esc(identity.profession)}</strong><span>${esc(identity.tacticalRole)} · ${esc(identity.traits[0].label)}</span><p>${esc(identity.shortStory.title)} — ${esc(identity.shortStory.text)}</p></div>` : ''}${member.candidate ? `<p class="crew-tradeoffs-v85">Points forts : ${ranked.slice(0, 2).map(entry => `${esc(entry.label)} ${amount(aptitude(member, entry.id))}`).join(' · ')}<br>À développer : ${esc(ranked.at(-1).label)} ${amount(aptitude(member, ranked.at(-1).id))}</p><p class="crew-gear-summary-v85">Dotation : ${list(member.gearV85).map(item => esc(this.itemName(item))).join(' · ')}</p>` : `<div class="echo9-signals-v110">${['health', 'stress', 'fatigue'].map(key => renderEcho9SignalV110(member, key)).join('')}</div>`}
       <div class="button-row"><button type="button" class="button compact" data-v85-open="${esc(member.id)}">DOSSIER</button>${member.candidate ? `<button type="button" class="button compact primary" data-v85-action="recruit" data-v85-id="${esc(member.id)}" ${disabled || this.model.credits < Number(this.rules.recruitCost?.credits || 0) ? 'disabled' : ''}>RECRUTER</button>` : `<button type="button" class="button compact" data-echo9-customize="${esc(member.id)}">PERSONNALISER</button><button type="button" class="button compact" data-v85-action="assign" data-v85-id="${esc(member.id)}" ${disabled || member.status !== 'active' && !member.selected ? 'disabled' : ''}>${member.selected ? 'RÉSERVE' : 'AFFECTER'}</button>`}</div></article>`;
   }

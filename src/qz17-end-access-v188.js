@@ -120,7 +120,7 @@ export function withQz17EndAccessV188(Base) {
       try { return super.applyHazards(player); } finally { strip.active = true; }
     }
     drawHazard(ctx, hazard) {
-      if (hazard?.id === this.qz17EndAccessV188?.stripId && hazard.active && this.qz17StripCutV188()) return drawQz17DeadStripV188(ctx, hazard);
+      if (hazard?.id === this.qz17EndAccessV188?.stripId && hazard.active && this.qz17StripCutV188()) return drawQz17DeadStripV188(ctx, hazard, english());
       return super.drawHazard(ctx, hazard);
     }
 
@@ -264,8 +264,12 @@ export function drawQz17BreakerV188(ctx, breaker, { cut = false, left = 0, secon
   ctx.textAlign = 'left';
 }
 
-/** The strip without power: dark plating, no arc. */
-export function drawQz17DeadStripV188(ctx, hazard) {
-  ctx.fillStyle = '#2b3236'; ctx.fillRect(hazard.x, hazard.y + hazard.h - 8, hazard.w, 8);
-  ctx.fillStyle = '#3f4a4f'; for (let x = hazard.x + 4; x < hazard.x + hazard.w - 6; x += 16) ctx.fillRect(x, hazard.y + hazard.h - 7, 8, 2);
+/** The strip without power: emitter plates with yellow and black edges, no arc, a cut tag. */
+export function drawQz17DeadStripV188(ctx, hazard, english = false) {
+  const y = hazard.y + hazard.h - 8;
+  ctx.fillStyle = '#2b3236'; ctx.fillRect(hazard.x, y, hazard.w, 8);
+  for (let x = hazard.x; x < hazard.x + hazard.w; x += 12) { ctx.fillStyle = (x - hazard.x) % 24 ? '#111517' : '#c99a2e'; ctx.fillRect(x, y, Math.min(12, hazard.x + hazard.w - x), 3); }
+  ctx.fillStyle = '#4f6f8a'; for (let x = hazard.x + 6; x < hazard.x + hazard.w - 6; x += 18) ctx.fillRect(x, y + 4, 8, 3);
+  ctx.font = '700 9px monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#8ee0ac';
+  ctx.fillText(english ? 'ARC CUT' : 'ARC COUPÉ', hazard.x + hazard.w / 2, y - 6); ctx.textAlign = 'left';
 }

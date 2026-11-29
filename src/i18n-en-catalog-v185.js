@@ -8722,5 +8722,6 @@ export const EN_PATTERNS_V185 = Object.freeze({
 "SURVIVANTS À BORD {0}/{1}": "SURVIVORS ABOARD {0}/{1}",
 // V188 owner decisions 2026-11-29 (playthrough 2026-11-28 R1).
 "· {0} en convalescence": "· {0} convalescent",
-"{0} : blessure grave, convalescence {1} jours.": "{0}: grave wound, {1} days of convalescence."
+"{0} : blessure grave, convalescence {1} jours.": "{0}: grave wound, {1} days of convalescence.",
+"Convalescence · jour {0}": "Convalescent · day {0}"
 });
