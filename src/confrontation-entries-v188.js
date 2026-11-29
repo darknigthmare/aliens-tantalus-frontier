@@ -24,9 +24,12 @@ export const HALLORAN_QUAY_AUDIENCE_V188 = Object.freeze({
   interlocutor: Object.freeze({ name: t('DIRECTRICE HALLORAN · LIAISON QZ', 'DIRECTOR HALLORAN · QZ LINK'), portrait: 'crt-bust', slot: 'confrontation-halloran-crt',
     role: t('Direction régionale du réseau QZ', 'Regional office of the QZ network') }),
   witness: Object.freeze({ name: t('OFFICIER DES COMMANDOS', 'COMMANDO OFFICER') }),
-  pieces: Object.freeze(['pda-email', 'seal-or-cradle', 'priority-1843', 'bishop-directive', 'depot-cradles', 'cassius-orders', 'wren-testimony']),
+  pieces: Object.freeze(['pda-email', 'seal-or-cradle', 'priority-1843', 'bishop-directive', 'depot-cradles', 'cassius-orders', 'wren-testimony', 'written-order']),
   credibility: 3, // [PROPOSÉ]
-  target: 10, // [PROPOSÉ] five decisive pieces: the threshold of Q4 A (5 pieces) is necessary and sufficient
+  // [PROPOSÉ] five decisive pieces: the threshold of Q4 A (5 pieces) is necessary and sufficient. Owner decision MD-5
+  // (2026-11-29): the written order of « L'atterrissage » is an eighth piece with its own round; every piece is still
+  // decisive in exactly one round and spent once, so 4 pieces reach at most 8 and any 5 reach 10.
+  target: 10,
   rounds: Object.freeze([
     round('clause-14', t('Charte de Port-Méridien, clause 14', 'Port-Méridien charter, clause 14'),
       t('« Clause 14 de la charte : une colonie qui cesse de transmettre ses appels de détresse est réputée non viable. Port-Méridien s’est tue pendant des semaines. »',
@@ -62,7 +65,13 @@ export const HALLORAN_QUAY_AUDIENCE_V188 = Object.freeze({
       t('« Les récits de colons ne sont pas recevables : aucun témoin du quai n’a été enregistré dans les formes. »',
         '"Colonists’ accounts are not admissible: no quay witness was recorded in due form."'),
       { 'wren-testimony': 'decisive', 'pda-email': 'partial' },
-      t('« … Le témoignage du chef de quai Wren est daté et signé. Il sera versé au dossier. »', '"… Quay chief Wren’s testimony is dated and signed. It will be added to the file."'))
+      t('« … Le témoignage du chef de quai Wren est daté et signé. Il sera versé au dossier. »', '"… Quay chief Wren’s testimony is dated and signed. It will be added to the file."')),
+    // MD-5 (2026-11-29) [PROPOSÉ]: the recovery team's own order, photographed on the officer's tablet in « L'atterrissage ».
+    round('recovery', t('Mandat de l’équipe de récupération, article 2', 'Recovery team mandate, article 2'),
+      t('« Article 2 du mandat : l’équipe de récupération sécurise les actifs matériels de la compagnie. Aucun ordre ne vise un organisme vivant. »',
+        '"Article 2 of the mandate: the recovery team secures the company’s material assets. No order concerns a living organism."'),
+      { 'written-order': 'decisive', 'depot-cradles': 'partial' },
+      t('« … L’ordre photographié demande de rapatrier un actif biologique intact, en priorité sur le personnel. Je n’en commenterai pas la rédaction. »', '"… The photographed order asks for a biological asset to be brought back intact, ahead of the personnel. I will not comment on its wording."'))
   ]),
   replies: Object.freeze({
     decisive: t('L’officier des commandos baisse son arme d’un cran.', 'The commando officer lowers his weapon a notch.'),

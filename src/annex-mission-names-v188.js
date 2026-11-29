@@ -113,10 +113,48 @@ export function buildAnnexMissionNamesV188(campaigns, worlds) {
   return Object.freeze(out);
 }
 
+// Owner decision MC-1b (2026-11-29): the 206 « Écho » missions (`pair-NNN-frontier`, mode FRONTIER, catalogue name
+// « <world> — Écho NNN », pinned like the annexes) are renamed the same way: place (their own host world), type
+// (their objective, the same three title variants), era (the work they echo, from 2204). Every echo name is unique
+// and distinct from every annex name: the annex names are built first and never move; an echo whose first variant is
+// taken moves to the next variant, then to its world's second biome. Ids, catalogue names and saves are unchanged.
+/** The campaigns renamed as echoes: the generated frontier echoes (mode FRONTIER with a pair id). */
+export const isRenamedEchoV188 = campaign => Boolean(campaign && campaign.mode === 'FRONTIER' && typeof campaign.pairId === 'string' && /^pair-\d{3}-frontier$/.test(String(campaign.id)));
+/** Builds the frozen echo name map { [campaignId]: { fr, en } }, unique against `annexNames` (deterministic). */
+export function buildEchoMissionNamesV188(campaigns, worlds, annexNames = buildAnnexMissionNamesV188(campaigns, worlds)) {
+  const byWorld = new Map((worlds || []).map(world => [world.id, world]));
+  const taken = new Set(Object.values(annexNames || {}).flatMap(entry => [entry.fr, entry.en])), out = {};
+  for (const campaign of campaigns || []) {
+    if (!isRenamedEchoV188(campaign)) continue;
+    const world = byWorld.get(campaign.worldId) || null, place = annexPlaceNameV188(world);
+    const titles = ANNEX_TITLES_V188[campaign.objective] || FALLBACK_TITLES;
+    const biomes = (world?.biomes || []).map(id => ANNEX_SITES_V188[id]).filter(Boolean);
+    const sites = biomes.length ? biomes : [FALLBACK_SITE];
+    // A different starting variant from the annex of the same pair (`:echo` salt), so a pair rarely reads alike.
+    const start = hash(`${campaign.id}:echo`) % titles.length;
+    // Then the generic titles (operation, file, survey) on the same sites before the numbered last resort.
+    const families = titles === FALLBACK_TITLES ? [titles] : [titles, FALLBACK_TITLES];
+    let chosen = null;
+    for (const family of families) for (let s = 0; s < sites.length && !chosen; s++) for (let k = 0; k < family.length && !chosen; k++) {
+      const title = fillTitle(family[(start + k) % family.length], sites[s]);
+      const candidate = Object.freeze({ fr: `${place} · ${title.fr}${annexEraSuffixV188(campaign.source, 'fr')}`, en: `${place} · ${title.en}${annexEraSuffixV188(campaign.source, 'en')}` });
+      if (!taken.has(candidate.fr) && !taken.has(candidate.en)) chosen = candidate;
+    }
+    if (!chosen) { const n = campaign.pairId.replace(/^pair-/, ''); chosen = Object.freeze({ fr: `${place} · Écho de terrain ${n}`, en: `${place} · Field Echo ${n}` }); }
+    taken.add(chosen.fr); taken.add(chosen.en);
+    out[campaign.id] = chosen;
+  }
+  return Object.freeze(out);
+}
+
 let cache = null;
-/** Binds the layer to the game catalogue once (app.js); tests call buildAnnexMissionNamesV188 directly. */
-export function bindAnnexMissionNamesV188(campaigns, worlds) { cache = buildAnnexMissionNamesV188(campaigns, worlds); return cache; }
-/** The display name of an annex, or null when the campaign keeps its own name. */
+/** Binds the layer to the game catalogue once (app.js): annexes (MC-1) and echoes (MC-1b); tests call the builders directly. */
+export function bindAnnexMissionNamesV188(campaigns, worlds) {
+  const annexes = buildAnnexMissionNamesV188(campaigns, worlds);
+  cache = Object.freeze({ ...annexes, ...buildEchoMissionNamesV188(campaigns, worlds, annexes) });
+  return cache;
+}
+/** The display name of an annex or an echo, or null when the campaign keeps its own name. */
 export function annexMissionNameV188(campaign, language = 'fr') {
   const id = typeof campaign === 'string' ? campaign : campaign?.id;
   return cache?.[id]?.[L(language)] || null;
