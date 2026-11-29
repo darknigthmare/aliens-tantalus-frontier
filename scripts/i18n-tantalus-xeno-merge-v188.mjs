@@ -1424,9 +1424,13 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "Équipement indisponible pour le moment.",
       "Rampant : plafond, chute et conduits",
       "Xénomorphe bas qui avance à quatre pattes. Il se pend sous les passerelles, se laisse tomber sur un marine qui passe dessous et frappe en touchant le sol ; loin de sa proie, il prend un conduit.",
-      "Aucune caste nommée « Rampant » n’est documentée ; le comportement s’inspire des conduits d’Alien (1979), du plafond d’Aliens (1986) et du Lurker d’Aliens: Colonial Marines (2013). Adaptation du projet ; art provisoire.",
+      "Caste du projet : aucune caste nommée « Rampant », ni petite créature de plafond et de conduits, n’a été trouvée dans les films, jeux, comics, romans et jeu de rôle consultés (recherche du 2026-11-29). Comportement inspiré des conduits d’Alien (1979), du plafond d’Aliens (1986), du Lurker d’Aliens: Colonial Marines (2013) et du Prowler d’Aliens: Fireteam Elite (2021), qui guette caché, bondit et plaque sa proie. Art provisoire.",
       "Projet (caste « Rampant », décision du propriétaire du 2026-11-29)",
-      "Rampant"
+      "Rampant",
+      "Le dropship s’est posé sur le plateau : la croûte a résonné sous les patins.",
+      "Idris Kwan (radio) : « Vous êtes à l’arrière. Les disjoncteurs de ce côté : pont arrière, habitation, pont de contrôle. Puis le réacteur. »",
+      "Kwan : « Un secteur en ligne. Les deux autres : l’habitation et le pont de contrôle, au-dessus de vous. »",
+      "Kwan : « Trois secteurs en ligne. Le réacteur est au milieu de la station : allez-y. »"
     ],
     "changed": {
       "Extraire le renseignement synthétique": {
@@ -1621,7 +1625,9 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "SURVIVANTS À BORD {0}/{1}",
       "· {0} en convalescence",
       "{0} : blessure grave, convalescence {1} jours.",
-      "Convalescence · jour {0}"
+      "Convalescence · jour {0}",
+      "{0} affectés · {1} disponibles en réserve",
+      "{0} affectés · {1} disponibles en réserve{2}"
     ],
     "changed": {
       "TEMPS {0} S · VISÉE {1}": {

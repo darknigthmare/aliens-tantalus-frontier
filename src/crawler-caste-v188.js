@@ -13,7 +13,10 @@
 // - adapted by the project [PROPOSÉ]: a low xenomorph that moves on all fours, half the warrior's height
 //   (59 px for 118 px, ≈ 1.15 m crawling), the length of a warrior body; it hangs under real platforms, drops on a
 //   marine passing below, strikes on landing and takes vents; its numbers and its admission are invented values.
-// - to define: whether a documented caste matches the owner's « Rampant »; its final art (named slot below, Canvas
+// - LD-6 (owner decision of 2026-11-29): a search of films, games, Dark Horse comics, novels and the Alien RPG found no
+//   small ceiling or duct caste; the nearest is the Prowler of Aliens: Fireteam Elite (2021), a full-size ambusher that
+//   pounces and pins. « Rampant » stays a project caste, marked so in the bestiary.
+// - to define: its final art (named slot below, Canvas
 //   placeholder meanwhile; no image was generated); its sounds.
 //
 // Saves and content ids: the caste is APPENDED to the enemy catalogue (`enemy-572-crawler`); no existing id moves,
@@ -35,8 +38,18 @@ export const CRAWLER_CASTE_V188 = Object.freeze({
   // missions and Act I, the chapter whose register admits ceiling creatures). Never in a hive-control mission, a Forge
   // playtest, an editor project, the BioForge or another story chapter.
   admission: Object.freeze({ campaignPattern: /^(?:pair|signature)-/, rosterTags: Object.freeze(['vent-stalker', 'cave-hive', 'hive-runners']),
-    perSpawn: 1, hordeEvery: 5, hordeStoryChapters: Object.freeze(['special-narrative-qz17']) })
+    perSpawn: 1, hordeEvery: 5, hordeStoryChapters: Object.freeze(['special-narrative-qz17']) }),
+  // Owner decision LD-7 (2026-11-29) [PROPOSÉ]: the Rampant also haunts the colony (C1-C4) and station (S1-S4) chapters,
+  // which have vents. Their written encounters are unchanged: it is an EXTRA ambient creature that climbs out of a real
+  // vent mouth of the level, at most `maxAlive` at once and `total` per mission, the first after `firstAfter` s of mission
+  // time then every `every` s. Each one asks the tension director (authoredSpawnAllowedV188: deferred during a peak or a
+  // relax), never during the insertion grace, always at least `safeZone` px from every marine, never inside or above a
+  // depth-hold section. A phase objective never counts it (phases count their own spawns).
+  ambient: Object.freeze({ chapters: Object.freeze(['colony-c1', 'colony-c2', 'colony-c3', 'colony-c4', 'station-s1', 'station-s2', 'station-s3', 'station-s4']),
+    firstAfter: 60, every: 90, retry: 5, maxAlive: 1, total: 2, safeZone: 900, serialBase: 980 })
 });
+/** LD-7: the chapters where the ambient Rampant may climb out of a vent. */
+export const crawlerAmbientChapterV188 = campaign => CRAWLER_CASTE_V188.ambient.chapters.includes(String(campaign?.id || campaign || ''));
 
 /** The catalogue entry (appended after the V64 hybrids). `behavior` is resolved by the registry in content-core-v50.js. */
 export const CRAWLER_CATALOG_ENTRY_V188 = Object.freeze({
@@ -49,22 +62,29 @@ export const CRAWLER_CATALOG_ENTRY_V188 = Object.freeze({
   // Mission behaviour shown by the bestiary (catalog-ui-v62.js « COMPORTEMENT EN MISSION »); not a registry contract.
   specializedBehaviorV89: Object.freeze({ id: 'crawler-caste-v188', label: 'Rampant : plafond, chute et conduits',
     summary: 'Xénomorphe bas qui avance à quatre pattes. Il se pend sous les passerelles, se laisse tomber sur un marine qui passe dessous et frappe en touchant le sol ; loin de sa proie, il prend un conduit.',
-    adaptationNote: 'Aucune caste nommée « Rampant » n’est documentée ; le comportement s’inspire des conduits d’Alien (1979), du plafond d’Aliens (1986) et du Lurker d’Aliens: Colonial Marines (2013). Adaptation du projet ; art provisoire.',
+    adaptationNote: 'Caste du projet : aucune caste nommée « Rampant », ni petite créature de plafond et de conduits, n’a été trouvée dans les films, jeux, comics, romans et jeu de rôle consultés (recherche du 2026-11-29). Comportement inspiré des conduits d’Alien (1979), du plafond d’Aliens (1986), du Lurker d’Aliens: Colonial Marines (2013) et du Prowler d’Aliens: Fireteam Elite (2021), qui guette caché, bondit et plaque sa proie. Art provisoire.',
     runtimeScopes: Object.freeze(['mission']), sourceUrls: Object.freeze([]) }),
   // Bestiary dossier (catalog-ui-v62.js renders `specializedBehaviorV95`: label, summary, adaptation, sources).
   codexV188: Object.freeze({
     fr: Object.freeze({ name: 'Rampant',
       summary: 'Xénomorphe bas qui avance à quatre pattes. Il se pend sous les passerelles, se laisse tomber sur un marine qui passe dessous et frappe en touchant le sol ; loin de sa proie, il prend un conduit.',
-      fidelity: 'Aucune caste nommée « Rampant » n’est documentée ; le comportement s’inspire des conduits d’Alien (1979), du plafond d’Aliens (1986) et du Lurker d’Aliens: Colonial Marines (2013). Adaptation du projet ; art provisoire.' }),
+      fidelity: 'Caste du projet : aucune caste nommée « Rampant », ni petite créature de plafond et de conduits, n’a été trouvée dans les films, jeux, comics, romans et jeu de rôle consultés (recherche du 2026-11-29). Comportement inspiré des conduits d’Alien (1979), du plafond d’Aliens (1986), du Lurker d’Aliens: Colonial Marines (2013) et du Prowler d’Aliens: Fireteam Elite (2021), qui guette caché, bondit et plaque sa proie. Art provisoire.' }),
     en: Object.freeze({ name: 'Crawler',
       summary: 'A low xenomorph that moves on all fours. It hangs under catwalks, drops on a marine passing below and strikes as it lands; far from its prey, it takes a vent.',
-      fidelity: 'No caste named “Crawler” is documented; the behaviour draws on the ducts of Alien (1979), the ceiling of Aliens (1986) and the Lurker of Aliens: Colonial Marines (2013). Project adaptation; placeholder art.' })
+      fidelity: 'Project caste: no caste named “Crawler”, nor any small ceiling-and-duct creature, was found in the films, games, comics, novels and roleplaying game consulted (search of 2026-11-29). The behaviour draws on the ducts of Alien (1979), the ceiling of Aliens (1986), the Lurker of Aliens: Colonial Marines (2013) and the Prowler of Aliens: Fireteam Elite (2021), which waits hidden, pounces and pins its prey. Placeholder art.' })
   }),
   referencesV188: Object.freeze([
     Object.freeze({ work: 'Alien (1979)', use: 'documented: the creature moves through the air ducts (Dallas)' }),
     Object.freeze({ work: 'Aliens (1986)', use: 'documented: warriors come through the ceiling of the operations room' }),
-    Object.freeze({ work: 'Aliens: Colonial Marines (2013)', use: 'documented: the Lurker moves along walls and ceilings and ambushes' })
-  ])
+    Object.freeze({ work: 'Aliens: Colonial Marines (2013)', use: 'documented: the Lurker moves along walls and ceilings and ambushes' }),
+    // LD-6 (2026-11-29): the nearest documented caste found; it is a full-size ambusher, not a small crawler (adapted, not equated).
+    Object.freeze({ work: 'Aliens: Fireteam Elite (2021)', use: 'documented: the Prowler waits hidden, pounces from close and pins its prey (a game creation, not a film caste)' })
+  ]),
+  // LD-6 (2026-11-29): result of the franchise search, read by the bestiary and the suites.
+  fidelityV188: Object.freeze({ status: 'project-caste', searchedOn: '2026-11-29',
+    searched: Object.freeze(['films (Alien 1979 to Romulus 2024)', 'games (Aliens vs Predator 1999-2010, Colonial Marines, Isolation, Fireteam Elite, Dark Descent)', 'Dark Horse comics', 'novels', 'Alien RPG (Free League)']),
+    documented: 'none: no small ceiling or duct caste; nearest behaviours: Lurker (Colonial Marines), Prowler (Fireteam Elite)',
+    adapted: 'the « Rampant »: low body (half a warrior), ceiling hang, drop, duct travel', toDefine: 'final art, sounds' })
 });
 
 /** True for the Crawler profile (catalogue identity, not a name match on another line). */

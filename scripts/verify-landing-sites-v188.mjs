@@ -60,14 +60,18 @@ test('policy: colony missions, contracts and generic operations offer the choice
   // V-7b (2026-11-29): S4 and 2.1 received a second, purpose-built entry (scripts/verify-second-entries-v188.mjs).
   assert.deepEqual(landingSiteCatalogueV188(campaignOf('station-s4')).map(site => site.id), ['amarrage', 'sas-arriere']);
   assert.deepEqual(landingSiteCatalogueV188(campaignOf('queens-2-1-relais')).map(site => site.id), ['perimetre', 'aire']);
-  for (const id of [...COLONY_LEVEL_IDS_V188, ...STATION_LEVEL_IDS_V188, ...QUEENS_LEVEL_IDS_V188].filter(id => !['colony-c1', 'colony-c3', 'station-s4', 'queens-2-1-relais'].includes(id))) {
+  for (const id of [...COLONY_LEVEL_IDS_V188, ...STATION_LEVEL_IDS_V188, ...QUEENS_LEVEL_IDS_V188].filter(id => !['colony-c1', 'colony-c3', 'station-s4', 'queens-2-1-relais', 'station-s2', 'queens-3-1-peau'].includes(id))) {
     assert.equal(offered(id), 0, id); assert.ok(landingSingleSiteReasonV188(id, 'fr') && landingSingleSiteReasonV188(id, 'en'), `${id}: the reason is recorded`);
   }
   // Their own insertion (QZ-17, QZ-18, cocoon, mecha, legacy), the story endings, the Act V races, Fiorina and every special operation.
-  for (const id of [...Object.keys(DROPSHIP_HANDOVER_SKIPS_V188.insertion), ...STORY_ENDING_CHAPTERS_V188, 'act5-last-run', 'act5-depot-queen'])
+  // V-7d / V-7e (2026-11-29): QZ-17 (aft quay), S2 (aft airlock) and 3.1 (plateau) offer a second site
+  // (scripts/verify-owner-decisions-20261129b-v188.mjs); QZ-17 keeps its own approach cinematic.
+  for (const id of [...Object.keys(DROPSHIP_HANDOVER_SKIPS_V188.insertion), ...STORY_ENDING_CHAPTERS_V188, 'act5-last-run', 'act5-depot-queen'].filter(id => id !== 'special-narrative-qz17'))
     assert.equal(offered(id), 0, id);
-  assert.equal(CAMPAIGNS.filter(c => /^special-/.test(c.id)).every(c => offered(c.id) === 0), true);
-  assert.ok(landingSingleSiteReasonV188('special-narrative-qz17', 'en'));
+  assert.equal(CAMPAIGNS.filter(c => /^special-/.test(c.id) && c.id !== 'special-narrative-qz17').every(c => offered(c.id) === 0), true);
+  assert.deepEqual(landingSiteCatalogueV188(campaignOf('special-narrative-qz17')).map(site => site.id), ['amarrage', 'sas-arriere']);
+  assert.deepEqual(landingSiteCatalogueV188(campaignOf('station-s2')).map(site => site.id), ['amarrage', 'sas-arriere']);
+  assert.deepEqual(landingSiteCatalogueV188(campaignOf('queens-3-1-peau')).map(site => site.id), ['vallee', 'plateau']);
   // Ceto: the reef predator of the tidal basin sits under the plateau.
   assert.equal(CAMPAIGNS.filter(c => c.worldId === 'world-10-ceto').every(c => !landingSiteCatalogueV188(c).some(site => site.id === 'plateau')), true);
   assert.deepEqual(Object.keys(LANDING_SINGLE_SITE_REASONS_V188).filter(id => !campaignOf(id)), [], 'every reason names a mission of the catalogue');

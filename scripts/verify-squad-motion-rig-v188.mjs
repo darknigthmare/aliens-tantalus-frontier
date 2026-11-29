@@ -436,3 +436,14 @@ test('Q-M7 / Q-M8: Sanaa Doyle holds the M56 at the hip on its harness slot; the
   }
   for (const member of squad(subject)) if (member.squadRigVisualV188) assert.ok(member.squadRigVisualV188.reachError < 1e-6, `${member.crewId}: hands on their contacts`);
 });
+
+test('Q-M9: Sanaa Doyle, holding the M56, wears the smartgun sight over her painted head; the pistol mates do not; switch off draws neither', async () => {
+  const subject = squadFixture({ crew: HELD_CREW() });
+  await drive(subject, [[.6, []]]);
+  const byCrew = new Map(squad(subject).map(member => [member.crewId, member]));
+  assert.equal(byCrew.get('crew-07-sanaa-doyle').squadRigVisualV188?.headSightV188, 'weapon.m56-smartgun.head-sight.v188');
+  for (const crewId of ['crew-05-bishop-9', 'crew-03-idris-kwan']) assert.equal(byCrew.get(crewId).squadRigVisualV188?.headSightV188, undefined, crewId);
+  const off = squadFixture({ enabled: false, crew: HELD_CREW() });
+  await drive(off, [[.6, []]]);
+  for (const member of squad(off)) assert.equal(member.squadRigVisualV188 ?? null, null, `${member.crewId}: the old path, no rig and no sight`);
+});

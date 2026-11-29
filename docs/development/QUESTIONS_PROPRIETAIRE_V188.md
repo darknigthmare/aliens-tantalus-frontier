@@ -1517,3 +1517,29 @@ Questions ouvertes issues de ces décisions :
 - **LD-6 [FIDÉLITÉ].** Aucune caste nommée « Crawler » n'a été trouvée dans les sources citées par le projet ; le comportement est adapté des conduits d'*Alien* (1979), du plafond d'*Aliens* (1986) et du Lurker d'*Aliens: Colonial Marines* (2013). **A.** Garder « Rampant » comme caste du projet. **(Recommandé)** **B.** Désigner une source précise (œuvre, page ou plan) pour la documenter.
 - **LD-7 [PRODUCTION].** Admission du « Rampant » : une créature par apparition de conduit, de grotte ou de ruche des missions génériques, une sur cinq dans la horde. **A.** Garder. **(Recommandé)** **B.** L'admettre aussi dans les chapitres de la colonie et de la station (rencontres écrites à revoir).
 - **Q-M9 [PRODUCTION].** Le viseur de tête du smartgunner (*Aliens*, 1986) n'est pas dessiné. **A.** L'ajouter à l'emplacement du harnais. **B.** Le laisser à l'art définitif.
+
+## Décisions du propriétaire du 2026-11-29 (second tour) : MD-4, MD-5, MC-1b, V-7d, V-7e, R1-a, LD-6, LD-7, Q-M9 — appliquées
+
+Valeurs **[PROPOSÉ]**, réglables sans nouvelle décision. Détail : bible §56.25. Suite : `scripts/verify-owner-decisions-20261129b-v188.mjs` (13 tests) ; Sanaa : `scripts/verify-squad-motion-rig-v188.mjs` (test Q-M9) ; QA Chromium : `scripts/qa-owner-decisions-20261129b-v188.mjs` (lanceur de développement, touches réelles ; entrées `main-aftermath-act4-drain`, `voyage-landing-qz17`, `voyage-landing-s2`, `voyage-landing-peau`, `main-echo9-reserve`, `main-smartgun-hub`, `main-smartgun-mission`).
+
+| Question | Réponse | Appliqué |
+| --- | --- | --- |
+| MD-4 | B, en plus de la sortie à moitié faite | Arrivée en surface par le fossé (approche par le fossé) ou par l'échelle industrielle (approche par la clôture) quand la sortie repérée est prise ; zone sûre 900 px, 4 s de grâce, checkpoint « surface » à l'arrivée, reprise. **Interprétation :** Delta (le point de pose refusé) et Kappa (l'extraction) ne bougent pas ; c'est le point où l'escouade sort en surface qui change |
+| MD-5 | Conseil **et** audience | Huitième pièce `written-order` (« Ordre écrit de l'équipe de récupération ») ; manche « Mandat de l'équipe de récupération, article 2 » ; seuil de Vega 50 gardé. Règle « ≥ 5 pièces » : nécessaire et suffisante, vérifiée sur les 256 combinaisons. Le signataire reste établi à 6 pièces (6 sur 8) |
+| MC-1b | Renommer | 206 noms d'échos, couche d'affichage ; jamais un nom d'annexe ; ordre de repli : autre variante, autre biome, titres génériques |
+| V-7d | Entrée arrière | Le quatrième accès (conduit de maintenance) répond en forçage manuel ; CIN-10 et le tableau disent « à distance » ; accès, passage, arrivée, aller-retour, reprise vérifiés |
+| V-7e | Faire 3.1 et S2 | 3.1 par le plateau (une membrane de moins, atterrissage bruyant) ; S2 par le sas arrière (disjoncteurs réordonnés côté arrière, mêmes clés de sauvegarde) |
+| R1-a | Ne compter que la réserve | « N affectés · M disponibles en réserve » |
+| LD-6 | Chercher une source | Aucune trouvée (voir §56.25) : « Rampant » reste une caste du projet, marquée au bestiaire ; le Prowler de *Fireteam Elite* est cité comme comportement voisin, sans équivalence |
+| LD-7 | B (colonie et station) | Apparitions ambiantes **ajoutées** dans C1-C4 et S1-S4 (rencontres écrites inchangées) |
+| Q-M9 | A | Viseur de tête (primitives Canvas, emplacement `weapon.m56-smartgun.head-sight.v188`) |
+
+`LANDING_SINGLE_SITE_REASONS_V188` : les raisons de QZ-17, 3.1 et S2 sont retirées (ils offrent deux sites). Gardent un site : C2, C4, S1, S3, 2.2, 2.4, 2.5, 3.2.
+
+Questions ouvertes issues de ces décisions :
+
+- **MD-4b [NIVEAUX].** Faut-il aussi déplacer Delta (le point de pose refusé) selon l'approche ? Aujourd'hui seul le point de sortie en surface change.
+- **LD-7b [ÉQUILIBRAGE].** Deux Rampants ambiants par mission (60 s puis 90 s) : garder, ou relier au registre (Horreur moins, Action plus) ?
+- **V-7d-b [RÉCIT].** Arrivée par le quai arrière : jouer une variante de CIN-10 (Rook indique le conduit) ou garder la cinématique commune ?
+- **Q-M9-b [PRÉSENTATION].** Au hub, viseur relevé seulement si le M56 est l'arme équipée : l'afficher aussi pour Sanaa à bord quand elle sera dessinée sur le rig du hub ?
+

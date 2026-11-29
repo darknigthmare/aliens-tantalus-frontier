@@ -472,7 +472,7 @@ test('epilogue reflects CASSIUS, the colony, crew trust, the dossier, the locker
   toEnding(kept, 'transmit', { bridge: 'freight' });
   finishAct5EndingV188(kept);
   const facts = Object.fromEntries(act5EpilogueV188(kept, 'en').map(fact => [fact.id, fact.text]));
-  assert.match(facts.cassius, /the living first/); assert.match(facts.dossier, /6\/7/); assert.match(facts.dossier, /badge signer is established/);
+  assert.match(facts.cassius, /the living first/); assert.match(facts.dossier, /6\/8/); assert.match(facts.dossier, /badge signer is established/);
   assert.match(facts.locker, /RETURN CONFIRMED/); assert.match(facts.creature, /captured creature/); assert.match(facts['echo-9'], /No message stays on hold/);
   assert.equal(act5RollCallV188(kept), 4 + 4, 'M577 colonists (1 container: 4 seats) + the 4 late colonists; the quay civilians count only after P-3');
   const erased = threshold({ cassius: 'erase', outcome: 'destroyed' });

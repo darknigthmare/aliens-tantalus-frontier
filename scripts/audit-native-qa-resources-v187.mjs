@@ -40,7 +40,7 @@ export const MAIN_TANTALUS_MERGE_SUCCESSORS_20261129 = freeze({
   },
   "package.json": {
     "previousSha256": "d73ce1f5f3975b9c955a3a6e0f279292a87e6a2aa2291180fe4f6f2589eb8138",
-    "currentSha256": "898ab7ff2cd9117955c11a04050401fd9939ad2a5529a64526168cb20bf20a53"
+    "currentSha256": "0a5e968ed9dfd3b4caba9777648fd42812c181f000532fcdb9d74f7d8c479d2c"
   },
   "scripts/build.mjs": {
     "previousSha256": "23eab088c81322baf5c38ed4f7f5b88042f074be94581b98d6c5594c4049477d",
@@ -60,11 +60,11 @@ export const MAIN_TANTALUS_MERGE_SUCCESSORS_20261129 = freeze({
   },
   "scripts/verify-public-release-v86.mjs": {
     "previousSha256": "f75cc95db720260543bef901af26e55508423193b5e8d3c1ebb96f3184e79aff",
-    "currentSha256": "536277e2a8905c864c377f44227cc061d3689730ccd56cfcaa5c94fb5f929d54"
+    "currentSha256": "7a6e92d38baed3a790793be8ae7cea923eb7fd7125c0878ba58a630243cb7f23"
   },
   "src/app.js": {
     "previousSha256": "8f859ac837d454311b5a2b5bfe9e18d7382f6b00a0a581df27eaaf4aa09b8eb4",
-    "currentSha256": "f28308b4ef6798fdc32277f01670f1014eacf11798d4394c314205d12aba0f1d"
+    "currentSha256": "cd240c73c9120912af2de8e1a6fe3eb12c7ad393feac00883450c4c428b30d27"
   },
   "src/title-screen-v61.js": {
     "previousSha256": "1f6d9c2e3851ae038acab2fbbaaba287d4734ebdeafa01b1068b402a572a2347",

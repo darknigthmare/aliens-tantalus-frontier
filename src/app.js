@@ -7,6 +7,8 @@ import { jumpRouteTextV188, applyJumpTravelTimeV188, jumpArrivalTextV188, infest
 import { createVoyageUiV188 } from './voyage-ui-v188.js';
 import { voyageInTransitV188, voyagePendingV188, ageingLineV188, selectedLandingSiteV188 } from './voyage-v188.js';
 import { landingSiteRuntimeV188 } from './landing-sites-v188.js';
+import { resolveHeldWeaponProfileV125 } from './held-weapon-profiles-v125.js';
+import { smartgunHeadSightProfileV188 } from './held-grip-styles-v188.js';
 import { withHubVoyageV188 } from './hub-voyage-v188.js';
 import { deliverTravelMessagesV188, travelMessagesListV188, travelArrivalNoticeV188, TRAVEL_MESSAGES_TEXT_V188, pushCampaignTravelMessageV188 } from './travel-messages-v188.js';
 // V188 spec 011: « La Saison des Reines », first side campaign (call, travel, the three arcs, choices, debriefs, the seized egg's crisis).
@@ -989,6 +991,8 @@ function showView(name) {
     hubOwnerV84 = currentOwnerV84();
     hubEngine.playerCostumeIdV119 = saveSystem.data.player.costumeId;
     hubEngine.playerAppearanceV126 = normalizePlayerAppearanceV126(saveSystem.data.player.appearanceV126);
+    // Q-M9 (2026-11-29): the smartgun sight is worn aboard when the equipped weapon is the M56 (any finish).
+    hubEngine.playerSmartgunSightV188 = hubSmartgunSightV188(saveSystem.data.player.weaponIds);
     if (!(standaloneContext === 'forge-playtest' && forgePlaytest?.kind === 'ship' && hubEngine.forgeSessionV141)) {
       // Interlude alert: the saved crisis must be the deck-2 quarantine one before the hub spawns it.
       if (!standaloneContext && ownsTimelineV84(hubOwnerV84)) {
@@ -1946,6 +1950,11 @@ function renderCrewQuestsPanelV188() {
 // V188 owner decision MC-1 (2026-11-29): the 206 former original archives read their annex name (display layer, ids and catalogue untouched).
 bindAnnexMissionNamesV188(CAMPAIGNS, WORLDS);
 const annexNameV188 = campaign => annexMissionNameV188(campaign, document.documentElement.lang);
+/** Q-M9: the equipped weapon (last of the loadout, as the operation brief reads it) is an M56 on its harness. */
+function hubSmartgunSightV188(weaponIds) {
+  const weapon = WEAPONS.find((entry) => entry.id === (Array.isArray(weaponIds) ? weaponIds.at(-1) : null));
+  try { return Boolean(weapon && smartgunHeadSightProfileV188(resolveHeldWeaponProfileV125(weapon))); } catch { return false; }
+}
 function missionNameV188(campaign) {
   const annex = annexNameV188(campaign); if (annex) return annex;
   const name = campaign?.name || '';
@@ -5527,6 +5536,7 @@ function launchForgeShipPlaytestV157(project, { reveal = true } = {}) {
   hubEngine.stop(false);
   hubEngine.playerCostumeIdV119 = sandbox.player.costumeId;
   hubEngine.playerAppearanceV126 = normalizePlayerAppearanceV126(sandbox.player.appearanceV126);
+  hubEngine.playerSmartgunSightV188 = hubSmartgunSightV188(sandbox.player.weaponIds);
   hubEngine.start(forgePlaytest.hubState, {
     editorProject: project, forgeJourneyV141: true,
     routineContextV62: getHubRoutineContextV62(sandbox)

@@ -23,6 +23,7 @@ const campaignOf = id => CAMPAIGNS.find(entry => entry.id === id);
 const worldOf = campaign => WORLDS.find(world => world.id === campaign.worldId);
 const feetX = actor => actor.x + actor.w / 2;
 const SAVE = { stationV188: { introHeard: true, cassius: 'rewrite', scenesSeen: [] }, colonyMissionsV188: { grue: null } };
+const SECOND_ROUND = Object.freeze(['special-narrative-qz17', 'queens-3-1-peau', 'station-s2']);
 const ENTRIES = Object.freeze({ 'station-s4': Object.freeze({ site: 'sas-arriere', node: 'ship-extraction', entry: 'airlock' }),
   'queens-2-1-relais': Object.freeze({ site: 'aire', node: 'colony-extraction', entry: 'ramp' }) });
 
@@ -63,11 +64,12 @@ test('V-7b policy: S4 and 2.1 offer two sites with their own wording; every othe
     for (const site of sites) assert.ok(site.name.fr && site.name.en && site.note.fr && site.note.en, `${id}:${site.id}`);
     assert.equal(landingSingleSiteReasonV188(id), null, `${id}: no single-site reason any more`);
   }
-  for (const id of [...COLONY_LEVEL_IDS_V188, ...STATION_LEVEL_IDS_V188, ...QUEENS_LEVEL_IDS_V188, 'special-narrative-qz17'].filter(id => !['colony-c1', 'colony-c3', ...Object.keys(ENTRIES)].includes(id))) {
+  for (const id of [...COLONY_LEVEL_IDS_V188, ...STATION_LEVEL_IDS_V188, ...QUEENS_LEVEL_IDS_V188, 'special-narrative-qz17'].filter(id => !['colony-c1', 'colony-c3', ...Object.keys(ENTRIES), ...SECOND_ROUND].includes(id))) {
     assert.equal(landingSiteCatalogueV188(campaignOf(id)).length, 0, id);
     assert.ok(LANDING_SINGLE_SITE_REASONS_V188[id]?.fr && LANDING_SINGLE_SITE_REASONS_V188[id]?.en, `${id}: reason`);
   }
-  assert.match(landingSingleSiteReasonV188('special-narrative-qz17'), /Quatre accès/);
+  // V-7d / V-7e (2026-11-29, scripts/verify-owner-decisions-20261129b-v188.mjs): QZ-17, 3.1 and S2 have a second site now.
+  for (const id of SECOND_ROUND) assert.equal(landingSingleSiteReasonV188(id), null, id);
 });
 
 test('V-7b S4 by the aft service airlock: arrival, docking collar, passage to the nest, phases, round trip to the quay, resume', async () => {

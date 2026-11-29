@@ -126,6 +126,16 @@ export function buildDevCatalogV188() {
     { sceneId: 'aftermath:command', keywords: 'suites aftermath md-1 conseil council' });
   main('main-aftermath-act4', L('Acte IV après « La route du dépôt » (sortie repérée)', 'Act IV after "The depot road" (scouted exit)'),
     mission('special-black-cocoon', { milestone: 'interlude', before: ['station-s2', 'colony-c2', 'colony-c3', 'story-route-depot'], choices: { added: { 'story-route-depot': { approach: 'fence' } } } }), { sceneId: 'mission:special-black-cocoon#aftermath', keywords: 'suites aftermath md-1' });
+  // Owner decision MD-4 (2026-11-29): the surface arrival moves with the approach (drain → the ditch; fence above → the ladder).
+  main('main-aftermath-act4-drain', L('Acte IV après « La route du dépôt » par le fossé (arrivée par le fossé)', 'Act IV after "The depot road" through the ditch (arrival by the ditch)'),
+    mission('special-black-cocoon', { milestone: 'interlude', before: ['station-s2', 'colony-c2', 'colony-c3', 'story-route-depot'], choices: { added: { 'story-route-depot': { approach: 'drain' } } } }), { sceneId: 'mission:special-black-cocoon#aftermath-drain', keywords: 'suites aftermath md-4 fossé ditch' });
+  // Owner decision Q-M9 (2026-11-29): the smartgun sight, the M56 equipped (hub: raised; mission: lowered).
+  main('main-smartgun-hub', L('Tantalus · M56 Smartgun équipé (viseur de tête)', 'Tantalus · M56 Smartgun equipped (head sight)'),
+    { kind: 'hub', milestone: 'act2', weaponId: 'weapon-005-m56-smartgun', hub: { deck: 0, roomId: 'cryo-bay', positionX: 3900, facing: 1 } }, { sceneId: 'smartgun:hub', keywords: 'q-m9 smartgun viseur sight' });
+  main('main-smartgun-mission', L('Acte II · QZ-18 avec le M56 Smartgun (viseur de tête)', 'Act II · QZ-18 with the M56 Smartgun (head sight)'),
+    mission('special-archive-relay', { weaponId: 'weapon-005-m56-smartgun' }), { sceneId: 'mission:special-archive-relay#smartgun', keywords: 'q-m9 smartgun viseur sight' });
+  // Owner decision R1-a (2026-11-29): the Echo-9 strip counts the reserve as « disponibles ».
+  main('main-echo9-reserve', L('Echo-9 · effectifs (affectés et réserve)', 'Echo-9 · personnel (assigned and reserve)'), { kind: 'view', view: 'crew', milestone: 'act2' }, { sceneId: 'view:crew#reserve', keywords: 'r1-a echo-9 réserve reserve' });
   main('main-aftermath-s4', L('S4 après « Le moyeu » (remise en pression amorcée)', 'S4 after "The hub" (repressurisation primed)'),
     mission('station-s4', { milestone: 'act2', before: ['station-s1', 'station-s2', 'station-s3', 'story-moyeu'] }), { sceneId: 'mission:station-s4#aftermath', keywords: 'suites aftermath md-1' });
   main('main-aftermath-locker', L('Casier ECHO-8 après « Le casier de Kessler »', 'ECHO-8 locker after "Kessler’s locker"'),
@@ -255,10 +265,15 @@ export function buildDevCatalogV188() {
     ['c1', 'colony-c1', 'aire', 'C1 « Tenir le port » · plate-forme d’évacuation', 'C1 “Hold the port” · evacuation platform'],
     // Owner decision V-7b (2026-11-29): the second, purpose-built entries of S4 and 2.1.
     ['s4', 'station-s4', 'sas-arriere', 'S4 « Le hub Asphodèle » · sas de service arrière', 'S4 “The Asphodèle hub” · aft service airlock'],
-    ['relais', 'queens-2-1-relais', 'aire', '2.1 « Relais Gorge-Seize » · plate-forme d’envol', '2.1 “Gorge-Seize relay” · flight platform']])
+    ['relais', 'queens-2-1-relais', 'aire', '2.1 « Relais Gorge-Seize » · plate-forme d’envol', '2.1 “Gorge-Seize relay” · flight platform'],
+    // Owner decisions V-7d and V-7e (2026-11-29): QZ-17 by the aft quay (the maintenance duct), 3.1 by the plateau, S2 by the aft airlock.
+    ['qz17', 'special-narrative-qz17', 'sas-arriere', 'QZ-17 « La cargaison fantôme » · quai arrière, conduit de maintenance', 'QZ-17 “The ghost cargo” · aft quay, maintenance duct'],
+    ['peau', 'queens-3-1-peau', 'plateau', '3.1 « Atterrissage sur la peau » · plateau exposé', '3.1 “Landing on the skin” · exposed plateau'],
+    ['s2', 'station-s2', 'sas-arriere', 'S2 « La voix de CASSIUS » · sas extérieur arrière', 'S2 “The voice of CASSIUS” · aft outer airlock']])
     add(`voyage-landing-${id}`, 'voyage', L(`Site d’atterrissage · ${fr}`, `Landing site · ${en}`),
       { ...mission(campaignId, id === 'c1' ? COLONY_RECIPE['colony-c1'] : id === 'contract' ? { milestone: 'act4', colonyTier: 'restored' } : id === 'planet' ? sideColonyRecipe(campaignId)
-        : id === 's4' ? { milestone: 'act2', before: STATION_BEFORE['station-s4'] } : id === 'relais' ? { ...QUEENS_ARC(2), queensBefore: [] } : { milestone: 'stations' }), landingSite: site },
+        : id === 's4' ? { milestone: 'act2', before: STATION_BEFORE['station-s4'] } : id === 'relais' ? { ...QUEENS_ARC(2), queensBefore: [] }
+          : id === 's2' ? { milestone: 'act2', before: STATION_BEFORE['station-s2'] } : id === 'qz17' ? { milestone: 'act2' } : id === 'peau' ? queensLevelRecipe('queens-3-1-peau') : { milestone: 'stations' }), landingSite: site },
       { sceneId: `mission:${campaignId}#site-${site}`, keywords: 'voyage atterrissage landing site orbite orbit' });
   // Shooting range
   add('range', 'range', L('Stand de tir (armes, équipement, escouade, cibles)', 'Shooting range (weapons, equipment, squad, targets)'),

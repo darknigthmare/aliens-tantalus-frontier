@@ -42,6 +42,10 @@ Années des œuvres : §21.3 de la bible pour celles qui y figurent ; *Alien: Co
 
 Code : `src/annex-mission-names-v188.js` ; suite : `scripts/verify-annex-names-v188.mjs`. Les 206 `pair-NNN-mire` (classe `annex-archive`) sont renommés **à l'affichage** (couche par identifiant ; la déclaration du catalogue, épinglée par le reçu Fiorina, et les sauvegardes ne changent pas). Nom = lieu (monde porteur sans suffixe de site, et un site de son premier biome) · titre selon l'objectif (16 types, trois variantes, choix par empreinte stable de l'identifiant) · époque mesurée depuis 2204 (« 82 ans après », « 177 ans avant », rien pour une œuvre non datée). FR et EN, 206 noms uniques, aucun titre d'œuvre, de scène ni de personnage. Exemples : `pair-001-mire` « USCSS Nostromo · Personne ne répond à l'anneau extérieur, 82 ans après » ; `pair-171-mire` « Fiorina 161 · Le confinement de la fonderie, 25 ans après » ; `pair-018-mire` « New Galveston · Les filtres de la fonderie ». Lu par les cartes d'opération, la liste du Commandement, le plan d'opération, le titre de mission et le journal stratégique. Les échos `pair-NNN-frontier` gardent leur nom (question MC-1b). Tous les noms sont **[PROPOSÉ]**.
 
+## Noms des échos (décision MC-1b du 2026-11-29)
+
+Même couche et même code que les annexes (`buildEchoMissionNamesV188`, `src/annex-mission-names-v188.js`) : les 206 `pair-NNN-frontier` (« <monde> — Écho NNN » au catalogue, déclaration inchangée) s'affichent sous un nom propre FR/EN formé du **lieu** (leur monde porteur et un site de son biome), du **type** (l'objectif) et de l'**époque** (l'œuvre dont ils sont l'écho, mesurée depuis 2204). Les noms d'annexes sont construits d'abord et ne bougent pas ; un écho dont la variante est prise passe à la suivante, puis au second biome, puis aux titres génériques (« L'opération … »). 206 noms uniques, jamais identiques à un nom d'annexe ; suite : `scripts/verify-owner-decisions-20261129b-v188.mjs`.
+
 ## Tableau
 
 | Classe | Missions | Jouée dans |

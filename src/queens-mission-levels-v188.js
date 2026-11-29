@@ -57,7 +57,9 @@ export const QUEENS_LEVEL_RULES_V188 = Object.freeze({
     squadSoftSeconds: 6, convoyBurrowers: 2, squadBurrowers: 1 }),
   eyrie: Object.freeze({ pulses: 2, gustEvery: 14, gustWarn: 2, gustSeconds: 3, gustPush: 150, fallDamage: 20, fallDrop: 90, diveSeconds: 1.6, diveHeight: 300, diveRun: 260 }),
   noise: Object.freeze({ max: 100, shot: 14, shotRadius: 780, runPerSecond: 7, runSpeed: 150, cutPerSecond: 6, membrane: 25, quietAfter: 1.5, decayPerSecond: 5,
-    caveGain: .4, interiorGain: .7, stir: 40, wake: 70, alert: 100, rearm: 15, alertSeconds: 20, alertWaveEvery: 8, spawnEvery: 1.2 })
+    caveGain: .4, interiorGain: .7, stir: 40, wake: 70, alert: 100, rearm: 15, alertSeconds: 20, alertWaveEvery: 8, spawnEvery: 1.2,
+    // Owner decision V-7e (2026-11-29): 3.1 by the exposed plateau — a noisy landing on the crust (above the stir threshold).
+    plateauLanding: 45 })
 });
 const R = QUEENS_LEVEL_RULES_V188;
 const SOURCES = Object.freeze({ drone: 'enemy-004-drone-big-chap', crusher: 'enemy-009-crusher', burster: 'enemy-016-burster', runner: 'enemy-006-runner',
@@ -173,6 +175,7 @@ export const QUEENS_LEVEL_TEXT_V188 = Object.freeze({
   // 3.1 / 3.2
   skinStart: t('La croûte respire. Tout bruit réveille la ruche : avancer accroupi, ne pas tirer.', 'The crust breathes. Any noise wakes the hive: move crouched, do not fire.'),
   membrane: t('Une membrane résonne sous vos pas.', 'A membrane rings under your steps.'),
+  plateauLanding: t('Le dropship s’est posé sur le plateau : la croûte a résonné sous les patins.', 'The dropship set down on the plateau: the crust rang under the skids.'),
   noiseStir: t('La croûte frémit.', 'The crust stirs.'), noiseWake: t('La ruche s’éveille.', 'The hive is waking.'),
   noiseAlert: t('ALERTE PLANÉTAIRE. La ruche converge.', 'PLANETARY ALERT. The hive converges.'), noiseCalm: t('La ruche se rendort.', 'The hive goes back to sleep.'),
   markerDone: t('Balise de relevé de la compagnie : « BASE OMBELLE · 1,4 KM ». L’écoutille est plus loin, sous la résine.', 'Company survey marker: "OMBELLE BASE · 1.4 KM". The hatch is further on, under the resin.'),
@@ -328,6 +331,15 @@ export function withQueensMissionLevelsV188(Base) {
         this.queensLevelV188.snapshot = { phase: 0, progress: clone(progress) };
         this.syncQueensDoorsV188();
         this.queensMessageV188(TX(FIRST_LINE[campaignId]), 6);
+        // V-7e: landed on the exposed plateau (planet-surface-b), the squad skips the first membrane of the valley route
+        // but the landing itself rings the crust: the noise starts over the stir threshold (one drone climbs out, behind
+        // the 900 px safe zone, held by the 4 s grace). Not on a resume (the saved noise is not replayed).
+        if (campaignId === 'queens-3-1-peau' && this.landingSiteV188?.siteId === 'plateau' && this.queensLevelV188.noise) {
+          this.addQueensNoiseV188(R.noise.plateauLanding, 'landing');
+          this.queensLevelV188.plateauLandingV188 = true;
+          this.queensMessageV188(TX('plateauLanding'), 5, { after: true });
+          this.onEvent?.({ type: 'queens-plateau-landing-v188', noise: R.noise.plateauLanding });
+        }
       }
       this.onEvent?.({ type: 'queens-level-ready-v188', campaignId, phase: this.queensPhaseIdV188() });
       return result;

@@ -49,7 +49,7 @@ test('scale, art slot and references: half the warrior (59 / 118 px), a named Ca
   assert.equal(CRAWLER_ART_SLOT_V188, 'enemy.crawler.body.v188'); assert.equal(CRAWLER_CASTE_V188.art.status, 'awaiting-final-art');
   const source = read('src/crawler-caste-v188.js');
   for (const word of ['documented:', 'adapted by the project [PROPOSÉ]', 'to define:', 'never a 1:1 claim']) assert.ok(source.includes(word), word);
-  assert.deepEqual(CRAWLER_CATALOG_ENTRY_V188.referencesV188.map(entry => entry.work), ['Alien (1979)', 'Aliens (1986)', 'Aliens: Colonial Marines (2013)']);
+  assert.deepEqual(CRAWLER_CATALOG_ENTRY_V188.referencesV188.map(entry => entry.work), ['Alien (1979)', 'Aliens (1986)', 'Aliens: Colonial Marines (2013)', 'Aliens: Fireteam Elite (2021)']);
   assert.doesNotMatch(source, /1:1 (fidelity|exact)|canon exact/i);
 });
 

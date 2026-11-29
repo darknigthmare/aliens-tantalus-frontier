@@ -41,7 +41,7 @@
 //   the power routing (two feeds for three circuits), the seal countdown of S3;
 // - to define: final art of the placeholder slots (station-level-art-v188.js), voices of
 //   CASSIUS and Idris Kwan.
-import { stationLevelPlacesV188 } from './station-level-places-v188.js';
+import { stationLevelPlacesV188, stationS2RearPlacesV188 } from './station-level-places-v188.js';
 import { drawStationLevelSlotV188, STATION_LEVEL_REUSED_PNGS_V188 } from './station-level-art-v188.js';
 import { normalizeStationV188, stationGrueAtDockV188, recordStationS1SalvagersV188 } from './station-asphodele-v188.js';
 import { asphodeleMissionLayoutV188, drawAsphodeleMissionSlotV188, drawAsphodeleHazardBandV188, ASPHODELE_MISSION_SLOT_IDS_V188 } from './asphodele-mission-dressing-v188.js';
@@ -145,6 +145,10 @@ export const STATION_LEVEL_TEXT_V188 = Object.freeze({
   s2Start: t('Idris Kwan (radio) : « Trois disjoncteurs de secteur, puis le réacteur. Je vous guide. »', 'Idris Kwan (radio): "Three sector breakers, then the reactor. I’ll guide you."'),
   breakerOne: t('Kwan : « Un secteur en ligne. Les deux autres : galerie de l’anneau et passerelle de coque, au-dessus des quais. »', 'Kwan: "One sector online. The other two: the ring gallery and the hull walkway, above the docks."'),
   breakerTwo: t('Kwan : « Deux secteurs en ligne. Plus qu’un. »', 'Kwan: "Two sectors online. One left."'),
+  // Owner decision V-7e (2026-11-29): S2 by the aft airlock, the breakers of that side.
+  s2StartRear: t('Idris Kwan (radio) : « Vous êtes à l’arrière. Les disjoncteurs de ce côté : pont arrière, habitation, pont de contrôle. Puis le réacteur. »', 'Idris Kwan (radio): "You are aft. The breakers on this side: aft deck, habitation, control deck. Then the reactor."'),
+  breakerOneRear: t('Kwan : « Un secteur en ligne. Les deux autres : l’habitation et le pont de contrôle, au-dessus de vous. »', 'Kwan: "One sector online. The other two: habitation and the control deck, above you."'),
+  breakersDoneRear: t('Kwan : « Trois secteurs en ligne. Le réacteur est au milieu de la station : allez-y. »', 'Kwan: "Three sectors online. The reactor is amidships: go."'),
   breakersDone: t('Kwan : « Trois secteurs en ligne. La cloison de l’anneau est déverrouillée : direction le réacteur. »', 'Kwan: "Three sectors online. The ring bulkhead is unlocked: head for the reactor."'),
   reactorDone: t('Réacteur relancé, air en circulation. CASSIUS se réveille au pont de contrôle.', 'Reactor restarted, air circulating. CASSIUS wakes on the control deck.'),
   hearingOpen: t('L’interrogatoire de CASSIUS commence : lui opposer les pièces du dossier QZ17, ou se taire.', 'The interrogation of CASSIUS begins: confront it with the pieces of the QZ17 file, or stay silent.'),
@@ -263,8 +267,11 @@ export function withStationMissionLevelsV188(Base) {
       const result = super.start(options);
       const campaignId = options.campaign?.id || null;
       if (!isStationLevelCampaignV188(campaignId) || !this.missionLevelRuntime || this.editorMode) return result;
-      const places = stationLevelPlacesV188(this, campaignId);
-      if (!places?.doors?.dock || !places.doors.cargo || !places.doors.aft) return result;
+      const basePlaces = stationLevelPlacesV188(this, campaignId);
+      if (!basePlaces?.doors?.dock || !basePlaces.doors.cargo || !basePlaces.doors.aft) return result;
+      // V-7e (2026-11-29): S2 entered by the aft airlock reorders its breakers on that side (same save keys).
+      const rear = campaignId === 'station-s2' && this.landingSiteV188?.siteId === 'sas-arriere';
+      const places = rear ? stationS2RearPlacesV188(basePlaces) : basePlaces;
       const save = options.narrativeArchiveSave || null;
       const progress = initialProgress(campaignId, places);
       this.stationLevelV188 = { schema: 188, campaignId, places, phase: 0, progress, snapshot: null, checkpointId: null,
@@ -280,7 +287,7 @@ export function withStationMissionLevelsV188(Base) {
       } else {
         this.stationLevelV188.snapshot = { phase: 0, progress: clone(progress) };
         this.syncStationDoorsV188();
-        const first = { 'station-s1': 's1Start', 'station-s2': 's2Start', 'station-s4': 's4Start' }[campaignId];
+        const first = { 'station-s1': 's1Start', 'station-s2': places.rearV188 ? 's2StartRear' : 's2Start', 'station-s4': 's4Start' }[campaignId];
         if (first) this.stationMessageV188(TX(first), 6);
       }
       // Owner decision MD-1 (2026-11-29), outcome (b): « Le moyeu » primed the repressurisation at CASSIUS's core:
@@ -385,7 +392,7 @@ export function withStationMissionLevelsV188(Base) {
         case 'station-s1:ring': return [x.dockDoor + 80, decks.low];
         case 'station-s1:control': return [x.cargoDoor + 90, decks.low];
         case 'station-s1:extract': return [p.console.x - 70, decks.top];
-        case 'station-s2:reactor': return [x.cargoDoor + 90, decks.low];
+        case 'station-s2:reactor': return p.rearV188 ? [p.reactor.x + 160, decks.low] : [x.cargoDoor + 90, decks.low];
         case 'station-s2:cassius': return [p.reactor.x - 90, decks.low];
         case 'station-s2:extract': return [p.cassius.x - 90, decks.top];
         case 'station-s3:lab': return [x.dockDoor + 80, decks.low];
@@ -517,7 +524,7 @@ export function withStationMissionLevelsV188(Base) {
         return phase === 'extract' ? { key: 'extract', total: 2, maxAlive: 2, interval: 12, first: 5, side: 'west', y: decks.low } : null;
       }
       if (id === 'station-s2') {
-        if (phase === 'sectors') return { key: 'sectors', total: 2, maxAlive: 1, interval: 20, first: 15, side: 'east', y: decks.low };
+        if (phase === 'sectors') return { key: 'sectors', total: 2, maxAlive: 1, interval: 20, first: 15, side: level.places.rearV188 ? 'west' : 'east', y: decks.low };
         if (phase === 'cassius') return { key: 'wake', total: 3, maxAlive: 3, interval: 1.5, first: 1, side: 'east', y: decks.low, scripted: true };
         return phase === 'extract' ? { key: 'extract', total: 3, maxAlive: 2, interval: 8, first: 6, side: 'west', y: decks.low } : null;
       }
@@ -813,7 +820,7 @@ export function withStationMissionLevelsV188(Base) {
       if (key.startsWith('breaker:')) {
         const id = key.split(':')[1]; pr.breakers[id] = true;
         const count = Object.values(pr.breakers).filter(Boolean).length;
-        done(TX(['breakerOne', 'breakerTwo', 'breakersDone'][Math.min(3, count) - 1]), 5);
+        done(TX((level.places.rearV188 ? ['breakerOneRear', 'breakerTwo', 'breakersDoneRear'] : ['breakerOne', 'breakerTwo', 'breakersDone'])[Math.min(3, count) - 1]), 5);
         if (count >= 3) this.advanceStationPhaseV188();
         return true;
       }
