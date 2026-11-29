@@ -860,7 +860,7 @@ Les nouvelles missions ne réutilisent aucun identifiant existant et ne changent
 
 Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme au §28.
 
-#### `story-quai-nord` · Le quai nord (Horreur, ≈ 35 min) — [PARTIEL] V188 (couche jouable, non admise au catalogue des campagnes, §56.22)
+#### `story-quai-nord` · Le quai nord (Horreur, ≈ 35 min) — [PARTIEL] V188 (couche jouable, admise au catalogue le 2026-11-28 : liste, verrou, lancement, issue ; §56.22-§56.23)
 
 **Placement :** après l'Acte II, avant C2. **Donneur :** Asha Mbaye, qui a lu le message libéré (CIN-20).
 
@@ -874,7 +874,7 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 **Ancrage Alien :** ceux qu'une priorité de fret a laissés derrière.
 **Besoins :** décor du quai nord (dalle, abris, chambre froide) [À CRÉER] ; drones [PRÉSENT] ; civière, inscriptions à la craie, porte blindée [À CRÉER] ; CIN-21 [À CRÉER].
 
-#### `story-route-depot` · La route du dépôt (Tension, ≈ 35 min)
+#### `story-route-depot` · La route du dépôt (Tension, ≈ 35 min) — [PARTIEL] V188 (couche jouable, §56.23)
 
 **Placement :** après C3, avant l'Acte IV. **Donneur :** Inez Harlow, qui veut savoir où mène la destination absente du bon (Acte I).
 
@@ -887,7 +887,7 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 **Ancrage Alien :** une installation de la compagnie qui n'existe sur aucune carte.
 **Besoins :** extérieur de surface pluvieux, clôture, bornes, ventilations [À CRÉER] ; drones [PRÉSENT] ; effet de dégradation de caméra casque [À CRÉER, partagé avec CIN-50].
 
-#### `story-moyeu` · Le moyeu (Horreur, ≈ 35 min)
+#### `story-moyeu` · Le moyeu (Horreur, ≈ 35 min) — [PARTIEL] V188 (couche jouable, gravité variable limitée à cette mission, §56.23)
 
 **Placement :** entre S3 et S4. **Donneur :** Idris Kwan, à la radio.
 
@@ -900,7 +900,7 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 **Ancrage Alien :** station tournante, IA de gestion, le détecteur qui ment.
 **Besoins :** rayon, échelle, moyeu en gravité faible [À CRÉER] ; mécanique de gravité variable [À CRÉER] ; débris flottants (VFX) [À CRÉER] ; CIN-73 [À CRÉER].
 
-#### `story-recuperation` · L'atterrissage (Tension, ≈ 35 min)
+#### `story-recuperation` · L'atterrissage (Tension, ≈ 35 min) — [PARTIEL] V188 (couche jouable, observation sans être vu, §56.23)
 
 **Placement :** début de l'Acte V, avant le conseil de guerre. **Donneur :** Mara Vega.
 
@@ -926,7 +926,9 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 | `station-a-anneau` | Si le pacte de l'anneau est conclu. Coupure d'énergie sur le marché ; défendre les étals et les récupérateurs jusqu'au retour du courant (`hold the extraction zone`). | Commerce de Grue + | Marché de l'anneau (§42.2) [À CRÉER] |
 | `station-a-sas` | Un sas extérieur se cycle seul la nuit. Trouver ce qui l'actionne : un câble rongé, puis un nid dans la gaine (`navigate the vent network`). | Sécurité de la station + | Sas extérieur [À CRÉER], gaine technique [À CRÉER] |
 
-**Cinématiques ajoutées :** CIN-21, CIN-59, CIN-73 (CIN-49 n'est pas nécessaire : `story-route-depot` enchaîne sur CIN-50). Elles suivent les contraintes du §10.
+**État V188 (2026-11-28) :** les huit annexes ci-dessus sont jouables en **[PARTIEL]** (couche commune `src/added-missions-runtime-v188.js`, §56.23) ; décors, PNJ et effets en primitives Canvas nommées, art à créer.
+
+**Cinématiques ajoutées :** CIN-21, CIN-59, CIN-73 (CIN-49 n'est pas nécessaire : `story-route-depot` enchaîne sur CIN-50). Elles suivent les contraintes du §10. **Non produites** (V188).
 
 ### 5.11 Acte V jouable, fins et épilogue — [PARTIEL] V188 (spec 006, 2026-11-15)
 
@@ -5371,9 +5373,9 @@ Issue enregistrée une fois (première réussite, pas au rejeu) : `storyCampaign
 
 **Traque de l'Interlude à bord (§5.4 étape 3) — [PARTIEL] V188.** Couche du hub `src/hub-interlude-hunt-v188.js`. La crise reste la crise du hub liée au pont 2 (décision du 2026-11-23). Sur ce pont et pendant cette crise seulement : coupure de courant (pont dans le noir, lampe) ; tableau de routage dans l'atelier, une voie à la fois — **lumières**, **caméras** (chaque menace signalée, relevé par salle), **cloisons** (fermées, elles retiennent les créatures ; seul le marine les ouvre en approchant) ; soudure d'une cloison (E maintenu **3 s**, **2** au plus, défaite en **2 s**) qui arrête marine et créatures et cède sous les griffes (**9 / s**) ; acide persistant à la mort d'une créature (**6 s**, **5 PV**, 6 flaques au plus). Les autres crises du hub ne changent pas. Limite : soudures et routage vivent dans la session (une reprise retrouve la crise et ses menaces, pas les soudures). La tentative de récupération de la créature capturée est jouée pendant C5 (ci-dessus), comme le prévoit le §5.7.1.
 
-**Mission ajoutée `story-quai-nord` « Le quai nord » (§5.10) — [PARTIEL] V188, non raccordée à la liste des opérations.** Couche `src/story-quai-nord-v188.js` (registre Horreur, gabarit `colony-multiroute` de l'Acte II ; la rue tient lieu de dalle du quai nord) : civière de 18:54 → noms à la craie sur la porte blindée → rétablir l'énergie du quai (E maintenu **8 s**) : le générateur fait du bruit (**12,5 % / s**, évènements de bruit de rayon **1 100 px** pour la perception des créatures) et attire les drones (un toutes les **4 s** pendant la remise en route, **9 s** ensuite, 3 à la fois) → la chambre froide s'ouvre : **4** survivants, un de moins par **90 s** au-delà de **5 min** → les ramener au dropship (une créature au contact en emporte un). Issue additive `storyCampaignV188.quaiNordV188.survivors` (0-4), ajoutée à l'appel de CIN-61 ; aucune pièce de dossier. Verrou : après l'Acte II. **Non raccordé** : l'entrée de campagne n'est pas admise dans `CAMPAIGNS`, dont le nombre (527, Fiorina en dernier) est épinglé par le reçu historique de `scripts/audit-tantalus-priorities-v188.mjs` ; l'admettre demande un successeur de reçu revu (question LC-3). Le verrou, le filtre de liste, l'option de lancement et l'enregistrement de l'issue sont déjà branchés dans `src/app.js` et s'activeront avec l'admission.
+**Mission ajoutée `story-quai-nord` « Le quai nord » (§5.10) — [PARTIEL] V188, non raccordée à la liste des opérations (raccordée le 2026-11-28 par le lien LC-3, §56.23).** Couche `src/story-quai-nord-v188.js` (registre Horreur, gabarit `colony-multiroute` de l'Acte II ; la rue tient lieu de dalle du quai nord) : civière de 18:54 → noms à la craie sur la porte blindée → rétablir l'énergie du quai (E maintenu **8 s**) : le générateur fait du bruit (**12,5 % / s**, évènements de bruit de rayon **1 100 px** pour la perception des créatures) et attire les drones (un toutes les **4 s** pendant la remise en route, **9 s** ensuite, 3 à la fois) → la chambre froide s'ouvre : **4** survivants, un de moins par **90 s** au-delà de **5 min** → les ramener au dropship (une créature au contact en emporte un). Issue additive `storyCampaignV188.quaiNordV188.survivors` (0-4), ajoutée à l'appel de CIN-61 ; aucune pièce de dossier. Verrou : après l'Acte II. **Non raccordé** : l'entrée de campagne n'est pas admise dans `CAMPAIGNS`, dont le nombre (527, Fiorina en dernier) est épinglé par le reçu historique de `scripts/audit-tantalus-priorities-v188.mjs` ; l'admettre demande un successeur de reçu revu (question LC-3). Le verrou, le filtre de liste, l'option de lancement et l'enregistrement de l'issue sont déjà branchés dans `src/app.js` et s'activeront avec l'admission.
 
-**Reste du §5.9-§5.10 (non construit).** `story-route-depot` (patrouille contournée par le fossé ou nettoyée dans le bruit, `story-depot-approach`), `story-moyeu` (gravité réduite par palier : aucune mécanique de gravité variable dans le moteur), `story-recuperation` (observation sans être vu, avantages du conseil de guerre), et les huit annexes (`colony-a-ecole`, `colony-a-pluie`, `colony-a-registre`, `colony-a-ferme`, `station-a-kessler`, `station-a-ivarsson`, `station-a-anneau`, `station-a-sas`) : même blocage d'admission au catalogue des campagnes, plus leurs mécaniques propres. Cinématiques CIN-21, CIN-59, CIN-73 non faites.
+**Reste du §5.9-§5.10 (non construit au lot C ; construit en [PARTIEL] le 2026-11-28, §56.23).** `story-route-depot` (patrouille contournée par le fossé ou nettoyée dans le bruit, `story-depot-approach`), `story-moyeu` (gravité réduite par palier : aucune mécanique de gravité variable dans le moteur), `story-recuperation` (observation sans être vu, avantages du conseil de guerre), et les huit annexes (`colony-a-ecole`, `colony-a-pluie`, `colony-a-registre`, `colony-a-ferme`, `station-a-kessler`, `station-a-ivarsson`, `station-a-anneau`, `station-a-sas`) : même blocage d'admission au catalogue des campagnes, plus leurs mécaniques propres. Cinématiques CIN-21, CIN-59, CIN-73 non faites.
 
 **Petits points du lot.** Fusées éclairantes : faites pour C5 (ci-dessus), pas d'objet d'inventaire. Perche de capture, capteurs sismiques et scanner de contamination : toujours l'effet générique (`live-restraint`, `deep-scan`) — non faits dans ce lot. Récupérateurs armés de S4 : décision du propriétaire, ils ne tirent pas ; inchangé.
 
@@ -5388,6 +5390,24 @@ Valeurs **[PROPOSÉ]**. Suite : `scripts/verify-lot-c-decisions-v188.mjs`.
 - **LC-3 (catalogue après Fiorina) → lien revu.** `scripts/audit-campaigns-after-fiorina-v188.mjs` vérifie chaque campagne ajoutée après Fiorina (empreinte exacte de sa déclaration, position, identité unique), puis rend au reçu historique Fiorina, inchangé, le préfixe exact de 527 lignes pour lequel il a été écrit. `story-quai-nord` et les missions du §5.9-§5.10 construites y sont admises (`src/added-missions-catalog-v188.js`).
 - **LC-4 (sauvegarde de la traque) → sauvegardée.** Le routage et les soudures (avec leur intégrité, arrondie) sont écrits dans la crise sauvegardée du hub (`hub.activeCrisis.interludeHuntV188`, champ additif) à chaque changement et retrouvés à la reprise ; la coupure n'est pas réannoncée. L'acide et une soudure en cours restent de la session.
 - **LC-5 (équipements) → effets propres** (`src/field-equipment-v188.js`, sur l'action V124 existante) : la **perche de capture** immobilise un facehugger ou une petite créature **10 s** (une créature plus grande garde la retenue générique de 8 s) ; les **capteurs sismiques** révèlent, à **1 600 px**, ce qui passe dans les conduits ou sous le sol et les pas lourds (castes lourdes, grandes statures), **12 s** ; le **scanner de contamination** marque à **900 px** les porteurs d'embryon (le porteur de C3, tout acteur marqué hôte) et les créatures contaminées (biologie pathogène). Marqueurs en primitives Canvas nommées (`field-marker-seismic`, `field-marker-carrier`), art à créer.
+
+**Missions du §5.9-§5.10 (décision du 2026-11-28, point D) — [PARTIEL] V188.** Les onze autres missions validées sont construites sur une couche commune, `src/added-missions-runtime-v188.js` (règles pures et textes FR/EN : `src/added-missions-v188.js` ; catalogue : `src/added-missions-catalog-v188.js`, admis après Fiorina par le lien LC-3 ; suite `scripts/verify-added-missions-v188.mjs` ; parcours Chromium `scripts/qa-owner-decisions-20261128-v188.mjs`). Architecture des couches colonie / station : lieux sur le pont inférieur continu du gabarit (`colony-multiroute` pour Cocyte, `ship-interior-vertical` pour Asphodèle ; adaptation du projet, décors à créer), portes du pont ouvertes et ascenseurs à quai (passage physique), verrou de placement (accès logique), arrivée au point d'apparition, extraction au dropship ou au point final (aller-retour), **un checkpoint par phase** avec son instantané (reprise), apparitions hors de la **zone sûre de 900 px** avec **4 s de grâce**, interaction maintenue mise en pause par un coup. Valeurs **[PROPOSÉ]**.
+
+| Mission | Verrou | Phases (checkpoints) | Mécanique propre | Issue enregistrée (une fois) |
+| --- | --- | --- | --- | --- |
+| `story-route-depot` | après C3 | traces → clôture → patrouille → grille | fossé de drainage (E maintenu 3 s, silencieux, ressort derrière la patrouille) **ou** patrouille de 3 drones à nettoyer ; grille : caméra du casque dégradée | `approach` = `drain` \| `fence` |
+| `story-moyeu` | après S3 | anneau → rayon → moyeu | **gravité variable propre à cette mission** : 1 → 0,8 → 0,65 → 0,5 → 0,4 → 0,3 par palier (sauts plus hauts et plus longs, marche plus lente jusqu'à ×0,7), débris flottants, détecteur saturé ; remise en pression E maintenu 6 s | `pressurePrimed` |
+| `story-recuperation` | Actes II, III et IV terminés | crête → observation → repli | **observation sans être vu** : deux sentinelles balaient un cône de 340 px ; jauge de détection +45/s debout, +14/s accroupi, −22/s hors cône ; à 100 : repéré, l'observation s'arrête, repli sous le feu (4 PV/s à moins de 720 px) ; trois relevés E maintenu (effectifs 4 s, matériel 4 s, ordre 5 s) | `intel` (effectifs, matériel, ordre écrit), `spotted` |
+| `colony-a-ecole` | après C1 | local → matériel (alerte) → retour | deux locaux à inspecter, trois charges E maintenu 2 s sous apparitions | stabilité de Cocyte +2 |
+| `colony-a-pluie` | après C2 | gouttières → citerne → scellement | scellement E maintenu 6 s, bruyant (apparitions pendant le maintien) | vivres +6 |
+| `colony-a-registre` | après l'Acte II | capitainerie → registre → retour | registre E maintenu 4 s | `pageMissing` (détail du témoignage de Wren, aucune pièce) |
+| `colony-a-ferme` | après *La balise du hameau* | serres → semences (facultatif) → escorte | escorte de nuit de 3 PNJ (emportés au contact d'une créature) | population +n, vivres +8 avec les semences |
+| `station-a-kessler` | après S3 | dropship → casier → retour | casier E maintenu 4 s, trois effets | `effects` |
+| `station-a-ivarsson` | après *Les journaux de l'équipage* | bureau → fouille → retour | deux documents | `read` (aucune pièce) |
+| `station-a-anneau` | après *Le pacte de l'anneau* | marché → défense 75 s → retour | trois étals à intégrité, griffés à 6/s par créature | `stalls` tenus (0-3) |
+| `station-a-sas` | après S1 | sas → gaine → retour | nid de 3 créatures à purger dans la gaine | `purged` |
+
+Sauvegarde additive `storyCampaignV188.addedMissionsV188[id]` (absente des anciennes sauvegardes, normalisée), écrite à la première réussite seulement ; une rejouée n'écrit rien. **Non raccordé** (enregistré, pas encore lu) : l'approche du dépôt ne change pas encore le départ de la sortie de l'Acte IV ; la remise en pression amorcée n'est pas lue par S4 ; les renseignements de *L'atterrissage* ne sont pas encore des avantages du conseil de guerre ; les effets de Kessler ne remplissent pas le casier d'Echo-8 ; commerce de Grue et sécurité de la station inchangés. Non produits : CIN-21, CIN-50 (dégradation), CIN-59, CIN-73 ; décors, PNJ, commandos et transport de la compagnie (primitives) ; points de checkpoint de ces missions dans le lanceur de développement (entrées de mission seulement).
 
 ## Annexe de production — DLC Alien: Covenant V0.14
 

@@ -33,7 +33,7 @@ test('north quay: the campaign entry, its register, its lock and its pure rules'
   // Admitted after Fiorina by the reviewed link (owner decision LC-3, 2026-11-28; scripts/audit-campaigns-after-fiorina-v188.mjs):
   // listed in the operations once Act II is done, launched like any campaign, outcome recorded by finalizeOperation.
   assert.deepEqual(CAMPAIGNS.filter(entry => entry.id === STORY_QUAI_NORD_ID_V188), [STORY_QUAI_NORD_CAMPAIGN_V188]);
-  assert.match(read('src/app.js'), /filterStoryQuaiNordCampaignsV188\(saveSystem\.data, list\)/);
+  assert.match(read('src/app.js'), /filterStoryQuaiNordCampaignsV188\(saveSystem\.data, filterAddedMissionsV188\(saveSystem\.data, list\)\)/);
   const campaign = STORY_QUAI_NORD_CAMPAIGN_V188; assert.equal(campaign.templateId, 'colony-multiroute'); assert.equal(campaign.worldId, 'world-05-lethe');
   assert.equal(campaign.registerV188, 'horror', 'bible §5.9: Horror');
   assert.equal(resolveMissionRegisterV188(campaign), 'horror');
@@ -129,8 +129,8 @@ test('north quay: a late cold room holds fewer survivors (none past 11 min)', as
 
 test('north quay: wiring and catalogue', () => {
   const runtime = read('src/game-production-runtime.js'), app = read('src/app.js');
-  assert.match(runtime, /withColonySiegeV188\(withStoryQuaiNordV188\(withFieldEquipmentV188\(withMagazineRecoveryWorldV168\(/);
-  assert.match(app, /filterUnlockedCampaignsV188\(saveSystem\.data, filterStoryQuaiNordCampaignsV188\(saveSystem\.data, list\)\)/);
+  assert.match(runtime, /withColonySiegeV188\(withStoryQuaiNordV188\(withAddedMissionsV188\(withFieldEquipmentV188\(withMagazineRecoveryWorldV168\(/);
+  assert.match(app, /filterUnlockedCampaignsV188\(saveSystem\.data, filterStoryQuaiNordCampaignsV188\(saveSystem\.data, filterAddedMissionsV188\(saveSystem\.data, list\)\)\)/);
   assert.match(app, /applyStoryQuaiNordResultV188\(candidate, \{ success: resolvedSuccess, campaignId: operation\.campaignId, result: engine\.storyQuaiNordResultV188\?\.\(\) \|\| null \}\)/);
   assert.match(read('sw.js'), /'\/src\/story-quai-nord-v188\.js'/); assert.match(read('sw.js'), /'\/src\/story-quai-nord-state-v188\.js'/);
   for (const text of ['QZ-18 · LE QUAI NORD', 'Chercher le personnel du message', 'E  LIRE LES NOMS À LA CRAIE', 'E (MAINTENIR)  RÉTABLIR L’ÉNERGIE DU QUAI · {0} %',

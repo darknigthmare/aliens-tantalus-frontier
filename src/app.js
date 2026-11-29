@@ -243,6 +243,7 @@ import { createUserReferenceEffectsGalleryV95 } from './user-reference-effects-v
 import { createUserReferenceLibraryV100 } from './user-reference-library-v100.js';
 import { createUserSpecimenBenchV106 } from './user-specimen-bench-v106.js';
 import { installAutoTranslationV185 } from './i18n-auto-v185.js';
+import { filterAddedMissionsV188, addedMissionLockReasonV188, addedMissionLockTextV188, applyAddedMissionResultV188, ADDED_MISSION_IDS_V188 } from './added-missions-v188.js';
 import { classifyMissionV188, missionClassLabelV188, campaignMatchesFilterV188, MISSION_CLASS_FILTERS_V188, mireArchiveIsolatedV188, applyMireArchiveRewardV188, mireArchiveRewardTextV188, mireArchivePlanNoticeV188 } from './mission-classes-v188.js';
 import { GALAXY_PHONE_QUERY_V188, snapWorldsToPhoneGridV188, worldShortCodeV188 } from './galaxy-map-mobile-v188.js';
 import { tV185, tFromFrenchV185, tKeepFrenchV185, translateHubPromptV185, initLanguageV185, setLanguageV185, currentLanguageV185, STRINGS_V185, LANGUAGE_EVENT_V185 } from './i18n-v185.js';
@@ -2181,7 +2182,7 @@ function openKesslerTagDialogV188(notes) {
 }
 // —— V188 spec 006 (bible §5.6-§5.8): Act V « Non viable » ——
 // Hoisted helpers: the briefing table and the mission lists read them during the first render.
-function unlockedCampaignsV188(list) { return filterQueensCampaignsV188(saveSystem.data, filterColonyCampaignsV188(saveSystem.data, filterAct5CampaignsV188(saveSystem.data, filterUnlockedCampaignsV188(saveSystem.data, filterStoryQuaiNordCampaignsV188(saveSystem.data, list))))); }
+function unlockedCampaignsV188(list) { return filterQueensCampaignsV188(saveSystem.data, filterColonyCampaignsV188(saveSystem.data, filterAct5CampaignsV188(saveSystem.data, filterUnlockedCampaignsV188(saveSystem.data, filterStoryQuaiNordCampaignsV188(saveSystem.data, filterAddedMissionsV188(saveSystem.data, list)))))); }
 function storyStateV188() { return deriveStoryWithAct5V188(saveSystem.data, { language: document.documentElement.lang === 'en' ? 'en' : 'fr' }); }
 function act5LangV188() { return document.documentElement.lang === 'en' ? 'en' : 'fr'; }
 let act5LoaderInstanceV188 = null;
@@ -2882,10 +2883,10 @@ function renderOperationPlan() {
     ? `<div class="special-operation-notice"><span>INSERTION SOLO</span><b>${convoyOperationV121 ? 'M577 FOURNI · CONVOI À UN OPÉRATEUR' : 'INSERTION À PIED · AUCUN VÉHICULE'}</b><p>${arbiterMissionV190 ? 'ARBITER : relevez les preuves locales dans l’ordre, puis confirmez l’extraction au sas. Tout module AB-40 retrouvé doit rester sous scellés.' : campaign.id === BLACK_COCOON_CAMPAIGN_V121.id ? 'Captivité, récupération du matériel, sortie du complexe puis confinement à bord.' : convoyOperationV121 ? 'Conduite et tourelle du M577 imposé. La sélection générale de véhicule ne remplace pas le convoi.' : campaign.id === ARCHIVE_RELAY_CAMPAIGN_V122.id ? 'Enquête originale du Tantalus : PDA, relais électrique, six documents départementaux et confrontation. Aucune identité personnelle ne peut être déduite du badge seul.' : 'Survivre au sas C-12, tenir la défense puis rejoindre l’extraction.'} Aucun binôme physique déployé. Les bonus dépendent du bilan réel.</p></div>`
     : '';
   // V188 owner decision A: a faithful MIRE archive says what it brings back to the campaign (once).
-  const mireNoticeV188 = mireArchivePlanNoticeV188(saveSystem.data, campaign.id, document.documentElement.lang);
+  const mireNoticeV188 = mireArchivePlanNoticeV188(saveSystem.data, campaign.id, document.documentElement?.lang);
   const specialNotice = (specialOperation
     ? `<div class="special-operation-notice"><span>ORDRE PRIORITAIRE</span><b>${escapeHtml(specialOperation.promisedTitle)}</b><p>${specialNoticeCopy}</p></div>`
-    : soloNoticeV121) + (mireNoticeV188 ? `<div class="special-operation-notice" data-mire-archive-v188><span>${escapeHtml(missionClassLabelV188('mire-faithful', document.documentElement.lang))}</span><p>${escapeHtml(mireNoticeV188)}</p></div>` : '');
+    : soloNoticeV121) + (mireNoticeV188 ? `<div class="special-operation-notice" data-mire-archive-v188><span>${escapeHtml(missionClassLabelV188('mire-faithful', document.documentElement?.lang))}</span><p>${escapeHtml(mireNoticeV188)}</p></div>` : '');
   // V188 mission loadout rule (bible §6.2, `colony-a-abri`): said in the plan, never a hidden swap.
   const loadoutVerdictV188 = missionLoadoutVerdictV188(campaign, weapon);
   const loadoutNoticeV188 = loadoutVerdictV188.rule
@@ -4063,6 +4064,8 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
     // V188 campaign combat lot C: the walls level, Sanaa's turrets and the recovery attempt of the night of the walls.
     colonySiegeV188: colonySiegeSetupV188(saveSystem.data, campaign.id),
     storyQuaiNordV188: { completed: [...(saveSystem.data.galaxy?.completedCampaignIds || [])].filter(id => id === 'story-quai-nord') },
+    // V188: the other missions of bible §5.9-§5.10 (a replay records nothing).
+    addedMissionsV188: { completed: [...(saveSystem.data.galaxy?.completedCampaignIds || [])].filter(id => ADDED_MISSION_IDS_V188.includes(id)) },
     arbiterProgressV190: saveSystem.data.xenoArbiterV190,
     seed: levelSeed.seed,
     world: { ...world, ...worldState },
@@ -4259,6 +4262,9 @@ function launchCampaign(campaign = null) {
   // V188 campaign combat lot C: « Le quai nord » opens after Act II (bible §5.10).
   const quaiNordLockV188 = activeOperation ? null : storyQuaiNordLockReasonV188(saveSystem.data, campaign.id);
   if (quaiNordLockV188) { toast(storyQuaiNordLockTextV188(quaiNordLockV188, document.documentElement.lang)); return false; }
+  // V188: the other missions of bible §5.9-§5.10 open after their placement in the campaign.
+  const addedLockV188 = activeOperation ? null : addedMissionLockReasonV188(saveSystem.data, campaign.id);
+  if (addedLockV188) { toast(addedMissionLockTextV188(campaign.id, document.documentElement.lang)); return false; }
   // Act III moral choice (bible §5.3): the M577 manifest is signed before the convoy leaves.
   if (!activeOperation && campaign.id === 'special-apc-convoy' && !normalizeStoryCampaignV188(saveSystem.data.storyCampaignV188).m577Manifest) {
     openM577ManifestDialogV188({ language: document.documentElement.lang, onConfirm: (manifest) => {
@@ -4422,6 +4428,7 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   // V188 campaign combat lot C: what the night of the walls or the evacuation left (losses, recovery attempt), once.
   applyAct5SiegeResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.colonySiegeResultV188?.() || null });
   applyStoryQuaiNordResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.storyQuaiNordResultV188?.() || null });
+  const addedMissionV188 = applyAddedMissionResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.addedMissionResultV188?.() || null, language: document.documentElement.lang });
   const act5ChangeV188 = applyAct5OperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
   // V188 spec 011: a mission of « La Saison des Reines » completed while the campaign is accepted advances its arc.
   const queensChangeV188 = applyQueensOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
@@ -4450,6 +4457,7 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   if (colonyMissionV188?.population) toast(document.documentElement.lang === 'en' ? `Port-Méridien: +${colonyMissionV188.population} people for the sites.` : `Port-Méridien : +${colonyMissionV188.population} personnes pour les chantiers.`);
   if (colonyChangeV188?.damaged) toast(document.documentElement.lang === 'en' ? `Port-Méridien: a site lost one functioning level (${colonySiteV188(colonyChangeV188.damaged)}).` : `Port-Méridien : un chantier perd un niveau de fonctionnement (${colonySiteV188(colonyChangeV188.damaged)}).`);
   if (mireRewardV188) toast(mireArchiveRewardTextV188(mireRewardV188, document.documentElement.lang));
+  if (addedMissionV188?.text) toast(addedMissionV188.text);
   if (asphodeleContractV188) toast(asphodeleContractEffectTextV188(candidate, asphodeleContractV188, document.documentElement.lang === 'en' ? 'en' : 'fr'));
   if (queensChangeV188?.kind === 'contract') toast(document.documentElement.lang === 'en' ? `${world?.name || 'Nacre-7'}: local contract done (${queensCampaignNameV188(operation.campaignId, 'en')} ×${queensChangeV188.count}).` : `${world?.name || 'Nacre-7'} : contrat local accompli (${queensCampaignNameV188(operation.campaignId, 'fr')} ×${queensChangeV188.count}).`);
   if (act5ChangeV188?.kind === 'bridge-default') toast(ACT5_BRIDGE_TEXT_V188.results.timeout[document.documentElement.lang === 'en' ? 'en' : 'fr']);

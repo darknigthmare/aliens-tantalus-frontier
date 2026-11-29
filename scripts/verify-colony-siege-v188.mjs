@@ -281,7 +281,7 @@ test('evacuation: three columns walk to the boarding zone, halt before a creatur
 
 test('siege: chain position, admission, catalogue and dev launcher', () => {
   const runtime = read('src/game-production-runtime.js');
-  assert.match(runtime, /withArbiterCampaignRuntimeV190\(withColonySiegeV188\(withStoryQuaiNordV188\(withFieldEquipmentV188\(withMagazineRecoveryWorldV168\(/);
+  assert.match(runtime, /withArbiterCampaignRuntimeV190\(withColonySiegeV188\(withStoryQuaiNordV188\(withAddedMissionsV188\(withFieldEquipmentV188\(withMagazineRecoveryWorldV168\(/);
   assert.match(runtime, /withFootstepCuesV188\(withColonyMissionLevelsV188\(withMissionObjectivePanelV188\(/, 'pinned adjacencies kept');
   assert.match(runtime, /withTensionDirectorV188\(withQueensMissionLevelsV188\(withArbiterCampaignRuntimeV190\(/);
   assert.match(read('sw.js'), /'\/src\/colony-siege-v188\.js'/);

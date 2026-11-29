@@ -67,6 +67,11 @@ const COLONY_RECIPE = {
 function sideColonyRecipe(id) {
   if (id === 'colony-a-quai') return { milestone: 'act1', before: ['colony-c1'] };
   if (id === 'colony-a-converti') return { milestone: 'act4', before: ['colony-c3'] };
+  // V188 annexes of bible §5.9-§5.10 (src/added-missions-v188.js): each one's placement done.
+  if (id === 'colony-a-ecole') return { milestone: 'act1', before: ['colony-c1'] };
+  if (id === 'colony-a-pluie') return { milestone: 'act3', before: ['colony-c2'] };
+  if (id === 'colony-a-registre') return { milestone: 'act1' };
+  if (id === 'colony-a-ferme') return { milestone: 'act4', colonyTier: 'restored', before: ['colony-a-balise'] };
   return { milestone: 'act4', colonyTier: 'restored' };
 }
 const QUEENS_BASE = { milestone: 'complete', queens: 'arrived' };
@@ -109,6 +114,11 @@ export function buildDevCatalogV188() {
   main('main-interlude-choice', L('Interlude · Choix : détruire ou capturer', 'Interlude · Choice: destroy or capture'),
     { kind: 'hub', milestone: 'act3', interlude: 'choice', hub: { deck: 2, roomId: 'quarantine', positionX: 760, facing: 1 } }, { sceneId: 'interlude:choice' });
   main('main-act4', L('Acte IV · Cocon noir', 'Act IV · Black cocoon'), mission('special-black-cocoon', { milestone: 'interlude' }));
+  // V188: the added main missions of bible §5.9-§5.10, at their placement (admitted after Fiorina, LC-3).
+  main('main-story-quai-nord', L('Après l’Acte II · Le quai nord', 'After Act II · The north quay'), mission('story-quai-nord', { milestone: 'act2' }));
+  main('main-story-route-depot', L('Avant l’Acte IV · La route du dépôt', 'Before Act IV · The depot road'), mission('story-route-depot', { milestone: 'act4', before: ['colony-c3'] }));
+  main('main-story-moyeu', L('Entre S3 et S4 · Le moyeu (gravité réduite)', 'Between S3 and S4 · The hub (low gravity)'), mission('story-moyeu', { milestone: 'stations' }));
+  main('main-story-recuperation', L('Début de l’Acte V · L’atterrissage (observation)', 'Start of Act V · The landing (observation)'), mission('story-recuperation', { milestone: 'council' }));
   main('main-council', L('Acte V · Conseil de guerre (table tactique)', 'Act V · War council (tactical table)'), { kind: 'view', view: 'command', milestone: 'council' }, { sceneId: 'act5:council' });
   main('main-act5-last-run', L('Acte V · Course du convoi · Dernier départ', 'Act V · Convoy race · Last departure'), mission('act5-last-run', { milestone: 'act5-final' }));
   main('main-act5-depot-queen', L('Acte V · La Reine du dépôt', 'Act V · The Depot Queen'), mission('act5-depot-queen', { milestone: 'act5-final', before: ['act5-last-run'] }));
@@ -138,7 +148,9 @@ export function buildDevCatalogV188() {
     { kind: 'hub', milestone: 'act2', choices: { stationIntro: false }, hub: { deck: 0, roomId: 'briefing', positionX: 1780, facing: 1 } }, { sceneId: 'station:intro' });
   for (const id of ['station-s1', 'station-s2', 'station-s3', 'station-s4']) add(`station-${id.slice(8)}`, 'station', campaignLabel(id), mission(id, { milestone: 'act2', before: STATION_BEFORE[id] }));
   add('station-cassius-choice', 'station', L('S2 · Décision CASSIUS', 'S2 · CASSIUS decision'), { kind: 'view', view: 'command', milestone: 'act2', before: ['station-s1', 'station-s2'], choices: { cassius: false } }, { sceneId: 'station:cassius-choice' });
-  for (const id of CAMPAIGNS.filter(c => /^station-a-/.test(c.id)).map(c => c.id)) add(`station-side-${id}`, 'station', campaignLabel(id), mission(id, { milestone: 'stations' }));
+  // V188 annexes of bible §5.9-§5.10: Ivarsson after the crew logs, the ring night after the ring pact.
+  const STATION_SIDE_BEFORE = { 'station-a-ivarsson': ['station-a-journaux'], 'station-a-anneau': ['station-a-grue'] };
+  for (const id of CAMPAIGNS.filter(c => /^station-a-/.test(c.id)).map(c => c.id)) add(`station-side-${id}`, 'station', campaignLabel(id), mission(id, { milestone: 'stations', ...(STATION_SIDE_BEFORE[id] ? { before: STATION_SIDE_BEFORE[id] } : {}) }));
   for (const id of CAMPAIGNS.filter(c => /^station-c-/.test(c.id)).map(c => c.id)) add(`station-contract-${id}`, 'station', campaignLabel(id), mission(id, { milestone: 'stations' }));
   // Saison des Reines (spec 011)
   add('queens-call', 'queens', L('Appel de Nacre-7 (à la table)', 'Nacre-7 call (at the table)'), { kind: 'view', view: 'command', milestone: 'complete', queens: 'call' }, { sceneId: 'queens:call' });

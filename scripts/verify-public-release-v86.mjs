@@ -492,6 +492,8 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/audit-campaigns-after-fiorina-v188.mjs',
   'scripts/verify-campaigns-after-fiorina-v188.mjs',
   'scripts/verify-lot-c-decisions-v188.mjs',
+  'scripts/verify-added-missions-v188.mjs',
+  'scripts/qa-owner-decisions-20261128-v188.mjs',
   'scripts/qa-campaign-sieges-v188.mjs',
   'scripts/verify-origin-abilities-v188.mjs',
   'scripts/verify-story-cinematics-v188.mjs',

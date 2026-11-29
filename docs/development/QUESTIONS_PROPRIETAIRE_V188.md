@@ -1340,3 +1340,11 @@ Nouveau lien revu `scripts/audit-campaigns-after-fiorina-v188.mjs`, dans le styl
 - **LC-2 → B** : pertes retirées de l'appel et de la population de Port-Méridien (jamais sous zéro) ; pas d'effet sur la stabilité (non demandé).
 - **LC-4 → B** : routage et soudures sauvegardés dans la crise du hub (champ additif), retrouvés à la reprise.
 - **LC-5 → A** : perche 10 s sur facehugger / petite créature ; capteurs sismiques 1 600 px (conduits, sous le sol, pas lourds) ; scanner de contamination 900 px (porteurs, contaminés). Valeurs **[PROPOSÉ]**. **LC-5b** : le scanner désigne le porteur de C3 à distance (marqueur), sans valider le contrôle au poste de Noor ; dire si cela facilite trop C3.
+
+### D. Missions du §5.9-§5.10 — construites en [PARTIEL] (défauts appliqués)
+
+Onze missions jouables sur une couche commune (bible §56.23) : `story-route-depot`, `story-moyeu`, `story-recuperation` et les huit annexes. Défauts appliqués **[PROPOSÉ]** : gabarit de la rue de la colonie pour Cocyte et pont inférieur du vaisseau pour Asphodèle (décors en primitives) ; verrous de placement : C3, S3, seuil de l'Acte V, C1, C2, Acte II, *La balise du hameau*, S3, *Les journaux de l'équipage*, *Le pacte de l'anneau*, S1 (le §5.9 ne place pas « Le sas 7 »). Questions :
+
+- **MD-1 — Issues à raccorder.** Les issues sont enregistrées une fois mais pas encore lues : (a) approche `drain` / `fence` → point de départ de la sortie de l'Acte IV ; (b) remise en pression amorcée → début de S4 ; (c) renseignements de *L'atterrissage* → avantages du conseil de guerre ; (d) effets de Kessler → casier d'Echo-8 au Tantalus ; (e) étals tenus → commerce de Grue ; (f) sas 7 → sécurité de la station. **A.** Les raccorder au prochain lot (recommandé, une fonction de lecture existe pour a, b, c). **B.** Garder l'enregistrement seul.
+- **MD-2 — « Le sas 7 » sans placement.** Ouvert après S1 par défaut. Confirmer ou placer.
+- **MD-3 — Gravité de « Le moyeu ».** Paliers 1 → 0,3 et marche ×0,7 au plus bas : à régler en test de jeu ; l'effet est limité au marine (pas aux créatures ni aux débris, qui ne sont que dessinés).

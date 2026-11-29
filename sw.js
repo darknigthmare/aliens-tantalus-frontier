@@ -378,6 +378,8 @@ const SHELL = Object.freeze([
   '/src/mission-classes-v188.js',
   '/src/added-missions-catalog-v188.js',
   '/src/field-equipment-v188.js',
+  '/src/added-missions-v188.js',
+  '/src/added-missions-runtime-v188.js',
   '/src/colony-level-places-v188.js',
   '/src/colony-level-art-v188.js',
   '/src/station-mission-levels-v188.js',
