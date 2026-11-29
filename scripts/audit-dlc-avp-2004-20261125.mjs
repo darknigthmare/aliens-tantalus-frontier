@@ -644,6 +644,14 @@ export const COVENANT_V017_BIBLE_SUCCESSORS_20261126 = Object.freeze(Object.from
 export const TANTALUS_PASSE12_BASELINE_20261128 = 'ba7d8a4dc347547d56063f398ac2b7e938570edb';
 export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEntries(
   Object.entries({
+  ".gitattributes": {
+    "previousSha256": "1d4733487bb47787d8a5bcbf3839ce9e24c05e17f39ecde65303d7ab73ff8aae",
+    "currentSha256": "ce0bbf6a5278550f6d06d56612e6058251c8ba4db9ee4562b489406f95aafcb6"
+  },
+  ".vercelignore": {
+    "previousSha256": "499a5f9fbf9f5d183dadc869ebac3453b5e9d364be3437c645d79d4aeea98309",
+    "currentSha256": "e5d03e1c90b1a1b2111c036ca5ba37aa4704f5644cceef369102c4db00641a80"
+  },
   "AGENTS.md": {
     "previousSha256": "c500c6bdf83ed8673c3872f02a07050a2341aea79a098b0b80a1110b55932f1b",
     "currentSha256": "6bbb220edf16c0225f2c2cb1efd8ff476a128b3224c462b2045f1ef37598070b"
@@ -666,19 +674,35 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   },
   "index.html": {
     "previousSha256": "dd4f1fb7e5f749a566c816f50074aeb39c73b5dc10813da3276dacb40e0d61f7",
-    "currentSha256": "c0dde5003ef86c32f7f46b87f1fde08d61340a4366e055c39312b74435de04cb"
+    "currentSha256": "6ca227e3f9865e83d6f40ee4fdb27050d2cee2849f1f4ee7a225c98f43b0f4c2"
   },
   "package.json": {
     "previousSha256": "ee46a793dcfed996d8177bf2141bf33e145fbfc22855d6776cf99e3c561439dc",
-    "currentSha256": "5571087ced73caa56a1a7efb09b79eef91f106c155db36024a744060106f2fb7"
+    "currentSha256": "898ab7ff2cd9117955c11a04050401fd9939ad2a5529a64526168cb20bf20a53"
+  },
+  "scripts/audit-native-qa-resources-v187.mjs": {
+    "previousSha256": "e230ff8baf9dc681dace32ff9beb3c24eb5d4dda464128dbbcbe8e7d86930e47",
+    "currentSha256": "e869bf20ddf6a5c9ea1a49461772630993255007b7a3191b7f550acdfe35bbca"
   },
   "scripts/build-dev-tools-v188.mjs": {
     "previousSha256": "73c7963635cfadc00bf2819df2ba6282d8a299025efb767cc8fc8bd28c8c2afa",
     "currentSha256": "c19b16be02791eb19f7437676cea0ef07493794d6d0da1fc865a3da363c2fc9e"
   },
+  "scripts/build.mjs": {
+    "previousSha256": "893e645ce5ff0501463827596d8ee7203bc68df9aee4aa372126dcd9228f6054",
+    "currentSha256": "696c02666b0948dad43c2bfded08fd026cbd5ed0d428ea7daf9c908559f61f99"
+  },
+  "scripts/dev.mjs": {
+    "previousSha256": "46408dcc478c5960f1428a44c8b1cdd54fdf89e9553a57d87756e7a47c0d51a0",
+    "currentSha256": "00c1bec7c93af131a03c93c5ddc8cd217b5315ced0974f021c9c767e34035568"
+  },
   "scripts/i18n-tantalus-xeno-merge-v188.mjs": {
     "previousSha256": "0847730b37a1c658d686deee4d678e995577db8a547d3782a0a6024c0e4cc78b",
     "currentSha256": "99546abbf332ce12fa9c842f6c6332373afd6683baa9de94500972439e8d76ee"
+  },
+  "scripts/qa-title-compositions-v163.py": {
+    "previousSha256": "445a89180014a070ba7a99c43951f281b6b7763a6b5cf5817c18d1b99310771f",
+    "currentSha256": "1b83ecadf3f79ad6d549acdcb0d4af4a28e4eda412a20ee5831fd48779ed6675"
   },
   "scripts/verify-accessibility-v188.mjs": {
     "previousSha256": "148afed871df18be26732f0c0f6043f62f1a0a3fb6dacc2392ea4f5fa3cef7f5",
@@ -694,7 +718,7 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   },
   "scripts/verify-audit-v143.mjs": {
     "previousSha256": "2ceca7377c3b9bf11caf572369efa4b6ec4f8ec7a51a4358fe907e12c8d77882",
-    "currentSha256": "daabc19e946b7c10a31f4149948b54cb6f66dadbb4282bf74c725a3bcfb369a7"
+    "currentSha256": "8bc7a0edd6d59b6323ed66be564d259f9834c1db8b596c78a7f65899ee1b8556"
   },
   "scripts/verify-campaign-lethe-v163.mjs": {
     "previousSha256": "0c3b7137b88e47dd7bea63fac4b036e01222825ee14c968f484e2d9d5cf74128",
@@ -712,13 +736,17 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
     "previousSha256": "7109262b3478d947c632b8cc26b24f584bd37eddae7579969ea17a889a64c884",
     "currentSha256": "3a73d870a5fb4ae1ee45a855a73345f5cd49ceaeae8a4dffb31ff079f8baa7af"
   },
+  "scripts/verify-native-qa-resources-v187.mjs": {
+    "previousSha256": "e740cb5d3567c64788787ba1e0c5d7f09813ac3d4da06f7697eb35914a6d682e",
+    "currentSha256": "f973ff0874cf3342154645ca79c1ea791af37c317c74a2229fa2404346f123d2"
+  },
   "scripts/verify-placeables-extension-v132.mjs": {
     "previousSha256": "ea484d509c56907a786a39bdd59dfc56144c77fe3f91c0c95b722e698387c6ac",
     "currentSha256": "0cd9833eabc72346c9cf305ea7559ef5f2e078a0068ef49f7958ec60399d468a"
   },
   "scripts/verify-public-release-v86.mjs": {
     "previousSha256": "a1539aeab9240e04cae927d11a50a6c1dccfe36157ab487fb715539458f5158c",
-    "currentSha256": "8d5369ac8be43b22945904494a7bede412cb37de204d8aafd9ceba31d4a542aa"
+    "currentSha256": "536277e2a8905c864c377f44227cc061d3689730ccd56cfcaa5c94fb5f929d54"
   },
   "scripts/verify-story-cinematics-v188.mjs": {
     "previousSha256": "731fe5fd02115e9de41ccff3a8720c09d67a777d0719a8551066f1d3e14e8672",
@@ -742,7 +770,7 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   },
   "src/app.js": {
     "previousSha256": "e3b968211e54bd08eed24b828780a7da0342bc3900541869d7ffb1face1af789",
-    "currentSha256": "8028c7b93c26c1047783697275317ff5f76b705444a071b19af6d6c37427f8ce"
+    "currentSha256": "f28308b4ef6798fdc32277f01670f1014eacf11798d4394c314205d12aba0f1d"
   },
   "src/colony-missions-v188.js": {
     "previousSha256": "9ae8037896c908901af90bd1f62b9189a0336e04a397675200f769206e133695",
@@ -851,6 +879,10 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
   "src/story-cinematics-v188.js": {
     "previousSha256": "2764a44d87b1ee1a7af28eb06f02ceff18f3b37752b938738334754c7b80661a",
     "currentSha256": "df1831ff04feb510172b12c6b0ef797b79f3f6dcf5b9564ad1c4963ca10aa0bc"
+  },
+  "src/title-screen-v61.js": {
+    "previousSha256": "e42c89ca57f24e74366a06ee9c458c2c563b783d3533c7f92e9f710a0434807c",
+    "currentSha256": "6be7623e46b291d0420a8dcd49860d4d5dbaa4f8ec4ca265ca8b18a4925edf57"
   },
   "src/travel-messages-v188.js": {
     "previousSha256": "bb060e8a31ad1643d975641d47df711464f5c97b5deb82ae99e15a8f6ee333c0",

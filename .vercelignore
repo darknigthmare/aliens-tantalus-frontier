@@ -183,3 +183,7 @@ docs/arsenal/**
 # Historical project archives are repository sources, never deployment inputs.
 archives
 archives/**
+
+# Original DLC ZIP history is retained in Git, not sent to the web builder.
+archives/river-of-pain
+archives/river-of-pain/**

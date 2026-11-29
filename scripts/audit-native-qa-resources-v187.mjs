@@ -24,6 +24,232 @@ const freeze = value => {
   return value;
 };
 
+// BEGIN MAIN TANTALUS MERGE RECEIPTS 20261129
+// Merge of published main (847809c7: Fleuve de la Douleur, Aliens V116-V123,
+// Earth V12, Blackout) into the Tantalus line. Main's own chain (V187 -> Obscura
+// -> Fleuve -> Aliens V116 -> Earth V12) ends on main's published bytes; this
+// final link continues exactly those endpoints to the reviewed merged bytes.
+// The Tantalus chains reach the same merged bytes through their own terminal
+// (scripts/audit-dlc-avp-2004-20261125.mjs). No earlier receipt is rewritten
+// and no historical execution result is transferred.
+export const MAIN_TANTALUS_MERGE_BASELINE_20261129 = '847809c74262ada7040d055b945d3417d231b22f';
+export const MAIN_TANTALUS_MERGE_SUCCESSORS_20261129 = freeze({
+  "index.html": {
+    "previousSha256": "baace6bb7f68efedb9a27c7b45207f6a75c9c57896c3a5ad1959cf8df2cf2592",
+    "currentSha256": "6ca227e3f9865e83d6f40ee4fdb27050d2cee2849f1f4ee7a225c98f43b0f4c2"
+  },
+  "package.json": {
+    "previousSha256": "d73ce1f5f3975b9c955a3a6e0f279292a87e6a2aa2291180fe4f6f2589eb8138",
+    "currentSha256": "898ab7ff2cd9117955c11a04050401fd9939ad2a5529a64526168cb20bf20a53"
+  },
+  "scripts/build.mjs": {
+    "previousSha256": "23eab088c81322baf5c38ed4f7f5b88042f074be94581b98d6c5594c4049477d",
+    "currentSha256": "696c02666b0948dad43c2bfded08fd026cbd5ed0d428ea7daf9c908559f61f99"
+  },
+  "scripts/dev.mjs": {
+    "previousSha256": "9f394705ff311293317338aad5d8d6787bcbaab96719ec3081a82baa257b2320",
+    "currentSha256": "00c1bec7c93af131a03c93c5ddc8cd217b5315ced0974f021c9c767e34035568"
+  },
+  "scripts/qa-title-compositions-v163.py": {
+    "previousSha256": "ae774d99fbb3bdaeedb35d266396670b9e73ef41ec9b625445208ac1200f9d08",
+    "currentSha256": "1b83ecadf3f79ad6d549acdcb0d4af4a28e4eda412a20ee5831fd48779ed6675"
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "previousSha256": "2de1172c3c821113eec7fdac46b4fa27206f03e4fbb735da7f7dccd197e5517f",
+    "currentSha256": "8bc7a0edd6d59b6323ed66be564d259f9834c1db8b596c78a7f65899ee1b8556"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "f75cc95db720260543bef901af26e55508423193b5e8d3c1ebb96f3184e79aff",
+    "currentSha256": "536277e2a8905c864c377f44227cc061d3689730ccd56cfcaa5c94fb5f929d54"
+  },
+  "src/app.js": {
+    "previousSha256": "8f859ac837d454311b5a2b5bfe9e18d7382f6b00a0a581df27eaaf4aa09b8eb4",
+    "currentSha256": "f28308b4ef6798fdc32277f01670f1014eacf11798d4394c314205d12aba0f1d"
+  },
+  "src/title-screen-v61.js": {
+    "previousSha256": "1f6d9c2e3851ae038acab2fbbaaba287d4734ebdeafa01b1068b402a572a2347",
+    "currentSha256": "6be7623e46b291d0420a8dcd49860d4d5dbaa4f8ec4ca265ca8b18a4925edf57"
+  }
+});
+export function reviewedMainTantalusMergeDigest20261129(path, endpoint) {
+  if (!Object.hasOwn(MAIN_TANTALUS_MERGE_SUCCESSORS_20261129, path)) return endpoint;
+  const receipt = MAIN_TANTALUS_MERGE_SUCCESSORS_20261129[path];
+  assert.equal(endpoint, receipt.previousSha256, 'Broken main-to-Tantalus merge predecessor: ' + path);
+  assert.ok(validHash(receipt.currentSha256), 'Invalid main-to-Tantalus merge digest: ' + path);
+  assert.notEqual(receipt.currentSha256, receipt.previousSha256, 'A merge successor must change bytes: ' + path);
+  return receipt.currentSha256;
+}
+export function verifyMainTantalusMergeSuccession20261129(readSource = readRepository) {
+  for (const [path, receipt] of Object.entries(MAIN_TANTALUS_MERGE_SUCCESSORS_20261129)) {
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    assert.equal(sha(readSource(path)), reviewedMainTantalusMergeDigest20261129(path, receipt.previousSha256),
+      'Unreviewed main-to-Tantalus merge bytes: ' + path);
+  }
+  return Object.freeze({ successors: Object.keys(MAIN_TANTALUS_MERGE_SUCCESSORS_20261129).length,
+    historicalEvidenceTransferred: false });
+}
+// END MAIN TANTALUS MERGE RECEIPTS 20261129
+
+// Earth V12 continues nine reviewed files from main, via the sprite recovery PR.
+// Earlier endpoints and historical execution evidence remain unchanged.
+export const EARTH_MAIN_BASELINE_V12 = '07ee99d56480780044c74d4f1eb11f31b07fef13';
+export const EARTH_MAIN_SUCCESSORS_V12 = freeze({
+  "index.html": {
+    "previousSha256": "875eb3c528c2fef7219372ae0eeb3782d72b30fbc7568bea131fa7496b4a49b3",
+    "currentSha256": "baace6bb7f68efedb9a27c7b45207f6a75c9c57896c3a5ad1959cf8df2cf2592"
+  },
+  "package.json": {
+    "previousSha256": "a08d5461e62e106d581f1de31647727f11825636e56aa1af767a2746afb8e005",
+    "currentSha256": "d73ce1f5f3975b9c955a3a6e0f279292a87e6a2aa2291180fe4f6f2589eb8138"
+  },
+  "scripts/build.mjs": {
+    "previousSha256": "eba8f2c08906671478a191547540bfa865b1f29d3564cd4936082f1682739d00",
+    "currentSha256": "23eab088c81322baf5c38ed4f7f5b88042f074be94581b98d6c5594c4049477d"
+  },
+  "scripts/dev.mjs": {
+    "previousSha256": "3c7047f833713dc570242d7e8319a8309522ade1efbf82dcc317c028042e1aad",
+    "currentSha256": "9f394705ff311293317338aad5d8d6787bcbaab96719ec3081a82baa257b2320"
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "previousSha256": "825a8672e074c335568669ce8e5c496ed2fb70af9e11f3d834169da1a8d5a1c2",
+    "currentSha256": "2de1172c3c821113eec7fdac46b4fa27206f03e4fbb735da7f7dccd197e5517f"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "83b843ecfaefb08770258331018d18837628b59f9d86b647b2185be75a01327e",
+    "currentSha256": "f75cc95db720260543bef901af26e55508423193b5e8d3c1ebb96f3184e79aff"
+  },
+  "src/app.js": {
+    "previousSha256": "7a3f989423e18ca0a531ccb50120ab0f074b01652ea0d797495f59299563d0df",
+    "currentSha256": "8f859ac837d454311b5a2b5bfe9e18d7382f6b00a0a581df27eaaf4aa09b8eb4"
+  },
+  "src/title-screen-v61.js": {
+    "previousSha256": "c9d13438e40802b6efbcacb5ff584f6c6e8be92b8801b8e33df11b25a4899120",
+    "currentSha256": "1f6d9c2e3851ae038acab2fbbaaba287d4734ebdeafa01b1068b402a572a2347"
+  },
+  "scripts/qa-title-compositions-v163.py": {
+    "previousSha256": "83a2cea01f17149d8a512c265604b572dac653c704001903989e66b8c94ecdba",
+    "currentSha256": "ae774d99fbb3bdaeedb35d266396670b9e73ef41ec9b625445208ac1200f9d08"
+  }
+});
+export function reviewedEarthMainDigestV12(path, endpoint) {
+  const receipt = EARTH_MAIN_SUCCESSORS_V12[path];
+  if (!receipt) return reviewedMainTantalusMergeDigest20261129(path, endpoint);
+  assert.equal(endpoint, receipt.previousSha256, 'Broken Earth main predecessor: ' + path);
+  assert.ok(validHash(receipt.currentSha256), 'Invalid Earth main digest: ' + path);
+  assert.notEqual(receipt.currentSha256, receipt.previousSha256, 'Earth successor must change bytes: ' + path);
+  return reviewedMainTantalusMergeDigest20261129(path, receipt.currentSha256);
+}
+export function verifyEarthMainSuccessionV12(readSource = readRepository) {
+  for (const [path, receipt] of Object.entries(EARTH_MAIN_SUCCESSORS_V12)) {
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    assert.equal(sha(readSource(path)), reviewedEarthMainDigestV12(path, receipt.previousSha256), 'Unreviewed Earth main source bytes: ' + path);
+  }
+  return { successors: Object.keys(EARTH_MAIN_SUCCESSORS_V12).length, historicalEvidenceTransferred: false };
+}
+
+// Aliens 1986 V116 follows the published main endpoint, with its own exact
+// receipts. Earlier Fleuve/Obscura/V187 records retain their original bytes.
+export const ALIENS1986_MAIN_BASELINE_V116 = '334fe15ba0b7e01de277a13bfc025b208163882d';
+export const ALIENS1986_MAIN_SUCCESSORS_V116 = freeze({
+  "index.html": {
+    "previousSha256": "8df9ef8b6e8f36fef345f341d381e593cd6379701a0cc020fae92e9f62751765",
+    "currentSha256": "875eb3c528c2fef7219372ae0eeb3782d72b30fbc7568bea131fa7496b4a49b3"
+  },
+  "package.json": {
+    "previousSha256": "0234100bcf99e381765dc8febc1898e7e96f8b722bc164fdde7b193cf6bec508",
+    "currentSha256": "a08d5461e62e106d581f1de31647727f11825636e56aa1af767a2746afb8e005"
+  },
+  "scripts/build.mjs": {
+    "previousSha256": "1943a0c5045488048b4e361020b20761afc4bae73759b7fdd7ab41ebc279ec73",
+    "currentSha256": "eba8f2c08906671478a191547540bfa865b1f29d3564cd4936082f1682739d00"
+  },
+  "scripts/dev.mjs": {
+    "previousSha256": "e41cb61807edbddaf54dd015a7b1b9ca8d1a3ca5942b0c716e4db3b128d58d6a",
+    "currentSha256": "3c7047f833713dc570242d7e8319a8309522ade1efbf82dcc317c028042e1aad"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "39af73bda1b4a2b6632814c4b6c9a2e56c6273b14dfafeee60c1401d610478fe",
+    "currentSha256": "83b843ecfaefb08770258331018d18837628b59f9d86b647b2185be75a01327e"
+  },
+  "src/app.js": {
+    "previousSha256": "b8332e8b8e4ae1af84177454175d57806dfa606dc48e8846892a6b383ad73313",
+    "currentSha256": "7a3f989423e18ca0a531ccb50120ab0f074b01652ea0d797495f59299563d0df"
+  },
+  "src/title-screen-v61.js": {
+    "previousSha256": "dffa0959d800ef2c8e13271408048b5350b624f570ad8928504d0a32b2ca4355",
+    "currentSha256": "c9d13438e40802b6efbcacb5ff584f6c6e8be92b8801b8e33df11b25a4899120"
+  }
+});
+
+export function reviewedAliens1986MainDigestV116(path, endpoint) {
+  const receipt = ALIENS1986_MAIN_SUCCESSORS_V116[path];
+  if (!receipt) return reviewedEarthMainDigestV12(path, endpoint);
+  assert.equal(endpoint, receipt.previousSha256, 'Broken Aliens main predecessor: ' + path);
+  assert.ok(validHash(receipt.currentSha256), 'Invalid Aliens main digest: ' + path);
+  assert.notEqual(receipt.currentSha256, receipt.previousSha256, 'Aliens main successor must change bytes: ' + path);
+  return reviewedEarthMainDigestV12(path, receipt.currentSha256);
+}
+
+export function verifyAliens1986MainSuccessionV116(readSource = readRepository) {
+  for (const [path, receipt] of Object.entries(ALIENS1986_MAIN_SUCCESSORS_V116)) {
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    assert.equal(sha(readSource(path)), reviewedAliens1986MainDigestV116(path, receipt.previousSha256),
+      'Unreviewed Aliens main source bytes: ' + path);
+  }
+  return { successors: Object.keys(ALIENS1986_MAIN_SUCCESSORS_V116).length,
+    historicalEvidenceTransferred: false };
+}
+
+// Fleuve de la Douleur is a separate, bounded admission after Obscura.
+// Only these five reviewed host entry/tooling files continue; historical
+// receipts, workbooks, saved games and execution claims remain unchanged.
+export const RIVER_OF_PAIN_BASELINE_20261125 = '882ffdee7ed83a549bf2c1c4b9fa38de8e70edc2';
+export const RIVER_OF_PAIN_SUCCESSORS_20261125 = freeze({
+  "index.html": {
+    "previousSha256": "337a0b230d0b075bf70e5122240f1ce8e0d2deaebbbd563a15496ea92b5f4d66",
+    "currentSha256": "8df9ef8b6e8f36fef345f341d381e593cd6379701a0cc020fae92e9f62751765"
+  },
+  "package.json": {
+    "previousSha256": "ff133a405bfc1ef2afa7085fcb2a6cde27a9f52c4af0de5172a058b47082eb48",
+    "currentSha256": "0234100bcf99e381765dc8febc1898e7e96f8b722bc164fdde7b193cf6bec508"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "a303c2a1d1ee26fb5fb0e9312efac2f6a093dc50d8c1c88a40ca99fefcd3f8e3",
+    "currentSha256": "39af73bda1b4a2b6632814c4b6c9a2e56c6273b14dfafeee60c1401d610478fe"
+  },
+  "src/app.js": {
+    "previousSha256": "482835e65677c536085a1344cf61c3ffa5e09e2af1b8029b949e000a533038ae",
+    "currentSha256": "b8332e8b8e4ae1af84177454175d57806dfa606dc48e8846892a6b383ad73313"
+  },
+  "src/title-screen-v61.js": {
+    "previousSha256": "e0c10ca738df12c78b48a24d79cb049aea2ac3e1c08ec270d3eed750fe267342",
+    "currentSha256": "dffa0959d800ef2c8e13271408048b5350b624f570ad8928504d0a32b2ca4355"
+  }
+});
+
+export function reviewedRiverOfPainDigest20261125(path, endpoint) {
+  const receipt = RIVER_OF_PAIN_SUCCESSORS_20261125[path];
+  if (!receipt) return reviewedAliens1986MainDigestV116(path, endpoint);
+  assert.equal(endpoint, receipt.previousSha256, 'Broken Fleuve source predecessor: ' + path);
+  assert.ok(validHash(receipt.currentSha256), 'Invalid Fleuve source digest: ' + path);
+  assert.notEqual(receipt.currentSha256, receipt.previousSha256, 'Fleuve successor must change bytes: ' + path);
+  return reviewedAliens1986MainDigestV116(path, receipt.currentSha256);
+}
+
+export function verifyRiverOfPainSuccession20261125(readSource = readRepository) {
+  for (const [path, receipt] of Object.entries(RIVER_OF_PAIN_SUCCESSORS_20261125)) {
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    assert.ok(validHash(receipt.previousSha256));
+    assert.equal(sha(readSource(path)), reviewedRiverOfPainDigest20261125(path, receipt.previousSha256),
+      'Unreviewed Fleuve source bytes: ' + path);
+  }
+  return Object.freeze({
+    successors: Object.keys(RIVER_OF_PAIN_SUCCESSORS_20261125).length,
+    recoveredDlcVersion: '0.9.0-candidate.1',
+    historicalEvidenceTransferred: false,
+  });
+}
+
 // Obscura is a separate source admission after the published V187 endpoint.
 // The historical V187 maps below keep their original hashes and no execution
 // result is transferred. This terminal audit still imports no other audit.
@@ -59,11 +285,11 @@ export const OBSCURA_SOURCE_ONLY_PATHS_20261115 = Object.freeze([
 
 export function reviewedObscuraDigest20261115(path, endpoint) {
   const receipt = OBSCURA_VERIFIER_SUCCESSOR_20261115;
-  if (path !== receipt.path) return endpoint;
+  if (path !== receipt.path) return reviewedRiverOfPainDigest20261125(path, endpoint);
   assert.equal(endpoint, receipt.previousSha256, 'Broken V187-to-Obscura source chain: ' + path);
   assert.ok(validHash(receipt.currentSha256));
   assert.notEqual(receipt.currentSha256, receipt.previousSha256);
-  return receipt.currentSha256;
+  return reviewedRiverOfPainDigest20261125(path, receipt.currentSha256);
 }
 
 export function verifyObscuraSources20261115(readSource = readRepository) {

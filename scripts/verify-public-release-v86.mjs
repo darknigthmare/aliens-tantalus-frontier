@@ -1,3 +1,6 @@
+import { publicEarthDlcPathAdmissionV12, earthRecoveryFileV11, verifyEarthDlcV12 } from './public-alien-earth-dlc-admissions.mjs';
+import { riverOfPainPathAdmission, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
+import { publicAlienBlackoutPathAdmission20261125, verifyAlienBlackoutRecovery20261125 } from './public-alien-blackout-admissions-20261125.mjs';
 import { publicCovenantPathAdmissionV011 } from './public-covenant-admissions-v011.mjs';
 import { verifyCovenantBundleV011, verifyCovenantAssetsV011, covenantSourceMetadataPathV011,
   reviewedCovenantSourceMetadataV011 } from './build-covenant-v011.mjs';
@@ -1310,6 +1313,13 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   const recoveryAdmission = projectRecoveryPathAdmission20261116(path, { directory, built });
   if (recoveryAdmission !== null) return recoveryAdmission;
   if (typeof path !== 'string' || !path || path.includes('\\') || path.startsWith('/')) return false;
+  const earthAdmission = publicEarthDlcPathAdmissionV12(path, { directory, built });
+  if (earthAdmission !== null) return earthAdmission;
+  const riverAdmission = riverOfPainPathAdmission(path, { directory, built });
+  if (riverAdmission !== null) return riverAdmission;
+  // Alien: Blackout v0.7 recovery: exact source-only records, never in a build.
+  const blackoutAdmission = publicAlienBlackoutPathAdmission20261125(path, { directory, built });
+  if (blackoutAdmission !== null) return blackoutAdmission;
   if (TANTALUS_XENO_MERGE_SOURCE_ONLY_V188.has(path)) return !built;
   if (XENO_PRODUCTION_SOURCE_ONLY_V206.has(path)) return !built;
   const productionAdmissionV206 = publicXenoProductionPathAdmissionV206(path, { directory, built });
@@ -1443,6 +1453,16 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
           'Changed Aliens 1986 recovery bytes: ' + path);
         continue;
       }
+      const recoveredEarth = !built && earthRecoveryFileV11(path);
+      if (recoveredEarth) {
+        // Independently pinned archive bytes retain historical QA paths only
+        // in source. No historical report enters the playable distribution.
+        const bytes = await readFile(join(directory, entry.name));
+        assert.equal(bytes.length, recoveredEarth.bytes, 'Changed archived recovery size: ' + path);
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), recoveredEarth.sha256,
+          'Changed archived recovery bytes: ' + path);
+        continue;
+      }
       if (!built && covenantSourceMetadataPathV011(path)) {
         // Exact reviewed source metadata, including sprite prompts and public URLs.
         // The path gate above rejects this file from every built distribution.
@@ -1473,6 +1493,9 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   if (built) await verifyCovenantAssetsV011(root);
   else await verifyCovenantBundleV011(root);
   await verifyAvpAdmission(root, { built });
+  if (built) await verifyRiverOfPainRuntime(root);
+  await verifyEarthDlcV12(root, { built });
+  await verifyAlienBlackoutRecovery20261125(root, { built });
   const { USER_REFERENCE_LIBRARY_V100 } = await import(pathToFileURL(join(resolve(root), 'src/user-reference-library-v100.js')).href);
   const registeredJpgs = USER_REFERENCE_LIBRARY_V100.map(entry => entry.path.replace(/^\//, '')).filter(path => path.endsWith('.jpg'));
   assert.deepEqual([...new Set(registeredJpgs)].sort(), [...USER_REFERENCE_JPG_PATHS_V100].sort(), 'Reference JPG allowlist differs from the runtime registry.');

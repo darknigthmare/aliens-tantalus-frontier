@@ -61,8 +61,11 @@ test('V115 sprite review preserves the two original V114 runtime HTML files and 
   assert.deepEqual([...ALIENS1986_RUNTIME_FILES], ['dlc/aliens-1986/index.html', 'dlc/aliens-1986/game.html']);
   assert.equal(ALIENS1986_GAME_BYTES, 780305);
   assert.equal(ALIENS1986_GAME_SHA256, '9f1b902e7546dff18867d9b0d1cb638bc9d256863654be5e2e74bc5cb301548d');
-  assert.deepEqual(await verifyAliens1986Runtime(root), {
-    runtimeFiles: 2, runtimeBytes: 782652,
-    gameSha256: '9f1b902e7546dff18867d9b0d1cb638bc9d256863654be5e2e74bc5cb301548d',
-  });
+  // After the V116-V123 presentation merge the runtime verifier also counts the
+  // admitted raster files; the two V114 HTML files keep their pinned bytes.
+  const runtime = await verifyAliens1986Runtime(root);
+  assert.equal(runtime.runtimeFiles, 2);
+  assert.equal(runtime.rasterRevision, null, 'the source tree keeps the original V114 game HTML');
+  for (const key of ['gameSha256', 'originalGameSha256'])
+    assert.equal(runtime[key], '9f1b902e7546dff18867d9b0d1cb638bc9d256863654be5e2e74bc5cb301548d', key);
 });

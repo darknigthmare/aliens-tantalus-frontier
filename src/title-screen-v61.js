@@ -13,7 +13,7 @@ const START_KEYS = new Set(['Enter', 'Space', 'NumpadEnter']);
 const MENU_KEYS = new Set([...START_KEYS, 'ArrowUp', 'ArrowDown', 'Home', 'End', 'Tab', 'Escape']);
 
 export class TitleScreenController {
-  constructor({ root, app, scene = null, getSave, getRecoveryStatus = () => null, onUnlock, onContinue, onNewTimeline, onForge, onOptions, onDlc, onAliens1986, onCovenant }) {
+  constructor({ root, app, scene = null, getSave, getRecoveryStatus = () => null, onUnlock, onContinue, onNewTimeline, onForge, onOptions, onDlc, onAliens1986, onCovenant, onRiverOfPain, onAlienEarth }) {
     if (!root || !app) throw new Error('Surface écran titre V61 absente.');
     this.root = root;
     this.app = app;
@@ -28,6 +28,8 @@ export class TitleScreenController {
     this.onDlc = onDlc;
     this.onAliens1986 = onAliens1986;
     this.onCovenant = onCovenant;
+    this.onRiverOfPain = onRiverOfPain;
+    this.onAlienEarth = onAlienEarth;
     this.state = 'idle';
     this.gamepadFrame = 0;
     this.gamepads = new Map();
@@ -43,7 +45,9 @@ export class TitleScreenController {
     this.newButton = root.querySelector('#title-new');
     this.dlcButton = root.querySelector('#title-dlc');
     this.forgeButton = root.querySelector('#title-forge');
+    this.riverOfPainButton = root.querySelector('#title-river-of-pain');
     this.aliens1986Button = root.querySelector('#title-aliens1986');
+    this.alienEarthButton = root.querySelector('#title-alien-earth');
     this.covenantButton = root.querySelector('#title-covenant');
     this.optionsButton = root.querySelector('#title-options');
     this.profileStatus = root.querySelector('#title-profile-status');
@@ -67,8 +71,10 @@ export class TitleScreenController {
       this.listeners.push(() => target.removeEventListener(type, listener));
     };
     for (const [button, action] of [[this.startButton, 'openMenu'], [this.continueButton, 'continueGame'],
-      [this.optionsButton, 'openOptions'], [this.newButton, 'requestNewTimeline'], [this.dlcButton, 'openDlc'], [this.forgeButton, 'openForge']]) {
-      if (!button) continue; // Historical title fixtures have no extensions button.
+      [this.optionsButton, 'openOptions'], [this.newButton, 'requestNewTimeline'], [this.dlcButton, 'openDlc'], [this.forgeButton, 'openForge'],
+      [this.riverOfPainButton, 'openRiverOfPain'], [this.alienEarthButton, 'openAlienEarth']]) {
+      // Historical and embedded title fixtures can omit the optional extension entries.
+      if (!button) continue;
       listen(button, 'click', (event) => {
         // A double click is a single intention, never confirmation of an overwrite.
         if (event.detail > 1) return;
@@ -112,7 +118,7 @@ export class TitleScreenController {
   }
 
   menuButtons() {
-    return [this.continueButton, this.newButton, this.dlcButton, this.forgeButton, this.aliens1986Button, this.covenantButton, this.optionsButton]
+    return [this.continueButton, this.newButton, this.dlcButton, this.riverOfPainButton, this.forgeButton, this.aliens1986Button, this.alienEarthButton, this.covenantButton, this.optionsButton]
       .filter((button) => button && !button.hidden && !button.disabled);
   }
 
@@ -245,11 +251,27 @@ export class TitleScreenController {
   }
 
   openAliens1986() {
-    if (this.root.hidden || this.state !== 'menu') return;
+    if (this.root.hidden || this.state !== 'menu' || typeof this.onAliens1986 !== 'function') return false;
     this.cancelNewTimelineConfirmation();
-    this.suspendInput();
-    if (this.onAliens1986) return this.onAliens1986();
-    globalThis.location.assign('/dlc/aliens-1986/');
+    // Pending gamepad edges never follow the player into the independent DLC.
+    this.suspendInput?.();
+    // Leave this menu usable when navigation is refused. The independent DLC
+    // owns its checkpoint and does not invoke a native campaign action.
+    return this.onAliens1986() !== false;
+  }
+
+  openRiverOfPain() {
+    if (this.root.hidden || this.state !== 'menu' || typeof this.onRiverOfPain !== 'function') return false;
+    this.cancelNewTimelineConfirmation();
+    // Navigation leaves both timelines in their own save systems. Keep this
+    // surface usable if navigation is refused; no campaign action runs here.
+    return this.onRiverOfPain() !== false;
+  }
+
+  openAlienEarth() {
+    if (this.root.hidden || this.state !== 'menu' || typeof this.onAlienEarth !== 'function') return false;
+    this.cancelNewTimelineConfirmation();
+    return this.onAlienEarth() !== false;
   }
 
   requestNewTimeline() {
@@ -383,6 +405,9 @@ export class TitleScreenController {
       menuVisible: !this.menu.hidden,
       forgeAvailable: Boolean(this.forgeButton),
       dlcAvailable: Boolean(this.dlcButton && this.onDlc),
+      riverOfPainAvailable: Boolean(this.riverOfPainButton && this.onRiverOfPain),
+      aliens1986Available: Boolean(this.aliens1986Button && this.onAliens1986),
+      alienEarthAvailable: Boolean(this.alienEarthButton && this.onAlienEarth),
       continueTarget: resolveTitleContinueTarget(this.getSave()),
       resumeContext: this.menuContextV89,
       scene: this.scene?.getSnapshot?.() || null

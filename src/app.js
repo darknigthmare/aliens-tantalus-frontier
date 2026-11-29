@@ -303,6 +303,8 @@ let activeView = 'command';
 let worldSheetOpenV188 = false; // V188 phone bottom sheet of the galaxy map
 const hubControlBindingsV133 = [];
 let standaloneContext = null;
+let leavingForEarthV12 = false;
+let audioSceneBeforeEarthV12 = null;
 // A rejected terminal balance never becomes a false victory or a paid retreat.
 let pendingResolutionV121 = null;
 let forgePlaytest = null;
@@ -1070,6 +1072,38 @@ const titleScreen = new TitleScreenController({
         ? 'Aliens (1986) could not be opened. Please try again.'
         : 'Aliens (1986) ne peut pas être ouvert. Réessayez.';
       titleScreen.scheduleFocus(titleScreen.aliens1986Button, 'menu');
+      return false;
+    }
+  },
+  onRiverOfPain: () => {
+    // Same host shutdown as the other independent expeditions; a refused
+    // navigation leaves the title menu and the native campaign untouched.
+    try {
+      launchDlcExpedition({ href: '/dlc/fleuve-de-la-douleur/' });
+    } catch {
+      titleScreen.liveStatus.textContent = currentLanguageV185() === 'en'
+        ? 'River of Pain could not be opened. Please try again.'
+        : 'Fleuve de la Douleur ne peut pas être ouvert. Réessayez.';
+      titleScreen.scheduleFocus(titleScreen.riverOfPainButton, 'menu');
+      return false;
+    }
+  },
+  onAlienEarth: () => {
+    // Opening Earth from the title does not commit a native campaign or Forge session.
+    if (leavingForEarthV12) return false;
+    leavingForEarthV12 = true;
+    audioSceneBeforeEarthV12 = audio.scene;
+    try {
+      hubEngine.stop(false); engine.stop();
+      bioforgeRuntimeV80.stopBioforgeEngineOnlyV80();
+      audio.setScene(null); audio.stopEffects(); audio.stopMusic(0);
+      globalThis.location.assign('/dlc/alien-earth/v12/index.html');
+      return true;
+    } catch (error) {
+      leavingForEarthV12 = false;
+      audio.setScene(audioSceneBeforeEarthV12); audioSceneBeforeEarthV12 = null;
+      titleScreen.liveStatus.textContent = 'La campagne Earth est indisponible. Le profil Tantalus est conservé.';
+      return false;
     }
   },
   onOptions: () => {
@@ -6098,6 +6132,7 @@ function bind() {
   globalThis.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); deferredInstall = event; byId('install-app').hidden = false; });
   byId('install-app').onclick = async () => { if (!deferredInstall) return; deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; byId('install-app').hidden = true; };
   globalThis.addEventListener('beforeunload', () => {
+    if (leavingForEarthV12) return;
     disposePlayerAppearancePreviewV126();
     // The expedition owns separate notebooks. Opening it must not rewrite the
     // native campaign or its selection, even through the unload autosave.
@@ -6193,8 +6228,21 @@ async function boot() {
   applyRuntimeSettings();
   renderAll();
   startGalaxyJumpSchedulerV116();
-  globalThis.addEventListener('pagehide', () => { clearInterval(galaxyJumpTimerV116); galaxyJumpTimerV116 = null; });
-  globalThis.addEventListener('pageshow', event => { if (event.persisted) startGalaxyJumpSchedulerV116(); });
+  globalThis.addEventListener('pagehide', event => {
+    clearInterval(galaxyJumpTimerV116); galaxyJumpTimerV116 = null;
+    if (leavingForEarthV12 && !event.persisted) audio.dispose();
+  });
+  globalThis.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      const returningFromEarthV12 = leavingForEarthV12;
+      leavingForEarthV12 = false;
+      if (returningFromEarthV12) {
+        audio.setScene(audioSceneBeforeEarthV12); audioSceneBeforeEarthV12 = null;
+        void audio.unlock().catch(() => {});
+      }
+      startGalaxyJumpSchedulerV116();
+    }
+  });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('/sw.js').catch(() => {});
   void audio.prepare();
   globalThis.__ATF_AUDIO_V77__ = audio;
