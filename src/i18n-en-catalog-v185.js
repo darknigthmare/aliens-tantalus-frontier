@@ -8015,7 +8015,12 @@ export const EN_CATALOG_V185 = Object.freeze({
 "Xénomorphe bas qui avance à quatre pattes. Il se pend sous les passerelles, se laisse tomber sur un marine qui passe dessous et frappe en touchant le sol ; loin de sa proie, il prend un conduit.": "A low xenomorph that moves on all fours. It hangs under catwalks, drops on a marine passing below and strikes as it lands; far from its prey, it takes a vent.",
 "Caste du projet : aucune caste nommée « Rampant », ni petite créature de plafond et de conduits, n’a été trouvée dans les films, jeux, comics, romans et jeu de rôle consultés (recherche du 2026-11-29). Comportement inspiré des conduits d’Alien (1979), du plafond d’Aliens (1986), du Lurker d’Aliens: Colonial Marines (2013) et du Prowler d’Aliens: Fireteam Elite (2021), qui guette caché, bondit et plaque sa proie. Art provisoire.": "Project caste: no caste named “Crawler”, nor any small ceiling-and-duct creature, was found in the films, games, comics, novels and roleplaying game consulted (search of 2026-11-29). The behaviour draws on the ducts of Alien (1979), the ceiling of Aliens (1986), the Lurker of Aliens: Colonial Marines (2013) and the Prowler of Aliens: Fireteam Elite (2021), which waits hidden, pounces and pins its prey. Placeholder art.",
 "Projet (caste « Rampant », décision du propriétaire du 2026-11-29)": "Project (« Crawler » caste, owner decision of 2026-11-29)",
-"Rampant": "Crawler"
+"Rampant": "Crawler",
+// V188 owner decisions 2026-11-29, second round (V-7e: 3.1 by the plateau, S2 by the aft airlock).
+"Le dropship s’est posé sur le plateau : la croûte a résonné sous les patins.": "The dropship set down on the plateau: the crust rang under the skids.",
+"Idris Kwan (radio) : « Vous êtes à l’arrière. Les disjoncteurs de ce côté : pont arrière, habitation, pont de contrôle. Puis le réacteur. »": "Idris Kwan (radio): \"You are aft. The breakers on this side: aft deck, habitation, control deck. Then the reactor.\"",
+"Kwan : « Un secteur en ligne. Les deux autres : l’habitation et le pont de contrôle, au-dessus de vous. »": "Kwan: \"One sector online. The other two: habitation and the control deck, above you.\"",
+"Kwan : « Trois secteurs en ligne. Le réacteur est au milieu de la station : allez-y. »": "Kwan: \"Three sectors online. The reactor is amidships: go.\""
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).
@@ -8729,5 +8734,8 @@ export const EN_PATTERNS_V185 = Object.freeze({
 // V188 owner decisions 2026-11-29 (playthrough 2026-11-28 R1).
 "· {0} en convalescence": "· {0} convalescent",
 "{0} : blessure grave, convalescence {1} jours.": "{0}: grave wound, {1} days of convalescence.",
-"Convalescence · jour {0}": "Convalescent · day {0}"
+"Convalescence · jour {0}": "Convalescent · day {0}",
+// V188 owner decisions 2026-11-29, second round (R1-a: the Echo-9 reserve count).
+"{0} affectés · {1} disponibles en réserve": "{0} assigned · {1} available in reserve",
+"{0} affectés · {1} disponibles en réserve{2}": "{0} assigned · {1} available in reserve{2}"
 });

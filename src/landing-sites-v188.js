@@ -54,19 +54,18 @@ export const LANDING_SINGLE_SITE_REASONS_V188 = Object.freeze({
   'colony-c2': t('le processeur se traverse de bas en haut : l’arrivée par le pont du bas est la seule qui garde la passerelle, les conduits et le nid dans l’ordre', 'the processor is crossed bottom to top: the low-deck arrival is the only one that keeps the gantry, the ducts and the nest in order'),
   'colony-c4': t('la porte de sécurité est scellée, la grille et la porte du toit soudées : une arrivée à l’est tomberait sur le rassemblement avant les indices des dortoirs', 'the security gate is sealed, the grate and the roof door welded: an eastern arrival would reach the gathering before the dormitory clues'),
   'station-s1': t('l’arrimage au collier d’Echo-8 est la mission elle-même', 'docking at Echo-8’s collar is the mission itself'),
-  'station-s2': t('chaque cloison du pont bas est le seul passage de sa section : une autre entrée sauterait des sections', 'each low-deck bulkhead is the only way through its section: another entry would skip sections'),
   'station-s3': t('chaque cloison du pont bas est le seul passage de sa section : une autre entrée sauterait des sections', 'each low-deck bulkhead is the only way through its section: another entry would skip sections'),
   'queens-2-2-sol': t('le convoi des mineurs part de la vallée', 'the miners’ convoy leaves from the valley'),
   'queens-2-4-aire': t('l’ascension de l’aiguille commence au pied de la crête', 'the climb of the needle starts at the foot of the ridge'),
   'queens-2-5-carte': t('les ponts de la tour se remontent dans l’ordre', 'the tower decks are climbed in order'),
-  'queens-3-1-peau': t('les membranes de la croûte sont placées sur la route depuis la vallée ; une autre arrivée en sauterait', 'the crust membranes are placed on the route from the valley; another arrival would skip some'),
   'queens-3-2-ombelle': t('la base enterrée s’ouvre par son quai à caissons', 'the buried base opens through its casket dock'),
-  'special-narrative-qz17': t('QZ-17 garde son insertion par les quais : CIN-10 et le tableau du tube d’amarrage (« Quatre accès. Aucun ne répond. ») partent de là, et une arrivée par le sas arrière laisserait la cale QZ17 et ses rencontres écrites derrière l’escouade',
-    'QZ-17 keeps its docks insertion: CIN-10 and the docking-tube board ("Four accesses. None answers.") start there, and an arrival through the aft airlock would leave the QZ17 hold and its written encounters behind the squad')
 });
 // Owner decision V-7b of 2026-11-29: a second, purpose-built entry for the dedicated levels where it is credible
 // (S4 « Le hub Asphodèle » by the aft service airlock, 2.1 « Relais Gorge-Seize » by the east flight platform).
 // The other dedicated levels keep a single site, their reason above updated the same day.
+// Owner decisions V-7d and V-7e of 2026-11-29: QZ-17 by the aft quay (one of the four accesses of CIN-10, the
+// maintenance duct, answers after a manual override), 3.1 by the exposed plateau (one membrane fewer, a noisy landing)
+// and S2 by the aft airlock (the three sector breakers reordered on that side). Their single-site reasons are removed.
 
 /** Story missions with a dedicated level that do get a choice: the sites of their template they keep, and their own wording. */
 const STORY_SITES_V188 = Object.freeze({
@@ -83,12 +82,26 @@ const STORY_SITES_V188 = Object.freeze({
     'sas-arriere': Object.freeze({ name: t('Sas de service arrière', 'Aft service airlock'), note: t('arrimé à l’arrière, sous le puits de jonction : le nid est tout près, le quai à tenir à l’autre bout de la station', 'docked aft, under the junction shaft: the nest is close, the quay to hold at the other end of the station') }) }) }),
   // V-7b: Orlov sets down on the east flight platform, where he will take the miners off; the squad walks in through
   // the east storm shutter. The relay and its two shutters are unchanged; a pack still comes from each side.
+  // V-7e: the dropship sets down on the exposed plateau (planet-surface-b), past the first membrane; the landing rings the crust.
+  'queens-3-1-peau': Object.freeze({ sites: Object.freeze(['vallee', 'plateau']), objectiveNodeId: 'planet-ruin', names: Object.freeze({
+    vallee: Object.freeze({ name: t('Vallée de la croûte', 'Crust valley'), note: t('le site habituel : trois membranes sur la route directe, un atterrissage discret', 'the usual site: three membranes on the direct route, a quiet landing') }),
+    plateau: Object.freeze({ name: t('Plateau exposé', 'Exposed plateau'), note: t('plus près de la balise, une membrane de moins ; mais l’atterrissage fait résonner la croûte', 'closer to the marker, one membrane fewer; but the landing rings the crust') }) }) }),
+  // V-7e: the shuttle docks at the aft airlock; the three sector breakers of that side (aft deck, habitation, control
+  // deck) replace the bow ones, then the reactor, CASSIUS, and back to the aft airlock (station-mission-levels-v188.js).
+  'station-s2': Object.freeze({ sites: Object.freeze(['amarrage', 'sas-arriere']), objectiveNodeId: 'ship-reactor', names: Object.freeze({
+    amarrage: Object.freeze({ name: t('Collier d’arrimage', 'Docking collar'), note: t('le site habituel : les disjoncteurs de la proue, puis le réacteur', 'the usual site: the bow breakers, then the reactor') }),
+    'sas-arriere': Object.freeze({ name: t('Sas extérieur arrière', 'Aft outer airlock'), note: t('arrimé à l’arrière : les disjoncteurs de ce côté, le réacteur au milieu, la proue jamais traversée', 'docked aft: the breakers on that side, the reactor amidships, the bow never crossed') }) }) }),
+  // V-7d: the dropship docks on the aft quay of the freighter; of the four accesses of CIN-10, the maintenance duct
+  // answers after a manual override at its aft mouth and leads into the ship (qz17-rear-entry-v188.js).
+  'special-narrative-qz17': Object.freeze({ sites: Object.freeze(['amarrage', 'sas-arriere']), objectiveNodeId: 'ship-cargo', names: Object.freeze({
+    amarrage: Object.freeze({ name: t('Tube d’amarrage des quais', 'Docks docking tube'), note: t('le site habituel : le tableau des quatre accès, la cale QZ17 juste derrière', 'the usual site: the board of the four accesses, the QZ17 hold right behind') }),
+    'sas-arriere': Object.freeze({ name: t('Quai arrière · conduit de maintenance', 'Aft quay · maintenance duct'), note: t('le quatrième accès répond en forçage manuel : on entre par le conduit, la cale est à l’autre bout', 'the fourth access answers on manual override: in through the duct, the hold is at the far end') }) }) }),
   'queens-2-1-relais': Object.freeze({ sites: Object.freeze(['perimetre', 'aire']), objectiveNodeId: 'colony-plaza', names: Object.freeze({
     perimetre: Object.freeze({ name: t('Volet ouest', 'West shutter'), note: t('le site habituel : on entre par le volet ouest ; l’extraction d’Orlov est à l’est, après le relais', 'the usual site: in through the west shutter; Orlov’s extraction is east, past the relay') }),
     aire: Object.freeze({ name: t('Plate-forme d’envol', 'Flight platform'), note: t('à l’est, là où Orlov reprendra les mineurs : on entre par le volet est, le relais est à soixante mètres', 'east, where Orlov will take the miners off: in through the east shutter, the relay is sixty metres away') }) }) })
 });
 /** Ids of the dedicated story levels (kept here so the policy reads one list; the level modules keep their own). */
-const DEDICATED_LEVEL_IDS_V188 = Object.freeze(['colony-c1', 'colony-c2', 'colony-c3', 'colony-c4', 'station-s1', 'station-s2', 'station-s3', 'station-s4',
+const DEDICATED_LEVEL_IDS_V188 = Object.freeze(['special-narrative-qz17', 'colony-c1', 'colony-c2', 'colony-c3', 'colony-c4', 'station-s1', 'station-s2', 'station-s3', 'station-s4',
   'queens-2-1-relais', 'queens-2-2-sol', 'queens-2-4-aire', 'queens-2-5-carte', 'queens-3-1-peau', 'queens-3-2-ombelle']);
 /** Missions whose arrival belongs to their own staging (special operations, Act V races, Fiorina): one site, nothing offered. */
 const STAGED_ARRIVAL = /^(?:special-|fiorina-)/;
@@ -104,7 +117,7 @@ export function landingSiteCatalogueV188(campaign) {
   const id = campaign?.id;
   if (typeof id !== 'string' || !WORLDS.some(world => world.id === campaign.worldId)) return [];
   if (Array.isArray(campaign?.landingSitesV188)) return []; // an explicit declaration is read by voyage-v188.js as before
-  if (LANDING_SINGLE_SITE_REASONS_V188[id] || STAGED_IDS_V188.includes(id) || STAGED_ARRIVAL.test(id)) return [];
+  if (LANDING_SINGLE_SITE_REASONS_V188[id] || STAGED_IDS_V188.includes(id) || STAGED_ARRIVAL.test(id) && !STORY_SITES_V188[id]) return [];
   const template = LANDING_TEMPLATE_SITES_V188[templateOf(campaign)];
   if (!template) return [];
   const story = STORY_SITES_V188[id];

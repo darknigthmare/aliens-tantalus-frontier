@@ -48,7 +48,7 @@ test('bible texts are carried verbatim', () => {
   const quoted = ['Vous remplacez l’équipe Echo-8.', 'Personne ne déclenche une quarantaine rouge pour une panne de relais.',
     'Les conteneurs scellés partent avant nous depuis trois semaines.', 'Ramenez-le en quarantaine. Pas au triage.',
     'Priorité cargaison maintenue, conformément à la clause d’acheminement.',
-    'Quatre accès. Aucun ne répond. Le détecteur est calme. Trop calme.', 'Ne concluez pas. Rapportez.',
+    'Quatre accès. Aucun ne répond à distance. Le détecteur est calme. Trop calme.', 'Ne concluez pas. Rapportez.',
     'S’ils nous déclarent non viables, ils reprennent tout, nous compris.', 'Bon retour. Cette fois, je l’écris.'];
   const all = JSON.stringify(CINEMATICS_V188);
   for (const text of quoted) { assert.ok(bible.includes(text), `bible: ${text}`); assert.ok(all.includes(text), `cinematic: ${text}`); }

@@ -107,8 +107,8 @@ export const CINEMATICS_V188 = Object.freeze({
   'cin-10': Object.freeze({ id: 'cin-10', title: t('Les quais déserts', 'The empty docks'), music: null, shots: Object.freeze([
     shot(14, 'dropship-rain', { caption: t('COCYTE · QUAIS QZ-17', 'COCYTE · QZ-17 DOCKS') }),
     shot(16, 'dialogue', { scene: 'dropship', radio: true, line: line('ROOK · RADIO', 'crew-06-rook',
-      'Quatre accès. Aucun ne répond. Le détecteur est calme. Trop calme.',
-      'Four accesses. None answering. The tracker is quiet. Too quiet.') })
+      'Quatre accès. Aucun ne répond à distance. Le détecteur est calme. Trop calme.',
+      'Four accesses. None answering remotely. The tracker is quiet. Too quiet.') })
   ]) }),
   'cin-11': Object.freeze({ id: 'cin-11', title: t('Ouvert de l’intérieur', 'Opened from inside'), music: null, shots: Object.freeze([
     shot(15, 'cradle', { caption: t('BERCEAU DE TRANSPORT RÉFRIGÉRÉ · OUVERT DE L’INTÉRIEUR', 'REFRIGERATED TRANSPORT CRADLE · OPENED FROM INSIDE') }),

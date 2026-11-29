@@ -18,12 +18,13 @@
 // - CIN-11: the frosted transport cradle, opened from inside, stands in the maintenance alcove
 //   where the maintenance duct comes out (ship-airlock-wall-exit). The alcove stays shut unless
 //   the maintenance route was chosen;
-// - « Quatre accès. Aucun ne répond. » (CIN-10): a docking-tube board lists the four accesses that
-//   exist in the level (pressurised spine, service ladder, hull lift, maintenance duct).
+// - « Quatre accès. Aucun ne répond à distance. » (CIN-10): a docking-tube board lists the four accesses that
+//   exist in the level (pressurised spine, service ladder, hull lift, maintenance duct); since V-7d (2026-11-29) the
+//   duct is marked « MANUEL »: it answers a manual override at its aft mouth, the rear entry (qz17-end-access-v188.js).
 
 import { drawDepthPropV188 } from './depth-props-v188.js';
 import { prepareBiologicalArtV188, drawBiologicalCradleV188 } from './biological-art-v188.js';
-import { withQz17EndAccessV188 } from './qz17-end-access-v188.js';
+import { withQz17EndAccessV188, drawQz17AccessStatusV188 } from './qz17-end-access-v188.js';
 
 export const QZ17_CAMPAIGN_ID_DRESSING_V188 = 'special-narrative-qz17';
 export const QZ17_PX_PER_METRE_V188 = 51;
@@ -72,7 +73,7 @@ export const QZ17_ACCESS_POINTS_V188 = Object.freeze([
   Object.freeze({ id: 'spine', kind: 'door', ref: 'dock-bulkhead', fr: 'SAS PRINCIPAL · SOUTES', en: 'MAIN AIRLOCK · HOLDS' }),
   Object.freeze({ id: 'service', kind: 'ladder', ref: 'ship-e08', fr: 'ÉCHELLE DE SERVICE', en: 'SERVICE LADDER' }),
   Object.freeze({ id: 'hull', kind: 'lift', ref: 'ship-e14', fr: 'ASCENSEUR DE COQUE', en: 'HULL LIFT' }),
-  Object.freeze({ id: 'maintenance', kind: 'vent', ref: 'ship-command-depth-entrance', fr: 'CONDUIT DE MAINTENANCE', en: 'MAINTENANCE DUCT' })
+  Object.freeze({ id: 'maintenance', kind: 'vent', ref: 'ship-command-depth-entrance', fr: 'CONDUIT DE MAINTENANCE', en: 'MAINTENANCE DUCT', override: true })
 ]);
 export const QZ17_CRADLE_EXIT_VENT_V188 = 'ship-airlock-wall-exit';
 const HOLD_SLEEPER_SPAWN = 'ship-cargo-stalkers';
@@ -223,19 +224,10 @@ export function drawQz17GantryV188(ctx, gantry, bounds) {
   ctx.moveTo(tx - 4, railY + 200); ctx.lineTo(tx - 22, railY + 236); ctx.moveTo(tx + 4, railY + 200); ctx.lineTo(tx + 18, railY + 228); ctx.stroke();
 }
 
-/** Docking-tube board, CIN-10: four accesses, none answering. */
+/** Docking-tube board, CIN-10: four accesses, none answering remotely; owner decision V-7d (2026-11-29): the
+ * maintenance duct takes a manual override at its aft mouth (amber, « MANUEL »), the rear entry of the aft quay. */
 export function drawQz17AccessBoardV188(ctx, board, english = false) {
-  const { x, y, w, h } = board;
-  ctx.fillStyle = '#0b1210'; ctx.fillRect(x, y, w, h);
-  ctx.strokeStyle = '#5d6f62'; ctx.lineWidth = 2; ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
-  ctx.font = '700 9px monospace'; ctx.textAlign = 'left'; ctx.fillStyle = '#c9d6c4';
-  ctx.fillText(english ? 'QZ17 · ACCESS STATUS' : 'QZ17 · ÉTAT DES ACCÈS', x + 8, y + 14);
-  QZ17_ACCESS_POINTS_V188.forEach((access, index) => {
-    const ly = y + 30 + index * 14;
-    ctx.fillStyle = '#b8332b'; ctx.fillRect(x + 8, ly - 7, 7, 7); // no answer
-    ctx.fillStyle = '#9fb3a2'; ctx.fillText(`${index + 1} ${english ? access.en : access.fr}`, x + 20, ly);
-  });
-  ctx.fillStyle = '#d65a4c'; ctx.fillText(english ? 'NONE ANSWERING' : 'AUCUN NE RÉPOND', x + 8, y + h - 6);
+  return drawQz17AccessStatusV188(ctx, board, english, null);
 }
 
 /** CIN-11: the maintenance alcove; the cradle is frosted, its lid forced from inside, restraints torn. */
