@@ -299,3 +299,115 @@ test('Options: additive saved setting (default ON, older saves ON, only false tu
   assert.match(dev, /engine\.squadRigDevOffV188 = Boolean\(t\.squadLegacyAtlas\)/);
   assert.match(dev, /\['squadLegacyAtlas', 'Coéquipiers : ancien rendu \(atlas\)'\]/);
 });
+
+// —— Owner decisions Q-M5 (named likeness behind named slots) and Q-M6 (rounds from the drawn muzzle), 2026-11-28 ——
+// Fixture (declared): the named crew roster above (Mara Vega embodied, BISHOP-9, Tamsin Velez and Pablo Reyes as mates),
+// or the V85 recruits; a pinned target (speed 0, damage 0, 10^6 health) re-placed every frame; walls as stated per case.
+// Injections: emitCommittedWeaponShotV124 is wrapped on the instance to read each committed squad round and to draw its
+// shooter at that instant (same drawSquadActor call as the game).
+import { existsSync } from 'node:fs';
+import { SQUAD_CREW_LIKENESS_V188, SQUAD_CREW_ART_SLOTS_V188, SQUAD_CREW_SLOT_CONTRACT_V188 } from '../src/squad-crew-likeness-v188.js';
+
+test('Q-M5: each named crew member has its own likeness behind four named slots awaiting the final art', () => {
+  assert.equal(Object.keys(SQUAD_CREW_LIKENESS_V188).length, CREW.length);
+  const signatures = new Set();
+  for (const member of CREW) {
+    const look = SQUAD_CREW_LIKENESS_V188[member.id], slug = member.id.replace(/^crew-\d\d-/, '');
+    assert.ok(look, member.id);
+    assert.deepEqual({ ...look.slots }, { head: `crew.${slug}.head.v188`, torso: `crew.${slug}.torso.v188`,
+      arms: `crew.${slug}.arms.v188`, legs: `crew.${slug}.legs.v188` });
+    assert.equal(look.slotStatus, 'placeholder-canvas-primitives');
+    for (const path of [look.source.atlas, look.source.missionAtlas]) assert.ok(existsSync(resolve(repository, `.${path}`)), path);
+    for (const key of ['skin', 'hair', 'jacket', 'trousers', 'boots']) assert.match(look[key], /^#[0-9a-f]{6}$/, `${member.id} ${key}`);
+    // Synthetic tells exactly for the three synthetics of the crew table.
+    assert.equal(Boolean(look.synthetic), member.species === 'synthetic', member.id);
+    assert.ok(look.weapon === ID.rifle || look.weapon === ID.pistol, member.id);
+    signatures.add([look.skin, look.hair, look.hairStyle, look.headgear, look.jacket].join('|'));
+  }
+  assert.equal(signatures.size, CREW.length, 'no two characters share the same head and torso signature');
+  assert.equal(SQUAD_CREW_ART_SLOTS_V188.length, CREW.length * 4);
+  assert.equal(new Set(SQUAD_CREW_ART_SLOTS_V188.map(slot => slot.id)).size, SQUAD_CREW_ART_SLOTS_V188.length);
+  assert.ok(SQUAD_CREW_ART_SLOTS_V188.every(slot => slot.status === 'awaiting-final-art' && slot.imageKey === null && slot.path === null
+    && SQUAD_CREW_SLOT_CONTRACT_V188[slot.part]?.anchors.length >= 2));
+});
+
+test('Q-M5: named mates are deterministic, and reduced motion keeps their likeness without secondary motion', async () => {
+  const a = await drive(squadFixture({ crew: NAMED_CREW() }), WALK), b = await drive(squadFixture({ crew: NAMED_CREW() }), WALK);
+  assert.equal(JSON.stringify(a), JSON.stringify(b));
+  const reduced = squadFixture({ crew: NAMED_CREW(), reducedMotion: true });
+  const frames = await drive(reduced, [[.5, ['KeyD']]]);
+  assert.ok(frames.some(frame => frame.members.some(member => member.visual?.likeness)));
+  for (const member of squad(reduced)) { assert.equal(member.squadRigSecondaryV188, null); assert.equal(member.squadRigPostureV188, null); }
+});
+
+async function firing({ enabled = true, crew = NAMED_CREW(), walls = [], seconds = 3.5 } = {}) {
+  const subject = squadFixture({ enabled, crew }), engine = subject.engine;
+  const place = { x: 470, y: 870 };
+  const enemy = { id: 'qm6-target', ...place, w: 40, h: 60, alive: true, health: 1e6, maxHealth: 1e6, armor: 0, grounded: true,
+    isBoss: false, staggerClock: 0, hurtClock: 0, revealed: 0, alert: true, biology: 'xenomorph', name: 'drone', vx: 0, vy: 0, speed: 0, damage: 0 };
+  Object.assign(engine, { enemies: [enemy], walls });
+  const shots = [], original = engine.emitCommittedWeaponShotV124;
+  engine.emitCommittedWeaponShotV124 = function (actor, bullet, ...rest) {
+    const result = original.call(this, actor, bullet, ...rest);
+    if (actor?.squadMember && bullet?.owner === actor) {
+      subject.drawing.reset(); engine.drawSquadActor(subject.drawing.ctx, actor);
+      shots.push({ crewId: actor.crewId, origin: { x: bullet.x, y: bullet.y }, aiPivotY: actor.y + 36, pivotY: bullet.pivotY,
+        decision: bullet.squadRigShotV188 ? structuredClone(bullet.squadRigShotV188) : null,
+        drawn: actor.squadRigVisualV188?.muzzle ? { ...actor.squadRigVisualV188.muzzle } : null });
+    }
+    return result;
+  };
+  const allies = () => [engine.player, ...squad(subject)].map(actor => actor.health);
+  const before = allies();
+  for (let n = 0; n < Math.round(seconds * 60); n++) {
+    if (n === Math.round((seconds - 1.2) * 60)) squad(subject).forEach(member => { member.fireClock = 99; member.ammo = 0; });
+    advance(engine, 1 / 60, 60); await subject.flush();
+    Object.assign(enemy, { ...place, vx: 0, vy: 0, alive: true });
+  }
+  return { shots, damage: 1e6 - enemy.health, alliesBefore: before, alliesAfter: allies() };
+}
+
+for (const [label, crew] of [['named crew', NAMED_CREW], ['recruits', () => recruits.slice(0, 4)]]) {
+  test(`Q-M6 (${label}): rounds leave from the drawn muzzle with the switch on, from the AI origin with it off; hits unchanged`, async () => {
+    const on = await firing({ crew: crew() }), off = await firing({ enabled: false, crew: crew() });
+    assert.ok(on.shots.length > 0, 'the mates fire');
+    assert.deepEqual(on.shots.map(shot => shot.crewId), off.shots.map(shot => shot.crewId), 'same AI: same shooters, same order');
+    let worst = 0;
+    for (const shot of on.shots) {
+      assert.equal(shot.decision?.origin, 'drawn-muzzle', `${shot.crewId}: ${shot.decision?.reason}`);
+      worst = Math.max(worst, Math.hypot(shot.origin.x - shot.drawn.x, shot.origin.y - shot.drawn.y));
+    }
+    assert.ok(worst <= 1e-6, `origin to drawn muzzle ${worst} px`);
+    // OFF: untouched rounds (named crew: the V52 AI pivot, 36 px under the top of the box; recruits: their V85/V130 path).
+    for (const shot of off.shots) { assert.equal(shot.decision, null); if (label === 'named crew') assert.equal(shot.pivotY, shot.aiPivotY, 'old AI pivot'); }
+    // Same rounds reach the same pinned target; nobody on the squad side is hurt (no friendly fire, ON or OFF).
+    assert.equal(on.damage, off.damage);
+    assert.ok(on.damage > 0);
+    assert.deepEqual(on.alliesAfter, on.alliesBefore); assert.deepEqual(off.alliesAfter, off.alliesBefore);
+    console.log(`# Q-M6 ${label}: ${on.shots.length} rounds, origin = drawn muzzle within ${worst.toExponential(1)} px, damage ${on.damage} (on) = ${off.damage} (off)`);
+  });
+}
+
+test('Q-M6: a wall between the mates and the target still stops every round; a wall at the muzzle keeps the AI origin', async () => {
+  const wall = [{ id: 'qm6-wall', x: 380, y: 600, w: 24, h: 330 }];
+  const on = await firing({ walls: wall }), off = await firing({ enabled: false, walls: wall });
+  assert.ok(on.shots.length > 0);
+  assert.equal(on.damage, 0); assert.equal(off.damage, 0);
+  assert.ok(on.shots.every(shot => shot.origin.x < 380), 'no round starts beyond the wall');
+  // A short ledge right in front of a mate, across the way from its AI origin to its drawn muzzle but above the AI's
+  // own line to the target (the AI still fires): the round keeps the AI origin.
+  const probe = await firing({ seconds: 2.4 });
+  const first = probe.shots[0], from = first.decision.from;
+  const cut = { id: 'qm6-muzzle-ledge', x: (from.x + first.drawn.x) / 2 - 1, y: first.drawn.y - 8, w: 2, h: from.y - 3 - (first.drawn.y - 8) };
+  const blocked = await firing({ seconds: 2.4, walls: [cut] });
+  const same = blocked.shots.find(shot => shot.crewId === first.crewId);
+  assert.equal(same.decision.origin, 'ai'); assert.equal(same.decision.reason, 'obstructed');
+  assert.deepEqual(same.origin, same.decision.from, 'the AI origin is kept');
+  // No relocated round crossed the ledge on its way from the AI origin to the drawn muzzle.
+  const crosses = ({ decision: { from }, origin }) => {
+    if (!(Math.min(from.x, origin.x) <= cut.x + cut.w && Math.max(from.x, origin.x) >= cut.x)) return false;
+    const y = from.y + (origin.y - from.y) * (cut.x - from.x) / ((origin.x - from.x) || 1);
+    return y >= cut.y && y <= cut.y + cut.h;
+  };
+  assert.ok(blocked.shots.filter(shot => shot.decision.origin === 'drawn-muzzle').every(shot => !crosses(shot)), 'no round relocated through the ledge');
+});

@@ -1297,6 +1297,16 @@ Le tir des coéquipiers part toujours de l'IA (centre de la boîte, 36 px sous l
 **Options :**
 - **A.** Garder l'origine de l'IA.
 - **B.** Faire partir le tir de la bouche dessinée quand le rig est actif (lot combat).
+
+### Décisions du propriétaire du 2026-11-28 (coéquipiers nommés, origine des tirs) — appliquées
+
+- **Q-M5 → C.** Chaque coéquipier nommé reçoit une tête et un torse (et, pour garder sa tenue lisible, des bras et des jambes) à sa ressemblance, peints en primitives Canvas d'après son atlas du projet et le tableau de l'équipage (peau, coiffure ou couvre-chef, treillis, marque ; tells synthétiques pour BISHOP-9, DAVID-8R et ECHO-A), derrière quatre **emplacements nommés** par personnage (`crew.<nom>.head|torso|arms|legs.v188`, 64 au total, `awaiting-final-art`) pour l'art définitif à produire. Même rig, même mouvement et même interrupteur que les recrues ; coupé, l'ancien atlas est dessiné à l'identique (testé). Aucune ressemblance « 1:1 » revendiquée ; formes de grade [PROPOSÉ]. Planches de comparaison avec les atlas produites (`scripts/qa-squad-likeness-v188.mjs`). Détail : `PLAYER_MOTION_V188.md` § 12.
+- **Q-M6 → B.** Interrupteur ouvert et rig dessiné : la balle part de la bouche dessinée et passe par le point visé par l'IA à la distance de la cible ; si un mur, une couverture ou une porte se trouve entre l'ancienne origine (ou l'épaule) et la bouche, l'ancienne origine est gardée. Coupé : ancienne origine de l'IA. IA, boîtes, santé, armes et sauvegardes inchangées ; mêmes tireurs, mêmes dégâts sur cible fixe, mur et absence de tir ami vérifiés (`verify-squad-motion-rig-v188.mjs`).
+
+Questions ouvertes issues de ces décisions :
+
+- **Q-M7 [PRODUCTION].** Smartgun de Sanaa Doyle : aucun profil d'arme tenue M56 n'existe ; elle tient un M41A sur le rig. A : garder le M41A ; B : produire un profil M56 tenu (lot armes).
+- **Q-M8 [PRODUCTION].** Pistolet à une main (BISHOP-9 dans son atlas de mission) : le rig le tient à deux mains, comme le joueur. A : garder ; B : prise à une main pour les synthétiques (solveur des mains à étendre).
 ## Combat de la campagne, lot C : sièges et missions (2026-11-28) — valeurs par défaut appliquées et questions ouvertes
 
 Détail des règles et des valeurs : bible §56.22. Toutes les valeurs chiffrées sont **[PROPOSÉ]**.

@@ -11,7 +11,8 @@
 //   - frames advance with the dev frame step (1/60 s, dev pause); "atlas" cells set `squadRigDevOffV188`
 //     (what the dev panel toggle sets), "rig" cells clear it;
 //   - walking cells write `vx`/`facing` on the members for one frame (presentation sample, not AI);
-//   - frame time: the same paused scene, alternating series, switch off/on; a full named squad.
+//   - frame time: the same paused scene, alternating series, switch off/on; a full named squad of four
+//     (`engine.playerIdentityV84.id` = operator id 'player-echo9', the V84 commander that keeps four allies).
 // Usage: PORT=4941 node scripts/dev.mjs & ; BASE_URL=http://127.0.0.1:4941 node scripts/qa-squad-likeness-v188.mjs <out-dir>
 import { createRequire } from 'node:module';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -122,8 +123,10 @@ if (process.env.QA_SKIP_FRAME_TIME) { await writeFile(join(out, 'report.json'), 
 report.frameTime = await page.evaluate(async () => {
   const { CREW } = await import('/src/content.js');
   const engine = globalThis.__ATF_V51__.engine, dev = globalThis.__ATF_DEV_V188__;
-  engine.player.operatorId = 'qa-operator-v188';
-  engine.crewRuntime = [{ id: 'qa-operator-v188', status: 'active' }, ...['crew-01-mara-vega', 'crew-05-bishop-9', 'crew-06-rook', 'crew-07-sanaa-doyle']
+  // Full squad: the V84 independent commander keeps all four manifested allies (configureMissionSquad).
+  engine.player.operatorId = 'player-echo9';
+  engine.playerIdentityV84 = { ...(engine.playerIdentityV84 || {}), id: 'player-echo9' };
+  engine.crewRuntime = [{ id: 'player-echo9', status: 'active' }, ...['crew-01-mara-vega', 'crew-05-bishop-9', 'crew-06-rook', 'crew-07-sanaa-doyle']
     .map(id => ({ ...CREW.find(member => member.id === id) }))];
   engine.configureMissionSquad();
   const members = engine.activeSquadActors(), reset = () => {
@@ -157,7 +160,7 @@ report.frameTime = await page.evaluate(async () => {
     perMateMs: +((median(drawCost.after) - median(drawCost.before)) / members.length).toFixed(3) };
 });
 console.log(JSON.stringify({ frameTime: report.frameTime }));
-check('frame time measured with a full named squad on the rig', report.frameTime.rigged === report.frameTime.squad.length && report.frameTime.squad.length >= 3, report.frameTime);
+check('frame time measured with a full named squad on the rig', report.frameTime.rigged === report.frameTime.squad.length && report.frameTime.squad.length === 4, report.frameTime);
 check('no page error', report.pageErrors.length === 0, report.pageErrors.slice(0, 3));
 await writeFile(join(out, 'report.json'), JSON.stringify(report, null, 1));
 await browser.close();

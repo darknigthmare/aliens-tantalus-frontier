@@ -843,7 +843,7 @@ Vérifications : `scripts/verify-colony-siege-v188.mjs`, `scripts/verify-interlu
 
 ## Mouvement du corps du joueur (2026-11-28)
 
-Détail : `docs/development/PLAYER_MOTION_V188.md`. Décisions du propriétaire du 2026-11-28 (Q-M1 B, Q-M2 B, Q-M3 A, Q-M4 B derrière un interrupteur) appliquées ; questions ouvertes Q-M5 et Q-M6 dans `QUESTIONS_PROPRIETAIRE_V188.md`.
+Détail : `docs/development/PLAYER_MOTION_V188.md`. Décisions du propriétaire du 2026-11-28 (Q-M1 B, Q-M2 B, Q-M3 A, Q-M4 B derrière un interrupteur) appliquées ; Q-M5 (C) et Q-M6 (B) appliquées le même jour (§ 12) ; questions ouvertes Q-M7 et Q-M8 dans `QUESTIONS_PROPRIETAIRE_V188.md`.
 
 | Élément | État | Reste à faire |
 | --- | --- | --- |
@@ -854,10 +854,12 @@ Détail : `docs/development/PLAYER_MOTION_V188.md`. Décisions du propriétaire 
 | Saut | **Torse droit en l'air (Q-M1)** : tir en saut à la hauteur du sol (environ 20 px plus haut qu'avec l'ancien torse abaissé). Avec élan : jambes en foulée, réglées pour la hanche plus haute ; appel et réception en 0,10 s (bottes dessinées) | Image de torse en l'air dédiée non produite |
 | Accroupi, tir, coup reçu | **Transition de 0,10 s [PROPOSÉ] (Q-M2)** : état et entrée immédiats, torse, bassin et arme recalés progressivement ; le tir part de la bouche dessinée | Durée à confirmer en jeu |
 | Échelles, conduits, capsules, tenue HADAL, costumes dédiés | Inchangés | Non couverts |
-| Coéquipiers | **Recrues V85 (uniforme Echo9) sur le rig modulaire**, interrupteur Options (activé par défaut) et panneau DEV ; coupé = ancien rendu identique | Coéquipiers nommés sur leurs atlas (Q-M5) ; origine des tirs de l'IA inchangée (Q-M6) ; coût mesuré ≈ 0,35 ms par coéquipier et par image |
+| Coéquipiers | **Recrues V85 et les 16 coéquipiers nommés sur le rig modulaire** ; nommés à leur ressemblance en primitives Canvas (tête, torse, bras, jambes) derrière 64 emplacements nommés ; tirs depuis la bouche dessinée (Q-M6, garde d'obstacle) ; interrupteur Options (activé par défaut) et panneau DEV ; coupé = ancien rendu identique et ancienne origine des tirs | **Art définitif des 64 emplacements non produit** (placeholders, pas « fait ») ; smartgun de Sanaa (Q-M7) ; pistolet à une main (Q-M8) ; PNJ du hub ; coût mesuré ≈ 0,35 ms par coéquipier et par image |
 | PNJ, ennemis humains | Inchangés (atlas d'images) | PNJ : étape suivante (même interrupteur) ; ennemis humains hors champ |
 | Mouvement réduit | Retire tout le mouvement ajouté | — |
 
 Vérifié : suite Node `verify-player-motion-v188.mjs` (14 tests), capture Chromium sur le lanceur de développement (58 contrôles, stockage isolé, injections déclarées dans le script), planches complémentaires regardées (deux sens, tenue utilitaire, échelle, salle en profondeur du hub). Aucun gain de performance annoncé : +0,04 à +0,07 ms par opérateur et par image mesuré en Node selon la charge, non mesurable sur l'image complète.
 
 Décisions du 2026-11-28 vérifiées : `verify-player-posture-v188.mjs` (5 tests : accroupi/relevé, tir depuis le repos, saut, mouvement réduit, déterminisme), `verify-squad-motion-rig-v188.mjs` (5 tests : interrupteur, rig actif, équivalence de l'ancien rendu coupé, mouvement réduit, réglage Options), capture Chromium `scripts/qa-posture-squad-v188.mjs` (9 contrôles, lanceur de développement, escouade de recrues injectée). Temps d'image de la même scène (3 recrues) : médianes 28,1 ms avant, 26,9 ms après, écart inférieur au bruit ; dessin de l'escouade seule 0,06 → 1,07 ms.
+
+Décisions Q-M5/Q-M6 du 2026-11-28 vérifiées : `verify-squad-motion-rig-v188.mjs` (11 tests : en plus des précédents, nommés sur le rig avec leurs emplacements, équivalence de l'ancien rendu coupé pour les nommés, déterminisme et mouvement réduit des nommés, origine des tirs égale à la bouche dessinée à 1e-6 px pour nommés et recrues, mêmes dégâts ouvert/coupé, mur et rebord, pas de tir ami) ; capture Chromium `scripts/qa-squad-likeness-v188.mjs` (4 contrôles, 16 personnages, planches atlas/rig hors dépôt). Escouade complète de quatre nommés : médianes d'image 32,2 ms coupé, 30,7 ms ouvert (bruit) ; dessin de l'escouade 0,04 → 1,44 ms (0,35 ms par coéquipier).
