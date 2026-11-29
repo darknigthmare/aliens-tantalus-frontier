@@ -111,8 +111,11 @@ if (!only || only === 's2') {
     phase: e.stationPhaseIdV188?.(), low: l?.places.breakers[0].x }; });
   check('V-7e · S2: the squad docks at the aft airlock; the breakers are those of the aft side', arrival.site === 'sas-arriere' && arrival.rear && arrival.phase === 'sectors' && arrival.x > 4800, { status: snap?.status, injections: snap?.injections, arrival });
   const reached = await walkTo(arrival.low, { timeout: 90000 });
+  await page.waitForTimeout(500);
+  const before = { x: Math.round(await engineX()), prompt: await prompt(), state: await read(() => { const e = globalThis.__ATF_V51__.engine; return { feet: e.player.y + e.player.h, grounded: e.player.grounded, cands: (e.interactionCandidatesV188?.(e.player) || []).map(c => [c.kind, c.prompt]), alive: e.player.alive, mission: e.mission?.state }; }) };
   await press('KeyE'); await page.waitForTimeout(300);
   const after = await read(() => { const l = globalThis.__ATF_V51__.engine.stationLevelV188; return { breakers: { ...l.progress.breakers }, message: l.message?.text || null }; });
+  Object.assign(after, { reached, before });
   check('V-7e · S2: real A through the outer airlock and the aft bulkhead, E resets the aft-deck breaker', reached && after.breakers.dock === true, after);
   await shot('v7e-s2-breaker');
 }
@@ -174,7 +177,7 @@ if (!only || only === 'echo9') {
 if (!only || only === 'sight') {
   const snap = await launch('main-smartgun-hub'); await page.waitForTimeout(1500); await blur();
   await press('KeyD', 400); await page.waitForTimeout(300);
-  const hub = await read(() => { const h = globalThis.__ATF_V51__?.hub || globalThis.__ATF_HUB_V51__ || null; return { flag: h?.playerSmartgunSightV188 ?? null, sight: h?.player?.headSightV188 || null }; });
+  const hub = await read(() => { const h = globalThis.__ATF_V51__?.hubEngine || null; return { flag: h?.playerSmartgunSightV188 ?? null, sight: h?.player?.headSightV188 || null }; });
   check('Q-M9 · hub: with the M56 equipped the player wears the sight, swung up', hub.flag === true && hub.sight?.raised === true && hub.sight.slot === 'weapon.m56-smartgun.head-sight.v188', { status: snap?.status, injections: snap?.injections, hub });
   await shot('qm9-hub');
   const snap2 = await launch('main-smartgun-mission'); await waitControl();
