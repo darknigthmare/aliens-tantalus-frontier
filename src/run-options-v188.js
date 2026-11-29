@@ -175,7 +175,7 @@ export function squadUnavailableMessageV188(availability, language = 'fr') {
     + a.convalescent.map((entry) => `${entry.name} (${en ? 'day' : 'jour'} ${entry.untilDay})`).join(', ') + '.');
   if (a.wounded.length) parts.push((en ? 'Wounded, to be treated: ' : 'Blessés à soigner : ') + names(a.wounded) + '.');
   if (a.fallen.length) parts.push((en ? 'At the memorial: ' : 'Au mémorial : ') + names(a.fallen) + '.');
-  const reserve = names(a.reserve.slice(0, 4)) + (a.reserve.length > 4 ? '…' : '');
+  const reserve = names(a.reserve.slice(0, 4)) + (a.reserve.length > 4 ? (en ? ` and ${a.reserve.length - 4} more` : ` et ${a.reserve.length - 4} autres`) : '');
   parts.push(a.reserve.length ? (en ? `Available at Echo-9: ${reserve}. Assign them in Echo-9 (Personnel).`
     : `Disponibles à Echo-9 : ${reserve}. Affectez-les dans Echo-9 (Personnel).`)
     : en ? 'No replacement available at Echo-9: treat the team or recruit.' : 'Aucun remplaçant disponible à Echo-9 : soignez l’équipe ou recrutez.');

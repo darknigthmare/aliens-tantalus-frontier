@@ -1415,7 +1415,15 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "Grue tient parole si le marché tient. Défendre les étals dans le noir.",
       "ASPHODÈLE · LE SAS 7",
       "Un sas extérieur se cycle seul la nuit : trouver ce qui l’actionne.",
-      "Idris Kwan a vu le sas 7 se cycler sans personne devant. Un câble rongé, puis la gaine technique."
+      "Idris Kwan a vu le sas 7 se cycler sans personne devant. Un câble rongé, puis la gaine technique.",
+      "ESCOUADE À RECOMPOSER",
+      "VERDICT QZ-17 REQUIS · CONSOLE DE TRANSIT",
+      "VERDICT QZ-17 À RENDRE · CONSOLE DE TRANSIT",
+      "Escouade minimale : un membre. Affectez d’abord un membre disponible, puis retirez celui-ci.",
+      "Registre Echo-9 corrigé",
+      "Équipement indisponible pour le moment.",
+      "· {0} en convalescence",
+      "{0} : blessure grave, convalescence {1} jours."
     ],
     "changed": {
       "Extraire le renseignement synthétique": {

@@ -8002,7 +8002,14 @@ export const EN_CATALOG_V185 = Object.freeze({
 "Grue tient parole si le marché tient. Défendre les étals dans le noir.": "Grue keeps his word if the market holds. Defend the stalls in the dark.",
 "ASPHODÈLE · LE SAS 7": "ASPHODÈLE · AIRLOCK 7",
 "Un sas extérieur se cycle seul la nuit : trouver ce qui l’actionne.": "An outer airlock cycles on its own at night: find what triggers it.",
-"Idris Kwan a vu le sas 7 se cycler sans personne devant. Un câble rongé, puis la gaine technique.": "Idris Kwan saw airlock 7 cycle with nobody in front of it. A gnawed cable, then the service duct."
+"Idris Kwan a vu le sas 7 se cycler sans personne devant. Un câble rongé, puis la gaine technique.": "Idris Kwan saw airlock 7 cycle with nobody in front of it. A gnawed cable, then the service duct.",
+// V188 owner decisions 2026-11-29 (playthrough 2026-11-28 R1, R3, dock hotkeys).
+"ESCOUADE À RECOMPOSER": "SQUAD TO REBUILD",
+"VERDICT QZ-17 REQUIS · CONSOLE DE TRANSIT": "QZ-17 VERDICT REQUIRED · TRANSIT CONSOLE",
+"VERDICT QZ-17 À RENDRE · CONSOLE DE TRANSIT": "QZ-17 VERDICT TO GIVE · TRANSIT CONSOLE",
+"Escouade minimale : un membre. Affectez d’abord un membre disponible, puis retirez celui-ci.": "Minimum squad: one member. Assign an available member first, then remove this one.",
+"Registre Echo-9 corrigé": "Echo-9 record corrected",
+"Équipement indisponible pour le moment.": "Equipment unavailable for now."
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).
@@ -8712,5 +8719,8 @@ export const EN_PATTERNS_V185 = Object.freeze({
 "E  RÉTABLIR L’ÉNERGIE DU QUAI · INTERROMPU {0} %": "E  RESTORE THE QUAY’S POWER · INTERRUPTED {0} %",
 "Chambre froide ouverte : {0} survivant(s). Les ramener au dropship.": "Cold room open: {0} survivor(s). Bring them to the dropship.",
 "ÉNERGIE DU QUAI {0} %": "QUAY POWER {0} %",
-"SURVIVANTS À BORD {0}/{1}": "SURVIVORS ABOARD {0}/{1}"
+"SURVIVANTS À BORD {0}/{1}": "SURVIVORS ABOARD {0}/{1}",
+// V188 owner decisions 2026-11-29 (playthrough 2026-11-28 R1).
+"· {0} en convalescence": "· {0} convalescent",
+"{0} : blessure grave, convalescence {1} jours.": "{0}: grave wound, {1} days of convalescence."
 });

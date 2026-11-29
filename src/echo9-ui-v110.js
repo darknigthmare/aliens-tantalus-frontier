@@ -80,12 +80,13 @@ export class Echo9UiV110 extends CrewUiV85 {
     const injured = this.model.members.filter(member => member.status !== 'deceased' && (member.health < 70 || member.stress >= 65 || member.fatigue >= 65)).length;
     // Playthrough 2026-11-28 R1: the strip says whether the assigned squad can leave and who convalesces.
     const lang = this.document.documentElement?.lang === 'en' ? 'en' : 'fr';
-    const availability = squadAvailabilityV188(save, member => member.name || member.id);
-    const convalescing = availability.convalescent.length ? ` · ${availability.convalescent.length} en convalescence` : '';
+    const nameOf = id => this.catalog.find(entry => entry.id === id)?.name || save.crew?.find(member => member.id === id)?.name || id;
+    const availability = squadAvailabilityV188(save, member => member.name || nameOf(member.id));
+    const convalescing = availability.convalescent.length ? `<span> · ${availability.convalescent.length} en convalescence</span>` : '';
     const squadBlocked = !availability.ready.length;
     const restored = normalizeStoryCrewRestoredV188(save.storyCrewRestoredV188);
     const restoredNotice = restored.noticeRead ? '' : `<p class="echo9-lock-v110" role="status" data-story-crew-restored-v188>${esc(storyCrewRestoredNoticeV188(restored, lang,
-      id => save.crew?.find(member => member.id === id)?.name || id))} <button type="button" class="button" data-v85-action="story-crew-notice" data-v85-id="notice">${lang === 'en' ? 'UNDERSTOOD' : 'COMPRIS'}</button></p>`;
+      nameOf))} <button type="button" class="button" data-v85-action="story-crew-notice" data-v85-id="notice">${lang === 'en' ? 'UNDERSTOOD' : 'COMPRIS'}</button></p>`;
     this.root.innerHTML = `<section class="echo9-command-strip-v110" aria-label="État du détachement"><div><span class="eyebrow">USS TANTALUS · PERSONNEL</span><strong>${squadBlocked ? 'ESCOUADE À RECOMPOSER' : 'PRÊTS POUR LA RELÈVE'}</strong><p>${this.model.active.length} affectés · ${ready} disponibles${injured ? ` · ${injured} à surveiller` : ''}${convalescing}</p>${squadBlocked ? `<p data-squad-unavailable-v188>${esc(squadUnavailableMessageV188(availability, lang))}</p>` : ''}</div><div class="button-row">${this.playerWardrobe ? '<button type="button" class="button" data-echo9-player-wardrobe>MON VESTIAIRE</button>' : ''}<button type="button" class="button" data-v85-tab="candidates">RECRUTEMENT · ${this.model.candidates.length}</button></div></section>
       ${restoredNotice}${this.model.locked ? '<p class="echo9-lock-v110" role="status">MANIFESTE VERROUILLÉ · Consultation disponible. Modifications après votre retour ou la fin de l’accueil.</p>' : ''}
       <div class="echo9-controls-v110"><div class="crew-tabs-v85" role="group" aria-label="Effectifs Echo-9">${[['overview', 'Équipe & réserve'], ['active', 'Équipe active'], ['reserve', 'Réserve'], ['candidates', 'Candidats'], ['archives', 'Archives']].map(([id, label]) => `<button type="button" class="button ${this.tab === id ? 'primary' : ''}" data-v85-tab="${id}" aria-pressed="${this.tab === id}">${label}${id !== 'overview' ? ` · ${this.model[id].length}` : ''}</button>`).join('')}</div>
