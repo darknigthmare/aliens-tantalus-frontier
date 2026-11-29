@@ -7965,7 +7965,10 @@ export const EN_CATALOG_V185 = Object.freeze({
 "CHAMBRE FROIDE FERMÉE": "COLD ROOM CLOSED",
 "SURVIVANTS PAS ENCORE À BORD": "SURVIVORS NOT ABOARD YET",
 "RÉTABLIR L’ÉNERGIE DU QUAI": "RESTORE THE QUAY’S POWER",
-"Ouvre après l’Acte II (QZ-18) : Asha Mbaye attend le message libéré.": "Opens after Act II (QZ-18): Asha Mbaye is waiting for the released message."
+"Ouvre après l’Acte II (QZ-18) : Asha Mbaye attend le message libéré.": "Opens after Act II (QZ-18): Asha Mbaye is waiting for the released message.",
+// V188 campaign combat, lot D: Boiler and Praetorian castes (caste-behaviors-v188.js).
+"Boiler : giclée d’acide !": "Boiler: acid burst!",
+"Praetorian : elle charge !": "Praetorian: it is charging!"
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).

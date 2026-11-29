@@ -9,7 +9,7 @@ import { CAMPAIGNS, ENEMIES, WORLDS, WEAPONS, LEVEL_SEEDS } from '../src/content
 import { buildMissionLevelV52 } from '../src/mission-levels-v52.js';
 import { ENEMY_BEHAVIOR_PROFILES_V119, resolveEnemyBehaviorV119 } from '../src/enemy-behavior-registry-v119.js';
 import { CASTE_BEHAVIORS_V188, CEILING_STORY_CHAPTERS_V188, PACK_BEHAVIORS_V188, casteBehaviorIdV188, isCarrierCasteV188,
-  spitterRangesV188, carrierReleaseVerdictV188 } from '../src/caste-behaviors-v188.js';
+  spitterRangesV188, carrierReleaseVerdictV188, isBoilerCasteV188, isPraetorianCasteV188 } from '../src/caste-behaviors-v188.js';
 import { fixture, tick } from './engine-host-v188.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
@@ -58,7 +58,8 @@ test('admissibility first: warrior by its registry pack rule, spitter only if it
   assert.equal(carrier.id, 'guardian', 'the registry mapping is unchanged (Xeno Trials reads it)'); assert.equal(carrier.biologicalBase || 'Carrier', 'Carrier');
   assert.equal(isCarrierCasteV188({ behaviorProfileV119: carrier }), true); assert.equal(casteBehaviorIdV188({ behaviorProfileV119: carrier }), 'carrier');
   const praetorian = resolveEnemyBehaviorV119(catalog('enemy-007-praetorian'));
-  assert.equal(praetorian.id, 'guardian'); assert.equal(casteBehaviorIdV188({ behaviorProfileV119: praetorian }), null, 'a Praetorian is a guardian, not a carrier');
+  assert.equal(praetorian.id, 'guardian'); assert.equal(isCarrierCasteV188({ behaviorProfileV119: praetorian }), false, 'a Praetorian is a guardian, not a carrier');
+  assert.equal(casteBehaviorIdV188({ behaviorProfileV119: praetorian }), 'praetorian', 'lot D: the Praetorian has its own caste behaviour');
   assert.equal(casteBehaviorIdV188({ behaviorProfileV119: carrier, isBoss: true }), null);
   // The exact catalogue profiles the campaign spawns.
   assert.equal(resolveEnemyBehaviorV119(catalog('enemy-005-warrior')).packBehavior, 'pressure-coordination');
@@ -275,5 +276,178 @@ test('ceiling drones: Act I is admitted among the story chapters; the other spec
     casteV188: { mode: 'ceiling', hangX: (section.x0 + section.x1) / 2, hangY: section.floorY - 400, floorY: section.floorY } };
   inside.y = inside.casteV188.hangY;
   assert.equal(engine.ceilingOverDepthHoldV188(inside), true);
+  engine.stop();
+});
+
+// —— Lot D (owner decision of 2026-11-28): Boiler, Praetorian, Crawler (« Rampant »), Stalker (« Chasseur ») ——
+// Same fixtures as above (the colony street, real catalogue creatures created by the engine's own `createEnemy`).
+// Declared injections: squad marines are plain actor objects handed to `squadActors` (the fixture keeps none); a
+// placed sentry is an instance object written in `placeablesV86.instances` (the deploy action needs a carried item);
+// a platform is added over the street for the ceiling, a wall for the blocked charge; the vent tests use the ship level
+// of `fixture()` and its real V62 vent network.
+const BOILER = 'enemy-014-boiler', PRAETORIAN = 'enemy-007-praetorian', QUEEN = 'enemy-008-queen', LURKER = 'enemy-011-lurker',
+  REEF_STALKER = 'enemy-027-reef-stalker', CARAVAN_STALKER = 'enemy-034-caravan-stalker', BURSTER = 'enemy-016-burster', KORARI = 'enemy-050-korari-stalker';
+const profileOf = id => ({ behaviorProfileV119: resolveEnemyBehaviorV119(catalog(id)), profileId: id, id: `${id}:0` });
+const squadMate = (engine, x, floor, id) => ({ crewId: id, id, x, vx: 0, vy: 0, speed: 100, y: floor.y - 92, w: 44, h: 92, alive: true, downed: false, health: 100, maxHealth: 100,
+  armor: 0, damageTaken: 0, facing: 1, grounded: true, fireClock: 1e9, profile: { range: 1, damage: 0, interval: 9 } }); // never fires
+
+test('lot D admissibility: identity and registry profile together, never a specialised runtime, a boss, a horde actor or a non-xenomorph', () => {
+  assert.equal(casteBehaviorIdV188(profileOf(BOILER)), 'boiler'); assert.equal(isBoilerCasteV188(profileOf('enemy-066-albino-boiler')), true);
+  assert.equal(casteBehaviorIdV188(profileOf(BURSTER)), null, 'the Burster keeps burster-combat-v74');
+  assert.equal(casteBehaviorIdV188(profileOf(PRAETORIAN)), 'praetorian'); assert.equal(isPraetorianCasteV188(profileOf(CARRIER)), false);
+  assert.equal(casteBehaviorIdV188(profileOf(CARRIER)), 'carrier', 'the Carrier keeps its own rule');
+  assert.equal(casteBehaviorIdV188(profileOf(LURKER)), 'crawler'); assert.equal(casteBehaviorIdV188(profileOf('enemy-033-arcology-lurker')), 'crawler');
+  assert.equal(casteBehaviorIdV188(profileOf('enemy-015-prowler')), 'ambusher', 'the exact Prowler keeps its specialised runtime and the ambusher rule');
+  assert.equal(casteBehaviorIdV188(profileOf(REEF_STALKER)), 'stalker'); assert.equal(casteBehaviorIdV188(profileOf(CARAVAN_STALKER)), 'stalker');
+  assert.notEqual(casteBehaviorIdV188(profileOf(KORARI)), 'stalker', 'Korari is fauna with its own batch contract');
+  for (const id of [BOILER, PRAETORIAN, LURKER, REEF_STALKER]) {
+    assert.equal(casteBehaviorIdV188({ ...profileOf(id), isBoss: true }), null); assert.equal(casteBehaviorIdV188({ ...profileOf(id), hordeV132: true }), null);
+  }
+  // The registry is unchanged (Xeno Trials reads it): the identities are read, not remapped.
+  assert.deepEqual([BOILER, PRAETORIAN, LURKER, REEF_STALKER, CARAVAN_STALKER].map(id => resolveEnemyBehaviorV119(catalog(id)).id), ['explosive', 'guardian', 'ambusher', 'ambusher', 'drone']);
+  const counts = {}; for (const entry of ENEMIES) { const id = casteBehaviorIdV188({ behaviorProfileV119: resolveEnemyBehaviorV119(entry), profileId: entry.id, id: entry.id }); counts[id] = (counts[id] || 0) + 1; }
+  assert.deepEqual([counts.boiler, counts.praetorian, counts.crawler, counts.stalker], [11, 11, 22, 22], 'every catalogue variant of the four lines, and only them');
+  const source = read('src/caste-behaviors-v188.js');
+  for (const caste of ['boiler', 'praetorian', 'crawler', 'stalker']) assert.ok(source.includes(`// | ${caste.padEnd(10)} |`), `${caste}: abilities and references documented`);
+  assert.match(source, /Aliens: Colonial Marines \(2013\): a swollen caste/); assert.match(source, /Aliens versus Predator 2 \(2001\), Aliens vs\. Predator \(2010\)/);
+  assert.match(source, /none: Reef Stalker and Caravan Stalker are project concept/);
+});
+
+test('production engine: a Boiler that bursts on contact splashes the other marines near it; dying from gunfire bursts too; never in the grace', async () => {
+  const { engine, events, enemies, p, floor } = await arena([BOILER], [70]);
+  const boiler = enemies[0], mate = squadMate(engine, p.x + 70, floor, 'mate-a');
+  engine.squadActors = [mate]; p.invulnerable = 0; const before = { player: p.health, mate: mate.health };
+  tick(engine, 3);
+  const burst = events.find(event => event.type === 'caste-boiler-burst-v188');
+  assert.equal(boiler.alive, false, 'the base AI detonated it on contact');
+  assert.ok(burst && burst.reason === 'contact' && burst.hit >= 1, JSON.stringify(burst));
+  assert.ok(mate.health < before.mate, 'the marine next to the target is splashed'); assert.ok(p.health < before.player, 'the target takes the base blast');
+  engine.stop();
+  const shot = await arena([BOILER], [110]);
+  shot.enemies[0].speed = 0; shot.p.invulnerable = 0; const health = shot.p.health;
+  shot.engine.applyEnemyDamage(shot.enemies[0], 9999, { owner: shot.p, kind: 'bullet' });
+  assert.equal(shot.enemies[0].alive, false);
+  const death = shot.events.find(event => event.type === 'caste-boiler-burst-v188');
+  assert.equal(death?.reason, 'death'); assert.ok(shot.p.health < health, 'a Boiler shot at 110 px still splashes the marine');
+  shot.engine.stop();
+  const graced = await arena([BOILER], [110], { keepGrace: true });
+  graced.p.invulnerable = 0; const h = graced.p.health; graced.engine.applyEnemyDamage(graced.enemies[0], 9999, { owner: graced.p, kind: 'bullet' });
+  assert.equal(graced.p.health, h); assert.equal(graced.events.some(event => event.type === 'caste-boiler-burst-v188'), false, 'no burst during the 4 s grace');
+  graced.engine.stop();
+  const far = await arena([BOILER], [400]); far.enemies[0].speed = 0; far.p.invulnerable = 0; const hf = far.p.health;
+  far.engine.applyEnemyDamage(far.enemies[0], 9999, { owner: far.p, kind: 'bullet' }); assert.equal(far.p.health, hf, 'beyond 130 px: nothing');
+  far.engine.stop();
+});
+
+test('production engine: a Boiler walks toward the group, not the lone marine the base AI chases', async () => {
+  const { engine, events, enemies, floor } = await arena([BOILER], [400]);
+  const boiler = enemies[0]; tick(engine, 1 / 60); // the creature scale settles the body box on the first frame
+  // The player alone on one side; two squad marines together on the other side.
+  engine.squadActors = [squadMate(engine, boiler.x + 300, floor, 'mate-a'), squadMate(engine, boiler.x + 360, floor, 'mate-b')];
+  const start = boiler.x;
+  tick(engine, 1);
+  assert.equal(engine.boilerGroupTargetV188(boiler)?.count, 2);
+  assert.ok(boiler.x > start + 20, `it heads for the pair (${(boiler.x - start).toFixed(0)} px)`);
+  assert.ok(events.some(event => event.type === 'caste-boiler-seek-v188' && event.group === 2));
+  engine.stop();
+  const lone = await arena([BOILER], [400]); const from = lone.enemies[0].x; tick(lone.engine, 1);
+  assert.ok(lone.enemies[0].x < from, 'without a group it keeps the base approach'); assert.equal(lone.engine.boilerGroupTargetV188(lone.enemies[0]), null);
+  lone.engine.stop();
+});
+
+test('production engine: a Praetorian telegraphs, charges further than its walk, hits once, and a wall stops it', async () => {
+  const { engine, events, enemies, p } = await arena([PRAETORIAN], [320]);
+  const praetorian = enemies[0]; tick(engine, 1 / 60); p.invulnerable = 0; const health = p.health; const start = praetorian.x;
+  tick(engine, .3);
+  assert.equal(praetorian.casteV188.mode, 'telegraph'); assert.equal(praetorian.x, start, 'still during the telegraph');
+  assert.ok(events.some(event => event.type === 'caste-praetorian-charge-v188'));
+  tick(engine, 1.2);
+  assert.ok(start - praetorian.x > 150, `charged ${(start - praetorian.x).toFixed(0)} px`);
+  assert.ok(p.health < health, 'the charge brought it into contact: the marine is hit (charge impact or the base strike that ends it)');
+  const reference = await arena([PRAETORIAN], [320]); const ref = reference.enemies[0]; ref.hordeV132 = true; // injection: layer off for the reference
+  const from = ref.x; tick(reference.engine, 1.5); assert.ok(from - ref.x < start - praetorian.x, 'the charge covers more ground than the base walk');
+  reference.engine.stop(); engine.stop();
+  const walled = await arena([PRAETORIAN], [320]);
+  const wall = { id: 'test-wall', x: walled.p.x + 180, y: walled.floor.y - 200, w: 24, h: 200 }; walled.engine.walls = [wall];
+  tick(walled.engine, 1.5);
+  const body = walled.enemies[0]; assert.ok(body.x + body.w / 2 > wall.x + wall.w / 2, 'the wall stops the charge'); walled.engine.stop();
+});
+
+test('production engine: a Praetorian smashes a placed sentry in its way', async () => {
+  const { engine, events, enemies, floor } = await arena([PRAETORIAN], [120]);
+  const praetorian = enemies[0];
+  const sentry = { instanceId: 'test-sentry', id: 'test-sentry', catalogId: 'equipment-020-portable-sentry', kind: 'sentry', name: 'Portable Sentry',
+    onGround: true, status: 'deployed', health: 100, maxHealth: 100, x: praetorian.x - 74, y: floor.y - 70, w: 72, h: 70 };
+  engine.placeablesV86 = { ...(engine.placeablesV86 || {}), instances: [sentry] };
+  tick(engine, 3);
+  assert.ok(sentry.health < 100, `struck (${sentry.health} HP left)`);
+  assert.ok(events.some(event => event.type === 'caste-praetorian-break-v188' && event.instanceId === 'test-sentry'));
+  assert.ok(engine.casteStatsV188.praetorianBreak >= 1);
+  engine.stop();
+});
+
+test('production engine: a Praetorian keeps to its Queen until a marine comes near her', async () => {
+  // The Queen within 900 px of the marine (further, the V62 vent AI takes her into the ducts); her guard 500 px from her.
+  const { engine, events, enemies } = await arena([QUEEN, PRAETORIAN], [800, 300]);
+  const [queen, praetorian] = enemies; queen.speed = 0; // injection: the queen stays put
+  tick(engine, 2);
+  assert.equal(praetorian.casteV188.guarding, queen.id);
+  // It walks back toward her instead of the marine.
+  assert.ok(praetorian.x + praetorian.w / 2 > enemies[1].spawnX + praetorian.w / 2 + 40, 'it heads back to its Queen instead of the marine');
+  assert.ok(events.some(event => event.type === 'caste-praetorian-guard-v188'));
+  assert.equal(engine.casteStatsV188.praetorianCharge || 0, 0, 'no charge away from its Queen');
+  engine.stop();
+});
+
+test('production engine: every Lurker (« Rampant ») clings under a real platform, drops on the marine and strikes on landing', async () => {
+  const { engine, events, enemies, p, floor } = await arena([LURKER, LURKER], [500, 700]);
+  const ceiling = { id: 'test-ceiling', x: floor.x, y: floor.y - 360, w: floor.w, h: 20 }; engine.platforms.push(ceiling);
+  tick(engine, 1 / 60); // the creature scale settles the body box on the first frame
+  enemies.forEach(enemy => { delete enemy.casteV188; }); engine.attachCeilingDronesV188();
+  assert.deepEqual(enemies.map(enemy => enemy.casteV188?.mode), ['ceiling', 'ceiling'], 'every crawler, not one in three');
+  const lurker = enemies[0], hangY = lurker.y; p.invulnerable = 0;
+  p.x = lurker.x + lurker.w / 2 - p.w / 2 + 80; const health = p.health; tick(engine, 2);
+  assert.notEqual(lurker.casteV188.mode, 'ceiling'); assert.ok(lurker.y > hangY);
+  assert.ok(events.some(event => event.type === 'caste-crawler-landing-v188'), 'it struck on landing'); assert.ok(p.health < health);
+  engine.stop();
+});
+
+test('production engine: a crawler far from its target takes a real vent; a watched stalker never closes in, then flanks through one', async () => {
+  const { engine, events } = await fixture({ keepEnemies: true });
+  const network = engine.missionVentNetworkV62; assert.ok(network?.entrances?.length, 'the ship level has a V62 vent network');
+  const entrance = network.entrances[0], p = engine.player; engine.insertionGraceV188 = null;
+  const floorY = entrance.worldPosition.y;
+  const crawler = Object.assign(engine.createEnemy(catalog(LURKER), 900, entrance.worldPosition.x, floorY, { boss: false, keyCarrier: false }), { alert: true, revealed: 30, grounded: true });
+  crawler.x = entrance.worldPosition.x - crawler.w / 2; crawler.y = floorY - crawler.h;
+  engine.enemies = [crawler]; Object.assign(p, { x: entrance.worldPosition.x + 900, invulnerable: 99 });
+  tick(engine, .2);
+  assert.ok(crawler.ventTransit || events.some(event => event.type === 'caste-crawler-vent-v188'), 'it entered the vent network');
+  engine.stop();
+  const run = await fixture({ keepEnemies: true });
+  const gate = run.engine.missionVentNetworkV62.entrances[0], q = run.engine.player; run.engine.insertionGraceV188 = null;
+  const stalker = Object.assign(run.engine.createEnemy(catalog(REEF_STALKER), 901, gate.worldPosition.x, gate.worldPosition.y, { boss: false, keyCarrier: false }), { alert: true, revealed: 30, grounded: true });
+  stalker.x = gate.worldPosition.x - stalker.w / 2; stalker.y = gate.worldPosition.y - stalker.h;
+  run.engine.enemies = [stalker];
+  Object.assign(q, { x: stalker.x - 330, y: gate.worldPosition.y - q.h, facing: 1, grounded: true, invulnerable: 99 });
+  const start = Math.abs(stalker.x - q.x); tick(run.engine, .8);
+  assert.equal(stalker.casteV188.mode, 'avoid'); assert.ok(Math.abs(stalker.x - q.x) >= start - 1, 'it does not walk into the marine’s facing');
+  tick(run.engine, 1.2);
+  assert.ok(stalker.ventTransit || run.events.some(event => event.type === 'caste-stalker-flank-v188'), 'after 1.5 s watched it flanks through the vent');
+  run.engine.stop();
+});
+
+test('production engine: a stalker rushes a marine who turns his back, and its blow from behind hits harder', async () => {
+  const { engine, events, enemies, p } = await arena([CARAVAN_STALKER], [460]);
+  const stalker = enemies[0]; p.facing = -1; // the marine looks away from the stalker
+  const reference = await arena([CARAVAN_STALKER], [460]); reference.enemies[0].hordeV132 = true; reference.p.facing = -1;
+  tick(engine, 1 / 60); tick(reference.engine, 1 / 60);
+  const a = stalker.x, b = reference.enemies[0].x; tick(engine, .3); tick(reference.engine, .3);
+  assert.equal(stalker.casteV188.mode, 'rush'); assert.ok(a - stalker.x > (b - reference.enemies[0].x) * 1.2, 'it closes faster than the base AI');
+  reference.engine.stop();
+  // Injection: the strike itself is the base AI's; it is run through the layer's striker slot as during an update.
+  p.invulnerable = 0; engine.casteStrikerV188 = stalker; const health = p.health; engine.damagePlayer(p, 20, { source: 'test' }); engine.casteStrikerV188 = null;
+  const back = health - p.health; p.facing = 1; p.invulnerable = 0; engine.casteStrikerV188 = stalker; const h2 = p.health; engine.damagePlayer(p, 20, { source: 'test' }); engine.casteStrikerV188 = null;
+  const front = h2 - p.health;
+  assert.ok(back > front, `from behind ${back} > facing ${front}`); assert.ok(events.some(event => event.type === 'caste-stalker-back-strike-v188'));
   engine.stop();
 });

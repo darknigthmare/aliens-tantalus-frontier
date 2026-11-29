@@ -1114,9 +1114,9 @@ Questions ouvertes par la passe :
 
 | # | Question | Valeur appliquée | Autre possibilité |
 | --- | --- | --- | --- |
-| Q-RT-1 | Finitions (Field, Veteran, Prototype) aux caractéristiques tirées au hasard : 20 dépassent le Smartgun (M41A — Field : 389 de DPS soutenu pour 85 au modèle de base) | Non modifiées, sauf les neuf finitions de lanceur | Les dériver du modèle de base (±10 à 20 % selon la finition) |
+| Q-RT-1 | Finitions (Field, Veteran, Prototype) aux caractéristiques tirées au hasard : 20 dépassent le Smartgun (M41A — Field : 389 de DPS soutenu pour 85 au modèle de base) | Non modifiées, sauf les neuf finitions de lanceur | Les dériver du modèle de base (±10 à 20 % selon la finition) — **décidé le 2026-11-28 : dérivées, +5 / +10 / +15 % (section « lot D »)** |
 | Q-RT-2 | Armes faibles par nature : aiguillon électrique (9,97 s), zip gun (7,82 s), pistolet laser du Nostromo (6,61 s), pistolet de cow-boy (5,27 s) | Non modifiées | Les relever sous 5 s |
-| Q-RT-3 | Plafond des armes tenues | Le M56 Smartgun (268 de DPS soutenu) | Autre plafond |
+| Q-RT-3 | Plafond des armes tenues | Le M56 Smartgun (268 de DPS soutenu) | Autre plafond — **décidé le 2026-11-28 : le M56 reste le plafond ; seules les armes lourdes, les lanceurs et les lance-flammes peuvent le dépasser** |
 | Q-RT-4 | Ordres d'escouade : équipiers superposés après « se regrouper », repère accepté derrière une cloison, « suivre » lent après un recul avec cible en vue | Constatés dans un seul scénario, non modifiés | Lot dédié avec reproduction |
 
 Aucune de ces décisions ne certifie une fidélité « 1:1 ».
@@ -1214,6 +1214,8 @@ Défaut appliqué : ordres ouverts dans l'Acte I (seul chapitre `special-*` avec
 - **A.** Garder ainsi. **(Recommandé)**
 - **B.** Ouvrir aussi les entrées arrière dans l'Acte I.
 
+**Décidé par le propriétaire le 2026-11-28 : B, étendu au directeur de horde** (section « lot D » ci-dessous).
+
 ### CB-2. Drones au plafond dans les chapitres d'histoire [PLUS TARD]
 Défaut appliqué : Acte I seulement (registre Horreur), jamais au-dessus de la cale en profondeur.
 - **A.** Garder l'Acte I seul. **(Recommandé)**
@@ -1228,6 +1230,8 @@ Défaut appliqué : le porteur lâche ses facehuggers même quand la sélection 
 Praetorian, Boiler et Crusher gardent leur IA de base.
 - **A.** Boiler ensuite (explosion au contact), puis Praetorian. **(Recommandé)**
 - **B.** Crusher ensuite.
+
+**Décidé par le propriétaire le 2026-11-28 :** Boiler, Praetorian, « Rampant » (Crawler) et « Chasseur » (Stalker), dans cet ordre (section « lot D » ci-dessous) ; le Crusher attend.
 
 ### CB-5. Origines 14 et 15 [PLUS TARD]
 Les missions n'ont pas d'objet « casier » et le M577 n'a pas de réparation jouable en mission. Adaptation appliquée : origine 14 ouvre sans chalumeau tous les accès verrouillés par outil ; origine 15 accélère la pose et le repli de la tourelle portative (+20 %) et les plans de réparation de terrain.
@@ -1336,3 +1340,42 @@ Les soudures et le routage vivent dans la session.
 Perche de capture, capteurs sismiques et scanner de contamination gardent leur effet générique.
 - **A.** Capteurs sismiques : révéler ce qui bouge sous le sol et dans les conduits ; scanner : révéler les hôtes et les porteurs. **(Recommandé)**
 - **B.** Garder les effets génériques.
+
+## Combat de la campagne, lot D (2026-11-28) — décisions du propriétaire appliquées et questions ouvertes
+
+Détail des règles et des valeurs : bible §56.23 ; réglage des armes : `docs/development/STAND_DE_TIR_REGLAGES_V188.md` (section « Finitions dérivées du modèle de base ») et `docs/development/stand-de-tir-reglages-v188.json` (`finishesV188`). Toutes les valeurs chiffrées sont **[PROPOSÉ]**. Aucune fidélité « 1:1 ».
+
+Décisions du propriétaire du 2026-11-28 :
+
+| Décision | Appliqué | Code |
+| --- | --- | --- |
+| 1. Acte I (QZ-17) : entrées arrière ET directeur de horde, en plus des ordres d'escouade (CB-1 B, étendu) | Rencontres écrites gardées comme ossature ; vague de horde ×0,5 (Horreur : 5 créatures) au rythme du directeur de tension ; jamais à moins de 900 px de l'insertion ni pendant la grâce de 4 s ; jamais au-dessus de la cale en profondeur ; zones des scènes écrites fermées tant qu'elles attendent ou courent, aucune vague pendant une scène ; autres chapitres `special-*` inchangés | `STORY_PRESSURE_V188` (`src/horde-director-v132.js`), `src/enemy-tactics-v130.js` |
+| 2. Castes, dans l'ordre : Boiler, Praetorian, Crawler (« Rampant »), Stalker (« Chasseur ») (CB-4) | Admissibilité par profil et lignée du catalogue, contrats spécialisés respectés ; capacités et références par caste dans le module ; cibles du stand de tir | `src/caste-behaviors-v188.js`, `devtools/dev-range-v188.js` |
+| 3. Finitions d'armes dérivées du modèle de base : Field +5 %, Veteran +10 %, Prototype +15 % ; le M56 Smartgun reste le plafond des armes tenues (Q-RT-1, Q-RT-3) | Voir le rapport du stand ; prix d'armurerie recalculés par la règle existante | `WEAPON_FINISH_BONUS_V188`, `WEAPON_FINISH_CEILING_CAP_V188` (`src/content-core-v50.js`) |
+
+Questions que seul le propriétaire peut trancher :
+
+### LD-1. « Crawler / Rampant » = les lignées Lurker ? [FIDÉLITÉ]
+Le catalogue n'a aucune caste nommée Crawler. Appliqué : les 22 entrées des lignées Lurker et Arcology Lurker (le Lurker d'*Aliens: Colonial Marines* se déplace sur les murs et les plafonds). Elles perdent l'embuscade simple au profit du plafond, des conduits et de la chute ; les rencontres écrites de l'Acte I qui en contiennent en héritent.
+- **A.** Garder les lignées Lurker. **(Recommandé)**
+- **B.** Créer une caste « Rampant » propre (nouvelle entrée de catalogue, art à produire) et rendre l'embuscade simple aux Lurkers.
+
+### LD-2. « Stalker / Chasseur » = les lignées Reef Stalker et Caravan Stalker ? [FIDÉLITÉ]
+Appliqué : les 22 entrées des deux lignées concepts du projet (aucune source franchise documentée). Le Korari Stalker (faune, contrat propre) est exclu.
+- **A.** Garder ces lignées. **(Recommandé)**
+- **B.** Désigner une autre caste (le Prowler exact garde son contrat V66 ; ses variantes suivent la règle « embusqué »).
+
+### LD-3. Finitions du M56 Smartgun au-dessus du M56 [ÉQUILIBRAGE]
+Appliqué : le Smartgun est une arme lourde ; ses finitions prennent +5 / +10 / +15 % comme les autres et dépassent donc le M56 de base.
+- **A.** Garder (le plafond est le modèle M56 ; ses finitions sont des armes lourdes). **(Recommandé)**
+- **B.** Plafonner aussi les finitions du M56 au modèle de base.
+
+### LD-4. Horde absente d'une partie de l'Acte I sur cinq [PRODUCTION]
+Le directeur de horde existant ne tire un évènement que dans quatre missions sur cinq (selon l'identité de la mission) ; l'Acte I suit cette règle.
+- **A.** Garder. **(Recommandé)** — la horde reste une surprise.
+- **B.** Toujours une horde dans l'Acte I.
+
+### LD-5. Rareté et prix des finitions [ÉQUILIBRAGE]
+Le prix d'armurerie suit dégâts, chargeur, pénétration et rareté. Les finitions prennent le chargeur et la pénétration du modèle de base, et gardent leur rareté : 62 prix montent (+11 380 crédits au total), 42 baissent (−7 190), 2 restent égaux.
+- **A.** Garder la règle de prix existante. **(Recommandé)**
+- **B.** Fixer le prix d'une finition à celui du modèle de base + 10 / 20 / 30 %.
