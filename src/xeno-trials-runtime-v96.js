@@ -1,6 +1,8 @@
-import { getXenoTrialsCoopViewV234, getXenoTrialsCoopActorsV234 } from './xeno-trials-coop-v234.js';
+import { getXenoTrialsCoopViewV235 as getXenoTrialsCoopViewV234 } from './xeno-trials-coop-v235.js';
+import { getXenoTrialsCoopActorsV234 } from './xeno-trials-coop-v234.js';
 import { getXenoTrialsPlayerKeysV234, validateXenoTrialsBindingsV234 } from './xeno-trials-bindings-v234.js';
-import { createXenoTrialsAdvancedTrainingObserverV234 } from './xeno-trials-advanced-training-v234.js';
+import { validateXenoTrialsPadBindingsV235 } from './xeno-trials-pad-bindings-v235.js';
+import { createXenoTrialsAdvancedTrainingObserverV235 as createXenoTrialsAdvancedTrainingObserverV234 } from './xeno-trials-advanced-training-v235.js';
 import { getXenoTrialsClashViewV233 } from './xeno-trials-clash-v233.js';
 import { drawXenoTrialsClashV233, getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';
 import { createXenoTrialsLocalInputV232 } from './xeno-trials-local-input-v232.js';
@@ -153,6 +155,9 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   let bindingsOverrideV234;
   const readBindingsV234 = () => bindingsOverrideV234 !== undefined ? bindingsOverrideV234
     : typeof options.getBindingsV234 === 'function' ? options.getBindingsV234() : options.bindingsV234 ?? null;
+  let padBindingsOverrideV235;
+  const readPadBindingsV235 = () => padBindingsOverrideV235 !== undefined ? padBindingsOverrideV235
+    : typeof options.getPadBindingsV235 === 'function' ? options.getPadBindingsV235() : options.padBindingsV235 ?? null;
   const exhibitionV232 = match.config.exhibitionV232 || null;
   const replayRecorderV232 = (exhibitionV232 || coopV234) && !advancedTrainingV234 && !replayPlayerV232 && !restored && options.recordReplayV232 !== false
     ? createXenoTrialsReplayRecorderV232(match) : null;
@@ -197,7 +202,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       getXenoTrialsFighterV96(fighter?.id), getXenoTrialsArtV96(fighter?.id, fighter?.variant))),
     canObserveDefeated: observesDrawnReaction
   });
-  const gamepad = createXenoTrialsGamepadV186();
+  const gamepad = createXenoTrialsGamepadV186({ getPadBindingsV235: readPadBindingsV235 });
   const sound = createXenoTrialsAudioV189({ audioDirector: options.audioDirector,
     AudioContextCtor: options.AudioContextCtor || host?.AudioContext || host?.webkitAudioContext,
     getSettings: options.getAudioSettings, initialSnapshot: match });
@@ -333,6 +338,8 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   if ((coopV234 || exhibitionV232 && (exhibitionV232.controls === 'local' || exhibitionV232.mode === 'tag')) && !replayPlayerV232) localInputV232 = createXenoTrialsLocalInputV232({
     window: host, document: doc, canvas, readGamepads, acceptsControls,
     getBindingsV234: readBindingsV234,
+    getPadBindingsV235: readPadBindingsV235,
+    teamEnabledV235: exhibitionV232?.mode === 'tag', allowInteractV235: false,
     opponentEnabled: Boolean(coopV234 || exhibitionV232?.controls === 'local'),
     opponentGamepadIndex: coopV234 || exhibitionV232?.controls === 'local' ? 1 : null,
     isPaused, isFocused: windowAvailable, requestAnimationFrame: requestFrame, cancelAnimationFrame: cancelFrame,
@@ -1280,7 +1287,10 @@ export function createXenoTrialsRuntimeV96(options = {}) {
         if (advancedTrainingV234) {
           for (let interval = dt; interval > 1e-10 && advancedTrainingV234.view().state === 'active'; interval -= XENO_TRIALS_STEP_V96) {
             const before = match.tick, active = match.phase === 'active';
-            const taught = advancedTrainingV234.opponentInput(playerInput);
+            const teacher = match.fighters.find(fighter => fighter.side === 'opponent');
+            const teacherRelease = options.advancedCoachV234 !== false
+              && Object.values(teacher?.rearmControls || {}).some(Boolean);
+            const taught = teacherRelease ? {} : advancedTrainingV234.opponentInput(playerInput);
             const opponent = taught === undefined ? localInputV232?.getOpponentInput() ?? null : taught;
             stepXenoTrialsMatchV96(match, Math.min(interval, XENO_TRIALS_STEP_V96), playerInput, opponent);
             advancedTrainingV234.observe(playerInput, active && match.tick !== before);
@@ -1432,6 +1442,11 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       else if (acceptsControls()) virtual[action] = true;
     },
     getAdvancedTrainingCompletionV234() { return advancedTrainingV234?.completion() || null; },
+    setPadBindingsV235(profile) {
+      if (stopped || profile !== null && !validateXenoTrialsPadBindingsV235(profile).valid) return false;
+      clearInputs(); padBindingsOverrideV235 = profile; localInputV232?.release('pad-bindings-change');
+      return true;
+    },
     setBindingsV234(profile) {
       if (stopped || profile !== null && !validateXenoTrialsBindingsV234(profile, { mode: 'local' }).valid) return false;
       for (const code of heldKeys) blockedKeys.add(code);

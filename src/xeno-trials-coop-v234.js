@@ -102,7 +102,8 @@ function finish(match, winner, reason, native) {
     playerVariant: player.variant, opponentVariant: match.config.opponentVariant, factionId: match.config.factionId,
     stageId: match.config.stageId, difficulty: match.config.difficulty, rulesV119: { ...match.config.rulesV119 },
     playerStats: stats, opponentStats, durationTicks: match.tick,
-    hordeV180: { protocolId: state.protocolId, wavesCleared: state.wavesCleared, kills: state.totalKills, totalEnemies: state.totalEnemies },
+    hordeV180: { protocolId: state.protocolId, wavesCleared: state.wavesCleared, kills: state.totalKills, totalEnemies: state.totalEnemies,
+      ...(state.bossFinaleV186 ? { bossFinaleV186: { ...native.bossView() } } : {}) },
     coopV234: { ...match.config.coopV234, friendlyFire: false, players: [player, partner].map(actor => ({
       instanceId: actor.instanceIdV180, id: actor.id, variant: actor.variant, hp: actor.hp, stats: { ...actor.stats } })) } };
   native.event('match-end', { winner, hordeV180: true, coopV234: true });
@@ -130,7 +131,10 @@ export function stepXenoTrialsCoopV234(match, playerControls, partnerControls, d
   if (!living.length) { finish(match, 'opponent', 'coop-ko', native); return; }
   const targets = new Map(enemies.map(enemy => [enemy, nearest(enemy, living)]));
   const sorted = [...enemies].sort((a, b) => distance(a, targets.get(a)) - distance(b, targets.get(b)));
-  const engaged = [...sorted.filter(enemy => enemy.attack), ...sorted.filter(enemy => !enemy.attack)].slice(0, 2);
+  const engaged = (match.hordeV180.bossFinaleV186
+    ? [...sorted.filter(enemy => enemy.attack), ...sorted.filter(enemy => !enemy.attack && enemy.enemyRankV186 === 'boss'),
+      ...sorted.filter(enemy => !enemy.attack && enemy.enemyRankV186 !== 'boss')]
+    : [...sorted.filter(enemy => enemy.attack), ...sorted.filter(enemy => !enemy.attack)]).slice(0, 2);
   const orders = new Map(engaged.map(enemy => [enemy, targets.get(enemy).x <= enemy.x ? 1 : -1]));
   for (const actor of living) native.fighterStep(actor,
     nearest(actor, enemies) || { ...actor, x: actor.x + actor.facing * 1000 }, inputs[actor.controlSideV234], dt);
@@ -140,7 +144,10 @@ export function stepXenoTrialsCoopV234(match, playerControls, partnerControls, d
     let controls = native.cpuInput(enemy, target, dt, canEngage);
     if (!canEngage) controls = { ...controls, light: false, heavy: false, special: false, super: false,
       antiAir: false, signature2: false, signature3: false };
+    const previousAttackId = enemy.attack?.id;
     native.fighterStep(enemy, target, controls, dt);
+    if (match.hordeV180.bossFinaleV186 && enemy.enemyRankV186 === 'boss'
+      && enemy.attack && enemy.attack.id !== previousAttackId) native.bossAttack(enemy);
   }
   for (let a = 0; a < enemies.length; a++) for (let b = a + 1; b < enemies.length; b++) {
     const left = enemies[a].x <= enemies[b].x ? enemies[a] : enemies[b], right = left === enemies[a] ? enemies[b] : enemies[a];

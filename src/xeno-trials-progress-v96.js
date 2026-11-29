@@ -1,4 +1,6 @@
-import { XENO_TRIALS_ADVANCED_TRAINING_V234 } from './xeno-trials-advanced-training-v234.js';
+import { XENO_TRIALS_ADVANCED_TRAINING_V235 as XENO_TRIALS_ADVANCED_TRAINING_V234 } from './xeno-trials-advanced-training-v235.js';
+import { normalizeXenoTrialsInvestigationsProgressV235, collectXenoTrialsInvestigationClueStateV235,
+  claimXenoTrialsInvestigationStateV235 } from './xeno-trials-investigations-v235.js';
 import { normalizeXenoTrialsResearchLabProgressV209 } from './xeno-trials-research-lab-v209.js';
 import { normalizeXenoTrialsRecordingV209 } from './xeno-trials-practice-v209.js';
 import { normalizeXenoTrialsSandboxV208 } from './xeno-trials-practice-v208.js';
@@ -121,6 +123,8 @@ export function normalizeXenoTrialsProgressV96(value) {
   }
   if (Array.isArray(value.advancedTrainingClearedV234)) base.advancedTrainingClearedV234 = [...new Set(value.advancedTrainingClearedV234)]
     .filter(id => XENO_TRIALS_ADVANCED_TRAINING_V234.some(entry => entry.id === id));
+  if (value.investigationsV235 !== undefined)
+    base.investigationsV235 = normalizeXenoTrialsInvestigationsProgressV235(value.investigationsV235, base);
   return base;
 }
 
@@ -397,4 +401,26 @@ export function completeXenoTrialsAdvancedTrainingV234(value, id) {
   if (state.advancedTrainingClearedV234?.includes(id)) return { applied: false, state, reason: 'already-complete' };
   state.advancedTrainingClearedV234 = [...(state.advancedTrainingClearedV234 || []), id];
   return { applied: true, state };
+}
+
+/** Persist an investigation clue only after rechecking its native proof. The UI
+ * additionally owns the live save-owner/canCommit guard, as with practice. */
+export function collectXenoTrialsInvestigationClueV235(value, id) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  const change = collectXenoTrialsInvestigationClueStateV235(state.investigationsV235, id, state);
+  if (!change.applied) return { applied: false, state, reason: change.reason };
+  state.investigationsV235 = change.state;
+  return { applied: true, state, receipt: { investigationId: change.investigationId, clueId: change.clueId, credits: 0, xp: 0 } };
+}
+
+/** Existing roster ownership is granted once; purchasing first does not charge
+ * again, duplicate a model or create an economic or combat receipt. */
+export function claimXenoTrialsInvestigationV235(value, id) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  const change = claimXenoTrialsInvestigationStateV235(state.investigationsV235, id, state);
+  if (!change.applied) return { applied: false, state, reason: change.reason };
+  if (change.unlockId) state.unlocked.push(change.unlockId);
+  state.investigationsV235 = change.state;
+  return { applied: true, state, receipt: { investigationId: change.investigationId,
+    unlockId: change.unlockId, alreadyOwned: change.alreadyOwned, credits: 0, xp: 0 } };
 }

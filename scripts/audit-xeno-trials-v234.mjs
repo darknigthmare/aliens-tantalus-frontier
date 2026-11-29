@@ -1,3 +1,4 @@
+import { reviewedXenoTrialsDigestV235, xenoTrialsRuntimeSourcesV235, verifyXenoTrialsV235 } from './audit-xeno-trials-v235.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -210,25 +211,27 @@ export const XENO_TRIALS_NEW_INPUTS_V234 = freeze({
 });
 
 export function reviewedXenoTrialsDigestV234(path, endpoint) {
-  if (!Object.hasOwn(XENO_TRIALS_SUCCESSORS_V234, path)) return endpoint;
+  if (!Object.hasOwn(XENO_TRIALS_SUCCESSORS_V234, path)) return reviewedXenoTrialsDigestV235(path, endpoint);
   const receipt = XENO_TRIALS_SUCCESSORS_V234[path];
   assert.equal(endpoint, receipt.previousSha256, 'Incorrect V233 endpoint for V234: ' + path);
-  return receipt.sha256;
+  return reviewedXenoTrialsDigestV235(path, receipt.sha256);
 }
 
 export function xenoTrialsRuntimeSourcesV234(historical) {
   const result = { ...historical };
   for (const [path, receipt] of Object.entries(XENO_TRIALS_SUCCESSORS_V234)) {
     if (receipt.kind !== 'runtime') continue;
-    if (result[path] !== undefined && result[path] !== receipt.sha256) reviewedXenoTrialsDigestV234(path, result[path]);
-    result[path] = receipt.sha256;
+    const current = reviewedXenoTrialsDigestV235(path, receipt.sha256);
+    if (result[path] !== undefined && result[path] !== current) reviewedXenoTrialsDigestV234(path, result[path]);
+    result[path] = current;
   }
   for (const [path, receipt] of Object.entries(XENO_TRIALS_NEW_INPUTS_V234)) {
     if (receipt.kind !== 'runtime') continue;
-    if (result[path] !== undefined) assert.equal(result[path], receipt.sha256, 'Incorrect V234 runtime input: ' + path);
-    result[path] = receipt.sha256;
+    const current = reviewedXenoTrialsDigestV235(path, receipt.sha256);
+    if (result[path] !== undefined) assert.equal(result[path], current, 'Incorrect V234 runtime input: ' + path);
+    result[path] = current;
   }
-  return Object.freeze(result);
+  return xenoTrialsRuntimeSourcesV235(result);
 }
 
 export function verifyXenoTrialsV234(readSource = readRepository) {
@@ -243,7 +246,7 @@ export function verifyXenoTrialsV234(readSource = readRepository) {
     paths.add(path);
     assert.ok(['runtime', 'asset', 'tooling', 'documentation'].includes(receipt.kind) && isHash(receipt.sha256),
       'Invalid V234 receipt: ' + path);
-    assert.equal(sha(readSource(path)), receipt.sha256, 'Unreviewed V234 source bytes: ' + path);
+    assert.equal(sha(readSource(path)), reviewedXenoTrialsDigestV235(path, receipt.sha256), 'Unreviewed V234 source bytes: ' + path);
   }
   for (const [path, receipt] of successors) {
     assert.ok(isHash(receipt.previousSha256) && receipt.previousSha256 !== receipt.sha256, 'Invalid V234 predecessor: ' + path);
@@ -258,6 +261,7 @@ export function verifyXenoTrialsV234(readSource = readRepository) {
     assert.ok(start >= 0 && end > start, 'Missing V233 declaration boundaries: ' + path);
     assert.equal(sha(source.slice(start, end)), receipt.sha256, 'Historical V233 declarations changed: ' + path);
   }
+  verifyXenoTrialsV235(readSource);
   return Object.freeze({ baseline: XENO_TRIALS_BASELINE_V234, successors: successors.length,
     addedInputs: inputs.length, historicalResultsTransferred: false });
 }

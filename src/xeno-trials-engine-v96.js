@@ -50,8 +50,9 @@ import { initializeXenoTrialsAssistsV232, stepXenoTrialsAssistsV232, collectXeno
 import { normalizeXenoTrialsAssistProfilesV233 } from './xeno-trials-assist-profiles-v233.js';
 import { initializeXenoTrialsClashV233, resetXenoTrialsClashV233, maybeBeginXenoTrialsClashV233,
   stepXenoTrialsClashV233, gateXenoTrialsClashV233 } from './xeno-trials-clash-v233.js';
-import { normalizeXenoTrialsCoopV234, initializeXenoTrialsCoopV234, stepXenoTrialsCoopV234,
+import { initializeXenoTrialsCoopV234, stepXenoTrialsCoopV234,
   gateXenoTrialsCoopV234 } from './xeno-trials-coop-v234.js';
+import { normalizeXenoTrialsCoopV235 } from './xeno-trials-coop-v235.js';
 export { XENO_TRIALS_ATTACKS_V96 } from './xeno-trials-combat-contract-v186.js';
 
 export const XENO_TRIALS_STEP_V96 = 1 / 120;
@@ -87,7 +88,7 @@ function makeFighter(side, id, variant) {
 
 /** Pure local match state. No clock, DOM, randomness source or save side effects. */
 export function createXenoTrialsMatchV96(config = {}) {
-  const coop = normalizeXenoTrialsCoopV234(config);
+  const coop = normalizeXenoTrialsCoopV235(config);
   const exhibition = normalizeXenoTrialsExhibitionV232(config);
   if (exhibition) {
     const profiles = normalizeXenoTrialsAssistProfilesV233(config.exhibitionV232);
@@ -1007,6 +1008,12 @@ function stepCoopAcidV234(match, dt) {
 function coopNativeV234(match, dt = XENO_TRIALS_STEP_V96) {
   const native = exhibitionNativeV232(match, dt);
   return { ...native,
+    bossView: () => getXenoTrialsHordeBossViewV186(getXenoTrialsHordeProtocolV180(match.config.hordeV180?.protocolId), match.hordeV180, match.fighters),
+    bossAttack(enemy) {
+      const definition = getXenoTrialsFighterV96(enemy.id), spec = getXenoTrialsAttackV147(definition, enemy.attack.kind, XENO_TRIALS_ATTACKS_V96[enemy.attack.kind]);
+      event(match, 'horde-boss-telegraph-v186', { fighterId: enemy.id, instanceId: enemy.instanceIdV180,
+        attackId: enemy.attack.id, kind: enemy.attack.kind, style: getXenoTrialsAttackStyleV147(definition, enemy.attack.kind), startupSeconds: spec.startup });
+    },
     spawnEnemy: (id, wave, serial, slot) => makeHordeFighterV180(match, id, wave, serial, slot,
       match.fighters.find(actor => actor.side === 'player' && actor.hp > 0) || match.fighters[0]),
     gateFighter(fighter, controls) {

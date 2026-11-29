@@ -46,10 +46,10 @@ async function nativeExitHost({ exit = true, fullscreen = false, touch = false }
   const childKeys = { 'pause-overlay': ['pause-main', 'controls'],
     'pause-main': ['resume-overlay', 'replay-controls', 'exhibition-leave', 'pause-commands', 'audio-toggle',
       'retry-checkpoint-overlay', 'practice-restart', 'abandon-overlay'],
-    'replay-controls': ['replay-position', 'replay-restart'], controls: ['commands-back', 'bindings-editor'] };
+    'replay-controls': ['replay-position', 'replay-restart'], controls: ['commands-back', 'bindings-editor', 'pad-bindings-editor'] };
   const parents = new Map(Object.entries(childKeys).flatMap(([parent, children]) => children.map(child => [child, parent])));
   const tagNames = { 'pause-overlay': 'SECTION', 'pause-main': 'DIV', controls: 'SECTION',
-    'replay-controls': 'DIV', 'replay-position': 'INPUT', 'bindings-editor': 'DIV' };
+    'replay-controls': 'DIV', 'replay-position': 'INPUT', 'bindings-editor': 'DIV', 'pad-bindings-editor': 'DIV' };
   const matches = (node, selector) => selector.split(',').some(part => {
     const item = part.trim();
     if (item === '[hidden]') return node.hidden;
@@ -255,7 +255,9 @@ test('the pause commands keep the fight frozen, trap Tab, and give Escape to the
   assert.equal(main.hidden, true);
   assert.equal(attributes.get('aria-labelledby'), 'xeno-trials-commands-title-v217');
   assert.equal(h.document.activeElement, back);
-  const editor = h.element('bindings-editor'), resetBindings = editor.querySelector('[data-xt-bind-reset]');
+  const editor = h.element('pad-bindings-editor'), resetBindings = editor.querySelector('[data-xt-pad-reset]');
+  assert.equal(editor.querySelectorAll('select').length, 36, 'both physical pad columns and their two ports remain inside the modal');
+  assert.equal(editor.querySelectorAll('input').length, 1, 'deadzone participates in native focus navigation');
   assert.ok(resetBindings, 'the actual generated binding editor participates in the dialog focus order');
   assert.equal(h.element('resume-overlay').closest('[hidden]'), main);
   assert.equal(h.element('resume-overlay').getClientRects().length, 0);

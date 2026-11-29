@@ -1,4 +1,5 @@
 import { getXenoTrialsPlayerKeysV234 } from './xeno-trials-bindings-v234.js';
+import { validateXenoTrialsPadBindingsV235, sampleXenoTrialsPadBindingsV235 } from './xeno-trials-pad-bindings-v235.js';
 
 /** Two human input owners for a local exhibition. All dependencies are injected;
  * this module never creates a match, selects an AI or reads/writes progression.
@@ -79,6 +80,7 @@ export function createXenoTrialsLocalInputV232(options = {}) {
     throw new RangeError('Local gamepad ownership requires a nonnegative index or null');
   if (indexes.player !== null && indexes.player === indexes.opponent)
     throw new RangeError('Local players cannot share a gamepad');
+  const originalIndexes = { ...indexes };
   const slots = Object.fromEntries(Object.entries(indexes).map(([side, index]) => [side,
     { index, connected: false, identity: null, needsNeutral: true, pauseArmed: false, input: empty() }]));
   const held = new Set(), blocked = new Set(), listeners = [];
@@ -87,6 +89,7 @@ export function createXenoTrialsLocalInputV232(options = {}) {
     throw new TypeError('Local input scheduling requires cancellation');
   let stopped = false, releasing = false, raf = null, unavailable = null;
   let mappingUpdate = false, mappingFingerprint = null;
+  let padMappingUpdate = false, padMappingFingerprint, padPreference = null;
   let mappings = { player: XENO_TRIALS_LOCAL_PLAYER_TEAM_KEYS_V232,
     opponent: opponentEnabled ? XENO_TRIALS_LOCAL_OPPONENT_KEYS_V232 : {} };
   const sideForKey = code => opponentEnabled && owns(mappings.opponent, code) ? 'opponent'
@@ -126,6 +129,7 @@ export function createXenoTrialsLocalInputV232(options = {}) {
   }
   function getInput(side, latch = true) {
     synchronizeBindings();
+    synchronizePadBindings();
     if (side === 'opponent' && !opponentEnabled) return empty();
     if (!available()) {
       if (!stopped && latch) synchronizeAvailability();
@@ -185,8 +189,31 @@ export function createXenoTrialsLocalInputV232(options = {}) {
     if (notify) { release('disconnect'); options.onDisconnect?.({ side, index: slot.index }); }
     return true;
   }
+  function synchronizePadBindings(notify = true) {
+    if (stopped || padMappingUpdate) return;
+    let raw;
+    try { raw = typeof options.getPadBindingsV235 === 'function' ? options.getPadBindingsV235() : options.padBindingsV235; }
+    catch { raw = {}; }
+    const checked = raw == null ? { valid: true, profile: null } : validateXenoTrialsPadBindingsV235(raw);
+    const fingerprint = JSON.stringify(checked.valid ? checked.profile : { invalid: true });
+    if (fingerprint === padMappingFingerprint) return;
+    padMappingUpdate = true;
+    try {
+      if (notify && padMappingFingerprint !== undefined) release('pad-bindings-change');
+      padPreference = checked.valid ? checked.profile : false;
+      const next = !checked.valid ? { player: null, opponent: null } : checked.profile
+        ? { player: checked.profile.player.port, opponent: opponentEnabled ? checked.profile.opponent.port : null } : originalIndexes;
+      for (const side of ['player', 'opponent']) {
+        indexes[side] = next[side];
+        Object.assign(slots[side], { index: next[side], connected: false, identity: null,
+          needsNeutral: true, pauseArmed: false, input: empty() });
+      }
+      padMappingFingerprint = fingerprint;
+    } finally { padMappingUpdate = false; }
+  }
   function poll(gamepads) {
     if (stopped) return view();
+    synchronizePadBindings();
     const active = synchronizeAvailability();
     let pads = gamepads;
     if (pads === undefined) {
@@ -204,9 +231,11 @@ export function createXenoTrialsLocalInputV232(options = {}) {
       if (!slot.connected || slot.identity !== identity) {
         slot.connected = true; slot.identity = identity; slot.needsNeutral = true; slot.pauseArmed = false;
       }
-      const input = padInput(pad), pausePressed = button(pad, 9);
+      const sampled = padPreference ? sampleXenoTrialsPadBindingsV235(padPreference, pad,
+        { side, team: options.teamEnabledV235 !== false, allowInteract: options.allowInteractV235 === true }) : null;
+      const input = sampled ? normal(sampled.input) : padInput(pad), pausePressed = button(pad, 9);
       // Raw opposing directions still count as physically held for rearming.
-      const controlsHeld = Object.values(input).some(Boolean) || button(pad, 14) || button(pad, 15)
+      const controlsHeld = sampled ? sampled.held : Object.values(input).some(Boolean) || button(pad, 14) || button(pad, 15)
         || Math.abs(axis(pad.axes?.[0])) > .30;
       const neutral = !pausePressed && !controlsHeld;
       if (!focused()) {
@@ -254,6 +283,7 @@ export function createXenoTrialsLocalInputV232(options = {}) {
     return true;
   }
   synchronizeBindings(false);
+  synchronizePadBindings(false);
   listen(host, 'keydown', keydown); listen(host, 'keyup', keyup);
   for (const type of ['blur', 'pagehide']) listen(host, type, () => release(type));
   listen(doc, 'visibilitychange', () => { if (doc.hidden) release('visibility'); });
