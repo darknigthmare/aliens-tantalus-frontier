@@ -344,6 +344,12 @@
 .xt-team-finish-actions-v238{display:flex;justify-content:center;gap:8px}.xt-team-finish-actions-v238 .button{min-height:44px;min-width:0;padding:6px 10px;font-size:9px;white-space:normal}
 .xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-free-verdict="true"] .xt-result{display:none}
 .xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="offered"] [data-xt="new-duel"],.xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] [data-xt="new-duel"]{display:none}
+/* Individual endings keep confirmations and tablet navigation apart. The
+   finite ending can be skipped before the next exhibition becomes available.
+   Team endings retain their separately validated placement above. */
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-outro="true"]:not([data-xt-team-finish="offered"]):not([data-xt-team-finish="playing"]) [data-xt="new-duel"]{display:none}
+@media(max-height:520px){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-outro="true"]:not([data-xt-team-finish="offered"]):not([data-xt-team-finish="playing"]) [data-xt="skip-sequence"]:not([hidden]){top:max(4px,env(safe-area-inset-top));bottom:auto;left:50%;transform:translateX(-50%);min-height:44px;transition:none}}
+@media(orientation:portrait){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-outro="true"]:not([data-xt-team-finish="offered"]):not([data-xt-team-finish="playing"]) [data-xt="skip-sequence"]:not([hidden]){top:auto;bottom:calc(var(--xt-tablet-dock,30px) + 118px);transition:none}}
 @media(max-height:520px){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-free-verdict="true"] [data-xt="new-duel"]{bottom:max(58px,calc(env(safe-area-inset-bottom) + 58px))}.xt-team-finish-v238{padding:5px 10px;bottom:7px}}
 /* A free exhibition has no settlement receipt: its native victory title and
    relation are the verdict. Keep the return action clear on short tablets. */

@@ -140,6 +140,11 @@ export const XENO_TRIALS_SUCCESSORS_V239 = freeze({
     "kind": "runtime",
     "sha256": "29efc427d7f9345b944dd7a67eadbfcac7536b55c7f07a0f867465a2e2e40694",
     "previousSha256": "7cea78c3eccee5351f0db20477da39c2295de5e364a4b99d7982e5ddefed8391"
+  },
+  "xeno-trials-v96.css": {
+    "kind": "runtime",
+    "sha256": "b369435e0a335b427a7b57a3d0d47d8d5e13bc666941efe0a5f582b196e3271d",
+    "previousSha256": "3d13fe00ffc417eb25c3b119f9d06a339386ed63d02dbb4ac53240729dd61364"
   }
 });
 export const XENO_TRIALS_NEW_INPUTS_V239 = freeze({
@@ -149,19 +154,19 @@ export const XENO_TRIALS_NEW_INPUTS_V239 = freeze({
   },
   "docs/forge/xeno-trials/V239-GAMEPLAY.md": {
     "kind": "documentation",
-    "sha256": "203f9f27e5a8ab31507045fe07aecfc701c37ae7f5b6889e79f663e5de7b8663"
+    "sha256": "eaa643c38a5b9318ebaaaf2554310d16c47f3a3f2f9a002cdedd99d6d3e20ae1"
   },
   "docs/forge/xeno-trials/V239-PRIORITIES.md": {
     "kind": "documentation",
-    "sha256": "29c79e67d01f4382435bce34995580c89900b12a1467c4bcf89211ab6cd03d1b"
+    "sha256": "4e2b1b82c10f9aa15b30bed7592b7a68d42a3af6f9e0ed0b3daf8d97e80dfa9b"
   },
   "docs/forge/xeno-trials/backlog-v239.json": {
     "kind": "documentation",
-    "sha256": "8e22c0be2ba88b559c53ce98263d149d27fb4ffa1b9e7298b8008ce4f9ccab0e"
+    "sha256": "0ad184b3b57cf1902237926525c99fa6c4d7c586b22149f8adc7a6d6eacc2994"
   },
   "docs/forge/xeno-trials/combat-guide-coverage-v239.json": {
     "kind": "documentation",
-    "sha256": "5d8d372fdb9a95b44c605dd7ca0fd971b978e47f78deb59b934e21ec7f92bbc6"
+    "sha256": "12e6a9b14fdea08ba16392bfb2ee496a69838e6d16323b253da77cb7661a2f39"
   },
   "scripts/verify-xeno-trials-assist-counterplay-v239.mjs": {
     "kind": "tooling",

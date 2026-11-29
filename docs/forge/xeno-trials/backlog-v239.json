@@ -138,7 +138,8 @@
       ],
       "currentValidationIds": [
         "XT239-DOCUMENTARY",
-        "XT239-C1-NATIVE-SCOPED-SUITES"
+        "XT239-C1-NATIVE-SCOPED-SUITES",
+        "XT239-C2-NATIVE-EQUIVALENCE"
       ]
     },
     {
@@ -324,7 +325,7 @@
         "xeno-trials-v96.css",
         "scripts/verify-xeno-trials-ui-v238.mjs"
       ],
-      "remaining": "V238 étend le masquage du toast redondant à tous les vrais verdicts d’exhibition libre, pas aux seules paires disposant d’une relation. Parties payantes, tournois, relectures, pratique, reprise et résultats non sauvegardés gardent leur message prioritaire. Le propriétaire est persisté avant un premier sandbox, sans gain économique ; l’effacement d’archive bloquée reste explicite et borné à la clé238. Les tests UI/host natifs, la recette Chromium et les distributions restent des preuves distinctes ; tous modes, appareils et accessibilité exhaustive demeurent ouverts.",
+      "remaining": "V238 étend le masquage du toast redondant à tous les vrais verdicts d’exhibition libre, pas aux seules paires disposant d’une relation. Parties payantes, tournois, relectures, pratique, reprise et résultats non sauvegardés gardent leur message prioritaire. Le propriétaire est persisté avant un premier sandbox, sans gain économique ; l’effacement d’archive bloquée reste explicite et borné à la clé238. Les tests UI/host natifs, la recette Chromium et les distributions restent des preuves distinctes ; tous modes, appareils et accessibilité exhaustive demeurent ouverts. C2 sépare Sauter, Quitter et la confirmation de finition dans les conclusions individuelles, masque Nouveau duel pendant la séquence et réserve les états collectifs offered/playing ; les contrôles navigateur finaux et appareils physiques restent distincts.",
       "acceptance": "Aucun bouton seul ne clôt un mode ; erreurs, conditions et prochaine action restent compréhensibles.",
       "historicalValidationIds": [
         "XT234-COOP-BINDINGS-SOURCE-BROWSER",
@@ -341,7 +342,8 @@
       ],
       "currentValidationIds": [
         "XT239-DOCUMENTARY",
-        "XT239-C1-NATIVE-SCOPED-SUITES"
+        "XT239-C1-NATIVE-SCOPED-SUITES",
+        "XT239-C2-NATIVE-EQUIVALENCE"
       ]
     },
     {
@@ -584,7 +586,8 @@
       "acceptance": "Uniquement après résultat terminal ; pas de vainqueur fictif, redimensionnement caché ou modification du règlement.",
       "currentValidationIds": [
         "XT239-DOCUMENTARY",
-        "XT239-C1-NATIVE-SCOPED-SUITES"
+        "XT239-C1-NATIVE-SCOPED-SUITES",
+        "XT239-C2-NATIVE-EQUIVALENCE"
       ],
       "historicalValidationIds": []
     },
@@ -792,7 +795,8 @@
       "acceptance": "Destination chargée, arrivée dégagée, état/chrono/combo conservés, KO/double déclenchement/reprise testés.",
       "currentValidationIds": [
         "XT239-DOCUMENTARY",
-        "XT239-C1-NATIVE-SCOPED-SUITES"
+        "XT239-C1-NATIVE-SCOPED-SUITES",
+        "XT239-C2-NATIVE-EQUIVALENCE"
       ],
       "historicalValidationIds": []
     },
@@ -1014,7 +1018,8 @@
       "acceptance": "Arrivée/action/sortie/récupération, coups/KO, dépense exacte, budget unique et nettoyage par propriétaire vérifiés.",
       "currentValidationIds": [
         "XT239-DOCUMENTARY",
-        "XT239-C1-NATIVE-SCOPED-SUITES"
+        "XT239-C1-NATIVE-SCOPED-SUITES",
+        "XT239-C2-NATIVE-EQUIVALENCE"
       ],
       "historicalValidationIds": []
     },
@@ -86131,7 +86136,7 @@
       "reportedBy": "/root/release_v239",
       "scopeAllRequirements": true,
       "execution": "python /workspace/tantalus-inventory/reprise-v239/audit/check-docs-v239.py",
-      "checks": 12374,
+      "checks": 12379,
       "markdownLinks": 11,
       "externalSourceHashes": 3,
       "sourceObjectsUnchanged": 6,
@@ -86189,6 +86194,44 @@
       "sourceProofSha256": "3ec83d4e17b51b36a9f57492ba2a020f020d73f98b5a9177017df961f18fc6bf",
       "includedHistoricalCasesInGroupedRun": 0,
       "inputLegacyFocusedLog": "/workspace/tantalus-inventory/reprise-v239/input/c1-public-native-tests.log"
+    },
+    {
+      "id": "XT239-C2-NATIVE-EQUIVALENCE",
+      "kind": "source-byte-equivalence",
+      "status": "passed-source-equivalence-only",
+      "reportedBy": "/root/release_v239",
+      "requirementIds": [
+        "XT-P0-INPUT",
+        "XT-P0-UI",
+        "XT-P1-STAGE-LINKS",
+        "XT-P1-FINISHERS",
+        "XT-P2-ASSISTS"
+      ],
+      "nativeTestedCommit": "739db82a8c618137b7dd0c63c2ccd16ec21604c2",
+      "acceptedCandidate": "C2-subject-to-final-commit-byte-verification",
+      "nativeCasesAcceptedByEquivalence": 3534,
+      "nativeCasesExecutedAtC2": 0,
+      "newCasesIncludedIn3534": 146,
+      "sourceJavaScriptFiles": 724,
+      "nativeTestFiles": 221,
+      "sourceProofPath": "/workspace/tantalus-inventory/reprise-v239/audit/c2-native-equivalence.json",
+      "allowedChanges": [
+        "xeno-trials-v96.css",
+        "scripts/audit-xeno-trials-v239.mjs",
+        "docs/forge/xeno-trials/V239-GAMEPLAY.md",
+        "docs/forge/xeno-trials/V239-PRIORITIES.md",
+        "docs/forge/xeno-trials/backlog-v239.json",
+        "docs/forge/xeno-trials/combat-guide-coverage-v239.json"
+      ],
+      "CSSDependentSuiteFiles": [
+        "scripts/verify-xeno-trials-feedback-v149.mjs",
+        "scripts/verify-xeno-trials-franchise-stage-ui-v192.mjs"
+      ],
+      "CSSDependentChecksClaimedBeforeExecution": false,
+      "historyCasesTransferredFromC1": 0,
+      "browserAcceptanceClaim": false,
+      "builtArtifactAcceptanceClaim": false,
+      "scope": "Every src JS module and all221native-suite files equal the C1 run. CSS readers and responsive visual/interaction flow need fresh C2 evidence. Earlier/new subgroup totals are not added."
     }
   ],
   "statistics": {
@@ -86515,14 +86558,20 @@
     "physicalDeviceCertification": false,
     "physicalGamepadCertification": false,
     "targetedResultsAreNotAdditive": true,
-    "currentV239Evidence": "Le groupe source C1 des six suites passe 146 nouveaux cas : 64 commandes + 20 runtime + 27 passages/finitions + 16 contre-jeu + 8 sprite + 11 interface. Ce sous-groupe ne s’ajoute pas au total des régressions complètes. Noyau 4b694b2d…ad2da5/134 inchangé ; C0 gameplay 3527/3528 (un échec) et historique246pass restent archivés sans transfert. Les preuves complètes committées, distributions, navigateur, hors connexion et publication restent distinctes.",
+    "currentV239Evidence": "C1 a passé 3534cas gameplay (146 nouveaux inclus) et246historiques. Les724modulesJSsrc et221suites identiques permettent de reprendre uniquement la logique native vers C2. C2 modifie le CSS des conclusions individuelles et ses dossiers de contrôle ; les deux lecteurs CSS,246historiques frais, distributions, navigateur et hors connexion gardent leurs propres preuves.",
     "sourcePolicy": {
-      "status": "pending-current-C1-candidate",
-      "historicalC0ResultTransferred": false,
-      "scope": "The frozen C1 source check will be recorded separately after source freeze."
+      "status": "pending-current-C2-candidate",
+      "historicalC1ResultTransferred": false,
+      "scope": "C2 source check is recorded separately after source freeze."
     },
     "nativeSourceHash": "4b694b2d7c7ec2b52cef09f8b54e0fa10d1f1d2e03bdf9fe06f8ee3660ad2da5",
-    "nativeCoreModules": 134
+    "nativeCoreModules": 134,
+    "currentCandidate": "C2",
+    "nativeTestedCommit": "739db82a8c618137b7dd0c63c2ccd16ec21604c2",
+    "nativeCasesAcceptedByByteEquivalence": 3534,
+    "nativeCasesExecutedAtC2": 0,
+    "fullNativeRerunRequiredForCSSOnly": false,
+    "historyCasesTransferredFromC1": 0
   },
   "priorBacklog": {
     "path": "docs/forge/xeno-trials/backlog-v238.json",
@@ -87124,7 +87173,8 @@
     "currentRevision": 239,
     "currentResultsTransferredFromPriorRevision": false,
     "historicalV238": "historicalV238.validations",
-    "historicalC0V239": "historicalC0V239.validations"
+    "historicalC0V239": "historicalC0V239.validations",
+    "historicalC1V239": "historicalC1V239; current equivalence names the exact C1 native run"
   },
   "historicalV235": {
     "scope": "Historical V235 observations and published delivery; no result or closure transfers to current V236 bytes.",
@@ -90062,5 +90112,39 @@
     },
     "resultsTransferredToC1": false,
     "scope": "Preserved candidate evidence only. C0 native run failed; its history success is not a C1 acceptance."
+  },
+  "historicalC1V239": {
+    "sourceCommit": "739db82a8c618137b7dd0c63c2ccd16ec21604c2",
+    "native": {
+      "tests": 3534,
+      "pass": 3534,
+      "fail": 0,
+      "newCasesIncluded": 146,
+      "log": "/workspace/tantalus-inventory/reprise-v239/audit/c1-release/final-native.log",
+      "sha256": "7843d0d5fbaec7a253e1df7afb832f969cf87ee2e001535b833d8dc8398279b4"
+    },
+    "history": {
+      "tests": 246,
+      "pass": 246,
+      "fail": 0,
+      "log": "/workspace/tantalus-inventory/reprise-v239/audit/c1-release/final-history.log",
+      "sha256": "2e5c51c6f4a606a996f5ad34ffe30e628ed628e10f33fc289bc39c76cd811283",
+      "transferredToC2": false
+    },
+    "scope": "C1 executions retained with exact commit. Native logic may be accepted at C2 only after all724srcJS and221suite files prove identical; C2 CSS/browser/history/build/offline checks remain separate."
+  },
+  "v239C2UiCorrection": {
+    "scope": "Individual active outro only; teamoffered/playing excluded",
+    "newDuelHiddenDuringIndividualOutro": true,
+    "shortLandscapeSkip": "topbezel-safe-area min44px",
+    "portraitSkipBottom": "tablet-dock+118px",
+    "skipPositionTransition": "none-in-two-compact-media-queries",
+    "javaScriptChangedFromC1": false,
+    "nativeCoreChangedFromC1": false,
+    "nativeSourceHash": "4b694b2d7c7ec2b52cef09f8b54e0fa10d1f1d2e03bdf9fe06f8ee3660ad2da5",
+    "nativeCoreModules": 134,
+    "newCases": 146,
+    "finalBrowserAcceptanceClaim": false,
+    "physicalDeviceCertification": false
   }
 }

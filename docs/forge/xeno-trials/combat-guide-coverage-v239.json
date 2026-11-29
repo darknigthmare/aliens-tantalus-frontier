@@ -1621,7 +1621,7 @@
       "reportedBy": "/root/release_v239",
       "scopeAllRequirements": true,
       "execution": "python /workspace/tantalus-inventory/reprise-v239/audit/check-docs-v239.py",
-      "checks": 12374,
+      "checks": 12379,
       "markdownLinks": 11,
       "externalSourceHashes": 3,
       "sourceObjectsUnchanged": 6,
@@ -1679,6 +1679,44 @@
       "sourceProofSha256": "3ec83d4e17b51b36a9f57492ba2a020f020d73f98b5a9177017df961f18fc6bf",
       "includedHistoricalCasesInGroupedRun": 0,
       "inputLegacyFocusedLog": "/workspace/tantalus-inventory/reprise-v239/input/c1-public-native-tests.log"
+    },
+    {
+      "id": "XT239-C2-NATIVE-EQUIVALENCE",
+      "kind": "source-byte-equivalence",
+      "status": "passed-source-equivalence-only",
+      "reportedBy": "/root/release_v239",
+      "requirementIds": [
+        "XT-P0-INPUT",
+        "XT-P0-UI",
+        "XT-P1-STAGE-LINKS",
+        "XT-P1-FINISHERS",
+        "XT-P2-ASSISTS"
+      ],
+      "nativeTestedCommit": "739db82a8c618137b7dd0c63c2ccd16ec21604c2",
+      "acceptedCandidate": "C2-subject-to-final-commit-byte-verification",
+      "nativeCasesAcceptedByEquivalence": 3534,
+      "nativeCasesExecutedAtC2": 0,
+      "newCasesIncludedIn3534": 146,
+      "sourceJavaScriptFiles": 724,
+      "nativeTestFiles": 221,
+      "sourceProofPath": "/workspace/tantalus-inventory/reprise-v239/audit/c2-native-equivalence.json",
+      "allowedChanges": [
+        "xeno-trials-v96.css",
+        "scripts/audit-xeno-trials-v239.mjs",
+        "docs/forge/xeno-trials/V239-GAMEPLAY.md",
+        "docs/forge/xeno-trials/V239-PRIORITIES.md",
+        "docs/forge/xeno-trials/backlog-v239.json",
+        "docs/forge/xeno-trials/combat-guide-coverage-v239.json"
+      ],
+      "CSSDependentSuiteFiles": [
+        "scripts/verify-xeno-trials-feedback-v149.mjs",
+        "scripts/verify-xeno-trials-franchise-stage-ui-v192.mjs"
+      ],
+      "CSSDependentChecksClaimedBeforeExecution": false,
+      "historyCasesTransferredFromC1": 0,
+      "browserAcceptanceClaim": false,
+      "builtArtifactAcceptanceClaim": false,
+      "scope": "Every src JS module and all221native-suite files equal the C1 run. CSS readers and responsive visual/interaction flow need fresh C2 evidence. Earlier/new subgroup totals are not added."
     }
   ],
   "sourceBrowserObservations": [],
@@ -1699,8 +1737,15 @@
       "cold offline",
       "authorized public push"
     ],
-    "currentCandidate": "C1",
-    "C0ResultsTransferred": false
+    "currentCandidate": "C2",
+    "C0ResultsTransferred": false,
+    "nativeAcceptanceKind": "exact-C1-source-and-test-byte-identity",
+    "nativeTestedCommit": "739db82a8c618137b7dd0c63c2ccd16ec21604c2",
+    "nativeCasesAcceptedByEquivalence": 3534,
+    "nativeCasesExecutedAtC2": 0,
+    "sourceJavaScriptFiles": 724,
+    "nativeTestFiles": 221,
+    "historyCasesTransferredFromC1": 0
   },
   "v237": {
     "routeCount": 18,
@@ -3168,7 +3213,7 @@
     "canonExactApproval": false,
     "nativeSourceHash": "4b694b2d7c7ec2b52cef09f8b54e0fa10d1f1d2e03bdf9fe06f8ee3660ad2da5",
     "nativeCoreModules": 134,
-    "sourceCandidate": "C1-before-freeze"
+    "sourceCandidate": "C2-CSS-only-after-C1"
   },
   "earlierV239TargetedEvidence": [
     {
@@ -3311,5 +3356,39 @@
     },
     "resultsTransferredToC1": false,
     "scope": "Preserved candidate evidence only. C0 native run failed; its history success is not a C1 acceptance."
+  },
+  "historicalC1V239": {
+    "sourceCommit": "739db82a8c618137b7dd0c63c2ccd16ec21604c2",
+    "native": {
+      "tests": 3534,
+      "pass": 3534,
+      "fail": 0,
+      "newCasesIncluded": 146,
+      "log": "/workspace/tantalus-inventory/reprise-v239/audit/c1-release/final-native.log",
+      "sha256": "7843d0d5fbaec7a253e1df7afb832f969cf87ee2e001535b833d8dc8398279b4"
+    },
+    "history": {
+      "tests": 246,
+      "pass": 246,
+      "fail": 0,
+      "log": "/workspace/tantalus-inventory/reprise-v239/audit/c1-release/final-history.log",
+      "sha256": "2e5c51c6f4a606a996f5ad34ffe30e628ed628e10f33fc289bc39c76cd811283",
+      "transferredToC2": false
+    },
+    "scope": "C1 executions retained with exact commit. Native logic may be accepted at C2 only after all724srcJS and221suite files prove identical; C2 CSS/browser/history/build/offline checks remain separate."
+  },
+  "v239C2UiCorrection": {
+    "scope": "Individual active outro only; teamoffered/playing excluded",
+    "newDuelHiddenDuringIndividualOutro": true,
+    "shortLandscapeSkip": "topbezel-safe-area min44px",
+    "portraitSkipBottom": "tablet-dock+118px",
+    "skipPositionTransition": "none-in-two-compact-media-queries",
+    "javaScriptChangedFromC1": false,
+    "nativeCoreChangedFromC1": false,
+    "nativeSourceHash": "4b694b2d7c7ec2b52cef09f8b54e0fa10d1f1d2e03bdf9fe06f8ee3660ad2da5",
+    "nativeCoreModules": 134,
+    "newCases": 146,
+    "finalBrowserAcceptanceClaim": false,
+    "physicalDeviceCertification": false
   }
 }
