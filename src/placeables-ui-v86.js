@@ -116,6 +116,29 @@ export class PlaceablesDockV86 {
       this.role = event.target.value === 'coop' ? 'coop' : 'player'; this.render();
     });
     this.timer = setInterval(() => { if (!globalThis.document?.hidden && engine.running) this.render(); }, 200);
+    // Playthrough 2026-11-28 (« touche 2 · Medkit 6/6 », owner request 2026-11-29): the dock numbers its
+    // items, so keys 1-9 use them, through the same button path as a click. Missions that read the digits
+    // themselves (hive orders, APC course menu) keep them.
+    this.boundHotkeyV188 = event => this.handleHotkeyV188(event);
+    globalThis.document?.addEventListener?.('keydown', this.boundHotkeyV188);
+  }
+
+  handleHotkeyV188(event) {
+    const match = /^Digit([1-9])$/.exec(String(event?.code || ''));
+    const engine = this.engine;
+    if (!match || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return false;
+    if (!engine?.running || engine.paused || engine.mission?.state !== 'active' || engine.isHiveMissionV131?.() || engine.apcCourseStateV131) return false;
+    const panel = this.root.closest?.('[data-panel]');
+    if (panel && !panel.classList.contains('active')) return false;
+    const tag = String(event.target?.tagName || '').toLowerCase();
+    if (event.target?.isContentEditable || ['input', 'select', 'textarea'].includes(tag)) return false;
+    this.render();
+    const button = [...this.root.querySelectorAll('[data-use-equipment]')][Number(match[1]) - 1];
+    if (!button) return false;
+    event.preventDefault?.();
+    if (button.disabled) { this.onError(button.title || 'Équipement indisponible pour le moment.'); return false; }
+    button.click();
+    return true;
   }
 
   render() {
@@ -133,5 +156,5 @@ export class PlaceablesDockV86 {
     if (focusKey) [...this.root.querySelectorAll('button,select')].find(node => node.dataset[focusKey] === focusValue && node.dataset.placeableInstance === focusInstance)?.focus({ preventScroll: true });
   }
 
-  dispose() { clearInterval(this.timer); }
+  dispose() { clearInterval(this.timer); globalThis.document?.removeEventListener?.('keydown', this.boundHotkeyV188); }
 }

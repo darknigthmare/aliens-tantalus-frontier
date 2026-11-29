@@ -4803,6 +4803,8 @@ Cette section traduit les décisions des §45.1 à §45.3 en travail sur le code
 
 **Proposition :** un réglage `crewPermadeath`, choisi à la création de la partie (décision §45.1). Désactivé, un membre à 0 passe en `injured` avec une blessure grave et une convalescence, au lieu de `deceased`. Le réglage peut seulement passer de « activé » à « désactivé » en cours de partie. Les parties existantes gardent le comportement actuel (activé), pour ne pas ressusciter des morts déjà inscrits au mémorial.
 
+**Décision du propriétaire du 2026-11-29 (amendement) :** les personnages nommés du récit (les 16 membres du roster Echo-9) ne meurent jamais au combat, même avec la mort définitive active : à 0 PV ils sont « grièvement blessés » et passent en convalescence. Seules les recrues générées restent mortelles. La mort d'un personnage du récit ne peut venir que d'un choix scénarisé (aucun n'est écrit). Les sauvegardes où un personnage du récit est inscrit au mémorial après un combat le retrouvent blessé, avec un message unique ; une mort scénarisée, ou sans trace au mémorial, est conservée. Détail : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (2026-11-29).
+
 ### 55.6 Origine d'Echo-9
 
 Champ du profil joueur (`origin-01` à `origin-20`), choisi au créateur de personnage ; une valeur absente ou inconnue devient `origin-20` (§2.4). Les 19 capacités sont des modificateurs bornés, appliqués au déploiement comme l'équipement des membres (`attachCrewDeploymentV85` sert de modèle). Chaque capacité est réglée avec une même scène avant/après (`AGENTS.md`).

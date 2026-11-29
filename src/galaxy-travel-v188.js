@@ -45,6 +45,10 @@ export function jumpArrivalTextV188(language = 'fr', days = JUMP_TRAVEL_DAYS_V18
 
 /** Mutates the candidate save after `confirmJumpV115` returned 'arrived'. Returns the hours added (0 otherwise).
  * `alreadySpentDays` (spec 015): days of the trip already added to the clock before a mid-route wake. */
+/** Owner decision 2026-11-29 (playthrough R8) [PROPOSÉ value]: while the Tantalus travels, the infestation of the
+ * worlds progresses half as fast; the arrival summary still lists every change. */
+export const TRAVEL_INFESTATION_RATE_V188 = 0.5;
+
 export function applyJumpTravelTimeV188(save, settlement, { alreadySpentDays = 0 } = {}) {
   if (settlement?.status !== 'arrived' || save?.galaxy?.jumpV116?.phase !== 'arrived' || !save.clock) return 0;
   if (save.galaxy.jumpV116.travelDaysV188 !== undefined) return 0;

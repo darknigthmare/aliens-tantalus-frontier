@@ -1465,3 +1465,34 @@ Un checkpoint par phase inchangé ; accès logique (verrous inchangés), passage
 
 - **QZ-17 (point d'entrée seul).** Aucun fichier de QZ-17 n'est modifié par ce lot (la bande électrique, la console du verdict et l'échelle sont traitées en parallèle). Seule la raison du site unique change : CIN-10 et le tableau du tube d'amarrage (« Quatre accès. Aucun ne répond. ») partent du quai ; une arrivée par le sas arrière contredirait le tableau et laisserait la cale derrière l'escouade. **V-7d — Question :** faut-il une entrée arrière pour QZ-17 (alors réécrire le tableau à cinq accès et revoir les rencontres de la cale) ?
 - **V-7e — Suivants possibles.** 3.1 par le plateau (une membrane de moins, atterrissage bruyant) et S2 par le sas arrière (demande de réordonner les disjoncteurs) restent possibles ; dire si on les fait.
+## Décisions du propriétaire du 2026-11-29 : défauts restants du parcours du 28 novembre (R1-R6, R8, touche 2)
+
+Parcours et reproduction : `docs/development/PLAYTHROUGH_V188_20261128.md`. Tests : `scripts/verify-bugfix-owner-20261129-v188.mjs` (raccordé à `test:priorities:v188`). Valeurs **[PROPOSÉ]**.
+
+### R1. Personnages du récit et mort au combat — appliqué
+
+- Les membres nommés d'Echo-9 (les 16 du roster `CREW` : Vega, Velez, Kwan, Okafor, BISHOP-9, Rook, Doyle, Orlov, Harlow, DAVID-8R, Park, Mbaye, Reyes, ECHO-A, Sørensen, Mercer) ne meurent plus au combat, quelle que soit l'option de mort définitive : à 0 PV ils tombent « grièvement blessés » dans la convalescence existante (`convalescenceUntilDay`, 3 jours, appliquée). Les recrues générées restent mortelles avec l'option active. Les trois chemins de mort au combat passent par la même règle (`spareCrewMemberV188`, `src/run-options-v188.js`).
+- La mort d'un personnage du récit ne peut venir que d'un choix scénarisé : `recordScriptedCrewDeathV188` (mémorial `reason: 'scripted-choice'`, avec l'identifiant du choix). **Aucun choix de ce type n'est écrit à ce jour.**
+- Sauvegardes existantes (choix appliqué, champ additif `storyCrewRestoredV188`) : un personnage du récit `deceased` **dont le mémorial dit qu'il est tombé au combat** (toute raison autre que `scripted-choice`) revient blessé grave, en convalescence à partir du jour du chargement, et quitte le mémorial ; un message unique l'explique (Commandement et Echo-9, bouton « COMPRIS ») et une ligne est ajoutée au journal de commandement. Une mort scénarisée est conservée ; un membre `deceased` **sans entrée au mémorial** (cause inconnue) est conservé aussi, pour ne rien ressusciter en silence.
+- Le bouton « CONTINUER / DÉPLOYER » et le panneau Echo-9 disent la situation réelle : prêts, en convalescence (avec leur jour), blessés à soigner, au mémorial, et les membres disponibles à Echo-9 à affecter ; la carte d'un membre affiche « Convalescence · jour N ». Le refus « Escouade minimale » explique d'affecter d'abord un autre membre.
+- **Question R1-a :** le panneau Echo-9 compte « disponibles » tous les membres actifs (escouade et réserve), comme avant. Le garder, ou ne compter que la réserve ?
+
+### R2. Arc électrique de QZ-17 — appliqué
+
+Bande `ship-hazard-seed` (électrique sur QZ-17) ramenée à 96 px (≈ 1,9 m) et décalée vers l'ouest : 103 px de sol sûr restent devant le cadre du sas extérieur, d'où sa poignée est atteinte (avant, seulement depuis la bande). Un saut en course la franchit si l'appel est pris dans une fenêtre d'environ 34 px (≈ 0,14 s) avant le bord ; à pied, elle choque et arrête le marine. Un disjoncteur mural, 300 px avant la bande, coupe le courant **5 s** : voyant vert, levier baissé, décompte sur le panneau et sur l'invite, son de levier et sous-titre, bip et sous-titre 1,2 s avant le retour du courant. La coupure n'est pas sauvegardée (une reprise retrouve la bande sous tension). Accès, passage et reprise inchangés ailleurs.
+
+### R3. Fin de QZ-17 — appliqué
+
+- Une console de transit, du côté verrouillé de la cloison arrière, rend le verdict sur place : E ouvre les archives de mission (même lecteur et même registre que l'écran Archives : le verdict donné en mission y apparaît). Avant les quatre preuves, elle les compte ; après le verdict, elle le montre.
+- Le HUD n'affiche plus « EXTRACTION DISPONIBLE » tant que le verdict manque (« VERDICT QZ-17 À RENDRE · CONSOLE DE TRANSIT »). La cloison et le conduit renvoient à la console.
+- L'échelle de service `ship-e13` descend désormais du côté verrouillé (x 3690, au lieu de 3831 dans le sas) ; son palier haut s'arrête à la cloison, qui monte jusqu'au pont supérieur (mur dessiné « CLOISON ÉTANCHE », bloque corps, tirs et créatures). Sur QZ-17 seulement ; les autres missions du gabarit gardent l'échelle.
+- **Point de contact (fusion) :** `src/qz17-end-access-v188.js` (nouveau), une ligne de composition dans `src/qz17-level-dressing-v188.js`. Bande, disjoncteur, console, échelle et mur seulement ; l'entrée de QZ-17 n'est pas touchée.
+
+### R4, R5, R6, R8, touche 2 — appliqués
+
+- **R4 :** le panneau d'insertion ne reconstruit plus ses boutons à chaque pas de progression (mise à jour sur place de la barre et du plan) ; un changement de phase, de pause, d'incident ou de choix le reconstruit toujours.
+- **R5 :** une crise ordinaire apparaît sur le pont et dans la salle enregistrés ; ses menaces attendent sur ce pont. La crise de l'Interlude (œufs, pont 2, quarantaine) garde sa règle et sa traque. Le relevé du hub nomme le pont (« PONT HABITAT ») au lieu d'un numéro.
+- **R6 :** un saut confirmé (ou un réveil en route) passe en tête du panneau d'objectif du hub, suivi de l'objectif du récit.
+- **R8 :** pendant un trajet (caisson ou compte à rebours), la hausse d'infestation des mondes est divisée par deux (`TRAVEL_INFESTATION_RATE_V188 = 0,5`) ; une baisse n'est pas ralentie ; le bilan d'arrivée est inchangé.
+- **« Touche 2 · Medkit 6/6 »** : défaut réel. Le dock d'équipement numérote ses objets (« 2. Medkit · 6/6 ») mais aucune touche chiffrée n'existait ; le médikit ne répond qu'à H. Les touches 1 à 9 utilisent maintenant l'objet du même numéro (même chemin qu'un clic ; un objet indisponible dit pourquoi). Les missions qui lisent les chiffres (ordres de la ruche, menu du parcours M577) les gardent.
+- **Question R7 (inchangée) :** orbite de départ d'une nouvelle partie (Acheron) alors que le prologue et l'Acte I se passent à Cocyte.

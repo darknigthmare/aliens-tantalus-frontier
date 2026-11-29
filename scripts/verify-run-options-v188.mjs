@@ -7,6 +7,7 @@ import { ORIGINS_V188, DEFAULT_ORIGIN_V188, normalizeOriginV188, normalizeCrewPe
   normalizeCustomDifficultyV188, customRewardMultiplierV188, buildCustomDifficultyV188, CONNECTED_ORIGIN_ABILITIES_V188 } from '../src/run-options-v188.js';
 import { buildEnemyRuntime } from '../src/game-runtime.js';
 import { fixture, tick } from './engine-host-v188.mjs';
+import { createRecruitmentV85 } from '../src/crew-recruitment-v85.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
@@ -30,8 +31,14 @@ test('permadeath can be switched off but never back on; older saves keep it on',
   assert.equal(migrateSave({ schema: 52 }).player.originV188, 'origin-20');
 });
 
-function failedRun(permadeath) {
+function failedRun(permadeath, { recruit = false } = {}) {
   const save = createDefaultSave(); save.needsPlayerCreationV84 = false; save.settings.crewPermadeathV188 = permadeath;
+  // Owner decision 2026-11-29: story characters are never killed in combat; a generated recruit stays mortal.
+  if (recruit) {
+    const profile = createRecruitmentV85().candidates[0];
+    save.crew.push({ id: profile.id, name: profile.name, recruitV85: profile, status: 'active', health: 100, stress: 0, fatigue: 0, injuries: [], missions: 0, kills: 0 });
+    save.strategy.selectedCrewIds = [profile.id];
+  }
   const campaign = CAMPAIGNS.find(entry => entry.id === 'special-archive-relay');
   const world = WORLDS.find(entry => entry.id === campaign.worldId) || WORLDS[0];
   const { operation } = beginOperation(save, campaign, world);
@@ -41,8 +48,12 @@ function failedRun(permadeath) {
   return { save, lead: save.crew.find(member => member.id === lead.id) };
 }
 
-test('the real resolveOperation kills the lead with permadeath and spares it without', () => {
-  const on = failedRun(true);
+test('the real resolveOperation kills a recruit lead with permadeath and spares it without', () => {
+  const story = failedRun(true);
+  assert.equal(story.lead.status, 'injured', 'a story character is never killed in combat');
+  assert.equal(story.save.memorial.some(entry => entry.crewId === story.lead.id), false);
+  assert.equal(story.lead.injuries.at(-1).type, 'grave-wound');
+  const on = failedRun(true, { recruit: true });
   assert.equal(on.lead.status, 'deceased'); assert.ok(on.save.memorial.some(entry => entry.crewId === on.lead.id));
   const off = failedRun(false);
   assert.equal(off.lead.status, 'injured'); assert.ok(off.lead.health >= 1);

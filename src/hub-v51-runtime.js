@@ -513,10 +513,13 @@ export class HubGame extends HubGameV50 {
       }, index, 'crisis'));
     }
     // V188 owner decision 2026-11-23 (P-4): a crisis the host binds to its deck (the Interlude quarantine)
-    // spawns there, around its room; its threats wait on that deck until the marine arrives. Other crises
-    // keep the historical behaviour (threats on the marine's deck).
-    if (Number.isInteger(crisis.deck) && HUB_DECKS[crisis.deck] && this.crisisDeckBoundV188?.(crisis) === true) {
-      this.crisis.deckV188 = crisis.deck;
+    // spawns there, around its room; its threats wait on that deck until the marine arrives.
+    // Owner decision 2026-11-29 (playthrough R5): the host also binds an ordinary crisis to the deck and room
+    // it recorded (binding 'recorded'); only the Interlude crisis carries `deckV188` (its hunt reads it).
+    const bindingV188 = Number.isInteger(crisis.deck) && HUB_DECKS[crisis.deck] ? this.crisisDeckBoundV188?.(crisis) : false;
+    if (bindingV188 === true || bindingV188 === 'recorded') {
+      if (bindingV188 === true) this.crisis.deckV188 = crisis.deck;
+      this.crisis.spawnDeckV188 = crisis.deck;
       const roomIndex = HUB_DECKS[crisis.deck].rooms.findIndex((room) => room.id === crisis.roomId);
       const centre = roomIndex >= 0 ? (roomIndex + 0.5) * HUB_WORLD.roomWidth : HUB_WORLD.width / 2;
       const bound = this.enemies.filter((enemy) => enemy.source === 'crisis');
@@ -529,7 +532,7 @@ export class HubGame extends HubGameV50 {
 
   /** Deck-bound crisis threats are held aside while the marine is on another deck (never lost, never resolved). */
   syncCrisisDeckV188() {
-    const deck = this.crisis?.deckV188;
+    const deck = this.crisis?.spawnDeckV188 ?? this.crisis?.deckV188;
     if (!Number.isInteger(deck)) return;
     const here = this.state?.deck === deck;
     const all = [...this.enemies, ...(this.crisisHeldV188 || [])];
@@ -539,7 +542,7 @@ export class HubGame extends HubGameV50 {
   /** Living threats waiting on the crisis deck, and that deck (null when none wait). */
   crisisHeldThreatsV188() {
     const count = (this.crisisHeldV188 || []).filter((enemy) => enemy.alive).length;
-    return count ? { count, deck: this.crisis.deckV188 } : null;
+    return count ? { count, deck: this.crisis.spawnDeckV188 ?? this.crisis.deckV188 } : null;
   }
 
   createEnemy(spec, index, source) {

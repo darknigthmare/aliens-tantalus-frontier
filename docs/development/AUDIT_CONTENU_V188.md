@@ -903,3 +903,20 @@ Détail : bible §56.23 ; décisions et questions : `docs/development/QUESTIONS_
 
 Vérifications : `scripts/verify-combat-castes-v188.mjs`, `scripts/verify-combat-squad-v188.mjs`, `scripts/verify-dev-tools-v188.mjs` ; QA Chromium `scripts/qa-combat-campaign-v188.mjs <sortie> lot-d` (12/12 : stand de tir, Acte I) ; mesures `scripts/qa-range-measure-v188.mjs`.
 Décisions Q-M5/Q-M6 du 2026-11-28 vérifiées : `verify-squad-motion-rig-v188.mjs` (11 tests : en plus des précédents, nommés sur le rig avec leurs emplacements, équivalence de l'ancien rendu coupé pour les nommés, déterminisme et mouvement réduit des nommés, origine des tirs égale à la bouche dessinée à 1e-6 px pour nommés et recrues, mêmes dégâts ouvert/coupé, mur et rebord, pas de tir ami) ; capture Chromium `scripts/qa-squad-likeness-v188.mjs` (4 contrôles, 16 personnages, planches atlas/rig hors dépôt). Escouade complète de quatre nommés : médianes d'image 32,2 ms coupé, 30,7 ms ouvert (bruit) ; dessin de l'escouade 0,04 → 1,44 ms (0,35 ms par coéquipier).
+
+## Décisions du propriétaire du 2026-11-29 : défauts restants du parcours du 28 novembre
+
+Détail et questions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-29) ; reproduction : `docs/development/PLAYTHROUGH_V188_20261128.md`. Valeurs **[PROPOSÉ]**. Aucune image produite (console, disjoncteur, mur et bande coupée : primitives Canvas, emplacement `qz17-end-access`).
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| R1 personnages du récit | Jamais tués au combat (blessure grave, convalescence 3 jours appliquée) ; recrues mortelles ; mort du récit seulement par choix scénarisé (fonction prête) ; sauvegardes : morts au combat rendus blessés avec un message unique, morts scénarisées et inexpliquées gardées ; bouton de déploiement, Commandement et Echo-9 disent qui est prêt, en convalescence, disponible | Aucun choix scénarisé de mort n'est écrit ; question R1-a (compte « disponibles ») |
+| R2 arc de QZ-17 | Bande 96 px, sol sûr devant le sas extérieur, saut en course chronométré, disjoncteur 5 s lisible (voyant, décompte, son, sous-titre) | Art dédié du disjoncteur et de la bande coupée |
+| R3 fin de QZ-17 | Console de transit sur place (même registre que les Archives), HUD sans « EXTRACTION DISPONIBLE » avant le verdict, échelle `ship-e13` du côté verrouillé, cloison jusqu'au pont supérieur | Art dédié de la console et du mur ; QZ-17 complet non rejoué de bout en bout |
+| R4 panneau d'insertion | Boutons conservés entre deux pas de progression | — |
+| R5 crises à bord | Pont et salle enregistrés ; Interlude inchangé ; pont nommé dans le relevé | Numérotation « pont N » encore différente entre le Commandement (index + 1) et l'objectif de l'Interlude (pré-existant) |
+| R6 objectif du hub | Saut confirmé ou réveil en route en tête | — |
+| R8 voyage | Infestation ×0,5 pendant un trajet, bilan d'arrivée gardé | Équilibrage à confirmer en partie longue |
+| Touche 2 | Touches 1-9 du dock d'équipement | — |
+
+Vérifications : `scripts/verify-bugfix-owner-20261129-v188.mjs` (15 tests) ; tests mis à jour pour les décisions : `verify-run-options-v188.mjs` (le chef d'équipe mort est une recrue), `verify-campaign-story-v160.mjs` (le plan d'insertion est gardé entre deux pas). QA Chromium hors dépôt (entrées réelles, fixtures et injections déclarées dans le parcours) : QZ-17 16/16, Echo-9 8/8.

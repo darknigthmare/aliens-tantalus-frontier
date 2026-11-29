@@ -23,6 +23,7 @@
 
 import { drawDepthPropV188 } from './depth-props-v188.js';
 import { prepareBiologicalArtV188, drawBiologicalCradleV188 } from './biological-art-v188.js';
+import { withQz17EndAccessV188 } from './qz17-end-access-v188.js';
 
 export const QZ17_CAMPAIGN_ID_DRESSING_V188 = 'special-narrative-qz17';
 export const QZ17_PX_PER_METRE_V188 = 51;
@@ -82,7 +83,8 @@ export const unfitForHoldV188 = enemy => Boolean(enemy?.isBoss || (Number(enemy?
 
 export function withQz17LevelDressingV188(Base) {
   if (Base.qz17LevelDressingV188) return Base;
-  return class Qz17LevelDressingV188 extends Base {
+  // Owner decisions 2026-11-29 (R2, R3): strip breaker, transit console and the gate's ladder and wall.
+  return class Qz17LevelDressingV188 extends withQz17EndAccessV188(Base) {
     static qz17LevelDressingV188 = true;
 
     start(options = {}) {
