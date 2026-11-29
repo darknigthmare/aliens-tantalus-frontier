@@ -18,7 +18,7 @@ export const XENO_TRIALS_REPLAY_LIMITS_V232 = Object.freeze({
 // SHA-256 of the sorted, transitive ES-module source closure of the native
 // engine. The verifier can refresh this line with --update-source-hash after a
 // deliberate engine change; older source identities are never played silently.
-export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '0bea0f41e1ef489274dfdcde7971f523f30f16db86e1dcbc3f858610fa77a427';
+export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = 'f8bf12d3c6feab4f75611b8b10f5375d45230e05ece67e8cdf3e24459e07663a';
 export const XENO_TRIALS_REPLAY_ACTIONS_V232 = Object.freeze([
   'left', 'right', 'jump', 'guard', 'light', 'heavy', 'special', 'super',
   'crouch', 'evade', 'antiAir', 'parry', 'signature2', 'signature3', 'tag', 'assist', 'interact',
@@ -98,7 +98,8 @@ function validExhibition(value) {
     || value.controls !== 'local' || value.assists !== true)) return false;
   if (Object.hasOwn(value || {}, 'assistProfilesV233') && (value.mode !== 'tag' || value.assists !== true
     || !validateXenoTrialsAssistProfilesV233(value.assistProfilesV233))) return false;
-  if (Object.hasOwn(value || {}, 'clashV233') && (!keys(value.clashV233, ['mode'])
+  if (Object.hasOwn(value || {}, 'clashV233') && (!keys(value.clashV233, ['mode', ...(Object.hasOwn(value.clashV233 || {}, 'airHeavyV237') ? ['airHeavyV237'] : [])])
+    || Object.hasOwn(value.clashV233 || {}, 'airHeavyV237') && value.clashV233.airHeavyV237 !== true
     || !['timing', 'auto'].includes(value.clashV233.mode))) return false;
   if (!keys(value, ['mode', 'assists', 'controls', 'playerTeam', 'opponentTeam', ...optional]) || !['duel', 'tag'].includes(value.mode)
     || typeof value.assists !== 'boolean' || value.mode === 'duel' && value.assists || !['cpu', 'local'].includes(value.controls)) return false;
@@ -310,6 +311,58 @@ export function restoreXenoTrialsReplayRecorderV236(value) {
   } catch { return null; }
 }
 
+// Only normalized transcripts reach this builder. Every state is produced by
+// the native engine from operation zero; no detached viewer snapshot is used.
+function buildNativeReplayPositionV237(replay, target) {
+  const match = createXenoTrialsMatchV96(replay.config);
+  let position = 0, checkIndex = 0;
+  for (const row of replay.runs) {
+    const count = typeof row[0] === 'number' ? row[0] : 1;
+    for (let offset = 0; offset < count; offset++) {
+      if (position === target) return match;
+      if (typeof row[0] === 'number') {
+        if (match.paused || match.phase === 'match-over') return null;
+        stepXenoTrialsMatchV96(match, row[1], inputFor(row[2]), row[3] === null ? null : inputFor(row[3]));
+      } else {
+        const accepted = row[0] === 'pause' ? setXenoTrialsPausedV96(match, row[1])
+          : row[0] === 'release' ? releaseXenoTrialsControlsV150(match, row[1], inputFor(row[2]))
+            : nextXenoTrialsRoundV96(match);
+        if (!accepted) return null;
+      }
+      position++;
+      if (replay.checks[checkIndex]?.[0] === position) {
+        if (hashXenoTrialsReplayStateV232(match) !== replay.checks[checkIndex][1]) return null;
+        checkIndex++;
+      }
+    }
+  }
+  if (position !== target) return null;
+  if (target === replay.operations && (match.tick !== replay.ticks
+    || (match.phase === 'match-over' && match.result?.completed === true) !== replay.complete
+    || checkIndex !== replay.checks.length || hashXenoTrialsReplayStateV232(match) !== replay.finalHash)) return null;
+  return match;
+}
+
+/** Verified live fork at an arbitrary operation, including a point between two
+ * recorded checks. The COMPLETE source is verified first: a valid early prefix
+ * cannot hide a forged later check, illegal lifecycle, or terminal verdict.
+ * Rebuilding the chosen point is bounded by the ordinary replay limits and can
+ * cost a second native simulation. This does not certify device performance.
+ * Authorization and allowed training modes belong to the takeover adapter.
+ */
+export function restoreXenoTrialsReplayPositionV237(value, target) {
+  try {
+    const replay = normalizeXenoTrialsReplayV232(value);
+    if (!replay || !integer(target, 0, replay.operations)) return null;
+    const verified = buildNativeReplayPositionV237(replay, replay.operations);
+    if (!verified) return null;
+    const match = target === replay.operations ? verified : buildNativeReplayPositionV237(replay, target);
+    if (!match || match.result || match.phase === 'match-over') return null;
+    return { match, replayId: replay.id, sourceHash: replay.sourceHash,
+      position: target, operations: replay.operations, sourceStateHash: hashXenoTrialsReplayStateV232(match) };
+  } catch { return null; }
+}
+
 /** Isolated reader. Seeking always rebuilds from operation zero: no checkpoint
  * can contain stale reserve references, CPU memory, RNG or edge/rearm controls.
  * getState returns detached data, and every exposed verdict has version 232 so
@@ -405,22 +458,72 @@ export function verifyXenoTrialsReplayV232(value) {
 
 /** A separate, bounded LOCAL archive. Failure never writes to the campaign or
  * standalone profile. Appending requires complete native verification first. */
-export function listXenoTrialsReplaysV232(storage) {
+function readReplayArchiveV237(storage) {
+  const answer = (status, issue, compatibleCount = 0, blockedCount = 0, totalCount = 0, replays = []) => ({
+    version: 237, status, issue, compatibleCount, blockedCount, totalCount,
+    canAppend: ['empty', 'ready'].includes(status), canClear: status === 'blocked', replays,
+  });
   try {
-    const raw = storage?.getItem(XENO_TRIALS_REPLAY_STORAGE_KEY_V232);
-    if (raw == null) return [];
-    if (typeof raw !== 'string' || raw.length > LIMITS.bytes * LIMITS.stored + 1024 || bytes(raw) > LIMITS.bytes * LIMITS.stored + 1024) return [];
-    const archive = JSON.parse(raw);
-    if (!keys(archive, ['version', 'replays']) || archive.version !== 232 || !Array.isArray(archive.replays) || archive.replays.length > LIMITS.stored) return [];
-    const result = archive.replays.map(normalizeXenoTrialsReplayV232);
-    return result.every(Boolean) ? result : [];
-  } catch { return []; }
+    if (typeof storage?.getItem !== 'function') return answer('unavailable', 'storage-unavailable');
+    const raw = storage.getItem(XENO_TRIALS_REPLAY_STORAGE_KEY_V232);
+    if (raw === null || raw === undefined) return answer('empty', null);
+    const invalid = () => answer('blocked', 'archive-invalid', 0, null, null);
+    if (typeof raw !== 'string' || raw.length > LIMITS.bytes * LIMITS.stored + 1024
+      || bytes(raw) > LIMITS.bytes * LIMITS.stored + 1024) return invalid();
+    let archive;
+    try { archive = JSON.parse(raw); } catch { return invalid(); }
+    if (!keys(archive, ['version', 'replays']) || archive.version !== 232
+      || !Array.isArray(archive.replays) || archive.replays.length > LIMITS.stored) return invalid();
+    let incompatible = 0, corrupt = 0;
+    const replays = [];
+    for (const row of archive.replays) {
+      // An older engine is never executed or silently rewritten for listing.
+      // Even plausible foreign metadata blocks writes until explicit erasure.
+      if (keys(row, TOP_KEYS) && row.format === FORMAT && row.version === 232
+        && HEX.test(row.sourceHash) && row.sourceHash !== XENO_TRIALS_REPLAY_SOURCE_HASH_V232) {
+        incompatible++; continue;
+      }
+      const replay = normalizeXenoTrialsReplayV232(row);
+      if (replay) replays.push(replay); else corrupt++;
+    }
+    if (incompatible || corrupt) return answer('blocked', corrupt ? 'archive-invalid' : 'archive-source',
+      replays.length, incompatible + corrupt, archive.replays.length);
+    return answer(replays.length ? 'ready' : 'empty', null, replays.length, 0, replays.length, replays);
+  } catch { return answer('unavailable', 'storage-unavailable'); }
+}
+
+/** Read-only, bounded format/source status, not a native-play verdict. Old or
+ * unreadable bytes remain in the exact original storage slot. Full current
+ * native verification remains with append, playback and live takeover. */
+export function getXenoTrialsReplayArchiveStatusV237(storage) {
+  const { replays, ...status } = readReplayArchiveV237(storage);
+  return status;
+}
+
+/** Explicit user action only. Recheck that the slot is still blocked so a stale
+ * recovery button cannot clear a newly valid archive written by another tab.
+ * This touches the replay key alone; profile and checkpoint keys are separate.
+ */
+export function clearXenoTrialsReplayArchiveV237(storage) {
+  const status = getXenoTrialsReplayArchiveStatusV237(storage);
+  if (status.status === 'unavailable') return { cleared: false, issue: 'storage-unavailable', count: null };
+  if (status.status !== 'blocked') return { cleared: false, issue: 'archive-not-blocked', count: 0 };
+  try {
+    storage.removeItem(XENO_TRIALS_REPLAY_STORAGE_KEY_V232);
+    return { cleared: true, issue: null, count: status.totalCount };
+  } catch { return { cleared: false, issue: 'storage-unavailable', count: status.totalCount }; }
+}
+
+export function listXenoTrialsReplaysV232(storage) {
+  return readReplayArchiveV237(storage).replays;
 }
 export function appendXenoTrialsReplayV232(storage, value) {
+  const archive = readReplayArchiveV237(storage);
+  if (!archive.canAppend) return { saved: false, issue: archive.issue };
   const replay = normalizeXenoTrialsReplayV232(value);
   if (!replay || !verifyXenoTrialsReplayV232(replay).valid) return { saved: false, issue: 'replay-invalid' };
   try {
-    const replays = [replay, ...listXenoTrialsReplaysV232(storage).filter(entry => entry.id !== replay.id)].slice(0, LIMITS.stored);
+    const replays = [replay, ...archive.replays.filter(entry => entry.id !== replay.id)].slice(0, LIMITS.stored);
     storage.setItem(XENO_TRIALS_REPLAY_STORAGE_KEY_V232, JSON.stringify({ version: 232, replays }));
     return { saved: true, id: replay.id, count: replays.length, issue: null };
   } catch { return { saved: false, issue: 'storage-unavailable' }; }

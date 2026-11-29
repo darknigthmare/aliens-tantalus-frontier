@@ -13,13 +13,17 @@ import { createXenoTrialsArchiveMapV234, loadXenoTrialsArchiveMapV234, saveXenoT
   selectXenoTrialsArchiveNodeV234, claimXenoTrialsArchiveFragmentV234, renderXenoTrialsArchiveMapV234 } from './xeno-trials-archive-map-v234.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_V236 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV236 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v236.js';
 import { renderReplayArchiveV232 } from './xeno-trials-exhibition-ui-v232.js';
-import { renderXenoTrialsExhibitionFormV236 as renderXenoTrialsExhibitionFormV233, buildExhibitionConfigV236 as buildExhibitionConfigV233, readXenoTrialsExhibitionSelectionV236 as readXenoTrialsExhibitionSelectionV233 } from './xeno-trials-exhibition-ui-v236.js';
+import { renderXenoTrialsExhibitionFormV237 as renderXenoTrialsExhibitionFormV233, buildExhibitionConfigV237 as buildExhibitionConfigV233, readXenoTrialsExhibitionSelectionV237 as readXenoTrialsExhibitionSelectionV233 } from './xeno-trials-exhibition-ui-v237.js';
 import { getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';
+import { getXenoTrialsRelationViewV237 } from './xeno-trials-relations-v237.js';
+import { renderXenoTrialsRelationV237 } from './xeno-trials-relations-ui-v237.js';
+import { renderXenoTrialsArchiveWalkV237, createXenoTrialsArchiveWalkRuntimeV237 } from './xeno-trials-archive-walk-ui-v237.js';
 import { createXenoTrialsTournamentSessionV233, beginXenoTrialsTournamentBoutV233, settleXenoTrialsTournamentBoutV233,
   listXenoTrialsTournamentSessionsV233, loadXenoTrialsTournamentSessionV233, saveXenoTrialsTournamentSessionV233,
   deleteXenoTrialsTournamentSessionV233, abandonXenoTrialsTournamentSessionV233,
   renderXenoTrialsTournamentSetupV233, renderXenoTrialsTournamentV233 } from './xeno-trials-tournament-v233.js';
-import { listXenoTrialsReplaysV232, appendXenoTrialsReplayV232, removeXenoTrialsReplayV232 } from './xeno-trials-replay-v232.js';
+import { listXenoTrialsReplaysV232, appendXenoTrialsReplayV232, removeXenoTrialsReplayV232,
+  getXenoTrialsReplayArchiveStatusV237, clearXenoTrialsReplayArchiveV237 } from './xeno-trials-replay-v232.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 as CHARACTER_ROUTES, getXenoTrialsCharacterRouteViewV231 } from './xeno-trials-character-routes-v231.js';
 import { canUseXenoTrialsCharacterRouteFighterV231 as canUseRouteFighter, renderXenoTrialsCharacterRouteStoryV231, routeTextV231, displayXenoTrialsRouteEntryV231, routeRuleTextV231 } from './xeno-trials-character-route-ui-v231.js';
 import { getXenoTrialsRecruitV230 } from './xeno-trials-recruits-v230.js';
@@ -208,7 +212,7 @@ export class XenoTrialsUiV96 {
     this.investigationSelectedV235 = null; this.investigationOwnerV235 = null;
     this.bindingCaptureV234 = null; this.archiveStateV234 = null; this.archivePendingV234 = null; this.advancedSelectionV234 = {}; this.coopSelectionV234 = {};
     this.characterRouteV232 = 'big-chap'; this.exhibitionSelectionV232 = {};
-    this.coopOwnerV236 = null;
+    this.coopOwnerV236 = null; this.activeReplayV237 = null; this.archiveWalkRuntimeV237 = null;
     this.stagePageV192 = 0; this.stageSelectionV192 = null;
     root.innerHTML = `<div class="section-intro xt-terminal-header"><div class="xt-terminal-brand"><span class="xt-terminal-mark" aria-hidden="true">W<span>Y</span></span><div><p class="eyebrow">WEYLAND-YUTANI · DIVISION DES SYSTÈMES BIOLOGIQUES</p><h2>MIRE <span>/ XENO TRIALS</span></h2></div></div><button class="button" data-xt="return">QUITTER LE TERMINAL</button></div>
       <div class="xt-terminal-link"><span><i aria-hidden="true"></i> LIAISON TANTALUS ÉTABLIE</span><span>ÉVALUATION COMPARATIVE / MIRE</span><span>ACCÈS OPÉRATEUR</span></div>
@@ -255,7 +259,7 @@ export class XenoTrialsUiV96 {
           : specimen.kind === 'event' ? `<button type="button" class="button" data-xt-research-lab="${specimen.id}">OBJECTIF DE LABORATOIRE</button>`
             : '<small>MODÈLE À VALIDER</small>'}</article>`).join('')}</div>
       </details><label data-xt="character-route-picker" hidden>PARCOURS DU SPÉCIMEN<select data-xt="character-route-select"></select></label><section data-xt="character-route-story" class="xt-briefing-v119" hidden aria-label="Parcours du spécimen"></section><div data-xt="activity-board" class="xt-activity-board-v119"></div></section>
-      <section data-xt="investigations-panel" class="xt-exhibition-v232" hidden></section><section data-xt="coop-panel" class="xt-exhibition-v232" hidden></section><section data-xt="advanced-panel" class="xt-exhibition-v232" hidden></section><section data-xt="archive-panel" class="xt-exhibition-v232" hidden></section><section data-xt="tournament-panel" class="xt-exhibition-v232" hidden></section><section data-xt="exhibition-panel" class="xt-exhibition-v232" hidden></section><section data-xt="practice-lab-panel" hidden></section>
+      <section data-xt="investigations-panel" class="xt-exhibition-v232" hidden></section><section data-xt="coop-panel" class="xt-exhibition-v232" hidden></section><section data-xt="advanced-panel" class="xt-exhibition-v232" hidden></section><section data-xt="archive-panel" class="xt-exhibition-v232" hidden></section><section data-xt="archive-walk-panel" class="xt-exhibition-v232" hidden></section><section data-xt="tournament-panel" class="xt-exhibition-v232" hidden></section><section data-xt="exhibition-panel" class="xt-exhibition-v232" hidden></section><section data-xt="practice-lab-panel" hidden></section>
       <section data-xt="briefing" class="xt-briefing-v119" hidden></section>
       <div class="xt-layout" data-xt="layout">
       <div data-xt="portraits" class="xt-portraits" hidden></div>
@@ -314,7 +318,7 @@ export class XenoTrialsUiV96 {
         </button>
       </header>
       <div class="xt-arena"><div class="xt-arena-screen">
-      <canvas width="1000" height="560" tabindex="0" data-xt="canvas" aria-label="Arène de combat Xeno Trials" aria-describedby="xeno-trials-help-v96"></canvas>
+      <canvas width="1000" height="560" tabindex="0" data-xt="canvas" aria-label="Arène de combat Xeno Trials" aria-describedby="xeno-trials-help-v96"></canvas><div data-xt="relation-callout" class="xt-relation-callout-v237" hidden></div>
       <div class="xt-match-hud" data-xt="combat-hud" role="group" aria-label="État du duel">
         ${['player', 'opponent'].map((side, i) => `<div class="xt-vitals xt-vitals-${side}" data-xt="${side}-vitals"><span class="xt-side">${i ? 'ADVERSAIRE' : 'VOUS'}</span><strong data-xt="${side}-name"></strong>
         <span class="xt-vital-value" data-xt="${side}-hp-value"></span><progress class="xt-hp-meter" data-xt="${side}-hp" max="1" value="1" aria-label="Santé ${i ? 'adversaire' : 'joueur'}"></progress>
@@ -351,7 +355,7 @@ export class XenoTrialsUiV96 {
         <div data-xt="pause-main" class="xt-pause-main">
           <h2 id="xeno-trials-pause-title-v119">ÉVALUATION SUSPENDUE</h2>
           <button type="button" class="button primary" data-xt="resume-overlay">REPRENDRE</button>
-          <div data-xt="replay-controls" class="xt-replay-controls-v232" hidden><p>ARCHIVE MIRE · LECTURE</p><label>Position<input data-xt="replay-position" type="range" min="0" max="1" value="0" step="1"></label><button type="button" class="button" data-xt="replay-restart">REPRENDRE DEPUIS LE DÉBUT</button></div><button type="button" class="button" data-xt="exhibition-leave" hidden>RETOUR AUX EXHIBITIONS</button><button type="button" class="button" data-xt="pause-commands" aria-controls="xeno-trials-commands-v217">COMMANDES</button>
+          <div data-xt="replay-controls" class="xt-replay-controls-v232" hidden><p>ARCHIVE MIRE · LECTURE</p><label>Position<input data-xt="replay-position" type="range" min="0" max="1" value="0" step="1"></label><button type="button" class="button" data-xt="replay-restart">REPRENDRE DEPUIS LE DÉBUT</button><button type="button" class="button" data-xt="replay-takeover" hidden>REPRENDRE LE CONTRÔLE AU LABORATOIRE</button><p data-xt="replay-takeover-status" role="status"></p></div><button type="button" class="button" data-xt="exhibition-leave" hidden>RETOUR AUX EXHIBITIONS</button><button type="button" class="button" data-xt="pause-commands" aria-controls="xeno-trials-commands-v217">COMMANDES</button>
           <button type="button" class="button" data-xt="lab-open" aria-controls="xt-lab-v236" hidden>RÉGLAGES DU LABORATOIRE</button><button type="button" class="button" data-xt="coop-save" hidden>CONSERVER LA LIAISON</button><p data-xt="coop-save-status" role="status" hidden></p>
           <button type="button" class="button" data-xt="audio-toggle" aria-label="Sons de Trials" aria-pressed="true">COUPER LES SONS DE TRIALS</button>
           <button type="button" class="button" data-xt="retry-checkpoint-overlay" hidden>RÉESSAYER LA SAUVEGARDE DE REPRISE</button>
@@ -393,7 +397,7 @@ export class XenoTrialsUiV96 {
           <p>${moveHint}</p><p>${parryHint}</p>
           <p>Selon le spécimen, maintenez Garde en reculant pour bloquer. Si votre garde cède, relâchez-la et pressez-la de nouveau au signal de redressement.</p>
         </section>
-        <section data-xt="lab-controls" id="xt-lab-v236" class="xt-command-list" hidden><div class="xt-command-heading"><h2 id="xt-lab-title-v236">LABORATOIRE MIRE</h2><button type="button" class="button" data-xt="lab-back">← RETOUR À LA PAUSE</button></div><p>Observez le mouvement, la portée et les ouvertures. Ces réglages appartiennent au banc libre.</p><label>Vitesse de simulation<select data-xt="lab-speed"><option value="1">Normale · 100 %</option><option value="0.5">Ralenti · 50 %</option><option value="0.25">Ralenti · 25 %</option></select></label><button type="button" class="button" data-xt="lab-step">AVANCER D’UNE IMAGE</button><p data-xt="lab-status" role="status" aria-live="polite"></p></section>
+        <section data-xt="lab-controls" id="xt-lab-v236" class="xt-command-list" hidden><div class="xt-command-heading"><h2 id="xt-lab-title-v236">LABORATOIRE MIRE</h2><button type="button" class="button" data-xt="lab-back">← RETOUR À LA PAUSE</button></div><p>Observez le mouvement, la portée et les ouvertures. Ces réglages appartiennent au banc libre.</p><label>Vitesse de simulation<select data-xt="lab-speed"><option value="1">Normale · 100 %</option><option value="0.5">Ralenti · 50 %</option><option value="0.25">Ralenti · 25 %</option></select></label><label><input type="checkbox" data-xt="lab-diagnostics"> ANALYSE DES CONTACTS</label><p data-xt="lab-diagnostics-help" hidden>Bleu : corps · Vert : zone vulnérable · Orange : portée de frappe. Les zones représentent les volumes de simulation MIRE ; les contacts non représentés sont signalés.</p><button type="button" class="button" data-xt="lab-step">AVANCER D’UNE IMAGE</button><p data-xt="lab-status" role="status" aria-live="polite"></p><p data-xt="lab-frame-data" hidden></p></section>
       </section></section>
       <button type="button" class="button" data-xt="tournament-retry" hidden>RÉESSAYER LA SAUVEGARDE DU TABLEAU</button><button type="button" class="button" data-xt="new-duel" hidden>PRÉPARER UN AUTRE DUEL</button>
       <div data-xt="result" class="xt-result" role="status" aria-live="polite"></div>
@@ -489,6 +493,7 @@ export class XenoTrialsUiV96 {
       cards[index + offset]?.focus();
     });
     this.root.addEventListener('click', event => {
+      if (event.target.closest('[data-xt-archive-walk-open]')) { this.openArchiveWalkV237(); return; }
       if (event.target.closest('[data-xt-coop-resume]')) { void this.resumeCoopV236(event); return; }
       if (event.target.closest('[data-xt-coop-forget]')) { this.forgetCoopV236(); return; }
       if (event.target.closest('[data-xt-coop-open]')) { this.openCoopV234(); return; }
@@ -530,6 +535,7 @@ export class XenoTrialsUiV96 {
         if (button) { this.changeTournamentV233(button.getAttribute(`data-xt-tournament-${action}`), action); return; }
       }
       if (event.target.closest('[data-xt-exhibitions]')) { this.openExhibitionsV232(); return; }
+      if (event.target.closest('[data-xt-replay-clear-blocked]')) { this.clearBlockedReplaysV237(); return; }
       if (event.target.closest('[data-xt-exhibition-home], [data-xt="exhibition-back"]')) { this.showHomeV119(); return; }
       const play = event.target.closest('[data-xt-replay-play]');
       if (play) {
@@ -552,7 +558,7 @@ export class XenoTrialsUiV96 {
       void this.launch(config, event);
     });
     this.el('exhibition-panel').addEventListener('change', event => {
-      if (!event.target.matches('[data-xt-exhibition="mode"], [data-xt-exhibition="controls"], [data-xt-exhibition="assists"], [data-xt-exhibition="player1"], [data-xt-exhibition="opponent1"]')) return;
+      if (!event.target.matches('[data-xt-exhibition="mode"], [data-xt-exhibition="controls"], [data-xt-exhibition="assists"], [data-xt-exhibition="player1"], [data-xt-exhibition="opponent1"], [data-xt-exhibition="clash"]')) return;
       this.exhibitionSelectionV232 = readXenoTrialsExhibitionSelectionV233(event.target.form);
       const name = event.target.dataset.xtExhibition; this.renderExhibitionsV232();
       this.el('exhibition-panel').querySelector(`[data-xt-exhibition="${name}"]`)?.focus();
@@ -661,6 +667,10 @@ export class XenoTrialsUiV96 {
     this.el('lab-speed').onchange = event => {
       if (this.canEditLabV236()) this.runtime.setLabSpeedV236(Number(event.target.value));
     };
+    this.el('lab-diagnostics').onchange = event => {
+      if (this.canEditLabV236()) this.runtime.setLabDiagnosticsV237(event.target.checked);
+    };
+    this.el('replay-takeover').onclick = event => this.takeoverReplayV237(event);
     this.el('lab-step').onclick = () => {
       if (this.canEditLabV236()) this.runtime.stepLabFrameV236();
     };
@@ -676,11 +686,12 @@ export class XenoTrialsUiV96 {
       if (!this.runtime?.getState().practiceV207) { this.el('abandon').onclick(); return; }
       this.closeRuntime(); this.chooseBranchV119('practice');
     };
-    this.el('practice-repeat').onclick = event => void this.startPracticeV207(this.runtime?.getState().practiceV207?.id, event);
+    this.el('practice-repeat').onclick = event => this.takeoverContextV237 ? this.repeatTakeoverV237(event) : void this.startPracticeV207(this.runtime?.getState().practiceV207?.id, event);
     this.el('practice-list').onclick = () => this.chooseBranchV119('practice');
     this.el('practice-save').onclick = () => this.persistPracticeV207(this.runtime?.getState().practiceV207);
     this.el('practice-record').onclick = event => this.recordPracticeV209(event);
     this.el('practice-restart').onclick = event => {
+      if (this.takeoverContextV237) { this.repeatTakeoverV237(event); return; }
       const practice = this.runtime?.getState().practiceV207;
       if (!practice || !this.active || !this.canCommit()) return;
       this.closeRuntime();
@@ -961,8 +972,53 @@ export class XenoTrialsUiV96 {
     this.renderArchivesV234(); this.render(); this.root.scrollTop = 0; return true;
   }
   renderArchivesV234() {
-    this.el('archive-panel').innerHTML = (this.archivePendingV234 ? '<button type="button" class="button primary" data-xt-archive-retry>RÉESSAYER LA CONSERVATION DU FRAGMENT</button>' : '')
+    this.el('archive-panel').innerHTML = '<button type="button" class="button primary" data-xt-archive-walk-open>EXPLORER LES ARCHIVES</button>'
+      + (this.archivePendingV234 ? '<button type="button" class="button primary" data-xt-archive-retry>RÉESSAYER LA CONSERVATION DU FRAGMENT</button>' : '')
       + renderXenoTrialsArchiveMapV234(this.archiveStateV234, this.state(), this.tournamentOwnerV233());
+  }
+  openArchiveWalkV237() {
+    if (!this.active || !this.canCommit() || this.selectionStep !== 'archives' || this.state().pending || this.archivePendingV234) return false;
+    try { if (this.ensureTournamentOwnerV233?.() === false) return false; } catch { return false; }
+    const ownerId = this.getOwnerIdV233();
+    if (this.archiveStateV234?.ownerId !== ownerId) this.archiveStateV234 = loadXenoTrialsArchiveMapV234(this.replayStorageV232(), this.state(), { ownerId })
+      || createXenoTrialsArchiveMapV234({ ownerId });
+    this.selectionStep = 'archive-walk'; this.render();
+    this.el('archive-walk-panel').innerHTML = renderXenoTrialsArchiveWalkV237(this.archiveStateV234, this.state(), { ownerId });
+    this.archiveWalkRuntimeV237 = createXenoTrialsArchiveWalkRuntimeV237(this.el('archive-walk-panel'), {
+      getMap: () => this.archiveStateV234, getProfile: () => this.state(), getOwnerId: () => this.getOwnerIdV233(),
+      canAct: () => this.active && this.canCommit() && this.selectionStep === 'archive-walk'
+        && !this.state().pending && !this.archivePendingV234 && ownerId === this.getOwnerIdV233(),
+      onAction: (action, id) => this.archiveWalkActionV237(action, id),
+      onEvidence: activity => {
+        if (!this.active || ownerId !== this.getOwnerIdV233() || !activity) return;
+        if (activity.branch === CHARACTER_ROUTES) {
+          const route = XENO_TRIALS_CHARACTER_ROUTES_V234.find(item => item.chapters.some(chapter => chapter.id === activity.id));
+          if (route) this.characterRouteV232 = route.id;
+        }
+        if (this.chooseBranchV119(activity.branch)) {
+          const control = this.root.querySelector(`[data-xt-practice="${activity.id}"], [data-xt-activity="${activity.id}"]`);
+          control?.focus({ preventScroll: true }); control?.scrollIntoView?.({ block: 'center' });
+        }
+      },
+      onExit: () => this.openArchivesV234(),
+    });
+    this.archiveWalkRuntimeV237.start(); this.root.scrollTop = 0; return true;
+  }
+  archiveWalkActionV237(action, id) {
+    if (!this.active || !this.canCommit() || this.selectionStep !== 'archive-walk' || this.state().pending
+      || this.archivePendingV234 || !['select', 'claim'].includes(action)) return false;
+    const owner = this.tournamentOwnerV233();
+    const change = (action === 'claim' ? claimXenoTrialsArchiveFragmentV234 : selectXenoTrialsArchiveNodeV234)(this.archiveStateV234, id, this.state(), owner);
+    if (!change.applied) return false;
+    try { if (this.ensureTournamentOwnerV233?.() === false) return false; } catch { return false; }
+    if (owner.ownerId !== this.getOwnerIdV233() || !this.canCommit()) return false;
+    // A physical doorway is crossed only after the room selection was saved.
+    const receipt = saveXenoTrialsArchiveMapV234(this.replayStorageV232(), change.state, this.state(), owner);
+    if (!receipt.saved) {
+      this.message('Liaison non conservée. Réessayez le passage ou le terminal.');
+      return false;
+    }
+    this.archiveStateV234 = change.state; return true;
   }
   archiveActionV234(action, id) {
     if (!this.active || !this.canCommit() || this.selectionStep !== 'archives' || this.state().pending || this.archivePendingV234) return false;
@@ -1048,15 +1104,49 @@ export class XenoTrialsUiV96 {
   replayStorageV232() {
     try { return this.root.ownerDocument?.defaultView?.localStorage || null; } catch { return null; }
   }
+  canTakeoverReplayV237(snapshot = this.runtime?.getState()) {
+    const source = this.activeReplayV237, config = snapshot?.config;
+    if (!source || !snapshot?.replayV232) return false;
+    const profile = this.state();
+    return Boolean(this.active && this.canCommit() && this.selectionStep === 'combat' && !profile.pending
+      && source.ownerId === this.getOwnerIdV233() && snapshot.paused
+      && config?.exhibitionV232?.mode === 'duel' && !config.exhibitionV232.clashV233
+      && snapshot.phase === 'active' && snapshot.fighters.length === 2 && snapshot.fighters.every(f => f.hp > 0 && profile.unlocked.includes(f.id)));
+  }
+  takeoverReplayV237(event) {
+    const snapshot = this.runtime?.getState();
+    if (!this.canTakeoverReplayV237(snapshot)) return false;
+    const source = this.activeReplayV237;
+    const takeover = { replay: source.record, position: snapshot.replayV232.position, ownerId: source.ownerId };
+    return this.launch(source.record.config, event, null, undefined, undefined, null, null, null, null, takeover);
+  }
+  repeatTakeoverV237(event) {
+    const source = this.takeoverContextV237;
+    if (!source || !this.active || !this.canCommit() || this.state().pending || source.ownerId !== this.getOwnerIdV233()) return false;
+    return this.launch(source.replay.config, event, null, undefined, undefined, null, null, null, null, source);
+  }
   openExhibitionsV232() {
     if (!this.active || this.state().pending || this.unsavedResult) return false;
     this.closeRuntime(); this.selectionStep = 'exhibition'; this.branchV119 = null; this.activityV119 = null;
     this.el('result').textContent = ''; this.renderExhibitionsV232(); this.render(); this.root.scrollTop = 0; return true;
   }
   renderExhibitionsV232() {
+    const storage = this.replayStorageV232(), archive = getXenoTrialsReplayArchiveStatusV237(storage);
+    const blocked = archive.status === 'blocked';
     this.el('exhibition-panel').innerHTML = `<div class="xt-activity-heading"><button type="button" class="button" data-xt-exhibition-home>← PROGRAMME</button><h2>EXHIBITIONS MIRE</h2></div>`
       + renderXenoTrialsExhibitionFormV233(this.state(), this.exhibitionSelectionV232)
-      + renderReplayArchiveV232(listXenoTrialsReplaysV232(this.replayStorageV232()));
+      + (blocked ? `<section class="xt-replay-archive-v232" data-xt-replay-archive><h3>MÉMOIRE D’OBSERVATION CONSERVÉE</h3><p data-xt-replay-blocked-status role="status">${archive.issue === 'archive-source' ? 'Des relectures appartiennent à une autre version de MIRE.' : 'Les relectures locales ne peuvent pas être ouvertes.'} Elles restent conservées et bloquent les nouveaux enregistrements. L’effacement ci-dessous retire toutes les relectures locales de ce poste, y compris les éventuelles relectures compatibles.</p><button type="button" class="button danger-outline" data-xt-replay-clear-blocked>EFFACER TOUTES LES RELECTURES LOCALES</button></section>`
+        : renderReplayArchiveV232(listXenoTrialsReplaysV232(storage)));
+  }
+  clearBlockedReplaysV237() {
+    if (!this.active || !this.canCommit() || this.selectionStep !== 'exhibition' || this.isRunning() || this.state().pending) return false;
+    const receipt = clearXenoTrialsReplayArchiveV237(this.replayStorageV232());
+    if (!receipt.cleared) {
+      const status = this.el('exhibition-panel').querySelector('[data-xt-replay-blocked-status]');
+      if (status) status.textContent = 'Effacement refusé. Les relectures restent conservées ; rechargez ce panneau pour vérifier leur état.';
+      return false;
+    }
+    this.renderExhibitionsV232(); this.message('Relectures locales effacées. Les nouveaux enregistrements sont disponibles.'); return true;
   }
   state() { return normalizeXenoTrialsProgressV96(this.getProgress()); }
   usesLocalMenuMediaV222() {
@@ -1479,12 +1569,15 @@ export class XenoTrialsUiV96 {
     this.resultRetryTimer = null;
   }
   closeRuntime() {
+    this.archiveWalkRuntimeV237?.stop(); this.archiveWalkRuntimeV237 = null;
     this.selectionMotionV230?.stop();
     this.labRuntimeV209?.stop(); this.labRuntimeV209 = null;
     this.el('practice-hud').hidden = this.el('practice-restart').hidden = true;
     this.practiceAnnouncementV207 = this.practiceContactV209 = this.practiceRecordingStatusV209 = null;
     this.cancelResultRetry();
     this.runtime?.stop();
+    this.activeReplayV237 = null; this.takeoverContextV237 = null; this.relationSignatureV237 = null;
+    this.el('relation-callout').hidden = true;
     this.coopOwnerV236 = null;
     this.el('pause-overlay').hidden = true;
     if (!this.el('controls').hidden || !this.el('lab-controls').hidden) this.setPauseCommands(false);
@@ -1517,6 +1610,7 @@ export class XenoTrialsUiV96 {
     if (show && (!this.active || !this.runtime?.getState().labV236?.paused)) return false;
     this.bindingCaptureV234 = null;
     this.el('controls').hidden = true; this.el('lab-controls').hidden = !show; this.el('pause-main').hidden = show;
+    if (show) this.el('lab-controls').scrollTop = 0;
     const overlay = this.el('pause-overlay');
     overlay.setAttribute('aria-labelledby', show ? 'xt-lab-title-v236' : 'xeno-trials-pause-title-v119');
     overlay.scrollTop = 0;
@@ -1588,8 +1682,10 @@ export class XenoTrialsUiV96 {
     this.researchEvaluationV209 = settings;
     return this.launch(getXenoTrialsPracticeConfigV207(XENO_TRIALS_SANDBOX_ID_V208, settings), gesture, XENO_TRIALS_SANDBOX_ID_V208, settings);
   }
-  async launch(config, gesture = null, practiceV207 = null, practiceSandboxV208 = undefined, practiceRecordingV209 = undefined, replayV232 = null, tournamentRunV233 = null, advancedTrainingV234 = null, coopCheckpointV236 = null) {
-    if (!config || !this.active || !this.canCommit() || this.isRunning() || this.unsavedResult) return false;
+  async launch(config, gesture = null, practiceV207 = null, practiceSandboxV208 = undefined, practiceRecordingV209 = undefined, replayV232 = null, tournamentRunV233 = null, advancedTrainingV234 = null, coopCheckpointV236 = null, takeoverV237 = null) {
+    const replacingPausedReplay = takeoverV237 && this.canTakeoverReplayV237();
+    const repeatingFork = takeoverV237 && this.takeoverContextV237 === takeoverV237 && this.runtime?.getState().paused;
+    if (!config || !this.active || !this.canCommit() || this.isRunning() && !replacingPausedReplay && !repeatingFork || this.unsavedResult) return false;
     const freeV232 = Boolean(config.exhibitionV232 || config.coopV234 || replayV232);
     if (freeV232 && (this.state().pending || practiceV207)) return false;
     if (config.coopV234) {
@@ -1597,6 +1693,9 @@ export class XenoTrialsUiV96 {
       if (!this.canCommit()) return false;
     }
     this.closeRuntime(); const generation = this.generation; this.activeTournamentRunV233 = tournamentRunV233; this.activeAdvancedV234 = advancedTrainingV234;
+    this.activeReplayV237 = replayV232 ? { record: replayV232, ownerId: this.getOwnerIdV233() } : null;
+    this.takeoverContextV237 = takeoverV237;
+    if (takeoverV237) this.branchV119 = 'practice';
     const coopOwnerV236 = config.coopV234 && !replayV232 ? this.getOwnerIdV233() : null;
     let coopSavedReplayIdV236 = coopCheckpointV236?.replay.id || null;
     this.coopOwnerV236 = coopOwnerV236; this.el('coop-save-status').textContent = '';
@@ -1605,7 +1704,8 @@ export class XenoTrialsUiV96 {
     this.selectionStep = 'combat'; this.loading = true; this.render(); this.message(config.activityV119?.branch === 'horde' || config.hordeV180 ? 'MIRE / PRÉPARATION DU SECTEUR ET DES CONTACTS…' : 'MIRE / PRÉPARATION DES DEUX SPÉCIMENS…');
     try {
     const ticket = practiceV207 || freeV232 ? null : this.state().pending;
-    const runtime = createXenoTrialsRuntimeV96({ replayV232, advancedTrainingV234, coopCheckpointV236,
+    const runtime = createXenoTrialsRuntimeV96({ replayV232, advancedTrainingV234, coopCheckpointV236, takeoverV237,
+      takeoverOwnerV237: this.getOwnerIdV233(), takeoverProfileV237: takeoverV237 ? this.state() : null,
       coopOwnerV236, coopProfileV236: coopOwnerV236 ? this.state() : null,
       onCoopCheckpointV236: record => {
         const saved = this.persistCoopV236(record, coopOwnerV236, generation);
@@ -1615,7 +1715,9 @@ export class XenoTrialsUiV96 {
       getBindingsV234: () => this.bindingsV234, getPadBindingsV235: () => this.padBindingsV235, recordReplayV232: !advancedTrainingV234 && (tournamentRunV233 ? tournamentRunV233.run.session.record : this.exhibitionSelectionV232.record !== false),
       onReplayV232: record => {
         const receipt = appendXenoTrialsReplayV232(this.replayStorageV232(), record);
-        if (!receipt.saved && this.active) this.message('Archive non conservée : stockage local indisponible.');
+        if (!receipt.saved && this.active) this.message(['archive-source', 'archive-invalid'].includes(receipt.issue)
+          ? 'Les anciennes relectures restent conservées. Gérez leur mémoire dans les exhibitions avant d’enregistrer une nouvelle partie.'
+          : 'Archive non conservée : stockage local indisponible.');
       }, practiceV207, practiceSandboxV208, practiceRecordingV209, canvas: this.el('canvas'), config,
       touchZonesV217: true, statusElement: null, htmlHud: true,
       audioDirector: this.audioDirector, audioEnabled: this.audioEnabledV189, reducedMotion: this.getReducedMotion(),
@@ -1639,7 +1741,7 @@ export class XenoTrialsUiV96 {
     this.runtime = runtime;
       void runtime.unlockAudio?.(gesture);
       const ready = await runtime.start();
-      if (generation !== this.generation || !this.active || !this.canCommit()) {
+      if (generation !== this.generation || !this.active || !this.canCommit() || takeoverV237 && takeoverV237.ownerId !== this.getOwnerIdV233()) {
         runtime.stop();
         if (generation === this.generation) { this.closeRuntime(); this.render(); }
         return false;
@@ -1773,6 +1875,15 @@ export class XenoTrialsUiV96 {
     if (practice.state === 'complete') this.persistPracticeV207(practice);
   }
   updateMatch(snapshot) {
+    const relationPhase = snapshot.paused ? null : ['intro-player', 'intro-opponent'].includes(snapshot.presentation?.phase) ? 'intro'
+      : snapshot.phase === 'match-over' && !isOutroPlaying(snapshot) ? ({ player: 'victory', opponent: 'defeat', draw: 'draw' }[snapshot.result?.winner]) : null;
+    const relation = relationPhase ? getXenoTrialsRelationViewV237(snapshot, { phase: relationPhase, language: currentLanguageV185() }) : null;
+    const relationSignature = relation ? `${relation.id}:${relation.phase}:${relation.language}` : '';
+    this.el('relation-callout').hidden = !relation;
+    if (relationSignature !== this.relationSignatureV237) {
+      this.el('relation-callout').innerHTML = relation ? renderXenoTrialsRelationV237(relation) : '';
+      this.relationSignatureV237 = relationSignature;
+    }
     const advanced = snapshot.advancedTrainingV234;
     this.el('advanced-hud').hidden = !advanced;
     if (advanced) {
@@ -1791,6 +1902,19 @@ export class XenoTrialsUiV96 {
     this.el('lab-open').hidden = !lab;
     this.el('lab-speed').value = String(lab?.speed ?? 1);
     this.el('lab-speed').disabled = !lab?.canSetSpeed;
+    this.el('lab-diagnostics').checked = lab?.diagnostics === true;
+    this.el('lab-diagnostics').disabled = !lab?.canSetSpeed;
+    this.el('lab-diagnostics-help').hidden = lab?.diagnostics !== true;
+    const diagnostics = snapshot.labDiagnosticsV237;
+    this.root.setAttribute('data-xt-lab-diagnostics', String(Boolean(diagnostics)));
+    this.el('lab-frame-data').hidden = !diagnostics;
+    if (diagnostics) this.el('lab-frame-data').textContent = diagnostics.actors.map(actor => {
+      const attack = actor.attack;
+      if (!attack) return `${getXenoTrialsFighterV96(actor.id).label} : repos`;
+      const phase = { startup: 'préparation', active: 'contact', recovery: 'récupération' }[attack.phase] || 'action spécifique';
+      const shape = attack.supported ? '' : attack.reason === 'projectile-emission' ? ' · trajectoire mesurée séparément' : ' · volume spécifique non tracé';
+      return `${getXenoTrialsFighterV96(actor.id).label} : ${phase}, image ${attack.frame ?? '—'} (${attack.startupFrames ?? '—'} / ${attack.activeFrames ?? '—'} / ${attack.recoveryFrames ?? '—'})${shape}`;
+    }).join(' · ');
     this.el('lab-step').disabled = !lab?.canStepFrame;
     if (lab) this.el('lab-status').textContent = `Vitesse ${Math.round(lab.speed * 100)} % · ${lab.frameSteps} image${lab.frameSteps === 1 ? '' : 's'} avancée${lab.frameSteps === 1 ? '' : 's'} en pause.`;
     this.updatePracticeV207(practice);
@@ -1922,6 +2046,11 @@ export class XenoTrialsUiV96 {
     this.el('exhibition-leave').hidden = !exhibition;
     this.el('exhibition-leave').textContent = coop ? 'RETOUR AUX HORDES COOPÉRATIVES' : this.activeAdvancedV234 ? 'RETOUR AUX ATELIERS' : this.activeTournamentRunV233 ? 'RETOUR AU TABLEAU' : 'RETOUR AUX EXHIBITIONS';
     this.el('replay-controls').hidden = !replay;
+    this.el('replay-takeover').hidden = !replay || snapshot.config?.exhibitionV232?.mode !== 'duel';
+    this.el('replay-takeover').disabled = !this.canTakeoverReplayV237(snapshot);
+    this.el('replay-takeover-status').textContent = replay && this.canTakeoverReplayV237(snapshot)
+      ? 'Un instant actif devient un essai libre. La relecture et votre progression restent conservées.'
+      : replay ? 'Choisissez un instant de combat entre deux modèles de votre réserve, hors confrontation.' : '';
     if (replay) {
       this.el('replay-position').max = String(replay.operations);
       this.el('replay-position').value = String(replay.position);
@@ -2204,10 +2333,10 @@ export class XenoTrialsUiV96 {
       renderArbiterTerminalDossierV190(this.el('arbiter-dossier'), this.getCampaignProgress(), this.onOpenArbiterDossier);
     this.el('home').hidden = this.selectionStep !== 'home'; this.el('activities').hidden = this.selectionStep !== 'activities';
     this.el('practice-lab-panel').hidden = this.selectionStep !== 'lab';
-    for (const [key, step] of [['coop-panel','coop'],['advanced-panel','advanced'],['archive-panel','archives'],['investigations-panel','investigations']]) this.el(key).hidden = this.selectionStep !== step;
+    for (const [key, step] of [['coop-panel','coop'],['advanced-panel','advanced'],['archive-panel','archives'],['archive-walk-panel','archive-walk'],['investigations-panel','investigations']]) this.el(key).hidden = this.selectionStep !== step;
     this.el('tournament-panel').hidden = this.selectionStep !== 'tournament';
     this.el('exhibition-panel').hidden = this.selectionStep !== 'exhibition';
-    this.el('layout').hidden = ['home', 'activities', 'lab', 'exhibition', 'tournament', 'coop', 'advanced', 'archives', 'investigations'].includes(this.selectionStep);
+    this.el('layout').hidden = ['home', 'activities', 'lab', 'exhibition', 'tournament', 'coop', 'advanced', 'archives', 'archive-walk', 'investigations'].includes(this.selectionStep);
     this.el('briefing').hidden = !this.activityV119 || !['fighters', 'arena', 'target'].includes(this.selectionStep)
       || this.branchV119 === 'on-demand' && this.selectionStep !== 'arena';
     this.el('progress').textContent = `DIVISION ${Math.floor(state.xp / 300) + 1} · ${state.xp} XP · ${state.credits} crédits de simulation · ${state.wins} V / ${state.losses} D / ${state.draws} N · ${state.unlocked.length}/${FIGHTERS.length} spécimens`;

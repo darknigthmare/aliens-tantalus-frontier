@@ -98,7 +98,7 @@ export function createXenoTrialsMatchV96(config = {}) {
     if (profiles) exhibition.assistProfilesV233 = profiles;
     const clash = config.exhibitionV232.clashV233;
     if (clash && typeof clash === 'object' && ['timing', 'auto'].includes(clash.mode))
-      exhibition.clashV233 = { mode: clash.mode };
+      exhibition.clashV233 = { mode: clash.mode, ...(clash.airHeavyV237 === true ? { airHeavyV237: true } : {}) };
     if (exhibition.mode === 'tag' && exhibition.assists && exhibition.controls === 'local'
       && config.exhibitionV232.duoV236 === true) exhibition.duoV236 = true;
   }

@@ -324,3 +324,45 @@
 .xt-match-hud[data-coop="true"] .xt-horde-counter-row{gap:12px}
 .xt-match-hud[data-coop="true"] .xt-horde-telemetry progress{max-width:120px}
 @media(max-width:650px){.xt-archive-grid-v234{grid-template-columns:1fr}.xt-archive-card-v234{padding:14px}.xt-bindings-table-v234 th,.xt-bindings-table-v234 td{padding:6px}.xt-binding-key-v234{min-width:70px;font-size:.8rem}.xt-match-hud[data-coop="true"] .xt-horde-telemetry{font-size:8px;gap:4px}}
+
+/* Subordinate MIRE observations appear only during introductions and verdicts. */
+.xt-relation-callout-v237{position:absolute;z-index:8;bottom:18%;left:50%;transform:translateX(-50%);width:min(640px,78%);max-height:36%;overflow:hidden;padding:14px 20px;border-left:2px solid #c8b96d;background:#08110fea;color:#dce7d8;pointer-events:none;text-align:left;box-sizing:border-box}
+.xt-relation-callout-v237[hidden]{display:none}
+.xt-relation-callout-v237 h3{margin:4px 0 6px;font-size:clamp(12px,1.2vw,17px);line-height:1.2}
+.xt-relation-callout-v237 p{margin:3px 0;font-size:clamp(10px,1vw,13px);line-height:1.4;overflow-wrap:anywhere}
+.xt-relation-callout-v237 .xt-help{font-size:9px;opacity:.7}
+.xt-archive-walk-v237{min-width:0;max-width:100%;padding:clamp(12px,3vw,28px);border:1px solid #71867b;background:#08110f}
+.xt-archive-walk-v237 p{line-height:1.6;overflow-wrap:anywhere}
+.xt-archive-walk-v237 button{max-width:100%;white-space:normal;touch-action:none}
+.xt-archive-walk-v237 canvas:focus-visible{outline:3px solid #d9bf6b;outline-offset:3px}
+@media(max-height:500px){.xt-relation-callout-v237{bottom:13%;max-height:30%;padding:6px 12px}.xt-relation-callout-v237 h3,.xt-relation-callout-v237 .xt-help{display:none}.xt-relation-callout-v237 p{font-size:10px;line-height:1.25}}
+
+/* Keep the paused picture exposed while the laboratory controls own focus. */
+#xeno-trials-v96[data-xt-step="combat"]:has([data-xt="lab-controls"]:not([hidden])){--xt-lab-dock:min(340px,38vw)}
+#xeno-trials-v96[data-xt-step="combat"]:has([data-xt="lab-controls"]:not([hidden])) [data-xt="combat-panel"]{padding-right:calc(var(--xt-tablet-right) + var(--xt-lab-dock) + 12px)}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="pause-overlay"]:has([data-xt="lab-controls"]:not([hidden])){background:transparent;box-shadow:none;border:0;padding:12px;justify-items:end;align-content:center}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list{width:var(--xt-lab-dock,340px);max-height:calc(100% - 24px);overflow-y:auto;box-sizing:border-box;padding:12px;border:1px solid #809185;background:#0b1316f5;gap:8px}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list .xt-command-heading{gap:5px;flex-wrap:nowrap}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list h2{font-size:15px;letter-spacing:.08em}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list .button{font-size:10px;min-height:36px;padding:8px}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list label{display:flex;align-items:center;gap:8px;font-size:12px;min-width:0}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list input[type="checkbox"]{width:18px;min-width:18px;height:18px;margin:0;flex:none}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list select{width:auto;min-width:0;flex:1;font-size:11px;padding:6px;min-height:34px}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list>p:first-of-type{display:none}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list p{font-size:10px;line-height:1.4;margin:0}
+@media(max-width:600px){
+  .xt-relation-callout-v237{width:90%;bottom:18%;max-height:45%;padding:5px 8px}
+  .xt-relation-callout-v237 h3,.xt-relation-callout-v237 .xt-help{display:none}
+  .xt-relation-callout-v237 p{font-size:10px;line-height:1.2}
+  .xt-relation-callout-v237 .eyebrow{font-size:9px}
+}
+@media(orientation:portrait){
+  #xeno-trials-v96[data-xt-step="combat"]:has([data-xt="lab-controls"]:not([hidden])){--xt-lab-dock:min(300px,37vh)}
+  #xeno-trials-v96[data-xt-step="combat"]:has([data-xt="lab-controls"]:not([hidden])) [data-xt="combat-panel"]{padding-right:var(--xt-tablet-right);padding-bottom:calc(var(--xt-tablet-bottom) + var(--xt-lab-dock) + 12px)}
+  #xeno-trials-v96[data-xt-step="combat"] [data-xt="pause-overlay"]:has([data-xt="lab-controls"]:not([hidden])){align-content:end;justify-items:stretch}
+  #xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list{width:100%;max-height:var(--xt-lab-dock);grid-template-columns:minmax(0,1fr) minmax(110px,1fr);gap:6px}
+  #xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list>:not(label:has(input[type="checkbox"])):not([data-xt="lab-step"]){grid-column:1/-1}
+}
+#xeno-trials-v96[data-xt-step="combat"]:has([data-xt="lab-controls"]:not([hidden])) .xt-arena-screen > [data-xt="practice-hud"]{visibility:hidden}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="pause-overlay"]:has([data-xt="lab-controls"]:not([hidden])){justify-content:end}
+@media(orientation:portrait){#xeno-trials-v96[data-xt-step="combat"] [data-xt="pause-overlay"]:has([data-xt="lab-controls"]:not([hidden])){justify-content:stretch}}

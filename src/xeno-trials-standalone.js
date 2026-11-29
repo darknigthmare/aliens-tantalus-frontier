@@ -230,6 +230,7 @@ renderLauncher();
 void audio.setScene('menu');
 
 window.__ATF_XENO_TRIALS_STANDALONE__ = Object.freeze({
+  archiveWalk: () => trials.archiveWalkRuntimeV237?.getState() || null,
   profile: store.profile,
   snapshot: () => {
     const live = trials.runtime?.getState();

@@ -5,6 +5,9 @@ import { XENO_TRIALS_ARENA_V105, getXenoTrialsBodyBoundsV105,
   getXenoTrialsBodyGapV105, resolveXenoTrialsBodiesV105 } from './xeno-trials-geometry-v105.js';
 import { getXenoTrialsHurtBoundsV207, getXenoTrialsStrikeBandV207 } from './xeno-trials-moveset-v207.js';
 import { isXenoTrialsParryingV208 } from './xeno-trials-defense-v208.js';
+import { XENO_TRIALS_AIR_CLASH_V237, isXenoTrialsAirClashEnabledV237,
+  isXenoTrialsAirClashBusyV237, isXenoTrialsAirHeavyContactV237,
+  isXenoTrialsAirClashHeldV237 } from './xeno-trials-clash-v237.js';
 
 /** Original MIRE exhibition rule, not a canonical Xenomorph ability. The only
  * compatibility group is two native grounded heavy melee strikes. The engine
@@ -109,9 +112,12 @@ export function maybeBeginXenoTrialsClashV233(match, impacts, native) {
   const state = initializeXenoTrialsClashV233(match);
   if (state.active || match.tick < state.cooldownUntilTick) return false;
   const actors = SIDES.map(side => actorOf(match, side));
-  if (actors.some(actor => busy(match, actor))) return false;
+  const air = isXenoTrialsAirClashEnabledV237(match) && actors.every(actor => actor?.y > 0);
+  if (actors.some(actor => air ? isXenoTrialsAirClashBusyV237(match, actor) : busy(match, actor))) return false;
   const ordered = actors.map(actor => impacts.find(impact => impact.from === actor));
-  if (ordered.some((impact, index) => !impact || !nativeHeavy(match, impact, actors[index], actors[1 - index]))
+  if (ordered.some((impact, index) => !impact || !(air
+    ? isXenoTrialsAirHeavyContactV237(match, impact, actors[index], actors[1 - index])
+    : nativeHeavy(match, impact, actors[index], actors[1 - index])))
     || actors[0].attack.facing !== -actors[1].attack.facing
     || Math.abs(actors[0].attack.age - actors[1].attack.age) > XENO_TRIALS_CLASH_V233.simultaneousTicks * STEP + 1e-9) return false;
   const engagement = actors.map(actor => `${instance(actor)}:${actor.attack.id}`).join('|');
@@ -123,13 +129,15 @@ export function maybeBeginXenoTrialsClashV233(match, impacts, native) {
     return [side, { memberInstanceId: instance(actor), fighterId: actor.id,
       attackId: actor.attack.id, hp: actor.hp, held: controls.light, rearm: controls.light,
       source: cpu ? 'cpu' : 'direct', response: null, lastControls: controls,
+      ...(air ? { airKinematicsV237: { x: actor.x, y: actor.y, vy: actor.vy }, attackAgeV237: actor.attack.age } : {}),
       impact: { spec: copy(ordered[index].spec), power: ordered[index].power,
         direction: ordered[index].direction, meleeAttackIdV208: actor.attack.id } }];
   }));
   state.active = { instanceId: `clash-${++state.serial}`, bornTick: match.tick,
-    elapsedTicks: 0, accumulator: 0, phase: 'cue', mode: modeOf(match), sides, outcome: null };
+    elapsedTicks: 0, accumulator: 0, phase: 'cue', mode: modeOf(match), sides, outcome: null,
+    ...(air ? { compatibilityGroupV237: XENO_TRIALS_AIR_CLASH_V237.compatibilityGroup } : {}) };
   emit(match, native, 'clash-start-v233', { instanceId: state.active.instanceId,
-    mode: state.active.mode, compatibilityGroup: XENO_TRIALS_CLASH_V233.compatibilityGroup,
+    mode: state.active.mode, compatibilityGroup: air ? XENO_TRIALS_AIR_CLASH_V237.compatibilityGroup : XENO_TRIALS_CLASH_V233.compatibilityGroup,
     attackIds: actors.map(actor => actor.attack.id), memberInstanceIds: actors.map(instance) });
   return true;
 }
@@ -157,7 +165,8 @@ function finish(match, outcome, native, controlsBySide) {
     elapsedTicks: active.elapsedTicks, mode: active.mode, winner: outcome.winner,
     reason: outcome.reason, responses: Object.fromEntries(SIDES.map(side => [side, copy(active.sides[side].response)])),
     memberInstanceIds: Object.fromEntries(SIDES.map(side => [side, active.sides[side].memberInstanceId])),
-    attackIds: Object.fromEntries(SIDES.map(side => [side, active.sides[side].attackId])) };
+    attackIds: Object.fromEntries(SIDES.map(side => [side, active.sides[side].attackId])),
+    ...(active.compatibilityGroupV237 ? { compatibilityGroupV237: active.compatibilityGroupV237 } : {}) };
   state.active = null; state.lastResult = receipt;
   state.cooldownUntilTick = match.tick + XENO_TRIALS_CLASH_V233.cooldownTicks;
   if (outcome.reason === 'interrupted' || outcome.reason === 'controller-change' || outcome.reason === 'pause') state.stats.interrupted++;
@@ -207,10 +216,11 @@ export function stepXenoTrialsClashV233(match, inputsBySide = {}, dt = STEP, nat
   const active = match?.clashV233?.active;
   if (!active) return false;
   if (!isExhibition(match) || match.paused || match.phase !== 'active' || match.presentation?.blocksSimulation
-    || match.grappleV153 || SIDES.some(side => {
+    || match.grappleV153 || active.compatibilityGroupV237 && !isXenoTrialsAirClashHeldV237(match, active)
+    || SIDES.some(side => {
       const actor = actorOf(match, side), entry = active.sides[side];
       return !actor || instance(actor) !== entry.memberInstanceId || actor.hp !== entry.hp
-        || actor.y !== 0 || actor.vy !== 0 || actor.attack?.id !== entry.attackId;
+        || (!active.compatibilityGroupV237 && (actor.y !== 0 || actor.vy !== 0)) || actor.attack?.id !== entry.attackId;
     })) { gateXenoTrialsClashV233(match, inputsBySide, native); return true; }
   const controls = {};
   for (const side of SIDES) {
@@ -260,7 +270,9 @@ export function getXenoTrialsClashViewV233(match) {
   if (!isExhibition(match) || !match.clashV233) return null;
   const state = match.clashV233, active = state.active, rules = XENO_TRIALS_CLASH_V233;
   return freeze(copy({ version: 233, enabled: true, mode: modeOf(match),
-    compatibilityGroup: rules.compatibilityGroup, active: Boolean(active),
+    compatibilityGroup: active?.compatibilityGroupV237 || state.lastResult?.compatibilityGroupV237 || rules.compatibilityGroup,
+    ...(isXenoTrialsAirClashEnabledV237(match) ? { compatibilityGroupsV237: [rules.compatibilityGroup, XENO_TRIALS_AIR_CLASH_V237.compatibilityGroup] } : {}),
+    active: Boolean(active),
     cueTicks: rules.cueTicks, responseTicks: rules.responseTicks, targetTick: rules.targetTick,
     maximumTicks: rules.maximumTicks, cooldownTicks: Math.max(0, state.cooldownUntilTick - match.tick),
     phase: active?.phase || 'idle', elapsedTicks: active?.elapsedTicks || 0,

@@ -2,6 +2,8 @@ import { getXenoTrialsCoopViewV235 as getXenoTrialsCoopViewV234 } from './xeno-t
 import { getXenoTrialsCoopActorsV234 } from './xeno-trials-coop-v234.js';
 import { resumeXenoTrialsCoopCheckpointV236 } from './xeno-trials-coop-checkpoint-v236.js';
 import { getXenoTrialsDuoViewV236 } from './xeno-trials-duo-v236.js';
+import { createXenoTrialsReplayTakeoverV237 } from './xeno-trials-replay-takeover-v237.js';
+import { getXenoTrialsLabDiagnosticsV237, drawXenoTrialsLabDiagnosticsV237 } from './xeno-trials-lab-diagnostics-v237.js';
 import { getXenoTrialsPlayerKeysV234, validateXenoTrialsBindingsV234 } from './xeno-trials-bindings-v234.js';
 import { validateXenoTrialsPadBindingsV235 } from './xeno-trials-pad-bindings-v235.js';
 import { createXenoTrialsAdvancedTrainingObserverV235 as createXenoTrialsAdvancedTrainingObserverV234 } from './xeno-trials-advanced-training-v235.js';
@@ -132,6 +134,14 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   if (!requestFrame || !cancelFrame) throw new Error('Xeno Trials requires animation-frame scheduling');
   if ((options.replayV232 || options.config?.exhibitionV232 || options.config?.coopV234) && (options.practiceV207 || options.practiceSandboxV208 || options.resumeSnapshot || options.resumeDuelSnapshot))
     throw new Error('Cette exhibition ne peut pas reprendre une autre évaluation.');
+  if (options.takeoverV237 && (options.replayV232 || options.practiceV207 || options.practiceSandboxV208
+    || options.resumeSnapshot || options.resumeDuelSnapshot || options.coopCheckpointV236 || options.advancedTrainingV234
+    || options.takeoverV237.ownerId !== options.takeoverOwnerV237)) throw new Error('Reprise de laboratoire incompatible.');
+  const takeoverV237 = options.takeoverV237 ? createXenoTrialsReplayTakeoverV237(options.takeoverV237.replay,
+    options.takeoverV237.position, options.takeoverProfileV237,
+    { ownerId: options.takeoverOwnerV237, behavior: options.takeoverV237.behavior }) : null;
+  if (options.takeoverV237 && (!takeoverV237 || JSON.stringify(takeoverV237.match.config)
+    !== JSON.stringify(createXenoTrialsMatchV96(options.config).config))) throw new Error('Point de relecture non admissible au laboratoire.');
   const hordeCheckpoint = options.resumeSnapshot && createXenoTrialsHordeCheckpointV186(options.resumeSnapshot, options.config);
   const duelCheckpoint = options.resumeDuelSnapshot && createXenoTrialsDuelCheckpointV197(options.resumeDuelSnapshot, options.config);
   if (options.resumeSnapshot && (!hordeCheckpoint || options.resumeDuelSnapshot) || options.resumeDuelSnapshot && !duelCheckpoint)
@@ -143,12 +153,13 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     ? resumeXenoTrialsCoopCheckpointV236(options.coopCheckpointV236, options.coopOwnerV236, options.coopProfileV236) : null;
   if (options.coopCheckpointV236 && (!coopRestoredV236 || JSON.stringify(coopRestoredV236.match.config)
     !== JSON.stringify(createXenoTrialsMatchV96(options.config).config))) throw new Error('Liaison coopérative non vérifiable.');
-  const restored = coopRestoredV236?.match || duelCheckpoint?.snapshot || (hordeCheckpoint && restoreXenoTrialsHordeMatchV180(hordeCheckpoint.snapshot));
+  const restored = takeoverV237?.match || coopRestoredV236?.match || duelCheckpoint?.snapshot || (hordeCheckpoint && restoreXenoTrialsHordeMatchV180(hordeCheckpoint.snapshot));
   if (hordeCheckpoint && !restored) throw new Error('Point de reprise invalide.');
   const replayPlayerV232 = options.replayV232 ? createXenoTrialsReplayPlayerV232(options.replayV232) : null;
   if (options.replayV232 && !replayPlayerV232) throw new Error('Archive MIRE incompatible.');
   let replaySceneDirtyV232 = false;
   const match = replayPlayerV232?.getState() || restored || createXenoTrialsMatchV96({ ...options.config, introSeconds: 0, holdRoundTransition: true });
+  if (takeoverV237) setXenoTrialsPausedV96(match, true);
   function refreshReplayMatchV232() {
     const state = replayPlayerV232.getState();
     // Observers keep this container; removed transient fields must not survive a seek.
@@ -167,7 +178,9 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   let padBindingsOverrideV235;
   const readPadBindingsV235 = () => padBindingsOverrideV235 !== undefined ? padBindingsOverrideV235
     : typeof options.getPadBindingsV235 === 'function' ? options.getPadBindingsV235() : options.padBindingsV235 ?? null;
-  const exhibitionV232 = match.config.exhibitionV232 || null;
+  // A verified fork retains its original configuration as provenance. Its live
+  // adapter is a laboratory with one human and a configured practice opponent.
+  const exhibitionV232 = takeoverV237 ? null : match.config.exhibitionV232 || null;
   const replayRecorderV232 = coopRestoredV236?.recorder || ((exhibitionV232 || coopV234) && !advancedTrainingV234 && !replayPlayerV232 && !restored
     && (coopV234 || options.recordReplayV232 !== false) ? createXenoTrialsReplayRecorderV232(match) : null);
   let replayReceiptV232 = null, replayEmittedV232 = false, localInputV232 = null;
@@ -216,14 +229,16 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   const keyActionV232 = code => localInputV232?.ownsOpponentKey(code) ? null
     : getXenoTrialsPlayerKeysV234(readBindingsV234(), { side: 'player',
       mode: coopV234 || exhibitionV232?.controls === 'local' ? 'local' : 'solo', team: exhibitionV232?.mode === 'tag' })[code];
-  const practiceV207 = createXenoTrialsPracticeV207(options.practiceV207, match, options.practiceSandboxV208, options.practiceRecordingV209);
+  const practiceIdV237 = takeoverV237 ? 'sandbox' : options.practiceV207;
+  const practiceV207 = createXenoTrialsPracticeV207(practiceIdV237, match, takeoverV237?.sandboxSettings || options.practiceSandboxV208, options.practiceRecordingV209);
+  if (takeoverV237 && !practiceV207) throw new Error('Laboratoire de reprise indisponible.');
   const hordeProtocol = getXenoTrialsHordeProtocolV180(match.config.hordeV180?.protocolId);
   // A session-local laboratory clock. It cannot change objective workshops,
   // paid evaluations, checkpoints, exhibitions or archive playback.
-  const labV236 = options.practiceV207 === 'sandbox' && practiceV207?.view().sandbox === true
-    && !advancedTrainingV234 && !restored && !replayPlayerV232 && !exhibitionV232 && !coopV234
+  const labV236 = practiceIdV237 === 'sandbox' && practiceV207?.view().sandbox === true
+    && !advancedTrainingV234 && (!restored || takeoverV237) && !replayPlayerV232 && !exhibitionV232 && !coopV234
     && !hordeProtocol && !match.config.operationV188 && !match.operationV188
-    ? { speed: 1, frameSteps: 0 } : null;
+    ? { speed: 1, frameSteps: 0, diagnostics: false } : null;
   const swarmMotion = createXenoTrialsSwarmMotionV180();
   const observesDrawnReaction = fighter => {
     const art = getXenoTrialsArtV96(fighter?.id, fighter?.variant);
@@ -302,8 +317,11 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     ...(replayPlayerV232 ? { replayV232: replayPlayerV232.getView(), paused: replayPlayerV232.getView().paused } : {}),
     ...(practiceV207 ? { practiceV207: practiceV207.view() } : {}),
     ...(labV236 ? { labV236: { speed: labV236.speed, frameSteps: labV236.frameSteps,
+      diagnostics: labV236.diagnostics,
       paused: isPaused(), canSetSpeed: canEditLabV236(), canStepFrame: canEditLabV236()
         && !outroPlaying() && tauntV156?.phase !== 'playing', rewardEligible: false } } : {}),
+    ...(labV236?.diagnostics ? { labDiagnosticsV237: getXenoTrialsLabDiagnosticsV237(match) } : {}),
+    ...(takeoverV237 ? { takeoverV237: { ...takeoverV237.provenance, rewardEligible: false } } : {}),
     ...(coopV234 ? { coopViewV234: getXenoTrialsCoopViewV234(match), localInputV234: localInputV232?.view() || null } : {}),
     ...(coopV234 && !replayPlayerV232 ? { coopCheckpointV236: { ...coopCheckpointStatusV236,
       canSave: canSaveCoopV236(), resumed: Boolean(coopRestoredV236), rewardEligible: false } } : {}),
@@ -982,6 +1000,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     }
     drawXenoTrialsOperationV188(context, match, XENO_TRIALS_ARENA_V96, { plane: 'front' });
     drawXenoTrialsStageHazardsV188(context, match, XENO_TRIALS_ARENA_V96, { plane: 'front', reducedMotion: reduceMotion() });
+    if (labV236?.diagnostics) drawXenoTrialsLabDiagnosticsV237(context, getXenoTrialsLabDiagnosticsV237(match), { floor: XENO_TRIALS_ARENA_V96.floor });
     context.restore();
     if (!getXenoTrialsFranchiseStageSceneV192(stage.id) && !getXenoTrialsStageSceneV190(stage.id)?.replacesArena) drawXenoTrialsArenaOverlayV119(context, stage, cameraView, reduceMotion() ? 0 : match.tick,
       { images, reducedMotion: reduceMotion(), phase: match.phase, phaseTime: match.phaseTime, roundWinner: match.roundWinner });
@@ -1505,6 +1524,11 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     canvas.width = originalSize.width; canvas.height = originalSize.height;
   }
   return Object.freeze({ start, pause, resume, stop, skipSequence, taunt, activateFinisher,
+    setLabDiagnosticsV237(enabled) {
+      if (typeof enabled !== 'boolean' || !canEditLabV236()) return false;
+      labV236.diagnostics = enabled; render(); notify(true); return true;
+    },
+    getReplayPositionV237() { return !stopped && replayPlayerV232 ? replayPlayerV232.getView().position : null; },
     saveCoopCheckpointV236() { const saved = saveCoopCheckpointV236(); if (!stopped) notify(true); return saved; },
     getLabSpeedV236() { return labV236?.speed ?? null; }, setLabSpeedV236, stepLabFrameV236,
     unlockAudio(event) { return !stopped ? sound.unlock(event) : Promise.resolve(false); },

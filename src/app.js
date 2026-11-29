@@ -4229,6 +4229,7 @@ async function boot() {
   globalThis.__ATF_GAME__ = engine;
   globalThis.__ATF_HUB__ = hubEngine;
   globalThis.__ATF_XENO_TRIALS_V96__ = {
+    archiveWalk: () => xenoTrialsUiV96?.archiveWalkRuntimeV237?.getState() || null,
     open: () => showView('xenotrials'),
     snapshot: () => ({ progress: clone(saveSystem.data.xenoTrialsV96), match: xenoTrialsUiV96?.runtime?.getState() || null })
   };

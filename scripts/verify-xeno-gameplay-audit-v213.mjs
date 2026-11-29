@@ -1,3 +1,5 @@
+import { XENO_TRIALS_BASELINE_V237, XENO_TRIALS_DECLARATIONS_V237, XENO_TRIALS_SUCCESSORS_V237, XENO_TRIALS_NEW_INPUTS_V237,
+  reviewedXenoTrialsDigestV237, xenoTrialsRuntimeSourcesV237, verifyXenoTrialsV237 } from './audit-xeno-trials-v237.mjs';
 import { XENO_TRIALS_BASELINE_V236, XENO_TRIALS_DECLARATIONS_V236, XENO_TRIALS_SUCCESSORS_V236, XENO_TRIALS_NEW_INPUTS_V236,
   reviewedXenoTrialsDigestV236, xenoTrialsRuntimeSourcesV236, verifyXenoTrialsV236 } from './audit-xeno-trials-v236.mjs';
 import { XENO_TRIALS_BASELINE_V235, XENO_TRIALS_DECLARATIONS_V235, XENO_TRIALS_SUCCESSORS_V235, XENO_TRIALS_NEW_INPUTS_V235,
@@ -1124,9 +1126,10 @@ test('V236 advances exact V235 bytes without transferring its historical results
   assert.equal(runtime.historical, 'untouched');
   for (const [path, receipt] of Object.entries(XENO_TRIALS_SUCCESSORS_V236)) {
     assert.equal(sha(git('show', `${XENO_TRIALS_BASELINE_V236}:${path}`)), receipt.previousSha256, path);
+    assert.equal(sha(git('show', `${XENO_TRIALS_BASELINE_V237}:${path}`)), receipt.sha256, path);
     assert.equal(reviewedXenoTrialsDigestV236(path, receipt.previousSha256), sha(read(path)), path);
     assert.throws(() => reviewedXenoTrialsDigestV236(path, receipt.sha256), /Incorrect V235 endpoint for V236/);
-    if (receipt.kind === 'runtime') assert.equal(runtime[path], receipt.sha256, path);
+    if (receipt.kind === 'runtime') assert.equal(runtime[path], reviewedXenoTrialsDigestV237(path, receipt.sha256), path);
   }
   assert.deepEqual(xenoTrialsRuntimeSourcesV236(runtime), runtime);
   assert.equal(verifyXenoTrialsV236().historicalResultsTransferred, false);
@@ -1137,9 +1140,8 @@ test('V236 advances exact V235 bytes without transferring its historical results
 });
 
 test('V236 admits only its exact new inputs and excludes tooling from both builds', () => {
-  const terminal = XENO_AUDIT_TERMINAL_PATH;
-  assert.equal(terminal, 'scripts/audit-xeno-trials-v236.mjs');
-  assert.doesNotMatch(read(terminal).toString(), /(?:from\s*|import\s*\(?\s*)['"]\.\//);
+  const terminal = 'scripts/audit-xeno-trials-v236.mjs';
+  assert.ok(read(terminal).toString().includes("from './audit-xeno-trials-v237.mjs'"));
   assert.ok(!Object.hasOwn(XENO_TRIALS_SUCCESSORS_V236, terminal));
   assert.ok(!Object.hasOwn(XENO_TRIALS_NEW_INPUTS_V236, terminal));
   assert.equal(isPublicDistributionPathV86(terminal), true);
@@ -1158,9 +1160,57 @@ test('V236 admits only its exact new inputs and excludes tooling from both build
     assert.equal(baseline.has(path), false, path);
     assert.equal(isPublicDistributionPathV86(path), true, path);
     assert.equal(isPublicDistributionPathV86(path, { built: true }), ['runtime', 'asset'].includes(receipt.kind), path);
-    if (receipt.kind === 'runtime') assert.equal(runtime[path], receipt.sha256, path);
+    if (receipt.kind === 'runtime') assert.equal(runtime[path], reviewedXenoTrialsDigestV237(path, receipt.sha256), path);
     if (path.startsWith('scripts/verify-')) assert.equal(tests.filter(testPath => testPath === path).length, 1, path);
     assert.throws(() => verifyXenoTrialsV235(candidate => candidate === path ? Buffer.from('unreviewed V236 input') : read(candidate)),
       error => error.message.split('\n', 1)[0] === 'Unreviewed V236 source bytes: ' + path);
+  }
+});
+
+test('V237 advances exact V236 bytes without transferring its historical results', () => {
+  assert.equal(XENO_TRIALS_BASELINE_V237, '4558843915631b55a9524df93dc9e7dfba639c15');
+  verifyHistoricalDeclarations(XENO_TRIALS_DECLARATIONS_V237, XENO_TRIALS_BASELINE_V237);
+  const runtime = xenoGameplayRuntimeSourcesV213({ historical: 'untouched' });
+  assert.equal(runtime.historical, 'untouched');
+  for (const [path, receipt] of Object.entries(XENO_TRIALS_SUCCESSORS_V237)) {
+    assert.equal(sha(git('show', `${XENO_TRIALS_BASELINE_V237}:${path}`)), receipt.previousSha256, path);
+    assert.equal(reviewedXenoTrialsDigestV237(path, receipt.previousSha256), sha(read(path)), path);
+    assert.throws(() => reviewedXenoTrialsDigestV237(path, receipt.sha256), /Incorrect V236 endpoint for V237/);
+    if (receipt.kind === 'runtime') assert.equal(runtime[path], receipt.sha256, path);
+  }
+  assert.deepEqual(xenoTrialsRuntimeSourcesV237(runtime), runtime);
+  assert.equal(verifyXenoTrialsV237().historicalResultsTransferred, false);
+  const runtimePath = 'src/xeno-trials-ui-v96.js';
+  assert.equal(XENO_TRIALS_SUCCESSORS_V237[runtimePath]?.kind, 'runtime');
+  assert.throws(() => verifyXenoTrialsV236(path => path === runtimePath ? Buffer.from('unreviewed V237 runtime') : read(path)),
+    error => error.message.includes(runtimePath) && error.message.includes('Unreviewed'));
+});
+
+test('V237 admits only its exact new inputs and excludes tooling from both builds', () => {
+  const terminal = XENO_AUDIT_TERMINAL_PATH;
+  assert.equal(terminal, 'scripts/audit-xeno-trials-v237.mjs');
+  assert.doesNotMatch(read(terminal).toString(), /(?:from\s*|import\s*\(?\s*)['"]\.\//);
+  assert.ok(!Object.hasOwn(XENO_TRIALS_SUCCESSORS_V237, terminal));
+  assert.ok(!Object.hasOwn(XENO_TRIALS_NEW_INPUTS_V237, terminal));
+  assert.equal(isPublicDistributionPathV86(terminal), true);
+  assert.equal(isPublicDistributionPathV86(terminal, { built: true }), false);
+  assert.equal(isPublicDistributionPathV86('scripts/audit-xeno-unreviewed-v237.mjs'), false);
+  assert.equal(isPublicDistributionPathV86('docs/forge/xeno-trials/V237-DRAFT.md'), false);
+  assert.equal(XENO_TRIALS_NEW_INPUTS_V237['docs/forge/xeno-trials/V237-GAMEPLAY.md']?.kind, 'documentation');
+  assert.equal(XENO_TRIALS_NEW_INPUTS_V237['docs/forge/xeno-trials/combat-guide-coverage-v237.json']?.kind, 'documentation');
+  assert.equal(XENO_TRIALS_NEW_INPUTS_V237['docs/forge/xeno-trials/backlog-v237.json']?.kind, 'documentation');
+  assert.equal(XENO_TRIALS_NEW_INPUTS_V237['docs/forge/xeno-trials/V237-PRIORITIES.md']?.kind, 'documentation');
+  assert.equal(isPublicDistributionPathV86('docs/forge/xeno-trials/combat-art-v237.json'), false);
+  const baseline = new Set(git('ls-tree', '-r', '--name-only', XENO_TRIALS_BASELINE_V237).toString().split('\n'));
+  const runtime = xenoGameplayRuntimeSourcesV213({});
+  const tests = collectReleaseTestsV143(JSON.parse(read('package.json')).scripts);
+  for (const [path, receipt] of Object.entries(XENO_TRIALS_NEW_INPUTS_V237)) {
+    assert.equal(baseline.has(path), false, path);
+    assert.equal(isPublicDistributionPathV86(path), true, path);
+    assert.equal(isPublicDistributionPathV86(path, { built: true }), ['runtime', 'asset'].includes(receipt.kind), path);
+    if (receipt.kind === 'runtime') assert.equal(runtime[path], receipt.sha256, path);
+    if (path.startsWith('scripts/verify-')) assert.equal(tests.filter(testPath => testPath === path).length, 1, path);
+    assert.throws(() => verifyXenoTrialsV236(candidate => candidate === path ? Buffer.from('unreviewed V237 input') : read(candidate)),
+      error => error.message.split('\n', 1)[0] === 'Unreviewed V237 source bytes: ' + path);
   }
 });
