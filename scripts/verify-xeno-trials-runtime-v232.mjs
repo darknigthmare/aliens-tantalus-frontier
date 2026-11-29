@@ -349,6 +349,8 @@ test('the real UI replay launch routes terminal playback without settlement or c
   Object.assign(ui, { active: true, generation: 232, runtime: null, unsavedResult: null,
     root: { ownerDocument: h.document, scrollTop: 0 }, exhibitionSelectionV232: { record: true },
     canCommit: () => true, isRunning: () => false, state: () => ({ pending: null }), getProgress: () => ({ pending: null }),
+    // Match the stable owner callback supplied by the real UI constructor.
+    getOwnerIdV233: () => 'runtime232-replay-fixture',
     getReducedMotion: () => true, audioEnabledV189: false, render() {}, message() {}, updateMatch() {},
     closeRuntime() { this.runtime?.stop(); this.runtime = null; },
     finish() { calls.settlement++; }, persistCheckpointV186() { calls.checkpoint++; },

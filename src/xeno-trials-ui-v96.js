@@ -1583,6 +1583,7 @@ export class XenoTrialsUiV96 {
     if (!this.el('controls').hidden || !this.el('lab-controls').hidden) this.setPauseCommands(false);
     this.root.removeAttribute('data-xt-paused');
     this.root.removeAttribute('data-xt-outro');
+    this.root.removeAttribute('data-xt-relation-verdict');
     this.el('skip-sequence').hidden = true;
     this.el('finisher').hidden = this.el('finisher-alternative').hidden = true;
     this.el('finisher').disabled = this.el('finisher-alternative').disabled = true;
@@ -1877,7 +1878,15 @@ export class XenoTrialsUiV96 {
   updateMatch(snapshot) {
     const relationPhase = snapshot.paused ? null : ['intro-player', 'intro-opponent'].includes(snapshot.presentation?.phase) ? 'intro'
       : snapshot.phase === 'match-over' && !isOutroPlaying(snapshot) ? ({ player: 'victory', opponent: 'defeat', draw: 'draw' }[snapshot.result?.winner]) : null;
-    const relation = relationPhase ? getXenoTrialsRelationViewV237(snapshot, { phase: relationPhase, language: currentLanguageV185() }) : null;
+    const freeRelationVerdict = Boolean(snapshot.config?.exhibitionV232
+      && !this.activeTournamentRunV233 && !this.unsavedTournamentV233 && !this.unsavedResult);
+    const relation = relationPhase && (relationPhase === 'intro' || freeRelationVerdict)
+      ? getXenoTrialsRelationViewV237(snapshot, { phase: relationPhase, language: currentLanguageV185() }) : null;
+    // Free exhibitions already show their native canvas verdict. Keep their
+    // relation readable without covering it with the redundant result toast.
+    // Paid, tournament and unsaved verdicts retain their receipt instead of
+    // placing a new relation caption underneath that higher-priority message.
+    this.root.setAttribute('data-xt-relation-verdict', String(Boolean(relation && relationPhase !== 'intro')));
     const relationSignature = relation ? `${relation.id}:${relation.phase}:${relation.language}` : '';
     this.el('relation-callout').hidden = !relation;
     if (relationSignature !== this.relationSignatureV237) {

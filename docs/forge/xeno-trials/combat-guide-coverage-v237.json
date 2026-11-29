@@ -282,7 +282,7 @@
         "src/xeno-trials-relations-v237.js",
         "src/xeno-trials-relations-ui-v237.js"
       ],
-      "assessment": "V237 authors directed exact-edition MIRE observations for admission and results. It gives no dialogue to animals and creates no canonical cross-era meeting. Body animation, voice and a full roster relationship matrix remain open."
+      "assessment": "The authored catalogue resolves18entries/72bilingual phases/144strings. UI introductions use admitted exact pairs; new post-result relation captions are limited to free exhibitions without tournament or unsaved state. Paid/tournament/error receipts retain priority with no new relation caption beneath them. Full roster matrix, voice and animation remain open."
     },
     {
       "source": "general",
@@ -1588,15 +1588,15 @@
       "status": "passed",
       "reportedBy": "release_v237",
       "execution": "python3 /workspace/tantalus-inventory/reprise-v237/docs/check-docs-v237.py",
-      "checks": 9642,
+      "checks": 9645,
       "markdownLinks": 12,
       "externalSourceHashes": 3,
       "sourceObjectsUnchanged": 6,
-      "scope": "Same source objects,66requirements68sections640review units8616row anchors; paths/links and retained18routes72chapters8dossiers16clues. Actual static relation catalogue imported separately.",
+      "scope": "Same six source objects,66requirements68sections640review units8616anchors; existing18routes72chapters8dossiers16clues; exact catalogue/interface phase distinction; source/browser observations remain tied to their observed bytes.",
       "gameplayTestsRun": false,
       "receiptFreezeExecuted": false,
       "currentHead": "4558843915631b55a9524df93dc9e7dfba639c15",
-      "workingTree": "V237 documentation before final source freeze",
+      "workingTree": "V237 final documentary scope before final immutable receipt refresh",
       "limitation": "Document/catalogue consistency does not certify native gameplay, artwork, browser, artifacts or global Bible completion.",
       "sourceProofPath": "/workspace/tantalus-inventory/reprise-v237/docs/documentary-check.json"
     },
@@ -1643,7 +1643,56 @@
         "src/xeno-trials-ui-v96.js": "f551bf42ca97221438f3fabfbc37689a265e94b24715c5cafdee320765bfdfae"
       },
       "fixtures": "Declared DOM/RAF/Canvas/image/storage/owner doubles. Queen/Spitter ownership fixtures support projectile tests; historical proof-save fixtures cover all56reciprocal archive passages. Corrupt/foreign archive strings and refused storage are deliberate refusal fixtures. Native successful fights, earned gauge, live source reconstruction, diagnostic contacts and Distance/Guard progression do not inject HP, positions, meter, CPU, contacts or verdicts.",
-      "limit": "Targeted after final native engine pin, before documentary freeze and separate full matrix/build/browser/cold-offline/publication."
+      "limit": "Targeted after final native engine pin, before documentary freeze and separate full matrix/build/browser/cold-offline/publication.",
+      "versionTested": "Initial V237 native source pin and UI before the final free-exhibition verdict layout adjustment; the later UI-only delta has its own repeated targeted run."
+    },
+    {
+      "id": "XT237-FREE-VERDICT-READABILITY",
+      "kind": "ui-only-delta-and-existing-runtime-fixture",
+      "status": "passed-targeted-with-browser-acceptance-separate",
+      "reportedBy": "root-and-release_v237",
+      "scope": "Le catalogue peut résoudre quatre phases, mais l’interface V237 affiche les introductions admises et réserve ses nouvelles relations de victoire, défaite et égalité aux exhibitions libres hors tournoi et hors résultat ou sauvegarde en attente. Les parties payantes, tableaux de tournoi et erreurs gardent leur reçu prioritaire sans nouvelle légende de relation sous celui-ci. Le toast libre redondant est masqué et le retour est dégagé en paysage ; le marqueur est retiré à la fermeture du combat.",
+      "changedProductFiles": [
+        "src/xeno-trials-ui-v96.js",
+        "xeno-trials-v96.css"
+      ],
+      "testFixtureFile": "scripts/verify-xeno-trials-runtime-v232.mjs",
+      "fixtureExplanation": "The real UI constructor supplies a stable getOwnerIdV233 callback. The legacy runtime232 UI-launch fixture now declares that same host callback; no gameplay assertion or source-identity rule is weakened.",
+      "targetedRuns": [
+        {
+          "command": "npm run test:trials:v237",
+          "tests": 120,
+          "passed": 120,
+          "failed": 0,
+          "log": "/workspace/tantalus-inventory/reprise-v237/audit/final-targeted.log",
+          "logSha256": "a7afedfacf393b49202fe161144c433e5898f25015582371937c19599ccdc21c",
+          "counting": "Same120newcases already in XT237-NATIVE-INTEGRATION; repeated after the UI/CSS delta, not additional cases."
+        },
+        {
+          "command": "node --test scripts/verify-xeno-trials-runtime-v232.mjs",
+          "tests": 13,
+          "passed": 13,
+          "failed": 0,
+          "log": "/workspace/tantalus-inventory/reprise-v237/audit/runtime232-fixture-retry.log",
+          "logSha256": "c2d9fcefcdd07c17ab64db914bddd9e9fa48201be1ce5b686063c39749d5b45f",
+          "counting": "Existing legacy cases, not new V237 cases; part of the shared gameplay matrix."
+        }
+      ],
+      "sourceSha256": {
+        "src/xeno-trials-ui-v96.js": "6617ca9ae00ff4997f8ec8caf54ecf9c74cff90131c30a41eae4871522a4ea28",
+        "xeno-trials-v96.css": "d5469f0e665047f5406d3db95440e10ed62ee52d52d54307a1ffadfd985376a7",
+        "scripts/verify-xeno-trials-runtime-v232.mjs": "1812b2e5fe8dbf21efde40e60226551bc0e02a3c1f36c85d7f6fbbb302525aa5"
+      },
+      "nativeEngineChangedByThisDelta": false,
+      "nativeReplaySourceHashRepinned": false,
+      "finalFreezeAtObservation": false,
+      "finalBuiltBrowserClaim": false,
+      "limit": "The120-case targeted rerun and13-case legacy fixture rerun precede the last paid/tournament caption boundary. The77-check source readability observation follows the free-verdict layout fix but precedes that same last boundary. These prior observations retain their exact source hashes; final frozen regression and named-commit built QA remain separate.",
+      "lastUiBoundaryAfterTargetedRun": {
+        "sourceSha256": "f94960796fe626e1f849cbfb2b6e1b806e5d640c470dbbc4b2fe27c061f5cc64",
+        "scope": "Late boundary keeps introductory captions but suppresses new post-result captions for paid/tournament/unsaved contexts. The prior120-targeted run and77source checks are not transferred to this final UI byte identity.",
+        "finalFrozenRegressionAndBuiltAcceptancePending": true
+      }
     }
   ],
   "sourceBrowserObservations": [
@@ -1995,6 +2044,18 @@
     "differentIdentityRelationEntries": 16,
     "replaySourceHash": "f8bf12d3c6feab4f75611b8b10f5375d45230e05ece67e8cdf3e24459e07663a",
     "nativeModules": 131,
-    "replayArchiveProtection": "blocked bytes preserved; explicit replay-key-only clear rechecks status; not a distributed tab lock"
+    "replayArchiveProtection": "blocked bytes preserved; explicit replay-key-only clear rechecks status; not a distributed tab lock",
+    "freeExhibitionRedundantResultToastHidden": true,
+    "paidSettlementReceiptsPreserved": true,
+    "tournamentAndUnsavedResultsExcludedFromToastSuppression": true,
+    "catalogueRelationPhases": [
+      "intro",
+      "victory",
+      "defeat",
+      "draw"
+    ],
+    "relationInterfaceIntroScope": "admitted-pair-introduction",
+    "relationInterfaceVerdictScope": "free-exhibition-only-excluding-tournament-and-unsaved-contexts",
+    "paidOrTournamentVerdictCaptionImplemented": false
   }
 }

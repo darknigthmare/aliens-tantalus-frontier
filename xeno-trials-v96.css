@@ -328,6 +328,13 @@
 /* Subordinate MIRE observations appear only during introductions and verdicts. */
 .xt-relation-callout-v237{position:absolute;z-index:8;bottom:18%;left:50%;transform:translateX(-50%);width:min(640px,78%);max-height:36%;overflow:hidden;padding:14px 20px;border-left:2px solid #c8b96d;background:#08110fea;color:#dce7d8;pointer-events:none;text-align:left;box-sizing:border-box}
 .xt-relation-callout-v237[hidden]{display:none}
+/* A free exhibition has no settlement receipt: its native victory title and
+   relation are the verdict. Keep the return action clear on short tablets. */
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-relation-verdict="true"] .xt-result{display:none}
+@media(max-height:520px){
+  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-relation-verdict="true"] [data-xt="new-duel"]{bottom:max(58px,calc(env(safe-area-inset-bottom) + 58px))}
+  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-relation-verdict="true"] .xt-relation-callout-v237{bottom:78px}
+}
 .xt-relation-callout-v237 h3{margin:4px 0 6px;font-size:clamp(12px,1.2vw,17px);line-height:1.2}
 .xt-relation-callout-v237 p{margin:3px 0;font-size:clamp(10px,1vw,13px);line-height:1.4;overflow-wrap:anywhere}
 .xt-relation-callout-v237 .xt-help{font-size:9px;opacity:.7}
