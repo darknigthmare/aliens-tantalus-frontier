@@ -594,7 +594,8 @@ test('PR15: illustrated approach framing follows persisted phase progress throug
   ui.setPhaseProgress(0.35);
   assert.equal(Number(frame().style.getPropertyValue('--story-shot-progress')), 0.35);
   const replaced = frame(); ui.tick(250);
-  assert.notEqual(frame(), replaced, 'the real renderer recreates the media element');
+  // Playthrough 2026-11-28 R4 (owner decision 2026-11-29): a progress tick updates the shot in place.
+  assert.equal(frame(), replaced, 'a progress tick keeps the media element (and the buttons) in place');
   const progressed = ui.state.phases[ui.state.currentIndex].progress;
   assert.ok(progressed > 0.35);
   assert.equal(Number(frame().style.getPropertyValue('--story-shot-progress')), progressed);

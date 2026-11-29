@@ -2,7 +2,7 @@ import { colonySnapshotV188, investColonySiteV188, applyColonyOperationResultV18
   colonySupplySourcesTextV188, colonySuppliesLineV188 } from './colony-reconstruction-v188.js';
 import { filterUnlockedCampaignsV188, stationLockReasonV188, stationLockTextV188, stationSnapshotV188, cassiusChoicePendingV188, chooseCassiusV188, CASSIUS_CHOICES_V188, CASSIUS_DIALOG_V188, stationReturnSceneDueV188, markStationSceneSeenV188, STATION_SCENES_V188 } from './station-asphodele-v188.js';
 import { startCrewDebateV188, concludeCrewDebateV188, bioforgeCarePolicyV188, bioforgeNarrativeAccessV188, crewQuestActionsV188, acceptCrewQuestV188, crewQuestStepV188, answerCrewQuestStepV188, turnInCrewQuestV188, applyCrewQuestOperationResultV188, crewQuestsSnapshotV188, getCrewQuestV188, davidMemoryRestoredV188, crewQuestEpilogueLineV188, crewQuestNotesV188, crewQuestDoneV188 } from './crew-quests-v188.js';
-import { jumpRouteTextV188, applyJumpTravelTimeV188, jumpArrivalTextV188, infestationJumpGuidanceV188, jumpDaysBetweenV188 } from './galaxy-travel-v188.js';
+import { jumpRouteTextV188, applyJumpTravelTimeV188, jumpArrivalTextV188, infestationJumpGuidanceV188, jumpDaysBetweenV188, TRAVEL_INFESTATION_RATE_V188 } from './galaxy-travel-v188.js';
 // V188 spec 015: interstellar voyage (star chart, navigation table, pod, mid-route wakes, watch report, orbit view, title backdrop).
 import { createVoyageUiV188 } from './voyage-ui-v188.js';
 import { voyageInTransitV188, voyagePendingV188, ageingLineV188, selectedLandingSiteV188 } from './voyage-v188.js';
@@ -390,7 +390,12 @@ const hubEngine = new StationHubGameV188(byId('hub-canvas'), {
   onStatus: renderHubStatus
 });
 // V188 owner decision 2026-11-23 (P-4): the Interlude quarantine crisis stays on deck 2, as its objective says.
-hubEngine.crisisDeckBoundV188 = crisis => interludeCrisisDeckBoundV188(saveSystem.data, crisis);
+// Owner decision 2026-11-29 (playthrough 2026-11-28 R5): every other crisis spawns on the deck and room it recorded.
+hubEngine.crisisDeckBoundV188 = crisis => interludeCrisisDeckBoundV188(saveSystem.data, crisis) || hubCrisisRecordedDeckV188(crisis);
+function hubCrisisRecordedDeckV188(crisis) {
+  return Boolean(crisis && typeof crisis === 'object' && Number.isInteger(crisis.deck)
+    && HUB_DECKS[crisis.deck]?.rooms.some((room) => room.id === crisis.roomId)) ? 'recorded' : false;
+}
 const bioforgeRuntimeV80 = new BioforgeRuntimeV80(byId('bioforge-canvas-v80'), {
   audio,
   onEvent: handleBioforgeEventV80,
@@ -509,7 +514,7 @@ function refreshActiveHubNpcRoutinesV62() {
   return resolutions;
 }
 
-function simulateElapsed(previousHours, { generateCrisis = true, minimumCrisisScore } = {}) {
+function simulateElapsed(previousHours, { generateCrisis = true, minimumCrisisScore, infestationRateV188 } = {}) {
   const elapsed = Math.max(0, absoluteHours(saveSystem.data.clock) - previousHours);
   if (!elapsed) return null;
   const previousCrisis = saveSystem.data.hub.activeCrisis?.id || null;
@@ -517,7 +522,8 @@ function simulateElapsed(previousHours, { generateCrisis = true, minimumCrisisSc
     hours: elapsed,
     advanceClock: false,
     generateCrisis,
-    minimumCrisisScore
+    minimumCrisisScore,
+    infestationRateV188
   });
   if (simulation.crisis && simulation.crisis.id !== previousCrisis) {
     strategyLog('ALERTE TANTALUS', `Incident ${simulation.crisis.kind} sur le pont ${simulation.crisis.deck + 1}. Neutralisation physique requise.`, 'crisis', 100, true);
@@ -539,14 +545,15 @@ function assertOperationMutable() {
   if (saveSystem.data.strategy.currentOperation) throw new Error('Configuration verrouillée pendant une opération active.');
 }
 
-function runTimedMutation(mutation, successMessage, { duringTransitV116 = false } = {}) {
+function runTimedMutation(mutation, successMessage, { duringTransitV116 = false, travelV188 = false } = {}) {
   const previous = clone(saveSystem.data);
   const before = absoluteHours(saveSystem.data.clock);
   let result;
   try {
     if (!duringTransitV116 && isJumpChargingV116(saveSystem.data)) throw new Error('Préparation hyperspatiale active : annulez le transit avant cette action.');
     result = mutation();
-    simulateElapsed(before);
+    // Playthrough 2026-11-28 R8: the days of a trip let the infestation grow at TRAVEL_INFESTATION_RATE_V188.
+    simulateElapsed(before, travelV188 ? { infestationRateV188: TRAVEL_INFESTATION_RATE_V188 } : {});
     ensureAdvancedState(saveSystem.data);
     saveSystem.commit();
   } catch (error) {
@@ -1079,7 +1086,7 @@ const voyageUiV188 = createVoyageUiV188({
   activeWorld: () => activeWorld, setActiveWorld: world => { activeWorld = world; renderGalaxy(); },
   visibleWorld: world => Boolean(world) && !queensWorldHiddenV188(saveSystem.data, world),
   canAct: () => !standaloneContext && !creatorOwnerV84 && !saveSystem.recoveryNeeded && ownsTimelineV84(hubOwnerV84 || currentOwnerV84()),
-  runTimedMutation: (mutation, message) => runTimedMutation(mutation, message), commitCandidate: mutate => commitCandidateV188(mutate),
+  runTimedMutation: (mutation, message) => runTimedMutation(mutation, message, { travelV188: true }), commitCandidate: mutate => commitCandidateV188(mutate),
   captureHubPose: () => captureHubPoseV84(), refreshHub: () => { if (activeView === 'hub') showView('hub'); },
   playCinematic: (id, context) => playStoryCinematicV188(id, { once: false, record: false, context }),
   showView: name => showView(name), hubEngine,
@@ -2678,7 +2685,7 @@ function tickGalaxyJumpV116() {
       if (applyJumpTravelTimeV188(saveSystem.data, settlement)) settlement.result = `${settlement.result} ${jumpArrivalTextV188(document.documentElement.lang, saveSystem.data.galaxy.jumpV116?.travelDaysV188)}`;
       settleJumpArrivalExtrasV188(settlement);
       return settlement;
-    }, undefined, { duringTransitV116: true });
+    }, undefined, { duringTransitV116: true, travelV188: true });
     if (!result && ownsTimelineV84(owner)) { failedJumpOwnerV116 = owner; renderGalaxyJumpV116(); }
     return;
   }
@@ -3415,6 +3422,10 @@ function renderHubStatus(status = lastHubStatus) {
     if (!portObjectiveV90 && !exerciseObjectiveV89 && !(objectiveV84 && !objectiveV84.completed) && storyV188.objective) {
       byId('hub-onboarding-objective-v84').textContent = storyV188.objective;
     }
+    // Playthrough 2026-11-28 R6: a confirmed jump (or a wake en route) comes first in the objective panel.
+    const voyageObjectiveV188 = hubVoyageObjectiveV188({ story: storyV188.objective,
+      blocked: Boolean(portObjectiveV90 || exerciseObjectiveV89 || (objectiveV84 && !objectiveV84.completed)) });
+    if (voyageObjectiveV188) byId('hub-onboarding-objective-v84').textContent = voyageObjectiveV188;
     // V188 spec 007 follow-up: the Tantalus objective (« COCYTE · Salle de briefing… ») is not shown aboard the station or on the quay.
     byId('hub-onboarding-objective-v84').hidden = Boolean(hubEngine.isPortMeridienV90?.() || hubEngine.isAsphodeleV188?.());
   }
@@ -3440,10 +3451,20 @@ function renderHubStatus(status = lastHubStatus) {
   renderHubTrainingControlsV132();
 }
 
+/** R6 (2026-11-29): the voyage step that waits for the player, before the story objective ('' when none). */
+function hubVoyageObjectiveV188({ story = '', blocked = false } = {}) {
+  if (blocked || standaloneContext) return '';
+  const voyage = voyageUiV188.hubObjective();
+  if (!voyage) return '';
+  return voyageInTransitV188(saveSystem.data) || !story ? voyage : `${voyage} · ${story}`;
+}
+
 /** V188 2026-11-23 (P-4): threats of a deck-bound crisis waiting on another deck are named with their deck. */
 function heldThreatsReadoutV188() {
   const held = hubEngine.crisisHeldThreatsV188?.();
-  return held ? ` · ${held.count} ${document.documentElement.lang === 'en' ? 'ON DECK' : 'AU PONT'} ${held.deck}` : '';
+  // R5 (2026-11-29): named by the deck itself (« PONT HABITAT »), the name the hub's deck label shows.
+  const name = HUB_DECKS[held?.deck]?.name;
+  return held ? ` · ${held.count} ${name ? `· ${tFromFrenchV185(name)}` : `${document.documentElement.lang === 'en' ? 'ON DECK' : 'AU PONT'} ${held.deck}`}` : '';
 }
 
 /** The touch pump button exists only while the manual pump option is on. */

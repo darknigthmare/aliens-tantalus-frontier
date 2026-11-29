@@ -618,6 +618,25 @@ export class MissionInsertionUiV62 {
     return true;
   }
 
+  // Playthrough 2026-11-28 R4: the 250 ms progress ticks rebuilt the whole panel, so a button could be
+  // replaced between a press and its release and the click was lost. What the reader sees apart from
+  // the progress (phase, statuses, pause, incident, story choice, labels) is the render key; while it is
+  // unchanged, only the progress bar and the shot progress are updated in place.
+  renderKeyV188(model) {
+    return JSON.stringify([model.state.status, model.paused, model.complete, model.state.currentPhaseId, model.state.approach?.mode,
+      model.state.phases.map(phase => phase.status), model.state.incident?.id || null, model.phaseLabel, model.actionLabel, model.skipVisible,
+      model.description, model.story || null, model.media || null, model.storyScene?.kind || null]);
+  }
+
+  updateProgressInPlaceV188(model) {
+    const progress = this.root.querySelector?.('.mission-insertion-v62__progress');
+    if (!progress) return false;
+    setProgress(progress, model.state.progress);
+    const media = this.root.querySelector?.('.mission-insertion-v62__media');
+    if (model.story && media?.style) media.style.setProperty('--story-shot-progress', String(clamp(model.phase.progress)));
+    return true;
+  }
+
   render() {
     const restoreFocus = this.root.contains?.(this.document.activeElement) === true;
     const previousRailScrollV188 = Number(this.root.querySelector?.('.mission-insertion-v62__rail')?.scrollLeft) || 0;
@@ -625,6 +644,9 @@ export class MissionInsertionUiV62 {
       mediaRegistry: this.mediaRegistry,
       resolveMedia: this.resolveMedia
     });
+    const renderKeyV188 = this.renderKeyV188(model);
+    if (renderKeyV188 === this.lastRenderKeyV188 && this.updateProgressInPlaceV188(model)) return this.getSnapshot();
+    this.lastRenderKeyV188 = renderKeyV188;
     if (typeof this.root.replaceChildren === 'function') this.root.replaceChildren();
     else this.root.textContent = '';
     this.root.dataset.insertionPhase = model.phase.kind;
