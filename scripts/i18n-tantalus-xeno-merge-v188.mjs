@@ -1421,10 +1421,7 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "VERDICT QZ-17 À RENDRE · CONSOLE DE TRANSIT",
       "Escouade minimale : un membre. Affectez d’abord un membre disponible, puis retirez celui-ci.",
       "Registre Echo-9 corrigé",
-      "Équipement indisponible pour le moment.",
-      "· {0} en convalescence",
-      "{0} : blessure grave, convalescence {1} jours.",
-      "Convalescence · jour {0}"
+      "Équipement indisponible pour le moment."
     ],
     "changed": {
       "Extraire le renseignement synthétique": {
@@ -1616,7 +1613,10 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "E  RÉTABLIR L’ÉNERGIE DU QUAI · INTERROMPU {0} %",
       "Chambre froide ouverte : {0} survivant(s). Les ramener au dropship.",
       "ÉNERGIE DU QUAI {0} %",
-      "SURVIVANTS À BORD {0}/{1}"
+      "SURVIVANTS À BORD {0}/{1}",
+      "· {0} en convalescence",
+      "{0} : blessure grave, convalescence {1} jours.",
+      "Convalescence · jour {0}"
     ],
     "changed": {
       "TEMPS {0} S · VISÉE {1}": {
