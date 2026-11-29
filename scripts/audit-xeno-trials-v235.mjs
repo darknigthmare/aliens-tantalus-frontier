@@ -98,7 +98,7 @@ export const XENO_TRIALS_SUCCESSORS_V235 = freeze({
   },
   "src/xeno-trials-ui-v96.js": {
     "kind": "runtime",
-    "sha256": "db28e9423df84989eeafcdbe0c9f1bf2deb0bcadb6a52095721ec2f1a70ef4f6",
+    "sha256": "4c986de611d0699ba7d4e0b8e587ac878ffad2a91f4429944737449889289683",
     "previousSha256": "88fd04d9e04e956dc26f96189400770f4d57da310afce24da3ffbb4872000490"
   },
   "sw.js": {

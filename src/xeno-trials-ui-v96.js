@@ -2122,7 +2122,12 @@ export class XenoTrialsUiV96 {
     this.el('restart-from-start').textContent = duelCheckpoint ? 'RECOMMENCER DEPUIS LA PREMIÈRE MANCHE' : 'RECOMMENCER DEPUIS LA PREMIÈRE VAGUE';
     this.el('restart-from-start').hidden = !(duelCheckpoint || state.pending?.checkpointV186) || running;
     this.el('restart-from-start').disabled = Boolean(this.unsavedResult);
-    this.el('mode-help').textContent = this.branchV119 === 'practice' ? 'Suivez l’objectif de l’atelier. La pause suspend la simulation.' : horde ? horde.orders : 'Deux manches gagnantes. Surveillez votre endurance et punissez les attaques manquées.';
+    const liveRules = this.runtime?.getState?.()?.config || state.pending?.config;
+    const roundsHelp = ({ 1: 'Une manche gagnante.', 2: 'Deux manches gagnantes.', 3: 'Trois manches gagnantes.' })[liveRules?.roundsToWin] || 'Deux manches gagnantes.';
+    this.el('mode-help').textContent = this.branchV119 === 'practice' || this.activeAdvancedV234
+      ? 'Suivez les objectifs de l’atelier. La pause suspend la simulation.'
+      : liveRules?.coopV234 ? 'Neutralisez toutes les vagues avec vos deux opérateurs, sans tir allié. L’équipe échoue si les deux modèles tombent ou si le temps est épuisé.'
+        : horde ? horde.orders : `${roundsHelp} Surveillez votre endurance et punissez les attaques manquées.`;
     const wrongCombatant = Boolean(activity?.forcedPlayerId && this.selected !== activity.forcedPlayerId
       || activity?.requiredFamily && FIGHTERS.find(f => f.id === this.selected)?.family !== activity.requiredFamily);
     const unavailable = !this.active || running || Boolean(state.pending) || Boolean(this.unsavedResult) || !canUseRouteFighter(state, this.selected, activity) || wrongCombatant;
