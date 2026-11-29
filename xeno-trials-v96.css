@@ -339,7 +339,8 @@
 .xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] .xt-team-finish-v238{bottom:0;padding:2px 4px;pointer-events:none}
 .xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] .xt-team-finish-v238 strong{display:none}
 .xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] .xt-team-finish-v238 p{margin:0;font:9px/1.2 monospace}
-@media(max-height:520px){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-team-finish="playing"] [data-xt="skip-sequence"]{position:fixed;top:max(4px,env(safe-area-inset-top));bottom:auto;left:50%;transform:translateX(-50%);min-height:44px}}
+@media(max-height:520px){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"]:is([data-xt-team-finish="offered"],[data-xt-team-finish="playing"]) [data-xt="skip-sequence"]{position:fixed;top:max(4px,env(safe-area-inset-top));bottom:auto;left:50%;transform:translateX(-50%);min-height:44px}}
+@media(orientation:portrait){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"]:is([data-xt-team-finish="offered"],[data-xt-team-finish="playing"]) [data-xt="skip-sequence"]{top:auto;bottom:calc(var(--xt-tablet-dock,30px) + 54px)}}
 .xt-team-finish-actions-v238{display:flex;justify-content:center;gap:8px}.xt-team-finish-actions-v238 .button{min-height:44px;min-width:0;padding:6px 10px;font-size:9px;white-space:normal}
 .xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-free-verdict="true"] .xt-result{display:none}
 .xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="offered"] [data-xt="new-duel"],.xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] [data-xt="new-duel"]{display:none}

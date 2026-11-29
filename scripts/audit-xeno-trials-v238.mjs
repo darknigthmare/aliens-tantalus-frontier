@@ -83,7 +83,7 @@ export const XENO_TRIALS_SUCCESSORS_V238 = freeze({
   },
   "xeno-trials-v96.css": {
     "kind": "runtime",
-    "sha256": "0c840940c2b06a83aa3b88b1ae50f11891b682b6e7bd654bd924e4c38966a40a",
+    "sha256": "3d13fe00ffc417eb25c3b119f9d06a339386ed63d02dbb4ac53240729dd61364",
     "previousSha256": "d5469f0e665047f5406d3db95440e10ed62ee52d52d54307a1ffadfd985376a7"
   }
 });
