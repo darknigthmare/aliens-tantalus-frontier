@@ -1,6 +1,8 @@
 import { stableMissionHashV52 } from './mission-levels-v52.js';
 import { missionRegisterProfileV188, resolveMissionRegisterV188 } from './mission-register-v188.js';
 import { INSERTION_SAFE_ZONE_V188 } from './insertion-safe-zone-v188.js';
+import { ENEMIES } from './content-core-v50.js';
+import { CRAWLER_ID_V188, CRAWLER_CASTE_V188, crawlerCampaignAdmittedV188 } from './crawler-caste-v188.js';
 
 // Occasional bounded pressure in ordinary missions. Campaign controllers own
 // their own populations; no new canonical caste or dedicated artwork is claimed.
@@ -19,7 +21,10 @@ export const HORDE_DIRECTOR_V132 = Object.freeze({ schema: 132, firstWave: 45, f
  *   not wide castes, and the prowler cap of the hold applies as everywhere);
  * - written beats: a mission-level spawn armed by an event (the cargo decompression, the bridge ambush) closes its
  *   zone while it is pending and while it runs (its creatures awake, or less than `beatQuietSeconds` since it fired);
- *   no wave starts while a beat runs anywhere. Other `special-*` chapters are unchanged. */
+ *   no wave starts while a beat runs anywhere. Other `special-*` chapters are unchanged.
+ * - event: since the owner decision LD-4 of 2026-11-29 a story chapter always draws its horde event (`alwaysV188` in
+ *   the saved state); generic missions keep the V132 draw (no event in one mission out of five, by identity).
+ * - « Rampant » (LD-1 of 2026-11-29): every fifth creature of a wave, in Act I and in generic missions. */
 export const STORY_PRESSURE_CHAPTERS_V188 = Object.freeze(['special-narrative-qz17']);
 export const storyPressureChapterV188 = id => STORY_PRESSURE_CHAPTERS_V188.includes(String(id || ''));
 export const STORY_PRESSURE_V188 = Object.freeze({ schema: 188, safeRadius: INSERTION_SAFE_ZONE_V188.radius, holdMargin: 60, beatQuietSeconds: 20, retrySeconds: 2 });
@@ -65,10 +70,13 @@ export function hordeDirectorEligibleV132(options = {}, engine = null) {
       .some(method => engine?.[method]?.());
 }
 
-function initial(signature, identity, waveSize = HORDE_DIRECTOR_V132.waveSize) {
-  const token = stamp(signature, identity), hash = Number.parseInt(token, 16), firstWarningAt = 45 + hash % 36, eventSelected = hash % 5 !== 0;
-  // V188: a story chapter stores its smaller wave (register multiplier); a generic mission keeps the V132 shape.
-  return { schema: 132, ...(waveSize !== HORDE_DIRECTOR_V132.waveSize ? { waveSize } : {}), signature, identity: { ...identity }, stamp: token, elapsed: 0, firstWarningAt, eventSelected,
+function initial(signature, identity, waveSize = HORDE_DIRECTOR_V132.waveSize, always = false) {
+  const token = stamp(signature, identity), hash = Number.parseInt(token, 16), firstWarningAt = 45 + hash % 36;
+  // LD-4 (owner decision of 2026-11-29): a story chapter (Act I) always draws its horde event; a generic mission keeps
+  // the V132 draw (no event in one mission out of five, by identity).
+  const eventSelected = always || hash % 5 !== 0;
+  // V188: a story chapter stores its smaller wave (register multiplier) and its forced event; a generic mission keeps the V132 shape.
+  return { schema: 132, ...(waveSize !== HORDE_DIRECTOR_V132.waveSize ? { waveSize } : {}), ...(always ? { alwaysV188: true } : {}), signature, identity: { ...identity }, stamp: token, elapsed: 0, firstWarningAt, eventSelected,
     nextWave: firstWarningAt, phase: eventSelected ? 'waiting' : 'exhausted', wave: 0, waveEmitted: 0, emitted: 0,
     killed: 0, retired: 0, cancelled: 0, warningRemaining: 0, emissionClock: 0, impactCooldown: 0,
     entrances: [], actors: [], peakLive: 0, peakStored: 0, checks: 0, blocked: 0, impacts: 0, recycled: 0 };
@@ -89,7 +97,11 @@ export function validateHordeDirectorV132(raw, context = {}) {
     waveEmitted: [0, waveSize], warningRemaining: [0, limits.warning], emissionClock: [0, limits.emissionInterval], impactCooldown: [0, limits.impactInterval],
     peakLive: [0, limits.maxLive], peakStored: [0, limits.maxStored], checks: [0, 1e9], blocked: [0, 1e9], impacts: [0, 1e9], recycled: [0, limits.maxTotal] };
   if (!phaseNames.includes(raw.phase) || Object.entries(fields).some(([key, range]) => !finite(raw[key], ...range))
-    || raw.firstWarningAt !== 45 + Number.parseInt(raw.stamp, 16) % 36 || raw.eventSelected !== (Number.parseInt(raw.stamp, 16) % 5 !== 0)
+    || raw.firstWarningAt !== 45 + Number.parseInt(raw.stamp, 16) % 36
+    // LD-4: `alwaysV188` (story chapter) forces the event; never in a generic mission. A story save written before
+    // the decision (no field) keeps its own draw.
+    || raw.alwaysV188 !== undefined && (raw.alwaysV188 !== true || context.alwaysV188 === false)
+    || raw.eventSelected !== (raw.alwaysV188 === true || Number.parseInt(raw.stamp, 16) % 5 !== 0)
     || !raw.eventSelected && (raw.phase !== 'exhausted' || raw.emitted || raw.wave || raw.actors?.length)
     || ['wave', 'waveEmitted', 'emitted', 'killed', 'retired', 'cancelled', 'peakLive', 'peakStored', 'checks', 'blocked', 'impacts', 'recycled'].some(key => !Number.isInteger(raw[key]))
     || !Array.isArray(raw.entrances) || raw.entrances.length > 2 || new Set(raw.entrances).size !== raw.entrances.length
@@ -114,7 +126,8 @@ export function validateHordeDirectorV132(raw, context = {}) {
   for (const actor of raw.actors) {
     const id = new RegExp(`^horde-v132-${raw.stamp}-([1-9][0-9]?)$`).exec(actor?.id || '');
     const rear = actor?.rearEntry, entrance = entrances.get(rear?.entranceId);
-    if (!id || Number(id[1]) > raw.emitted || !limits.profiles.includes(actor.profileId)
+    // LD-1: the « Rampant » is a horde profile where admitted (the context's profile list decides).
+    if (!id || Number(id[1]) > raw.emitted || !limits.profiles.includes(actor.profileId) && actor.profileId !== CRAWLER_ID_V188
       || context.profiles && !context.profiles.includes(actor.profileId) || typeof actor.alive !== 'boolean'
       || actor.health !== (actor.alive ? 1 : 0) || !finite(actor.x, 0, bounds.width) || !finite(actor.y, 0, bounds.height)
       || !finite(actor.deathClock, 0, 1.2) || !finite(actor.groundY, 0, bounds.height)
@@ -184,6 +197,13 @@ export function withHordeDirectorV132(Base) {
       this.hordeProfilesV132 = new Map(list(this.v52EnemyCatalog || this.hordeOptionsV132.enemyCatalog)
         .filter(profile => HORDE_DIRECTOR_V132.profiles.includes(profile.id)).map(profile => [profile.id, profile]));
       if (!this.hordeProfilesV132.size) { this.hordeDirectorReasonV132 = 'no-admitted-profile'; return false; }
+      // LD-1 (2026-11-29): the « Rampant » comes as every fifth creature in a generic mission and in Act I. It is never
+      // in the weighted selection: its profile is the content catalogue's own entry.
+      const campaign = this.hordeOptionsV132?.campaign || this.campaign;
+      if (crawlerCampaignAdmittedV188(campaign) || CRAWLER_CASTE_V188.admission.hordeStoryChapters.includes(String(campaign?.id || ''))) {
+        const crawler = ENEMIES.find(profile => profile.id === CRAWLER_ID_V188);
+        if (crawler) this.hordeProfilesV132.set(crawler.id, crawler);
+      }
       this.hordeTemplatesV132 = Object.fromEntries([...this.hordeProfilesV132].map(([id, profile]) => [id, this.createEnemy(profile, 1320, 0, 0)]));
       this.hordeBodiesV132 = Object.fromEntries(Object.entries(this.hordeTemplatesV132).map(([id, body]) => [id, { w: body.w, h: body.h }]));
       this.rearEntrancesV130 ||= [];
@@ -197,7 +217,7 @@ export function withHordeDirectorV132(Base) {
       }
       if (!this.rearEntrancesV130.length) { this.hordeDirectorReasonV132 = 'no-physical-entrance'; return false; }
       if (this.hordeDirectorV132?.signature === plan.signature) return true;
-      this.hordeDirectorV132 = initial(plan.signature, this.resumeIdentity, this.hordeWaveSizeV188()); this.hordeDirectorReasonV132 = null;
+      this.hordeDirectorV132 = initial(plan.signature, this.resumeIdentity, this.hordeWaveSizeV188(), this.storyPressureActiveV188()); this.hordeDirectorReasonV132 = null;
       return true;
     }
     hordeWaveSizeV188() { return hordeWaveSizeV188(this.hordeOptionsV132?.campaign || this.campaign); }
@@ -224,7 +244,7 @@ export function withHordeDirectorV132(Base) {
     hordeContextV132(raw) {
       return { signature: this.missionLevelRuntime?.signature, identity: this.resumeIdentity,
         entrances: this.rearEntrancesForTacticsV130?.() || [], profiles: [...(this.hordeProfilesV132?.keys() || [])],
-        bounds: this.missionLevelBounds, bodies: this.hordeBodiesV132, waveSize: this.hordeWaveSizeV188(), ...(raw ? { enemies: raw.enemies, drops: raw.drops } : {}) };
+        bounds: this.missionLevelBounds, bodies: this.hordeBodiesV132, waveSize: this.hordeWaveSizeV188(), alwaysV188: this.storyPressureActiveV188(), ...(raw ? { enemies: raw.enemies, drops: raw.drops } : {}) };
     }
     selectHordeEntrancesV132() {
       const state = this.hordeDirectorV132;
@@ -279,10 +299,13 @@ export function withHordeDirectorV132(Base) {
       if (state.emitted >= limits.maxTotal || this.enemies.filter(enemy => own(enemy) && enemy.alive).length >= limits.maxLive
         || live >= limits.maxGlobalLive || this.enemies.length >= limits.maxStored) { state.blocked++; return false; }
       const entrances = state.entrances.map(id => this.rearEntrancesForTacticsV130().find(entry => entry.id === id)).filter(Boolean);
-      const sources = [...this.hordeProfilesV132.keys()];
+      // The V132 rotation over its own profiles; an admitted crawler takes every fifth place (LD-1).
+      const sources = [...this.hordeProfilesV132.keys()].filter(id => id !== CRAWLER_ID_V188);
       const entrance = entrances[state.waveEmitted % Math.max(1, entrances.length)];
       if (!entrance) { state.blocked++; return false; }
-      const profileId = [...sources.slice(state.emitted % sources.length), ...sources.slice(0, state.emitted % sources.length)].find(id => {
+      const crawlerTurn = this.hordeProfilesV132.has(CRAWLER_ID_V188) && (state.emitted + 1) % CRAWLER_CASTE_V188.admission.hordeEvery === 0;
+      const order = [...(crawlerTurn ? [CRAWLER_ID_V188] : []), ...sources.slice(state.emitted % sources.length), ...sources.slice(0, state.emitted % sources.length)];
+      const profileId = order.find(id => {
         return this.rearThresholdValidV130(this.hordeTemplatesV132[id], entrance, { occupied: true });
       });
       if (!profileId) { state.blocked++; return false; }
@@ -385,7 +408,7 @@ export function withHordeDirectorV132(Base) {
         const previousEnemies = this.enemies;
         this.enemies = this.enemies.filter(enemy => !own(enemy));
         const result = super.applyResumeState(raw);
-        if (result?.applied) { this.hordeDirectorV132 = initial(this.missionLevelRuntime.signature, this.resumeIdentity, this.hordeWaveSizeV188());
+        if (result?.applied) { this.hordeDirectorV132 = initial(this.missionLevelRuntime.signature, this.resumeIdentity, this.hordeWaveSizeV188(), this.storyPressureActiveV188());
           this.hordeDirectorV132.nextWave = Math.max(this.hordeDirectorV132.firstWarningAt, (Number(raw.mission?.elapsed) || 0) + 10);
           this.hordeDirectorV132.elapsed = Math.min(HORDE_DIRECTOR_V132.duration, Number(raw.mission?.elapsed) || 0);
           if (this.hordeDirectorV132.elapsed === HORDE_DIRECTOR_V132.duration) this.hordeDirectorV132.phase = 'exhausted';

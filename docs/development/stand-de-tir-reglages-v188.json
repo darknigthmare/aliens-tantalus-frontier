@@ -10336,11 +10336,12 @@
      "magazine": 99,
      "reload": 1.45,
      "penetration": 10,
-     "price": 540
+     "price": 590
     },
     "price": {
      "before": 850,
-     "after": 540
+     "lotD": 540,
+     "after": 590
     },
     "before": {
      "distanceM": 5,
@@ -10403,11 +10404,12 @@
      "magazine": 18,
      "reload": 1.5,
      "penetration": 29,
-     "price": 750
+     "price": 800
     },
     "price": {
      "before": 850,
-     "after": 750
+     "lotD": 750,
+     "after": 800
     },
     "before": {
      "distanceM": 5,
@@ -10470,11 +10472,12 @@
      "magazine": 35,
      "reload": 2.2,
      "penetration": 48,
-     "price": 1030
+     "price": 1110
     },
     "price": {
      "before": 1120,
-     "after": 1030
+     "lotD": 1030,
+     "after": 1110
     },
     "before": {
      "distanceM": 5,
@@ -10537,11 +10540,12 @@
      "magazine": 52,
      "reload": 2.9000000000000004,
      "penetration": 67,
-     "price": 860
+     "price": 920
     },
     "price": {
      "before": 740,
-     "after": 860
+     "lotD": 860,
+     "after": 920
     },
     "before": {
      "distanceM": 5,
@@ -10604,11 +10608,12 @@
      "magazine": 69,
      "reload": 0.8,
      "penetration": 86,
-     "price": 1120
+     "price": 1200
     },
     "price": {
      "before": 840,
-     "after": 1120
+     "lotD": 1120,
+     "after": 1200
     },
     "before": {
      "distanceM": 5,
@@ -10671,11 +10676,12 @@
      "magazine": 86,
      "reload": 1.5,
      "penetration": 10,
-     "price": 840
+     "price": 900
     },
     "price": {
      "before": 440,
-     "after": 840
+     "lotD": 840,
+     "after": 900
     },
     "before": {
      "distanceM": 2,
@@ -10738,11 +10744,12 @@
      "magazine": 4,
      "reload": 2.2,
      "penetration": 29,
-     "price": 880
+     "price": 930
     },
     "price": {
      "before": 980,
-     "after": 880
+     "lotD": 880,
+     "after": 930
     },
     "before": {
      "distanceM": 5,
@@ -10805,11 +10812,12 @@
      "magazine": 21,
      "reload": 2.9000000000000004,
      "penetration": 48,
-     "price": 920
+     "price": 990
     },
     "price": {
      "before": 810,
-     "after": 920
+     "lotD": 920,
+     "after": 990
     },
     "before": {
      "distanceM": 5,
@@ -10872,11 +10880,12 @@
      "magazine": 38,
      "reload": 0.8,
      "penetration": 67,
-     "price": 1090
+     "price": 1170
     },
     "price": {
      "before": 960,
-     "after": 1090
+     "lotD": 1090,
+     "after": 1170
     },
     "before": {
      "distanceM": 5,
@@ -10939,11 +10948,12 @@
      "magazine": 55,
      "reload": 1.5,
      "penetration": 86,
-     "price": 2040
+     "price": 2170
     },
     "price": {
      "before": 1940,
-     "after": 2040
+     "lotD": 2040,
+     "after": 2170
     },
     "before": {
      "distanceM": 5,
@@ -11006,11 +11016,12 @@
      "magazine": 72,
      "reload": 2.2,
      "penetration": 10,
-     "price": 1700
+     "price": 1800
     },
     "price": {
      "before": 1610,
-     "after": 1700
+     "lotD": 1700,
+     "after": 1800
     },
     "before": {
      "distanceM": 5,
@@ -11073,11 +11084,12 @@
      "magazine": 89,
      "reload": 2.9000000000000004,
      "penetration": 29,
-     "price": 2340
+     "price": 2480
     },
     "price": {
      "before": 2220,
-     "after": 2340
+     "lotD": 2340,
+     "after": 2480
     },
     "before": {
      "distanceM": 5,
@@ -11140,11 +11152,12 @@
      "magazine": 7,
      "reload": 0.8,
      "penetration": 48,
-     "price": 1110
+     "price": 1190
     },
     "price": {
      "before": 1350,
-     "after": 1110
+     "lotD": 1110,
+     "after": 1190
     },
     "before": {
      "distanceM": 5,
@@ -11207,11 +11220,12 @@
      "magazine": 24,
      "reload": 1.5,
      "penetration": 67,
-     "price": 1080
+     "price": 1150
     },
     "price": {
      "before": 690,
-     "after": 1080
+     "lotD": 1080,
+     "after": 1150
     },
     "before": {
      "distanceM": 5,
@@ -11274,11 +11288,12 @@
      "magazine": 41,
      "reload": 2.2,
      "penetration": 86,
-     "price": 980
+     "price": 1060
     },
     "price": {
      "before": 780,
-     "after": 980
+     "lotD": 980,
+     "after": 1060
     },
     "before": {
      "distanceM": 5,
@@ -11341,11 +11356,12 @@
      "magazine": 58,
      "reload": 2.9000000000000004,
      "penetration": 10,
-     "price": 550
+     "price": 580
     },
     "price": {
      "before": 570,
-     "after": 550
+     "lotD": 550,
+     "after": 580
     },
     "before": {
      "distanceM": 5,
@@ -11408,11 +11424,12 @@
      "magazine": 75,
      "reload": 0.8,
      "penetration": 29,
-     "price": 780
+     "price": 830
     },
     "price": {
      "before": 770,
-     "after": 780
+     "lotD": 780,
+     "after": 830
     },
     "before": {
      "distanceM": 5,
@@ -11475,11 +11492,12 @@
      "magazine": 92,
      "reload": 1.5,
      "penetration": 48,
-     "price": 1350
+     "price": 1460
     },
     "price": {
      "before": 1390,
-     "after": 1350
+     "lotD": 1350,
+     "after": 1460
     },
     "before": {
      "distanceM": 5,
@@ -11542,11 +11560,12 @@
      "magazine": 10,
      "reload": 2.2,
      "penetration": 67,
-     "price": 860
+     "price": 930
     },
     "price": {
      "before": 1110,
-     "after": 860
+     "lotD": 860,
+     "after": 930
     },
     "before": {
      "distanceM": 5,
@@ -11609,11 +11628,12 @@
      "magazine": 27,
      "reload": 2.9000000000000004,
      "penetration": 86,
-     "price": 790
+     "price": 860
     },
     "price": {
      "before": 1160,
-     "after": 790
+     "lotD": 790,
+     "after": 860
     },
     "before": {
      "distanceM": 5,
@@ -11676,11 +11696,12 @@
      "magazine": 44,
      "reload": 0.8,
      "penetration": 10,
-     "price": 500
+     "price": 540
     },
     "price": {
      "before": 660,
-     "after": 500
+     "lotD": 500,
+     "after": 540
     },
     "before": {
      "distanceM": 5,
@@ -11743,11 +11764,12 @@
      "magazine": 61,
      "reload": 1.5,
      "penetration": 29,
-     "price": 820
+     "price": 880
     },
     "price": {
      "before": 650,
-     "after": 820
+     "lotD": 820,
+     "after": 880
     },
     "before": {
      "distanceM": 5,
@@ -11810,11 +11832,12 @@
      "magazine": 78,
      "reload": 2.2,
      "penetration": 48,
-     "price": 1340
+     "price": 1450
     },
     "price": {
      "before": 1380,
-     "after": 1340
+     "lotD": 1340,
+     "after": 1450
     },
     "before": {
      "distanceM": 5,
@@ -11877,11 +11900,12 @@
      "magazine": 95,
      "reload": 2.9000000000000004,
      "penetration": 67,
-     "price": 1060
+     "price": 1140
     },
     "price": {
      "before": 900,
-     "after": 1060
+     "lotD": 1060,
+     "after": 1140
     },
     "before": {
      "distanceM": 5,
@@ -11944,11 +11968,12 @@
      "magazine": 13,
      "reload": 0.8,
      "penetration": 86,
-     "price": 840
+     "price": 910
     },
     "price": {
      "before": 950,
-     "after": 840
+     "lotD": 840,
+     "after": 910
     },
     "before": {
      "distanceM": 5,
@@ -12011,11 +12036,12 @@
      "magazine": 30,
      "reload": 1.5,
      "penetration": 10,
-     "price": 580
+     "price": 620
     },
     "price": {
      "before": 730,
-     "after": 580
+     "lotD": 580,
+     "after": 620
     },
     "before": {
      "distanceM": 1,
@@ -12078,11 +12104,12 @@
      "magazine": 47,
      "reload": 2.2,
      "penetration": 29,
-     "price": 690
+     "price": 750
     },
     "price": {
      "before": 840,
-     "after": 690
+     "lotD": 690,
+     "after": 750
     },
     "before": {
      "distanceM": 1,
@@ -12145,11 +12172,12 @@
      "magazine": 64,
      "reload": 2.9000000000000004,
      "penetration": 48,
-     "price": 1400
+     "price": 1500
     },
     "price": {
      "before": 1420,
-     "after": 1400
+     "lotD": 1400,
+     "after": 1500
     },
     "before": {
      "distanceM": 1,
@@ -12212,11 +12240,12 @@
      "magazine": 81,
      "reload": 0.8,
      "penetration": 67,
-     "price": 980
+     "price": 1060
     },
     "price": {
      "before": 1150,
-     "after": 980
+     "lotD": 980,
+     "after": 1060
     },
     "before": {
      "distanceM": 1,
@@ -12279,11 +12308,12 @@
      "magazine": 98,
      "reload": 1.5,
      "penetration": 86,
-     "price": 1440
+     "price": 1550
     },
     "price": {
      "before": 1150,
-     "after": 1440
+     "lotD": 1440,
+     "after": 1550
     },
     "before": {
      "distanceM": 1,
@@ -12346,11 +12376,12 @@
      "magazine": 16,
      "reload": 2.2,
      "penetration": 10,
-     "price": 590
+     "price": 630
     },
     "price": {
      "before": 560,
-     "after": 590
+     "lotD": 590,
+     "after": 630
     },
     "before": {
      "distanceM": 1,
@@ -12413,11 +12444,12 @@
      "magazine": 33,
      "reload": 2.9000000000000004,
      "penetration": 29,
-     "price": 880
+     "price": 940
     },
     "price": {
      "before": 740,
-     "after": 880
+     "lotD": 880,
+     "after": 940
     },
     "before": {
      "distanceM": 1,
@@ -12480,11 +12512,12 @@
      "magazine": 50,
      "reload": 0.8,
      "penetration": 48,
-     "price": 1570
+     "price": 1670
     },
     "price": {
      "before": 1130,
-     "after": 1570
+     "lotD": 1570,
+     "after": 1670
     },
     "before": {
      "distanceM": 1,
@@ -12547,11 +12580,12 @@
      "magazine": 67,
      "reload": 1.5,
      "penetration": 67,
-     "price": 1250
+     "price": 1330
     },
     "price": {
      "before": 930,
-     "after": 1250
+     "lotD": 1250,
+     "after": 1330
     },
     "before": {
      "distanceM": 5,
@@ -12614,11 +12648,12 @@
      "magazine": 84,
      "reload": 2.2,
      "penetration": 86,
-     "price": 1370
+     "price": 1470
     },
     "price": {
      "before": 1270,
-     "after": 1370
+     "lotD": 1370,
+     "after": 1470
     },
     "before": {
      "distanceM": 5,
@@ -12681,11 +12716,12 @@
      "magazine": 2,
      "reload": 2.9000000000000004,
      "penetration": 10,
-     "price": 680
+     "price": 720
     },
     "price": {
      "before": 570,
-     "after": 680
+     "lotD": 680,
+     "after": 720
     },
     "before": {
      "distanceM": 5,
@@ -12748,11 +12784,12 @@
      "magazine": 19,
      "reload": 0.8,
      "penetration": 29,
-     "price": 650
+     "price": 690
     },
     "price": {
      "before": 480,
-     "after": 650
+     "lotD": 650,
+     "after": 690
     },
     "before": {
      "distanceM": 5,
@@ -12815,11 +12852,12 @@
      "magazine": 36,
      "reload": 1.5,
      "penetration": 48,
-     "price": 1280
+     "price": 1360
     },
     "price": {
      "before": 990,
-     "after": 1280
+     "lotD": 1280,
+     "after": 1360
     },
     "before": {
      "distanceM": 5,
@@ -12882,11 +12920,12 @@
      "magazine": 53,
      "reload": 2.2,
      "penetration": 67,
-     "price": 1160
+     "price": 1250
     },
     "price": {
      "before": 1070,
-     "after": 1160
+     "lotD": 1160,
+     "after": 1250
     },
     "before": {
      "distanceM": 5,
@@ -12949,11 +12988,12 @@
      "magazine": 70,
      "reload": 2.9000000000000004,
      "penetration": 86,
-     "price": 920
+     "price": 990
     },
     "price": {
      "before": 910,
-     "after": 920
+     "lotD": 920,
+     "after": 990
     },
     "before": {
      "distanceM": 5,
@@ -13016,11 +13056,12 @@
      "magazine": 99,
      "reload": 1.45,
      "penetration": 10,
-     "price": 550
+     "price": 640
     },
     "price": {
      "before": 860,
-     "after": 550
+     "lotD": 550,
+     "after": 640
     },
     "before": {
      "distanceM": 5,
@@ -13083,11 +13124,12 @@
      "magazine": 18,
      "reload": 1.5,
      "penetration": 29,
-     "price": 770
+     "price": 870
     },
     "price": {
      "before": 990,
-     "after": 770
+     "lotD": 770,
+     "after": 870
     },
     "before": {
      "distanceM": 5,
@@ -13150,11 +13192,12 @@
      "magazine": 35,
      "reload": 2.2,
      "penetration": 48,
-     "price": 1060
+     "price": 1210
     },
     "price": {
      "before": 860,
-     "after": 1060
+     "lotD": 1060,
+     "after": 1210
     },
     "before": {
      "distanceM": 5,
@@ -13217,11 +13260,12 @@
      "magazine": 52,
      "reload": 2.9000000000000004,
      "penetration": 67,
-     "price": 880
+     "price": 1010
     },
     "price": {
      "before": 970,
-     "after": 880
+     "lotD": 880,
+     "after": 1010
     },
     "before": {
      "distanceM": 5,
@@ -13284,11 +13328,12 @@
      "magazine": 69,
      "reload": 0.8,
      "penetration": 86,
-     "price": 1140
+     "price": 1310
     },
     "price": {
      "before": 870,
-     "after": 1140
+     "lotD": 1140,
+     "after": 1310
     },
     "before": {
      "distanceM": 5,
@@ -13351,11 +13396,12 @@
      "magazine": 86,
      "reload": 1.5,
      "penetration": 10,
-     "price": 870
+     "price": 980
     },
     "price": {
      "before": 500,
-     "after": 870
+     "lotD": 870,
+     "after": 980
     },
     "before": {
      "distanceM": 2,
@@ -13418,11 +13464,12 @@
      "magazine": 4,
      "reload": 2.2,
      "penetration": 29,
-     "price": 910
+     "price": 1020
     },
     "price": {
      "before": 680,
-     "after": 910
+     "lotD": 910,
+     "after": 1020
     },
     "before": {
      "distanceM": 5,
@@ -13485,11 +13532,12 @@
      "magazine": 21,
      "reload": 2.9000000000000004,
      "penetration": 48,
-     "price": 940
+     "price": 1080
     },
     "price": {
      "before": 1190,
-     "after": 940
+     "lotD": 940,
+     "after": 1080
     },
     "before": {
      "distanceM": 5,
@@ -13552,11 +13600,12 @@
      "magazine": 38,
      "reload": 0.8,
      "penetration": 67,
-     "price": 1120
+     "price": 1280
     },
     "price": {
      "before": 1050,
-     "after": 1120
+     "lotD": 1120,
+     "after": 1280
     },
     "before": {
      "distanceM": 5,
@@ -13619,11 +13668,12 @@
      "magazine": 55,
      "reload": 1.5,
      "penetration": 86,
-     "price": 2110
+     "price": 2360
     },
     "price": {
      "before": 1910,
-     "after": 2110
+     "lotD": 2110,
+     "after": 2360
     },
     "before": {
      "distanceM": 5,
@@ -13686,11 +13736,12 @@
      "magazine": 72,
      "reload": 2.2,
      "penetration": 10,
-     "price": 1770
+     "price": 1970
     },
     "price": {
      "before": 1590,
-     "after": 1770
+     "lotD": 1770,
+     "after": 1970
     },
     "before": {
      "distanceM": 5,
@@ -13753,11 +13804,12 @@
      "magazine": 89,
      "reload": 2.9000000000000004,
      "penetration": 29,
-     "price": 2430
+     "price": 2710
     },
     "price": {
      "before": 2190,
-     "after": 2430
+     "lotD": 2430,
+     "after": 2710
     },
     "before": {
      "distanceM": 5,
@@ -13820,11 +13872,12 @@
      "magazine": 7,
      "reload": 0.8,
      "penetration": 48,
-     "price": 1150
+     "price": 1300
     },
     "price": {
      "before": 1070,
-     "after": 1150
+     "lotD": 1150,
+     "after": 1300
     },
     "before": {
      "distanceM": 5,
@@ -13887,11 +13940,12 @@
      "magazine": 24,
      "reload": 1.5,
      "penetration": 67,
-     "price": 1110
+     "price": 1260
     },
     "price": {
      "before": 1150,
-     "after": 1110
+     "lotD": 1110,
+     "after": 1260
     },
     "before": {
      "distanceM": 5,
@@ -13954,11 +14008,12 @@
      "magazine": 41,
      "reload": 2.2,
      "penetration": 86,
-     "price": 1000
+     "price": 1150
     },
     "price": {
      "before": 980,
-     "after": 1000
+     "lotD": 1000,
+     "after": 1150
     },
     "before": {
      "distanceM": 5,
@@ -14021,11 +14076,12 @@
      "magazine": 58,
      "reload": 2.9000000000000004,
      "penetration": 10,
-     "price": 550
+     "price": 640
     },
     "price": {
      "before": 520,
-     "after": 550
+     "lotD": 550,
+     "after": 640
     },
     "before": {
      "distanceM": 5,
@@ -14088,11 +14144,12 @@
      "magazine": 75,
      "reload": 0.8,
      "penetration": 29,
-     "price": 790
+     "price": 910
     },
     "price": {
      "before": 1070,
-     "after": 790
+     "lotD": 790,
+     "after": 910
     },
     "before": {
      "distanceM": 5,
@@ -14155,11 +14212,12 @@
      "magazine": 92,
      "reload": 1.5,
      "penetration": 48,
-     "price": 1390
+     "price": 1590
     },
     "price": {
      "before": 1560,
-     "after": 1390
+     "lotD": 1390,
+     "after": 1590
     },
     "before": {
      "distanceM": 5,
@@ -14222,11 +14280,12 @@
      "magazine": 10,
      "reload": 2.2,
      "penetration": 67,
-     "price": 890
+     "price": 1010
     },
     "price": {
      "before": 820,
-     "after": 890
+     "lotD": 890,
+     "after": 1010
     },
     "before": {
      "distanceM": 5,
@@ -14289,11 +14348,12 @@
      "magazine": 27,
      "reload": 2.9000000000000004,
      "penetration": 86,
-     "price": 810
+     "price": 940
     },
     "price": {
      "before": 770,
-     "after": 810
+     "lotD": 810,
+     "after": 940
     },
     "before": {
      "distanceM": 5,
@@ -14356,11 +14416,12 @@
      "magazine": 44,
      "reload": 0.8,
      "penetration": 10,
-     "price": 520
+     "price": 590
     },
     "price": {
      "before": 720,
-     "after": 520
+     "lotD": 520,
+     "after": 590
     },
     "before": {
      "distanceM": 5,
@@ -14423,11 +14484,12 @@
      "magazine": 61,
      "reload": 1.5,
      "penetration": 29,
-     "price": 840
+     "price": 960
     },
     "price": {
      "before": 1040,
-     "after": 840
+     "lotD": 840,
+     "after": 960
     },
     "before": {
      "distanceM": 5,
@@ -14490,11 +14552,12 @@
      "magazine": 78,
      "reload": 2.2,
      "penetration": 48,
-     "price": 1380
+     "price": 1580
     },
     "price": {
      "before": 1330,
-     "after": 1380
+     "lotD": 1380,
+     "after": 1580
     },
     "before": {
      "distanceM": 5,
@@ -14557,11 +14620,12 @@
      "magazine": 95,
      "reload": 2.9000000000000004,
      "penetration": 67,
-     "price": 1080
+     "price": 1250
     },
     "price": {
      "before": 860,
-     "after": 1080
+     "lotD": 1080,
+     "after": 1250
     },
     "before": {
      "distanceM": 5,
@@ -14624,11 +14688,12 @@
      "magazine": 13,
      "reload": 0.8,
      "penetration": 86,
-     "price": 860
+     "price": 990
     },
     "price": {
      "before": 960,
-     "after": 860
+     "lotD": 860,
+     "after": 990
     },
     "before": {
      "distanceM": 5,
@@ -14691,11 +14756,12 @@
      "magazine": 30,
      "reload": 1.5,
      "penetration": 10,
-     "price": 590
+     "price": 670
     },
     "price": {
      "before": 310,
-     "after": 590
+     "lotD": 590,
+     "after": 670
     },
     "before": {
      "distanceM": 1,
@@ -14758,11 +14824,12 @@
      "magazine": 47,
      "reload": 2.2,
      "penetration": 29,
-     "price": 710
+     "price": 810
     },
     "price": {
      "before": 980,
-     "after": 710
+     "lotD": 710,
+     "after": 810
     },
     "before": {
      "distanceM": 1,
@@ -14825,11 +14892,12 @@
      "magazine": 64,
      "reload": 2.9000000000000004,
      "penetration": 48,
-     "price": 1440
+     "price": 1640
     },
     "price": {
      "before": 1400,
-     "after": 1440
+     "lotD": 1440,
+     "after": 1640
     },
     "before": {
      "distanceM": 1,
@@ -14892,11 +14960,12 @@
      "magazine": 81,
      "reload": 0.8,
      "penetration": 67,
-     "price": 1000
+     "price": 1150
     },
     "price": {
      "before": 1130,
-     "after": 1000
+     "lotD": 1000,
+     "after": 1150
     },
     "before": {
      "distanceM": 1,
@@ -14959,11 +15028,12 @@
      "magazine": 98,
      "reload": 1.5,
      "penetration": 86,
-     "price": 1480
+     "price": 1690
     },
     "price": {
      "before": 1100,
-     "after": 1480
+     "lotD": 1480,
+     "after": 1690
     },
     "before": {
      "distanceM": 1,
@@ -15026,11 +15096,12 @@
      "magazine": 16,
      "reload": 2.2,
      "penetration": 10,
-     "price": 610
+     "price": 690
     },
     "price": {
      "before": 810,
-     "after": 610
+     "lotD": 610,
+     "after": 690
     },
     "before": {
      "distanceM": 1,
@@ -15093,11 +15164,12 @@
      "magazine": 33,
      "reload": 2.9000000000000004,
      "penetration": 29,
-     "price": 900
+     "price": 1020
     },
     "price": {
      "before": 740,
-     "after": 900
+     "lotD": 900,
+     "after": 1020
     },
     "before": {
      "distanceM": 1,
@@ -15160,11 +15232,12 @@
      "magazine": 50,
      "reload": 0.8,
      "penetration": 48,
-     "price": 1610
+     "price": 1830
     },
     "price": {
      "before": 1250,
-     "after": 1610
+     "lotD": 1610,
+     "after": 1830
     },
     "before": {
      "distanceM": 1,
@@ -15227,11 +15300,12 @@
      "magazine": 67,
      "reload": 1.5,
      "penetration": 67,
-     "price": 1230
+     "price": 1460
     },
     "price": {
      "before": 1180,
-     "after": 1230
+     "lotD": 1230,
+     "after": 1460
     },
     "before": {
      "distanceM": 5,
@@ -15294,11 +15368,12 @@
      "magazine": 84,
      "reload": 2.2,
      "penetration": 86,
-     "price": 1400
+     "price": 1600
     },
     "price": {
      "before": 1030,
-     "after": 1400
+     "lotD": 1400,
+     "after": 1600
     },
     "before": {
      "distanceM": 5,
@@ -15361,11 +15436,12 @@
      "magazine": 2,
      "reload": 2.9000000000000004,
      "penetration": 10,
-     "price": 710
+     "price": 790
     },
     "price": {
      "before": 850,
-     "after": 710
+     "lotD": 710,
+     "after": 790
     },
     "before": {
      "distanceM": 5,
@@ -15428,11 +15504,12 @@
      "magazine": 19,
      "reload": 0.8,
      "penetration": 29,
-     "price": 660
+     "price": 760
     },
     "price": {
      "before": 900,
-     "after": 660
+     "lotD": 660,
+     "after": 760
     },
     "before": {
      "distanceM": 5,
@@ -15495,11 +15572,12 @@
      "magazine": 36,
      "reload": 1.5,
      "penetration": 48,
-     "price": 1300
+     "price": 1480
     },
     "price": {
      "before": 1140,
-     "after": 1300
+     "lotD": 1300,
+     "after": 1480
     },
     "before": {
      "distanceM": 5,
@@ -15562,11 +15640,12 @@
      "magazine": 53,
      "reload": 2.2,
      "penetration": 67,
-     "price": 1170
+     "price": 1360
     },
     "price": {
      "before": 900,
-     "after": 1170
+     "lotD": 1170,
+     "after": 1360
     },
     "before": {
      "distanceM": 5,
@@ -15629,11 +15708,12 @@
      "magazine": 70,
      "reload": 2.9000000000000004,
      "penetration": 86,
-     "price": 930
+     "price": 1080
     },
     "price": {
      "before": 920,
-     "after": 930
+     "lotD": 930,
+     "after": 1080
     },
     "before": {
      "distanceM": 5,
@@ -15696,11 +15776,12 @@
      "magazine": 99,
      "reload": 1.45,
      "penetration": 10,
-     "price": 560
+     "price": 690
     },
     "price": {
      "before": 740,
-     "after": 560
+     "lotD": 560,
+     "after": 690
     },
     "before": {
      "distanceM": 5,
@@ -15763,11 +15844,12 @@
      "magazine": 18,
      "reload": 1.5,
      "penetration": 29,
-     "price": 780
+     "price": 940
     },
     "price": {
      "before": 740,
-     "after": 780
+     "lotD": 780,
+     "after": 940
     },
     "before": {
      "distanceM": 5,
@@ -15830,11 +15912,12 @@
      "magazine": 35,
      "reload": 2.2,
      "penetration": 48,
-     "price": 1070
+     "price": 1310
     },
     "price": {
      "before": 1470,
-     "after": 1070
+     "lotD": 1070,
+     "after": 1310
     },
     "before": {
      "distanceM": 5,
@@ -15897,11 +15980,12 @@
      "magazine": 52,
      "reload": 2.9000000000000004,
      "penetration": 67,
-     "price": 880
+     "price": 1090
     },
     "price": {
      "before": 800,
-     "after": 880
+     "lotD": 880,
+     "after": 1090
     },
     "before": {
      "distanceM": 5,
@@ -15964,11 +16048,12 @@
      "magazine": 69,
      "reload": 0.8,
      "penetration": 86,
-     "price": 1160
+     "price": 1420
     },
     "price": {
      "before": 1170,
-     "after": 1160
+     "lotD": 1160,
+     "after": 1420
     },
     "before": {
      "distanceM": 5,
@@ -16031,11 +16116,12 @@
      "magazine": 86,
      "reload": 1.5,
      "penetration": 10,
-     "price": 890
+     "price": 1060
     },
     "price": {
      "before": 470,
-     "after": 890
+     "lotD": 890,
+     "after": 1060
     },
     "before": {
      "distanceM": 2,
@@ -16098,11 +16184,12 @@
      "magazine": 4,
      "reload": 2.2,
      "penetration": 29,
-     "price": 940
+     "price": 1100
     },
     "price": {
      "before": 940,
-     "after": 940
+     "lotD": 940,
+     "after": 1100
     },
     "before": {
      "distanceM": 5,
@@ -16165,11 +16252,12 @@
      "magazine": 21,
      "reload": 2.9000000000000004,
      "penetration": 48,
-     "price": 960
+     "price": 1170
     },
     "price": {
      "before": 1160,
-     "after": 960
+     "lotD": 960,
+     "after": 1170
     },
     "before": {
      "distanceM": 5,
@@ -16232,11 +16320,12 @@
      "magazine": 38,
      "reload": 0.8,
      "penetration": 67,
-     "price": 1150
+     "price": 1380
     },
     "price": {
      "before": 1180,
-     "after": 1150
+     "lotD": 1150,
+     "after": 1380
     },
     "before": {
      "distanceM": 5,
@@ -16299,11 +16388,12 @@
      "magazine": 55,
      "reload": 1.5,
      "penetration": 86,
-     "price": 2180
+     "price": 2560
     },
     "price": {
      "before": 1880,
-     "after": 2180
+     "lotD": 2180,
+     "after": 2560
     },
     "before": {
      "distanceM": 5,
@@ -16366,11 +16456,12 @@
      "magazine": 72,
      "reload": 2.2,
      "penetration": 10,
-     "price": 1840
+     "price": 2130
     },
     "price": {
      "before": 1560,
-     "after": 1840
+     "lotD": 1840,
+     "after": 2130
     },
     "before": {
      "distanceM": 5,
@@ -16433,11 +16524,12 @@
      "magazine": 89,
      "reload": 2.9000000000000004,
      "penetration": 29,
-     "price": 2520
+     "price": 2930
     },
     "price": {
      "before": 2160,
-     "after": 2520
+     "lotD": 2520,
+     "after": 2930
     },
     "before": {
      "distanceM": 5,
@@ -16500,11 +16592,12 @@
      "magazine": 7,
      "reload": 0.8,
      "penetration": 48,
-     "price": 1170
+     "price": 1410
     },
     "price": {
      "before": 1040,
-     "after": 1170
+     "lotD": 1170,
+     "after": 1410
     },
     "before": {
      "distanceM": 5,
@@ -16567,11 +16660,12 @@
      "magazine": 24,
      "reload": 1.5,
      "penetration": 67,
-     "price": 1140
+     "price": 1360
     },
     "price": {
      "before": 910,
-     "after": 1140
+     "lotD": 1140,
+     "after": 1360
     },
     "before": {
      "distanceM": 5,
@@ -16634,11 +16728,12 @@
      "magazine": 41,
      "reload": 2.2,
      "penetration": 86,
-     "price": 1030
+     "price": 1250
     },
     "price": {
      "before": 890,
-     "after": 1030
+     "lotD": 1030,
+     "after": 1250
     },
     "before": {
      "distanceM": 5,
@@ -16701,11 +16796,12 @@
      "magazine": 58,
      "reload": 2.9000000000000004,
      "penetration": 10,
-     "price": 570
+     "price": 690
     },
     "price": {
      "before": 340,
-     "after": 570
+     "lotD": 570,
+     "after": 690
     },
     "before": {
      "distanceM": 5,
@@ -16768,11 +16864,12 @@
      "magazine": 75,
      "reload": 0.8,
      "penetration": 29,
-     "price": 790
+     "price": 980
     },
     "price": {
      "before": 990,
-     "after": 790
+     "lotD": 790,
+     "after": 980
     },
     "before": {
      "distanceM": 5,
@@ -16835,11 +16932,12 @@
      "magazine": 92,
      "reload": 1.5,
      "penetration": 48,
-     "price": 1410
+     "price": 1720
     },
     "price": {
      "before": 1530,
-     "after": 1410
+     "lotD": 1410,
+     "after": 1720
     },
     "before": {
      "distanceM": 5,
@@ -16902,11 +17000,12 @@
      "magazine": 10,
      "reload": 2.2,
      "penetration": 67,
-     "price": 910
+     "price": 1090
     },
     "price": {
      "before": 1180,
-     "after": 910
+     "lotD": 910,
+     "after": 1090
     },
     "before": {
      "distanceM": 5,
@@ -16969,11 +17068,12 @@
      "magazine": 27,
      "reload": 2.9000000000000004,
      "penetration": 86,
-     "price": 820
+     "price": 1020
     },
     "price": {
      "before": 940,
-     "after": 820
+     "lotD": 820,
+     "after": 1020
     },
     "before": {
      "distanceM": 5,
@@ -17036,11 +17136,12 @@
      "magazine": 44,
      "reload": 0.8,
      "penetration": 10,
-     "price": 530
+     "price": 640
     },
     "price": {
      "before": 530,
-     "after": 530
+     "lotD": 530,
+     "after": 640
     },
     "before": {
      "distanceM": 5,
@@ -17103,11 +17204,12 @@
      "magazine": 61,
      "reload": 1.5,
      "penetration": 29,
-     "price": 860
+     "price": 1040
     },
     "price": {
      "before": 730,
-     "after": 860
+     "lotD": 860,
+     "after": 1040
     },
     "before": {
      "distanceM": 5,
@@ -17170,11 +17272,12 @@
      "magazine": 78,
      "reload": 2.2,
      "penetration": 48,
-     "price": 1410
+     "price": 1710
     },
     "price": {
      "before": 1470,
-     "after": 1410
+     "lotD": 1410,
+     "after": 1710
     },
     "before": {
      "distanceM": 5,
@@ -17237,11 +17340,12 @@
      "magazine": 95,
      "reload": 2.9000000000000004,
      "penetration": 67,
-     "price": 1100
+     "price": 1350
     },
     "price": {
      "before": 750,
-     "after": 1100
+     "lotD": 1100,
+     "after": 1350
     },
     "before": {
      "distanceM": 5,
@@ -17304,11 +17408,12 @@
      "magazine": 13,
      "reload": 0.8,
      "penetration": 86,
-     "price": 870
+     "price": 1070
     },
     "price": {
      "before": 1310,
-     "after": 870
+     "lotD": 870,
+     "after": 1070
     },
     "before": {
      "distanceM": 5,
@@ -17371,11 +17476,12 @@
      "magazine": 30,
      "reload": 1.5,
      "penetration": 10,
-     "price": 610
+     "price": 730
     },
     "price": {
      "before": 540,
-     "after": 610
+     "lotD": 610,
+     "after": 730
     },
     "before": {
      "distanceM": 1,
@@ -24675,6 +24781,654 @@
      "recoilPeak": 0
     }
    }
-  ]
+  ],
+  "pricesLd5V188": {
+   "rule": "LD-5 (owner decision of 2026-11-29): base model price (src/save.js getProcurementQuote, base rarity) + 10 / 20 / 30 % (WEAPON_FINISH_PRICE_BONUS_V188)",
+   "comparedWith": "lot D rule (price of the finish statistics, 2026-11-28)",
+   "up": 106,
+   "upTotal": 14630,
+   "down": 0,
+   "downTotal": 0,
+   "same": 0,
+   "total": 106,
+   "rows": [
+    {
+     "id": "weapon-041-m41a-pulse-rifle-field",
+     "base": 530,
+     "lotD": 540,
+     "after": 590
+    },
+    {
+     "id": "weapon-042-m41a2-pulse-rifle-field",
+     "base": 730,
+     "lotD": 750,
+     "after": 800
+    },
+    {
+     "id": "weapon-043-m4a3-service-pistol-field",
+     "base": 1010,
+     "lotD": 1030,
+     "after": 1110
+    },
+    {
+     "id": "weapon-044-vp70-combat-pistol-field",
+     "base": 840,
+     "lotD": 860,
+     "after": 920
+    },
+    {
+     "id": "weapon-045-m56-smartgun-field",
+     "base": 1090,
+     "lotD": 1120,
+     "after": 1200
+    },
+    {
+     "id": "weapon-046-m240-incinerator-unit-field",
+     "base": 820,
+     "lotD": 840,
+     "after": 900
+    },
+    {
+     "id": "weapon-047-m37a2-pump-shotgun-field",
+     "base": 850,
+     "lotD": 880,
+     "after": 930
+    },
+    {
+     "id": "weapon-048-m39-submachine-gun-field",
+     "base": 900,
+     "lotD": 920,
+     "after": 990
+    },
+    {
+     "id": "weapon-049-m42a-scope-rifle-field",
+     "base": 1060,
+     "lotD": 1090,
+     "after": 1170
+    },
+    {
+     "id": "weapon-050-m6b-rocket-launcher-field",
+     "base": 1970,
+     "lotD": 2040,
+     "after": 2170
+    },
+    {
+     "id": "weapon-051-m83-sadar-field",
+     "base": 1640,
+     "lotD": 1700,
+     "after": 1800
+    },
+    {
+     "id": "weapon-052-m5-rpg-field",
+     "base": 2260,
+     "lotD": 2340,
+     "after": 2480
+    },
+    {
+     "id": "weapon-053-m94-impact-grenade-field",
+     "base": 1080,
+     "lotD": 1110,
+     "after": 1190
+    },
+    {
+     "id": "weapon-054-m40-hedp-grenade-field",
+     "base": 1050,
+     "lotD": 1080,
+     "after": 1150
+    },
+    {
+     "id": "weapon-055-ua-571-c-sentry-gun-field",
+     "base": 960,
+     "lotD": 980,
+     "after": 1060
+    },
+    {
+     "id": "weapon-056-heavy-pulse-rifle-field",
+     "base": 530,
+     "lotD": 550,
+     "after": 580
+    },
+    {
+     "id": "weapon-057-f44aa-pulse-rifle-field",
+     "base": 760,
+     "lotD": 780,
+     "after": 830
+    },
+    {
+     "id": "weapon-058-type-88-heavy-assault-rifle-field",
+     "base": 1330,
+     "lotD": 1350,
+     "after": 1460
+    },
+    {
+     "id": "weapon-059-ak-4047-pulse-rifle-field",
+     "base": 840,
+     "lotD": 860,
+     "after": 930
+    },
+    {
+     "id": "weapon-060-es-4-electroshock-pistol-field",
+     "base": 780,
+     "lotD": 790,
+     "after": 860
+    },
+    {
+     "id": "weapon-061-357-magnum-revolver-field",
+     "base": 490,
+     "lotD": 500,
+     "after": 540
+    },
+    {
+     "id": "weapon-062-bolt-gun-field",
+     "base": 800,
+     "lotD": 820,
+     "after": 880
+    },
+    {
+     "id": "weapon-063-compound-bow-field",
+     "base": 1320,
+     "lotD": 1340,
+     "after": 1450
+    },
+    {
+     "id": "weapon-064-harpoon-gun-field",
+     "base": 1040,
+     "lotD": 1060,
+     "after": 1140
+    },
+    {
+     "id": "weapon-065-plasma-rifle-field",
+     "base": 820,
+     "lotD": 840,
+     "after": 910
+    },
+    {
+     "id": "weapon-066-combi-stick-field",
+     "base": 560,
+     "lotD": 580,
+     "after": 620
+    },
+    {
+     "id": "weapon-067-smart-disc-field",
+     "base": 680,
+     "lotD": 690,
+     "after": 750
+    },
+    {
+     "id": "weapon-068-wrist-blades-field",
+     "base": 1360,
+     "lotD": 1400,
+     "after": 1500
+    },
+    {
+     "id": "weapon-069-cutting-torch-field",
+     "base": 960,
+     "lotD": 980,
+     "after": 1060
+    },
+    {
+     "id": "weapon-070-maintenance-jack-field",
+     "base": 1410,
+     "lotD": 1440,
+     "after": 1550
+    },
+    {
+     "id": "weapon-071-fire-axe-field",
+     "base": 570,
+     "lotD": 590,
+     "after": 630
+    },
+    {
+     "id": "weapon-072-combat-knife-field",
+     "base": 850,
+     "lotD": 880,
+     "after": 940
+    },
+    {
+     "id": "weapon-073-stun-baton-field",
+     "base": 1520,
+     "lotD": 1570,
+     "after": 1670
+    },
+    {
+     "id": "weapon-074-sonic-harpoon-field",
+     "base": 1210,
+     "lotD": 1250,
+     "after": 1330
+    },
+    {
+     "id": "weapon-075-neuro-link-disruptor-field",
+     "base": 1340,
+     "lotD": 1370,
+     "after": 1470
+    },
+    {
+     "id": "weapon-076-ripper-acid-projector-field",
+     "base": 660,
+     "lotD": 680,
+     "after": 720
+    },
+    {
+     "id": "weapon-077-reef-caster-field",
+     "base": 630,
+     "lotD": 650,
+     "after": 690
+    },
+    {
+     "id": "weapon-078-foundry-nailgun-field",
+     "base": 1240,
+     "lotD": 1280,
+     "after": 1360
+    },
+    {
+     "id": "weapon-079-cryo-lance-field",
+     "base": 1140,
+     "lotD": 1160,
+     "after": 1250
+    },
+    {
+     "id": "weapon-080-pathogen-containment-projector-field",
+     "base": 900,
+     "lotD": 920,
+     "after": 990
+    },
+    {
+     "id": "weapon-081-m41a-pulse-rifle-veteran",
+     "base": 530,
+     "lotD": 550,
+     "after": 640
+    },
+    {
+     "id": "weapon-082-m41a2-pulse-rifle-veteran",
+     "base": 730,
+     "lotD": 770,
+     "after": 870
+    },
+    {
+     "id": "weapon-083-m4a3-service-pistol-veteran",
+     "base": 1010,
+     "lotD": 1060,
+     "after": 1210
+    },
+    {
+     "id": "weapon-084-vp70-combat-pistol-veteran",
+     "base": 840,
+     "lotD": 880,
+     "after": 1010
+    },
+    {
+     "id": "weapon-085-m56-smartgun-veteran",
+     "base": 1090,
+     "lotD": 1140,
+     "after": 1310
+    },
+    {
+     "id": "weapon-086-m240-incinerator-unit-veteran",
+     "base": 820,
+     "lotD": 870,
+     "after": 980
+    },
+    {
+     "id": "weapon-087-m37a2-pump-shotgun-veteran",
+     "base": 850,
+     "lotD": 910,
+     "after": 1020
+    },
+    {
+     "id": "weapon-088-m39-submachine-gun-veteran",
+     "base": 900,
+     "lotD": 940,
+     "after": 1080
+    },
+    {
+     "id": "weapon-089-m42a-scope-rifle-veteran",
+     "base": 1060,
+     "lotD": 1120,
+     "after": 1280
+    },
+    {
+     "id": "weapon-090-m6b-rocket-launcher-veteran",
+     "base": 1970,
+     "lotD": 2110,
+     "after": 2360
+    },
+    {
+     "id": "weapon-091-m83-sadar-veteran",
+     "base": 1640,
+     "lotD": 1770,
+     "after": 1970
+    },
+    {
+     "id": "weapon-092-m5-rpg-veteran",
+     "base": 2260,
+     "lotD": 2430,
+     "after": 2710
+    },
+    {
+     "id": "weapon-093-m94-impact-grenade-veteran",
+     "base": 1080,
+     "lotD": 1150,
+     "after": 1300
+    },
+    {
+     "id": "weapon-094-m40-hedp-grenade-veteran",
+     "base": 1050,
+     "lotD": 1110,
+     "after": 1260
+    },
+    {
+     "id": "weapon-095-ua-571-c-sentry-gun-veteran",
+     "base": 960,
+     "lotD": 1000,
+     "after": 1150
+    },
+    {
+     "id": "weapon-096-heavy-pulse-rifle-veteran",
+     "base": 530,
+     "lotD": 550,
+     "after": 640
+    },
+    {
+     "id": "weapon-097-f44aa-pulse-rifle-veteran",
+     "base": 760,
+     "lotD": 790,
+     "after": 910
+    },
+    {
+     "id": "weapon-098-type-88-heavy-assault-rifle-veteran",
+     "base": 1330,
+     "lotD": 1390,
+     "after": 1590
+    },
+    {
+     "id": "weapon-099-ak-4047-pulse-rifle-veteran",
+     "base": 840,
+     "lotD": 890,
+     "after": 1010
+    },
+    {
+     "id": "weapon-100-es-4-electroshock-pistol-veteran",
+     "base": 780,
+     "lotD": 810,
+     "after": 940
+    },
+    {
+     "id": "weapon-101-357-magnum-revolver-veteran",
+     "base": 490,
+     "lotD": 520,
+     "after": 590
+    },
+    {
+     "id": "weapon-102-bolt-gun-veteran",
+     "base": 800,
+     "lotD": 840,
+     "after": 960
+    },
+    {
+     "id": "weapon-103-compound-bow-veteran",
+     "base": 1320,
+     "lotD": 1380,
+     "after": 1580
+    },
+    {
+     "id": "weapon-104-harpoon-gun-veteran",
+     "base": 1040,
+     "lotD": 1080,
+     "after": 1250
+    },
+    {
+     "id": "weapon-105-plasma-rifle-veteran",
+     "base": 820,
+     "lotD": 860,
+     "after": 990
+    },
+    {
+     "id": "weapon-106-combi-stick-veteran",
+     "base": 560,
+     "lotD": 590,
+     "after": 670
+    },
+    {
+     "id": "weapon-107-smart-disc-veteran",
+     "base": 680,
+     "lotD": 710,
+     "after": 810
+    },
+    {
+     "id": "weapon-108-wrist-blades-veteran",
+     "base": 1360,
+     "lotD": 1440,
+     "after": 1640
+    },
+    {
+     "id": "weapon-109-cutting-torch-veteran",
+     "base": 960,
+     "lotD": 1000,
+     "after": 1150
+    },
+    {
+     "id": "weapon-110-maintenance-jack-veteran",
+     "base": 1410,
+     "lotD": 1480,
+     "after": 1690
+    },
+    {
+     "id": "weapon-111-fire-axe-veteran",
+     "base": 570,
+     "lotD": 610,
+     "after": 690
+    },
+    {
+     "id": "weapon-112-combat-knife-veteran",
+     "base": 850,
+     "lotD": 900,
+     "after": 1020
+    },
+    {
+     "id": "weapon-113-stun-baton-veteran",
+     "base": 1520,
+     "lotD": 1610,
+     "after": 1830
+    },
+    {
+     "id": "weapon-114-sonic-harpoon-veteran",
+     "base": 1210,
+     "lotD": 1230,
+     "after": 1460
+    },
+    {
+     "id": "weapon-115-neuro-link-disruptor-veteran",
+     "base": 1340,
+     "lotD": 1400,
+     "after": 1600
+    },
+    {
+     "id": "weapon-116-ripper-acid-projector-veteran",
+     "base": 660,
+     "lotD": 710,
+     "after": 790
+    },
+    {
+     "id": "weapon-117-reef-caster-veteran",
+     "base": 630,
+     "lotD": 660,
+     "after": 760
+    },
+    {
+     "id": "weapon-118-foundry-nailgun-veteran",
+     "base": 1240,
+     "lotD": 1300,
+     "after": 1480
+    },
+    {
+     "id": "weapon-119-cryo-lance-veteran",
+     "base": 1140,
+     "lotD": 1170,
+     "after": 1360
+    },
+    {
+     "id": "weapon-120-pathogen-containment-projector-veteran",
+     "base": 900,
+     "lotD": 930,
+     "after": 1080
+    },
+    {
+     "id": "weapon-121-m41a-pulse-rifle-prototype",
+     "base": 530,
+     "lotD": 560,
+     "after": 690
+    },
+    {
+     "id": "weapon-122-m41a2-pulse-rifle-prototype",
+     "base": 730,
+     "lotD": 780,
+     "after": 940
+    },
+    {
+     "id": "weapon-123-m4a3-service-pistol-prototype",
+     "base": 1010,
+     "lotD": 1070,
+     "after": 1310
+    },
+    {
+     "id": "weapon-124-vp70-combat-pistol-prototype",
+     "base": 840,
+     "lotD": 880,
+     "after": 1090
+    },
+    {
+     "id": "weapon-125-m56-smartgun-prototype",
+     "base": 1090,
+     "lotD": 1160,
+     "after": 1420
+    },
+    {
+     "id": "weapon-126-m240-incinerator-unit-prototype",
+     "base": 820,
+     "lotD": 890,
+     "after": 1060
+    },
+    {
+     "id": "weapon-127-m37a2-pump-shotgun-prototype",
+     "base": 850,
+     "lotD": 940,
+     "after": 1100
+    },
+    {
+     "id": "weapon-128-m39-submachine-gun-prototype",
+     "base": 900,
+     "lotD": 960,
+     "after": 1170
+    },
+    {
+     "id": "weapon-129-m42a-scope-rifle-prototype",
+     "base": 1060,
+     "lotD": 1150,
+     "after": 1380
+    },
+    {
+     "id": "weapon-130-m6b-rocket-launcher-prototype",
+     "base": 1970,
+     "lotD": 2180,
+     "after": 2560
+    },
+    {
+     "id": "weapon-131-m83-sadar-prototype",
+     "base": 1640,
+     "lotD": 1840,
+     "after": 2130
+    },
+    {
+     "id": "weapon-132-m5-rpg-prototype",
+     "base": 2260,
+     "lotD": 2520,
+     "after": 2930
+    },
+    {
+     "id": "weapon-133-m94-impact-grenade-prototype",
+     "base": 1080,
+     "lotD": 1170,
+     "after": 1410
+    },
+    {
+     "id": "weapon-134-m40-hedp-grenade-prototype",
+     "base": 1050,
+     "lotD": 1140,
+     "after": 1360
+    },
+    {
+     "id": "weapon-135-ua-571-c-sentry-gun-prototype",
+     "base": 960,
+     "lotD": 1030,
+     "after": 1250
+    },
+    {
+     "id": "weapon-136-heavy-pulse-rifle-prototype",
+     "base": 530,
+     "lotD": 570,
+     "after": 690
+    },
+    {
+     "id": "weapon-137-f44aa-pulse-rifle-prototype",
+     "base": 760,
+     "lotD": 790,
+     "after": 980
+    },
+    {
+     "id": "weapon-138-type-88-heavy-assault-rifle-prototype",
+     "base": 1330,
+     "lotD": 1410,
+     "after": 1720
+    },
+    {
+     "id": "weapon-139-ak-4047-pulse-rifle-prototype",
+     "base": 840,
+     "lotD": 910,
+     "after": 1090
+    },
+    {
+     "id": "weapon-140-es-4-electroshock-pistol-prototype",
+     "base": 780,
+     "lotD": 820,
+     "after": 1020
+    },
+    {
+     "id": "weapon-141-357-magnum-revolver-prototype",
+     "base": 490,
+     "lotD": 530,
+     "after": 640
+    },
+    {
+     "id": "weapon-142-bolt-gun-prototype",
+     "base": 800,
+     "lotD": 860,
+     "after": 1040
+    },
+    {
+     "id": "weapon-143-compound-bow-prototype",
+     "base": 1320,
+     "lotD": 1410,
+     "after": 1710
+    },
+    {
+     "id": "weapon-144-harpoon-gun-prototype",
+     "base": 1040,
+     "lotD": 1100,
+     "after": 1350
+    },
+    {
+     "id": "weapon-145-plasma-rifle-prototype",
+     "base": 820,
+     "lotD": 870,
+     "after": 1070
+    },
+    {
+     "id": "weapon-146-combi-stick-prototype",
+     "base": 560,
+     "lotD": 610,
+     "after": 730
+    }
+   ]
+  }
  }
 }

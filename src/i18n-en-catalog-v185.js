@@ -8002,7 +8002,13 @@ export const EN_CATALOG_V185 = Object.freeze({
 "Grue tient parole si le marché tient. Défendre les étals dans le noir.": "Grue keeps his word if the market holds. Defend the stalls in the dark.",
 "ASPHODÈLE · LE SAS 7": "ASPHODÈLE · AIRLOCK 7",
 "Un sas extérieur se cycle seul la nuit : trouver ce qui l’actionne.": "An outer airlock cycles on its own at night: find what triggers it.",
-"Idris Kwan a vu le sas 7 se cycler sans personne devant. Un câble rongé, puis la gaine technique.": "Idris Kwan saw airlock 7 cycle with nobody in front of it. A gnawed cable, then the service duct."
+"Idris Kwan a vu le sas 7 se cycler sans personne devant. Un câble rongé, puis la gaine technique.": "Idris Kwan saw airlock 7 cycle with nobody in front of it. A gnawed cable, then the service duct.",
+// V188 owner decision LD-1 of 2026-11-29: the « Rampant » (Crawler) caste in the bestiary (crawler-caste-v188.js).
+"Rampant : plafond, chute et conduits": "Crawler: ceiling, drop and vents",
+"Xénomorphe bas qui avance à quatre pattes. Il se pend sous les passerelles, se laisse tomber sur un marine qui passe dessous et frappe en touchant le sol ; loin de sa proie, il prend un conduit.": "A low xenomorph that moves on all fours. It hangs under catwalks, drops on a marine passing below and strikes as it lands; far from its prey, it takes a vent.",
+"Aucune caste nommée « Rampant » n’est documentée ; le comportement s’inspire des conduits d’Alien (1979), du plafond d’Aliens (1986) et du Lurker d’Aliens: Colonial Marines (2013). Adaptation du projet ; art provisoire.": "No caste named “Crawler” is documented; the behaviour draws on the ducts of Alien (1979), the ceiling of Aliens (1986) and the Lurker of Aliens: Colonial Marines (2013). Project adaptation; placeholder art.",
+"Projet (caste « Rampant », décision du propriétaire du 2026-11-29)": "Project (« Crawler » caste, owner decision of 2026-11-29)",
+"Rampant": "Crawler"
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).

@@ -17,6 +17,7 @@ import { spareCrewMemberV188, normalizeOriginV188, normalizeCustomDifficultyV188
   crewConvalescingV188, crewConvalescenceDayV188, releaseConvalescentCrewV188 } from './run-options-v188.js';
 import { createStoryCampaignV188, normalizeStoryCampaignV188 } from './story-campaign-v188.js';
 import { COSTUMES, CREW, RELEASE, VEHICLES, WORLDS, CAMPAIGNS, WEAPONS, EQUIPMENT } from './content.js';
+import { WEAPON_FINISH_PRICE_BONUS_V188 } from './content-core-v50.js';
 import { createArbiterCampaignProgressV190, normalizeArbiterCampaignProgressV190, getArbiterMissionV190,
   arbiterCampaignAccessV190, validateArbiterCompletionV190, recordArbiterCampaignReturnV190 } from './xeno-arbiter-campaign-v190.js';
 import { normalizeCrewConversationMemoryV135 } from './crew-conversation-memory-v135.js';
@@ -1215,7 +1216,14 @@ export function getProcurementQuote(save, kind, item) {
   if (!item?.id) throw new Error('Entrée de catalogue invalide.');
   const discount = hasResearch(save, 'ship-logistics') ? 0.85 : 1;
   const factor = rarityFactor(item.rarity);
-  if (kind === 'weapon') return { credits: Math.ceil(((140 + item.damage * 8 + item.magazine * 2 + item.penetration * 3) * factor * discount) / 10) * 10 };
+  if (kind === 'weapon') {
+    // LD-5 (2026-11-29): a derived finish costs its base model's price + 10 / 20 / 30 % (WEAPON_FINISH_PRICE_BONUS_V188).
+    const base = item.finishV188 && WEAPONS.find((weapon) => weapon.id === item.finishV188.baseId);
+    const bonus = base ? WEAPON_FINISH_PRICE_BONUS_V188[item.mark] : undefined;
+    if (base && Number.isFinite(bonus)) return { credits: Math.ceil(((140 + base.damage * 8 + base.magazine * 2 + base.penetration * 3)
+      * rarityFactor(base.rarity) * (1 + bonus) * discount) / 10) * 10 };
+    return { credits: Math.ceil(((140 + item.damage * 8 + item.magazine * 2 + item.penetration * 3) * factor * discount) / 10) * 10 };
+  }
   if (kind === 'equipment') return { credits: Math.ceil(((100 + item.charges * 80 + item.mass * 30) * factor * discount) / 10) * 10 };
   if (kind === 'vehicle') return {
     credits: Math.ceil(((900 + item.hull * 10 + item.speed * 5 + item.seats.length * 100) * discount) / 10) * 10,

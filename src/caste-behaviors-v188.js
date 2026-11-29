@@ -47,12 +47,15 @@
 // |            |                                                             | for 0.9 s) stopped by walls and doors; strikes  |                         |
 // |            |                                                             | placed sentries, traps and barriers (×3), claws |                         |
 // |            |                                                             | a siege breach or a weld as three creatures     |                         |
-// | crawler    | Aliens: Colonial Marines (2013): the Lurker, a low caste    | « Rampant » (owner's label) = the Lurker lines  | the name « Crawler » has|
-// |            | that moves along walls and ceilings and ambushes            | of the catalogue: every one clings under a real | no catalogue entry: the |
-// |            |                                                             | platform (story chapters: Act I only), drops    | mapping to the Lurker   |
-// |            |                                                             | on a marine passing below and strikes on        | lines is to confirm     |
-// |            |                                                             | landing; takes a vent within 260 px when its    |                         |
-// |            |                                                             | target is 420 px away or on another deck        |                         |
+// | crawler    | no caste named Crawler; the behaviour: Alien (1979) air     | « Rampant », its own catalogue entry since the  | a documented caste for  |
+// |            | ducts, Aliens (1986) ceiling of the operations room, the    | owner decision LD-1 of 2026-11-29               | the name; final art     |
+// |            | Lurker of Aliens: Colonial Marines (2013) on walls/ceilings | (`enemy-572-crawler`, crawler-caste-v188.js):   | (slot                   |
+// |            |                                                             | every one clings under a real platform (story   | enemy.crawler.body.v188)|
+// |            |                                                             | chapters: Act I only), drops on a marine passing|                         |
+// |            |                                                             | below and strikes on landing; takes a vent      |                         |
+// |            |                                                             | within 260 px when its target is 420 px away or |                         |
+// |            |                                                             | on another deck. The Lurker lines keep the      |                         |
+// |            |                                                             | « embusqué » rule (they had this one on 11-28)  |                         |
 // | stalker    | none: Reef Stalker and Caravan Stalker are project concept  | « Chasseur » = the Stalker lines: never walks   | a documented stalker    |
 // |            | lines (bible §54, concepts ACM and Crucible)                | into the marine's facing (holds, backs off      | caste of the franchise  |
 // |            |                                                             | under 200 px), flanks through a vent after      |                         |
@@ -64,6 +67,7 @@ import { isEnemyBatchCombatV66 } from './enemy-batch-combat-v66.js';
 import { ENEMIES } from './content.js';
 import { COLONY_SIEGE_RULES_V188 } from './colony-siege-v188.js';
 import { INTERLUDE_HUNT_RULES_V188 } from './hub-interlude-hunt-v188.js';
+import { CRAWLER_ID_V188, CRAWLER_CASTE_V188, applyCrawlerBodyV188, crawlerCampaignAdmittedV188, drawCrawlerPlaceholderV188 } from './crawler-caste-v188.js';
 
 export const CASTE_BEHAVIORS_V188 = Object.freeze({
   schema: 188,
@@ -131,13 +135,17 @@ const lineOfV188 = enemy => {
 };
 export function isBoilerCasteV188(enemy) { const line = lineOfV188(enemy); return Boolean(line && enemy.behaviorProfileV119.id === 'explosive' && /\bboiler\b/.test(line)); }
 export function isPraetorianCasteV188(enemy) { const line = lineOfV188(enemy); return Boolean(line && enemy.behaviorProfileV119.id === 'guardian' && /\bpraetorian\b/.test(line)); }
-/** « Crawler / Rampant »: the Lurker lines (Lurker, Arcology Lurker and their variants). */
-export function isCrawlerCasteV188(enemy) { const line = lineOfV188(enemy); return Boolean(line && enemy.behaviorProfileV119.id === 'ambusher' && /\blurker\b/.test(line)); }
+/** « Rampant » (Crawler): its own catalogue caste (LD-1 of 2026-11-29); the Lurker lines are ambushers again. */
+export function isCrawlerCasteV188(enemy) {
+  const line = lineOfV188(enemy), profile = enemy?.behaviorProfileV119;
+  return Boolean(line && profile.id === 'ambusher' && (profile.biologicalBase === 'Crawler' || profile.profileId === CRAWLER_ID_V188));
+}
 /** « Stalker / Chasseur »: the Stalker lines (Reef Stalker, Caravan Stalker and their variants); Korari is fauna and specialised. */
 export function isStalkerCasteV188(enemy) { const line = lineOfV188(enemy); return Boolean(line && ['ambusher', 'drone'].includes(enemy.behaviorProfileV119.id) && /\bstalker\b/.test(line)); }
 
 export function casteBehaviorIdV188(enemy) {
-  if (!enemy || enemy.isBoss || enemy.hordeV132) return null;
+  // A horde crawler keeps its caste on the floor (lunge, vents); every other horde actor keeps the V132 base AI.
+  if (!enemy || enemy.isBoss || enemy.hordeV132 && !isCrawlerCasteV188(enemy)) return null;
   const profile = enemy.behaviorProfileV119, id = profile?.id;
   if (isStalkerCasteV188(enemy)) return 'stalker';
   if (isCrawlerCasteV188(enemy)) return 'crawler';
@@ -180,6 +188,15 @@ export function withCasteBehaviorsV188(Base) {
   return class CasteBehaviorsV188 extends Base {
     static casteBehaviorsRuntimeV188 = true;
     drawEnemy(ctx, enemy) {
+      // « Rampant »: Canvas placeholder of slot enemy.crawler.body.v188 (no image exists), flipped under a ceiling.
+      if (enemy?.crawlerV188 && ctx?.save) {
+        if (enemy.dormant || !enemy.alive && !(enemy.deathClock > 0)) return undefined;
+        const reducedMotion = Boolean(this.accessibilityRuntime?.reducedMotion || this.reducedMotion);
+        if (enemy.casteV188?.mode !== 'ceiling') return drawCrawlerPlaceholderV188(ctx, enemy, { reducedMotion });
+        const cy = finite(enemy.y) + finite(enemy.h) / 2;
+        ctx.save(); ctx.translate(0, cy * 2); ctx.scale(1, -1);
+        try { return drawCrawlerPlaceholderV188(ctx, enemy, { reducedMotion }); } finally { ctx.restore(); }
+      }
       if (enemy?.casteV188?.mode !== 'ceiling' || !ctx?.save) {
         const result = super.drawEnemy(ctx, enemy);
         this.drawCarrierBroodV188(ctx, enemy);
@@ -214,6 +231,55 @@ export function withCasteBehaviorsV188(Base) {
       const next = Math.max(bounds.min, Math.min(bounds.max, enemy.x + dx)), moved = next - enemy.x;
       enemy.x = next; return moved;
     }
+    /** « Rampant »: the caste declares its own body (60 × 59, half the warrior's height). */
+    createEnemy(source, ...rest) {
+      const enemy = super.createEnemy(source, ...rest);
+      return enemy && source?.id === CRAWLER_ID_V188 ? applyCrawlerBodyV188(enemy) : enemy;
+    }
+    applyMissionLevelV52(plan) {
+      const result = super.applyMissionLevelV52(plan);
+      this.admitCrawlersV188(plan);
+      return result;
+    }
+    /** LD-1 admission [PROPOSÉ] (crawler-caste-v188.js): one crawler ADDED to each written spawn of a vent, cave or
+     * hive group in a generic mission with xenomorphs; never in a story chapter, a Forge or editor level, the
+     * BioForge or a hive-control mission. Added before a resume is applied, so a saved crawler gets its state back;
+     * an older save simply has the crawler in its fresh state. */
+    admitCrawlersV188(plan) {
+      const report = this.crawlerAdmissionV188 = { admitted: 0, reason: null, spawns: [] };
+      const rules = CRAWLER_CASTE_V188.admission;
+      if (!crawlerCampaignAdmittedV188(this.campaign || this.missionPlan?.campaign)) { report.reason = 'not-a-generic-mission'; return report; }
+      if (this.editorMode || this.forgeSessionV141 || this.forgePlaytestV136 || this.bioforgeLevelV80 || this.isHiveMissionV131?.()) { report.reason = 'excluded-controller'; return report; }
+      const enemies = Array.isArray(this.enemies) ? this.enemies : [];
+      if (!enemies.some(enemy => enemy.biology === 'xenomorph' && !enemy.isBoss)) { report.reason = 'no-xenomorph-encounter'; return report; }
+      const source = ENEMIES.find(entry => entry.id === CRAWLER_ID_V188);
+      if (!source || typeof this.createEnemy !== 'function') { report.reason = 'no-profile'; return report; }
+      const nodes = Array.isArray(plan?.graph?.nodes) ? plan.graph.nodes : [];
+      const site = this.landingSiteV188 || plan?.anchors?.spawn, safe = Number(this.insertionSafeZoneV188?.radius) || 0;
+      let serial = 0;
+      for (const spawn of this.missionLevelSpawns?.values?.() || []) {
+        if (!rules.rosterTags.includes(spawn.rosterTag)) continue;
+        // A node of the zone under a real ceiling first (the deepest one), never the insertion node nor inside the
+        // insertion safe zone; without a ceiling, the deepest node (it waits on the floor).
+        const zone = nodes.filter(node => node.zoneId === spawn.zoneId && node.anchor !== 'spawn'
+          && !(safe && site && Math.hypot(node.x - site.x, node.y - site.y) < safe + 80)).sort((a, b) => b.x - a.x || a.y - b.y);
+        const { w, h } = CRAWLER_CASTE_V188.scale.hitbox;
+        const node = zone.find(candidate => this.ceilingAnchorV188({ x: candidate.x - w / 2, y: candidate.y - h, w, h })) || zone[0];
+        if (!node) continue;
+        for (let n = 0; n < rules.perSpawn; n++) {
+          const index = 960 + serial++;
+          const enemy = this.createEnemy(source, index, node.x, node.y, { boss: false, keyCarrier: false });
+          if (!enemy) continue;
+          Object.assign(enemy, { id: `${CRAWLER_ID_V188}:${index}`, x: Math.max(0, node.x - enemy.w / 2 - 40 * n), groundY: node.y,
+            levelSpawnId: spawn.id, levelZoneId: node.zoneId || spawn.zoneId, dormant: !spawn.active, alive: Boolean(spawn.active), deathClock: 0, keyCarrier: false });
+          enemy.y = node.y - enemy.h; enemy.spawnX = enemy.x;
+          this.initializeEnemyMissionNavigation?.(enemy);
+          enemies.push(enemy); report.admitted++; report.spawns.push(spawn.id);
+        }
+      }
+      if (!report.admitted) report.reason = 'no-admitted-spawn';
+      return report;
+    }
     start(options = {}) {
       this.carrierReleasesV188 = {}; this.carrierSerialV188 = 0;
       const result = super.start(options);
@@ -243,7 +309,8 @@ export function withCasteBehaviorsV188(Base) {
       let index = 0;
       for (const enemy of Array.isArray(this.enemies) ? this.enemies : []) {
         const caste = casteBehaviorIdV188(enemy);
-        if (!['drone', 'crawler'].includes(caste) || !enemy.alive || enemy.dormant) continue;
+        // A crawler of a written spawn waits for its event under the ceiling (dormant); a drone only while awake.
+        if (!['drone', 'crawler'].includes(caste) || !enemy.alive && !(caste === 'crawler' && enemy.dormant) || enemy.dormant && caste !== 'crawler') continue;
         // One drone in three; every crawler (« Rampant », lot D) looks for a ceiling.
         if (caste === 'drone' && index++ % CASTE_BEHAVIORS_V188.ceiling.everyNth !== 0) continue;
         const anchor = this.ceilingAnchorV188(enemy); if (!anchor) continue;
@@ -361,7 +428,7 @@ export function withCasteBehaviorsV188(Base) {
         enemy.casteV188.landing = false;
         const player = this.player, rules = CASTE_BEHAVIORS_V188.crawler;
         if (!this.insertionGraceActiveV188?.() && Math.abs(centerX(player) - centerX(enemy)) <= rules.landingReach && Math.abs(feetY(player) - feetY(enemy)) < 40) {
-          this.damagePlayer?.(player, Math.max(1, Math.round(finite(enemy.damage, 14))), { source: `${enemy.name || 'Lurker'}:ceiling-drop` });
+          this.damagePlayer?.(player, Math.max(1, Math.round(finite(enemy.damage, 14))), { source: `${enemy.name || 'Crawler'}:ceiling-drop` });
           const stats = this.casteStatsV188 ||= { drone: 0, runner: 0, ambusher: 0 }; stats.crawlerDrop = (stats.crawlerDrop || 0) + 1;
           this.onEvent?.({ type: 'caste-crawler-landing-v188', enemyId: enemy.id });
         }
@@ -462,7 +529,7 @@ export function withCasteBehaviorsV188(Base) {
             return result;
           }
         }
-        // On the floor it keeps the ambush of the Lurker: still until close, then a lunge.
+        // On the floor: still until close, then a lunge (the ambush rule, kept for the « Rampant »).
         if (!state.triggered && (distance <= rules.triggerDistance || enemy.hurtClock > 0)) {
           state.triggered = true; state.mode = 'lunge'; state.clock = rules.lungeSeconds; stats.crawler = (stats.crawler || 0) + 1;
         }

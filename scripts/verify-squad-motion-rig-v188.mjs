@@ -140,6 +140,10 @@ import { squadRigEligibleIdentityV188, SQUAD_MOTION_RIG_V188 } from '../src/squa
 // Named crew (Q-M5): the first catalogue entry is the embodied operator in this fixture; three named mates follow.
 const NAMED_CREW = () => CREW.filter(member => ['crew-01-mara-vega', 'crew-05-bishop-9', 'crew-02-tamsin-velez', 'crew-13-pablo-reyes'].includes(member.id))
   .map(member => ({ ...member }));
+// Q-M7 / Q-M8 (2026-11-29): Sanaa Doyle with the M56 smartgun on its hip harness, BISHOP-9 and Idris Kwan with a
+// one-handed pistol (Mara Vega embodied, as above).
+const HELD_CREW = () => CREW.filter(member => ['crew-01-mara-vega', 'crew-07-sanaa-doyle', 'crew-05-bishop-9', 'crew-03-idris-kwan'].includes(member.id))
+  .map(member => ({ ...member }));
 const recruits = [...createRecruitmentV85(85001).candidates, ...createRecruitmentV85(85002).candidates]
   .map(profile => ({ id: profile.id, name: profile.name, recruitV85: profile, status: 'active', health: 100, stress: 0, fatigue: 0, specialty: 'assault' }));
 
@@ -185,7 +189,7 @@ test('the switch defaults ON and is an additive setting; the dev panel forces it
   assert.ok(squad(subject).length >= 3 && squad(subject).every(squadRigEligibleIdentityV188), 'recruits wear the Echo9 uniform');
 });
 
-for (const [label, crew] of [['recruits', null], ['named crew (Q-M5)', NAMED_CREW]]) test(`ON: ${label} are drawn on the articulated rig with planted contacts, held weapons and unchanged gameplay`, async () => {
+for (const [label, crew] of [['recruits', null], ['named crew (Q-M5)', NAMED_CREW], ['smartgun and pistols (Q-M7, Q-M8)', HELD_CREW]]) test(`ON: ${label} are drawn on the articulated rig with planted contacts, held weapons and unchanged gameplay`, async () => {
   const roster = () => crew ? { crew: crew() } : {};
   const on = await drive(squadFixture(roster()), WALK), off = await drive(squadFixture({ enabled: false, ...roster() }), WALK);
   assert.equal(on.length, off.length);
@@ -231,14 +235,15 @@ for (const [label, crew] of [['recruits', null], ['named crew (Q-M5)', NAMED_CRE
     const likeness = on.flatMap(frame => frame.members.map(member => member.visual?.likeness).filter(Boolean));
     assert.equal(likeness.length, rigFrames);
     assert.ok(likeness.every(entry => /^crew-\d\d-/.test(entry.crewId) && entry.slots.head === `crew.${entry.crewId.replace(/^crew-\d\d-/, '')}.head.v188`));
-    assert.ok(on.every(frame => frame.draws.every(([source]) => !/\/npcs\/|rig-v12[56]|colonial|costume/.test(source || ''))), 'ON paints the likeness, not the atlas or the Echo9 pieces');
+    // The V126 field pack of Noor, Rook and Sanaa comes from the head/back sheet (the only V126 piece a likeness keeps).
+    assert.ok(on.every(frame => frame.draws.every(([source]) => !/\/npcs\/|rig-v12[56]|colonial|costume/.test(String(source || '').replace(/^.*echo9-head-back-parts-v126\.png$/, '')))), 'ON paints the likeness, not the atlas or the Echo9 pieces');
     assert.ok(off.some(frame => frame.draws.some(([source]) => /\/npcs\//.test(source || ''))), 'OFF draws the named atlases');
   }
   console.log(`# squad rig (${label}): ${rigFrames} member-frames, knee <= ${worstKnee.toFixed(1)} deg, contact slide ${slide.toExponential(1)} px, joint step <= ${worstStep.toFixed(2)} px/frame, hand error ${worstReach.toExponential(1)} px`);
 });
 
 test('OFF (Options or dev panel): the old path draws byte for byte and writes no V188 field', async () => {
-  for (const options of [{ enabled: false }, { devOff: true }, { enabled: false, crew: NAMED_CREW() }, { devOff: true, crew: NAMED_CREW() }]) {
+  for (const options of [{ enabled: false }, { devOff: true }, { enabled: false, crew: NAMED_CREW() }, { devOff: true, crew: NAMED_CREW() }, { enabled: false, crew: HELD_CREW() }]) {
     const subject = squadFixture(options);
     let proto = Object.getPrototypeOf(subject.engine);
     while (proto && !Object.hasOwn(proto, 'squadRigActiveV188')) proto = Object.getPrototypeOf(proto);
@@ -321,7 +326,8 @@ test('Q-M5: each named crew member has its own likeness behind four named slots 
     for (const key of ['skin', 'hair', 'jacket', 'trousers', 'boots']) assert.match(look[key], /^#[0-9a-f]{6}$/, `${member.id} ${key}`);
     // Synthetic tells exactly for the three synthetics of the crew table.
     assert.equal(Boolean(look.synthetic), member.species === 'synthetic', member.id);
-    assert.ok(look.weapon === ID.rifle || look.weapon === ID.pistol, member.id);
+    // Q-M7 (2026-11-29): Sanaa Doyle holds the M56 smartgun on its harness; the others their atlas rifle or pistol.
+    assert.ok(member.id === 'crew-07-sanaa-doyle' ? look.weapon === 'weapon-005-m56-smartgun' : look.weapon === ID.rifle || look.weapon === ID.pistol, member.id);
     signatures.add([look.skin, look.hair, look.hairStyle, look.headgear, look.jacket].join('|'));
   }
   assert.equal(signatures.size, CREW.length, 'no two characters share the same head and torso signature');
@@ -367,7 +373,7 @@ async function firing({ enabled = true, crew = NAMED_CREW(), walls = [], seconds
   return { shots, damage: 1e6 - enemy.health, alliesBefore: before, alliesAfter: allies() };
 }
 
-for (const [label, crew] of [['named crew', NAMED_CREW], ['recruits', () => recruits.slice(0, 4)]]) {
+for (const [label, crew] of [['named crew', NAMED_CREW], ['recruits', () => recruits.slice(0, 4)], ['smartgun and pistols', HELD_CREW]]) {
   test(`Q-M6 (${label}): rounds leave from the drawn muzzle with the switch on, from the AI origin with it off; hits unchanged`, async () => {
     const on = await firing({ crew: crew() }), off = await firing({ enabled: false, crew: crew() });
     assert.ok(on.shots.length > 0, 'the mates fire');
@@ -379,7 +385,7 @@ for (const [label, crew] of [['named crew', NAMED_CREW], ['recruits', () => recr
     }
     assert.ok(worst <= 1e-6, `origin to drawn muzzle ${worst} px`);
     // OFF: untouched rounds (named crew: the V52 AI pivot, 36 px under the top of the box; recruits: their V85/V130 path).
-    for (const shot of off.shots) { assert.equal(shot.decision, null); if (label === 'named crew') assert.equal(shot.pivotY, shot.aiPivotY, 'old AI pivot'); }
+    for (const shot of off.shots) { assert.equal(shot.decision, null); if (label !== 'recruits') assert.equal(shot.pivotY, shot.aiPivotY, 'old AI pivot'); }
     // Same rounds reach the same pinned target; nobody on the squad side is hurt (no friendly fire, ON or OFF).
     assert.equal(on.damage, off.damage);
     assert.ok(on.damage > 0);
@@ -410,4 +416,23 @@ test('Q-M6: a wall between the mates and the target still stops every round; a w
     return y >= cut.y && y <= cut.y + cut.h;
   };
   assert.ok(blocked.shots.filter(shot => shot.decision.origin === 'drawn-muzzle').every(shot => !crosses(shot)), 'no round relocated through the ledge');
+});
+
+test('Q-M7 / Q-M8: Sanaa Doyle holds the M56 at the hip on its harness slot; the pistols are held in one hand, the off hand at rest', async () => {
+  const subject = squadFixture({ crew: HELD_CREW() });
+  await drive(subject, [[.6, []]]);
+  const byCrew = new Map(squad(subject).map(member => [member.crewId, member]));
+  const sanaa = subject.engine.resolveSquadRigDrawV188(byCrew.get('crew-07-sanaa-doyle'));
+  assert.equal(sanaa.pose.profile.weaponId, 'weapon-005-m56-smartgun'); assert.equal(sanaa.pose.gripStyleV188, 'hip-harness');
+  assert.equal(sanaa.pose.harnessV188.slot, 'weapon.m56-smartgun.harness.v188'); assert.equal(sanaa.pose.harnessV188.status, 'awaiting-final-art');
+  assert.ok(sanaa.pose.grip.y - sanaa.bodyRig.shoulders.near.y > 15, 'the rear grip is low, at the hip');
+  assert.ok(sanaa.pose.support, 'the support hand is on the front handle');
+  for (const crewId of ['crew-05-bishop-9', 'crew-03-idris-kwan']) {
+    const rig = subject.engine.resolveSquadRigDrawV188(byCrew.get(crewId));
+    assert.equal(rig.pose.profile.type, 'pistol', crewId); assert.equal(rig.pose.gripStyleV188, 'one-hand', crewId);
+    assert.equal(rig.pose.support, null, `${crewId}: no support hand on a pistol`);
+    const shoulder = rig.bodyRig.shoulders.near, arm = rig.bodyRig.armLengths.near.upper + rig.bodyRig.armLengths.near.fore;
+    assert.ok(Math.hypot(rig.pose.grip.x - shoulder.x, rig.pose.grip.y - shoulder.y) > arm * .75, `${crewId}: the near arm is extended`);
+  }
+  for (const member of squad(subject)) if (member.squadRigVisualV188) assert.ok(member.squadRigVisualV188.reachError < 1e-6, `${member.crewId}: hands on their contacts`);
 });

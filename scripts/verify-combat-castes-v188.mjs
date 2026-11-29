@@ -285,7 +285,8 @@ test('ceiling drones: Act I is admitted among the story chapters; the other spec
 // placed sentry is an instance object written in `placeablesV86.instances` (the deploy action needs a carried item);
 // a platform is added over the street for the ceiling, a wall for the blocked charge; the vent tests use the ship level
 // of `fixture()` and its real V62 vent network.
-const BOILER = 'enemy-014-boiler', PRAETORIAN = 'enemy-007-praetorian', QUEEN = 'enemy-008-queen', LURKER = 'enemy-011-lurker',
+// « Rampant » is its own catalogue caste since the owner decision LD-1 of 2026-11-29 (the Lurker lines are ambushers again).
+const BOILER = 'enemy-014-boiler', PRAETORIAN = 'enemy-007-praetorian', QUEEN = 'enemy-008-queen', LURKER = 'enemy-011-lurker', CRAWLER = 'enemy-572-crawler',
   REEF_STALKER = 'enemy-027-reef-stalker', CARAVAN_STALKER = 'enemy-034-caravan-stalker', BURSTER = 'enemy-016-burster', KORARI = 'enemy-050-korari-stalker';
 const profileOf = id => ({ behaviorProfileV119: resolveEnemyBehaviorV119(catalog(id)), profileId: id, id: `${id}:0` });
 const squadMate = (engine, x, floor, id) => ({ crewId: id, id, x, vx: 0, vy: 0, speed: 100, y: floor.y - 92, w: 44, h: 92, alive: true, downed: false, health: 100, maxHealth: 100,
@@ -296,17 +297,21 @@ test('lot D admissibility: identity and registry profile together, never a speci
   assert.equal(casteBehaviorIdV188(profileOf(BURSTER)), null, 'the Burster keeps burster-combat-v74');
   assert.equal(casteBehaviorIdV188(profileOf(PRAETORIAN)), 'praetorian'); assert.equal(isPraetorianCasteV188(profileOf(CARRIER)), false);
   assert.equal(casteBehaviorIdV188(profileOf(CARRIER)), 'carrier', 'the Carrier keeps its own rule');
-  assert.equal(casteBehaviorIdV188(profileOf(LURKER)), 'crawler'); assert.equal(casteBehaviorIdV188(profileOf('enemy-033-arcology-lurker')), 'crawler');
+  assert.equal(casteBehaviorIdV188(profileOf(CRAWLER)), 'crawler');
+  assert.equal(casteBehaviorIdV188(profileOf(LURKER)), 'ambusher', 'LD-1: the Lurker keeps its own rule'); assert.equal(casteBehaviorIdV188(profileOf('enemy-033-arcology-lurker')), 'ambusher');
   assert.equal(casteBehaviorIdV188(profileOf('enemy-015-prowler')), 'ambusher', 'the exact Prowler keeps its specialised runtime and the ambusher rule');
   assert.equal(casteBehaviorIdV188(profileOf(REEF_STALKER)), 'stalker'); assert.equal(casteBehaviorIdV188(profileOf(CARAVAN_STALKER)), 'stalker');
   assert.notEqual(casteBehaviorIdV188(profileOf(KORARI)), 'stalker', 'Korari is fauna with its own batch contract');
-  for (const id of [BOILER, PRAETORIAN, LURKER, REEF_STALKER]) {
-    assert.equal(casteBehaviorIdV188({ ...profileOf(id), isBoss: true }), null); assert.equal(casteBehaviorIdV188({ ...profileOf(id), hordeV132: true }), null);
+  for (const id of [BOILER, PRAETORIAN, LURKER, REEF_STALKER, CRAWLER]) {
+    assert.equal(casteBehaviorIdV188({ ...profileOf(id), isBoss: true }), null);
+    // A horde crawler keeps its floor rule (lunge, vents); the other horde actors keep the V132 base AI.
+    assert.equal(casteBehaviorIdV188({ ...profileOf(id), hordeV132: true }), id === CRAWLER ? 'crawler' : null);
   }
   // The registry is unchanged (Xeno Trials reads it): the identities are read, not remapped.
   assert.deepEqual([BOILER, PRAETORIAN, LURKER, REEF_STALKER, CARAVAN_STALKER].map(id => resolveEnemyBehaviorV119(catalog(id)).id), ['explosive', 'guardian', 'ambusher', 'ambusher', 'drone']);
+  assert.equal(resolveEnemyBehaviorV119(catalog(CRAWLER)).id, 'ambusher', 'the new caste is read through one added registry identity');
   const counts = {}; for (const entry of ENEMIES) { const id = casteBehaviorIdV188({ behaviorProfileV119: resolveEnemyBehaviorV119(entry), profileId: entry.id, id: entry.id }); counts[id] = (counts[id] || 0) + 1; }
-  assert.deepEqual([counts.boiler, counts.praetorian, counts.crawler, counts.stalker], [11, 11, 22, 22], 'every catalogue variant of the four lines, and only them');
+  assert.deepEqual([counts.boiler, counts.praetorian, counts.crawler, counts.stalker], [11, 11, 1, 22], 'every catalogue variant of the four lines, and only them');
   const source = read('src/caste-behaviors-v188.js');
   for (const caste of ['boiler', 'praetorian', 'crawler', 'stalker']) assert.ok(source.includes(`// | ${caste.padEnd(10)} |`), `${caste}: abilities and references documented`);
   assert.match(source, /Aliens: Colonial Marines \(2013\): a swollen caste/); assert.match(source, /Aliens versus Predator 2 \(2001\), Aliens vs\. Predator \(2010\)/);
@@ -399,8 +404,8 @@ test('production engine: a Praetorian keeps to its Queen until a marine comes ne
   engine.stop();
 });
 
-test('production engine: every Lurker (« Rampant ») clings under a real platform, drops on the marine and strikes on landing', async () => {
-  const { engine, events, enemies, p, floor } = await arena([LURKER, LURKER], [500, 700]);
+test('production engine: every « Rampant » (Crawler) clings under a real platform, drops on the marine and strikes on landing', async () => {
+  const { engine, events, enemies, p, floor } = await arena([CRAWLER, CRAWLER], [500, 700]);
   const ceiling = { id: 'test-ceiling', x: floor.x, y: floor.y - 360, w: floor.w, h: 20 }; engine.platforms.push(ceiling);
   tick(engine, 1 / 60); // the creature scale settles the body box on the first frame
   enemies.forEach(enemy => { delete enemy.casteV188; }); engine.attachCeilingDronesV188();
@@ -412,12 +417,35 @@ test('production engine: every Lurker (« Rampant ») clings under a real platfo
   engine.stop();
 });
 
+test('LD-1: a Lurker under the same ceiling keeps the « embusqué » rule of before lot D (still until 200 px, then a lunge)', async () => {
+  const { engine, enemies, p, floor } = await arena([LURKER, WARRIOR], [500, 900]);
+  engine.platforms.push({ id: 'test-ceiling', x: floor.x, y: floor.y - 360, w: floor.w, h: 20 });
+  tick(engine, 1 / 60); enemies.forEach(enemy => { delete enemy.casteV188; }); engine.attachCeilingDronesV188();
+  const lurker = enemies[0];
+  assert.equal(casteBehaviorIdV188(lurker), 'ambusher'); assert.notEqual(lurker.casteV188?.mode, 'ceiling', 'no Lurker on a ceiling');
+  const x = lurker.x; tick(engine, .5); assert.equal(lurker.x, x, 'still while the marine is far');
+  p.x = lurker.x - 150; tick(engine, .3); assert.equal(lurker.casteV188.triggered, true, 'it lunges once the marine is close');
+  engine.stop();
+});
+
+test('LD-1: the « Rampant » body is half the warrior’s height (59 / 118 px) and drawn on its Canvas placeholder slot', async () => {
+  const { engine, enemies } = await arena([CRAWLER, WARRIOR], [500, 900]);
+  tick(engine, 1 / 60);
+  const [crawler, warrior] = enemies;
+  assert.deepEqual([crawler.w, crawler.h], [60, 59]); assert.equal(warrior.h, 118); assert.equal(crawler.h / warrior.h, .5);
+  assert.equal(crawler.artSlotV188, 'enemy.crawler.body.v188'); assert.equal(crawler.creatureScaleV188.exempt, true);
+  const calls = []; const ctx = new Proxy({ save() {}, restore() {} }, { get: (target, key) => key in target ? target[key] : (...args) => calls.push(key) });
+  engine.drawEnemy(ctx, crawler);
+  assert.ok(calls.includes('beginPath') && calls.includes('ellipse') && !calls.includes('drawImage'), 'primitives only, no image');
+  engine.stop();
+});
+
 test('production engine: a crawler far from its target takes a real vent; a watched stalker never closes in, then flanks through one', async () => {
   const { engine, events } = await fixture({ keepEnemies: true });
   const network = engine.missionVentNetworkV62; assert.ok(network?.entrances?.length, 'the ship level has a V62 vent network');
   const entrance = network.entrances[0], p = engine.player; engine.insertionGraceV188 = null;
   const floorY = entrance.worldPosition.y;
-  const crawler = Object.assign(engine.createEnemy(catalog(LURKER), 900, entrance.worldPosition.x, floorY, { boss: false, keyCarrier: false }), { alert: true, revealed: 30, grounded: true });
+  const crawler = Object.assign(engine.createEnemy(catalog(CRAWLER), 900, entrance.worldPosition.x, floorY, { boss: false, keyCarrier: false }), { alert: true, revealed: 30, grounded: true });
   crawler.x = entrance.worldPosition.x - crawler.w / 2; crawler.y = floorY - crawler.h;
   engine.enemies = [crawler]; Object.assign(p, { x: entrance.worldPosition.x + 900, invulnerable: 99 });
   tick(engine, .2);

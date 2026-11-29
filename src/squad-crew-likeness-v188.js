@@ -29,9 +29,11 @@ export const SQUAD_CREW_SLOT_CONTRACT_V188 = freeze({
   legs: { anchors: ['hip', 'knee', 'ankle', 'heel', 'toe'], basis: 'PLAYER_COLONIAL_LEG_DEFINITIONS_V129', note: 'segmented thigh, shin and boot' }
 });
 
-const RIFLE = 'weapon-001-m41a-pulse-rifle', PISTOL = 'weapon-003-m4a3-service-pistol';
+const RIFLE = 'weapon-001-m41a-pulse-rifle', PISTOL = 'weapon-003-m4a3-service-pistol', SMARTGUN = 'weapon-005-m56-smartgun';
 // [crewId, slug, look]. Colours read from each atlas; weapon from the aiming
-// cell of the mission atlas (pistol for Kwan, BISHOP-9 and Orlov).
+// cell of the mission atlas (pistol for Kwan, BISHOP-9 and Orlov). Sanaa Doyle
+// holds the M56 smartgun on its harness since the owner decision Q-M7 of
+// 2026-11-29 (held-grip-styles-v188.js); before it, an M41A stood in.
 const LOOKS = [
   ['crew-01-mara-vega', 'mara-vega', { skin: '#b07a55', hair: '#2a1d17', hairStyle: 'bun', headgear: 'field-cap', gear: '#4f5a3a',
     headset: true, jacket: '#56603f', vest: 'armour', vestColor: '#26292b', trim: '#8e2f25', insignia: 'commander',
@@ -53,7 +55,7 @@ const LOOKS = [
     trousers: '#2a2e2a', kneepads: true, boots: '#171817', gloves: '#1e1e1e', weapon: RIFLE }],
   ['crew-07-sanaa-doyle', 'sanaa-doyle', { skin: '#4a2f22', hair: '#151010', hairStyle: 'curly', headgear: 'none', headset: true,
     jacket: '#5a6040', vest: 'armour', vestColor: '#2a2c2a', accent: '#f0a030', insignia: 'smartgunner', back: 'back-field-pack-v126',
-    trousers: '#5a5d40', kneepads: true, boots: '#211e1b', gloves: '#262626', weapon: RIFLE }],
+    trousers: '#5a5d40', kneepads: true, boots: '#211e1b', gloves: '#262626', weapon: SMARTGUN }],
   ['crew-08-maksim-orlov', 'maksim-orlov', { skin: '#d3a07e', hair: '#4a3326', hairStyle: 'short', beard: '#5b3f2c', headgear: 'flight-helmet',
     gear: '#3a3d40', visor: '#e39a2a', headset: true, jacket: '#26365a', vest: 'harness', vestColor: '#2a2d31', trim: '#c4572a',
     insignia: 'pilot', trousers: '#26365a', boots: '#2a211c', gloves: '#2a2a2a', weapon: PISTOL }],

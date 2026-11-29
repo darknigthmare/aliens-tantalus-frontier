@@ -8,6 +8,7 @@ import { VEHICLE_NATIVE_POSES_V122 } from './vehicle-native-visuals-v122.js';
 import { isEquipmentAdmittedV122 } from './equipment-release-v122.js';
 import { REVIEWED_EQUIPMENT_V121 } from './equipment-release-v121.js';
 import { resolveEnemyBehaviorV119 } from './enemy-behavior-registry-v119.js';
+import { CRAWLER_CATALOG_ENTRY_V188 } from './crawler-caste-v188.js';
 
 export const RELEASE = Object.freeze({
   name: 'ALIENS: TANTALUS FRONTIER',
@@ -270,6 +271,9 @@ const rangeTunedV188 = weapon => {
 // flamethrowers (WEAPON_CEILING_EXEMPT_V188) may exceed it; a hand-held finish whose measured damage per second would
 // cross it is capped (WEAPON_FINISH_CEILING_CAP_V188, measured on the dev range, docs/development/STAND_DE_TIR_REGLAGES_V188.md).
 export const WEAPON_FINISH_BONUS_V188 = Object.freeze({ Field: .05, Veteran: .1, Prototype: .15 });
+// LD-5 (owner decision of 2026-11-29) [PROPOSÉ]: the armoury price of a finish is the price of its base model
+// (src/save.js getProcurementQuote, same rule and rarity of the base) + 10 / 20 / 30 %, not a price of its own statistics.
+export const WEAPON_FINISH_PRICE_BONUS_V188 = Object.freeze({ Field: .1, Veteran: .2, Prototype: .3 });
 export const WEAPON_CEILING_ID_V188 = 'weapon-005-m56-smartgun';
 export const WEAPON_CEILING_EXEMPT_V188 = weapon => ['smart', 'flame', 'explosive', 'sentry'].includes(weapon?.family)
   || /smart ?gun|minigun|autocannon|heavy (?:pulse|assault)|incinerator|flamethrower|launcher|sadar|rpg|plasma discharger/i.test(String(weapon?.name || ''));
@@ -469,7 +473,11 @@ export const ENEMY_HYBRIDS_V64 = Object.freeze([
   })
 ]);
 
-export const ENEMIES = Object.freeze([...GENERATED_ENEMIES_V50, ...ENEMY_HYBRIDS_V64].map(entry => {
+// V188 (owner decision LD-1 of 2026-11-29): the « Rampant » (Crawler) caste, appended after the historical 571
+// entries; ids and order unchanged. Kept out of the weighted encounter selection (`encounterAdmissionV188`).
+export const ENEMY_CATALOG_ADDITIONS_V188 = Object.freeze([CRAWLER_CATALOG_ENTRY_V188].map(entry => Object.freeze({ ...entry,
+  behavior: resolveEnemyBehaviorV119(entry).runtimeBehavior })));
+export const ENEMIES = Object.freeze([...GENERATED_ENEMIES_V50, ...ENEMY_HYBRIDS_V64, ...ENEMY_CATALOG_ADDITIONS_V188].map(entry => {
   const behaviorProfileV119 = resolveEnemyBehaviorV119(entry);
   return Object.freeze({ ...entry, behaviorProfileV119, behaviorStatus: behaviorProfileV119.behaviorStatus,
     aiProfile: behaviorProfileV119.aiProfile });
@@ -652,7 +660,7 @@ export const CONTENT_TARGETS = Object.freeze({
   campaigns: 436,
   weapons: 146 + WEAPONS_ADDITIONS_V116.length + ADMITTED_WEAPON_ADDITIONS_V121.length + ADMITTED_WEAPON_ADDITIONS_V122.length + WEAPON_CATALOG_ADDITIONS_V188.length,
   equipment: 106,
-  enemies: 571,
+  enemies: 571 + ENEMY_CATALOG_ADDITIONS_V188.length, // + the V188 « Rampant » caste (LD-1)
   vehicles: VEHICLES.length,
   apexDossiers: 244,
   neuroXenoProfiles: 234,

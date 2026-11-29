@@ -1415,7 +1415,12 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "Grue tient parole si le marché tient. Défendre les étals dans le noir.",
       "ASPHODÈLE · LE SAS 7",
       "Un sas extérieur se cycle seul la nuit : trouver ce qui l’actionne.",
-      "Idris Kwan a vu le sas 7 se cycler sans personne devant. Un câble rongé, puis la gaine technique."
+      "Idris Kwan a vu le sas 7 se cycler sans personne devant. Un câble rongé, puis la gaine technique.",
+      "Rampant : plafond, chute et conduits",
+      "Xénomorphe bas qui avance à quatre pattes. Il se pend sous les passerelles, se laisse tomber sur un marine qui passe dessous et frappe en touchant le sol ; loin de sa proie, il prend un conduit.",
+      "Aucune caste nommée « Rampant » n’est documentée ; le comportement s’inspire des conduits d’Alien (1979), du plafond d’Aliens (1986) et du Lurker d’Aliens: Colonial Marines (2013). Adaptation du projet ; art provisoire.",
+      "Projet (caste « Rampant », décision du propriétaire du 2026-11-29)",
+      "Rampant"
     ],
     "changed": {
       "Extraire le renseignement synthétique": {
