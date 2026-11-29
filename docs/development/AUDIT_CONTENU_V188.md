@@ -934,3 +934,22 @@ Détail : bible §56.24 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_
 | Pistolet à une main (Q-M8 → B) | Bras proche tendu, main libre au repos (joueur, BISHOP-9, Kwan, Orlov) | — |
 
 Vérifications : `scripts/verify-crawler-caste-v188.mjs` (8 tests), `scripts/verify-owner-decisions-20261129-v188.mjs` (6 tests), `scripts/verify-combat-castes-v188.mjs`, `scripts/verify-squad-motion-rig-v188.mjs`, `scripts/verify-player-posture-v188.mjs`, `scripts/verify-creature-scale-v188.mjs`, `scripts/verify-bioforge-admissions-v132.mjs` ; QA Chromium `scripts/qa-owner-decisions-20261129-v188.mjs` (lanceur de développement, touches réelles ; injections déclarées dans le script) ; planche de contact des prises (non versée au dépôt).
+
+## Décisions du propriétaire du 2026-11-29 (second tour) : arrivée de l'Acte IV, ordre écrit, échos, entrées arrière, Echo-9, « Rampant », viseur
+
+Détail : bible §56.25 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « second tour »). Valeurs **[PROPOSÉ]**. Aucune image produite : fossé, caniveau, panneau de forçage, tableau du quai arrière et viseur sont des primitives Canvas, **pas de l'art terminé**.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| MD-4 arrivée de l'Acte IV | Fossé (caniveau, échelle, fossé dessinés) ou tête d'échelle industrielle selon l'approche ; zone sûre, grâce, checkpoint, reprise | Art du fossé ; Delta inchangé (question MD-4b) |
+| MD-5 ordre écrit | 8ᵉ pièce du dossier, manche de l'audience, seuil de Vega gardé | Relecture de la réplique de Halloran |
+| MC-1b noms des échos | 206 noms uniques, distincts des annexes | Relecture d'un échantillon à l'œil |
+| V-7d QZ-17 | Entrée par le quai arrière et le conduit de maintenance (forçage manuel), CIN-10 et tableau « à distance » | Variante de CIN-10 (question V-7d-b) ; QZ-17 complet non rejoué depuis l'arrière jusqu'au verdict |
+| V-7e 3.1 et S2 | Plateau (une membrane de moins, atterrissage bruyant) ; S2 par le sas arrière (disjoncteurs du côté arrière) | Parcours complet des deux missions par le nouveau site |
+| R1-a Echo-9 | « disponibles en réserve » | — |
+| LD-6 « Rampant » | Recherche faite, caste du projet marquée, Prowler cité | Art définitif |
+| LD-7 « Rampant » ambiant | C1-C4, S1-S4, sous le directeur de tension | Équilibrage (question LD-7b) |
+| Q-M9 viseur | Sanaa (mission), joueur (mission abaissé, hub relevé) | **Art définitif** ; Sanaa au hub (question Q-M9-b) |
+
+Vérifications : `scripts/verify-owner-decisions-20261129b-v188.mjs` (13 tests), test Q-M9 de `scripts/verify-squad-motion-rig-v188.mjs`, suites mises à jour (`verify-confrontation-v188`, `verify-story-dossier-v188`, `verify-act5-endings-v188`, `verify-landing-sites-v188`, `verify-second-entries-v188`, `verify-story-cinematics-v188`, `verify-crawler-caste-v188`) ; QA Chromium `scripts/qa-owner-decisions-20261129b-v188.mjs`.
+

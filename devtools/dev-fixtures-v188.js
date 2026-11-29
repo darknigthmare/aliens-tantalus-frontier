@@ -486,6 +486,11 @@ export function buildDevSaveV188(launch, options = {}) {
   if (launch.hub) {
     Object.assign(save.hub, launch.hub, { visited: [...new Set([...save.hub.visited, launch.hub.roomId])] });
   }
+  // Q-M9 (2026-11-29): a declared weapon is equipped (last of the loadout, as the operation brief reads it).
+  if (launch.weaponId) {
+    save.player.weaponIds = [...(save.player.weaponIds || []).filter(id => id !== launch.weaponId), launch.weaponId];
+    ledger.injections.add('weapon-equipped');
+  }
   if (launch.kind === 'view' || launch.kind === 'mission' || launch.kind === 'range') save.scene = 'hub';
   if (launch.campaignId && (launch.kind === 'mission' || launch.kind === 'range')) {
     const block = devCampaignBlockV188(save, launch.campaignId);
