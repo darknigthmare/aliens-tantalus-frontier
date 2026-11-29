@@ -947,7 +947,21 @@ const XENO_ORIGINAL_ARENA_SOURCE_ONLY_V193 = new Set([
   'scripts/verify-xeno-original-arenas-v193.mjs'
 ]);
 
-export const XENO_AUDIT_TERMINAL_PATH = 'scripts/audit-xeno-trials-v235.mjs';
+export const XENO_AUDIT_TERMINAL_PATH = 'scripts/audit-xeno-trials-v236.mjs';
+const XENO_GAMEPLAY_SOURCE_ONLY_V236 = new Set([
+  'scripts/audit-xeno-trials-v235.mjs',
+  'scripts/verify-xeno-trials-character-routes-v236.mjs',
+  'scripts/verify-xeno-trials-investigations-v236.mjs',
+  'scripts/verify-xeno-trials-runtime-v236.mjs',
+  'scripts/verify-xeno-trials-coop-checkpoint-v236.mjs',
+  'scripts/verify-xeno-trials-replay-v236.mjs',
+  'scripts/verify-xeno-trials-duo-v236.mjs',
+  'scripts/verify-xeno-trials-ui-v236.mjs',
+  'docs/forge/xeno-trials/V236-GAMEPLAY.md',
+  'docs/forge/xeno-trials/V236-PRIORITIES.md',
+  'docs/forge/xeno-trials/backlog-v236.json',
+  'docs/forge/xeno-trials/combat-guide-coverage-v236.json'
+]);
 const XENO_GAMEPLAY_SOURCE_ONLY_V235 = new Set([
   'scripts/audit-xeno-trials-v234.mjs',
   'scripts/verify-xeno-trials-pad-bindings-v235.mjs',
@@ -1118,6 +1132,7 @@ const XENO_GAMEPLAY_SOURCE_ONLY_V219 = new Set([
 // private fixtures anywhere inside the distribution tree.
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
   if (typeof path !== 'string' || !path || path.includes('\\') || path.startsWith('/')) return false;
+  if (XENO_GAMEPLAY_SOURCE_ONLY_V236.has(path)) return !built && !directory;
   if (XENO_GAMEPLAY_SOURCE_ONLY_V235.has(path)) return !built && !directory;
   if (XENO_GAMEPLAY_SOURCE_ONLY_V234.has(path)) return !built && !directory;
   if (XENO_CONTINUATION_SOURCE_ONLY_V233.has(path)) return !built && !directory;

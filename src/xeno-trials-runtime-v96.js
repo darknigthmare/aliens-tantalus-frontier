@@ -1,5 +1,7 @@
 import { getXenoTrialsCoopViewV235 as getXenoTrialsCoopViewV234 } from './xeno-trials-coop-v235.js';
 import { getXenoTrialsCoopActorsV234 } from './xeno-trials-coop-v234.js';
+import { resumeXenoTrialsCoopCheckpointV236 } from './xeno-trials-coop-checkpoint-v236.js';
+import { getXenoTrialsDuoViewV236 } from './xeno-trials-duo-v236.js';
 import { getXenoTrialsPlayerKeysV234, validateXenoTrialsBindingsV234 } from './xeno-trials-bindings-v234.js';
 import { validateXenoTrialsPadBindingsV235 } from './xeno-trials-pad-bindings-v235.js';
 import { createXenoTrialsAdvancedTrainingObserverV235 as createXenoTrialsAdvancedTrainingObserverV234 } from './xeno-trials-advanced-training-v235.js';
@@ -134,7 +136,14 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   const duelCheckpoint = options.resumeDuelSnapshot && createXenoTrialsDuelCheckpointV197(options.resumeDuelSnapshot, options.config);
   if (options.resumeSnapshot && (!hordeCheckpoint || options.resumeDuelSnapshot) || options.resumeDuelSnapshot && !duelCheckpoint)
     throw new Error('Point de reprise incompatible avec cette évaluation.');
-  const restored = duelCheckpoint?.snapshot || (hordeCheckpoint && restoreXenoTrialsHordeMatchV180(hordeCheckpoint.snapshot));
+  if (options.coopCheckpointV236 && (options.replayV232 || options.resumeSnapshot || options.resumeDuelSnapshot
+    || options.practiceV207 || options.advancedTrainingV234 || !options.config?.coopV234))
+    throw new Error('Liaison coopérative incompatible avec cette session.');
+  const coopRestoredV236 = options.coopCheckpointV236
+    ? resumeXenoTrialsCoopCheckpointV236(options.coopCheckpointV236, options.coopOwnerV236, options.coopProfileV236) : null;
+  if (options.coopCheckpointV236 && (!coopRestoredV236 || JSON.stringify(coopRestoredV236.match.config)
+    !== JSON.stringify(createXenoTrialsMatchV96(options.config).config))) throw new Error('Liaison coopérative non vérifiable.');
+  const restored = coopRestoredV236?.match || duelCheckpoint?.snapshot || (hordeCheckpoint && restoreXenoTrialsHordeMatchV180(hordeCheckpoint.snapshot));
   if (hordeCheckpoint && !restored) throw new Error('Point de reprise invalide.');
   const replayPlayerV232 = options.replayV232 ? createXenoTrialsReplayPlayerV232(options.replayV232) : null;
   if (options.replayV232 && !replayPlayerV232) throw new Error('Archive MIRE incompatible.');
@@ -159,9 +168,27 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   const readPadBindingsV235 = () => padBindingsOverrideV235 !== undefined ? padBindingsOverrideV235
     : typeof options.getPadBindingsV235 === 'function' ? options.getPadBindingsV235() : options.padBindingsV235 ?? null;
   const exhibitionV232 = match.config.exhibitionV232 || null;
-  const replayRecorderV232 = (exhibitionV232 || coopV234) && !advancedTrainingV234 && !replayPlayerV232 && !restored && options.recordReplayV232 !== false
-    ? createXenoTrialsReplayRecorderV232(match) : null;
+  const replayRecorderV232 = coopRestoredV236?.recorder || ((exhibitionV232 || coopV234) && !advancedTrainingV234 && !replayPlayerV232 && !restored
+    && (coopV234 || options.recordReplayV232 !== false) ? createXenoTrialsReplayRecorderV232(match) : null);
   let replayReceiptV232 = null, replayEmittedV232 = false, localInputV232 = null;
+  let coopCheckpointStatusV236 = { saved: Boolean(coopRestoredV236), tick: coopRestoredV236?.match.tick ?? null,
+    reason: coopRestoredV236 ? 'restored' : null }, savedCoopReplayIdV236 = options.coopCheckpointV236?.replay.id || null;
+  function canSaveCoopV236() {
+    return Boolean(coopV234 && !replayPlayerV232 && loaded && !assetFailure && !stopped && match.paused
+      && !match.result && match.phase !== 'match-over' && replayRecorderV232?.getState().active
+      && replayRecorderV232.getState().steps > 0 && typeof options.onCoopCheckpointV236 === 'function');
+  }
+  function saveCoopCheckpointV236(reason = 'manual') {
+    if (!canSaveCoopV236()) return false;
+    const record = replayRecorderV232.capture(match);
+    if (!record) return false;
+    if (record.id === savedCoopReplayIdV236) return true;
+    let saved = false;
+    try { saved = options.onCoopCheckpointV236(record) === true; } catch { saved = false; }
+    coopCheckpointStatusV236 = { saved, tick: match.tick, reason };
+    if (saved) savedCoopReplayIdV236 = record.id;
+    return saved;
+  }
   const teamFightersV232 = () => match.tagV232
     ? ['player', 'opponent'].flatMap(side => match.tagV232.teams[side].members) : match.fighters;
   function releaseControlsV232(side, held = {}) {
@@ -184,13 +211,19 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     if (replayEmittedV232 || !replayRecorderV232) return;
     replayEmittedV232 = true;
     replayReceiptV232 = replayRecorderV232.finish(match);
-    if (replayReceiptV232) options.onReplayV232?.(replayReceiptV232);
+    if (replayReceiptV232 && options.recordReplayV232 !== false) options.onReplayV232?.(replayReceiptV232);
   }
   const keyActionV232 = code => localInputV232?.ownsOpponentKey(code) ? null
     : getXenoTrialsPlayerKeysV234(readBindingsV234(), { side: 'player',
       mode: coopV234 || exhibitionV232?.controls === 'local' ? 'local' : 'solo', team: exhibitionV232?.mode === 'tag' })[code];
   const practiceV207 = createXenoTrialsPracticeV207(options.practiceV207, match, options.practiceSandboxV208, options.practiceRecordingV209);
   const hordeProtocol = getXenoTrialsHordeProtocolV180(match.config.hordeV180?.protocolId);
+  // A session-local laboratory clock. It cannot change objective workshops,
+  // paid evaluations, checkpoints, exhibitions or archive playback.
+  const labV236 = options.practiceV207 === 'sandbox' && practiceV207?.view().sandbox === true
+    && !advancedTrainingV234 && !restored && !replayPlayerV232 && !exhibitionV232 && !coopV234
+    && !hordeProtocol && !match.config.operationV188 && !match.operationV188
+    ? { speed: 1, frameSteps: 0 } : null;
   const swarmMotion = createXenoTrialsSwarmMotionV180();
   const observesDrawnReaction = fighter => {
     const art = getXenoTrialsArtV96(fighter?.id, fighter?.variant);
@@ -262,12 +295,18 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   let operationSceneV204 = null;
   const snapshot = () => ({ ...getXenoTrialsSnapshotV96(match), presentation: presentationView(),
     ...(match.clashV233 ? { clashViewV233: getXenoTrialsClashViewV233(match) } : {}),
+    ...(match.duoV236 ? { duoViewV236: getXenoTrialsDuoViewV236(match) } : {}),
     ...(exhibitionV232 ? { exhibitionViewV232: { format: exhibitionV232.mode, controls: exhibitionV232.controls,
       tag: getXenoTrialsTagViewV232(match), assists: getXenoTrialsAssistViewV232(match),
       local: localInputV232?.view() || null } } : {}),
     ...(replayPlayerV232 ? { replayV232: replayPlayerV232.getView(), paused: replayPlayerV232.getView().paused } : {}),
     ...(practiceV207 ? { practiceV207: practiceV207.view() } : {}),
+    ...(labV236 ? { labV236: { speed: labV236.speed, frameSteps: labV236.frameSteps,
+      paused: isPaused(), canSetSpeed: canEditLabV236(), canStepFrame: canEditLabV236()
+        && !outroPlaying() && tauntV156?.phase !== 'playing', rewardEligible: false } } : {}),
     ...(coopV234 ? { coopViewV234: getXenoTrialsCoopViewV234(match), localInputV234: localInputV232?.view() || null } : {}),
+    ...(coopV234 && !replayPlayerV232 ? { coopCheckpointV236: { ...coopCheckpointStatusV236,
+      canSave: canSaveCoopV236(), resumed: Boolean(coopRestoredV236), rewardEligible: false } } : {}),
     ...(advancedTrainingV234 ? { advancedTrainingV234: advancedTrainingV234.view() } : {}),
     audioV189: sound.getState(),
     stageSceneV190: { rear: stageSceneRearV190, front: stageSceneFrontV190 },
@@ -1028,8 +1067,36 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     previousTime = null; frameDelta = 0;
     if (raf !== null) cancelFrame(raf); raf = null;
     sound.pause();
-    checkpointNow('pause'); armPausedGamepad();
+    checkpointNow('pause'); saveCoopCheckpointV236('pause'); armPausedGamepad();
     notify(true); render(); return true;
+  }
+  function canEditLabV236() {
+    return Boolean(labV236 && running && loaded && !stopped && !assetFailure && windowAvailable()
+      && match.paused && match.phase === 'active' && practiceV207.active && !presentationView().blocksSimulation);
+  }
+  function setLabSpeedV236(speed) {
+    if (![.25, .5, 1].includes(speed) || !canEditLabV236()) return false;
+    labV236.speed = speed;
+    previousTime = null; frameDelta = 0;
+    render(); notify(true); return true;
+  }
+  function stepLabFrameV236() {
+    if (!canEditLabV236() || outroPlaying() || tauntV156?.phase === 'playing') return false;
+    const before = match.tick, input = {};
+    // The pause entry already released physical controls. Do not pause again
+    // after every frame: native pause gates would erase an evolving parry or
+    // movement state. No observer/callback sees the temporary unpaused state.
+    match.paused = false; match.accumulator = 0;
+    try {
+      stepXenoTrialsMatchV96(match, XENO_TRIALS_STEP_V96, input, practiceV207.opponentInput(input));
+      practiceV207.observe(input, match.tick !== before);
+    } finally { match.paused = true; match.accumulator = 0; previousTime = null; }
+    if (match.tick === before) return false;
+    labV236.frameSteps++;
+    if (!practiceV207.active) { running = false; clearInputs(); }
+    frameDelta = XENO_TRIALS_STEP_V96;
+    notifyElapsed += XENO_TRIALS_STEP_V96;
+    render(); notify(true); return true;
   }
   function resume() {
     if (replayPlayerV232) {
@@ -1224,7 +1291,8 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     // Also cover a missed browser blur event without accumulating elapsed debt.
     if (!windowAvailable()) { pause(); return; }
     if (stopped) return;
-    const dt = previousTime === null ? 0 : clamp((timestamp - previousTime) / 1000, 0, .25);
+    const wallDt = previousTime === null ? 0 : clamp((timestamp - previousTime) / 1000, 0, .25);
+    const dt = labV236 && labV236.speed !== 1 ? wallDt * labV236.speed : wallDt;
     frameDelta = dt;
     previousTime = timestamp;
     if (checkpointRetry) checkpointRetry.delay -= dt;
@@ -1423,6 +1491,10 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   }
   function stop() {
     if (stopped) return;
+    if (coopV234 && !replayPlayerV232 && !match.result) {
+      if (!isPaused()) pause();
+      saveCoopCheckpointV236('stop');
+    }
     checkpointNow('stop'); finishReplayV232(); localInputV232?.stop(); sound.stop();
     stopped = true; running = false; outroV155 = null; terminalV156=null; tauntV156=null; exitV157=null; landingV157=null;
     finisherV207 = null; finisherViewV207 = null; finisherFixturesV208 = []; neutralFinisherV211 = null;
@@ -1433,6 +1505,8 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     canvas.width = originalSize.width; canvas.height = originalSize.height;
   }
   return Object.freeze({ start, pause, resume, stop, skipSequence, taunt, activateFinisher,
+    saveCoopCheckpointV236() { const saved = saveCoopCheckpointV236(); if (!stopped) notify(true); return saved; },
+    getLabSpeedV236() { return labV236?.speed ?? null; }, setLabSpeedV236, stepLabFrameV236,
     unlockAudio(event) { return !stopped ? sound.unlock(event) : Promise.resolve(false); },
     setAudioEnabled(value) { if (!stopped) { sound.setEnabled(value); notify(true); } },
     exit() { if (exited || stopped) return; exited = true; stop(); options.onExit?.(); },

@@ -18,7 +18,7 @@ export const XENO_TRIALS_REPLAY_LIMITS_V232 = Object.freeze({
 // SHA-256 of the sorted, transitive ES-module source closure of the native
 // engine. The verifier can refresh this line with --update-source-hash after a
 // deliberate engine change; older source identities are never played silently.
-export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = 'ad365868d1df29ecac30ec71538bc709cf8a403ccc14515e892e02730d0a9ada';
+export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '0bea0f41e1ef489274dfdcde7971f523f30f16db86e1dcbc3f858610fa77a427';
 export const XENO_TRIALS_REPLAY_ACTIONS_V232 = Object.freeze([
   'left', 'right', 'jump', 'guard', 'light', 'heavy', 'special', 'super',
   'crouch', 'evade', 'antiAir', 'parry', 'signature2', 'signature3', 'tag', 'assist', 'interact',
@@ -93,7 +93,9 @@ function validMember(member) {
   return definition.variants.length ? definition.variants.includes(member.variant) : member.variant === null;
 }
 function validExhibition(value) {
-  const optional = ['assistProfilesV233', 'clashV233'].filter(key => Object.hasOwn(value || {}, key));
+  const optional = ['assistProfilesV233', 'clashV233', 'duoV236'].filter(key => Object.hasOwn(value || {}, key));
+  if (Object.hasOwn(value || {}, 'duoV236') && (value.duoV236 !== true || value.mode !== 'tag'
+    || value.controls !== 'local' || value.assists !== true)) return false;
   if (Object.hasOwn(value || {}, 'assistProfilesV233') && (value.mode !== 'tag' || value.assists !== true
     || !validateXenoTrialsAssistProfilesV233(value.assistProfilesV233))) return false;
   if (Object.hasOwn(value || {}, 'clashV233') && (!keys(value.clashV233, ['mode'])
@@ -190,11 +192,21 @@ export function exportXenoTrialsReplayV232(value) {
  * while presentation blocks simulation. A failed/aborted recording is unsavable.
  */
 export function createXenoTrialsReplayRecorderV232(match) {
+  return createRecorderV236(match);
+}
+
+// A prefix is admitted only by restoreXenoTrialsReplayRecorderV236 below, after
+// every operation was reproduced by the native engine. Callers cannot seed a
+// recorder with a snapshot, borrowed CPU state, or an unverified prefix.
+function createRecorderV236(match, prefix = null) {
   try {
     const config = normalizedConfig(match?.config);
-    if (!config || hashXenoTrialsReplayStateV232(match) !== hashXenoTrialsReplayStateV232(createXenoTrialsMatchV96(config))) return null;
-    let pending = null, stopped = false, issue = null, operations = 0, seconds = 0, lifecycle = 0, steps = 0;
-    const runs = [], checks = [];
+    if (!config || !prefix && hashXenoTrialsReplayStateV232(match) !== hashXenoTrialsReplayStateV232(createXenoTrialsMatchV96(config))) return null;
+    let pending = null, stopped = false, issue = null, operations = prefix?.operations || 0,
+      seconds = prefix?.durationSeconds || 0,
+      lifecycle = prefix?.runs.filter(row => typeof row[0] !== 'number').length || 0,
+      steps = prefix?.runs.reduce((sum, row) => sum + (typeof row[0] === 'number' ? row[0] : 0), 0) || 0;
+    const runs = copy(prefix?.runs || []), checks = copy(prefix?.checks || []);
     const fail = reason => { issue = reason; stopped = true; pending = null; return false; };
     const check = state => {
       if (checks.at(-1)?.[0] === operations) checks.pop();
@@ -215,6 +227,18 @@ export function createXenoTrialsReplayRecorderV232(match) {
       if (stopped || pending) return pending ? fail('unfinished-step') : false;
       if (++lifecycle > LIMITS.lifecycle) return fail('lifecycle-limit');
       return append(state, row);
+    };
+    const capture = (state, stop) => {
+      if (stopped || pending || state !== match || !steps) return null;
+      check(state); if (stop) stopped = true; if (issue) return null;
+      const replay = { format: FORMAT, version: 232, sourceHash: XENO_TRIALS_REPLAY_SOURCE_HASH_V232,
+        id: '', config: copy(config), runs, checks, operations, durationSeconds: seconds,
+        ticks: state.tick, complete: state.phase === 'match-over' && state.result?.completed === true,
+        finalHash: checks.at(-1)[1] };
+      replay.id = replayId(replay);
+      const admitted = normalizeXenoTrialsReplayV232(replay);
+      if (!admitted) fail('invalid-capture');
+      return admitted;
     };
     return Object.freeze({
       beforeStep(state, dt, playerInput = {}, opponentInput = null) {
@@ -240,21 +264,49 @@ export function createXenoTrialsReplayRecorderV232(match) {
         if (state !== match || state.paused || !['active', 'intro'].includes(state.phase) || state.round < 2) return false;
         return lifecycleEntry(state, ['round']);
       },
-      finish(state = match) {
-        if (stopped || pending || state !== match || !steps) return null;
-        check(state); stopped = true; if (issue) return null;
-        const replay = { format: FORMAT, version: 232, sourceHash: XENO_TRIALS_REPLAY_SOURCE_HASH_V232,
-          id: '', config: copy(config), runs, checks, operations, durationSeconds: seconds,
-          ticks: state.tick, complete: state.phase === 'match-over' && state.result?.completed === true,
-          finalHash: checks.at(-1)[1] };
-        replay.id = replayId(replay);
-        const admitted = normalizeXenoTrialsReplayV232(replay);
-        if (!admitted) issue = 'invalid-capture';
-        return admitted;
-      },
+      capture(state = match) { return capture(state, false); },
+      finish(state = match) { return capture(state, true); },
       abort() { return fail('aborted'); },
       getState() { return { active: !stopped, issue, operations, durationSeconds: seconds, runs: runs.length, steps }; },
     });
+  } catch { return null; }
+}
+
+/** Resume an incomplete logical transcript as a LIVE native match. This is not
+ * the replay viewer's detached presentation snapshot. CPU memory, RNG, pending
+ * projectiles, actor instances, and rearm edges are rebuilt from operation zero.
+ * The synchronous work is bounded by the ordinary replay limits. No progression
+ * eligibility is inferred from this free-play reconstruction.
+ */
+export function restoreXenoTrialsReplayRecorderV236(value) {
+  try {
+    const replay = normalizeXenoTrialsReplayV232(value);
+    if (!replay || replay.complete) return null;
+    const match = createXenoTrialsMatchV96(replay.config);
+    let position = 0, checkIndex = 0;
+    for (const row of replay.runs) {
+      const count = typeof row[0] === 'number' ? row[0] : 1;
+      for (let offset = 0; offset < count; offset++) {
+        if (typeof row[0] === 'number') {
+          if (match.paused || match.phase === 'match-over') return null;
+          stepXenoTrialsMatchV96(match, row[1], inputFor(row[2]), row[3] === null ? null : inputFor(row[3]));
+        } else {
+          const accepted = row[0] === 'pause' ? setXenoTrialsPausedV96(match, row[1])
+            : row[0] === 'release' ? releaseXenoTrialsControlsV150(match, row[1], inputFor(row[2]))
+              : nextXenoTrialsRoundV96(match);
+          if (!accepted) return null;
+        }
+        position++;
+        if (replay.checks[checkIndex]?.[0] === position) {
+          if (hashXenoTrialsReplayStateV232(match) !== replay.checks[checkIndex][1]) return null;
+          checkIndex++;
+        }
+      }
+    }
+    if (position !== replay.operations || match.tick !== replay.ticks || match.phase === 'match-over'
+      || hashXenoTrialsReplayStateV232(match) !== replay.finalHash) return null;
+    const recorder = createRecorderV236(match, replay);
+    return recorder ? { match, recorder } : null;
   } catch { return null; }
 }
 

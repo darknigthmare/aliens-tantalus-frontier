@@ -53,6 +53,9 @@ import { initializeXenoTrialsClashV233, resetXenoTrialsClashV233, maybeBeginXeno
 import { initializeXenoTrialsCoopV234, stepXenoTrialsCoopV234,
   gateXenoTrialsCoopV234 } from './xeno-trials-coop-v234.js';
 import { normalizeXenoTrialsCoopV235 } from './xeno-trials-coop-v235.js';
+import { initializeXenoTrialsDuoV236, stepXenoTrialsDuoV236, observeXenoTrialsDuoLaunchV236,
+  afterXenoTrialsDuoV236, gateXenoTrialsDuoV236, releaseXenoTrialsDuoControlsV236,
+  resetXenoTrialsDuoV236 } from './xeno-trials-duo-v236.js';
 export { XENO_TRIALS_ATTACKS_V96 } from './xeno-trials-combat-contract-v186.js';
 
 export const XENO_TRIALS_STEP_V96 = 1 / 120;
@@ -96,6 +99,8 @@ export function createXenoTrialsMatchV96(config = {}) {
     const clash = config.exhibitionV232.clashV233;
     if (clash && typeof clash === 'object' && ['timing', 'auto'].includes(clash.mode))
       exhibition.clashV233 = { mode: clash.mode };
+    if (exhibition.mode === 'tag' && exhibition.assists && exhibition.controls === 'local'
+      && config.exhibitionV232.duoV236 === true) exhibition.duoV236 = true;
   }
   const operation = getXenoTrialsOperationV188(config.activityV119?.branch === 'operations' ? config.activityV119.id : config.operationV188?.id);
   const hordeProtocol = getXenoTrialsHordeProtocolV180(coop?.protocolId || operation?.hordeProtocolId || (config.activityV119?.branch === 'horde'
@@ -150,6 +155,7 @@ export function createXenoTrialsMatchV96(config = {}) {
     initializeXenoTrialsAssistsV232(match);
   }
   initializeXenoTrialsClashV233(match);
+  initializeXenoTrialsDuoV236(match);
   return match;
 }
 function event(match, type, extra = {}) {
@@ -260,6 +266,7 @@ function finishRound(match, reason) {
   match.projectiles = []; clearXenoTrialsAcidV152(match);
   if (match.tagV232) {
     for (const team of Object.values(match.tagV232.teams)) team.transition = null;
+    gateXenoTrialsDuoV236(match, undefined, exhibitionNativeV232(match), 'round-end');
     gateXenoTrialsTagV232(match); cancelXenoTrialsAssistsV232(match, 'round-end', exhibitionNativeV232(match));
   }
   const terminal = match.wins.player >= match.config.roundsToWin || match.wins.opponent >= match.config.roundsToWin || match.round >= match.config.roundsToWin * 2 + 1;
@@ -304,6 +311,7 @@ export function nextXenoTrialsRoundV96(match) {
     initializeXenoTrialsAssistsV232(match);
   }
   if (match.clashV233) resetXenoTrialsClashV233(match);
+  resetXenoTrialsDuoV236(match);
   event(match, 'round-start', { round: match.round }); return true;
 }
 export function setXenoTrialsPausedV96(match, paused) {
@@ -314,6 +322,7 @@ export function setXenoTrialsPausedV96(match, paused) {
     return true;
   }
   if (paused === true && match.tagV232) {
+    gateXenoTrialsDuoV236(match, undefined, exhibitionNativeV232(match), 'pause');
     gateXenoTrialsTagV232(match); gateXenoTrialsAssistsV232(match);
     cancelXenoTrialsAssistsV232(match, 'pause', exhibitionNativeV232(match));
   }
@@ -344,6 +353,7 @@ export function releaseXenoTrialsControlsV150(match, side, controls = {}) {
   if (match.tagV232) {
     releaseXenoTrialsTagControlsV232(match, side, controls);
     releaseXenoTrialsAssistControlsV232(match, side, controls);
+    releaseXenoTrialsDuoControlsV236(match, side, controls);
   }
   for (const action of ACTIONS) if (controls[action] !== true) {
     fighter.rearmControls[action] = false;
@@ -1047,6 +1057,7 @@ function fixedStep(match, playerControls, opponentControls, dt) {
   match.tick++;
   if (match.synthEffectsV110) match.synthEffectsV110 = match.synthEffectsV110.map(effect => ({ ...effect, life: effect.life - dt })).filter(effect => effect.life > 0);
   if (match.phase !== 'active') {
+    if (match.duoV236) gateXenoTrialsDuoV236(match, { player: playerControls, opponent: opponentControls }, exhibitionNativeV232(match, dt));
     gateXenoTrialsClashV233(match, { player: playerControls, opponent: opponentControls }, exhibitionNativeV232(match, dt));
     if (match.tagV232) {
       gateXenoTrialsTagV232(match, { player: playerControls, opponent: opponentControls });
@@ -1070,6 +1081,7 @@ function fixedStep(match, playerControls, opponentControls, dt) {
   }
   if (match.clashV233?.active) {
     const native = exhibitionNativeV232(match, dt);
+    gateXenoTrialsDuoV236(match, { player: playerControls, opponent: opponentControls }, native, 'clash');
     // Absolute deadlines must hold with the countdown timers while the scene
     // owns this tick. Advancing match.tick alone must not make a tag/parry ready.
     for (const team of Object.values(match.tagV232?.teams || {}))
@@ -1094,6 +1106,8 @@ function fixedStep(match, playerControls, opponentControls, dt) {
   }
   if (match.tagV232) {
     const native = exhibitionNativeV232(match, dt);
+    const duoControlsV236 = stepXenoTrialsDuoV236(match, { player: playerControls, opponent: opponentControls }, native);
+    playerControls = duoControlsV236.player; opponentControls = duoControlsV236.opponent;
     stepXenoTrialsTagV232(match, { player: playerControls, opponent: opponentControls }, native);
     const assistControls = opponentControls === null && askXenoTrialsAssistV232(match, 'opponent')
       ? { assist: true } : opponentControls;
@@ -1103,6 +1117,7 @@ function fixedStep(match, playerControls, opponentControls, dt) {
   const order = a.x <= b.x ? 1 : -1;
   const playerRelease = fighterStep(match, a, b, playerControls, dt);
   const opponentRelease = fighterStep(match, b, a, opponentControls || reactToLowStrikeV207(match, b, a, aiInput(match, dt)), dt);
+  if (match.duoV236) observeXenoTrialsDuoLaunchV236(match, exhibitionNativeV232(match, dt));
   resolveXenoTrialsBodiesV105(a, b, order);
   const impactOrder = a.x <= b.x ? 1 : -1;
   const exposedV232 = match.tagV232 ? [...match.fighters, ...getXenoTrialsAssistActorsV232(match)] : match.fighters;
@@ -1194,6 +1209,7 @@ function fixedStep(match, playerControls, opponentControls, dt) {
     impact => applyImpact(match, impact), (type, details) => event(match, type, details));
   if (match.tagV232) {
     afterXenoTrialsAssistsV232(match, exhibitionNativeV232(match, dt));
+    afterXenoTrialsDuoV236(match, exhibitionNativeV232(match, dt));
     afterXenoTrialsTagV232(match, exhibitionNativeV232(match, dt));
   }
   resolveXenoTrialsBodiesV105(match.fighters[0], match.fighters[1], impactOrder);
