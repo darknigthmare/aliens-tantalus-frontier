@@ -1,3 +1,4 @@
+import { publicRecoveredDlcArchivePathAdmission20261126, verifyRecoveredDlcArchives20261126 } from './dlc-source-archive-admission-20261126.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createReadStream, readFileSync } from 'node:fs';
@@ -63,6 +64,8 @@ export function reviewedProjectRecovery20261116() {
 /** null delegates unrelated paths to the established release policy. */
 export function projectRecoveryPathAdmission20261116(path, { directory = false, built = false } = {}) {
   if (!validPath(path)) return false;
+  const dlcRecovery = publicRecoveredDlcArchivePathAdmission20261126(path, { directory, built });
+  if (dlcRecovery !== null) return dlcRecovery;
   if (PROJECT_RECOVERY_TOOLS_20261116.includes(path)) return !directory && !built;
   if (path !== 'archives' && path !== PROJECT_RECOVERY_ROOT_20261116
     && !path.startsWith(`${PROJECT_RECOVERY_ROOT_20261116}/`)) return null;
@@ -84,6 +87,7 @@ export async function verifyProjectRecoveryArchive20261116(root, {
 } = {}) {
   const directory = join(resolve(root), PROJECT_RECOVERY_ROOT_20261116);
   if (built) {
+    await verifyRecoveredDlcArchives20261126(root, { built });
     try { await lstat(join(resolve(root), 'archives')); }
     catch (error) { if (error?.code === 'ENOENT') return { ok: true, files: 0, bytes: 0, built: true }; throw error; }
     throw new Error('Project recovery archives must not be present in a built distribution.');
@@ -118,6 +122,7 @@ export async function verifyProjectRecoveryArchive20261116(root, {
   for (const path of inventory.files.keys()) assert.ok(seen.has(path), `Missing project recovery member: ${path}`);
   // A concurrent edit cannot replace the manifest after its first validation.
   assert.equal(digest(await readFile(manifestPath)), expectedSha256, 'Project recovery manifest changed during verification.');
+  if (expectedSha256 === PROJECT_RECOVERY_MANIFEST_SHA256_20261116) await verifyRecoveredDlcArchives20261126(root);
   return { ok: true, files: seen.size, bytes, manifestSha256: expectedSha256, built: false };
 }
 

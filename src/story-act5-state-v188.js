@@ -15,6 +15,9 @@ export const ACT5_TRAILER_IDS_V188 = Object.freeze(['colonists', 'freight']);
 export const ACT5_DROP_CAUSES_V188 = Object.freeze(['road', 'bridge', 'timeout', 'collapse', 'horde', 'queen', 'decoy']);
 export const ACT5_RACE_MISSIONS_V188 = Object.freeze(['act5-last-run', 'act5-depot-queen']);
 export const ACT5_QUEEN_OUTCOMES_V188 = Object.freeze(['killed']);
+// V188 campaign combat lot C (colony-siege-v188.js): what the night of the walls or the evacuation left, additive.
+export const ACT5_SIEGE_MISSIONS_V188 = Object.freeze(['act5-port-walls', 'act5-evacuation']);
+export const ACT5_RECOVERY_RESULTS_V188 = Object.freeze(['repelled', 'taken']);
 const CREW_ID = /^crew-\d{2}-[a-z0-9-]{1,40}$/;
 const MAX_TALKED = 16;
 
@@ -47,6 +50,15 @@ function normalizeDecision(raw) {
     signerEstablished: raw.signerEstablished === true, restitution: raw.restitution === true, recoveryAttempt: raw.recoveryAttempt === true };
 }
 
+/** `siegeV188`: present only once a siege mission succeeded (older saves never have it). */
+export function normalizeAct5SiegeV188(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const mission = pick(ACT5_SIEGE_MISSIONS_V188, raw.mission);
+  if (!mission) return null;
+  return { mission, losses: count(raw.losses, 99), breaches: count(raw.breaches, 99), sentriesLost: count(raw.sentriesLost, 16),
+    boarded: count(raw.boarded, 99), recovery: mission === 'act5-port-walls' ? pick(ACT5_RECOVERY_RESULTS_V188, raw.recovery) : null };
+}
+
 /** Returns null when the save holds nothing for Act V (older saves, before the threshold). */
 export function normalizeAct5V188(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
@@ -68,6 +80,8 @@ export function normalizeAct5V188(raw) {
   // Owner decision 2026-11-22 (additive, absent from older saves): the restitution promised at the council
   // fell through because the freight trailer was lost; its morale cost was applied once, on the way to the ending.
   if (raw.restitutionLostV188 === true && state.decision?.option === 'cede' && state.decision.restitution) state.restitutionLostV188 = true;
+  const siege = normalizeAct5SiegeV188(raw.siegeV188);
+  if (siege) state.siegeV188 = siege;
   if (!state.phase) return null;
   return state;
 }

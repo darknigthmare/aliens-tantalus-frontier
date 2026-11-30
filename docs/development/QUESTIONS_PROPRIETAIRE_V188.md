@@ -811,7 +811,7 @@ Aucune de ces valeurs ne certifie une fidélité « 1:1 ».
 | # | Question | Valeur appliquée | Autre possibilité |
 | --- | --- | --- | --- |
 | R9 | Moment exact de la crise de l'œuf | Réveil en orbite de TR-0, avant 3.1 : l'œuf royal « répond » au monde de la Mère | Retour de 2.4 (mort de la Reine volante) ; pendant le saut vers Echo Basin |
-| R10 | Issue « équipe évacuée » de la crise | La crise est close avec les dégâts des règles existantes du hub ; l'arc 3 s'ouvre | Réarmer la crise jusqu'à la victoire, comme l'Interlude |
+| R10 | Issue « équipe évacuée » de la crise | La crise est close avec les dégâts des règles existantes du hub ; l'arc 3 s'ouvre. **Décidé le 2026-11-23 (tour 4)** : un combat perdu se termine avec les dégâts au vaisseau (valeur confirmée) | Réarmer la crise jusqu'à la victoire, comme l'Interlude |
 | R11 | « Si Rask a été épargné » (`queens-a-rask`, §14.5) | L'annexe s'ouvre seulement si l'œuf a été laissé à Rask | L'ouvrir aussi quand l'œuf a été détruit (Rask n'est tué dans aucune branche) |
 | R12 | 2.4 « La Reine volante » sans rencontre en hauteur | Gabarit `planet-exterior`, caste royale du catalogue au sol, lignée aérienne (Runner, Spitter) | Attendre le niveau dédié ; fusionner 2.4 dans Broodstorm comme 1.3-1.4 |
 | R13 | 3.3-3.4 et CQ-05 | Une partie du chapitre « Le chant de la Reine-Mère » couvre les deux lignes ; CQ-05 se joue à son retour | Découper le chapitre ; jouer CQ-05 avant son lancement |
@@ -821,7 +821,7 @@ Aucune de ces valeurs ne certifie une fidélité « 1:1 ».
 | R17 | Quêtes `ship-q-doyle` et `ship-q-orlov` | Quêtes d'analyse avec loyauté +10 ; les réglages du smartgun et du Cheyenne sont notés sans effet en mission | Leur donner un effet chiffré (cadence, suivi, coque du Cheyenne dans Broodstorm) |
 | R18 | Echo Basin | Biomes générés `cryogenic` / `reactor` laissés tels quels | Les corriger en canyons (`badlands` / `caverns`), comme les corrections de §22.17 |
 | R19 | Objectifs de base des annexes non fixés par la bible | `queens-a-mineurs`, `queens-a-rask`, `queens-a-ombelle` : `rescue survivors` ; `queens-a-sorensen` : `escort a colony convoy` ; `queens-a-grue` : `recover black-box data` | Autres objectifs |
-| R20 | Nombre de créatures de la crise de l'œuf | Une seule (`QUEENS_EGG_CRISIS_COUNT_V188 = 1`) : un œuf, une créature, comme le disent les scènes ; le compte dérivé par le hub (cinq menaces lors de l'essai) est remplacé sur la crise créée. Le combat est donc court | Garder le compte dérivé par le hub (plus de combat, à expliquer dans les textes) ; une créature unique plus résistante |
+| R20 | Nombre de créatures de la crise de l'œuf | Une seule (`QUEENS_EGG_CRISIS_COUNT_V188 = 1`) : un œuf, une créature, comme le disent les scènes ; le compte dérivé par le hub (cinq menaces lors de l'essai) est remplacé sur la crise créée. Le combat est donc court. **Décidé le 2026-11-23 (tour 4)** : une seule créature (valeur confirmée) | Garder le compte dérivé par le hub (plus de combat, à expliquer dans les textes) ; une créature unique plus résistante |
 
 Aucune de ces valeurs ne certifie une fidélité « 1:1 ».
 
@@ -872,11 +872,11 @@ Questions ouvertes :
 
 | # | Question | Valeur appliquée | Autre possibilité |
 | --- | --- | --- | --- |
-| B-A1 | Armes dont seul le nom vient du suivi (six armes d'*Alien Resurrection*) | Ajoutées et jouables comme adaptation de classe, tout en [PROPOSÉ], étiquetées « page non relue » | Les retirer de la vente jusqu'à relecture de la source |
-| B-A2 | Familles reportées (*Fireteam Elite* 17, *Colonial Marines* 14, *Fireteam Elite 2* 16, *Alien RPG* 5, engins d'*Isolation*, comics, romans) | Non ajoutées : listes inaccessibles pendant le lot (HTTP 403/402) ou sans source au niveau de l'arme | Les ajouter sur le seul nom du suivi, comme B-A1 |
+| B-A1 | Armes dont seul le nom vient du suivi (six armes d'*Alien Resurrection*) | Ajoutées et jouables comme adaptation de classe, tout en [PROPOSÉ], étiquetées « page non relue ». **Décidé le 2026-11-23 (tour 4)** : les six armes 203–208 restent en vente | Les retirer de la vente jusqu'à relecture de la source |
+| B-A2 | Familles reportées (*Fireteam Elite* 17, *Colonial Marines* 14, *Fireteam Elite 2* 16, *Alien RPG* 5, engins d'*Isolation*, comics, romans) | Non ajoutées : listes inaccessibles pendant le lot (HTTP 403/402) ou sans source au niveau de l'arme. **Décidé le 2026-11-23 (tour 4)** : les ajouter maintenant sur le nom du suivi, tout en [PROPOSÉ] (lot parallèle) | Les ajouter sur le seul nom du suivi, comme B-A1 |
 | B-A3 | Armes des Predators (34 dossiers) | Exclues : la demande porte sur les armes humaines | Les ouvrir dans un lot « Yautja » |
-| B-A4 | Tir secondaire (lance-grenades U1 du M41A, combinaison de Ripley, F90 + SL40, M41A/2) | Non fait : touche et affichage à décider avec les réglages des commandes | Lot dédié ; touche proposée à choisir |
-| B-A5 | Capacité du VP70 | 52 (valeur de jeu) avec chargeur physique | 18 (arme réelle) : changement d'équilibrage |
+| B-A4 | Tir secondaire (lance-grenades U1 du M41A, combinaison de Ripley, F90 + SL40, M41A/2) | Non fait : touche et affichage à décider avec les réglages des commandes. **Décidé le 2026-11-23 (tour 4)** : touche dédiée réaffectable, bouton tactile et second compteur de munitions (lot parallèle) | Lot dédié ; touche proposée à choisir |
+| B-A5 | Capacité du VP70 | 52 (valeur de jeu) avec chargeur physique. **Décidé le 2026-11-23 (tour 4)** : le VP70 reste à 52 | 18 (arme réelle) : changement d'équilibrage |
 | B-A6 | Bolt Gun et harpon sonique (alimentation « single » du CSV) | Capacité de jeu inchangée, pas de pont natif | Un projectile par rechargement |
 | B-A7 | M-90 Minigun : 900 coups (liste du jeu d'origine) | Appliqué tel quel, dégâts faibles [PROPOSÉ] | Réduire pour l'équilibrage |
 | B-A8 | Engins lancés et mines (*Isolation*, GEM-80, claymore) | Aucune classe de jeu ; non ajoutés | Créer une classe « engin » |
@@ -915,7 +915,7 @@ Décisions reçues sur les questions S9-1, S9-2, S9-5 (niveaux de la station) et
 | S9-2 | **Enregistrer l'issue des récupérateurs de S1** ; en S4, négocié → Grue aide au quai ; forcé → hostile ou absente, quelle que soit la décision de la colonie | Champ additif `stationV188.s1Salvagers`, écrit une fois par la première réussite de S1. S4 : négocié → alliée (tenue 9 → 6 créatures, 3 à la fois, Grue à bord) quel que soit le prix ; forcé → **hostile** si le prix est refusé ou non décidé (2 récupérateurs armés dans la tenue), **absente** si le prix est accepté ; sauvegarde antérieure → comportement d'avant (présente si le prix est accepté) | Q-S9-6, Q-S9-7 |
 | S9-1 | **Le collier d'arrimage de S1 en profondeur**, comme C1, avec le dropship d'Echo-8 au collier ; le reste de S1 en vue de côté | Définition `station-s1-docking-collar` ; trois objets d'Echo-8 sur le plancher (emplacements des cales réemployés) ; monte-charge du collier au repos ; liste de contrôle du niveau vérifiée ; checkpoint par phase | Art propre au collier |
 | S9-5 | **Montrer les colons volontaires au quai de S4**, à la fin de la tenue | Nombre de la sauvegarde (`colonyMissionsV188.population`), six silhouettes au plus, entrée par le collier, texte avec le nombre réel ; primitive Canvas `station-volunteer-colonist` | Q-S9-8 ; silhouette définitive |
-| — | **Libellés génériques** (« Soutes dépressurisées… ») dans les niveaux de la station | Onze noms de zone FR/EN propres à la station sur les plaques, la ligne de zone et le plan local de S1-S4 | Noms à confirmer |
+| — | **Libellés génériques** (« Soutes dépressurisées… ») dans les niveaux de la station | Onze noms de zone FR/EN propres à la station sur les plaques, la ligne de zone et le plan local de S1-S4 | Noms à confirmer — **2026-11-23 (tour 4)** : conservés ; le propriétaire les relira (liste dans la section du tour 4) |
 | B6 | **Quête `ship-bioforge` « Ce qu'on garde en vie »** sur le système de face-à-face, sans tir, issue enregistrée, sans nouvelle fin, ouvrant l'accès narratif à la Bioforge | Entrée `ship-bioforge-care` ; protocole Harlow (loyauté d'Inez +5, stress de l'équipage −2) ou protocole BISHOP-9 (loyauté de BISHOP-9 +5, recherche +6) ; texte du protocole dans le laboratoire ; porte fermée jusqu'au débat, accès conservé aux sauvegardes qui ont déjà utilisé la Bioforge | B7, B8, B9 |
 | — | Correction trouvée en appliquant S9-2 | La tenue du quai de S4 ne recevait que 2 de ses 9 créatures tant que la cloison de l'anneau restait fermée (apparitions abandonnées) ; elles apparaissent désormais au bord de la zone sûre | Équilibrage de la tenue complète (S9-4) |
 
@@ -924,10 +924,10 @@ Questions ouvertes par ces décisions :
 | # | Question | Valeur appliquée | Autre possibilité |
 | --- | --- | --- | --- |
 | Q-S9-6 | Négocié en S1 mais prix refusé par la colonie : Grue aide-t-elle encore ? | Oui (l'accord de l'anneau est le sien) | Présente sans aider ; absente |
-| Q-S9-7 | Forme de l'aide de Grue | La vague est réduite ; deux récupérateurs en silhouette à la cloison | Alliés armés qui tirent (comportement d'escouade à écrire) |
+| Q-S9-7 | Forme de l'aide de Grue | La vague est réduite ; deux récupérateurs en silhouette à la cloison. **Décidé le 2026-11-23 (tour 4)** : vague allégée, les récupérateurs alliés ne tirent pas (valeur confirmée) | Alliés armés qui tirent (comportement d'escouade à écrire) |
 | Q-S9-8 | Plafond des silhouettes de colons | 6 dessinées, nombre réel dans le texte | Autant que le compte ; selon le palier de la colonie |
-| B7 | Le protocole doit-il changer une règle de la Bioforge ? | Non : texte, loyauté, stress et recherche seulement | Harlow : purge automatique en fin de session ; BISHOP-9 : un spécimen gardé pour la session suivante |
-| B8 | Quand le débat se présente-t-il ? | À la première visite à la Bioforge, dès le début de la partie | Après l'Acte I (le sceau), pour que la pièce du dossier soit disponible |
+| B7 | Le protocole doit-il changer une règle de la Bioforge ? | Non : texte, loyauté, stress et recherche seulement. **Décidé le 2026-11-23 (tour 4)** : le protocole reste un texte (valeur confirmée) | Harlow : purge automatique en fin de session ; BISHOP-9 : un spécimen gardé pour la session suivante |
+| B8 | Quand le débat se présente-t-il ? | À la première visite à la Bioforge, dès le début de la partie. **Décidé le 2026-11-23 (tour 4)** : à la première visite (valeur confirmée) | Après l'Acte I (le sceau), pour que la pièce du dossier soit disponible |
 | B9 | Peut-on rouvrir le débat ? | Non : tranché une fois | Rejouable après l'Interlude ou l'Acte IV, avec les nouvelles pièces |
 
 Aucune de ces décisions ne certifie une fidélité « 1:1 » ; les figures, objets et portraits ajoutés sont des substituts Canvas ou des PNG déjà admis.
@@ -949,7 +949,7 @@ Appliqué :
 
 Questions ouvertes :
 
-- **Q-012-1 [PRODUCTION].** Garder le nom par défaut public `labo-tantalus-v188` ou poser `ATF_DEV_TOOLS_PATH` chez l'hébergeur (recommandé si la discrétion compte) ? Dans ce cas l'adresse n'est connue que de ceux à qui elle est donnée, sans être protégée pour autant.
+- **Q-012-1 [PRODUCTION].** Garder le nom par défaut public `labo-tantalus-v188` ou poser `ATF_DEV_TOOLS_PATH` chez l'hébergeur (recommandé si la discrétion compte) ? Dans ce cas l'adresse n'est connue que de ceux à qui elle est donnée, sans être protégée pour autant. **Décidé le 2026-11-23 (tour 4)** : adresse « genre /Dev-Pages/ » — le nom par défaut devient `dev-pages` (voir la section du tour 4).
 - **Q-012-2 [PLUS TARD].** Faut-il un interrupteur de build pour publier sans les outils (par exemple une version destinée au public large), ou une protection côté hébergeur (mot de passe) ? Ni l'un ni l'autre n'est fait.
 - **Q-012-3 [PLUS TARD].** Brancher le QA sur le build dans la CI (durée ≈ 6 min avec Chromium) ?
 
@@ -979,7 +979,9 @@ Petits défauts du parcours corrigés dans le même lot :
 
 Non traités : R1 (ancien point de reprise sous le sol dans les sauvegardes existantes) et Q4 (arme de départ affichée au plan).
 
-### P-6. Carburant de la ligne principale [PRODUCTION]
+### P-6. Carburant de la ligne principale [PRODUCTION] — décidé le 2026-11-23 (tour 4)
+
+**Décision : un retour de carburant par mission réussie** (voir la section du tour 4 ci-dessous). Le texte d'origine de la question est conservé.
 
 Le stock de départ (64) couvre exactement les 16 sorties de la ligne principale (4 chacune). Une sortie ratée ou un saut le rend insuffisant avant le marché d'Asphodèle.
 
@@ -989,3 +991,555 @@ Le stock de départ (64) couvre exactement les 16 sorties de la ligne principale
 - **C.** Garder : le marché d'Asphodèle est la source prévue.
 
 Aucune de ces décisions ne certifie une fidélité « 1:1 ».
+
+## Arsenal — lot C, reste de la franchise et tir secondaire (2026-11-23, spec 014) — décisions appliquées et hypothèses
+
+Décisions du propriétaire du 23 novembre 2026, appliquées sur la base `001a20bd`. Détail, sources, accès et reste : `docs/development/ARSENAL_COMPLETION_V188.md` (section « Lot C »). Tests : `scripts/verify-weapon-franchise-lot-c-v188.mjs` ; QA navigateur : `scripts/qa-arsenal-lot-c-v188.mjs`.
+
+| # | Décision | Application | Limite |
+| --- | --- | --- | --- |
+| C-A | Ajouter **maintenant** les armes rangées dans « reste » : *Fireteam Elite*, *Colonial Marines*, liste d'*AFE2*, *Alien RPG*, engins lancés d'*Isolation* si une classe peut les porter, Lacrima A20 / GEM-80, comics, romans. Répond aux questions B-A2 (ajoutées) et B-A3 (Predators toujours exclus) | 64 entrées de catalogue **236–301** (256 et 296 sautés : collision par modulo avec une plaque V112, comme 216), même admission `provisional-plaque-purchasable` et même plaque provisoire que le lot B ; registre `WEAPON_FRANCHISE_LEDGER_V188` (colonne `lot`). Les engins lancés sont portés par l'action de lancer V130 | 17 entrées « nom seul » (aucune page lisible : rien de documenté, tout [PROPOSÉ]) ; presque aucune capacité sourcée ; plaques natives à produire. Rien n'est « 1:1 » |
+| C-B | Tir secondaire : une action dédiée réaffectable, bouton tactile seulement si l'arme en a un, manette si le projet en gère une, second compteur, reprise, stand de tir. Répond à B-A4 | Action « Tir secondaire » (touche **N** par défaut), bouton « TIR 2 », stick gauche pressé ; lance-grenades 30 mm natif du M41A (4 coups, pompe, contrat V174), combinaison M41A + M240 de Ripley (`weapon-266`), F90 + SL40, M41A/2, lance-grenades du Draco, deux canons du ZX-76, coup par coup du VP78 ; compteur « [N] LG 30 MM 4/4 · PRÊT » ; `player.secondaryFireV188` dans la reprise | Joueur seulement ; valeurs [PROPOSÉ] ; modes d'un autre mécanisme non faits (visée automatique, types de grenades, surcharges…) |
+| C-C | Les six armes d'*Alien Resurrection* 203–208 restent en vente ; le VP70 reste à 52 (répond à B-A1 et B-A5) | Inchangé ; les 18 coups de l'arme réelle sont notés au dossier (`WEAPON_FEED_EVIDENCE_V188`, décision A6) | — |
+
+Hypothèses prises pour avancer (valeur appliquée, à confirmer ou corriger) :
+
+| # | Question | Valeur appliquée | Autre possibilité |
+| --- | --- | --- | --- |
+| C-1 | Touche par défaut du tir secondaire | **N** : libre dans le tableau des touches réaffectables. Elle sert aussi, dans les seules missions de commandement de la ruche, à changer de recrue : le tir secondaire y est neutralisé tant que l'opérateur commande | G (prise par le soin du second joueur), une touche de chiffre, ou le clic droit |
+| C-2 | Bouton de manette | Pression du stick gauche ; pas de tir secondaire à la manette tant que le pilote des chargeurs physiques est actif (le bouton y est le modificateur de rechargement rapide) | Une combinaison (viser + recharger), ou déplacer le modificateur |
+| C-3 | Entrées « nom seul » des comics et des romans | Deux emplacements gardent le nom générique du suivi (« Unidentified Comic Marine Sidearm », « Unidentified Novel Security Firearm »), jouables et achetables | Les retirer de la vente, ou les remplacer par des armes nommées une fois sourcées (trouvées : Taser Web Rifle, Sound Cannon, charge thumper — déjà ajoutées) |
+| C-4 | Mines (M20 Claymore, GEM-80, mine IEM) | Lancées comme des grenades à retardement | Une vraie classe « posée » (fil, proximité, cône) |
+| C-5 | Un seul tir secondaire par arme | Combinaison de Ripley : les flammes du M240 ; son lance-grenades n'est pas jouable. Draco : lance-grenades ; mode fusil non jouable | Un sélecteur de mode secondaire |
+| C-6 | Valeurs des tirs secondaires | 30 mm : 4 + 4 en réserve (8 au plus), 58 dégâts, rayon 130 px, pompe 0,5 s ; SL40 : un coup ; M240 de Ripley : 40 + 40 ; une caisse de munitions rend une grenade ou 20 unités | Autres valeurs ; réserve achetée à l'armurerie |
+| C-7 | Pompe du lance-grenades | Toujours automatique, même quand l'option « pompe manuelle » est active | La relier à l'action « Pomper » |
+| C-8 | Armes d'une même famille à plusieurs versions (EDS-93 Mk.2 et `weapon-160`, Type 21 Mk.2 et `weapon-156`, XM99A et `weapon-223`, armes légendaires et leurs modèles de base, F44AR et F44AA) | Entrées séparées, comme les lignes du suivi | Les fusionner en finitions d'un même modèle |
+
+Trouvé pendant la lecture, hors du suivi et non ajouté (à décider) : « Vasquez's Pistol » (arme légendaire de *Colonial Marines*), grenade B15, Skeeter Launcher (*Aliens versus Predator* Gold), Pulse Bomb et Mega Grenade (comics), M39A2, BD-14 Gecho, BD-21 Khokosh, Type 102 et F44A d'*AFE2*. Le *Colonial Marines Technical Manual* n'a pas été consulté.
+
+Aucune de ces décisions ne certifie une fidélité « 1:1 ».
+## Niveaux dédiés de « La Saison des Reines », arcs 2 et 3 (2026-11-23, spec 011 T106) — valeurs par défaut appliquées
+
+Décisions du propriétaire appliquées telles quelles : la crise de l'œuf reste une seule créature ; un combat de crise perdu se termine par des dégâts au vaisseau (inchangé) ; échelle des créatures (Warrior 118 px, Reine 245 px, marine 44 × 92, 1 m = 51 px) ; art en primitives Canvas derrière des emplacements nommés, sans génération d'image.
+
+Questions ouvertes, avec la valeur appliquée en attendant :
+
+- **QR-1. Brèche sous l'escouade (2.2).** La zone sûre de 900 px interdit une apparition près d'un marine ; la bible demande que le sol s'ouvre sous les pieds. Appliqué : exception pour ce seul niveau, avec 2,5 s d'avertissement, 4 s de grâce pour ce qui sort, et aucune brèche à moins de 900 px du point de pose. À confirmer ou à remplacer par une sortie à distance.
+- **QR-2. Reine volante (2.4).** Appliqué : la caste royale du catalogue, qui s'abat une fois sur l'aire puis se bat au sol dans la section en profondeur. Un combat contre une Reine en vol demande un boss propre (hors de ce lot).
+- **QR-3. Alerte de TR-0 (3.1, 3.2).** Appliqué : l'alerte ne fait jamais échouer la mission ; elle amène un Praetorian et des vagues tant que le bruit ne retombe pas. Une alerte qui fermerait la mission est possible si vous la préférez.
+- **QR-4. M577.** Appliqué : l'escouade est à pied dans les six niveaux (tour relais, route des mineurs, aiguille, croûte). À confirmer pour 2.2, dont l'objectif de base est une escorte de convoi.
+- **QR-5. Résultats des niveaux.** Lectures justes (2.1), plaques du convoi (2.2), chutes (2.4), pic de bruit (3.x) sont comptés mais ne changent ni récompense ni compte rendu. À décider.
+- **QR-6. Biomes d'Echo Basin (T111).** Non modifiés : le monde généré porte encore `cryogenic` / `reactor`, et la ligne de zone du HUD affiche « cryogénie » dans les canyons. Correction à valider, comme au §22.17.
+
+## Décisions du propriétaire (2026-11-23, tour 4)
+
+Réponses reçues le 23 novembre 2026 aux questions restées ouvertes dans les sections précédentes. Les lignes d'origine sont annotées « Décidé le 2026-11-23 (tour 4) ». Base : `001a20bd`. Tout ce qui est chiffré ci-dessous reste **[PROPOSÉ]** et révisable ; rien ne certifie une fidélité « 1:1 ».
+
+| # | Question | Décision | Application |
+| --- | --- | --- | --- |
+| B-A1 | Six armes d'*Alien Resurrection* (203–208) dont seul le nom vient du suivi | **Elles restent en vente** | Aucun changement : adaptation de classe, tout en [PROPOSÉ], étiquette « page non relue » conservée |
+| B-A2 | Familles d'armes reportées (*Fireteam Elite*, *Colonial Marines*, *Fireteam Elite 2*, *Alien RPG*, etc.) | **Les ajouter maintenant sur le nom du suivi, tout en [PROPOSÉ]** | Lot parallèle (spec 014) ; non fait dans ce lot |
+| B-A4 | Tir secondaire (lance-grenades du M41A, combinaison de Ripley, F90 + SL40, M41A/2) | **Touche dédiée réaffectable, bouton tactile, second compteur de munitions** | Lot parallèle (spec 014) ; non fait dans ce lot |
+| B-A5 | Capacité du VP70 | **Reste à 52** | Aucun changement |
+| R20 | Nombre de créatures de la crise de l'œuf | **Une seule créature** | Valeur déjà appliquée (`QUEENS_EGG_CRISIS_COUNT_V188 = 1`), confirmée |
+| R10 | Combat de la crise de l'œuf perdu | **Il se termine avec les dégâts au vaisseau** | Valeur déjà appliquée (règles de crise du hub), confirmée ; pas de réarmement |
+| B8 | Moment du débat de la Bioforge | **À la première visite** | Valeur déjà appliquée, confirmée |
+| B7 | Effet du protocole de la Bioforge | **Texte seulement** | Valeur déjà appliquée, confirmée ; aucune règle de la Bioforge ne change |
+| Q-S9-7 | Récupérateurs alliés au quai de S4 | **Vague allégée ; ils ne tirent pas** | Valeur déjà appliquée, confirmée |
+| — | Noms des onze zones de la station | **Conservés ; le propriétaire les relira** | Aucun changement ; liste ci-dessous |
+| P-6 | Carburant de la ligne principale | **Un retour de carburant par mission réussie** | Fait dans ce lot (ci-dessous) |
+| Q-012-1 | Adresse de la page de développement | **« genre /Dev-Pages/ »** | Fait dans ce lot : nom par défaut `dev-pages` (ci-dessous) |
+
+Restent ouvertes après ce tour : Q-S9-6, Q-S9-8, B9, B-A3, B-A6, B-A7, B-A8, Q-012-2, Q-012-3, R9 et R11 à R19.
+
+### Carburant (P-6) — appliqué
+
+Construit comme le retour de ravitaillement du lot précédent. Tests : `scripts/verify-owner-decisions-20261123-v188.mjs` (deux tests « P-6 fuel »).
+
+| Point | Valeur appliquée | Remarque |
+| --- | --- | --- |
+| Retour | **+2 carburant par mission réussie [PROPOSÉ]** (`MISSION_FUEL_RETURN_V188.mission`, `src/mission-debrief-v188.js`) | Toute opération résolue en réussite par le bilan (`finalizeOperation`), rejouée ou non. Un échec ne rend rien |
+| Plafond | **Le retour ne remplit pas au-delà de 64 [PROPOSÉ]**, le stock de départ (`MISSION_FUEL_RETURN_V188.cap`) | Le marché d'Asphodèle n'est pas plafonné par cette règle ; un réservoir déjà au-dessus de 64 n'est pas réduit |
+| Source visible | Ligne sous les ressources du Commandement, FR/EN : « Carburant : +2 par mission réussie (cellules récupérées sur le terrain), jusqu’à 64 dans les réservoirs ; le marché d’Asphodèle vend des cellules. Chaque sortie et chaque saut en consomment. » | `missionFuelSourcesTextV188` |
+| Bilan | « · +2 carburant récupéré en mission » / « · +2 fuel recovered on the mission » à la suite du versement | `missionFuelLineV188` |
+| Refus de départ | Quand le carburant manque, la ligne « Ressources insuffisantes » est suivie de la phrase de source | Même emplacement que le ravitaillement |
+| Sauvegardes | Aucun champ ajouté : la règle écrit `galaxy.resources.fuel`, déjà présent | Additif |
+
+Simulation de la ligne principale (16 sorties à 4 de carburant depuis 64) : sans retour, le stock tombe exactement à 0 et une seule sortie ratée bloque la dernière mission ; avec le retour, une réussite coûte 2 net et la ligne se termine à 32. Cinq sorties ratées laissent 12 ; sept passent encore ; la huitième bloque la dernière mission (2/4) : le carburant reste une contrainte. Deux sauts (8) et trois sorties ratées passent aussi.
+
+Limite : la valeur n'a pas été mesurée sur un parcours joué ; la phrase « cellules récupérées sur le terrain » est une justification proposée.
+
+### Adresse de la page de développement (Q-012-1) — appliqué
+
+| Point | Valeur appliquée | Remarque |
+| --- | --- | --- |
+| Nom par défaut | `dev-pages` au lieu de `labo-tantalus-v188` (`DEV_TOOLS_DEFAULT_PATH_V188`, `scripts/build-dev-tools-v188.mjs`) | Adresse : `https://<site>/dev-pages/`. `ATF_DEV_TOOLS_PATH` permet toujours un autre nom au build |
+| Majuscules | **`/Dev-Pages/` n'atteint pas la page** ; l'adresse s'écrit en minuscules | Le validateur du chemin n'admet que `a-z`, `0-9`, `-` ; le dossier publié est en minuscules et un hébergement statique sensible à la casse ne le trouve pas. Sur Vercel, la requête retombe sur la réécriture générale vers le jeu |
+| Redirection | **Non ajoutée** | Aucun projet déployé n'était accessible pour vérifier la casse du routage (une redirection insensible à la casse bouclerait sur `/dev-pages/`) ; elle ne suivrait pas `ATF_DEV_TOOLS_PATH` ; `vercel.json` ne doit pas nommer les outils (contrôle existant de `scripts/verify-dev-tools-v188.mjs`) |
+
+Le nom par défaut est public (ce dépôt) : la page reste discrète, sans contrôle d'accès (D-012-7 inchangée).
+
+- **Q-012-4 [PRODUCTION].** Faut-il que `/Dev-Pages/` (avec majuscules) fonctionne aussi ? Cela demande une redirection dans `vercel.json`, à vérifier sur un déploiement réel, et d'accepter que `vercel.json` nomme le dossier.
+
+### Noms des zones de la station (conservés, à relire)
+
+| Niveau | Identifiant de zone | Français | Anglais |
+| --- | --- | --- | --- |
+| S1 à S4 (défaut) | `ship-docking` | Collier d’arrimage | Docking collar |
+| S1 à S4 (défaut) | `ship-cargo` | Anneau extérieur | Outer ring |
+| S1 à S4 (défaut) | `ship-engineering` | Pont du réacteur | Reactor deck |
+| S1 à S4 (défaut) | `ship-habitation` | Quartiers d’habitation | Habitation quarters |
+| S1 à S4 (défaut) | `ship-command` | Pont de contrôle | Control deck |
+| S1 à S4 (défaut) | `ship-extraction` | Sas extérieur | Outer airlock |
+| S3 | `ship-docking` | Palier du sas 3 | Airlock 3 landing |
+| S3 | `ship-cargo` | Laboratoire de transit | Transit laboratory |
+| S3 | `ship-engineering` | Routage d’énergie | Power routing |
+| S3 | `ship-extraction` | Sortie des ponts inférieurs | Lower decks exit |
+| S4 | `ship-docking` | Quai d’arrimage | Docking quay |
+
+Source : `STATION_ZONE_LABELS_V188` (`src/station-mission-levels-v188.js`).
+
+### Stand de tir : panne du QA et passe de réglage — appliqué
+
+Rapport complet : `docs/development/STAND_DE_TIR_REGLAGES_V188.md` ; mesures et diff au format du stand : `docs/development/stand-de-tir-reglages-v188.json`.
+
+| Point | Constat mesuré | Application |
+| --- | --- | --- |
+| QA `range-arsenal` intermittent (M83 SADAR, M5 RPG : « fired 0 ») | Cause dans l'outil, pas dans le jeu : l'échéance du tir automatique est une heure du moteur, et l'horloge repart de 0 à la relance du niveau ; la roquette unique partait avant la fenêtre mesurée, puis le rechargement (2,2 s et 2,9 s) ne finissait pas toujours dans l'attente en temps réel | La relance annule le tir automatique ; le QA attend sur l'horloge du moteur et contrôle qu'aucun tir ne précède la fenêtre. 83/83 contrôles |
+| Plombs contre le blindage | 1 dégât par plomb sur un guerrier : onze fusils à pompe de base ne le tuaient pas en 20 s | Les plombs d'une cartouche partagent une seule déduction de blindage (`src/weapon-actions-v131.js`) |
+| TTK faussé par l'escouade | L'escouade tuait la cible à la place du marine | Option « Cessez-le-feu de l'escouade » du stand |
+| Armes hors norme | 219 armes mesurées ; médiane des modèles de base : 1,41 s pour tuer un guerrier | 27 valeurs **[PROPOSÉ]** dans `WEAPON_RANGE_TUNING_V188` (`src/content-core-v50.js`) : douze lanceurs (une roquette tue un guerrier), Type 99, deux miniguns, Ripper, hache, six fusils à plombs, et quatre armes ramenées sous le M56 Smartgun (M39, M42A, F44AA, Cryo Lance). Avant/après pour chacune dans le rapport |
+
+Questions ouvertes par la passe :
+
+| # | Question | Valeur appliquée | Autre possibilité |
+| --- | --- | --- | --- |
+| Q-RT-1 | Finitions (Field, Veteran, Prototype) aux caractéristiques tirées au hasard : 20 dépassent le Smartgun (M41A — Field : 389 de DPS soutenu pour 85 au modèle de base) | Non modifiées, sauf les neuf finitions de lanceur | Les dériver du modèle de base (±10 à 20 % selon la finition) — **décidé le 2026-11-28 : dérivées, +5 / +10 / +15 % (section « lot D »)** |
+| Q-RT-2 | Armes faibles par nature : aiguillon électrique (9,97 s), zip gun (7,82 s), pistolet laser du Nostromo (6,61 s), pistolet de cow-boy (5,27 s) | Non modifiées | Les relever sous 5 s |
+| Q-RT-3 | Plafond des armes tenues | Le M56 Smartgun (268 de DPS soutenu) | Autre plafond — **décidé le 2026-11-28 : le M56 reste le plafond ; seules les armes lourdes, les lanceurs et les lance-flammes peuvent le dépasser** |
+| Q-RT-4 | Ordres d'escouade : équipiers superposés après « se regrouper », repère accepté derrière une cloison, « suivre » lent après un recul avec cible en vue | Constatés dans un seul scénario, non modifiés | Lot dédié avec reproduction |
+
+Aucune de ces décisions ne certifie une fidélité « 1:1 ».
+## Voyage interstellaire et carte du ciel (2026-11-23, spec 015) — décisions appliquées et questions ouvertes
+
+Les douze décisions du 2026-11-23 sont appliquées ; détail dans `specs/015-voyage-interstellaire/` et bible §13.8. Les valeurs inventées portent **[PROPOSÉ]**.
+
+| # | Décision | Application | Reste ouvert |
+| --- | --- | --- | --- |
+| 1 | Durée selon la distance | Positions en table séparée, années-lumière, 0,74 a.-l./jour (classe Conestoga, *Colonial Marines Technical Manual*, source secondaire) | Positions à valider |
+| 2 | Carburant selon la distance | `jumpFuelCostV188` ; coût et réservoir restant avant de confirmer ; ligne principale : 18 unités | À accorder avec le carburant rendu par mission (V-2) |
+| 3 | Routes mixtes | Saut libre, couloirs et escales, portée du réservoir, zones fermées, raisons affichées | Zones fermées à valider (V-3) |
+| 4 | Carte du ciel et vue système | Carte des secteurs zoomable, vue rapprochée ; téléphone inchangé dans son principe, repères en bande sous la carte | Art ; zoom sur téléphone |
+| 5 | Repères de la franchise | Six fiches d'archive | Thedus à vérifier (V-4) |
+| 6 | Séquence de saut | Complète puis courte, passable, réglage | Art |
+| 7 | Événements en route | Messages existants ; six réveils | V-5 |
+| 8 | Conséquences du temps | Résumé, journal daté, vieillissement, vivres | V-6 |
+| 9 | Arrivée | Rapport, vue orbitale, titre | Sites d'atterrissage (V-7) |
+| 10 | Accès | Table de navigation, Mara Vega, raccourci du Commandement | V-8 |
+| 11 | Salle d'hypersommeil | Confirmation, marche au caisson, le joueur s'y couche (sprite du hub) et s'y relève, rapport de MU/TH/UR | Planche « allongé » à dessiner |
+| 12 | Unités | Années-lumière, jours | — |
+
+### V-1. Position de départ [RÉCIT]
+
+Une partie neuve place le Tantalus au-dessus d'Acheron / LV-426 (premier monde du catalogue), alors que l'histoire s'ouvre au-dessus de Cocyte. La carte rend l'écart visible : le premier saut du joueur est Acheron → Cocyte (couloir, 15 jours, 4 unités). L'écran titre d'un profil sans partie jouée montre Cocyte.
+
+**Options :** **A.** Faire démarrer les parties neuves au-dessus de Cocyte (les anciennes sauvegardes gardent leur orbite). **B.** Garder Acheron et l'écrire dans le récit (le Tantalus arrive de Zeta Reticuli). **C.** Garder tel quel.
+
+### V-2. Tarifs du carburant [PRODUCTION]
+
+Tarifs par année-lumière : 0,5 dans un secteur, 0,3 en couloir, 1 hors couloir. Ils rendent les sauts du Reach un peu moins chers que l'ancienne règle (2 à 5 au lieu de 3 à 6). Avec le carburant rendu par mission de l'autre lot (+2 par mission, plafond 64, sortie 4), la ligne principale (18 de sauts, 16 sorties) reste payable : point le plus bas 12 et fin à 14, même si tous les sauts précèdent les sorties ; trois sorties ratées restent payables. **Question :** garder ces tarifs ?
+
+### V-3. Zones fermées [RÉCIT]
+
+Secteur Neroid sous scellés jusqu'à « Le dernier relais » ; Espace profond interdit jusqu'à la fin de l'Acte V. Les opérations déjà ouvertes sur ces mondes restent lançables (une opération ne demande pas d'être en orbite). **Question :** ces deux zones et leurs moments d'ouverture conviennent-ils ? Faut-il qu'une zone fermée ferme aussi les opérations ?
+
+### V-4. Thedus [FIDÉLITÉ]
+
+Le nom vient du scénario et de la novélisation d'*Alien*, pas de l'écran. La fiche le dit et porte **[À VÉRIFIER]**. **Question :** le garder, ou le retirer tant qu'une source n'est pas recoupée ?
+
+### V-5. Réveils en cours de route [PRODUCTION]
+
+18 chances sur 100 par saut admissible. Le passager clandestin n'a pas de suite après le choix (ni recrue, ni débarquement) ; l'alerte de pont est un synthétique hostile du système de crise existant. **Question :** fréquence, et quelle suite donner au passager ?
+
+### V-6. Simulation pendant les longs trajets [PRODUCTION]
+
+La simulation existante fait monter l'infestation d'environ 30 points en 11 jours et s'arrête à 30 jours par appel. Un trajet plus long avance la date de toute sa durée mais les mondes de 30 jours seulement. **Question :** garder ce plafond, ou ralentir la simulation pendant l'hypersommeil ?
+
+### V-7. Sites d'atterrissage [NIVEAUX]
+
+La vue orbitale sait proposer et enregistrer un site, mais aucune mission n'en déclare plusieurs et le point d'arrivée en mission ne lit pas ce choix. **Question :** quelles missions doivent offrir plusieurs sites, et que change le site (point d'arrivée, itinéraire, menace) ?
+
+### V-8. Navigatrice [RÉCIT]
+
+Mara Vega, déjà postée sur la passerelle, commente la route. **Question :** est-ce elle, ou un autre membre d'équipage doit-il tenir la navigation ?
+
+### Décisions du propriétaire du 2026-11-28 (voyage) — appliquées
+
+- **V-1 → A.** Une partie neuve commence en orbite au-dessus de Cocyte. Le premier saut vers Acheron reste possible (Cocyte → Acheron, couloir). Additif : une sauvegarde existante garde son orbite ; aucun vaisseau déjà placé n'est déplacé (`createDefaultSave`, `migrateSave` inchangé pour les anciennes). Suite `verify-voyage-decisions-v188.mjs`.
+- **V-7 → « 1 et 2 ».** Deux sites d'atterrissage **[PROPOSÉ]** par gabarit (`src/landing-sites-v188.js`), choisis et enregistrés dans la vue orbitale, lus au lancement : point d'arrivée et checkpoint d'insertion au nœud du site, distance à l'objectif affichée, premier contact placé à partir du nouveau point (zone sûre de 900 px pour toutes les vagues, grâce de 4 s). Proposés pour 483 missions sur 527 : annexes et contrats des trois fronts, opérations génériques, missions d'histoire sans niveau dédié, et C1 et C3 parmi les niveaux dédiés. Un seul site, raison consignée : C2, C4, S1-S4, les six niveaux dédiés des arcs 2 et 3 des Reines, QZ-17 ; arrivée mise en scène : opérations spéciales, courses de l'Acte V, chapitres de fin, Fiorina. Modules Forge figés intacts. Suite `verify-landing-sites-v188.mjs` (dont la zone sûre depuis chaque site de chaque mission).
+- **V-5 → suite donnée au passager.** Inscrit au manifeste : PNJ du vaisseau en baie véhicules, quête d'équipage « La caisse du quai 4 » (règles des quêtes existantes). Consigné : débarqué à l'arrivée du trajet, message en retard au trajet suivant. Champ additif `voyageV188.stowaway`.
+- **Carte sur téléphone.** Même carte que sur ordinateur (pincer, glisser), fiche en bas d'écran conservée ; clavier et souris inchangés.
+
+### V-7b. Niveaux dédiés à un seul site [NIVEAUX]
+
+C2, C4, S1-S4, les six niveaux dédiés des arcs 2 et 3 des Reines et QZ-17 gardent leur arrivée : leur progression écrite part du point d'insertion (ordre des ponts, cloisons scellées, convoi, ascension, membranes, quai). Leur donner une autre entrée demande d'écrire une autre progression ou une nouvelle ouverture dans la géométrie. **Question :** les garder ainsi, ou commander pour certains une seconde entrée écrite (laquelle d'abord) ?
+
+### V-7c. Troisième site [NIVEAUX]
+
+Aucun troisième nœud des gabarits ne tient la zone sûre de 900 px : la balise de la planète (gardienne apex à 150 px), le sas d'ingénierie du vaisseau (rôdeurs à 364 px), la trappe de la galerie technique de la colonie (rôdeur de l'entrepôt à 665 px). **Options :** **A.** Deux sites. **B.** Déplacer ces rencontres quand le site est choisi (change le niveau). **C.** Réduire la zone sûre pour ces sites.
+
+### V-5b. Passager clandestin [RÉCIT]
+
+Nom **[PROPOSÉ]** : Ilan Varga, colon de Port-Méridien monté dans une caisse du quai 4 ; sa quête le relie au dossier QZ17 (une caisse voisine, contrôlée au transit d'Asphodèle, ouverte de l'intérieur) ; récompense recherche +3 ; aucun rôle en mission. La fréquence des réveils (18 sur 100) n'a pas reçu de réponse et reste inchangée. **Question :** nom, lien au dossier et fréquence conviennent-ils ?
+
+## Combat de la campagne, lots A et B (2026-11-28) — valeurs par défaut appliquées et questions ouvertes
+
+Détail des règles et des valeurs : bible §56.21. Toutes les valeurs chiffrées sont **[PROPOSÉ]**.
+
+Réponses par défaut (« Recommandé ») appliquées en attendant une réponse :
+
+| Question | Défaut appliqué | Code |
+| --- | --- | --- |
+| 35 | Trois rôdeurs au plus gardent leur rythme dans une cale en profondeur ; les suivants prennent la file ordinaire | `PROWLER_HOLD_CAP_V188`, `src/mission-depth-v188.js` |
+| 40 | Bornes 50-150 % de la difficulté à la carte (vitesse 80-125 %) ; anciennes valeurs ramenées dans les bornes | `src/run-options-v188.js` |
+| 41 | −30 % de munitions trouvées en Horreur (−15 % en Histoire), sur les caisses et le butin, jamais sur le chargement de départ ; Action +20 % et un chargeur à chaque checkpoint | `REGISTER_RESOURCES_V188`, `src/mission-register-v188.js` |
+| 50 | Guerrier et cracheur spécialisés ; le porteur lâche aussi ses facehuggers | `src/caste-behaviors-v188.js` |
+| 56 | « Ressources rares » couvert par le réglage « munitions trouvées » (minimum 50 %) ; pas de réglage séparé | — |
+| 72 | Option « sans fausses alertes du détecteur » dans la difficulté à la carte | `src/run-options-runtime-v188.js` |
+
+Questions que seul le propriétaire peut trancher :
+
+### CB-1. Ordres d'escouade, entrées arrière et horde dans les chapitres d'histoire [PRODUCTION]
+Défaut appliqué : ordres ouverts dans l'Acte I (seul chapitre `special-*` avec des marines IA) ; entrées arrière par conduit et directeur de horde restent hors des chapitres `special-*`, qui gardent leurs rencontres écrites (décision du 2026-11-14).
+- **A.** Garder ainsi. **(Recommandé)**
+- **B.** Ouvrir aussi les entrées arrière dans l'Acte I.
+
+**Décidé par le propriétaire le 2026-11-28 : B, étendu au directeur de horde** (section « lot D » ci-dessous).
+
+### CB-2. Drones au plafond dans les chapitres d'histoire [PLUS TARD]
+Défaut appliqué : Acte I seulement (registre Horreur), jamais au-dessus de la cale en profondeur.
+- **A.** Garder l'Acte I seul. **(Recommandé)**
+- **B.** Ajouter le Cocon noir (Acte IV).
+
+### CB-3. Facehuggers du porteur hors du catalogue de la mission [PRODUCTION]
+Défaut appliqué : le porteur lâche ses facehuggers même quand la sélection de rencontres de la mission n'en contient pas (c'est sa charge) ; jamais dans la Forge, l'éditeur ni les missions de ruche.
+- **A.** Garder. **(Recommandé)**
+- **B.** Seulement quand la mission a déjà des facehuggers (le porteur garderait sa charge dans 340 campagnes sur 368).
+
+### CB-4. Castes suivantes [PLUS TARD]
+Praetorian, Boiler et Crusher gardent leur IA de base.
+- **A.** Boiler ensuite (explosion au contact), puis Praetorian. **(Recommandé)**
+- **B.** Crusher ensuite.
+
+**Décidé par le propriétaire le 2026-11-28 :** Boiler, Praetorian, « Rampant » (Crawler) et « Chasseur » (Stalker), dans cet ordre (section « lot D » ci-dessous) ; le Crusher attend.
+
+### CB-5. Origines 14 et 15 [PLUS TARD]
+Les missions n'ont pas d'objet « casier » et le M577 n'a pas de réparation jouable en mission. Adaptation appliquée : origine 14 ouvre sans chalumeau tous les accès verrouillés par outil ; origine 15 accélère la pose et le repli de la tourelle portative (+20 %) et les plans de réparation de terrain.
+- **A.** Garder ces adaptations jusqu'à l'ajout de casiers et d'une réparation du M577. **(Recommandé)**
+- **B.** Ajouter des casiers aux missions de colonie et de station.
+## Mouvement du corps du joueur (2026-11-28) — valeurs par défaut appliquées et questions ouvertes
+
+Demande : mouvement de chaque partie du corps plus réaliste, « moins comique et pantin ». Détail, mesures et planches : `docs/development/PLAYER_MOTION_V188.md`.
+
+**Appliqué par défaut** (présentation seule ; boîte de collision, ligne des pieds, proportions, poignée, bouche du canon et origine du tir inchangées et testées comme telles) : roulis des bottes (talon, pointe), jambes en foulée pendant un saut avec élan, inclinaison de la colonne à l'accélération, au freinage et à la réception, contre-rotation des épaules, tête stabilisée, sac en retard, respiration, demi-tour adouci, balancement des bras à mains vides dans le hub. Le réglage « mouvement réduit » retire l'ensemble. Toutes les amplitudes sont des valeurs [PROPOSÉ].
+
+### Q-M1. Pose en l'air [PRÉSENTATION + JOUABILITÉ]
+
+En saut, l'image du torse (images 9 et 10 de l'atlas) est abaissée : la hanche n'est qu'à 28 px du bas de la boîte de collision. Depuis le 2026-11-28, un saut avec élan sépare les jambes (genou avant monté, jambe arrière tendue) au lieu de les replier en boule ; un saut sur place garde le repli, et le torse reste ramassé. Le redresser change la hauteur des épaules, donc la hauteur de tir pendant un saut (environ 20 px).
+
+**Options :**
+- **A.** Garder la pose et la hauteur de tir actuelles.
+- **B.** Torse droit en l'air, jambes à demi fléchies ; les tirs en saut partent environ 20 px plus haut (à tester sur les rencontres).
+- **C.** Produire une image de torse en l'air dédiée (art à créer, emplacement nommé en attendant).
+
+### Q-M2. Changements de posture [JOUABILITÉ]
+
+S'accroupir, se relever, tirer depuis le repos et recevoir un coup changent l'image du torse en une image (6 à 25 px aux épaules). Les adoucir demande soit de faire glisser l'arme avec le corps pendant 0,1 s environ (la bouche du canon suit, le tir part d'une position intermédiaire), soit de garder le changement instantané.
+
+**Options :**
+- **A.** Garder l'instantané (réponse immédiate, état actuel).
+- **B.** Transition de 0,08 à 0,12 s, arme comprise.
+
+### Q-M3. Amplitude générale [PRÉSENTATION]
+
+Les valeurs choisies restent discrètes à 92 px de haut (inclinaison de 3 à 4°, épaule dessinée déplacée de 1 px en course, 3 px au demi-tour).
+
+**Options :**
+- **A.** Garder.
+- **B.** Plus marqué (environ ×1,5).
+- **C.** Plus sobre (environ ×0,6).
+
+### Q-M4. Coéquipiers, PNJ et ennemis humains [PRODUCTION]
+
+Ils sont dessinés depuis des atlas d'images complètes : aucune pièce séparée à faire rouler ou incliner. Les rapprocher du joueur demande un rig modulaire par personnage (pièces à produire).
+
+**Options :**
+- **A.** Ne rien changer.
+- **B.** Rig modulaire pour les quatre coéquipiers d'abord.
+
+
+### Décisions du propriétaire du 2026-11-28 (mouvement) — appliquées
+
+- **Q-M1 → B.** Torse droit en l'air. L'image du torse en saut est celle que l'opérateur aurait au sol (marche, repos, visée ou tir) ; l'ancienne image abaissée ne sert plus qu'au bas du corps d'un repli natif complet. Mesuré (suite `verify-player-posture-v188.mjs`) : bouche du canon à 66,1 px au-dessus de la ligne des pieds au sol comme en l'air (l'ancien torse de saut abaissait les épaules d'environ 20 px). Boîte de collision, ligne des pieds et bottes au-dessus du bas de la boîte inchangées et testées. Jambes en l'air réglées de nouveau pour la hanche plus haute [PROPOSÉ].
+- **Q-M2 → B.** Transition de **0,10 s [PROPOSÉ]** (plage 0,08–0,12 s choisie par le propriétaire) entre images du torse : s'accroupir, se relever, appel, réception, tir depuis le repos, coup reçu. L'état change aussitôt (entrée, boîte, choix d'image, acceptation du tir) ; seul le recalage du torse, du bassin et de l'arme est progressif. La bouche du canon suit le torse dessiné et **le tir part de la bouche dessinée**, y compris pendant la transition (testé à 1e-7 px). À l'appel et à la réception, les bottes dessinées partent de là où elles étaient sur la même durée ; les contacts certifiés ne bougent pas.
+- **Q-M3 → A.** Amplitudes gardées.
+- **Q-M4 → B, derrière un interrupteur.** Réglage additif dans Options, « Coéquipiers : mouvement articulé réaliste » / « Squad mates: realistic articulated motion », activé par défaut (sauvegarde : `settings.squadRigV188`, seul `false` le coupe) ; bascule du panneau DEV « Coéquipiers : ancien rendu (atlas) ». Coupé : l'ancien rendu est appelé tel quel (appels de dessin identiques, testé) et aucun champ V188 n'est écrit. Les PNJ du vaisseau ne sont pas faits (étape suivante, même interrupteur) ; les ennemis humains sont hors champ.
+
+### Q-M5. Coéquipiers nommés (identité) [PRODUCTION]
+
+Le rig modulaire est appliqué aux coéquipiers dont l'identité **est** l'uniforme Echo9 standard (recrues V85, dessinées jusqu'ici avec l'atlas du joueur). Les coéquipiers nommés (Mara Vega, Rook, Bishop-9…) ont leur visage, leur casquette et leur treillis seulement dans leurs atlas ; les pièces modulaires ne savent pas les reproduire, et la consigne demande de garder couleurs et identités. Ils restent sur leur atlas.
+
+**Options :**
+- **A.** Les garder sur leurs atlas. **(Recommandé tant que les pièces n'existent pas)**
+- **B.** Corps modulaire Echo9 + marquage d'épaule pour eux aussi (perte de visage et de treillis).
+- **C.** Produire par coéquipier une tête et un torse modulaires (art à créer, emplacements nommés en attendant).
+
+### Q-M6. Origine des tirs des coéquipiers [JOUABILITÉ]
+
+Le tir des coéquipiers part toujours de l'IA (centre de la boîte, 36 px sous le haut, + 22 px), comme avec l'atlas ; avec le rig, la bouche dessinée est ailleurs (environ 66 px au-dessus des pieds, plus en avant). Le combat est hors de ce lot.
+
+**Options :**
+- **A.** Garder l'origine de l'IA.
+- **B.** Faire partir le tir de la bouche dessinée quand le rig est actif (lot combat).
+
+### Décisions du propriétaire du 2026-11-28 (coéquipiers nommés, origine des tirs) — appliquées
+
+- **Q-M5 → C.** Chaque coéquipier nommé reçoit une tête et un torse (et, pour garder sa tenue lisible, des bras et des jambes) à sa ressemblance, peints en primitives Canvas d'après son atlas du projet et le tableau de l'équipage (peau, coiffure ou couvre-chef, treillis, marque ; tells synthétiques pour BISHOP-9, DAVID-8R et ECHO-A), derrière quatre **emplacements nommés** par personnage (`crew.<nom>.head|torso|arms|legs.v188`, 64 au total, `awaiting-final-art`) pour l'art définitif à produire. Même rig, même mouvement et même interrupteur que les recrues ; coupé, l'ancien atlas est dessiné à l'identique (testé). Aucune ressemblance « 1:1 » revendiquée ; formes de grade [PROPOSÉ]. Planches de comparaison avec les atlas produites (`scripts/qa-squad-likeness-v188.mjs`). Détail : `PLAYER_MOTION_V188.md` § 12.
+- **Q-M6 → B.** Interrupteur ouvert et rig dessiné : la balle part de la bouche dessinée et passe par le point visé par l'IA à la distance de la cible ; si un mur, une couverture ou une porte se trouve entre l'ancienne origine (ou l'épaule) et la bouche, l'ancienne origine est gardée. Coupé : ancienne origine de l'IA. IA, boîtes, santé, armes et sauvegardes inchangées ; mêmes tireurs, mêmes dégâts sur cible fixe, mur et absence de tir ami vérifiés (`verify-squad-motion-rig-v188.mjs`).
+
+Questions ouvertes issues de ces décisions :
+
+- **Q-M7 [PRODUCTION].** Smartgun de Sanaa Doyle : aucun profil d'arme tenue M56 n'existe ; elle tient un M41A sur le rig. A : garder le M41A ; B : produire un profil M56 tenu (lot armes).
+- **Q-M8 [PRODUCTION].** Pistolet à une main (BISHOP-9 dans son atlas de mission) : le rig le tient à deux mains, comme le joueur. A : garder ; B : prise à une main pour les synthétiques (solveur des mains à étendre).
+## Combat de la campagne, lot C : sièges et missions (2026-11-28) — valeurs par défaut appliquées et questions ouvertes
+
+Détail des règles et des valeurs : bible §56.22. Toutes les valeurs chiffrées sont **[PROPOSÉ]**.
+
+Décisions et défauts appliqués :
+
+| Point | Appliqué | Code |
+| --- | --- | --- |
+| Question 5 de l'audit combat (C5) | Le niveau des Murs et sas et l'avantage de Sanaa deviennent de vraies sentinelles et l'intégrité des brèches ; « jusqu'à l'aube » = trois vagues écrites | `src/colony-siege-v188.js` |
+| Question 6 (Interlude) | La crise du hub au pont 2 est gardée (décision du 2026-11-23) et reçoit soudure, routage, caméras et acide ; la récupération de la créature capturée est jouée pendant C5 (§5.7.1) | `src/hub-interlude-hunt-v188.js` |
+| Question 14 (ordre) | C5 et l'évacuation d'abord, puis l'Interlude, puis « Le quai nord » | — |
+| Récupérateurs armés de S4 (Q-S9-7) | Décision du propriétaire : ils ne tirent pas ; inchangé | — |
+
+Questions que seul le propriétaire peut trancher :
+
+### LC-1. Bonus de lancement de C5 [ÉQUILIBRAGE]
+Les sentinelles et l'intégrité du mur viennent maintenant du niveau des Murs et sas et de Sanaa ; les anciens bonus (+40 munitions / blindage 60 / +80 munitions, et +120 munitions de Sanaa) restent appliqués en plus.
+- **A.** Garder les deux. **(Recommandé)** — rien ne change pour les sauvegardes en cours.
+- **B.** Retirer les bonus de munitions de C5 (le blindage reste).
+
+### LC-2. Pertes de la nuit [RÉCIT]
+Les colons perdus dans l'abri ou les colonnes sont retirés de l'appel de CIN-61 (jamais sous zéro).
+- **A.** Garder, sans autre effet. **(Recommandé)**
+- **B.** Retirer aussi de la stabilité ou de la population de Port-Méridien.
+
+### LC-3. Admettre de nouvelles missions au catalogue des campagnes [PRODUCTION]
+Le reçu historique de `scripts/audit-tantalus-priorities-v188.mjs` épingle 527 campagnes, Fiorina en dernier ; « Le quai nord » est jouable par sa couche mais n'apparaît pas dans les opérations.
+- **A.** Autoriser un successeur de reçu revu qui admet les missions du §5.9-§5.10 après Fiorina. **(Recommandé)**
+- **B.** Garder le catalogue figé ; les missions ajoutées attendent une autre version.
+
+### LC-4. Sauvegarde de la traque de l'Interlude [PRODUCTION]
+Les soudures et le routage vivent dans la session.
+- **A.** Garder ainsi (la crise et ses menaces restent sauvegardées). **(Recommandé)**
+- **B.** Les sauvegarder dans l'état du hub (champ additif).
+
+### LC-5. Équipements spécifiques [PLUS TARD]
+Perche de capture, capteurs sismiques et scanner de contamination gardent leur effet générique.
+- **A.** Capteurs sismiques : révéler ce qui bouge sous le sol et dans les conduits ; scanner : révéler les hôtes et les porteurs. **(Recommandé)**
+- **B.** Garder les effets génériques.
+
+## Combat de la campagne, lot D (2026-11-28) — décisions du propriétaire appliquées et questions ouvertes
+
+Détail des règles et des valeurs : bible §56.23 ; réglage des armes : `docs/development/STAND_DE_TIR_REGLAGES_V188.md` (section « Finitions dérivées du modèle de base ») et `docs/development/stand-de-tir-reglages-v188.json` (`finishesV188`). Toutes les valeurs chiffrées sont **[PROPOSÉ]**. Aucune fidélité « 1:1 ».
+
+Décisions du propriétaire du 2026-11-28 :
+
+| Décision | Appliqué | Code |
+| --- | --- | --- |
+| 1. Acte I (QZ-17) : entrées arrière ET directeur de horde, en plus des ordres d'escouade (CB-1 B, étendu) | Rencontres écrites gardées comme ossature ; vague de horde ×0,5 (Horreur : 5 créatures) au rythme du directeur de tension ; jamais à moins de 900 px de l'insertion ni pendant la grâce de 4 s ; jamais au-dessus de la cale en profondeur ; zones des scènes écrites fermées tant qu'elles attendent ou courent, aucune vague pendant une scène ; autres chapitres `special-*` inchangés | `STORY_PRESSURE_V188` (`src/horde-director-v132.js`), `src/enemy-tactics-v130.js` |
+| 2. Castes, dans l'ordre : Boiler, Praetorian, Crawler (« Rampant »), Stalker (« Chasseur ») (CB-4) | Admissibilité par profil et lignée du catalogue, contrats spécialisés respectés ; capacités et références par caste dans le module ; cibles du stand de tir | `src/caste-behaviors-v188.js`, `devtools/dev-range-v188.js` |
+| 3. Finitions d'armes dérivées du modèle de base : Field +5 %, Veteran +10 %, Prototype +15 % ; le M56 Smartgun reste le plafond des armes tenues (Q-RT-1, Q-RT-3) | Voir le rapport du stand ; prix d'armurerie recalculés par la règle existante | `WEAPON_FINISH_BONUS_V188`, `WEAPON_FINISH_CEILING_CAP_V188` (`src/content-core-v50.js`) |
+
+Questions que seul le propriétaire peut trancher :
+
+### LD-1. « Crawler / Rampant » = les lignées Lurker ? [FIDÉLITÉ]
+Le catalogue n'a aucune caste nommée Crawler. Appliqué : les 22 entrées des lignées Lurker et Arcology Lurker (le Lurker d'*Aliens: Colonial Marines* se déplace sur les murs et les plafonds). Elles perdent l'embuscade simple au profit du plafond, des conduits et de la chute ; les rencontres écrites de l'Acte I qui en contiennent en héritent.
+- **A.** Garder les lignées Lurker. **(Recommandé)**
+- **B.** Créer une caste « Rampant » propre (nouvelle entrée de catalogue, art à produire) et rendre l'embuscade simple aux Lurkers.
+
+### LD-2. « Stalker / Chasseur » = les lignées Reef Stalker et Caravan Stalker ? [FIDÉLITÉ]
+Appliqué : les 22 entrées des deux lignées concepts du projet (aucune source franchise documentée). Le Korari Stalker (faune, contrat propre) est exclu.
+- **A.** Garder ces lignées. **(Recommandé)**
+- **B.** Désigner une autre caste (le Prowler exact garde son contrat V66 ; ses variantes suivent la règle « embusqué »).
+
+### LD-3. Finitions du M56 Smartgun au-dessus du M56 [ÉQUILIBRAGE]
+Appliqué : le Smartgun est une arme lourde ; ses finitions prennent +5 / +10 / +15 % comme les autres et dépassent donc le M56 de base.
+- **A.** Garder (le plafond est le modèle M56 ; ses finitions sont des armes lourdes). **(Recommandé)**
+- **B.** Plafonner aussi les finitions du M56 au modèle de base.
+
+### LD-4. Horde absente d'une partie de l'Acte I sur cinq [PRODUCTION]
+Le directeur de horde existant ne tire un évènement que dans quatre missions sur cinq (selon l'identité de la mission) ; l'Acte I suit cette règle.
+- **A.** Garder. **(Recommandé)** — la horde reste une surprise.
+- **B.** Toujours une horde dans l'Acte I.
+
+### LD-5. Rareté et prix des finitions [ÉQUILIBRAGE]
+Le prix d'armurerie suit dégâts, chargeur, pénétration et rareté. Les finitions prennent le chargeur et la pénétration du modèle de base, et gardent leur rareté : 62 prix montent (+11 380 crédits au total), 42 baissent (−7 190), 2 restent égaux.
+- **A.** Garder la règle de prix existante. **(Recommandé)**
+- **B.** Fixer le prix d'une finition à celui du modèle de base + 10 / 20 / 30 %.
+## Décisions du propriétaire du 2026-11-28 : classes de missions, catalogue après Fiorina, lot C et missions du §5.9-§5.10
+
+### A. Archives MIRE et annexes — appliqué
+
+Seules les reconstitutions fidèles d'une œuvre, avec ses personnages, sont des **archives MIRE** : `special-alien3-fiorina-161` et `special-nostromo-v131`. Elles se jouent à part comme aujourd'hui (en code : opération solo, sans escouade ni dotation — il n'existe pas d'emplacement de sauvegarde séparé) et rapportent à la campagne, une fois, **+300 crédits, +6 recherche et leur fiche d'archive [PROPOSÉ]** ; plus aucune conséquence de monde, de chantier ni de quête n'en revient. Préquelles, suites et héritages sont des **annexes** de la campagne réelle ; les 206 reconstitutions générées (anciennes « archives originales », escouade du joueur) en font partie. Classement complet : `docs/development/MISSION_CLASSES_V188.md` ; bible §21.2 (règle 5, amendée et datée) et §21.4. Identifiants, modes et sauvegardes inchangés ; aucune archive originale n'a jamais tourné dans une sauvegarde isolée, il n'y a donc rien à fermer.
+
+Questions ouvertes :
+
+- **MC-1 — Noms générés.** Les 206 annexes générées s'appellent encore « … — Adaptation MIRE 001 » (et les échos « … — Écho 001 »). **A.** Garder les noms (la classe s'affiche en tête de carte). **(Recommandé : aucun texte de sauvegarde ne change)** **B.** Renommer à l'affichage en « Annexe … ».
+- **MC-2 — Déblocage de l'archive.** La décision mentionne un déblocage possible ; les protocoles MIRE (§26.9) ne sont pas construits. **A.** Récompense = crédits + recherche + fiche, sans déblocage. **(Appliqué par défaut)** **B.** Débloquer un protocole MIRE par archive quand ils existeront (Fiorina → « Fonderie »).
+- **MC-3 — Dates non confirmées.** 15 œuvres du catalogue généré n'ont pas d'année confirmée (*AVP 2000*, *Dark Horse*, *Kenner*…) ; leurs échos sont classés héritage par défaut **[PROPOSÉ]**, sans date inventée (§21.2 règle 6). Si *AVP 2000* désigne *Aliens versus Predator 2* (2230), ses huit échos deviendraient des préquelles.
+
+### B. LC-3 — catalogue après Fiorina — appliqué
+
+Nouveau lien revu `scripts/audit-campaigns-after-fiorina-v188.mjs`, dans le style des liens existants : données gelées, empreinte exacte de la déclaration JSON canonique de chaque campagne ajoutée (sans champ caché, accesseur ni trou), position fixe après Fiorina, identités uniques ; puis le reçu historique `FIORINA_HISTORICAL_CAMPAIGNS_V188`, inchangé, reçoit le préfixe exact de 527 lignes. Aucun reçu historique n'est réécrit ; le reçu seul refuse toujours le catalogue étendu et les octets modifiés (suite `verify-campaigns-after-fiorina-v188.mjs`). `story-quai-nord` est au catalogue : verrou (après l'Acte II), liste, lancement et issue par le raccordement existant.
+
+### C. Lot C — appliqué
+
+- **LC-1 → B étendu** : bonus de lancement des murs retiré (munitions et blindage) ; +120 de Sanaa retiré dans les **deux** missions de siège (C5 et l'évacuation : ses tourelles y sont déjà des sentinelles et des bandes), gardé dans *Dernier départ* et *La Reine du dépôt*. **LC-1b** : si le propriétaire voulait le retirer seulement de C5, rendre l'évacuation (une ligne dans `applyAct5LaunchAdvantagesV188`).
+- **LC-2 → B** : pertes retirées de l'appel et de la population de Port-Méridien (jamais sous zéro) ; pas d'effet sur la stabilité (non demandé).
+- **LC-4 → B** : routage et soudures sauvegardés dans la crise du hub (champ additif), retrouvés à la reprise.
+- **LC-5 → A** : perche 10 s sur facehugger / petite créature ; capteurs sismiques 1 600 px (conduits, sous le sol, pas lourds) ; scanner de contamination 900 px (porteurs, contaminés). Valeurs **[PROPOSÉ]**. **LC-5b** : le scanner désigne le porteur de C3 à distance (marqueur), sans valider le contrôle au poste de Noor ; dire si cela facilite trop C3.
+
+### D. Missions du §5.9-§5.10 — construites en [PARTIEL] (défauts appliqués)
+
+Onze missions jouables sur une couche commune (bible §56.23) : `story-route-depot`, `story-moyeu`, `story-recuperation` et les huit annexes. Défauts appliqués **[PROPOSÉ]** : gabarit de la rue de la colonie pour Cocyte et pont inférieur du vaisseau pour Asphodèle (décors en primitives) ; verrous de placement : C3, S3, seuil de l'Acte V, C1, C2, Acte II, *La balise du hameau*, S3, *Les journaux de l'équipage*, *Le pacte de l'anneau*, S1 (le §5.9 ne place pas « Le sas 7 »). Questions :
+
+- **MD-1 — Issues à raccorder.** Les issues sont enregistrées une fois mais pas encore lues : (a) approche `drain` / `fence` → point de départ de la sortie de l'Acte IV ; (b) remise en pression amorcée → début de S4 ; (c) renseignements de *L'atterrissage* → avantages du conseil de guerre ; (d) effets de Kessler → casier d'Echo-8 au Tantalus ; (e) étals tenus → commerce de Grue ; (f) sas 7 → sécurité de la station. **A.** Les raccorder au prochain lot (recommandé, une fonction de lecture existe pour a, b, c). **B.** Garder l'enregistrement seul.
+- **MD-2 — « Le sas 7 » sans placement.** Ouvert après S1 par défaut. Confirmer ou placer.
+- **MD-3 — Gravité de « Le moyeu ».** Paliers 1 → 0,3 et marche ×0,7 au plus bas : à régler en test de jeu ; l'effet est limité au marine (pas aux créatures ni aux débris, qui ne sont que dessinés).
+
+## Décisions du propriétaire du 2026-11-29 : suites des missions ajoutées (MD-1), noms des annexes (MC-1), secondes entrées (V-7b) — appliquées
+
+Valeurs **[PROPOSÉ]**, réglables sans nouvelle décision. Code : `src/added-mission-outcomes-v188.js`, `src/annex-mission-names-v188.js`, `src/landing-sites-v188.js`. Suites : `scripts/verify-added-outcomes-v188.mjs`, `scripts/verify-annex-names-v188.mjs`, `scripts/verify-second-entries-v188.mjs` ; parcours Chromium `scripts/qa-aftermath-entries-v188.mjs` (lanceur de développement, touches réelles). Détail : bible §56.24.
+
+### MD-1 → A (toutes les issues raccordées, annoncées)
+
+Rien de nouveau n'est écrit dans la sauvegarde : chaque effet se lit dans l'enregistrement déjà gardé à la première réussite (`storyCampaignV188.addedMissionsV188`, `quaiNordV188`, champs additifs). Une ancienne sauvegarde sans eux joue comme avant ; une partie qui a déjà réussi une mission reçoit l'effet tout de suite. Chaque suite est listée au Commandement (« SUITES DES MISSIONS ») et annoncée là où elle joue :
+
+| Mission | Issue | Effet visible | Annonce |
+| --- | --- | --- | --- |
+| *La route du dépôt* | `drain` / `fence` | Acte IV : la sortie repérée part à moitié faite (fossé → vanne du circuit de refroidissement 1,5 s sur 3 ; clôture → échelle industrielle 3 s sur 6), état vivant et checkpoint | Plan d'opération (« SUITE »), réplique radio de Harlow, repère « REPÉRÉE » sur la sortie |
+| *Le moyeu* | remise en pression amorcée | S4 : la vanne de jonction (cœur de CASSIUS) est ouverte, il reste deux vannes de secteur | Plan d'opération, réplique de Kwan |
+| *L'atterrissage* | effectifs / matériel / ordre écrit | Conseil : +3 s au pont ; +20 blindage au départ des missions finales (plafond 100, sans effet si Cal l'a déjà porté à 100) ; Vega suit Echo-9 dès 50 de confiance au lieu de 55 | Lignes « L'ATTERRISSAGE » au conseil, toast au départ |
+| *Le casier de Kessler* | effets ramenés | Casier ECHO-8 du Tantalus : photos et lettre dessinées, note lisible (E) avec la réplique de Tamsin Velez | Note du casier |
+| *La nuit de l'anneau* | étals tenus 0-3 | Marché de Grue : stock d'achat +0 / +1 / +1 / +2 par cycle | Phrase d'ouverture du marché |
+| *Le sas 7* | nid purgé | Sécurité de la station +10 (−1 de risque sur les opérations d'Asphodèle, règle existante) | Panneau des suites |
+| *La salle de classe* | école rouverte | Stabilité +2 (déjà au compte rendu) ; la classe dans la salle commune | Panneau des suites |
+| *Les citernes* | citerne scellée | Vivres +6 (déjà) ; briefing du *Converti* (`colony-a-ferro`) : l'eau écartée, la piste des hôtes se confirme | Plan d'opération |
+| *Le registre du port* | page manquante | Pièce « Témoignage de Tomas Wren » du dossier : « une page arrachée au registre » (aucune nouvelle pièce) ; briefing de *Ce que le quai a vu* | Dossier QZ17, plan d'opération |
+| *La dernière ferme* | famille, semences | Population et vivres (déjà) | Panneau des suites |
+| *L'administratrice* | bureau fouillé | Front d'Asphodèle au Commandement : ce qu'Ivarsson a signé et ce qu'on lui a refusé (aucune nouvelle pièce) | Front d'Asphodèle |
+| *Le quai nord* | 0-4 survivants | Population de Port-Méridien (lecture, donc aussi pour une partie déjà jouée) ; ils restaient comptés à l'appel de CIN-61 | Panneau des suites |
+
+Non fait : la scène de classe **dessinée** au hub de Port-Méridien (§5.10) ; CASSIUS qui parle pendant la montée du *Moyeu* ; l'interprétation de « point de départ de la sortie de l'Acte IV » est une adaptation (sortie à moitié préparée), voir MD-4.
+
+- **MD-4 — Point de départ de l'Acte IV.** Appliqué : la sortie repérée (fossé → vanne, clôture → échelle) part à moitié faite. **A.** Garder. **(Appliqué)** **B.** Déplacer en plus le point d'arrivée en surface (Delta) selon l'approche (demande une autre géométrie de la surface).
+- **MD-5 — Ordre écrit.** Vega suit dès 50 au lieu de 55 : dire si l'ordre écrit doit plutôt peser dans l'audience du quai (crédibilité).
+
+### MC-1 → noms propres (couche d'affichage)
+
+Les 206 annexes générées (`pair-NNN-mire`) s'affichent sous un nom propre FR/EN, généré de façon déterministe à partir du **lieu** (nom du monde porteur, sans suffixe de site frontalier, et un site de son premier biome), du **type** de mission (16 objectifs, trois titres chacun) et de l'**époque** (écart entre 2204 et l'année de l'œuvre : « 82 ans après », « 177 ans avant » ; rien pour une œuvre sans date, §21.2 règle 6). Exemples : « USCSS Nostromo · Personne ne répond à l'anneau extérieur, 82 ans après » / “USCSS Nostromo · No Answer at the Outer Ring, 82 years on” ; « Fiorina 161 · Le confinement de la fonderie, 25 ans après » ; « New Galveston · Les filtres de la fonderie ». Aucun titre de scène ni d'œuvre, aucun personnage (contrôle dans la suite) ; 206 noms uniques. Les déclarations du catalogue (épinglées par le reçu Fiorina) et les sauvegardes ne changent pas : le nom est lu à l'affichage (cartes, liste du Commandement, plan, titre de mission, journal stratégique). Un échantillon d'environ quarante noms a été relu à l'œil le 2026-11-29 ; « Walling {site} » a été corrigé en « Walling the Nest at {site} ».
+
+- **MC-1b — Échos.** Les 206 échos `pair-NNN-frontier` gardent « … — Écho 001 ». Les renommer de la même façon ?
+
+### V-7b → secondes entrées où elles tiennent
+
+| Niveau | Seconde entrée | Ce que le joueur voit et utilise | Rencontres |
+| --- | --- | --- | --- |
+| S4 « Le hub Asphodèle » | **Sas de service arrière** (nœud `ship-extraction`) | Collier d'arrimage sur le sas ; le sas extérieur et la cloison arrière s'ouvrent à E ; le nid est tout près, le quai à tenir à l'autre bout | Inchangées : les vagues des phases sont déjà placées derrière 900 px du marine, 4 s de grâce |
+| 2.1 « Relais Gorge-Seize » | **Plate-forme d'envol** (nœud `colony-extraction`) | Le UD-4L d'Orlov se pose sur la plate-forme où il reprendra les mineurs ; on entre par le volet est (ouvert avant les alertes) | Inchangées (meutes appelées au relais, derrière la zone sûre) |
+
+Un checkpoint par phase inchangé ; accès logique (verrous inchangés), passage physique (marche réelle jusqu'au premier objectif), arrivée (point et checkpoint d'insertion au site), aller-retour (retour au site, extraction atteignable) et reprise (checkpoint de phase restauré avec le site) vérifiés. Gardent un site, raison mise à jour ou maintenue : C2, C4, S1, S2, S3, 2.2, 2.4, 2.5, 3.1, 3.2 et QZ-17.
+
+- **QZ-17 (point d'entrée seul).** Aucun fichier de QZ-17 n'est modifié par ce lot (la bande électrique, la console du verdict et l'échelle sont traitées en parallèle). Seule la raison du site unique change : CIN-10 et le tableau du tube d'amarrage (« Quatre accès. Aucun ne répond. ») partent du quai ; une arrivée par le sas arrière contredirait le tableau et laisserait la cale derrière l'escouade. **V-7d — Question :** faut-il une entrée arrière pour QZ-17 (alors réécrire le tableau à cinq accès et revoir les rencontres de la cale) ?
+- **V-7e — Suivants possibles.** 3.1 par le plateau (une membrane de moins, atterrissage bruyant) et S2 par le sas arrière (demande de réordonner les disjoncteurs) restent possibles ; dire si on les fait.
+## Décisions du propriétaire du 2026-11-29 : défauts restants du parcours du 28 novembre (R1-R6, R8, touche 2)
+
+Parcours et reproduction : `docs/development/PLAYTHROUGH_V188_20261128.md`. Tests : `scripts/verify-bugfix-owner-20261129-v188.mjs` (raccordé à `test:priorities:v188`). Valeurs **[PROPOSÉ]**.
+
+### R1. Personnages du récit et mort au combat — appliqué
+
+- Les membres nommés d'Echo-9 (les 16 du roster `CREW` : Vega, Velez, Kwan, Okafor, BISHOP-9, Rook, Doyle, Orlov, Harlow, DAVID-8R, Park, Mbaye, Reyes, ECHO-A, Sørensen, Mercer) ne meurent plus au combat, quelle que soit l'option de mort définitive : à 0 PV ils tombent « grièvement blessés » dans la convalescence existante (`convalescenceUntilDay`, 3 jours, appliquée). Les recrues générées restent mortelles avec l'option active. Les trois chemins de mort au combat passent par la même règle (`spareCrewMemberV188`, `src/run-options-v188.js`).
+- La mort d'un personnage du récit ne peut venir que d'un choix scénarisé : `recordScriptedCrewDeathV188` (mémorial `reason: 'scripted-choice'`, avec l'identifiant du choix). **Aucun choix de ce type n'est écrit à ce jour.**
+- Sauvegardes existantes (choix appliqué, champ additif `storyCrewRestoredV188`) : un personnage du récit `deceased` **dont le mémorial dit qu'il est tombé au combat** (toute raison autre que `scripted-choice`) revient blessé grave, en convalescence à partir du jour du chargement, et quitte le mémorial ; un message unique l'explique (Commandement et Echo-9, bouton « COMPRIS ») et une ligne est ajoutée au journal de commandement. Une mort scénarisée est conservée ; un membre `deceased` **sans entrée au mémorial** (cause inconnue) est conservé aussi, pour ne rien ressusciter en silence.
+- Le bouton « CONTINUER / DÉPLOYER » et le panneau Echo-9 disent la situation réelle : prêts, en convalescence (avec leur jour), blessés à soigner, au mémorial, et les membres disponibles à Echo-9 à affecter ; la carte d'un membre affiche « Convalescence · jour N ». Le refus « Escouade minimale » explique d'affecter d'abord un autre membre.
+- **Question R1-a :** le panneau Echo-9 compte « disponibles » tous les membres actifs (escouade et réserve), comme avant. Le garder, ou ne compter que la réserve ?
+
+### R2. Arc électrique de QZ-17 — appliqué
+
+Bande `ship-hazard-seed` (électrique sur QZ-17) ramenée à 96 px (≈ 1,9 m) et décalée vers l'ouest : 103 px de sol sûr restent devant le cadre du sas extérieur, d'où sa poignée est atteinte (avant, seulement depuis la bande). Un saut en course la franchit si l'appel est pris dans une fenêtre d'environ 34 px (≈ 0,14 s) avant le bord ; à pied, elle choque et arrête le marine. Un disjoncteur mural, 300 px avant la bande, coupe le courant **5 s** : voyant vert, levier baissé, décompte sur le panneau et sur l'invite, son de levier et sous-titre, bip et sous-titre 1,2 s avant le retour du courant. La coupure n'est pas sauvegardée (une reprise retrouve la bande sous tension). Accès, passage et reprise inchangés ailleurs.
+
+### R3. Fin de QZ-17 — appliqué
+
+- Une console de transit, du côté verrouillé de la cloison arrière, rend le verdict sur place : E ouvre les archives de mission (même lecteur et même registre que l'écran Archives : le verdict donné en mission y apparaît). Avant les quatre preuves, elle les compte ; après le verdict, elle le montre.
+- Le HUD n'affiche plus « EXTRACTION DISPONIBLE » tant que le verdict manque (« VERDICT QZ-17 À RENDRE · CONSOLE DE TRANSIT »). La cloison et le conduit renvoient à la console.
+- L'échelle de service `ship-e13` descend désormais du côté verrouillé (x 3690, au lieu de 3831 dans le sas) ; son palier haut s'arrête à la cloison, qui monte jusqu'au pont supérieur (mur dessiné « CLOISON ÉTANCHE », bloque corps, tirs et créatures). Sur QZ-17 seulement ; les autres missions du gabarit gardent l'échelle.
+- **Point de contact (fusion) :** `src/qz17-end-access-v188.js` (nouveau), une ligne de composition dans `src/qz17-level-dressing-v188.js`. Bande, disjoncteur, console, échelle et mur seulement ; l'entrée de QZ-17 n'est pas touchée.
+
+### R4, R5, R6, R8, touche 2 — appliqués
+
+- **R4 :** le panneau d'insertion ne reconstruit plus ses boutons à chaque pas de progression (mise à jour sur place de la barre et du plan) ; un changement de phase, de pause, d'incident ou de choix le reconstruit toujours.
+- **R5 :** une crise ordinaire apparaît sur le pont et dans la salle enregistrés ; ses menaces attendent sur ce pont. La crise de l'Interlude (œufs, pont 2, quarantaine) garde sa règle et sa traque. Le relevé du hub nomme le pont (« PONT HABITAT ») au lieu d'un numéro.
+- **R6 :** un saut confirmé (ou un réveil en route) passe en tête du panneau d'objectif du hub, suivi de l'objectif du récit.
+- **R8 :** pendant un trajet (caisson ou compte à rebours), la hausse d'infestation des mondes est divisée par deux (`TRAVEL_INFESTATION_RATE_V188 = 0,5`) ; une baisse n'est pas ralentie ; le bilan d'arrivée est inchangé.
+- **« Touche 2 · Medkit 6/6 »** : défaut réel. Le dock d'équipement numérote ses objets (« 2. Medkit · 6/6 ») mais aucune touche chiffrée n'existait ; le médikit ne répond qu'à H. Les touches 1 à 9 utilisent maintenant l'objet du même numéro (même chemin qu'un clic ; un objet indisponible dit pourquoi). Les missions qui lisent les chiffres (ordres de la ruche, menu du parcours M577) les gardent.
+- **Question R7 (inchangée) :** orbite de départ d'une nouvelle partie (Acheron) alors que le prologue et l'Acte I se passent à Cocyte.
+## Décisions du propriétaire du 2026-11-29 : lot D (LD-1 à LD-5), Smartgun de Sanaa (Q-M7) et pistolet à une main (Q-M8) — appliquées
+
+Détail : bible §56.24 ; armes : `docs/development/STAND_DE_TIR_REGLAGES_V188.md` (section « Prix des finitions (LD-5) ») ; mouvement : `docs/development/PLAYER_MOTION_V188.md` § 13. Toutes les valeurs chiffrées sont **[PROPOSÉ]**. Aucune fidélité « 1:1 » ; aucune image produite (emplacements nommés et primitives Canvas).
+
+| Décision | Appliqué | Code |
+| --- | --- | --- |
+| **LD-1 → B.** « Rampant » (Crawler) devient une caste propre du catalogue ; les lignées Lurker retrouvent leur comportement d'avant le lot D | Entrée ajoutée **à la fin** du catalogue des ennemis (`enemy-572-crawler`, 572 entrées ; aucun identifiant déplacé) ; identité du registre `Crawler` → profil `ambusher` (une ligne ajoutée) ; règle `crawler` de la couche des castes (plafond, chute sur le marine, frappe à l'atterrissage, conduits) ; corps de **60 × 59 px**, moitié de la hauteur du guerrier (118 px) ; art provisoire en primitives Canvas derrière l'emplacement `enemy.crawler.body.v188` ; fiche du bestiaire FR/EN ; références citées (documenté / adapté / à définir). Admission : missions génériques (`pair-*`, `signature-*`) qui comptent des xénomorphes, **une** créature ajoutée aux apparitions écrites de conduit, de grotte et de ruche ; dans la horde, une créature sur cinq (missions génériques et Acte I). Jamais dans la sélection pondérée des rencontres : toutes les listes d'ennemis existantes sont identiques. Les Lurkers redeviennent « embusqués » partout, rencontres écrites de l'Acte I comprises ; cible du stand de tir | `src/crawler-caste-v188.js`, `src/caste-behaviors-v188.js`, `src/content-core-v50.js`, `src/enemy-behavior-registry-v119.js`, `src/game-production-base.js`, `src/horde-director-v132.js`, `devtools/dev-range-v188.js` |
+| **LD-2 → A** (Stalker = Reef / Caravan Stalker) | Inchangé | — |
+| **LD-3 → A** (finitions du Smartgun au-dessus du M56 de base) | Inchangé | — |
+| **LD-4 → B.** La horde a toujours lieu dans l'Acte I | L'état du directeur porte `alwaysV188` dans un chapitre d'histoire (QZ-17) : l'évènement est toujours tiré ; le tirage « une mission sur cinq sans horde » reste pour les missions génériques (un drapeau forgé y est refusé). Une sauvegarde de l'Acte I écrite avant la décision (sans le drapeau) reprend avec son ancien tirage | `src/horde-director-v132.js` |
+| **LD-5 → B.** Prix d'une finition = prix du modèle de base + 10 % (Field), + 20 % (Veteran), + 30 % (Prototype) | Même règle d'armurerie appliquée au modèle de base (sa rareté comprise), puis la majoration ; remise de recherche inchangée. Par rapport à la règle du lot D (prix calculé sur la finition elle-même) : **106 hausses** (+14 630 crédits au total), aucune baisse ; Field 41 610 → 44 570, Veteran 42 660 → 48 640, Prototype 28 150 → 33 840 crédits pour l'ensemble de chaque finition. Les autres armes gardent leur prix | `WEAPON_FINISH_PRICE_BONUS_V188` (`src/content-core-v50.js`), `getProcurementQuote` (`src/save.js`) |
+| **Q-M7 → B.** Sanaa Doyle tient un M56 Smartgun | Prise « à la hanche » du M56 (ses quatre finitions partagent l'image) dans le solveur des mains : poignée arrière basse à la hanche, main d'appui sur la poignée avant, harnais (sangle, plaque de hanche, bras articulé jusqu'à l'arme) en primitives Canvas derrière l'emplacement `weapon.m56-smartgun.harness.v188`. Utilisée par le rig de Sanaa **et** par le joueur quand il l'équipe | `src/held-grip-styles-v188.js`, `src/held-weapon-renderer-v125.js`, `src/squad-crew-likeness-v188.js` |
+| **Q-M8 → B.** Prise à une main pour les pistolets | Le pistolet est tenu au bout du bras proche tendu, sur la ligne de visée ; la main libre reste au repos à la hanche. Joueur et coéquipiers (BISHOP-9, Idris Kwan, Maksim Orlov) | `src/held-grip-styles-v188.js` |
+
+Garanties vérifiées : le tir part de la bouche dessinée (écart 0) ; erreur main-arme 0 ; mouvement réduit respecté (aucun recul ni mouvement secondaire) ; interrupteur des coéquipiers coupé : ancien rendu identique octet pour octet (testé avec Sanaa, BISHOP-9 et Kwan). Suites : `scripts/verify-crawler-caste-v188.mjs`, `scripts/verify-owner-decisions-20261129-v188.mjs`, `scripts/verify-combat-castes-v188.mjs`, `scripts/verify-squad-motion-rig-v188.mjs`, `scripts/verify-player-posture-v188.mjs` ; QA Chromium `scripts/qa-owner-decisions-20261129-v188.mjs` (lanceur de développement, touches réelles).
+
+Questions ouvertes issues de ces décisions :
+
+- **LD-6 [FIDÉLITÉ].** Aucune caste nommée « Crawler » n'a été trouvée dans les sources citées par le projet ; le comportement est adapté des conduits d'*Alien* (1979), du plafond d'*Aliens* (1986) et du Lurker d'*Aliens: Colonial Marines* (2013). **A.** Garder « Rampant » comme caste du projet. **(Recommandé)** **B.** Désigner une source précise (œuvre, page ou plan) pour la documenter.
+- **LD-7 [PRODUCTION].** Admission du « Rampant » : une créature par apparition de conduit, de grotte ou de ruche des missions génériques, une sur cinq dans la horde. **A.** Garder. **(Recommandé)** **B.** L'admettre aussi dans les chapitres de la colonie et de la station (rencontres écrites à revoir).
+- **Q-M9 [PRODUCTION].** Le viseur de tête du smartgunner (*Aliens*, 1986) n'est pas dessiné. **A.** L'ajouter à l'emplacement du harnais. **B.** Le laisser à l'art définitif.
+
+## Décisions du propriétaire du 2026-11-29 (second tour) : MD-4, MD-5, MC-1b, V-7d, V-7e, R1-a, LD-6, LD-7, Q-M9 — appliquées
+
+Valeurs **[PROPOSÉ]**, réglables sans nouvelle décision. Détail : bible §56.25. Suite : `scripts/verify-owner-decisions-20261129b-v188.mjs` (13 tests) ; Sanaa : `scripts/verify-squad-motion-rig-v188.mjs` (test Q-M9) ; QA Chromium : `scripts/qa-owner-decisions-20261129b-v188.mjs` (lanceur de développement, touches réelles ; entrées `main-aftermath-act4-drain`, `voyage-landing-qz17`, `voyage-landing-s2`, `voyage-landing-peau`, `main-echo9-reserve`, `main-smartgun-hub`, `main-smartgun-mission`).
+
+| Question | Réponse | Appliqué |
+| --- | --- | --- |
+| MD-4 | B, en plus de la sortie à moitié faite | Arrivée en surface par le fossé (approche par le fossé) ou par l'échelle industrielle (approche par la clôture) quand la sortie repérée est prise ; zone sûre 900 px, 4 s de grâce, checkpoint « surface » à l'arrivée, reprise. **Interprétation :** Delta (le point de pose refusé) et Kappa (l'extraction) ne bougent pas ; c'est le point où l'escouade sort en surface qui change |
+| MD-5 | Conseil **et** audience | Huitième pièce `written-order` (« Ordre écrit de l'équipe de récupération ») ; manche « Mandat de l'équipe de récupération, article 2 » ; seuil de Vega 50 gardé. Règle « ≥ 5 pièces » : nécessaire et suffisante, vérifiée sur les 256 combinaisons. Le signataire reste établi à 6 pièces (6 sur 8) |
+| MC-1b | Renommer | 206 noms d'échos, couche d'affichage ; jamais un nom d'annexe ; ordre de repli : autre variante, autre biome, titres génériques |
+| V-7d | Entrée arrière | Le quatrième accès (conduit de maintenance) répond en forçage manuel ; CIN-10 et le tableau disent « à distance » ; accès, passage, arrivée, aller-retour, reprise vérifiés |
+| V-7e | Faire 3.1 et S2 | 3.1 par le plateau (une membrane de moins, atterrissage bruyant) ; S2 par le sas arrière (disjoncteurs réordonnés côté arrière, mêmes clés de sauvegarde) |
+| R1-a | Ne compter que la réserve | « N affectés · M disponibles en réserve » |
+| LD-6 | Chercher une source | Aucune trouvée (voir §56.25) : « Rampant » reste une caste du projet, marquée au bestiaire ; le Prowler de *Fireteam Elite* est cité comme comportement voisin, sans équivalence |
+| LD-7 | B (colonie et station) | Apparitions ambiantes **ajoutées** dans C1-C4 et S1-S4 (rencontres écrites inchangées) |
+| Q-M9 | A | Viseur de tête (primitives Canvas, emplacement `weapon.m56-smartgun.head-sight.v188`) |
+
+`LANDING_SINGLE_SITE_REASONS_V188` : les raisons de QZ-17, 3.1 et S2 sont retirées (ils offrent deux sites). Gardent un site : C2, C4, S1, S3, 2.2, 2.4, 2.5, 3.2.
+
+Questions ouvertes issues de ces décisions :
+
+- **MD-4b [NIVEAUX].** Faut-il aussi déplacer Delta (le point de pose refusé) selon l'approche ? Aujourd'hui seul le point de sortie en surface change.
+- **LD-7b [ÉQUILIBRAGE].** Deux Rampants ambiants par mission (60 s puis 90 s) : garder, ou relier au registre (Horreur moins, Action plus) ?
+- **V-7d-b [RÉCIT].** Arrivée par le quai arrière : jouer une variante de CIN-10 (Rook indique le conduit) ou garder la cinématique commune ?
+- **Q-M9-b [PRÉSENTATION].** Au hub, viseur relevé seulement si le M56 est l'arme équipée : l'afficher aussi pour Sanaa à bord quand elle sera dessinée sur le rig du hub ?
+

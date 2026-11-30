@@ -17,11 +17,11 @@ function fullSave() {
   return save;
 }
 
-test('the seven bible pieces, read only from recorded state; all playable (CASSIUS since spec 005, Wren since the colony lot)', () => {
-  assert.deepEqual(DOSSIER_PIECES_V188.map(piece => piece.id), ['pda-email', 'seal-or-cradle', 'priority-1843', 'bishop-directive', 'depot-cradles', 'cassius-orders', 'wren-testimony']);
+test('the seven bible pieces and the written order (MD-5), read only from recorded state; all playable (CASSIUS since spec 005, Wren since the colony lot)', () => {
+  assert.deepEqual(DOSSIER_PIECES_V188.map(piece => piece.id), ['pda-email', 'seal-or-cradle', 'priority-1843', 'bishop-directive', 'depot-cradles', 'cassius-orders', 'wren-testimony', 'written-order']);
   assert.equal(storyDossierV188(createDefaultSave()).count, 0);
   const full = storyDossierV188(fullSave(), 'en');
-  assert.equal(full.count, 5); assert.equal(full.total, 7); assert.equal(full.signerEstablished, false, '6 of 7 required (validated 2026-11-05)');
+  assert.equal(full.count, 5); assert.equal(full.total, 8); assert.equal(full.signerEstablished, false, '6 pieces required (validated 2026-11-05: 6 of 7, now 6 of 8)');
   assert.deepEqual(full.pieces.filter(piece => piece.unavailable).map(piece => piece.id), [], 'Wren’s testimony comes from colony-a-quai');
   const partial = fullSave(); partial.storyCampaignV188.cinematicsSeen = [];
   assert.equal(storyDossierV188(partial).pieces.find(piece => piece.id === 'priority-1843').held, false, 'the 18:43 piece needs Rook’s signature');

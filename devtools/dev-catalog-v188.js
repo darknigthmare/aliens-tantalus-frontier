@@ -10,6 +10,7 @@ import { ASPHODELE_ROOMS_V188 } from '../src/asphodele-hub-v188.js';
 import { CINEMATICS_V188, CINEMATIC_IDS_V188 } from '../src/story-cinematics-v188.js';
 import { COLONY_LEVEL_PHASES_V188 } from '../src/colony-mission-levels-v188.js';
 import { STATION_LEVEL_PHASES_V188 } from '../src/station-mission-levels-v188.js';
+import { QUEENS_LEVEL_PHASES_V188 } from '../src/queens-mission-levels-v188.js';
 import { ACT5_NAMES_EN_V188 } from '../src/story-act5-v188.js';
 import { colonyCampaignNameV188 } from '../src/colony-missions-v188.js';
 import { queensCampaignNameV188, QUEENS_ARC1_ORDER_V188, QUEENS_ARC2_ORDER_V188, QUEENS_ARC3_ORDER_V188, QUEENS_ARCS_V188, QUEENS_CHAPTER_IDS_V188,
@@ -28,6 +29,7 @@ export const DEV_CATEGORIES_V188 = Object.freeze([
   { id: 'colony', fr: 'Colonie · Port-Méridien', en: 'Colony · Port-Méridien' },
   { id: 'station', fr: 'Station · Asphodèle', en: 'Station · Asphodèle' },
   { id: 'queens', fr: 'Saison des Reines', en: 'Season of Queens' },
+  { id: 'voyage', fr: 'Voyage interstellaire', en: 'Interstellar voyage' },
   { id: 'checkpoints', fr: 'Checkpoints de phase', en: 'Phase checkpoints' },
   { id: 'cinematics', fr: 'Cinématiques', en: 'Cinematics' },
   { id: 'special', fr: 'Opérations spéciales', en: 'Special operations' },
@@ -65,6 +67,11 @@ const COLONY_RECIPE = {
 function sideColonyRecipe(id) {
   if (id === 'colony-a-quai') return { milestone: 'act1', before: ['colony-c1'] };
   if (id === 'colony-a-converti') return { milestone: 'act4', before: ['colony-c3'] };
+  // V188 annexes of bible §5.9-§5.10 (src/added-missions-v188.js): each one's placement done.
+  if (id === 'colony-a-ecole') return { milestone: 'act1', before: ['colony-c1'] };
+  if (id === 'colony-a-pluie') return { milestone: 'act3', before: ['colony-c2'] };
+  if (id === 'colony-a-registre') return { milestone: 'act1' };
+  if (id === 'colony-a-ferme') return { milestone: 'act4', colonyTier: 'restored', before: ['colony-a-balise'] };
   return { milestone: 'act4', colonyTier: 'restored' };
 }
 const QUEENS_BASE = { milestone: 'complete', queens: 'arrived' };
@@ -107,7 +114,32 @@ export function buildDevCatalogV188() {
   main('main-interlude-choice', L('Interlude · Choix : détruire ou capturer', 'Interlude · Choice: destroy or capture'),
     { kind: 'hub', milestone: 'act3', interlude: 'choice', hub: { deck: 2, roomId: 'quarantine', positionX: 760, facing: 1 } }, { sceneId: 'interlude:choice' });
   main('main-act4', L('Acte IV · Cocon noir', 'Act IV · Black cocoon'), mission('special-black-cocoon', { milestone: 'interlude' }));
+  // V188: the added main missions of bible §5.9-§5.10, at their placement (admitted after Fiorina, LC-3).
+  main('main-story-quai-nord', L('Après l’Acte II · Le quai nord', 'After Act II · The north quay'), mission('story-quai-nord', { milestone: 'act2' }));
+  main('main-story-route-depot', L('Avant l’Acte IV · La route du dépôt', 'Before Act IV · The depot road'), mission('story-route-depot', { milestone: 'act4', before: ['colony-c3'] }));
+  main('main-story-moyeu', L('Entre S3 et S4 · Le moyeu (gravité réduite)', 'Between S3 and S4 · The hub (low gravity)'), mission('story-moyeu', { milestone: 'stations' }));
+  main('main-story-recuperation', L('Début de l’Acte V · L’atterrissage (observation)', 'Start of Act V · The landing (observation)'), mission('story-recuperation', { milestone: 'council' }));
   main('main-council', L('Acte V · Conseil de guerre (table tactique)', 'Act V · War council (tactical table)'), { kind: 'view', view: 'command', milestone: 'council' }, { sceneId: 'act5:council' });
+  // Owner decision MD-1 (2026-11-29): the later effects of the added missions, where they apply.
+  main('main-aftermath-command', L('Suites des missions ajoutées (Commandement)', 'Added missions aftermath (Command)'),
+    { kind: 'view', view: 'command', milestone: 'council', before: ['story-quai-nord', 'colony-c3', 'story-route-depot', 'story-moyeu', 'story-recuperation', 'colony-a-ecole', 'colony-a-pluie', 'colony-a-registre', 'station-a-sas', 'station-a-kessler', 'station-a-journaux', 'station-a-ivarsson'] },
+    { sceneId: 'aftermath:command', keywords: 'suites aftermath md-1 conseil council' });
+  main('main-aftermath-act4', L('Acte IV après « La route du dépôt » (sortie repérée)', 'Act IV after "The depot road" (scouted exit)'),
+    mission('special-black-cocoon', { milestone: 'interlude', before: ['station-s2', 'colony-c2', 'colony-c3', 'story-route-depot'], choices: { added: { 'story-route-depot': { approach: 'fence' } } } }), { sceneId: 'mission:special-black-cocoon#aftermath', keywords: 'suites aftermath md-1' });
+  // Owner decision MD-4 (2026-11-29): the surface arrival moves with the approach (drain → the ditch; fence above → the ladder).
+  main('main-aftermath-act4-drain', L('Acte IV après « La route du dépôt » par le fossé (arrivée par le fossé)', 'Act IV after "The depot road" through the ditch (arrival by the ditch)'),
+    mission('special-black-cocoon', { milestone: 'interlude', before: ['station-s2', 'colony-c2', 'colony-c3', 'story-route-depot'], choices: { added: { 'story-route-depot': { approach: 'drain' } } } }), { sceneId: 'mission:special-black-cocoon#aftermath-drain', keywords: 'suites aftermath md-4 fossé ditch' });
+  // Owner decision Q-M9 (2026-11-29): the smartgun sight, the M56 equipped (hub: raised; mission: lowered).
+  main('main-smartgun-hub', L('Tantalus · M56 Smartgun équipé (viseur de tête)', 'Tantalus · M56 Smartgun equipped (head sight)'),
+    { kind: 'hub', milestone: 'act2', weaponId: 'weapon-005-m56-smartgun', hub: { deck: 0, roomId: 'cryo-bay', positionX: 3900, facing: 1 } }, { sceneId: 'smartgun:hub', keywords: 'q-m9 smartgun viseur sight' });
+  main('main-smartgun-mission', L('Acte II · QZ-18 avec le M56 Smartgun (viseur de tête)', 'Act II · QZ-18 with the M56 Smartgun (head sight)'),
+    mission('special-archive-relay', { weaponId: 'weapon-005-m56-smartgun' }), { sceneId: 'mission:special-archive-relay#smartgun', keywords: 'q-m9 smartgun viseur sight' });
+  // Owner decision R1-a (2026-11-29): the Echo-9 strip counts the reserve as « disponibles ».
+  main('main-echo9-reserve', L('Echo-9 · effectifs (affectés et réserve)', 'Echo-9 · personnel (assigned and reserve)'), { kind: 'view', view: 'crew', milestone: 'act2' }, { sceneId: 'view:crew#reserve', keywords: 'r1-a echo-9 réserve reserve' });
+  main('main-aftermath-s4', L('S4 après « Le moyeu » (remise en pression amorcée)', 'S4 after "The hub" (repressurisation primed)'),
+    mission('station-s4', { milestone: 'act2', before: ['station-s1', 'station-s2', 'station-s3', 'story-moyeu'] }), { sceneId: 'mission:station-s4#aftermath', keywords: 'suites aftermath md-1' });
+  main('main-aftermath-locker', L('Casier ECHO-8 après « Le casier de Kessler »', 'ECHO-8 locker after "Kessler’s locker"'),
+    { kind: 'hub', milestone: 'act2', before: ['station-s1', 'station-s2', 'station-s3', 'station-a-kessler'], hub: { deck: 0, roomId: 'cryo-bay', positionX: 3900, facing: 1 } }, { sceneId: 'aftermath:locker', keywords: 'suites aftermath md-1 kessler' });
   main('main-act5-last-run', L('Acte V · Course du convoi · Dernier départ', 'Act V · Convoy race · Last departure'), mission('act5-last-run', { milestone: 'act5-final' }));
   main('main-act5-depot-queen', L('Acte V · La Reine du dépôt', 'Act V · The Depot Queen'), mission('act5-depot-queen', { milestone: 'act5-final', before: ['act5-last-run'] }));
   main('main-act5-port-walls', L('Acte V · Les portes du port (C5 · La nuit des murs)', 'Act V · The port gates (C5 · Night of the walls)'), mission('act5-port-walls', { milestone: 'act5-final', before: ['act5-last-run', 'act5-depot-queen'] }));
@@ -125,6 +157,9 @@ export function buildDevCatalogV188() {
   // Colony (§6)
   for (const id of ['colony-c1', 'colony-c2', 'colony-c3', 'colony-c4']) add(`colony-${id.slice(7)}`, 'colony', campaignLabel(id), mission(id, COLONY_RECIPE[id]));
   add('colony-c5', 'colony', L('C5 · La nuit des murs (Acte V · Les portes du port)', 'C5 · Night of the walls (Act V · The port gates)'), mission('act5-port-walls', { milestone: 'act5-final', before: ['act5-last-run', 'act5-depot-queen'] }), { sceneId: 'mission:act5-port-walls' });
+  // V188 campaign combat lot C: the siege with the captured creature (« Tenir » line): the recovery attempt aboard the Tantalus.
+  add('colony-c5-recovery', 'colony', L('C5 · La nuit des murs · créature capturée (récupération à bord)', 'C5 · Night of the walls · captured creature (recovery aboard)'),
+    mission('act5-port-walls', { milestone: 'act5-final', choices: { interlude: 'captured', line: 'hold' }, before: ['act5-last-run', 'act5-depot-queen'] }), { sceneId: 'mission:act5-port-walls#recovery' });
   add('colony-c4-decision', 'colony', L('C4 · Décision sur les convertis', 'C4 · Decision on the converts'), { kind: 'view', view: 'command', milestone: 'act4', before: ['colony-c3', 'colony-c4'], choices: { c4: false } }, { sceneId: 'colony:c4-decision' });
   for (const id of CAMPAIGNS.filter(c => /^colony-a-/.test(c.id)).map(c => c.id)) add(`colony-side-${id}`, 'colony', campaignLabel(id), mission(id, sideColonyRecipe(id)));
   for (const id of CAMPAIGNS.filter(c => /^colony-l-/.test(c.id)).map(c => c.id)) add(`colony-contract-${id}`, 'colony', campaignLabel(id), mission(id, { milestone: 'act4', colonyTier: 'restored' }));
@@ -133,7 +168,9 @@ export function buildDevCatalogV188() {
     { kind: 'hub', milestone: 'act2', choices: { stationIntro: false }, hub: { deck: 0, roomId: 'briefing', positionX: 1780, facing: 1 } }, { sceneId: 'station:intro' });
   for (const id of ['station-s1', 'station-s2', 'station-s3', 'station-s4']) add(`station-${id.slice(8)}`, 'station', campaignLabel(id), mission(id, { milestone: 'act2', before: STATION_BEFORE[id] }));
   add('station-cassius-choice', 'station', L('S2 · Décision CASSIUS', 'S2 · CASSIUS decision'), { kind: 'view', view: 'command', milestone: 'act2', before: ['station-s1', 'station-s2'], choices: { cassius: false } }, { sceneId: 'station:cassius-choice' });
-  for (const id of CAMPAIGNS.filter(c => /^station-a-/.test(c.id)).map(c => c.id)) add(`station-side-${id}`, 'station', campaignLabel(id), mission(id, { milestone: 'stations' }));
+  // V188 annexes of bible §5.9-§5.10: Ivarsson after the crew logs, the ring night after the ring pact.
+  const STATION_SIDE_BEFORE = { 'station-a-ivarsson': ['station-a-journaux'], 'station-a-anneau': ['station-a-grue'] };
+  for (const id of CAMPAIGNS.filter(c => /^station-a-/.test(c.id)).map(c => c.id)) add(`station-side-${id}`, 'station', campaignLabel(id), mission(id, { milestone: 'stations', ...(STATION_SIDE_BEFORE[id] ? { before: STATION_SIDE_BEFORE[id] } : {}) }));
   for (const id of CAMPAIGNS.filter(c => /^station-c-/.test(c.id)).map(c => c.id)) add(`station-contract-${id}`, 'station', campaignLabel(id), mission(id, { milestone: 'stations' }));
   // Saison des Reines (spec 011)
   add('queens-call', 'queens', L('Appel de Nacre-7 (à la table)', 'Nacre-7 call (at the table)'), { kind: 'view', view: 'command', milestone: 'complete', queens: 'call' }, { sceneId: 'queens:call' });
@@ -171,9 +208,12 @@ export function buildDevCatalogV188() {
   add('queens-ending-egg', 'queens', L('Fin de campagne · œuf saisi, équipe évacuée pendant la crise', 'Campaign ending · seized egg, team extracted during the crisis'),
     { kind: 'view', view: 'command', ...QUEENS_ARC(3), choices: { rask: 'seize' }, queensEgg: 'extracted', queensBefore: [...QUEENS_ARC3_ORDER_V188], queensSeen: QUEENS_DEBRIEFS }, { sceneId: 'queens:ending-egg' });
   // Phase checkpoints of the dedicated levels (one checkpoint per phase)
-  for (const [table, recipeFor] of [[COLONY_LEVEL_PHASES_V188, id => COLONY_RECIPE[id]], [STATION_LEVEL_PHASES_V188, id => ({ milestone: 'act2', before: STATION_BEFORE[id] })]]) {
+  // « La Saison des Reines », arcs 2 and 3 (spec 011, T106): the arc's orbit, the missions before it in its order done.
+  const queensLevelRecipe = id => { const arc = QUEENS_ARCS_V188.find(entry => entry.order.includes(id)); return { ...QUEENS_ARC(arc.arc), queensBefore: arc.order.slice(0, arc.order.indexOf(id)) }; };
+  for (const [table, recipeFor] of [[COLONY_LEVEL_PHASES_V188, id => COLONY_RECIPE[id]], [STATION_LEVEL_PHASES_V188, id => ({ milestone: 'act2', before: STATION_BEFORE[id] })],
+    [QUEENS_LEVEL_PHASES_V188, queensLevelRecipe]]) {
     for (const [campaignId, phases] of Object.entries(table)) for (const [index, phase] of phases.entries()) {
-      const system = campaignId.startsWith('colony-') ? 'colony' : 'station';
+      const system = campaignId.startsWith('colony-') ? 'colony' : campaignId.startsWith('queens-') ? 'queens' : 'station';
       add(`checkpoint-${campaignId}-${phase.id}`, 'checkpoints', L(`${campaignLabel(campaignId).fr} · ${phase.label.fr}`, `${campaignLabel(campaignId).en} · ${phase.label.en}`),
         mission(campaignId, { ...recipeFor(campaignId), phase: { system, index, id: phase.id } }));
     }
@@ -198,6 +238,43 @@ export function buildDevCatalogV188() {
   const story = /^(?:special-|station-|colony-|queens-|act5-)/;
   for (const item of CAMPAIGNS.filter(c => !story.test(c.id))) add(`campaign-${item.id}`, 'campaigns', L(`${item.name} · ${worldName(item.worldId)}`),
     mission(item.id, { worldId: item.worldId, ...(/^orig-asphodele-/.test(item.id) ? { milestone: 'stations' } : {}) }), { keywords: `${item.mode} ${item.worldId} ${item.objective || ''}` });
+  // Interstellar voyage (spec 015): the chart, the system view, the pod, each mid-route wake, the arrival and the orbit view.
+  // The three jump sequences (cin-voyage-full, -short, -wake) are listed with the cinematics.
+  const voyage = (id, label, launch, sceneId) => add(`voyage-${id}`, 'voyage', label, { milestone: 'act2', ...launch }, { sceneId: `voyage:${sceneId || id}`, keywords: 'voyage saut jump carte chart hypersommeil hypersleep' });
+  const CRYO = { deck: 0, roomId: 'cryo-bay', positionX: 4700, facing: 1 }, BRIDGE = { deck: 0, roomId: 'bridge', positionX: 470, facing: 1 };
+  voyage('map', L('Carte du ciel (secteurs, couloirs, zones fermées)', 'Star chart (sectors, lanes, closed zones)'), { kind: 'view', view: 'galaxy', voyage: { step: 'orbit' } });
+  voyage('system', L('Vue rapprochée d’un système (Zeta II Reticuli)', 'Close system view (Zeta II Reticuli)'), { kind: 'view', view: 'galaxy', voyage: { step: 'orbit', select: 'world-01-acheron-lv-426' } });
+  voyage('landmark', L('Fiche d’archive d’un repère (LV-426)', 'Landmark archive card (LV-426)'), { kind: 'view', view: 'galaxy', voyage: { step: 'orbit', open: 'landmark:lv-426' } });
+  voyage('table', L('Table de navigation (passerelle)', 'Navigation table (bridge)'), { kind: 'hub', hub: BRIDGE, voyage: { step: 'orbit' } });
+  voyage('pod', L('Saut confirmé · rejoindre le caisson', 'Jump confirmed · go to the pod'), { kind: 'hub', hub: { ...CRYO, positionX: 4400 }, voyage: { step: 'pending' } });
+  for (const [id, fr, en, hub] of [['breakdown', 'Panne du circuit de refroidissement', 'Cooling loop failure', CRYO], ['distress', 'Signal de détresse', 'Distress signal', CRYO],
+    ['pod-fault', 'Défaillance d’un caisson', 'Pod malfunction', CRYO], ['hull-breach', 'Impact sur la coque', 'Hull impact', CRYO],
+    ['stowaway', 'Passager clandestin (à trouver en baie véhicules)', 'Stowaway (to find in the vehicle bay)', { deck: 2, roomId: 'vehicle-bay', positionX: 4200, facing: -1 }],
+    ['intruder', 'Alerte de pont (crise à bord)', 'Deck alert (crisis aboard)', CRYO]])
+    voyage(`wake-${id}`, L(`Réveil en route · ${fr}`, `Mid-route wake · ${en}`), { kind: 'hub', hub, voyage: { step: `wake:${id}`, ...(['stowaway', 'intruder'].includes(id) ? {} : { open: 'wake-card' }) } });
+  voyage('arrival', L('Arrivée · réveil et rapport de veille de MU/TH/UR', 'Arrival · wake and MU/TH/UR’s watch report'), { kind: 'hub', hub: CRYO, voyage: { step: 'arrived', open: 'report' } });
+  voyage('orbit', L('Vue orbitale à l’arrivée', 'Orbit view on arrival'), { kind: 'hub', hub: CRYO, voyage: { step: 'arrived', open: 'orbit' } });
+  // Owner decisions of 2026-11-28: the stowaway's fate (V-5), the landing sites (V-7), the phone chart (same entry 'voyage-map').
+  voyage('stowaway-aboard', L('Passager clandestin inscrit au manifeste · sa quête (baie véhicules)', 'Stowaway entered on the manifest · his quest (vehicle bay)'),
+    { kind: 'hub', hub: { deck: 2, roomId: 'vehicle-bay', positionX: 3960, facing: 1 }, voyage: { step: 'stowaway:enlist' } });
+  voyage('stowaway-ashore', L('Passager clandestin débarqué · son message au trajet suivant', 'Stowaway put ashore · his message on the next trip'),
+    { kind: 'view', view: 'command', voyage: { step: 'stowaway:ashore' } });
+  for (const [id, campaignId, site, fr, en] of [['contract', 'colony-l-murs', 'aire', 'Contrat de Port-Méridien · aire d’évacuation', 'Port-Méridien contract · evacuation pad'],
+    ['planet', 'colony-a-balise', 'plateau', 'Mission annexe · plateau exposé', 'Side mission · exposed plateau'],
+    ['ship', 'station-c-conduits', 'sas-arriere', 'Contrat d’Asphodèle · sas extérieur arrière', 'Asphodèle contract · aft outer airlock'],
+    ['c1', 'colony-c1', 'aire', 'C1 « Tenir le port » · plate-forme d’évacuation', 'C1 “Hold the port” · evacuation platform'],
+    // Owner decision V-7b (2026-11-29): the second, purpose-built entries of S4 and 2.1.
+    ['s4', 'station-s4', 'sas-arriere', 'S4 « Le hub Asphodèle » · sas de service arrière', 'S4 “The Asphodèle hub” · aft service airlock'],
+    ['relais', 'queens-2-1-relais', 'aire', '2.1 « Relais Gorge-Seize » · plate-forme d’envol', '2.1 “Gorge-Seize relay” · flight platform'],
+    // Owner decisions V-7d and V-7e (2026-11-29): QZ-17 by the aft quay (the maintenance duct), 3.1 by the plateau, S2 by the aft airlock.
+    ['qz17', 'special-narrative-qz17', 'sas-arriere', 'QZ-17 « La cargaison fantôme » · quai arrière, conduit de maintenance', 'QZ-17 “The ghost cargo” · aft quay, maintenance duct'],
+    ['peau', 'queens-3-1-peau', 'plateau', '3.1 « Atterrissage sur la peau » · plateau exposé', '3.1 “Landing on the skin” · exposed plateau'],
+    ['s2', 'station-s2', 'sas-arriere', 'S2 « La voix de CASSIUS » · sas extérieur arrière', 'S2 “The voice of CASSIUS” · aft outer airlock']])
+    add(`voyage-landing-${id}`, 'voyage', L(`Site d’atterrissage · ${fr}`, `Landing site · ${en}`),
+      { ...mission(campaignId, id === 'c1' ? COLONY_RECIPE['colony-c1'] : id === 'contract' ? { milestone: 'act4', colonyTier: 'restored' } : id === 'planet' ? sideColonyRecipe(campaignId)
+        : id === 's4' ? { milestone: 'act2', before: STATION_BEFORE['station-s4'] } : id === 'relais' ? { ...QUEENS_ARC(2), queensBefore: [] }
+          : id === 's2' ? { milestone: 'act2', before: STATION_BEFORE['station-s2'] } : id === 'qz17' ? { milestone: 'act2' } : id === 'peau' ? queensLevelRecipe('queens-3-1-peau') : { milestone: 'stations' }), landingSite: site },
+      { sceneId: `mission:${campaignId}#site-${site}`, keywords: 'voyage atterrissage landing site orbite orbit' });
   // Shooting range
   add('range', 'range', L('Stand de tir (armes, équipement, escouade, cibles)', 'Shooting range (weapons, equipment, squad, targets)'),
     { kind: 'range', milestone: 'act2', campaignId: DEV_RANGE_CAMPAIGN_V188 }, { sceneId: 'range' });

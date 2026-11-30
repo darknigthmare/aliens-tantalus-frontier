@@ -1,3 +1,7 @@
+import { EARTH_RUNTIME_ROOT_V12, EARTH_RUNTIME_FILES_V12, EARTH_MODULE_ROOT_V12 } from './public-alien-earth-dlc-admissions.mjs';
+import { RIVER_OF_PAIN_RUNTIME, RIVER_OF_PAIN_ROOT } from './river-of-pain-distribution.mjs';
+import { ALIENS1986_RUNTIME_ROOT, ALIENS1986_RUNTIME_FILES } from './public-aliens1986-dlc-admissions.mjs';
+import { renderAliens1986RasterV116 } from './derive-aliens1986-raster-v116.mjs';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -23,6 +27,17 @@ function safePath(url) {
   catch { return null; }
   const relative = normalize(requested === '/' ? 'index.html' : requested.replace(/^\/+/, ''));
   if (relative.startsWith('..')) return null;
+  if (relative === EARTH_RUNTIME_ROOT_V12 || relative === EARTH_RUNTIME_ROOT_V12 + '/')
+    return join(root, EARTH_MODULE_ROOT_V12, 'index.html');
+  if (relative.startsWith(EARTH_RUNTIME_ROOT_V12 + '/')) {
+    const file = relative.slice(EARTH_RUNTIME_ROOT_V12.length + 1);
+    return EARTH_RUNTIME_FILES_V12.includes(file) ? join(root, EARTH_MODULE_ROOT_V12, file) : null;
+  }
+  if (relative === 'archives' || relative.startsWith('archives/')) return null;
+  // The Covenant expedition keeps its own development tree (built separately by build-covenant-v011).
+  if (relative.startsWith('dlc/') && relative !== 'dlc/covenant' && !relative.startsWith('dlc/covenant/') && relative !== RIVER_OF_PAIN_ROOT && relative !== RIVER_OF_PAIN_ROOT + '/'
+    && relative !== ALIENS1986_RUNTIME_ROOT && relative !== ALIENS1986_RUNTIME_ROOT + '/'
+    && !RIVER_OF_PAIN_RUNTIME.includes(relative) && !ALIENS1986_RUNTIME_FILES.includes(relative)) return null;
   if (relative.split(/[\\/]/).some(segment => /^(?:docs?|tests?|scripts|references?|exports?|captures?|screenshots?|\.git|\.env.*|\.qa.*|\.vercel)$/i.test(segment))) return null;
   return join(root, relative);
 }
@@ -31,16 +46,22 @@ await writeAudioManifestV77(root);
 // Spec 012: same shell as the public build (release labels, then the inline dev bootstrap, inert without the dev query).
 const devShell = await createDevShellStamperV188(root);
 const shellHtml = html => devShell(stampReleaseHtmlV143(html, APP_RELEASE_V143));
+const aliens1986Development = await renderAliens1986RasterV116({ root });
 createServer(async (request, response) => {
   // Spec 012: the hidden developer launcher (devtools/); the game page isolates itself (inline bootstrap).
   if ((request.url || '').split('?')[0] === '/dev') { response.writeHead(302, { location: '/devtools/' }).end(); return; }
+  const earthRequest = (request.url || '/').split('?');
+  if (earthRequest[0] === '/' + EARTH_RUNTIME_ROOT_V12) {
+    response.writeHead(308, { location: earthRequest[0] + '/' + (earthRequest[1] ? '?' + earthRequest[1] : '') }).end(); return;
+  }
   let file = safePath(request.url);
   if (!file) { response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Not found'); return; }
   try {
     const info = await stat(file);
     if (info.isDirectory()) file = join(file, 'index.html');
     const bytes = await readFile(file);
-    const body = file === join(root, 'index.html') ? shellHtml(bytes.toString('utf8')) : bytes;
+    const body = file === join(root, 'index.html') ? shellHtml(bytes.toString('utf8'))
+      : file === join(root, ALIENS1986_RUNTIME_ROOT, 'game.html') ? aliens1986Development.html : bytes;
     response.writeHead(200, {
       'content-type': mime[extname(file)] || 'application/octet-stream',
       'cache-control': extname(file) === '.html' ? 'no-store' : 'public, max-age=60',
@@ -56,7 +77,7 @@ createServer(async (request, response) => {
       } catch { /* Continue to the existing missing-asset or app-shell fallback. */ }
     }
     // Missing sprite/module requests must not look like successful HTML pages.
-    if (extname(file) || request.url?.startsWith('/assets/')) {
+    if (extname(file) || request.url?.startsWith('/assets/') || request.url?.startsWith('/dlc/')) {
       response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Not found');
       return;
     }

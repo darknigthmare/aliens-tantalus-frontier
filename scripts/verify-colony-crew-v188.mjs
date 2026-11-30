@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createDefaultSave, migrateSave } from '../src/save.js';
 import { CAMPAIGNS, CONTENT_COUNTS, CONTENT_TARGETS, validateContent } from '../src/content.js';
-import { projectFiorinaHistoricalCampaignsV188 } from './audit-tantalus-priorities-v188.mjs';
+import { projectTantalusHistoricalCampaignsV188 as projectFiorinaHistoricalCampaignsV188, TANTALUS_CAMPAIGN_COUNT_V188 } from './audit-campaigns-after-fiorina-v188.mjs';
 import { selectMissionTemplateV52, MISSION_TEMPLATE_IDS_V52 } from '../src/mission-levels-v52.js';
 import { resolveMissionRegisterV188 } from '../src/mission-register-v188.js';
 import {
@@ -26,7 +26,7 @@ import {
 } from '../src/crew-quests-v188.js';
 import { CREW_QUESTS_TANTALUS_V188 } from '../src/crew-quests-tantalus-v188.js';
 import { ACT5_ADVISORS_V188, ACT5_SOLID_TRUST_V188 } from '../src/story-act5-v188.js';
-import { applyJumpTravelTimeV188 } from '../src/galaxy-travel-v188.js';
+import { applyJumpTravelTimeV188, jumpDaysBetweenV188 } from '../src/galaxy-travel-v188.js';
 import { deliverTravelMessagesV188, travelMessagesListV188, normalizeTravelMessagesV188, travelArrivalNoticeV188, TRAVEL_MESSAGES_MAX_V188 } from '../src/travel-messages-v188.js';
 import { COLONY_CREW_SLOTS_V188, COLONY_CREW_FILES_PRESENT_V188, COLONY_CREW_EVIDENCE_IDS_V188,
   ColonyCrewAssetLoaderV188, getColonyCrewSlotV188 } from '../src/colony-crew-slots-v188.js';
@@ -48,7 +48,7 @@ const restored = save => { const colony = normalizeColonyV188(save.colonyV188); 
 test('colony content: C1-C4, 7 side missions, 8 contracts on Cocyte from existing templates, §0.3 registers, C5 = act5-port-walls', () => {
   assert.equal(validateContent().ok, true);
   assert.equal(projectFiorinaHistoricalCampaignsV188(CAMPAIGNS).length, 526);
-  assert.equal(CAMPAIGNS.length, 527);
+  assert.equal(CAMPAIGNS.length, TANTALUS_CAMPAIGN_COUNT_V188); // 527 + the reviewed missions after Fiorina (LC-3).
   assert.equal(CONTENT_COUNTS.campaigns, CAMPAIGNS.length);
   assert.deepEqual(COLONY_MAIN_MISSIONS_V188.map(entry => entry.id), ['colony-c1', 'colony-c2', 'colony-c3', 'colony-c4']);
   assert.deepEqual(COLONY_SIDE_MISSIONS_V188.map(entry => entry.id), ['colony-a-quai', 'colony-a-ferro', 'colony-a-abri', 'colony-a-seegson', 'colony-a-balise', 'colony-a-crucible', 'colony-a-converti']);
@@ -146,15 +146,16 @@ test('annex and contract effects: research, alloy, population (active-site limit
   assert.equal(after.pieces.some(piece => piece.unavailable), false, 'every piece of the file is playable');
 });
 
-test('C5 « La nuit des murs » is act5-port-walls: the walls set the launch bonus, once per launch; its reward is paid once', () => {
+test('C5 « La nuit des murs » is act5-port-walls: the launch bonus is retired (LC-1); its reward is paid once', () => {
   assert.deepEqual(colonyC5LaunchBonusV188(0), { level: 0, ammo: 0, armour: 0 });
   assert.deepEqual(colonyC5LaunchBonusV188(1), { level: 1, ammo: 40, armour: 0 });
   assert.deepEqual(colonyC5LaunchBonusV188(3), { level: 3, ammo: 120, armour: 60 });
   const save = actOne(); save.colonyV188 = { schema: 188, sites: { ...sites(save), walls: { invested: 3, validated: 2 } } };
   save.player.ammo = { primary: 100 }; save.player.armor = 10;
   assert.equal(applyColonyC5LaunchV188(save, 'colony-c1'), null);
-  assert.deepEqual(applyColonyC5LaunchV188(save, COLONY_C5_CAMPAIGN_ID_V188), { level: 2, ammo: 40, armour: 60 });
-  assert.equal(save.player.ammo.primary, 140); assert.equal(save.player.armor, 60);
+  // Owner decision LC-1 (2026-11-28): the walls act through the siege (sentries, integrity, belts); the launch gives nothing.
+  assert.deepEqual(applyColonyC5LaunchV188(save, COLONY_C5_CAMPAIGN_ID_V188), { level: 2, ammo: 0, armour: 0 });
+  assert.equal(save.player.ammo.primary, 100); assert.equal(save.player.armor, 10);
   const reward = win(save, COLONY_C5_CAMPAIGN_ID_V188);
   assert.deepEqual(reward.site, { site: 'walls', level: 3 }, 'the paid north-wall turrets are validated by C5');
   assert.equal(applyColonyMissionResultV188(save, { success: true, campaignId: COLONY_C5_CAMPAIGN_ID_V188 }).kind, 'replay');
@@ -208,8 +209,9 @@ test('crew quests: the twelve other §8.1 quests, one per remaining crew member,
   // Sixteen §8.1 quests, then the §8.2 ship-life quest `ship-bioforge` (owner decision 2026-11-23; verify-confrontation-v188.mjs),
   // then the three quests of « La Saison des Reines » (§14.9, spec 011): a second quest for Doyle, Orlov and Harlow,
   // covered by scripts/verify-side-campaign-queens-v188.mjs.
-  assert.equal(CREW_QUESTS_ALL_V188.length, 20); assert.equal(CREW_QUESTS_ALL_V188[16].id, 'ship-bioforge');
-  assert.deepEqual(CREW_QUESTS_ALL_V188.slice(17).map(quest => quest.id), ['ship-q-doyle', 'ship-q-orlov', 'ship-q-harlow']);
+  assert.equal(CREW_QUESTS_ALL_V188.length, 21); assert.equal(CREW_QUESTS_ALL_V188[16].id, 'ship-bioforge');
+  assert.equal(CREW_QUESTS_ALL_V188.at(-1).id, 'ship-stowaway', 'spec 015 V-5: the stowaway, appended last');
+  assert.deepEqual(CREW_QUESTS_ALL_V188.slice(17, 20).map(quest => quest.id), ['ship-q-doyle', 'ship-q-orlov', 'ship-q-harlow']);
   assert.deepEqual(CREW_QUESTS_V188.map(quest => quest.id), ['ship-rook', 'ship-vega', 'ship-harlow', 'ship-david'], 'spec 005 list unchanged');
   assert.equal(new Set(CREW_QUESTS_ALL_V188.slice(0, 16).map(quest => quest.crewId)).size, 16, 'one §8.1 quest per crew member');
   assert.deepEqual(CREW_QUESTS_TANTALUS_V188.slice(0, 4).map(quest => quest.crewId), ACT5_ADVISORS_V188.map(entry => entry.crewId).sort((a, b) =>
@@ -302,7 +304,8 @@ test('travel: messages that followed the Tantalus arrive once per jump, dated, i
   applyJumpTravelTimeV188(save, { status: 'arrived' });
   const added = deliverTravelMessagesV188(save, { status: 'arrived' }, { relayRoomReady: true });
   assert.deepEqual(added.map(entry => entry.kind), ['colony', 'asphodele', 'company', 'origin', 'destination']);
-  for (const message of added) { assert.equal(message.receivedDay, 17); assert.ok(message.sentDay < 17 && message.sentDay >= 3, message.kind); }
+  const arrivalDay = 3 + jumpDaysBetweenV188(COCYTE, 'world-01-acheron-lv-426'); // spec 015: the days follow the distance
+  for (const message of added) { assert.equal(message.receivedDay, arrivalDay); assert.ok(message.sentDay < arrivalDay && message.sentDay >= 3, message.kind); }
   assert.equal(added.find(entry => entry.kind === 'colony').receivedDay - added.find(entry => entry.kind === 'colony').sentDay, 2, 'relayed by Asphodèle');
   assert.deepEqual(deliverTravelMessagesV188(save, { status: 'arrived' }), [], 'never twice for the same jump');
   save.galaxy.worldState['world-01-acheron-lv-426'].infestation = 99;

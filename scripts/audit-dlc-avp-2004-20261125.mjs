@@ -489,33 +489,469 @@ export const AVP_FIORINA_V116_SUCCESSORS_20261125 = Object.freeze(Object.fromEnt
 ));
 // END FIORINA V116 HOST RECEIPTS
 
-// BEGIN DLC SOURCE ARCHIVE HOST RECEIPTS 20261126
+// BEGIN DLC BIBLE DOCUMENT HOST RECEIPTS 20261126
 // Source-only paths follow the exact V116 baseline. Historical receipts and
 // earlier QA remain unchanged; this stage grants no artistic or runtime approval.
-export const AVP_DLC_ARCHIVE_SOURCE_BASELINE_20261126 = 'b0df1877a058f0818f96437fdfdea3f21ba7f415';
-export const AVP_DLC_ARCHIVE_SOURCE_SUCCESSORS_20261126 = Object.freeze(Object.fromEntries(
+export const AVP_DLC_BIBLE_DOCUMENTS_BASELINE_20261126 = 'b0df1877a058f0818f96437fdfdea3f21ba7f415';
+export const AVP_DLC_BIBLE_DOCUMENTS_SUCCESSORS_20261126 = Object.freeze(Object.fromEntries(
   Object.entries({
   "scripts/verify-public-release-v86.mjs": {
     "previousSha256": "6c42dac3d674ebbfb07a3bb5953faa76d5d246f10b889b793d9d916031efcf3f",
-    "currentSha256": "8ab7c2ba51f873d74c652c91ffa9fa68d670ef4fc448b5f81419de272113a884"
+    "currentSha256": "699e7e0234f0528ffe1e7be1b78b6d0130a5f7cb364ac1be1e670c1b625f7558"
   }
 }).map(([path, receipt]) => [path, Object.freeze(receipt)])
 ));
-// END DLC SOURCE ARCHIVE HOST RECEIPTS 20261126
+// END DLC BIBLE DOCUMENT HOST RECEIPTS 20261126
 
-// BEGIN HISTORICAL DLC ARCHIVE HOST RECEIPTS 20261126
-// New closed archive admission follows PR73 without changing any prior receipt.
-export const AVP_HISTORICAL_ARCHIVE_BASELINE_20261126 = '6b46eaf8f574871e39487e0a10ef46acfb1f41a6';
-export const AVP_HISTORICAL_ARCHIVE_SUCCESSORS_20261126 = Object.freeze(Object.fromEntries(
+// BEGIN DLC BIBLE BRIDGE HOST RECEIPTS 20261126
+// PR 68 added the campaign-to-DLC index link without its source successor.
+// Record that exact document change after the published document-admission stage.
+// This source-only receipt changes no campaign content, game state or art status.
+export const AVP_DLC_BIBLE_BRIDGE_BASELINE_20261126 = '16686e8681cc0370db3fa3df2967704ef1862155';
+export const AVP_DLC_BIBLE_BRIDGE_SUCCESSORS_20261126 = Object.freeze(Object.fromEntries(
+  Object.entries({
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "previousSha256": "aa4681a3a1eec25fb8bb2ef4502fd0a0dbcffd10bb57a8092b3fbc559bfc51b2",
+    "currentSha256": "0828b50f85fb83f3e10a831ceb0f8d5aa489e20a289007057758d03b836bfcf2"
+  }
+}).map(([path, receipt]) => [path, Object.freeze(receipt)])
+));
+// END DLC BIBLE BRIDGE HOST RECEIPTS 20261126
+
+// BEGIN AVP PRODUCTION BIBLE HOST RECEIPTS 20261126
+// A closed source-only production inventory follows the exact corrected bible head.
+// Earlier receipts remain immutable; this stage grants no gameplay or art approval.
+export const AVP_PRODUCTION_BIBLE_BASELINE_20261126 = '268b1a517c60338899578a165e9784c5b7313dba';
+export const AVP_PRODUCTION_BIBLE_SUCCESSORS_20261126 = Object.freeze(Object.fromEntries(
   Object.entries({
   "scripts/verify-public-release-v86.mjs": {
-    "previousSha256": "8ab7c2ba51f873d74c652c91ffa9fa68d670ef4fc448b5f81419de272113a884",
-    "currentSha256": "c3811e89de495ddd1b00eb4e7ef39637b944def0fb81ee58625dad6f6182454c"
+    "previousSha256": "699e7e0234f0528ffe1e7be1b78b6d0130a5f7cb364ac1be1e670c1b625f7558",
+    "currentSha256": "ee4324f23d1a4d3282f55490ea19222dcc9bcea096f4a38d3dce4c937b74916b"
+  },
+  "scripts/build-asset-filter.mjs": {
+    "previousSha256": "c49bbc4bf3598a633f78c98febff0309e54b367e5643e4a98daf0371d9b91a56",
+    "currentSha256": "5735cc0a8110342349313df1c70cba220308238ee756674a357f45aa98a4f8bd"
   }
 }).map(([path, receipt]) => [path, Object.freeze(receipt)])
 ));
-// END HISTORICAL DLC ARCHIVE HOST RECEIPTS 20261126
+// END AVP PRODUCTION BIBLE HOST RECEIPTS 20261126
 
+// BEGIN COVENANT V011 HOST RECEIPTS
+// The published AVP, Aliens and Fiorina receipts above remain byte-identical.
+// This final stage admits only six reviewed host edits after the exact V116
+// branch parent. No prior CI, browser, gameplay or fidelity evidence transfers.
+export const AVP_COVENANT_BASELINE_20261126 = 'b0df1877a058f0818f96437fdfdea3f21ba7f415';
+export const AVP_COVENANT_SUCCESSORS_20261126 = Object.freeze(Object.fromEntries(
+  Object.entries({
+  "index.html": {
+    "previousSha256": "8e6ef33ebd2e2ef5e7ce57e617d73c7de602ae4bb911fa81e328d4b2adac27a0",
+    "currentSha256": "dd4f1fb7e5f749a566c816f50074aeb39c73b5dc10813da3276dacb40e0d61f7"
+  },
+  "package.json": {
+    "previousSha256": "f1255982d1e7527ee751e54bc84da66cc34c3633e43a17f9cde5b99ad64eda76",
+    "currentSha256": "ee46a793dcfed996d8177bf2141bf33e145fbfc22855d6776cf99e3c561439dc"
+  },
+  "scripts/build-asset-filter.mjs": {
+    "previousSha256": "c49bbc4bf3598a633f78c98febff0309e54b367e5643e4a98daf0371d9b91a56",
+    "currentSha256": "fb395cdf164bd61a553b6d65470b2a3336330c8cb8fec7d575c0f982cee03cdf"
+  },
+  "scripts/build.mjs": {
+    "previousSha256": "83cf0a94b7001c2f4e3408ecf4432095564ac95d1321d4dbaf9e0cbd898f178b",
+    "currentSha256": "893e645ce5ff0501463827596d8ee7203bc68df9aee4aa372126dcd9228f6054"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "6c42dac3d674ebbfb07a3bb5953faa76d5d246f10b889b793d9d916031efcf3f",
+    "currentSha256": "3533161ff393be0f7cee28dc281af70866ac9524a68016c6aac9fb83a8fe119a"
+  },
+  "src/title-screen-v61.js": {
+    "previousSha256": "c74ff44944d88cc95fb7fa1fabb39de24a309066097448688557e7ddb53b390c",
+    "currentSha256": "e42c89ca57f24e74366a06ee9c458c2c563b783d3533c7f92e9f710a0434807c"
+  }
+}).map(([path, receipt]) => [path, Object.freeze(receipt)])
+));
+// END COVENANT V011 HOST RECEIPTS
+
+// BEGIN COVENANT V012 HOST RECEIPTS
+// Only two source files advance from the exact published V011 head.
+// Older receipts and their execution evidence remain unchanged.
+export const AVP_COVENANT_V012_BASELINE_20261126 = 'aa6e3ccdecd54a5d20905e9d5cb6f9273cc27fa9';
+export const AVP_COVENANT_V012_SUCCESSORS_20261126 = Object.freeze(Object.fromEntries(
+  Object.entries({
+    "scripts/qa-title-compositions-v163.py": {
+      "previousSha256": "a5bb799726f884b82c6ea77577f1f0f5d925f6a45a052b8ac43bf1ae086d56f8",
+      "currentSha256": "445a89180014a070ba7a99c43951f281b6b7763a6b5cf5817c18d1b99310771f"
+    },
+    "scripts/verify-public-release-v86.mjs": {
+      "previousSha256": "3533161ff393be0f7cee28dc281af70866ac9524a68016c6aac9fb83a8fe119a",
+      "currentSha256": "ecea88d7e829fa2072f5d3b3a0e0148401cf2b1fe6f53f98b7e0ab69f286d1c5"
+    }
+  }).map(([path, receipt]) => [path, Object.freeze(receipt)])
+));
+// END COVENANT V012 HOST RECEIPTS
+
+// BEGIN COVENANT AND DLC BIBLES MERGE RECEIPTS 20261126
+// Both published branches forked at V116. Preserve their independent receipts
+// and admit only the three reviewed merged sources, without transferring QA.
+export const COVENANT_DLC_BIBLE_MERGE_BASELINES_20261126 = Object.freeze({
+  commonCommit: 'b0df1877a058f0818f96437fdfdea3f21ba7f415',
+  covenantCommit: '9ee21033a71fc0f965ef270fa560d13eaa89d813',
+  targetCommit: '2e8309081d206b86d9f234ebfc33c13ea74970f4'
+});
+export const COVENANT_DLC_BIBLE_MERGE_SOURCES_20261126 = Object.freeze(Object.fromEntries(
+  Object.entries({
+  "scripts/verify-public-release-v86.mjs": {
+    "commonSha256": "6c42dac3d674ebbfb07a3bb5953faa76d5d246f10b889b793d9d916031efcf3f",
+    "covenantSha256": "ecea88d7e829fa2072f5d3b3a0e0148401cf2b1fe6f53f98b7e0ab69f286d1c5",
+    "targetSha256": "ee4324f23d1a4d3282f55490ea19222dcc9bcea096f4a38d3dce4c937b74916b",
+    "currentSha256": "a1539aeab9240e04cae927d11a50a6c1dccfe36157ab487fb715539458f5158c"
+  },
+  "scripts/build-asset-filter.mjs": {
+    "commonSha256": "c49bbc4bf3598a633f78c98febff0309e54b367e5643e4a98daf0371d9b91a56",
+    "covenantSha256": "fb395cdf164bd61a553b6d65470b2a3336330c8cb8fec7d575c0f982cee03cdf",
+    "targetSha256": "5735cc0a8110342349313df1c70cba220308238ee756674a357f45aa98a4f8bd",
+    "currentSha256": "088d0ede8a8460c2b56329f3372e2b4c77d62b6b4a51d8dc65a16d2b180d2785"
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "commonSha256": "aa4681a3a1eec25fb8bb2ef4502fd0a0dbcffd10bb57a8092b3fbc559bfc51b2",
+    "covenantSha256": "952270ba5a6841c54f89b3b1283d2842563e16d948152ec0de809b37ca9514e4",
+    "targetSha256": "0828b50f85fb83f3e10a831ceb0f8d5aa489e20a289007057758d03b836bfcf2",
+    "currentSha256": "7f318ee44a83d3cf0fd7a84b48aa94ae7d7a51d25253ae0c289a7e862a37a525"
+  }
+}).map(([path, receipt]) => [path, Object.freeze(receipt)])
+));
+// END COVENANT AND DLC BIBLES MERGE RECEIPTS 20261126
+
+// BEGIN COVENANT V017 BIBLE HOST RECEIPTS 20261126
+// Append only the reviewed V016/V017 campaign documentation to the exact merge.
+// Historical receipts remain immutable; this source-only stage grants no
+// gameplay admission and transfers no previous artistic or runtime validation.
+export const COVENANT_V017_BIBLE_BASELINE_20261126 = '6c2d610b7faf9ed88fc6c6977a98411ad1880940';
+export const COVENANT_V017_BIBLE_SUCCESSORS_20261126 = Object.freeze(Object.fromEntries(
+  Object.entries({
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "previousSha256": "7f318ee44a83d3cf0fd7a84b48aa94ae7d7a51d25253ae0c289a7e862a37a525",
+    "currentSha256": "e74a6c39b2e4e85f658680578b4e0d03963bc8a42d642638dae4551c302b837c"
+  }
+}).map(([path, receipt]) => [path, Object.freeze(receipt)])
+));
+// END COVENANT V017 BIBLE HOST RECEIPTS 20261126
+
+// BEGIN TANTALUS PASSE 12 HOST RECEIPTS 20261128
+// Arsenal lot C and the Saison des Reines levels join the exact published head.
+// Every receipt block above remains byte-identical; this final stage maps each
+// pinned source changed by that integration from its exact ba7d8a4d bytes to the
+// merged bytes. It transfers no earlier CI, browser, gameplay or art result.
+export const TANTALUS_PASSE12_BASELINE_20261128 = 'ba7d8a4dc347547d56063f398ac2b7e938570edb';
+export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEntries(
+  Object.entries({
+  ".gitattributes": {
+    "previousSha256": "1d4733487bb47787d8a5bcbf3839ce9e24c05e17f39ecde65303d7ab73ff8aae",
+    "currentSha256": "ce0bbf6a5278550f6d06d56612e6058251c8ba4db9ee4562b489406f95aafcb6"
+  },
+  ".vercelignore": {
+    "previousSha256": "499a5f9fbf9f5d183dadc869ebac3453b5e9d364be3437c645d79d4aeea98309",
+    "currentSha256": "e5d03e1c90b1a1b2111c036ca5ba37aa4704f5644cceef369102c4db00641a80"
+  },
+  "AGENTS.md": {
+    "previousSha256": "c500c6bdf83ed8673c3872f02a07050a2341aea79a098b0b80a1110b55932f1b",
+    "currentSha256": "6bbb220edf16c0225f2c2cb1efd8ff476a128b3224c462b2045f1ef37598070b"
+  },
+  "docs/arsenal/README.md": {
+    "previousSha256": "e6741d011b30550344130a7decde8d3bf59591840ce696bf5b17ca5e0b25aa32",
+    "currentSha256": "bcacd24908cfb37da1ba31528edef3e475217280bbca81770ad4d358bfc1ddf9"
+  },
+  "docs/development/AUDIT_CONTENU_V188.md": {
+    "previousSha256": "1c8da889e918d3aa28a00a1646093841b51c510cc36a865746d1ae52df4c4ad0",
+    "currentSha256": "67e72b8354781658efbf47b4f309b9124d351aab28f8ca15dceb055087b045a7"
+  },
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "previousSha256": "da9a09b8eb8c2a02c885b71339a7d1d366dd88bf7ed6271525e52d89b8cf9867",
+    "currentSha256": "b37999c521ecd84020a34d1428e284a8bacd4914724f53a366f29c6d2d82aefa"
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "previousSha256": "e74a6c39b2e4e85f658680578b4e0d03963bc8a42d642638dae4551c302b837c",
+    "currentSha256": "3e690509c63e26243976fd0fd5034634512c74e3eb49cd0331648f9a73d0781d"
+  },
+  "index.html": {
+    "previousSha256": "dd4f1fb7e5f749a566c816f50074aeb39c73b5dc10813da3276dacb40e0d61f7",
+    "currentSha256": "6ca227e3f9865e83d6f40ee4fdb27050d2cee2849f1f4ee7a225c98f43b0f4c2"
+  },
+  "package.json": {
+    "previousSha256": "ee46a793dcfed996d8177bf2141bf33e145fbfc22855d6776cf99e3c561439dc",
+    "currentSha256": "0a5e968ed9dfd3b4caba9777648fd42812c181f000532fcdb9d74f7d8c479d2c"
+  },
+  "scripts/audit-native-qa-resources-v187.mjs": {
+    "previousSha256": "e230ff8baf9dc681dace32ff9beb3c24eb5d4dda464128dbbcbe8e7d86930e47",
+    "currentSha256": "d350c05ffb85b62c058e500cad569eceada53284cdea511dceb9f19f4df67faf"
+  },
+  "scripts/build-dev-tools-v188.mjs": {
+    "previousSha256": "73c7963635cfadc00bf2819df2ba6282d8a299025efb767cc8fc8bd28c8c2afa",
+    "currentSha256": "c19b16be02791eb19f7437676cea0ef07493794d6d0da1fc865a3da363c2fc9e"
+  },
+  "scripts/build.mjs": {
+    "previousSha256": "893e645ce5ff0501463827596d8ee7203bc68df9aee4aa372126dcd9228f6054",
+    "currentSha256": "696c02666b0948dad43c2bfded08fd026cbd5ed0d428ea7daf9c908559f61f99"
+  },
+  "scripts/dev.mjs": {
+    "previousSha256": "46408dcc478c5960f1428a44c8b1cdd54fdf89e9553a57d87756e7a47c0d51a0",
+    "currentSha256": "00c1bec7c93af131a03c93c5ddc8cd217b5315ced0974f021c9c767e34035568"
+  },
+  "scripts/i18n-tantalus-xeno-merge-v188.mjs": {
+    "previousSha256": "0847730b37a1c658d686deee4d678e995577db8a547d3782a0a6024c0e4cc78b",
+    "currentSha256": "439ac9d2f636eb42be0de6ec65e1a039dcb1a9968cdd756aff1b2a318e1c8077"
+  },
+  "scripts/qa-title-compositions-v163.py": {
+    "previousSha256": "445a89180014a070ba7a99c43951f281b6b7763a6b5cf5817c18d1b99310771f",
+    "currentSha256": "1b83ecadf3f79ad6d549acdcb0d4af4a28e4eda412a20ee5831fd48779ed6675"
+  },
+  "scripts/verify-accessibility-v188.mjs": {
+    "previousSha256": "148afed871df18be26732f0c0f6043f62f1a0a3fb6dacc2392ea4f5fa3cef7f5",
+    "currentSha256": "cf8eb8f59512e1a4aa9cf5786cee004624c8ca1eac3b71b69f8b5518e5c564b3"
+  },
+  "scripts/verify-act5-endings-v188.mjs": {
+    "previousSha256": "3f24ce7b499bc15f67cab2ae8b4763c1e46b66712cd864bdbab7596ffbfc1918",
+    "currentSha256": "b99335b0ee1afe647b75561e3fbac7dc2990a605c3cddb66e16131c02fb30179"
+  },
+  "scripts/verify-audit-continuation-v157.mjs": {
+    "previousSha256": "a064c967dbd77143d24dbdab24134a0174cefaec30ac23efd42d4b9399afe15d",
+    "currentSha256": "f13cfb11d5d3a6e09bb761cefda51285ab7ac710f4f7b30673a330005879986d"
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "previousSha256": "2ceca7377c3b9bf11caf572369efa4b6ec4f8ec7a51a4358fe907e12c8d77882",
+    "currentSha256": "8bc7a0edd6d59b6323ed66be564d259f9834c1db8b596c78a7f65899ee1b8556"
+  },
+  "scripts/verify-campaign-lethe-v163.mjs": {
+    "previousSha256": "0c3b7137b88e47dd7bea63fac4b036e01222825ee14c968f484e2d9d5cf74128",
+    "currentSha256": "313f35ff716bae141c4bce49d9373d4acf9ad24c6178f27b48ed5b0b928f9f5c"
+  },
+  "scripts/verify-campaign-story-v160.mjs": {
+    "previousSha256": "67d20a74baeb2cbd1191ae13b4c9e19251a95192fd20ca0a234f5d74b4caf633",
+    "currentSha256": "d289a277198d6e9b15312d5b00d30f95e514eef2bea53e7859ce0857087acedd"
+  },
+  "scripts/verify-colony-crew-v188.mjs": {
+    "previousSha256": "07ca934406c79277efa9b231aa7ded7b2b1d996b760a3695506584c8f38cdf0b",
+    "currentSha256": "b1e4b78cd0f57c8d9d6e551276313d3166c4dd148b6452f4eb4f991adc7b6a71"
+  },
+  "scripts/verify-depth-holds-v188.mjs": {
+    "previousSha256": "7109262b3478d947c632b8cc26b24f584bd37eddae7579969ea17a889a64c884",
+    "currentSha256": "3a73d870a5fb4ae1ee45a855a73345f5cd49ceaeae8a4dffb31ff079f8baa7af"
+  },
+  "scripts/verify-native-qa-resources-v187.mjs": {
+    "previousSha256": "e740cb5d3567c64788787ba1e0c5d7f09813ac3d4da06f7697eb35914a6d682e",
+    "currentSha256": "f973ff0874cf3342154645ca79c1ea791af37c317c74a2229fa2404346f123d2"
+  },
+  "scripts/verify-placeables-extension-v132.mjs": {
+    "previousSha256": "ea484d509c56907a786a39bdd59dfc56144c77fe3f91c0c95b722e698387c6ac",
+    "currentSha256": "0cd9833eabc72346c9cf305ea7559ef5f2e078a0068ef49f7958ec60399d468a"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "a1539aeab9240e04cae927d11a50a6c1dccfe36157ab487fb715539458f5158c",
+    "currentSha256": "7a6e92d38baed3a790793be8ae7cea923eb7fd7125c0878ba58a630243cb7f23"
+  },
+  "scripts/verify-story-cinematics-v188.mjs": {
+    "previousSha256": "731fe5fd02115e9de41ccff3a8720c09d67a777d0719a8551066f1d3e14e8672",
+    "currentSha256": "eda98dfa8c9cda58217895f7f9dd5955c06189e18a4bbc926204f97c723abfbe"
+  },
+  "scripts/verify-story-slice-v188.mjs": {
+    "previousSha256": "7f424604fbe82fa455bbc11db7b54b381942eaf3a305904569ed76208f306676",
+    "currentSha256": "9bab9b00f3cbe16c13caaa19bf772fba409ea6bad2f33ed7d1c4c5de25b6baeb"
+  },
+  "scripts/verify-tantalus-priorities-v188.mjs": {
+    "previousSha256": "97590d68b595a1a7f5519f386e91ceae39fcef87dcc7087006ed7955dd0ff5a3",
+    "currentSha256": "c4531a31c8d716050faeb1f16a527ad568d7b3e082754ebf32b99b8736bd2a11"
+  },
+  "scripts/verify-xeno-arbiter-campaign-v190.mjs": {
+    "previousSha256": "5bd55a456bf914f5b79d1c5fca0bac35a3a70083fd99e5415174fac3babac89a",
+    "currentSha256": "fa472ee79b2e8f452f9fea3e22fff3ee18c0e3b7b0455c30ba157654426521a7"
+  },
+  "src/accessibility-v188.js": {
+    "previousSha256": "13fda44f9d159d26c66371fe98bb9eb49a7a714a4b13cadfaa211842d7b4529c",
+    "currentSha256": "80a4df33396396659a5cd3bfc9e2eb35e5f0d1f33487fd098fe733dca0338b1a"
+  },
+  "src/app.js": {
+    "previousSha256": "e3b968211e54bd08eed24b828780a7da0342bc3900541869d7ffb1face1af789",
+    "currentSha256": "cd240c73c9120912af2de8e1a6fe3eb12c7ad393feac00883450c4c428b30d27"
+  },
+  "src/colony-missions-v188.js": {
+    "previousSha256": "9ae8037896c908901af90bd1f62b9189a0336e04a397675200f769206e133695",
+    "currentSha256": "701a6e67ae03d6ce00a5f0421eaaca78611e7885fd8e2da32675f6e32628230e"
+  },
+  "src/colony-reconstruction-v188.js": {
+    "previousSha256": "8c32cb45c1807315e2cf30f2b87ebe257b0d5346f65d0727a7d299b248bccfd6",
+    "currentSha256": "882d8bc00904bd54dadd80f28ebebf5c2c3b71ba2c397834bbcf6393dcfdb0c6"
+  },
+  "src/content-core-v50.js": {
+    "previousSha256": "e3a8b6cdca97229781e01c42b6ff27cb38c21481aaa92d1766eec137c881086e",
+    "currentSha256": "9cf74e7076f32c5f1b520c29670b86797288ccd92b80a1e2c12cbc1a53a02bea"
+  },
+  "src/content.js": {
+    "previousSha256": "48376e6a33ef8fc6e71297df60723fa40724c12958b606b90fd7373715c08197",
+    "currentSha256": "d44ce88086d728ece61c6196206aa70e93499e138726db2a9f0d51d48164987a"
+  },
+  "src/crew-quests-v188.js": {
+    "previousSha256": "b07c9283226d442995362449d07b8b09b7cf6ba45feae0222306e1d3bb4a1aa2",
+    "currentSha256": "3c973ceed9a0e60476e8a5b053c999c45e8b05efa8f11e4da398c0ecb388d9c4"
+  },
+  "src/depth-hold-sections-v188.js": {
+    "previousSha256": "1211d45c775506fb4be2ccd4796f96ded26011c4e8c01164efbe228d4817d038",
+    "currentSha256": "2a1fa1581b701ac34c0fa76561259891b1a0528e52927abb3855282a2f3ad085"
+  },
+  "src/galaxy-travel-v188.js": {
+    "previousSha256": "23e16105a3429958b72a297abcd0f88887df2b552005dac913f13f897a66e8f8",
+    "currentSha256": "6155f674255da68cf27e9386819828ebc392738754d811b7dc9e96469debecd6"
+  },
+  "src/game-final-runtime.js": {
+    "previousSha256": "b2f0817d43bee94f4d40430e696277ac9272d7f97ad891ac77baf4cb083915fa",
+    "currentSha256": "5e41abb29c0ef69d8b2ab75d2549b6377a62af6f045b100b1a16fb315fd2fd73"
+  },
+  "src/game-production-base.js": {
+    "previousSha256": "3166ac26df25719f6c35250a8e7f8964b5109c689edf9a28fd26ae30b15cc460",
+    "currentSha256": "6f3785b18c424b733669499b035986cbe83a00bc950913f216bcc90043d73d68"
+  },
+  "src/game-production-runtime.js": {
+    "previousSha256": "d8e3ac6670b951450ee375cf982bef5d43493a43e89d604666af41914dd64766",
+    "currentSha256": "1df09c7e94f021c90411f017ca86a6cfeb7b77b90dabde0db8a52980c6d2d195"
+  },
+  "src/game-v52-level-runtime.js": {
+    "previousSha256": "f4d6ce3020363b84ef278a78c184a78c208975c209180641ff0fe0557ea999ee",
+    "currentSha256": "4275cea457def20803b604fe14ebe8425a31b94317f4e8dd475e6010aa0551e0"
+  },
+  "src/held-weapon-renderer-v125.js": {
+    "previousSha256": "7112bc41d7952df2fc4affac5005613d7727041caba8ef5ec5a50e00aec70524",
+    "currentSha256": "8c89de9adecae32224fe5b58c5e919997c93e5473e1f62466553a4b30620ead2"
+  },
+  "src/hub-v51-runtime.js": {
+    "previousSha256": "9f705018b453671390f28b3ad67e9b279b0f6163598c5659d1679001d940bf0d",
+    "currentSha256": "e7ef7355673b23a889826601a24bf1ac196af46a67809bcc7c5e8d096f31d1f3"
+  },
+  "src/i18n-en-catalog-v185.js": {
+    "previousSha256": "dc88d2ff0d09e81aebf9a8c90674aa37139a08ba45aa2abc75360ca369108096",
+    "currentSha256": "083aedacafcf3d7cb196d4ccc2747b03a490735e3d18cdda588293781101d29b"
+  },
+  "src/mission-input-v77.js": {
+    "previousSha256": "c564966b27980c6733b7024fa832e6b8dd64e4441b08104a50f4c43e459d49b4",
+    "currentSha256": "0d6252eb313f953b3d032b2fdc81b92ca038b3d38f262dc37db3e24469d90a71"
+  },
+  "src/mission-insertion-ui-v62.js": {
+    "previousSha256": "c875da1636078baa8ef2e84059112579d7d6945eef75b23430cd29dfb32fa2ce",
+    "currentSha256": "f31605ef271ea7cf19b91ac75e3cd2257f9f37ca2251814fa7715111e6cde8c3"
+  },
+  "src/player-appearance-hub-v126.js": {
+    "previousSha256": "5ac92a42bfa418da225a666cadba14299ce49896647498a488b229808bf9b8ea",
+    "currentSha256": "2eab9d2bb8a0d9ec580b3b0b072585ac21ef4bbfc7a2cbb88357df10ad3e584d"
+  },
+  "src/player-appearance-runtime-v126.js": {
+    "previousSha256": "8bb9769611a9c117fdebd039343d59a57e2e3c9c97a508224134c079cf1b5c11",
+    "currentSha256": "ccd6ec21fa8a9e06035f9e444edf834a9560cb0ac22fcbe34bf962ed7fd60f78"
+  },
+  "src/player-body-rig-v125.js": {
+    "previousSha256": "f281fa6f7ff16263b5b6dc5a249e5db0a76e994bd2d680af7b637deaf26e0f71",
+    "currentSha256": "f437841aae4077020f3e23ce8b28180fd56f73096245be548bcbf26cb2f2bb1c"
+  },
+  "src/player-locomotion-rig-v129.js": {
+    "previousSha256": "e3001bebca64500ccd12a0ba50fc3c16fe1700acbf89845a694f52e16f62bd06",
+    "currentSha256": "38116925dd81dae5867d2951c50d90153c80ac21551093ac3d5e5e054922a8c1"
+  },
+  "src/player-modular-rig-v126.js": {
+    "previousSha256": "a63248ee1295dd786ac030c3825e596fe4927f202c4cf7ccd82b5c9d9a4699c5",
+    "currentSha256": "d3ccf80b025cafa7af58b0b6e34dea03e6a5802f34538748e4d1a7dd3677fd49"
+  },
+  "src/player-weapon-runtime-v125.js": {
+    "previousSha256": "88ab2fb9c476a8d07b1cecd961c9b7844833283406ea74b9fa1915401d534ca6",
+    "currentSha256": "37da4d95320e07dd263fed28c349f568a022f75e319e96cec16dbd6eac02eb9f"
+  },
+  "src/qz17-level-dressing-v188.js": {
+    "previousSha256": "3b435206e6ae12ae37d0d78469696e4bd2ffd7e5a9aee817d3bde521e90162af",
+    "currentSha256": "6c1cc1f8a9d32a3ca38a702cbee956261df3f7c570a994036b20872121dcb580"
+  },
+  "src/save.js": {
+    "previousSha256": "e16e36c0a6eed2aea9adc2a515420945dc05dcc967e07482ec6333859d483bb5",
+    "currentSha256": "6b73b797df4c3448a04346827d167bab9f18a2afcdfdb1deacfa91dc4f71aa97"
+  },
+  "src/story-act5-state-v188.js": {
+    "previousSha256": "59686d15f83e83dcec473bfc5315c79df18bec2c8e4582416751b4129d3c8f61",
+    "currentSha256": "0a67db546fcc2cc18d0d49a60cc13fb4bfcf3653f2cd93f511dda089e473321d"
+  },
+  "src/story-act5-v188.js": {
+    "previousSha256": "9a0090b90fc1efb147a31628c6e4cb06f45796a37443b2775ab32e6e5a940f32",
+    "currentSha256": "b3487c24b1a0cdf4eddcc4e41e2556b14c9fd18116744afdbf1737ea44246bbf"
+  },
+  "src/story-campaign-v188.js": {
+    "previousSha256": "bcd8e29ed1b086f00e03aa5c6e8991986528f239f05937b66e33ea625d564b1a",
+    "currentSha256": "f343bb48249d4e03298b171a1b8f6f9452faa1b1160ccd90902a4aa4a884a429"
+  },
+  "src/story-cinematics-v188.js": {
+    "previousSha256": "2764a44d87b1ee1a7af28eb06f02ceff18f3b37752b938738334754c7b80661a",
+    "currentSha256": "b87bc385e4b90059ae8b27851ed8ab6468118cbe9cb427f72b6ee34a5b60386d"
+  },
+  "src/title-screen-v61.js": {
+    "previousSha256": "e42c89ca57f24e74366a06ee9c458c2c563b783d3533c7f92e9f710a0434807c",
+    "currentSha256": "6be7623e46b291d0420a8dcd49860d4d5dbaa4f8ec4ca265ca8b18a4925edf57"
+  },
+  "src/travel-messages-v188.js": {
+    "previousSha256": "bb060e8a31ad1643d975641d47df711464f5c97b5deb82ae99e15a8f6ee333c0",
+    "currentSha256": "de64bd55b1e7d41dcdc4ccb13706a8edb0b637af3bf71b47780fd1a12e8e7538"
+  },
+  "src/weapon-actions-v130.js": {
+    "previousSha256": "c8e9035706ab41edcbafe5a40dbd7755d997f09228a6ad3c64151065564e7b25",
+    "currentSha256": "ac1ff6340ad6b1401d4ad750abb0384d0c0ebc6c72b92df7bbc876560ece3c1d"
+  },
+  "src/weapon-actions-v131.js": {
+    "previousSha256": "58a11d9f471f1049e3db691f86581410ef1edbc603016bedf50427201e8f1b2a",
+    "currentSha256": "cba3cb8ad723c33b6e6082628bf15bf476d2af61e9b412216b9dd440e8a6a9f4"
+  },
+  "src/world-crisis-core.js": {
+    "previousSha256": "f2a7086b36cf2420c7a68b3c925e8097d941f3a7ffbc93a4930ab0d6689d6006",
+    "currentSha256": "bd42497d40912b2dd38cdd3f6d702572392f25a23ae14f2840b22f92b869785c"
+  },
+  "styles.css": {
+    "previousSha256": "450944fd0d8efc2070c73b7aee3dd49b55c3bd6ceacac135ece1d04645e36ff1",
+    "currentSha256": "abd1c026465c3c92fec7cc451a494c7fffaf8dc0244fde69e17d0a3d4acf36d6"
+  },
+  "sw.js": {
+    "previousSha256": "03d20c98eeadc1ff223ca2a43efec81c9e38ad0bb85aef18c9412917783f1145",
+    "currentSha256": "3f120c7359a1ad60c39b47b876a6f94d719a1d5d27b10a4bef2eb63c407075aa"
+  }
+}).map(([path, receipt]) => [path, Object.freeze(receipt)])
+));
+// END TANTALUS PASSE 12 HOST RECEIPTS 20261128
+
+// Final link of every chain that resolves through this terminal, whichever
+// branch published the endpoint: an unlisted path keeps its endpoint, a listed
+// path must arrive with its exact ba7d8a4d bytes.
+export function reviewedTantalusPasse12Digest20261128(path, endpoint) {
+  return advanceReceipt(path, endpoint, TANTALUS_PASSE12_SUCCESSORS_20261128,
+    'Broken published-head-to-Tantalus-passe-12 source chain: ');
+}
+
+export function reviewedCovenantV017BibleDigest20261126(path, endpoint) {
+  return advanceReceipt(path, endpoint, COVENANT_V017_BIBLE_SUCCESSORS_20261126,
+    'Broken merged-bible-to-Covenant-V017 source chain: ');
+}
+
+export function reviewedCovenantDlcBibleMergeDigest20261126(path, endpoint) {
+  if (!Object.hasOwn(COVENANT_DLC_BIBLE_MERGE_SOURCES_20261126, path)) return endpoint;
+  const receipt = COVENANT_DLC_BIBLE_MERGE_SOURCES_20261126[path];
+  assert.ok(endpoint === receipt.covenantSha256 || endpoint === receipt.targetSha256,
+    'Broken Covenant-and-DLC-bibles merge source chain: ' + path);
+  return receipt.currentSha256;
+}
+
+export function reviewedCovenantV012HostDigest20261126(path, endpoint) {
+  const published = advanceReceipt(path, endpoint, AVP_COVENANT_V012_SUCCESSORS_20261126,
+    'Broken Covenant-V011-to-V012 host source chain: ');
+  return Object.hasOwn(AVP_COVENANT_SUCCESSORS_20261126, path)
+    || Object.hasOwn(AVP_COVENANT_V012_SUCCESSORS_20261126, path)
+    ? reviewedTantalusPasse12Digest20261128(path, reviewedCovenantV017BibleDigest20261126(path,
+      reviewedCovenantDlcBibleMergeDigest20261126(path, published)))
+    : reviewedTantalusPasse12Digest20261128(path, published);
+}
+
+export function reviewedCovenantHostDigest20261126(path, endpoint) {
+  const published = advanceReceipt(path, endpoint, AVP_COVENANT_SUCCESSORS_20261126,
+    'Broken published-host-to-Covenant source chain: ');
+  return reviewedCovenantV012HostDigest20261126(path, published);
+}
 
 function advanceReceipt(path, endpoint, receipts, message) {
   if (!Object.hasOwn(receipts, path)) return endpoint;
@@ -544,18 +980,33 @@ export function reviewedFiorinaSpriteHostDigest20261125(path, endpoint) {
 export function reviewedFiorinaV116HostDigest20261125(path, endpoint) {
   const published = advanceReceipt(path, endpoint, AVP_FIORINA_V116_SUCCESSORS_20261125,
     'Broken Fiorina-V115-to-V116 source chain: ');
-  return reviewedDlcArchiveSourceHostDigest20261126(path, published);
+  if (Object.hasOwn(AVP_COVENANT_SUCCESSORS_20261126, path)
+    || Object.hasOwn(AVP_COVENANT_V012_SUCCESSORS_20261126, path))
+    return reviewedCovenantHostDigest20261126(path, published);
+  return reviewedDlcBibleDocumentsHostDigest20261126(path, published);
 }
 
-export function reviewedDlcArchiveSourceHostDigest20261126(path, endpoint) {
-  const published = advanceReceipt(path, endpoint, AVP_DLC_ARCHIVE_SOURCE_SUCCESSORS_20261126,
-    'Broken V116-to-DLC-source-archive source chain: ');
-  return reviewedHistoricalArchiveHostDigest20261126(path, published);
+export function reviewedDlcBibleDocumentsHostDigest20261126(path, endpoint) {
+  const published = advanceReceipt(path, endpoint, AVP_DLC_BIBLE_DOCUMENTS_SUCCESSORS_20261126,
+    'Broken V116-to-DLC-bible-documents source chain: ');
+  return reviewedDlcBibleBridgeHostDigest20261126(path, published);
 }
 
-export function reviewedHistoricalArchiveHostDigest20261126(path, endpoint) {
-  return advanceReceipt(path, endpoint, AVP_HISTORICAL_ARCHIVE_SUCCESSORS_20261126,
-    'Broken PR73-to-historical-archive source chain: ');
+export function reviewedDlcBibleBridgeHostDigest20261126(path, endpoint) {
+  const published = advanceReceipt(path, endpoint, AVP_DLC_BIBLE_BRIDGE_SUCCESSORS_20261126,
+    'Broken DLC-bible-document-bridge source chain: ');
+  return reviewedAvpProductionBibleHostDigest20261126(path, published);
+}
+
+export function reviewedAvpProductionBibleHostDigest20261126(path, endpoint) {
+  const published = advanceReceipt(path, endpoint, AVP_PRODUCTION_BIBLE_SUCCESSORS_20261126,
+    'Broken DLC-bible-to-AVP-production source chain: ');
+  return Object.hasOwn(AVP_DLC_BIBLE_DOCUMENTS_SUCCESSORS_20261126, path)
+    || Object.hasOwn(AVP_DLC_BIBLE_BRIDGE_SUCCESSORS_20261126, path)
+    || Object.hasOwn(AVP_PRODUCTION_BIBLE_SUCCESSORS_20261126, path)
+    ? reviewedTantalusPasse12Digest20261128(path, reviewedCovenantV017BibleDigest20261126(path,
+      reviewedCovenantDlcBibleMergeDigest20261126(path, published)))
+    : reviewedTantalusPasse12Digest20261128(path, published);
 }
 
 export function reviewedAvpHostDigest20261125(path, endpoint) {
@@ -565,7 +1016,8 @@ export function reviewedAvpHostDigest20261125(path, endpoint) {
 }
 
 export function reviewedAliensIncomingDigest20261125(path, endpoint) {
-  if (!Object.hasOwn(AVP_ALIENS_INCOMING_SOURCES_20261125, path)) return endpoint;
+  if (!Object.hasOwn(AVP_ALIENS_INCOMING_SOURCES_20261125, path))
+    return reviewedTantalusPasse12Digest20261128(path, endpoint);
   assert.equal(endpoint, AVP_ALIENS_INCOMING_SOURCES_20261125[path], 'Broken published-Aliens incoming source chain: ' + path);
   const merged = advanceReceipt(path, endpoint, ALIENS_AVP_JOIN_SUCCESSORS_20261125,
     'Broken published-Aliens-to-AVP-merge source chain: ');
@@ -575,24 +1027,63 @@ export function reviewedAliensIncomingDigest20261125(path, endpoint) {
 const hostPaths = () => [...new Set([...Object.keys(AVP_HOST_SUCCESSORS_20261125),
   ...Object.keys(AVP_FIORINA_JOIN_SUCCESSORS_20261125), ...Object.keys(AVP_FIORINA_QA_SUCCESSORS_20261125),
   ...Object.keys(AVP_ALIENS_JOIN_SUCCESSORS_20261125), ...Object.keys(AVP_FIORINA_SPRITES_SUCCESSORS_20261125),
-  ...Object.keys(AVP_FIORINA_V116_SUCCESSORS_20261125), ...Object.keys(AVP_DLC_ARCHIVE_SOURCE_SUCCESSORS_20261126), ...Object.keys(AVP_HISTORICAL_ARCHIVE_SUCCESSORS_20261126)])];
+  ...Object.keys(AVP_FIORINA_V116_SUCCESSORS_20261125), ...Object.keys(AVP_COVENANT_SUCCESSORS_20261126),
+  ...Object.keys(AVP_COVENANT_V012_SUCCESSORS_20261126), ...Object.keys(AVP_DLC_BIBLE_DOCUMENTS_SUCCESSORS_20261126),
+  ...Object.keys(AVP_DLC_BIBLE_BRIDGE_SUCCESSORS_20261126), ...Object.keys(AVP_PRODUCTION_BIBLE_SUCCESSORS_20261126),
+  ...Object.keys(COVENANT_DLC_BIBLE_MERGE_SOURCES_20261126),
+  ...Object.keys(COVENANT_V017_BIBLE_SUCCESSORS_20261126)])];
 
-// A combined view may already resolve an earlier reviewed stage. Only its
-// recorded endpoints are accepted; independent incoming bytes still fail.
+function hostReceiptChains(path) {
+  const common = [AVP_HOST_SUCCESSORS_20261125[path], AVP_FIORINA_JOIN_SUCCESSORS_20261125[path],
+    AVP_FIORINA_QA_SUCCESSORS_20261125[path], AVP_ALIENS_JOIN_SUCCESSORS_20261125[path],
+    AVP_FIORINA_SPRITES_SUCCESSORS_20261125[path], AVP_FIORINA_V116_SUCCESSORS_20261125[path]].filter(Boolean);
+  const covenant = [...common, AVP_COVENANT_SUCCESSORS_20261126[path],
+    AVP_COVENANT_V012_SUCCESSORS_20261126[path]].filter(Boolean);
+  const documents = [...common, AVP_DLC_BIBLE_DOCUMENTS_SUCCESSORS_20261126[path],
+    AVP_DLC_BIBLE_BRIDGE_SUCCESSORS_20261126[path], AVP_PRODUCTION_BIBLE_SUCCESSORS_20261126[path]].filter(Boolean);
+  for (const chain of [covenant, documents])
+    for (let index = 1; index < chain.length; index++)
+      assert.equal(chain[index].previousSha256, chain[index - 1].currentSha256,
+        'Broken recorded host runtime view chain: ' + path);
+  return { common, covenant, documents };
+}
+
+// Each branch retains its valid chain. Only exact recorded endpoints from either
+// parent, the reviewed merge and its exact documentary successor may appear in
+// a runtime source view. This does not admit the document to built gameplay.
 export function avpHostRuntimeSources20261125(view) {
   const result = { ...view };
   for (const path of hostPaths()) {
     if (!Object.hasOwn(result, path)) continue;
-    const receipts = [AVP_HOST_SUCCESSORS_20261125[path], AVP_FIORINA_JOIN_SUCCESSORS_20261125[path],
-      AVP_FIORINA_QA_SUCCESSORS_20261125[path], AVP_ALIENS_JOIN_SUCCESSORS_20261125[path],
-      AVP_FIORINA_SPRITES_SUCCESSORS_20261125[path], AVP_FIORINA_V116_SUCCESSORS_20261125[path],
-      AVP_DLC_ARCHIVE_SOURCE_SUCCESSORS_20261126[path], AVP_HISTORICAL_ARCHIVE_SUCCESSORS_20261126[path]].filter(Boolean);
-    for (let i = 1; i < receipts.length; i++)
-      assert.equal(receipts[i].previousSha256, receipts[i - 1].currentSha256,
-        'Broken recorded host runtime view chain: ' + path);
-    const endpoints = [receipts[0].previousSha256, ...receipts.map(receipt => receipt.currentSha256)];
-    assert.ok(endpoints.includes(result[path]), 'Incorrect AVP host runtime view predecessor: ' + path);
-    result[path] = receipts.at(-1).currentSha256;
+    const { covenant, documents } = hostReceiptChains(path);
+    const endpoints = new Set([covenant, documents].flatMap(chain => chain.length
+      ? [chain[0].previousSha256, ...chain.map(receipt => receipt.currentSha256)] : []));
+    const merge = COVENANT_DLC_BIBLE_MERGE_SOURCES_20261126[path];
+    if (merge) {
+      endpoints.add(merge.covenantSha256); endpoints.add(merge.targetSha256); endpoints.add(merge.currentSha256);
+    }
+    const continuation = COVENANT_V017_BIBLE_SUCCESSORS_20261126[path];
+    if (continuation) {
+      assert.equal(continuation.previousSha256, merge?.currentSha256,
+        'Broken merged-bible-to-Covenant-V017 source chain: ' + path);
+      endpoints.add(continuation.previousSha256); endpoints.add(continuation.currentSha256);
+    }
+    const passe12 = TANTALUS_PASSE12_SUCCESSORS_20261128[path];
+    if (passe12 && result[path] === passe12.currentSha256) continue;
+    assert.ok(endpoints.has(result[path]), 'Incorrect AVP host runtime view predecessor: ' + path);
+    const mergedEndpoint = merge ? merge.currentSha256
+      : (Object.hasOwn(AVP_COVENANT_SUCCESSORS_20261126, path)
+        || Object.hasOwn(AVP_COVENANT_V012_SUCCESSORS_20261126, path))
+        ? covenant.at(-1).currentSha256 : documents.at(-1).currentSha256;
+    result[path] = reviewedTantalusPasse12Digest20261128(path,
+      reviewedCovenantV017BibleDigest20261126(path, mergedEndpoint));
+  }
+  // A view of a pinned source without an older host receipt holds either its
+  // exact ba7d8a4d bytes or the reviewed merged bytes, never a third digest.
+  const hosts = new Set(hostPaths());
+  for (const [path, receipt] of Object.entries(TANTALUS_PASSE12_SUCCESSORS_20261128)) {
+    if (hosts.has(path) || !Object.hasOwn(result, path) || result[path] === receipt.currentSha256) continue;
+    result[path] = reviewedTantalusPasse12Digest20261128(path, result[path]);
   }
   return Object.freeze(result);
 }
@@ -603,10 +1094,20 @@ export function verifyAvpHostSources20261125(readSource = readRepository) {
     'Fiorina sprites require the exact published continuation base');
   assert.equal(AVP_FIORINA_V116_BASELINE_20261125, 'ae4e49bef5fea639d0c381466aefea85f8a57300',
     'Fiorina V116 requires the exact merged V115 continuation base');
-  assert.equal(AVP_HISTORICAL_ARCHIVE_BASELINE_20261126, '6b46eaf8f574871e39487e0a10ef46acfb1f41a6',
-    'Historical archives require the exact PR73 baseline');
-  assert.equal(AVP_DLC_ARCHIVE_SOURCE_BASELINE_20261126, 'b0df1877a058f0818f96437fdfdea3f21ba7f415',
-    'DLC source archive requires the exact merged V116 continuation base');
+  assert.equal(AVP_COVENANT_BASELINE_20261126, 'b0df1877a058f0818f96437fdfdea3f21ba7f415',
+    'Covenant requires the exact published V116 branch parent');
+  assert.equal(AVP_COVENANT_V012_BASELINE_20261126, 'aa6e3ccdecd54a5d20905e9d5cb6f9273cc27fa9',
+    'Covenant V012 requires the exact published V011 head');
+  assert.equal(AVP_DLC_BIBLE_DOCUMENTS_BASELINE_20261126, 'b0df1877a058f0818f96437fdfdea3f21ba7f415',
+    'DLC bible documents requires the exact merged V116 continuation base');
+  assert.equal(AVP_DLC_BIBLE_BRIDGE_BASELINE_20261126, '16686e8681cc0370db3fa3df2967704ef1862155',
+    'DLC bible bridge requires the exact published PR 68 document head');
+  assert.equal(AVP_PRODUCTION_BIBLE_BASELINE_20261126, '268b1a517c60338899578a165e9784c5b7313dba',
+    'AVP production documents require the exact corrected bible continuation base');
+  assert.equal(COVENANT_V017_BIBLE_BASELINE_20261126, '6c2d610b7faf9ed88fc6c6977a98411ad1880940',
+    'Covenant V017 documentation requires the exact published merged campaign base');
+  assert.equal(TANTALUS_PASSE12_BASELINE_20261128, 'ba7d8a4dc347547d56063f398ac2b7e938570edb',
+    'Tantalus passe 12 requires the exact published Aliens 1986 V115 merge head');
   assert.equal(AVP_FIORINA_JOIN_BASELINES_20261125.commonCommit, AVP_HOST_BASELINE_20261125);
   for (const commit of Object.values(AVP_FIORINA_JOIN_BASELINES_20261125)) assert.match(commit, /^[a-f0-9]{40}$/);
   assert.match(AVP_FIORINA_QA_BASELINE_20261125, /^[a-f0-9]{40}$/, 'Fiorina QA requires its exact combined baseline');
@@ -617,7 +1118,10 @@ export function verifyAvpHostSources20261125(readSource = readRepository) {
   });
   for (const receipts of [AVP_HOST_SUCCESSORS_20261125, AVP_FIORINA_JOIN_SUCCESSORS_20261125, AVP_FIORINA_QA_SUCCESSORS_20261125,
     AVP_ALIENS_JOIN_SUCCESSORS_20261125, ALIENS_AVP_JOIN_SUCCESSORS_20261125, AVP_FIORINA_SPRITES_SUCCESSORS_20261125,
-    AVP_FIORINA_V116_SUCCESSORS_20261125, AVP_DLC_ARCHIVE_SOURCE_SUCCESSORS_20261126, AVP_HISTORICAL_ARCHIVE_SUCCESSORS_20261126]) {
+    AVP_FIORINA_V116_SUCCESSORS_20261125, AVP_COVENANT_SUCCESSORS_20261126,
+    AVP_COVENANT_V012_SUCCESSORS_20261126, AVP_DLC_BIBLE_DOCUMENTS_SUCCESSORS_20261126,
+    AVP_DLC_BIBLE_BRIDGE_SUCCESSORS_20261126, AVP_PRODUCTION_BIBLE_SUCCESSORS_20261126,
+    COVENANT_V017_BIBLE_SUCCESSORS_20261126, TANTALUS_PASSE12_SUCCESSORS_20261128]) {
     assert.equal(Object.hasOwn(receipts, ownPath), false, 'The AVP terminal cannot admit its own bytes');
     for (const [path, receipt] of Object.entries(receipts)) {
       assert.ok(/^[a-zA-Z0-9._/-]+$/.test(path) && !path.split('/').some(segment => !segment || segment === '.' || segment === '..'), 'Invalid AVP host source path: ' + path);
@@ -671,26 +1175,96 @@ export function verifyAvpHostSources20261125(readSource = readRepository) {
     assert.equal(receipt.previousSha256, AVP_FIORINA_SPRITES_SUCCESSORS_20261125[path].currentSha256,
       'Fiorina V116 must follow its exact merged V115 endpoint: ' + path);
   }
-  for (const [path, receipt] of Object.entries(AVP_DLC_ARCHIVE_SOURCE_SUCCESSORS_20261126)) {
+  for (const [path, receipt] of Object.entries(AVP_COVENANT_SUCCESSORS_20261126)) {
     const prior = AVP_FIORINA_V116_SUCCESSORS_20261125[path] || AVP_FIORINA_SPRITES_SUCCESSORS_20261125[path]
       || AVP_ALIENS_JOIN_SUCCESSORS_20261125[path] || AVP_FIORINA_QA_SUCCESSORS_20261125[path]
       || AVP_FIORINA_JOIN_SUCCESSORS_20261125[path] || AVP_HOST_SUCCESSORS_20261125[path];
-    assert.ok(prior, 'DLC source archive requires an exact published host predecessor: ' + path);
+    assert.ok(prior, 'A Covenant host successor requires an exact published predecessor: ' + path);
     assert.equal(receipt.previousSha256, prior.currentSha256,
-      'DLC source archive must follow the exact V116 endpoint: ' + path);
+      'Covenant must follow the exact published host endpoint: ' + path);
   }
-  for (const [path, receipt] of Object.entries(AVP_HISTORICAL_ARCHIVE_SUCCESSORS_20261126)) {
-    assert.ok(Object.hasOwn(AVP_DLC_ARCHIVE_SOURCE_SUCCESSORS_20261126, path),
-      'Historical archive requires a published PR73 predecessor: ' + path);
-    assert.equal(receipt.previousSha256, AVP_DLC_ARCHIVE_SOURCE_SUCCESSORS_20261126[path].currentSha256,
-      'Historical archive must follow the exact PR73 endpoint: ' + path);
+  for (const [path, receipt] of Object.entries(AVP_COVENANT_V012_SUCCESSORS_20261126)) {
+    const prior = AVP_COVENANT_SUCCESSORS_20261126[path] || AVP_FIORINA_V116_SUCCESSORS_20261125[path]
+      || AVP_FIORINA_SPRITES_SUCCESSORS_20261125[path] || AVP_ALIENS_JOIN_SUCCESSORS_20261125[path]
+      || AVP_FIORINA_QA_SUCCESSORS_20261125[path] || AVP_FIORINA_JOIN_SUCCESSORS_20261125[path]
+      || AVP_HOST_SUCCESSORS_20261125[path];
+    assert.ok(prior, 'A Covenant V012 successor requires a published source endpoint: ' + path);
+    assert.equal(receipt.previousSha256, prior.currentSha256,
+      'Covenant V012 must follow the exact V011 source endpoint: ' + path);
+  }
+  for (const [path, receipt] of Object.entries(AVP_DLC_BIBLE_DOCUMENTS_SUCCESSORS_20261126)) {
+    const prior = AVP_FIORINA_V116_SUCCESSORS_20261125[path] || AVP_FIORINA_SPRITES_SUCCESSORS_20261125[path]
+      || AVP_ALIENS_JOIN_SUCCESSORS_20261125[path] || AVP_FIORINA_QA_SUCCESSORS_20261125[path]
+      || AVP_FIORINA_JOIN_SUCCESSORS_20261125[path] || AVP_HOST_SUCCESSORS_20261125[path];
+    assert.ok(prior, 'DLC bible documents requires an exact published host predecessor: ' + path);
+    assert.equal(receipt.previousSha256, prior.currentSha256,
+      'DLC bible documents must follow the exact V116 endpoint: ' + path);
+  }
+  assert.deepEqual(Object.keys(AVP_DLC_BIBLE_BRIDGE_SUCCESSORS_20261126), ['docs/narrative/CAMPAGNE_PRINCIPALE.md'],
+    'The bible bridge can advance only the exact reviewed campaign document');
+  for (const path of Object.keys(AVP_DLC_BIBLE_BRIDGE_SUCCESSORS_20261126))
+    for (const receipts of [AVP_HOST_SUCCESSORS_20261125, AVP_FIORINA_JOIN_SUCCESSORS_20261125,
+      AVP_FIORINA_QA_SUCCESSORS_20261125, AVP_ALIENS_JOIN_SUCCESSORS_20261125,
+      AVP_FIORINA_SPRITES_SUCCESSORS_20261125, AVP_FIORINA_V116_SUCCESSORS_20261125,
+      AVP_DLC_BIBLE_DOCUMENTS_SUCCESSORS_20261126])
+      assert.equal(Object.hasOwn(receipts, path), false, 'The bible bridge must preserve every existing host receipt: ' + path);
+  for (const [path, receipt] of Object.entries(AVP_PRODUCTION_BIBLE_SUCCESSORS_20261126)) {
+    const prior = AVP_DLC_BIBLE_BRIDGE_SUCCESSORS_20261126[path] || AVP_DLC_BIBLE_DOCUMENTS_SUCCESSORS_20261126[path]
+      || AVP_FIORINA_V116_SUCCESSORS_20261125[path] || AVP_FIORINA_SPRITES_SUCCESSORS_20261125[path]
+      || AVP_ALIENS_JOIN_SUCCESSORS_20261125[path] || AVP_FIORINA_QA_SUCCESSORS_20261125[path]
+      || AVP_FIORINA_JOIN_SUCCESSORS_20261125[path] || AVP_HOST_SUCCESSORS_20261125[path];
+    assert.ok(prior, 'AVP production requires an exact published host predecessor: ' + path);
+    assert.equal(receipt.previousSha256, prior.currentSha256,
+      'AVP production must follow the exact corrected bible endpoint: ' + path);
+  }
+  assert.deepEqual(COVENANT_DLC_BIBLE_MERGE_BASELINES_20261126, {
+    commonCommit: 'b0df1877a058f0818f96437fdfdea3f21ba7f415',
+    covenantCommit: '9ee21033a71fc0f965ef270fa560d13eaa89d813',
+    targetCommit: '2e8309081d206b86d9f234ebfc33c13ea74970f4'
+  });
+  assert.deepEqual(Object.keys(COVENANT_DLC_BIBLE_MERGE_SOURCES_20261126).sort(),
+    ['docs/narrative/CAMPAGNE_PRINCIPALE.md', 'scripts/build-asset-filter.mjs', 'scripts/verify-public-release-v86.mjs']);
+  assert.equal(Object.hasOwn(COVENANT_DLC_BIBLE_MERGE_SOURCES_20261126, ownPath), false,
+    'The terminal cannot admit its own merged bytes');
+  for (const [path, receipt] of Object.entries(COVENANT_DLC_BIBLE_MERGE_SOURCES_20261126)) {
+    assert.deepEqual(Object.keys(receipt).sort(),
+      ['commonSha256', 'covenantSha256', 'currentSha256', 'targetSha256']);
+    for (const digest of Object.values(receipt)) assert.ok(validHash(digest), 'Invalid merged source digest: ' + path);
+    assert.notEqual(receipt.currentSha256, receipt.covenantSha256, 'The Covenant source must advance: ' + path);
+    assert.notEqual(receipt.currentSha256, receipt.targetSha256, 'The target source must advance: ' + path);
+    const { common, covenant, documents } = hostReceiptChains(path);
+    assert.equal(receipt.commonSha256, common.length
+      ? common.at(-1).currentSha256 : documents[0].previousSha256, 'Changed common merge source: ' + path);
+    assert.equal(receipt.targetSha256, documents.at(-1).currentSha256, 'Changed target merge source: ' + path);
+    if (Object.hasOwn(AVP_COVENANT_SUCCESSORS_20261126, path)
+      || Object.hasOwn(AVP_COVENANT_V012_SUCCESSORS_20261126, path))
+      assert.equal(receipt.covenantSha256, covenant.at(-1).currentSha256, 'Changed Covenant merge source: ' + path);
+    else assert.equal(path, 'docs/narrative/CAMPAGNE_PRINCIPALE.md',
+      'Only the documented campaign append may lack an old Covenant host receipt');
+    assert.equal(reviewedCovenantDlcBibleMergeDigest20261126(path, receipt.covenantSha256), receipt.currentSha256);
+    assert.equal(reviewedCovenantDlcBibleMergeDigest20261126(path, receipt.targetSha256), receipt.currentSha256);
+  }
+  assert.deepEqual(Object.keys(COVENANT_V017_BIBLE_SUCCESSORS_20261126), ['docs/narrative/CAMPAGNE_PRINCIPALE.md'],
+    'Covenant V017 can advance only the exact reviewed campaign document');
+  assert.ok(Object.isFrozen(COVENANT_V017_BIBLE_SUCCESSORS_20261126));
+  for (const [path, receipt] of Object.entries(COVENANT_V017_BIBLE_SUCCESSORS_20261126)) {
+    assert.ok(Object.isFrozen(receipt));
+    assert.equal(receipt.previousSha256, COVENANT_DLC_BIBLE_MERGE_SOURCES_20261126[path].currentSha256,
+      'Covenant V017 must follow the exact historical bible merge: ' + path);
+    assert.equal(reviewedCovenantV017BibleDigest20261126(path, receipt.previousSha256), receipt.currentSha256);
   }
   const paths = hostPaths();
   for (const path of paths) {
     const seed = (AVP_HOST_SUCCESSORS_20261125[path] || AVP_FIORINA_JOIN_SUCCESSORS_20261125[path]
       || AVP_FIORINA_QA_SUCCESSORS_20261125[path] || AVP_ALIENS_JOIN_SUCCESSORS_20261125[path]
-      || AVP_FIORINA_SPRITES_SUCCESSORS_20261125[path]).previousSha256;
+      || AVP_FIORINA_SPRITES_SUCCESSORS_20261125[path] || AVP_DLC_BIBLE_BRIDGE_SUCCESSORS_20261126[path]).previousSha256;
     assert.equal(sha(readSource(path)), reviewedAvpHostDigest20261125(path, seed), 'Unreviewed AVP host source bytes: ' + path);
+  }
+  assert.ok(Object.isFrozen(TANTALUS_PASSE12_SUCCESSORS_20261128));
+  for (const [path, receipt] of Object.entries(TANTALUS_PASSE12_SUCCESSORS_20261128)) {
+    assert.ok(Object.isFrozen(receipt));
+    assert.equal(reviewedTantalusPasse12Digest20261128(path, receipt.previousSha256), receipt.currentSha256);
+    assert.equal(sha(readSource(path)), receipt.currentSha256, 'Unreviewed Tantalus passe 12 source bytes: ' + path);
   }
   return Object.freeze({ baselineCommit: AVP_HOST_BASELINE_20261125, successors: paths.length,
     joinedSuccessors: Object.keys(AVP_FIORINA_JOIN_SUCCESSORS_20261125).length,
@@ -698,5 +1272,7 @@ export function verifyAvpHostSources20261125(readSource = readRepository) {
     aliensMergedSuccessors: Object.keys(AVP_ALIENS_JOIN_SUCCESSORS_20261125).length,
     aliensIncomingSuccessors: Object.keys(ALIENS_AVP_JOIN_SUCCESSORS_20261125).length,
     spriteSuccessors: Object.keys(AVP_FIORINA_SPRITES_SUCCESSORS_20261125).length,
-    spriteV116Successors: Object.keys(AVP_FIORINA_V116_SUCCESSORS_20261125).length, historicalEvidenceTransferred: false });
+    spriteV116Successors: Object.keys(AVP_FIORINA_V116_SUCCESSORS_20261125).length,
+    covenantV012Successors: Object.keys(AVP_COVENANT_V012_SUCCESSORS_20261126).length,
+    historicalEvidenceTransferred: false });
 }

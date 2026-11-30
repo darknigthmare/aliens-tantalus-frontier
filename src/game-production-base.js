@@ -77,7 +77,9 @@ export function buildEnemyEncounterEligibility(enemy = {}, { world = {}, levelSe
 }
 
 export function selectEnemyEncounterCatalog(catalog = [], context = {}, targetCount = 32) {
-  const entries = list(catalog).map((enemy) => ({ enemy, eligibility: buildEnemyEncounterEligibility(enemy, context) }));
+  // V188: a caste admitted by its own rule (the « Rampant », crawler-caste-v188.js) never enters the weighted
+  // selection, so the historical rosters are unchanged.
+  const entries = list(catalog).filter((enemy) => !enemy?.encounterAdmissionV188).map((enemy) => ({ enemy, eligibility: buildEnemyEncounterEligibility(enemy, context) }));
   const eligible = entries.filter((entry) => entry.eligibility.eligible);
   const worldId = String(context.world?.id || '');
   const contextualDefaults = entries

@@ -34,6 +34,7 @@ export const GROUP_GLOSSARY_V188 = Object.freeze({
     category: Object.freeze({
       bow: entry('Arcs', 'Bows'),
       deployable: entry('Déployables', 'Deployables'),
+      device: entry('Engins lancés', 'Thrown devices'), // V188 arsenal lot C
       energy: entry('Armes à énergie', 'Energy weapons'),
       explosive: entry('Explosifs', 'Explosives'),
       firearm: entry('Armes à feu', 'Firearms'),
@@ -109,6 +110,8 @@ export const GROUP_GLOSSARY_V188 = Object.freeze({
       armored: entry('Blindé', 'Armored'),
       assault: entry('Assaut', 'Assault'),
       brute: entry('Brute', 'Brute'),
+      // V188 (LD-1, 2026-11-29): the « Rampant » caste of the catalogue.
+      crawler: entry('Rampant', 'Crawler'),
       carrier: entry('Porteur', 'Carrier'),
       'concept-acm': entry('Concept ACM', 'ACM concept'),
       'concept-crucible': entry('Concept Crucible', 'Crucible concept'),
@@ -176,6 +179,7 @@ export const CATALOG_VALUE_GLOSSARY_V188 = Object.freeze({
     'licensed-reference-project-adaptation': entry('Référence sous licence adaptée au projet', 'Licensed reference adapted for the project'),
     'openai-integrated-reference-guided': entry('Générateur OpenAI intégré, références visuelles contrôlées', 'Integrated OpenAI generator, controlled visual references'),
     'production-design-reference': entry('Référence de conception de production', 'Production design reference'),
+    'project-adaptation': entry('Adaptation du projet', 'Project adaptation'),
     'project-original': entry('Création Tantalus', 'Tantalus original'),
     'reference-openai-integrated': entry('Illustration générée sur référence', 'Illustration generated from a reference'),
     'systemic-variant': entry('Variante systémique', 'Systemic variant'),

@@ -93,3 +93,7 @@ src/vendor/supabase-2.117.2.js -text
 src/vendor/supabase-LICENSE.txt -text
 # Historical ZIPs and their pinned archive inventory retain exact original bytes.
 archives/project-recovery-20261116/** -text
+
+# Recovered DLC source and original archives keep their published byte hashes.
+dlc/fleuve-de-la-douleur/** -text
+archives/river-of-pain/*.zip binary

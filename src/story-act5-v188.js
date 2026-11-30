@@ -11,7 +11,10 @@ import { storyDossierV188, finalChoiceOptionsV188, resolveFinalChoiceV188, FINAL
 import { asphodeleRetakenV188, normalizeStationV188, kesslerTagRecoveredV188 } from './station-asphodele-v188.js';
 import { colonyRescuedV188, colonyTierV188 } from './colony-reconstruction-v188.js';
 import { confrontationOutcomeV188, confrontationDecisionV188, startConfrontationV188, confrontationStateV188 } from './confrontation-v188.js';
-import { createAct5V188, normalizeAct5V188, normalizeAct5ConvoyV188, ACT5_OPTION_IDS_V188, ACT5_TRAILER_IDS_V188, ACT5_DROP_CAUSES_V188 } from './story-act5-state-v188.js';
+import { normalizeStoryQuaiNordV188 } from './story-quai-nord-state-v188.js';
+// Owner decision MD-1 (2026-11-29), outcome (c): what « L'atterrissage » brought back is read at the council.
+import { addedCouncilIntelV188, addedCouncilLinesV188 } from './added-mission-outcomes-v188.js';
+import { createAct5V188, normalizeAct5V188, normalizeAct5ConvoyV188, normalizeAct5SiegeV188, ACT5_OPTION_IDS_V188, ACT5_TRAILER_IDS_V188, ACT5_DROP_CAUSES_V188 } from './story-act5-state-v188.js';
 
 export * from './story-act5-state-v188.js';
 
@@ -120,7 +123,7 @@ export const act5FinalMissionsDoneV188 = save => {
 export const ACT5_ADVISORS_V188 = Object.freeze([
   Object.freeze({ advantage: 'turrets', crewId: 'crew-07-sanaa-doyle', name: 'Sanaa Doyle',
     line: t('« Mes tourelles du quai nord ont encore leurs bandes. Je les démonte et je les monte sur le mur. »', '"My north-quay turrets still have their belts. I’ll strip them and mount them on the wall."'),
-    effect: t('Munitions +120 au départ de chaque mission finale', 'Ammunition +120 at the start of each final mission') }),
+    effect: t('Munitions +120 au départ de Dernier départ et de La Reine du dépôt ; au siège, ses tourelles deviennent des sentinelles et des bandes', 'Ammunition +120 at the start of Last Run and The Depot Queen; in the siege, her turrets become sentries and belts') }),
   Object.freeze({ advantage: 'armour', crewId: 'crew-16-cal-mercer', name: 'Cal Mercer',
     line: t('« Je renforce tout ce qui roule et tout ce qui marche. Le M577 d’abord, vos plaques ensuite. »', '"I’ll reinforce everything that rolls and everything that walks. The M577 first, your plates next."'),
     effect: t('Blindage porté à 100 au départ de chaque mission finale', 'Armour raised to 100 at the start of each final mission') }),
@@ -173,6 +176,7 @@ export function act5CouncilV188(save, language = 'fr', context = {}) {
   if (cassius === 'erase') extra.push(COUNCIL_TEXT.cassiusErased[lang]);
   if (origin === 'origin-03') extra.push(COUNCIL_TEXT.origin03[lang]);
   if (origin === 'origin-10') extra.push(COUNCIL_TEXT.origin10[lang]);
+  extra.push(...addedCouncilLinesV188(save, lang));
   const closed = [];
   if (!options.some(option => option.id === 'transmit')) {
     if (!asphodeleRetakenV188(save)) closed.push(OPTION_TEXT.needRetake[lang]);
@@ -192,7 +196,7 @@ export function act5CouncilV188(save, language = 'fr', context = {}) {
   return Object.freeze({ title: COUNCIL_TEXT.title[lang], situation: COUNCIL_TEXT.situation[lang], advisors: Object.freeze(advisors),
     extra: Object.freeze(extra), recommend: COUNCIL_TEXT.recommend[lang], dossier, options: Object.freeze(list),
     transmitClosed: closed.length ? `${OPTION_TEXT.transmitClosed[lang]} ${closed.join(' ; ')}.` : null,
-    vegaLoyalty: vega, vegaFollows: vega >= ACT5_VEGA_THRESHOLD_V188 });
+    vegaLoyalty: vega, vegaFollows: vega >= addedCouncilIntelV188(save).vegaThreshold });
 }
 
 /** Opens the council once Act V is due. Mutates the candidate save; true when it changed. */
@@ -214,7 +218,7 @@ export function decideAct5V188(save, recommended, language = 'fr', context = {})
   if (state.phase !== 'council' || !ACT5_OPTION_IDS_V188.includes(recommended)) return null;
   const { dossier, options } = act5FinalOptionsV188(save, context);
   if (!options.some(option => option.id === recommended)) return null;
-  const resolved = resolveFinalChoiceV188(save, recommended, context);
+  const resolved = resolveFinalChoiceV188(save, recommended, { ...context, vegaThresholdV188: addedCouncilIntelV188(save).vegaThreshold });
   const chosen = options.find(option => option.id === resolved.option) || {};
   const council = act5CouncilV188(save, lang, context);
   const decision = { option: resolved.option, ending: resolved.ending, decidedBy: resolved.decidedBy, dossierCount: dossier.count,
@@ -237,15 +241,20 @@ export function applyAct5LaunchAdvantagesV188(save, campaignId) {
   const state = act5StateV188(save);
   if (state.phase !== 'final' || !state.decision || !act5MissionPathV188(state.decision.option).includes(campaignId) || !save?.player) return [];
   const applied = [];
-  if (state.advantages.includes('turrets') && save.player.ammo && typeof save.player.ammo === 'object') {
+  // Owner decision LC-1 (2026-11-28): in the two siege missions Sanaa's turrets act as sentries and belts
+  // (colony-siege-v188.js), so the +120 launch ammunition is not given there any more.
+  if (state.advantages.includes('turrets') && !['act5-port-walls', 'act5-evacuation'].includes(campaignId) && save.player.ammo && typeof save.player.ammo === 'object') {
     save.player.ammo.primary = (Number(save.player.ammo.primary) || 0) + 120; applied.push('turrets');
   }
   if (state.advantages.includes('armour')) { save.player.armor = Math.max(Number(save.player.armor) || 0, 100); applied.push('armour'); }
+  // MD-1 (c): the gear identified at the landing (« L'atterrissage ») is worth +20 armour, never above 100 [PROPOSÉ].
+  const gear = addedCouncilIntelV188(save).armour;
+  if (gear && !applied.includes('armour')) { save.player.armor = Math.min(100, Math.max(0, Number(save.player.armor) || 0) + gear); applied.push('intel-gear'); }
   return applied;
 }
 
 export const act5BridgeDueV188 = (save, campaignId) => campaignId === 'act5-last-run' && act5StateV188(save).phase === 'final' && !act5StateV188(save).bridge;
-export const act5BridgeSecondsV188 = save => ACT5_BRIDGE_SECONDS_V188 + (act5StateV188(save).advantages.includes('window') ? 6 : 0);
+export const act5BridgeSecondsV188 = save => ACT5_BRIDGE_SECONDS_V188 + (act5StateV188(save).advantages.includes('window') ? 6 : 0) + addedCouncilIntelV188(save).bridgeSeconds;
 export const ACT5_BRIDGE_TEXT_V188 = Object.freeze({
   title: t('Le pont cède', 'The bridge gives way'),
   text: t('Le tablier s’affaisse sous la deuxième remorque. Cal : « Je ne passe pas avec les deux ! » Il faut en lâcher une, maintenant.',
@@ -339,6 +348,24 @@ export function act5RestitutionHeldV188(save) {
   return Boolean(decision?.option === 'cede' && decision.restitution && act5ContainersBroughtBackV188(save) >= ACT5_RESTITUTION_CONTAINERS_V188);
 }
 
+// —— Siege of the walls and evacuation (V188 campaign combat lot C, colony-siege-v188.js) ——
+/** Records the night once, on the first success of the siege mission of the decided line (a replay, flagged at
+ * launch by colonySiegeSetupV188, records nothing).
+ * Mutates the candidate save; returns the stored record or null. */
+export function applyAct5SiegeResultV188(save, { success = false, campaignId = null, result = null } = {}) {
+  if (!success || !result || result.campaignId !== campaignId || !['act5-port-walls', 'act5-evacuation'].includes(campaignId)) return null;
+  const state = act5StateV188(save);
+  if (state.phase !== 'final' || !state.decision || !act5MissionPathV188(state.decision.option).includes(campaignId) || result.replay === true || state.siegeV188) return null;
+  const record = normalizeAct5SiegeV188({ ...result, mission: campaignId,
+    recovery: campaignId === 'act5-port-walls' && state.decision.option === 'hold' && state.decision.recoveryAttempt ? (result.recovery || 'repelled') : null });
+  if (!record) return null;
+  writeAct5(save, next => { next.siegeV188 = record; });
+  return Object.freeze({ ...record });
+}
+export const act5SiegeV188 = save => { const siege = act5StateV188(save).siegeV188; return siege ? Object.freeze({ ...siege }) : null; };
+/** The creature was taken by the company during the night of the walls (Hold line, captured creature, link not locked). */
+export const act5CreatureTakenV188 = save => act5StateV188(save).siegeV188?.recovery === 'taken';
+
 /** In the operation resolution (finalizeOperation candidate). Returns what changed, or null. */
 export function applyAct5OperationResultV188(save, { success, campaignId } = {}) {
   if (!success || !isAct5CampaignV188(campaignId)) return null;
@@ -357,7 +384,10 @@ export const ACT5_STANDOFF_TEXT_V188 = Object.freeze({
   held: t('Au quai, le dossier ne suffit pas à faire reculer les commandos. Ils restent devant les portes jusqu’à l’aube ; personne ne tire.',
     'At the quay, the file is not enough to make the commandos back down. They stay at the gates until dawn; nobody fires.'),
   recovery: t('Pendant la nuit, une équipe de la compagnie tente de récupérer la créature à bord du Tantalus. L’équipage la repousse au sas du laboratoire.',
-    'During the night, a company team tries to recover the creature aboard the Tantalus. The crew pushes it back at the laboratory airlock.')
+    'During the night, a company team tries to recover the creature aboard the Tantalus. The crew pushes it back at the laboratory airlock.'),
+  // V188 campaign combat lot C: the remote lock was not engaged in time during the night of the walls.
+  recoveryTaken: t('Pendant la nuit, une équipe de la compagnie force la cellule du laboratoire du Tantalus et emporte la créature.',
+    'During the night, a company team forces the Tantalus laboratory cell and takes the creature away.')
 });
 // Spec 010: with « Tenir la colonie », the quay is a no-shooting hearing with Halloran
 // (confrontation-entries-v188.js). Its outcome feeds the existing standoff ids: won → 'withdrawn',
@@ -439,15 +469,20 @@ export function act5EndingSummaryV188(save, language = 'fr') {
   const ending = state.decision.ending, tier = colonyTierV188(save?.colonyV188), lines = [ENDING_TEXT[ending][lang]];
   if (ending === 'relay-speaks') lines.push(tier === 'autonomous' ? ENDING_TEXT.autonomous[lang] : ENDING_TEXT.suspended[lang]);
   if (state.standoff) lines.push(ACT5_STANDOFF_TEXT_V188[state.standoff][lang]);
-  if (state.decision.recoveryAttempt && state.decision.option === 'hold') lines.push(ACT5_STANDOFF_TEXT_V188.recovery[lang]);
+  if (state.decision.recoveryAttempt && state.decision.option === 'hold') lines.push(ACT5_STANDOFF_TEXT_V188[state.siegeV188?.recovery === 'taken' ? 'recoveryTaken' : 'recovery'][lang]);
   if (state.decision.option === 'cede' && state.decision.restitution) lines.push(act5RestitutionHeldV188(save)
     ? ENDING_TEXT.restitution[lang].replace('{0}', String(act5ContainersBroughtBackV188(save))) : ENDING_TEXT.restitutionLost[lang]);
   return Object.freeze({ ending, title: ENDINGS_V188[ending][lang], cinematic: ACT5_ENDING_CINEMATICS_V188[ending], lines: Object.freeze(lines),
     charterKept: ending === 'relay-speaks' && tier === 'autonomous', tier, containersBroughtBack: act5ContainersBroughtBackV188(save),
     restitution: act5RestitutionHeldV188(save), freightLost: Boolean(act5FreightLossV188(save)) });
 }
-/** CIN-61: the real sum of the campaign's rescues (quay civilians, M577 colonists, late colonists). */
-export function act5RollCallV188(save) { return colonyRescuedV188(save) + act5LateColonistsSavedV188(save); }
+/** CIN-61: the real sum of the campaign's rescues (quay civilians, M577 colonists, late colonists, the north-quay
+ * survivors of `story-quai-nord`), less the colonists lost during the night of the walls or the evacuation
+ * (V188 lot C, additive `quaiNordV188` and `siegeV188`). */
+export function act5RollCallV188(save) {
+  const quaiNord = normalizeStoryQuaiNordV188(save?.storyCampaignV188?.quaiNordV188)?.survivors || 0;
+  return Math.max(0, colonyRescuedV188(save) + act5LateColonistsSavedV188(save) + quaiNord - (act5StateV188(save).siegeV188?.losses || 0));
+}
 
 // —— Epilogue (§5.8, Q5 A: playable aboard the Tantalus, fixed shots elsewhere) ——
 export const ACT5_ORIGIN_RETURN_LINES_V188 = Object.freeze({ // bible §2.4.2, « Retour » line of each origin
@@ -535,6 +570,7 @@ const EPILOGUE_TEXT = Object.freeze({
   noSigner: t('Le signataire du badge reste non établi.', 'The badge signer remains unestablished.'),
   captured: t('La créature capturée reste en cellule au laboratoire du Tantalus.', 'The captured creature stays in its cell in the Tantalus laboratory.'),
   destroyed: t('La créature de la quarantaine a été détruite ; il n’en reste que les notes d’Inez.', 'The quarantine creature was destroyed; only Inez’s notes remain.'),
+  taken: t('La cellule du laboratoire est vide : la compagnie a emporté la créature pendant la nuit des murs.', 'The laboratory cell is empty: the company took the creature during the night of the walls.'),
   rollCall: t('Arrivés à Port-Méridien :', 'Arrived at Port-Méridien:'),
   solid: t('Membres de l’équipage en confiance solide :', 'Crew members with solid trust:'),
   vegaRelieved: t('Mara Vega est relevée de son commandement.', 'Mara Vega is relieved of her command.'),
@@ -564,7 +600,7 @@ export function act5EpilogueV188(save, language = 'fr') {
   const solid = Array.isArray(save?.crew) ? save.crew.filter(member => member?.status !== 'dead' && Number(member?.loyalty) >= ACT5_SOLID_TRUST_V188).length : 0;
   facts.push({ id: 'crew', text: `${EPILOGUE_TEXT.solid[lang]} ${solid}.${ending === 'living-without-proof' ? ` ${EPILOGUE_TEXT.vegaRelieved[lang]}` : ''}${ending === 'freight-first' ? ` ${EPILOGUE_TEXT.inezResigned[lang]}` : ''}` });
   const outcome = normalizeStoryCampaignV188(save?.storyCampaignV188).interlude?.outcome;
-  if (outcome) facts.push({ id: 'creature', text: EPILOGUE_TEXT[outcome][lang] });
+  if (outcome) facts.push({ id: 'creature', text: EPILOGUE_TEXT[outcome === 'captured' && act5CreatureTakenV188(save) ? 'taken' : outcome][lang] });
   const freight = act5FreightLossV188(save), carried = act5ManifestContainersV188(save);
   if (freight) facts.push({ id: 'freight', text: carried
     ? EPILOGUE_TEXT[freight.place === 'ravine' ? 'freightRavine' : 'freightRoad'][lang].replace('{0}', String(carried))

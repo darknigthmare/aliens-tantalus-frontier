@@ -1,7 +1,10 @@
 /** Project transit pacing, not canon travel times or distances. Selection is free;
  * the charging sequence can be cancelled, and fuel is charged only on arrival.
+ * V188 spec 015: the fuel now follows the distance on the star chart (`star-chart-v188.js`).
  */
 import { validateShipPortDepartureV87, migrateShipPortStateV87 } from './ship-port-state-v87.js';
+// V188 spec 015: the fuel of a jump depends on the distance; `jumpFuelCostV188` is the one cost function.
+import { jumpFuelCostV188, closedZoneForWorldV188, isLaneStopoverV188, isWorldOffChartV188 } from './star-chart-v188.js';
 
 export const JUMP_CHARGE_MS_V116 = 8000;
 const pending = state => state?.phase === 'charging';
@@ -26,32 +29,41 @@ export function isJumpChargingV116(save) { return pending(save.galaxy?.jumpV116)
 export function getShipWorldIdV116(save) { return save.galaxy?.shipWorldIdV116 ?? save.worldId; }
 
 export function getJumpReadinessV115(save, destination, worlds, { settling = false } = {}) {
-  const reasons = [];
+  // V188 spec 015: every refusal also carries a stable code (`codes`, same order as `reasons`), so the map can
+  // explain it and say what to do in the player's language (`voyage-v188.js`).
+  const reasons = [], codes = [];
+  const refuse = (code, text) => { codes.push(code); reasons.push(text); };
   // Resolve the registered destination: caller metadata cannot forge a cheaper route.
   const canonical = worlds.find(world => world.id === destination?.id);
-  if (!canonical) reasons.push('Destination inconnue');
-  if (!worlds.some(world => world.id === getShipWorldIdV116(save))) reasons.push('Position orbitale inconnue');
-  if (!save.galaxy?.unlockedWorldIds?.includes(destination?.id)) reasons.push('Route verrouillée');
-  if (save.strategy?.currentOperation || save.scene === 'mission') reasons.push('Opération en cours');
-  if (save.hub?.activeCrisis && save.hub.activeCrisis.resolved !== true) reasons.push('Crise à bord');
-  if (save.hub?.infestationChain && save.hub.infestationChain.resolved !== true) reasons.push('Infestation à bord non résolue');
+  const orbit = getShipWorldIdV116(save);
+  if (!canonical) refuse('unknown-destination', 'Destination inconnue');
+  if (!worlds.some(world => world.id === orbit)) refuse('unknown-orbit', 'Position orbitale inconnue');
+  // A sector beacon is a stop-over of the jump lanes: the Tantalus may orbit it even when no operation route is open there.
+  const stopover = Boolean(canonical) && isLaneStopoverV188(canonical.id) && !isWorldOffChartV188(save, canonical.id);
+  if (!save.galaxy?.unlockedWorldIds?.includes(destination?.id) && !stopover) refuse('locked', 'Route verrouillée');
+  const zone = canonical ? closedZoneForWorldV188(save, canonical.id) : null;
+  if (zone) refuse('zone-closed', zone.kind === 'quarantine' ? 'Zone en quarantaine' : 'Zone interdite');
+  if (save.strategy?.currentOperation || save.scene === 'mission') refuse('operation', 'Opération en cours');
+  if (save.hub?.activeCrisis && save.hub.activeCrisis.resolved !== true) refuse('crisis', 'Crise à bord');
+  if (save.hub?.infestationChain && save.hub.infestationChain.resolved !== true) refuse('infestation', 'Infestation à bord non résolue');
   if (save.bioforgeV80?.recovery?.purgeRequired === true
-    || save.bioforgeV80?.activeSession && save.bioforgeV80.activeSession.phase !== 'return') reasons.push('Confinement Bioforge actif : retour et purge requis');
-  if (finite(save.hub?.systems?.hull) < 30) reasons.push('Coque sous le seuil de sécurité');
-  if (finite(save.hub?.systems?.power) < 35) reasons.push('Énergie insuffisante');
-  if (save.hub?.systems?.oxygen !== undefined && finite(save.hub.systems.oxygen) < 35) reasons.push('Support-vie sous le seuil de sécurité');
-  if (save.shipPortV1?.phase && !['undocked', 'departed'].includes(save.shipPortV1.phase)) reasons.push('Relais civil encore arrimé');
+    || save.bioforgeV80?.activeSession && save.bioforgeV80.activeSession.phase !== 'return') refuse('bioforge', 'Confinement Bioforge actif : retour et purge requis');
+  if (finite(save.hub?.systems?.hull) < 30) refuse('hull', 'Coque sous le seuil de sécurité');
+  if (finite(save.hub?.systems?.power) < 35) refuse('power', 'Énergie insuffisante');
+  if (save.hub?.systems?.oxygen !== undefined && finite(save.hub.systems.oxygen) < 35) refuse('oxygen', 'Support-vie sous le seuil de sécurité');
+  if (save.shipPortV1?.phase && !['undocked', 'departed'].includes(save.shipPortV1.phase)) refuse('port-docked', 'Relais civil encore arrimé');
   const port = migrateShipPortStateV87(save.shipPortV1);
-  if (port.schema !== 1 || port.quarantined.length) reasons.push('État du relais civil à vérifier');
-  if (!validateShipPortDepartureV87(save).ok) reasons.push('Manifeste à bord incomplet : transferts à terminer');
-  if (save.onboardingV84 && save.onboardingV84.phase !== 'complete') reasons.push('Accueil à bord incomplet');
-  if (save.openingV88 && !['ready', 'complete'].includes(save.openingV88.phase)) reasons.push('Prise de poste incomplète');
-  if (save.portMeridienV90 && save.openingV88?.phase === 'ready' && save.portMeridienV90.phase !== 'complete') reasons.push('Débarquement initial incomplet');
-  if (!settling && isJumpChargingV116(save)) reasons.push('Préparation hyperspatiale déjà en cours');
-  const fuel = 2 + Math.ceil(Math.max(0, finite(canonical?.danger)) / 3);
-  if (finite(save.galaxy?.resources?.fuel) < fuel) reasons.push('Carburant insuffisant');
-  if (destination?.id === getShipWorldIdV116(save)) reasons.push('Déjà en orbite');
-  return { ready: reasons.length === 0, reasons, fuel };
+  if (port.schema !== 1 || port.quarantined.length) refuse('port-check', 'État du relais civil à vérifier');
+  if (!validateShipPortDepartureV87(save).ok) refuse('manifest', 'Manifeste à bord incomplet : transferts à terminer');
+  if (save.onboardingV84 && save.onboardingV84.phase !== 'complete') refuse('onboarding', 'Accueil à bord incomplet');
+  if (save.openingV88 && !['ready', 'complete'].includes(save.openingV88.phase)) refuse('opening', 'Prise de poste incomplète');
+  if (save.portMeridienV90 && save.openingV88?.phase === 'ready' && save.portMeridienV90.phase !== 'complete') refuse('landing', 'Débarquement initial incomplet');
+  if (!settling && isJumpChargingV116(save)) refuse('charging', 'Préparation hyperspatiale déjà en cours');
+  // Distance decides the fuel (spec 015). The former danger rule only remains for a world the chart does not know.
+  const fuel = (canonical && jumpFuelCostV188(save, orbit, canonical.id)) ?? 2 + Math.ceil(Math.max(0, finite(canonical?.danger)) / 3);
+  if (finite(save.galaxy?.resources?.fuel) < fuel) refuse('fuel', 'Carburant insuffisant');
+  if (destination?.id === orbit) refuse('in-orbit', 'Déjà en orbite');
+  return { ready: reasons.length === 0, reasons, codes, fuel };
 }
 
 export function prepareJumpV116(save, destination, worlds, now = Date.now()) {

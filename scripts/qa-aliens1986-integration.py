@@ -1,10 +1,12 @@
-"""Served Aliens 1986 DLC: UI journey, checkpoint and native-save isolation.
+"""Served Aliens 1986 V116: raster drawing, UI journey and save isolation.
 
-Only fixtures: fresh valid native profiles in an isolated browser context.
-No DLC state/position/resource/outcome injection, no mocked clock or rendering.
+Only fixtures: fresh native profiles in an isolated browser context. The Canvas
+observer forwards every original drawImage call and records PNG draws on #scene.
+No DLC state/position/resource/outcome injection and no mocked clock.
 """
 from __future__ import annotations
 import argparse
+import base64
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import functools
@@ -73,7 +75,8 @@ def main():
         "scope":"Served standalone DLC, launch navigation and persistence isolation; not native campaign gameplay",
         "fixtures":{"native":"createDefaultSave(1..3), QA player names, selected profile 1, isolated Chromium context",
                     "seededKeys":sorted(sentinels), "dlc":"None; new operation and public UI input only",
-                    "clock":"Real requestAnimationFrame and wall clock"},
+                    "clock":"Real requestAnimationFrame and wall clock",
+                    "rendering":"Pass-through drawImage observer on #scene; offscreen measurements excluded"},
         "parentTitleRequested":not args.skip_title, "nativeTantalusGameplayTested":False, "physicalPhoneTested":False,
         "tests":tests, "pageErrors":errors, "consoleErrors":consoles, "requestFailures":failed_requests,
         "httpErrors":http_errors,
@@ -92,8 +95,11 @@ def main():
     def screenshot(page,name,meaning):
         p=output/name
         page.screenshot(path=str(p))
-        shots.append({"file":name,"meaning":meaning,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"imageEdited":False})
+        inline_jpeg=page.screenshot(type="jpeg",quality=55)
+        shots.append({"file":name,"meaning":meaning,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),
+                      "imageEdited":False,"inlineJpegSha256":hashlib.sha256(inline_jpeg).hexdigest()})
         flush()
+        print("ALIENS_VISUAL_JPEG:"+Path(name).stem+":"+base64.b64encode(inline_jpeg).decode("ascii"),flush=True)
     def frame(page):
         child=page.locator("#aliens1986-game").element_handle().content_frame()
         child.locator("#start-operation").wait_for(state="visible")
@@ -118,6 +124,24 @@ def main():
             receipt["browser"]={"version":browser.version,"executable":executable or "Playwright-managed"}
             receipt["baseURL"]=base
             context=browser.new_context(viewport={"width":1440,"height":1000},accept_downloads=True)
+            context.add_init_script("""(() => {
+                if (window.__aliensRasterQaV116 || typeof CanvasRenderingContext2D === 'undefined') return;
+                const stats = {draws: 0, images: {}};
+                Object.defineProperty(window, '__aliensRasterQaV116', {value: stats});
+                const original = CanvasRenderingContext2D.prototype.drawImage;
+                CanvasRenderingContext2D.prototype.drawImage = function(...args) {
+                    const result = original.apply(this, args);
+                    const image = args[0];
+                    const source = image?.currentSrc || image?.src || '';
+                    if (this.canvas?.id === 'scene' && typeof source === 'string' && source.includes('/assets/dlc/aliens-1986/')) {
+                        const row = stats.images[source] || (stats.images[source] = {
+                            draws: 0, width: image.naturalWidth, height: image.naturalHeight
+                        });
+                        row.draws++; stats.draws++;
+                    }
+                    return result;
+                };
+            })();""")
             origin="{}://{}".format(urlsplit(base).scheme,urlsplit(base).netloc)
             context.add_init_script(
                 "if(window===window.top && location.origin==="+json.dumps(origin)+
@@ -134,10 +158,19 @@ def main():
             response=page.goto(base+"/dlc/aliens-1986/",wait_until="load")
             check("La route DLC repond en HTTP",response.status==200)
             child=frame(page)
-            check("Le jeu V114 charge avec 25 inspections",child.locator("[data-sector]").count()==25 and "V114" in child.locator(".stamp").inner_text())
+            check("Le derive V116 charge avec 25 inspections et le schema historique",
+                  child.locator("[data-sector]").count()==25
+                  and child.locator('meta[name="aliens-raster-version"]').get_attribute("content")=="116"
+                  and "V114" in child.locator(".stamp").inner_text())
             check("Les profils natifs restent identiques au chargement",storage(page)==sentinels)
-            screenshot(page,"01-dlc-menu.png","Route servie et vrai menu V114 dans l'iframe")
+            screenshot(page,"01-dlc-menu.png","Route servie et menu historique du derive V116 dans l'iframe")
             child.locator("#start-operation").click()
+            child.wait_for_function("window.__aliensRasterQaV116?.draws > 0", timeout=30000)
+            raster_initial=child.evaluate("JSON.parse(JSON.stringify(window.__aliensRasterQaV116))")
+            receipt["rasterAtOperationStart"]=raster_initial
+            check("Des PNG du DLC sont decodes et dessines sur le Canvas",
+                  raster_initial["draws"]>0 and all(row["width"]>0 and row["height"]>0 for row in raster_initial["images"].values()),
+                  raster_initial)
             initial=export(page,child,"01-initial")
             check("Nouvelle operation reelle a Hadley",initial["schema"]==114 and initial["roomId"]=="v106-hadley" and initial["mode"]=="operation" and initial["step"]==0)
             check("Export des 25 lieux",len(initial["worlds"])==25)
@@ -146,6 +179,16 @@ def main():
             page.keyboard.down("d");page.wait_for_timeout(320);page.keyboard.up("d")
             state=export(page,child,"02-movement")
             check("Deplacement reel de Ripley au clavier",player(state)["x"]>player(initial)["x"]+15,{"before":player(initial)["x"],"after":player(state)["x"]})
+            raster_operation=child.evaluate("JSON.parse(JSON.stringify(window.__aliensRasterQaV116))")
+            receipt["rasterInOperation"]=raster_operation
+            check("Le rendu raster reste actif pendant le deplacement de Ripley",
+                  raster_operation["draws"]>raster_initial["draws"]
+                  and any("ripley" in path.lower() for path in raster_operation["images"]),
+                  raster_operation)
+            check("La pose de marche de Ripley est reellement dessinee apres l'entree clavier",
+                  any("ripley" in path.lower() and "walk" in path.lower() and row["draws"]>0
+                      for path,row in raster_operation["images"].items()),
+                  raster_operation)
             h0=next(a for a in initial["team"] if a["id"]=="hicks")
             h1=next(a for a in state["team"] if a["id"]=="hicks")
             check("Ordre Tenir accepte sans deplacer Hicks",h1["order"]=="hold" and h1["x"]==h0["x"] and h1["z"]==h0["z"])

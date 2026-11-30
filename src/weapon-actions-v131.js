@@ -337,7 +337,10 @@ export function withWeaponActionsV131(Base) {
         if (!active(target) || projectile.hitEnemyIds.has(target.id)) continue;
         const falloff = profile.kind === 'scatter' ? 1 - .65 * clamp(projectile.travelled / profile.range, 0, 1) : 1;
         const bypass = ['plasma', 'laser', 'electric', 'fluid'].includes(profile.kind) ? .4 : .1;
-        const damage = projectile.damage * falloff + finite(target.armor) * .35 * bypass;
+        // V188 range pass (2026-11-23): applyEnemyDamage deducts the flat armour share once per hit. The pellets of
+        // one shell share that deduction instead of paying it each (measured: 1 damage per pellet on a warrior).
+        const pellets = profile.kind === 'scatter' ? Math.max(1, profile.pellets || 1) : 1;
+        const damage = projectile.damage * falloff + finite(target.armor) * .35 * (bypass + (1 - bypass) * (1 - 1 / pellets));
         if (this.applyEnemyDamage(target, damage, projectile) > 0) this.applyWeaponStatusV131(target, profile, projectile.owner);
         projectile.hitEnemyIds.add(target.id); projectile.hits++;
         if (this.penetrationTelemetry) this.penetrationTelemetry.hits += 1;

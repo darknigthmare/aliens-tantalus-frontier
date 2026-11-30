@@ -44,6 +44,11 @@ import { boardAsphodeleV188, bringRelayOnlineV188, gruePactPendingV188, chooseGr
 import { getCommandMissionsV110 } from '../src/player-surfaces-v110.js';
 import { prepareJumpV116, confirmJumpV115, JUMP_CHARGE_MS_V116 } from '../src/galaxy-jump-v115.js';
 import { startConfrontationV188 } from '../src/confrontation-v188.js';
+import { applyAddedMissionResultV188, isAddedMissionV188 } from '../src/added-missions-v188.js';
+import { applyStoryQuaiNordResultV188 } from '../src/story-quai-nord-v188.js';
+import { getShipWorldIdV116 } from '../src/galaxy-jump-v115.js';
+import { confirmVoyageV188, departVoyageV188, arriveVoyageV188, finalizeArrivalV188, bindWakeCrisisV188, completeWakeAboardV188, wakeEventV188, resolveWakeChoiceV188, chooseLandingSiteV188 } from '../src/voyage-v188.js';
+import { deliverTravelMessagesV188 } from '../src/travel-messages-v188.js';
 
 export const DEV_FIXTURE_SCHEMA_V188 = 188;
 export const DEV_LETHE_WORLD_V188 = 'world-05-lethe';
@@ -218,6 +223,12 @@ function applyPendingDecisions(save, choices) {
 export const devRepeatableCampaignV188 = id => Boolean(campaign(id)?.replayableV188) || /^(?:station-c-|colony-l-|queens-l-)/.test(id);
 
 /** Marks one campaign done if, and only if, the game would let it start now. */
+// Owner decision MD-1 (2026-11-29): an added mission completed by a fixture records the outcome its debrief would
+// (applyAddedMissionResultV188, the game rule). Declared defaults [PROPOSÉ for the fixtures]; `choices.added[id]` overrides.
+const DEV_ADDED_RECORDS_V188 = Object.freeze({ 'story-route-depot': { approach: 'drain' }, 'story-moyeu': { pressurePrimed: true },
+  'story-recuperation': { intel: ['count', 'gear', 'order'], spotted: false }, 'colony-a-ecole': { classroom: true }, 'colony-a-pluie': { sealed: true },
+  'colony-a-registre': { pageMissing: true }, 'colony-a-ferme': { family: 3, seeds: true }, 'station-a-kessler': { effects: true },
+  'station-a-ivarsson': { read: true }, 'station-a-anneau': { stalls: 3 }, 'station-a-sas': { purged: true } });
 export function devCompleteCampaignV188(save, id, ledger, choices = {}) {
   if (completed(save).includes(id) && !devRepeatableCampaignV188(id)) return;
   const block = devCampaignBlockV188(save, id);
@@ -227,8 +238,14 @@ export function devCompleteCampaignV188(save, id, ledger, choices = {}) {
     const story = normalizeStoryCampaignV188(save.storyCampaignV188);
     story.m577Manifest = m577ManifestFromContainersV188(choices.containers ?? 2); save.storyCampaignV188 = story;
   }
+  const firstAddedV188 = isAddedMissionV188(id) && !completed(save).includes(id);
   if (!completed(save).includes(id)) completed(save).push(id);
   ledger.completed.push(id);
+  if (id === 'story-quai-nord' && !save.storyCampaignV188?.quaiNordV188) applyStoryQuaiNordResultV188(save, { success: true, campaignId: id, result: { campaignId: id, survivors: choices.quaiNordSurvivors ?? 3 } });
+  if (firstAddedV188) {
+    const record = choices.added?.[id] || DEV_ADDED_RECORDS_V188[id];
+    if (!applyAddedMissionResultV188(save, { success: true, campaignId: id, result: { campaignId: id, record } })) throw new Error(`fixture: ${id} outcome refused`);
+  }
   const operationId = `operation-dev-${ledger.completed.length}-${id}`;
   const worldId = campaign(id).worldId;
   applyColonyMissionResultV188(save, { success: true, campaignId: id });
@@ -371,6 +388,56 @@ function queensArc(save, ledger, arc, choices, egg) {
 }
 
 /** Builds the save for a launch descriptor (see dev-catalog-v188.js). */
+// —— Interstellar voyage (spec 015): the steps go through the voyage rules (confirm, pod, arrival). ——
+// Declared injections: the fuel is topped up; a mid-route wake is forced by `voyageV188.forceWake` (the field the
+// rules read for this purpose); the world simulation of the days of travel is not run (the summary shows no change).
+function voyageStep(save, ledger, step) {
+  if (!step || step === 'orbit') return;
+  // Owner decision V-5 (2026-11-28): the stowaway's fate, played through the rules (wake, search, choice, arrival).
+  // 'stowaway:enlist' leaves him aboard; 'stowaway:ashore' confines him, sets him ashore, then plays one more jump
+  // so that his travel message arrives (delivered as the application delivers it on arrival).
+  if (step.startsWith('stowaway:')) {
+    const fate = step.slice(9);
+    voyageStep(save, ledger, 'wake:stowaway');
+    if (!completeWakeAboardV188(save)) throw new Error('fixture: the stowaway was not found');
+    resolveWakeChoiceV188(save, fate === 'enlist' ? 'enlist' : 'confine');
+    const settled = arriveVoyageV188(save, WORLDS, DEV_NOW_V188);
+    if (settled.status !== 'arrived') throw new Error(`fixture: arrival refused (${(settled.reasons || []).join(', ')})`);
+    finalizeArrivalV188(save, { messages: 0 });
+    if (fate === 'ashore') {
+      voyageStep(save, ledger, 'arrived');
+      const settlement = { status: 'arrived' };
+      ledger.injections.add('travel-messages-delivered');
+      finalizeArrivalV188(save, { messages: deliverTravelMessagesV188(save, settlement).length });
+    }
+    return;
+  }
+  const origin = getShipWorldIdV116(save), destination = world(origin === DEV_LETHE_WORLD_V188 ? 'world-08-pioneer-station' : DEV_LETHE_WORLD_V188);
+  save.galaxy.resources.fuel = Math.max(save.galaxy.resources.fuel, 40); ledger.injections.add('jump-fuel-topped-up');
+  if (!save.galaxy.unlockedWorldIds.includes(destination.id)) { save.galaxy.unlockedWorldIds.push(destination.id); ledger.injections.add('world-route-opened'); }
+  confirmVoyageV188(save, destination, WORLDS);
+  if (step === 'pending') return;
+  const wakeId = step.startsWith('wake:') ? step.slice(5) : null;
+  if (wakeId) {
+    if (!wakeEventV188(wakeId)) throw new Error(`fixture: unknown wake ${wakeId}`);
+    save.voyageV188.forceWake = wakeId; ledger.injections.add('voyage-wake-forced');
+  }
+  const departed = departVoyageV188(save, WORLDS);
+  ledger.injections.add('voyage-world-simulation-skipped');
+  if (wakeId) {
+    if (departed.status !== 'wake' || departed.wakeId !== wakeId) throw new Error(`fixture: wake ${wakeId} did not start (${departed.status})`);
+    if (wakeId === 'intruder') { // the hub's own crisis, as the application starts it
+      const crisis = createHubCrisis(save, { kind: 'synthetic', force: true });
+      if (crisis?.id && save.hub.activeCrisis?.id === crisis.id) { save.hub.activeCrisis.count = 1; bindWakeCrisisV188(save, crisis.id); } else completeWakeAboardV188(save);
+    }
+    return;
+  }
+  if (departed.status !== 'asleep') throw new Error(`fixture: the crew did not go under (${departed.status})`);
+  const settlement = arriveVoyageV188(save, WORLDS, DEV_NOW_V188);
+  if (settlement.status !== 'arrived') throw new Error(`fixture: arrival refused (${(settlement.reasons || []).join(', ')})`);
+  finalizeArrivalV188(save, { messages: 0 });
+}
+
 export function buildDevSaveV188(launch, options = {}) {
   const ledger = { completed: [], injections: new Set() };
   const choices = launch.choices || {};
@@ -409,8 +476,20 @@ export function buildDevSaveV188(launch, options = {}) {
     save.asphodeleHubV188 = { ...save.asphodeleHubV188, roomId: room.id, x: Math.max(24, room.doors[0].x - 22), z: 0,
       visited: [...new Set([...(save.asphodeleHubV188.visited || []), room.id])] };
   }
+  if (launch.voyage) voyageStep(save, ledger, launch.voyage.step);
+  // Spec 015 (V-7): a landing site chosen as the orbit view records it (a declared choice, not a bypass).
+  if (launch.landingSite) {
+    const campaign = CAMPAIGNS.find(entry => entry.id === launch.campaignId);
+    if (!campaign || !chooseLandingSiteV188(save, campaign, launch.landingSite)) throw new Error(`fixture: ${launch.campaignId} has no landing site ${launch.landingSite}`);
+    ledger.injections.add('landing-site-chosen');
+  }
   if (launch.hub) {
     Object.assign(save.hub, launch.hub, { visited: [...new Set([...save.hub.visited, launch.hub.roomId])] });
+  }
+  // Q-M9 (2026-11-29): a declared weapon is equipped (last of the loadout, as the operation brief reads it).
+  if (launch.weaponId) {
+    save.player.weaponIds = [...(save.player.weaponIds || []).filter(id => id !== launch.weaponId), launch.weaponId];
+    ledger.injections.add('weapon-equipped');
   }
   if (launch.kind === 'view' || launch.kind === 'mission' || launch.kind === 'range') save.scene = 'hub';
   if (launch.campaignId && (launch.kind === 'mission' || launch.kind === 'range')) {

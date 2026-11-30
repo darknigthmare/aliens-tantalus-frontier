@@ -60,8 +60,14 @@ test('the scale: 1 m ≈ 51 px, marine 92 px, warrior 118 px (2.3 m), queen 245 
 
 test('every enemy profile: drawn height and hitbox within ±4 px of the V188 target; humans and synthetics unchanged', { timeout: 600000 }, async () => {
   const { engine } = await fixture();
-  const misses = [], counts = { declared: 0, queen: 0, undeclared: 0, human: 0, unlisted: 0 };
+  const misses = [], counts = { declared: 0, queen: 0, undeclared: 0, human: 0, unlisted: 0, placeholder: 0 };
   for (const source of ENEMIES) {
+    // V188 (LD-1, 2026-11-29): the « Rampant » has no image; its Canvas placeholder declares half the warrior's height.
+    if (source.id === 'enemy-572-crawler') {
+      const enemy = engine.createEnemy(source, 0, 900, 868, {}); counts.placeholder++;
+      if (enemy.h !== Math.round(CREATURE_SCALE_V188.warrior.height / 2) || enemy.y + enemy.h !== 868 || !enemy.creatureScaleV188?.exempt) misses.push(`${source.id}: declared body`);
+      continue;
+    }
     const { enemy, legacy, legacyBody, target } = await scaled(engine, source);
     counts[target.kind]++;
     const now = drawn(engine, enemy);
@@ -82,7 +88,7 @@ test('every enemy profile: drawn height and hitbox within ±4 px of the V188 tar
   assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), ENEMIES.length);
   // Inventory (bible §56.4): 20 queens (two queen lines × 10, juveniles excluded), 200 declared castes,
   // 263 undeclared organisms, 88 humans and synthetics.
-  assert.deepEqual(counts, { declared: 200, queen: 20, undeclared: 263, human: 88, unlisted: 0 });
+  assert.deepEqual(counts, { declared: 200, queen: 20, undeclared: 263, human: 88, unlisted: 0, placeholder: 1 });
 });
 
 test('queens versus warriors: 245 against 118 px (4.8 m / 2.3 m), taller than every other caste; the marine is shorter than a warrior', async () => {

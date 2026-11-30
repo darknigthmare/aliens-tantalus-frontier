@@ -24,6 +24,60 @@ export const CAMPAIGN_REGISTERS_V188 = Object.freeze({
   'special-black-cocoon': 'horror'      // Acte IV — Cocon noir
 });
 
+// —— Register resource rule (bible §0.3 « Ressources », §45.1; Q41 default A) [PROPOSÉ] ——
+// Horror: ammunition found −30 % (−15 % in Story difficulty); Action: +20 % and one magazine
+// of resupply at each new phase checkpoint. Tension and Calm: unchanged. The rule applies to
+// ammunition FOUND in the mission (crates and enemy drops), never to the loadout the marine
+// leaves with; it is shown in the objective panel and announced at insertion.
+export const REGISTER_RESOURCES_V188 = Object.freeze({
+  horror: Object.freeze({ ammoFound: .7, ammoFoundStory: .85, resupplyMagazines: 0, level: 'scarce' }),
+  tension: Object.freeze({ ammoFound: 1, ammoFoundStory: 1, resupplyMagazines: 0, level: 'normal' }),
+  action: Object.freeze({ ammoFound: 1.2, ammoFoundStory: 1.2, resupplyMagazines: 1, level: 'abundant' }),
+  calm: Object.freeze({ ammoFound: 1, ammoFoundStory: 1, resupplyMagazines: 0, level: 'normal' })
+});
+export function registerResourcesV188(register) {
+  return REGISTER_RESOURCES_V188[MISSION_REGISTERS_V188.includes(register) ? register : 'tension'];
+}
+/** Ammunition-found factor of the register, softened in Story; the custom "ammo found" setting multiplies it. */
+export function registerAmmoFactorV188(register, { difficultyId = 'standard', customAmmoFound = 1 } = {}) {
+  const rule = registerResourcesV188(register), base = difficultyId === 'story' ? rule.ammoFoundStory : rule.ammoFound;
+  const custom = Number.isFinite(customAmmoFound) && customAmmoFound > 0 ? customAmmoFound : 1;
+  return Math.round(base * custom * 100) / 100;
+}
+const percent = factor => { const value = Math.round((factor - 1) * 100); return `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value)} %`; };
+/** The line of the objective panel: what the register does to the ammunition the player finds. */
+export function registerResourceLineV188(register, { factor = registerAmmoFactorV188(register), language = 'fr' } = {}) {
+  const rule = registerResourcesV188(register), en = language === 'en';
+  const word = factor < 1 ? (en ? 'scarce' : 'rares') : factor > 1 ? (en ? 'plentiful' : 'abondantes') : (en ? 'standard' : 'normales');
+  const amount = factor === 1 ? '' : ` (${en ? percent(factor).replace(' %', '%') : percent(factor)} ${en ? 'found' : 'trouvées'})`;
+  const resupply = rule.resupplyMagazines > 0 ? (en ? ' · resupply at each checkpoint' : ' · ravitaillement à chaque checkpoint') : '';
+  return `${en ? 'Ammunition' : 'Munitions'} : ${word}${amount}${resupply}`.replace('Ammunition :', 'Ammunition:');
+}
+
+// —— Mission loadout rules (bible §6.2 `colony-a-abri`: « pas d'arme lourde dans les zones civiles ») [PROPOSÉ] ——
+// "Heavy" is read from the weapon itself: smartguns, flamethrowers, explosive launchers, sentry guns, and the
+// heavy ballistic frames (minigun, autocannon, heavy pulse/assault rifle). The catalogue tag `heavy` is a
+// generated cycle (every fifth entry, the M41A included) and is not an authority.
+export const MISSION_LOADOUT_RULES_V188 = Object.freeze({
+  'colony-a-abri': Object.freeze({ ban: 'heavy', replacementId: 'weapon-001-m41a-pulse-rifle',
+    notice: Object.freeze({ fr: 'Zone civile : arme lourde interdite. Elle reste à bord ; fusil M41A de dotation.',
+      en: 'Civilian area: no heavy weapon. It stays aboard; standard-issue M41A rifle.' }) })
+});
+const HEAVY_FAMILIES_V188 = Object.freeze(['smart', 'flame', 'explosive', 'sentry']);
+const HEAVY_NAMES_V188 = /smartgun|minigun|autocannon|heavy (?:pulse|assault)|incinerator|flamethrower|launcher|sadar|rpg|plasma discharger/i;
+export function isHeavyWeaponV188(weapon) {
+  if (!weapon || typeof weapon !== 'object') return false;
+  return HEAVY_FAMILIES_V188.includes(weapon.family) || HEAVY_NAMES_V188.test(String(weapon.name || ''));
+}
+/** Verdict of the mission's loadout rule for a weapon: allowed, or banned with the replacement and the notice. */
+export function missionLoadoutVerdictV188(campaign, weapon) {
+  const id = typeof campaign === 'string' ? campaign : campaign?.id;
+  const rule = id && Object.hasOwn(MISSION_LOADOUT_RULES_V188, id) ? MISSION_LOADOUT_RULES_V188[id] : null;
+  if (!rule) return Object.freeze({ rule: null, allowed: true });
+  const banned = rule.ban === 'heavy' && isHeavyWeaponV188(weapon);
+  return Object.freeze({ rule: rule.ban, allowed: !banned, replacementId: rule.replacementId, notice: rule.notice });
+}
+
 export const SAVE_RULES_V188 = Object.freeze({
   threatRadius: 640,       // px, about one screen width
   damageQuietSeconds: 8,   // free save refused after recent damage

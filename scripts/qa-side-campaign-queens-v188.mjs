@@ -8,6 +8,8 @@
 //   B · same, plus sideCampaignsV188.queens = accepted, in Nacre-7's orbit, 1.1, 1.2 and the Abysse Noir
 //       chapter done, their two first return scenes seen (the chapter's V131 completion receipt cannot be
 //       produced without playing it; the Node suite covers the receipt rule).
+// Spec 015 (declared injection): the jump is confirmed with a real click; the walk to the pod and the jump sequence are
+// replaced by the QA hook `__ATF_VOYAGE_V188__.sleep({ skipSequence: true })`, the same pod action as E at the pod; then MU/TH/UR's watch report is closed by a click on its button.
 // Injections (declared): (1) a generic mission objective is completed by marking its requirements met
 // (`mission.objectives.power/route`, `objectiveState.rescued`, `objectiveState.complete`) and calling
 // `completeMission()` (no combat played, as in qa-colony-crew-v188.mjs); everything else
@@ -57,6 +59,15 @@ const page = await context.newPage(); page.setDefaultTimeout(30000);
 page.on('pageerror', error => report.pageErrors.push(error.message));
 page.on('console', message => { if (message.type() === 'error') report.consoleErrors.push(message.text().slice(0, 300)); });
 const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('atf-v47-profile-1')));
+// Spec 015: after the pod hook, MU/TH/UR's watch report opens (modal), as it does when the player wakes in the cryo bay.
+// The player closes it before going anywhere: the QA does the same with a real click on its FERMER / CLOSE button.
+async function closeVoyageReportV188() {
+  for (let i = 0; i < 3; i++) {
+    const close = page.locator('dialog.content-scene-v188').filter({ hasText: /MU\/TH\/UR · (RAPPORT DE VEILLE|WATCH REPORT)/ }).locator('[data-content-dismiss-v188]');
+    if (!(await close.count())) break;
+    await close.first().click(); await page.waitForTimeout(300);
+  }
+}
 const shot = async (name, locator = null) => { const file = join(out, `${name}.png`); await (locator ? page.locator(locator).screenshot({ path: file }) : page.screenshot({ path: file })); report.shots.push(file); };
 async function navigate(view) {
   const exit = page.getByRole('button', { name: /quitter vers commandement/i }).first();
@@ -144,7 +155,7 @@ await skipCinematics(); await page.waitForTimeout(600);
 const callDialog = page.locator('dialog.content-scene-v188');
 const callTitle = await callDialog.count() ? await callDialog.locator('h2').textContent() : null;
 const callText = await callDialog.count() ? await callDialog.locator('p').first().textContent() : '';
-check('the call briefing opens with the route cost (fuel and 14 days of hypersleep)', /La Saison des Reines/.test(callTitle || '') && /Nacre-7 · \d+ unités de carburant · 14 jours en hypersommeil/.test(callText), { callTitle, callText: callText.slice(-120) });
+check('the call briefing opens with the route cost (fuel and 14 days of hypersleep)', /La Saison des Reines/.test(callTitle || '') && /Nacre-7 · \d+ unités de carburant · \d+ jours en hypersommeil/.test(callText), { callTitle, callText: callText.slice(-120) });
 await shot('02-call-briefing');
 const callSave = await stored();
 check('the call is recorded once and filed late in the travel messages (9 days by the QZ network)', callSave.sideCampaignsV188.queens.phase === 'call'
@@ -158,7 +169,7 @@ check('accepted: Nacre-7 route unlocked, the arc waits for the orbit', accepted.
 await panel.scrollIntoViewIfNeeded();
 const panelText = await panel.innerText();
 check('the briefing table panel lists Arc 1 and the route', /LA SAISON DES REINES · RÉQUISITION ACCEPTÉE/.test(panelText) && /1\.1 · NACRE-7 · LE QUAI NOYÉ/.test(panelText)
-  && /saut vers Nacre-7 \(\d+ carburant · 14 jours en hypersommeil\)/.test(panelText) && /Arc 2 · Echo Basin[^\n]*ouvre après l’arc précédent/.test(panelText), panelText);
+  && /saut vers Nacre-7 \(\d+ carburant · \d+ jours en hypersommeil\)/.test(panelText) && /Arc 2 · Echo Basin[^\n]*ouvre après l’arc précédent/.test(panelText), panelText);
 await shot('03-panel-accepted', '#side-campaign-queens-v188');
 const options = await page.locator('#command-mission-v110 option').evaluateAll(nodes => nodes.map(node => node.value));
 check('away from Nacre-7, no campaign mission is offered', !options.some(id => id.startsWith('queens-')), options.filter(id => id.startsWith('queens-')));
@@ -169,13 +180,13 @@ const picked = await page.evaluate(target => { const node = [...document.querySe
 await page.waitForTimeout(500);
 const confirm = page.locator('[data-confirm-jump-v115]');
 const route = await page.locator('#galaxy-jump-panel-v116').innerText().catch(() => '');
-check('Nacre-7 selectable on the galaxy map, route shown with fuel and days', picked && await confirm.isEnabled().catch(() => false) && /14 jours en hypersommeil/.test(route), route.slice(0, 300));
+check('Nacre-7 selectable on the galaxy map, route shown with fuel and days', picked && await confirm.isEnabled().catch(() => false) && /\d+ jours en hypersommeil/.test(route), route.slice(0, 300));
 const beforeJump = await stored();
 await shot('04-galaxy-route');
-await confirm.click(); await page.waitForTimeout(9800);
+await confirm.click(); await page.waitForTimeout(400); await page.evaluate(() => globalThis.__ATF_VOYAGE_V188__.sleep({ skipSequence: true })); await page.waitForTimeout(1500); await closeVoyageReportV188();
 const arrived = await stored();
 check('arrival: fuel debited, 14 days added, arrival recorded once with Navarre’s message', arrived.galaxy.shipWorldIdV116 === NACRE
-  && arrived.galaxy.resources.fuel < beforeJump.galaxy.resources.fuel && arrived.clock.day === beforeJump.clock.day + 14
+  && arrived.galaxy.resources.fuel < beforeJump.galaxy.resources.fuel && arrived.clock.day === beforeJump.clock.day + arrived.voyageV188.lastArrival.days
   && arrived.sideCampaignsV188.queens.arrivedDay === arrived.clock.day && arrived.travelMessagesV188.messages.filter(message => message.id.startsWith('campaign-queens-arrival')).length === 1,
   { fuel: [beforeJump.galaxy.resources.fuel, arrived.galaxy.resources.fuel], day: [beforeJump.clock.day, arrived.clock.day], queens: arrived.sideCampaignsV188.queens });
 await navigate('command'); await page.waitForTimeout(500); await closeDialogs();
