@@ -4,6 +4,7 @@ import { createReadStream, readFileSync } from 'node:fs';
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { sharedSkillsPathAdmission20261130, verifySharedSkills20261130 } from './public-shared-skills-admission-20261130.mjs';
 import { FORTIETH_RECOVERY_ROOT_20261126, FORTIETH_RECOVERY_FILES_20261126,
   fortiethRecoveryPathAdmission20261126, fortiethRecoveryFile20261126 } from './public-40th-source-recovery-20261126.mjs';
 
@@ -71,6 +72,10 @@ export function reviewedProjectRecovery20261116() {
 /** null delegates unrelated paths to the established release policy. */
 export function projectRecoveryPathAdmission20261116(path, { directory = false, built = false } = {}) {
   if (!validPath(path)) return false;
+  // This existing source-only dispatch point is also used for the reviewed
+  // development skill inventory. Keep the historical host verifier unchanged.
+  const skills = sharedSkillsPathAdmission20261130(path, { directory, built });
+  if (skills !== null) return skills;
   const fortieth = fortiethRecoveryPathAdmission20261126(path, { directory, built });
   if (fortieth !== null) return fortieth;
   if (PROJECT_RECOVERY_TOOLS_20261116.includes(path)) return !directory && !built;
@@ -140,6 +145,7 @@ export async function verifyProjectRecoveryArchive20261116(root, {
 } = {}) {
   const directory = join(resolve(root), PROJECT_RECOVERY_ROOT_20261116);
   if (built) {
+    await verifySharedSkills20261130(root, { built: true });
     await verifyFortiethRecoveryArchive20261126(root, { built: true });
     try { await lstat(join(resolve(root), 'archives')); }
     catch (error) { if (error?.code === 'ENOENT') return { ok: true, files: 0, bytes: 0, built: true }; throw error; }
@@ -177,8 +183,10 @@ export async function verifyProjectRecoveryArchive20261116(root, {
   assert.equal(digest(await readFile(manifestPath)), expectedSha256, 'Project recovery manifest changed during verification.');
   // The host always uses the production pin. Explicit alternative manifest
   // digests are retained for the existing isolated single-archive test API.
-  if (expectedSha256 === PROJECT_RECOVERY_MANIFEST_SHA256_20261116)
+  if (expectedSha256 === PROJECT_RECOVERY_MANIFEST_SHA256_20261116) {
     await verifyFortiethRecoveryArchive20261126(root);
+    await verifySharedSkills20261130(root);
+  }
   return { ok: true, files: seen.size, bytes, manifestSha256: expectedSha256, built: false };
 }
 

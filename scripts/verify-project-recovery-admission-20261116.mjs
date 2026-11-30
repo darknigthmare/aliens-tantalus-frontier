@@ -1,3 +1,4 @@
+import { SHARED_SKILLS_FILES_20261130, SHARED_SKILLS_GITLINKS_20261130, sharedSkillsPathAdmission20261130, verifySharedSkillBytes20261130, verifySharedSkills20261130 } from './public-shared-skills-admission-20261130.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises';
@@ -211,4 +212,32 @@ test('40th archive admission rejects missing, modified, extra and built source m
   await assert.rejects(verifyFortiethRecoveryArchive20261126(root,{built:true}),/leaked into built distribution/);
   await rm(join(root,admission));
   assert.deepEqual(await verifyFortiethRecoveryArchive20261126(root,{built:true}),{files:0,bytes:0,built:true});
+});
+
+test('main shared skills keep 42 exact source files and two uninitialized Gitlink paths outside distribution',async()=>{
+  const root=fileURLToPath(new URL('../',import.meta.url));
+  assert.deepEqual(await verifySharedSkills20261130(root),{files:42,gitlinks:2,built:false});
+  assert.equal(SHARED_SKILLS_FILES_20261130.filter(row=>/^\.(agents|claude)\/skills\//.test(row.path)).length,38);
+  for(const row of SHARED_SKILLS_FILES_20261130){
+    const bytes=await readFile(join(root,row.path));
+    assert.equal(isPublicDistributionPathV86(row.path),true,row.path);
+    assert.equal(isPublicDistributionPathV86(row.path,{built:true}),false,row.path);
+    assert.equal(sharedSkillsPathAdmission20261130(row.path,{directory:true}),false,row.path);
+    assert.equal(verifySharedSkillBytes20261130(row.path,bytes),true);
+    const changed=Buffer.from(bytes);changed[0]^=1;
+    assert.throws(()=>verifySharedSkillBytes20261130(row.path,changed),/Changed shared skill Git blob/);
+    assert.throws(()=>verifySharedSkillBytes20261130(row.path,Buffer.concat([bytes,Buffer.from('x')])),/Changed shared skill size/);
+    assert.equal(isPublicDistributionTextV86(bytes.toString('utf8')),true,row.path);
+  }
+  for(const row of SHARED_SKILLS_GITLINKS_20261130){
+    assert.equal(isPublicDistributionPathV86(row.path,{directory:true}),true,row.path);
+    assert.equal(isPublicDistributionPathV86(row.path,{directory:true,built:true}),false,row.path);
+    assert.equal(isPublicDistributionPathV86(row.path+'/unreviewed.md'),false,row.path);
+  }
+  for(const path of ['.agents/skills/3dviz-pro-max/extra.md','.claude/skills/audio-design/extra.md','.ai-tools/upstream/unknown','.ai-tools/skill-unification/extra.md']){
+    assert.equal(isPublicDistributionPathV86(path),false,path);
+    assert.equal(isPublicDistributionPathV86(path,{directory:true}),false,path);
+  }
+  assert.equal(isPublicDistributionPathV86('scripts/public-shared-skills-admission-20261130.mjs'),true);
+  assert.equal(isPublicDistributionPathV86('scripts/public-shared-skills-admission-20261130.mjs',{built:true}),false);
 });
