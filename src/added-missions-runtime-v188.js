@@ -1,0 +1,537 @@
+// V188 — runtime layer of the missions added by bible §5.9-§5.10 (specs: src/added-missions-v188.js).
+// One generic layer, the architecture of the colony / station level layers: places on the template's
+// continuous lower deck (colony-multiroute or ship-interior-vertical), doors opened and lifts parked
+// at the floor (physical passage), the spawn as arrival, extraction at the dropship (round trip) or at
+// the mission's end point, one checkpoint per phase with its snapshot (resume), spawns outside the
+// 900 px safe zone with 4 s of grace, held interactions paused by a hit.
+// Mission-specific mechanics: variable gravity by landing (`story-moyeu`, scoped to that mission:
+// longer, slower jumps and slower walking, floating debris), unseen observation with sentry cones and
+// a detection meter (`story-recuperation`), drainage ditch or noisy fence (`story-route-depot`),
+// escort, defence of stalls, nest clearing. Every scenery element is a named Canvas primitive.
+import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
+import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
+import { currentLanguageV185 } from './i18n-v185.js';
+import { addedDepotExitV188, addedOutcomeRadioV188 } from './added-mission-outcomes-v188.js';
+import { ADDED_MISSION_RULES_V188 as R, addedMissionSpecV188, isAddedMissionV188, addedMissionResultRecordV188, addedGravityAtV188, stepDetectionV188 } from './added-missions-v188.js';
+
+const clone = value => JSON.parse(JSON.stringify(value));
+const centre = actor => actor.x + (actor.w || 0) / 2;
+const feet = actor => actor.y + (actor.h || 0);
+const lang = () => { try { return currentLanguageV185() === 'en' ? 'en' : 'fr'; } catch { return 'fr'; } };
+const tx = text => text?.[lang()] ?? '';
+const freshProgress = () => ({ done: [], values: {}, counts: {}, spotted: false, detection: 0, followers: [], stalls: [], holdProgress: {}, debris: [] });
+
+export function addedMissionPlacesV188(engine) {
+  const anchors = engine?.missionLevelRuntime?.anchors || {}, floorY = Math.round(anchors.spawn?.y ?? 636);
+  const surfaces = (engine?.platforms || []).filter(entry => Math.abs(entry.y - floorY) < 2 && entry.w > 0);
+  const x0 = surfaces.length ? Math.min(...surfaces.map(entry => entry.x)) + 40 : 95, x1 = surfaces.length ? Math.max(...surfaces.map(entry => entry.x + entry.w)) - 40 : 5005;
+  const drop = Math.round(anchors.spawn?.x ?? 180);
+  // A place never sits at a ladder foot (its climb prompt would take the interaction): moved to the nearest clear side.
+  const ladders = (engine?.ladders || []).map(entry => [entry.x - 90, entry.x + (entry.w || 0) + 90]);
+  const clear = x => { for (let pass = 0; pass < 4; pass++) { const hit = ladders.find(([a, b]) => x > a && x < b); if (!hit) break; x = x - hit[0] < hit[1] - x ? hit[0] : hit[1]; } return x; };
+  return Object.freeze({ floorY, x0, x1, drop, dropship: drop + 160, at: fraction => Math.round(clear(x0 + (x1 - x0) * fraction)) });
+}
+
+export function withAddedMissionsV188(Base) {
+  if (Base.addedMissionsV188) return Base;
+  return class AddedMissionsV188 extends Base {
+    static addedMissionsV188 = true;
+
+    start(options = {}) {
+      this.addedMissionV188 = null;
+      const spec = !options.editorProject ? addedMissionSpecV188(options.campaign) : null;
+      this.addedDepotExitV188 = null; this.addedDepotArrivalV188 = null;
+      const result = super.start(spec ? { ...options, hordeDirectorV132: false } : options);
+      if (!spec && !options.editorProject) this.applyAddedDepotExitV188(options);
+      if (!spec || !this.missionLevelRuntime || this.editorMode) return result;
+      const places = addedMissionPlacesV188(this);
+      const replay = Array.isArray(options.addedMissionsV188?.completed) && options.addedMissionsV188.completed.includes(spec.id);
+      this.addedMissionV188 = { schema: 188, id: spec.id, spec, places, replay, phase: 0, progress: freshProgress(), snapshot: null, checkpointId: null,
+        runtime: this.addedFreshRuntimeV188(), message: null, lastHitAt: -Infinity, degrade: 0 };
+      this.enemies = [];
+      if (this.mission?.objectives) this.mission.objectives.boss = true;
+      for (const event of this.missionLevelEvents?.values?.() || []) event.triggered = true;
+      for (const spawn of this.missionLevelSpawns?.values?.() || []) spawn.active = true;
+      for (const node of this.objectiveNodes || []) { node.active = true; node.hiddenV188 = true; }
+      for (const lift of this.lifts || []) { lift.y = places.floorY; lift.controlledV130 = false; lift.stateV130 = 'idle'; lift.dwellV130 = 0; }
+      for (const door of this.doors || []) Object.assign(door, { open: true, levelLocked: false, lockedBy: null });
+      if (this.vehicle?.active) { this.vehicle.active = false; this.vehicle.occupied = false; this.vehicle.deploymentStatus = 'added-mission-v188'; for (const actor of [this.player, this.coop]) if (actor) actor.inVehicle = false; }
+      this.placeAddedObjectiveV188();
+      const saved = this.lastResumeResult?.applied ? options.resumeState?.addedMissionV188 : null;
+      if (saved?.schema === 188 && saved.id === spec.id && Number.isInteger(saved.phase) && saved.progress) this.restoreAddedPhaseV188(saved, { reposition: true });
+      else { this.addedMissionV188.snapshot = { phase: 0, progress: clone(this.addedMissionV188.progress) }; this.enterAddedPhaseV188(); }
+      this.addedMessageV188(tx(spec.intro), 6);
+      return result;
+    }
+    /**
+     * Owner decision MD-1 (2026-11-29), outcome (a): « La route du dépôt » scouted one surface exit of Act IV
+     * (drain → cooling valve, fence → industrial ladder). It starts half done, in the live state and in the
+     * phase checkpoint (a retry or a resume keeps it), marked « REPÉRÉE » and announced by Harlow.
+     */
+    applyAddedDepotExitV188(options) {
+      const state = this.blackCocoonV121, exit = this.isBlackCocoonV121?.() ? addedDepotExitV188(options.narrativeArchiveSave) : null;
+      if (!state || !exit) return null;
+      this.addedDepotExitV188 = exit;
+      const preset = target => { if (target && !target.route && !(Number(target[exit.progressKey]) >= exit.preset)) target[exit.progressKey] = exit.preset; };
+      preset(state);
+      preset(this.blackCocoonCheckpointV121?.specialOperation?.blackCocoonV121);
+      this.placeAddedDepotArrivalV188(exit);
+      const radio = addedOutcomeRadioV188(options.narrativeArchiveSave, 'special-black-cocoon', lang());
+      if (radio && !state.surfaceReached) this.pushCaption?.('mission', radio);
+      this.onEvent?.({ type: 'added-outcome-applied-v188', outcome: 'depot-exit', campaignId: 'special-black-cocoon', route: exit.route, preset: exit.preset });
+      return exit;
+    }
+    /**
+     * Owner decision MD-4 (2026-11-29, answer B): the surface arrival point of Act IV also moves with the approach
+     * scouted on the depot road. Taken by its scouted route, the squad comes up by the drained ditch (drain: a culvert
+     * under the security block, drained by the cooling valve, and a ladder up to the ditch, x ≈ colony-security + 400)
+     * or by the head of the industrial ladder (fence: colony-e19). The other route keeps the original surface point.
+     * At the arrival: the 900 px safe zone (unalerted creatures within it go back down the tunnel, past 900 px), 4 s of
+     * grace for an alerted one, and the Black Cocoon surface checkpoint taken there (re-captured after the move).
+     * The extraction (Kappa) and Delta are unchanged. Values [PROPOSÉ].
+     */
+    placeAddedDepotArrivalV188(exit) {
+      const props = this.blackCocoonPropsV121, geometry = this.blackCocoonColonyGeometryV121;
+      if (!exit || !props?.surface || !geometry) return null;
+      // The arrival stands off the ladder head (past the 145 px reach of the surface check): reached on foot, never mid-climb.
+      const OFF_LADDER = 160, surface = props.surface, groundY = surface.groundY, ladders = geometry.ladders || [];
+      let arrival;
+      if (exit.approach === 'fence') {
+        const ladder = ladders.find(entry => entry.id === 'colony-e19');
+        if (!ladder) return null;
+        arrival = { kind: 'industrial-ladder', route: 'industrial', x: Math.round(ladder.x + OFF_LADDER), groundY: ladder.top ?? groundY, radius: 100, ladderId: ladder.id };
+      } else {
+        const tunnel = (geometry.platforms || []).find(entry => entry.id === 'bc121-continuous-tunnel');
+        if (!tunnel) return null;
+        const x = Math.round(surface.x - 80 + 400), culvert = { id: 'bc188-drained-culvert', x: tunnel.x + tunnel.w - 30, y: tunnel.y, w: x + 60 - (tunnel.x + tunnel.w - 30), h: tunnel.h,
+          zoneId: 'colony-utility', kind: 'route-bridge', floor: false, art: 'catwalk', addedDepotV188: true };
+        const ladder = { id: 'bc188-ditch-ladder', x, top: groundY, bottom: tunnel.y, w: 42, kind: 'ladder', fromNodeId: 'colony-security-low', toNodeId: 'colony-pad', addedDepotV188: true };
+        geometry.platforms = [...geometry.platforms.filter(entry => entry.id !== culvert.id), culvert];
+        geometry.ladders = [...geometry.ladders.filter(entry => entry.id !== ladder.id), ladder];
+        arrival = { kind: 'ditch', route: 'cooling', x: x + OFF_LADDER, ladderX: x, groundY, radius: 100, ladderId: ladder.id, culvert };
+      }
+      this.addedDepotArrivalV188 = { ...arrival, original: { x: surface.x, groundY: surface.groundY }, applied: Boolean(this.blackCocoonV121?.surfaceReached) };
+      this.syncBlackCocoonWorldV121();
+      return this.addedDepotArrivalV188;
+    }
+    syncBlackCocoonWorldV121() {
+      super.syncBlackCocoonWorldV121?.();
+      const arrival = this.addedDepotArrivalV188, state = this.blackCocoonV121, props = this.blackCocoonPropsV121;
+      if (!arrival || !state || !props?.surface) return;
+      // The ditch ladder answers once the cooling circuit is drained (the scouted valve opened), as e19 once restored.
+      if (!state.boarded && arrival.kind === 'ditch' && state.route !== 'cooling') this.ladders = (this.ladders || []).filter(entry => entry.id !== arrival.ladderId);
+      const scouted = state.route === arrival.route;
+      Object.assign(props.surface, scouted ? { x: arrival.x, groundY: arrival.groundY, arrivalV188: arrival.kind } : { ...arrival.original, arrivalV188: null });
+    }
+    /** MD-4: once, when the surface is reached by the scouted route: safe zone, grace and the checkpoint at the arrival. */
+    updateAddedDepotArrivalV188() {
+      const arrival = this.addedDepotArrivalV188, state = this.blackCocoonV121;
+      if (!arrival || arrival.applied || !state?.surfaceReached || this.mission?.state !== 'active') return null;
+      arrival.applied = true;
+      if (state.route !== arrival.route) return null;
+      const radius = 900, moved = [], held = [];
+      const tunnel = (this.platforms || []).find(entry => entry.id === 'bc121-continuous-tunnel');
+      for (const enemy of this.enemies || []) {
+        if (!enemy?.alive || enemy.isBoss || Math.abs(centre(enemy) - arrival.x) >= radius) continue;
+        if (enemy.alert) { held.push(enemy.id); continue; }
+        const x = Math.max((tunnel?.x ?? 520) + 20, arrival.x - radius - 40 - enemy.w / 2);
+        Object.assign(enemy, { x, y: (tunnel?.y ?? feet(enemy)) - enemy.h, vx: 0, vy: 0, spawnX: x, groundY: tunnel?.y ?? enemy.groundY });
+        this.initializeEnemyMissionNavigation?.(enemy);
+        moved.push(enemy.id);
+      }
+      this.insertionGraceV188 = { remaining: 4, total: 4, surfaceArrivalV188: true };
+      this.checkpoint = { id: 'insertion', x: this.player.x, y: this.player.y };
+      this.blackCocoonCheckpointV121 = this.captureBlackCocoonCheckpointV121?.() || this.blackCocoonCheckpointV121;
+      this.onEvent?.({ type: 'added-depot-arrival-v188', arrival: arrival.kind, x: arrival.x, moved, held });
+      return { moved, held };
+    }
+    addedFreshRuntimeV188() { return { phaseElapsed: 0, nextSpawnAt: null, spawned: 0, serial: 0, holding: null, sentryClock: 0, defence: null }; }
+    addedPhaseV188() { const m = this.addedMissionV188; return m ? m.spec.phases[m.phase] : null; }
+    addedMessageV188(text, seconds = 4) { if (this.addedMissionV188 && text) { this.addedMissionV188.message = { text, until: seconds }; this.pushCaption?.('mission', text); } }
+    placeAddedObjectiveV188() {
+      const m = this.addedMissionV188, p = m.places;
+      const x = m.spec.end === 'drop' ? p.dropship : m.spec.end === 'grille' ? p.at(.9) + 60 : p.at(.97);
+      if (this.objective) Object.assign(this.objective, { x: x - 34, y: p.floorY - 90 });
+    }
+    /** The steps of the current phase still to do, in order (a `choice` or `optional` step counts as one step). */
+    addedOpenStepV188() {
+      const m = this.addedMissionV188, ph = this.addedPhaseV188();
+      return ph?.steps.find(entry => !m.progress.done.includes(entry.key) && !(m.progress.values[entry.key])) || null;
+    }
+    enterAddedPhaseV188() {
+      const m = this.addedMissionV188, ph = this.addedPhaseV188(), p = m.places, pr = m.progress;
+      m.runtime = this.addedFreshRuntimeV188();
+      if (ph?.spawn) m.runtime.nextSpawnAt = ph.spawn.first;
+      for (const entry of ph?.steps || []) {
+        if (entry.kind === 'escort' && !pr.followers.some(f => f.step === entry.key))
+          for (let i = 0; i < entry.count; i++) pr.followers.push({ id: `${entry.key}-${i + 1}`, step: entry.key, row: i % 3, x: p.at(entry.at) - 30 + i * 30, state: 'follow' });
+        if (entry.kind === 'defend' && !pr.stalls.length) pr.stalls = entry.stalls.map((at, index) => ({ id: `stall-${index + 1}`, x: p.at(at), integrity: R.defence.integrity }));
+      }
+      if (ph?.debris && !pr.debris.length) pr.debris = Array.from({ length: 7 }, (_, i) => ({ x: p.at(.7 + i * .03), y: p.floorY - 120 - (i % 3) * 70, phase: i * .9 }));
+    }
+    addedCompleteStepV188(entry, value = null) {
+      const m = this.addedMissionV188, pr = m.progress;
+      if (value !== null) pr.values[entry.key] = value; else if (!pr.done.includes(entry.key)) pr.done.push(entry.key);
+      this.addedMessageV188(tx(entry.message), 5);
+      this.onEvent?.({ type: 'added-mission-step-v188', mission: m.id, step: entry.key, value });
+      if (!this.addedOpenStepV188()) this.advanceAddedPhaseV188();
+    }
+    advanceAddedPhaseV188() {
+      const m = this.addedMissionV188;
+      if (m.phase >= m.spec.phases.length - 1) { m.finished = true; if (this.mission?.objectives) this.mission.objectives.power = true; this.onEvent?.({ type: 'added-mission-ready-v188', mission: m.id }); return false; }
+      m.phase += 1; this.enterAddedPhaseV188();
+      m.snapshot = { phase: m.phase, progress: clone(m.progress) };
+      m.checkpointId = `${m.id}-${this.addedPhaseV188().id}`;
+      const x = Math.max(m.places.x0, Math.min(m.places.x1, centre(this.player || { x: m.places.drop, w: 0 })));
+      this.setCheckpoint?.(m.checkpointId, x - (this.player?.w || 44) / 2, m.places.floorY - (this.player?.h || 92));
+      this.onEvent?.({ type: 'added-mission-phase-v188', mission: m.id, phase: this.addedPhaseV188().id, checkpoint: m.checkpointId });
+      // A phase without steps (the way back) is finished as soon as it starts.
+      if (!this.addedPhaseV188().steps.length) { m.finished = true; if (this.mission?.objectives) this.mission.objectives.power = true; }
+      return true;
+    }
+    restoreAddedPhaseV188(saved, { reposition = false } = {}) {
+      const m = this.addedMissionV188;
+      m.phase = Math.max(0, Math.min(m.spec.phases.length - 1, saved.phase)); m.progress = { ...freshProgress(), ...clone(saved.progress) };
+      m.snapshot = { phase: m.phase, progress: clone(m.progress) };
+      this.enemies = (this.enemies || []).filter(enemy => !enemy.addedMissionV188);
+      this.enterAddedPhaseV188();
+      m.finished = Boolean(saved.finished) || (!this.addedPhaseV188().steps.length && m.phase > 0);
+      if (m.finished && this.mission?.objectives) this.mission.objectives.power = true;
+      m.checkpointId = saved.checkpoint || `${m.id}-${this.addedPhaseV188().id}`;
+      if (Number.isFinite(saved.x)) {
+        this.checkpoint = { id: m.checkpointId, x: saved.x, y: m.places.floorY - (this.player?.h || 92) };
+        if (reposition && this.player) Object.assign(this.player, { x: saved.x, y: this.checkpoint.y, vx: 0, vy: 0, depthZ: 0 });
+      }
+      return true;
+    }
+    captureResumeState() {
+      const state = super.captureResumeState(), m = this.addedMissionV188;
+      return m?.snapshot ? { ...state, addedMissionV188: { schema: 188, id: m.id, phase: m.snapshot.phase, progress: clone(m.snapshot.progress), checkpoint: m.checkpointId,
+        x: this.checkpoint?.id === m.checkpointId ? this.checkpoint.x : null, finished: Boolean(m.finished) } } : state;
+    }
+    restartFromCheckpoint() {
+      const restarted = super.restartFromCheckpoint(), m = this.addedMissionV188;
+      if (restarted && m?.snapshot) this.restoreAddedPhaseV188({ ...m.snapshot, checkpoint: m.checkpointId, x: this.checkpoint?.x });
+      return restarted;
+    }
+
+    // —— Gravity (story-moyeu only) ——
+    addedGravityV188(actor = this.player) {
+      const m = this.addedMissionV188;
+      if (!m?.spec.gravity || !actor) return 1;
+      return addedGravityAtV188(m.spec, (centre(actor) - m.places.x0) / Math.max(1, m.places.x1 - m.places.x0));
+    }
+    updatePlayer(player, delta, controls) {
+      const g = this.addedMissionV188 ? this.addedGravityV188(player) : 1;
+      if (!(g < 1) || !player) return super.updatePlayer(player, delta, controls);
+      const x0 = player.x, result = super.updatePlayer(player, delta, controls), dt = Math.max(0, Number(delta) || 0);
+      if (!player.grounded) { const lift = (1 - g) * R.gravity.standard * dt; player.vy -= lift; player.y -= lift * dt / 2; }
+      const speed = 1 - (1 - R.gravity.speedAtMinimum) * (1 - g) / (1 - R.gravity.minimum);
+      player.x = x0 + (player.x - x0) * speed;
+      return result;
+    }
+
+    update(delta) {
+      const m = this.addedMissionV188;
+      if (!m) { const result = super.update(delta); if (this.addedDepotArrivalV188) this.updateAddedDepotArrivalV188(); return result; }
+      const result = super.update(delta);
+      if (this.mission?.state !== 'active') return result;
+      const dt = Math.min(.1, Math.max(0, Number(delta) || 0)), pr = m.progress, ph = this.addedPhaseV188(), p = m.places;
+      m.runtime.phaseElapsed += dt;
+      if (m.message && (m.message.until -= dt) <= 0) m.message = null;
+      if (m.degrade > 0) m.degrade = Math.max(0, m.degrade - dt);
+      this.stepAddedHoldV188(dt);
+      const open = this.addedOpenStepV188();
+      // Reach, choice (walking on), escort, defend, clear.
+      if (open?.kind === 'reach' && this.player?.alive && centre(this.player) >= p.at(open.at)) this.addedCompleteStepV188(open);
+      // An optional step (the farm's seeds) is skipped by walking away from it: recorded as not done.
+      if (open?.optional && this.player?.alive && Math.abs(centre(this.player) - p.at(open.at)) > 400) {
+        pr.values[open.key] = 'skipped'; m.runtime.holding = null; this.onEvent?.({ type: 'added-mission-step-v188', mission: m.id, step: open.key, value: 'skipped' });
+        if (!this.addedOpenStepV188()) this.advanceAddedPhaseV188();
+      }
+      if (open?.kind === 'choice' && this.player?.alive && centre(this.player) >= p.at(open.beyond) && !m.runtime.patrol) {
+        m.runtime.patrol = true; this.addedMessageV188(tx({ fr: 'Patrouille de drones : la nettoyer, dans le bruit.', en: 'Drone patrol: clear it, in the noise.' }), 5);
+        for (let i = 0; i < open.patrol; i++) this.spawnAddedEnemyV188({ near: p.at(open.beyond) + 700 + i * 90, tag: 'patrol' });
+      }
+      if (open?.kind === 'choice' && m.runtime.patrol && !(this.enemies || []).some(enemy => enemy.alive && enemy.addedMissionV188?.tag === 'patrol')) this.addedCompleteStepV188(open, open.values.beyond);
+      if (open?.kind === 'clear') {
+        if (!m.runtime.cleared) { m.runtime.cleared = true; for (let i = 0; i < open.count; i++) this.spawnAddedEnemyV188({ near: p.at(open.at) + i * 80, tag: 'nest' }); }
+        else if (!(this.enemies || []).some(enemy => enemy.alive && enemy.addedMissionV188?.tag === 'nest') && centre(this.player) >= p.at(open.at) - 400) this.addedCompleteStepV188(open);
+      }
+      if (open?.kind === 'escort') this.updateAddedFollowersV188(dt, open);
+      if (open?.kind === 'defend') this.updateAddedDefenceV188(dt, open);
+      if (ph?.observation && !pr.spotted) this.updateAddedObservationV188(dt, ph);
+      if (m.phase > 0 && m.spec.phases[m.phase].id === 'withdraw' && pr.spotted) this.updateAddedUnderFireV188(dt);
+      // Spawns of the phase (with the insertion safe zone and the grace).
+      const spawn = ph?.spawn;
+      if (spawn && m.runtime.nextSpawnAt !== null && (!spawn.whileHolding || (m.runtime.holding && !m.runtime.holding.paused)) && m.runtime.phaseElapsed >= m.runtime.nextSpawnAt) {
+        if ((this.enemies || []).filter(enemy => enemy.alive && enemy.addedMissionV188).length < spawn.max) this.spawnAddedEnemyV188({});
+        m.runtime.nextSpawnAt = m.runtime.phaseElapsed + (this.authoredSpawnIntervalV188?.(spawn.every, false) ?? spawn.every);
+      }
+      for (const entry of pr.debris) entry.phase += dt;
+      return result;
+    }
+    stepAddedHoldV188(dt) {
+      const m = this.addedMissionV188, holding = m.runtime.holding;
+      if (!holding) return;
+      const entry = this.addedPhaseV188()?.steps.find(item => item.key === holding.key), p = m.places;
+      if (!entry) { m.runtime.holding = null; return; }
+      const inReach = this.player?.alive && Math.abs(centre(this.player) - p.at(entry.at)) <= R.reach + 10 && Math.abs(feet(this.player) - p.floorY) < 40;
+      const held = this.keys?.has('KeyE'), sinceHit = (this.mission?.elapsed || 0) - m.lastHitAt;
+      holding.paused = !held || !inReach || sinceHit < R.damagePause || (entry.kind === 'observe' && m.progress.spotted);
+      if (!held && !inReach) { m.runtime.holding = null; return; }
+      if (holding.paused) return;
+      const value = (m.progress.holdProgress[entry.key] || 0) + dt / (entry.seconds || 1);
+      m.progress.holdProgress[entry.key] = Math.min(1, value);
+      if (entry.noisy && (m.runtime.noiseClock = (m.runtime.noiseClock || 0) + dt) >= 1) { m.runtime.noiseClock = 0; this.emitEnemyNoiseV130?.({ x: p.at(entry.at) - 20, y: p.floorY - 80, w: 40, h: 80 }, 1100, 'added-mission'); }
+      if (value < 1) return;
+      m.runtime.holding = null;
+      if (entry.degrade) m.degrade = 2.5;
+      if (entry.kind === 'choice') {
+        Object.assign(this.player, { x: p.at(entry.exitAt) - this.player.w / 2, vx: 0 });
+        this.addedCompleteStepV188(entry, entry.values.hold);
+      } else this.addedCompleteStepV188(entry);
+    }
+    spawnAddedEnemyV188({ near = null, tag = 'phase' } = {}) {
+      const m = this.addedMissionV188, runtime = m.runtime, p = m.places;
+      if (this.authoredSpawnAllowedV188?.(false) === false) return null;
+      const marines = [this.player, this.coopEnabled ? this.coop : null].filter(actor => actor?.alive).map(actor => ({ x: centre(actor) }));
+      let x = Number.isFinite(near) && marines.every(entry => Math.abs(entry.x - near) >= R.safeZonePx) ? near : null;
+      if (x === null) x = colonySpawnXV188({ marines, side: runtime.spawned % 2 ? 'west' : 'east', deck: { x0: p.x0, x1: p.x1 }, offset: (runtime.spawned % 3) * 60 });
+      if (!Number.isFinite(x)) return null;
+      const catalog = this.v52EnemyCatalog?.length ? this.v52EnemyCatalog : this.objectiveEnemyCatalog || [];
+      const source = catalog.find(entry => entry.id === 'enemy-004-drone-big-chap') || catalog.find(entry => entry.caste !== 'royal' && entry.biology === 'xenomorph')
+        || { id: 'enemy-004-drone-big-chap', name: 'Drone', biology: 'xenomorph', health: 80, damage: 12, speed: 1.2 };
+      const enemy = this.createEnemy(source, 2600 + (runtime.serial = (runtime.serial || 0) + 1) + m.phase * 100, x, p.floorY, { boss: false, keyCarrier: false });
+      Object.assign(enemy, { alert: false, depthZ: 0, addedGraceV188: R.graceSeconds, addedMissionV188: { phase: this.addedPhaseV188()?.id, tag } });
+      this.initializeEnemyMissionNavigation?.(enemy);
+      this.enemies.push(enemy);
+      runtime.spawned += 1;
+      this.onEvent?.({ type: 'added-mission-spawn-v188', mission: m.id, enemyId: enemy.id, x: Math.round(x), tag });
+      return enemy;
+    }
+    updateAddedFollowersV188(dt, entry) {
+      const m = this.addedMissionV188, pr = m.progress, p = m.places, actor = this.player;
+      const mine = pr.followers.filter(f => f.step === entry.key);
+      for (const [index, f] of mine.filter(item => item.state === 'follow').entries()) {
+        const taker = (this.enemies || []).find(enemy => enemy.alive && !(enemy.addedGraceV188 > 0) && Math.abs(centre(enemy) - f.x) <= R.takeReach && Math.abs(feet(enemy) - p.floorY) < 60);
+        if (taker) { f.state = 'lost'; taker.staggerClock = Math.max(taker.staggerClock || 0, 2); this.addedMessageV188(tx({ fr: 'Quelqu’un est emporté dans le noir.', en: 'Someone is dragged into the dark.' }), 3); continue; }
+        if (Math.abs(f.x - p.dropship) <= R.homeRadius) { f.state = 'aboard'; continue; }
+        if (actor?.alive && Math.abs(centre(actor) - f.x) < 460) {
+          const goal = centre(actor) + (actor.facing >= 0 ? -1 : 1) * R.followGap * (index + 1), move = Math.sign(goal - f.x) * Math.min(Math.abs(goal - f.x), R.walkSpeed * dt);
+          if (Math.abs(goal - f.x) > 6) { f.x += move; f.moving = true; f.facing = Math.sign(move) || 1; } else f.moving = false;
+        }
+      }
+      if (mine.every(f => f.state !== 'follow')) { pr.counts[entry.key] = mine.filter(f => f.state === 'aboard').length; this.addedCompleteStepV188(entry); }
+    }
+    updateAddedDefenceV188(dt, entry) {
+      const m = this.addedMissionV188, pr = m.progress;
+      m.runtime.defence ||= { remaining: entry.seconds };
+      const d = m.runtime.defence;
+      d.remaining = Math.max(0, d.remaining - dt);
+      for (const stall of pr.stalls) {
+        if (stall.integrity <= 0) continue;
+        const clawing = (this.enemies || []).filter(enemy => enemy.alive && !(enemy.addedGraceV188 > 0) && Math.abs(centre(enemy) - stall.x) < 60).length;
+        if (clawing) { stall.integrity = Math.max(0, stall.integrity - clawing * R.defence.clawPerSecond * dt); if (stall.integrity <= 0) this.addedMessageV188(tx({ fr: 'Un étal tombe.', en: 'A stall falls.' }), 3); }
+      }
+      if (d.remaining <= 0) { pr.counts[entry.key] = pr.stalls.filter(stall => stall.integrity > 0).length; this.addedCompleteStepV188(entry); }
+    }
+    /** Sentries sweep their cone; being inside a cone raises the meter (less when crouched); 100 = spotted. */
+    addedSentriesV188(ph) {
+      const m = this.addedMissionV188, p = m.places, t = m.runtime.phaseElapsed;
+      return ph.observation.sentries.map((entry, index) => {
+        const base = p.at(entry.at), swing = (p.at(entry.at + entry.span) - base) * Math.sin(t / (5 + index));
+        const facing = Math.cos(t / (3.2 + index * .7)) >= 0 ? 1 : -1;
+        return { x: base + swing, facing };
+      });
+    }
+    updateAddedObservationV188(dt, ph) {
+      const m = this.addedMissionV188, pr = m.progress, actor = this.player;
+      if (!actor?.alive) return;
+      const x = centre(actor), inCone = this.addedSentriesV188(ph).some(s => (x - s.x) * s.facing > 0 && Math.abs(x - s.x) <= R.observation.coneRange);
+      const step = stepDetectionV188(pr.detection, { inCone, crouched: Boolean(actor.crouching), dt });
+      pr.detection = step.value;
+      if (step.spotted) {
+        pr.spotted = true; m.runtime.holding = null;
+        this.addedMessageV188(tx({ fr: 'Repéré ! L’observation est finie : repli au dropship, sous le feu.', en: 'Spotted! The observation is over: fall back to the dropship, under fire.' }), 6);
+        this.onEvent?.({ type: 'added-mission-spotted-v188', mission: m.id });
+        // The observation ends: the targets left undone are lost; the withdrawal phase begins.
+        while (this.addedPhaseV188()?.observation) if (!this.advanceAddedPhaseV188()) break;
+      }
+    }
+    updateAddedUnderFireV188(dt) {
+      const m = this.addedMissionV188, p = m.places, actor = this.player;
+      if (!actor?.alive) return;
+      const nearest = Math.min(...(addedMissionSpecV188(m.id).phases.find(entry => entry.observation)?.observation.commandos || [1]).map(at => Math.abs(p.at(at) - centre(actor))));
+      if (nearest > R.observation.fireRange) return;
+      m.runtime.fireClock = (m.runtime.fireClock || 0) + dt;
+      if (m.runtime.fireClock >= .5) { m.runtime.fireClock = 0; this.damagePlayer(actor, R.observation.fireDamagePerSecond / 2, { source: 'company-fire-v188' }); }
+    }
+    updateEnemy(enemy, delta) {
+      if (enemy?.addedGraceV188 > 0) { enemy.addedGraceV188 = Math.max(0, enemy.addedGraceV188 - Math.max(0, Number(delta) || 0)); enemy.vx = 0; return; }
+      return super.updateEnemy(enemy, delta);
+    }
+    damagePlayer(actor, amount, options = {}) {
+      const before = actor ? (Number(actor.health) || 0) + (Number(actor.armor) || 0) : 0, result = super.damagePlayer(actor, amount, options);
+      if (this.addedMissionV188 && actor && (Number(actor.health) || 0) + (Number(actor.armor) || 0) < before) this.addedMissionV188.lastHitAt = this.mission?.elapsed || 0;
+      return result;
+    }
+
+    // —— Interaction ——
+    addedCandidatesV188(actor) {
+      const m = this.addedMissionV188;
+      if (!m || !actor?.alive || actor.downed || this.mission?.state !== 'active') return [];
+      const ph = this.addedPhaseV188(), p = m.places, list = [];
+      const steps = (ph?.steps || []).filter(entry => !m.progress.done.includes(entry.key) && !m.progress.values[entry.key] && ['inspect', 'hold', 'observe', 'choice'].includes(entry.kind));
+      const open = this.addedOpenStepV188();
+      for (const entry of steps) {
+        if (entry !== open) continue;
+        const x = p.at(entry.at);
+        if (Math.abs(centre(actor) - x) > R.reach || Math.abs(feet(actor) - p.floorY) >= 40) continue;
+        const progress = Math.round((m.progress.holdProgress[entry.key] || 0) * 100), holding = m.runtime.holding?.key === entry.key;
+        const prompt = entry.kind === 'inspect' ? tx(entry.label) : `${tx(entry.label)} · ${holding && m.runtime.holding.paused ? (lang() === 'en' ? 'INTERRUPTED ' : 'INTERROMPU ') : ''}${progress} %`;
+        list.push({ kind: 'added-mission-v188', category: 'action', key: entry.key, target: { x: x - 20, y: p.floorY - 60, w: 40, h: 60 }, distance: Math.abs(centre(actor) - x), prompt, hold: entry.kind !== 'inspect' });
+      }
+      return list;
+    }
+    interactionCandidatesV188(actor = this.player) {
+      const list = super.interactionCandidatesV188(actor);
+      if (!this.addedMissionV188) return list;
+      return [...this.addedCandidatesV188(actor).sort((a, b) => a.distance - b.distance), ...list.filter(entry => !(entry.kind === 'power' || entry.kind === 'objective-hold-v188'))];
+    }
+    interact(actor = this.player) {
+      const choice = this.addedMissionV188 && this.mission?.state === 'active' ? this.selectInteractionTargetV188?.(actor) : null;
+      if (choice?.kind !== 'added-mission-v188') return super.interact(actor);
+      const m = this.addedMissionV188, entry = this.addedPhaseV188().steps.find(item => item.key === choice.key);
+      this.setInteractionAnimation?.(actor, 'control-use', .6); this.audio?.ui?.();
+      if (entry.kind === 'inspect') { this.addedCompleteStepV188(entry); return true; }
+      m.runtime.holding = { key: entry.key, paused: false };
+      return true;
+    }
+    getInteractionPrompt(actor = this.player) {
+      const choice = this.addedMissionV188 && actor?.alive ? this.selectInteractionTargetV188?.(actor) : null;
+      return choice?.kind === 'added-mission-v188' ? choice.prompt : super.getInteractionPrompt(actor);
+    }
+    addedMissingV188() {
+      const m = this.addedMissionV188;
+      if (!m) return '';
+      if (m.finished) return m.progress.followers.some(f => f.state === 'follow') ? (lang() === 'en' ? 'PEOPLE NOT ABOARD YET' : 'PERSONNES PAS ENCORE À BORD') : '';
+      return tx(this.addedPhaseV188().label).toUpperCase();
+    }
+    // Like the convoy and relay layers, the mission's own steps replace the template objective's requirements.
+    missingObjectiveRequirement(options) { return this.addedMissionV188 ? this.addedMissingV188() : super.missingObjectiveRequirement(options); }
+    missingExtractionRequirement() { return this.addedMissionV188 ? this.addedMissingV188() : super.missingExtractionRequirement(); }
+    admitNativeTerminalInteractionV156(actor, target) {
+      if (this.addedMissionV188 && target && target === this.powerNode) return false;
+      return super.admitNativeTerminalInteractionV156 ? super.admitNativeTerminalInteractionV156(actor, target) : true;
+    }
+    phaseLabel() { const m = this.addedMissionV188; return m ? tx(this.addedPhaseV188().label).toUpperCase() : super.phaseLabel(); }
+    objectivePanelContentV188(language) {
+      const m = this.addedMissionV188;
+      if (!m) return super.objectivePanelContentV188?.(language) || null;
+      const l = language === 'en' ? 'en' : 'fr';
+      return { steps: m.spec.phases.map((entry, index) => ({ key: entry.id, label: entry.label[l], done: index < m.phase || (index === m.phase && Boolean(m.finished)) })) };
+    }
+    addedMissionResultV188() {
+      const m = this.addedMissionV188;
+      if (!m) return null;
+      return Object.freeze({ campaignId: m.id, replay: m.replay, phase: this.addedPhaseV188().id, finished: Boolean(m.finished), record: addedMissionResultRecordV188(m.id, m.progress) });
+    }
+    addedHudLinesV188() {
+      const m = this.addedMissionV188, pr = m.progress, ph = this.addedPhaseV188(), en = lang() === 'en', lines = [];
+      if (m.spec.gravity) lines.push(`${en ? 'GRAVITY' : 'GRAVITÉ'} ${Math.round(this.addedGravityV188() * 100)} %`);
+      if (ph?.observation && !pr.spotted) lines.push(`${en ? 'DETECTION' : 'DÉTECTION'} ${Math.round(pr.detection)} %${this.player?.crouching ? '' : en ? ' · CROUCH (S)' : ' · S'.replace(' · S', ' · ACCROUPI (S)')}`);
+      const defence = m.runtime.defence;
+      if (defence) lines.push(`${en ? 'POWER BACK IN' : 'COURANT DANS'} ${Math.ceil(defence.remaining)} s · ${en ? 'STALLS' : 'ÉTALS'} ${pr.stalls.filter(s => s.integrity > 0).length}/${pr.stalls.length}`);
+      const followers = pr.followers.filter(f => f.state !== 'lost');
+      if (pr.followers.length) lines.push(`${en ? 'ABOARD' : 'À BORD'} ${pr.followers.filter(f => f.state === 'aboard').length}/${followers.length}`);
+      if (ph?.debris) lines.push(en ? 'TRACKER: CONTACTS EVERYWHERE (DEBRIS)' : 'DÉTECTEUR : CONTACTS PARTOUT (DÉBRIS)');
+      if (!lines.length) lines.push(this.addedMissingV188() || (en ? 'EXTRACTION AVAILABLE' : 'EXTRACTION DISPONIBLE'));
+      return lines;
+    }
+    objectiveProgressText() { return this.addedMissionV188 ? this.addedHudLinesV188()[0] : super.objectiveProgressText(); }
+    getSnapshot() {
+      const snapshot = super.getSnapshot(), m = this.addedMissionV188;
+      return m ? { ...snapshot, addedMissionV188: { id: m.id, phase: this.addedPhaseV188().id, finished: Boolean(m.finished), checkpoint: m.checkpointId, gravity: this.addedGravityV188(),
+        progress: clone({ ...m.progress, holdProgress: undefined }), missing: this.addedMissingV188() } } : snapshot;
+    }
+    /** Slots added-mission-<id>-<step> (markers), -stall, -commando, -sentry, -debris, -follower: Canvas primitives, art to create. */
+    drawForgeNpcsV158(ctx) {
+      super.drawForgeNpcsV158?.(ctx);
+      const exit = this.addedDepotExitV188, bc = this.blackCocoonV121;
+      if (exit && ctx && bc?.relayContact && !bc.surfaceReached && this.blackCocoonPropsV121?.[exit.prop]) {
+        const prop = this.blackCocoonPropsV121[exit.prop];
+        ctx.save(); ctx.textAlign = 'center'; ctx.font = '700 11px monospace'; ctx.fillStyle = '#e9d07a';
+        ctx.fillText(lang() === 'en' ? 'SCOUTED · HALF DONE' : 'REPÉRÉE · À MOITIÉ PRÊTE', prop.x, prop.groundY - prop.h - 14);
+        ctx.strokeStyle = '#e9d07a'; ctx.setLineDash([6, 4]); ctx.strokeRect(prop.x - prop.w / 2 - 6, prop.groundY - prop.h - 6, prop.w + 12, prop.h + 6); ctx.restore();
+      }
+      const arrival = this.addedDepotArrivalV188;
+      if (arrival && ctx && bc && !bc.boarded) drawAddedDepotArrivalV188(ctx, arrival, { drained: bc.route === 'cooling', english: lang() === 'en' });
+      const m = this.addedMissionV188;
+      if (!m || !ctx) return;
+      const p = m.places, pr = m.progress, y = p.floorY, ph = this.addedPhaseV188();
+      ctx.save();
+      try {
+        for (const [phaseIndex, entry] of m.spec.phases.entries()) for (const item of entry.steps) {
+          if (!['inspect', 'hold', 'observe', 'choice', 'clear'].includes(item.kind)) continue;
+          const x = p.at(item.at), doneStep = pr.done.includes(item.key) || pr.values[item.key];
+          ctx.globalAlpha = phaseIndex === m.phase ? 1 : .45;
+          ctx.fillStyle = doneStep ? '#3e4a40' : item.kind === 'choice' ? '#3a2f22' : '#55605a'; ctx.fillRect(x - 24, y - 54, 48, 54);
+          ctx.fillStyle = doneStep ? '#5fd18b' : '#d8c27a'; ctx.fillRect(x - 6, y - 48, 12, 6);
+        }
+        ctx.globalAlpha = 1;
+        if (m.runtime.holding && !m.runtime.holding.paused) { const item = ph.steps.find(s => s.key === m.runtime.holding.key); if (item) drawWeldSparksV188(ctx, p.at(item.at), y - 40, this.mission?.elapsed || 0, .5); }
+        for (const stall of pr.stalls) { ctx.fillStyle = stall.integrity > 0 ? '#7a5b34' : '#2a2420'; ctx.fillRect(stall.x - 40, y - 46, 80, 46); ctx.fillStyle = '#c9a54a'; ctx.fillRect(stall.x - 40, y - 52, 80 * stall.integrity / R.defence.integrity, 4); }
+        for (const f of pr.followers) if (f.state === 'follow') drawColonyCivilianV188(ctx, { x: f.x, feetY: y, row: f.row, pose: f.moving ? 'walk' : 'idle', facing: f.facing || 1 });
+        if (ph?.observation || m.spec.phases.some(entry => entry.observation) && m.phase >= m.spec.phases.findIndex(entry => entry.observation)) {
+          const obs = m.spec.phases.find(entry => entry.observation);
+          ctx.fillStyle = '#2b3138'; ctx.fillRect(p.at(.62) - 90, y - 150, 360, 110); // company transport (primitive)
+          ctx.fillStyle = '#c8ccd2'; for (const at of obs.observation.commandos) ctx.fillRect(p.at(at) - 10, y - 88, 20, 88);
+          if (ph?.observation) for (const s of this.addedSentriesV188(ph)) {
+            ctx.fillStyle = '#e8eef4'; ctx.fillRect(s.x - 11, y - 92, 22, 92);
+            ctx.fillStyle = 'rgba(255,220,140,.12)'; ctx.beginPath(); ctx.moveTo(s.x, y - 70); ctx.lineTo(s.x + s.facing * R.observation.coneRange, y - 150); ctx.lineTo(s.x + s.facing * R.observation.coneRange, y); ctx.closePath(); ctx.fill();
+          }
+        }
+        for (const d of pr.debris) { ctx.fillStyle = '#6d726e'; ctx.fillRect(d.x + Math.sin(d.phase) * 18, d.y + Math.cos(d.phase * .7) * 24, 18, 10); }
+      } finally { ctx.restore(); }
+    }
+    drawHud(ctx) {
+      super.drawHud(ctx);
+      const m = this.addedMissionV188;
+      if (!m || !ctx || this.mission?.state !== 'active') return;
+      ctx.save();
+      try {
+        ctx.textAlign = 'center'; ctx.font = '700 12px monospace'; ctx.fillStyle = '#e2d6a8';
+        this.addedHudLinesV188().slice(1).forEach((line, index) => ctx.fillText(line, 640, 190 + index * 16));
+        if (m.degrade > 0) { ctx.globalAlpha = Math.min(.8, m.degrade / 2.5); for (let i = 0; i < 40; i++) { ctx.fillStyle = i % 2 ? '#d8d8d8' : '#202020'; ctx.fillRect(0, (i * 37 + Math.floor((this.mission?.elapsed || 0) * 400)) % 720, 1280, 3); } ctx.globalAlpha = 1; }
+        if (m.message) { ctx.font = '14px sans-serif'; ctx.fillStyle = 'rgba(4,12,9,.82)'; ctx.fillRect(140, 600, 1000, 28); ctx.fillStyle = '#d8e6d8'; ctx.fillText(m.message.text, 640, 619); }
+      } finally { ctx.restore(); }
+    }
+  };
+}
+export { isAddedMissionV188 };
+
+/** MD-4 slot `added-depot-arrival-<kind>` (Canvas primitives, no image): the drained culvert, its ladder and the ditch
+ * (drain), or the « TÊTE D’ÉCHELLE » plate at the head of the industrial ladder (fence). World coordinates. */
+export function drawAddedDepotArrivalV188(ctx, arrival, { drained = false, english = false } = {}) {
+  if (!ctx?.save || !arrival) return false;
+  ctx.save();
+  try {
+    ctx.font = '700 10px monospace'; ctx.textAlign = 'center';
+    if (arrival.kind === 'ditch') {
+      const c = arrival.culvert, x = arrival.ladderX ?? arrival.x - 160, top = arrival.groundY, bottom = c ? c.y : top + 100;
+      if (c) { ctx.fillStyle = '#1a1f1d'; ctx.fillRect(c.x, c.y - 46, c.w, 46); ctx.fillStyle = drained ? '#2c3430' : '#22323a'; ctx.fillRect(c.x, c.y - 10, c.w, 10);
+        ctx.strokeStyle = '#4a5550'; ctx.lineWidth = 2; for (let rx = c.x + 30; rx < c.x + c.w; rx += 60) { ctx.beginPath(); ctx.moveTo(rx, c.y - 46); ctx.lineTo(rx, c.y); ctx.stroke(); } }
+      ctx.fillStyle = '#121615'; ctx.fillRect(x - 46, top - 6, 92, 10); // the ditch cut into the surface
+      ctx.strokeStyle = '#7a8178'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x - 16, top); ctx.lineTo(x - 16, bottom); ctx.moveTo(x + 16, top); ctx.lineTo(x + 16, bottom); ctx.stroke();
+      ctx.lineWidth = 2; for (let ry = top + 12; ry < bottom; ry += 20) { ctx.beginPath(); ctx.moveTo(x - 16, ry); ctx.lineTo(x + 16, ry); ctx.stroke(); }
+      ctx.fillStyle = drained ? '#9fd18b' : '#d8c27a';
+      ctx.fillText(english ? (drained ? 'DRAINAGE DITCH · DRAINED' : 'DRAINAGE DITCH · FLOODED') : (drained ? 'FOSSÉ DE DRAINAGE · VIDÉ' : 'FOSSÉ DE DRAINAGE · EN EAU'), x, top - 14);
+    } else {
+      ctx.fillStyle = '#2a2f2b'; ctx.fillRect(arrival.x - 40, arrival.groundY - 30, 80, 16);
+      ctx.fillStyle = '#d8c27a'; ctx.fillText(english ? 'LADDER HEAD' : 'TÊTE D’ÉCHELLE', arrival.x, arrival.groundY - 18);
+    }
+    return true;
+  } catch { return false; } finally { ctx.restore(); }
+}

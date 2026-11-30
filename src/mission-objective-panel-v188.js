@@ -61,7 +61,7 @@ const ORDER = ['power', 'route', 'boss', 'archive', 'extract'];
 
 /** Pure: the lines shown by the panel. A step already true at start (absent
  * from this map) is not listed, so the player only sees real tasks. */
-export function buildObjectivePanelV188({ campaignObjective = '', objectives = null, initial = null, register = 'tension', language = 'fr', steps: authored = null } = {}) {
+export function buildObjectivePanelV188({ campaignObjective = '', objectives = null, initial = null, register = 'tension', language = 'fr', steps: authored = null, resources = '' } = {}) {
   const text = LABELS[language === 'en' ? 'en' : 'fr'], profile = missionRegisterProfileV188(register);
   // A mission with its own steps (QZ-18 investigation) lists them in its order and words.
   const steps = Array.isArray(authored) ? authored.map(step => Object.freeze({ key: String(step.key), label: String(step.label), done: Boolean(step.done) }))
@@ -70,7 +70,7 @@ export function buildObjectivePanelV188({ campaignObjective = '', objectives = n
   const saveMode = profile.save.free ? 'free' : profile.save.terminal ? 'terminal' : 'checkpoint';
   const registerLabel = language === 'en' ? REGISTER_EN[profile.id] : profile.label;
   return Object.freeze({ title: text.title, campaignObjective: campaignObjectiveLabelV188(campaignObjective, language), steps: Object.freeze(steps),
-    footer: `${text.register} : ${registerLabel} · ${text.save[saveMode]}`, hint: text.hint });
+    footer: `${text.register} : ${registerLabel} · ${text.save[saveMode]}`, resources: String(resources || ''), hint: text.hint });
 }
 
 function wrap(ctx, text, width) {
@@ -85,7 +85,7 @@ function wrap(ctx, text, width) {
 export function drawObjectivePanelV188(ctx, model, { x = 340, y = 400, width = 600 } = {}) {
   if (!ctx || !model) return;
   ctx.save(); ctx.textAlign = 'left';
-  const body = wrap(ctx, model.campaignObjective, width - 32), height = 64 + body.length * 20 + model.steps.length * 22;
+  const body = wrap(ctx, model.campaignObjective, width - 32), height = 64 + body.length * 20 + model.steps.length * 22 + (model.resources ? 18 : 0);
   ctx.fillStyle = 'rgba(4, 12, 9, .9)'; ctx.fillRect(x, y, width, height);
   ctx.strokeStyle = 'rgba(131, 213, 161, .55)'; ctx.strokeRect(x + .5, y + .5, width - 1, height - 1);
   ctx.fillStyle = '#83d5a1'; ctx.font = '700 14px monospace'; ctx.fillText(model.title, x + 16, y + 22);
@@ -97,6 +97,8 @@ export function drawObjectivePanelV188(ctx, model, { x = 340, y = 400, width = 6
     ctx.fillText(`${step.done ? '■' : '□'} ${step.label}`, x + 16, row + 4); row += 22;
   }
   ctx.fillStyle = '#9fb5a6'; ctx.font = '12px monospace'; ctx.fillText(model.footer, x + 16, row + 6);
+  // Register resource rule (bible §0.3): what the register does to the ammunition found, never a hidden rule.
+  if (model.resources) ctx.fillText(model.resources, x + 16, row + 24);
   ctx.restore();
 }
 
@@ -123,7 +125,8 @@ export function withMissionObjectivePanelV188(Base) {
       let language = 'fr'; try { language = currentLanguageV185(); } catch {}
       const authored = this.objectivePanelContentV188?.(language) || null;
       return buildObjectivePanelV188({ campaignObjective: authored?.campaignObjective || this.missionPlan?.campaign?.objective || this.campaign?.objective || '',
-        objectives: this.mission?.objectives, initial: this.initialObjectivesV188, register: this.missionRegisterV188, language, steps: authored?.steps || null });
+        objectives: this.mission?.objectives, initial: this.initialObjectivesV188, register: this.missionRegisterV188, language, steps: authored?.steps || null,
+        resources: this.registerResourceLineV188?.(language) || '' });
     }
     update(delta) {
       if (this.objectivePeekV188 > 0 && Number.isFinite(delta)) this.objectivePeekV188 = Math.max(0, this.objectivePeekV188 - delta);

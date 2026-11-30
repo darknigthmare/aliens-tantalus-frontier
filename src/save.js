@@ -1,7 +1,9 @@
 import { normalizeSeenWorldIdsV188 } from './insertion-cinematic-v188.js';
 import { createColonyV188, normalizeColonyV188 } from './colony-reconstruction-v188.js';
 import { createColonyMissionsV188, normalizeColonyMissionsV188 } from './colony-missions-v188.js';
-import { createTravelMessagesV188, normalizeTravelMessagesV188 } from './travel-messages-v188.js';
+import { createTravelMessagesV188, normalizeTravelMessagesV188, COCYTE_WORLD_ID_V188 } from './travel-messages-v188.js';
+// V188 spec 015: the interstellar voyage (confirmed jump, transit, ship log, arrival summary); additive field.
+import { createVoyageV188, normalizeVoyageV188 } from './voyage-v188.js';
 import { createStationV188, normalizeStationV188 } from './station-asphodele-v188.js';
 import { createSideCampaignsV188, normalizeSideCampaignsV188 } from './side-campaign-queens-v188.js';
 import { createCrewQuestsV188, normalizeCrewQuestsV188 } from './crew-quests-v188.js';
@@ -11,9 +13,12 @@ import { cheyenneFuelSavingV188 } from './asphodele-economy-v188.js';
 import { normalizeHubDepthV188 } from './hub-depth-rooms-v188.js';
 import { createReactiveLinesV188, normalizeReactiveLinesV188 } from './reactive-lines-v188.js';
 import { normalizeColorblindV188, normalizeTextScaleV188, normalizeKeyBindingsV188, defaultKeyBindingsV188 } from './accessibility-v188.js';
-import { spareCrewMemberV188, normalizeOriginV188, normalizeCustomDifficultyV188, DEFAULT_CUSTOM_DIFFICULTY_V188 } from './run-options-v188.js';
+import { spareCrewMemberV188, normalizeOriginV188, normalizeCustomDifficultyV188, DEFAULT_CUSTOM_DIFFICULTY_V188,
+  crewConvalescingV188, crewConvalescenceDayV188, releaseConvalescentCrewV188, restoreStoryCrewCombatDeathsV188,
+  normalizeStoryCrewRestoredV188, GRAVE_WOUND_CONVALESCENCE_DAYS_V188 } from './run-options-v188.js';
 import { createStoryCampaignV188, normalizeStoryCampaignV188 } from './story-campaign-v188.js';
 import { COSTUMES, CREW, RELEASE, VEHICLES, WORLDS, CAMPAIGNS, WEAPONS, EQUIPMENT } from './content.js';
+import { WEAPON_FINISH_PRICE_BONUS_V188 } from './content-core-v50.js';
 import { createArbiterCampaignProgressV190, normalizeArbiterCampaignProgressV190, getArbiterMissionV190,
   arbiterCampaignAccessV190, validateArbiterCompletionV190, recordArbiterCampaignReturnV190 } from './xeno-arbiter-campaign-v190.js';
 import { normalizeCrewConversationMemoryV135 } from './crew-conversation-memory-v135.js';
@@ -375,7 +380,9 @@ export function createDefaultSave(profile = 1) {
       alerts: [],
       diplomacyWindows: {},
       jumpV116: null,
-      shipWorldIdV116: WORLDS[0].id,
+      // Owner decision 2026-11-28 (V-1): a new game starts in orbit above Cocyte, where the story opens.
+      // Additive: an older save keeps its own orbit (migrateSave reads it, or its worldId).
+      shipWorldIdV116: WORLDS.some(world => world.id === COCYTE_WORLD_ID_V188) ? COCYTE_WORLD_ID_V188 : WORLDS[0].id,
       resources: { credits: 3200, alloy: 80, fuel: 64, medical: 22, research: 0, pathogen: 0 }
     },
     strategy: createStrategyState(),
@@ -389,6 +396,7 @@ export function createDefaultSave(profile = 1) {
     colonyV188: createColonyV188(),
     colonyMissionsV188: createColonyMissionsV188(),
     travelMessagesV188: createTravelMessagesV188(),
+    voyageV188: createVoyageV188(),
     stationV188: createStationV188(),
     sideCampaignsV188: createSideCampaignsV188(),
     crewQuestsV188: createCrewQuestsV188(),
@@ -404,6 +412,8 @@ export function createDefaultSave(profile = 1) {
     shipPortV1: createShipPortStateV87(),
     editor: { projects: [], activeProjectId: null },
     memorial: [],
+    // V188 owner decision 2026-11-29 (R1): story characters restored from an older combat death (none in a new game).
+    storyCrewRestoredV188: { schema: 1, entries: [], noticeRead: true },
     settings: {
       language: 'fr',
       difficulty: 'standard',
@@ -422,7 +432,9 @@ export function createDefaultSave(profile = 1) {
       keyBindingsV188: defaultKeyBindingsV188(),
       customDifficultyV188: { ...DEFAULT_CUSTOM_DIFFICULTY_V188 },
       insertionAlwaysFullV188: false,
-      pumpManualV188: false
+      voyageAlwaysFullV188: false,
+      pumpManualV188: false,
+      squadRigV188: true
     },
     statistics: { playSeconds: 0, kills: 0, shots: 0, hits: 0, deaths: 0, rescues: 0, rooms: 0, campaigns: 0, strategicActions: 0, research: 0, procurements: 0, retreats: 0 }
   };
@@ -865,6 +877,8 @@ export function advanceStrategicClock(save, hours) {
   const next = Math.max(0, (save.clock.day - 1) * 24 + save.clock.hour + Math.max(0, Number(hours) || 0));
   save.clock.day = Math.floor(next / 24) + 1;
   save.clock.hour = Math.round((next % 24) * 100) / 100;
+  // V188 (bible §55.5): a grave wound ends its convalescence when its day comes.
+  releaseConvalescentCrewV188(save);
   return save.clock;
 }
 
@@ -1171,7 +1185,7 @@ export function executeStrategicAction(save, actionId) {
       member.health = clamp(member.health + healing);
       member.stress = clamp(member.stress - 24);
       member.fatigue = clamp(member.fatigue - 30);
-      if (['injured', 'recovering'].includes(member.status) && member.health >= 70) member.status = 'active';
+      if (['injured', 'recovering'].includes(member.status) && member.health >= 70 && !crewConvalescingV188(member, save.clock.day)) member.status = 'active';
     }
     save.hub.systems.morale = clamp(save.hub.systems.morale + (incident ? 3 : 7));
     result = 'Rotation terminée : santé +' + healing + ', stress -24, fatigue -30.';
@@ -1205,7 +1219,14 @@ export function getProcurementQuote(save, kind, item) {
   if (!item?.id) throw new Error('Entrée de catalogue invalide.');
   const discount = hasResearch(save, 'ship-logistics') ? 0.85 : 1;
   const factor = rarityFactor(item.rarity);
-  if (kind === 'weapon') return { credits: Math.ceil(((140 + item.damage * 8 + item.magazine * 2 + item.penetration * 3) * factor * discount) / 10) * 10 };
+  if (kind === 'weapon') {
+    // LD-5 (2026-11-29): a derived finish costs its base model's price + 10 / 20 / 30 % (WEAPON_FINISH_PRICE_BONUS_V188).
+    const base = item.finishV188 && WEAPONS.find((weapon) => weapon.id === item.finishV188.baseId);
+    const bonus = base ? WEAPON_FINISH_PRICE_BONUS_V188[item.mark] : undefined;
+    if (base && Number.isFinite(bonus)) return { credits: Math.ceil(((140 + base.damage * 8 + base.magazine * 2 + base.penetration * 3)
+      * rarityFactor(base.rarity) * (1 + bonus) * discount) / 10) * 10 };
+    return { credits: Math.ceil(((140 + item.damage * 8 + item.magazine * 2 + item.penetration * 3) * factor * discount) / 10) * 10 };
+  }
   if (kind === 'equipment') return { credits: Math.ceil(((100 + item.charges * 80 + item.mass * 30) * factor * discount) / 10) * 10 };
   if (kind === 'vehicle') return {
     credits: Math.ceil(((900 + item.hull * 10 + item.speed * 5 + item.seats.length * 100) * discount) / 10) * 10,
@@ -1262,7 +1283,7 @@ export function assignCrewMember(save, crewId) {
   const member = save.crew.find((entry) => entry.id === crewId);
   if (!member) throw new Error('Membre Echo-9 inconnu.');
   if (strategy.selectedCrewIds.includes(crewId)) {
-    if (strategy.selectedCrewIds.length <= 1) throw new Error('Escouade minimale : un membre.');
+    if (strategy.selectedCrewIds.length <= 1) throw new Error('Escouade minimale : un membre. Affectez d’abord un membre disponible, puis retirez celui-ci.');
     strategy.selectedCrewIds = strategy.selectedCrewIds.filter((id) => id !== crewId);
     return { assigned: false, crewId };
   }
@@ -1493,10 +1514,12 @@ export function treatCrewMember(save, crewId) {
   member.health = clamp(member.health + healing);
   member.stress = clamp(member.stress - 12);
   member.fatigue = clamp(member.fatigue - 15);
-  if (['injured', 'recovering'].includes(member.status) && member.health >= 70) member.status = 'active';
+  const convalescentV188 = crewConvalescingV188(member, save.clock.day);
+  if (['injured', 'recovering'].includes(member.status) && member.health >= 70 && !convalescentV188) member.status = 'active';
   strategy.serial += 1;
   advanceStrategicClock(save, 1);
-  addStrategyLog(save, { type: 'medical', title: 'Traitement individuel', risk: 0, incident: false, result: crewId + ' stabilisé : santé +' + healing + '.' });
+  addStrategyLog(save, { type: 'medical', title: 'Traitement individuel', risk: 0, incident: false, result: crewId + ' stabilisé : santé +' + healing + '.'
+    + (convalescentV188 && member.status === 'injured' ? ' Blessure grave : convalescence jusqu’au jour ' + crewConvalescenceDayV188(member) + '.' : '') });
   return member;
 }
 
@@ -2488,6 +2511,8 @@ export function migrateSave(input, profile = 1) {
   // V188 colony and crew lot: additive; an older save has played no colony mission and received no late message.
   migrated.colonyMissionsV188 = normalizeColonyMissionsV188(source.colonyMissionsV188);
   migrated.travelMessagesV188 = normalizeTravelMessagesV188(source.travelMessagesV188);
+  // V188 spec 015: additive; an older save has confirmed no jump and keeps an empty ship log.
+  migrated.voyageV188 = normalizeVoyageV188(source.voyageV188);
   // V188 content gaps (spec 005): additive; an older save has not heard the station intro nor taken a quest.
   migrated.stationV188 = normalizeStationV188(source.stationV188);
   // V188 spec 011: additive; an older save has received no side-campaign call.
@@ -2496,6 +2521,15 @@ export function migrateSave(input, profile = 1) {
   // V188 spec 007: additive; an older save is aboard the Tantalus, with no contract done.
   migrated.asphodeleHubV188 = normalizeAsphodeleHubV188(source.asphodeleHubV188);
   migrated.memorial = Array.isArray(source.memorial) ? source.memorial.filter(isRecord).slice(0, 512) : base.memorial;
+  // V188 owner decision 2026-11-29 (playthrough R1), additive: a story character an older version let die in
+  // combat comes back gravely wounded; the record keeps who and why until the notice has been read once.
+  const restoredStoryCrewV188 = restoreStoryCrewCombatDeathsV188(migrated);
+  const storyCrewRestoredV188 = normalizeStoryCrewRestoredV188(source.storyCrewRestoredV188);
+  migrated.storyCrewRestoredV188 = restoredStoryCrewV188.length ? { schema: 1, noticeRead: false, entries: [
+    ...storyCrewRestoredV188.entries.filter((entry) => !restoredStoryCrewV188.some((item) => item.crewId === entry.crewId)),
+    ...restoredStoryCrewV188].slice(-16) } : storyCrewRestoredV188;
+  if (restoredStoryCrewV188.length) addStrategyLog(migrated, { type: 'medical', title: 'Registre Echo-9 corrigé', risk: 0, incident: false,
+    result: restoredStoryCrewV188.map((entry) => entry.crewId).join(', ') + ' : blessure grave, convalescence ' + GRAVE_WOUND_CONVALESCENCE_DAYS_V188 + ' jours.' });
   const settings = isRecord(source.settings) ? source.settings : {};
   migrated.settings = { ...base.settings, ...settings };
   for (const key of ['subtitles', 'reducedMotion', 'coop']) migrated.settings[key] = typeof settings[key] === 'boolean' ? settings[key] : base.settings[key];
@@ -2508,8 +2542,12 @@ export function migrateSave(input, profile = 1) {
   migrated.settings.crewPermadeathV188 = settings.crewPermadeathV188 !== false;
   // V188 additive option: the full insertion cinematic every time (default: first visit only).
   migrated.settings.insertionAlwaysFullV188 = settings.insertionAlwaysFullV188 === true;
+  // V188 spec 015 additive option: the full jump sequence every time (default: first jump only).
+  migrated.settings.voyageAlwaysFullV188 = settings.voyageAlwaysFullV188 === true;
   // V188 additive option (owner decision 2026-11-23): manual pump for pump shotguns; automatic by default.
   migrated.settings.pumpManualV188 = settings.pumpManualV188 === true;
+  // V188 additive option (owner decision 2026-11-28, Q-M4): squad mates on the articulated rig; on unless turned off.
+  migrated.settings.squadRigV188 = settings.squadRigV188 !== false;
   migrated.settings.colorblindV188 = normalizeColorblindV188(settings.colorblindV188);
   migrated.settings.textScaleV188 = normalizeTextScaleV188(settings.textScaleV188);
   migrated.settings.keyBindingsV188 = normalizeKeyBindingsV188(settings.keyBindingsV188);

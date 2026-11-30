@@ -1,6 +1,7 @@
 import { CrewUiV85, buildCrewUiModelV85 } from './crew-ui-v85.js';
 import { APTITUDE_DEFINITIONS_V85 } from './crew-recruitment-v85.js';
 import { CREW_SPRITE_IDS, resolveSpriteSheet } from './sprite-animation-runtime.js';
+import { squadAvailabilityV188, squadUnavailableMessageV188, storyCrewRestoredNoticeV188, normalizeStoryCrewRestoredV188, crewConvalescenceDayV188 } from './run-options-v188.js';
 import { ECHO9_MARKINGS_V110, getEcho9MarkingV110, selectEcho9PersonnelV110, echo9SignalV110 } from './echo9-personnel-v110.js';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -8,7 +9,9 @@ const list = value => Array.isArray(value) ? value : [];
 const amount = value => Number.isFinite(Number(value)) ? Math.round(Number(value)) : 0;
 const cost = value => Object.entries(value || {}).map(([key, count]) => `${amount(count)} ${key === 'credits' ? 'CR' : key === 'supplies' ? 'ravitaillement' : key}`).join(' + ');
 const aptitude = (member, id) => member.aptitudesV85?.[id] ?? member.recruitV85?.aptitudes?.[id] ?? 50;
-const statusName = status => ({ active: 'Disponible', wounded: 'Blessé', recovering: 'Récupération', deceased: 'Mémorial', missing: 'Porté disparu', candidat: 'Candidature' }[status] || 'Indisponible');
+const statusName = status => ({ active: 'Disponible', wounded: 'Blessé', injured: 'Blessé', recovering: 'Récupération', deceased: 'Mémorial', missing: 'Porté disparu', candidat: 'Candidature' }[status] || 'Indisponible');
+// R1 (2026-11-29): a grave wound names its convalescence day on the card.
+const dutyName = member => { const day = crewConvalescenceDayV188(member); return member.status === 'injured' && day ? `Convalescence · jour ${day}` : statusName(member.status); };
 
 export function getEcho9ServiceImageV110(member) {
   const sheetId = CREW_SPRITE_IDS[member?.id] || (member?.recruitV85 || member?.candidate ? 'player.echo9-marine.locomotion' : null);
@@ -75,10 +78,20 @@ export class Echo9UiV110 extends CrewUiV85 {
   render(save) {
     this.model = buildCrewUiModelV85(save, this.catalog); this.owner = this.getOwner();
     this.root.dataset.reducedMotion = save.settings?.reducedMotion ? 'true' : 'false';
-    const ready = this.model.members.filter(member => member.status === 'active').length;
+    // Owner decision R1-a (2026-11-29): « disponibles » counts the reserve members who can be assigned; the assigned squad is counted apart.
+    const ready = this.model.reserve.filter(member => member.status === 'active').length;
     const injured = this.model.members.filter(member => member.status !== 'deceased' && (member.health < 70 || member.stress >= 65 || member.fatigue >= 65)).length;
-    this.root.innerHTML = `<section class="echo9-command-strip-v110" aria-label="État du détachement"><div><span class="eyebrow">USS TANTALUS · PERSONNEL</span><strong>PRÊTS POUR LA RELÈVE</strong><p>${this.model.active.length} affectés · ${ready} disponibles${injured ? ` · ${injured} à surveiller` : ''}</p></div><div class="button-row">${this.playerWardrobe ? '<button type="button" class="button" data-echo9-player-wardrobe>MON VESTIAIRE</button>' : ''}<button type="button" class="button" data-v85-tab="candidates">RECRUTEMENT · ${this.model.candidates.length}</button></div></section>
-      ${this.model.locked ? '<p class="echo9-lock-v110" role="status">MANIFESTE VERROUILLÉ · Consultation disponible. Modifications après votre retour ou la fin de l’accueil.</p>' : ''}
+    // Playthrough 2026-11-28 R1: the strip says whether the assigned squad can leave and who convalesces.
+    const lang = this.document.documentElement?.lang === 'en' ? 'en' : 'fr';
+    const nameOf = id => this.catalog.find(entry => entry.id === id)?.name || save.crew?.find(member => member.id === id)?.name || id;
+    const availability = squadAvailabilityV188(save, member => member.name || nameOf(member.id));
+    const convalescing = availability.convalescent.length ? `<span> · ${availability.convalescent.length} en convalescence</span>` : '';
+    const squadBlocked = !availability.ready.length;
+    const restored = normalizeStoryCrewRestoredV188(save.storyCrewRestoredV188);
+    const restoredNotice = restored.noticeRead ? '' : `<p class="echo9-lock-v110" role="status" data-story-crew-restored-v188>${esc(storyCrewRestoredNoticeV188(restored, lang,
+      nameOf))} <button type="button" class="button" data-v85-action="story-crew-notice" data-v85-id="notice">${lang === 'en' ? 'UNDERSTOOD' : 'COMPRIS'}</button></p>`;
+    this.root.innerHTML = `<section class="echo9-command-strip-v110" aria-label="État du détachement"><div><span class="eyebrow">USS TANTALUS · PERSONNEL</span><strong>${squadBlocked ? 'ESCOUADE À RECOMPOSER' : 'PRÊTS POUR LA RELÈVE'}</strong><p>${this.model.active.length} affectés · ${ready} disponibles en réserve${injured ? ` · ${injured} à surveiller` : ''}${convalescing}</p>${squadBlocked ? `<p data-squad-unavailable-v188>${esc(squadUnavailableMessageV188(availability, lang))}</p>` : ''}</div><div class="button-row">${this.playerWardrobe ? '<button type="button" class="button" data-echo9-player-wardrobe>MON VESTIAIRE</button>' : ''}<button type="button" class="button" data-v85-tab="candidates">RECRUTEMENT · ${this.model.candidates.length}</button></div></section>
+      ${restoredNotice}${this.model.locked ? '<p class="echo9-lock-v110" role="status">MANIFESTE VERROUILLÉ · Consultation disponible. Modifications après votre retour ou la fin de l’accueil.</p>' : ''}
       <div class="echo9-controls-v110"><div class="crew-tabs-v85" role="group" aria-label="Effectifs Echo-9">${[['overview', 'Équipe & réserve'], ['active', 'Équipe active'], ['reserve', 'Réserve'], ['candidates', 'Candidats'], ['archives', 'Archives']].map(([id, label]) => `<button type="button" class="button ${this.tab === id ? 'primary' : ''}" data-v85-tab="${id}" aria-pressed="${this.tab === id}">${label}${id !== 'overview' ? ` · ${this.model[id].length}` : ''}</button>`).join('')}</div>
       <div class="echo9-filters-v110"><label>RECHERCHER<input type="search" data-echo9-search value="${esc(this.filters.query)}" placeholder="Nom, indicatif, spécialité…" maxlength="100"></label><label>PERSONNEL<select data-echo9-filter="species">${[['all', 'Tous'], ['human', 'Humains'], ['synthetic', 'Synthétiques']].map(([id, name]) => `<option value="${id}" ${this.filters.species === id ? 'selected' : ''}>${name}</option>`).join('')}</select></label><label>TRIER<select data-echo9-filter="sort">${[['name', 'Nom'], ['health', 'Santé la plus basse'], ['stress', 'Stress le plus haut'], ['fatigue', 'Fatigue la plus haute']].map(([id, name]) => `<option value="${id}" ${this.filters.sort === id ? 'selected' : ''}>${name}</option>`).join('')}</select></label></div></div>
       <div data-echo9-lists></div><p class="echo9-signal-note-v110">Signaux d’état : indicateurs de campagne, actualisés après vos actions.</p><p class="crew-action-status-v85" role="status" aria-live="polite"></p>`;
@@ -103,7 +116,7 @@ export class Echo9UiV110 extends CrewUiV85 {
     const identity = member.identityV119;
     const ranked = [...APTITUDE_DEFINITIONS_V85].sort((a, b) => aptitude(member, b.id) - aptitude(member, a.id));
     const disabled = this.model.locked;
-    return `<article class="crew-card echo9-card-v110 ${member.selected ? 'selected' : ''}" data-v85-member="${esc(member.id)}"><div class="echo9-card-heading-v110">${imageMarkup(member)}<div><span class="eyebrow">${esc(member.role || 'Marine')} · ${member.species === 'synthetic' ? 'SYNTHÉTIQUE' : 'HUMAIN'}</span><h3>${esc(member.name)}</h3>${member.callsign ? `<p class="echo9-callsign-v110">« ${esc(member.callsign)} »</p>` : ''}<span class="echo9-duty-v110">${esc(statusName(member.status))}</span>${profile ? `<p class="echo9-background-v110">${esc(profile.background.activity)}</p>` : `<p class="echo9-background-v110">${esc(member.specialty || member.role || 'Personnel permanent')}</p>`}</div></div>
+    return `<article class="crew-card echo9-card-v110 ${member.selected ? 'selected' : ''}" data-v85-member="${esc(member.id)}"><div class="echo9-card-heading-v110">${imageMarkup(member)}<div><span class="eyebrow">${esc(member.role || 'Marine')} · ${member.species === 'synthetic' ? 'SYNTHÉTIQUE' : 'HUMAIN'}</span><h3>${esc(member.name)}</h3>${member.callsign ? `<p class="echo9-callsign-v110">« ${esc(member.callsign)} »</p>` : ''}<span class="echo9-duty-v110">${esc(dutyName(member))}</span>${profile ? `<p class="echo9-background-v110">${esc(profile.background.activity)}</p>` : `<p class="echo9-background-v110">${esc(member.specialty || member.role || 'Personnel permanent')}</p>`}</div></div>
       ${identity ? `<div class="crew-identity-v119"><strong>${esc(identity.profession)}</strong><span>${esc(identity.tacticalRole)} · ${esc(identity.traits[0].label)}</span><p>${esc(identity.shortStory.title)} — ${esc(identity.shortStory.text)}</p></div>` : ''}${member.candidate ? `<p class="crew-tradeoffs-v85">Points forts : ${ranked.slice(0, 2).map(entry => `${esc(entry.label)} ${amount(aptitude(member, entry.id))}`).join(' · ')}<br>À développer : ${esc(ranked.at(-1).label)} ${amount(aptitude(member, ranked.at(-1).id))}</p><p class="crew-gear-summary-v85">Dotation : ${list(member.gearV85).map(item => esc(this.itemName(item))).join(' · ')}</p>` : `<div class="echo9-signals-v110">${['health', 'stress', 'fatigue'].map(key => renderEcho9SignalV110(member, key)).join('')}</div>`}
       <div class="button-row"><button type="button" class="button compact" data-v85-open="${esc(member.id)}">DOSSIER</button>${member.candidate ? `<button type="button" class="button compact primary" data-v85-action="recruit" data-v85-id="${esc(member.id)}" ${disabled || this.model.credits < Number(this.rules.recruitCost?.credits || 0) ? 'disabled' : ''}>RECRUTER</button>` : `<button type="button" class="button compact" data-echo9-customize="${esc(member.id)}">PERSONNALISER</button><button type="button" class="button compact" data-v85-action="assign" data-v85-id="${esc(member.id)}" ${disabled || member.status !== 'active' && !member.selected ? 'disabled' : ''}>${member.selected ? 'RÉSERVE' : 'AFFECTER'}</button>`}</div></article>`;
   }

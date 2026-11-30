@@ -10,7 +10,7 @@ import {
   reviewedNativeQaDependencyGuardDigestV187, verifyNativeQaDependencyBodyV187,
   verifyNativeQaResourcesV187, OBSCURA_SOURCE_SHA256_20261115,
   OBSCURA_SOURCE_ONLY_PATHS_20261115, OBSCURA_VERIFIER_SUCCESSOR_20261115,
-  reviewedObscuraDigest20261115, verifyObscuraSources20261115
+  reviewedObscuraDigest20261115, verifyObscuraSources20261115, reviewedRiverOfPainDigest20261125
 } from './audit-native-qa-resources-v187.mjs';
 import { verifyI18nMaintenanceV186 } from './audit-i18n-maintenance-v186.mjs';
 import { verifyI18nV185 } from './audit-i18n-v185.mjs';
@@ -135,7 +135,9 @@ test('Obscura binds every skill, licence and guide byte without transferring old
 test('Obscura continues the exact V187 verifier endpoint and refuses arbitrary predecessors', () => {
   const receipt = OBSCURA_VERIFIER_SUCCESSOR_20261115;
   assert.equal(receipt.previousSha256, NATIVE_QA_RESOURCES_SUCCESSORS_V187[receipt.path].currentSha256);
-  assert.equal(reviewedObscuraDigest20261115(receipt.path, receipt.previousSha256), receipt.currentSha256);
+  // Main appended the Fleuve -> Aliens V116 -> Earth V12 -> merge links after Obscura.
+  assert.equal(reviewedObscuraDigest20261115(receipt.path, receipt.previousSha256),
+    reviewedRiverOfPainDigest20261125(receipt.path, receipt.currentSha256));
   // On the Tantalus branch the verifier also carries the V188 work: the lead continuation (after b6e01ef1)
   // reviews the main-merge bytes, then the Xeno Trials join (after 0d1d9950) reviews the merged bytes;
   // on main the Obscura endpoint is the file itself.

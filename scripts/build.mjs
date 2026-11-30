@@ -1,3 +1,6 @@
+import { buildAlienEarthDlc } from './build-alien-earth-dlc.mjs';
+import { copyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
+import { buildCovenantDlcV011 } from './build-covenant-v011.mjs';
 import { verifyAvpBundle } from './build-dlc-avp-2004.mjs';
 import { verifyFiorinaSpriteAdmissionsV115 } from './public-fiorina-sprite-admissions-v115.mjs';
 import { verifyXenoVisualAdmissionsV205 } from './public-xeno-visual-admissions-v205.mjs';
@@ -73,6 +76,7 @@ for (const directory of ['src', 'assets']) {
   await cp(join(root, directory), join(output, directory), { recursive: true, filter: assetFilter });
 }
 await buildAliens1986Dlc(root, output);
+await buildCovenantDlcV011(root, output);
 await cp(join(root, 'user-reference-library-v100.css'), join(output, 'user-reference-library-v100.css'));
 await cp(join(root, 'specimen-bench-v106.css'), join(output, 'specimen-bench-v106.css'));
 await cp(join(root, 'command-v110.css'), join(output, 'command-v110.css'));
@@ -102,6 +106,8 @@ const assertBuildExclusion = async (...segments) => {
 for (const excludedPath of EXCLUDED_BUILD_ASSET_PATHS) {
   await assertBuildExclusion(...excludedPath.split('/'));
 }
+await copyRiverOfPainRuntime(root, output);
+await buildAlienEarthDlc(root, output);
 const index = await readFile(join(output, 'index.html'), 'utf8');
 if (!index.includes('/src/app.js') || !index.includes('game-canvas') || !index.includes('hub-canvas') || !index.includes('bioforge-canvas-v80')) throw new Error('Built shell is incomplete.');
 await writeFile(join(output, 'build-info.json'), JSON.stringify({

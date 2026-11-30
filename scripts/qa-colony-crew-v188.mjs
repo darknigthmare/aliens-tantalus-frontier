@@ -8,9 +8,13 @@
 //   worldId / galaxy.shipWorldIdV116 = world-05-lethe, hub pose in the drop hangar.
 // Injections (declared): (1) the mission objective is completed by setting the
 // engine's objective state and calling `completeMission()` (no combat played);
+// (1b) C1 is a dedicated level since 2026-11-21: before (1), its phases are advanced to
+// extraction with the level's own `advanceColonyPhaseV188()`;
 // (2) the hub conversation's quest buttons are requested by dispatching the
 // existing `npc-dialogue-choices-v188` event for Sanaa Doyle / Tamsin Velez
 // instead of walking to them. Everything else is clicked or pressed.
+// Spec 015 (declared injection): the jump is confirmed with a real click; the walk to the pod and the jump sequence are
+// replaced by the QA hook `__ATF_VOYAGE_V188__.sleep({ skipSequence: true })`, the same pod action as E at the pod; then MU/TH/UR's watch report is closed by a click on its button.
 // Usage: PORT=4603 node scripts/dev.mjs & ; node scripts/qa-colony-crew-v188.mjs <out-dir>
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -18,6 +22,7 @@ import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { createDefaultSave } from '../src/save.js';
 import { CINEMATIC_IDS_V188 } from '../src/story-cinematics-v188.js';
+import { CREW_QUEST_IDS_V188 } from '../src/crew-quests-v188.js';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('/opt/node-tools/node_modules/playwright');
@@ -43,6 +48,15 @@ const context = await browser.newContext({ serviceWorkers: 'block', viewport: { 
 const page = await context.newPage(); page.setDefaultTimeout(30000);
 page.on('pageerror', error => report.pageErrors.push(error.message));
 const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('atf-v47-profile-1')));
+// Spec 015: after the pod hook, MU/TH/UR's watch report opens (modal), as it does when the player wakes in the cryo bay.
+// The player closes it before going anywhere: the QA does the same with a real click on its FERMER / CLOSE button.
+async function closeVoyageReportV188() {
+  for (let i = 0; i < 3; i++) {
+    const close = page.locator('dialog.content-scene-v188').filter({ hasText: /MU\/TH\/UR · (RAPPORT DE VEILLE|WATCH REPORT)/ }).locator('[data-content-dismiss-v188]');
+    if (!(await close.count())) break;
+    await close.first().click(); await page.waitForTimeout(300);
+  }
+}
 const shot = async (name, locator = null) => { const file = join(out, `${name}.png`); await (locator ? page.locator(locator).screenshot({ path: file }) : page.screenshot({ path: file })); report.shots.push(file); };
 async function navigate(view) {
   // From the hub, the existing exit button leads back to Command (round trip after a mission).
@@ -109,6 +123,10 @@ await shot('03-c1-mission');
 const completed = await page.evaluate(() => {
   const engine = globalThis.__ATF_GAME__;
   if (!engine?.mission) return { ok: false, reason: 'no mission' };
+  // Since the dedicated colony levels (2026-11-21), C1 completes only from its own extraction phase:
+  // the level's phases are advanced with its own method (declared injection, no combat played).
+  let advanced = 0;
+  while (engine.colonyLevelV188 && engine.colonyPhaseIdV188() !== 'extract' && engine.advanceColonyPhaseV188() && advanced < 8) advanced += 1;
   engine.objectiveState.complete = true; if (engine.objective) engine.objective.complete = true;
   const missing = engine.missingObjectiveRequirement?.();
   return { ok: engine.completeMission(), missing, template: engine.missionPlan?.templateId || null };
@@ -169,7 +187,8 @@ if (doyle?.some(entry => entry.id === 'ship-doyle')) {
 }
 await navigate('command'); await page.waitForTimeout(400); await closeDialogs();
 const quests = await page.locator('#crew-quests-v188').innerText();
-check('briefing-table quest list shows 16 quests with Doyle in progress', (quests.match(/^[■▣□]/gm) || []).length === 16 && /▣ Sanaa Doyle · Les sentinelles — en cours \(0\/2\)/.test(quests), quests.slice(0, 300));
+// The list holds every crew quest (16 until the Saison des Reines quests of 2026-11-23, now read from the module).
+check(`briefing-table quest list shows ${CREW_QUEST_IDS_V188.length} quests with Doyle in progress`, (quests.match(/^[■▣□]/gm) || []).length === CREW_QUEST_IDS_V188.length && /▣ Sanaa Doyle · Les sentinelles — en cours \(0\/2\)/.test(quests), quests.slice(0, 300));
 await page.locator('#crew-quests-v188').scrollIntoViewIfNeeded(); await shot('07-crew-quests', '#crew-quests-v188');
 
 // —— 5. A galactic jump: delayed messages in the existing alert log, FR then EN ——
@@ -183,9 +202,9 @@ const confirm = page.locator('[data-confirm-jump-v115]');
 const canJump = await confirm.count() && await confirm.isEnabled();
 check('a jump can be prepared from the galaxy view', canJump, { jumpReady });
 if (canJump) {
-  await confirm.click(); await page.waitForTimeout(9500);
+  await confirm.click(); await page.waitForTimeout(400); await page.evaluate(() => globalThis.__ATF_VOYAGE_V188__.sleep({ skipSequence: true })); await page.waitForTimeout(1500); await closeVoyageReportV188();
   const arrived = await stored();
-  check('arrival adds 14 days and delivers the delayed messages once (colony, company, world left behind, destination)', arrived.galaxy.jumpV116?.phase === 'arrived' && arrived.travelMessagesV188.messages.length === 4 && arrived.clock.day === 15,
+  check('arrival adds the days of the trip and delivers the delayed messages once (colony, company, world left behind, destination)', arrived.galaxy.jumpV116?.phase === 'arrived' && arrived.travelMessagesV188.messages.length === 4 && arrived.clock.day === 1 + arrived.voyageV188.lastArrival.days,
     arrived.travelMessagesV188.messages.map(message => `${message.kind}:${message.sentDay}->${message.receivedDay}`));
   await navigate('command'); await page.waitForTimeout(500); await closeDialogs();
   const alerts = page.locator('#frontier-alerts');

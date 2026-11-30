@@ -6,6 +6,8 @@ import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CAMPAIGNS, WORLDS } from '../src/content.js';
 import { createDefaultSave } from '../src/save.js';
+import { buildDevCatalogV188 } from '../devtools/dev-catalog-v188.js';
+import { buildDevSaveV188 } from '../devtools/dev-fixtures-v188.js';
 
 // Production UI, imported legacy profile and real keyboard controls. All game
 // evaluations below are observations; no engine property or method is changed.
@@ -17,7 +19,27 @@ if (!rel || !rel.startsWith('..') && !isAbsolute(rel)) throw Error('QA evidence 
 const operations = ['jeri-false-son','atax-false-queen','eloise-uncrowned-queen','protocol-z110','titan-equalizer',
   'queen-mother-song','hive-world','pangaea-second-extinction','mire-archive-001','black-abyss','broodstorm'];
 const report = { startedAt:new Date().toISOString(), status:'running', checks:[], failures:[], pageErrors:[], requestFailures:[],
-  method:'Each chapter launches from the real Command picker after a legacy profile is imported through Save. The fixture unlocks routes in the imported profile. Mission state, positions, actors and results are never injected.' };
+  method:'Each chapter launches from the real Command picker after a profile is imported through Save. For the seven chapters still open from Cocyte the fixture is a legacy profile with every route unlocked. The four chapters moved into « La Saison des Reines » (V188, spec 011: black-abyss on Nacre-7, broodstorm on Echo Basin, queen-mother-song and hive-world on TR-0) are locked until their place in their arc: their fixture is the save the dev launcher builds for that place (devtools/dev-fixtures-v188.js, entry queens-arcN-<campaign>: campaign accepted, earlier arcs and missions done through the game rules, the Tantalus in the arc orbit). Table scenes and cinematics are closed with their own buttons or Escape; the insertion is advanced with its own buttons. Mission state, positions, actors and results are never injected.' };
+// V188: chapters reused by « La Saison des Reines » and the arc they belong to (side-campaign-queens-v188.js).
+const QUEENS_ARC_OF = Object.freeze({ 'black-abyss': 1, 'broodstorm': 2, 'queen-mother-song': 3, 'hive-world': 3 });
+const DEV_CATALOG = buildDevCatalogV188();
+function fixtureFor(operationId, campaign) {
+  const arc = QUEENS_ARC_OF[operationId];
+  if (!arc) { const save=createDefaultSave(); save.needsPlayerCreationV84=false; save.scene='command'; save.galaxy.unlockedWorldIds=WORLDS.map(world=>world.id); return { save, fixture:'legacy profile, every route unlocked' }; }
+  const entry = DEV_CATALOG.find(item => item.id === `queens-arc${arc}-${campaign.id}`);
+  assert.ok(entry, `dev launcher entry for ${campaign.id}`);
+  const built = buildDevSaveV188(entry.launch);
+  return { save: built.save, fixture:`dev launcher save ${entry.id} (declared injections: ${built.injections.join(", ") || "none"})` };
+}
+/** Closes what the table opens on arrival (scenes with their last button, cinematics with Escape). Observation and real input only. */
+async function settleTable() {
+  for (let index=0;index<14;index++) {
+    if (await page.locator('.cinematic-v188').count()) { await page.keyboard.press('Escape'); await page.waitForTimeout(500); continue; }
+    const dialog=page.locator('dialog[open]').first();
+    if (!(await dialog.count())) { await page.waitForTimeout(400); if (!(await page.locator('dialog[open], .cinematic-v188').count())) return; continue; }
+    await dialog.locator('button').last().click().catch(()=>{}); await page.waitForTimeout(350);
+  }
+}
 let browser, page;
 async function playwright() {
   if (process.env.ATF_PLAYWRIGHT_MODULE) return import(pathToFileURL(resolve(process.env.ATF_PLAYWRIGHT_MODULE)).href);
@@ -47,23 +69,26 @@ async function launch(operationId) {
   page.on('requestfailed',request=>report.requestFailures.push({operationId,url:request.url(),error:request.failure()?.errorText}));
   await page.goto(baseUrl,{waitUntil:'domcontentloaded'});
   await page.locator('#title-start').click({timeout:45000}); await page.locator('#title-options').click();
-  const save=createDefaultSave(); save.needsPlayerCreationV84=false; save.scene='command';
-  save.galaxy.unlockedWorldIds=WORLDS.map(world=>world.id);
   const campaign=CAMPAIGNS.find(entry=>entry.specialOperationId===operationId);
   assert.ok(campaign,operationId);
+  const { save, fixture }=fixtureFor(operationId,campaign); report.fixtures={...report.fixtures,[operationId]:fixture};
   await page.locator('#save-import').setInputFiles({name:'operations-qa-legacy-profile.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(save))});
   await page.getByText('Sauvegarde importée et migrée.',{exact:true}).waitFor();
-  await page.locator('[data-view="command"]').click();
+  await settleTable();
+  await page.locator('[data-view="command"]').click(); await page.waitForTimeout(400); await settleTable();
+  if (QUEENS_ARC_OF[operationId]) { await page.locator('#command-world-v110').selectOption(campaign.worldId).catch(()=>{}); await page.waitForTimeout(300); }
   await page.locator('#command-mission-v110').selectOption(campaign.id);
   await page.locator('#operation-launch').click();
-  for (let index=0;index<20;index++) {
-    if (await page.evaluate(()=>!!globalThis.__ATF_GAME__?.running)) break;
-    const advance=page.locator('[data-insertion-action="advance"]');
-    if (await advance.isVisible()) await advance.click();
-    await page.waitForTimeout(300);
+  // The V188 insertion (briefing card, cinematic, in-level landing) is passed the way a player passes it.
+  const live=()=>page.evaluate(()=>{const e=globalThis.__ATF_GAME__;return !!(e?.running&&!e.paused&&e.mission?.state==='active'&&!e.handoverV188?.blocking&&!e.enemyAtlasLoadingPausedV65&&!e.userCasteLoadingV88&&(e.mission.elapsed||0)>.2);});
+  for (let index=0;index<90&&!(await live());index++) {
+    if (await page.locator('.cinematic-v188, .insertion-cinematic-v188').count()) { await page.keyboard.press('Escape'); await page.waitForTimeout(500); continue; }
+    const action=page.locator('[data-insertion-action="skip"], [data-insertion-complete], [data-insertion-action="advance"]:not([disabled]), [data-insertion-action="resume"]').first();
+    if (await action.count() && await action.isVisible()) { await action.click(); await page.waitForTimeout(400); continue; }
+    await page.waitForTimeout(500);
   }
   await page.locator('#game-canvas').waitFor({state:'visible'});
-  await page.waitForFunction(()=>{const e=globalThis.__ATF_GAME__;return e?.running&&!e.paused&&!e.enemyAtlasLoadingPausedV65&&!e.userCasteLoadingV88;},null,{timeout:45000});
+  await page.waitForFunction(()=>{const e=globalThis.__ATF_GAME__;return e?.running&&!e.paused&&!e.enemyAtlasLoadingPausedV65&&!e.userCasteLoadingV88&&e.mission?.state==='active'&&!e.handoverV188?.blocking;},null,{timeout:45000});
   await page.locator('#game-canvas').focus();
   return context;
 }

@@ -52,6 +52,15 @@ async function launchFromLauncher(id, language) {
   return page.evaluate(() => globalThis.__ATF_DEV_V188__.snapshot());
 }
 
+// Auto-fire for `seconds` of ENGINE time, then read the measures. The wait follows the engine clock, not the
+// wall clock: on a busy machine the engine advances less than real time, and a launcher needs one full reload
+// inside the window (single rocket per tube).
+async function fireAndMeasure(seconds) {
+  await page.evaluate(duration => { const r = globalThis.__ATF_DEV_V188__.range; r.resetMeasures(); r.autoFire(duration); }, seconds);
+  await page.waitForFunction(() => globalThis.__ATF_V51__.engine.animationTime > globalThis.__ATF_DEV_V188__.range.state.autoFireUntil + 0.3, null, { timeout: 60000 });
+  return page.evaluate(() => globalThis.__ATF_DEV_V188__.range.measures());
+}
+
 for (const [id, language] of SAMPLE.filter(([id]) => !only || only.includes(id))) {
   let snap;
   try { snap = await launchFromLauncher(id, language); } catch (error) { check(`${id}: launched`, false, error.message); continue; }
@@ -93,10 +102,11 @@ if (!only || only.includes('range-arsenal')) {
       await page.selectOption('[data-range-weapon]', id); await page.locator('[data-range-equip-weapon]').click();
     } else await page.evaluate(weaponId => globalThis.__ATF_DEV_V188__.range.setWeapon(weaponId), id);
     await page.waitForTimeout(400);
-    // A launcher must outlast one reload (single projectile per tube); the range clock restarts with the level.
-    await page.evaluate(() => { const r = globalThis.__ATF_DEV_V188__.range; r.resetMeasures(); r.autoFire(3.6); });
-    await page.waitForTimeout(4100);
-    const m = await page.evaluate(() => globalThis.__ATF_DEV_V188__.range.measures());
+    // A level restart cancels the auto-fire: the weapon is still full when the measured window opens.
+    const fresh = await page.evaluate(() => { const p = globalThis.__ATF_V51__.engine.player; return { shots: Number(p.shots) || 0, ammo: p.ammo, size: p.magazineSize }; });
+    check(`range-arsenal ${id}: nothing fired before the measured window`, fresh.shots === 0 && fresh.ammo === fresh.size, fresh);
+    // A launcher must outlast one reload (single projectile per tube).
+    const m = await fireAndMeasure(3.6);
     check(`range-arsenal ${id}: equipped, fired, arsenal profile read`, m.weapon.id === id && m.fireRate.shots > 0 && m.arsenal?.feed,
       { fired: m.fireRate.shots, arsenal: m.arsenal && { feed: m.arsenal.feed, bridge: m.arsenal.nativeBridge, capacity: m.arsenal.capacity, live: m.arsenal.live }, magazine: { ammo: m.magazine.ammo, size: m.magazine.size } });
     if (id === 'weapon-194-hicks-ithaca-37-shotgun') { await page.locator('[data-range-tab="measures"]').click(); await page.waitForTimeout(400); await shot('range-arsenal-hicks'); }
@@ -114,14 +124,31 @@ if (!only || only.includes('range-arsenal')) {
       await page.selectOption('[data-range-weapon]', entry.id); await page.locator('[data-range-equip-weapon]').click();
     } else await page.evaluate(weaponId => globalThis.__ATF_DEV_V188__.range.setWeapon(weaponId), entry.id);
     await page.waitForTimeout(400);
-    await page.evaluate(() => { const r = globalThis.__ATF_DEV_V188__.range; r.resetMeasures(); r.autoFire(2.4); });
-    await page.waitForTimeout(2900);
-    const m = await page.evaluate(() => globalThis.__ATF_DEV_V188__.range.measures());
+    const m = await fireAndMeasure(2.4);
     check(`range-arsenal ${entry.id}: equipped${entry.contact ? '' : ', fired'}, arsenal profile read`,
       m.weapon.id === entry.id && (entry.contact || m.fireRate.shots > 0) && m.arsenal?.feed,
       { fired: m.fireRate.shots, arsenal: m.arsenal && { feed: m.arsenal.feed, bridge: m.arsenal.nativeBridge, capacity: m.arsenal.capacity }, slot: entry.slot });
     if (index === 0) { await page.locator('[data-range-tab="measures"]').click(); await page.waitForTimeout(400); await shot('range-arsenal-franchise'); }
   }
+  // Lot C (spec 014): every lot-C weapon is listed; the secondary fire is driven from the range (panel button, then the API)
+  // and read back in the measures — M41A 30 mm launcher (own counter, explosion) and the M240 flames of Ripley's combination.
+  const lotC = await page.evaluate(async () => (await import('/src/weapon-arsenal-v188.js')).listArsenalProfilesV188({ lotC: true }).map(p => p.weaponId));
+  check('range-arsenal: every lot-C weapon is listed', lotC.length === 64 && lotC.every(id => listed.includes(id)), { missing: lotC.filter(id => !listed.includes(id)) });
+  await page.evaluate(() => { const r = globalThis.__ATF_DEV_V188__.range; r.autoFire(0); r.setWeapon('weapon-001-m41a-pulse-rifle'); });
+  await page.waitForTimeout(600);
+  await page.locator('[data-range-tab="weapons"]').click(); await page.locator('[data-range-secondary="0.1"]').click(); await page.waitForTimeout(3600);
+  const launcher = (await page.evaluate(() => globalThis.__ATF_DEV_V188__.range.measures())).secondary;
+  check('range-arsenal secondary: the panel button fires one 30 mm grenade from the M41A launcher counter, and it explodes',
+    launcher?.mode === 'm41a-u1-30mm-pump' && launcher.loaded === 3 && launcher.stats.grenades === 1 && launcher.stats.explosions === 1 && launcher.sources.length >= 2, launcher);
+  await page.locator('[data-range-tab="measures"]').click(); await page.waitForTimeout(300); await shot('range-arsenal-secondary');
+  await page.evaluate(() => { const r = globalThis.__ATF_DEV_V188__.range; r.setWeapon('weapon-266-ripley-m41a-m240-combination'); });
+  await page.waitForTimeout(600);
+  await page.evaluate(() => { globalThis.__ATF_DEV_V188__.range.secondaryFire(1); }); await page.waitForTimeout(1700);
+  const flames = (await page.evaluate(() => globalThis.__ATF_DEV_V188__.range.measures())).secondary;
+  check('range-arsenal secondary: the API holds the M240 flames of Ripley\u2019s combination from their own tank',
+    flames?.mode === 'ripley-m240-flame' && flames.stats.streams >= 4 && flames.loaded === 40 - flames.stats.streams, flames);
+  const none = await page.evaluate(() => { const r = globalThis.__ATF_DEV_V188__.range; r.setWeapon('weapon-252-m4ra-battle-rifle'); return r.measures().secondary; });
+  check('range-arsenal secondary: a weapon without a secondary reports none', none === null, none);
   await page.locator('[data-dev-exit]').click().catch(() => {});
 }
 // —— Shooting range: 3 weapons, an equipment item, a squad order, caste targets, measures, tuning export ——

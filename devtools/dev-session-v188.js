@@ -28,7 +28,7 @@ const activeView = () => document.querySelector('.view.active')?.dataset.panel |
 const state = {
   status: session.active ? 'booting' : 'no-session', entryId: session.entryId, launch: session.launch,
   landed: null, error: null, log: [], toggles: { godMode: false, infiniteAmmo: false, reveal: false, timeScale: 1, colliders: false,
-    places: false, spawnZones: false, footLine: false, noSpawns: false, ...(session.toggles || {}) }
+    places: false, spawnZones: false, footLine: false, noSpawns: false, squadLegacyAtlas: false, ...(session.toggles || {}) }
 };
 try { state.expected = session.launch ? expectedLandedV188(session.launch, JSON.parse(globalThis.localStorage.getItem('atf-v47-profile-1') || 'null')) : null; } catch { state.expected = null; }
 const log = (type, detail = {}) => { state.log.push({ t: Math.round(performance.now()), type, ...detail }); if (state.log.length > 400) state.log.shift(); };
@@ -66,7 +66,12 @@ async function launchMission(launch) {
   await skipCinematics();
   closeSceneDialogs();
   const accepted = api.launchCampaign(campaign);
-  if (!accepted && !document.querySelector('dialog[open]')) throw new Error(`launchCampaign refused ${campaign.id}`);
+  // Act III: the M577 manifest is signed before the convoy leaves (app.js launchCampaign). The launcher signs the
+  // dialog's default manifest like a player pressing its confirm button; the launch then proceeds (playthrough 2026-11-28:
+  // « main-act3-convoy » used to wait on this dialog until its timeout).
+  const manifestConfirm = !accepted && document.querySelector('dialog[open] [data-m577-confirm]');
+  if (manifestConfirm) manifestConfirm.click();
+  if (!accepted && !manifestConfirm && !document.querySelector('dialog[open]')) throw new Error(`launchCampaign refused ${campaign.id}`);
   // The insertion (briefing card and in-level landing) is the real one; it is skipped like a player would.
   let lastClick = 0;
   await waitFor(() => {
@@ -87,9 +92,9 @@ async function launchMission(launch) {
 }
 /** Reaches a dedicated level's phase through its own transition (the one a cleared objective calls). */
 async function jumpToPhase(engine, phase) {
-  const level = () => phase.system === 'colony' ? engine.colonyLevelV188 : engine.stationLevelV188;
+  const level = () => phase.system === 'colony' ? engine.colonyLevelV188 : phase.system === 'queens' ? engine.queensLevelV188 : engine.stationLevelV188;
   await waitFor(() => level(), { label: 'dedicated level' });
-  const advance = () => phase.system === 'colony' ? engine.advanceColonyPhaseV188() : engine.advanceStationPhaseV188();
+  const advance = () => phase.system === 'colony' ? engine.advanceColonyPhaseV188() : phase.system === 'queens' ? engine.advanceQueensPhaseV188() : engine.advanceStationPhaseV188();
   for (let guard = 0; level().phase < phase.index && guard < 12; guard += 1) if (!advance()) break;
   // Same placement as a resume or retry at this checkpoint.
   if (engine.checkpoint) for (const [index, actor] of [engine.player, engine.coop].entries()) if (actor) {
@@ -98,6 +103,17 @@ async function jumpToPhase(engine, phase) {
   log('phase', { phase: phase.id, checkpoint: level().checkpointId });
 }
 function closeSceneDialogs() { /* Story dialogs stay: an entry targeting them expects them open. */ }
+
+// Spec 015: a voyage entry may select a world on the chart or open one of the voyage dialogs once landed.
+async function openVoyageStep(launch) {
+  const step = launch.voyage; if (!step?.open && !step?.select) return;
+  const voyage = await waitFor(() => globalThis.__ATF_VOYAGE_V188__?.ui, { label: 'voyage hook' });
+  if (step.select) voyage.select(step.select);
+  if (step.open === 'wake-card') voyage.openWakeCard();
+  else if (step.open === 'report') voyage.openWatchReport({ thenOrbit: true });
+  else if (step.open === 'orbit') voyage.openOrbitView();
+  else if (String(step.open).startsWith('landmark:')) voyage.openLandmark(String(step.open).slice(9));
+}
 
 async function runLaunch() {
   const launch = state.launch;
@@ -128,12 +144,12 @@ async function runLaunch() {
     if (activeView() !== 'hub') api.showView('hub');
     await waitFor(() => activeView() === 'hub' && api.hubEngine.running, { label: 'hub' });
     const hub = api.hubEngine, room = hub.isAsphodeleV188?.() ? hub.currentRoom?.()?.id : hub.currentRoom?.()?.id;
-    state.landed = launch.asphodele ? `asphodele:${room}` : `hub:${room}`; return;
+    state.landed = launch.asphodele ? `asphodele:${room}` : `hub:${room}`; await openVoyageStep(launch); return;
   }
   if (launch.kind === 'view') {
     if (launch.view === 'xenotrials') globalThis.__ATF_XENO_TRIALS_V96__?.open(); else api.showView(launch.view);
     await waitFor(() => activeView() === launch.view, { label: `view ${launch.view}` });
-    state.landed = `view:${launch.view}`; return;
+    state.landed = `view:${launch.view}`; await openVoyageStep(launch); return;
   }
   if (launch.kind === 'cinematic') {
     const story = await waitFor(() => globalThis.__ATF_STORY_V188__, { label: 'story hook' });
@@ -148,6 +164,8 @@ async function runLaunch() {
 function applyToggles() {
   const api = globalThis.__ATF_V51__; if (!api) return;
   const engine = api.engine, t = state.toggles;
+  // Owner switch Q-M4 (2026-11-28): force the former atlas squad renderer for comparison (dev only, never saved).
+  if (engine) engine.squadRigDevOffV188 = Boolean(t.squadLegacyAtlas);
   if (engine?.running) {
     for (const actor of [engine.player, engine.coop].filter(Boolean)) {
       if (t.godMode) { actor.health = Math.max(actor.health || 0, actor.maxHealth || 100); actor.armor = Math.max(actor.armor || 0, actor.maxArmor || 50); actor.downed = false; actor.bleedOut = 0; }
@@ -158,7 +176,8 @@ function applyToggles() {
       }
     }
     if (t.reveal) for (const enemy of engine.enemies || []) if (enemy.alive) enemy.revealed = Math.max(enemy.revealed || 0, 1);
-    if (t.noSpawns) engine.enemies = (engine.enemies || []).filter(enemy => enemy.devRangeV188);
+    // Range targets stay, with the facehuggers a range Carrier releases (its own behaviour, src/caste-behaviors-v188.js).
+    if (t.noSpawns) engine.enemies = (engine.enemies || []).filter(enemy => enemy.devRangeV188 || String(enemy.carrierBroodV188 || '').startsWith('dev-range-'));
     if (t.noSpawns && engine.hordeDirectorV132) engine.hordeDirectorV132.phase = 'exhausted';
   }
   const hub = api.hubEngine;
@@ -215,7 +234,7 @@ function drawOverlays(engine) {
     for (const a of [engine.player, engine.coop, ...(engine.activeSquadActors?.() || [])].filter(Boolean)) ctx.strokeRect(a.x, a.y, a.w, a.h);
   }
   if (t.places) {
-    const level = engine.colonyLevelV188 || engine.stationLevelV188;
+    const level = engine.colonyLevelV188 || engine.stationLevelV188 || engine.queensLevelV188;
     ctx.fillStyle = 'rgba(210,140,255,.95)'; ctx.strokeStyle = 'rgba(210,140,255,.7)';
     for (const [name, value] of Object.entries(level?.places || {})) {
       const points = Array.isArray(value) ? value.filter(Number.isFinite).map(x => ({ x, y: level.places.floorY || 600 }))
@@ -247,7 +266,8 @@ function drawOverlays(engine) {
 
 // —— Dev HUD (dev page only; player screens are untouched) ——
 const TOGGLE_LABELS = [['godMode', 'Mode dieu'], ['infiniteAmmo', 'Munitions infinies'], ['reveal', 'Révéler (carte, hostiles)'], ['noSpawns', 'Aucune apparition'],
-  ['colliders', 'Collisions'], ['places', 'Lieux et checkpoint'], ['spawnZones', 'Zones d’apparition'], ['footLine', 'Ligne des pieds et attaches']];
+  ['colliders', 'Collisions'], ['places', 'Lieux et checkpoint'], ['spawnZones', 'Zones d’apparition'], ['footLine', 'Ligne des pieds et attaches'],
+  ['squadLegacyAtlas', 'Coéquipiers : ancien rendu (atlas)']];
 function mountHud() {
   const style = document.createElement('link'); style.rel = 'stylesheet'; style.href = new URL('./dev-v188.css', import.meta.url).href; document.head.append(style);
   const hud = document.createElement('aside'); hud.id = 'atf-dev-hud-v188'; hud.className = 'atf-dev-hud-v188'; hud.setAttribute('aria-label', 'Outils de développement');

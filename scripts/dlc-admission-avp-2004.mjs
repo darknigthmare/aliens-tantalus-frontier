@@ -7,6 +7,19 @@ import { join } from 'node:path';
 const MANIFEST = 'scripts/dlc/avp-2004/MANIFEST.json';
 const REVIEWED_SHA256 = 'e1d8f5d1669db991687294bc2bfd621bc6476675f86bb296fc98f00d0e024548';
 const SOURCE_ROOT = 'scripts/dlc/avp-2004';
+// Original PR #74 (source candidates only). Closed admission, never a wildcard.
+const RELIEF_SOURCE_ROOT_20261126 = 'assets/openai/sprites/avp2004-reliefs-v001';
+const RELIEF_SOURCE_FILES_20261126 = new Set([
+  "GALLERY.md",
+  "README.md",
+  "avp2004-crowned-human-relief-tile.png",
+  "avp2004-headdress-human-relief-tile.png",
+  "avp2004-mask-relief-tile.png",
+  "avp2004-ritual-wall-panel.png",
+  "avp2004-serpent-relief-tile.png",
+  "manifest.json"
+]
+  .map(name => RELIEF_SOURCE_ROOT_20261126 + '/' + name));
 const ARCHIVE_ROOT = 'archives/local-recovery-20261125';
 export const AVP_RUNTIME_PATH = 'src/dlc/avp-2004/index.html';
 export const AVP_PUBLIC_DIRECTORIES = new Set(['src/dlc', 'src/dlc/avp-2004']);
@@ -57,6 +70,9 @@ export function reviewedAvpInventory() {
 /** Only this extension's exact runtime is admitted. Other DLCs retain their own admission. */
 export function avpPathAdmission(path, { directory = false, built = false } = {}) {
   if (!validPath(path)) return false;
+  if (path === RELIEF_SOURCE_ROOT_20261126) return !built && directory;
+  if (path.startsWith(RELIEF_SOURCE_ROOT_20261126 + '/'))
+    return !built && !directory && RELIEF_SOURCE_FILES_20261126.has(path);
   if (AVP_PUBLIC_DIRECTORIES.has(path)) return directory;
   if (path === AVP_RUNTIME_PATH) return !directory;
   if (path.startsWith('src/dlc/avp-2004/')) return false;
@@ -77,7 +93,7 @@ export async function verifyAvpAdmission(root, { built = false } = {}) {
     assert.equal(hash(await readFile(absolute)), record.sha256, 'Changed AVP bytes: ' + record.path);
   }
   if (built) {
-    for (const path of [SOURCE_ROOT, ARCHIVE_ROOT]) {
+    for (const path of [SOURCE_ROOT, ARCHIVE_ROOT, RELIEF_SOURCE_ROOT_20261126]) {
       try { await lstat(join(root, path)); } catch (error) { if (error.code === 'ENOENT') continue; throw error; }
       throw new Error('Source-only AVP records leaked into the public build: ' + path);
     }

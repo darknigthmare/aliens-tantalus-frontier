@@ -86,7 +86,7 @@ const hearing = page => page.locator('dialog[data-confrontation-v188]');
   await page.locator('[data-confrontation-piece-v188="pda-email"]').click(); await page.waitForTimeout(200); // manifest: decisive (mouse)
   check('A: mouse · decisive piece gains ground', /TERRAIN 2\/10/.test(await statusText(page)), await statusText(page));
   await page.locator('[data-confrontation-silence-v188]').tap(); await page.waitForTimeout(200); // seals: no seal held, silence (touch)
-  check('A: touch · silence costs nothing', /ÉCHANGE 4\/7 · TERRAIN 2\/10 · CRÉDIBILITÉ 2\/3/.test(await statusText(page)), await statusText(page));
+  check('A: touch · silence costs nothing', /ÉCHANGE 4\/8 · TERRAIN 2\/10 · CRÉDIBILITÉ 2\/3/.test(await statusText(page)), await statusText(page));
   const before = (await stored(page)).storyCampaignV188.confrontationsV188?.['act5-halloran-quay'];
   check('A: each exchange is saved', before?.round === 3 && before?.ground === 2 && before?.credibility === 2, before);
   await page.goto(baseUrl, { waitUntil: 'domcontentloaded' }); await page.locator('#title-start').click({ timeout: 45000 });
@@ -94,7 +94,7 @@ const hearing = page => page.locator('dialog[data-confrontation-v188]');
   // The save reopens on the command view, whose table reopens the hearing by itself (modal); navigate only otherwise.
   if (!(await hearing(page).isVisible())) await navigate(page, 'command');
   await hearing(page).waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
-  check('A: reload resumes at the fourth clause', /ÉCHANGE 4\/7/.test(await statusText(page)) && await page.locator('[data-confrontation-piece-v188="pda-email"][disabled]').count() === 1, await statusText(page));
+  check('A: reload resumes at the fourth clause', /ÉCHANGE 4\/8/.test(await statusText(page)) && await page.locator('[data-confrontation-piece-v188="pda-email"][disabled]').count() === 1, await statusText(page));
   await page.keyboard.press('6'); await page.waitForTimeout(150); // orders ← CASSIUS
   await page.keyboard.press('4'); await page.waitForTimeout(150); // directive ← BISHOP-9
   await page.keyboard.press('5'); await page.waitForTimeout(150); // collapse ← cradles
@@ -115,7 +115,7 @@ const hearing = page => page.locator('dialog[data-confrontation-v188]');
   const { context, page } = await session({ language: 'en', viewport: { width: 390, height: 844 } });
   await importProfile(page, fixture({ reducedMotion: true }), 'qa-confrontation-b.json');
   await hearing(page).waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
-  check('B: hearing opens in English', /EXCHANGE 1\/7/.test(await statusText(page)) && /DIRECTOR HALLORAN/.test(await page.locator('[data-confrontation-live-v188]').textContent()), await statusText(page));
+  check('B: hearing opens in English', /EXCHANGE 1\/8/.test(await statusText(page)) && /DIRECTOR HALLORAN/.test(await page.locator('[data-confrontation-live-v188]').textContent()), await statusText(page));
   await shot(page, 'b-01-reduced-motion');
   const fit = await hearing(page).evaluate(node => ({ scroll: node.scrollWidth, client: node.clientWidth, page: document.documentElement.scrollWidth, width: innerWidth }));
   check('B: phone width · no horizontal overflow', fit.scroll <= fit.client + 1 && fit.page <= fit.width + 1, fit);

@@ -295,18 +295,17 @@ export function applyColonyMissionResultV188(save, { success = false, campaignId
 
 // —— C5 « La nuit des murs »: the walls set the difficulty (§6.2), once per launch ——
 export function colonyWallsLevelV188(save) { return normalizeColonyV188(save?.colonyV188).sites.walls.validated; }
-/** [PROPOSÉ] Sas soudés +40 munitions ; mur nord : blindage 60 ; tourelles sentinelles : +80 munitions. */
+/** Historical table of the retired C5 launch bonus (sas soudés +40 munitions ; mur nord : blindage 60 ; tourelles : +80 munitions). */
 export function colonyC5LaunchBonusV188(level) {
   const value = Math.max(0, Math.min(3, Math.floor(Number(level) || 0)));
   return Object.freeze({ level: value, ammo: (value >= 1 ? 40 : 0) + (value >= 3 ? 80 : 0), armour: value >= 2 ? 60 : 0 });
 }
+// Owner decision LC-1 (2026-11-28): the launch bonus is removed. The walls level now acts in the siege itself
+// (sentries, breach integrity and belts, colony-siege-v188.js); the launch only reports the level. Nothing is given.
+export const COLONY_C5_LAUNCH_BONUS_RETIRED_V188 = true;
 export function applyColonyC5LaunchV188(save, campaignId) {
   if (campaignId !== COLONY_C5_CAMPAIGN_ID_V188 || !save?.player) return null;
-  const bonus = colonyC5LaunchBonusV188(colonyWallsLevelV188(save));
-  if (!bonus.ammo && !bonus.armour) return bonus;
-  if (bonus.ammo && save.player.ammo && typeof save.player.ammo === 'object') save.player.ammo.primary = (Number(save.player.ammo.primary) || 0) + bonus.ammo;
-  if (bonus.armour) save.player.armor = Math.max(Number(save.player.armor) || 0, bonus.armour);
-  return bonus;
+  return Object.freeze({ level: colonyC5LaunchBonusV188(colonyWallsLevelV188(save)).level, ammo: 0, armour: 0 });
 }
 
 // —— Decisions: C4 (§6.2) and « Le prix de Grue » ——

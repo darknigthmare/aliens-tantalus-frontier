@@ -461,6 +461,9 @@ export function simulateGalaxy(save, options = {}) {
   if (options.advanceClock !== false) nextSave.clock = clockAfter(nextSave.clock, hours);
   const endClock = clone(nextSave.clock);
   const ticks = hours / 6;
+  // V188 owner decision 2026-11-29 (playthrough R8): during an interstellar trip the infestation of the
+  // worlds grows at this rate (a decline is not slowed). 1 outside a trip.
+  const infestationRateV188 = Number.isFinite(Number(options.infestationRateV188)) ? Math.max(0, Math.min(1, Number(options.infestationRateV188))) : 1;
   const unlockedBefore = new Set(Array.isArray(nextSave.galaxy.unlockedWorldIds) ? nextSave.galaxy.unlockedWorldIds : []);
   const worldChanges = [];
   const generatedAlerts = [];
@@ -485,7 +488,7 @@ export function simulateGalaxy(save, options = {}) {
       + Math.max(0, 45 - before.stability) * 0.004
       + jitter
     ) * ticks;
-    state.infestation = round(clamp(before.infestation + infestationGrowth));
+    state.infestation = round(clamp(before.infestation + (infestationGrowth > 0 ? infestationGrowth * infestationRateV188 : infestationGrowth)));
 
     const stabilityDelta = (
       (45 - state.infestation) * 0.006

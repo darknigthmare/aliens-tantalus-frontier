@@ -1,12 +1,14 @@
 // V188 — Asphodèle station front, part 2: the station side missions (bible
 // §7.2 « Annexes ») and the replayable local contracts (§7.2 « Locales »),
 // among them « Relais en dérive », which opens the relay room (§7.3, §42.2).
-// Spec: specs/007-hub-asphodele/. Pure data and rules, no DOM, no import:
+// Spec: specs/007-hub-asphodele/. Pure data and rules, no DOM; one pure import (MD-1, the outcome reader of the
+// added missions, which imports nothing of the station):
 // `station-asphodele-v188.js` reads these locks for every campaign list, and
 // `asphodele-hub-v188.js` reads the contract counters.
 // Ids, titles, givers and objectives come from bible §7.2. Locks, registers and
 // effects marked [PROPOSÉ] are recorded in bible §7.6.
 
+import { addedAirlockSecurityV188 } from './added-mission-outcomes-v188.js';
 const t = (fr, en) => Object.freeze({ fr, en });
 const has = (list, id) => Array.isArray(list) && list.includes(id);
 const completed = save => Array.isArray(save?.galaxy?.completedCampaignIds) ? save.galaxy.completedCampaignIds : [];
@@ -154,7 +156,8 @@ export const ASPHODELE_WORKFORCE_MAX_V188 = 3;
 export function asphodeleStationIndicesV188(save) {
   const counts = normalizeContractCountsV188(save?.asphodeleHubV188?.contracts), effects = ASPHODELE_CONTRACT_EFFECTS_V188;
   return Object.freeze({
-    security: Math.min(ASPHODELE_SECURITY_MAX_V188, counts.vents * effects.vents.securityPerContract + counts.night * effects.night.securityPerContract),
+    // MD-1 (f), owner decision of 2026-11-29: airlock 7 purged (« Le sas 7 ») adds to station security.
+    security: Math.min(ASPHODELE_SECURITY_MAX_V188, counts.vents * effects.vents.securityPerContract + counts.night * effects.night.securityPerContract + addedAirlockSecurityV188(save)),
     infestation: Math.max(0, ASPHODELE_STATION_INFESTATION_START_V188 + counts.nest * effects.nest.stationInfestationPerContract),
     workforce: Math.min(ASPHODELE_WORKFORCE_MAX_V188, counts.synthetic * effects.synthetic.workforcePerContract),
     sections: counts.module, relays: counts[RELAY_DRIFT_KEY_V188], nights: counts.night, wrecks: counts.wreck

@@ -86,8 +86,22 @@ export function colonyPopulationBonusRawV188(save) {
   const value = Math.floor(Number(save?.colonyMissionsV188?.population));
   return Number.isFinite(value) ? Math.max(0, Math.min(12, value)) : 0;
 }
-/** Active sites (invested above validated) allowed: 1 + one per two rescued or added [PROPOSÉ]. */
-export function colonyActiveLimitV188(save) { return 1 + Math.floor((colonyRescuedV188(save) + colonyPopulationBonusRawV188(save)) / 2); }
+/** Owner decision LC-2 (2026-11-28): colonists lost during the night of the walls or the evacuation
+ * (`storyCampaignV188.act5.siegeV188.losses`, read raw here) leave the roll call and Port-Méridien's population. */
+export function colonyNightLossesV188(save) {
+  const value = Math.floor(Number(save?.storyCampaignV188?.act5?.siegeV188?.losses));
+  return Number.isFinite(value) ? Math.max(0, Math.min(99, value)) : 0;
+}
+/** Owner decision MD-1 (2026-11-29), outcome (l): the survivors « Le quai nord » brought back settle in Port-Méridien
+ * (`storyCampaignV188.quaiNordV188.survivors`, 0-4, read raw here; they were already counted at the roll call). */
+export function colonyQuaiNordSettlersV188(save) {
+  const value = Math.floor(Number(save?.storyCampaignV188?.quaiNordV188?.survivors));
+  return Number.isFinite(value) ? Math.max(0, Math.min(4, value)) : 0;
+}
+/** Port-Méridien's population: rescued + added + the north-quay settlers, minus the night's losses, never below zero. */
+export function colonyPopulationV188(save) { return Math.max(0, colonyRescuedV188(save) + colonyPopulationBonusRawV188(save) + colonyQuaiNordSettlersV188(save) - colonyNightLossesV188(save)); }
+/** Active sites (invested above validated) allowed: 1 + one per two people of the population [PROPOSÉ]. */
+export function colonyActiveLimitV188(save) { return 1 + Math.floor(colonyPopulationV188(save) / 2); }
 /** Q25 A (bible §6.3): once C1 « Tenir le port » is done, a level is validated only by a local mission
  * (`applyColonyMissionResultV188`, colony-missions-v188.js); before it, the provisional rule below still applies. */
 export function colonyLocalValidationActiveV188(save) {
@@ -108,6 +122,7 @@ export function colonySnapshotV188(save, language = 'fr') {
   const active = Object.values(colony.sites).filter(entry => entry.invested > entry.validated).length;
   return Object.freeze({
     open: colonyReconstructionOpenV188(save), tier: colonyTierV188(colony), rescued: colonyRescuedV188(save),
+    population: colonyPopulationV188(save), nightLosses: colonyNightLossesV188(save),
     active, activeLimit: colonyActiveLimitV188(save),
     sites: COLONY_SITES_V188.map(definition => {
       const state = colony.sites[definition.id], next = state.invested < 3 ? COLONY_LEVEL_COSTS_V188[state.invested] : null;

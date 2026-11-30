@@ -25,6 +25,9 @@ import { CETO_V75, isCetoV75, updateCetoV75 } from './enemy-ceto-v75.js';
 import { cancelTacticalReloadV77 } from './tactical-reload-v77.js';
 import { findLargeMissionActorPlacementV72, isLargeMissionActorV72, largeMissionActorFitsV72 } from './mission-large-actor-placement-v72.js';
 import { APC_CONVOY_LIMITS_V121 } from './apc-convoy-state-v121.js';
+// V188 spec 015 (owner decision V-7, 2026-11-28): the landing site chosen from the orbit view
+// (landing-sites-v188.js). Absent → the template's own insertion, exactly as before.
+import { landingSitePointV188 } from './landing-sites-v188.js';
 
 const WORLD_WIDTH = 6200;
 const WORLD_HEIGHT = 1080;
@@ -367,6 +370,8 @@ export function withV52LevelRuntime(BaseEngine) {
     start(options = {}) {
       this.v52EnemyCatalog = asList(options.enemyCatalog);
       this.missionLocalZoneIdV121 = null;
+      this.landingSiteOptionV188 = options.missionLevel && !options.editorProject && !options.forgePlaytest && !options.forgeSessionV141 ? options.landingSiteV188 || null : null;
+      this.landingSiteV188 = null;
       const snapshot = super.start(options);
       if (options.missionLevel && !this.editorMode) {
         this.applyMissionLevelV52(options.missionLevel);
@@ -378,6 +383,8 @@ export function withV52LevelRuntime(BaseEngine) {
     applyMissionLevelV52(plan) {
       if (!plan?.validation?.valid || plan.schemaVersion !== 52) throw new Error('Mission level v52 invalide ou non validé.');
       this.missionLevelRuntime = plan;
+      // The insertion point of this launch: the chosen landing site's node of the runtime plan, else the template spawn.
+      this.landingSiteV188 = landingSitePointV188(plan, this.landingSiteOptionV188);
       this.routeRuntime = {
         ...plan.routeRuntime,
         routeNodes: asList(plan.routeRuntime.routeNodes).map((node) => ({
@@ -417,7 +424,8 @@ export function withV52LevelRuntime(BaseEngine) {
         routes: plan.graph.routes.length,
         zones: plan.biomeZones.length,
         events: plan.events.length,
-        spawns: plan.spawns.length
+        spawns: plan.spawns.length,
+        landingSiteId: this.landingSiteV188?.siteId || null
       });
       return this.getMissionLevelSnapshot();
     }
@@ -541,7 +549,7 @@ export function withV52LevelRuntime(BaseEngine) {
         : [];
       this.ventShortcut = this.vents[0] || { id: 'none', x: -1000, y: -1000, w: 0, h: 0, open: false };
       this.hazards = asList(plan.hazards).map((hazard) => ({ ...hazard }));
-      const spawn = plan.anchors.spawn;
+      const spawn = this.landingSiteV188 || plan.anchors.spawn;
       const extraction = plan.anchors.extraction;
       const power = plan.anchors.power;
       const archive = plan.anchors.archive;
@@ -646,13 +654,13 @@ export function withV52LevelRuntime(BaseEngine) {
       // V188 safe zone at insertion (owner decision, [PROPOSÉ] radius, see
       // insertion-safe-zone-v188.js): set by the outer layer for generic and
       // mode missions only (null for story chapters, Forge playtests and the hub).
-      const safeRadius = Number(this.insertionSafeZoneV188?.radius) || 0, insertion = plan.anchors?.spawn;
+      const site = this.landingSiteV188, safeRadius = Number(this.insertionSafeZoneV188?.radius) || 0, insertion = site || plan.anchors?.spawn;
       const graphNodes = asList(plan.graph?.nodes);
       const fromInsertion = (node) => insertion ? Math.hypot(node.x - insertion.x, node.y - insertion.y) : Infinity;
       // Node spread (±76 px) and body offsets stay inside the margin.
       const safeNodeFor = (node) => {
         if (!safeRadius || !insertion || fromInsertion(node) >= safeRadius + INSERTION_SAFE_MARGIN_V188) return node;
-        const clear = graphNodes.filter((candidate) => candidate.anchor !== 'spawn' && fromInsertion(candidate) >= safeRadius + INSERTION_SAFE_MARGIN_V188);
+        const clear = graphNodes.filter((candidate) => candidate.anchor !== 'spawn' && candidate.id !== site?.nodeId && fromInsertion(candidate) >= safeRadius + INSERTION_SAFE_MARGIN_V188);
         if (!clear.length) return node;
         // Nearest clear node, the same zone first: the patrol keeps its sector.
         const by = (list) => list.sort((a, b) => Math.hypot(a.x - node.x, a.y - node.y) - Math.hypot(b.x - node.x, b.y - node.y))[0];
@@ -660,15 +668,16 @@ export function withV52LevelRuntime(BaseEngine) {
       };
       for (const spawn of this.missionLevelSpawns.values()) {
         // Never on the player's insertion node: an awake patrol there attacks during the landing.
-        const nodes = nodesByZone.get(spawn.zoneId) || [], awayFromInsertion = nodes.filter((node) => node.anchor !== 'spawn');
+        const nodes = nodesByZone.get(spawn.zoneId) || [], awayFromInsertion = nodes.filter((node) => node.anchor !== 'spawn' && node.id !== site?.nodeId);
         const zone = zones.get(spawn.zoneId);
         const count = Math.min(spawn.count || spawn.baseCount || 1, activeEnemies.length - cursor);
         for (let index = 0; index < count; index += 1) {
           const enemy = activeEnemies[cursor++];
           let node = nodes[index % Math.max(1, nodes.length)] || { x: (zone?.x || 600) + 120 + index * 90, y: fallbackGroundY };
-          if (node.anchor === 'spawn' && awayFromInsertion.length) node = awayFromInsertion[index % awayFromInsertion.length];
-          // Awake patrols only: delayed waves stay where their event wakes them.
-          const safeNode = spawn.active ? safeNodeFor(node) : node;
+          if ((node.anchor === 'spawn' || node.id === site?.nodeId) && awayFromInsertion.length) node = awayFromInsertion[index % awayFromInsertion.length];
+          // Awake patrols only: delayed waves stay where their event wakes them. From a landing site every
+          // wave is placed behind the safe zone, since the site may stand in a zone whose wave wakes on entry.
+          const safeNode = spawn.active || site ? safeNodeFor(node) : node;
           if (safeNode !== node) { enemy.insertionSafeZoneMovedV188 = { from: node.id || null, to: safeNode.id || null }; node = safeNode; }
           enemy.x = clamp(node.x + (index % 3 - 1) * 76, 0, this.missionLevelBounds.width - enemy.w);
           enemy.y = node.y - enemy.h;

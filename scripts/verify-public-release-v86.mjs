@@ -1,3 +1,9 @@
+import { publicEarthDlcPathAdmissionV12, earthRecoveryFileV11, verifyEarthDlcV12 } from './public-alien-earth-dlc-admissions.mjs';
+import { riverOfPainPathAdmission, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
+import { publicAlienBlackoutPathAdmission20261125, verifyAlienBlackoutRecovery20261125 } from './public-alien-blackout-admissions-20261125.mjs';
+import { publicCovenantPathAdmissionV011 } from './public-covenant-admissions-v011.mjs';
+import { verifyCovenantBundleV011, verifyCovenantAssetsV011, covenantSourceMetadataPathV011,
+  reviewedCovenantSourceMetadataV011 } from './build-covenant-v011.mjs';
 import { avpPathAdmission, verifyAvpAdmission } from './dlc-admission-avp-2004.mjs';
 import { DEV_TOOLS_FILES_V188, isDevToolsPublicPathV188 } from './build-dev-tools-v188.mjs';
 import { publicAliens1986DlcPathAdmission, aliens1986RecoveryFile, verifyAliens1986DlcAdmissions } from './public-aliens1986-dlc-admissions.mjs';
@@ -476,6 +482,26 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-accessibility-v188.mjs',
   'scripts/verify-reactive-lines-v188.mjs',
   'scripts/verify-caste-behaviors-v188.mjs',
+  'scripts/verify-combat-register-v188.mjs',
+  'scripts/verify-combat-castes-v188.mjs',
+  'scripts/verify-combat-squad-v188.mjs',
+  'scripts/verify-combat-rules-v188.mjs',
+  'scripts/verify-colony-siege-v188.mjs',
+  'scripts/verify-interlude-hunt-v188.mjs',
+  'scripts/verify-story-quai-nord-v188.mjs',
+  // V188 owner decisions of 2026-11-28 (mission classes, audit link, missions of bible §5.9-§5.10): source-only exact paths.
+  'docs/development/MISSION_CLASSES_V188.md',
+  'scripts/verify-mission-classes-v188.mjs',
+  'scripts/audit-campaigns-after-fiorina-v188.mjs',
+  'scripts/verify-campaigns-after-fiorina-v188.mjs',
+  'scripts/verify-lot-c-decisions-v188.mjs',
+  'scripts/verify-added-missions-v188.mjs',
+  'scripts/verify-added-outcomes-v188.mjs',
+  'scripts/verify-annex-names-v188.mjs',
+  'scripts/verify-second-entries-v188.mjs',
+  'scripts/qa-aftermath-entries-v188.mjs',
+  'scripts/qa-owner-decisions-20261128-v188.mjs',
+  'scripts/qa-campaign-sieges-v188.mjs',
   'scripts/verify-origin-abilities-v188.mjs',
   'scripts/verify-story-cinematics-v188.mjs',
   'scripts/verify-story-dossier-v188.mjs',
@@ -558,6 +584,7 @@ const FORGE_TOOLING_V140 = new Set([
   // V188 dedicated colony levels C1-C4: suite and spec, source-only exact paths.
   'scripts/verify-colony-levels-v188.mjs',
   'scripts/qa-colony-levels-v188.mjs',
+  'scripts/qa-combat-campaign-v188.mjs',
   // V188 the M577 to scale everywhere (owner decisions 2026-11-22, round 2): suite and browser pass, source-only exact paths.
   'scripts/verify-m577-everywhere-v188.mjs',
   'scripts/qa-apc-levels-v188.mjs',
@@ -568,6 +595,8 @@ const FORGE_TOOLING_V140 = new Set([
   // V188 dedicated Asphodèle station levels S1-S4: suite, browser QA and spec, source-only exact paths.
   'scripts/verify-station-levels-v188.mjs',
   'scripts/qa-station-levels-v188.mjs',
+  'scripts/verify-queens-levels-v188.mjs',
+  'scripts/qa-queens-levels-v188.mjs',
   'specs/009-niveaux-station',
   'specs/009-niveaux-station/spec.md',
   'specs/009-niveaux-station/plan.md',
@@ -588,6 +617,22 @@ const FORGE_TOOLING_V140 = new Set([
   'specs/013-bioforge/spec.md',
   'specs/013-bioforge/plan.md',
   'specs/013-bioforge/tasks.md',
+  // V188 secondary motion of the modular marine: note, contact sheets, suite and browser capture, source-only exact paths.
+  'docs/development/PLAYER_MOTION_V188.md',
+  'docs/development/PLAYER_MOTION_V188_MISSION.jpg',
+  'docs/development/PLAYER_MOTION_V188_HUB.jpg',
+  'scripts/verify-player-motion-v188.mjs',
+  'scripts/qa-player-motion-v188.mjs',
+  'scripts/verify-player-posture-v188.mjs',
+  'scripts/verify-squad-motion-rig-v188.mjs',
+  'scripts/qa-posture-squad-v188.mjs',
+  'scripts/qa-squad-likeness-v188.mjs',
+  // V188 owner decisions of 2026-11-29 (« Rampant » caste, Act I horde, finish prices, M56 harness, one-handed pistol).
+  'scripts/verify-crawler-caste-v188.mjs',
+  'scripts/verify-owner-decisions-20261129-v188.mjs',
+  'scripts/qa-owner-decisions-20261129-v188.mjs',
+  'scripts/verify-owner-decisions-20261129b-v188.mjs',
+  'scripts/qa-owner-decisions-20261129b-v188.mjs',
   // V188 developer tools (spec 012): hidden scene launcher and shooting range. Source admission of
   // the exact paths; since the owner decision of 2026-11-23 the devtools/ files are also shipped,
   // under one hidden directory (see DEV_TOOLS_FILES_V188 below). Scripts, specs and docs stay source-only.
@@ -606,6 +651,10 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/qa-dev-tools-built-v188.mjs',
   'scripts/verify-dev-tools-v188.mjs',
   'scripts/qa-dev-tools-v188.mjs',
+  // V188 shooting-range measurement pass and tuning report (2026-11-23), source-only exact paths.
+  'scripts/qa-range-measure-v188.mjs',
+  'docs/development/STAND_DE_TIR_REGLAGES_V188.md',
+  'docs/development/stand-de-tir-reglages-v188.json',
   'specs/012-outils-dev',
   'specs/012-outils-dev/spec.md',
   'specs/012-outils-dev/plan.md',
@@ -616,11 +665,24 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/qa-arsenal-v188.mjs',
   'scripts/verify-weapon-franchise-v188.mjs',
   'scripts/qa-arsenal-franchise-v188.mjs',
+  'scripts/verify-weapon-franchise-lot-c-v188.mjs',
+  'scripts/qa-arsenal-lot-c-v188.mjs',
   'docs/development/ARSENAL_COMPLETION_V188.md',
   'specs/014-arsenal',
   'specs/014-arsenal/spec.md',
   'specs/014-arsenal/plan.md',
   'specs/014-arsenal/tasks.md',
+  // V188 interstellar voyage (spec 015): suite, browser QA and spec, source-only exact paths.
+  'scripts/verify-voyage-v188.mjs',
+  'scripts/qa-voyage-v188.mjs',
+  // Owner decisions of 2026-11-28 on the voyage (start at Cocyte, landing sites, stowaway, phone chart).
+  'scripts/verify-landing-sites-v188.mjs',
+  'scripts/verify-voyage-decisions-v188.mjs',
+  'scripts/qa-voyage-decisions-v188.mjs',
+  'specs/015-voyage-interstellaire',
+  'specs/015-voyage-interstellaire/spec.md',
+  'specs/015-voyage-interstellaire/plan.md',
+  'specs/015-voyage-interstellaire/tasks.md',
   'docs/development/INSERTION_ART_SLOTS_V188.md',
   'docs/development/INSERTION_ART_PROVENANCE_20261116.json',
   'docs/development/INSERTION_ART_QA_20261116.md',
@@ -738,6 +800,11 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-bugfix-full-run-v188.mjs',
   'scripts/verify-owner-decisions-20261123-v188.mjs',
   'docs/development/PLAYTHROUGH_V188_20261122.md',
+  // V188 browser playthrough of 2026-11-28 (regressions + run log), source-only exact paths.
+  'scripts/verify-bugfix-playthrough-20261128-v188.mjs',
+  'docs/development/PLAYTHROUGH_V188_20261128.md',
+  // V188 owner decisions of 2026-11-29 on that playthrough (R1-R8 regressions), source-only exact path.
+  'scripts/verify-bugfix-owner-20261129-v188.mjs',
   // V188 mission VFX pass (slots + sourcing table), source-only exact paths.
   'scripts/verify-vfx-v188.mjs',
   'docs/development/VFX_V188.md',
@@ -763,6 +830,30 @@ const FORGE_TOOLING_V140 = new Set([
   // Source-only narrative design bible; never shipped in a built distribution.
   'docs/narrative',
   'docs/narrative/CAMPAGNE_PRINCIPALE.md',
+  // DLC bible consolidation: exact source-only documents, never shipped.
+  'docs/narrative/dlc',
+  'docs/narrative/dlc/RECUPERATION_20261126.json',
+  'docs/narrative/dlc/RECUPERATION_20261126.md',
+  'docs/narrative/DLC_DISCUSSIONS_20261126.json',
+  'docs/narrative/DLC_INDEX_20261126.md',
+  'docs/narrative/dlc/40th-anniversary.md',
+  'docs/narrative/dlc/alien-1979-nostromo.md',
+  'docs/narrative/dlc/alien-blackout.md',
+  'docs/narrative/dlc/alien-covenant.md',
+  'docs/narrative/dlc/alien-earth.md',
+  'docs/narrative/dlc/alien-isolation.md',
+  'docs/narrative/dlc/alien-resurrection.md',
+  'docs/narrative/dlc/alien-romulus.md',
+  'docs/narrative/dlc/alien3-fiorina.md',
+  'docs/narrative/dlc/alien5-projet-lazare.md',
+  'docs/narrative/dlc/aliens-1986.md',
+  'docs/narrative/dlc/avp-2004.md',
+  'docs/narrative/dlc/avp-requiem.md',
+  'docs/narrative/dlc/colonial-marines.md',
+  'docs/narrative/dlc/out-of-the-shadows.md',
+  'docs/narrative/dlc/prometheus.md',
+  'docs/narrative/dlc/river-of-pain.md',
+  'docs/narrative/dlc/sea-of-sorrows.md',
   // Narrow, source-only admission for the arsenal specification; not shipped.
   'docs/arsenal',
   'docs/arsenal/README.md',
@@ -1182,23 +1273,38 @@ const FIORINA_INTEGRATION_SOURCE_ONLY_V114 = new Set([
   '.github/workflows/fiorina-native-v114.yml'
 ]);
 
-// Generated AVP ritual art is source-only; admit this closed batch, never a folder wildcard.
-const AVP_RITUAL_SPRITES_SOURCE_DIRECTORY_20261126 = 'assets/openai/sprites/avp2004-reliefs-v001';
-const AVP_RITUAL_SPRITES_SOURCE_FILES_20261126 = new Set([
-  'assets/openai/sprites/avp2004-reliefs-v001/avp2004-ritual-wall-panel.png',
-  'assets/openai/sprites/avp2004-reliefs-v001/avp2004-serpent-relief-tile.png',
-  'assets/openai/sprites/avp2004-reliefs-v001/avp2004-mask-relief-tile.png',
-  'assets/openai/sprites/avp2004-reliefs-v001/avp2004-crowned-human-relief-tile.png',
-  'assets/openai/sprites/avp2004-reliefs-v001/avp2004-headdress-human-relief-tile.png',
-  'assets/openai/sprites/avp2004-reliefs-v001/manifest.json',
-  'assets/openai/sprites/avp2004-reliefs-v001/README.md',
-  'assets/openai/sprites/avp2004-reliefs-v001/GALLERY.md',
+// Exact AVP production sources remain outside the playable distribution.
+// A generated candidate is not a runtime asset or a fidelity certification.
+const AVP_PRODUCTION_SOURCE_DIRECTORIES_20261126 = new Set([
+  "docs/narrative/dlc/avp-2004-production-20261126",
+  "assets/openai/sprites/avp2004-production-v001"
+]);
+const AVP_PRODUCTION_SOURCE_FILES_20261126 = new Set([
+  "docs/narrative/dlc/avp-2004-production-20261126/README.md",
+  "docs/narrative/dlc/avp-2004-production-20261126/SOURCES.md",
+  "docs/narrative/dlc/avp-2004-production-20261126/INVENTORY.md",
+  "docs/narrative/dlc/avp-2004-production-20261126/runtime-inventory.json",
+  "docs/narrative/dlc/avp-2004-production-20261126/PRODUCTION_SPECIFICATIONS.md",
+  "docs/narrative/dlc/avp-2004-production-20261126/production-specs.json",
+  "docs/narrative/dlc/avp-2004-production-20261126/GALLERY.md",
+  "docs/narrative/dlc/avp-2004-production-20261126/manifest.json",
+  "docs/narrative/dlc/avp-2004-production-20261126/canon-research.json",
+  "assets/openai/sprites/avp2004-production-v001/chestburster-human-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/piper-maru-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/earth-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/glacier-face-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/snowcat-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/whalebone-arch-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/whaling-station-facade-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/weyland-satellite-avp2004-v001.png"
 ]);
 
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
-  if (path === AVP_RITUAL_SPRITES_SOURCE_DIRECTORY_20261126) return !built && directory;
-  if (typeof path === 'string' && path.startsWith(AVP_RITUAL_SPRITES_SOURCE_DIRECTORY_20261126 + '/'))
-    return !built && !directory && AVP_RITUAL_SPRITES_SOURCE_FILES_20261126.has(path);
+  if (AVP_PRODUCTION_SOURCE_DIRECTORIES_20261126.has(path)) return !built && directory;
+  if (typeof path === 'string' && [...AVP_PRODUCTION_SOURCE_DIRECTORIES_20261126].some(root => path.startsWith(root + '/')))
+    return !built && !directory && AVP_PRODUCTION_SOURCE_FILES_20261126.has(path);
+  const covenantAdmission = publicCovenantPathAdmissionV011(path, { directory, built });
+  if (covenantAdmission !== null) return covenantAdmission;
   const fiorinaSpriteAdmission = publicFiorinaSpritePathAdmissionV115(path, { directory, built });
   if (fiorinaSpriteAdmission !== null) return fiorinaSpriteAdmission;
   const aliens1986Admission = publicAliens1986DlcPathAdmission(path, { directory, built });
@@ -1209,6 +1315,13 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   const recoveryAdmission = projectRecoveryPathAdmission20261116(path, { directory, built });
   if (recoveryAdmission !== null) return recoveryAdmission;
   if (typeof path !== 'string' || !path || path.includes('\\') || path.startsWith('/')) return false;
+  const earthAdmission = publicEarthDlcPathAdmissionV12(path, { directory, built });
+  if (earthAdmission !== null) return earthAdmission;
+  const riverAdmission = riverOfPainPathAdmission(path, { directory, built });
+  if (riverAdmission !== null) return riverAdmission;
+  // Alien: Blackout v0.7 recovery: exact source-only records, never in a build.
+  const blackoutAdmission = publicAlienBlackoutPathAdmission20261125(path, { directory, built });
+  if (blackoutAdmission !== null) return blackoutAdmission;
   if (TANTALUS_XENO_MERGE_SOURCE_ONLY_V188.has(path)) return !built;
   if (XENO_PRODUCTION_SOURCE_ONLY_V206.has(path)) return !built;
   const productionAdmissionV206 = publicXenoProductionPathAdmissionV206(path, { directory, built });
@@ -1342,6 +1455,24 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
           'Changed Aliens 1986 recovery bytes: ' + path);
         continue;
       }
+      const recoveredEarth = !built && earthRecoveryFileV11(path);
+      if (recoveredEarth) {
+        // Independently pinned archive bytes retain historical QA paths only
+        // in source. No historical report enters the playable distribution.
+        const bytes = await readFile(join(directory, entry.name));
+        assert.equal(bytes.length, recoveredEarth.bytes, 'Changed archived recovery size: ' + path);
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), recoveredEarth.sha256,
+          'Changed archived recovery bytes: ' + path);
+        continue;
+      }
+      if (!built && covenantSourceMetadataPathV011(path)) {
+        // Exact reviewed source metadata, including sprite prompts and public URLs.
+        // The path gate above rejects this file from every built distribution.
+        const bytes = await readFile(join(directory, entry.name));
+        assert.equal(reviewedCovenantSourceMetadataV011(path, bytes, { built }), true,
+          'Unreviewed Covenant source metadata bytes: ' + path);
+        continue;
+      }
       if (!built && AI_TOOLS_FILE_SHA256_V188.has(path)) {
         // Third-party tooling keeps its exact upstream bytes (examples may name
         // generic home paths); it is source-only and rejected from any build.
@@ -1361,7 +1492,12 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyProjectRecoveryArchive20261116(root, { built });
   await verifyAliens1986DlcAdmissions(root, { built });
   await verifyFiorinaSpriteAdmissionsV115(root);
+  if (built) await verifyCovenantAssetsV011(root);
+  else await verifyCovenantBundleV011(root);
   await verifyAvpAdmission(root, { built });
+  if (built) await verifyRiverOfPainRuntime(root);
+  await verifyEarthDlcV12(root, { built });
+  await verifyAlienBlackoutRecovery20261125(root, { built });
   const { USER_REFERENCE_LIBRARY_V100 } = await import(pathToFileURL(join(resolve(root), 'src/user-reference-library-v100.js')).href);
   const registeredJpgs = USER_REFERENCE_LIBRARY_V100.map(entry => entry.path.replace(/^\//, '')).filter(path => path.endsWith('.jpg'));
   assert.deepEqual([...new Set(registeredJpgs)].sort(), [...USER_REFERENCE_JPG_PATHS_V100].sort(), 'Reference JPG allowlist differs from the runtime registry.');

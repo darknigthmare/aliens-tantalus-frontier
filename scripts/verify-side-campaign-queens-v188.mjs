@@ -9,6 +9,7 @@
 // Injections are declared where used: the ship's orbit, the fuel stock, the operation results
 // (`applyQueensOperationResultV188` called as `finalizeOperation` calls it after a resolved success),
 // the Grue pact flag, and the hub crisis events (`crisis:resolved`, `crisis:player-down`) the hub emits.
+import { isQueensLevelCampaignV188, QUEENS_LEVEL_CASTES_V188, QUEENS_LEVEL_CASTE_IDS_V188 } from '../src/queens-mission-levels-v188.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -18,7 +19,10 @@ import { buildObjectiveRuntime } from '../src/game-complete-core.js';
 import { createDefaultSave, migrateSave } from '../src/save.js';
 import { buildMissionLevelV52 } from '../src/mission-levels-v52.js';
 import { getJumpReadinessV115, prepareJumpV116, confirmJumpV115, JUMP_CHARGE_MS_V116 } from '../src/galaxy-jump-v115.js';
-import { applyJumpTravelTimeV188, JUMP_TRAVEL_DAYS_V188 } from '../src/galaxy-travel-v188.js';
+import { applyJumpTravelTimeV188, jumpDaysBetweenV188 } from '../src/galaxy-travel-v188.js';
+// Spec 015: fuel and days follow the distance on the star chart; the suite reads them from the one cost function.
+import { jumpFuelCostV188 } from '../src/star-chart-v188.js';
+import { getShipWorldIdV116 } from '../src/galaxy-jump-v115.js';
 import { deliverTravelMessagesV188, pushCampaignTravelMessageV188, travelMessagesListV188, normalizeTravelMessagesV188 } from '../src/travel-messages-v188.js';
 import { campaignWorldIdsV188, operationCampaignV131 } from '../src/operation-receipts-v131.js';
 import { getSpecialOperationByCampaignIdV131 } from '../src/special-operations-v131.js';
@@ -278,13 +282,14 @@ test('acceptance opens Nacre-7; the real jump costs fuel and 14 days; the arriva
   assert.equal(queensLockReasonV188(save, 'queens-1-1-quai'), 'orbit');
   assert.match(queensLockTextV188('orbit', 'en'), /orbit of Nacre-7/);
   const readiness = getJumpReadinessV115(save, nacre, WORLDS);
-  assert.deepEqual(readiness.reasons, []); assert.equal(readiness.fuel, 2 + Math.ceil(nacre.danger / 3));
+  const orbitBefore = getShipWorldIdV116(save), tripDays = jumpDaysBetweenV188(orbitBefore, nacre.id);
+  assert.deepEqual(readiness.reasons, []); assert.equal(readiness.fuel, jumpFuelCostV188(save, orbitBefore, nacre.id));
   const fuel = save.galaxy.resources.fuel, day = save.clock.day;
   const settlement = jumpToNacre(save);
   assert.equal(settlement.status, 'arrived');
   assert.equal(save.galaxy.resources.fuel, Math.max(fuel, 40) - readiness.fuel);
-  assert.equal(save.clock.day, day + JUMP_TRAVEL_DAYS_V188);
-  assert.equal(queensStateV188(save).arrivedDay, day + JUMP_TRAVEL_DAYS_V188);
+  assert.equal(save.clock.day, day + tripDays);
+  assert.equal(queensStateV188(save).arrivedDay, day + tripDays);
   const ids = normalizeTravelMessagesV188(save.travelMessagesV188).messages.map(message => message.id);
   assert.ok(ids.some(id => id.startsWith('destination-')), 'the existing late destination call');
   assert.equal(ids.filter(id => id.startsWith('campaign-queens-arrival')).length, 1, 'Navarre on arrival');
@@ -396,9 +401,10 @@ test('Arc 2, Echo Basin: travel, order, Broodstorm in its place, gated side miss
   assert.equal(queensLockReasonV188(save, 'queens-2-1-relais'), 'orbit-echo');
   assert.match(queensLockTextV188('orbit-echo', 'fr'), /orbite d’Echo Basin/);
   const readiness = getJumpReadinessV115(save, echoBasin, WORLDS);
-  assert.deepEqual(readiness.reasons, []); assert.equal(readiness.fuel, 2 + Math.ceil(echoBasin.danger / 3));
+  const orbitBefore = getShipWorldIdV116(save);
+  assert.deepEqual(readiness.reasons, []); assert.equal(readiness.fuel, jumpFuelCostV188(save, orbitBefore, echoBasin.id));
   const day = save.clock.day, settlement = jumpTo(save, echoBasin);
-  assert.equal(settlement.status, 'arrived'); assert.equal(save.clock.day, day + JUMP_TRAVEL_DAYS_V188);
+  assert.equal(settlement.status, 'arrived'); assert.equal(save.clock.day, day + jumpDaysBetweenV188(orbitBefore, echoBasin.id));
   assert.equal(queensStateV188(save).arrivedEchoDay, save.clock.day);
   const arrival = normalizeTravelMessagesV188(save.travelMessagesV188).messages.filter(message => message.id.startsWith('campaign-queens-arrival-echo-'));
   assert.equal(arrival.length, 1);
@@ -469,9 +475,10 @@ test('Arc 3, TR-0: travel, CQ-04, the two Red Hive chapters, CQ-05, CQ-06, the s
   complete(save, 'queens-a-rask');
   assert.equal(queensLockReasonV188(save, 'queens-3-1-peau'), 'orbit-tr0');
   const readiness = getJumpReadinessV115(save, tr0, WORLDS);
-  assert.deepEqual(readiness.reasons, []); assert.equal(readiness.fuel, 2 + Math.ceil(tr0.danger / 3));
+  const orbitBefore = getShipWorldIdV116(save);
+  assert.deepEqual(readiness.reasons, []); assert.equal(readiness.fuel, jumpFuelCostV188(save, orbitBefore, tr0.id));
   const day = save.clock.day; jumpTo(save, tr0);
-  assert.equal(queensStateV188(save).arrivedTr0Day, day + JUMP_TRAVEL_DAYS_V188);
+  assert.equal(queensStateV188(save).arrivedTr0Day, day + jumpDaysBetweenV188(orbitBefore, tr0.id));
   assert.equal(normalizeTravelMessagesV188(save.travelMessagesV188).messages.filter(message => message.id.startsWith('campaign-queens-arrival-tr0-')).length, 1);
   assert.match(QUEENS_MESSAGE_TEXT_V188.arrivalTr0.body.en, /Ombelle Base/);
   assert.equal(queensEggCrisisDueV188(save), false, 'no crisis without a seized egg');
@@ -664,7 +671,15 @@ test('encounters: each mission meets its lineage only, admissibility before gene
     const campaign = campaignOf(id), world = worlds[campaign.queensArcV188], missionLevel = buildMissionLevelV52({ campaign, world, levelSeeds: LEVEL_SEEDS });
     const run = await fixture({ campaign, seed: 7, keepEnemies: true, options: { world, missionLevel, enemyCatalog: queensEncounterCatalogV188(id, ENEMIES) } });
     const allowed = queensEncounterCatalogV188(id, ENEMIES).map(enemy => enemy.id), spawned = run.engine.spawnedEnemiesV188;
-    assert.ok(spawned.length > 0, `${id}: enemies spawned`);
+    if (isQueensLevelCampaignV188(id)) {
+      // Dedicated levels (spec 011, T106; verify-queens-levels-v188.mjs): the template roster gives way to the level's own
+      // spawns, whose castes all resolve inside the lineage roster.
+      assert.ok(run.engine.queensLevelV188, `${id}: dedicated level`);
+      for (const kind of QUEENS_LEVEL_CASTES_V188[id]) {
+        assert.equal(run.engine.queensEnemySourceV188(kind).id, QUEENS_LEVEL_CASTE_IDS_V188[kind], `${id}: ${kind}`);
+        assert.ok(allowed.includes(QUEENS_LEVEL_CASTE_IDS_V188[kind]), `${id}: ${kind} is of the lineage`);
+      }
+    } else assert.ok(spawned.length > 0, `${id}: enemies spawned`);
     for (const enemy of spawned) assert.ok(allowed.includes(String(enemy.id).split(':')[0]), `${id}: ${enemy.id} ${enemy.name} is of the lineage`);
     assert.equal(run.engine.mission.state, 'active');
   }
@@ -697,7 +712,7 @@ test('Tantalus quests of the campaign: ship-q-doyle, ship-q-orlov, ship-q-harlow
   assert.deepEqual(QUEENS_CREW_QUEST_IDS_V188, ['ship-q-doyle', 'ship-q-orlov', 'ship-q-harlow'], 'ids of bible §14.9');
   assert.deepEqual(QUEENS_CREW_QUESTS_V188.map(quest => quest.crewId), ['crew-07-sanaa-doyle', 'crew-08-maksim-orlov', 'crew-09-inez-harlow']);
   assert.deepEqual(QUEENS_CREW_QUESTS_V188.map(quest => quest.title.fr), ['Tirer sur ce qui vole', 'Le vent des canyons', 'L’arbre des lignées']);
-  assert.deepEqual(CREW_QUESTS_ALL_V188.slice(-3), [...QUEENS_CREW_QUESTS_V188], 'appended last, after the crew and ship-life quests');
+  assert.deepEqual(CREW_QUESTS_ALL_V188.slice(-4, -1), [...QUEENS_CREW_QUESTS_V188], 'after the crew and ship-life quests (spec 015 V-5: the stowaway quest follows them)');
   const offered = (save, quest) => crewQuestActionsV188(save, quest.crewId, 'fr').some(entry => entry.id === quest.id);
   const early = arc1Done('destroy');
   for (const quest of QUEENS_CREW_QUESTS_V188) { assert.equal(offered(early, quest), false, `${quest.id} waits for Arc 2`); assert.equal(acceptCrewQuestV188(early, quest.id), false); }

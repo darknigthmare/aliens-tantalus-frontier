@@ -3,6 +3,8 @@ import { HUMAN_VISUAL_CONTRACT_V133 } from './human-visual-contract-v133.js';
 import { getPlayerArmReachV160, nearestReachableWeaponGripV160,
   interpolatePlayerArmTargetV160 } from './player-arm-constraints-v160.js';
 import { getReloadPresentationProgressV163 } from './reload-presentation-v163.js';
+import { HELD_GRIP_STYLES_V188, heldGripStyleV188, oneHandGripV188, hipHarnessGripV188, hipHarnessAnchorV188,
+  drawHipHarnessV188 } from './held-grip-styles-v188.js';
 
 const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
 const clamp = (value, low = 0, high = 1) => Math.max(low, Math.min(high, value));
@@ -171,6 +173,10 @@ export function getHeldWeaponPoseV125({ actor, descriptor, aim, bodyRig = null, 
   const handY = geometry.neutralGrip.y - geometry.shoulder.y;
   let grip = point(geometry.shoulder.x + Math.cos(aimTurn) * handX - Math.sin(aimTurn) * handY,
     geometry.shoulder.y + Math.sin(aimTurn) * handX + Math.cos(aimTurn) * handY);
+  // V188 (Q-M7, Q-M8): a pistol at the end of the extended near arm; the M56 smartgun at the hip on its harness.
+  const gripStyle = heldGripStyleV188(profile);
+  if (gripStyle === 'one-hand') grip = oneHandGripV188(geometry, vector);
+  else if (gripStyle === 'hip-harness') grip = hipHarnessGripV188(geometry, vector);
   grip.y -= geometry.peekLift;
 
   const motion = actor.weaponRigMotionV125;
@@ -211,7 +217,11 @@ export function getHeldWeaponPoseV125({ actor, descriptor, aim, bodyRig = null, 
     geometry.farShoulder.y + geometry.standingHeight * .25);
   const service = servicePose(reload, restHand, reloadPort, geometry.pouch, actor, geometry);
   const muzzle = muzzleWithPorts(atPivot(profile, matrix, profile.muzzlePivot), grip, direction, ejectionPort, reloadPort);
+  const harness = gripStyle === 'hip-harness' ? { slot: HELD_GRIP_STYLES_V188.hipHarness.slot, status: HELD_GRIP_STYLES_V188.hipHarness.status,
+    hip: hipHarnessAnchorV188(geometry), strapFrom: { ...geometry.farShoulder },
+    mount: transform(matrix, point(...HELD_GRIP_STYLES_V188.hipHarness.mountPixel)) } : null;
   return {
+    ...(gripStyle ? { gripStyleV188: gripStyle } : {}), ...(harness ? { harnessV188: harness } : {}),
     schema: 125, profile, visible: true, imageKey: profile.imageKey, path: profile.path,
     sourceRect: { x: 0, y: 0, width: profile.sourceWidth, height: profile.sourceHeight },
     matrix, scale, reflection, mirror, rotation, angle: Math.atan2(direction.y, direction.x),
@@ -248,6 +258,8 @@ export function translateHeldWeaponPoseV125(pose, dx = 0, dy = 0) {
     visibleBounds: { ...bounds, left: bounds.left + x, right: bounds.right + x,
       top: bounds.top + y, bottom: bounds.bottom + y, corners: bounds.corners.map(moved) },
     translation: point(finite(pose.translation?.x) + x, finite(pose.translation?.y) + y),
+    // The harness mount travels with the weapon; its hip plate and strap stay on the body.
+    ...(pose.harnessV188 ? { harnessV188: { ...pose.harnessV188, mount: moved(pose.harnessV188.mount) } } : {}),
     armReachV160: { feasible: false, error: null, reason: 'translated-without-reach-resolution' } };
 }
 
@@ -260,6 +272,8 @@ export function drawHeldWeaponV125(ctx, image, pose) {
     || typeof ctx?.transform !== 'function' || typeof ctx?.save !== 'function' || typeof ctx?.restore !== 'function') return false;
   const { a, b, c, d, e, f } = pose.matrix;
   if (![a, b, c, d, e, f].every(Number.isFinite)) return false;
+  // Q-M7: the smartgun harness (Canvas placeholder, slot weapon.m56-smartgun.harness.v188) under the weapon.
+  if (pose.harnessV188) drawHipHarnessV188(ctx, pose);
   ctx.save();
   try {
     ctx.transform(a, b, c, d, e, f);

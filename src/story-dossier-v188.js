@@ -5,6 +5,7 @@ import { normalizeStoryCampaignV188 } from './story-campaign-v188.js';
 import { cassiusOrdersRecoveredV188, asphodeleRetakenV188 } from './station-asphodele-v188.js';
 import { asphodeleRelayReadyV188 } from './asphodele-hub-v188.js';
 import { wrenTestimonyRecoveredV188 } from './colony-missions-v188.js';
+import { addedCouncilIntelV188 } from './added-mission-outcomes-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
 const has = (list, id) => Array.isArray(list) && list.includes(id);
@@ -23,7 +24,12 @@ export const DOSSIER_PIECES_V188 = Object.freeze([
   // V188 spec 005: S2 copies the archived orders, whatever is later done to CASSIUS (§5.7.1).
   Object.freeze({ id: 'cassius-orders', source: 'station-s2', label: t('Ordres de livraison archivés par CASSIUS', 'Delivery orders archived by CASSIUS'), held: save => cassiusOrdersRecoveredV188(save) }),
   // V188 colony lot: the colony annex « Ce que le quai a vu » (bible §6.2), opened after C1.
-  Object.freeze({ id: 'wren-testimony', source: 'colony-a-quai', label: t('Témoignage de Tomas Wren', 'Tomas Wren’s testimony'), held: save => wrenTestimonyRecoveredV188(save) })
+  Object.freeze({ id: 'wren-testimony', source: 'colony-a-quai', label: t('Témoignage de Tomas Wren', 'Tomas Wren’s testimony'), held: save => wrenTestimonyRecoveredV188(save) }),
+  // Owner decision MD-5 (2026-11-29): the order photographed on the officer's tablet in « L'atterrissage »
+  // (`storyCampaignV188.addedMissionsV188['story-recuperation'].intel` holds 'order') is also a piece of the file,
+  // presented at the quay hearing; it still lowers Vega's threshold at the war council. Counted like every piece.
+  Object.freeze({ id: 'written-order', source: 'story-recuperation', label: t('Ordre écrit de l’équipe de récupération', 'Written order of the recovery team'),
+    held: save => addedCouncilIntelV188(save).intel.includes('order') })
 ]);
 
 export function storyDossierV188(save, language = 'fr') {
@@ -31,7 +37,7 @@ export function storyDossierV188(save, language = 'fr') {
   const pieces = DOSSIER_PIECES_V188.map(piece => Object.freeze({ id: piece.id, source: piece.source, label: piece.label[lang],
     held: Boolean(piece.held(save)), unavailable: Boolean(piece.unavailable) }));
   const count = pieces.filter(piece => piece.held).length;
-  // Validated 2026-11-05: the badge signer is established only with 6 pieces out of 7.
+  // Validated 2026-11-05: the badge signer is established only with 6 pieces (6 of 7 then, 6 of 8 since MD-5).
   return Object.freeze({ pieces: Object.freeze(pieces), count, total: pieces.length, signerEstablished: count >= 6 });
 }
 
@@ -63,7 +69,9 @@ export function finalChoiceOptionsV188(save, { asphodeleRetaken = asphodeleRetak
 export function resolveFinalChoiceV188(save, recommended, context = {}) {
   const { dossier, options } = finalChoiceOptionsV188(save, context);
   const vega = save?.crew?.find?.(member => member.id === 'crew-01-mara-vega');
-  const followed = Number(vega?.loyalty) >= 55 && options.some(option => option.id === recommended);
+  // MD-1 (2026-11-29): the written order photographed in « L'atterrissage » lowers Vega's threshold (context.vegaThresholdV188).
+  const threshold = Number.isFinite(context.vegaThresholdV188) ? context.vegaThresholdV188 : 55;
+  const followed = Number(vega?.loyalty) >= threshold && options.some(option => option.id === recommended);
   let chosen = followed ? recommended : dossier.count >= 5 ? (options.some(option => option.id === 'transmit') ? 'transmit' : 'hold') : 'cede';
   if (!options.some(option => option.id === chosen)) chosen = 'hold';
   return Object.freeze({ option: chosen, ending: FINAL_OPTIONS_V188[chosen].ending, decidedBy: followed ? 'echo-9' : 'vega', dossierCount: dossier.count });

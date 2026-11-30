@@ -19,13 +19,19 @@ const CASTE_REPRESENTATIVES = (() => {
   for (const enemy of ENEMIES) if (!byCaste.has(enemy.caste)) byCaste.set(enemy.caste, enemy);
   return [...byCaste.values()];
 })();
+/** Range targets that show a campaign caste behaviour the representatives above do not carry (lot B, item 4; lot D:
+ * the Stalker lines « Chasseur »). Boiler (`explosive`), Praetorian (`guardian`, with the Queen `royal` it guards) and
+ * the Lurker (`ambush`) are already representatives; the « Rampant » (`enemy-572-crawler`, owner decision LD-1 of
+ * 2026-11-29) is one too (caste `crawler`) and is listed here by name. */
+export const CAMPAIGN_CASTE_TARGETS_V188 = Object.freeze(['enemy-028-reef-spitter', 'enemy-027-reef-stalker', 'enemy-034-caravan-stalker', 'enemy-572-crawler']
+  .map(id => ENEMIES.find(entry => entry.id === id)).filter(Boolean));
 const AUDIO_SKIP = new Set(['constructor', 'prepare', 'unlock', 'setScene', 'update', 'tick']);
 
 export async function startDevRangeV188({ engine, api, session, log }) {
   const range = {
     weaponId: engine.weaponRuntime?.id || WEAPONS[0].id, equipmentIds: [], physicalMagazines: false,
     targets: [], records: [], shots: [], damage: [], reloads: [], spread: [], events: [], cues: [], trails: new Map(), autoFireUntil: 0, serial: 0,
-    overrides: { weapon: {}, equipment: {}, enemy: {} }, lastSquadResult: null, restarts: 0
+    overrides: { weapon: {}, equipment: {}, enemy: {} }, lastSquadResult: null, restarts: 0, squadCeaseFire: false
   };
   const now = () => engine.animationTime || 0;
   const player = () => engine.player;
@@ -91,6 +97,9 @@ export async function startDevRangeV188({ engine, api, session, log }) {
     if (!base) throw new Error('range: no captured start options');
     const weapon = tunedWeapon(range.weaponId);
     const equipment = range.equipmentIds.map(tunedEquipment).filter(Boolean);
+    // The engine clock restarts at 0 with the level: an auto-fire deadline of the previous level (an absolute
+    // engine time) would otherwise keep the trigger held for the first seconds of the new one.
+    range.autoFireUntil = 0;
     engine.stop();
     engine.start({ ...base, weapon, equipment: equipment.length ? equipment : base.equipment, resumeState: null, insertionHandoverV188: null,
       experimentalPhysicalMagazinesV167: range.physicalMagazines, userEquipmentV95: null });
@@ -100,7 +109,8 @@ export async function startDevRangeV188({ engine, api, session, log }) {
     log('range-restart', { weapon: weapon.id, equipment: equipment.map(item => item.id) });
   }
   function clearHostiles() {
-    engine.enemies = (engine.enemies || []).filter(enemy => enemy.devRangeV188);
+    // A range Carrier's released facehuggers stay: they are part of the target's behaviour (src/caste-behaviors-v188.js).
+    engine.enemies = (engine.enemies || []).filter(enemy => enemy.devRangeV188 || String(enemy.carrierBroodV188 || '').startsWith('dev-range-'));
     if (engine.hordeDirectorV132) engine.hordeDirectorV132.phase = 'exhausted';
   }
   function groundAt(x) {
@@ -138,8 +148,13 @@ export async function startDevRangeV188({ engine, api, session, log }) {
     }
     const last = range.reloads.at(-1);
     if (last && last.end === null && !player()?.reloading) last.end = t;
+    // Isolated weapon measure: the squad holds its fire (both squad fire paths wait on `fireClock`), so a
+    // time-to-kill is the marine's weapon alone. Movement, orders and support are untouched.
+    if (range.squadCeaseFire) for (const member of engine.activeSquadActors?.() || []) member.fireClock = Math.max(Number(member.fireClock) || 0, 0.5);
     if (range.autoFireUntil > t) engine.fire(player());
-    for (const list of [engine.bullets, engine.weaponProjectilesV130, engine.weaponProjectilesV131]) for (const projectile of list || []) {
+    // Spec 014 lot C: the secondary fire is held through the game's own action code, like the key, the touch button and the pad.
+    if (range.secondaryUntil > t) engine.keys?.add('KeyN'); else if (range.secondaryUntil) { engine.keys?.delete('KeyN'); range.secondaryUntil = 0; }
+    for (const list of [engine.bullets, engine.weaponProjectilesV130, engine.weaponProjectilesV131, engine.secondaryProjectilesV188]) for (const projectile of list || []) {
       if (!Number.isFinite(projectile?.x)) continue;
       const trail = range.trails.get(projectile) || []; trail.push([projectile.x + (projectile.w || 0) / 2, projectile.y + (projectile.h || 0) / 2]);
       if (trail.length > 40) trail.shift(); range.trails.set(projectile, trail);
@@ -184,6 +199,9 @@ export async function startDevRangeV188({ engine, api, session, log }) {
           tracer: profile?.vfx.tracer || null, shotCue: profile?.audio.shot || null, heldArt: profile?.held.art || null, fidelity: profile?.fidelity.status || null,
           live: { bridged: state.bridged, loaded: state.loaded, reserve: state.reserve, needsCycle: state.needsCycle, spentCases: state.spentCases, pending: Boolean(state.pending) },
           stats: state.stats } : null; })(),
+      // Spec 014 lot C: secondary fire (mode, own feed, counters) of the equipped weapon, null when it has none.
+      secondary: (() => { const state = engine.getSecondaryFireStateV188?.(); return state?.available ? { mode: state.mode.id, kind: state.kind, ownFeed: state.ownFeed, loaded: state.loaded,
+        reserve: state.reserve, capacity: state.capacity, needsPump: state.needsPump, reloading: state.reloading, hud: state.hud, sources: state.mode.sources, stats: state.stats } : null; })(),
       projectiles: { bullets: engine.bullets?.length || 0, v130: engine.weaponProjectilesV130?.length || 0, v131: engine.weaponProjectilesV131?.length || 0, beams: engine.weaponBeamsV131?.length || 0 },
       effects: engine.weaponEffectsSnapshotV124?.()?.stats || null,
       rig: { weaponMode: actor.weaponMode, grounded: actor.grounded, crouching: actor.crouching, climbing: actor.climbing, aiming: actor.aimingV124, fireClock: round(actor.fireClock, 3),
@@ -216,7 +234,10 @@ export async function startDevRangeV188({ engine, api, session, log }) {
     setWeapon(id) { if (!catalogWeapon(id)) throw new Error(`range: unknown weapon ${id}`); range.weaponId = id; restart(); return engine.weaponRuntime?.id; },
     setEquipment(ids, { physicalMagazines = range.physicalMagazines } = {}) { range.equipmentIds = ids.filter(id => EQUIPMENT.some(entry => entry.id === id)); range.physicalMagazines = Boolean(physicalMagazines); restart(); },
     useEquipment(id) { const used = engine.useEquipment?.(id); log('equipment-use', { id, used: Boolean(used) }); return used; },
+    squadFire(enabled = true) { range.squadCeaseFire = !enabled; log('squad-fire', { enabled: Boolean(enabled) }); return !range.squadCeaseFire; },
     autoFire(seconds = 2) { range.autoFireUntil = now() + Math.max(0, Number(seconds) || 0); },
+    /** Hold the secondary-fire action for `seconds` (0.1 = one press). */
+    secondaryFire(seconds = 0.1) { range.secondaryUntil = now() + Math.max(0, Number(seconds) || 0); return engine.getSecondaryFireStateV188?.() || null; },
     reload() { return engine.reload(player()); },
     clearTargets() { engine.enemies = engine.enemies.filter(enemy => !enemy.devRangeV188); range.targets.length = 0; },
     resetMeasures() { for (const key of ['records', 'shots', 'damage', 'reloads', 'spread', 'events', 'cues']) range[key].length = 0; range.trails.clear(); },
@@ -235,11 +256,14 @@ function mountPanel(range) {
   const tabs = [['weapons', 'Armes'], ['equipment', 'Équipement'], ['squad', 'Escouade'], ['targets', 'Cibles'], ['measures', 'Mesures'], ['tuning', 'Réglages'], ['log', 'Journal']];
   const weaponOptions = WEAPONS.map(entry => `<option value="${entry.id}">${escapeHtml(entry.name)} · ${escapeHtml(entry.family)}${(entry.tags || []).length ? ` · ${escapeHtml(entry.tags.join('/'))}` : ''}</option>`).join('');
   const equipmentOptions = EQUIPMENT.map(entry => `<option value="${entry.id}">${escapeHtml(entry.name)} · ${escapeHtml(entry.grade)} · ${escapeHtml(entry.utility)}</option>`).join('');
-  const casteOptions = CASTE_REPRESENTATIVES.map(entry => `<option value="${entry.id}">${escapeHtml(entry.caste)} · ${escapeHtml(entry.name)}</option>`).join('');
+  // Campaign caste behaviours (src/caste-behaviors-v188.js): the exact Spitter keeps its own contract, so the Reef Spitter
+  // (a spitting caste without one) is listed after the representatives to see the « keep the line of fire » rule.
+  const casteOptions = [...CASTE_REPRESENTATIVES, ...CAMPAIGN_CASTE_TARGETS_V188.filter(entry => !CASTE_REPRESENTATIVES.includes(entry))]
+    .map(entry => `<option value="${entry.id}">${escapeHtml(entry.caste)} · ${escapeHtml(entry.name)}</option>`).join('');
   const placeables = [...PLACEABLE_CATALOG_V86, ...PLACEABLE_EXTENSION_CATALOG_V132].map(entry => escapeHtml(entry.catalogId || entry.id || entry.name)).join(', ');
   panel.innerHTML = `<nav role="tablist">${tabs.map(([id, label], index) => `<button type="button" role="tab" data-range-tab="${id}" aria-selected="${index === 0}">${label}</button>`).join('')}<button type="button" data-range-collapse aria-expanded="true" aria-label="Replier ou déplier le stand">▾</button></nav>
     <section data-range-panel="weapons"><label>Arme <select data-range-weapon>${weaponOptions}</select></label> <button type="button" data-range-equip-weapon>Équiper (relance du niveau)</button>
-      <div class="atf-dev-row"><button type="button" data-range-fire="0.5">Tir 0,5 s</button><button type="button" data-range-fire="3">Tir 3 s</button><button type="button" data-range-reload>Recharger</button><button type="button" data-range-reset>Remettre les mesures à zéro</button></div>
+      <div class="atf-dev-row"><button type="button" data-range-fire="0.5">Tir 0,5 s</button><button type="button" data-range-fire="3">Tir 3 s</button><button type="button" data-range-secondary="0.1">Tir secondaire</button><button type="button" data-range-secondary="2">Tir sec. 2 s</button><button type="button" data-range-reload>Recharger</button><button type="button" data-range-reset>Remettre les mesures à zéro</button></div>
       <p class="atf-dev-note">Tir clavier/souris normal aussi. Arme sous le canon, alimentations spéciales et accessoires : ceux de l’entrée choisie (étiquettes du catalogue, profil d’action et état d’alimentation affichés dans Mesures).</p></section>
     <section data-range-panel="equipment" hidden><label>Équipement <select data-range-equipment>${equipmentOptions}</select></label>
       <label><input type="checkbox" data-range-physical> Chargeurs physiques (pilote V167)</label> <button type="button" data-range-equip>Équiper (relance)</button> <button type="button" data-range-use>Utiliser</button>
@@ -249,6 +273,7 @@ function mountPanel(range) {
       <div class="atf-dev-row">${['all', 'alpha', 'bravo'].map(team => `<button type="button" data-range-squad="select-team" data-value="${team}">Équipe ${team}</button>`).join('')}</div>
       <div class="atf-dev-row">${SQUAD_FORMATIONS_V132.map(o => `<button type="button" data-range-squad="formation" data-value="${o.id}">${escapeHtml(o.label)}</button>`).join('')}</div>
       <div class="atf-dev-row">${SQUAD_DOCTRINES_V132.map(o => `<button type="button" data-range-squad="doctrine" data-value="${o.id}">${escapeHtml(o.label)}</button>`).join('')}</div>
+      <label><input type="checkbox" data-range-ceasefire> Cessez-le-feu de l’escouade (mesure de l’arme du marine seule)</label>
       <pre data-range-squad-out></pre></section>
     <section data-range-panel="targets" hidden><label>Caste <select data-range-caste>${casteOptions}</select></label> <label>Distance (m) <input type="number" min="1" max="40" step="1" value="10" data-range-distance></label>
       <label><input type="checkbox" data-range-behaviour> Comportement actif</label> <label>Mouvement <select data-range-motion><option value="static">Fixe</option><option value="patrol">Va-et-vient ±2 m</option></select></label>
@@ -277,6 +302,7 @@ function mountPanel(range) {
       }
       if (button.matches('[data-range-equip-weapon]')) range.setWeapon($('[data-range-weapon]').value);
       if (button.dataset.rangeFire) range.autoFire(Number(button.dataset.rangeFire));
+      if (button.dataset.rangeSecondary) range.secondaryFire(Number(button.dataset.rangeSecondary));
       if (button.matches('[data-range-reload]')) range.reload();
       if (button.matches('[data-range-reset]')) range.resetMeasures();
       if (button.matches('[data-range-equip]')) range.setEquipment([$('[data-range-equipment]').value], { physicalMagazines: $('[data-range-physical]').checked });
@@ -310,6 +336,7 @@ function mountPanel(range) {
     link.download = `tantalus-range-tuning-${Date.now()}.json`; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
   panel.querySelector('[data-range-tab="tuning"]').addEventListener('click', tuningForm);
+  $('[data-range-ceasefire]').addEventListener('change', event => range.squadFire(!event.target.checked));
   setInterval(() => {
     if (panel.querySelector('[data-range-panel="measures"]').hidden && panel.querySelector('[data-range-panel="targets"]').hidden
       && panel.querySelector('[data-range-panel="log"]').hidden) return;
