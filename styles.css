@@ -381,17 +381,16 @@
   filter: grayscale(1);
 }
 
-/* V188 galaxy map: desktop shows the full name; phones show a short code on a
-   snapped chart grid (44 px targets) and the detail opens as a bottom sheet. */
+/* V188 galaxy map: desktop shows the full name; phones show a short code
+   (44 px targets) and the detail opens as a bottom sheet. Spec 015, owner decision
+   of 2026-11-28: the phone shows the same star chart as the desktop (pinch to zoom,
+   drag to pan); the world buttons keep the chart positions instead of a snapped grid. */
 .world-node-code-v188,
 .world-sheet-close-v188 { display: none; }
 
 @media (max-width: 760px) {
   .star-map { min-height: 520px; }
   .world-node {
-    left: calc((var(--cell-col, 0) + .5) * 100% / var(--cell-columns, 7)) !important;
-    top: calc((var(--cell-row, 0) + .5) * 100% / var(--cell-rows, 10)) !important;
-    width: calc(100% / var(--cell-columns, 7) - 2px);
     min-width: 44px;
     min-height: 44px;
     padding: 2px 0;
@@ -1236,3 +1235,63 @@ html[data-ingame-stage-v188] .hub-touch-controls { visibility: hidden; }
 }
 /* V188 responsive sweep: the armory reference and research source links are 44 px touch targets on touch screens and phones. */
 @media (pointer: coarse), (max-width: 600px) { #armory-fidelity-v170 a[href], #armory-research-v171 a[href] { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; } }
+
+/* V188 spec 015 — interstellar voyage: star chart, system view, navigation panel, title backdrop.
+   The chart canvas sits under the world buttons; nothing here animates the map. */
+.star-chart-canvas-v188 { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.star-map { touch-action: none; cursor: grab; }
+.star-map[data-dragging-v188] { cursor: grabbing; }
+.star-map:focus-visible { outline: 2px solid #e3c66f; outline-offset: -2px; }
+.star-map .world-node { z-index: 2; }
+@media (min-width: 761px) {
+  /* The button is the dot; its name hangs below and never takes a click meant for a neighbour. */
+  .star-map .world-node { width: 24px; height: 24px; padding: 0; }
+  .star-map[data-zoom-v188='far'] .world-node { width: 14px; height: 14px; }
+  .star-map .world-node .world-node-name-v188 { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); white-space: nowrap; pointer-events: none; }
+  .star-map .world-node.active, .star-map .world-node.in-orbit { z-index: 3; }
+  .star-map[data-zoom-v188='far'] .world-node:not(.active):not(.in-orbit) .world-node-name-v188,
+  .star-map[data-zoom-v188='mid'] .world-node.locked:not(.active) .world-node-name-v188 { display: none; }
+}
+.star-map .world-node.in-orbit { color: #e3c66f; }
+.landmark-node-v188 {
+  position: absolute; transform: translate(-50%, -50%); z-index: 1; width: 28px; height: 28px; padding: 0;
+  border: 0; background: transparent; color: #b9a6d8; font: 600 .5rem var(--mono); cursor: pointer;
+}
+.landmark-node-v188 span { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); white-space: nowrap; }
+.star-map[data-zoom-v188='far'] .landmark-node-v188 span { display: none; }
+.landmark-node-v188:hover span, .landmark-node-v188:focus-visible span { display: block; color: #e6dcf6; }
+.landmark-node-v188:focus-visible { outline: 2px solid #e3c66f; }
+.chart-controls-v188 { position: absolute; right: 10px; top: 10px; z-index: 3; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.chart-controls-v188 .button { min-width: 36px; min-height: 36px; background: rgba(5, 12, 11, .86); }
+.chart-help-v188 { position: absolute; right: 10px; bottom: 8px; z-index: 2; margin: 0; color: #87988d; font: .58rem var(--mono); pointer-events: none; }
+.system-view-v188 { margin: .6rem 0; }
+.system-view-v188 canvas { width: 100%; height: auto; display: block; border: 1px solid var(--line); cursor: pointer; }
+.system-bodies-v188 { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.system-body-v188.active { border-color: rgba(120, 211, 150, .75); color: var(--green); }
+.voyage-panel-v188 .voyage-guidance-v188 { margin: .5rem 0; }
+.voyage-navigator-v188 { margin: .7rem 0; padding: .5rem .7rem; border-left: 3px solid var(--amber); background: rgba(208, 174, 97, .06); }
+.voyage-navigator-v188 p { margin: .15rem 0; }
+.voyage-log-v188 { margin-top: .7rem; }
+.voyage-log-v188 summary { cursor: pointer; font: 600 .68rem var(--mono); color: var(--green); min-height: 28px; }
+.voyage-log-v188 ol { margin: .4rem 0; padding-left: 0; list-style: none; font-size: .78rem; }
+.voyage-log-v188 li { margin: .25rem 0; }
+.voyage-log-v188 li span { color: var(--amber); font: .66rem var(--mono); }
+.voyage-dialog-v188 p { white-space: pre-line; }
+.title-orbit-v188 { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.title-orbit-disc-v188 { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.title-orbit-label-v188 { position: absolute; left: 50%; bottom: 3.2rem; transform: translateX(-50%); z-index: 3; margin: 0; color: #b8c6bc; font: .68rem var(--mono); letter-spacing: .12em; white-space: nowrap; pointer-events: none; }
+@media (max-width: 760px) {
+  /* Owner decision 2026-11-28: the chart canvas, its controls and the landmark pins stay on phones; one finger pans, two pinch. */
+  .chart-controls-v188 { right: 6px; top: 6px; gap: 4px; }
+  .chart-controls-v188 .button { min-width: 44px; min-height: 44px; padding: .4rem .5rem; }
+  .chart-help-v188 { right: 6px; left: 6px; bottom: 4px; text-align: right; }
+  .landmark-node-v188 { width: 44px; height: 44px; }
+  .title-orbit-label-v188 { font-size: .58rem; bottom: 2.4rem; }
+}
+/* V188 spec 015: the landmark archive cards also stay in a strip under the map on phones (44 px targets). */
+.chart-archives-v188 { display: none; }
+@media (max-width: 760px) {
+  .chart-archives-v188 { display: flex; flex-wrap: wrap; gap: 6px; margin: .5rem 0; }
+  .chart-archives-v188 .eyebrow { flex-basis: 100%; margin: 0; }
+  .chart-archives-v188 .button { min-height: 44px; }
+}

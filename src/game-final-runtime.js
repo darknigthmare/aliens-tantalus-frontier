@@ -659,7 +659,13 @@ export class GameEngine extends CompleteGameEngine {
 
   updateEnvironmentStatus(delta) {
     if (!this.environmentStatus) return;
-    if (this.environmentStatus.oxygen < this.environmentStatus.maxOxygen && this.environmentStatus.lastHazard !== 'vacuum') this.environmentStatus.oxygen = Math.min(this.environmentStatus.maxOxygen, this.environmentStatus.oxygen + delta * 2);
+    // Playthrough 2026-11-28: `lastHazard` keeps the last strip touched and is never cleared, so testing it
+    // left the marine suffocating anywhere after one vacuum crossing (and after a checkpoint restart).
+    // Oxygen refills whenever the marine (or the vehicle) stands outside every active vacuum strip.
+    const breathing = this.player.inVehicle && this.vehicle?.active ? this.vehicle
+      : { x: this.player.x + 6, y: this.player.y + this.player.h - 14, w: this.player.w - 12, h: 14 };
+    const inVacuum = (this.hazards || []).some(hazard => hazard.active && hazard.kind === 'vacuum' && overlaps(breathing, hazard));
+    if (this.environmentStatus.oxygen < this.environmentStatus.maxOxygen && !inVacuum) this.environmentStatus.oxygen = Math.min(this.environmentStatus.maxOxygen, this.environmentStatus.oxygen + delta * 2);
     if (this.environmentStatus.oxygen === 0 && this.player.alive && this.player.hazardClock <= 0) {
       this.damagePlayer(this.player, 8, { bypassCover: true, source: 'vacuum' });
       this.player.hazardClock = 0.72;

@@ -7,7 +7,7 @@ Décision du propriétaire du 2026-11-23 (elle remplace la valeur par défaut D-
 « Cachée » est une discrétion, pas une protection : il n'y a aucun contrôle d'accès. Ce qui est fait :
 
 - aucun écran joueur, aucun fichier du jeu (`index.html`, `src/`, CSS, `sw.js`, manifeste) ne nomme ni ne relie les outils ;
-- le dossier publié porte un nom choisi au build : `labo-tantalus-v188` par défaut, ou la valeur de `ATF_DEV_TOOLS_PATH` (un segment de 8 à 64 caractères `a-z`, `0-9`, `-`, noms réservés refusés). La valeur par défaut est publique (ce dépôt) ; une valeur posée dans les variables d'environnement de l'hébergeur n'est écrite dans aucun fichier publié hors du dossier lui-même : `build-info.json` empreinte les outils par nom de fichier seulement (`devTools.sha256`), sans le nom du dossier ;
+- le dossier publié porte un nom choisi au build : `dev-pages` par défaut, ou la valeur de `ATF_DEV_TOOLS_PATH` (un segment de 8 à 64 caractères `a-z`, `0-9`, `-`, noms réservés refusés). La valeur par défaut est publique (ce dépôt) ; une valeur posée dans les variables d'environnement de l'hébergeur n'est écrite dans aucun fichier publié hors du dossier lui-même : `build-info.json` empreinte les outils par nom de fichier seulement (`devTools.sha256`), sans le nom du dossier ;
 - la page du lanceur porte `noindex,nofollow` et `no-referrer` ;
 - les fichiers des outils ne sont ni dans la liste de précache du service worker ni admissibles à son cache (chemins hors coquille ; les URL à requête ne sont jamais mises en cache) : ils sont lus sur le réseau à la demande.
 
@@ -48,10 +48,14 @@ npm run dev                       # PORT=4711 npm run dev pour un autre port
 # puis http://127.0.0.1:4173/devtools/  (ou /dev)
 
 npm run build                     # ATF_DEV_TOOLS_PATH=<chemin> npm run build pour un autre nom
-# build publié : https://<site>/labo-tantalus-v188/   (ou https://<site>/<chemin>/)
+# build publié : https://<site>/dev-pages/   (ou https://<site>/<chemin>/)
 ```
 
-Choisir la langue, la difficulté et les options, puis une entrée. Le panneau DEV en haut reprend les options, la pause, l'image par image, « Relancer l'entrée » (fixture d'origine) et « Quitter vers le lanceur » (session supprimée). Le stand de tir ajoute son panneau en bas : Armes, Équipement, Escouade, Cibles, Mesures, Réglages, Journal. Les deux panneaux se replient en une barre (bouton à droite) ; sur un écran de téléphone ils démarrent repliés pour laisser la scène et les commandes tactiles du jeu accessibles, et un onglet du stand le déplie. API de console : `__ATF_DEV_V188__` (état, `range.measures()`, `range.setWeapon(id)`, `range.spawn({...})`, `range.squad(action, valeur)`, `range.exportDiff()`).
+L'adresse publiée s'écrit en minuscules (décision du propriétaire du 2026-11-23, tour 4 : « genre /Dev-Pages/ » ; valeur retenue `dev-pages`, le validateur du chemin n'admet que `a-z`, `0-9`, `-`). `/Dev-Pages/` n'atteint pas la page : le dossier publié est en minuscules et un hébergement statique sensible à la casse ne le trouve pas (sur Vercel, la requête retombe sur la réécriture générale vers le jeu). Aucune redirection n'a été ajoutée à `vercel.json` : aucun projet déployé n'était disponible pour vérifier la casse du routage (une redirection insensible à la casse bouclerait sur `/dev-pages/`), elle ne suivrait pas `ATF_DEV_TOOLS_PATH`, et `vercel.json` ne nomme pas les outils (contrôlé par `scripts/verify-dev-tools-v188.mjs`).
+
+Choisir la langue, la difficulté et les options, puis une entrée. Le panneau DEV en haut reprend les options, la pause, l'image par image, « Relancer l'entrée » (fixture d'origine) et « Quitter vers le lanceur » (session supprimée). Le stand de tir ajoute son panneau en bas : Armes, Équipement, Escouade, Cibles, Mesures, Réglages, Journal. Les deux panneaux se replient en une barre (bouton à droite) ; sur un écran de téléphone ils démarrent repliés pour laisser la scène et les commandes tactiles du jeu accessibles, et un onglet du stand le déplie. API de console : `__ATF_DEV_V188__` (état, `range.measures()`, `range.setWeapon(id)`, `range.spawn({...})`, `range.squad(action, valeur)`, `range.squadFire(false)`, `range.exportDiff()`).
+
+Mesure d'une arme seule : cocher « Cessez-le-feu de l'escouade » (onglet Escouade), sinon l'escouade tue la cible à la place du marine. Une relance du niveau (changement d'arme ou d'équipement) annule le tir automatique en cours : l'horloge du moteur repart de 0. Passe de mesure complète : `BASE_URL=http://127.0.0.1:4173/ node scripts/qa-range-measure-v188.mjs <sortie.json> [weapons|squad|all]` ; résultat de la passe du 2026-11-23 dans `docs/development/STAND_DE_TIR_REGLAGES_V188.md`.
 
 ## Raccordement au jeu
 

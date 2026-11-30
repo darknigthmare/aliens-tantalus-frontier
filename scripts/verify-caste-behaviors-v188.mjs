@@ -4,11 +4,12 @@ import { ENEMY_BEHAVIOR_PROFILES_V119 } from '../src/enemy-behavior-registry-v11
 import { CASTE_BEHAVIORS_V188, casteBehaviorIdV188, playerWatchesV188 } from '../src/caste-behaviors-v188.js';
 import { fixture, tick } from './engine-host-v188.mjs';
 
-test('only drone, runner and ambusher profiles are eligible; bosses and horde actors never', () => {
+test('drone, runner and ambusher profiles are eligible; bosses and horde actors never', () => {
   assert.equal(casteBehaviorIdV188({ behaviorProfileV119: ENEMY_BEHAVIOR_PROFILES_V119.drone }), 'drone');
   assert.equal(casteBehaviorIdV188({ behaviorProfileV119: ENEMY_BEHAVIOR_PROFILES_V119.runner }), 'runner');
   assert.equal(casteBehaviorIdV188({ behaviorProfileV119: ENEMY_BEHAVIOR_PROFILES_V119.ambusher }), 'ambusher');
-  assert.equal(casteBehaviorIdV188({ behaviorProfileV119: ENEMY_BEHAVIOR_PROFILES_V119.warrior }), null);
+  assert.equal(casteBehaviorIdV188({ behaviorProfileV119: ENEMY_BEHAVIOR_PROFILES_V119.guardian }), null, 'a guardian that is not a Carrier keeps its base AI');
+  assert.equal(casteBehaviorIdV188({ behaviorProfileV119: ENEMY_BEHAVIOR_PROFILES_V119.charger }), null);
   assert.equal(casteBehaviorIdV188({ behaviorProfileV119: ENEMY_BEHAVIOR_PROFILES_V119.drone, isBoss: true }), null);
   assert.equal(casteBehaviorIdV188({ behaviorProfileV119: ENEMY_BEHAVIOR_PROFILES_V119.drone, hordeV132: true }), null);
   const player = { x: 100, y: 0, w: 40, h: 80, facing: 1 };

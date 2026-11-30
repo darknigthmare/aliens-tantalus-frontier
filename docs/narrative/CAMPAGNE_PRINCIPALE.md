@@ -4,6 +4,10 @@
 > **Intrigue, lieux et personnages originaux du projet** (`provenance: tantalus-project-original`, `canonExact: false`). Aucune scène, aucun lieu et aucun personnage d'un film ou d'un jeu existant n'est repris. Les noms hérités d'un jeu existant dans le catalogue sont remplacés par des noms originaux (§1.5) ; les identifiants techniques restent inchangés pour préserver les sauvegardes.
 > L'intrigue respecte les règles de l'univers *Alien* (§1.3). Les noms de la franchise restent la propriété de leurs ayants droit (`LICENSE_NOTICE.md`).
 
+## DLC issus des œuvres — reprise du 26 novembre 2026
+
+La [bible et l'index des DLC](DLC_INDEX_20261126.md) regroupent les 18 familles retrouvées, les décisions des discussions disponibles, leurs versions, PR et manques documentés. La provenance originale annoncée ci-dessus concerne les campagnes Cocyte et leurs annexes ; les adaptations des œuvres et la branche originale Projet Lazare gardent leurs sources et leurs limites dans cet index. La fidélité 1:1 reste une cible suivie élément par élément.
+
 ## Sommaire
 
 - **Partie I — Campagne principale (Cocyte)** : §0 lecture · §1 cadre et prémisse · §2 personnages · §3 chronologie · §4 prologue · §5 enquête · §6 colonie Port-Méridien · §7 station Asphodèle · §8 quêtes du Tantalus · §9 opérations secondaires · §10 cinématiques · §11 raccordement · §12 points ouverts
@@ -637,7 +641,7 @@ Preuve secondaire du code (`narrative-evidence-v132.js`) : *la colonie reçoit u
 
 **Déroulé [PROPOSÉ] :**
 
-1. **CIN-10 « Les quais déserts »** (30 s) — **[EXISTANT] (V188)**, à la prise de contrôle de QZ-17 : dropship d'Orlov, approche sous la pluie. Rook : « Quatre accès. Aucun ne répond. Le détecteur est calme. Trop calme. »
+1. **CIN-10 « Les quais déserts »** (30 s) — **[EXISTANT] (V188)**, à la prise de contrôle de QZ-17 : dropship d'Orlov, approche sous la pluie. Rook : « Quatre accès. Aucun ne répond à distance. Le détecteur est calme. Trop calme. » (« à distance » ajouté le 2026-11-29, décision V-7d : le conduit de maintenance répond à un forçage manuel, l'entrée arrière)
 2. Exploration verticale, peu de combats, beaucoup de signes : un conteneur réfrigéré marqué « échantillons géologiques », du givre à l'intérieur alors que le froid est coupé, des traces d'acide dans un conduit.
 3. **Choix existant** : *suivre la trace par la maintenance* ou *sécuriser la preuve en quarantaine*.
    - Maintenance → l'alcôve : un berceau de transport réfrigéré, ouvert de l'intérieur. Contact avec un parasite (facehugger, déjà au catalogue).
@@ -692,7 +696,7 @@ Le projet référence déjà une « Ruche expérimentale du Tantalus » (`hive-m
 
 1. **Déclencheur** : un conteneur ramené s'est ouvert en quarantaine. Sans conteneur, le blessé du prologue, gardé en observation, n'était pas seulement malade.
 2. **CIN-40 « Jun Park ne répond plus »** : alerte au support-vie ; les PNJ passent en routine `alert` (`NPC_ROUTINE_PHASES_V62`).
-3. Traque dans les ponts 2 et 3 avec les systèmes de survie **[EXISTANT]** comme système (soudure de portes, routage d'énergie, caméras, acide persistant).
+3. Traque dans les ponts 2 et 3 avec les systèmes de survie **[EXISTANT]** comme système (soudure de portes, routage d'énergie, caméras, acide persistant). **[PARTIEL] V188 (2026-11-28)** : au pont 2, pendant la crise de l'Interlude, coupure de courant, routage (lumières / caméras / cloisons), soudure des cloisons et acide persistant sont joués (§56.22) ; le pont 3 garde le sauvetage de Jun Park par les conduits.
 4. Sauver Jun Park dans les conduits.
 5. **Choix** : détruire la créature, ou la capturer pour Inez et BISHOP-9.
 6. **CIN-41 « Ce que BISHOP-9 savait »** : les journaux de quarantaine montrent que BISHOP-9 a ralenti la procédure d'incinération, conformément à sa directive de préservation. Il ne l'a pas cachée ; personne ne l'a interrogé. Sa confiance baisse d'un niveau (`NPC_TRUST_LEVELS_V62`).
@@ -726,7 +730,7 @@ Le projet référence déjà une « Ruche expérimentale du Tantalus » (`hive-m
 4. Course APC **[PARTIEL] V188** : `act5-last-run`, M577 et deux remorques attelées (§5.11).
 5. Point médian **[PARTIEL] V188** : le pont cède sous les deux remorques ; lâcher celle du fret ou celle des colons en retard, en conduisant.
 6. Poursuite de Reine **[PARTIEL] V188** : `act5-depot-queen`, la Reine du dépôt poursuit le convoi ; sprite à produire (substitut Canvas).
-7. Arrivée aux murs de Port-Méridien : la course débouche sur C5 (§6.2).
+7. Arrivée aux murs de Port-Méridien : la course débouche sur C5 (§6.2). **[PARTIEL] V188 (2026-11-28)** : siège jouable, évacuation jouable sur la ligne « Céder » (§56.22).
 8. Si la colonie est protégée : face-à-face au quai avec l'équipe de récupération. Le joueur ne gagne pas en tirant : il gagne si le dossier est assez solide pour que les commandos reçoivent l'ordre de se retirer (ou si l'ICC est saisie via Asphodèle, §7). **[PARTIEL] V188 (spec 010, 2026-11-22)** : avec *Tenir la colonie*, ce face-à-face est une audience sans tir avec la Directrice Halloran, par la liaison QZ du quai (§5.11, « Audience au quai »).
 
 **CIN-61 « Les portes du port »** : Rook fait l'appel des colons arrivés. Le nombre affiché est la somme réelle des sauvetages de la campagne.
@@ -788,7 +792,7 @@ Le conseil de guerre et les fins sont jouables depuis V188 (spec 006) : §5.11.
 | Choix cumulé | Effet sur le choix final |
 | --- | --- |
 | Conteneurs ramenés à l'Acte III (`story-m577-manifest`) | Chaque conteneur à bord est une pièce que la compagnie réclame : avec 2 ou 3 conteneurs, *Céder le dépôt* est présenté par Halloran comme « restitution » et ne coûte aucun moral à l'équipage. **Décision du 2026-11-22** : les conteneurs voyagent dans la remorque de fret de l'Acte V ; si elle est lâchée (au pont, choix ou délai, ou plus tard sur la route), ils ne comptent plus comme ramenés. Halloran ne parle alors plus de « restitution » : la cession coûte le moral de *Céder* sans restitution (une fois, au passage à la fin) et la fin comme l'épilogue mentionnent le fret perdu (§5.11). |
-| Créature capturée à l'Interlude (`story-quarantine-outcome` = `captured`) | Halloran l'exige en plus du dépôt ; *Tenir la colonie* déclenche une tentative de récupération à bord du Tantalus pendant C5. |
+| Créature capturée à l'Interlude (`story-quarantine-outcome` = `captured`) | Halloran l'exige en plus du dépôt ; *Tenir la colonie* déclenche une tentative de récupération à bord du Tantalus pendant C5. **[PARTIEL] V188 (2026-11-28)** : jouée pendant la dernière vague de C5, verrouillage à distance à la liaison du quai ; issue `repelled` ou `taken` lue par la fin et l'épilogue (§56.22). |
 | Palier de la colonie (§6.3) | Avec *Autonome*, la clause de non-viabilité tombe dans « Le relais parle ». En dessous, la charte est seulement suspendue en attente d'enquête. |
 | Choix CASSIUS (S2-S4) | CASSIUS conservé : il confirme les ordres de livraison devant Halloran (réplique au conseil). Effacé : la pièce *Ordres de livraison archivés par CASSIUS* n'est acquise que si elle a été récupérée en S2. |
 | Confiance de Vega | En dessous de *operationnel*, la recommandation n'est pas suivie : Vega décide (§5.6, étape 2). |
@@ -856,7 +860,7 @@ Les nouvelles missions ne réutilisent aucun identifiant existant et ne changent
 
 Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme au §28.
 
-#### `story-quai-nord` · Le quai nord (Horreur, ≈ 35 min)
+#### `story-quai-nord` · Le quai nord (Horreur, ≈ 35 min) — [PARTIEL] V188 (couche jouable, admise au catalogue le 2026-11-28 : liste, verrou, lancement, issue ; §56.22-§56.23)
 
 **Placement :** après l'Acte II, avant C2. **Donneur :** Asha Mbaye, qui a lu le message libéré (CIN-20).
 
@@ -870,7 +874,7 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 **Ancrage Alien :** ceux qu'une priorité de fret a laissés derrière.
 **Besoins :** décor du quai nord (dalle, abris, chambre froide) [À CRÉER] ; drones [PRÉSENT] ; civière, inscriptions à la craie, porte blindée [À CRÉER] ; CIN-21 [À CRÉER].
 
-#### `story-route-depot` · La route du dépôt (Tension, ≈ 35 min)
+#### `story-route-depot` · La route du dépôt (Tension, ≈ 35 min) — [PARTIEL] V188 (couche jouable, §56.23)
 
 **Placement :** après C3, avant l'Acte IV. **Donneur :** Inez Harlow, qui veut savoir où mène la destination absente du bon (Acte I).
 
@@ -883,7 +887,7 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 **Ancrage Alien :** une installation de la compagnie qui n'existe sur aucune carte.
 **Besoins :** extérieur de surface pluvieux, clôture, bornes, ventilations [À CRÉER] ; drones [PRÉSENT] ; effet de dégradation de caméra casque [À CRÉER, partagé avec CIN-50].
 
-#### `story-moyeu` · Le moyeu (Horreur, ≈ 35 min)
+#### `story-moyeu` · Le moyeu (Horreur, ≈ 35 min) — [PARTIEL] V188 (couche jouable, gravité variable limitée à cette mission, §56.23)
 
 **Placement :** entre S3 et S4. **Donneur :** Idris Kwan, à la radio.
 
@@ -896,7 +900,7 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 **Ancrage Alien :** station tournante, IA de gestion, le détecteur qui ment.
 **Besoins :** rayon, échelle, moyeu en gravité faible [À CRÉER] ; mécanique de gravité variable [À CRÉER] ; débris flottants (VFX) [À CRÉER] ; CIN-73 [À CRÉER].
 
-#### `story-recuperation` · L'atterrissage (Tension, ≈ 35 min)
+#### `story-recuperation` · L'atterrissage (Tension, ≈ 35 min) — [PARTIEL] V188 (couche jouable, observation sans être vu, §56.23)
 
 **Placement :** début de l'Acte V, avant le conseil de guerre. **Donneur :** Mara Vega.
 
@@ -905,7 +909,7 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 3. Observer sans être vu : compter les effectifs, identifier le matériel (caisses de confinement, armes), photographier l'ordre affiché sur la tablette d'un officier.
 4. Être repéré met fin à l'observation : repli sous le feu, sans obligation de combat.
 
-**Conséquences :** chaque information rapportée devient un avantage au conseil de guerre (§5.6, étape 1) : effectifs connus, matériel connu, ordre écrit. L'ordre écrit **n'est pas** une pièce du dossier : il prouve l'intention de récupérer, pas ce qui s'est passé.
+**Conséquences :** chaque information rapportée devient un avantage au conseil de guerre (§5.6, étape 1) : effectifs connus, matériel connu, ordre écrit. ~~L'ordre écrit **n'est pas** une pièce du dossier.~~ **Décision du propriétaire MD-5 (2026-11-29) :** l'ordre écrit est **aussi** une pièce du dossier QZ17 (huitième pièce, `written-order`), présentée à l'audience du quai contre Halloran (manche « Mandat de l'équipe de récupération, article 2 ») ; il garde son effet au conseil (Vega suit dès 50). Il prouve l'intention de récupérer un actif biologique vivant ; il compte comme toute pièce dans la règle « 5 pièces ».
 **Ancrage Alien :** l'équipe de récupération de la compagnie et ses « actifs ».
 **Besoins :** commandos Weyland-Yutani [PRÉSENT au catalogue] ; transport de la compagnie [À CRÉER] ; mécanique d'observation (photographie, comptage) [À CRÉER] ; CIN-59 [À CRÉER].
 
@@ -922,7 +926,9 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 | `station-a-anneau` | Si le pacte de l'anneau est conclu. Coupure d'énergie sur le marché ; défendre les étals et les récupérateurs jusqu'au retour du courant (`hold the extraction zone`). | Commerce de Grue + | Marché de l'anneau (§42.2) [À CRÉER] |
 | `station-a-sas` | Un sas extérieur se cycle seul la nuit. Trouver ce qui l'actionne : un câble rongé, puis un nid dans la gaine (`navigate the vent network`). | Sécurité de la station + | Sas extérieur [À CRÉER], gaine technique [À CRÉER] |
 
-**Cinématiques ajoutées :** CIN-21, CIN-59, CIN-73 (CIN-49 n'est pas nécessaire : `story-route-depot` enchaîne sur CIN-50). Elles suivent les contraintes du §10.
+**État V188 (2026-11-28) :** les huit annexes ci-dessus sont jouables en **[PARTIEL]** (couche commune `src/added-missions-runtime-v188.js`, §56.23) ; décors, PNJ et effets en primitives Canvas nommées, art à créer.
+
+**Cinématiques ajoutées :** CIN-21, CIN-59, CIN-73 (CIN-49 n'est pas nécessaire : `story-route-depot` enchaîne sur CIN-50). Elles suivent les contraintes du §10. **Non produites** (V188).
 
 ### 5.11 Acte V jouable, fins et épilogue — [PARTIEL] V188 (spec 006, 2026-11-15)
 
@@ -1030,7 +1036,7 @@ C'est ce qui relie la reconstruction à l'intrigue : **chaque chantier terminé 
 | `colony-c2` | **L'air du port** | Après Acte II | Le processeur atmosphérique tombe : des drones ont niché dans sa chaleur. Descendre dans ses niveaux techniques avec Jun Park, purger le nid, relancer le processeur. Débloque la reconstruction. | `restore atmospheric processing` | Processeur atmosphérique, nid dans la chaleur. |
 | `colony-c3` | **Le convoi des rescapés** | Pendant Acte III | Les ouvriers ramenés par le M577 arrivent. Contrôle biologique de chacun ; un arrivant porte un embryon. Le repérer sans provoquer de panique et l'amener à Noor avant l'éclosion. | `rescue survivors` | Gestation, contrôle biologique, compte à rebours de l'éclosion. |
 | `colony-c4` | **Le culte du port** | Après Acte IV | Des colons convertis aux Children of the Perfected Host ouvrent les sas la nuit et livrent des « élus » aux galeries. Enquêter (méthode de l'Acte II), puis choisir : arrestation par les Marshals, exil ou médiation par Adèle. | `navigate the vent network` | Culte des organismes, hôtes volontaires. |
-| `colony-c5` | **La nuit des murs** | Fin de l'Acte V | Les rescapés du dernier convoi franchissent les portes ; la ruche du dépôt suit. Tenir les murs reconstruits jusqu'à l'aube. Le niveau des chantiers détermine la difficulté. | `hold the extraction zone` | Siège, tourelles sentinelles, détecteur de mouvement. |
+| `colony-c5` | **La nuit des murs** (**[PARTIEL] V188** : siège jouable, §56.22) | Fin de l'Acte V | Les rescapés du dernier convoi franchissent les portes ; la ruche du dépôt suit. Tenir les murs reconstruits jusqu'à l'aube. Le niveau des chantiers détermine la difficulté. | `hold the extraction zone` | Siège, tourelles sentinelles, détecteur de mouvement. |
 
 **Annexes**
 
@@ -1092,7 +1098,9 @@ Après C2, Asha ouvre la **table de reconstruction** (salle commune de Port-Mér
 
 ### 6.4 Missions de la colonie jouables — [PARTIEL] V188 (lot colonie et équipage, 2026-11-16)
 
-**Ravitaillement rendu par la colonie (décision du 2026-11-23) [PROPOSÉ]** : chaque mission de Port-Méridien réussie rend **8** de ravitaillement (rejouées et contrats compris), chaque niveau de chantier validé **4** ; soute plafonnée à 100 (`COLONY_SUPPLY_RETURNS_V188`). Une sortie sur Cocyte coûte 6. Le Commandement affiche ces sources ; le bilan nomme le montant reçu. Le carburant n'est pas concerné.
+**Ravitaillement rendu par la colonie (décision du 2026-11-23) [PROPOSÉ]** : chaque mission de Port-Méridien réussie rend **8** de ravitaillement (rejouées et contrats compris), chaque niveau de chantier validé **4** ; soute plafonnée à 100 (`COLONY_SUPPLY_RETURNS_V188`). Une sortie sur Cocyte coûte 6. Le Commandement affiche ces sources ; le bilan nomme le montant reçu.
+
+**Carburant rendu par les missions (décision du 2026-11-23, tour 4) [PROPOSÉ]** : chaque mission réussie rend **2** de carburant (« cellules récupérées sur le terrain »), sans remplir au-delà de **64**, le stock de départ (`MISSION_FUEL_RETURN_V188`, `src/mission-debrief-v188.js`). Une sortie sur Cocyte coûte 4 : une réussite coûte donc 2 net, un échec 4. Le marché d'Asphodèle n'est pas plafonné par cette règle. Le Commandement et le refus de départ affichent la source ; le bilan nomme le montant. Sur la ligne principale (16 sorties), sept sorties ratées restent payables ; la huitième bloque.
 
 Décision par défaut Q25 A : C1 puis C5 d'abord ; C2-C4, les annexes et les contrats suivent le même gabarit. Code : `src/colony-missions-v188.js` (données et règles), `src/colony-reconstruction-v188.js` (validation locale, volontaires), `src/colony-crew-slots-v188.js` (emplacements d'art) ; sauvegarde additive `colonyMissionsV188` (missions déjà payées, scènes vues, décisions C4 et Grue, compteurs de contrats, volontaires). Lancement depuis l'ordre de mission du Commandement, comme toute opération : départ du hangar, insertion, mission sur un gabarit existant, extraction, retour au hangar du Tantalus. Les missions verrouillées n'apparaissent pas dans les listes et le lancement les refuse.
 
@@ -1114,7 +1122,7 @@ Contrats et chantiers [PROPOSÉ] : Purge du réservoir → Énergie (nid contre 
 
 **Règles appliquées.** Après C1, une opération ordinaire sur Cocyte ne valide plus de niveau ; seule une mission locale le fait (§6.3) ; une mission ratée endommage toujours un chantier. Chaque mission principale ou annexe ne paie qu'une fois (un rejouage ne change rien) ; les contrats se répètent. Les volontaires (annexes, contrats, quête d'Asha) relèvent la limite de chantiers actifs mais ne comptent pas dans l'appel de CIN-61. Au retour, une scène par mission s'ouvre une fois à la table tactique ; la décision de C4 et celle de Grue ne se referment pas avant d'être prises et ne se reprennent pas. La table de reconstruction liste les missions, leur chantier, les contrats ×n, les volontaires et le bonus de C5.
 
-**C5 [PROPOSÉ].** Le niveau validé des Murs et sas règle la défense au lancement de `act5-port-walls` (une fois par lancement, pas à la reprise) : sas soudés +40 munitions ; mur nord blindage 60 ; tourelles sentinelles +80 munitions.
+**C5 [PROPOSÉ].** Le niveau validé des Murs et sas règle la défense au lancement de `act5-port-walls` (une fois par lancement, pas à la reprise) : sas soudés +40 munitions ; mur nord blindage 60 ; tourelles sentinelles +80 munitions. **V188 lot C (2026-11-28)** : C5 est désormais un siège joué (mur, brèches, sentinelles posées, vagues, fusées, tentative de récupération) ; le niveau des murs y règle aussi l'intégrité des brèches et le nombre de sentinelles, les tourelles de Sanaa deviennent deux sentinelles et deux bandes (§56.22).
 
 **Décisions [PROPOSÉ].** C4 : Marshals (stabilité +4, quarantaine +2), exil (stabilité +2, infestation +3), médiation d'Adèle si le frère a été ramené (stabilité +6, 2 volontaires). Grue : accepter (alliage +60, stabilité −2) ou refuser (stabilité +2).
 
@@ -1643,7 +1651,7 @@ Chaque campagne annexe :
 | --- | --- |
 | **Le voyage se fait en hypersommeil.** Un trajet entre systèmes prend des semaines. | Chaque départ fait passer du temps stratégique. Les colonies laissées derrière évoluent (chantiers, infestation). |
 | **Les messages suivent avec retard.** | Un appel reçu date déjà de plusieurs jours : la situation à l'arrivée est pire que le message. **[PARTIEL] V188, §13.7.** |
-| **Le carburant et les réserves sont comptés.** | Ressource `fuel` existante : choisir l'ordre des campagnes a un coût. |
+| **Le carburant et les réserves sont comptés.** | Ressource `fuel` existante : choisir l'ordre des campagnes a un coût. Depuis le 2026-11-23, une mission réussie en rend 2 [PROPOSÉ] (plafond du retour : 64). |
 | **L'équipage vieillit avec les missions.** | Stress, fatigue et blessures (`CREW`, `content-core-v50.js`) persistent d'une campagne à l'autre. |
 | **Asphodèle et Port-Méridien restent des bases.** | Si la station est reprise, elle relaie les appels et ravitaille ; Port-Méridien fournit des volontaires selon son palier. |
 
@@ -1690,6 +1698,8 @@ Les lieux Nacre-7, Echo Basin, Sable Meridian, Pallas Rift, MIRE-9, Palimpste et
 
 **Saut refusé pour infestation (décision du 2026-11-23)** : le refus reste. La préparation hyperspatiale dit pourquoi (étape de la chaîne) et où agir à bord : console du sas d'arrivée, matrice CCTV, contrôle du sas BIOFORGE ; si le confinement a cédé, éliminer l'intrusion (`infestationJumpGuidanceV188`, FR/EN).
 
+**Remplacé le 2026-11-23 (spec 015, §13.8)** : le carburant et la durée d'un saut dépendent désormais de la distance. Le texte qui suit décrit l'état précédent, conservé pour mémoire ; les 14 jours ne servent plus que pour un monde inconnu de la carte.
+
 Décision par défaut Q21 : coût fixe par saut. Le carburant garde la règle existante (`2 + ⌈danger/3⌉`, `galaxy-jump-v115.js`) ; chaque saut ajoute **14 jours [PROPOSÉ]** d'hypersommeil, affichés avant le départ (« … unités de carburant · 14 jours en hypersommeil ») et ajoutés à l'arrivée (`src/galaxy-travel-v188.js`). La simulation existante fait évoluer les mondes pendant ces jours. Messages reçus en retard : §13.7. Reste : vieillissement de l'équipage pendant le voyage.
 
 ### 13.7 Messages en retard — [PARTIEL] V188 (lot colonie et équipage, 2026-11-16)
@@ -1706,11 +1716,47 @@ Code : `src/travel-messages-v188.js`, sauvegarde additive `travelMessagesV188` (
 | Appel d'une campagne annexe (type `campaign`, spec 011) : Sous-Récif, Nacre-7 | à la salle de briefing, une fois, après l'Acte V | 9 j par le réseau QZ ; 2 j si Asphodèle est reprise et sa salle des relais en service |
 | Arrivée de la campagne annexe : Dr Ilse Navarre | au premier saut vers Nacre-7 après l'acceptation, dans la transaction du saut | 0 j |
 
-Les valeurs citées sont celles des mondes avant les 14 jours de simulation ; la table montre à côté la valeur du jour, souvent pire (« la situation à l'arrivée est pire que le message », §13.2). Fidélité : règle d'univers du projet (§1.3, §13.2) ; repère documenté, le silence de Hadley's Hope connu après coup et la traversée en hypersommeil du Sulaco (*Aliens*, 1986). Textes [PROPOSÉ]. Reste : vieillissement de l'équipage pendant le voyage, appels qui ouvrent les campagnes annexes (§13.3).
+Les valeurs citées sont celles des mondes avant les 14 jours de simulation ; la table montre à côté la valeur du jour, souvent pire (« la situation à l'arrivée est pire que le message », §13.2). Fidélité : règle d'univers du projet (§1.3, §13.2) ; repère documenté, le silence de Hadley's Hope connu après coup et la traversée en hypersommeil du Sulaco (*Aliens*, 1986). Textes [PROPOSÉ]. Reste : appels qui ouvrent les campagnes annexes (§13.3). Depuis le 2026-11-23 (§13.8), les messages sont datés d'après la durée réelle du saut, et ceux d'Adèle Sarrazin portent une phrase sur le temps passé quand l'équipage a dormi trente jours ou plus.
+
+### 13.8 Voyage interstellaire et carte du ciel — [PARTIEL] V188 (spec 015, décisions du 2026-11-23 et du 2026-11-28)
+
+Code : `src/star-chart-v188.js` (carte), `src/voyage-v188.js` (règles), `src/voyage-ui-v188.js`, `src/star-map-view-v188.js`, `src/voyage-cinematics-v188.js`, `src/hub-voyage-v188.js`. Sauvegarde additive `voyageV188`. Détail et restes : `specs/015-voyage-interstellaire/`. **Tout l'art est en substituts Canvas** derrière des emplacements nommés (`voyage-*`) : aucune image n'a été produite.
+
+**Carte.** Onze secteurs sur une carte plane en années-lumière, Sol à l'origine : Secteur Sol, Zeta Reticuli, Tantalus Reach, Marche KG-348, Secteur Neroid, Ligne de Frontière, Voile extérieur, Lointain Spinward, Bordure extérieure, Systèmes extérieurs, Espace profond. Trente systèmes : un monde et sa variante (« — Prime », « — Station »…) partagent une étoile ; LV-426, LV-223 et l'épave du Sulaco partagent Zeta II Reticuli. La table de positions est séparée du catalogue : aucun monde n'est modifié. Seule la distance Sol – Zeta II Reticuli (39 années-lumière) est **documentée** (*Colonial Marines Technical Manual*, 1995 ; étoile réelle à 39,3 a.-l.) ; toutes les autres positions sont **[PROPOSÉ]**.
+
+**Durée et carburant.** Vitesse du Tantalus **[PROPOSÉ]** : 0,74 année-lumière par jour, le chiffre que le même manuel (source secondaire) donne pour la classe Conestoga. Un transfert dans un même système prend un jour.
+
+| Trajet | Carburant [PROPOSÉ] |
+| --- | --- |
+| Dans un même système | 1 |
+| Saut libre dans un secteur | 0,5 par année-lumière, minimum 2 |
+| Couloir balisé entre les balises de deux secteurs | 0,3 par année-lumière, minimum 3 |
+| Saut direct hors couloir, limité par le réservoir | 1 par année-lumière, minimum 6 |
+
+Ligne principale : Acheron → Cocyte, 10,7 a.-l., 15 jours, 4 unités (depuis le 2026-11-28, une partie neuve commence au-dessus de Cocyte : ce saut ne sert plus qu'aux sauvegardes placées au-dessus d'Acheron) ; Cocyte → Nacre-7, 7,6 a.-l., 11 jours, 4 ; Nacre-7 → Echo Basin, 4,5 a.-l., 7 jours, 3 ; Echo Basin → TR-0, 3,5 a.-l., 5 jours, 2 ; TR-0 → Cocyte, 8,8 a.-l., 12 jours, 5. Total : 18 unités sur un stock de départ de 64.
+
+**Routes.** Quinze couloirs relient les balises des secteurs (le premier système de chaque secteur) ; une balise peut toujours servir d'escale, même sans route d'opération ouverte. Deux zones fermées **[PROPOSÉ]** : le Secteur Neroid (quarantaine : la fonderie de Fiorina 161 a été « fermée et scellée », *Alien³*) jusqu'à « Le dernier relais » ; l'Espace profond (zone d'exclusion militaire) jusqu'à la fin de l'Acte V. Elles ferment le saut du vaisseau, pas les opérations. TR-0 reste hors carte jusqu'à l'arc 3 de « La Saison des Reines » ; le refus pour infestation à bord est inchangé (§13.6). Pour chaque refus, la table de navigation dit pourquoi et quoi faire.
+
+**Repères de la franchise** (marqueurs non visitables, fiche d'archive) : Sol · la Terre ; Zeta II Reticuli · LV-426 ; Fiorina 161 ; Thedus ; Origae-6 ; Arcturus. Chaque fiche sépare le documenté, l'adaptation du projet et ce qui reste à définir, et cite sa source. Thedus vient du scénario et de la novélisation d'*Alien* : **[À VÉRIFIER]**. Aucune fidélité « 1:1 » n'est revendiquée. La Terre n'est pas un lieu de jeu.
+
+**Déroulement.** Le saut se confirme à la table de navigation de la passerelle (ou depuis le Commandement) ; Mara Vega y commente la route **[PROPOSÉ]**. Le joueur rejoint à pied son caisson en baie cryogénique et s'y allonge ; la séquence joue (complète la première fois, 34 s ; courte ensuite, 8 s ; toujours passable ; réglage pour la revoir entière) ; il se réveille au même endroit et MU/TH/UR donne son rapport de veille, puis la vue orbitale s'ouvre.
+
+**Réveils en cours de route [PROPOSÉ].** Rares (18 chances sur 100, jamais au premier saut, ni sur un trajet de moins de cinq jours, ni deux sauts de suite), tirés de la sauvegarde. Quatre se règlent par une carte de choix : panne du circuit de refroidissement, signal de détresse, défaillance d'un caisson, impact sur la coque. Deux se jouent à bord : passager clandestin à trouver en baie véhicules, alerte de pont (crise du hub). Chacun a un choix gratuit ; aucun ne peut laisser le vaisseau entre deux étoiles.
+
+**Temps.** Les mondes évoluent pendant le trajet (simulation existante, 30 jours au plus par saut) et le rapport en donne le résumé. Le journal de bord est daté. Les vivres baissent d'une unité par sept jours d'hypersommeil et d'une unité par jour éveillé ; réserve vide, l'équipage est rationné (moral −5) mais le saut n'est pas refusé. L'équipage ne vieillit pas pendant le sommeil : au-delà de trente jours cumulés, trois répliques le disent (navigatrice, messages d'Adèle Sarrazin, rapport de veille).
+
+**Décisions du propriétaire du 2026-11-28 — [PARTIEL] V188.**
+
+- **Position de départ (V-1) — fait.** Une partie neuve commence en orbite au-dessus de Cocyte, là où l'histoire s'ouvre (`galaxy.shipWorldIdV116`). Le premier saut vers Acheron reste possible (Cocyte → Acheron, couloir). Une sauvegarde existante garde son orbite (ou, plus ancienne, son théâtre) : aucun vaisseau déjà placé n'est déplacé.
+- **Sites d'atterrissage (V-7, réponse « 1 et 2 ») — partiel.** Code : `src/landing-sites-v188.js`. Le site choisi dans la vue orbitale change le jeu réel : point d'arrivée (nœud du graphe du niveau, checkpoint d'insertion), distance à l'objectif (affichée en mètres) et premier contact (les patrouilles et les vagues sont placées à partir du nouveau point, derrière la zone sûre de 900 px ; délai de grâce de 4 s inchangé). Deux sites par gabarit **[PROPOSÉ]** : colonie, « Périmètre ouest » (habituel) ou « Aire d'évacuation » (rampe du dropship, à l'est, près de l'extraction) ; planète, « Vallée d'insertion » ou « Plateau exposé » (près de l'objectif, la tempête et la faune se lèvent à l'atterrissage ; refusé sur Ceto) ; vaisseau, « Tube d'amarrage » ou « Sas extérieur arrière » (collier d'amarrage). Proposés pour les missions annexes et les contrats de Port-Méridien, d'Asphodèle et de « La Saison des Reines », les opérations génériques des 64 mondes et les missions d'histoire sans niveau dédié (483 missions sur 527). Missions d'histoire à niveau dédié : **C1** (« Quai du port » ou « Plate-forme d'évacuation ») et **C3** (« Quai du M577 » ou « Plate-forme d'évacuation ») ont deux sites ; C2, C4, S1-S4, les six niveaux dédiés des arcs 2 et 3 de « La Saison des Reines » et QZ-17 gardent un seul site, chaque raison étant consignée (`LANDING_SINGLE_SITE_REASONS_V188`). Les opérations spéciales, les courses de l'Acte V, les chapitres de fin et Fiorina gardent leur arrivée mise en scène. Refusés faute de zone sûre : la balise de la planète (gardienne apex), le sas d'ingénierie du vaisseau (rôdeurs au-dessus du réacteur), la trappe de la galerie technique de la colonie (rôdeur de l'entrepôt à 665 px). Aucune nouvelle porte ni nouvelle géométrie : les entrées sont la rampe du dropship et le collier d'amarrage existants, posés sur des sols du gabarit.
+- **Passager clandestin (V-5) — fait (texte et règles), art en substitut.** Code : `src/voyage-stowaway-v188.js`. Inscrit au manifeste, Ilan Varga **[PROPOSÉ]** reste à bord, en baie véhicules, et propose une courte quête d'équipage (« La caisse du quai 4 », deux lectures, règles de `crew-quests-v188.js`, recherche +3 [PROPOSÉ]). Consigné, il est débarqué à l'arrivée du trajet et écrit une fois, au trajet suivant (message en retard). Champ additif `voyageV188.stowaway`. Le personnage est dessiné avec des primitives (`voyage-stowaway-npc`) : aucune planche.
+- **Carte du ciel sur téléphone — fait.** La même carte que sur ordinateur : pincer pour zoomer, glisser pour déplacer ; la fiche du monde s'ouvre toujours en bas d'écran ; clavier et souris inchangés. Le geste qui se termine sur un monde ne le sélectionne pas.
+
+**Restes.** Art (la pose allongée est le sprite du hub tourné sur la capsule, sans planche dédiée ; passager clandestin en primitives) ; sites d'atterrissage des niveaux dédiés qui n'en ont qu'un (voir les raisons) ; troisième site par gabarit (aucun candidat ne tenait la zone sûre) ; mise en scène propre de l'alerte de pont.
 
 ---
 
-## 14. Campagne annexe 1 — « La Saison des Reines » — [PARTIEL] V188 (spec 011 : cadre et arcs 1 à 3 sur gabarits génériques)
+## 14. Campagne annexe 1 — « La Saison des Reines » — [PARTIEL] V188 (spec 011 : cadre et arcs 1 à 3 ; niveaux dédiés pour les six missions propres aux arcs 2 et 3)
 
 ### 14.1 Fiche
 
@@ -1839,7 +1885,7 @@ Arme ou munitions anti-Reine (si Inez garde le spécimen), amélioration du Chey
 
 Spec `specs/011-saison-des-reines`. Code : `src/side-campaign-queens-v188.js` (règles, données FR/EN des trois arcs), `src/queens-cinematics-v188.js` (CQ-01 à CQ-06), `src/queens-crew-quests-v188.js` (quêtes de §14.9), raccordement dans `src/app.js`, `src/save.js`, `src/content.js`, `src/content-core-v50.js` (monde TR-0), `src/travel-messages-v188.js`, `src/legacy-operation-state-v131.js`, `src/ecosystem-missions-v131.js`, `src/operation-receipts-v131.js`, `src/crew-quests-v188.js`. Décisions appliquées : Q13 B, Q15 B, Q16 B, Q21 A, et les décisions du propriétaire du 2026-11-23 (R1 confirmé ; chapitres verrouillés jusqu'à leur place puis librement rejouables ; crise de l'œuf saisi différée à l'arc 2 ou 3 ; TR-0, 65e monde, caché jusqu'à l'arc 3).
 
-« Partiel » ci-dessous signifie : jouable de bout en bout avec les systèmes existants, sur des gabarits de niveau génériques et avec un art provisoire. Aucun niveau dédié ni aucune image n'a été produit pour cette campagne.
+« Partiel » ci-dessous signifie : jouable de bout en bout avec les systèmes existants et avec un art provisoire. Depuis le 2026-11-23 les six missions propres aux arcs 2 et 3 ont un niveau dédié (voir plus bas) ; l'arc 1, les annexes et les contrats restent sur des gabarits de niveau génériques. Aucune image n'a été produite pour cette campagne.
 
 | Élément | Statut | Détail |
 | --- | --- | --- |
@@ -1848,9 +1894,9 @@ Spec `specs/011-saison-des-reines`. Code : `src/side-campaign-queens-v188.js` (r
 | Monde TR-0 (§14.6) | Fait | `world-65-tr-0`, 65e monde, provenance `project-canon`, ajouté sans modifier les 64 mondes générés ni ce qui en dérive. Caché : absent de la carte galactique et de sa recherche, jamais ouvert par les déblocages génériques ; révélé par la fin de l'arc 2. Danger 10, infestation 100, stabilité 5, biomes `badlands` / `hive` **[PROPOSÉ]** |
 | Arc 1, histoire (§14.4) | Partiel | 1.1 `queens-1-1-quai`, 1.2 `queens-1-2-bassins`, 1.3-1.4 chapitre Opération Abysse Noir (une partie couvre les deux lignes), 1.5 `queens-1-5-rask` ; ordre strict ; orbite de Nacre-7. Gabarits génériques |
 | Arc 1, annexes et locales | Partiel | `queens-a-navarre`, `queens-a-filets`, `queens-a-phare` (une fois) ; contrats `queens-l-bassin`, `queens-l-canots`, `queens-l-boites` (rejouables) ; après 1.1 ; gabarits génériques |
-| Arc 2, histoire (§14.5) | Partiel | 2.1 `queens-2-1-relais`, 2.2 `queens-2-2-sol`, 2.3 chapitre **Broodstorm** (déplacé d'Acheron vers Echo Basin, identifiant conservé), 2.4 `queens-2-4-aire`, 2.5 `queens-2-5-carte` ; ordre strict ; orbite d'Echo Basin. Gabarits génériques : les faux signaux du détecteur (2.1), le sol qui s'ouvre (2.2) et le combat en hauteur (2.4) ne sont pas produits ; 2.4 se joue au sol contre la caste royale du catalogue |
+| Arc 2, histoire (§14.5) | Partiel | 2.1 `queens-2-1-relais`, 2.2 `queens-2-2-sol`, 2.3 chapitre **Broodstorm** (déplacé d'Acheron vers Echo Basin, identifiant conservé), 2.4 `queens-2-4-aire`, 2.5 `queens-2-5-carte` ; ordre strict ; orbite d'Echo Basin. Niveaux dédiés depuis le 2026-11-23 (T106) : faux signaux du détecteur (2.1), sol qui s'ouvre (2.2), combat en hauteur sur les corniches et l'aire en profondeur (2.4), tour relais (2.5). La Reine de 2.4 reste la caste royale du catalogue, abattue sur son aire ; son vol n'existe que dans Broodstorm |
 | Arc 2, annexes et locales | Partiel | `queens-a-mineurs`, `queens-a-sorensen` ; `queens-a-rask` seulement si l'œuf a été laissé à Rask **[PROPOSÉ]** ; `queens-a-grue` seulement si Grue est alliée ; contrats `queens-l-galerie`, `queens-l-falaise`, `queens-l-chargeur` ; après 2.1 |
-| Arc 3, histoire (§14.6) | Partiel | 3.1 `queens-3-1-peau`, 3.2 `queens-3-2-ombelle`, 3.3-3.4 chapitre **Le chant de la Reine-Mère**, 3.5 chapitre **TR-0 · la Ruche-monde** (tous deux déplacés de Cocyte vers TR-0, identifiants conservés) ; ordre strict ; orbite de TR-0. 3.1 et 3.2 sur gabarits génériques : l'alerte planétaire au bruit n'est pas produite |
+| Arc 3, histoire (§14.6) | Partiel | 3.1 `queens-3-1-peau`, 3.2 `queens-3-2-ombelle`, 3.3-3.4 chapitre **Le chant de la Reine-Mère**, 3.5 chapitre **TR-0 · la Ruche-monde** (tous deux déplacés de Cocyte vers TR-0, identifiants conservés) ; ordre strict ; orbite de TR-0. 3.1 et 3.2 ont un niveau dédié depuis le 2026-11-23 (T106) : alerte planétaire au bruit, routes silencieuses, Base Ombelle sous la résine |
 | Arc 3, annexes | Partiel | `queens-a-ombelle`, `queens-a-echantillon` (`capture a live organism`) ; après 3.1 ; gabarits génériques |
 | Chapitres réutilisés (§13.4) | Fait | Verrouillés jusqu'à leur place dans leur arc ; une fois joués à leur place, librement rejouables depuis le registre des opérations, depuis n'importe quelle orbite ; un succès rejoué ne fait pas avancer la campagne. Un déploiement commencé sur l'ancien monde reste valide (`legacyWorldIdsV188`) |
 | Ennemis (§14.3) | Partiel | Rosters par lignée **[PROPOSÉ]**, castes existantes du catalogue : récifale (Drone, Lurker, Runner, Reef Stalker, Reef Spitter), fouisseuse (Drone, Crusher, Burster), aérienne (Runner, Spitter), Mère (Drone, Praetorian). Caste royale admise seulement sur la traque 2.4. Non admis sur les gabarits terrestres : prédateur aquatique, Reine ailée en vol, Reine-Mère, qui restent les boss de leurs chapitres. Variantes propres aux lignées **[À CRÉER]** |
@@ -1860,9 +1906,22 @@ Spec `specs/011-saison-des-reines`. Code : `src/side-campaign-queens-v188.js` (r
 | Cinématiques (§14.7) | Partiel | CQ-01 à CQ-06 jouées en jeu (appel ; retour de 1.4 ; retour de 2.4 ; orbite de TR-0 ; retour du chapitre de la Reine-Mère ; retour de 3.5), en primitives provisoires (emplacements `queens-cin-*`) |
 | Quêtes liées (§14.9) | Partiel | `ship-q-doyle`, `ship-q-orlov`, `ship-q-harlow` après l'arc 2 (quêtes d'analyse). Effets produits : loyauté, recherche, bestiaire. Réglages du smartgun et amélioration du Cheyenne seulement enregistrés |
 | Récompenses (§14.10) | Partiel | Bestiaire des adaptations à la table de briefing (une entrée par lignée dont l'arc est terminé). Non produits : arme anti-Reine, statistiques du Cheyenne, scaphandre HADAL hors chapitre, recrutement de Navarre (proposé au compte rendu seulement) |
-| Niveaux dédiés, art (§30) | Manquant | Toutes les missions propres à la campagne sur gabarits génériques ; emplacements `queens-*` en primitives ; aucune image |
+| Niveaux dédiés, art (§30) | Partiel | Arcs 2 et 3 : niveaux dédiés des six missions propres (phases, checkpoints, reprise, mécaniques propres), sur la géométrie des gabarits et en primitives Canvas. Arc 1, annexes et contrats : gabarits génériques. Aucune image |
 
 Valeurs **[PROPOSÉ]** : retards de l'appel (9 j réseau QZ, 2 j relais d'Asphodèle) ; annexes et locales ouvertes après la première mission de chaque arc ; une mission d'histoire ou annexe jouée une fois par campagne ; rosters des lignées et caste royale de 2.4 ; condition de `queens-a-rask` (œuf laissé à Rask) ; objectifs de base des annexes de l'arc 2 que la bible ne fixe pas (`queens-a-mineurs` et `queens-a-rask` : `rescue survivors` ; `queens-a-sorensen` : `escort a colony convoy` ; `queens-a-grue` : `recover black-box data`) et de `queens-a-ombelle` (`rescue survivors`) ; moment de la crise de l'œuf ; effets immédiats du choix du Praetorian ; caractéristiques du monde TR-0 ; moment de CQ-05 ; tous les textes des scènes, des messages, des choix, des comptes rendus et des quêtes. Sauvegarde additive `sideCampaignsV188.queens` (phase, jours d'appel, d'acceptation et d'arrivée par arc, missions faites pendant la campagne, contrats, choix, crise, scènes vues). Un succès d'un chapitre antérieur à la campagne reste enregistré mais ne compte pas pour son arc.
+
+**Niveaux dédiés des arcs 2 et 3 (spec 011, T106, 2026-11-23) — [PARTIEL].** Les six missions propres aux arcs 2 et 3 ont un niveau dédié (`src/queens-mission-levels-v188.js`, lieux `src/queens-level-places-v188.js`, emplacements d'art `src/queens-level-art-v188.js`), construit comme ceux de la colonie et de la station : une couche sur le gabarit existant, des phases écrites, un checkpoint par phase, un champ de reprise `queensLevelV188`, l'escouade à pied (M577 resté à bord). Les identifiants, objectifs de campagne, récompenses, l'ordre des arcs et la sauvegarde `sideCampaignsV188` ne changent pas. La géométrie reste celle des gabarits (`colony-multiroute`, `planet-exterior`, `ship-interior-vertical`), relue comme les lieux de la campagne ; aucune géométrie nouvelle, aucune image : 27 emplacements `queens-*` en primitives Canvas.
+
+| Mission | Phases | Mécanique propre [PROPOSÉ] |
+| --- | --- | --- |
+| 2.1 Relais Gorge-Seize | mineurs → trois alertes → extraction | **L'écho ment.** Avant chaque attaque le détecteur montre la meute et son écho. Règle lisible : un vrai contact revient à chaque balayage et se rapproche ; un écho saute un balayage sur deux et reste à la même distance. Baisser le volet du bon côté réduit la meute de 4 à 2 ; se tromper ou ne rien baisser la laisse entière. Côtés tirés de la graine de mission, les deux côtés apparaissent toujours. |
+| 2.2 Le sol qui s'ouvre | convoi → dalles → gorge → extraction | **Dalles et vibrations.** Le chargeur des mineurs avance à 60 px/s avec son escorte (420 px, sur la route). La jauge monte quand il roule sur la roche tendre (10 s) et retombe à l'arrêt sur une dalle renforcée (4 s). Pleine : avertissement 2,5 s puis brèche sous le chargeur (une plaque sur trois, deux fouisseurs) sauf s'il a gagné une dalle. Une escouade qui reste 6 s sur la roche tendre est creusée à son tour (18 dégâts sur la brèche, un fouisseur). Trois plaques perdues : échec. |
+| 2.4 La Reine volante | trace → corniches → aire → extraction | **Combat en hauteur.** Deux relevés au détecteur, puis la montée par les corniches : la lignée aérienne (Runner, Spitter) se pose en piqué, une rafale toutes les 14 s pousse qui reste debout (s'accroupir tient), une chute coûte 20, trois nids sont brûlés (E maintenu 4 s). L'aire est une section en profondeur 2.5D (`queens-2-4-eyrie`) ; la Reine s'y abat. Sa mort déploie la ligne de descente (l'échelle est du gabarit, retirée jusque-là). |
+| 2.5 La carte des lignées | disjoncteurs → registre → extraction | Tour relais sans courant, deux disjoncteurs, registre de vol copié (E maintenu 5 s) qui réveille les quartiers. Deux passages effondrés ferment les ponts hauts : chaque cloison du pont bas est le seul passage. |
+| 3.1 Atterrissage sur la peau | croûte → écoutille → extraction | **Alerte au bruit.** Niveau de bruit 0-100 : tir +14, déplacement debout +7/s, découpe de résine +6/s, membrane de la croûte +25. Accroupi : silence. Trois seuils : 40 la croûte frémit (un Drone), 70 la ruche s'éveille (trois), 100 alerte planétaire (un Praetorian puis des vagues pendant 20 s de silence). Routes silencieuses : les évents de la croûte (bruit × 0,4) et la crête d'os, qui évitent les trois membranes de la route directe. |
+| 3.2 Base Ombelle | résine → courant → journaux → registres → extraction | Même alerte au bruit en intérieur (× 0,7). Sas sous la résine à découper, alimentation de secours, trois journaux, registres d'expédition (E maintenu 5 s). Deux murs de résine durcie ferment les ponts hauts. |
+
+« La Ruche-monde » : la disposition de TR-0 est une lecture nommée du gabarit de surface (la peau, la crête d'os, les évents, les membranes, les pores, la balise et l'écoutille de la compagnie), pas une carte nouvelle. Règles communes : zone sûre de 900 px et 4 s de grâce pour toute apparition ; exception écrite pour 2.2, où la brèche s'ouvre là où se tient le convoi ou l'escouade après 2,5 s d'avertissement (jamais à moins de 900 px du point de pose ; ce qui en sort attend ses 4 s). Conduits de service obstrués en 2.1, 2.5 et 3.2. Reste à produire : géométrie propre à chaque lieu, images des 27 emplacements, sol rocheux de l'aire (la section en profondeur montre le plancher métallique des cales), variantes de castes, voix ; niveaux dédiés de l'arc 1, des annexes et des contrats ; état sauvegardé des résultats (lectures justes, plaques du convoi, pic de bruit : lus par le niveau, jamais écrits dans la sauvegarde).
 
 Fidélité : rien n'est déclaré « 1:1 ». Documenté : adaptation de l'organisme à son hôte et à son milieu, dépendance de la ruche envers sa Reine, œuf porté à bord d'un vaisseau et éclosion en transit (*Alien*, 1979 ; *Aliens*, 1986 ; *Alien 3*, 1992) ; hypersommeil et nouvelles arrivées après coup (*Aliens*, 1986). Adapté par le projet : Sous-Récif, Gorge-Seize, Base Ombelle, Navarre, Rask, les lignées, la Red Hive, TR-0. À définir : l'art des arcs et des cinématiques (aucune image produite), les voix, les variantes de castes.
 
@@ -2414,6 +2473,7 @@ Le jeu se déroule en **2204** (`year: 2204` dans les campagnes du code). Chaque
 3. **Une préquelle ne change pas l'avenir connu.** Le joueur peut sauver des personnes que l'œuvre ne mentionne pas, comprendre une origine, retarder sans empêcher. Ce qui arrive dans l'œuvre arrive quand même.
 4. **Un héritage respecte l'état final de l'œuvre.** Un lieu détruit reste détruit ; on visite ses restes.
 5. **Une archive MIRE est une reconstitution, de deux types (validé le 2026-11-05).** Les **archives fidèles** reconstituent au plus près les événements connus d'une œuvre, avec ses personnages. Les **archives originales** sont des préquelles ou suites avec des personnages originaux. Dans les deux cas, le jeu les présente comme des modèles de la compagnie.
+   **Décision du propriétaire du 2026-11-28 (remplace la phrase sur les deux types, gardée ci-dessus pour l'historique) :** seules les missions qui rejouent une œuvre connue (film, bande dessinée, jeu vidéo, roman), en reconstitution fidèle avec ses personnages, sont des **archives MIRE**. Elles se jouent à part comme aujourd'hui et **comptent aussi pour la campagne** : à la première réussite, une récompense appliquée une seule fois (+300 crédits, +6 recherche et la fiche d'archive **[PROPOSÉ]**), sans rien importer d'autre de l'archive. Les préquelles, suites et héritages (personnages originaux, avant ou après l'œuvre) sont des **missions annexes** jouées dans la campagne réelle ; les anciennes « archives originales » en font partie. Classement de tout le catalogue : §21.4 et `docs/development/MISSION_CLASSES_V188.md`. Identifiants et sauvegardes inchangés.
 6. **Une date non confirmée n'est pas inventée.** Pour BG-386, Ryushi et LV-742, le propriétaire a fixé le mode **héritage** (validé le 2026-11-05) : leurs événements ont eu lieu avant 2204.
 7. **Les Yautja (validé le 2026-11-05)** restent surtout à l'état de traces (ruines, trophées, armes abandonnées). Ils peuvent **apparaître brièvement** dans des lieux adaptés, sans que les missions soient centrées sur eux. Une **mission dédiée** fait le lien avec *Yautja : la Longue Chasse* (§22.16).
 
@@ -2443,6 +2503,22 @@ Les dates des films sont celles indiquées dans les films eux-mêmes ; elles n'o
 **Freya's Prospect (validé le 2026-11-05) :** fusionné avec BG-386, dont il devient la colonie principale. L'emplacement `world-11-freya-s-prospect` devient un **nouveau monde glacé original**, nom proposé **Hiémale (TR-311)**, identifiant technique conservé.
 
 **Attributs générés (validé le 2026-11-05) :** les biomes et atmosphères des mondes de la franchise seront corrigés à la main (§22.17). Les autres mondes gardent leurs valeurs générées.
+
+### 21.4 Classement du catalogue — décision du 2026-11-28 — [PARTIEL] V188
+
+Code : `src/mission-classes-v188.js` ; détail par mission : `docs/development/MISSION_CLASSES_V188.md` ; suite `scripts/verify-mission-classes-v188.mjs`. La classe est dérivée à la lecture : identifiants, modes et sauvegardes inchangés.
+
+| Classe | Missions du catalogue (527 avant les missions du §5.9-§5.10) | Changement |
+| --- | --- | --- |
+| Archive MIRE (fidèle) | 2 : `special-alien3-fiorina-161` (*Alien 3*), `special-nostromo-v131` (*Alien*, Mire Archive 001) | Récompense unique ; plus de conséquence sur le monde porteur (Fiorina modifiait Cocyte), ni de chantier, ni de composant de quête |
+| Annexe · ancienne archive originale | 206 reconstitutions générées `pair-NNN-mire` (escouade du joueur, histoire non écrite) | Groupe « Annexes » ; déjà jouées dans la campagne réelle |
+| Annexe · héritage | 212 (échos `pair-NNN-frontier`, signatures sur des mondes ou sites de la franchise) | Étiquette |
+| Annexe · préquelle | 10 (échos d'*Alien Resurrection*, signatures sur LV-1201 et l'USM Auriga) | Étiquette |
+| Campagne (sans lien franchise) | 97, plus les missions ajoutées du §5.9-§5.10 | — |
+
+Les chaînes Héritage du §22 (`legacy-*`) et les archives détaillées du §26 (`mire-*`) ne sont **pas** au catalogue : elles restent à créer. Quand elles le seront, les archives fidèles du §26.10 (`mire-fidele-*`) seront de classe *archive MIRE* ; les archives originales du §26.3-§26.7 et `mire-nostromo-b` deviennent des **annexes** (personnages originaux), à jouer dans la campagne réelle — leurs identifiants proposés restent valables. Le « socle commun » du §35 (filtre « modèle », écran `MODÈLE INTERROMPU`, indice de fidélité) ne s'applique plus qu'aux archives fidèles.
+
+En code, il n'existe pas d'emplacement de sauvegarde séparé : « à part » veut dire une opération solo, sans escouade ni dotation, dont seule la récompense ci-dessus revient à la campagne (et la paie propre de l'opération, inchangée).
 
 ---
 
@@ -2923,6 +2999,7 @@ Le propriétaire veut **les deux** : des archives **fidèles à 100 % aux évén
 - Chaque archive fidèle demande les **personnages de l'œuvre** (planches, portraits), ses **lieux** reconstitués et son **découpage** en chapitres, à établir œuvre par œuvre. La Partie IV ne les comptait pas : ils s'ajoutent au §44.1.
 - Le dépôt indique être « préparé pour un titulaire de licence de la franchise » (`LICENSE_NOTICE.md`). Reproduire fidèlement des œuvres relève de cette licence et du propriétaire ; cette bible ne le vérifie pas.
 - Les règles 1 et 2 du §21.2 ne s'appliquent pas aux archives fidèles.
+- **Décision du 2026-11-28 :** les archives originales ci-dessus deviennent des **missions annexes** jouées dans la campagne réelle (identifiants proposés gardés) ; seules les archives fidèles restent des archives MIRE, avec une récompense unique pour la campagne (§21.2 règle 5, §21.4). La phrase du §26.1 « aucune ressource n'y est gagnée » ne vaut plus pour les archives fidèles (récompense unique) ni pour les annexes.
 
 
 ---
@@ -3256,6 +3333,8 @@ Elles se jouent surtout au hub, avec des PNJ **[PRÉSENT]**. Besoins **[À CRÉE
 
 ## 35. Archives MIRE — besoins par archive
 
+**Décision du 2026-11-28 :** les archives 002 à 006 et l'option B de 001 sont désormais des annexes (§21.4) ; le socle commun ne concerne plus que les archives fidèles (§26.10).
+
 **Socle commun [À CRÉER] :** filtre visuel « modèle » (zones peu documentées moins nettes), écran de coupure `MODÈLE INTERROMPU`, interface d'indice de fidélité, interface de choix de protocole.
 
 | Archive | Décors | Rôle joué | PNJ / ennemis | Props | Animations | VFX | Actions |
@@ -3478,6 +3557,8 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 **Arsenal (spec 014, 22 novembre 2026).** Le catalogue garde ses 178 armes et en ajoute trois sans plaque native, donc non achetables : le fusil à pompe de Hicks (*Aliens*, 1986 ; identification Ithaca 37 par l'IMFDB, source secondaire), le fusil à pompe et le lance-flammes de Sevastopol (*Alien: Isolation*, classes nommées par le manuel Feral) — silhouettes Canvas provisoires [À CRÉER : plaques]. Alimentations raccordées au jeu pour les armes des marines : tube et pompe (M37A2, fusils ajoutés), barillet (.357), bande (M56), réservoir (M240, lance-flammes de Sevastopol), une roquette par tube (M6B, M83, M5). Seul le M41A garde un chargeur physique (preuve V193) ; aucun autre chargeur n'est inventé. Capacités, cadences et temps : réglages du projet [PROPOSÉ]. Animations natives de pompe, barillet, bande et réservoir, sons propres et plaques : [À CRÉER]. Inventaire complet : `docs/development/ARSENAL_COMPLETION_V188.md`. Aucune arme n'est déclarée fidèle « 1:1 ».
 
 **Arsenal, lot B (spec 014, 23 novembre 2026).** Trente-huit armes de la franchise rejoignent le catalogue (197–235), achetables avec une **plaque provisoire dessinée** [À CRÉER : plaques natives] : le lance-flammes, l'aiguillon électrique et le pistolet du Nostromo (*Alien*, 1979) ; le pistolet de Vasquez (*Aliens*, 1986) ; le Lacrima 99, le Draco Double Burner et six armes d'*Alien Resurrection* (les six dernières connues par leur seul nom de suivi [À VÉRIFIER]) ; l'ES-7 Supernova et le lance-flammes de *Prometheus* ; cinq armes d'*Alien: Covenant* ; cinq armes d'*Alien: Earth* (identifications de la presse spécialisée) ; le M39-U, le XM99A1 et le M42A3 d'*Aliens: Dark Descent* ; six armes d'*Aliens vs Predator* (2010) et cinq d'*Aliens versus Predator 2*. Les identités viennent de sources secondaires citées arme par arme ; dégâts, cadences, temps et la plupart des capacités sont des réglages du projet [PROPOSÉ] (cinq capacités seulement viennent d'une liste de jeu). Le M41A cite désormais « 900 coups/min » comme chiffre documenté de source secondaire, sans changer sa cadence de jeu. Le VP70 reçoit un chargeur physique (accessoire réel Heckler & Koch VP70) ; le M4A3 et le F44AA restent sans preuve propre au modèle. Restent à faire : lance-grenades sous le M41A et combinaison de Ripley (tir secondaire), familles *Fireteam Elite*, *Colonial Marines*, *Alien RPG*, comics et romans. Aucune arme n'est déclarée fidèle « 1:1 ».
+
+**Arsenal, lot C (spec 014, 23 novembre 2026).** Soixante-quatre armes supplémentaires rejoignent le catalogue (236–301, 283 armes au total), achetables avec la même **plaque provisoire dessinée** [À CRÉER : plaques natives] : seize armes d'*Aliens: Fireteam Elite*, treize d'*Aliens: Colonial Marines* (dont les armes légendaires de Hicks, Hudson, Vasquez, Gorman et Frost), la combinaison M41A + M240 de Ripley (*Aliens*, 1986), seize armes d'*Aliens: Fireteam Elite 2*, cinq du jeu de rôle *Alien*, quatre engins lancés de Sevastopol (*Alien: Isolation*), le Lacrima A20 et la mine GEM-80 d'*Aliens: Dark Descent*, deux armes humaines d'*Extinction*, trois armes de comics et deux de romans. Dix-sept d'entre elles ne sont connues que par leur nom de suivi [À VÉRIFIER] ; toutes les valeurs de jeu sont [PROPOSÉ] et aucune arme n'est déclarée fidèle 1:1. Les armes des Predators restent exclues. **Tir secondaire** : une action dédiée et réaffectable (touche N, bouton tactile, manette) tire le second mode des armes qui en ont un — lance-grenades 30 mm à pompe du M41A (quatre grenades), lance-flammes M240 de la combinaison de Ripley, lance-grenades du F90, du M41A/2 et du Draco, deux canons du ZX-76, coup par coup du VP78 — avec un second compteur au HUD et la reprise de mission. Détail et limites : `docs/development/ARSENAL_COMPLETION_V188.md`.
 
 ### 38.7 Costumes — manques
 
@@ -4722,6 +4803,8 @@ Cette section traduit les décisions des §45.1 à §45.3 en travail sur le code
 
 **Proposition :** un réglage `crewPermadeath`, choisi à la création de la partie (décision §45.1). Désactivé, un membre à 0 passe en `injured` avec une blessure grave et une convalescence, au lieu de `deceased`. Le réglage peut seulement passer de « activé » à « désactivé » en cours de partie. Les parties existantes gardent le comportement actuel (activé), pour ne pas ressusciter des morts déjà inscrits au mémorial.
 
+**Décision du propriétaire du 2026-11-29 (amendement) :** les personnages nommés du récit (les 16 membres du roster Echo-9) ne meurent jamais au combat, même avec la mort définitive active : à 0 PV ils sont « grièvement blessés » et passent en convalescence. Seules les recrues générées restent mortelles. La mort d'un personnage du récit ne peut venir que d'un choix scénarisé (aucun n'est écrit). Les sauvegardes où un personnage du récit est inscrit au mémorial après un combat le retrouvent blessé, avec un message unique ; une mort scénarisée, ou sans trace au mémorial, est conservée. Détail : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (2026-11-29).
+
 ### 55.6 Origine d'Echo-9
 
 Champ du profil joueur (`origin-01` à `origin-20`), choisi au créateur de personnage ; une valeur absente ou inconnue devient `origin-20` (§2.4). Les 19 capacités sont des modificateurs bornés, appliqués au déploiement comme l'équipement des membres (`attachCrewDeploymentV85` sert de modèle). Chaque capacité est réglée avec une même scène avant/après (`AGENTS.md`).
@@ -4774,7 +4857,7 @@ Les lots 2 à 6 modifient la sauvegarde : chacun demande la levée de protection
 | P0-3 | Emplacements musicaux alerte, boss, fins et retour au calme, avec leurs points d'accroche | §53.2, §55.7 | Fait (V188) : emplacements et accroches, `ending` compris ; morceaux Flow attendus du propriétaire |
 | P0-4 | Écran d'objectif toujours accessible, en mission comme au hub | §53.9 | Fait (V188) : pause et touche M, FR/EN |
 | P0-5 | Réglage du tir (recul, impact, réaction, son), mesuré avant et après sur une même scène | §53.3 | Fait (V188), mesuré avant/après ; ressenti à confirmer en test de jeu |
-| P0-6 | Directeur de tension piloté par le registre | §53.3, §55.7 | Fait (V188) |
+| P0-6 | Directeur de tension piloté par le registre | §53.3, §55.7 | Fait (V188) ; étendu le 2026-11-28 aux phases écrites de C1-C4, S1-S4, au convoi de l'Acte III et à la tenue de l'Acte IV, avec les multiplicateurs du registre (§56.21) |
 | P0-7 | Fausses alertes du détecteur de mouvement | §53.3, §14.5, §7.2 | Fait (V188) |
 | P0-8 | Registre de mission (champ de la fiche) et sauvegarde en mission selon le registre : terminaux et sauvegarde libre hors combat | §0.3, §55.3, §55.7 | Fait (V188) : terminal placeholder dessiné au checkpoint sécurisé ; art définitif à produire |
 
@@ -4782,10 +4865,10 @@ Les lots 2 à 6 modifient la sauvegarde : chacun demande la levée de protection
 
 | # | Tâche | Source | Statut |
 | --- | --- | --- | --- |
-| P1-1 | Comportements propres à chaque caste : plafond, contournement, fuite de la lumière, embuscade | §53.3 | Fait (V188) : drone (recul, plafond), rôdeur, embusqué |
+| P1-1 | Comportements propres à chaque caste : plafond, contournement, fuite de la lumière, embuscade | §53.3 | Partiel (V188) : drone (recul, lampe, plafond), rôdeur, embusqué ; guerrier (meute), cracheur sans contrat propre (ligne de tir) et porteur (facehuggers) le 2026-11-28 (§56.21) ; Boiler (giclée d'acide, cherche les groupes), Praetorian (garde de la Reine, charge, casse les objets posés), « Rampant » (caste propre du catalogue depuis le 2026-11-29, LD-1 → B, §56.24 : plafond, conduits, chute sur la cible ; les Lurkers redeviennent embusqués) et « Chasseur » (lignées Stalker : contourne, frappe de dos ; LD-2 → A) le même jour (lot D, §56.23). Restent : Crusher, chestburster ; art du porteur chargé (placeholder Canvas) ; flaque d'acide du Boiler |
 | P1-2 | Mort définitive de l'équipage optionnelle, choisie à la création de la partie | §55.5 | Fait (V188) |
-| P1-3 | Origines d'Echo-9 : choix au créateur et capacités bornées | §2.4, §55.6 | Fait (V188) : 19 capacités raccordées, dont 03, 11 et 16 selon les propositions du §56.6 ; fil caviardé lié à Asphodèle |
-| P1-4 | Difficulté à la carte (`custom`) | §55.4 | Fait (V188) |
+| P1-3 | Origines d'Echo-9 : choix au créateur et capacités bornées | §2.4, §55.6 | Fait (V188) : 19 capacités raccordées, dont 03, 11 et 16 selon les propositions du §56.6 ; fil caviardé lié à Asphodèle. 02, 13, 14 et 15 raccordées à leur effet réel ou à l'adaptation la plus proche le 2026-11-28 (§56.21) |
+| P1-4 | Difficulté à la carte (`custom`) | §55.4 | Fait (V188) ; bornes 50-150 % (Q40 A), option « sans fausses alertes » (Q72 A) et fréquence des alertes étendue aux vagues et phases écrites le 2026-11-28 (§56.21) |
 | P1-5 | Accessibilité : mode daltonien, taille du texte, sous-titres des sons importants, remappage des commandes | §53.8 | Fait (V188) ; palette Canvas dédiée pour les signaux d'état (§56.10) |
 | P1-6 | Répliques réactives : mission ratée, colon mort, retour blessé | §53.6 | Fait (V188) : notification au retour et reprise au mess pendant 3 jours |
 
@@ -5148,7 +5231,7 @@ Décision du propriétaire : certaines salles passent en **profondeur** (2,5D, d
     - **Vide** : la bande de vide s'arrête au sas de la soute.
     - **Rôdeurs** : ils dorment derrière QZ17-01, dans l'emplacement vide et dans la bouche du conduit. Les castes inadaptées (Reine, Crusher, trop larges) sont reportées au pont de service.
     - **Berceau de CIN-11** : il est désormais physique, dans une alcôve de maintenance près de la sortie du conduit. Berceau QZ17-04 givré, couvercle forcé de l'intérieur, sangles arrachées. L'alcôve est scellée si l'on n'a pas pris la route de maintenance.
-    - **« Quatre accès »** : un tableau dans le tube d'amarrage liste les quatre accès réels : sas principal, échelle de service, ascenseur de coque, conduit de maintenance.
+    - **« Quatre accès »** : un tableau dans le tube d'amarrage liste les quatre accès réels : sas principal, échelle de service, ascenseur de coque, conduit de maintenance. Depuis la décision V-7d (2026-11-29) : « AUCUN NE RÉPOND À DISTANCE », le conduit marqué « MANUEL » ; un second tableau sur le quai arrière le montre ouvert après le forçage.
     - **Limites** : l'ascenseur de service « B » (preuve du fragment de sceau) n'est pas placé ; le nombre de rôdeurs peut dépasser trois.
 - **Limites** : Frontier Forge n'édite pas les salles en profondeur. Prochaines candidates : d'autres soutes ou cales de mission, après évaluation de QZ-17.
 
@@ -5238,3 +5321,256 @@ Les effets de neutralisation restent ceux du chapitre : un seul indice est coch�
 Le nom et la barre restent dans leur passage natif. Un éventuel avertissement résiduel conserve l'ellipse target inclinée à +0,18 radian, sans pointes royales ; cet état de compatibilité n'ajoute aucune attaque. Le corps neutralisé garde l'alpha natif 0,3 et la durée de 1,2 seconde, avec sa faible hauteur et les occultations possibles du monde. Les bornes de visibilité sont conservatrices et ne modifient ni collision, ni portée, ni ordre des acteurs.
 
 L'adulte, les gardes et les trois cibles locales disposent ainsi d'un habillage illustré. Cela ne définit pas les « trois castes reliées » de l'arc proposé, ne produit ni les ondes, ni la vibration collective CQ-05, ni les lieux ou rencontres étendus de TR-0. `complete-royal-cast` demeure ouverte, avec 21 opérations jouables, 19 partielles et deux effectives ; aucune déclaration canonique n'est promue. Les [sources et choix de création](../development/QUEEN_MOTHER_CHOIR_ART_PROVENANCE_20261117.json), la [planche intégrée](../development/QUEEN_MOTHER_CHOIR_ART_OVERVIEW_20261117.png) et la [QA](../development/QUEEN_MOTHER_CHOIR_ART_QA_20261117.md) distinguent les prototypes de placement, les événements natifs, les rendus observés et leurs limites.
+
+### 56.21 Combat de la campagne : registre, castes, escouade, règles de mission (V188, 2026-11-28) — [PROPOSÉ]
+
+Lot « combat de la campagne » (hors Xeno Trials). Toutes les valeurs sont inventées par le projet et réglables après les tests de jeu ; aucune ne vient d'une source franchise. Les réponses par défaut appliquées sont listées dans `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-28).
+
+**Le registre pilote le combat (lot A).**
+
+- Directeur de tension (`src/tension-director-v188.js`) : les phases écrites de C1-C4, S1-S4, la route du convoi de l'Acte III et la tenue de l'Acte IV passent par la montée, le pic et la relâche du §56.4, comme les vagues génériques ; les multiplicateurs 0,5 / 0,8 / 1,2 règlent l'intervalle entre deux apparitions. Les pics et embuscades écrits (plans `scripted`) restent tels quels. QZ-17, QZ-18, C-12 et le Cocon noir gardent leurs rencontres écrites (décision du 2026-11-14, §56.4) ; l'Acte I reçoit en plus les entrées arrière et le directeur de horde depuis la décision du 2026-11-28 (§56.23).
+- Ressources du registre (§0.3, Q41 A) : munitions trouvées (caisses et butin) **−30 %** en Horreur (**−15 %** en difficulté Histoire) ; **+20 %** en Action et **un chargeur** de ravitaillement à chaque nouveau checkpoint de phase. Le chargement de départ n'est jamais touché. La règle est affichée dans le panneau d'objectif et annoncée à l'insertion.
+- Difficulté à la carte : bornes **50-150 %** (vitesse 80-125 %), valeurs enregistrées ramenées dans les bornes ; la fréquence des alertes règle les faux échos, les vagues et le rythme des phases écrites ; option « sans fausses alertes du détecteur ».
+- Faux échos : portés par une ventilation, une porte ou une machine réelle du niveau dans la bande de 300-600 px, sinon placés vers la plus proche.
+
+**Castes (lot B, Q50 A).** Admissibilité vérifiée avant toute logique commune : boss et acteurs de horde jamais ; contrats spécialisés respectés (le Spitter exact `enemy-010-spitter` garde son contrat de 180-480 px, les facehuggers gardent leur runtime V65). Couche : `src/caste-behaviors-v188.js`, sous les salles en profondeur et au-dessus de la zone sûre d'insertion (la grâce de 4 s retient aussi ces mouvements).
+
+| Caste | Documenté par la source | Adaptation du projet [PROPOSÉ] | À définir |
+| --- | --- | --- | --- |
+| Guerrier (`packBehavior: pressure-coordination`) | *Aliens* (1986) : les guerriers attaquent en groupe, de plusieurs côtés, et continuent quand d'autres tombent | Quand un guerrier frappe ou est touché, ses compagnons à moins de **520 px** sur le même sol foncent **0,8 s** (pas ×**1,35**) ; **4 s** entre deux élans | Contournement par les conduits (les entrées arrière V130 existent déjà) |
+| Cracheur (sans contrat propre, ex. Reef Spitter) | *Aliens: Colonial Marines* (2013), *Aliens: Fireteam Elite* (2021) : caste qui crache l'acide à distance et évite le contact | Tient sa ligne à la portée préférée du registre (**290 px**) et recule sous **150 px** (au plus **1,2 s**, puis **2,5 s** avant un nouveau recul) | Flaque d'acide d'un crachat manqué |
+| Porteur (Carrier, profil `guardian`) | *Aliens versus Predator: Extinction* (2003) : caste de transport qui porte des facehuggers sur le dos et les lance vers les hôtes | Porte **3** facehuggers ; en lâche un toutes les **6 s** (premier après **1,5 s** d'alerte) entre **150 et 420 px** ; **2** au plus tombent à sa mort ; **4** vivants au plus ; jamais pendant la grâce d'insertion ; décompte conservé en reprise | Art définitif de la portée sur le dos (placeholder Canvas `caste-carrier-brood-v188`) |
+| Drone | *Alien* (1979), *Aliens* (1986) : plafonds et conduits | Recule devant l'arme pointée (**240 px**), de plus loin lampe allumée (×**1,5**) ; un drone sur trois au plafond sous une plateforme réelle à **200-420 px** | — |
+
+Les facehuggers lâchés sont de vrais acteurs `enemy-002-facehugger` : le catalogue de la mission d'abord, sinon l'entrée du catalogue du jeu (c'est la charge du porteur, pas une nouvelle rencontre ; la sélection de rencontres ne garde un facehugger qu'avec 28 des 368 campagnes qui sélectionnent un porteur). Les essais de la Forge, les projets d'éditeur et les missions de contrôle de ruche n'en ajoutent jamais. `packBehavior` a désormais un lecteur déclaré pour chaque valeur (`PACK_BEHAVIORS_V188`). Drones au plafond dans les chapitres d'histoire : **Acte I (QZ-17)** seulement (registre Horreur, « peu de combats, beaucoup de signes ») ; jamais au-dessus de la cale en profondeur. Praetorian et Boiler : lot D (§56.23) ; le Crusher garde son IA de base.
+
+**Escouade dans les chapitres (lot B).** Les identifiants de C1-C4, S1-S4 et de l'Acte V ne commencent pas par `special-` : le garde V132 (`src/squad-doctrine-v132.js`) les admettait déjà, et il refusait l'Acte I alors que trois marines IA y sont déployés. Les ordres sont ouverts dans l'Acte I (`SQUAD_STORY_CHAPTERS_V188`). Vérifié dans Chromium (`scripts/qa-combat-campaign-v188.mjs`, touche C puis « Tenir la position » cliqué) : ordres appliqués dans l'Acte I, C1-C4, S1-S4, `act5-port-walls` et `act5-evacuation` ; aucun panneau dans QZ-18, C-12, le Cocon noir, `act5-last-run` et `act5-depot-queen`. Le convoi de l'Acte III n'a pas pu être ouvert par le lanceur de développement (attente expirée, non vérifié dans le navigateur). QZ-18, C-12 et le Cocon noir sont solo par leur fiche ; le convoi de l'Acte III et la course de l'Acte V sont des scènes de véhicule. Les entrées arrière par conduit et le directeur de horde restent hors des chapitres `special-*` : ils y changeraient les rencontres écrites.
+
+**Règles de mission et origines (lot B).**
+
+- `colony-a-abri` : « pas d'arme lourde au milieu des civils » appliqué. Une arme lourde (smartgun, lance-flammes, lanceurs, tourelle, armatures lourdes, lue sur l'arme et non sur l'étiquette `heavy` générée) reste à bord ; le fusil M41A de dotation est remis, c'est annoncé au plan d'opération et à l'insertion ; la sauvegarde n'est pas touchée.
+- Blessure grave (§55.5) : `convalescenceUntilDay` est lu ; soins et rotation ne rendent plus le membre actif avant ce jour (**3 jours** de jeu) ; l'horloge stratégique le libère ensuite s'il est soigné.
+- Cales en profondeur (Q35 A) : **trois** rôdeurs au plus gardent leur propre rythme ; les autres prennent la file ordinaire (un seul au corps à corps, les autres à 150 px).
+- Origine 02 : la montée de la jauge de panique réelle de C3 est **25 %** plus lente (la décrue ne change pas). Origine 13 : faux échos identifiés et rayon **−30 %**. Origine 14 : adaptation, les missions n'ont pas encore d'objet « casier » ; tous les accès verrouillés par outil (grilles de conduit) s'ouvrent sans chalumeau. Origine 15 : adaptation, pose et repli de la tourelle portative **20 %** plus rapides, en plus des plans de réparation de terrain ; le M577 n'a pas encore de réparation jouable en mission.
+
+Tests : `scripts/verify-combat-register-v188.mjs`, `scripts/verify-combat-castes-v188.mjs`, `scripts/verify-combat-squad-v188.mjs`, `scripts/verify-combat-rules-v188.mjs` ; QA navigateur `scripts/qa-combat-campaign-v188.mjs`. Lanceur de développement : le stand de tir propose le Reef Spitter comme cible ; un porteur du stand y lâche ses facehuggers.
+
+Reste à faire : siège dédié de C5, chasse de l'Interlude, missions principales validées du §5.9-§5.10 (lot C) ; castes restantes ; alliés armés de S4 (Q-S9-7).
+
+---
+
+### 56.22 Combat de la campagne, lot C : sièges, traque de l'Interlude, mission ajoutée (V188, 2026-11-28) — [PROPOSÉ]
+
+Lot « combat de la campagne » (hors Xeno Trials), suite des lots A et B (§56.21). Toutes les valeurs sont inventées par le projet et réglables après les tests de jeu. Défauts et questions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « lot C » du 2026-11-28). Aucune fidélité « 1:1 » : documenté — portes soudées, sentinelles UA 571-C à compteur de munitions et fusées éclairantes des marines (*Aliens*, 1986, et son édition spéciale, 1991), sang acide (*Alien*, 1979) ; adapté par le projet — mur reconstruit, brèche nord, tourelles de Sanaa, liaison du quai, colonnes d'évacuation, tableau de routage à trois voies, chambre froide du quai nord ; à définir — l'art de tous les emplacements (primitives Canvas nommées, aucune image générée).
+
+**C5 « La nuit des murs » (`act5-port-walls`) — [PARTIEL] V188.** Couche `src/colony-siege-v188.js` sur le gabarit `colony-multiroute` (identifiant, objectif, récompense, avantages du conseil et bonus de lancement des murs du §6.4 inchangés). Phases : monter les sentinelles (50 s au plus) → tenir la porte est → tenir la brèche nord → tenir jusqu'à l'aube → rejoindre le quai à l'aube (l'extraction passe au quai, où suit le face-à-face existant). Un checkpoint par phase, écrit à son début (reprise additive `colonySiegeV188`) ; toute apparition à 900 px au moins de chaque marine, 4 s de grâce ; vagues écrites rythmées par le directeur de tension (registre Action) ; directeur de horde générique coupé pour ces deux missions.
+
+| Élément | Règle [PROPOSÉ] |
+| --- | --- |
+| Mur reconstruit | à la porte est (le sas de sécurité du gabarit), sur toute la hauteur : il arrête les créatures du dehors et le marine ; on tire par-dessus ; intégrité **60 + 20 × niveau des Murs et sas** ; chaque créature au mur retire **2 / s** ; brèche à 0, refermée au-dessus de la moitié |
+| Brèche nord | dans le mur du fond près de l'entrepôt (≈ 1 800 px de la porte) ; les créatures s'y rassemblent et la griffent ; ouverte, elles passent une à une, jamais à moins de 900 px d'un marine ; retenues plus de 10 s, elles contournent par la porte est |
+| Réparation | E maintenu, **+20 / s**, mise en pause par un coup, jamais remise à zéro |
+| Sentinelles | les sentinelles portables du projet (`equipment-020-portable-sentry`, runtime V86 : arc ±60°, 620 px, 150 cartouches, 100 PV, attaquées au contact) ; nombre **1 + 2 au niveau 3 des murs + 2 avec les tourelles de Sanaa** ; posées par le joueur sur la rue à l'intérieur du mur ; pivot de l'arc (E) ; recharge par **bande** prise à la caisse du mur (**3**, **+2** avec Sanaa) ; réparation maintenue (**3 s**), remontée d'une sentinelle détruite à **50 PV** |
+| Fusées éclairantes | **3** au coffre du mur ; **20 s** de lumière à 420 px au-delà du mur, rayon **520 px** : créatures révélées et ralenties (×0,7) ; nuit sur le mur (lampe) jusqu'à l'aube |
+| Abri | **12** colons sur la place ; une créature dans l'abri en emporte un toutes les **4 s** |
+| Vagues | porte : 6 / 4 / 8 (3, 2, 4 à la fois) ; brèche nord : 5 puis 4 ; guerriers dans la dernière |
+| Tentative de récupération (§5.7.1) | ligne « Tenir » avec créature capturée : pendant la dernière vague, BISHOP-9 signale l'équipe de la compagnie au sas du laboratoire ; **75 s** pour verrouiller à distance (E maintenu **5 s** à la liaison du quai, loin du mur) ; sinon la créature est emportée |
+
+Issue enregistrée une fois (première réussite, pas au rejeu) : `storyCampaignV188.act5.siegeV188` = mission, pertes, brèches, sentinelles perdues, embarqués, récupération (`repelled` | `taken`). Lue par l'appel de CIN-61 (pertes retirées, jamais sous zéro), par la fin (« L'équipage la repousse au sas du laboratoire » ou « … force la cellule … et emporte la créature ») et par l'épilogue (« La cellule du laboratoire est vide »). Les anciennes sauvegardes n'ont pas le champ : textes et appel inchangés. Le bonus de lancement des murs (+40 / 60 / +80) et les +120 munitions de Sanaa restent appliqués (question LC-1).
+
+**Évacuation (`act5-evacuation`, ligne « Céder ») — [PARTIEL] V188.** Même couche : trois colonnes de **4** colons marchent seules de l'abri à la zone d'embarquement (**120 px/s**) quand le marine donne le départ (E) ; une colonne s'arrête devant une créature à moins de **260 px** ; une créature au contact emporte un colon (un par contact) ; l'embarquement (**28 s** par colonne) est suspendu tant qu'une créature est à moins de 300 px de la zone ; trois départs, puis le marine embarque dans le dernier. État lisible : `DÉPART n/3 · EMBARQUÉS n/12 · PERTES n`, colonne en marche ou arrêtée, embarquement en cours ou suspendu. Mêmes sentinelles, bandes et règles d'apparition ; issue dans `siegeV188` (pertes lues par l'appel).
+
+**Traque de l'Interlude à bord (§5.4 étape 3) — [PARTIEL] V188.** Couche du hub `src/hub-interlude-hunt-v188.js`. La crise reste la crise du hub liée au pont 2 (décision du 2026-11-23). Sur ce pont et pendant cette crise seulement : coupure de courant (pont dans le noir, lampe) ; tableau de routage dans l'atelier, une voie à la fois — **lumières**, **caméras** (chaque menace signalée, relevé par salle), **cloisons** (fermées, elles retiennent les créatures ; seul le marine les ouvre en approchant) ; soudure d'une cloison (E maintenu **3 s**, **2** au plus, défaite en **2 s**) qui arrête marine et créatures et cède sous les griffes (**9 / s**) ; acide persistant à la mort d'une créature (**6 s**, **5 PV**, 6 flaques au plus). Les autres crises du hub ne changent pas. Limite : soudures et routage vivent dans la session (une reprise retrouve la crise et ses menaces, pas les soudures). La tentative de récupération de la créature capturée est jouée pendant C5 (ci-dessus), comme le prévoit le §5.7.1.
+
+**Mission ajoutée `story-quai-nord` « Le quai nord » (§5.10) — [PARTIEL] V188, non raccordée à la liste des opérations (raccordée le 2026-11-28 par le lien LC-3, §56.23).** Couche `src/story-quai-nord-v188.js` (registre Horreur, gabarit `colony-multiroute` de l'Acte II ; la rue tient lieu de dalle du quai nord) : civière de 18:54 → noms à la craie sur la porte blindée → rétablir l'énergie du quai (E maintenu **8 s**) : le générateur fait du bruit (**12,5 % / s**, évènements de bruit de rayon **1 100 px** pour la perception des créatures) et attire les drones (un toutes les **4 s** pendant la remise en route, **9 s** ensuite, 3 à la fois) → la chambre froide s'ouvre : **4** survivants, un de moins par **90 s** au-delà de **5 min** → les ramener au dropship (une créature au contact en emporte un). Issue additive `storyCampaignV188.quaiNordV188.survivors` (0-4), ajoutée à l'appel de CIN-61 ; aucune pièce de dossier. Verrou : après l'Acte II. **Non raccordé** : l'entrée de campagne n'est pas admise dans `CAMPAIGNS`, dont le nombre (527, Fiorina en dernier) est épinglé par le reçu historique de `scripts/audit-tantalus-priorities-v188.mjs` ; l'admettre demande un successeur de reçu revu (question LC-3). Le verrou, le filtre de liste, l'option de lancement et l'enregistrement de l'issue sont déjà branchés dans `src/app.js` et s'activeront avec l'admission.
+
+**Reste du §5.9-§5.10 (non construit au lot C ; construit en [PARTIEL] le 2026-11-28, §56.23).** `story-route-depot` (patrouille contournée par le fossé ou nettoyée dans le bruit, `story-depot-approach`), `story-moyeu` (gravité réduite par palier : aucune mécanique de gravité variable dans le moteur), `story-recuperation` (observation sans être vu, avantages du conseil de guerre), et les huit annexes (`colony-a-ecole`, `colony-a-pluie`, `colony-a-registre`, `colony-a-ferme`, `station-a-kessler`, `station-a-ivarsson`, `station-a-anneau`, `station-a-sas`) : même blocage d'admission au catalogue des campagnes, plus leurs mécaniques propres. Cinématiques CIN-21, CIN-59, CIN-73 non faites.
+
+**Petits points du lot.** Fusées éclairantes : faites pour C5 (ci-dessus), pas d'objet d'inventaire. Perche de capture, capteurs sismiques et scanner de contamination : toujours l'effet générique (`live-restraint`, `deep-scan`) — non faits dans ce lot. Récupérateurs armés de S4 : décision du propriétaire, ils ne tirent pas ; inchangé.
+
+Vérifications : `scripts/verify-colony-siege-v188.mjs`, `scripts/verify-interlude-hunt-v188.mjs`, `scripts/verify-story-quai-nord-v188.mjs` (suite `test:priorities:v188`) ; QA Chromium `scripts/qa-campaign-sieges-v188.mjs` (siège, évacuation, traque, touches réelles par le lanceur de développement).
+
+---
+
+### 56.23 Combat de la campagne, lot D : pression de l'Acte I, quatre castes, finitions d'armes (V188, 2026-11-28) — [PROPOSÉ]
+
+Décisions du propriétaire du 2026-11-28 (`docs/development/QUESTIONS_PROPRIETAIRE_V188.md`, section « lot D »). Toutes les valeurs sont inventées par le projet et réglables après les tests de jeu. Aucune fidélité « 1:1 ».
+
+**Acte I (QZ-17) : entrées arrière et directeur de horde (CB-1, réponse B étendue).** Les rencontres écrites restent l'ossature (patrouille du quai, rôdeurs de la dépressurisation, vague de la passerelle) ; les ordres d'escouade restent ouverts. Les autres chapitres `special-*` ne changent pas. Règles (`STORY_PRESSURE_V188`, `src/horde-director-v132.js`) :
+
+| Règle | Valeur [PROPOSÉ] |
+| --- | --- |
+| Vague | **10 × le multiplicateur du registre** : Horreur ×0,5 → **5** créatures par vague, 3 vagues, 15 au plus ; le directeur de tension retient une vague hors de sa phase de montée et étire l'attente entre deux vagues au même rythme (×2 en Horreur) ; première alerte entre 45 et 80 s ; une mission sur cinq n'avait pas d'évènement de horde (tirage existant du directeur V132) ; depuis la décision LD-4 du 2026-11-29, l'Acte I a **toujours** sa horde (§56.24), le tirage reste pour les missions génériques |
+| Insertion | aucune entrée à moins de **900 px** du point d'insertion ; aucune alerte pendant la grâce de **4 s** |
+| Cale en profondeur | aucune entrée au-dessus du sol de la cale (marge 60 px) ; les castes de la horde (drone, guerrier, runner) ne sont pas des castes larges ; le plafond de trois rôdeurs s'applique comme ailleurs |
+| Scènes écrites | une apparition écrite armée par un évènement (dépressurisation de la soute, embuscade de la passerelle) ferme sa zone tant qu'elle attend son déclencheur et tant qu'elle court (créatures éveillées, ou moins de **20 s** après son déclenchement) ; aucune vague ne commence pendant qu'une scène court |
+| Entrées arrière | au départ, une créature éveillée d'une patrouille écrite peut passer par une porte arrière ouverte (jamais une créature d'une scène armée, jamais une caste large) ; mesuré sur le niveau généré : seule la porte du pont d'habitation est ouverte au départ (soute : cale ; service : scène de la soute ; passerelle et pont arrière : scène de la passerelle) |
+
+**Quatre castes (CB-4), dans l'ordre demandé.** Admissibilité vérifiée d'abord : profil du registre ET lignée du catalogue (`biologicalBase`, identifiant), jamais un runtime spécialisé (Burster, Prowler exact, Korari), jamais un boss ni un acteur de horde, famille xénomorphe seulement. Le registre (lu par Xeno Trials) n'est pas modifié. Couche : `src/caste-behaviors-v188.js`.
+
+| Caste | Catalogue | Documenté par la source | Adaptation du projet [PROPOSÉ] | À définir |
+| --- | --- | --- | --- | --- |
+| Boiler | 11 entrées (Boiler et variantes) | *Aliens: Colonial Marines* (2013) : caste gonflée qui éclate en acide près des marines | L'IA de base explose au contact (une cible) ; en plus, la giclée touche les autres marines à **130 px** (×**0,6** de l'explosion) ; mort d'une autre cause : giclée (×**0,75**) ; marche vers le marine qui a le plus de camarades à **160 px** quand l'IA de base va ailleurs ; jamais pendant la grâce | Flaque d'acide au sol ; art de l'éclatement |
+| Praetorian | 11 entrées | *Aliens versus Predator 2* (2001), *Aliens vs. Predator* (2010) : grande caste à crête, garde royale | Reste à **420 px** d'une Reine vivante à moins de **900 px**, sauf si un marine approche la Reine à **320 px** ; charge annoncée (**0,6 s** immobile, puis **330 px/s** pendant **0,9 s**, ×**1,25** des dégâts au contact), arrêtée par un mur ou une porte fermée, **7 s** entre deux charges ; frappe les objets posés (sentinelles, pièges, barrières : ×**3**, ×6 en chargeant) ; griffe une brèche de siège ou une soudure comme trois créatures | Portes soudées de l'opération de survie V70 |
+| « Rampant » (Crawler) | ~~22 entrées : lignées Lurker et Arcology Lurker~~ — **remplacé le 2026-11-29 (LD-1 → B)** : caste propre `enemy-572-crawler` (§56.24) ; les Lurkers sont de nouveau « embusqués » | *Aliens: Colonial Marines* (2013) : le Lurker, caste basse qui se déplace sur les murs et les plafonds et tend des embuscades | Règle `crawler` gardée pour la nouvelle caste : se pend sous une vraie plateforme à 200-420 px (chapitres d'histoire : Acte I seul, jamais au-dessus d'une cale) ; tombe sur un marine qui passe à **110 px**, s'aligne sur lui et frappe à l'atterrissage (**90 px**) ; prend un conduit à **260 px** quand sa cible est à **420 px** ou sur un autre pont (**8 s** entre deux) ; au sol, immobile jusqu'à 200 px puis bond | Caste documentée correspondant au nom (LD-6) ; art définitif |
+| « Chasseur » (Stalker) | 22 entrées : lignées Reef Stalker et Caravan Stalker | Aucune : lignées concepts du projet (concepts ACM et Crucible) | Ne marche jamais dans le regard du marine (**480 px**) : s'arrête, recule sous **200 px** ; regardé **1,5 s**, contourne par un conduit vers un point **220 px** derrière lui (**10 s** entre deux) ; regardé **6 s** sans détour possible, il avance quand même (pas d’impasse devant un marine immobile) ; dos tourné, fonce (pas ×**1,5**) ; un coup porté dans le dos ×**1,3** | Une caste « Stalker » documentée de la franchise (LD-2) |
+
+Correction trouvée en route : après une chute du plafond, le moteur ne remettait pas `grounded` à vrai pour un ennemi, et la couche des castes restait coupée pour un drone tombé ; le corps est maintenant reposé quand ses pieds rencontrent un sol. Les pas de caste suivent désormais un sol fait de plusieurs dalles contiguës (ils s'arrêtaient à la jointure).
+
+**Finitions d'armes (Q-RT-1, Q-RT-3).** Une finition Field, Veteran ou Prototype prend les caractéristiques de combat de son modèle de base (cadence, chargeur, rechargement, pénétration) et ses dégâts **+5 / +10 / +15 %** ; le M56 Smartgun reste le plafond des armes tenues (seules les armes lourdes, les lanceurs et les lance-flammes le dépassent). Les 283 armes sont remesurées au stand : avant, 13 finitions dépassaient le M56 en DPS soutenu, dont 10 armes tenues (M41A — Field : 388,57 pour 84,64) ; après, aucune arme tenue au-dessus (M56 : 261,23 soutenu, 275,74 en rafale ; trois finitions plafonnées). Prix d'armurerie par la règle existante : 62 hausses (+11 380 crédits au total), 42 baisses (−7 190), 2 inchangés. Détail : `docs/development/STAND_DE_TIR_REGLAGES_V188.md`.
+
+Vérifications : `scripts/verify-combat-castes-v188.mjs`, `scripts/verify-combat-squad-v188.mjs`, `scripts/verify-dev-tools-v188.mjs` ; QA Chromium `scripts/qa-combat-campaign-v188.mjs <sortie> lot-d` (stand de tir : quatre castes avec touches réelles ; Acte I : horde configurée, entrées arrière, marche à la touche D) ; cibles du stand : Reef Stalker et Caravan Stalker ajoutés (Boiler, Praetorian, Reine et Lurker y étaient déjà).
+### 56.23 Décisions du propriétaire du 2026-11-28 sur le lot C — [PARTIEL] V188
+
+Valeurs **[PROPOSÉ]**. Suite : `scripts/verify-lot-c-decisions-v188.mjs`.
+
+- **LC-1 (bonus de lancement de C5) → retiré.** Le niveau des Murs et sas n'ajoute plus de munitions ni de blindage au lancement (`applyColonyC5LaunchV188` annonce le niveau, ne donne rien) ; il agit dans le siège (sentinelles, intégrité de la brèche, bandes). Les tourelles de Sanaa ne donnent plus +120 munitions dans les deux missions de siège (`act5-port-walls`, `act5-evacuation`, où elles sont des sentinelles et des bandes) ; elles les donnent encore au départ de *Dernier départ* et de *La Reine du dépôt*. Le texte de l'avantage le dit. Une partie déjà lancée garde ce qu'elle a reçu.
+- **LC-2 (pertes de la nuit) → l'appel et la population.** Les colons perdus dans l'abri ou les colonnes (`act5.siegeV188.losses`) restent retirés de l'appel de CIN-61 et sont aussi retirés de la population de Port-Méridien (`colonyPopulationV188` : ramenés + ajoutés − pertes, jamais sous zéro), donc de la limite des chantiers actifs ; le panneau de la colonie affiche les pertes et la population.
+- **LC-3 (catalogue après Fiorina) → lien revu.** `scripts/audit-campaigns-after-fiorina-v188.mjs` vérifie chaque campagne ajoutée après Fiorina (empreinte exacte de sa déclaration, position, identité unique), puis rend au reçu historique Fiorina, inchangé, le préfixe exact de 527 lignes pour lequel il a été écrit. `story-quai-nord` et les missions du §5.9-§5.10 construites y sont admises (`src/added-missions-catalog-v188.js`).
+- **LC-4 (sauvegarde de la traque) → sauvegardée.** Le routage et les soudures (avec leur intégrité, arrondie) sont écrits dans la crise sauvegardée du hub (`hub.activeCrisis.interludeHuntV188`, champ additif) à chaque changement et retrouvés à la reprise ; la coupure n'est pas réannoncée. L'acide et une soudure en cours restent de la session.
+- **LC-5 (équipements) → effets propres** (`src/field-equipment-v188.js`, sur l'action V124 existante) : la **perche de capture** immobilise un facehugger ou une petite créature **10 s** (une créature plus grande garde la retenue générique de 8 s) ; les **capteurs sismiques** révèlent, à **1 600 px**, ce qui passe dans les conduits ou sous le sol et les pas lourds (castes lourdes, grandes statures), **12 s** ; le **scanner de contamination** marque à **900 px** les porteurs d'embryon (le porteur de C3, tout acteur marqué hôte) et les créatures contaminées (biologie pathogène). Marqueurs en primitives Canvas nommées (`field-marker-seismic`, `field-marker-carrier`), art à créer.
+
+**Missions du §5.9-§5.10 (décision du 2026-11-28, point D) — [PARTIEL] V188.** Les onze autres missions validées sont construites sur une couche commune, `src/added-missions-runtime-v188.js` (règles pures et textes FR/EN : `src/added-missions-v188.js` ; catalogue : `src/added-missions-catalog-v188.js`, admis après Fiorina par le lien LC-3 ; suite `scripts/verify-added-missions-v188.mjs` ; parcours Chromium `scripts/qa-owner-decisions-20261128-v188.mjs`). Architecture des couches colonie / station : lieux sur le pont inférieur continu du gabarit (`colony-multiroute` pour Cocyte, `ship-interior-vertical` pour Asphodèle ; adaptation du projet, décors à créer), portes du pont ouvertes et ascenseurs à quai (passage physique), verrou de placement (accès logique), arrivée au point d'apparition, extraction au dropship ou au point final (aller-retour), **un checkpoint par phase** avec son instantané (reprise), apparitions hors de la **zone sûre de 900 px** avec **4 s de grâce**, interaction maintenue mise en pause par un coup. Valeurs **[PROPOSÉ]**.
+
+| Mission | Verrou | Phases (checkpoints) | Mécanique propre | Issue enregistrée (une fois) |
+| --- | --- | --- | --- | --- |
+| `story-route-depot` | après C3 | traces → clôture → patrouille → grille | fossé de drainage (E maintenu 3 s, silencieux, ressort derrière la patrouille) **ou** patrouille de 3 drones à nettoyer ; grille : caméra du casque dégradée | `approach` = `drain` \| `fence` |
+| `story-moyeu` | après S3 | anneau → rayon → moyeu | **gravité variable propre à cette mission** : 1 → 0,8 → 0,65 → 0,5 → 0,4 → 0,3 par palier (sauts plus hauts et plus longs, marche plus lente jusqu'à ×0,7), débris flottants, détecteur saturé ; remise en pression E maintenu 6 s | `pressurePrimed` |
+| `story-recuperation` | Actes II, III et IV terminés | crête → observation → repli | **observation sans être vu** : deux sentinelles balaient un cône de 340 px ; jauge de détection +45/s debout, +14/s accroupi, −22/s hors cône ; à 100 : repéré, l'observation s'arrête, repli sous le feu (4 PV/s à moins de 720 px) ; trois relevés E maintenu (effectifs 4 s, matériel 4 s, ordre 5 s) | `intel` (effectifs, matériel, ordre écrit), `spotted` |
+| `colony-a-ecole` | après C1 | local → matériel (alerte) → retour | deux locaux à inspecter, trois charges E maintenu 2 s sous apparitions | stabilité de Cocyte +2 |
+| `colony-a-pluie` | après C2 | gouttières → citerne → scellement | scellement E maintenu 6 s, bruyant (apparitions pendant le maintien) | vivres +6 |
+| `colony-a-registre` | après l'Acte II | capitainerie → registre → retour | registre E maintenu 4 s | `pageMissing` (détail du témoignage de Wren, aucune pièce) |
+| `colony-a-ferme` | après *La balise du hameau* | serres → semences (facultatif) → escorte | escorte de nuit de 3 PNJ (emportés au contact d'une créature) | population +n, vivres +8 avec les semences |
+| `station-a-kessler` | après S3 | dropship → casier → retour | casier E maintenu 4 s, trois effets | `effects` |
+| `station-a-ivarsson` | après *Les journaux de l'équipage* | bureau → fouille → retour | deux documents | `read` (aucune pièce) |
+| `station-a-anneau` | après *Le pacte de l'anneau* | marché → défense 75 s → retour | trois étals à intégrité, griffés à 6/s par créature | `stalls` tenus (0-3) |
+| `station-a-sas` | après S1 | sas → gaine → retour | nid de 3 créatures à purger dans la gaine | `purged` |
+
+Sauvegarde additive `storyCampaignV188.addedMissionsV188[id]` (absente des anciennes sauvegardes, normalisée), écrite à la première réussite seulement ; une rejouée n'écrit rien. ~~**Non raccordé**~~ *Raccordé le 2026-11-29 (décision MD-1, §56.24) : chaque issue a une suite visible et annoncée.* Non produits : CIN-21, CIN-50 (dégradation), CIN-59, CIN-73 ; décors, PNJ, commandos et transport de la compagnie (primitives) ; points de checkpoint de ces missions dans le lanceur de développement (entrées de mission seulement).
+
+### 56.24 Décisions du propriétaire du 2026-11-29 : suites des missions ajoutées, noms des annexes, secondes entrées — [PARTIEL] V188
+
+Valeurs et textes **[PROPOSÉ]**. Questions et tableau complet : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-29). Aucune image produite ; aucune fidélité « 1:1 ».
+
+**MD-1 — suites (`src/added-mission-outcomes-v188.js`).** Lues dans les enregistrements existants (`addedMissionsV188`, `quaiNordV188`), rien de nouveau dans la sauvegarde ; listées au Commandement (« SUITES DES MISSIONS ») et annoncées là où elles jouent :
+
+- *La route du dépôt* → Acte IV : la sortie repérée part à moitié faite (fossé → vanne du circuit de refroidissement, clôture → échelle industrielle), état et checkpoint ; plan d'opération, réplique de Harlow, repère sur la sortie. Adaptation de « change le point de départ de la sortie » (§5.10) ; le point Delta n'est pas déplacé (MD-4).
+- *Le moyeu* → S4 : vanne de jonction ouverte au départ, deux vannes restent ; plan, réplique de Kwan.
+- *L'atterrissage* → conseil de guerre : effectifs comptés +3 s au pont ; matériel identifié +20 blindage au départ des missions finales (plafond 100) ; ordre écrit : Vega suit Echo-9 dès 50 de confiance au lieu de 55 ; depuis MD-5 (2026-11-29) il est aussi une pièce du dossier pour l'audience du quai (§56.25).
+- *Le casier de Kessler* → casier ECHO-8 du Tantalus : photos et lettre (primitives), note avec la réplique de Tamsin Velez.
+- *La nuit de l'anneau* → marché de Grue : +0 / +1 / +1 / +2 au stock de chaque achat par cycle (0-3 étals).
+- *Le sas 7* → sécurité de la station +10 (−1 de risque sur les opérations d'Asphodèle).
+- *La salle de classe*, *Les citernes*, *La dernière ferme* : effets déjà appliqués au compte rendu, désormais listés ; *Les citernes* complètent aussi le briefing du *Converti* (`colony-a-ferro`).
+- *Le registre du port* → la pièce « Témoignage de Tomas Wren » porte « une page arrachée au registre » ; *L'administratrice* → front d'Asphodèle (aucune nouvelle pièce, le dossier reste à 7).
+- *Le quai nord* → population de Port-Méridien (lecture : vaut aussi pour une partie déjà jouée) ; l'appel de CIN-61 les comptait déjà.
+- Non fait : scène de classe dessinée au hub de Port-Méridien ; CASSIUS pendant la montée du *Moyeu*.
+
+**MC-1 — noms des annexes (`src/annex-mission-names-v188.js`).** Les 206 anciennes archives originales (`pair-NNN-mire`) s'affichent sous un nom propre FR/EN : lieu · type de mission, époque depuis 2204 (« Fiorina 161 · Le confinement de la fonderie, 25 ans après »). Identifiants, déclarations du catalogue (reçu Fiorina) et sauvegardes inchangés ; règles du §21.2 respectées (aucun titre de scène ni personnage, aucune date inventée). Liste : `docs/development/MISSION_CLASSES_V188.md`.
+
+**V-7b — secondes entrées (`src/landing-sites-v188.js`).** S4 par le **sas de service arrière** (collier d'arrimage ; le nid est proche, le quai à tenir à l'autre bout) ; 2.1 par la **plate-forme d'envol** d'Orlov (volet est). Rencontres inchangées (déjà derrière 900 px du marine, 4 s de grâce), un checkpoint par phase, accès, passage, arrivée, aller-retour et reprise vérifiés. Gardent un site, raison consignée : C2, C4, S1-S3, 2.2, 2.4, 2.5, 3.1, 3.2, QZ-17 (point d'entrée seul ; question V-7d).
+
+Vérifications : `scripts/verify-added-outcomes-v188.mjs`, `scripts/verify-annex-names-v188.mjs`, `scripts/verify-second-entries-v188.mjs` ; QA `scripts/qa-aftermath-entries-v188.mjs`.
+
+### 56.24 Décisions du propriétaire du 2026-11-29 : caste « Rampant », horde de l'Acte I, prix des finitions, Smartgun de Sanaa, pistolet à une main — [PARTIEL] V188
+
+Valeurs **[PROPOSÉ]** ; aucune fidélité « 1:1 » ; aucune image produite. Questions et tableau des décisions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-29). Suites : `scripts/verify-crawler-caste-v188.mjs`, `scripts/verify-owner-decisions-20261129-v188.mjs` ; QA Chromium `scripts/qa-owner-decisions-20261129-v188.mjs`.
+
+**« Rampant » (Crawler), caste propre (LD-1 → B).** Entrée `enemy-572-crawler` ajoutée à la fin du catalogue des ennemis (les 571 entrées historiques et leurs identifiants ne bougent pas) ; identité du registre `Crawler` → profil « embusqué » ; règle de campagne `crawler` (`src/caste-behaviors-v188.js`) ; données et dessin provisoire : `src/crawler-caste-v188.js`. Les lignées Lurker et Arcology Lurker reprennent la règle « embusqué » d'avant le lot D (immobiles jusqu'à 200 px, puis bond), y compris dans les rencontres écrites de l'Acte I.
+
+| Élément | Valeur [PROPOSÉ] | Statut |
+| --- | --- | --- |
+| Échelle | Hauteur **59 px** (≈ 1,15 m à quatre pattes), moitié du guerrier (**118 px**, 2,3 m) ; longueur dessinée 118 px ; boîte 60 × 59 | Adaptation du projet |
+| Caractéristiques | 70 PV, 16 dégâts, vitesse 1,45, armure 6, acide 40 | Inventées |
+| Comportement | Se pend sous une vraie plateforme (200-420 px), tombe sur le marine qui passe dessous (110 px), frappe à l'atterrissage (90 px), prend un conduit (260 px) quand sa cible est loin (420 px) ou sur un autre pont ; au sol, bond à 200 px | Adapté |
+| Admission | Missions génériques (`pair-*`, `signature-*`) qui comptent des xénomorphes : **une** créature ajoutée aux apparitions écrites « conduit » (soute du vaisseau), « ruche » (place de la colonie) et « grotte » (planète), sous un plafond réel ; horde : une créature sur cinq (missions génériques et Acte I). Jamais dans la sélection pondérée des rencontres (listes historiques inchangées), ni dans un chapitre d'histoire, la Forge, l'éditeur, la BioForge ou une mission de contrôle de ruche | Règle du projet |
+| Art | Primitives Canvas derrière l'emplacement `enemy.crawler.body.v188` (dos arqué, tête allongée basse, tubes dorsaux, pattes arrière digitigrades, queue à lame) ; au plafond, dessin retourné | **À produire** |
+| Bestiaire | Fiche « Rampant : plafond, chute et conduits » (FR/EN) | Présent |
+| Références | Documenté : conduits d'*Alien* (1979, Dallas), plafond de la salle des opérations d'*Aliens* (1986), Lurker d'*Aliens: Colonial Marines* (2013) sur murs et plafonds. Aucune caste nommée « Crawler » trouvée | À définir (LD-6) |
+
+**Horde de l'Acte I (LD-4 → B).** Dans QZ-17 l'évènement de horde est toujours tiré (`alwaysV188`), aux mêmes règles que le §56.23 (vagues de 5, hors grâce, hors insertion, hors cale, hors scène écrite) ; le tirage « une mission sur cinq sans horde » reste pour les missions génériques.
+
+**Prix des finitions (LD-5 → B).** Prix d'une finition = prix d'armurerie du modèle de base (même règle, rareté du modèle) **+ 10 %** (Field), **+ 20 %** (Veteran), **+ 30 %** (Prototype). Par rapport à la règle du lot D : 106 hausses (+14 630 crédits au total), aucune baisse. Détail : `docs/development/STAND_DE_TIR_REGLAGES_V188.md`. LD-2 (Chasseur = lignées Stalker) et LD-3 (finitions du Smartgun au-dessus du M56) : inchangés.
+
+**Smartgun de Sanaa Doyle (Q-M7 → B) et pistolet à une main (Q-M8 → B).** Deux prises ajoutées au solveur des mains (`src/held-grip-styles-v188.js`), pour le joueur et les coéquipiers : le M56 (et ses finitions) tenu à la hanche, main d'appui sur la poignée avant, harnais et bras articulé en primitives Canvas derrière l'emplacement `weapon.m56-smartgun.harness.v188` (documenté : *Aliens*, 1986, smartgunners au harnais à bras articulé ; adapté : vue de profil simplifiée ; à définir : art, viseur de tête) ; les pistolets tenus au bout du bras tendu, la main libre au repos. Le tir part de la bouche dessinée, les mains restent sur leurs contacts, le mouvement réduit est respecté, l'interrupteur des coéquipiers coupé redonne l'ancien rendu identique. Sanaa Doyle tient désormais le M56 sur le rig (présentation ; son arme de jeu ne change pas).
+
+### 56.25 Décisions du propriétaire du 2026-11-29 (second tour) : arrivée de l'Acte IV, ordre écrit, noms des échos, entrées arrière, Echo-9, « Rampant », viseur du smartgunner — [PARTIEL] V188
+
+Valeurs **[PROPOSÉ]** ; aucune fidélité « 1:1 » ; aucune image produite (primitives Canvas derrière des emplacements nommés). Décisions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « second tour » du 2026-11-29). Suite : `scripts/verify-owner-decisions-20261129b-v188.mjs` ; QA Chromium : `scripts/qa-owner-decisions-20261129b-v188.mjs` (lanceur de développement, touches réelles).
+
+| Décision | Ce qui change en jeu | Code |
+| --- | --- | --- |
+| **MD-4 → B** | Acte IV : pris par la sortie repérée, le point d'arrivée en surface suit l'approche de *La route du dépôt*. **Fossé** : la vanne vide un caniveau sous le bloc de sécurité (prolongement du tunnel, 3600 → 3962 px) ; une échelle monte au fossé de drainage (x ≈ 3902), l'arrivée est 160 px plus loin à pied. **Clôture** : l'arrivée est à 160 px de la tête de l'échelle industrielle (`colony-e19`). À l'arrivée : créatures non alertées à moins de 900 px renvoyées dans le tunnel au-delà de 900 px, 4 s de grâce, checkpoint « surface » pris là ; reprise valide. L'autre sortie garde le point d'origine ; Delta et Kappa ne bougent pas | `src/added-missions-runtime-v188.js` |
+| **MD-5** | L'ordre écrit de *L'atterrissage* est la **huitième pièce** du dossier (`written-order`) et une manche de l'audience Halloran ; il abaisse toujours le seuil de Vega (50). Chaque pièce est décisive dans une seule manche et dépensée une fois : 4 pièces plafonnent à 8, 5 pièces quelconques atteignent 10 (règle « 5 pièces » inchangée). Signataire établi : 6 pièces (6 sur 8 désormais) | `src/story-dossier-v188.js`, `src/confrontation-entries-v188.js` |
+| **MC-1b** | Les 206 « … — Écho NNN » (`pair-NNN-frontier`) s'affichent sous un nom propre (lieu, type, époque), comme les annexes ; uniques, jamais identiques à un nom d'annexe ; identifiants, déclarations et sauvegardes inchangés | `src/annex-mission-names-v188.js` |
+| **V-7d** | QZ-17 par le **quai arrière** : des quatre accès de CIN-10, le **conduit de maintenance** répond à un forçage manuel (E maintenu 2 s) à sa bouche arrière ; on rampe jusqu'à la section de commandement, en deçà de la cloison arrière. Panneau répétiteur du disjoncteur de l'arc côté quai ; vague de commandement repoussée à plus de 900 px de la bouche intérieure ; checkpoint « qz17-rear-duct » et 4 s de grâce ; conduit utilisable dans les deux sens (l'extraction au quai demande toujours le verdict). CIN-10 : « Quatre accès. Aucun ne répond **à distance**. » ; tableau : « AUCUN NE RÉPOND À DISTANCE », le conduit marqué « MANUEL », un second tableau au quai arrière | `src/qz17-end-access-v188.js`, `src/qz17-level-dressing-v188.js`, `src/story-cinematics-v188.js`, `src/landing-sites-v188.js` |
+| **V-7e** | **3.1** par le plateau exposé : une membrane de moins (la première est derrière), atterrissage bruyant (bruit 45, au-dessus du seuil d'éveil : un drone sort hors zone sûre). **S2** par le sas arrière : les trois disjoncteurs du côté arrière (pont arrière, habitation, pont de contrôle ; mêmes clés de sauvegarde), puis le réacteur, CASSIUS et retour au sas | `src/queens-mission-levels-v188.js`, `src/station-mission-levels-v188.js`, `src/station-level-places-v188.js` |
+| **R1-a** | Bandeau Echo-9 : « N affectés · M disponibles en réserve » (seuls les membres de la réserve affectables) | `src/echo9-ui-v110.js` |
+| **LD-6** | Recherche du 2026-11-29 (films, jeux *Aliens vs Predator*, *Colonial Marines*, *Isolation*, *Fireteam Elite*, *Dark Descent*, comics Dark Horse, romans, jeu de rôle *Alien*) : aucune petite caste de plafond et de conduits. Le plus proche documenté : le Prowler d'*Aliens: Fireteam Elite* (2021, embuscade, bond, plaquage) et le Lurker de *Colonial Marines*. « Rampant » reste une **caste du projet**, marquée ainsi au bestiaire | `src/crawler-caste-v188.js` |
+| **LD-7 → B** | Un Rampant **en plus** des rencontres écrites dans C1-C4 et S1-S4 : il sort d'une vraie bouche de conduit, au plus 1 à la fois et 2 par mission, le premier après 60 s puis toutes les 90 s, sous le directeur de tension, jamais pendant la grâce, toujours à 900 px des marines, jamais dans une section de profondeur | `src/caste-behaviors-v188.js`, `src/crawler-caste-v188.js` |
+| **Q-M9 → A** | Viseur de tête du smartgunner (oculaire sur bras articulé) : Sanaa sur le rig, le joueur avec le M56 en mission (abaissé devant l'œil) et au hub (relevé au-dessus du front) ; emplacement `weapon.m56-smartgun.head-sight.v188` ; interrupteur des coéquipiers coupé : ancien rendu | `src/held-grip-styles-v188.js`, `src/player-weapon-runtime-v125.js`, `src/player-appearance-hub-v126.js`, `src/squad-crew-likeness-v188.js`, `src/squad-motion-rig-v188.js` |
+
+Fidélité (Q-M9) : documenté — *Aliens* (1986), Vasquez et Drake portent un viseur de tête relié au M56 ; adapté — vue de profil simplifiée (support, deux segments, oculaire, verre ambré), tailles tirées de la tête ; à définir — l'art définitif, le câble vers le harnais. Fidélité (LD-6) : voir le tableau ; aucune équivalence affirmée.
+
+## Annexe de production — DLC Alien: Covenant V0.14
+
+Le suivi détaillé du DLC est regroupé dans la [bible Covenant V0.14](../covenant/BIBLE_COVENANT_V014.md) et son [inventaire structuré](../covenant/BIBLE_COVENANT_V014.json) : personnages et variantes, lieux, armes, accessoires, véhicules, vaisseaux, terrains et planète. Chaque entrée distingue la source retrouvée, la présence dans le moteur, l’image disponible, son admission et les manques encore ouverts. Ces adaptations du film gardent leur provenance propre, distincte des campagnes originales décrites ci-dessus.
+
+La consolidation parallèle de PR68 reste consultable dans son [index des DLC épinglé](https://github.com/darknigthmare/aliens-tantalus-frontier/blob/16686e8681cc0370db3fa3df2967704ef1862155/docs/narrative/DLC_INDEX_20261126.md) et sa [fiche Covenant historique](https://github.com/darknigthmare/aliens-tantalus-frontier/blob/16686e8681cc0370db3fa3df2967704ef1862155/docs/narrative/dlc/alien-covenant.md). Ses comptes datés conservent leur version ; l’annexe V0.14 les rapproche des sources effectivement récupérées et du suivi courant, sans modifier cette branche. La production d’une image et les résultats techniques ne certifient pas la fidélité 1:1.
+
+
+## Covenant — continuation V0.15 : sprites récupérés et bible détaillée
+
+Mise à jour du 26 novembre 2026. Cette annexe poursuit l’inventaire Covenant V0.14 et conserve ses données historiques.
+
+La continuation ajoute **22 PNG originaux** : huit phases de marche de Ricks, huit d’Oram et six équipements (consoles du Covenant et du Lander, leurs deux sièges, table centrale du pont et table médicale avec colonne). Les originaux ont été récupérés et leurs empreintes vérifiées après l’incident de l’environnement. Le total atteint **125 PNG dans les sources**, dont **72 utilisés par le runtime V0.14** et **53 hors runtime**.
+
+Le jeu conserve **cinq cycles et 40 phases intégrées**. Les deux nouvelles séries, soit seize phases, sont au catalogue documentaire ; elles n’ajoutent pas de cycle au rendu. Leurs planches finales ont été revues, mais les pivots, la cadence et l’animation continue restent à valider. Les nouveaux équipements conservent leurs limites de rapprochement avec les objets natifs.
+
+La bible V015 reprend les **315 références** et détaille les personnages, lieux, armes, props, véhicules, vaisseaux, terrains et planètes. Les 23 profils, 126 familles de props / 630 occurrences, 57 fiches spatiales, 67 liaisons, 134 seuils, sept familles d’armes, 16 familles de terrains et trois fiches planétaires sont conservés. Les mises à jour datées distinguent l’apparence sourcée, les PNG présents, les manques, les états attendus et les prochaines actions.
+
+Documents de référence :
+
+- [Bible Covenant V015 — fiches détaillées](../covenant/BIBLE_COVENANT_V015.md).
+- [Bible Covenant V015 — vue HTML](../covenant/BIBLE_COVENANT_V015.html).
+- [Bible Covenant V015 — données JSON](../covenant/BIBLE_COVENANT_V015.json).
+- [État des sprites et manques V015](../covenant/SPRITES_V015_STATUS.md).
+- [Provenance et portée de vérification V015](../covenant/PROVENANCE_V015.json).
+- [Manifeste des 22 nouveaux PNG](../../assets/openai/sprites/alien-covenant-v015/manifest.json).
+
+Les 15 profils mobiles de PNJ sans marche intégrée restent ouverts ; 13 ne disposent pas encore de série PNG de marche publiée. Les quatre courses joueurs, les sept familles d’armes et les autres besoins demeurent suivis. Aucun PNG de ce lot n’attend encore sa récupération. Le checkpoint Oram non téléversé au moment de l’interruption est conservé comme historique résolu, sans modifier le statut courant des huit originaux publiés.
+
+Les formats V015 livrés sont Markdown, HTML et JSON. Le dernier classeur XLSX finalisé reste V014 ; aucun XLSX ni pack ZIP V015 n’est inclus. Les bibles V014 et les PNG antérieurs restent inchangés. Les références de film, les concepts de production, les adaptations pour le jeu et l’admission dans le rendu gardent des statuts distincts. **La fidélité filmique 1:1 n’est pas certifiée.**
+
+
+
+## Continuation de production — DLC Alien: Covenant V0.16
+
+La [bible détaillée V016](../covenant/BIBLE_COVENANT_V016.md), sa [lecture HTML](../covenant/BIBLE_COVENANT_V016.html), son [classeur Excel](../covenant/BIBLE_COVENANT_V016.xlsx) et ses [données JSON](../covenant/BIBLE_COVENANT_V016.json) prolongent l’annexe historique. Elles ajoutent 257 contrats de production pour les personnages, lieux, armes, props, véhicules, vaisseaux, terrains et planètes, en conservant les 315 références et les identifiants du jeu.
+
+Le lot apporte 16 PNG : 119 cumulés, 72 admissions runtime conservées et 47 images de catalogue. Les cinq poses de David restent une séquence incomplète de catalogue ; les cinq cycles antérieurs sont inchangés. Les images ne certifient pas une fidélité 1:1. Les manques, refus et limites de preuve restent explicites dans le [suivi V016](../covenant/SPRITES_V016_STATUS.md) et la [provenance](../covenant/PROVENANCE_V016.json).
+
+
+---
+
+## Continuation de production — DLC Alien: Covenant V0.17
+
+La continuation réunit les productions V015 et V016, soit **141 PNG de base**, puis ajoute **13 nouveaux originaux : huit phases de marche d’Upworth et cinq images de monde**. Le registre cumulatif contient **154 PNG, dont 81 admis au rendu du jeu et 73 réservés au catalogue**. La promotion du rocher V016 sur l’unique occurrence `landing-light2` ajoute une admission sans créer d’image ni modifier la géométrie.
+
+Le rendu conserve les quatre cycles joueurs et Walter, puis ajoute Upworth uniquement sur sa présence native `upworth-comms` dans `comms`. Ces **six cycles runtime comportent 48 phases**. Les cycles de Ricks et d’Oram restent au catalogue, soit **deux cycles et 16 phases**. Les **cinq poses David** demeurent incomplètes et exclues du lecteur de cycles. Le total documentaire est donc de 69 images d’animation, dont 64 phases appartenant à huit cycles complets.
+
+Les cinq images de monde couvrent quatre candidats : le siège vide de navigation du Juggernaut, l’iris de soute fermé et ouvert, une capsule de colon verticale et son support supérieur articulé. Elles restent au catalogue. L’iris conserve **trois états intermédiaires manquants** et deux cadrages statiques indépendants. Le siège documenté ne remplace pas l’estrade native ; la capsule verticale ne correspond pas à l’enveloppe horizontale actuelle de 200 × 84 unités.
+
+La bible V017 détaille **261 contrats de production** dans les huit domaines demandés : personnages, lieux, armes, accessoires, véhicules, vaisseaux, terrains et planètes. Elle conserve **315 références, 67 liaisons, 134 seuils et 630 occurrences de props**, avec leurs identifiants historiques. Chaque contrat précise l’apparence, les états disponibles et manquants, le consommateur éventuel, les sources, les limites et la prochaine action. Ces vues documentaires se recoupent et ne s’additionnent pas en objets uniques.
+
+Documents de référence :
+
+- [Bible Covenant V017 — Markdown](../covenant/BIBLE_COVENANT_V017.md), [HTML](../covenant/BIBLE_COVENANT_V017.html), [JSON](../covenant/BIBLE_COVENANT_V017.json) et [Excel](../covenant/BIBLE_COVENANT_V017.xlsx).
+- [Suivi V017](../covenant/SPRITES_V017_STATUS.md), [journal de continuation](../covenant/CONTINUATION_V017.md) et [provenance et vérifications](../covenant/PROVENANCE_V017.json).
+- [Manifeste des treize nouveaux originaux](../../assets/openai/sprites/alien-covenant-v017/manifest.json).
+- [PR 79 — continuation Covenant](https://github.com/darknigthmare/aliens-tantalus-frontier/pull/79), rattachée à la [PR 71](https://github.com/darknigthmare/aliens-tantalus-frontier/pull/71).
+
+Les 141 PNG antérieurs, leurs six manifestes et les bibles historiques conservent leurs octets. La convergence de la branche cible conserve également son index général des DLC et ses ajouts préexistants. Le pack documentaire comprend les 154 originaux ; la distribution du jeu suit séparément les 81 admissions du registre. Les routes, collisions, seuils et sauvegardes gardent les définitions natives.
+
+Les résultats de vérification et leur portée sont consignés dans les documents liés et les reçus du commit publié. Les parcours réellement joués, les scènes préparées et les erreurs d’images injectées sont distingués. Un succès technique ne certifie pas la ressemblance avec le film.
+
+**Aucune fidélité filmique 1:1 n’est certifiée.** Film, prologue officiel, document de fabrication et adaptation du projet gardent leurs preuves propres. Les manquants d’armes, les séquences incomplètes et les refus antérieurs restent suivis. Planet 4, Origae-6 et la Terre conservent des rôles documentaires distincts ; aucune surface d’Origae-6 n’est présentée comme visitée.

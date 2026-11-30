@@ -921,7 +921,7 @@ const WORLD_NAMES = Object.freeze({ [QUEENS_NACRE_WORLD_ID_V188]: 'Nacre-7', [QU
  * cost per arc world (galaxy-jump-v115.js), if known; `bestiaryUnlocked` comes from the crew quest `ship-q-harlow`.
  * The top-level arc fields describe the current arc (the first open arc that is not complete).
  */
-export function queensSnapshotV188(save, language = 'fr', { fuel = null, days = 14, fuelByWorld = null, bestiaryUnlocked = false } = {}) {
+export function queensSnapshotV188(save, language = 'fr', { fuel = null, days = 14, fuelByWorld = null, daysByWorld = null, bestiaryUnlocked = false } = {}) {
   const lang = L(language), state = queensStateV188(save);
   const complete = arcCompleteState(state, ARCS[2]);
   const status = !state.phase ? 'locked' : complete ? 'complete' : state.phase;
@@ -935,7 +935,7 @@ export function queensSnapshotV188(save, language = 'fr', { fuel = null, days = 
       steps: Object.freeze(steps), nextId: next?.id || null, blockedHint: !open || next ? null : blocked ? queensLockTextV188(blocked.lock, lang) : null,
       sides: Object.freeze(arc.sides.map(entry => step(entry.id))),
       contracts: Object.freeze(arc.contracts.map(entry => Object.freeze({ id: entry.id, name: queensCampaignNameV188(entry.id, lang), count: state.contracts[entry.queensContractV188] || 0 }))),
-      orbit: open && !done ? (shipWorld(save) === arc.worldId ? fill(PANEL.orbitHere[lang], { world }) : fill(PANEL.orbitAway[lang], { world, fuel: cost ?? '—', days })) : null });
+      orbit: open && !done ? (shipWorld(save) === arc.worldId ? fill(PANEL.orbitHere[lang], { world }) : fill(PANEL.orbitAway[lang], { world, fuel: cost ?? '—', days: daysByWorld?.[arc.worldId] ?? days })) : null });
   };
   const arcs = ARCS.map(arcView), opened = arcs.filter(arc => arc.open);
   const current = opened.find(arc => !arc.complete) || opened.at(-1) || arcs[0];

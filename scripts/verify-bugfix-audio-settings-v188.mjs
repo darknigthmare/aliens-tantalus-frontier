@@ -84,7 +84,8 @@ test('settings: every valid value is kept unchanged, byte for byte, while its in
   const save = saveModule.createDefaultSave(1);
   Object.assign(save.settings, { music: 0.35, effects: 0, quality: 'low', contrast: 'high', difficulty: 'custom', language: 'en',
     colorblindV188: 'tritanopia', textScaleV188: 1.3, customDifficultyV188: { enemyHealth: 1.5, enemyDamage: .75, enemySpeed: 1.2,
-      spawnMultiplier: 2, ammoFound: .5, alertFrequency: 1.25 } });
+      // Valid values inside the 50-150 % bounds of Q40 (default A, 2026-11-28); `noFalseAlarms` is the Q72 switch.
+      spawnMultiplier: 1.5, ammoFound: .5, alertFrequency: 1.25, noFalseAlarms: false } });
   const once = saveModule.migrateSave(save, 1);
   assert.equal(JSON.stringify(once.settings), JSON.stringify(save.settings));
   assert.equal(JSON.stringify(saveModule.migrateSave(once, 1).settings), JSON.stringify(once.settings), 'idempotent');

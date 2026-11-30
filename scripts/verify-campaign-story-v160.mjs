@@ -1,4 +1,7 @@
 import { colonyPreparationCrewV188 } from '../src/colony-mission-levels-v188.js';
+import { missionLoadoutVerdictV188 } from '../src/mission-register-v188.js';
+// V188 owner decision A: the operation plan names what a faithful MIRE archive brings back (renderOperationPlan).
+import { mireArchivePlanNoticeV188, missionClassLabelV188, campaignMatchesFilterV188, classifyMissionV188 } from '../src/mission-classes-v188.js';
 import test from 'node:test';
 import { deriveStoryCampaignV188, markStoryDebriefSeenV188, markStoryCinematicSeenV188,
   normalizeStoryCampaignV188, interludeDueV188, STORY_RELAY_CAMPAIGN_ID_V188 } from '../src/story-campaign-v188.js';
@@ -521,7 +524,7 @@ test('PR15: the actual app review callback restores focus to the replaced topic 
     root.replaceChildren(); resets.push(document.activeElement);
     launch = document.createElement('button'); root.append(launch);
   } });
-  const dependencies = { saveSystem: system, deriveStoryCampaignV188, markStoryDebriefSeenV188, campaignObjectiveLabelV188, researchBonusRowV188: () => '', colonyPreparationCrewV188, STORY_RELAY_CAMPAIGN_ID_V188, clone, preserveCampaignStoryReturnV160,
+  const dependencies = { saveSystem: system, deriveStoryCampaignV188, markStoryDebriefSeenV188, campaignObjectiveLabelV188, researchBonusRowV188: () => '', missionLoadoutVerdictV188, mireArchivePlanNoticeV188, missionClassLabelV188, colonyPreparationCrewV188, STORY_RELAY_CAMPAIGN_ID_V188, clone, preserveCampaignStoryReturnV160,
     // Supply the actual archive selectors used by the extracted production
     // renderer; its initial cut is explicit and this report remains QZ-18.
     FIORINA_CUTS_V114, isFiorinaCampaignV114, fiorinaCutForOperationV114, pendingFiorinaCutV114: 'theatrical',
@@ -539,7 +542,7 @@ test('PR15: the actual app review callback restores focus to the replaced topic 
     APC_CONVOY_CAMPAIGN_V121: { id: 'other-convoy' }, BLACK_COCOON_CAMPAIGN_V121: { id: 'other-cocoon' },
     ARCHIVE_RELAY_CAMPAIGN_V122: campaign, escapeHtml: String, formatCost: () => '',
     byId: id => id === 'operation-plan' ? root : id === 'operation-launch' ? launch : null,
-    launchCampaign() {}, abandonBlockedOperationV69() {}, renderCommandMissionsV110() {},
+    launchCampaign() {}, abandonBlockedOperationV69() {}, renderCommandMissionsV110() {}, annexNameV188: () => null, addedOutcomePlanNoticeV188: () => null,
     mountCampaignDebriefV160, mountCampaignDebriefV161, recordCampaignStoryReviewV160(candidate, id, topic) {
       const result = recordCampaignStoryReviewV160(candidate, id, topic); accepted.push(result); return result;
     }, toast: message => errors.push(message) };
@@ -591,7 +594,8 @@ test('PR15: illustrated approach framing follows persisted phase progress throug
   ui.setPhaseProgress(0.35);
   assert.equal(Number(frame().style.getPropertyValue('--story-shot-progress')), 0.35);
   const replaced = frame(); ui.tick(250);
-  assert.notEqual(frame(), replaced, 'the real renderer recreates the media element');
+  // Playthrough 2026-11-28 R4 (owner decision 2026-11-29): a progress tick updates the shot in place.
+  assert.equal(frame(), replaced, 'a progress tick keeps the media element (and the buttons) in place');
   const progressed = ui.state.phases[ui.state.currentIndex].progress;
   assert.ok(progressed > 0.35);
   assert.equal(Number(frame().style.getPropertyValue('--story-shot-progress')), progressed);
@@ -859,11 +863,11 @@ async function driveNativeReturnConsultation({ seen = [], alreadyDebriefed = fal
     unlockedCampaignsV188: list => filterQueensCampaignsV188(system.data, filterColonyCampaignsV188(system.data,
       filterAct5CampaignsV188(system.data, filterUnlockedCampaignsV188(system.data, list)))),
     storyStateV188: () => deriveStoryWithAct5V188(system.data, { language: 'fr' }),
-    missionNameV188: entry => entry.name, renderSpecialOperationsV67() {},
+    missionNameV188: entry => entry.name, annexNameV188: () => null, addedOutcomePlanNoticeV188: () => null, addedWrenDetailV188: () => '', renderAddedOutcomesPanelV188() {}, renderSpecialOperationsV67() {}, relabelCampaignFiltersV188() {}, campaignMatchesFilterV188, classifyMissionV188,
     renderColonyReconstructionV188() {}, renderStationFrontV188() {}, renderQueensPanelV188() {}, renderCrewQuestsPanelV188() {}, renderAct5PanelV188() {},
     preserveCampaignStoryReturnV160, preserveConvoyReturnHistoryV162, preserveLetheContinuityV163,
     mountCampaignDebriefV160, mountCampaignDebriefV161, mountConvoyReturnHistoryV162, mountLetheContinuityV163,
-    recordCampaignStoryReviewV160, recordLetheContinuityReviewV163, campaignObjectiveLabelV188, researchBonusRowV188: () => '', colonyPreparationCrewV188,
+    recordCampaignStoryReviewV160, recordLetheContinuityReviewV163, campaignObjectiveLabelV188, researchBonusRowV188: () => '', missionLoadoutVerdictV188, mireArchivePlanNoticeV188, missionClassLabelV188, colonyPreparationCrewV188,
     getOperationBrief: () => ({ crewIds: [], ready: true, risk: 0, hours: 0 }), resolveCrewDefinitionV85: member => member,
     getSpecialOperationByCampaignIdV67: () => null, isSoloSpecialOperationV131: () => true,
     getAlphaBravoStrategicRecoveryV69: () => ({ canAbandon: false }),

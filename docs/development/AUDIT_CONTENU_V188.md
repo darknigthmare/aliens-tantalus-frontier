@@ -118,7 +118,7 @@ Les statuts « À faire » du §53 (tir, tension, caste, accessibilité, répliq
 | Carte galactique et saut (`navigate:galaxy`) | Partiel | `galaxy-jump-v115.js` : carburant `2 + ⌈danger/3⌉`, séquence de 8 s ; **aucun temps de voyage** (Q21) |
 | Messages en retard, colonies qui évoluent pendant le voyage (§13.2) | Partiel (lot colonie et équipage) | `travel-messages-v188.js` : 3 à 5 messages par saut, une fois, au journal des alertes, FR/EN ; les mondes évoluent déjà (simulation) ; vieillissement de l'équipage absent |
 | Chapitres V131 raccordés à leur campagne (§13.4) | Partiel | Campagne 1 raccordée (spec 011) : Abysse Noir sur `world-31-nacre-7`, Broodstorm sur `world-27-echo-basin`, Reine-Mère et Ruche-monde sur `world-65-tr-0` (ancien monde accepté pour un déploiement en cours ; verrouillés jusqu'à leur place, puis librement rejouables) ; les chapitres des campagnes 2 à 5 restent isolés sur leur monde actuel (Ceto n'était pas Cocyte : relevé en bible §13.4) ; déplacement campagne par campagne (Q15) |
-| Campagne 1 *La Saison des Reines* (§14) | Partiel | Spec 011 : appel après l'Acte V, acceptation, sauts vers Nacre-7, Echo Basin et TR-0 ; trois arcs jouables de bout en bout (9 missions propres d'histoire, 4 chapitres réutilisés, 9 annexes, 6 contrats) sur gabarits génériques ; choix de Rask et du Praetorian, crise de l'œuf saisi à bord, comptes rendus et fin nuancée ; CQ-01 à CQ-06 jouées en primitives ; quêtes `ship-q-*` et bestiaire. Manquent : niveaux dédiés, **art**, variantes de castes, arme anti-Reine, statistiques Cheyenne/smartgun, recrue Navarre, effets sur la campagne 5 |
+| Campagne 1 *La Saison des Reines* (§14) | Partiel | Niveaux dédiés des six missions propres aux arcs 2 et 3 depuis le 2026-11-23 (T106 partiel, géométrie des gabarits, primitives). Spec 011 : appel après l'Acte V, acceptation, sauts vers Nacre-7, Echo Basin et TR-0 ; trois arcs jouables de bout en bout (9 missions propres d'histoire, 4 chapitres réutilisés, 9 annexes, 6 contrats) sur gabarits génériques ; choix de Rask et du Praetorian, crise de l'œuf saisi à bord, comptes rendus et fin nuancée ; CQ-01 à CQ-06 jouées en primitives ; quêtes `ship-q-*` et bestiaire. Manquent : niveaux dédiés, **art**, variantes de castes, arme anti-Reine, statistiques Cheyenne/smartgun, recrue Navarre, effets sur la campagne 5 |
 | Campagnes 2 à 5 (§15-§18) | Manquant | Chapitres V131 réutilisables ; aucun arc, appel, cinématique ni quête liée. Q13 : après l'Acte V |
 | Mondes proposés (Kéos, Murmure, Tyndare, Pangaea, Hiéron, *Clémence*, *Bonne-Espérance*) | Manquant | Absents du catalogue |
 | Déblocage et ordre des campagnes (§13.5) | Partiel | Campagne 1 après le générique de l'Acte V (spec 011) ; campagnes 2 à 5 non raccordées |
@@ -682,6 +682,20 @@ Honnêteté : « jouable » signifie ici une mission lancée sur un gabarit de n
 
 Vérifications réellement exécutées : voir le rapport de la PR, `scripts/verify-side-campaign-queens-v188.mjs`, `scripts/verify-dev-tools-v188.mjs` et le parcours Chromium `scripts/qa-side-campaign-queens-v188.mjs` (fixtures et injections déclarées en tête).
 
+## Campagne annexe 1 « La Saison des Reines » — niveaux dédiés des arcs 2 et 3 (2026-11-23, spec 011 T106)
+
+Statut : **Partiel**. Livré : un niveau dédié pour les six missions propres aux arcs 2 et 3 (`queens-2-1-relais`, `queens-2-2-sol`, `queens-2-4-aire`, `queens-2-5-carte`, `queens-3-1-peau`, `queens-3-2-ombelle`), dans `src/queens-mission-levels-v188.js` (couche composée dans `src/game-production-runtime.js`, juste sous le directeur de tension), `src/queens-level-places-v188.js`, `src/queens-level-art-v188.js`, et la section en profondeur `queens-2-4-eyrie` (`src/depth-hold-sections-v188.js`). Détail des phases et des règles : bible §14.11.
+
+- Mécaniques réelles, pas seulement du texte : écho du détecteur à règle lisible (2.1), dalles, jauge de vibrations et brèches (2.2), piqués, rafales, chutes, nids et Reine sur une aire en profondeur (2.4), alerte au bruit à trois seuils et routes silencieuses (3.1, 3.2).
+- Un checkpoint par phase ; les checkpoints du gabarit sont ignorés dans ces six missions ; reprise et nouvel essai reviennent au début de la phase (champ de reprise `queensLevelV188`, aucun champ de sauvegarde ajouté).
+- Accès : cloisons verrouillées par la phase, deux cadres fermés sur les ponts hauts des intérieurs (2.5, 3.2), conduits obstrués (2.1, 2.5, 3.2), face est de l'aiguille sans prise jusqu'à la mort de la Reine (2.4).
+- Lanceur de développement : une entrée par checkpoint de phase des six niveaux (22 entrées), dans les fichiers existants de `devtools/`.
+- Non livré : géométrie propre (les lieux sont une lecture des gabarits), images (27 emplacements `queens-*` en primitives), sol rocheux de l'aire, variantes de castes, voix ; niveaux dédiés de l'arc 1, des annexes et des contrats ; T107, T108, T109, T111, T112. Les résultats d'un niveau (lectures justes, plaques du convoi, pic de bruit) ne sont pas écrits dans la sauvegarde.
+- Valeurs **[PROPOSÉ]** : toutes les durées, distances, seuils, effectifs et textes de ces niveaux (`QUEENS_LEVEL_RULES_V188`).
+- `scripts/qa-operations-browser-v131.mjs` adapté : les quatre chapitres déplacés dans la campagne (Abysse Noir, Broodstorm, Reine-Mère, Ruche-monde) utilisent la sauvegarde du lanceur de développement à leur place dans l'arc ; l'insertion V188 est passée avec ses propres boutons.
+
+Vérifications réellement exécutées : voir le rapport de la PR, `scripts/verify-queens-levels-v188.mjs` (dans `test:priorities:v188`) et le parcours Chromium `scripts/qa-queens-levels-v188.mjs`.
+
 ## Parcours complet de la campagne principale (2026-11-22)
 
 Une nouvelle partie a été jouée dans Chromium, du titre au saut vers Nacre-7 : prologue, Actes I à V, colonie C1-C4, station S1-S4, Interlude, audience Halloran sur « Tenir », fin, épilogue et appel de la Saison des Reines. Le détail est dans `docs/development/PLAYTHROUGH_V188_20261122.md`, avec les entrées réelles et les injections déclarées (téléportations, `defeatEnemy`, deux attentes raccourcies, deux modifications de sauvegarde pour le ravitaillement et l'infestation à bord).
@@ -702,9 +716,13 @@ Restent ouverts : la crise de l'Interlude sur le pont du joueur, l'ancien point 
 
 État honnête. **Fait** : 38 armes ajoutées en fin de catalogue (197–235, numéros 191 et 216 sautés) pour *Alien* (1979), *Aliens* (1986), *Alien Resurrection*, *Prometheus*, *Alien: Covenant*, *Alien: Earth*, *Aliens: Dark Descent*, *Aliens vs Predator* (2010) et *Aliens versus Predator 2* — chacune jouable (classe de tir existante, alimentation raccordée, rechargement, effets, sons existants, maîtrise, textes FR/EN) et achetable avec une **plaque provisoire dessinée** (`src/weapon-provisional-plaque-v188.js`) ; registre à trois statuts par arme (`WEAPON_FRANCHISE_LEDGER_V188`) ; pont natif étendu hors lot A aux cellules, réservoirs, bandes et au barillet du Frontier (75 identifiants raccordés, capacités inchangées) ; chargeur physique du VP70 sur preuve propre au modèle (décision A6) ; cadence documentée du M41A citée en fiche (décision A9, source secondaire, aucun changement de jeu). **Non fait** : plaques natives et poses tenues (les silhouettes Canvas sont provisoires, pas un art terminé) ; six armes d'*Alien Resurrection* reposent sur le seul nom du suivi (page non relue) ; lance-grenades U1 natif et combinaison de Ripley (tir secondaire à concevoir) ; modes secondaires documentés des armes ajoutées ; familles *Fireteam Elite*, *Colonial Marines*, *Fireteam Elite 2*, *Alien RPG*, engins d'*Isolation*, comics, romans et *Technical Manual* (sources inaccessibles ou absentes pendant le lot) ; armes des Predators exclues. Aucune arme n'est déclarée fidèle « 1:1 ». Inventaire, sources et reste : `docs/development/ARSENAL_COMPLETION_V188.md`. Vérifications : `scripts/verify-weapon-franchise-v188.mjs` (`test:weapons`), `scripts/qa-arsenal-franchise-v188.mjs` et `scripts/qa-dev-tools-v188.mjs range-arsenal` (Chromium).
 
+## Arsenal — lot C, reste de la franchise et tir secondaire (2026-11-23, spec 014)
+
+État honnête. **Fait** : 64 armes ajoutées en fin de catalogue (236–301, numéros 256 et 296 sautés ; 283 armes au total) pour *Aliens: Fireteam Elite* (16), *Aliens: Colonial Marines* (13, armes légendaires comprises), la combinaison M41A + M240 de Ripley (*Aliens*, 1986), *Aliens: Fireteam Elite 2* (16), *Alien RPG* (5), les engins lancés d’*Alien: Isolation* (4), *Aliens: Dark Descent* (Lacrima A20, mine GEM-80), *Aliens versus Predator: Extinction* (2, armes humaines), comics (3) et romans (2) — chacune jouable (classe de tir existante ou action de lancer V130 pour les huit engins, alimentation raccordée, rechargement, effets, sons existants, maîtrise, textes FR/EN) et achetable avec la **plaque provisoire dessinée** du lot B ; registre à trois statuts (`WEAPON_FRANCHISE_LEDGER_V188`, colonne `lot`) ; **tir secondaire** sur une action réaffectable (N), bouton tactile, manette, second compteur du HUD, reprise additive et stand de tir (`src/weapon-secondary-fire-v188.js`) : lance-grenades 30 mm natif du M41A sur le contrat V174, flammes du M240 sur la combinaison de Ripley, SL40 du F90, lance-grenades du M41A/2 et du Draco, deux canons du ZX-76, coup par coup du VP78 ; 94 identifiants sur le pont natif. **Non fait / limites** : 17 entrées ne reposent que sur le nom du suivi (aucune page lisible : rien de documenté, tout [PROPOSÉ]) ; presque aucune capacité n’est sourcée ; plaques natives, animations et sons propres absents (silhouettes Canvas, indices partagés) ; mines lancées et non posées ; tir secondaire du joueur seulement ; modes documentés d’un autre mécanisme non implémentés (visée automatique, types de grenades, surcharges, armes sous canon aux sources contradictoires) ; comics, romans et *Technical Manual* non consultés (résumés de fans). Aucune arme n’est déclarée fidèle 1:1. Détail : `docs/development/ARSENAL_COMPLETION_V188.md` (section « Lot C ») ; questions C-1 à C-8 dans `docs/development/QUESTIONS_PROPRIETAIRE_V188.md`.
+
 ## Outils de développement : lanceur de scènes et stand de tir (2026-11-22, spec 012)
 
-Outil de développement, pas du contenu joueur. Livré : lanceur caché (`/devtools/` sur `npm run dev` ; dans le build public sous un dossier discret, `labo-tantalus-v188` par défaut ou `ATF_DEV_TOOLS_PATH`, depuis la décision du propriétaire du 2026-11-23 ; environ 650 entrées générées depuis les registres : prologue, hubs Tantalus et Asphodèle, campagne principale, fins, colonie, station, Saison des Reines, cinématiques, opérations spéciales, toutes les campagnes, checkpoints de phase des niveaux dédiés), fixtures construites par les règles du jeu et validées (`migrateSave`, `inspectSaveSlotV78`), stockage isolé, options et surcouches, stand de tir dans le moteur réel avec mesures et export des réglages. Livré caché dans le build public : discrétion sans contrôle d'accès, isolation côté client par le premier script de `index.html` (actif pour `?atf-dev=v188` seulement), hors précache du service worker, panneaux utilisables au doigt à 390×844 (émulation Chromium). Non livré (spec 012, `tasks.md`) : essai sur l'hébergeur et sur un téléphone réels, contrôle d'accès, checkpoints internes de la course du convoi et des chapitres V131, retours ARBITER 02-06 (reçus runtime), réglage des ordres d'escouade gelés, traces des tirs instantanés, surcouches en profondeur.
+Outil de développement, pas du contenu joueur. Livré : lanceur caché (`/devtools/` sur `npm run dev` ; dans le build public sous un dossier discret, `dev-pages` par défaut ou `ATF_DEV_TOOLS_PATH`, depuis la décision du propriétaire du 2026-11-23 ; environ 650 entrées générées depuis les registres : prologue, hubs Tantalus et Asphodèle, campagne principale, fins, colonie, station, Saison des Reines, cinématiques, opérations spéciales, toutes les campagnes, checkpoints de phase des niveaux dédiés), fixtures construites par les règles du jeu et validées (`migrateSave`, `inspectSaveSlotV78`), stockage isolé, options et surcouches, stand de tir dans le moteur réel avec mesures et export des réglages. Livré caché dans le build public : discrétion sans contrôle d'accès, isolation côté client par le premier script de `index.html` (actif pour `?atf-dev=v188` seulement), hors précache du service worker, panneaux utilisables au doigt à 390×844 (émulation Chromium). Non livré (spec 012, `tasks.md`) : essai sur l'hébergeur et sur un téléphone réels, contrôle d'accès, checkpoints internes de la course du convoi et des chapitres V131, retours ARBITER 02-06 (reçus runtime), réglage des ordres d'escouade gelés, traces des tirs instantanés, surcouches en profondeur.
 
 ## Bioforge — laboratoire de confinement (2026-11-22)
 
@@ -746,7 +764,8 @@ Détail : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-
 
 | Sujet | Fait | Reste |
 | --- | --- | --- |
-| Ravitaillement (P-1) | La colonie rend du ravitaillement (+8 par mission réussie, +4 par niveau de chantier validé, **[PROPOSÉ]**) ; sources affichées au Commandement ; refus de départ conservé ; simulation de la ligne principale testée | Carburant non décidé (stock de départ égal au coût des 16 sorties) ; équilibrage non éprouvé en partie réelle |
+| Ravitaillement (P-1) | La colonie rend du ravitaillement (+8 par mission réussie, +4 par niveau de chantier validé, **[PROPOSÉ]**) ; sources affichées au Commandement ; refus de départ conservé ; simulation de la ligne principale testée | Carburant : décidé au tour 4 (ligne suivante) ; équilibrage non éprouvé en partie réelle |
+| Carburant (P-6, tour 4) | Chaque mission réussie rend 2 de carburant **[PROPOSÉ]**, sans remplir au-delà de 64 ; source affichée au Commandement, au refus de départ et au bilan (FR/EN) ; simulation de la ligne principale testée (sept sorties ratées payables, la huitième bloque) | Valeur non éprouvée en partie réelle |
 | Saut bloqué par l'infestation (P-2) | Blocage conservé ; raison et marche à suivre affichées à la carte galactique (FR/EN) | Pas de mission dédiée ; clôture de la chaîne non rejouée de bout en bout |
 | Ordre des actes (P-3) | Acte I recommandé avant l'Acte II ; QZ-18 non verrouillé | Ouverture du conseil avant C4 et de l'Interlude avant C3 inchangée |
 | Interlude (P-4) | Crise liée au pont 2, menaces en attente nommées au relevé du hub | Autres crises du hub inchangées |
@@ -757,3 +776,180 @@ Détail : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-
 | Petits défauts du parcours | Texte de l'objectif P-2 unifié, groupe de commandes du pupitre réellement masqué, conflit de profil affiché, boutons du verdict QZ-17 distincts | R1 (anciennes sauvegardes), Q4 (arme affichée au plan) |
 
 Vérifié dans Chromium sur le lanceur de développement (stockage isolé) : objectif et étoile de fin de prologue, ligne des sources au Commandement, panneau de saut, plaque et achat de l'Ithaca 37, réglage et bouton de pompe, pompe manuelle en mission (QZ-17), crise de l'Interlude selon le pont. Injections déclarées dans le rapport de livraison.
+
+## Tour 4 des décisions et passe de réglage du stand de tir (23 novembre 2026)
+
+Détail : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « tour 4 ») et `docs/development/STAND_DE_TIR_REGLAGES_V188.md`.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| Décisions du tour 4 | Consignées ; les questions correspondantes sont annotées comme décidées | Armes restantes de la franchise et tir secondaire : lot parallèle |
+| Carburant | Retour de 2 par mission réussie **[PROPOSÉ]**, plafonné à 64 | Non éprouvé en partie réelle |
+| Page de développement | Nom par défaut `dev-pages` ; l'adresse s'écrit en minuscules | `/Dev-Pages/` n'est pas servi : aucune redirection, faute de déploiement pour la vérifier (Q-012-4) |
+| Stand de tir | Panne intermittente du QA expliquée et corrigée (tir automatique conservé à la relance) ; cessez-le-feu de l'escouade ; script de mesure `scripts/qa-range-measure-v188.mjs` | — |
+| Réglage des armes | 219 armes mesurées (cadence, DPS, temps pour tuer un guerrier, rechargement, dispersion) ; plombs contre le blindage corrigés ; 27 valeurs **[PROPOSÉ]** avec mesures avant/après | Finitions générées non relues (Q-RT-1) ; une seule cible et une seule distance ; recul non relevé pour les armes 194 à 235 (pas de pose d'arme tenue) |
+| Ordres d'escouade | Mesurés (suivre, tenir, avancer, se regrouper, formations, doctrines) | Trois comportements à revoir, non modifiés (Q-RT-4) |
+
+Rien n'est déclaré « 1:1 » ; les valeurs réglées sont des réglages de jeu, pas des caractéristiques de la franchise.
+## Voyage interstellaire et carte du ciel (2026-11-23, spec 015)
+
+Détail : `specs/015-voyage-interstellaire/` ; bible §13.8 ; tests `scripts/verify-voyage-v188.mjs` (`test:voyage:v188`), `scripts/verify-landing-sites-v188.mjs` et `scripts/verify-voyage-decisions-v188.mjs` (décisions du 2026-11-28) ; QA Chromium `scripts/qa-voyage-v188.mjs` et `scripts/qa-voyage-decisions-v188.mjs`.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| Positions et distances | Table séparée : 65 mondes, 30 systèmes, 11 secteurs, en années-lumière ; catalogue inchangé | Positions **[PROPOSÉ]** sauf la distance Sol – Zeta II Reticuli |
+| Durée et carburant | Selon la distance ; une seule fonction de coût ; affichés avant le départ avec le réservoir restant | Tarifs **[PROPOSÉ]** à régler avec le carburant rendu par mission |
+| Routes | Saut libre, couloirs et escales, portée du réservoir, deux zones fermées ; raison et marche à suivre pour chaque refus | Zones fermées **[PROPOSÉ]** |
+| Carte | Carte des secteurs zoomable (clavier, souris, toucher), vue rapprochée du système ; téléphone (2026-11-28) : même carte, pincer et glisser, fiche en bas d'écran | **Art en substituts Canvas** |
+| Repères | Six fiches d'archive sourcées, non visitables | Thedus **[À VÉRIFIER]** |
+| Séquence de saut | Complète, courte, réveil ; passable ; réglage | **Art en substituts Canvas** |
+| Réveils en route | Six événements, tirage déterministe, jamais bloquants ; passager clandestin (2026-11-28) : PNJ à bord avec une quête, ou débarqué puis message au trajet suivant | Mise en scène de l'alerte de pont ; **passager dessiné en primitives** |
+| Temps | Résumé des mondes, journal daté, vivres, vieillissement (trois répliques) | Contrats non simulés ; simulation plafonnée à 30 jours par saut |
+| Arrivée | Rapport de veille, vue orbitale, monde en orbite derrière le titre ; sites d'atterrissage (2026-11-28) : deux par gabarit, lus au lancement (point d'arrivée, distance, premier contact), 483 missions sur 527 dont C1 et C3 | Un seul site pour C2, C4, S1-S4, les niveaux dédiés des arcs 2-3 des Reines et QZ-17 (raisons consignées) ; pas de troisième site |
+| Accès et caisson | Table de navigation sur la passerelle, caisson en baie cryogénique, raccourci du Commandement ; le sprite du hub se couche dans la capsule et s'en relève | Pose par rotation du sprite : aucune planche « allongé » dessinée |
+| Sauvegardes | Champ additif, reprise à chaque étape, ancien compte à rebours conservé ; `landingSites` et `stowaway` additifs | — |
+| Départ d'une partie neuve | 2026-11-28 : en orbite au-dessus de Cocyte ; anciennes sauvegardes inchangées | — |
+
+## Combat de la campagne, lots A et B (2026-11-28)
+
+Détail : bible §56.21 ; défauts appliqués et questions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-28). Valeurs **[PROPOSÉ]**.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| Directeur de tension | Phases écrites de C1-C4, S1-S4, convoi de l'Acte III et tenue de l'Acte IV rythmées par le registre (0,5 / 0,8 / 1,2) ; pics et embuscades écrits inchangés | Chapitres QZ-17, QZ-18, C-12, Cocon noir : rencontres écrites (décision du 2026-11-14) |
+| Ressources du registre | Horreur −30 % trouvé (−15 % en Histoire), Action +20 % et ravitaillement par checkpoint ; affiché au panneau d'objectif | Mesure en test de jeu |
+| Difficulté à la carte | Bornes 50-150 %, option sans fausses alertes, alertes étendues aux vagues et phases écrites | — |
+| Faux échos | Portés par une ventilation, une porte ou une machine du niveau | — |
+| Castes | Guerrier (meute), cracheur sans contrat propre (ligne de tir), porteur (facehuggers réels), drone à la lampe ; drones au plafond dans l'Acte I ; `packBehavior` lu | Praetorian, Boiler, Crusher, chestburster ; **art non livré** de la portée du porteur (placeholder Canvas `caste-carrier-brood-v188`) |
+| Escouade | Ordres ouverts dans l'Acte I ; vérifiés accessibles dans C1-C4, S1-S4 et les deux missions à pied de l'Acte V | Entrées arrière et horde hors des chapitres `special-*` (CB-1) ; alliés armés de S4 (Q-S9-7) |
+| Règles de mission | `colony-a-abri` sans arme lourde (M41A remis, annoncé) ; convalescence des blessures graves appliquée ; trois rôdeurs au plus en cale | — |
+| Origines | 02 sur la vraie jauge de panique de C3 ; 13 rayon −30 % ; 14 et 15 par adaptation (pas de casier ni de réparation du M577 en mission) | CB-5 |
+
+Rien n'est déclaré « 1:1 » : sources citées et adaptations séparées dans le module `src/caste-behaviors-v188.js` et au §56.21. Hors lot : siège de C5, chasse de l'Interlude, missions validées du §5.9-§5.10 (lot C).
+## Combat de la campagne, lot C : sièges et missions (2026-11-28)
+
+Détail : bible §56.22 ; défauts appliqués et questions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « lot C » du 2026-11-28). Valeurs **[PROPOSÉ]**. Art : primitives Canvas nommées, aucune image produite ; un emplacement en primitive n'est pas un art terminé.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| C5 « La nuit des murs » (`act5-port-walls`) | Siège joué : mur reconstruit à la porte est, brèche nord, intégrité griffée / réparée, sentinelles portables V86 posées par le joueur (nombre selon les Murs et sas et Sanaa), bandes, réparation, pivot, fusées éclairantes, abri et pertes, vagues rythmées par le directeur de tension, tentative de récupération jouée (ligne « Tenir » + créature capturée) ; issue additive `act5.siegeV188` lue par l'appel, la fin et l'épilogue | Art du mur, de la brèche, de la caisse, du coffre de fusées, de la liaison ; voix ; mesure en test de jeu. Bonus de lancement des murs et +120 de Sanaa au siège **retirés** (LC-1, 2026-11-28) |
+| Évacuation (`act5-evacuation`) | Trois colonnes escortées, arrêt devant une créature, embarquement suspendu si la zone est menacée, pertes comptées, état lisible ; issue dans `siegeV188` | Art de la navette et de la zone. Pertes retirées de l'appel **et de la population** de Port-Méridien (LC-2, 2026-11-28) |
+| Traque de l'Interlude (pont 2) | Coupure de courant, routage lumières / caméras / cloisons, caméras par salle, soudure des cloisons (2 au plus) qui cèdent sous les griffes, cloisons alimentées, acide persistant | Soudures et routage **sauvegardés** dans la crise du hub (LC-4, 2026-11-28) ; acide de session ; pont 3 sans ces systèmes ; art du tableau et des cordons de soudure |
+| Mission ajoutée `story-quai-nord` | Couche jouable et testée (bruit du générateur qui attire les drones, chambre froide, 0-4 survivants, issue additive lue par l'appel) | **Admise au catalogue** après Fiorina par le lien revu `scripts/audit-campaigns-after-fiorina-v188.mjs` (LC-3, 2026-11-28) : verrou, liste, lancement, issue ; décor, CIN-21 |
+| Autres missions du §5.9-§5.10 | **Construites en [PARTIEL] le 2026-11-28** (couche `src/added-missions-runtime-v188.js`, bible §56.23) : `story-route-depot` (fossé ou patrouille), `story-moyeu` (gravité variable propre à la mission), `story-recuperation` (observation sans être vu), les huit annexes ; admises au catalogue (LC-3) | Issues enregistrées mais pas encore lues (départ de l'Acte IV, S4, conseil de guerre, casier d'Echo-8, Grue, sécurité) ; décors, PNJ, commandos, CIN-21/50/59/73 ; checkpoints de phase dans le lanceur |
+| Petits points | Fusées éclairantes (dans C5) | Perche de capture, capteurs sismiques, scanner de contamination : **effets propres** (LC-5, 2026-11-28, `src/field-equipment-v188.js`), marqueurs en primitives ; récupérateurs de S4 : ne tirent pas (décision du propriétaire), inchangé |
+
+Vérifications : `scripts/verify-colony-siege-v188.mjs`, `scripts/verify-interlude-hunt-v188.mjs`, `scripts/verify-story-quai-nord-v188.mjs` ; QA Chromium `scripts/qa-campaign-sieges-v188.mjs` (lanceur de développement, entrées `colony-c5-recovery`, `main-act5-evacuation`, `main-interlude-alert`).
+
+## Décisions du propriétaire du 2026-11-28 : classes de missions, catalogue après Fiorina, lot C, missions du §5.9-§5.10
+
+Détail : bible §21.2 (règle 5), §21.4, §56.23 ; classement : `docs/development/MISSION_CLASSES_V188.md` ; défauts et questions : `QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-28). Valeurs **[PROPOSÉ]**.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| A · Archives MIRE / annexes | Classe dérivée pour les 539 campagnes : 2 archives MIRE fidèles (Fiorina, Nostromo), 212 héritages, 10 préquelles, 206 anciennes archives originales devenues annexes, 109 campagnes sans lien franchise ; récompense unique d'archive (+300 crédits, +6 recherche, fiche) ; plus de conséquence de monde, de chantier ni de quête depuis une archive ; filtre et étiquettes | Pas d'emplacement de sauvegarde séparé en code ; noms générés « Adaptation MIRE » gardés (MC-1) ; déblocage non construit (MC-2) ; chaînes §22 et archives §26 non construites |
+| B · LC-3 | Lien revu `scripts/audit-campaigns-after-fiorina-v188.mjs` ; reçu Fiorina inchangé ; 12 campagnes admises après Fiorina | Toute nouvelle campagne demande sa ligne revue |
+| C · LC-1, LC-2, LC-4, LC-5 | Voir le tableau du lot C ci-dessus (mis à jour) | Mesure en test de jeu |
+| D · missions du §5.9-§5.10 | Onze missions jouables en [PARTIEL] | Voir la ligne « Autres missions » ci-dessus |
+
+Vérifications : suites `verify-mission-classes-v188.mjs`, `verify-campaigns-after-fiorina-v188.mjs`, `verify-lot-c-decisions-v188.mjs`, `verify-added-missions-v188.mjs` ; parcours Chromium `scripts/qa-owner-decisions-20261128-v188.mjs` (lanceur de développement, touches réelles).
+
+## Décisions du propriétaire du 2026-11-29 : suites des missions ajoutées, noms des annexes, secondes entrées
+
+Détail : bible §56.24 ; décisions : `QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-29). Valeurs **[PROPOSÉ]**. Aucune image produite.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| MD-1 · issues des onze missions ajoutées et du *Quai nord* | Douze suites lues dans les enregistrements existants (aucun champ nouveau) et annoncées : Acte IV (sortie repérée à moitié faite), S4 (vanne de jonction ouverte), conseil (+3 s au pont, +20 blindage, Vega dès 50), casier ECHO-8 (effets de Kessler dessinés en primitives, note), marché de Grue (stock), sécurité de la station (+10), briefing du *Converti*, témoignage de Wren (page arrachée), front d'Asphodèle (Ivarsson), population (*Quai nord*) ; panneau « SUITES DES MISSIONS » au Commandement | Scène de classe dessinée au hub de Port-Méridien ; CASSIUS pendant la montée du *Moyeu* ; MD-4, MD-5 |
+| MC-1 · noms des 206 annexes | Couche d'affichage par identifiant (lieu, type, époque), FR/EN, 206 noms uniques, échantillon relu | Échos `pair-NNN-frontier` (MC-1b) |
+| V-7b · secondes entrées | S4 (sas de service arrière, collier d'arrimage) et 2.1 (plate-forme d'envol, volet est) | QZ-17 (V-7d), 3.1 et S2 (V-7e) ; troisième site (V-7c) |
+
+Vérifications : `scripts/verify-added-outcomes-v188.mjs`, `scripts/verify-annex-names-v188.mjs`, `scripts/verify-second-entries-v188.mjs`, `scripts/verify-landing-sites-v188.mjs` (mise à jour) ; parcours Chromium `scripts/qa-aftermath-entries-v188.mjs` (lanceur de développement, entrées `main-aftermath-*`, `voyage-landing-s4`, `voyage-landing-relais`, touches réelles).
+
+## Mouvement du corps du joueur (2026-11-28)
+
+Détail : `docs/development/PLAYER_MOTION_V188.md`. Décisions du propriétaire du 2026-11-28 (Q-M1 B, Q-M2 B, Q-M3 A, Q-M4 B derrière un interrupteur) appliquées ; Q-M5 (C) et Q-M6 (B) appliquées le même jour (§ 12) ; questions ouvertes Q-M7 et Q-M8 dans `QUESTIONS_PROPRIETAIRE_V188.md`.
+
+| Élément | État | Reste à faire |
+| --- | --- | --- |
+| Bottes | Attaque du talon et lever du talon autour d'un contact fixe, vitesse angulaire bornée | — |
+| Colonne, épaules, tête, sac | Inclinaison, contre-rotation, tête stabilisée, sac en retard : **présentation seule**, cadre de l'arme inchangé | Amplitude à valider (Q-M3) |
+| Bras à mains vides (hub) | Balancement opposé aux jambes, selon la vitesse, coude plié | — |
+| Repos | Respiration du torse, plus forte après l'effort | Reste sous le pixel aux épaules |
+| Saut | **Torse droit en l'air (Q-M1)** : tir en saut à la hauteur du sol (environ 20 px plus haut qu'avec l'ancien torse abaissé). Avec élan : jambes en foulée, réglées pour la hanche plus haute ; appel et réception en 0,10 s (bottes dessinées) | Image de torse en l'air dédiée non produite |
+| Accroupi, tir, coup reçu | **Transition de 0,10 s [PROPOSÉ] (Q-M2)** : état et entrée immédiats, torse, bassin et arme recalés progressivement ; le tir part de la bouche dessinée | Durée à confirmer en jeu |
+| Échelles, conduits, capsules, tenue HADAL, costumes dédiés | Inchangés | Non couverts |
+| Coéquipiers | **Recrues V85 et les 16 coéquipiers nommés sur le rig modulaire** ; nommés à leur ressemblance en primitives Canvas (tête, torse, bras, jambes) derrière 64 emplacements nommés ; tirs depuis la bouche dessinée (Q-M6, garde d'obstacle) ; interrupteur Options (activé par défaut) et panneau DEV ; coupé = ancien rendu identique et ancienne origine des tirs | **Art définitif des 64 emplacements non produit** (placeholders, pas « fait ») ; smartgun de Sanaa (Q-M7) ; pistolet à une main (Q-M8) ; PNJ du hub ; coût mesuré ≈ 0,35 ms par coéquipier et par image |
+| PNJ, ennemis humains | Inchangés (atlas d'images) | PNJ : étape suivante (même interrupteur) ; ennemis humains hors champ |
+| Mouvement réduit | Retire tout le mouvement ajouté | — |
+
+Vérifié : suite Node `verify-player-motion-v188.mjs` (14 tests), capture Chromium sur le lanceur de développement (58 contrôles, stockage isolé, injections déclarées dans le script), planches complémentaires regardées (deux sens, tenue utilitaire, échelle, salle en profondeur du hub). Aucun gain de performance annoncé : +0,04 à +0,07 ms par opérateur et par image mesuré en Node selon la charge, non mesurable sur l'image complète.
+
+Décisions du 2026-11-28 vérifiées : `verify-player-posture-v188.mjs` (5 tests : accroupi/relevé, tir depuis le repos, saut, mouvement réduit, déterminisme), `verify-squad-motion-rig-v188.mjs` (5 tests : interrupteur, rig actif, équivalence de l'ancien rendu coupé, mouvement réduit, réglage Options), capture Chromium `scripts/qa-posture-squad-v188.mjs` (9 contrôles, lanceur de développement, escouade de recrues injectée). Temps d'image de la même scène (3 recrues) : médianes 28,1 ms avant, 26,9 ms après, écart inférieur au bruit ; dessin de l'escouade seule 0,06 → 1,07 ms.
+
+## Combat de la campagne, lot D : Acte I, quatre castes, finitions d'armes (2026-11-28)
+
+Détail : bible §56.23 ; décisions et questions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « lot D ») ; armes : `docs/development/STAND_DE_TIR_REGLAGES_V188.md`. Valeurs **[PROPOSÉ]**. Aucune image produite.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| Acte I : entrées arrière et horde | Directeur de horde admis pour QZ-17 seul : vagues de 5 (Horreur ×0,5), rythmées par le directeur de tension, hors grâce, hors rayon de 900 px de l'insertion, hors cale, jamais pendant une scène écrite ; une patrouille écrite éveillée peut passer par la porte arrière ouverte (pont d'habitation) ; reprise : taille de vague sauvegardée et validée | Autres chapitres `special-*` inchangés ; horde absente d'une partie sur cinq (LD-4) ; mesure en partie réelle complète non faite |
+| Boiler | Giclée d'acide au contact (autres marines à 130 px) et à la mort ; cherche les groupes | Flaque d'acide, art de l'éclatement |
+| Praetorian | Garde de la Reine (laisse de 420 px), charge annoncée arrêtée par murs et portes, frappe sentinelles, pièges et barrières posés, griffe brèches de siège et soudures ×3 | Portes soudées de l'opération de survie V70 |
+| « Rampant » (lignées Lurker) | Plafond pour chacun, chute alignée et frappe à l'atterrissage, conduits V62, embuscade au sol | **Remplacé le 2026-11-29 (LD-1 → B)** : caste propre, voir la section suivante ; les Lurkers sont de nouveau embusqués |
+| « Chasseur » (lignées Stalker) | Évite le regard, recule, contourne par conduit, avance quand même après 6 s sans détour, fonce dans le dos, coup dans le dos ×1,3 | Pas de caste documentée de la franchise (LD-2) |
+| Corrections trouvées | Ennemi tombé du plafond reposé au sol (la couche des castes restait coupée) ; pas de caste sur un sol de dalles contiguës | — |
+| Finitions d'armes | Dérivées du modèle de base (+5 / +10 / +15 %) ; 283 armes remesurées ; plus aucune arme tenue au-dessus du M56 (trois finitions plafonnées) ; prix : 62 hausses, 42 baisses | Smartgun et ses finitions au-dessus du modèle (LD-3) ; prix (LD-5) ; une seule cible |
+
+Vérifications : `scripts/verify-combat-castes-v188.mjs`, `scripts/verify-combat-squad-v188.mjs`, `scripts/verify-dev-tools-v188.mjs` ; QA Chromium `scripts/qa-combat-campaign-v188.mjs <sortie> lot-d` (12/12 : stand de tir, Acte I) ; mesures `scripts/qa-range-measure-v188.mjs`.
+Décisions Q-M5/Q-M6 du 2026-11-28 vérifiées : `verify-squad-motion-rig-v188.mjs` (11 tests : en plus des précédents, nommés sur le rig avec leurs emplacements, équivalence de l'ancien rendu coupé pour les nommés, déterminisme et mouvement réduit des nommés, origine des tirs égale à la bouche dessinée à 1e-6 px pour nommés et recrues, mêmes dégâts ouvert/coupé, mur et rebord, pas de tir ami) ; capture Chromium `scripts/qa-squad-likeness-v188.mjs` (4 contrôles, 16 personnages, planches atlas/rig hors dépôt). Escouade complète de quatre nommés : médianes d'image 32,2 ms coupé, 30,7 ms ouvert (bruit) ; dessin de l'escouade 0,04 → 1,44 ms (0,35 ms par coéquipier).
+
+## Décisions du propriétaire du 2026-11-29 : défauts restants du parcours du 28 novembre
+
+Détail et questions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-29) ; reproduction : `docs/development/PLAYTHROUGH_V188_20261128.md`. Valeurs **[PROPOSÉ]**. Aucune image produite (console, disjoncteur, mur et bande coupée : primitives Canvas, emplacement `qz17-end-access`).
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| R1 personnages du récit | Jamais tués au combat (blessure grave, convalescence 3 jours appliquée) ; recrues mortelles ; mort du récit seulement par choix scénarisé (fonction prête) ; sauvegardes : morts au combat rendus blessés avec un message unique, morts scénarisées et inexpliquées gardées ; bouton de déploiement, Commandement et Echo-9 disent qui est prêt, en convalescence, disponible | Aucun choix scénarisé de mort n'est écrit ; question R1-a (compte « disponibles ») |
+| R2 arc de QZ-17 | Bande 96 px, sol sûr devant le sas extérieur, saut en course chronométré, disjoncteur 5 s lisible (voyant, décompte, son, sous-titre) | Art dédié du disjoncteur et de la bande coupée |
+| R3 fin de QZ-17 | Console de transit sur place (même registre que les Archives), HUD sans « EXTRACTION DISPONIBLE » avant le verdict, échelle `ship-e13` du côté verrouillé, cloison jusqu'au pont supérieur | Art dédié de la console et du mur ; QZ-17 complet non rejoué de bout en bout |
+| R4 panneau d'insertion | Boutons conservés entre deux pas de progression | — |
+| R5 crises à bord | Pont et salle enregistrés ; Interlude inchangé ; pont nommé dans le relevé | Numérotation « pont N » encore différente entre le Commandement (index + 1) et l'objectif de l'Interlude (pré-existant) |
+| R6 objectif du hub | Saut confirmé ou réveil en route en tête | — |
+| R8 voyage | Infestation ×0,5 pendant un trajet, bilan d'arrivée gardé | Équilibrage à confirmer en partie longue |
+| Touche 2 | Touches 1-9 du dock d'équipement | — |
+
+Vérifications : `scripts/verify-bugfix-owner-20261129-v188.mjs` (15 tests) ; tests mis à jour pour les décisions : `verify-run-options-v188.mjs` (le chef d'équipe mort est une recrue), `verify-campaign-story-v160.mjs` (le plan d'insertion est gardé entre deux pas). QA Chromium hors dépôt (entrées réelles, fixtures et injections déclarées dans le parcours) : QZ-17 16/16, Echo-9 8/8.
+## Décisions du propriétaire du 2026-11-29 : « Rampant », horde de l'Acte I, prix des finitions, Smartgun, pistolet (2026-11-29)
+
+Détail : bible §56.24 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-11-29). Valeurs **[PROPOSÉ]**. Aucune image produite : les deux nouveaux visuels sont des primitives Canvas derrière des emplacements nommés, **pas de l'art terminé**.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| « Rampant » (LD-1 → B) | Entrée de catalogue `enemy-572-crawler` (ajoutée à la fin, 572 entrées), identité du registre, règle de caste (plafond, chute, conduits), corps 60 × 59 (moitié du guerrier), fiche du bestiaire FR/EN, références citées ; admis dans les apparitions écrites de conduit / grotte / ruche des missions génériques et une créature sur cinq de la horde (missions génériques, Acte I) ; cible du stand de tir ; listes d'ennemis historiques inchangées | **Art définitif** (`enemy.crawler.body.v188`, placeholder Canvas) ; sons ; caste documentée correspondant au nom (LD-6) ; admission dans les chapitres colonie / station (LD-7) |
+| Lurkers | Règle « embusqué » d'avant le lot D partout, rencontres écrites de l'Acte I comprises | — |
+| Horde de l'Acte I (LD-4 → B) | Évènement toujours tiré dans QZ-17 (`alwaysV188`), tirage inchangé ailleurs ; ancienne sauvegarde de l'Acte I reprise avec son tirage | — |
+| Prix des finitions (LD-5 → B) | Prix du modèle de base + 10 / 20 / 30 % ; 106 hausses (+14 630 crédits) par rapport au lot D | Équilibrage en test de jeu |
+| Smartgun de Sanaa (Q-M7 → B) | M56 tenu à la hanche (joueur et rig), harnais et bras articulé en primitives Canvas (`weapon.m56-smartgun.harness.v188`) ; Sanaa le tient sur le rig | **Art définitif** du harnais ; viseur de tête (Q-M9) |
+| Pistolet à une main (Q-M8 → B) | Bras proche tendu, main libre au repos (joueur, BISHOP-9, Kwan, Orlov) | — |
+
+Vérifications : `scripts/verify-crawler-caste-v188.mjs` (8 tests), `scripts/verify-owner-decisions-20261129-v188.mjs` (6 tests), `scripts/verify-combat-castes-v188.mjs`, `scripts/verify-squad-motion-rig-v188.mjs`, `scripts/verify-player-posture-v188.mjs`, `scripts/verify-creature-scale-v188.mjs`, `scripts/verify-bioforge-admissions-v132.mjs` ; QA Chromium `scripts/qa-owner-decisions-20261129-v188.mjs` (lanceur de développement, touches réelles ; injections déclarées dans le script) ; planche de contact des prises (non versée au dépôt).
+
+## Décisions du propriétaire du 2026-11-29 (second tour) : arrivée de l'Acte IV, ordre écrit, échos, entrées arrière, Echo-9, « Rampant », viseur
+
+Détail : bible §56.25 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « second tour »). Valeurs **[PROPOSÉ]**. Aucune image produite : fossé, caniveau, panneau de forçage, tableau du quai arrière et viseur sont des primitives Canvas, **pas de l'art terminé**.
+
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| MD-4 arrivée de l'Acte IV | Fossé (caniveau, échelle, fossé dessinés) ou tête d'échelle industrielle selon l'approche ; zone sûre, grâce, checkpoint, reprise | Art du fossé ; Delta inchangé (question MD-4b) |
+| MD-5 ordre écrit | 8ᵉ pièce du dossier, manche de l'audience, seuil de Vega gardé | Relecture de la réplique de Halloran |
+| MC-1b noms des échos | 206 noms uniques, distincts des annexes | Relecture d'un échantillon à l'œil |
+| V-7d QZ-17 | Entrée par le quai arrière et le conduit de maintenance (forçage manuel), CIN-10 et tableau « à distance » | Variante de CIN-10 (question V-7d-b) ; QZ-17 complet non rejoué depuis l'arrière jusqu'au verdict |
+| V-7e 3.1 et S2 | Plateau (une membrane de moins, atterrissage bruyant) ; S2 par le sas arrière (disjoncteurs du côté arrière) | Parcours complet des deux missions par le nouveau site |
+| R1-a Echo-9 | « disponibles en réserve » | — |
+| LD-6 « Rampant » | Recherche faite, caste du projet marquée, Prowler cité | Art définitif |
+| LD-7 « Rampant » ambiant | C1-C4, S1-S4, sous le directeur de tension | Équilibrage (question LD-7b) |
+| Q-M9 viseur | Sanaa (mission), joueur (mission abaissé, hub relevé) | **Art définitif** ; Sanaa au hub (question Q-M9-b) |
+
+Vérifications : `scripts/verify-owner-decisions-20261129b-v188.mjs` (13 tests), test Q-M9 de `scripts/verify-squad-motion-rig-v188.mjs`, suites mises à jour (`verify-confrontation-v188`, `verify-story-dossier-v188`, `verify-act5-endings-v188`, `verify-landing-sites-v188`, `verify-second-entries-v188`, `verify-story-cinematics-v188`, `verify-crawler-caste-v188`) ; QA Chromium `scripts/qa-owner-decisions-20261129b-v188.mjs`.
+

@@ -8,6 +8,7 @@ import { VEHICLE_NATIVE_POSES_V122 } from './vehicle-native-visuals-v122.js';
 import { isEquipmentAdmittedV122 } from './equipment-release-v122.js';
 import { REVIEWED_EQUIPMENT_V121 } from './equipment-release-v121.js';
 import { resolveEnemyBehaviorV119 } from './enemy-behavior-registry-v119.js';
+import { CRAWLER_CATALOG_ENTRY_V188 } from './crawler-caste-v188.js';
 
 export const RELEASE = Object.freeze({
   name: 'ALIENS: TANTALUS FRONTIER',
@@ -234,6 +235,63 @@ const weaponSeeds = [
   ['Cryo Lance', 'cryo', 'Frontier'], ['Pathogen Containment Projector', 'chemical', 'Frontier']
 ];
 const weaponMarks = ['Standard', 'Field', 'Veteran', 'Prototype'];
+// V188 shooting-range tuning pass of 2026-11-23 (docs/development/STAND_DE_TIR_REGLAGES_V188.md). Every value is
+// [PROPOSÉ] gameplay tuning, never a franchise statistic; each entry answers a measurement of the dev range
+// (time-to-kill on `enemy-005-warrior`, damage per second) and is listed with its before/after in the report.
+// Ids, names and every other field are unchanged; nothing is stored in a save.
+const rocketTuningV188 = (slug, number, damage) => [number, number + 40, number + 80, number + 120].map((n, mark) =>
+  [`weapon-${String(n).padStart(3, '0')}-${slug}${['', '-field', '-veteran', '-prototype'][mark]}`, Object.freeze({ damage })]);
+export const WEAPON_RANGE_TUNING_V188 = Object.freeze(Object.fromEntries([
+  // One rocket per tube (owner decision A2): a rocket now kills a warrior; the finishes take the damage of their base.
+  ...rocketTuningV188('m6b-rocket-launcher', 10, 150), ...rocketTuningV188('m83-sadar', 11, 165), ...rocketTuningV188('m5-rpg', 12, 180),
+  // Could not kill a warrior, or took more than 5 s: per-hit damage under the flat armour share, or two charges per reload.
+  ['weapon-152-type-99-incinerator', Object.freeze({ damage: 28 })], ['weapon-150-l59-minigun', Object.freeze({ damage: 22 })],
+  ['weapon-235-m-90-minigun', Object.freeze({ damage: 20 })], ['weapon-036-ripper-acid-projector', Object.freeze({ damage: 60 })],
+  ['weapon-031-fire-axe', Object.freeze({ damage: 46 })],
+  // Pump and automatic shotguns still above 5 s once a shell's pellets share the armour deduction: four to six shells per warrior.
+  ['weapon-194-hicks-ithaca-37-shotgun', Object.freeze({ damage: 56 })], ['weapon-195-sevastopol-pump-shotgun', Object.freeze({ damage: 54 })],
+  ['weapon-206-vriess-collapsible-shotgun', Object.freeze({ damage: 54 })], ['weapon-214-covenant-remington-870-short', Object.freeze({ damage: 55 })],
+  ['weapon-148-type-76-auto-shotgun', Object.freeze({ damage: 40 })], ['weapon-167-dkt-59-misha', Object.freeze({ damage: 44 })],
+  // Above the M56 smartgun (the ceiling kept for a hand weapon): brought under it.
+  ['weapon-008-m39-submachine-gun', Object.freeze({ damage: 30 })], ['weapon-009-m42a-scope-rifle', Object.freeze({ fireRate: 2 })],
+  ['weapon-017-f44aa-pulse-rifle', Object.freeze({ damage: 30 })], ['weapon-039-cryo-lance', Object.freeze({ fireRate: 4 })]
+]));
+const rangeTunedV188 = weapon => {
+  const tuning = WEAPON_RANGE_TUNING_V188[weapon.id];
+  if (!tuning) return weapon;
+  const tuned = { ...weapon, ...tuning };
+  return Object.isFrozen(weapon) ? Object.freeze(tuned) : tuned;
+};
+// V188 — finishes derived from their base model (owner decision of 2026-11-28, answer to Q-RT-1) [PROPOSÉ]. Until this
+// pass a Field, Veteran or Prototype finish had generated statistics unrelated to its base (M41A — Field: 389 of
+// sustained DPS for 85 on the base). A finish now takes every combat statistic of its base model, after the range
+// tuning above (cadence, capacity, reload, penetration), and its damage is the base damage + 5 / 10 / 15 %. Ids, names,
+// rarity and every other field are unchanged; nothing is stored in a save; the armoury price follows (src/save.js).
+// Owner rule: the M56 smartgun stays the ceiling of hand-held weapons. Only the heavy weapons, launchers and
+// flamethrowers (WEAPON_CEILING_EXEMPT_V188) may exceed it; a hand-held finish whose measured damage per second would
+// cross it is capped (WEAPON_FINISH_CEILING_CAP_V188, measured on the dev range, docs/development/STAND_DE_TIR_REGLAGES_V188.md).
+export const WEAPON_FINISH_BONUS_V188 = Object.freeze({ Field: .05, Veteran: .1, Prototype: .15 });
+// LD-5 (owner decision of 2026-11-29) [PROPOSÉ]: the armoury price of a finish is the price of its base model
+// (src/save.js getProcurementQuote, same rule and rarity of the base) + 10 / 20 / 30 %, not a price of its own statistics.
+export const WEAPON_FINISH_PRICE_BONUS_V188 = Object.freeze({ Field: .1, Veteran: .2, Prototype: .3 });
+export const WEAPON_CEILING_ID_V188 = 'weapon-005-m56-smartgun';
+export const WEAPON_CEILING_EXEMPT_V188 = weapon => ['smart', 'flame', 'explosive', 'sentry'].includes(weapon?.family)
+  || /smart ?gun|minigun|autocannon|heavy (?:pulse|assault)|incinerator|flamethrower|launcher|sadar|rpg|plasma discharger/i.test(String(weapon?.name || ''));
+/** Damage caps of the hand-held finishes that would otherwise exceed the M56 smartgun (measured). */
+export const WEAPON_FINISH_CEILING_CAP_V188 = Object.freeze({
+  // Derived 79 / 74 / 35 measured 271.4 / 262.7 / 263.6 of sustained DPS against 261.2 for the M56 in the same pass.
+  'weapon-114-sonic-harpoon-veteran': 74, 'weapon-119-cryo-lance-veteran': 71, 'weapon-137-f44aa-pulse-rifle-prototype': 33
+});
+const finishDerivedV188 = (weapon, index, catalogue) => {
+  const bonus = index >= 40 && index < 146 ? WEAPON_FINISH_BONUS_V188[weapon.mark] : undefined;
+  if (!Number.isFinite(bonus)) return weapon;
+  const base = catalogue[index % 40];
+  const derived = Math.round(base.damage * (1 + bonus)), cap = WEAPON_FINISH_CEILING_CAP_V188[weapon.id];
+  const finished = { ...weapon, damage: Number.isFinite(cap) ? Math.min(derived, cap) : derived, fireRate: base.fireRate, magazine: base.magazine,
+    reload: base.reload, penetration: base.penetration,
+    finishV188: Object.freeze({ baseId: base.id, bonus, capped: Number.isFinite(cap) && cap < derived }) };
+  return Object.isFrozen(weapon) ? Object.freeze(finished) : finished;
+};
 // Append sourced additions after the historical range; do not renumber saves.
 export const WEAPONS = Object.freeze([...Array.from({ length: 146 }, (_, index) => {
   const seed = weaponSeeds[index % weaponSeeds.length];
@@ -257,7 +315,7 @@ export const WEAPONS = Object.freeze([...Array.from({ length: 146 }, (_, index) 
 }), ...WEAPONS_ADDITIONS_V116, ...ADMITTED_WEAPON_ADDITIONS_V121, ...ADMITTED_WEAPON_ADDITIONS_V122,
   // V188 (spec 014): franchise additions without a native plaque, sold behind a provisional drawn plaque since
   // the owner decision of 2026-11-23 (`admissionV188`, weapon-provisional-plaque-v188.js).
-  ...WEAPON_CATALOG_ADDITIONS_V188]);
+  ...WEAPON_CATALOG_ADDITIONS_V188].map(rangeTunedV188).map(finishDerivedV188));
 
 const equipmentSeeds = [
   'Motion Tracker', 'Access Tuner', 'Maintenance Jack', 'Cutting Torch', 'Flashlight', 'Medkit',
@@ -415,7 +473,11 @@ export const ENEMY_HYBRIDS_V64 = Object.freeze([
   })
 ]);
 
-export const ENEMIES = Object.freeze([...GENERATED_ENEMIES_V50, ...ENEMY_HYBRIDS_V64].map(entry => {
+// V188 (owner decision LD-1 of 2026-11-29): the « Rampant » (Crawler) caste, appended after the historical 571
+// entries; ids and order unchanged. Kept out of the weighted encounter selection (`encounterAdmissionV188`).
+export const ENEMY_CATALOG_ADDITIONS_V188 = Object.freeze([CRAWLER_CATALOG_ENTRY_V188].map(entry => Object.freeze({ ...entry,
+  behavior: resolveEnemyBehaviorV119(entry).runtimeBehavior })));
+export const ENEMIES = Object.freeze([...GENERATED_ENEMIES_V50, ...ENEMY_HYBRIDS_V64, ...ENEMY_CATALOG_ADDITIONS_V188].map(entry => {
   const behaviorProfileV119 = resolveEnemyBehaviorV119(entry);
   return Object.freeze({ ...entry, behaviorProfileV119, behaviorStatus: behaviorProfileV119.behaviorStatus,
     aiProfile: behaviorProfileV119.aiProfile });
@@ -598,7 +660,7 @@ export const CONTENT_TARGETS = Object.freeze({
   campaigns: 436,
   weapons: 146 + WEAPONS_ADDITIONS_V116.length + ADMITTED_WEAPON_ADDITIONS_V121.length + ADMITTED_WEAPON_ADDITIONS_V122.length + WEAPON_CATALOG_ADDITIONS_V188.length,
   equipment: 106,
-  enemies: 571,
+  enemies: 571 + ENEMY_CATALOG_ADDITIONS_V188.length, // + the V188 « Rampant » caste (LD-1)
   vehicles: VEHICLES.length,
   apexDossiers: 244,
   neuroXenoProfiles: 234,

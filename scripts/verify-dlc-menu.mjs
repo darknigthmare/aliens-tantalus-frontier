@@ -137,7 +137,7 @@ function hostLaunchFixture({ fail = false, unload = false, initialContext = null
   const aliensBody = appSource.match(/onAliens1986: \(\) => \{([\s\S]*?)\n  \},/)?.[1];
   assert.ok(body && aliensBody, 'production shared launcher and Aliens title callback are present');
   assert.match(appSource, /onLaunch: launchDlcExpedition\b/, 'AVP uses the shared launcher');
-  const calls = [], context = { standaloneContext: initialContext, failNavigation: fail,
+  const calls = [], context = { standaloneContext: initialContext, leavingForEarthV12: false, failNavigation: fail,
     hubEngine: { stop: commit => calls.push(['hub', commit]) }, engine: { stop: () => calls.push(['engine']) },
     bioforgeRuntimeV80: { stop: options => calls.push(['bioforge', options]) }, xenoTrialsUiV96: { close: () => calls.push(['trials']) },
     currentLanguageV185: () => 'fr', disposePlayerAppearancePreviewV126: () => calls.push(['preview']),
@@ -169,7 +169,7 @@ test('failed host navigation restores its context and menu audio', () => {
   }
 });
 test('real unload handler skips native autosave when leaving for the expedition', () => {
-  const calls = [], context = { standaloneContext: 'dlc', disposePlayerAppearancePreviewV126: () => calls.push('preview'), audio: { dispose: () => calls.push('audio') } };
+  const calls = [], context = { standaloneContext: 'dlc', leavingForEarthV12: false, disposePlayerAppearancePreviewV126: () => calls.push('preview'), audio: { dispose: () => calls.push('audio') } };
   Object.defineProperty(context, 'saveSystem', { get() { throw new Error('Native save must not be accessed.'); } });
   runInNewContext(`(() => {${unloadBody()}\n})()`, context); assert.deepEqual(calls, ['preview', 'audio']);
 });

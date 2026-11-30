@@ -14,6 +14,13 @@ export const SQUAD_DOCTRINES_V132 = Object.freeze([
   { id: 'support', label: 'Secours et couverture' }, { id: 'discreet', label: 'Discipline de feu' },
   { id: 'defensive', label: 'Défense et repli' }
 ]);
+/** V188 (bible §1.3 rule 6, §9.1): story chapters that deploy an AI squad also get its orders. Act I (QZ-17) is the
+ * only `special-*` chapter with marines at Echo-9's side; QZ-18, C-12 and the Black Cocoon are solo by their sheet,
+ * the Act III convoy is a vehicle scene. Since the owner decision of 2026-11-28, Act I also receives the rear entries
+ * and the horde director, under the rules of STORY_PRESSURE_V188 (horde-director-v132.js); the other story chapters
+ * keep their written encounters and positions (owner decision of 2026-11-14, bible §56.4 insertion safe zone). */
+export const SQUAD_STORY_CHAPTERS_V188 = Object.freeze(['special-narrative-qz17']);
+export const squadStoryChapterV188 = id => SQUAD_STORY_CHAPTERS_V188.includes(String(id || ''));
 const list = value => Array.isArray(value) ? value : [];
 const clone = value => structuredClone(value);
 const finite = value => typeof value === 'number' && Number.isFinite(value);
@@ -37,8 +44,8 @@ const refusal = reason => ({ applied: false, reason, message: squadCommandReason
 const normalMission = options => options.missionLevel?.schemaVersion === 52 && options.missionLevel?.validation?.valid === true
   && list(options.crew).filter(member => member.status === 'active').length >= (options.playerIdentityV84?.id === 'player-echo9' ? 1 : 2)
   && list(options.crew).some(member => member.status === 'active' && human(member)) && options.squadDoctrineV132 !== false && !options.qaMode && !options.editorProject
-  && !options.neuroMode && !options.neuroProfile && !options.campaign?.specialOperationId
-  && !String(options.campaign?.id || '').startsWith('special-');
+  && !options.neuroMode && !options.neuroProfile && (squadStoryChapterV188(options.campaign?.id)
+    || !options.campaign?.specialOperationId && !String(options.campaign?.id || '').startsWith('special-'));
 const identity = options => JSON.stringify([options.world?.id || '', options.campaign?.id || '',
   Number(options.seed) || Number(options.levelSeed?.seed) || 0, options.missionLevel?.signature || '']);
 const defaults = (token, roster) => ({ schema: 132, token, roster, selectedTeam: 'all',

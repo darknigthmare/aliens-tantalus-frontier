@@ -68,6 +68,17 @@ export function stationS2PlacesV188(engine) {
   });
 }
 
+/** S2 by the aft outer airlock (owner decision V-7e of 2026-11-29): the three sector breakers of the aft side, one per
+ * deck as at the bow, under the same save keys (`dock` = aft deck low, `ring` = habitation mid, `hull` = control deck
+ * top), each on a real floor clear of the template's ladders (e13 by the aft bulkhead, e18, e21). [PROPOSÉ] offsets. */
+export function stationS2RearPlacesV188(places) {
+  const { x, decks } = places;
+  return Object.freeze({ ...places, rearV188: true,
+    breakers: Object.freeze([Object.freeze({ id: 'dock', x: x.aftLow + 120, y: decks.low, rearV188: 'aft-deck' }),
+      Object.freeze({ id: 'ring', x: x.crew + 140, y: decks.mid, rearV188: 'habitation' }),
+      Object.freeze({ id: 'hull', x: x.bridge + 140, y: decks.top, rearV188: 'control-deck' })]) });
+}
+
 /** S3 « Les ponts scellés »: airlock 3 → transit laboratory (cradles, eggs, log) → power routing → aft escape. */
 export function stationS3PlacesV188(engine) {
   const s = stationPlacesV188(engine), { x, decks } = s;

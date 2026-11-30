@@ -6,6 +6,9 @@
 import { currentLanguageV185 } from './i18n-v185.js';
 import { normalizeAct5V188 } from './story-act5-state-v188.js';
 import { normalizeConfrontationsV188 } from './confrontation-state-v188.js';
+import { normalizeStoryQuaiNordV188 } from './story-quai-nord-state-v188.js';
+import { normalizeMireArchivesV188 } from './mission-classes-v188.js';
+import { normalizeAddedMissionsV188 } from './added-missions-v188.js';
 
 export const STORY_RELAY_CAMPAIGN_ID_V188 = 'special-archive-relay';
 export const STORY_ACT_ONE_CAMPAIGN_ID_V188 = 'special-narrative-qz17';
@@ -53,6 +56,15 @@ export function normalizeStoryCampaignV188(raw) {
   const act5 = normalizeAct5V188(raw.act5);
   if (act5) base.act5 = act5;
   // No-shooting audiences (spec 010): additive, present only once an audience has started.
+  // « Le quai nord » (V188 campaign combat lot C): additive, present only once the mission succeeded.
+  const quaiNord = normalizeStoryQuaiNordV188(raw.quaiNordV188);
+  if (quaiNord) base.quaiNordV188 = quaiNord;
+  // Faithful MIRE archives already paid to the campaign (owner decision A, 2026-11-28): additive.
+  const mireArchives = normalizeMireArchivesV188(raw.mireArchivesV188);
+  if (mireArchives) base.mireArchivesV188 = mireArchives;
+  // The other missions of §5.9-§5.10: additive, one record per first success.
+  const addedMissions = normalizeAddedMissionsV188(raw.addedMissionsV188);
+  if (addedMissions) base.addedMissionsV188 = addedMissions;
   const confrontations = normalizeConfrontationsV188(raw.confrontationsV188);
   if (confrontations) base.confrontationsV188 = confrontations;
   return base;
@@ -133,6 +145,12 @@ export function deriveStoryCampaignV188(save, { language = null } = {}) {
 // all four opens Act V « Non viable » (story-act5-v188.js, spec 006); the
 // briefing table keeps the ending theme from that threshold on.
 export const STORY_ENDING_CHAPTERS_V188 = Object.freeze(['special-archive-relay', 'special-apc-convoy', 'special-c12-horde', 'special-black-cocoon']);
+/** A main-line chapter (Acts I-IV) already completed: a plan left on it no longer stands for the next step
+ * (playthrough 2026-11-28: the Command hero button relaunched a finished QZ-17 instead of QZ-18). */
+export function storyChapterDoneV188(save, campaignId) {
+  const completed = Array.isArray(save?.galaxy?.completedCampaignIds) ? save.galaxy.completedCampaignIds : [];
+  return [STORY_ACT_ONE_CAMPAIGN_ID_V188, ...STORY_ENDING_CHAPTERS_V188].includes(campaignId) && completed.includes(campaignId);
+}
 export function storyEndingReachedV188(save) {
   const completed = Array.isArray(save?.galaxy?.completedCampaignIds) ? save.galaxy.completedCampaignIds : [];
   return STORY_ENDING_CHAPTERS_V188.every(id => completed.includes(id));

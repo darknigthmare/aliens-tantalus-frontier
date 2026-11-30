@@ -13,6 +13,7 @@ import { getPlayerCostumeTorsoV165, getPlayerCostumeArmsV165,
 import { PLAYER_HUMAN_PROPORTIONS_V160, PLAYER_MODULAR_SOURCE_ANCHORS_V160 } from './player-human-proportions-v160.js';
 import { HADAL_PLAYER_ART_V188, HADAL_PLAYER_PARTS_V188, HADAL_PLAYER_RENDER_SLOTS_V188,
   hadalPlayerArtReadyV188 } from './hadal-player-art-v188.js';
+import { presentPlayerMotionBodyV188, playerEmptyHandSwingV188 } from './player-motion-v188.js';
 
 const freeze = value => {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -213,7 +214,8 @@ export function resolvePlayerModularRigV126({bodyRig,appearance,images}={}) {
   const upright=anatomical.family==='upright', headPart=PLAYER_MODULAR_RIG_PARTS_V126.head[upright?'upright':'forward'];
   const headScale=PLAYER_HUMAN_PROPORTIONS_V160.headAttachmentScale;
   const headMatrix=compose(m,attachment(headPart.neck,anatomical.neck,headScale,headScale,finite(anatomical.headAngle)));
-  const lean=Math.atan2(anatomical.neck.x-anatomical.waist.x,anatomical.waist.y-anatomical.neck.y);
+  // The pack follows the spine late (V188 presentation); zero without it.
+  const lean=Math.atan2(anatomical.neck.x-anatomical.waist.x,anatomical.waist.y-anatomical.neck.y)+finite(bodyRig.motionPackAngleV188);
   const layers=[];
   if(slots.back) {
     const colonialBack=getPlayerColonialBackV129(slots.back,bodyRig.facing);
@@ -306,8 +308,13 @@ export function createPlayerNeutralPoseV126(bodyRig) {
   // without observed locomotion keeps its neutral pose instead of inventing
   // a walk from its velocity or the wall clock.
   const sway=active?Math.sin((gait.phase-gait.presentationV136.duty/2)*Math.PI*2)*4*s*envelope:0;
-  const grip=point(bodyRig.shoulders.near.x+f*8*s+sway,bodyRig.shoulders.near.y+55*s);
-  const support=point(bodyRig.shoulders.far.x-f*8*s-sway,bodyRig.shoulders.far.y+55*s);
+  // With observed V188 motion each hand opposes the solved leg, travels
+  // further with speed and folds its forearm on the forward swing.
+  const swing=playerEmptyHandSwingV188(bodyRig);
+  const grip=swing?point(bodyRig.shoulders.near.x+f*8*s+swing.near.x,bodyRig.shoulders.near.y+55*s+swing.near.y)
+    :point(bodyRig.shoulders.near.x+f*8*s+sway,bodyRig.shoulders.near.y+55*s);
+  const support=swing?point(bodyRig.shoulders.far.x-f*8*s+swing.far.x,bodyRig.shoulders.far.y+55*s+swing.far.y)
+    :point(bodyRig.shoulders.far.x-f*8*s-sway,bodyRig.shoulders.far.y+55*s);
   return freeze({unarmed:true,visible:false,grip,support,serviceHand:support,translation:point(0,0)});
 }
 
@@ -340,9 +347,16 @@ function drawLayer(ctx,images,l) {
  * falls back before any draw, as does a missing image, never a half body.
  */
 export function drawPlayerModularRigV126(ctx,options={}) {
-  const resolved=resolvePlayerModularRigV126(options),bodyRig=options.bodyRig;
   const hasWeapon=options.weaponPose!=null,hasCallback=typeof options.drawWeapon==='function';
   const hasAction=options.handPose!=null;
+  // V188: the drawn torso, head, pack and shoulders may lean, twist and
+  // breathe around the belt. The weapon/action pose was resolved on the
+  // unchanged frame and stays where it is; the arms reach it from the drawn
+  // shoulders. Without an observed motion state this is the same object.
+  const bodyRig=presentPlayerMotionBodyV188(options.bodyRig,{pose:hasAction?options.handPose:hasWeapon?options.weaponPose:null,armed:hasWeapon});
+  // `bodyRig` in the result stays the authoritative frame shared with accepted
+  // shots; the drawn one is reported beside it.
+  const resolved={...resolvePlayerModularRigV126(bodyRig===options.bodyRig?options:{...options,bodyRig}),bodyRig:options.bodyRig};
   const invalidWeapon=hasWeapon!==hasCallback || hasWeapon && options.weaponPose.visible===false
     || hasAction && (hasWeapon || hasCallback);
   const reason=!resolved.eligible || !resolved.ready ? resolved.reason
@@ -355,6 +369,11 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   if(!arms)return {...resolved,drawn:false,fallback:true,reason:'arm-pose-invalid',fallbackReason:'arm-pose-invalid',layers:[]};
   const layers=[];
   const draw=l=>{drawLayer(ctx,options.images,l);layers.push(l);};
+  // V188 (owner decision Q-M5): an optional identity painter replaces the
+  // bare head, helmet, mask, torso and arm pieces of a named squad mate with
+  // its own likeness, in the same slots, order and solved geometry. Absent,
+  // nothing below changes.
+  const identity=options.identityV188 && resolved.layers.some(l=>l.id==='bare-head') ? options.identityV188 : null;
   const drawArm=(side,kind)=>{
     const arm=arms[side],isHand=kind==='hand';
     const type=isHand?(hasAction?options.handPose.handKinds?.[side]==='grip'?'grip':'service'
@@ -363,13 +382,48 @@ export function drawPlayerModularRigV126(ctx,options={}) {
     const from=kind==='upper'?arm.shoulder:kind==='fore'?arm.elbow:arm.wrist;
     const to=kind==='upper'?arm.elbow:kind==='fore'?arm.wrist:arm.hand;
     const width=(kind==='upper'?15:kind==='fore'?11.5:10)*bodyRig.scale;
+    if(identity) {
+      ctx.save();identity.drawArm(ctx,{side,kind,type,from,to,width,facing:bodyRig.facing,scale:bodyRig.scale});ctx.restore();
+      layers.push({id:`${side}-${kind}`,slot:'arms',itemId:identity.slots?.arms||null,imageKey:null,part:`${side}-${type}`,identityV188:true});
+      return;
+    }
     const matrix=armMatrix(p,from,to,width,bodyRig.facing);
     if(matrix)draw(layer(`${side}-${kind}`,'arms',resolved.effectiveSlots?.arms || resolved.requestedSlots.arms,resolved.armAsset,`${side}-${type}`,p,matrix));
+  };
+  const identityGeometry=()=>{
+    const m=bodyRig.matrix,a=resolved.anatomical,s=bodyRig.sourceFrame.sourceShoulders;
+    const head=resolved.layers.find(l=>l.id==='bare-head');
+    const hp=PLAYER_MODULAR_RIG_PARTS_V126.head[head?.part==='bare-head-upright'?'upright':'forward'];
+    return {facing:bodyRig.facing,scale:bodyRig.scale,family:a.family,
+      near:transformPoint(m,s.near),far:transformPoint(m,s.far),waist:transformPoint(m,a.waist),
+      neck:transformPoint(head.matrix,hp.neck),ear:transformPoint(head.matrix,hp.ear),nose:transformPoint(head.matrix,hp.nose),
+      belt:validPoint(bodyRig.modularBeltV142)?point(bodyRig.modularBeltV142.x,bodyRig.modularBeltV142.y):null};
   };
   ctx.save();
   const back=resolved.layers.find(l=>l.id==='back');if(back)draw(back);
   drawArm('far','upper');drawArm('far','fore');drawArm('near','upper');
-  for(const l of resolved.layers)if(l.id!=='back')draw(l);
+  let identityLegs=false;
+  for(const l of resolved.layers) {
+    if(l.id==='back')continue;
+    if(identity && l.slot==='legs' && bodyRig.locomotionV129?.legs) {
+      // The solved V129 legs (hip, knee, ankle, heel, toe on certified contacts).
+      if(!identityLegs) {
+        identityLegs=true;ctx.save();identity.drawLegs(ctx,{legs:bodyRig.locomotionV129.legs,facing:bodyRig.facing,scale:bodyRig.scale});ctx.restore();
+        layers.push({id:'legs',slot:'legs',itemId:identity.slots?.legs||null,imageKey:null,part:'solved-legs',identityV188:true});
+      }
+      continue;
+    }
+    if(identity &&['bare-head','helmet','mask','torso'].includes(l.id)) {
+      if(l.id!=='torso')continue;
+      const geometry=identityGeometry();
+      for(const [id,slot,paint] of [['torso','torso',identity.drawTorso],['head','head',identity.drawHead]]) {
+        ctx.save();paint(ctx,geometry);ctx.restore();
+        layers.push({id,slot,itemId:identity.slots?.[slot]||null,imageKey:null,part:geometry.family,identityV188:true});
+      }
+      continue;
+    }
+    draw(l);
+  }
   if(hasWeapon) {
     ctx.save();options.drawWeapon(ctx,weaponPose);ctx.restore();
     layers.push({id:'weapon',slot:'weapon',itemId:weaponPose.profile?.weaponId||null,
@@ -384,7 +438,9 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   drawArm('near','fore');drawArm('far','hand');drawArm('near','hand');
   ctx.restore();
   return {...resolved,drawn:true,fallback:false,reason:null,fallbackReason:null,arms,layers,
+    motionV188:bodyRig.presentedV188||null,drawnBodyRigV188:bodyRig===options.bodyRig?null:bodyRig,
     sheetId:`player.echo9-marine.modular-v126.${bodyRig.atlas}`,frame:bodyRig.frame,
     facing:bodyRig.facing,pivot:bodyRig.pivot,unarmed:!hasWeapon,
+    ...(identity?{identityV188:identity.crewId||null}:{}),
     effectiveSlots:{...(resolved.effectiveSlots || resolved.requestedSlots)},hiddenBakedParts:['head','helmet','torso','arms','back']};
 }

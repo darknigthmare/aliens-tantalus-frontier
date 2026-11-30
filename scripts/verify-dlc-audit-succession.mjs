@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, lstatSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { AVP_HOST_BASELINE_20261125 as baseline, AVP_HOST_SUCCESSORS_20261125 as successors,
   AVP_FIORINA_JOIN_BASELINES_20261125 as joinBaselines,
   AVP_FIORINA_INCOMING_SOURCES_20261125 as incomingSources,
@@ -16,21 +18,160 @@ import { AVP_HOST_BASELINE_20261125 as baseline, AVP_HOST_SUCCESSORS_20261125 as
   AVP_FIORINA_SPRITES_SUCCESSORS_20261125 as spriteSuccessors,
   AVP_FIORINA_V116_BASELINE_20261125 as spriteV116Baseline,
   AVP_FIORINA_V116_SUCCESSORS_20261125 as spriteV116Successors,
-  AVP_COVENANT_SOURCE_BASELINE_20261126 as covenantSourceBaseline,
-  AVP_COVENANT_SOURCE_SUCCESSORS_20261126 as covenantSourceSuccessors,
-  reviewedCovenantSourceHostDigest20261126 as advanceCovenantSource,
-  reviewedFiorinaV116HostDigest20261125 as advanceV116,
-  reviewedFiorinaSpriteHostDigest20261125 as advanceSprites,
-  reviewedAliensIncomingDigest20261125 as advanceAliens,
-  reviewedAvpHostDigest20261125 as advance, avpHostRuntimeSources20261125 as runtimeView,
-  verifyAvpHostSources20261125 as verify } from './audit-dlc-avp-2004-20261125.mjs';
+  AVP_DLC_BIBLE_DOCUMENTS_BASELINE_20261126 as bibleDocumentsBaseline,
+  AVP_DLC_BIBLE_DOCUMENTS_SUCCESSORS_20261126 as bibleDocumentsSuccessors,
+  reviewedDlcBibleDocumentsHostDigest20261126 as advanceBibleDocumentsPasse12,
+  AVP_DLC_BIBLE_BRIDGE_BASELINE_20261126 as bibleBridgeBaseline,
+  AVP_DLC_BIBLE_BRIDGE_SUCCESSORS_20261126 as bibleBridgeSuccessors,
+  reviewedDlcBibleBridgeHostDigest20261126 as advanceBibleBridgePasse12,
+  AVP_PRODUCTION_BIBLE_BASELINE_20261126 as productionBibleBaseline,
+  AVP_PRODUCTION_BIBLE_SUCCESSORS_20261126 as productionBibleSuccessors,
+  reviewedAvpProductionBibleHostDigest20261126 as advanceProductionBiblePasse12,
+  COVENANT_DLC_BIBLE_MERGE_BASELINES_20261126 as covenantBibleMergeBaselines,
+  COVENANT_DLC_BIBLE_MERGE_SOURCES_20261126 as covenantBibleMergeSources,
+  reviewedCovenantDlcBibleMergeDigest20261126 as advanceCovenantBibleMerge,
+  COVENANT_V017_BIBLE_BASELINE_20261126 as covenantV017BibleBaseline,
+  COVENANT_V017_BIBLE_SUCCESSORS_20261126 as covenantV017BibleSuccessors,
+  reviewedCovenantV017BibleDigest20261126 as advanceCovenantV017Bible,
+  reviewedFiorinaV116HostDigest20261125 as advanceV116Passe12,
+  AVP_COVENANT_BASELINE_20261126 as covenantBaseline,
+  AVP_COVENANT_SUCCESSORS_20261126 as covenantSuccessors,
+  reviewedCovenantHostDigest20261126 as advanceCovenantPasse12,
+  AVP_COVENANT_V012_BASELINE_20261126 as covenantV012Baseline,
+  AVP_COVENANT_V012_SUCCESSORS_20261126 as covenantV012Successors,
+  reviewedCovenantV012HostDigest20261126 as advanceCovenantV012Passe12,
+  reviewedFiorinaSpriteHostDigest20261125 as advanceSpritesPasse12,
+  reviewedAliensIncomingDigest20261125 as advanceAliensPasse12,
+  reviewedAvpHostDigest20261125 as advancePasse12, avpHostRuntimeSources20261125 as runtimeViewPasse12,
+  verifyAvpHostSources20261125 as verifyPasse12,
+  TANTALUS_PASSE12_BASELINE_20261128 as passe12Baseline,
+  TANTALUS_PASSE12_SUCCESSORS_20261128 as passe12Successors,
+  reviewedTantalusPasse12Digest20261128 as advanceOnlyPasse12 } from './audit-dlc-avp-2004-20261125.mjs';
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
-import { reviewedAfterNativeQaResourcesV187 } from './audit-native-qa-resources-v187.mjs';
+import { createBuildAssetFilter, EXCLUDED_BUILD_ASSET_PATHS } from './build-asset-filter.mjs';
+import { reviewedAfterNativeQaResourcesV187 as reviewedAfterNativeQaResourcesPasse12 } from './audit-native-qa-resources-v187.mjs';
 import { XENO_TRIALS_TANTALUS_JOIN_V206 as xenoJoin,
-  reviewedXenoTrialsTantalusJoinV206 } from './audit-xeno-production-assets-v206.mjs';
+  reviewedXenoTrialsTantalusJoinV206 as reviewedXenoTrialsTantalusJoinPasse12,
+  verifyXenoTrialsTantalusJoinV206 as verifyXenoTrialsTantalusJoinPasse12 } from './audit-xeno-production-assets-v206.mjs';
 
-const read = path => readFileSync(new URL('../' + path, import.meta.url));
+const readCurrent = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+
+// Tantalus passe 12 follows the published ba7d8a4d head. Every historical test
+// below keeps its original assertions and literals: it reads the exact ba7d8a4d
+// bytes, rebuilt from the current files by the recorded inverse edits and checked
+// against the receipt, and it sees each chain one link before the new terminal.
+// The passe 12 tests at the end of this file cover that last link on real bytes.
+// BEGIN TANTALUS PASSE 12 PUBLISHED RECOVERY 20261128
+const passe12PublishedRecovery = {
+  ".gitattributes": [[0, 5346]],
+  ".vercelignore": [[0, 6134]],
+  "AGENTS.md": [[0, 4531], "- Lanceur de scènes caché. En développement : `npm run dev`, puis `/devtools/` (ou `/dev`). Dans le build public (décision du propriétaire du 2026-11-23) : `/<chemin>/`, où `<chemin>` vaut `labo-tantalus-v188` par défaut et se change au build par la variable `ATF_DEV_TOOLS_PATH` (un segment de 8 à 64 caractères `a-z`, `0-9`, `-`), par exemple dans les variables d'environnement de l'hébergeur, sans la consigner dans le dépôt.\n", [5158, 8530]],
+  "docs/arsenal/README.md": [[0, 43767]],
+  "docs/development/AUDIT_CONTENU_V188.md": [[0, 13094], "| Campagne 1 *La Saison des Reines* (§14) | Partiel | Spec 011 : appel après l'Acte V, acceptation, sauts vers Nacre-7, Echo Basin et TR-0 ; trois arcs jouables de bout en bout (9 missions propres d'histoire, 4 chapitres réutilisés, 9 annexes, 6 contrats) sur gabarits génériques ; choix de Rask et du Praetorian, crise de l'œuf saisi à bord, comptes rendus et fin nuancée ; CQ-01 à CQ-06 jouées en primitives ; quêtes `ship-q-*` et bestiaire. Manquent : niveaux dédiés, **art**, variantes de castes, arme anti-Reine, statistiques Cheyenne/smartgun, recrue Navarre, effets sur la campagne 5 |\n", [13834, 119263], [121804, 126005], [128110, 128199], "Outil de développement, pas du contenu joueur. Livré : lanceur caché (`/devtools/` sur `npm run dev` ; dans le build public sous un dossier discret, `labo-tantalus-v188` par défaut ou `ATF_DEV_TOOLS_PATH`, depuis la décision du propriétaire du 2026-11-23 ; environ 650 entrées générées depuis les registres : prologue, hubs Tantalus et Asphodèle, campagne principale, fins, colonie, station, Saison des Reines, cinématiques, opérations spéciales, toutes les campagnes, checkpoints de phase des niveaux dédiés), fixtures construites par les règles du jeu et validées (`migrateSave`, `inspectSaveSlotV78`), stockage isolé, options et surcouches, stand de tir dans le moteur réel avec mesures et export des réglages. Livré caché dans le build public : discrétion sans contrôle d'accès, isolation côté client par le premier script de `index.html` (actif pour `?atf-dev=v188` seulement), hors précache du service worker, panneaux utilisables au doigt à 390×844 (émulation Chromium). Non livré (spec 012, `tasks.md`) : essai sur l'hébergeur et sur un téléphone réels, contrôle d'accès, checkpoints internes de la course du convoi et des chapitres V131, retours ARBITER 02-06 (reçus runtime), réglage des ordres d'escouade gelés, traces des tirs instantanés, surcouches en profondeur.\n", [129511, 136217], "| Ravitaillement (P-1) | La colonie rend du ravitaillement (+8 par mission réussie, +4 par niveau de chantier validé, **[PROPOSÉ]**) ; sources affichées au Commandement ; refus de départ conservé ; simulation de la ligne principale testée | Carburant non décidé (stock de départ égal au coût des 16 sorties) ; équilibrage non éprouvé en partie réelle |\n", [136895, 138550]],
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": [[0, 61951], "| R10 | Issue « équipe évacuée » de la crise | La crise est close avec les dégâts des règles existantes du hub ; l'arc 3 s'ouvre | Réarmer la crise jusqu'à la victoire, comme l'Interlude |\n", [62266, 64150], "| R20 | Nombre de créatures de la crise de l'œuf | Une seule (`QUEENS_EGG_CRISIS_COUNT_V188 = 1`) : un œuf, une créature, comme le disent les scènes ; le compte dérivé par le hub (cinq menaces lors de l'essai) est remplacé sur la crise créée. Le combat est donc court | Garder le compte dérivé par le hub (plus de combat, à expliquer dans les textes) ; une créature unique plus résistante |\n", [64635, 71170], "| B-A1 | Armes dont seul le nom vient du suivi (six armes d'*Alien Resurrection*) | Ajoutées et jouables comme adaptation de classe, tout en [PROPOSÉ], étiquetées « page non relue » | Les retirer de la vente jusqu'à relecture de la source |\n| B-A2 | Familles reportées (*Fireteam Elite* 17, *Colonial Marines* 14, *Fireteam Elite 2* 16, *Alien RPG* 5, engins d'*Isolation*, comics, romans) | Non ajoutées : listes inaccessibles pendant le lot (HTTP 403/402) ou sans source au niveau de l'arme | Les ajouter sur le seul nom du suivi, comme B-A1 |\n", [71924, 72059], "| B-A4 | Tir secondaire (lance-grenades U1 du M41A, combinaison de Ripley, F90 + SL40, M41A/2) | Non fait : touche et affichage à décider avec les réglages des commandes | Lot dédié ; touche proposée à choisir |\n| B-A5 | Capacité du VP70 | 52 (valeur de jeu) avec chargeur physique | 18 (arme réelle) : changement d'équilibrage |\n", [72592, 77773], "| — | **Libellés génériques** (« Soutes dépressurisées… ») dans les niveaux de la station | Onze noms de zone FR/EN propres à la station sur les plaques, la ligne de zone et le plan local de S1-S4 | Noms à confirmer |\n", [78109, 79191], "| Q-S9-7 | Forme de l'aide de Grue | La vague est réduite ; deux récupérateurs en silhouette à la cloison | Alliés armés qui tirent (comportement d'escouade à écrire) |\n", [79486, 79631], "| B7 | Le protocole doit-il changer une règle de la Bioforge ? | Non : texte, loyauté, stress et recherche seulement | Harlow : purge automatique en fin de session ; BISHOP-9 : un spécimen gardé pour la session suivante |\n| B8 | Quand le débat se présente-t-il ? | À la première visite à la Bioforge, dès le début de la partie | Après l'Acte I (le sceau), pour que la pièce du dossier soit disponible |\n", [80216, 82644], "- **Q-012-1 [PRODUCTION].** Garder le nom par défaut public `labo-tantalus-v188` ou poser `ATF_DEV_TOOLS_PATH` chez l'hébergeur (recommandé si la discrétion compte) ? Dans ce cas l'adresse n'est connue que de ceux à qui elle est donnée, sans être protégée pour autant.\n", [83064, 90284], "### P-6. Carburant de la ligne principale [PRODUCTION]\n", [90525, 90978]],
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": [[0, 65133], "1. **CIN-10 « Les quais déserts »** (30 s) — **[EXISTANT] (V188)**, à la prise de contrôle de QZ-17 : dropship d'Orlov, approche sous la pluie. Rook : « Quatre accès. Aucun ne répond. Le détecteur est calme. Trop calme. »\n", [65515, 72307], "3. Traque dans les ponts 2 et 3 avec les systèmes de survie **[EXISTANT]** comme système (soudure de portes, routage d'énergie, caméras, acide persistant).\n", [72732, 77232], "7. Arrivée aux murs de Port-Méridien : la course débouche sur C5 (§6.2).\n", [77416, 82901], "| Créature capturée à l'Interlude (`story-quarantine-outcome` = `captured`) | Halloran l'exige en plus du dépôt ; *Tenir la colonie* déclenche une tentative de récupération à bord du Tantalus pendant C5. |\n", [83309, 90098], "#### `story-quai-nord` · Le quai nord (Horreur, ≈ 35 min)\n", [90282, 91492], "#### `story-route-depot` · La route du dépôt (Tension, ≈ 35 min)\n", [91607, 92568], "#### `story-moyeu` · Le moyeu (Horreur, ≈ 35 min)\n", [92711, 93687], "#### `story-recuperation` · L'atterrissage (Tension, ≈ 35 min)\n", [93825, 94402], "**Conséquences :** chaque information rapportée devient un avantage au conseil de guerre (§5.6, étape 1) : effectifs connus, matériel connu, ordre écrit. L'ordre écrit **n'est pas** une pièce du dossier : il prouve l'intention de récupérer, pas ce qui s'est passé.\n", [95056, 97660], "**Cinématiques ajoutées :** CIN-21, CIN-59, CIN-73 (CIN-49 n'est pas nécessaire : `story-route-depot` enchaîne sur CIN-50). Elles suivent les contraintes du §10.\n", [98076, 117732], "| `colony-c5` | **La nuit des murs** | Fin de l'Acte V | Les rescapés du dernier convoi franchissent les portes ; la ruche du dépôt suit. Tenir les murs reconstruits jusqu'à l'aube. Le niveau des chantiers détermine la difficulté. | `hold the extraction zone` | Siège, tourelles sentinelles, détecteur de mouvement. |\n", [118105, 123056], "**Ravitaillement rendu par la colonie (décision du 2026-11-23) [PROPOSÉ]** : chaque mission de Port-Méridien réussie rend **8** de ravitaillement (rejouées et contrats compris), chaque niveau de chantier validé **4** ; soute plafonnée à 100 (`COLONY_SUPPLY_RETURNS_V188`). Une sortie sur Cocyte coûte 6. Le Commandement affiche ces sources ; le bilan nomme le montant reçu. Le carburant n'est pas concerné.\n", [124062, 128014], "**C5 [PROPOSÉ].** Le niveau validé des Murs et sas règle la défense au lancement de `act5-port-walls` (une fois par lancement, pas à la reprise) : sas soudés +40 munitions ; mur nord blindage 60 ; tourelles sentinelles +80 munitions.\n", [128570, 211181], "| **Le carburant et les réserves sont comptés.** | Ressource `fuel` existante : choisir l'ordre des campagnes a un coût. |\n", [211397, 216769], [217034, 219259], "Les valeurs citées sont celles des mondes avant les 14 jours de simulation ; la table montre à côté la valeur du jour, souvent pire (« la situation à l'arrivée est pire que le message », §13.2). Fidélité : règle d'univers du projet (§1.3, §13.2) ; repère documenté, le silence de Hadley's Hope connu après coup et la traversée en hypersommeil du Sulaco (*Aliens*, 1986). Textes [PROPOSÉ]. Reste : vieillissement de l'équipage pendant le voyage, appels qui ouvrent les campagnes annexes (§13.3).\n", [228429, 228435], "## 14. Campagne annexe 1 — « La Saison des Reines » — [PARTIEL] V188 (spec 011 : cadre et arcs 1 à 3 sur gabarits génériques)\n", [228609, 243015], "« Partiel » ci-dessous signifie : jouable de bout en bout avec les systèmes existants, sur des gabarits de niveau génériques et avec un art provisoire. Aucun niveau dédié ni aucune image n'a été produit pour cette campagne.\n", [243372, 244951], "| Arc 2, histoire (§14.5) | Partiel | 2.1 `queens-2-1-relais`, 2.2 `queens-2-2-sol`, 2.3 chapitre **Broodstorm** (déplacé d'Acheron vers Echo Basin, identifiant conservé), 2.4 `queens-2-4-aire`, 2.5 `queens-2-5-carte` ; ordre strict ; orbite d'Echo Basin. Gabarits génériques : les faux signaux du détecteur (2.1), le sol qui s'ouvre (2.2) et le combat en hauteur (2.4) ne sont pas produits ; 2.4 se joue au sol contre la caste royale du catalogue |\n", [245515, 245806], "| Arc 3, histoire (§14.6) | Partiel | 3.1 `queens-3-1-peau`, 3.2 `queens-3-2-ombelle`, 3.3-3.4 chapitre **Le chant de la Reine-Mère**, 3.5 chapitre **TR-0 · la Ruche-monde** (tous deux déplacés de Cocyte vers TR-0, identifiants conservés) ; ordre strict ; orbite de TR-0. 3.1 et 3.2 sur gabarits génériques : l'alerte planétaire au bruit n'est pas produite |\n", [246228, 249004], "| Niveaux dédiés, art (§30) | Manquant | Toutes les missions propres à la campagne sur gabarits génériques ; emplacements `queens-*` en primitives ; aucune image |\n", [249280, 250374], [254969, 307689], [308585, 311978], [314053, 363396], [363835, 405909], [406094, 428779], [430161, 527477], [528170, 532716], "| P0-6 | Directeur de tension piloté par le registre | §53.3, §55.7 | Fait (V188) |\n", [532964, 533413], "| P1-1 | Comportements propres à chaque caste : plafond, contournement, fuite de la lumière, embuscade | §53.3 | Fait (V188) : drone (recul, plafond), rôdeur, embusqué |\n", [534201, 534317], "| P1-3 | Origines d'Echo-9 : choix au créateur et capacités bornées | §2.4, §55.6 | Fait (V188) : 19 capacités raccordées, dont 03, 11 et 16 selon les propositions du §56.6 ; fil caviardé lié à Asphodèle |\n| P1-4 | Difficulté à la carte (`custom`) | §55.4 | Fait (V188) |\n", [534870, 584755], "    - **« Quatre accès »** : un tableau dans le tube d'amarrage liste les quatre accès réels : sas principal, échelle de service, ascenseur de coque, conduit de maintenance.\n", [585121, 606344], [613938, 613942], [650043, 659018]],
+  "index.html": [[0, 3530], [3658, 4694], [4779, 4949], [5024, 5314], [5385, 9376], "            <article class=\"command-select-v110\"><img src=\"/assets/openai/hub/rooms/command-briefing.png\" alt=\"Salle de briefing et table de préparation\"><p class=\"eyebrow\">ORDRES DISPONIBLES // ROUTES AUTORISÉES</p><h3>Prochaine affectation</h3><label>DESTINATION<select id=\"command-world-v110\" aria-label=\"Destination de la mission\"></select></label><label>ORDRE DE MISSION<select id=\"command-mission-v110\" aria-label=\"Ordre de mission\"></select></label><p id=\"command-mission-status-v110\" class=\"hint\" aria-live=\"polite\"></p><section id=\"story-dossier-v188\" class=\"story-dossier-v188\" aria-label=\"Dossier QZ17\"></section><section id=\"colony-reconstruction-v188\" class=\"story-dossier-v188 colony-reconstruction-v188\" aria-label=\"Reconstruction de Port-Méridien\"></section><section id=\"station-front-v188\" class=\"story-dossier-v188 station-front-v188\" aria-label=\"Station Asphodèle\"></section><section id=\"side-campaign-queens-v188\" class=\"story-dossier-v188 side-campaign-v188\" aria-label=\"La Saison des Reines\"></section><section id=\"crew-quests-v188\" class=\"story-dossier-v188 crew-quests-v188\" aria-label=\"Quêtes de l’équipage\"></section><section id=\"act5-panel-v188\" class=\"story-dossier-v188 act5-panel-v188\" aria-label=\"Acte V · Non viable\"></section></article>\n", [10786, 32483], "            <article class=\"panel\"><header><h3 data-i18n=\"settings.experience\">Expérience</h3></header><label data-i18n=\"settings.language\">LANGUE<select id=\"language-select-v185\"><option value=\"fr\">Français</option><option value=\"en\">English</option></select></label><label data-i18n=\"settings.difficulty\">DIFFICULTÉ<select id=\"setting-difficulty\"><option value=\"story\" data-i18n=\"settings.difficulty.story\">Histoire</option><option value=\"standard\" data-i18n=\"settings.difficulty.standard\">Standard</option><option value=\"nightmare\" data-i18n=\"settings.difficulty.nightmare\">Cauchemar</option><option value=\"custom\">À la carte</option></select></label><fieldset id=\"setting-custom-v188\" class=\"custom-difficulty-v188\" hidden><legend>DIFFICULTÉ À LA CARTE · récompense calculée</legend><label>SANTÉ DES ENNEMIS<input id=\"setting-custom-enemyHealth-v188\" type=\"range\" min=\"0.5\" max=\"2\" step=\"0.05\"></label><label>DÉGÂTS DES ENNEMIS<input id=\"setting-custom-enemyDamage-v188\" type=\"range\" min=\"0.5\" max=\"2\" step=\"0.05\"></label><label>VITESSE DES ENNEMIS<input id=\"setting-custom-enemySpeed-v188\" type=\"range\" min=\"0.8\" max=\"1.25\" step=\"0.05\"></label><label>APPARITIONS<input id=\"setting-custom-spawnMultiplier-v188\" type=\"range\" min=\"0.5\" max=\"2\" step=\"0.05\"></label><label>MUNITIONS TROUVÉES<input id=\"setting-custom-ammoFound-v188\" type=\"range\" min=\"0.5\" max=\"2\" step=\"0.05\"></label><label>FRÉQUENCE DES ALERTES<input id=\"setting-custom-alertFrequency-v188\" type=\"range\" min=\"0.5\" max=\"2\" step=\"0.05\"></label></fieldset><label><input id=\"setting-permadeath-v188\" type=\"checkbox\"> Mort définitive de l’équipage (désactivable, irréversible)</label><label data-i18n=\"settings.quality\">QUALITÉ<select id=\"setting-quality\"><option value=\"low\" data-i18n=\"settings.quality.low\">Basse</option><option value=\"high\" data-i18n=\"settings.quality.high\">Haute</option></select></label><label data-i18n=\"settings.contrast\">CONTRASTE<select id=\"setting-contrast\"><option value=\"standard\" data-i18n=\"settings.contrast.standard\">Standard</option><option value=\"high\" data-i18n=\"settings.contrast.high\">Renforcé</option></select></label><label data-i18n=\"settings.aim\">AIDE À LA VISÉE<select id=\"setting-aim-assist\"><option value=\"off\" data-i18n=\"settings.aim.off\">Désactivée</option><option value=\"standard\" data-i18n=\"settings.aim.standard\">Standard</option><option value=\"high\" data-i18n=\"settings.aim.high\">Forte</option></select></label><label data-i18n=\"settings.shake\">SECOUSSES CAMÉRA<input id=\"setting-screen-shake\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\"></label><label data-i18n=\"settings.coop\"><input id=\"setting-coop\" type=\"checkbox\"> Coop locale</label><label data-i18n=\"settings.motion\"><input id=\"setting-motion\" type=\"checkbox\"> Réduire les mouvements</label><label data-i18n=\"settings.subtitles\"><input id=\"setting-subtitles\" type=\"checkbox\"> Sous-titres</label><label><input id=\"setting-insertion-full-v188\" type=\"checkbox\"> Insertions : toujours la version complète</label><label><input id=\"setting-pump-manual-v188\" type=\"checkbox\"> Fusils à pompe : pompe manuelle (touche dédiée)</label><label>MODE DALTONIEN<select id=\"setting-colorblind-v188\"><option value=\"off\">Désactivé</option><option value=\"protanopia\">Protanopie</option><option value=\"deuteranopia\">Deutéranopie</option><option value=\"tritanopia\">Tritanopie</option></select></label><label>TAILLE DU TEXTE<select id=\"setting-text-scale-v188\"><option value=\"1\">Standard</option><option value=\"1.15\">Grande</option><option value=\"1.3\">Très grande</option></select></label><label data-i18n=\"settings.effects\">EFFETS AUDIO<input id=\"setting-effects\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\"></label><label data-i18n=\"settings.music\">MUSIQUE<input id=\"setting-music\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\"></label></article>\n", [36806, 40259], "          <div class=\"mission-touch-controls runtime-touch\" role=\"group\" aria-label=\"Contrôles tactiles de mission\"><button data-mission-key=\"KeyA\" aria-label=\"Aller à gauche\">←</button><button data-mission-key=\"KeyD\" aria-label=\"Aller à droite\">→</button><button data-mission-key=\"KeyW\" aria-label=\"Monter une échelle\">↑</button><button data-mission-key=\"KeyS\" aria-label=\"Descendre une échelle\">↓</button><button data-mission-key=\"Space\" aria-label=\"Sauter\">SAUT</button><button data-mission-key=\"KeyZ\" aria-label=\"Rester accroupi ou à couvert\">COUVERT</button><button data-mission-key=\"ShiftLeft\" aria-label=\"Viser sur place\">VISER</button><button data-mission-key=\"KeyF\" aria-label=\"Tirer\">F</button><button id=\"mission-melee-v124\" aria-label=\"Attaquer au corps à corps\">CQC</button><button id=\"mission-interact\">E</button><button id=\"mission-tracker\" aria-label=\"Activer le détecteur de mouvement\">Q</button><button id=\"mission-vehicle\">V</button><button id=\"mission-reload\">R</button><button id=\"mission-pump-v188\" aria-label=\"Pomper le fusil à pompe\" hidden>POMPE</button><button id=\"mission-medkit\">H</button><button id=\"mission-neuro-counter\" title=\"Contre-impulsion Neuro\">X</button></div>\n", [41585, 45021]],
+  "package.json": [[0, 1150], "    \"test:weapons\": \"node --test scripts/verify-weapon-presentation-profiles-v124.mjs scripts/verify-weapon-effects-v124.mjs scripts/verify-weapon-runtime-v124.mjs scripts/verify-held-weapon-v125.mjs scripts/verify-weapon-image-cache-v125.mjs scripts/verify-weapon-arsenal-v167.mjs scripts/verify-weapon-magazine-world-v168.mjs scripts/verify-weapon-attachments-v168.mjs scripts/verify-weapon-fidelity-v170.mjs scripts/verify-weapon-research-v171.mjs scripts/verify-weapon-special-feeds-v171.mjs scripts/verify-weapon-underbarrel-v174.mjs scripts/verify-armory-art-installer-v171.mjs scripts/verify-armory-resupply-v174.mjs scripts/verify-weapon-conservation-v177.mjs scripts/verify-weapon-feed-admission-v193.mjs scripts/verify-weapon-arsenal-v188.mjs scripts/verify-weapon-franchise-v188.mjs\",\n", [1993, 8545], [8923, 9643], "    \"test:priorities:v188\": \"node --test scripts/verify-tantalus-priorities-v188.mjs scripts/verify-tension-director-v188.mjs scripts/verify-story-slice-v188.mjs scripts/verify-audio-cues-v188.mjs scripts/verify-combat-feel-v188.mjs scripts/verify-run-options-v188.mjs scripts/verify-accessibility-v188.mjs scripts/verify-reactive-lines-v188.mjs scripts/verify-caste-behaviors-v188.mjs scripts/verify-origin-abilities-v188.mjs scripts/verify-story-cinematics-v188.mjs scripts/verify-story-dossier-v188.mjs scripts/verify-colony-reconstruction-v188.mjs scripts/verify-intro-v188.mjs scripts/verify-title-vfx-v188.mjs scripts/verify-ingame-staging-v188.mjs scripts/verify-hub-depth-rooms-v188.mjs scripts/verify-mission-depth-v188.mjs scripts/verify-cinematic-coherence-v188.mjs scripts/verify-qz17-coherence-v188.mjs scripts/verify-quay-coherence-v188.mjs scripts/verify-prologue-rooms-v188.mjs scripts/verify-bugfix-campaign-v188.mjs scripts/verify-bugfix-first-hour-v188.mjs scripts/verify-bugfix-story-missions-v188.mjs scripts/verify-bugfix-hub-ui-v188.mjs scripts/verify-bugfix-interaction-v188.mjs scripts/verify-bugfix-mobile-ui-v188.mjs scripts/verify-bugfix-hub-story-v188.mjs scripts/verify-bugfix-i18n-v188.mjs scripts/verify-bugfix-systems-v188.mjs scripts/verify-bugfix-i18n-ui-v188.mjs scripts/verify-bugfix-missions-generic-v188.mjs scripts/verify-bugfix-interaction-modes-v188.mjs scripts/verify-bugfix-audio-settings-v188.mjs scripts/verify-bugfix-insertion-v188.mjs scripts/verify-bugfix-texts-v188.mjs scripts/verify-bugfix-playthrough-v188.mjs scripts/verify-placeholder-portraits-v188.mjs scripts/verify-colony-portraits-v188.mjs scripts/verify-bugfix-decisions-v188.mjs scripts/verify-insertion-cinematic-v188.mjs scripts/verify-dropship-handover-v188.mjs scripts/verify-depth-holds-v188.mjs scripts/verify-bugfix-playthrough-modes-v188.mjs scripts/verify-content-gaps-v188.mjs scripts/verify-vfx-v188.mjs scripts/verify-gameplay-gaps-v188.mjs scripts/verify-asphodele-hub-v188.mjs scripts/verify-asphodele-hub-2-v188.mjs scripts/verify-creature-scale-v188.mjs scripts/verify-colony-crew-v188.mjs scripts/verify-colony-levels-v188.mjs scripts/verify-visual-fixes-v188.mjs scripts/verify-act5-endings-v188.mjs scripts/verify-act5-convoy-race-v188.mjs scripts/verify-m577-everywhere-v188.mjs scripts/verify-confrontation-v188.mjs scripts/verify-cargo-matriarch-art-v188.mjs scripts/verify-manta-art-v188.mjs scripts/verify-hadal-player-art-v188.mjs scripts/verify-broodstorm-queen-art-v188.mjs scripts/verify-queen-mother-art-v188.mjs scripts/verify-queen-mother-guard-art-v188.mjs scripts/verify-queen-mother-choir-art-v188.mjs scripts/verify-station-levels-v188.mjs scripts/verify-side-campaign-queens-v188.mjs scripts/verify-bugfix-full-run-v188.mjs scripts/verify-owner-decisions-20261123-v188.mjs scripts/verify-dev-tools-v188.mjs scripts/verify-bioforge-lab-v188.mjs\",\n", [13477, 24205], "    \"test:dlc:aliens1986\": \"npm --prefix modules/aliens-1986/v114 run check && node --test scripts/verify-aliens1986-dlc-integration.mjs\",\n", [24450, 25665], "    \"qa:covenant:playthrough\": \"node modules/covenant/qa/release-playthrough-v10.cjs\"\n", [26369, 26478]],
+  "scripts/audit-native-qa-resources-v187.mjs": [[0, 1533], [14163, 15991], "  if (path !== receipt.path) return endpoint;\n", [16078, 16289], "  return receipt.currentSha256;\n", [16362, 24323]],
+  "scripts/build-dev-tools-v188.mjs": [[0, 1756], "export const DEV_TOOLS_DEFAULT_PATH_V188 = 'labo-tantalus-v188';\n", [1812, 7363]],
+  "scripts/build.mjs": [[141, 7338], [7422, 9319]],
+  "scripts/dev.mjs": [[414, 1696], [2641, 3149], [3223, 3498], [3745, 4041], "    const body = file === join(root, 'index.html') ? shellHtml(bytes.toString('utf8')) : bytes;\n", [4232, 4893], "    if (extname(file) || request.url?.startsWith('/assets/')) {\n", [4993, 5497]],
+  "scripts/i18n-tantalus-xeno-merge-v188.mjs": [[0, 64379], "      \"65 MONDES // COLONIES SIMULÉES\"\n", [96854, 103046], "      \"CONFIRMER · {0}\"\n", [105707, 107518]],
+  "scripts/qa-title-compositions-v163.py": [[0, 19005], "                    # Real arrow keys exercise the complete focus ring including\n                    # the deferred Forge button without entering that workspace.\n", [19165, 19309], "                    expected_focus = ['title-continue', 'title-new', 'title-dlc', 'title-forge',\n                                      'title-aliens1986', 'title-covenant', 'title-options']\n", [19543, 19887], [20045, 23610]],
+  "scripts/verify-accessibility-v188.mjs": [[0, 1694], "  assert.equal(KEY_ACTIONS_V188.length, 15); // 14 + the manual pump (owner decision 2026-11-23)\n", [1813, 6849]],
+  "scripts/verify-act5-endings-v188.mjs": [[0, 602], "import { projectFiorinaHistoricalCampaignsV188 } from './audit-tantalus-priorities-v188.mjs';\n", [772, 6932], "  assert.equal(CAMPAIGNS.length, 527);\n", [7049, 39195], "  assert.match(facts.cassius, /the living first/); assert.match(facts.dossier, /6\\/7/); assert.match(facts.dossier, /badge signer is established/);\n", [39343, 48856]],
+  "scripts/verify-audit-continuation-v157.mjs": [[0, 2051], "// The V157 record is historical: the V188 pending-plaque weapons (spec 014) came later.\n", [2265, 2391], "  total: liveCatalogueCounts.total - WEAPON_ADDITION_IDS_V188.length };\n", [2579, 18900]],
+  "scripts/verify-audit-v143.mjs": [[0, 155], "import { readFile } from 'node:fs/promises';\n", [209, 349], "import { projectFiorinaHistoricalCampaignsV188 } from './audit-tantalus-priorities-v188.mjs';\n", [519, 8838], "  assert.equal(CAMPAIGNS.length, 527);\n", [8955, 10385], "  assert.equal(new Set(CAMPAIGNS.map(c => c.id)).size, 527);\n", [10471, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-tantalus-decisions-arsenal-franchise-collier-s1-debat-bioforge-reines-arcs-fiorina-sprites-v116-20261125');\n", [20188, 35538], [36674, 47826]],
+  "scripts/verify-campaign-lethe-v163.mjs": [[0, 82], [373, 23874], "  const dependencies = { saveSystem: system, deriveStoryCampaignV188, markStoryDebriefSeenV188, STORY_RELAY_CAMPAIGN_ID_V188, campaignObjectiveLabelV188, researchBonusRowV188: () => '', colonyPreparationCrewV188, clone, CAMPAIGNS, WORLDS, CREW, WEAPONS, EQUIPMENT, VEHICLES,\n", [24293, 34962]],
+  "scripts/verify-campaign-story-v160.mjs": [[0, 82], [421, 39485], "  const dependencies = { saveSystem: system, deriveStoryCampaignV188, markStoryDebriefSeenV188, campaignObjectiveLabelV188, researchBonusRowV188: () => '', colonyPreparationCrewV188, STORY_RELAY_CAMPAIGN_ID_V188, clone, preserveCampaignStoryReturnV160,\n", [39815, 41305], "    launchCampaign() {}, abandonBlockedOperationV69() {}, renderCommandMissionsV110() {},\n", [41462, 45225], "  assert.notEqual(frame(), replaced, 'the real renderer recreates the media element');\n", [45433, 63703], "    missionNameV188: entry => entry.name, renderSpecialOperationsV67() {},\n", [63992, 64359], "    recordCampaignStoryReviewV160, recordLetheContinuityReviewV163, campaignObjectiveLabelV188, researchBonusRowV188: () => '', colonyPreparationCrewV188,\n", [64591, 81928]],
+  "scripts/verify-colony-crew-v188.mjs": [[0, 672], "import { projectFiorinaHistoricalCampaignsV188 } from './audit-tantalus-priorities-v188.mjs';\n", [842, 2504], "import { applyJumpTravelTimeV188 } from '../src/galaxy-travel-v188.js';\n", [2597, 4742], "  assert.equal(CAMPAIGNS.length, 527);\n", [4859, 11990], "test('C5 « La nuit des murs » is act5-port-walls: the walls set the launch bonus, once per launch; its reward is paid once', () => {\n", [12112, 12616], "  assert.deepEqual(applyColonyC5LaunchV188(save, COLONY_C5_CAMPAIGN_ID_V188), { level: 2, ammo: 40, armour: 60 });\n  assert.equal(save.player.ammo.primary, 140); assert.equal(save.player.armor, 60);\n", [12940, 16955], "  assert.equal(CREW_QUESTS_ALL_V188.length, 20); assert.equal(CREW_QUESTS_ALL_V188[16].id, 'ship-bioforge');\n  assert.deepEqual(CREW_QUESTS_ALL_V188.slice(17).map(quest => quest.id), ['ship-q-doyle', 'ship-q-orlov', 'ship-q-harlow']);\n", [17304, 25416], "  for (const message of added) { assert.equal(message.receivedDay, 17); assert.ok(message.sentDay < 17 && message.sentDay >= 3, message.kind); }\n", [25700, 43318]],
+  "scripts/verify-depth-holds-v188.mjs": [[0, 4001], "  assert.deepEqual(DEPTH_HOLD_IDS_V188, ['qz17-cargo-hold', 'freighter-cargo-hold', 'lethe-quarantine-hold', 'colony-c1-port-corridor', 'station-s1-docking-collar']);\n", [4323, 25079]],
+  "scripts/verify-native-qa-resources-v187.mjs": [[0, 756], "  reviewedObscuraDigest20261115, verifyObscuraSources20261115\n", [853, 9273], "  assert.equal(reviewedObscuraDigest20261115(receipt.path, receipt.previousSha256), receipt.currentSha256);\n", [9522, 13384]],
+  "scripts/verify-placeables-extension-v132.mjs": [[0, 14844], [15130, 15460], [15506, 34991]],
+  "scripts/verify-public-release-v86.mjs": [[379, 28258], [29237, 33210], [33251, 33798], [33880, 34817], [35714, 36523], [36767, 37204], [37295, 37461], [38034, 44777], [45135, 71950], [72461, 81983], [82576, 84355], [84512, 86661]],
+  "scripts/verify-story-cinematics-v188.mjs": [[0, 1687], "  assert.deepEqual(CINEMATIC_IDS_V188, ['cin-00', 'cin-01', 'cin-p2', 'cin-02', 'cin-03', 'cin-p3-wren', 'cin-p3-ferro', 'cin-20', 'cin-10', 'cin-11', 'cin-qz17-retour', 'cin-doyenne', 'cin-31', 'cin-50', 'cin-51', 'cin-40', 'cin-41', 'cin-60', 'cin-61', 'cin-90-relay', 'cin-90-freight', 'cin-90-living', 'cin-92', 'cin-99-credits', 'cin-20-rook', 'cin-70', 'cin-71', 'cin-72', 'cin-cq-01', 'cin-cq-02', 'cin-cq-03', 'cin-cq-04', 'cin-cq-05', 'cin-cq-06']); // V188 spec 006: + Act V and endings; spec 007: + the station cinematics; spec 011: + CQ-01 to CQ-06\n", [2306, 4166], "    'Quatre accès. Aucun ne répond. Le détecteur est calme. Trop calme.', 'Ne concluez pas. Rapportez.',\n", [4286, 36448]],
+  "scripts/verify-story-slice-v188.mjs": [[0, 6332], "  const plan = app.indexOf('strategy.plannedCampaignId)\\n'), story = app.indexOf('deriveStoryCampaignV188(saveSystem.data).recommendedCampaignId', plan);\n", [6666, 14186]],
+  "scripts/verify-tantalus-priorities-v188.mjs": [[0, 2072], [2310, 6253], "  const campaigns = projectFiorinaHistoricalCampaignsV188(CAMPAIGNS);\n", [6357, 6396], "  assert.equal(CAMPAIGNS.length, 527);\n  assert.equal(CONTENT_COUNTS.campaigns, 527);\n  assert.equal(CONTENT_TARGETS.campaigns, 527);\n", [6605, 9841], "    const campaigns = structuredClone(CAMPAIGNS); mutate(campaigns);\n", [10033, 93451]],
+  "scripts/verify-xeno-arbiter-campaign-v190.mjs": [[0, 245], "import { projectFiorinaHistoricalCampaignsV188 } from './audit-tantalus-priorities-v188.mjs';\n", [415, 1339], "  assert.equal(CONTENT_COUNTS.campaigns, 527);\n", [1464, 10057]],
+  "src/accessibility-v188.js": [[0, 5017], "  { id: 'pump', code: 'KeyB', fr: 'Pomper (pompe manuelle)', en: 'Pump (manual pump)' }\n", [5320, 11100]],
+  "src/app.js": [[0, 933], "import { jumpRouteTextV188, applyJumpTravelTimeV188, jumpArrivalTextV188, infestationJumpGuidanceV188 } from './galaxy-travel-v188.js';\n", [1706, 3560], [3964, 5369], "import { filterAct5CampaignsV188, act5LockReasonV188, act5LockTextV188, applyAct5LaunchAdvantagesV188, applyAct5OperationResultV188, act5TableActionV188,\n", [5549, 7345], "import { spareCrewMemberV188, normalizeCrewPermadeathV188, normalizeCustomDifficultyV188, normalizeOriginV188, CUSTOM_DIFFICULTY_BOUNDS_V188 } from './run-options-v188.js';\n", [7737, 7811], "import { deriveStoryCampaignV188, markStoryDebriefSeenV188, markStoryCinematicSeenV188, STORY_RELAY_CAMPAIGN_ID_V188, storyEndingReachedV188, resolveM577ManifestV188, normalizeStoryCampaignV188, startInterludeV188, interludeCrisisDeckBoundV188, interludeCrisisClearedV188, resolveInterludeV188, rescueJunParkV188, interludeChoicePendingV188, interludeDueV188, markStoryBeatSeenV188, reconcileInterludeCrisisV188 } from './story-campaign-v188.js';\n", [8280, 10186], "import { getJumpReadinessV115, confirmJumpV115, prepareJumpV116, cancelJumpV116, getJumpProgressV116, isJumpChargingV116, getShipWorldIdV116 } from './galaxy-jump-v115.js';\n", [10342, 11538], "import { paidRewardsV188, paidRewardsLineV188, strategyLogTitleV188, rebindDeploymentOperationV188 } from './mission-debrief-v188.js';\n", [11752, 23263], [24006, 27872], [27941, 30808], [30939, 31435], "  withHubDestinationSignsV138, withHubNpcInterdeckRoutesV165, withHubNpcInterdeckPassageV165, withHubNpcStationRelaysV166, withHubLiftTransitV163\n", [31602, 31660], "const HubGame = withHubArmoryStorefrontV169(withHubDepthRoomsV188(withHubMotionTrackerV160(withForgeDecorationV141(withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubEcho8LockerV188(NativeHubGame)))))));\n", [31896, 32414], "hubEngine.crisisDeckBoundV188 = crisis => interludeCrisisDeckBoundV188(saveSystem.data, crisis);\n", [32902, 38103], "function simulateElapsed(previousHours, { generateCrisis = true, minimumCrisisScore } = {}) {\n", [38218, 38522], "    minimumCrisisScore\n", [38570, 39214], [39444, 39574], "function runTimedMutation(mutation, successMessage, { duringTransitV116 = false } = {}) {\n", [39684, 39991], "    simulateElapsed(before);\n", [40204, 64235], [64441, 65047], [65500, 69032], [70409, 70795], [72641, 102998], [103106, 105177], "  byId('squad-summary').innerHTML = `${meter('MORAL', systems.morale)}${meter('QUARANTAINE', systems.quarantine)}${meter('COQUE', systems.hull)}<p class=\"detail-copy\">${saveSystem.data.strategy.selectedCrewIds.length}/${MAX_SQUAD_SIZE} affectés · ${saveSystem.data.memorial.length} au mémorial</p>`;\n", [105915, 106795], "    .map(message => `<article class=\"alert-item travel-message-v188\" data-travel-message-v188=\"${escapeHtml(message.kind)}\"><span>${escapeHtml(message.label)}</span><div><strong>${escapeHtml(message.from)}</strong><p>${escapeHtml(message.body)}</p></div></article>`).join('');\n", [107232, 109329], "  info.textContent = en ? `Active sites ${snapshot.active}/${snapshot.activeLimit} · people brought back: ${snapshot.rescued}` : `Chantiers actifs ${snapshot.active}/${snapshot.activeLimit} · personnes ramenées : ${snapshot.rescued}`;\n", [109926, 116656], [116946, 116982], [117796, 117877], [118101, 118487], "  const snapshot = queensSnapshotV188(saveSystem.data, lang, { fuel: queensJumpFuelV188(),\n", [118606, 118720], [118834, 122612], "    text: queensCallTextV188(saveSystem.data, lang, { fuel: queensJumpFuelV188() }),\n", [122725, 129719], [130401, 130438], [130504, 146601], "    const workforce = () => asphodeleStationIndicesV188(saveSystem.data).workforce;\n", [146857, 146984], "      return { text: [lead || S('marketIntro', { day: saveSystem.data.clock.day }), asphodeleTextV188('market', lang)].join(' '),\n", [147174, 153187], "function unlockedCampaignsV188(list) { return filterQueensCampaignsV188(saveSystem.data, filterColonyCampaignsV188(saveSystem.data, filterAct5CampaignsV188(saveSystem.data, filterUnlockedCampaignsV188(saveSystem.data, list)))); }\n", [153510, 179882], "      item.textContent = `${piece.held ? '■' : '□'} ${piece.label}${piece.unavailable ? (en ? ' (not playable yet)' : ' (pas encore jouable)') : ''}`;\n", [180221, 180785], [180819, 183198], "  byId('strategy-log').innerHTML = saveSystem.data.strategy.log.slice(0, 10).map((entry) => `<article class=\"strategy-log-entry ${entry.incident ? 'danger' : ''}\"><span>${currentLanguageV185() === 'en' ? 'D' : 'J'}${entry.day} · ${entry.risk || 0}%</span><strong>${escapeHtml(strategyLogTextV188(strategyLogTitleV188(entry, CAMPAIGNS)))}</strong><p>${escapeHtml(strategyLogTextV188(entry.result))}</p></article>`).join('') || '<p class=\"detail-copy\">Le journal attend votre première décision.</p>';\n", [183771, 185748], "function worldPosition(index) {\n  const angle = index * 2.39996;\n  const radius = Math.min(44, 8 + 5.1 * Math.sqrt(index));\n  return { left: 50 + Math.cos(angle) * radius, top: 50 + Math.sin(angle) * Math.min(42, radius) };\n}\n\n", [185748, 186818], "  byId('world-detail').innerHTML = `<button type=\"button\" class=\"button compact world-sheet-close-v188\" data-world-sheet-close-v188 aria-label=\"Fermer le détail du monde\">FERMER</button><p class=\"eyebrow\">${escapeHtml(world.sector)} · DANGER ${world.danger}</p><h3 id=\"world-detail-title-v188\" tabindex=\"-1\">${escapeHtml(world.name)}</h3><p>${escapeHtml(world.description)}</p><div class=\"mini-tags\">${world.biomes.map((biome) => `<span>${escapeHtml(biome)}</span>`).join('')}</div><div class=\"data-list\"><span>INFESTATION</span><b>${Math.round(state.infestation)}%</b><span>STABILITÉ</span><b>${Math.round(state.stability)}%</b><span>QUARANTAINE</span><b>${Math.round(state.quarantine)}%</b><span>POPULATION</span><b>${number(state.population)}</b></div>${diplomacyStatus}<div class=\"button-row\"><button class=\"button compact\" data-diplomacy=\"aid\" data-world-id=\"${world.id}\" ${diplomacyDisabled}${diplomacyTitle}>AIDE</button><button class=\"button compact\" data-diplomacy=\"quarantine\" data-world-id=\"${world.id}\" ${diplomacyDisabled}${diplomacyTitle}>QUARANTAINE</button><button class=\"button compact\" data-diplomacy=\"trade\" data-world-id=\"${world.id}\" ${diplomacyDisabled}${diplomacyTitle}>COMMERCE</button></div><button class=\"button primary wide\" data-world-operations=\"${world.id}\" ${unlocked ? '' : 'disabled'}>${unlocked ? 'PLANIFIER SUR CE MONDE' : 'ROUTE VERROUILLÉE'}</button>`;\n", [188279, 189159], "  const phoneGrid = snapWorldsToPhoneGridV188(worlds.map(world => ({ id: world.id, ...worldPosition(WORLDS.indexOf(world)) })));\n", [189402, 189594], "    const point = worldPosition(WORLDS.indexOf(world));\n", [189647, 190517], [190550, 190634], [190660, 192472], "  const orbitalWorld = WORLDS.find(world => world.id === getShipWorldIdV116(saveSystem.data));\n", [192472, 193269], [193570, 193674], "  const infestationGuidanceV188 = jump.ready ? null : infestationJumpGuidanceV188(saveSystem.data, document.documentElement.lang);\n  const content = `<section id=\"galaxy-jump-panel-v116\" class=\"galaxy-jump-v115\"><p class=\"eyebrow\">TANTALUS · PRÉPARATION HYPERSPATIALE</p><p>ORBITE · ${escapeHtml(orbitalWorld?.name || 'Position indéterminée')}</p>${preparation}<p>${jump.ready ? escapeHtml(jumpRouteTextV188(jump, document.documentElement.lang)) : escapeHtml(jump.reasons.join(' · '))}</p>${infestationGuidanceV188 ? `<div class=\"hint\" role=\"note\" data-jump-infestation-guidance-v188><p>${escapeHtml(infestationGuidanceV188.why)}</p><p>${escapeHtml(infestationGuidanceV188.how)}</p></div>` : ''}<button class=\"button primary wide\" data-confirm-jump-v115=\"${activeWorld.id}\" ${jump.ready ? '' : 'disabled'}>PRÉPARER LE TRANSIT</button></section>`;\n", [194477, 195592], "      if (applyJumpTravelTimeV188(saveSystem.data, settlement)) settlement.result = `${settlement.result} ${jumpArrivalTextV188(document.documentElement.lang)}`;\n      // V188 colony and crew lot (bible §13.2): the messages that followed the Tantalus arrive late, once per jump.\n      const lateV188 = deliverTravelMessagesV188(saveSystem.data, settlement, { relayRoomReady: asphodeleRelayReadyV188(saveSystem.data) });\n      if (lateV188.length) settlement.result = `${settlement.result} ${travelArrivalNoticeV188(lateV188.length, document.documentElement.lang)}`;\n      // V188 spec 011: the first arrival in the orbit of an open arc (Nacre-7, Echo Basin, TR-0), in the same transaction.\n      const queensArrivalV188 = recordQueensArrivalV188(saveSystem.data, settlement);\n      if (queensArrivalV188) pushCampaignTravelMessageV188(saveSystem.data, queensArrivalV188);\n      // The seized royal egg hatches when the crew wakes above TR-0: the hub's own quarantine crisis (same transaction).\n      if (queensEggCrisisDueV188(saveSystem.data) && startQueensEggCrisisV188(saveSystem.data, createForcedHubCrisisV188))\n        settlement.result = `${settlement.result} ${QUEENS_EGG_CRISIS_NOTICE_V188[document.documentElement.lang === 'en' ? 'en' : 'fr']}`;\n", [195850, 195875], "    }, undefined, { duringTransitV116: true });\n", [195941, 196464], [197790, 198725], [199396, 199597], "  const campaigns = unlockedCampaignsV188(CAMPAIGNS).filter((campaign) => (mode === 'all' || campaign.mode === mode) && JSON.stringify(campaign).toLowerCase().includes(term));\n", [199939, 200475], "    return `<article class=\"catalog-card ${planned ? 'selected' : ''}\" data-index=\"${index + 1}\"><span class=\"eyebrow\">${escapeHtml(campaign.mode)} · ${escapeHtml(campaign.source)}</span><h3>${escapeHtml(campaign.name)}</h3><p>${escapeHtml(campaign.summary)}</p><div class=\"mini-tags\"><span>${escapeHtml(campaign.archiveWorld?.name || world?.name || 'Frontier')}</span><span>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))}</span><span>${campaign.routes} routes</span><span>${completed ? 'ACCOMPLIE' : unlocked ? 'OUVERTE' : 'VERROUILLÉE'}</span></div><footer><span>${escapeHtml(campaign.canon)}</span><button class=\"button compact\" data-plan-campaign=\"${campaign.id}\" ${unlocked ? '' : 'disabled'}>${planned ? 'PLANIFIÉE' : 'PLANIFIER'}</button></footer></article>`;\n", [201524, 207881], "  let campaign = CAMPAIGNS.find((entry) => entry.id === saveSystem.data.strategy.currentOperation?.campaignId)\n    || CAMPAIGNS.find((entry) => entry.id === saveSystem.data.strategy.plannedCampaignId)\n    // V188: the first-hour slice routes the briefing to QZ-18 (bible §53.1).\n    // V188 spec 006: during Act V, its next final mission.\n    || CAMPAIGNS.find((entry) => entry.id === storyStateV188().recommendedCampaignId)\n    || CAMPAIGNS.find((entry) => entry.id === deriveStoryCampaignV188(saveSystem.data).recommendedCampaignId)\n    || CAMPAIGNS.find((entry) => saveSystem.data.galaxy.unlockedWorldIds.includes(entry.worldId));\n", [208173, 208198], "  saveSystem.data.strategy.plannedCampaignId = campaign.id;\n", [208279, 211415], "  const launchRefusalV188 = launchMissingV188.length ? `<p class=\"hint\" role=\"status\" data-launch-refusal-v188>${escapeHtml(strategicCostRefusalV188({ missingCosts: launchMissingV188 }, document.documentElement.lang))}${launchMissingV188.some(entry => entry.key === 'supplies') ? ` ${escapeHtml(colonySupplySourcesTextV188(document.documentElement.lang))}` : ''}</p>` : '';\n", [211928, 214579], "  const specialNotice = specialOperation\n", [214836, 214998], "    : soloNoticeV121;\n", [216306, 216790], "  byId('operation-plan').innerHTML = `<span class=\"eyebrow\">PLAN OPÉRATIONNEL · ${escapeHtml(campaign.mode)}</span><h3>${escapeHtml(campaign.name)}</h3><p>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))} · ${escapeHtml(campaign.archiveWorld?.name || world.name)}</p>${specialNotice}${fiorinaSelectorV114}${recoveryNotice}<div class=\"operation-risk\"><b>${brief.risk}%</b><span>RISQUE</span></div><div class=\"data-list\"><span>TRANSIT</span><b>${brief.hours} h</b><span>COÛT</span><b>${formatCost(brief.cost)}</b><span>RÉCOMPENSE</span><b>${formatCost(brief.reward)}</b>${researchBonusRowV188(campaign)}<span>ESCOUADE</span><b>${fiorinaV114 ? 'RIPLEY · ARCHIVE SOLO' : soloOperationV121 ? 'UN OPÉRATEUR · SOLO' : escapeHtml(crewNames.join(', ') || 'AUCUNE')}</b>${soloOperationV121 ? '' : unavailableCrewRowsV188}<span>ARME</span><b>${fiorinaV114 ? 'FUSÉES DE DIVERSION' : escapeHtml(weapon?.name || 'AUCUNE')}</b><span>ÉQUIPEMENT</span><b>${fiorinaV114 ? 'OUTILS RÉCUPÉRÉS SUR PLACE' : escapeHtml(equipment.join(', ') || 'AUCUN')}</b><span>VÉHICULE</span><b>${escapeHtml(vehicle?.name || 'AUCUN')}${issuedVehicle ? ' · FOURNI SUR ZONE' : ''}</b></div><div class=\"button-row\"><button id=\"operation-launch\" class=\"button primary wide\" ${launchDisabled ? 'disabled' : ''}>${launchLabel}</button>${recoveryAction}</div>${launchRefusalV188}`;\n", [218201, 221577], [223130, 241609], [241792, 249531], [249939, 252564], [252960, 253160], "  return held ? ` · ${held.count} ${document.documentElement.lang === 'en' ? 'ON DECK' : 'AU PONT'} ${held.deck}` : '';\n", [253475, 259312], [259484, 259967], [260106, 260239], [260367, 288677], [288803, 289471], [290029, 291312], [291438, 297194], [297616, 299119], "  campaign = resumedCampaign || campaign || CAMPAIGNS.find((entry) => entry.id === saveSystem.data.strategy.plannedCampaignId);\n", [299347, 300644], [301286, 302329], [302566, 306251], "    const en = document.documentElement.lang === 'en', labels = { turrets: en ? 'Sanaa’s turret belts (+120 ammunition)' : 'bandes des tourelles de Sanaa (+120 munitions)', armour: en ? 'Cal’s plates (armour 100)' : 'plaques de Cal (blindage 100)' };\n", [306632, 306829], "    toast(colonyC5V188.level ? `${en ? 'C5 · Night of the walls: walls level' : 'C5 · La nuit des murs : murs niveau'} ${colonyC5V188.level}${colonyC5V188.ammo ? ` · +${colonyC5V188.ammo} ${en ? 'ammunition' : 'munitions'}` : ''}${colonyC5V188.armour ? ` · ${en ? 'armour' : 'blindage'} ${colonyC5V188.armour}` : ''}.`\n", [307362, 307546], "  byId('mission-title').textContent = campaign.name;\n", [307626, 309726], [311107, 312320], "  if (campaign && world) applyCampaignConsequence(candidate, campaign, world, { success: resolvedSuccess });\n", [312774, 313696], "  const colonyChangeV188 = applyColonyOperationResultV188(candidate, { success: resolvedSuccess, worldId: operation.worldId || campaign?.worldId });\n", [313871, 313984], "  const questChangeV188 = applyCrewQuestOperationResultV188(candidate, { success: resolvedSuccess, worldId: operation.worldId || campaign?.worldId, objective: campaign?.objective || null, campaignId: operation.campaignId });\n", [314233, 314595], [315248, 315631], [315832, 318541], [318704, 339740], "    log.textContent = outcome.success ? `${outcome.result} ${paidRewardsLineV188(outcome.paidV188)}${colonySuppliesLineV188(outcome.suppliesPaidV188, document.documentElement.lang)}` : outcome.result;\n", [340016, 359755], [359931, 366376], [366576, 374683], [374769, 384493], [384712, 384828], [385332, 391153], "    if (target.dataset.confirmJumpV115) {\n      const destination = WORLDS.find(world => world.id === target.dataset.confirmJumpV115);\n      failedJumpOwnerV116 = null;\n      runTimedMutation(() => prepareJumpV116(saveSystem.data, destination, WORLDS));\n    }\n", [391322, 403474], [403562, 403644], [403722, 404952], [405546, 411358], [411394, 416198], "  globalThis.addEventListener('pagehide', () => { clearInterval(galaxyJumpTimerV116); galaxyJumpTimerV116 = null; });\n  globalThis.addEventListener('pageshow', event => { if (event.persisted) startGalaxyJumpSchedulerV116(); });\n", [416781, 417596], [417874, 420540]],
+  "src/colony-missions-v188.js": [[0, 24018], "/** [PROPOSÉ] Sas soudés +40 munitions ; mur nord : blindage 60 ; tourelles sentinelles : +80 munitions. */\n", [24155, 24404], [24690, 24829], "  const bonus = colonyC5LaunchBonusV188(colonyWallsLevelV188(save));\n  if (!bonus.ammo && !bonus.armour) return bonus;\n  if (bonus.ammo && save.player.ammo && typeof save.player.ammo === 'object') save.player.ammo.primary = (Number(save.player.ammo.primary) || 0) + bonus.ammo;\n  if (bonus.armour) save.player.armor = Math.max(Number(save.player.armor) || 0, bonus.armour);\n  return bonus;\n", [24943, 37370]],
+  "src/colony-reconstruction-v188.js": [[0, 6687], "/** Active sites (invested above validated) allowed: 1 + one per two rescued or added [PROPOSÉ]. */\nexport function colonyActiveLimitV188(save) { return 1 + Math.floor((colonyRescuedV188(save) + colonyPopulationBonusRawV188(save)) / 2); }\n", [8089, 9266], [9352, 13619]],
+  "src/content-core-v50.js": [[0, 778], [848, 15325], [20768, 22516], "  ...WEAPON_CATALOG_ADDITIONS_V188]);\n", [22597, 30622], "export const ENEMIES = Object.freeze([...GENERATED_ENEMIES_V50, ...ENEMY_HYBRIDS_V64].map(entry => {\n", [31172, 42404], "  enemies: 571,\n", [42499, 43425]],
+  "src/content.js": [[0, 1396], [1469, 1510], "export const CAMPAIGNS = Object.freeze([...buildCampaignsWithSpecialOperationsV67(buildMireCampaignsV143(CORE_CAMPAIGNS, WORLDS)), BLACK_COCOON_CAMPAIGN_V121, APC_CONVOY_CAMPAIGN_V121, C12_HORDE_CAMPAIGN_V121, ARCHIVE_RELAY_CAMPAIGN_V122, ...NEW_SPECIAL_CAMPAIGNS_V131, ...STATION_CAMPAIGNS_V188, ...ASPHODELE_CAMPAIGNS_V188, ...ACT5_CAMPAIGNS_V188, ...COLONY_CAMPAIGNS_V188, ...ARBITER_CAMPAIGNS_V190, ...QUEENS_CAMPAIGNS_V188, FIORINA_CAMPAIGN_V114]);\n", [1989, 2174], "export const CONTENT_TARGETS = Object.freeze({ ...CORE_CONTENT_TARGETS, campaigns: 527 }); // V188 spec 011: + the nine Arc 1 missions of « La Saison des Reines » (3 story, 3 side, 3 local contracts); V188: + the four Asphodèle station missions (spec 005), + 7 station side missions and 6 contracts (spec 007), + the four Act V missions (spec 006), + the lower-decks night mission orig-asphodele-2 (spec 007 follow-up) + 19 Port-Méridien colony missions and contracts; V190: + the six Xeno Arbiter special operations Second lot (2026-11-23): + 15 missions of Arc 2 (4 story, 4 side, 3 local contracts on Echo Basin) and Arc 3 (2 story, 2 side on TR-0) → 526.\n", [3011, 4424]],
+  "src/crew-quests-v188.js": [[0, 1160], [1232, 14040], "export const CREW_QUESTS_ALL_V188 = Object.freeze([...CREW_QUESTS_V188, ...CREW_QUESTS_TANTALUS_V188, ...CREW_QUESTS_SHIP_LIFE_V188, ...QUEENS_CREW_QUESTS_V188]);\n", [14361, 29872]],
+  "src/depth-hold-sections-v188.js": [[0, 1529], [1600, 19066], [20219, 23362]],
+  "src/galaxy-travel-v188.js": [[0, 635], [944, 994], "// [PROPOSÉ] « un trajet entre systèmes prend des semaines » (§13.2): 14 days, the same for every jump.\n", [1107, 1799], "/** Cost shown before departure (Q21). */\n", [2151, 2199], "  return Object.freeze({ fuel: Math.max(0, Number(readiness?.fuel) || 0), days: JUMP_TRAVEL_DAYS_V188, hours: JUMP_TRAVEL_HOURS_V188 });\n", [2448, 2628], "export function jumpArrivalTextV188(language = 'fr') {\n  return fill(TEXT.arrived[language === 'en' ? 'en' : 'fr'], { days: JUMP_TRAVEL_DAYS_V188 });\n", [2785, 2788], "/** Mutates the candidate save after `confirmJumpV115` returned 'arrived'. Returns the hours added (0 otherwise). */\nexport function applyJumpTravelTimeV188(save, settlement) {\n", [3349, 3528], "  const total = (save.clock.day - 1) * 24 + save.clock.hour + JUMP_TRAVEL_HOURS_V188;\n", [3799, 3902], "  save.galaxy.jumpV116 = { ...save.galaxy.jumpV116, travelDaysV188: JUMP_TRAVEL_DAYS_V188 };\n  return JUMP_TRAVEL_HOURS_V188;\n", [3991, 6474]],
+  "src/game-final-runtime.js": [[0, 40921], "    if (this.environmentStatus.oxygen < this.environmentStatus.maxOxygen && this.environmentStatus.lastHazard !== 'vacuum') this.environmentStatus.oxygen = Math.min(this.environmentStatus.maxOxygen, this.environmentStatus.oxygen + delta * 2);\n", [41759, 55632]],
+  "src/game-production-base.js": [[0, 4436], "  const entries = list(catalog).map((enemy) => ({ enemy, eligibility: buildEnemyEncounterEligibility(enemy, context) }));\n", [4778, 35632]],
+  "src/game-production-runtime.js": [[0, 768], [847, 3046], [3115, 4594], [4667, 5820], [6091, 7158], "const V126ProductionEngine = withPlayerAppearanceV126(V125ProductionEngine);\n", [7359, 10303], [11117, 11412], "export class GameEngine extends withMissionDropshipHandoverV188(withMissionDepthRoomsV188(withQz17LevelDressingV188(withCasteBehaviorsV188(withInsertionSafeZoneV188(withRunOptionsRuntimeV188(withAsphodeleMissionDressingV188(withVfxV188(withFranchiseFidelityV188(withGameplayGapsV188(withCombatFeelV188(withCreatureScaleV188(withFootstepCuesV188(withColonyMissionLevelsV188(withMissionObjectivePanelV188(withStationMissionLevelsV188(withTensionDirectorV188(withArbiterCampaignRuntimeV190(withMagazineRecoveryWorldV168(withArsenalFeedsV188(withMotionTrackerV160(withArchiveRelayPresentationV160(withAlien3ProductionV115(withForgeDecorationV141(withForgeMissionRuntimeV141(withMissionLayerMatteV188(V158ProductionEngine)))))))))))))))))))))))))) {\n", [12300, 23201]],
+  "src/game-v52-level-runtime.js": [[0, 1148], [1395, 16952], [17166, 17721], [17928, 19789], "        spawns: plan.spawns.length\n", [19885, 24888], "      const spawn = plan.anchors.spawn;\n", [24952, 31074], "      const safeRadius = Number(this.insertionSafeZoneV188?.radius) || 0, insertion = plan.anchors?.spawn;\n", [31218, 31615], "        const clear = graphNodes.filter((candidate) => candidate.anchor !== 'spawn' && fromInsertion(candidate) >= safeRadius + INSERTION_SAFE_MARGIN_V188);\n", [31805, 32325], "        const nodes = nodesByZone.get(spawn.zoneId) || [], awayFromInsertion = nodes.filter((node) => node.anchor !== 'spawn');\n", [32481, 32862], "          if (node.anchor === 'spawn' && awayFromInsertion.length) node = awayFromInsertion[index % awayFromInsertion.length];\n          // Awake patrols only: delayed waves stay where their event wakes them.\n          const safeNode = spawn.active ? safeNodeFor(node) : node;\n", [33315, 123128]],
+  "src/held-weapon-renderer-v125.js": [[0, 380], [548, 11323], [11644, 14581], [14900, 14911], [15013, 17492], [17697, 18526], [18691, 18982]],
+  "src/hub-v51-runtime.js": [[0, 25443], "    // spawns there, around its room; its threats wait on that deck until the marine arrives. Other crises\n    // keep the historical behaviour (threats on the marine's deck).\n    if (Number.isInteger(crisis.deck) && HUB_DECKS[crisis.deck] && this.crisisDeckBoundV188?.(crisis) === true) {\n      this.crisis.deckV188 = crisis.deck;\n", [26058, 26698], "    const deck = this.crisis?.deckV188;\n", [26768, 27288], "    return count ? { count, deck: this.crisis.deckV188 } : null;\n", [27382, 54911]],
+  "src/i18n-en-catalog-v185.js": [[0, 844352], "\"65 MONDES // COLONIES SIMULÉES\": \"65 WORLDS // SIMULATED COLONIES\"\n", [903839, 970330], "\"{0} — plaque provisoire dessinée, illustration à produire\": \"{0} — provisional drawn plate, artwork to be produced\"\n", [975492, 975496]],
+  "src/mission-input-v77.js": [[0, 382], "  { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS', fire: 'KeyF', interact: 'KeyE', jump: 'Space' },\n", [616, 4295], "        const held = { left: axis(pad, 0) < -0.25 || buttons[14], right: axis(pad, 0) > 0.25 || buttons[15], up: axis(pad, 1) < -0.25 || buttons[12], down: axis(pad, 1) > 0.25 || buttons[13], fire: buttons[7], interact: buttons[3], jump: buttons[0] };\n", [4739, 14882]],
+  "src/mission-insertion-ui-v62.js": [[0, 27915], [29143, 29509], [29724, 35354]],
+  "src/player-appearance-hub-v126.js": [[0, 147], "import { resolvePlayerModularRigV126, drawPlayerModularRigV126 } from './player-modular-rig-v126.js';\n", [280, 1246], [1499, 3115], [3167, 7098], [7141, 8031], [8453, 10259], [10920, 12018], [12063, 12069]],
+  "src/player-appearance-runtime-v126.js": [[0, 737], [907, 9658], [10168, 10914], [11010, 11629], [11893, 11922], [12586, 14860], [15481, 15964], "      return super.beginPlayerWeaponShotV125(actor);\n", [16269, 20819], [20888, 22842], [22913, 24350], [24419, 25353], [25442, 26247], [26336, 27418]],
+  "src/player-body-rig-v125.js": [[0, 10061], "  if (actor.grounded === false) return { atlas: 'locomotion', frame: finite(actor.vy) < -35 ? 9 : 10, gait: 'airborne', moving: true };\n", [10885, 32982]],
+  "src/player-locomotion-rig-v129.js": [[0, 861], [1094, 21820], "  images = null, locomotionState = null, legDefinitions = {}, groundSupport = null } = {}) {\n", [21956, 24266], "  const hips = { near: point(waist.x + f * hipOffset.near * s, waist.y + hipDrop * s),\n    far: point(waist.x + f * hipOffset.far * s, waist.y + hipDrop * s) };\n", [25049, 25480], "    hips.near = point(center + f * hipOffset.near * s, (hadalPelvis?.y ?? floor - height * s) + pelvisBob * s);\n    hips.far = point(center + f * hipOffset.far * s, hips.near.y);\n", [25713, 26694], [29073, 29697], "    const supportY = Math.max(hips.near.y, ...['near', 'far'].map(side => {\n", [29762, 29807], "      const dx = foot.ankle.x - hips[side].x;\n", [29864, 29941], "    }));\n    const pelvisY = grounded && !staticAction ? supportY : Math.min(waist.y + 28 * s, supportY);\n", [30470, 30603], [30685, 31248], "    legs[side] = { ...leg, clearanceAdjusted };\n", [32611, 33187], "        && segment.right > segment.left && Math.abs(segment.y - leg.sole.y) <= .5\n        && leg.sole.x >= segment.left - 1e-6 && leg.sole.x <= segment.right + 1e-6);\n", [33366, 33476], "    contacts.feet[side] = { point: leg.sole, planted, phase: contact.phase, swing: contact.swing,\n", [33692, 34708], "  ) : point(0, 0);\n", [34754, 35383], "      : point(registeredWaist.x, Math.min(registeredWaist.y, hips.near.y - 12 * s)) : waist;\n", [35486, 36157], "  const pocketLeg = legs.far, pocketFraction = PLAYER_HUMAN_PROPORTIONS_V160.servicePouchThighFraction;\n", [36586, 39605], "    modularLowerLayersV128: lower, locomotionV129: detail });\n", [39944, 40523]],
+  "src/player-modular-rig-v126.js": [[0, 1009], [1106, 12513], "  const lean=Math.atan2(anatomical.neck.x-anatomical.waist.x,anatomical.waist.y-anatomical.neck.y);\n", [12724, 19039], "  const grip=point(bodyRig.shoulders.near.x+f*8*s+sway,bodyRig.shoulders.near.y+55*s);\n  const support=point(bodyRig.shoulders.far.x-f*8*s-sway,bodyRig.shoulders.far.y+55*s);\n", [19610, 21131], "  const resolved=resolvePlayerModularRigV126(options),bodyRig=options.bodyRig;\n", [21131, 21268], [21971, 22953], [23327, 23822], [24132, 24352], [25048, 25211], "  for(const l of resolved.layers)if(l.id!=='back')draw(l);\n", [26278, 27098], [27198, 27349], [27408, 27546]],
+  "src/player-weapon-runtime-v125.js": [[0, 322], [557, 19781], [20180, 22171], "        visualStatus: render.visualStatus };\n", [22385, 24504]],
+  "src/qz17-level-dressing-v188.js": [[0, 1501], "// - « Quatre accès. Aucun ne répond. » (CIN-10): a docking-tube board lists the four accesses that\n//   exist in the level (pressurised spine, service ladder, hull lift, maintenance duct).\n", [1858, 2013], [2106, 5427], "  Object.freeze({ id: 'maintenance', kind: 'vent', ref: 'ship-command-depth-entrance', fr: 'CONDUIT DE MAINTENANCE', en: 'MAINTENANCE DUCT' })\n", [5586, 6195], "  return class Qz17LevelDressingV188 extends Base {\n", [6375, 15431], "/** Docking-tube board, CIN-10: four accesses, none answering. */\n", [15660, 15731], "  const { x, y, w, h } = board;\n  ctx.fillStyle = '#0b1210'; ctx.fillRect(x, y, w, h);\n  ctx.strokeStyle = '#5d6f62'; ctx.lineWidth = 2; ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);\n  ctx.font = '700 9px monospace'; ctx.textAlign = 'left'; ctx.fillStyle = '#c9d6c4';\n  ctx.fillText(english ? 'QZ17 · ACCESS STATUS' : 'QZ17 · ÉTAT DES ACCÈS', x + 8, y + 14);\n  QZ17_ACCESS_POINTS_V188.forEach((access, index) => {\n    const ly = y + 30 + index * 14;\n    ctx.fillStyle = '#b8332b'; ctx.fillRect(x + 8, ly - 7, 7, 7); // no answer\n    ctx.fillStyle = '#9fb3a2'; ctx.fillText(`${index + 1} ${english ? access.en : access.fr}`, x + 20, ly);\n  });\n  ctx.fillStyle = '#d65a4c'; ctx.fillText(english ? 'NONE ANSWERING' : 'AUCUN NE RÉPOND', x + 8, y + h - 6);\n", [15793, 18604]],
+  "src/save.js": [[0, 263], "import { createTravelMessagesV188, normalizeTravelMessagesV188 } from './travel-messages-v188.js';\n", [570, 1388], "import { spareCrewMemberV188, normalizeOriginV188, normalizeCustomDifficultyV188, DEFAULT_CUSTOM_DIFFICULTY_V188 } from './run-options-v188.js';\n", [1717, 1918], [1990, 19964], "      shipWorldIdV116: WORLDS[0].id,\n", [20281, 20950], [20986, 21695], [21887, 22407], "      pumpManualV188: false\n", [22496, 46153], [46273, 61850], "      if (['injured', 'recovering'].includes(member.status) && member.health >= 70) member.status = 'active';\n", [62009, 63824], "  if (kind === 'weapon') return { credits: Math.ceil(((140 + item.damage * 8 + item.magazine * 2 + item.penetration * 3) * factor * discount) / 10) * 10 };\n", [64503, 67830], "    if (strategy.selectedCrewIds.length <= 1) throw new Error('Escouade minimale : un membre.');\n", [67991, 82417], "  if (['injured', 'recovering'].includes(member.status) && member.health >= 70) member.status = 'active';\n", [82617, 82675], "  addStrategyLog(save, { type: 'medical', title: 'Traitement individuel', risk: 0, incident: false, result: crewId + ' stabilisé : santé +' + healing + '.' });\n", [82992, 147419], [147578, 148288], [149283, 150480], [150661, 150840], [151027, 166540]],
+  "src/story-act5-state-v188.js": [[0, 1431], [1722, 3553], [4126, 5809], [5902, 5953]],
+  "src/story-act5-v188.js": [[0, 1195], "import { createAct5V188, normalizeAct5V188, normalizeAct5ConvoyV188, ACT5_OPTION_IDS_V188, ACT5_TRAILER_IDS_V188, ACT5_DROP_CAUSES_V188 } from './story-act5-state-v188.js';\n", [1680, 9279], "    effect: t('Munitions +120 au départ de chaque mission finale', 'Ammunition +120 at the start of each final mission') }),\n", [9556, 16417], [16469, 17997], "    vegaLoyalty: vega, vegaFollows: vega >= ACT5_VEGA_THRESHOLD_V188 });\n", [18087, 19314], "  const resolved = resolveFinalChoiceV188(save, recommended, context);\n", [19454, 21309], "  if (state.advantages.includes('turrets') && save.player.ammo && typeof save.player.ammo === 'object') {\n", [21674, 21919], [22254, 22434], "export const act5BridgeSecondsV188 = save => ACT5_BRIDGE_SECONDS_V188 + (act5StateV188(save).advantages.includes('window') ? 6 : 0);\n", [22611, 30395], [31916, 33700], "    'During the night, a company team tries to recover the creature aboard the Tantalus. The crew pushes it back at the laboratory airlock.')\n", [34188, 40399], "  if (state.decision.recoveryAttempt && state.decision.option === 'hold') lines.push(ACT5_STANDOFF_TEXT_V188.recovery[lang]);\n", [40586, 41213], "/** CIN-61: the real sum of the campaign's rescues (quay civilians, M577 colonists, late colonists). */\nexport function act5RollCallV188(save) { return colonyRescuedV188(save) + act5LateColonistsSavedV188(save); }\n", [41782, 51746], [51955, 55233], "  if (outcome) facts.push({ id: 'creature', text: EPILOGUE_TEXT[outcome][lang] });\n", [55382, 61718]],
+  "src/story-campaign-v188.js": [[0, 575], [795, 3818], [4480, 10668], [11177, 19974]],
+  "src/story-cinematics-v188.js": [[0, 1705], [1912, 10269], "      'Quatre accès. Aucun ne répond. Le détecteur est calme. Trop calme.',\n      'Four accesses. None answering. The tracker is quiet. Too quiet.') })\n", [10445, 20699], "  ...QUEENS_CINEMATICS_V188\n", [20860, 70828], [70989, 74194], "    const sources = new Set(stationSources || act5Sources || biologicalSources || prologueSources || queensSources || Object.values(CINEMATIC_IMAGES_V188));\n", [74479, 77461]],
+  "src/title-screen-v61.js": [[0, 661], "  constructor({ root, app, scene = null, getSave, getRecoveryStatus = () => null, onUnlock, onContinue, onNewTimeline, onForge, onOptions, onDlc, onAliens1986, onCovenant }) {\n", [866, 1345], [1423, 2024], [2097, 2166], [2236, 3480], "      [this.optionsButton, 'openOptions'], [this.newButton, 'requestNewTimeline'], [this.dlcButton, 'openDlc'], [this.forgeButton, 'openForge']]) {\n      if (!button) continue; // Historical title fixtures have no extensions button.\n", [3840, 5364], "    return [this.continueButton, this.newButton, this.dlcButton, this.forgeButton, this.aliens1986Button, this.covenantButton, this.optionsButton]\n", [5558, 11078], "    if (this.root.hidden || this.state !== 'menu') return;\n", [11186, 11228], "    this.suspendInput();\n    if (this.onAliens1986) return this.onAliens1986();\n    globalThis.location.assign('/dlc/aliens-1986/');\n", [12121, 17899], [18142, 18312]],
+  "src/travel-messages-v188.js": [[0, 1104], [1291, 1563], "export const TRAVEL_MESSAGE_KINDS_V188 = Object.freeze(['colony', 'asphodele', 'company', 'origin', 'destination', 'campaign']);\n", [1704, 3204], [3353, 5135], "  const arrival = Math.max(1, Math.floor(Number(save.clock.day) || 1)), departure = Math.max(1, arrival - JUMP_TRAVEL_DAYS_V188);\n", [5524, 7574], [8142, 10327], "      'Call dated day {sent}: infestation {infestation}%. On arrival, {delay} days later: {nowInfestation}%.') })\n", [10483, 13251]],
+  "src/weapon-actions-v130.js": [[0, 1903], [2389, 30930]],
+  "src/weapon-actions-v131.js": [[0, 23267], "        const damage = projectile.damage * falloff + finite(target.armor) * .35 * bypass;\n", [23717, 42173]],
+  "src/world-crisis-core.js": [[0, 19134], [19467, 20519], "    state.infestation = round(clamp(before.infestation + infestationGrowth));\n", [20665, 25595]],
+  "styles.css": [[0, 8187], "/* V188 galaxy map: desktop shows the full name; phones show a short code on a\n   snapped chart grid (44 px targets) and the detail opens as a bottom sheet. */\n", [8520, 8666], "    left: calc((var(--cell-col, 0) + .5) * 100% / var(--cell-columns, 7)) !important;\n    top: calc((var(--cell-row, 0) + .5) * 100% / var(--cell-rows, 10)) !important;\n    width: calc(100% / var(--cell-columns, 7) - 2px);\n", [8666, 40728]],
+  "sw.js": [[0, 91], "const CACHE = 'atf-v143-tantalus-decisions-arsenal-franchise-collier-s1-debat-bioforge-reines-arcs-fiorina-sprites-v116-20261125';\n", [202, 3923], [4008, 13292], [13326, 15999], [16244, 16320], [16724, 16913], [17026, 28235], [28440, 51819]]
+};
+// END TANTALUS PASSE 12 PUBLISHED RECOVERY 20261128
+function publishedBeforePasse12(path, current) {
+  const receipt = passe12Successors[path], edits = passe12PublishedRecovery[path];
+  assert.ok(Array.isArray(edits), 'Missing passe 12 inverse edits: ' + path);
+  assert.equal(sha(current), receipt.currentSha256, 'Unreviewed Tantalus passe 12 source bytes: ' + path);
+  const published = Buffer.concat(edits.map(edit => {
+    if (typeof edit === 'string') return Buffer.from(edit);
+    assert.ok(Array.isArray(edit) && edit.length === 2 && Number.isSafeInteger(edit[0]) && Number.isSafeInteger(edit[1])
+      && edit[0] >= 0 && edit[0] < edit[1] && edit[1] <= current.length, 'Invalid passe 12 inverse edit: ' + path);
+    return current.subarray(edit[0], edit[1]);
+  }));
+  assert.equal(sha(published), receipt.previousSha256, 'Passe 12 inverse edits must recover the exact ba7d8a4d bytes: ' + path);
+  return published;
+}
+const read = path => Object.hasOwn(passe12Successors, path) ? publishedBeforePasse12(path, readCurrent(path)) : readCurrent(path);
+const beforePasse12 = (path, digest) => Object.hasOwn(passe12Successors, path)
+  && digest === passe12Successors[path].currentSha256 ? passe12Successors[path].previousSha256 : digest;
+const publishedDigest = advanceCurrent => (path, endpoint) => beforePasse12(path, advanceCurrent(path, endpoint));
+// Exact ba7d8a4d bytes stand for the reviewed current bytes; any other bytes
+// reach the real verifier unchanged and must be refused by it.
+const currentReader = reader => path => {
+  const bytes = reader(path);
+  return Object.hasOwn(passe12Successors, path) && sha(bytes) === passe12Successors[path].previousSha256
+    ? readCurrent(path) : bytes;
+};
+const advanceBibleDocuments = publishedDigest(advanceBibleDocumentsPasse12);
+const advanceBibleBridge = publishedDigest(advanceBibleBridgePasse12);
+const advanceProductionBible = publishedDigest(advanceProductionBiblePasse12);
+const advanceV116 = publishedDigest(advanceV116Passe12);
+const advanceCovenant = publishedDigest(advanceCovenantPasse12);
+const advanceCovenantV012 = publishedDigest(advanceCovenantV012Passe12);
+const advanceSprites = publishedDigest(advanceSpritesPasse12);
+const advanceAliens = publishedDigest(advanceAliensPasse12);
+const advance = publishedDigest(advancePasse12);
+const reviewedAfterNativeQaResourcesV187 = publishedDigest(reviewedAfterNativeQaResourcesPasse12);
+const reviewedXenoTrialsTantalusJoinV206 = publishedDigest(reviewedXenoTrialsTantalusJoinPasse12);
+const runtimeView = view => Object.freeze(Object.fromEntries(Object.entries(runtimeViewPasse12(view))
+  .map(([path, digest]) => [path, beforePasse12(path, digest)])));
+const verify = (reader = read) => verifyPasse12(currentReader(reader));
+const verifyXenoTrialsTantalusJoinV206 = (reader = read) => verifyXenoTrialsTantalusJoinPasse12(currentReader(reader));
 const audit = 'scripts/audit-dlc-avp-2004-20261125.mjs';
 const expectedPaths = [
   "index.html",
@@ -121,11 +262,44 @@ const expectedSpritePaths = [
 ];
 const expectedSpriteV116Paths = ['.github/workflows/fiorina-native-v114.yml',
   'scripts/qa-fiorina-native-v114.mjs', 'scripts/verify-audit-v143.mjs', 'sw.js'];
-const verifiedPaths = [...new Set([...expectedPaths, ...expectedJoinPaths, ...expectedQualityPaths, ...Object.keys(aliensMerge), ...expectedSpritePaths, ...expectedSpriteV116Paths])];
-const firstEndpoint = path => (successors[path] || joinSuccessors[path] || qualitySuccessors[path] || aliensMerge[path] || spriteSuccessors[path]).previousSha256;
+const expectedCovenantPaths = [
+  "index.html",
+  "package.json",
+  "scripts/build-asset-filter.mjs",
+  "scripts/build.mjs",
+  "scripts/verify-public-release-v86.mjs",
+  "src/title-screen-v61.js"
+];
+const expectedCovenantV012Paths = ['scripts/qa-title-compositions-v163.py', 'scripts/verify-public-release-v86.mjs'];
+const verifiedPaths = [...new Set([...expectedPaths, ...expectedJoinPaths, ...expectedQualityPaths, ...Object.keys(aliensMerge), ...expectedSpritePaths, ...expectedSpriteV116Paths, ...expectedCovenantPaths, ...expectedCovenantV012Paths, ...Object.keys(bibleBridgeSuccessors)])];
+const firstEndpoint = path => (successors[path] || joinSuccessors[path] || qualitySuccessors[path] || aliensMerge[path] || spriteSuccessors[path] || bibleBridgeSuccessors[path]).previousSha256;
 const mergedEndpoint = path => (aliensMerge[path] || qualitySuccessors[path] || joinSuccessors[path] || successors[path])?.currentSha256;
-const finalEndpoint = path => covenantSourceSuccessors[path]?.currentSha256 || spriteV116Successors[path]?.currentSha256 || spriteSuccessors[path]?.currentSha256 || mergedEndpoint(path);
-const brokenChain = /Broken (?:merged-Tantalus-to-AVP host|AVP-to-Fiorina host|joined-host-to-Fiorina-QA|published-AVP-to-Aliens-merge|published-merge-to-Fiorina-sprites|Fiorina-V115-to-V116|V116-to-Covenant-source-art) source chain/;
+const preCovenantEndpoint = path => spriteV116Successors[path]?.currentSha256 || spriteSuccessors[path]?.currentSha256 || mergedEndpoint(path);
+const preCovenantV012Endpoint = path => covenantSuccessors[path]?.currentSha256 || preCovenantEndpoint(path);
+const finalEndpoint = path => covenantV017BibleSuccessors[path]?.currentSha256
+  || covenantBibleMergeSources[path]?.currentSha256
+  || covenantV012Successors[path]?.currentSha256 || covenantSuccessors[path]?.currentSha256
+  || productionBibleSuccessors[path]?.currentSha256 || bibleBridgeSuccessors[path]?.currentSha256
+  || bibleDocumentsSuccessors[path]?.currentSha256 || preCovenantEndpoint(path);
+const brokenChain = /Broken (?:merged-Tantalus-to-AVP host|AVP-to-Fiorina host|joined-host-to-Fiorina-QA|published-AVP-to-Aliens-merge|published-merge-to-Fiorina-sprites|Fiorina-V115-to-V116|published-host-to-Covenant|Covenant-V011-to-V012 host|V116-to-DLC-bible-documents|DLC-bible-document-bridge|DLC-bible-to-AVP-production|Covenant-and-DLC-bibles merge|merged-bible-to-Covenant-V017) source chain/;
+
+const covenantV017CampaignPath = 'docs/narrative/CAMPAGNE_PRINCIPALE.md';
+const covenantV017AppendixBytes = 4803;
+const covenantV017AppendixSha256 = 'd27153bbe216970df12d287d2505e0bf8fe6da85605a0aa185025f6b1f838c03';
+
+// Recover bytes, not a heading-based approximation: the historical bridge and
+// both parent inversions must still verify against the exact published merge.
+function campaignBeforeCovenantV017(bytes) {
+  const receipt = covenantV017BibleSuccessors[covenantV017CampaignPath];
+  assert.equal(bytes.length, 591772, 'Unreviewed Covenant V017 campaign length');
+  const historical = bytes.subarray(0, -covenantV017AppendixBytes);
+  const appendix = bytes.subarray(-covenantV017AppendixBytes);
+  assert.equal(sha(appendix), covenantV017AppendixSha256, 'Unreviewed Covenant V016/V017 appendix bytes');
+  assert.equal(historical.length, 586969, 'Changed historical merged campaign length');
+  assert.equal(sha(historical), receipt.previousSha256, 'Changed historical merged campaign bytes');
+  assert.equal(sha(bytes), receipt.currentSha256, 'Unreviewed Covenant V017 campaign bytes');
+  return historical;
+}
 
 test('AVP published receipts remain immutable while the exact Fiorina join verifies current bytes', () => {
   assert.equal(baseline, '001a20bdc0f9f1a3c835e84d8f3c9434bc159330');
@@ -142,7 +316,7 @@ test('AVP published receipts remain immutable while the exact Fiorina join verif
     joinedSuccessors: expectedJoinPaths.length, qualitySuccessors: expectedQualityPaths.length,
     aliensMergedSuccessors: Object.keys(aliensMerge).length, aliensIncomingSuccessors: Object.keys(aliasesFromAliens).length,
     spriteSuccessors: expectedSpritePaths.length, spriteV116Successors: expectedSpriteV116Paths.length,
-    historicalEvidenceTransferred: false });
+    covenantV012Successors: expectedCovenantV012Paths.length, historicalEvidenceTransferred: false });
 });
 
 test('the Aliens merge joins both exact published parents and refuses any unrecorded incoming endpoint', () => {
@@ -282,6 +456,9 @@ test('the actual terminal imports no audit and cannot admit its own bytes', () =
   assert.equal(Object.hasOwn(aliensIncoming, audit), false);
   assert.equal(Object.hasOwn(spriteSuccessors, audit), false);
   assert.equal(Object.hasOwn(spriteV116Successors, audit), false);
+  assert.equal(Object.hasOwn(covenantSuccessors, audit), false);
+  assert.equal(Object.hasOwn(covenantV012Successors, audit), false);
+  assert.equal(Object.hasOwn(covenantV017BibleSuccessors, audit), false);
   assert.doesNotMatch(source, /from\s+['"].*audit-/);
 });
 
@@ -337,49 +514,741 @@ test('V116 advances exactly four reviewed hosts after the merged V115 receipts',
   assert.equal(Object.hasOwn(spriteV116Successors, audit), false);
 });
 
+test('Covenant advances only six exact reviewed host endpoints after the published V116 parent', () => {
+  assert.equal(covenantBaseline, 'b0df1877a058f0818f96437fdfdea3f21ba7f415');
+  assert.deepEqual(Object.keys(covenantSuccessors).sort(), [...expectedCovenantPaths].sort());
+  assert.equal(sha(JSON.stringify(covenantSuccessors)), 'baa661ba0b58d60fa0278d83c0b6b353cbe70c3b03ddc2ffb39e5a965ef65524');
+  assert.ok(Object.isFrozen(covenantSuccessors));
+  for (const [path, receipt] of Object.entries(covenantSuccessors)) {
+    assert.ok(Object.isFrozen(receipt));
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    assert.equal(receipt.previousSha256, preCovenantEndpoint(path), path);
+    assert.equal(sha(read(path)), finalEndpoint(path), path);
+    assert.equal(advanceCovenant(path, receipt.previousSha256), finalEndpoint(path), path);
+    assert.equal(advance(path, firstEndpoint(path)), finalEndpoint(path), path);
+    if (Object.hasOwn(aliensIncoming, path))
+      assert.equal(advanceAliens(path, aliensIncoming[path]), finalEndpoint(path), path);
+    for (const invalid of [receipt.currentSha256, firstEndpoint(path), '0'.repeat(64), undefined])
+      assert.throws(() => advanceCovenant(path, invalid), /Broken published-host-to-Covenant source chain/, path);
+    assert.deepEqual(runtimeView({ [path]: receipt.previousSha256 }), { [path]: finalEndpoint(path) });
+    assert.deepEqual(runtimeView({ [path]: receipt.currentSha256 }), { [path]: finalEndpoint(path) });
+  }
+  for (const path of ['src/unreviewed.js', 'index.html/extra', '__proto__', 'constructor', audit])
+    assert.equal(advanceCovenant(path, 'unchanged'), 'unchanged', path);
+  assert.equal(Object.hasOwn(covenantSuccessors, audit), false);
+});
 
-test('Covenant source art advances only the exact public path verifier from the V116 baseline', () => {
+test('all pre-Covenant receipt declarations retain their published bytes', () => {
+  const source = withoutTargetReceiptDeclarations(read(audit).toString());
+  const end = source.indexOf('// BEGIN COVENANT V011 HOST RECEIPTS');
+  assert.ok(end > 0);
+  assert.equal(sha(source.slice(0, end)), 'ed20ec02354311aaa7639697bdc05e01b652671ea3291c14ae69f478115b26c0');
+});
+
+// Only these reviewed Covenant edits reconstruct the exact immutable parent.
+// This is a proof over source bytes, not a runtime admission exception.
+const covenantSourceEdits = {
+  "index.html": [
+    [
+      "        <button id=\"title-covenant\" type=\"button\">ALIEN: COVENANT</button>\n",
+      ""
+    ]
+  ],
+  "package.json": [
+    [
+      "    \"qa:fiorina:native-sprites\": \"node scripts/qa-fiorina-native-sprites-v115.mjs\",\n    \"test:covenant\": \"node --test scripts/verify-covenant-sprites-v011.mjs scripts/verify-covenant-integration-v011.mjs\",\n    \"build:covenant\": \"node scripts/build-covenant-v011.mjs\",\n    \"check:covenant\": \"node scripts/build-covenant-v011.mjs --check\",\n    \"qa:covenant\": \"python scripts/qa-covenant-v011.py\",\n    \"qa:covenant:playthrough\": \"node modules/covenant/qa/release-playthrough-v10.cjs\"\n",
+      "    \"qa:fiorina:native-sprites\": \"node scripts/qa-fiorina-native-sprites-v115.mjs\"\n"
+    ]
+  ],
+  "scripts/build-asset-filter.mjs": [
+    [
+      "import { publicCovenantPathAdmissionV011 } from './public-covenant-admissions-v011.mjs';\n",
+      ""
+    ],
+    [
+      "    const covenantAdmission = publicCovenantPathAdmissionV011(sourcePath, { directory: sourcePath === 'assets/openai/sprites/alien-covenant-v011', built: true });\n    if (covenantAdmission !== null) return covenantAdmission;\n",
+      ""
+    ]
+  ],
+  "scripts/build.mjs": [
+    [
+      "import { buildCovenantDlcV011 } from './build-covenant-v011.mjs';\n",
+      ""
+    ],
+    [
+      "await buildCovenantDlcV011(root, output);\n",
+      ""
+    ]
+  ],
+  "scripts/verify-public-release-v86.mjs": [
+    [
+      "import { publicCovenantPathAdmissionV011 } from './public-covenant-admissions-v011.mjs';\nimport { verifyCovenantBundleV011, verifyCovenantAssetsV011, COVENANT_PROVENANCE_V011,\n  reviewedCovenantSourceMetadataV011 } from './build-covenant-v011.mjs';\n",
+      ""
+    ],
+    [
+      "  const covenantAdmission = publicCovenantPathAdmissionV011(path, { directory, built });\n  if (covenantAdmission !== null) return covenantAdmission;\n",
+      ""
+    ],
+    [
+      "      if (!built && path === COVENANT_PROVENANCE_V011) {\n        // Exact reviewed source metadata, including sprite prompts and public URLs.\n        // The path gate above rejects this file from every built distribution.\n        const bytes = await readFile(join(directory, entry.name));\n        assert.equal(reviewedCovenantSourceMetadataV011(path, bytes, { built }), true,\n          'Unreviewed Covenant source metadata bytes: ' + path);\n        continue;\n      }\n",
+      ""
+    ],
+    [
+      "  if (built) await verifyCovenantAssetsV011(root);\n  else await verifyCovenantBundleV011(root);\n",
+      ""
+    ]
+  ],
+  "src/title-screen-v61.js": [
+    [
+      "  constructor({ root, app, scene = null, getSave, getRecoveryStatus = () => null, onUnlock, onContinue, onNewTimeline, onForge, onOptions, onDlc, onAliens1986, onCovenant }) {\n",
+      "  constructor({ root, app, scene = null, getSave, getRecoveryStatus = () => null, onUnlock, onContinue, onNewTimeline, onForge, onOptions, onDlc, onAliens1986 }) {\n"
+    ],
+    [
+      "    this.onCovenant = onCovenant;\n",
+      ""
+    ],
+    [
+      "    this.covenantButton = root.querySelector('#title-covenant');\n",
+      ""
+    ],
+    [
+      "    if (this.covenantButton) listen(this.covenantButton, 'click', (event) => {\n      if (event.detail <= 1) this.openCovenant();\n    });\n",
+      ""
+    ],
+    [
+      "    return [this.continueButton, this.newButton, this.dlcButton, this.forgeButton, this.aliens1986Button, this.covenantButton, this.optionsButton]\n",
+      "    return [this.continueButton, this.newButton, this.dlcButton, this.forgeButton, this.aliens1986Button, this.optionsButton]\n"
+    ],
+    [
+      "  openCovenant() {\n    if (this.root.hidden || this.state !== 'menu') return;\n    this.cancelNewTimelineConfirmation();\n    this.suspendInput();\n    if (this.onCovenant) return this.onCovenant();\n    globalThis.location.assign('/dlc/covenant/?from=tantalus');\n  }\n\n",
+      ""
+    ]
+  ]
+};
+test('removing only the reviewed Covenant host edits recovers all six exact parent sources', () => {
+  assert.deepEqual(Object.keys(covenantSourceEdits).sort(), [...expectedCovenantPaths].sort());
+  for (const [path, edits] of Object.entries(covenantSourceEdits)) {
+    let source = withoutCovenantV012HostEdits(path, withoutTargetHostEdits(path, read(path).toString()));
+    for (const [current, previous] of edits) {
+      assert.notEqual(current, '', path);
+      assert.equal(source.split(current).length, 2, 'Missing or repeated Covenant source edit: ' + path);
+      source = source.replace(current, () => previous);
+    }
+    assert.equal(sha(source), covenantSuccessors[path].previousSha256, 'Unrelated host change: ' + path);
+  }
+});
+
+// These two inverse edits prove the exact aa6e3cc parent, without accepting other source changes.
+const covenantV012SourceEdits = {
+  "scripts/qa-title-compositions-v163.py": [
+    [
+      "                    expected_focus = ['title-continue', 'title-new', 'title-dlc', 'title-forge',\n                                      'title-aliens1986', 'title-covenant', 'title-options']\n                    focus_order = []\n                    for _ in range(len(expected_focus)):\n                        focus_order.append(observed(page)['focus'])\n                        page.keyboard.press('ArrowDown')\n                    check(label + ': native keyboard reaches each existing menu action once', focus_order == expected_focus)",
+      "                    focus_order = []\n                    for _ in range(5):\n                        focus_order.append(observed(page)['focus'])\n                        page.keyboard.press('ArrowDown')\n                    check(label + ': native keyboard reaches each existing menu action once', focus_order == ['title-continue', 'title-new', 'title-dlc', 'title-forge', 'title-options'])"
+    ]
+  ],
+  "scripts/verify-public-release-v86.mjs": [
+    [
+      "verifyCovenantAssetsV011, covenantSourceMetadataPathV011,",
+      "verifyCovenantAssetsV011, COVENANT_PROVENANCE_V011,"
+    ],
+    [
+      "if (!built && covenantSourceMetadataPathV011(path)) {",
+      "if (!built && path === COVENANT_PROVENANCE_V011) {"
+    ]
+  ]
+};
+function withoutCovenantV012HostEdits(path, text) {
+  for (const [current, previous] of covenantV012SourceEdits[path] || []) {
+    assert.equal(text.split(current).length, 2, 'Missing or repeated Covenant V012 source edit: ' + path);
+    text = text.replace(current, () => previous);
+  }
+  return text;
+}
+
+test('Covenant V012 advances only two exact sources from the published V011 head', () => {
+  assert.equal(covenantV012Baseline, 'aa6e3ccdecd54a5d20905e9d5cb6f9273cc27fa9');
+  assert.deepEqual(Object.keys(covenantV012Successors).sort(), [...expectedCovenantV012Paths].sort());
+  assert.equal(sha(JSON.stringify(covenantV012Successors)), 'ae421a28f1097236bdd7acc6e4db4fcb98ed09a7a595b99b762fb2954822f946');
+  assert.ok(Object.isFrozen(covenantV012Successors));
+  for (const [path, receipt] of Object.entries(covenantV012Successors)) {
+    assert.ok(Object.isFrozen(receipt));
+    assert.equal(receipt.previousSha256, preCovenantV012Endpoint(path), path);
+    assert.equal(sha(read(path)), finalEndpoint(path), path);
+    assert.equal(advanceCovenantV012(path, receipt.previousSha256), finalEndpoint(path), path);
+    assert.equal(advance(path, firstEndpoint(path)), finalEndpoint(path), path);
+    if (Object.hasOwn(aliensIncoming, path))
+      assert.equal(advanceAliens(path, aliensIncoming[path]), finalEndpoint(path), path);
+    for (const invalid of [receipt.currentSha256, firstEndpoint(path), '0'.repeat(64), undefined])
+      assert.throws(() => advanceCovenantV012(path, invalid), /Broken Covenant-V011-to-V012 host source chain/, path);
+    assert.deepEqual(runtimeView({ [path]: receipt.previousSha256 }), { [path]: finalEndpoint(path) });
+    assert.deepEqual(runtimeView({ [path]: receipt.currentSha256 }), { [path]: finalEndpoint(path) });
+  }
+  for (const path of ['src/unreviewed.js', '__proto__', 'constructor', audit])
+    assert.equal(advanceCovenantV012(path, 'unchanged'), 'unchanged', path);
+  assert.equal(Object.hasOwn(covenantV012Successors, audit), false);
+});
+
+test('all published receipt declarations including Covenant V011 remain byte-identical', () => {
+  const source = withoutTargetReceiptDeclarations(read(audit).toString()), end = source.indexOf('// BEGIN COVENANT V012 HOST RECEIPTS');
+  assert.ok(end > 0);
+  assert.equal(sha(source.slice(0, end)), '58ebb68d615843dda9113ba88d69534b1cb1394a9262cf638e7ad173ef1ca731');
+  assert.equal(sha(JSON.stringify(covenantSuccessors)), 'baa661ba0b58d60fa0278d83c0b6b353cbe70c3b03ddc2ffb39e5a965ef65524');
+});
+
+test('removing only the reviewed V012 source edits recovers both exact V011 parent sources', () => {
+  assert.deepEqual(Object.keys(covenantV012SourceEdits).sort(), [...expectedCovenantV012Paths].sort());
+  for (const [path, receipt] of Object.entries(covenantV012Successors)) {
+    const previous = withoutCovenantV012HostEdits(path, withoutTargetHostEdits(path, read(path).toString()));
+    assert.equal(sha(previous), receipt.previousSha256, 'Unrelated V012 host change: ' + path);
+  }
+});
+
+
+// These projections prove the immutable parent bytes. They never relax runtime
+// admissions: the real reader still hashes the three merged source files.
+const targetReceiptDeclarations = "// BEGIN DLC BIBLE DOCUMENT HOST RECEIPTS 20261126\n// Source-only paths follow the exact V116 baseline. Historical receipts and\n// earlier QA remain unchanged; this stage grants no artistic or runtime approval.\nexport const AVP_DLC_BIBLE_DOCUMENTS_BASELINE_20261126 = 'b0df1877a058f0818f96437fdfdea3f21ba7f415';\nexport const AVP_DLC_BIBLE_DOCUMENTS_SUCCESSORS_20261126 = Object.freeze(Object.fromEntries(\n  Object.entries({\n  \"scripts/verify-public-release-v86.mjs\": {\n    \"previousSha256\": \"6c42dac3d674ebbfb07a3bb5953faa76d5d246f10b889b793d9d916031efcf3f\",\n    \"currentSha256\": \"699e7e0234f0528ffe1e7be1b78b6d0130a5f7cb364ac1be1e670c1b625f7558\"\n  }\n}).map(([path, receipt]) => [path, Object.freeze(receipt)])\n));\n// END DLC BIBLE DOCUMENT HOST RECEIPTS 20261126\n\n// BEGIN DLC BIBLE BRIDGE HOST RECEIPTS 20261126\n// PR 68 added the campaign-to-DLC index link without its source successor.\n// Record that exact document change after the published document-admission stage.\n// This source-only receipt changes no campaign content, game state or art status.\nexport const AVP_DLC_BIBLE_BRIDGE_BASELINE_20261126 = '16686e8681cc0370db3fa3df2967704ef1862155';\nexport const AVP_DLC_BIBLE_BRIDGE_SUCCESSORS_20261126 = Object.freeze(Object.fromEntries(\n  Object.entries({\n  \"docs/narrative/CAMPAGNE_PRINCIPALE.md\": {\n    \"previousSha256\": \"aa4681a3a1eec25fb8bb2ef4502fd0a0dbcffd10bb57a8092b3fbc559bfc51b2\",\n    \"currentSha256\": \"0828b50f85fb83f3e10a831ceb0f8d5aa489e20a289007057758d03b836bfcf2\"\n  }\n}).map(([path, receipt]) => [path, Object.freeze(receipt)])\n));\n// END DLC BIBLE BRIDGE HOST RECEIPTS 20261126\n\n// BEGIN AVP PRODUCTION BIBLE HOST RECEIPTS 20261126\n// A closed source-only production inventory follows the exact corrected bible head.\n// Earlier receipts remain immutable; this stage grants no gameplay or art approval.\nexport const AVP_PRODUCTION_BIBLE_BASELINE_20261126 = '268b1a517c60338899578a165e9784c5b7313dba';\nexport const AVP_PRODUCTION_BIBLE_SUCCESSORS_20261126 = Object.freeze(Object.fromEntries(\n  Object.entries({\n  \"scripts/verify-public-release-v86.mjs\": {\n    \"previousSha256\": \"699e7e0234f0528ffe1e7be1b78b6d0130a5f7cb364ac1be1e670c1b625f7558\",\n    \"currentSha256\": \"ee4324f23d1a4d3282f55490ea19222dcc9bcea096f4a38d3dce4c937b74916b\"\n  },\n  \"scripts/build-asset-filter.mjs\": {\n    \"previousSha256\": \"c49bbc4bf3598a633f78c98febff0309e54b367e5643e4a98daf0371d9b91a56\",\n    \"currentSha256\": \"5735cc0a8110342349313df1c70cba220308238ee756674a357f45aa98a4f8bd\"\n  }\n}).map(([path, receipt]) => [path, Object.freeze(receipt)])\n));\n// END AVP PRODUCTION BIBLE HOST RECEIPTS 20261126\n\n";
+const targetSourceEdits = {
+  "scripts/build-asset-filter.mjs": [
+    [
+      "  'assets/openai/sprites/avp2004-production-v001',\n  'docs/narrative/dlc/avp-2004-production-20261126',\n",
+      ""
+    ]
+  ],
+  "scripts/verify-public-release-v86.mjs": [
+    [
+      "  // DLC bible consolidation: exact source-only documents, never shipped.\n  'docs/narrative/dlc',\n  'docs/narrative/dlc/RECUPERATION_20261126.json',\n  'docs/narrative/dlc/RECUPERATION_20261126.md',\n  'docs/narrative/DLC_DISCUSSIONS_20261126.json',\n  'docs/narrative/DLC_INDEX_20261126.md',\n  'docs/narrative/dlc/40th-anniversary.md',\n  'docs/narrative/dlc/alien-1979-nostromo.md',\n  'docs/narrative/dlc/alien-blackout.md',\n  'docs/narrative/dlc/alien-covenant.md',\n  'docs/narrative/dlc/alien-earth.md',\n  'docs/narrative/dlc/alien-isolation.md',\n  'docs/narrative/dlc/alien-resurrection.md',\n  'docs/narrative/dlc/alien-romulus.md',\n  'docs/narrative/dlc/alien3-fiorina.md',\n  'docs/narrative/dlc/alien5-projet-lazare.md',\n  'docs/narrative/dlc/aliens-1986.md',\n  'docs/narrative/dlc/avp-2004.md',\n  'docs/narrative/dlc/avp-requiem.md',\n  'docs/narrative/dlc/colonial-marines.md',\n  'docs/narrative/dlc/out-of-the-shadows.md',\n  'docs/narrative/dlc/prometheus.md',\n  'docs/narrative/dlc/river-of-pain.md',\n  'docs/narrative/dlc/sea-of-sorrows.md',\n",
+      ""
+    ],
+    [
+      "// Exact AVP production sources remain outside the playable distribution.\n// A generated candidate is not a runtime asset or a fidelity certification.\nconst AVP_PRODUCTION_SOURCE_DIRECTORIES_20261126 = new Set([\n  \"docs/narrative/dlc/avp-2004-production-20261126\",\n  \"assets/openai/sprites/avp2004-production-v001\"\n]);\nconst AVP_PRODUCTION_SOURCE_FILES_20261126 = new Set([\n  \"docs/narrative/dlc/avp-2004-production-20261126/README.md\",\n  \"docs/narrative/dlc/avp-2004-production-20261126/SOURCES.md\",\n  \"docs/narrative/dlc/avp-2004-production-20261126/INVENTORY.md\",\n  \"docs/narrative/dlc/avp-2004-production-20261126/runtime-inventory.json\",\n  \"docs/narrative/dlc/avp-2004-production-20261126/PRODUCTION_SPECIFICATIONS.md\",\n  \"docs/narrative/dlc/avp-2004-production-20261126/production-specs.json\",\n  \"docs/narrative/dlc/avp-2004-production-20261126/GALLERY.md\",\n  \"docs/narrative/dlc/avp-2004-production-20261126/manifest.json\",\n  \"docs/narrative/dlc/avp-2004-production-20261126/canon-research.json\",\n  \"assets/openai/sprites/avp2004-production-v001/chestburster-human-avp2004-v001.png\",\n  \"assets/openai/sprites/avp2004-production-v001/piper-maru-avp2004-v001.png\",\n  \"assets/openai/sprites/avp2004-production-v001/earth-avp2004-v001.png\",\n  \"assets/openai/sprites/avp2004-production-v001/glacier-face-avp2004-v001.png\",\n  \"assets/openai/sprites/avp2004-production-v001/snowcat-avp2004-v001.png\",\n  \"assets/openai/sprites/avp2004-production-v001/whalebone-arch-avp2004-v001.png\",\n  \"assets/openai/sprites/avp2004-production-v001/whaling-station-facade-avp2004-v001.png\",\n  \"assets/openai/sprites/avp2004-production-v001/weyland-satellite-avp2004-v001.png\"\n]);\n\n",
+      ""
+    ],
+    [
+      "  if (AVP_PRODUCTION_SOURCE_DIRECTORIES_20261126.has(path)) return !built && directory;\n  if (typeof path === 'string' && [...AVP_PRODUCTION_SOURCE_DIRECTORIES_20261126].some(root => path.startsWith(root + '/')))\n    return !built && !directory && AVP_PRODUCTION_SOURCE_FILES_20261126.has(path);\n",
+      ""
+    ]
+  ]
+};
+const covenantCampaignAppendices = "\n---\n\n## Annexe de production — DLC Alien: Covenant V0.14\n\nLe suivi détaillé du DLC est regroupé dans la [bible Covenant V0.14](../covenant/BIBLE_COVENANT_V014.md) et son [inventaire structuré](../covenant/BIBLE_COVENANT_V014.json) : personnages et variantes, lieux, armes, accessoires, véhicules, vaisseaux, terrains et planète. Chaque entrée distingue la source retrouvée, la présence dans le moteur, l’image disponible, son admission et les manques encore ouverts. Ces adaptations du film gardent leur provenance propre, distincte des campagnes originales décrites ci-dessus.\n\nLa consolidation parallèle de PR68 reste consultable dans son [index des DLC épinglé](https://github.com/darknigthmare/aliens-tantalus-frontier/blob/16686e8681cc0370db3fa3df2967704ef1862155/docs/narrative/DLC_INDEX_20261126.md) et sa [fiche Covenant historique](https://github.com/darknigthmare/aliens-tantalus-frontier/blob/16686e8681cc0370db3fa3df2967704ef1862155/docs/narrative/dlc/alien-covenant.md). Ses comptes datés conservent leur version ; l’annexe V0.14 les rapproche des sources effectivement récupérées et du suivi courant, sans modifier cette branche. La production d’une image et les résultats techniques ne certifient pas la fidélité 1:1.\n\n\n## Covenant — continuation V0.15 : sprites récupérés et bible détaillée\n\nMise à jour du 26 novembre 2026. Cette annexe poursuit l’inventaire Covenant V0.14 et conserve ses données historiques.\n\nLa continuation ajoute **22 PNG originaux** : huit phases de marche de Ricks, huit d’Oram et six équipements (consoles du Covenant et du Lander, leurs deux sièges, table centrale du pont et table médicale avec colonne). Les originaux ont été récupérés et leurs empreintes vérifiées après l’incident de l’environnement. Le total atteint **125 PNG dans les sources**, dont **72 utilisés par le runtime V0.14** et **53 hors runtime**.\n\nLe jeu conserve **cinq cycles et 40 phases intégrées**. Les deux nouvelles séries, soit seize phases, sont au catalogue documentaire ; elles n’ajoutent pas de cycle au rendu. Leurs planches finales ont été revues, mais les pivots, la cadence et l’animation continue restent à valider. Les nouveaux équipements conservent leurs limites de rapprochement avec les objets natifs.\n\nLa bible V015 reprend les **315 références** et détaille les personnages, lieux, armes, props, véhicules, vaisseaux, terrains et planètes. Les 23 profils, 126 familles de props / 630 occurrences, 57 fiches spatiales, 67 liaisons, 134 seuils, sept familles d’armes, 16 familles de terrains et trois fiches planétaires sont conservés. Les mises à jour datées distinguent l’apparence sourcée, les PNG présents, les manques, les états attendus et les prochaines actions.\n\nDocuments de référence :\n\n- [Bible Covenant V015 — fiches détaillées](../covenant/BIBLE_COVENANT_V015.md).\n- [Bible Covenant V015 — vue HTML](../covenant/BIBLE_COVENANT_V015.html).\n- [Bible Covenant V015 — données JSON](../covenant/BIBLE_COVENANT_V015.json).\n- [État des sprites et manques V015](../covenant/SPRITES_V015_STATUS.md).\n- [Provenance et portée de vérification V015](../covenant/PROVENANCE_V015.json).\n- [Manifeste des 22 nouveaux PNG](../../assets/openai/sprites/alien-covenant-v015/manifest.json).\n\nLes 15 profils mobiles de PNJ sans marche intégrée restent ouverts ; 13 ne disposent pas encore de série PNG de marche publiée. Les quatre courses joueurs, les sept familles d’armes et les autres besoins demeurent suivis. Aucun PNG de ce lot n’attend encore sa récupération. Le checkpoint Oram non téléversé au moment de l’interruption est conservé comme historique résolu, sans modifier le statut courant des huit originaux publiés.\n\nLes formats V015 livrés sont Markdown, HTML et JSON. Le dernier classeur XLSX finalisé reste V014 ; aucun XLSX ni pack ZIP V015 n’est inclus. Les bibles V014 et les PNG antérieurs restent inchangés. Les références de film, les concepts de production, les adaptations pour le jeu et l’admission dans le rendu gardent des statuts distincts. **La fidélité filmique 1:1 n’est pas certifiée.**\n\n";
+function withoutTargetReceiptDeclarations(source) {
+  assert.equal(sha(targetReceiptDeclarations), 'ed53c2e5ec231fcff4e951252e7fcbee5be99c73884420cc61bcdb61397c327c');
+  assert.equal(source.split(targetReceiptDeclarations).length, 2,
+    'Missing or repeated target receipt declaration block');
+  return source.replace(targetReceiptDeclarations, '');
+}
+function undoExactSourceEdits(path, source, edits) {
+  for (const [current, previous] of edits || []) {
+    assert.notEqual(current, '', path);
+    assert.equal(source.split(current).length, 2, 'Missing or repeated merge source edit: ' + path);
+    source = source.replace(current, () => previous);
+  }
+  return source;
+}
+function withoutTargetHostEdits(path, source) {
+  if (!Object.hasOwn(targetSourceEdits, path)) return source;
+  const receipt = covenantBibleMergeSources[path];
+  assert.equal(sha(source), receipt.currentSha256, 'Unreviewed merged source: ' + path);
+  const covenant = undoExactSourceEdits(path, source, targetSourceEdits[path]);
+  assert.equal(sha(covenant), receipt.covenantSha256, 'Target removal must recover the exact Covenant parent: ' + path);
+  return covenant;
+}
+
+test('DLC bible documents advance only the exact public path verifier from the V116 baseline', () => {
   const path = 'scripts/verify-public-release-v86.mjs';
-  assert.equal(covenantSourceBaseline, 'b0df1877a058f0818f96437fdfdea3f21ba7f415');
-  assert.deepEqual(Object.keys(covenantSourceSuccessors), [path]);
-  assert.equal(sha(JSON.stringify(covenantSourceSuccessors)), '81e11456c221d67fab56633a836f5a176c82e0d5c161cb4b489d5d402e9e70c6');
-  assert.ok(Object.isFrozen(covenantSourceSuccessors));
-  const receipt = covenantSourceSuccessors[path];
+  assert.equal(bibleDocumentsBaseline, 'b0df1877a058f0818f96437fdfdea3f21ba7f415');
+  assert.deepEqual(Object.keys(bibleDocumentsSuccessors), [path]);
+  assert.equal(sha(JSON.stringify(bibleDocumentsSuccessors)), '880cbccbca1045dca2e6603597bb6706f704811a30053ec5b2cb18ef392572f2');
+  assert.ok(Object.isFrozen(bibleDocumentsSuccessors));
+  const receipt = bibleDocumentsSuccessors[path];
   assert.ok(Object.isFrozen(receipt));
   assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
   assert.equal(receipt.previousSha256, spriteSuccessors[path].currentSha256);
-  assert.equal(sha(read(path)), receipt.currentSha256);
-  assert.equal(advanceCovenantSource(path, receipt.previousSha256), receipt.currentSha256);
+  assert.equal(sha(read(path)), finalEndpoint(path));
+  assert.equal(advanceBibleDocuments(path, receipt.previousSha256), finalEndpoint(path));
   for (const value of [receipt.currentSha256, '0'.repeat(64), undefined])
-    assert.throws(() => advanceCovenantSource(path, value), /Broken V116-to-Covenant-source-art source chain/);
+    assert.throws(() => advanceBibleDocuments(path, value), /Broken V116-to-DLC-bible-documents source chain/);
   for (const value of [receipt.previousSha256, receipt.currentSha256])
-    assert.deepEqual(runtimeView({ [path]: value }), { [path]: receipt.currentSha256 });
+    assert.deepEqual(runtimeView({ [path]: value }), { [path]: finalEndpoint(path) });
   for (const path of ['src/unreviewed.js', '__proto__', 'constructor', audit])
-    assert.equal(advanceCovenantSource(path, 'unchanged'), 'unchanged', path);
-  assert.equal(Object.hasOwn(covenantSourceSuccessors, audit), false);
+    assert.equal(advanceBibleDocuments(path, 'unchanged'), 'unchanged', path);
+  assert.equal(Object.hasOwn(bibleDocumentsSuccessors, audit), false);
 });
 
-test('Covenant source admission is closed, type-specific and excluded from every built distribution', () => {
-  const directory = 'docs/development/covenant-sprites-20261126';
+
+test('DLC bible admission is limited to the exact documents and excludes them from built distributions', () => {
   const files = [
-  "docs/development/covenant-sprites-20261126/neomorph-adult-citadel.png",
-  "docs/development/covenant-sprites-20261126/facehugger-covenant.png",
-  "docs/development/covenant-sprites-20261126/ovomorph-covenant.png",
-  "docs/development/covenant-sprites-20261126/manifest.json",
-  "docs/development/covenant-sprites-20261126/README.md",
-  "docs/development/covenant-sprites-20261126/gallery.html"
-];
-  assert.equal(isPublicDistributionPathV86(directory, { directory: true }), true);
-  assert.equal(isPublicDistributionPathV86(directory), false);
-  assert.equal(isPublicDistributionPathV86(directory, { directory: true, built: true }), false);
+    "docs/narrative/DLC_DISCUSSIONS_20261126.json",
+    "docs/narrative/DLC_INDEX_20261126.md",
+    "docs/narrative/dlc/40th-anniversary.md",
+    "docs/narrative/dlc/RECUPERATION_20261126.json",
+    "docs/narrative/dlc/RECUPERATION_20261126.md",
+    "docs/narrative/dlc/alien-1979-nostromo.md",
+    "docs/narrative/dlc/alien-blackout.md",
+    "docs/narrative/dlc/alien-covenant.md",
+    "docs/narrative/dlc/alien-earth.md",
+    "docs/narrative/dlc/alien-isolation.md",
+    "docs/narrative/dlc/alien-resurrection.md",
+    "docs/narrative/dlc/alien-romulus.md",
+    "docs/narrative/dlc/alien3-fiorina.md",
+    "docs/narrative/dlc/alien5-projet-lazare.md",
+    "docs/narrative/dlc/aliens-1986.md",
+    "docs/narrative/dlc/avp-2004.md",
+    "docs/narrative/dlc/avp-requiem.md",
+    "docs/narrative/dlc/colonial-marines.md",
+    "docs/narrative/dlc/out-of-the-shadows.md",
+    "docs/narrative/dlc/prometheus.md",
+    "docs/narrative/dlc/river-of-pain.md",
+    "docs/narrative/dlc/sea-of-sorrows.md"
+  ];
+  assert.equal(files.length, 22);
   for (const path of files) {
+    assert.equal(isPublicDistributionPathV86(path), true, path);
+    assert.equal(isPublicDistributionPathV86(path, { built: true }), false, path);
+  }
+  assert.equal(isPublicDistributionPathV86('docs/narrative/dlc', { directory: true }), true);
+  assert.equal(isPublicDistributionPathV86('docs/narrative/dlc', { directory: true, built: true }), false);
+  for (const path of ['docs/narrative/dlc/unreviewed.md', 'docs/narrative/dlc/extra.png',
+    'docs/narrative/dlc/nested/file.md', 'docs/narrative/dlc/../unreviewed.md',
+    'docs/narrative/dlc/RECUPERATION_20261126.JSON']) {
+    assert.equal(isPublicDistributionPathV86(path), false, path);
+    assert.equal(isPublicDistributionPathV86(path, { directory: true }), false, path);
+  }
+});
+
+
+test('the campaign-to-DLC bible link advances its exact historical document and preserves all published receipts', () => {
+  const path = 'docs/narrative/CAMPAGNE_PRINCIPALE.md';
+  assert.equal(bibleBridgeBaseline, '16686e8681cc0370db3fa3df2967704ef1862155');
+  assert.deepEqual(Object.keys(bibleBridgeSuccessors), [path]);
+  assert.equal(sha(JSON.stringify(bibleBridgeSuccessors)), '9144fec80c7f058a58d9c027af8addcb61e4bb5f5abd8503d9ef4967d2b70edc');
+  assert.ok(Object.isFrozen(bibleBridgeSuccessors) && Object.isFrozen(bibleBridgeSuccessors[path]));
+  const receipt = bibleBridgeSuccessors[path];
+  assert.equal(receipt.previousSha256, xenoJoin.successors[path].currentSha256);
+  const currentDocument = read(path);
+  const document = campaignBeforeCovenantV017(currentDocument).toString();
+  const addition = "## DLC issus des œuvres — reprise du 26 novembre 2026\n\nLa [bible et l'index des DLC](DLC_INDEX_20261126.md) regroupent les 18 familles retrouvées, les décisions des discussions disponibles, leurs versions, PR et manques documentés. La provenance originale annoncée ci-dessus concerne les campagnes Cocyte et leurs annexes ; les adaptations des œuvres et la branche originale Projet Lazare gardent leurs sources et leurs limites dans cet index. La fidélité 1:1 reste une cible suivie élément par élément.\n\n";
+  assert.equal(document.split(addition).length, 2, 'Exactly one index bridge is added');
+  const withoutBridge = document.replace(addition, '');
+  assert.equal(sha(withoutBridge), covenantBibleMergeSources[path].covenantSha256,
+    'Removing the exact target bridge recovers the published Covenant parent');
+  assert.equal(document.split(covenantCampaignAppendices).length, 2,
+    'Exactly one unchanged Covenant appendix suffix is present');
+  assert.ok(document.endsWith(covenantCampaignAppendices));
+  assert.equal(sha(document.slice(0, -covenantCampaignAppendices.length)), receipt.currentSha256,
+    'Removing the exact Covenant appendices recovers the published target document');
+  assert.equal(sha(withoutBridge.slice(0, -covenantCampaignAppendices.length)), receipt.previousSha256,
+    'Removing both reviewed contributions recovers the exact common campaign bible');
+  assert.equal(sha(document), covenantBibleMergeSources[path].currentSha256);
+  assert.equal(sha(currentDocument), finalEndpoint(path));
+  assert.equal(advanceBibleBridge(path, receipt.previousSha256), finalEndpoint(path));
+  assert.equal(reviewedXenoTrialsTantalusJoinV206(path, xenoJoin.successors[path].previousSha256), finalEndpoint(path));
+  for (const value of [receipt.currentSha256, '0'.repeat(64), undefined])
+    assert.throws(() => advanceBibleBridge(path, value), /Broken DLC-bible-document-bridge source chain/);
+  for (const path of ['src/unreviewed.js', '__proto__', 'constructor', audit])
+    assert.equal(advanceBibleBridge(path, 'unchanged'), 'unchanged');
+  const terminal = read(audit).toString();
+  assert.equal(sha(terminal.slice(0, terminal.indexOf('// BEGIN DLC BIBLE BRIDGE HOST RECEIPTS 20261126'))),
+    '6dec230cc7c3e1da4d06fc7e72bcb2af42359732218d711402d1b35ed42ee159', 'All preceding AVP, Aliens, Fiorina and DLC document receipts are preserved');
+  assert.equal(Object.hasOwn(bibleBridgeSuccessors, audit), false);
+});
+
+test('the complete Tantalus join accepts the reviewed campaign link and rejects one changed document byte', () => {
+  assert.ok(verifyXenoTrialsTantalusJoinV206().successors > 0);
+  const path = 'docs/narrative/CAMPAGNE_PRINCIPALE.md';
+  const altered = candidate => candidate === path ? Buffer.concat([read(candidate), Buffer.from('\n')]) : read(candidate);
+  assert.throws(() => verifyXenoTrialsTantalusJoinV206(altered), /Unreviewed tantalus-join source bytes: docs\/narrative\/CAMPAGNE_PRINCIPALE\.md/);
+});
+
+
+// Source documents and individual PNG candidates; none are admitted to gameplay.
+const avpProductionDocumentDirectory = 'docs/narrative/dlc/avp-2004-production-20261126';
+const avpProductionAssetDirectory = 'assets/openai/sprites/avp2004-production-v001';
+const avpProductionDocumentPaths = [
+  "docs/narrative/dlc/avp-2004-production-20261126/README.md",
+  "docs/narrative/dlc/avp-2004-production-20261126/SOURCES.md",
+  "docs/narrative/dlc/avp-2004-production-20261126/INVENTORY.md",
+  "docs/narrative/dlc/avp-2004-production-20261126/runtime-inventory.json",
+  "docs/narrative/dlc/avp-2004-production-20261126/PRODUCTION_SPECIFICATIONS.md",
+  "docs/narrative/dlc/avp-2004-production-20261126/production-specs.json",
+  "docs/narrative/dlc/avp-2004-production-20261126/GALLERY.md",
+  "docs/narrative/dlc/avp-2004-production-20261126/manifest.json",
+  "docs/narrative/dlc/avp-2004-production-20261126/canon-research.json"
+];
+const avpProductionPngPaths = [
+  "assets/openai/sprites/avp2004-production-v001/chestburster-human-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/piper-maru-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/earth-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/glacier-face-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/snowcat-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/whalebone-arch-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/whaling-station-facade-avp2004-v001.png",
+  "assets/openai/sprites/avp2004-production-v001/weyland-satellite-avp2004-v001.png"
+];
+
+test('AVP production advances only its two exact source admission hosts after the corrected bible head', () => {
+  assert.equal(productionBibleBaseline, '268b1a517c60338899578a165e9784c5b7313dba');
+  assert.deepEqual(Object.keys(productionBibleSuccessors), ['scripts/verify-public-release-v86.mjs', 'scripts/build-asset-filter.mjs']);
+  assert.equal(sha(JSON.stringify(productionBibleSuccessors)), '06bf85ba4eff298ce3a1f19fc7e706e7f636760a9ea3343cffce72eb43d6a973');
+  assert.ok(Object.isFrozen(productionBibleSuccessors));
+  for (const [path, receipt] of Object.entries(productionBibleSuccessors)) {
+    assert.ok(Object.isFrozen(receipt));
+    const prior = bibleDocumentsSuccessors[path] || spriteSuccessors[path];
+    assert.equal(receipt.previousSha256, prior.currentSha256, path);
+    assert.equal(sha(read(path)), finalEndpoint(path), path);
+    assert.equal(advanceProductionBible(path, receipt.previousSha256), finalEndpoint(path), path);
+    assert.equal(advance(path, firstEndpoint(path)), finalEndpoint(path), path);
+    for (const value of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => advanceProductionBible(path, value), /Broken DLC-bible-to-AVP-production source chain/);
+    for (const value of [receipt.previousSha256, receipt.currentSha256])
+      assert.deepEqual(runtimeView({ [path]: value }), { [path]: finalEndpoint(path) });
+  }
+  const terminal = read(audit).toString();
+  assert.equal(sha(terminal.slice(0, terminal.indexOf('// BEGIN AVP PRODUCTION BIBLE HOST RECEIPTS 20261126'))),
+    '35a14e4f36ab0f8ab0bc119f248d66ecf965e4be24af7d2c77382d9948d8160d', 'All published receipt declarations, including the campaign bridge, remain exact');
+  assert.equal(Object.hasOwn(productionBibleSuccessors, audit), false);
+  for (const path of ['src/unreviewed.js', '__proto__', 'constructor', audit])
+    assert.equal(advanceProductionBible(path, 'unchanged'), 'unchanged');
+});
+
+test('AVP production documents and PNG candidates have closed source admission and are excluded from the build', () => {
+  const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+  const filter = createBuildAssetFilter(projectRoot);
+  for (const directory of [avpProductionDocumentDirectory, avpProductionAssetDirectory]) {
+    assert.equal(isPublicDistributionPathV86(directory, { directory: true }), true, directory);
+    assert.equal(isPublicDistributionPathV86(directory, { directory: true, built: true }), false, directory);
+    assert.equal(isPublicDistributionPathV86(directory), false, directory);
+    assert.ok(EXCLUDED_BUILD_ASSET_PATHS.includes(directory));
+    assert.equal(filter(join(projectRoot, directory)), false, directory);
+    for (const suffix of ['unreviewed.md', 'extra.png', 'nested/file.png', '../unreviewed.md', 'MANIFEST.JSON']) {
+      const path = directory + '/' + suffix;
+      assert.equal(isPublicDistributionPathV86(path), false, path);
+      assert.equal(isPublicDistributionPathV86(path, { directory: true }), false, path);
+      assert.equal(filter(join(projectRoot, directory, 'nested/unreviewed.png')), false);
+    }
+  }
+  for (const path of [...avpProductionDocumentPaths, ...avpProductionPngPaths]) {
     assert.equal(isPublicDistributionPathV86(path), true, path);
     assert.equal(isPublicDistributionPathV86(path, { directory: true }), false, path);
     assert.equal(isPublicDistributionPathV86(path, { built: true }), false, path);
+    assert.equal(filter(join(projectRoot, path)), false, path);
+    assert.ok(lstatSync(join(projectRoot, path)).isFile(), path);
+    assert.equal(lstatSync(join(projectRoot, path)).isSymbolicLink(), false, path);
   }
-  for (const path of [directory + '/extra.png', directory + '/nested/file.png',
-    directory + '/README.md/extra', directory + '/../README.md', directory + '/manifest.JSON']) {
-    assert.equal(isPublicDistributionPathV86(path), false, path);
-    assert.equal(isPublicDistributionPathV86(path, { directory: true }), false, path);
+  assert.deepEqual(readdirSync(join(projectRoot, avpProductionAssetDirectory)).sort(),
+    avpProductionPngPaths.map(path => path.slice(avpProductionAssetDirectory.length + 1)).sort());
+  for (const path of avpProductionDocumentPaths.filter(path => path.endsWith('.json')))
+    assert.doesNotThrow(() => JSON.parse(read(path).toString()), path);
+});
+
+test('the AVP production manifest pins each original PNG and keeps generated, integrated and exact states separate', () => {
+  const manifest = JSON.parse(read(avpProductionDocumentDirectory + '/manifest.json').toString());
+  assert.ok(Array.isArray(manifest.files) && Array.isArray(manifest.references) && Array.isArray(manifest.generationAttempts));
+  assert.deepEqual(manifest.files.map(entry => entry.path).sort(), [...avpProductionPngPaths].sort());
+  assert.equal(new Set(manifest.files.map(entry => entry.path)).size, manifest.files.length);
+  const references = new Set(manifest.references.map(entry => entry.id));
+  assert.equal(references.size, manifest.references.length);
+  for (const reference of manifest.references) {
+    assert.ok(typeof reference.id === 'string' && reference.id.length > 0);
+    assert.match(reference.url, /^https:\/\//);
+    assert.ok(typeof reference.kind === 'string' && reference.kind.length > 0);
+  }
+  for (const entry of manifest.files) {
+    const bytes = read(entry.path);
+    assert.equal(bytes.length, entry.bytes, entry.path);
+    assert.match(entry.sha256, /^[a-f0-9]{64}$/);
+    assert.equal(sha(bytes), entry.sha256, entry.path);
+    if (entry.gitBlobSha !== undefined) {
+      assert.match(entry.gitBlobSha, /^[a-f0-9]{40}$/);
+      assert.equal(createHash('sha1').update('blob ' + bytes.length).update(Buffer.from([0])).update(bytes).digest('hex'), entry.gitBlobSha, entry.path);
+    }
+    assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], entry.path);
+    assert.equal(bytes.subarray(12, 16).toString(), 'IHDR', entry.path);
+    assert.equal(bytes.readUInt32BE(16), entry.width, entry.path);
+    assert.equal(bytes.readUInt32BE(20), entry.height, entry.path);
+    assert.ok(entry.width > 0 && entry.height > 0);
+    assert.equal(entry.generated, true);
+    assert.equal(entry.status, 'candidate');
+    assert.equal(entry.runtimeIntegrated, false);
+    assert.equal(entry.exact, false);
+    assert.ok(typeof entry.promptKey === 'string' && entry.promptKey.length > 0);
+    assert.ok(Array.isArray(entry.sourceRefs) && entry.sourceRefs.length > 0);
+    for (const reference of entry.sourceRefs) assert.ok(references.has(reference), entry.path + ': ' + reference);
+    assert.ok(entry.review && (typeof entry.review === 'string' ? entry.review.length > 0 : Object.keys(entry.review).length > 0));
+  }
+});
+
+test('the Covenant and DLC bible merge joins only three exact sources from both published parents', () => {
+  assert.deepEqual(covenantBibleMergeBaselines, {
+    commonCommit: 'b0df1877a058f0818f96437fdfdea3f21ba7f415',
+    covenantCommit: '9ee21033a71fc0f965ef270fa560d13eaa89d813',
+    targetCommit: '2e8309081d206b86d9f234ebfc33c13ea74970f4'
+  });
+  assert.deepEqual(Object.keys(covenantBibleMergeSources).sort(), [
+    'docs/narrative/CAMPAGNE_PRINCIPALE.md',
+    'scripts/build-asset-filter.mjs', 'scripts/verify-public-release-v86.mjs'
+  ]);
+  assert.equal(sha(JSON.stringify(covenantBibleMergeSources)), '74761c461a5855d46dc8b0189cb29f13acbdeb3be722051c76966e6a365f252a');
+  assert.ok(Object.isFrozen(covenantBibleMergeBaselines) && Object.isFrozen(covenantBibleMergeSources));
+  for (const [path, receipt] of Object.entries(covenantBibleMergeSources)) {
+    assert.ok(Object.isFrozen(receipt));
+    assert.deepEqual(Object.keys(receipt).sort(),
+      ['commonSha256', 'covenantSha256', 'currentSha256', 'targetSha256']);
+    const mergedSource = path === covenantV017CampaignPath
+      ? campaignBeforeCovenantV017(read(path)) : read(path);
+    assert.equal(sha(mergedSource), receipt.currentSha256, path);
+    assert.equal(sha(read(path)), finalEndpoint(path), path);
+    for (const endpoint of [receipt.covenantSha256, receipt.targetSha256])
+      assert.equal(advanceCovenantBibleMerge(path, endpoint), receipt.currentSha256, path);
+    for (const endpoint of [receipt.commonSha256, receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => advanceCovenantBibleMerge(path, endpoint),
+        /Broken Covenant-and-DLC-bibles merge source chain/, path);
+  }
+  for (const path of ['src/unreviewed.js', '__proto__', 'constructor', audit])
+    assert.equal(advanceCovenantBibleMerge(path, 'unchanged'), 'unchanged', path);
+  assert.equal(Object.hasOwn(covenantBibleMergeSources, audit), false);
+});
+
+test('inverse merge edits recover both exact admission parents and the common guard bytes', () => {
+  assert.deepEqual(Object.keys(targetSourceEdits).sort(),
+    ['scripts/build-asset-filter.mjs', 'scripts/verify-public-release-v86.mjs']);
+  for (const path of Object.keys(targetSourceEdits)) {
+    const source = read(path).toString(), receipt = covenantBibleMergeSources[path];
+    const covenant = withoutTargetHostEdits(path, source);
+    const target = undoExactSourceEdits(path,
+      withoutCovenantV012HostEdits(path, source), covenantSourceEdits[path]);
+    const common = undoExactSourceEdits(path,
+      withoutCovenantV012HostEdits(path, covenant), covenantSourceEdits[path]);
+    assert.equal(sha(covenant), receipt.covenantSha256, path);
+    assert.equal(sha(target), receipt.targetSha256, path);
+    assert.equal(sha(common), receipt.commonSha256, path);
+    if (path === 'scripts/verify-public-release-v86.mjs') {
+      const privateRules = text => text.match(/const PRIVATE_TEXT = \[[\s\S]*?\n\];/)[0];
+      assert.equal(privateRules(source), privateRules(covenant));
+      assert.equal(privateRules(source), privateRules(target));
+      assert.equal(privateRules(source), privateRules(common));
+    }
+  }
+});
+
+test('runtime source views converge from either published merge parent and accept no unknown digest', () => {
+  const expected = {}, covenant = {}, target = {}, historicalMerged = {};
+  for (const [path, receipt] of Object.entries(covenantBibleMergeSources)) {
+    expected[path] = finalEndpoint(path);
+    historicalMerged[path] = receipt.currentSha256;
+    covenant[path] = receipt.covenantSha256;
+    target[path] = receipt.targetSha256;
+    assert.throws(() => runtimeView({ [path]: 'f'.repeat(64) }),
+      /Incorrect AVP host runtime view predecessor/, path);
+  }
+  assert.deepEqual(runtimeView(covenant), expected);
+  assert.deepEqual(runtimeView(target), expected);
+  assert.deepEqual(runtimeView(historicalMerged), expected);
+  assert.deepEqual(runtimeView(expected), expected);
+  assert.ok(Object.isFrozen(runtimeView(covenant)));
+});
+
+test('Covenant V017 advances only the exact merged campaign and preserves every historical declaration', () => {
+  const path = covenantV017CampaignPath;
+  const receipt = covenantV017BibleSuccessors[path];
+  assert.equal(covenantV017BibleBaseline, '6c2d610b7faf9ed88fc6c6977a98411ad1880940');
+  assert.deepEqual(covenantV017BibleSuccessors, {
+    [path]: {
+      previousSha256: '7f318ee44a83d3cf0fd7a84b48aa94ae7d7a51d25253ae0c289a7e862a37a525',
+      currentSha256: 'e74a6c39b2e4e85f658680578b4e0d03963bc8a42d642638dae4551c302b837c'
+    }
+  });
+  assert.ok(Object.isFrozen(covenantV017BibleSuccessors) && Object.isFrozen(receipt));
+  assert.equal(receipt.previousSha256, covenantBibleMergeSources[path].currentSha256);
+  assert.equal(advanceCovenantV017Bible(path, receipt.previousSha256), receipt.currentSha256);
+  assert.equal(advance(path, firstEndpoint(path)), receipt.currentSha256);
+  assert.equal(sha(read(path)), receipt.currentSha256);
+  for (const endpoint of [receipt.currentSha256, covenantBibleMergeSources[path].commonSha256,
+    covenantBibleMergeSources[path].covenantSha256, covenantBibleMergeSources[path].targetSha256,
+    '0'.repeat(64), undefined])
+    assert.throws(() => advanceCovenantV017Bible(path, endpoint),
+      /Broken merged-bible-to-Covenant-V017 source chain/);
+  for (const candidate of ['src/unreviewed.js', path + '/extra', '__proto__', 'constructor', audit]) {
+    assert.equal(Object.hasOwn(covenantV017BibleSuccessors, candidate), false, candidate);
+    assert.equal(advanceCovenantV017Bible(candidate, 'unreviewed'), 'unreviewed', candidate);
+  }
+  const terminal = read(audit).toString();
+  const marker = '// BEGIN COVENANT V017 BIBLE HOST RECEIPTS 20261126';
+  assert.equal(terminal.split(marker).length, 2);
+  assert.equal(sha(terminal.slice(0, terminal.indexOf(marker))),
+    '265cfc6a482a93251fb7270b21d2f828a066cbca326e8e5c33dcd910ed06163c',
+    'All receipt declarations through the published Covenant/DLC merge remain exact');
+  assert.equal(Buffer.byteLength(covenantCampaignAppendices), 4177);
+  assert.equal(sha(covenantCampaignAppendices),
+    'a75388aa46650c46468ba77131b4c5aff479fc7c5d11b6b958a1e81d57e22e23',
+    'The historical V014/V015 suffix fixture remains byte-identical');
+});
+
+test('exact campaign recovery rejects absent, altered or duplicated appendices and changed historical bytes', () => {
+  const path = covenantV017CampaignPath, current = read(path);
+  const historical = campaignBeforeCovenantV017(current);
+  const appendix = current.subarray(-covenantV017AppendixBytes);
+  const alteredAppendix = Buffer.from(current);
+  alteredAppendix[alteredAppendix.length - 1] ^= 1;
+  const alteredHistorical = Buffer.from(current);
+  alteredHistorical[0] ^= 1;
+  const invalidDocuments = [
+    ['absent appendix', historical],
+    ['truncated appendix', current.subarray(0, -1)],
+    ['altered appendix', alteredAppendix],
+    ['duplicated appendix', Buffer.concat([current, appendix])],
+    ['changed historical prefix', alteredHistorical]
+  ];
+  for (const [label, bytes] of invalidDocuments) {
+    assert.throws(() => campaignBeforeCovenantV017(bytes),
+      /Unreviewed Covenant|Changed historical merged campaign/, label);
+    assert.throws(() => verify(candidate => candidate === path ? bytes : read(candidate)),
+      /Unreviewed AVP host source bytes: docs\/narrative\/CAMPAGNE_PRINCIPALE\.md/, label);
+  }
+  assert.equal(sha(historical), covenantBibleMergeSources[path].currentSha256);
+  assert.equal(sha(appendix), covenantV017AppendixSha256);
+});
+
+test('the V017 campaign successor remains source-only and changes no general admission guard', () => {
+  const path = covenantV017CampaignPath;
+  const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+  assert.equal(isPublicDistributionPathV86(path), true);
+  assert.ok(lstatSync(join(projectRoot, path)).isFile());
+  assert.equal(lstatSync(join(projectRoot, path)).isSymbolicLink(), false);
+  assert.equal(isPublicDistributionPathV86(path, { built: true }), false);
+  // The builder copies only its runtime roots; the asset filter is not a
+  // general document filter. Built admission rejects the document and parents.
+  for (const directory of ['docs', 'docs/narrative'])
+    assert.equal(isPublicDistributionPathV86(directory, { directory: true, built: true }), false, directory);
+  for (const candidate of [path + '.unreviewed', 'docs/narrative/CAMPAGNE_PRINCIPALE_V017.md',
+    'docs/narrative/unreviewed/extra.md']) {
+    assert.equal(isPublicDistributionPathV86(candidate), false, candidate);
+    assert.equal(isPublicDistributionPathV86(candidate, { built: true }), false, candidate);
+  }
+  for (const guard of ['scripts/verify-public-release-v86.mjs', 'scripts/build-asset-filter.mjs']) {
+    assert.equal(sha(read(guard)), covenantBibleMergeSources[guard].currentSha256, guard);
+    assert.equal(Object.hasOwn(covenantV017BibleSuccessors, guard), false, guard);
+  }
+});
+
+test('Tantalus passe 12 advances only pinned sources from their exact ba7d8a4d bytes to the merged bytes', () => {
+  assert.equal(passe12Baseline, 'ba7d8a4dc347547d56063f398ac2b7e938570edb');
+  assert.ok(Object.isFrozen(passe12Successors));
+  assert.ok(Object.keys(passe12Successors).length > 0);
+  assert.deepEqual(Object.keys(passe12PublishedRecovery).sort(), Object.keys(passe12Successors).sort());
+  for (const [path, receipt] of Object.entries(passe12Successors)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256'], path);
+    assert.match(receipt.previousSha256, /^[a-f0-9]{64}$/, path);
+    assert.match(receipt.currentSha256, /^[a-f0-9]{64}$/, path);
+    assert.notEqual(receipt.previousSha256, receipt.currentSha256, path);
+    assert.equal(sha(readCurrent(path)), receipt.currentSha256, path);
+    assert.equal(sha(read(path)), receipt.previousSha256, path);
+    assert.equal(advanceOnlyPasse12(path, receipt.previousSha256), receipt.currentSha256, path);
+    for (const endpoint of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => advanceOnlyPasse12(path, endpoint),
+        /Broken published-head-to-Tantalus-passe-12 source chain/, path);
+  }
+  for (const candidate of ['src/unreviewed.js', '__proto__', 'constructor', audit,
+    'scripts/audit-tantalus-priorities-v188.mjs', 'scripts/audit-xeno-production-assets-v206.mjs']) {
+    assert.equal(Object.hasOwn(passe12Successors, candidate), false, candidate);
+    assert.equal(advanceOnlyPasse12(candidate, 'unreviewed'), 'unreviewed', candidate);
+  }
+  const terminal = readCurrent(audit).toString();
+  const marker = '// BEGIN TANTALUS PASSE 12 HOST RECEIPTS 20261128';
+  assert.equal(terminal.split(marker).length, 2);
+  assert.equal(sha(terminal.slice(0, terminal.indexOf(marker))),
+    '33008a761010d84284ef98fa49a378e7292408f74116b3b45818bf7b4c57c1f4',
+    'All receipt declarations through Covenant V017 remain exact');
+});
+
+test('every published chain reaches the passe 12 bytes through its own historical endpoint', () => {
+  for (const path of verifiedPaths) {
+    const receipt = passe12Successors[path];
+    // finalEndpoint is the published ba7d8a4d endpoint computed from the older receipts alone.
+    const expected = receipt ? receipt.currentSha256 : finalEndpoint(path);
+    if (receipt) assert.equal(receipt.previousSha256, finalEndpoint(path), path);
+    assert.equal(advancePasse12(path, firstEndpoint(path)), expected, path);
+    assert.equal(sha(readCurrent(path)), expected, path);
+    assert.throws(() => advancePasse12(path, expected), brokenChain, path);
+    assert.deepEqual(runtimeViewPasse12({ [path]: firstEndpoint(path) }), { [path]: expected });
+    assert.deepEqual(runtimeViewPasse12({ [path]: finalEndpoint(path) }), { [path]: expected });
+    assert.deepEqual(runtimeViewPasse12({ [path]: expected }), { [path]: expected });
+  }
+  for (const [path, receipt] of Object.entries(passe12Successors)) {
+    assert.deepEqual(runtimeViewPasse12({ [path]: receipt.previousSha256 }), { [path]: receipt.currentSha256 });
+    assert.deepEqual(runtimeViewPasse12({ [path]: receipt.currentSha256 }), { [path]: receipt.currentSha256 });
+    assert.throws(() => runtimeViewPasse12({ [path]: 'f'.repeat(64) }),
+      /Incorrect AVP host runtime view predecessor|Broken published-head-to-Tantalus-passe-12 source chain/, path);
+    assert.equal(advancePasse12('src/unreviewed.js', 'untouched'), 'untouched');
+  }
+  for (const [path, digest] of Object.entries(aliensIncoming)) {
+    const receipt = passe12Successors[path];
+    assert.equal(advanceAliensPasse12(path, digest), receipt ? receipt.currentSha256 : advanceAliens(path, digest), path);
+  }
+});
+
+test('the real verifier accepts the passe 12 bytes and refuses the published or any altered bytes', () => {
+  assert.equal(verifyPasse12().successors, verifiedPaths.length);
+  for (const path of Object.keys(passe12Successors)) {
+    const published = read(path);
+    assert.throws(() => verifyPasse12(candidate => candidate === path ? published : readCurrent(candidate)),
+      /Unreviewed (?:AVP host|Tantalus passe 12) source bytes/, path);
+    const altered = Buffer.concat([readCurrent(path), Buffer.from('\n// unreviewed byte\n')]);
+    assert.throws(() => verifyPasse12(candidate => candidate === path ? altered : readCurrent(candidate)),
+      /Unreviewed (?:AVP host|Tantalus passe 12) source bytes/, path);
+    assert.throws(() => publishedBeforePasse12(path, altered), /Unreviewed Tantalus passe 12 source bytes/, path);
+  }
+});
+
+
+// Source-only PR #69 is now admitted by the dedicated Covenant adapter.
+// The original host receipt (V116 6c42dac3 -> 7b5d58ef) stays in its
+// original parent commit, not spliced into the later cumulative host chain.
+test('Covenant source-art PR #69 preserves the exact six original files and rejects every build admission', () => {
+  const directory = 'docs/development/covenant-sprites-20261126';
+  const pins = Object.freeze({
+  "README.md": "6de47528db2bc0ae2a117f313ba7ba51ef18f209",
+  "facehugger-covenant.png": "8f1161acdb6b59a0fcb9ab61b9647686fb18c3ce",
+  "gallery.html": "81002cd2a9e28e3e7624860aaae31b6246eb62f6",
+  "manifest.json": "6abaa8555e264fb96c327e984fdee3df61161b95",
+  "neomorph-adult-citadel.png": "a6579a83b7b5c92cfa1eb1c6b08a1eb0283b1935",
+  "ovomorph-covenant.png": "d66bc57c9fdc4061752e315a160a78271e82b446"
+});
+  const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+  const filter = createBuildAssetFilter(projectRoot);
+  assert.equal(isPublicDistributionPathV86(directory, {directory:true}), true);
+  assert.equal(isPublicDistributionPathV86(directory), false);
+  assert.equal(isPublicDistributionPathV86(directory, {directory:true,built:true}), false);
+  assert.deepEqual(readdirSync(join(projectRoot,directory)).sort(), Object.keys(pins).sort());
+  assert.equal(filter(join(projectRoot,directory)), false);
+  for(const [name,blob] of Object.entries(pins)) {
+    const path = directory+'/'+name;
+    assert.ok(lstatSync(join(projectRoot,path)).isFile(), path);
+    assert.equal(lstatSync(join(projectRoot,path)).isSymbolicLink(), false, path);
+    const bytes=readCurrent(path);
+    const gitBlob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+    assert.equal(gitBlob,blob,'Original source bytes changed: '+path);
+    assert.equal(isPublicDistributionPathV86(path), true, path);
+    assert.equal(isPublicDistributionPathV86(path,{directory:true}), false,path);
+    assert.equal(isPublicDistributionPathV86(path,{built:true}), false,path);
+    assert.equal(filter(join(projectRoot,path)), false, path);
+  }
+  const manifest=JSON.parse(readCurrent(directory+'/manifest.json'));
+  assert.equal(manifest.assetCount,3);
+  assert.equal(manifest.runtimeIntegrated,false);
+  assert.equal(manifest.verified1to1,false);
+  assert.equal(manifest.assets.reduce((n,row)=>n+row.sizeBytes,0),4414495);
+  for(const row of manifest.assets) {
+    const bytes=readCurrent(row.path);
+    assert.equal(bytes.length,row.sizeBytes);
+    assert.equal(sha(bytes),row.sha256);
+    assert.equal(row.runtimeIntegrated,false);
+    assert.equal(row.verified1to1,false);
+  }
+  for(const path of [directory+'/extra.png',directory+'/nested/file.png',
+    directory+'/README.md/extra',directory+'/../README.md',directory+'/manifest.JSON']) {
+    assert.equal(isPublicDistributionPathV86(path),false,path);
+    assert.equal(isPublicDistributionPathV86(path,{directory:true}),false,path);
+    assert.equal(isPublicDistributionPathV86(path,{built:true}),false,path);
   }
 });

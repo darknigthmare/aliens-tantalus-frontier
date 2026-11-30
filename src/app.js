@@ -2,7 +2,14 @@ import { colonySnapshotV188, investColonySiteV188, applyColonyOperationResultV18
   colonySupplySourcesTextV188, colonySuppliesLineV188 } from './colony-reconstruction-v188.js';
 import { filterUnlockedCampaignsV188, stationLockReasonV188, stationLockTextV188, stationSnapshotV188, cassiusChoicePendingV188, chooseCassiusV188, CASSIUS_CHOICES_V188, CASSIUS_DIALOG_V188, stationReturnSceneDueV188, markStationSceneSeenV188, STATION_SCENES_V188 } from './station-asphodele-v188.js';
 import { startCrewDebateV188, concludeCrewDebateV188, bioforgeCarePolicyV188, bioforgeNarrativeAccessV188, crewQuestActionsV188, acceptCrewQuestV188, crewQuestStepV188, answerCrewQuestStepV188, turnInCrewQuestV188, applyCrewQuestOperationResultV188, crewQuestsSnapshotV188, getCrewQuestV188, davidMemoryRestoredV188, crewQuestEpilogueLineV188, crewQuestNotesV188, crewQuestDoneV188 } from './crew-quests-v188.js';
-import { jumpRouteTextV188, applyJumpTravelTimeV188, jumpArrivalTextV188, infestationJumpGuidanceV188 } from './galaxy-travel-v188.js';
+import { jumpRouteTextV188, applyJumpTravelTimeV188, jumpArrivalTextV188, infestationJumpGuidanceV188, jumpDaysBetweenV188, TRAVEL_INFESTATION_RATE_V188 } from './galaxy-travel-v188.js';
+// V188 spec 015: interstellar voyage (star chart, navigation table, pod, mid-route wakes, watch report, orbit view, title backdrop).
+import { createVoyageUiV188 } from './voyage-ui-v188.js';
+import { voyageInTransitV188, voyagePendingV188, ageingLineV188, selectedLandingSiteV188 } from './voyage-v188.js';
+import { landingSiteRuntimeV188 } from './landing-sites-v188.js';
+import { resolveHeldWeaponProfileV125 } from './held-weapon-profiles-v125.js';
+import { smartgunHeadSightProfileV188 } from './held-grip-styles-v188.js';
+import { withHubVoyageV188 } from './hub-voyage-v188.js';
 import { deliverTravelMessagesV188, travelMessagesListV188, travelArrivalNoticeV188, TRAVEL_MESSAGES_TEXT_V188, pushCampaignTravelMessageV188 } from './travel-messages-v188.js';
 // V188 spec 011: « La Saison des Reines », first side campaign (call, travel, the three arcs, choices, debriefs, the seized egg's crisis).
 import { filterQueensCampaignsV188, queensLockReasonV188, queensLockTextV188, applyQueensOperationResultV188, queensCallDueV188, receiveQueensCallV188,
@@ -16,6 +23,10 @@ import { filterColonyCampaignsV188, colonyLockReasonV188, colonyLockTextV188, ap
   colonyReturnSceneDueV188, markColonySceneSeenV188, COLONY_SCENES_V188, colonyC4DecisionPendingV188, colonyGrueDecisionPendingV188, colonyC4OptionsV188,
   chooseColonyC4V188, chooseColonyGrueV188, COLONY_DECISION_TEXT_V188, COLONY_GRUE_CHOICES_V188, colonyCampaignNameV188 } from './colony-missions-v188.js';
 import { applyColonyLevelResultV188, COLONY_STREET_NO_APC_IDS_V188, colonyPreparationCrewV188 } from './colony-mission-levels-v188.js';
+import { colonySiegeSetupV188 } from './colony-siege-v188.js';
+import { filterStoryQuaiNordCampaignsV188, storyQuaiNordLockReasonV188, storyQuaiNordLockTextV188, applyStoryQuaiNordResultV188 } from './story-quai-nord-v188.js';
+// V188 campaign combat lot C: welding, power routing, cameras and acid in the Interlude hunt (deck 2).
+import { withHubInterludeHuntV188 } from './hub-interlude-hunt-v188.js';
 import { openContentSceneDialogV188 } from './content-gap-ui-v188.js';
 import { withHubAsphodeleV188 } from './hub-asphodele-v188.js';
 import { asphodeleSaveViewV188, asphodeleShuttleStatusV188, boardAsphodeleV188, returnToTantalusV188, leaveAsphodeleForOperationV188, normalizeAsphodeleHubV188,
@@ -27,7 +38,7 @@ import { ASPHODELE_SIDE_MISSIONS_V188, ASPHODELE_CONTRACTS_V188, ASPHODELE_SIDE_
 import { asphodeleMarketViewV188, tradeAsphodeleMarketV188, upgradeCheyenneV188, nextCheyenneUpgradeV188, cheyenneFuelSavingV188, settleQuartersV188, medbayPatientV188,
   asphodeleServiceTextV188, asphodeleRefusalTextV188 } from './asphodele-economy-v188.js';
 import { autoTranslateV185 } from './i18n-auto-v185.js';
-import { filterAct5CampaignsV188, act5LockReasonV188, act5LockTextV188, applyAct5LaunchAdvantagesV188, applyAct5OperationResultV188, act5TableActionV188,
+import { filterAct5CampaignsV188, act5LockReasonV188, act5LockTextV188, applyAct5LaunchAdvantagesV188, applyAct5OperationResultV188, applyAct5SiegeResultV188, act5TableActionV188,
   startAct5CouncilV188, act5CouncilV188, decideAct5V188, advanceAct5ToEndingV188, act5EndingSummaryV188, finishAct5EndingV188, finishAct5EpilogueV188,
   finishAct5CreditsV188, act5StateV188, act5BridgeDueV188, act5BridgeSecondsV188, chooseAct5BridgeV188, ACT5_BRIDGE_TEXT_V188, ACT5_STANDOFF_TEXT_V188,
   act5CrewEpilogueLineV188, markAct5EpilogueTalkV188, act5LockerLabelV188, act5CinematicContextV188, deriveStoryWithAct5V188, act5SnapshotV188,
@@ -45,9 +56,10 @@ import { withHubEcho8LockerV188, echo8LockerNotesV188 } from './hub-echo8-locker
 import { withHubPrologueRoomsV188 } from './hub-prologue-rooms-v188.js';
 import { detectReactiveTriggersV188, selectReactiveLinesV188 } from './reactive-lines-v188.js';
 import { applyAccessibilityV188, installKeyRemapV188, mountKeyBindingsUiV188, normalizeKeyBindingsV188, soundCaptionV188 } from './accessibility-v188.js';
-import { spareCrewMemberV188, normalizeCrewPermadeathV188, normalizeCustomDifficultyV188, normalizeOriginV188, CUSTOM_DIFFICULTY_BOUNDS_V188 } from './run-options-v188.js';
+import { spareCrewMemberV188, squadAvailabilityV188, squadUnavailableMessageV188, storyCrewRestoredNoticeV188, acknowledgeStoryCrewRestoredV188, normalizeStoryCrewRestoredV188, normalizeCrewPermadeathV188, normalizeCustomDifficultyV188, normalizeOriginV188, CUSTOM_DIFFICULTY_BOUNDS_V188 } from './run-options-v188.js';
+import { missionLoadoutVerdictV188 } from './mission-register-v188.js';
 import { cueForGameEventV188, casteCueV188 } from './audio-cues-v188.js';
-import { deriveStoryCampaignV188, markStoryDebriefSeenV188, markStoryCinematicSeenV188, STORY_RELAY_CAMPAIGN_ID_V188, storyEndingReachedV188, resolveM577ManifestV188, normalizeStoryCampaignV188, startInterludeV188, interludeCrisisDeckBoundV188, interludeCrisisClearedV188, resolveInterludeV188, rescueJunParkV188, interludeChoicePendingV188, interludeDueV188, markStoryBeatSeenV188, reconcileInterludeCrisisV188 } from './story-campaign-v188.js';
+import { deriveStoryCampaignV188, storyChapterDoneV188, markStoryDebriefSeenV188, markStoryCinematicSeenV188, STORY_RELAY_CAMPAIGN_ID_V188, storyEndingReachedV188, resolveM577ManifestV188, normalizeStoryCampaignV188, startInterludeV188, interludeCrisisDeckBoundV188, interludeCrisisClearedV188, resolveInterludeV188, rescueJunParkV188, interludeChoicePendingV188, interludeDueV188, markStoryBeatSeenV188, reconcileInterludeCrisisV188 } from './story-campaign-v188.js';
 import { InGameStagingV188, STAGED_BEATS_V188 } from './ingame-staging-v188.js';
 import { openStoryChoiceDialogV188 } from './story-choice-ui-v188.js';
 import { CinematicPlayerV188, CINEMATICS_V188 } from './story-cinematics-v188.js';
@@ -73,7 +85,7 @@ import { setDialogueSpeakerPortraitV168 } from './npc-dialogue-portraits-v168.js
 import { selectPremiumDossierV119 } from './premium-personnel-v119.js';
 import { getAllCostumesV119, getCostumeV119 } from './franchise-costumes-v119.js';
 import { CostumeArchivesUiV119 } from './costume-ui-v119.js';
-import { getJumpReadinessV115, confirmJumpV115, prepareJumpV116, cancelJumpV116, getJumpProgressV116, isJumpChargingV116, getShipWorldIdV116 } from './galaxy-jump-v115.js';
+import { getJumpReadinessV115, confirmJumpV115, cancelJumpV116, getJumpProgressV116, isJumpChargingV116, getShipWorldIdV116 } from './galaxy-jump-v115.js';
 import { setEcho9MarkingV110 } from './echo9-personnel-v110.js';
 import { isLocalDeveloperEnvironmentV119, isDeveloperShortcutV110, resolvePlayerViewV110, getCommandMissionsV110, commandMetricsV110 } from './player-surfaces-v110.js';
 import { getShipAnimalHabitatsV87, getShipAnimalRoomInteractionV87, installShipAnimalHabitatV87 } from './ship-animal-habitat-v87.js';
@@ -87,7 +99,8 @@ import { PlaceablesDockV86 } from './placeables-ui-v86.js';
 import { resolveCrewDefinitionV85 } from './crew-recruitment-v85.js';
 import { squadActionLabelV188, biomeLabelV188, missionFailureLabelV188, checkpointLabelV188, missionLevelLogLineV188, alienSurvivalLogLineV188,
   objectiveActionLabelV188, insertionPhaseLabelV188 } from './mission-log-labels-v188.js';
-import { paidRewardsV188, paidRewardsLineV188, strategyLogTitleV188, rebindDeploymentOperationV188 } from './mission-debrief-v188.js';
+import { paidRewardsV188, paidRewardsLineV188, strategyLogTitleV188, rebindDeploymentOperationV188,
+  applyMissionFuelReturnV188, missionFuelLineV188, missionFuelSourcesTextV188 } from './mission-debrief-v188.js';
 import { commitCrewTransactionV85 } from './crew-transactions-v85.js';
 import { rememberCrewConversationTopicV135 } from './crew-conversation-memory-v135.js';
 import { createFieldMediaRepositoryV135 } from './field-media-v135.js';
@@ -233,6 +246,10 @@ import { createUserReferenceEffectsGalleryV95 } from './user-reference-effects-v
 import { createUserReferenceLibraryV100 } from './user-reference-library-v100.js';
 import { createUserSpecimenBenchV106 } from './user-specimen-bench-v106.js';
 import { installAutoTranslationV185 } from './i18n-auto-v185.js';
+import { filterAddedMissionsV188, addedMissionLockReasonV188, addedMissionLockTextV188, applyAddedMissionResultV188, ADDED_MISSION_IDS_V188 } from './added-missions-v188.js';
+import { bindAnnexMissionNamesV188, annexMissionNameV188 } from './annex-mission-names-v188.js';
+import { addedKesslerBelongingsV188, addedGrueStockBonusV188, addedMarketLeadV188, addedOutcomeLinesV188, addedOutcomePlanNoticeV188, addedWrenDetailV188, addedIvarssonFrontV188 } from './added-mission-outcomes-v188.js';
+import { classifyMissionV188, missionClassLabelV188, campaignMatchesFilterV188, MISSION_CLASS_FILTERS_V188, mireArchiveIsolatedV188, applyMireArchiveRewardV188, mireArchiveRewardTextV188, mireArchivePlanNoticeV188 } from './mission-classes-v188.js';
 import { GALAXY_PHONE_QUERY_V188, snapWorldsToPhoneGridV188, worldShortCodeV188 } from './galaxy-map-mobile-v188.js';
 import { tV185, tFromFrenchV185, tKeepFrenchV185, translateHubPromptV185, initLanguageV185, setLanguageV185, currentLanguageV185, STRINGS_V185, LANGUAGE_EVENT_V185 } from './i18n-v185.js';
 
@@ -288,6 +305,8 @@ let activeView = 'command';
 let worldSheetOpenV188 = false; // V188 phone bottom sheet of the galaxy map
 const hubControlBindingsV133 = [];
 let standaloneContext = null;
+let leavingForEarthV12 = false;
+let audioSceneBeforeEarthV12 = null;
 // A rejected terminal balance never becomes a false victory or a paid retreat.
 let pendingResolutionV121 = null;
 let forgePlaytest = null;
@@ -357,14 +376,16 @@ function applyCloudProfileV119(slot, payload, { owner, expectedRaw }) {
 }
 
 const engine = new GameEngine(byId('game-canvas'), { audio, onEvent: handleGameEvent });
+// V188 spec 015: the last entry (withHubVoyageV188) adds the navigation table, the hypersleep pod and the mid-route wake contact.
 const NativeHubGame = [
   withHubTrainingV132, withHubAuthoredCompositionV133, withHubRoomParallaxV134,
   withHubSpatialDesignV136, withHubRoomDressingV134, withHubRoomLifeV136,
   withHubNpcLifeV136, withHubNpcCirculationV158, withHubNpcAnnexCirculationV159, withHubNpcServiceRoutesV161, withHubNpcMedicalRouteV162, withHubNpcAnnexServiceRoutesV163, withHubNpcAnnexLeasesV163, withHubNpcAnnexWorkpostRoutesV165, withHubNpcCalLogisticsRouteV165,
   withHubCirculationV137, withHubRoomIdentityV137,
-  withHubDestinationSignsV138, withHubNpcInterdeckRoutesV165, withHubNpcInterdeckPassageV165, withHubNpcStationRelaysV166, withHubLiftTransitV163
+  withHubDestinationSignsV138, withHubNpcInterdeckRoutesV165, withHubNpcInterdeckPassageV165, withHubNpcStationRelaysV166, withHubLiftTransitV163,
+  withHubVoyageV188
 ].reduce((Game, decorate) => decorate(Game), HubGameV88);
-const HubGame = withHubArmoryStorefrontV169(withHubDepthRoomsV188(withHubMotionTrackerV160(withForgeDecorationV141(withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubEcho8LockerV188(NativeHubGame)))))));
+const HubGame = withHubArmoryStorefrontV169(withHubDepthRoomsV188(withHubMotionTrackerV160(withHubInterludeHuntV188(withForgeDecorationV141(withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubEcho8LockerV188(NativeHubGame))))))));
 // V188 spec 007: the Asphodèle second hub owns the location while the marine is aboard the station (outermost, like a ground location).
 const StationHubGameV188 = withHubAsphodeleV188(HubGame);
 const hubEngine = new StationHubGameV188(byId('hub-canvas'), {
@@ -375,7 +396,12 @@ const hubEngine = new StationHubGameV188(byId('hub-canvas'), {
   onStatus: renderHubStatus
 });
 // V188 owner decision 2026-11-23 (P-4): the Interlude quarantine crisis stays on deck 2, as its objective says.
-hubEngine.crisisDeckBoundV188 = crisis => interludeCrisisDeckBoundV188(saveSystem.data, crisis);
+// Owner decision 2026-11-29 (playthrough 2026-11-28 R5): every other crisis spawns on the deck and room it recorded.
+hubEngine.crisisDeckBoundV188 = crisis => interludeCrisisDeckBoundV188(saveSystem.data, crisis) || hubCrisisRecordedDeckV188(crisis);
+function hubCrisisRecordedDeckV188(crisis) {
+  return Boolean(crisis && typeof crisis === 'object' && Number.isInteger(crisis.deck)
+    && HUB_DECKS[crisis.deck]?.rooms.some((room) => room.id === crisis.roomId)) ? 'recorded' : false;
+}
 const bioforgeRuntimeV80 = new BioforgeRuntimeV80(byId('bioforge-canvas-v80'), {
   audio,
   onEvent: handleBioforgeEventV80,
@@ -494,7 +520,7 @@ function refreshActiveHubNpcRoutinesV62() {
   return resolutions;
 }
 
-function simulateElapsed(previousHours, { generateCrisis = true, minimumCrisisScore } = {}) {
+function simulateElapsed(previousHours, { generateCrisis = true, minimumCrisisScore, infestationRateV188 } = {}) {
   const elapsed = Math.max(0, absoluteHours(saveSystem.data.clock) - previousHours);
   if (!elapsed) return null;
   const previousCrisis = saveSystem.data.hub.activeCrisis?.id || null;
@@ -502,7 +528,8 @@ function simulateElapsed(previousHours, { generateCrisis = true, minimumCrisisSc
     hours: elapsed,
     advanceClock: false,
     generateCrisis,
-    minimumCrisisScore
+    minimumCrisisScore,
+    infestationRateV188
   });
   if (simulation.crisis && simulation.crisis.id !== previousCrisis) {
     strategyLog('ALERTE TANTALUS', `Incident ${simulation.crisis.kind} sur le pont ${simulation.crisis.deck + 1}. Neutralisation physique requise.`, 'crisis', 100, true);
@@ -520,17 +547,19 @@ function commit(message = '') {
 
 function assertOperationMutable() {
   if (isJumpChargingV116(saveSystem.data)) throw new Error('Préparation hyperspatiale active : annulez le transit avant de modifier les opérations.');
+  if (voyageInTransitV188(saveSystem.data)) throw new Error(document.documentElement.lang === 'en' ? 'The Tantalus is under way: no operation before arrival.' : 'Le Tantalus est en route : aucune opération avant l’arrivée.');
   if (saveSystem.data.strategy.currentOperation) throw new Error('Configuration verrouillée pendant une opération active.');
 }
 
-function runTimedMutation(mutation, successMessage, { duringTransitV116 = false } = {}) {
+function runTimedMutation(mutation, successMessage, { duringTransitV116 = false, travelV188 = false } = {}) {
   const previous = clone(saveSystem.data);
   const before = absoluteHours(saveSystem.data.clock);
   let result;
   try {
     if (!duringTransitV116 && isJumpChargingV116(saveSystem.data)) throw new Error('Préparation hyperspatiale active : annulez le transit avant cette action.');
     result = mutation();
-    simulateElapsed(before);
+    // Playthrough 2026-11-28 R8: the days of a trip let the infestation grow at TRAVEL_INFESTATION_RATE_V188.
+    simulateElapsed(before, travelV188 ? { infestationRateV188: TRAVEL_INFESTATION_RATE_V188 } : {});
     ensureAdvancedState(saveSystem.data);
     saveSystem.commit();
   } catch (error) {
@@ -962,6 +991,8 @@ function showView(name) {
     hubOwnerV84 = currentOwnerV84();
     hubEngine.playerCostumeIdV119 = saveSystem.data.player.costumeId;
     hubEngine.playerAppearanceV126 = normalizePlayerAppearanceV126(saveSystem.data.player.appearanceV126);
+    // Q-M9 (2026-11-29): the smartgun sight is worn aboard when the equipped weapon is the M56 (any finish).
+    hubEngine.playerSmartgunSightV188 = hubSmartgunSightV188(saveSystem.data.player.weaponIds);
     if (!(standaloneContext === 'forge-playtest' && forgePlaytest?.kind === 'ship' && hubEngine.forgeSessionV141)) {
       // Interlude alert: the saved crisis must be the deck-2 quarantine one before the hub spawns it.
       if (!standaloneContext && ownsTimelineV84(hubOwnerV84)) {
@@ -969,6 +1000,9 @@ function showView(name) {
         catch (error) { console.warn('[interlude] reconcile', error); }
       }
       hubEngine.kesslerTagInLockerV188 = kesslerTagInLockerV188(saveSystem.data);
+      hubEngine.kesslerBelongingsV188 = addedKesslerBelongingsV188(saveSystem.data); // MD-1 (d)
+      // V188 spec 015: a confirmed jump or a mid-route wake is recalled when the player enters the ship.
+      if (!standaloneContext && ownsTimelineV84(hubOwnerV84)) { voyageUiV188.reconcile(); voyageUiV188.syncHub(); const voyageObjectiveV188 = voyageUiV188.hubObjective(); if (voyageObjectiveV188 && activeView !== 'hub') toast(voyageObjectiveV188); }
       hubEngine.start(saveSystem.data.hub, { routineContextV62: getHubRoutineContextV62(), onboardingV84: saveSystem.data.onboardingV84, openingV88: saveSystem.data.openingV88, openingExerciseV89: saveSystem.data.openingExerciseV89, portMeridienV90: saveSystem.data.portMeridienV90,
         trainingOperatorIdV132: getHubTrainingOperatorIdV132(saveSystem.data), asphodeleSaveViewV188: standaloneContext ? null : asphodeleSaveViewV188(saveSystem.data) });
     }
@@ -1042,6 +1076,38 @@ const titleScreen = new TitleScreenController({
         ? 'Aliens (1986) could not be opened. Please try again.'
         : 'Aliens (1986) ne peut pas être ouvert. Réessayez.';
       titleScreen.scheduleFocus(titleScreen.aliens1986Button, 'menu');
+      return false;
+    }
+  },
+  onRiverOfPain: () => {
+    // Same host shutdown as the other independent expeditions; a refused
+    // navigation leaves the title menu and the native campaign untouched.
+    try {
+      launchDlcExpedition({ href: '/dlc/fleuve-de-la-douleur/' });
+    } catch {
+      titleScreen.liveStatus.textContent = currentLanguageV185() === 'en'
+        ? 'River of Pain could not be opened. Please try again.'
+        : 'Fleuve de la Douleur ne peut pas être ouvert. Réessayez.';
+      titleScreen.scheduleFocus(titleScreen.riverOfPainButton, 'menu');
+      return false;
+    }
+  },
+  onAlienEarth: () => {
+    // Opening Earth from the title does not commit a native campaign or Forge session.
+    if (leavingForEarthV12) return false;
+    leavingForEarthV12 = true;
+    audioSceneBeforeEarthV12 = audio.scene;
+    try {
+      hubEngine.stop(false); engine.stop();
+      bioforgeRuntimeV80.stopBioforgeEngineOnlyV80();
+      audio.setScene(null); audio.stopEffects(); audio.stopMusic(0);
+      globalThis.location.assign('/dlc/alien-earth/v12/index.html');
+      return true;
+    } catch (error) {
+      leavingForEarthV12 = false;
+      audio.setScene(audioSceneBeforeEarthV12); audioSceneBeforeEarthV12 = null;
+      titleScreen.liveStatus.textContent = 'La campagne Earth est indisponible. Le profil Tantalus est conservé.';
+      return false;
     }
   },
   onOptions: () => {
@@ -1053,6 +1119,23 @@ const titleScreen = new TitleScreenController({
 const titleVfxV188 = new TitleVfxV188({ screen: byId('title-screen'), scene: byId('title-scene-v79'), canvas: byId('title-vfx-v188'),
   getQuality: () => saveSystem.data?.settings?.quality || 'high' });
 
+// V188 spec 015: the voyage interface. It owns no storage: every change goes through the application's transactions.
+const voyageUiV188 = createVoyageUiV188({
+  worlds: WORLDS, byId, escapeHtml, toast, openDialog: openContentSceneDialogV188,
+  language: () => document.documentElement.lang, save: () => saveSystem.data,
+  reducedMotion: () => Boolean(saveSystem.data?.settings?.reducedMotion), alwaysFull: () => saveSystem.data?.settings?.voyageAlwaysFullV188 === true,
+  activeWorld: () => activeWorld, setActiveWorld: world => { activeWorld = world; renderGalaxy(); },
+  visibleWorld: world => Boolean(world) && !queensWorldHiddenV188(saveSystem.data, world),
+  canAct: () => !standaloneContext && !creatorOwnerV84 && !saveSystem.recoveryNeeded && ownsTimelineV84(hubOwnerV84 || currentOwnerV84()),
+  runTimedMutation: (mutation, message) => runTimedMutation(mutation, message, { travelV188: true }), commitCandidate: mutate => commitCandidateV188(mutate),
+  captureHubPose: () => captureHubPoseV84(), refreshHub: () => { if (activeView === 'hub') showView('hub'); },
+  playCinematic: (id, context) => playStoryCinematicV188(id, { once: false, record: false, context }),
+  showView: name => showView(name), hubEngine,
+  arrivalExtras: settlement => settleJumpArrivalExtrasV188(settlement),
+  // The « deck alert » wake is the hub's own crisis system: one hostile synthetic unit, wherever the hub routes it.
+  startWakeCrisis: candidate => { const crisis = createForcedHubCrisisV188(candidate, { kind: 'synthetic', force: true }); if (crisis && candidate.hub?.activeCrisis?.id === crisis.id) candidate.hub.activeCrisis.count = 1; return crisis; },
+  plannedCampaign: worldId => { const campaign = CAMPAIGNS.find(entry => entry.id === saveSystem.data.strategy?.plannedCampaignId); return campaign?.worldId === worldId ? campaign : null; }
+});
 function currentOwnerV84() { return { profile: saveSystem.profile, epoch: profileEpochV78, timeline: saveSystem.data.createdAt }; }
 function ownsTimelineV84(owner) { return owner && owner.profile === saveSystem.profile && owner.epoch === profileEpochV78 && owner.timeline === saveSystem.data.createdAt; }
 function captureHubPoseV84() {
@@ -1549,6 +1632,7 @@ function showTitleScreen() {
   byId('return-title').textContent = tV185('top.menu', 'MENU PRINCIPAL');
   byId('retreat-mission').textContent = 'BATTRE EN RETRAITE';
   titleScreen.show();
+  voyageUiV188.renderTitleOrbit(); // V188 spec 015: the orbited world behind the title, from the last save
   audio.setScene('menu');
 }
 
@@ -1577,7 +1661,14 @@ function renderCommand() {
     byId('strategy-resources').after(supplySourcesV188);
   }
   supplySourcesV188.textContent = colonySupplySourcesTextV188(document.documentElement.lang);
-  byId('squad-summary').innerHTML = `${meter('MORAL', systems.morale)}${meter('QUARANTAINE', systems.quarantine)}${meter('COQUE', systems.hull)}<p class="detail-copy">${saveSystem.data.strategy.selectedCrewIds.length}/${MAX_SQUAD_SIZE} affectés · ${saveSystem.data.memorial.length} au mémorial</p>`;
+  // V188 owner decision 2026-11-23, round 4 (P-6): and where fuel is earned.
+  let fuelSourcesV188 = byId('fuel-sources-v188');
+  if (!fuelSourcesV188) {
+    fuelSourcesV188 = Object.assign(document.createElement('p'), { id: 'fuel-sources-v188', className: 'hint' });
+    supplySourcesV188.after(fuelSourcesV188);
+  }
+  fuelSourcesV188.textContent = missionFuelSourcesTextV188(document.documentElement.lang);
+  byId('squad-summary').innerHTML = `${meter('MORAL', systems.morale)}${meter('QUARANTAINE', systems.quarantine)}${meter('COQUE', systems.hull)}<p class="detail-copy">${saveSystem.data.strategy.selectedCrewIds.length}/${MAX_SQUAD_SIZE} affectés · ${saveSystem.data.memorial.length} au mémorial</p>${squadSummaryNoteV188()}`;
   const crisis = saveSystem.data.hub.activeCrisis;
   byId('crisis-summary').innerHTML = crisis && !crisis.resolved
     ? `<span class="chip danger">INCIDENT ${escapeHtml(crisis.kind).toUpperCase()}</span><h3>Pont ${crisis.deck + 1} · ${escapeHtml(crisis.roomId)}</h3><p>${crisis.count} menaces doivent être combattues dans le niveau du Tantalus.</p><button class="button primary" data-open-hub>INTERVENIR À PIED</button>`
@@ -1585,7 +1676,7 @@ function renderCommand() {
   // V188 (bible §13.2): messages received late during and after a jump, newest first, before the strategic alerts.
   const langV188 = document.documentElement.lang === 'en' ? 'en' : 'fr';
   const lateV188 = travelMessagesListV188(saveSystem.data, langV188, id => WORLDS.find(world => world.id === id)?.name || id, 4)
-    .map(message => `<article class="alert-item travel-message-v188" data-travel-message-v188="${escapeHtml(message.kind)}"><span>${escapeHtml(message.label)}</span><div><strong>${escapeHtml(message.from)}</strong><p>${escapeHtml(message.body)}</p></div></article>`).join('');
+    .map(message => `<article class="alert-item travel-message-v188" data-travel-message-v188="${escapeHtml(message.kind)}"><span>${escapeHtml(message.label)}</span><div><strong>${escapeHtml(message.from)}</strong><p>${escapeHtml(message.body)}${message.kind === 'colony' && ageingLineV188(saveSystem.data, 'colony', langV188) ? ` ${escapeHtml(ageingLineV188(saveSystem.data, 'colony', langV188))}` : ''}</p></div></article>`).join('');
   byId('frontier-alerts').innerHTML = lateV188 + (saveSystem.data.galaxy.alerts || []).slice(0, 6).map((alert) => `<article class="alert-item"><span>${escapeHtml(alert.severity || 'info')}</span><div><strong>${escapeHtml(alert.type || 'signal')}</strong><p>${escapeHtml(alert.message || '')}</p></div></article>`).join('') || '<p class="detail-copy">Aucune alerte stratégique.</p>';
   renderCommandMissionsV110();
 }
@@ -1605,7 +1696,9 @@ function renderColonyReconstructionV188() {
   const missionsV188 = colonyMissionsPanelPartsV188(lang);
   if (!snapshot.open) { const hint = document.createElement('p'); hint.className = 'hint'; hint.textContent = COLONY_REASONS_V188[lang].locked; host.replaceChildren(title, hint, ...missionsV188); return; }
   const info = document.createElement('p'); info.className = 'hint';
-  info.textContent = en ? `Active sites ${snapshot.active}/${snapshot.activeLimit} · people brought back: ${snapshot.rescued}` : `Chantiers actifs ${snapshot.active}/${snapshot.activeLimit} · personnes ramenées : ${snapshot.rescued}`;
+  // V188 owner decision LC-2 (2026-11-28): the night's losses are said and taken from the population.
+  const lossesV188 = snapshot.nightLosses ? (en ? ` · lost during the night: ${snapshot.nightLosses} · population ${snapshot.population}` : ` · perdus pendant la nuit : ${snapshot.nightLosses} · population ${snapshot.population}`) : '';
+  info.textContent = (en ? `Active sites ${snapshot.active}/${snapshot.activeLimit} · people brought back: ${snapshot.rescued}` : `Chantiers actifs ${snapshot.active}/${snapshot.activeLimit} · personnes ramenées : ${snapshot.rescued}`) + lossesV188;
   const list = document.createElement('ul');
   for (const entry of snapshot.sites) {
     const item = document.createElement('li'), label = document.createElement('span');
@@ -1683,9 +1776,23 @@ function renderStationFrontV188() {
   const hubLineV188 = asphodeleHubSummaryV188(saveSystem.data, en ? 'en' : 'fr');
   if (hubLineV188) { const line = document.createElement('p'); line.className = 'hint'; line.dataset.asphodeleHubV188 = 'true'; line.textContent = hubLineV188; parts.push(line); }
   if (snapshot.hint) { const line = document.createElement('p'); line.className = 'hint'; line.textContent = snapshot.hint; parts.push(line); }
+  const ivarssonV188 = addedIvarssonFrontV188(saveSystem.data, en ? 'en' : 'fr'); // MD-1 (k)
+  if (ivarssonV188) { const line = document.createElement('p'); line.className = 'hint'; line.dataset.addedOutcomeV188 = 'station-a-ivarsson'; line.textContent = ivarssonV188; parts.push(line); }
   host.replaceChildren(...parts);
 }
+/** Owner decision MD-1 (2026-11-29): the Command panel « Suites des missions » lists each recorded outcome of the added missions and where it applies. */
+function renderAddedOutcomesPanelV188() {
+  const host = byId('added-outcomes-v188'); if (!host) return;
+  const en = document.documentElement.lang === 'en', lines = addedOutcomeLinesV188(saveSystem.data, en ? 'en' : 'fr');
+  host.hidden = !lines.length;
+  const title = document.createElement('h4'); title.textContent = en ? 'MISSION AFTERMATH' : 'SUITES DES MISSIONS';
+  const list = document.createElement('ul');
+  for (const line of lines) { const item = document.createElement('li'); item.dataset.held = 'true'; item.dataset.addedOutcomeV188 = line.id; item.textContent = `■ ${line.text}`; list.append(item); }
+  host.replaceChildren(title, list);
+}
 // V188 spec 011 (bible §14): « La Saison des Reines » at the briefing table.
+// V188 spec 015: the days of the same jump follow the distance from the current orbit.
+const queensJumpDaysV188 = (worldId = QUEENS_NACRE_WORLD_ID_V188) => jumpDaysBetweenV188(getShipWorldIdV116(saveSystem.data), worldId);
 function queensJumpFuelV188(worldId = QUEENS_NACRE_WORLD_ID_V188) {
   const world = WORLDS.find(entry => entry.id === worldId);
   return world ? getJumpReadinessV115(saveSystem.data, world, WORLDS).fuel : null;
@@ -1693,8 +1800,9 @@ function queensJumpFuelV188(worldId = QUEENS_NACRE_WORLD_ID_V188) {
 function renderQueensPanelV188() {
   const host = byId('side-campaign-queens-v188'); if (!host) return;
   const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
-  const snapshot = queensSnapshotV188(saveSystem.data, lang, { fuel: queensJumpFuelV188(),
+  const snapshot = queensSnapshotV188(saveSystem.data, lang, { fuel: queensJumpFuelV188(), days: queensJumpDaysV188(),
     fuelByWorld: Object.fromEntries(QUEENS_ARCS_V188.map(arc => [arc.worldId, queensJumpFuelV188(arc.worldId)])),
+    daysByWorld: Object.fromEntries(QUEENS_ARCS_V188.map(arc => [arc.worldId, queensJumpDaysV188(arc.worldId)])),
     bestiaryUnlocked: crewQuestDoneV188(saveSystem.data, 'ship-q-harlow') });
   const title = document.createElement('h4'); title.textContent = `${snapshot.heading} · ${snapshot.statusLabel.toUpperCase()}`;
   const parts = [title], hint = text => { const line = document.createElement('p'); line.className = 'hint'; line.textContent = text; parts.push(line); return line; };
@@ -1745,7 +1853,7 @@ function openQueensCallDialogV188() {
   const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
   queensSceneOpenV188 = true;
   const scene = openContentSceneDialogV188({ language: lang, loader: queensSceneLoaderV188, slot: QUEENS_CALL_DIALOG_V188.slot, title: QUEENS_CALL_DIALOG_V188.title[lang],
-    text: queensCallTextV188(saveSystem.data, lang, { fuel: queensJumpFuelV188() }),
+    text: queensCallTextV188(saveSystem.data, lang, { fuel: queensJumpFuelV188(), days: queensJumpDaysV188() }),
     options: [{ id: 'accept', label: QUEENS_CALL_DIALOG_V188.options.accept[lang] }, { id: 'later', label: QUEENS_CALL_DIALOG_V188.options.later[lang] }],
     onChoose: (choice) => {
       if (choice !== 'accept') return null;
@@ -1839,7 +1947,16 @@ function renderCrewQuestsPanelV188() {
 }
 // Commits a candidate save; returns false (with a toast) when the write is refused.
 /** A mission name in the chosen language (catalogue entry), before any prefix such as « ★ » is added. */
+// V188 owner decision MC-1 (2026-11-29): the 206 former original archives read their annex name (display layer, ids and catalogue untouched).
+bindAnnexMissionNamesV188(CAMPAIGNS, WORLDS);
+const annexNameV188 = campaign => annexMissionNameV188(campaign, document.documentElement.lang);
+/** Q-M9: the equipped weapon (last of the loadout, as the operation brief reads it) is an M56 on its harness. */
+function hubSmartgunSightV188(weaponIds) {
+  const weapon = WEAPONS.find((entry) => entry.id === (Array.isArray(weaponIds) ? weaponIds.at(-1) : null));
+  try { return Boolean(weapon && smartgunHeadSightProfileV188(resolveHeldWeaponProfileV125(weapon))); } catch { return false; }
+}
 function missionNameV188(campaign) {
+  const annex = annexNameV188(campaign); if (annex) return annex;
   const name = campaign?.name || '';
   return document.documentElement.lang === 'en' ? autoTranslateV185(name) : name;
 }
@@ -2053,10 +2170,11 @@ function openAsphodeleServiceV188(action) {
   const close = { id: 'close', label: asphodeleTextV188('close', lang) };
   const done = text => ({ text, options: [close] });
   if (action === 'market') {
-    const workforce = () => asphodeleStationIndicesV188(saveSystem.data).workforce;
+    // MD-1 (e): the stalls held on the night of the ring add to Grue's purchase stock (same rule as the synthetics' workforce).
+    const workforce = () => asphodeleStationIndicesV188(saveSystem.data).workforce + addedGrueStockBonusV188(saveSystem.data);
     const view = (lead = null) => {
       const offers = asphodeleMarketViewV188(saveSystem.data, { workforce: workforce() });
-      return { text: [lead || S('marketIntro', { day: saveSystem.data.clock.day }), asphodeleTextV188('market', lang)].join(' '),
+      return { text: [lead || S('marketIntro', { day: saveSystem.data.clock.day }), addedMarketLeadV188(saveSystem.data, lang), asphodeleTextV188('market', lang)].filter(Boolean).join(' '),
         options: [...offers.map(entry => ({ id: entry.id, label: `${entry.label[lang]} · ${formatCost(entry.cost)} → ${formatCost(entry.gain)} · ${entry.remaining}/${entry.stock}` })), close] };
     };
     return openAsphodeleDialogV188({ title: S('marketTitle'), ...view(), onChoose: (id) => {
@@ -2135,7 +2253,7 @@ function openKesslerTagDialogV188(notes) {
 }
 // —— V188 spec 006 (bible §5.6-§5.8): Act V « Non viable » ——
 // Hoisted helpers: the briefing table and the mission lists read them during the first render.
-function unlockedCampaignsV188(list) { return filterQueensCampaignsV188(saveSystem.data, filterColonyCampaignsV188(saveSystem.data, filterAct5CampaignsV188(saveSystem.data, filterUnlockedCampaignsV188(saveSystem.data, list)))); }
+function unlockedCampaignsV188(list) { return filterQueensCampaignsV188(saveSystem.data, filterColonyCampaignsV188(saveSystem.data, filterAct5CampaignsV188(saveSystem.data, filterUnlockedCampaignsV188(saveSystem.data, filterStoryQuaiNordCampaignsV188(saveSystem.data, filterAddedMissionsV188(saveSystem.data, list)))))); }
 function storyStateV188() { return deriveStoryWithAct5V188(saveSystem.data, { language: document.documentElement.lang === 'en' ? 'en' : 'fr' }); }
 function act5LangV188() { return document.documentElement.lang === 'en' ? 'en' : 'fr'; }
 let act5LoaderInstanceV188 = null;
@@ -2456,7 +2574,8 @@ function renderCommandMissionsV110() {
     const list = document.createElement('ul');
     for (const piece of dossier.pieces) {
       const item = document.createElement('li'); item.dataset.held = String(piece.held);
-      item.textContent = `${piece.held ? '■' : '□'} ${piece.label}${piece.unavailable ? (en ? ' (not playable yet)' : ' (pas encore jouable)') : ''}`;
+      const detailV188 = piece.id === 'wren-testimony' && piece.held ? addedWrenDetailV188(saveSystem.data, en ? 'en' : 'fr') : ''; // MD-1 (i)
+      item.textContent = `${piece.held ? '■' : '□'} ${piece.label}${detailV188 ? ` · ${detailV188}` : ''}${piece.unavailable ? (en ? ' (not playable yet)' : ' (pas encore jouable)') : ''}`;
       list.append(item);
     }
     const signer = document.createElement('p'); signer.className = 'hint';
@@ -2468,6 +2587,7 @@ function renderCommandMissionsV110() {
   renderQueensPanelV188();
   renderCrewQuestsPanelV188();
   renderAct5PanelV188();
+  renderAddedOutcomesPanelV188();
   byId('command-mission-status-v110').textContent = active ? 'MISSION ACTIVE · manifeste verrouillé'
     : `${missions.length} ordres reçus. Sélectionnez une affectation pour consulter son manifeste.`;
   // V188 owner decision 2026-11-23 (P-3): the Lethe notebook lists its four chapters and starts at QZ-18.
@@ -2488,7 +2608,7 @@ function renderStrategy() {
     return `<article class="strategy-card ${complete ? 'completed' : ''}"><div><span class="eyebrow">R&D · ${project.hours}H</span><h4>${escapeHtml(project.name)}</h4><p>${escapeHtml(project.description)}</p></div><footer><span>${complete ? 'ACTIF' : formatCost(project.cost)}</span><button class="button compact" data-research-id="${project.id}" ${!locked && !complete && canAfford(saveSystem.data, project.cost) ? '' : 'disabled'}>${complete ? 'TERMINÉ' : 'RECHERCHER'}</button></footer></article>`;
   }).join('');
   // V188: an operation result is logged under its campaign id; the journal shows the campaign name.
-  byId('strategy-log').innerHTML = saveSystem.data.strategy.log.slice(0, 10).map((entry) => `<article class="strategy-log-entry ${entry.incident ? 'danger' : ''}"><span>${currentLanguageV185() === 'en' ? 'D' : 'J'}${entry.day} · ${entry.risk || 0}%</span><strong>${escapeHtml(strategyLogTextV188(strategyLogTitleV188(entry, CAMPAIGNS)))}</strong><p>${escapeHtml(strategyLogTextV188(entry.result))}</p></article>`).join('') || '<p class="detail-copy">Le journal attend votre première décision.</p>';
+  byId('strategy-log').innerHTML = saveSystem.data.strategy.log.slice(0, 10).map((entry) => `<article class="strategy-log-entry ${entry.incident ? 'danger' : ''}"><span>${currentLanguageV185() === 'en' ? 'D' : 'J'}${entry.day} · ${entry.risk || 0}%</span><strong>${annexNameV188(entry?.title) ? escapeHtml(annexNameV188(entry.title)) : escapeHtml(strategyLogTextV188(strategyLogTitleV188(entry, CAMPAIGNS)))}</strong><p>${escapeHtml(strategyLogTextV188(entry.result))}</p></article>`).join('') || '<p class="detail-copy">Le journal attend votre première décision.</p>';
 }
 
 function renderModules() {
@@ -2513,12 +2633,6 @@ function renderModules() {
   }).join('');
 }
 
-function worldPosition(index) {
-  const angle = index * 2.39996;
-  const radius = Math.min(44, 8 + 5.1 * Math.sqrt(index));
-  return { left: 50 + Math.cos(angle) * radius, top: 50 + Math.sin(angle) * Math.min(42, radius) };
-}
-
 function renderWorldDetail(world) {
   const state = saveSystem.data.galaxy.worldState[world.id];
   const unlocked = saveSystem.data.galaxy.unlockedWorldIds.includes(world.id);
@@ -2538,7 +2652,8 @@ function renderWorldDetail(world) {
     ? `<p class="detail-copy">Relève diplomatique : ${Math.ceil(remainingHours)} h restantes.</p>`
     : '';
   // V188: the close control only shows when the detail is a phone bottom sheet.
-  byId('world-detail').innerHTML = `<button type="button" class="button compact world-sheet-close-v188" data-world-sheet-close-v188 aria-label="Fermer le détail du monde">FERMER</button><p class="eyebrow">${escapeHtml(world.sector)} · DANGER ${world.danger}</p><h3 id="world-detail-title-v188" tabindex="-1">${escapeHtml(world.name)}</h3><p>${escapeHtml(world.description)}</p><div class="mini-tags">${world.biomes.map((biome) => `<span>${escapeHtml(biome)}</span>`).join('')}</div><div class="data-list"><span>INFESTATION</span><b>${Math.round(state.infestation)}%</b><span>STABILITÉ</span><b>${Math.round(state.stability)}%</b><span>QUARANTAINE</span><b>${Math.round(state.quarantine)}%</b><span>POPULATION</span><b>${number(state.population)}</b></div>${diplomacyStatus}<div class="button-row"><button class="button compact" data-diplomacy="aid" data-world-id="${world.id}" ${diplomacyDisabled}${diplomacyTitle}>AIDE</button><button class="button compact" data-diplomacy="quarantine" data-world-id="${world.id}" ${diplomacyDisabled}${diplomacyTitle}>QUARANTAINE</button><button class="button compact" data-diplomacy="trade" data-world-id="${world.id}" ${diplomacyDisabled}${diplomacyTitle}>COMMERCE</button></div><button class="button primary wide" data-world-operations="${world.id}" ${unlocked ? '' : 'disabled'}>${unlocked ? 'PLANIFIER SUR CE MONDE' : 'ROUTE VERROUILLÉE'}</button>`;
+  byId('world-detail').innerHTML = `<button type="button" class="button compact world-sheet-close-v188" data-world-sheet-close-v188 aria-label="Fermer le détail du monde">FERMER</button><p class="eyebrow">${escapeHtml(world.sector)} · DANGER ${world.danger}</p><h3 id="world-detail-title-v188" tabindex="-1">${escapeHtml(world.name)}</h3><p>${escapeHtml(world.description)}</p><div class="mini-tags">${world.biomes.map((biome) => `<span>${escapeHtml(biome)}</span>`).join('')}</div>${voyageUiV188.detailHtml(world)}<div class="data-list"><span>INFESTATION</span><b>${Math.round(state.infestation)}%</b><span>STABILITÉ</span><b>${Math.round(state.stability)}%</b><span>QUARANTAINE</span><b>${Math.round(state.quarantine)}%</b><span>POPULATION</span><b>${number(state.population)}</b></div>${diplomacyStatus}<div class="button-row"><button class="button compact" data-diplomacy="aid" data-world-id="${world.id}" ${diplomacyDisabled}${diplomacyTitle}>AIDE</button><button class="button compact" data-diplomacy="quarantine" data-world-id="${world.id}" ${diplomacyDisabled}${diplomacyTitle}>QUARANTAINE</button><button class="button compact" data-diplomacy="trade" data-world-id="${world.id}" ${diplomacyDisabled}${diplomacyTitle}>COMMERCE</button></div><button class="button primary wide" data-world-operations="${world.id}" ${unlocked ? '' : 'disabled'}>${unlocked ? 'PLANIFIER SUR CE MONDE' : 'ROUTE VERROUILLÉE'}</button>`;
+  voyageUiV188.drawSystem(world);
 }
 
 function renderGalaxy() {
@@ -2549,20 +2664,23 @@ function renderGalaxy() {
   if (worldCountLabelV188 && !worldCountLabelV188.textContent.startsWith(`${knownWorldsV188} `)) worldCountLabelV188.textContent = `${knownWorldsV188} MONDES // COLONIES SIMULÉES`;
   // V188: desktop keeps the spiral (left/top); a phone reads --cell-col/--cell-row
   // and the short code. The full name stays in the button for screen readers.
-  const phoneGrid = snapWorldsToPhoneGridV188(worlds.map(world => ({ id: world.id, ...worldPosition(WORLDS.indexOf(world)) })));
+  // V188 spec 015: the positions come from the star chart (light-years); the phone grid keeps the chart's geography.
+  const phoneGrid = snapWorldsToPhoneGridV188(worlds.map(world => ({ id: world.id, ...voyageUiV188.chartPercent(world) })));
   const map = byId('star-map');
   map.style.setProperty('--cell-columns', phoneGrid.columns);
   map.style.setProperty('--cell-rows', phoneGrid.rows);
   map.innerHTML = worlds.map((world) => {
-    const point = worldPosition(WORLDS.indexOf(world));
+    const point = voyageUiV188.nodePlacement(world);
     const cell = phoneGrid.cells.get(world.id) || { col: 0, row: 0 };
     const unlocked = saveSystem.data.galaxy.unlockedWorldIds.includes(world.id);
     const inOrbit = world.id === getShipWorldIdV116(saveSystem.data);
     return `<button class="world-node ${world.id === activeWorld.id ? 'active' : ''} ${unlocked ? '' : 'locked'} ${inOrbit ? 'in-orbit' : ''}" data-world-id="${world.id}" aria-controls="world-detail" aria-current="${inOrbit ? 'location' : 'false'}" title="${inOrbit ? 'Tantalus en orbite' : 'Sélectionner une destination'}" style="left:${point.left}%;top:${point.top}%;--cell-col:${cell.col};--cell-row:${cell.row}"><span class="world-node-code-v188" aria-hidden="true">${escapeHtml(worldShortCodeV188(world.name))}</span><span class="world-node-name-v188">${escapeHtml(world.name)}${inOrbit ? ' · TANTALUS' : ''}</span></button>`;
   }).join('');
+  voyageUiV188.decorateMap(map);
   renderWorldDetail(activeWorld);
   syncWorldSheetV188();
   renderGalaxyJumpV116();
+  voyageUiV188.syncHub();
 }
 
 // V188 phone bottom sheet for the world detail. Desktop never opens it.
@@ -2601,11 +2719,15 @@ function renderGalaxyJumpV116() {
   const underway = state && ['charging', 'blocked'].includes(state.phase);
   const destination = underway && WORLDS.find(world => world.id === state.destinationId);
   const failed = failedJumpOwnerV116 && ownsTimelineV84(failedJumpOwnerV116);
-  const orbitalWorld = WORLDS.find(world => world.id === getShipWorldIdV116(saveSystem.data));
   const preparation = underway ? `<p>DESTINATION · ${escapeHtml(destination?.name || '')}</p><p role="status" aria-live="polite" data-jump-countdown-v116>${state.phase === 'blocked' ? `Transit suspendu · ${escapeHtml(state.reason)} · carburant conservé` : failed ? 'Enregistrement refusé · arrivée non confirmée · réessayez ou annulez' : `Stabilisation du champ · T−${Math.ceil(state.remainingMs / 1000)} s`}</p><progress data-jump-progress-v116 max="1" value="${state.progress}" aria-label="Préparation hyperspatiale" style="width:100%;height:14px"></progress><div class="button-row"><button class="button compact" data-cancel-jump-v116>ANNULER SANS DÉBIT</button>${failed ? '<button class="button compact" data-retry-jump-v116>RÉESSAYER L’ARRIVÉE</button>' : ''}</div>` : '';
+  // V188 spec 015: the navigation panel (distance, days, fuel, tank, why a jump is refused and what to do, navigator,
+  // ship log) is built by the voyage interface. A jump started by the former 8-second preparation (a save made
+  // before this lot) keeps its own block here and settles as before.
   // V188 owner decision 2026-11-23 (P-2): the block stays; the panel says why and where to resolve it.
-  const infestationGuidanceV188 = jump.ready ? null : infestationJumpGuidanceV188(saveSystem.data, document.documentElement.lang);
-  const content = `<section id="galaxy-jump-panel-v116" class="galaxy-jump-v115"><p class="eyebrow">TANTALUS · PRÉPARATION HYPERSPATIALE</p><p>ORBITE · ${escapeHtml(orbitalWorld?.name || 'Position indéterminée')}</p>${preparation}<p>${jump.ready ? escapeHtml(jumpRouteTextV188(jump, document.documentElement.lang)) : escapeHtml(jump.reasons.join(' · '))}</p>${infestationGuidanceV188 ? `<div class="hint" role="note" data-jump-infestation-guidance-v188><p>${escapeHtml(infestationGuidanceV188.why)}</p><p>${escapeHtml(infestationGuidanceV188.how)}</p></div>` : ''}<button class="button primary wide" data-confirm-jump-v115="${activeWorld.id}" ${jump.ready ? '' : 'disabled'}>PRÉPARER LE TRANSIT</button></section>`;
+  const infestationGuidanceV188 = underway && !jump.ready ? infestationJumpGuidanceV188(saveSystem.data, document.documentElement.lang) : null;
+  const jumpLegacyV188 = underway ? { fuel: getJumpReadinessV115(saveSystem.data, destination, WORLDS, { settling: true }).fuel, days: jumpDaysBetweenV188(state.originWorldId, state.destinationId) } : null;
+  const legacyV188 = underway ? `${preparation}<p>${state.phase === 'charging' ? escapeHtml(jumpRouteTextV188(jumpLegacyV188, document.documentElement.lang)) : ''}</p>${infestationGuidanceV188 ? `<div class="hint" role="note" data-jump-infestation-guidance-v188><p>${escapeHtml(infestationGuidanceV188.why)}</p><p>${escapeHtml(infestationGuidanceV188.how)}</p></div>` : ''}` : '';
+  const content = voyageUiV188.jumpPanelHtml(activeWorld, legacyV188);
   const panel = byId('galaxy-jump-panel-v116');
   if (panel) panel.outerHTML = content;
   else byId('world-detail').insertAdjacentHTML('beforeend', content);
@@ -2625,18 +2747,10 @@ function tickGalaxyJumpV116() {
     // V188 (bible §13.2, Q21): the jump also spends its days in hypersleep; simulateElapsed lets the worlds evolve.
     const result = runTimedMutation(() => {
       const settlement = confirmJumpV115(saveSystem.data, destination, WORLDS);
-      if (applyJumpTravelTimeV188(saveSystem.data, settlement)) settlement.result = `${settlement.result} ${jumpArrivalTextV188(document.documentElement.lang)}`;
-      // V188 colony and crew lot (bible §13.2): the messages that followed the Tantalus arrive late, once per jump.
-      const lateV188 = deliverTravelMessagesV188(saveSystem.data, settlement, { relayRoomReady: asphodeleRelayReadyV188(saveSystem.data) });
-      if (lateV188.length) settlement.result = `${settlement.result} ${travelArrivalNoticeV188(lateV188.length, document.documentElement.lang)}`;
-      // V188 spec 011: the first arrival in the orbit of an open arc (Nacre-7, Echo Basin, TR-0), in the same transaction.
-      const queensArrivalV188 = recordQueensArrivalV188(saveSystem.data, settlement);
-      if (queensArrivalV188) pushCampaignTravelMessageV188(saveSystem.data, queensArrivalV188);
-      // The seized royal egg hatches when the crew wakes above TR-0: the hub's own quarantine crisis (same transaction).
-      if (queensEggCrisisDueV188(saveSystem.data) && startQueensEggCrisisV188(saveSystem.data, createForcedHubCrisisV188))
-        settlement.result = `${settlement.result} ${QUEENS_EGG_CRISIS_NOTICE_V188[document.documentElement.lang === 'en' ? 'en' : 'fr']}`;
+      if (applyJumpTravelTimeV188(saveSystem.data, settlement)) settlement.result = `${settlement.result} ${jumpArrivalTextV188(document.documentElement.lang, saveSystem.data.galaxy.jumpV116?.travelDaysV188)}`;
+      settleJumpArrivalExtrasV188(settlement);
       return settlement;
-    }, undefined, { duringTransitV116: true });
+    }, undefined, { duringTransitV116: true, travelV188: true });
     if (!result && ownsTimelineV84(owner)) { failedJumpOwnerV116 = owner; renderGalaxyJumpV116(); }
     return;
   }
@@ -2647,6 +2761,21 @@ function tickGalaxyJumpV116() {
     if (counter && counter.textContent !== label) counter.textContent = label;
     if (progress) progress.value = state.progress;
   }
+}
+
+// What every arrival settles after the jump rules, inside the same transaction (the former countdown and the pod
+// of spec 015 share it). Returns the number of late messages delivered.
+function settleJumpArrivalExtrasV188(settlement) {
+  // V188 colony and crew lot (bible §13.2): the messages that followed the Tantalus arrive late, once per jump.
+  const lateV188 = deliverTravelMessagesV188(saveSystem.data, settlement, { relayRoomReady: asphodeleRelayReadyV188(saveSystem.data) });
+  if (lateV188.length) settlement.result = `${settlement.result} ${travelArrivalNoticeV188(lateV188.length, document.documentElement.lang)}`;
+  // V188 spec 011: the first arrival in the orbit of an open arc (Nacre-7, Echo Basin, TR-0), in the same transaction.
+  const queensArrivalV188 = recordQueensArrivalV188(saveSystem.data, settlement);
+  if (queensArrivalV188) pushCampaignTravelMessageV188(saveSystem.data, queensArrivalV188);
+  // The seized royal egg hatches when the crew wakes above TR-0: the hub's own quarantine crisis (same transaction).
+  if (queensEggCrisisDueV188(saveSystem.data) && startQueensEggCrisisV188(saveSystem.data, createForcedHubCrisisV188))
+    settlement.result = `${settlement.result} ${QUEENS_EGG_CRISIS_NOTICE_V188[document.documentElement.lang === 'en' ? 'en' : 'fr']}`;
+  return lateV188.length;
 }
 
 function startGalaxyJumpSchedulerV116() {
@@ -2666,18 +2795,34 @@ function planArbiterMissionV190(campaignId) {
   } catch (error) { toast(error.message); return false; }
 }
 
+// V188 owner decision A: the filter keeps its values; `MIRE` now names the faithful archives and an annex group is added.
+function relabelCampaignFiltersV188() {
+  const select = byId('campaign-mode');
+  if (!select) return;
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
+  for (const entry of MISSION_CLASS_FILTERS_V188) {
+    let option = [...select.options].find(item => item.value === entry.value);
+    if (!option) { option = document.createElement('option'); option.value = entry.value; select.insertBefore(option, select.options[2] || null); }
+    if (option.textContent !== entry.label[lang]) option.textContent = entry.label[lang];
+  }
+}
+
 function renderCampaigns() {
   const mode = byId('campaign-mode').value;
   const term = byId('campaign-search').value.trim().toLowerCase();
   // V188 spec 005: a locked station mission is not offered.
-  const campaigns = unlockedCampaignsV188(CAMPAIGNS).filter((campaign) => (mode === 'all' || campaign.mode === mode) && JSON.stringify(campaign).toLowerCase().includes(term));
+  // V188 owner decision A (2026-11-28): `MIRE` lists the faithful archives, `class:annex` the annexes; other modes unchanged.
+  relabelCampaignFiltersV188();
+  const campaigns = unlockedCampaignsV188(CAMPAIGNS).filter((campaign) => campaignMatchesFilterV188(campaign, mode, WORLDS) && JSON.stringify(campaign).toLowerCase().includes(term));
   byId('campaign-list').innerHTML = campaigns.map((campaign, index) => {
     const world = WORLDS.find((entry) => entry.id === campaign.worldId);
     const unlocked = saveSystem.data.galaxy.unlockedWorldIds.includes(campaign.worldId)
       && (!getArbiterMissionV190(campaign.id) || arbiterCampaignAccessV190(saveSystem.data.xenoArbiterV190, campaign.id).available);
     const planned = saveSystem.data.strategy.plannedCampaignId === campaign.id;
     const completed = saveSystem.data.galaxy.completedCampaignIds.includes(campaign.id);
-    return `<article class="catalog-card ${planned ? 'selected' : ''}" data-index="${index + 1}"><span class="eyebrow">${escapeHtml(campaign.mode)} · ${escapeHtml(campaign.source)}</span><h3>${escapeHtml(campaign.name)}</h3><p>${escapeHtml(campaign.summary)}</p><div class="mini-tags"><span>${escapeHtml(campaign.archiveWorld?.name || world?.name || 'Frontier')}</span><span>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))}</span><span>${campaign.routes} routes</span><span>${completed ? 'ACCOMPLIE' : unlocked ? 'OUVERTE' : 'VERROUILLÉE'}</span></div><footer><span>${escapeHtml(campaign.canon)}</span><button class="button compact" data-plan-campaign="${campaign.id}" ${unlocked ? '' : 'disabled'}>${planned ? 'PLANIFIÉE' : 'PLANIFIER'}</button></footer></article>`;
+    const classV188 = classifyMissionV188(campaign, WORLDS).classId;
+    const eyebrowV188 = classV188 === 'campaign' ? campaign.mode : missionClassLabelV188(classV188, document.documentElement.lang);
+    return `<article class="catalog-card ${planned ? 'selected' : ''}" data-index="${index + 1}" data-mission-class-v188="${classV188}"><span class="eyebrow">${escapeHtml(eyebrowV188)} · ${escapeHtml(campaign.source)}</span><h3>${escapeHtml(annexNameV188(campaign) || campaign.name)}</h3><p>${escapeHtml(campaign.summary)}</p><div class="mini-tags"><span>${escapeHtml(campaign.archiveWorld?.name || world?.name || 'Frontier')}</span><span>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))}</span><span>${campaign.routes} routes</span><span>${completed ? 'ACCOMPLIE' : unlocked ? 'OUVERTE' : 'VERROUILLÉE'}</span></div><footer><span>${escapeHtml(campaign.canon)}</span><button class="button compact" data-plan-campaign="${campaign.id}" ${unlocked ? '' : 'disabled'}>${planned ? 'PLANIFIÉE' : 'PLANIFIER'}</button></footer></article>`;
   }).join('');
   renderSpecialOperationsV67(term);
   renderOperationPlan();
@@ -2752,15 +2897,11 @@ function renderOperationPlan() {
     const letheChanged = preserveLetheContinuityV163(candidate).changed;
     if (storyChanged || convoyChanged || letheChanged) saveSystem.commit(candidate);
   } catch (error) { toast(error.message); }
-  let campaign = CAMPAIGNS.find((entry) => entry.id === saveSystem.data.strategy.currentOperation?.campaignId)
-    || CAMPAIGNS.find((entry) => entry.id === saveSystem.data.strategy.plannedCampaignId)
-    // V188: the first-hour slice routes the briefing to QZ-18 (bible §53.1).
-    // V188 spec 006: during Act V, its next final mission.
-    || CAMPAIGNS.find((entry) => entry.id === storyStateV188().recommendedCampaignId)
-    || CAMPAIGNS.find((entry) => entry.id === deriveStoryCampaignV188(saveSystem.data).recommendedCampaignId)
-    || CAMPAIGNS.find((entry) => saveSystem.data.galaxy.unlockedWorldIds.includes(entry.worldId));
+  // V188: the first-hour slice routes the briefing to its story chapter; spec 006: during Act V, its next final mission.
+  // Playthrough 2026-11-28: the generic fallback is displayed but never stored as the plan.
+  const { campaign, persist: planPersistV188 } = resolveOperationPlanV188();
   if (!campaign) return;
-  saveSystem.data.strategy.plannedCampaignId = campaign.id;
+  if (planPersistV188) saveSystem.data.strategy.plannedCampaignId = campaign.id;
   const operationWorldId = saveSystem.data.strategy.currentOperation?.worldId;
   const world = WORLDS.find((entry) => entry.id === (operationWorldId || campaign.worldId)) || WORLDS[0];
   const brief = getOperationBrief(saveSystem.data, campaign, world);
@@ -2788,7 +2929,7 @@ function renderOperationPlan() {
   const launchDisabled = recovery.canAbandon || (!brief.ready && !operation);
   // V188 full run (2026-11-22): a launch refused for resources names what is missing, under the button.
   const launchMissingV188 = !recovery.canAbandon && !operation && !brief.ready ? missingStrategicCosts(saveSystem.data, brief.cost) : [];
-  const launchRefusalV188 = launchMissingV188.length ? `<p class="hint" role="status" data-launch-refusal-v188>${escapeHtml(strategicCostRefusalV188({ missingCosts: launchMissingV188 }, document.documentElement.lang))}${launchMissingV188.some(entry => entry.key === 'supplies') ? ` ${escapeHtml(colonySupplySourcesTextV188(document.documentElement.lang))}` : ''}</p>` : '';
+  const launchRefusalV188 = launchMissingV188.length ? `<p class="hint" role="status" data-launch-refusal-v188>${escapeHtml(strategicCostRefusalV188({ missingCosts: launchMissingV188 }, document.documentElement.lang))}${launchMissingV188.some(entry => entry.key === 'supplies') ? ` ${escapeHtml(colonySupplySourcesTextV188(document.documentElement.lang))}` : ''}${launchMissingV188.some(entry => entry.key === 'fuel') ? ` ${escapeHtml(missionFuelSourcesTextV188(document.documentElement.lang))}` : ''}</p>` : '';
   const fiorinaV114 = isFiorinaCampaignV114(campaign);
   const launchLabel = recovery.canAbandon ? 'REPRISE IMPOSSIBLE' : operation ? 'REPRENDRE L’OPÉRATION' : fiorinaV114 ? 'OUVRIR L’ARCHIVE' : 'DÉPLOYER ECHO-9';
   const recoveryAction = recovery.canAbandon
@@ -2810,14 +2951,24 @@ function renderOperationPlan() {
   const soloNoticeV121 = soloOperationV121
     ? `<div class="special-operation-notice"><span>INSERTION SOLO</span><b>${convoyOperationV121 ? 'M577 FOURNI · CONVOI À UN OPÉRATEUR' : 'INSERTION À PIED · AUCUN VÉHICULE'}</b><p>${arbiterMissionV190 ? 'ARBITER : relevez les preuves locales dans l’ordre, puis confirmez l’extraction au sas. Tout module AB-40 retrouvé doit rester sous scellés.' : campaign.id === BLACK_COCOON_CAMPAIGN_V121.id ? 'Captivité, récupération du matériel, sortie du complexe puis confinement à bord.' : convoyOperationV121 ? 'Conduite et tourelle du M577 imposé. La sélection générale de véhicule ne remplace pas le convoi.' : campaign.id === ARCHIVE_RELAY_CAMPAIGN_V122.id ? 'Enquête originale du Tantalus : PDA, relais électrique, six documents départementaux et confrontation. Aucune identité personnelle ne peut être déduite du badge seul.' : 'Survivre au sas C-12, tenir la défense puis rejoindre l’extraction.'} Aucun binôme physique déployé. Les bonus dépendent du bilan réel.</p></div>`
     : '';
-  const specialNotice = specialOperation
+  // V188 owner decision A: a faithful MIRE archive says what it brings back to the campaign (once).
+  const mireNoticeV188 = mireArchivePlanNoticeV188(saveSystem.data, campaign.id, document.documentElement?.lang);
+  const specialNotice = (specialOperation
     ? `<div class="special-operation-notice"><span>ORDRE PRIORITAIRE</span><b>${escapeHtml(specialOperation.promisedTitle)}</b><p>${specialNoticeCopy}</p></div>`
-    : soloNoticeV121;
+    : soloNoticeV121) + (mireNoticeV188 ? `<div class="special-operation-notice" data-mire-archive-v188><span>${escapeHtml(missionClassLabelV188('mire-faithful', document.documentElement?.lang))}</span><p>${escapeHtml(mireNoticeV188)}</p></div>` : '')
+    // MD-1 (2026-11-29): an earlier added mission changes this one; the plan says how.
+    + ((outcome) => outcome ? `<div class="special-operation-notice" data-added-outcome-v188="${escapeHtml(campaign.id)}"><span>${document.documentElement?.lang === 'en' ? 'AFTERMATH' : 'SUITE'}</span><p>${escapeHtml(outcome)}</p></div>` : '')(addedOutcomePlanNoticeV188(saveSystem.data, campaign.id, document.documentElement?.lang));
+  // V188 mission loadout rule (bible §6.2, `colony-a-abri`): said in the plan, never a hidden swap.
+  const loadoutVerdictV188 = missionLoadoutVerdictV188(campaign, weapon);
+  const loadoutNoticeV188 = loadoutVerdictV188.rule
+    ? `<div class="special-operation-notice" data-loadout-rule-v188="${loadoutVerdictV188.allowed ? 'allowed' : 'replaced'}"><span>RÈGLE DE MISSION</span><b>PAS D’ARME LOURDE EN ZONE CIVILE</b><p>${loadoutVerdictV188.allowed
+      ? 'Arme autorisée pour cette mission.' : `${escapeHtml(weapon?.name || 'Arme lourde')} reste à bord · fusil M41A de dotation pour cette mission.`}</p></div>`
+    : '';
   const fiorinaCutV114 = operation ? fiorinaCutForOperationV114(operation) : pendingFiorinaCutV114;
   const fiorinaSelectorV114 = fiorinaV114
     ? `<label class="field" for="fiorina-cut-v114">VERSION DE L’ARCHIVE<select id="fiorina-cut-v114" ${operation ? 'disabled' : ''}>${FIORINA_CUTS_V114.map(cut => `<option value="${cut.id}" ${cut.id === fiorinaCutV114 ? 'selected' : ''}>${escapeHtml(cut.label)} · ${escapeHtml(cut.detail)}</option>`).join('')}</select></label>`
     : '';
-  byId('operation-plan').innerHTML = `<span class="eyebrow">PLAN OPÉRATIONNEL · ${escapeHtml(campaign.mode)}</span><h3>${escapeHtml(campaign.name)}</h3><p>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))} · ${escapeHtml(campaign.archiveWorld?.name || world.name)}</p>${specialNotice}${fiorinaSelectorV114}${recoveryNotice}<div class="operation-risk"><b>${brief.risk}%</b><span>RISQUE</span></div><div class="data-list"><span>TRANSIT</span><b>${brief.hours} h</b><span>COÛT</span><b>${formatCost(brief.cost)}</b><span>RÉCOMPENSE</span><b>${formatCost(brief.reward)}</b>${researchBonusRowV188(campaign)}<span>ESCOUADE</span><b>${fiorinaV114 ? 'RIPLEY · ARCHIVE SOLO' : soloOperationV121 ? 'UN OPÉRATEUR · SOLO' : escapeHtml(crewNames.join(', ') || 'AUCUNE')}</b>${soloOperationV121 ? '' : unavailableCrewRowsV188}<span>ARME</span><b>${fiorinaV114 ? 'FUSÉES DE DIVERSION' : escapeHtml(weapon?.name || 'AUCUNE')}</b><span>ÉQUIPEMENT</span><b>${fiorinaV114 ? 'OUTILS RÉCUPÉRÉS SUR PLACE' : escapeHtml(equipment.join(', ') || 'AUCUN')}</b><span>VÉHICULE</span><b>${escapeHtml(vehicle?.name || 'AUCUN')}${issuedVehicle ? ' · FOURNI SUR ZONE' : ''}</b></div><div class="button-row"><button id="operation-launch" class="button primary wide" ${launchDisabled ? 'disabled' : ''}>${launchLabel}</button>${recoveryAction}</div>${launchRefusalV188}`;
+  byId('operation-plan').innerHTML = `<span class="eyebrow">PLAN OPÉRATIONNEL · ${escapeHtml(campaign.mode)}</span><h3>${escapeHtml(annexNameV188(campaign) || campaign.name)}</h3><p>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))} · ${escapeHtml(campaign.archiveWorld?.name || world.name)}</p>${specialNotice}${loadoutNoticeV188}${fiorinaSelectorV114}${recoveryNotice}<div class="operation-risk"><b>${brief.risk}%</b><span>RISQUE</span></div><div class="data-list"><span>TRANSIT</span><b>${brief.hours} h</b><span>COÛT</span><b>${formatCost(brief.cost)}</b><span>RÉCOMPENSE</span><b>${formatCost(brief.reward)}</b>${researchBonusRowV188(campaign)}<span>ESCOUADE</span><b>${fiorinaV114 ? 'RIPLEY · ARCHIVE SOLO' : soloOperationV121 ? 'UN OPÉRATEUR · SOLO' : escapeHtml(crewNames.join(', ') || 'AUCUNE')}</b>${soloOperationV121 ? '' : unavailableCrewRowsV188}<span>ARME</span><b>${fiorinaV114 ? 'FUSÉES DE DIVERSION' : escapeHtml(weapon?.name || 'AUCUNE')}</b><span>ÉQUIPEMENT</span><b>${fiorinaV114 ? 'OUTILS RÉCUPÉRÉS SUR PLACE' : escapeHtml(equipment.join(', ') || 'AUCUN')}</b><span>VÉHICULE</span><b>${escapeHtml(vehicle?.name || 'AUCUN')}${issuedVehicle ? ' · FOURNI SUR ZONE' : ''}</b></div><div class="button-row"><button id="operation-launch" class="button primary wide" ${launchDisabled ? 'disabled' : ''}>${launchLabel}</button>${recoveryAction}</div>${launchRefusalV188}`;
   byId('operation-launch').onclick = () => launchCampaign(campaign);
   if (fiorinaV114 && !operation) byId('fiorina-cut-v114').onchange = event => {
     pendingFiorinaCutV114 = event.target.value === 'assembly' ? 'assembly' : 'theatrical';
@@ -2888,6 +3039,22 @@ function renderOperationPlan() {
   renderCommandMissionsV110();
 }
 
+/** The campaign the operation plan shows, and whether it may be kept as the planned one: the operation under
+ * way, the player's plan, the story recommendations (first-hour slice, Act V), then a generic fallback (the first
+ * campaign of an unlocked world). Playthrough 2026-11-28: the fallback is only displayed. Stored during the
+ * prologue, it outranked the Act I recommendation, and the Command hero button launched it instead of QZ-17.
+ * Shared by the operation plan and launchCampaign(). */
+function resolveOperationPlanV188({ continueStory = false } = {}) {
+  const data = saveSystem.data, find = id => (typeof id === 'string' && id ? CAMPAIGNS.find(entry => entry.id === id) : null) || null;
+  // « CONTINUER / DÉPLOYER » (continueStory): a plan left on a finished main-line chapter gives way to the next story
+  // step (playthrough 2026-11-28: QZ-17 done, the button relaunched QZ-17 while the objective asked for QZ-18). The plan
+  // view keeps that chapter and its return; its own launch button still replays it.
+  const planned = continueStory && storyChapterDoneV188(data, data.strategy.plannedCampaignId) ? null : data.strategy.plannedCampaignId;
+  const chosen = find(data.strategy.currentOperation?.campaignId) || find(planned)
+    || find(storyStateV188().recommendedCampaignId) || find(deriveStoryCampaignV188(data).recommendedCampaignId);
+  if (chosen) return { campaign: chosen, persist: true };
+  return { campaign: CAMPAIGNS.find(entry => data.galaxy.unlockedWorldIds.includes(entry.worldId)) || null, persist: false };
+}
 function procurementActionsV62(record) {
   const kind = record.catalog === 'weapons' ? 'weapon'
     : record.catalog === 'equipment' ? 'equipment'
@@ -3225,6 +3392,8 @@ function runCrewActionV85(action, args, owner) {
       catalog: CREW, campaignCatalog: CAMPAIGNS, equipmentCatalog: [...WEAPONS, ...EQUIPMENT]
     }),
     transfer: transferCrewGearV85, assign: assignCrewMember, treat: treatCrewMember, marking: setEcho9MarkingV110,
+    // Owner decision 2026-11-29 (R1): the one-time notice of story characters restored from an older save.
+    'story-crew-notice': (save) => acknowledgeStoryCrewRestoredV188(save),
     'archive-select': (save, id) => { const result = selectPremiumDossierV119(save, id); if (!result.ok) throw new Error('Reconstitution MIRE réussie nécessaire.'); return result; } };
   const result = commitCrewTransactionV85({ saveSystem, owner, ownsOwner: ownsTimelineV84,
     action: actions[action], args, prepare: ensureAdvancedState,
@@ -3320,6 +3489,10 @@ function renderHubStatus(status = lastHubStatus) {
     if (!portObjectiveV90 && !exerciseObjectiveV89 && !(objectiveV84 && !objectiveV84.completed) && storyV188.objective) {
       byId('hub-onboarding-objective-v84').textContent = storyV188.objective;
     }
+    // Playthrough 2026-11-28 R6: a confirmed jump (or a wake en route) comes first in the objective panel.
+    const voyageObjectiveV188 = hubVoyageObjectiveV188({ story: storyV188.objective,
+      blocked: Boolean(portObjectiveV90 || exerciseObjectiveV89 || (objectiveV84 && !objectiveV84.completed)) });
+    if (voyageObjectiveV188) byId('hub-onboarding-objective-v84').textContent = voyageObjectiveV188;
     // V188 spec 007 follow-up: the Tantalus objective (« COCYTE · Salle de briefing… ») is not shown aboard the station or on the quay.
     byId('hub-onboarding-objective-v84').hidden = Boolean(hubEngine.isPortMeridienV90?.() || hubEngine.isAsphodeleV188?.());
   }
@@ -3345,10 +3518,20 @@ function renderHubStatus(status = lastHubStatus) {
   renderHubTrainingControlsV132();
 }
 
+/** R6 (2026-11-29): the voyage step that waits for the player, before the story objective ('' when none). */
+function hubVoyageObjectiveV188({ story = '', blocked = false } = {}) {
+  if (blocked || standaloneContext) return '';
+  const voyage = voyageUiV188.hubObjective();
+  if (!voyage) return '';
+  return voyageInTransitV188(saveSystem.data) || !story ? voyage : `${voyage} · ${story}`;
+}
+
 /** V188 2026-11-23 (P-4): threats of a deck-bound crisis waiting on another deck are named with their deck. */
 function heldThreatsReadoutV188() {
   const held = hubEngine.crisisHeldThreatsV188?.();
-  return held ? ` · ${held.count} ${document.documentElement.lang === 'en' ? 'ON DECK' : 'AU PONT'} ${held.deck}` : '';
+  // R5 (2026-11-29): named by the deck itself (« PONT HABITAT »), the name the hub's deck label shows.
+  const name = HUB_DECKS[held?.deck]?.name;
+  return held ? ` · ${held.count} ${name ? `· ${tFromFrenchV185(name)}` : `${document.documentElement.lang === 'en' ? 'ON DECK' : 'AU PONT'} ${held.deck}`}` : '';
 }
 
 /** The touch pump button exists only while the manual pump option is on. */
@@ -3425,12 +3608,15 @@ function renderProfiles() {
     const element = byId(`setting-custom-${key}-v188`);
     if (element) element.value = saveSystem.data.settings.customDifficultyV188?.[key] ?? 1;
   }
+  if (byId('setting-custom-noFalseAlarms-v188')) byId('setting-custom-noFalseAlarms-v188').checked = saveSystem.data.settings.customDifficultyV188?.noFalseAlarms === true;
   if (byId('setting-custom-v188')) byId('setting-custom-v188').hidden = saveSystem.data.settings.difficulty !== 'custom';
   byId('setting-coop').checked = saveSystem.data.settings.coop;
   byId('setting-motion').checked = saveSystem.data.settings.reducedMotion;
   byId('setting-subtitles').checked = saveSystem.data.settings.subtitles;
   if (byId('setting-insertion-full-v188')) byId('setting-insertion-full-v188').checked = saveSystem.data.settings.insertionAlwaysFullV188 === true;
+  if (byId('setting-voyage-full-v188')) byId('setting-voyage-full-v188').checked = saveSystem.data.settings.voyageAlwaysFullV188 === true;
   if (byId('setting-pump-manual-v188')) byId('setting-pump-manual-v188').checked = saveSystem.data.settings.pumpManualV188 === true;
+  if (byId('setting-squad-rig-v188')) byId('setting-squad-rig-v188').checked = saveSystem.data.settings.squadRigV188 !== false;
   syncPumpTouchButtonV188();
   byId('setting-quality').value = saveSystem.data.settings.quality || 'high';
   byId('setting-contrast').value = saveSystem.data.settings.contrast || 'standard';
@@ -3969,6 +4155,7 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
   }
   engine.setCoop(isFiorinaCampaignV114(campaign) ? false : saveSystem.data.settings.coop);
   missionOwnerV78 = { epoch: profileEpochV78, profile: saveSystem.profile, timeline: saveSystem.data.createdAt, operationId: saveSystem.data.strategy.currentOperation?.id };
+  const landingSiteV188 = landingSiteRuntimeV188(campaign, missionLevel, selectedLandingSiteV188(saveSystem.data, campaign));
   engine.start({
     userCasteCampaignV88: !getSpecialOperationByCampaignIdV67(campaign.id)
       && !getArbiterMissionV190(campaign.id)
@@ -3978,6 +4165,11 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
     alien3CutV114: isFiorinaCampaignV114(campaign) ? fiorinaCutForOperationV114(deployment.operation) : undefined,
     // V188 Act V convoy race: towed trailers from the M577 manifest and the decisions already recorded.
     act5RaceV188: act5ConvoySetupV188(saveSystem.data, campaign.id),
+    // V188 campaign combat lot C: the walls level, Sanaa's turrets and the recovery attempt of the night of the walls.
+    colonySiegeV188: colonySiegeSetupV188(saveSystem.data, campaign.id),
+    storyQuaiNordV188: { completed: [...(saveSystem.data.galaxy?.completedCampaignIds || [])].filter(id => id === 'story-quai-nord') },
+    // V188: the other missions of bible §5.9-§5.10 (a replay records nothing).
+    addedMissionsV188: { completed: [...(saveSystem.data.galaxy?.completedCampaignIds || [])].filter(id => ADDED_MISSION_IDS_V188.includes(id)) },
     arbiterProgressV190: saveSystem.data.xenoArbiterV190,
     seed: levelSeed.seed,
     world: { ...world, ...worldState },
@@ -4008,6 +4200,8 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
     editorProject: null,
     // V188 contract with the engine: the in-level landing (dropship settles, ramp, marines or M577).
     insertionHandoverV188,
+    // Spec 015 (V-7): the landing site chosen from the orbit view (null: the template's own insertion).
+    landingSiteV188,
     strategicBriefing: deployment.operation,
     playerIdentityV84: deployment.operation.playerIdentityV84 || null,
     resumeState: operationLoadout.resumeState,
@@ -4130,6 +4324,10 @@ function startMissionInsertionV62(context) {
 }
 
 function launchCampaign(campaign = null) {
+  // V188 spec 015: between the pod and the arrival the ship is between two stars.
+  if (voyageInTransitV188(saveSystem.data)) {
+    toast(document.documentElement.lang === 'en' ? 'The Tantalus is under way: no operation before arrival. Settle the wake, then return to your pod.' : 'Le Tantalus est en route : aucune opération avant l’arrivée. Réglez le réveil, puis retournez à votre caisson.'); return false;
+  }
   if (isJumpChargingV116(saveSystem.data)) {
     toast('Départ en opération suspendu pendant la préparation hyperspatiale. Annulez le transit ou attendez l’arrivée.'); return false;
   }
@@ -4153,7 +4351,8 @@ function launchCampaign(campaign = null) {
   const resumedCampaign = activeOperation
     ? CAMPAIGNS.find((entry) => entry.id === activeOperation.campaignId)
     : null;
-  campaign = resumedCampaign || campaign || CAMPAIGNS.find((entry) => entry.id === saveSystem.data.strategy.plannedCampaignId);
+  // Playthrough 2026-11-28: same choice as the operation plan (planned, then the story recommendation, then the fallback).
+  campaign = resumedCampaign || campaign || resolveOperationPlanV188({ continueStory: true }).campaign;
   if (!campaign) return false;
   // V188 spec 005: the station missions follow their order (intro, S1 → S4, CASSIUS after S2).
   const stationLockV188 = activeOperation ? null : stationLockReasonV188(saveSystem.data, campaign.id);
@@ -4167,6 +4366,12 @@ function launchCampaign(campaign = null) {
   // V188 spec 011: « La Saison des Reines » follows its call, the Tantalus orbit of Nacre-7 and the arc order.
   const queensLockV188 = activeOperation ? null : queensLockReasonV188(saveSystem.data, campaign.id);
   if (queensLockV188) { toast(queensLockTextV188(queensLockV188, document.documentElement.lang)); return false; }
+  // V188 campaign combat lot C: « Le quai nord » opens after Act II (bible §5.10).
+  const quaiNordLockV188 = activeOperation ? null : storyQuaiNordLockReasonV188(saveSystem.data, campaign.id);
+  if (quaiNordLockV188) { toast(storyQuaiNordLockTextV188(quaiNordLockV188, document.documentElement.lang)); return false; }
+  // V188: the other missions of bible §5.9-§5.10 open after their placement in the campaign.
+  const addedLockV188 = activeOperation ? null : addedMissionLockReasonV188(saveSystem.data, campaign.id);
+  if (addedLockV188) { toast(addedMissionLockTextV188(campaign.id, document.documentElement.lang)); return false; }
   // Act III moral choice (bible §5.3): the M577 manifest is signed before the convoy leaves.
   if (!activeOperation && campaign.id === 'special-apc-convoy' && !normalizeStoryCampaignV188(saveSystem.data.storyCampaignV188).m577Manifest) {
     openM577ManifestDialogV188({ language: document.documentElement.lang, onConfirm: (manifest) => {
@@ -4181,6 +4386,10 @@ function launchCampaign(campaign = null) {
   const fiorinaV114 = isFiorinaCampaignV114(campaign);
   const missionWorld = fiorinaV114 ? fiorinaArchiveWorldV114(world) : world;
   const before = absoluteHours(saveSystem.data.clock);
+  if (!activeOperation && !squadAvailabilityNowV188().ready.length) {
+    toast(squadUnavailableMessageV188(squadAvailabilityNowV188(), document.documentElement.lang === 'en' ? 'en' : 'fr'));
+    renderOperationPlan(); return false;
+  }
   let deployment;
   try {
     deployment = beginOperation(saveSystem.data, campaign, world);
@@ -4244,15 +4453,16 @@ function launchCampaign(campaign = null) {
   const colonyC5V188 = deployment.resumed ? null : applyColonyC5LaunchV188(saveSystem.data, campaign.id);
   saveSystem.commit();
   if (act5AdvantagesV188.length) {
-    const en = document.documentElement.lang === 'en', labels = { turrets: en ? 'Sanaa’s turret belts (+120 ammunition)' : 'bandes des tourelles de Sanaa (+120 munitions)', armour: en ? 'Cal’s plates (armour 100)' : 'plaques de Cal (blindage 100)' };
+    const en = document.documentElement.lang === 'en', labels = { turrets: en ? 'Sanaa’s turret belts (+120 ammunition)' : 'bandes des tourelles de Sanaa (+120 munitions)', armour: en ? 'Cal’s plates (armour 100)' : 'plaques de Cal (blindage 100)', 'intel-gear': en ? 'gear identified at the landing (+20 armour)' : 'matériel identifié à l’atterrissage (+20 blindage)' };
     toast(`${en ? 'War council' : 'Conseil de guerre'} : ${act5AdvantagesV188.map(id => labels[id]).join(', ')}.`);
   }
   if (colonyC5V188) {
     const en = document.documentElement.lang === 'en';
-    toast(colonyC5V188.level ? `${en ? 'C5 · Night of the walls: walls level' : 'C5 · La nuit des murs : murs niveau'} ${colonyC5V188.level}${colonyC5V188.ammo ? ` · +${colonyC5V188.ammo} ${en ? 'ammunition' : 'munitions'}` : ''}${colonyC5V188.armour ? ` · ${en ? 'armour' : 'blindage'} ${colonyC5V188.armour}` : ''}.`
+    // Owner decision LC-1 (2026-11-28): no launch bonus; the walls level is told and acts through the siege sentries.
+    toast(colonyC5V188.level ? `${en ? 'C5 · Night of the walls: walls level' : 'C5 · La nuit des murs : murs niveau'} ${colonyC5V188.level} · ${en ? 'sentries and wall integrity on the wall' : 'sentinelles et intégrité du mur'}${colonyC5V188.ammo ? ` · +${colonyC5V188.ammo} ${en ? 'ammunition' : 'munitions'}` : ''}${colonyC5V188.armour ? ` · ${en ? 'armour' : 'blindage'} ${colonyC5V188.armour}` : ''}.`
       : (en ? 'C5 · Night of the walls: no rebuilt wall, the port holds with what it has.' : 'C5 · La nuit des murs : aucun mur reconstruit, le port tient avec ce qu’il a.'));
   }
-  byId('mission-title').textContent = campaign.name;
+  byId('mission-title').textContent = annexNameV188(campaign) || campaign.name;
   pendingResolutionV121 = null;
   byId('retreat-mission').textContent = 'BATTRE EN RETRAITE';
   delete byId('mission-log').dataset.radioUntilV121;
@@ -4285,6 +4495,21 @@ function strategyLogTextV188(text) {
 }
 
 // Mission log: a crew id (crew-04-noor-okafor) is shown by the member's name.
+// Playthrough 2026-11-28 R1: the Command summary and the hero button say who can leave, who convalesces
+// and that Echo-9 can field a replacement, instead of a bare « Aucun membre actif ».
+function squadAvailabilityNowV188() { return squadAvailabilityV188(saveSystem.data, (member) => crewDisplayNameV188(member.id)); }
+function squadSummaryNoteV188() {
+  const availability = squadAvailabilityNowV188(), en = document.documentElement.lang === 'en';
+  const counts = `<p class="detail-copy" data-squad-availability-v188>${en
+    ? `${availability.ready.length} ready · ${availability.convalescent.length} convalescent · ${availability.reserve.length} available at Echo-9`
+    : `${availability.ready.length} prêts · ${availability.convalescent.length} en convalescence · ${availability.reserve.length} disponibles à Echo-9`}</p>`;
+  const restored = normalizeStoryCrewRestoredV188(saveSystem.data.storyCrewRestoredV188);
+  const notice = restored.noticeRead ? '' : `<p class="detail-copy" role="status" data-story-crew-restored-v188>${escapeHtml(
+    storyCrewRestoredNoticeV188(restored, en ? 'en' : 'fr', crewDisplayNameV188))}</p>`;
+  return availability.ready.length ? counts + notice
+    : `${counts}${notice}<p class="detail-copy warning" role="status" data-squad-unavailable-v188>${escapeHtml(squadUnavailableMessageV188(availability, en ? 'en' : 'fr'))}</p>`;
+}
+
 function crewDisplayNameV188(id) {
   if (!id) return 'allié';
   return resolveCrewDefinitionV85(saveSystem.data.crew.find((member) => member.id === id) || { id }, CREW)?.name
@@ -4309,7 +4534,10 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   });
   const resolvedSuccess = outcome?.ok ? outcome.success !== false : false;
   if (!outcome?.ok) return outcome;
-  if (campaign && world) applyCampaignConsequence(candidate, campaign, world, { success: resolvedSuccess });
+  // V188 owner decision A (2026-11-28): a faithful MIRE archive brings back only its reward, once; no world consequence.
+  const mireIsolatedV188 = mireArchiveIsolatedV188(operation.campaignId);
+  if (campaign && world && !mireIsolatedV188) applyCampaignConsequence(candidate, campaign, world, { success: resolvedSuccess });
+  const mireRewardV188 = applyMireArchiveRewardV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
   // V188 colony lot (bible §6.2): a colony mission pays its colony reward once; a contract validates its own site.
   const colonyMissionV188 = applyColonyMissionResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
   // V188 dedicated colony levels: converts killed in C4 cost Port-Méridien stability [PROPOSÉ]; the C4 decision is unchanged.
@@ -4317,15 +4545,21 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   // V188 station levels (owner decision 2026-11-23, S9-2): the first successful S1 records how Grue's salvagers were passed; S4 reads it.
   applyStationLevelResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.stationLevelResultV188?.() || null });
   // V188 reconstruction (bible §6.3): an operation on Cocyte validates or damages a site.
-  const colonyChangeV188 = applyColonyOperationResultV188(candidate, { success: resolvedSuccess, worldId: operation.worldId || campaign?.worldId });
+  const colonyChangeV188 = mireIsolatedV188 ? null : applyColonyOperationResultV188(candidate, { success: resolvedSuccess, worldId: operation.worldId || campaign?.worldId });
   // V188 crew quests (bible §8.1): DAVID-8R's relay components come back from successful operations on Cocyte.
-  const questChangeV188 = applyCrewQuestOperationResultV188(candidate, { success: resolvedSuccess, worldId: operation.worldId || campaign?.worldId, objective: campaign?.objective || null, campaignId: operation.campaignId });
+  const questChangeV188 = mireIsolatedV188 ? [] : applyCrewQuestOperationResultV188(candidate, { success: resolvedSuccess, worldId: operation.worldId || campaign?.worldId, objective: campaign?.objective || null, campaignId: operation.campaignId });
   // V188 spec 007: a successful station contract adds one to its counter (« Relais en dérive » ×3 opens the relay room).
   const asphodeleContractV188 = applyAsphodeleOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, operationId: operation.id });
   // V188 spec 006: the bridge default if the choice never showed.
+  // V188 campaign combat lot C: what the night of the walls or the evacuation left (losses, recovery attempt), once.
+  applyAct5SiegeResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.colonySiegeResultV188?.() || null });
+  applyStoryQuaiNordResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.storyQuaiNordResultV188?.() || null });
+  const addedMissionV188 = applyAddedMissionResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.addedMissionResultV188?.() || null, language: document.documentElement.lang });
   const act5ChangeV188 = applyAct5OperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
   // V188 spec 011: a mission of « La Saison des Reines » completed while the campaign is accepted advances its arc.
   const queensChangeV188 = applyQueensOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
+  // V188 owner decision 2026-11-23, round 4 (P-6): a successful mission brings fuel back (capped return).
+  outcome.fuelPaidV188 = applyMissionFuelReturnV188(candidate, { success: resolvedSuccess });
   // V188 debrief: the amounts the hub actually receives (before the transit clock runs).
   outcome.paidV188 = paidRewardsV188(resourcesBeforeV188, candidate.galaxy.resources);
   // V188 owner decision 2026-11-23 (P-1): supplies sent back by the colony (mission, validated site level).
@@ -4348,6 +4582,8 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   if (colonyMissionV188?.site) toast(document.documentElement.lang === 'en' ? `Port-Méridien: ${colonySiteV188(colonyMissionV188.site.site)} level ${colonyMissionV188.site.level} validated by ${colonyCampaignNameV188(operation.campaignId, 'en')}.` : `Port-Méridien : ${colonySiteV188(colonyMissionV188.site.site)} niveau ${colonyMissionV188.site.level} validé par ${colonyCampaignNameV188(operation.campaignId, 'fr')}.`);
   if (colonyMissionV188?.population) toast(document.documentElement.lang === 'en' ? `Port-Méridien: +${colonyMissionV188.population} people for the sites.` : `Port-Méridien : +${colonyMissionV188.population} personnes pour les chantiers.`);
   if (colonyChangeV188?.damaged) toast(document.documentElement.lang === 'en' ? `Port-Méridien: a site lost one functioning level (${colonySiteV188(colonyChangeV188.damaged)}).` : `Port-Méridien : un chantier perd un niveau de fonctionnement (${colonySiteV188(colonyChangeV188.damaged)}).`);
+  if (mireRewardV188) toast(mireArchiveRewardTextV188(mireRewardV188, document.documentElement.lang));
+  if (addedMissionV188?.text) toast(addedMissionV188.text);
   if (asphodeleContractV188) toast(asphodeleContractEffectTextV188(candidate, asphodeleContractV188, document.documentElement.lang === 'en' ? 'en' : 'fr'));
   if (queensChangeV188?.kind === 'contract') toast(document.documentElement.lang === 'en' ? `${world?.name || 'Nacre-7'}: local contract done (${queensCampaignNameV188(operation.campaignId, 'en')} ×${queensChangeV188.count}).` : `${world?.name || 'Nacre-7'} : contrat local accompli (${queensCampaignNameV188(operation.campaignId, 'fr')} ×${queensChangeV188.count}).`);
   if (act5ChangeV188?.kind === 'bridge-default') toast(ACT5_BRIDGE_TEXT_V188.results.timeout[document.documentElement.lang === 'en' ? 'en' : 'fr']);
@@ -4661,7 +4897,7 @@ function handleGameEvent(event) {
     byId('retreat-mission').textContent = 'RETOUR À BORD';
     // V188: the extraction screen and the log name what was paid, not the native mission tally.
     if (outcome.success && engine.mission) engine.mission.paidRewardsV188 = clone(outcome.paidV188);
-    log.textContent = outcome.success ? `${outcome.result} ${paidRewardsLineV188(outcome.paidV188)}${colonySuppliesLineV188(outcome.suppliesPaidV188, document.documentElement.lang)}` : outcome.result;
+    log.textContent = outcome.success ? `${outcome.result} ${paidRewardsLineV188(outcome.paidV188)}${colonySuppliesLineV188(outcome.suppliesPaidV188, document.documentElement.lang)}${missionFuelLineV188(outcome.fuelPaidV188, document.documentElement.lang)}` : outcome.result;
     toast(outcome?.success
       ? 'Victoire persistée : monde, équipage, économie et continuité mis à jour.'
       : outcome?.result || 'Résolution enregistrée : les conditions de victoire ne sont pas remplies.');
@@ -5019,6 +5255,8 @@ function handleHubAction(interaction) {
     toast(notes.map(note => note.text).join(' · '));
     return true;
   }
+  // V188 spec 015: navigation table, hypersleep pod, mid-route wake contact.
+  if (interaction.action.startsWith('voyage:')) return voyageUiV188.handleHubAction(interaction);
   if (interaction.action.startsWith('asphodele:')) return handleAsphodeleActionV188(interaction);
   if (interaction.action === 'navigate:operations' && (interaction.roomId || interaction.id) === 'dropship-hangar' && !standaloneContext
     && (!saveSystem.data.onboardingV84 || saveSystem.data.onboardingV84.phase === 'complete') && openHubDialogue(interaction)) { appendAsphodeleShuttleChoiceV188(); return; }
@@ -5113,6 +5351,8 @@ function handleHubAction(interaction) {
       renderAll();
       toast(result.outcome === 'resolved' ? 'Crise neutralisée dans le niveau.' : 'Extraction médicale : dégâts persistants appliqués.');
       if (result.outcome === 'resolved' && interludeCrisisClearedV188(saveSystem.data, interaction.crisisId)) { saveSystem.commit(); continueInterludeV188(); }
+      // V188 spec 015: a mid-route « deck alert » ends with the hub's own outcome; the trip may then resume at the pod.
+      voyageUiV188.onCrisisEnded(result.crisis?.id || interaction.crisisId);
       // V188 spec 011: the seized royal egg's crisis ends with the hub's own outcome (creature neutralised, or team extracted).
       if (resolveQueensEggCrisisV188(saveSystem.data, result.crisis?.id || interaction.crisisId, result.outcome)) {
         saveSystem.commit(); renderAll();
@@ -5296,6 +5536,7 @@ function launchForgeShipPlaytestV157(project, { reveal = true } = {}) {
   hubEngine.stop(false);
   hubEngine.playerCostumeIdV119 = sandbox.player.costumeId;
   hubEngine.playerAppearanceV126 = normalizePlayerAppearanceV126(sandbox.player.appearanceV126);
+  hubEngine.playerSmartgunSightV188 = hubSmartgunSightV188(sandbox.player.weaponIds);
   hubEngine.start(forgePlaytest.hubState, {
     editorProject: project, forgeJourneyV141: true,
     routineContextV62: getHubRoutineContextV62(sandbox)
@@ -5466,7 +5707,15 @@ function setupRuntimeControls() {
     language: () => document.documentElement.lang,
     keyLabel: () => String(normalizeKeyBindingsV188(saveSystem.data?.settings?.keyBindingsV188).pump || '').replace(/^(Key|Digit)/, '') || '—'
   };
+  // V188 owner decision 2026-11-28 (Q-M4): squad mates on the articulated rig; the engine reads the setting live.
+  engine.squadMotionSettingV188 = { enabled: () => saveSystem.data?.settings?.squadRigV188 !== false };
   if (byId('mission-pump-v188')) byId('mission-pump-v188').onclick = () => engine.requestPumpV188?.(engine.player);
+  // V188 lot C: secondary fire — key label for the HUD counter; the touch button exists only while the held weapon has a secondary.
+  engine.secondaryInputV188 = {
+    language: () => document.documentElement.lang,
+    keyLabel: () => String(normalizeKeyBindingsV188(saveSystem.data?.settings?.keyBindingsV188).secondaryFire || '').replace(/^(Key|Digit)/, '') || '—',
+    onAvailability: (available) => { const button = byId('mission-secondary-v188'); if (button) button.hidden = !available; }
+  };
   syncPumpTouchButtonV188();
   // Experimental physical feed only: Shift+R performs an honest speed reload.
   // Capture before the ordinary canvas R handler so one edge cannot start two reloads.
@@ -5550,11 +5799,8 @@ function bindDelegatedActions() {
       openWorldSheetV188();
     }
     if (target.hasAttribute('data-world-sheet-close-v188')) closeWorldSheetV188();
-    if (target.dataset.confirmJumpV115) {
-      const destination = WORLDS.find(world => world.id === target.dataset.confirmJumpV115);
-      failedJumpOwnerV116 = null;
-      runTimedMutation(() => prepareJumpV116(saveSystem.data, destination, WORLDS));
-    }
+    // V188 spec 015: confirming a jump no longer starts a countdown; the player walks to the pod (voyage-ui-v188.js).
+    if (voyageUiV188.handleClick(target)) return;
     if (target.hasAttribute('data-cancel-jump-v116')) {
       failedJumpOwnerV116 = null;
       const owner = currentOwnerV84();
@@ -5780,7 +6026,9 @@ function bind() {
     'setting-permadeath-v188': ['crewPermadeathV188', (element) => normalizeCrewPermadeathV188(saveSystem.data.settings.crewPermadeathV188, element.checked)],
     'setting-colorblind-v188': ['colorblindV188', (element) => element.value],
     'setting-insertion-full-v188': ['insertionAlwaysFullV188', (element) => element.checked],
+    'setting-voyage-full-v188': ['voyageAlwaysFullV188', (element) => element.checked],
     'setting-pump-manual-v188': ['pumpManualV188', (element) => element.checked],
+    'setting-squad-rig-v188': ['squadRigV188', (element) => element.checked],
     'setting-text-scale-v188': ['textScaleV188', (element) => Number(element.value)]
   };
   // V188 complete J1 key remapping (§53.8): capture-phase translation layer.
@@ -5801,6 +6049,13 @@ function bind() {
       } catch (error) { renderProfiles(); toast(error.message); }
     };
   }
+  // V188 (Q72 default): the custom difficulty can switch the motion-tracker false echoes off.
+  if (byId('setting-custom-noFalseAlarms-v188')) byId('setting-custom-noFalseAlarms-v188').onchange = event => {
+    try {
+      const customDifficultyV188 = normalizeCustomDifficultyV188({ ...saveSystem.data.settings.customDifficultyV188, noFalseAlarms: event.target.checked === true });
+      saveSystem.commit({ settings: { ...saveSystem.data.settings, customDifficultyV188: { ...customDifficultyV188 } } }); renderProfiles();
+    } catch (error) { renderProfiles(); toast(error.message); }
+  };
   for (const [id, [key, read]] of Object.entries(settingBindings)) byId(id).onchange = (event) => {
     try {
       saveSystem.commit({ settings: { ...saveSystem.data.settings, [key]: read(event.target) } }); applyRuntimeSettings();
@@ -5887,6 +6142,7 @@ function bind() {
   globalThis.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); deferredInstall = event; byId('install-app').hidden = false; });
   byId('install-app').onclick = async () => { if (!deferredInstall) return; deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; byId('install-app').hidden = true; };
   globalThis.addEventListener('beforeunload', () => {
+    if (leavingForEarthV12) return;
     disposePlayerAppearancePreviewV126();
     // The expedition owns separate notebooks. Opening it must not rewrite the
     // native campaign or its selection, even through the unload autosave.
@@ -5982,8 +6238,21 @@ async function boot() {
   applyRuntimeSettings();
   renderAll();
   startGalaxyJumpSchedulerV116();
-  globalThis.addEventListener('pagehide', () => { clearInterval(galaxyJumpTimerV116); galaxyJumpTimerV116 = null; });
-  globalThis.addEventListener('pageshow', event => { if (event.persisted) startGalaxyJumpSchedulerV116(); });
+  globalThis.addEventListener('pagehide', event => {
+    clearInterval(galaxyJumpTimerV116); galaxyJumpTimerV116 = null;
+    if (leavingForEarthV12 && !event.persisted) audio.dispose();
+  });
+  globalThis.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      const returningFromEarthV12 = leavingForEarthV12;
+      leavingForEarthV12 = false;
+      if (returningFromEarthV12) {
+        audio.setScene(audioSceneBeforeEarthV12); audioSceneBeforeEarthV12 = null;
+        void audio.unlock().catch(() => {});
+      }
+      startGalaxyJumpSchedulerV116();
+    }
+  });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('/sw.js').catch(() => {});
   void audio.prepare();
   globalThis.__ATF_AUDIO_V77__ = audio;
@@ -5994,6 +6263,8 @@ async function boot() {
   // V188 spec 012 QA hook: replays a story cinematic by id (CIN-xx, CQ-xx) without recording it as seen.
   globalThis.__ATF_STORY_V188__ = { playCinematic: (id) => playStoryCinematicV188(String(id), { once: false, record: false }) };
   globalThis.__ATF_TITLE_VFX_V188__ = titleVfxV188;
+  // V188 spec 015 QA hook: the same pod action as E at the pod (the sequence can be skipped), and the dialogs.
+  globalThis.__ATF_VOYAGE_V188__ = { ui: voyageUiV188, sleep: (options = {}) => voyageUiV188.podAction(options), pending: () => voyagePendingV188(saveSystem.data) };
   globalThis.__ATF_XENO_TRIALS_V96__ = {
     open: () => showView('xenotrials'),
     snapshot: () => ({ progress: clone(saveSystem.data.xenoTrialsV96), match: xenoTrialsUiV96?.runtime?.getState() || null })

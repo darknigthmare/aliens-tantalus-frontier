@@ -73,7 +73,7 @@ test('data entries are valid, FR and EN, and only use pieces of the QZ17 dossier
     for (const piece of def.pieces) assert.ok(known.has(piece) || own.has(piece), `${def.id}: ${piece}`);
     for (const round of def.rounds) { assert.match(round.citation.fr, /«/); assert.match(round.citation.en, /"/); }
   }
-  assert.equal(H.pieces.length, 7);
+  assert.equal(H.pieces.length, 8, 'seven bible pieces and the written order of « L’atterrissage » (owner decision MD-5, 2026-11-29)');
   assert.ok(!C.pieces.includes('cassius-orders'), 'S2 is where the CASSIUS orders are recovered: not presentable to CASSIUS');
   assert.deepEqual(H.outcomes, { won: 'withdrawn', lost: 'held' });
   for (const value of Object.values(H.outcomes)) assert.ok(ACT5_STANDOFF_IDS_V188.includes(value), 'feeds an existing standoff id');
@@ -127,13 +127,13 @@ test('rules: credibility at 0 loses at once; reaching the target wins at once; t
   assert.equal(run.status, 'lost'); assert.equal(run.credibility, 3);
 });
 
-test('Halloran: the Q4 A threshold is kept as a bound — winnable with 5 pieces or more, never below (all 128 dossiers)', () => {
+test('Halloran: the Q4 A threshold is kept as a bound — winnable with 5 pieces or more, never below (all 256 dossiers, written order included since MD-5)', () => {
   for (const held of subsets(H.pieces)) {
     const winnable = confrontationWinnableV188(H, createConfrontationRunV188(H), held);
     assert.equal(winnable, held.length >= 5, `${held.join(',') || 'none'}`);
     if (held.length >= 5) assert.ok(held.every(piece => decisiveRound(H, piece) >= 0), 'each piece is decisive somewhere');
   }
-  assert.equal(bestReachableGroundV188(H, createConfrontationRunV188(H), H.pieces), 14);
+  assert.equal(bestReachableGroundV188(H, createConfrontationRunV188(H), H.pieces), 16);
 });
 
 test('CASSIUS: three decisive pieces win; the right moment matters (a piece spent as partial is gone)', () => {
@@ -170,7 +170,7 @@ test('persistence: additive under storyCampaignV188, round trip through migrateS
   assert.equal(normalizeConfrontationsV188('x'), null); assert.equal(normalizeConfrontationsV188({ 'Bad Key': {} }), null);
   const hostile = normalizeConfrontationRunV188({ status: 'won', round: 99, ground: -4, credibility: 50, spent: ['__proto__', 'pda-email', 'pda-email'],
     log: [{ round: 0, piece: 'pda-email', result: 'silence' }, { round: 0, piece: null, result: 'silence' }, { round: 0, piece: 'x y', result: 'wrong' }] }, H);
-  assert.equal(hostile.round, 7); assert.equal(hostile.ground, 0); assert.equal(hostile.credibility, 3); assert.deepEqual(hostile.spent, ['pda-email']);
+  assert.equal(hostile.round, 8); assert.equal(hostile.ground, 0); assert.equal(hostile.credibility, 3); assert.deepEqual(hostile.spent, ['pda-email']);
   assert.equal(hostile.log.length, 1, 'only consistent log entries are kept');
   assert.equal(normalizeConfrontationRunV188({ status: 'open', credibility: 0 }, H).status, 'lost');
   assert.equal(normalizeConfrontationRunV188({ status: 'open', ground: 10, credibility: 2, round: 5 }, H).status, 'won');
