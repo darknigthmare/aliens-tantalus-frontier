@@ -214,9 +214,9 @@ test('40th archive admission rejects missing, modified, extra and built source m
   assert.deepEqual(await verifyFortiethRecoveryArchive20261126(root,{built:true}),{files:0,bytes:0,built:true});
 });
 
-test('main shared skills keep 42 exact source files and two uninitialized Gitlink paths outside distribution',async()=>{
+test('main shared skills and optional sources keep 43 exact files and six uninitialized Gitlinks outside distribution',async()=>{
   const root=fileURLToPath(new URL('../',import.meta.url));
-  assert.deepEqual(await verifySharedSkills20261130(root),{files:42,gitlinks:2,built:false});
+  assert.deepEqual(await verifySharedSkills20261130(root),{files:43,gitlinks:6,built:false});
   assert.equal(SHARED_SKILLS_FILES_20261130.filter(row=>/^\.(agents|claude)\/skills\//.test(row.path)).length,38);
   for(const row of SHARED_SKILLS_FILES_20261130){
     const bytes=await readFile(join(root,row.path));
@@ -234,10 +234,21 @@ test('main shared skills keep 42 exact source files and two uninitialized Gitlin
     assert.equal(isPublicDistributionPathV86(row.path,{directory:true,built:true}),false,row.path);
     assert.equal(isPublicDistributionPathV86(row.path+'/unreviewed.md'),false,row.path);
   }
-  for(const path of ['.agents/skills/3dviz-pro-max/extra.md','.claude/skills/audio-design/extra.md','.ai-tools/upstream/unknown','.ai-tools/skill-unification/extra.md']){
+  for(const path of ['.agents/skills/3dviz-pro-max/extra.md','.claude/skills/audio-design/extra.md','.ai-tools/upstream/unknown','.ai-tools/skill-unification/extra.md','.external-sources/unknown','.external-sources/.env','.external-sources/recastnavigation/README.md']){
     assert.equal(isPublicDistributionPathV86(path),false,path);
     assert.equal(isPublicDistributionPathV86(path,{directory:true}),false,path);
   }
   assert.equal(isPublicDistributionPathV86('scripts/public-shared-skills-admission-20261130.mjs'),true);
   assert.equal(isPublicDistributionPathV86('scripts/public-shared-skills-admission-20261130.mjs',{built:true}),false);
+});
+
+
+test('optional upstream sources remain strictly source-only',()=>{
+  assert.equal(isPublicDistributionPathV86('.external-sources',{directory:true}),true);
+  assert.equal(isPublicDistributionPathV86('.external-sources',{directory:true,built:true}),false);
+  assert.equal(isPublicDistributionPathV86('.external-sources'),false);
+  assert.equal(SHARED_SKILLS_FILES_20261130.filter(row=>row.path.startsWith('.external-sources/')).length,1);
+  assert.equal(SHARED_SKILLS_GITLINKS_20261130.filter(row=>row.path.startsWith('.external-sources/')).length,4);
+  for(const path of ['.external-sources/README.md',...SHARED_SKILLS_GITLINKS_20261130.filter(row=>row.path.startsWith('.external-sources/')).map(row=>row.path)])
+    assert.equal(isPublicDistributionPathV86(path,{built:true}),false,path);
 });

@@ -2,6 +2,8 @@
  * not playable assets, not an installed upstream toolchain.
  * Source inventory is pinned to Git tree ccb017a4b9b3207677fb30f859c7d8debce573b7 at a7849151ec28fac1033a7ccf8940bac00761d16a.
  * Existing V188 upstream adoption entries remain untouched.
+ * Optional external source inventory extends the exact Git tree from
+ * main commit 411ecc7461f4b2da09c02cc3dffc090126851db7.
  */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -216,8 +218,13 @@ export const SHARED_SKILLS_FILES_20261130 = Object.freeze([
   },
   {
     "path": ".gitmodules",
-    "bytes": 334,
-    "gitBlobSha": "8f3418ddfd21acdaad4e2619e52ad34f58c5b875"
+    "bytes": 908,
+    "gitBlobSha": "074e33a95e761a4b5848fc14162665f00f7933ce"
+  },
+  {
+    "path": ".external-sources/README.md",
+    "bytes": 1204,
+    "gitBlobSha": "ee21b236bd79b305296f082c2a74ab31f09290da"
   }
 ].map(row => Object.freeze(row)));
 export const SHARED_SKILLS_GITLINKS_20261130 = Object.freeze([
@@ -228,6 +235,22 @@ export const SHARED_SKILLS_GITLINKS_20261130 = Object.freeze([
   {
     "path": ".ai-tools/upstream/awesome-gamedev-agent-skills",
     "commit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9"
+  },
+  {
+    "path": ".external-sources/Terrain3D",
+    "commit": "69699ff0e3b629230dd1a0d7e6e7dda84cca2d26"
+  },
+  {
+    "path": ".external-sources/awesome-llm-apps",
+    "commit": "416f8569c805fcde6125a2531760637be690f678"
+  },
+  {
+    "path": ".external-sources/joltphysics",
+    "commit": "33df8bcb0d86d9d502d972ff232372a3060e9639"
+  },
+  {
+    "path": ".external-sources/recastnavigation",
+    "commit": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1"
   }
 ].map(row => Object.freeze(row)));
 const modulePath='scripts/public-shared-skills-admission-20261130.mjs';
@@ -239,7 +262,7 @@ for(const path of [...files.keys(),...gitlinks]){
   for(let i=1;i<segments.length;i++) directories.add(segments.slice(0,i).join('/'));
 }
 const ownedRoots=[...new Set([...files.keys()].filter(path=>/^\.(agents|claude)\/skills\//.test(path)).map(path=>path.slice(0,path.lastIndexOf('/')))),
-  '.ai-tools/upstream','.ai-tools/skill-unification'];
+  '.ai-tools/upstream','.ai-tools/skill-unification','.external-sources'];
 export function sharedSkillsPathAdmission20261130(path,{directory=false,built=false}={}){
   if(typeof path!=='string'||!path||path.startsWith('/')||path.includes('\\')||path.includes('\0')||path.split('/').some(part=>!part||part==='.'||part==='..'))return false;
   if(path===modulePath||files.has(path))return !built&&!directory;
@@ -260,7 +283,7 @@ export async function verifySharedSkills20261130(root,{built=false}={}){
   const base=resolve(root);
   async function stat(path){try{return await lstat(join(base,path));}catch(error){if(error.code==='ENOENT')return null;throw error;}}
   if(built){
-    for(const path of [...files.keys(),...gitlinks,modulePath])
+    for(const path of [...files.keys(),...gitlinks,modulePath,'.external-sources'])
       assert.equal(await stat(path),null,'Shared skill source leaked into built distribution: '+path);
     return {files:0,gitlinks:0,built:true};
   }
