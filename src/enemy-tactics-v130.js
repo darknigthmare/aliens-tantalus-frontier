@@ -2,6 +2,9 @@ import { sweepProjectileAabbV83 } from './projectile-collision-v83.js';
 import { cancelEnemyBatchAttackV66 } from './enemy-batch-combat-v66.js';
 import { updateEnemySupportStatusesV72 } from './gameplay-support-v72.js';
 import { ENEMY_PATROL_V140, advanceEnemyPatrolV140, restoreEnemyPatrolV140 } from './enemy-patrol-v140.js';
+import { storyPressureChapterV188, storyEntranceClosedV188 } from './horde-director-v132.js';
+import { unfitForHoldV188 } from './qz17-level-dressing-v188.js';
+import { buildDepthHoldSectionV188, resolveDepthHoldDefinitionV188 } from './depth-hold-sections-v188.js';
 
 // Awareness and deployment are project gameplay, never a claim about canon.
 // Existing accepted sprites and combat contracts remain the only combat art.
@@ -105,8 +108,8 @@ export function withEnemyTacticsV130(BaseEngine) {
       this.enemyTacticsReadyV130 = true;
       for (const enemy of list(this.enemies)) if (mobile(enemy)) enemy.tacticsV130 = initialState(this, enemy);
       if (options.resumeState?.enemyTacticsV130 && this.lastResumeResult?.applied) this.restoreEnemyTacticsV130(options.resumeState.enemyTacticsV130);
-      else if (!options.resumeState && !this.editorMode && !this.campaign?.specialOperationId
-        && !/^(special-|qa-|editor-)/.test(this.campaign?.id || '')) this.deployRearEntrancesV130();
+      else if (!options.resumeState && !this.editorMode && (storyPressureChapterV188(this.campaign?.id) || !this.campaign?.specialOperationId
+        && !/^(special-|qa-|editor-)/.test(this.campaign?.id || ''))) this.deployRearEntrancesV130();
       this.enemyTacticsStartingV130 = false;
       return { ...result, enemyTacticsV130: this.enemyTacticsSnapshotV130() };
     }
@@ -433,8 +436,18 @@ export function withEnemyTacticsV130(BaseEngine) {
       const candidates = list(this.enemies).filter(enemy => mobile(enemy) && !enemy.dormant && !enemy.keyCarrier
         && this.objectiveState?.trackedBossId !== enemy.id);
       const used = new Set();
-      for (const entrance of this.rearEntrancesForTacticsV130().slice(0, 4)) {
-        const enemy = candidates.filter(actor => !used.has(actor) && Math.abs(feet(actor) - entrance.floorY) < 45)
+      // V188 story chapter (Act I): only the entrances outside the insertion radius, the depth hold and the zones of
+      // its written beats; never a wide caste (horde-director-v132.js, STORY_PRESSURE_V188).
+      const story = storyPressureChapterV188(this.campaign?.id), plan = this.missionLevelRuntime;
+      const beats = story ? [...(this.missionLevelSpawns?.values?.() || [])].filter(spawn => spawn.triggerEventId)
+        .map(spawn => ({ id: spawn.id, zoneId: spawn.zoneId, state: spawn.active ? 'running' : 'pending' })) : [];
+      // The depth layer builds its section after this start: the same builder is read here.
+      const section = story ? this.missionDepthSectionV188
+        || buildDepthHoldSectionV188(this, resolveDepthHoldDefinitionV188({ campaign: this.campaign, world: this.world })) : null;
+      const entrances = story ? this.rearEntrancesForTacticsV130().filter(entrance => !storyEntranceClosedV188(entrance,
+        { insertion: plan?.anchors?.spawn || null, section, beats })) : this.rearEntrancesForTacticsV130();
+      for (const entrance of entrances.slice(0, 4)) {
+        const enemy = candidates.filter(actor => !used.has(actor) && Math.abs(feet(actor) - entrance.floorY) < 45 && !(story && unfitForHoldV188(actor)))
           .sort((a, b) => Math.abs(a.x - entrance.x) - Math.abs(b.x - entrance.x))
           .find(actor => this.rearThresholdValidV130(actor, entrance));
         if (enemy && this.queueRearEntranceV130(enemy, entrance.id)) used.add(enemy);

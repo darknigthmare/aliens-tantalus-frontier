@@ -50,8 +50,12 @@ test('Fleuve rejects fabricated predecessors and unreviewed changes to every adm
   }
 });
 
-test('the terminal audit retains its no-import and no-self-receipt invariants', () => {
+test('the V187 module keeps its no-self-receipt invariant and imports only the two Tantalus-line relays', () => {
   const terminalPath = 'scripts/audit-native-qa-resources-v187.mjs';
-  assert.doesNotMatch(read(terminalPath).toString(), /from\s+['\"][^'\"]*audit-/);
+  // After the merge into the Tantalus line this module also relays to the two
+  // reviewed successor chains (Tantalus V188, Xeno Trials completion V186); it
+  // imports no other audit and never admits its own bytes.
+  assert.deepEqual([...read(terminalPath).toString().matchAll(/from\s+['\"]([^'\"]*audit-[^'\"]*)['\"]/g)].map(m => m[1]).sort(),
+    ['./audit-tantalus-priorities-v188.mjs', './audit-xeno-trials-completion-v186.mjs']);
   assert.ok(!Object.hasOwn(RIVER_OF_PAIN_SUCCESSORS_20261125, terminalPath));
 });

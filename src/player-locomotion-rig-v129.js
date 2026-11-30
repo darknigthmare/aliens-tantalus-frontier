@@ -6,6 +6,9 @@ import { buildPlayerArticulatedLowerLayersV128 } from './player-transit-rig-v128
 import { HUMAN_LEG_DIMENSIONS_V136, HUMAN_PELVIS_HEIGHT_V136, humanFootSwingV136, humanFootTravelV136, humanMotionEnvelopeV136,
   smoothHumanStepV136 } from './human-motion-v136.js';
 import { PLAYER_HUMAN_PROPORTIONS_V160, getPlayerTorsoAxisV160 } from './player-human-proportions-v160.js';
+import { finalizeHadalPlayerBodyV188 } from './hadal-player-art-v188.js';
+import { PLAYER_MOTION_V188, playerAirborneFeetV188, rollPlayerFootV188, samplePlayerMotionV188 } from './player-motion-v188.js';
+import { samplePlayerPostureOffsetV188, samplePlayerPostureFeetV188 } from './player-posture-v188.js';
 
 const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
 const clamp = (value, low = 0, high = 1) => Math.max(low, Math.min(high, finite(value, low)));
@@ -323,7 +326,8 @@ function stepContact(actor, state, side, scale, facing, crouching, staticAction)
  * appearance choices never alter that geometry, bones, feet or collision.
  * Transit V128 keeps its own ladder, casualty and revival contacts. */
 export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = actor?.appearanceV126,
-  images = null, locomotionState = null, legDefinitions = {}, groundSupport = null } = {}) {
+  images = null, locomotionState = null, legDefinitions = {}, groundSupport = null, motionState = null,
+  postureState = null } = {}) {
   // Weapon resolution and drawing both call this decorator. Always solve from
   // the same immutable native frame; a second draw cannot apply the weight
   // transfer again or gradually move the thorax away from its own legs.
@@ -338,6 +342,11 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
   if (reason) return freeze({ schema: 129, eligible: false, ready: false, reason, bodyRig,
     legs: null, contacts: null, requiredAssets: [], missingAssets: [] });
   const s = bodyRig.scale, f = bodyRig.facing, floor = actor.y + actor.h;
+  // The admitted pressure stance registers the complete upper body on the
+  // unchanged oxygen probe. Its pelvis follows the real waist; the native
+  // gait, sole targets, bone lengths and collision continue to own support.
+  const hadalPelvis = bodyRig.hadalPresentationV188?.preserveContacts === false
+    && validPoint(bodyRig.hadalPresentationV188.pelvis) ? bodyRig.hadalPresentationV188.pelvis : null;
   const grounded = actor.grounded === true;
   const waist = transform(bodyRig.matrix, anatomical.waist);
   const crouching = Boolean(bodyRig.crouching || bodyRig.stance === 'working-kneel');
@@ -348,16 +357,24 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
   const pelvisBob = grounded && !crouching && !staticAction ? .35 * (1 - Math.cos(state.cycles * Math.PI * 4)) * motionEnvelope : 0;
   const hipDrop = (crouching ? 6 : grounded && state.moving ? 6 : 4) + pelvisBob;
   const hipOffset = PLAYER_HUMAN_PROPORTIONS_V160.hips;
-  const hips = { near: point(waist.x + f * hipOffset.near * s, waist.y + hipDrop * s),
-    far: point(waist.x + f * hipOffset.far * s, waist.y + hipDrop * s) };
+  // V188 posture transition (Q-M2): the new torso image starts where the
+  // previous one was drawn. The offset moves pelvis and upper body together
+  // (legs re-solved to the same contacts); it is part of the shared frame, so
+  // weapon, muzzle and accepted-shot origin follow the drawn torso.
+  const posture = samplePlayerPostureOffsetV188(postureState, bodyRig);
+  const postureOffset = posture ? point(posture.x, posture.y) : point(0, 0);
+  let postureResidualY = 0;
+  const postureFeet = samplePlayerPostureFeetV188(postureState, bodyRig);
+  const hips = { near: point(waist.x + f * hipOffset.near * s + postureOffset.x, waist.y + hipDrop * s + postureOffset.y),
+    far: point(waist.x + f * hipOffset.far * s + postureOffset.x, waist.y + hipDrop * s + postureOffset.y) };
   if (grounded && !staticAction) {
     // Keep the articulated skeleton over its physical foot axis; the pelvis
     // panel still connects to the actual authored belt above it. Anatomical
     // support below can lower these hips only as far as real leg reach needs.
-    const center = actor.x + actor.w / 2;
+    const center = hadalPelvis?.x ?? actor.x + actor.w / 2;
     const height = crouching ? HUMAN_PELVIS_HEIGHT_V136.crouching : HUMAN_PELVIS_HEIGHT_V136.standing;
-    hips.near = point(center + f * hipOffset.near * s, floor - height * s + pelvisBob * s);
-    hips.far = point(center + f * hipOffset.far * s, hips.near.y);
+    hips.near = point(center + f * hipOffset.near * s + postureOffset.x, (hadalPelvis?.y ?? floor - height * s) + pelvisBob * s + postureOffset.y);
+    hips.far = point(center + f * hipOffset.far * s + postureOffset.x, hips.near.y);
   }
   const legs = {}, requestedFeet = {}, contacts = { floorY: grounded ? floor : null, feet: { near: null, far: null } };
   for (const side of ['near', 'far']) {
@@ -377,6 +394,40 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     }
     requestedFeet[side] = { foot, contact };
   }
+  // V188 presentation: with forward travel the airborne legs split into a
+  // stride instead of folding both shins under the jump torso. Only the drawn
+  // legs use it; the V129 feet (and the service pouch bound to that thigh)
+  // stay as above, and nothing changes without an observed state.
+  const motion = motionState?.schema === 188 ? motionState : null;
+  if (motion && !grounded && !bodyRig.actionV127) {
+    const extension = smooth((finite(actor.vy) + 80) / 240);
+    const base = { extension,
+      near: { forward: 12, clearance: mix(20, 3, extension), angle: mix(-.12, .04, extension) },
+      far: { forward: -8, clearance: mix(30, 8, extension), angle: mix(-.12, .04, extension) } };
+    const air = playerAirborneFeetV188(motion, { hips, floor, scale: s, facing: f, vx: actor.vx, base,
+      legReach: (C.upperLeg + C.lowerLeg) * s });
+    if (air) for (const side of ['near', 'far']) {
+      let foot = footFromSole(air[side].sole, s, f, air[side].angle);
+      // A pointed toe must not dip below the hitbox bottom either.
+      const lowest = Math.max(foot.heel.y, foot.toe.y, foot.sole.y), limit = floor - PLAYER_MOTION_V188.airborne.deckMargin * s;
+      if (lowest > limit) foot = footFromSole(point(air[side].sole.x, air[side].sole.y - (lowest - limit)), s, f, air[side].angle);
+      requestedFeet[side].airV188 = { ...foot, airSplitV188: air.split };
+    }
+  }
+  // V188 secondary motion is opt-in: without an observed state (tests of the
+  // V129 contract, reduced motion, previews) the legacy flat boots remain.
+  const runBlend = smoothHumanStepV136((Math.abs(finite(actor.vx)) - 100) / 90);
+  if (motion?.roll && grounded && !staticAction) {
+    // The ankle angles are observed with the gait (rate-limited, simulation
+    // time). The pelvis and the shared weight transfer keep using the flat
+    // feet, so the weapon frame is unchanged; a rolled ankle is only ever
+    // nearer its hip, and its toe or heel pivot keeps its world position.
+    // A turn accepted after this step's observation is drawn before the next
+    // one: the two depth labels are already exchanged, so read them crossed.
+    const crossed = motion.facing !== f;
+    for (const side of ['near', 'far']) requestedFeet[side].rolledV188 = rollPlayerFootV188(requestedFeet[side].foot,
+      finite(motion.roll[crossed ? side === 'near' ? 'far' : 'near' : side]), f);
+  }
   if (grounded) {
     if (!crouching && !staticAction && state.hasWalked) {
       const meanReach = ['near', 'far'].reduce((sum, side) =>
@@ -388,16 +439,24 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     // Settle the hidden pelvis within the belt instead of pulling either
     // boot off the deck or moving the accepted-shot torso above it.
     const reach = (C.upperLeg + C.lowerLeg) * s - 1e-4;
-    const supportY = Math.max(hips.near.y, ...['near', 'far'].map(side => {
+    const reachY = (shiftX = 0) => ['near', 'far'].map(side => {
       const foot = requestedFeet[side].foot;
-      const dx = foot.ankle.x - hips[side].x;
+      const dx = foot.ankle.x - (hips[side].x - shiftX);
       return foot.ankle.y - Math.sqrt(Math.max(0, reach * reach - dx * dx));
-    }));
-    const pelvisY = grounded && !staticAction ? supportY : Math.min(waist.y + 28 * s, supportY);
+    });
+    const supportY = Math.max(hips.near.y, ...reachY());
+    if (posture && !staticAction) {
+      // Legs near full extension cannot lift the pelvis: the part of the
+      // posture offset they cannot take is carried by the upper body alone.
+      const without = Math.max(hips.near.y - postureOffset.y, ...reachY(postureOffset.x));
+      postureResidualY = postureOffset.y - (supportY - without);
+    }
+    const pelvisY = grounded && !staticAction ? supportY : Math.min(waist.y + postureOffset.y + 28 * s, supportY);
     hips.near.y = hips.far.y = pelvisY;
   }
   for (const side of ['near', 'far']) {
     let { foot, contact } = requestedFeet[side];
+    foot = requestedFeet[side].rolledV188 || requestedFeet[side].airV188 || foot;
     let leg = solveLeg(hips[side], foot, s, f), clearanceAdjusted = false;
     // The original authored crouch can put a knee close to the deck. Move a
     // too-deep free foot slightly forward, instead of stretching a shin,
@@ -407,7 +466,26 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
       foot = footFromSole(sole, s, f); leg = solveLeg(hips[side], foot, s, f);
       clearanceAdjusted = true;
     }
-    legs[side] = { ...leg, clearanceAdjusted };
+    // V188 take-off/landing blend (Q-M2): only the drawn boot starts where it
+    // was drawn; the contact below stays the one certified by this foot.
+    const blendFrom = postureFeet?.[side];
+    let drawnLeg = leg;
+    if (blendFrom) {
+      const k = postureFeet.k, mixed = key => point(foot[key].x + (blendFrom[key].x - foot[key].x) * k,
+        foot[key].y + (blendFrom[key].y - foot[key].y) * k);
+      let drawnFoot = { ...foot, ankle: mixed('ankle'), sole: mixed('sole'), heel: mixed('heel'), toe: mixed('toe') };
+      if (!grounded) {
+        const lowest = Math.max(drawnFoot.heel.y, drawnFoot.toe.y, drawnFoot.sole.y), limit = floor - PLAYER_MOTION_V188.airborne.deckMargin * s;
+        if (lowest > limit) drawnFoot = { ...drawnFoot, ...Object.fromEntries(['ankle', 'sole', 'heel', 'toe'].map(key =>
+          [key, point(drawnFoot[key].x, drawnFoot[key].y - (lowest - limit))])) };
+      }
+      drawnLeg = solveLeg(hips[side], drawnFoot, s, f);
+    }
+    legs[side] = { ...drawnLeg, clearanceAdjusted };
+    // A rolled boot pivots on its toe or heel: the certified contact is the
+    // unchanged flat sole target, carried by the same reach correction.
+    const contactPoint = foot.flatSoleV188 && !clearanceAdjusted
+      ? point(foot.flatSoleV188.x + leg.ankle.x - foot.ankle.x, foot.flatSoleV188.y + leg.ankle.y - foot.ankle.y) : leg.sole;
     // A finite platform can end beneath a visual boot even while the actor's
     // hitbox is still grounded. Supplied collision segments certify only the
     // contact: they never pull a shoe inward or change phase/weapon geometry.
@@ -415,10 +493,11 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     // segment data); [] explicitly means no support at this floor height.
     const supportConfirmed = !grounded ? false : !Array.isArray(groundSupport) ? null
       : groundSupport.some(segment => [segment?.left, segment?.right, segment?.y].every(Number.isFinite)
-        && segment.right > segment.left && Math.abs(segment.y - leg.sole.y) <= .5
-        && leg.sole.x >= segment.left - 1e-6 && leg.sole.x <= segment.right + 1e-6);
+        && segment.right > segment.left && Math.abs(segment.y - contactPoint.y) <= .5
+        && contactPoint.x >= segment.left - 1e-6 && contactPoint.x <= segment.right + 1e-6);
     const planted = contact.planted && !leg.reachClamped && !clearanceAdjusted && supportConfirmed !== false;
-    contacts.feet[side] = { point: leg.sole, planted, phase: contact.phase, swing: contact.swing,
+    contacts.feet[side] = { point: contactPoint, planted, phase: contact.phase, swing: contact.swing,
+      ...(foot.flatSoleV188 && !clearanceAdjusted ? { rollV188: foot.rollV188, pivotV188: foot.pivotV188 } : {}),
       support: supportConfirmed === false ? null : contact.support, supportConfirmed,
       lift: contact.lift, reachClamped: leg.reachClamped,
       clearanceAdjusted,
@@ -431,9 +510,10 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
   // transfer now carries chest, neck, shoulders, arms and weapon together.
   // The original foot pivot, collision and actual leg contacts stay fixed.
   const weightTransfer = grounded && !staticAction ? point(
-    (hips.near.x + hips.far.x) / 2 - (actor.x + actor.w / 2),
-    hips.near.y - (floor - (crouching ? HUMAN_PELVIS_HEIGHT_V136.crouching : HUMAN_PELVIS_HEIGHT_V136.standing) * s)
-  ) : point(0, 0);
+    (hips.near.x + hips.far.x) / 2 - (hadalPelvis?.x ?? actor.x + actor.w / 2),
+    hips.near.y - (hadalPelvis?.y ?? floor - (crouching ? HUMAN_PELVIS_HEIGHT_V136.crouching : HUMAN_PELVIS_HEIGHT_V136.standing) * s)
+      + postureResidualY
+  ) : postureOffset;
   const translated = p => point(p.x + weightTransfer.x, p.y + weightTransfer.y);
   const transfersWeight = Math.abs(weightTransfer.x) + Math.abs(weightTransfer.y) > 1e-9;
   const bodyMatrix = transfersWeight ? { ...bodyRig.matrix, e: bodyRig.matrix.e + weightTransfer.x,
@@ -442,7 +522,8 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     ? Object.fromEntries(Object.entries(bodyRig.shoulders).map(([side, p]) => [side, translated(p)])) : bodyRig.shoulders;
   const registeredWaist = translated(waist);
   const anatomicalBelt = grounded && !staticAction
-    ? point(registeredWaist.x, Math.min(registeredWaist.y, hips.near.y - 12 * s)) : waist;
+    ? hadalPelvis ? registeredWaist
+      : point(registeredWaist.x, Math.min(registeredWaist.y, hips.near.y - 12 * s)) : registeredWaist;
   const lower = buildPlayerArticulatedLowerLayersV128({ waist: anatomicalBelt, hips, legs, scale: s, facing: f,
     legDefinitions, pelvisBelt: grounded && !staticAction,
     projectedHipSpread: PLAYER_HUMAN_PROPORTIONS_V160.sourceHipSpreadRatio });
@@ -451,7 +532,10 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
   // A service pocket is sewn to the trouser leg, not to an empty point below
   // the belt. A fixed lowered point left the cloth whenever that thigh swung
   // away during moving reloads. Bind it to the same rigid femur as its pixels.
-  const pocketLeg = legs.far, pocketFraction = PLAYER_HUMAN_PROPORTIONS_V160.servicePouchThighFraction;
+  // The service hand's pouch target belongs to the weapon frame: with a V188
+  // rolled boot it keeps the flat-foot thigh, within a few pixels of the drawn one.
+  const pocketLeg = (requestedFeet.far.rolledV188?.flatSoleV188 && !legs.far.clearanceAdjusted) || requestedFeet.far.airV188
+    ? solveLeg(hips.far, requestedFeet.far.foot, s, f) : legs.far, pocketFraction = PLAYER_HUMAN_PROPORTIONS_V160.servicePouchThighFraction;
   const servicePouch = point(pocketLeg.hip.x + (pocketLeg.knee.x - pocketLeg.hip.x) * pocketFraction,
     pocketLeg.hip.y + (pocketLeg.knee.y - pocketLeg.hip.y) * pocketFraction);
   const detail = { schema: 129, mode: !grounded ? 'airborne' : staticAction ? bodyRig.stance
@@ -480,7 +564,7 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     stopRecoveryV165: state.stopRecoveryV165 ? { ...state.stopRecoveryV165,
       duration: C.stopRecoveryDurationV165, progress: clamp((state.time - state.stopRecoveryV165.startedAt) / C.stopRecoveryDurationV165),
       owner: 'single-observed-simulation-stop', collisionMoved: false } : null, legs, contacts };
-  const decorated = { ...bodyRig, baseBodyRigV160: bodyRig, matrix: bodyMatrix,
+  const decorated = finalizeHadalPlayerBodyV188({ ...bodyRig, baseBodyRigV160: bodyRig, matrix: bodyMatrix,
     torsoAxisV160: bodyRig.torsoAxisV160 || getPlayerTorsoAxisV160(bodyMatrix, anatomical, f),
     shoulders: bodyShoulders, neutralGrip: transfersWeight ? translated(bodyRig.neutralGrip) : bodyRig.neutralGrip,
     pouch: servicePouch,
@@ -488,7 +572,10 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
       y: bodyRig.sprite.y + weightTransfer.y } : bodyRig.sprite,
     weightTransferV160: weightTransfer,
     ...(grounded && !staticAction ? { modularBeltV142: anatomicalBelt } : {}),
-    modularLowerLayersV128: lower, locomotionV129: detail };
+    modularLowerLayersV128: lower, locomotionV129: detail,
+    ...(posture ? { postureV188: posture } : {}),
+    ...(motion ? { motionV188: samplePlayerMotionV188(motion, { timeSeconds: bodyRig.timeSeconds, facing: f,
+      belt: anatomicalBelt, legs, stride: state.stride, envelope: motionEnvelope, run: runBlend, grounded }) } : {}) });
   const modular = resolvePlayerModularRigV126({ bodyRig: decorated, appearance, images });
   const requiredAssets = modular.requiredAssets || [];
   const missingAssets = requiredAssets.filter(asset => !playerBodyRigImageReadyV125(imageFrom(images, asset.imageKey), asset));

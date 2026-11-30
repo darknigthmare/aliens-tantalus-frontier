@@ -1,3 +1,4 @@
+import { EARTH_RUNTIME_ROOT_V12, EARTH_RUNTIME_FILES_V12, EARTH_MODULE_ROOT_V12 } from './public-alien-earth-dlc-admissions.mjs';
 import { RIVER_OF_PAIN_RUNTIME, RIVER_OF_PAIN_ROOT } from './river-of-pain-distribution.mjs';
 import { ALIENS1986_RUNTIME_ROOT, ALIENS1986_RUNTIME_FILES } from './public-aliens1986-dlc-admissions.mjs';
 import { renderAliens1986RasterV116 } from './derive-aliens1986-raster-v116.mjs';
@@ -8,6 +9,7 @@ import { AUDIO_MIME_V77 } from '../src/audio-assets-v77.js';
 import { writeAudioManifestV77 } from './audio-scan-v77.mjs';
 import { APP_RELEASE_V143 } from '../src/release-info-v143.js';
 import { stampReleaseHtmlV143 } from './build-release-v143.mjs';
+import { createDevShellStamperV188 } from './dev-tools-server-v188.mjs';
 
 const root = process.cwd();
 const port = Number(process.env.PORT || 4173);
@@ -25,8 +27,15 @@ function safePath(url) {
   catch { return null; }
   const relative = normalize(requested === '/' ? 'index.html' : requested.replace(/^\/+/, ''));
   if (relative.startsWith('..')) return null;
+  if (relative === EARTH_RUNTIME_ROOT_V12 || relative === EARTH_RUNTIME_ROOT_V12 + '/')
+    return join(root, EARTH_MODULE_ROOT_V12, 'index.html');
+  if (relative.startsWith(EARTH_RUNTIME_ROOT_V12 + '/')) {
+    const file = relative.slice(EARTH_RUNTIME_ROOT_V12.length + 1);
+    return EARTH_RUNTIME_FILES_V12.includes(file) ? join(root, EARTH_MODULE_ROOT_V12, file) : null;
+  }
   if (relative === 'archives' || relative.startsWith('archives/')) return null;
-  if (relative.startsWith('dlc/') && relative !== RIVER_OF_PAIN_ROOT && relative !== RIVER_OF_PAIN_ROOT + '/'
+  // The Covenant expedition keeps its own development tree (built separately by build-covenant-v011).
+  if (relative.startsWith('dlc/') && relative !== 'dlc/covenant' && !relative.startsWith('dlc/covenant/') && relative !== RIVER_OF_PAIN_ROOT && relative !== RIVER_OF_PAIN_ROOT + '/'
     && relative !== ALIENS1986_RUNTIME_ROOT && relative !== ALIENS1986_RUNTIME_ROOT + '/'
     && !RIVER_OF_PAIN_RUNTIME.includes(relative) && !ALIENS1986_RUNTIME_FILES.includes(relative)) return null;
   if (relative.split(/[\\/]/).some(segment => /^(?:docs?|tests?|scripts|references?|exports?|captures?|screenshots?|\.git|\.env.*|\.qa.*|\.vercel)$/i.test(segment))) return null;
@@ -34,15 +43,24 @@ function safePath(url) {
 }
 
 await writeAudioManifestV77(root);
+// Spec 012: same shell as the public build (release labels, then the inline dev bootstrap, inert without the dev query).
+const devShell = await createDevShellStamperV188(root);
+const shellHtml = html => devShell(stampReleaseHtmlV143(html, APP_RELEASE_V143));
 const aliens1986Development = await renderAliens1986RasterV116({ root });
 createServer(async (request, response) => {
+  // Spec 012: the hidden developer launcher (devtools/); the game page isolates itself (inline bootstrap).
+  if ((request.url || '').split('?')[0] === '/dev') { response.writeHead(302, { location: '/devtools/' }).end(); return; }
+  const earthRequest = (request.url || '/').split('?');
+  if (earthRequest[0] === '/' + EARTH_RUNTIME_ROOT_V12) {
+    response.writeHead(308, { location: earthRequest[0] + '/' + (earthRequest[1] ? '?' + earthRequest[1] : '') }).end(); return;
+  }
   let file = safePath(request.url);
   if (!file) { response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Not found'); return; }
   try {
     const info = await stat(file);
     if (info.isDirectory()) file = join(file, 'index.html');
     const bytes = await readFile(file);
-    const body = file === join(root, 'index.html') ? stampReleaseHtmlV143(bytes.toString('utf8'), APP_RELEASE_V143)
+    const body = file === join(root, 'index.html') ? shellHtml(bytes.toString('utf8'))
       : file === join(root, ALIENS1986_RUNTIME_ROOT, 'game.html') ? aliens1986Development.html : bytes;
     response.writeHead(200, {
       'content-type': mime[extname(file)] || 'application/octet-stream',
@@ -64,7 +82,7 @@ createServer(async (request, response) => {
       return;
     }
     try {
-      const body = stampReleaseHtmlV143(await readFile(join(root, 'index.html'), 'utf8'), APP_RELEASE_V143);
+      const body = shellHtml(await readFile(join(root, 'index.html'), 'utf8'));
       response.writeHead(200, { 'content-type': mime['.html'], 'cache-control': 'no-store' });
       response.end(body);
     } catch { response.writeHead(404).end('Not found'); }

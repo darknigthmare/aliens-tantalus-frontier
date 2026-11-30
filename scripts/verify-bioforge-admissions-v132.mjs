@@ -136,10 +136,11 @@ test('38 exact existing animated identities have measured shipped atlases and fo
 
 test('the public roster preserves 324 old admissions and exposes exact catalogue/import coverage',()=>{
   const coverage=getBioforgeCoverageV132(BIOFORGE_TERRESTRIAL_ROSTER_V80);
-  assert.deepEqual({...coverage,label:undefined},{schema:132,catalogue:571,admittedCatalogue:170,
-    admittedImports:192,totalSelectable:362,remainingCatalogue:401,newAnimatedAdmissions:38,canonExact:false,label:undefined});
+  // V188 (LD-1, 2026-11-29): the « Rampant » is appended to the catalogue (572 entries) and is not a BioForge admission.
+  assert.deepEqual({...coverage,label:undefined},{schema:132,catalogue:572,admittedCatalogue:170,
+    admittedImports:192,totalSelectable:362,remainingCatalogue:402,newAnimatedAdmissions:38,canonExact:false,label:undefined});
   const audit=auditBioforgeCatalogueV132(BIOFORGE_TERRESTRIAL_ROSTER_V80);
-  assert.equal(audit.length,571);assert.equal(audit.filter(row=>row.admitted).length,170);
+  assert.equal(audit.length,572);assert.equal(audit.find(row=>row.profileId==='enemy-572-crawler')?.admitted,false);assert.equal(audit.filter(row=>row.admitted).length,170);
   assert.equal(audit.filter(row=>row.newAdmission).length,38);
   for(const id of ['enemy-051-ceto-reef-predator','enemy-103-albino-ceto-reef-predator',
     'enemy-155-armored-ceto-reef-predator','enemy-207-acid-blooded-ceto-reef-predator']) {

@@ -1,5 +1,26 @@
+import { buildAlienEarthDlc } from './build-alien-earth-dlc.mjs';
 import { copyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
+import { buildCovenantDlcV011 } from './build-covenant-v011.mjs';
+import { verifyAvpBundle } from './build-dlc-avp-2004.mjs';
+import { verifyFiorinaSpriteAdmissionsV115 } from './public-fiorina-sprite-admissions-v115.mjs';
+import { verifyXenoVisualAdmissionsV205 } from './public-xeno-visual-admissions-v205.mjs';
 import { buildAliens1986Dlc } from './build-aliens1986-dlc.mjs';
+import { verifyXenoPriorityAdmissionsV204 } from './public-xeno-priority-admissions-v204.mjs';
+import { verifyXenoPriorityAdmissionsV203 } from './public-xeno-priority-admissions-v203.mjs';
+import { verifyXenoPriorityAdmissionsV202 } from './public-xeno-priority-admissions-v202.mjs';
+import { verifyXenoPriorityAdmissionsV201 } from './public-xeno-priority-admissions-v201.mjs';
+import { verifyXenoSuperAdmissionsV200 } from './public-xeno-super-admissions-v200.mjs';
+import { verifyXenoActionAdmissionsV199 } from './public-xeno-action-admissions-v199.mjs';
+import { verifyXenoPriorityStageAdmissionsV198 } from './public-xeno-priority-stage-admissions-v198.mjs';
+import { verifyXenoSpriteAdmissionsV197 } from './public-xeno-sprite-admissions-v197.mjs';
+import { verifyXenoReferencedStageAdmissionsV196 } from './public-xeno-referenced-stage-admissions-v196.mjs';
+import { verifyXenoIconicStageAdmissionsV194 } from './public-xeno-iconic-stage-admissions-v194.mjs';
+import { verifyXenoOriginalArenaAdmissionsV193 } from './public-xeno-original-arena-admissions-v193.mjs';
+import { verifyXenoFranchiseStageAdmissionsV192 } from './public-xeno-franchise-stage-admissions-v192.mjs';
+import { verifyArbiterImageAdmissionsV190 } from './public-xeno-arbiter-admissions-v190.mjs';
+import { verifyXenoSpriteAdmissionsV191 } from './public-xeno-sprite-admissions-v191.mjs';
+import { verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
+import { verifyXenoSpriteAdmissionsV188 } from './public-xeno-sprite-admissions-v188.mjs';
 import { verifyPublicAdmissionsV163 } from './public-release-admissions-v163.mjs';
 import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -14,7 +35,26 @@ import { verifyPublicAdmissionsV122 } from './public-release-admissions-v122.mjs
 import { verifyPublicAdmissionsV123 } from './public-release-admissions-v123.mjs';
 
 const root = process.cwd();
+await verifyFiorinaSpriteAdmissionsV115(root);
+await verifyAvpBundle(root);
 await verifyPublicAdmissionsV163(root);
+await verifyXenoSpriteAdmissionsV188(root);
+await verifyXenoSpriteAdmissionsV189(root);
+await verifyArbiterImageAdmissionsV190(root);
+await verifyXenoSpriteAdmissionsV191(root);
+await verifyXenoSpriteAdmissionsV197(root);
+await verifyXenoActionAdmissionsV199(root);
+await verifyXenoSuperAdmissionsV200(root);
+await verifyXenoPriorityAdmissionsV201(root);
+await verifyXenoPriorityAdmissionsV202(root);
+await verifyXenoPriorityAdmissionsV203(root);
+await verifyXenoPriorityAdmissionsV204(root);
+await verifyXenoVisualAdmissionsV205(root);
+await verifyXenoFranchiseStageAdmissionsV192(root);
+await verifyXenoOriginalArenaAdmissionsV193(root);
+await verifyXenoIconicStageAdmissionsV194(root);
+await verifyXenoReferencedStageAdmissionsV196(root);
+await verifyXenoPriorityStageAdmissionsV198(root);
 await verifyPublicAdmissionsV119(root);
 await verifyPublicAdmissionsV120(root);
 await verifyPublicAdmissionsV121(root);
@@ -35,11 +75,14 @@ for (const path of ['index.html', 'styles.css', 'styles-v50.css', 'sprite-galler
 for (const directory of ['src', 'assets']) {
   await cp(join(root, directory), join(output, directory), { recursive: true, filter: assetFilter });
 }
+await buildAliens1986Dlc(root, output);
+await buildCovenantDlcV011(root, output);
 await cp(join(root, 'user-reference-library-v100.css'), join(output, 'user-reference-library-v100.css'));
 await cp(join(root, 'specimen-bench-v106.css'), join(output, 'specimen-bench-v106.css'));
 await cp(join(root, 'command-v110.css'), join(output, 'command-v110.css'));
 await cp(join(root, 'campaign-convoy-history-v162.css'), join(output, 'campaign-convoy-history-v162.css'));
 await cp(join(root, 'campaign-lethe-continuity-v163.css'), join(output, 'campaign-lethe-continuity-v163.css'));
+await cp(join(root, 'xeno-arbiter-v190.css'), join(output, 'xeno-arbiter-v190.css'));
 await cp(join(root, 'echo9-v110.css'), join(output, 'echo9-v110.css'));
 await cp(join(root, 'player-appearance-v126.css'), join(output, 'player-appearance-v126.css'));
 await cp(join(root, 'xeno-trials-fullscreen-v119.css'), join(output, 'xeno-trials-fullscreen-v119.css'));
@@ -64,7 +107,7 @@ for (const excludedPath of EXCLUDED_BUILD_ASSET_PATHS) {
   await assertBuildExclusion(...excludedPath.split('/'));
 }
 await copyRiverOfPainRuntime(root, output);
-await buildAliens1986Dlc(root, output);
+await buildAlienEarthDlc(root, output);
 const index = await readFile(join(output, 'index.html'), 'utf8');
 if (!index.includes('/src/app.js') || !index.includes('game-canvas') || !index.includes('hub-canvas') || !index.includes('bioforge-canvas-v80')) throw new Error('Built shell is incomplete.');
 await writeFile(join(output, 'build-info.json'), JSON.stringify({
@@ -76,4 +119,25 @@ await verifyPublicAdmissionsV119(output, { strict: true });
 await verifyPublicAdmissionsV120(output, { strict: true });
 await verifyPublicAdmissionsV121(output, { strict: true });
 await verifyPublicAdmissionsV122(output, { strict: true });
+await verifyFiorinaSpriteAdmissionsV115(output);
 console.log(`Built ${RELEASE.name} ${RELEASE.version} with ${Object.values(validation.counts).reduce((a, b) => a + b, 0)} catalog entries.`);
+
+await verifyXenoSpriteAdmissionsV188(output);
+
+await verifyXenoSpriteAdmissionsV189(output);
+
+await verifyArbiterImageAdmissionsV190(output);
+await verifyXenoSpriteAdmissionsV191(output);
+await verifyXenoSpriteAdmissionsV197(output);
+await verifyXenoActionAdmissionsV199(output);
+await verifyXenoSuperAdmissionsV200(output);
+await verifyXenoPriorityAdmissionsV201(output);
+await verifyXenoPriorityAdmissionsV202(output);
+await verifyXenoPriorityAdmissionsV203(output);
+await verifyXenoPriorityAdmissionsV204(output);
+await verifyXenoVisualAdmissionsV205(output);
+await verifyXenoFranchiseStageAdmissionsV192(output);
+await verifyXenoOriginalArenaAdmissionsV193(output);
+await verifyXenoIconicStageAdmissionsV194(output);
+await verifyXenoReferencedStageAdmissionsV196(output);
+await verifyXenoPriorityStageAdmissionsV198(output);

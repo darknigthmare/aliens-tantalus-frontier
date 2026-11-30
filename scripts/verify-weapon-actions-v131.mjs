@@ -163,6 +163,28 @@ test('scatter weapons conserve total damage, lose damage at range and Jaipur spl
   assert.equal(subject.actor.ammo, ammo - 1); assert.equal(subject.engine.weaponEffectsV124.stats.acceptedShots, 1);
 });
 
+// V188 range pass (2026-11-23): measured in the dev range, a shell did 1 damage per pellet on an armoured warrior
+// because every pellet paid the flat armour share of applyEnemyDamage. The pellets of one shell share one deduction.
+test('the pellets of one shell share the flat armour deduction; a single projectile still pays it in full', () => {
+  const shell = armor => {
+    const subject = fixture('Type 76 Auto Shotgun'), target = enemy(subject.engine, 280); target.armor = armor;
+    const health = target.health; assert.equal(subject.engine.fire(subject.actor), true);
+    const pellets = subject.engine.weaponProjectilesV131.length; physics(subject.engine, .75);
+    return { dealt: health - target.health, pellets, hits: subject.events.length };
+  };
+  const bare = shell(0), armoured = shell(26);
+  assert.equal(bare.pellets, 6); assert.ok(bare.dealt > 12, 'control: an unarmoured warrior takes the shell');
+  // Bypass of a scatter pellet is 0.1: the shell loses armour × 0.35 × 0.9 once, not six times.
+  const share = 26 * .35 * .9;
+  assert.ok(Math.abs(bare.dealt - armoured.dealt - share) < .25, `one shared deduction (≈${share.toFixed(2)}), not six: ${bare.dealt} → ${armoured.dealt}`);
+  assert.ok(armoured.dealt > 6, 'more than the old floor of 1 damage per pellet');
+  // A single-projectile action (bolt) is unchanged: full deduction per hit.
+  const bolt = armor => { const subject = fixture('Bolt Gun'), target = enemy(subject.engine, 280); target.armor = armor; const health = target.health;
+    assert.equal(subject.engine.fire(subject.actor), true); physics(subject.engine, .75); return health - target.health; };
+  const single = bolt(0) - bolt(26);
+  assert.ok(Math.abs(single - share) < .25, `full deduction per hit: ${single}`);
+});
+
 test('local coop and a real personal squad shotgun use their own shells and scatter profile', () => {
   const subject = fixture('Plasma Rifle'), { engine, actor } = subject;
   engine.setCoop(true);

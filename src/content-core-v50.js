@@ -1,12 +1,14 @@
 import { WEAPONS_ADDITIONS_V116 } from './weapon-native-visuals-v116.js';
 import { ADMITTED_WEAPON_ADDITIONS_V121 } from './weapon-release-v121.js';
 import { ADMITTED_WEAPON_ADDITIONS_V122 } from './weapon-release-v122.js';
+import { WEAPON_CATALOG_ADDITIONS_V188 } from './weapon-catalog-additions-v188.js';
 import { VEHICLE_CATALOG_ADDITIONS_V121 } from './vehicle-catalog-additions-v121.js';
 import { VEHICLE_CATALOG_ADDITIONS_V122 } from './vehicle-catalog-additions-v122.js';
 import { VEHICLE_NATIVE_POSES_V122 } from './vehicle-native-visuals-v122.js';
 import { isEquipmentAdmittedV122 } from './equipment-release-v122.js';
 import { REVIEWED_EQUIPMENT_V121 } from './equipment-release-v121.js';
 import { resolveEnemyBehaviorV119 } from './enemy-behavior-registry-v119.js';
+import { CRAWLER_CATALOG_ENTRY_V188 } from './crawler-caste-v188.js';
 
 export const RELEASE = Object.freeze({
   name: 'ALIENS: TANTALUS FRONTIER',
@@ -58,7 +60,9 @@ const worldSeeds = [
   ['Fiorina 161', 'Neroidia', 'fonderie carcérale et tunnels', 'screen-canon'],
   ['Sevastopol', 'KG-348', 'station commerciale en désintégration', 'licensed-continuity'],
   ['Cocyte', 'Tantalus Reach', 'Port-Méridien, relais QZ, complexe C-12 et galeries du dépôt', 'project-canon', 'Lethe'],
-  ['LV-895', 'Outer Veil', 'colonies, ruines et installations Pala', 'licensed-continuity'],
+  // V188 [PROPOSÉ]: the description stopped at "installations Pala"; completed
+  // from CAMPAGNE_PRINCIPALE §22.10 (surface site contested by W-Y and Hyperdyne).
+  ['LV-895', 'Outer Veil', 'colonies, ruines et installations disputées par Weyland-Yutani et Hyperdyne', 'licensed-continuity'],
   ['Katanga', 'Frontier Line', 'raffinerie orbitale infestée', 'licensed-continuity'],
   ['Station Orphée', 'Tantalus Reach', 'station de recherche et réseau de défense', 'project-canon', 'Pioneer Station'],
   ['Purdan', 'Far Spinward', 'monde colonial et ruines xénobiologiques', 'licensed-continuity'],
@@ -110,7 +114,9 @@ const WORLD_ENVIRONMENT_CORRECTIONS = Object.freeze({
   'world-23-ryushi': { biomes: ['badlands', 'habitation'] },
   'world-25-lv-742': { biomes: ['industrial', 'hive'] }
 });
-export const WORLDS = Object.freeze(Array.from({ length: 64 }, (_, index) => {
+// The 64 generated worlds. The catalogue generators below (lore pairs, level seeds, encounters) keep
+// indexing this list, so adding a world to WORLDS never moves an existing id, pairing or seed.
+const GENERATED_WORLDS = Object.freeze(Array.from({ length: 64 }, (_, index) => {
   const seed = worldSeeds[index % worldSeeds.length];
   const secondPass = index >= worldSeeds.length;
   const suffix = worldSuffixes[index % worldSuffixes.length];
@@ -141,6 +147,18 @@ export const WORLDS = Object.freeze(Array.from({ length: 64 }, (_, index) => {
     kit: `kit-${String((index % 27) + 1).padStart(2, '0')}`
   };
 }));
+// V188 spec 011 (owner decision of 2026-11-23, bible §14.6): TR-0, the Hive World, is a 65th world,
+// original to the project (`project-canon`). Authored, not generated: no hash, no second pass.
+// `hiddenUntilV188`: absent from the galaxy map and never opened by the generic route unlocks; only
+// « La Saison des Reines » reveals it, when its Arc 3 opens (side-campaign-queens-v188.js).
+// Danger, infestation, stability and biomes are [PROPOSÉ] (a biosphere wholly colonised by the Red Hive).
+export const TR0_WORLD_V188 = Object.freeze({
+  id: 'world-65-tr-0', name: 'TR-0', sector: 'Tantalus Reach',
+  description: 'ruche-monde absente des cartes civiles : surface vivante, organes, Base Ombelle sous la résine',
+  provenance: 'project-canon', danger: 10, biomes: Object.freeze(['badlands', 'hive']), atmosphere: 'toxic',
+  infestation: 100, stability: 5, faction: 'red-hive', kit: 'kit-11', hiddenUntilV188: 'queens-arc3'
+});
+export const WORLDS = Object.freeze([...GENERATED_WORLDS, TR0_WORLD_V188]);
 
 const sourceContinuities = [
   'Alien 1979', 'Aliens 1986', 'Alien 3', 'Alien Resurrection', 'Prometheus', 'Alien Covenant',
@@ -158,7 +176,7 @@ const missionObjectives = [
 
 const lorePairs = Array.from({ length: 206 }, (_, index) => {
   const source = sourceContinuities[index % sourceContinuities.length];
-  const world = WORLDS[index % WORLDS.length];
+  const world = GENERATED_WORLDS[index % GENERATED_WORLDS.length];
   const objective = missionObjectives[index % missionObjectives.length];
   const pairId = `pair-${String(index + 1).padStart(3, '0')}`;
   return [
@@ -180,7 +198,7 @@ const lorePairs = Array.from({ length: 206 }, (_, index) => {
 }).flat();
 
 const signatureCampaigns = Array.from({ length: 24 }, (_, index) => {
-  const world = WORLDS[(index * 5 + 3) % WORLDS.length];
+  const world = GENERATED_WORLDS[(index * 5 + 3) % GENERATED_WORLDS.length];
   return {
     id: `signature-${String(index + 1).padStart(2, '0')}`,
     pairId: null,
@@ -217,6 +235,63 @@ const weaponSeeds = [
   ['Cryo Lance', 'cryo', 'Frontier'], ['Pathogen Containment Projector', 'chemical', 'Frontier']
 ];
 const weaponMarks = ['Standard', 'Field', 'Veteran', 'Prototype'];
+// V188 shooting-range tuning pass of 2026-11-23 (docs/development/STAND_DE_TIR_REGLAGES_V188.md). Every value is
+// [PROPOSÉ] gameplay tuning, never a franchise statistic; each entry answers a measurement of the dev range
+// (time-to-kill on `enemy-005-warrior`, damage per second) and is listed with its before/after in the report.
+// Ids, names and every other field are unchanged; nothing is stored in a save.
+const rocketTuningV188 = (slug, number, damage) => [number, number + 40, number + 80, number + 120].map((n, mark) =>
+  [`weapon-${String(n).padStart(3, '0')}-${slug}${['', '-field', '-veteran', '-prototype'][mark]}`, Object.freeze({ damage })]);
+export const WEAPON_RANGE_TUNING_V188 = Object.freeze(Object.fromEntries([
+  // One rocket per tube (owner decision A2): a rocket now kills a warrior; the finishes take the damage of their base.
+  ...rocketTuningV188('m6b-rocket-launcher', 10, 150), ...rocketTuningV188('m83-sadar', 11, 165), ...rocketTuningV188('m5-rpg', 12, 180),
+  // Could not kill a warrior, or took more than 5 s: per-hit damage under the flat armour share, or two charges per reload.
+  ['weapon-152-type-99-incinerator', Object.freeze({ damage: 28 })], ['weapon-150-l59-minigun', Object.freeze({ damage: 22 })],
+  ['weapon-235-m-90-minigun', Object.freeze({ damage: 20 })], ['weapon-036-ripper-acid-projector', Object.freeze({ damage: 60 })],
+  ['weapon-031-fire-axe', Object.freeze({ damage: 46 })],
+  // Pump and automatic shotguns still above 5 s once a shell's pellets share the armour deduction: four to six shells per warrior.
+  ['weapon-194-hicks-ithaca-37-shotgun', Object.freeze({ damage: 56 })], ['weapon-195-sevastopol-pump-shotgun', Object.freeze({ damage: 54 })],
+  ['weapon-206-vriess-collapsible-shotgun', Object.freeze({ damage: 54 })], ['weapon-214-covenant-remington-870-short', Object.freeze({ damage: 55 })],
+  ['weapon-148-type-76-auto-shotgun', Object.freeze({ damage: 40 })], ['weapon-167-dkt-59-misha', Object.freeze({ damage: 44 })],
+  // Above the M56 smartgun (the ceiling kept for a hand weapon): brought under it.
+  ['weapon-008-m39-submachine-gun', Object.freeze({ damage: 30 })], ['weapon-009-m42a-scope-rifle', Object.freeze({ fireRate: 2 })],
+  ['weapon-017-f44aa-pulse-rifle', Object.freeze({ damage: 30 })], ['weapon-039-cryo-lance', Object.freeze({ fireRate: 4 })]
+]));
+const rangeTunedV188 = weapon => {
+  const tuning = WEAPON_RANGE_TUNING_V188[weapon.id];
+  if (!tuning) return weapon;
+  const tuned = { ...weapon, ...tuning };
+  return Object.isFrozen(weapon) ? Object.freeze(tuned) : tuned;
+};
+// V188 — finishes derived from their base model (owner decision of 2026-11-28, answer to Q-RT-1) [PROPOSÉ]. Until this
+// pass a Field, Veteran or Prototype finish had generated statistics unrelated to its base (M41A — Field: 389 of
+// sustained DPS for 85 on the base). A finish now takes every combat statistic of its base model, after the range
+// tuning above (cadence, capacity, reload, penetration), and its damage is the base damage + 5 / 10 / 15 %. Ids, names,
+// rarity and every other field are unchanged; nothing is stored in a save; the armoury price follows (src/save.js).
+// Owner rule: the M56 smartgun stays the ceiling of hand-held weapons. Only the heavy weapons, launchers and
+// flamethrowers (WEAPON_CEILING_EXEMPT_V188) may exceed it; a hand-held finish whose measured damage per second would
+// cross it is capped (WEAPON_FINISH_CEILING_CAP_V188, measured on the dev range, docs/development/STAND_DE_TIR_REGLAGES_V188.md).
+export const WEAPON_FINISH_BONUS_V188 = Object.freeze({ Field: .05, Veteran: .1, Prototype: .15 });
+// LD-5 (owner decision of 2026-11-29) [PROPOSÉ]: the armoury price of a finish is the price of its base model
+// (src/save.js getProcurementQuote, same rule and rarity of the base) + 10 / 20 / 30 %, not a price of its own statistics.
+export const WEAPON_FINISH_PRICE_BONUS_V188 = Object.freeze({ Field: .1, Veteran: .2, Prototype: .3 });
+export const WEAPON_CEILING_ID_V188 = 'weapon-005-m56-smartgun';
+export const WEAPON_CEILING_EXEMPT_V188 = weapon => ['smart', 'flame', 'explosive', 'sentry'].includes(weapon?.family)
+  || /smart ?gun|minigun|autocannon|heavy (?:pulse|assault)|incinerator|flamethrower|launcher|sadar|rpg|plasma discharger/i.test(String(weapon?.name || ''));
+/** Damage caps of the hand-held finishes that would otherwise exceed the M56 smartgun (measured). */
+export const WEAPON_FINISH_CEILING_CAP_V188 = Object.freeze({
+  // Derived 79 / 74 / 35 measured 271.4 / 262.7 / 263.6 of sustained DPS against 261.2 for the M56 in the same pass.
+  'weapon-114-sonic-harpoon-veteran': 74, 'weapon-119-cryo-lance-veteran': 71, 'weapon-137-f44aa-pulse-rifle-prototype': 33
+});
+const finishDerivedV188 = (weapon, index, catalogue) => {
+  const bonus = index >= 40 && index < 146 ? WEAPON_FINISH_BONUS_V188[weapon.mark] : undefined;
+  if (!Number.isFinite(bonus)) return weapon;
+  const base = catalogue[index % 40];
+  const derived = Math.round(base.damage * (1 + bonus)), cap = WEAPON_FINISH_CEILING_CAP_V188[weapon.id];
+  const finished = { ...weapon, damage: Number.isFinite(cap) ? Math.min(derived, cap) : derived, fireRate: base.fireRate, magazine: base.magazine,
+    reload: base.reload, penetration: base.penetration,
+    finishV188: Object.freeze({ baseId: base.id, bonus, capped: Number.isFinite(cap) && cap < derived }) };
+  return Object.isFrozen(weapon) ? Object.freeze(finished) : finished;
+};
 // Append sourced additions after the historical range; do not renumber saves.
 export const WEAPONS = Object.freeze([...Array.from({ length: 146 }, (_, index) => {
   const seed = weaponSeeds[index % weaponSeeds.length];
@@ -237,7 +312,10 @@ export const WEAPONS = Object.freeze([...Array.from({ length: 146 }, (_, index) 
     rarity: rarity(index), provenance: index < weaponSeeds.length ? 'licensed-reference' : 'gameplay-variant',
     tags: [seed[1], index % 3 === 0 ? 'acid-safe' : 'field', index % 5 === 0 ? 'heavy' : 'portable']
   };
-}), ...WEAPONS_ADDITIONS_V116, ...ADMITTED_WEAPON_ADDITIONS_V121, ...ADMITTED_WEAPON_ADDITIONS_V122]);
+}), ...WEAPONS_ADDITIONS_V116, ...ADMITTED_WEAPON_ADDITIONS_V121, ...ADMITTED_WEAPON_ADDITIONS_V122,
+  // V188 (spec 014): franchise additions without a native plaque, sold behind a provisional drawn plaque since
+  // the owner decision of 2026-11-23 (`admissionV188`, weapon-provisional-plaque-v188.js).
+  ...WEAPON_CATALOG_ADDITIONS_V188].map(rangeTunedV188).map(finishDerivedV188));
 
 const equipmentSeeds = [
   'Motion Tracker', 'Access Tuner', 'Maintenance Jack', 'Cutting Torch', 'Flashlight', 'Medkit',
@@ -300,7 +378,7 @@ const GENERATED_ENEMIES_V50 = Array.from({ length: 568 }, (_, index) => {
   const modifier = enemyModifiers[cycle % enemyModifiers.length];
   const name = index < enemySeeds.length ? seed[0] : `${modifier} ${seed[0]}`;
   const base = 18 + tier(index) * 8;
-  const world = WORLDS[(index * 9 + cycle) % WORLDS.length];
+  const world = GENERATED_WORLDS[(index * 9 + cycle) % GENERATED_WORLDS.length];
   return {
     id: `enemy-${String(index + 1).padStart(3, '0')}-${slug(name)}`,
     name, biologicalBase: seed[0], biology: seed[1], caste: seed[2], modifier,
@@ -309,7 +387,7 @@ const GENERATED_ENEMIES_V50 = Array.from({ length: 568 }, (_, index) => {
     armor: clamp((index * 23 + cycle * 7) % 101, 0, 100),
     acid: seed[1] === 'xenomorph' ? 25 + (index % 76) : seed[1] === 'pathogen' ? 12 : 0,
     frequency: pick(['common', 'uncommon', 'rare', 'apex', 'scripted'], index),
-    encounterWorldIds: [world.id, WORLDS[(index + 17) % WORLDS.length].id],
+    encounterWorldIds: [world.id, GENERATED_WORLDS[(index + 17) % GENERATED_WORLDS.length].id],
     habitats: [world.biomes[0], pick(['vents', 'hive', 'surface', 'reactor', 'water', 'ruins'], index)],
     behavior: resolveEnemyBehaviorV119({ biologicalBase: seed[0], biology: seed[1], caste: seed[2], modifier }).runtimeBehavior,
     provenance: seed[2].startsWith('concept-') ? 'licensed-concept-adaptation' : index < enemySeeds.length ? 'licensed-reference' : 'systemic-variant',
@@ -395,7 +473,11 @@ export const ENEMY_HYBRIDS_V64 = Object.freeze([
   })
 ]);
 
-export const ENEMIES = Object.freeze([...GENERATED_ENEMIES_V50, ...ENEMY_HYBRIDS_V64].map(entry => {
+// V188 (owner decision LD-1 of 2026-11-29): the « Rampant » (Crawler) caste, appended after the historical 571
+// entries; ids and order unchanged. Kept out of the weighted encounter selection (`encounterAdmissionV188`).
+export const ENEMY_CATALOG_ADDITIONS_V188 = Object.freeze([CRAWLER_CATALOG_ENTRY_V188].map(entry => Object.freeze({ ...entry,
+  behavior: resolveEnemyBehaviorV119(entry).runtimeBehavior })));
+export const ENEMIES = Object.freeze([...GENERATED_ENEMIES_V50, ...ENEMY_HYBRIDS_V64, ...ENEMY_CATALOG_ADDITIONS_V188].map(entry => {
   const behaviorProfileV119 = resolveEnemyBehaviorV119(entry);
   return Object.freeze({ ...entry, behaviorProfileV119, behaviorStatus: behaviorProfileV119.behaviorStatus,
     aiProfile: behaviorProfileV119.aiProfile });
@@ -543,7 +625,7 @@ export const SHIP_MODULES = Object.freeze(Array.from({ length: 158 }, (_, index)
 })));
 
 export const LEVEL_SEEDS = Object.freeze(Array.from({ length: 800 }, (_, index) => {
-  const world = WORLDS[index % WORLDS.length];
+  const world = GENERATED_WORLDS[index % GENERATED_WORLDS.length];
   return {
     id: `level-${String(index + 1).padStart(3, '0')}`,
     name: `${world.name} — Plan ${String(index + 1).padStart(3, '0')}`,
@@ -574,11 +656,11 @@ export const CONTENT_COUNTS = Object.freeze({
 });
 
 export const CONTENT_TARGETS = Object.freeze({
-  worlds: 64,
+  worlds: 65, // 64 generated + TR-0 (V188 spec 011)
   campaigns: 436,
-  weapons: 146 + WEAPONS_ADDITIONS_V116.length + ADMITTED_WEAPON_ADDITIONS_V121.length + ADMITTED_WEAPON_ADDITIONS_V122.length,
+  weapons: 146 + WEAPONS_ADDITIONS_V116.length + ADMITTED_WEAPON_ADDITIONS_V121.length + ADMITTED_WEAPON_ADDITIONS_V122.length + WEAPON_CATALOG_ADDITIONS_V188.length,
   equipment: 106,
-  enemies: 571,
+  enemies: 571 + ENEMY_CATALOG_ADDITIONS_V188.length, // + the V188 « Rampant » caste (LD-1)
   vehicles: VEHICLES.length,
   apexDossiers: 244,
   neuroXenoProfiles: 234,

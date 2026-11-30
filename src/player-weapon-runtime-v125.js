@@ -1,6 +1,8 @@
 import { PLAYER_BODY_RIG_ASSETS_V125, resolvePlayerBodyRigV125, drawPlayerBodyRigV125 } from './player-body-rig-v125.js';
 import { resolveHeldWeaponProfileV125 } from './held-weapon-profiles-v125.js';
 import { getHeldWeaponPoseV125, drawHeldWeaponV125, translateHeldWeaponPoseV125 } from './held-weapon-renderer-v125.js';
+import { PLAYER_MODULAR_RIG_PARTS_V126 } from './player-modular-rig-v126.js';
+import { smartgunHeadFromRenderV188, smartgunHeadSightGeometryV188, drawSmartgunHeadSightV188, M56_HEAD_SIGHT_SLOT_V188 } from './held-grip-styles-v188.js';
 import { weaponImageReadyV125 } from './weapon-image-cache-v125.js';
 import { getUserEquipmentV95 } from './user-equipment-v95.js';
 import { cancelTacticalReloadV77 } from './tactical-reload-v77.js';
@@ -153,7 +155,8 @@ export function withPlayerWeaponRigV125(Base) {
       }
       const options = { actor: presentationActor, sample, surface: this.playerWeaponSurfaceV125(surface), images: this.images,
         timeSeconds: finite(this.animationTime), reducedMotion: Boolean(this.accessibilityRuntime?.reducedMotion || this.reducedMotion),
-        neuroActive: Boolean(this.neuro?.active && actor === this.player) };
+        neuroActive: Boolean(this.neuro?.active && actor === this.player),
+        presentationContextV188: this.playerBodyPresentationContextV188?.(actor, presentationActor, surface) || null };
       const eligibility = resolvePlayerBodyRigV125(options);
       if (!eligibility.eligible) return null;
       if (requireReady) this.preparePlayerWeaponAssetsV125();
@@ -162,7 +165,7 @@ export function withPlayerWeaponRigV125(Base) {
       // The same final pelvis/thorax registration must own the shot before a
       // draw. Applying the appearance composition only in the renderer left
       // accepted rounds and hand targets on the old, unshifted shoulders.
-      const bodyRig = this.decoratePlayerAppearanceBodyV129?.(presentationActor, rawBodyRig) || rawBodyRig;
+      const bodyRig = this.decoratePlayerAppearanceBodyV129?.(presentationActor, rawBodyRig, { ownerV188: actor }) || rawBodyRig;
       // Image readiness gates drawing only. The admitted body's measured
       // geometry still owns a shot while its PNGs are loading or unavailable.
       if (requireReady && (!bodyRig.ready || !weaponImageReadyV125(image, profile))) return null;
@@ -321,6 +324,10 @@ export function withPlayerWeaponRigV125(Base) {
       const render = this.drawPlayerBodyCompositionV125(ctx, actor, { ...options, images: this.images,
         bodyRig: pose.bodyRig, weaponPose: pose, drawWeapon: () => drawHeldWeaponV125(ctx, pose.weaponImage, pose) });
       if (!render.drawn) { actor.heldWeaponVisualV125 = null; return null; }
+      // Q-M9 (2026-11-29): the M56 on its harness brings the smartgun sight, lowered over the near eye, over the drawn head.
+      const headSight = pose.gripStyleV188 === 'hip-harness'
+        ? smartgunHeadSightGeometryV188(smartgunHeadFromRenderV188(render, PLAYER_MODULAR_RIG_PARTS_V126.head)) : null;
+      const headSightDrawn = headSight ? drawSmartgunHeadSightV188(ctx, headSight) : false;
       const jointAxes = pose.bodyRig.torsoAxisV160 || {
         forward: { x: pose.bodyRig.matrix.a, y: pose.bodyRig.matrix.b },
         down: { x: pose.bodyRig.matrix.c, y: pose.bodyRig.matrix.d }
@@ -345,7 +352,8 @@ export function withPlayerWeaponRigV125(Base) {
         nearReachError: render.arms.near.reachError, farReachError: render.arms.far.reachError,
         nearShoulderShift: point(render.arms.near.shoulderShift), nearShiftLimited: render.arms.near.shiftLimited,
         reloadPhase: pose.reloadPhase, reloadProgress: pose.reloadProgress, recoil: pose.recoil,
-        visualStatus: render.visualStatus };
+        visualStatus: render.visualStatus,
+        ...(headSightDrawn ? { headSightV188: { slot: M56_HEAD_SIGHT_SLOT_V188, eyepiece: point(headSight.eyepiece), eye: point(headSight.eye), raised: false } } : {}) };
       return render;
     }
 

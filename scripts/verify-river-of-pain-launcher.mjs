@@ -75,7 +75,7 @@ function titleFixture({ includeDlc = true, callback = true } = {}) {
   const save = Object.freeze({ profile: 3, createdAt: 12345, scene: 'mission', strategy: Object.freeze({ currentOperation: 'unchanged-operation' }) });
   const calls = { dlc: 0, newTimeline: 0, continue: 0, forge: 0 };
   const controller = new TitleScreenController({ root, app, getSave: () => save,
-    onDlc: callback ? () => { calls.dlc++; } : undefined,
+    onRiverOfPain: callback ? () => { calls.dlc++; } : undefined,
     onNewTimeline: () => { calls.newTimeline++; },
     onContinue: () => { calls.continue++; }, onForge: () => { calls.forge++; } });
   return { controller, calls, documentRef, root, save,
@@ -135,13 +135,13 @@ test('gamepad navigation and button edges launch the same DLC action once', () =
 test('DLC action is refused outside the visible title menu', () => {
   const f = titleFixture();
   try {
-    assert.equal(f.controller.openDlc(), false);
+    assert.equal(f.controller.openRiverOfPain(), false);
     f.controller.openMenu();
     f.root.hidden = true;
-    assert.equal(f.controller.openDlc(), false);
+    assert.equal(f.controller.openRiverOfPain(), false);
     f.root.hidden = false;
     f.controller.state = 'closed';
-    assert.equal(f.controller.openDlc(), false);
+    assert.equal(f.controller.openRiverOfPain(), false);
     assert.equal(f.calls.dlc, 0);
   } finally { f.dispose(); }
 });
@@ -152,7 +152,7 @@ test('DLC launch cancels a pending replacement confirmation without resetting th
     f.controller.openMenu();
     f.controller.requestNewTimeline();
     assert.equal(f.controller.newButton.dataset.confirm, 'true');
-    f.controller.openDlc();
+    f.controller.openRiverOfPain();
     assert.equal(f.controller.newButton.dataset.confirm, 'false');
     assert.equal(f.controller.confirmSave, null);
     assert.equal(f.calls.newTimeline, 0);
@@ -165,8 +165,8 @@ test('older title surfaces without the optional DLC button still work', () => {
   try {
     f.controller.openMenu();
     assert.equal(f.controller.menuButtons().length, 4);
-    assert.equal(f.controller.getSnapshot().dlcAvailable, false);
-    assert.equal(f.controller.openDlc(), false);
+    assert.equal(f.controller.getSnapshot().riverOfPainAvailable, false);
+    assert.equal(f.controller.openRiverOfPain(), false);
     f.controller.handleKeydown(key('End'));
     assert.equal(f.documentRef.activeElement.id, 'title-options');
   } finally { f.dispose(); }

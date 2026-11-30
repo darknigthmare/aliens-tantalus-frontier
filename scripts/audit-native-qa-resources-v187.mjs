@@ -3,12 +3,18 @@
  * Continues V186 and admits exact reviewed QA/tooling bytes, never gameplay.
  * The standard 900 s wall / 360 s native / 45 s stall contract stays the default.
  * ci-slow4 changes only the wall cap to 360 * 4 s. A native physical receipt
- * remains mandatory. This terminal module imports no audit and has no receipt
- * for itself. Historical source/workbook admissions do not inherit a CI pass.
+ * remains mandatory. Two successor chains continue this one without rewriting
+ * any of these receipts: the Tantalus V188 line and the Xeno Trials completion
+ * join (V186 completion to V206). reviewedAfterNativeQaResourcesV187 resolves
+ * both from the same endpoint and requires them to agree wherever both pin a
+ * path; neither terminal module imports an audit or has a receipt for itself.
+ * The V187 constants below remain historical. Historical source/workbook admissions do not inherit a CI pass.
  */
 import assert from 'node:assert/strict';
+import { reviewedCompletionDigestV186 } from './audit-xeno-trials-completion-v186.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { reviewedTantalusPrioritiesDigestV188 } from './audit-tantalus-priorities-v188.mjs';
 
 const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -18,38 +24,127 @@ const freeze = value => {
   return value;
 };
 
-// The 40th archive admission continues only the main source verifier. The
-// historical maps below retain their original hashes and execution scope.
-export const FORTIETH_RECOVERY_BASELINE_20261126 = '5f38b7bad2c6401424b23fda11aeb86068f0f354';
-export const FORTIETH_RECOVERY_SUCCESSORS_20261126 = freeze({
-  'scripts/verify-public-release-v86.mjs': {
-    previousSha256: '83b843ecfaefb08770258331018d18837628b59f9d86b647b2185be75a01327e',
-    currentSha256: '61c7ab748a0fc5cf255ba7adc4d1a62098469f7e126616b3044883315ced8018'
+// BEGIN MAIN TANTALUS MERGE RECEIPTS 20261129
+// Merge of published main (847809c7: Fleuve de la Douleur, Aliens V116-V123,
+// Earth V12, Blackout) into the Tantalus line. Main's own chain (V187 -> Obscura
+// -> Fleuve -> Aliens V116 -> Earth V12) ends on main's published bytes; this
+// final link continues exactly those endpoints to the reviewed merged bytes.
+// The Tantalus chains reach the same merged bytes through their own terminal
+// (scripts/audit-dlc-avp-2004-20261125.mjs). No earlier receipt is rewritten
+// and no historical execution result is transferred.
+export const MAIN_TANTALUS_MERGE_BASELINE_20261129 = '847809c74262ada7040d055b945d3417d231b22f';
+export const MAIN_TANTALUS_MERGE_SUCCESSORS_20261129 = freeze({
+  "index.html": {
+    "previousSha256": "baace6bb7f68efedb9a27c7b45207f6a75c9c57896c3a5ad1959cf8df2cf2592",
+    "currentSha256": "6ca227e3f9865e83d6f40ee4fdb27050d2cee2849f1f4ee7a225c98f43b0f4c2"
+  },
+  "package.json": {
+    "previousSha256": "d73ce1f5f3975b9c955a3a6e0f279292a87e6a2aa2291180fe4f6f2589eb8138",
+    "currentSha256": "0a5e968ed9dfd3b4caba9777648fd42812c181f000532fcdb9d74f7d8c479d2c"
+  },
+  "scripts/build.mjs": {
+    "previousSha256": "23eab088c81322baf5c38ed4f7f5b88042f074be94581b98d6c5594c4049477d",
+    "currentSha256": "696c02666b0948dad43c2bfded08fd026cbd5ed0d428ea7daf9c908559f61f99"
+  },
+  "scripts/dev.mjs": {
+    "previousSha256": "9f394705ff311293317338aad5d8d6787bcbaab96719ec3081a82baa257b2320",
+    "currentSha256": "00c1bec7c93af131a03c93c5ddc8cd217b5315ced0974f021c9c767e34035568"
+  },
+  "scripts/qa-title-compositions-v163.py": {
+    "previousSha256": "ae774d99fbb3bdaeedb35d266396670b9e73ef41ec9b625445208ac1200f9d08",
+    "currentSha256": "1b83ecadf3f79ad6d549acdcb0d4af4a28e4eda412a20ee5831fd48779ed6675"
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "previousSha256": "2de1172c3c821113eec7fdac46b4fa27206f03e4fbb735da7f7dccd197e5517f",
+    "currentSha256": "8bc7a0edd6d59b6323ed66be564d259f9834c1db8b596c78a7f65899ee1b8556"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "f75cc95db720260543bef901af26e55508423193b5e8d3c1ebb96f3184e79aff",
+    "currentSha256": "7a6e92d38baed3a790793be8ae7cea923eb7fd7125c0878ba58a630243cb7f23"
+  },
+  "src/app.js": {
+    "previousSha256": "8f859ac837d454311b5a2b5bfe9e18d7382f6b00a0a581df27eaaf4aa09b8eb4",
+    "currentSha256": "cd240c73c9120912af2de8e1a6fe3eb12c7ad393feac00883450c4c428b30d27"
+  },
+  "src/title-screen-v61.js": {
+    "previousSha256": "1f6d9c2e3851ae038acab2fbbaaba287d4734ebdeafa01b1068b402a572a2347",
+    "currentSha256": "6be7623e46b291d0420a8dcd49860d4d5dbaa4f8ec4ca265ca8b18a4925edf57"
   }
 });
-export const FORTIETH_RECOVERY_SOURCE_SHA256_20261126 = freeze({
-  'scripts/public-40th-source-recovery-20261126.mjs': '170bda10c14047753d68bf48ecae49c64f95ed844deeb42d2c46d8f664cc14ee'
-});
-
-export function reviewedFortiethRecoveryDigest20261126(path, endpoint) {
-  const receipt = FORTIETH_RECOVERY_SUCCESSORS_20261126[path];
-  if (!receipt) return endpoint;
-  assert.equal(endpoint, receipt.previousSha256, 'Broken 40th recovery predecessor: ' + path);
-  assert.ok(validHash(receipt.currentSha256), 'Invalid 40th recovery digest: ' + path);
-  assert.notEqual(receipt.currentSha256, receipt.previousSha256);
+export function reviewedMainTantalusMergeDigest20261129(path, endpoint) {
+  if (!Object.hasOwn(MAIN_TANTALUS_MERGE_SUCCESSORS_20261129, path)) return endpoint;
+  const receipt = MAIN_TANTALUS_MERGE_SUCCESSORS_20261129[path];
+  assert.equal(endpoint, receipt.previousSha256, 'Broken main-to-Tantalus merge predecessor: ' + path);
+  assert.ok(validHash(receipt.currentSha256), 'Invalid main-to-Tantalus merge digest: ' + path);
+  assert.notEqual(receipt.currentSha256, receipt.previousSha256, 'A merge successor must change bytes: ' + path);
   return receipt.currentSha256;
 }
-
-export function verifyFortiethRecoverySuccession20261126(readSource = readRepository) {
-  for (const [path, receipt] of Object.entries(FORTIETH_RECOVERY_SUCCESSORS_20261126)) {
+export function verifyMainTantalusMergeSuccession20261129(readSource = readRepository) {
+  for (const [path, receipt] of Object.entries(MAIN_TANTALUS_MERGE_SUCCESSORS_20261129)) {
     assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
-    assert.equal(sha(readSource(path)), reviewedFortiethRecoveryDigest20261126(path, receipt.previousSha256),
-      'Unreviewed 40th recovery host bytes: ' + path);
+    assert.equal(sha(readSource(path)), reviewedMainTantalusMergeDigest20261129(path, receipt.previousSha256),
+      'Unreviewed main-to-Tantalus merge bytes: ' + path);
   }
-  for (const [path, expected] of Object.entries(FORTIETH_RECOVERY_SOURCE_SHA256_20261126)) {
-    assert.equal(sha(readSource(path)), expected, 'Unreviewed 40th recovery admission bytes: ' + path);
+  return Object.freeze({ successors: Object.keys(MAIN_TANTALUS_MERGE_SUCCESSORS_20261129).length,
+    historicalEvidenceTransferred: false });
+}
+// END MAIN TANTALUS MERGE RECEIPTS 20261129
+
+// Earth V12 continues nine reviewed files from main, via the sprite recovery PR.
+// Earlier endpoints and historical execution evidence remain unchanged.
+export const EARTH_MAIN_BASELINE_V12 = '07ee99d56480780044c74d4f1eb11f31b07fef13';
+export const EARTH_MAIN_SUCCESSORS_V12 = freeze({
+  "index.html": {
+    "previousSha256": "875eb3c528c2fef7219372ae0eeb3782d72b30fbc7568bea131fa7496b4a49b3",
+    "currentSha256": "baace6bb7f68efedb9a27c7b45207f6a75c9c57896c3a5ad1959cf8df2cf2592"
+  },
+  "package.json": {
+    "previousSha256": "a08d5461e62e106d581f1de31647727f11825636e56aa1af767a2746afb8e005",
+    "currentSha256": "d73ce1f5f3975b9c955a3a6e0f279292a87e6a2aa2291180fe4f6f2589eb8138"
+  },
+  "scripts/build.mjs": {
+    "previousSha256": "eba8f2c08906671478a191547540bfa865b1f29d3564cd4936082f1682739d00",
+    "currentSha256": "23eab088c81322baf5c38ed4f7f5b88042f074be94581b98d6c5594c4049477d"
+  },
+  "scripts/dev.mjs": {
+    "previousSha256": "3c7047f833713dc570242d7e8319a8309522ade1efbf82dcc317c028042e1aad",
+    "currentSha256": "9f394705ff311293317338aad5d8d6787bcbaab96719ec3081a82baa257b2320"
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "previousSha256": "825a8672e074c335568669ce8e5c496ed2fb70af9e11f3d834169da1a8d5a1c2",
+    "currentSha256": "2de1172c3c821113eec7fdac46b4fa27206f03e4fbb735da7f7dccd197e5517f"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "83b843ecfaefb08770258331018d18837628b59f9d86b647b2185be75a01327e",
+    "currentSha256": "f75cc95db720260543bef901af26e55508423193b5e8d3c1ebb96f3184e79aff"
+  },
+  "src/app.js": {
+    "previousSha256": "7a3f989423e18ca0a531ccb50120ab0f074b01652ea0d797495f59299563d0df",
+    "currentSha256": "8f859ac837d454311b5a2b5bfe9e18d7382f6b00a0a581df27eaaf4aa09b8eb4"
+  },
+  "src/title-screen-v61.js": {
+    "previousSha256": "c9d13438e40802b6efbcacb5ff584f6c6e8be92b8801b8e33df11b25a4899120",
+    "currentSha256": "1f6d9c2e3851ae038acab2fbbaaba287d4734ebdeafa01b1068b402a572a2347"
+  },
+  "scripts/qa-title-compositions-v163.py": {
+    "previousSha256": "83a2cea01f17149d8a512c265604b572dac653c704001903989e66b8c94ecdba",
+    "currentSha256": "ae774d99fbb3bdaeedb35d266396670b9e73ef41ec9b625445208ac1200f9d08"
   }
-  return { successors: 1, addedSources: 1, runtimeChanged: false, historicalEvidenceTransferred: false };
+});
+export function reviewedEarthMainDigestV12(path, endpoint) {
+  const receipt = EARTH_MAIN_SUCCESSORS_V12[path];
+  if (!receipt) return reviewedMainTantalusMergeDigest20261129(path, endpoint);
+  assert.equal(endpoint, receipt.previousSha256, 'Broken Earth main predecessor: ' + path);
+  assert.ok(validHash(receipt.currentSha256), 'Invalid Earth main digest: ' + path);
+  assert.notEqual(receipt.currentSha256, receipt.previousSha256, 'Earth successor must change bytes: ' + path);
+  return reviewedMainTantalusMergeDigest20261129(path, receipt.currentSha256);
+}
+export function verifyEarthMainSuccessionV12(readSource = readRepository) {
+  for (const [path, receipt] of Object.entries(EARTH_MAIN_SUCCESSORS_V12)) {
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    assert.equal(sha(readSource(path)), reviewedEarthMainDigestV12(path, receipt.previousSha256), 'Unreviewed Earth main source bytes: ' + path);
+  }
+  return { successors: Object.keys(EARTH_MAIN_SUCCESSORS_V12).length, historicalEvidenceTransferred: false };
 }
 
 // Aliens 1986 V116 follows the published main endpoint, with its own exact
@@ -88,11 +183,11 @@ export const ALIENS1986_MAIN_SUCCESSORS_V116 = freeze({
 
 export function reviewedAliens1986MainDigestV116(path, endpoint) {
   const receipt = ALIENS1986_MAIN_SUCCESSORS_V116[path];
-  if (!receipt) return reviewedFortiethRecoveryDigest20261126(path, endpoint);
+  if (!receipt) return reviewedEarthMainDigestV12(path, endpoint);
   assert.equal(endpoint, receipt.previousSha256, 'Broken Aliens main predecessor: ' + path);
   assert.ok(validHash(receipt.currentSha256), 'Invalid Aliens main digest: ' + path);
   assert.notEqual(receipt.currentSha256, receipt.previousSha256, 'Aliens main successor must change bytes: ' + path);
-  return reviewedFortiethRecoveryDigest20261126(path, receipt.currentSha256);
+  return reviewedEarthMainDigestV12(path, receipt.currentSha256);
 }
 
 export function verifyAliens1986MainSuccessionV116(readSource = readRepository) {
@@ -101,7 +196,6 @@ export function verifyAliens1986MainSuccessionV116(readSource = readRepository) 
     assert.equal(sha(readSource(path)), reviewedAliens1986MainDigestV116(path, receipt.previousSha256),
       'Unreviewed Aliens main source bytes: ' + path);
   }
-  verifyFortiethRecoverySuccession20261126(readSource);
   return { successors: Object.keys(ALIENS1986_MAIN_SUCCESSORS_V116).length,
     historicalEvidenceTransferred: false };
 }
@@ -274,11 +368,27 @@ export const NATIVE_QA_RESOURCES_SOURCE_ONLY_PATHS_V187 = Object.freeze([
 
 export function reviewedNativeQaResourcesDigestV187(path, endpoint) {
   const receipt = NATIVE_QA_RESOURCES_SUCCESSORS_V187[path];
-  if (!receipt) return reviewedObscuraDigest20261115(path, endpoint);
+  if (!receipt) return reviewedAfterNativeQaResourcesV187(path, endpoint);
   assert.equal(endpoint, receipt.previousSha256, 'Broken V186-to-V187 source chain: ' + path);
   assert.ok(validHash(receipt.currentSha256), 'Invalid V187 source digest: ' + path);
   assert.notEqual(receipt.currentSha256, receipt.previousSha256, 'A V187 successor must identify changed bytes: ' + path);
-  return reviewedObscuraDigest20261115(path, receipt.currentSha256);
+  return reviewedAfterNativeQaResourcesV187(path, receipt.currentSha256);
+}
+
+// Join of the two successor chains after the merge of the Xeno Trials line
+// (V186 completion to V206) into the Tantalus line (V188). Both chains start
+// from the same V187 endpoint, so they are resolved side by side rather than
+// fed into each other: a path pinned by one chain takes that chain's endpoint;
+// a path pinned by both must reach the same reviewed merged bytes through each
+// chain's own final link (TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 and
+// XENO_TRIALS_TANTALUS_JOIN_V206).
+export function reviewedAfterNativeQaResourcesV187(path, endpoint) {
+  const xenoTrials = reviewedCompletionDigestV186(path, endpoint);
+  const tantalus = reviewedTantalusPrioritiesDigestV188(path, endpoint);
+  if (xenoTrials === endpoint) return tantalus;
+  if (tantalus === endpoint) return xenoTrials;
+  assert.equal(tantalus, xenoTrials, 'Diverging Xeno Trials and Tantalus source chains: ' + path);
+  return tantalus;
 }
 
 export function reviewedNativeQaDependencyGuardDigestV187(endpoint) {
@@ -310,7 +420,7 @@ export function verifyNativeQaResourcesV187(readSource = readRepository) {
     NATIVE_QA_DEPENDENCY_GUARD_SUCCESSOR_V187.previousSha256), 'Unreviewed V187 prerequisite guard');
   verifyNativeQaDependencyBodyV187(guard[0][0]);
   for (const [path, expected] of Object.entries(NATIVE_QA_PRESERVED_SHA256_V187)) {
-    assert.equal(sha(readSource(path)), expected, 'V187 must preserve these source bytes: ' + path);
+    assert.equal(sha(readSource(path)), reviewedAfterNativeQaResourcesV187(path, expected), 'V187 must preserve these source bytes: ' + path);
   }
   verifyObscuraSources20261115(readSource);
   return Object.freeze({ successors: Object.keys(NATIVE_QA_RESOURCES_SUCCESSORS_V187).length,

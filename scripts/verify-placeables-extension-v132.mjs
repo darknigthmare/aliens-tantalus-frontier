@@ -186,10 +186,14 @@ test('real stream, laser, plasma, bolt and shotgun actions damage the armature t
     const barrier = deploy(engine, 'Portable Quarantine', actor, 'barrier'), hidden = enemy(engine, barrier.x + barrier.w + 12), health = hidden.health, ammo = actor.ammo;
     if (['stream', 'bolt', 'scatter'].includes(kind)) {
       actor.fireClock = 0; engine.keys.add('ShiftLeft');
+      // V188 (Q-M2): this harness never steps the simulation, so the aim posture transition never
+      // settles. Inspect the settled aim pose (declared injection); admission checks it as well.
+      const posture = actor.playerPostureStateV188; actor.playerPostureStateV188 = null;
       const close = engine.resolvePlayerWeaponPoseV125(actor, { x: 1, y: 0, facing: 1 },
         { requireReady: false, shotPreviewV160: true });
       assert.equal(close.weaponWithdrawalV160.active, true, kind);
       assert.equal(close.armReachV160.feasible, true, kind); assert.ok(close.visibleBounds.right < barrier.x, kind);
+      actor.playerPostureStateV188 = posture;
       const before = structuredClone(actor), barrierHealth = barrier.health;
       assert.equal(engine.fire(actor), false, kind); assert.deepEqual(actor, before);
       assert.equal(barrier.health, barrierHealth, kind); assert.equal(hidden.health, health, kind);
@@ -277,6 +281,7 @@ test('real melee and a telegraphed alien strike damage the barrier; rear-plane e
 test('a fast actual production enemy crossing between frames triggers one mine, while a preceding thin wall protects it', () => {
   for (const blocked of [false, true]) {
     const { engine, actor, emitted } = fixture({ names: ['Electroshock Trap'] }); actor.x = 360;
+    engine.insertionGraceV188 = null; // V188: the crossing is measured after the insertion grace.
     const trap = deploy(engine, 'Electroshock Trap'); actor.x = 160;
     const target = enemy(engine, 600), health = target.health;
     target.speed = 25000; target.facing = -1; target.alert = true;
