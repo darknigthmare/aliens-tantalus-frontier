@@ -690,10 +690,15 @@ def main():
                       rendered["pure"] and rendered["drawn"])
                 if entry["id"] == "world-planet4-shore-rock":
                     geometry = rendered["geometry"]
+                    # Canvas transformation matrices may round to float32 before
+                    # conversion to logical units. Allow at most 0.0001 logical
+                    # pixels (observed native drift: 0.000019 at y=528).
+                    # Real footprint overflow, misalignment and solidity still fail.
+                    geometry_epsilon = 1e-4
                     check("The promoted shore rock keeps its foot on the native shore and fits its non-solid footprint",
-                          geometry is not None and abs(geometry["foot"] - geometry["nativeFoot"]) < 1e-6
-                          and 0 < geometry["width"] <= geometry["limitWidth"] + 1e-6
-                          and 0 < geometry["height"] <= geometry["limitHeight"] + 1e-6
+                          geometry is not None and abs(geometry["foot"] - geometry["nativeFoot"]) <= geometry_epsilon
+                          and 0 < geometry["width"] <= geometry["limitWidth"] + geometry_epsilon
+                          and 0 < geometry["height"] <= geometry["limitHeight"] + geometry_epsilon
                           and geometry["solid"] is False, geometry)
                 receipt["preparedPropPoses"].append({**entry, **prepared, "geometry": rendered["geometry"]})
                 capture(fixture_page, "fixture-" + entry["id"], "Prepared exact prop instance; not a gameplay-reached room")
