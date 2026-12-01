@@ -1,0 +1,774 @@
+{
+  "schema": 1,
+  "version": "103.0.0",
+  "title": "MIRE Archive 004: Alien Resurrection V103 - Hybrid Visual Level Design",
+  "base": "V102 cumulative",
+  "campaignId": "mire-archive-004-alien-resurrection",
+  "counts": {
+    "depthSegments": 21,
+    "parallaxLayers": 63,
+    "solidDepthObstacles": 63,
+    "foregroundOccluders": 42,
+    "visualCodexRules": 12,
+    "combinedHybridRules": 28,
+    "screenshots": 9,
+    "gameplayTests": 437,
+    "syntaxFiles": 85
+  },
+  "qa": {
+    "gameplay": "437/437 PASS",
+    "installer": "main x2 + V92..V102 upgrade/revert PASS",
+    "syntax": "85/85 PASS",
+    "pdfVisualReport": "10 pages rendered and visually checked"
+  },
+  "githubMainCheck": {
+    "contentSha": "8cd7d03bfad66a61536cc300a76d41b4f4fef845",
+    "specialOperationsSha": "4539900e7cf0ca8539482af9f46479c79a9c4256",
+    "gameProductionRuntimeSha": "4341a87d8fb770713b257fb92a6ea783f6dbba6b",
+    "indexSha": "e0c33c7e04e29985b22be23e6eee5f2260a6c546",
+    "campaigns": 440,
+    "directives": 19,
+    "mire004Present": false
+  },
+  "notes": [
+    "Screenshots are produced by the V103 instrumented QA renderer using V103 level/decor data.",
+    "No GitHub push or Vercel deployment is claimed for V103."
+  ],
+  "files": [
+    {
+      "path": "README_V100.md",
+      "size": 3404,
+      "sha256": "58fa9788326d579516220a29118e08d916884086b679f338a45d50a90ade2e13"
+    },
+    {
+      "path": "README_V101.md",
+      "size": 2204,
+      "sha256": "27e86acc14fd7dea3059a7e67a4c7f785354e6f1f5e0711a3371af22c3883945"
+    },
+    {
+      "path": "README_V102.md",
+      "size": 2793,
+      "sha256": "ca8643473f0d8bda04ae97854302919cc67f2144c0cb804ea9e73f72d354d5d4"
+    },
+    {
+      "path": "README_V103.md",
+      "size": 1015,
+      "sha256": "da185d1de998ea50723c3876c65c04cdce6c3fbe2231a0ebf841d535be8ea63b"
+    },
+    {
+      "path": "README_V95.md",
+      "size": 2612,
+      "sha256": "96c422164b96a9b29bb8a1f9f0e0a7b9bd8df8b0f5ec3efa1d7255b8bcd29424"
+    },
+    {
+      "path": "README_V96.md",
+      "size": 2908,
+      "sha256": "9fd4d3e6f63849e629d511d1dfddef1858ff2c1d615a3648e9375ff20376e7f7"
+    },
+    {
+      "path": "README_V97.md",
+      "size": 3620,
+      "sha256": "8f8b0cf597f81f79fb79fce58c3fd893da7ac5f3afc2d729dd15f2e68d939d63"
+    },
+    {
+      "path": "README_V98.md",
+      "size": 2327,
+      "sha256": "62401c3245106d0cb7c6728542c704d26770c3d15a3903fa8efe96322f9f09ef"
+    },
+    {
+      "path": "README_V99.md",
+      "size": 2784,
+      "sha256": "69cde039f5066091ba2f71fdec96f97a730d3f400c3f1df014a11bfc66c95267"
+    },
+    {
+      "path": "assets/README_MIRE004_ASSET_SLOTS.md",
+      "size": 706,
+      "sha256": "d99dcbdc44c9da261c4adb4f42d96caafda8382a0320534eb7439d2f52033cf3"
+    },
+    {
+      "path": "assets/README_MIRE004_HYBRID_ASSET_SLOTS_V102.md",
+      "size": 1278,
+      "sha256": "aca9758479e55760cfdafa30a5a4e0968cf32a78239e09f7dff1ad1b0e046a39"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V100.md",
+      "size": 4376,
+      "sha256": "0f927e8c9baf6bb1a4070eab0de7f46d1b28f4dc8507867e77c5ccaa42bb2453"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V101.md",
+      "size": 2745,
+      "sha256": "61aea8e8e52737ab7caf45bedf7dcfc7458ed43cef8ce0aa4af67c87ab449751"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V102.md",
+      "size": 4888,
+      "sha256": "4e8f895b963578115aa1727b4394b398ac7d5d6e6f2b13b42605ee69beebe150"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V103.md",
+      "size": 1448,
+      "sha256": "f25d1136930659157538983649992735d43115e42fe8f1b4a75bcd0052c88be8"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V92.md",
+      "size": 6646,
+      "sha256": "f0ce980107569f4d28af6561d7e18d6c1086fc2b5967d842cb990a8060919182"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V93.md",
+      "size": 7597,
+      "sha256": "1a2958a4341b3ac043ed131c12aefdfa93a8464bd5bb3ab0321b9e8b3cdda2aa"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V94.md",
+      "size": 8914,
+      "sha256": "f506c328ccfe86e7bf138f25fc849f30b257467866fc356c376010b1f0c55462"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V95.md",
+      "size": 5056,
+      "sha256": "7b219e74cbe8ba3de79f25acf0b4be61fe92df3ad9561f66097fc20e00c4bfe1"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V96.md",
+      "size": 4191,
+      "sha256": "2cf30714a7dfeeb962883fa3f424bfe2b370717c56a59486810e18a65ed29597"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V97.md",
+      "size": 4689,
+      "sha256": "a89df5f33c4ae18e6bb4cf26481fbbbd68486a4f15344daaa2e97b8a6a4ed38b"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V98.md",
+      "size": 3116,
+      "sha256": "6804ef9c65e49c0855bba5c1972352e0614cf033c5f7a7ce065f304158e9ccba"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V99.md",
+      "size": 4520,
+      "sha256": "01246ace683f559b78f92121800581a4a797b6956cf67c9ff2cfdbbec3e6524f"
+    },
+    {
+      "path": "docs/CODEX_HYBRID_ALIEN_RESURRECTION_V102.md",
+      "size": 14132,
+      "sha256": "8806ffb3511f89ce42b109dab186a47e0df4138fa6adf66b3dc0298185edab43"
+    },
+    {
+      "path": "docs/CODEX_VISUEL_HYBRID_V103.md",
+      "size": 3749,
+      "sha256": "acf6a18b50ca7bbe33451b2db1f594d65b8e5b9b1ed9ea7d41d097dea6f8e061"
+    },
+    {
+      "path": "docs/HYBRID_VIEW_MATRIX_V102.json",
+      "size": 67995,
+      "sha256": "ea6c28ec8fb2a70ee46b495249bf8b5ed16edb9290dbd4798f6958e69e35e207"
+    },
+    {
+      "path": "docs/HYBRID_VISUAL_MATRIX_V103.json",
+      "size": 46337,
+      "sha256": "c496ab981b5d1576a826d1e0220f709a7f47e6f96dc9116f47a4430de64ae96b"
+    },
+    {
+      "path": "docs/QA_REPORT_V100.md",
+      "size": 1931,
+      "sha256": "19137b99320337049cb08892af89c4243dc2d7f325acbef20e83f449cdbb8893"
+    },
+    {
+      "path": "docs/QA_REPORT_V101.md",
+      "size": 1251,
+      "sha256": "8b3ae8a17a12feafc34408be7a03030fc5fdd17d5f4d00cad90d2bebbd48f1c1"
+    },
+    {
+      "path": "docs/QA_REPORT_V102.md",
+      "size": 2632,
+      "sha256": "0aa1761977888a88b637a27d7f572c2298c1c65efff0c2fc5a7cb41bcb7071ee"
+    },
+    {
+      "path": "docs/QA_REPORT_V103.md",
+      "size": 2259,
+      "sha256": "ce7cc2f746b95b0b7efa34bd1120463b2f72644e5d849756c7b29b8771977238"
+    },
+    {
+      "path": "docs/QA_REPORT_V92.md",
+      "size": 1689,
+      "sha256": "70b202578e1e29e5e93bd198337b5bd6bfdbe73c0d0ca31ad1463b1f9c75c594"
+    },
+    {
+      "path": "docs/QA_REPORT_V93.md",
+      "size": 2467,
+      "sha256": "1bd99aaeca07a663608f4bdcc93c02c5083e5792220b1309b153212c7debb539"
+    },
+    {
+      "path": "docs/QA_REPORT_V94.md",
+      "size": 2533,
+      "sha256": "d2b03f25c65c4fffc67ec82c7e78501997aad7d918d59b4200253fcf186d7bdd"
+    },
+    {
+      "path": "docs/QA_REPORT_V95.md",
+      "size": 2663,
+      "sha256": "3fabb56f635b9d7b50a5dd248225488f7d6490cf55b23f23ad748786cadb933f"
+    },
+    {
+      "path": "docs/QA_REPORT_V96.md",
+      "size": 2010,
+      "sha256": "2707b5128d9a3313f4061abac48139a789af90a5df01cce797ecec618b447e6e"
+    },
+    {
+      "path": "docs/QA_REPORT_V97.md",
+      "size": 2507,
+      "sha256": "d26a2c5eb34476135c3326680f81afaa3ce4a72116a8555d062fddffd3519686"
+    },
+    {
+      "path": "docs/QA_REPORT_V98.md",
+      "size": 1095,
+      "sha256": "ac5248a9a1b1e400558c8a3b4a5940dcddc19003a623326b8e6545c3cfaeb843"
+    },
+    {
+      "path": "docs/QA_REPORT_V99.md",
+      "size": 2616,
+      "sha256": "1e4fae6a64e0ad024007464f05fc52b8be6c39799ad675ba7cec8cc615c88642"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V103.md",
+      "size": 3980,
+      "sha256": "737b27d7bade4084bd87606c578cb1a05305963447d5e8758100320fa3b48b09"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V103.pdf",
+      "size": 329793,
+      "sha256": "724af510ee6c97ccdb44864dbb7a32496785ce950439c8eb3a7ff3460fbc61bc"
+    },
+    {
+      "path": "docs/screenshots/00_v102_reference_depth.png",
+      "size": 15860,
+      "sha256": "f6b1429724101176d353354c06429803d10c3df7a36147cb83c5a18832d6f490"
+    },
+    {
+      "path": "docs/screenshots/01_ch02_docking_depth.png",
+      "size": 26717,
+      "sha256": "ff8014db2ab6101d4c628359203471bb7c49600666d1d7abf5512ad7cf3f7766"
+    },
+    {
+      "path": "docs/screenshots/02_ch07_gym_depth.png",
+      "size": 27132,
+      "sha256": "cc58b85bcf444ee315a3d96ba9499d70d84d48a5fe7ac2697ee66a61616a4885"
+    },
+    {
+      "path": "docs/screenshots/03_ch15_hive_depth.png",
+      "size": 26840,
+      "sha256": "3af128413d3eeae06038d357e7d64718fb32acad1f12861fc8a5adda0c93cb28"
+    },
+    {
+      "path": "docs/screenshots/04_ch16_queen_depth.png",
+      "size": 26648,
+      "sha256": "d3761ed191b2bbd43d80adced3c41d903140ad39241fdecbc112a6c4f1c34232"
+    },
+    {
+      "path": "docs/screenshots/05_ch18_betty_chase_transition.png",
+      "size": 28492,
+      "sha256": "4c3ac7d30a9dd5c3ad3d347184ae0037d1a31589cac710f18d77def465f53917"
+    },
+    {
+      "path": "docs/screenshots/06_ch10_flooded_profile.png",
+      "size": 21767,
+      "sha256": "291d19610ef1e1f129834922e43f87540a18ee3dbe01f1b98bfe5c038132a547"
+    },
+    {
+      "path": "docs/screenshots/07_ch20_airlock_final_profile.png",
+      "size": 23941,
+      "sha256": "d8fdd129449fd0473192e091c17a9f804fa2bd62b85f5c4248d457d851afc1ca"
+    },
+    {
+      "path": "docs/screenshots/08_console_hybrid_v103.png",
+      "size": 48831,
+      "sha256": "05ee9e357ceef8b5c9252337cffaa5c8791764030026c5f2ff67233abc0236ea"
+    },
+    {
+      "path": "manifest-v100.json",
+      "size": 5038,
+      "sha256": "75246090a738b6df023d0c6e36269d2d47d4c562b099fffe4e7458a46670b382"
+    },
+    {
+      "path": "manifest-v101.json",
+      "size": 5451,
+      "sha256": "b7e6463b75db03787768d4356e7f964cd64c6a12aaaf8bf43a49f441b5e0c01f"
+    },
+    {
+      "path": "manifest-v102.json",
+      "size": 6252,
+      "sha256": "fe78cb337b5185b342dcb5f0564669739043f62473b71f729c40b287868670c3"
+    },
+    {
+      "path": "manifest-v93.json",
+      "size": 1791,
+      "sha256": "9efe561c3c51a5cd98e8ffaf0717b0c6656734ec7d2f3f62735b8084e7bc4b12"
+    },
+    {
+      "path": "manifest-v94.json",
+      "size": 2068,
+      "sha256": "6d10181117e0e6e14ce2bc4b880c3fc138d4a804808a90526bf5cf9e16d1d5de"
+    },
+    {
+      "path": "manifest-v95.json",
+      "size": 2667,
+      "sha256": "77ee23d28a24d50853e6d3b22aa234cc615a75c5e4c456ff519fe230a75a8019"
+    },
+    {
+      "path": "manifest-v96.json",
+      "size": 3264,
+      "sha256": "f044260a5f5ceb3136f7fffbff5c63dc8e356d1854dd6273298ef648db97bd45"
+    },
+    {
+      "path": "manifest-v97.json",
+      "size": 3797,
+      "sha256": "0eea57e1ec8206c76734c4b56b4c082e81c6d4d6298c266fa7ff85a6ada9c502"
+    },
+    {
+      "path": "manifest-v98.json",
+      "size": 1622,
+      "sha256": "f27f3e103b7505b5ad512bace01ab2ec071ae6c601091c7b71f1b530c2f97205"
+    },
+    {
+      "path": "manifest-v99.json",
+      "size": 1969,
+      "sha256": "8fccd93e347c9fe6e2da06e9b634f88d23a8e09ce49666bdadc189b3a6766525"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v100.mjs",
+      "size": 9167,
+      "sha256": "1fba833ba382f3c4211d6c70f15bcdded06d27936ce4fc25fa51efbc81412fb4"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v101.mjs",
+      "size": 9293,
+      "sha256": "89c7026768169db1ca8d150f75c0819283b94a8e5994888cf2a78c3f4050bfc1"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v102.mjs",
+      "size": 9657,
+      "sha256": "65a2ec51657446769ba2db9f19aee4a93744f4130bdd6876726714371defd52d"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v103.mjs",
+      "size": 9980,
+      "sha256": "f7bb3d63c77e37439e2b36e2a7f455b3778e80ebca2f525438974ad3f2b79979"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v92.mjs",
+      "size": 6171,
+      "sha256": "b564b0de5e6804902ca151bb5322b24cbbd034cfe05892fe3dd2c0a849d4e8c0"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v93.mjs",
+      "size": 8264,
+      "sha256": "21170f14a5dc8970b178f20cd732118f4e7b4f4cd579e4fa3d30f5853c4ecb41"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v94.mjs",
+      "size": 9809,
+      "sha256": "7beee30e81be14821151a1bb3ef010510a3f746b87e07cb9f05ba182d5a41ea9"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v95.mjs",
+      "size": 11350,
+      "sha256": "0260842984f9d5274dc10489cc26d34f71885ae8f26a63959da9d560062c4380"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v96.mjs",
+      "size": 10087,
+      "sha256": "14f6fda7dc9c49cdc573eeab85ace8f5cea14d8ef7d29398f85b3cff607e7d05"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v97.mjs",
+      "size": 11256,
+      "sha256": "b69a18ff142a9073b00e46696da898918a78fbc51e5022e12992ba1435094336"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v98.mjs",
+      "size": 12583,
+      "sha256": "e055d79f9fdd1173d1f62ce0c4c2426c1fe1436a416f9fd3456014a4297f41fe"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v99.mjs",
+      "size": 14198,
+      "sha256": "a788e39eb80fe28090b59177a40f09833234ac404e8eae8143bd5fea212fd923"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v100.mjs",
+      "size": 1420,
+      "sha256": "cb7f914bb3bf92bd509294a3beb3210ce72c7dec13f5a3aa338be24531eb5742"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v101.mjs",
+      "size": 1418,
+      "sha256": "0be6be1a64760cf960e22044f81d453c39f8a12a5ff706554d98996d96e2ab5d"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v102.mjs",
+      "size": 1418,
+      "sha256": "b0fa550f8a7ef6decaacca673d84062da0ae61312c2748303910bf5a8b86f668"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v103.mjs",
+      "size": 1418,
+      "sha256": "1a8d20d808c0435042f20a1198f240392240b17f0fd536b8192bf7023565de04"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v92.mjs",
+      "size": 1712,
+      "sha256": "2e42efba8f814fcf025eb24028f2deef204d4991921ec1009f74b8b4a6d88f21"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v93.mjs",
+      "size": 1566,
+      "sha256": "e53b790d14dc3880e7beee31fd5331cc8359f2b9bbbceb8b3c18240ed3ab3911"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v94.mjs",
+      "size": 1441,
+      "sha256": "d23cfd986d484e4bbe1f7cd99888e76d042b4630017b87b5b5e048c305d13b1f"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v95.mjs",
+      "size": 1441,
+      "sha256": "d8b0cce23b7436ae95c3098aef55a60c8759900e26b3db90ed8e9c7e3ec597c5"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v96.mjs",
+      "size": 1419,
+      "sha256": "8830d69f0e7bd993fcb3adb1c1313a971808377c3aa90e04688959fd551efee2"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v97.mjs",
+      "size": 1419,
+      "sha256": "4f143e6393bcce57143663d86f8129d43e98a1f11b4e5e2d597a21bb7e519797"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v98.mjs",
+      "size": 1419,
+      "sha256": "07e03f1d673513df16c59fde3de18f0b3bf0c17d80b21bdbd975990726d256f9"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v99.mjs",
+      "size": 1419,
+      "sha256": "20d356d0cf053f05bde681cad0fd37d789bb881372c96fb752eb479e0cf902ec"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v100.mjs",
+      "size": 21590,
+      "sha256": "389f33956fb62becdddcd3e9464932b82f91210dc2f47c57ada17b0361cb6109"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v101.mjs",
+      "size": 14321,
+      "sha256": "d91752dc03e3cc4a9696ea5993152608680207a4a50d4b3e3e4808691a808bb6"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v102.mjs",
+      "size": 18706,
+      "sha256": "258558e19fd026539d6877659aad46b9d638ca049c409e0baad1dfd9271d25aa"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v103.mjs",
+      "size": 14970,
+      "sha256": "b613047a3f5e2fc2ef22e703255fd7066ec7694b9ac0e049baac9159469ef218"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v92.mjs",
+      "size": 11334,
+      "sha256": "64db49bc0ff044aface0ef6c37aaea7fb0cbfa4b359aba524dc81aa553003d4b"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v93.mjs",
+      "size": 21445,
+      "sha256": "1eb06ed49c6dc822ddddf77091666e45c43e65f70d8dfe792b076bf434bda3bd"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v94.mjs",
+      "size": 19291,
+      "sha256": "f0af82098a2d47d5446fc4e9ef01ae257eeb8788ed8baa9317d378807b596106"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v95.mjs",
+      "size": 20106,
+      "sha256": "1f16e6112e9a4e865749ecf0cd2742c6489de36a35876a81d64665110f1a859a"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v96.mjs",
+      "size": 23420,
+      "sha256": "f24c7ee8c62403708e51302c243c9c7395f5e2972ad4a26ba11ef7bc37baac0f"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v97.mjs",
+      "size": 24606,
+      "sha256": "af7c588c70b0c29e44136cb1eecc98229c1d815843af6cc0c42214430e785511"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v98.mjs",
+      "size": 18504,
+      "sha256": "a4f026de4fa904a99da8531d9379047c6ec6234fd3f2e24635cad4545b338d81"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v99.mjs",
+      "size": 26879,
+      "sha256": "7b18ef361d2dbe214463e9b0e74e722fc7103fbfbcd6557b8729f009195d0976"
+    },
+    {
+      "path": "scripts/verify-installer-v100.mjs",
+      "size": 5945,
+      "sha256": "1baffede75f5939b8446fe83ef4c140c8e855ff7ae063a815bf2553344414b08"
+    },
+    {
+      "path": "scripts/verify-installer-v101.mjs",
+      "size": 5607,
+      "sha256": "f8350a12c79226f954587bd48d641ca0a99c028278631cd53d75820736d0ab7a"
+    },
+    {
+      "path": "scripts/verify-installer-v102.mjs",
+      "size": 5663,
+      "sha256": "c32383cee558f604f4bc09dd93112297f35c2c3904d5f9073b85e898f4a28da0"
+    },
+    {
+      "path": "scripts/verify-installer-v103.mjs",
+      "size": 5666,
+      "sha256": "bbdb738289256d4dbb9dabff798edf53d65fd0c351621dcc292d045db8035ff9"
+    },
+    {
+      "path": "scripts/verify-installer-v92.mjs",
+      "size": 4041,
+      "sha256": "7859b8bfc492efa2af64418213130cf1f60383cea130b128d0c090ef7cb0fe25"
+    },
+    {
+      "path": "scripts/verify-installer-v93.mjs",
+      "size": 5246,
+      "sha256": "85941ff0c63b0499cb07049ace7a9d754e5f9fad5acbf31dc91b8931a93a56b3"
+    },
+    {
+      "path": "scripts/verify-installer-v94.mjs",
+      "size": 6745,
+      "sha256": "0165b3796e8c85aca159aa1198694388cfd85ff69e6f67a025ae567f22a4f656"
+    },
+    {
+      "path": "scripts/verify-installer-v95.mjs",
+      "size": 6028,
+      "sha256": "eb3bf8cd5314d97731d25a2dc00a4cd69cd30860df7e998ce9384880eff030d7"
+    },
+    {
+      "path": "scripts/verify-installer-v96.mjs",
+      "size": 5714,
+      "sha256": "4a594c3f05c6749431dbf4e40e1938f8cf07eb2a0018e44d8b9d2bbf294d5567"
+    },
+    {
+      "path": "scripts/verify-installer-v97.mjs",
+      "size": 5754,
+      "sha256": "f73c38d3ccb402c033a0023abafcb1ff5b119613485903276694836118cef060"
+    },
+    {
+      "path": "scripts/verify-installer-v98.mjs",
+      "size": 5844,
+      "sha256": "8c6bc2a46df2ed210f7285f3774c63d39f721ec7e85e372aa899f7b0e0d16052"
+    },
+    {
+      "path": "scripts/verify-installer-v99.mjs",
+      "size": 5945,
+      "sha256": "2496a12e18b5902a19f96d9ce1e51bdc54933dac2ecdfa2d3d1cce60ef35565d"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v100.js",
+      "size": 1407,
+      "sha256": "e71f6dd01199ec7546278fd2e00aab97a95dca58bd04df8b094100fb9fc04323"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v101.js",
+      "size": 1261,
+      "sha256": "6c30a6b6557891539a8aef669c6c66a8a92cf46318fc6738698fee25410ed471"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v102.js",
+      "size": 3041,
+      "sha256": "5c80de2030a8a25e5e1949f6320d845d4c1d0166a5b57a972c6a454fec906638"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v103.js",
+      "size": 6894,
+      "sha256": "d35e7ddb493245e9ae82067171bc2c126aeda426f91b4aecfea64aa059971a50"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v92.js",
+      "size": 9541,
+      "sha256": "96237b53c5e8fea4f175a2f9fcf7b1e919cd2a3436653a7e14b99602c6dad0bb"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v93.js",
+      "size": 16721,
+      "sha256": "38a1f6d30bd915727c3601b7ee8fca2874780d6e3046f9a94ee3d7bd4cbb4ee2"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v94.js",
+      "size": 6562,
+      "sha256": "602c6a240ad6f6cb2a96cf201f61ffc1bff58e72ab236bc32de0f0bfe82bfc6d"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v95.js",
+      "size": 4503,
+      "sha256": "069e5ee63062e3bae0114c95073082b09ff97d3b5e4be0d9f8f68aa4c76f8d66"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v96.js",
+      "size": 3467,
+      "sha256": "8763834fc5f9f085538817bb975810fb2b4cffb4ee36a9d709e4c32bc6aacf70"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v97.js",
+      "size": 2287,
+      "sha256": "41ff96dbfe97103dd0d9c3c59fe5242eac628efbd58eb159b3e286513aa79380"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v98.js",
+      "size": 1673,
+      "sha256": "5a947255d6387370fd8f7480c4016ddb5a33af84c6cf6256e2a2b9d2f30f41e8"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v99.js",
+      "size": 1570,
+      "sha256": "4bdc20497896d7c09cc4ee2af14325e81ffd2be02577c05828bd6552e49339a1"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v100.js",
+      "size": 38013,
+      "sha256": "ff25c225499ec93f269f14a7be56e1c7f02afd04bc90926bcad89031cc0869a8"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v101.js",
+      "size": 18140,
+      "sha256": "f52a5bcd1380f997286edd1d079be4cdbe958b4b4c4ba7d67b37c0c5b70ecc98"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v102.js",
+      "size": 22890,
+      "sha256": "c87d292a79d53fd32d25631b32a226383f2908a702e87d68b3a2816300eaeb13"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v103.js",
+      "size": 15224,
+      "sha256": "a8e79b0d927d4bcbcf61dd6e0ce6470e04345fd872350dfbb9f97e53420aac3e"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v92.js",
+      "size": 41802,
+      "sha256": "cd3f5becd9715df3440a3825f8ce0aa44362956b3176f70c3eee916795d8215b"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v93.js",
+      "size": 45597,
+      "sha256": "34fcb7474cb5f8b5de5682766ff5c0473dfa6d94617e237acb9199b6f18111b2"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v94.js",
+      "size": 32942,
+      "sha256": "918a84af3380f6512f41ae9f720e721543b9848edaec44695852281122c69ce5"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v95.js",
+      "size": 26021,
+      "sha256": "0814adf697b82fc7050fdf1be98daa27386cc01e4376bd477e51ad71bc81fc22"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v96.js",
+      "size": 28851,
+      "sha256": "7d22b59dfb1a4dd19a77504771797c2a2fbaf283f64c56f430446bba483ac369"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v97.js",
+      "size": 22653,
+      "sha256": "875ce97734655dfa43e65c8f8163a5bee5f327f2ec28e20525ffb2aacc7c2038"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v98.js",
+      "size": 18822,
+      "sha256": "1d44b0c24d28798efbd60239ea17faa27d24f5962d0603b4bcba80638046c84e"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v99.js",
+      "size": 25867,
+      "sha256": "6dcbf13dd82a5673a5aeba1a75d5f436f3ccc2f70dc1e81e41eb826c880d478a"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v100.js",
+      "size": 13417,
+      "sha256": "08aeb30a3227a4c254f1fc01dbbe6b67c555ac3005091e78361047a132ff7189"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v101.js",
+      "size": 7900,
+      "sha256": "bc25a8c0a191a954da41f6a6a5deedd216ffcff7c45c944a343a18e0c509e7de"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v102.js",
+      "size": 12510,
+      "sha256": "685e6517ef8db3f596d04690efa12d364939c0c7330e1835469eb03a2453312e"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v103.js",
+      "size": 5247,
+      "sha256": "3aef9ef0cfacf17fedb4cdef45942a85815d8e563111cd9950bf25fafd10ba8f"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v92.js",
+      "size": 19446,
+      "sha256": "7067d6fff45d9674bfc754ca9dff8dc540543287a0880bb9807498968b25e4fe"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v93.js",
+      "size": 10536,
+      "sha256": "9d80d856d288da8ca96b6228bd355a018415f3ac7552e1004aedd37376a950a9"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v94.js",
+      "size": 12617,
+      "sha256": "9969dcac282ab1d7460894fd6d357c2b1cc87669cb1cec865e580cf953ec81ef"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v95.js",
+      "size": 14183,
+      "sha256": "d9a2fcc750a963994eae32e5f10fab8c6143d68cd22d0512443cf14fe19d837f"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v96.js",
+      "size": 17617,
+      "sha256": "333d10469de541a884bd4602ff22afe6efc1ef486cc6b3fea3240e38a8d7a705"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v97.js",
+      "size": 20716,
+      "sha256": "9447605f19dae221106cbd0df8b0a4ea44549ee83d8432f573f0a1da2828b9a4"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v98.js",
+      "size": 9885,
+      "sha256": "b4e2b5aac5d36b79d0d512e9a323cafc70da3e049b5ba876966ad73be30aa6e7"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v99.js",
+      "size": 13293,
+      "sha256": "1e1b420af695337b1938adfc3afdaea0522ed9317da5b827b7b87cf3e75cccd7"
+    },
+    {
+      "path": "visual/v103-harness.html",
+      "size": 2649,
+      "sha256": "baf20a26189ed45dd0d9c8212ecc936e16154b076eab757e0a50f546e6c88dd6"
+    },
+    {
+      "path": "visual/v103-harness.js",
+      "size": 8735,
+      "sha256": "0369890b201cda22efa1278d54735ab5fa8dcd32a074f57dab628d1c5b4a75f5"
+    },
+    {
+      "path": "visual/v103-scenes.json",
+      "size": 33751,
+      "sha256": "d124f48809c54bcbcb32881d574811b50e01722be28748cab2a4e95a30db6f57"
+    }
+  ]
+}

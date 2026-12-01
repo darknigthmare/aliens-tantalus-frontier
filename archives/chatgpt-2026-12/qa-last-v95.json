@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "validation": {
+    "ok": true,
+    "failures": [],
+    "counts": {
+      "nodes": 72,
+      "edges": 119,
+      "routes": 4,
+      "zones": 6,
+      "codex": 20,
+      "evidence": 20,
+      "huntPatterns": 4,
+      "stations": 10,
+      "connectedNodes": 72
+    }
+  },
+  "hunt": {
+    "order": [
+      "cell-overwatch",
+      "service-cutoff",
+      "drain-return",
+      "foundry-feint"
+    ],
+    "encounters": 4,
+    "patterns": [
+      "cell-overwatch",
+      "service-cutoff",
+      "drain-return",
+      "foundry-feint"
+    ],
+    "cleanEvades": 4,
+    "contacts": 0,
+    "uniqueRunnerIds": [
+      "enemy-006-runner"
+    ]
+  },
+  "autonomy": {
+    "minds": 13,
+    "buddyAssists": 1,
+    "breakdowns": 0,
+    "safeTransfers": 1,
+    "zeroBreaks": true
+  },
+  "resources": {
+    "pressure": 40,
+    "shelterUses": 2,
+    "baitSwitchUsed": true,
+    "pressureAlcoveUsed": true,
+    "economyScore": 60
+  },
+  "finalChase": {
+    "lockArmed": true,
+    "checksumReady": true,
+    "checksumFinal": true
+  },
+  "evidenceRecovered": 20,
+  "codexUnlocked": 20,
+  "perfectArchive": {
+    "inheritedV94": true,
+    "huntComplete": true,
+    "autonomyComplete": true,
+    "resourceComplete": true,
+    "chaseComplete": true,
+    "checksumComplete": true,
+    "perfect": true
+  },
+  "grade": "S++++++",
+  "completionGrade": "S",
+  "completionRewards": {
+    "credits": 2975,
+    "alien3V95": true
+  },
+  "resume": {
+    "restored": true,
+    "checksum": true
+  }
+}

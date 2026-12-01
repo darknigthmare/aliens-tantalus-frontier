@@ -1,0 +1,196 @@
+{
+  "ok": true,
+  "schema": 97,
+  "suiteCount": 36,
+  "passed": 36,
+  "failed": 0,
+  "groups": {
+    "runtime": 10,
+    "physical": 7,
+    "installation": 9,
+    "productionClean": 5,
+    "productionRollback": 5
+  },
+  "results": [
+    {
+      "suite": "runtime-v88",
+      "status": "PASS",
+      "script": "scripts/test-alien3-dlc-v88.mjs"
+    },
+    {
+      "suite": "runtime-v89",
+      "status": "PASS",
+      "script": "scripts/test-alien3-dlc-v89.mjs"
+    },
+    {
+      "suite": "runtime-v90",
+      "status": "PASS",
+      "script": "scripts/test-alien3-dlc-v90.mjs"
+    },
+    {
+      "suite": "runtime-v91",
+      "status": "PASS",
+      "script": "scripts/test-alien3-dlc-v91.mjs"
+    },
+    {
+      "suite": "runtime-v92",
+      "status": "PASS",
+      "script": "scripts/test-alien3-dlc-v92.mjs"
+    },
+    {
+      "suite": "runtime-v93",
+      "status": "PASS",
+      "script": "scripts/test-alien3-dlc-v93.mjs"
+    },
+    {
+      "suite": "runtime-v94",
+      "status": "PASS",
+      "script": "scripts/test-alien3-dlc-v94.mjs"
+    },
+    {
+      "suite": "runtime-v95",
+      "status": "PASS",
+      "script": "scripts/test-alien3-dlc-v95.mjs"
+    },
+    {
+      "suite": "runtime-v96",
+      "status": "PASS",
+      "script": "scripts/test-alien3-dlc-v96.mjs"
+    },
+    {
+      "suite": "runtime-v97",
+      "status": "PASS",
+      "script": "scripts/test-alien3-dlc-v97.mjs"
+    },
+    {
+      "suite": "physical-v91",
+      "status": "PASS",
+      "script": "scripts/test-alien3-physical-v91.mjs"
+    },
+    {
+      "suite": "physical-v92",
+      "status": "PASS",
+      "script": "scripts/test-alien3-physical-v92.mjs"
+    },
+    {
+      "suite": "physical-v93",
+      "status": "PASS",
+      "script": "scripts/test-alien3-physical-v93.mjs"
+    },
+    {
+      "suite": "physical-v94",
+      "status": "PASS",
+      "script": "scripts/test-alien3-physical-v94.mjs"
+    },
+    {
+      "suite": "physical-v95",
+      "status": "PASS",
+      "script": "scripts/test-alien3-physical-v95.mjs"
+    },
+    {
+      "suite": "physical-v96",
+      "status": "PASS",
+      "script": "scripts/test-alien3-physical-v96.mjs"
+    },
+    {
+      "suite": "physical-v97",
+      "status": "PASS",
+      "script": "scripts/test-alien3-physical-v97.mjs"
+    },
+    {
+      "suite": "install-v89",
+      "status": "PASS",
+      "script": "scripts/test-alien3-installation-v89.mjs"
+    },
+    {
+      "suite": "install-v90",
+      "status": "PASS",
+      "script": "scripts/test-alien3-installation-v90.mjs"
+    },
+    {
+      "suite": "install-v91",
+      "status": "PASS",
+      "script": "scripts/test-alien3-installation-v91.mjs"
+    },
+    {
+      "suite": "install-v92",
+      "status": "PASS",
+      "script": "scripts/test-alien3-installation-v92.mjs"
+    },
+    {
+      "suite": "install-v93",
+      "status": "PASS",
+      "script": "scripts/test-alien3-installation-v93.mjs"
+    },
+    {
+      "suite": "install-v94",
+      "status": "PASS",
+      "script": "scripts/test-alien3-installation-v94.mjs"
+    },
+    {
+      "suite": "install-v95",
+      "status": "PASS",
+      "script": "scripts/test-alien3-installation-v95.mjs"
+    },
+    {
+      "suite": "install-v96",
+      "status": "PASS",
+      "script": "scripts/test-alien3-installation-v96.mjs"
+    },
+    {
+      "suite": "install-v97",
+      "status": "PASS",
+      "script": "scripts/test-alien3-installation-v97.mjs"
+    },
+    {
+      "suite": "prod-clean-v93",
+      "status": "PASS",
+      "script": "scripts/test-alien3-production-clean-v93.mjs"
+    },
+    {
+      "suite": "prod-clean-v94",
+      "status": "PASS",
+      "script": "scripts/test-alien3-production-clean-v94.mjs"
+    },
+    {
+      "suite": "prod-clean-v95",
+      "status": "PASS",
+      "script": "scripts/test-alien3-production-clean-v95.mjs"
+    },
+    {
+      "suite": "prod-clean-v96",
+      "status": "PASS",
+      "script": "scripts/test-alien3-production-clean-v96.mjs"
+    },
+    {
+      "suite": "prod-clean-v97",
+      "status": "PASS",
+      "script": "scripts/test-alien3-production-clean-v97.mjs"
+    },
+    {
+      "suite": "prod-rollback-v93",
+      "status": "PASS",
+      "script": "scripts/test-alien3-production-rollback-v93.mjs"
+    },
+    {
+      "suite": "prod-rollback-v94",
+      "status": "PASS",
+      "script": "scripts/test-alien3-production-rollback-v94.mjs"
+    },
+    {
+      "suite": "prod-rollback-v95",
+      "status": "PASS",
+      "script": "scripts/test-alien3-production-rollback-v95.mjs"
+    },
+    {
+      "suite": "prod-rollback-v96",
+      "status": "PASS",
+      "script": "scripts/test-alien3-production-rollback-v96.mjs"
+    },
+    {
+      "suite": "prod-rollback-v97",
+      "status": "PASS",
+      "script": "scripts/test-alien3-production-rollback-v97.mjs"
+    }
+  ]
+}

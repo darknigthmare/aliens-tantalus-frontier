@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "validation": {
+    "ok": true,
+    "failures": [],
+    "counts": {
+      "nodes": 54,
+      "edges": 87,
+      "routes": 4,
+      "zones": 6,
+      "codexV93": 14,
+      "evidence": 14,
+      "historicalBeats": 4,
+      "perches": 3,
+      "prisonerRoles": 4,
+      "stations": 5,
+      "inheritedSchema": 92
+    }
+  },
+  "historicalBeats": 4,
+  "evidenceRecovered": 14,
+  "codexUnlocked": 14,
+  "routineRoles": 4,
+  "avoidableCasualties": 0,
+  "runnerMind": {
+    "learnedStyle": "sprint",
+    "perches": 1,
+    "drops": 1,
+    "predictionStrength": 35.70000000000001
+  },
+  "company": {
+    "parleyStarted": true,
+    "parleyResolved": true,
+    "cageDeployed": true,
+    "aaronCharge": true,
+    "morseWound": true,
+    "witnessConfirmed": true
+  },
+  "perfectArchive": {
+    "inheritedComplete": true,
+    "historicalComplete": true,
+    "zeroAvoidableCasualties": true,
+    "finaleComplete": true,
+    "perfect": true
+  },
+  "grade": "S++++",
+  "resume": {
+    "restored": true,
+    "evidence": 14
+  }
+}

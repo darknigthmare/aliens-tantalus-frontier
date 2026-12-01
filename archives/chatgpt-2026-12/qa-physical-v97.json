@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "nodes": 72,
+  "edges": 119,
+  "routes": 4,
+  "connectedNodes": 72,
+  "connectors": 36,
+  "platforms": 177,
+  "hybridSectors": 9,
+  "depthSectors": 5,
+  "sideSectors": 4,
+  "codexTerminals": 5,
+  "allCodexTerminalsSupported": true,
+  "dedicatedCodex": 66,
+  "orphanNodes": 0,
+  "extractionReachable": true
+}

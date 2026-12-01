@@ -1,0 +1,6955 @@
+{
+  "release": "96.0.0",
+  "dlcId": "aliens-1986-acheron",
+  "title": "ALIENS 1986 — Room-by-Room & Contextual Action Pass",
+  "totals": {
+    "chapters": 16,
+    "mainObjectives": 66,
+    "optionalObjectivesV90": 32,
+    "cinematicChallengesV91": 32,
+    "totalGameplayTargets": 162,
+    "archives": 48,
+    "props": 112,
+    "hazards": 23,
+    "cinematicBeats": 32,
+    "companions": 2,
+    "operationsMasteryV92": 32,
+    "operationEvents": 22,
+    "fieldCaches": 8,
+    "doctrines": 16,
+    "projectedRoles": 64,
+    "historicalCast": 16,
+    "continuityMilestones": 16,
+    "sequentialRunChapters": 16,
+    "setpieceProfiles": 16,
+    "setpieces": 64,
+    "specializedEncounterSignatures": 16,
+    "historicalCastProfiles": 16,
+    "historicalRoleFocusEntries": 62,
+    "historicalEmbodiedRoleEntries": 50,
+    "historicalVirtualRoleEntries": 12,
+    "historicalStageDirections": 64,
+    "roomActionStations": 64,
+    "roomActionChapters": 16,
+    "roomActionEffectFamilies": 13
+  },
+  "strategicIsolationV93": {
+    "frozen": [
+      "strategic clock",
+      "galaxy world state",
+      "live crew health/status/stress/fatigue/missions",
+      "hub state and annex consumables",
+      "mission deployment costs",
+      "selected strategic vehicle",
+      "memorial and global statistics"
+    ],
+    "preserved": [
+      "DLC completion flags",
+      "MIRE archive meta progression",
+      "historical continuity state",
+      "sequential Acheron run state",
+      "explicit MIRE performance rewards",
+      "MIRE strategy log"
+    ],
+    "physicalDepartureChecksBypassed": true,
+    "ordinaryCampaignsUnchanged": true
+  },
+  "runAcheronV93": {
+    "orderedChapters": 16,
+    "advancesOnlyOnExpectedChapter": true,
+    "outOfSequenceReplay": "practice-only",
+    "tracked": [
+      "failures",
+      "average sync",
+      "grade",
+      "elapsed time",
+      "archives",
+      "completed runs",
+      "flawless runs",
+      "best sync",
+      "best time",
+      "best archive count"
+    ]
+  },
+  "historicalCast": [
+    {
+      "id": "ripley",
+      "name": "Ellen Ripley",
+      "role": "civilian specialist"
+    },
+    {
+      "id": "hicks",
+      "name": "Dwayne Hicks",
+      "role": "corporal"
+    },
+    {
+      "id": "newt",
+      "name": "Rebecca “Newt” Jorden",
+      "role": "colonist survivor"
+    },
+    {
+      "id": "bishop",
+      "name": "Bishop",
+      "role": "synthetic executive officer"
+    },
+    {
+      "id": "hudson",
+      "name": "William Hudson",
+      "role": "combat technician"
+    },
+    {
+      "id": "vasquez",
+      "name": "Jenette Vasquez",
+      "role": "smartgunner"
+    },
+    {
+      "id": "gorman",
+      "name": "Scott Gorman",
+      "role": "lieutenant"
+    },
+    {
+      "id": "burke",
+      "name": "Carter Burke",
+      "role": "company representative"
+    },
+    {
+      "id": "apone",
+      "name": "Al Apone",
+      "role": "sergeant"
+    },
+    {
+      "id": "drake",
+      "name": "Mark Drake",
+      "role": "smartgunner"
+    },
+    {
+      "id": "dietrich",
+      "name": "Cynthia Dietrich",
+      "role": "corpsman"
+    },
+    {
+      "id": "ferro",
+      "name": "Colette Ferro",
+      "role": "dropship pilot"
+    },
+    {
+      "id": "spunkmeyer",
+      "name": "Daniel Spunkmeyer",
+      "role": "dropship crew"
+    },
+    {
+      "id": "frost",
+      "name": "Frost",
+      "role": "rifleman"
+    },
+    {
+      "id": "crowe",
+      "name": "Crowe",
+      "role": "rifleman"
+    },
+    {
+      "id": "wierzbowski",
+      "name": "Wierzbowski",
+      "role": "rifleman"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter": 1,
+      "id": "dlc-aliens86-01-gateway",
+      "name": "ALIENS — 01 · Le dossier Acheron",
+      "scene": "Gateway Station / commission",
+      "templateId": "ship-interior-vertical",
+      "threat": 0,
+      "mainObjectives": [
+        {
+          "id": "medical",
+          "label": "Quitter le secteur médical et rejoindre les quartiers",
+          "kind": "zone"
+        },
+        {
+          "id": "commission",
+          "label": "Rejoindre le centre de commandement de Gateway",
+          "kind": "zone"
+        },
+        {
+          "id": "archive",
+          "label": "Consulter le dossier Acheron",
+          "kind": "archive-or-zone"
+        },
+        {
+          "id": "departure",
+          "label": "Rejoindre le quai pour accepter la mission",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c01-archive-1",
+          "title": "Dossier de vol 57 ans"
+        },
+        {
+          "id": "aliens86-c01-archive-2",
+          "title": "Note de commission"
+        },
+        {
+          "id": "aliens86-c01-archive-3",
+          "title": "Ordre de mission Acheron"
+        }
+      ],
+      "levelPass": {
+        "codename": "GATEWAY",
+        "title": "Gateway Station — retour et commission",
+        "theme": "gateway",
+        "atmosphere": "orbital-civilian",
+        "props": [
+          {
+            "type": "window",
+            "x": 360,
+            "y": 115,
+            "w": 720,
+            "h": 210,
+            "label": "EARTH ORBIT"
+          },
+          {
+            "type": "medbay",
+            "x": 1180,
+            "y": 382,
+            "w": 280,
+            "h": 118
+          },
+          {
+            "type": "console",
+            "x": 1770,
+            "y": 392,
+            "w": 160,
+            "h": 108,
+            "label": "DOSSIER ACHERON"
+          },
+          {
+            "type": "commission",
+            "x": 2470,
+            "y": 350,
+            "w": 460,
+            "h": 150
+          },
+          {
+            "type": "terminal",
+            "x": 3140,
+            "y": 382,
+            "w": 180,
+            "h": 118,
+            "label": "COLONIAL ADMIN"
+          },
+          {
+            "type": "crate",
+            "x": 3880,
+            "y": 430,
+            "w": 120,
+            "h": 80
+          },
+          {
+            "type": "airlock",
+            "x": 4450,
+            "y": 292,
+            "w": 280,
+            "h": 208,
+            "label": "DEPARTURE"
+          }
+        ],
+        "hazards": []
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "gateway-all-archives",
+          "label": "Récupérer les trois pièces du dossier Gateway",
+          "kind": "archives",
+          "count": 3
+        },
+        {
+          "id": "gateway-under-par",
+          "label": "Clore l’audience sous le temps de référence",
+          "kind": "under-par"
+        }
+      ],
+      "cinematicV91": {
+        "codename": "GATEWAY_ECHO",
+        "beats": [
+          {
+            "id": "gateway-medical-scan",
+            "stepId": "medical",
+            "after": 3,
+            "effect": "ghost",
+            "caption": "GATEWAY · télémétrie médicale résiduelle"
+          },
+          {
+            "id": "gateway-commission-call",
+            "stepId": "commission",
+            "after": 3,
+            "effect": "alarm",
+            "caption": "GATEWAY · convocation prioritaire reçue"
+          }
+        ],
+        "challenges": [
+          {
+            "id": "gateway-silent",
+            "label": "Ne tirer aucun coup pendant la reconstitution Gateway",
+            "kind": "shots-max",
+            "value": 0
+          },
+          {
+            "id": "gateway-composure",
+            "label": "Maintenir la tension MIRE sous 25 %",
+            "kind": "tension-max",
+            "value": 0.25
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "GATEWAY_REVIEW",
+        "doctrine": "ARCHIVE DISCIPLINE",
+        "spacing": 240,
+        "roles": [
+          "MIRE LEAD",
+          "MEDICAL",
+          "SECURITY",
+          "ARCHIVE"
+        ],
+        "trials": [
+          {
+            "id": "v92-gateway-cohesion",
+            "label": "Maintenir une cohésion moyenne de 80 %",
+            "kind": "cohesion-average",
+            "value": 0.8
+          },
+          {
+            "id": "v92-gateway-cache",
+            "label": "Consulter la console de commission v92",
+            "kind": "cache",
+            "count": 1
+          }
+        ],
+        "events": [
+          {
+            "id": "gateway-brief",
+            "stepId": "commission",
+            "after": 5,
+            "caption": "MIRE · confrontation des données Acheron terminée.",
+            "effect": "brief"
+          }
+        ],
+        "caches": [
+          {
+            "id": "gateway-commission-log",
+            "kind": "intel",
+            "x": 2470,
+            "y": 430,
+            "w": 46,
+            "h": 34,
+            "label": "COMMISSION LOG"
+          }
+        ]
+      },
+      "continuityV93": {
+        "milestone": "Commission Gateway · le dossier Acheron est rouvert.",
+        "focus": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "role": "civilian specialist",
+            "status": "active"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "role": "company representative",
+            "status": "active"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "not-present"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "not-present"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "not-present"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "not-present"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "not-present"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "not-present"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "active"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "not-present"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "not-present"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "not-present"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "not-present"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "not-present"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "not-present"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "not-present"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "not-present"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 1,
+        "codename": "AFTERIMAGE",
+        "location": "Gateway Station",
+        "transition": "Dossier Acheron rouvert · la simulation reconstruit la commission et les premiers indices.",
+        "signature": "investigation",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c01-p1",
+            "label": "Réveil administratif",
+            "tone": "calm",
+            "tactic": "calm"
+          },
+          {
+            "id": "c01-p2",
+            "label": "Commission",
+            "tone": "investigation",
+            "tactic": "search"
+          },
+          {
+            "id": "c01-p3",
+            "label": "Acheron",
+            "tone": "uncanny",
+            "tactic": "ghost"
+          },
+          {
+            "id": "c01-p4",
+            "label": "Décision",
+            "tone": "calm",
+            "tactic": "calm"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 1,
+        "focus": [
+          "Ellen Ripley",
+          "Carter Burke"
+        ],
+        "embodied": [
+          "Ellen Ripley · protector"
+        ],
+        "virtual": [
+          "Carter Burke"
+        ],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 1,
+        "codename": "GATEWAY",
+        "location": "Gateway Station",
+        "stations": [
+          {
+            "id": "aliens86-v96-c01-station-1",
+            "phaseId": "c01-p1",
+            "label": "Lit médical Gateway",
+            "action": "CONSULTER LE MONITEUR",
+            "effect": "medical",
+            "cue": "medical",
+            "roleId": "ripley",
+            "propType": "medbay"
+          },
+          {
+            "id": "aliens86-v96-c01-station-2",
+            "phaseId": "c01-p2",
+            "label": "Dossier Acheron",
+            "action": "RECOUPER LES PIÈCES",
+            "effect": "archive",
+            "cue": "work",
+            "roleId": "ripley",
+            "propType": "console"
+          },
+          {
+            "id": "aliens86-v96-c01-station-3",
+            "phaseId": "c01-p3",
+            "label": "Terminal colonial",
+            "action": "COMPARER LES HORODATAGES",
+            "effect": "scan",
+            "cue": "tracker",
+            "roleId": "ripley",
+            "propType": "terminal"
+          },
+          {
+            "id": "aliens86-v96-c01-station-4",
+            "phaseId": "c01-p4",
+            "label": "Sas de départ",
+            "action": "VERROUILLER LA SESSION",
+            "effect": "inspect",
+            "cue": "work",
+            "roleId": "ripley",
+            "propType": "airlock"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 2,
+      "id": "dlc-aliens86-02-sulaco",
+      "name": "ALIENS — 02 · Embarquement Sulaco",
+      "scene": "USS Sulaco / briefing et armurerie",
+      "templateId": "ship-interior-vertical",
+      "threat": 0,
+      "mainObjectives": [
+        {
+          "id": "armory",
+          "label": "Rejoindre la soute et vérifier l’équipement USCM",
+          "kind": "zone"
+        },
+        {
+          "id": "briefing",
+          "label": "Rejoindre la passerelle pour le briefing",
+          "kind": "zone"
+        },
+        {
+          "id": "tracker",
+          "label": "Tester le détecteur de mouvements",
+          "kind": "tracker"
+        },
+        {
+          "id": "dropship",
+          "label": "Rejoindre le sas de déploiement",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c02-archive-1",
+          "title": "Manifeste Sulaco"
+        },
+        {
+          "id": "aliens86-c02-archive-2",
+          "title": "Checklist M577"
+        },
+        {
+          "id": "aliens86-c02-archive-3",
+          "title": "Plan d’armurerie USCM"
+        }
+      ],
+      "levelPass": {
+        "codename": "SULACO",
+        "title": "Sulaco — cryo, briefing et armurerie",
+        "theme": "sulaco",
+        "atmosphere": "military-orbital",
+        "props": [
+          {
+            "type": "cryo",
+            "x": 420,
+            "y": 365,
+            "w": 130,
+            "h": 135
+          },
+          {
+            "type": "cryo",
+            "x": 585,
+            "y": 365,
+            "w": 130,
+            "h": 135
+          },
+          {
+            "type": "cryo",
+            "x": 750,
+            "y": 365,
+            "w": 130,
+            "h": 135
+          },
+          {
+            "type": "rack",
+            "x": 1420,
+            "y": 350,
+            "w": 270,
+            "h": 150,
+            "label": "USCM ARMORY"
+          },
+          {
+            "type": "briefing",
+            "x": 2380,
+            "y": 345,
+            "w": 420,
+            "h": 155
+          },
+          {
+            "type": "apc-bay",
+            "x": 3350,
+            "y": 355,
+            "w": 520,
+            "h": 145
+          },
+          {
+            "type": "dropship",
+            "x": 4260,
+            "y": 295,
+            "w": 600,
+            "h": 205,
+            "label": "UD-4L"
+          }
+        ],
+        "hazards": []
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "sulaco-tracker",
+          "label": "Tester le détecteur avant l’embarquement",
+          "kind": "tracker",
+          "count": 1
+        },
+        {
+          "id": "sulaco-clean",
+          "label": "Terminer la préparation sans blessure",
+          "kind": "damage-max",
+          "value": 0
+        }
+      ],
+      "cinematicV91": {
+        "codename": "SULACO_PREP",
+        "beats": [
+          {
+            "id": "sulaco-cryo-wake",
+            "stepId": "armory",
+            "after": 2,
+            "effect": "shake",
+            "caption": "SULACO · séquence de réveil cryogénique stabilisée"
+          },
+          {
+            "id": "sulaco-hangar-cycle",
+            "stepId": "dropship",
+            "after": 3,
+            "effect": "alarm",
+            "caption": "SULACO · hangar en configuration déploiement"
+          }
+        ],
+        "challenges": [
+          {
+            "id": "sulaco-cinematic",
+            "label": "Déclencher les deux beats de préparation Sulaco",
+            "kind": "beats",
+            "count": 2
+          },
+          {
+            "id": "sulaco-no-hazard",
+            "label": "Éviter tout incident environnemental pendant la préparation",
+            "kind": "hazard-hits-max",
+            "value": 0
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "SULACO_PREP",
+        "doctrine": "COMBAT LOADOUT",
+        "spacing": 220,
+        "roles": [
+          "SECTION LEAD",
+          "POINT",
+          "SUPPORT",
+          "TECH"
+        ],
+        "trials": [
+          {
+            "id": "v92-sulaco-formation",
+            "label": "Rester en formation au moins 60 secondes",
+            "kind": "formation-seconds",
+            "seconds": 60
+          },
+          {
+            "id": "v92-sulaco-cache",
+            "label": "Contrôler le manifeste d’armurerie",
+            "kind": "cache",
+            "count": 1
+          }
+        ],
+        "events": [
+          {
+            "id": "sulaco-ready",
+            "stepId": "armory",
+            "after": 4,
+            "caption": "SULACO · armement et équipement croisés avec le manifeste.",
+            "effect": "brief"
+          }
+        ],
+        "caches": [
+          {
+            "id": "sulaco-armory-log",
+            "kind": "ammo",
+            "x": 1510,
+            "y": 420,
+            "w": 46,
+            "h": 34,
+            "label": "ARMORY MANIFEST"
+          }
+        ]
+      },
+      "continuityV93": {
+        "milestone": "USS Sulaco · détachement colonial déployé.",
+        "focus": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "role": "civilian specialist",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "active"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "role": "lieutenant",
+            "status": "active"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "role": "synthetic executive officer",
+            "status": "active"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "not-present"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "active"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "active"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "active"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "active"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "active"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "active"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "active"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "active"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "active"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "active"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "active"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "active"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 2,
+        "codename": "LOCKER BAY",
+        "location": "USS Sulaco",
+        "transition": "Transit vers LV-426 · briefing, armement et mise en condition du détachement.",
+        "signature": "briefing",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c02-p1",
+            "label": "Cryobay",
+            "tone": "calm",
+            "tactic": "calm"
+          },
+          {
+            "id": "c02-p2",
+            "label": "Armurerie",
+            "tone": "procedural",
+            "tactic": "search"
+          },
+          {
+            "id": "c02-p3",
+            "label": "Briefing",
+            "tone": "tense",
+            "tactic": "calm"
+          },
+          {
+            "id": "c02-p4",
+            "label": "Dropship",
+            "tone": "launch",
+            "tactic": "calm"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 2,
+        "focus": [
+          "Ellen Ripley",
+          "Dwayne Hicks",
+          "Scott Gorman",
+          "Bishop"
+        ],
+        "embodied": [
+          "Ellen Ripley · protector",
+          "Dwayne Hicks · field-command",
+          "Scott Gorman · command",
+          "Bishop · synthetic-support"
+        ],
+        "virtual": [],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 2,
+        "codename": "SULACO",
+        "location": "USS Sulaco",
+        "stations": [
+          {
+            "id": "aliens86-v96-c02-station-1",
+            "phaseId": "c02-p1",
+            "label": "Cryotube",
+            "action": "VÉRIFIER LE RÉVEIL",
+            "effect": "medical",
+            "cue": "medical",
+            "roleId": "hicks",
+            "propType": "cryo"
+          },
+          {
+            "id": "aliens86-v96-c02-station-2",
+            "phaseId": "c02-p2",
+            "label": "Armurerie USCM",
+            "action": "CONTRÔLER LE MANIFESTE",
+            "effect": "ammo",
+            "cue": "work",
+            "roleId": "apone",
+            "propType": "rack"
+          },
+          {
+            "id": "aliens86-v96-c02-station-3",
+            "phaseId": "c02-p3",
+            "label": "Table de briefing",
+            "action": "RECALER LE PLAN",
+            "effect": "command",
+            "cue": "command",
+            "roleId": "gorman",
+            "propType": "briefing"
+          },
+          {
+            "id": "aliens86-v96-c02-station-4",
+            "phaseId": "c02-p4",
+            "label": "UD-4L",
+            "action": "VALIDER L’EMBARQUEMENT",
+            "effect": "vehicle",
+            "cue": "vehicle",
+            "roleId": "ferro",
+            "propType": "dropship"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 3,
+      "id": "dlc-aliens86-03-descent",
+      "name": "ALIENS — 03 · Descente sur LV-426",
+      "scene": "UD-4L / tempête / route coloniale",
+      "templateId": "planet-exterior",
+      "threat": 1,
+      "mainObjectives": [
+        {
+          "id": "board-apc",
+          "label": "Monter dans le M577",
+          "kind": "vehicle"
+        },
+        {
+          "id": "storm-route",
+          "label": "Traverser la première zone de tempête",
+          "kind": "vehicle-x"
+        },
+        {
+          "id": "colony-signal",
+          "label": "Poursuivre vers la signature de la colonie",
+          "kind": "vehicle-x"
+        },
+        {
+          "id": "hadleys",
+          "label": "Atteindre le périmètre de Hadley’s Hope",
+          "kind": "vehicle-x"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c03-archive-1",
+          "title": "Journal de descente"
+        },
+        {
+          "id": "aliens86-c03-archive-2",
+          "title": "Carte météo LV-426"
+        },
+        {
+          "id": "aliens86-c03-archive-3",
+          "title": "Diagnostic du M577"
+        }
+      ],
+      "levelPass": {
+        "codename": "DESCENT",
+        "title": "LV-426 — descente et route vers Hadley’s Hope",
+        "theme": "lv426",
+        "atmosphere": "acheron-storm",
+        "props": [
+          {
+            "type": "processor",
+            "x": 720,
+            "y": 120,
+            "w": 260,
+            "h": 350
+          },
+          {
+            "type": "beacon",
+            "x": 1280,
+            "y": 405,
+            "w": 42,
+            "h": 75
+          },
+          {
+            "type": "terrain-light",
+            "x": 1860,
+            "y": 420,
+            "w": 62,
+            "h": 55
+          },
+          {
+            "type": "habitat",
+            "x": 2660,
+            "y": 330,
+            "w": 360,
+            "h": 150
+          },
+          {
+            "type": "road-sign",
+            "x": 3260,
+            "y": 390,
+            "w": 130,
+            "h": 80,
+            "label": "HADLEY"
+          },
+          {
+            "type": "habitat",
+            "x": 3820,
+            "y": 325,
+            "w": 410,
+            "h": 155
+          },
+          {
+            "type": "gate",
+            "x": 4550,
+            "y": 315,
+            "w": 260,
+            "h": 165
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "electrical",
+            "x": 2090,
+            "y": 455,
+            "w": 130,
+            "h": 18,
+            "chapterOnly": true
+          },
+          {
+            "kind": "steam",
+            "x": 3560,
+            "y": 455,
+            "w": 120,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "descent-hull",
+          "label": "Conserver au moins 75 % de coque M577",
+          "kind": "vehicle-hull",
+          "ratio": 0.75
+        },
+        {
+          "id": "descent-under-par",
+          "label": "Atteindre Hadley’s Hope sous le temps de référence",
+          "kind": "under-par"
+        }
+      ],
+      "cinematicV91": {
+        "codename": "ACHERON_DESCENT",
+        "beats": [
+          {
+            "id": "descent-storm-shear",
+            "stepId": "storm-route",
+            "after": 4,
+            "effect": "shake",
+            "caption": "LV-426 · cisaillement violent sur la route M577"
+          },
+          {
+            "id": "descent-colony-dark",
+            "stepId": "colony-signal",
+            "after": 5,
+            "effect": "blackout",
+            "caption": "HADLEY’S HOPE · réseau extérieur sans réponse"
+          }
+        ],
+        "challenges": [
+          {
+            "id": "descent-hazard-control",
+            "label": "Subir au maximum un incident environnemental",
+            "kind": "hazard-hits-max",
+            "value": 1
+          },
+          {
+            "id": "descent-fire-discipline",
+            "label": "Limiter les tirs personnels à 40",
+            "kind": "shots-max",
+            "value": 40
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "M577_APPROACH",
+        "doctrine": "ARMORED COLUMN",
+        "spacing": 340,
+        "roles": [
+          "DRIVER",
+          "GUNNER",
+          "COMMAND",
+          "SUPPORT"
+        ],
+        "trials": [
+          {
+            "id": "v92-descent-hull",
+            "label": "Conserver 80 % de coque M577",
+            "kind": "vehicle-hull",
+            "ratio": 0.8
+          },
+          {
+            "id": "v92-descent-separation",
+            "label": "Limiter la séparation d’escouade à 20 secondes",
+            "kind": "separated-max",
+            "seconds": 20
+          }
+        ],
+        "events": [
+          {
+            "id": "descent-storm",
+            "stepId": "convoy",
+            "after": 7,
+            "caption": "LV-426 · visibilité réduite · gardez le M577 groupé.",
+            "effect": "shake"
+          }
+        ],
+        "caches": []
+      },
+      "continuityV93": {
+        "milestone": "LV-426 · descente et approche blindée de Hadley’s Hope.",
+        "focus": [
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "active"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "role": "dropship pilot",
+            "status": "active"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "role": "synthetic executive officer",
+            "status": "active"
+          },
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "role": "civilian specialist",
+            "status": "active"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "not-present"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "active"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "active"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "active"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "active"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "active"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "active"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "active"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "active"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "active"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "active"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "active"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "active"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 3,
+        "codename": "STORM DESCENT",
+        "location": "LV-426 Exterior",
+        "transition": "La tempête masque Hadley’s Hope · le M577 devient le point d’ancrage de la section.",
+        "signature": "convoy-search",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c03-p1",
+            "label": "Touchdown",
+            "tone": "storm",
+            "tactic": "alert"
+          },
+          {
+            "id": "c03-p2",
+            "label": "Approche blindée",
+            "tone": "movement",
+            "tactic": "convoy"
+          },
+          {
+            "id": "c03-p3",
+            "label": "Périmètre",
+            "tone": "search",
+            "tactic": "stalk"
+          },
+          {
+            "id": "c03-p4",
+            "label": "Entrée Hadley",
+            "tone": "tense",
+            "tactic": "alert"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 3,
+        "focus": [
+          "Dwayne Hicks",
+          "Colette Ferro",
+          "Bishop",
+          "Ellen Ripley"
+        ],
+        "embodied": [
+          "Dwayne Hicks · field-command",
+          "Colette Ferro · pilot",
+          "Bishop · synthetic-support",
+          "Ellen Ripley · protector"
+        ],
+        "virtual": [],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 3,
+        "codename": "DESCENT",
+        "location": "LV-426 Exterior",
+        "stations": [
+          {
+            "id": "aliens86-v96-c03-station-1",
+            "phaseId": "c03-p1",
+            "label": "Silhouette du processeur",
+            "action": "ÉVALUER LA VISIBILITÉ",
+            "effect": "scan",
+            "cue": "tracker",
+            "roleId": "hudson",
+            "propType": "processor"
+          },
+          {
+            "id": "aliens86-v96-c03-station-2",
+            "phaseId": "c03-p2",
+            "label": "Balise de route",
+            "action": "RECALER LE CONVOI",
+            "effect": "vehicle",
+            "cue": "vehicle",
+            "roleId": "ferro",
+            "propType": "beacon"
+          },
+          {
+            "id": "aliens86-v96-c03-station-3",
+            "phaseId": "c03-p3",
+            "label": "Signalétique Hadley",
+            "action": "LIRE LE PÉRIMÈTRE",
+            "effect": "inspect",
+            "cue": "observe",
+            "roleId": "hicks",
+            "propType": "road-sign"
+          },
+          {
+            "id": "aliens86-v96-c03-station-4",
+            "phaseId": "c03-p4",
+            "label": "Porte coloniale",
+            "action": "SÉCURISER L’ENTRÉE",
+            "effect": "secure",
+            "cue": "cover",
+            "roleId": "apone",
+            "propType": "gate"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 4,
+      "id": "dlc-aliens86-04-hadleys-hope",
+      "name": "ALIENS — 04 · Hadley’s Hope",
+      "scene": "Colonie abandonnée / recherche des survivants",
+      "templateId": "colony-multiroute",
+      "threat": 2,
+      "mainObjectives": [
+        {
+          "id": "breach",
+          "label": "Entrer dans les habitations de la colonie",
+          "kind": "zone"
+        },
+        {
+          "id": "track",
+          "label": "Balayer les couloirs au détecteur de mouvements",
+          "kind": "tracker"
+        },
+        {
+          "id": "medlab",
+          "label": "Atteindre le secteur sécurité / médical",
+          "kind": "zone"
+        },
+        {
+          "id": "secure-survivor",
+          "label": "Neutraliser les organismes du secteur",
+          "kind": "clear"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c04-archive-1",
+          "title": "Registre Hadley’s Hope"
+        },
+        {
+          "id": "aliens86-c04-archive-2",
+          "title": "Message de maintenance"
+        },
+        {
+          "id": "aliens86-c04-archive-3",
+          "title": "Plan du secteur médical"
+        }
+      ],
+      "levelPass": {
+        "codename": "HADLEYS",
+        "title": "Hadley’s Hope — colonie silencieuse",
+        "theme": "colony",
+        "atmosphere": "colony-abandoned",
+        "props": [
+          {
+            "type": "gate",
+            "x": 470,
+            "y": 330,
+            "w": 250,
+            "h": 170
+          },
+          {
+            "type": "barricade",
+            "x": 1160,
+            "y": 420,
+            "w": 220,
+            "h": 80
+          },
+          {
+            "type": "habitat",
+            "x": 1680,
+            "y": 325,
+            "w": 390,
+            "h": 175
+          },
+          {
+            "type": "child-item",
+            "x": 2250,
+            "y": 455,
+            "w": 70,
+            "h": 45
+          },
+          {
+            "type": "medbay",
+            "x": 2860,
+            "y": 365,
+            "w": 300,
+            "h": 135
+          },
+          {
+            "type": "tank",
+            "x": 3440,
+            "y": 330,
+            "w": 100,
+            "h": 170
+          },
+          {
+            "type": "security",
+            "x": 4080,
+            "y": 335,
+            "w": 370,
+            "h": 165
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "electrical",
+            "x": 1570,
+            "y": 454,
+            "w": 110,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "hadleys-archives",
+          "label": "Retrouver les trois archives coloniales",
+          "kind": "archives",
+          "count": 3
+        },
+        {
+          "id": "hadleys-low-damage",
+          "label": "Limiter les dégâts subis à 30 PV",
+          "kind": "damage-max",
+          "value": 30
+        }
+      ],
+      "cinematicV91": {
+        "codename": "HADLEYS_GHOST_TOWN",
+        "beats": [
+          {
+            "id": "hadleys-empty-halls",
+            "stepId": "breach",
+            "after": 5,
+            "effect": "ghost",
+            "caption": "HADLEY’S HOPE · mouvement non confirmé dans les couloirs"
+          },
+          {
+            "id": "hadleys-newt-trace",
+            "stepId": "track",
+            "after": 3,
+            "effect": "reveal",
+            "caption": "DÉTECTEUR · petite signature mobile localisée"
+          }
+        ],
+        "challenges": [
+          {
+            "id": "hadleys-newt-safe",
+            "label": "Extraire Newt avec au moins 85 % de condition",
+            "kind": "companion-safe",
+            "companionId": "newt-hadleys",
+            "value": 85
+          },
+          {
+            "id": "hadleys-newt-fast",
+            "label": "Retrouver Newt avant 190 secondes",
+            "kind": "companion-fast",
+            "companionId": "newt-hadleys",
+            "seconds": 190
+          }
+        ],
+        "companions": [
+          {
+            "id": "newt-hadleys",
+            "name": "Newt",
+            "activationStep": "track",
+            "x": 2254,
+            "y": 408,
+            "w": 34,
+            "h": 62,
+            "required": true,
+            "color": "#b99363",
+            "safeHealth": 85
+          }
+        ]
+      },
+      "operationsV92": {
+        "codename": "HADLEY_SWEEP",
+        "doctrine": "ROOM CLEARING",
+        "spacing": 190,
+        "roles": [
+          "SECTION LEAD",
+          "POINT",
+          "SUPPORT",
+          "TECH"
+        ],
+        "trials": [
+          {
+            "id": "v92-hadley-cohesion",
+            "label": "Maintenir une cohésion moyenne de 70 %",
+            "kind": "cohesion-average",
+            "value": 0.7
+          },
+          {
+            "id": "v92-hadley-beacon",
+            "label": "Récupérer la balise coloniale secondaire",
+            "kind": "cache",
+            "count": 1
+          }
+        ],
+        "events": [
+          {
+            "id": "hadley-contact",
+            "stepId": "track",
+            "after": 6,
+            "caption": "HADLEY’S HOPE · contact intermittent dans les cloisons.",
+            "effect": "ghost"
+          }
+        ],
+        "caches": [
+          {
+            "id": "hadley-colonist-beacon",
+            "kind": "intel",
+            "x": 2240,
+            "y": 438,
+            "w": 46,
+            "h": 34,
+            "label": "COLONIST BEACON"
+          }
+        ]
+      },
+      "continuityV93": {
+        "milestone": "Hadley’s Hope · Newt est retrouvée vivante.",
+        "focus": [
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "role": "colonist survivor",
+            "status": "located"
+          },
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "role": "civilian specialist",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "role": "combat technician",
+            "status": "active"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "located"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "active"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "active"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "active"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "active"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "active"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "active"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "active"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "active"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "active"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "active"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "active"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "active"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 4,
+        "codename": "EMPTY STREETS",
+        "location": "Hadley’s Hope",
+        "transition": "Exploration de la colonie · recherche de traces humaines et localisation de Newt.",
+        "signature": "search-rescue",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c04-p1",
+            "label": "Rue principale",
+            "tone": "search",
+            "tactic": "stalk"
+          },
+          {
+            "id": "c04-p2",
+            "label": "Habitations",
+            "tone": "uncanny",
+            "tactic": "ghost"
+          },
+          {
+            "id": "c04-p3",
+            "label": "Contact",
+            "tone": "tension",
+            "tactic": "ambush"
+          },
+          {
+            "id": "c04-p4",
+            "label": "Survivante",
+            "tone": "protect",
+            "tactic": "escort"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 4,
+        "focus": [
+          "Rebecca “Newt” Jorden",
+          "Ellen Ripley",
+          "Dwayne Hicks",
+          "William Hudson"
+        ],
+        "embodied": [
+          "Ellen Ripley · protector",
+          "Dwayne Hicks · field-command",
+          "William Hudson · combat-technician"
+        ],
+        "virtual": [
+          "Rebecca “Newt” Jorden"
+        ],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 4,
+        "codename": "HADLEYS",
+        "location": "Hadley’s Hope",
+        "stations": [
+          {
+            "id": "aliens86-v96-c04-station-1",
+            "phaseId": "c04-p1",
+            "label": "Porte principale",
+            "action": "VÉRIFIER LES TRACES",
+            "effect": "scan",
+            "cue": "tracker",
+            "roleId": "hudson",
+            "propType": "gate"
+          },
+          {
+            "id": "aliens86-v96-c04-station-2",
+            "phaseId": "c04-p2",
+            "label": "Bloc d’habitation",
+            "action": "FOUILLER LE LOGEMENT",
+            "effect": "archive",
+            "cue": "search",
+            "roleId": "ripley",
+            "propType": "habitat"
+          },
+          {
+            "id": "aliens86-v96-c04-station-3",
+            "phaseId": "c04-p3",
+            "label": "Objet d’enfant",
+            "action": "EXAMINER L’INDICE",
+            "effect": "inspect",
+            "cue": "protect",
+            "roleId": "ripley",
+            "propType": "child-item"
+          },
+          {
+            "id": "aliens86-v96-c04-station-4",
+            "phaseId": "c04-p4",
+            "label": "Sécurité Hadley",
+            "action": "OUVRIR UNE VOIE SÛRE",
+            "effect": "secure",
+            "cue": "command",
+            "roleId": "hicks",
+            "propType": "security"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 5,
+      "id": "dlc-aliens86-05-ops",
+      "name": "ALIENS — 05 · Centre des opérations",
+      "scene": "Operations / réseau et alimentation",
+      "templateId": "colony-multiroute",
+      "threat": 2,
+      "mainObjectives": [
+        {
+          "id": "operations",
+          "label": "Sécuriser le centre civique et Operations",
+          "kind": "zone"
+        },
+        {
+          "id": "generator",
+          "label": "Rétablir l’alimentation du réseau colonial",
+          "kind": "power"
+        },
+        {
+          "id": "triangulate",
+          "label": "Balayer les balises personnelles",
+          "kind": "tracker"
+        },
+        {
+          "id": "processor-route",
+          "label": "Ouvrir la route vers le processeur atmosphérique",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c05-archive-1",
+          "title": "Journal Operations"
+        },
+        {
+          "id": "aliens86-c05-archive-2",
+          "title": "Carte des balises colons"
+        },
+        {
+          "id": "aliens86-c05-archive-3",
+          "title": "Rapport énergie coloniale"
+        }
+      ],
+      "levelPass": {
+        "codename": "OPERATIONS",
+        "title": "Operations — remettre la colonie en ligne",
+        "theme": "operations",
+        "atmosphere": "emergency-colony",
+        "props": [
+          {
+            "type": "map",
+            "x": 930,
+            "y": 330,
+            "w": 360,
+            "h": 170,
+            "label": "COLONY MAP"
+          },
+          {
+            "type": "console",
+            "x": 1480,
+            "y": 385,
+            "w": 220,
+            "h": 115
+          },
+          {
+            "type": "console",
+            "x": 1780,
+            "y": 385,
+            "w": 220,
+            "h": 115
+          },
+          {
+            "type": "blast-door",
+            "x": 2350,
+            "y": 285,
+            "w": 210,
+            "h": 215
+          },
+          {
+            "type": "power-bank",
+            "x": 2960,
+            "y": 350,
+            "w": 260,
+            "h": 150
+          },
+          {
+            "type": "terminal",
+            "x": 3540,
+            "y": 380,
+            "w": 190,
+            "h": 120,
+            "label": "PERSONNEL BEACONS"
+          },
+          {
+            "type": "blast-door",
+            "x": 4210,
+            "y": 285,
+            "w": 210,
+            "h": 215
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "electrical",
+            "x": 3030,
+            "y": 455,
+            "w": 115,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "ops-fast-power",
+          "label": "Rétablir l’alimentation en moins de 150 secondes",
+          "kind": "step-time",
+          "stepId": "generator",
+          "seconds": 150
+        },
+        {
+          "id": "ops-no-casualty",
+          "label": "Aucune perte pendant la remise en service",
+          "kind": "no-casualty"
+        }
+      ],
+      "cinematicV91": {
+        "codename": "OPERATIONS_REBOOT",
+        "beats": [
+          {
+            "id": "ops-last-transmission",
+            "stepId": "operations",
+            "after": 5,
+            "effect": "ghost",
+            "caption": "OPERATIONS · fragment de transmission coloniale détecté"
+          },
+          {
+            "id": "ops-power-flicker",
+            "stepId": "generator",
+            "after": 4,
+            "effect": "blackout",
+            "caption": "OPERATIONS · surtension sur le réseau restauré"
+          }
+        ],
+        "challenges": [
+          {
+            "id": "ops-pressure",
+            "label": "Ne jamais dépasser 10 hostiles actifs",
+            "kind": "hostiles-max",
+            "value": 10
+          },
+          {
+            "id": "ops-armor",
+            "label": "Conserver au moins 35 % de l’armure initiale",
+            "kind": "armor-min",
+            "value": 0.35
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "OPS_RESTORE",
+        "doctrine": "TECH SECURITY",
+        "spacing": 210,
+        "roles": [
+          "SECTION LEAD",
+          "POINT",
+          "SUPPORT",
+          "TECH"
+        ],
+        "trials": [
+          {
+            "id": "v92-ops-cover",
+            "label": "Cumuler 35 secondes de couverture d’escouade",
+            "kind": "cover-seconds",
+            "seconds": 35
+          },
+          {
+            "id": "v92-ops-console",
+            "label": "Récupérer le journal de puissance secondaire",
+            "kind": "cache",
+            "count": 1
+          }
+        ],
+        "events": [
+          {
+            "id": "ops-brownout",
+            "stepId": "generator",
+            "after": 8,
+            "caption": "OPERATIONS · surcharge locale · sécurisez les consoles.",
+            "effect": "alarm"
+          }
+        ],
+        "caches": [
+          {
+            "id": "ops-power-log",
+            "kind": "intel",
+            "x": 3120,
+            "y": 420,
+            "w": 46,
+            "h": 34,
+            "label": "POWER LOG"
+          }
+        ]
+      },
+      "continuityV93": {
+        "milestone": "Operations · les colons sont localisés sous le processeur.",
+        "focus": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "role": "civilian specialist",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "role": "combat technician",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "role": "colonist survivor",
+            "status": "protected"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "protected"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "active"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "active"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "active"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "active"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "active"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "active"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "active"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "active"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "active"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "active"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "active"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "active"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 5,
+        "codename": "OPERATIONS BLACKOUT",
+        "location": "Hadley’s Hope Operations",
+        "transition": "La colonie devient une forteresse improvisée · alimentation, accès et cartographie du processeur.",
+        "signature": "fortify-investigate",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c05-p1",
+            "label": "Périmètre intérieur",
+            "tone": "defense",
+            "tactic": "alert"
+          },
+          {
+            "id": "c05-p2",
+            "label": "Rétablissement",
+            "tone": "procedural",
+            "tactic": "search"
+          },
+          {
+            "id": "c05-p3",
+            "label": "Tracker sweep",
+            "tone": "uncanny",
+            "tactic": "stalk"
+          },
+          {
+            "id": "c05-p4",
+            "label": "Route processeur",
+            "tone": "tense",
+            "tactic": "alert"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 5,
+        "focus": [
+          "Ellen Ripley",
+          "Dwayne Hicks",
+          "William Hudson",
+          "Rebecca “Newt” Jorden"
+        ],
+        "embodied": [
+          "Ellen Ripley · protector",
+          "Dwayne Hicks · field-command",
+          "William Hudson · combat-technician"
+        ],
+        "virtual": [
+          "Rebecca “Newt” Jorden"
+        ],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 5,
+        "codename": "OPERATIONS",
+        "location": "Hadley’s Hope Operations",
+        "stations": [
+          {
+            "id": "aliens86-v96-c05-station-1",
+            "phaseId": "c05-p1",
+            "label": "Carte Operations",
+            "action": "MARQUER LES ACCÈS",
+            "effect": "command",
+            "cue": "command",
+            "roleId": "hicks",
+            "propType": "map"
+          },
+          {
+            "id": "aliens86-v96-c05-station-2",
+            "phaseId": "c05-p2",
+            "label": "Power bank",
+            "action": "DIAGNOSTIQUER L’ALIMENTATION",
+            "effect": "power",
+            "cue": "work",
+            "roleId": "bishop",
+            "propType": "power-bank"
+          },
+          {
+            "id": "aliens86-v96-c05-station-3",
+            "phaseId": "c05-p3",
+            "label": "Terminal personnel",
+            "action": "BALAYER LES TRANSPONDEURS",
+            "effect": "scan",
+            "cue": "tracker",
+            "roleId": "hudson",
+            "propType": "terminal"
+          },
+          {
+            "id": "aliens86-v96-c05-station-4",
+            "phaseId": "c05-p4",
+            "label": "Blast door",
+            "action": "PRÉPARER LA SORTIE",
+            "effect": "secure",
+            "cue": "cover",
+            "roleId": "apone",
+            "propType": "blast-door"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 6,
+      "id": "dlc-aliens86-06-processor",
+      "name": "ALIENS — 06 · Sous le processeur",
+      "scene": "Processeur atmosphérique / ruche",
+      "templateId": "colony-multiroute",
+      "threat": 5,
+      "mainObjectives": [
+        {
+          "id": "hive-entry",
+          "label": "Descendre dans les galeries techniques",
+          "kind": "zone"
+        },
+        {
+          "id": "ducts",
+          "label": "Traverser au moins une section de conduits",
+          "kind": "vent"
+        },
+        {
+          "id": "ambush",
+          "label": "Briser l’embuscade de la ruche",
+          "kind": "kills"
+        },
+        {
+          "id": "retreat",
+          "label": "Regagner le secteur sécurité",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c06-archive-1",
+          "title": "Plan du processeur"
+        },
+        {
+          "id": "aliens86-c06-archive-2",
+          "title": "Rapport de munitions"
+        },
+        {
+          "id": "aliens86-c06-archive-3",
+          "title": "Trace organique de la ruche"
+        }
+      ],
+      "levelPass": {
+        "codename": "PROCESSOR",
+        "title": "Processeur atmosphérique — entrée de la ruche",
+        "theme": "processor",
+        "atmosphere": "industrial-hive",
+        "props": [
+          {
+            "type": "column",
+            "x": 620,
+            "y": 125,
+            "w": 150,
+            "h": 375
+          },
+          {
+            "type": "pipe-bank",
+            "x": 1120,
+            "y": 250,
+            "w": 420,
+            "h": 250
+          },
+          {
+            "type": "gantry",
+            "x": 1740,
+            "y": 300,
+            "w": 520,
+            "h": 120
+          },
+          {
+            "type": "resin",
+            "x": 2440,
+            "y": 210,
+            "w": 420,
+            "h": 290
+          },
+          {
+            "type": "cocoon",
+            "x": 2860,
+            "y": 310,
+            "w": 90,
+            "h": 190
+          },
+          {
+            "type": "resin",
+            "x": 3370,
+            "y": 190,
+            "w": 470,
+            "h": 310
+          },
+          {
+            "type": "column",
+            "x": 4170,
+            "y": 115,
+            "w": 170,
+            "h": 385
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "steam",
+            "x": 1330,
+            "y": 455,
+            "w": 150,
+            "h": 18
+          },
+          {
+            "kind": "fire",
+            "x": 3260,
+            "y": 455,
+            "w": 150,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "processor-vent",
+          "label": "Utiliser les conduits au moins une fois",
+          "kind": "vent",
+          "count": 1
+        },
+        {
+          "id": "processor-eight-kills",
+          "label": "Neutraliser au moins huit xénomorphes",
+          "kind": "kills",
+          "count": 8
+        }
+      ],
+      "cinematicV91": {
+        "codename": "PROCESSOR_DREAD",
+        "beats": [
+          {
+            "id": "processor-tracker-surge",
+            "stepId": "ducts",
+            "after": 4,
+            "effect": "ghost",
+            "caption": "PROCESSEUR · signatures multiples au-delà des parois"
+          },
+          {
+            "id": "processor-hive-awake",
+            "stepId": "ambush",
+            "after": 5,
+            "effect": "hive-pulse",
+            "caption": "RUCHE · activité convergente",
+            "wave": {
+              "count": 2,
+              "zoneId": "colony-utility"
+            }
+          }
+        ],
+        "challenges": [
+          {
+            "id": "processor-composure",
+            "label": "Maintenir la tension maximale sous 85 %",
+            "kind": "tension-max",
+            "value": 0.85
+          },
+          {
+            "id": "processor-hazards",
+            "label": "Subir au maximum deux incidents environnementaux",
+            "kind": "hazard-hits-max",
+            "value": 2
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "PROCESSOR_ENTRY",
+        "doctrine": "HIVE CONTACT",
+        "spacing": 175,
+        "roles": [
+          "SECTION LEAD",
+          "POINT",
+          "SUPPORT",
+          "TECH"
+        ],
+        "trials": [
+          {
+            "id": "v92-processor-protection",
+            "label": "Absorber au moins 2 impacts sous bonus de cohésion",
+            "kind": "protection-hits",
+            "count": 2
+          },
+          {
+            "id": "v92-processor-beat",
+            "label": "Survivre aux deux pressions opérationnelles",
+            "kind": "operation-events",
+            "count": 2
+          }
+        ],
+        "events": [
+          {
+            "id": "processor-cocoon",
+            "stepId": "hive-entry",
+            "after": 8,
+            "caption": "PROCESSEUR · signature biologique humaine détectée dans la résine.",
+            "effect": "ghost"
+          },
+          {
+            "id": "processor-counter",
+            "stepId": "ambush",
+            "after": 10,
+            "caption": "RUCHE · contre-attaque depuis les passerelles.",
+            "wave": {
+              "count": 4,
+              "zoneId": "colony-utility"
+            }
+          }
+        ],
+        "caches": [
+          {
+            "id": "processor-tags",
+            "kind": "med",
+            "x": 2860,
+            "y": 420,
+            "w": 46,
+            "h": 34,
+            "label": "MARINE TAGS"
+          }
+        ]
+      },
+      "continuityV93": {
+        "milestone": "Processeur · premier contact avec la ruche et effondrement de la section.",
+        "focus": [
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "role": "sergeant",
+            "status": "captured"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "role": "corpsman",
+            "status": "captured"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "role": "lieutenant",
+            "status": "injured"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "active"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "protected"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "active"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "active"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "injured"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "active"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "captured"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "killed"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "captured"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "active"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "active"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "killed"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "killed"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "killed"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 6,
+        "codename": "REACTOR NEST",
+        "location": "Atmosphere Processor",
+        "transition": "Descente sous le processeur · la géométrie industrielle laisse place à la résine de ruche.",
+        "signature": "hive-contact",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c06-p1",
+            "label": "Entrée industrielle",
+            "tone": "caution",
+            "tactic": "stalk"
+          },
+          {
+            "id": "c06-p2",
+            "label": "Cocons",
+            "tone": "horror",
+            "tactic": "ambush"
+          },
+          {
+            "id": "c06-p3",
+            "label": "Rupture",
+            "tone": "panic",
+            "tactic": "rush"
+          },
+          {
+            "id": "c06-p4",
+            "label": "Repli",
+            "tone": "escape",
+            "tactic": "pursuit"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 6,
+        "focus": [
+          "Al Apone",
+          "Cynthia Dietrich",
+          "Scott Gorman",
+          "Dwayne Hicks"
+        ],
+        "embodied": [
+          "Al Apone · sergeant",
+          "Cynthia Dietrich · corpsman",
+          "Scott Gorman · command",
+          "Dwayne Hicks · field-command"
+        ],
+        "virtual": [],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 6,
+        "codename": "PROCESSOR",
+        "location": "Atmosphere Processor",
+        "stations": [
+          {
+            "id": "aliens86-v96-c06-station-1",
+            "phaseId": "c06-p1",
+            "label": "Réseau de conduites",
+            "action": "LIRE LES PRESSIONS",
+            "effect": "technical",
+            "cue": "work",
+            "roleId": "bishop",
+            "propType": "pipe-bank"
+          },
+          {
+            "id": "aliens86-v96-c06-station-2",
+            "phaseId": "c06-p2",
+            "label": "Cocon",
+            "action": "IDENTIFIER LE CYCLE",
+            "effect": "scan",
+            "cue": "observe",
+            "roleId": "dietrich",
+            "propType": "cocoon"
+          },
+          {
+            "id": "aliens86-v96-c06-station-3",
+            "phaseId": "c06-p3",
+            "label": "Résine active",
+            "action": "MARQUER UNE VOIE DE REPLI",
+            "effect": "command",
+            "cue": "command",
+            "roleId": "apone",
+            "propType": "resin"
+          },
+          {
+            "id": "aliens86-v96-c06-station-4",
+            "phaseId": "c06-p4",
+            "label": "Colonne industrielle",
+            "action": "COUVRIR LA RETRAITE",
+            "effect": "secure",
+            "cue": "cover",
+            "roleId": "hicks",
+            "propType": "column"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 7,
+      "id": "dlc-aliens86-07-apc-breakout",
+      "name": "ALIENS — 07 · Percée APC",
+      "scene": "Sortie du processeur / extraction blindée",
+      "templateId": "planet-exterior",
+      "threat": 5,
+      "mainObjectives": [
+        {
+          "id": "board",
+          "label": "Monter à bord du M577 sous le feu",
+          "kind": "vehicle"
+        },
+        {
+          "id": "ram-line",
+          "label": "Forcer la première ligne xénomorphe",
+          "kind": "vehicle-x"
+        },
+        {
+          "id": "breakout",
+          "label": "Maintenir la percée vers la colonie",
+          "kind": "vehicle-x"
+        },
+        {
+          "id": "return",
+          "label": "Ramener les survivants au périmètre sécurisé",
+          "kind": "vehicle-x"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c07-archive-1",
+          "title": "Télémétrie M577"
+        },
+        {
+          "id": "aliens86-c07-archive-2",
+          "title": "Journal de retraite"
+        },
+        {
+          "id": "aliens86-c07-archive-3",
+          "title": "Rapport dégâts blindage"
+        }
+      ],
+      "levelPass": {
+        "codename": "APC_BREAKOUT",
+        "title": "Percée M577 — retraite du processeur",
+        "theme": "lv426",
+        "atmosphere": "acheron-storm-combat",
+        "props": [
+          {
+            "type": "processor",
+            "x": 350,
+            "y": 100,
+            "w": 300,
+            "h": 380
+          },
+          {
+            "type": "wreck",
+            "x": 1200,
+            "y": 400,
+            "w": 250,
+            "h": 100
+          },
+          {
+            "type": "beacon",
+            "x": 1820,
+            "y": 405,
+            "w": 42,
+            "h": 75
+          },
+          {
+            "type": "wreck",
+            "x": 2470,
+            "y": 405,
+            "w": 220,
+            "h": 95
+          },
+          {
+            "type": "terrain-light",
+            "x": 3110,
+            "y": 420,
+            "w": 62,
+            "h": 55
+          },
+          {
+            "type": "habitat",
+            "x": 3730,
+            "y": 330,
+            "w": 390,
+            "h": 150
+          },
+          {
+            "type": "gate",
+            "x": 4530,
+            "y": 315,
+            "w": 260,
+            "h": 165
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "fire",
+            "x": 1210,
+            "y": 454,
+            "w": 190,
+            "h": 18
+          },
+          {
+            "kind": "electrical",
+            "x": 2500,
+            "y": 454,
+            "w": 140,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "apc-ram",
+          "label": "Éliminer au moins trois contacts par impact véhicule",
+          "kind": "ram-kills",
+          "count": 3
+        },
+        {
+          "id": "apc-hull",
+          "label": "Conserver au moins 55 % de coque",
+          "kind": "vehicle-hull",
+          "ratio": 0.55
+        }
+      ],
+      "cinematicV91": {
+        "codename": "APC_BREAKOUT",
+        "beats": [
+          {
+            "id": "apc-impact-wave",
+            "stepId": "ram-line",
+            "after": 4,
+            "effect": "shake",
+            "caption": "M577 · impact massif sur la ligne de contact"
+          },
+          {
+            "id": "apc-rear-contact",
+            "stepId": "breakout",
+            "after": 6,
+            "effect": "micro-wave",
+            "caption": "M577 · contacts en poursuite arrière",
+            "wave": {
+              "count": 2,
+              "zoneId": "planet-surface"
+            }
+          }
+        ],
+        "challenges": [
+          {
+            "id": "apc-fire-discipline",
+            "label": "Limiter les tirs personnels à 60",
+            "kind": "shots-max",
+            "value": 60
+          },
+          {
+            "id": "apc-health",
+            "label": "Terminer la percée avec au moins 50 % de santé",
+            "kind": "health-min",
+            "value": 0.5
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "APC_BREAKOUT",
+        "doctrine": "ARMORED BREAKOUT",
+        "spacing": 360,
+        "roles": [
+          "DRIVER",
+          "GUNNER",
+          "COMMAND",
+          "SUPPORT"
+        ],
+        "trials": [
+          {
+            "id": "v92-apc-ram",
+            "label": "Effectuer au moins 4 éliminations par impact",
+            "kind": "ram-kills",
+            "count": 4
+          },
+          {
+            "id": "v92-apc-hull",
+            "label": "Conserver 60 % de coque",
+            "kind": "vehicle-hull",
+            "ratio": 0.6
+          }
+        ],
+        "events": [
+          {
+            "id": "apc-pressure",
+            "stepId": "breakout",
+            "after": 8,
+            "caption": "M577 · contacts convergents · maintenez l’axe de percée.",
+            "wave": {
+              "count": 3,
+              "zoneId": "planet-surface"
+            }
+          }
+        ],
+        "caches": []
+      },
+      "continuityV93": {
+        "milestone": "Percée M577 · les survivants de la section regagnent la colonie.",
+        "focus": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "role": "civilian specialist",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "role": "combat technician",
+            "status": "active"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "role": "smartgunner",
+            "status": "active"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "protected"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "active"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "active"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "injured"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "active"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "captured"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "killed"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "captured"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "active"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "active"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "killed"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "killed"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "killed"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 7,
+        "codename": "APC BREAKOUT",
+        "location": "LV-426 Transit Corridor",
+        "transition": "Le M577 devient une arme de survie · percée jusqu’à Hadley’s Hope.",
+        "signature": "vehicle-breakout",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c07-p1",
+            "label": "Embarquement",
+            "tone": "escape",
+            "tactic": "pursuit"
+          },
+          {
+            "id": "c07-p2",
+            "label": "Percée",
+            "tone": "vehicle",
+            "tactic": "rush"
+          },
+          {
+            "id": "c07-p3",
+            "label": "Couloir de tempête",
+            "tone": "vehicle",
+            "tactic": "pincer"
+          },
+          {
+            "id": "c07-p4",
+            "label": "Retour Operations",
+            "tone": "relief",
+            "tactic": "alert"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 7,
+        "focus": [
+          "Ellen Ripley",
+          "Dwayne Hicks",
+          "William Hudson",
+          "Jenette Vasquez"
+        ],
+        "embodied": [
+          "Ellen Ripley · protector",
+          "Dwayne Hicks · field-command",
+          "William Hudson · combat-technician",
+          "Jenette Vasquez · smartgun-assault"
+        ],
+        "virtual": [],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 7,
+        "codename": "APC_BREAKOUT",
+        "location": "LV-426 Transit Corridor",
+        "stations": [
+          {
+            "id": "aliens86-v96-c07-station-1",
+            "phaseId": "c07-p1",
+            "label": "Sortie processeur",
+            "action": "RAPPELER L’ESCOUADE",
+            "effect": "command",
+            "cue": "command",
+            "roleId": "hicks",
+            "propType": "processor"
+          },
+          {
+            "id": "aliens86-v96-c07-station-2",
+            "phaseId": "c07-p2",
+            "label": "Épave routière",
+            "action": "CHOISIR LA TRAJECTOIRE",
+            "effect": "vehicle",
+            "cue": "vehicle",
+            "roleId": "ferro",
+            "propType": "wreck"
+          },
+          {
+            "id": "aliens86-v96-c07-station-3",
+            "phaseId": "c07-p3",
+            "label": "Épave latérale",
+            "action": "VÉRIFIER L’ANGLE MORT",
+            "effect": "scan",
+            "cue": "tracker",
+            "roleId": "hudson",
+            "propType": "wreck"
+          },
+          {
+            "id": "aliens86-v96-c07-station-4",
+            "phaseId": "c07-p4",
+            "label": "Porte Hadley",
+            "action": "FORCER LE PASSAGE",
+            "effect": "secure",
+            "cue": "cover",
+            "roleId": "hicks",
+            "propType": "gate"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 8,
+      "id": "dlc-aliens86-08-crash",
+      "name": "ALIENS — 08 · Plus de sortie",
+      "scene": "Crash du dropship / fortification",
+      "templateId": "colony-multiroute",
+      "threat": 4,
+      "mainObjectives": [
+        {
+          "id": "wreck",
+          "label": "Inspecter la zone après la perte du dropship",
+          "kind": "zone"
+        },
+        {
+          "id": "fortify",
+          "label": "Installer au moins une sentry gun",
+          "kind": "sentries"
+        },
+        {
+          "id": "seal",
+          "label": "Rejoindre la ligne de sécurité et fermer les accès",
+          "kind": "zone"
+        },
+        {
+          "id": "hold",
+          "label": "Tenir la position pendant le premier assaut",
+          "kind": "survive"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c08-archive-1",
+          "title": "Boîte noire du dropship"
+        },
+        {
+          "id": "aliens86-c08-archive-2",
+          "title": "Plan de barricades"
+        },
+        {
+          "id": "aliens86-c08-archive-3",
+          "title": "Inventaire défensif"
+        }
+      ],
+      "levelPass": {
+        "codename": "CRASH",
+        "title": "Crash — improviser une forteresse",
+        "theme": "crash",
+        "atmosphere": "burning-colony",
+        "props": [
+          {
+            "type": "dropship-wreck",
+            "x": 780,
+            "y": 320,
+            "w": 580,
+            "h": 180
+          },
+          {
+            "type": "fire-column",
+            "x": 1090,
+            "y": 275,
+            "w": 70,
+            "h": 180
+          },
+          {
+            "type": "crate",
+            "x": 1690,
+            "y": 425,
+            "w": 150,
+            "h": 75
+          },
+          {
+            "type": "barricade",
+            "x": 2180,
+            "y": 420,
+            "w": 250,
+            "h": 80
+          },
+          {
+            "type": "sentry-mark",
+            "x": 2920,
+            "y": 440,
+            "w": 110,
+            "h": 60
+          },
+          {
+            "type": "welded-door",
+            "x": 3550,
+            "y": 295,
+            "w": 220,
+            "h": 205
+          },
+          {
+            "type": "ammo-crate",
+            "x": 4200,
+            "y": 420,
+            "w": 160,
+            "h": 80
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "fire",
+            "x": 870,
+            "y": 455,
+            "w": 230,
+            "h": 18
+          },
+          {
+            "kind": "steam",
+            "x": 3470,
+            "y": 455,
+            "w": 120,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "crash-sentry",
+          "label": "Installer une sentry avant le premier assaut",
+          "kind": "sentries",
+          "count": 1
+        },
+        {
+          "id": "crash-no-casualty",
+          "label": "Tenir la première attaque sans perte",
+          "kind": "no-casualty"
+        }
+      ],
+      "cinematicV91": {
+        "codename": "CRASH_FORTIFY",
+        "beats": [
+          {
+            "id": "crash-secondary-blast",
+            "stepId": "wreck",
+            "after": 4,
+            "effect": "shake",
+            "caption": "DROPSHIP · explosion secondaire dans l’épave"
+          },
+          {
+            "id": "crash-perimeter-scream",
+            "stepId": "hold",
+            "after": 5,
+            "effect": "alarm",
+            "caption": "PÉRIMÈTRE · rupture détectée sur un accès"
+          }
+        ],
+        "challenges": [
+          {
+            "id": "crash-cinematic",
+            "label": "Déclencher les deux événements de crash",
+            "kind": "beats",
+            "count": 2
+          },
+          {
+            "id": "crash-hazards",
+            "label": "Subir au maximum un incident environnemental",
+            "kind": "hazard-hits-max",
+            "value": 1
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "FORTIFY",
+        "doctrine": "HASTY DEFENSE",
+        "spacing": 200,
+        "roles": [
+          "FIRE CONTROL",
+          "SENTRY",
+          "AMMO",
+          "SECURITY"
+        ],
+        "trials": [
+          {
+            "id": "v92-crash-sentry",
+            "label": "Conserver une sentry opérationnelle à la fin",
+            "kind": "sentry-survive",
+            "count": 1
+          },
+          {
+            "id": "v92-crash-cache",
+            "label": "Ouvrir la caisse d’urgence du dropship",
+            "kind": "cache",
+            "count": 1
+          }
+        ],
+        "events": [
+          {
+            "id": "crash-flank",
+            "stepId": "hold",
+            "after": 8,
+            "caption": "DÉFENSE · mouvement latéral détecté derrière la première ligne.",
+            "wave": {
+              "count": 3,
+              "zoneId": "colony-security"
+            }
+          }
+        ],
+        "caches": [
+          {
+            "id": "crash-emergency-cache",
+            "kind": "ammo",
+            "x": 4200,
+            "y": 430,
+            "w": 46,
+            "h": 34,
+            "label": "DROPSHIP EMERGENCY"
+          }
+        ]
+      },
+      "continuityV93": {
+        "milestone": "Dropship perdu · l’extraction directe devient impossible.",
+        "focus": [
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "role": "dropship pilot",
+            "status": "killed"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "role": "dropship crew",
+            "status": "killed"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "role": "synthetic executive officer",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "active"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "protected"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "active"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "active"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "recovering"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "active"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "captured"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "killed"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "captured"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "killed"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "killed"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "killed"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "killed"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "killed"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 8,
+        "codename": "NO WAY OUT",
+        "location": "Hadley’s Hope Landing Zone",
+        "transition": "L’extraction initiale s’effondre · la colonie doit tenir sans secours immédiat.",
+        "signature": "failed-extraction",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c08-p1",
+            "label": "Balise",
+            "tone": "hope",
+            "tactic": "alert"
+          },
+          {
+            "id": "c08-p2",
+            "label": "Approche",
+            "tone": "tension",
+            "tactic": "stalk"
+          },
+          {
+            "id": "c08-p3",
+            "label": "Crash",
+            "tone": "shock",
+            "tactic": "ambush"
+          },
+          {
+            "id": "c08-p4",
+            "label": "Retraite",
+            "tone": "defense",
+            "tactic": "pursuit"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 8,
+        "focus": [
+          "Colette Ferro",
+          "Daniel Spunkmeyer",
+          "Bishop",
+          "Dwayne Hicks"
+        ],
+        "embodied": [
+          "Colette Ferro · pilot",
+          "Daniel Spunkmeyer · flight-crew",
+          "Bishop · synthetic-support",
+          "Dwayne Hicks · field-command"
+        ],
+        "virtual": [],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 8,
+        "codename": "CRASH",
+        "location": "Hadley’s Hope Landing Zone",
+        "stations": [
+          {
+            "id": "aliens86-v96-c08-station-1",
+            "phaseId": "c08-p1",
+            "label": "Caisse de terrain",
+            "action": "RÉCUPÉRER LES CHARGES",
+            "effect": "ammo",
+            "cue": "work",
+            "roleId": "frost",
+            "propType": "crate"
+          },
+          {
+            "id": "aliens86-v96-c08-station-2",
+            "phaseId": "c08-p2",
+            "label": "Marquage sentry",
+            "action": "CHOISIR L’AXE DE TIR",
+            "effect": "sentry-survey",
+            "cue": "work",
+            "roleId": "vasquez",
+            "propType": "sentry-mark"
+          },
+          {
+            "id": "aliens86-v96-c08-station-3",
+            "phaseId": "c08-p3",
+            "label": "Épave du dropship",
+            "action": "ÉVALUER LES DÉGÂTS",
+            "effect": "vehicle",
+            "cue": "vehicle",
+            "roleId": "ferro",
+            "propType": "dropship-wreck"
+          },
+          {
+            "id": "aliens86-v96-c08-station-4",
+            "phaseId": "c08-p4",
+            "label": "Porte soudée",
+            "action": "RENFORCER LE REPLI",
+            "effect": "secure",
+            "cue": "cover",
+            "roleId": "hicks",
+            "propType": "welded-door"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 9,
+      "id": "dlc-aliens86-09-sentry",
+      "name": "ALIENS — 09 · Ligne des sentry guns",
+      "scene": "Couloirs barricadés / défense automatisée",
+      "templateId": "colony-multiroute",
+      "threat": 6,
+      "mainObjectives": [
+        {
+          "id": "deploy-grid",
+          "label": "Déployer au moins deux sentry guns",
+          "kind": "sentries"
+        },
+        {
+          "id": "wave-one",
+          "label": "Tenir la première vague",
+          "kind": "survive"
+        },
+        {
+          "id": "wave-two",
+          "label": "Tenir la seconde vague dans les couloirs",
+          "kind": "survive"
+        },
+        {
+          "id": "ammo-check",
+          "label": "Éliminer les contacts restants",
+          "kind": "clear"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c09-archive-1",
+          "title": "Journal Sentry A"
+        },
+        {
+          "id": "aliens86-c09-archive-2",
+          "title": "Journal Sentry B"
+        },
+        {
+          "id": "aliens86-c09-archive-3",
+          "title": "Rapport de consommation munitions"
+        }
+      ],
+      "levelPass": {
+        "codename": "SENTRY_LINE",
+        "title": "Sentry line — défense automatisée",
+        "theme": "sentry",
+        "atmosphere": "defense-grid",
+        "props": [
+          {
+            "type": "sentry-mark",
+            "x": 760,
+            "y": 440,
+            "w": 110,
+            "h": 60
+          },
+          {
+            "type": "ammo-crate",
+            "x": 1050,
+            "y": 420,
+            "w": 150,
+            "h": 80
+          },
+          {
+            "type": "barricade",
+            "x": 1540,
+            "y": 418,
+            "w": 260,
+            "h": 82
+          },
+          {
+            "type": "sentry-mark",
+            "x": 2180,
+            "y": 440,
+            "w": 110,
+            "h": 60
+          },
+          {
+            "type": "ammo-crate",
+            "x": 2490,
+            "y": 420,
+            "w": 150,
+            "h": 80
+          },
+          {
+            "type": "blast-door",
+            "x": 3230,
+            "y": 290,
+            "w": 210,
+            "h": 210
+          },
+          {
+            "type": "console",
+            "x": 3930,
+            "y": 385,
+            "w": 210,
+            "h": 115,
+            "label": "SENTRY TELEMETRY"
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "electrical",
+            "x": 3330,
+            "y": 455,
+            "w": 100,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "sentry-eight",
+          "label": "Obtenir huit éliminations par sentry guns",
+          "kind": "sentry-kills",
+          "count": 8
+        },
+        {
+          "id": "sentry-survive",
+          "label": "Terminer avec deux sentry guns encore opérationnelles",
+          "kind": "sentries-survive",
+          "count": 2
+        }
+      ],
+      "cinematicV91": {
+        "codename": "SENTRY_PRESSURE",
+        "beats": [
+          {
+            "id": "sentry-ammo-alarm",
+            "stepId": "wave-one",
+            "after": 8,
+            "effect": "alarm",
+            "caption": "SENTRY GRID · consommation munitions supérieure aux prévisions"
+          },
+          {
+            "id": "sentry-vent-swarm",
+            "stepId": "wave-two",
+            "after": 7,
+            "effect": "micro-wave",
+            "caption": "CONDUITS · nouvelle masse en approche",
+            "wave": {
+              "count": 3,
+              "zoneId": "colony-civic"
+            }
+          }
+        ],
+        "challenges": [
+          {
+            "id": "sentry-fire-discipline",
+            "label": "Limiter les tirs personnels à 55",
+            "kind": "shots-max",
+            "value": 55
+          },
+          {
+            "id": "sentry-peak-pressure",
+            "label": "Ne jamais dépasser 18 hostiles actifs",
+            "kind": "hostiles-max",
+            "value": 18
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "SENTRY_GRID",
+        "doctrine": "AUTOMATED KILL ZONE",
+        "spacing": 180,
+        "roles": [
+          "FIRE CONTROL",
+          "SENTRY",
+          "AMMO",
+          "SECURITY"
+        ],
+        "trials": [
+          {
+            "id": "v92-sentry-kills",
+            "label": "Obtenir 12 éliminations avec les sentry guns",
+            "kind": "sentry-kills",
+            "count": 12
+          },
+          {
+            "id": "v92-sentry-ammo",
+            "label": "Finir avec au moins 20 cartouches cumulées dans les sentry actives",
+            "kind": "sentry-ammo",
+            "value": 20
+          }
+        ],
+        "events": [
+          {
+            "id": "sentry-flank-a",
+            "stepId": "wave-one",
+            "after": 11,
+            "caption": "SENTRY GRID · axe secondaire contaminé.",
+            "wave": {
+              "count": 4,
+              "zoneId": "colony-habitat"
+            }
+          },
+          {
+            "id": "sentry-flank-b",
+            "stepId": "wave-two",
+            "after": 12,
+            "caption": "SENTRY GRID · second corridor en surcharge.",
+            "wave": {
+              "count": 4,
+              "zoneId": "colony-civic"
+            }
+          }
+        ],
+        "caches": [
+          {
+            "id": "sentry-ammo-cache",
+            "kind": "ammo",
+            "x": 2480,
+            "y": 430,
+            "w": 46,
+            "h": 34,
+            "label": "SENTRY AMMO"
+          }
+        ]
+      },
+      "continuityV93": {
+        "milestone": "Operations · les lignes sentry retardent la ruche.",
+        "focus": [
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "role": "combat technician",
+            "status": "active"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "role": "smartgunner",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "role": "colonist survivor",
+            "status": "protected"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "protected"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "active"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "active"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "recovering"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "active"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "captured"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "killed"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "captured"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "killed"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "killed"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "killed"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "killed"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "killed"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 9,
+        "codename": "SENTRY CORRIDOR",
+        "location": "Hadley’s Hope Operations",
+        "transition": "La défense automatisée devient la dernière barrière entre la ruche et les survivants.",
+        "signature": "sentry-siege",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c09-p1",
+            "label": "Pose des lignes",
+            "tone": "procedural",
+            "tactic": "sentry"
+          },
+          {
+            "id": "c09-p2",
+            "label": "Premier contact",
+            "tone": "siege",
+            "tactic": "sentry-siege"
+          },
+          {
+            "id": "c09-p3",
+            "label": "Pression continue",
+            "tone": "siege",
+            "tactic": "sentry-siege"
+          },
+          {
+            "id": "c09-p4",
+            "label": "Silence",
+            "tone": "uncanny",
+            "tactic": "stalk"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 9,
+        "focus": [
+          "William Hudson",
+          "Jenette Vasquez",
+          "Dwayne Hicks",
+          "Rebecca “Newt” Jorden"
+        ],
+        "embodied": [
+          "William Hudson · combat-technician",
+          "Jenette Vasquez · smartgun-assault",
+          "Dwayne Hicks · field-command"
+        ],
+        "virtual": [
+          "Rebecca “Newt” Jorden"
+        ],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 9,
+        "codename": "SENTRY_LINE",
+        "location": "Hadley’s Hope Operations",
+        "stations": [
+          {
+            "id": "aliens86-v96-c09-station-1",
+            "phaseId": "c09-p1",
+            "label": "Position Sentry A",
+            "action": "ALIGNER LA ZONE",
+            "effect": "sentry-survey",
+            "cue": "work",
+            "roleId": "vasquez",
+            "propType": "sentry-mark"
+          },
+          {
+            "id": "aliens86-v96-c09-station-2",
+            "phaseId": "c09-p2",
+            "label": "Caisse munitions A",
+            "action": "RAVITAILLER LA SECTION",
+            "effect": "ammo",
+            "cue": "work",
+            "roleId": "frost",
+            "propType": "ammo-crate"
+          },
+          {
+            "id": "aliens86-v96-c09-station-3",
+            "phaseId": "c09-p3",
+            "label": "Position Sentry B",
+            "action": "CONTRÔLER L’ANGLE MORT",
+            "effect": "sentry-survey",
+            "cue": "cover",
+            "roleId": "drake",
+            "propType": "sentry-mark"
+          },
+          {
+            "id": "aliens86-v96-c09-station-4",
+            "phaseId": "c09-p4",
+            "label": "Télémétrie sentry",
+            "action": "LIRE LES COMPTEURS",
+            "effect": "scan",
+            "cue": "tracker",
+            "roleId": "hudson",
+            "propType": "console"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 10,
+      "id": "dlc-aliens86-10-medlab",
+      "name": "ALIENS — 10 · Le laboratoire",
+      "scene": "Medlab / piège biologique",
+      "templateId": "colony-multiroute",
+      "threat": 4,
+      "mainObjectives": [
+        {
+          "id": "locked-room",
+          "label": "Atteindre le laboratoire médical",
+          "kind": "zone"
+        },
+        {
+          "id": "hugger-attack",
+          "label": "Survivre à l’attaque des facehuggers",
+          "kind": "survive"
+        },
+        {
+          "id": "clear-lab",
+          "label": "Neutraliser les organismes du laboratoire",
+          "kind": "clear"
+        },
+        {
+          "id": "escape-lab",
+          "label": "Rejoindre la zone d’évacuation",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c10-archive-1",
+          "title": "Rapport Medlab"
+        },
+        {
+          "id": "aliens86-c10-archive-2",
+          "title": "Fiche de confinement"
+        },
+        {
+          "id": "aliens86-c10-archive-3",
+          "title": "Journal des cuves"
+        }
+      ],
+      "levelPass": {
+        "codename": "MEDLAB",
+        "title": "Medlab — piège biologique",
+        "theme": "medlab",
+        "atmosphere": "clinical-emergency",
+        "props": [
+          {
+            "type": "tank",
+            "x": 720,
+            "y": 315,
+            "w": 105,
+            "h": 185
+          },
+          {
+            "type": "tank",
+            "x": 900,
+            "y": 315,
+            "w": 105,
+            "h": 185
+          },
+          {
+            "type": "medbay",
+            "x": 1320,
+            "y": 360,
+            "w": 310,
+            "h": 140
+          },
+          {
+            "type": "surgical",
+            "x": 1990,
+            "y": 330,
+            "w": 280,
+            "h": 170
+          },
+          {
+            "type": "glass",
+            "x": 2590,
+            "y": 330,
+            "w": 360,
+            "h": 170
+          },
+          {
+            "type": "terminal",
+            "x": 3320,
+            "y": 380,
+            "w": 210,
+            "h": 120,
+            "label": "QUARANTINE"
+          },
+          {
+            "type": "blast-door",
+            "x": 4070,
+            "y": 290,
+            "w": 210,
+            "h": 210
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "electrical",
+            "x": 2660,
+            "y": 455,
+            "w": 105,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "medlab-huggers",
+          "label": "Neutraliser au moins quatre facehuggers",
+          "kind": "facehugger-kills",
+          "count": 4
+        },
+        {
+          "id": "medlab-low-damage",
+          "label": "Subir au maximum 25 PV de dégâts",
+          "kind": "damage-max",
+          "value": 25
+        }
+      ],
+      "cinematicV91": {
+        "codename": "MEDLAB_TRAP",
+        "beats": [
+          {
+            "id": "medlab-tank-break",
+            "stepId": "hugger-attack",
+            "after": 3,
+            "effect": "shake",
+            "caption": "MEDLAB · rupture de confinement"
+          },
+          {
+            "id": "medlab-glass-rattle",
+            "stepId": "hugger-attack",
+            "after": 8,
+            "effect": "micro-wave",
+            "caption": "MEDLAB · seconde signature au plafond",
+            "wave": {
+              "count": 2,
+              "zoneId": "colony-habitat",
+              "prefer": "facehugger"
+            }
+          }
+        ],
+        "challenges": [
+          {
+            "id": "medlab-composure",
+            "label": "Maintenir la tension maximale sous 80 %",
+            "kind": "tension-max",
+            "value": 0.8
+          },
+          {
+            "id": "medlab-hazards",
+            "label": "Subir au maximum un incident environnemental",
+            "kind": "hazard-hits-max",
+            "value": 1
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "MEDLAB_LOCKDOWN",
+        "doctrine": "BIOLOGICAL CONTAINMENT",
+        "spacing": 165,
+        "roles": [
+          "SECTION LEAD",
+          "POINT",
+          "SUPPORT",
+          "TECH"
+        ],
+        "trials": [
+          {
+            "id": "v92-medlab-shots",
+            "label": "Neutraliser le piège en 40 tirs maximum",
+            "kind": "shots-max",
+            "value": 40
+          },
+          {
+            "id": "v92-medlab-cohesion",
+            "label": "Maintenir une cohésion moyenne de 75 %",
+            "kind": "cohesion-average",
+            "value": 0.75
+          }
+        ],
+        "events": [
+          {
+            "id": "medlab-second-contact",
+            "stepId": "hugger-attack",
+            "after": 7,
+            "caption": "MEDLAB · deuxième mouvement sous les tables.",
+            "wave": {
+              "count": 2,
+              "zoneId": "colony-habitat",
+              "prefer": "facehugger"
+            }
+          }
+        ],
+        "caches": []
+      },
+      "continuityV93": {
+        "milestone": "Medlab · tentative de mise en danger de Ripley et Newt neutralisée.",
+        "focus": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "role": "civilian specialist",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "role": "colonist survivor",
+            "status": "protected"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "role": "company representative",
+            "status": "compromised"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "active"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "protected"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "active"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "active"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "recovering"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "compromised"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "captured"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "killed"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "captured"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "killed"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "killed"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "killed"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "killed"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "killed"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 10,
+        "codename": "MEDLAB GLASS",
+        "location": "Hadley’s Hope Medlab",
+        "transition": "Espace confiné · menace Facehugger et manipulation humaine se superposent.",
+        "signature": "facehugger-trap",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c10-p1",
+            "label": "Isolement",
+            "tone": "claustrophobic",
+            "tactic": "calm"
+          },
+          {
+            "id": "c10-p2",
+            "label": "Cuves ouvertes",
+            "tone": "horror",
+            "tactic": "facehugger-trap"
+          },
+          {
+            "id": "c10-p3",
+            "label": "Attaque",
+            "tone": "panic",
+            "tactic": "facehugger-trap"
+          },
+          {
+            "id": "c10-p4",
+            "label": "Extraction intérieure",
+            "tone": "relief",
+            "tactic": "alert"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 10,
+        "focus": [
+          "Ellen Ripley",
+          "Rebecca “Newt” Jorden",
+          "Carter Burke",
+          "Dwayne Hicks"
+        ],
+        "embodied": [
+          "Ellen Ripley · protector",
+          "Dwayne Hicks · field-command"
+        ],
+        "virtual": [
+          "Rebecca “Newt” Jorden",
+          "Carter Burke"
+        ],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 10,
+        "codename": "MEDLAB",
+        "location": "Hadley’s Hope Medlab",
+        "stations": [
+          {
+            "id": "aliens86-v96-c10-station-1",
+            "phaseId": "c10-p1",
+            "label": "Medbay",
+            "action": "STABILISER L’ÉQUIPE",
+            "effect": "medical",
+            "cue": "medical",
+            "roleId": "dietrich",
+            "propType": "medbay"
+          },
+          {
+            "id": "aliens86-v96-c10-station-2",
+            "phaseId": "c10-p2",
+            "label": "Cuve spécimen A",
+            "action": "VÉRIFIER LE VERROU",
+            "effect": "scan",
+            "cue": "observe",
+            "roleId": "bishop",
+            "propType": "tank"
+          },
+          {
+            "id": "aliens86-v96-c10-station-3",
+            "phaseId": "c10-p3",
+            "label": "Cloison vitrée",
+            "action": "SURVEILLER LES SIGNATURES",
+            "effect": "scan",
+            "cue": "tracker",
+            "roleId": "hudson",
+            "propType": "glass"
+          },
+          {
+            "id": "aliens86-v96-c10-station-4",
+            "phaseId": "c10-p4",
+            "label": "Terminal quarantaine",
+            "action": "DÉVERROUILLER LA ROUTE MIRE",
+            "effect": "inspect",
+            "cue": "work",
+            "roleId": "bishop",
+            "propType": "terminal"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 11,
+      "id": "dlc-aliens86-11-ceiling",
+      "name": "ALIENS — 11 · Ils sont déjà ici",
+      "scene": "Operations / plafond / conduits",
+      "templateId": "colony-multiroute",
+      "threat": 7,
+      "mainObjectives": [
+        {
+          "id": "false-calm",
+          "label": "Regrouper l’escouade dans Operations",
+          "kind": "zone"
+        },
+        {
+          "id": "ceiling-drop",
+          "label": "Résister à l’assaut depuis les plafonds",
+          "kind": "survive"
+        },
+        {
+          "id": "utility-break",
+          "label": "Percer par les galeries techniques",
+          "kind": "zone"
+        },
+        {
+          "id": "landing-pad",
+          "label": "Atteindre l’aire d’évacuation",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c11-archive-1",
+          "title": "Plan des conduits"
+        },
+        {
+          "id": "aliens86-c11-archive-2",
+          "title": "Rapport de brèche plafond"
+        },
+        {
+          "id": "aliens86-c11-archive-3",
+          "title": "Transmission d’évacuation"
+        }
+      ],
+      "levelPass": {
+        "codename": "CEILING",
+        "title": "Operations — assaut par les plafonds",
+        "theme": "operations",
+        "atmosphere": "blackout-assault",
+        "props": [
+          {
+            "type": "ceiling-grate",
+            "x": 750,
+            "y": 120,
+            "w": 420,
+            "h": 70
+          },
+          {
+            "type": "console",
+            "x": 1350,
+            "y": 385,
+            "w": 220,
+            "h": 115
+          },
+          {
+            "type": "ceiling-grate",
+            "x": 1920,
+            "y": 120,
+            "w": 420,
+            "h": 70
+          },
+          {
+            "type": "hanging-cable",
+            "x": 2540,
+            "y": 180,
+            "w": 45,
+            "h": 260
+          },
+          {
+            "type": "barricade",
+            "x": 3010,
+            "y": 420,
+            "w": 250,
+            "h": 80
+          },
+          {
+            "type": "ceiling-grate",
+            "x": 3520,
+            "y": 120,
+            "w": 420,
+            "h": 70
+          },
+          {
+            "type": "exit-light",
+            "x": 4320,
+            "y": 350,
+            "w": 120,
+            "h": 150
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "electrical",
+            "x": 2520,
+            "y": 455,
+            "w": 90,
+            "h": 18
+          },
+          {
+            "kind": "fire",
+            "x": 3180,
+            "y": 455,
+            "w": 120,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "ceiling-no-casualty",
+          "label": "Briser l’encerclement sans perte",
+          "kind": "no-casualty"
+        },
+        {
+          "id": "ceiling-under-par",
+          "label": "Atteindre la plate-forme sous le temps de référence",
+          "kind": "under-par"
+        }
+      ],
+      "cinematicV91": {
+        "codename": "CEILING_BREACH",
+        "beats": [
+          {
+            "id": "ceiling-rattle",
+            "stepId": "false-calm",
+            "after": 5,
+            "effect": "ghost",
+            "caption": "OPERATIONS · vibration irrégulière dans le faux plafond"
+          },
+          {
+            "id": "ceiling-blackout-drop",
+            "stepId": "ceiling-drop",
+            "after": 4,
+            "effect": "blackout",
+            "caption": "OPERATIONS · perte d’éclairage au contact",
+            "wave": {
+              "count": 2,
+              "zoneId": "colony-civic"
+            }
+          }
+        ],
+        "challenges": [
+          {
+            "id": "ceiling-armor",
+            "label": "Conserver au moins 30 % de l’armure initiale",
+            "kind": "armor-min",
+            "value": 0.3
+          },
+          {
+            "id": "ceiling-peak-pressure",
+            "label": "Ne jamais dépasser 20 hostiles actifs",
+            "kind": "hostiles-max",
+            "value": 20
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "CEILING_BREAK",
+        "doctrine": "FALLBACK BY ECHELON",
+        "spacing": 200,
+        "roles": [
+          "SECTION LEAD",
+          "POINT",
+          "SUPPORT",
+          "TECH"
+        ],
+        "trials": [
+          {
+            "id": "v92-ceiling-cover",
+            "label": "Cumuler 45 secondes de couverture",
+            "kind": "cover-seconds",
+            "seconds": 45
+          },
+          {
+            "id": "v92-ceiling-events",
+            "label": "Survivre aux deux pressions de repli",
+            "kind": "operation-events",
+            "count": 2
+          }
+        ],
+        "events": [
+          {
+            "id": "ceiling-crossfire",
+            "stepId": "ceiling-drop",
+            "after": 8,
+            "caption": "OPERATIONS · signatures multiples au-dessus des cloisons.",
+            "wave": {
+              "count": 3,
+              "zoneId": "colony-civic"
+            }
+          },
+          {
+            "id": "utility-rear",
+            "stepId": "utility-break",
+            "after": 9,
+            "caption": "REPLI · contacts sur l’arrière-garde.",
+            "wave": {
+              "count": 3,
+              "zoneId": "colony-utility"
+            }
+          }
+        ],
+        "caches": []
+      },
+      "continuityV93": {
+        "milestone": "Operations tombe · la retraite coûte plusieurs survivants.",
+        "focus": [
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "role": "combat technician",
+            "status": "killed"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "role": "smartgunner",
+            "status": "killed"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "role": "lieutenant",
+            "status": "killed"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "role": "colonist survivor",
+            "status": "separated"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "separated"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "killed"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "killed"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "killed"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "killed"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "captured"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "killed"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "captured"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "killed"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "killed"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "killed"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "killed"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "killed"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 11,
+        "codename": "CEILING FALL",
+        "location": "Hadley’s Hope Operations",
+        "transition": "La défense statique cède · la ruche attaque par plafonds, conduits et accès multiples.",
+        "signature": "multi-axis-collapse",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c11-p1",
+            "label": "Faux calme",
+            "tone": "uncanny",
+            "tactic": "stalk"
+          },
+          {
+            "id": "c11-p2",
+            "label": "Brèche verticale",
+            "tone": "panic",
+            "tactic": "ceiling-rush"
+          },
+          {
+            "id": "c11-p3",
+            "label": "Effondrement",
+            "tone": "siege",
+            "tactic": "pincer"
+          },
+          {
+            "id": "c11-p4",
+            "label": "Retraite finale",
+            "tone": "escape",
+            "tactic": "pursuit"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 11,
+        "focus": [
+          "William Hudson",
+          "Jenette Vasquez",
+          "Scott Gorman",
+          "Rebecca “Newt” Jorden"
+        ],
+        "embodied": [
+          "William Hudson · combat-technician",
+          "Jenette Vasquez · smartgun-assault",
+          "Scott Gorman · command"
+        ],
+        "virtual": [
+          "Rebecca “Newt” Jorden"
+        ],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 11,
+        "codename": "CEILING",
+        "location": "Hadley’s Hope Operations",
+        "stations": [
+          {
+            "id": "aliens86-v96-c11-station-1",
+            "phaseId": "c11-p1",
+            "label": "Grille plafond A",
+            "action": "ÉCOUTER LES CONDUITS",
+            "effect": "scan",
+            "cue": "tracker",
+            "roleId": "hudson",
+            "propType": "ceiling-grate"
+          },
+          {
+            "id": "aliens86-v96-c11-station-2",
+            "phaseId": "c11-p2",
+            "label": "Grille plafond B",
+            "action": "COUVRIR LE HAUT",
+            "effect": "secure",
+            "cue": "cover",
+            "roleId": "vasquez",
+            "propType": "ceiling-grate"
+          },
+          {
+            "id": "aliens86-v96-c11-station-3",
+            "phaseId": "c11-p3",
+            "label": "Barricade Operations",
+            "action": "RÉORGANISER LA LIGNE",
+            "effect": "command",
+            "cue": "command",
+            "roleId": "hicks",
+            "propType": "barricade"
+          },
+          {
+            "id": "aliens86-v96-c11-station-4",
+            "phaseId": "c11-p4",
+            "label": "Sortie éclairée",
+            "action": "GUIDER LE REPLI",
+            "effect": "secure",
+            "cue": "cover",
+            "roleId": "hicks",
+            "propType": "exit-light"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 12,
+      "id": "dlc-aliens86-12-bishop",
+      "name": "ALIENS — 12 · Plate-forme distante",
+      "scene": "Antenne / plate-forme de secours",
+      "templateId": "planet-exterior",
+      "threat": 4,
+      "mainObjectives": [
+        {
+          "id": "beacon",
+          "label": "Atteindre la balise de la plate-forme distante",
+          "kind": "zone"
+        },
+        {
+          "id": "cover",
+          "label": "Tenir la plate-forme pendant la préparation du dropship",
+          "kind": "survive"
+        },
+        {
+          "id": "board-dropship",
+          "label": "Monter dans le UD-4L",
+          "kind": "vehicle"
+        },
+        {
+          "id": "lift-off",
+          "label": "Amener le dropship jusqu’au corridor de sortie",
+          "kind": "vehicle-x"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c12-archive-1",
+          "title": "Journal de la plate-forme"
+        },
+        {
+          "id": "aliens86-c12-archive-2",
+          "title": "Télémétrie UD-4L"
+        },
+        {
+          "id": "aliens86-c12-archive-3",
+          "title": "Relais de navigation"
+        }
+      ],
+      "levelPass": {
+        "codename": "BISHOP_PLATFORM",
+        "title": "Plate-forme distante — récupération du dropship",
+        "theme": "platform",
+        "atmosphere": "storm-platform",
+        "props": [
+          {
+            "type": "antenna",
+            "x": 650,
+            "y": 170,
+            "w": 160,
+            "h": 330
+          },
+          {
+            "type": "landing-light",
+            "x": 1260,
+            "y": 430,
+            "w": 80,
+            "h": 70
+          },
+          {
+            "type": "landing-light",
+            "x": 1900,
+            "y": 430,
+            "w": 80,
+            "h": 70
+          },
+          {
+            "type": "console",
+            "x": 2480,
+            "y": 385,
+            "w": 220,
+            "h": 115,
+            "label": "REMOTE UPLINK"
+          },
+          {
+            "type": "landing-light",
+            "x": 3190,
+            "y": 430,
+            "w": 80,
+            "h": 70
+          },
+          {
+            "type": "dropship",
+            "x": 3660,
+            "y": 300,
+            "w": 650,
+            "h": 200,
+            "label": "UD-4L"
+          },
+          {
+            "type": "beacon",
+            "x": 4540,
+            "y": 405,
+            "w": 42,
+            "h": 75
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "electrical",
+            "x": 2430,
+            "y": 455,
+            "w": 100,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "platform-hull",
+          "label": "Décoller avec au moins 80 % de coque",
+          "kind": "vehicle-hull",
+          "ratio": 0.8
+        },
+        {
+          "id": "platform-archives",
+          "label": "Récupérer les trois archives de plate-forme",
+          "kind": "archives",
+          "count": 3
+        }
+      ],
+      "cinematicV91": {
+        "codename": "BISHOP_PLATFORM",
+        "beats": [
+          {
+            "id": "bishop-antenna-storm",
+            "stepId": "beacon",
+            "after": 5,
+            "effect": "shake",
+            "caption": "PLATE-FORME · antenne frappée par la tempête"
+          },
+          {
+            "id": "bishop-landing-call",
+            "stepId": "cover",
+            "after": 8,
+            "effect": "alarm",
+            "caption": "BISHOP · trajectoire du UD-4L acquise"
+          }
+        ],
+        "challenges": [
+          {
+            "id": "bishop-fire-discipline",
+            "label": "Limiter les tirs personnels à 40",
+            "kind": "shots-max",
+            "value": 40
+          },
+          {
+            "id": "bishop-hazards",
+            "label": "Subir au maximum un incident environnemental",
+            "kind": "hazard-hits-max",
+            "value": 1
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "BISHOP_PLATFORM",
+        "doctrine": "REMOTE PAD SECURITY",
+        "spacing": 230,
+        "roles": [
+          "DRIVER",
+          "GUNNER",
+          "COMMAND",
+          "SUPPORT"
+        ],
+        "trials": [
+          {
+            "id": "v92-platform-formation",
+            "label": "Rester en formation au moins 70 secondes",
+            "kind": "formation-seconds",
+            "seconds": 70
+          },
+          {
+            "id": "v92-platform-cache",
+            "label": "Récupérer la télémétrie distante",
+            "kind": "cache",
+            "count": 1
+          }
+        ],
+        "events": [
+          {
+            "id": "platform-wind",
+            "stepId": "cover",
+            "after": 6,
+            "caption": "PLATE-FORME · rafales violentes · gardez le périmètre.",
+            "effect": "shake"
+          }
+        ],
+        "caches": [
+          {
+            "id": "platform-flight-log",
+            "kind": "intel",
+            "x": 2480,
+            "y": 418,
+            "w": 46,
+            "h": 34,
+            "label": "REMOTE FLIGHT LOG"
+          }
+        ]
+      },
+      "continuityV93": {
+        "milestone": "Plate-forme distante · Bishop prépare le second dropship tandis que Newt disparaît dans la ruche.",
+        "focus": [
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "role": "synthetic executive officer",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "role": "colonist survivor",
+            "status": "captured"
+          },
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "role": "civilian specialist",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "active"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "captured"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "killed"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "killed"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "killed"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "killed"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "captured"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "killed"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "captured"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "killed"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "killed"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "killed"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "killed"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "killed"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 12,
+        "codename": "REMOTE PAD",
+        "location": "Remote Landing Platform",
+        "transition": "Bishop travaille à distance tandis que la surface devient un corridor d’attente exposé.",
+        "signature": "remote-hold",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c12-p1",
+            "label": "Traversée",
+            "tone": "storm",
+            "tactic": "stalk"
+          },
+          {
+            "id": "c12-p2",
+            "label": "Relais",
+            "tone": "procedural",
+            "tactic": "alert"
+          },
+          {
+            "id": "c12-p3",
+            "label": "Attente",
+            "tone": "siege",
+            "tactic": "hold"
+          },
+          {
+            "id": "c12-p4",
+            "label": "Signal",
+            "tone": "hope",
+            "tactic": "pursuit"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 12,
+        "focus": [
+          "Bishop",
+          "Rebecca “Newt” Jorden",
+          "Ellen Ripley",
+          "Dwayne Hicks"
+        ],
+        "embodied": [
+          "Bishop · synthetic-support",
+          "Ellen Ripley · protector",
+          "Dwayne Hicks · field-command"
+        ],
+        "virtual": [
+          "Rebecca “Newt” Jorden"
+        ],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 12,
+        "codename": "BISHOP_PLATFORM",
+        "location": "Remote Landing Platform",
+        "stations": [
+          {
+            "id": "aliens86-v96-c12-station-1",
+            "phaseId": "c12-p1",
+            "label": "Antenne distante",
+            "action": "LIRE LA TÉLÉMÉTRIE",
+            "effect": "technical",
+            "cue": "work",
+            "roleId": "bishop",
+            "propType": "antenna"
+          },
+          {
+            "id": "aliens86-v96-c12-station-2",
+            "phaseId": "c12-p2",
+            "label": "Remote uplink",
+            "action": "STABILISER LE RELAIS",
+            "effect": "technical",
+            "cue": "work",
+            "roleId": "bishop",
+            "propType": "console"
+          },
+          {
+            "id": "aliens86-v96-c12-station-3",
+            "phaseId": "c12-p3",
+            "label": "Balise d’atterrissage",
+            "action": "CALER L’APPROCHE",
+            "effect": "vehicle",
+            "cue": "vehicle",
+            "roleId": "ferro",
+            "propType": "landing-light"
+          },
+          {
+            "id": "aliens86-v96-c12-station-4",
+            "phaseId": "c12-p4",
+            "label": "UD-4L",
+            "action": "VÉRIFIER LE CHÂSSIS",
+            "effect": "vehicle",
+            "cue": "vehicle",
+            "roleId": "ferro",
+            "propType": "dropship"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 13,
+      "id": "dlc-aliens86-13-rescue",
+      "name": "ALIENS — 13 · Retour dans la ruche",
+      "scene": "Processeur atmosphérique / descente solitaire",
+      "templateId": "colony-multiroute",
+      "threat": 6,
+      "mainObjectives": [
+        {
+          "id": "tracker-lock",
+          "label": "Reprendre la piste au détecteur de mouvements",
+          "kind": "tracker"
+        },
+        {
+          "id": "descend",
+          "label": "Redescendre dans les galeries du processeur",
+          "kind": "zone"
+        },
+        {
+          "id": "burn-through",
+          "label": "Ouvrir un passage à travers la ruche",
+          "kind": "kills"
+        },
+        {
+          "id": "recover",
+          "label": "Atteindre le cœur de la zone occupée",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c13-archive-1",
+          "title": "Trace du détecteur"
+        },
+        {
+          "id": "aliens86-c13-archive-2",
+          "title": "Journal de descente ruche"
+        },
+        {
+          "id": "aliens86-c13-archive-3",
+          "title": "Rapport de sauvetage"
+        }
+      ],
+      "levelPass": {
+        "codename": "HIVE_RESCUE",
+        "title": "Retour dans la ruche — sauvetage",
+        "theme": "hive",
+        "atmosphere": "resin-fire",
+        "props": [
+          {
+            "type": "resin",
+            "x": 550,
+            "y": 205,
+            "w": 430,
+            "h": 295
+          },
+          {
+            "type": "cocoon",
+            "x": 1200,
+            "y": 305,
+            "w": 90,
+            "h": 195
+          },
+          {
+            "type": "egg",
+            "x": 1720,
+            "y": 418,
+            "w": 62,
+            "h": 82
+          },
+          {
+            "type": "egg",
+            "x": 1840,
+            "y": 418,
+            "w": 62,
+            "h": 82
+          },
+          {
+            "type": "resin",
+            "x": 2290,
+            "y": 180,
+            "w": 500,
+            "h": 320
+          },
+          {
+            "type": "cocoon",
+            "x": 3290,
+            "y": 300,
+            "w": 95,
+            "h": 200
+          },
+          {
+            "type": "resin",
+            "x": 3880,
+            "y": 200,
+            "w": 470,
+            "h": 300
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "fire",
+            "x": 2020,
+            "y": 455,
+            "w": 150,
+            "h": 18
+          },
+          {
+            "kind": "acid",
+            "x": 3480,
+            "y": 455,
+            "w": 140,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "hive-incinerator",
+          "label": "Neutraliser cinq contacts au M240",
+          "kind": "incinerator-kills",
+          "count": 5
+        },
+        {
+          "id": "hive-deadline",
+          "label": "Conserver au moins 90 secondes sur la fenêtre d’évacuation",
+          "kind": "deadline-margin",
+          "seconds": 90
+        }
+      ],
+      "cinematicV91": {
+        "codename": "NEWT_RESCUE",
+        "beats": [
+          {
+            "id": "rescue-bracelet-ping",
+            "stepId": "tracker-lock",
+            "after": 4,
+            "effect": "ghost",
+            "caption": "DÉTECTEUR · signature personnelle intermittente"
+          },
+          {
+            "id": "rescue-cocoon-found",
+            "stepId": "recover",
+            "after": 2,
+            "effect": "reveal",
+            "caption": "RUCHE · cible de sauvetage localisée"
+          }
+        ],
+        "challenges": [
+          {
+            "id": "hive-newt-safe",
+            "label": "Extraire Newt avec au moins 75 % de condition",
+            "kind": "companion-safe",
+            "companionId": "newt-hive",
+            "value": 75
+          },
+          {
+            "id": "hive-newt-fast",
+            "label": "Libérer Newt avant 400 secondes",
+            "kind": "companion-fast",
+            "companionId": "newt-hive",
+            "seconds": 400
+          }
+        ],
+        "companions": [
+          {
+            "id": "newt-hive",
+            "name": "Newt",
+            "activationStep": "recover",
+            "x": 3308,
+            "y": 392,
+            "w": 34,
+            "h": 62,
+            "required": true,
+            "color": "#b99363",
+            "safeHealth": 75
+          }
+        ]
+      },
+      "operationsV92": {
+        "codename": "HIVE_RESCUE",
+        "doctrine": "RESCUE COLUMN",
+        "spacing": 150,
+        "roles": [
+          "RESCUE LEAD",
+          "POINT",
+          "FLAME",
+          "REAR GUARD"
+        ],
+        "trials": [
+          {
+            "id": "v92-rescue-newt",
+            "label": "Ramener Newt avec au moins 80 % de santé",
+            "kind": "newt-safe",
+            "value": 80
+          },
+          {
+            "id": "v92-rescue-events",
+            "label": "Survivre aux deux contre-attaques de la ruche",
+            "kind": "operation-events",
+            "count": 2
+          }
+        ],
+        "events": [
+          {
+            "id": "rescue-rear",
+            "stepId": "burn-through",
+            "after": 7,
+            "caption": "RUCHE · retour de signatures derrière la colonne de sauvetage.",
+            "wave": {
+              "count": 3,
+              "zoneId": "colony-utility"
+            }
+          },
+          {
+            "id": "rescue-queen-sign",
+            "stepId": "recover",
+            "after": 5,
+            "caption": "RUCHE · masse royale en déplacement à proximité.",
+            "effect": "hive-pulse"
+          }
+        ],
+        "caches": []
+      },
+      "continuityV93": {
+        "milestone": "Retour dans la ruche · Newt est récupérée avant la destruction du processeur.",
+        "focus": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "role": "civilian specialist",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "role": "colonist survivor",
+            "status": "rescued"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "active"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "role": "synthetic executive officer",
+            "status": "active"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "rescued"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "killed"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "killed"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "killed"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "killed"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "captured"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "killed"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "captured"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "killed"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "killed"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "killed"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "killed"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "killed"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 13,
+        "codename": "SOLO RETURN",
+        "location": "Atmosphere Processor Hive",
+        "transition": "Retour volontaire dans la ruche · vitesse, feu et localisation de Newt priment sur l’élimination totale.",
+        "signature": "rescue-run",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c13-p1",
+            "label": "Réentrée",
+            "tone": "determined",
+            "tactic": "stalk"
+          },
+          {
+            "id": "c13-p2",
+            "label": "Recherche",
+            "tone": "horror",
+            "tactic": "hunter"
+          },
+          {
+            "id": "c13-p3",
+            "label": "Récupération",
+            "tone": "protect",
+            "tactic": "pursuit"
+          },
+          {
+            "id": "c13-p4",
+            "label": "Vers la nurserie",
+            "tone": "escalation",
+            "tactic": "hive-pressure"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 13,
+        "focus": [
+          "Ellen Ripley",
+          "Rebecca “Newt” Jorden",
+          "Dwayne Hicks",
+          "Bishop"
+        ],
+        "embodied": [
+          "Ellen Ripley · protector",
+          "Dwayne Hicks · field-command",
+          "Bishop · synthetic-support"
+        ],
+        "virtual": [
+          "Rebecca “Newt” Jorden"
+        ],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 13,
+        "codename": "HIVE_RESCUE",
+        "location": "Atmosphere Processor Hive",
+        "stations": [
+          {
+            "id": "aliens86-v96-c13-station-1",
+            "phaseId": "c13-p1",
+            "label": "Résine d’entrée",
+            "action": "MARQUER LA ROUTE",
+            "effect": "scan",
+            "cue": "tracker",
+            "roleId": "ripley",
+            "propType": "resin"
+          },
+          {
+            "id": "aliens86-v96-c13-station-2",
+            "phaseId": "c13-p2",
+            "label": "Cocon repère",
+            "action": "RECROISER LE SIGNAL",
+            "effect": "archive",
+            "cue": "search",
+            "roleId": "ripley",
+            "propType": "cocoon"
+          },
+          {
+            "id": "aliens86-v96-c13-station-3",
+            "phaseId": "c13-p3",
+            "label": "Cocon profond",
+            "action": "SÉCURISER NEWT",
+            "effect": "companion",
+            "cue": "protect",
+            "roleId": "ripley",
+            "propType": "cocoon"
+          },
+          {
+            "id": "aliens86-v96-c13-station-4",
+            "phaseId": "c13-p4",
+            "label": "Résine de nurserie",
+            "action": "PRÉPARER LA SORTIE",
+            "effect": "secure",
+            "cue": "cover",
+            "roleId": "hicks",
+            "propType": "resin"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 14,
+      "id": "dlc-aliens86-14-queen-nest",
+      "name": "ALIENS — 14 · La Reine du nid",
+      "scene": "Chambre des œufs / Reine",
+      "templateId": "colony-multiroute",
+      "threat": 7,
+      "mainObjectives": [
+        {
+          "id": "nursery",
+          "label": "Pénétrer dans la nurserie",
+          "kind": "zone"
+        },
+        {
+          "id": "queen-first",
+          "label": "Repousser la Reine — phase I",
+          "kind": "queen-health"
+        },
+        {
+          "id": "queen-second",
+          "label": "Survivre à la contre-attaque — phase II",
+          "kind": "queen-health"
+        },
+        {
+          "id": "queen-break",
+          "label": "Mettre la Reine hors de combat et fuir le nid",
+          "kind": "queen-dead"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c14-archive-1",
+          "title": "Plan de nurserie"
+        },
+        {
+          "id": "aliens86-c14-archive-2",
+          "title": "Analyse de la Reine"
+        },
+        {
+          "id": "aliens86-c14-archive-3",
+          "title": "Rapport d’incendie de la ruche"
+        }
+      ],
+      "levelPass": {
+        "codename": "QUEEN_NEST",
+        "title": "Nurserie — confrontation avec la Reine",
+        "theme": "nursery",
+        "atmosphere": "royal-hive",
+        "props": [
+          {
+            "type": "egg",
+            "x": 640,
+            "y": 418,
+            "w": 62,
+            "h": 82
+          },
+          {
+            "type": "egg",
+            "x": 780,
+            "y": 418,
+            "w": 62,
+            "h": 82
+          },
+          {
+            "type": "egg",
+            "x": 920,
+            "y": 418,
+            "w": 62,
+            "h": 82
+          },
+          {
+            "type": "ovipositor",
+            "x": 1760,
+            "y": 235,
+            "w": 560,
+            "h": 265
+          },
+          {
+            "type": "resin",
+            "x": 2590,
+            "y": 170,
+            "w": 520,
+            "h": 330
+          },
+          {
+            "type": "egg-field",
+            "x": 3280,
+            "y": 390,
+            "w": 520,
+            "h": 110
+          },
+          {
+            "type": "resin",
+            "x": 3980,
+            "y": 190,
+            "w": 450,
+            "h": 310
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "acid",
+            "x": 3020,
+            "y": 455,
+            "w": 180,
+            "h": 18
+          },
+          {
+            "kind": "fire",
+            "x": 3770,
+            "y": 455,
+            "w": 150,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "queen-no-casualty",
+          "label": "Repousser la Reine sans perte",
+          "kind": "no-casualty"
+        },
+        {
+          "id": "queen-archives",
+          "label": "Récupérer les trois archives de la nurserie",
+          "kind": "archives",
+          "count": 3
+        }
+      ],
+      "cinematicV91": {
+        "codename": "ROYAL_NURSERY",
+        "beats": [
+          {
+            "id": "nursery-egg-field",
+            "stepId": "nursery",
+            "after": 5,
+            "effect": "hive-pulse",
+            "caption": "NURSERIE · champ d’œufs en activité"
+          },
+          {
+            "id": "nursery-queen-roar",
+            "stepId": "queen-first",
+            "after": 2,
+            "effect": "shake",
+            "caption": "REINE · comportement de défense du nid"
+          }
+        ],
+        "challenges": [
+          {
+            "id": "nursery-fire-discipline",
+            "label": "Limiter les tirs personnels à 180",
+            "kind": "shots-max",
+            "value": 180
+          },
+          {
+            "id": "nursery-hazards",
+            "label": "Subir au maximum deux incidents environnementaux",
+            "kind": "hazard-hits-max",
+            "value": 2
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "QUEEN_NURSERY",
+        "doctrine": "ROYAL DISENGAGEMENT",
+        "spacing": 170,
+        "roles": [
+          "RESCUE LEAD",
+          "POINT",
+          "FLAME",
+          "REAR GUARD"
+        ],
+        "trials": [
+          {
+            "id": "v92-queen-pressure",
+            "label": "Maintenir le pic de tension sous 95 %",
+            "kind": "tension-max",
+            "value": 0.95
+          },
+          {
+            "id": "v92-queen-intact",
+            "label": "Repousser la Reine avec l’escouade intacte",
+            "kind": "squad-intact"
+          }
+        ],
+        "events": [
+          {
+            "id": "nursery-guard",
+            "stepId": "queen-first",
+            "after": 8,
+            "caption": "NURSERIE · Warriors convergent vers la chambre royale.",
+            "wave": {
+              "count": 3,
+              "zoneId": "colony-utility"
+            }
+          }
+        ],
+        "caches": []
+      },
+      "continuityV93": {
+        "milestone": "Nurserie · la Reine est repoussée mais survit à la confrontation.",
+        "focus": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "role": "civilian specialist",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "role": "colonist survivor",
+            "status": "protected"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "active"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "role": "synthetic executive officer",
+            "status": "active"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "active"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "active"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "protected"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "active"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "killed"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "killed"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "killed"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "killed"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "captured"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "killed"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "captured"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "killed"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "killed"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "killed"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "killed"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "killed"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 14,
+        "codename": "EGG CHAMBER",
+        "location": "Queen Nursery",
+        "transition": "La nurserie révèle le centre reproducteur · la Reine doit être repoussée, pas tuée.",
+        "signature": "queen-retreat",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c14-p1",
+            "label": "Nurserie",
+            "tone": "horror",
+            "tactic": "stalk"
+          },
+          {
+            "id": "c14-p2",
+            "label": "Contact royal",
+            "tone": "boss",
+            "tactic": "queen-guard"
+          },
+          {
+            "id": "c14-p3",
+            "label": "Rupture",
+            "tone": "boss",
+            "tactic": "queen-rage"
+          },
+          {
+            "id": "c14-p4",
+            "label": "Évacuation",
+            "tone": "escape",
+            "tactic": "pursuit"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 14,
+        "focus": [
+          "Ellen Ripley",
+          "Rebecca “Newt” Jorden",
+          "Dwayne Hicks",
+          "Bishop"
+        ],
+        "embodied": [
+          "Ellen Ripley · protector",
+          "Dwayne Hicks · field-command",
+          "Bishop · synthetic-support"
+        ],
+        "virtual": [
+          "Rebecca “Newt” Jorden"
+        ],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 14,
+        "codename": "QUEEN_NEST",
+        "location": "Queen Nursery",
+        "stations": [
+          {
+            "id": "aliens86-v96-c14-station-1",
+            "phaseId": "c14-p1",
+            "label": "Premier œuf",
+            "action": "OBSERVER SANS APPROCHER",
+            "effect": "scan",
+            "cue": "observe",
+            "roleId": "ripley",
+            "propType": "egg"
+          },
+          {
+            "id": "aliens86-v96-c14-station-2",
+            "phaseId": "c14-p2",
+            "label": "Ovipositeur",
+            "action": "IDENTIFIER LE CŒUR DU NID",
+            "effect": "scan",
+            "cue": "tracker",
+            "roleId": "bishop",
+            "propType": "ovipositor"
+          },
+          {
+            "id": "aliens86-v96-c14-station-3",
+            "phaseId": "c14-p3",
+            "label": "Résine royale",
+            "action": "MARQUER LE COULOIR",
+            "effect": "secure",
+            "cue": "cover",
+            "roleId": "hicks",
+            "propType": "resin"
+          },
+          {
+            "id": "aliens86-v96-c14-station-4",
+            "phaseId": "c14-p4",
+            "label": "Résine de sortie",
+            "action": "COUVRIR LA FUITE",
+            "effect": "command",
+            "cue": "command",
+            "roleId": "ripley",
+            "propType": "resin"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 15,
+      "id": "dlc-aliens86-15-extraction",
+      "name": "ALIENS — 15 · Dernière navette",
+      "scene": "Plate-forme / extraction sous compte à rebours",
+      "templateId": "planet-exterior",
+      "threat": 6,
+      "mainObjectives": [
+        {
+          "id": "pad",
+          "label": "Rejoindre la plate-forme avant la destruction du processeur",
+          "kind": "zone"
+        },
+        {
+          "id": "last-hold",
+          "label": "Tenir jusqu’à l’arrivée du dropship",
+          "kind": "survive"
+        },
+        {
+          "id": "board",
+          "label": "Monter dans le UD-4L",
+          "kind": "vehicle"
+        },
+        {
+          "id": "escape",
+          "label": "Quitter la zone d’explosion",
+          "kind": "vehicle-x"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c15-archive-1",
+          "title": "Compte à rebours processeur"
+        },
+        {
+          "id": "aliens86-c15-archive-2",
+          "title": "Journal de plate-forme"
+        },
+        {
+          "id": "aliens86-c15-archive-3",
+          "title": "Télémétrie d’extraction"
+        }
+      ],
+      "levelPass": {
+        "codename": "LAST_DROPSHIP",
+        "title": "Dernière navette — évacuation du processeur",
+        "theme": "lv426",
+        "atmosphere": "nuclear-storm",
+        "props": [
+          {
+            "type": "processor",
+            "x": 420,
+            "y": 90,
+            "w": 330,
+            "h": 400
+          },
+          {
+            "type": "alarm-tower",
+            "x": 1170,
+            "y": 220,
+            "w": 120,
+            "h": 280
+          },
+          {
+            "type": "landing-light",
+            "x": 1900,
+            "y": 430,
+            "w": 80,
+            "h": 70
+          },
+          {
+            "type": "landing-light",
+            "x": 2420,
+            "y": 430,
+            "w": 80,
+            "h": 70
+          },
+          {
+            "type": "console",
+            "x": 3050,
+            "y": 385,
+            "w": 220,
+            "h": 115,
+            "label": "T-MINUS"
+          },
+          {
+            "type": "dropship",
+            "x": 3660,
+            "y": 300,
+            "w": 650,
+            "h": 200,
+            "label": "UD-4L"
+          },
+          {
+            "type": "blast-wave",
+            "x": 4540,
+            "y": 230,
+            "w": 320,
+            "h": 270
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "fire",
+            "x": 1410,
+            "y": 455,
+            "w": 160,
+            "h": 18
+          },
+          {
+            "kind": "electrical",
+            "x": 3150,
+            "y": 455,
+            "w": 100,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "evac-margin",
+          "label": "Décoller avec au moins 55 secondes restantes",
+          "kind": "deadline-margin",
+          "seconds": 55
+        },
+        {
+          "id": "evac-hull",
+          "label": "Quitter LV-426 avec au moins 60 % de coque",
+          "kind": "vehicle-hull",
+          "ratio": 0.6
+        }
+      ],
+      "cinematicV91": {
+        "codename": "NUCLEAR_ESCAPE",
+        "beats": [
+          {
+            "id": "evac-nuclear-pulse",
+            "stepId": "last-hold",
+            "after": 4,
+            "effect": "shake",
+            "caption": "PROCESSEUR · onde de rupture structurelle"
+          },
+          {
+            "id": "evac-bishop-signal",
+            "stepId": "board",
+            "after": 2,
+            "effect": "alarm",
+            "caption": "UD-4L · verrouillage de la rampe d’embarquement"
+          }
+        ],
+        "challenges": [
+          {
+            "id": "evac-health",
+            "label": "Décoller avec au moins 40 % de santé",
+            "kind": "health-min",
+            "value": 0.4
+          },
+          {
+            "id": "evac-hazards",
+            "label": "Subir au maximum un incident environnemental",
+            "kind": "hazard-hits-max",
+            "value": 1
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "LAST_LIFT",
+        "doctrine": "EMERGENCY EXTRACTION",
+        "spacing": 260,
+        "roles": [
+          "DRIVER",
+          "GUNNER",
+          "COMMAND",
+          "SUPPORT"
+        ],
+        "trials": [
+          {
+            "id": "v92-evac-separation",
+            "label": "Limiter la séparation à 15 secondes",
+            "kind": "separated-max",
+            "seconds": 15
+          },
+          {
+            "id": "v92-evac-events",
+            "label": "Encaisser les deux dernières pressions sans rompre",
+            "kind": "operation-events",
+            "count": 2
+          }
+        ],
+        "events": [
+          {
+            "id": "evac-last-wave",
+            "stepId": "last-hold",
+            "after": 7,
+            "caption": "EVAC · dernière concentration de contacts sur la plate-forme.",
+            "wave": {
+              "count": 4,
+              "zoneId": "planet-evac"
+            }
+          },
+          {
+            "id": "evac-blast",
+            "stepId": "escape",
+            "after": 4,
+            "caption": "PROCÉDURE D’URGENCE · onde de choc en approche.",
+            "effect": "shake"
+          }
+        ],
+        "caches": []
+      },
+      "continuityV93": {
+        "milestone": "Dernière navette · les survivants quittent LV-426.",
+        "focus": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "role": "civilian specialist",
+            "status": "evacuated"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "injured"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "role": "colonist survivor",
+            "status": "evacuated"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "role": "synthetic executive officer",
+            "status": "evacuated"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "evacuated"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "injured"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "evacuated"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "evacuated"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "killed"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "killed"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "killed"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "killed"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "captured"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "killed"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "captured"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "killed"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "killed"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "killed"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "killed"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "killed"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 15,
+        "codename": "FINAL DESCENT",
+        "location": "LV-426 Evacuation Route",
+        "transition": "Le processeur entre dans sa phase terminale · chaque détour réduit la marge d’évacuation.",
+        "signature": "timed-evac",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c15-p1",
+            "label": "Sortie ruche",
+            "tone": "escape",
+            "tactic": "pursuit"
+          },
+          {
+            "id": "c15-p2",
+            "label": "Tempête",
+            "tone": "storm",
+            "tactic": "rush"
+          },
+          {
+            "id": "c15-p3",
+            "label": "Plate-forme",
+            "tone": "hold",
+            "tactic": "alert"
+          },
+          {
+            "id": "c15-p4",
+            "label": "Extraction",
+            "tone": "launch",
+            "tactic": "pursuit"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 15,
+        "focus": [
+          "Ellen Ripley",
+          "Dwayne Hicks",
+          "Rebecca “Newt” Jorden",
+          "Bishop"
+        ],
+        "embodied": [
+          "Ellen Ripley · protector",
+          "Dwayne Hicks · field-command",
+          "Bishop · synthetic-support"
+        ],
+        "virtual": [
+          "Rebecca “Newt” Jorden"
+        ],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 15,
+        "codename": "LAST_DROPSHIP",
+        "location": "LV-426 Evacuation Route",
+        "stations": [
+          {
+            "id": "aliens86-v96-c15-station-1",
+            "phaseId": "c15-p1",
+            "label": "Processeur critique",
+            "action": "LIRE LA FENÊTRE",
+            "effect": "scan",
+            "cue": "tracker",
+            "roleId": "bishop",
+            "propType": "processor"
+          },
+          {
+            "id": "aliens86-v96-c15-station-2",
+            "phaseId": "c15-p2",
+            "label": "Tour d’alarme",
+            "action": "SYNCHRONISER LE COMPTE À REBOURS",
+            "effect": "command",
+            "cue": "command",
+            "roleId": "hicks",
+            "propType": "alarm-tower"
+          },
+          {
+            "id": "aliens86-v96-c15-station-3",
+            "phaseId": "c15-p3",
+            "label": "Console T-Minus",
+            "action": "VALIDER LA MARGE",
+            "effect": "inspect",
+            "cue": "work",
+            "roleId": "bishop",
+            "propType": "console"
+          },
+          {
+            "id": "aliens86-v96-c15-station-4",
+            "phaseId": "c15-p4",
+            "label": "UD-4L",
+            "action": "PRÉPARER LE DÉCOLLAGE",
+            "effect": "vehicle",
+            "cue": "vehicle",
+            "roleId": "ferro",
+            "propType": "dropship"
+          }
+        ]
+      }
+    },
+    {
+      "chapter": 16,
+      "id": "dlc-aliens86-16-power-loader",
+      "name": "ALIENS — 16 · Power Loader contre la Reine",
+      "scene": "Sulaco / baie d’appontage",
+      "templateId": "ship-interior-vertical",
+      "threat": 8,
+      "mainObjectives": [
+        {
+          "id": "hangar",
+          "label": "Rejoindre la baie d’appontage",
+          "kind": "zone"
+        },
+        {
+          "id": "loader",
+          "label": "Monter dans le P-5000 Power Loader",
+          "kind": "loader"
+        },
+        {
+          "id": "loader-phase-one",
+          "label": "Affronter la Reine au Power Loader — phase I",
+          "kind": "queen-health"
+        },
+        {
+          "id": "loader-phase-two",
+          "label": "Affronter la Reine au Power Loader — phase II",
+          "kind": "queen-health"
+        },
+        {
+          "id": "airlock",
+          "label": "Neutraliser la Reine avec le Power Loader",
+          "kind": "queen-dead"
+        },
+        {
+          "id": "survivors",
+          "label": "Rejoindre le sas avec les survivants",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c16-archive-1",
+          "title": "Journal de baie Sulaco"
+        },
+        {
+          "id": "aliens86-c16-archive-2",
+          "title": "Diagnostic P-5000"
+        },
+        {
+          "id": "aliens86-c16-archive-3",
+          "title": "Rapport final Acheron"
+        }
+      ],
+      "levelPass": {
+        "codename": "SULACO_HANGAR",
+        "title": "Sulaco — P-5000 contre la Reine",
+        "theme": "hangar",
+        "atmosphere": "hangar-emergency",
+        "props": [
+          {
+            "type": "cargo-stack",
+            "x": 560,
+            "y": 345,
+            "w": 360,
+            "h": 155
+          },
+          {
+            "type": "loader-rack",
+            "x": 1250,
+            "y": 285,
+            "w": 260,
+            "h": 215
+          },
+          {
+            "type": "warning",
+            "x": 1860,
+            "y": 440,
+            "w": 300,
+            "h": 60
+          },
+          {
+            "type": "cargo-stack",
+            "x": 2460,
+            "y": 345,
+            "w": 360,
+            "h": 155
+          },
+          {
+            "type": "airlock",
+            "x": 3280,
+            "y": 250,
+            "w": 360,
+            "h": 250,
+            "label": "OUTER AIRLOCK"
+          },
+          {
+            "type": "airlock-console",
+            "x": 3720,
+            "y": 365,
+            "w": 120,
+            "h": 135
+          },
+          {
+            "type": "hangar-door",
+            "x": 4150,
+            "y": 170,
+            "w": 700,
+            "h": 330
+          }
+        ],
+        "hazards": [
+          {
+            "kind": "electrical",
+            "x": 1940,
+            "y": 455,
+            "w": 115,
+            "h": 18
+          },
+          {
+            "kind": "steam",
+            "x": 2890,
+            "y": 455,
+            "w": 130,
+            "h": 18
+          }
+        ]
+      },
+      "optionalObjectivesV90": [
+        {
+          "id": "loader-damage",
+          "label": "Infliger au moins 500 dégâts avec le P-5000",
+          "kind": "loader-damage",
+          "value": 500
+        },
+        {
+          "id": "loader-perfect",
+          "label": "Terminer sans perdre plus de 35 % de coque du P-5000",
+          "kind": "vehicle-hull",
+          "ratio": 0.65
+        }
+      ],
+      "cinematicV91": {
+        "codename": "SULACO_AIRLOCK",
+        "beats": [
+          {
+            "id": "hangar-pressure-door",
+            "stepId": "hangar",
+            "after": 4,
+            "effect": "alarm",
+            "caption": "SULACO · portes hangar en verrouillage d’urgence"
+          },
+          {
+            "id": "airlock-warning-cycle",
+            "stepId": "airlock",
+            "after": 2,
+            "effect": "blackout",
+            "caption": "SULACO · contrôle du sas extérieur armé"
+          }
+        ],
+        "challenges": [
+          {
+            "id": "loader-combo-master",
+            "label": "Atteindre un combo P-5000 de trois frappes",
+            "kind": "loader-combo",
+            "value": 3
+          },
+          {
+            "id": "airlock-reaction",
+            "label": "Déclencher le sas dans les 18 secondes après disponibilité",
+            "kind": "airlock-response",
+            "seconds": 18
+          }
+        ],
+        "companions": []
+      },
+      "operationsV92": {
+        "codename": "SULACO_AIRLOCK",
+        "doctrine": "POWER LOADER DUEL",
+        "spacing": 180,
+        "roles": [
+          "LOADER",
+          "DISTRACTION",
+          "AIRLOCK",
+          "COVER"
+        ],
+        "trials": [
+          {
+            "id": "v92-loader-combo",
+            "label": "Placer au moins un combo P-5000 complet",
+            "kind": "loader-combo",
+            "value": 3
+          },
+          {
+            "id": "v92-airlock-discipline",
+            "label": "Déclencher le sas en moins de 12 secondes après disponibilité",
+            "kind": "airlock-response",
+            "seconds": 12
+          }
+        ],
+        "events": [
+          {
+            "id": "hangar-impact",
+            "stepId": "loader-phase-one",
+            "after": 7,
+            "caption": "SULACO · structure du hangar sous contrainte.",
+            "effect": "shake"
+          },
+          {
+            "id": "airlock-warning",
+            "stepId": "airlock",
+            "after": 3,
+            "caption": "SAS EXTÉRIEUR · cycle manuel requis.",
+            "effect": "alarm"
+          }
+        ],
+        "caches": []
+      },
+      "continuityV93": {
+        "milestone": "Sulaco · la Reine est expulsée et les survivants sécurisés.",
+        "focus": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "role": "civilian specialist",
+            "status": "survived"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "role": "colonist survivor",
+            "status": "survived"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "role": "corporal",
+            "status": "survived-injured"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "role": "synthetic executive officer",
+            "status": "critical-survivor"
+          }
+        ],
+        "castState": [
+          {
+            "id": "ripley",
+            "name": "Ellen Ripley",
+            "status": "survived"
+          },
+          {
+            "id": "hicks",
+            "name": "Dwayne Hicks",
+            "status": "survived-injured"
+          },
+          {
+            "id": "newt",
+            "name": "Rebecca “Newt” Jorden",
+            "status": "survived"
+          },
+          {
+            "id": "bishop",
+            "name": "Bishop",
+            "status": "critical-survivor"
+          },
+          {
+            "id": "hudson",
+            "name": "William Hudson",
+            "status": "killed"
+          },
+          {
+            "id": "vasquez",
+            "name": "Jenette Vasquez",
+            "status": "killed"
+          },
+          {
+            "id": "gorman",
+            "name": "Scott Gorman",
+            "status": "killed"
+          },
+          {
+            "id": "burke",
+            "name": "Carter Burke",
+            "status": "killed"
+          },
+          {
+            "id": "apone",
+            "name": "Al Apone",
+            "status": "captured"
+          },
+          {
+            "id": "drake",
+            "name": "Mark Drake",
+            "status": "killed"
+          },
+          {
+            "id": "dietrich",
+            "name": "Cynthia Dietrich",
+            "status": "captured"
+          },
+          {
+            "id": "ferro",
+            "name": "Colette Ferro",
+            "status": "killed"
+          },
+          {
+            "id": "spunkmeyer",
+            "name": "Daniel Spunkmeyer",
+            "status": "killed"
+          },
+          {
+            "id": "frost",
+            "name": "Frost",
+            "status": "killed"
+          },
+          {
+            "id": "crowe",
+            "name": "Crowe",
+            "status": "killed"
+          },
+          {
+            "id": "wierzbowski",
+            "name": "Wierzbowski",
+            "status": "killed"
+          }
+        ]
+      },
+      "setpieceV94": {
+        "chapter": 16,
+        "codename": "AIRLOCK",
+        "location": "USS Sulaco Hangar",
+        "transition": "Dernier contact à bord · Power Loader, Reine et sas forment une seule séquence mécanique.",
+        "signature": "loader-airlock",
+        "phaseCount": 4,
+        "phases": [
+          {
+            "id": "c16-p1",
+            "label": "Hangar silencieux",
+            "tone": "uncanny",
+            "tactic": "stalk"
+          },
+          {
+            "id": "c16-p2",
+            "label": "Retour de la Reine",
+            "tone": "boss",
+            "tactic": "queen-rage"
+          },
+          {
+            "id": "c16-p3",
+            "label": "Duel P-5000",
+            "tone": "boss",
+            "tactic": "loader-duel"
+          },
+          {
+            "id": "c16-p4",
+            "label": "Décompression",
+            "tone": "finale",
+            "tactic": "airlock"
+          }
+        ]
+      },
+      "castV95": {
+        "chapter": 16,
+        "focus": [
+          "Ellen Ripley",
+          "Rebecca “Newt” Jorden",
+          "Dwayne Hicks",
+          "Bishop"
+        ],
+        "embodied": [
+          "Ellen Ripley · protector",
+          "Dwayne Hicks · field-command",
+          "Bishop · synthetic-support"
+        ],
+        "virtual": [
+          "Rebecca “Newt” Jorden"
+        ],
+        "directions": 4
+      },
+      "roomsV96": {
+        "chapter": 16,
+        "codename": "SULACO_HANGAR",
+        "location": "USS Sulaco Hangar",
+        "stations": [
+          {
+            "id": "aliens86-v96-c16-station-1",
+            "phaseId": "c16-p1",
+            "label": "Cargo stack",
+            "action": "VÉRIFIER LES VOLUMES MORTS",
+            "effect": "scan",
+            "cue": "tracker",
+            "roleId": "hicks",
+            "propType": "cargo-stack"
+          },
+          {
+            "id": "aliens86-v96-c16-station-2",
+            "phaseId": "c16-p2",
+            "label": "Rack P-5000",
+            "action": "ARMER LE LOADER",
+            "effect": "vehicle",
+            "cue": "vehicle",
+            "roleId": "ripley",
+            "propType": "loader-rack"
+          },
+          {
+            "id": "aliens86-v96-c16-station-3",
+            "phaseId": "c16-p3",
+            "label": "Sas extérieur",
+            "action": "DÉGAGER L’AXE",
+            "effect": "secure",
+            "cue": "cover",
+            "roleId": "ripley",
+            "propType": "airlock"
+          },
+          {
+            "id": "aliens86-v96-c16-station-4",
+            "phaseId": "c16-p4",
+            "label": "Commande du sas",
+            "action": "PRÉPARER LA DÉPRESSURISATION",
+            "effect": "defer-airlock",
+            "cue": "work",
+            "roleId": "ripley",
+            "propType": "airlock-console"
+          }
+        ]
+      }
+    }
+  ],
+  "setpieceDirectorV94": {
+    "profiles": 16,
+    "phasesPerChapter": 4,
+    "totalPhases": 64,
+    "replaySafe": true,
+    "resumeDoesNotReplayVisitedWaves": true,
+    "presentation": "non-blocking in-engine chapter and stage cards",
+    "tactics": [
+      "calm",
+      "search",
+      "ghost",
+      "alert",
+      "convoy",
+      "stalk",
+      "ambush",
+      "escort",
+      "rush",
+      "pursuit",
+      "pincer",
+      "sentry",
+      "sentry-siege",
+      "facehugger-trap",
+      "ceiling-rush",
+      "hold",
+      "hunter",
+      "hive-pressure",
+      "queen-guard",
+      "queen-rage",
+      "loader-duel",
+      "airlock"
+    ]
+  },
+  "historicalCastDirectorV95": {
+    "schema": 95,
+    "projectionModel": "MIRE role projection on existing Tantalus physical actors; no borrowed film-character sprite identity",
+    "castProfiles": 16,
+    "chapters": 16,
+    "roleFocusEntries": 62,
+    "embodiedRoleEntries": 50,
+    "virtualRoleEntries": 12,
+    "stageDirections": 64,
+    "contextualBehaviors": [
+      "field-command",
+      "smartgun-assault",
+      "combat-technician",
+      "synthetic-support",
+      "corpsman",
+      "pilot",
+      "flight-crew",
+      "protector",
+      "rifleman",
+      "civilian-observer",
+      "noncombatant"
+    ],
+    "runtimeSupports": [
+      "cohesion",
+      "companion-guard",
+      "medical",
+      "technical",
+      "scan",
+      "vehicle",
+      "ammo",
+      "suppress"
+    ],
+    "replaySafe": true,
+    "resumeSafe": true,
+    "dialoguePolicy": "original/paraphrased MIRE text only; no film dialogue transcript"
+  },
+  "roomByRoomDirectorV96": {
+    "schema": 96,
+    "chapters": 16,
+    "physicalStations": 64,
+    "effects": [
+      "ammo",
+      "archive",
+      "command",
+      "companion",
+      "defer-airlock",
+      "inspect",
+      "medical",
+      "power",
+      "scan",
+      "secure",
+      "sentry-survey",
+      "technical",
+      "vehicle"
+    ],
+    "objectiveInflation": false,
+    "mainObjectiveBypass": false,
+    "sentryAutomaticReload": false,
+    "queenAirlockBypass": false,
+    "resumeSafe": true,
+    "singleUseStations": true,
+    "roleProjectionIntegration": true,
+    "description": "64 physical context stations anchored to existing v90 props and synchronized with the 64 v94 set-pieces."
+  }
+}

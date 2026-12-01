@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "validation": {
+    "ok": true,
+    "failures": [],
+    "counts": {
+      "nodes": 48,
+      "edges": 75,
+      "routes": 4,
+      "zones": 6,
+      "codexV92": 12,
+      "evidence": 12,
+      "shutters": 3,
+      "steamValves": 3,
+      "prisonerCommands": 3,
+      "stations": 10,
+      "inheritedSchema": 91
+    }
+  },
+  "evidenceRecovered": 12,
+  "codexUnlocked": 12,
+  "grade": "S+++",
+  "adaptation": {
+    "flareResistance": 0.41,
+    "shutterAggression": 1.01,
+    "steamTolerance": 0.24,
+    "feints": 1
+  },
+  "tacticalSystems": {
+    "shuttersUsed": 2,
+    "shuttersBreached": 1,
+    "steamPurges": 1,
+    "prisonerOrders": 3,
+    "maxTeamwork": 24
+  },
+  "masterArchive": {
+    "integratedEvidence": 44,
+    "perfect": true,
+    "checkpointReceipts": [
+      "wreckage",
+      "bishop",
+      "leadworks",
+      "company"
+    ]
+  },
+  "achievements": [
+    "v92-perfect-dossier",
+    "v92-two-team-doctrine",
+    "v92-no-one-left-in-the-corridor",
+    "v92-never-safe",
+    "v92-fiorina-complete"
+  ],
+  "inherited": {
+    "v89": 10,
+    "v90": 10,
+    "v91": 13
+  },
+  "resume": {
+    "restored": true,
+    "evidence": 12
+  }
+}

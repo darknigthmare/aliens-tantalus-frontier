@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "nodes": 72,
+  "edges": 119,
+  "routes": 4,
+  "sectors": 9,
+  "totalProps": 359,
+  "archetypes": 48,
+  "rules": 32,
+  "sectorAudit": [
+    {
+      "id": "hybrid-storm-yard",
+      "props": 40,
+      "families": 5,
+      "maxRepeat": 5,
+      "repeatRatio": 0.125,
+      "landmarks": 2
+    },
+    {
+      "id": "hybrid-eev-infirmary",
+      "props": 37,
+      "families": 6,
+      "maxRepeat": 3,
+      "repeatRatio": 0.081,
+      "landmarks": 2
+    },
+    {
+      "id": "hybrid-cellblock",
+      "props": 47,
+      "families": 6,
+      "maxRepeat": 5,
+      "repeatRatio": 0.106,
+      "landmarks": 2
+    },
+    {
+      "id": "hybrid-service-tunnels",
+      "props": 45,
+      "families": 5,
+      "maxRepeat": 4,
+      "repeatRatio": 0.089,
+      "landmarks": 2
+    },
+    {
+      "id": "hybrid-assembly-communications",
+      "props": 34,
+      "families": 5,
+      "maxRepeat": 4,
+      "repeatRatio": 0.118,
+      "landmarks": 2
+    },
+    {
+      "id": "hybrid-foundry-hall",
+      "props": 46,
+      "families": 6,
+      "maxRepeat": 4,
+      "repeatRatio": 0.087,
+      "landmarks": 2
+    },
+    {
+      "id": "hybrid-piston-mold",
+      "props": 37,
+      "families": 5,
+      "maxRepeat": 5,
+      "repeatRatio": 0.135,
+      "landmarks": 2
+    },
+    {
+      "id": "hybrid-furnace-patna",
+      "props": 45,
+      "families": 7,
+      "maxRepeat": 5,
+      "repeatRatio": 0.111,
+      "landmarks": 2
+    },
+    {
+      "id": "hybrid-final-platform",
+      "props": 28,
+      "families": 6,
+      "maxRepeat": 3,
+      "repeatRatio": 0.107,
+      "landmarks": 2
+    }
+  ]
+}

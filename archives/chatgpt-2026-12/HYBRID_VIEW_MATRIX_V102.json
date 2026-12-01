@@ -1,0 +1,2327 @@
+{
+  "schema": 1,
+  "version": "V102",
+  "viewModes": [
+    {
+      "id": "profile-2d",
+      "label": "PROFIL 2D",
+      "movement": "platform",
+      "camera": "side-tension",
+      "purpose": "Couloirs, outils, précision, furtivité, verticalité et final environnemental."
+    },
+    {
+      "id": "depth-25d",
+      "label": "PROFONDEUR 2.5D",
+      "movement": "depth-plane",
+      "camera": "wide-action",
+      "purpose": "Grandes salles, contournement, mêlées, attaques de meute, exploration en profondeur et poursuites."
+    }
+  ],
+  "rules": [
+    {
+      "id": "H01",
+      "rule": "La vue change uniquement à une couture architecturale lisible : porte, sas, angle de coursive, ascenseur ou seuil de salle."
+    },
+    {
+      "id": "H02",
+      "rule": "La 2D profil est la vue de tension et de précision ; elle reste prioritaire pour les couloirs étroits, conduits, outils, choix narratifs et boss environnementaux."
+    },
+    {
+      "id": "H03",
+      "rule": "La profondeur 2.5D est utilisée seulement si l’espace offre au moins deux possibilités tactiques de contournement ou de placement vertical à l’écran."
+    },
+    {
+      "id": "H04",
+      "rule": "Une même rencontre ne change jamais de vue au milieu d’un combo, d’un grapple, d’une cinématique ou d’une décompression."
+    },
+    {
+      "id": "H05",
+      "rule": "Chaque couture conserve la position horizontale, l’état du joueur, les ennemis, les projectiles, les blessures, les timers et la sauvegarde MIRE."
+    },
+    {
+      "id": "H06",
+      "rule": "En profondeur : gauche/droite = axe principal, haut/bas = profondeur, saut = esquive courte. Aucun bouton de changement de vue manuel n’est requis."
+    },
+    {
+      "id": "H07",
+      "rule": "En profil : les contrôles historiques du Metroidvania restent inchangés, y compris saut, échelles, nage libre et interactions."
+    },
+    {
+      "id": "H08",
+      "rule": "Les ennemis en profondeur doivent poursuivre sur X et Y, choisir une ligne d’approche et éviter de tous occuper exactement la même profondeur."
+    },
+    {
+      "id": "H09",
+      "rule": "Le tir en profondeur utilise la profondeur réelle du tireur ; une cible très éloignée sur l’axe Y ne peut pas être touchée par une balle purement horizontale."
+    },
+    {
+      "id": "H10",
+      "rule": "La perspective 2.5D applique un léger changement d’échelle visuelle entre arrière et avant, mais ne modifie jamais les PV, dégâts ou hitboxes sauvegardées."
+    },
+    {
+      "id": "H11",
+      "rule": "Les Facehuggers privilégient la coupure de profondeur ; les Warriors pressent/flanquent ; le Newborn utilise des charges larges mais le final reste en profil 2D."
+    },
+    {
+      "id": "H12",
+      "rule": "Les cuisines noyées gardent la nage verticale V93 au centre : la profondeur est utilisée uniquement dans les zones sèches d’approche/sortie."
+    },
+    {
+      "id": "H13",
+      "rule": "Le shaft du monte-charge reste en profil vertical afin de préserver échelles, hauteur, œufs et lecture des Facehuggers."
+    },
+    {
+      "id": "H14",
+      "rule": "Le Betty reste majoritairement en profil 2D car ses coursives serrées doivent renforcer la chasse du Newborn, pas devenir une arène."
+    },
+    {
+      "id": "H15",
+      "rule": "La baie finale reste intégralement en profil 2D : hublot, trois entailles, poignée et décompression exigent une lecture millimétrée."
+    },
+    {
+      "id": "H16",
+      "rule": "Toute salle convertie en profondeur doit rester terminable en clavier, manette et tactile, et retourner proprement en profil après sauvegarde/reprise."
+    }
+  ],
+  "chapters": [
+    {
+      "chapterId": "ar01-clone-eight",
+      "chapterIndex": 0,
+      "segments": [
+        {
+          "id": "ar102-01-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Réveil et observation chirurgicale",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-01-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Tests mnésiques",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-01-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Sortie du laboratoire",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar02-betty-docking",
+      "chapterIndex": 1,
+      "segments": [
+        {
+          "id": "ar102-02-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Baie d’arrimage ouverte",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-02-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Manœuvre cargo et équipage",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-02-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Sas militaire",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar03-host-cargo",
+      "chapterIndex": 2,
+      "segments": [
+        {
+          "id": "ar102-03-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Cryo-cargo étroit",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-03-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Zone de manutention",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-03-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Racks d’hôtes",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar04-containment",
+      "chapterIndex": 3,
+      "segments": [
+        {
+          "id": "ar102-04-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Galerie d’observation",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-04-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Cellules de confinement",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-04-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Sortie sécurité",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar05-acid-breach",
+      "chapterIndex": 4,
+      "segments": [
+        {
+          "id": "ar102-05-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Observation de cellule",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-05-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Rupture et meute",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-05-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Évacuation de confinement",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar06-collapse",
+      "chapterIndex": 5,
+      "segments": [
+        {
+          "id": "ar102-06-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Évacuation large",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-06-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Ponts brisés",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-06-3",
+          "segmentIndex": 2,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Coursive incendie",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar07-join-betty",
+      "chapterIndex": 6,
+      "segments": [
+        {
+          "id": "ar102-07-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Entrée gymnase",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-07-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Crossfire central",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-07-3",
+          "segmentIndex": 2,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Armurerie / ralliement",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar08-clone-lab",
+      "chapterIndex": 7,
+      "segments": [
+        {
+          "id": "ar102-08-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Galerie des clones",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-08-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Clone n°7",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-08-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Incinerator / décision",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar09-host-room",
+      "chapterIndex": 8,
+      "segments": [
+        {
+          "id": "ar102-09-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Salle médicale",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-09-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Libération de Purvis",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-09-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Sortie escortée",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar10-flooded-kitchen",
+      "chapterIndex": 9,
+      "segments": [
+        {
+          "id": "ar102-10-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Approche des cuisines",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-10-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "free-swim",
+          "purpose": "Nage verticale / apnée",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-10-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Sortie et regroupement",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar11-shaft",
+      "chapterIndex": 10,
+      "segments": [
+        {
+          "id": "ar102-11-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform-vertical",
+          "purpose": "Base du shaft",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-11-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform-vertical",
+          "purpose": "Montée œufs/Facehuggers",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-11-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform-vertical",
+          "purpose": "Monte-charge",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar12-betrayal",
+      "chapterIndex": 11,
+      "segments": [
+        {
+          "id": "ar102-12-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Coursive de confrontation",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-12-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Embuscade Wren",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-12-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Retrait vers FATHER",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar13-call",
+      "chapterIndex": 12,
+      "segments": [
+        {
+          "id": "ar102-13-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Chapelle technique",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-13-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "FATHER en trois étapes",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-13-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Navigation Auriga",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar14-purvis",
+      "chapterIndex": 13,
+      "segments": [
+        {
+          "id": "ar102-14-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Accès Betty",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-14-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Course avec Purvis",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-14-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Confrontation Wren",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar15-hive",
+      "chapterIndex": 14,
+      "segments": [
+        {
+          "id": "ar102-15-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Entrée résinée",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-15-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Ruche ouverte / meute",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-15-3",
+          "segmentIndex": 2,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Approche royale",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar16-queen-birth",
+      "chapterIndex": 15,
+      "segments": [
+        {
+          "id": "ar102-16-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Chambre royale",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-16-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Mutation / panique",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-16-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Sortie étroite",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar17-newborn",
+      "chapterIndex": 16,
+      "segments": [
+        {
+          "id": "ar102-17-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Chambre de naissance",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-17-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Zone ouverte Newborn",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-17-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Fuite de la ruche",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar18-run-to-betty",
+      "chapterIndex": 17,
+      "segments": [
+        {
+          "id": "ar102-18-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Poursuite large",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        },
+        {
+          "id": "ar102-18-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Pont cassé",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-18-3",
+          "segmentIndex": 2,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Rampe du Betty",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar19-newborn-aboard",
+      "chapterIndex": 18,
+      "segments": [
+        {
+          "id": "ar102-19-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Coursive Betty",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-19-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Compartiment équipage",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-19-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Approche baie finale",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    },
+    {
+      "chapterId": "ar20-airlock",
+      "chapterIndex": 19,
+      "segments": [
+        {
+          "id": "ar102-20-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform-precision",
+          "purpose": "Sas intérieur",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-20-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform-precision",
+          "purpose": "Poignée de maintien",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        },
+        {
+          "id": "ar102-20-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform-precision",
+          "purpose": "Hublot / décompression",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension"
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "chapterId": "ar01-clone-eight",
+      "segments": [
+        {
+          "id": "ar102-01-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Réveil et observation chirurgicale",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar01-clone-eight-runtime-room-1",
+          "roomName": "Salle de réveil 8",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-01-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Tests mnésiques",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar01-clone-eight-runtime-room-2",
+          "roomName": "Bloc d’extraction",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-01-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Sortie du laboratoire",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar01-clone-eight-runtime-room-3",
+          "roomName": "Observation génétique",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar01-clone-eight-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar01-clone-eight-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar02-betty-docking",
+      "segments": [
+        {
+          "id": "ar102-02-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Baie d’arrimage ouverte",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar02-betty-docking-runtime-room-1",
+          "roomName": "Sas Betty",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-02-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Manœuvre cargo et équipage",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar02-betty-docking-runtime-room-2",
+          "roomName": "Dock mercenaire",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-02-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Sas militaire",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar02-betty-docking-runtime-room-3",
+          "roomName": "Contrôle douanier",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar02-betty-docking-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar02-betty-docking-seam-b",
+          "x": 3360,
+          "type": "lift-or-bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar03-host-cargo",
+      "segments": [
+        {
+          "id": "ar102-03-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Cryo-cargo étroit",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar03-host-cargo-runtime-room-1",
+          "roomName": "Cryo-cargo",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-03-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Zone de manutention",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar03-host-cargo-runtime-room-2",
+          "roomName": "Convoyeur biomédical",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-03-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Racks d’hôtes",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar03-host-cargo-runtime-room-3",
+          "roomName": "Préparation des hôtes",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar03-host-cargo-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar03-host-cargo-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar04-containment",
+      "segments": [
+        {
+          "id": "ar102-04-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Galerie d’observation",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar04-containment-runtime-room-1",
+          "roomName": "Galerie des cellules",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-04-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Cellules de confinement",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar04-containment-runtime-room-2",
+          "roomName": "Poste de contrôle xéno",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-04-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Sortie sécurité",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar04-containment-runtime-room-3",
+          "roomName": "Passerelle d’observation",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar04-containment-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar04-containment-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar05-acid-breach",
+      "segments": [
+        {
+          "id": "ar102-05-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Observation de cellule",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar05-acid-breach-runtime-room-1",
+          "roomName": "Cellule triple",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-05-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Rupture et meute",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar05-acid-breach-runtime-room-2",
+          "roomName": "Plancher corrosif",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-05-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Évacuation de confinement",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar05-acid-breach-runtime-room-3",
+          "roomName": "Conduit de fuite",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar05-acid-breach-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar05-acid-breach-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar06-collapse",
+      "segments": [
+        {
+          "id": "ar102-06-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Évacuation large",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar06-collapse-runtime-room-1",
+          "roomName": "Coursive d’évacuation",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-06-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Ponts brisés",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar06-collapse-runtime-room-2",
+          "roomName": "Nœud sécurité",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-06-3",
+          "segmentIndex": 2,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Coursive incendie",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar06-collapse-runtime-room-3",
+          "roomName": "Pont des capsules",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar06-collapse-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar06-collapse-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar07-join-betty",
+      "segments": [
+        {
+          "id": "ar102-07-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Entrée gymnase",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar07-join-betty-runtime-room-1",
+          "roomName": "Gymnase",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-07-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Crossfire central",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar07-join-betty-runtime-room-2",
+          "roomName": "Armurerie auxiliaire",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-07-3",
+          "segmentIndex": 2,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Armurerie / ralliement",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar07-join-betty-runtime-room-3",
+          "roomName": "Jonction Betty",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar07-join-betty-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar07-join-betty-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar08-clone-lab",
+      "segments": [
+        {
+          "id": "ar102-08-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Galerie des clones",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar08-clone-lab-runtime-room-1",
+          "roomName": "Archives clonage",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-08-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Clone n°7",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar08-clone-lab-runtime-room-2",
+          "roomName": "Salle clones 1–6",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-08-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Incinerator / décision",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar08-clone-lab-runtime-room-3",
+          "roomName": "Cuve clone 7",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar08-clone-lab-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar08-clone-lab-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar09-host-room",
+      "segments": [
+        {
+          "id": "ar102-09-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Salle médicale",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar09-host-room-runtime-room-1",
+          "roomName": "Incubation A",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-09-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Libération de Purvis",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar09-host-room-runtime-room-2",
+          "roomName": "Incubation B",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-09-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Sortie escortée",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar09-host-room-runtime-room-3",
+          "roomName": "Salle Purvis",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar09-host-room-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar09-host-room-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar10-flooded-kitchen",
+      "segments": [
+        {
+          "id": "ar102-10-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Approche des cuisines",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar10-flooded-kitchen-runtime-room-1",
+          "roomName": "Cuisine supérieure",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-10-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "free-swim",
+          "purpose": "Nage verticale / apnée",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar10-flooded-kitchen-runtime-room-2",
+          "roomName": "Cuisine submergée",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-10-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Sortie et regroupement",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar10-flooded-kitchen-runtime-room-3",
+          "roomName": "Puits de sortie",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar10-flooded-kitchen-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar10-flooded-kitchen-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar11-shaft",
+      "segments": [
+        {
+          "id": "ar102-11-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform-vertical",
+          "purpose": "Base du shaft",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar11-shaft-runtime-room-1",
+          "roomName": "Monte-charge bas",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-11-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform-vertical",
+          "purpose": "Montée œufs/Facehuggers",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar11-shaft-runtime-room-2",
+          "roomName": "Nid d’œufs",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-11-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform-vertical",
+          "purpose": "Monte-charge",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar11-shaft-runtime-room-3",
+          "roomName": "Monte-charge haut",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar11-shaft-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar11-shaft-seam-b",
+          "x": 3360,
+          "type": "lift-or-bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar12-betrayal",
+      "segments": [
+        {
+          "id": "ar102-12-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Coursive de confrontation",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar12-betrayal-runtime-room-1",
+          "roomName": "Coursive technique",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-12-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Embuscade Wren",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar12-betrayal-runtime-room-2",
+          "roomName": "Verrou de Wren",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-12-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Retrait vers FATHER",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar12-betrayal-runtime-room-3",
+          "roomName": "Plateforme blessés",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar12-betrayal-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar12-betrayal-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar13-call",
+      "segments": [
+        {
+          "id": "ar102-13-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Chapelle technique",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar13-call-runtime-room-1",
+          "roomName": "Chapelle",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-13-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "FATHER en trois étapes",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar13-call-runtime-room-2",
+          "roomName": "Interface FATHER",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-13-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Navigation Auriga",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar13-call-runtime-room-3",
+          "roomName": "Relais navigation",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar13-call-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar13-call-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar14-purvis",
+      "segments": [
+        {
+          "id": "ar102-14-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Accès Betty",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar14-purvis-runtime-room-1",
+          "roomName": "Couloir du Betty",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-14-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Course avec Purvis",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar14-purvis-runtime-room-2",
+          "roomName": "Sas de verrouillage",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-14-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Confrontation Wren",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar14-purvis-runtime-room-3",
+          "roomName": "Accès Purvis",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar14-purvis-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar14-purvis-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar15-hive",
+      "segments": [
+        {
+          "id": "ar102-15-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Entrée résinée",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar15-hive-runtime-room-1",
+          "roomName": "Galerie résinée",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-15-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Ruche ouverte / meute",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar15-hive-runtime-room-2",
+          "roomName": "Nid central",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-15-3",
+          "segmentIndex": 2,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Approche royale",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar15-hive-runtime-room-3",
+          "roomName": "Puits de capture",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar15-hive-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar15-hive-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar16-queen-birth",
+      "segments": [
+        {
+          "id": "ar102-16-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Chambre royale",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar16-queen-birth-runtime-room-1",
+          "roomName": "Antichambre royale",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-16-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Mutation / panique",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar16-queen-birth-runtime-room-2",
+          "roomName": "Utérus de la Reine",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-16-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Sortie étroite",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar16-queen-birth-runtime-room-3",
+          "roomName": "Niche Gediman",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar16-queen-birth-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar16-queen-birth-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar17-newborn",
+      "segments": [
+        {
+          "id": "ar102-17-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Chambre de naissance",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar17-newborn-runtime-room-1",
+          "roomName": "Chambre du Newborn",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-17-2",
+          "segmentIndex": 1,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Zone ouverte Newborn",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar17-newborn-runtime-room-2",
+          "roomName": "Passage royal",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-17-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Fuite de la ruche",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar17-newborn-runtime-room-3",
+          "roomName": "Sortie du nid",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar17-newborn-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar17-newborn-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar18-run-to-betty",
+      "segments": [
+        {
+          "id": "ar102-18-1",
+          "segmentIndex": 0,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Poursuite large",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar18-run-to-betty-runtime-room-1",
+          "roomName": "Coursive en rupture",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        },
+        {
+          "id": "ar102-18-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Pont cassé",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar18-run-to-betty-runtime-room-2",
+          "roomName": "Dock principal",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-18-3",
+          "segmentIndex": 2,
+          "viewMode": "depth-25d",
+          "movement": "depth-plane",
+          "purpose": "Rampe du Betty",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "depth-aware",
+          "cameraPreset": "wide-action",
+          "roomId": "ar18-run-to-betty-runtime-room-3",
+          "roomName": "Rampe du Betty",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": {
+            "minOffset": -190,
+            "maxOffset": -20,
+            "centerOffset": -100
+          }
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar18-run-to-betty-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar18-run-to-betty-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar19-newborn-aboard",
+      "segments": [
+        {
+          "id": "ar102-19-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Coursive Betty",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar19-newborn-aboard-runtime-room-1",
+          "roomName": "Soute Betty",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-19-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Compartiment équipage",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar19-newborn-aboard-runtime-room-2",
+          "roomName": "Coursive équipage",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-19-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform",
+          "purpose": "Approche baie finale",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar19-newborn-aboard-runtime-room-3",
+          "roomName": "Accès observation",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar19-newborn-aboard-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar19-newborn-aboard-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    },
+    {
+      "chapterId": "ar20-airlock",
+      "segments": [
+        {
+          "id": "ar102-20-1",
+          "segmentIndex": 0,
+          "viewMode": "profile-2d",
+          "movement": "platform-precision",
+          "purpose": "Sas intérieur",
+          "transitionIn": "chapter-load",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar20-airlock-runtime-room-1",
+          "roomName": "Baie d’observation",
+          "x0": 80,
+          "x1": 1690,
+          "seamX": 80,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-20-2",
+          "segmentIndex": 1,
+          "viewMode": "profile-2d",
+          "movement": "platform-precision",
+          "purpose": "Poignée de maintien",
+          "transitionIn": "bulkhead-a",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar20-airlock-runtime-room-2",
+          "roomName": "Hublot externe",
+          "x0": 1690,
+          "x1": 3370,
+          "seamX": 1680,
+          "depthBand": null
+        },
+        {
+          "id": "ar102-20-3",
+          "segmentIndex": 2,
+          "viewMode": "profile-2d",
+          "movement": "platform-precision",
+          "purpose": "Hublot / décompression",
+          "transitionIn": "bulkhead-b",
+          "combatPolicy": "profile-native",
+          "cameraPreset": "side-tension",
+          "roomId": "ar20-airlock-runtime-room-3",
+          "roomName": "Poste de pilotage Betty",
+          "x0": 3370,
+          "x1": 5120,
+          "seamX": 3360,
+          "depthBand": null
+        }
+      ],
+      "seams": [
+        {
+          "id": "ar20-airlock-seam-a",
+          "x": 1680,
+          "type": "bulkhead",
+          "leftSegment": 0,
+          "rightSegment": 1,
+          "duration": 0.34
+        },
+        {
+          "id": "ar20-airlock-seam-b",
+          "x": 3360,
+          "type": "bulkhead",
+          "leftSegment": 1,
+          "rightSegment": 2,
+          "duration": 0.34
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "failures": [],
+    "counts": {
+      "tabs": 8,
+      "viewModes": 2,
+      "codexRules": 16,
+      "chapters": 20,
+      "segments": 60,
+      "depthSegments": 21,
+      "viewTransitions": 17
+    }
+  }
+}
