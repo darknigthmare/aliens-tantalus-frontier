@@ -59,8 +59,13 @@ export function getXenoTrialsPaintedPresentationV240(kind, id, variant = null) {
  * tied to real evasion/guard-break/guard/crouch rather than held UI buttons.
  */
 export function getXenoTrialsPaintedNativePoseV240(fighter, art, { spec, cue, phase = 'active', reducedMotion = false } = {}) {
+  return sampleXenoTrialsPaintedNativePoseV240(fighter, admitted(fighter, art), { spec, cue, phase, reducedMotion });
+}
+/** Shared renderer contract: only already-admitted drawings may be sampled. */
+export function sampleXenoTrialsPaintedNativePoseV240(fighter, frames, { spec, cue, phase = 'active', reducedMotion = false } = {}) {
   if (phase !== 'active' || reducedMotion || fighter?.hp <= 0 || fighter?.y !== 0) return null;
-  const frames = admitted(fighter, art), attack = fighter.attack;
+  if (!Array.isArray(frames)) return null;
+  const attack = fighter.attack;
   if (attack) {
     if (fighter.stun > 0 || !finite([attack.age, spec?.startup, spec?.active, spec?.recovery]) || attack.age < 0
       || attack.age >= spec.startup + spec.active + spec.recovery) return null;
