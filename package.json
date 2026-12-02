@@ -141,7 +141,8 @@
     "test:trials:v238": "node --test scripts/verify-xeno-trials-lab-v238.mjs scripts/verify-xeno-trials-team-finisher-v238.mjs scripts/verify-xeno-trials-character-routes-v238.mjs scripts/verify-xeno-trials-archive-v238.mjs scripts/verify-xeno-trials-runtime-v238.mjs scripts/verify-xeno-trials-ui-v238.mjs",
     "test:trials:v239": "node --test scripts/verify-xeno-trials-input-v239.mjs scripts/verify-xeno-trials-stage-links-v239.mjs scripts/verify-xeno-trials-assist-counterplay-v239.mjs scripts/verify-xeno-trials-transit-art-v239.mjs scripts/verify-xeno-trials-runtime-v239.mjs scripts/verify-xeno-trials-ui-v239.mjs",
     "test:trials:v240": "node --test scripts/verify-xeno-trials-painted-xeno-v240.mjs scripts/verify-xeno-trials-painted-synth-v240.mjs scripts/verify-xeno-trials-painted-research-v240.mjs scripts/verify-xeno-trials-painted-atlas-v240.mjs scripts/verify-xeno-trials-model-training-v240.mjs scripts/verify-xeno-trials-runtime-v240.mjs scripts/verify-xeno-trials-ui-v240.mjs",
-    "test:trials:v241": "node --test scripts/verify-xeno-trials-painted-xeno-v241.mjs scripts/verify-xeno-trials-painted-synth-v241.mjs scripts/verify-xeno-trials-painted-research-v241.mjs scripts/verify-xeno-trials-painted-atlas-v241.mjs scripts/verify-xeno-trials-runtime-v241.mjs"
+    "test:trials:v241": "node --test scripts/verify-xeno-trials-painted-xeno-v241.mjs scripts/verify-xeno-trials-painted-synth-v241.mjs scripts/verify-xeno-trials-painted-research-v241.mjs scripts/verify-xeno-trials-painted-atlas-v241.mjs scripts/verify-xeno-trials-runtime-v241.mjs",
+    "test:trials:v242": "node --test scripts/verify-xeno-trials-painted-xeno-v242.mjs scripts/verify-xeno-trials-painted-research-v242.mjs scripts/verify-xeno-trials-painted-synth-v242.mjs scripts/verify-xeno-trials-painted-humanoid-v242.mjs scripts/verify-xeno-trials-painted-atlas-v242.mjs scripts/verify-xeno-trials-runtime-v242.mjs"
   },
   "engines": {
     "node": ">=22"

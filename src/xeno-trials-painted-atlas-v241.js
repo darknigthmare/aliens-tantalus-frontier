@@ -18,12 +18,19 @@ const positiveRect = (rect, width, height) => Array.isArray(rect) && rect.length
  * The reference pins the existing neutral specimen and edition independently.
  */
 export function normalizeXenoTrialsPaintedFrameV241(entry) {
+  return normalizeXenoTrialsPaintedFrameContractV241(entry, {
+    revision: 241, prefix: '/assets/openai/xeno-trials-v241/', actions: ['low', 'anti-air'], passiveKinds: ['guard']
+  });
+}
+/** Shared measured-cell contract. Callers pin their own revision, asset root
+ * and native action kinds; historical V241 admission remains unchanged. */
+export function normalizeXenoTrialsPaintedFrameContractV241(entry, policy) {
   if (!entry || typeof entry !== 'object') return null;
   const rect = entry.sourceRect, bounds = entry.alphaBounds, reference = entry.referenceSource;
   const definition = XENO_TRIALS_FIGHTERS_V96.find(row => row.id === entry.fighterId);
-  const pose = entry.kind === 'pose' && ['low', 'anti-air'].includes(entry.action)
+  const pose = entry.kind === 'pose' && policy.actions.includes(entry.action)
     && ['windup', 'contact', 'recovery'].includes(entry.phase);
-  const passive = (presentations.has(entry.kind) || entry.kind === 'guard') && entry.action == null;
+  const passive = (presentations.has(entry.kind) || policy.passiveKinds.includes(entry.kind)) && entry.action == null;
   const extended = entry.groundExtensionPx !== undefined;
   const groundExtension = extended ? entry.groundExtensionPx : 3;
   // Two Runner keys retain a measured tail tip below the anatomical toe pivot.
@@ -43,10 +50,10 @@ export function normalizeXenoTrialsPaintedFrameV241(entry) {
     || entry.rootX < bounds[0] || entry.rootX > bounds[2]
     || entry.rootY < bounds[3] - groundExtension || entry.rootY > bounds[3] || entry.statureHeight <= 0
     || ![-1, 1].includes(entry.sourceFacing) || !digest(entry.sha256)
-    || !entry.path?.startsWith('/assets/openai/xeno-trials-v241/')
+    || !entry.path?.startsWith(policy.prefix)
     || typeof entry.id !== 'string' || typeof entry.fighterId !== 'string' || typeof entry.profileId !== 'string'
     || !definition || definition.profileId !== entry.profileId || (entry.variant ?? null) !== null || !pose && !passive
-    || entry.visualRevision !== 241 || entry.canonExact !== false
+    || entry.visualRevision !== policy.revision || entry.canonExact !== false
     || !reference || !reference.path?.startsWith('/assets/') || !digest(reference.sha256)
     || !Number.isInteger(reference.width) || !Number.isInteger(reference.height)
     || !positiveRect(reference.rect, reference.width, reference.height) || ![-1, 1].includes(reference.facing)) return null;

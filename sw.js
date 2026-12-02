@@ -1,6 +1,27 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-xeno-trials-native-sprite-expansion-v241';
+const CACHE = 'atf-v143-xeno-trials-reference-roster-sprites-v242';
 const SHELL = Object.freeze([
+  '/assets/openai/xeno-trials-v242/humanoid/darwin-cultist-presentations-guard-atlas-v242.png',
+  '/assets/openai/xeno-trials-v242/humanoid/engineer-biosuit-light-select-atlas-v242.png',
+  '/assets/openai/xeno-trials-v242/humanoid/guardian-presentations-guard-atlas-v242.png',
+  '/assets/openai/xeno-trials-v242/humanoid/wy-commando-presentations-guard-atlas-v242.png',
+  '/assets/openai/xeno-trials-v242/research/blight-light-atlas-v242.png',
+  '/assets/openai/xeno-trials-v242/research/gorilla-low-atlas-v242.png',
+  '/assets/openai/xeno-trials-v242/research/rhino-low-atlas-v242.png',
+  '/assets/openai/xeno-trials-v242/research/stalker-light-atlas-v242.png',
+  '/assets/openai/xeno-trials-v242/synth/synth-containment-presentation-guard.png',
+  '/assets/openai/xeno-trials-v242/synth/synth-detonator-presentation-guard.png',
+  '/assets/openai/xeno-trials-v242/synth/synth-incinerator-presentation-guard.png',
+  '/assets/openai/xeno-trials-v242/synth/working-joe-standard-presentation-guard.png',
+  '/assets/openai/xeno-trials-v242/xeno/boiler-presentations-guard-atlas-v242.png',
+  '/assets/openai/xeno-trials-v242/xeno/burster-low-select-atlas-v242.png',
+  '/assets/openai/xeno-trials-v242/xeno/chrysalis-low-select-atlas-v242.png',
+  '/assets/openai/xeno-trials-v242/xeno/smasher-low-select-atlas-v242.png',
+  '/src/xeno-trials-painted-atlas-v242.js',
+  '/src/xeno-trials-painted-xeno-v242.js',
+  '/src/xeno-trials-painted-research-v242.js',
+  '/src/xeno-trials-painted-synth-v242.js',
+  '/src/xeno-trials-painted-humanoid-v242.js',
   '/assets/openai/xeno-trials-v241/research/blight-combat-atlas-v241.png',
   '/assets/openai/xeno-trials-v241/research/neomorph-combat-atlas-v241.png',
   '/assets/openai/xeno-trials-v241/research/prowler-combat-atlas-v241.png',
