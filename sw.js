@@ -1,6 +1,28 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-xeno-trials-specimen-routes-sprites-v244';
+const CACHE = 'atf-v143-xeno-trials-reference-native-sprites-v245';
 const SHELL = Object.freeze([
+  '/assets/openai/xeno-trials-v245/humanoid/engineer-biosuit-anti-air-low-recovery-atlas-v245.png',
+  '/assets/openai/xeno-trials-v245/humanoid/guardian-light-low-contact-atlas-v245.png',
+  '/assets/openai/xeno-trials-v245/retries/gorilla-presentations-guard-v245.png',
+  '/assets/openai/xeno-trials-v245/retries/predalien-avpr-heavy-low-atlas-v245.png',
+  '/assets/openai/xeno-trials-v245/retries/scorched-anti-air-low-atlas-v245.png',
+  '/assets/openai/xeno-trials-v245/synth/synth-containment-heavy-low-recovery.png',
+  '/assets/openai/xeno-trials-v245/synth/synth-incinerator-anti-air-low-windup.png',
+  '/assets/openai/xeno-trials-v245/synth/working-joe-standard-anti-air-low-windup.png',
+  '/assets/openai/xeno-trials-v245/xeno/boiler-low-passive-atlas-v245.png',
+  '/assets/openai/xeno-trials-v245/xeno/razor-claws-anti-air-low-atlas-v245.png',
+  '/assets/openai/xeno-trials-v245/xeno/royal-guard-anti-air-low-atlas-v245.png',
+  '/assets/openai/xeno-trials-v245/xeno/six-heavy-low-windup-atlas-v245.png',
+  '/assets/openai/xeno-trials-v245/xeno/stalker-anti-air-victory-atlas-v245.png',
+
+  '/src/xeno-trials-painted-atlas-v245.js',
+  '/src/xeno-trials-painted-xeno-v245.js',
+  '/src/xeno-trials-painted-synth-v245.js',
+  '/src/xeno-trials-painted-humanoid-v245.js',
+  '/src/xeno-trials-painted-retries-v245.js',
+  '/src/xeno-trials-character-routes-v245.js',
+  '/src/xeno-trials-character-route-modes-v245.js',
+
   '/assets/openai/xeno-trials-v244/humanoid/engineer-biosuit-heavy-low-windup-atlas-v244.png',
   '/assets/openai/xeno-trials-v244/retries/grid-presentations-guard-v244.png',
   '/assets/openai/xeno-trials-v244/synth/synth-containment-anti-air-low-windup.png',

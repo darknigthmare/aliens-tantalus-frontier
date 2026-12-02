@@ -1,3 +1,4 @@
+import { XENO_TRIALS_SUCCESSORS_V245, XENO_TRIALS_NEW_INPUTS_V245 } from './audit-xeno-trials-v245.mjs';
 import { XENO_TRIALS_SUCCESSORS_V244, XENO_TRIALS_NEW_INPUTS_V244 } from './audit-xeno-trials-v244.mjs';
 import { XENO_TRIALS_SUCCESSORS_V243, XENO_TRIALS_NEW_INPUTS_V243 } from './audit-xeno-trials-v243.mjs';
 import { XENO_TRIALS_SUCCESSORS_V242, XENO_TRIALS_NEW_INPUTS_V242 } from './audit-xeno-trials-v242.mjs';
@@ -786,7 +787,8 @@ test('V178 resolves only exact MainM successors while every V177 witness stays h
     ...XENO_TRIALS_SUCCESSORS_V241, ...XENO_TRIALS_NEW_INPUTS_V241,
     ...XENO_TRIALS_SUCCESSORS_V242, ...XENO_TRIALS_NEW_INPUTS_V242,
     ...XENO_TRIALS_SUCCESSORS_V243, ...XENO_TRIALS_NEW_INPUTS_V243,
-    ...XENO_TRIALS_SUCCESSORS_V244, ...XENO_TRIALS_NEW_INPUTS_V244
+    ...XENO_TRIALS_SUCCESSORS_V244, ...XENO_TRIALS_NEW_INPUTS_V244,
+    ...XENO_TRIALS_SUCCESSORS_V245, ...XENO_TRIALS_NEW_INPUTS_V245
   };
   const introducedRuntimePaths = [
     'src/tactical-reload-v77.js', 'src/weapon-actions-v130.js',

@@ -1,4 +1,4 @@
-import { getXenoTrialsPaintedPresentationV244 as getXenoTrialsPaintedPresentationV240 } from './xeno-trials-painted-atlas-v244.js';
+import { getXenoTrialsPaintedPresentationV245 as getXenoTrialsPaintedPresentationV240 } from './xeno-trials-painted-atlas-v245.js';
 import { getXenoTrialsReferencedPresentationPlateV231 } from './xeno-trials-research-art-v231.js';
 // Painted presentation plates stay separate from procedural choreography and
 // ordinary attacks. Exact identity/variant lookup never borrows another body.
