@@ -1,14 +1,124 @@
 """Derive V019 admissions and evidence without rewriting historical bibles or art."""
 from copy import deepcopy
+import argparse
+from contextlib import redirect_stdout
 import hashlib
 import html
+import importlib.util
+import io
 import json
 from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / 'docs/covenant'
 sha = lambda raw: hashlib.sha256(raw).hexdigest()
 load = lambda name: json.loads((ROOT / name).read_text())
+
+
+def verify_history(version, tables_out=None):
+    """Rebuild an archived bible with its explicitly declared runtime fixture.
+
+    The historical generators remain unchanged. All their outputs and the
+    substituted 81-image runtime live in a disposable copied context; the real
+    97-image runtime is read only and is never replaced, even temporarily.
+    """
+    snapshot_path = 'docs/covenant/history/RUNTIME_V017.json'
+    snapshot = (ROOT / snapshot_path).read_bytes()
+    if sha(snapshot) != 'f43305542a68190d5f44b53305612e58664ddc556ee89e264735e5af9ec1046d':
+        raise ValueError('Historical runtime fixture differs from the frozen V017 snapshot')
+    historical = json.loads(snapshot)
+    runtime_path = 'dlc/covenant/sprites-v011.json'
+    current = load(runtime_path)
+    if (historical.get('release') != '0.17.0' or len(historical.get('assets', [])) != 81
+            or len(historical.get('cycles', [])) != 6):
+        raise ValueError('Expected the archived 81-image, six-cycle V017 runtime')
+    for field in ('assets', 'cycles'):
+        current_by_id = {row['id']: row for row in current[field]}
+        for row in historical[field]:
+            if current_by_id.get(row['id']) != row:
+                raise ValueError('Historical runtime binding changed: ' + row['id'])
+
+    frozen_documents = [f'docs/covenant/BIBLE_COVENANT_V{release}.{ext}'
+                        for release in ('017', '018') for ext in ('json', 'md', 'html')]
+    frozen_documents.append('docs/covenant/BIBLE_COVENANT_V017.xlsx')
+    frozen_builders = [f'scripts/build-covenant-bible-v{release}.py'
+                       for release in ('014', '016', '017', '018')]
+    protected = [runtime_path, snapshot_path, *frozen_documents, *frozen_builders]
+    original_hashes = {path: sha((ROOT / path).read_bytes()) for path in protected}
+    source_inputs = {}
+    compared = {}
+    try:
+        with TemporaryDirectory(prefix='covenant-history-') as directory:
+            context = Path(directory)
+
+            def copied(path):
+                source = ROOT / path
+                target = context / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, target)
+                source_inputs[path] = sha(source.read_bytes())
+                if sha(target.read_bytes()) != source_inputs[path]:
+                    raise ValueError('Historical input copy differs: ' + path)
+
+            # V017 reads and hashes every production PNG. V018 reads their
+            # manifests only; the workflow's separate alpha/original audits
+            # still verify its original PNGs directly in the current checkout.
+            for release in range(11, 18 if version == 'v017' else 19):
+                manifest_path = f'assets/openai/sprites/alien-covenant-v{release:03}/manifest.json'
+                copied(manifest_path)
+                if version == 'v017':
+                    for asset in load(manifest_path)['assets']:
+                        copied(asset['path'])
+            if version == 'v017':
+                for release in ('015', '016'):
+                    copied(f'docs/covenant/BIBLE_COVENANT_V{release}.json')
+                copied('modules/covenant/dlc/covenant/content.js')
+            else:
+                copied('docs/covenant/BIBLE_COVENANT_V017.json')
+            target_runtime = context / runtime_path
+            target_runtime.parent.mkdir(parents=True, exist_ok=True)
+            target_runtime.write_bytes(snapshot)
+            output = context / 'docs/covenant'
+            output.mkdir(parents=True, exist_ok=True)
+            if version == 'v017':
+                command = [sys.executable, '-B', str(ROOT / 'scripts/build-covenant-bible-v017.py'),
+                           '--root', str(context)]
+                if tables_out:
+                    command.extend(['--tables-out', str(tables_out.resolve())])
+                result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
+                if result.returncode:
+                    raise RuntimeError('Frozen V017 generator failed in historical context: ' + result.stderr)
+            else:
+                spec = importlib.util.spec_from_file_location('covenant_historical_v018',
+                    ROOT / 'scripts/build-covenant-bible-v018.py')
+                builder = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(builder)
+                builder.ROOT, builder.DOC = context, output
+                with redirect_stdout(io.StringIO()):
+                    builder.main()
+            for ext in ('json', 'md', 'html'):
+                path = f'docs/covenant/BIBLE_COVENANT_{version.upper()}.{ext}'
+                generated = (context / path).read_bytes()
+                archived = (ROOT / path).read_bytes()
+                if generated != archived:
+                    raise ValueError('Historical document is not byte reproducible: ' + path)
+                compared[path] = dict(sha256=sha(generated), bytes=len(generated))
+    finally:
+        for path, digest in {**original_hashes, **source_inputs}.items():
+            if sha((ROOT / path).read_bytes()) != digest:
+                raise ValueError('Historical verification changed a current source: ' + path)
+    print(json.dumps(dict(ok=True, verifiedHistory=version,
+        fixture='Isolated copied inputs with the pinned V017 81-image/six-cycle runtime snapshot; not a current V019 runtime rebuild.',
+        currentRuntimeImages=len(current['assets']), historicalRuntimeImages=81,
+        historicalRuntimeCycles=6, currentRuntimeUnchanged=True,
+        protectedCurrentHashes=original_hashes, comparedDocuments=compared), indent=2))
+
 
 def main():
     previous_path = 'docs/covenant/BIBLE_COVENANT_V018.json'
@@ -122,4 +232,15 @@ Les photographies de référence et les limites propres aux deux personnages res
     (DOC/'BIBLE_COVENANT_V019.html').write_text(page)
     print(json.dumps(dict(pngs=len(index),runtime=97,catalogue=58,cycles=8,phases=64,
                          bibleSha256=sha((DOC/'BIBLE_COVENANT_V019.json').read_bytes())),indent=2))
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--verify-history', choices=('v017', 'v018'),
+                        help='Verify frozen documents in an isolated historical runtime context')
+    parser.add_argument('--tables-out', type=Path, help='Optional V017 historical table export')
+    args = parser.parse_args()
+    if args.tables_out and args.verify_history != 'v017':
+        parser.error('--tables-out requires --verify-history v017')
+    if args.verify_history:
+        verify_history(args.verify_history, args.tables_out)
+    else:
+        main()

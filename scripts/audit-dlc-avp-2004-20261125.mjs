@@ -934,9 +934,21 @@ export function reviewedMainSharedSkillGuidance20261130(path, endpoint) {
 // certification. This terminal never admits its own bytes.
 export const BIBLES_CONTINUATION_BASELINE_20261202 = '9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4';
 export const BIBLES_CONTINUATION_SUCCESSORS_20261202 = Object.freeze({
+  ".github/workflows/alien-earth-dlc.yml": {
+    "previousSha256": "b1a7160bc72b7f27218a94960f7d39df627f4a3ef3c38c3ee03525ba0b9443ef",
+    "currentSha256": "3105693477871bd837c731cb57cd4a0138afce605fdf5cd92af9e5d22d2ba1f6"
+  },
+  ".github/workflows/covenant-v017-bible.yml": {
+    "previousSha256": "88d40071d8014f75836b0e2f6595dedfc948534d18818e2249e606aa0b06fdf5",
+    "currentSha256": "e03c8b34979c7b808fc3617e530e72f41c8a6e5a76df99dfa84bac8fc3c5c76e"
+  },
+  ".github/workflows/covenant-v018-architecture.yml": {
+    "previousSha256": "cbe320fab9e2f7c0bbf8f42e0c63d866d06e62ae20837d243ebd46f9914a63ba",
+    "currentSha256": "9e009e4078fdb2b5f32678b09df99ddb693c721f0415d7ec046b9d0c0c54b84e"
+  },
   "dlc/covenant/index.html": {
     "previousSha256": "e83c6f8b51068aca7f1d70de2cec95e1f36ec7566fb2e6dcab5beb46a46b4bfc",
-    "currentSha256": "83bbacdf4938b3418262ca006edef4dd393601ca2243cee14e878a3e33723694"
+    "currentSha256": "a272b418e9f80d14653ce34c332a751fdaab1afc314ea7b61fa7eb76f6a7c450"
   },
   "dlc/covenant/sprites-v011.json": {
     "previousSha256": "f43305542a68190d5f44b53305612e58664ddc556ee89e264735e5af9ec1046d",
@@ -1036,7 +1048,7 @@ export const BIBLES_CONTINUATION_SUCCESSORS_20261202 = Object.freeze({
   },
   "modules/covenant/dlc/covenant/sprite-art-v011.js": {
     "previousSha256": "80fccc4b6c4988800123234c5c3514cc5fa341074239d37c5c90de58374373e0",
-    "currentSha256": "06f6c60c0c699c64d7d04484809148b0675199b6b8cab5bf3199369445276e8f"
+    "currentSha256": "936ec3015cc6fc1e82700238ca708f77536a94910aaa77a190ad764b8765485d"
   },
   "modules/covenant/dlc/covenant/sprite-registry-v011.js": {
     "previousSha256": "09ddc45736eb20653eab50152773b06dde31e3b0da68e3baa615285ba793827c",
@@ -1044,7 +1056,7 @@ export const BIBLES_CONTINUATION_SUCCESSORS_20261202 = Object.freeze({
   },
   "modules/covenant/qa/sprite-v011.test.cjs": {
     "previousSha256": "efaeaffc716d695afa33d6569619d1237cf520279f73fdb97ff42b1c145e7d23",
-    "currentSha256": "d62c5bd21048ca457e20adacdb8f502a44ccb0049b275b5d970336ca26450775"
+    "currentSha256": "5abc4100e40240344cbfd2f80b88dc3ff3a9514651263f72f2f9e37e9b76e053"
   },
   "package.json": {
     "previousSha256": "0a5e968ed9dfd3b4caba9777648fd42812c181f000532fcdb9d74f7d8c479d2c",
@@ -1088,7 +1100,7 @@ export const BIBLES_CONTINUATION_SUCCESSORS_20261202 = Object.freeze({
   },
   "scripts/qa-covenant-v011.py": {
     "previousSha256": "3a5afb04008bbf33fbe50741c42abbe1f1b9c98d32c11dc9da8174ba75d7d29f",
-    "currentSha256": "454447ce712b64fa2ddcbe7bad9f15ab392abde7e5ef5e84a32c2d0aa473365d"
+    "currentSha256": "15c9b50131913756a651ba4dcedba03f1da3d7e72d9b61b4a2e49f52168058ef"
   },
   "scripts/river-of-pain-manifest.json": {
     "previousSha256": "7cf255a37d5d0ef3f78cd740eb2a49f61c60ff3fdfe530b8cd30a80592ee9670",
@@ -1141,6 +1153,18 @@ export const BIBLES_CONTINUATION_SUCCESSORS_20261202 = Object.freeze({
   "scripts/verify-player-appearance-v126.mjs": {
     "previousSha256": "5eae7584cc69bf96b3ac8f680fa3b96bc62e5ece1f8be3b3b0315fdec54b5ea1",
     "currentSha256": "720920e1980281d09533e098e5b6d24ffb3a36e2056b82861bf001ac7c1f01f4"
+  },
+  "scripts/verify-player-body-alignment-v142.mjs": {
+    "previousSha256": "4307b2a31a08acb73b8a809f81cda40a67097578dc96cdc38f2a697bf7625318",
+    "currentSha256": "ae929df4b3b9f1a9a7b2b0b8415cc772bc307435e21df74fa8340ccf704894f5"
+  },
+  "scripts/verify-player-climb-contacts-v139.mjs": {
+    "previousSha256": "b2ff2118867ee1072d02ea7586f23967e38a956e585bc16b90dea7e55607ccc4",
+    "currentSha256": "c637357d3c41fe37c72bef9a6f334c46d27ad9254dee976209759987c91cfa66"
+  },
+  "scripts/verify-player-modular-rig-v126.mjs": {
+    "previousSha256": "96d2fb0110dfdbd3444c4df582bf9bd389ac3533329a780cadd1c7e70528a883",
+    "currentSha256": "04723f60782c021ebff6f83e89f3ce7f5ed1023760076cc0aa32beeb53c20b6a"
   },
   "scripts/verify-public-release-v86.mjs": {
     "previousSha256": "7a6e92d38baed3a790793be8ae7cea923eb7fd7125c0878ba58a630243cb7f23",
@@ -1344,6 +1368,8 @@ export function avpHostRuntimeSources20261125(view) {
   const result = { ...view };
   for (const path of hostPaths()) {
     if (!Object.hasOwn(result, path)) continue;
+    const bibles = BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+    if (bibles && result[path] === bibles.currentSha256) continue;
     const { covenant, documents } = hostReceiptChains(path);
     const endpoints = new Set([covenant, documents].flatMap(chain => chain.length
       ? [chain[0].previousSha256, ...chain.map(receipt => receipt.currentSha256)] : []));
@@ -1358,7 +1384,10 @@ export function avpHostRuntimeSources20261125(view) {
       endpoints.add(continuation.previousSha256); endpoints.add(continuation.currentSha256);
     }
     const passe12 = TANTALUS_PASSE12_SUCCESSORS_20261128[path];
-    if (passe12 && result[path] === passe12.currentSha256) continue;
+    if (passe12 && result[path] === passe12.currentSha256) {
+      result[path] = reviewedMainSharedSkillGuidance20261130(path, passe12.currentSha256);
+      continue;
+    }
     assert.ok(endpoints.has(result[path]), 'Incorrect AVP host runtime view predecessor: ' + path);
     const mergedEndpoint = merge ? merge.currentSha256
       : (Object.hasOwn(AVP_COVENANT_SUCCESSORS_20261126, path)

@@ -630,6 +630,54 @@ test('Walter renders all eight supplied phases in both directions and keeps repe
   }
 });
 
+test('paused Walter and Upworth restore their observed movement after the player draw clears the compatibility alias', () => {
+  for (const key of ['walter', 'upworth']) {
+    const h = npcHarness(key);
+    h.draw(); h.step(); h.draw();
+    const observation = h.renderer.npcWalkObservationsV019.get(h.person.id);
+    assert.equal(observation.moving, true);
+    const frame = h.pngs().at(-1)[1].id;
+    const player = freeze({ x: 120, z: .5, y: 0, facing: 1, phase: 'walk' });
+    const before = JSON.stringify({ engine: h.engine, person: h.person, player });
+    for (let draw = 0; draw < 3; draw++) {
+      h.renderer.human(player, 'daniels', true);
+      assert.equal(h.renderer.npcWalkObservationV014, null);
+      assert.equal(h.renderer.npcWalkObservationsV019.get(h.person.id), observation);
+      h.draw(); // Same actor, simulation time, position and phase while paused.
+      assert.equal(h.renderer.npcWalkObservationV014, observation);
+      assert.equal(h.renderer.npcWalkObservationV014.moving, true);
+      assert.equal(h.pngs().at(-1)[1].id, frame);
+      assert.equal(JSON.stringify({ engine: h.engine, person: h.person, player }), before);
+    }
+  }
+});
+
+test('paused bridge redraws restore the alias for each exact actor without borrowing the other patrol observation', () => {
+  const { CovenantEngine } = require('../dlc/covenant/core.js');
+  const engine = new CovenantEngine(require('../dlc/covenant/content.js'));
+  engine.enter('bridge'); // Declared room fixture; displacement comes from native ticks.
+  const h = harness([], { manifest: bridgeWalkingManifest(), realEngine: engine });
+  h.renderer.W = 3000;
+  const people = ['ricks', 'oram'].map(key => engine.crew().find(person => person.id === key + '-bridge'));
+  const draw = person => h.renderer.human(person, engine.crewRole(person), person.phase === 'walk');
+  for (let tick = 0; tick < 7200; tick++) {
+    for (const person of people) draw(person);
+    if (people.every(person => h.renderer.npcWalkObservationsV019.get(person.id)?.moving)) break;
+    engine.tick(1 / 60, {});
+  }
+  const observations = people.map(person => h.renderer.npcWalkObservationsV019.get(person.id));
+  assert.ok(observations.every(observation => observation.moving));
+  const before = JSON.stringify(engine.state);
+  for (const index of [0, 1, 0, 1]) {
+    draw(people[index]); // No tick: the immediately preceding draw belongs to the other actor.
+    assert.equal(h.renderer.npcWalkObservationV014, observations[index]);
+    assert.equal(h.renderer.npcWalkObservationV014.actor, people[index]);
+    assert.equal(h.renderer.npcWalkObservationV014.moving, true);
+    assert.equal(h.renderer.npcWalkObservationsV019.get(people[1 - index].id), observations[1 - index]);
+    assert.equal(JSON.stringify(engine.state), before);
+  }
+});
+
 test('Walter walk intent alone, a blocked step and a nonwalking state never draw a walk PNG', () => {
   const h = npcHarness(); h.draw(); h.step(0); h.draw();
   assert.equal(h.pngs().length, 0);

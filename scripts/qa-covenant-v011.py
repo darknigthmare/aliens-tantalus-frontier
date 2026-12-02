@@ -24,6 +24,28 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 DLC_KEY = "atf.mire.covenant.v1"
+SHORE_CANVAS_TOLERANCE_PX = 1 / 1024
+
+
+def shore_rock_geometry_result(geometry):
+    """Compare only the measured shore prop, allowing subpixel Canvas rounding.
+
+    Canvas transforms can expose float32 rounding at the projected foot and
+    dimensions. A bound of 1/1024 pixel stays far below a visible displacement.
+    """
+    result = {"tolerancePx": SHORE_CANVAS_TOLERANCE_PX, "accepted": False,
+              "measuredErrorsPx": None}
+    if geometry is None:
+        return result
+    errors = {"foot": abs(geometry["foot"] - geometry["nativeFoot"]),
+              "widthExcess": max(0, geometry["width"] - geometry["limitWidth"]),
+              "heightExcess": max(0, geometry["height"] - geometry["limitHeight"])}
+    result["measuredErrorsPx"] = errors
+    result["accepted"] = (errors["foot"] <= SHORE_CANVAS_TOLERANCE_PX
+                          and 0 < geometry["width"] <= geometry["limitWidth"] + SHORE_CANVAS_TOLERANCE_PX
+                          and 0 < geometry["height"] <= geometry["limitHeight"] + SHORE_CANVAS_TOLERANCE_PX
+                          and geometry["solid"] is False)
+    return result
 
 
 @contextmanager
@@ -690,11 +712,17 @@ def main():
                       rendered["pure"] and rendered["drawn"])
                 if entry["id"] == "world-planet4-shore-rock":
                     geometry = rendered["geometry"]
+                    comparison = shore_rock_geometry_result(geometry)
                     check("The promoted shore rock keeps its foot on the native shore and fits its non-solid footprint",
-                          geometry is not None and abs(geometry["foot"] - geometry["nativeFoot"]) < 1e-6
-                          and 0 < geometry["width"] <= geometry["limitWidth"] + 1e-6
-                          and 0 < geometry["height"] <= geometry["limitHeight"] + 1e-6
-                          and geometry["solid"] is False, geometry)
+                          comparison["accepted"], {"geometry": geometry, **comparison})
+                    exact = {"width": 100, "height": 50, "foot": 500, "nativeFoot": 500,
+                             "limitWidth": 100, "limitHeight": 50, "solid": False}
+                    negative_cases = [{"field": field, "offsetPx": offset,
+                                       "comparison": shore_rock_geometry_result({**exact, field: exact[field] + offset})}
+                                      for field, offset in (("foot", .01), ("foot", -.01), ("width", .01), ("height", .01))]
+                    check("The shore geometry comparison rejects 0.01-pixel misalignment or footprint overflow",
+                          shore_rock_geometry_result(exact)["accepted"]
+                          and all(not case["comparison"]["accepted"] for case in negative_cases), negative_cases)
                 receipt["preparedPropPoses"].append({**entry, **prepared, "geometry": rendered["geometry"]})
                 capture(fixture_page, "fixture-" + entry["id"], "Prepared exact prop instance; not a gameplay-reached room")
             fixture_context.close()
@@ -711,17 +739,32 @@ def main():
                 partial_page.goto(base + "/dlc/covenant/?qa=1", wait_until="load")
                 partial_page.wait_for_function("!!window.__COVENANT_QA__")
                 key = cycle.get("key", "daniels-work")
-                prepared = key in ("daniels", "daniels-eva", "upworth")
                 npc = cycle.get("consumer") == "npc"
+                prepared = key in ("daniels", "daniels-eva") or npc and key != "walter"
                 actor_id = cycle["actors"][0] if npc else None
                 if key in ("daniels-work", "walter"):
                     partial_page.locator("#begin").click()
                 elif key == "david-young":
                     partial_page.locator("#prologueFront").click()
                 else:
-                    room = {"daniels": "landing", "daniels-eva": "sailaccess", "upworth": "comms"}[key]
+                    # NPC cycles already carry their reviewed room and exact
+                    # actor scope. Their fixtures remain native patrols, never
+                    # player movement or a fabricated actor/clock trajectory.
+                    room = cycle["rooms"][0] if npc else {"daniels": "landing", "daniels-eva": "sailaccess"}[key]
                     partial_page.evaluate("""room=>{const q=__COVENANT_QA__;
                         q.go(room,true);q.engine.state.weapon=false;q.resume();}""", room)
+                if npc and key in ("ricks", "oram"):
+                    # The native bridge spans beyond the starting viewport.
+                    # Reach the scoped patrol with real camera-follow controls
+                    # before measuring its independently blocked PNG cycle.
+                    partial_page.keyboard.down("ArrowRight")
+                    try:
+                        partial_page.wait_for_function("""id=>{
+                          const q=__COVENANT_QA__,a=q.engine.state.crew[id],p=q.renderer.project(a.x,a.z);
+                          return p.x>80&&p.x<q.renderer.W-80;
+                        }""", arg=actor_id)
+                    finally:
+                        partial_page.keyboard.up("ArrowRight")
                 before = observation(partial_page)
                 before_npc = partial_page.evaluate("id=>__COVENANT_QA__.engine.state.crew[id].x", actor_id) if npc else None
                 if not npc:
@@ -743,9 +786,12 @@ def main():
                     and not partial_errors and not status["ready"])
                 check("One unavailable phase keeps the entire cycle procedural during real movement: " + key,
                       complete_fallback, {"blockedPhase": missing_phase, "expectedPNGFailure": True,
-                      "gameplayStateInjected": prepared, "nativeNpcPatrol": npc, "pageErrors": partial_errors})
+                      "gameplayStateInjected": prepared, "nativeNpcPatrol": npc,
+                      "actorId": actor_id, "declaredRooms": cycle["rooms"],
+                      "cameraReachedByKeyboard": npc and key in ("ricks", "oram"), "pageErrors": partial_errors})
                 receipt["incompleteWalkCycles"].append({"id": cycle["id"], "blockedPhase": missing_phase,
-                    "room": before["room"], "gameplayStateInjected": prepared, "nativeNpcPatrol": npc, "passed": complete_fallback})
+                    "room": before["room"], "actorId": actor_id,
+                    "gameplayStateInjected": prepared, "nativeNpcPatrol": npc, "passed": complete_fallback})
                 capture(partial_page, "fixture-incomplete-" + cycle["id"],
                         "One PNG deliberately blocked; no phase of that cycle is drawn")
                 partial_context.close()

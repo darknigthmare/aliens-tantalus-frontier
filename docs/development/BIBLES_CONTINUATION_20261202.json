@@ -180,12 +180,16 @@
       "limits": [
         "Photos de plateau sourcées ; détails hors cadre et vue opposée adaptés.",
         "Les recettes sont automatisées avec fixtures déclarées, pas une validation artistique humaine."
-      ]
+      ],
+      "newNodeTests": 5,
+      "geometryAndPreloadNodeTests": 28,
+      "coldCacheNativeChecks": 6
     },
     {
       "id": "tantalus-security",
       "feature": "Confinement du pont observé par CCTV et levée de tous les verrous, sauvegarde native, refus des portes occupées et maintien accès ascenseurs.",
-      "targetedNodeTests": 14
+      "targetedNodeTests": 14,
+      "sharedNpcAndSecurityRegressionTests": 67
     },
     {
       "id": "covenant",
@@ -195,7 +199,7 @@
       "cataloguePngs": 58,
       "cycles": 8,
       "phases": 64,
-      "targetedNodeTests": 55,
+      "targetedNodeTests": 57,
       "nativeChecks": 10,
       "remaining": [
         "Douze profils PNJ mobiles restent sans cycle de marche publié et intégré ; les trois profils sans consommateur mobile restent distincts.",
@@ -205,7 +209,14 @@
         "Documenter séparément tout état fermé du sas latéral ou ouvert de la grande porte avant de produire un autre état.",
         "Valider un consommateur existant, la projection, le passage, les collisions et les interactions avant une admission dans le rendu.",
         "Les trois états intermédiaires de l’iris du Juggernaut restent manquants ; les deux vues historiques sont conservées."
-      ]
+      ],
+      "nativePausedPatrolCases": 4,
+      "fullNativeChecks": 82,
+      "decodedRuntimePngs": 97,
+      "partialCycleFailureCases": 8,
+      "nativeReceiptSha256": "a803f7dc9a472ca72fbf95f86cf7b04d4fed5cf3e65a3f8474248e3edf7593ab",
+      "canvasGeometryTolerancePx": 0.0009765625,
+      "rejectedGeometryErrorPx": 0.01
     },
     {
       "id": "aliens-1986",
@@ -216,9 +227,9 @@
         "hicks-wounded"
       ],
       "cataloguePngs": 169,
-      "targetedNodeTests": 5,
+      "targetedNodeTests": 6,
       "historicalPresentationChecks": 350,
-      "nativeStateComparisons": 18,
+      "nativeStateComparisons": 24,
       "completeAnimationCyclesClosed": 0,
       "remaining": {
         "previouslyRejectedPosesNotRetried": [],
@@ -589,8 +600,34 @@
     }
   ],
   "combinedValidation": {
-    "state": "PENDING_FROZEN_COMBINED_CHECKS",
-    "historicalResultsTransferred": false
+    "state": "LOCAL_CURRENT_SCOPED_PASS_FINAL_BUILD_PENDING_REMOTE_CI",
+    "historicalResultsTransferred": false,
+    "originalFullRun": {
+      "uniqueTestFiles": 442,
+      "tests": 8438,
+      "pass": 8407,
+      "fail": 30,
+      "skipped": 1,
+      "scope": "Before the documented fixture-only corrections. This failed receipt is retained as failed."
+    },
+    "correctiveRechecks": {
+      "historicalHostFixtureTests": 38,
+      "wardrobeGeometryAndPreloadTests": 28,
+      "terminalRuntimeViewTests": 3,
+      "aliensRuntimeViewTargetedTests": 1,
+      "earthSparseCiInputTests": 1268,
+      "currentCombinedTests": 57,
+      "nativeCovenantChecks": 82
+    },
+    "build": {
+      "codeCommit": "87b83fc6db9a1942e1481792b7835a239e55d572",
+      "files": 3087,
+      "shell": 947,
+      "manifestSha256": "896aac394334237176f3358b92178eecf8e4464da3dea9426d2db0d6d631ee49",
+      "state": "PRE_PAUSED_OBSERVER_FIX_PASSED_REBUILD_PENDING"
+    },
+    "currentChecks": "Build/source/admission checks will be rerun after final source pins; remote full CI remains separate.",
+    "knownLocalFailuresRemaining": 0
   },
   "notes": [
     "14 nouveaux originaux ne sont pas 14 animations complètes.",

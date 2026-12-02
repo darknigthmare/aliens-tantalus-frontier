@@ -47,6 +47,10 @@ import { AVP_HOST_BASELINE_20261125 as baseline, AVP_HOST_SUCCESSORS_20261125 as
   TANTALUS_PASSE12_BASELINE_20261128 as passe12Baseline,
   TANTALUS_PASSE12_SUCCESSORS_20261128 as passe12Successors,
   MAIN_SHARED_SKILL_GUIDANCE_SUCCESSORS_20261130 as sharedGuideSuccessors,
+  BIBLES_CONTINUATION_BASELINE_20261202 as biblesBaseline,
+  BIBLES_CONTINUATION_SUCCESSORS_20261202 as biblesSuccessors,
+  reviewedBiblesContinuationDigest20261202 as advanceBibles,
+  verifyBiblesContinuation20261202 as verifyBibles,
   reviewedMainSharedSkillGuidance20261130 as advanceSharedGuide,
   reviewedTantalusPasse12Digest20261128 as advanceOnlyLatest } from './audit-dlc-avp-2004-20261125.mjs';
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
@@ -60,10 +64,152 @@ const readLive = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const guidePath = 'AGENTS.md';
 const guideSuffix = "\n<!-- BEGIN:codegraph-integration -->\n## CodeGraph (complément des autres skills)\n\nPour explorer des symboles, dépendances, chemins d'appel ou l'impact d'un changement,\nconsulter d'abord [le skill CodeGraph](.agents/skills/codegraph/SKILL.md)\nsi le CLI/MCP CodeGraph est **réellement disponible** et que le projet est indexé.\nUtiliser ensuite Spec Kit, Superpowers, les skills 3D et les autres outils du\ndépôt selon le besoin. Ne pas remplacer les tests et les validations par un\nrésultat de graphe. En l'absence de CodeGraph, employer les outils classiques.\n\nCodeGraph fonctionne **localement** : sa présence dans ce dépôt ne signifie\npas que le CLI ou le serveur MCP est installé sur la machine de l'agent.\n<!-- END:codegraph-integration -->\n";
-const beforeGuide = (path, digest) => sharedGuideSuccessors[path]?.currentSha256 === digest
-  ? sharedGuideSuccessors[path].previousSha256 : digest;
+// Only the seven existing historical host paths changed in the new bible lot.
+// Recover their exact 9ea42ab0 bytes before applying the older inverse edits.
+// No Git checkout/object database or new accepted predecessor is needed at test time.
+const biblesPublishedRecovery = {
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": [
+    [
+      0,
+      659018
+    ]
+  ],
+  "package.json": [
+    [
+      0,
+      26276
+    ],
+    "    \"test:dlc:blackout\": \"node --test scripts/verify-alien-blackout-admissions-20261125.mjs\"\n",
+    [
+      26604,
+      26713
+    ]
+  ],
+  "scripts/audit-native-qa-resources-v187.mjs": [
+    [
+      0,
+      1139
+    ],
+    [
+      1233,
+      4815
+    ],
+    "  return receipt.currentSha256;\n",
+    [
+      4895,
+      24465
+    ]
+  ],
+  "scripts/build-asset-filter.mjs": [
+    [
+      0,
+      2522
+    ],
+    [
+      2642,
+      2866
+    ],
+    [
+      3077,
+      24812
+    ],
+    [
+      25012,
+      33044
+    ]
+  ],
+  "scripts/verify-audit-v143.mjs": [
+    [
+      0,
+      20062
+    ],
+    "  assert.equal(h.api.CACHE, 'atf-v143-tantalus-arsenal-reines-voyage-combat-escouade-classes-suites-recit-rampant-20261129');\n",
+    [
+      20132,
+      47770
+    ]
+  ],
+  "scripts/verify-public-release-v86.mjs": [
+    [
+      0,
+      3547
+    ],
+    [
+      3702,
+      4844
+    ],
+    [
+      4966,
+      6211
+    ],
+    [
+      6361,
+      71163
+    ],
+    [
+      71455,
+      77948
+    ],
+    [
+      78098,
+      80851
+    ],
+    [
+      81049,
+      82420
+    ],
+    [
+      82681,
+      84837
+    ],
+    [
+      85160,
+      87123
+    ],
+    [
+      87190,
+      88379
+    ]
+  ],
+  "sw.js": [
+    [
+      0,
+      91
+    ],
+    "const CACHE = 'atf-v143-tantalus-arsenal-reines-voyage-combat-escouade-classes-suites-recit-rampant-20261129';\n",
+    [
+      146,
+      4650
+    ],
+    [
+      4689,
+      51802
+    ]
+  ]
+};
+function publishedBeforeBibles(path, current) {
+  const receipt = biblesSuccessors[path], edits = biblesPublishedRecovery[path];
+  assert.ok(receipt && Array.isArray(edits), 'Missing bible continuation inverse edits: ' + path);
+  assert.equal(sha(current), receipt.currentSha256, 'Unreviewed bible continuation source bytes: ' + path);
+  const published = Buffer.concat(edits.map(edit => {
+    if (typeof edit === 'string') return Buffer.from(edit);
+    assert.ok(Array.isArray(edit) && edit.length === 2 && Number.isSafeInteger(edit[0]) && Number.isSafeInteger(edit[1])
+      && edit[0] >= 0 && edit[0] < edit[1] && edit[1] <= current.length, 'Invalid bible continuation inverse edit: ' + path);
+    return current.subarray(edit[0], edit[1]);
+  }));
+  assert.equal(sha(published), receipt.previousSha256, 'Bible inverse edits must recover exact 9ea42ab0 bytes: ' + path);
+  return published;
+}
+const beforeBibles = (path, digest) => biblesSuccessors[path]?.currentSha256 === digest
+  ? biblesSuccessors[path].previousSha256 : digest;
+const beforeGuide = (path, digest) => {
+  const previous = beforeBibles(path, digest);
+  return sharedGuideSuccessors[path]?.currentSha256 === previous
+    ? sharedGuideSuccessors[path].previousSha256 : previous;
+};
 function readCurrent(path) {
-  const bytes = readLive(path);
+  const live = readLive(path);
+  const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, live) : live;
   if (path !== guidePath) return bytes;
   const receipt = sharedGuideSuccessors[path], tail = Buffer.from(guideSuffix);
   assert.equal(sha(bytes), receipt.currentSha256, 'Unreviewed shared skill guidance');
@@ -79,6 +225,7 @@ const runtimeViewPasse12 = view => Object.freeze(Object.fromEntries(Object.entri
   .map(([path,digest])=>[path,beforeGuide(path,digest)])));
 const currentGuideReader = reader => path => {
   const bytes = reader(path);
+  if (biblesSuccessors[path]?.previousSha256 === sha(bytes)) return readLive(path);
   return path===guidePath && sha(bytes)===sharedGuideSuccessors[path].previousSha256 ? readLive(path) : bytes;
 };
 const verifyPasse12 = (reader = readCurrent) => verifyLatest(currentGuideReader(reader));
@@ -1242,4 +1389,37 @@ test('main shared skill guidance preserves the exact passe12 predecessor and adm
   assert.equal(verifyLatest().successors,verifiedPaths.length);
   assert.throws(()=>verifyLatest(path=>path===guidePath?readCurrent(path):readLive(path)),/Unreviewed Tantalus passe 12 source bytes/);
   assert.throws(()=>verifyLatest(path=>path===guidePath?Buffer.concat([readLive(path),Buffer.from(' ')]):readLive(path)),/Unreviewed Tantalus passe 12 source bytes/);
+});
+
+
+// The historical tests above deliberately retain their old pins and refusal
+// cases. These tests cover the new terminal independently on real current bytes.
+test('bible continuation advances only exact main predecessors and cannot admit itself or a repeated endpoint', () => {
+  assert.equal(biblesBaseline, '9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4');
+  assert.ok(Object.isFrozen(biblesSuccessors));
+  assert.equal(Object.hasOwn(biblesSuccessors, audit), false);
+  assert.equal(Object.hasOwn(biblesSuccessors, 'scripts/verify-dlc-audit-succession.mjs'), false);
+  assert.equal(verifyBibles().successors, Object.keys(biblesSuccessors).length);
+  for (const [path, receipt] of Object.entries(biblesSuccessors)) {
+    assert.ok(Object.isFrozen(receipt));
+    assert.equal(advanceBibles(path, receipt.previousSha256), receipt.currentSha256, path);
+    assert.equal(sha(readLive(path)), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => advanceBibles(path, digest), /Broken current-main-to-bibles-continuation source chain/, path);
+    const altered = Buffer.concat([readLive(path), Buffer.from(' ')]);
+    assert.throws(() => verifyBibles(candidate => candidate === path ? altered : readLive(candidate)),
+      /Unreviewed bibles continuation source bytes/, path);
+  }
+});
+
+test('historical host reconstruction requires current bible bytes and refuses old or corrupted input bytes', () => {
+  assert.equal(Object.keys(biblesPublishedRecovery).length, 7);
+  for (const path of Object.keys(biblesPublishedRecovery)) {
+    const current = readLive(path), published = publishedBeforeBibles(path, current);
+    assert.equal(sha(published), biblesSuccessors[path].previousSha256, path);
+    for (const altered of [published, Buffer.concat([current, Buffer.from(' ')])])
+      assert.throws(() => publishedBeforeBibles(path, altered), /Unreviewed bible continuation source bytes/, path);
+    assert.throws(() => verifyLatest(candidate => candidate === path ? published : readLive(candidate)),
+      /Unreviewed (?:AVP host|Tantalus passe 12) source bytes/, path);
+  }
 });

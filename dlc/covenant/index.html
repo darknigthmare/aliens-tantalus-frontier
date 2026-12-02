@@ -2519,7 +2519,12 @@ globalThis.CovenantSpriteManifestV011={"schemaVersion":1,"release":"0.19.0","sou
       }
       const sameActor = previous?.actor === actor;
       if (sameActor && time === previous.time && actor.x === previous.x && actor.z === previous.z
-        && actor.phase === previous.phase) return previous.moving;
+        && actor.phase === previous.phase) {
+        // A paused frame can draw the player or another patrol first. Restore
+        // this actor's compatibility view from its unchanged keyed observation.
+        this.npcWalkObservationV014 = previous;
+        return previous.moving;
+      }
       const moving = actor.phase === 'walk' && sameActor && time > previous.time && time - previous.time <= .1
         && Math.hypot(actor.x - previous.x, (actor.z - previous.z) * 510) > .01;
       this.npcWalkObservationsV019.set(actor.id, { actor, time,

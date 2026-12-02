@@ -6,7 +6,9 @@ import { PLAYER_COSTUME_PARTS_V180, PLAYER_COSTUME_PART_ASSETS_V180,
   PLAYER_COSTUME_OUTFITS_V180, COSTUME_APPEARANCE_PRESETS_V180 } from '../src/player-costume-parts-v180.js';
 import { PLAYER_COSTUME_LEG_DEFINITIONS_V165 } from '../src/player-costume-parts-v165.js';
 import { createDefaultSave, migrateSave, applyCostume } from '../src/save.js';
-import { WEAPONS } from '../src/content.js';
+import { WEAPONS, WORLDS, CAMPAIGNS, ENEMIES } from '../src/content.js';
+import { GameEngine } from '../src/game-production-runtime.js';
+import { hostV136 } from './forge-native-host-v136.mjs';
 import { getCostumeV119, canEquipCostumeV119 } from '../src/franchise-costumes-v119.js';
 import { getPlayerAppearancePresetV129, normalizePlayerAppearanceV126 } from '../src/player-appearance-v126.js';
 import { renderCostumeArchiveCardV119 } from '../src/costume-ui-v119.js';
@@ -88,6 +90,53 @@ test('V180 archive application and save migration preserve the six selected cosm
 const assets=[...PLAYER_BODY_RIG_ASSETS_V125,...PLAYER_MODULAR_RIG_ASSETS_V126,
   ...PLAYER_TRANSIT_RIG_ASSETS_V128,...PLAYER_ACTION_PROP_ASSETS_V127,...PLAYER_COSTUME_PART_ASSETS_V180];
 const images=new Map(assets.map(asset=>[asset.imageKey,{src:asset.path,complete:true,naturalWidth:asset.sourceWidth,naturalHeight:asset.sourceHeight}]));
+
+test('V180 production deployment requests and retains selected native pages without an appearance UI warm-up', async () => {
+  const names=['addEventListener','removeEventListener','dispatchEvent','document','Image','requestAnimationFrame','cancelAnimationFrame','window','__ATF_GAME__'];
+  const previous=new Map(names.map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
+  const requests=[];let engine;
+  try {
+    for (const outfit of PLAYER_COSTUME_OUTFITS_V180) {
+      const host=hostV136();
+      globalThis.Image=class extends EventTarget {
+        complete=false;naturalWidth=0;naturalHeight=0;width=0;height=0;
+        set src(value) {
+          this._src=String(value);requests.push(this._src);
+          try {
+            const bytes=readFileSync(new URL('.'+this._src,root));
+            if(bytes.subarray(0,8).toString('hex')==='89504e470d0a1a0a') {
+              this.naturalWidth=this.width=bytes.readUInt32BE(16);this.naturalHeight=this.height=bytes.readUInt32BE(20);
+            }
+          } catch { /* Missing/unsupported real sources remain unavailable. */ }
+          this.complete=true;queueMicrotask(()=>this.dispatchEvent(new Event(this.naturalWidth?'load':'error')));
+        }
+        get src(){return this._src;}
+        async decode(){if(!this.naturalWidth)throw new Error('Unavailable real PNG: '+this.src);}
+      };
+      engine=new GameEngine(host.canvas,{onEvent(){}});
+      const requestStart=requests.length;
+      engine.start({world:WORLDS[0],campaign:CAMPAIGNS[0],weapon:WEAPONS[0],enemyCatalog:ENEMIES.slice(0,1),
+        equipment:[],crew:[],seed:426,playerAppearanceV126:{schema:126,slots:outfit.slots},playerCostumeIdV119:outfit.costumeId});
+      for(let step=0;step<4;step++)await Promise.resolve();
+      const selected=PLAYER_COSTUME_PART_ASSETS_V180.filter(asset=>asset.path.includes('/'+outfit.slug+'/'));
+      const collected=engine.collectPlayerWeaponAssetsV125();
+      for(const asset of selected) {
+        assert.ok(requests.slice(requestStart).includes(asset.path),'Production startup must request '+asset.path);
+        assert.ok(collected.some(row=>row.imageKey===asset.imageKey&&row.sha256===asset.sha256));
+        const image=engine.images.get(asset.imageKey);
+        assert.ok(image?.complete);assert.equal(image.naturalWidth,1254);assert.equal(image.naturalHeight,1254);
+      }
+      assert.deepEqual(engine.player.appearanceV126.slots,outfit.slots);
+      engine.stop();engine=null;
+    }
+  } finally {
+    engine?.stop();
+    for(const [name,descriptor] of previous) {
+      if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];
+    }
+  }
+});
+
 test('V180 both costumes render independent arms and seven lower pieces in fourteen real pose modes and both facings', () => {
   const weapon=WEAPONS.find(row=>row.id==='weapon-003-m4a3-service-pistol');
   for(const outfit of COSTUME_APPEARANCE_PRESETS_V180) for(const facing of [-1,1]) for(const mode of PLAYER_APPEARANCE_PREVIEW_MODES_V128) {

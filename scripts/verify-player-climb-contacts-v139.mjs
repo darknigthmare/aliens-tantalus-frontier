@@ -1,3 +1,4 @@
+import { PLAYER_COSTUME_PART_ASSETS_V180 } from '../src/player-costume-parts-v180.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openSync, readSync, closeSync } from 'node:fs';
@@ -20,7 +21,7 @@ import { createDefaultSave } from '../src/save.js';
 
 const assets = [...PLAYER_BODY_RIG_ASSETS_V125, ...PLAYER_MODULAR_RIG_ASSETS_V126,
   ...PLAYER_TRANSIT_RIG_ASSETS_V128, ...PLAYER_COLONIAL_RIG_ASSETS_V129, ...PLAYER_COLONIAL_RIG_ASSETS_V141,
-  ...PLAYER_COSTUME_PART_ASSETS_V165];
+  ...PLAYER_COSTUME_PART_ASSETS_V165, ...PLAYER_COSTUME_PART_ASSETS_V180];
 const clothingLegDefinitions = { ...PLAYER_COLONIAL_LEG_DEFINITIONS_V129, ...PLAYER_COSTUME_LEG_DEFINITIONS_V165 };
 const images = new Map(assets.map(asset => [asset.imageKey, {
   complete: true, naturalWidth: asset.sourceWidth, naturalHeight: asset.sourceHeight

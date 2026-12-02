@@ -41,6 +41,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            .ai-tools
             src
             scripts
             modules/alien-earth
