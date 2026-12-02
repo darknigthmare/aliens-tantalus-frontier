@@ -7,6 +7,7 @@ import { createXenoTrialsMatchV96, stepXenoTrialsMatchV96, XENO_TRIALS_STEP_V96 
 import { getXenoTrialsBodyGapV105 } from '../src/xeno-trials-geometry-v105.js';
 import { createXenoTrialsRuntimeV96 } from '../src/xeno-trials-runtime-v96.js';
 import { getXenoTrialsPresentationPlateV230 } from '../src/xeno-trials-presentation-art-v230.js';
+import { getXenoTrialsPaintedPresentationV243 } from '../src/xeno-trials-painted-atlas-v243.js';
 import { getXenoPresentationViewV97 } from '../src/xeno-trials-presentation-v97.js';
 import { advanceXenoTrialsOutroV155, skipXenoTrialsOutroV155 } from '../src/xeno-trials-sequences-v155.js';
 import { getXenoTrialsRenderMetricsV110 } from '../src/xeno-trials-scale-v110.js';
@@ -257,7 +258,13 @@ test('native contact KO pays once and freezes the exact winner pose clock across
     frame(90);
     const active = runtime.getState();
     assert.equal(drawn(active, scored.result.winner)?.presentationV230?.kind, 'win-final');
-    assert.equal(drawn(active, scored.result.winner)?.presentationV230?.mode, 'native-plate');
+    const winner = drawn(active, scored.result.winner);
+    const painted = getXenoTrialsPaintedPresentationV243('victory', 'mire-v209-six');
+    assert.equal(scored.result.winner, 'player');
+    assert.equal(winner?.presentationV230?.mode, 'painted-victory');
+    assert.equal(winner.presentationV230.platePath, painted.path);
+    assert.equal(winner.poseV240.path, painted.path);
+    assert.deepEqual(winner.poseV240.sourceRect, painted.sourceRect);
     runtime.pause(); frame(20);
     assert.equal(runtime.getState().outroV155.elapsedMs, active.outroV155.elapsedMs);
     assert.equal(runtime.skipSequence(), false);

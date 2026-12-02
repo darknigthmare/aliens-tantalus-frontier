@@ -90,7 +90,14 @@ test('the two registered neutral images resolve at authored stature and drive th
     close(collision.height, row.collisionHeight);
     assert.ok(collision.render.visibleWidth > collision.width);
   }
-  assert.equal(getXenoTrialsArtV96('mire-v210-scorched'), getXenoTrialsHistoricalResearchArtV210('mire-v210-scorched'));
+  const scorched = getXenoTrialsArtV96('mire-v210-scorched');
+  const historicalScorched = getXenoTrialsHistoricalResearchArtV210('mire-v210-scorched');
+  assert.equal(historicalScorched.path, '/assets/openai/xeno-trials-v210/research/specimen-plates.png');
+  assert.equal(scorched.neutralCorrectionV243, true);
+  assert.equal(scorched.path, '/assets/openai/xeno-trials-v243/retries/scorched-presentations-guard-v243.png');
+  assert.equal(scorched.profileId, historicalScorched.profileId);
+  assert.equal(scorched.bodyWidth, historicalScorched.bodyWidth);
+  assert.equal(scorched.bodyHeight, historicalScorched.bodyHeight);
 });
 
 function traceContext(calls) {

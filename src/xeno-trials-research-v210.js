@@ -1,4 +1,5 @@
 import { getXenoTrialsReferencedResearchArtV231, getXenoTrialsReferencedAssetsV231 } from './xeno-trials-research-art-v231.js';
+import { applyXenoTrialsReferencedResearchArtV243 } from './xeno-trials-referenced-research-v243.js';
 import { XENO_TRIALS_RESEARCH_V209, getXenoTrialsResearchEvaluationV209, getXenoTrialsResearchFighterV209,
   getXenoTrialsResearchArtV209, getXenoTrialsResearchAssetsV209 } from './xeno-trials-research-v209.js';
 import { XENO_TRIALS_RESEARCH_MEDIA_V210 } from './xeno-trials-research-media-v210.js';
@@ -130,7 +131,8 @@ export const XENO_TRIALS_RESEARCH_V210 = Object.freeze(XENO_TRIALS_RESEARCH_V209
 
 export const getXenoTrialsResearchFighterV210 = id => fighters.get(id) ?? getXenoTrialsResearchFighterV209(id);
 export const getXenoTrialsHistoricalResearchArtV210 = id => artById.get(id) ?? getXenoTrialsResearchArtV209(id);
-export const getXenoTrialsResearchArtV210 = id => getXenoTrialsReferencedResearchArtV231(id) ?? getXenoTrialsHistoricalResearchArtV210(id);
+export const getXenoTrialsResearchArtV210 = id => applyXenoTrialsReferencedResearchArtV243(id,
+  getXenoTrialsReferencedResearchArtV231(id) ?? getXenoTrialsHistoricalResearchArtV210(id));
 export const getXenoTrialsResearchAssetsV210 = () => [
   ...getXenoTrialsResearchAssetsV209(), ...XENO_TRIALS_RESEARCH_MEDIA_V210.map(asset => asset.path), ...getXenoTrialsReferencedAssetsV231(),
 ];

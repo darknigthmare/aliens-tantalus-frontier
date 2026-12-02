@@ -31,7 +31,8 @@ const recruitsById = new Map(approved.map(([dossierId, fighterId, modelKind, fac
   const art = getXenoTrialsResearchArtV210(fighterId);
   if (dossier?.kind !== 'duel' || dossier.fighterId !== fighterId || !fighter || !art?.path || art.profileId !== fighter.profileId)
     throw new Error(`MIRE recruit requires the admitted dossier and model: ${fighterId}`);
-  const [width, height] = sheetSizes.get(art.path) || [art.sourceWidth, art.sourceHeight];
+  const [width, height] = sheetSizes.get(art.path)
+    || [art.sourceTextureWidthV243 ?? art.sourceWidth, art.sourceTextureHeightV243 ?? art.sourceHeight];
   const preview = Object.freeze({ path: art.path, width, height, rect: art.sourceRectV209 || Object.freeze([0, 0, width, height]) });
   return [fighterId, Object.freeze({ fighterId, dossierId, fighter, dossier, art, modelKind, factionId, preview,
     label: label ?? fighter.label, labelEn: labelEn ?? fighter.label, authorization: 'mire-simulation' })];

@@ -69,10 +69,10 @@ test('each H/O move engages in the native simulation and whiffs beyond its reach
   }
 });
 
-test('procedural plate motion follows the native clock and supports reduced motion', () => {
+test('historical procedural plate motion follows the native clock without borrowing the corrected Scorched texture', () => {
   const [move] = XENO_TRIALS_RESEARCH_SIGNATURES_V210;
   const fighter = { id: move.fighterId, hp: 120, attack: { age: move.spec.startup / 2 } };
-  const art = getXenoTrialsArtV96(fighter.id);
+  const art = getXenoTrialsHistoricalResearchArtV210(fighter.id);
   const options = { spec: move.spec, moving: false, tick: 61 };
   const windup = getXenoTrialsResearchPoseV210(fighter, art, options);
   fighter.attack.age = move.spec.startup + move.spec.active / 2;
@@ -80,4 +80,5 @@ test('procedural plate motion follows the native clock and supports reduced moti
   assert.ok(windup.lean > 0 && active.lean < 0 && active.height < windup.height);
   assert.deepEqual(getXenoTrialsResearchPoseV210(fighter, art, options), active);
   assert.equal(getXenoTrialsResearchPoseV210(fighter, art, { ...options, reducedMotion: true }), null);
+  assert.equal(getXenoTrialsResearchPoseV210(fighter, getXenoTrialsArtV96(fighter.id), options), null);
 });

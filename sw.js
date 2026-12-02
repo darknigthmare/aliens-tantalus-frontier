@@ -1,6 +1,30 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-xeno-trials-reference-roster-sprites-v242';
+const CACHE = 'atf-v143-xeno-trials-native-training-sprites-v243';
 const SHELL = Object.freeze([
+  '/assets/openai/xeno-trials-v243/retries/big-chap-presentations-guard-v243.png',
+  '/assets/openai/xeno-trials-v243/retries/crusher-acm-presentations-low-v243.png',
+  '/assets/openai/xeno-trials-v243/retries/predalien-avpr-passive-v243.png',
+  '/assets/openai/xeno-trials-v243/retries/scorched-presentations-guard-v243.png',
+  '/assets/openai/xeno-trials-v243/retries/specimen-six-line-presentations-guard-v243.png',
+
+  '/assets/openai/xeno-trials-v243/humanoid/engineer-biosuit-presentations-guard-low-atlas-v243.png',
+  '/assets/openai/xeno-trials-v243/synth/synth-containment-light-low.png',
+  '/assets/openai/xeno-trials-v243/synth/synth-incinerator-light-low.png',
+  '/assets/openai/xeno-trials-v243/synth/working-joe-standard-light-low.png',
+  '/assets/openai/xeno-trials-v243/xeno/burster-anti-air-intro-atlas-v243.png',
+  '/assets/openai/xeno-trials-v243/xeno/chrysalis-anti-air-intro-atlas-v243.png',
+  '/assets/openai/xeno-trials-v243/xeno/rhino-presentations-guard-anti-air-atlas-v243.png',
+  '/assets/openai/xeno-trials-v243/xeno/smasher-anti-air-intro-atlas-v243.png',
+
+  '/src/xeno-trials-painted-atlas-v243.js',
+  '/src/xeno-trials-painted-xeno-v243.js',
+  '/src/xeno-trials-painted-synth-v243.js',
+  '/src/xeno-trials-painted-humanoid-v243.js',
+  '/src/xeno-trials-painted-retries-v243.js',
+  '/src/xeno-trials-referenced-research-v243.js',
+  '/src/xeno-trials-low-defense-training-v243.js',
+  '/src/xeno-trials-low-defense-training-ui-v243.js',
+
   '/assets/openai/xeno-trials-v242/humanoid/darwin-cultist-presentations-guard-atlas-v242.png',
   '/assets/openai/xeno-trials-v242/humanoid/engineer-biosuit-light-select-atlas-v242.png',
   '/assets/openai/xeno-trials-v242/humanoid/guardian-presentations-guard-atlas-v242.png',

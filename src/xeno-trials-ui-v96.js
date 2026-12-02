@@ -1,4 +1,4 @@
-import { completeXenoTrialsModelTrainingV240 } from './xeno-trials-progress-v96.js';
+import { completeXenoTrialsModelTrainingV240, completeXenoTrialsLowDefenseTrainingV243 } from './xeno-trials-progress-v96.js';
 import { buildXenoTrialsCoopConfigV236 as buildXenoTrialsCoopConfigV234, renderXenoTrialsCoopFormV236 as renderXenoTrialsCoopFormV234 } from './xeno-trials-coop-ui-v236.js';
 import { saveXenoTrialsCoopCheckpointV236, loadXenoTrialsCoopCheckpointV236,
   removeXenoTrialsCoopCheckpointV236 } from './xeno-trials-coop-checkpoint-v236.js';
@@ -8,8 +8,8 @@ import { renderXenoTrialsBindingsEditorV234, formatXenoTrialsKeyV234 } from './x
 import { loadXenoTrialsPadBindingsV235, saveXenoTrialsPadBindingsV235, resetXenoTrialsPadBindingsV235 } from './xeno-trials-pad-bindings-v235.js';
 import { renderXenoTrialsPadBindingsEditorV235, readXenoTrialsPadBindingsEditorV235, formatXenoTrialsPadControlV235 } from './xeno-trials-pad-bindings-ui-v235.js';
 import { renderXenoTrialsInvestigationsBoardV236 as renderXenoTrialsInvestigationsBoardV235 } from './xeno-trials-investigations-ui-v236.js';
-import { getXenoTrialsAdvancedTrainingConfigV240 as getXenoTrialsAdvancedTrainingConfigV234 } from './xeno-trials-model-training-v240.js';
-import { renderXenoTrialsAdvancedTrainingBoardV240 as renderXenoTrialsAdvancedTrainingBoardV234, readXenoTrialsAdvancedTrainingSelectionV240 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-model-training-ui-v240.js';
+import { getXenoTrialsAdvancedTrainingConfigV243 as getXenoTrialsAdvancedTrainingConfigV234 } from './xeno-trials-low-defense-training-v243.js';
+import { renderXenoTrialsAdvancedTrainingBoardV243 as renderXenoTrialsAdvancedTrainingBoardV234, readXenoTrialsAdvancedTrainingSelectionV243 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-low-defense-training-ui-v243.js';
 import { createXenoTrialsArchiveMapV234, loadXenoTrialsArchiveMapV234, saveXenoTrialsArchiveMapV234,
   selectXenoTrialsArchiveNodeV234, claimXenoTrialsArchiveFragmentV234, renderXenoTrialsArchiveMapV234 } from './xeno-trials-archive-map-v234.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_V238 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV238 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v238.js';
@@ -986,7 +986,8 @@ export class XenoTrialsUiV96 {
       || snapshot?.state !== 'complete' || !this.canCommit() || this.runtime?.getAdvancedTrainingCompletionV234()?.id !== id) return false;
     const completion = this.runtime.getAdvancedTrainingCompletionV234();
     const transaction = id === 'model-mastery' ? completeXenoTrialsModelTrainingV240(this.getProgress(), completion)
-      : completeXenoTrialsAdvancedTrainingV234(this.getProgress(), id);
+      : id === 'low-guard-punish' ? completeXenoTrialsLowDefenseTrainingV243(this.getProgress(), completion)
+        : completeXenoTrialsAdvancedTrainingV234(this.getProgress(), id);
     return transaction.applied ? this.commit(transaction, { pauseOnFailure: false }) : transaction.reason === 'already-complete';
   }
   openArchivesV234() {
