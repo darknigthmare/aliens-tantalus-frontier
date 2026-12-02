@@ -6,6 +6,20 @@ import { COVENANT_SOURCE_V011, COVENANT_PUBLIC_V011, COVENANT_ASSETS_V011,
   COVENANT_SOURCE_ONLY_ASSETS_V015, COVENANT_SOURCE_ONLY_PROVENANCE_V015 } from './build-covenant-v011.mjs';
 
 const SOURCE_FILES = new Set([
+  'scripts/covenant-historical-runtime-v019.mjs',
+  'docs/covenant/history/RUNTIME_V017.json',
+  'docs/covenant/history/sprite-art-v017.js.txt',
+  'docs/covenant/history/sprite-registry-v017.js.txt',
+  'docs/covenant/history/covenant-v017.html',
+  'docs/covenant/NPC_WALK_ADMISSIONS_V019.json',
+  'scripts/qa-covenant-npc-v019.py',
+  'scripts/build-covenant-bible-v019.py',
+  'docs/covenant/BIBLE_COVENANT_V019.json',
+  'docs/covenant/BIBLE_COVENANT_V019.md',
+  'docs/covenant/BIBLE_COVENANT_V019.html',
+  'docs/covenant/qa/v019/browser.json',
+  'docs/covenant/qa/v019/npc-bridge-normal.png',
+  'docs/covenant/qa/v019/npc-bridge-failed-phase.png',
   'scripts/covenant-local-recovery-20261126.mjs',
   'scripts/verify-covenant-local-recovery-20261126.mjs',
   'scripts/package-covenant-sprites-v017.py',
@@ -92,11 +106,13 @@ const SOURCE_ONLY_PNG_PATHS_V015 = new Set([
   'prop-console-covenant-bridge',
   'prop-console-lander-main'
 ].map(id => COVENANT_SOURCE_ONLY_ASSETS_V015 + '/' + id + '.png'));
+const PROMOTED_WALK_PNG_PATHS_V019 = new Set([...SOURCE_ONLY_PNG_PATHS_V015]
+  .filter(path => /\/(?:ricks|oram)-walk-0[1-8]\.png$/.test(path)));
 const cache = new Map();
 
 function admittedAssets(built) {
   const manifests = built ? [COVENANT_MANIFEST_V011]
-    : [...COVENANT_ASSET_ROOTS.map(base => base + '/manifest.json'), COVENANT_SOURCE_ONLY_PROVENANCE_V015];
+    : COVENANT_ASSET_ROOTS.map(base => base + '/manifest.json');
   const assets = new Set();
   for (const manifestPath of manifests) {
     const url = new URL('../' + manifestPath, import.meta.url);
@@ -135,10 +151,11 @@ export function publicCovenantPathAdmissionV011(path, { directory = false, built
   if (architecture !== null) return architecture;
   const recovered = covenantLocalRecoveryAdmission(path, { directory, built });
   if (recovered !== null) return recovered;
-  // Intercept the entire V015 tree before the host's general image policy.
-  // Its reviewed originals are archived in source; none may enter a built release.
-  if (path === COVENANT_SOURCE_ONLY_ASSETS_V015) return !built && directory;
+  // Only the explicit cumulative walk bindings are promoted by V019.
+  // Archived furniture, metadata and unknown paths remain excluded from builds.
+  if (path === COVENANT_SOURCE_ONLY_ASSETS_V015) return directory;
   if (path.startsWith(COVENANT_SOURCE_ONLY_ASSETS_V015 + '/')) {
+    if (built) return !directory && PROMOTED_WALK_PNG_PATHS_V019.has(path) && admittedAssets(true).has(path);
     return !built && !directory && (path === COVENANT_SOURCE_ONLY_PROVENANCE_V015
       || SOURCE_ONLY_PNG_PATHS_V015.has(path) && admittedAssets(false).has(path));
   }

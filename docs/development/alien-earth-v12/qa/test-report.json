@@ -159,5 +159,69 @@
     },
     "receiptBlob": "4c546a07298fb8ad911f749fc41f304d04a06080",
     "overlap": "Suite counts overlap; they are not added as independent test cases."
-  }
+  },
+  "continuation20261202": {
+    "date": "2026-12-02",
+    "sourceBaseCommit": "9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4",
+    "state": "SCOPED_VALIDATION_NOT_GLOBAL_CLOSURE",
+    "newImages": [
+      "morrow-idle",
+      "sylvia-idle",
+      "boy-idle"
+    ],
+    "moduleTests": {
+      "command": "node --test modules/alien-earth/v12/tests/*.test.mjs",
+      "tests": 1252,
+      "passed": 1252,
+      "failed": 0,
+      "skipped": 0,
+      "rasterTestsIncluded": 32,
+      "logSha256": "ca4fc918caa50c20eaa64e6dcccdef8de9d3957061ba4c185c746de58dee9698"
+    },
+    "integration": "15 passed and 1 terminal host-source hash awaiting shared release reconciliation; not marked globally passed",
+    "httpDlc": {
+      "passedChecks": 11,
+      "runOverallOk": false,
+      "declaredScope": "--skip-title: DLC only; no native host-menu roundtrip certification",
+      "allRasterImagesDecoded": 18,
+      "newHumanSlotsDrawn": [
+        "morrow",
+        "sylvia",
+        "boy"
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "portableFileStatus": "BLOCKED_BY_BROWSER_POLICY_ERR_BLOCKED_BY_ADMINISTRATOR",
+      "reportSha256": "363d23abdace926d3cc5efa8c784c5ac5c712193e544cc6ed54ae837b703ced1"
+    },
+    "priorityEncounters": {
+      "ok": true,
+      "checks": 2,
+      "rooms": [
+        "R01",
+        "R31"
+      ],
+      "fixtureDeclaration": "Production __EARTH_QA.loadRoom initializes R01 and R31 separately, setting preceding chapters complete only for scene access. Real keyboard movement and E then open native dialogue; no full campaign playthrough claimed. Morrow remains catalogue-only.",
+      "reportSha256": "772a4c50a078d75cdba7c5c50ea2620bab0ae3268055e8850112836cc640e59a"
+    },
+    "earlierAttempt": {
+      "passedChecks": 0,
+      "error": "Title/visibility fixture bytes differed. Kept as failed; direct diagnostic and subsequent unchanged-code retry preserved fixture bytes; initial cause not established."
+    },
+    "humanWorldAdmission": {
+      "sylvia-idle": "C01/R01 idle only",
+      "boy-idle": "C08/R31 idle only",
+      "morrow-idle": "catalogue only; campaign pistol prevents empty-hand sprite"
+    },
+    "screenExact": false,
+    "remainingHumanPNGCount": 16,
+    "build": {
+      "files": 43,
+      "modules": 23,
+      "images": 18,
+      "portableGenerated": true,
+      "portableFileBrowserVerified": false
+    }
+  },
+  "continuationNotice": "Earlier top-level CI/runtime receipts remain historical at their recorded commits; the 2026-12-02 continuation has only the separately scoped evidence in continuation20261202."
 }

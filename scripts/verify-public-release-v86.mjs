@@ -27,6 +27,7 @@ import { publicArbiterPathAdmissionV190, verifyArbiterImageAdmissionsV190 } from
 import { publicReleasePathAdmissionV163, verifyPublicAdmissionsV163 } from './public-release-admissions-v163.mjs';
 import { projectRecoveryPathAdmission20261116, verifyProjectRecoveryArchive20261116 } from './project-recovery-admission-20261116.mjs';
 import assert from 'node:assert/strict';
+import { publicChatgptArchiveAdmission20261202, chatgptArchiveFile20261202, reviewedChatgptArchive20261202 } from './public-chatgpt-archive-20261202.mjs';
 import { readdir, readFile, lstat } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -41,6 +42,7 @@ import { publicReleasePathAdmissionV121, verifyPublicAdmissionsV121 } from './pu
 import { publicReleasePathAdmissionV122, verifyPublicAdmissionsV122 } from './public-release-admissions-v122.mjs';
 import { publicReleasePathAdmissionV123, verifyPublicAdmissionsV123 } from './public-release-admissions-v123.mjs';
 import { publicCostumePathAdmissionV165, verifyPublicCostumeAdmissionsV165 } from './public-costume-admissions-v165.mjs';
+import { publicCostumePathAdmissionV180, verifyPublicCostumeAdmissionsV180 } from './public-costume-admissions-v180.mjs';
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
 import { publicXenoSpritePathAdmissionV188, verifyXenoSpriteAdmissionsV188 } from './public-xeno-sprite-admissions-v188.mjs';
 import { publicCampaignArtPathAdmissionV180, verifyCampaignArtAdmissionsV180 } from './public-campaign-art-admissions-v180.mjs';
@@ -58,6 +60,10 @@ const ROOT_FILES = new Set([
   'xeno-trials-v96.css', 'xeno-trials-fullscreen-v119.css', 'user-reference-library-v100.css', 'specimen-bench-v106.css'
 ]);
 const SCRIPT_FILES = new Set([
+  'verify-bibles-continuation-20261202.mjs',
+  'public-costume-admissions-v180.mjs',
+  'verify-costume-parts-v180.mjs',
+  'qa-costume-parts-v180.py',
   'public-xeno-sprite-admissions-v189.mjs',
   'audit-xeno-animation-audio-v189.mjs',
   'verify-xeno-animation-audio-audit-v189.mjs',
@@ -1300,6 +1306,11 @@ const AVP_PRODUCTION_SOURCE_FILES_20261126 = new Set([
 ]);
 
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
+  if (path === 'docs/development/BIBLES_CONTINUATION_20261202.json') return !directory && !built;
+  if (typeof path === 'string') {
+    const archiveAdmission = publicChatgptArchiveAdmission20261202(path, { directory, built });
+    if (archiveAdmission !== null) return archiveAdmission;
+  }
   if (AVP_PRODUCTION_SOURCE_DIRECTORIES_20261126.has(path)) return !built && directory;
   if (typeof path === 'string' && [...AVP_PRODUCTION_SOURCE_DIRECTORIES_20261126].some(root => path.startsWith(root + '/')))
     return !built && !directory && AVP_PRODUCTION_SOURCE_FILES_20261126.has(path);
@@ -1387,6 +1398,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (franchiseAdmissionV192 !== null) return franchiseAdmissionV192;
   const arbiterAdmissionV190 = publicArbiterPathAdmissionV190(path, { directory });
   if (arbiterAdmissionV190 !== null) return arbiterAdmissionV190;
+  const costumeAdmissionV180 = publicCostumePathAdmissionV180(path, { directory });
+  if (costumeAdmissionV180 !== null) return costumeAdmissionV180;
   const costumeAdmissionV165 = publicCostumePathAdmissionV165(path, { directory });
   if (costumeAdmissionV165 !== null) return costumeAdmissionV165;
   const xenoSpriteAdmissionV189 = publicXenoSpritePathAdmissionV189(path, { directory });
@@ -1428,6 +1441,11 @@ export function isPublicDistributionTextV86(text) {
   return typeof text === 'string' && PRIVATE_TEXT.every(pattern => !pattern.test(text));
 }
 
+const BIBLES_SOURCE_METADATA_20261202 = new Map([
+  ['docs/development/aliens-1986-sprites-v124/generation-ledger.json',
+    '1a0ec1e80ca4cce4ef91473ea790c7542eb78c1bd38a4d6df2eec38cc86a0216']
+]);
+
 export async function verifyPublicReleaseV86(root = process.cwd(), { built = basename(resolve(root)) === 'dist' } = {}) {
   const validation = validateContent();
   assert.equal(validation.ok, true, `Gameplay registry invalid: ${validation.failures.join(', ')}`);
@@ -1445,6 +1463,11 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
       assert.equal(entry.isFile(), true, `Unsupported filesystem entry: ${path}`);
       files++; if (path.startsWith('assets/')) assets++;
       if (USER_REFERENCE_JPG_PATHS_V100.has(path)) userReferenceJpgs++;
+      if (!built && chatgptArchiveFile20261202(path)) {
+        const bytes = await readFile(join(directory, entry.name));
+        assert.equal(reviewedChatgptArchive20261202(path, bytes), true, 'Changed historical archive: ' + path);
+        continue;
+      }
       const recoveredAliens1986 = !built && aliens1986RecoveryFile(path);
       if (recoveredAliens1986) {
         // Original QA receipts retain historical machine paths. The independently
@@ -1480,6 +1503,11 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
         assert.equal(digest, AI_TOOLS_FILE_SHA256_V188.get(path), `Unreviewed AI tooling bytes: ${path}`);
         continue;
       }
+      if (!built && BIBLES_SOURCE_METADATA_20261202.has(path)) {
+        const digest = createHash('sha256').update(await readFile(join(directory, entry.name))).digest('hex');
+        assert.equal(digest, BIBLES_SOURCE_METADATA_20261202.get(path), 'Changed bible generation provenance: ' + path);
+        continue;
+      }
       if (ROOT_FILES.has(path) || path === 'src/vendor/supabase-LICENSE.txt' || /\.(?:js|mjs|py|json|css|html|md|webmanifest)$/i.test(path)) {
         const text = await readFile(join(directory, entry.name), 'utf8');
         assert.equal(isPublicDistributionTextV86(text), true, `Private source metadata in distribution: ${path}`);
@@ -1509,6 +1537,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicAdmissionsV123(root, { strict: true });
   await verifyPublicAdmissionsV163(root);
   await verifyPublicCostumeAdmissionsV165(root, { strict: true, built });
+  await verifyPublicCostumeAdmissionsV180(root, { strict: true });
   await verifyCampaignArtAdmissionsV180(root);
   await verifyXenoSpriteAdmissionsV188(root);
   await verifyXenoSpriteAdmissionsV189(root);

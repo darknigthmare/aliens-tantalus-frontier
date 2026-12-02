@@ -303,6 +303,33 @@ export function compileAliens1986RasterSupplementV123(baseText,v117Text,v118Text
   }
   return {assets,entries:validateSpriteEntriesV116(assets),baseAssetCount:164,supplementAssetCount:2};
 }
+/** V124 adds missing Facehugger states and a low-health Hicks rest pose.
+ * All eight predecessor manifests remain byte-identical. */
+export const SUPPLEMENT_PATH_V124='docs/development/aliens-1986-sprites-v124/manifest.json';
+export const SUPPLEMENT_PATHS_V124=Object.freeze({
+  'facehugger-attack-right':'assets/dlc/aliens-1986/v124/creatures/facehugger-attack-right.png',
+  'facehugger-death-right':'assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png',
+  'hicks-wounded-right':'assets/dlc/aliens-1986/v124/characters/hicks-wounded-right.png',
+});
+export function compileAliens1986RasterSupplementV124(...texts) {
+  const previous=compileAliens1986RasterSupplementV123(...texts.slice(0,8));
+  const supplement=JSON.parse(texts[8]);
+  if(supplement.schema!=='aliens1986-raster-supplement-v124' || supplement.version!==124 || supplement.presentationVersion!==124)throw new Error('Unsupported V124 raster supplement.');
+  if(supplement.filmFidelityValidated!==false || supplement.counts?.base!==166 || supplement.counts.added!==3 || supplement.counts.total!==169)throw new Error('Invalid V124 count or fidelity claim.');
+  const expectedPaths=[MANIFEST_PATH_V116,SUPPLEMENT_PATH_V117,SUPPLEMENT_PATH_V118,SUPPLEMENT_PATH_V119,SUPPLEMENT_PATH_V120,SUPPLEMENT_PATH_V121,SUPPLEMENT_PATH_V122,SUPPLEMENT_PATH_V123];
+  const counts=[123,7,11,6,4,4,9,2];
+  if(!Array.isArray(supplement.baseManifests) || supplement.baseManifests.length!==8 || supplement.baseManifests.some((base,i)=>base.path!==expectedPaths[i] || base.sha256!==hash(texts[i]) || base.assetCount!==counts[i]))throw new Error('Broken V124 manifest predecessors.');
+  if(!Array.isArray(supplement.assets) || supplement.assets.length!==3)throw new Error('V124 requires exactly three reviewed state images.');
+  for(const asset of supplement.assets) {
+    if(!asset || asset.path!==SUPPLEMENT_PATHS_V124[asset.id])throw new Error('Unreviewed V124 sprite id or path.');
+    if(asset.runtimeEligible!==true || asset.frameCount!==1 || asset.animated!==false || asset.filmFidelityValidated!==false || asset.nativeBytesPreserved!==true)throw new Error('Unsupported V124 presentation claim.');
+    if(asset.pixelMode!=='RGBA' || asset.bboxStatus!=='alpha128-measured' || asset.alphaRange?.[0]!==0 || !Number.isInteger(asset.alphaRange?.[1]) || asset.alphaRange[1]<128 || asset.alphaRange[1]>255)throw new Error('V124 requires measured transparent PNG geometry.');
+    if(!/^[a-f0-9]{64}$/.test(asset.sha256||'') || !Number.isSafeInteger(asset.bytes) || asset.bytes<=0)throw new Error('Invalid V124 sprite integrity record.');
+  }
+  const assets=[...previous.assets,...supplement.assets];
+  if(new Set(assets.map(a=>a.id)).size!==assets.length || new Set(assets.map(a=>a.path)).size!==assets.length)throw new Error('Duplicate V124 sprite identity or path.');
+  return {assets,entries:validateSpriteEntriesV116(assets),baseAssetCount:166,supplementAssetCount:3};
+}
 function replaceOnce(source,needle,replacement) {
   const first=source.indexOf(needle);
   if(first<0 || source.indexOf(needle,first+needle.length)>=0)throw new Error('V114 presentation anchor changed: '+needle);
@@ -318,7 +345,8 @@ export async function renderAliens1986RasterV116({root=process.cwd()}={}) {
   const supplementV121Text=await readFile(resolve(root,SUPPLEMENT_PATH_V121),'utf8');
   const supplementV122Text=await readFile(resolve(root,SUPPLEMENT_PATH_V122),'utf8');
   const supplementV123Text=await readFile(resolve(root,SUPPLEMENT_PATH_V123),'utf8');
-  const {assets:manifestAssets,entries}=compileAliens1986RasterSupplementV123(manifestText,supplementText,supplementV118Text,supplementV119Text,supplementV120Text,supplementV121Text,supplementV122Text,supplementV123Text);
+  const supplementV124Text=await readFile(resolve(root,SUPPLEMENT_PATH_V124),'utf8');
+  const {assets:manifestAssets,entries}=compileAliens1986RasterSupplementV124(manifestText,supplementText,supplementV118Text,supplementV119Text,supplementV120Text,supplementV121Text,supplementV122Text,supplementV123Text,supplementV124Text);
   const assets=[],sourceHashes={},seenPaths=new Set();
   const canonicalRoot=await realpath(resolve(root)),assetScope=resolve(canonicalRoot,'assets')+sep;
   for(const entry of entries) {
@@ -364,6 +392,11 @@ export async function renderAliens1986RasterV116({root=process.cwd()}={}) {
     sourceHashes[path]=sha256;
     registry['v122/raster-atlas-v122.mjs']={source,sha256,deps:{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'}};
   }
+  {
+    const path='modules/aliens-1986/v124/raster-states-v124.mjs',source=await readFile(resolve(root,path),'utf8'),sha256=hash(source);
+    sourceHashes[path]=sha256;
+    registry['v124/raster-states-v124.mjs']={source,sha256,deps:{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'}};
+  }
   const renderer=registry['preview/renderer.mjs'];
   if(!renderer)throw new Error('V114 renderer was not found.');
   renderer.source=replaceOnce(renderer.source,
@@ -377,6 +410,9 @@ export async function renderAliens1986RasterV116({root=process.cwd()}={}) {
   renderer.source+='installRasterFurnitureV119(Renderer,'+JSON.stringify(entries)+');\n';
   renderer.source+='installRasterFurnitureV120(Renderer,'+JSON.stringify(entries)+');\n';
   renderer.source+='installRasterFurnitureV121(Renderer,'+JSON.stringify(entries)+');\n';
+  renderer.source+="\nimport {installRasterStatesV124} from '../v124/raster-states-v124.mjs';\n";
+  renderer.source+='installRasterStatesV124(Renderer,'+JSON.stringify(entries)+');\n';
+  renderer.deps['../v124/raster-states-v124.mjs']='v124/raster-states-v124.mjs';
   renderer.deps['../v116/raster-renderer-v116.mjs']='v116/raster-renderer-v116.mjs';
   renderer.deps['../v118/raster-props-v118.mjs']='v118/raster-props-v118.mjs';
   renderer.deps['../v119/raster-furniture-v119.mjs']='v119/raster-furniture-v119.mjs';
@@ -402,8 +438,8 @@ export async function renderAliens1986RasterV116({root=process.cwd()}={}) {
   fidelity.source=replaceOnce(fidelity.source,'Œufs et ovipositeur procéduraux','Œufs et ovipositeur de décor');
   fidelity.sha256=hash(fidelity.source);
   let html=base.slice(0,start)+JSON.stringify(registry).replace(/<\//g,'<\\/')+base.slice(end);
-  html=replaceOnce(html,'<title>','<meta name="aliens-raster-version" content="116"><meta name="aliens-raster-extension-version" content="123"><meta name="aliens-raster-asset-version" content="123"><title>');
-  return {html,sha256:hash(html),assets,sourceHashes,manifestSha256:hash(manifestText),supplementManifestSha256:hash(supplementText),supplementManifestSha256V118:hash(supplementV118Text),supplementManifestSha256V119:hash(supplementV119Text),supplementManifestSha256V120:hash(supplementV120Text),supplementManifestSha256V121:hash(supplementV121Text),supplementManifestSha256V122:hash(supplementV122Text),supplementManifestSha256V123:hash(supplementV123Text),presentationExtensionRevision:123,assetRevision:123,baseSha256:V114_HTML_SHA256};
+  html=replaceOnce(html,'<title>','<meta name="aliens-raster-version" content="116"><meta name="aliens-raster-extension-version" content="124"><meta name="aliens-raster-asset-version" content="124"><title>');
+  return {html,sha256:hash(html),assets,sourceHashes,manifestSha256:hash(manifestText),supplementManifestSha256:hash(supplementText),supplementManifestSha256V118:hash(supplementV118Text),supplementManifestSha256V119:hash(supplementV119Text),supplementManifestSha256V120:hash(supplementV120Text),supplementManifestSha256V121:hash(supplementV121Text),supplementManifestSha256V122:hash(supplementV122Text),supplementManifestSha256V123:hash(supplementV123Text),supplementManifestSha256V124:hash(supplementV124Text),presentationExtensionRevision:124,assetRevision:124,baseSha256:V114_HTML_SHA256};
 }
 export async function writeAliens1986RasterV116({root=process.cwd(),destination=resolve(root,'dist/dlc/aliens-1986/game.html')}={}) {
   if([V114_HTML_PATH,'dlc/aliens-1986/game.html'].some(path=>resolve(destination)===resolve(root,path)))throw new Error('Cannot overwrite a preserved V114 source HTML.');

@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "78 PNG individuels : 42 images du lot 1, 28 décors du lot 2 et 8 décors du lot 3. Les 36 types de décors supplémentaires couvrent 148 instances décoratives ; 17 instances physiques des mêmes types conservent leur dessin natif. Poses fixes et interprétations ne certifient pas une reproduction 1:1 ni toutes les animations.",
+  "coverage": "82 PNG individuels : 78 antérieurs conservés et quatre nouvelles poses accroupies immobiles Brackett/Paris, avec M41A ou mains vides. Les poses M41A suivent le véritable état accroupi en jeu ; les mains vides couvrent uniquement un appel explicite arme rangée. Aucun cycle de déplacement ni animation de tir ajouté, aucune fidélité 1:1 certifiée.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -1666,6 +1666,158 @@
       },
       "batch": "props-v3-20261126",
       "alphaBoundsThresholdInclusive": 16
+    },
+    {
+      "id": "brackett-crouch-stowed-right",
+      "file": "assets/brackett-crouch-stowed-right.png",
+      "sha256": "c6cdf0bec8ab54e78d791f773271173cdf3765c9f944bd74a2a9f0d38e33f9d1",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/brackett-stowed-right.png",
+          "sha256": "39187b73b56a75a0115c0589aad2c1986ea9a7426450db46378925c2c18ab5f9"
+        }
+      ],
+      "prompt": "Edit the supplied character reference into ONE new complete full-body game sprite. This is Brackett, the same existing River of Pain character design: preserve the exact face identity, age, gender, skin tone, hairstyle, camouflage helmet and radio earpiece, battered olive camouflage armored cuirass, shoulder plates, straps, belt, groin armor, trousers, shin guards and black boots. Repose this SAME person into a quiet, stationary LOW CROUCH facing RIGHT in the same strict side view: torso upright but lowered, hips down, both knees deeply bent, both boots flat on the same baseline, hands relaxed loosely in front of thighs, no weapon in either hand. Both hands have natural fingers. No firearm, no backpack, no new equipment, no invented insignia. The crouch should reduce total height to about 72 percent of the standing figure while keeping the head size and all limb proportions identical. Entire helmet, body, hands, knees and both boots inside the canvas with clear transparent margins. Keep the existing detailed realistic painterly military 2D game rendering and muted palette. Absolutely TRUE TRANSPARENT RGBA background, no black or grey studio backdrop, no aura, no halo, no floor, no shadow, no text, no frame. One character only; do not make a sprite sheet. This asset is an adaptation of the project's supplied design, not an assertion of a canonical actor likeness.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79*.67+36",
+        "modelHeight": 87,
+        "anchor": "midpoint of visible boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Visage, tenue, casque, mains vides et deux bottes conservés ; silhouette entière dans le PNG.",
+          "Très faibles pixels périphériques et liserés colorés fins conservés dans le fichier natif ; lecture à échelle du jeu à vérifier.",
+          "La pose ne fournit pas de cycle de déplacement ni de comparaison canonique de scène."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile, arme rangée, reconstruite depuis le PNG debout brackett-stowed-right ; identité, uniforme et matériel du projet conservés. Accroupissement, visage et détails non certifiés 1:1 au roman ; aucune action armée ni animation de marche admise."
+      }
+    },
+    {
+      "id": "paris-crouch-stowed-right",
+      "file": "assets/paris-crouch-stowed-right.png",
+      "sha256": "a32afe0543e2d15b7494afffa734b143ca8e02956eef737c715a20f6cb0bc2b4",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/paris-stowed-right.png",
+          "sha256": "1b51611c61d4ea40d247ec43604eceb8dcc398b8bfd99bef4a824f4573bc6944"
+        }
+      ],
+      "prompt": "Edit the supplied character reference into ONE new complete full-body game sprite. This is Paris, the same existing River of Pain character design: preserve the exact face identity, age, gender, skin tone, hairstyle, camouflage helmet and radio earpiece, battered olive camouflage armored cuirass, shoulder plates, straps, belt, groin armor, trousers, shin guards and black boots. Repose this SAME person into a quiet, stationary LOW CROUCH facing RIGHT in the same strict side view: torso upright but lowered, hips down, both knees deeply bent, both boots flat on the same baseline, hands relaxed loosely in front of thighs, no weapon in either hand. Both hands have natural fingers. No firearm, no backpack, no new equipment, no invented insignia. The crouch should reduce total height to about 72 percent of the standing figure while keeping the head size and all limb proportions identical. Entire helmet, body, hands, knees and both boots inside the canvas with clear transparent margins. Keep the existing detailed realistic painterly military 2D game rendering and muted palette. Absolutely TRUE TRANSPARENT RGBA background, no black or grey studio backdrop, no aura, no halo, no floor, no shadow, no text, no frame. One character only; do not make a sprite sheet. This asset is an adaptation of the project's supplied design, not an assertion of a canonical actor likeness.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79*.67+36",
+        "modelHeight": 82,
+        "anchor": "midpoint of visible boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Visage, tenue, casque, mains vides et deux bottes conservés ; silhouette entière dans le PNG.",
+          "Très faibles pixels périphériques et liserés colorés fins conservés dans le fichier natif ; lecture à échelle du jeu à vérifier.",
+          "La pose ne fournit pas de cycle de déplacement ni de comparaison canonique de scène."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile, arme rangée, reconstruite depuis le PNG debout paris-stowed-right ; identité, uniforme et matériel du projet conservés. Accroupissement, visage et détails non certifiés 1:1 au roman ; aucune action armée ni animation de marche admise."
+      }
+    },
+    {
+      "id": "brackett-crouch-pulse-right",
+      "file": "assets/brackett-crouch-pulse-right.png",
+      "sha256": "a3e0926b59ab6d7ba83cb64fe15b67905fcf5bb40907a9822bdd0f60f4ec2768",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/brackett-crouch-stowed-right.png",
+          "sha256": "c6cdf0bec8ab54e78d791f773271173cdf3765c9f944bd74a2a9f0d38e33f9d1"
+        },
+        {
+          "projectFile": "assets/openai/equipment/v117-weapons/m41a-pulse-rifle-native-v117.png",
+          "sha256": "8ec28caf174cd92c2d9b26d5cb6e249a8370591fc3d294575626702f903f2cc2"
+        }
+      ],
+      "prompt": "Edit the FIRST supplied crouched character image. Keep the SAME brackett face, helmet, hairstyle, camouflage, armor, straps, clothing, bent knees, low crouch, boot placement and entire-body framing. Change ONLY the arms and hands to hold the pulse rifle shown in the SECOND reference, comfortably across the upper thighs at low ready, muzzle pointing RIGHT and perfectly horizontal, butt close to chest/shoulder. The near right hand wraps the black pistol grip behind the magazine; index finger rests straight beside the trigger guard. The far left hand supports the ribbed lower forward grenade-launcher pump, without covering the muzzle. Both hands have natural anatomy and wrap actual grip surfaces. Preserve the recognizable exact olive-and-black M41A design from the weapon reference: long integrated top carry handle, skeletal rear stock, vertical box magazine under center receiver, dark ribbed lower pump-launcher and double front barrel assembly. It must look like this prop reference, not a modern AR15, not a shotgun, no scope, no invented accessory. The full rifle and both boot soles remain inside generous canvas margins. The character is stationary and is NOT looking through a sight or firing. Same detailed realistic painterly military 2D game rendering. TRUE transparent RGBA background, entirely absent background, no floor, no shadow, no aura or colored halo, no writing. One complete character per PNG, no sheet. This is a new presentation pose of the project's existing character, not a canonical actor likeness.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79*.67+36",
+        "modelHeight": 87,
+        "anchor": "midpoint of visible boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Identité, tenue, posture, deux contacts de main sur le M41A et deux semelles visibles.",
+          "Arme et bras reconstruits, détails du prop et légère frange colorée non certifiés 1:1.",
+          "Tir, visée, blessure, mouvement et M240 restent natifs ; cette image ne déplace ni projectile ni collision."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile portant le M41A du projet ; identité et tenue reprises de brackett-stowed-right, arme d’après le PNG natif V117. Appuis calibrés sur le corps accroupi natif. Position des bras et arme adaptée ; aucune animation de tir ni fidélité roman 1:1 certifiée."
+      }
+    },
+    {
+      "id": "paris-crouch-pulse-right",
+      "file": "assets/paris-crouch-pulse-right.png",
+      "sha256": "5fac3c67a44fb3b5e7440796a9bfaacf1653d74969b78465c167e31baa214e22",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/paris-crouch-stowed-right.png",
+          "sha256": "a32afe0543e2d15b7494afffa734b143ca8e02956eef737c715a20f6cb0bc2b4"
+        },
+        {
+          "projectFile": "assets/openai/equipment/v117-weapons/m41a-pulse-rifle-native-v117.png",
+          "sha256": "8ec28caf174cd92c2d9b26d5cb6e249a8370591fc3d294575626702f903f2cc2"
+        }
+      ],
+      "prompt": "Edit the FIRST supplied crouched character image. Keep the SAME paris face, helmet, hairstyle, camouflage, armor, straps, clothing, bent knees, low crouch, boot placement and entire-body framing. Change ONLY the arms and hands to hold the pulse rifle shown in the SECOND reference, comfortably across the upper thighs at low ready, muzzle pointing RIGHT and perfectly horizontal, butt close to chest/shoulder. The near right hand wraps the black pistol grip behind the magazine; index finger rests straight beside the trigger guard. The far left hand supports the ribbed lower forward grenade-launcher pump, without covering the muzzle. Both hands have natural anatomy and wrap actual grip surfaces. Preserve the recognizable exact olive-and-black M41A design from the weapon reference: long integrated top carry handle, skeletal rear stock, vertical box magazine under center receiver, dark ribbed lower pump-launcher and double front barrel assembly. It must look like this prop reference, not a modern AR15, not a shotgun, no scope, no invented accessory. The full rifle and both boot soles remain inside generous canvas margins. The character is stationary and is NOT looking through a sight or firing. Same detailed realistic painterly military 2D game rendering. TRUE transparent RGBA background, entirely absent background, no floor, no shadow, no aura or colored halo, no writing. One complete character per PNG, no sheet. This is a new presentation pose of the project's existing character, not a canonical actor likeness.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79*.67+36",
+        "modelHeight": 82,
+        "anchor": "midpoint of visible boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Identité, tenue, posture, deux contacts de main sur le M41A et deux semelles visibles.",
+          "Arme et bras reconstruits, détails du prop et légère frange colorée non certifiés 1:1.",
+          "Tir, visée, blessure, mouvement et M240 restent natifs ; cette image ne déplace ni projectile ni collision."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile portant le M41A du projet ; identité et tenue reprises de paris-stowed-right, arme d’après le PNG natif V117. Appuis calibrés sur le corps accroupi natif. Position des bras et arme adaptée ; aucune animation de tir ni fidélité roman 1:1 certifiée."
+      }
     }
   ],
   "notSelected": [

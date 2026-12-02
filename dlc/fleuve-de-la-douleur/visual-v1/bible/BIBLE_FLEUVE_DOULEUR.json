@@ -10,7 +10,7 @@
     "rebuildMode": "local_png_bytes_verified",
     "currentSourceHashes": {
       "model": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
-      "manifest": "afa580a38a45c066e4bb4cc51aa0f5116410def6fd161ffbfb46927931dffa5c",
+      "manifest": "cfc192c7d044df0914c3cf5d4befa55b45ed3ed5ba68ad7f64d1a39e3a35e8ce",
       "notes": "db6ba7a1e1c76429cb00572fe5c39e3ebed244dc7c791e9e302af24f15b1c4e4",
       "production": "a10078b3ce8a9ce3d173cb1faf8e2325975967019d3a9aad3f5d79ce5a60f7a9"
     }
@@ -94,7 +94,7 @@
       "terrains": 31,
       "planetes": 2
     },
-    "pngFiles": 78,
+    "pngFiles": 82,
     "recordsWithPng": 83,
     "recordsWithoutPng": 196,
     "productionPngFiles": 8,
@@ -396,11 +396,13 @@
         "hairstyle": "short"
       },
       "assetIds": [
-        "brackett-stowed-right"
+        "brackett-stowed-right",
+        "brackett-crouch-stowed-right",
+        "brackett-crouch-pulse-right"
       ],
       "missing": [
         "Cycles de marche/course et transitions complets absents du registre PNG.",
-        "Accroupissement, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder.",
+        "Accroupissement avec M240, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder ; les poses accroupies immobiles avec M41A ou mains vides possèdent leurs PNG propres.",
         "Comparer visage, costume, proportions et détails asymétriques aux références de la période."
       ],
       "acceptance": [
@@ -453,6 +455,72 @@
             "source": "file_sha256_and_png_dimensions_verified",
             "visualComparison": "not_certified"
           }
+        },
+        {
+          "id": "brackett-crouch-stowed-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-crouch-stowed-right.png",
+          "sha256": "c6cdf0bec8ab54e78d791f773271173cdf3765c9f944bd74a2a9f0d38e33f9d1",
+          "bytes": 1198575,
+          "pixels": {
+            "width": 1207,
+            "height": 1303
+          },
+          "alphaBounds": {
+            "x": 307,
+            "y": 67,
+            "w": 639,
+            "h": 1190
+          },
+          "anchor": {
+            "x": 586,
+            "y": 1257
+          },
+          "displayHeight": 82.0491,
+          "pose": "crouch",
+          "facing": 1,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "project-reference-adaptation",
+            "note": "Pose accroupie immobile, arme rangée, reconstruite depuis le PNG debout brackett-stowed-right ; identité, uniforme et matériel du projet conservés. Accroupissement, visage et détails non certifiés 1:1 au roman ; aucune action armée ni animation de marche admise."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "brackett-crouch-pulse-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-crouch-pulse-right.png",
+          "sha256": "a3e0926b59ab6d7ba83cb64fe15b67905fcf5bb40907a9822bdd0f60f4ec2768",
+          "bytes": 1420223,
+          "pixels": {
+            "width": 1207,
+            "height": 1303
+          },
+          "alphaBounds": {
+            "x": 217,
+            "y": 63,
+            "w": 931,
+            "h": 1197
+          },
+          "anchor": {
+            "x": 580,
+            "y": 1260
+          },
+          "displayHeight": 82.0491,
+          "pose": "crouch",
+          "facing": 1,
+          "weapon": "pulse",
+          "state": "normal",
+          "fidelity": {
+            "status": "project-reference-adaptation",
+            "note": "Pose accroupie immobile portant le M41A du projet ; identité et tenue reprises de brackett-stowed-right, arme d’après le PNG natif V117. Appuis calibrés sur le corps accroupi natif. Position des bras et arme adaptée ; aucune animation de tir ni fidélité roman 1:1 certifiée."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
         }
       ],
       "productionAssets": [],
@@ -498,11 +566,13 @@
         "hairstyle": "tied"
       },
       "assetIds": [
-        "paris-stowed-right"
+        "paris-stowed-right",
+        "paris-crouch-stowed-right",
+        "paris-crouch-pulse-right"
       ],
       "missing": [
         "Cycles de marche/course et transitions complets absents du registre PNG.",
-        "Accroupissement, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder.",
+        "Accroupissement avec M240, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder ; les poses accroupies immobiles avec M41A ou mains vides possèdent leurs PNG propres.",
         "Comparer visage, costume, proportions et détails asymétriques aux références de la période."
       ],
       "acceptance": [
@@ -550,6 +620,72 @@
           "fidelity": {
             "status": "interpretation",
             "note": "Identité du roman ; visage interprété, sans ressemblance revendiquée avec une interprète audio. Armure inspirée des accessoires documentés par Propstore (R5/R6 de l’inventaire) ; aucun marquage personnel d’Apone ou Frost. Pose sans arme visible, utilisée seulement lorsque l’arme est rangée."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "paris-crouch-stowed-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-crouch-stowed-right.png",
+          "sha256": "a32afe0543e2d15b7494afffa734b143ca8e02956eef737c715a20f6cb0bc2b4",
+          "bytes": 1141954,
+          "pixels": {
+            "width": 1207,
+            "height": 1303
+          },
+          "alphaBounds": {
+            "x": 286,
+            "y": 82,
+            "w": 620,
+            "h": 1183
+          },
+          "anchor": {
+            "x": 560,
+            "y": 1265
+          },
+          "displayHeight": 79.4026,
+          "pose": "crouch",
+          "facing": 1,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "project-reference-adaptation",
+            "note": "Pose accroupie immobile, arme rangée, reconstruite depuis le PNG debout paris-stowed-right ; identité, uniforme et matériel du projet conservés. Accroupissement, visage et détails non certifiés 1:1 au roman ; aucune action armée ni animation de marche admise."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "paris-crouch-pulse-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-crouch-pulse-right.png",
+          "sha256": "5fac3c67a44fb3b5e7440796a9bfaacf1653d74969b78465c167e31baa214e22",
+          "bytes": 1366473,
+          "pixels": {
+            "width": 1207,
+            "height": 1303
+          },
+          "alphaBounds": {
+            "x": 231,
+            "y": 81,
+            "w": 846,
+            "h": 1186
+          },
+          "anchor": {
+            "x": 560,
+            "y": 1267
+          },
+          "displayHeight": 79.4026,
+          "pose": "crouch",
+          "facing": 1,
+          "weapon": "pulse",
+          "state": "normal",
+          "fidelity": {
+            "status": "project-reference-adaptation",
+            "note": "Pose accroupie immobile portant le M41A du projet ; identité et tenue reprises de paris-stowed-right, arme d’après le PNG natif V117. Appuis calibrés sur le corps accroupi natif. Position des bras et arme adaptée ; aucune animation de tir ni fidélité roman 1:1 certifiée."
           },
           "validation": {
             "source": "file_sha256_and_png_dimensions_verified",

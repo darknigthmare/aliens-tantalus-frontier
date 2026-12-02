@@ -418,10 +418,10 @@ def main():
                   and all(len(cycle["frames"]) == 8 and cycle["rooms"] for cycle in player_cycles),
                   [{"id": cycle["id"], "key": cycle.get("key"), "rooms": cycle.get("rooms")} for cycle in player_cycles])
             npc_cycles = [cycle for cycle in walk_cycles if cycle.get("consumer") == "npc"]
-            check("NPC cycles are restricted to the existing unarmed Walter and Upworth presences",
-                  len(npc_cycles) == 2 and {row["id"] for row in npc_cycles} == {"walter-walk", "upworth-walk"}
-                  and all(row["actors"] == [{"walter": "walter-cryo", "upworth": "upworth-comms"}[row["key"]]]
-                          and row["rooms"] == [{"walter": "cryo", "upworth": "comms"}[row["key"]]] for row in npc_cycles), npc_cycles)
+            check("NPC cycles are restricted to the four existing unarmed presences",
+                  len(npc_cycles) == 4 and {row["id"] for row in npc_cycles} == {"walter-walk", "upworth-walk", "ricks-walk", "oram-walk"}
+                  and all(row["actors"] == [{"walter": "walter-cryo", "upworth": "upworth-comms", "ricks": "ricks-bridge", "oram": "oram-bridge"}[row["key"]]]
+                          and row["rooms"] == [{"walter": "cryo", "upworth": "comms", "ricks": "bridge", "oram": "bridge"}[row["key"]]] for row in npc_cycles), npc_cycles)
             observe_native_npc(page, next(row for row in npc_cycles if row["key"] == "walter"))
             opening_cycle = next(cycle for cycle in walk_cycles if cycle["key"] == "daniels-work")
             if walk_cycles:

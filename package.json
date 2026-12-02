@@ -139,7 +139,8 @@
     "test:dlc:earth": "node --test modules/alien-earth/v12/tests/*.test.mjs scripts/verify-alien-earth-integration-v12.mjs",
     "build:dlc:earth": "node scripts/build-alien-earth-dlc.mjs",
     "qa:dlc:earth": "python3 -B scripts/qa-alien-earth-integration-v12.py",
-    "test:dlc:blackout": "node --test scripts/verify-alien-blackout-admissions-20261125.mjs"
+    "test:dlc:blackout": "node --test scripts/verify-alien-blackout-admissions-20261125.mjs",
+    "test:bibles:continuation:20261202": "node --test scripts/verify-costume-parts-v180.mjs scripts/verify-chatgpt-archive-20261202.mjs scripts/verify-aliens1986-raster-states-v124.mjs scripts/verify-bibles-continuation-20261202.mjs"
   },
   "engines": {
     "node": ">=22"

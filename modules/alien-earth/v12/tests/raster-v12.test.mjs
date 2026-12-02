@@ -375,7 +375,7 @@ test('the real full renderer keeps infected Arthur vectorial and tick telegraph,
   ];
   engine.gear.foamUntil['qa-tick']=engine.state.playSeconds+10;
   const before=JSON.stringify(engine.state),trace=canvasTrace();rendererFor(trace).draw(engine,0);
-  assert.deepEqual(trace.images().map(c=>c.args[0].id),['species19-adult']);
+  assert.deepEqual(trace.images().map(c=>c.args[0].id),['sylvia-idle','species19-adult']);
   assert.ok(trace.calls.some(c=>c.name==='fillText'&&c.args[0]==='!'));
   assert.ok(trace.calls.some(c=>c.name==='fillText'&&c.args[0]==='MOUSSE'));
   assert.ok(trace.calls.some(c=>c.name==='arc'&&c.args[2]===9&&c.stroke==='#92ccc5'));
@@ -388,5 +388,34 @@ test('creature admission does not introduce raster xenomorphs or replace other s
   for(const kind of ['xeno_maginot','xeno_neverland','facehugger','fly','orchid','eye_caged','eye_host']){
     const trace=canvasTrace();assert.equal(selectEarthRasterCreatureV12({kind}),null);
     assert.equal(drawEarthRasterCreatureV12(trace.c,0,0,{kind},0,1),false);assert.equal(trace.calls.length,0);
+  }
+});
+
+test('priority humans preserve their documented chapter, empty hands and animated action fallbacks',()=>{
+  imageEnvironment('ready');
+  for(const [role,chapter] of [['morrow',4],['sylvia',0],['boy',7]]){
+    const pose={chapter,weapon:'none'},trace=canvasTrace();
+    drawReferenceHumanV11(trace.c,150,500,role,pose);
+    assert.deepEqual(trace.images().map(c=>c.args[0].id),[role+'-idle']);
+    assert.equal(trace.depth(),0);
+    for(const change of [{moving:true},{acting:true},{crouching:true},{lowPassage:true},{carrying:true},{weapon:'wy-pistol'},{weapon:'cutter'},{raster:false},{chapter:(chapter+1)%8}]){
+      assert.equal(selectEarthRasterHumanV12(role,{...pose,...change}),null,role+' '+JSON.stringify(change));
+    }
+    const preview=getEarthRasterPreviewPoseV12(role);assert.equal(preview.chapter,chapter);
+    assert.equal(preview.weapon,'none');assert.ok(preview.referenceLabel);
+    preview.chapter=99;assert.equal(getEarthRasterPreviewPoseV12(role).chapter,chapter);
+  }
+  assert.equal(selectEarthRasterHumanV12('morrow',{chapter:4}),null,'Morrow defaults to his real equipped pistol');
+});
+
+test('native R01 and R31 talk tasks reach Sylvia and Boy without replacing player or objectives',()=>{
+  imageEnvironment('ready');
+  for(const [roomId,chapter,role] of [['R01',0,'sylvia'],['R31',7,'boy']]){
+    const state=newState();state.chapter=chapter;state.room=roomId;state.visited=[roomId];
+    state.completed=EARTH_DATA.chapters.slice(0,chapter).flatMap(c=>c.goals);
+    const engine=new EarthEngine(state),before=JSON.stringify(engine.state),trace=canvasTrace();
+    rendererFor(trace).draw(engine,0);
+    assert.equal(trace.images().filter(c=>c.args[0].id===role+'-idle').length,1,roomId);
+    assert.equal(JSON.stringify(engine.state),before);assert.equal(trace.depth(),0);
   }
 });

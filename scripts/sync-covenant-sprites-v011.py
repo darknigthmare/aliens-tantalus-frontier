@@ -18,6 +18,7 @@ ASSETS = ROOT / 'assets/openai/sprites/alien-covenant-v011'
 ASSETS_V012 = ROOT / 'assets/openai/sprites/alien-covenant-v012'
 ASSETS_V013 = ROOT / 'assets/openai/sprites/alien-covenant-v013'
 ASSETS_V014 = ROOT / 'assets/openai/sprites/alien-covenant-v014'
+ASSETS_V015 = ROOT / 'assets/openai/sprites/alien-covenant-v015'
 ASSETS_V016 = ROOT / 'assets/openai/sprites/alien-covenant-v016'
 ASSETS_V017 = ROOT / 'assets/openai/sprites/alien-covenant-v017'
 LEGACY_BINDINGS_SHA256 = '883270a99e8da81eced7bbd848d46133dd6647ac9fb3f46bb14ace4f2b3b8bc0'
@@ -194,6 +195,66 @@ def reviewed_v017_promotions():
     return entries
 
 
+def reviewed_v019_npc_promotions():
+    """Promote only two complete historical cycles to their existing native actors.
+
+    Original V015 metadata and PNG bytes remain untouched. This explicit
+    continuation does not admit any other V015 image or incomplete sequence.
+    """
+    review = json.loads((ROOT / 'docs/covenant/NPC_WALK_ADMISSIONS_V019.json').read_text())
+    original_bytes = (ASSETS_V015 / 'manifest.json').read_bytes()
+    if (review.get('schemaVersion') != 1 or review.get('release') != '0.19.0'
+            or review.get('sourceManifest') != 'assets/openai/sprites/alien-covenant-v015/manifest.json'
+            or review.get('sourceManifestSha256') != '0b6679217b73a5c07c43e7384ada3a31f080bbb33d618f61c74331a46c9ddb62'
+            or hashlib.sha256(original_bytes).hexdigest() != review['sourceManifestSha256']
+            or review.get('verified1to1') is not False):
+        raise ValueError('Invalid V019 NPC promotion provenance')
+    source = json.loads(original_bytes)
+    originals = {row['id']: row for row in source['assets']}
+    native = json.loads(subprocess.run(['node', '-e',
+        "const data=require('./modules/covenant/dlc/covenant/content.js');"
+        "const {appearance}=require('./modules/covenant/dlc/covenant/fidelity.js');"
+        "const actorDefs=new Map(data.actors.map(a=>[a.id,a]));"
+        "process.stdout.write(JSON.stringify(data.actors.map(a=>({...a,"
+        "profile:appearance({data,actorDefs,room:data.rooms.find(r=>r.id===a.room)},a,a.role)}))));"],
+        text=True, capture_output=True, cwd=ROOT, check=True).stdout)
+    actors = {row['id']: row for row in native}
+    expected = {
+        'ricks': ('ricks-bridge', 'infirmary', 22, [{'x': 1800, 'z': .5}, {'x': 1870, 'z': .5}], 1.8),
+        'oram': ('oram-bridge', 'landing', 26, [{'x': 1150, 'z': .5}, {'x': 1320, 'z': .5}], 2.1)
+    }
+    if [cycle.get('key') for cycle in review.get('cycles', [])] != list(expected):
+        raise ValueError('V019 must contain exactly the Ricks and Oram cycles')
+    entries, cycles = [], []
+    for cycle in review['cycles']:
+        key = cycle['key']
+        actor_id, until, speed, route, frequency = expected[key]
+        actor = actors[actor_id]
+        frames = [key + '-walk-' + str(index + 1).zfill(2) for index in range(8)]
+        expected_cycle = dict(id=key + '-walk', kind='human', key=key, state='walk', consumer='npc',
+                              actors=[actor_id], rooms=['bridge'], angularFrequency=frequency,
+                              frames=frames, untilVisited=until)
+        if (cycle != expected_cycle or actor['room'] != 'bridge' or actor['role'] != key
+                or actor['speed'] != speed or actor['route'] != route or actor['untilVisited'] != until
+                or actor['profile']['id'] != key or actor['profile'].get('gun')):
+            raise ValueError('V019 promotion differs from the reviewed native actor: ' + key)
+        for identity in frames:
+            row = originals[identity]
+            binding = row['proposedRuntimeBinding']
+            if (row['kind'] != 'human' or row['runtimeAdmission'] != 'catalogue-only'
+                    or binding['kind'] != 'human' or binding['key'] != key or binding['state'] != 'walk'
+                    or binding['actors'] != [actor_id] or binding['rooms'] != ['bridge']
+                    or binding['consumer'] != 'npc' or binding['angularFrequency'] != frequency
+                    or row['path'] != 'assets/openai/sprites/alien-covenant-v015/' + identity + '.png'):
+                raise ValueError('V019 promotion differs from its historical proposal: ' + identity)
+            reviewed = {**row, 'rooms': ['bridge'], 'actors': [actor_id]}
+            entry = measured_continuation(reviewed, ASSETS_V015 / (identity + '.png'), 'human', key, 'walk')
+            entry['note'] = 'V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.'
+            entries.append(entry)
+        cycles.append({name: value for name, value in cycle.items() if name not in ('rooms', 'untilVisited')})
+    return entries, cycles
+
+
 def main():
     inventory = json.loads(INVENTORY.read_text())
     profiles = {row['id']: row for row in inventory['profiles']}
@@ -302,6 +363,11 @@ def main():
             manifest['assets'] = manifest['assets'] + additions
             cycles += new_cycles
             manifest['cycles'] = cycles
+    additions, npc_cycles = reviewed_v019_npc_promotions()
+    manifest['release'] = '0.19.0'
+    manifest['assets'] += additions
+    cycles += npc_cycles
+    manifest['cycles'] = cycles
     serialized = json.dumps(manifest, ensure_ascii=False, indent=2) + '\n'
     # Validate the complete candidate before replacing the last working registry.
     subprocess.run(['node', '-e',

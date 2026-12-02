@@ -1206,7 +1206,7 @@
   "unrecovered": [
     "Version 0.10 locale mentionnée dans le suivi ; aucun fichier source ni paquet sauvegardé retrouvé."
   ],
-  "visualManifestSha256": "afa580a38a45c066e4bb4cc51aa0f5116410def6fd161ffbfb46927931dffa5c",
+  "visualManifestSha256": "cfc192c7d044df0914c3cf5d4befa55b45ed3ed5ba68ad7f64d1a39e3a35e8ce",
   "visualAssets": [
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-idle-right.png",
@@ -1519,6 +1519,22 @@
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-linen.png",
       "sha256": "9a86cd2a3c66a192532850688fdeab2a3ab81f4728aa4c8da75cb44765b798aa"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-crouch-stowed-right.png",
+      "sha256": "c6cdf0bec8ab54e78d791f773271173cdf3765c9f944bd74a2a9f0d38e33f9d1"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-crouch-stowed-right.png",
+      "sha256": "a32afe0543e2d15b7494afffa734b143ca8e02956eef737c715a20f6cb0bc2b4"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-crouch-pulse-right.png",
+      "sha256": "a3e0926b59ab6d7ba83cb64fe15b67905fcf5bb40907a9822bdd0f60f4ec2768"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-crouch-pulse-right.png",
+      "sha256": "5fac3c67a44fb3b5e7440796a9bfaacf1653d74969b78465c167e31baa214e22"
     }
   ]
 }

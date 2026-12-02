@@ -24,14 +24,16 @@
     const key = (body.appearance ? 'resident:' : player ? 'player:' : 'person:') + identity;
     const moving = sprites && sprites.moving(this, key, body);
     if (!sprites || !identity || moving || body.aim || body.hurt > 0 || body.hp <= 0
-      || body.reload > 0 || body.crouch && body.stowed
+      || body.reload > 0
       || state && state.passages && state.passages.transit
       || player && state && state.status === 'dead'
       || player && sim && sim.cooldown > 0) return originalPerson.call(this, body, id, player, multiplier);
     const armed = !body.appearance && (id === 'brackett' || id === 'paris');
     const weapon = armed && !body.stowed ? player && state
       ? root.ROP_ARMORY.active(state) : 'pulse' : 'none';
-    const pose = body.stowed ? 'stowed' : body.crouch ? 'crouch' : 'idle';
+    // Crouching is a real body state, including when a Marine has put away
+    // their weapon. A standing stowed PNG cannot represent that lower pose.
+    const pose = body.crouch ? 'crouch' : body.stowed ? 'stowed' : 'idle';
     const facing = body.facing || 1;
     let entry = sprites.select({ category: 'person', targetId: identity,
       pose, weapon, state: 'normal', facing });

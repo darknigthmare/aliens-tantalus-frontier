@@ -2198,6 +2198,118 @@
         "status": "project-adaptation",
         "note": "Adaptation du type « linen » présent dans le renderer v0.9 et les salles du DLC. Palette et construction cohérentes avec le mobilier industriel de Hadley’s Hope. Forme individuelle non attestée comme accessoire précis du film. Dimensions, placement et légendes natifs conservés ; aucune fidélité 1:1 de l’objet ni état ouvert/animé certifiés. Ancrage mesuré sur alpha ≥ 16 ; le PNG entier reste dessiné, pixels inchangés."
       }
+    },
+    {
+      "id": "brackett-crouch-stowed-right",
+      "file": "assets/brackett-crouch-stowed-right.png",
+      "weapon": "none",
+      "state": "normal",
+      "bounds": {
+        "x": 307,
+        "y": 67,
+        "w": 639,
+        "h": 1190
+      },
+      "anchor": {
+        "x": 586,
+        "y": 1257
+      },
+      "sha256": "c6cdf0bec8ab54e78d791f773271173cdf3765c9f944bd74a2a9f0d38e33f9d1",
+      "category": "person",
+      "targetIds": [
+        "brackett"
+      ],
+      "pose": "crouch",
+      "facing": 1,
+      "height": 82.0491,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile, arme rangée, reconstruite depuis le PNG debout brackett-stowed-right ; identité, uniforme et matériel du projet conservés. Accroupissement, visage et détails non certifiés 1:1 au roman ; aucune action armée ni animation de marche admise."
+      }
+    },
+    {
+      "id": "paris-crouch-stowed-right",
+      "file": "assets/paris-crouch-stowed-right.png",
+      "weapon": "none",
+      "state": "normal",
+      "bounds": {
+        "x": 286,
+        "y": 82,
+        "w": 620,
+        "h": 1183
+      },
+      "anchor": {
+        "x": 560,
+        "y": 1265
+      },
+      "sha256": "a32afe0543e2d15b7494afffa734b143ca8e02956eef737c715a20f6cb0bc2b4",
+      "category": "person",
+      "targetIds": [
+        "paris"
+      ],
+      "pose": "crouch",
+      "facing": 1,
+      "height": 79.4026,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile, arme rangée, reconstruite depuis le PNG debout paris-stowed-right ; identité, uniforme et matériel du projet conservés. Accroupissement, visage et détails non certifiés 1:1 au roman ; aucune action armée ni animation de marche admise."
+      }
+    },
+    {
+      "id": "brackett-crouch-pulse-right",
+      "file": "assets/brackett-crouch-pulse-right.png",
+      "weapon": "pulse",
+      "state": "normal",
+      "bounds": {
+        "x": 217,
+        "y": 63,
+        "w": 931,
+        "h": 1197
+      },
+      "anchor": {
+        "x": 580,
+        "y": 1260
+      },
+      "sha256": "a3e0926b59ab6d7ba83cb64fe15b67905fcf5bb40907a9822bdd0f60f4ec2768",
+      "category": "person",
+      "targetIds": [
+        "brackett"
+      ],
+      "pose": "crouch",
+      "facing": 1,
+      "height": 82.0491,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile portant le M41A du projet ; identité et tenue reprises de brackett-stowed-right, arme d’après le PNG natif V117. Appuis calibrés sur le corps accroupi natif. Position des bras et arme adaptée ; aucune animation de tir ni fidélité roman 1:1 certifiée."
+      }
+    },
+    {
+      "id": "paris-crouch-pulse-right",
+      "file": "assets/paris-crouch-pulse-right.png",
+      "weapon": "pulse",
+      "state": "normal",
+      "bounds": {
+        "x": 231,
+        "y": 81,
+        "w": 846,
+        "h": 1186
+      },
+      "anchor": {
+        "x": 560,
+        "y": 1267
+      },
+      "sha256": "5fac3c67a44fb3b5e7440796a9bfaacf1653d74969b78465c167e31baa214e22",
+      "category": "person",
+      "targetIds": [
+        "paris"
+      ],
+      "pose": "crouch",
+      "facing": 1,
+      "height": 79.4026,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile portant le M41A du projet ; identité et tenue reprises de paris-stowed-right, arme d’après le PNG natif V117. Appuis calibrés sur le corps accroupi natif. Position des bras et arme adaptée ; aucune animation de tir ni fidélité roman 1:1 certifiée."
+      }
     }
   ]
 }

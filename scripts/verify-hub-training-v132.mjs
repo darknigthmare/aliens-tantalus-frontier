@@ -9,7 +9,8 @@ import { HUB_ANNEX_BY_ID_V71 } from '../src/tantalus-hub-expansion-v71.js';
 import { buildHubDoorNetworkV58 } from '../src/topology-coherence-v58.js';
 import { getHubBulkheadColliderV134 } from '../src/hub-bulkhead-depth-v134.js';
 import { withHubTrainingV132,HUB_LOADER_ROOM_V132,createHubLoaderTrainingV132,
-  validateHubLoaderTrainingV132,normalizeHubTrainingV132,validateHubLoaderReceiptV132,hubSecurityRoutesValidV132 } from '../src/hub-training-v132.js';
+  validateHubLoaderTrainingV132,normalizeHubTrainingV132,validateHubLoaderReceiptV132,hubSecurityRoutesValidV132,
+  planHubSecurityLockdownV180 } from '../src/hub-training-v132.js';
 import { createDefaultSave,getHubTrainingOperatorIdV132,recordHubLoaderQualificationV132,migrateSave } from '../src/save.js';
 import { HUB_ANNEX_STATION_ATLAS_V139, getHubAnnexStationCellV139 } from '../src/hub-annex-station-atlas-v139.js';
 import { auditWeaponPngV120 } from './audit-weapon-png-v120.mjs';
@@ -217,6 +218,47 @@ test('security locks preserve a route from every room to a physical lift and can
   motion(subject,'KeyD',3);assert.ok(subject.hub.player.x+44<=bounds.x+.01,'A closed remote lock remains a real walking collider');
   assert.ok(Math.abs(subject.hub.player.x+44-bounds.x)<.01,'The locked leaf blocks at its drawn 16 px cross-section, not at the old bitmap edge');
   const normalized=normalizeHubTrainingV132({...subject.hub.hubTrainingV132,lockedDoorIds:['command:hub-west-bulkhead']});assert.deepEqual(normalized.lockedDoorIds,[]);
+});
+test('CCTV confinement follows the observed deck, preserves lift access and survives a real hub restart',async()=>{
+  const subject=await fixture(null,'cctv');
+  const before=structuredClone(subject.hub.hubTrainingV132),events=subject.events.length,patches=subject.patches.length;
+  assert.equal(subject.hub.executeHubTrainingCommandV132('security-lockdown','engineering'),false,'A stale control cannot confine an unobserved deck');
+  assert.deepEqual(subject.hub.hubTrainingV132,before);assert.equal(subject.events.length,events);assert.equal(subject.patches.length,patches);
+  for(const [index,deck] of HUB_DECKS.entries()){
+    while(subject.hub.getHubTrainingCommandsV132().selectedFeed.deckIndex!==index)tap(subject,'KeyN');
+    const command=subject.hub.getHubTrainingCommandsV132().commands.find(command=>command.id==='security-lockdown');
+    assert.equal(command.value,deck.id);assert.equal(command.enabled,true);
+    assert.equal(subject.hub.executeHubTrainingCommandV132(command.id,command.value),true);
+    assert.ok(subject.hub.hubTrainingV132.lockedDoorIds.includes(`${deck.id}:hub-central-bulkhead`));
+    assert.equal(hubSecurityRoutesValidV132(subject.hub.hubTrainingV132.lockedDoorIds),true,'Every room keeps physical lift egress');
+    assert.equal(subject.hub.executeHubTrainingCommandV132(command.id,command.value),false,'The same confinement order is idempotent');
+  }
+  assert.equal(subject.hub.hubTrainingV132.lockedDoorIds.length,4);
+  const patch=subject.patches.at(-1),restored=await fixture(patch);
+  assert.deepEqual(restored.hub.hubTrainingV132.lockedDoorIds,subject.hub.hubTrainingV132.lockedDoorIds);
+  assert.equal(restored.hub.executeHubTrainingCommandV132('security-release'),true);
+  assert.deepEqual(restored.hub.hubTrainingV132.lockedDoorIds,[]);
+  assert.equal(restored.events.at(-1).action,'hub:security-release-v180');assert.equal(restored.events.at(-1).doorIds.length,4);
+  const reopened=await fixture(restored.patches.at(-1));assert.deepEqual(reopened.hub.hubTrainingV132.lockedDoorIds,[]);
+  assert.equal(reopened.hub.executeHubTrainingCommandV132('security-release'),false);
+});
+test('confinement is rejected without mutations when a physical leaf is occupied or the console unavailable',async()=>{
+  const subject=await fixture(null,'cctv'),id='command:hub-central-bulkhead';
+  const door=buildHubDoorNetworkV58(HUB_DECKS,HUB_WORLD,0).find(door=>door.id===id),bounds=getHubBulkheadColliderV134(door);
+  subject.hub.npcs.push({id:'occupied-confinement-fixture',x:bounds.x+2,y:532,w:44,h:92,alive:true});
+  const before=structuredClone(subject.hub.hubTrainingV132),events=subject.events.length,patches=subject.patches.length;
+  assert.equal(subject.hub.getHubTrainingCommandsV132().commands.find(command=>command.id==='security-lockdown').enabled,false);
+  assert.equal(subject.hub.executeHubTrainingCommandV132('security-lockdown','command'),false);
+  assert.deepEqual(subject.hub.hubTrainingV132,before);assert.equal(subject.events.length,events);assert.equal(subject.patches.length,patches);
+  subject.hub.npcs.pop();assert.equal(subject.hub.executeHubTrainingCommandV132('security-lockdown','command'),true);
+  subject.hub.pause();const paused=structuredClone(subject.hub.hubTrainingV132);
+  assert.equal(subject.hub.executeHubTrainingCommandV132('security-release'),false);assert.deepEqual(subject.hub.hubTrainingV132,paused);
+  subject.hub.resume();subject.hub.player.x=1700;
+  assert.equal(subject.hub.executeHubTrainingCommandV132('security-release'),false,'Remote access is rejected');
+  assert.deepEqual(subject.hub.hubTrainingV132,paused);
+  assert.equal(planHubSecurityLockdownV180(['command:hub-west-bulkhead'],'command'),null);
+  assert.equal(planHubSecurityLockdownV180(['invented-door'],'command'),null);
+  assert.equal(planHubSecurityLockdownV180([],'invented-deck'),null);
 });
 test('a rejected pending issuance never calls qualified or marks the receipt claimed',async()=>{
   const subject=await completeCourse(),receipt=subject.events.find(event=>event.action==='hub:loader-training-qualified-v132').receipt;

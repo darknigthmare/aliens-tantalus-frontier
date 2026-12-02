@@ -33,3 +33,12 @@ Species19 repose sur un concept Wētā du cycle biologique, et non une mesure du
 La source de style des nouveaux personnages est la famille de PNG déjà produite ; elle ne sert pas de preuve de costume. Les prompts exacts, références d’entrée et corrections sont dans [generation-ledger.json](generation-ledger.json).
 
 La validation du chargement, des silhouettes à l’échelle de jeu et des placements demeure distincte de cette provenance. Une photographie officielle ne garantit ni une géométrie métrique complète, ni tous les raccords spatiaux de la campagne.
+
+
+## Continuation du 2 décembre 2026 — trois personnages prioritaires
+
+- Morrow : [portrait officiel FX](https://www.fxnetworks.com/shows/alien-earth/characters/babou-ceesay-morrow), référence `morrow-reference.jpg`, SHA-256 `0eb3a6c38623a713cae942125da174ed1e751129f20ca2d88afe043408a4404d`. Visage, cheveux, barbe et surchemise crème documentés ; pantalon et chaussures non visibles adaptés. Le PNG mains libres ne remplace jamais le pistolet de campagne.
+- Dame Sylvia : [portrait officiel FX](https://www.fxnetworks.com/shows/alien-earth/characters/essie-davis-dame-sylvia), référence `sylvia-reference.jpg`, SHA-256 `795e38d9a11c0c122a44f440fc03208852e0c8be69bd5ca40d4a67639bcdfb2d`. Boucles asymétriques, boucles d’oreilles, col imprimé et veste claire documentés ; bas de tenue et pose debout adaptés.
+- Boy Kavalier : [photographie officielle D23](https://d23.com/meet-the-cast-and-characters-of-fxs-alien-earth/), référence `boy-reference.jpg`, SHA-256 `9179f1d2d91c429ea2c875c1b1ba9241e6cef4b90950851879d41db7e842e218`. Ensemble crème à bandes brodées, chemise blanche et pieds nus visibles ; passage de la position assise à l’attente debout adapté.
+
+Le PNG Arthur existant donne uniquement le style de rendu. Aucun de ses attributs de costume n’est une preuve pour ces personnages. Les photographies sources restent hors du dépôt ; les trois originaux générés sont conservés sans retouche. Les recadrages sont des rectangles Canvas. Aucune fidélité 1:1, animation complète, vue opposée ou variante d’action n’est déclarée terminée.

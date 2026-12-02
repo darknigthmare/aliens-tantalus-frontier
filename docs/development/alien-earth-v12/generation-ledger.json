@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "date": "2026-11-26",
+  "date": "2026-12-02",
   "tool": "image_gen.imagegen",
-  "policy": "One individual asset per output; final generated PNG bytes preserved. The wall-light and pipette each have one recorded image-generation correction. Source photographs are not redistributed.",
+  "policy": "One individual asset per output; all final generated PNG bytes preserved. Original historical corrections and the three priority idle humans retain their exact prompts and source roles. Source photographs are not redistributed.",
   "entries": [
     {
       "id": "mcsx",
@@ -184,6 +184,39 @@
       "path": "modules/alien-earth/v12/assets/raster-v12/zoo-wall-light-off.png",
       "referencePage": "https://www.fxnetworks.com/shows/alien-earth/production-design",
       "notes": "Unpowered variant derived by image generation from the selected lamp. Needed because R18 is intrinsically unpowered. No world or collision mutation."
+    },
+    {
+      "id": "morrow-idle",
+      "date": "2026-12-02",
+      "prompt": "Create exactly ONE isolated full-body 2D game character sprite of Morrow (Babou Ceesay) from Alien: Earth. Match the first official FX portrait for likeness: sturdy adult Black man with dark brown skin, close short tightly curled black hair, neat short full beard, serious calm expression and broad face. Match his pale cream light utility overshirt with point collar, shoulder seams, chest pockets with slim dark-green detail and white undershirt. He stands idle in RIGHT-facing three-quarter side view, arms lowered, empty relaxed hands. No weapon, no holster, no tactical equipment, no helmet. The portrait does not show his lower body: use unobtrusive muted dark grey plain work trousers and simple charcoal work boots as an explicitly restrained adaptation, without invented logos or extra costume details. The second reference is ONLY for the existing game's rendering style and calm full-height idle composition, NOT that person's face or clothing. Whole head, beard, both hands and all shoes visible with generous transparent margins; same foot baseline. High-detail cinematic realistic hand-painted 2D sprite matching the existing family. Native transparent background with alpha zero outside person, no backdrop, no environment, no floor or cast shadow, no haze or glow, no label, writing, diagram, collage or additional poses. One unarmed man only.",
+      "refs": [
+        "morrow-reference.jpg",
+        "arthur-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-idle-only",
+      "screenExact": false
+    },
+    {
+      "id": "sylvia-idle",
+      "date": "2026-12-02",
+      "prompt": "Create exactly ONE isolated full-body 2D game character sprite of Dame Sylvia (Essie Davis) from Alien: Earth, based on the first official FX reference image for identity. Use the second reference ONLY for rendering style, scale and calm right-facing three-quarter idle stance, not its costume or male body. Preserve Sylvia's pale complexion, blue eyes, mature face, short asymmetrical dark wavy curls, small antique oval gold earrings, subtly patterned dark green-brown open shirt collar and pale ivory fitted utility jacket. She is standing calmly facing RIGHT, arms lowered naturally, empty relaxed hands, feet on the same baseline. The official portrait does not show the lower body: complete unobtrusively with plain muted warm-grey straight trousers and low dark practical shoes, with no added belts, insignia, hat, instruments or gadgets; these lower parts are a restrained adaptation, not claimed documentary costume. Whole head, curls, all fingers and shoes fully visible with transparent margins. High-detail restrained cinematic hand-painted realistic 2D character art matching the provided existing sprite family. Native transparent background with alpha zero outside the silhouette, no environment, no backdrop, no haze or glow, no cast shadow or floor, no text, label, collage or extra poses. One woman only, no weapons.",
+      "refs": [
+        "sylvia-reference.jpg",
+        "arthur-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-idle-only",
+      "screenExact": false
+    },
+    {
+      "id": "boy-idle",
+      "date": "2026-12-02",
+      "prompt": "Create exactly ONE isolated full-body 2D game character sprite of Boy Kavalier (Samuel Blenkin) from Alien: Earth based on the FIRST official D23 photograph. Preserve the slim pale young adult male, tousled dark curly hair, clean-shaven narrow face and youthful self-assured expression. Preserve the photograph's exact cream ivory matching jacket and trousers with open repeating horizontal green-grey embroidered bands, white soft-collared shirt and BARE FEET (no shoes, no socks). Change only the pose from reclining to quiet standing idle, facing RIGHT in three-quarter side profile. Both arms hang naturally beside the body with empty relaxed hands, feet grounded on the same baseline, no exaggerated gesture. The second reference gives ONLY existing game rendering style and upright composition, NOT its face, coat or trousers. Entire head, all curls, fingers and bare toes visible with generous alpha-transparent margins. High-detail restrained cinematic hand-painted realistic 2D character art in the existing sprite family's style; match the supplied costume pattern closely, no invented logos or jewelry. Native transparent background, alpha zero outside the silhouette, no room, chair, floor, cast shadow, haze, glow, text, label, collage, other person or extra pose. Exactly one person, no weapons.",
+      "refs": [
+        "boy-reference.jpg",
+        "arthur-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-idle-only",
+      "screenExact": false
     }
   ]
 }

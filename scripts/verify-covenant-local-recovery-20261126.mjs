@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { preservedCovenantRuntimeV017 } from './covenant-historical-runtime-v019.mjs';
 import { createHash } from 'node:crypto';
 import { readFile, readdir, lstat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -48,7 +49,7 @@ for (const path of [COVENANT_RECOVERY_MANIFEST, COVENANT_RECOVERY_ROOT + '/qa/v0
 }
 
 // Confirm that this preservation pass did not promote any generation or alter gameplay.
-const runtimeBytes = await readFile(join(root, 'dlc/covenant/sprites-v011.json'));
+const { bytes: runtimeBytes } = await preservedCovenantRuntimeV017(root);
 assert.equal(hash(runtimeBytes), 'f43305542a68190d5f44b53305612e58664ddc556ee89e264735e5af9ec1046d');
 const runtime = JSON.parse(runtimeBytes.toString('utf8'));
 assert.equal(runtime.assets.length, 81);

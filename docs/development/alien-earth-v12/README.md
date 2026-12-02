@@ -1,6 +1,6 @@
 # Alien: Earth — intégration et sprites V12
 
-Cette révision restaure le module V11 complet, raccorde son lancement depuis le Tantalus et conserve quinze PNG individuels. Sept images sont nouvelles depuis le point de récupération initial PR78. Les rapports QA distinguent les tests du module, les contrôles du fichier autonome et les allers-retours vers l’hôte, avec leurs fixtures et leurs limites.
+Cette révision restaure le module V11 complet, raccorde son lancement depuis le Tantalus et conserve dix-huit PNG individuels. Le lot du 26 novembre avait ajouté sept images depuis le point de récupération initial PR78 ; le 2 décembre ajoute les attentes de Morrow, Sylvia et Boy. Les rapports QA distinguent les tests du module, les contrôles du fichier autonome et les allers-retours vers l’hôte, avec leurs fixtures et leurs limites.
 
 ## Ressources et usages
 
@@ -26,9 +26,9 @@ Kirsh, Curly et Nibs sont actuellement des silhouettes de catalogue ; leur prés
 
 ## Jouer et générer les fichiers
 
-Le fichier `JOUER_ALIEN_EARTH_V12.html` contient le code, les styles et les quinze images. Il se télécharge puis s’ouvre directement dans le navigateur. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
+Le fichier `JOUER_ALIEN_EARTH_V12.html` contient le code, les styles et les dix-huit images. Il se télécharge puis s’ouvre directement dans le navigateur. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
 
-Le ZIP `ALIEN_EARTH_V12_MODULE_PUBLIC.zip` contient les quarante fichiers du module public, sous `dlc/alien-earth/v12/`. Cette édition utilise des modules JavaScript : servir le dossier extrait avec un serveur HTTP local, ou l’intégrer à la distribution native.
+Le ZIP `ALIEN_EARTH_V12_MODULE_PUBLIC.zip` contient les quarante-trois fichiers du module public, sous `dlc/alien-earth/v12/`. Cette édition utilise des modules JavaScript : servir le dossier extrait avec un serveur HTTP local, ou l’intégrer à la distribution native.
 
 Les deux fichiers sont produits par le workflow [Alien Earth DLC](https://github.com/darknigthmare/aliens-tantalus-frontier/actions/workflows/alien-earth-dlc.yml), dans l’artefact `alien-earth-v12-playable` conservé trente jours. Les sources et la commande de reconstruction restent dans le dépôt :
 
@@ -37,7 +37,7 @@ npm run test:dlc:earth
 node scripts/build-alien-earth-dlc.mjs --standalone --output=earth-export/JOUER_ALIEN_EARTH_V12.html
 ```
 
-## Validation de ce lot
+## Validation historique du lot à quinze images
 
 Le [workflow Earth du code final](https://github.com/darknigthmare/aliens-tantalus-frontier/actions/runs/45846386818) passe **1 266 tests Earth**, **7 tests de succession**, **12 contrôles navigateur DLC/portable** et **deux allers-retours hôte consécutifs** dans un même contexte. Le second retour conserve réellement le document en cache et reprend avec l’audio actif. Les sauvegardes de test restent intactes.
 
@@ -47,7 +47,7 @@ Le rapport conserve les essais locaux qui avaient planté, ainsi que les trois m
 
 - [BIBLE.md](BIBLE.md) : 25 personnages, 70 salles, 49 types de props, 8 profils de créatures, armes, outils, véhicules, terrains et manquants connus.
 - [inventory.json](inventory.json) : inventaire structuré détaillé, portails et sources V11 conservées avec leur date d’origine.
-- [manifest.json](manifest.json) : 15 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
+- [manifest.json](manifest.json) : 18 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
 - [references.md](references.md) : provenance et limites des photographies, portraits et concepts.
 - [generation-ledger.json](generation-ledger.json) : prompts utilisés et deux corrections ciblées des nouveaux props.
 - [CONTINUATION.md](CONTINUATION.md) : reprise technique, historique de panne et vérifications.
@@ -109,3 +109,10 @@ Décoration posée sur R18-island lorsque la table raster est dessinée ; aucun 
 | Zoo — table de laboratoire | [zoo-lab-table.png](../../../modules/alien-earth/v12/assets/raster-v12/zoo-lab-table.png) |
 | Zoo — meuble à vitrages dépolis | [zoo-cabinet.png](../../../modules/alien-earth/v12/assets/raster-v12/zoo-cabinet.png) |
 | Arthur — état sain, attente | [arthur-idle.png](../../../modules/alien-earth/v12/assets/raster-v12/arthur-idle.png) |
+
+
+## Continuation du 2 décembre 2026
+
+Trois PNG individuels s’ajoutent aux quinze originaux conservés : [Morrow](../../../modules/alien-earth/v12/assets/raster-v12/morrow-idle.png), [Dame Sylvia](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png) et [Boy Kavalier](../../../modules/alien-earth/v12/assets/raster-v12/boy-idle.png). Sylvia est utilisée pour le dialogue natif R01/C01, Boy pour R31/C08. Morrow reste un aperçu mains libres de catalogue : le pistolet imposé en campagne ne disparaît pas. Les actions et les mauvais chapitres gardent le rendu animé.
+
+L’inventaire passe de dix-neuf à seize personnages sans PNG individuel ; les neuf silhouettes raster restent des poses isolées. Les bas de tenue de Morrow/Sylvia et les poses debout sont des adaptations, avec photographies officielles et empreintes dans `references.md`. Le détail des contrôles actuels et des essais échoués figure dans `CONTINUATION.md` ; les résultats historiques ci-dessus ne sont pas transférés au nouveau lot. Aucune fidélité 1:1 n’est certifiée.

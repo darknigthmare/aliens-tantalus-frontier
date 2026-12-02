@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "release": "0.19.0",
+  "sourceManifest": "assets/openai/sprites/alien-covenant-v015/manifest.json",
+  "sourceManifestSha256": "0b6679217b73a5c07c43e7384ada3a31f080bbb33d618f61c74331a46c9ddb62",
+  "nativeSimulationUnchanged": true,
+  "verified1to1": false,
+  "cycles": [
+    {
+      "id": "ricks-walk",
+      "kind": "human",
+      "key": "ricks",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "ricks-bridge"
+      ],
+      "rooms": [
+        "bridge"
+      ],
+      "angularFrequency": 1.8,
+      "frames": [
+        "ricks-walk-01",
+        "ricks-walk-02",
+        "ricks-walk-03",
+        "ricks-walk-04",
+        "ricks-walk-05",
+        "ricks-walk-06",
+        "ricks-walk-07",
+        "ricks-walk-08"
+      ],
+      "untilVisited": "infirmary"
+    },
+    {
+      "id": "oram-walk",
+      "kind": "human",
+      "key": "oram",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "oram-bridge"
+      ],
+      "rooms": [
+        "bridge"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "oram-walk-01",
+        "oram-walk-02",
+        "oram-walk-03",
+        "oram-walk-04",
+        "oram-walk-05",
+        "oram-walk-06",
+        "oram-walk-07",
+        "oram-walk-08"
+      ],
+      "untilVisited": "landing"
+    }
+  ]
+}

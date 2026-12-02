@@ -23,6 +23,26 @@ ROUTE = "/dlc/fleuve-de-la-douleur/"
 DERIVED = ROUTE + "visual-v1/JOUER.html"
 PREFIX = "atf.dlc.river-of-pain."
 
+# Observe the renderer actually called by live frames. These wrappers record
+# presentation calls only; they never assign a body, weapon or simulation field.
+OBSERVE_PLAYER_POSE = r"""() => {
+  const renderer=ROP_APP.renderer, person=renderer.person, draw=ROP_SPRITES.draw;
+  let playerPass=false;
+  globalThis.__ropPoseObservation={asset:null,body:null};
+  renderer.person=function(body,id,player,multiplier){
+    const previous=playerPass;
+    if(player){playerPass=true;__ropPoseObservation.asset=null;
+      __ropPoseObservation.body={id,crouch:!!body.crouch,stowed:!!body.stowed};}
+    try{return person.call(this,body,id,player,multiplier);}finally{playerPass=previous;}
+  };
+  ROP_SPRITES.draw=function(ctx,entry,placement){
+    const result=draw.call(this,ctx,entry,placement);
+    if(result&&playerPass&&ctx===renderer.ctx)__ropPoseObservation.asset=entry.asset.id;
+    return result;
+  };
+  globalThis.__ropStopPoseObservation=()=>{renderer.person=person;ROP_SPRITES.draw=draw;};
+}"""
+
 
 def storage(frame, dlc=False):
     return frame.evaluate("""({prefix,dlc}) => Object.fromEntries(
@@ -104,7 +124,8 @@ COMPOSITION = r"""() => {
       if(a.category==='person'){
         const resident=ROP_DATA.life.residents.find(def=>def.id===id);
         if(resident)body.appearance=resident;
-        body.crouch=a.pose==='crouch';body.stowed=a.pose==='stowed';
+        body.crouch=a.pose==='crouch';body.stowed=a.pose==='stowed'
+          ||a.pose==='crouch'&&a.weapon==='none'&&['brackett','paris'].includes(id);
         if(resident&&a.accessory)renderer.resident({...body,wait:1,alarm:0},resident,renderer.fidelitySim);
         else renderer.person(body,resident?'anne':id,Boolean(ROP_DATA.characters[id]));
       }else if(a.category==='creature'){
@@ -268,6 +289,17 @@ def main():
             frame.locator("#start").click()
             frame.get_by_role("button", name="PRENDRE LE CONTRÔLE", exact=True).click()
             frame.wait_for_function("ROP_APP.started && !ROP_APP.modal")
+            if any(a["id"] == "brackett-crouch-pulse-right" for a in assets):
+                frame.evaluate(OBSERVE_PLAYER_POSE)
+                frame.locator("#scene").focus()
+                page.keyboard.press("KeyC")
+                frame.wait_for_function("ROP_APP.simulation.s.player.crouch && __ropPoseObservation.asset==='brackett-crouch-pulse-right'")
+                check("Native C input draws Brackett's actual crouched M41A pose", frame.evaluate("__ropPoseObservation.body.id==='brackett'"))
+                screenshot("01a-native-brackett-crouch.png")
+                page.keyboard.press("KeyC")
+                frame.wait_for_function("!ROP_APP.simulation.s.player.crouch && __ropPoseObservation.asset===null")
+                check("Standing immediately returns to the native uncovered armed body", True)
+                frame.evaluate("__ropStopPoseObservation()")
             initial = observed(frame)
             frame.locator("#scene").focus()
             page.keyboard.down("KeyD")
@@ -346,6 +378,34 @@ def main():
                 check("Declared equipment PNGs appear beside native controls and counts", expected_items.issubset(set(shown)))
                 report["nativeInventoryImages"] = sorted(set(shown))
                 screenshot("03-native-inventory.png")
+            if any(a["id"] == "paris-crouch-pulse-right" for a in assets):
+                # This explicit, validated chapter fixture is not a playthrough
+                # of the preceding eight chapters. Import uses ordinary UI.
+                prepared = frame.evaluate("""() => {
+                  const s=ROP_CORE.createState('story','hybrid'), chapter=ROP_DATA.chapters[8];
+                  s.chapter=8;s.character=chapter.character;s.room=chapter.start;s.phase=chapter.phase;
+                  s.visited=[chapter.start];
+                  const def=ROP_DATA.characters[s.character];
+                  s.player.ammo=def.clip;s.player.reserve=def.reserve;s.player.medkits=def.medkits;s.player.flares=def.flares;
+                  return new ROP_CORE.Simulation(ROP_CORE.validateState(s)).save();
+                }""")
+                fixture_file = output / "declared-paris-chapter8-fixture.json"
+                fixture_file.write_text(prepared, encoding="utf-8")
+                report["parisFixture"] = {"kind": "validated-native-import", "chapter": 8,
+                    "precedingChaptersPlayed": False, "file": fixture_file.name}
+                frame.locator("#import-file").set_input_files(str(fixture_file))
+                frame.get_by_role("button", name="CHARGER", exact=True).click()
+                frame.get_by_role("button", name="REPRENDRE LE PARCOURS", exact=True).click()
+                frame.wait_for_function("ROP_APP.simulation.s.character==='paris' && !ROP_APP.modal")
+                frame.evaluate(OBSERVE_PLAYER_POSE)
+                frame.locator("#scene").focus()
+                page.keyboard.press("KeyC")
+                frame.wait_for_function("ROP_APP.simulation.s.player.crouch && __ropPoseObservation.asset==='paris-crouch-pulse-right'")
+                check("Native C input after declared import draws Paris's own crouched M41A pose", True)
+                screenshot("04-native-paris-crouch.png")
+                page.keyboard.press("KeyC")
+                frame.wait_for_function("!ROP_APP.simulation.s.player.crouch && __ropPoseObservation.asset===null")
+                frame.evaluate("__ropStopPoseObservation()")
             if not args.file_only:
                 frame.locator("#scene").focus()
                 page.keyboard.press("F6")

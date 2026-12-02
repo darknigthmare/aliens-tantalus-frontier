@@ -550,14 +550,15 @@ test('new costume cycles reject foreign rooms, unsupplied order and cross-versio
 });
 
 function npcWalkingManifest(frequency = 2.1, key = 'walter') {
-  const room = key === 'upworth' ? 'comms' : 'cryo';
-  const version = key === 'upworth' ? '017' : '014', actorId = key + '-' + room;
+  const onboard = ['ricks', 'oram'].includes(key);
+  const room = onboard ? 'bridge' : key === 'upworth' ? 'comms' : 'cryo';
+  const version = onboard ? '015' : key === 'upworth' ? '017' : '014', actorId = key + '-' + room;
   const frames = Array.from({ length: 8 }, (_, index) => {
     const id = key + '-walk-' + String(index + 1).padStart(2, '0');
     return asset({ id, key, state: 'walk', rooms: [room], actors: [actorId],
       path: '/assets/openai/sprites/alien-covenant-v' + version + '/' + id + '.png' });
   });
-  return { schemaVersion: 1, release: key === 'upworth' ? '0.17.0' : '0.14.0', assets: frames, cycles: [{
+  return { schemaVersion: 1, release: onboard ? '0.19.0' : key === 'upworth' ? '0.17.0' : '0.14.0', assets: frames, cycles: [{
     id: key + '-walk', kind: 'human', key, state: 'walk', consumer: 'npc',
     actors: [actorId], angularFrequency: frequency, frames: frames.map(row => row.id)
   }] };
@@ -566,7 +567,8 @@ function npcWalkingManifest(frequency = 2.1, key = 'walter') {
 function npcHarness(key = 'walter') {
   // Accessors let the test advance an external observation timeline while the
   // actual objects read by the renderer remain deeply frozen.
-  const room = key === 'upworth' ? 'comms' : 'cryo', speed = key === 'upworth' ? 22 : 26;
+  const room = ['ricks', 'oram'].includes(key) ? 'bridge' : key === 'upworth' ? 'comms' : 'cryo';
+  const speed = ['ricks', 'upworth'].includes(key) ? 22 : 26;
   const timeline = { time: 0, x: key === 'upworth' ? 1050 : 450, z: .5, y: 0, facing: 1, phase: 'walk',
     room, profile: key, gun: null };
   const person = freeze({ id: key + '-' + room, room,
@@ -883,3 +885,93 @@ test('unavailable lake, every other room and a night request retain their native
   }
 });
 
+
+
+// V019: these tests use two real native bridge patrols together. A single
+// last-observed actor cannot animate both inhabitants of the same room.
+function bridgeWalkingManifest() {
+  const ricks = npcWalkingManifest(1.8, 'ricks'), oram = npcWalkingManifest(2.1, 'oram');
+  return { ...ricks, assets: [...ricks.assets, ...oram.assets], cycles: [...ricks.cycles, ...oram.cycles] };
+}
+
+test('V019 promotes only complete Ricks and Oram bridge cycles at exact identities', () => {
+  const raw = bridgeWalkingManifest(), compiled = compileManifest(raw);
+  assert.equal(compiled.entries.length, 16); assert.equal(compiled.cycles.length, 2);
+  for (const key of ['ricks', 'oram']) {
+    assert.ok(compiled.resolve('human', key, 'walk', 'bridge', 1, key + '-bridge'));
+    for (const id of [null, key + '-field', 'walter-cryo', 'daniels'])
+      assert.equal(compiled.resolve('human', key, 'walk', 'bridge', 1, id), null);
+    for (const room of ['cryo', 'landing', 'infirmary'])
+      assert.equal(compiled.resolve('human', key, 'walk', room, 1, key + '-bridge'), null);
+  }
+  for (const mutate of [
+    x => { x.release = '0.17.0'; }, x => { x.assets.pop(); },
+    x => { x.assets[0].actors = ['oram-bridge']; }, x => { x.assets[0].rooms = ['landing']; },
+    x => { x.assets[0].path = x.assets[0].path.replace('v015', 'v017'); },
+    x => { x.cycles[0].frames.reverse(); }, x => { x.cycles[0].consumer = 'player'; },
+    x => { x.assets.push(asset({ id: 'prop-david-sketchbook', kind: 'prop', key: 'notebook',
+      path: '/assets/openai/sprites/alien-covenant-v015/prop-david-sketchbook.png' })); }
+  ]) { const invalid = bridgeWalkingManifest(); mutate(invalid); assert.throws(() => compileManifest(invalid)); }
+});
+
+test('both native bridge patrols show eight phases in both directions without changing simulation', () => {
+  const { CovenantEngine } = require('../dlc/covenant/core.js');
+  const data = require('../dlc/covenant/content.js'), engine = new CovenantEngine(data);
+  engine.enter('bridge'); // Disclosed room fixture; positions, routes and speeds are native.
+  const h = harness([], { manifest: bridgeWalkingManifest(), realEngine: engine });
+  h.renderer.W = 3000; // Canvas double covers the full native room, without camera mutation.
+  const playerBefore = JSON.stringify(engine.state.player), observed = {};
+  for (const key of ['ricks', 'oram']) observed[key] = { '-1': new Set(), '1': new Set() };
+  for (let tick = 0; tick < 7200; tick++) {
+    engine.tick(1 / 60, {});
+    for (const person of engine.crew()) {
+      const key = engine.crewRole(person), before = JSON.stringify(engine.state), count = h.commands.length;
+      h.renderer.human(person, key, person.phase === 'walk');
+      assert.equal(JSON.stringify(engine.state), before);
+      if (observed[key]) for (const row of h.commands.slice(count))
+        if (row[0] === 'drawImage') observed[key][person.facing].add(row[1].id);
+    }
+    if (Object.values(observed).every(d => d['1'].size === 8 && d['-1'].size === 8)) break;
+  }
+  for (const key of ['ricks', 'oram']) {
+    assert.equal(observed[key]['1'].size, 8, key + ' forward phases');
+    assert.equal(observed[key]['-1'].size, 8, key + ' reverse phases');
+  }
+  assert.equal(JSON.stringify(engine.state.player), playerBefore);
+});
+
+for (const key of ['ricks', 'oram']) test(key + ': blocked intent and departed or changed actor retain native rendering', () => {
+  for (const invalidate of [
+    h => { h.step(0); }, h => { h.timeline.phase = 'idle'; h.step(); },
+    h => { h.timeline.y = 1; h.step(); }, h => { h.timeline.gun = 'f90'; h.step(); },
+    h => { h.timeline.profile = 'daniels-work'; h.step(); },
+    h => { h.timeline.room = 'landing'; h.step(); }, h => { h.step(1, .2); },
+    h => { h.timeline.time -= 1; h.step(); }
+  ]) {
+    const h = npcHarness(key); h.renderer.W = 3000; h.draw(); h.step(); h.draw();
+    assert.equal(h.pngs().length, 1); invalidate(h); h.draw(); assert.equal(h.pngs().length, 1);
+  }
+  const { CovenantEngine } = require('../dlc/covenant/core.js');
+  const data = require('../dlc/covenant/content.js'), engine = new CovenantEngine(data);
+  engine.enter('bridge'); const person = engine.crew().find(a => a.id === key + '-bridge');
+  const h = harness([], { manifest: npcWalkingManifest(2.1, key), realEngine: engine }); h.renderer.W = 3000;
+  h.renderer.human(person, key); engine.state.visited.push(key === 'oram' ? 'landing' : 'infirmary');
+  assert.equal(engine.crew().some(a => a.id === person.id), false);
+  // Even an obsolete draw request cannot animate someone who has departed.
+  person.phase = 'walk'; person.x += 1; engine.state.time += 1 / 60;
+  h.renderer.human(person, key, true);
+  assert.equal(h.commands.filter(row => row[0] === 'drawImage').length, 0);
+});
+
+test('a failed Ricks frame disables only his cycle while Oram remains fully available', () => {
+  const raw = bridgeWalkingManifest(), created = [];
+  class ImageDouble { constructor() { created.push(this); } }
+  const registry = createRegistry({ manifest: raw, ImageClass: ImageDouble });
+  registry.sprite('human', 'oram', 'walk', 'bridge', .1, 'oram-bridge');
+  for (const image of created) { image.naturalWidth = 140; image.naturalHeight = 240; image.onload(); }
+  registry.sprite('human', 'ricks', 'walk', 'bridge', .1, 'ricks-bridge');
+  for (const image of created.slice(8, 15)) { image.naturalWidth = 140; image.naturalHeight = 240; image.onload(); }
+  created[15].onerror();
+  assert.equal(registry.sprite('human', 'ricks', 'walk', 'bridge', .1, 'ricks-bridge'), null);
+  assert.ok(registry.sprite('human', 'oram', 'walk', 'bridge', .1, 'oram-bridge'));
+});

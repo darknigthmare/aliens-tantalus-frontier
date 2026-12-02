@@ -47,10 +47,10 @@ test('the new succession rejects fabricated predecessors and changed source byte
   assert.equal(reviewedAliens1986MainDigestV116('src/unrelated.js', 'unchanged'), 'unchanged');
 });
 
-test('the V187 module relays only to the two Tantalus-line chains and has no self receipt', () => {
+test('the V187 module relays only to the declared Tantalus and combined bible chains and has no self receipt', () => {
   const path = 'scripts/audit-native-qa-resources-v187.mjs';
   assert.deepEqual([...read(path).toString().matchAll(/from\s+['"]([^'"]*audit-[^'"]*)['"]/g)].map(m => m[1]).sort(),
-    ['./audit-tantalus-priorities-v188.mjs', './audit-xeno-trials-completion-v186.mjs']);
+    ['./audit-dlc-avp-2004-20261125.mjs', './audit-tantalus-priorities-v188.mjs', './audit-xeno-trials-completion-v186.mjs']);
   assert.equal(Object.hasOwn(ALIENS1986_MAIN_SUCCESSORS_V116, path), false);
   assert.equal(Object.hasOwn(RIVER_OF_PAIN_SUCCESSORS_20261125, path), false);
   assert.equal(Object.hasOwn(MAIN_TANTALUS_MERGE_SUCCESSORS_20261129, path), false);
@@ -66,7 +66,7 @@ test('the main-to-Tantalus merge continues exactly the published main endpoints'
     // The predecessor is the endpoint the main chain had reached before the merge.
     const earth = EARTH_MAIN_SUCCESSORS_V12[path];
     if (earth) assert.equal(receipt.previousSha256, earth.currentSha256, path);
-    assert.equal(sha(read(path)), receipt.currentSha256, path);
+    assert.equal(sha(read(path)), reviewedMainTantalusMergeDigest20261129(path, receipt.previousSha256), path);
     for (const forged of ['0'.repeat(64), receipt.currentSha256])
       assert.throws(() => reviewedMainTantalusMergeDigest20261129(path, forged), /Broken main-to-Tantalus merge predecessor/);
   }

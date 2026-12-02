@@ -7,6 +7,7 @@
   const ASSET_ROOT_V012 = '/assets/openai/sprites/alien-covenant-v012/';
   const ASSET_ROOT_V013 = '/assets/openai/sprites/alien-covenant-v013/';
   const ASSET_ROOT_V014 = '/assets/openai/sprites/alien-covenant-v014/';
+  const ASSET_ROOT_V015 = '/assets/openai/sprites/alien-covenant-v015/';
   const ASSET_ROOT_V016 = '/assets/openai/sprites/alien-covenant-v016/';
   const ASSET_ROOT_V017 = '/assets/openai/sprites/alien-covenant-v017/';
   // These are the actual player costume scopes; the three ducts require crawling.
@@ -24,7 +25,9 @@
   });
   const NPC_WALK_SCOPES = Object.freeze({
     walter: Object.freeze({ rooms: Object.freeze(['cryo']), actors: Object.freeze(['walter-cryo']), sourceRoot: ASSET_ROOT_V014 }),
-    upworth: Object.freeze({ rooms: Object.freeze(['comms']), actors: Object.freeze(['upworth-comms']), sourceRoot: ASSET_ROOT_V017 })
+    upworth: Object.freeze({ rooms: Object.freeze(['comms']), actors: Object.freeze(['upworth-comms']), sourceRoot: ASSET_ROOT_V017 }),
+    ricks: Object.freeze({ rooms: Object.freeze(['bridge']), actors: Object.freeze(['ricks-bridge']), sourceRoot: ASSET_ROOT_V015 }),
+    oram: Object.freeze({ rooms: Object.freeze(['bridge']), actors: Object.freeze(['oram-bridge']), sourceRoot: ASSET_ROOT_V015 })
   });
   const MANIFEST_URL = '/dlc/covenant/sprites-v011.json';
   const KINDS = new Set(['human', 'creature', 'weapon', 'prop', 'background']);
@@ -35,11 +38,11 @@
     return Object.freeze(v.slice());
   };
   function compileManifest(raw) {
-    if (!raw || raw.schemaVersion !== 1 || !['0.11.0', '0.12.0', '0.13.0', '0.14.0', '0.17.0'].includes(raw.release) || !Array.isArray(raw.assets)) {
+    if (!raw || raw.schemaVersion !== 1 || !['0.11.0', '0.12.0', '0.13.0', '0.14.0', '0.17.0', '0.19.0'].includes(raw.release) || !Array.isArray(raw.assets)) {
       throw new Error('Invalid Covenant sprite manifest');
     }
     const definitions = raw.cycles === undefined ? [] : raw.cycles;
-    if (!Array.isArray(definitions) || definitions.length && !['0.12.0', '0.13.0', '0.14.0', '0.17.0'].includes(raw.release)) {
+    if (!Array.isArray(definitions) || definitions.length && !['0.12.0', '0.13.0', '0.14.0', '0.17.0', '0.19.0'].includes(raw.release)) {
       throw new Error('Invalid Covenant sprite cycles');
     }
     const frameOwners = new Map(), cycleIds = new Set();
@@ -49,8 +52,9 @@
         || cycle.kind !== 'human' || !npc && !Object.hasOwn(WALK_ROOMS, cycle.key) || cycle.state !== 'walk'
         || raw.release === '0.12.0' && cycle.key !== 'daniels-work'
         || cycle.id !== cycle.key + '-walk'
-        || (npc ? !['0.14.0', '0.17.0'].includes(raw.release)
-          || cycle.key === 'upworth' && raw.release !== '0.17.0' || cycle.consumer !== 'npc'
+        || (npc ? !['0.14.0', '0.17.0', '0.19.0'].includes(raw.release)
+          || cycle.key === 'upworth' && !['0.17.0', '0.19.0'].includes(raw.release)
+          || ['ricks', 'oram'].includes(cycle.key) && raw.release !== '0.19.0' || cycle.consumer !== 'npc'
           || JSON.stringify(cycle.actors) !== JSON.stringify(NPC_WALK_SCOPES[cycle.key].actors)
           || !finite(cycle.angularFrequency) || cycle.angularFrequency <= 0 || cycle.angularFrequency > 11
           : cycle.angularFrequency !== 11 || cycle.consumer !== undefined || cycle.actors !== undefined)
@@ -65,7 +69,8 @@
       }
     }
     const byId = new Map(), byState = new Map(), byCycle = new Map();
-    const roots = raw.release === '0.17.0' ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V016, ASSET_ROOT_V017]
+    const roots = raw.release === '0.19.0' ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V015, ASSET_ROOT_V016, ASSET_ROOT_V017]
+      : raw.release === '0.17.0' ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V016, ASSET_ROOT_V017]
       : raw.release === '0.14.0' ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014]
       : raw.release === '0.13.0' ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013]
       : raw.release === '0.12.0' ? [ASSET_ROOT, ASSET_ROOT_V012] : [ASSET_ROOT];
@@ -80,7 +85,7 @@
         throw new Error('Invalid Covenant sprite identity: ' + id);
       }
       if (kind === 'human' && state === 'walk'
-        && [ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V017].some(base => path.startsWith(base)) && !frameOwners.has(id)) {
+        && [ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V015, ASSET_ROOT_V017].some(base => path.startsWith(base)) && !frameOwners.has(id)) {
         throw new Error('Walk frame is not part of a complete declared cycle: ' + id);
       }
       const b = input.alphaBounds;
@@ -118,6 +123,12 @@
         || JSON.stringify(rooms) !== JSON.stringify(NPC_WALK_SCOPES.upworth.rooms)
         || JSON.stringify(actors) !== JSON.stringify(NPC_WALK_SCOPES.upworth.actors))) {
         throw new Error('Invalid V017 NPC admission: ' + id);
+      }
+      if (path.startsWith(ASSET_ROOT_V015) && (kind !== 'human' || !['ricks', 'oram'].includes(key)
+        || state !== 'walk' || !frameOwners.has(id)
+        || JSON.stringify(rooms) !== JSON.stringify(NPC_WALK_SCOPES[key].rooms)
+        || JSON.stringify(actors) !== JSON.stringify(NPC_WALK_SCOPES[key].actors))) {
+        throw new Error('Invalid V015 NPC admission: ' + id);
       }
       const background = kind === 'background';
       if (background ? id !== 'background-planet4-lake' || key !== 'landing' || state !== 'idle'
@@ -239,7 +250,7 @@
           ready: cycle.frames.every(frame => images.get(frame.id)?.status === 'ready') })),
         images: [...images].map(([id, value]) => ({ id, status: value.status })) }) });
   }
-  const api = Object.freeze({ ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V016, ASSET_ROOT_V017, WALK_ROOMS, NPC_WALK_SCOPES,
+  const api = Object.freeze({ ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V015, ASSET_ROOT_V016, ASSET_ROOT_V017, WALK_ROOMS, NPC_WALK_SCOPES,
     MANIFEST_URL, compileManifest, createRegistry });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {

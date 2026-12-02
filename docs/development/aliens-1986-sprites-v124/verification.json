@@ -1,0 +1,107 @@
+{
+  "schema": "aliens1986-verification-v124",
+  "date": "2026-12-02",
+  "sourceBaseCommit": "9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4",
+  "testedSourceState": "working-tree V124, source hashes below",
+  "state": "TARGETED_NATIVE_PRESENTATION_PASS",
+  "nativeImageMetadataMeasured": true,
+  "sourcePixelsEdited": false,
+  "targetedNode": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "command": "node --test scripts/verify-aliens1986-raster-states-v124.mjs"
+  },
+  "historicalPresentation": {
+    "unitChecks": 350,
+    "passed": true,
+    "command": "node scripts/verify-aliens1986-raster-presentation-v116.mjs"
+  },
+  "targetedIntegration": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "scope": "builder and immutable predecessor records; source byte rejection; V123-to-V124 derivative receipt"
+  },
+  "browser": {
+    "normalPreparedStates": 9,
+    "fallbackPixelComparisons": 9,
+    "nativeDerivedOperationStarted": true,
+    "errors": [],
+    "scope": "Native V114 session actors, explicit hp/phase/alive/route/facing preparation; isolated drawing only; no full campaign.",
+    "command": "node scripts/qa-aliens1986-states-v124.mjs <evidence-output>",
+    "evidenceReceiptSha256": "93238e4bb9afbc7c9d06d37e68b8edeccaf45c2a26f31fe0c3f5bb7cfec92e3f"
+  },
+  "admission": {
+    "ok": true,
+    "rasterAssets": 169,
+    "recoveredFiles": 1159
+  },
+  "humanValidation": false,
+  "filmFidelityValidated": false,
+  "completeAnimationCyclesValidated": 0,
+  "remaining": [
+    "Full animation cycles and directional transitions",
+    "Exact film injury/costume and motion references",
+    "Historical source-byte recovery",
+    "Terrain and campaign gaps",
+    "Combined release source/audit/build validation is separate from this scoped receipt"
+  ],
+  "testedSourceSha256": {
+    "scripts/derive-aliens1986-raster-v116.mjs": "7f56458e8b55539af7caba3215d92efab014b5dc1424438e33ff5c396e716a46",
+    "scripts/public-aliens1986-dlc-admissions.mjs": "c53bd51cd02d685e639786422b92ef80c58bfc9ccd8f9e06f4fe38d4aca7183b",
+    "modules/aliens-1986/v124/raster-states-v124.mjs": "15e9cc5107d7d3c5c1491c225fcdf3052393bae20958a558bf828cc66d2c503e",
+    "scripts/verify-aliens1986-raster-states-v124.mjs": "883b87c91f7667a3a6e57ed31c2dd078561e989bbfd3d4d188ac605fd1c056ca",
+    "scripts/qa-aliens1986-states-v124.mjs": "bf4b408ed4e994c35c3c1b605eb2eeac5779672171d794fb0153bbb74557f978"
+  },
+  "newAssets": [
+    {
+      "id": "facehugger-attack-right",
+      "sha256": "9aa0b511922befed76f2860c321a1c80d825fadc1157cee40f2ddaf3a3e3d81c",
+      "width": 1536,
+      "height": 1024,
+      "bbox": [
+        31,
+        150,
+        1502,
+        847
+      ],
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "id": "facehugger-death-right",
+      "sha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8",
+      "width": 1536,
+      "height": 1024,
+      "bbox": [
+        112,
+        306,
+        1385,
+        716
+      ],
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "id": "hicks-wounded-right",
+      "sha256": "a877f1854b092ef762205d3532833330a0cf8c0705861313a512aad333946896",
+      "width": 1024,
+      "height": 1536,
+      "bbox": [
+        236,
+        54,
+        789,
+        1503
+      ],
+      "alphaRange": [
+        0,
+        254
+      ]
+    }
+  ]
+}

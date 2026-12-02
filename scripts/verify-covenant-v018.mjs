@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { preservedCovenantRuntimeV017, readCovenantHistoricalFileV018 } from './covenant-historical-runtime-v019.mjs';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -19,8 +20,10 @@ const manifestBytes = await read(manifestPath);
 const manifest = compileCovenantArchitectureV018(manifestBytes);
 const provenance = await json('docs/covenant/PROVENANCE_V018.json');
 const bible = await json('docs/covenant/BIBLE_COVENANT_V018.json');
-const runtime = await json('dlc/covenant/sprites-v011.json');
-assert.equal(hash(await read('dlc/covenant/sprites-v011.json')), 'f43305542a68190d5f44b53305612e58664ddc556ee89e264735e5af9ec1046d');
+// This catalogue audit retains its original V018 baseline. The helper also
+// verifies that all its runtime bindings survive unchanged in the current game.
+const { manifest: runtime, bytes: historicalRuntimeBytes, current } = await preservedCovenantRuntimeV017(root);
+assert.equal(hash(historicalRuntimeBytes), 'f43305542a68190d5f44b53305612e58664ddc556ee89e264735e5af9ec1046d');
 assert.equal(runtime.assets.length, 81);
 assert.equal(runtime.release, '0.17.0');
 assert.equal(provenance.sourceManifest.sha256, hash(manifestBytes));
@@ -48,7 +51,7 @@ for (const pin of provenance.historicalSourceManifests) {
 }
 assert.equal(historicalCount, 154);
 for (const pin of [...provenance.frozenDocuments, ...provenance.unchangedRuntimeFiles]) {
-  const bytes = await read(pin.path);
+  const bytes = await readCovenantHistoricalFileV018(root, pin.path);
   assert.equal(bytes.length, pin.bytes, pin.path);
   assert.equal(hash(bytes), pin.sha256, pin.path);
 }
@@ -166,7 +169,8 @@ assert.equal(hash(await read(browser.screenshot.path)), browser.screenshot.sha25
 for (const row of [...manifest.assets, ...manifest.documentaryCandidates]) assert.equal(browser.nativeImageHashes[row.id], row.sha256);
 console.log(JSON.stringify({ ok: true, historicalPngsPreserved: historicalCount,
   historicalRecoveryFilesPreserved: recovery.files.length, selectedNewCataloguePngs: 1,
-  cumulativeProductionPngs: 155, runtimePngsUnchanged: runtime.assets.length,
+  cumulativeProductionPngs: 155, historicalRuntimePngsPreserved: runtime.assets.length,
+  currentRuntimePngs: current.assets.length, scope: 'V018 historical catalogue and preserved baseline',
   documentaryCandidateOutsideProduction: 1, completedWorldFamilies: 0,
   alteredManifestRejected: true, alteredPngRejected: true, unknownPathsRejected: true,
   workflowSparseCheckoutCoversVerifiedSources: true,

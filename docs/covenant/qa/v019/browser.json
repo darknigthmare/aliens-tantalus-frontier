@@ -1,0 +1,3470 @@
+{
+  "ok": true,
+  "sourceBefore": {
+    "dlc/covenant/index.html": "83bbacdf4938b3418262ca006edef4dd393601ca2243cee14e878a3e33723694",
+    "dlc/covenant/sprites-v011.json": "6fddef724b7e743b3a36f19a09696cb1c6e018b7e56fe01a880dd1a0e5caca57",
+    "modules/covenant/dlc/covenant/sprite-art-v011.js": "06f6c60c0c699c64d7d04484809148b0675199b6b8cab5bf3199369445276e8f",
+    "modules/covenant/dlc/covenant/sprite-registry-v011.js": "384204e3d7b1e6a3be5310ecd223331ac667122f0d598ed9db6c39ba26d50adb",
+    "modules/covenant/dlc/covenant/core.js": "6052d2b6ce8c31308f55512126f72613133e206dc937afcfd196e2699d92fadf",
+    "modules/covenant/dlc/covenant/content.js": "bb75178f8beaa504e393251c44a2aceec851318175642082cf4b5b6d90c4e680",
+    "assets/openai/sprites/alien-covenant-v015/manifest.json": "0b6679217b73a5c07c43e7384ada3a31f080bbb33d618f61c74331a46c9ddb62",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-01.png": "141b291fcd3054aa70663a664c1157e455dcc6ba915745a34f758972163a1c37",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-02.png": "d31760ba62547fc3073bb79b6d26c1b07a8476844ec6834f5fdc8439018e4bf2",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-03.png": "6fe5cd674690b1c91289fbf8c53f09c2f3b111ae6bada8840b8737bc3de29478",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-04.png": "4faf90e444093d0893b6bc068028b1711e1d513cdb4d5e5034afc28633d4bdb7",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-05.png": "7bbad5c024f2a9b8d84c32f8d82ff78749611b886de58cda7c00dcf5d4a78dc4",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-06.png": "923762e387b87366e068e8ecc727458597ae6ae4b1c5f44cb5cb17f93118cd4f",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-07.png": "d8d28795fb8eba4745ae82c6043f95e76722a8f9a0d0ae975395ea631891c388",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-08.png": "fa4eb2a4534356eab31efe2c6f745fcee2978e390210624c284fa8b44915aa3f",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-01.png": "fd8644466668e17a0b9417ca657fef551271faee5adb13011e41185775558b32",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-02.png": "124ba708d2cf4cb87edf9cfbe2b0f09982e33adcf67ba937385f9ac9bf1f4bd3",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-03.png": "02eb335c09572fdb52f18de180ca14e89283f932c08d71cddd3018150a49be6c",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-04.png": "09874043f558563ff9e94bb7e0223cec9012764b3bd114592ca0700565e8b17e",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-05.png": "76a633bc3da12c605e1c8ab9294568074442ebe2b1d3ee8ae02863e8a838cd3b",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-06.png": "3ae97698ecc31104995a9b8f6eafe623cbd7eedf0f41af8048c9235c228dddfb",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-07.png": "584ea77a38a12817718ed7ca9e9ecf4f35d9326b5950b9e8affad32e00d143b7",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-08.png": "5c5bdaad9722f9ad313724939df1c7ee855d9cee8925c84bb84361fb12ad6e27"
+  },
+  "checks": [
+    {
+      "name": "normal: original bridge presences and routes exist",
+      "ok": true
+    },
+    {
+      "name": "normal: all intended phases draw in both native travel directions",
+      "ok": true
+    },
+    {
+      "name": "normal: rendering does not write simulation state",
+      "ok": true
+    },
+    {
+      "name": "normal: all sixteen original walk images decoded",
+      "ok": true
+    },
+    {
+      "name": "failed-ricks-phase: original bridge presences and routes exist",
+      "ok": true
+    },
+    {
+      "name": "failed-ricks-phase: all intended phases draw in both native travel directions",
+      "ok": true
+    },
+    {
+      "name": "failed-ricks-phase: rendering does not write simulation state",
+      "ok": true
+    },
+    {
+      "name": "failed-ricks-phase: failed phase disables entire Ricks cycle only",
+      "ok": true
+    },
+    {
+      "name": "Native PNGs and runtime sources remain unchanged during observation",
+      "ok": true
+    },
+    {
+      "name": "No browser page errors",
+      "ok": true
+    }
+  ],
+  "contexts": [
+    {
+      "mode": "normal",
+      "fixture": {
+        "room": "bridge",
+        "player": {
+          "x": 1505,
+          "z": 0.92,
+          "y": 0,
+          "hp": 100,
+          "stamina": 100,
+          "facing": 1
+        },
+        "actors": [
+          {
+            "id": "oram-bridge",
+            "room": "bridge",
+            "x": 1150,
+            "z": 0.5,
+            "y": 0,
+            "facing": -1,
+            "node": 0,
+            "wait": 2,
+            "phase": "idle",
+            "nav": [],
+            "navClock": 0
+          },
+          {
+            "id": "ricks-bridge",
+            "room": "bridge",
+            "x": 1800,
+            "z": 0.5,
+            "y": 0,
+            "facing": -1,
+            "node": 0,
+            "wait": 2,
+            "phase": "idle",
+            "nav": [],
+            "navClock": 0
+          }
+        ],
+        "definitions": [
+          {
+            "id": "oram-bridge",
+            "identity": "oram",
+            "role": "oram",
+            "name": "Oram",
+            "room": "bridge",
+            "x": 1150,
+            "z": 0.5,
+            "route": [
+              {
+                "x": 1150,
+                "z": 0.5
+              },
+              {
+                "x": 1320,
+                "z": 0.5
+              }
+            ],
+            "speed": 26,
+            "greeting": "Le pont tient. Nous devons remettre de l\u2019ordre dans les informations qui nous arrivent.",
+            "topics": [
+              {
+                "id": "signal",
+                "label": "D\u2019o\u00f9 vient cette \u00e9mission ?",
+                "reply": "La transmission doit encore \u00eatre accord\u00e9e. Ne prenez pas le bruit pour une confirmation."
+              },
+              {
+                "id": "route",
+                "label": "Je v\u00e9rifie la baie de transmission.",
+                "reply": "Revenez avec une liaison exploitable. Nous ne piloterons pas le vaisseau \u00e0 partir d\u2019une supposition."
+              },
+              {
+                "id": "doubt",
+                "label": "Ce d\u00e9tour me d\u00e9pla\u00eet.",
+                "reply": "Je vous ai entendue, Daniels. Consignez votre r\u00e9serve ; elle ne dispara\u00eet pas parce que nous avan\u00e7ons."
+              }
+            ],
+            "codex": "voice-oram-bridge",
+            "source": "Dialogue original condens\u00e9 ; pas une transcription du film",
+            "solid": false,
+            "appearance": "oram",
+            "untilVisited": "landing"
+          },
+          {
+            "id": "ricks-bridge",
+            "name": "Ricks",
+            "role": "ricks",
+            "identity": "ricks",
+            "appearance": "ricks",
+            "room": "bridge",
+            "x": 1800,
+            "z": 0.5,
+            "route": [
+              {
+                "x": 1800,
+                "z": 0.5
+              },
+              {
+                "x": 1870,
+                "z": 0.5
+              }
+            ],
+            "speed": 22,
+            "solid": false,
+            "greeting": "La trajectoire initiale reste Origae-6. Cette destination est sur la carte de navigation, pas un lieu d\u00e9j\u00e0 visit\u00e9.",
+            "topics": [
+              {
+                "id": "poste",
+                "label": "Votre poste",
+                "reply": "La trajectoire initiale reste Origae-6. Cette destination est sur la carte de navigation, pas un lieu d\u00e9j\u00e0 visit\u00e9."
+              }
+            ],
+            "codex": "voice-ricks-bridge",
+            "source": "R\u00e9plique originale ; pr\u00e9sence et tenue inspir\u00e9es du montage cin\u00e9ma.",
+            "referenceIds": [
+              "ACOV-009"
+            ],
+            "untilVisited": "infirmary"
+          }
+        ]
+      },
+      "observation": {
+        "pure": true,
+        "state": {
+          "format": "ATF-COVENANT",
+          "version": 1,
+          "revision": 10,
+          "state": {
+            "schema": 1,
+            "revision": 10,
+            "difficulty": "explorer",
+            "room": "bridge",
+            "player": {
+              "x": 1505,
+              "z": 0.92,
+              "y": 0,
+              "hp": 100,
+              "stamina": 100,
+              "facing": 1
+            },
+            "ammo": 10,
+            "reserve": 48,
+            "weapon": false,
+            "actions": [
+              "cryo-a1",
+              "cryo-a2",
+              "service-a1",
+              "service-a2"
+            ],
+            "visited": [
+              "cryo",
+              "bridge"
+            ],
+            "codex": [
+              "room-cryo",
+              "room-service",
+              "room-cabin",
+              "room-bridge",
+              "room-comms",
+              "room-landing",
+              "room-wheat",
+              "room-ravine",
+              "room-forest",
+              "room-juggernaut",
+              "room-pilot",
+              "room-medlander",
+              "room-burning",
+              "room-reeds",
+              "room-necropolis",
+              "room-court",
+              "room-workshop",
+              "room-gallery",
+              "room-garden",
+              "room-crypt",
+              "room-shaw",
+              "room-catacomb",
+              "room-nave",
+              "room-plaza",
+              "room-lifter",
+              "room-infirmary",
+              "room-corridor",
+              "room-cargo",
+              "room-returncryo",
+              "room-embryos",
+              "daniels",
+              "walter",
+              "david",
+              "tennessee",
+              "neo",
+              "xeno",
+              "hugger",
+              "exposure",
+              "weapons",
+              "canon",
+              "spaces",
+              "crane",
+              "airlock",
+              "credits",
+              "fieldcraft",
+              "diversion",
+              "care",
+              "attention",
+              "room-coolantwalk",
+              "room-evaclocker",
+              "room-cistern",
+              "room-undercroft",
+              "room-stores",
+              "room-relay",
+              "thresholds",
+              "hiding",
+              "pursuit",
+              "maintenance",
+              "routing",
+              "survey-cryometry",
+              "survey-coolanttrace",
+              "survey-carrier",
+              "survey-grain",
+              "survey-sporetrace",
+              "survey-hull",
+              "survey-medlock",
+              "survey-ash",
+              "survey-drawings",
+              "survey-silence",
+              "survey-absence",
+              "survey-seals",
+              "survey-overload",
+              "survey-manifest",
+              "voice-walter-cryo",
+              "voice-oram-bridge",
+              "voice-lope-landing",
+              "voice-david-necropolis",
+              "voice-david-court",
+              "voice-walter-nave",
+              "voice-synthetic-return",
+              "surveys",
+              "voices",
+              "defense",
+              "surveillance",
+              "power-budget",
+              "cctv-blind",
+              "local-speakers",
+              "network-persistence",
+              "network-flight",
+              "network-log",
+              "ship-sound-route",
+              "rotor-coolantduct-fan-1",
+              "room-coolantduct",
+              "rotor-filterduct-fan-1",
+              "room-filterduct",
+              "rotor-freightduct-fan-1",
+              "rotor-freightduct-fan-2",
+              "room-freightduct",
+              "crawl-routes",
+              "fan-isolation",
+              "duct-pursuit",
+              "room-aqueduct",
+              "room-sluiceworks",
+              "room-effigybasin",
+              "room-reliquary",
+              "water-clue-1",
+              "water-clue-2",
+              "water-clue-3",
+              "water-memory",
+              "water-crowns",
+              "water-cycle",
+              "air-wind-note",
+              "air-field-note",
+              "room-windfall",
+              "room-sporehollow",
+              "room-surveyblind",
+              "air-detector",
+              "air-colonies",
+              "air-wind",
+              "air-access",
+              "freight-stores-carriage",
+              "freight-cargo-carriage-west",
+              "freight-cargo-carriage-east",
+              "freight-handling",
+              "freight-sight",
+              "freight-cost",
+              "freight-safety",
+              "room-funeralairlock",
+              "room-evaprep",
+              "room-sailaccess",
+              "room-landerhold",
+              "room-landercockpit",
+              "room-landermed",
+              "room-davidquarters",
+              "room-musicroom",
+              "room-washroom",
+              "room-colonistvault",
+              "room-whiteroom",
+              "voice-tennessee-eva",
+              "voice-faris-cockpit",
+              "voice-karine-hold",
+              "voice-upworth-comms",
+              "voice-ricks-bridge",
+              "voice-rosenthal-expedition",
+              "voice-hallett-expedition",
+              "voice-ledward-expedition",
+              "voice-ankor-expedition",
+              "voice-cole-expedition",
+              "voice-weyland-opening",
+              "equipment-f90",
+              "equipment-beretta",
+              "equipment-ar15",
+              "equipment-shotgun",
+              "fidelity-guide"
+            ],
+            "enemies": {},
+            "collected": [],
+            "observed": [],
+            "inventory": {
+              "medkit": 2,
+              "decoy": 4
+            },
+            "flashlight": true,
+            "sequence": null,
+            "doors": {
+              "cabin-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "gallery-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "stores-door": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "relay-hatch": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "cargo-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "cargo-main": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "coolantduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "coolantduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "reliquary-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              }
+            },
+            "hidden": null,
+            "workProgress": {},
+            "surveyProgress": {},
+            "surveys": [],
+            "contacts": [],
+            "crew": {
+              "walter-cryo": {
+                "id": "walter-cryo",
+                "room": "cryo",
+                "x": 450,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              },
+              "oram-bridge": {
+                "id": "oram-bridge",
+                "room": "bridge",
+                "x": 1161.260600000003,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 1,
+                "wait": 1.7499999999999998,
+                "phase": "idle",
+                "nav": [],
+                "navClock": -11.732499999999996
+              },
+              "ricks-bridge": {
+                "id": "ricks-bridge",
+                "room": "bridge",
+                "x": 1843.9956000000022,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 0,
+                "phase": "walk",
+                "nav": [],
+                "navClock": -7.566000000000024
+              }
+            },
+            "shoveDelay": 0,
+            "exposure": 0,
+            "complete": false,
+            "time": 19.232199999999906,
+            "stats": {
+              "shots": 0,
+              "hits": 0,
+              "deaths": 0,
+              "steps": 0,
+              "diversions": 0,
+              "heals": 0,
+              "evaded": 0,
+              "crossings": 0,
+              "doorsForced": 0,
+              "hides": 0,
+              "repairs": 0,
+              "surveys": 0,
+              "conversations": 0,
+              "shoves": 0
+            },
+            "arsenal": {
+              "version": 1,
+              "selected": "f90",
+              "owned": [],
+              "clips": {
+                "f90": 0,
+                "beretta": 0,
+                "ar15": 0,
+                "shotgun": 0
+              }
+            },
+            "freight": {
+              "version": 1,
+              "carts": {
+                "stores-carriage": {
+                  "x": 920
+                },
+                "cargo-carriage-west": {
+                  "x": 880
+                },
+                "cargo-carriage-east": {
+                  "x": 1820
+                }
+              },
+              "parked": [],
+              "distance": 0
+            },
+            "atmosphere": {
+              "version": 1,
+              "sources": {
+                "air-colony-1": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-2": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-3": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-4": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-5": {
+                  "remaining": 0,
+                  "cooldown": 0
+                }
+              },
+              "activations": 0,
+              "pulses": 0
+            },
+            "network": {
+              "version": 1,
+              "circuits": {
+                "auxiliary": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "habitation": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "freight": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                }
+              },
+              "cooldowns": {
+                "cargo-signal": 0,
+                "stores-signal": 0,
+                "corridor-signal": 0
+              },
+              "signals": [],
+              "viewed": [],
+              "terminals": [],
+              "log": []
+            },
+            "maintenance": {
+              "version": 1,
+              "fans": {
+                "coolantduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 4.5917289415349245,
+                  "progress": 0
+                },
+                "filterduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 4.5917289415349245,
+                  "progress": 0
+                },
+                "freightduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 4.5917289415349245,
+                  "progress": 0
+                },
+                "freightduct-fan-2": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 4.5917289415349245,
+                  "progress": 0
+                }
+              }
+            },
+            "archaeology": {
+              "version": 1,
+              "rings": {
+                "water-ring-1": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-2": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-3": {
+                  "index": 0,
+                  "progress": 0
+                }
+              },
+              "activated": false,
+              "elapsed": 0,
+              "attempts": 0
+            }
+          },
+          "checkpoint": {
+            "schema": 1,
+            "revision": 10,
+            "difficulty": "explorer",
+            "room": "bridge",
+            "player": {
+              "x": 160,
+              "z": 0.5,
+              "y": 0,
+              "hp": 100,
+              "stamina": 100,
+              "facing": 1
+            },
+            "ammo": 10,
+            "reserve": 48,
+            "weapon": false,
+            "actions": [
+              "cryo-a1",
+              "cryo-a2",
+              "service-a1",
+              "service-a2"
+            ],
+            "visited": [
+              "cryo",
+              "bridge"
+            ],
+            "codex": [
+              "room-cryo",
+              "room-service",
+              "room-cabin",
+              "room-bridge",
+              "room-comms",
+              "room-landing",
+              "room-wheat",
+              "room-ravine",
+              "room-forest",
+              "room-juggernaut",
+              "room-pilot",
+              "room-medlander",
+              "room-burning",
+              "room-reeds",
+              "room-necropolis",
+              "room-court",
+              "room-workshop",
+              "room-gallery",
+              "room-garden",
+              "room-crypt",
+              "room-shaw",
+              "room-catacomb",
+              "room-nave",
+              "room-plaza",
+              "room-lifter",
+              "room-infirmary",
+              "room-corridor",
+              "room-cargo",
+              "room-returncryo",
+              "room-embryos",
+              "daniels",
+              "walter",
+              "david",
+              "tennessee",
+              "neo",
+              "xeno",
+              "hugger",
+              "exposure",
+              "weapons",
+              "canon",
+              "spaces",
+              "crane",
+              "airlock",
+              "credits",
+              "fieldcraft",
+              "diversion",
+              "care",
+              "attention",
+              "room-coolantwalk",
+              "room-evaclocker",
+              "room-cistern",
+              "room-undercroft",
+              "room-stores",
+              "room-relay",
+              "thresholds",
+              "hiding",
+              "pursuit",
+              "maintenance",
+              "routing",
+              "survey-cryometry",
+              "survey-coolanttrace",
+              "survey-carrier",
+              "survey-grain",
+              "survey-sporetrace",
+              "survey-hull",
+              "survey-medlock",
+              "survey-ash",
+              "survey-drawings",
+              "survey-silence",
+              "survey-absence",
+              "survey-seals",
+              "survey-overload",
+              "survey-manifest",
+              "voice-walter-cryo",
+              "voice-oram-bridge",
+              "voice-lope-landing",
+              "voice-david-necropolis",
+              "voice-david-court",
+              "voice-walter-nave",
+              "voice-synthetic-return",
+              "surveys",
+              "voices",
+              "defense",
+              "surveillance",
+              "power-budget",
+              "cctv-blind",
+              "local-speakers",
+              "network-persistence",
+              "network-flight",
+              "network-log",
+              "ship-sound-route",
+              "rotor-coolantduct-fan-1",
+              "room-coolantduct",
+              "rotor-filterduct-fan-1",
+              "room-filterduct",
+              "rotor-freightduct-fan-1",
+              "rotor-freightduct-fan-2",
+              "room-freightduct",
+              "crawl-routes",
+              "fan-isolation",
+              "duct-pursuit",
+              "room-aqueduct",
+              "room-sluiceworks",
+              "room-effigybasin",
+              "room-reliquary",
+              "water-clue-1",
+              "water-clue-2",
+              "water-clue-3",
+              "water-memory",
+              "water-crowns",
+              "water-cycle",
+              "air-wind-note",
+              "air-field-note",
+              "room-windfall",
+              "room-sporehollow",
+              "room-surveyblind",
+              "air-detector",
+              "air-colonies",
+              "air-wind",
+              "air-access",
+              "freight-stores-carriage",
+              "freight-cargo-carriage-west",
+              "freight-cargo-carriage-east",
+              "freight-handling",
+              "freight-sight",
+              "freight-cost",
+              "freight-safety",
+              "room-funeralairlock",
+              "room-evaprep",
+              "room-sailaccess",
+              "room-landerhold",
+              "room-landercockpit",
+              "room-landermed",
+              "room-davidquarters",
+              "room-musicroom",
+              "room-washroom",
+              "room-colonistvault",
+              "room-whiteroom",
+              "voice-tennessee-eva",
+              "voice-faris-cockpit",
+              "voice-karine-hold",
+              "voice-upworth-comms",
+              "voice-ricks-bridge",
+              "voice-rosenthal-expedition",
+              "voice-hallett-expedition",
+              "voice-ledward-expedition",
+              "voice-ankor-expedition",
+              "voice-cole-expedition",
+              "voice-weyland-opening",
+              "equipment-f90",
+              "equipment-beretta",
+              "equipment-ar15",
+              "equipment-shotgun",
+              "fidelity-guide"
+            ],
+            "enemies": {},
+            "collected": [],
+            "observed": [],
+            "inventory": {
+              "medkit": 2,
+              "decoy": 4
+            },
+            "flashlight": true,
+            "sequence": null,
+            "doors": {
+              "cabin-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "gallery-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "stores-door": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "relay-hatch": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "cargo-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "cargo-main": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "coolantduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "coolantduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "reliquary-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              }
+            },
+            "hidden": null,
+            "workProgress": {},
+            "surveyProgress": {},
+            "surveys": [],
+            "contacts": [],
+            "crew": {
+              "walter-cryo": {
+                "id": "walter-cryo",
+                "room": "cryo",
+                "x": 450,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              },
+              "oram-bridge": {
+                "id": "oram-bridge",
+                "room": "bridge",
+                "x": 1150,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              },
+              "ricks-bridge": {
+                "id": "ricks-bridge",
+                "room": "bridge",
+                "x": 1800,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              }
+            },
+            "shoveDelay": 0,
+            "exposure": 0,
+            "complete": false,
+            "time": 0,
+            "stats": {
+              "shots": 0,
+              "hits": 0,
+              "deaths": 0,
+              "steps": 0,
+              "diversions": 0,
+              "heals": 0,
+              "evaded": 0,
+              "crossings": 0,
+              "doorsForced": 0,
+              "hides": 0,
+              "repairs": 0,
+              "surveys": 0,
+              "conversations": 0,
+              "shoves": 0
+            },
+            "arsenal": {
+              "version": 1,
+              "selected": "f90",
+              "owned": [],
+              "clips": {
+                "f90": 0,
+                "beretta": 0,
+                "ar15": 0,
+                "shotgun": 0
+              }
+            },
+            "freight": {
+              "version": 1,
+              "carts": {
+                "stores-carriage": {
+                  "x": 920
+                },
+                "cargo-carriage-west": {
+                  "x": 880
+                },
+                "cargo-carriage-east": {
+                  "x": 1820
+                }
+              },
+              "parked": [],
+              "distance": 0
+            },
+            "atmosphere": {
+              "version": 1,
+              "sources": {
+                "air-colony-1": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-2": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-3": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-4": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-5": {
+                  "remaining": 0,
+                  "cooldown": 0
+                }
+              },
+              "activations": 0,
+              "pulses": 0
+            },
+            "network": {
+              "version": 1,
+              "circuits": {
+                "auxiliary": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "habitation": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "freight": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                }
+              },
+              "cooldowns": {},
+              "signals": [],
+              "viewed": [],
+              "terminals": [],
+              "log": []
+            },
+            "maintenance": {
+              "version": 1,
+              "fans": {
+                "coolantduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                },
+                "filterduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                },
+                "freightduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                },
+                "freightduct-fan-2": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                }
+              }
+            },
+            "archaeology": {
+              "version": 1,
+              "rings": {
+                "water-ring-1": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-2": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-3": {
+                  "index": 0,
+                  "progress": 0
+                }
+              },
+              "activated": false,
+              "elapsed": 0,
+              "attempts": 0
+            }
+          }
+        },
+        "draws": [
+          {
+            "id": "oram-walk-05",
+            "actor": "oram-bridge",
+            "x": 1308.152799999996,
+            "z": 0.5,
+            "time": 10.499299999999996,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "ricks-walk-03",
+            "actor": "ricks-bridge",
+            "x": 1838.4978000000017,
+            "z": 0.5,
+            "time": 15.265899999999956,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 120.85828877005348
+          },
+          {
+            "id": "ricks-walk-04",
+            "actor": "ricks-bridge",
+            "x": 1848.0282000000025,
+            "z": 0.5,
+            "time": 15.69909999999995,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 119.96122994652407
+          },
+          {
+            "id": "oram-walk-06",
+            "actor": "oram-bridge",
+            "x": 1248.792199999998,
+            "z": 0.5,
+            "time": 8.216200000000027,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-07",
+            "actor": "oram-bridge",
+            "x": 1258.7553999999982,
+            "z": 0.5,
+            "time": 8.599400000000022,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "ricks-walk-05",
+            "actor": "ricks-bridge",
+            "x": 1857.5630000000028,
+            "z": 0.5,
+            "time": 16.13249999999994,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 121.59224598930481
+          },
+          {
+            "id": "oram-walk-08",
+            "actor": "oram-bridge",
+            "x": 1268.289599999998,
+            "z": 0.5,
+            "time": 8.966100000000019,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "ricks-walk-06",
+            "actor": "ricks-bridge",
+            "x": 1858.2956000000027,
+            "z": 0.5,
+            "time": 16.16579999999994,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 120.36898395721926
+          },
+          {
+            "id": "oram-walk-01",
+            "actor": "oram-bridge",
+            "x": 1278.2553999999977,
+            "z": 0.5,
+            "time": 9.349400000000013,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "ricks-walk-07",
+            "actor": "ricks-bridge",
+            "x": 1846.5630000000021,
+            "z": 0.5,
+            "time": 6.533000000000014,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 119.79812834224599
+          },
+          {
+            "id": "oram-walk-02",
+            "actor": "oram-bridge",
+            "x": 1287.3553999999979,
+            "z": 0.5,
+            "time": 9.69940000000001,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "ricks-walk-08",
+            "actor": "ricks-bridge",
+            "x": 1856.0956000000028,
+            "z": 0.5,
+            "time": 6.966300000000018,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 117.67780748663101
+          },
+          {
+            "id": "oram-walk-03",
+            "actor": "oram-bridge",
+            "x": 1297.321199999997,
+            "z": 0.5,
+            "time": 10.082700000000003,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "ricks-walk-01",
+            "actor": "ricks-bridge",
+            "x": 1818.6978000000004,
+            "z": 0.5,
+            "time": 14.365899999999964,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 120.12433155080214
+          },
+          {
+            "id": "oram-walk-04",
+            "actor": "oram-bridge",
+            "x": 1307.286999999996,
+            "z": 0.5,
+            "time": 10.465999999999996,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "ricks-walk-06",
+            "actor": "ricks-bridge",
+            "x": 1855.7282000000027,
+            "z": 0.5,
+            "time": 9.59930000000001,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 120.36898395721926
+          },
+          {
+            "id": "ricks-walk-07",
+            "actor": "ricks-bridge",
+            "x": 1846.5608000000018,
+            "z": 0.5,
+            "time": 10.016000000000002,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 119.79812834224599
+          },
+          {
+            "id": "ricks-walk-08",
+            "actor": "ricks-bridge",
+            "x": 1836.660800000001,
+            "z": 0.5,
+            "time": 10.465999999999996,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 117.67780748663101
+          },
+          {
+            "id": "ricks-walk-01",
+            "actor": "ricks-bridge",
+            "x": 1827.1282000000006,
+            "z": 0.5,
+            "time": 10.899299999999993,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 120.12433155080214
+          },
+          {
+            "id": "ricks-walk-02",
+            "actor": "ricks-bridge",
+            "x": 1817.5934000000004,
+            "z": 0.5,
+            "time": 11.332699999999992,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 120.20588235294117
+          },
+          {
+            "id": "ricks-walk-03",
+            "actor": "ricks-bridge",
+            "x": 1854.6282000000022,
+            "z": 0.5,
+            "time": 18.74889999999992,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 120.85828877005348
+          },
+          {
+            "id": "oram-walk-03",
+            "actor": "oram-bridge",
+            "x": 1226.255399999999,
+            "z": 0.5,
+            "time": 16.06579999999994,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-04",
+            "actor": "oram-bridge",
+            "x": 1216.2921999999994,
+            "z": 0.5,
+            "time": 16.44899999999995,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-05",
+            "actor": "oram-bridge",
+            "x": 1206.7579999999996,
+            "z": 0.5,
+            "time": 16.815699999999953,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-06",
+            "actor": "oram-bridge",
+            "x": 1196.7922,
+            "z": 0.5,
+            "time": 17.19899999999996,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-07",
+            "actor": "oram-bridge",
+            "x": 1187.2606000000007,
+            "z": 0.5,
+            "time": 17.56559999999995,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "ricks-walk-02",
+            "actor": "ricks-bridge",
+            "x": 1828.597800000001,
+            "z": 0.5,
+            "time": 14.81589999999996,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 120.20588235294117
+          },
+          {
+            "id": "oram-walk-08",
+            "actor": "oram-bridge",
+            "x": 1177.7264000000016,
+            "z": 0.5,
+            "time": 17.932299999999948,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-01",
+            "actor": "oram-bridge",
+            "x": 1167.7632000000026,
+            "z": 0.5,
+            "time": 18.315499999999933,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-02",
+            "actor": "oram-bridge",
+            "x": 1161.260600000003,
+            "z": 0.5,
+            "time": 18.565599999999925,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "ricks-walk-04",
+            "actor": "ricks-bridge",
+            "x": 1845.0956000000024,
+            "z": 0.5,
+            "time": 19.182199999999906,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 119.96122994652407
+          },
+          {
+            "id": "ricks-walk-05",
+            "actor": "ricks-bridge",
+            "x": 1843.9956000000022,
+            "z": 0.5,
+            "time": 19.232199999999906,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 121.59224598930481
+          }
+        ],
+        "fallbacks": {
+          "oram-bridge": 7,
+          "ricks-bridge": 9
+        },
+        "registry": {
+          "status": "ready",
+          "error": null,
+          "admitted": 97,
+          "cycles": [
+            {
+              "id": "daniels-work-walk",
+              "key": "daniels-work",
+              "rooms": [
+                "cryo",
+                "service",
+                "cabin",
+                "funeralairlock",
+                "evaprep",
+                "bridge",
+                "comms"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "daniels-work-walk-01",
+                "daniels-work-walk-02",
+                "daniels-work-walk-03",
+                "daniels-work-walk-04",
+                "daniels-work-walk-05",
+                "daniels-work-walk-06",
+                "daniels-work-walk-07",
+                "daniels-work-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "daniels-walk",
+              "key": "daniels",
+              "rooms": [
+                "landing",
+                "wheat",
+                "ravine",
+                "forest",
+                "juggernaut",
+                "pilot",
+                "medlander",
+                "burning",
+                "reeds",
+                "necropolis",
+                "court",
+                "workshop",
+                "gallery",
+                "garden",
+                "crypt",
+                "shaw",
+                "catacomb",
+                "nave",
+                "plaza",
+                "infirmary",
+                "corridor",
+                "returncryo",
+                "embryos",
+                "coolantwalk",
+                "evaclocker",
+                "cistern",
+                "undercroft",
+                "stores",
+                "relay",
+                "aqueduct",
+                "sluiceworks",
+                "effigybasin",
+                "reliquary",
+                "windfall",
+                "sporehollow",
+                "surveyblind",
+                "landerhold",
+                "landercockpit",
+                "landermed",
+                "davidquarters",
+                "musicroom",
+                "washroom",
+                "colonistvault"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "daniels-walk-01",
+                "daniels-walk-02",
+                "daniels-walk-03",
+                "daniels-walk-04",
+                "daniels-walk-05",
+                "daniels-walk-06",
+                "daniels-walk-07",
+                "daniels-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "daniels-eva-walk",
+              "key": "daniels-eva",
+              "rooms": [
+                "lifter",
+                "cargo",
+                "sailaccess"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "daniels-eva-walk-01",
+                "daniels-eva-walk-02",
+                "daniels-eva-walk-03",
+                "daniels-eva-walk-04",
+                "daniels-eva-walk-05",
+                "daniels-eva-walk-06",
+                "daniels-eva-walk-07",
+                "daniels-eva-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "david-young-walk",
+              "key": "david-young",
+              "rooms": [
+                "whiteroom"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "david-young-walk-01",
+                "david-young-walk-02",
+                "david-young-walk-03",
+                "david-young-walk-04",
+                "david-young-walk-05",
+                "david-young-walk-06",
+                "david-young-walk-07",
+                "david-young-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "walter-walk",
+              "key": "walter",
+              "rooms": [
+                "cryo"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "walter-cryo"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "walter-walk-01",
+                "walter-walk-02",
+                "walter-walk-03",
+                "walter-walk-04",
+                "walter-walk-05",
+                "walter-walk-06",
+                "walter-walk-07",
+                "walter-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "upworth-walk",
+              "key": "upworth",
+              "rooms": [
+                "comms"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "upworth-comms"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "upworth-walk-01",
+                "upworth-walk-02",
+                "upworth-walk-03",
+                "upworth-walk-04",
+                "upworth-walk-05",
+                "upworth-walk-06",
+                "upworth-walk-07",
+                "upworth-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "ricks-walk",
+              "key": "ricks",
+              "rooms": [
+                "bridge"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "ricks-bridge"
+              ],
+              "angularFrequency": 1.8,
+              "frames": [
+                "ricks-walk-01",
+                "ricks-walk-02",
+                "ricks-walk-03",
+                "ricks-walk-04",
+                "ricks-walk-05",
+                "ricks-walk-06",
+                "ricks-walk-07",
+                "ricks-walk-08"
+              ],
+              "ready": true
+            },
+            {
+              "id": "oram-walk",
+              "key": "oram",
+              "rooms": [
+                "bridge"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "oram-bridge"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "oram-walk-01",
+                "oram-walk-02",
+                "oram-walk-03",
+                "oram-walk-04",
+                "oram-walk-05",
+                "oram-walk-06",
+                "oram-walk-07",
+                "oram-walk-08"
+              ],
+              "ready": true
+            }
+          ],
+          "images": [
+            {
+              "id": "prop-urn",
+              "status": "ready"
+            },
+            {
+              "id": "david",
+              "status": "ready"
+            },
+            {
+              "id": "daniels",
+              "status": "ready"
+            },
+            {
+              "id": "oram",
+              "status": "ready"
+            },
+            {
+              "id": "ricks",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-work",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-01",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-02",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-03",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-04",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-05",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-06",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-07",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-08",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-01",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-02",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-03",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-04",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-05",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-06",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-07",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-08",
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "capture": "normal.png"
+    },
+    {
+      "mode": "failed-ricks-phase",
+      "fixture": {
+        "room": "bridge",
+        "player": {
+          "x": 1505,
+          "z": 0.92,
+          "y": 0,
+          "hp": 100,
+          "stamina": 100,
+          "facing": 1
+        },
+        "actors": [
+          {
+            "id": "oram-bridge",
+            "room": "bridge",
+            "x": 1150,
+            "z": 0.5,
+            "y": 0,
+            "facing": -1,
+            "node": 0,
+            "wait": 2,
+            "phase": "idle",
+            "nav": [],
+            "navClock": 0
+          },
+          {
+            "id": "ricks-bridge",
+            "room": "bridge",
+            "x": 1800,
+            "z": 0.5,
+            "y": 0,
+            "facing": -1,
+            "node": 0,
+            "wait": 2,
+            "phase": "idle",
+            "nav": [],
+            "navClock": 0
+          }
+        ],
+        "definitions": [
+          {
+            "id": "oram-bridge",
+            "identity": "oram",
+            "role": "oram",
+            "name": "Oram",
+            "room": "bridge",
+            "x": 1150,
+            "z": 0.5,
+            "route": [
+              {
+                "x": 1150,
+                "z": 0.5
+              },
+              {
+                "x": 1320,
+                "z": 0.5
+              }
+            ],
+            "speed": 26,
+            "greeting": "Le pont tient. Nous devons remettre de l\u2019ordre dans les informations qui nous arrivent.",
+            "topics": [
+              {
+                "id": "signal",
+                "label": "D\u2019o\u00f9 vient cette \u00e9mission ?",
+                "reply": "La transmission doit encore \u00eatre accord\u00e9e. Ne prenez pas le bruit pour une confirmation."
+              },
+              {
+                "id": "route",
+                "label": "Je v\u00e9rifie la baie de transmission.",
+                "reply": "Revenez avec une liaison exploitable. Nous ne piloterons pas le vaisseau \u00e0 partir d\u2019une supposition."
+              },
+              {
+                "id": "doubt",
+                "label": "Ce d\u00e9tour me d\u00e9pla\u00eet.",
+                "reply": "Je vous ai entendue, Daniels. Consignez votre r\u00e9serve ; elle ne dispara\u00eet pas parce que nous avan\u00e7ons."
+              }
+            ],
+            "codex": "voice-oram-bridge",
+            "source": "Dialogue original condens\u00e9 ; pas une transcription du film",
+            "solid": false,
+            "appearance": "oram",
+            "untilVisited": "landing"
+          },
+          {
+            "id": "ricks-bridge",
+            "name": "Ricks",
+            "role": "ricks",
+            "identity": "ricks",
+            "appearance": "ricks",
+            "room": "bridge",
+            "x": 1800,
+            "z": 0.5,
+            "route": [
+              {
+                "x": 1800,
+                "z": 0.5
+              },
+              {
+                "x": 1870,
+                "z": 0.5
+              }
+            ],
+            "speed": 22,
+            "solid": false,
+            "greeting": "La trajectoire initiale reste Origae-6. Cette destination est sur la carte de navigation, pas un lieu d\u00e9j\u00e0 visit\u00e9.",
+            "topics": [
+              {
+                "id": "poste",
+                "label": "Votre poste",
+                "reply": "La trajectoire initiale reste Origae-6. Cette destination est sur la carte de navigation, pas un lieu d\u00e9j\u00e0 visit\u00e9."
+              }
+            ],
+            "codex": "voice-ricks-bridge",
+            "source": "R\u00e9plique originale ; pr\u00e9sence et tenue inspir\u00e9es du montage cin\u00e9ma.",
+            "referenceIds": [
+              "ACOV-009"
+            ],
+            "untilVisited": "infirmary"
+          }
+        ]
+      },
+      "observation": {
+        "pure": true,
+        "state": {
+          "format": "ATF-COVENANT",
+          "version": 1,
+          "revision": 10,
+          "state": {
+            "schema": 1,
+            "revision": 10,
+            "difficulty": "explorer",
+            "room": "bridge",
+            "player": {
+              "x": 1505,
+              "z": 0.92,
+              "y": 0,
+              "hp": 100,
+              "stamina": 100,
+              "facing": 1
+            },
+            "ammo": 10,
+            "reserve": 48,
+            "weapon": false,
+            "actions": [
+              "cryo-a1",
+              "cryo-a2",
+              "service-a1",
+              "service-a2"
+            ],
+            "visited": [
+              "cryo",
+              "bridge"
+            ],
+            "codex": [
+              "room-cryo",
+              "room-service",
+              "room-cabin",
+              "room-bridge",
+              "room-comms",
+              "room-landing",
+              "room-wheat",
+              "room-ravine",
+              "room-forest",
+              "room-juggernaut",
+              "room-pilot",
+              "room-medlander",
+              "room-burning",
+              "room-reeds",
+              "room-necropolis",
+              "room-court",
+              "room-workshop",
+              "room-gallery",
+              "room-garden",
+              "room-crypt",
+              "room-shaw",
+              "room-catacomb",
+              "room-nave",
+              "room-plaza",
+              "room-lifter",
+              "room-infirmary",
+              "room-corridor",
+              "room-cargo",
+              "room-returncryo",
+              "room-embryos",
+              "daniels",
+              "walter",
+              "david",
+              "tennessee",
+              "neo",
+              "xeno",
+              "hugger",
+              "exposure",
+              "weapons",
+              "canon",
+              "spaces",
+              "crane",
+              "airlock",
+              "credits",
+              "fieldcraft",
+              "diversion",
+              "care",
+              "attention",
+              "room-coolantwalk",
+              "room-evaclocker",
+              "room-cistern",
+              "room-undercroft",
+              "room-stores",
+              "room-relay",
+              "thresholds",
+              "hiding",
+              "pursuit",
+              "maintenance",
+              "routing",
+              "survey-cryometry",
+              "survey-coolanttrace",
+              "survey-carrier",
+              "survey-grain",
+              "survey-sporetrace",
+              "survey-hull",
+              "survey-medlock",
+              "survey-ash",
+              "survey-drawings",
+              "survey-silence",
+              "survey-absence",
+              "survey-seals",
+              "survey-overload",
+              "survey-manifest",
+              "voice-walter-cryo",
+              "voice-oram-bridge",
+              "voice-lope-landing",
+              "voice-david-necropolis",
+              "voice-david-court",
+              "voice-walter-nave",
+              "voice-synthetic-return",
+              "surveys",
+              "voices",
+              "defense",
+              "surveillance",
+              "power-budget",
+              "cctv-blind",
+              "local-speakers",
+              "network-persistence",
+              "network-flight",
+              "network-log",
+              "ship-sound-route",
+              "rotor-coolantduct-fan-1",
+              "room-coolantduct",
+              "rotor-filterduct-fan-1",
+              "room-filterduct",
+              "rotor-freightduct-fan-1",
+              "rotor-freightduct-fan-2",
+              "room-freightduct",
+              "crawl-routes",
+              "fan-isolation",
+              "duct-pursuit",
+              "room-aqueduct",
+              "room-sluiceworks",
+              "room-effigybasin",
+              "room-reliquary",
+              "water-clue-1",
+              "water-clue-2",
+              "water-clue-3",
+              "water-memory",
+              "water-crowns",
+              "water-cycle",
+              "air-wind-note",
+              "air-field-note",
+              "room-windfall",
+              "room-sporehollow",
+              "room-surveyblind",
+              "air-detector",
+              "air-colonies",
+              "air-wind",
+              "air-access",
+              "freight-stores-carriage",
+              "freight-cargo-carriage-west",
+              "freight-cargo-carriage-east",
+              "freight-handling",
+              "freight-sight",
+              "freight-cost",
+              "freight-safety",
+              "room-funeralairlock",
+              "room-evaprep",
+              "room-sailaccess",
+              "room-landerhold",
+              "room-landercockpit",
+              "room-landermed",
+              "room-davidquarters",
+              "room-musicroom",
+              "room-washroom",
+              "room-colonistvault",
+              "room-whiteroom",
+              "voice-tennessee-eva",
+              "voice-faris-cockpit",
+              "voice-karine-hold",
+              "voice-upworth-comms",
+              "voice-ricks-bridge",
+              "voice-rosenthal-expedition",
+              "voice-hallett-expedition",
+              "voice-ledward-expedition",
+              "voice-ankor-expedition",
+              "voice-cole-expedition",
+              "voice-weyland-opening",
+              "equipment-f90",
+              "equipment-beretta",
+              "equipment-ar15",
+              "equipment-shotgun",
+              "fidelity-guide"
+            ],
+            "enemies": {},
+            "collected": [],
+            "observed": [],
+            "inventory": {
+              "medkit": 2,
+              "decoy": 4
+            },
+            "flashlight": true,
+            "sequence": null,
+            "doors": {
+              "cabin-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "gallery-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "stores-door": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "relay-hatch": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "cargo-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "cargo-main": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "coolantduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "coolantduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "reliquary-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              }
+            },
+            "hidden": null,
+            "workProgress": {},
+            "surveyProgress": {},
+            "surveys": [],
+            "contacts": [],
+            "crew": {
+              "walter-cryo": {
+                "id": "walter-cryo",
+                "room": "cryo",
+                "x": 450,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              },
+              "oram-bridge": {
+                "id": "oram-bridge",
+                "room": "bridge",
+                "x": 1245.7579999999966,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 0,
+                "phase": "walk",
+                "nav": [],
+                "navClock": -8.482800000000024
+              },
+              "ricks-bridge": {
+                "id": "ricks-bridge",
+                "room": "bridge",
+                "x": 1839.5978000000039,
+                "z": 0.5,
+                "y": 0,
+                "facing": 1,
+                "node": 1,
+                "wait": 0,
+                "phase": "walk",
+                "nav": [],
+                "navClock": -6.066300000000016
+              }
+            },
+            "shoveDelay": 0,
+            "exposure": 0,
+            "complete": false,
+            "time": 15.34909999999995,
+            "stats": {
+              "shots": 0,
+              "hits": 0,
+              "deaths": 0,
+              "steps": 0,
+              "diversions": 0,
+              "heals": 0,
+              "evaded": 0,
+              "crossings": 0,
+              "doorsForced": 0,
+              "hides": 0,
+              "repairs": 0,
+              "surveys": 0,
+              "conversations": 0,
+              "shoves": 0
+            },
+            "arsenal": {
+              "version": 1,
+              "selected": "f90",
+              "owned": [],
+              "clips": {
+                "f90": 0,
+                "beretta": 0,
+                "ar15": 0,
+                "shotgun": 0
+              }
+            },
+            "freight": {
+              "version": 1,
+              "carts": {
+                "stores-carriage": {
+                  "x": 920
+                },
+                "cargo-carriage-west": {
+                  "x": 880
+                },
+                "cargo-carriage-east": {
+                  "x": 1820
+                }
+              },
+              "parked": [],
+              "distance": 0
+            },
+            "atmosphere": {
+              "version": 1,
+              "sources": {
+                "air-colony-1": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-2": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-3": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-4": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-5": {
+                  "remaining": 0,
+                  "cooldown": 0
+                }
+              },
+              "activations": 0,
+              "pulses": 0
+            },
+            "network": {
+              "version": 1,
+              "circuits": {
+                "auxiliary": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "habitation": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "freight": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                }
+              },
+              "cooldowns": {
+                "cargo-signal": 0,
+                "stores-signal": 0,
+                "corridor-signal": 0
+              },
+              "signals": [],
+              "viewed": [],
+              "terminals": [],
+              "log": []
+            },
+            "maintenance": {
+              "version": 1,
+              "fans": {
+                "coolantduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 1.9768260917920255,
+                  "progress": 0
+                },
+                "filterduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 1.9768260917920255,
+                  "progress": 0
+                },
+                "freightduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 1.9768260917920255,
+                  "progress": 0
+                },
+                "freightduct-fan-2": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 1.9768260917920255,
+                  "progress": 0
+                }
+              }
+            },
+            "archaeology": {
+              "version": 1,
+              "rings": {
+                "water-ring-1": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-2": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-3": {
+                  "index": 0,
+                  "progress": 0
+                }
+              },
+              "activated": false,
+              "elapsed": 0,
+              "attempts": 0
+            }
+          },
+          "checkpoint": {
+            "schema": 1,
+            "revision": 10,
+            "difficulty": "explorer",
+            "room": "bridge",
+            "player": {
+              "x": 160,
+              "z": 0.5,
+              "y": 0,
+              "hp": 100,
+              "stamina": 100,
+              "facing": 1
+            },
+            "ammo": 10,
+            "reserve": 48,
+            "weapon": false,
+            "actions": [
+              "cryo-a1",
+              "cryo-a2",
+              "service-a1",
+              "service-a2"
+            ],
+            "visited": [
+              "cryo",
+              "bridge"
+            ],
+            "codex": [
+              "room-cryo",
+              "room-service",
+              "room-cabin",
+              "room-bridge",
+              "room-comms",
+              "room-landing",
+              "room-wheat",
+              "room-ravine",
+              "room-forest",
+              "room-juggernaut",
+              "room-pilot",
+              "room-medlander",
+              "room-burning",
+              "room-reeds",
+              "room-necropolis",
+              "room-court",
+              "room-workshop",
+              "room-gallery",
+              "room-garden",
+              "room-crypt",
+              "room-shaw",
+              "room-catacomb",
+              "room-nave",
+              "room-plaza",
+              "room-lifter",
+              "room-infirmary",
+              "room-corridor",
+              "room-cargo",
+              "room-returncryo",
+              "room-embryos",
+              "daniels",
+              "walter",
+              "david",
+              "tennessee",
+              "neo",
+              "xeno",
+              "hugger",
+              "exposure",
+              "weapons",
+              "canon",
+              "spaces",
+              "crane",
+              "airlock",
+              "credits",
+              "fieldcraft",
+              "diversion",
+              "care",
+              "attention",
+              "room-coolantwalk",
+              "room-evaclocker",
+              "room-cistern",
+              "room-undercroft",
+              "room-stores",
+              "room-relay",
+              "thresholds",
+              "hiding",
+              "pursuit",
+              "maintenance",
+              "routing",
+              "survey-cryometry",
+              "survey-coolanttrace",
+              "survey-carrier",
+              "survey-grain",
+              "survey-sporetrace",
+              "survey-hull",
+              "survey-medlock",
+              "survey-ash",
+              "survey-drawings",
+              "survey-silence",
+              "survey-absence",
+              "survey-seals",
+              "survey-overload",
+              "survey-manifest",
+              "voice-walter-cryo",
+              "voice-oram-bridge",
+              "voice-lope-landing",
+              "voice-david-necropolis",
+              "voice-david-court",
+              "voice-walter-nave",
+              "voice-synthetic-return",
+              "surveys",
+              "voices",
+              "defense",
+              "surveillance",
+              "power-budget",
+              "cctv-blind",
+              "local-speakers",
+              "network-persistence",
+              "network-flight",
+              "network-log",
+              "ship-sound-route",
+              "rotor-coolantduct-fan-1",
+              "room-coolantduct",
+              "rotor-filterduct-fan-1",
+              "room-filterduct",
+              "rotor-freightduct-fan-1",
+              "rotor-freightduct-fan-2",
+              "room-freightduct",
+              "crawl-routes",
+              "fan-isolation",
+              "duct-pursuit",
+              "room-aqueduct",
+              "room-sluiceworks",
+              "room-effigybasin",
+              "room-reliquary",
+              "water-clue-1",
+              "water-clue-2",
+              "water-clue-3",
+              "water-memory",
+              "water-crowns",
+              "water-cycle",
+              "air-wind-note",
+              "air-field-note",
+              "room-windfall",
+              "room-sporehollow",
+              "room-surveyblind",
+              "air-detector",
+              "air-colonies",
+              "air-wind",
+              "air-access",
+              "freight-stores-carriage",
+              "freight-cargo-carriage-west",
+              "freight-cargo-carriage-east",
+              "freight-handling",
+              "freight-sight",
+              "freight-cost",
+              "freight-safety",
+              "room-funeralairlock",
+              "room-evaprep",
+              "room-sailaccess",
+              "room-landerhold",
+              "room-landercockpit",
+              "room-landermed",
+              "room-davidquarters",
+              "room-musicroom",
+              "room-washroom",
+              "room-colonistvault",
+              "room-whiteroom",
+              "voice-tennessee-eva",
+              "voice-faris-cockpit",
+              "voice-karine-hold",
+              "voice-upworth-comms",
+              "voice-ricks-bridge",
+              "voice-rosenthal-expedition",
+              "voice-hallett-expedition",
+              "voice-ledward-expedition",
+              "voice-ankor-expedition",
+              "voice-cole-expedition",
+              "voice-weyland-opening",
+              "equipment-f90",
+              "equipment-beretta",
+              "equipment-ar15",
+              "equipment-shotgun",
+              "fidelity-guide"
+            ],
+            "enemies": {},
+            "collected": [],
+            "observed": [],
+            "inventory": {
+              "medkit": 2,
+              "decoy": 4
+            },
+            "flashlight": true,
+            "sequence": null,
+            "doors": {
+              "cabin-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "gallery-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "stores-door": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "relay-hatch": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "cargo-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "cargo-main": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "coolantduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "coolantduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "reliquary-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              }
+            },
+            "hidden": null,
+            "workProgress": {},
+            "surveyProgress": {},
+            "surveys": [],
+            "contacts": [],
+            "crew": {
+              "walter-cryo": {
+                "id": "walter-cryo",
+                "room": "cryo",
+                "x": 450,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              },
+              "oram-bridge": {
+                "id": "oram-bridge",
+                "room": "bridge",
+                "x": 1150,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              },
+              "ricks-bridge": {
+                "id": "ricks-bridge",
+                "room": "bridge",
+                "x": 1800,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              }
+            },
+            "shoveDelay": 0,
+            "exposure": 0,
+            "complete": false,
+            "time": 0,
+            "stats": {
+              "shots": 0,
+              "hits": 0,
+              "deaths": 0,
+              "steps": 0,
+              "diversions": 0,
+              "heals": 0,
+              "evaded": 0,
+              "crossings": 0,
+              "doorsForced": 0,
+              "hides": 0,
+              "repairs": 0,
+              "surveys": 0,
+              "conversations": 0,
+              "shoves": 0
+            },
+            "arsenal": {
+              "version": 1,
+              "selected": "f90",
+              "owned": [],
+              "clips": {
+                "f90": 0,
+                "beretta": 0,
+                "ar15": 0,
+                "shotgun": 0
+              }
+            },
+            "freight": {
+              "version": 1,
+              "carts": {
+                "stores-carriage": {
+                  "x": 920
+                },
+                "cargo-carriage-west": {
+                  "x": 880
+                },
+                "cargo-carriage-east": {
+                  "x": 1820
+                }
+              },
+              "parked": [],
+              "distance": 0
+            },
+            "atmosphere": {
+              "version": 1,
+              "sources": {
+                "air-colony-1": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-2": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-3": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-4": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-5": {
+                  "remaining": 0,
+                  "cooldown": 0
+                }
+              },
+              "activations": 0,
+              "pulses": 0
+            },
+            "network": {
+              "version": 1,
+              "circuits": {
+                "auxiliary": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "habitation": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "freight": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                }
+              },
+              "cooldowns": {},
+              "signals": [],
+              "viewed": [],
+              "terminals": [],
+              "log": []
+            },
+            "maintenance": {
+              "version": 1,
+              "fans": {
+                "coolantduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                },
+                "filterduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                },
+                "freightduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                },
+                "freightduct-fan-2": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                }
+              }
+            },
+            "archaeology": {
+              "version": 1,
+              "rings": {
+                "water-ring-1": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-2": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-3": {
+                  "index": 0,
+                  "progress": 0
+                }
+              },
+              "activated": false,
+              "elapsed": 0,
+              "attempts": 0
+            }
+          }
+        },
+        "draws": [
+          {
+            "id": "oram-walk-05",
+            "actor": "oram-bridge",
+            "x": 1308.155399999996,
+            "z": 0.5,
+            "time": 10.516000000000007,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-06",
+            "actor": "oram-bridge",
+            "x": 1248.3605999999954,
+            "z": 0.5,
+            "time": 8.216200000000022,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-07",
+            "actor": "oram-bridge",
+            "x": 1258.3263999999954,
+            "z": 0.5,
+            "time": 8.59950000000002,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-08",
+            "actor": "oram-bridge",
+            "x": 1267.8579999999952,
+            "z": 0.5,
+            "time": 8.966100000000015,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-01",
+            "actor": "oram-bridge",
+            "x": 1276.957999999995,
+            "z": 0.5,
+            "time": 9.316100000000011,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-02",
+            "actor": "oram-bridge",
+            "x": 1287.3579999999956,
+            "z": 0.5,
+            "time": 9.716100000000012,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-03",
+            "actor": "oram-bridge",
+            "x": 1296.4553999999957,
+            "z": 0.5,
+            "time": 10.066000000000008,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-04",
+            "actor": "oram-bridge",
+            "x": 1306.421199999996,
+            "z": 0.5,
+            "time": 10.449300000000006,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-03",
+            "actor": "oram-bridge",
+            "x": 1304.689599999996,
+            "z": 0.5,
+            "time": 13.082499999999982,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-04",
+            "actor": "oram-bridge",
+            "x": 1295.155399999996,
+            "z": 0.5,
+            "time": 13.449199999999978,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-05",
+            "actor": "oram-bridge",
+            "x": 1285.186999999996,
+            "z": 0.5,
+            "time": 13.832599999999973,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-06",
+            "actor": "oram-bridge",
+            "x": 1275.6553999999962,
+            "z": 0.5,
+            "time": 14.199199999999967,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-07",
+            "actor": "oram-bridge",
+            "x": 1265.6895999999965,
+            "z": 0.5,
+            "time": 14.58249999999996,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-08",
+            "actor": "oram-bridge",
+            "x": 1256.1579999999965,
+            "z": 0.5,
+            "time": 14.949099999999957,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-01",
+            "actor": "oram-bridge",
+            "x": 1246.1895999999967,
+            "z": 0.5,
+            "time": 15.33249999999995,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          },
+          {
+            "id": "oram-walk-02",
+            "actor": "oram-bridge",
+            "x": 1245.7579999999966,
+            "z": 0.5,
+            "time": 15.34909999999995,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -0.9618158307138245,
+            "d": 0.9618158307138245,
+            "height": 122
+          }
+        ],
+        "fallbacks": {
+          "oram-bridge": 8,
+          "ricks-bridge": 275
+        },
+        "registry": {
+          "status": "ready",
+          "error": null,
+          "admitted": 97,
+          "cycles": [
+            {
+              "id": "daniels-work-walk",
+              "key": "daniels-work",
+              "rooms": [
+                "cryo",
+                "service",
+                "cabin",
+                "funeralairlock",
+                "evaprep",
+                "bridge",
+                "comms"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "daniels-work-walk-01",
+                "daniels-work-walk-02",
+                "daniels-work-walk-03",
+                "daniels-work-walk-04",
+                "daniels-work-walk-05",
+                "daniels-work-walk-06",
+                "daniels-work-walk-07",
+                "daniels-work-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "daniels-walk",
+              "key": "daniels",
+              "rooms": [
+                "landing",
+                "wheat",
+                "ravine",
+                "forest",
+                "juggernaut",
+                "pilot",
+                "medlander",
+                "burning",
+                "reeds",
+                "necropolis",
+                "court",
+                "workshop",
+                "gallery",
+                "garden",
+                "crypt",
+                "shaw",
+                "catacomb",
+                "nave",
+                "plaza",
+                "infirmary",
+                "corridor",
+                "returncryo",
+                "embryos",
+                "coolantwalk",
+                "evaclocker",
+                "cistern",
+                "undercroft",
+                "stores",
+                "relay",
+                "aqueduct",
+                "sluiceworks",
+                "effigybasin",
+                "reliquary",
+                "windfall",
+                "sporehollow",
+                "surveyblind",
+                "landerhold",
+                "landercockpit",
+                "landermed",
+                "davidquarters",
+                "musicroom",
+                "washroom",
+                "colonistvault"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "daniels-walk-01",
+                "daniels-walk-02",
+                "daniels-walk-03",
+                "daniels-walk-04",
+                "daniels-walk-05",
+                "daniels-walk-06",
+                "daniels-walk-07",
+                "daniels-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "daniels-eva-walk",
+              "key": "daniels-eva",
+              "rooms": [
+                "lifter",
+                "cargo",
+                "sailaccess"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "daniels-eva-walk-01",
+                "daniels-eva-walk-02",
+                "daniels-eva-walk-03",
+                "daniels-eva-walk-04",
+                "daniels-eva-walk-05",
+                "daniels-eva-walk-06",
+                "daniels-eva-walk-07",
+                "daniels-eva-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "david-young-walk",
+              "key": "david-young",
+              "rooms": [
+                "whiteroom"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "david-young-walk-01",
+                "david-young-walk-02",
+                "david-young-walk-03",
+                "david-young-walk-04",
+                "david-young-walk-05",
+                "david-young-walk-06",
+                "david-young-walk-07",
+                "david-young-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "walter-walk",
+              "key": "walter",
+              "rooms": [
+                "cryo"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "walter-cryo"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "walter-walk-01",
+                "walter-walk-02",
+                "walter-walk-03",
+                "walter-walk-04",
+                "walter-walk-05",
+                "walter-walk-06",
+                "walter-walk-07",
+                "walter-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "upworth-walk",
+              "key": "upworth",
+              "rooms": [
+                "comms"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "upworth-comms"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "upworth-walk-01",
+                "upworth-walk-02",
+                "upworth-walk-03",
+                "upworth-walk-04",
+                "upworth-walk-05",
+                "upworth-walk-06",
+                "upworth-walk-07",
+                "upworth-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "ricks-walk",
+              "key": "ricks",
+              "rooms": [
+                "bridge"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "ricks-bridge"
+              ],
+              "angularFrequency": 1.8,
+              "frames": [
+                "ricks-walk-01",
+                "ricks-walk-02",
+                "ricks-walk-03",
+                "ricks-walk-04",
+                "ricks-walk-05",
+                "ricks-walk-06",
+                "ricks-walk-07",
+                "ricks-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "oram-walk",
+              "key": "oram",
+              "rooms": [
+                "bridge"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "oram-bridge"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "oram-walk-01",
+                "oram-walk-02",
+                "oram-walk-03",
+                "oram-walk-04",
+                "oram-walk-05",
+                "oram-walk-06",
+                "oram-walk-07",
+                "oram-walk-08"
+              ],
+              "ready": true
+            }
+          ],
+          "images": [
+            {
+              "id": "prop-urn",
+              "status": "ready"
+            },
+            {
+              "id": "david",
+              "status": "ready"
+            },
+            {
+              "id": "daniels",
+              "status": "ready"
+            },
+            {
+              "id": "oram",
+              "status": "ready"
+            },
+            {
+              "id": "ricks",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-work",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-01",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-02",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-03",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-04",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-05",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-06",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-07",
+              "status": "ready"
+            },
+            {
+              "id": "oram-walk-08",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-01",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-02",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-03",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-04",
+              "status": "unavailable"
+            },
+            {
+              "id": "ricks-walk-05",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-06",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-07",
+              "status": "ready"
+            },
+            {
+              "id": "ricks-walk-08",
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "capture": "failed-ricks-phase.png"
+    }
+  ],
+  "errors": [],
+  "fixture": "QA go(bridge,true), player x1505/z0.92; real native patrols and RAF thereafter. No actor, route, speed, phase, facing or time writes.",
+  "limitations": [
+    "Prepared rendering contexts, not full campaign traversal or human playtest.",
+    "Generated game walks; film likeness and motion fidelity are not certified."
+  ],
+  "chromium": "154.0.8037.57",
+  "sourceAfter": {
+    "dlc/covenant/index.html": "83bbacdf4938b3418262ca006edef4dd393601ca2243cee14e878a3e33723694",
+    "dlc/covenant/sprites-v011.json": "6fddef724b7e743b3a36f19a09696cb1c6e018b7e56fe01a880dd1a0e5caca57",
+    "modules/covenant/dlc/covenant/sprite-art-v011.js": "06f6c60c0c699c64d7d04484809148b0675199b6b8cab5bf3199369445276e8f",
+    "modules/covenant/dlc/covenant/sprite-registry-v011.js": "384204e3d7b1e6a3be5310ecd223331ac667122f0d598ed9db6c39ba26d50adb",
+    "modules/covenant/dlc/covenant/core.js": "6052d2b6ce8c31308f55512126f72613133e206dc937afcfd196e2699d92fadf",
+    "modules/covenant/dlc/covenant/content.js": "bb75178f8beaa504e393251c44a2aceec851318175642082cf4b5b6d90c4e680",
+    "assets/openai/sprites/alien-covenant-v015/manifest.json": "0b6679217b73a5c07c43e7384ada3a31f080bbb33d618f61c74331a46c9ddb62",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-01.png": "141b291fcd3054aa70663a664c1157e455dcc6ba915745a34f758972163a1c37",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-02.png": "d31760ba62547fc3073bb79b6d26c1b07a8476844ec6834f5fdc8439018e4bf2",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-03.png": "6fe5cd674690b1c91289fbf8c53f09c2f3b111ae6bada8840b8737bc3de29478",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-04.png": "4faf90e444093d0893b6bc068028b1711e1d513cdb4d5e5034afc28633d4bdb7",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-05.png": "7bbad5c024f2a9b8d84c32f8d82ff78749611b886de58cda7c00dcf5d4a78dc4",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-06.png": "923762e387b87366e068e8ecc727458597ae6ae4b1c5f44cb5cb17f93118cd4f",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-07.png": "d8d28795fb8eba4745ae82c6043f95e76722a8f9a0d0ae975395ea631891c388",
+    "assets/openai/sprites/alien-covenant-v015/ricks-walk-08.png": "fa4eb2a4534356eab31efe2c6f745fcee2978e390210624c284fa8b44915aa3f",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-01.png": "fd8644466668e17a0b9417ca657fef551271faee5adb13011e41185775558b32",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-02.png": "124ba708d2cf4cb87edf9cfbe2b0f09982e33adcf67ba937385f9ac9bf1f4bd3",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-03.png": "02eb335c09572fdb52f18de180ca14e89283f932c08d71cddd3018150a49be6c",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-04.png": "09874043f558563ff9e94bb7e0223cec9012764b3bd114592ca0700565e8b17e",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-05.png": "76a633bc3da12c605e1c8ab9294568074442ebe2b1d3ee8ae02863e8a838cd3b",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-06.png": "3ae97698ecc31104995a9b8f6eafe623cbd7eedf0f41af8048c9235c228dddfb",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-07.png": "584ea77a38a12817718ed7ca9e9ecf4f35d9326b5950b9e8affad32e00d143b7",
+    "assets/openai/sprites/alien-covenant-v015/oram-walk-08.png": "5c5bdaad9722f9ad313724939df1c7ee855d9cee8925c84bb84361fb12ad6e27"
+  }
+}

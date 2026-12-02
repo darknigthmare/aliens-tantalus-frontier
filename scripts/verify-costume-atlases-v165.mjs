@@ -1,3 +1,4 @@
+import { PLAYER_COSTUME_OUTFITS_V180 } from '../src/player-costume-parts-v180.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, mkdirSync, copyFileSync, unlinkSync, rmSync } from 'node:fs';
@@ -620,7 +621,7 @@ test('V165 missing selected clothing fails before any partial outfit is drawn',(
 });
 
 test('V165 archives separate live modular clothing from illustrative full-body boards',()=>{
-  assert.equal(buildCostumeArchivesModelV119().modularReadyCount,PLAYER_COSTUME_OUTFITS_V165.length+PLAYER_COSTUME_LINKED_OUTFITS_V165.length);
+  assert.equal(buildCostumeArchivesModelV119().modularReadyCount,PLAYER_COSTUME_OUTFITS_V165.length+PLAYER_COSTUME_LINKED_OUTFITS_V165.length+PLAYER_COSTUME_OUTFITS_V180.length);
   for(const outfit of PLAYER_COSTUME_OUTFITS_V165){const html=renderCostumeArchiveCardV119(getCostumeV119(outfit.costumeId));
     assert.match(html,/TENUE MODULAIRE ADAPTÉE/);
     if(getPlayerCostumePreviewSkinV165(outfit.costumeId))assert.match(html,/Illustration de la tenue/);

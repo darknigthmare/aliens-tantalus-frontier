@@ -85,7 +85,11 @@ function buildBible(data,manifest,notes,options={}) {
    dimensions:{modelHeight:a.height,bodyScale:a.build,units:'unites_logiques_du_rendu_pas_centimetres'},
    placement:{anchor:'ligne_des_pieds',contacts,nativePalette:{skin:a.skin,hair:a.hair,top:a.color,pants:a.pants},wardrobe:a.wardrobe,hairstyle:a.hairstyle},
    assetIds:actorAssets.map(a=>a.id),
-   missing:[...(n.missing||[]),'Cycles de marche/course et transitions complets absents du registre PNG.','Accroupissement, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder.','Comparer visage, costume, proportions et détails asymétriques aux références de la période.'],
+   missing:[...(n.missing||[]),'Cycles de marche/course et transitions complets absents du registre PNG.',
+    actorAssets.some(a=>a.pose==='crouch'&&a.weapon==='pulse')
+     ?'Accroupissement avec M240, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder ; les poses accroupies immobiles avec M41A ou mains vides possèdent leurs PNG propres.'
+     :'Accroupissement, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder.',
+    'Comparer visage, costume, proportions et détails asymétriques aux références de la période.'],
    acceptance:['Un PNG entier par pose, avec la bonne identité.','Conserver pieds, proportions et attaches d’équipement.','Vérifier les états animés et la sauvegarde/reprise.'],
    status:{integration:actorAssets.length?'png_selectif_repli_natif_pour_etats_absents':'native_procedural'}
   });

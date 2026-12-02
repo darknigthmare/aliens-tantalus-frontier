@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { preservedCovenantRuntimeV017 } from './covenant-historical-runtime-v019.mjs';
 import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -76,7 +77,9 @@ function noCertification(value, where) {
   }
 }
 
-const runtime = await readJson('dlc/covenant/sprites-v011.json');
+// V017 counts describe the preserved historical subset, not the current release.
+const { manifest: runtime, current } = await preservedCovenantRuntimeV017(root);
+const currentRuntimeIds = new Set(current.assets.map(row => row.id));
 assert.equal(runtime.release, '0.17.0');
 assert.equal(runtime.assets.length, 81);
 assert.equal(runtime.cycles.length, 6);
@@ -143,7 +146,7 @@ for (const [path, pin] of historicalPins) {
     source.assets.map(row => row.id + '.png').sort(), 'Historical PNG set changed: ' + base);
   for (const row of source.assets) {
     if ([sourceOnlyBase, previousBase].includes(base)) assert.equal(row.runtimeAdmission, 'catalogue-only');
-    await verifyAsset(row, base, runtimeIds.has(row.id));
+    await verifyAsset(row, base, currentRuntimeIds.has(row.id));
   }
   historicalCounts.push(source.assets.length);
   assert.equal(admit(path, { built: false }), true);
@@ -152,7 +155,7 @@ for (const [path, pin] of historicalPins) {
 assert.deepEqual(historicalCounts, [49, 12, 24, 18, 22, 16]);
 assert.equal(allPaths.size, 141);
 assert.equal(admit(sourceOnlyBase, { directory: true, built: false }), true);
-assert.equal(admit(sourceOnlyBase, { directory: true, built: true }), false);
+assert.equal(admit(sourceOnlyBase, { directory: true, built: true }), true, 'V019 serves only the sixteen explicitly promoted walk PNGs');
 
 const newManifestPath = newBase + '/manifest.json';
 const source = await readJson(newManifestPath);
@@ -268,6 +271,8 @@ console.log(JSON.stringify({
   runtimeCycles: 6, runtimePhases: 48, publishedCycles: 8, publishedPhases: 64,
   unintegratedV015Cycles: 2, unintegratedV015Phases: 16, incompleteDavidPoses: 5,
   generatedAnimationPhasesAddedToRuntime: 8, previousCataloguePromotions: 1,
-  sourceOnlyV015: true, nativeSimulationUnchanged: true, newBytes
+  scope: 'V017 historical production; current bindings independently preserved',
+  sourceOnlyV015AtV017: true, currentRuntimePngs: current.assets.length,
+  currentRuntimeCycles: current.cycles.length, nativeSimulationUnchanged: true, newBytes
 }, null, 2));
 

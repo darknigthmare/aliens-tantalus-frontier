@@ -1,14 +1,14 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-Mise à jour du 26 novembre 2026. Cette bible décrit le module effectivement récupéré, les ressources produites et leurs usages réels. Les plans, dialogues et paramètres ludiques restent une adaptation ; aucune certification globale de fidélité 1:1 n’est attribuée.
+Mise à jour du 2 décembre 2026. Cette bible décrit le module effectivement récupéré, les ressources produites et leurs usages réels. Les plans, dialogues et paramètres ludiques restent une adaptation ; aucune certification globale de fidélité 1:1 n’est attribuée.
 
 ## État de cette révision
 
-La base V11 vérifiée est conservée sous `modules/alien-earth/v12` avec ses 180 fichiers historiques et un reçu de provenance. La version source reste 11.0.0 et le schéma de sauvegarde reste 11. La présentation V12 ajoute l’entrée depuis le Tantalus, le retour vers le titre hôte, le chargeur raster et quinze PNG individuels.
+La base V11 vérifiée est conservée sous `modules/alien-earth/v12` avec ses 180 fichiers historiques et un reçu de provenance. La version source reste 11.0.0 et le schéma de sauvegarde reste 11. La présentation V12 ajoute l’entrée depuis le Tantalus, le retour vers le titre hôte, le chargeur raster et dix-huit PNG individuels.
 
 Les huit premières images de la PR78 sont conservées. Sept images sont ajoutées : Wendy, Kirsh, Curly, Nibs, une applique avec ses états allumé/éteint et une pipette. Une pose isolée ne constitue pas une animation complète. Trois nouvelles silhouettes — Kirsh, Curly, Nibs — sont actuellement utilisées par le catalogue : leur costume ou leur absence de PNJ talk empêche de revendiquer leur apparition dans la campagne actuelle.
 
-Les signatures PNG, dimensions, alpha et empreintes des quinze ressources sont contrôlées. Les tests du module, les contrôles du fichier autonome et les allers-retours vers le Tantalus sont documentés séparément dans [le rapport navigateur](qa/browser-report.json) et [le rapport de tests](qa/test-report.json). Les résultats acquis sur la première base à huit images restent identifiés comme historiques.
+Les signatures PNG, dimensions, alpha et empreintes des dix-huit ressources sont contrôlées. Les tests du module, les contrôles du fichier autonome et les allers-retours vers le Tantalus sont documentés séparément dans [le rapport navigateur](qa/browser-report.json) et [le rapport de tests](qa/test-report.json). Les résultats acquis sur la première base à huit images restent identifiés comme historiques.
 
 ## 1. Ressources réellement présentes
 
@@ -29,6 +29,11 @@ Les signatures PNG, dimensions, alpha et empreintes des quinze ressources sont c
 | Zoo — applique allumée à deux bandes | Aperçu de référence | Référence visuelle et aperçu de validation. Le sélecteur alimenté est prêt, mais R18 reste intrinsèquement hors tension. |
 | Zoo — applique éteinte à deux bandes | Monde | État réellement utilisé sur R18-wall0, R18-wall2 et R18-wall4, sans modifier alimentation ni collisions. |
 | Zoo — pipette et support | Monde | Décoration posée sur R18-island lorsque la table raster est dessinée ; aucun nouveau volume de collision. |
+| Dame Sylvia — attente | Monde et catalogue | Dialogue natif R01/C01, idle debout mains libres seulement. Bas de tenue adapté depuis un portrait. |
+| Boy Kavalier — ensemble brodé | Monde et catalogue | Dialogue natif R31/C08, idle mains libres ; costume crème brodé et pieds nus documentés, pose debout adaptée. |
+| Morrow — tenue de bord | Catalogue | Aperçu C05 mains libres seulement ; le pistolet imposé en campagne conserve le rendu animé. Bas de tenue adapté depuis un portrait. |
+
+Le lot du 2 décembre ajoute trois attentes : Sylvia en C01/R01 et Boy en C08/R31 sont effectivement utilisés pour leurs dialogues natifs ; Morrow mains libres est au catalogue seulement, car son équipement de campagne reste le pistolet WY. Aucun dessin ne masque le pistolet. Les gardes de chapitre, déplacement, action, accroupissement, conduit et portage gardent les animations existantes.
 
 Les pixels des PNG finaux sont conservés tels que fournis par l’outil. Les corrections de l’applique et de la pipette ont été réalisées par génération ciblée et figurent dans `generation-ledger.json`. Les découpes de rendu et pivots sont des paramètres Canvas, sans retouche des fichiers.
 
@@ -40,12 +45,12 @@ Les sources visuelles sont décrites dans [references.md](references.md). Les ph
 | --- | --- | --- | --- |
 | wendy / Wendy | Bras nus, carré sombre à frange ; combinaison grise pendant le sauvetage. | wendy-idle | C01, C03, C04, C06, C08, R32 |
 | joe / Joe Hermit | Cheveux bruns ébouriffés, pas de casque permanent ; gilet clair de secours. | joe-mcsx-idle | C02, C07 |
-| morrow / Morrow | Peau brune, cheveux courts texturés, barbe ; veste de bord crème WY. | Aucun PNG individuel | C05 |
+| morrow / Morrow | Peau brune, cheveux courts texturés, barbe ; veste de bord crème WY. | morrow-idle — catalogue mains libres | C05 — pistolet Canvas conservé |
 | kirsh / Kirsh | Cheveux platine courts, col roulé noir, tenue grise. | kirsh-idle — catalogue | Catalogue / autres fonctions ; aucune tâche talk identifiée |
-| sylvia / Dame Sylvia | Chevelure courte bouclée asymétrique, veste ivoire et col imprimé. | Aucun PNG individuel | R01 |
+| sylvia / Dame Sylvia | Chevelure courte bouclée asymétrique, veste ivoire et col imprimé. | sylvia-idle | R01/C01, idle |
 | arthur / Arthur Sylvia | Lunettes fines, barbe, veste bleue à liseré orangé. | arthur-idle | R04 |
 | curly / Curly | Tresses sombres, frange séparée ; ne réutilise plus le modèle de Wendy. | curly-idle — catalogue | R21 |
-| boy / Boy Kavalier | Cheveux bouclés, robe de chambre crème à motifs verts ; pieds nus. | Aucun PNG individuel | R31 |
+| boy / Boy Kavalier | Cheveux bouclés, robe de chambre crème à motifs verts ; pieds nus. | boy-idle | R31/C08, idle |
 | nibs / Nibs | Cheveux roux et palette brune distincte. | nibs-idle — catalogue | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | smee / Smee | Silhouette dédiée ; détails fins de la tenue encore à vérifier. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | slightly / Slightly | Cheveux noirs, manches longues ; vêtements distincts. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
@@ -64,7 +69,7 @@ Les sources visuelles sont décrites dans [references.md](references.md). Les ph
 | teng / Teng | Équipage du Maginot ; profil visuel provisoire. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | sullivan / Sullivan | Équipage du Maginot ; profil visuel provisoire. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 
-Les trois personnages jouables sont Wendy, Joe et Morrow. Les six PNG humains concernent Joe, Arthur sain, Wendy, Kirsh, Curly et Nibs. **Dix-neuf références n’ont encore aucun PNG individuel : morrow, sylvia, boy, smee, slightly, tootles, siberian, rashidi, atom, yutani, zaveri, rahim, chibuzo, shmuel, malachite, clem, petrovich, teng, sullivan.**
+Les trois personnages jouables sont Wendy, Joe et Morrow. Les neuf PNG humains concernent Joe, Arthur sain, Wendy, Kirsh, Curly, Nibs, Morrow, Sylvia et Boy. **Seize références n’ont encore aucun PNG individuel : smee, slightly, tootles, siberian, rashidi, atom, yutani, zaveri, rahim, chibuzo, shmuel, malachite, clem, petrovich, teng, sullivan.**
 
 Wendy grise est admise uniquement en C03/index 2, immobile, debout, sans arme ni action en cours. Le massicot, le portage, les conduits et l’accroupissement conservent les animations existantes. Curly et Nibs ont aussi une garde C03 ; leur fallback animé garde la palette grise dans ce chapitre pour éviter un changement de couleur entre attente et marche. Kirsh conserve un sélecteur idle sain sans arme, mais les tâches qui le nomment dessinent des dispositifs et ne le font pas apparaître comme PNJ talk.
 
@@ -313,8 +318,8 @@ Les six matériaux ci-dessus ont un effet de bruit dans le jeu. Ils ne constitue
 
 ## 10. Manquants prioritaires et critères de clôture
 
-1. Produire les dix-neuf silhouettes sans PNG, en commençant par Morrow, Sylvia et les personnages réellement rencontrés, avec costume et pose compatibles avec leurs scènes.
-2. Compléter les animations des six silhouettes générées, notamment déplacements, action et équipement de Wendy/Joe ; ne pas appeler un arrêt sur image une animation terminée.
+1. Produire les seize silhouettes sans PNG, avec costume et pose compatibles avec leurs scènes ; compléter Morrow équipé du pistolet de campagne avant de promouvoir son attente mains libres hors catalogue.
+2. Compléter les animations des neuf silhouettes générées, notamment déplacements, action et équipement de Wendy/Joe ; ne pas appeler un arrêt sur image une animation terminée.
 3. Compléter les sept profils de créatures sans nouvelle image, en distinguant hôtes et stades et en obtenant des références finales lorsque les concepts seuls sont insuffisants.
 4. Compléter les armes et accessoires des treize lignes de référence, puis les variantes des 49 types de props ; garder les outils inventés séparés de l’équipement attesté.
 5. Documenter véhicules, vaisseau, terrains et extérieurs avant génération ; ne pas remplacer les inconnues par un modèle générique présenté comme canon.
@@ -328,4 +333,4 @@ L’entrée depuis le menu du Tantalus ouvre le module indépendant à `dlc/alie
 
 Le garde d’enregistrement empêche un écran de titre Earth non démarré d’écraser une sauvegarde existante. Le lancement hôte arrête seulement le moteur Forge, afin de préserver la session native. Les fichiers publics sont admis explicitement ; les bibles, références et preuves QA restent hors de la distribution jouable.
 
-Voir [CONTINUATION.md](CONTINUATION.md) pour les raccords, les commandes, l’historique des essais et les limites de validation. La preuve du lot à quinze images et les résultats historiques de la base à huit images restent distingués.
+Voir [CONTINUATION.md](CONTINUATION.md) pour les raccords, les commandes, l’historique des essais et les limites de validation. Les preuves historiques des lots à huit et quinze images restent attribuées à leur source ; la continuation à dix-huit images possède ses propres tests et contrôles, consignés dans CONTINUATION.md.

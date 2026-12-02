@@ -375,6 +375,85 @@ test('a baked M41A body is never displayed with M240 selected; an explicitly cov
   assert.equal(pngs(calls).length, 0);
 });
 
+test('Brackett and Paris use their own crouched PNG only while stationary with the weapon put away', async () => {
+  const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json'), 'utf8'));
+  const admitted = manifest.assets.filter(row => ['brackett-crouch-stowed-right', 'paris-crouch-stowed-right'].includes(row.id));
+  assert.equal(admitted.length, 2);
+  class RealPoseImage extends FakeImage {
+    constructor() { super(); this.naturalWidth = 1207; this.naturalHeight = 1303; }
+  }
+  for (const id of ['brackett', 'paris']) {
+    const subject = await runtime(admitted, null, { ImageClass: RealPoseImage });
+    const { renderer, calls, sim } = subject;
+    sim.s.character = id;
+    const before = JSON.stringify(sim.s), body = person({ crouch: true, stowed: true });
+    renderer.person(body, id, true);
+    assert.equal(pngs(calls).length, 1);
+    assert.ok(pngs(calls)[0].args[0].src.endsWith('/' + id + '-crouch-stowed-right.png'));
+    for (const facing of [-1, 1]) {
+      calls.length = 0; renderer.person({ ...body, facing }, id, true);
+      assert.equal(pngs(calls).length, 1);
+      const pose = admitted.find(row => row.targetIds.includes(id)), draw = pngs(calls)[0].args;
+      assert.ok(Math.abs((draw[2] + pose.anchor.y * draw[4] / 1303)) < 1e-9,
+        'The complete PNG keeps its measured opaque boot baseline at the physical support point');
+    }
+    for (const changes of [{ stowed: false }, { crouch: false }, { reload: 1 }, { hurt: 1 }, { hp: 0 },
+      { aim: { x: 1, z: 0 } }, { x: 350, walk: .3 }]) {
+      calls.length = 0; renderer.person({ ...body, ...changes }, id, true);
+      assert.equal(pngs(calls).length, 0, 'Uncovered physical/action state retains the original renderer');
+    }
+    calls.length = 0; renderer.person({ ...body, x: 350, walk: .3 }, id, true);
+    assert.equal(pngs(calls).length, 1, 'A stopped actor resumes the crouched pose despite its accumulated walk phase');
+    assert.equal(JSON.stringify(sim.s), before, 'Drawing the pose never changes the simulation or saved state');
+    const pose = admitted.find(row => row.targetIds.includes(id));
+    assert.ok(Math.abs(pose.height - (subject.context.ROP_DATA.appearances[id].height * .79 * .67 + 36)) < 1e-9,
+      'Scale follows the native crouched head-to-foot envelope, not the standing height');
+  }
+});
+
+test('missing crouch PNGs keep the full native body and never reuse standing art for the crouch', async () => {
+  class MissingPoseImage extends FakeImage {
+    set src(value) { this.url = value; queueMicrotask(() => this.onerror && this.onerror(new Error('Declared PNG failure'))); }
+    get src() { return this.url; }
+  }
+  const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json'), 'utf8'));
+  const poses = manifest.assets.filter(row => ['brackett-crouch-stowed-right', 'paris-crouch-stowed-right'].includes(row.id));
+  const subject = await runtime(poses, null, { ImageClass: MissingPoseImage });
+  for (const id of ['brackett', 'paris']) {
+    const body = person({ crouch: true, stowed: true });
+    subject.calls.length = 0; subject.nativePerson.call(subject.renderer, body, id, true);
+    const expected = JSON.stringify(subject.calls);
+    subject.calls.length = 0; subject.renderer.person(body, id, true);
+    assert.equal(JSON.stringify(subject.calls), expected, 'The same native Canvas commands remain authoritative when media fails');
+  }
+});
+
+test('native crouch with M41A selects the armed pose and immediately yields to fire, M240, aim or motion', async () => {
+  const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json'), 'utf8'));
+  const poses = manifest.assets.filter(row => row.pose === 'crouch' && row.weapon === 'pulse');
+  assert.equal(poses.length, 2);
+  class RealPoseImage extends FakeImage {
+    constructor() { super(); this.naturalWidth = 1207; this.naturalHeight = 1303; }
+  }
+  for (const id of ['brackett', 'paris']) {
+    const { renderer, calls, sim } = await runtime(poses, null, { ImageClass: RealPoseImage });
+    sim.s.character = id;
+    const before = JSON.stringify(sim.s), body = person({ crouch: true });
+    renderer.person(body, id, true);
+    assert.ok(pngs(calls)[0].args[0].src.endsWith('/' + id + '-crouch-pulse-right.png'));
+    sim.cooldown = .05; calls.length = 0; renderer.person(body, id, true);
+    assert.equal(pngs(calls).length, 0, 'Firing stays on the native animated weapon and muzzle');
+    sim.cooldown = 0; sim.s.armory.kits[id].selected = 'flame';
+    calls.length = 0; renderer.person(body, id, true); assert.equal(pngs(calls).length, 0);
+    sim.s.armory.kits[id].selected = 'pulse';
+    for (const changes of [{ stowed: true }, { aim: { x: 1, z: 0 } }, { x: 350, walk: .2 }, { reload: 1 }, { hurt: 1 }]) {
+      calls.length = 0; renderer.person({ ...body, ...changes }, id, true);
+      assert.equal(pngs(calls).length, 0);
+    }
+    assert.equal(JSON.stringify(sim.s), before);
+  }
+});
+
 test('resident appearance identity wins over its anne call argument; uncovered residents remain original', async () => {
   const { renderer, calls, context } = await runtime([
     asset({ id: 'anne-idle', targetIds: ['anne'], weapon: 'none' }),

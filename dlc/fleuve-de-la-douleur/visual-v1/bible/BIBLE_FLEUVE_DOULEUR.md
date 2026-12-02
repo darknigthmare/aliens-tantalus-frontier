@@ -6,7 +6,7 @@ Profils humains et créatures natifs, lieux, props et placements, équipements, 
 
 ## État de production
 
-**279 fiches**, **78 PNG runtime**, **8 illustrations de production**, **188 fiches sans image du sujet**, **187 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **82 PNG runtime**, **8 illustrations de production**, **188 fiches sans image du sujet**, **187 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
 Définition, génération, intégration et validations restent distinctes. Les illustrations de production servent à la bible ; leur présence ne modifie pas l’intégration en jeu. Aucun statut de fidélité 1:1 n’est certifié.
 
@@ -70,14 +70,14 @@ Capitaine de la garnison, personnage jouable.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [brackett-stowed-right](../assets/brackett-stowed-right.png) — 1024 × 1536, pose stowed, ancre 500/1516
+**PNG runtime :** [brackett-stowed-right](../assets/brackett-stowed-right.png) — 1024 × 1536, pose stowed, ancre 500/1516 ; [brackett-crouch-stowed-right](../assets/brackett-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 586/1257 ; [brackett-crouch-pulse-right](../assets/brackett-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 580/1260
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
 - Cycles de marche/course et transitions complets absents du registre PNG.
-- Accroupissement, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder.
+- Accroupissement avec M240, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder ; les poses accroupies immobiles avec M41A ou mains vides possèdent leurs PNG propres.
 - Comparer visage, costume, proportions et détails asymétriques aux références de la période.
 
 **Contrôles attendus :**
@@ -106,14 +106,14 @@ Lieutenant Paris, personnage jouable.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [paris-stowed-right](../assets/paris-stowed-right.png) — 1024 × 1536, pose stowed, ancre 490/1523
+**PNG runtime :** [paris-stowed-right](../assets/paris-stowed-right.png) — 1024 × 1536, pose stowed, ancre 490/1523 ; [paris-crouch-stowed-right](../assets/paris-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 560/1265 ; [paris-crouch-pulse-right](../assets/paris-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 560/1267
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
 - Cycles de marche/course et transitions complets absents du registre PNG.
-- Accroupissement, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder.
+- Accroupissement avec M240, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder ; les poses accroupies immobiles avec M41A ou mains vides possèdent leurs PNG propres.
 - Comparer visage, costume, proportions et détails asymétriques aux références de la période.
 
 **Contrôles attendus :**

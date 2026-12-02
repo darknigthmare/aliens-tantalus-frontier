@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-tantalus-arsenal-reines-voyage-combat-escouade-classes-suites-recit-rampant-20261129';
+const CACHE = 'atf-v143-bibles-continuation-20261202';
 const SHELL = Object.freeze([
   '/src/dlc-menu.js',
   '/src/xeno-trials-visual-assets-v205.js',
@@ -111,6 +111,7 @@ const SHELL = Object.freeze([
   '/src/npc-cal-climb-rig-v165.js',
   '/src/player-costume-outfits-v165.js',
   '/src/player-costume-parts-v165.js',
+  '/src/player-costume-parts-v180.js',
   '/src/player-costume-atlases-v165.js',
   '/src/xeno-trials-rig-data-v165.js',
   '/src/hub-room-service-details-v165.js',

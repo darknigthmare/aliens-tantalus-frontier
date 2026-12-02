@@ -7,7 +7,7 @@
 - [Notes éditoriales](EDITORIAL_NOTES.json) : compléments sourcés et distinctions de continuité.
 - [Registre des illustrations](PRODUCTION_ASSETS.json) : images de production réservées à la bible, avec fichiers, références, interprétations et provenance de génération.
 
-La bible couvre le modèle récupéré de **River of Pain** et les manquants identifiés dans les références consultées : **279 fiches**, **78 PNG runtime**, **547 placements de props**, **118 détails de phase**, **128 portails / 64 connexions**. Les 83 fiches avec PNG runtime peuvent partager une même image ; elles ne constituent pas 83 images distinctes. Les illustrations de production sont comptées séparément à partir de leur registre.
+La bible couvre le modèle récupéré de **River of Pain** et les manquants identifiés dans les références consultées : **279 fiches**, **82 PNG runtime**, **547 placements de props**, **118 détails de phase**, **128 portails / 64 connexions**. Les 83 fiches avec PNG runtime peuvent partager une même image ; elles ne constituent pas 83 images distinctes. Les illustrations de production sont comptées séparément à partir de leur registre.
 
 Cette édition contient **8 illustrations de production** totalisant **19 582 657 octets**, liées à **9 fiches**, dont **8 sujets principaux** et **1 fiche avec contexte uniquement**. **188 fiches restent sans image propre au sujet** et **187 sans aucune image associée**. La terrasse des antennes conserve son besoin d’illustration propre ; la tour Uplink dispose d’une fiche documentaire distincte.
 

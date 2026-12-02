@@ -3,14 +3,14 @@
   "project": "Aliens Tantalus",
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
-  "date": "2026-11-26",
-  "status": "module-portable-and-scoped-host-integration-validated",
-  "completedImages": 15,
-  "generatedBytesTotal": 22676032,
+  "date": "2026-12-02",
+  "status": "three-priority-human-idles-integrated-scoped-validation",
+  "completedImages": 18,
+  "generatedBytesTotal": 27652257,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
-  "finalBrowserValidation": true,
+  "finalBrowserValidation": false,
   "screenExactCertification": false,
   "baseCommit": "07ee99d56480780044c74d4f1eb11f31b07fef13",
   "recoveryCheckpointCommit": "c3fd0cdc72c58a9a4fd89684c00dc64125cee80d",
@@ -772,6 +772,99 @@
         ],
         "exact": false
       }
+    },
+    {
+      "id": "morrow-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/morrow-idle.png",
+      "bytes": 1613271,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "35ea3363c3f14dfeb2a18d2d7b79f2bf3c374e7688ff130472eeaa9f0ae007bc",
+      "gitBlobSha": "197d7612410a8d9b1d642fdc8404de602e7628f9",
+      "label": "Morrow — tenue de bord, mains libres",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-morrow"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        273,
+        18,
+        438,
+        1508
+      ],
+      "scope": "Catalogue/aperçu mains libres C05 seulement : le pistolet WY imposé en campagne conserve le rendu animé.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "sourceLimit": "Portrait only: lower body and standing pose adapted.",
+      "costumeChapter": 4
+    },
+    {
+      "id": "sylvia-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png",
+      "bytes": 1613042,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "d452af24d87d6747a07a1ebac8f436b8d4c1ac7bb67f2b9260b1fd2d03450c2e",
+      "gitBlobSha": "6a812f8a5b0530cd8ad2723ecb846cb8082d55c9",
+      "label": "Dame Sylvia — attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-sylvia"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        315,
+        14,
+        387,
+        1515
+      ],
+      "scope": "C01/index0, dialogue natif R01 et aperçu, attente mains libres seulement.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "sourceLimit": "Portrait only: lower body and standing pose adapted.",
+      "costumeChapter": 0
+    },
+    {
+      "id": "boy-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-idle.png",
+      "bytes": 1749912,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "49a16a4e1cb05aed5eaee78dfe0628e2a438c307ef26b9ebd9106fbdc0c969a5",
+      "gitBlobSha": "1aedd532af008d456d2a80662490eb698acc27e4",
+      "label": "Boy Kavalier — ensemble brodé, pieds nus",
+      "kind": "human",
+      "referenceKeys": [
+        "d23-boy-costume"
+      ],
+      "sourceClass": "official-series-publicity-still",
+      "alpha128XYWH": [
+        298,
+        11,
+        371,
+        1515
+      ],
+      "scope": "C08/index7, dialogue natif R31 et aperçu, attente mains libres seulement.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "sourceLimit": "Documented seated embroidered costume and bare feet; standing pose adapted.",
+      "costumeChapter": 7
     }
   ],
   "references": [
@@ -869,6 +962,36 @@
       "sourceImageSha256": "99ebfa2c94a00a79ab25e75715d2dee2281b436fb9e1a9442c916dc9557e9a38",
       "sourceImageBytes": 95269,
       "referenceImageRedistributed": false
+    },
+    {
+      "id": "fx-characters-morrow",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "sourceImageSha256": "0eb3a6c38623a713cae942125da174ed1e751129f20ca2d88afe043408a4404d",
+      "sourceImageBytes": 80580,
+      "referenceImageRedistributed": false,
+      "local": "morrow-reference.jpg",
+      "label": "Morrow — portrait officiel",
+      "kind": "official-character-portrait"
+    },
+    {
+      "id": "fx-characters-sylvia",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "sourceImageSha256": "795e38d9a11c0c122a44f440fc03208852e0c8be69bd5ca40d4a67639bcdfb2d",
+      "sourceImageBytes": 112344,
+      "referenceImageRedistributed": false,
+      "local": "sylvia-reference.jpg",
+      "label": "Dame Sylvia — portrait officiel",
+      "kind": "official-character-portrait"
+    },
+    {
+      "id": "d23-boy-costume",
+      "page": "https://d23.com/meet-the-cast-and-characters-of-fxs-alien-earth/",
+      "sourceImageSha256": "9179f1d2d91c429ea2c875c1b1ba9241e6cef4b90950851879d41db7e842e218",
+      "sourceImageBytes": 242567,
+      "referenceImageRedistributed": false,
+      "local": "boy-reference.jpg",
+      "label": "Boy Kavalier — costume brodé",
+      "kind": "official-series-publicity-still"
     }
   ],
   "originalModule": {
@@ -890,8 +1013,8 @@
     }
   ],
   "verification": {
-    "pngSignature": "all15 checked",
-    "pngIHDRDimensions": "all15 checked",
+    "pngSignature": "all18 checked",
+    "pngIHDRDimensions": "all18 checked",
     "pngFormat": "RGBA8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
@@ -931,6 +1054,69 @@
       "rejectedWrongPredecessors": 9,
       "rejectedIsolatedCorruptions": 9,
       "runtimeChanged": false
+    },
+    "continuation20261202": {
+      "date": "2026-12-02",
+      "sourceBaseCommit": "9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4",
+      "state": "SCOPED_VALIDATION_NOT_GLOBAL_CLOSURE",
+      "newImages": [
+        "morrow-idle",
+        "sylvia-idle",
+        "boy-idle"
+      ],
+      "moduleTests": {
+        "command": "node --test modules/alien-earth/v12/tests/*.test.mjs",
+        "tests": 1252,
+        "passed": 1252,
+        "failed": 0,
+        "skipped": 0,
+        "rasterTestsIncluded": 32,
+        "logSha256": "ca4fc918caa50c20eaa64e6dcccdef8de9d3957061ba4c185c746de58dee9698"
+      },
+      "integration": "15 passed and 1 terminal host-source hash awaiting shared release reconciliation; not marked globally passed",
+      "httpDlc": {
+        "passedChecks": 11,
+        "runOverallOk": false,
+        "declaredScope": "--skip-title: DLC only; no native host-menu roundtrip certification",
+        "allRasterImagesDecoded": 18,
+        "newHumanSlotsDrawn": [
+          "morrow",
+          "sylvia",
+          "boy"
+        ],
+        "pageErrors": [],
+        "resourceErrors": [],
+        "portableFileStatus": "BLOCKED_BY_BROWSER_POLICY_ERR_BLOCKED_BY_ADMINISTRATOR",
+        "reportSha256": "363d23abdace926d3cc5efa8c784c5ac5c712193e544cc6ed54ae837b703ced1"
+      },
+      "priorityEncounters": {
+        "ok": true,
+        "checks": 2,
+        "rooms": [
+          "R01",
+          "R31"
+        ],
+        "fixtureDeclaration": "Production __EARTH_QA.loadRoom initializes R01 and R31 separately, setting preceding chapters complete only for scene access. Real keyboard movement and E then open native dialogue; no full campaign playthrough claimed. Morrow remains catalogue-only.",
+        "reportSha256": "772a4c50a078d75cdba7c5c50ea2620bab0ae3268055e8850112836cc640e59a"
+      },
+      "earlierAttempt": {
+        "passedChecks": 0,
+        "error": "Title/visibility fixture bytes differed. Kept as failed; direct diagnostic and subsequent unchanged-code retry preserved fixture bytes; initial cause not established."
+      },
+      "humanWorldAdmission": {
+        "sylvia-idle": "C01/R01 idle only",
+        "boy-idle": "C08/R31 idle only",
+        "morrow-idle": "catalogue only; campaign pistol prevents empty-hand sprite"
+      },
+      "screenExact": false,
+      "remainingHumanPNGCount": 16,
+      "build": {
+        "files": 43,
+        "modules": 23,
+        "images": 18,
+        "portableGenerated": true,
+        "portableFileBrowserVerified": false
+      }
     }
   },
   "history": [
@@ -945,9 +1131,16 @@
       "generatedImages": 15,
       "runtimeCodeIncluded": true,
       "note": "V11 restored; 15 individual PNGs, module and portable validated. Current CI passes 12 DLC/portable checks and 2 consecutive native menu round trips, including an observed cached return with audio running. Local GPU/browser failures remain recorded separately."
+    },
+    {
+      "checkpoint": "2026-12-02 before three-priority-human continuation",
+      "generatedImages": 15,
+      "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
+      "verificationScope": "Historical final15* receipts above; not validation of the current18-image source."
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "12 combined DLC/portable checks plus two consecutive host-menu round trips in one browser context on the complete native distribution; not a full 70-room playthrough.",
-  "runtimeUnchangedSinceValidatedCommit": true
+  "finalBrowserValidationScope": "Current18-image continuation pending its own scoped browser validation. Historical final15 receipts retain their original scope.",
+  "runtimeUnchangedSinceValidatedCommit": false,
+  "continuationBaseCommit": "9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4"
 }

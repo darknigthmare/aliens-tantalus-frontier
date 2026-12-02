@@ -5574,3 +5574,18 @@ Les 141 PNG antérieurs, leurs six manifestes et les bibles historiques conserve
 Les résultats de vérification et leur portée sont consignés dans les documents liés et les reçus du commit publié. Les parcours réellement joués, les scènes préparées et les erreurs d’images injectées sont distingués. Un succès technique ne certifie pas la ressemblance avec le film.
 
 **Aucune fidélité filmique 1:1 n’est certifiée.** Film, prologue officiel, document de fabrication et adaptation du projet gardent leurs preuves propres. Les manquants d’armes, les séquences incomplètes et les refus antérieurs restent suivis. Planet 4, Origae-6 et la Terre conservent des rôles documentaires distincts ; aucune surface d’Origae-6 n’est présentée comme visitée.
+
+## Continuation de toutes les bibles — 2 décembre 2026
+
+Cette passe repart du `main` courant `9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4`. Les inventaires de novembre restent des instantanés datés. Les ajouts ci-dessous sont des adaptations documentées ; leur intégration et leur comparaison artistique sont suivies séparément.
+
+| Bible / domaine | Travail ajouté | Limite conservée |
+| --- | --- | --- |
+| Tantalus, sécurité | Confinement groupé du pont observé par CCTV, avec accès aux ascenseurs conservé, refus atomique d'une porte occupée et levée de tous les verrous. | Les autres opérations et les sept routes PNJ gardent leurs propres critères. |
+| Tantalus, costumes | Deux tenues modulaires, Fury 161 et Ripley 8 : quatre atlas RGBA originaux, pièces indépendantes, mêmes armes et identité de l'opérateur. Quinze références franchise équipables ; seize restent sans tenue joueur. | Photos de plateau référencées ; vues opposées et détails non montrés restent des adaptations. Aucune certification 1:1. |
+| Covenant | [Bible V019](../covenant/BIBLE_COVENANT_V019.md) : les seize phases Ricks/Oram déjà publiées animent leurs deux patrouilles réelles. Observations indépendantes par acteur, repli sur image manquante. | 155 PNG de production conservés, 97 dans le rendu, 58 au catalogue ; huit cycles et 64 phases. Douze profils PNJ restent sans marche intégrée. |
+| Aliens 1986 | Supplément V124 : Facehugger en attaque et mort, Hicks blessé au repos ; trois poses dédiées branchées sur les états existants. | Poses uniques, pas trois cycles complets. L'architecture, les blessures et les dégâts gardent leurs règles natives. |
+| Alien: Earth | Trois silhouettes dédiées : Sylvia, Boy et Morrow. Sylvia et Boy sont raccordés à leurs rencontres ; Morrow mains libres reste disponible dans l'aperçu. | Morrow garde son arme en campagne ; une pose incompatible ne remplace pas son dessin en jeu. Les détails hors cadre des références restent des adaptations. |
+| Fleuve de la douleur | Brackett et Paris accroupis, chacun en pose M41A et en variante mains vides ; quatre PNG natifs. La touche C utilise les poses armées ; les mains vides exigent explicitement l'état `stowed`. | Les poses immobiles ne deviennent pas une marche accroupie. Les autres actions et les images indisponibles gardent leur repli natif. |
+
+Les bibles de chaque module conservent leurs manquants : états intermédiaires de l'iris du Juggernaut et porte terminale à réviser, autres cycles Aliens 1986, personnages et lieux encore sans art, gestes de rechargement et compositions de titre non produits. La présence d'un PNG, sa lecture dans Chromium et une comparaison de silhouette ne suffisent pas à certifier une reproduction filmique 1:1. Les résultats du lot combiné sont consignés dans son rapport de validation, sans transférer les recettes historiques.

@@ -1,0 +1,599 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "repository": "darknigthmare/aliens-tantalus-frontier",
+  "baseCommit": "9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4",
+  "branch": "codex/bibles-continuation-20261202",
+  "scope": "Continuation concrète de toutes les bibles actives et des costumes Tantalus. Chaque chantier garde ses limites restantes.",
+  "newOriginalPngs": [
+    {
+      "path": "assets/dlc/aliens-1986/v124/characters/hicks-wounded-right.png",
+      "bytes": 1938503,
+      "sha256": "a877f1854b092ef762205d3532833330a0cf8c0705861313a512aad333946896",
+      "size": [
+        1024,
+        1536
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/dlc/aliens-1986/v124/creatures/facehugger-attack-right.png",
+      "bytes": 1561932,
+      "sha256": "9aa0b511922befed76f2860c321a1c80d825fadc1157cee40f2ddaf3a3e3d81c",
+      "size": [
+        1536,
+        1024
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png",
+      "bytes": 1406828,
+      "sha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8",
+      "size": [
+        1536,
+        1024
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v180/fury-ripley/legs.png",
+      "bytes": 1453436,
+      "sha256": "b5e2a93e80e951298e078e96dfd5ab930836cfbcadfe14b4c45782b81cbdee1a",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v180/fury-ripley/upper.png",
+      "bytes": 1765528,
+      "sha256": "dda3965a207d89649ee39b6a0c17aedb822f8d46510e962e5c30625e4dbf13ca",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v180/ripley8/legs.png",
+      "bytes": 1289958,
+      "sha256": "205b979e02a524222c627c4137e2ea1ecf3a49220deb0564d61f9eb4feda8004",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v180/ripley8/upper.png",
+      "bytes": 1366653,
+      "sha256": "dac0f5d3aa8a88ec6267d11ce207c9b91f993eeb26acf02db2c76d0f9013754a",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-crouch-pulse-right.png",
+      "bytes": 1420223,
+      "sha256": "a3e0926b59ab6d7ba83cb64fe15b67905fcf5bb40907a9822bdd0f60f4ec2768",
+      "size": [
+        1207,
+        1303
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-crouch-stowed-right.png",
+      "bytes": 1198575,
+      "sha256": "c6cdf0bec8ab54e78d791f773271173cdf3765c9f944bd74a2a9f0d38e33f9d1",
+      "size": [
+        1207,
+        1303
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-crouch-pulse-right.png",
+      "bytes": 1366473,
+      "sha256": "5fac3c67a44fb3b5e7440796a9bfaacf1653d74969b78465c167e31baa214e22",
+      "size": [
+        1207,
+        1303
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-crouch-stowed-right.png",
+      "bytes": 1141954,
+      "sha256": "a32afe0543e2d15b7494afffa734b143ca8e02956eef737c715a20f6cb0bc2b4",
+      "size": [
+        1207,
+        1303
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-idle.png",
+      "bytes": 1749912,
+      "sha256": "49a16a4e1cb05aed5eaee78dfe0628e2a438c307ef26b9ebd9106fbdc0c969a5",
+      "size": [
+        1024,
+        1536
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/morrow-idle.png",
+      "bytes": 1613271,
+      "sha256": "35ea3363c3f14dfeb2a18d2d7b79f2bf3c374e7688ff130472eeaa9f0ae007bc",
+      "size": [
+        1024,
+        1536
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png",
+      "bytes": 1613042,
+      "sha256": "d452af24d87d6747a07a1ebac8f436b8d4c1ac7bb67f2b9260b1fd2d03450c2e",
+      "size": [
+        1024,
+        1536
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    }
+  ],
+  "newOriginalPngCount": 14,
+  "existingPngsPromotedToRuntime": 16,
+  "approved1to1": 0,
+  "workstreams": [
+    {
+      "id": "tantalus-costumes",
+      "newOutfits": [
+        "franchise-fury-ripley",
+        "franchise-ripley8"
+      ],
+      "newAtlases": 4,
+      "equippableFranchiseCostumes": 15,
+      "missingPlayerCostumesRemaining": 16,
+      "nativeChecks": 24,
+      "nativeCaptures": 200,
+      "reloadChecks": 2,
+      "limits": [
+        "Photos de plateau sourcées ; détails hors cadre et vue opposée adaptés.",
+        "Les recettes sont automatisées avec fixtures déclarées, pas une validation artistique humaine."
+      ]
+    },
+    {
+      "id": "tantalus-security",
+      "feature": "Confinement du pont observé par CCTV et levée de tous les verrous, sauvegarde native, refus des portes occupées et maintien accès ascenseurs.",
+      "targetedNodeTests": 14
+    },
+    {
+      "id": "covenant",
+      "bible": "docs/covenant/BIBLE_COVENANT_V019.json",
+      "productionPngs": 155,
+      "runtimePngs": 97,
+      "cataloguePngs": 58,
+      "cycles": 8,
+      "phases": 64,
+      "targetedNodeTests": 55,
+      "nativeChecks": 10,
+      "remaining": [
+        "Douze profils PNJ mobiles restent sans cycle de marche publié et intégré ; les trois profils sans consommateur mobile restent distincts.",
+        "Les cinq poses de David ne forment pas un cycle complet et ne sont pas promues.",
+        "Les quatre profils joueurs restent sans cycle de course PNG.",
+        "Reprendre les proportions et la distribution du graphisme rouge de la grande porte ; le candidat reste hors production.",
+        "Documenter séparément tout état fermé du sas latéral ou ouvert de la grande porte avant de produire un autre état.",
+        "Valider un consommateur existant, la projection, le passage, les collisions et les interactions avant une admission dans le rendu.",
+        "Les trois états intermédiaires de l’iris du Juggernaut restent manquants ; les deux vues historiques sont conservées."
+      ]
+    },
+    {
+      "id": "aliens-1986",
+      "bible": "docs/development/aliens-1986-sprites-v124/bible.json",
+      "newPoses": [
+        "facehugger-attack",
+        "facehugger-dead",
+        "hicks-wounded"
+      ],
+      "cataloguePngs": 169,
+      "targetedNodeTests": 5,
+      "historicalPresentationChecks": 350,
+      "nativeStateComparisons": 18,
+      "completeAnimationCyclesClosed": 0,
+      "remaining": {
+        "previouslyRejectedPosesNotRetried": [],
+        "sentryRasterDirections": 8,
+        "sentryProceduralDirections": 0,
+        "unselectedHumanVariantIds": [
+          "bishop-damaged",
+          "gorman-wounded",
+          "newt-drain",
+          "ripley-hive-rescue",
+          "ripley-loader"
+        ],
+        "recovery": {
+          "historicalUnrecoveredPngCount": 20,
+          "historicalUnrecoveredDocumentCount": 53,
+          "olderMissingPoseSourceCount": 19,
+          "categoriesMayOverlap": true,
+          "combinedTotal": null,
+          "note": "Les 7 variantes V117 et 3 vues de sentinelle V118 sont des nouvelles générations. Elles ne restituent pas les octets historiques. Ne pas additionner les trois inventaires de pertes sans réconciliation fichier par fichier. Les deux PNG V123 sont également de nouvelles générations, sans preuve de récupération des octets historiques.",
+          "newGenerationCannotProveRecovery": true,
+          "source": "docs/development/aliens-1986-sprites-v118/README.md",
+          "archiveNameAndManifestAudit": {
+            "date": "2026-11-26",
+            "archiveLabel": "ALIEN_IMAGES_CONVERSATION_COMPLETE_2026-10-06.rar",
+            "pngEntriesDeclared": 227,
+            "textEntriesDeclared": 5,
+            "textPayloadsRead": 4,
+            "pngPayloadsRead": 0,
+            "declaredPngHashesMatchedInV120Catalogue": 0,
+            "exactRecoveryOfNamedMissingItemsDemonstrated": false,
+            "historicalListsClosedByThisAudit": false,
+            "limits": "Only names and four small internal text records were compared. Some historical loss entries have no precise names in the published inventories. Similar subjects do not prove identical bytes, intended poses or completed recovery.",
+            "internalTextSha256": {
+              "manifest": "864e78f93b42c0a2143f95eb890fc3756cfd84f56567b6567bdeabd0c4bdf5cd",
+              "inventory": "481c186cc29c38b933bee7aa8f8d76e52fd883cdc883ae3045510571cd9e2948",
+              "readme": "2615926c153d6f5d7d93c7ecfdaee7291eacbbee482bee390c4f5c2bf08dd4b5",
+              "checksums": "9859d18a4397417c1a6a786777e0e88570d27f8445bdf2c4a625dc518e9b67ed"
+            }
+          }
+        },
+        "majorGameplayGaps": [
+          "Queen boss",
+          "P-5000 final duel",
+          "continuous film campaign between inspection clusters",
+          "vehicle driving",
+          "dropship flight",
+          "processor elevator",
+          "film ceiling and retreat ducts",
+          "Jorden and Derelict sequence"
+        ],
+        "v120ResolvedFurnitureBodies": [
+          "v109-reserve/medical-counter",
+          "v109-reserve/reserve-cabinet",
+          "v112-workshop/optics-bench",
+          "v112-workshop/optics-cabinet",
+          "v106-hadley/service-rack",
+          "v107-operations/ops-display"
+        ],
+        "newEquipmentImagesGenerated": true,
+        "equipmentPriorityNotes": [
+          {
+            "assetId": "welder",
+            "present": true,
+            "nextStep": "Connect existing isolated sprite to the current engineering gestures.",
+            "sourceId": "uscm-hand-welder-original"
+          },
+          {
+            "assetId": "beacon",
+            "present": true,
+            "nextStep": "Connect existing sprite to deployed beacons without changing existing charge or light duration."
+          },
+          {
+            "assetId": "door-frame",
+            "present": true,
+            "nextStep": "Identify and validate native door-frame integration without changing passage geometry."
+          },
+          {
+            "assetId": "alarm-unit",
+            "present": true,
+            "alreadySelectedAt": "v109-reserve/alarm-desk",
+            "nextStep": "Refine provenance before claiming a film-specific alarm model."
+          }
+        ],
+        "v121ResolvedFurnitureBodies": [
+          "v106-hadley/generator",
+          "v107-service/pump-foundation",
+          "v112-conduit/exchanger-west",
+          "v112-conduit/exchanger-east",
+          "v112-conduit/valve-plinth"
+        ],
+        "noNewGenerationForExistingFullObjectSprites": [
+          {
+            "assetId": "cryopod-sulaco",
+            "roomId": "v114-sulaco-cryo",
+            "bodies": [
+              "v114-sulaco-cryo-body-0",
+              "v114-sulaco-cryo-body-1",
+              "v114-sulaco-cryo-body-2"
+            ],
+            "reason": "Existing cryo props already contain complete pods; their native body volumes are not missing pod images."
+          },
+          {
+            "assetId": "smartgun-bench",
+            "roomId": "v114-sulaco-armory",
+            "bodyId": "v114-sulaco-armory-body-2",
+            "reason": "The existing image includes bench feet and a crossbar. Its current elevated support binding should be reviewed before adding another bench beneath it.",
+            "status": "binding-review-open-no-new-bench-generated"
+          },
+          {
+            "assetIds": [
+              "gun-rack",
+              "armor-rack"
+            ],
+            "roomId": "v114-sulaco-armory",
+            "reason": "Existing bodyId props provide these full objects; underlying solids do not establish missing rack PNGs."
+          }
+        ],
+        "potentialFurnitureReuseNotIntegrated": [
+          {
+            "assetId": "sulaco-mess-table",
+            "roomId": "v114-sulaco-mess",
+            "bodyId": "v114-sulaco-mess-body-1",
+            "status": "candidate-only-support-and-proportion-review-required"
+          },
+          {
+            "assetId": "sulaco-mess-table",
+            "roomId": "v114-colony-mess",
+            "bodyIds": [
+              "v114-colony-mess-body-0",
+              "v114-colony-mess-body-1"
+            ],
+            "status": "candidate-only-meal-contact-review-required"
+          }
+        ],
+        "v121ExcludedCandidates": [
+          {
+            "roomId": "v109-logistics",
+            "bodyId": "pallet-bay",
+            "reason": "Not selected for this lot; pallet accessory and support must be reviewed together."
+          },
+          {
+            "roomId": "v107-service",
+            "bodyId": "cable-rack",
+            "reason": "Two accessory foot contacts remain to be measured before replacing the support."
+          }
+        ],
+        "v122Remaining": [
+          "Derelict endommagé1986 : référence visuelle complète non obtenue",
+          "Vue orbitale dédiée LV-426",
+          "Intérieur et prologue Narcissus jouables",
+          "Géométrie complète des extérieurs et raccords de campagne",
+          "Cycles complets de locomotion et poses manquantes historiques",
+          "Validation artistique1:1 point par point"
+        ],
+        "v123HistoricalMissingSelectorsNowSupplied": [
+          {
+            "id": "sentry-aim-front",
+            "newGeneration": true,
+            "historicalBytesRecovered": false,
+            "filmFidelityValidated": false
+          },
+          {
+            "id": "warrior-walk-right",
+            "newGeneration": true,
+            "historicalBytesRecovered": false,
+            "filmFidelityValidated": false
+          }
+        ],
+        "sentryDirectionStatus": "All eight direction IDs have raster records and passed Chromium selection/render checks; native procedural fallback remains available for loading or failure.",
+        "v123Remaining": [
+          "Full Warrior locomotion cycle and directional variants",
+          "Hicks wounded pose",
+          "Facehugger attack and death poses",
+          "Exact film-reference and frame-by-frame validation",
+          "Existing terrain, campaign and vehicle gaps remain open."
+        ],
+        "historicalPreviouslyRejectedPosesV123": [
+          "hicks-wounded",
+          "facehugger-attack-right",
+          "facehugger-death-right"
+        ],
+        "v124SuppliedStaticStates": [
+          "facehugger-attack-right",
+          "facehugger-death-right",
+          "hicks-wounded-right"
+        ],
+        "v124Remaining": [
+          "Full animation cycles and state transitions",
+          "Exact film costume/injury appearance validation for Hicks",
+          "Frame-by-frame Facehugger movement reference and directional review",
+          "Terrain families and campaign/vehicle gaps from the previous bible",
+          "Historical missing source bytes remain unrecovered"
+        ]
+      }
+    },
+    {
+      "id": "alien-earth",
+      "bible": "docs/development/alien-earth-v12/BIBLE.md",
+      "newCharacters": [
+        "morrow",
+        "sylvia",
+        "boy"
+      ],
+      "newCharactersInNativeEncounters": [
+        "sylvia",
+        "boy"
+      ],
+      "catalogueOnlyCharacter": "morrow",
+      "productionPngs": 18,
+      "charactersWithoutPngRemaining": 16,
+      "moduleNodeTests": 1252,
+      "remaining": {
+        "humansWithoutIndividualPNG": [
+          "smee",
+          "slightly",
+          "tootles",
+          "siberian",
+          "rashidi",
+          "atom",
+          "yutani",
+          "zaveri",
+          "rahim",
+          "chibuzo",
+          "shmuel",
+          "malachite",
+          "clem",
+          "petrovich",
+          "teng",
+          "sullivan"
+        ],
+        "creatureProfilesWithoutNewPNG": [
+          "xeno_maginot",
+          "xeno_neverland",
+          "facehugger",
+          "fly",
+          "eye_caged",
+          "eye_host",
+          "orchid"
+        ],
+        "allCharacterAnimationSets": "incomplete; one still per generated character",
+        "allSceneCostumeVariants": "incomplete",
+        "gameWorldUseMissingForGeneratedCharacters": [
+          "kirsh-idle",
+          "curly-idle",
+          "nibs-idle",
+          "morrow-idle"
+        ],
+        "roomMetricBlueprints": "not obtained",
+        "completeRoomRasterBackgrounds": 0,
+        "vehicleExteriorSprites": 0,
+        "planetTextures": 0,
+        "sourceV11KnownGaps": [
+          "Plans métriques complets et positions exactes de toutes les portes/corridors des décors de tournage.",
+          "Inventaire image par image de toutes les pièces secondaires des huit épisodes, y compris sanitaires, zones de service et variantes de corridors.",
+          "Toutes les armes et accessoires de fond rendus jouables : plusieurs dotations sécurité restent représentées seulement.",
+          "Visages photoréalistes, animations faciales et toutes les variantes de coiffure/tenue/blessure par scène.",
+          "Chorégraphies 1:1 des combats, déplacements caméra, cinématiques, dialogues et durées exactes.",
+          "Architecture extérieure complète de New Siam/Neverland à l’échelle réelle et continuité 3D entre tous les intérieurs."
+        ]
+      },
+      "limits": [
+        "Morrow reste armé en campagne ; sa pose mains libres n’est pas admise dans ce contexte.",
+        "Le contrôle portable file:// est bloqué par Chromium ERR_BLOCKED_BY_ADMINISTRATOR ; les rencontres et tests HTTP restent séparés."
+      ]
+    },
+    {
+      "id": "river-of-pain",
+      "bible": "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json",
+      "newPoses": 4,
+      "runtimePoseTrigger": "Accroupissement réel par C, arme pulse, personnage immobile. Variante mains vides réservée à stowed.",
+      "productionPngs": 82,
+      "records": 279,
+      "subjectsWithoutDedicatedPngRemaining": 188,
+      "targetedNodeTests": 34,
+      "nativeChecks": 194,
+      "summary": {
+        "records": 279,
+        "byCategory": {
+          "personnages": 45,
+          "lieux": 52,
+          "armes_equipements": 27,
+          "props": 112,
+          "vehicules": 5,
+          "vaisseaux": 5,
+          "terrains": 31,
+          "planetes": 2
+        },
+        "pngFiles": 82,
+        "recordsWithPng": 83,
+        "recordsWithoutPng": 196,
+        "productionPngFiles": 8,
+        "recordsWithProductionPng": 9,
+        "recordsWithPrimaryProductionPng": 8,
+        "recordsWithProductionContextOnly": 1,
+        "recordsWithAnyPng": 92,
+        "recordsWithoutAnyPng": 187,
+        "recordsWithDedicatedPng": 91,
+        "recordsWithoutDedicatedPng": 188,
+        "imageCoverageByCategory": {
+          "personnages": {
+            "runtime": 27,
+            "production": 1,
+            "productionSubject": 1,
+            "withoutAny": 17,
+            "withoutDedicated": 17
+          },
+          "lieux": {
+            "runtime": 0,
+            "production": 3,
+            "productionSubject": 2,
+            "withoutAny": 49,
+            "withoutDedicated": 50
+          },
+          "armes_equipements": {
+            "runtime": 15,
+            "production": 0,
+            "productionSubject": 0,
+            "withoutAny": 12,
+            "withoutDedicated": 12
+          },
+          "props": {
+            "runtime": 41,
+            "production": 1,
+            "productionSubject": 1,
+            "withoutAny": 70,
+            "withoutDedicated": 70
+          },
+          "vehicules": {
+            "runtime": 0,
+            "production": 1,
+            "productionSubject": 1,
+            "withoutAny": 4,
+            "withoutDedicated": 4
+          },
+          "vaisseaux": {
+            "runtime": 0,
+            "production": 1,
+            "productionSubject": 1,
+            "withoutAny": 4,
+            "withoutDedicated": 4
+          },
+          "terrains": {
+            "runtime": 0,
+            "production": 1,
+            "productionSubject": 1,
+            "withoutAny": 30,
+            "withoutDedicated": 30
+          },
+          "planetes": {
+            "runtime": 0,
+            "production": 1,
+            "productionSubject": 1,
+            "withoutAny": 1,
+            "withoutDedicated": 1
+          }
+        },
+        "nativeHumanProfiles": 26,
+        "playableCharacters": 4,
+        "rooms": 47,
+        "directedPortals": 128,
+        "undirectedLinks": 64,
+        "propFamilies": 113,
+        "propPlacements": 547,
+        "phaseDressingFamilies": 4,
+        "phaseDressingPlacements": 118,
+        "confirmed1to1Records": 0
+      }
+    }
+  ],
+  "combinedValidation": {
+    "state": "PENDING_FROZEN_COMBINED_CHECKS",
+    "historicalResultsTransferred": false
+  },
+  "notes": [
+    "14 nouveaux originaux ne sont pas 14 animations complètes.",
+    "Les compteurs de bibles portent sur des périmètres différents et ne forment pas un pourcentage global de jeu terminé."
+  ]
+}

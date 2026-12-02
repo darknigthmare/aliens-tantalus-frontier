@@ -171,10 +171,10 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   const presentationOnly=new Set(['preview/renderer.mjs','preview/app.mjs','src/fidelity-v114.mjs']);
   for(const [key,entry] of Object.entries(before))if(!presentationOnly.has(key))assert.deepEqual(after[key],entry,'Unrelated V114 module changed: '+key);
   assert.match(first.html,/<meta name="aliens-raster-version" content="116">/);
-  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="123">/);
-  assert.match(first.html,/<meta name="aliens-raster-asset-version" content="123">/);
-  assert.equal(first.assetRevision,123);assert.equal(first.presentationExtensionRevision,123);
-  assert.equal(first.assets.length,166);
+  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="124">/);
+  assert.match(first.html,/<meta name="aliens-raster-asset-version" content="124">/);
+  assert.equal(first.assetRevision,124);assert.equal(first.presentationExtensionRevision,124);
+  assert.equal(first.assets.length,169);
   assert.equal(after['preview/renderer.mjs'].deps['../v118/raster-props-v118.mjs'],'v118/raster-props-v118.mjs');
   assert.deepEqual(after['v118/raster-props-v118.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
   const rendererSource=after['preview/renderer.mjs'].source;
@@ -188,7 +188,7 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   assert.ok(rendererSource.lastIndexOf('installRasterFurnitureV121(Renderer,')>rendererSource.lastIndexOf('installRasterFurnitureV120(Renderer,'));
   assert.equal(after['preview/renderer.mjs'].deps['../v121/raster-furniture-v121.mjs'],'v121/raster-furniture-v121.mjs');
   assert.deepEqual(after['v121/raster-furniture-v121.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
-  for(const sourcePath of ['v116/sprite-loader-v116.mjs','v116/raster-renderer-v116.mjs','v118/raster-props-v118.mjs','v119/raster-furniture-v119.mjs','v120/raster-furniture-v120.mjs','v121/raster-furniture-v121.mjs','v122/raster-atlas-v122.mjs']) {
+  for(const sourcePath of ['v116/sprite-loader-v116.mjs','v116/raster-renderer-v116.mjs','v118/raster-props-v118.mjs','v119/raster-furniture-v119.mjs','v120/raster-furniture-v120.mjs','v121/raster-furniture-v121.mjs','v122/raster-atlas-v122.mjs','v124/raster-states-v124.mjs']) {
     assert.equal(after[sourcePath].sha256,hash(await readFile(resolve(root,'modules/aliens-1986/'+sourcePath))));
   }
   assert.equal(after['preview/app.mjs'].deps['../v122/raster-atlas-v122.mjs'],'v122/raster-atlas-v122.mjs');
@@ -197,7 +197,7 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   assert.match(after['preview/app.mjs'].source,/aliens_1986_v114_fidelity_checkpoint/);
   assert.match(after['src/arsenal-v114.mjs'].source,/schema:114/);
   assert.ok(!after['v116/sprite-loader-v116.mjs'].source.includes('fetch('),'Runtime must not fetch a manifest.');
-  return {ok:true,unitChecks:v116Checks+v118Checks+v119Checks+v120Checks+v121Checks+v122Checks+v123Checks,v116UnitChecks:v116Checks,v118UnitChecks:v118Checks,v119UnitChecks:v119Checks,v120UnitChecks:v120Checks,v121UnitChecks:v121Checks,v122UnitChecks:v122Checks,v123UnitChecks:v123Checks,deterministic:true,immutableBase:true,saveSchema:114,rasterVersion:116,presentationExtensionRevision:123,assetRevision:first.assetRevision,assets:first.assets.length,sha256:first.sha256};
+  return {ok:true,unitChecks:v116Checks+v118Checks+v119Checks+v120Checks+v121Checks+v122Checks+v123Checks,v116UnitChecks:v116Checks,v118UnitChecks:v118Checks,v119UnitChecks:v119Checks,v120UnitChecks:v120Checks,v121UnitChecks:v121Checks,v122UnitChecks:v122Checks,v123UnitChecks:v123Checks,deterministic:true,immutableBase:true,saveSchema:114,rasterVersion:116,presentationExtensionRevision:124,assetRevision:first.assetRevision,assets:first.assets.length,sha256:first.sha256};
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
   process.stdout.write(JSON.stringify(await runPresentationChecksV116())+'\n');

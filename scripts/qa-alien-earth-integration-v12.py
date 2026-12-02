@@ -169,8 +169,8 @@ def raster_probe(page, output):
       const r=await import('./src/alien-earth-raster-v12.js');
       const {drawReferenceHumanV11}=await import('./src/alien-earth-reference-art-v11.js');
       const {EARTH_DATA}=await import('./src/alien-earth-data.js');
-      const extraRoles=['wendy','kirsh','curly','nibs'].filter(role=>r.EARTH_RASTER_ASSETS_V12[role+'-idle']);
-      const cv=document.createElement('canvas');cv.width=1100;cv.height=extraRoles.length?540:300;
+      const extraRoles=['wendy','kirsh','curly','nibs','morrow','sylvia','boy'].filter(role=>r.EARTH_RASTER_ASSETS_V12[role+'-idle']);
+      const cv=document.createElement('canvas');cv.width=1100;cv.height=extraRoles.length?290+Math.ceil(extraRoles.length/4)*250:300;
       const c=cv.getContext('2d');c.fillStyle='#21332e';c.fillRect(0,0,cv.width,cv.height);
       const calls=[],original=c.drawImage.bind(c);
       c.drawImage=(...args)=>{calls.push(args[0].src||'canvas');return original(...args);};
@@ -188,8 +188,9 @@ def raster_probe(page, output):
       const extraHumans=[];
       for(const [index,role] of extraRoles.entries()){
         calls.length=0;
-        drawReferenceHumanV11(c,160+index*240,490,role,{weapon:'none',chapter:2,initial:false});
-        extraHumans.push({role,asset:role+'-idle',calls:calls.splice(0),moving:r.selectEarthRasterHumanV12(role,{weapon:'none',chapter:2,initial:false,moving:true})});
+        const pose=r.getEarthRasterPreviewPoseV12(role)||{weapon:'none',chapter:2,initial:false};
+        drawReferenceHumanV11(c,160+(index%4)*240,490+Math.floor(index/4)*250,role,pose);
+        extraHumans.push({role,asset:role+'-idle',calls:calls.splice(0),moving:r.selectEarthRasterHumanV12(role,{...pose,moving:true})});
       }
       let lampPreview=null;
       if(r.EARTH_RASTER_ASSETS_V12['zoo-wall-light']){
@@ -201,7 +202,7 @@ def raster_probe(page, output):
         lampPreview={declaration:'Detached previews of lit and unlit variants at real 55px prop size; do not energize the real R18 scene.',hasOffAsset:!!r.EARTH_RASTER_ASSETS_V12['zoo-wall-light-off'],lit,litCalls,unlit,unlitCalls:calls.splice(0)};
       }
       c.fillStyle='#cbd8cf';c.font='13px sans-serif';
-      for(const [text,x,y] of [['Joe / MCS-X',75,265],['Arthur',258,265],['MCS-X',430,265],['Species 19',580,265],['Zoo table',800,265],...extraRoles.map((role,i)=>[role,138+i*240,515])])c.fillText(text,x,y);
+      for(const [text,x,y] of [['Joe / MCS-X',75,265],['Arthur',258,265],['MCS-X',430,265],['Species 19',580,265],['Zoo table',800,265],...extraRoles.map((role,i)=>[role,138+(i%4)*240,515+Math.floor(i/4)*250])])c.fillText(text,x,y);
       if(lampPreview){c.fillText('Lampe ON',955,265);c.fillText('OFF',1055,265);}
       const idle=r.selectEarthRasterHumanV12('joe',{weapon:'mcsx',chapter:1});
       const exclusions=['moving','crouching','lowPassage','carrying'].map(key=>({key,asset:r.selectEarthRasterHumanV12('joe',{weapon:'mcsx',chapter:1,[key]:true})}));

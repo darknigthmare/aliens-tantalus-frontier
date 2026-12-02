@@ -1,0 +1,171 @@
+{
+  "schema": "aliens1986-raster-supplement-v124",
+  "version": 124,
+  "presentationVersion": 124,
+  "date": "2026-12-02",
+  "film": "Aliens (1986)",
+  "sourceCommit": "9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4",
+  "baseManifests": [
+    {
+      "path": "docs/development/aliens-1986-sprites-v116/manifest.json",
+      "sha256": "b9213752445a01e293f44bccface374d3d3882e8ae071baefaa75bf04d589af6",
+      "assetCount": 123
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v117/manifest.json",
+      "sha256": "09df948f5ee55c2b9b2494924475b7113468edddfa4d803caaf1323ee4804a62",
+      "assetCount": 7
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v118/manifest.json",
+      "sha256": "ba671cbbd67b8d16fe7b1173fb0f61240e05d0379431589b35a7a81dec963d9e",
+      "assetCount": 11
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v119/manifest.json",
+      "sha256": "ea0eac131e69262aafb1a08398013b941d0cb028c831892752dd6a9ca3c19fb0",
+      "assetCount": 6
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v120/manifest.json",
+      "sha256": "a9e47d98744b2ffe18199ef0e00bc9879379d66b442736d46031c6761ae89437",
+      "assetCount": 4
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v121/manifest.json",
+      "sha256": "80424f4dd7a15fc56759c428d88917e7c2a5b713260c41244184fe6f62906f90",
+      "assetCount": 4
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v122/manifest.json",
+      "sha256": "6579c0f0bd346cb2849e7261b5edce061c495636e7119dd82352cbcfcf5ff780",
+      "assetCount": 9
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v123/manifest.json",
+      "sha256": "6c7da69916b672d109fd324f35740452df51efb29256cee76cf1fcbaa97e737e",
+      "assetCount": 2
+    }
+  ],
+  "counts": {
+    "base": 166,
+    "added": 3,
+    "total": 169
+  },
+  "addedBytes": 4907263,
+  "filmFidelityValidated": false,
+  "assets": [
+    {
+      "id": "facehugger-attack-right",
+      "path": "assets/dlc/aliens-1986/v124/creatures/facehugger-attack-right.png",
+      "sha256": "9aa0b511922befed76f2860c321a1c80d825fadc1157cee40f2ddaf3a3e3d81c",
+      "bytes": 1561932,
+      "width": 1536,
+      "height": 1024,
+      "pixelMode": "RGBA",
+      "frameCount": 1,
+      "bbox": [
+        31,
+        150,
+        1502,
+        847
+      ],
+      "bboxStatus": "alpha128-measured",
+      "pivot": [
+        987,
+        847
+      ],
+      "label": "Facehugger — bond vers la droite",
+      "category": "creatures",
+      "pose": "attack",
+      "runtimeEligible": true,
+      "heldWeapon": false,
+      "animated": false,
+      "filmFidelityValidated": false,
+      "nativeBytesPreserved": true,
+      "origin": "v124-native-imagegen-reference-edit",
+      "publicationOrigin": "new-generation-20261202",
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "id": "facehugger-death-right",
+      "path": "assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png",
+      "sha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8",
+      "bytes": 1406828,
+      "width": 1536,
+      "height": 1024,
+      "pixelMode": "RGBA",
+      "frameCount": 1,
+      "bbox": [
+        112,
+        306,
+        1385,
+        716
+      ],
+      "bboxStatus": "alpha128-measured",
+      "pivot": [
+        939,
+        716
+      ],
+      "label": "Facehugger — défaite non graphique",
+      "category": "creatures",
+      "pose": "death",
+      "runtimeEligible": true,
+      "heldWeapon": false,
+      "animated": false,
+      "filmFidelityValidated": false,
+      "nativeBytesPreserved": true,
+      "origin": "v124-native-imagegen-reference-edit",
+      "publicationOrigin": "new-generation-20261202",
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "id": "hicks-wounded-right",
+      "path": "assets/dlc/aliens-1986/v124/characters/hicks-wounded-right.png",
+      "sha256": "a877f1854b092ef762205d3532833330a0cf8c0705861313a512aad333946896",
+      "bytes": 1938503,
+      "width": 1024,
+      "height": 1536,
+      "pixelMode": "RGBA",
+      "frameCount": 1,
+      "bbox": [
+        236,
+        54,
+        789,
+        1503
+      ],
+      "bboxStatus": "alpha128-measured",
+      "pivot": [
+        512,
+        1503
+      ],
+      "label": "Hicks — repos blessé",
+      "category": "characters",
+      "pose": "wounded",
+      "runtimeEligible": true,
+      "heldWeapon": false,
+      "animated": false,
+      "filmFidelityValidated": false,
+      "nativeBytesPreserved": true,
+      "origin": "v124-native-imagegen-reference-edit",
+      "publicationOrigin": "new-generation-20261202",
+      "alphaRange": [
+        0,
+        254
+      ]
+    }
+  ],
+  "notes": [
+    "Three static state poses, not complete animation cycles.",
+    "Source PNG bytes copied unchanged; alpha, dimensions and measured bounds preserved.",
+    "Facehugger attack/death use existing V116 state priorities.",
+    "Hicks rest pose uses actual living HP 1–35 with no route, never invents a campaign injury event.",
+    "No predecessor asset, manifest, source renderer, game rule or save schema changed."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "aliens1986-generation-ledger-v124",
+  "date": "2026-12-02",
+  "sourceCommit": "9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4",
+  "generations": [
+    {
+      "assetId": "facehugger-attack-right",
+      "tool": "image_gen.imagegen",
+      "mode": "reference-edit",
+      "transparent_background": true,
+      "reference": "assets/dlc/aliens-1986/v115/creatures/facehugger-idle-right.png",
+      "referenceSha256": "e8f35a159ab2239f4c73314fef1014989218999e7690f9f9af922774d3f1df27",
+      "nativeOutputFilename": "exec-a029ca9e-97f5-4682-8f3e-a3ac0ee68bd5.png",
+      "copiedSha256": "9aa0b511922befed76f2860c321a1c80d825fadc1157cee40f2ddaf3a3e3d81c",
+      "pixelEdits": false,
+      "frameCount": 1,
+      "request": "Same reference Facehugger identity and materials; airborne rightward lunge, fingers reaching and tail behind; single full creature, non-graphic, native transparent background.",
+      "review": {
+        "inspectedAgainstLocalSource": true,
+        "filmFidelityValidated": false,
+        "completeAnimationCycleValidated": false,
+        "lowAlphaFringesPreserved": true
+      },
+      "prompt": "Create one production game asset PNG, transparent RGBA background. Edit this exact existing Aliens facehugger sprite to supply its missing attack pose facing RIGHT, using the same single creature, same pale tan flesh coloration, detailed tendons, knuckles, eight long articulated fingers/legs, paired body lobes and long segmented tail. Preserve the reference creature identity and material detail as faithfully as possible. Camera same side-on slightly elevated view as reference. Change ONLY pose: an airborne short attack leap to the right, with front fingers reaching forwards, rear fingers trailing, tail curling behind to the left. It must read as the creature lunging, NOT standing, not another species. Entire animal and every finger/tail tip visible with generous transparent margins (8% minimum). No person, host, text, ground, fog, cast shadow, gore, wound, border or checkerboard. One animal in one frame, no sheet, no multiple views. Make the whole creature large, centered, horizontal image aspect ratio approximately 3:2. Native transparency, no background pixels."
+    },
+    {
+      "assetId": "facehugger-death-right",
+      "tool": "image_gen.imagegen",
+      "mode": "reference-edit",
+      "transparent_background": true,
+      "reference": "assets/dlc/aliens-1986/v115/creatures/facehugger-idle-right.png",
+      "referenceSha256": "e8f35a159ab2239f4c73314fef1014989218999e7690f9f9af922774d3f1df27",
+      "nativeOutputFilename": "exec-39d2115a-847d-41cf-83b9-812686be4e78.png",
+      "copiedSha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8",
+      "pixelEdits": false,
+      "frameCount": 1,
+      "request": "Same reference Facehugger; intact non-graphic defeated curled-leg pose, relaxed tail, no host, blood or added objects; one frame, native transparent background.",
+      "review": {
+        "inspectedAgainstLocalSource": true,
+        "filmFidelityValidated": false,
+        "completeAnimationCycleValidated": false,
+        "lowAlphaFringesPreserved": true
+      },
+      "prompt": "Create one transparent RGBA PNG game asset, editing this exact existing Aliens facehugger sprite into its missing DEFEATED / DEAD pose. Same single creature, same pale tan flesh materials, eight articulated long fingers/legs, paired body lobes and long segmented tail; preserve its reference anatomy, proportions, details and side-on slightly elevated camera faithfully. Show the creature motionless on its back/side with fingers naturally curled inward and tail relaxed, overall head/rightward orientation retained. Non-graphic, no blood, no exposed organs, no human or host. The pose must be visibly different from standing idle and the attacking leap. All parts intact and fully visible, minimum8% transparent margin around every tip, one animal in one frame. No ground, text, haze, shadow, checkerboard or colored background. Horizontal3:2 image, generous native alpha transparency."
+    },
+    {
+      "assetId": "hicks-wounded-right",
+      "tool": "image_gen.imagegen",
+      "mode": "reference-edit",
+      "transparent_background": true,
+      "reference": "assets/dlc/aliens-1986/v116/characters/hicks-idle-right.png",
+      "referenceSha256": "3965ef085ed611ea1dba999f683b797f54824495437367e7b2abfa0acd795870",
+      "nativeOutputFilename": "exec-1f68f691-e5de-4727-ad91-55a05225c927.png",
+      "copiedSha256": "a877f1854b092ef762205d3532833330a0cf8c0705861313a512aad333946896",
+      "pixelEdits": false,
+      "frameCount": 1,
+      "request": "Same reference Hicks face/costume/equipment, alive and slightly hunched, forearm supported across chest and small white cheek dressing, no weapon or graphic wound; full body, native transparent background.",
+      "review": {
+        "inspectedAgainstLocalSource": true,
+        "filmFidelityValidated": false,
+        "completeAnimationCycleValidated": false,
+        "lowAlphaFringesPreserved": true
+      },
+      "prompt": "Create one transparent RGBA PNG full-body game character sprite by editing this exact Corporal Hicks reference. Preserve the SAME face, age, body build, olive camouflage Colonial Marines uniform and armor, HICKS chest label, small red heart, helmet headset, boots, textures, color palette and right-facing three-quarter side camera. Supply the missing injured pose, non-graphic: Hicks is alive but exhausted and hurting, leaning forward slightly, right forearm resting across the chest and left hand supporting it, legs steady but bent a little. Add a neat small white medical dressing on the visible cheek near the temple, NO blood, open wounds, mutilation or missing armor. No weapon, no props, no other person. Do NOT replace the identity, costume, helmet or face with a generic soldier. Keep the whole body including boot soles and helmet complete with at least7% transparent margins. His feet remain on a common baseline, large centered character. Neutral soft studio light matching source. No black/background halo, no smoke, no ground, no shadow, no text outside the existing costume markings, no frame, no sheet. Transparent background required. This is one game adaptation pose based on the provided sprite."
+    }
+  ]
+}

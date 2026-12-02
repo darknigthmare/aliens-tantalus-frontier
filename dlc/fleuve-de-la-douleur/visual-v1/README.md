@@ -4,6 +4,45 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## Lot 5 — poses accroupies de Brackett et Paris, 2 décembre 2026
+
+Le registre contient désormais **82 PNG**, dont quatre nouveaux originaux
+totalisant **5 127 225 octets**. Brackett et Paris possèdent chacun une pose
+accroupie avec M41A et une pose accroupie mains vides. Les images reprennent
+leurs identités et costumes des PNG debout du projet ; le M41A utilise le
+dessin natif V117 comme référence supplémentaire. Les octets antérieurs sont
+conservés, et aucun nouveau fichier n'est issu d'une retouche de pixels.
+
+La touche **C** appelle réellement la pose M41A du personnage vivant quand
+il est immobile, accroupi et porte cette arme. Marche, visée, tir,
+rechargement, blessure, passage et M240 gardent leur rendu natif. Une image
+absente ou en erreur restitue le corps natif complet. Les deux poses mains
+vides ne sont sélectionnées que si le consommateur fournit explicitement
+`stowed` ; aucun nouveau bouton de rangement d'arme n'est ajouté au jeu.
+
+Les ancrages suivent les deux semelles, les silhouettes au seuil alpha ≥ 16
+et la hauteur du corps accroupi du renderer (`h × .79 × .67 + 36`). Ces
+mesures sont des unités du projet. Les quatre PNG restent des poses fixes,
+sans cycle de marche, animation de tir ou fidélité romanesque 1:1 certifiée.
+Le registre de génération conserve les références, prompts et limites de
+revue ; de faibles pixels alpha et de fins liserés périphériques restent
+présents dans les originaux natifs.
+
+La bible reste à **279 fiches** et **188 sujets sans image dédiée** : ces
+quatre états améliorent deux identités déjà illustrées, sans supprimer
+artificiellement d'autres manquants. Les illustrations de production restent
+au nombre de huit et conservent leur usage documentaire.
+
+La vérification locale de ce lot passe **34 tests Node** et **194 contrôles
+Chromium en mode DLC seul**. La recette ouvre le jeu, emploie la touche C
+sur Brackett, vérifie le retour debout, marche, exporte et recharge réellement
+la sauvegarde, puis décode et dessine les 82 PNG. Paris est contrôlée par
+la même touche après import ordinaire d'une fixture validée du chapitre 9 ;
+les huit chapitres précédents ne sont pas présentés comme joués. Les deux
+captures accroupies ont été relues à l'échelle du jeu. Ce résultat local
+ne constitue ni une recette du titre hôte, ni une campagne complète, ni une
+validation humaine ou artistique 1:1.
+
 ## Lot 4 — huit illustrations documentées dans la bible
 
 Le 26 novembre 2026, huit études visuelles complètent la

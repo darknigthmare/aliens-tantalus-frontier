@@ -16,7 +16,7 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 15
+    "generatedImages": 18
   },
   "chapters": [
     {
@@ -10389,12 +10389,13 @@
       "note": "Peau brune, cheveux courts texturés, barbe ; veste de bord crème WY.",
       "source": "FX_CAST",
       "status": "silhouette corrigée, visage non photoréaliste",
-      "generatedAsset": null,
+      "generatedAsset": "morrow-idle",
       "talkRooms": [],
       "playableChapters": [
         "C05"
       ],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue/aperçu mains libres seulement; aucune apparition campagne avec ce PNG, car le pistolet WY reste imposé."
     },
     {
       "id": "kirsh",
@@ -10425,12 +10426,13 @@
       "note": "Chevelure courte bouclée asymétrique, veste ivoire et col imprimé.",
       "source": "FX_CAST",
       "status": "silhouette corrigée, visage non photoréaliste",
-      "generatedAsset": null,
+      "generatedAsset": "sylvia-idle",
       "talkRooms": [
         "R01"
       ],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "C01/index0, dialogue natif R01 et aperçu, attente mains libres seulement."
     },
     {
       "id": "arthur",
@@ -10482,12 +10484,13 @@
       "note": "Cheveux bouclés, robe de chambre crème à motifs verts ; pieds nus.",
       "source": "FX_CAST",
       "status": "silhouette corrigée, visage non photoréaliste",
-      "generatedAsset": null,
+      "generatedAsset": "boy-idle",
       "talkRooms": [
         "R31"
       ],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "C08/index7, dialogue natif R31 et aperçu, attente mains libres seulement."
     },
     {
       "id": "nibs",
@@ -12192,6 +12195,99 @@
       "kind": "prop",
       "useSurface": "world",
       "scope": "Décoration posée sur R18-island lorsque la table raster est dessinée ; aucun nouveau volume de collision."
+    },
+    {
+      "id": "morrow-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/morrow-idle.png",
+      "bytes": 1613271,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "35ea3363c3f14dfeb2a18d2d7b79f2bf3c374e7688ff130472eeaa9f0ae007bc",
+      "gitBlobSha": "197d7612410a8d9b1d642fdc8404de602e7628f9",
+      "label": "Morrow — tenue de bord, mains libres",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-morrow"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        273,
+        18,
+        438,
+        1508
+      ],
+      "scope": "Catalogue/aperçu mains libres C05 seulement : le pistolet WY imposé en campagne conserve le rendu animé.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "sourceLimit": "Portrait only: lower body and standing pose adapted.",
+      "costumeChapter": 4
+    },
+    {
+      "id": "sylvia-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png",
+      "bytes": 1613042,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "d452af24d87d6747a07a1ebac8f436b8d4c1ac7bb67f2b9260b1fd2d03450c2e",
+      "gitBlobSha": "6a812f8a5b0530cd8ad2723ecb846cb8082d55c9",
+      "label": "Dame Sylvia — attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-sylvia"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        315,
+        14,
+        387,
+        1515
+      ],
+      "scope": "C01/index0, dialogue natif R01 et aperçu, attente mains libres seulement.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "sourceLimit": "Portrait only: lower body and standing pose adapted.",
+      "costumeChapter": 0
+    },
+    {
+      "id": "boy-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-idle.png",
+      "bytes": 1749912,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "49a16a4e1cb05aed5eaee78dfe0628e2a438c307ef26b9ebd9106fbdc0c969a5",
+      "gitBlobSha": "1aedd532af008d456d2a80662490eb698acc27e4",
+      "label": "Boy Kavalier — ensemble brodé, pieds nus",
+      "kind": "human",
+      "referenceKeys": [
+        "d23-boy-costume"
+      ],
+      "sourceClass": "official-series-publicity-still",
+      "alpha128XYWH": [
+        298,
+        11,
+        371,
+        1515
+      ],
+      "scope": "C08/index7, dialogue natif R31 et aperçu, attente mains libres seulement.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "sourceLimit": "Documented seated embroidered costume and bare feet; standing pose adapted.",
+      "costumeChapter": 7
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -12544,9 +12640,6 @@
   ],
   "remaining": {
     "humansWithoutIndividualPNG": [
-      "morrow",
-      "sylvia",
-      "boy",
       "smee",
       "slightly",
       "tootles",
@@ -12578,7 +12671,8 @@
     "gameWorldUseMissingForGeneratedCharacters": [
       "kirsh-idle",
       "curly-idle",
-      "nibs-idle"
+      "nibs-idle",
+      "morrow-idle"
     ],
     "roomMetricBlueprints": "not obtained",
     "completeRoomRasterBackgrounds": 0,

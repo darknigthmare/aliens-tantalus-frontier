@@ -118,6 +118,20 @@ export function hubSecurityRoutesValidV132(lockedDoorIds=[]) {
   return graph.nodes.every(node=>{const queue=[node.id],seen=new Set(queue);while(queue.length){const id=queue.shift();if(lifts.has(id))return true;
     for(const next of adjacency.get(id)||[])if(!seen.has(next)){seen.add(next);queue.push(next);}}return false;});
 }
+// Secure only the observed deck. Each remaining passage is checked against
+// the whole ship so a confinement order never strands a compartment away
+// from its lifts. The resulting plan is committed as one operation below.
+export function planHubSecurityLockdownV180(lockedDoorIds=[],deckId) {
+  const graph=buildHubTopologyV58(HUB_DECKS,HUB_WORLD),doors=graph.edges.filter(edge=>edge.kind==='bulkhead');
+  if(!HUB_DECKS.some(deck=>deck.id===deckId)||!Array.isArray(lockedDoorIds)
+    ||lockedDoorIds.some(id=>!doors.some(door=>door.id===id))||!hubSecurityRoutesValidV132(lockedDoorIds))return null;
+  const next=[...new Set(lockedDoorIds)],added=[];
+  for(const door of doors.filter(door=>door.id.startsWith(`${deckId}:`))) {
+    if(next.includes(door.id)||!hubSecurityRoutesValidV132([...next,door.id]))continue;
+    next.push(door.id);added.push(door.id);
+  }
+  return {deckId,lockedDoorIds:next,addedDoorIds:added};
+}
 function swept(box,motion,obstacles) {
   let fraction=1;for(const obstacle of obstacles){const hit=sweepProjectileAabbV83(box,motion,obstacle);if(hit)fraction=Math.min(fraction,Math.max(0,hit.t-.00001));}
   return fraction;
@@ -260,10 +274,16 @@ export function withHubTrainingV132(Base) {
       const topology=buildHubTopologyV58(HUB_DECKS,HUB_WORLD),locks=this.hubTrainingV132?.lockedDoorIds||[];
       const doors=topology.edges.filter(edge=>edge.kind==='bulkhead').map(edge=>({id:edge.id,from:edge.from,to:edge.to,locked:locks.includes(edge.id),
         canLock:hubSecurityRoutesValidV132([...locks,edge.id])}));
+      const selectedFeed=feeds[this.hubTrainingV132?.cameraIndex||0],observedDeck=HUB_DECKS[selectedFeed?.deckIndex];
+      const confinement=planHubSecurityLockdownV180(locks,observedDeck?.id);
       return {schema:132,context,active:this.hubTrainingV132?.active||false,course:clone(this.hubTrainingV132?.course||null),
-        feeds,selectedFeed:feeds[this.hubTrainingV132?.cameraIndex||0],doors,
+        feeds,selectedFeed,doors,
         commands:context==='loader-console'?[{id:'loader-start',label:'P-5000 humain · H'}]:context==='loader-exercise'?[{id:'loader-exit',label:'Retour · Échap'}]
-          :context==='security-console'?[{id:'camera-next',label:'Caméra suivante · N'},...doors.map(door=>({id:'door-toggle',value:door.id,label:`${door.locked?'Ouvrir':'Verrouiller'} ${door.from} ↔ ${door.to}`,enabled:door.locked||door.canLock}))]
+          :context==='security-console'?[{id:'camera-next',label:'Caméra suivante · N'},
+            {id:'security-lockdown',value:observedDeck?.id,label:`Confiner le pont · ${observedDeck?.name||observedDeck?.id||''}`,
+              enabled:Boolean(confinement?.addedDoorIds.length)&&!confinement.addedDoorIds.some(id=>this.hubSecurityDoorOccupiedV180(id))},
+            {id:'security-release',label:`Lever tous les verrous · ${locks.length}`,enabled:locks.length>0},
+            ...doors.map(door=>({id:'door-toggle',value:door.id,label:`${door.locked?'Ouvrir':'Verrouiller'} ${door.from} ↔ ${door.to}`,enabled:door.locked||door.canLock}))]
             :context==='mire-console'?[{id:'mire-replay',label:'Rejouer MIRE · Nostromo · M'}]:[]};
     }
     executeHubTrainingCommandV132(id,value=null){
@@ -273,6 +293,19 @@ export function withHubTrainingV132(Base) {
       if(!this.hubTrainingContactV132('cctv'))return false;
       const book=this.hubTrainingV132;
       if(id==='camera-next'){book.cameraIndex=(book.cameraIndex+1)%16;this.persist();this.emitStatus();return true;}
+      if(id==='security-lockdown'){
+        const selected=this.getHubTrainingCommandsV132().selectedFeed;
+        if(value!==HUB_DECKS[selected?.deckIndex]?.id)return false;
+        const plan=planHubSecurityLockdownV180(book.lockedDoorIds,value);
+        if(!plan?.addedDoorIds.length||plan.addedDoorIds.some(doorId=>this.hubSecurityDoorOccupiedV180(doorId)))return false;
+        book.lockedDoorIds=plan.lockedDoorIds;this.enforceSecurityLocksV132();this.persist();this.emitStatus();
+        this.onTrainingEventV132?.({action:'hub:security-lockdown-v180',deckId:value,doorIds:[...plan.addedDoorIds]});return true;
+      }
+      if(id==='security-release'){
+        if(!book.lockedDoorIds.length)return false;
+        const released=[...book.lockedDoorIds];book.lockedDoorIds=[];this.persist();this.emitStatus();
+        this.onTrainingEventV132?.({action:'hub:security-release-v180',doorIds:released});return true;
+      }
       if(id==='door-toggle'){
         const model=this.getHubTrainingCommandsV132().doors.find(door=>door.id===value);if(!model)return false;
         const existing=book.lockedDoorIds.includes(value),next=existing?book.lockedDoorIds.filter(id=>id!==value):[...book.lockedDoorIds,value];
@@ -283,6 +316,17 @@ export function withHubTrainingV132(Base) {
         book.lockedDoorIds=next;this.enforceSecurityLocksV132();this.persist();this.onTrainingEventV132?.({action:'hub:security-lock-v132',doorId:value,locked:!existing});return true;
       }
       return false;
+    }
+    hubSecurityDoorOccupiedV180(id){
+      const deckIndex=HUB_DECKS.findIndex(deck=>id.startsWith(`${deck.id}:`));
+      if(deckIndex!==this.state?.deck)return false;
+      const door=buildHubDoorNetworkV58(HUB_DECKS,HUB_WORLD,deckIndex).find(door=>door.id===id);
+      if(!door)return true;
+      const bounds=getHubBulkheadColliderV134(door);
+      // The operator in an annex has annex-local coordinates, not a second
+      // body on the parent deck. Main-deck NPCs retain their physical bounds.
+      const actors=[...(!this.currentAnnexV71?.()?[this.player]:[]),...(this.npcs||[])];
+      return actors.filter(Boolean).some(actor=>actor.alive!==false&&overlap(actor,bounds));
     }
     enforceSecurityLocksV132(){for(const door of this.doorStates||[])if(this.hubTrainingV132?.lockedDoorIds.includes(door.id)){
       const bounds=getHubBulkheadColliderV134(door);if(![this.player,...(this.npcs||[])].filter(Boolean).some(actor=>actor.alive!==false&&overlap(actor,bounds)))door.progress=0;}}

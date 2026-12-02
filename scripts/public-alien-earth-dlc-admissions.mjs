@@ -27,6 +27,8 @@ export const EARTH_RASTER_FILES_V12 = Object.freeze([
   'assets/raster-v12/joe-mcsx-idle.png', 'assets/raster-v12/arthur-idle.png',
   'assets/raster-v12/wendy-idle.png', 'assets/raster-v12/kirsh-idle.png',
   'assets/raster-v12/curly-idle.png', 'assets/raster-v12/nibs-idle.png',
+  'assets/raster-v12/morrow-idle.png', 'assets/raster-v12/sylvia-idle.png',
+  'assets/raster-v12/boy-idle.png',
   'assets/raster-v12/zoo-cylinder.png', 'assets/raster-v12/zoo-console.png',
   'assets/raster-v12/zoo-lab-table.png', 'assets/raster-v12/zoo-cabinet.png',
   'assets/raster-v12/zoo-wall-light.png',

@@ -9,7 +9,9 @@
     'maintenance-fan', 'stone-crown', 'hydraulic-lever', 'counterweight', 'sluice-gauge']);
   const NPC_WALK_ACTORS = Object.freeze({
     'walter-cryo': Object.freeze({ room: 'cryo', role: 'walter', profile: 'walter' }),
-    'upworth-comms': Object.freeze({ room: 'comms', role: 'upworth', profile: 'upworth' })
+    'upworth-comms': Object.freeze({ room: 'comms', role: 'upworth', profile: 'upworth' }),
+    'ricks-bridge': Object.freeze({ room: 'bridge', role: 'ricks', profile: 'ricks', untilVisited: 'infirmary' }),
+    'oram-bridge': Object.freeze({ room: 'bridge', role: 'oram', profile: 'oram', untilVisited: 'landing' })
   });
   const WEAPON_BOX = {
     f90: [-9, -19, 75, 21], sl40: [-9, -19, 75, 26],
@@ -22,7 +24,9 @@
       this.spriteRegistry = root.CovenantSpritesV011;
       this.spriteDrawsV011 = { human: 0, creature: 0, weapon: 0, prop: 0, background: 0 };
       this.spriteFrameDrawsV012 = Object.create(null);
-      this.npcWalkObservationV014 = null;
+      this.npcWalkObservationV014 = null; // Read-only QA compatibility: most recently observed actor.
+      this.npcWalkObservationsV019 = new Map();
+      this.npcWalkContextV019 = null;
     }
     visual(kind, key, state = 'idle', actorId = null) {
       return this.spriteRegistry?.sprite(kind, key, state, this.engine.room.id,
@@ -30,28 +34,32 @@
     }
     observedNpcWalk(actor, profile, gun, role) {
       const E = this.engine, time = E.state.time;
-      let previous = this.npcWalkObservationV014;
+      const context = this.npcWalkContextV019;
       // The native phase is an intent set before collision handling. Only a
       // consecutive observed displacement can admit the supplied NPC cycle.
       // These observations belong to this renderer, never to an actor or save.
-      if (previous && (previous.state !== E.state || previous.room !== E.room.id
-        || !Number.isFinite(time) || time < previous.time || time - previous.time > .1)) {
-        previous = null; this.npcWalkObservationV014 = null;
+      if (context && (context.state !== E.state || context.room !== E.room.id
+        || !Number.isFinite(time) || time < context.time || time - context.time > .1)) {
+        this.npcWalkObservationsV019.clear(); this.npcWalkObservationV014 = null;
       }
+      this.npcWalkContextV019 = { state: E.state, room: E.room.id, time };
       const scope = NPC_WALK_ACTORS[actor.id];
+      let previous = this.npcWalkObservationsV019.get(actor.id);
       if (!scope || actor.room !== scope.room || E.room.id !== scope.room
         || role !== scope.role || profile.id !== scope.profile || gun || !Number.isFinite(time)
+        || scope.untilVisited && E.state.visited?.includes(scope.untilVisited)
         || !Number.isFinite(actor.x) || !Number.isFinite(actor.z) || (actor.y || 0) !== 0) {
-        if (scope) this.npcWalkObservationV014 = null;
+        this.npcWalkObservationsV019.delete(actor.id); this.npcWalkObservationV014 = null;
         return false;
       }
       const sameActor = previous?.actor === actor;
       if (sameActor && time === previous.time && actor.x === previous.x && actor.z === previous.z
         && actor.phase === previous.phase) return previous.moving;
-      const moving = actor.phase === 'walk' && sameActor && time > previous.time
+      const moving = actor.phase === 'walk' && sameActor && time > previous.time && time - previous.time <= .1
         && Math.hypot(actor.x - previous.x, (actor.z - previous.z) * 510) > .01;
-      this.npcWalkObservationV014 = { state: E.state, room: E.room.id, actor, time,
-        x: actor.x, z: actor.z, phase: actor.phase, moving: !!moving };
+      this.npcWalkObservationsV019.set(actor.id, { actor, time,
+        x: actor.x, z: actor.z, phase: actor.phase, moving: !!moving });
+      this.npcWalkObservationV014 = this.npcWalkObservationsV019.get(actor.id);
       return !!moving;
     }
     drawPose(sprite, height, anchor = null) {

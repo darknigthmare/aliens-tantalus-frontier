@@ -6,10 +6,11 @@ const freeze = value => { if (value && typeof value === 'object') { Object.value
 const source = (work, url = null) => ({ work, url, status: url ? 'documented-primary-reference' : 'reference-pending' });
 const costume = (slug, name, work, character, faction, era, type, layers, url = null, skinId = null) => {
   const outfit = getCostumeOutfitV165(`franchise-${slug}`);
+  const referenceUrl = url || outfit?.references?.[0] || null;
   return freeze({
   id: `franchise-${slug}`, name, collection: 'franchise', body: 'human-a', bodyCompatibility: ['human-a', 'human-b', 'human-c', 'synthetic-a', 'synthetic-b'],
   sourceWork: work, sourceCharacter: character, sourceFaction: faction, faction, era, type,
-  source: source(work, url), referenceStatus: url ? 'documented-primary-reference' : 'reference-pending',
+  source: source(work, referenceUrl), referenceStatus: referenceUrl ? 'documented-primary-reference' : 'reference-pending',
   layers: { underLayer: layers[0], armorLayer: layers[1] || null, helmet: layers[2] || null,
     accessories: layers[3] || [], environmentSuit: type === 'environment-suit' ? name : null },
   skinId, outfitId: outfit?.id || null,
