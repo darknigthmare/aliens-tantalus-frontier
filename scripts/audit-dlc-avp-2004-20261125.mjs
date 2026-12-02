@@ -1400,7 +1400,7 @@ export const BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202 = Object.freeze({
   },
   "scripts/qa-trials-continuity-v163.py": {
     "previousSha256": "be26d35484c30516f1a6a243d4a74e993389c551bb57fddd1121caf0252d3e76",
-    "currentSha256": "842b3ad2ed285820bb2db9b70a59109f29e8ac8c30cf31ce197c8d7f31e1a496"
+    "currentSha256": "856a90cf3acd23fe3f2f92e1b718684eefc990787e538e2e50592180110ef8d3"
   },
   "scripts/qa-xeno-trials-capture-v163.py": {
     "previousSha256": "3f338ef56a2a0389ad28e0724ab510521eb9aa1f0acc26be3ca6ff8dcdc135b5",
@@ -1440,7 +1440,7 @@ export const BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202 = Object.freeze({
   },
   "scripts/verify-legacy-operations-v131.mjs": {
     "previousSha256": "5f6d68c9ebf657650f7700d40d512fd939c7d1bc32b0968af8e457e6669cc2fe",
-    "currentSha256": "ddd7b072a0dd7448076c083625ce36ef1c8923ce5aaf4f279b44d05484d0dd88"
+    "currentSha256": "2635be5cf01088f53c431691781d322064ae574c0cbd831afa7031ec75e5f0f6"
   },
   "scripts/verify-player-allies-contacts-v165.mjs": {
     "previousSha256": "f7921f4ead67d315da3894fb3b7cf01e0c531f3d478e6b09780d0594232f39e3",

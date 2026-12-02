@@ -332,7 +332,8 @@ def secure_brood_save(page, deadline, report, expected_bombs=1, expected_nests=N
             page.wait_for_timeout(min(100, remaining()))
     finally:
         release()
-    steer_brood(page, 1560, 550, deadline=deadline)
+    if phase == 'critical':
+        steer_brood(page, 1560, 550, deadline=deadline)
     state = brood(page)
     remaining()
     assert state['savePolicy']['allowed'] and not state['contacts'] and state['legacy']['wave'] == 6, \
