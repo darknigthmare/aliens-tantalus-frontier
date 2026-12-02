@@ -1,6 +1,25 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-xeno-trials-native-training-sprites-v243';
+const CACHE = 'atf-v143-xeno-trials-specimen-routes-sprites-v244';
 const SHELL = Object.freeze([
+  '/assets/openai/xeno-trials-v244/humanoid/engineer-biosuit-heavy-low-windup-atlas-v244.png',
+  '/assets/openai/xeno-trials-v244/retries/grid-presentations-guard-v244.png',
+  '/assets/openai/xeno-trials-v244/synth/synth-containment-anti-air-low-windup.png',
+  '/assets/openai/xeno-trials-v244/synth/synth-incinerator-heavy-low-recovery.png',
+  '/assets/openai/xeno-trials-v244/synth/working-joe-standard-heavy-low-recovery.png',
+  '/assets/openai/xeno-trials-v244/xeno/boiler-anti-air-low-atlas-v244.png',
+  '/assets/openai/xeno-trials-v244/xeno/rhino-anti-air-passive-atlas-v244.png',
+  '/assets/openai/xeno-trials-v244/xeno/six-lineage-anti-air-low-atlas-v244.png',
+  '/assets/openai/xeno-trials-v244/xeno/stalker-heavy-intro-atlas-v244.png',
+
+  '/src/xeno-trials-painted-atlas-v244.js',
+  '/src/xeno-trials-painted-xeno-v244.js',
+  '/src/xeno-trials-painted-synth-v244.js',
+  '/src/xeno-trials-painted-humanoid-v244.js',
+  '/src/xeno-trials-painted-retries-v244.js',
+  '/src/xeno-trials-character-routes-v244.js',
+  '/src/xeno-trials-character-route-modes-v244.js',
+
+
   '/assets/openai/xeno-trials-v243/retries/big-chap-presentations-guard-v243.png',
   '/assets/openai/xeno-trials-v243/retries/crusher-acm-presentations-low-v243.png',
   '/assets/openai/xeno-trials-v243/retries/predalien-avpr-passive-v243.png',

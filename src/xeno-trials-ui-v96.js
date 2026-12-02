@@ -12,7 +12,8 @@ import { getXenoTrialsAdvancedTrainingConfigV243 as getXenoTrialsAdvancedTrainin
 import { renderXenoTrialsAdvancedTrainingBoardV243 as renderXenoTrialsAdvancedTrainingBoardV234, readXenoTrialsAdvancedTrainingSelectionV243 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-low-defense-training-ui-v243.js';
 import { createXenoTrialsArchiveMapV234, loadXenoTrialsArchiveMapV234, saveXenoTrialsArchiveMapV234,
   selectXenoTrialsArchiveNodeV234, claimXenoTrialsArchiveFragmentV234, renderXenoTrialsArchiveMapV234 } from './xeno-trials-archive-map-v234.js';
-import { XENO_TRIALS_CHARACTER_ROUTES_V238 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV238 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v238.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_V244 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV244 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v244.js';
+import { resolveXenoTrialsActivityV244 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v244.js';
 import { renderReplayArchiveV232 } from './xeno-trials-exhibition-ui-v232.js';
 import { renderXenoTrialsExhibitionFormV239 as renderXenoTrialsExhibitionFormV233, buildExhibitionConfigV239 as buildExhibitionConfigV233, readXenoTrialsExhibitionSelectionV239 as readXenoTrialsExhibitionSelectionV233 } from './xeno-trials-exhibition-ui-v239.js';
 import { getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';
@@ -66,7 +67,7 @@ import { filterXenoTrialsRosterV97, XENO_TRIALS_SELECTION_FAMILIES_V119 as FAMIL
   getXenoTrialsOpponentCandidatesV119, getXenoTrialsSelectionFamilyV119 } from './xeno-trials-selection-v97.js';
 import { XENO_TRIALS_BRANCHES_V119 as BRANCHES, XENO_TRIALS_CAMPAIGN_V119 as CAMPAIGN,
   XENO_TRIALS_CHALLENGES_V119 as CHALLENGES, getXenoTrialsContractsV119, isXenoTrialsMissionOpenV119,
-  resolveXenoTrialsActivityV119, getXenoTrialsRuleTextV119 } from './xeno-trials-modes-v119.js';
+  getXenoTrialsRuleTextV119 } from './xeno-trials-modes-v119.js';
 import { renderEnemyImportPreviewV103 } from './enemy-import-admissions-v103.js';
 import { getXenoTrialsMenuTileV222 } from './xeno-trials-menu-media-v222.js';
 import { getXenoTrialsOfflineDuelKeyV224, getXenoTrialsOfflineDuelV223 } from './xeno-trials-offline-v223.js';

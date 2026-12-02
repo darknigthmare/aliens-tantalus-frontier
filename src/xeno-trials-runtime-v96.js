@@ -1,4 +1,4 @@
-import { getXenoTrialsPaintedAssetsV243 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV243 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV243 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV243 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV243 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV243 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v243.js';
+import { getXenoTrialsPaintedAssetsV244 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV244 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV244 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV244 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV244 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV244 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v244.js';
 import { getXenoTrialsCurrentStageV239, getXenoTrialsStageLinksViewV239, XENO_TRIALS_STAGE_LINKS_V239 } from './xeno-trials-stage-links-v239.js';
 import { XENO_TRIALS_TRANSIT_ART_V239, drawXenoTrialsTransitArtV239 } from './xeno-trials-transit-art-v239.js';
 import { createXenoTrialsInputBufferV239 } from './xeno-trials-input-buffer-v239.js';
@@ -300,6 +300,9 @@ export function createXenoTrialsRuntimeV96(options = {}) {
         left: Math.min(fighter.x + pose.left, current?.left ?? Infinity),
         right: Math.max(fighter.x + pose.right, current?.right ?? -Infinity),
         top: Math.max(pose.top + fighter.y, current?.top ?? 0),
+        // Camera envelopes use heights above the arena floor; painted bounds
+        // describe the small antialiased extension below the anatomical root.
+        bottom: Math.min(fighter.y - (pose.bottom ?? 0), current?.bottom ?? fighter.y),
       }), envelope);
     } });
   let cameraView = camera.getState(), frameDelta = 0;

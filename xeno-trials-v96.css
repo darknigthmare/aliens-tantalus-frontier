@@ -433,3 +433,12 @@
   padding: 12px 18px;
   max-width: 100%;
 }
+#xeno-trials-v96 [data-xt-activity^="xt244-"],
+#xeno-trials-v96 [data-xt="start"] {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 12px;
+  line-height: 1.35;
+  padding: 12px 18px;
+  max-width: 100%;
+}
