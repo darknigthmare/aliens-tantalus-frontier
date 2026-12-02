@@ -201,7 +201,7 @@ export const XENO_TRIALS_NEW_INPUTS_V242 = freeze({
 export function reviewedXenoTrialsDigestV242(path, endpoint) {
   if (!Object.hasOwn(XENO_TRIALS_SUCCESSORS_V242, path)) return endpoint;
   const receipt = XENO_TRIALS_SUCCESSORS_V242[path];
-  assert.equal(endpoint, receipt.previousSha256, 'Incorrect V240 endpoint for V242: ' + path);
+  assert.equal(endpoint, receipt.previousSha256, 'Incorrect V241 endpoint for V242: ' + path);
   return receipt.sha256;
 }
 
@@ -246,8 +246,8 @@ export function verifyXenoTrialsV242(readSource = readRepository) {
     const source = readSource(path).toString();
     const start = source.indexOf(receipt.start);
     const end = source.indexOf(receipt.end, start + receipt.start.length);
-    assert.ok(start >= 0 && end > start, 'Missing V240 declaration boundaries: ' + path);
-    assert.equal(sha(source.slice(start, end)), receipt.sha256, 'Historical V240 declarations changed: ' + path);
+    assert.ok(start >= 0 && end > start, 'Missing V241 declaration boundaries: ' + path);
+    assert.equal(sha(source.slice(start, end)), receipt.sha256, 'Historical V241 declarations changed: ' + path);
   }
   return Object.freeze({ baseline: XENO_TRIALS_BASELINE_V242, successors: successors.length,
     addedInputs: inputs.length, historicalResultsTransferred: false });
