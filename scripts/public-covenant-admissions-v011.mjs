@@ -6,6 +6,16 @@ import { COVENANT_SOURCE_V011, COVENANT_PUBLIC_V011, COVENANT_ASSETS_V011,
   COVENANT_SOURCE_ONLY_ASSETS_V015, COVENANT_SOURCE_ONLY_PROVENANCE_V015 } from './build-covenant-v011.mjs';
 
 const SOURCE_FILES = new Set([
+  'docs/covenant/history/RUNTIME_V020.json',
+  'docs/covenant/NPC_WALK_ADMISSIONS_V021.json',
+  'scripts/qa-covenant-npc-v021.py',
+  'scripts/build-covenant-bible-v021.py',
+  'docs/covenant/BIBLE_COVENANT_V021.json',
+  'docs/covenant/BIBLE_COVENANT_V021.md',
+  'docs/covenant/BIBLE_COVENANT_V021.html',
+  'docs/covenant/qa/v021/browser.json',
+  'docs/covenant/qa/v021/normal.png',
+  'docs/covenant/qa/v021/failed-faris-phase.png',
   'docs/covenant/history/RUNTIME_V019.json',
   'docs/covenant/PROP_ADMISSIONS_V020.json',
   'scripts/qa-covenant-props-v020.py',

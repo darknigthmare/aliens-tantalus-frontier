@@ -5604,3 +5604,19 @@ Cette continuation part de la première passe publiée `2b45e2226d1f1839fa63aa7a
 | Fleuve de la douleur | Brackett et Paris debout M41A, Newt accroupie sans arme par C ; trois poses sur leurs états immobiles existants. | 85 PNG ; 188 sujets sans image dédiée. La tenue tardive de Newt conserve son rendu natif. |
 
 Les nouvelles images et leurs prises en main restent des adaptations documentées, sans certification artistique 1:1. Les bibles V017/V018/V019 de Covenant conservent leurs octets et leurs contextes historiques distincts. Le [rapport de cette seconde passe](../development/BIBLES_CONTINUATION_PASS2_20261202.json) distingue recettes actuelles, diagnostics de CI et limites restantes.
+
+### Troisième passe du 2 décembre 2026
+
+Continuation de `84962a3a4dffda195b706692ac0ae5bd779b96c3` : **dix-huit nouveaux PNG originaux** et **trois copies exactes d’images existantes**. Ces catégories restent séparées ; les candidats Faris écartés et la génération adulte Fleuve qui n’a produit aucun fichier ne sont pas des livraisons.
+
+| Domaine | Travail intégré | Portée et suite |
+| --- | --- | --- |
+| Tenues V182 | Variantes de travail de Dillon (*Alien³*) et Christie (*Resurrection*), quatre atlas modulaires ; dix-neuf tenues franchise équipables. | Douze tenues encore sans art joueur ; manteaux et armes exclus, détails hors cadre adaptés. |
+| Dossier QZ17 V189 | Les huit pièces ont une illustration dans leur état valide : trois originaux V188 conservés, deux nouvelles compositions, quatre images réemployées. Le fragment ou berceau suit la route acquise ; une ambiguïté reste en texte. CASSIUS garde ses consignes Canvas natives ; Wren reste un portrait de témoin. | Neuf sources pour huit pièces, pas neuf preuves. Aucun indice ou compte acquis par l’affichage ; les nouvelles images sont demandées à l’ouverture du détail détenu. |
+| Covenant V021 | Huit phases nouvelles de Faris sur `faris-cockpit`, deux directions et retrait selon la chronologie native. | 163 PNG, 107 au rendu, 56 au catalogue ; neuf cycles et 72 phases. Onze profils PNJ mobiles restent sans cycle. Marche illustrée adaptée et stylisée, sans validation filmique 1:1. |
+| Aliens 1986 V126 | Newt au repos dans le drain réemploie son image ; Ripley reçoit un nouvel original M41A au repos pour les trois salles d’inspection admissibles. | 170 PNG. Autres armes, actions, déplacement, blessure et salles gardent leur sélection normale ; aucune scène complète de sauvetage ou campagne ajoutée. |
+| Alien: Earth | Siberian, Rashidi et Atom dans le catalogue natif de silhouettes. | 24 PNG, dix personnages sans PNG. Aucun corps PNJ déduit d’un locuteur de console ; détails des jambes adaptés faute de vue complète. |
+| Fleuve | Adulte immobile, adulte mort et facehugger mort, trois copies byte-identiques de sources déjà présentes. Deux combats au clavier vérifient élimination, acide et reprise. | 88 PNG, 187 sujets sans image dédiée. Aucune nouvelle génération réussie dans ce lot ; autres états et physique inchangés. |
+| Bioforge | Reprise de la même sortie en phase `return`, avec position, inventaire, décontamination partielle ou terminée et porte ; refus transactionnel si l’écriture échoue. | Checkpoint optionnel dans `runtimeV81`, sans changement du schéma principal 52. En fermeture brutale, dernière période de 0,5 s possiblement perdue ; aucun temps hors ligne crédité. |
+
+Les inventaires historiques et leurs reçus restent inchangés. Les résultats actuels, les sources réemployées, les échecs conservés et les limites de fidélité figurent dans le [rapport de cette troisième passe](../development/BIBLES_CONTINUATION_PASS3_20261202.json). Les poses intégrées et leurs contrôles techniques ne constituent pas une certification artistique 1:1.

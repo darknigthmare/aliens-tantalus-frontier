@@ -1206,7 +1206,7 @@
   "unrecovered": [
     "Version 0.10 locale mentionnée dans le suivi ; aucun fichier source ni paquet sauvegardé retrouvé."
   ],
-  "visualManifestSha256": "398400a02c4dd29b1c3784da53f67b7546ed475d8f786a9d31893db4704ad9bf",
+  "visualManifestSha256": "b32d47bdb6aaa3f173f79468262aa2c36546394ce5d466c85fbf2de8118a3b9c",
   "visualAssets": [
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-idle-right.png",
@@ -1547,6 +1547,18 @@
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-crouch-right.png",
       "sha256": "2a7c8a0d80e987ebb79f578de056306394495c519fcc058bcb64b83e8fde0ba4"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png",
+      "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-dead-right.png",
+      "sha256": "a856860b93e01d0b5fc862b7b592c99ab4c10515e3d2accad3c1dbb46b7ed0fb"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/facehugger-dead-right.png",
+      "sha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8"
     }
   ]
 }

@@ -1387,10 +1387,22 @@
           "result": "blocked_no_output",
           "scope": "png_adulte_idle",
           "note": "Tentative de génération de l’adulte immobile bloquée par le service ; aucun fichier image produit ni intégré."
+        },
+        {
+          "date": "2026-12-02",
+          "tool": "image_gen",
+          "result": "blocked_no_output",
+          "scope": "png_adulte_idle",
+          "requestId": "42f6748d-e2d2-4d57-b206-fb902be60f1d",
+          "moderationStage": "output",
+          "categories": [
+            "other"
+          ],
+          "note": "HTTP400 moderation_blocked ; aucun nouveau PNG produit. La référence utilisateur existante est réemployée séparément, sans retouche et sans présenter cette admission comme une génération réussie."
         }
       ],
       "missing": [
-        "La tentative de génération de l’adulte immobile du 26 novembre 2026 a été bloquée ; le rendu procédural reste en place."
+        "Marche, course, attaque, recul, entrée par conduit et animation complète de décès restent à produire ; les tentatives bloquées demeurent historiques, les trois nouveaux raccordements sont des réemplois de fichiers existants."
       ]
     }
   }

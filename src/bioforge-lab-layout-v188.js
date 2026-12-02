@@ -5,7 +5,7 @@
 // Visual props are named slots drawn as Canvas placeholders until art exists.
 // Nothing here writes a save: interactions only read the existing V80 state.
 import { BIOFORGE_WORLD_V80, BIOFORGE_ROOM_IDS_V80 } from './bioforge-level-v80.js';
-import { getBioforgeRosterEntryV80 } from './bioforge-session-v80.js';
+import { getBioforgeRosterEntryV80, BIOFORGE_EXIT_DECON_SECONDS_V188 } from './bioforge-session-v80.js';
 import { ENEMIES } from './content-core-v50.js';
 
 const specimenNameV188 = (profileId) => getBioforgeRosterEntryV80(profileId)?.name
@@ -15,7 +15,7 @@ export const BIOFORGE_LAB_SCHEMA_V188 = 188;
 export const BIOFORGE_LAB_INTERACTION_RANGE_V188 = 56;
 // Kept equal to the V80 runtime constant (its module imports the engine chain).
 export const BIOFORGE_LAB_STAGE_RADIUS_V188 = 142;
-export const BIOFORGE_EXIT_DECON_SECONDS_V188 = 2.4; // [PROPOSÉ]
+export { BIOFORGE_EXIT_DECON_SECONDS_V188 }; // [PROPOSÉ] — also bounds the saved return checkpoint.
 export const BIOFORGE_ENTRY_MIST_SECONDS_V188 = 1.6;
 export const BIOFORGE_LAB_TANK_COUNT_V188 = 2;
 export const BIOFORGE_LAB_PHASE_LABELS_V188 = Object.freeze({ configuration: 'CONFIGURATION', sealing: 'SCELLEMENT', printing: 'IMPRESSION',

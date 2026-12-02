@@ -6,13 +6,13 @@ Profils humains et créatures natifs, lieux, props et placements, équipements, 
 
 ## État de production
 
-**279 fiches**, **85 PNG runtime**, **8 illustrations de production**, **188 fiches sans image du sujet**, **187 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **88 PNG runtime**, **8 illustrations de production**, **187 fiches sans image du sujet**, **186 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
 Définition, génération, intégration et validations restent distinctes. Les illustrations de production servent à la bible ; leur présence ne modifie pas l’intégration en jeu. Aucun statut de fidélité 1:1 n’est certifié.
 
 | Domaine | Fiches | Avec PNG runtime | Avec illustration de production | Sujet illustré en production | Sans image du sujet | Sans aucune image |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Personnages et créatures | 45 | 27 | 1 | 1 | 17 | 17 |
+| Personnages et créatures | 45 | 28 | 1 | 1 | 16 | 16 |
 | Lieux | 52 | 0 | 3 | 2 | 50 | 49 |
 | Armes et équipements | 27 | 15 | 0 | 0 | 12 | 12 |
 | Props et mobilier | 112 | 41 | 1 | 1 | 70 | 70 |
@@ -1583,27 +1583,28 @@ Patrouille, recherche, poursuite et préparation d’attaque natives.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** La pose immobile ne remplace pas les animations d’attaque ou locomotion.
+**Jeu :** La pose immobile ne remplace pas les animations d’attaque ou locomotion. Un corps inerte admis ne produit ni élimination, ni acide, ni animation intermédiaire de décès.
 
 **Localisation :** Atelier de manutention ; Dérivation des eaux grises
 
 **Dimensions et ancrage :** Mesures précises non documentées.
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_idle_et_corps_inerte_selectifs_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [adult-idle-right](../assets/adult-idle-right.png) — 1536 × 1024, pose idle, ancre 1100/1002 ; [adult-dead-right](../assets/adult-dead-right.png) — 1900 × 828, pose idle, ancre 1000/802
 
 **Production documentaire :** no_production_image.
 
 **Tentatives sans nouvelle livraison :**
 
 - 2026-11-26 — Tentative de génération de l’adulte immobile bloquée par le service ; aucun fichier image produit ni intégré.
+- 2026-12-02 — HTTP400 moderation_blocked ; aucun nouveau PNG produit. La référence utilisateur existante est réemployée séparément, sans retouche et sans présenter cette admission comme une génération réussie.
 
 **À compléter :**
 
-- PNG individuel absent ; variante de crâne et proportions à documenter.
-- Marche, course, attaque, recul, entrée par conduit et mort à produire.
-- La tentative de génération de l’adulte immobile du 26 novembre 2026 a été bloquée ; le rendu procédural reste en place.
+- Marche, course, attaque, recul et entrée par conduit à produire.
+- Animation complète de décès à produire ; le seul corps inerte possède son PNG propre.
+- Marche, course, attaque, recul, entrée par conduit et animation complète de décès restent à produire ; les tentatives bloquées demeurent historiques, les trois nouveaux raccordements sont des réemplois de fichiers existants.
 
 **Contrôles attendus :**
 
@@ -1613,7 +1614,7 @@ Patrouille, recherche, poursuite et préparation d’attaque natives.
 
 Identifiant : `rop:personnages:facehugger`
 
-Créature basse ; le PNG existant couvre seulement le repos.
+Créature basse ; les PNG couvrent les seuls états explicitement admis.
 
 **Provenance :** creature_franchise_adaptee_au_jeu. Références : [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
 
@@ -1621,21 +1622,22 @@ Créature basse ; le PNG existant couvre seulement le repos.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** La pose immobile ne remplace pas les animations d’attaque ou locomotion.
+**Jeu :** La pose immobile ne remplace pas les animations d’attaque ou locomotion. Un corps inerte admis ne produit ni élimination, ni acide, ni animation intermédiaire de décès.
 
 **Localisation :** Atelier biomédical
 
 **Dimensions et ancrage :** Mesures précises non documentées.
 
-**État :** génération = png_present ; intégration = png_idle_selectif_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_idle_et_corps_inerte_selectifs_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [facehugger-idle-right](../assets/facehugger-idle-right.png) — 1920 × 819, pose idle, ancre 1100/703
+**PNG runtime :** [facehugger-idle-right](../assets/facehugger-idle-right.png) — 1920 × 819, pose idle, ancre 1100/703 ; [facehugger-dead-right](../assets/facehugger-dead-right.png) — 1536 × 1024, pose idle, ancre 820/716
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- Locomotion, bond/attaque, recul, conduit et défaite absents du registre PNG.
+- Locomotion, bond/attaque, recul et conduit absents du registre PNG.
+- Animation complète de décès à produire ; le seul corps inerte possède son PNG propre.
 
 **Contrôles attendus :**
 

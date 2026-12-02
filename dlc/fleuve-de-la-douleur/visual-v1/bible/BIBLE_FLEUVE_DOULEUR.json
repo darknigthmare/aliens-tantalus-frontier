@@ -10,8 +10,8 @@
     "rebuildMode": "local_png_bytes_verified",
     "currentSourceHashes": {
       "model": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
-      "manifest": "398400a02c4dd29b1c3784da53f67b7546ed475d8f786a9d31893db4704ad9bf",
-      "notes": "db6ba7a1e1c76429cb00572fe5c39e3ebed244dc7c791e9e302af24f15b1c4e4",
+      "manifest": "b32d47bdb6aaa3f173f79468262aa2c36546394ce5d466c85fbf2de8118a3b9c",
+      "notes": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
       "production": "a10078b3ce8a9ce3d173cb1faf8e2325975967019d3a9aad3f5d79ce5a60f7a9"
     }
   },
@@ -94,24 +94,24 @@
       "terrains": 31,
       "planetes": 2
     },
-    "pngFiles": 85,
-    "recordsWithPng": 83,
-    "recordsWithoutPng": 196,
+    "pngFiles": 88,
+    "recordsWithPng": 84,
+    "recordsWithoutPng": 195,
     "productionPngFiles": 8,
     "recordsWithProductionPng": 9,
     "recordsWithPrimaryProductionPng": 8,
     "recordsWithProductionContextOnly": 1,
-    "recordsWithAnyPng": 92,
-    "recordsWithoutAnyPng": 187,
-    "recordsWithDedicatedPng": 91,
-    "recordsWithoutDedicatedPng": 188,
+    "recordsWithAnyPng": 93,
+    "recordsWithoutAnyPng": 186,
+    "recordsWithDedicatedPng": 92,
+    "recordsWithoutDedicatedPng": 187,
     "imageCoverageByCategory": {
       "personnages": {
-        "runtime": 27,
+        "runtime": 28,
         "production": 1,
         "productionSubject": 1,
-        "withoutAny": 17,
-        "withoutDedicated": 17
+        "withoutAny": 16,
+        "withoutDedicated": 16
       },
       "lieux": {
         "runtime": 0,
@@ -4239,18 +4239,21 @@
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
       "appearance": "Variante de Xenomorph Warrior nervurée de la production Aliens (1986), à comparer aux références de tête, costume et atelier. Le passage à une pose latérale de jeu reste une adaptation. Comparer silhouette, membres, queue, matière et échelle aux références dédiées.",
-      "gameplay": "La pose immobile ne remplace pas les animations d’attaque ou locomotion.",
+      "gameplay": "La pose immobile ne remplace pas les animations d’attaque ou locomotion. Un corps inerte admis ne produit ni élimination, ni acide, ni animation intermédiaire de décès.",
       "locations": [
         "workshop",
         "drain"
       ],
       "dimensions": null,
       "placement": null,
-      "assetIds": [],
+      "assetIds": [
+        "adult-idle-right",
+        "adult-dead-right"
+      ],
       "missing": [
-        "PNG individuel absent ; variante de crâne et proportions à documenter.",
-        "Marche, course, attaque, recul, entrée par conduit et mort à produire.",
-        "La tentative de génération de l’adulte immobile du 26 novembre 2026 a été bloquée ; le rendu procédural reste en place."
+        "Marche, course, attaque, recul et entrée par conduit à produire.",
+        "Animation complète de décès à produire ; le seul corps inerte possède son PNG propre.",
+        "Marche, course, attaque, recul, entrée par conduit et animation complète de décès restent à produire ; les tentatives bloquées demeurent historiques, les trois nouveaux raccordements sont des réemplois de fichiers existants."
       ],
       "acceptance": [
         "Conserver hitboxes, signaux d’attaque et comportement natif."
@@ -4262,13 +4265,25 @@
           "result": "blocked_no_output",
           "scope": "png_adulte_idle",
           "note": "Tentative de génération de l’adulte immobile bloquée par le service ; aucun fichier image produit ni intégré."
+        },
+        {
+          "date": "2026-12-02",
+          "tool": "image_gen",
+          "result": "blocked_no_output",
+          "scope": "png_adulte_idle",
+          "requestId": "42f6748d-e2d2-4d57-b206-fb902be60f1d",
+          "moderationStage": "output",
+          "categories": [
+            "other"
+          ],
+          "note": "HTTP400 moderation_blocked ; aucun nouveau PNG produit. La référence utilisateur existante est réemployée séparément, sans retouche et sans présenter cette admission comme une génération réussie."
         }
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_idle_et_corps_inerte_selectifs_repli_natif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -4276,7 +4291,74 @@
       "nativeId": "adult",
       "category": "personnages",
       "name": "Xénomorphe adulte",
-      "assets": [],
+      "assets": [
+        {
+          "id": "adult-idle-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png",
+          "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f",
+          "bytes": 1801730,
+          "pixels": {
+            "width": 1536,
+            "height": 1024
+          },
+          "alphaBounds": {
+            "x": 65,
+            "y": 26,
+            "w": 1400,
+            "h": 976
+          },
+          "anchor": {
+            "x": 1100,
+            "y": 1002
+          },
+          "displayHeight": 111,
+          "pose": "idle",
+          "facing": 1,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "existing-project-reference-reuse",
+            "note": "Réemploi byte-identique de la référence utilisateur film_warrior_aliens_1986.png ; silhouette de Warrior nervuré, queue entière, pieds et tubes conservés. PNG immobile uniquement ; les sources de costume 1986 restent des références distinctes, aucune fidélité film/roman 1:1 certifiée."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "adult-dead-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-dead-right.png",
+          "sha256": "a856860b93e01d0b5fc862b7b592c99ab4c10515e3d2accad3c1dbb46b7ed0fb",
+          "bytes": 2025583,
+          "pixels": {
+            "width": 1900,
+            "height": 828
+          },
+          "alphaBounds": {
+            "x": 22,
+            "y": 35,
+            "w": 1846,
+            "h": 767
+          },
+          "anchor": {
+            "x": 1000,
+            "y": 802
+          },
+          "displayHeight": 55,
+          "pose": "idle",
+          "facing": 1,
+          "weapon": "none",
+          "state": "dead",
+          "fidelity": {
+            "status": "existing-project-reference-reuse",
+            "note": "Réemploi byte-identique du PNG déjà présent dans le DLC Aliens1986 : assets/dlc/aliens-1986/v116/creatures/warrior-death-right.png. Corps inerte uniquement après hp<=0 et état dead natifs ; pose fixe, aucune séquence de décès animée ni fidélité 1:1 certifiée."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {
@@ -4286,7 +4368,7 @@
       }
     },
     {
-      "description": "Créature basse ; le PNG existant couvre seulement le repos.",
+      "description": "Créature basse ; les PNG couvrent les seuls états explicitement admis.",
       "provenance": "creature_franchise_adaptee_au_jeu",
       "sourceIds": [
         "S1"
@@ -4296,17 +4378,19 @@
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
       "appearance": "Comparer silhouette, membres, queue, matière et échelle aux références dédiées.",
-      "gameplay": "La pose immobile ne remplace pas les animations d’attaque ou locomotion.",
+      "gameplay": "La pose immobile ne remplace pas les animations d’attaque ou locomotion. Un corps inerte admis ne produit ni élimination, ni acide, ni animation intermédiaire de décès.",
       "locations": [
         "biomed"
       ],
       "dimensions": null,
       "placement": null,
       "assetIds": [
-        "facehugger-idle-right"
+        "facehugger-idle-right",
+        "facehugger-dead-right"
       ],
       "missing": [
-        "Locomotion, bond/attaque, recul, conduit et défaite absents du registre PNG."
+        "Locomotion, bond/attaque, recul et conduit absents du registre PNG.",
+        "Animation complète de décès à produire ; le seul corps inerte possède son PNG propre."
       ],
       "acceptance": [
         "Conserver hitboxes, signaux d’attaque et comportement natif."
@@ -4315,7 +4399,7 @@
       "status": {
         "definition": "documented",
         "generation": "png_present",
-        "integration": "png_idle_selectif_repli_natif",
+        "integration": "png_idle_et_corps_inerte_selectifs_repli_natif",
         "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
@@ -4352,6 +4436,39 @@
           "fidelity": {
             "status": "reference-informed",
             "note": "Interprétation peinte d’un accessoire filmique de facehugger fourni en référence : huit pattes visibles et queue segmentée distincte. Anatomie vérifiée visuellement ; pas une numérisation 1:1 de l’accessoire ni une animation."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "facehugger-dead-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/facehugger-dead-right.png",
+          "sha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8",
+          "bytes": 1406828,
+          "pixels": {
+            "width": 1536,
+            "height": 1024
+          },
+          "alphaBounds": {
+            "x": 111,
+            "y": 305,
+            "w": 1275,
+            "h": 411
+          },
+          "anchor": {
+            "x": 820,
+            "y": 716
+          },
+          "displayHeight": 24,
+          "pose": "idle",
+          "facing": 1,
+          "weapon": "none",
+          "state": "dead",
+          "fidelity": {
+            "status": "existing-project-reference-reuse",
+            "note": "Réemploi byte-identique du PNG déjà présent dans le DLC Aliens1986 : assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png. Corps inerte uniquement après hp<=0 et état dead natifs ; pose fixe, aucune séquence de décès animée ni fidélité 1:1 certifiée."
           },
           "validation": {
             "source": "file_sha256_and_png_dimensions_verified",

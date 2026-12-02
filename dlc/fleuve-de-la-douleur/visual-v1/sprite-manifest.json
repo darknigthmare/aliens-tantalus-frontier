@@ -2394,6 +2394,90 @@
         "status": "project-reference-adaptation",
         "note": "Pose accroupie immobile, sans arme, reconstruite depuis le PNG Newt debout admis. Enfant, cheveux, deux bretelles et chaussures conservés. Anatomie et scène adaptées, sans nouvelle tenue ni certification film/roman 1:1. Sélection avant la phase 3 uniquement ; le costume natif tardif reste prioritaire après la chute."
       }
+    },
+    {
+      "id": "adult-idle-right",
+      "file": "assets/adult-idle-right.png",
+      "weapon": "none",
+      "state": "normal",
+      "bounds": {
+        "x": 65,
+        "y": 26,
+        "w": 1400,
+        "h": 976
+      },
+      "anchor": {
+        "x": 1100,
+        "y": 1002
+      },
+      "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f",
+      "category": "creature",
+      "targetIds": [
+        "adult"
+      ],
+      "pose": "idle",
+      "facing": 1,
+      "height": 111,
+      "fidelity": {
+        "status": "existing-project-reference-reuse",
+        "note": "Réemploi byte-identique de la référence utilisateur film_warrior_aliens_1986.png ; silhouette de Warrior nervuré, queue entière, pieds et tubes conservés. PNG immobile uniquement ; les sources de costume 1986 restent des références distinctes, aucune fidélité film/roman 1:1 certifiée."
+      }
+    },
+    {
+      "id": "adult-dead-right",
+      "file": "assets/adult-dead-right.png",
+      "weapon": "none",
+      "state": "dead",
+      "bounds": {
+        "x": 22,
+        "y": 35,
+        "w": 1846,
+        "h": 767
+      },
+      "anchor": {
+        "x": 1000,
+        "y": 802
+      },
+      "sha256": "a856860b93e01d0b5fc862b7b592c99ab4c10515e3d2accad3c1dbb46b7ed0fb",
+      "category": "creature",
+      "targetIds": [
+        "adult"
+      ],
+      "pose": "idle",
+      "facing": 1,
+      "height": 55,
+      "fidelity": {
+        "status": "existing-project-reference-reuse",
+        "note": "Réemploi byte-identique du PNG déjà présent dans le DLC Aliens1986 : assets/dlc/aliens-1986/v116/creatures/warrior-death-right.png. Corps inerte uniquement après hp<=0 et état dead natifs ; pose fixe, aucune séquence de décès animée ni fidélité 1:1 certifiée."
+      }
+    },
+    {
+      "id": "facehugger-dead-right",
+      "file": "assets/facehugger-dead-right.png",
+      "weapon": "none",
+      "state": "dead",
+      "bounds": {
+        "x": 111,
+        "y": 305,
+        "w": 1275,
+        "h": 411
+      },
+      "anchor": {
+        "x": 820,
+        "y": 716
+      },
+      "sha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8",
+      "category": "creature",
+      "targetIds": [
+        "facehugger"
+      ],
+      "pose": "idle",
+      "facing": 1,
+      "height": 24,
+      "fidelity": {
+        "status": "existing-project-reference-reuse",
+        "note": "Réemploi byte-identique du PNG déjà présent dans le DLC Aliens1986 : assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png. Corps inerte uniquement après hp<=0 et état dead natifs ; pose fixe, aucune séquence de décès animée ni fidélité 1:1 certifiée."
+      }
     }
   ]
 }

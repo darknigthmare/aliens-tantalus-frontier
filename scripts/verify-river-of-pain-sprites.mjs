@@ -167,6 +167,8 @@ test('manifest declares one whole PNG and refuses ambiguous coverage, paths and 
     category: 'item', pose: 'inventory', facing: 0, weapon: 'none' })] }).assets.length, 1);
   assert.throws(() => validateManifest({ ...empty(), assets: [asset({ id: 'unknown-item', targetIds: ['free-health'],
     category: 'item', pose: 'inventory', facing: 0, weapon: 'none' })] }), /native life item/);
+  assert.throws(()=>validateManifest({...empty(),assets:[asset({state:'dead'})]}),/native creature dead/);
+  assert.throws(()=>validateManifest({...empty(),assets:[asset({category:'creature',targetIds:['invented'],weapon:'none',state:'dead'})]}),/native creature dead/);
 });
 
 test('alpha bounds calibrate size, foot anchor stays at the projected point and mirroring draws the whole image', async () => {
@@ -677,6 +679,41 @@ test('creature hook retains native windup, shutter bash and duct entry warnings 
   const before = JSON.stringify(enemy);
   verifyNativeAfterCanvasError(failed, () => failed.renderer.creature(enemy), baseline.calls);
   assert.equal(JSON.stringify(enemy), before);
+});
+
+test('three creature admissions preserve their existing source PNG bytes exactly', async()=>{
+  const pairs=[['adult-idle-right','assets/user/castes-v87/film_warrior_aliens_1986.png'],
+    ['adult-dead-right','assets/dlc/aliens-1986/v116/creatures/warrior-death-right.png'],
+    ['facehugger-dead-right','assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png']];
+  const manifest=JSON.parse(await readFile(join(visual,'sprite-manifest.json'),'utf8'));
+  for(const [id,source]of pairs){const row=manifest.assets.find(a=>a.id===id);assert.ok(row,id);
+    const bytes=await readFile(join(visual,row.file));
+    assert.equal(digest(bytes),row.sha256);assert.deepEqual(bytes,await readFile(join(root,source)),id);
+  }
+});
+
+test('native creature corpses select only their own dead image without producing kills or changing acid',async()=>{
+  const manifest=JSON.parse(await readFile(join(visual,'sprite-manifest.json'),'utf8'));
+  const rows=manifest.assets.filter(a=>['adult-idle-right','adult-dead-right','facehugger-dead-right'].includes(a.id));
+  class CreatureImage extends FakeImage{
+    set src(value){if(value.endsWith('/adult-dead-right.png')){this.naturalWidth=1900;this.naturalHeight=828;}
+      else{this.naturalWidth=1536;this.naturalHeight=1024;}super.src=value;}
+    get src(){return super.src;}
+  }
+  for(const kind of ['adult','facehugger']){
+    const subject=await runtime(rows,null,{ImageClass:CreatureImage}),{renderer,calls,sim}=subject;
+    const enemy={id:'corpse-'+kind,kind,x:500,z:.7,facing:1,hp:0,state:'dead'};
+    const before=JSON.stringify(sim.s),body=JSON.stringify(enemy);
+    renderer.creature(enemy);assert.ok(pngs(calls)[0].args[0].src.endsWith('/'+kind+'-dead-right.png'));
+    assert.equal(JSON.stringify(sim.s),before);assert.equal(JSON.stringify(enemy),body);
+    for(const changes of [{hp:72,state:'dead'},{hp:0,state:'windup'},{hp:72,state:'chase'},
+      {hp:72,state:'windup'},{x:530}]){calls.length=0;renderer.creature({...enemy,...changes});assert.equal(pngs(calls).length,0);}
+    calls.length=0;renderer.creature(enemy); // first sample returns from the moving observation
+    calls.length=0;renderer.creature(enemy);assert.equal(pngs(calls).length,1);
+    const native=await runtime();native.renderer.creature(enemy);
+    const failed=await runtime([rows.find(a=>a.id===kind+'-dead-right')],null,{ImageClass:CreatureImage});
+    verifyNativeAfterCanvasError(failed,()=>failed.renderer.creature(enemy),native.calls);
+  }
 });
 
 test('actor projection remains identical in lateral and depth positions, including connector multiplier', async () => {

@@ -119,16 +119,18 @@ function buildBible(data,manifest,notes,options={}) {
   status:{definition:'reference_documented',integration:'absent',automaticValidation:'source_reference_only'}
  });
  for(const c of [
-  {id:'adult',name:'Xénomorphe adulte',description:'Patrouille, recherche, poursuite et préparation d’attaque natives.',missing:['Marche, course, attaque, recul, entrée par conduit et mort à produire.']},
-  {id:'facehugger',name:'Facehugger',description:'Créature basse ; le PNG existant couvre seulement le repos.',missing:['Locomotion, bond/attaque, recul, conduit et défaite absents du registre PNG.']}
+  {id:'adult',name:'Xénomorphe adulte',description:'Patrouille, recherche, poursuite et préparation d’attaque natives.',missing:['Marche, course, attaque, recul et entrée par conduit à produire.']},
+  {id:'facehugger',name:'Facehugger',description:'Créature basse ; les PNG couvrent les seuls états explicitement admis.',missing:['Locomotion, bond/attaque, recul et conduit absents du registre PNG.']}
  ])make('personnages',c.id,c.name,{
   description:c.description,provenance:'creature_franchise_adaptee_au_jeu',sourceIds:unique(['S1',...(notes.creatures?.[c.id]?.sourceIds||[])]),
   appearance:[notes.creatures?.[c.id]?.appearance,'Comparer silhouette, membres, queue, matière et échelle aux références dédiées.'].filter(Boolean).join(' '),
-  gameplay:'La pose immobile ne remplace pas les animations d’attaque ou locomotion.',
-  locations:data.encounters.filter(e=>e.kind===c.id).map(e=>e.room),assetIds:assetsFor('creature',c.id).map(a=>a.id),missing:[...(!assetsFor('creature',c.id).length?['PNG individuel absent ; variante de crâne et proportions à documenter.']:[]),...c.missing,...(notes.creatures?.[c.id]?.missing||[])],
+  gameplay:'La pose immobile ne remplace pas les animations d’attaque ou locomotion. Un corps inerte admis ne produit ni élimination, ni acide, ni animation intermédiaire de décès.',
+  locations:data.encounters.filter(e=>e.kind===c.id).map(e=>e.room),assetIds:assetsFor('creature',c.id).map(a=>a.id),missing:[...(!assetsFor('creature',c.id).length?['PNG individuel absent ; variante de crâne et proportions à documenter.']:[]),...c.missing,
+   assetsFor('creature',c.id).some(a=>a.state==='dead')?'Animation complète de décès à produire ; le seul corps inerte possède son PNG propre.':'Défaite et animation de décès absentes du registre PNG.',
+   ...(notes.creatures?.[c.id]?.missing||[])],
   generationAttempts:notes.creatures?.[c.id]?.generationAttempts||[],
   acceptance:['Conserver hitboxes, signaux d’attaque et comportement natif.'],
-  status:{integration:assetsFor('creature',c.id).length?'png_idle_selectif_repli_natif':'native_procedural'}
+  status:{integration:assetsFor('creature',c.id).some(a=>a.state==='dead')?'png_idle_et_corps_inerte_selectifs_repli_natif':assetsFor('creature',c.id).length?'png_idle_selectif_repli_natif':'native_procedural'}
  });
  for(const r of data.rooms){
   const old=historical('lieu',r.id);

@@ -1,3 +1,4 @@
+import { PLAYER_COSTUME_OUTFITS_V182 } from '../src/player-costume-parts-v182.js';
 import { PLAYER_COSTUME_OUTFITS_V181 } from '../src/player-costume-parts-v181.js';
 import { PLAYER_COSTUME_OUTFITS_V180 } from '../src/player-costume-parts-v180.js';
 import assert from 'node:assert/strict';
@@ -569,8 +570,8 @@ test('V165 archive equipment admits the matching film clothes and keeps other do
   assert.doesNotMatch(nostromo, /data-costume-appearance-v129/);
   const ready = buildCostumeArchivesModelV119({ save, COSTUMES, filters: { availability: 'ready' } });
   assert.ok(ready.entries.some(entry => entry.id === 'franchise-nostromo-crew'));
-  assert.equal(ready.modularReadyCount, 12 + PLAYER_COSTUME_OUTFITS_V180.length + PLAYER_COSTUME_OUTFITS_V181.length);
-  assert.equal(ready.entries.length, 13 + PLAYER_COSTUME_OUTFITS_V180.length + PLAYER_COSTUME_OUTFITS_V181.length);
+  assert.equal(ready.modularReadyCount, 12 + PLAYER_COSTUME_OUTFITS_V180.length + PLAYER_COSTUME_OUTFITS_V181.length + PLAYER_COSTUME_OUTFITS_V182.length);
+  assert.equal(ready.entries.length, 13 + PLAYER_COSTUME_OUTFITS_V180.length + PLAYER_COSTUME_OUTFITS_V181.length + PLAYER_COSTUME_OUTFITS_V182.length);
   for (const id of ['franchise-hicks-combat', 'franchise-hudson-combat', 'franchise-vasquez-bdu', 'franchise-rain-jacket'])
     assert.ok(ready.entries.some(entry => entry.id === id));
   const missing = buildCostumeArchivesModelV119({ save, COSTUMES, filters: { availability: 'missing', character: 'Hicks' } });

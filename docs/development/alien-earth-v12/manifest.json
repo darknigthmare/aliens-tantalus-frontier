@@ -4,9 +4,9 @@
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
   "date": "2026-12-02",
-  "status": "lost-boys-native-catalogue-silhouettes-scoped-validated",
-  "completedImages": 21,
-  "generatedBytesTotal": 32317087,
+  "status": "fx-portrait-native-catalogue-adaptations-scoped-validation-passed",
+  "completedImages": 24,
+  "generatedBytesTotal": 36823733,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -967,6 +967,108 @@
       "costumeChapter": 2,
       "catalogueOnly": true,
       "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "siberian-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/siberian-idle.png",
+      "bytes": 1579502,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "ededb5224cb3a64ecb6ec99916e29c91a14389e827f6dab99927117051e3b590",
+      "gitBlobSha": "a7e522eebb7bf5f06e1633037e3a3cd648d041fb",
+      "label": "Siberian — tresses et casque de communication",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-siberian"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        287,
+        23,
+        433,
+        1505
+      ],
+      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "rashidi-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png",
+      "bytes": 1592090,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "740fded0df7889ccdc5188a3ccd9a2821efcbad5d42a75864fc9f00436f181fb",
+      "gitBlobSha": "ecab4c3993e6f3f7c0fe90553619f8cffadced4e",
+      "label": "Rashidi — débardeur gris",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-rashidi"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        274,
+        10,
+        438,
+        1519
+      ],
+      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "atom-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/atom-idle.png",
+      "bytes": 1335054,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "094d8c6bde2b12cf0f57ff925c439dc9b0083bfe35bf8239dea319a5317d4de8",
+      "gitBlobSha": "d5acceee4991bbe8cae182dd2fbd4b942f42acac",
+      "label": "Atom Eins — costume marine",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-atom"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        290,
+        20,
+        425,
+        1508
+      ],
+      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
     }
   ],
   "references": [
@@ -1134,6 +1236,39 @@
       "sourceImageSha256": "2e997e5ab8858db761f846f01e3fb473175021bbc92ef1ad9c6f9987d6f923c6",
       "sourceImageBytes": 349641,
       "referenceImageRedistributed": false
+    },
+    {
+      "id": "fx-characters-siberian",
+      "label": "Headshot of Diêm Camille as Siberian",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "siberian-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "c5c9b313d8459b307c1ac2d15ae725f838aca584cdaeb0613f6b4b314c9c3eeb",
+      "sourceImageBytes": 104902,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false
+    },
+    {
+      "id": "fx-characters-atom",
+      "label": "Headshot of Adrian Edmondson as Atom Eins",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "atom-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "3026213fff4ae7425dabc03d474ea1046bf3fa74ecc8befb9dac6d763e4e5738",
+      "sourceImageBytes": 67904,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false
+    },
+    {
+      "id": "fx-characters-rashidi",
+      "label": "Headshot of Moe Bar-El as Rashidi",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "rashidi-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "2f56f974714ce0cf473bce0bb18734e17d866cc012af7b2cd7808a3bec797174",
+      "sourceImageBytes": 110294,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false
     }
   ],
   "originalModule": {
@@ -1155,8 +1290,8 @@
     }
   ],
   "verification": {
-    "pngSignature": "all21 checked",
-    "pngIHDRDimensions": "all21 checked",
+    "pngSignature": "all24 checked",
+    "pngIHDRDimensions": "all24 checked",
     "pngFormat": "RGBA8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
@@ -1335,6 +1470,119 @@
         "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "ebf53c76e16bc1fb41c41e84dd793094f1c50de5866ce1f658c4a7aff7d9f1c5",
         "modules/alien-earth/v12/tests/raster-v12.test.mjs": "5d8df615be000d50ee47f1d5846fe8ad2b739d96ee60c821099b794515ba5dc3"
       }
+    },
+    "continuation20261202FXPortraits": {
+      "date": "2026-12-02",
+      "sourceBaseCommit": "84962a3a",
+      "scope": "THREE_FX_PORTRAIT_CATALOGUE_ADAPTATIONS_ONLY",
+      "state": "SCOPED_CATALOGUE_AND_PROFILE_RELOAD_PASS_NOT_WORLD_OR_GLOBAL_CLOSURE",
+      "newImages": [
+        "siberian-idle",
+        "rashidi-idle",
+        "atom-idle"
+      ],
+      "originalPixelsModified": false,
+      "rasterTests": {
+        "command": "node --test modules/alien-earth/v12/tests/raster-v12.test.mjs",
+        "passed": 36,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "5b35ba87851221d86496047a6794adfe0f988bb47f2b4fc3987e771eacaeb193",
+        "specificRegression": "The R06 Siberian scan still draws its native console and admits none of the new catalogue-only PNGs; scan scene is a declared Node test fixture, not a browser campaign encounter."
+      },
+      "derivativeTests": {
+        "command": "node --test --test-name-pattern 'closed admission|real development router|archive inventory|public derivative|portable output|builder refuses' scripts/verify-alien-earth-integration-v12.mjs",
+        "passed": 6,
+        "failed": 0,
+        "scope": "Six selected admission/builder/portable-generation tests, not the complete integration or host suite.",
+        "logSha256": "c7008556228546068553b9ed6f72bbb5bf98dd2aadd0f091ab64d26ddb3e8793"
+      },
+      "browser": {
+        "ok": true,
+        "passedChecks": 7,
+        "browser": "Chromium /usr/bin/chromium, headless",
+        "fixtureDeclaration": "Fresh isolated browser storage; normal published Earth route without QA observer; no save or actor fixture injected. Real title/pause buttons, catalogue tabs, keyboard movement, repeated catalogue entry and a native profile reload. Module imports read diagnostics/selectors only.",
+        "actualPlayerXAfterKeyboard": 243.77249999999984,
+        "actualPlayerXInitial": 120,
+        "gameplaySaveUnchangedWhileInCatalogue": true,
+        "nativeProfileReload": {
+          "beforePlayer": {
+            "x": 243.77249999999984,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "afterPlayer": {
+            "x": 243.77249999999984,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "room": "R01",
+          "objectives": []
+        },
+        "desktopCards": 3,
+        "mobileCards": 3,
+        "mobileViewport": 390,
+        "pageErrors": [],
+        "resourceErrors": [],
+        "reportSha256": "431a204710ac8046514ee2e690f849ee41b8e04fe5e6701f3ef5f30096ff58eb",
+        "captures": [
+          {
+            "file": "siberian-catalogue-desktop.png",
+            "sha256": "da6e1650a77e3834105d2726a363f699d30c525799c0cbb069a97a8c29855792"
+          },
+          {
+            "file": "rashidi-catalogue-desktop.png",
+            "sha256": "22485b5e1fed3261563c5454bfc8eb8d9188ce03c988fe34889ce12c7d172501"
+          },
+          {
+            "file": "atom-catalogue-desktop.png",
+            "sha256": "35d5c289f30af6b1a28c921699bb75b8279997e8c710f8de0df9fee75615578e"
+          },
+          {
+            "file": "siberian-catalogue-mobile.png",
+            "sha256": "ff4fb3a19b1c1d5e34bbacf537080240e238ebe52daeb76132bd59c615965075"
+          },
+          {
+            "file": "rashidi-catalogue-mobile.png",
+            "sha256": "3896ee05364d63312a704d14e91700a092ba93b4598c804350796ab8f5d9b4a9"
+          },
+          {
+            "file": "atom-catalogue-mobile.png",
+            "sha256": "70225cca22f92843f0dde95ae3c988ad4b2aac598c3b555c1e26e8983780af4f"
+          }
+        ],
+        "scope": "Normal derivative route, actual title/pause References and Silhouettes UI, keyboard movement, export, reload and Continue. No actor/save fixture injected; no full campaign, host roundtrip or portable file:// claim."
+      },
+      "worldNPCAdded": 0,
+      "screenExact": false,
+      "remainingHumanPNGCount": 10,
+      "build": {
+        "files": 49,
+        "modules": 23,
+        "images": 24
+      },
+      "visualReview": {
+        "local": "All three generated originals and their primary FX portraits inspected; all six native desktop/mobile cards read. Captures retained for independent review.",
+        "limits": [
+          "Portraits prove faces and upper costume only; trousers, footwear, side pose, obscured details and opposite side are adaptations.",
+          "No facial likeness or costume is certified 1:1.",
+          "Original faint alpha edge halo preserved; no image retouch.",
+          "Siberian scan is a console consumer, not a human body. Rashidi and Atom have no campaign talk consumer."
+        ]
+      },
+      "sourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "ead0f596028f37b0880537ebd29df7684350f6cea4a81c8dcdd943b188203714",
+        "modules/alien-earth/v12/src/alien-earth-ui.js": "8edcc70e8b181dd3eeb7378f835db1e6d04d37facaf29e0ad55d0f2f65fb659f",
+        "modules/alien-earth/v12/tests/raster-v12.test.mjs": "590ac83ca5100525cbe7f4cce7e8d50067cbda29a5c9a4dc1f4b3d005a732690"
+      }
     }
   },
   "history": [
@@ -1362,10 +1610,17 @@
       "newImages": 3,
       "historicalEvidenceTransferred": false,
       "scope": "Native catalogue-only silhouettes; prior 18-image evidence retains its recorded source."
+    },
+    {
+      "checkpoint": "FX portrait catalogue continuation from 84962a3a",
+      "generatedImagesBefore": 21,
+      "newImages": 3,
+      "historicalEvidenceTransferred": false,
+      "scope": "Siberian, Rashidi and Atom catalogue-only adaptations. Siberian scan remains a console; no campaign actors added."
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "Current21-image native catalogue checked through title and pause in an isolated browser. No new whole-campaign, native-host-return or file:// portable acceptance is transferred.",
+  "finalBrowserValidationScope": "Current24-image native catalogue: 7 scoped browser checks passed, including a real profile reload; no current full campaign, native host roundtrip or file:// portable closure. Earlier receipts retain their source scope.",
   "runtimeUnchangedSinceValidatedCommit": false,
   "continuationBaseCommit": "9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4"
 }

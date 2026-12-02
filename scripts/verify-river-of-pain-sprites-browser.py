@@ -129,7 +129,7 @@ COMPOSITION = r"""() => {
         if(resident&&a.accessory)renderer.resident({...body,wait:1,alarm:0},resident,renderer.fidelitySim);
         else renderer.person(body,resident?'anne':id,Boolean(ROP_DATA.characters[id]));
       }else if(a.category==='creature'){
-        renderer.creature({...body,id:'presentation-'+id,kind:id,hp:72,state:'patrol'});
+        renderer.creature({...body,id:'presentation-'+id,kind:id,hp:a.state==='dead'?0:72,state:a.state==='dead'?'dead':'patrol'});
       }else if(a.category==='prop'){
         // Keep the actual room/id contract, and select a decorative instance.
         // The first instance of a kind can be physical cover; this fixture
@@ -442,6 +442,73 @@ def main():
                 frame.wait_for_function("!ROP_APP.simulation.s.player.crouch && __ropPoseObservation.asset==='newt-idle-right'")
                 check("Native standing restores Newt's own unarmed idle",True)
                 frame.evaluate("__ropStopPoseObservation()")
+            if any(a["id"] == "adult-dead-right" for a in assets):
+                report["creatureFixtures"]=[]
+                for kind in ["adult","facehugger"]:
+                    # Declared living encounter, using the native body values.
+                    # No HP, kill, acid or completion is injected after import.
+                    prepared=frame.evaluate("""kind=>{
+                      const s=ROP_CORE.createState('story','classic');
+                      const sim=new ROP_CORE.Simulation(s),w=sim.ensureRoom();
+                      w.enemies.push({id:'declared-'+kind,kind,x:560,z:.7,hp:kind==='adult'?72:24,
+                        state:'patrol',facing:-1,notice:0,cooldown:0,windup:0,repath:0,timer:0,path:[],origin:{x:560,z:.7}});
+                      return sim.save();
+                    }""",kind)
+                    fixture_file=output / ("declared-living-"+kind+"-fixture.json")
+                    fixture_file.write_text(prepared,encoding="utf-8")
+                    report["creatureFixtures"].append({"kind":kind,"file":fixture_file.name,
+                        "preparation":"validated native living encounter","outcomeInjected":False})
+                    frame.locator("#import-file").set_input_files(str(fixture_file))
+                    frame.get_by_role("button",name="CHARGER",exact=True).click()
+                    frame.get_by_role("button",name="REPRENDRE LE PARCOURS",exact=True).click()
+                    frame.evaluate("""()=>{
+                      const renderer=ROP_APP.renderer,creature=renderer.creature,draw=ROP_SPRITES.draw;
+                      let current=null;globalThis.__ropCreatureObservation={};
+                      renderer.creature=function(enemy){const previous=current;current=enemy.id;
+                        __ropCreatureObservation[current]=null;try{return creature.call(this,enemy);}finally{current=previous;}};
+                      ROP_SPRITES.draw=function(ctx,entry,placement){const result=draw.call(this,ctx,entry,placement);
+                        if(result&&current&&ctx===renderer.ctx)__ropCreatureObservation[current]=entry.asset.id;return result;};
+                      globalThis.__ropStopCreatureObservation=()=>{renderer.creature=creature;ROP_SPRITES.draw=draw;};
+                    }""")
+                    frame.locator("#scene").focus();page.keyboard.press("Escape")
+                    frame.wait_for_function("ROP_APP.modal==='pause'")
+                    frame.wait_for_function("kind=>__ropCreatureObservation['declared-'+kind]===kind+'-idle-right'",arg=kind)
+                    check("Native paused living creature reaches its idle PNG: "+kind,
+                        frame.evaluate("kind=>ROP_APP.simulation.ensureRoom().enemies.find(e=>e.id==='declared-'+kind).hp>0",kind))
+                    frame.get_by_role("button",name="REPRENDRE",exact=True).click()
+                    frame.locator("#scene").focus();page.keyboard.down("KeyF")
+                    try:
+                        frame.wait_for_function("kind=>ROP_APP.simulation.ensureRoom().enemies.find(e=>e.id==='declared-'+kind)?.hp===0",arg=kind)
+                    finally:
+                        page.keyboard.up("KeyF")
+                    frame.wait_for_function("kind=>__ropCreatureObservation['declared-'+kind]===kind+'-dead-right'",arg=kind)
+                    frame.locator("#scene").focus();page.keyboard.press("Escape")
+                    frame.wait_for_function("ROP_APP.modal==='pause'")
+                    corpse=frame.evaluate("kind=>{const s=ROP_APP.simulation.s,w=ROP_APP.simulation.ensureRoom();return {enemy:w.enemies.find(e=>e.id==='declared-'+kind),acid:w.acid,kills:s.stats.kills,shots:s.stats.shots,ammo:s.player.ammo};}",kind)
+                    check("Native F fire produces one corpse and native acid: "+kind,
+                        corpse["enemy"]["hp"]==0 and corpse["enemy"]["state"]=="dead"
+                        and corpse["kills"]==1 and len(corpse["acid"])==1 and corpse["acid"][0]["ttl"]>0
+                        and corpse["ammo"]+corpse["shots"]==30)
+                    with page.expect_download() as downloaded:
+                        frame.get_by_role("button",name="EXPORTER",exact=True).click()
+                    corpse_file=output / ("native-"+kind+"-corpse-export.json")
+                    downloaded.value.save_as(str(corpse_file))
+                    frame.locator("#import-file").set_input_files(str(corpse_file))
+                    frame.get_by_role("button",name="CHARGER",exact=True).click()
+                    restored=frame.evaluate("kind=>{const s=ROP_APP.simulation.s,w=ROP_APP.simulation.ensureRoom();return {enemy:w.enemies.find(e=>e.id==='declared-'+kind),acid:w.acid,kills:s.stats.kills,shots:s.stats.shots,ammo:s.player.ammo};}",kind)
+                    # The frozen v0.9 validator always clears the transient
+                    # navigation cache (e.path=[]), including dead actors.
+                    # Every other field, acid TTL and earned counter is exact.
+                    expected_corpse=json.loads(json.dumps(corpse))
+                    expected_corpse["enemy"]["path"]=[]
+                    report["creatureFixtures"][-1]["saveNormalization"]={"field":"enemy.path",
+                        "before":corpse["enemy"].get("path"),"after":restored["enemy"].get("path"),
+                        "owner":"v0.9 core.validateState"}
+                    check("Ordinary save import preserves corpse, acid and earned counters: "+kind,restored==expected_corpse)
+                    frame.get_by_role("button",name="REPRENDRE LE PARCOURS",exact=True).click()
+                    frame.wait_for_function("kind=>__ropCreatureObservation['declared-'+kind]===kind+'-dead-right'",arg=kind)
+                    screenshot("06-native-"+kind+"-corpse.png")
+                    frame.evaluate("__ropStopCreatureObservation()")
             if not args.file_only:
                 frame.locator("#scene").focus()
                 page.keyboard.press("F6")

@@ -116,7 +116,10 @@
           && asset.targetIds.every(id => Object.hasOwn(residentAccessories, id)
             && residentAccessories[id] === asset.accessory),
         'accessory must match the native tool of each targeted idle, unarmed resident.');
-      requireValue(asset.state === 'normal', 'only explicitly supported normal-state images are admitted in v1.');
+      requireValue(asset.state === 'normal' || asset.state === 'dead'
+        && asset.category === 'creature' && asset.pose === 'idle'
+        && asset.targetIds.every(id => ['adult', 'facehugger'].includes(id)),
+      'only normal images or explicit native creature dead states are admitted.');
       requireValue(record(asset.fidelity) && typeof asset.fidelity.status === 'string'
         && asset.fidelity.status.length > 0 && asset.fidelity.status.length <= 120
         && typeof asset.fidelity.note === 'string' && asset.fidelity.note.length <= 2400,

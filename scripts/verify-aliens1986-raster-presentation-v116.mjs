@@ -171,10 +171,10 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   const presentationOnly=new Set(['preview/renderer.mjs','preview/app.mjs','src/fidelity-v114.mjs']);
   for(const [key,entry] of Object.entries(before))if(!presentationOnly.has(key))assert.deepEqual(after[key],entry,'Unrelated V114 module changed: '+key);
   assert.match(first.html,/<meta name="aliens-raster-version" content="116">/);
-  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="125">/);
-  assert.match(first.html,/<meta name="aliens-raster-asset-version" content="124">/);
-  assert.equal(first.assetRevision,124);assert.equal(first.presentationExtensionRevision,125);
-  assert.equal(first.assets.length,169);
+  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="126">/);
+  assert.match(first.html,/<meta name="aliens-raster-asset-version" content="126">/);
+  assert.equal(first.assetRevision,126);assert.equal(first.presentationExtensionRevision,126);
+  assert.equal(first.assets.length,170);
   assert.equal(after['preview/renderer.mjs'].deps['../v118/raster-props-v118.mjs'],'v118/raster-props-v118.mjs');
   assert.deepEqual(after['v118/raster-props-v118.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
   const rendererSource=after['preview/renderer.mjs'].source;
@@ -189,7 +189,16 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   assert.equal(after['preview/renderer.mjs'].deps['../v121/raster-furniture-v121.mjs'],'v121/raster-furniture-v121.mjs');
   assert.deepEqual(after['v121/raster-furniture-v121.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
   for(const sourcePath of ['v116/sprite-loader-v116.mjs','v116/raster-renderer-v116.mjs','v118/raster-props-v118.mjs','v119/raster-furniture-v119.mjs','v120/raster-furniture-v120.mjs','v121/raster-furniture-v121.mjs','v122/raster-atlas-v122.mjs','v124/raster-states-v124.mjs']) {
-    assert.equal(after[sourcePath].sha256,hash(await readFile(resolve(root,'modules/aliens-1986/'+sourcePath))));
+    const original=await readFile(resolve(root,'modules/aliens-1986/'+sourcePath),'utf8');
+    let expected=original;
+    if(sourcePath==='v116/raster-renderer-v116.mjs') {
+      const needle='  const id=humanAssetIdV116(store,actor,world,renderer.session,{moving});';
+      assert.equal(original.split(needle).length,2,'The exact historical selector anchor must occur once.');
+      assert.equal(hash(original),'77d7315bbc4adb6ddb01c4493fc45daaed8beb73ba68efc3d1f88373a7d28170');
+      expected=original.replace(needle,'  const id=renderer.rasterHumanAssetIdV126?.(actor,world,store,{moving})||humanAssetIdV116(store,actor,world,renderer.session,{moving});');
+      assert.equal(after[sourcePath].source,expected,'Only the explicit optional V126 selector changes in the derived copy.');
+    }
+    assert.equal(after[sourcePath].sha256,hash(expected));
   }
   assert.equal(after['preview/app.mjs'].deps['../v122/raster-atlas-v122.mjs'],'v122/raster-atlas-v122.mjs');
   assert.deepEqual(after['v122/raster-atlas-v122.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});

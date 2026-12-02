@@ -17,6 +17,7 @@ export const BIOFORGE_MAX_TOTAL_V87 = 48;
 export const BIOFORGE_MIX_SCHEMA_V87 = 1;
 export const BIOFORGE_HISTORY_LIMIT_V80 = 64;
 export const BIOFORGE_RECORD_LIMIT_V80 = 1_000_000;
+export const BIOFORGE_EXIT_DECON_SECONDS_V188 = 2.4;
 
 export const BIOFORGE_PHASES_V80 = Object.freeze([
   'configuration',
@@ -300,6 +301,25 @@ export function createBioforgeV80() {
 
 export const createBioforgeRootV80 = createBioforgeV80;
 
+// Optional V188 return checkpoint. Invalid or foreign data cannot unlock an exit;
+// older V80/V81 saves still load with a fresh decontamination cycle.
+export function sanitizeBioforgeEgressV188(raw) {
+  if (!isRecord(raw) || raw.schema !== 188 || typeof raw.sessionId !== 'string'
+    || !raw.sessionId || raw.sessionId.length > 120 || typeof raw.done !== 'boolean'
+    || !Number.isFinite(raw.purgeAnimation) || raw.purgeAnimation < 0 || raw.purgeAnimation > 1.6
+    || Object.keys(raw).some(key => !['schema', 'sessionId', 'done', 'purgeAnimation', 'decon'].includes(key))) return null;
+  const decon = raw.decon;
+  if (!isRecord(decon) || decon.schema !== 188 || typeof decon.active !== 'boolean' || typeof decon.complete !== 'boolean'
+    || !Number.isFinite(decon.clock) || decon.clock < 0 || decon.clock > BIOFORGE_EXIT_DECON_SECONDS_V188
+    || !Number.isInteger(decon.interrupted) || decon.interrupted < 0 || decon.interrupted > BIOFORGE_RECORD_LIMIT_V80
+    || Object.keys(decon).some(key => !['schema', 'active', 'clock', 'complete', 'interrupted'].includes(key))
+    || (decon.complete ? decon.active || decon.clock !== BIOFORGE_EXIT_DECON_SECONDS_V188
+      : decon.clock >= BIOFORGE_EXIT_DECON_SECONDS_V188 || !decon.active && decon.clock !== 0)
+    || raw.done && !decon.complete) return null;
+  return { schema: 188, sessionId: raw.sessionId, done: raw.done, purgeAnimation: raw.purgeAnimation,
+    decon: { schema: 188, active: decon.active, clock: decon.clock, complete: decon.complete, interrupted: decon.interrupted } };
+}
+
 export function sanitizeBioforgeRuntimeV81(raw) {
   if (!isRecord(raw) || !isRecord(raw.player)) return null;
   const x = Number(raw.player.x);
@@ -308,6 +328,7 @@ export function sanitizeBioforgeRuntimeV81(raw) {
   const phaseClock = Number(raw.phaseClock);
   const physical = raw.physicalV87 !== undefined ? sanitizeBioforgePhysicalV87(raw.physicalV87) : null;
   const tactics = raw.enemyTacticsV132 !== undefined ? sanitizeBioforgeTacticsV132(raw.enemyTacticsV132,physical) : null;
+  const egress = sanitizeBioforgeEgressV188(raw.egressV188);
   return {
     schema: 81,
     player: {
@@ -319,9 +340,10 @@ export function sanitizeBioforgeRuntimeV81(raw) {
     },
     seed: Number.isFinite(seed) ? seed : 80,
     phaseClock: Number.isFinite(phaseClock) ? Math.max(0, phaseClock) : 0,
-    transferStage: integer(raw.transferStage, 0, 0, 3),
+    transferStage: integer(raw.transferStage, 0, 0, 4),
     ...(raw.physicalV87 !== undefined ? { physicalV87: physical } : {}),
     ...(raw.enemyTacticsV132 !== undefined ? { enemyTacticsV132: tactics } : {}),
+    ...(egress ? { egressV188: egress } : {}),
     ...((raw.physicalInvalidV87 === true || (raw.physicalV87 !== undefined && !physical)
       || raw.enemyTacticsV132 !== undefined && !tactics)
       ? { physicalInvalidV87: true } : {})
@@ -611,6 +633,11 @@ export function sanitizeBioforgeV80(raw) {
   );
   safe.lastSessionId = optionalText(raw.lastSessionId, 120);
   safe.runtimeV81 = sanitizeBioforgeRuntimeV81(raw.runtimeV81);
+  const egress = safe.runtimeV81?.egressV188, physical = safe.runtimeV81?.physicalV87;
+  // Authored V80 containment threshold (1260 + 40) and final crossing (2820 + 40 - 4).
+  if (egress && (activeSession?.phase !== 'return' || egress.sessionId !== activeSession.id
+    || !physical || physical.enemies.length || physical.player.x < 1300
+    || (egress.done && physical.player.x + physical.player.w < 2856))) delete safe.runtimeV81.egressV188;
   safe.recovery = {
     purgeRequired: Boolean(raw.recovery?.purgeRequired),
     reason: optionalText(raw.recovery?.reason, 160)

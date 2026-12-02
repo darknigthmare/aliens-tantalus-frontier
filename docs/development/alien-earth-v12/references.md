@@ -56,3 +56,16 @@ Les trois portraits ont été consultés sur la [galerie officielle FX](https://
 | d23-group-reference.jpg | `2e997e5ab8858db761f846f01e3fb473175021bbc92ef1ad9c6f9987d6f923c6` | Groupe : dos, détail des bottes et parties masquées non établis. |
 
 Le PNG Wendy déjà présent donne uniquement la famille de rendu. Les sources photographiques ne sont pas redistribuées. Les trois PNG générés conservent leurs octets et leur alpha d’origine ; un halo subtil peut rester visible sur les fonds clairs. Les détails occultés, poches de cuisse, bottes, coutures et vue opposée ne sont pas certifiés ; les visages sont des adaptations, pas une ressemblance 1:1 acquise.
+
+
+## Troisième lot du 2 décembre — portraits de Siberian, Rashidi et Atom
+
+Les portraits individuels ont été récupérés sur la [galerie officielle FX](https://www.fxnetworks.com/shows/alien-earth/characters), puis rapprochés des fiches de [Diêm Camille / Siberian](https://www.fxnetworks.com/shows/alien-earth/characters/diem-camille-siberian), [Moe Bar-El / Rashidi](https://www.fxnetworks.com/shows/alien-earth/characters/moe-bar-el-rashidi) et [Adrian Edmondson / Atom Eins](https://www.fxnetworks.com/shows/alien-earth/characters/adrian-edmondson-atom-eins). Les visages et parties supérieures sont documentés, pas des tenues métriques complètes.
+
+| Référence descriptive | SHA-256 des octets consultés | Apparence documentée |
+| --- | --- | --- |
+| siberian-reference.jpg | `c5c9b313d8459b307c1ac2d15ae725f838aca584cdaeb0613f6b4b314c9c3eeb` | Tresses bordeaux/magenta, casque à microphone, veste bleu-gris et sangles visibles. |
+| atom-reference.jpg | `3026213fff4ae7425dabc03d474ea1046bf3fa74ecc8befb9dac6d763e4e5738` | Crâne chauve, visage rasé, veste marine, chemise blanche et cravate sombre. |
+| rashidi-reference.jpg | `2f56f974714ce0cf473bce0bb18734e17d866cc012af7b2cd7808a3bec797174` | Cheveux sombres ondulés, barbe courte, petite boucle argentée, chaîne et débardeur gris. |
+
+Le PNG Morrow existant fournit uniquement le style de rendu. Bas des vêtements, pantalons, chaussures, détails masqués, pose de profil et côté opposé sont adaptés ; les portraits ne prouvent pas ces parties. Aucune variante armée, action ou ressemblance 1:1 n’est certifiée. Les photographies restent hors du dépôt ; les trois originaux générés sont conservés sans retouche, y compris un éventuel faible halo natif sur fond clair.

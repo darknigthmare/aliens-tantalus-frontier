@@ -256,6 +256,42 @@
       ],
       "status": "generated-original-integrated-native-catalogue-only",
       "screenExact": false
+    },
+    {
+      "id": "siberian-idle",
+      "date": "2026-12-02",
+      "pass": "FX portrait continuation after 84962a3a",
+      "prompt": "Create exactly ONE isolated full-body 2D game catalogue character sprite of Siberian (Diêm Camille) from Alien: Earth, based on the FIRST official FX portrait for her identity and visible clothing. Preserve the adult Black woman's dark brown skin, strong expressive face, vivid burgundy-magenta long braids swept across one side and tied back with several braids falling in front, and the black communications headset with a slim cheek microphone shown in the portrait. Preserve her blue-grey/grey-green rescue utility jacket and the black webbing shoulder straps actually visible in the portrait; no added armour plates, firearm, holster, knife, helmet or invented equipment. Standing calmly in three-quarter side view facing RIGHT, both empty hands lowered naturally, feet on the same baseline. The official portrait does not show lower body: complete unobtrusively with plain muted charcoal straight work trousers and simple dark work boots; these are restrained adaptations and are not documented costume. Small unreadable patches must remain unobtrusive without invented lettering or symbols. The SECOND reference gives ONLY existing game rendering style and full-height framing, not its male identity, haircut, skin, costume or gear. Detailed cinematic hand-painted realistic 2D art in the existing game sprite family; neutral soft lighting, no blue portrait-light cast. Whole hair, microphone, fingertips and boots visible, clean generous alpha-transparent margins. True transparent background, alpha zero outside the figure, no backdrop, floor, cast shadow, halo, glow, atmosphere, text, label, collage, frames or extra pose. Exactly one unarmed adult woman.",
+      "refs": [
+        "siberian-reference.jpg",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "screenExact": false
+    },
+    {
+      "id": "rashidi-idle",
+      "date": "2026-12-02",
+      "pass": "FX portrait continuation after 84962a3a",
+      "prompt": "Create exactly ONE isolated full-body 2D game catalogue character sprite of Rashidi (Moe Bar-El) from Alien: Earth based on the FIRST official FX portrait. Preserve the adult man's warm olive complexion, thick dark wavy swept hair, heavy brows, deep-set eyes, strong nose and jaw, subtle close dark beard stubble, small silver hoop earring on the ear shown in the portrait and thin silver necklace. Match the light grey ribbed sleeveless vest/tank top actually visible in that reference. Do NOT replace it with a rescue uniform, jacket or armour. Standing at quiet idle, three-quarter side view facing RIGHT, both hands empty and lowered naturally, feet grounded on the same baseline. The portrait does not show trousers and footwear: complete unobtrusively with plain muted dark grey straight work trousers and simple charcoal work boots, explicitly restrained adaptations without invented logos, gear or jewellery. No weapon, holster, belt accessories, tools, scars or helmet. The SECOND reference is ONLY for the existing game's full-height framing and detailed realistic hand-painted 2D rendering style, never its clothes or face. Neutral soft lighting and restrained natural palette without the portrait's teal cast. Whole hair, necklace, all fingers and shoes fully visible with generous alpha-transparent margins. Native transparent background with alpha zero outside person, no backdrop, floor, cast shadow, haze, glow, halo, text, caption, collage, frames, other figure or extra pose. Exactly one unarmed adult man.",
+      "refs": [
+        "rashidi-reference.jpg",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "screenExact": false
+    },
+    {
+      "id": "atom-idle",
+      "date": "2026-12-02",
+      "pass": "FX portrait continuation after 84962a3a",
+      "prompt": "Create exactly ONE isolated full-body 2D game catalogue character sprite of Atom Eins (Adrian Edmondson) from Alien: Earth, based on the FIRST official FX portrait. Preserve his older pale face, fully bald head, clean-shaven cheeks and chin, deep forehead lines, heavy attentive brows, distinctive ears and sober expression. Preserve the dark navy formal business jacket, crisp white collared shirt and very dark tie with subtle tiny dots seen in that portrait. No beard, grey hair, glasses, corporate badge or invented emblem. Quiet upright standing three-quarter side view facing RIGHT, arms lowered naturally with both empty hands relaxed, both feet on the same baseline. The portrait does not show the lower jacket/trousers/shoes: complete unobtrusively with a plain matching navy suit lower section and simple black formal shoes, restrained adaptations, no decorative futurist details. The SECOND reference gives ONLY detailed realistic hand-painted game art style and full-height idle framing, NOT its face, hair or light utility costume. Neutral soft lighting, natural pale skin, no deep blue portrait-light cast. Entire bald head, all fingers, tie and both shoes fully visible with generous transparent margins. Native transparent background alpha zero outside the person, no environment, backdrop, floor or cast shadow, haze, halo, glow, text, label, frame, collage, additional character or pose. Exactly one unarmed older adult man.",
+      "refs": [
+        "atom-reference.jpg",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "screenExact": false
     }
   ]
 }

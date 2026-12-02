@@ -1,3 +1,4 @@
+import { PLAYER_COSTUME_PART_ASSETS_V182 } from '../src/player-costume-parts-v182.js';
 import { PLAYER_COSTUME_PART_ASSETS_V181 } from '../src/player-costume-parts-v181.js';
 import { PLAYER_COSTUME_PART_ASSETS_V180 } from '../src/player-costume-parts-v180.js';
 import assert from 'node:assert/strict';
@@ -24,7 +25,7 @@ import { resolvePlayerLocomotionRigV129 } from '../src/player-locomotion-rig-v12
 const repository=fileURLToPath(new URL('../',import.meta.url));
 const assets=[...PLAYER_BODY_RIG_ASSETS_V125,...PLAYER_MODULAR_RIG_ASSETS_V126,
   ...PLAYER_TRANSIT_RIG_ASSETS_V128,...PLAYER_COLONIAL_RIG_ASSETS_V129,...PLAYER_COLONIAL_RIG_ASSETS_V141,
-  ...PLAYER_COSTUME_PART_ASSETS_V165, ...PLAYER_COSTUME_PART_ASSETS_V180, ...PLAYER_COSTUME_PART_ASSETS_V181];
+  ...PLAYER_COSTUME_PART_ASSETS_V165, ...PLAYER_COSTUME_PART_ASSETS_V180, ...PLAYER_COSTUME_PART_ASSETS_V181, ...PLAYER_COSTUME_PART_ASSETS_V182];
 const clothingLegDefinitions={...PLAYER_COLONIAL_LEG_DEFINITIONS_V129,...PLAYER_COSTUME_LEG_DEFINITIONS_V165};
 const images=new Map(assets.map(a=>[a.imageKey,{complete:true,naturalWidth:a.sourceWidth,naturalHeight:a.sourceHeight,src:a.path}]));
 const actor=patch=>({x:100,y:200,w:42,h:92,alive:true,grounded:true,facing:1,vx:0,vy:0,

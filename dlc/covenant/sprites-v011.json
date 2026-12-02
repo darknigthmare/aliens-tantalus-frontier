@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.20.0",
+  "release": "0.21.0",
   "sourceModuleVersion": "0.10.0",
   "verified1to1": false,
   "assets": [
@@ -3339,6 +3339,262 @@
       "instances": [
         "landercockpit-f10-0"
       ]
+    },
+    {
+      "id": "faris-walk-01",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1801547,
+      "sha256": "4c1e46dd8f2ad5075ec60436509ae3de166f99fb632a31ca822ba8a7b26319ea",
+      "alphaBounds": [
+        104,
+        30,
+        885,
+        1510
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        511.5,
+        1510
+      ],
+      "logicalHeight": 121.75320296695887,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-02",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1726346,
+      "sha256": "48c5da24066c2692da46ceceea5d7f83d67dbae51905fee4e039ff9b1dd0032b",
+      "alphaBounds": [
+        153,
+        21,
+        835,
+        1502
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        651.0,
+        1502
+      ],
+      "logicalHeight": 121.83546864463923,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-03",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1649838,
+      "sha256": "af6849853aa05465ed335814b481e89e6a2f47d7e1445a27830d8e1b4c4056cc",
+      "alphaBounds": [
+        211,
+        26,
+        803,
+        1487
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        554.0,
+        1487
+      ],
+      "logicalHeight": 120.19015509103168,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-04",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1733966,
+      "sha256": "854eead830e02029f963204830bdc39dba0c2d5e810dbdf3abd314780506ed6f",
+      "alphaBounds": [
+        129,
+        25,
+        866,
+        1508
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        212.5,
+        1508
+      ],
+      "logicalHeight": 122.0,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-05",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-05.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1775084,
+      "sha256": "032e259179381a4a81e8858cbc422b6d7aee6fd5dfe6b97db329a848a25ca743",
+      "alphaBounds": [
+        88,
+        26,
+        915,
+        1502
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        494.5,
+        1502
+      ],
+      "logicalHeight": 121.42414025623735,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-06",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1757383,
+      "sha256": "3dbff1fefb844cc3eab4576e52de110e0331d78f69b76320f5a6eac66ee8c7a3",
+      "alphaBounds": [
+        85,
+        27,
+        874,
+        1489
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        514.0,
+        1489
+      ],
+      "logicalHeight": 120.27242076871207,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-07",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1591589,
+      "sha256": "a6140d99af7892dc6b302da7b118353ff1875c01359c8e0b0c233c42271149a8",
+      "alphaBounds": [
+        194,
+        29,
+        812,
+        1492
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        538.5,
+        1492
+      ],
+      "logicalHeight": 120.35468644639245,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-08",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1706140,
+      "sha256": "f46b7c83872564e320cb3e136941764d4a8b1635923d13cf605e812c1cd7fd55",
+      "alphaBounds": [
+        143,
+        28,
+        795,
+        1476
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        245.0,
+        1476
+      ],
+      "logicalHeight": 119.12070128118678,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
     }
   ],
   "cycles": [
@@ -3495,6 +3751,27 @@
         "oram-walk-06",
         "oram-walk-07",
         "oram-walk-08"
+      ]
+    },
+    {
+      "id": "faris-walk",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "faris-cockpit"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "faris-walk-01",
+        "faris-walk-02",
+        "faris-walk-03",
+        "faris-walk-04",
+        "faris-walk-05",
+        "faris-walk-06",
+        "faris-walk-07",
+        "faris-walk-08"
       ]
     }
   ]

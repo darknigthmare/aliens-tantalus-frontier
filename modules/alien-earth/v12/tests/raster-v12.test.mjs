@@ -445,3 +445,38 @@ test('each Lost Boys reference retains the live vector fallback when its own PNG
     }
   }
 });
+
+test('three FX portrait costumes require their exact catalogue pose and preserve action/error fallbacks',()=>{
+  imageEnvironment('ready');
+  for(const role of ['siberian','rashidi','atom']){
+    const preview=getEarthRasterPreviewPoseV12(role),trace=canvasTrace();
+    assert.equal(preview.cataloguePreview,true);assert.equal(preview.referenceCostume,'fx-'+role);
+    assert.match(preview.referenceNote,/Bas de tenue adapté\./);
+    assert.equal(ASSETS[role+'-idle'].catalogueOnly,true);assert.equal(ASSETS[role+'-idle'].costumeSource,'fx-portrait');
+    drawReferenceHumanV11(trace.c,120,240,role,preview);
+    assert.deepEqual(trace.images().map(call=>call.args[0].id),[role+'-idle']);assert.equal(trace.depth(),0);
+    for(let chapter=0;chapter<8;chapter++)assert.equal(selectEarthRasterHumanV12(role,{chapter,weapon:'none'}),null);
+    for(const change of [{moving:true},{acting:true},{crouching:true},{carrying:true},{lowPassage:true},{weapon:'mcsx'},{initial:true},{raster:false},{cataloguePreview:false},{referenceCostume:'unknown'}])assert.equal(selectEarthRasterHumanV12(role,{...preview,...change}),null,role+' '+JSON.stringify(change));
+    preview.referenceCostume='forged';assert.equal(getEarthRasterPreviewPoseV12(role).referenceCostume,'fx-'+role);
+  }
+  for(const mode of ['error','wrong-size']){
+    imageEnvironment(mode);
+    for(const role of ['siberian','rashidi','atom']){
+      const trace=canvasTrace();drawReferenceHumanV11(trace.c,120,240,role,getEarthRasterPreviewPoseV12(role));
+      assert.equal(trace.images().length,0);assert.ok(trace.calls.some(call=>call.name==='roundRect'));assert.equal(trace.depth(),0);
+    }
+  }
+});
+
+test('Siberian naming an R06 scan never turns that native console into an invented human actor',()=>{
+  imageEnvironment('ready');
+  const state=newState();state.chapter=1;state.room='R06';state.visited=['R06'];
+  state.completed=EARTH_DATA.chapters[0].goals.slice();state.player.x=1400;state.player.z=125;
+  const engine=new EarthEngine(state),trace=canvasTrace(),renderer=rendererFor(trace),props=[];
+  const original=renderer.prop.bind(renderer);renderer.prop=(prop,host)=>{props.push(prop);return original(prop,host);};
+  const before=JSON.stringify(engine.state);renderer.draw(engine,0);
+  assert.equal(engine.room.task.kind,'scan');assert.equal(engine.room.task.speaker,'Siberian');
+  assert.ok(props.some(prop=>prop.type==='console'&&prop.x===engine.room.task.x-48&&prop.w===96&&prop.h===98));
+  assert.equal(trace.images().filter(call=>['siberian-idle','rashidi-idle','atom-idle'].includes(call.args[0].id)).length,0);
+  assert.equal(JSON.stringify(engine.state),before);assert.equal(trace.depth(),0);
+});

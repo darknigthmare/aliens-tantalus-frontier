@@ -1,0 +1,230 @@
+{
+  "schema": 189,
+  "date": "2026-12-02",
+  "baselineCommit": "84962a3a",
+  "scope": "Illustrations for all eight native QZ17 dossier pieces; no evidence acquisition, count, outcome or save changes.",
+  "nativePieceCount": 8,
+  "visualSourceCount": 9,
+  "preservedV188Originals": 3,
+  "newOriginals": 2,
+  "reusedSources": 4,
+  "verified1to1": false,
+  "historicalProvenance": "docs/development/QZ17_DOSSIER_ILLUSTRATIONS_20261202.json",
+  "assets": [
+    {
+      "id": "priority-1843",
+      "path": "/assets/story/qz17-v188/priority-1843.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2656950,
+      "sha256": "e7c1c5afce09c26ff9717d0127106949a87bf689899d328b67111e1040bdb3e6",
+      "production": "preserved-v188-original",
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "id": "bishop-directive",
+      "path": "/assets/story/qz17-v188/bishop-directive.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2565338,
+      "sha256": "f6488f25f05c1f844cd6782d1e0b92b182f5fa20941de75a6a42c62bc90e6f34",
+      "production": "preserved-v188-original",
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "id": "depot-cradles",
+      "path": "/assets/story/qz17-v188/depot-cradles.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2703685,
+      "sha256": "c09c4badab27edc07886bfcbab147397747a5c0267361da8963a37d394dfc3ce",
+      "production": "preserved-v188-original",
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "id": "pda-email",
+      "path": "/assets/story/qz17-v189/pda-email.png",
+      "sourceFilename": "exec-331b6d1e-6580-47ee-91f1-fd5879473230.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2748622,
+      "sha256": "b5ddd6d74ebac0d74d11f26c73276d3ac1d86320862c381205685068db44464d",
+      "sourcePixelsChanged": false,
+      "verified1to1": false,
+      "production": "new-original-v189",
+      "generation": {
+        "transparent_background": false,
+        "prompt": "Edit the supplied game object atlas into ONE finished landscape evidence still-life illustration, aspect3:2. Retain ONLY its TOP LEFT cracked green-screen handheld PDA and TOP RIGHT olive clamshell amber-screen keyboard terminal. Preserve those two documented designs closely: rugged worn olive housings, screws, side ribs, physical controls; the PDA has cracked green glass and a short antenna, the clamshell has a squat amber screen and chunky keyboard. Remove the bottom-row objects entirely: NO black box, NO seal, NO other clue. Arrange the two retained devices side by side on one scuffed industrial loading desk under an amber practical worklight, photographed/painted realistically in a retro-industrial1980s science-fiction game style. Opaque full-bleed background, restrained grey/olive palette, subtle grain. The two screens show non-readable short green/amber data bars, no legible letters, numbers, dates, times, signatures, names, logos or watermarks. No person or reflection, no cargo contents. This is an original project reconstruction of the acquired QZ17 PDA/email contradiction; exact evidence wording remains native interface text, so do not invent any readable document. Show both COMPLETE devices and all their controls centrally, no cropped corners.",
+        "referenceProjectFiles": [
+          "assets/openai/sprites/normalized/props/qz17-narrative-collectables-atlas-v68.png"
+        ]
+      }
+    },
+    {
+      "id": "written-order",
+      "path": "/assets/story/qz17-v189/written-order.png",
+      "sourceFilename": "exec-d85a5f6d-35b2-417c-a350-8a2802d1342b.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2449377,
+      "sha256": "772388bac8db13816b801feb76426706e01b40f9438ace80d4ac473522ff529f",
+      "sourcePixelsChanged": false,
+      "verified1to1": false,
+      "production": "new-original-v189",
+      "generation": {
+        "transparent_background": false,
+        "prompt": "Create one original finished landscape3:2 cinematic still-life illustration for the retro-industrial game ALIENS:TANTALUS FRONTIER, matching grounded1980s practical science-fiction production materials. The acquired evidence is a written recovery-team order photographed on an officer's rugged electronic tablet. Show a single landscape-oriented thick olive-grey military data slate with a dark-green luminous screen, physical side buttons, screws and a protective bezel, lying on a closed dark industrial equipment case. Its screen contains orderly NON-READABLE pale-green rows and one amber rectangular header; absolutely no legible letters, numbers, dates, article text, signatures, logos, badge numbers or watermarks, because the game supplies authoritative evidence text separately. A small practical amber inspection lamp, light dust and scuffing on the case, shallow industrial background, sharp readable silhouette with the full tablet visible and breathing room. No printed paper orders, no faces or people, no hand, no weapon, no creature, no specimen or hidden cargo. This depicts an original project reconstruction, not a film frame or actual photograph. Do not imply a perpetrator or biological result. Realistic detailed painted production illustration, restrained olive and black palette, opaque full-bleed, no modern touchscreen aesthetic, no holograms or neon cyberpunk."
+      }
+    },
+    {
+      "path": "/assets/content/v188/seal-fragment.png",
+      "width": 1891,
+      "height": 831,
+      "bytes": 2595556,
+      "sha256": "9c6c17a5d5ed0b59705af59ca677a1081c868b03f541b085f3b81fcc5f01e4f5",
+      "id": "seal-fragment",
+      "production": "existing-source-reuse",
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "/assets/biological/v188/qz17-cradle-breached.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2681385,
+      "sha256": "d37303180397ba7e9716974e961ed4596d2f3c9e90c0342c70a74048187db3f6",
+      "id": "opened-cradle",
+      "production": "existing-source-reuse",
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "/assets/content/v188/cassius-core.png",
+      "width": 1983,
+      "height": 793,
+      "bytes": 2030219,
+      "sha256": "c2f0c0594ea2e168a79f9833a89d2194221e0cd58d2d6b7c2a08b1d80c320b91",
+      "id": "cassius-orders",
+      "production": "existing-source-reuse",
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "/assets/colony/v188/tomas-wren.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2083314,
+      "sha256": "2bccd0d73d6b62121b19b8431fbe8f4cdc89d3870f8c6aca503c7cd84e08b568",
+      "id": "wren-testimony",
+      "production": "existing-source-reuse",
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    }
+  ],
+  "bindings": {
+    "pda-email": {
+      "source": "pda-email",
+      "requires": "both native discovered document IDs"
+    },
+    "seal-or-cradle": {
+      "quarantineOnly": "seal-fragment",
+      "maintenanceOnly": "opened-cradle",
+      "bothFlags": "text-only; ambiguous source",
+      "noFlags": "not held"
+    },
+    "priority-1843": {
+      "source": "priority-1843",
+      "owner": "unchanged V188"
+    },
+    "bishop-directive": {
+      "source": "bishop-directive",
+      "owner": "unchanged V188"
+    },
+    "depot-cradles": {
+      "source": "depot-cradles",
+      "owner": "unchanged V188"
+    },
+    "cassius-orders": {
+      "source": "cassius-orders",
+      "consumer": "native canvas 640x280",
+      "framing": "same centered cover crop as ContentGapAssetLoaderV188.draw",
+      "textOwner": "drawContentGapEvidenceV188(cassius-core), paintSurface:false; no additional directives"
+    },
+    "wren-testimony": {
+      "source": "wren-testimony",
+      "scope": "existing Tomas Wren portrait, captioned as witness; does not depict a recovered intact ledger"
+    },
+    "written-order": {
+      "source": "written-order",
+      "scope": "recovery officer electronic tablet; not Vega paper orders"
+    }
+  },
+  "loading": "The dossier consumer creates no image/canvas and requests no source for absent pieces or unopened details. One request per opened detail; text fallback on source-size or image/canvas failure. Other native consumers or caches may already load reused images; only the two V189 originals are globally asserted unrequested before opening.",
+  "authority": "storyDossierV188(save).pieces[].held; labels and forged held objects cannot grant an illustration.",
+  "validation": {
+    "node": {
+      "command": "node --test scripts/verify-story-dossier-v188.mjs scripts/verify-story-dossier-illustrations-v188.mjs scripts/verify-story-dossier-illustrations-v189.mjs",
+      "passed": 19,
+      "failed": 0,
+      "v189Cases": 8,
+      "v188OriginalIllustrationCases": 7,
+      "dossierCases": 4,
+      "evidence": "/workspace/work/qz17-art-pass3/node-tests-final.log"
+    },
+    "nativeBrowser": {
+      "command": "python3 scripts/qa-story-dossier-illustrations-v189.py --base http://127.0.0.1:4190 --output <new-evidence-directory-outside-checkout>",
+      "passed": 21,
+      "failed": 0,
+      "captures": 10,
+      "report": "/workspace/work/qz17-art-pass3/browser-v189-final/report.json",
+      "reportSha256": "847e146254af8e689f6517940d0c8e0ca71bff37e1244f6f86cb9f50fce3ed63",
+      "httpSourceIdentity": {
+        "src/story-dossier-illustrations-v188.js": "0bc552a783427de5fd0d18bb9af5c9d63f654318c1a11c788ed8b873e609304f",
+        "src/story-dossier-illustrations-v189.js": "01ef6c0817315c3bade98754b677a2b86b4753f8cedbd61b64de47c34f30d258"
+      },
+      "pageErrors": 0,
+      "unexpectedResourceErrors": 0,
+      "declaredFailurePaths": [
+        "/assets/content/v188/cassius-core.png",
+        "/assets/story/qz17-v189/written-order.png"
+      ],
+      "nativeReloadPlaySeconds": {
+        "nativePlaySecondsBefore": 0,
+        "nativePlaySecondsAfter": 12
+      }
+    },
+    "limits": [
+      "Acquired pieces, discovered documents, one QZ17 route decision and the prior native restrain-CASSIUS decision are declared imported initial fixtures, not new campaign wins.",
+      "The UI imports two separate valid native route decisions. A fixture containing both flags is normalised from its one recorded decision by existing migration; both-flags ambiguity is tested directly in Node, without changing migration or writing live engine state.",
+      "The existing page-unload handler credits statistics.playSeconds on reload. Dossier evidence, final options, decisions, resources and all other tracked counters must remain unchanged.",
+      "Generated pixels contain no authoritative readable clue text. Wren is captioned as the quay witness; no intact missing-page ledger is shown.",
+      "All nine source PNGs remain byte-identical. CASSIUS alone uses the documented native 640x280 centered cover crop and existing FR/EN evidence painter; other images retain their complete-source ratio.",
+      "Visual inspection and automated UI checks do not certify franchise 1:1 fidelity or campaign completion."
+    ],
+    "visualInspection": {
+      "captures": [
+        "pda-email-desktop.png",
+        "seal-or-cradle-desktop.png",
+        "cassius-mobile.png",
+        "wren-testimony-desktop.png",
+        "written-order-desktop.png",
+        "cradle-route.png"
+      ],
+      "observations": [
+        "Both complete acquired PDA/email devices are shown; the written order stays on one electronic tablet.",
+        "The same existing Tomas Wren face is captioned as quay witness.",
+        "Native CASSIUS FR directives remain legible on the responsive 640x280 presentation canvas.",
+        "Seal and cradle remain separate full-source objects; no additional cargo contents are inferred."
+      ]
+    },
+    "sourceSha256": {
+      "src/story-dossier-illustrations-v188.js": "0bc552a783427de5fd0d18bb9af5c9d63f654318c1a11c788ed8b873e609304f",
+      "src/story-dossier-illustrations-v189.js": "01ef6c0817315c3bade98754b677a2b86b4753f8cedbd61b64de47c34f30d258",
+      "scripts/verify-story-dossier-illustrations-v189.mjs": "b66daec1d6753f992469feffc5a3991e4da8f0c7bc14873cf54e273f9326cb77",
+      "scripts/qa-story-dossier-illustrations-v189.py": "56b1a1ad621b5e6999b002bfe9f22cfc14f11f1c85fbdfba69e9f053d15bdef9"
+    }
+  }
+}

@@ -8,6 +8,7 @@ import {
   BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202 as receipts,
   reviewedBiblesContinuationDigest20261202 as reviewedFromMain,
   reviewedBiblesContinuationPass2Digest20261202 as reviewed,
+  reviewedBiblesContinuationPass3Digest20261202 as reviewedNext,
   verifyBiblesContinuationPass2_20261202 as verify,
   avpHostRuntimeSources20261125 as runtimeView
 } from './audit-dlc-avp-2004-20261125.mjs';
@@ -32,7 +33,7 @@ test('pass 2 refuses invented ancestry and detects altered source bytes', () => 
     assert.notEqual(receipt.previousSha256, receipt.currentSha256);
     if (first[path]) {
       assert.equal(receipt.previousSha256, first[path].currentSha256);
-      assert.equal(reviewedFromMain(path, first[path].previousSha256), receipt.currentSha256);
+      assert.equal(reviewedFromMain(path, first[path].previousSha256), reviewedNext(path, receipt.currentSha256));
     }
   }
   assert.equal(reviewed('unlisted.js', 'historical'), 'historical');
@@ -45,7 +46,7 @@ test('pass 2 refuses invented ancestry and detects altered source bytes', () => 
 
 test('runtime source views advance both exact bible endpoints and remain idempotent', () => {
   const path = 'sw.js';
-  const expected = { [path]: receipts[path].currentSha256 };
+  const expected = { [path]: reviewedNext(path, receipts[path].currentSha256) };
   assert.deepEqual(runtimeView({ [path]: first[path].previousSha256 }), expected);
   assert.deepEqual(runtimeView({ [path]: receipts[path].previousSha256 }), expected);
   assert.deepEqual(runtimeView(expected), expected);

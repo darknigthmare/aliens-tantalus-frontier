@@ -4,6 +4,46 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## Lot 7 — adulte et corps inertes, 2 décembre 2026
+
+Trois nouveaux raccordements portent le registre à **88 PNG runtime**.
+Ce sont **trois copies byte-identiques de fichiers déjà présents**, soit
+**5 234 141 octets** : référence utilisateur du Warrior nervuré pour l'adulte
+immobile, corps inerte du Warrior du DLC Aliens1986 V116 et corps inerte
+du facehugger V124. Aucun nouveau PNG unique n'a été généré dans ce lot.
+La tentative ImageGen d'adulte vivant a été refusée au stade de sortie et
+n'a produit aucun fichier ; son échec reste consigné séparément.
+
+L'adulte remplace son corps vectoriel lorsqu'il est réellement immobile,
+y compris dans une scène mise en pause. Marche, poursuite, préparation
+d'attaque, frappe de volet et entrée en conduit gardent leurs présentations
+natives et leurs avertissements. Le corps inerte n'est sélectionné que
+pour une créature dont les PV sont déjà nuls et l'état déjà `dead` ; il ne
+produit ni élimination, ni acide, ni ressource. Une image absente, invalide
+ou impossible à dessiner restitue le rendu natif complet.
+
+Le choix des identités et des états vient du modèle Fleuve existant ; les
+échelles et ancrages restent des réglages de présentation. Les copies
+conservent leurs pixels et leur transparence d'origine. Ces poses fixes
+ne constituent ni une animation complète de décès, ni une locomotion,
+ni une certification de fidélité film/roman 1:1.
+
+La bible reste à **279 fiches**. L'adulte n'est plus un sujet dépourvu de
+PNG : **187 sujets sans image dédiée** et **186 fiches sans aucune image**
+restent suivis. Les deux états de corps inerte complètent des consommateurs
+réels ; les mouvements et gestes absents restent explicitement ouverts.
+
+La recette locale passe **38 tests Node** et **216 contrôles Chromium en
+mode DLC seul**, avec les 88 PNG décodés et dix captures. Deux rencontres
+vivantes sont préparées par des sauvegardes validées et importées par
+l'interface ordinaire. Les tirs réels sur F produisent trois impacts pour
+l'adulte et un pour le facehugger, une élimination et une flaque d'acide
+native chacun ; aucun résultat n'est injecté. Export et import conservent
+le corps, l'acide, les munitions et les compteurs. Le validateur historique
+vide uniquement le cache de navigation `enemy.path`, normalisation
+explicitement contrôlée. Les captures des deux corps inertes ont été relues
+à l'échelle du jeu. Ce parcours borné ne remplace pas une campagne complète.
+
 ## Lot 6 — Marines debout au M41A et Newt accroupie, 2 décembre 2026
 
 Trois nouveaux PNG, soit **5 230 262 octets**, portent le registre à **85

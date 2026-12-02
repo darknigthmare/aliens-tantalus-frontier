@@ -16,6 +16,9 @@ export const EARTH_RASTER_ASSETS_V12=Object.freeze({
   'smee-idle':Object.freeze({id:'smee-idle',path:'assets/raster-v12/smee-idle.png',width:1024,height:1536,bounds:Object.freeze([265,19,444,1502]),source:Object.freeze([257,11,460,1518]),pivot:Object.freeze([487,1521]),kind:'human',costumeChapter:2,catalogueOnly:true,exact:false}),
   'slightly-idle':Object.freeze({id:'slightly-idle',path:'assets/raster-v12/slightly-idle.png',width:1024,height:1536,bounds:Object.freeze([292,40,398,1469]),source:Object.freeze([284,32,414,1485]),pivot:Object.freeze([491,1509]),kind:'human',costumeChapter:2,catalogueOnly:true,exact:false}),
   'tootles-idle':Object.freeze({id:'tootles-idle',path:'assets/raster-v12/tootles-idle.png',width:1024,height:1536,bounds:Object.freeze([279,21,403,1496]),source:Object.freeze([271,13,419,1512]),pivot:Object.freeze([480.5,1517]),kind:'human',costumeChapter:2,catalogueOnly:true,exact:false}),
+  'siberian-idle':Object.freeze({id:'siberian-idle',path:'assets/raster-v12/siberian-idle.png',width:1024,height:1536,bounds:Object.freeze([286,22,434,1506]),source:Object.freeze([278,14,450,1522]),pivot:Object.freeze([503,1528]),kind:'human',catalogueOnly:true,costumeSource:'fx-portrait',exact:false}),
+  'rashidi-idle':Object.freeze({id:'rashidi-idle',path:'assets/raster-v12/rashidi-idle.png',width:1024,height:1536,bounds:Object.freeze([273,9,440,1521]),source:Object.freeze([265,1,456,1535]),pivot:Object.freeze([493,1530]),kind:'human',catalogueOnly:true,costumeSource:'fx-portrait',exact:false}),
+  'atom-idle':Object.freeze({id:'atom-idle',path:'assets/raster-v12/atom-idle.png',width:1024,height:1536,bounds:Object.freeze([289,19,427,1510]),source:Object.freeze([281,11,443,1525]),pivot:Object.freeze([502.5,1529]),kind:'human',catalogueOnly:true,costumeSource:'fx-portrait',exact:false}),
   'zoo-cylinder':Object.freeze({id:'zoo-cylinder',path:'assets/raster-v12/zoo-cylinder.png',width:887,height:1774,bounds:Object.freeze([186,53,511,1640]),source:Object.freeze([178,45,527,1656]),pivot:Object.freeze([441.5,1693]),kind:'prop',exact:false}),
   'zoo-console':Object.freeze({id:'zoo-console',path:'assets/raster-v12/zoo-console.png',width:1536,height:1024,bounds:Object.freeze([407,49,762,910]),source:Object.freeze([399,41,778,926]),pivot:Object.freeze([788,959]),kind:'prop',exact:false}),
   'zoo-lab-table':Object.freeze({id:'zoo-lab-table',path:'assets/raster-v12/zoo-lab-table.png',width:1774,height:887,bounds:Object.freeze([41,146,1691,627]),source:Object.freeze([33,138,1707,643]),pivot:Object.freeze([886.5,773]),kind:'prop',exact:false}),
@@ -156,6 +159,7 @@ export function selectEarthRasterHumanV12(role,pose={}){
   // These uniforms have no authored campaign actor. An ordinary world pose
   // never opts into a catalogue image or silently invents a new NPC presence.
   if(['smee','slightly','tootles'].includes(role))return pose.cataloguePreview===true&&pose.chapter===2&&weapon==='none'&&!pose.initial?role+'-idle':null;
+  if(['siberian','rashidi','atom'].includes(role))return pose.cataloguePreview===true&&pose.referenceCostume==='fx-'+role&&weapon==='none'&&!pose.initial?role+'-idle':null;
   if(role==='joe'&&weapon==='mcsx'&&pose.chapter!==6)return 'joe-mcsx-idle';
   if(role==='arthur'&&weapon==='none')return 'arthur-idle';
   if(role==='kirsh'&&weapon==='none')return 'kirsh-idle';
@@ -171,6 +175,7 @@ export function isEarthRasterActionActiveV12(engine){
 // Catalogue-only preview of a documented costume; callers must not write this
 // pose into an actor or save. Gameplay continues to use its actual chapter.
 export function getEarthRasterPreviewPoseV12(role){
+  if(['siberian','rashidi','atom'].includes(role))return {weapon:'none',initial:false,moving:false,acting:false,crouching:false,lowPassage:false,carrying:false,cataloguePreview:true,referenceCostume:'fx-'+role,referenceLabel:'Référence FX · aperçu adapté',referenceNote:role==='siberian'?'Tresses bordeaux, casque de communication et veste de secours. Bas de tenue adapté.':role==='rashidi'?'Débardeur gris, chaîne et boucle d’oreille. Bas de tenue adapté.':'Crâne chauve, costume marine et cravate. Bas de tenue adapté.'};
   if(['smee','slightly','tootles'].includes(role))return {chapter:2,weapon:'none',initial:false,moving:false,acting:false,crouching:false,lowPassage:false,carrying:false,cataloguePreview:true,referenceLabel:'Tenue de sauvetage · aperçu de référence'};
   if(['morrow','sylvia','boy'].includes(role))return {chapter:rasterAssetV12(role+'-idle').costumeChapter,weapon:'none',initial:false,moving:false,acting:false,crouching:false,lowPassage:false,carrying:false,referenceLabel:role==='morrow'?'Tenue de bord · mains libres · aperçu':role==='boy'?'Ensemble brodé · aperçu':'Tenue de Neverland · aperçu'};
   if(!['wendy','curly','nibs'].includes(role)||!rasterAssetV12(role+'-idle'))return null;

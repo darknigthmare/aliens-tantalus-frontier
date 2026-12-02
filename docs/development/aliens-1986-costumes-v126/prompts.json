@@ -1,0 +1,14 @@
+{
+  "schema": "aliens1986-costume-prompts-v126",
+  "date": "2026-12-02",
+  "tool": "image_gen",
+  "transparent_background": true,
+  "referenced_image_paths": [
+    "assets/dlc/aliens-1986/v115/variants/ripley-hive-rescue.png",
+    "assets/openai/equipment/v117-weapons/m41a-pulse-rifle-native-v117.png"
+  ],
+  "output": "assets/dlc/aliens-1986/v126/characters/ripley-hive-pulse-idle-right.png",
+  "prompt": "Create one single full-body transparent PNG game sprite by editing reference 1, for an existing side-view photorealistic 2D game. Preserve the same adult Ellen Ripley identity, short curly brown hair, face, dirty pale T-shirt, dark webbing with red-ended cartridges, grey-blue trousers, red/white high-top shoes, proportions and worn texture from reference 1. Change only her arm posture to a calm stationary low-ready hold of the exact M41A pulse rifle in reference 2. She faces screen right, three-quarter side view matching reference 1; muzzle points horizontally to the right, no shooting, no muzzle flash, no motion blur. Right hand wraps the black pistol grip with correct anatomy and trigger finger outside trigger, left hand supports the forward black pump/foregrip. Preserve the rifle olive drab top carry-handle shell, black vented long barrel shroud, rectangular magazine and short black stock, correct overall silhouette from reference 2. Rifle is realistically sized relative to her body, held between waist and lower chest; do not add another gun, flamethrower, child, helmet or armour. Feet planted together at a shared ground line, all head, shoes and entire rifle fully inside the image. No scenery, no text, no oval shadow, no glow, no vignette. Background must be truly alpha transparent around the character and weapon. One character only, one pose only, not a sheet. The deliverable is an adaptation using these repository references, not an asserted exact film reproduction.",
+  "nativeBytesPreserved": true,
+  "filmFidelityValidated": false
+}

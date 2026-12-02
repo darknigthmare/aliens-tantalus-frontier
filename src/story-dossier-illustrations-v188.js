@@ -1,4 +1,5 @@
 import { storyDossierV188 } from './story-dossier-v188.js';
+import { storyDossierIllustrationV189, appendStoryDossierIllustrationV189 } from './story-dossier-illustrations-v189.js';
 
 const text = (fr, en) => Object.freeze({ fr, en });
 // Original Tantalus adaptations, never photographic evidence or film frames.
@@ -19,6 +20,7 @@ const illustrations = new Map(STORY_DOSSIER_ILLUSTRATIONS_V188.map(asset => [ass
  * label, cinematic preview, arbitrary asset path or a forged held flag. */
 export function storyDossierIllustrationV188(save, pieceId, language = 'fr') {
   const asset = illustrations.get(pieceId);
+  if (!asset) return storyDossierIllustrationV189(save, pieceId, language);
   if (!asset || !storyDossierV188(save, language).pieces.some(piece => piece.id === pieceId && piece.held)) return null;
   const lang = language === 'en' ? 'en' : 'fr';
   return Object.freeze({ id: asset.id, path: asset.path, width: asset.width, height: asset.height,
@@ -30,6 +32,7 @@ export function storyDossierIllustrationV188(save, pieceId, language = 'fr') {
  * opens. Insert only successfully decoded pixels: failure keeps the list text
  * and a short message, with neither a broken image nor a reserved image box. */
 export function appendStoryDossierIllustrationV188(item, save, pieceId, language = 'fr') {
+  if (!illustrations.has(pieceId)) return appendStoryDossierIllustrationV189(item, save, pieceId, language);
   const asset = storyDossierIllustrationV188(save, pieceId, language);
   const doc = item?.ownerDocument;
   if (!asset || typeof doc?.createElement !== 'function') return null;

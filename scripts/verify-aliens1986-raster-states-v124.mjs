@@ -95,7 +95,8 @@ test('native low-health Hicks keeps his armed renderer while preparing cover and
 
 test('the real derivative embeds the strict V124 installer and all new assets while preserving the original simulation',async()=>{
  const result=await renderAliens1986RasterV116({root}),{registry}=parseAliens1986RegistryV116(result.html);
- assert.equal(result.assets.length,169);assert.equal(result.assetRevision,124);
+ assert.ok(result.assets.length>=compiled.assets.length);assert.ok(result.assetRevision>=124);
+ assert.deepEqual(result.assets.slice(0,compiled.assets.length),compiled.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
  assert.match(registry['preview/renderer.mjs'].source,/installRasterStatesV124\(Renderer/);
  assert.ok(registry['v124/raster-states-v124.mjs']);
  const base=await readFile(resolve(root,'modules/aliens-1986/v114/JOUER_ALIENS_V114.html'),'utf8'),prior=parseAliens1986RegistryV116(base).registry;

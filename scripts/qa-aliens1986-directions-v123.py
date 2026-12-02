@@ -169,8 +169,13 @@ process.stdout.write(JSON.stringify({assets:r.assets,assetRevision:r.assetRevisi
     # and PNG bytes; this pilot must neither freeze nor silently truncate it.
     assert derivative['assetRevision'] >= 123
     assets = list(payload['assets'])
-    for version in range(122, derivative['assetRevision'] + 1):
-        name = f'docs/development/aliens-1986-sprites-v{version}/manifest.json'
+    # V125 changes presentation only. V126 contributes its own costume
+    # supplement, so asset revisions are no longer a contiguous sprites series.
+    manifest_names = [f'docs/development/aliens-1986-sprites-v{v}/manifest.json'
+                      for v in range(122, min(derivative['assetRevision'], 124) + 1)]
+    if derivative['assetRevision'] >= 126:
+        manifest_names.append('docs/development/aliens-1986-costumes-v126/manifest.json')
+    for name in manifest_names:
         blob = (root / name).read_bytes()
         payload['provenance']['manifestHashes'][name] = sha(blob)
         assets.extend(json.loads(blob)['assets'])

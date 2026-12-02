@@ -1,6 +1,6 @@
 # Alien: Earth — intégration et sprites V12
 
-Cette révision restaure le module V11 complet, raccorde son lancement depuis le Tantalus et conserve vingt et un PNG individuels. Le lot du 26 novembre avait ajouté sept images depuis le point de récupération initial PR78 ; le 2 décembre ajoute les attentes de Morrow, Sylvia et Boy. Les rapports QA distinguent les tests du module, les contrôles du fichier autonome et les allers-retours vers l’hôte, avec leurs fixtures et leurs limites.
+Cette révision restaure le module V11 complet, raccorde son lancement depuis le Tantalus et conserve vingt-quatre PNG individuels. Le lot du 26 novembre avait ajouté sept images depuis le point de récupération initial PR78 ; le 2 décembre ajoute les attentes de Morrow, Sylvia et Boy. Les rapports QA distinguent les tests du module, les contrôles du fichier autonome et les allers-retours vers l’hôte, avec leurs fixtures et leurs limites.
 
 ## Ressources et usages
 
@@ -26,9 +26,9 @@ Kirsh, Curly et Nibs sont actuellement des silhouettes de catalogue ; leur prés
 
 ## Jouer et générer les fichiers
 
-Le fichier `JOUER_ALIEN_EARTH_V12.html` contient le code, les styles et les vingt et une images. Il se télécharge puis s’ouvre directement dans le navigateur. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
+Le fichier `JOUER_ALIEN_EARTH_V12.html` contient le code, les styles et les vingt-quatre images. Il se télécharge puis s’ouvre directement dans le navigateur. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
 
-Le ZIP `ALIEN_EARTH_V12_MODULE_PUBLIC.zip` contient les quarante-six fichiers du module public, sous `dlc/alien-earth/v12/`. Cette édition utilise des modules JavaScript : servir le dossier extrait avec un serveur HTTP local, ou l’intégrer à la distribution native.
+Le ZIP `ALIEN_EARTH_V12_MODULE_PUBLIC.zip` contient les quarante-neuf fichiers du module public, sous `dlc/alien-earth/v12/`. Cette édition utilise des modules JavaScript : servir le dossier extrait avec un serveur HTTP local, ou l’intégrer à la distribution native.
 
 Les deux fichiers sont produits par le workflow [Alien Earth DLC](https://github.com/darknigthmare/aliens-tantalus-frontier/actions/workflows/alien-earth-dlc.yml), dans l’artefact `alien-earth-v12-playable` conservé trente jours. Les sources et la commande de reconstruction restent dans le dépôt :
 
@@ -47,7 +47,7 @@ Le rapport conserve les essais locaux qui avaient planté, ainsi que les trois m
 
 - [BIBLE.md](BIBLE.md) : 25 personnages, 70 salles, 49 types de props, 8 profils de créatures, armes, outils, véhicules, terrains et manquants connus.
 - [inventory.json](inventory.json) : inventaire structuré détaillé, portails et sources V11 conservées avec leur date d’origine.
-- [manifest.json](manifest.json) : 21 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
+- [manifest.json](manifest.json) : 24 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
 - [references.md](references.md) : provenance et limites des photographies, portraits et concepts.
 - [generation-ledger.json](generation-ledger.json) : prompts utilisés et deux corrections ciblées des nouveaux props.
 - [CONTINUATION.md](CONTINUATION.md) : reprise technique, historique de panne et vérifications.
@@ -123,3 +123,10 @@ L’inventaire passe de dix-neuf à seize personnages sans PNG individuel ; les 
 [Smee](../../../modules/alien-earth/v12/assets/raster-v12/smee-idle.png), [Slightly](../../../modules/alien-earth/v12/assets/raster-v12/slightly-idle.png) et [Tootles](../../../modules/alien-earth/v12/assets/raster-v12/tootles-idle.png) disposent maintenant de PNG individuels dans le catalogue natif de silhouettes. Les douze PNG humains ne constituent pas douze PNJ intégrés : ces trois ajouts restent des aperçus de référence, avec gardes de surface, costume, action et équipement. Le total est de 21 PNG et 13 personnages sans PNG individuel restent ouverts.
 
 Les portraits FX et le groupe D23 documentent les visages et la tenue grise ; poches masquées, profil, bottes, coutures et côtés cachés sont adaptés. Un léger halo de l’alpha natif est conservé. Aucune animation complète ni ressemblance 1:1 n’est certifiée.
+
+
+## Troisième lot du 2 décembre — Siberian, Rashidi et Atom
+
+[Siberian](../../../modules/alien-earth/v12/assets/raster-v12/siberian-idle.png), [Rashidi](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png) et [Atom Eins](../../../modules/alien-earth/v12/assets/raster-v12/atom-idle.png) disposent de PNG individuels dans le vrai catalogue de silhouettes. Le total est de 24 PNG, dont 15 humains ; 10 personnages restent sans PNG. Leurs portraits FX documentent les visages et les hauts de tenue ; bas des vêtements, chaussures, pose et côté opposé sont adaptés. Aucun état de combat ni ressemblance 1:1 n’est certifié.
+
+Ces trois fichiers requièrent un aperçu catalogue et la tenue FX exacte du personnage. La locutrice Siberian du scan R06 reste associée à sa console native, pas à un corps ajouté ; Rashidi et Atom ne deviennent pas non plus des PNJ. Les erreurs d’image conservent le dessin existant. Les limites et la reprise vérifiée figurent dans `CONTINUATION.md`.

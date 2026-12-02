@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "release": "0.21.0",
+  "sourceManifest": "assets/openai/sprites/alien-covenant-v021/manifest.json",
+  "sourceManifestSha256": "2e5d7f9441874aa1b0484efd9a0550fa86bb2d34d3edd54032b90b5e0c7ed21e",
+  "nativeSimulationUnchanged": true,
+  "exact": false,
+  "verified1to1": false,
+  "newOriginalPngs": 8,
+  "consumer": {
+    "id": "faris-cockpit",
+    "room": "landercockpit",
+    "role": "faris",
+    "profile": "faris",
+    "speed": 22,
+    "route": [
+      {
+        "x": 580,
+        "z": 0.5
+      },
+      {
+        "x": 650,
+        "z": 0.5
+      }
+    ],
+    "untilVisited": "burning"
+  },
+  "cycle": {
+    "id": "faris-walk",
+    "kind": "human",
+    "key": "faris",
+    "state": "walk",
+    "consumer": "npc",
+    "actors": [
+      "faris-cockpit"
+    ],
+    "angularFrequency": 2.1,
+    "frames": [
+      "faris-walk-01",
+      "faris-walk-02",
+      "faris-walk-03",
+      "faris-walk-04",
+      "faris-walk-05",
+      "faris-walk-06",
+      "faris-walk-07",
+      "faris-walk-08"
+    ]
+  },
+  "nativeGuards": "Exact actor, profile and room; actual consecutive observed displacement; hands empty, grounded, active presence. Native pause keeps the observed frame; invalid state or whole-cycle image failure uses native fallback.",
+  "poseReview": "Independent review accepted regenerated passing03/07 and lifted04/08 as an illustrated game walk. Knee amplitude remains stylized; filmed gait and 1:1 likeness are not certified.",
+  "discardedCandidates": "Earlier contact/passing/toe-off candidates are kept outside the production tree and excluded from all 163 production originals."
+}

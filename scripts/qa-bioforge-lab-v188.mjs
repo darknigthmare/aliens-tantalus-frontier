@@ -10,6 +10,8 @@
 // Bioforge opens and the cold storage shows the protocol. No field of the save is injected for it.
 // Injection (declared): the resume check reloads the page and reopens the lab with the QA
 // hook __ATF_BIOFORGE_V80__.open() (direct entry) instead of walking the hub again.
+// Return checks also reload a menu-suspended partial decontamination and a completed cycle;
+// neither position, cycle time, success nor counters are injected.
 // Usage: PORT=4721 node scripts/dev.mjs & ; node scripts/qa-bioforge-lab-v188.mjs <out-dir> [1366x768|390x844]
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -18,7 +20,7 @@ import { createRequire } from 'node:module';
 import { createDefaultSave } from '../src/save.js';
 
 const require = createRequire(import.meta.url);
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/opt/node-tools/node_modules/playwright');
 const baseUrl = process.env.BASE_URL || 'http://127.0.0.1:4721/';
 const out = process.argv[2] || 'qa-bioforge-lab';
 const [vw, vh] = String(process.argv[3] || '1366x768').split('x').map(Number);
@@ -27,7 +29,7 @@ await mkdir(out, { recursive: true });
 const report = { viewport: `${vw}x${vh}`, checks: [], pageErrors: [], consoleErrors: [], shots: [] };
 const check = (label, condition, evidence = null) => { report.checks.push({ label, passed: Boolean(condition), evidence }); console.log(JSON.stringify({ check: label, passed: Boolean(condition), evidence })); };
 
-const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome' });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome' });
 const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: vw, height: vh } });
 const page = await context.newPage(); page.setDefaultTimeout(30000);
 page.on('pageerror', error => report.pageErrors.push(error.message));
@@ -40,7 +42,8 @@ const shot = async (name, canvas = true) => {
 const hub = () => page.evaluate(() => { const h = globalThis.__ATF_HUB__; return h && { running: h.running, room: h.currentRoom()?.id, annex: h.currentAnnexV71?.()?.id || null, x: h.player.x, prompt: h.statusPrompt() }; });
 const lab = () => page.evaluate(() => {
   const r = globalThis.__ATF_BIOFORGE_V80__?.runtime; if (!r) return null; const s = r.getBioforgeSnapshotV80();
-  return { phase: s.phase, stage: s.transferStage, running: s.running, mode: r.bioforgeAmbulatoryV188, x: Math.round(r.player.x), alive: r.player.alive,
+  return { phase: s.phase, sessionId: s.sessionId, serial: r.bioforgeRootV80.serial, history: r.bioforgeRootV80.history.length,
+    stage: s.transferStage, running: s.running, paused: r.paused, mode: r.bioforgeAmbulatoryV188, x: Math.round(r.player.x), alive: r.player.alive,
     printed: s.printed, kills: s.kills, caption: r.bioforgeLabCaptionV188?.text || null, prompt: r.resolveBioforgeLabPromptV188?.()?.prompt || null,
     decon: { ...r.bioforgeExitDeconV188 }, doors: Object.fromEntries(s.doors.map(d => [d.id, d.open])), view: document.querySelector('.view.active')?.id || null };
 });
@@ -69,6 +72,16 @@ async function labWalk(x, timeout = 15000) {
   return lab();
 }
 const pressE = async () => { await page.keyboard.press('KeyE'); await page.waitForTimeout(300); return lab(); };
+async function reloadBioforge() {
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.locator('#title-start').waitFor({ state: 'visible', timeout: 45000 });
+  await page.locator('#title-start').click();
+  await page.locator('#title-continue').click(); await page.waitForTimeout(2000); await closeDialogs();
+  await page.evaluate(() => globalThis.__ATF_BIOFORGE_V80__.open()); await page.waitForTimeout(1500);
+  await page.locator('#bioforge-canvas-v80').scrollIntoViewIfNeeded();
+  await page.locator('#bioforge-canvas-v80').focus();
+  return lab();
+}
 
 // 1. Hub → quarantine → Bioforge access annex → station (real keyboard).
 await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
@@ -200,11 +213,27 @@ if (full) {
   check('leaving the booth interrupts the cycle', !state.decon.active && !state.decon.complete && state.decon.interrupted >= 1, state.decon);
   state = await labWalk(2700);
   state = await pressE();
+  await page.keyboard.press('Escape');
+  const partial = await lab();
+  check('return resume: the real menu suspends the partial exit cycle', !partial.running && partial.mode === null
+    && partial.decon.active && partial.decon.clock > 0 && !partial.decon.complete && partial.view !== 'bioforge-ui-v80', partial);
+  state = await reloadBioforge();
+  check('return resume: page reload preserves position and partial cycle in the same purged session',
+    state.phase === 'return' && !state.running && state.sessionId === partial.sessionId && state.serial === partial.serial && state.stage === partial.stage
+      && state.history === partial.history && Math.abs(state.x - partial.x) < 2 && state.decon.clock === partial.decon.clock
+      && state.decon.active && !state.doors['hub-return'], { before: partial, after: state });
+  await shot('10a-partial-exit-resumed');
+  await pressE();
   await page.waitForFunction(() => globalThis.__ATF_BIOFORGE_V80__.runtime.bioforgeExitDeconV188.complete, null, { timeout: 6000 });
   await page.waitForTimeout(600);
   state = await lab();
   check('decontamination complete: hub door open', state.decon.complete && state.doors['hub-return'], state);
   await shot('11-exit-open');
+  const complete = state;
+  state = await reloadBioforge();
+  check('return resume: the completed cycle and open exit survive a second reload without a duplicate session',
+    state.phase === 'return' && !state.running && state.sessionId === complete.sessionId && state.serial === complete.serial
+      && state.history === complete.history && state.decon.complete && state.doors['hub-return'], { before: complete, after: state });
   await page.keyboard.down('KeyD');
   try { await page.waitForFunction(() => document.querySelector('.view.active')?.id !== 'bioforge-ui-v80', null, { timeout: 12000 }); }
   finally { await page.keyboard.up('KeyD'); }
@@ -226,12 +255,7 @@ if (full) {
   check('second session: stage 1', state.stage === 1, state);
   const before = state;
   await page.waitForTimeout(700);
-  await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.locator('#title-start').waitFor({ state: 'visible', timeout: 45000 });
-  await page.locator('#title-start').click();
-  await page.locator('#title-continue').click(); await page.waitForTimeout(2000); await closeDialogs();
-  await page.evaluate(() => globalThis.__ATF_BIOFORGE_V80__.open()); await page.waitForTimeout(1500);
-  state = await lab();
+  state = await reloadBioforge();
   check('resume: same session, stage and position after reload', state.phase === 'configuration' && state.stage === 1 && state.running && Math.abs(state.x - before.x) < 6, { before, after: state });
   await page.locator('#bioforge-terminal-toggle-v87').click().catch(() => {});
   await page.locator('#bioforge-purge-v80').click(); await page.waitForTimeout(600);

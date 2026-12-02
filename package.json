@@ -141,7 +141,8 @@
     "qa:dlc:earth": "python3 -B scripts/qa-alien-earth-integration-v12.py",
     "test:dlc:blackout": "node --test scripts/verify-alien-blackout-admissions-20261125.mjs",
     "test:bibles:continuation:20261202": "node --test scripts/verify-costume-parts-v180.mjs scripts/verify-chatgpt-archive-20261202.mjs scripts/verify-aliens1986-raster-states-v124.mjs scripts/verify-bibles-continuation-20261202.mjs",
-    "test:bibles:continuation:20261202:pass2": "node --test scripts/verify-costume-parts-v181.mjs scripts/verify-aliens1986-raster-equipment-v125.mjs scripts/verify-story-dossier-illustrations-v188.mjs scripts/verify-bibles-continuation-pass2-20261202.mjs"
+    "test:bibles:continuation:20261202:pass2": "node --test scripts/verify-costume-parts-v181.mjs scripts/verify-aliens1986-raster-equipment-v125.mjs scripts/verify-story-dossier-illustrations-v188.mjs scripts/verify-bibles-continuation-pass2-20261202.mjs",
+    "test:bibles:continuation:20261202:pass3": "node --test scripts/verify-costume-parts-v182.mjs scripts/verify-aliens1986-raster-costumes-v126.mjs scripts/verify-story-dossier-illustrations-v189.mjs scripts/verify-bibles-continuation-pass3-20261202.mjs"
   },
   "engines": {
     "node": ">=22"

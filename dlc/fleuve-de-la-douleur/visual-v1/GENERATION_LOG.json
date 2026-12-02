@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "85 PNG individuels : 78 historiques, quatre poses accroupies Brackett/Paris du lot 5, puis Brackett/Paris debout au M41A et Newt accroupie du lot 6. Les poses suivent les sélecteurs natifs idle/crouch et arme réelle. Aucun cycle de déplacement ni animation de tir ajouté, aucune fidélité 1:1 certifiée.",
+  "coverage": "88 PNG runtime : 85 antérieurs conservés, puis trois copies natives exactes pour adulte immobile, adulte inerte et facehugger inerte. Aucun nouveau PNG unique généré dans ce lot ; la tentative adulte du 2 décembre est bloquée et consignée. Les nouveaux consommateurs ne certifient ni animation complète ni fidélité 1:1.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -1934,6 +1934,108 @@
         "status": "project-reference-adaptation",
         "note": "Pose accroupie immobile, sans arme, reconstruite depuis le PNG Newt debout admis. Enfant, cheveux, deux bretelles et chaussures conservés. Anatomie et scène adaptées, sans nouvelle tenue ni certification film/roman 1:1. Sélection avant la phase 3 uniquement ; le costume natif tardif reste prioritaire après la chute."
       }
+    },
+    {
+      "id": "adult-idle-right",
+      "file": "assets/adult-idle-right.png",
+      "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f",
+      "tool": "native-byte-copy",
+      "admittedOn": "2026-12-02",
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "projectFile": "assets/user/castes-v87/film_warrior_aliens_1986.png",
+          "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f"
+        }
+      ],
+      "production": "existing-source-reuse-no-new-image-generated",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "anchor": "whole silhouette support at alpha16 baseline",
+        "displayHeightModelUnits": 111,
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète et fichier d’origine conservé byte pour byte.",
+          "Hauteur et appui sont des réglages de présentation du projet, pas des mesures officielles.",
+          "Mouvement, attaque, bash, conduit et acide restent au moteur natif."
+        ]
+      },
+      "fidelity": {
+        "status": "existing-project-reference-reuse",
+        "note": "Réemploi byte-identique de la référence utilisateur film_warrior_aliens_1986.png ; silhouette de Warrior nervuré, queue entière, pieds et tubes conservés. PNG immobile uniquement ; les sources de costume 1986 restent des références distinctes, aucune fidélité film/roman 1:1 certifiée."
+      }
+    },
+    {
+      "id": "adult-dead-right",
+      "file": "assets/adult-dead-right.png",
+      "sha256": "a856860b93e01d0b5fc862b7b592c99ab4c10515e3d2accad3c1dbb46b7ed0fb",
+      "tool": "native-byte-copy",
+      "admittedOn": "2026-12-02",
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "projectFile": "assets/dlc/aliens-1986/v116/creatures/warrior-death-right.png",
+          "sha256": "a856860b93e01d0b5fc862b7b592c99ab4c10515e3d2accad3c1dbb46b7ed0fb"
+        }
+      ],
+      "production": "existing-source-reuse-no-new-image-generated",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "anchor": "whole silhouette support at alpha16 baseline",
+        "displayHeightModelUnits": 55,
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète et fichier d’origine conservé byte pour byte.",
+          "Hauteur et appui sont des réglages de présentation du projet, pas des mesures officielles.",
+          "Mouvement, attaque, bash, conduit et acide restent au moteur natif."
+        ]
+      },
+      "fidelity": {
+        "status": "existing-project-reference-reuse",
+        "note": "Réemploi byte-identique du PNG déjà présent dans le DLC Aliens1986 : assets/dlc/aliens-1986/v116/creatures/warrior-death-right.png. Corps inerte uniquement après hp<=0 et état dead natifs ; pose fixe, aucune séquence de décès animée ni fidélité 1:1 certifiée."
+      }
+    },
+    {
+      "id": "facehugger-dead-right",
+      "file": "assets/facehugger-dead-right.png",
+      "sha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8",
+      "tool": "native-byte-copy",
+      "admittedOn": "2026-12-02",
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "projectFile": "assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png",
+          "sha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8"
+        }
+      ],
+      "production": "existing-source-reuse-no-new-image-generated",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "anchor": "whole silhouette support at alpha16 baseline",
+        "displayHeightModelUnits": 24,
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète et fichier d’origine conservé byte pour byte.",
+          "Hauteur et appui sont des réglages de présentation du projet, pas des mesures officielles.",
+          "Mouvement, attaque, bash, conduit et acide restent au moteur natif."
+        ]
+      },
+      "fidelity": {
+        "status": "existing-project-reference-reuse",
+        "note": "Réemploi byte-identique du PNG déjà présent dans le DLC Aliens1986 : assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png. Corps inerte uniquement après hp<=0 et état dead natifs ; pose fixe, aucune séquence de décès animée ni fidélité 1:1 certifiée."
+      }
     }
   ],
   "notSelected": [
@@ -2020,6 +2122,21 @@
       "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
       "alphaBoundsThreshold": 16,
       "generatedPngBytes": 48930500
+    }
+  ],
+  "generationAttempts": [
+    {
+      "date": "2026-12-02",
+      "tool": "image_gen",
+      "result": "blocked_no_output",
+      "scope": "png_adulte_idle",
+      "requestId": "42f6748d-e2d2-4d57-b206-fb902be60f1d",
+      "moderationStage": "output",
+      "categories": [
+        "other"
+      ],
+      "note": "HTTP400 moderation_blocked ; aucun nouveau PNG produit. La référence utilisateur existante est réemployée séparément, sans retouche et sans présenter cette admission comme une génération réussie.",
+      "prompt": "Create ONE complete transparent 2D game creature sprite from the supplied Aliens (1986) Warrior reference. Preserve this SAME specific ridged Warrior identity and anatomy: long ribbed elongated cranium WITHOUT the smooth translucent 1979 dome, metallic black/charcoal biomechanical skin with muted silver highlights, exposed ribbed torso, narrow waist, four dorsal tubes, two long arms with clawed hands, two digitigrade legs with clawed feet, long segmented tail ending in a pointed blade. Keep the exact side-facing-RIGHT orientation, quietly standing stationary with knees slightly bent, mouth closed, arms relaxed, both feet planted on one common invisible baseline. Keep skull profile, dorsal tubes, finger count, chest structure, proportions, tail segmentation and complete curled tail from the reference as faithfully as possible. Full head, every dorsal tube, both hands, both feet and the ENTIRE tail and its blade must remain within generous transparent margins; do not crop or add body parts. One creature only, no prey, no props, no attack, no action line, no wounds, blood, acid, smoke or effects. Render as detailed restrained realistic painterly military-horror 2D game art, orthographic side view, matching the supplied reference's design and materials. Absolutely TRUE transparent RGBA background, no black or grey backdrop, no aura, no halo, no floor, no shadow, no writing or frame, no sprite sheet. This is a new presentation asset based on the project's supplied franchise reference; exact cinematic anatomy and motion remain subject to comparison."
     }
   ]
 }

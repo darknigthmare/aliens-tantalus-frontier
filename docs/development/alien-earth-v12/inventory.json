@@ -16,7 +16,7 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 21
+    "generatedImages": 24
   },
   "chapters": [
     {
@@ -10578,10 +10578,12 @@
       "note": "Tenue tactique Prodigy ; coiffure et insignes à affiner sur davantage de plans.",
       "source": "FX_CAST",
       "status": "silhouette provisoire à affiner",
-      "generatedAsset": null,
+      "generatedAsset": "siberian-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "observedAppearance20261202FXPortraits": "Portrait FX: tresses bordeaux/magenta et casque de communication, veste de secours à sangles visibles. Les jambes ne sont pas documentées."
     },
     {
       "id": "rashidi",
@@ -10595,10 +10597,12 @@
       "note": "Tenue de secours ; armes et équipement exacts par scène à compléter.",
       "source": "FX_CAST",
       "status": "silhouette provisoire à affiner",
-      "generatedAsset": null,
+      "generatedAsset": "rashidi-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "observedAppearance20261202FXPortraits": "Portrait FX: cheveux sombres ondulés, barbe courte, petite boucle argentée et chaîne fine, débardeur gris; bas de tenue adapté."
     },
     {
       "id": "atom",
@@ -10612,10 +10616,12 @@
       "note": "Conseiller de Boy Kavalier ; tenue et variantes de scène non certifiées.",
       "source": "FX_CAST",
       "status": "silhouette provisoire à affiner",
-      "generatedAsset": null,
+      "generatedAsset": "atom-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "observedAppearance20261202FXPortraits": "Portrait FX: crâne chauve, visage rasé, costume marine, chemise blanche et cravate sombre; bas de tenue adapté."
     },
     {
       "id": "yutani",
@@ -12396,6 +12402,108 @@
       "costumeChapter": 2,
       "catalogueOnly": true,
       "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "siberian-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/siberian-idle.png",
+      "bytes": 1579502,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "ededb5224cb3a64ecb6ec99916e29c91a14389e827f6dab99927117051e3b590",
+      "gitBlobSha": "a7e522eebb7bf5f06e1633037e3a3cd648d041fb",
+      "label": "Siberian — tresses et casque de communication",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-siberian"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        287,
+        23,
+        433,
+        1505
+      ],
+      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "rashidi-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png",
+      "bytes": 1592090,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "740fded0df7889ccdc5188a3ccd9a2821efcbad5d42a75864fc9f00436f181fb",
+      "gitBlobSha": "ecab4c3993e6f3f7c0fe90553619f8cffadced4e",
+      "label": "Rashidi — débardeur gris",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-rashidi"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        274,
+        10,
+        438,
+        1519
+      ],
+      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "atom-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/atom-idle.png",
+      "bytes": 1335054,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "094d8c6bde2b12cf0f57ff925c439dc9b0083bfe35bf8239dea319a5317d4de8",
+      "gitBlobSha": "d5acceee4991bbe8cae182dd2fbd4b942f42acac",
+      "label": "Atom Eins — costume marine",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-atom"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        290,
+        20,
+        425,
+        1508
+      ],
+      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -12748,9 +12856,6 @@
   ],
   "remaining": {
     "humansWithoutIndividualPNG": [
-      "siberian",
-      "rashidi",
-      "atom",
       "yutani",
       "zaveri",
       "rahim",
@@ -12780,7 +12885,10 @@
       "morrow-idle",
       "smee-idle",
       "slightly-idle",
-      "tootles-idle"
+      "tootles-idle",
+      "siberian-idle",
+      "rashidi-idle",
+      "atom-idle"
     ],
     "roomMetricBlueprints": "not obtained",
     "completeRoomRasterBackgrounds": 0,

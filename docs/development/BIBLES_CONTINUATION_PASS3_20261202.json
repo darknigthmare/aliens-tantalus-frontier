@@ -1,0 +1,425 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "repository": "darknigthmare/aliens-tantalus-frontier",
+  "baseCommit": "84962a3a4dffda195b706692ac0ae5bd779b96c3",
+  "branch": "codex/bibles-continuation-20261202",
+  "pullRequest": "https://github.com/darknigthmare/aliens-tantalus-frontier/pull/89",
+  "scope": "Troisième continuation de toutes les bibles actives, reprise de sortie Bioforge et complétion des illustrations du dossier QZ17.",
+  "newOriginalPngCount": 18,
+  "newOriginalPngs": [
+    {
+      "path": "assets/dlc/aliens-1986/v126/characters/ripley-hive-pulse-idle-right.png",
+      "bytes": 1828532,
+      "sha256": "bac074ea5462d5068104f6fa92206d64b9edb777e3407d191964c075af48080c",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-01.png",
+      "bytes": 1801547,
+      "sha256": "4c1e46dd8f2ad5075ec60436509ae3de166f99fb632a31ca822ba8a7b26319ea",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-02.png",
+      "bytes": 1726346,
+      "sha256": "48c5da24066c2692da46ceceea5d7f83d67dbae51905fee4e039ff9b1dd0032b",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-03.png",
+      "bytes": 1649838,
+      "sha256": "af6849853aa05465ed335814b481e89e6a2f47d7e1445a27830d8e1b4c4056cc",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-04.png",
+      "bytes": 1733966,
+      "sha256": "854eead830e02029f963204830bdc39dba0c2d5e810dbdf3abd314780506ed6f",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-05.png",
+      "bytes": 1775084,
+      "sha256": "032e259179381a4a81e8858cbc422b6d7aee6fd5dfe6b97db329a848a25ca743",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-06.png",
+      "bytes": 1757383,
+      "sha256": "3dbff1fefb844cc3eab4576e52de110e0331d78f69b76320f5a6eac66ee8c7a3",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-07.png",
+      "bytes": 1591589,
+      "sha256": "a6140d99af7892dc6b302da7b118353ff1875c01359c8e0b0c233c42271149a8",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-08.png",
+      "bytes": 1706140,
+      "sha256": "f46b7c83872564e320cb3e136941764d4a8b1635923d13cf605e812c1cd7fd55",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v182/betty-crew/legs.png",
+      "bytes": 1375842,
+      "sha256": "8560ceecbeec374f5a1649dd5e8a4abfcbe867a389a38ec0fd5da97eb8bbad8c",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v182/betty-crew/upper.png",
+      "bytes": 1464003,
+      "sha256": "c8c97da72779567b1cb1d9343f3317b2877bb7b6fb19b4929a5f7f314aff72c8",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v182/fury-inmate/legs.png",
+      "bytes": 1453330,
+      "sha256": "790f51db56447228b0fbb3848e2e744c36d2670767aca76cb962edc91316eb65",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v182/fury-inmate/upper.png",
+      "bytes": 1732732,
+      "sha256": "03eb59e8a951a2808e444ed16608b8e0c845f9ef1f30d57a2780c7ea6c398cb8",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/story/qz17-v189/pda-email.png",
+      "bytes": 2748622,
+      "sha256": "b5ddd6d74ebac0d74d11f26c73276d3ac1d86320862c381205685068db44464d",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/story/qz17-v189/written-order.png",
+      "bytes": 2449377,
+      "sha256": "772388bac8db13816b801feb76426706e01b40f9438ace80d4ac473522ff529f",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/atom-idle.png",
+      "bytes": 1335054,
+      "sha256": "094d8c6bde2b12cf0f57ff925c439dc9b0083bfe35bf8239dea319a5317d4de8",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png",
+      "bytes": 1592090,
+      "sha256": "740fded0df7889ccdc5188a3ccd9a2821efcbad5d42a75864fc9f00436f181fb",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/siberian-idle.png",
+      "bytes": 1579502,
+      "sha256": "ededb5224cb3a64ecb6ec99916e29c91a14389e827f6dab99927117051e3b590",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    }
+  ],
+  "exactCopiedPngCount": 3,
+  "exactCopiedPngs": [
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-dead-right.png",
+      "bytes": 2025583,
+      "sha256": "a856860b93e01d0b5fc862b7b592c99ab4c10515e3d2accad3c1dbb46b7ed0fb",
+      "size": [
+        1900,
+        828
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png",
+      "bytes": 1801730,
+      "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/facehugger-dead-right.png",
+      "bytes": 1406828,
+      "sha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8",
+      "size": [
+        1536,
+        1024
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    }
+  ],
+  "approved1to1": 0,
+  "workstreams": [
+    {
+      "id": "tantalus-costumes",
+      "newOutfits": [
+        "franchise-fury-inmate",
+        "franchise-betty-crew"
+      ],
+      "newAtlases": 4,
+      "equippableFranchiseCostumes": 19,
+      "missingPlayerCostumesRemaining": 12,
+      "newNodeTests": 5,
+      "geometryNodeTests": 23,
+      "sharedNodeTests": 64,
+      "nativeChecks": 24,
+      "nativeCaptures": 200,
+      "coldCacheChecks": 6,
+      "limits": [
+        "Work-layer adaptations of Dillon and Christie; coats, holsters and weapons excluded.",
+        "Operator identity and equipment remain independent of clothing; source references do not certify1:1."
+      ]
+    },
+    {
+      "id": "qz17-dossier",
+      "pieceCount": 8,
+      "visualSources": 9,
+      "preservedOriginals": 3,
+      "newOriginals": 2,
+      "reusedSources": 4,
+      "nodeTests": 19,
+      "nativeChecks": 21,
+      "captures": 10,
+      "limits": [
+        "Two exclusive acquired route flags choose seal or cradle; ambiguous raw flags retain text only.",
+        "Native import normalizes conflicting route flags; direct ambiguous data is tested in Node.",
+        "CASSIUS keeps the original native directives painter; Wren is a witness portrait, not a ledger page.",
+        "PlaySeconds increases natively on reload; evidence, decisions and other campaign counters stay unchanged."
+      ]
+    },
+    {
+      "id": "covenant",
+      "bible": "docs/covenant/BIBLE_COVENANT_V021.json",
+      "newOriginalPngs": 8,
+      "productionPngs": 163,
+      "runtimePngs": 107,
+      "cataloguePngs": 56,
+      "cycles": 9,
+      "phases": 72,
+      "mobileNpcProfilesWithoutWalkRemaining": 11,
+      "nodeTests": 83,
+      "fullNativeChecks": 83,
+      "farisNativeChecks": 12,
+      "limits": [
+        "Illustrated walk adaptation with stylized amplitude; not frame-matched film locomotion.",
+        "Discarded candidate phases remain outside production; David cycle and player running cycles remain incomplete.",
+        "Historical bibles017–020 and all old PNG bytes preserved."
+      ]
+    },
+    {
+      "id": "aliens-1986",
+      "bible": "docs/development/aliens-1986-costumes-v126/bible.json",
+      "newOriginalPngs": 1,
+      "reusedNewtPose": true,
+      "productionPngs": 170,
+      "presentationExtensionRevision": 126,
+      "assetRevision": 126,
+      "newNodeTests": 6,
+      "nativeChecks": 64,
+      "equipmentRegressionChecks": 21,
+      "directionRegressionChecks": 33,
+      "limits": [
+        "Ripley pulse-idle and Newt drain-idle only; no rescued-child, loader duel or new campaign chronology is implied.",
+        "New idle pose includes the true pulse gun; incompatible selections retain the native armed renderer.",
+        "The V116 source is unchanged; its derived copy contains one exact optional selector hook."
+      ]
+    },
+    {
+      "id": "alien-earth",
+      "newCatalogueCharacters": [
+        "siberian",
+        "rashidi",
+        "atom"
+      ],
+      "newWorldNpcs": 0,
+      "productionPngs": 24,
+      "charactersWithoutPngRemaining": 10,
+      "rasterTests": 36,
+      "derivativeChecks": 6,
+      "nativeChecks": 7,
+      "limits": [
+        "All three are catalogue references; a console speaker is not an invented world body.",
+        "Unseen legs and shoes are adaptations."
+      ]
+    },
+    {
+      "id": "fleuve-de-la-douleur",
+      "newOriginalPngs": 0,
+      "exactCopiedPngs": 3,
+      "productionPngs": 88,
+      "subjectsWithoutDedicatedImageRemaining": 187,
+      "subjectsWithoutAnyImageRemaining": 186,
+      "nodeTests": 38,
+      "nativeChecks": 216,
+      "captures": 10,
+      "limits": [
+        "ImageGen adult generation failed and produced no file; it is not retried or credited.",
+        "Living adult uses the existing user reference; adult/facehugger corpses reuse existing admitted PNGs.",
+        "Native navigation cache is rebuilt on import as designed; physical state, acid TTL, ammo and counters are retained."
+      ]
+    },
+    {
+      "id": "bioforge-egress",
+      "newImageCount": 0,
+      "nodeTests": 198,
+      "nodeTestFiles": 5,
+      "nativeChecks": 40,
+      "captures": 16,
+      "limits": [
+        "Development-server observation; exact final build recheck pending.",
+        "Return checkpoint is additive inside runtimeV81; main save schema52 unchanged.",
+        "Abrupt shutdown without lifecycle event may lose the last0.5s; no offline decontamination credit.",
+        "Rejected writes restore durable state without declaring exit success."
+      ]
+    }
+  ],
+  "validation": {
+    "state": "SCOPED_CHECKS_PASS_GLOBAL_VALIDATION_PENDING",
+    "historicalEvidenceTransferred": false,
+    "oldReceiptTablesPreserved": [
+      {
+        "count": 69,
+        "jsonSha256": "41c92786a0b440f7539ccd9346889d4bc967ef04a5761d231df0a7e38d1747fe"
+      },
+      {
+        "count": 69,
+        "jsonSha256": "12877ddf8474955c07dd9f102fd04c23e4d3e53ec5c6f380d36d6e0ecb9b7de2"
+      }
+    ],
+    "sourceCheck": {
+      "ok": true,
+      "files": 7481,
+      "assets": 2216,
+      "privateDocuments": 0,
+      "log": "work/pass3-source-check-clean.log"
+    },
+    "releaseBuild": "pending",
+    "builtArtifactCheck": "pending",
+    "nodeReleaseRun": {
+      "state": "RUNNING",
+      "uniqueTestFiles": 450,
+      "log": "work/pass3-node-release-all.log"
+    },
+    "remoteCi": {
+      "state": "NO_RUN_OBSERVED_ON_PREVIOUS_HEAD",
+      "previousHead": "84962a3a4dffda195b706692ac0ae5bd779b96c3",
+      "cause": "Not established by public workflow/run/check-suite observations. Git push was ordinary; no workflow permission or trigger was changed.",
+      "diagnosticSource": "work/pass3-ci/actions-trigger-observation.json"
+    },
+    "newCoverage": {
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "log": "work/pass3-new-coverage-final.log"
+    },
+    "historicalAndTerminalCoverage": {
+      "tests": 51,
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0,
+      "historicalTestsPreserved": 36,
+      "log": "work/bibles-pass3-fixture-recovery/tests-first.log"
+    }
+  },
+  "notes": [
+    "New originals, byte-identical copies and new consumers of old images are separate counts.",
+    "The previous complete Node run passed8475 tests with0failures and1skip; that historical result is not transferred to this pass.",
+    "No full gameplay, global completion percentage or artistic1:1 approval is inferred from image availability or technical checks."
+  ]
+}

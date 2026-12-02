@@ -97,7 +97,13 @@ Même fixture et même parcours clavier qu'au §1, sur la branche de la refonte.
 | 16, 17, 18, 19 lisibilité | HUD en haut à droite, invites « E — … » dans le monde, légende à droite, terminal réduit pendant la marche, terminal mobile sans chevauchement, voile de premier plan à 18 %. |
 | 22, 23 | Zones renommées (sas biologique = la chambre entre deux portes ; admission ensuite) ; consoles et cabine déplacées hors des battants. |
 
-Restent : quête `ship-bioforge` (15), lisibilité du canvas mobile (18 : le canvas reste à l'échelle 0,3), images définitives, étage d'observation praticable, reprise exacte pendant la sortie.
+À la fin de cette refonte, restaient : quête `ship-bioforge` (15), lisibilité du canvas mobile (18 : le canvas reste à l'échelle 0,3), images définitives, étage d'observation praticable et reprise exacte pendant la sortie. Ces constats restent l’instantané de ce lot.
+
+### Continuation du 2 décembre 2026 — reprise de la sortie
+
+La phase `return` reprend désormais la même session et son checkpoint de sortie dans `runtimeV81` : position physique, inventaire, décontamination partielle ou terminée et état de la porte. La préparation ne crée plus implicitement une session neuve depuis ce retour ; le lancement explicite d’une nouvelle session garde son comportement. Les données étrangères ou invalides ne déverrouillent pas le sas. Un refus d’écriture restaure le dernier état durable et ne crédite pas la sortie.
+
+Les arrêts/vue/rechargements conservent le dernier état sauvegardé ; la période en déplacement est de 0,5 s, sans avancement hors ligne. Une fermeture brutale sans événement peut donc perdre au plus cette dernière période. Cinq suites consommateurs passent 198 tests. Le parcours sur serveur de développement passe 40 contrôles avec deux rechargements réels ; la validation sur le build final est suivie séparément. Le reçu conserve aussi l’erreur initiale de pilote qui assimilait Échap à une pause moteur au lieu du menu natif. Aucun art ni constat de fidélité 1:1 n’est ajouté par cette mécanique.
 
 ### Coût de rendu, même scène avant/après
 
