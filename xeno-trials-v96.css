@@ -425,7 +425,10 @@
 #xeno-trials-v96[data-xt-step="combat"]:has([data-xt="lab-controls"]:not([hidden])) .xt-arena-screen > [data-xt="practice-hud"]{visibility:hidden}
 #xeno-trials-v96[data-xt-step="combat"] [data-xt="pause-overlay"]:has([data-xt="lab-controls"]:not([hidden])){justify-content:end}
 @media(orientation:portrait){#xeno-trials-v96[data-xt-step="combat"] [data-xt="pause-overlay"]:has([data-xt="lab-controls"]:not([hidden])){justify-content:stretch}}
-#xeno-trials-v96 [data-xt-advanced-start="low-guard-punish"] {
+#xeno-trials-v96 [data-xt-advanced-start="low-guard-punish"],
+#xeno-trials-v96 [data-xt-advanced-start="assist-punish"],
+#xeno-trials-v96 [data-xt-advanced-selection="assistPunishDummy"],
+#xeno-trials-v96 [data-xt-advanced-selection="assistPunishProfile"] {
   min-height: 44px;
   min-width: 44px;
   font-size: 12px;

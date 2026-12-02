@@ -1,4 +1,4 @@
-import { completeXenoTrialsModelTrainingV240, completeXenoTrialsLowDefenseTrainingV243 } from './xeno-trials-progress-v96.js';
+import { completeXenoTrialsModelTrainingV240, completeXenoTrialsLowDefenseTrainingV243, completeXenoTrialsAssistPunishTrainingV246 } from './xeno-trials-progress-v96.js';
 import { buildXenoTrialsCoopConfigV236 as buildXenoTrialsCoopConfigV234, renderXenoTrialsCoopFormV236 as renderXenoTrialsCoopFormV234 } from './xeno-trials-coop-ui-v236.js';
 import { saveXenoTrialsCoopCheckpointV236, loadXenoTrialsCoopCheckpointV236,
   removeXenoTrialsCoopCheckpointV236 } from './xeno-trials-coop-checkpoint-v236.js';
@@ -8,8 +8,9 @@ import { renderXenoTrialsBindingsEditorV234, formatXenoTrialsKeyV234 } from './x
 import { loadXenoTrialsPadBindingsV235, saveXenoTrialsPadBindingsV235, resetXenoTrialsPadBindingsV235 } from './xeno-trials-pad-bindings-v235.js';
 import { renderXenoTrialsPadBindingsEditorV235, readXenoTrialsPadBindingsEditorV235, formatXenoTrialsPadControlV235 } from './xeno-trials-pad-bindings-ui-v235.js';
 import { renderXenoTrialsInvestigationsBoardV236 as renderXenoTrialsInvestigationsBoardV235 } from './xeno-trials-investigations-ui-v236.js';
-import { getXenoTrialsAdvancedTrainingConfigV243 as getXenoTrialsAdvancedTrainingConfigV234 } from './xeno-trials-low-defense-training-v243.js';
-import { renderXenoTrialsAdvancedTrainingBoardV243 as renderXenoTrialsAdvancedTrainingBoardV234, readXenoTrialsAdvancedTrainingSelectionV243 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-low-defense-training-ui-v243.js';
+import { getXenoTrialsAdvancedTrainingConfigV246 as getXenoTrialsAdvancedTrainingConfigV234,
+  XENO_TRIALS_ASSIST_PUNISH_INTERRUPTED_V246 } from './xeno-trials-assist-punish-training-v246.js';
+import { renderXenoTrialsAdvancedTrainingBoardV246 as renderXenoTrialsAdvancedTrainingBoardV234, readXenoTrialsAdvancedTrainingSelectionV246 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-assist-punish-training-ui-v246.js';
 import { createXenoTrialsArchiveMapV234, loadXenoTrialsArchiveMapV234, saveXenoTrialsArchiveMapV234,
   selectXenoTrialsArchiveNodeV234, claimXenoTrialsArchiveFragmentV234, renderXenoTrialsArchiveMapV234 } from './xeno-trials-archive-map-v234.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_V245 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV245 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v245.js';
@@ -988,7 +989,8 @@ export class XenoTrialsUiV96 {
     const completion = this.runtime.getAdvancedTrainingCompletionV234();
     const transaction = id === 'model-mastery' ? completeXenoTrialsModelTrainingV240(this.getProgress(), completion)
       : id === 'low-guard-punish' ? completeXenoTrialsLowDefenseTrainingV243(this.getProgress(), completion)
-        : completeXenoTrialsAdvancedTrainingV234(this.getProgress(), id);
+        : id === 'assist-punish' ? completeXenoTrialsAssistPunishTrainingV246(this.getProgress(), completion)
+          : completeXenoTrialsAdvancedTrainingV234(this.getProgress(), id);
     return transaction.applied ? this.commit(transaction, { pauseOnFailure: false }) : transaction.reason === 'already-complete';
   }
   openArchivesV234() {
@@ -1814,8 +1816,20 @@ export class XenoTrialsUiV96 {
         if (saved) coopSavedReplayIdV236 = record.id;
         return saved;
       },
-      canUseModelTrainingV240: () => this.active && this.canCommit() && this.generation === generation
-        && this.activeAdvancedOwnerV234 === this.getOwnerIdV233() && this.selectionStep === 'combat',
+      canUseModelTrainingV240: () => {
+        const allowed = this.active && this.canCommit() && this.generation === generation
+          && this.activeAdvancedOwnerV234 === this.getOwnerIdV233() && this.selectionStep === 'combat';
+        if (advancedTrainingV234 !== 'assist-punish') return allowed;
+        const current = allowed && !this.root.ownerDocument?.hidden && this.root.ownerDocument?.hasFocus?.() !== false;
+        if (!current && this.active && this.generation === generation && this.selectionStep === 'combat') {
+          // A stopped workshop has no RAF left to refresh its HUD on focus return.
+          this.el('advanced-cue').textContent = XENO_TRIALS_ASSIST_PUNISH_INTERRUPTED_V246;
+          this.el('advanced-tip').textContent = 'Relâchez les commandes puis relancez l’atelier.';
+          this.el('advanced-hud').setAttribute('data-state', 'stopped');
+          this.el('advanced-actions').hidden = false; this.el('advanced-save').hidden = true;
+        }
+        return current;
+      },
       getBindingsV234: () => this.bindingsV234, getPadBindingsV235: () => this.padBindingsV235, recordReplayV232: !advancedTrainingV234 && (tournamentRunV233 ? tournamentRunV233.run.session.record : this.exhibitionSelectionV232.record !== false),
       onReplayV232: record => {
         const receipt = appendXenoTrialsReplayV232(this.replayStorageV232(), record);

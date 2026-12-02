@@ -1,5 +1,6 @@
 import { normalizeXenoTrialsModelTrainingMarksV240, validCompletionV240 } from './xeno-trials-model-training-v240.js';
 import { XENO_TRIALS_LOW_DEFENSE_ID_V243, validXenoTrialsLowDefenseCompletionV243 } from './xeno-trials-low-defense-training-v243.js';
+import { XENO_TRIALS_ASSIST_PUNISH_ID_V246, validXenoTrialsAssistPunishCompletionV246 } from './xeno-trials-assist-punish-training-v246.js';
 import { XENO_TRIALS_ADVANCED_TRAINING_V235 as XENO_TRIALS_ADVANCED_TRAINING_V234 } from './xeno-trials-advanced-training-v235.js';
 import { normalizeXenoTrialsInvestigationsProgressV235, collectXenoTrialsInvestigationClueStateV235,
   claimXenoTrialsInvestigationStateV235 } from './xeno-trials-investigations-v235.js';
@@ -130,7 +131,8 @@ export function normalizeXenoTrialsProgressV96(value) {
   const modelTrainingMarksV240 = normalizeXenoTrialsModelTrainingMarksV240(value.modelTrainingClearedV240);
   if (modelTrainingMarksV240.length) base.modelTrainingClearedV240 = modelTrainingMarksV240;
   if (Array.isArray(value.advancedTrainingClearedV234)) base.advancedTrainingClearedV234 = [...new Set(value.advancedTrainingClearedV234)]
-      .filter(id => id === XENO_TRIALS_LOW_DEFENSE_ID_V243 || XENO_TRIALS_ADVANCED_TRAINING_V234.some(entry => entry.id === id));
+      .filter(id => id === XENO_TRIALS_LOW_DEFENSE_ID_V243 || id === XENO_TRIALS_ASSIST_PUNISH_ID_V246
+        || XENO_TRIALS_ADVANCED_TRAINING_V234.some(entry => entry.id === id));
   if (value.investigationsV235 !== undefined)
     base.investigationsV235 = normalizeXenoTrialsInvestigationsProgressV235(value.investigationsV235, base);
   if (value.investigationsV236 !== undefined)
@@ -421,6 +423,17 @@ export function completeXenoTrialsLowDefenseTrainingV243(value, receipt) {
   if (state.advancedTrainingClearedV234?.includes(XENO_TRIALS_LOW_DEFENSE_ID_V243))
     return { applied: false, state, reason: 'already-complete' };
   state.advancedTrainingClearedV234 = [...(state.advancedTrainingClearedV234 || []), XENO_TRIALS_LOW_DEFENSE_ID_V243];
+  return { applied: true, state };
+}
+
+/** Only the live, exact support-counter observer can issue this local mark. */
+export function completeXenoTrialsAssistPunishTrainingV246(value, receipt) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  if (state.pending || !validXenoTrialsAssistPunishCompletionV246(receipt, state))
+    return { applied: false, state, reason: 'assist-punish-workshop-unavailable' };
+  if (state.advancedTrainingClearedV234?.includes(XENO_TRIALS_ASSIST_PUNISH_ID_V246))
+    return { applied: false, state, reason: 'already-complete' };
+  state.advancedTrainingClearedV234 = [...(state.advancedTrainingClearedV234 || []), XENO_TRIALS_ASSIST_PUNISH_ID_V246];
   return { applied: true, state };
 }
 
