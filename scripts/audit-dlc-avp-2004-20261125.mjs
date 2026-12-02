@@ -1655,7 +1655,7 @@ export const BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202 = Object.freeze({
   },
   "package.json": {
     "previousSha256": "03c503570f1a99ce89da0277a27100b16d2d18403af6950f479df981a50d03a9",
-    "currentSha256": "5b7d2b9d830bf9045c3f3b88e344f96fb9b27892094dc36cc955128032fa572e"
+    "currentSha256": "f45d92f5daea939595c3fa06bd9b61afae01d79b9921e8ca5f5196b2bb94731a"
   },
   "scripts/build-asset-filter.mjs": {
     "previousSha256": "7d22313a8b4769e87431f447496bf5328abc8857f64ccb811b5647fe490428d5",
@@ -1713,6 +1713,10 @@ export const BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202 = Object.freeze({
     "previousSha256": "0601e705f45e91932f48055cfa98a7f9b63bb4e4c0c7d83008f16096b158c5c5",
     "currentSha256": "0e98b877f02708b08b4a715f35bc27740439722954957cd688c35a1f281775a6"
   },
+  "scripts/verify-aliens1986-dlc-integration.mjs": {
+    "previousSha256": "2736f8e804c987e5edfc613d4cb63a464646ab43717b8d8b75f15fa07e318fe9",
+    "currentSha256": "6a00b7357d4d0463b88ecde54e1114d622cf159a2ecf4d99b3abbb2708425cf4"
+  },
   "scripts/verify-aliens1986-raster-presentation-v116.mjs": {
     "previousSha256": "653f36c7e9eea2d19fce9d9826bc13fc9d30c57ae4669ef282555608ce3aad3b",
     "currentSha256": "9182350b37e673d8c17a02c9bee661d1410274e08f8afbdd333e4b91f1b6b6c9"
@@ -1723,7 +1727,7 @@ export const BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202 = Object.freeze({
   },
   "scripts/verify-audit-v143.mjs": {
     "previousSha256": "47bca55ae28f46f07aa4801226847e1f486f85b8f894c38b6c259c298f2b133c",
-    "currentSha256": "a4040f99f05c7245c79c74f378b96f5fd87aead3218e3b1c2b356014f7017381"
+    "currentSha256": "78909e9f3b59586f0cbf937b6af118dd5dd7aba8e9ed9149a08cb9ece33d7b29"
   },
   "scripts/verify-bibles-continuation-pass2-20261202.mjs": {
     "previousSha256": "0fcdcbe019aac5bbdfb821f42cf48f5239d28702dfaab055c7c2799615d40f13",
@@ -1760,6 +1764,10 @@ export const BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202 = Object.freeze({
   "scripts/verify-public-release-v86.mjs": {
     "previousSha256": "c254e46d191d6b5ccf08878a38bf14190e0f7732d1a29ae84d055fb459eb8cb2",
     "currentSha256": "ef06fe2cbba8d73f84dadfbecea1ee45b7edd2abe7e54686d6a254010136b13a"
+  },
+  "scripts/verify-river-of-pain-integration.mjs": {
+    "previousSha256": "65a89cdf019b0be2f410969a6fbcc61cdf4ee14cc7e572faeccba04caa736e24",
+    "currentSha256": "8b13b0dbed0dfc19ba6aaa3edd6968bc6d1f0a06848915455eb18712d369f514"
   },
   "scripts/verify-river-of-pain-sprites-browser.py": {
     "previousSha256": "d529e77b8efd2f36da08a56b49644ffba893a3292c411353f34e4e2692cfe1e8",

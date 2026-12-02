@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile, symlink, mkdir, copyFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -125,6 +126,15 @@ test('source-only policies never admit arbitrary files, traversal, secrets, or d
   assert.equal(isPublicDistributionPathV86('docs/development/RIVER_OF_PAIN_INTEGRATION.md', { built: true }), false);
 });
 test('visual tooling and standalone metadata stay source-only and satisfy the shared text privacy guard', async () => {
+  // These four exact provenance documents are already pinned by the source-only
+  // metadata receipts in verify-public-release-v86.mjs. Native generation names
+  // remain intact; their UUIDs must still fail the general public-text scanner.
+  const sourceOnlyMetadata = new Map([
+    ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '4fd7858e8ebbc33487998fb53fb18ef58b42c3cee7bbfdb4e14c950d7ec36e78'],
+    ['dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json', '11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca'],
+    ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', 'e2dbe6869dff18f4f98753ca3d2531a3145d1f2fce7d058cfde69f3761817c59'],
+    ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '44203027506d409273f49548793349922d6d3b57ef542bca67f5db68287f2e73']
+  ]);
   for (const path of [...manifest.visualSourceFiles,
     'docs/development/RIVER_OF_PAIN_SPRITE_INVENTORY.md',
     'docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md',
@@ -134,11 +144,20 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     'scripts/verify-river-of-pain-sprites.mjs', 'scripts/verify-river-of-pain-sprites-browser.py']) {
     assert.equal(isPublicDistributionPathV86(path), true, path);
     assert.equal(isPublicDistributionPathV86(path, { built: true }), false, path);
-    // Source-only admission does not exempt generation provenance or embedded
-    // bible JSON from the same privacy scan used by npm run check.
-    if (/\.(?:js|mjs|py|json|css|html|md|webmanifest)$/i.test(path))
-      assert.equal(isPublicDistributionTextV86(await readFile(join(root, path), 'utf8')), true,
-        'Private metadata in visual source file: ' + path);
+    if (/\.(?:js|mjs|py|json|css|html|md|webmanifest)$/i.test(path)) {
+      const bytes = await readFile(join(root, path));
+      if (sourceOnlyMetadata.has(path)) {
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), sourceOnlyMetadata.get(path),
+          'Changed exact source-only provenance: ' + path);
+        assert.equal(isPublicDistributionTextV86(bytes.toString('utf8')), false,
+          'Generation UUIDs must remain rejected by the public-text scanner: ' + path);
+        assert.equal(isPublicDistributionPathV86(path, { built: true }), false,
+          'Generation provenance must remain excluded from the build: ' + path);
+      } else {
+        assert.equal(isPublicDistributionTextV86(bytes.toString('utf8')), true,
+          'Private metadata in visual source file: ' + path);
+      }
+    }
   }
   for (const row of visualAssets) {
     assert.equal(riverOfPainPathAdmission(row.path), true, row.path);

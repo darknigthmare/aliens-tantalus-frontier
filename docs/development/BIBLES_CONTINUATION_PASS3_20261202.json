@@ -316,7 +316,8 @@
       "limits": [
         "Ripley pulse-idle and Newt drain-idle only; no rescued-child, loader duel or new campaign chronology is implied.",
         "New idle pose includes the true pulse gun; incompatible selections retain the native armed renderer.",
-        "The V116 source is unchanged; its derived copy contains one exact optional selector hook."
+        "The V116 source is unchanged; its derived copy contains one exact optional selector hook.",
+        "The64-check V126 browser receipt precedes two final HTML identity tags. Reversing only those tags restores the observed HTML bytes; directions33 was rerun on the final tagged derivative."
       ]
     },
     {
@@ -361,7 +362,7 @@
       "nativeChecks": 40,
       "captures": 16,
       "limits": [
-        "Development-server observation; exact final build recheck pending.",
+        "Development-server40-check observation independently repeated on the final static build:40/40pass,16captures,0browsererrors.",
         "Return checkpoint is additive inside runtimeV81; main save schema52 unchanged.",
         "Abrupt shutdown without lifecycle event may lose the last0.5s; no offline decontamination credit.",
         "Rejected writes restore durable state without declaring exit success."
@@ -369,7 +370,7 @@
     }
   ],
   "validation": {
-    "state": "SCOPED_CHECKS_PASS_GLOBAL_VALIDATION_PENDING",
+    "state": "RUNTIME_BUILD_AND_NATIVE_CHECKS_PASS_VALIDATION_CORRECTIONS_RUNNING",
     "historicalEvidenceTransferred": false,
     "oldReceiptTablesPreserved": [
       {
@@ -388,18 +389,62 @@
       "privateDocuments": 0,
       "log": "work/pass3-source-check-clean.log"
     },
-    "releaseBuild": "pending",
-    "builtArtifactCheck": "pending",
+    "releaseBuild": {
+      "ok": true,
+      "sourceCommit": "66ae3f318febb786fc3dfd7bc06e458d4c1b9869",
+      "buildId": "143.0.0+66ae3f318feb",
+      "files": 3127,
+      "saveSchema": 52,
+      "manifestSha256": "895a2315acf80d02191e59dd949f61174c27ee5605ddd98bae55868198a54413",
+      "log": "work/pass3-build-final.log"
+    },
+    "builtArtifactCheck": {
+      "ok": true,
+      "sourceCommit": "66ae3f318febb786fc3dfd7bc06e458d4c1b9869",
+      "files": 3127,
+      "shell": 951,
+      "manifestSha256": "895a2315acf80d02191e59dd949f61174c27ee5605ddd98bae55868198a54413",
+      "log": "work/pass3-check-built-final.log"
+    },
     "nodeReleaseRun": {
-      "state": "RUNNING",
-      "uniqueTestFiles": 450,
-      "log": "work/pass3-node-release-all.log"
+      "state": "PENDING_RESTART_ON_FROZEN_453_FILE_COVERAGE",
+      "uniqueTestFiles": 453,
+      "log": "work/pass3-node-release-all-frozen.log",
+      "previousAttempt": {
+        "log": "work/pass3-node-release-all.log",
+        "state": "INTERRUPTED_FOR_VALIDATOR_CORRECTIONS",
+        "exitCode": 130,
+        "completedVerdict": false,
+        "reason": "Remote CI exposed obsolete Aliens and Fleuve assertions. An explicit Node alias now adds the three Aliens integration/succession/presentation files previously omitted behind a compound npm preflight. A historical-source check also observed the shared oracle correction while this first run was active. No runtime or PNG was changed during these corrections."
+      }
     },
     "remoteCi": {
-      "state": "NO_RUN_OBSERVED_ON_PREVIOUS_HEAD",
-      "previousHead": "84962a3a4dffda195b706692ac0ae5bd779b96c3",
-      "cause": "Not established by public workflow/run/check-suite observations. Git push was ordinary; no workflow permission or trigger was changed.",
-      "diagnosticSource": "work/pass3-ci/actions-trigger-observation.json"
+      "state": "GITHUB_ACTIONS_CHECKS_OBSERVED_RUNNING",
+      "sourceCommit": "66ae3f318febb786fc3dfd7bc06e458d4c1b9869",
+      "checkSuitesObserved": 13,
+      "checkJobsObserved": 28,
+      "success": 4,
+      "inProgress": 16,
+      "queued": 8,
+      "failed": 0,
+      "diagnosticSource": "work/pass3-ci/summary.json",
+      "limits": [
+        "A current check-runs endpoint shows the real jobs while workflow run collections still return older data.",
+        "This is an observation during execution, not a claim that remote CI has passed.",
+        "Previous head84962a3a had no observed Actions runs; no trigger, permission or workflow was changed to start the new jobs."
+      ],
+      "firstCodeCommitFailures": [
+        {
+          "name": "Aliens1986",
+          "runId": 46939786897,
+          "cause": "Three obsolete verifier assertions; corrected with exact new version, source fixture and predecessor checks."
+        },
+        {
+          "name": "River of Pain",
+          "runId": 46939786669,
+          "cause": "Generic text oracle ignored four already-pinned source-only provenance files; corrected without relaxing scanner or build exclusion."
+        }
+      ]
     },
     "newCoverage": {
       "tests": 24,
@@ -415,6 +460,52 @@
       "skipped": 0,
       "historicalTestsPreserved": 36,
       "log": "work/bibles-pass3-fixture-recovery/tests-first.log"
+    },
+    "sourceCommit": "66ae3f318febb786fc3dfd7bc06e458d4c1b9869",
+    "builtBrowserChecks": [
+      {
+        "id": "bioforge-egress",
+        "ok": true,
+        "passed": 40,
+        "failed": 0,
+        "captures": 16,
+        "report": "work/pass3-bioforge-built/report-1366x768.json",
+        "reportSha256": "c575081275b67628db29ac9dcf1cba46244a61700671120458cdc445f3c3c8aa",
+        "sourceCommit": "66ae3f318febb786fc3dfd7bc06e458d4c1b9869",
+        "manifestSha256": "895a2315acf80d02191e59dd949f61174c27ee5605ddd98bae55868198a54413"
+      },
+      {
+        "id": "qz17-dossier",
+        "ok": true,
+        "passed": 21,
+        "failed": 0,
+        "captures": 10,
+        "report": "work/pass3-qz17-built/report.json",
+        "reportSha256": "22af56b3ad4e568c092cb6389f1a3d34189c672090b681c3a1ec53ddc9fa689e",
+        "sourceCommit": "66ae3f318febb786fc3dfd7bc06e458d4c1b9869",
+        "manifestSha256": "895a2315acf80d02191e59dd949f61174c27ee5605ddd98bae55868198a54413",
+        "limits": [
+          "Service workers blocked for this static artifact UI check; offline caching is not covered.",
+          "Native reload credits session playSeconds; acquired evidence and campaign counters remain unchanged."
+        ]
+      }
+    ],
+    "validationCorrections": {
+      "runtimeOrPngChanges": false,
+      "files": [
+        "scripts/verify-aliens1986-dlc-integration.mjs",
+        "scripts/verify-river-of-pain-integration.mjs",
+        "package.json",
+        "scripts/verify-audit-v143.mjs",
+        "scripts/audit-dlc-avp-2004-20261125.mjs",
+        "scripts/verify-dlc-audit-succession.mjs"
+      ],
+      "checks": [
+        "Aliens builder126/126/170 and exact V124 prefix; full V125/V126 source fixture; strict source chain through both added endpoints.",
+        "Four exact source-only Fleuve provenance hashes stay rejected by the generic public text scanner and excluded from build.",
+        "Release coverage includes Aliens integration, source succession and presentation exactly once.",
+        "The first two receipt tables and historical inverse layers remain unchanged."
+      ]
     }
   },
   "notes": [

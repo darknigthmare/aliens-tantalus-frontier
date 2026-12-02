@@ -485,6 +485,15 @@ test('release runner deduplicates aliases and refuses an empty or executable she
   assert.throws(() => collectReleaseTestsV143({}));
   assert.throws(() => collectReleaseTestsV143({ 'test:bad': 'node --test scripts/ok.mjs;evil' }));
 });
+test('release runner covers the Aliens integration, source succession and presentation behind the preserved npm preflight', async () => {
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.ok(pkg.scripts['test:dlc:aliens1986'].startsWith('npm --prefix modules/aliens-1986/v114 run check && node --test '));
+  const files = collectReleaseTestsV143(pkg.scripts);
+  for (const path of ['scripts/verify-aliens1986-dlc-integration.mjs',
+    'scripts/verify-aliens1986-main-succession-v116.mjs', 'scripts/verify-aliens1986-raster-presentation-v116.mjs']) {
+    assert.equal(files.filter(file => file === path).length, 1, 'Missing or duplicated Aliens release coverage: ' + path);
+  }
+});
 test('release runner includes the complete Earth suite once and keeps other globs closed', async () => {
   const directory = 'modules/alien-earth/v12/tests/';
   const expected = (await readdir(new URL('../' + directory, import.meta.url)))

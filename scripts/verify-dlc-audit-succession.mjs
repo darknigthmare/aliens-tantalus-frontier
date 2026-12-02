@@ -354,12 +354,16 @@ const biblesPass3PublishedRecovery = {
   "package.json": [
     [
       0,
-      26605
+      24450
+    ],
+    [
+      24649,
+      26804
     ],
     "    \"test:bibles:continuation:20261202:pass2\": \"node --test scripts/verify-costume-parts-v181.mjs scripts/verify-aliens1986-raster-equipment-v125.mjs scripts/verify-story-dossier-illustrations-v188.mjs scripts/verify-bibles-continuation-pass2-20261202.mjs\"\n",
     [
-      27119,
-      27228
+      27318,
+      27427
     ]
   ],
   "scripts/build-asset-filter.mjs": [
@@ -396,7 +400,11 @@ const biblesPass3PublishedRecovery = {
     "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass2-20261202');\n",
     [
       20138,
-      47776
+      35488
+    ],
+    [
+      36223,
+      48511
     ]
   ],
   "scripts/verify-public-release-v86.mjs": [
