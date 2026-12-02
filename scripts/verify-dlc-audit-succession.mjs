@@ -1233,6 +1233,58 @@ test('the real verifier accepts the passe 12 bytes and refuses the published or 
 });
 
 
+// Source-only PR #69 is now admitted by the dedicated Covenant adapter.
+// The original host receipt (V116 6c42dac3 -> 7b5d58ef) stays in its
+// original parent commit, not spliced into the later cumulative host chain.
+test('Covenant source-art PR #69 preserves the exact six original files and rejects every build admission', () => {
+  const directory = 'docs/development/covenant-sprites-20261126';
+  const pins = Object.freeze({
+  "README.md": "6de47528db2bc0ae2a117f313ba7ba51ef18f209",
+  "facehugger-covenant.png": "8f1161acdb6b59a0fcb9ab61b9647686fb18c3ce",
+  "gallery.html": "81002cd2a9e28e3e7624860aaae31b6246eb62f6",
+  "manifest.json": "6abaa8555e264fb96c327e984fdee3df61161b95",
+  "neomorph-adult-citadel.png": "a6579a83b7b5c92cfa1eb1c6b08a1eb0283b1935",
+  "ovomorph-covenant.png": "d66bc57c9fdc4061752e315a160a78271e82b446"
+});
+  const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+  const filter = createBuildAssetFilter(projectRoot);
+  assert.equal(isPublicDistributionPathV86(directory, {directory:true}), true);
+  assert.equal(isPublicDistributionPathV86(directory), false);
+  assert.equal(isPublicDistributionPathV86(directory, {directory:true,built:true}), false);
+  assert.deepEqual(readdirSync(join(projectRoot,directory)).sort(), Object.keys(pins).sort());
+  assert.equal(filter(join(projectRoot,directory)), false);
+  for(const [name,blob] of Object.entries(pins)) {
+    const path = directory+'/'+name;
+    assert.ok(lstatSync(join(projectRoot,path)).isFile(), path);
+    assert.equal(lstatSync(join(projectRoot,path)).isSymbolicLink(), false, path);
+    const bytes=readCurrent(path);
+    const gitBlob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+    assert.equal(gitBlob,blob,'Original source bytes changed: '+path);
+    assert.equal(isPublicDistributionPathV86(path), true, path);
+    assert.equal(isPublicDistributionPathV86(path,{directory:true}), false,path);
+    assert.equal(isPublicDistributionPathV86(path,{built:true}), false,path);
+    assert.equal(filter(join(projectRoot,path)), false, path);
+  }
+  const manifest=JSON.parse(readCurrent(directory+'/manifest.json'));
+  assert.equal(manifest.assetCount,3);
+  assert.equal(manifest.runtimeIntegrated,false);
+  assert.equal(manifest.verified1to1,false);
+  assert.equal(manifest.assets.reduce((n,row)=>n+row.sizeBytes,0),4414495);
+  for(const row of manifest.assets) {
+    const bytes=readCurrent(row.path);
+    assert.equal(bytes.length,row.sizeBytes);
+    assert.equal(sha(bytes),row.sha256);
+    assert.equal(row.runtimeIntegrated,false);
+    assert.equal(row.verified1to1,false);
+  }
+  for(const path of [directory+'/extra.png',directory+'/nested/file.png',
+    directory+'/README.md/extra',directory+'/../README.md',directory+'/manifest.JSON']) {
+    assert.equal(isPublicDistributionPathV86(path),false,path);
+    assert.equal(isPublicDistributionPathV86(path,{directory:true}),false,path);
+    assert.equal(isPublicDistributionPathV86(path,{built:true}),false,path);
+  }
+});
+
 test('AVP relief PR #74 advances the exact cumulative filter and rejects old or unknown live bytes', () => {
   assert.equal(reliefBaseline, '0a8deacfe73daafa932a4b42e4ddb7c65071a65e');
   assert.deepEqual(Object.keys(reliefSuccessors), [reliefGuardPath]);
