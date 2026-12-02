@@ -1110,6 +1110,10 @@ export const BIBLES_CONTINUATION_SUCCESSORS_20261202 = Object.freeze({
     "previousSha256": "a222001299699f6ecb2e3e0c6558d6f4a9a32fb0d4d142dd0b319f0ad62a2459",
     "currentSha256": "de813592c9a97da4a6dd888aacf9dd9156475221f6375e50d7df81ce48b43d44"
   },
+  "scripts/verify-audit-v143.mjs": {
+    "previousSha256": "8bc7a0edd6d59b6323ed66be564d259f9834c1db8b596c78a7f65899ee1b8556",
+    "currentSha256": "3907cd77be5d2127267b61479d53404eb1bc390bb987ea0d196a5a8e8afcea6c"
+  },
   "scripts/verify-costume-atlases-v165.mjs": {
     "previousSha256": "9110d44e1c69721d8ba26eb83b61f2bbd6e709d6db11664db167632068ef1dee",
     "currentSha256": "37c66294f65b09132a5b46deae0aa9ba4c0799df94949eba8f69375fdccaeef1"
