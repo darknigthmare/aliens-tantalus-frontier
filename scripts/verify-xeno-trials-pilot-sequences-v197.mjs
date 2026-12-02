@@ -165,3 +165,51 @@ test('legacy terminal timelines and non-KO verdicts keep their floor, contacts a
   assert.equal(createXenoTrialsPilotOutroV197(match), null);
   assert.equal(pilots.length, 5);
 });
+
+
+// Exercise the exact browser QA predicate, including malformed metadata that
+// the presentation sampler alone does not use as an admission receipt.
+test('native rig QA admits only exact served V197 terminal receipts and preserves historical refusals', async () => {
+  const qa = readFileSync(new URL('./qa-native-rig-catalog-v165.py', import.meta.url), 'utf8');
+  const source = qa.match(/TERMINAL_ADMISSION_JS = r"""([\s\S]*?)"""/)[1];
+  const localSource = source.replaceAll("'/src/", "'" + new URL('../src/', import.meta.url).href);
+  const inspect = Function('return (' + localSource + ')')();
+  // Declared Node verdict fixture; the browser obtains its verdict by native
+  // keyboard/CPU play and never assigns health, outcome, clock or participants.
+  const id = 'import-game-afe2-harbinger';
+  const state = createXenoTrialsMatchV96({playerId:id,opponentId:'prowler',introSeconds:0});
+  state.phase = 'match-over';
+  state.result = {completed:true,winner:'player',reason:'time',matchId:state.config.matchId,durationTicks:state.tick};
+  state.outroV155 = {...createXenoTrialsPilotOutroV197(state),elapsedMs:500};
+  const before = JSON.stringify(state);
+  assert.equal((await inspect({state,fighterId:id})).ok,true);
+  const expected = Object.fromEntries(['fighterId','sequenceId','rigId'].map(key=>[key,state.outroV155.participants[0][key]]));
+  assert.equal((await inspect({state,fighterId:id,expected})).ok,true);
+  const neutral = structuredClone(state); neutral.outroV155.elapsedMs = 0;
+  const waiting = await inspect({state:neutral,fighterId:id});
+  assert.equal(waiting.ok,false); assert.equal(waiting.pending,true);
+  assert.equal(neutral.outroV155.elapsedMs,0);
+  assert.equal(JSON.stringify(state),before);
+  const inspectChanged = async change => {
+    const altered = structuredClone(state); change(altered);
+    assert.equal((await inspect({state:altered,fighterId:id})).ok,false);
+  };
+  for(const patch of [{revision:155},{sequenceId:id+'::forged::v197'},{rigId:'rig-v154-prowler'},{kind:'outro-ko'},{side:'opponent'}])
+    await inspectChanged(s=>Object.assign(s.outroV155.participants[0],patch));
+  await inspectChanged(s=>s.outroV155.participants.push({...s.outroV155.participants[0]}));
+  await inspectChanged(s=>s.result.durationTicks++);
+  await inspectChanged(s=>s.outroV155.winner='opponent');
+  await inspectChanged(s=>s.outroV155.durationMs++);
+  await inspectChanged(s=>s.outroV155.phase='complete');
+  await inspectChanged(s=>s.outroV155.elapsedMs=-1);
+  for(const key of ['terminalV156','landingV157','exitV157'])
+    await inspectChanged(s=>{s[key]={participants:[{...s.outroV155.participants[0]}]};});
+  const absent = structuredClone(state); absent.outroV155 = null;
+  assert.equal((await inspect({state:absent,fighterId:id})).ok,true);
+  const disappeared = await inspect({state:absent,fighterId:id,expected});
+  assert.equal(disappeared.ok,false); assert.equal(disappeared.observedExpected,false);
+  const removed = structuredClone(state); removed.outroV155.participants = [];
+  assert.equal((await inspect({state:removed,fighterId:id,expected})).ok,false);
+  const changedExpected = {...expected,sequenceId:id+'::forged::v197'};
+  assert.equal((await inspect({state,fighterId:id,expected:changedExpected})).ok,false);
+});

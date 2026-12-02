@@ -1705,6 +1705,10 @@ export const BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202 = Object.freeze({
     "previousSha256": "15c9b50131913756a651ba4dcedba03f1da3d7e72d9b61b4a2e49f52168058ef",
     "currentSha256": "010602fd3f7c6c4c889671744e9686bbb14e0b62f7296da4173c4aa4c3f8f471"
   },
+  "scripts/qa-native-rig-catalog-v165.py": {
+    "previousSha256": "447b46ee6555f231c17911d469b1aae9e501dd89c4bfcf012f208adce628ac27",
+    "currentSha256": "fad650b7add54dc9aa80dfb34abdd476864a0dcb84041323f374b1ff26bfc63e"
+  },
   "scripts/river-of-pain-manifest.json": {
     "previousSha256": "d52d9baec35d0bf73b770aa47a5cac66ca4fe054e50f93b78a5d9f8352152dbb",
     "currentSha256": "72da39161b16336db56a27e92ebf392592b5cf8dceb43b4720074458116c8fd9"
@@ -1776,6 +1780,10 @@ export const BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202 = Object.freeze({
   "scripts/verify-river-of-pain-sprites.mjs": {
     "previousSha256": "97bc872cab33712f6e43293fe31917b41a424c9265afa600d92beec6e15da550",
     "currentSha256": "4df9bebcf8fc3e05fa0078173865687f503874267000981fb359b666cbcebde7"
+  },
+  "scripts/verify-xeno-trials-pilot-sequences-v197.mjs": {
+    "previousSha256": "bbcd1f814cd6384cb11632ed2ef1cef1d13091f31885856d7ca5966b5d2ec453",
+    "currentSha256": "091fd88744310d207f657e2d87308ec6b48df916e2c1513ba8bdb697525781bd"
   },
   "specs/013-bioforge/spec.md": {
     "previousSha256": "a5ad9f411ee151ef0456f1edf22df897802ae189c29995d1485c833b220c3f86",
