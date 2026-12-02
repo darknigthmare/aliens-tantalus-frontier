@@ -916,12 +916,31 @@ export const TANTALUS_PASSE12_SUCCESSORS_20261128 = Object.freeze(Object.fromEnt
 ));
 // END TANTALUS PASSE 12 HOST RECEIPTS 20261128
 
+// BEGIN AVP RELIEF RECONCILIATION RECEIPT 20261130
+// Preserve the two original source-art receipts in their original branch
+// 7e565f05582f20a91274fca30e83962a430b9dd2. The cumulative host verifier is not changed.
+// Advance only the current, already reviewed build filter to exclude this
+// exact source-only directory, after all existing successor chains.
+export const AVP_RELIEF_RECONCILIATION_BASELINE_20261130 = '0a8deacfe73daafa932a4b42e4ddb7c65071a65e';
+export const AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130 = Object.freeze({
+  'scripts/build-asset-filter.mjs': Object.freeze({
+    previousSha256: '088d0ede8a8460c2b56329f3372e2b4c77d62b6b4a51d8dc65a16d2b180d2785',
+    currentSha256: '2aa2662aa9e6158b9aef2cd5c3154e59da6fb9c2aa3a283b34e17eda014a2319'
+  })
+});
+export function reviewedAvpReliefReconciliationDigest20261130(path, endpoint) {
+  return advanceReceipt(path, endpoint, AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130,
+    'Broken current-host-to-AVP-relief source chain: ');
+}
+// END AVP RELIEF RECONCILIATION RECEIPT 20261130
+
 // Final link of every chain that resolves through this terminal, whichever
 // branch published the endpoint: an unlisted path keeps its endpoint, a listed
 // path must arrive with its exact ba7d8a4d bytes.
 export function reviewedTantalusPasse12Digest20261128(path, endpoint) {
-  return advanceReceipt(path, endpoint, TANTALUS_PASSE12_SUCCESSORS_20261128,
+  const published = advanceReceipt(path, endpoint, TANTALUS_PASSE12_SUCCESSORS_20261128,
     'Broken published-head-to-Tantalus-passe-12 source chain: ');
+  return reviewedAvpReliefReconciliationDigest20261130(path, published);
 }
 
 export function reviewedCovenantV017BibleDigest20261126(path, endpoint) {
@@ -1068,8 +1087,13 @@ export function avpHostRuntimeSources20261125(view) {
         'Broken merged-bible-to-Covenant-V017 source chain: ' + path);
       endpoints.add(continuation.previousSha256); endpoints.add(continuation.currentSha256);
     }
+    const relief = AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130[path];
+    if (relief && result[path] === relief.currentSha256) continue;
     const passe12 = TANTALUS_PASSE12_SUCCESSORS_20261128[path];
-    if (passe12 && result[path] === passe12.currentSha256) continue;
+    if (passe12 && result[path] === passe12.currentSha256) {
+      result[path] = reviewedAvpReliefReconciliationDigest20261130(path, result[path]);
+      continue;
+    }
     assert.ok(endpoints.has(result[path]), 'Incorrect AVP host runtime view predecessor: ' + path);
     const mergedEndpoint = merge ? merge.currentSha256
       : (Object.hasOwn(AVP_COVENANT_SUCCESSORS_20261126, path)
@@ -1259,6 +1283,14 @@ export function verifyAvpHostSources20261125(readSource = readRepository) {
       || AVP_FIORINA_QA_SUCCESSORS_20261125[path] || AVP_ALIENS_JOIN_SUCCESSORS_20261125[path]
       || AVP_FIORINA_SPRITES_SUCCESSORS_20261125[path] || AVP_DLC_BIBLE_BRIDGE_SUCCESSORS_20261126[path]).previousSha256;
     assert.equal(sha(readSource(path)), reviewedAvpHostDigest20261125(path, seed), 'Unreviewed AVP host source bytes: ' + path);
+  }
+  assert.ok(Object.isFrozen(AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130));
+  assert.deepEqual(Object.keys(AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130), ['scripts/build-asset-filter.mjs']);
+  for (const [path, receipt] of Object.entries(AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130)) {
+    assert.ok(Object.isFrozen(receipt));
+    assert.equal(receipt.previousSha256, COVENANT_DLC_BIBLE_MERGE_SOURCES_20261126[path].currentSha256);
+    assert.equal(sha(readSource(path)), reviewedAvpReliefReconciliationDigest20261130(path, receipt.previousSha256),
+      'Unreviewed AVP relief reconciliation bytes: ' + path);
   }
   assert.ok(Object.isFrozen(TANTALUS_PASSE12_SUCCESSORS_20261128));
   for (const [path, receipt] of Object.entries(TANTALUS_PASSE12_SUCCESSORS_20261128)) {

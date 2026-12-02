@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, lstatSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { AVP_HOST_BASELINE_20261125 as baseline, AVP_HOST_SUCCESSORS_20261125 as successors,
   AVP_FIORINA_JOIN_BASELINES_20261125 as joinBaselines,
   AVP_FIORINA_INCOMING_SOURCES_20261125 as incomingSources,
@@ -41,11 +43,14 @@ import { AVP_HOST_BASELINE_20261125 as baseline, AVP_HOST_SUCCESSORS_20261125 as
   AVP_COVENANT_V012_SUCCESSORS_20261126 as covenantV012Successors,
   reviewedCovenantV012HostDigest20261126 as advanceCovenantV012Passe12,
   reviewedFiorinaSpriteHostDigest20261125 as advanceSpritesPasse12,
-  reviewedAliensIncomingDigest20261125 as advanceAliensPasse12,
-  reviewedAvpHostDigest20261125 as advancePasse12, avpHostRuntimeSources20261125 as runtimeViewPasse12,
-  verifyAvpHostSources20261125 as verifyPasse12,
+  reviewedAliensIncomingDigest20261125 as advanceAliensLatest,
+  reviewedAvpHostDigest20261125 as advanceLatest, avpHostRuntimeSources20261125 as runtimeViewLatest,
+  verifyAvpHostSources20261125 as verifyLatest,
   TANTALUS_PASSE12_BASELINE_20261128 as passe12Baseline,
   TANTALUS_PASSE12_SUCCESSORS_20261128 as passe12Successors,
+  AVP_RELIEF_RECONCILIATION_BASELINE_20261130 as reliefBaseline,
+  AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130 as reliefSuccessors,
+  reviewedAvpReliefReconciliationDigest20261130 as advanceRelief,
   reviewedTantalusPasse12Digest20261128 as advanceOnlyPasse12 } from './audit-dlc-avp-2004-20261125.mjs';
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 import { createBuildAssetFilter, EXCLUDED_BUILD_ASSET_PATHS } from './build-asset-filter.mjs';
@@ -54,8 +59,35 @@ import { XENO_TRIALS_TANTALUS_JOIN_V206 as xenoJoin,
   reviewedXenoTrialsTantalusJoinV206 as reviewedXenoTrialsTantalusJoinPasse12,
   verifyXenoTrialsTantalusJoinV206 as verifyXenoTrialsTantalusJoinPasse12 } from './audit-xeno-production-assets-v206.mjs';
 
-const readCurrent = path => readFileSync(new URL('../' + path, import.meta.url));
+const readLive = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+// Reconstruct the exact pre-relief build filter for the unchanged historical
+// assertions. Both endpoints are pinned; unknown current bytes fail closed.
+const reliefGuardPath = 'scripts/build-asset-filter.mjs';
+const reliefExclusion = "  'assets/openai/sprites/avp2004-reliefs-v001',\n";
+function readCurrent(path) {
+  const bytes = readLive(path);
+  if (path !== reliefGuardPath) return bytes;
+  const receipt = reliefSuccessors[path];
+  assert.equal(sha(bytes), receipt.currentSha256, 'Unreviewed live relief build filter');
+  const source = bytes.toString('utf8');
+  assert.equal(source.split(reliefExclusion).length, 2);
+  const original = Buffer.from(source.replace(reliefExclusion, ''));
+  assert.equal(sha(original), receipt.previousSha256, 'Exact pre-relief filter not recovered');
+  return original;
+}
+const beforeRelief = (path, digest) => reliefSuccessors[path]?.currentSha256 === digest
+  ? reliefSuccessors[path].previousSha256 : digest;
+const advancePasse12 = (path, endpoint) => beforeRelief(path, advanceLatest(path, endpoint));
+const advanceAliensPasse12 = (path, endpoint) => beforeRelief(path, advanceAliensLatest(path, endpoint));
+const runtimeViewPasse12 = view => Object.freeze(Object.fromEntries(Object.entries(runtimeViewLatest(view))
+  .map(([path,digest]) => [path,beforeRelief(path,digest)])));
+const currentReliefReader = reader => path => {
+  const bytes = reader(path);
+  return path === reliefGuardPath && sha(bytes) === reliefSuccessors[path].previousSha256
+    ? readLive(path) : bytes;
+};
+const verifyPasse12 = (reader = readCurrent) => verifyLatest(currentReliefReader(reader));
 
 // Tantalus passe 12 follows the published ba7d8a4d head. Every historical test
 // below keeps its original assertions and literals: it reads the exact ba7d8a4d
@@ -149,7 +181,7 @@ function publishedBeforePasse12(path, current) {
 const read = path => Object.hasOwn(passe12Successors, path) ? publishedBeforePasse12(path, readCurrent(path)) : readCurrent(path);
 const beforePasse12 = (path, digest) => Object.hasOwn(passe12Successors, path)
   && digest === passe12Successors[path].currentSha256 ? passe12Successors[path].previousSha256 : digest;
-const publishedDigest = advanceCurrent => (path, endpoint) => beforePasse12(path, advanceCurrent(path, endpoint));
+const publishedDigest = advanceCurrent => (path, endpoint) => beforePasse12(path, beforeRelief(path, advanceCurrent(path, endpoint)));
 // Exact ba7d8a4d bytes stand for the reviewed current bytes; any other bytes
 // reach the real verifier unchanged and must be refused by it.
 const currentReader = reader => path => {
@@ -171,7 +203,7 @@ const reviewedXenoTrialsTantalusJoinV206 = publishedDigest(reviewedXenoTrialsTan
 const runtimeView = view => Object.freeze(Object.fromEntries(Object.entries(runtimeViewPasse12(view))
   .map(([path, digest]) => [path, beforePasse12(path, digest)])));
 const verify = (reader = read) => verifyPasse12(currentReader(reader));
-const verifyXenoTrialsTantalusJoinV206 = (reader = read) => verifyXenoTrialsTantalusJoinPasse12(currentReader(reader));
+const verifyXenoTrialsTantalusJoinV206 = (reader = read) => verifyXenoTrialsTantalusJoinPasse12(currentReliefReader(currentReader(reader)));
 const audit = 'scripts/audit-dlc-avp-2004-20261125.mjs';
 const expectedPaths = [
   "index.html",
@@ -1251,4 +1283,83 @@ test('Covenant source-art PR #69 preserves the exact six original files and reje
     assert.equal(isPublicDistributionPathV86(path,{directory:true}),false,path);
     assert.equal(isPublicDistributionPathV86(path,{built:true}),false,path);
   }
+});
+
+test('AVP relief PR #74 advances the exact cumulative filter and rejects old or unknown live bytes', () => {
+  assert.equal(reliefBaseline, '0a8deacfe73daafa932a4b42e4ddb7c65071a65e');
+  assert.deepEqual(Object.keys(reliefSuccessors), [reliefGuardPath]);
+  const receipt = reliefSuccessors[reliefGuardPath];
+  assert.equal(sha(readCurrent(reliefGuardPath)), receipt.previousSha256);
+  assert.equal(sha(readLive(reliefGuardPath)), receipt.currentSha256);
+  assert.equal(advanceRelief(reliefGuardPath, receipt.previousSha256), receipt.currentSha256);
+  for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+    assert.throws(() => advanceRelief(reliefGuardPath, digest), /Broken current-host-to-AVP-relief source chain/);
+  assert.equal(advanceLatest(reliefGuardPath, firstEndpoint(reliefGuardPath)), receipt.currentSha256);
+  for (const digest of [receipt.previousSha256, receipt.currentSha256])
+    assert.deepEqual(runtimeViewLatest({[reliefGuardPath]:digest}), {[reliefGuardPath]:receipt.currentSha256});
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+  assert.throws(() => verifyLatest(path => path === reliefGuardPath ? readCurrent(path) : readLive(path)),
+    /Unreviewed AVP host source bytes/);
+  assert.throws(() => verifyLatest(path => path === reliefGuardPath ? Buffer.concat([readLive(path),Buffer.from(' ')]) : readLive(path)),
+    /Unreviewed AVP host source bytes/);
+});
+
+test('AVP relief source admission preserves the eight exact files and five PNG fingerprints', () => {
+  const directory = 'assets/openai/sprites/avp2004-reliefs-v001';
+  const pins = Object.freeze({
+  "GALLERY.md": "fe52ff3e2fac5cb140470dffd2d94c2e60236aa0",
+  "README.md": "cf0d082ee44a53ef50ce054f58ffd44ec5ec9631",
+  "avp2004-crowned-human-relief-tile.png": "dab2ec328ea492eca6e89dfdde374b54e540f57d",
+  "avp2004-headdress-human-relief-tile.png": "a4beb318a8789106df87511daca985e9fc75cbea",
+  "avp2004-mask-relief-tile.png": "2a5e4045e1659217c0b48cd4f037d7d808be3e1c",
+  "avp2004-ritual-wall-panel.png": "7357e2c20af83c5e4dc55941e94923bdc3a09298",
+  "avp2004-serpent-relief-tile.png": "88b0cd389d414418fa26bfe8b7b485c2627959e9",
+  "manifest.json": "422e9bcf087fce25ecbabe0cb2aab4ab116c7892"
+});
+  const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+  assert.deepEqual(readdirSync(join(projectRoot,directory)).sort(),Object.keys(pins).sort());
+  assert.equal(isPublicDistributionPathV86(directory,{directory:true}),true);
+  assert.equal(isPublicDistributionPathV86(directory),false);
+  assert.equal(isPublicDistributionPathV86(directory,{directory:true,built:true}),false);
+  for(const [name,blob] of Object.entries(pins)) {
+    const path=directory+'/'+name, bytes=readLive(path);
+    const stat=lstatSync(join(projectRoot,path));
+    assert.ok(stat.isFile()&&!stat.isSymbolicLink());
+    assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),blob);
+    assert.equal(isPublicDistributionPathV86(path),true,path);
+    assert.equal(isPublicDistributionPathV86(path,{directory:true}),false,path);
+    assert.equal(isPublicDistributionPathV86(path,{built:true}),false,path);
+  }
+  const manifest=JSON.parse(readLive(directory+'/manifest.json'));
+  assert.equal(manifest.spriteCount,5);
+  assert.equal(manifest.totalPngBytes,17995777);
+  assert.equal(manifest.entries.reduce((n,row)=>n+row.bytes,0),17995777);
+  for(const row of manifest.entries) {
+    const bytes=readLive(row.repositoryPath);
+    assert.equal(bytes.length,row.bytes);
+    assert.equal(sha(bytes),row.sha256);
+    assert.equal(pins[row.file],row.git_blob_sha);
+  }
+  for(const path of [directory+'/extra.png',directory+'/nested/file.png',
+    directory+'/README.md/extra',directory+'/../README.md',directory+'/manifest.JSON']) {
+    assert.equal(isPublicDistributionPathV86(path),false,path);
+    assert.equal(isPublicDistributionPathV86(path,{directory:true}),false,path);
+    assert.equal(isPublicDistributionPathV86(path,{built:true}),false,path);
+  }
+});
+
+test('AVP relief real build copy excludes all candidates and retains an unrelated asset',async()=>{
+  const temporary=await mkdtemp(join(tmpdir(),'avp-relief-reconciliation-'));
+  try {
+    const source=join(temporary,'source'),output=join(temporary,'output'),directory='assets/openai/sprites/avp2004-reliefs-v001';
+    await mkdir(join(source,directory,'unknown'),{recursive:true});
+    await writeFile(join(source,directory,'avp2004-ritual-wall-panel.png'),'candidate fixture');
+    await writeFile(join(source,directory,'unknown','extra.png'),'unreviewed fixture');
+    await writeFile(join(source,'assets','control.png'),'unrelated fixture');
+    assert.ok(EXCLUDED_BUILD_ASSET_PATHS.includes(directory));
+    await cp(join(source,'assets'),join(output,'assets'),{recursive:true,filter:createBuildAssetFilter(source)});
+    assert.equal(await readFile(join(output,'assets','control.png'),'utf8'),'unrelated fixture');
+    await assert.rejects(readFile(join(output,directory,'avp2004-ritual-wall-panel.png')),{code:'ENOENT'});
+    await assert.rejects(readFile(join(output,directory,'unknown','extra.png')),{code:'ENOENT'});
+  } finally {await rm(temporary,{recursive:true,force:true});}
 });
