@@ -600,7 +600,7 @@
     }
   ],
   "combinedValidation": {
-    "state": "LOCAL_CURRENT_SCOPED_PASS_FINAL_BUILD_PENDING_REMOTE_CI",
+    "state": "LOCAL_CURRENT_SCOPED_AND_BUILD_PASS_REMOTE_FULL_CI_PENDING",
     "historicalResultsTransferred": false,
     "originalFullRun": {
       "uniqueTestFiles": 442,
@@ -620,14 +620,27 @@
       "nativeCovenantChecks": 82
     },
     "build": {
-      "codeCommit": "87b83fc6db9a1942e1481792b7835a239e55d572",
+      "codeCommit": "5e22eaa2fb9699498f702619174bcb2e8d856b7f",
+      "buildId": "143.0.0+5e22eaa2fb96",
       "files": 3087,
       "shell": 947,
-      "manifestSha256": "896aac394334237176f3358b92178eecf8e4464da3dea9426d2db0d6d631ee49",
-      "state": "PRE_PAUSED_OBSERVER_FIX_PASSED_REBUILD_PENDING"
+      "saveSchema": 52,
+      "manifestSha256": "a06e5e200d8242921bc191d216fd4448f14b832a51ceeaed213c0d1fa52e9d58",
+      "state": "BUILD_AND_BUILT_ARTIFACT_CHECK_PASS"
     },
-    "currentChecks": "Build/source/admission checks will be rerun after final source pins; remote full CI remains separate.",
-    "knownLocalFailuresRemaining": 0
+    "currentChecks": "The original full Node run remains failed in this receipt. All 30 failures were traced to the documented historical-host or wardrobe-fixture inputs and their corrected suites now pass. Final source checks, release build and built-artifact checks pass on the recorded code commit. A fresh complete remote CI run is pending and is not represented as a passing full run.",
+    "knownLocalFailuresRemaining": 0,
+    "sourceCheck": {
+      "state": "PASS",
+      "files": 7377,
+      "assets": 2193,
+      "privateDocuments": 0
+    },
+    "remoteCi": {
+      "state": "PENDING",
+      "pullRequest": "https://github.com/darknigthmare/aliens-tantalus-frontier/pull/89",
+      "codeCommit": "5e22eaa2fb9699498f702619174bcb2e8d856b7f"
+    }
   },
   "notes": [
     "14 nouveaux originaux ne sont pas 14 animations complètes.",
