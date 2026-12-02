@@ -6,7 +6,7 @@ Profils humains et créatures natifs, lieux, props et placements, équipements, 
 
 ## État de production
 
-**279 fiches**, **82 PNG runtime**, **8 illustrations de production**, **188 fiches sans image du sujet**, **187 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **85 PNG runtime**, **8 illustrations de production**, **188 fiches sans image du sujet**, **187 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
 Définition, génération, intégration et validations restent distinctes. Les illustrations de production servent à la bible ; leur présence ne modifie pas l’intégration en jeu. Aucun statut de fidélité 1:1 n’est certifié.
 
@@ -70,7 +70,7 @@ Capitaine de la garnison, personnage jouable.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [brackett-stowed-right](../assets/brackett-stowed-right.png) — 1024 × 1536, pose stowed, ancre 500/1516 ; [brackett-crouch-stowed-right](../assets/brackett-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 586/1257 ; [brackett-crouch-pulse-right](../assets/brackett-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 580/1260
+**PNG runtime :** [brackett-stowed-right](../assets/brackett-stowed-right.png) — 1024 × 1536, pose stowed, ancre 500/1516 ; [brackett-crouch-stowed-right](../assets/brackett-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 586/1257 ; [brackett-crouch-pulse-right](../assets/brackett-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 580/1260 ; [brackett-idle-pulse-right](../assets/brackett-idle-pulse-right.png) — 1024 × 1536, pose idle, ancre 505/1512
 
 **Production documentaire :** no_production_image.
 
@@ -106,7 +106,7 @@ Lieutenant Paris, personnage jouable.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [paris-stowed-right](../assets/paris-stowed-right.png) — 1024 × 1536, pose stowed, ancre 490/1523 ; [paris-crouch-stowed-right](../assets/paris-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 560/1265 ; [paris-crouch-pulse-right](../assets/paris-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 560/1267
+**PNG runtime :** [paris-stowed-right](../assets/paris-stowed-right.png) — 1024 × 1536, pose stowed, ancre 490/1523 ; [paris-crouch-stowed-right](../assets/paris-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 560/1265 ; [paris-crouch-pulse-right](../assets/paris-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 560/1267 ; [paris-idle-pulse-right](../assets/paris-idle-pulse-right.png) — 1024 × 1536, pose idle, ancre 485/1522
 
 **Production documentaire :** no_production_image.
 
@@ -178,14 +178,14 @@ Rebecca Jorden, enfant jouable dans les conduits.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [newt-idle-right](../assets/newt-idle-right.png) — 887 × 1774, pose idle, ancre 453/1766
+**PNG runtime :** [newt-idle-right](../assets/newt-idle-right.png) — 887 × 1774, pose idle, ancre 453/1766 ; [newt-crouch-right](../assets/newt-crouch-right.png) — 1102 × 1428, pose crouch, ancre 540/1391
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
 - Cycles de marche/course et transitions complets absents du registre PNG.
-- Accroupissement, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder.
+- Interaction, blessure et franchissement à produire puis raccorder ; pose accroupie immobile sans arme disponible pour la tenue de début de colonie, variante tardive après la chute non couverte.
 - Comparer visage, costume, proportions et détails asymétriques aux références de la période.
 
 **Contrôles attendus :**

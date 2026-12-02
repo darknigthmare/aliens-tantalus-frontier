@@ -2310,6 +2310,90 @@
         "status": "project-reference-adaptation",
         "note": "Pose accroupie immobile portant le M41A du projet ; identité et tenue reprises de paris-stowed-right, arme d’après le PNG natif V117. Appuis calibrés sur le corps accroupi natif. Position des bras et arme adaptée ; aucune animation de tir ni fidélité roman 1:1 certifiée."
       }
+    },
+    {
+      "id": "brackett-idle-pulse-right",
+      "file": "assets/brackett-idle-pulse-right.png",
+      "weapon": "pulse",
+      "state": "normal",
+      "bounds": {
+        "x": 201,
+        "y": 34,
+        "w": 679,
+        "h": 1478
+      },
+      "anchor": {
+        "x": 505,
+        "y": 1512
+      },
+      "sha256": "e4310c0a4cf1bdda88ef165b884a1d4e928b6a0b6dc45f779e613157d696ecee",
+      "category": "person",
+      "targetIds": [
+        "brackett"
+      ],
+      "pose": "idle",
+      "facing": 1,
+      "height": 104.73,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose fixe debout au M41A du projet ; identité, tenue et équipement repris du PNG debout mains vides et du dessin M41A natif V117. Bras et arme reconstruits ; source romanesque exacte non certifiée."
+      }
+    },
+    {
+      "id": "paris-idle-pulse-right",
+      "file": "assets/paris-idle-pulse-right.png",
+      "weapon": "pulse",
+      "state": "normal",
+      "bounds": {
+        "x": 210,
+        "y": 12,
+        "w": 714,
+        "h": 1510
+      },
+      "anchor": {
+        "x": 485,
+        "y": 1522
+      },
+      "sha256": "54d665df232d324a21d37dbe6feb58f2eb458084542d945588d885f55920a427",
+      "category": "person",
+      "targetIds": [
+        "paris"
+      ],
+      "pose": "idle",
+      "facing": 1,
+      "height": 100.78,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose fixe debout au M41A du projet ; identité, tenue et équipement repris du PNG debout mains vides et du dessin M41A natif V117. Bras et arme reconstruits ; source romanesque exacte non certifiée."
+      }
+    },
+    {
+      "id": "newt-crouch-right",
+      "file": "assets/newt-crouch-right.png",
+      "weapon": "none",
+      "state": "normal",
+      "bounds": {
+        "x": 226,
+        "y": 61,
+        "w": 667,
+        "h": 1330
+      },
+      "anchor": {
+        "x": 540,
+        "y": 1391
+      },
+      "sha256": "2a7c8a0d80e987ebb79f578de056306394495c519fcc058bcb64b83e8fde0ba4",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "crouch",
+      "facing": 1,
+      "height": 62.9943,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile, sans arme, reconstruite depuis le PNG Newt debout admis. Enfant, cheveux, deux bretelles et chaussures conservés. Anatomie et scène adaptées, sans nouvelle tenue ni certification film/roman 1:1. Sélection avant la phase 3 uniquement ; le costume natif tardif reste prioritaire après la chute."
+      }
     }
   ]
 }

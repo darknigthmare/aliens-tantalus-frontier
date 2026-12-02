@@ -7,6 +7,12 @@
   const TABLETOP = new Set(['flute', 'notebook', 'necklace', 'teaset', 'medtray', 'surgicaltray']);
   const LIVE_PROPS = new Set(['console', 'navigationdisplay', 'crane', 'freight-cart', 'freight-rail', 'freight-dock',
     'maintenance-fan', 'stone-crown', 'hydraulic-lever', 'counterweight', 'sluice-gauge']);
+  const SEAT_OCCURRENCES_V020 = Object.freeze({
+    'bridge-detail-1': Object.freeze({ room: 'bridge', kind: 'seat', xOffset: 60 }),
+    'bridge-detail-2': Object.freeze({ room: 'bridge', kind: 'seat', xOffset: 0 }),
+    'bridge-detail-3': Object.freeze({ room: 'bridge', kind: 'seat', xOffset: 0 }),
+    'landercockpit-f10-0': Object.freeze({ room: 'landercockpit', kind: 'chair', xOffset: 0 })
+  });
   const NPC_WALK_ACTORS = Object.freeze({
     'walter-cryo': Object.freeze({ room: 'cryo', role: 'walter', profile: 'walter' }),
     'upworth-comms': Object.freeze({ room: 'comms', role: 'upworth', profile: 'upworth' }),
@@ -155,8 +161,22 @@
       this.c.drawImage(sprite.image, ...b.slice(0, 2), width, height, dx, dy, width * fit, height * fit);
       this.c.restore(); this.spriteDrawsV011.weapon++;
     }
+    seatPresentationV020(o) {
+      const seat = SEAT_OCCURRENCES_V020[o.id];
+      return seat && this.engine.room.id === seat.room && o.kind === seat.kind && o.solid === false
+        ? { ...o, x: o.x + seat.xOffset } : null;
+    }
     prop(o) {
       const E = this.engine;
+      const seat = this.seatPresentationV020(o);
+      if (seat) {
+        // Presentation only: one background seat clears the rear-wall door.
+        // The same anchor and contact shadow apply to PNG and native fallback.
+        o = seat;
+        const p = this.propPoint(o);
+        if (p.x >= -o.w && p.x <= this.W + o.w)
+          this.ellipse(p.x, p.y + p.s, o.w * .44 * p.s, 3 * p.s, '#020f0b90');
+      }
       if (o.renderSuppressedByExit && E.room.exits.some(e => e.id === o.renderSuppressedByExit)) return;
       if (o.renderSuppressedBy && E.room.props.some(p => p.id === o.renderSuppressedBy)) return;
       if (LIVE_PROPS.has(o.kind)

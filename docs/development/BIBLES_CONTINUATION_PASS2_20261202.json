@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "repository": "darknigthmare/aliens-tantalus-frontier",
+  "baseCommit": "2b45e2226d1f1839fa63aa7a6df1f9aaf83b2c0a",
+  "branch": "codex/bibles-continuation-20261202",
+  "pullRequest": "https://github.com/darknigthmare/aliens-tantalus-frontier/pull/89",
+  "scope": "Seconde continuation de toutes les bibles actives, dont trois illustrations du dossier QZ17.",
+  "newOriginalPngs": [
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v181/andy-coveralls/legs.png",
+      "bytes": 1328257,
+      "sha256": "74dc7152c48a583fe76eea0663cfd81b8ca2b0080bf25c19eea75d0613fe0ffa",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v181/andy-coveralls/upper.png",
+      "bytes": 1611750,
+      "sha256": "db6fafcd5c321041572a2cea6bba112c0079ab493bcebc0f06099f577d6acf8c",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v181/navarro-jacket/legs.png",
+      "bytes": 1334420,
+      "sha256": "46269215106236b7766f5b1dd87b16c31410ed9a4aac56f23801174d1b0a1a92",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v181/navarro-jacket/upper.png",
+      "bytes": 1613100,
+      "sha256": "b1e016b352797b3423b3a46005e398f3a65bcb278bb3dc0bbdd95d6944e134cd",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/story/qz17-v188/bishop-directive.png",
+      "bytes": 2565338,
+      "sha256": "f6488f25f05c1f844cd6782d1e0b92b182f5fa20941de75a6a42c62bc90e6f34",
+      "size": [
+        1536,
+        1024
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/story/qz17-v188/depot-cradles.png",
+      "bytes": 2703685,
+      "sha256": "c09c4badab27edc07886bfcbab147397747a5c0267361da8963a37d394dfc3ce",
+      "size": [
+        1536,
+        1024
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/story/qz17-v188/priority-1843.png",
+      "bytes": 2656950,
+      "sha256": "e7c1c5afce09c26ff9717d0127106949a87bf689899d328b67111e1040bdb3e6",
+      "size": [
+        1536,
+        1024
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-idle-pulse-right.png",
+      "bytes": 1884957,
+      "sha256": "e4310c0a4cf1bdda88ef165b884a1d4e928b6a0b6dc45f779e613157d696ecee",
+      "size": [
+        1024,
+        1536
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-crouch-right.png",
+      "bytes": 1446396,
+      "sha256": "2a7c8a0d80e987ebb79f578de056306394495c519fcc058bcb64b83e8fde0ba4",
+      "size": [
+        1102,
+        1428
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-idle-pulse-right.png",
+      "bytes": 1898909,
+      "sha256": "54d665df232d324a21d37dbe6feb58f2eb458084542d945588d885f55920a427",
+      "size": [
+        1024,
+        1536
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/slightly-idle.png",
+      "bytes": 1514670,
+      "sha256": "014d27796578ed5ca12da4f6bc29e311b28aba1cef1f6b1062a8ddb5a1ad85b0",
+      "size": [
+        1024,
+        1536
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/smee-idle.png",
+      "bytes": 1598291,
+      "sha256": "d2fee08cac8c921b6b8a1c297859de974f68c69cc48320599cac0f7819f89922",
+      "size": [
+        1024,
+        1536
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/tootles-idle.png",
+      "bytes": 1551869,
+      "sha256": "81e4ba7e5e01445aadbe02ef219df22890a5992f09b34049df801bd4a5871f64",
+      "size": [
+        1024,
+        1536
+      ],
+      "pixelEditsAfterGeneration": false,
+      "verified1to1": false
+    }
+  ],
+  "newOriginalPngCount": 13,
+  "existingPngsNewlyAdmittedToBuild": 2,
+  "decorativeSeatOccurrences": 4,
+  "existingEquipmentPngsWithNewConsumers": 2,
+  "approved1to1": 0,
+  "workstreams": [
+    {
+      "id": "tantalus-costumes",
+      "newOutfits": [
+        "franchise-andy-coveralls",
+        "franchise-navarro-jacket"
+      ],
+      "newAtlases": 4,
+      "equippableFranchiseCostumes": 17,
+      "missingPlayerCostumesRemaining": 14,
+      "targetedNodeTests": 29,
+      "sharedNodeTests": 105,
+      "coldCacheNativeChecks": 6,
+      "nativeChecks": 24,
+      "limits": [
+        "Source costume photos inspected; opposite views and unseen details remain adaptations.",
+        "Andy waist bag remains a separate optional part; operator identity and weapon unchanged."
+      ],
+      "nativeCaptures": 200
+    },
+    {
+      "id": "qz17-dossier",
+      "newIllustrations": 3,
+      "pieceIds": [
+        "priority-1843",
+        "bishop-directive",
+        "depot-cradles"
+      ],
+      "newNodeTests": 7,
+      "existingAndNewNodeTests": 11,
+      "nativeChecks": 10,
+      "remainingPiecesWithoutDedicatedIllustration": 5,
+      "limits": [
+        "Original project reconstructions, not photographic evidence or film frames.",
+        "No image request for an absent piece or a closed detail; no progression mutation."
+      ]
+    },
+    {
+      "id": "covenant",
+      "bible": "docs/covenant/BIBLE_COVENANT_V020.json",
+      "productionPngs": 155,
+      "runtimePngs": 99,
+      "cataloguePngs": 56,
+      "cycles": 8,
+      "phases": 64,
+      "newOriginalPngs": 0,
+      "reusedSeatPngs": 2,
+      "seatOccurrences": 4,
+      "nodeTests": 79,
+      "nativePropChecks": 18,
+      "fullNativeChecks": 82,
+      "remaining": [
+        "12 mobile NPC profiles without integrated walk cycle.",
+        "Complete David cycle and player running cycles remain missing.",
+        "Architecture, exact lander chair support and final-set fidelity remain open.",
+        "Three intermediate Juggernaut iris states remain missing."
+      ]
+    },
+    {
+      "id": "aliens-1986",
+      "bible": "docs/development/aliens-1986-equipment-v125/bible.json",
+      "presentationExtensionRevision": 125,
+      "assetRevision": 124,
+      "cataloguePngs": 169,
+      "newOriginalPngs": 0,
+      "existingEquipmentPngsWithNewConsumers": 2,
+      "engineeringGestureKinds": 3,
+      "newNodeTests": 6,
+      "nativeEquipmentChecks": 21,
+      "nativeDirectionChecks": 33,
+      "historicalPresentationChecks": 350,
+      "limits": [
+        "No new animation cycle or simulation behaviour.",
+        "Historical source bytes, exact film fidelity and campaign/terrain/vehicle gaps remain open."
+      ]
+    },
+    {
+      "id": "alien-earth",
+      "newCatalogueCharacters": [
+        "smee",
+        "slightly",
+        "tootles"
+      ],
+      "newWorldNpcs": 0,
+      "productionPngs": 21,
+      "charactersWithoutPngRemaining": 13,
+      "rasterNodeTests": 34,
+      "derivativeChecks": 6,
+      "nativeChecks": 6,
+      "limits": [
+        "Catalogue-only rescue costumes; no automatic chapter or world selection.",
+        "Facial likeness, unseen pockets/boots and opposite views are not certified; native image halo preserved."
+      ]
+    },
+    {
+      "id": "fleuve-de-la-douleur",
+      "newPoses": [
+        "brackett-idle-pulse-right",
+        "paris-idle-pulse-right",
+        "newt-crouch-right"
+      ],
+      "productionPngs": 85,
+      "bibleRecords": 279,
+      "subjectsWithoutDedicatedImageRemaining": 188,
+      "nodeTests": 36,
+      "nativeChecks": 204,
+      "captures": 8,
+      "limits": [
+        "Static states, not full locomotion cycles.",
+        "Declared Paris chapter-8 and Newt chapter-6 imported fixtures; preceding chapters were not played for these checks.",
+        "Late Newt costume retains native fallback."
+      ]
+    }
+  ],
+  "validation": {
+    "state": "SCOPED_CHECKS_PASS_FINAL_GLOBAL_VALIDATION_IN_PROGRESS",
+    "historicalEvidenceTransferred": false,
+    "baselineCi": {
+      "head": "2b45e2226d1f1839fa63aa7a6df1f9aaf83b2c0a",
+      "covenantRun": 46914617121,
+      "aliensRun": 46914617358,
+      "excelRun": 46914617395,
+      "fullReleaseRun": 46914617203,
+      "fullReleaseConclusion": "cancelled",
+      "note": "Covenant and Aliens failures were obsolete historical-pack/direction preflights. Excel pilot assumptions required separate corrections, with their exploratory failures retained."
+    },
+    "sourceCheck": "pending",
+    "releaseBuild": "pending",
+    "builtArtifactCheck": "pending",
+    "fullCurrentNodeRun": "pending",
+    "remoteCi": "pending-final-push"
+  },
+  "notes": [
+    "Thirteen PNGs are not thirteen complete animation sets.",
+    "The first-pass 69 hash receipts stay unchanged; pass 2 has a separate exact successor chain.",
+    "No global completion percentage or film fidelity certification is inferred from these technical checks."
+  ]
+}

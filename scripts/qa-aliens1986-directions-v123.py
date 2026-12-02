@@ -163,21 +163,27 @@ import {renderAliens1986RasterV116} from './scripts/derive-aliens1986-raster-v11
 await verifyAliens1986RasterSourcesV116();const r=await renderAliens1986RasterV116();
 process.stdout.write(JSON.stringify({assets:r.assets,assetRevision:r.assetRevision,gameSha256:r.sha256}));"""
     derivative = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', code], cwd=root, text=True))
-    assert derivative['assetRevision'] == 123 and len(derivative['assets']) == 166
+    # This pilot still targets the two V123 keys. Its native renderer must
+    # receive the complete currently admitted inventory, including successors.
+    # The canonical derivation above independently checks all pinned manifests
+    # and PNG bytes; this pilot must neither freeze nor silently truncate it.
+    assert derivative['assetRevision'] >= 123
     assets = list(payload['assets'])
-    for version in (122, 123):
+    for version in range(122, derivative['assetRevision'] + 1):
         name = f'docs/development/aliens-1986-sprites-v{version}/manifest.json'
         blob = (root / name).read_bytes()
         payload['provenance']['manifestHashes'][name] = sha(blob)
         assets.extend(json.loads(blob)['assets'])
-    assert len(assets) == len({a['id'] for a in assets}) == 166
+    assert len(assets) == len({a['id'] for a in assets}) == len(derivative['assets'])
+    assert [{key: asset[key] for key in ('id', 'path', 'sha256', 'bytes')} for asset in assets] == derivative['assets']
+    assert all(identity in {asset['id'] for asset in assets} for identity in IDS)
     for asset in assets:
         path = root / asset['path']
         assert path.is_file() and not path.is_symlink() and path.resolve() == path
         routes['/' + asset['path']] = (path, 'image/png')
     payload.update({'assets': assets, 'ids': IDS, 'currentManifest': CURRENT})
-    payload['provenance'].update({'gameSha256': derivative['gameSha256'], 'assetRevision': 123,
-        'verifiedPngCount': 166, 'fixtureSources': {'script': sha(Path(__file__).read_bytes()), 'html': sha(HTML.encode()), 'javascript': sha(JS.encode())}})
+    payload['provenance'].update({'gameSha256': derivative['gameSha256'], 'assetRevision': derivative['assetRevision'],
+        'verifiedPngCount': len(assets), 'fixtureSources': {'script': sha(Path(__file__).read_bytes()), 'html': sha(HTML.encode()), 'javascript': sha(JS.encode())}})
     return payload, routes
 
 

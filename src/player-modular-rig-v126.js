@@ -1,3 +1,4 @@
+import { getPlayerCostumeWaistPouchV181 } from './player-costume-parts-v181.js';
 import { resolveSpriteDrawableV134 } from './sprite-alpha-policy-v134.js';
 import { normalizePlayerAppearanceV126 } from './player-appearance-v126.js';
 import {
@@ -217,7 +218,8 @@ export function resolvePlayerModularRigV126({bodyRig,appearance,images}={}) {
   // The pack follows the spine late (V188 presentation); zero without it.
   const lean=Math.atan2(anatomical.neck.x-anatomical.waist.x,anatomical.waist.y-anatomical.neck.y)+finite(bodyRig.motionPackAngleV188);
   const layers=[];
-  if(slots.back) {
+  const waistPouch=getPlayerCostumeWaistPouchV181(slots.back,bodyRig.facing);
+  if(slots.back && !waistPouch) {
     const colonialBack=getPlayerColonialBackV129(slots.back,bodyRig.facing);
     const p=colonialBack?.part || PLAYER_MODULAR_RIG_PARTS_V126.back[slots.back];
     const anchor=point(sourceShoulders.near.x-8,sourceShoulders.near.y-12);
@@ -256,6 +258,14 @@ export function resolvePlayerModularRigV126({bodyRig,appearance,images}={}) {
     point(belt.x-512,belt.y+3*bodyRig.scale)],clipMatrix:{a:1,b:0,c:0,d:1,e:0,f:0},
     sourceSeparation:'jacket-above-articulated-belt'} : {};
   layers.push(layer('torso','torso',slots.torso,colonialTorso?.asset || UPPER,anatomical.family,torsoPart,torsoMatrix,beltClip));
+  if(waistPouch) {
+    const p=waistPouch.part,beltPoint=validPoint(bodyRig.modularBeltV142)
+      ? bodyRig.modularBeltV142 : transformPoint(m,anatomical.waist);
+    const s=p.scale*bodyRig.scale;
+    layers.push(layer('waist-pouch','back',slots.back,waistPouch.asset,'front-waist-pouch',p,
+      attachment(p.mount,point(beltPoint.x+bodyRig.facing*6*bodyRig.scale,beltPoint.y),
+        s*bodyRig.facing*p.sourceFacing,s),{sourceSeparation:'independent-optional-waist-pouch'}));
+  }
   if(slots.helmet) {
     const colonialHelmet=getPlayerCostumeHelmetV165(slots.helmet,bodyRig.facing)
       || getPlayerColonialHelmetV129(slots.helmet,bodyRig.facing);

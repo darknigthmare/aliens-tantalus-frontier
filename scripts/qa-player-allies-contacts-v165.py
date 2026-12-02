@@ -219,13 +219,12 @@ def stop_case(page, index, phase_bin):
             leg = b['legs'][side]
             penetrations.append(max(leg['heel']['y'], leg['toe']['y']) - floor)
             if a['contacts']['feet'][side]['planted'] and b['contacts']['feet'][side]['planted']:
-                old = a['legs'][side]['sole']
-                drifting.append(math.hypot(leg['sole']['x'] - old['x'], leg['sole']['y'] - old['y']))
+                drifting.append(supported_contact_drift(a, b, side))
     final = rows[-1]['visual']['locomotion']
     spread = abs(final['legs']['near']['ankle']['x'] - final['legs']['far']['ankle']['x'])
     metrics = {'case': index, 'targetPhaseBin': phase_bin, 'actualReleasePhase': rows[0]['visual']['locomotion']['phase'],
                'observedFrames': len(rows), 'stopRecoveryObservedSamples': recovery_samples,
-               'restAnkleSpread': spread, 'maximumConsecutiveSupportedSoleDrift': max(drifting, default=0),
+               'restAnkleSpread': spread, 'maximumConsecutiveSupportedContactDrift': max(drifting, default=0),
                'maximumBootBelowFloor': max(penetrations, default=0), 'finalMode': final['mode']}
     report.setdefault('stops', []).append(metrics)
     check('stop' + str(index) + ': reached supports stay fixed and actual boots remain above the deck',
@@ -233,6 +232,13 @@ def stop_case(page, index, phase_bin):
     if args.comparison_stage == 'after':
         check('stop' + str(index) + ': the final rest uses a bounded stance after the one-shot recovery',
               spread < 30 and final['mode'] == 'idle' and not final.get('stopRecoveryV165'))
+
+
+def supported_contact_drift(previous, current, side):
+    # V188 rolls an opaque boot around its planted toe or heel. The geometric
+    # sole midpoint can move while this actual ground contact remains fixed.
+    return math.dist([previous['contacts']['feet'][side]['point'][axis] for axis in ['x', 'y']],
+                     [current['contacts']['feet'][side]['point'][axis] for axis in ['x', 'y']])
 
 
 def turn_case(page, target):

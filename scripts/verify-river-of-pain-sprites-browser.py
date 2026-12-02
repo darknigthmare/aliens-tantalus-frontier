@@ -292,13 +292,18 @@ def main():
             if any(a["id"] == "brackett-crouch-pulse-right" for a in assets):
                 frame.evaluate(OBSERVE_PLAYER_POSE)
                 frame.locator("#scene").focus()
+                standing_asset = "brackett-idle-pulse-right" if any(a["id"] == "brackett-idle-pulse-right" for a in assets) else None
+                if standing_asset:
+                    frame.wait_for_function("wanted=>__ropPoseObservation.asset===wanted", arg=standing_asset)
+                    check("Fresh native Brackett stands with his own M41A PNG", True)
+                    screenshot("01b-native-brackett-idle.png")
                 page.keyboard.press("KeyC")
                 frame.wait_for_function("ROP_APP.simulation.s.player.crouch && __ropPoseObservation.asset==='brackett-crouch-pulse-right'")
                 check("Native C input draws Brackett's actual crouched M41A pose", frame.evaluate("__ropPoseObservation.body.id==='brackett'"))
                 screenshot("01a-native-brackett-crouch.png")
                 page.keyboard.press("KeyC")
-                frame.wait_for_function("!ROP_APP.simulation.s.player.crouch && __ropPoseObservation.asset===null")
-                check("Standing immediately returns to the native uncovered armed body", True)
+                frame.wait_for_function("wanted=>!ROP_APP.simulation.s.player.crouch && __ropPoseObservation.asset===wanted",arg=standing_asset)
+                check("Standing immediately restores the matching standing presentation", True)
                 frame.evaluate("__ropStopPoseObservation()")
             initial = observed(frame)
             frame.locator("#scene").focus()
@@ -399,12 +404,43 @@ def main():
                 frame.wait_for_function("ROP_APP.simulation.s.character==='paris' && !ROP_APP.modal")
                 frame.evaluate(OBSERVE_PLAYER_POSE)
                 frame.locator("#scene").focus()
+                standing_asset = "paris-idle-pulse-right" if any(a["id"] == "paris-idle-pulse-right" for a in assets) else None
+                if standing_asset:
+                    frame.wait_for_function("wanted=>__ropPoseObservation.asset===wanted",arg=standing_asset)
+                    check("Declared native Paris stands with her own M41A PNG",True)
+                    screenshot("04a-native-paris-idle.png")
                 page.keyboard.press("KeyC")
                 frame.wait_for_function("ROP_APP.simulation.s.player.crouch && __ropPoseObservation.asset==='paris-crouch-pulse-right'")
                 check("Native C input after declared import draws Paris's own crouched M41A pose", True)
                 screenshot("04-native-paris-crouch.png")
                 page.keyboard.press("KeyC")
-                frame.wait_for_function("!ROP_APP.simulation.s.player.crouch && __ropPoseObservation.asset===null")
+                frame.wait_for_function("wanted=>!ROP_APP.simulation.s.player.crouch && __ropPoseObservation.asset===wanted",arg=standing_asset)
+                frame.evaluate("__ropStopPoseObservation()")
+            if any(a["id"] == "newt-crouch-right" for a in assets):
+                prepared = frame.evaluate("""() => {
+                  const s=ROP_CORE.createState('story','hybrid'),chapter=ROP_DATA.chapters[6];
+                  s.chapter=6;s.character=chapter.character;s.room=chapter.start;s.phase=chapter.phase;s.visited=[chapter.start];
+                  const def=ROP_DATA.characters[s.character];
+                  s.player.ammo=def.clip;s.player.reserve=def.reserve;s.player.medkits=def.medkits;s.player.flares=def.flares;
+                  return new ROP_CORE.Simulation(ROP_CORE.validateState(s)).save();
+                }""")
+                fixture_file=output / "declared-newt-chapter6-fixture.json"
+                fixture_file.write_text(prepared,encoding="utf-8")
+                report["newtFixture"]={"kind":"validated-native-import","chapter":6,
+                    "precedingChaptersPlayed":False,"file":fixture_file.name}
+                frame.locator("#import-file").set_input_files(str(fixture_file))
+                frame.get_by_role("button",name="CHARGER",exact=True).click()
+                frame.get_by_role("button",name="REPRENDRE LE PARCOURS",exact=True).click()
+                frame.wait_for_function("ROP_APP.simulation.s.character==='newt' && !ROP_APP.modal")
+                frame.evaluate(OBSERVE_PLAYER_POSE)
+                frame.locator("#scene").focus()
+                page.keyboard.press("KeyC")
+                frame.wait_for_function("ROP_APP.simulation.s.player.crouch && __ropPoseObservation.asset==='newt-crouch-right'")
+                check("Native C input draws unarmed Newt's own early-colony crouch",frame.evaluate("!ROP_APP.simulation.character.weapon"))
+                screenshot("05-native-newt-crouch.png")
+                page.keyboard.press("KeyC")
+                frame.wait_for_function("!ROP_APP.simulation.s.player.crouch && __ropPoseObservation.asset==='newt-idle-right'")
+                check("Native standing restores Newt's own unarmed idle",True)
                 frame.evaluate("__ropStopPoseObservation()")
             if not args.file_only:
                 frame.locator("#scene").focus()

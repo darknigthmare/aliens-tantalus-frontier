@@ -217,6 +217,45 @@
       ],
       "status": "generated-original-integrated-idle-only",
       "screenExact": false
+    },
+    {
+      "id": "smee-idle",
+      "date": "2026-12-02",
+      "pass": "Lost Boys continuation after 2b45e222",
+      "prompt": "Identity: Smee (Jonathan Ajayi) from Alien: Earth. He is the far-LEFT adult Black man behind Slightly in the D23 group, not the man in front. Broad adult face, dark brown skin, short round natural tightly curled black hair, neat short moustache and close beard along jaw and chin; strong build. Preserve his own face and avoid substituting Morrow. Create exactly ONE isolated full-body 2D game character sprite, facing RIGHT in a quiet three-quarter side view, arms resting naturally, both hands empty, both feet grounded on the same baseline. The FIRST official FX portrait is the facial identity reference. The SECOND official D23 group photograph is the uniform reference; the THIRD existing Wendy sprite gives ONLY hand-painted game rendering style and upright framing. Reproduce the grey-green zip-front practical rescue coverall, chest flap pockets, modest collar, dark utility belt, straight grey cargo trousers and practical dark ankle boots visible in the group. Long sleeves, no rolled short sleeve. No weapon, no helmet, no invented insignia, no added backpack or harness. Keep a visually clean human silhouette, visible face, fingers, all footwear; 8 percent transparent margins on all sides. Match the first photograph's face without copying the blue night lighting; use neutral soft light and restrained natural skin values. Fine detailed realistic hand-painted 2D art matching the third reference family. Native transparent background alpha zero outside the figure; no environment, backdrop, haze, glow, floor or cast shadow; no text, label, collage, frame or additional pose. The back and obscured small uniform details are restrained adaptations; do not invent decorative details.",
+      "refs": [
+        "smee-reference.jpg",
+        "d23-group-reference.jpg",
+        "wendy-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "screenExact": false
+    },
+    {
+      "id": "slightly-idle",
+      "date": "2026-12-02",
+      "pass": "Lost Boys continuation after 2b45e222",
+      "prompt": "Identity: Slightly (Adarsh Gourav) from Alien: Earth. He is the SECOND man from LEFT in the D23 group (in front of Smee). Slim adult South Asian man with warm medium-brown complexion, thick straight brows, large dark eyes, straight black hair swept to his left with a side part, subtle short stubble and narrow lips. Preserve his own face; do not use curly-haired Tootles or Kirsh. Create exactly ONE isolated full-body 2D game character sprite, facing RIGHT in a quiet three-quarter side view, arms resting naturally, both hands empty, both feet grounded on the same baseline. The FIRST official FX portrait is the facial identity reference. The SECOND official D23 group photograph is the uniform reference; the THIRD existing Wendy sprite gives ONLY hand-painted game rendering style and upright framing. Reproduce the grey-green zip-front practical rescue coverall, chest flap pockets, modest collar, dark utility belt, straight grey cargo trousers and practical dark ankle boots visible in the group. Long sleeves, no rolled short sleeve. No weapon, no helmet, no invented insignia, no added backpack or harness. Keep a visually clean human silhouette, visible face, fingers, all footwear; 8 percent transparent margins on all sides. Match the first photograph's face without copying the blue night lighting; use neutral soft light and restrained natural skin values. Fine detailed realistic hand-painted 2D art matching the third reference family. Native transparent background alpha zero outside the figure; no environment, backdrop, haze, glow, floor or cast shadow; no text, label, collage, frame or additional pose. The back and obscured small uniform details are restrained adaptations; do not invent decorative details.",
+      "refs": [
+        "slightly-reference.jpg",
+        "d23-group-reference.jpg",
+        "wendy-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "screenExact": false
+    },
+    {
+      "id": "tootles-idle",
+      "date": "2026-12-02",
+      "pass": "Lost Boys continuation after 2b45e222",
+      "prompt": "Identity: Tootles (Kit Young) from Alien: Earth. He is immediately RIGHT of Kirsh, the tall silver-haired man at the centre of the D23 group; not the silver-haired man. Tall lean adult Black/mixed-race man with warm medium-brown skin, a long slim clean-shaven face and short dark high natural curly hair. Preserve his distinctive long face and brow, not Smee's beard or Slightly's straight side-parted hair. Create exactly ONE isolated full-body 2D game character sprite, facing RIGHT in a quiet three-quarter side view, arms resting naturally, both hands empty, both feet grounded on the same baseline. The FIRST official FX portrait is the facial identity reference. The SECOND official D23 group photograph is the uniform reference; the THIRD existing Wendy sprite gives ONLY hand-painted game rendering style and upright framing. Reproduce the grey-green zip-front practical rescue coverall, chest flap pockets, modest collar, dark utility belt, straight grey cargo trousers and practical dark ankle boots visible in the group. Long sleeves, no rolled short sleeve. No weapon, no helmet, no invented insignia, no added backpack or harness. Keep a visually clean human silhouette, visible face, fingers, all footwear; 8 percent transparent margins on all sides. Match the first photograph's face without copying the blue night lighting; use neutral soft light and restrained natural skin values. Fine detailed realistic hand-painted 2D art matching the third reference family. Native transparent background alpha zero outside the figure; no environment, backdrop, haze, glow, floor or cast shadow; no text, label, collage, frame or additional pose. The back and obscured small uniform details are restrained adaptations; do not invent decorative details.",
+      "refs": [
+        "tootles-reference.jpg",
+        "d23-group-reference.jpg",
+        "wendy-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "screenExact": false
     }
   ]
 }

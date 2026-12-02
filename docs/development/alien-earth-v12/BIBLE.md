@@ -4,11 +4,11 @@ Mise à jour du 2 décembre 2026. Cette bible décrit le module effectivement r�
 
 ## État de cette révision
 
-La base V11 vérifiée est conservée sous `modules/alien-earth/v12` avec ses 180 fichiers historiques et un reçu de provenance. La version source reste 11.0.0 et le schéma de sauvegarde reste 11. La présentation V12 ajoute l’entrée depuis le Tantalus, le retour vers le titre hôte, le chargeur raster et dix-huit PNG individuels.
+La base V11 vérifiée est conservée sous `modules/alien-earth/v12` avec ses 180 fichiers historiques et un reçu de provenance. La version source reste 11.0.0 et le schéma de sauvegarde reste 11. La présentation V12 ajoute l’entrée depuis le Tantalus, le retour vers le titre hôte, le chargeur raster et vingt et un PNG individuels.
 
 Les huit premières images de la PR78 sont conservées. Sept images sont ajoutées : Wendy, Kirsh, Curly, Nibs, une applique avec ses états allumé/éteint et une pipette. Une pose isolée ne constitue pas une animation complète. Trois nouvelles silhouettes — Kirsh, Curly, Nibs — sont actuellement utilisées par le catalogue : leur costume ou leur absence de PNJ talk empêche de revendiquer leur apparition dans la campagne actuelle.
 
-Les signatures PNG, dimensions, alpha et empreintes des dix-huit ressources sont contrôlées. Les tests du module, les contrôles du fichier autonome et les allers-retours vers le Tantalus sont documentés séparément dans [le rapport navigateur](qa/browser-report.json) et [le rapport de tests](qa/test-report.json). Les résultats acquis sur la première base à huit images restent identifiés comme historiques.
+Les signatures PNG, dimensions, alpha et empreintes des vingt et une ressources sont contrôlées. Les tests du module, les contrôles du fichier autonome et les allers-retours vers le Tantalus sont documentés séparément dans [le rapport navigateur](qa/browser-report.json) et [le rapport de tests](qa/test-report.json). Les résultats acquis sur la première base à huit images restent identifiés comme historiques.
 
 ## 1. Ressources réellement présentes
 
@@ -32,6 +32,9 @@ Les signatures PNG, dimensions, alpha et empreintes des dix-huit ressources sont
 | Dame Sylvia — attente | Monde et catalogue | Dialogue natif R01/C01, idle debout mains libres seulement. Bas de tenue adapté depuis un portrait. |
 | Boy Kavalier — ensemble brodé | Monde et catalogue | Dialogue natif R31/C08, idle mains libres ; costume crème brodé et pieds nus documentés, pose debout adaptée. |
 | Morrow — tenue de bord | Catalogue | Aperçu C05 mains libres seulement ; le pistolet imposé en campagne conserve le rendu animé. Bas de tenue adapté depuis un portrait. |
+| Smee — tenue de sauvetage grise | Catalogue | Aperçu explicitement marqué, idle mains libres ; aucune tâche talk ni présence PNJ ajoutée. |
+| Slightly — tenue de sauvetage grise | Catalogue | Aperçu explicitement marqué, idle mains libres ; aucune tâche talk ni présence PNJ ajoutée. |
+| Tootles — tenue de sauvetage grise | Catalogue | Aperçu explicitement marqué, idle mains libres ; aucune tâche talk ni présence PNJ ajoutée. |
 
 Le lot du 2 décembre ajoute trois attentes : Sylvia en C01/R01 et Boy en C08/R31 sont effectivement utilisés pour leurs dialogues natifs ; Morrow mains libres est au catalogue seulement, car son équipement de campagne reste le pistolet WY. Aucun dessin ne masque le pistolet. Les gardes de chapitre, déplacement, action, accroupissement, conduit et portage gardent les animations existantes.
 
@@ -52,9 +55,9 @@ Les sources visuelles sont décrites dans [references.md](references.md). Les ph
 | curly / Curly | Tresses sombres, frange séparée ; ne réutilise plus le modèle de Wendy. | curly-idle — catalogue | R21 |
 | boy / Boy Kavalier | Cheveux bouclés, robe de chambre crème à motifs verts ; pieds nus. | boy-idle | R31/C08, idle |
 | nibs / Nibs | Cheveux roux et palette brune distincte. | nibs-idle — catalogue | Catalogue / autres fonctions ; aucune tâche talk identifiée |
-| smee / Smee | Silhouette dédiée ; détails fins de la tenue encore à vérifier. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
-| slightly / Slightly | Cheveux noirs, manches longues ; vêtements distincts. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
-| tootles / Tootles | Silhouette dédiée ; variantes de scène à compléter. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
+| smee / Smee | Portrait FX : cheveux courts texturés, moustache et barbe courte ; combinaison grise du groupe officiel D23. | smee-idle — catalogue | Aucune tâche talk ni nouveau PNJ |
+| slightly / Slightly | Portrait FX : cheveux noirs avec raie latérale ; combinaison grise à manches longues du groupe D23. | slightly-idle — catalogue | Aucune tâche talk ni nouveau PNJ |
+| tootles / Tootles | Portrait FX : visage allongé et boucles sombres hautes ; combinaison grise du groupe D23. | tootles-idle — catalogue | Aucune tâche talk ni nouveau PNJ |
 | siberian / Siberian | Tenue tactique Prodigy ; coiffure et insignes à affiner sur davantage de plans. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | rashidi / Rashidi | Tenue de secours ; armes et équipement exacts par scène à compléter. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | atom / Atom Eins | Conseiller de Boy Kavalier ; tenue et variantes de scène non certifiées. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
@@ -69,7 +72,7 @@ Les sources visuelles sont décrites dans [references.md](references.md). Les ph
 | teng / Teng | Équipage du Maginot ; profil visuel provisoire. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | sullivan / Sullivan | Équipage du Maginot ; profil visuel provisoire. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 
-Les trois personnages jouables sont Wendy, Joe et Morrow. Les neuf PNG humains concernent Joe, Arthur sain, Wendy, Kirsh, Curly, Nibs, Morrow, Sylvia et Boy. **Seize références n’ont encore aucun PNG individuel : smee, slightly, tootles, siberian, rashidi, atom, yutani, zaveri, rahim, chibuzo, shmuel, malachite, clem, petrovich, teng, sullivan.**
+Les trois personnages jouables sont Wendy, Joe et Morrow. Les douze PNG humains concernent Joe, Arthur sain, Wendy, Kirsh, Curly, Nibs, Morrow, Sylvia, Boy, Smee, Slightly et Tootles. **Treize références n’ont encore aucun PNG individuel : siberian, rashidi, atom, yutani, zaveri, rahim, chibuzo, shmuel, malachite, clem, petrovich, teng, sullivan.**
 
 Wendy grise est admise uniquement en C03/index 2, immobile, debout, sans arme ni action en cours. Le massicot, le portage, les conduits et l’accroupissement conservent les animations existantes. Curly et Nibs ont aussi une garde C03 ; leur fallback animé garde la palette grise dans ce chapitre pour éviter un changement de couleur entre attente et marche. Kirsh conserve un sélecteur idle sain sans arme, mais les tâches qui le nomment dessinent des dispositifs et ne le font pas apparaître comme PNJ talk.
 
@@ -318,8 +321,8 @@ Les six matériaux ci-dessus ont un effet de bruit dans le jeu. Ils ne constitue
 
 ## 10. Manquants prioritaires et critères de clôture
 
-1. Produire les seize silhouettes sans PNG, avec costume et pose compatibles avec leurs scènes ; compléter Morrow équipé du pistolet de campagne avant de promouvoir son attente mains libres hors catalogue.
-2. Compléter les animations des neuf silhouettes générées, notamment déplacements, action et équipement de Wendy/Joe ; ne pas appeler un arrêt sur image une animation terminée.
+1. Produire les treize silhouettes sans PNG, avec costume et pose compatibles avec leurs scènes ; compléter Morrow équipé du pistolet de campagne avant de promouvoir son attente mains libres hors catalogue.
+2. Compléter les animations des douze silhouettes générées, notamment déplacements, action et équipement de Wendy/Joe ; ne pas appeler un arrêt sur image une animation terminée.
 3. Compléter les sept profils de créatures sans nouvelle image, en distinguant hôtes et stades et en obtenant des références finales lorsque les concepts seuls sont insuffisants.
 4. Compléter les armes et accessoires des treize lignes de référence, puis les variantes des 49 types de props ; garder les outils inventés séparés de l’équipement attesté.
 5. Documenter véhicules, vaisseau, terrains et extérieurs avant génération ; ne pas remplacer les inconnues par un modèle générique présenté comme canon.
@@ -334,3 +337,10 @@ L’entrée depuis le menu du Tantalus ouvre le module indépendant à `dlc/alie
 Le garde d’enregistrement empêche un écran de titre Earth non démarré d’écraser une sauvegarde existante. Le lancement hôte arrête seulement le moteur Forge, afin de préserver la session native. Les fichiers publics sont admis explicitement ; les bibles, références et preuves QA restent hors de la distribution jouable.
 
 Voir [CONTINUATION.md](CONTINUATION.md) pour les raccords, les commandes, l’historique des essais et les limites de validation. Les preuves historiques des lots à huit et quinze images restent attribuées à leur source ; la continuation à dix-huit images possède ses propres tests et contrôles, consignés dans CONTINUATION.md.
+
+
+## 12. Seconde continuation du 2 décembre 2026 — Smee, Slightly et Tootles
+
+Trois attentes individuelles complètent les silhouettes encore sans PNG : 21 images cumulées, dont 12 humains ; 13 personnages restent sans PNG. Les portraits officiels FX documentent les identités, le groupe officiel D23 les combinaisons grises. La pose de profil, les parties masquées des poches de cuisse, les coutures, les bottes et la vue opposée restent des adaptations. Les traits faciaux ne constituent pas une ressemblance validée 1:1. L’alpha natif conserve un faible halo de bord perceptible sur certains fonds ; les octets n’ont pas été retouchés.
+
+Ces trois fichiers sont raccordés au vrai catalogue « Silhouettes », depuis le titre ou la pause, avec un libellé d’aperçu. Une garde `cataloguePreview` refuse leur utilisation par une pose de monde ordinaire, dans les huit chapitres. Aucun PNJ, dialogue ou rôle jouable n’est ajouté ; le monde et les gardes des trois personnages ne sont pas déclarés terminés. Le chargement ou décodage impossible garde le dessin Canvas existant. Les contrôles et les limites sont consignés dans `CONTINUATION.md` et le manifeste sous `continuation20261202LostBoys`.

@@ -88,6 +88,8 @@ function buildBible(data,manifest,notes,options={}) {
    missing:[...(n.missing||[]),'Cycles de marche/course et transitions complets absents du registre PNG.',
     actorAssets.some(a=>a.pose==='crouch'&&a.weapon==='pulse')
      ?'Accroupissement avec M240, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder ; les poses accroupies immobiles avec M41A ou mains vides possèdent leurs PNG propres.'
+     :actorAssets.some(a=>a.pose==='crouch'&&a.weapon==='none')
+      ?'Interaction, blessure et franchissement à produire puis raccorder ; pose accroupie immobile sans arme disponible pour la tenue de début de colonie, variante tardive après la chute non couverte.'
      :'Accroupissement, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder.',
     'Comparer visage, costume, proportions et détails asymétriques aux références de la période.'],
    acceptance:['Un PNG entier par pose, avec la bonne identité.','Conserver pieds, proportions et attaches d’équipement.','Vérifier les états animés et la sauvegarde/reprise.'],

@@ -454,6 +454,45 @@ test('native crouch with M41A selects the armed pose and immediately yields to f
   }
 });
 
+test('standing Marines keep their own M41A PNG while native action states and other weapons remain authoritative', async () => {
+  const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json'), 'utf8'));
+  const poses = manifest.assets.filter(row => row.pose === 'idle' && row.weapon === 'pulse');
+  assert.equal(poses.length, 2);
+  class RealStandingImage extends FakeImage {
+    constructor() { super(); this.naturalWidth = 1024; this.naturalHeight = 1536; }
+  }
+  for (const id of ['brackett', 'paris']) {
+    const { renderer, calls, sim } = await runtime(poses, null, { ImageClass: RealStandingImage });
+    sim.s.character = id;const before = JSON.stringify(sim.s);
+    renderer.person(person(), id, true);
+    assert.ok(pngs(calls)[0].args[0].src.endsWith('/' + id + '-idle-pulse-right.png'));
+    for (const body of [person({ crouch: true }), person({ stowed: true }), person({ aim: { x: 1, z: 0 } }),
+      person({ hurt: 1 }), person({ reload: 1 }), person({ x: 350, walk: .2 })]) {
+      calls.length=0;renderer.person(body,id,true);assert.equal(pngs(calls).length,0);
+    }
+    calls.length=0;sim.cooldown=.1;renderer.person(person(),id,true);assert.equal(pngs(calls).length,0);
+    sim.cooldown=0;sim.s.armory.kits[id].selected='flame';
+    calls.length=0;renderer.person(person(),id,true);assert.equal(pngs(calls).length,0);
+    sim.s.armory.kits[id].selected='pulse';assert.equal(JSON.stringify(sim.s),before);
+  }
+});
+
+test('Newt crouches unarmed in her early-colony wardrobe and keeps the late-collapse body native', async () => {
+  const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json'), 'utf8'));
+  const pose = manifest.assets.find(row => row.id==='newt-crouch-right');assert.ok(pose);
+  class RealNewtImage extends FakeImage {
+    constructor() { super();this.naturalWidth=1102;this.naturalHeight=1428; }
+  }
+  const { renderer,calls,sim,nativePerson }=await runtime([pose],null,{ImageClass:RealNewtImage});
+  sim.s.character='newt';sim.s.phase=1;const before=JSON.stringify(sim.s),body=person({crouch:true});
+  renderer.person(body,'newt',true);assert.ok(pngs(calls)[0].args[0].src.endsWith('/newt-crouch-right.png'));
+  calls.length=0;renderer.person({...body,stowed:true},'newt',true);assert.equal(pngs(calls).length,1);
+  calls.length=0;renderer.person({...body,x:350,walk:.2},'newt',true);assert.equal(pngs(calls).length,0);
+  sim.s.phase=3;calls.length=0;nativePerson.call(renderer,body,'newt',true);const expected=JSON.stringify(calls);
+  calls.length=0;renderer.person(body,'newt',true);assert.equal(JSON.stringify(calls),expected);
+  sim.s.phase=1;assert.equal(JSON.stringify(sim.s),before);
+});
+
 test('resident appearance identity wins over its anne call argument; uncovered residents remain original', async () => {
   const { renderer, calls, context } = await runtime([
     asset({ id: 'anne-idle', targetIds: ['anne'], weapon: 'none' }),

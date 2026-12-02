@@ -6,6 +6,18 @@ import { COVENANT_SOURCE_V011, COVENANT_PUBLIC_V011, COVENANT_ASSETS_V011,
   COVENANT_SOURCE_ONLY_ASSETS_V015, COVENANT_SOURCE_ONLY_PROVENANCE_V015 } from './build-covenant-v011.mjs';
 
 const SOURCE_FILES = new Set([
+  'docs/covenant/history/RUNTIME_V019.json',
+  'docs/covenant/PROP_ADMISSIONS_V020.json',
+  'scripts/qa-covenant-props-v020.py',
+  'scripts/build-covenant-bible-v020.py',
+  'docs/covenant/BIBLE_COVENANT_V020.json',
+  'docs/covenant/BIBLE_COVENANT_V020.md',
+  'docs/covenant/BIBLE_COVENANT_V020.html',
+  'docs/covenant/qa/v020/browser.json',
+  'docs/covenant/qa/v020/bridge-normal.png',
+  'docs/covenant/qa/v020/bridge-fallback.png',
+  'docs/covenant/qa/v020/landercockpit-normal.png',
+  'docs/covenant/qa/v020/landercockpit-fallback.png',
   'scripts/covenant-historical-runtime-v019.mjs',
   'docs/covenant/history/RUNTIME_V017.json',
   'docs/covenant/history/sprite-art-v017.js.txt',
@@ -108,6 +120,10 @@ const SOURCE_ONLY_PNG_PATHS_V015 = new Set([
 ].map(id => COVENANT_SOURCE_ONLY_ASSETS_V015 + '/' + id + '.png'));
 const PROMOTED_WALK_PNG_PATHS_V019 = new Set([...SOURCE_ONLY_PNG_PATHS_V015]
   .filter(path => /\/(?:ricks|oram)-walk-0[1-8]\.png$/.test(path)));
+const PROMOTED_SEAT_PNG_PATHS_V020 = new Set([
+  COVENANT_SOURCE_ONLY_ASSETS_V015 + '/prop-seat-covenant-bridge.png',
+  COVENANT_SOURCE_ONLY_ASSETS_V015 + '/prop-seat-lander.png'
+]);
 const cache = new Map();
 
 function admittedAssets(built) {
@@ -151,11 +167,12 @@ export function publicCovenantPathAdmissionV011(path, { directory = false, built
   if (architecture !== null) return architecture;
   const recovered = covenantLocalRecoveryAdmission(path, { directory, built });
   if (recovered !== null) return recovered;
-  // Only the explicit cumulative walk bindings are promoted by V019.
-  // Archived furniture, metadata and unknown paths remain excluded from builds.
+  // V019's sixteen walk frames and V020's two seats are the only promoted
+  // V015 originals. Consoles, metadata and unknown paths remain source-only.
   if (path === COVENANT_SOURCE_ONLY_ASSETS_V015) return directory;
   if (path.startsWith(COVENANT_SOURCE_ONLY_ASSETS_V015 + '/')) {
-    if (built) return !directory && PROMOTED_WALK_PNG_PATHS_V019.has(path) && admittedAssets(true).has(path);
+    if (built) return !directory && (PROMOTED_WALK_PNG_PATHS_V019.has(path)
+      || PROMOTED_SEAT_PNG_PATHS_V020.has(path)) && admittedAssets(true).has(path);
     return !built && !directory && (path === COVENANT_SOURCE_ONLY_PROVENANCE_V015
       || SOURCE_ONLY_PNG_PATHS_V015.has(path) && admittedAssets(false).has(path));
   }

@@ -419,3 +419,29 @@ test('native R01 and R31 talk tasks reach Sylvia and Boy without replacing playe
     assert.equal(JSON.stringify(engine.state),before);assert.equal(trace.depth(),0);
   }
 });
+
+test('Lost Boys reference images require the catalogue pose and cannot introduce campaign actors',()=>{
+  imageEnvironment('ready');
+  for(const role of ['smee','slightly','tootles']){
+    const preview=getEarthRasterPreviewPoseV12(role),trace=canvasTrace();
+    assert.equal(preview.cataloguePreview,true);assert.equal(preview.chapter,2);
+    assert.equal(ASSETS[role+'-idle'].catalogueOnly,true);
+    drawReferenceHumanV11(trace.c,120,240,role,preview);
+    assert.deepEqual(trace.images().map(c=>c.args[0].id),[role+'-idle']);assert.equal(trace.depth(),0);
+    for(let chapter=0;chapter<8;chapter++)assert.equal(selectEarthRasterHumanV12(role,{chapter,weapon:'none'}),null);
+    for(const change of [{moving:true},{acting:true},{crouching:true},{carrying:true},{lowPassage:true},{weapon:'mcsx'},{chapter:0},{initial:true},{raster:false},{cataloguePreview:false}])assert.equal(selectEarthRasterHumanV12(role,{...preview,...change}),null,role+' '+JSON.stringify(change));
+    assert.deepEqual(EARTH_DATA.rooms.filter(room=>EARTH_DATA.speakerRoles[room.task?.speaker]===role),[]);
+    preview.chapter=0;assert.equal(getEarthRasterPreviewPoseV12(role).chapter,2);
+  }
+});
+
+test('each Lost Boys reference retains the live vector fallback when its own PNG is unavailable',()=>{
+  for(const mode of ['error','wrong-size']){
+    imageEnvironment(mode);
+    for(const role of ['smee','slightly','tootles']){
+      const trace=canvasTrace();drawReferenceHumanV11(trace.c,120,240,role,getEarthRasterPreviewPoseV12(role));
+      assert.equal(trace.images().length,0);assert.ok(trace.calls.some(call=>call.name==='roundRect'));
+      assert.equal(diagnostic(role+'-idle').status,'error');assert.equal(trace.depth(),0);
+    }
+  }
+});

@@ -5589,3 +5589,18 @@ Cette passe repart du `main` courant `9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4`.
 | Fleuve de la douleur | Brackett et Paris accroupis, chacun en pose M41A et en variante mains vides ; quatre PNG natifs. La touche C utilise les poses armées ; les mains vides exigent explicitement l'état `stowed`. | Les poses immobiles ne deviennent pas une marche accroupie. Les autres actions et les images indisponibles gardent leur repli natif. |
 
 Les bibles de chaque module conservent leurs manquants : états intermédiaires de l'iris du Juggernaut et porte terminale à réviser, autres cycles Aliens 1986, personnages et lieux encore sans art, gestes de rechargement et compositions de titre non produits. La présence d'un PNG, sa lecture dans Chromium et une comparaison de silhouette ne suffisent pas à certifier une reproduction filmique 1:1. Les résultats du lot combiné sont consignés dans son rapport de validation, sans transférer les recettes historiques.
+
+### Seconde passe du 2 décembre 2026
+
+Cette continuation part de la première passe publiée `2b45e2226d1f1839fa63aa7a6df1f9aaf83b2c0a`. Elle ajoute **treize nouveaux PNG originaux**, sans retoucher leurs pixels, et raccorde des images existantes à de nouveaux consommateurs. Les reçus de la première passe sont conservés.
+
+| Domaine | Ajout effectivement raccordé | Suite ouverte |
+| --- | --- | --- |
+| Tenues Tantalus V181 | Andy et Navarro : quatre atlas modulaires, dont la pochette d'Andy indépendante et optionnelle ; dix-sept tenues franchise équipables. | Quatorze tenues joueur encore sans art ; détails hors champ et vue opposée adaptés. |
+| Dossier QZ17 | Trois illustrations originales : priorité de fret à 18:43, directive de BISHOP-9, berceaux/cocons du dépôt. Le Commandement les propose seulement pour une pièce acquise, puis charge l'image à l'ouverture du détail « Illustration ». | Reconstitutions du projet, aucune preuve photographique ni indice nouveau ; les cinq autres pièces ne reçoivent pas d'illustration dédiée dans ce lot. |
+| Covenant V020 | Deux sièges V015 intacts, réemployés à quatre occurrences décoratives : trois sur la passerelle, un dans le cockpit du lander. Contact au sol et repli alignés ; la première occurrence est dégagée du seuil par un décalage visuel local. | 155 originaux, 99 admis au rendu, 56 au catalogue ; huit cycles/64 phases inchangés. Support exact du lander, architecture et validation du décor final restent ouverts. |
+| Aliens 1986 V125 | Les PNG existants du soudeur et de la balise accompagnent trois gestes de génie et les balises réellement déployées, avec replis natifs. | 169 PNG conservés ; aucun nouveau cycle, équipement ou comportement de simulation. |
+| Alien: Earth | Trois silhouettes de sauvetage : Smee, Slightly et Tootles, dans le catalogue natif de références. | 21 PNG ; treize personnages sans PNG. Aucun PNJ de campagne ajouté et aucune tenue déduite pour les autres chapitres. |
+| Fleuve de la douleur | Brackett et Paris debout M41A, Newt accroupie sans arme par C ; trois poses sur leurs états immobiles existants. | 85 PNG ; 188 sujets sans image dédiée. La tenue tardive de Newt conserve son rendu natif. |
+
+Les nouvelles images et leurs prises en main restent des adaptations documentées, sans certification artistique 1:1. Les bibles V017/V018/V019 de Covenant conservent leurs octets et leurs contextes historiques distincts. Le [rapport de cette seconde passe](../development/BIBLES_CONTINUATION_PASS2_20261202.json) distingue recettes actuelles, diagnostics de CI et limites restantes.

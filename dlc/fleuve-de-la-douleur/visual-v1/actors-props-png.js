@@ -26,6 +26,9 @@
     if (!sprites || !identity || moving || body.aim || body.hurt > 0 || body.hp <= 0
       || body.reload > 0
       || state && state.passages && state.passages.transit
+      // This crouch keeps both overall straps from the early-colony reference.
+      // The late collapse has a different native wardrobe state.
+      || identity === 'newt' && body.crouch && state && state.phase >= 3
       || player && state && state.status === 'dead'
       || player && sim && sim.cooldown > 0) return originalPerson.call(this, body, id, player, multiplier);
     const armed = !body.appearance && (id === 'brackett' || id === 'paris');

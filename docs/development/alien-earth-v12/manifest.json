@@ -4,9 +4,9 @@
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
   "date": "2026-12-02",
-  "status": "three-priority-human-idles-integrated-scoped-validation",
-  "completedImages": 18,
-  "generatedBytesTotal": 27652257,
+  "status": "lost-boys-native-catalogue-silhouettes-scoped-validated",
+  "completedImages": 21,
+  "generatedBytesTotal": 32317087,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -865,6 +865,108 @@
       "runtimeHookState": "implemented-in-this-revision",
       "sourceLimit": "Documented seated embroidered costume and bare feet; standing pose adapted.",
       "costumeChapter": 7
+    },
+    {
+      "id": "smee-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/smee-idle.png",
+      "bytes": 1598291,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "d2fee08cac8c921b6b8a1c297859de974f68c69cc48320599cac0f7819f89922",
+      "gitBlobSha": "1777ea130dea30431c3981db7c6709b602ad2638",
+      "label": "Smee — tenue grise, attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-smee",
+        "d23-group-lost-boys-20261202"
+      ],
+      "sourceClass": "official-character-portrait-and-publicity-group",
+      "alpha128XYWH": [
+        266,
+        20,
+        443,
+        1501
+      ],
+      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
+      "costumeChapter": 2,
+      "catalogueOnly": true,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "slightly-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/slightly-idle.png",
+      "bytes": 1514670,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "014d27796578ed5ca12da4f6bc29e311b28aba1cef1f6b1062a8ddb5a1ad85b0",
+      "gitBlobSha": "f224454fbf25c937b735818c575e176572484ca3",
+      "label": "Slightly — tenue grise, attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-slightly",
+        "d23-group-lost-boys-20261202"
+      ],
+      "sourceClass": "official-character-portrait-and-publicity-group",
+      "alpha128XYWH": [
+        293,
+        41,
+        396,
+        1467
+      ],
+      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
+      "costumeChapter": 2,
+      "catalogueOnly": true,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "tootles-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/tootles-idle.png",
+      "bytes": 1551869,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "81e4ba7e5e01445aadbe02ef219df22890a5992f09b34049df801bd4a5871f64",
+      "gitBlobSha": "e81f2259dda086fe2b10ce56f1ba875a0d3f55cb",
+      "label": "Tootles — tenue grise, attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-tootles",
+        "d23-group-lost-boys-20261202"
+      ],
+      "sourceClass": "official-character-portrait-and-publicity-group",
+      "alpha128XYWH": [
+        280,
+        23,
+        402,
+        1493
+      ],
+      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
+      "costumeChapter": 2,
+      "catalogueOnly": true,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
     }
   ],
   "references": [
@@ -992,6 +1094,46 @@
       "local": "boy-reference.jpg",
       "label": "Boy Kavalier — costume brodé",
       "kind": "official-series-publicity-still"
+    },
+    {
+      "id": "fx-characters-smee",
+      "label": "Headshot of Jonathan Ajayi as Smee",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "smee-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "a2cd56f1a6c334d101f952ef3bb1c66d1e9cbc7c576ff2564da62b86694fd6a1",
+      "sourceImageBytes": 75748,
+      "referenceImageRedistributed": false
+    },
+    {
+      "id": "fx-characters-tootles",
+      "label": "Headshot of Kit Young as Tootles",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "tootles-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "eeb53b66add8a11f65cc88c88c4d66d31cfde1a300a6a7c63b949cf1dc9c4418",
+      "sourceImageBytes": 84260,
+      "referenceImageRedistributed": false
+    },
+    {
+      "id": "fx-characters-slightly",
+      "label": "slightly",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "slightly-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "0463b809d505743a5aa3c9045f75067245f38088fc45d8966ac0d7bc2148ecd1",
+      "sourceImageBytes": 71497,
+      "referenceImageRedistributed": false
+    },
+    {
+      "id": "d23-group-lost-boys-20261202",
+      "label": "d23-group",
+      "page": "https://d23.com/meet-the-cast-and-characters-of-fxs-alien-earth/",
+      "local": "d23-group-reference.jpg",
+      "kind": "official-series-publicity-still",
+      "sourceImageSha256": "2e997e5ab8858db761f846f01e3fb473175021bbc92ef1ad9c6f9987d6f923c6",
+      "sourceImageBytes": 349641,
+      "referenceImageRedistributed": false
     }
   ],
   "originalModule": {
@@ -1013,8 +1155,8 @@
     }
   ],
   "verification": {
-    "pngSignature": "all18 checked",
-    "pngIHDRDimensions": "all18 checked",
+    "pngSignature": "all21 checked",
+    "pngIHDRDimensions": "all21 checked",
     "pngFormat": "RGBA8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
@@ -1117,6 +1259,82 @@
         "portableGenerated": true,
         "portableFileBrowserVerified": false
       }
+    },
+    "continuation20261202LostBoys": {
+      "date": "2026-12-02",
+      "sourceBaseCommit": "2b45e222",
+      "scope": "THREE_NATIVE_CATALOGUE_PREVIEWS_ONLY",
+      "state": "SCOPED_CATALOGUE_PASS_NOT_WORLD_OR_GLOBAL_CLOSURE",
+      "newImages": [
+        "smee-idle",
+        "slightly-idle",
+        "tootles-idle"
+      ],
+      "originalPixelsModified": false,
+      "rasterTests": {
+        "command": "node --test modules/alien-earth/v12/tests/raster-v12.test.mjs",
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "dd63725d162ba5558962f289b28fccb0b8da8173b1daad2b6c6781d316bd3aea"
+      },
+      "derivativeTests": {
+        "command": "node --test --test-name-pattern 'closed admission|real development router|archive inventory|public derivative|portable output|builder refuses' scripts/verify-alien-earth-integration-v12.mjs",
+        "passed": 6,
+        "failed": 0,
+        "scope": "Six selected admission/builder/portable-generation tests, not the complete integration or host suite.",
+        "logSha256": "1601725cd5298e1de73979c2412a63c74a797f1c348a3a8e6f982448334f3442"
+      },
+      "browser": {
+        "ok": true,
+        "passedChecks": 6,
+        "browser": "Chromium /usr/bin/chromium, headless",
+        "fixtureDeclaration": "Fresh isolated browser storage; normal published Earth route without QA observer; no save or actor fixture injected. Real title/pause buttons, catalogue tabs, keyboard movement, and repeated catalogue entry. Module imports read diagnostics/selectors only.",
+        "actualPlayerXAfterKeyboard": 247.48500000000007,
+        "actualPlayerXInitial": 120,
+        "gameplaySaveUnchangedWhileInCatalogue": true,
+        "desktopCards": 3,
+        "mobileCards": 3,
+        "mobileViewport": 390,
+        "pageErrors": [],
+        "resourceErrors": [],
+        "reportSha256": "ffe96fe8d795741b07ac5927fc7e276df9c1ca453833e05f1c6bb4ee3c55a543",
+        "earlierHarnessFailuresRetained": [
+          {
+            "checks": 0,
+            "reason": "New test selector matched both inert HUD and active title buttons."
+          },
+          {
+            "checks": 1,
+            "reason": "New test compared lowercase string against CSS-uppercase innerText."
+          },
+          {
+            "checks": 3,
+            "reason": "New test requested pause resume action on the actual briefing, whose action is start."
+          }
+        ],
+        "captures": [
+          "smee-catalogue-desktop.png",
+          "slightly-catalogue-desktop.png",
+          "tootles-catalogue-desktop.png",
+          "smee-catalogue-mobile.png",
+          "slightly-catalogue-mobile.png",
+          "tootles-catalogue-mobile.png"
+        ]
+      },
+      "worldNPCAdded": 0,
+      "screenExact": false,
+      "remainingHumanPNGCount": 13,
+      "build": {
+        "files": 46,
+        "modules": 23,
+        "images": 21
+      },
+      "independentReview": "Smee, FX portrait and D23 group reviewed by root; occulted pockets, boots, opposite profile, likeness and native alpha halo remain unverified adaptations.",
+      "sourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "ebf53c76e16bc1fb41c41e84dd793094f1c50de5866ce1f658c4a7aff7d9f1c5",
+        "modules/alien-earth/v12/tests/raster-v12.test.mjs": "5d8df615be000d50ee47f1d5846fe8ad2b739d96ee60c821099b794515ba5dc3"
+      }
     }
   },
   "history": [
@@ -1137,10 +1355,17 @@
       "generatedImages": 15,
       "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
       "verificationScope": "Historical final15* receipts above; not validation of the current18-image source."
+    },
+    {
+      "checkpoint": "Lost Boys continuation from 2b45e222",
+      "generatedImagesBefore": 18,
+      "newImages": 3,
+      "historicalEvidenceTransferred": false,
+      "scope": "Native catalogue-only silhouettes; prior 18-image evidence retains its recorded source."
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "Current18-image continuation pending its own scoped browser validation. Historical final15 receipts retain their original scope.",
+  "finalBrowserValidationScope": "Current21-image native catalogue checked through title and pause in an isolated browser. No new whole-campaign, native-host-return or file:// portable acceptance is transferred.",
   "runtimeUnchangedSinceValidatedCommit": false,
   "continuationBaseCommit": "9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4"
 }

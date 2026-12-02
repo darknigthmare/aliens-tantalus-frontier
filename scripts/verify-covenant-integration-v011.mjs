@@ -153,8 +153,9 @@ test('standalone build contains only the admitted page, runtime manifest and ori
       else await assert.rejects(readdir(join(out, base)), error => error.code === 'ENOENT');
     }
     assert.deepEqual((await readdir(join(out, COVENANT_SOURCE_ONLY_ASSETS_V015))).sort(),
-      ['oram', 'ricks'].flatMap(key => Array.from({ length: 8 }, (_, i) => key + '-walk-0' + (i + 1) + '.png')).sort(),
-      'Only the sixteen promoted V015 walk frames may enter the standalone build');
+      [...['oram', 'ricks'].flatMap(key => Array.from({ length: 8 }, (_, i) => key + '-walk-0' + (i + 1) + '.png')),
+        'prop-seat-covenant-bridge.png', 'prop-seat-lander.png'].sort(),
+      'Only sixteen V019 walk frames and the two exact V020 seat originals may enter the standalone build');
     assert.equal((await readdir(out)).includes('modules'), false);
     assert.equal((await readdir(out)).includes('docs'), false);
     assert.equal((await readdir(out)).includes('scripts'), false);
@@ -274,7 +275,7 @@ test('four unchanged player walk cycles follow the real costume scopes without i
   const { manifest, compiled } = await covenantManifestV011(root);
   const data = require('../modules/covenant/dlc/covenant/content.js');
   const { appearance } = require('../modules/covenant/dlc/covenant/fidelity.js');
-  assert.equal(manifest.release, '0.19.0');
+  assert.equal(manifest.release, '0.20.0');
   const playerCycles = compiled.cycles.filter(row => row.consumer !== 'npc');
   assert.deepEqual(playerCycles.map(row => row.key).sort(),
     ['daniels', 'daniels-eva', 'daniels-work', 'david-young']);
@@ -369,7 +370,7 @@ test('V014 extends rendering with only the actual unarmed cryo Walter and the la
 });
 
 
-test('V015 preserves all 22 originals and V019 promotes exactly sixteen walk frames, keeping furniture private', async () => {
+test('V015 preserves all 22 originals while V019 walks and two V020 seats have exact public consumers', async () => {
   const path = COVENANT_SOURCE_ONLY_PROVENANCE_V015;
   const bytes = await readFile(join(root, path));
   assert.equal(reviewedCovenantSourceMetadataV011(path, bytes), true);
@@ -414,15 +415,15 @@ test('V015 preserves all 22 originals and V019 promotes exactly sixteen walk fra
     assert.equal(original.readUInt32BE(16), row.width, 'Changed native width: ' + row.id);
     assert.equal(original.readUInt32BE(20), row.height, 'Changed native height: ' + row.id);
     assert.equal(admit(row.path, { built: false }), true);
-    assert.equal(admit(row.path, { built: true }), /^(?:ricks|oram)-walk-0[1-8]$/.test(row.id));
+    assert.equal(admit(row.path, { built: true }), /^(?:(?:ricks|oram)-walk-0[1-8]|prop-seat-(?:covenant-bridge|lander))$/.test(row.id));
   }
   const { manifest, compiled } = await covenantManifestV011(root);
-  assert.equal(manifest.release, '0.19.0', 'The cumulative release must identify its actual runtime');
-  assert.equal(compiled.entries.length, 97);
+  assert.equal(manifest.release, '0.20.0', 'The cumulative release must identify its actual runtime');
+  assert.equal(compiled.entries.length, 99);
   assert.equal(compiled.cycles.length, 8);
   const promoted = compiled.entries.filter(row => row.path.startsWith('/' + COVENANT_SOURCE_ONLY_ASSETS_V015 + '/'));
-  assert.equal(promoted.length, 16);
-  assert.ok(promoted.every(row => /^(?:ricks|oram)-walk-0[1-8]$/.test(row.id)));
+  assert.equal(promoted.length, 18);
+  assert.ok(promoted.every(row => /^(?:(?:ricks|oram)-walk-0[1-8]|prop-seat-(?:covenant-bridge|lander))$/.test(row.id)));
   assert.equal(COVENANT_ASSET_ROOTS.includes(COVENANT_SOURCE_ONLY_ASSETS_V015), true);
 });
 

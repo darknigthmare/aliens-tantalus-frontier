@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { createContext, runInContext } from 'node:vm';
@@ -10,7 +10,36 @@ import { playIntroV188, INTRO_TIMING_V188 } from '../src/intro-sequence-v188.js'
 import { WORLDS, WEAPONS, ENEMIES, LEVEL_SEEDS } from '../src/content-core-v50.js';
 import { buildLegacyMissionV131, withLegacyMissionsV131, LEGACY_CAMPAIGNS_V131 } from '../src/legacy-operations-v131.js';
 import { LEGACY_STATIONS_V131, createLegacyOperationStateV131, validateLegacyOperationStateV131 } from '../src/legacy-operation-state-v131.js';
-import { beginOperation, createDefaultSave, recordOperationResumeState, resolveOperation, migrateSave } from '../src/save.js';
+import { beginOperation, createDefaultSave, recordOperationResumeState, resolveOperation, migrateSave, getOperationBrief } from '../src/save.js';
+import { queensLockReasonV188, queensReturnSceneDueV188, queensDebriefDueV188 } from '../src/side-campaign-queens-v188.js';
+
+test('the browser Broodstorm input grants only declared prerequisites and remains unplayed through save migration', () => {
+  const source = process.env.ATF_CONTINUITY_DRIVER_SOURCE || fileURLToPath(new URL('./qa-trials-continuity-v163.py', import.meta.url));
+  const raw = JSON.parse(execFileSync('python3', ['-B', '-c', String.raw`
+import ast,json,subprocess,sys
+from pathlib import Path
+tree=ast.parse(Path(sys.argv[1]).read_text())
+node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='fixture')
+scope={'json':json,'subprocess':subprocess,'REPO':Path(sys.argv[2])}
+exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual browser input>','exec'),scope)
+raw,_=scope['fixture']('QA disclosed Broodstorm prerequisites',True)
+print(raw.decode())
+`, source, fileURLToPath(new URL('..', import.meta.url))], { encoding: 'utf8' }));
+  const save = migrateSave(raw), id = 'special-broodstorm-v131';
+  const campaign = LEGACY_CAMPAIGNS_V131.find(value => value.id === id);
+  assert.equal(queensLockReasonV188(save, id), null);
+  assert.equal(queensReturnSceneDueV188(save), null, 'Previously granted chapters cannot reopen their old return scenes over the launch button.');
+  assert.equal(queensDebriefDueV188(save), null);
+  assert.equal(getOperationBrief(save, campaign, WORLDS.find(value => value.id === campaign.worldId)).ready, true);
+  assert.equal(save.strategy.plannedCampaignId, id);
+  assert.equal(save.strategy.currentOperation, null);
+  assert.equal(save.galaxy.completedCampaignIds.includes(id), false);
+  assert.equal(save.sideCampaignsV188.queens.done.includes(id), false);
+  assert.equal(Object.hasOwn(save.storyCampaignV188.act5, 'convoyV188'), false);
+  const fresh = createDefaultSave();
+  assert.deepEqual(save.galaxy.resources, fresh.galaxy.resources, 'The fixture grants no extra strategic resources.');
+  assert.deepEqual(save.player.weaponIds, fresh.player.weaponIds, 'The original equipment remains unchanged.');
+});
 
 // The shipped engine, combat, collision and real raster files are used. Only
 // browser host APIs are supplied here. No production progression is mocked.

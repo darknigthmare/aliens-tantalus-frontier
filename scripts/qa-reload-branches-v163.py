@@ -36,7 +36,7 @@ representatives = {'box': '042', 'drum': '173', 'tank': '036', 'tube': '007', 's
 report = {'status': 'running', 'stage': args.stage, 'phase': 'prepare', 'checks': [], 'captures': [], 'cases': [], 'fixtures': [],
           'pageErrors': [], 'httpErrors': [], 'requestFailures': [],
           'requestedMatrix': {'feeds': args.feeds, 'results': args.results, 'loads': args.loads},
-          'method': 'Disclosed unplayed QZ18 profile input; native deployment/preparation; actual mouse shots, direction/crouch keys and R attempts; read-only RAF/canvas observations; native pause/save/page reload.',
+          'method': 'Disclosed unplayed QZ18 profile input reimported before each cell and timing retry; native deployment/preparation and ordinary ammunition issue; actual mouse shots, direction/crouch keys and R attempts; read-only RAF/canvas observations; native pause/save/page reload.',
           'limitations': ['Automated Chromium, not human QA or canonical1:1 certification.',
                          'Seven native feed representatives do not certify every catalogue bitmap. Source-level all-feed/facing/crouch/eight-aim contracts complement this native matrix.',
                          'Dedicated NORMAL/SUCCESS/PERFECT/FAILED source atlases are still absent. These captures show the existing procedural service presentation.',
@@ -209,12 +209,25 @@ def save_observation(label, data):
         report['captures'].append({'file': name, 'state': frame})
 
 
+def reload_transfer_matches(before, after, loading_rows):
+    source, target, state = before['player'], after['player'], after['reload']
+    loaded = min(source['reserve'], source['magazineSize'] - source['ammo'])
+    return (state['phase'] == 'complete' and state['transferred'] and state['roundsLoaded'] == loaded
+            and target['ammo'] == source['ammo'] + loaded
+            and target['reserve'] == source['reserve'] - loaded
+            and all(row['player']['ammo'] == source['ammo'] and row['player']['reserve'] == source['reserve']
+                    for row in loading_rows))
+
+
 def reload_case(page, feed, load, expected, case_index):
     for attempt in range(1, 5):
         label = f'{feed}-{load}-{expected}-try{attempt}'
         phase(label + ': native shots and R timing')
-        # The same real profile owns all attempts. A missed tight timing window
-        # is retained as evidence, then a new native shot/reload is attempted.
+        # A missed tight timing window is retained as evidence. Reimport the
+        # same disclosed unplayed profile before retrying; ammunition remains
+        # the ordinary issue of a fresh native deployment, never a live write.
+        if attempt > 1:
+            import_disclosed_loadout(page, feed)
         before = deplete(page, load)
         facing = 1 if case_index % 2 == 0 else -1
         crouching = case_index % 3 == 1
@@ -240,10 +253,7 @@ def reload_case(page, feed, load, expected, case_index):
         total = before['player']['ammo'] + before['player']['reserve']
         loading_rows = [row for row in data['rows'] if row['reload']['phase'] == 'reloading']
         visual_rows = [row for row in loading_rows if row['visual'] and row['visual']['reloadPhase'] != 'idle']
-        check(label + ': real reload conserves rounds and completes one inventory transfer', after['reload']['phase'] == 'complete'
-              and after['reload']['transferred'] and after['reload']['roundsLoaded'] == before['player']['magazineSize'] - before['player']['ammo']
-              and after['player']['ammo'] == before['player']['magazineSize'] and after['player']['ammo'] + after['player']['reserve'] == total
-              and all(row['player']['ammo'] == before['player']['ammo'] and row['player']['reserve'] == before['player']['reserve'] for row in loading_rows))
+        check(label + ': real reload conserves rounds and completes one inventory transfer', reload_transfer_matches(before, after, loading_rows))
         check(label + ': captured service hands remain finite and meet the native weapon contacts', len(visual_rows) >= 2 and all(
               all(math.isfinite(row['visual'][key][axis]) for key in ['grip', 'support', 'nearHand', 'farHand', 'reloadPort'] for axis in ['x', 'y'])
               and math.dist([row['visual']['nearHand'][axis] for axis in ['x', 'y']], [row['visual']['grip'][axis] for axis in ['x', 'y']]) < .01
@@ -296,6 +306,23 @@ def resume_case(page):
     report['captures'].append({'file': 'box-reload-native-resumed.png', 'state': resumed})
 
 
+def import_disclosed_loadout(page, feed):
+    data, raw = fixtures[feed]
+    phase(feed + ': import disclosed native catalogue loadout and deploy QZ18')
+    page.goto(args.base, wait_until='domcontentloaded')
+    page.locator('#title-start').click(timeout=45000)
+    page.locator('#title-options').click()
+    page.locator('#save-import').set_input_files({'name': 'reload-' + feed + '.json', 'mimeType': 'application/json', 'buffer': raw})
+    page.wait_for_function('name=>__ATF_V51__.saveSystem.data.player.name===name', arg=data['profile']['player']['name'])
+    deploy(page)
+    initial = observed(page)
+    check(feed + ': native unmodified representative is actually equipped outside Forge', initial['weaponId'] == data['weapon']['id']
+          and initial['visual']['weaponId'] == data['weapon']['id'] and initial['player']['magazineSize'] == data['weapon']['magazine']
+          and initial['kind'] and not initial['forge'])
+    report.setdefault('nativeDeploymentInputs', []).append({'feed': feed, 'initial': initial,
+        'method': 'Same disclosed initial profile imported through Options; native deployment issues all ammunition.'})
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True, **({'executable_path': os.environ['ATF_CHROMIUM_EXECUTABLE']} if os.environ.get('ATF_CHROMIUM_EXECUTABLE') else {}))
     report['tooling'] = {'playwright': importlib.metadata.version('playwright'), 'chromium': browser.version}
@@ -308,21 +335,12 @@ with sync_playwright() as pw:
             page.on('requestfailed', lambda request: report['requestFailures'].append({'url': request.url, 'failure': request.failure}))
             page.on('response', lambda response: report['httpErrors'].append({'url': response.url, 'status': response.status}) if response.status >= 400 else None)
             page.on('dialog', lambda dialog: dialog.accept())
-            data, raw = fixtures[feed]
-            phase(feed + ': import disclosed native catalogue loadout and deploy QZ18')
-            page.goto(args.base, wait_until='domcontentloaded')
-            page.locator('#title-start').click(timeout=45000)
-            page.locator('#title-options').click()
-            page.locator('#save-import').set_input_files({'name': 'reload-' + feed + '.json', 'mimeType': 'application/json', 'buffer': raw})
-            page.wait_for_function('name=>__ATF_V51__.saveSystem.data.player.name===name', arg=data['profile']['player']['name'])
-            deploy(page)
-            initial = observed(page)
-            check(feed + ': native unmodified representative is actually equipped outside Forge', initial['weaponId'] == data['weapon']['id']
-                  and initial['visual']['weaponId'] == data['weapon']['id'] and initial['player']['magazineSize'] == data['weapon']['magazine']
-                  and initial['kind'] and not initial['forge'])
             case_index = 0
             for load in args.loads:
                 for result in args.results:
+                    # Every matrix cell has its own ordinary initial issue.
+                    # Previous cells cannot silently consume its reserve.
+                    import_disclosed_loadout(page, feed)
                     reload_case(page, feed, load, result, case_index)
                     case_index += 1
             if feed == 'box':

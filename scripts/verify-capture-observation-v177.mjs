@@ -246,6 +246,22 @@ print(json.dumps(expressions[0]))
  }
 });
 
+test('a legacy preparation without a clip survives the JSON transport before its deferred PNG export',()=>{
+ const f=fixture();f.arm();startup(f);delete f.match.rigViewsV154[0].clip;f.step();
+ const frame=f.out().frame;
+ const expected=JSON.parse(JSON.stringify({matchId:frame.state.match.config.matchId,round:frame.state.match.round,
+  participants:frame.state.match.fighters.map(v=>[v.id,v.side]),proof:frame.preparationProof}));
+ assert.equal(Object.hasOwn(expected.proof,'clip'),true);
+ assert.equal(expected.proof.clip,null);
+ const exportSource=python.match(/PLAYER_STARTUP_EXPORT_V179 = r'''([\s\S]*?)'''/)[1];
+ const exported=runInNewContext('('+exportSource+')',f.context)(expected);
+ assert.ok(exported);assert.equal(exported.png,'recorded-png');assert.equal(exported.state.match.tick,11);
+ assert.equal(f.encodings.length,1);
+ expected.proof.clip='unobserved-windup';
+ assert.equal(runInNewContext('('+exportSource+')',f.context)(expected),null);
+ assert.equal(f.encodings.length,1,'A changed clip cannot reuse the observed bitmap.');
+});
+
 test('pose read arms only evidence atomically without a second transport or a control action',async()=>{
  const modules={};for(const name of ['xeno-trials-geometry-v105.js','xeno-trials-signatures-v147.js','xeno-trials-data-v96.js','xeno-trials-engine-v96.js'])
   modules[name]=await import(new URL('../src/'+name,import.meta.url));
@@ -740,12 +756,14 @@ test('native player acquisition survives 200ms client reads across nearby RAF ph
  }
 });
 
-test('early native Cultist acquisition earns its hold with the first accepted special',{timeout:120000},async t=>{
+test('early native Cultist acquisition links its accepted specials within the unchanged native budget',{timeout:120000},async t=>{
  // Actions run 41851887748 first observed this duel at tick 7, not the tick 57
  // used by the previous delayed-read fixtures. Deliver five ordinary frames
  // after the native menu start; no saved fight, tick alignment or actor edit.
  // The old policy spends three specials and 54.7 s in the 4/8 ms case. The test
- // requires an actual first-special hold, not the policy's timing formula.
+ // requires an actual linked hold, not the policy's timing formula. The
+ // 16ms/phase3 transport can now retreat to regenerate and spend two specials
+ // in about11s instead of waiting about42s for its first opportunity.
  for(const options of [
   {phaseTicks:0,transportOverheadMs:4,keyboardTransportMs:8},
   {phaseTicks:0,transportOverheadMs:10,keyboardTransportMs:8},
@@ -762,10 +780,13 @@ test('early native Cultist acquisition earns its hold with the first accepted sp
   assert.equal(out.error,null,detail);assert.equal(out.trace.status,'captured',detail);
   assert.equal(out.trace.timeLimitSeconds,55);assert.equal(out.trace.attemptLimit,32);
   assert.ok(out.trace.elapsedSeconds<55,detail);assert.equal(out.final.opponentInputSourceV163,'cpu');
-  assert.equal(out.trace.attempts.length,1,detail);assert.equal(out.trace.attempts[0].nativeSpecialAccepted,true);
-  assert.equal(out.final.fighters[0].stats.specials,1);assert.equal(out.trace.successfulSpecial.attemptNumber,1);
-  assert.equal(out.trace.successfulSpecial.attackEvent.id,out.trace.attempts[0].attackEventId);
-  assert.equal(out.trace.successfulSpecial.preparationProof.attackEventId,out.trace.attempts[0].attackEventId);
+  const maximum = options.phaseTicks===3 && options.transportOverheadMs===16 ? 2 : 1;
+  assert.ok(out.trace.attempts.length>=1&&out.trace.attempts.length<=maximum,detail);
+  assert.ok(out.trace.attempts.every(attempt=>attempt.nativeSpecialAccepted===true),detail);
+  assert.equal(out.final.fighters[0].stats.specials,out.trace.attempts.length);
+  assert.equal(out.trace.successfulSpecial.attemptNumber,out.trace.attempts.length);
+  assert.equal(out.trace.successfulSpecial.attackEvent.id,out.trace.attempts.at(-1).attackEventId);
+  assert.equal(out.trace.successfulSpecial.preparationProof.attackEventId,out.trace.attempts.at(-1).attackEventId);
   assert.equal(out.trace.successfulSpecial.grappleStart.grappleId,out.trace.grapple.id);
   assert.equal(out.trace.grapple.attacker,'player');assert.equal(out.final.phase,'active');assert.equal(out.final.result,null);
   assert.equal(out.delay.delayMsPerEvaluate,0);assert.equal(out.delay.totalRequestedSleepMs,0);

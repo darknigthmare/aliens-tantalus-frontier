@@ -1023,3 +1023,78 @@ test('a failed Ricks frame disables only his cycle while Oram remains fully avai
   assert.equal(registry.sprite('human', 'ricks', 'walk', 'bridge', .1, 'ricks-bridge'), null);
   assert.ok(registry.sprite('human', 'oram', 'walk', 'bridge', .1, 'oram-bridge'));
 });
+
+const seatsV020 = () => JSON.parse(fs.readFileSync(path.join(__dirname, '../../../dlc/covenant/sprites-v011.json'), 'utf8'));
+test('V020 preserves every V019 binding and admits two seat PNGs for four exact native occurrences', () => {
+  const raw = seatsV020(), compiled = compileManifest(raw);
+  const previous = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../docs/covenant/history/RUNTIME_V019.json'), 'utf8'));
+  assert.equal(raw.release, '0.20.0'); assert.equal(compiled.entries.length, 99);
+  for (const row of previous.assets) assert.deepEqual(raw.assets.find(asset => asset.id === row.id), row);
+  assert.deepEqual(raw.cycles, previous.cycles);
+  const seats = compiled.entries.filter(row => row.instances);
+  assert.equal(seats.length, 2); assert.equal(seats.reduce((sum, row) => sum + row.instances.length, 0), 4);
+  for (const row of seats) for (const key of row.instances) {
+    assert.equal(compiled.resolve('prop', key, 'idle', row.rooms[0]), row);
+    assert.equal(compiled.resolve('prop', key, 'idle', 'cryo'), null);
+  }
+  assert.equal(compiled.resolve('prop', 'seat', 'idle', 'bridge'), null);
+  assert.equal(compiled.resolve('prop', 'chair', 'idle', 'landercockpit'), null);
+});
+
+test('V020 rejects extra seat occurrences, wrong rooms, broad family aliases and unknown V015 props', () => {
+  for (const mutation of [
+    row => { row.instances.push('bridge-p0'); }, row => { row.rooms = ['cryo']; },
+    row => { row.key = 'seat'; }, row => { delete row.instances; },
+    row => { row.state = 'attack'; }, row => { row.kind = 'human'; },
+    row => { row.path = row.path.replace(row.id, 'prop-seat-lander'); },
+    row => { row.id = 'prop-medbay-table'; row.path = row.path.replace('prop-seat-covenant-bridge', row.id); }
+  ]) {
+    const raw = seatsV020(); mutation(raw.assets.find(row => row.id === 'prop-seat-covenant-bridge'));
+    assert.throws(() => compileManifest(raw));
+  }
+});
+
+test('all four native seats fit their original footprints and preserve simulation and live controls', () => {
+  const data = require('../dlc/covenant/content.js'), raw = seatsV020();
+  for (const roomId of ['bridge', 'landercockpit']) {
+    const room = data.rooms.find(room => room.id === roomId);
+    const h = harness([], { manifest: raw, room });
+    h.renderer.W = 3000; // Canvas double covers every native occurrence without a camera fixture.
+    for (const prop of room.props.filter(prop => ['seat', 'chair', 'console', 'navigationdisplay'].includes(prop.kind))) {
+      const before = h.commands.length, state = JSON.stringify(h.engine);
+      h.renderer.prop(prop); assert.equal(JSON.stringify(h.engine), state);
+      const draws = h.commands.slice(before).filter(row => row[0] === 'drawImage');
+      if (['console', 'navigationdisplay'].includes(prop.kind)) {
+        assert.equal(draws.length, 0); assert.ok(h.inherited.some(row => row[1] === prop)); continue;
+      }
+      assert.equal(draws.length, 1);
+      assert.equal(h.commands.slice(before).filter(row => row[0] === 'ellipse' && row.at(-1) === '#020f0b90').length, 1);
+      const draw = draws[0], entry = raw.assets.find(row => row.id === draw[1].id);
+      assert.ok(draw[8] <= prop.w && draw[9] <= prop.h);
+      assert.equal(draw[7] + draw[9], 0, 'Seat support remains at the native ground line');
+      assert.deepEqual(draw.slice(2, 6), [entry.alphaBounds[0], entry.alphaBounds[1],
+        entry.alphaBounds[2] - entry.alphaBounds[0], entry.alphaBounds[3] - entry.alphaBounds[1]]);
+    }
+  }
+});
+
+test('three bridge occurrences share one decoded original and a failed seat preserves the native fallback', () => {
+  const raw = seatsV020(), created = [];
+  class ImageDouble { constructor() { created.push(this); } }
+  const registry = createRegistry({ manifest: raw, ImageClass: ImageDouble });
+  for (const key of ['bridge-detail-1', 'bridge-detail-2', 'bridge-detail-3'])
+    assert.equal(registry.sprite('prop', key, 'idle', 'bridge'), null);
+  assert.equal(created.length, 1); created[0].onerror();
+  for (const key of ['bridge-detail-1', 'bridge-detail-2', 'bridge-detail-3'])
+    assert.equal(registry.sprite('prop', key, 'idle', 'bridge'), null);
+  const room = require('../dlc/covenant/content.js').rooms.find(room => room.id === 'bridge');
+  const h = harness([], { room });
+  h.renderer.W = 3000;
+  for (const prop of room.props.filter(prop => prop.kind === 'seat')) h.renderer.prop(prop);
+  assert.equal(h.inherited.filter(row => row[0] === 'prop').length, 3);
+  assert.equal(h.inherited[0][1].x, 640, 'Fallback shares the presentation offset beyond the rear-wall door');
+  assert.equal(room.props.find(row => row.id === 'bridge-detail-1').x, 580, 'Native prop and simulation remain unchanged');
+  const first = h.inherited[0][1], exit = room.exits.find(row => row.id === 'bridge-evaprep');
+  assert.ok(first.x - first.w / 2 > exit.x + 131.5 + 16);
+  assert.equal(h.commands.filter(row => row[0] === 'ellipse' && row.at(-1) === '#020f0b90').length, 3);
+});

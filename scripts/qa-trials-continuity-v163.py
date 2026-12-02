@@ -2,7 +2,8 @@
 
 All live progression uses native menu, keyboard and pointer controls. Browser
 evaluation reads snapshots only. Declared initial Save imports grant four
-historical Trials pilots, without fabricating a duel, projectile or result.
+historical Trials pilots, or the prior main/Queens campaign prerequisites
+for an unplayed Broodstorm chapter. No duel, bomb or Broodstorm result is set.
 """
 import argparse
 import base64
@@ -20,7 +21,23 @@ READ_TRIALS = '()=>globalThis.__ATF_XENO_TRIALS_V96__?.snapshot()'
 
 
 def fixture(name, broodstorm=False):
-    code = """import{createDefaultSave}from'./src/save.js';import{XENO_TRIALS_FIGHTERS_V96 as roster}from'./src/xeno-trials-data-v96.js';const s=createDefaultSave();s.needsPlayerCreationV84=false;s.player.name=process.argv[1];s.scene='command';s.settings.reducedMotion=false;if(process.argv[2]==='broodstorm')s.strategy.plannedCampaignId='special-broodstorm-v131';else s.xenoTrialsV96.unlocked=[...new Set([...s.xenoTrialsV96.unlocked,...JSON.parse(process.argv[2])])];console.log(JSON.stringify({save:s,roster:roster.map(f=>({id:f.id,label:f.label,family:f.family}))}));"""
+    code = """import{createDefaultSave}from'./src/save.js';
+import{XENO_TRIALS_FIGHTERS_V96 as roster}from'./src/xeno-trials-data-v96.js';
+import{createSideCampaignsV188,QUEENS_ARC1_ORDER_V188,QUEENS_ARC2_ORDER_V188,queensLockReasonV188}from'./src/side-campaign-queens-v188.js';
+const s=createDefaultSave();s.needsPlayerCreationV84=false;s.player.name=process.argv[1];s.scene='command';s.settings.reducedMotion=false;
+if(process.argv[2]==='broodstorm'){
+ s.strategy.plannedCampaignId='special-broodstorm-v131';
+ // Declared prerequisite progress, not a played campaign or Broodstorm result.
+ s.storyCampaignV188.act5={phase:'complete',decision:{option:'hold',ending:'freight-first'}};
+ s.sideCampaignsV188=createSideCampaignsV188();Object.assign(s.sideCampaignsV188.queens,{
+  phase:'accepted',callDay:1,acceptedDay:1,arrivedDay:1,arrivedEchoDay:1,raskEgg:'release',
+  done:[...QUEENS_ARC1_ORDER_V188,...QUEENS_ARC2_ORDER_V188.slice(0,2)],
+  scenesSeen:[...QUEENS_ARC1_ORDER_V188,...QUEENS_ARC2_ORDER_V188.slice(0,2),'arc1-debrief','echo-arrival']});
+ s.worldId='world-27-echo-basin';s.galaxy.shipWorldIdV116=s.worldId;
+ s.galaxy.unlockedWorldIds=[...new Set([...s.galaxy.unlockedWorldIds,s.worldId])];
+ if(queensLockReasonV188(s,s.strategy.plannedCampaignId)!==null)throw Error('Disclosed Broodstorm prerequisites are not admissible');
+}else s.xenoTrialsV96.unlocked=[...new Set([...s.xenoTrialsV96.unlocked,...JSON.parse(process.argv[2])])];
+console.log(JSON.stringify({save:s,roster:roster.map(f=>({id:f.id,label:f.label,family:f.family}))}));"""
     result = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', code, name,
         'broodstorm' if broodstorm else json.dumps([*HUMANS, 'prowler'])], cwd=REPO))
     return json.dumps(result['save']).encode(), result['roster']
@@ -218,16 +235,19 @@ def steer_brood(page, x, y, deadline=None):
     page.wait_for_function('()=>Math.abs(__ATF_GAME__.vehicle.vx)<1e-6&&Math.abs(__ATF_GAME__.vehicle.vy)<1e-6', timeout=min(30000, remaining()))
 
 
-def secure_brood_save(page, deadline, report):
+def secure_brood_save(page, deadline, report, expected_bombs=1, expected_nests=None, phase='critical'):
     """Protect the real escort and clear the six finite fighter waves with F.
 
     An alerted fighter forbids saving even outside the nearby-threat radius.
-    Spend only the remainder of the second flight's original 45 second budget;
-    the final bomb is still aboard throughout combat and the return to its nest.
+    Preparation clears the waves with two charges still aboard. The critical
+    last-charge flight then has its own unchanged 45 second budget. Both phases
+    use actual flight/turret controls and preserve the supplied native payload.
     """
     held, aiming = set(), False
     trace = []
-    report['nativeBroodstormSaveWindow'] = {'flightBudgetSeconds': 45, 'observations': trace}
+    record = {'phase': phase, 'flightBudgetSeconds': 45, 'observations': trace}
+    report['nativeBroodstormSaveWindow' if phase == 'critical' else 'nativeBroodstormPreparation'] = record
+    expected_nests = [0, 70] if expected_nests is None else expected_nests
     previous = None
 
     def remaining():
@@ -252,7 +272,7 @@ def secure_brood_save(page, deadline, report):
             state = brood(page)
             legacy, vehicle = state['legacy'], state['vehicle']
             assert state['running'] and state['player']['alive'] and state['mission']['state'] == 'active', 'Native flight remains active.'
-            assert legacy['stage'] == 1 and legacy['bombs'] == 1 and legacy['nests'] == [0, 70] and not state['bombs'], \
+            assert legacy['stage'] == 1 and legacy['bombs'] == expected_bombs and legacy['nests'] == expected_nests and not state['bombs'], \
                 'Escort protection must preserve the last finite charge and exact nest damage.'
             target = min(state['contacts'], key=lambda n: (n['x'] - vehicle['x']) ** 2 + (n['y'] - vehicle['y']) ** 2, default=None)
             flags = (legacy['wave'], target['id'] if target else None, state['ready'], state['savePolicy']['allowed'])
@@ -317,7 +337,7 @@ def secure_brood_save(page, deadline, report):
     remaining()
     assert state['savePolicy']['allowed'] and not state['contacts'] and state['legacy']['wave'] == 6, \
         'The final drop requires a real admitted save window after the finite fighters.'
-    report['nativeBroodstormSaveWindow']['beforeFinalDrop'] = {
+    record['beforeFinalDrop' if phase == 'critical' else 'beforeCriticalFlight'] = {
         'flightWallSeconds': 45 - (deadline - time.monotonic()), 'savePolicy': state['savePolicy'],
         'vehicle': state['vehicle'], 'escort': state['legacy']['escort'], 'wave': state['legacy']['wave']}
 
@@ -384,8 +404,10 @@ def run_brood(page, args, out, report, check, capture):
     raw, _ = fixture(name, broodstorm=True)
     (out / 'disclosed-unplayed-broodstorm-profile.json').write_bytes(raw)
     report['fixtures'].append({'name': name, 'file': 'disclosed-unplayed-broodstorm-profile.json',
-        'sha256': hashlib.sha256(raw).hexdigest(), 'changes': ['onboarding bypass', 'player name', 'scene=command', 'existing Broodstorm plan selected'],
-        'noCompletedMissionOrBombState': True})
+        'sha256': hashlib.sha256(raw).hexdigest(), 'changes': ['onboarding bypass', 'player name', 'scene=command', 'existing Broodstorm plan selected',
+            'declared completed Act V decision', 'accepted Queens call, Arc 1 prerequisites and first two Arc 2 missions granted, not played',
+            'prior mission return scenes and Arc 1 debrief declared read', 'Tantalus initially at unlocked Echo Basin'],
+        'prerequisiteProgressGrantedNotPlayed': True, 'noCompletedBroodstormOrBombState': True})
     print('STEP Broodstorm: native launch, six finite drops, save final bomb in flight', flush=True)
     import_initial(page, args.base, raw, name)
     open_view(page, 'command'); page.locator('#operation-launch').click()
@@ -406,6 +428,15 @@ def run_brood(page, args, out, report, check, capture):
     steer_brood(page, 960, 550)
     drop_brood(page, 4); drop_brood(page, 3)
     check('two native swept impacts destroy the first nest', brood(page)['legacy']['nests'] == [0, 140])
+    # Protect the real escort and finish the six native waves before committing
+    # the last-charge checkpoint sequence. No director clock, charge, contact,
+    # health or result is assigned; this is a separately disclosed preparation.
+    secure_brood_save(page, time.monotonic() + 45, report,
+                      expected_bombs=2, expected_nests=[0, 140], phase='preparation')
+    prepared = brood(page)
+    check('native preparation clears all six waves without spending the two remaining bombs',
+          prepared['legacy']['wave'] == 6 and not prepared['contacts'] and prepared['legacy']['bombs'] == 2
+          and prepared['legacy']['nests'] == [0, 140] and prepared['mission']['state'] == 'active')
     final_flight_deadline = time.monotonic() + 45
     steer_brood(page, 1560, 550, deadline=final_flight_deadline)
     drop_brood(page, 2)

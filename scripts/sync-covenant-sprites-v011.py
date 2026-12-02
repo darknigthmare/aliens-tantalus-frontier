@@ -255,6 +255,48 @@ def reviewed_v019_npc_promotions():
     return entries, cycles
 
 
+def reviewed_v020_seat_promotions():
+    review = json.loads((ROOT / 'docs/covenant/PROP_ADMISSIONS_V020.json').read_text())
+    source_path = ASSETS_V015 / 'manifest.json'
+    source_digest = hashlib.sha256(source_path.read_bytes()).hexdigest()
+    if (review.get('schemaVersion') != 1 or review.get('release') != '0.20.0'
+            or review.get('sourceManifest') != str(source_path.relative_to(ROOT))
+            or source_digest != '0b6679217b73a5c07c43e7384ada3a31f080bbb33d618f61c74331a46c9ddb62'
+            or review.get('sourceManifestSha256') != source_digest
+            or review.get('presentationOffsets') != {'bridge-detail-1': {'x': 60}}
+            or review.get('nativeSimulationUnchanged') is not True
+            or review.get('verified1to1') is not False):
+        raise ValueError('Invalid V020 seat promotion provenance')
+    source = json.loads(source_path.read_text())
+    content = (ROOT / 'modules/covenant/dlc/covenant/content.js').read_text()
+    data = json.loads(content[len('(function(root){const data='):content.rfind(';if(typeof module')])
+    expected = {
+        'prop-seat-covenant-bridge': ('bridge', ['bridge-detail-1', 'bridge-detail-2', 'bridge-detail-3'], 'seat'),
+        'prop-seat-lander': ('landercockpit', ['landercockpit-f10-0'], 'chair')
+    }
+    if len(review['promotions']) != 2 or {row['id'] for row in review['promotions']} != set(expected):
+        raise ValueError('V020 must promote exactly two original seat PNGs')
+    entries = []
+    for row in review['promotions']:
+        room_id, instances, kind = expected[row['id']]
+        room = next(room for room in data['rooms'] if room['id'] == room_id)
+        props = [prop for prop in room['props'] if prop['id'] in instances]
+        if (row['kind'] != 'prop' or row['key'] != instances[0] or row['state'] != 'idle'
+                or row['rooms'] != [room_id] or row['instances'] != instances
+                or row['expectedProps'] != props or len(props) != len(instances)
+                or any(prop['kind'] != kind or prop.get('solid') is not False for prop in props)):
+            raise ValueError('V020 must retain the exact native decorative seat occurrences')
+        original = next(asset for asset in source['assets'] if asset['id'] == row['id'])
+        if original['runtimeAdmission'] != 'catalogue-only' or original['category'] != 'prop':
+            raise ValueError('V020 original seat provenance changed')
+        entry = measured_continuation({**original, 'rooms': [room_id], 'imagePolicy': 'transparent-sprite'},
+                                     ROOT / original['path'], 'prop', instances[0], 'idle')
+        entry['instances'] = instances
+        entry['note'] = 'V020: unchanged V015 production-concept seat at exact inert native occurrences. Final-film variant and 1:1 fidelity are not certified.'
+        entries.append(entry)
+    return entries
+
+
 def main():
     inventory = json.loads(INVENTORY.read_text())
     profiles = {row['id']: row for row in inventory['profiles']}
@@ -368,6 +410,8 @@ def main():
     manifest['assets'] += additions
     cycles += npc_cycles
     manifest['cycles'] = cycles
+    manifest['release'] = '0.20.0'
+    manifest['assets'] += reviewed_v020_seat_promotions()
     serialized = json.dumps(manifest, ensure_ascii=False, indent=2) + '\n'
     # Validate the complete candidate before replacing the last working registry.
     subprocess.run(['node', '-e',

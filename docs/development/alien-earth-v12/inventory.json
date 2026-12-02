@@ -16,7 +16,7 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 18
+    "generatedImages": 21
   },
   "chapters": [
     {
@@ -10521,10 +10521,12 @@
       "note": "Silhouette dédiée ; détails fins de la tenue encore à vérifier.",
       "source": "FX_CAST",
       "status": "silhouette provisoire à affiner",
-      "generatedAsset": null,
+      "generatedAsset": "smee-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "observedAppearance20261202": "Portrait FX: cheveux courts texturés, moustache et barbe courte. Costume de groupe D23; poches et bottes partiellement occultées."
     },
     {
       "id": "slightly",
@@ -10538,10 +10540,12 @@
       "note": "Cheveux noirs, manches longues ; vêtements distincts.",
       "source": "FX_CAST",
       "status": "silhouette corrigée, visage non photoréaliste",
-      "generatedAsset": null,
+      "generatedAsset": "slightly-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "observedAppearance20261202": "Portrait FX: cheveux noirs avec raie latérale, sourcils épais, barbe légère. Costume de groupe D23."
     },
     {
       "id": "tootles",
@@ -10555,10 +10559,12 @@
       "note": "Silhouette dédiée ; variantes de scène à compléter.",
       "source": "FX_CAST",
       "status": "silhouette provisoire à affiner",
-      "generatedAsset": null,
+      "generatedAsset": "tootles-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "observedAppearance20261202": "Portrait FX: visage allongé, boucles sombres hautes. Costume de groupe D23."
     },
     {
       "id": "siberian",
@@ -12288,6 +12294,108 @@
       "runtimeHookState": "implemented-in-this-revision",
       "sourceLimit": "Documented seated embroidered costume and bare feet; standing pose adapted.",
       "costumeChapter": 7
+    },
+    {
+      "id": "smee-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/smee-idle.png",
+      "bytes": 1598291,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "d2fee08cac8c921b6b8a1c297859de974f68c69cc48320599cac0f7819f89922",
+      "gitBlobSha": "1777ea130dea30431c3981db7c6709b602ad2638",
+      "label": "Smee — tenue grise, attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-smee",
+        "d23-group-lost-boys-20261202"
+      ],
+      "sourceClass": "official-character-portrait-and-publicity-group",
+      "alpha128XYWH": [
+        266,
+        20,
+        443,
+        1501
+      ],
+      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
+      "costumeChapter": 2,
+      "catalogueOnly": true,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "slightly-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/slightly-idle.png",
+      "bytes": 1514670,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "014d27796578ed5ca12da4f6bc29e311b28aba1cef1f6b1062a8ddb5a1ad85b0",
+      "gitBlobSha": "f224454fbf25c937b735818c575e176572484ca3",
+      "label": "Slightly — tenue grise, attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-slightly",
+        "d23-group-lost-boys-20261202"
+      ],
+      "sourceClass": "official-character-portrait-and-publicity-group",
+      "alpha128XYWH": [
+        293,
+        41,
+        396,
+        1467
+      ],
+      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
+      "costumeChapter": 2,
+      "catalogueOnly": true,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "tootles-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/tootles-idle.png",
+      "bytes": 1551869,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "81e4ba7e5e01445aadbe02ef219df22890a5992f09b34049df801bd4a5871f64",
+      "gitBlobSha": "e81f2259dda086fe2b10ce56f1ba875a0d3f55cb",
+      "label": "Tootles — tenue grise, attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-tootles",
+        "d23-group-lost-boys-20261202"
+      ],
+      "sourceClass": "official-character-portrait-and-publicity-group",
+      "alpha128XYWH": [
+        280,
+        23,
+        402,
+        1493
+      ],
+      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
+      "costumeChapter": 2,
+      "catalogueOnly": true,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -12640,9 +12748,6 @@
   ],
   "remaining": {
     "humansWithoutIndividualPNG": [
-      "smee",
-      "slightly",
-      "tootles",
       "siberian",
       "rashidi",
       "atom",
@@ -12672,7 +12777,10 @@
       "kirsh-idle",
       "curly-idle",
       "nibs-idle",
-      "morrow-idle"
+      "morrow-idle",
+      "smee-idle",
+      "slightly-idle",
+      "tootles-idle"
     ],
     "roomMetricBlueprints": "not obtained",
     "completeRoomRasterBackgrounds": 0,

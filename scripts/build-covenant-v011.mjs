@@ -15,8 +15,9 @@ export const COVENANT_ASSETS_V015 = 'assets/openai/sprites/alien-covenant-v015';
 export const COVENANT_ASSETS_V016 = 'assets/openai/sprites/alien-covenant-v016';
 export const COVENANT_ASSETS_V017 = 'assets/openai/sprites/alien-covenant-v017';
 export const COVENANT_ASSET_ROOTS = Object.freeze([COVENANT_ASSETS_V011, COVENANT_ASSETS_V012, COVENANT_ASSETS_V013, COVENANT_ASSETS_V014, COVENANT_ASSETS_V015, COVENANT_ASSETS_V016, COVENANT_ASSETS_V017]);
-// Historical export names remain stable. V019 promotes only the sixteen walk
-// frames explicitly listed in the served manifest; V015 furniture stays source-only.
+// Historical export names remain stable. V019 promotes sixteen walk frames;
+// V020 admits two seat originals at four native decorative occurrences.
+// Other V015 furniture remains source-only.
 export const COVENANT_SOURCE_ONLY_ASSETS_V015 = 'assets/openai/sprites/alien-covenant-v015';
 export const COVENANT_SOURCE_ONLY_PROVENANCE_V015 = COVENANT_SOURCE_ONLY_ASSETS_V015 + '/manifest.json';
 export const COVENANT_MANIFEST_V011 = COVENANT_PUBLIC_V011 + '/sprites-v011.json';
@@ -41,6 +42,7 @@ const REVIEWED_COVENANT_PROVENANCE_SHA256_V014 = '1fd31f3a6473e95fddb9e3e4dfc41a
 export const COVENANT_PROVENANCE_V016 = COVENANT_ASSETS_V016 + '/manifest.json';
 export const COVENANT_PROVENANCE_V017 = COVENANT_ASSETS_V017 + '/manifest.json';
 const REVIEWED_COVENANT_SOURCE_METADATA = new Map([
+  ['docs/covenant/BIBLE_COVENANT_V020.json', '9d2578b40626166293537de08c76580c3d2019aa8d1a32758c6ca58d2eb36645'],
   ['docs/covenant/BIBLE_COVENANT_V019.json', 'add0d154ae2f52276db1937f542542d4aed0a2d15f8b29e0b019037f9b5ff300'],
   // Exact V018 prompts and primary-reference records remain outside all builds.
   ['assets/openai/sprites/alien-covenant-v018/manifest.json', '071eed8d03b782e5cb5a379cf17229fd9869b2334b865c43a18c9925889962d4'],

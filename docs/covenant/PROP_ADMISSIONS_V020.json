@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "release": "0.20.0",
+  "sourceManifest": "assets/openai/sprites/alien-covenant-v015/manifest.json",
+  "sourceManifestSha256": "0b6679217b73a5c07c43e7384ada3a31f080bbb33d618f61c74331a46c9ddb62",
+  "nativeSimulationUnchanged": true,
+  "verified1to1": false,
+  "pngPixelsChanged": false,
+  "uniqueOriginalPngs": 2,
+  "nativeOccurrences": 4,
+  "promotions": [
+    {
+      "id": "prop-seat-covenant-bridge",
+      "kind": "prop",
+      "key": "bridge-detail-1",
+      "state": "idle",
+      "rooms": [
+        "bridge"
+      ],
+      "instances": [
+        "bridge-detail-1",
+        "bridge-detail-2",
+        "bridge-detail-3"
+      ],
+      "expectedProps": [
+        {
+          "id": "bridge-detail-1",
+          "kind": "seat",
+          "x": 580,
+          "z": 0.14,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-detail-2",
+          "kind": "seat",
+          "x": 1190,
+          "z": 0.18,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-detail-3",
+          "kind": "seat",
+          "x": 1580,
+          "z": 0.2,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        }
+      ],
+      "scope": "Inert native decorative seats only; not occupied states, console controls, or certified final-film reconstruction."
+    },
+    {
+      "id": "prop-seat-lander",
+      "kind": "prop",
+      "key": "landercockpit-f10-0",
+      "state": "idle",
+      "rooms": [
+        "landercockpit"
+      ],
+      "instances": [
+        "landercockpit-f10-0"
+      ],
+      "expectedProps": [
+        {
+          "id": "landercockpit-f10-0",
+          "kind": "chair",
+          "x": 850,
+          "z": 0.17,
+          "w": 90,
+          "h": 130,
+          "solid": false,
+          "source": "v0.10 : adaptation visuelle documentée, pas asset officiel"
+        }
+      ],
+      "scope": "Inert native decorative seats only; not occupied states, console controls, or certified final-film reconstruction."
+    }
+  ],
+  "presentationOffsets": {
+    "bridge-detail-1": {
+      "x": 60
+    }
+  },
+  "contactShadow": "Shared native propPoint anchor in PNG and fallback; no pedestal or new solid."
+}

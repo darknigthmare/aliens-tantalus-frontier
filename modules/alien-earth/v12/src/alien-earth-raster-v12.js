@@ -13,6 +13,9 @@ export const EARTH_RASTER_ASSETS_V12=Object.freeze({
   'morrow-idle':Object.freeze({id:'morrow-idle',path:'assets/raster-v12/morrow-idle.png',width:1024,height:1536,bounds:Object.freeze([272,17,439,1510]),source:Object.freeze([264,9,455,1526]),pivot:Object.freeze([491.5,1527]),kind:'human',costumeChapter:4,exact:false}),
   'sylvia-idle':Object.freeze({id:'sylvia-idle',path:'assets/raster-v12/sylvia-idle.png',width:1024,height:1536,bounds:Object.freeze([315,10,388,1520]),source:Object.freeze([307,2,404,1534]),pivot:Object.freeze([509,1530]),kind:'human',costumeChapter:0,exact:false}),
   'boy-idle':Object.freeze({id:'boy-idle',path:'assets/raster-v12/boy-idle.png',width:1024,height:1536,bounds:Object.freeze([297,10,373,1516]),source:Object.freeze([289,2,389,1532]),pivot:Object.freeze([483.5,1526]),kind:'human',costumeChapter:7,exact:false}),
+  'smee-idle':Object.freeze({id:'smee-idle',path:'assets/raster-v12/smee-idle.png',width:1024,height:1536,bounds:Object.freeze([265,19,444,1502]),source:Object.freeze([257,11,460,1518]),pivot:Object.freeze([487,1521]),kind:'human',costumeChapter:2,catalogueOnly:true,exact:false}),
+  'slightly-idle':Object.freeze({id:'slightly-idle',path:'assets/raster-v12/slightly-idle.png',width:1024,height:1536,bounds:Object.freeze([292,40,398,1469]),source:Object.freeze([284,32,414,1485]),pivot:Object.freeze([491,1509]),kind:'human',costumeChapter:2,catalogueOnly:true,exact:false}),
+  'tootles-idle':Object.freeze({id:'tootles-idle',path:'assets/raster-v12/tootles-idle.png',width:1024,height:1536,bounds:Object.freeze([279,21,403,1496]),source:Object.freeze([271,13,419,1512]),pivot:Object.freeze([480.5,1517]),kind:'human',costumeChapter:2,catalogueOnly:true,exact:false}),
   'zoo-cylinder':Object.freeze({id:'zoo-cylinder',path:'assets/raster-v12/zoo-cylinder.png',width:887,height:1774,bounds:Object.freeze([186,53,511,1640]),source:Object.freeze([178,45,527,1656]),pivot:Object.freeze([441.5,1693]),kind:'prop',exact:false}),
   'zoo-console':Object.freeze({id:'zoo-console',path:'assets/raster-v12/zoo-console.png',width:1536,height:1024,bounds:Object.freeze([407,49,762,910]),source:Object.freeze([399,41,778,926]),pivot:Object.freeze([788,959]),kind:'prop',exact:false}),
   'zoo-lab-table':Object.freeze({id:'zoo-lab-table',path:'assets/raster-v12/zoo-lab-table.png',width:1774,height:887,bounds:Object.freeze([41,146,1691,627]),source:Object.freeze([33,138,1707,643]),pivot:Object.freeze([886.5,773]),kind:'prop',exact:false}),
@@ -150,6 +153,9 @@ export function drawEarthRasterWeaponV12(c,x,y,id){
 export function selectEarthRasterHumanV12(role,pose={}){
   if(pose.raster===false||pose.moving||pose.acting||pose.crouching||pose.lowPassage||pose.carrying)return null;
   const weapon=pose.weapon??(role==='joe'?'mcsx':role==='morrow'?'wy-pistol':'none');
+  // These uniforms have no authored campaign actor. An ordinary world pose
+  // never opts into a catalogue image or silently invents a new NPC presence.
+  if(['smee','slightly','tootles'].includes(role))return pose.cataloguePreview===true&&pose.chapter===2&&weapon==='none'&&!pose.initial?role+'-idle':null;
   if(role==='joe'&&weapon==='mcsx'&&pose.chapter!==6)return 'joe-mcsx-idle';
   if(role==='arthur'&&weapon==='none')return 'arthur-idle';
   if(role==='kirsh'&&weapon==='none')return 'kirsh-idle';
@@ -165,6 +171,7 @@ export function isEarthRasterActionActiveV12(engine){
 // Catalogue-only preview of a documented costume; callers must not write this
 // pose into an actor or save. Gameplay continues to use its actual chapter.
 export function getEarthRasterPreviewPoseV12(role){
+  if(['smee','slightly','tootles'].includes(role))return {chapter:2,weapon:'none',initial:false,moving:false,acting:false,crouching:false,lowPassage:false,carrying:false,cataloguePreview:true,referenceLabel:'Tenue de sauvetage · aperçu de référence'};
   if(['morrow','sylvia','boy'].includes(role))return {chapter:rasterAssetV12(role+'-idle').costumeChapter,weapon:'none',initial:false,moving:false,acting:false,crouching:false,lowPassage:false,carrying:false,referenceLabel:role==='morrow'?'Tenue de bord · mains libres · aperçu':role==='boy'?'Ensemble brodé · aperçu':'Tenue de Neverland · aperçu'};
   if(!['wendy','curly','nibs'].includes(role)||!rasterAssetV12(role+'-idle'))return null;
   return {chapter:2,weapon:'none',initial:false,moving:false,acting:false,crouching:false,lowPassage:false,carrying:false};

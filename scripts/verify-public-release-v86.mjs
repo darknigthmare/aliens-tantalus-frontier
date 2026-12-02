@@ -43,6 +43,8 @@ import { publicReleasePathAdmissionV122, verifyPublicAdmissionsV122 } from './pu
 import { publicReleasePathAdmissionV123, verifyPublicAdmissionsV123 } from './public-release-admissions-v123.mjs';
 import { publicCostumePathAdmissionV165, verifyPublicCostumeAdmissionsV165 } from './public-costume-admissions-v165.mjs';
 import { publicCostumePathAdmissionV180, verifyPublicCostumeAdmissionsV180 } from './public-costume-admissions-v180.mjs';
+import { publicCostumePathAdmissionV181, verifyPublicCostumeAdmissionsV181 } from './public-costume-admissions-v181.mjs';
+import { publicStoryDossierArtPathAdmissionV188, verifyPublicStoryDossierArtV188 } from './public-story-dossier-art-v188.mjs';
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
 import { publicXenoSpritePathAdmissionV188, verifyXenoSpriteAdmissionsV188 } from './public-xeno-sprite-admissions-v188.mjs';
 import { publicCampaignArtPathAdmissionV180, verifyCampaignArtAdmissionsV180 } from './public-campaign-art-admissions-v180.mjs';
@@ -60,6 +62,13 @@ const ROOT_FILES = new Set([
   'xeno-trials-v96.css', 'xeno-trials-fullscreen-v119.css', 'user-reference-library-v100.css', 'specimen-bench-v106.css'
 ]);
 const SCRIPT_FILES = new Set([
+  'public-story-dossier-art-v188.mjs',
+  'verify-story-dossier-illustrations-v188.mjs',
+  'qa-story-dossier-illustrations-v188.py',
+  'public-costume-admissions-v181.mjs',
+  'verify-costume-parts-v181.mjs',
+  'qa-costume-parts-v181.py',
+  'verify-bibles-continuation-pass2-20261202.mjs',
   'verify-bibles-continuation-20261202.mjs',
   'public-costume-admissions-v180.mjs',
   'verify-costume-parts-v180.mjs',
@@ -1306,7 +1315,11 @@ const AVP_PRODUCTION_SOURCE_FILES_20261126 = new Set([
 ]);
 
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
-  if (path === 'docs/development/BIBLES_CONTINUATION_20261202.json') return !directory && !built;
+  if (path === 'docs/development/BIBLES_CONTINUATION_20261202.json'
+    || path === 'docs/development/BIBLES_CONTINUATION_PASS2_20261202.json'
+    || path === 'docs/development/QZ17_DOSSIER_ILLUSTRATIONS_20261202.json') return !directory && !built;
+  const dossierArtAdmissionV188 = publicStoryDossierArtPathAdmissionV188(path, { directory });
+  if (dossierArtAdmissionV188 !== null) return dossierArtAdmissionV188;
   if (typeof path === 'string') {
     const archiveAdmission = publicChatgptArchiveAdmission20261202(path, { directory, built });
     if (archiveAdmission !== null) return archiveAdmission;
@@ -1398,6 +1411,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (franchiseAdmissionV192 !== null) return franchiseAdmissionV192;
   const arbiterAdmissionV190 = publicArbiterPathAdmissionV190(path, { directory });
   if (arbiterAdmissionV190 !== null) return arbiterAdmissionV190;
+  const costumeAdmissionV181 = publicCostumePathAdmissionV181(path, { directory });
+  if (costumeAdmissionV181 !== null) return costumeAdmissionV181;
   const costumeAdmissionV180 = publicCostumePathAdmissionV180(path, { directory });
   if (costumeAdmissionV180 !== null) return costumeAdmissionV180;
   const costumeAdmissionV165 = publicCostumePathAdmissionV165(path, { directory });
@@ -1442,6 +1457,7 @@ export function isPublicDistributionTextV86(text) {
 }
 
 const BIBLES_SOURCE_METADATA_20261202 = new Map([
+  ['docs/development/QZ17_DOSSIER_ILLUSTRATIONS_20261202.json', '6ad9e702bca70c8a1ebf665c6ba786361af8d96635ff856feb2d08e82eba5cf7'],
   ['docs/development/aliens-1986-sprites-v124/generation-ledger.json',
     '1a0ec1e80ca4cce4ef91473ea790c7542eb78c1bd38a4d6df2eec38cc86a0216']
 ]);
@@ -1538,6 +1554,8 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicAdmissionsV163(root);
   await verifyPublicCostumeAdmissionsV165(root, { strict: true, built });
   await verifyPublicCostumeAdmissionsV180(root, { strict: true });
+  await verifyPublicCostumeAdmissionsV181(root, { strict: true });
+  await verifyPublicStoryDossierArtV188(root);
   await verifyCampaignArtAdmissionsV180(root);
   await verifyXenoSpriteAdmissionsV188(root);
   await verifyXenoSpriteAdmissionsV189(root);

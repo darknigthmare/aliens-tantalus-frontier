@@ -1141,6 +1141,12 @@ html { font-size: calc(100% * var(--atf-text-scale-v188, 1)); }
 .story-dossier-v188 { margin-top: 12px; border-top: 1px solid rgba(131, 213, 161, .3); padding-top: 8px; }
 .story-dossier-v188 ul { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 2px; }
 .story-dossier-v188 li[data-held="false"] { opacity: .6; }
+.story-dossier-illustration-v188 { margin: .25rem 0 .45rem; font-size: .85rem; }
+.story-dossier-illustration-v188 summary { width: fit-content; cursor: pointer; color: var(--muted, #adc1b4); }
+.story-dossier-illustration-v188 figure { margin: .4rem 0 0; }
+.story-dossier-illustration-v188 img { display: block; width: 100%; max-width: 100%; height: auto; }
+.story-dossier-illustration-v188 figcaption,
+.story-dossier-illustration-v188__unavailable { margin: .2rem 0 0; color: var(--muted, #adc1b4); font-size: .75rem; }
 
 .colony-reconstruction-v188 li { display: grid; gap: 4px; margin-bottom: 6px; }
 

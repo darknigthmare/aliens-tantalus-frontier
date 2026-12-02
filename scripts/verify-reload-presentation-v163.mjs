@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { execFileSync } from 'node:child_process';
 import { WEAPONS } from '../src/content-core-v50.js';
 import { USER_EQUIPMENT_V95 } from '../src/user-equipment-v95.js';
 import { resolveHeldWeaponProfileV125 } from '../src/held-weapon-profiles-v125.js';
@@ -20,6 +21,37 @@ const pose = (a, w, aim = { x: a.facing, y: 0 }) => getHeldWeaponPoseV125({ acto
 const near = (a, b, epsilon = 1e-8) => assert.ok(Math.abs(a - b) <= epsilon, `${a} differs from ${b}`);
 const samePoint = (a, b) => { near(a.x, b.x); near(a.y, b.y); };
 const outcomes = { failed: .2, success: .44, perfect: .54 };
+
+test('the native browser transfer oracle accepts a reserve-limited load and rejects lost or duplicated rounds', () => {
+  const w = named('M41A Pulse Rifle'), cases = [];
+  for (const [ammo, reserve] of [[0, 14], [7, 72]]) {
+    const a = actor({ ammo, ammoReserve: reserve, magazineSize: 18 });
+    const before = { player: { ammo, reserve, magazineSize: 18 } };
+    assert.equal(startTacticalReloadV77(a, w), true);
+    const during = { player: { ...before.player } };
+    updateTacticalReloadV77(a, a.tacticalReload.completeAt + 1, { weapon: w });
+    cases.push({ before, after: { player: { ammo: a.ammo, reserve: a.ammoReserve }, reload: a.tacticalReload }, loading: [during] });
+  }
+  const results = JSON.parse(execFileSync('python3', ['-B', '-c', String.raw`
+import ast,copy,json,sys
+from pathlib import Path
+tree=ast.parse(Path(sys.argv[1]).read_text())
+node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='reload_transfer_matches')
+scope={};exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual reload oracle>','exec'),scope)
+verify=scope[node.name];results=[]
+for case in json.loads(sys.argv[2]):
+ before,after,loading=case['before'],case['after'],case['loading']
+ result=[verify(before,after,loading)]
+ for key in ['ammo','reserve']:
+  bad=copy.deepcopy(after);bad['player'][key]+=1;result.append(verify(before,bad,loading))
+ bad=copy.deepcopy(after);bad['reload']['roundsLoaded']+=1;result.append(verify(before,bad,loading))
+ bad=copy.deepcopy(after);bad['reload']['transferred']=False;result.append(verify(before,bad,loading))
+ bad=copy.deepcopy(loading);bad[0]['player']['ammo']+=1;result.append(verify(before,after,bad))
+ results.append(result)
+print(json.dumps(results))
+`, new URL('./qa-reload-branches-v163.py', import.meta.url).pathname, JSON.stringify(cases)], { encoding: 'utf8' }));
+  assert.deepEqual(results, [[true, false, false, false, false, false], [true, false, false, false, false, false]]);
+});
 
 test('the accepted second press cannot jump the native hand, rigid weapon or service phase', () => {
   const w = named('M41A Pulse Rifle');

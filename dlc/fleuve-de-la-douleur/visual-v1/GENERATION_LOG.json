@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "82 PNG individuels : 78 antérieurs conservés et quatre nouvelles poses accroupies immobiles Brackett/Paris, avec M41A ou mains vides. Les poses M41A suivent le véritable état accroupi en jeu ; les mains vides couvrent uniquement un appel explicite arme rangée. Aucun cycle de déplacement ni animation de tir ajouté, aucune fidélité 1:1 certifiée.",
+  "coverage": "85 PNG individuels : 78 historiques, quatre poses accroupies Brackett/Paris du lot 5, puis Brackett/Paris debout au M41A et Newt accroupie du lot 6. Les poses suivent les sélecteurs natifs idle/crouch et arme réelle. Aucun cycle de déplacement ni animation de tir ajouté, aucune fidélité 1:1 certifiée.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -1817,6 +1817,122 @@
       "fidelity": {
         "status": "project-reference-adaptation",
         "note": "Pose accroupie immobile portant le M41A du projet ; identité et tenue reprises de paris-stowed-right, arme d’après le PNG natif V117. Appuis calibrés sur le corps accroupi natif. Position des bras et arme adaptée ; aucune animation de tir ni fidélité roman 1:1 certifiée."
+      }
+    },
+    {
+      "id": "brackett-idle-pulse-right",
+      "file": "assets/brackett-idle-pulse-right.png",
+      "sha256": "e4310c0a4cf1bdda88ef165b884a1d4e928b6a0b6dc45f779e613157d696ecee",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/brackett-stowed-right.png",
+          "sha256": "39187b73b56a75a0115c0589aad2c1986ea9a7426450db46378925c2c18ab5f9"
+        },
+        {
+          "projectFile": "assets/openai/equipment/v117-weapons/m41a-pulse-rifle-native-v117.png",
+          "sha256": "8ec28caf174cd92c2d9b26d5cb6e249a8370591fc3d294575626702f903f2cc2"
+        }
+      ],
+      "prompt": "Edit the FIRST supplied full-body standing character reference. This is the same existing River of Pain game character brackett. Preserve the SAME face identity, age, gender, skin tone, hairstyle, camouflage helmet and radio earpiece, battered olive camouflage armor, shoulder plates, straps, belt, trousers, shin guards, black boots and entire-body framing. The person stays STANDING quietly, straight upright, facing RIGHT in the same side view, both boot soles on one level, no stride or action. Change ONLY the arms and hands to hold the pulse rifle shown in the SECOND reference across the waist at a relaxed low-ready position, muzzle RIGHT and horizontal, rear stock near the right side of the chest. Near right hand around the black pistol grip behind the magazine; index finger rests straight beside the trigger guard. Far left hand supports the ribbed lower forward grenade-launcher pump. Both hands have natural anatomy and contact real grips. Preserve the recognizable olive-and-black M41A design from the prop reference: long integrated top carry handle, skeletal rear stock, vertical box magazine below center receiver, dark ribbed lower pump-launcher and double front barrel assembly. This exact reference family, no modern AR15, no scope or invented attachments. Entire helmet, boots and whole rifle inside generous transparent margins. No aiming, firing, recoil or glow. Same detailed realistic painterly military 2D game finish and muted palette. Absolutely TRUE TRANSPARENT RGBA background, no black/grey backdrop, no aura, no halo, no floor, no shadow, no writing. ONE complete character per PNG, no sheet. This is a new presentation pose of the project's supplied design, not an assertion of canonical actor likeness.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79+36",
+        "modelHeight": 87,
+        "anchor": "midpoint of visible shoe/boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète, mêmes identité et tenue ; membres et appuis revus.",
+          "Détails reconstruits et direction opposée par miroir du lecteur existant ; aucune certification canonique.",
+          "La pose ne fournit pas de cycle de marche, course, tir ou visée."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose fixe debout au M41A du projet ; identité, tenue et équipement repris du PNG debout mains vides et du dessin M41A natif V117. Bras et arme reconstruits ; source romanesque exacte non certifiée."
+      }
+    },
+    {
+      "id": "paris-idle-pulse-right",
+      "file": "assets/paris-idle-pulse-right.png",
+      "sha256": "54d665df232d324a21d37dbe6feb58f2eb458084542d945588d885f55920a427",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/paris-stowed-right.png",
+          "sha256": "1b51611c61d4ea40d247ec43604eceb8dcc398b8bfd99bef4a824f4573bc6944"
+        },
+        {
+          "projectFile": "assets/openai/equipment/v117-weapons/m41a-pulse-rifle-native-v117.png",
+          "sha256": "8ec28caf174cd92c2d9b26d5cb6e249a8370591fc3d294575626702f903f2cc2"
+        }
+      ],
+      "prompt": "Edit the FIRST supplied full-body standing character reference. This is the same existing River of Pain game character paris. Preserve the SAME face identity, age, gender, skin tone, hairstyle, camouflage helmet and radio earpiece, battered olive camouflage armor, shoulder plates, straps, belt, trousers, shin guards, black boots and entire-body framing. The person stays STANDING quietly, straight upright, facing RIGHT in the same side view, both boot soles on one level, no stride or action. Change ONLY the arms and hands to hold the pulse rifle shown in the SECOND reference across the waist at a relaxed low-ready position, muzzle RIGHT and horizontal, rear stock near the right side of the chest. Near right hand around the black pistol grip behind the magazine; index finger rests straight beside the trigger guard. Far left hand supports the ribbed lower forward grenade-launcher pump. Both hands have natural anatomy and contact real grips. Preserve the recognizable olive-and-black M41A design from the prop reference: long integrated top carry handle, skeletal rear stock, vertical box magazine below center receiver, dark ribbed lower pump-launcher and double front barrel assembly. This exact reference family, no modern AR15, no scope or invented attachments. Entire helmet, boots and whole rifle inside generous transparent margins. No aiming, firing, recoil or glow. Same detailed realistic painterly military 2D game finish and muted palette. Absolutely TRUE TRANSPARENT RGBA background, no black/grey backdrop, no aura, no halo, no floor, no shadow, no writing. ONE complete character per PNG, no sheet. This is a new presentation pose of the project's supplied design, not an assertion of canonical actor likeness.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79+36",
+        "modelHeight": 82,
+        "anchor": "midpoint of visible shoe/boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète, mêmes identité et tenue ; membres et appuis revus.",
+          "Détails reconstruits et direction opposée par miroir du lecteur existant ; aucune certification canonique.",
+          "La pose ne fournit pas de cycle de marche, course, tir ou visée."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose fixe debout au M41A du projet ; identité, tenue et équipement repris du PNG debout mains vides et du dessin M41A natif V117. Bras et arme reconstruits ; source romanesque exacte non certifiée."
+      }
+    },
+    {
+      "id": "newt-crouch-right",
+      "file": "assets/newt-crouch-right.png",
+      "sha256": "2a7c8a0d80e987ebb79f578de056306394495c519fcc058bcb64b83e8fde0ba4",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/newt-idle-right.png",
+          "sha256": "d05fa2224dc42bf5e5e9841560bd7aa948c81c255f9786cee81ecf9e29b1e1b5"
+        }
+      ],
+      "prompt": "Repose the supplied Newt full-body game character into ONE new complete full-body game sprite. Preserve this SAME small child, same child's face, dark blonde/light brown untidy long hair, dusty tan-brown long-sleeve shirt, faded blue-grey bib overalls with BOTH shoulder straps fastened, practical dark closed shoes and realistic child proportions. Do not age up, glamorize or redesign her. She is stationary in a quiet LOW CROUCH facing RIGHT in the same side view: torso upright but lowered, hips down, knees bent, both shoe soles flat on one invisible ground line; hands resting naturally on her own knees with normal fingers. Empty hands, no weapon, no helmet, no new prop, no toy, no other person. Preserve head size relative to the body and all fabric details and muted palette of the supplied existing sprite. Full head, hair, hands, knees and both shoes entirely inside generous transparent margins. One single quiet crouched pose, no crawling, no stride or action. Same detailed realistic painterly 2D game artwork as reference. True transparent RGBA background, no floor, no shadow, no black or grey backdrop, no colored aura or halo, no frame or writing, no sheet. This is a presentation adaptation of the project's supplied design, not an assertion of scene-by-scene film fidelity.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79*.67+36",
+        "modelHeight": 51,
+        "anchor": "midpoint of visible shoe/boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète, mêmes identité et tenue ; membres et appuis revus.",
+          "Détails reconstruits et direction opposée par miroir du lecteur existant ; aucune certification canonique.",
+          "La pose ne fournit pas de cycle de marche, course, tir ou visée."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile, sans arme, reconstruite depuis le PNG Newt debout admis. Enfant, cheveux, deux bretelles et chaussures conservés. Anatomie et scène adaptées, sans nouvelle tenue ni certification film/roman 1:1. Sélection avant la phase 3 uniquement ; le costume natif tardif reste prioritaire après la chute."
       }
     }
   ],

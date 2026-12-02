@@ -30,7 +30,7 @@ test('every admitted successor rejects forged ancestry and changed source bytes'
 test('a runtime source view advances the exact previous worker once and stays idempotent', () => {
   const receipt = receipts['sw.js'];
   assert.ok(receipt);
-  const expected = { 'sw.js': receipt.currentSha256 };
+  const expected = { 'sw.js': reviewed('sw.js', receipt.previousSha256) };
   assert.deepEqual(runtimeView({ 'sw.js': receipt.previousSha256 }), expected);
   assert.deepEqual(runtimeView(expected), expected);
   assert.throws(() => runtimeView({ 'sw.js': '0'.repeat(64) }), /Incorrect AVP host runtime view predecessor/);

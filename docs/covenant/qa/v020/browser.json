@@ -1,0 +1,1371 @@
+{
+  "ok": true,
+  "sourceBefore": {
+    "dlc/covenant/index.html": "56c854fdc21ec786b4688cc4b695a2d70e517012207373d72606f6956b8369aa",
+    "dlc/covenant/sprites-v011.json": "ba095183218a5e0714702c2d900c094dcc37f042a9415f80b9b88b1c05fd3123",
+    "modules/covenant/dlc/covenant/sprite-art-v011.js": "cb2a4ee1391a4fed198a8b5581c5d180d4b6a3771e51e6ce057dd86eebfb7425",
+    "modules/covenant/dlc/covenant/sprite-registry-v011.js": "b4c454e56e8431b77effabb611e5ef2cfd4dbb1fd6e5f76c37b34c9b22fa5bb4",
+    "modules/covenant/dlc/covenant/core.js": "6052d2b6ce8c31308f55512126f72613133e206dc937afcfd196e2699d92fadf",
+    "modules/covenant/dlc/covenant/content.js": "bb75178f8beaa504e393251c44a2aceec851318175642082cf4b5b6d90c4e680",
+    "assets/openai/sprites/alien-covenant-v015/manifest.json": "0b6679217b73a5c07c43e7384ada3a31f080bbb33d618f61c74331a46c9ddb62",
+    "docs/covenant/PROP_ADMISSIONS_V020.json": "c503f00f3286f83558a0f600f7399bf7fa85dfcdb7cdeb83d7f0eee6fd02312b",
+    "assets/openai/sprites/alien-covenant-v015/prop-seat-covenant-bridge.png": "94c3b6f92e11d5554ff800270c74debcb1e32947be2324e62a6f5c5299b49b6f",
+    "assets/openai/sprites/alien-covenant-v015/prop-seat-lander.png": "5db3e5b8a9cd19f12a2ceb1578119332231112c59f7c29a60b7b6e3c7924ca46"
+  },
+  "checks": [
+    {
+      "name": "bridge: renderer preserves native simulation",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "bridge: every seat has a contact shadow at the shared native floor anchor",
+      "ok": true,
+      "detail": [
+        {
+          "instance": "bridge-detail-1",
+          "x": 640,
+          "y": 546.822,
+          "rx": 28.211040000000004,
+          "ry": 2.466,
+          "expected": [
+            640,
+            546.822
+          ]
+        },
+        {
+          "instance": "bridge-detail-2",
+          "x": 1190,
+          "y": 552.834,
+          "rx": 28.622880000000002,
+          "ry": 2.5020000000000002,
+          "expected": [
+            1190,
+            552.834
+          ]
+        },
+        {
+          "instance": "bridge-detail-3",
+          "x": 1580,
+          "y": 555.84,
+          "rx": 28.828800000000005,
+          "ry": 2.5200000000000005,
+          "expected": [
+            1580,
+            555.84
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bridge: exact native occurrences decode the original seat",
+      "ok": true,
+      "detail": [
+        {
+          "instance": "bridge-detail-1",
+          "src": "prop-seat-covenant-bridge.png",
+          "decoded": [
+            1024,
+            1536
+          ],
+          "crop": [
+            30,
+            38,
+            943,
+            1460
+          ],
+          "width": 67.81849315068493,
+          "height": 105,
+          "maxWidth": 78,
+          "maxHeight": 105,
+          "groundError": 4.110838290216634e-06,
+          "nativeX": 580,
+          "presentedX": 640,
+          "screenX": 640,
+          "screenY": 546,
+          "scale": 0.8220000000000001
+        },
+        {
+          "instance": "bridge-detail-2",
+          "src": "prop-seat-covenant-bridge.png",
+          "decoded": [
+            1024,
+            1536
+          ],
+          "crop": [
+            30,
+            38,
+            943,
+            1460
+          ],
+          "width": 67.81849315068493,
+          "height": 105,
+          "maxWidth": 78,
+          "maxHeight": 105,
+          "groundError": 4.156012323619507e-06,
+          "nativeX": 1190,
+          "presentedX": 1190,
+          "screenX": 1190,
+          "screenY": 552,
+          "scale": 0.8340000000000001
+        },
+        {
+          "instance": "bridge-detail-3",
+          "src": "prop-seat-covenant-bridge.png",
+          "decoded": [
+            1024,
+            1536
+          ],
+          "crop": [
+            30,
+            38,
+            943,
+            1460
+          ],
+          "width": 67.81849315068493,
+          "height": 105,
+          "maxWidth": 78,
+          "maxHeight": 105,
+          "groundError": 4.178599397164362e-06,
+          "nativeX": 1580,
+          "presentedX": 1580,
+          "screenX": 1580,
+          "screenY": 555,
+          "scale": 0.8400000000000001
+        }
+      ]
+    },
+    {
+      "name": "bridge: seats fit native footprints and touch the native support line",
+      "ok": true,
+      "detail": [
+        {
+          "instance": "bridge-detail-1",
+          "src": "prop-seat-covenant-bridge.png",
+          "decoded": [
+            1024,
+            1536
+          ],
+          "crop": [
+            30,
+            38,
+            943,
+            1460
+          ],
+          "width": 67.81849315068493,
+          "height": 105,
+          "maxWidth": 78,
+          "maxHeight": 105,
+          "groundError": 4.110838290216634e-06,
+          "nativeX": 580,
+          "presentedX": 640,
+          "screenX": 640,
+          "screenY": 546,
+          "scale": 0.8220000000000001
+        },
+        {
+          "instance": "bridge-detail-2",
+          "src": "prop-seat-covenant-bridge.png",
+          "decoded": [
+            1024,
+            1536
+          ],
+          "crop": [
+            30,
+            38,
+            943,
+            1460
+          ],
+          "width": 67.81849315068493,
+          "height": 105,
+          "maxWidth": 78,
+          "maxHeight": 105,
+          "groundError": 4.156012323619507e-06,
+          "nativeX": 1190,
+          "presentedX": 1190,
+          "screenX": 1190,
+          "screenY": 552,
+          "scale": 0.8340000000000001
+        },
+        {
+          "instance": "bridge-detail-3",
+          "src": "prop-seat-covenant-bridge.png",
+          "decoded": [
+            1024,
+            1536
+          ],
+          "crop": [
+            30,
+            38,
+            943,
+            1460
+          ],
+          "width": 67.81849315068493,
+          "height": 105,
+          "maxWidth": 78,
+          "maxHeight": 105,
+          "groundError": 4.178599397164362e-06,
+          "nativeX": 1580,
+          "presentedX": 1580,
+          "screenX": 1580,
+          "screenY": 555,
+          "scale": 0.8400000000000001
+        }
+      ]
+    },
+    {
+      "name": "landercockpit: renderer preserves native simulation",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "landercockpit: every seat has a contact shadow at the shared native floor anchor",
+      "ok": true,
+      "detail": [
+        {
+          "instance": "landercockpit-f10-0",
+          "x": 850,
+          "y": 557.9110000000001,
+          "rx": 32.1156,
+          "ry": 2.4330000000000003,
+          "expected": [
+            850,
+            557.9110000000001
+          ]
+        }
+      ]
+    },
+    {
+      "name": "landercockpit: exact native occurrences decode the original seat",
+      "ok": true,
+      "detail": [
+        {
+          "instance": "landercockpit-f10-0",
+          "src": "prop-seat-lander.png",
+          "decoded": [
+            1024,
+            1536
+          ],
+          "crop": [
+            38,
+            46,
+            946,
+            1446
+          ],
+          "width": 85.04840940525588,
+          "height": 130,
+          "maxWidth": 90,
+          "maxHeight": 130,
+          "groundError": 3.201359186277841e-05,
+          "nativeX": 850,
+          "presentedX": 850,
+          "screenX": 850,
+          "screenY": 557.1,
+          "scale": 0.811
+        }
+      ]
+    },
+    {
+      "name": "landercockpit: seats fit native footprints and touch the native support line",
+      "ok": true,
+      "detail": [
+        {
+          "instance": "landercockpit-f10-0",
+          "src": "prop-seat-lander.png",
+          "decoded": [
+            1024,
+            1536
+          ],
+          "crop": [
+            38,
+            46,
+            946,
+            1446
+          ],
+          "width": 85.04840940525588,
+          "height": 130,
+          "maxWidth": 90,
+          "maxHeight": 130,
+          "groundError": 3.201359186277841e-05,
+          "nativeX": 850,
+          "presentedX": 850,
+          "screenX": 850,
+          "screenY": 557.1,
+          "scale": 0.811
+        }
+      ]
+    },
+    {
+      "name": "bridge: renderer preserves native simulation",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "bridge: every seat has a contact shadow at the shared native floor anchor",
+      "ok": true,
+      "detail": [
+        {
+          "instance": "bridge-detail-1",
+          "x": 640,
+          "y": 546.822,
+          "rx": 28.211040000000004,
+          "ry": 2.466,
+          "expected": [
+            640,
+            546.822
+          ]
+        },
+        {
+          "instance": "bridge-detail-2",
+          "x": 1190,
+          "y": 552.834,
+          "rx": 28.622880000000002,
+          "ry": 2.5020000000000002,
+          "expected": [
+            1190,
+            552.834
+          ]
+        },
+        {
+          "instance": "bridge-detail-3",
+          "x": 1580,
+          "y": 555.84,
+          "rx": 28.828800000000005,
+          "ry": 2.5200000000000005,
+          "expected": [
+            1580,
+            555.84
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bridge: unavailable originals retain native seat rendering",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "landercockpit: renderer preserves native simulation",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "landercockpit: every seat has a contact shadow at the shared native floor anchor",
+      "ok": true,
+      "detail": [
+        {
+          "instance": "landercockpit-f10-0",
+          "x": 850,
+          "y": 557.9110000000001,
+          "rx": 32.1156,
+          "ry": 2.4330000000000003,
+          "expected": [
+            850,
+            557.9110000000001
+          ]
+        }
+      ]
+    },
+    {
+      "name": "landercockpit: unavailable originals retain native seat rendering",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "bridge: native controls and prop definitions survive image failure unchanged",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "landercockpit: native controls and prop definitions survive image failure unchanged",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "No browser page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "Original PNGs, historical source and current runtime bytes remain unchanged",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "contexts": [
+    {
+      "room": "bridge",
+      "failedImages": false,
+      "capture": "bridge-normal.png",
+      "pure": true,
+      "draws": [
+        {
+          "instance": "bridge-detail-1",
+          "src": "prop-seat-covenant-bridge.png",
+          "decoded": [
+            1024,
+            1536
+          ],
+          "crop": [
+            30,
+            38,
+            943,
+            1460
+          ],
+          "width": 67.81849315068493,
+          "height": 105,
+          "maxWidth": 78,
+          "maxHeight": 105,
+          "groundError": 4.110838290216634e-06,
+          "nativeX": 580,
+          "presentedX": 640,
+          "screenX": 640,
+          "screenY": 546,
+          "scale": 0.8220000000000001
+        },
+        {
+          "instance": "bridge-detail-2",
+          "src": "prop-seat-covenant-bridge.png",
+          "decoded": [
+            1024,
+            1536
+          ],
+          "crop": [
+            30,
+            38,
+            943,
+            1460
+          ],
+          "width": 67.81849315068493,
+          "height": 105,
+          "maxWidth": 78,
+          "maxHeight": 105,
+          "groundError": 4.156012323619507e-06,
+          "nativeX": 1190,
+          "presentedX": 1190,
+          "screenX": 1190,
+          "screenY": 552,
+          "scale": 0.8340000000000001
+        },
+        {
+          "instance": "bridge-detail-3",
+          "src": "prop-seat-covenant-bridge.png",
+          "decoded": [
+            1024,
+            1536
+          ],
+          "crop": [
+            30,
+            38,
+            943,
+            1460
+          ],
+          "width": 67.81849315068493,
+          "height": 105,
+          "maxWidth": 78,
+          "maxHeight": 105,
+          "groundError": 4.178599397164362e-06,
+          "nativeX": 1580,
+          "presentedX": 1580,
+          "screenX": 1580,
+          "screenY": 555,
+          "scale": 0.8400000000000001
+        }
+      ],
+      "contacts": [
+        {
+          "instance": "bridge-detail-1",
+          "x": 640,
+          "y": 546.822,
+          "rx": 28.211040000000004,
+          "ry": 2.466,
+          "expected": [
+            640,
+            546.822
+          ]
+        },
+        {
+          "instance": "bridge-detail-2",
+          "x": 1190,
+          "y": 552.834,
+          "rx": 28.622880000000002,
+          "ry": 2.5020000000000002,
+          "expected": [
+            1190,
+            552.834
+          ]
+        },
+        {
+          "instance": "bridge-detail-3",
+          "x": 1580,
+          "y": 555.84,
+          "rx": 28.828800000000005,
+          "ry": 2.5200000000000005,
+          "expected": [
+            1580,
+            555.84
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "bridge-a1",
+          "x": 740,
+          "z": 0.28,
+          "done": false
+        },
+        {
+          "id": "bridge-a2",
+          "x": 1490,
+          "z": 0.62,
+          "done": false
+        }
+      ],
+      "props": [
+        {
+          "id": "bridge-p0",
+          "kind": "console",
+          "x": 740,
+          "z": 0.28,
+          "w": 140,
+          "h": 100,
+          "solid": false
+        },
+        {
+          "id": "bridge-p1",
+          "kind": "bench",
+          "x": 490,
+          "z": 0.1,
+          "w": 120,
+          "h": 70,
+          "solid": false
+        },
+        {
+          "id": "bridge-p2",
+          "kind": "console",
+          "x": 1490,
+          "z": 0.62,
+          "w": 150,
+          "h": 105,
+          "solid": false
+        },
+        {
+          "id": "bridge-p3",
+          "kind": "antenna",
+          "x": 1730,
+          "z": 0.08,
+          "w": 110,
+          "h": 160,
+          "solid": false
+        },
+        {
+          "id": "bridge-light0",
+          "kind": "lamp",
+          "x": 250,
+          "z": 0.02,
+          "w": 30,
+          "h": 155,
+          "solid": false
+        },
+        {
+          "id": "bridge-light1",
+          "kind": "lamp",
+          "x": 766.6666666666666,
+          "z": 0.02,
+          "w": 30,
+          "h": 155,
+          "solid": false
+        },
+        {
+          "id": "bridge-light2",
+          "kind": "lamp",
+          "x": 1283.3333333333333,
+          "z": 0.02,
+          "w": 30,
+          "h": 155,
+          "solid": false
+        },
+        {
+          "id": "bridge-detail-1",
+          "kind": "seat",
+          "x": 580,
+          "z": 0.14,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-detail-2",
+          "kind": "seat",
+          "x": 1190,
+          "z": 0.18,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-detail-3",
+          "kind": "seat",
+          "x": 1580,
+          "z": 0.2,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-detail-4",
+          "kind": "rack",
+          "x": 340,
+          "z": 0.03,
+          "w": 100,
+          "h": 170,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-f10-navigationdisplay",
+          "kind": "navigationdisplay",
+          "x": 1150,
+          "z": 0.09,
+          "w": 230,
+          "h": 140,
+          "solid": false,
+          "referenceIds": [
+            "ACOV-153",
+            "ACOV-157"
+          ],
+          "source": "Interprétation procédurale basée sur l’inventaire utilisateur ; placement de jeu non certifié.",
+          "placement": "Objet mural ou posé au second plan, sans collision supplémentaire."
+        }
+      ],
+      "seats": [
+        {
+          "id": "bridge-detail-1",
+          "kind": "seat",
+          "x": 640,
+          "z": 0.14,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-detail-2",
+          "kind": "seat",
+          "x": 1190,
+          "z": 0.18,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-detail-3",
+          "kind": "seat",
+          "x": 1580,
+          "z": 0.2,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        }
+      ],
+      "exits": [
+        {
+          "id": "bridge-service",
+          "to": "service",
+          "x": 65,
+          "z": 0.5,
+          "kind": "back",
+          "closedAfter": null,
+          "threshold": {
+            "type": "bulkhead",
+            "support": "end-wall",
+            "material": "metal",
+            "contact": {
+              "x": 65,
+              "z": 0.5
+            },
+            "rationale": "Ouverture portée par un pan de paroi continu ; tablier entre l’ouverture et le contact au sol.",
+            "verifiedMetric": false
+          }
+        },
+        {
+          "id": "bridge-comms",
+          "to": "comms",
+          "x": 1895,
+          "z": 0.5,
+          "kind": "forward",
+          "requiresRoom": "bridge",
+          "threshold": {
+            "type": "bulkhead",
+            "support": "end-wall",
+            "material": "metal",
+            "contact": {
+              "x": 1895,
+              "z": 0.5
+            },
+            "rationale": "Ouverture portée par un pan de paroi continu ; tablier entre l’ouverture et le contact au sol.",
+            "verifiedMetric": false
+          }
+        },
+        {
+          "id": "bridge-evaprep",
+          "to": "evaprep",
+          "x": 450,
+          "z": 0.5,
+          "kind": "annex",
+          "requiresRoom": "service",
+          "threshold": {
+            "type": "bulkhead",
+            "support": "rear-wall",
+            "material": "metal",
+            "contact": {
+              "x": 450,
+              "z": 0.5
+            },
+            "rationale": "Ouverture portée par un pan de paroi continu ; tablier entre l’ouverture et le contact au sol.",
+            "verifiedMetric": false
+          }
+        }
+      ],
+      "status": [
+        {
+          "id": "prop-urn",
+          "status": "ready"
+        },
+        {
+          "id": "david",
+          "status": "ready"
+        },
+        {
+          "id": "daniels",
+          "status": "ready"
+        },
+        {
+          "id": "prop-seat-covenant-bridge",
+          "status": "ready"
+        },
+        {
+          "id": "oram",
+          "status": "ready"
+        },
+        {
+          "id": "ricks",
+          "status": "ready"
+        },
+        {
+          "id": "daniels-work",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "room": "landercockpit",
+      "failedImages": false,
+      "capture": "landercockpit-normal.png",
+      "pure": true,
+      "draws": [
+        {
+          "instance": "landercockpit-f10-0",
+          "src": "prop-seat-lander.png",
+          "decoded": [
+            1024,
+            1536
+          ],
+          "crop": [
+            38,
+            46,
+            946,
+            1446
+          ],
+          "width": 85.04840940525588,
+          "height": 130,
+          "maxWidth": 90,
+          "maxHeight": 130,
+          "groundError": 3.201359186277841e-05,
+          "nativeX": 850,
+          "presentedX": 850,
+          "screenX": 850,
+          "screenY": 557.1,
+          "scale": 0.811
+        }
+      ],
+      "contacts": [
+        {
+          "instance": "landercockpit-f10-0",
+          "x": 850,
+          "y": 557.9110000000001,
+          "rx": 32.1156,
+          "ry": 2.4330000000000003,
+          "expected": [
+            850,
+            557.9110000000001
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "landercockpit-a1",
+          "x": 1010,
+          "z": 0.5,
+          "done": false
+        }
+      ],
+      "props": [
+        {
+          "id": "landercockpit-f10-0",
+          "kind": "chair",
+          "x": 850,
+          "z": 0.17,
+          "w": 90,
+          "h": 130,
+          "solid": false,
+          "source": "v0.10 : adaptation visuelle documentée, pas asset officiel"
+        },
+        {
+          "id": "landercockpit-f10-1",
+          "kind": "console",
+          "x": 1090,
+          "z": 0.08,
+          "w": 230,
+          "h": 105,
+          "solid": false,
+          "source": "v0.10 : adaptation visuelle documentée, pas asset officiel",
+          "referenceIds": [
+            "ACOV-221"
+          ]
+        }
+      ],
+      "seats": [
+        {
+          "id": "landercockpit-f10-0",
+          "kind": "chair",
+          "x": 850,
+          "z": 0.17,
+          "w": 90,
+          "h": 130,
+          "solid": false,
+          "source": "v0.10 : adaptation visuelle documentée, pas asset officiel"
+        }
+      ],
+      "exits": [
+        {
+          "id": "landercockpit-landerhold",
+          "to": "landerhold",
+          "x": 80,
+          "z": 0.5,
+          "kind": "annex",
+          "closedAfter": "burning",
+          "threshold": {
+            "type": "bulkhead",
+            "support": "end-wall",
+            "material": "metal",
+            "contact": {
+              "x": 80,
+              "z": 0.5
+            },
+            "rationale": "Ouverture portée par un pan de paroi continu ; tablier entre l’ouverture et le contact au sol.",
+            "verifiedMetric": false
+          }
+        }
+      ],
+      "status": [
+        {
+          "id": "prop-urn",
+          "status": "ready"
+        },
+        {
+          "id": "david",
+          "status": "ready"
+        },
+        {
+          "id": "daniels",
+          "status": "ready"
+        },
+        {
+          "id": "prop-seat-covenant-bridge",
+          "status": "ready"
+        },
+        {
+          "id": "oram",
+          "status": "ready"
+        },
+        {
+          "id": "ricks",
+          "status": "ready"
+        },
+        {
+          "id": "daniels-work",
+          "status": "ready"
+        },
+        {
+          "id": "prop-seat-lander",
+          "status": "ready"
+        },
+        {
+          "id": "faris",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "room": "bridge",
+      "failedImages": true,
+      "capture": "bridge-fallback.png",
+      "pure": true,
+      "draws": [],
+      "contacts": [
+        {
+          "instance": "bridge-detail-1",
+          "x": 640,
+          "y": 546.822,
+          "rx": 28.211040000000004,
+          "ry": 2.466,
+          "expected": [
+            640,
+            546.822
+          ]
+        },
+        {
+          "instance": "bridge-detail-2",
+          "x": 1190,
+          "y": 552.834,
+          "rx": 28.622880000000002,
+          "ry": 2.5020000000000002,
+          "expected": [
+            1190,
+            552.834
+          ]
+        },
+        {
+          "instance": "bridge-detail-3",
+          "x": 1580,
+          "y": 555.84,
+          "rx": 28.828800000000005,
+          "ry": 2.5200000000000005,
+          "expected": [
+            1580,
+            555.84
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "bridge-a1",
+          "x": 740,
+          "z": 0.28,
+          "done": false
+        },
+        {
+          "id": "bridge-a2",
+          "x": 1490,
+          "z": 0.62,
+          "done": false
+        }
+      ],
+      "props": [
+        {
+          "id": "bridge-p0",
+          "kind": "console",
+          "x": 740,
+          "z": 0.28,
+          "w": 140,
+          "h": 100,
+          "solid": false
+        },
+        {
+          "id": "bridge-p1",
+          "kind": "bench",
+          "x": 490,
+          "z": 0.1,
+          "w": 120,
+          "h": 70,
+          "solid": false
+        },
+        {
+          "id": "bridge-p2",
+          "kind": "console",
+          "x": 1490,
+          "z": 0.62,
+          "w": 150,
+          "h": 105,
+          "solid": false
+        },
+        {
+          "id": "bridge-p3",
+          "kind": "antenna",
+          "x": 1730,
+          "z": 0.08,
+          "w": 110,
+          "h": 160,
+          "solid": false
+        },
+        {
+          "id": "bridge-light0",
+          "kind": "lamp",
+          "x": 250,
+          "z": 0.02,
+          "w": 30,
+          "h": 155,
+          "solid": false
+        },
+        {
+          "id": "bridge-light1",
+          "kind": "lamp",
+          "x": 766.6666666666666,
+          "z": 0.02,
+          "w": 30,
+          "h": 155,
+          "solid": false
+        },
+        {
+          "id": "bridge-light2",
+          "kind": "lamp",
+          "x": 1283.3333333333333,
+          "z": 0.02,
+          "w": 30,
+          "h": 155,
+          "solid": false
+        },
+        {
+          "id": "bridge-detail-1",
+          "kind": "seat",
+          "x": 580,
+          "z": 0.14,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-detail-2",
+          "kind": "seat",
+          "x": 1190,
+          "z": 0.18,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-detail-3",
+          "kind": "seat",
+          "x": 1580,
+          "z": 0.2,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-detail-4",
+          "kind": "rack",
+          "x": 340,
+          "z": 0.03,
+          "w": 100,
+          "h": 170,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-f10-navigationdisplay",
+          "kind": "navigationdisplay",
+          "x": 1150,
+          "z": 0.09,
+          "w": 230,
+          "h": 140,
+          "solid": false,
+          "referenceIds": [
+            "ACOV-153",
+            "ACOV-157"
+          ],
+          "source": "Interprétation procédurale basée sur l’inventaire utilisateur ; placement de jeu non certifié.",
+          "placement": "Objet mural ou posé au second plan, sans collision supplémentaire."
+        }
+      ],
+      "seats": [
+        {
+          "id": "bridge-detail-1",
+          "kind": "seat",
+          "x": 640,
+          "z": 0.14,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-detail-2",
+          "kind": "seat",
+          "x": 1190,
+          "z": 0.18,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        },
+        {
+          "id": "bridge-detail-3",
+          "kind": "seat",
+          "x": 1580,
+          "z": 0.2,
+          "w": 78,
+          "h": 105,
+          "solid": false,
+          "source": "adaptation",
+          "placement": "Baie panoramique continue et consoles en arc ; une seule planète, sans copies dans les vitres."
+        }
+      ],
+      "exits": [
+        {
+          "id": "bridge-service",
+          "to": "service",
+          "x": 65,
+          "z": 0.5,
+          "kind": "back",
+          "closedAfter": null,
+          "threshold": {
+            "type": "bulkhead",
+            "support": "end-wall",
+            "material": "metal",
+            "contact": {
+              "x": 65,
+              "z": 0.5
+            },
+            "rationale": "Ouverture portée par un pan de paroi continu ; tablier entre l’ouverture et le contact au sol.",
+            "verifiedMetric": false
+          }
+        },
+        {
+          "id": "bridge-comms",
+          "to": "comms",
+          "x": 1895,
+          "z": 0.5,
+          "kind": "forward",
+          "requiresRoom": "bridge",
+          "threshold": {
+            "type": "bulkhead",
+            "support": "end-wall",
+            "material": "metal",
+            "contact": {
+              "x": 1895,
+              "z": 0.5
+            },
+            "rationale": "Ouverture portée par un pan de paroi continu ; tablier entre l’ouverture et le contact au sol.",
+            "verifiedMetric": false
+          }
+        },
+        {
+          "id": "bridge-evaprep",
+          "to": "evaprep",
+          "x": 450,
+          "z": 0.5,
+          "kind": "annex",
+          "requiresRoom": "service",
+          "threshold": {
+            "type": "bulkhead",
+            "support": "rear-wall",
+            "material": "metal",
+            "contact": {
+              "x": 450,
+              "z": 0.5
+            },
+            "rationale": "Ouverture portée par un pan de paroi continu ; tablier entre l’ouverture et le contact au sol.",
+            "verifiedMetric": false
+          }
+        }
+      ],
+      "status": [
+        {
+          "id": "prop-urn",
+          "status": "ready"
+        },
+        {
+          "id": "david",
+          "status": "ready"
+        },
+        {
+          "id": "daniels",
+          "status": "ready"
+        },
+        {
+          "id": "prop-seat-covenant-bridge",
+          "status": "unavailable"
+        },
+        {
+          "id": "oram",
+          "status": "ready"
+        },
+        {
+          "id": "ricks",
+          "status": "ready"
+        },
+        {
+          "id": "daniels-work",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "room": "landercockpit",
+      "failedImages": true,
+      "capture": "landercockpit-fallback.png",
+      "pure": true,
+      "draws": [],
+      "contacts": [
+        {
+          "instance": "landercockpit-f10-0",
+          "x": 850,
+          "y": 557.9110000000001,
+          "rx": 32.1156,
+          "ry": 2.4330000000000003,
+          "expected": [
+            850,
+            557.9110000000001
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "landercockpit-a1",
+          "x": 1010,
+          "z": 0.5,
+          "done": false
+        }
+      ],
+      "props": [
+        {
+          "id": "landercockpit-f10-0",
+          "kind": "chair",
+          "x": 850,
+          "z": 0.17,
+          "w": 90,
+          "h": 130,
+          "solid": false,
+          "source": "v0.10 : adaptation visuelle documentée, pas asset officiel"
+        },
+        {
+          "id": "landercockpit-f10-1",
+          "kind": "console",
+          "x": 1090,
+          "z": 0.08,
+          "w": 230,
+          "h": 105,
+          "solid": false,
+          "source": "v0.10 : adaptation visuelle documentée, pas asset officiel",
+          "referenceIds": [
+            "ACOV-221"
+          ]
+        }
+      ],
+      "seats": [
+        {
+          "id": "landercockpit-f10-0",
+          "kind": "chair",
+          "x": 850,
+          "z": 0.17,
+          "w": 90,
+          "h": 130,
+          "solid": false,
+          "source": "v0.10 : adaptation visuelle documentée, pas asset officiel"
+        }
+      ],
+      "exits": [
+        {
+          "id": "landercockpit-landerhold",
+          "to": "landerhold",
+          "x": 80,
+          "z": 0.5,
+          "kind": "annex",
+          "closedAfter": "burning",
+          "threshold": {
+            "type": "bulkhead",
+            "support": "end-wall",
+            "material": "metal",
+            "contact": {
+              "x": 80,
+              "z": 0.5
+            },
+            "rationale": "Ouverture portée par un pan de paroi continu ; tablier entre l’ouverture et le contact au sol.",
+            "verifiedMetric": false
+          }
+        }
+      ],
+      "status": [
+        {
+          "id": "prop-urn",
+          "status": "ready"
+        },
+        {
+          "id": "david",
+          "status": "ready"
+        },
+        {
+          "id": "daniels",
+          "status": "ready"
+        },
+        {
+          "id": "prop-seat-covenant-bridge",
+          "status": "unavailable"
+        },
+        {
+          "id": "oram",
+          "status": "ready"
+        },
+        {
+          "id": "ricks",
+          "status": "ready"
+        },
+        {
+          "id": "daniels-work",
+          "status": "ready"
+        },
+        {
+          "id": "prop-seat-lander",
+          "status": "unavailable"
+        },
+        {
+          "id": "faris",
+          "status": "ready"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "fixture": "go(room,true), player x1000/z0.92, paused simulation; native props, projection, renderer and controls unchanged. Failed contexts abort only the two seat PNG requests.",
+  "limitations": [
+    "Prepared rendering fixtures are not a campaign playthrough.",
+    "Production concept references do not certify the final film set or 1:1 fidelity.",
+    "No occupied-seat state, seating interaction or console graphic is added."
+  ],
+  "browser": "154.0.8037.57",
+  "sourceAfter": {
+    "dlc/covenant/index.html": "56c854fdc21ec786b4688cc4b695a2d70e517012207373d72606f6956b8369aa",
+    "dlc/covenant/sprites-v011.json": "ba095183218a5e0714702c2d900c094dcc37f042a9415f80b9b88b1c05fd3123",
+    "modules/covenant/dlc/covenant/sprite-art-v011.js": "cb2a4ee1391a4fed198a8b5581c5d180d4b6a3771e51e6ce057dd86eebfb7425",
+    "modules/covenant/dlc/covenant/sprite-registry-v011.js": "b4c454e56e8431b77effabb611e5ef2cfd4dbb1fd6e5f76c37b34c9b22fa5bb4",
+    "modules/covenant/dlc/covenant/core.js": "6052d2b6ce8c31308f55512126f72613133e206dc937afcfd196e2699d92fadf",
+    "modules/covenant/dlc/covenant/content.js": "bb75178f8beaa504e393251c44a2aceec851318175642082cf4b5b6d90c4e680",
+    "assets/openai/sprites/alien-covenant-v015/manifest.json": "0b6679217b73a5c07c43e7384ada3a31f080bbb33d618f61c74331a46c9ddb62",
+    "docs/covenant/PROP_ADMISSIONS_V020.json": "c503f00f3286f83558a0f600f7399bf7fa85dfcdb7cdeb83d7f0eee6fd02312b",
+    "assets/openai/sprites/alien-covenant-v015/prop-seat-covenant-bridge.png": "94c3b6f92e11d5554ff800270c74debcb1e32947be2324e62a6f5c5299b49b6f",
+    "assets/openai/sprites/alien-covenant-v015/prop-seat-lander.png": "5db3e5b8a9cd19f12a2ceb1578119332231112c59f7c29a60b7b6e3c7924ca46"
+  }
+}

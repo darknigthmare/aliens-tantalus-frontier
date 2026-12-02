@@ -42,3 +42,17 @@ La validation du chargement, des silhouettes à l’échelle de jeu et des place
 - Boy Kavalier : [photographie officielle D23](https://d23.com/meet-the-cast-and-characters-of-fxs-alien-earth/), référence `boy-reference.jpg`, SHA-256 `9179f1d2d91c429ea2c875c1b1ba9241e6cef4b90950851879d41db7e842e218`. Ensemble crème à bandes brodées, chemise blanche et pieds nus visibles ; passage de la position assise à l’attente debout adapté.
 
 Le PNG Arthur existant donne uniquement le style de rendu. Aucun de ses attributs de costume n’est une preuve pour ces personnages. Les photographies sources restent hors du dépôt ; les trois originaux générés sont conservés sans retouche. Les recadrages sont des rectangles Canvas. Aucune fidélité 1:1, animation complète, vue opposée ou variante d’action n’est déclarée terminée.
+
+
+## Deuxième lot du 2 décembre — Smee, Slightly et Tootles
+
+Les trois portraits ont été consultés sur la [galerie officielle FX](https://www.fxnetworks.com/shows/alien-earth/characters). La photo de groupe de l’[article officiel D23](https://d23.com/meet-the-cast-and-characters-of-fxs-alien-earth/) identifie de gauche à droite Smee, Slightly, Wendy, Kirsh, Tootles, Curly et Nibs ; elle fournit la famille de combinaisons de sauvetage, avec ceintures et bottes. Smee est partiellement masqué derrière Slightly. Le nom Slightly est confirmé par le titre de la fiche FX, dont l’attribut alt comporte la faute « Slighty ».
+
+| Référence locale descriptive | SHA-256 des octets consultés | Limite |
+| --- | --- | --- |
+| smee-reference.jpg | `a2cd56f1a6c334d101f952ef3bb1c66d1e9cbc7c576ff2564da62b86694fd6a1` | Portrait de visage, pas costume complet ni vue latérale métrique. |
+| tootles-reference.jpg | `eeb53b66add8a11f65cc88c88c4d66d31cfde1a300a6a7c63b949cf1dc9c4418` | Portrait de visage, pas costume complet ni vue latérale métrique. |
+| slightly-reference.jpg | `0463b809d505743a5aa3c9045f75067245f38088fc45d8966ac0d7bc2148ecd1` | Portrait de visage, pas costume complet ni vue latérale métrique. |
+| d23-group-reference.jpg | `2e997e5ab8858db761f846f01e3fb473175021bbc92ef1ad9c6f9987d6f923c6` | Groupe : dos, détail des bottes et parties masquées non établis. |
+
+Le PNG Wendy déjà présent donne uniquement la famille de rendu. Les sources photographiques ne sont pas redistribuées. Les trois PNG générés conservent leurs octets et leur alpha d’origine ; un halo subtil peut rester visible sur les fonds clairs. Les détails occultés, poches de cuisse, bottes, coutures et vue opposée ne sont pas certifiés ; les visages sont des adaptations, pas une ressemblance 1:1 acquise.

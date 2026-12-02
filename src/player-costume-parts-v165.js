@@ -1,3 +1,4 @@
+import { getPlayerCostumeTorsoV181, getPlayerCostumeArmsV181, PLAYER_COSTUME_LEG_DEFINITIONS_V181 } from './player-costume-parts-v181.js';
 import { getPlayerCostumeTorsoV180, getPlayerCostumeArmsV180, PLAYER_COSTUME_LEG_DEFINITIONS_V180 } from './player-costume-parts-v180.js';
 // Measured native separated clothing; source PNG bytes remain untouched.
 const freeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
@@ -7043,15 +7044,15 @@ export const PLAYER_COSTUME_PART_ASSETS_V165=freeze([
 ]);
 const torsoById=new Map(Object.values(PLAYER_COSTUME_PARTS_V165).map(kit=>['torso-'+kit.slug+'-v165',kit]));
 const armsById=new Map(Object.values(PLAYER_COSTUME_PARTS_V165).map(kit=>['arms-'+kit.slug+'-v165',kit]));
-export const PLAYER_COSTUME_LEG_DEFINITIONS_V165=freeze({...PLAYER_COSTUME_LEG_DEFINITIONS_V180,...Object.fromEntries(Object.values(PLAYER_COSTUME_PARTS_V165).map(kit=>['legs-'+kit.slug+'-v165',{asset:kit.legAsset,parts:kit.legs,...(kit.legsLeft?{partsLeft:kit.legsLeft}:{})}]))});
+export const PLAYER_COSTUME_LEG_DEFINITIONS_V165=freeze({...PLAYER_COSTUME_LEG_DEFINITIONS_V180,...PLAYER_COSTUME_LEG_DEFINITIONS_V181,...Object.fromEntries(Object.values(PLAYER_COSTUME_PARTS_V165).map(kit=>['legs-'+kit.slug+'-v165',{asset:kit.legAsset,parts:kit.legs,...(kit.legsLeft?{partsLeft:kit.legsLeft}:{})}]))});
 // Native left torsos keep asymmetric lettering readable through the existing
 // affine triangle. Their reflected source landmarks cancel the native facing
 // reflection; older kits retain their original shared torso definitions.
 export const getPlayerCostumeTorsoV165=(id,facing=1,family='upright')=>{
-  const current=getPlayerCostumeTorsoV180(id,facing,family);if(current)return current;
+  const current=getPlayerCostumeTorsoV181(id,facing,family)||getPlayerCostumeTorsoV180(id,facing,family);if(current)return current;
   const kit=torsoById.get(id),variants=facing<0&&kit?.torsoLeft?kit.torsoLeft:kit?.torso;
   const part=variants?.[family];
   return part?{asset:kit.upperAsset,part}:null;
 };
-export const getPlayerCostumeArmsV165=id=>{const kit=armsById.get(id);return kit?{asset:kit.upperAsset,parts:kit.arms}:getPlayerCostumeArmsV180(id);};
+export const getPlayerCostumeArmsV165=id=>{const kit=armsById.get(id);return kit?{asset:kit.upperAsset,parts:kit.arms}:getPlayerCostumeArmsV181(id)||getPlayerCostumeArmsV180(id);};
 export const getPlayerCostumeHelmetV165=(id,facing=1)=>id==='helmet-sevastopol-security-v165'?PLAYER_COSTUME_PARTS_V165['sevastopol-security']?.helmet?.[facing<0?'left':'right']||null:null;

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.19.0",
+  "release": "0.20.0",
   "sourceModuleVersion": "0.10.0",
   "verified1to1": false,
   "assets": [
@@ -3270,6 +3270,74 @@
       ],
       "actors": [
         "oram-bridge"
+      ]
+    },
+    {
+      "id": "prop-seat-covenant-bridge",
+      "kind": "prop",
+      "key": "bridge-detail-1",
+      "state": "idle",
+      "path": "/assets/openai/sprites/alien-covenant-v015/prop-seat-covenant-bridge.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2162292,
+      "sha256": "94c3b6f92e11d5554ff800270c74debcb1e32947be2324e62a6f5c5299b49b6f",
+      "alphaBounds": [
+        30,
+        38,
+        973,
+        1498
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        501.5,
+        1498
+      ],
+      "logicalHeight": 100,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V020: unchanged V015 production-concept seat at exact inert native occurrences. Final-film variant and 1:1 fidelity are not certified.",
+      "rooms": [
+        "bridge"
+      ],
+      "imagePolicy": "transparent-sprite",
+      "instances": [
+        "bridge-detail-1",
+        "bridge-detail-2",
+        "bridge-detail-3"
+      ]
+    },
+    {
+      "id": "prop-seat-lander",
+      "kind": "prop",
+      "key": "landercockpit-f10-0",
+      "state": "idle",
+      "path": "/assets/openai/sprites/alien-covenant-v015/prop-seat-lander.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2261677,
+      "sha256": "5db3e5b8a9cd19f12a2ceb1578119332231112c59f7c29a60b7b6e3c7924ca46",
+      "alphaBounds": [
+        38,
+        46,
+        984,
+        1492
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        511.0,
+        1492
+      ],
+      "logicalHeight": 100,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V020: unchanged V015 production-concept seat at exact inert native occurrences. Final-film variant and 1:1 fidelity are not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "imagePolicy": "transparent-sprite",
+      "instances": [
+        "landercockpit-f10-0"
       ]
     }
   ],

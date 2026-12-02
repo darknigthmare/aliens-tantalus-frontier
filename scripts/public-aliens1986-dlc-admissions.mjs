@@ -379,6 +379,35 @@ export function reviewedAliens1986RasterDigestV124(path,endpoint) {
   return receipt.currentSha256;
 }
 
+// V125 reuses two existing PNGs for engineering and deployed beacons. The
+// historical V124 assets and source receipts above remain unchanged.
+export const ALIENS1986_RASTER_SOURCE_SUCCESSORS_V125 = Object.freeze({
+  'scripts/derive-aliens1986-raster-v116.mjs': Object.freeze({
+    previousSha256: '7f56458e8b55539af7caba3215d92efab014b5dc1424438e33ff5c396e716a46',
+    currentSha256: '0e9f72819efbeee24fef140009db5d1003c03d5d41d3f406e2d1b3f323a4acaa'
+  })
+});
+export const ALIENS1986_RASTER_SOURCE_ONLY_FILES_V125 = Object.freeze([
+  'modules/aliens-1986/v125/raster-equipment-v125.mjs',
+  'modules/aliens-1986/v125/qa/equipment-fixtures-v125.mjs',
+  'scripts/verify-aliens1986-raster-equipment-v125.mjs',
+  'scripts/qa-aliens1986-equipment-v125.mjs',
+  ...['manifest.json', 'index.html', 'README.md', 'references.md', 'bible.md', 'bible.json', 'binding-ledger.json', 'verification.json']
+    .map(name => 'docs/development/aliens-1986-equipment-v125/' + name)
+]);
+export const ALIENS1986_RASTER_SOURCE_SHA256_V125 = Object.freeze({
+  'modules/aliens-1986/v125/raster-equipment-v125.mjs': '94e34a9d6c5333a03da55aab7ba65a6ba3c33f8d1e583f125c9730d6f7053ea2',
+  'docs/development/aliens-1986-equipment-v125/manifest.json': '112d0c66dd6d580e34e00dc52072d5585a3c0190f9681f8794dba6f2806cb677'
+});
+export function reviewedAliens1986RasterDigestV125(path, endpoint) {
+  const receipt = ALIENS1986_RASTER_SOURCE_SUCCESSORS_V125[path];
+  if (!receipt) return endpoint;
+  assert.equal(endpoint, receipt.previousSha256, 'Broken Aliens 1986 V125 presentation predecessor: ' + path);
+  assert.match(receipt.currentSha256, /^[a-f0-9]{64}$/);
+  assert.notEqual(receipt.currentSha256, receipt.previousSha256);
+  return receipt.currentSha256;
+}
+
 const checkoutRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const validPath = path => typeof path === 'string' && path.length > 0
@@ -431,6 +460,11 @@ export function aliens1986RecoveryFile(path) {
 /** null delegates unrelated modules to the established release policy. */
 export function publicAliens1986DlcPathAdmission(path, { directory = false, built = false } = {}) {
   if (!validPath(path)) return false;
+  if (ALIENS1986_RASTER_SOURCE_ONLY_FILES_V125.includes(path)) return !built && !directory;
+  if (['modules/aliens-1986/v125', 'modules/aliens-1986/v125/qa',
+    'docs/development/aliens-1986-equipment-v125'].includes(path)) return !built && directory;
+  if (path.startsWith('modules/aliens-1986/v125/')
+    || path.startsWith('docs/development/aliens-1986-equipment-v125/')) return false;
   if(path===ALIENS1986_RASTER_ASSET_ROOT_V124 || path.startsWith(ALIENS1986_RASTER_ASSET_ROOT_V124+'/'))return directory?ALIENS1986_RASTER_ASSET_DIRECTORIES_V124.includes(path):ALIENS1986_RASTER_ASSET_FILES_V124.includes(path);
   if(ALIENS1986_RASTER_SOURCE_ONLY_FILES_V124.includes(path))return !built && !directory;
   if(['modules/aliens-1986/v124','docs/development/aliens-1986-sprites-v124'].includes(path))return !built && directory;
@@ -579,7 +613,7 @@ export async function verifyAliens1986RasterSourcesV116(sourceRoot = checkoutRoo
   const base = resolve(sourceRoot);
   const inputs = [
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V116).map(([path, previous]) =>
-      [path, reviewedAliens1986RasterDigestV124(path, reviewedAliens1986RasterDigestV123(path, reviewedAliens1986RasterDigestV122(path, reviewedAliens1986RasterDigestV121(path, reviewedAliens1986RasterDigestV120(path, reviewedAliens1986RasterDigestV119(path, reviewedAliens1986RasterDigestV118(path, reviewedAliens1986RasterDigestV117(path, previous))))))))]),
+      [path, reviewedAliens1986RasterDigestV125(path, reviewedAliens1986RasterDigestV124(path, reviewedAliens1986RasterDigestV123(path, reviewedAliens1986RasterDigestV122(path, reviewedAliens1986RasterDigestV121(path, reviewedAliens1986RasterDigestV120(path, reviewedAliens1986RasterDigestV119(path, reviewedAliens1986RasterDigestV118(path, reviewedAliens1986RasterDigestV117(path, previous)))))))))]),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V117),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V118),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V119),
@@ -588,6 +622,7 @@ export async function verifyAliens1986RasterSourcesV116(sourceRoot = checkoutRoo
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V122),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V123),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V124),
+    ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V125),
   ];
   for (const [path, expected] of inputs) {
     assert.match(expected, /^[a-f0-9]{64}$/, 'Unreviewed Aliens 1986 presentation source: ' + path);

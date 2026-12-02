@@ -38,11 +38,11 @@
     return Object.freeze(v.slice());
   };
   function compileManifest(raw) {
-    if (!raw || raw.schemaVersion !== 1 || !['0.11.0', '0.12.0', '0.13.0', '0.14.0', '0.17.0', '0.19.0'].includes(raw.release) || !Array.isArray(raw.assets)) {
+    if (!raw || raw.schemaVersion !== 1 || !['0.11.0', '0.12.0', '0.13.0', '0.14.0', '0.17.0', '0.19.0', '0.20.0'].includes(raw.release) || !Array.isArray(raw.assets)) {
       throw new Error('Invalid Covenant sprite manifest');
     }
     const definitions = raw.cycles === undefined ? [] : raw.cycles;
-    if (!Array.isArray(definitions) || definitions.length && !['0.12.0', '0.13.0', '0.14.0', '0.17.0', '0.19.0'].includes(raw.release)) {
+    if (!Array.isArray(definitions) || definitions.length && !['0.12.0', '0.13.0', '0.14.0', '0.17.0', '0.19.0', '0.20.0'].includes(raw.release)) {
       throw new Error('Invalid Covenant sprite cycles');
     }
     const frameOwners = new Map(), cycleIds = new Set();
@@ -52,9 +52,9 @@
         || cycle.kind !== 'human' || !npc && !Object.hasOwn(WALK_ROOMS, cycle.key) || cycle.state !== 'walk'
         || raw.release === '0.12.0' && cycle.key !== 'daniels-work'
         || cycle.id !== cycle.key + '-walk'
-        || (npc ? !['0.14.0', '0.17.0', '0.19.0'].includes(raw.release)
-          || cycle.key === 'upworth' && !['0.17.0', '0.19.0'].includes(raw.release)
-          || ['ricks', 'oram'].includes(cycle.key) && raw.release !== '0.19.0' || cycle.consumer !== 'npc'
+        || (npc ? !['0.14.0', '0.17.0', '0.19.0', '0.20.0'].includes(raw.release)
+          || cycle.key === 'upworth' && !['0.17.0', '0.19.0', '0.20.0'].includes(raw.release)
+          || ['ricks', 'oram'].includes(cycle.key) && !['0.19.0', '0.20.0'].includes(raw.release) || cycle.consumer !== 'npc'
           || JSON.stringify(cycle.actors) !== JSON.stringify(NPC_WALK_SCOPES[cycle.key].actors)
           || !finite(cycle.angularFrequency) || cycle.angularFrequency <= 0 || cycle.angularFrequency > 11
           : cycle.angularFrequency !== 11 || cycle.consumer !== undefined || cycle.actors !== undefined)
@@ -69,7 +69,7 @@
       }
     }
     const byId = new Map(), byState = new Map(), byCycle = new Map();
-    const roots = raw.release === '0.19.0' ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V015, ASSET_ROOT_V016, ASSET_ROOT_V017]
+    const roots = ['0.19.0', '0.20.0'].includes(raw.release) ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V015, ASSET_ROOT_V016, ASSET_ROOT_V017]
       : raw.release === '0.17.0' ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V016, ASSET_ROOT_V017]
       : raw.release === '0.14.0' ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014]
       : raw.release === '0.13.0' ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013]
@@ -124,7 +124,19 @@
         || JSON.stringify(actors) !== JSON.stringify(NPC_WALK_SCOPES.upworth.actors))) {
         throw new Error('Invalid V017 NPC admission: ' + id);
       }
-      if (path.startsWith(ASSET_ROOT_V015) && (kind !== 'human' || !['ricks', 'oram'].includes(key)
+      const seatScopes = {
+        'prop-seat-covenant-bridge': { key: 'bridge-detail-1', rooms: ['bridge'], instances: ['bridge-detail-1', 'bridge-detail-2', 'bridge-detail-3'] },
+        'prop-seat-lander': { key: 'landercockpit-f10-0', rooms: ['landercockpit'], instances: ['landercockpit-f10-0'] }
+      };
+      const seat = seatScopes[id];
+      if (input.instances !== undefined && (raw.release !== '0.20.0' || !seat || kind !== 'prop'
+        || key !== seat.key || state !== 'idle' || path !== ASSET_ROOT_V015 + id + '.png'
+        || JSON.stringify(rooms) !== JSON.stringify(seat.rooms)
+        || JSON.stringify(input.instances) !== JSON.stringify(seat.instances) || actors !== undefined)) {
+        throw new Error('Invalid V020 seat occurrence admission: ' + id);
+      }
+      const reviewedSeat = raw.release === '0.20.0' && seat && input.instances !== undefined;
+      if (path.startsWith(ASSET_ROOT_V015) && !reviewedSeat && (kind !== 'human' || !['ricks', 'oram'].includes(key)
         || state !== 'walk' || !frameOwners.has(id)
         || JSON.stringify(rooms) !== JSON.stringify(NPC_WALK_SCOPES[key].rooms)
         || JSON.stringify(actors) !== JSON.stringify(NPC_WALK_SCOPES[key].actors))) {
@@ -146,6 +158,7 @@
         alphaBounds: Object.freeze(b.slice()), anchor, logicalHeight: input.logicalHeight,
         sourceFacing: input.sourceFacing, verified1to1: false,
         rooms: rooms && Object.freeze(rooms.slice()),
+        ...(reviewedSeat ? { instances: Object.freeze(input.instances.slice()) } : {}),
         ...(actors ? { actors: Object.freeze(actors.slice()) } : {}),
         ...(input.imagePolicy ? { imagePolicy: input.imagePolicy } : {}),
         ...(background ? { renderLayer: input.renderLayer, backgroundFit: input.backgroundFit } : {}),
@@ -155,7 +168,13 @@
         heldAngle: finite(input.heldAngle) ? input.heldAngle : 0,
         note: typeof input.note === 'string' ? input.note : '' });
       byId.set(id, entry);
-      if (!frameOwners.has(id)) byState.set(token, entry);
+      if (!frameOwners.has(id)) {
+        for (const instance of entry.instances || [key]) {
+          const alias = kind + ':' + instance + ':' + state;
+          if (byState.has(alias)) throw new Error('Duplicate visual instance: ' + instance);
+          byState.set(alias, entry);
+        }
+      }
     }
     for (const definition of definitions) {
       const token = definition.kind + ':' + definition.key + ':' + definition.state;

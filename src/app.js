@@ -52,6 +52,7 @@ import { openConfrontationDialogV188 } from './confrontation-ui-v188.js';
 import { isAct5RaceCampaignV188, act5RaceCueV188 } from './act5-convoy-race-v188.js';
 import { Act5AssetLoaderV188, watchAct5PictureV188 } from './act5-slots-v188.js';
 import { storyDossierV188 } from './story-dossier-v188.js';
+import { appendStoryDossierIllustrationV188 } from './story-dossier-illustrations-v188.js';
 import { withHubEcho8LockerV188, echo8LockerNotesV188 } from './hub-echo8-locker-v188.js';
 import { withHubPrologueRoomsV188 } from './hub-prologue-rooms-v188.js';
 import { detectReactiveTriggersV188, selectReactiveLinesV188 } from './reactive-lines-v188.js';
@@ -2576,6 +2577,7 @@ function renderCommandMissionsV110() {
       const item = document.createElement('li'); item.dataset.held = String(piece.held);
       const detailV188 = piece.id === 'wren-testimony' && piece.held ? addedWrenDetailV188(saveSystem.data, en ? 'en' : 'fr') : ''; // MD-1 (i)
       item.textContent = `${piece.held ? '■' : '□'} ${piece.label}${detailV188 ? ` · ${detailV188}` : ''}${piece.unavailable ? (en ? ' (not playable yet)' : ' (pas encore jouable)') : ''}`;
+      appendStoryDossierIllustrationV188(item, saveSystem.data, piece.id, en ? 'en' : 'fr');
       list.append(item);
     }
     const signer = document.createElement('p'); signer.className = 'hint';

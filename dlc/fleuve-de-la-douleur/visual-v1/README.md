@@ -4,6 +4,37 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## Lot 6 — Marines debout au M41A et Newt accroupie, 2 décembre 2026
+
+Trois nouveaux PNG, soit **5 230 262 octets**, portent le registre à **85
+images**. Brackett et Paris possèdent désormais chacun leur propre pose
+debout au M41A : elle est utilisée par le joueur et les présences de scène
+quand ils sont immobiles avec cette arme. Les mêmes visages, costumes et
+équipements sont repris des PNG admis ; le dessin M41A natif V117 fournit
+la référence supplémentaire de l'arme. Tir, visée, mouvement, blessure,
+rechargement et M240 gardent leur présentation native.
+
+Newt dispose d'une pose accroupie sans arme, appelée par la touche **C**.
+Elle conserve la tenue de début de colonie et ses deux bretelles. La phase
+3, après la chute, reprend le dessin natif correspondant à son costume
+tardif ; la nouvelle pose n'est pas appliquée à cette variante. Aucune
+dotation, collision, règle de mission ou sauvegarde n'est modifiée.
+
+Les trois PNG sont conservés entiers, sans retouche de pixels. Le registre
+de génération garde leurs prompts, références et mesures alpha. Les
+ancrages suivent les appuis et les hauteurs natives ; le sens opposé utilise
+le miroir du lecteur existant. Ce lot livre des poses fixes et ne certifie
+ni l'anatomie de chaque animation, ni une reproduction film/roman 1:1.
+
+La recette locale passe **36 tests Node** et **204 contrôles Chromium en
+mode DLC seul**, avec les 85 PNG décodés avant/après export et rechargement
+réels. Brackett est observé depuis une nouvelle partie ; Paris et Newt
+depuis deux fixtures validées importées par l'interface ordinaire, sans
+revendiquer les chapitres précédents comme joués. Les captures des deux
+Marines debout et de Newt accroupie ont été relues à l'échelle du jeu.
+La bible reste à 279 fiches et 188 sujets sans image dédiée : ces états
+complètent des identités déjà illustrées.
+
 ## Lot 5 — poses accroupies de Brackett et Paris, 2 décembre 2026
 
 Le registre contient désormais **82 PNG**, dont quatre nouveaux originaux

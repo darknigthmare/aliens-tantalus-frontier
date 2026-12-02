@@ -37,7 +37,13 @@ with sync_playwright() as pw:
     for(let i=0;i<after.length;i+=4)if(after[i]!==before[i]||after[i+1]!==before[i+1]||after[i+2]!==before[i+2]||after[i+3]!==before[i+3])changed++;
     return{receipt,changed,drawMs,baseline,png:canvas.toDataURL('image/png')};
    };
-   return C.XENO_TRIALS_RIG_DATA_V163.map(r=>({id:r.id,fighterId:r.fighterId,clips:Object.keys(r.poses),sourceSha256:r.sourceSha256}));
+   const D=await import('/src/xeno-trials-data-v96.js');
+   return C.XENO_TRIALS_RIG_DATA_V163.map(r=>{
+    const definition=D.getXenoTrialsFighterV96(r.fighterId),art=D.getXenoTrialsArtV96(r.fighterId);
+    const runtime=R.getXenoTrialsRuntimeArticulatedRig?.(definition,art)||R.getXenoTrialsRigV154(definition,art);
+    return{id:r.id,fighterId:r.fighterId,clips:Object.keys(r.poses),sourceSha256:r.sourceSha256,
+      runtimeRigId:runtime?.id,runtimeSourceSha256:runtime?.sourceSha256};
+   });
   }''')
   check('15 newly measured native source bindings are present',len(inventory)==15)
   if args.ids:
@@ -61,7 +67,8 @@ with sync_playwright() as pw:
     window.rigRuntime=createXenoTrialsRuntimeV96({canvas:document.querySelector('#arena'),config:{playerId:id,opponentId:'prowler',difficulty:'hard',roundSeconds:15,roundsToWin:1,rulesV119:normalizeXenoTrialsRulesV119({initialHp:1}),seed:163},onResult:result=>rigResults.push(structuredClone(result))});
     document.querySelector('#pause').onclick=()=>rigRuntime.pause();document.querySelector('#resume').onclick=()=>rigRuntime.resume();document.querySelector('#next').onclick=()=>rigRuntime.nextRound();document.querySelector('#stop').onclick=()=>rigRuntime.stop();return await rigRuntime.start();
    }''',rig['fighterId']);check(profile+': actual native controller starts',ready)
-   page.wait_for_function("id=>rigRuntime.getState().rigViewsV154.some(v=>v.side==='player'&&v.rigId==='rig-v163-'+id&&v.clip==='intro'&&v.drawn)",arg=rig['fighterId'],polling='raf')
+   check(profile+': current intro owner retains the measured native source',bool(rig.get('runtimeRigId')) and rig.get('runtimeSourceSha256')==rig['sourceSha256'])
+   page.wait_for_function("r=>rigRuntime.getState().rigViewsV154.some(v=>v.side==='player'&&v.rigId===r.runtimeRigId&&v.sourceSha256===r.sourceSha256&&v.clip==='intro'&&v.drawn)",arg=rig,polling='raf')
    frame=page.evaluate("()=>({state:rigRuntime.getState(),png:document.querySelector('#arena').toDataURL('image/png')})")
    check(profile+': actual intro blocks engine ticks without injected actor/HP/clock',frame['state']['tick']==0 and frame['state']['presentation']['blocksSimulation'])
    capture(rig['fighterId']+'-native-intro.png',frame,'Actual native controller and browser RAF; source image, ordinary rules and unmodified engine. Separate from render fixtures.')

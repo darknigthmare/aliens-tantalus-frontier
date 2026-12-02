@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { PLAYER_BODY_RIG_ASSETS_V125, resolvePlayerBodyRigV125 } from '../src/player-body-rig-v125.js';
 import { PLAYER_MODULAR_RIG_ASSETS_V126 } from '../src/player-modular-rig-v126.js';
 import { PLAYER_TRANSIT_RIG_ASSETS_V128 } from '../src/player-transit-rig-v128.js';
@@ -20,11 +21,11 @@ const actor = patch => ({ x: 400, y: 532, w: 44, h: 92, alive: true, grounded: t
 const close = (a, b, why = '') => assert.ok(Math.abs(a - b) < 1e-6, `${why}: ${a} != ${b}`);
 const length = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const other = side => side === 'near' ? 'far' : 'near';
-function rig(subject, state, surface = 'mission') {
+function rig(subject, state, surface = 'mission', motionState = null) {
   const body = resolvePlayerBodyRigV125({ actor: subject, images, surface,
     timeSeconds: state.time, reducedMotion: true });
   return resolvePlayerLocomotionRigV129({ actor: subject, bodyRig: body, images,
-    locomotionState: state, legDefinitions: PLAYER_COLONIAL_LEG_DEFINITIONS_V129 });
+    locomotionState: state, legDefinitions: PLAYER_COLONIAL_LEG_DEFINITIONS_V129, motionState });
 }
 function walked(speed, facing, ticks, surface = 'mission') {
   let subject = actor({ vx: speed * facing, facing });
@@ -36,6 +37,36 @@ function walked(speed, facing, ticks, surface = 'mission') {
   subject.playerLocomotionStateV129 = state;
   return { subject, state, rig: rig(subject, state, surface) };
 }
+
+test('the native stop observer measures the planted toe through a rolling boot and still rejects real contact drift', () => {
+  let pair;
+  for (let ticks = 31; ticks < 110 && !pair; ticks++) {
+    const sample = walked(270, 1, ticks);
+    // Declared two roll-angle inputs on the same native gait state. Actual
+    // V188 geometry owns the toe pivot and moving opaque-sole midpoint.
+    const a = rig(sample.subject, sample.state, 'mission', { schema: 188, facing: 1, roll: { near: .1, far: .1 } });
+    const b = rig(sample.subject, sample.state, 'mission', { schema: 188, facing: 1, roll: { near: .4, far: .4 } });
+    for (const side of ['near', 'far']) {
+      const old = a.contacts.feet[side], next = b.contacts.feet[side];
+      if (old.planted && next.planted && old.pivotV188 && next.pivotV188
+        && length(a.legs[side].sole, b.legs[side].sole) > .5 && length(old.point, next.point) < .5)
+        pair = { previous: a, current: b, side };
+    }
+  }
+  assert.ok(pair, 'The fixture must exercise the actual V188 boot roll, not a stationary midpoint.');
+  const values = JSON.parse(execFileSync('python3', ['-B', '-c', String.raw`
+import ast,copy,json,math,sys
+from pathlib import Path
+tree=ast.parse(Path(sys.argv[1]).read_text())
+node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='supported_contact_drift')
+scope={'math':math};exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual stop oracle>','exec'),scope)
+sample=json.loads(sys.argv[2]);before,after,side=sample['previous'],sample['current'],sample['side']
+good=scope[node.name](before,after,side)
+bad=copy.deepcopy(after);bad['contacts']['feet'][side]['point']['x']+=2
+print(json.dumps([good,scope[node.name](before,bad,side)]))
+`, new URL('./qa-player-allies-contacts-v165.py', import.meta.url).pathname, JSON.stringify(pair)], { encoding: 'utf8' }));
+  assert.ok(values[0] < .5); assert.ok(values[1] > .5);
+});
 
 test('a frozen simulation clock rebases player corrections without spending or replaying a footstep', () => {
   for (const surface of ['mission', 'hub', 'bioforge']) for (const facing of [-1, 1])

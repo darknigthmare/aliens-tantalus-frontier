@@ -171,9 +171,9 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   const presentationOnly=new Set(['preview/renderer.mjs','preview/app.mjs','src/fidelity-v114.mjs']);
   for(const [key,entry] of Object.entries(before))if(!presentationOnly.has(key))assert.deepEqual(after[key],entry,'Unrelated V114 module changed: '+key);
   assert.match(first.html,/<meta name="aliens-raster-version" content="116">/);
-  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="124">/);
+  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="125">/);
   assert.match(first.html,/<meta name="aliens-raster-asset-version" content="124">/);
-  assert.equal(first.assetRevision,124);assert.equal(first.presentationExtensionRevision,124);
+  assert.equal(first.assetRevision,124);assert.equal(first.presentationExtensionRevision,125);
   assert.equal(first.assets.length,169);
   assert.equal(after['preview/renderer.mjs'].deps['../v118/raster-props-v118.mjs'],'v118/raster-props-v118.mjs');
   assert.deepEqual(after['v118/raster-props-v118.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
@@ -197,7 +197,7 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   assert.match(after['preview/app.mjs'].source,/aliens_1986_v114_fidelity_checkpoint/);
   assert.match(after['src/arsenal-v114.mjs'].source,/schema:114/);
   assert.ok(!after['v116/sprite-loader-v116.mjs'].source.includes('fetch('),'Runtime must not fetch a manifest.');
-  return {ok:true,unitChecks:v116Checks+v118Checks+v119Checks+v120Checks+v121Checks+v122Checks+v123Checks,v116UnitChecks:v116Checks,v118UnitChecks:v118Checks,v119UnitChecks:v119Checks,v120UnitChecks:v120Checks,v121UnitChecks:v121Checks,v122UnitChecks:v122Checks,v123UnitChecks:v123Checks,deterministic:true,immutableBase:true,saveSchema:114,rasterVersion:116,presentationExtensionRevision:124,assetRevision:first.assetRevision,assets:first.assets.length,sha256:first.sha256};
+  return {ok:true,unitChecks:v116Checks+v118Checks+v119Checks+v120Checks+v121Checks+v122Checks+v123Checks,v116UnitChecks:v116Checks,v118UnitChecks:v118Checks,v119UnitChecks:v119Checks,v120UnitChecks:v120Checks,v121UnitChecks:v121Checks,v122UnitChecks:v122Checks,v123UnitChecks:v123Checks,deterministic:true,immutableBase:true,saveSchema:114,rasterVersion:116,presentationExtensionRevision:first.presentationExtensionRevision,assetRevision:first.assetRevision,assets:first.assets.length,sha256:first.sha256};
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
   process.stdout.write(JSON.stringify(await runPresentationChecksV116())+'\n');
