@@ -360,7 +360,7 @@ export const ALIENS1986_RASTER_SOURCE_ONLY_FILES_V124 = Object.freeze([
   ...['manifest.json','index.html','README.md','references.md','generation-ledger.json','bible.md','bible.json','verification.json'].map(name=>'docs/development/aliens-1986-sprites-v124/'+name),
 ]);
 export const ALIENS1986_RASTER_SOURCE_SHA256_V124 = Object.freeze({
-  'modules/aliens-1986/v124/raster-states-v124.mjs': '15e9cc5107d7d3c5c1491c225fcdf3052393bae20958a558bf828cc66d2c503e',
+  'modules/aliens-1986/v124/raster-states-v124.mjs': '53579a5ca1c3ad0c8b0666edecb033eb67c5308ce67fb7441efcab1ccfda80b6',
   'docs/development/aliens-1986-sprites-v124/manifest.json': '953698e33d15d45e9e198f31342cc21fba55242efc5539b41572895c6ab7ad90',
 });
 export const ALIENS1986_RASTER_ASSET_ROOT_V124 = 'assets/dlc/aliens-1986/v124';

@@ -132,6 +132,16 @@ export function planHubSecurityLockdownV180(lockedDoorIds=[],deckId) {
   }
   return {deckId,lockedDoorIds:next,addedDoorIds:added};
 }
+function hubSecurityDoorOccupiedV180(hub,id){
+  const deckIndex=HUB_DECKS.findIndex(deck=>id.startsWith(`${deck.id}:`));
+  if(deckIndex!==hub.state?.deck)return false;
+  const door=buildHubDoorNetworkV58(HUB_DECKS,HUB_WORLD,deckIndex).find(door=>door.id===id);
+  if(!door)return true;
+  const bounds=getHubBulkheadColliderV134(door);
+  // Annex coordinates do not create a second operator on the parent deck.
+  const actors=[...(!hub.currentAnnexV71?.()?[hub.player]:[]),...(hub.npcs||[])];
+  return actors.filter(Boolean).some(actor=>actor.alive!==false&&overlap(actor,bounds));
+}
 function swept(box,motion,obstacles) {
   let fraction=1;for(const obstacle of obstacles){const hit=sweepProjectileAabbV83(box,motion,obstacle);if(hit)fraction=Math.min(fraction,Math.max(0,hit.t-.00001));}
   return fraction;
@@ -281,7 +291,7 @@ export function withHubTrainingV132(Base) {
         commands:context==='loader-console'?[{id:'loader-start',label:'P-5000 humain · H'}]:context==='loader-exercise'?[{id:'loader-exit',label:'Retour · Échap'}]
           :context==='security-console'?[{id:'camera-next',label:'Caméra suivante · N'},
             {id:'security-lockdown',value:observedDeck?.id,label:`Confiner le pont · ${observedDeck?.name||observedDeck?.id||''}`,
-              enabled:Boolean(confinement?.addedDoorIds.length)&&!confinement.addedDoorIds.some(id=>this.hubSecurityDoorOccupiedV180(id))},
+              enabled:Boolean(confinement?.addedDoorIds.length)&&!confinement.addedDoorIds.some(id=>hubSecurityDoorOccupiedV180(this,id))},
             {id:'security-release',label:`Lever tous les verrous · ${locks.length}`,enabled:locks.length>0},
             ...doors.map(door=>({id:'door-toggle',value:door.id,label:`${door.locked?'Ouvrir':'Verrouiller'} ${door.from} ↔ ${door.to}`,enabled:door.locked||door.canLock}))]
             :context==='mire-console'?[{id:'mire-replay',label:'Rejouer MIRE · Nostromo · M'}]:[]};
@@ -297,7 +307,7 @@ export function withHubTrainingV132(Base) {
         const selected=this.getHubTrainingCommandsV132().selectedFeed;
         if(value!==HUB_DECKS[selected?.deckIndex]?.id)return false;
         const plan=planHubSecurityLockdownV180(book.lockedDoorIds,value);
-        if(!plan?.addedDoorIds.length||plan.addedDoorIds.some(doorId=>this.hubSecurityDoorOccupiedV180(doorId)))return false;
+        if(!plan?.addedDoorIds.length||plan.addedDoorIds.some(doorId=>hubSecurityDoorOccupiedV180(this,doorId)))return false;
         book.lockedDoorIds=plan.lockedDoorIds;this.enforceSecurityLocksV132();this.persist();this.emitStatus();
         this.onTrainingEventV132?.({action:'hub:security-lockdown-v180',deckId:value,doorIds:[...plan.addedDoorIds]});return true;
       }
@@ -316,17 +326,6 @@ export function withHubTrainingV132(Base) {
         book.lockedDoorIds=next;this.enforceSecurityLocksV132();this.persist();this.onTrainingEventV132?.({action:'hub:security-lock-v132',doorId:value,locked:!existing});return true;
       }
       return false;
-    }
-    hubSecurityDoorOccupiedV180(id){
-      const deckIndex=HUB_DECKS.findIndex(deck=>id.startsWith(`${deck.id}:`));
-      if(deckIndex!==this.state?.deck)return false;
-      const door=buildHubDoorNetworkV58(HUB_DECKS,HUB_WORLD,deckIndex).find(door=>door.id===id);
-      if(!door)return true;
-      const bounds=getHubBulkheadColliderV134(door);
-      // The operator in an annex has annex-local coordinates, not a second
-      // body on the parent deck. Main-deck NPCs retain their physical bounds.
-      const actors=[...(!this.currentAnnexV71?.()?[this.player]:[]),...(this.npcs||[])];
-      return actors.filter(Boolean).some(actor=>actor.alive!==false&&overlap(actor,bounds));
     }
     enforceSecurityLocksV132(){for(const door of this.doorStates||[])if(this.hubTrainingV132?.lockedDoorIds.includes(door.id)){
       const bounds=getHubBulkheadColliderV134(door);if(![this.player,...(this.npcs||[])].filter(Boolean).some(actor=>actor.alive!==false&&overlap(actor,bounds)))door.progress=0;}}

@@ -1076,7 +1076,7 @@ export const BIBLES_CONTINUATION_SUCCESSORS_20261202 = Object.freeze({
   },
   "scripts/public-aliens1986-dlc-admissions.mjs": {
     "previousSha256": "c1bd5fa07e767573de50239255ab8eb4abca6c42c123fcb4d0046053cbba36fc",
-    "currentSha256": "c53bd51cd02d685e639786422b92ef80c58bfc9ccd8f9e06f4fe38d4aca7183b"
+    "currentSha256": "4aefcce7dba1087ebad4e50914b7e832db8c24a447e0e8e27d03c976fd1265e5"
   },
   "scripts/public-covenant-admissions-v011.mjs": {
     "previousSha256": "757ab36ccb2d03ccc325dee8d1ec17cddaeea5a23ac5bee46f8e509a7d7194df",
@@ -1168,7 +1168,7 @@ export const BIBLES_CONTINUATION_SUCCESSORS_20261202 = Object.freeze({
   },
   "src/hub-training-v132.js": {
     "previousSha256": "17cd3c36b48fe48dad6fd49d46f28791ad19d19e4f7fc10d776ca53de541e18e",
-    "currentSha256": "94a1091423b1ac988e7eeaa3d256cb22365fba82c3033317f2f5dc3fa5a80ad9"
+    "currentSha256": "d64a627ba390ae6c286981469802bf03a392db94eab585fc1f22bfb9c6232bfd"
   },
   "src/player-appearance-v126.js": {
     "previousSha256": "69c62a380a15d2d3b34e950620cd514fa780b531d016071029a17215c5ee59e1",
