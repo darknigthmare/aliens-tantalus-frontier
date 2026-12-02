@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "fixture": "/tmp/alien3-v94-install-Zd1vrQ",
+  "cumulativeInstall": true,
+  "versions": [
+    "V88",
+    "V89",
+    "V90",
+    "V91",
+    "V92",
+    "V93",
+    "V94"
+  ],
+  "runtimeQa": {
+    "routes": 4,
+    "nodes": 62,
+    "edges": 102,
+    "evidenceV94": "18/18",
+    "codexV94": "18/18",
+    "fidelityBeats": 6,
+    "profile": "workprint",
+    "gradeV94": "S+++++",
+    "perfectArchive": true
+  },
+  "physicalQa": {
+    "connectedNodes": 62,
+    "connectors": 32,
+    "stations": 11
+  },
+  "fullUninstallBitPerfect": true,
+  "restoredFiles": [
+    "src/special-operations-v67.js",
+    "src/mission-levels-v52.js",
+    "src/game-v52-level-runtime.js",
+    "src/game-production-runtime.js",
+    "src/app.js"
+  ]
+}

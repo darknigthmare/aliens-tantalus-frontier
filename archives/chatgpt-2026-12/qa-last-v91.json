@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "validation": {
+    "ok": true,
+    "failures": [],
+    "counts": {
+      "nodes": 40,
+      "edges": 60,
+      "routes": 4,
+      "zones": 6,
+      "codexV91": 13,
+      "evidence": 13,
+      "pistons": 3,
+      "inheritedSchema": 90
+    }
+  },
+  "evidenceRecovered": 13,
+  "codexUnlocked": 13,
+  "grade": "S",
+  "hunter": {
+    "predictions": 1,
+    "shadowPasses": 0,
+    "heatPeak": 99,
+    "finalTier": "quiet"
+  },
+  "foundryChase": {
+    "pistons": 3,
+    "wrongOrder": 1,
+    "runnerFunnelConfirmed": true
+  },
+  "company": {
+    "messageSent": true,
+    "cageInspected": true,
+    "bishopTwoConfirmed": true,
+    "aaronLastStand": true,
+    "morseCustody": true
+  },
+  "achievements": [
+    "v91-archive-complete",
+    "v91-read-the-hunt",
+    "v91-assembly-causal-chain",
+    "v91-company-exposed",
+    "v91-hold-the-line"
+  ],
+  "resume": {
+    "restored": true,
+    "evidence": 13
+  }
+}

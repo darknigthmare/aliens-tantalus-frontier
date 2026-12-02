@@ -1,0 +1,110 @@
+{
+  "ok": true,
+  "tests": 26,
+  "results": [
+    {
+      "file": "qa-regression-install-v89-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-install-v90-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-install-v91-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-install-v92-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-install-v93-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-install-v94-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-install-v95-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-physical-v91-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-physical-v92-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-physical-v93-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-physical-v94-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-physical-v95-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-prod-clean-v93-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-prod-clean-v94-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-prod-clean-v95-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-prod-rollback-v93-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-prod-rollback-v94-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-prod-rollback-v95-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-v88-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-v89-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-v90-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-v91-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-v92-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-v93-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-v94-v95.json",
+      "ok": true
+    },
+    {
+      "file": "qa-regression-v95-v95.json",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "fixture": "/tmp/alien3-v91-install-wWLxHV",
+  "cumulativeInstall": true,
+  "versions": [
+    "V88",
+    "V89",
+    "V90",
+    "V91"
+  ],
+  "runtimeQa": {
+    "routes": 4,
+    "nodes": 40,
+    "edges": 60,
+    "pistons": 3,
+    "evidenceV91": "13/13",
+    "codexV91": "13/13",
+    "gradeV91": "S",
+    "predictiveAmbushes": 1,
+    "companyMessage": true,
+    "runnerFunnel": true
+  },
+  "fullUninstallBitPerfect": true,
+  "restoredFiles": [
+    "src/special-operations-v67.js",
+    "src/mission-levels-v52.js",
+    "src/game-v52-level-runtime.js",
+    "src/game-production-runtime.js",
+    "src/app.js"
+  ]
+}

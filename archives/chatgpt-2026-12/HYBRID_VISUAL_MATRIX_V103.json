@@ -1,0 +1,2072 @@
+{
+  "schema": 1,
+  "version": "103.0.0",
+  "depthSegments": [
+    {
+      "id": "decor-ar102-02-1",
+      "chapterId": "ar02-betty-docking",
+      "segmentId": "ar102-02-1",
+      "segmentIndex": 0,
+      "themeId": "dock",
+      "palette": {
+        "far": "#0a141d",
+        "mid": "#1b2a35",
+        "near": "#31414a",
+        "accent": "#c0a26f",
+        "light": "#d4c39a"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "hangar-depth",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "gantries",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "cargo-crane",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-02-1-obs-1",
+          "kind": "cargo-pallet",
+          "x": 468.3,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-02-1-obs-2",
+          "kind": "landing-strut",
+          "x": 951.3000000000001,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-02-1-obs-3",
+          "kind": "service-cart",
+          "x": 1353.8,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-02-1-fg-a",
+          "kind": "cargo-crane",
+          "x": 273.2,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-02-1-fg-b",
+          "kind": "cargo-crane",
+          "x": 1496.8,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#c0a26f"
+      }
+    },
+    {
+      "id": "decor-ar102-02-2",
+      "chapterId": "ar02-betty-docking",
+      "segmentId": "ar102-02-2",
+      "segmentIndex": 1,
+      "themeId": "dock",
+      "palette": {
+        "far": "#0a141d",
+        "mid": "#1b2a35",
+        "near": "#31414a",
+        "accent": "#c0a26f",
+        "light": "#d4c39a"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "hangar-depth",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "gantries",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "cargo-crane",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-02-2-obs-1",
+          "kind": "cargo-pallet",
+          "x": 2112.4,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-02-2-obs-2",
+          "kind": "landing-strut",
+          "x": 2616.4,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-02-2-obs-3",
+          "kind": "service-cart",
+          "x": 3036.4,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-02-2-fg-a",
+          "kind": "cargo-crane",
+          "x": 1891.6,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-02-2-fg-b",
+          "kind": "cargo-crane",
+          "x": 3168.4,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#c0a26f"
+      }
+    },
+    {
+      "id": "decor-ar102-03-2",
+      "chapterId": "ar03-host-cargo",
+      "segmentId": "ar102-03-2",
+      "segmentIndex": 1,
+      "themeId": "cargo",
+      "palette": {
+        "far": "#0c1518",
+        "mid": "#1b2426",
+        "near": "#453d31",
+        "accent": "#b79a65",
+        "light": "#d7c28f"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "cargo-racks",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "container-bays",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "fork-frame",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-03-2-obs-1",
+          "kind": "cargo-crate",
+          "x": 2076.4,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-03-2-obs-2",
+          "kind": "cryo-rack",
+          "x": 2580.4,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-03-2-obs-3",
+          "kind": "forklift-nose",
+          "x": 3000.4,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-03-2-fg-a",
+          "kind": "fork-frame",
+          "x": 1891.6,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-03-2-fg-b",
+          "kind": "fork-frame",
+          "x": 3168.4,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#b79a65"
+      }
+    },
+    {
+      "id": "decor-ar102-05-2",
+      "chapterId": "ar05-acid-breach",
+      "segmentId": "ar102-05-2",
+      "segmentIndex": 1,
+      "themeId": "emergency",
+      "palette": {
+        "far": "#170e10",
+        "mid": "#2a1718",
+        "near": "#513030",
+        "accent": "#d16a5f",
+        "light": "#f2a28e"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "alarm-haze",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "broken-bulkheads",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "hanging-cable",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-05-2-obs-1",
+          "kind": "broken-console",
+          "x": 2094.4,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-05-2-obs-2",
+          "kind": "fallen-strut",
+          "x": 2598.4,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-05-2-obs-3",
+          "kind": "steam-pipe",
+          "x": 3018.4,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-05-2-fg-a",
+          "kind": "hanging-cable",
+          "x": 1891.6,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-05-2-fg-b",
+          "kind": "hanging-cable",
+          "x": 3168.4,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#d16a5f"
+      }
+    },
+    {
+      "id": "decor-ar102-06-1",
+      "chapterId": "ar06-collapse",
+      "segmentId": "ar102-06-1",
+      "segmentIndex": 0,
+      "themeId": "emergency",
+      "palette": {
+        "far": "#170e10",
+        "mid": "#2a1718",
+        "near": "#513030",
+        "accent": "#d16a5f",
+        "light": "#f2a28e"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "alarm-haze",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "broken-bulkheads",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "hanging-cable",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-06-1-obs-1",
+          "kind": "broken-console",
+          "x": 459.3,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-06-1-obs-2",
+          "kind": "fallen-strut",
+          "x": 942.3000000000001,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-06-1-obs-3",
+          "kind": "steam-pipe",
+          "x": 1344.8,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-06-1-fg-a",
+          "kind": "hanging-cable",
+          "x": 273.2,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-06-1-fg-b",
+          "kind": "hanging-cable",
+          "x": 1496.8,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#d16a5f"
+      }
+    },
+    {
+      "id": "decor-ar102-06-3",
+      "chapterId": "ar06-collapse",
+      "segmentId": "ar102-06-3",
+      "segmentIndex": 2,
+      "themeId": "emergency",
+      "palette": {
+        "far": "#170e10",
+        "mid": "#2a1718",
+        "near": "#513030",
+        "accent": "#d16a5f",
+        "light": "#f2a28e"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "alarm-haze",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "broken-bulkheads",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "hanging-cable",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-06-3-obs-1",
+          "kind": "broken-console",
+          "x": 3772.5,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-06-3-obs-2",
+          "kind": "fallen-strut",
+          "x": 4297.5,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-06-3-obs-3",
+          "kind": "steam-pipe",
+          "x": 4735,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-06-3-fg-a",
+          "kind": "hanging-cable",
+          "x": 3580,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-06-3-fg-b",
+          "kind": "hanging-cable",
+          "x": 4910,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#d16a5f"
+      }
+    },
+    {
+      "id": "decor-ar102-07-1",
+      "chapterId": "ar07-join-betty",
+      "segmentId": "ar102-07-1",
+      "segmentIndex": 0,
+      "themeId": "gym",
+      "palette": {
+        "far": "#11181a",
+        "mid": "#222d2e",
+        "near": "#46524c",
+        "accent": "#b9b58b",
+        "light": "#ded8ad"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "gym-depth",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "lockers",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "exercise-frame",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-07-1-obs-1",
+          "kind": "bench",
+          "x": 468.3,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-07-1-obs-2",
+          "kind": "locker-bank",
+          "x": 951.3000000000001,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-07-1-obs-3",
+          "kind": "training-frame",
+          "x": 1353.8,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-07-1-fg-a",
+          "kind": "exercise-frame",
+          "x": 273.2,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-07-1-fg-b",
+          "kind": "exercise-frame",
+          "x": 1496.8,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#b9b58b"
+      }
+    },
+    {
+      "id": "decor-ar102-07-2",
+      "chapterId": "ar07-join-betty",
+      "segmentId": "ar102-07-2",
+      "segmentIndex": 1,
+      "themeId": "gym",
+      "palette": {
+        "far": "#11181a",
+        "mid": "#222d2e",
+        "near": "#46524c",
+        "accent": "#b9b58b",
+        "light": "#ded8ad"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "gym-depth",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "lockers",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "exercise-frame",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-07-2-obs-1",
+          "kind": "bench",
+          "x": 2112.4,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-07-2-obs-2",
+          "kind": "locker-bank",
+          "x": 2616.4,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-07-2-obs-3",
+          "kind": "training-frame",
+          "x": 3036.4,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-07-2-fg-a",
+          "kind": "exercise-frame",
+          "x": 1891.6,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-07-2-fg-b",
+          "kind": "exercise-frame",
+          "x": 3168.4,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#b9b58b"
+      }
+    },
+    {
+      "id": "decor-ar102-07-3",
+      "chapterId": "ar07-join-betty",
+      "segmentId": "ar102-07-3",
+      "segmentIndex": 2,
+      "themeId": "gym",
+      "palette": {
+        "far": "#11181a",
+        "mid": "#222d2e",
+        "near": "#46524c",
+        "accent": "#b9b58b",
+        "light": "#ded8ad"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "gym-depth",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "lockers",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "exercise-frame",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-07-3-obs-1",
+          "kind": "bench",
+          "x": 3781.5,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-07-3-obs-2",
+          "kind": "locker-bank",
+          "x": 4306.5,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-07-3-obs-3",
+          "kind": "training-frame",
+          "x": 4744,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-07-3-fg-a",
+          "kind": "exercise-frame",
+          "x": 3580,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-07-3-fg-b",
+          "kind": "exercise-frame",
+          "x": 4910,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#b9b58b"
+      }
+    },
+    {
+      "id": "decor-ar102-09-2",
+      "chapterId": "ar09-host-room",
+      "segmentId": "ar102-09-2",
+      "segmentIndex": 1,
+      "themeId": "medical",
+      "palette": {
+        "far": "#0f181a",
+        "mid": "#233337",
+        "near": "#42565b",
+        "accent": "#90b6b5",
+        "light": "#cae4de"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "medical-glass",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "treatment-bays",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "iv-frame",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-09-2-obs-1",
+          "kind": "gurney",
+          "x": 2085.4,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-09-2-obs-2",
+          "kind": "med-cart",
+          "x": 2589.4,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-09-2-obs-3",
+          "kind": "bio-canister",
+          "x": 3009.4,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-09-2-fg-a",
+          "kind": "iv-frame",
+          "x": 1891.6,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-09-2-fg-b",
+          "kind": "iv-frame",
+          "x": 3168.4,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#90b6b5"
+      }
+    },
+    {
+      "id": "decor-ar102-12-1",
+      "chapterId": "ar12-betrayal",
+      "segmentId": "ar102-12-1",
+      "segmentIndex": 0,
+      "themeId": "emergency",
+      "palette": {
+        "far": "#170e10",
+        "mid": "#2a1718",
+        "near": "#513030",
+        "accent": "#d16a5f",
+        "light": "#f2a28e"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "alarm-haze",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "broken-bulkheads",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "hanging-cable",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-12-1-obs-1",
+          "kind": "broken-console",
+          "x": 468.3,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-12-1-obs-2",
+          "kind": "fallen-strut",
+          "x": 951.3000000000001,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-12-1-obs-3",
+          "kind": "steam-pipe",
+          "x": 1353.8,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-12-1-fg-a",
+          "kind": "hanging-cable",
+          "x": 273.2,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-12-1-fg-b",
+          "kind": "hanging-cable",
+          "x": 1496.8,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#d16a5f"
+      }
+    },
+    {
+      "id": "decor-ar102-12-2",
+      "chapterId": "ar12-betrayal",
+      "segmentId": "ar102-12-2",
+      "segmentIndex": 1,
+      "themeId": "emergency",
+      "palette": {
+        "far": "#170e10",
+        "mid": "#2a1718",
+        "near": "#513030",
+        "accent": "#d16a5f",
+        "light": "#f2a28e"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "alarm-haze",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "broken-bulkheads",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "hanging-cable",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-12-2-obs-1",
+          "kind": "broken-console",
+          "x": 2112.4,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-12-2-obs-2",
+          "kind": "fallen-strut",
+          "x": 2616.4,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-12-2-obs-3",
+          "kind": "steam-pipe",
+          "x": 3036.4,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-12-2-fg-a",
+          "kind": "hanging-cable",
+          "x": 1891.6,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-12-2-fg-b",
+          "kind": "hanging-cable",
+          "x": 3168.4,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#d16a5f"
+      }
+    },
+    {
+      "id": "decor-ar102-14-2",
+      "chapterId": "ar14-purvis",
+      "segmentId": "ar102-14-2",
+      "segmentIndex": 1,
+      "themeId": "father",
+      "palette": {
+        "far": "#0c1117",
+        "mid": "#19222d",
+        "near": "#343d4a",
+        "accent": "#7aa1be",
+        "light": "#c5d9e8"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "computer-depth",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "terminal-banks",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "data-frame",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-14-2-obs-1",
+          "kind": "data-plinth",
+          "x": 2085.4,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-14-2-obs-2",
+          "kind": "cable-trunk",
+          "x": 2589.4,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-14-2-obs-3",
+          "kind": "console-island",
+          "x": 3009.4,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-14-2-fg-a",
+          "kind": "data-frame",
+          "x": 1891.6,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-14-2-fg-b",
+          "kind": "data-frame",
+          "x": 3168.4,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#7aa1be"
+      }
+    },
+    {
+      "id": "decor-ar102-15-2",
+      "chapterId": "ar15-hive",
+      "segmentId": "ar102-15-2",
+      "segmentIndex": 1,
+      "themeId": "hive",
+      "palette": {
+        "far": "#0a0e0d",
+        "mid": "#18201c",
+        "near": "#3e4335",
+        "accent": "#9ca267",
+        "light": "#c8c990"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "resin-vault",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "ribbed-resin",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "resin-spine",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-15-2-obs-1",
+          "kind": "resin-node",
+          "x": 2094.4,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-15-2-obs-2",
+          "kind": "egg-cluster",
+          "x": 2598.4,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-15-2-obs-3",
+          "kind": "rib-spine",
+          "x": 3018.4,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-15-2-fg-a",
+          "kind": "resin-spine",
+          "x": 1891.6,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-15-2-fg-b",
+          "kind": "resin-spine",
+          "x": 3168.4,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "resin-throat",
+        "accent": "#9ca267"
+      }
+    },
+    {
+      "id": "decor-ar102-15-3",
+      "chapterId": "ar15-hive",
+      "segmentId": "ar102-15-3",
+      "segmentIndex": 2,
+      "themeId": "hive",
+      "palette": {
+        "far": "#0a0e0d",
+        "mid": "#18201c",
+        "near": "#3e4335",
+        "accent": "#9ca267",
+        "light": "#c8c990"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "resin-vault",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "ribbed-resin",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "resin-spine",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-15-3-obs-1",
+          "kind": "resin-node",
+          "x": 3808.5,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-15-3-obs-2",
+          "kind": "egg-cluster",
+          "x": 4333.5,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-15-3-obs-3",
+          "kind": "rib-spine",
+          "x": 4771,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-15-3-fg-a",
+          "kind": "resin-spine",
+          "x": 3580,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-15-3-fg-b",
+          "kind": "resin-spine",
+          "x": 4910,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "resin-throat",
+        "accent": "#9ca267"
+      }
+    },
+    {
+      "id": "decor-ar102-16-1",
+      "chapterId": "ar16-queen-birth",
+      "segmentId": "ar102-16-1",
+      "segmentIndex": 0,
+      "themeId": "royal",
+      "palette": {
+        "far": "#100c0c",
+        "mid": "#241b18",
+        "near": "#4d3a31",
+        "accent": "#ad8c66",
+        "light": "#dfc092"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "royal-cavern",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "egg-ribs",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "royal-spine",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-16-1-obs-1",
+          "kind": "royal-node",
+          "x": 459.3,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-16-1-obs-2",
+          "kind": "egg-cluster",
+          "x": 942.3000000000001,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-16-1-obs-3",
+          "kind": "resin-pillar",
+          "x": 1344.8,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-16-1-fg-a",
+          "kind": "royal-spine",
+          "x": 273.2,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-16-1-fg-b",
+          "kind": "royal-spine",
+          "x": 1496.8,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "resin-throat",
+        "accent": "#ad8c66"
+      }
+    },
+    {
+      "id": "decor-ar102-16-2",
+      "chapterId": "ar16-queen-birth",
+      "segmentId": "ar102-16-2",
+      "segmentIndex": 1,
+      "themeId": "royal",
+      "palette": {
+        "far": "#100c0c",
+        "mid": "#241b18",
+        "near": "#4d3a31",
+        "accent": "#ad8c66",
+        "light": "#dfc092"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "royal-cavern",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "egg-ribs",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "royal-spine",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-16-2-obs-1",
+          "kind": "royal-node",
+          "x": 2103.4,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-16-2-obs-2",
+          "kind": "egg-cluster",
+          "x": 2607.4,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-16-2-obs-3",
+          "kind": "resin-pillar",
+          "x": 3027.4,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-16-2-fg-a",
+          "kind": "royal-spine",
+          "x": 1891.6,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-16-2-fg-b",
+          "kind": "royal-spine",
+          "x": 3168.4,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "resin-throat",
+        "accent": "#ad8c66"
+      }
+    },
+    {
+      "id": "decor-ar102-17-1",
+      "chapterId": "ar17-newborn",
+      "segmentId": "ar102-17-1",
+      "segmentIndex": 0,
+      "themeId": "royal",
+      "palette": {
+        "far": "#100c0c",
+        "mid": "#241b18",
+        "near": "#4d3a31",
+        "accent": "#ad8c66",
+        "light": "#dfc092"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "royal-cavern",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "egg-ribs",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "royal-spine",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-17-1-obs-1",
+          "kind": "royal-node",
+          "x": 468.3,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-17-1-obs-2",
+          "kind": "egg-cluster",
+          "x": 951.3000000000001,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-17-1-obs-3",
+          "kind": "resin-pillar",
+          "x": 1353.8,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-17-1-fg-a",
+          "kind": "royal-spine",
+          "x": 273.2,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-17-1-fg-b",
+          "kind": "royal-spine",
+          "x": 1496.8,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "resin-throat",
+        "accent": "#ad8c66"
+      }
+    },
+    {
+      "id": "decor-ar102-17-2",
+      "chapterId": "ar17-newborn",
+      "segmentId": "ar102-17-2",
+      "segmentIndex": 1,
+      "themeId": "royal",
+      "palette": {
+        "far": "#100c0c",
+        "mid": "#241b18",
+        "near": "#4d3a31",
+        "accent": "#ad8c66",
+        "light": "#dfc092"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "royal-cavern",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "egg-ribs",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "royal-spine",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-17-2-obs-1",
+          "kind": "royal-node",
+          "x": 2112.4,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-17-2-obs-2",
+          "kind": "egg-cluster",
+          "x": 2616.4,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-17-2-obs-3",
+          "kind": "resin-pillar",
+          "x": 3036.4,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-17-2-fg-a",
+          "kind": "royal-spine",
+          "x": 1891.6,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-17-2-fg-b",
+          "kind": "royal-spine",
+          "x": 3168.4,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "resin-throat",
+        "accent": "#ad8c66"
+      }
+    },
+    {
+      "id": "decor-ar102-18-1",
+      "chapterId": "ar18-run-to-betty",
+      "segmentId": "ar102-18-1",
+      "segmentIndex": 0,
+      "themeId": "chase",
+      "palette": {
+        "far": "#151012",
+        "mid": "#2b1c1e",
+        "near": "#533236",
+        "accent": "#d17c69",
+        "light": "#f0b8a5"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "burning-depth",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "collapsed-gantry",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "sparking-frame",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-18-1-obs-1",
+          "kind": "debris",
+          "x": 477.3,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-18-1-obs-2",
+          "kind": "sparking-panel",
+          "x": 960.3000000000001,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-18-1-obs-3",
+          "kind": "fallen-beam",
+          "x": 1362.8,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-18-1-fg-a",
+          "kind": "sparking-frame",
+          "x": 273.2,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-18-1-fg-b",
+          "kind": "sparking-frame",
+          "x": 1496.8,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#d17c69"
+      }
+    },
+    {
+      "id": "decor-ar102-18-3",
+      "chapterId": "ar18-run-to-betty",
+      "segmentId": "ar102-18-3",
+      "segmentIndex": 2,
+      "themeId": "chase",
+      "palette": {
+        "far": "#151012",
+        "mid": "#2b1c1e",
+        "near": "#533236",
+        "accent": "#d17c69",
+        "light": "#f0b8a5"
+      },
+      "parallax": [
+        {
+          "id": "far",
+          "kind": "burning-depth",
+          "speed": 0.14,
+          "alpha": 0.4,
+          "yNorm": 0.08
+        },
+        {
+          "id": "mid",
+          "kind": "collapsed-gantry",
+          "speed": 0.32,
+          "alpha": 0.48,
+          "yNorm": 0.25
+        },
+        {
+          "id": "near",
+          "kind": "sparking-frame",
+          "speed": 0.58,
+          "alpha": 0.22,
+          "yNorm": 0.46
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ar102-18-3-obs-1",
+          "kind": "debris",
+          "x": 3790.5,
+          "yNorm": 0.28,
+          "w": 72,
+          "h": 34,
+          "solid": true
+        },
+        {
+          "id": "ar102-18-3-obs-2",
+          "kind": "sparking-panel",
+          "x": 4315.5,
+          "yNorm": 0.66,
+          "w": 96,
+          "h": 46,
+          "solid": true
+        },
+        {
+          "id": "ar102-18-3-obs-3",
+          "kind": "fallen-beam",
+          "x": 4753,
+          "yNorm": 0.43,
+          "w": 64,
+          "h": 58,
+          "solid": true
+        }
+      ],
+      "occluders": [
+        {
+          "id": "ar102-18-3-fg-a",
+          "kind": "sparking-frame",
+          "x": 3580,
+          "w": 72,
+          "h": 170,
+          "yNorm": 0.72,
+          "alpha": 0.74
+        },
+        {
+          "id": "ar102-18-3-fg-b",
+          "kind": "sparking-frame",
+          "x": 4910,
+          "w": 88,
+          "h": 195,
+          "yNorm": 0.76,
+          "alpha": 0.8
+        }
+      ],
+      "laneCount": 5,
+      "camera": {
+        "depthFollow": 0.22,
+        "lookAheadX": 90,
+        "maxVerticalShift": 38
+      },
+      "seam": {
+        "style": "bulkhead-frame",
+        "accent": "#d17c69"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "V01",
+      "rule": "Toute salle 2.5D possède au minimum trois plans lisibles : silhouette lointaine, architecture médiane et occultation de premier plan."
+    },
+    {
+      "id": "V02",
+      "rule": "Les avant-plans peuvent masquer brièvement les jambes ou le bas du corps, jamais le réticule, le visage du personnage ou un danger instantané."
+    },
+    {
+      "id": "V03",
+      "rule": "Les obstacles de profondeur sont de vrais volumes de déplacement. Aucun prop décoratif ne doit suggérer un passage qu’une collision invisible interdit."
+    },
+    {
+      "id": "V04",
+      "rule": "Au moins deux lignes de contournement restent ouvertes dans chaque salle de profondeur, même pendant un renfort du directeur."
+    },
+    {
+      "id": "V05",
+      "rule": "Les compagnons du Betty utilisent des offsets de profondeur distincts et ne doivent pas former une pile derrière Ripley."
+    },
+    {
+      "id": "V06",
+      "rule": "Les éléments de parallaxe de l’Auriga restent industriels et militaires ; la résine organique n’apparaît qu’à partir des secteurs contaminés."
+    },
+    {
+      "id": "V07",
+      "rule": "La ruche remplace progressivement les lignes droites par des masses asymétriques, sans cacher les limites jouables de la salle."
+    },
+    {
+      "id": "V08",
+      "rule": "Le Betty utilise des occlusions basses, tuyauteries et montants plus proches caméra que l’Auriga, avec une palette rouille plus chaude."
+    },
+    {
+      "id": "V09",
+      "rule": "Les coutures de perspective sont matérialisées par un bulkhead, un montant de porte, un lift ou un changement d’architecture visible avant la bascule."
+    },
+    {
+      "id": "V10",
+      "rule": "La caméra accompagne la profondeur avec une correction verticale légère ; elle ne recentre jamais brutalement l’écran sur l’axe Y."
+    },
+    {
+      "id": "V11",
+      "rule": "Un ennemi qui contourne un obstacle doit annoncer son déplacement par sa silhouette ou son mouvement latéral ; pas de téléportation de lane."
+    },
+    {
+      "id": "V12",
+      "rule": "Chaque capture QA de zone 2.5D doit montrer au moins un premier plan, deux profondeurs de jeu et un repère de couture ou d’objectif."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "validation": {
+    "ok": true,
+    "failures": [],
+    "counts": {
+      "nodes": 62,
+      "edges": 102,
+      "routes": 4,
+      "zones": 6,
+      "codex": 18,
+      "evidence": 18,
+      "fidelityBeats": 6,
+      "stations": 11,
+      "profiles": 3,
+      "connectedNodes": 62
+    }
+  },
+  "profile": {
+    "id": "workprint",
+    "selected": true,
+    "locked": false,
+    "baseCut": "assembly"
+  },
+  "evidenceRecovered": 18,
+  "codexUnlocked": 18,
+  "fidelityBeats": 6,
+  "forensicsComplete": true,
+  "batteryDuty": {
+    "cells": {
+      "A": true,
+      "B": true
+    },
+    "tested": 2,
+    "junctionPowered": true,
+    "complete": true
+  },
+  "social": {
+    "faith": 66,
+    "trustRipley": 65,
+    "discipline": 64,
+    "panicRelief": 0
+  },
+  "chase": {
+    "reroutes": 3,
+    "runnerPovPulses": 1,
+    "improvised": true
+  },
+  "workprintBeats": 6,
+  "perfectArchive": {
+    "inheritedV93": true,
+    "profileComplete": true,
+    "forensicsComplete": true,
+    "batteryComplete": true,
+    "socialComplete": true,
+    "chaseComplete": true,
+    "transmissionComplete": true,
+    "perfect": true
+  },
+  "grade": "S+++++",
+  "resume": {
+    "restored": true,
+    "profile": "workprint",
+    "evidence": 18
+  }
+}

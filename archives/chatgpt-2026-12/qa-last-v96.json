@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "validation": {
+    "ok": true,
+    "failures": [],
+    "counts": {
+      "nodes": 72,
+      "edges": 119,
+      "routes": 4,
+      "zones": 6,
+      "environmentZones": 6,
+      "audioCues": 8,
+      "stations": 8,
+      "codex": 18,
+      "evidence": 18
+    }
+  },
+  "atmosphere": {
+    "zonesVisited": 6,
+    "exposurePeak": 34.07,
+    "thermalPeak": 0.25,
+    "visibilityMin": 0.6,
+    "breakers": {
+      "infirmary": true,
+      "service": true,
+      "leadworks": true
+    },
+    "steamBaffle": true,
+    "furnaceExtractor": true
+  },
+  "acoustics": {
+    "uniqueCues": 8,
+    "fallbackAttempts": 23,
+    "captions": 23,
+    "left": 1,
+    "right": 1,
+    "diagnostic": true
+  },
+  "evidenceRecovered": 18,
+  "codexUnlocked": 18,
+  "perfectArchive": {
+    "inheritedV95": true,
+    "zonesComplete": true,
+    "utilitiesComplete": true,
+    "acousticComplete": true,
+    "climateComplete": true,
+    "diagnosticComplete": true,
+    "perfect": true
+  },
+  "grade": "S+++++++",
+  "completionGrade": "A",
+  "resume": {
+    "restored": true,
+    "zones": 6,
+    "diagnostic": true
+  }
+}

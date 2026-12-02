@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "nodes": 72,
+  "edges": 119,
+  "routes": 4,
+  "connectedNodes": 72,
+  "connectors": 36,
+  "platforms": 177,
+  "stations": 10,
+  "allStationsSupported": true,
+  "orphanNodes": 0,
+  "extractionReachable": true
+}

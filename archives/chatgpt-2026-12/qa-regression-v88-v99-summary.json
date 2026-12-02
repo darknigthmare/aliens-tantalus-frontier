@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "total": 46,
+  "passed": 46,
+  "failed": 0,
+  "missing": [],
+  "groups": {
+    "runtime": 12,
+    "physical": 9,
+    "installation": 11,
+    "productionClean": 7,
+    "productionRollback": 7
+  }
+}

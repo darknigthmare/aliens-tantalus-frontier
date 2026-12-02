@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "totalSuites": 41,
+  "passedSuites": 41,
+  "groups": {
+    "runtime": {
+      "range": "V88→V98",
+      "passed": 11,
+      "total": 11
+    },
+    "physical": {
+      "range": "V91→V98",
+      "passed": 8,
+      "total": 8
+    },
+    "installation": {
+      "range": "V89→V98",
+      "passed": 10,
+      "total": 10
+    },
+    "productionClean": {
+      "range": "V93→V98",
+      "passed": 6,
+      "total": 6
+    },
+    "productionRollback": {
+      "range": "V93→V98",
+      "passed": 6,
+      "total": 6
+    }
+  },
+  "v98": {
+    "grade": "S+++++++++",
+    "dedicatedCodex": {
+      "total": 78,
+      "unlocked": 78,
+      "viewed": 78,
+      "terminals": 6,
+      "bookmarks": 1
+    },
+    "director": {
+      "profiles": 9,
+      "smoothLaneShifts": 3,
+      "runnerTelegraphs": 1,
+      "occludersUsed": 3
+    },
+    "physical": {
+      "ok": true,
+      "nodes": 72,
+      "edges": 119,
+      "routes": 4,
+      "connectedNodes": 72,
+      "connectors": 36,
+      "platforms": 177,
+      "hybridSectors": 9,
+      "directorProfiles": 9,
+      "depthOccluders": 7,
+      "codexTerminals": 6,
+      "allCodexTerminalsSupported": true,
+      "dedicatedCodex": 78,
+      "orphanNodes": 0,
+      "extractionReachable": true
+    },
+    "production": {
+      "clean": {
+        "ok": true,
+        "productionSafe": true,
+        "runtimeFiles": 22,
+        "forbiddenInjectedArtifacts": 0
+      },
+      "rollback": {
+        "ok": true,
+        "forcedBuildFailure": true,
+        "rollbackBitPerfect": true,
+        "runtimeResidue": 0
+      }
+    }
+  },
+  "illustratedReport": {
+    "screenshots": 7,
+    "resolution": "1280x720",
+    "runtimeStateSource": "V88→V98 mixins",
+    "renderer": "deterministic procedural QA rasterizer",
+    "fullAssetBuildClaimed": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "nodes": 40,
+  "edges": 60,
+  "connectors": 16,
+  "platforms": 111,
+  "stations": 13,
+  "allStationsSupported": true,
+  "orphanNodes": 0
+}

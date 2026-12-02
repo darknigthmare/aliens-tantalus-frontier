@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "fixture": "/tmp/alien3-v97-install-ePVTmA",
+  "cumulativeInstall": true,
+  "versions": [
+    "V88",
+    "V89",
+    "V90",
+    "V91",
+    "V92",
+    "V93",
+    "V94",
+    "V95",
+    "V96",
+    "V97"
+  ],
+  "runtimeQa": {
+    "routes": 4,
+    "nodes": 72,
+    "edges": 119,
+    "evidenceV97": "20/20",
+    "dedicatedCodexV97": "66/66",
+    "hybridSectors": 9,
+    "transitions": 16,
+    "laneChanges": 3,
+    "gradeV97": "S++++++++",
+    "perfectArchive": true
+  },
+  "physicalQa": {
+    "connectedNodes": 72,
+    "connectors": 36,
+    "codexTerminals": 5
+  },
+  "fullUninstallBitPerfect": true,
+  "restoredFiles": [
+    "src/special-operations-v67.js",
+    "src/mission-levels-v52.js",
+    "src/game-v52-level-runtime.js",
+    "src/game-production-runtime.js",
+    "src/app.js",
+    "src/audio-assets-v77.js"
+  ]
+}
