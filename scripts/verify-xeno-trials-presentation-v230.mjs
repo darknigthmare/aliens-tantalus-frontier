@@ -166,7 +166,10 @@ test('drawn Warrior uses the exact PNG at stable source density with mirrored fl
   assert.equal(reverse.right, -layout.left);
   assert.equal(getXenoTrialsPresentationPlateLayoutV230(plate, { ...fighter, id: 'runner' }, metric, 'intro'), null);
   assert.equal(getXenoTrialsPresentationPlateLayoutV230(plate, fighter, metric, 'victory'), null);
-  assert.equal(getXenoTrialsPresentationPlateV230('victory', fighter.id, fighter.variant), null);
+  const victory = getXenoTrialsPresentationPlateV230('victory', fighter.id, fighter.variant);
+  assert.equal(victory?.fighterId, fighter.id);
+  assert.equal(victory.variant, fighter.variant);
+  assert.equal(victory.path, '/assets/openai/xeno-trials-v240/xeno/warrior-light-victory-atlas.png');
   const calls = [], context = traceContext(calls);
   const image = spriteImage(plate.path);
   assert.equal(drawXenoTrialsPresentationPlateV230(context, { ...image, naturalHeight: 1 }, layout, fighter.x, 450), false);

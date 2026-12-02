@@ -362,6 +362,11 @@
   #xeno-trials-v96 [data-xt="advanced-hud"] .xt-actions:not([hidden]){position:static;grid-area:1/2;display:flex;flex-wrap:nowrap;margin:0;gap:4px}
   #xeno-trials-v96 [data-xt="advanced-hud"] .button{box-sizing:border-box;min-height:44px;max-width:140px;white-space:normal;padding:3px 6px}
 }
+@media(max-width:760px) and (min-height:500px) and (max-aspect-ratio:3/4){
+  /* Portrait workshops occupy the lower letterbox already reserved by the
+     tablet layout, so their height follows that space instead of the canvas. */
+  #xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > [data-xt="advanced-hud"][data-state]:not([hidden]){bottom:auto;height:auto;min-height:0;max-height:calc((100cqh - 56cqw) / 2 - 14px)}
+}
 /* Individual endings keep confirmations and tablet navigation apart. The
    finite ending can be skipped before the next exhibition becomes available.
    Team endings retain their separately validated placement above. */

@@ -34,7 +34,7 @@ Le catalogue projette 202 modèles ; il ne prouve pas 202 cours terminés. L’a
 
 Les trois dessins de rupture de garde suivent la réaction native après une vraie rupture. Leur disponibilité repose sur l’identité, la variante, la source et l’image décodée ; elle reste stable pendant la vie de l’acteur afin de conserver l’historique de réaction. Le Synthétique de combat blindé, dépourvu de l’atlas combat V197 des Guard/Trooper, reçoit cette admission propre. Les silhouettes de KO et fantômes conservent leurs règles précédentes.
 
-Le panneau d’atelier utilise l’espace sous la ligne des pieds. Le verdict de formation se compacte ; en paysage court, une bande de 44 pixels sépare le texte et ses actions. Le panneau reste masqué pendant la présentation qui bloque la simulation : la commande **Passer** reste accessible, puis les consignes apparaissent au début réel de l’exercice. Les boutons, les silhouettes et les appuis doivent rester séparés dans les trois formats.
+Le panneau d’atelier utilise l’espace sous la ligne des pieds. En portrait, sa hauteur reste fondée sur la lettrebox du conteneur, au-dessous du Canvas, afin de montrer entièrement la certification et ses boutons de 44 pixels. Le verdict de formation se compacte ; en paysage court, une bande de 44 pixels sépare le texte et ses actions. Le panneau reste masqué pendant la présentation qui bloque la simulation : la commande **Passer** reste accessible, puis les consignes apparaissent au début réel de l’exercice. Les boutons, les silhouettes et les appuis doivent rester séparés dans les trois formats.
 
 ## Comptage et vérification
 
