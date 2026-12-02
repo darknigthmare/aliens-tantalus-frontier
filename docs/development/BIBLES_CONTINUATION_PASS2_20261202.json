@@ -271,7 +271,7 @@
     }
   ],
   "validation": {
-    "state": "SCOPED_CHECKS_PASS_FINAL_GLOBAL_VALIDATION_IN_PROGRESS",
+    "state": "LOCAL_RUNTIME_SUITE_ARTIFACT_AND_NATIVE_QA_PASS_REMOTE_CI_PENDING",
     "historicalEvidenceTransferred": false,
     "baselineCi": {
       "head": "2b45e2226d1f1839fa63aa7a6df1f9aaf83b2c0a",
@@ -282,11 +282,87 @@
       "fullReleaseConclusion": "cancelled",
       "note": "Covenant and Aliens failures were obsolete historical-pack/direction preflights. Excel pilot assumptions required separate corrections, with their exploratory failures retained."
     },
-    "sourceCheck": "pending",
-    "releaseBuild": "pending",
-    "builtArtifactCheck": "pending",
-    "fullCurrentNodeRun": "pending",
-    "remoteCi": "pending-final-push"
+    "sourceCheck": {
+      "state": "PASS",
+      "codeCommit": "1dd5afc3cf2b43b39b3be8441ddd43d64a933146",
+      "files": 7425,
+      "assets": 2200,
+      "privateDocuments": 0
+    },
+    "releaseBuild": {
+      "state": "PASS",
+      "codeCommit": "1dd5afc3cf2b43b39b3be8441ddd43d64a933146",
+      "buildId": "143.0.0+1dd5afc3cf2b",
+      "files": 3104,
+      "shell": 949,
+      "saveSchema": 52,
+      "manifestSha256": "019f3f727ee31985977ad86d8186c61d0a4b42da9b31093ad19b4f0bf37bd3e9"
+    },
+    "builtArtifactCheck": {
+      "state": "PASS",
+      "codeCommit": "1dd5afc3cf2b43b39b3be8441ddd43d64a933146"
+    },
+    "remoteCi": {
+      "state": "PENDING_FINAL_PUSH",
+      "pullRequest": "https://github.com/darknigthmare/aliens-tantalus-frontier/pull/89"
+    },
+    "fullNodeRun": {
+      "codeCommit": "ec66b5feacff8704e90fb483f5a22db65fe6ce17",
+      "uniqueTestFiles": 446,
+      "tests": 8476,
+      "pass": 8475,
+      "fail": 0,
+      "skipped": 1,
+      "durationMs": 1582088.098509,
+      "state": "PASS",
+      "logSha256": "a12de1f8947bb4c85f521acea448c8c79d24ffe1b0a882bc4a11e143c73970d9",
+      "scope": "Frozen code commit before the final QA-only Broodstorm driver/test correction. No full rerun on the later QA-only commit is claimed."
+    },
+    "postFullRunCorrection": {
+      "codeCommit": "1dd5afc3cf2b43b39b3be8441ddd43d64a933146",
+      "scope": "Broodstorm QA preparation excludes a redundant return already owned by the critical flight; regression test and exact tooling source pins updated. No gameplay or artwork source changed.",
+      "affectedNodeTests": 27,
+      "terminalAndHistoricalTests": 44,
+      "nativeBroodstormChecks": 16,
+      "nativeBroodstormCaptures": 8,
+      "budgetSecondsPerPhase": [
+        45,
+        45
+      ],
+      "initialFailurePreserved": true,
+      "freshCheckoutReceiptSha256": "0c74b17bc3583596c154cc38ea210f72b068bc2cefc9999c7dfa7894ee4d25c7"
+    },
+    "runtimePayloadComparison": {
+      "from": "ec66b5feacff8704e90fb483f5a22db65fe6ce17",
+      "to": "1dd5afc3cf2b43b39b3be8441ddd43d64a933146",
+      "files": 3104,
+      "changedGeneratedIdentityFiles": [
+        "index.html",
+        "src/release-info-v143.js",
+        "sw.js"
+      ],
+      "runtimePayloadUnchangedExceptGeneratedIdentity": true,
+      "devToolsUnchanged": true,
+      "buildId": "143.0.0+1dd5afc3cf2b",
+      "manifestSha256": "019f3f727ee31985977ad86d8186c61d0a4b42da9b31093ad19b4f0bf37bd3e9",
+      "saveSchema": 52
+    },
+    "currentNativeRegressionRechecks": {
+      "nonBroodstormBuildCommit": "ec66b5feacff8704e90fb483f5a22db65fe6ce17",
+      "playerContacts": 25,
+      "nativeRig163": 28,
+      "nativeRig165": 29,
+      "playerCaptorProfiles": 38,
+      "reloadNormalAndFailed": 55,
+      "broodstormBuildCommit": "1dd5afc3cf2b43b39b3be8441ddd43d64a933146",
+      "broodstorm": 16,
+      "totalChecks": 191,
+      "state": "PASS",
+      "declaredFixtures": true,
+      "note": "The builds have identical runtime payloads except their three generated release-identity files. Broodstorm was rerun from the actual patched checkout, not credited from the earlier scratch copy."
+    },
+    "firstPassReceiptTableUnchanged": true,
+    "finalScope": "The complete frozen runtime suite, current affected QA tests, all cited native journeys, source gate, release build and built artifact check passed. A remote CI result is separate and remains pending."
   },
   "notes": [
     "Thirteen PNGs are not thirteen complete animation sets.",
