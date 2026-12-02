@@ -370,7 +370,7 @@
     }
   ],
   "validation": {
-    "state": "RUNTIME_BUILD_AND_NATIVE_CHECKS_PASS_VALIDATION_CORRECTIONS_RUNNING",
+    "state": "LOCAL_VALIDATION_PASS_ARTISTIC_1TO1_OPEN_REMOTE_CI_UNCONFIRMED",
     "historicalEvidenceTransferred": false,
     "oldReceiptTablesPreserved": [
       {
@@ -387,29 +387,39 @@
       "files": 7481,
       "assets": 2216,
       "privateDocuments": 0,
-      "log": "work/pass3-source-check-clean.log"
+      "log": "work/pass3-source-check-final.log"
     },
     "releaseBuild": {
       "ok": true,
-      "sourceCommit": "66ae3f318febb786fc3dfd7bc06e458d4c1b9869",
-      "buildId": "143.0.0+66ae3f318feb",
+      "sourceCommit": "88ad23bb957e00d288eca3853769113ba577d9d9",
+      "buildId": "143.0.0+88ad23bb957e",
       "files": 3127,
       "saveSchema": 52,
-      "manifestSha256": "895a2315acf80d02191e59dd949f61174c27ee5605ddd98bae55868198a54413",
-      "log": "work/pass3-build-final.log"
+      "manifestSha256": "4247f5490965ba436e4d8330f008ca3c0024dee388031788c01b5ace9b4b8565",
+      "log": "work/pass3-build-corrections.log"
     },
     "builtArtifactCheck": {
       "ok": true,
-      "sourceCommit": "66ae3f318febb786fc3dfd7bc06e458d4c1b9869",
+      "sourceCommit": "88ad23bb957e00d288eca3853769113ba577d9d9",
       "files": 3127,
       "shell": 951,
-      "manifestSha256": "895a2315acf80d02191e59dd949f61174c27ee5605ddd98bae55868198a54413",
-      "log": "work/pass3-check-built-final.log"
+      "manifestSha256": "4247f5490965ba436e4d8330f008ca3c0024dee388031788c01b5ace9b4b8565",
+      "log": "work/pass3-check-built-corrections.log"
     },
     "nodeReleaseRun": {
-      "state": "PENDING_RESTART_ON_FROZEN_453_FILE_COVERAGE",
+      "ok": true,
+      "sourceCommit": "88ad23bb957e00d288eca3853769113ba577d9d9",
       "uniqueTestFiles": 453,
+      "tests": 8571,
+      "pass": 8570,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "duration_ms": 1987433.065271,
       "log": "work/pass3-node-release-all-frozen.log",
+      "logSha256": "ada641f1ff1db3428f58ccfbea41213a0b4b98d16332ed9579fb014e95de4ff3",
+      "skippedReason": "The explicitly optional physical V175 fixture is absent; its V176 opaque reconstruction check skips it.",
       "previousAttempt": {
         "log": "work/pass3-node-release-all.log",
         "state": "INTERRUPTED_FOR_VALIDATOR_CORRECTIONS",
@@ -419,7 +429,7 @@
       }
     },
     "remoteCi": {
-      "state": "GITHUB_ACTIONS_CHECKS_OBSERVED_RUNNING",
+      "state": "LATEST_CODE_HEAD_REMOTE_VERDICT_UNCONFIRMED",
       "sourceCommit": "66ae3f318febb786fc3dfd7bc06e458d4c1b9869",
       "checkSuitesObserved": 13,
       "checkJobsObserved": 28,
@@ -443,8 +453,31 @@
           "name": "River of Pain",
           "runId": 46939786669,
           "cause": "Generic text oracle ignored four already-pinned source-only provenance files; corrected without relaxing scanner or build exclusion."
+        },
+        {
+          "name": "Native V163 rigs-v165",
+          "runId": 46939786682,
+          "cause": "An older QA oracle rejected an exact V197 terminal sequence already admitted by the runtime. Its read-only predicate is now checked against the served canonical factory, receipt, envelope and sampled native pose; unsupported historical states remain rejected."
         }
-      ]
+      ],
+      "latestCodeHeadObservation": {
+        "head": "5da439f2d65247afe368e664f097e9a196ce543b",
+        "observedAt": "2026-12-02T19:11:18.839Z",
+        "checkCount": 1,
+        "actionsCount": 0,
+        "actionsPassed": 0,
+        "actionsFailed": 0,
+        "actionsPending": 0,
+        "checks": [
+          {
+            "name": "Vercel Preview Comments",
+            "app": "vercel",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://vercel.com/github"
+          }
+        ]
+      }
     },
     "newCoverage": {
       "tests": 24,
@@ -461,7 +494,7 @@
       "historicalTestsPreserved": 36,
       "log": "work/bibles-pass3-fixture-recovery/tests-first.log"
     },
-    "sourceCommit": "66ae3f318febb786fc3dfd7bc06e458d4c1b9869",
+    "sourceCommit": "5da439f2d65247afe368e664f097e9a196ce543b",
     "builtBrowserChecks": [
       {
         "id": "bioforge-egress",
@@ -488,6 +521,28 @@
           "Service workers blocked for this static artifact UI check; offline caching is not covered.",
           "Native reload credits session playSeconds; acquired evidence and campaign counters remain unchanged."
         ]
+      },
+      {
+        "id": "native-rig-catalog-v165",
+        "ok": true,
+        "checks": 3647,
+        "profiles": 170,
+        "nativeIntros": 170,
+        "nativeTerminals": 10,
+        "captures": 520,
+        "harnessCommit": "5da439f2d65247afe368e664f097e9a196ce543b",
+        "sourceCommit": "88ad23bb957e00d288eca3853769113ba577d9d9",
+        "report": "work/pass3-rigs-native-final/report.json",
+        "reportSha256": "8306814963b80c66e007aaf82e8bd9bfa0e1bd8ab99b16adacaf352eb8845166",
+        "limits": [
+          "Before reads only local fixture identities and imports no V165 source module or new rig into the historical game. After observes the exact current articulated owner or historical V165 owner on the same measured source plate.",
+          "Native phase timing is observed, not forced to a pixel-identical clock. Fixture poses use their explicit fixed progress.",
+          "Native source pixels with small authored upper-body poses.",
+          "Hidden limbs, costume art and full walks are not reconstructed.",
+          "Fixture poses are separate from actual native RAF introductions and CPU outcomes.",
+          "Native introductions cover every selected new rig; only the ten listed representative identities run a native terminal duel. Render fixtures are not gameplay outcomes.",
+          "Canonical source-game1:1 remains unapproved."
+        ]
       }
     ],
     "validationCorrections": {
@@ -506,6 +561,58 @@
         "Release coverage includes Aliens integration, source succession and presentation exactly once.",
         "The first two receipt tables and historical inverse layers remain unchanged."
       ]
+    },
+    "buildComparison": {
+      "ok": true,
+      "beforeSourceCommit": "66ae3f318febb786fc3dfd7bc06e458d4c1b9869",
+      "afterSourceCommit": "88ad23bb957e00d288eca3853769113ba577d9d9",
+      "beforeManifestSha256": "895a2315acf80d02191e59dd949f61174c27ee5605ddd98bae55868198a54413",
+      "afterManifestSha256": "4247f5490965ba436e4d8330f008ca3c0024dee388031788c01b5ace9b4b8565",
+      "fileCount": 3127,
+      "changedFiles": [
+        "index.html",
+        "src/release-info-v143.js",
+        "sw.js"
+      ],
+      "unchangedFiles": 3124,
+      "hiddenDevToolsIdentical": true,
+      "runtimeAndPngChanges": false,
+      "limits": [
+        "Generated build-info and three public identity files differ. Other public files and hidden developer tools are byte-identical according to both verified manifests.",
+        "Native Bioforge and QZ17 observations were executed on the first build; no behavior observation is inferred for identity markup beyond byte comparison."
+      ]
+    },
+    "preservedAliensV114Check": {
+      "ok": true,
+      "tests": 665,
+      "passed": 665,
+      "failed": 0,
+      "log": "work/pass3-aliens-v114-preserved-check.log",
+      "scope": "Preserved V114 npm preflight, separate from the main 453-file collector."
+    },
+    "qaOnlyFollowup": {
+      "harnessCommit": "5da439f2d65247afe368e664f097e9a196ce543b",
+      "runtimeOrPngChanges": false,
+      "paths": [
+        "scripts/qa-native-rig-catalog-v165.py",
+        "scripts/verify-xeno-trials-pilot-sequences-v197.mjs"
+      ],
+      "sourceReceiptOnlyPath": "scripts/audit-dlc-avp-2004-20261125.mjs",
+      "scope": "Exact served V197 terminal admission in an existing historical QA envelope. Runtime and all images remain unchanged.",
+      "nodeTests": 8,
+      "malformedReceiptControls": 17,
+      "limits": [
+        "The complete 453-file run is the frozen 88ad23bb observation; this later QA-only correction is independently covered by its targeted Node, source-chain and native browser checks."
+      ]
+    },
+    "thirdPassReceiptCount": 72,
+    "finalQaAndChainCoverage": {
+      "tests": 138,
+      "passed": 138,
+      "failed": 0,
+      "skipped": 0,
+      "log": "work/pass3-final-qa-node-and-terminals.log",
+      "logSha256": "b4a074bd0684db9a7c2d4a4f82ba0b4276df9513d98a39071353c08166a560ae"
     }
   },
   "notes": [
