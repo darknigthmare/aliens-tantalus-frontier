@@ -35,16 +35,20 @@ export function getXenoTrialsSelectionVisualV230(id, requestedVariant, facing = 
 }
 
 export function admitXenoTrialsSelectionPlateV230(base, plate) {
+  const crop = plate?.sourceRect || [0, 0, plate?.sourceWidth, plate?.sourceHeight];
+  const width = crop[2], height = crop[3];
+  if (!Array.isArray(crop) || crop.length !== 4 || !crop.every(Number.isInteger) || crop[0] < 0 || crop[1] < 0
+    || width <= 0 || height <= 0 || crop[0] + width > plate?.sourceWidth || crop[1] + height > plate?.sourceHeight) return null;
   if (!base || !plate || plate.kind !== 'select' || !admittedPath(plate.path) || plate.fighterId !== base.id
     || (plate.profileId && plate.profileId !== base.profileId) || (plate.variant ?? null) !== base.variant
     || !Number.isInteger(plate.sourceWidth) || !Number.isInteger(plate.sourceHeight)
-    || !validBounds(plate.alphaBounds, plate.sourceWidth, plate.sourceHeight)
+    || !validBounds(plate.alphaBounds, width, height)
     || !Number.isFinite(plate.rootX) || plate.rootX < plate.alphaBounds[0] || plate.rootX > plate.alphaBounds[2]
     || !Number.isFinite(plate.rootY) || plate.rootY < plate.alphaBounds[1] || plate.rootY > plate.alphaBounds[3]
     || ![-1, 1].includes(plate.sourceFacing)) return null;
-  const { path, sourceWidth: width, sourceHeight: height, sourceFacing, alphaBounds: bounds, rootX, rootY } = plate;
-  return { ...base, path, width, height, sourceFacing, bounds, rootX, rootY, source: [0, 0, width, height],
-    textureWidth: width, textureHeight: height, sourceSha256: plate.sha256 || null, atlasCrop: false, rig: null, authoredPlate: true };
+  const { path, sourceFacing, alphaBounds: bounds, rootX, rootY } = plate;
+  return { ...base, path, width, height, sourceFacing, bounds, rootX, rootY, source: [...crop],
+    textureWidth: plate.sourceWidth, textureHeight: plate.sourceHeight, sourceSha256: plate.sha256 || null, atlasCrop: Boolean(plate.sourceRect), rig: null, authoredPlate: true };
 }
 
 export function getXenoTrialsSelectionSampleV230(phase, elapsed, reducedMotion = false) {

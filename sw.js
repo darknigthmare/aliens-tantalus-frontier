@@ -1,6 +1,21 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-xeno-trials-input-stage-transit-assist-counterplay-v239';
+const CACHE = 'atf-v143-xeno-trials-painted-defense-training-v240';
 const SHELL = Object.freeze([
+  '/assets/openai/xeno-trials-v240/research/neomorph-presentation-atlas-v240.png',
+  '/assets/openai/xeno-trials-v240/research/prowler-presentation-atlas-v240.png',
+  '/assets/openai/xeno-trials-v240/research/spitter-presentation-atlas-v240.png',
+  '/assets/openai/xeno-trials-v240/synth/combat-synth-actions.png',
+  '/assets/openai/xeno-trials-v240/synth/synth-guard-actions.png',
+  '/assets/openai/xeno-trials-v240/synth/synth-trooper-actions.png',
+  '/assets/openai/xeno-trials-v240/xeno/praetorian-avp-light-intro-atlas.png',
+  '/assets/openai/xeno-trials-v240/xeno/runner-light-select-atlas.png',
+  '/assets/openai/xeno-trials-v240/xeno/warrior-light-victory-atlas.png',
+  '/src/xeno-trials-model-training-v240.js',
+  '/src/xeno-trials-model-training-ui-v240.js',
+  '/src/xeno-trials-painted-atlas-v240.js',
+  '/src/xeno-trials-painted-xeno-v240.js',
+  '/src/xeno-trials-painted-synth-v240.js',
+  '/src/xeno-trials-painted-research-v240.js',
   '/src/xeno-trials-exhibition-ui-v239.js',
   '/assets/openai/xeno-trials-v239/architecture/mire-transit-frame.png',
   '/src/xeno-trials-input-buffer-v239.js',

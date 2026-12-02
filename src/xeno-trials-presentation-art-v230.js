@@ -1,3 +1,4 @@
+import { getXenoTrialsPaintedPresentationV240 } from './xeno-trials-painted-atlas-v240.js';
 import { getXenoTrialsReferencedPresentationPlateV231 } from './xeno-trials-research-art-v231.js';
 // Painted presentation plates stay separate from procedural choreography and
 // ordinary attacks. Exact identity/variant lookup never borrows another body.
@@ -47,7 +48,7 @@ export const XENO_TRIALS_PRESENTATION_PLATES_V230 = Object.freeze([
 ].map(plate => Object.freeze({ ...plate, alphaBounds: Object.freeze(plate.alphaBounds) })));
 
 export function getXenoTrialsPresentationPlateV230(kind, id, variant = null) {
-  return getXenoTrialsReferencedPresentationPlateV231(kind, id, variant) || XENO_TRIALS_PRESENTATION_PLATES_V230.find(plate => plate.kind === kind
+  return getXenoTrialsPaintedPresentationV240(kind, id, variant) || getXenoTrialsReferencedPresentationPlateV231(kind, id, variant) || XENO_TRIALS_PRESENTATION_PLATES_V230.find(plate => plate.kind === kind
     && plate.fighterId === id && plate.variant === variant) || null;
 }
 

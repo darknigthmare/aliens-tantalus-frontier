@@ -344,6 +344,24 @@
 .xt-team-finish-actions-v238{display:flex;justify-content:center;gap:8px}.xt-team-finish-actions-v238 .button{min-height:44px;min-width:0;padding:6px 10px;font-size:9px;white-space:normal}
 .xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-free-verdict="true"] .xt-result{display:none}
 .xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="offered"] [data-xt="new-duel"],.xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] [data-xt="new-duel"]{display:none}
+/* Workshops use the space below the native camera floor. Completion controls
+   remain readable without laying a result card over the fighter's supports. */
+#xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > [data-xt="advanced-hud"][data-state]:not([hidden]){box-sizing:border-box;bottom:4px;max-height:calc(19% - 8px);overflow:auto;padding:6px 10px}
+#xeno-trials-v96 [data-xt="advanced-hud"] h3{font-size:12px;margin:0 0 3px}
+#xeno-trials-v96 [data-xt="advanced-hud"] p{font-size:11px;line-height:1.2;margin:3px 0}
+#xeno-trials-v96 [data-xt="advanced-hud"] progress{height:4px;margin:0}
+#xeno-trials-v96 [data-xt="advanced-hud"]:is([data-state="complete"],[data-state="retry"]) progress,#xeno-trials-v96 [data-xt="advanced-hud"][data-state="complete"] [data-xt="advanced-tip"]{display:none}
+#xeno-trials-v96 [data-xt="advanced-hud"] .xt-actions{margin:4px 0 0;gap:6px}
+#xeno-trials-v96 [data-xt="advanced-hud"] .button{min-height:44px;font-size:9px;padding:4px 8px}
+@media(max-height:520px){
+  #xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > [data-xt="advanced-hud"][data-state]:not([hidden]){left:6px;right:6px;bottom:0;width:calc(100% - 12px);height:44px;min-height:44px;max-height:44px;padding:0 4px;border:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+  #xeno-trials-v96 [data-xt="advanced-hud"] h3,#xeno-trials-v96 [data-xt="advanced-hud"] progress{display:none}
+  #xeno-trials-v96 [data-xt="advanced-hud"] [data-xt="advanced-tip"],#xeno-trials-v96 [data-xt="advanced-hud"] [data-xt="advanced-cue"]{grid-area:1/1;margin:0;max-height:20px;overflow:auto;font-size:10px;line-height:1.1}
+  #xeno-trials-v96 [data-xt="advanced-hud"] [data-xt="advanced-tip"]{align-self:start}
+  #xeno-trials-v96 [data-xt="advanced-hud"] [data-xt="advanced-cue"]{align-self:end}
+  #xeno-trials-v96 [data-xt="advanced-hud"] .xt-actions:not([hidden]){position:static;grid-area:1/2;display:flex;flex-wrap:nowrap;margin:0;gap:4px}
+  #xeno-trials-v96 [data-xt="advanced-hud"] .button{box-sizing:border-box;min-height:44px;max-width:140px;white-space:normal;padding:3px 6px}
+}
 /* Individual endings keep confirmations and tablet navigation apart. The
    finite ending can be skipped before the next exhibition becomes available.
    Team endings retain their separately validated placement above. */

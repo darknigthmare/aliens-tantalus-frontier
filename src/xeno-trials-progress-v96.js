@@ -1,3 +1,4 @@
+import { normalizeXenoTrialsModelTrainingMarksV240, validCompletionV240 } from './xeno-trials-model-training-v240.js';
 import { XENO_TRIALS_ADVANCED_TRAINING_V235 as XENO_TRIALS_ADVANCED_TRAINING_V234 } from './xeno-trials-advanced-training-v235.js';
 import { normalizeXenoTrialsInvestigationsProgressV235, collectXenoTrialsInvestigationClueStateV235,
   claimXenoTrialsInvestigationStateV235 } from './xeno-trials-investigations-v235.js';
@@ -123,6 +124,8 @@ export function normalizeXenoTrialsProgressV96(value) {
       if (checkpoint) base.pending.duelCheckpointV197 = checkpoint;
     }
   }
+  const modelTrainingMarksV240 = normalizeXenoTrialsModelTrainingMarksV240(value.modelTrainingClearedV240);
+  if (modelTrainingMarksV240.length) base.modelTrainingClearedV240 = modelTrainingMarksV240;
   if (Array.isArray(value.advancedTrainingClearedV234)) base.advancedTrainingClearedV234 = [...new Set(value.advancedTrainingClearedV234)]
     .filter(id => XENO_TRIALS_ADVANCED_TRAINING_V234.some(entry => entry.id === id));
   if (value.investigationsV235 !== undefined)
@@ -449,4 +452,13 @@ export function claimXenoTrialsInvestigationV236(value, id) {
   state.investigationsV236 = change.state;
   return { applied: true, state, receipt: { investigationId: change.investigationId,
     unlockId: change.unlockId, alreadyOwned: change.alreadyOwned, credits: 0, xp: 0 } };
+}
+
+/** Local mastery records only; identity/owner admission remains with the UI. */
+export function completeXenoTrialsModelTrainingV240(value, completion) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  if (state.pending || !validCompletionV240(completion, state)) return { applied: false, state, reason: 'model-workshop-unavailable' };
+  if (state.modelTrainingClearedV240?.includes(completion.marker)) return { applied: false, state, reason: 'already-complete' };
+  state.modelTrainingClearedV240 = normalizeXenoTrialsModelTrainingMarksV240([...(state.modelTrainingClearedV240 || []), completion.marker]);
+  return { applied: true, state };
 }

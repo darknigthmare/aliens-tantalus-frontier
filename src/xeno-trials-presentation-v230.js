@@ -152,12 +152,17 @@ export function getXenoTrialsPresentationPlateLayoutV230(plate, fighter, metrics
   if (!plate || plate.kind !== kind || plate.fighterId !== fighter.id || plate.variant !== fighter.variant || !metrics) return null;
   const { sourceWidth, sourceHeight, sourceFacing, rootX, rootY, statureHeight, alphaBounds = [] } = plate;
   const [left, top, right, bottom] = alphaBounds;
+  const crop = plate.sourceRect || [0, 0, sourceWidth, sourceHeight];
+  if (!Array.isArray(crop) || crop.length !== 4 || !crop.every(Number.isInteger)
+    || crop[0] < 0 || crop[1] < 0 || crop[2] <= 0 || crop[3] <= 0
+    || crop[0] + crop[2] > sourceWidth || crop[1] + crop[3] > sourceHeight) return null;
   if (![left, top, right, bottom, rootX, rootY, statureHeight, sourceWidth, sourceHeight, metrics.visibleHeight].every(Number.isFinite)
-    || ![-1, 1].includes(sourceFacing) || left < 0 || left > rootX || rootX > right || right > sourceWidth
-    || !(top >= 0 && top < rootY && rootY >= bottom - 3 && rootY <= bottom && bottom <= sourceHeight
+    || ![-1, 1].includes(sourceFacing) || left < 0 || left > rootX || rootX > right || right > crop[2]
+    || !(top >= 0 && top < rootY && rootY >= bottom - 3 && rootY <= bottom && bottom <= crop[3]
       && statureHeight > 0 && metrics.visibleHeight > 0)) return null;
   const scale = metrics.visibleHeight / statureHeight, flip = fighter.facing === sourceFacing ? 1 : -1;
   return { scale, flip, sourceWidth, sourceHeight, rootX, rootY,
+    ...(plate.sourceRect ? { sourceRect: [...crop] } : {}),
     left: Math.min((left - rootX) * scale * flip, (right - rootX) * scale * flip),
     right: Math.max((left - rootX) * scale * flip, (right - rootX) * scale * flip), top: (rootY - top) * scale };
 }
@@ -166,7 +171,10 @@ export function drawXenoTrialsPresentationPlateV230(context, image, layout, x, g
   if (!layout || image?.complete === false || image?.naturalWidth !== layout.sourceWidth || image?.naturalHeight !== layout.sourceHeight) return false;
   const { scale, flip, sourceWidth, sourceHeight, rootX, rootY } = layout;
   context.save(); context.translate(x, ground); context.scale(flip, 1);
-  context.drawImage(image, -rootX * scale, -rootY * scale, sourceWidth * scale, sourceHeight * scale);
+  if (layout.sourceRect) {
+    const [sx, sy, width, height] = layout.sourceRect;
+    context.drawImage(image, sx, sy, width, height, -rootX * scale, -rootY * scale, width * scale, height * scale);
+  } else context.drawImage(image, -rootX * scale, -rootY * scale, sourceWidth * scale, sourceHeight * scale);
   context.restore();
   return true;
 }
