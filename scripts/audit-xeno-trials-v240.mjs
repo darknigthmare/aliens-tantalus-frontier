@@ -93,7 +93,7 @@ export const XENO_TRIALS_SUCCESSORS_V240 = freeze({
   },
   "xeno-trials-v96.css": {
     "kind": "runtime",
-    "sha256": "a9ca7c7fabaf201fd2c3fe3c15205323081937ac74235bffd7b8504a9b0e5bcb",
+    "sha256": "c891fde527fee1bef8b08a55b1b562fe7a29253a2331d32cf95315ba67513103",
     "previousSha256": "b369435e0a335b427a7b57a3d0d47d8d5e13bc666941efe0a5f582b196e3271d"
   }
 });
@@ -136,7 +136,7 @@ export const XENO_TRIALS_NEW_INPUTS_V240 = freeze({
   },
   "docs/forge/xeno-trials/V240-GAMEPLAY.md": {
     "kind": "documentation",
-    "sha256": "8a1612c6b27e9622d36eaadb317ee58e27fa504e6460aca06ca3ea3ead6c4cfd"
+    "sha256": "6f7f0a5e86a9664317b21bc5d028288780d6d654fb837146fd1470d8fb00928b"
   },
   "docs/forge/xeno-trials/V240-PRIORITIES.md": {
     "kind": "documentation",

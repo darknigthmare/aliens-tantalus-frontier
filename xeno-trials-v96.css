@@ -336,6 +336,12 @@
 .xt-lab-sequence-actions-v238 .button{min-width:0;min-height:44px;white-space:normal;padding:8px;font-size:9px;overflow-wrap:anywhere}
 .xt-team-finish-v238{position:absolute;z-index:9;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,92%);box-sizing:border-box;padding:8px 12px;border-left:2px solid #c8b96d;background:#08110ff2;color:#dce7d8;text-align:center}
 .xt-team-finish-v238[hidden]{display:none}.xt-team-finish-v238 strong{font-size:11px;letter-spacing:.08em}.xt-team-finish-v238 p{font:10px/1.25 monospace;margin:5px 0}
+/* Intro skips clear the tablet's 44px footer actions by a further 10px. */
+@media(orientation:portrait){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"]:not([data-xt-outro="true"]) .xt-actions [data-xt="skip-sequence"]:not([hidden]){top:auto;bottom:calc(var(--xt-tablet-dock,30px) + 54px)}}
+/* The rail's empty center lets presentation controls receive their clicks. */
+#xeno-trials-v96[data-xt-step="combat"] .xt-tablet-rail{pointer-events:none}
+#xeno-trials-v96[data-xt-step="combat"] .xt-tablet-rail > .xt-tablet-fullscreen{pointer-events:auto}
+@media(max-height:520px) and (orientation:landscape){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"]:not([data-xt-outro="true"]) .xt-actions [data-xt="skip-sequence"]:not([hidden]){top:max(4px,env(safe-area-inset-top));bottom:auto}}
 .xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] .xt-team-finish-v238{bottom:0;padding:2px 4px;pointer-events:none}
 .xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] .xt-team-finish-v238 strong{display:none}
 .xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] .xt-team-finish-v238 p{margin:0;font:9px/1.2 monospace}
