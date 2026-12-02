@@ -86602,7 +86602,8 @@
     "expectedNativeCases": 3849,
     "expectedHistoryCases": 254,
     "digestCasesIncludedInHistory": 63,
-    "currentV243Evidence": "Current source validations are listed separately. Fresh clean-commit native/history/build/browser/cold evidence remains required; no V242 result transfer."
+    "currentV243Evidence": "51drawings admitted. Sourcefocused103plus160existing regressions andsame-case numeric/pin rechecks remain scopedsourceevidence. C0nativeOOM andtrainingportraitfailed arenot accepted; C1requiresfreshnative/history/build/training/cold andseparate scopedCSS art acceptance proof.",
+    "nativeTestIsolation": "process perfile,concurrency2"
   },
   "priorBacklog": {
     "path": "docs/forge/xeno-trials/backlog-v242.json",
@@ -94174,5 +94175,67 @@
         "src/xeno-trials-recruits-v230.js"
       ]
     }
+  },
+  "v243UiFixes": [
+    {
+      "id": "XT243-C1-LOW-DEFENSE-CTA",
+      "scope": "Only #xeno-trials-v96 [data-xt-advanced-start=\"low-guard-punish\"]",
+      "before": {
+        "portraitHeightPx": 36.34375,
+        "fontSizePx": 9.44,
+        "fullyVisible": true,
+        "centerHitPassed": true,
+        "clippingFailure": false
+      },
+      "afterSourceRule": {
+        "minHeightPx": 44,
+        "minWidthPx": 44,
+        "fontSizePx": 12,
+        "lineHeight": 1.35,
+        "padding": "12px 18px",
+        "maxWidth": "100%"
+      },
+      "combatOrGlobalFontRulesChanged": false,
+      "C1BrowserAcceptancePending": true
+    }
+  ],
+  "historicalC0V243": {
+    "sourceCommit": "eb84b7412e57b6dbe6f356ea9edee3416d3f9bdd",
+    "native": {
+      "accepted": false,
+      "classification": "Infrastructure heap exhaustion in the single shared Node heap; process endedSIGABRT-6 without finalTAP. No partial cases are accepted."
+    },
+    "history": {
+      "cases": 254,
+      "status": "historical-C0-only"
+    },
+    "builds": {
+      "commands": 3,
+      "status": "historical-C0-only"
+    },
+    "art": {
+      "status": "passed-on-C0",
+      "configurations": 6,
+      "drawingsPerConfiguration": 51,
+      "checks": 1569,
+      "screenshots": 336,
+      "C1AcceptancePendingReviewedScopedCSSNoninterference": true,
+      "ExactArtifactEquivalenceClaim": false
+    },
+    "training": {
+      "globalAcceptance": false,
+      "desktopCoursesPassed": 2,
+      "portraitCTAInspectionsFailed": 2,
+      "landscapeReached": false
+    },
+    "resultsAutomaticallyTransferredToC1": false
+  },
+  "v243FinalEvidencePolicyC1": {
+    "native": "Fresh246file/3849case run with one isolated Nodeprocessperfile,atmost2workers. Same files/assertions,no test removed or relaxed; no C0partial result transfer.",
+    "history": "Fresh254cases including63digest,not254+63.",
+    "builds": "Fresh3commands and exactC1stamps for both distributions.",
+    "art": "C0full51x6 may be accepted only with whole-source/artifact comparison,byte-identicalJS/PNGs/renderer,review of the single added CSSselector outside the observed art surfaces,plus six fresh C1smokes proving zero selector matches and exact resources/crops. CSS differs: no claim of exactartifactbyteequivalence or51x6freshC1draws.",
+    "training": "Fresh2complete desktop courses plus4mobile board/launch/visibility inspections,exact persistence/reload andzeroeconomy.",
+    "cold": "FreshC1restarts,58scopedSWreads and102new-crop decodes; not51nativephasesplayedoffline."
   }
 }
