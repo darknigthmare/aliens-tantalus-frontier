@@ -1,8 +1,10 @@
+import { SHARED_SKILLS_FILES_20261130, SHARED_SKILLS_GITLINKS_20261130, sharedSkillsPathAdmission20261130, verifySharedSkillBytes20261130, verifySharedSkills20261130 } from './public-shared-skills-admission-20261130.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import {
   PROJECT_RECOVERY_ROOT_20261116 as archiveRoot,
@@ -11,8 +13,13 @@ import {
   compileProjectRecoveryManifest20261116,
   projectRecoveryPathAdmission20261116,
   reviewedProjectRecovery20261116,
-  verifyProjectRecoveryArchive20261116,
+  verifyProjectRecoveryArchive20261116, verifyFortiethRecoveryArchive20261126,
 } from './project-recovery-admission-20261116.mjs';
+import { FORTIETH_RECOVERY_ROOT_20261126 as fortiethRoot,
+  FORTIETH_RECOVERY_FILES_20261126 as fortiethFiles,
+  fortiethRecoveryPathAdmission20261126, fortiethRecoveryFile20261126,
+  verifyFortiethRecoveryBytes20261126 } from './public-40th-source-recovery-20261126.mjs';
+import { isPublicDistributionTextV86 } from './verify-public-release-v86.mjs';
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 import { createBuildAssetFilter, EXCLUDED_BUILD_ASSET_PATHS } from './build-asset-filter.mjs';
 
@@ -130,4 +137,118 @@ test('Fiorina recovery admits only inventoried source bytes and remains excluded
   }
   assert.equal(projectRecoveryPathAdmission20261116(archiveRoot + '/fiorina/unreviewed.zip'), false);
   assert.equal(projectRecoveryPathAdmission20261116(archiveRoot + '/fiorina/.env'), false);
+});
+
+
+test('40th anniversary PR #72 retains all 37 exact original files in source only', async () => {
+  const root=fileURLToPath(new URL('../',import.meta.url));
+  assert.equal(fortiethFiles.length,37);
+  assert.equal(new Set(fortiethFiles.map(row=>row.path)).size,37);
+  assert.equal(fortiethFiles.filter(row=>row.path.includes('/parts/')).length,20);
+  assert.equal(fortiethFiles.filter(row=>row.path.includes('/parts/')).reduce((n,row)=>n+row.bytes,0),174243911);
+  const proof=await verifyFortiethRecoveryArchive20261126(root);
+  assert.deepEqual(proof,{files:37,bytes:fortiethFiles.reduce((n,row)=>n+row.bytes,0),built:false});
+  const filter=createBuildAssetFilter(root);
+  const directories=new Set();
+  for(const row of fortiethFiles){
+    assert.ok(Object.isFrozen(row));
+    assert.equal(fortiethRecoveryFile20261126(row.path),row);
+    assert.equal(isPublicDistributionPathV86(row.path),true,row.path);
+    assert.equal(isPublicDistributionPathV86(row.path,{directory:true}),false,row.path);
+    assert.equal(isPublicDistributionPathV86(row.path,{built:true}),false,row.path);
+    assert.equal(filter(join(root,row.path)),false,row.path);
+    const parts=row.path.split('/');
+    while(parts.length>1){parts.pop();directories.add(parts.join('/'));}
+    if(!row.path.includes('/parts/')){
+      const bytes=await readFile(join(root,row.path));
+      assert.equal(verifyFortiethRecoveryBytes20261126(row.path,bytes),true);
+      assert.equal(isPublicDistributionTextV86(bytes.toString('utf8')),true,row.path);
+      const changed=Buffer.from(bytes);changed[0]^=1;
+      assert.throws(()=>verifyFortiethRecoveryBytes20261126(row.path,changed),/Changed 40th recovery bytes/);
+      assert.throws(()=>verifyFortiethRecoveryBytes20261126(row.path,Buffer.concat([bytes,Buffer.from('x')])),/Changed 40th recovery size/);
+    }
+  }
+  for(const path of directories){
+    assert.equal(isPublicDistributionPathV86(path,{directory:true}),true,path);
+    assert.equal(isPublicDistributionPathV86(path),false,path);
+    assert.equal(isPublicDistributionPathV86(path,{built:true,directory:true}),false,path);
+  }
+  const admission='scripts/public-40th-source-recovery-20261126.mjs';
+  assert.equal(isPublicDistributionPathV86(admission),true);
+  assert.equal(isPublicDistributionPathV86(admission,{directory:true}),false);
+  assert.equal(isPublicDistributionPathV86(admission,{built:true}),false);
+  for(const path of [fortiethRoot+'/extra.json',fortiethRoot+'/parts/v0.7.0/archive.zip.part001',
+    fortiethRoot+'/documents/../README.md',fortiethRoot+'//README.md',fortiethRoot+'/MANIFEST.json/extra',
+    '/'+fortiethRoot,fortiethRoot+'\\unknown',fortiethRoot+'/README.md\0']){
+    assert.equal(isPublicDistributionPathV86(path),false,path);
+    assert.equal(isPublicDistributionPathV86(path,{directory:true}),false,path);
+  }
+  assert.equal(fortiethRecoveryPathAdmission20261126('src/app.js'),null);
+  const manifest=JSON.parse(await readFile(join(root,fortiethRoot,'MANIFEST.json')));
+  assert.equal(manifest.archives.length,6);
+  for(const part of manifest.archives.flatMap(archive=>archive.parts)){
+    const path=fortiethRoot+'/'+part.path;
+    assert.deepEqual(fortiethRecoveryFile20261126(path),{path,bytes:part.sizeBytes,sha256:part.sha256});
+  }
+});
+
+test('40th archive admission rejects missing, modified, extra and built source members',async t=>{
+  const root=await mkdtemp(join(tmpdir(),'fortieth-source-only-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const admission='scripts/public-40th-source-recovery-20261126.mjs';
+  const real=fileURLToPath(new URL('../',import.meta.url));
+  await mkdir(join(root,fortiethRoot),{recursive:true});
+  await mkdir(join(root,'scripts'),{recursive:true});
+  await cp(join(real,admission),join(root,admission));
+  await assert.rejects(verifyFortiethRecoveryArchive20261126(root),/Incomplete 40th recovery/);
+  const member=join(root,fortiethRoot,'README.md');
+  await writeFile(member,Buffer.alloc(fortiethRecoveryFile20261126(fortiethRoot+'/README.md').bytes));
+  await assert.rejects(verifyFortiethRecoveryArchive20261126(root),/Changed 40th recovery bytes/);
+  await rm(member);
+  await writeFile(join(root,fortiethRoot,'extra.json'),'{}');
+  await assert.rejects(verifyFortiethRecoveryArchive20261126(root),/Unlisted 40th recovery/);
+  await assert.rejects(verifyFortiethRecoveryArchive20261126(root,{built:true}),/leaked into built distribution/);
+  await rm(join(root,'archives'),{recursive:true});
+  await assert.rejects(verifyFortiethRecoveryArchive20261126(root,{built:true}),/leaked into built distribution/);
+  await rm(join(root,admission));
+  assert.deepEqual(await verifyFortiethRecoveryArchive20261126(root,{built:true}),{files:0,bytes:0,built:true});
+});
+
+test('main shared skills and optional sources keep 43 exact files and six uninitialized Gitlinks outside distribution',async()=>{
+  const root=fileURLToPath(new URL('../',import.meta.url));
+  assert.deepEqual(await verifySharedSkills20261130(root),{files:43,gitlinks:6,built:false});
+  assert.equal(SHARED_SKILLS_FILES_20261130.filter(row=>/^\.(agents|claude)\/skills\//.test(row.path)).length,38);
+  for(const row of SHARED_SKILLS_FILES_20261130){
+    const bytes=await readFile(join(root,row.path));
+    assert.equal(isPublicDistributionPathV86(row.path),true,row.path);
+    assert.equal(isPublicDistributionPathV86(row.path,{built:true}),false,row.path);
+    assert.equal(sharedSkillsPathAdmission20261130(row.path,{directory:true}),false,row.path);
+    assert.equal(verifySharedSkillBytes20261130(row.path,bytes),true);
+    const changed=Buffer.from(bytes);changed[0]^=1;
+    assert.throws(()=>verifySharedSkillBytes20261130(row.path,changed),/Changed shared skill Git blob/);
+    assert.throws(()=>verifySharedSkillBytes20261130(row.path,Buffer.concat([bytes,Buffer.from('x')])),/Changed shared skill size/);
+    assert.equal(isPublicDistributionTextV86(bytes.toString('utf8')),true,row.path);
+  }
+  for(const row of SHARED_SKILLS_GITLINKS_20261130){
+    assert.equal(isPublicDistributionPathV86(row.path,{directory:true}),true,row.path);
+    assert.equal(isPublicDistributionPathV86(row.path,{directory:true,built:true}),false,row.path);
+    assert.equal(isPublicDistributionPathV86(row.path+'/unreviewed.md'),false,row.path);
+  }
+  for(const path of ['.agents/skills/3dviz-pro-max/extra.md','.claude/skills/audio-design/extra.md','.ai-tools/upstream/unknown','.ai-tools/skill-unification/extra.md','.external-sources/unknown','.external-sources/.env','.external-sources/recastnavigation/README.md']){
+    assert.equal(isPublicDistributionPathV86(path),false,path);
+    assert.equal(isPublicDistributionPathV86(path,{directory:true}),false,path);
+  }
+  assert.equal(isPublicDistributionPathV86('scripts/public-shared-skills-admission-20261130.mjs'),true);
+  assert.equal(isPublicDistributionPathV86('scripts/public-shared-skills-admission-20261130.mjs',{built:true}),false);
+});
+
+
+test('optional upstream sources remain strictly source-only',()=>{
+  assert.equal(isPublicDistributionPathV86('.external-sources',{directory:true}),true);
+  assert.equal(isPublicDistributionPathV86('.external-sources',{directory:true,built:true}),false);
+  assert.equal(isPublicDistributionPathV86('.external-sources'),false);
+  assert.equal(SHARED_SKILLS_FILES_20261130.filter(row=>row.path.startsWith('.external-sources/')).length,1);
+  assert.equal(SHARED_SKILLS_GITLINKS_20261130.filter(row=>row.path.startsWith('.external-sources/')).length,4);
+  for(const path of ['.external-sources/README.md',...SHARED_SKILLS_GITLINKS_20261130.filter(row=>row.path.startsWith('.external-sources/')).map(row=>row.path)])
+    assert.equal(isPublicDistributionPathV86(path,{built:true}),false,path);
 });

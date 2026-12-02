@@ -4,6 +4,15 @@ import { createReadStream, readFileSync } from 'node:fs';
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { sharedSkillsPathAdmission20261130, verifySharedSkills20261130 } from './public-shared-skills-admission-20261130.mjs';
+import { FORTIETH_RECOVERY_ROOT_20261126, FORTIETH_RECOVERY_FILES_20261126,
+  fortiethRecoveryPathAdmission20261126, fortiethRecoveryFile20261126 } from './public-40th-source-recovery-20261126.mjs';
+
+// The current general archive dispatcher now includes the independently
+// reviewed 40th-anniversary source corpus. No host verifier receipt changes.
+// The original admission module and archive subtree are retained byte-exact.
+const FORTIETH_ADMISSION_MODULE_20261126 = 'scripts/public-40th-source-recovery-20261126.mjs';
+const FORTIETH_ADMISSION_SHA256_20261126 = '170bda10c14047753d68bf48ecae49c64f95ed844deeb42d2c46d8f664cc14ee';
 
 export const PROJECT_RECOVERY_ROOT_20261116 = 'archives/project-recovery-20261116';
 export const PROJECT_RECOVERY_MANIFEST_20261116 = `${PROJECT_RECOVERY_ROOT_20261116}/MANIFEST.json`;
@@ -63,6 +72,12 @@ export function reviewedProjectRecovery20261116() {
 /** null delegates unrelated paths to the established release policy. */
 export function projectRecoveryPathAdmission20261116(path, { directory = false, built = false } = {}) {
   if (!validPath(path)) return false;
+  // This existing source-only dispatch point is also used for the reviewed
+  // development skill inventory. Keep the historical host verifier unchanged.
+  const skills = sharedSkillsPathAdmission20261130(path, { directory, built });
+  if (skills !== null) return skills;
+  const fortieth = fortiethRecoveryPathAdmission20261126(path, { directory, built });
+  if (fortieth !== null) return fortieth;
   if (PROJECT_RECOVERY_TOOLS_20261116.includes(path)) return !directory && !built;
   if (path !== 'archives' && path !== PROJECT_RECOVERY_ROOT_20261116
     && !path.startsWith(`${PROJECT_RECOVERY_ROOT_20261116}/`)) return null;
@@ -76,6 +91,52 @@ async function hashFile(path) {
   return hash.digest('hex');
 }
 
+/** Complete exact 40th source archive, checked independently of its manifest.
+ * The current source walker still applies its general private-text policy.
+ * No historical metadata exemption is needed for these reviewed text files. */
+export async function verifyFortiethRecoveryArchive20261126(root, { built = false } = {}) {
+  const base = resolve(root);
+  if (built) {
+    for (const relative of [FORTIETH_RECOVERY_ROOT_20261126, FORTIETH_ADMISSION_MODULE_20261126]) {
+      try { await lstat(join(base, relative)); }
+      catch (error) { if (error?.code === 'ENOENT') continue; throw error; }
+      throw new Error('40th recovery source leaked into built distribution: ' + relative);
+    }
+    return { files: 0, bytes: 0, built: true };
+  }
+  for (const relative of ['archives', FORTIETH_RECOVERY_ROOT_20261126, 'scripts']) {
+    const stat = await lstat(join(base, relative));
+    assert.ok(stat.isDirectory() && !stat.isSymbolicLink(), 'Invalid 40th recovery directory: ' + relative);
+  }
+  const moduleStat = await lstat(join(base, FORTIETH_ADMISSION_MODULE_20261126));
+  assert.ok(moduleStat.isFile() && !moduleStat.isSymbolicLink(), 'Invalid 40th admission module');
+  assert.equal(await hashFile(join(base, FORTIETH_ADMISSION_MODULE_20261126)),
+    FORTIETH_ADMISSION_SHA256_20261126, 'Changed original 40th admission module');
+  const seen = new Set();
+  let bytes = 0;
+  async function walk(directory) {
+    for (const entry of await readdir(join(base, directory), { withFileTypes: true })) {
+      const path = directory + '/' + entry.name;
+      assert.equal(entry.isSymbolicLink(), false, '40th recovery symlink: ' + path);
+      assert.equal(fortiethRecoveryPathAdmission20261126(path, { directory: entry.isDirectory() }),
+        true, 'Unlisted 40th recovery path: ' + path);
+      if (entry.isDirectory()) { await walk(path); continue; }
+      assert.ok(entry.isFile(), 'Invalid 40th recovery member: ' + path);
+      const pin = fortiethRecoveryFile20261126(path);
+      assert.ok(pin, 'Unapproved 40th recovery file: ' + path);
+      const actual = await lstat(join(base, path));
+      assert.ok(actual.isFile() && !actual.isSymbolicLink(), 'Invalid 40th recovery member: ' + path);
+      assert.equal(actual.size, pin.bytes, 'Changed 40th recovery size: ' + path);
+      assert.equal(await hashFile(join(base, path)), pin.sha256, 'Changed 40th recovery bytes: ' + path);
+      seen.add(path); bytes += actual.size;
+    }
+  }
+  await walk(FORTIETH_RECOVERY_ROOT_20261126);
+  assert.deepEqual([...seen].sort(), FORTIETH_RECOVERY_FILES_20261126.map(row => row.path).sort(),
+    'Incomplete 40th recovery source inventory');
+  return { files: seen.size, bytes, built: false };
+}
+
 /** Verify every expected byte and every actual member. Historical prompts and
  * prototypes are preserved as source records, never treated as runtime media. */
 export async function verifyProjectRecoveryArchive20261116(root, {
@@ -84,6 +145,8 @@ export async function verifyProjectRecoveryArchive20261116(root, {
 } = {}) {
   const directory = join(resolve(root), PROJECT_RECOVERY_ROOT_20261116);
   if (built) {
+    await verifySharedSkills20261130(root, { built: true });
+    await verifyFortiethRecoveryArchive20261126(root, { built: true });
     try { await lstat(join(resolve(root), 'archives')); }
     catch (error) { if (error?.code === 'ENOENT') return { ok: true, files: 0, bytes: 0, built: true }; throw error; }
     throw new Error('Project recovery archives must not be present in a built distribution.');
@@ -118,6 +181,12 @@ export async function verifyProjectRecoveryArchive20261116(root, {
   for (const path of inventory.files.keys()) assert.ok(seen.has(path), `Missing project recovery member: ${path}`);
   // A concurrent edit cannot replace the manifest after its first validation.
   assert.equal(digest(await readFile(manifestPath)), expectedSha256, 'Project recovery manifest changed during verification.');
+  // The host always uses the production pin. Explicit alternative manifest
+  // digests are retained for the existing isolated single-archive test API.
+  if (expectedSha256 === PROJECT_RECOVERY_MANIFEST_SHA256_20261116) {
+    await verifyFortiethRecoveryArchive20261126(root);
+    await verifySharedSkills20261130(root);
+  }
   return { ok: true, files: seen.size, bytes, manifestSha256: expectedSha256, built: false };
 }
 

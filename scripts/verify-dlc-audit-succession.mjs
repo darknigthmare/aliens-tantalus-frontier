@@ -41,12 +41,14 @@ import { AVP_HOST_BASELINE_20261125 as baseline, AVP_HOST_SUCCESSORS_20261125 as
   AVP_COVENANT_V012_SUCCESSORS_20261126 as covenantV012Successors,
   reviewedCovenantV012HostDigest20261126 as advanceCovenantV012Passe12,
   reviewedFiorinaSpriteHostDigest20261125 as advanceSpritesPasse12,
-  reviewedAliensIncomingDigest20261125 as advanceAliensPasse12,
-  reviewedAvpHostDigest20261125 as advancePasse12, avpHostRuntimeSources20261125 as runtimeViewPasse12,
-  verifyAvpHostSources20261125 as verifyPasse12,
+  reviewedAliensIncomingDigest20261125 as advanceAliensLatest,
+  reviewedAvpHostDigest20261125 as advanceLatest, avpHostRuntimeSources20261125 as runtimeViewLatest,
+  verifyAvpHostSources20261125 as verifyLatest,
   TANTALUS_PASSE12_BASELINE_20261128 as passe12Baseline,
   TANTALUS_PASSE12_SUCCESSORS_20261128 as passe12Successors,
-  reviewedTantalusPasse12Digest20261128 as advanceOnlyPasse12 } from './audit-dlc-avp-2004-20261125.mjs';
+  MAIN_SHARED_SKILL_GUIDANCE_SUCCESSORS_20261130 as sharedGuideSuccessors,
+  reviewedMainSharedSkillGuidance20261130 as advanceSharedGuide,
+  reviewedTantalusPasse12Digest20261128 as advanceOnlyLatest } from './audit-dlc-avp-2004-20261125.mjs';
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 import { createBuildAssetFilter, EXCLUDED_BUILD_ASSET_PATHS } from './build-asset-filter.mjs';
 import { reviewedAfterNativeQaResourcesV187 as reviewedAfterNativeQaResourcesPasse12 } from './audit-native-qa-resources-v187.mjs';
@@ -54,8 +56,32 @@ import { XENO_TRIALS_TANTALUS_JOIN_V206 as xenoJoin,
   reviewedXenoTrialsTantalusJoinV206 as reviewedXenoTrialsTantalusJoinPasse12,
   verifyXenoTrialsTantalusJoinV206 as verifyXenoTrialsTantalusJoinPasse12 } from './audit-xeno-production-assets-v206.mjs';
 
-const readCurrent = path => readFileSync(new URL('../' + path, import.meta.url));
+const readLive = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const guidePath = 'AGENTS.md';
+const guideSuffix = "\n<!-- BEGIN:codegraph-integration -->\n## CodeGraph (complément des autres skills)\n\nPour explorer des symboles, dépendances, chemins d'appel ou l'impact d'un changement,\nconsulter d'abord [le skill CodeGraph](.agents/skills/codegraph/SKILL.md)\nsi le CLI/MCP CodeGraph est **réellement disponible** et que le projet est indexé.\nUtiliser ensuite Spec Kit, Superpowers, les skills 3D et les autres outils du\ndépôt selon le besoin. Ne pas remplacer les tests et les validations par un\nrésultat de graphe. En l'absence de CodeGraph, employer les outils classiques.\n\nCodeGraph fonctionne **localement** : sa présence dans ce dépôt ne signifie\npas que le CLI ou le serveur MCP est installé sur la machine de l'agent.\n<!-- END:codegraph-integration -->\n";
+const beforeGuide = (path, digest) => sharedGuideSuccessors[path]?.currentSha256 === digest
+  ? sharedGuideSuccessors[path].previousSha256 : digest;
+function readCurrent(path) {
+  const bytes = readLive(path);
+  if (path !== guidePath) return bytes;
+  const receipt = sharedGuideSuccessors[path], tail = Buffer.from(guideSuffix);
+  assert.equal(sha(bytes), receipt.currentSha256, 'Unreviewed shared skill guidance');
+  assert.deepEqual(bytes.subarray(bytes.length-tail.length), tail, 'Unexpected CodeGraph appendix');
+  const previous = bytes.subarray(0, bytes.length-tail.length);
+  assert.equal(sha(previous), receipt.previousSha256, 'Unreviewed previous guidance');
+  return previous;
+}
+const advanceOnlyPasse12 = (path, endpoint) => beforeGuide(path, advanceOnlyLatest(path, endpoint));
+const advancePasse12 = (path, endpoint) => beforeGuide(path, advanceLatest(path, endpoint));
+const advanceAliensPasse12 = (path, endpoint) => beforeGuide(path, advanceAliensLatest(path, endpoint));
+const runtimeViewPasse12 = view => Object.freeze(Object.fromEntries(Object.entries(runtimeViewLatest(view))
+  .map(([path,digest])=>[path,beforeGuide(path,digest)])));
+const currentGuideReader = reader => path => {
+  const bytes = reader(path);
+  return path===guidePath && sha(bytes)===sharedGuideSuccessors[path].previousSha256 ? readLive(path) : bytes;
+};
+const verifyPasse12 = (reader = readCurrent) => verifyLatest(currentGuideReader(reader));
 
 // Tantalus passe 12 follows the published ba7d8a4d head. Every historical test
 // below keeps its original assertions and literals: it reads the exact ba7d8a4d
@@ -149,7 +175,7 @@ function publishedBeforePasse12(path, current) {
 const read = path => Object.hasOwn(passe12Successors, path) ? publishedBeforePasse12(path, readCurrent(path)) : readCurrent(path);
 const beforePasse12 = (path, digest) => Object.hasOwn(passe12Successors, path)
   && digest === passe12Successors[path].currentSha256 ? passe12Successors[path].previousSha256 : digest;
-const publishedDigest = advanceCurrent => (path, endpoint) => beforePasse12(path, advanceCurrent(path, endpoint));
+const publishedDigest = advanceCurrent => (path, endpoint) => beforePasse12(path, beforeGuide(path, advanceCurrent(path, endpoint)));
 // Exact ba7d8a4d bytes stand for the reviewed current bytes; any other bytes
 // reach the real verifier unchanged and must be refused by it.
 const currentReader = reader => path => {
@@ -171,7 +197,7 @@ const reviewedXenoTrialsTantalusJoinV206 = publishedDigest(reviewedXenoTrialsTan
 const runtimeView = view => Object.freeze(Object.fromEntries(Object.entries(runtimeViewPasse12(view))
   .map(([path, digest]) => [path, beforePasse12(path, digest)])));
 const verify = (reader = read) => verifyPasse12(currentReader(reader));
-const verifyXenoTrialsTantalusJoinV206 = (reader = read) => verifyXenoTrialsTantalusJoinPasse12(currentReader(reader));
+const verifyXenoTrialsTantalusJoinV206 = (reader = read) => verifyXenoTrialsTantalusJoinPasse12(currentGuideReader(currentReader(reader)));
 const audit = 'scripts/audit-dlc-avp-2004-20261125.mjs';
 const expectedPaths = [
   "index.html",
@@ -1198,4 +1224,22 @@ test('the real verifier accepts the passe 12 bytes and refuses the published or 
       /Unreviewed (?:AVP host|Tantalus passe 12) source bytes/, path);
     assert.throws(() => publishedBeforePasse12(path, altered), /Unreviewed Tantalus passe 12 source bytes/, path);
   }
+});
+
+
+test('main shared skill guidance preserves the exact passe12 predecessor and admits only the reviewed appendix',()=>{
+  const receipt=sharedGuideSuccessors[guidePath];
+  assert.deepEqual(Object.keys(sharedGuideSuccessors),[guidePath]);
+  assert.equal(receipt.previousSha256,passe12Successors[guidePath].currentSha256);
+  assert.equal(sha(readCurrent(guidePath)),receipt.previousSha256);
+  assert.equal(sha(readLive(guidePath)),receipt.currentSha256);
+  assert.equal(advanceSharedGuide(guidePath,receipt.previousSha256),receipt.currentSha256);
+  assert.equal(advanceOnlyLatest(guidePath,passe12Successors[guidePath].previousSha256),receipt.currentSha256);
+  for(const digest of [receipt.currentSha256,'0'.repeat(64),undefined])
+    assert.throws(()=>advanceSharedGuide(guidePath,digest),/Broken passe12-to-shared-skill-guidance source chain/);
+  for(const digest of [passe12Successors[guidePath].previousSha256,receipt.previousSha256,receipt.currentSha256])
+    assert.deepEqual(runtimeViewLatest({[guidePath]:digest}),{[guidePath]:receipt.currentSha256});
+  assert.equal(verifyLatest().successors,verifiedPaths.length);
+  assert.throws(()=>verifyLatest(path=>path===guidePath?readCurrent(path):readLive(path)),/Unreviewed Tantalus passe 12 source bytes/);
+  assert.throws(()=>verifyLatest(path=>path===guidePath?Buffer.concat([readLive(path),Buffer.from(' ')]):readLive(path)),/Unreviewed Tantalus passe 12 source bytes/);
 });
