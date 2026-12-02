@@ -1,0 +1,31 @@
+{
+  "schema": "TANTALUS-V194-QA",
+  "verified_source_archive_sha256": {
+    "40_ORIGINAUX_APRES_ARCHIVE_2026-10-06.zip": "8412646184ce10c8bd46495d689145eeb1204626d21e9df5a1aef8f39577f021",
+    "ALIEN_VILLAINS_V16_AJOUTS_SEULS.zip": "a67687ac7b5a7f00dc0b8de211a5e1f48eeaca76bbc36477ba18fc82b6af24a7"
+  },
+  "all_image_files_match_embedded_sha256": true,
+  "all_67_unique_sha256": true,
+  "all_pngs_have_alpha_and_nonblank_visible_bbox_ge16": true,
+  "all_pngs_have_clear_outer_border_ge16": false,
+  "all_candidates_clearly_not_released_or_1to1": true,
+  "counts": {
+    "total_png": 67,
+    "candidate_manual_review": 48,
+    "quarantined": 19,
+    "heroes_candidate": 29,
+    "villains_candidate": 19,
+    "heroes_quarantine": 11,
+    "villains_quarantine": 8,
+    "individual_new_native_animation_clips": 0,
+    "verified_canon_1to1": 0,
+    "direct_runtime_integrations": 0
+  },
+  "warnings": [
+    "QUARANTINED borderline/clipped PNG at alpha>=16: ALIEN_NOUVEAUX_SPRITES_APRES_ARCHIVE_2026-10-06/images/01_Personnages_et_variantes/024_Julie__Alien_Specimen_2019__Botaniste_essai_2.png",
+    "QUARANTINED borderline/clipped PNG at alpha>=16: ALIEN_NOUVEAUX_SPRITES_APRES_ARCHIVE_2026-10-06/images/04_Attributions_non_validees/026_Ellis_attribution_non_attestee__Alien_Night_Shift_2019__Ancienne_attribution_Ellis_homme.png"
+  ],
+  "errors": [],
+  "limit": "Pixels/PNG SHA, original selected classification and alpha frame measured; no canon reference / limb rig / animation / scene tests or legal rights clearance performed.",
+  "test_status": "passed"
+}

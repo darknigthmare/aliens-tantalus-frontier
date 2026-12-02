@@ -1,0 +1,17 @@
+{
+  "url_type": "isolated-local-browser",
+  "status": "PARTIAL_PASS_EXPORT_UNVERIFIED",
+  "checks": [
+    "Initial Fury upper atlas renders with 14 selectable pieces",
+    "Andy accessory selection shows exactly two native directions",
+    "Overlay, grid, crop-frame, zoom and active states render",
+    "Export button present; download not certified under mocked cross-origin art",
+    "Native right-facing Navarro torso isolated and inspected"
+  ],
+  "errors": [],
+  "failed_requests": [],
+  "screenshots": [
+    "ALIENS_TANTALUS_V176_BROWSER_OVERVIEW.png",
+    "ALIENS_TANTALUS_V176_BROWSER_ANDY.png"
+  ]
+}
