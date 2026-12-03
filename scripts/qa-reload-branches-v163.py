@@ -370,6 +370,36 @@ def resume_case(page, feed='box'):
     report['captures'].append({'file': feed + '-reload-native-resumed.png', 'state': resumed})
 
 
+def native_loadout_matches(initial, data):
+    """Require the declared native capacity, exact bridge and untouched issue."""
+    try:
+        weapon, profile = data['weapon'], data['arsenal']
+        expected = profile['feed']
+        live, player = initial['arsenal'], initial['player']
+        weapon_id = weapon['id']
+        bridged = expected['nativeBridge'] is not None
+        capacity = expected['runtimeCapacity'] if bridged else weapon['magazine']
+        if not (profile['weaponId'] == weapon_id and expected['catalogueCapacity'] == weapon['magazine']
+                and type(capacity) is int and capacity > 0
+                and initial['weaponId'] == weapon_id and initial['visual']['weaponId'] == weapon_id
+                and initial['kind'] is True and initial['forge'] is False
+                and live['profile']['weaponId'] == weapon_id and live['profile']['feed'] == expected
+                and live['bridged'] is bridged and type(player['magazineSize']) is int and player['magazineSize'] == capacity
+                and type(player['ammo']) is int and player['ammo'] == capacity
+                and type(player['reserve']) is int and player['reserve'] >= 0
+                and type(player['shots']) is int and player['shots'] == 0
+                and live['pending'] is None):
+            return False
+        if bridged:
+            return (live['kind'] == expected['nativeBridge']
+                    and all(type(live[key]) is int for key in ['capacity', 'loaded', 'reserve'])
+                    and live['capacity'] == capacity and live['loaded'] == player['ammo']
+                    and live['reserve'] == player['reserve'])
+        return live['kind'] is None and live['capacity'] is None
+    except (KeyError, TypeError):
+        return False
+
+
 def import_disclosed_loadout(page, feed):
     data, raw = fixtures[feed]
     phase(feed + ': import disclosed native catalogue loadout and deploy QZ18')
@@ -380,9 +410,7 @@ def import_disclosed_loadout(page, feed):
     page.wait_for_function('name=>__ATF_V51__.saveSystem.data.player.name===name', arg=data['profile']['player']['name'])
     deploy(page)
     initial = observed(page)
-    check(feed + ': native unmodified representative is actually equipped outside Forge', initial['weaponId'] == data['weapon']['id']
-          and initial['visual']['weaponId'] == data['weapon']['id'] and initial['player']['magazineSize'] == data['weapon']['magazine']
-          and initial['kind'] and not initial['forge'])
+    check(feed + ': native unmodified representative is actually equipped outside Forge', native_loadout_matches(initial, data))
     report.setdefault('nativeDeploymentInputs', []).append({'feed': feed, 'initial': initial,
         'method': 'Same disclosed initial profile imported through Options; native deployment issues all ammunition.'})
 

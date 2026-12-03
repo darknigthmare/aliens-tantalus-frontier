@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { execFileSync } from 'node:child_process';
-import { WEAPONS } from '../src/content-core-v50.js';
+import { WEAPONS, WORLDS, LEVEL_SEEDS } from '../src/content-core-v50.js';
+import { getArsenalProfileV188 } from '../src/weapon-arsenal-v188.js';
+import { ARCHIVE_RELAY_CAMPAIGN_V122 } from '../src/archive-relay-state-v122.js';
+import { buildArchiveRelayLevelV122 } from '../src/archive-relay-runtime-v122.js';
+import { missionV136 } from './forge-native-host-v136.mjs';
 import { USER_EQUIPMENT_V95 } from '../src/user-equipment-v95.js';
 import { resolveHeldWeaponProfileV125 } from '../src/held-weapon-profiles-v125.js';
 import { getHeldWeaponPoseV125 } from '../src/held-weapon-renderer-v125.js';
@@ -252,3 +256,57 @@ test('presentation is pure and malformed or legacy minimalist states remain fini
     const value = progress(state); assert.ok(Number.isFinite(value) && value >= 0 && value <= 1);
   }
 });
+
+// Declared production-composition fixtures; the shared host only supplies
+// DOM/image/RAF doubles. No actor, capacity or inventory assignment is used.
+for (const [id, catalogueCapacity, nativeCapacity] of [
+  ['weapon-141-357-magnum-revolver-prototype', 44, 6], ['weapon-011-m83-sadar', 72, 1]
+]) {
+  test(id + ': browser admission follows the exact native bridge and preserves the original ammunition issue', () => {
+    const weapon = WEAPONS.find(entry => entry.id === id);
+    const world = WORLDS.find(entry => entry.id === ARCHIVE_RELAY_CAMPAIGN_V122.worldId) || WORLDS[0];
+    const options = { weapon, world, campaign: ARCHIVE_RELAY_CAMPAIGN_V122,
+      missionLevel: buildArchiveRelayLevelV122({ world, campaign: ARCHIVE_RELAY_CAMPAIGN_V122, levelSeeds: LEVEL_SEEDS, seed: 426 }) };
+    const engine = missionV136(options).engine;
+    const historical = missionV136({ ...options, arsenalFeedsV188: false }).engine;
+    try {
+      assert.equal(weapon.magazine, catalogueCapacity);
+      assert.equal(historical.player.magazineSize, catalogueCapacity);
+      assert.equal(engine.player.magazineSize, nativeCapacity);
+      const a = engine.player, before = [a.ammo, a.ammoReserve];
+      assert.equal(a.ammo + a.ammoReserve, historical.player.ammo + historical.player.ammoReserve);
+      const initial = { kind: engine.isArchiveRelayV122(), forge: Boolean(engine.forgeSessionV141),
+        weaponId: engine.weaponDescriptorV124(a).id,
+        // The browser draw observer stamps this same resolved pose profile ID.
+        visual: { weaponId: pose(a, weapon).profile.weaponId },
+        player: { ammo: a.ammo, reserve: a.ammoReserve, magazineSize: a.magazineSize, shots: a.shots },
+        arsenal: engine.getArsenalStateV188() };
+      assert.equal(initial.kind, true); assert.equal(initial.forge, false);
+      assert.equal(initial.visual.weaponId, id);
+      const data = { weapon, arsenal: getArsenalProfileV188(weapon) };
+      const results = JSON.parse(execFileSync('python3', ['-B', '-c', String.raw`
+import ast,copy,json,sys
+from pathlib import Path
+tree=ast.parse(Path(sys.argv[1]).read_text())
+node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='native_loadout_matches')
+scope={};exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual native admission>','exec'),scope)
+verify=scope[node.name];initial,data=json.loads(sys.argv[2]);before=copy.deepcopy([initial,data]);results=[verify(initial,data)]
+for path,value in [
+ (['player','magazineSize'],data['weapon']['magazine']),(['player','magazineSize'],True),
+ (['weaponId'],'foreign'),(['visual','weaponId'],'foreign'),(['kind'],False),(['forge'],True),
+ (['arsenal','bridged'],False),(['arsenal','kind'],'foreign'),(['arsenal','capacity'],data['weapon']['magazine']),
+ (['arsenal','profile','feed','runtimeCapacity'],data['weapon']['magazine']),
+ (['arsenal','loaded'],initial['player']['ammo']+1),(['arsenal','reserve'],initial['player']['reserve']+1),
+ (['player','ammo'],initial['player']['ammo']-1),(['player','reserve'],-1),
+ (['player','shots'],1),(['arsenal','pending'],{})]:
+ bad=copy.deepcopy(initial);target=bad
+ for key in path[:-1]:target=target[key]
+ target[path[-1]]=value;results.append(verify(bad,data))
+results.extend([verify({},data),verify(initial,{})]);assert [initial,data]==before
+print(json.dumps(results))
+`, new URL('./qa-reload-branches-v163.py', import.meta.url).pathname, JSON.stringify([initial, data])], { encoding: 'utf8' }));
+      assert.deepEqual(results, [true, ...Array(18).fill(false)]);
+      assert.deepEqual([a.ammo, a.ammoReserve], before);
+    } finally { engine.dispose?.(); historical.dispose?.(); }
+  });
+}

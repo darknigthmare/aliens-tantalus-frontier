@@ -1989,6 +1989,10 @@ export const BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203 = Object.freeze({
     "previousSha256": "46367ee435b99fa09f97c6bf0a88bcc3ade1cad07353cd2ef704e6af775090ba",
     "currentSha256": "c49869ee05de7bf47a18e7a4d63093d187577c4249cc34da53b3feccd81286f1"
   },
+  "scripts/qa-aliens1986-directions-v123.py": {
+    "previousSha256": "39efad2d07c9adbef2102101694799504ce3796625f3a60d696e140d410608c5",
+    "currentSha256": "8128435c0d93f7d5965fa7e7d061c7d354dc79339851518b905ab9c4ee394d61"
+  },
   "scripts/qa-covenant-v011.py": {
     "previousSha256": "010602fd3f7c6c4c889671744e9686bbb14e0b62f7296da4173c4aa4c3f8f471",
     "currentSha256": "9621890e73a49d5d6648a2db39d646a508bb1bbf4eb3fc44b21877c686afe683"
@@ -2003,7 +2007,7 @@ export const BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203 = Object.freeze({
   },
   "scripts/qa-reload-branches-v163.py": {
     "previousSha256": "b86c0d818c8ab613361f5f7e0d79d53118d82c13597cbe8f6f4b0112467a0f09",
-    "currentSha256": "69940034f8c2f5c467bdbd4222d384b738b1bf5a62c1b4e358fd4db51b5d76e2"
+    "currentSha256": "f50d0d488d2e90c0338a9bb96a6664132701eed49415b1343701b76aacb0822a"
   },
   "scripts/river-of-pain-manifest.json": {
     "previousSha256": "72da39161b16336db56a27e92ebf392592b5cf8dceb43b4720074458116c8fd9",
@@ -2016,6 +2020,10 @@ export const BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203 = Object.freeze({
   "scripts/verify-aliens1986-dlc-integration.mjs": {
     "previousSha256": "6a00b7357d4d0463b88ecde54e1114d622cf159a2ecf4d99b3abbb2708425cf4",
     "currentSha256": "e05e89fed5afb2d22aff0c18993ba14b90d2bffb6443199fd1c26dd7a14822ab"
+  },
+  "scripts/verify-aliens1986-raster-directions-v123.mjs": {
+    "previousSha256": "a4276d7541ad2beddbd822987618c7d29fc045c4fd700ff93fcc998db41da10c",
+    "currentSha256": "4879db80b053a5a1ef6992ea761ebdc293826741abf646759d61223d97295bb5"
   },
   "scripts/verify-aliens1986-raster-presentation-v116.mjs": {
     "previousSha256": "9182350b37e673d8c17a02c9bee661d1410274e08f8afbdd333e4b91f1b6b6c9",
@@ -2063,7 +2071,7 @@ export const BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203 = Object.freeze({
   },
   "scripts/verify-reload-presentation-v163.mjs": {
     "previousSha256": "61801d13831f6e3888bfabe4f3dc485e6b1e6a23cc1ec724c688931f0177f3f9",
-    "currentSha256": "61ae6cf1b0dcc6dedc06e0db32cfd71a2091637549133d4f555f189d9d995ec6"
+    "currentSha256": "def69405f5d78344f89f54df94e8517d50b6cee90c792d99632f9ea00af77a5c"
   },
   "scripts/verify-river-of-pain-integration.mjs": {
     "previousSha256": "8b13b0dbed0dfc19ba6aaa3edd6968bc6d1f0a06848915455eb18712d369f514",

@@ -175,6 +175,8 @@ process.stdout.write(JSON.stringify({assets:r.assets,assetRevision:r.assetRevisi
                       for v in range(122, min(derivative['assetRevision'], 124) + 1)]
     if derivative['assetRevision'] >= 126:
         manifest_names.append('docs/development/aliens-1986-costumes-v126/manifest.json')
+    if derivative['assetRevision'] >= 127:
+        manifest_names.append('docs/development/aliens-1986-defeats-v127/manifest.json')
     for name in manifest_names:
         blob = (root / name).read_bytes()
         payload['provenance']['manifestHashes'][name] = sha(blob)
