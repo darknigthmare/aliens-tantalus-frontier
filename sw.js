@@ -1,6 +1,25 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-xeno-trials-reference-native-sprites-v248';
+const CACHE = 'atf-v143-xeno-trials-reference-native-sprites-v249';
 const SHELL = Object.freeze([
+  '/assets/openai/xeno-trials-v249/humanoid/darwin-cultist-low-passive-atlas-v249.png',
+  '/assets/openai/xeno-trials-v249/humanoid/wy-ape-suit-light-guard-atlas-v249.png',
+  '/assets/openai/xeno-trials-v249/retries/grid-low-evade-atlas-v249.png',
+  '/assets/openai/xeno-trials-v249/retries/predalien-avpr-low-light-aa-atlas-v249.png',
+  '/assets/openai/xeno-trials-v249/retries/scorched-low-heavy-evade-atlas-v249.png',
+  '/assets/openai/xeno-trials-v249/synth/synth-detonator-anti-air-passive-atlas-v249.png',
+  '/assets/openai/xeno-trials-v249/synth/synth-sniper-low-guard-atlas-v249.png',
+  '/assets/openai/xeno-trials-v249/synth/working-joe-classic-heavy-guard-atlas-v249.png',
+  '/assets/openai/xeno-trials-v249/xeno/crusher-acm-anti-air-evade-atlas-v249.png',
+  '/assets/openai/xeno-trials-v249/xeno/drive-acm-boiler-low-guard-atlas-v249.png',
+  '/assets/openai/xeno-trials-v249/xeno/drive-afe-prowler-low-guard-atlas-v249.png',
+  '/assets/openai/xeno-trials-v249/xeno/queen-low-evade-atlas-v249.png',
+  '/src/xeno-trials-painted-atlas-v249.js',
+  '/src/xeno-trials-painted-xeno-v249.js',
+  '/src/xeno-trials-painted-synth-v249.js',
+  '/src/xeno-trials-painted-humanoid-v249.js',
+  '/src/xeno-trials-painted-retries-v249.js',
+  '/src/xeno-trials-ai-v249.js',
+
   '/assets/openai/xeno-trials-v248/humanoid/darwin-era-cultist-light-low-contact-atlas-v248.png',
   '/assets/openai/xeno-trials-v248/humanoid/wy-commando-heavy-aa-contact-atlas-v248.png',
   '/assets/openai/xeno-trials-v248/retries/crusher-acm-low-triplet-v248.png',

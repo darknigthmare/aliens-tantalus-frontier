@@ -16,7 +16,7 @@ import { synthConeHitsV110 } from './synth-combat-v110.js';
 import { XENO_TRIALS_ARENA_V105, getXenoTrialsBodyBoundsV105, getXenoTrialsBodyGapV105,
   resolveXenoTrialsBodiesV105 } from './xeno-trials-geometry-v105.js';
 import { createXenoTrialsBrainV119, stepXenoTrialsBrainV119 } from './xeno-trials-ai-v119.js';
-import { chooseXenoTrialsHardTacticsV248 as chooseXenoTrialsHardTacticsV209 } from './xeno-trials-ai-v248.js';
+import { chooseXenoTrialsHardTacticsV249 as chooseXenoTrialsHardTacticsV209 } from './xeno-trials-ai-v249.js';
 import { normalizeXenoTrialsRulesV119 } from './xeno-trials-modes-v119.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 } from './xeno-trials-character-routes-v231.js';
 import { XENO_TRIALS_HORDE_LIMITS_V180 as HORDE_LIMITS, getXenoTrialsHordeProtocolV180,

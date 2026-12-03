@@ -1182,7 +1182,8 @@ export class XenoTrialsUiV96 {
   }
   state() { return normalizeXenoTrialsProgressV96(this.getProgress()); }
   usesLocalMenuMediaV222() {
-    return this.standaloneV207 && this.root.ownerDocument?.defaultView?.navigator?.onLine === false;
+    // A restored hidden terminal can render before its offline state is known.
+    return this.standaloneV207 && (!this.active || this.root.ownerDocument?.defaultView?.navigator?.onLine === false);
   }
   isRunning() {
     const snapshot = this.runtime?.getState();
