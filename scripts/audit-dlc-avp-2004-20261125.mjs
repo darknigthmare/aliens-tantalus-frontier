@@ -2955,6 +2955,10 @@ export const BIBLES_CONTINUATION_PASS7_SUCCESSORS_20261203 = Object.freeze({
     "previousSha256": "a390fdc84ae69992c4231190069771fad01ee73d6cede33100292957c32a7d81",
     "currentSha256": "f974694d6f0fa8077fe77e48a8afaef9fa550b6dde7d6bb8c8d9a2fb4fbcc3ee"
   },
+  "scripts/verify-aliens1986-raster-defeats-v127.mjs": {
+    "previousSha256": "311140e541bf767d1000578c1fb2936ef822fba39dc210b6d5611a5bd27b434d",
+    "currentSha256": "1c29bf012cf574d504214864c048b261a13cce26015d74608f304a702656b0ce"
+  },
   "scripts/verify-aliens1986-raster-directions-v123.mjs": {
     "previousSha256": "4879db80b053a5a1ef6992ea761ebdc293826741abf646759d61223d97295bb5",
     "currentSha256": "305ca88040c3f4229a7b8aa25730dedcfe99bf554b5145df3139449e1ad60252"
@@ -3033,7 +3037,7 @@ export const BIBLES_CONTINUATION_PASS7_SUCCESSORS_20261203 = Object.freeze({
   },
   "src/hub-voyage-v188.js": {
     "previousSha256": "efb509fbe0a8964f414d508f862106c995c188ac4775a6df1b044c7b0d630b94",
-    "currentSha256": "735ae43c63299db9ad2ebf726e0dac47392d64cfd893b55035e8c0e1dde36abe"
+    "currentSha256": "135ed84ada1c25a5619b343806696ce72dce398850d7f39d52034e5c6da1ea94"
   },
   "src/player-appearance-v126.js": {
     "previousSha256": "ff5dd076341b566d213a267af2c71bf8e75ea7265463a7e2d0554c92e7a14332",

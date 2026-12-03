@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rea
 import * as O from '../modules/aliens-1986/v114/src/operation-v114.mjs';
 import {defeatedMarineSelectionV127 as select,defeatedMarineGeometryV127 as geometry,installRasterDefeatsV127} from '../modules/aliens-1986/v127/raster-defeats-v127.mjs';
 import {defeatFixturesV127} from '../modules/aliens-1986/v127/qa/defeat-fixtures-v127.mjs';
-import {renderAliens1986RasterV116,parseAliens1986RegistryV116} from './derive-aliens1986-raster-v116.mjs';
+import {renderAliens1986RasterV116,parseAliens1986RegistryV116,compileAliens1986RasterSupplementV130,SUPPLEMENT_PATH_V130} from './derive-aliens1986-raster-v116.mjs';
 const root=new URL('..',import.meta.url).pathname,paths=[...Array.from({length:9},(_,i)=>`docs/development/aliens-1986-sprites-v${116+i}/manifest.json`),'docs/development/aliens-1986-costumes-v126/manifest.json','docs/development/aliens-1986-defeats-v127/manifest.json'];
 const manifests=await Promise.all(paths.map(p=>readFile(new URL('../'+p,import.meta.url),'utf8').then(JSON.parse))),entries=manifests.flatMap(m=>m.assets),fixtures=defeatFixturesV127(),hash=b=>createHash('sha256').update(b).digest('hex'),restore=f=>O.importSession(f.state).session;
 
@@ -35,6 +35,15 @@ test('new native PNG bytes, dimensions and all170 predecessor records remain exa
  for(const p of manifests.at(-1).baseManifests)assert.equal(hash(await readFile(new URL('../'+p.path,import.meta.url))),p.sha256);
 });
 test('canonical derivative installs V127 after V124–V126 and keeps native simulation registry unchanged',async()=>{
- const r=await renderAliens1986RasterV116({root}),registry=parseAliens1986RegistryV116(r.html).registry;assert.equal(r.assetRevision,127);assert.ok(r.presentationExtensionRevision>=127,'Defeat hooks must remain available in the canonical presentation successor');assert.equal(r.assets.length,172);assert.ok(registry['preview/renderer.mjs'].source.indexOf('installRasterDefeatsV127(Renderer,')>registry['preview/renderer.mjs'].source.indexOf('installRasterCostumesV126(Renderer)'));
+ const r=await renderAliens1986RasterV116({root}),registry=parseAliens1986RegistryV116(r.html).registry;
+ const texts=await Promise.all([...paths,SUPPLEMENT_PATH_V130].map(path=>readFile(new URL('../'+path,import.meta.url),'utf8'))),compiled=compileAliens1986RasterSupplementV130(...texts),compact=({id,path,sha256,bytes})=>({id,path,sha256,bytes});
+ assert.equal(r.assetRevision,130);assert.equal(r.presentationExtensionRevision,130);assert.equal(r.assets.length,174);
+ assert.equal(entries.length,172);assert.deepEqual(r.assets.slice(0,172),entries.map(compact),'Every historical V127 asset remains the exact ordered prefix.');
+ assert.deepEqual(compiled.assets.slice(0,172),entries,'The successor compiler preserves every historical V127 metadata field.');
+ assert.deepEqual(r.assets,compiled.assets.map(compact),'Only the exact V130 compiler result is admitted.');
+ assert.deepEqual(r.assets.slice(172).map(asset=>asset.id),['door-frame-damaged','door-frame-reinforced'],'Only the two reviewed V130 states extend the prefix.');
+ const renderer=registry['preview/renderer.mjs'].source;
+ assert.ok(renderer.indexOf('installRasterDefeatsV127(Renderer,')>renderer.indexOf('installRasterCostumesV126(Renderer)'));
+ assert.ok(renderer.indexOf('installRasterDoorStatesV130(Renderer,')>renderer.indexOf('installRasterDoorFramesV129(Renderer,'));
  const base=parseAliens1986RegistryV116(await readFile(new URL('../modules/aliens-1986/v114/JOUER_ALIENS_V114.html',import.meta.url),'utf8')).registry;for(const name of Object.keys(base).filter(n=>n.startsWith('src/')&&!n.includes('fidelity')))assert.deepEqual(registry[name],base[name],name);
 });

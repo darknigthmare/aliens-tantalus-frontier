@@ -30,9 +30,9 @@ export function withHubVoyageV188(Base) {
   if (Base.hubVoyageV188) return Base;
   return class HubVoyageV188 extends Base {
     static hubVoyageV188 = true;
-    start(hubState = {}) {
+    start(...args) {
       resetVoyageNavigationFailuresV192(this.propImages);
-      return super.start(hubState);
+      return super.start(...args);
     }
     /** `state`: `{ podArmed, searchActive, stowawayAboard, labels: { table, pod, podArmed, search, stowaway } }`, set by the application on every save change. */
     setVoyageStateV188(state = {}) {

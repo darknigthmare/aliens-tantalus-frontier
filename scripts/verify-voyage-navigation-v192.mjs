@@ -66,3 +66,25 @@ test('late decode has no callback into a former hub scene and a new start resets
   h.propImages.set('/unrelated.png',loaded());h.propImages.set(art.path,null);assert.equal(h.start(),'native-start');assert.equal(h.started,1);assert.equal(h.propImages.has(art.path),false);assert.ok(h.propImages.has('/unrelated.png'));
   assert.equal(mock.requests.length,1);h.state.deck=0;h.drawInteractionProp(s.ctx,{id:'bridge'});assert.equal(mock.requests.length,2);
 });
+
+test('native hub start forwards state, routine/options and additional arguments without changing the parent return',()=>{
+  const state={deck:0,roomId:'bridge'},options={routineContextV62:{save:{id:'native-save'},crew:['David'],clock:{day:1,hour:6}},
+    onboardingV84:{phase:'complete'},openingV88:{phase:'ready'},openingExerciseV89:{phase:'complete'},
+    portMeridienV90:{phase:'complete'},trainingOperatorIdV132:'native-operator',editorProject:{id:'native-forge'}},
+    extra={nativeArgument:true},returned={nativeReturn:true},calls=[];
+  class NativeStart {
+    constructor(){this.propImages=new Map([[art.path,null],['/unrelated.png',loaded()]]);}
+    start(...args){
+      assert.equal(this.propImages.has(art.path),false,'owned failed image resets before native initialization');
+      assert.equal(this.propImages.has('/unrelated.png'),true,'other native prop caches survive');
+      calls.push(args);return returned;
+    }
+  }
+  const h=new(withHubVoyageV188(NativeStart))();
+  assert.equal(h.start(state,options,extra),returned);
+  assert.equal(calls[0].length,3);assert.equal(calls[0][0],state);assert.equal(calls[0][1],options);assert.equal(calls[0][2],extra);
+  assert.equal(calls[0][1].routineContextV62,options.routineContextV62);
+  assert.equal(h.start(),returned);assert.equal(calls[1].length,0,'native parent owns its default arguments');
+  assert.equal(h.start(undefined,options),returned);assert.equal(calls[2].length,2);
+  assert.equal(calls[2][0],undefined);assert.equal(calls[2][1],options);
+});
