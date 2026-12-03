@@ -1,4 +1,4 @@
-import { getXenoTrialsPaintedAssetsV246 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV246 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV246 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV246 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV246 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV246 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v246.js';
+import { getXenoTrialsPaintedAssetsV247 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV247 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV247 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV247 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV247 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV247 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v247.js';
 import { getXenoTrialsCurrentStageV239, getXenoTrialsStageLinksViewV239, XENO_TRIALS_STAGE_LINKS_V239 } from './xeno-trials-stage-links-v239.js';
 import { XENO_TRIALS_TRANSIT_ART_V239, drawXenoTrialsTransitArtV239 } from './xeno-trials-transit-art-v239.js';
 import { createXenoTrialsInputBufferV239 } from './xeno-trials-input-buffer-v239.js';
@@ -14,7 +14,7 @@ import { createXenoTrialsTeamFinisherV238, confirmXenoTrialsTeamFinisherV238, ad
   getXenoTrialsTeamFinisherViewV238, drawXenoTrialsTeamFinisherLinksV238 } from './xeno-trials-team-finisher-v238.js';
 import { getXenoTrialsPlayerKeysV234, validateXenoTrialsBindingsV234 } from './xeno-trials-bindings-v234.js';
 import { validateXenoTrialsPadBindingsV235 } from './xeno-trials-pad-bindings-v235.js';
-import { createXenoTrialsAdvancedTrainingObserverV246 as createXenoTrialsAdvancedTrainingObserverV234 } from './xeno-trials-assist-punish-training-v246.js';
+import { createXenoTrialsAdvancedTrainingObserverV247 as createXenoTrialsAdvancedTrainingObserverV234 } from './xeno-trials-projectile-defense-training-v247.js';
 import { getXenoTrialsClashViewV233 } from './xeno-trials-clash-v233.js';
 import { drawXenoTrialsClashV233, getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';
 import { createXenoTrialsLocalInputV232 } from './xeno-trials-local-input-v232.js';

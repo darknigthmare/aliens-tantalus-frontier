@@ -1,3 +1,4 @@
+import { publicXenoPaintedAdmissionV247, verifyXenoPaintedAdmissionsV247 } from './public-xeno-painted-admissions-v247.mjs';
 import { publicXenoPaintedAdmissionV246, verifyXenoPaintedAdmissionsV246 } from './public-xeno-painted-admissions-v246.mjs';
 import { publicXenoPaintedAdmissionV245, verifyXenoPaintedAdmissionsV245 } from './public-xeno-painted-admissions-v245.mjs';
 import { publicXenoPaintedAdmissionV244, verifyXenoPaintedAdmissionsV244 } from './public-xeno-painted-admissions-v244.mjs';
@@ -954,7 +955,23 @@ const XENO_ORIGINAL_ARENA_SOURCE_ONLY_V193 = new Set([
   'scripts/verify-xeno-original-arenas-v193.mjs'
 ]);
 
-export const XENO_AUDIT_TERMINAL_PATH = 'scripts/audit-xeno-trials-v246.mjs';
+export const XENO_AUDIT_TERMINAL_PATH = 'scripts/audit-xeno-trials-v247.mjs';
+const XENO_GAMEPLAY_SOURCE_ONLY_V247 = new Set([
+  "scripts/audit-xeno-trials-v246.mjs",
+  "scripts/public-xeno-painted-admissions-v247.mjs",
+  "scripts/verify-xeno-trials-painted-xeno-v247.mjs",
+  "scripts/verify-xeno-trials-painted-synth-v247.mjs",
+  "scripts/verify-xeno-trials-painted-humanoid-v247.mjs",
+  "scripts/verify-xeno-trials-painted-retries-v247.mjs",
+  "scripts/verify-xeno-trials-painted-atlas-v247.mjs",
+  "scripts/verify-xeno-trials-runtime-v247.mjs",
+  "scripts/verify-xeno-trials-projectile-defense-training-v247.mjs",
+  "scripts/verify-xeno-trials-projectile-defense-runtime-v247.mjs",
+  "docs/forge/xeno-trials/V247-GAMEPLAY.md",
+  "docs/forge/xeno-trials/V247-PRIORITIES.md",
+  "docs/forge/xeno-trials/backlog-v247.json",
+  "docs/forge/xeno-trials/combat-guide-coverage-v247.json"
+]);
 const XENO_GAMEPLAY_SOURCE_ONLY_V246 = new Set([
   "scripts/audit-xeno-trials-v245.mjs",
   "scripts/public-xeno-painted-admissions-v246.mjs",
@@ -1282,6 +1299,9 @@ const XENO_GAMEPLAY_SOURCE_ONLY_V219 = new Set([
 // private fixtures anywhere inside the distribution tree.
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
   if (typeof path !== 'string' || !path || path.includes('\\') || path.startsWith('/')) return false;
+  if (XENO_GAMEPLAY_SOURCE_ONLY_V247.has(path)) return !built && !directory;
+  const paintedAdmissionV247 = publicXenoPaintedAdmissionV247(path, { directory });
+  if (paintedAdmissionV247 !== null) return paintedAdmissionV247;
   if (XENO_GAMEPLAY_SOURCE_ONLY_V246.has(path)) return !built && !directory;
   const paintedAdmissionV246 = publicXenoPaintedAdmissionV246(path, { directory });
   if (paintedAdmissionV246 !== null) return paintedAdmissionV246;
@@ -1524,6 +1544,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyXenoPaintedAdmissionsV244(root);
   await verifyXenoPaintedAdmissionsV245(root);
   await verifyXenoPaintedAdmissionsV246(root);
+  await verifyXenoPaintedAdmissionsV247(root);
   await verifyXenoPresentationAdmissionsV230(root);
   await verifyXenoReferencedArtAdmissionsV231(root);
   await verifyXenoResearchAdmissionsV210(root);

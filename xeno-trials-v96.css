@@ -427,6 +427,8 @@
 @media(orientation:portrait){#xeno-trials-v96[data-xt-step="combat"] [data-xt="pause-overlay"]:has([data-xt="lab-controls"]:not([hidden])){justify-content:stretch}}
 #xeno-trials-v96 [data-xt-advanced-start="low-guard-punish"],
 #xeno-trials-v96 [data-xt-advanced-start="assist-punish"],
+#xeno-trials-v96 [data-xt-advanced-start="projectile-defense"],
+#xeno-trials-v96 [data-xt-advanced-selection="projectileDefenseDummy"],
 #xeno-trials-v96 [data-xt-advanced-selection="assistPunishDummy"],
 #xeno-trials-v96 [data-xt-advanced-selection="assistPunishProfile"] {
   min-height: 44px;
