@@ -2620,6 +2620,14 @@ export const BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203 = Object.freeze({
     "previousSha256": "d78f6c3fef4aa6843237949424472de695fbad3c28c661486326440c4789d2c3",
     "currentSha256": "cdda27fba0452310fcfcbff77da33c186e687a3e3ccade5bcc0cb174f08eba82"
   },
+  "scripts/qa-dlc-avp-2004.mjs": {
+    "previousSha256": "763fb2f3736784fa8fc32457c0edd32be0a7201d8b4ad0a5d50d31908b392785",
+    "currentSha256": "901213b97600b6b202354db8a2a65c17bd4ea9ee3724bceb2ed74df275beb316"
+  },
+  "scripts/qa-player-browser-v124.mjs": {
+    "previousSha256": "8f2bcf5944a269d966d1090c2d76e249b046289d0833832ecd1775517840d3d6",
+    "currentSha256": "7af2d0b37cd51a83d05782ab9d9c071826dd880720e3d5519c61eacde7969338"
+  },
   "scripts/river-of-pain-manifest.json": {
     "previousSha256": "76233c42c8b1a6d443f166f1f7fc385749d52b36ca630977760930ab496f1722",
     "currentSha256": "44821e63938f5a659b8fa757af667ad1235cfc57bc6ec58b630b9e56b218398c"
@@ -2672,9 +2680,17 @@ export const BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203 = Object.freeze({
     "previousSha256": "f9817c40c59d23a0181808bb4ec80de66640455bc6e5ad4dd07a42024495dbb5",
     "currentSha256": "10bc758b5a5297119c2de56d4e789b367d3937b32a1f96f9d7567ddcdc219711"
   },
+  "scripts/verify-player-qa-observation-v150.mjs": {
+    "previousSha256": "206b45ab03c63392be1fe32d7fd566677b674d37246b7d9fb8741375a483320c",
+    "currentSha256": "08e477e77765298df8be5f37edf226d66a0b824442c948dadac5b62462f3c3f1"
+  },
   "scripts/verify-public-release-v86.mjs": {
     "previousSha256": "775ca632aa666fd806f335af14d5365882aaf65f1d4c41b98f20d375e7f6c563",
     "currentSha256": "108c2d3e2b61a775e30b7f486d360c4bd4d1222f07e00791be470264b04dc038"
+  },
+  "scripts/verify-river-of-pain-integration.mjs": {
+    "previousSha256": "9240c2830b4c31eaabffe94dabd3b235e99eaa2ac909ebef7743b33bd2c5e5d1",
+    "currentSha256": "df579661e11b2155961284b52e69041e3d1f017d72ae5fe6ba081699f2358b4b"
   },
   "scripts/verify-river-of-pain-sprites-browser.py": {
     "previousSha256": "5525e5884232b239ee297a5896c3d008480f4ab683dae8fa8d79b56ceaa4f390",
