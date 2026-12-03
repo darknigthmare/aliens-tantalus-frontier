@@ -13,6 +13,7 @@
   const ASSET_ROOT_V021 = '/assets/openai/sprites/alien-covenant-v021/';
   const ASSET_ROOT_V022 = '/assets/openai/sprites/alien-covenant-v022/';
   const ASSET_ROOT_V023 = '/assets/openai/sprites/alien-covenant-v023/';
+  const ASSET_ROOT_V024 = '/assets/openai/sprites/alien-covenant-v024/';
   // These are the actual player costume scopes; the three ducts require crawling.
   // The independent activation tableau never borrows a campaign costume or cycle.
   const WALK_ROOMS = Object.freeze({
@@ -33,7 +34,8 @@
     oram: Object.freeze({ rooms: Object.freeze(['bridge']), actors: Object.freeze(['oram-bridge']), sourceRoot: ASSET_ROOT_V015 }),
     faris: Object.freeze({ rooms: Object.freeze(['landercockpit']), actors: Object.freeze(['faris-cockpit']), sourceRoot: ASSET_ROOT_V021 }),
     karine: Object.freeze({ rooms: Object.freeze(['landerhold']), actors: Object.freeze(['karine-hold']), sourceRoot: ASSET_ROOT_V022 }),
-    'tennessee-eva': Object.freeze({ rooms: Object.freeze(['sailaccess']), actors: Object.freeze(['tennessee-eva']), sourceRoot: ASSET_ROOT_V023 })
+    'tennessee-eva': Object.freeze({ rooms: Object.freeze(['sailaccess']), actors: Object.freeze(['tennessee-eva']), sourceRoot: ASSET_ROOT_V023 }),
+    weyland: Object.freeze({ rooms: Object.freeze(['whiteroom']), actors: Object.freeze(['weyland-opening']), sourceRoot: ASSET_ROOT_V024 })
   });
   const MANIFEST_URL = '/dlc/covenant/sprites-v011.json';
   const KINDS = new Set(['human', 'creature', 'weapon', 'prop', 'background']);
@@ -44,11 +46,11 @@
     return Object.freeze(v.slice());
   };
   function compileManifest(raw) {
-    if (!raw || raw.schemaVersion !== 1 || !['0.11.0', '0.12.0', '0.13.0', '0.14.0', '0.17.0', '0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0'].includes(raw.release) || !Array.isArray(raw.assets)) {
+    if (!raw || raw.schemaVersion !== 1 || !['0.11.0', '0.12.0', '0.13.0', '0.14.0', '0.17.0', '0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0', '0.24.0'].includes(raw.release) || !Array.isArray(raw.assets)) {
       throw new Error('Invalid Covenant sprite manifest');
     }
     const definitions = raw.cycles === undefined ? [] : raw.cycles;
-    if (!Array.isArray(definitions) || definitions.length && !['0.12.0', '0.13.0', '0.14.0', '0.17.0', '0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0'].includes(raw.release)) {
+    if (!Array.isArray(definitions) || definitions.length && !['0.12.0', '0.13.0', '0.14.0', '0.17.0', '0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0', '0.24.0'].includes(raw.release)) {
       throw new Error('Invalid Covenant sprite cycles');
     }
     const frameOwners = new Map(), cycleIds = new Set();
@@ -58,9 +60,9 @@
         || cycle.kind !== 'human' || !npc && !Object.hasOwn(WALK_ROOMS, cycle.key) || cycle.state !== 'walk'
         || raw.release === '0.12.0' && cycle.key !== 'daniels-work'
         || cycle.id !== cycle.key + '-walk'
-        || (npc ? !['0.14.0', '0.17.0', '0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0'].includes(raw.release)
-          || cycle.key === 'upworth' && !['0.17.0', '0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0'].includes(raw.release)
-          || ['ricks', 'oram'].includes(cycle.key) && !['0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0'].includes(raw.release) || cycle.key === 'faris' && !['0.21.0', '0.22.0', '0.23.0'].includes(raw.release) || cycle.key === 'karine' && !['0.22.0', '0.23.0'].includes(raw.release) || cycle.key === 'tennessee-eva' && raw.release !== '0.23.0' || cycle.consumer !== 'npc'
+        || (npc ? !['0.14.0', '0.17.0', '0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0', '0.24.0'].includes(raw.release)
+          || cycle.key === 'upworth' && !['0.17.0', '0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0', '0.24.0'].includes(raw.release)
+          || ['ricks', 'oram'].includes(cycle.key) && !['0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0', '0.24.0'].includes(raw.release) || cycle.key === 'faris' && !['0.21.0', '0.22.0', '0.23.0', '0.24.0'].includes(raw.release) || cycle.key === 'karine' && !['0.22.0', '0.23.0', '0.24.0'].includes(raw.release) || cycle.key === 'tennessee-eva' && !['0.23.0', '0.24.0'].includes(raw.release) || cycle.key === 'weyland' && raw.release !== '0.24.0' || cycle.consumer !== 'npc'
           || JSON.stringify(cycle.actors) !== JSON.stringify(NPC_WALK_SCOPES[cycle.key].actors)
           || !finite(cycle.angularFrequency) || cycle.angularFrequency <= 0 || cycle.angularFrequency > 11
           : cycle.angularFrequency !== 11 || cycle.consumer !== undefined || cycle.actors !== undefined)
@@ -75,7 +77,7 @@
       }
     }
     const byId = new Map(), byState = new Map(), byCycle = new Map();
-    const roots = ['0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0'].includes(raw.release) ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V015, ASSET_ROOT_V016, ASSET_ROOT_V017, ...(['0.21.0', '0.22.0', '0.23.0'].includes(raw.release) ? [ASSET_ROOT_V021] : []), ...(['0.22.0', '0.23.0'].includes(raw.release) ? [ASSET_ROOT_V022] : []), ...(raw.release === '0.23.0' ? [ASSET_ROOT_V023] : [])]
+    const roots = ['0.19.0', '0.20.0', '0.21.0', '0.22.0', '0.23.0', '0.24.0'].includes(raw.release) ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V015, ASSET_ROOT_V016, ASSET_ROOT_V017, ...(['0.21.0', '0.22.0', '0.23.0', '0.24.0'].includes(raw.release) ? [ASSET_ROOT_V021] : []), ...(['0.22.0', '0.23.0', '0.24.0'].includes(raw.release) ? [ASSET_ROOT_V022] : []), ...(['0.23.0', '0.24.0'].includes(raw.release) ? [ASSET_ROOT_V023] : []), ...(raw.release === '0.24.0' ? [ASSET_ROOT_V024] : [])]
       : raw.release === '0.17.0' ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V016, ASSET_ROOT_V017]
       : raw.release === '0.14.0' ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014]
       : raw.release === '0.13.0' ? [ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013]
@@ -91,7 +93,7 @@
         throw new Error('Invalid Covenant sprite identity: ' + id);
       }
       if (kind === 'human' && state === 'walk'
-        && [ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V015, ASSET_ROOT_V017, ASSET_ROOT_V021, ASSET_ROOT_V022, ASSET_ROOT_V023].some(base => path.startsWith(base)) && !frameOwners.has(id)) {
+        && [ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V015, ASSET_ROOT_V017, ASSET_ROOT_V021, ASSET_ROOT_V022, ASSET_ROOT_V023, ASSET_ROOT_V024].some(base => path.startsWith(base)) && !frameOwners.has(id)) {
         throw new Error('Walk frame is not part of a complete declared cycle: ' + id);
       }
       const b = input.alphaBounds;
@@ -130,36 +132,42 @@
         || JSON.stringify(actors) !== JSON.stringify(NPC_WALK_SCOPES.upworth.actors))) {
         throw new Error('Invalid V017 NPC admission: ' + id);
       }
-      if (path.startsWith(ASSET_ROOT_V021) && (!['0.21.0', '0.22.0', '0.23.0'].includes(raw.release) || kind !== 'human'
+      if (path.startsWith(ASSET_ROOT_V021) && (!['0.21.0', '0.22.0', '0.23.0', '0.24.0'].includes(raw.release) || kind !== 'human'
         || key !== 'faris' || state !== 'walk' || !frameOwners.has(id)
         || JSON.stringify(rooms) !== JSON.stringify(NPC_WALK_SCOPES.faris.rooms)
         || JSON.stringify(actors) !== JSON.stringify(NPC_WALK_SCOPES.faris.actors))) {
         throw new Error('Invalid V021 Faris admission: ' + id);
       }
-      if (path.startsWith(ASSET_ROOT_V022) && (!['0.22.0', '0.23.0'].includes(raw.release) || kind !== 'human'
+      if (path.startsWith(ASSET_ROOT_V022) && (!['0.22.0', '0.23.0', '0.24.0'].includes(raw.release) || kind !== 'human'
         || key !== 'karine' || state !== 'walk' || !frameOwners.has(id)
         || JSON.stringify(rooms) !== JSON.stringify(NPC_WALK_SCOPES.karine.rooms)
         || JSON.stringify(actors) !== JSON.stringify(NPC_WALK_SCOPES.karine.actors))) {
         throw new Error('Invalid V022 Karine admission: ' + id);
       }
-      if (path.startsWith(ASSET_ROOT_V023) && (raw.release !== '0.23.0' || kind !== 'human'
+      if (path.startsWith(ASSET_ROOT_V023) && (!['0.23.0', '0.24.0'].includes(raw.release) || kind !== 'human'
         || key !== 'tennessee-eva' || state !== 'walk' || !frameOwners.has(id)
         || JSON.stringify(rooms) !== JSON.stringify(NPC_WALK_SCOPES['tennessee-eva'].rooms)
         || JSON.stringify(actors) !== JSON.stringify(NPC_WALK_SCOPES['tennessee-eva'].actors))) {
         throw new Error('Invalid V023 Tennessee EVA admission: ' + id);
+      }
+      if (path.startsWith(ASSET_ROOT_V024) && (raw.release !== '0.24.0' || kind !== 'human'
+        || key !== 'weyland' || state !== 'walk' || !frameOwners.has(id)
+        || JSON.stringify(rooms) !== JSON.stringify(NPC_WALK_SCOPES.weyland.rooms)
+        || JSON.stringify(actors) !== JSON.stringify(NPC_WALK_SCOPES.weyland.actors))) {
+        throw new Error('Invalid V024 Weyland admission: ' + id);
       }
       const seatScopes = {
         'prop-seat-covenant-bridge': { key: 'bridge-detail-1', rooms: ['bridge'], instances: ['bridge-detail-1', 'bridge-detail-2', 'bridge-detail-3'] },
         'prop-seat-lander': { key: 'landercockpit-f10-0', rooms: ['landercockpit'], instances: ['landercockpit-f10-0'] }
       };
       const seat = seatScopes[id];
-      if (input.instances !== undefined && (!['0.20.0', '0.21.0', '0.22.0', '0.23.0'].includes(raw.release) || !seat || kind !== 'prop'
+      if (input.instances !== undefined && (!['0.20.0', '0.21.0', '0.22.0', '0.23.0', '0.24.0'].includes(raw.release) || !seat || kind !== 'prop'
         || key !== seat.key || state !== 'idle' || path !== ASSET_ROOT_V015 + id + '.png'
         || JSON.stringify(rooms) !== JSON.stringify(seat.rooms)
         || JSON.stringify(input.instances) !== JSON.stringify(seat.instances) || actors !== undefined)) {
         throw new Error('Invalid V020 seat occurrence admission: ' + id);
       }
-      const reviewedSeat = ['0.20.0', '0.21.0', '0.22.0', '0.23.0'].includes(raw.release) && seat && input.instances !== undefined;
+      const reviewedSeat = ['0.20.0', '0.21.0', '0.22.0', '0.23.0', '0.24.0'].includes(raw.release) && seat && input.instances !== undefined;
       if (path.startsWith(ASSET_ROOT_V015) && !reviewedSeat && (kind !== 'human' || !['ricks', 'oram'].includes(key)
         || state !== 'walk' || !frameOwners.has(id)
         || JSON.stringify(rooms) !== JSON.stringify(NPC_WALK_SCOPES[key].rooms)

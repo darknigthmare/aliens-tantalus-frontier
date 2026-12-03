@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.23.0",
+  "release": "0.24.0",
   "sourceModuleVersion": "0.10.0",
   "verified1to1": false,
   "assets": [
@@ -4107,6 +4107,262 @@
       "actors": [
         "tennessee-eva"
       ]
+    },
+    {
+      "id": "weyland-walk-01",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1350374,
+      "sha256": "b27fb515196b9291ed40cf8cecc8e3e1c2da9c10e8177d9692c08225a4e3cbe7",
+      "alphaBounds": [
+        197,
+        16,
+        805,
+        1528
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        479.5,
+        1528
+      ],
+      "logicalHeight": 122.0,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-02",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1341109,
+      "sha256": "d298085f16087b77182b857ece9147bdda19b7e5df1535d38e197615a0cf70b5",
+      "alphaBounds": [
+        221,
+        22,
+        738,
+        1512
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        499.5,
+        1512
+      ],
+      "logicalHeight": 120.22486772486772,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-03",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1287807,
+      "sha256": "9d1a404412fd9b7418ab091214d48aaf5449eb3034b9a927ef9c84295a7104c4",
+      "alphaBounds": [
+        252,
+        20,
+        662,
+        1524
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        497.5,
+        1524
+      ],
+      "logicalHeight": 121.35449735449735,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-04",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1422110,
+      "sha256": "c81699e01374ffa993dfb4ba47b9f1d41114cab888ad4c5ec1a2a81944bec810",
+      "alphaBounds": [
+        138,
+        21,
+        819,
+        1522
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        503.5,
+        1522
+      ],
+      "logicalHeight": 121.11243386243386,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-05",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-05.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1375224,
+      "sha256": "d1939d58c3097439ba44aad77bae6886a52992b53539347d69eb0cee8e4a4301",
+      "alphaBounds": [
+        119,
+        26,
+        840,
+        1512
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        501.5,
+        1512
+      ],
+      "logicalHeight": 119.90211640211639,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-06",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1358035,
+      "sha256": "969e54911c864c3fa2bcaff75256df0d6c22ee4dc031abfbac7090bac895ea84",
+      "alphaBounds": [
+        175,
+        27,
+        772,
+        1513
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        507.5,
+        1513
+      ],
+      "logicalHeight": 119.90211640211639,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-07",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1282411,
+      "sha256": "b2c05a83a1fc6e9d736467f4d6f7d19751fcecc7d79929f8c59729aac2a819ed",
+      "alphaBounds": [
+        233,
+        27,
+        688,
+        1509
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        520.0,
+        1509
+      ],
+      "logicalHeight": 119.57936507936508,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-08",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1361576,
+      "sha256": "12ef699d350f2ff7a36ff9c118bfed9eeec5dbdb3bc150d67c5dbc1f16c01308",
+      "alphaBounds": [
+        186,
+        24,
+        807,
+        1512
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        510.5,
+        1512
+      ],
+      "logicalHeight": 120.06349206349206,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
     }
   ],
   "cycles": [
@@ -4326,6 +4582,27 @@
         "tennessee-eva-walk-06",
         "tennessee-eva-walk-07",
         "tennessee-eva-walk-08"
+      ]
+    },
+    {
+      "id": "weyland-walk",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "weyland-opening"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "weyland-walk-01",
+        "weyland-walk-02",
+        "weyland-walk-03",
+        "weyland-walk-04",
+        "weyland-walk-05",
+        "weyland-walk-06",
+        "weyland-walk-07",
+        "weyland-walk-08"
       ]
     }
   ]

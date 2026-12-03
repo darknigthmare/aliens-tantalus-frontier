@@ -440,10 +440,10 @@ def main():
                   and all(len(cycle["frames"]) == 8 and cycle["rooms"] for cycle in player_cycles),
                   [{"id": cycle["id"], "key": cycle.get("key"), "rooms": cycle.get("rooms")} for cycle in player_cycles])
             npc_cycles = [cycle for cycle in walk_cycles if cycle.get("consumer") == "npc"]
-            check("NPC cycles are restricted to the seven existing unarmed presences",
-                  len(npc_cycles) == 7 and {row["id"] for row in npc_cycles} == {"walter-walk", "upworth-walk", "ricks-walk", "oram-walk", "faris-walk", "karine-walk", "tennessee-eva-walk"}
-                  and all(row["actors"] == [{"walter": "walter-cryo", "upworth": "upworth-comms", "ricks": "ricks-bridge", "oram": "oram-bridge", "faris": "faris-cockpit", "karine": "karine-hold", "tennessee-eva": "tennessee-eva"}[row["key"]]]
-                          and row["rooms"] == [{"walter": "cryo", "upworth": "comms", "ricks": "bridge", "oram": "bridge", "faris": "landercockpit", "karine": "landerhold", "tennessee-eva": "sailaccess"}[row["key"]]] for row in npc_cycles), npc_cycles)
+            check("NPC cycles are restricted to the eight existing unarmed presences",
+                  len(npc_cycles) == 8 and {row["id"] for row in npc_cycles} == {"walter-walk", "upworth-walk", "ricks-walk", "oram-walk", "faris-walk", "karine-walk", "tennessee-eva-walk", "weyland-walk"}
+                  and all(row["actors"] == [{"walter": "walter-cryo", "upworth": "upworth-comms", "ricks": "ricks-bridge", "oram": "oram-bridge", "faris": "faris-cockpit", "karine": "karine-hold", "tennessee-eva": "tennessee-eva", "weyland": "weyland-opening"}[row["key"]]]
+                          and row["rooms"] == [{"walter": "cryo", "upworth": "comms", "ricks": "bridge", "oram": "bridge", "faris": "landercockpit", "karine": "landerhold", "tennessee-eva": "sailaccess", "weyland": "whiteroom"}[row["key"]]] for row in npc_cycles), npc_cycles)
             observe_native_npc(page, next(row for row in npc_cycles if row["key"] == "walter"))
             opening_cycle = next(cycle for cycle in walk_cycles if cycle["key"] == "daniels-work")
             if walk_cycles:
@@ -740,11 +740,11 @@ def main():
                 partial_page.wait_for_function("!!window.__COVENANT_QA__")
                 key = cycle.get("key", "daniels-work")
                 npc = cycle.get("consumer") == "npc"
-                prepared = key in ("daniels", "daniels-eva") or npc and key != "walter"
+                prepared = key in ("daniels", "daniels-eva") or npc and key not in ("walter", "weyland")
                 actor_id = cycle["actors"][0] if npc else None
                 if key in ("daniels-work", "walter"):
                     partial_page.locator("#begin").click()
-                elif key == "david-young":
+                elif key in ("david-young", "weyland"):
                     partial_page.locator("#prologueFront").click()
                 else:
                     # NPC cycles already carry their reviewed room and exact
@@ -753,8 +753,8 @@ def main():
                     room = cycle["rooms"][0] if npc else {"daniels": "landing", "daniels-eva": "sailaccess"}[key]
                     partial_page.evaluate("""room=>{const q=__COVENANT_QA__;
                         q.go(room,true);q.engine.state.weapon=false;q.resume();}""", room)
-                if npc and key in ("ricks", "oram"):
-                    # The native bridge spans beyond the starting viewport.
+                if npc and key in ("ricks", "oram", "weyland"):
+                    # The native bridge and white room span beyond the starting viewport.
                     # Reach the scoped patrol with real camera-follow controls
                     # before measuring its independently blocked PNG cycle.
                     partial_page.keyboard.down("ArrowRight")
@@ -788,7 +788,7 @@ def main():
                       complete_fallback, {"blockedPhase": missing_phase, "expectedPNGFailure": True,
                       "gameplayStateInjected": prepared, "nativeNpcPatrol": npc,
                       "actorId": actor_id, "declaredRooms": cycle["rooms"],
-                      "cameraReachedByKeyboard": npc and key in ("ricks", "oram"), "pageErrors": partial_errors})
+                      "cameraReachedByKeyboard": npc and key in ("ricks", "oram", "weyland"), "pageErrors": partial_errors})
                 receipt["incompleteWalkCycles"].append({"id": cycle["id"], "blockedPhase": missing_phase,
                     "room": before["room"], "actorId": actor_id,
                     "gameplayStateInjected": prepared, "nativeNpcPatrol": npc, "passed": complete_fallback})

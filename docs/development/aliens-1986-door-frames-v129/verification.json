@@ -1,0 +1,335 @@
+{
+  "schema": "aliens1986-door-frame-verification-v129",
+  "status": "scoped-verification-passed-global-freeze-not-claimed",
+  "assetRevision": 127,
+  "presentationExtensionRevision": 129,
+  "assetCount": 172,
+  "newPngs": 0,
+  "copiedPngs": 0,
+  "existingPngsNewlyBound": 1,
+  "nativeLinkFacesBound": 7,
+  "simulationEdits": false,
+  "filmFidelityValidated": false,
+  "completeAnimationCyclesValidated": 0,
+  "completeCampaignValidated": false,
+  "derivedHtmlSha256": "70b6ffe430b00104077d4f7b27c820e38aec2b5528e3ad2bb79d373bde14a31c",
+  "sourceInputs": [
+    {
+      "path": "modules/aliens-1986/v129/raster-door-frames-v129.mjs",
+      "sha256": "e97bdb617624324da50fe32174bfbcc7857efb3e778a03ca1121a63d5b705bff",
+      "bytes": 4392
+    },
+    {
+      "path": "modules/aliens-1986/v129/qa/door-frame-fixtures-v129.mjs",
+      "sha256": "4f6af51be8b4431ef9d6ca223b6c7e411c17a0638265195dbaeff91074ebcc36",
+      "bytes": 4348
+    },
+    {
+      "path": "scripts/verify-aliens1986-door-frames-v129.mjs",
+      "sha256": "a7aeaf1b48ca2772e5dbfd8782bcad0ea8627cbb3f570bafe38a41b0fa2feac2",
+      "bytes": 8706
+    },
+    {
+      "path": "scripts/qa-aliens1986-door-frames-v129.mjs",
+      "sha256": "67fb525e68596f531209581772b25adb4c385b7c63f491aac25df8ea7e12d235",
+      "bytes": 18888
+    },
+    {
+      "path": "scripts/verify-aliens1986-field-equipment-v128.mjs",
+      "sha256": "a390fdc84ae69992c4231190069771fad01ee73d6cede33100292957c32a7d81",
+      "bytes": 11136
+    },
+    {
+      "path": "scripts/qa-aliens1986-field-equipment-v128.mjs",
+      "sha256": "8a7c63fd60a06e1af56e089dd0ef1314075acceb20d4a96dab743ddd39ce7afa",
+      "bytes": 15592
+    }
+  ],
+  "sharedInputsObservedAppliedByRoot": [
+    {
+      "path": "scripts/derive-aliens1986-raster-v116.mjs",
+      "sha256": "176a1aa57ffd7c42eb785afa9ba5f71439704fa2242a806b0c589bdf0bf7cd4d",
+      "bytes": 49944
+    },
+    {
+      "path": "scripts/verify-aliens1986-dlc-integration.mjs",
+      "sha256": "ed7ec07eb8fdf3d0f883cc2f47d4efa215b3cf6fe4d08ecf03e898c43c9133e3",
+      "bytes": 82598
+    },
+    {
+      "path": "scripts/verify-aliens1986-raster-presentation-v116.mjs",
+      "sha256": "3a96d4fef28df334e6681126b5d5161002e6a1a29a98ac871533478015feefed",
+      "bytes": 25054
+    }
+  ],
+  "historicalSourcePreservation": {
+    "v114AppSha256": "a89b5cde04481006c94a5fdaedf9ce7e178109c24a93ccb78b4851a1822350f3",
+    "v114RendererSha256": "eb77ed0054f06889f57e7be41796916994d15d0b0fb978882da01fecb184de8b",
+    "v114GameSha256": "9f1b902e7546dff18867d9b0d1cb638bc9d256863654be5e2e74bc5cb301548d",
+    "derivedAppSha256": "01fbdbce8ce77632286a8feed4387b9df0c2beed6b11df30c817224d4d397897",
+    "applicationUnchangedFromV128": true,
+    "previousPngsAndBiblesEdited": false,
+    "all172PredecessorAssetRecordsPreserved": true,
+    "publicPresentationInputs": 28
+  },
+  "sourceMeasurements": {
+    "image": "assets/dlc/aliens-1986/v115/architecture/door-frame.png",
+    "sha256": "4f2c6b67a752d9828545de69e847b4b1d60786a821bb51228bd89e2a621eecc1",
+    "size": [
+      1024,
+      1536
+    ],
+    "alphaRange": [
+      0,
+      254
+    ],
+    "alpha128Bounds": [
+      130,
+      53,
+      894,
+      1483
+    ],
+    "sourceApertureXYXY": [
+      280,
+      320,
+      744,
+      1440
+    ],
+    "sourceApertureAlphaRange": [
+      0,
+      2
+    ],
+    "sourcePixelsEdited": false,
+    "browserDecodedAndMeasured": true
+  },
+  "nativeGeometry": {
+    "width": 74,
+    "depth": 24,
+    "height": 155,
+    "apertureClipPadding": 1,
+    "isotropic": true,
+    "nativePixelApertureDifference": 0,
+    "clipStackProtectedOnDrawException": true,
+    "drawFailureLatchesOnlyExtraFrameUntilRendererReplacementOrReload": true
+  },
+  "initialConditionsDeclared": [
+    "Prepared inspection player observations are placed on a checked clear floor near each target face, so all seven tested native apertures are fully inside the 1280x720 canvas.",
+    "Actual round-trip starts: Ripley=(750,96); Hicks=(710,120); Hudson=(790,125) in v106-hadley; native hold command.",
+    "Actual journey enemies remain alive at declared clear initial positions warrior-a=(1300,100) and warrior-b=(1300,300); native AI remains active in the actual app.",
+    "Engineering stock fixture uses real collection and brace actions; damaged/breached fixtures declare an enemy placement/trail and then use real timed strikes for every HP/hit/breach ledger.",
+    "No live clock, actor position, resource, HP or passage-state injection into bundled application. Mobile return movement ends on the actually rendered player position; reopening waits for the actual native open label."
+  ],
+  "node": {
+    "command": "node --test scripts/verify-aliens1986-raster-states-v124.mjs scripts/verify-aliens1986-raster-equipment-v125.mjs scripts/verify-aliens1986-raster-costumes-v126.mjs scripts/verify-aliens1986-raster-defeats-v127.mjs scripts/verify-aliens1986-field-equipment-v128.mjs scripts/verify-aliens1986-door-frames-v129.mjs",
+    "tests": 40,
+    "passed": 40,
+    "newV129Tests": 8,
+    "receipt": {
+      "path": "/workspace/work/pass6-aliens/node40-final.log",
+      "sha256": "6134291956dc2c084f2af22fbf652f7764b01d885b48a6d028977f007ddae6e4",
+      "bytes": 5620
+    }
+  },
+  "presentation": {
+    "checks": 357,
+    "passed": 357,
+    "deterministic": true,
+    "exactAppSubstitutionsUnchangedFromV128": true,
+    "v129OnlyAddsInstallerToDerivedRenderer": true,
+    "receipt": {
+      "path": "/workspace/work/pass6-aliens/presentation-final.log",
+      "sha256": "a1da48e73ea77f09ed6b83a6cefe46a64c6bbbad322490dbf6861d535de5d144",
+      "bytes": 394
+    }
+  },
+  "admissionPreflight": {
+    "tests": 3,
+    "passed": 3,
+    "scope": [
+      "28 exact reviewed presentation sources reject byte mutations",
+      "contiguous V123-through-V129 derivative chain rejects older, forged and repeated predecessors",
+      "exact source-only files and nine docs; ungenerated V129 raster tree rejected locally and at public distribution boundary"
+    ],
+    "receipt": {
+      "path": "/workspace/work/pass6-aliens/integration-scoped.log",
+      "sha256": "770b97bfc4e3d1db8eb863751fa4a242aa1f5520806041f1fa3d59fc8d31012d",
+      "bytes": 474
+    }
+  },
+  "browser": {
+    "command": "node scripts/qa-aliens1986-door-frames-v129.mjs /workspace/work/pass6-aliens/browser-frozen",
+    "preparedStateChecks": 56,
+    "nativeJourneys": 5,
+    "preparedModes": [
+      "normal",
+      "unavailable",
+      "dimension-invalid",
+      "canvas-draw-error"
+    ],
+    "nativeModes": [
+      {
+        "width": 1280,
+        "mode": "normal",
+        "inputSurface": "native-keyboard"
+      },
+      {
+        "width": 390,
+        "mode": "normal",
+        "inputSurface": "native-touch-buttons-and-held-pointer"
+      },
+      {
+        "width": 390,
+        "mode": "unavailable",
+        "inputSurface": "native-touch-buttons-and-held-pointer"
+      },
+      {
+        "width": 390,
+        "mode": "dimension-invalid",
+        "inputSurface": "native-touch-buttons-and-held-pointer"
+      },
+      {
+        "width": 390,
+        "mode": "canvas-draw-error",
+        "inputSurface": "native-touch-buttons-and-held-pointer"
+      }
+    ],
+    "nativeJourneyLink": "residential-mess, north Hadley face plus its excluded vertical reverse face",
+    "otherSixFaceCoverage": "Full native renderer with declared inspection state; no physical journey through those six claimed.",
+    "assertions": [
+      "Every prepared render preserves exported simulation state and native actor drawing order.",
+      "All seven target native apertures are fully visible in their declared observation fixtures; every tested passage interior has0 differing pixel channels against inherited baseline.",
+      "Native frame scaling is isotropic; unavailable, wrong-size and Canvas-error cases preserve exact inherited fallback pixels.",
+      "A single extra Canvas image draw exception restores context state and leaves all native actors, signs and controls available.",
+      "Native R closes, E refuses the closed passage, real timed R reopens, native E transfers all three recruited team members, native movement and E return them, same operation chapter.",
+      "Native menu confirmation, checkpoint and actual page reload restore the original location/link checkpoint.",
+      "Mobile uses coarse-pointer context, real native R/E buttons and held touchscreen direction, with native position observation."
+    ],
+    "receipt": {
+      "path": "/workspace/work/pass6-aliens/browser-frozen/door-frames-v129-report.json",
+      "sha256": "6764a53f7494d7b758a67912f2c606e8e9ba74c299536df9641ffb25c888e594",
+      "bytes": 147918
+    }
+  },
+  "legacy": {
+    "directionsV123": {
+      "checks": 33,
+      "passed": 33,
+      "fullAssetCount": 172,
+      "receipt": {
+        "path": "/workspace/work/pass6-aliens/directions-final/directions-v123-report.json",
+        "sha256": "7edfc18d4998e5381beb45a232cb48f719285181d95975c922de89098adba50f",
+        "bytes": 120665
+      }
+    },
+    "equipmentV128": {
+      "preparedStateChecks": 24,
+      "nativeJourneys": 5,
+      "assetRevision": 127,
+      "presentationRevision": 129,
+      "receipt": {
+        "path": "/workspace/work/pass6-aliens/legacy-v128/field-equipment-v128-report.json",
+        "sha256": "cffc7c15fcc518e61731817de783c3d7173c08bee053c63b8d9dc4ded862c436",
+        "bytes": 273024
+      }
+    }
+  },
+  "gallery": {
+    "viewports": [
+      1280,
+      390
+    ],
+    "imagesPerViewport": 1,
+    "linksPerViewport": 5,
+    "overflow": false,
+    "receipt": {
+      "path": "/workspace/work/pass6-aliens/gallery/report.json",
+      "sha256": "91f9f66c8a91fb9647e981b9962726915dfde73587b95102d3b01126c72a7ac8",
+      "bytes": 1866
+    }
+  },
+  "captures": [
+    {
+      "path": "/workspace/work/pass6-aliens/browser-frozen/native-open-1280-normal.png",
+      "sha256": "557dbcec1ce421eea2f7d4badd0f06c2ac894a0a3e670ef418c0e6d29b4db16d",
+      "bytes": 474520,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass6-aliens/browser-frozen/native-opening-1280-normal.png",
+      "sha256": "755908f727c2093514eca616e32e431ecdb746eafbb6d6fe5c1ef207478581f9",
+      "bytes": 478170,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass6-aliens/browser-frozen/native-open-390-normal.png",
+      "sha256": "84fe58e0b673a97520df49a43709cda25513779302be1f4ee1252d61fe7064b4",
+      "bytes": 171012,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass6-aliens/browser-frozen/native-opening-390-normal.png",
+      "sha256": "5eff1f6df4c27bbdec5e4fc07d0f2727916c675e1a7da137faeb45fbbbf7768d",
+      "bytes": 170474,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass6-aliens/browser-frozen/native-open-390-unavailable.png",
+      "sha256": "479e82521bad04a7dc18c4562bb98be103066bc96ea58c2d6dc1eff8fc955926",
+      "bytes": 169332,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass6-aliens/browser-frozen/native-open-390-dimension-invalid.png",
+      "sha256": "b67d2b2ec3a37cc9fbdeb997a06722097055477d500cc45db2ed6b976a2424c2",
+      "bytes": 169349,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass6-aliens/browser-frozen/native-open-390-canvas-draw-error.png",
+      "sha256": "f4db9850a9896530d548639dce010104b30e918c658a9f29a5d7fef45bb62bc2",
+      "bytes": 169356,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass6-aliens/browser-frozen/normal-details.png",
+      "sha256": "15f7ce64937187e11c0514d1c584c6a4c3844a0a09a5d456d6f14be118aa3352",
+      "bytes": 1224203,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass6-aliens/gallery/gallery-1280.png",
+      "sha256": "fe63a2aaf7b900836dda24306e5c7ac398a98fd6591033c54e7a15fe8aa5133c",
+      "bytes": 165066,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass6-aliens/gallery/gallery-390.png",
+      "sha256": "3ed70efffdb66cd12a9888ab0a8eb0aa8a0ee610c851007044db0bb643306043",
+      "bytes": 107756,
+      "imageEdited": false
+    }
+  ],
+  "priorQAReceipts": {
+    "browser-initial.log": "Prepared56 passed; native E was correctly refused after an initially nearby Warrior approached. Initial enemy separation is declared in subsequent interaction fixture, no native threat guard changed.",
+    "browser-second.log": "Prepared56 and three native journeys passed; fixed-duration return key hold failed to produce enough actual movement in one case. Subsequent movement waits for actual drawn position, with no simulation injection.",
+    "browser-third.log": "Prepared56 and five keyboard/viewport journeys passed.",
+    "browser-touch-final.log": "Prepared56 and five journeys, including actual mobile touch input, passed.",
+    "browser-final.log": "Prepared camera positions further verified that all seven passage interiors are fully inside the tested canvas;56+5 passed.",
+    "browser-frozen.log": "Final same coverage, waiting for observed native reopening rather than fixed wall time, passed56+5.",
+    "productModuleManifestAndDeriverChangedAfterCanvasFix": false
+  },
+  "globalChecks": {
+    "status": "pending-root-PASS6-freeze",
+    "globalAliasesClaimedPassed": false,
+    "note": "No global release suite or distribution build is claimed here; final source ancestry remains owned by root."
+  },
+  "limits": [
+    "Declared initial team positions and stock/enemy placement; all door operations, structural damage and reinforcement then use native timed functions.",
+    "Seven north-wall front faces only; vertical/south/internal and damaged frames excluded.",
+    "Source/image geometry and open native aperture verified; no film1:1, chronology or campaign completion claimed.",
+    "Seven of 40 native link faces are bound by this front-facing source; 33 faces and 25 internal door faces are outside this adapter, not a count of 33 or 25 new PNGs to generate.",
+    "Intact source is refused for damaged/reinforced/breached structure. Other orientations and structural variants require their own source/geometry review.",
+    "Original faint alpha and source details remain unchanged. No metric film set blueprint, film-exact texture or 1:1 artwork approval is established.",
+    "Historical generation refusals and quality rejections are preserved; no image generation or retry occurred in this pass."
+  ]
+}

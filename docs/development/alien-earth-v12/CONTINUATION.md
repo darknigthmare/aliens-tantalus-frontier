@@ -146,3 +146,25 @@ Les aperçus exigent le catalogue, leur tenue FX propre, des mains vides et une 
 Validation : **40/40 tests raster** et **7/7 contrôles Chromium sur la route normale du module source** `/modules/alien-earth/v12/index.html`, sans observateur QA ni injection de sauvegarde ou de PNJ. Les vrais menus titre et pause ouvrent Références/Silhouettes ; les deux PNG sont chargés/dessinés, le catalogue n’altère pas la sauvegarde et les quatre cartes desktop/mobile sont inspectées. Une campagne neuve démarre par le menu, puis le clavier déplace le joueur de x120 à **247.48499999999999**. Export natif, vrai rechargement et Continuer conservent R01, le joueur et les objectifs. Les cartes restent dans le panneau à 390 px ; aucune exception JavaScript ni ressource applicative échouée.
 
 Aucun contrôle global, dérivé de distribution, sortie autonome `file://`, trajet hôte ni campagne complète n’est revendiqué. Root possède les gates partagés ; deux chemins exacts sont proposés dans le patch de travail, sans modification de ces gates par ce lot. Les empreintes et le périmètre des reçus sont sous `verification.pass5_20261203` ; les résultats historiques restent identifiés comme tels.
+
+
+## Sixième passe — groupe du Maginot
+
+Trois originaux ImageGen complètent le catalogue : **32 PNG, dont 23 silhouettes humaines ; deux personnages restent sans PNG individuel : petrovich et sullivan**. La photographie FX de l’épisode 5 fournit les hauts de tenue. Les légendes spatiales de la photo Patrick Brown/FX, vérifiées dans le Los Angeles Times et Fangirlish, identifient explicitement Malachite à gauche, Chibuzo au centre et Shmuel à droite. Elles lèvent la réserve de la passe précédente sur les deux positions latérales.
+
+Chibuzo porte la chemise olive, Malachite la veste olive et l’écharpe claire, Shmuel la veste camel et les lunettes relevées. Les poses debout, jambes, chaussures, dos et vues opposées restent adaptés ; les cheveux, petits écussons, bretelles et détails masqués ne sont pas certifiés. Les originaux alpha sont conservés sans retouche. Aucun `exact:true` ni acteur de monde n’est ajouté. Les aperçus exigent le catalogue, la tenue propre et des mains libres ; actions, mauvais costume, chargement absent et dimensions invalides conservent le rendu natif.
+
+La recette ciblée passe **43 tests raster et quatre tests de persistance**, avec les trois tenues propres, deux orientations, 24 exclusions de monde et les replis de chargement, décodage, dimensions et dessin. Le parcours natif source passe **sept contrôles**, avec **six captures desktop/mobile**. Une campagne neuve parcourt réellement x120→243,75 au clavier ; export, recharge de page et Continuer conservent le joueur et les objectifs. Le catalogue laisse le stockage intact. Shmuel reste la voix de la tâche field/console native de R64, sans nouveau corps ; aucun des trois rôles n’a de tâche talk.
+
+Les contrôles courants et limites figurent sous `verification.pass6_20261203`. Aucun build global, trajet hôte, campagne complète ni distribution autonome file:// n’est validé ici. Le manifeste SHA V11 historique reste inchangé ; les 32 empreintes actuelles sont celles du manifeste de production. Les reçus précédents gardent leur portée.
+
+
+## Sixième passe — Petrovich, quatrième original
+
+État courant : **33 PNG, dont 24 silhouettes humaines ; Sullivan seul reste sans PNG individuel**. Le gros plan de la [scène d’ouverture FX](https://www.fxnetworks.com/shows/alien-earth/video-extras/video/689cdaf346e0fb00018e39be) à **260,000 s** porte la bande de poitrine **PETROVITCH** lisible. Ce marquage établit l’identité sans déduction de visage ou d’âge ; le nom de rôle `petrovich` reste celui du catalogue existant. La chemise grège, les poches, la moustache et l’écusson sont documentés par ce plan partiel.
+
+Le sprite demeure un **aperçu de catalogue**, mains libres et tenue propre. Aucun nouveau corps, dialogue ou objectif n’est ajouté au monde. Pose debout, pantalon, chaussures, dos et vue opposée sont adaptés. Couleurs sous l’éclairage du plateau, visage, coupe masquée et glyphes des petits insignes ne sont pas certifiés. Le halo alpha léger de l’original est conservé sans retouche ; aucune fidélité 1:1 n’est revendiquée. Les règles, identifiants et sauvegardes existants sont conservés.
+
+Les anciens **43 tests raster** ont été rejoués sur cet ajout, puis la suite enrichie passe **46/46** ; les **quatre tests de persistance** sont également rejoués. Le parcours natif source passe **sept contrôles et huit captures** pour Chibuzo, Malachite, Shmuel et Petrovich sur desktop et à 390 px : clavier, export, reload/Continuer et catalogue sans mutation du stockage. Les quatre PNG restent exclus des 32 combinaisons ordinaires rôle/chapitre.
+
+Validation courante : `verification.pass6Petrovich_20261203` dans le manifeste. Le reçu antérieur des trois premiers PNG garde sa portée historique. Aucun build global, trajet hôte ou file:// n’est validé ici.

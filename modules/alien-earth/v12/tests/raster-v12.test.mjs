@@ -559,3 +559,114 @@ test('the real Maginot room does not acquire a Clem or Teng actor or change its 
   }
   assert.equal(engine.room.id,'R17');assert.equal(JSON.stringify(engine.state),before);assert.equal(trace.depth(),0);
 });
+
+
+test('Maginot group keeps three own-costume catalogue images, both facings and all native action exclusions',()=>{
+  imageEnvironment('ready');
+  const roles=['chibuzo','malachite','shmuel'];
+  for(const role of roles){
+    const preview=getEarthRasterPreviewPoseV12(role);
+    assert.equal(preview.cataloguePreview,true);assert.equal(preview.referenceCostume,'fx-'+role);
+    assert.match(preview.referenceNote,/Bas de tenue/);assert.match(preview.referenceNote,/adapt/);
+    assert.equal(ASSETS[role+'-idle'].catalogueOnly,true);assert.equal(ASSETS[role+'-idle'].exact,false);
+    assert.equal(ASSETS[role+'-idle'].costumeSource,'fx-episode5');
+    for(const facing of [-1,1]){
+      const trace=canvasTrace();drawReferenceHumanV11(trace.c,120,240,role,{...preview,facing});
+      assert.deepEqual(trace.images().map(call=>call.args[0].id),[role+'-idle']);assert.equal(trace.depth(),0);
+      assert.equal(diagnostic(role+'-idle').lastDraw.facing,facing);
+    }
+    for(let chapter=0;chapter<8;chapter++)assert.equal(selectEarthRasterHumanV12(role,{chapter,weapon:'none'}),null);
+    for(const change of [{moving:true},{acting:true},{crouching:true},{carrying:true},{lowPassage:true},{weapon:'wy-pistol'},
+      {initial:true},{raster:false},{cataloguePreview:false},...roles.filter(other=>other!==role).map(other=>({referenceCostume:'fx-'+other}))]){
+      const pose={...preview,...change},trace=canvasTrace();assert.equal(selectEarthRasterHumanV12(role,pose),null);
+      drawReferenceHumanV11(trace.c,120,240,role,pose);
+      assert.equal(trace.images().filter(call=>roles.some(r=>call.args[0].id===r+'-idle')).length,0);
+      assert.ok(trace.calls.some(call=>call.name==='roundRect'));assert.equal(trace.depth(),0);
+    }
+    preview.referenceCostume='forged';assert.equal(getEarthRasterPreviewPoseV12(role).referenceCostume,'fx-'+role);
+  }
+});
+
+test('each Maginot group PNG independently preserves loading, decode, dimensions and Canvas failure fallback',()=>{
+  for(const mode of ['loading','error','wrong-size','ready']){
+    const env=imageEnvironment(mode);
+    for(const role of ['chibuzo','malachite','shmuel']){
+      const trace=canvasTrace({rejectImage:mode==='ready'});
+      drawReferenceHumanV11(trace.c,120,240,role,getEarthRasterPreviewPoseV12(role));
+      assert.equal(trace.images().length,0);assert.ok(trace.calls.some(call=>call.name==='roundRect'));
+      assert.equal(trace.depth(),0);assert.equal(diagnostic(role+'-idle').draws,0);
+      assert.equal(diagnostic(role+'-idle').status,mode==='loading'?'loading':'error');
+      if(mode==='ready')assert.equal(diagnostic(role+'-idle').error,'image-draw-failed');
+    }
+    assert.equal(env.images.length,3,'Only each requested role owns its loader/failure.');
+  }
+});
+
+test('Maginot group catalogue admission leaves native room actors, Shmuel field voice, console and saves unchanged',()=>{
+  imageEnvironment('ready');const roles=['chibuzo','malachite','shmuel'];
+  const beforeData=JSON.stringify(EARTH_DATA.rooms);
+  for(const roomId of ['R17','R64']){
+    const state=newState();state.chapter=4;state.room=roomId;state.visited=[roomId];
+    state.completed=EARTH_DATA.chapters.slice(0,4).flatMap(chapter=>chapter.goals);
+    if(roomId==='R64')state.player.x=EARTH_DATA.rooms.find(room=>room.id===roomId).task.x-130;
+    const engine=new EarthEngine(state),trace=canvasTrace(),before=JSON.stringify(engine.state);
+    const renderer=rendererFor(trace),props=[],prop=renderer.prop;
+    renderer.prop=function(body,context){props.push({...body});return prop.call(this,body,context);};
+    renderer.draw(engine,0);
+    assert.equal(trace.images().filter(call=>roles.some(role=>call.args[0].id===role+'-idle')).length,0);
+    assert.equal(JSON.stringify(engine.state),before);assert.equal(trace.depth(),0);
+    if(roomId==='R64'){
+      assert.equal(engine.room.task.kind,'field');assert.equal(engine.room.task.speaker,'Shmuel');
+      assert.ok(props.some(prop=>prop.type==='console'&&prop.x===engine.room.task.x-48&&prop.w===96&&prop.h===85));
+    }
+  }
+  for(const role of roles)assert.equal(EARTH_DATA.rooms.filter(room=>room.task?.kind==='talk'&&EARTH_DATA.speakerRoles[room.task.speaker]===role).length,0);
+  assert.equal(JSON.stringify(EARTH_DATA.rooms),beforeData);
+});
+
+test('Petrovich has only his own unarmed reference costume in the catalogue, with both facings and native action exclusions',()=>{
+  imageEnvironment('ready');const role='petrovich',preview=getEarthRasterPreviewPoseV12(role);
+  assert.equal(preview.cataloguePreview,true);assert.equal(preview.referenceCostume,'fx-petrovich');
+  assert.match(preview.referenceNote,/PETROVITCH/);assert.match(preview.referenceNote,/Bas de tenue/);assert.match(preview.referenceNote,/adapt/);
+  assert.equal(ASSETS['petrovich-idle'].catalogueOnly,true);assert.equal(ASSETS['petrovich-idle'].exact,false);
+  assert.equal(ASSETS['petrovich-idle'].costumeSource,'fx-opening-scene');
+  for(const facing of [-1,1]){
+    const trace=canvasTrace();drawReferenceHumanV11(trace.c,120,240,role,{...preview,facing});
+    assert.deepEqual(trace.images().map(call=>call.args[0].id),['petrovich-idle']);assert.equal(trace.depth(),0);
+    assert.equal(diagnostic('petrovich-idle').lastDraw.facing,facing);
+  }
+  for(let chapter=0;chapter<8;chapter++)assert.equal(selectEarthRasterHumanV12(role,{chapter,weapon:'none'}),null);
+  for(const change of [{moving:true},{acting:true},{crouching:true},{carrying:true},{lowPassage:true},{weapon:'wy-pistol'},
+    {initial:true},{raster:false},{cataloguePreview:false},...['chibuzo','malachite','shmuel','clem','teng','morrow'].map(other=>({referenceCostume:'fx-'+other}))]){
+    const pose={...preview,...change},trace=canvasTrace();assert.equal(selectEarthRasterHumanV12(role,pose),null);
+    drawReferenceHumanV11(trace.c,120,240,role,pose);assert.equal(trace.images().length,0);
+    assert.ok(trace.calls.some(call=>call.name==='roundRect'));assert.equal(trace.depth(),0);
+  }
+  preview.referenceCostume='forged';assert.equal(getEarthRasterPreviewPoseV12(role).referenceCostume,'fx-petrovich');
+});
+
+test('Petrovich independently keeps loading, decode, dimensions and Canvas failure fallbacks',()=>{
+  for(const mode of ['loading','error','wrong-size','ready']){
+    const env=imageEnvironment(mode),trace=canvasTrace({rejectImage:mode==='ready'});
+    drawReferenceHumanV11(trace.c,120,240,'petrovich',getEarthRasterPreviewPoseV12('petrovich'));
+    assert.equal(trace.images().length,0);assert.ok(trace.calls.some(call=>call.name==='roundRect'));
+    assert.equal(trace.depth(),0);assert.equal(diagnostic('petrovich-idle').draws,0);
+    assert.equal(diagnostic('petrovich-idle').status,mode==='loading'?'loading':'error');
+    if(mode==='ready')assert.equal(diagnostic('petrovich-idle').error,'image-draw-failed');
+    assert.equal(env.images.length,1);
+  }
+});
+
+test('Petrovich catalogue artwork leaves real Maginot room content, player and save untouched',()=>{
+  imageEnvironment('ready');const beforeData=JSON.stringify(EARTH_DATA.rooms);
+  for(const roomId of ['R17','R65']){
+    const state=newState();state.chapter=4;state.room=roomId;state.visited=[roomId];
+    state.completed=EARTH_DATA.chapters.slice(0,4).flatMap(chapter=>chapter.goals);
+    const engine=new EarthEngine(state),trace=canvasTrace(),before=JSON.stringify(engine.state);
+    rendererFor(trace).draw(engine,0);
+    assert.equal(trace.images().filter(call=>call.args[0].id==='petrovich-idle').length,0);
+    assert.equal(JSON.stringify(engine.state),before);assert.equal(trace.depth(),0);
+  }
+  assert.equal(EARTH_DATA.rooms.filter(room=>EARTH_DATA.speakerRoles[room.task?.speaker]==='petrovich').length,0);
+  assert.equal(JSON.stringify(EARTH_DATA.rooms),beforeData);
+});

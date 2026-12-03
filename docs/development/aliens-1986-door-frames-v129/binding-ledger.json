@@ -1,0 +1,81 @@
+{
+  "schema": "aliens1986-door-frame-binding-ledger-v129",
+  "source": {
+    "id": "door-frame",
+    "path": "assets/dlc/aliens-1986/v115/architecture/door-frame.png",
+    "sha256": "4f2c6b67a752d9828545de69e847b4b1d60786a821bb51228bd89e2a621eecc1",
+    "bytes": 1995294,
+    "width": 1024,
+    "height": 1536,
+    "bbox": [
+      130,
+      53,
+      894,
+      1483
+    ],
+    "pivot": [
+      512,
+      1483
+    ],
+    "sourceBytesPreserved": true,
+    "filmFidelityValidated": false
+  },
+  "consumers": [
+    {
+      "roomId": "v106-hadley",
+      "exitId": "hadley-to-mess"
+    },
+    {
+      "roomId": "v106-medlab",
+      "exitId": "medlab-to-service"
+    },
+    {
+      "roomId": "v106-medlab",
+      "exitId": "medlab-to-conduit"
+    },
+    {
+      "roomId": "v107-operations",
+      "exitId": "ops-to-service"
+    },
+    {
+      "roomId": "v107-operations",
+      "exitId": "ops-to-optics"
+    },
+    {
+      "roomId": "v107-service",
+      "exitId": "service-to-reserve"
+    },
+    {
+      "roomId": "v109-reserve",
+      "exitId": "reserve-to-service"
+    }
+  ],
+  "guards": [
+    "exact current session/world room",
+    "exact canonical hatchBox including all fields",
+    "native source north/front orientation, explicit seven IDs",
+    "exact engineering link object, HP100,brace0,not breached",
+    "link-open and opening arguments match actual native contact/action state",
+    "correct decoded original image dimensions"
+  ],
+  "render": "Wrap existing rasterHatchSurfaceV116, invoke inherited surface once and preserve its return value; draw intact frame outside the clipped native aperture, before unchanged signs/props/actors.",
+  "simulationEdits": false,
+  "pendingOrFailedImage": "No additional frame draw; inherited surface remains exact.",
+  "exclusions": [
+    "all other rooms/exits",
+    "vertical reverse faces",
+    "south faces",
+    "internal doors",
+    "damaged/reinforced/breached structure"
+  ],
+  "verification": {
+    "status": "scoped-passed",
+    "preparedChecks": 56,
+    "nativeJourneys": 5,
+    "nativeTouchMobile": true,
+    "aperturePixelsUnchanged": true,
+    "htmlSha256": "70b6ffe430b00104077d4f7b27c820e38aec2b5528e3ad2bb79d373bde14a31c",
+    "receipt": "verification.json"
+  },
+  "drawException": "Single save/try/finally/restore around only extra frame draw; failure latched per renderer, inherited return and later native drawing remain intact."
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "aliens1986-presentation-bindings-v129",
+  "version": 129,
+  "presentationVersion": 129,
+  "assetRevision": 127,
+  "counts": {
+    "base": 172,
+    "added": 0,
+    "total": 172,
+    "existingAssetsBound": 1,
+    "nativeLinkFacesBound": 7
+  },
+  "filmFidelityValidated": false,
+  "newAssets": [],
+  "usedAssets": [
+    {
+      "id": "door-frame",
+      "path": "assets/dlc/aliens-1986/v115/architecture/door-frame.png",
+      "sha256": "4f2c6b67a752d9828545de69e847b4b1d60786a821bb51228bd89e2a621eecc1",
+      "bytes": 1995294,
+      "width": 1024,
+      "height": 1536,
+      "bbox": [
+        130,
+        53,
+        894,
+        1483
+      ],
+      "pivot": [
+        512,
+        1483
+      ],
+      "sourceBytesPreserved": true,
+      "filmFidelityValidated": false
+    }
+  ],
+  "consumers": [
+    {
+      "roomId": "v106-hadley",
+      "exitId": "hadley-to-mess"
+    },
+    {
+      "roomId": "v106-medlab",
+      "exitId": "medlab-to-service"
+    },
+    {
+      "roomId": "v106-medlab",
+      "exitId": "medlab-to-conduit"
+    },
+    {
+      "roomId": "v107-operations",
+      "exitId": "ops-to-service"
+    },
+    {
+      "roomId": "v107-operations",
+      "exitId": "ops-to-optics"
+    },
+    {
+      "roomId": "v107-service",
+      "exitId": "service-to-reserve"
+    },
+    {
+      "roomId": "v109-reserve",
+      "exitId": "reserve-to-service"
+    }
+  ],
+  "sourceAperture": {
+    "rectXYXY": [
+      280,
+      320,
+      744,
+      1440
+    ],
+    "measuredAlphaRange": [
+      0,
+      2
+    ],
+    "measurement": "read-only alpha channel of original PNG, no pixel editing"
+  },
+  "simulationEdits": false,
+  "generatedImages": 0
+}

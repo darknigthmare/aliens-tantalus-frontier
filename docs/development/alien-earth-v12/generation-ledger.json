@@ -362,6 +362,62 @@
       "nativeBytesPreserved": true,
       "sha256": "388e2ef0222e863adc3532f49699987366417855b30b35bc590674986be29203",
       "screenExact": false
+    },
+    {
+      "id": "chibuzo-idle",
+      "date": "2026-12-03",
+      "pass": "Pass6 after73aab333",
+      "prompt": "Create one new isolated full-body still game character sprite based on the FIRST reference, an official FX episode-five production photograph from Alien: Earth. Depict only CHIBUZO, the adult woman at the CENTRE in the green work shirt whose chest name tape identifies her. Do not depict either of the two men. Preserve her facial features, dark hair swept back with a rounded crown, small stud earrings, olive-green collared work shirt, buttoned flap chest pockets, name tape and blue-bordered orange/yellow Maginot upper-arm badge visible in the photograph. The SECOND reference (Morrow full-body game sprite) supplies only rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow its male identity, beard or pale-grey costume. Convert the seated pose to a relaxed upright idle with both hands empty and arms by her sides. The photograph does not show the lower body: continue conservatively with plain olive work trousers and dark work shoes as explicit adaptations of unseen clothing. Do not invent armour, weapons, bags, tools, jewellery beyond the visible small earrings, extra badges or new readable lettering. Keep both feet and all of the head fully inside a portrait frame with comfortable margins, one ground baseline, readable anatomy and restrained semi-realistic painted game shading. True transparent background; no scene, table, bottles, furniture, shadow or glow. This is a game adaptation of a partial reference, not a photograph or a certified exact full-costume reproduction.",
+      "refs": [
+        "fx-episode5-group.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "22e39e311a8c4f9bf15416d529ec0aa11887871e4f5b00e8c44ad12c8930fe47",
+      "screenExact": false
+    },
+    {
+      "id": "malachite-idle",
+      "date": "2026-12-03",
+      "pass": "Pass6 after73aab333",
+      "prompt": "Create one new isolated full-body still game character sprite based on the FIRST reference, the official FX episode-five production photograph from Alien: Earth. Depict only MALACHITE, the young adult man seated on the LEFT in the olive jacket and loose light scarf. Published captions of this Patrick Brown/FX photograph explicitly identify the left-to-right order as Malachite, Chibuzo, Shmuel. Do not depict the woman or the older man. Preserve his short tousled dark-brown fringe, youthful clean-shaven face, olive work jacket with shoulder tabs, large open collar, ribbed cuffs, visible patch details, light khaki inner work shirt and the soft loosely wrapped light beige scarf at his neck. The SECOND reference (Morrow full-body game sprite) supplies only rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow its identity or pale shirt. Convert the seated pose to a relaxed upright idle with arms down and both hands empty, without the fork, bottle, cup or table. The lower body is unseen: plain olive work trousers and dark work shoes are explicit conservative adaptations. No weapon, tools, bag, extra emblems, armour or new readable lettering. Entire head and both feet visible with comfortable portrait margins, one ground baseline and believable anatomy. Restrained semi-realistic painted game shading. True transparent background, no environment, no shadow or glow. This is a game adaptation of a partial official photograph, not a certified exact full-costume reproduction.",
+      "refs": [
+        "fx-episode5-group.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "e8eead391ce1962ee694d4ef06ca2165b640ac471c861baca3badc3a496795ce",
+      "screenExact": false
+    },
+    {
+      "id": "shmuel-idle",
+      "date": "2026-12-03",
+      "pass": "Pass6 after73aab333",
+      "prompt": "Create one new isolated full-body still game character sprite based on the FIRST reference, the official FX episode-five production photograph from Alien: Earth. Depict only SHMUEL, the older man seated on the RIGHT in the camel-brown utility jacket with protective goggles on his forehead. Published captions of this Patrick Brown/FX photograph explicitly identify the left-to-right order as Malachite, Chibuzo, Shmuel. Do not depict the younger man or woman. Preserve his short greying hair, short grey beard and moustache, weathered face, rounded dark industrial goggles resting above his forehead with their strap, camel-brown utility jacket with large upper-arm pocket and blue-bordered orange/yellow Maginot badge, blue-grey inner shirt, dark suspenders visible near the open jacket and olive fingerless work gloves. Keep details restrained where occluded. The SECOND reference (Morrow full-body game sprite) supplies only rendering style, adult scale, quiet three-quarter right-facing stance and framing; do not borrow its face or pale shirt. Convert the seated pose to a calm upright idle with both hands empty and arms down, without bottle, cup or table. The photograph does not show the full lower body: plain dark olive work trousers and dark work boots are explicit adaptations of unseen clothing. No weapon, bag, tools, extra emblems, armour or new readable lettering. Whole head, goggles and both feet inside a portrait frame with comfortable margins, one ground baseline and believable anatomy. Restrained semi-realistic painted game shading. True transparent background, no scene, shadow or glow. This is a game adaptation of a partial official photograph, not a certified exact full-costume reproduction.",
+      "refs": [
+        "fx-episode5-group.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "63abaa9e5091c844e3f9964f0aa5abbeaa390a68cbb0da222fa21450c5f81cb6",
+      "screenExact": false
+    },
+    {
+      "id": "petrovich-idle",
+      "date": "2026-12-03",
+      "pass": "Pass6 Petrovich after32-PNG handoff",
+      "prompt": "Create ONE full-body standing character sprite for an existing 2D game catalogue: Petrovitch, the USCSS Maginot engineer from Alien: Earth, shown in a neutral unarmed idle pose, turned three-quarters toward the RIGHT. Image 1 is the PRIMARY identity and upper-costume reference: the official FX scene has the readable PETROVITCH chest name tape. Use this man’s visible dark brown medium-length hair, brown moustache and light stubble, facial proportions, and worn pale grey-beige utility shirt. Keep the open collar with white undershirt, two flap chest pockets, black PETROVITCH lettering above the character’s right chest pocket as visible on the reference, a small dark green wing-shaped patch above the opposite pocket, and the muted orange/yellow/blue Maginot upper-arm badge. Do not copy the seated posture, table, background or other people. Image 2 is ONLY the established Morrow GAME ART STYLE and framing reference: match its detailed hand-painted 2D realistic game illustration, restrained shading, muted industrial palette, three-quarter angle, anatomically natural proportions and full-body head-to-boots framing. Do not copy Morrow’s face, hair or identity. Standing posture and the lower body are explicitly an ADAPTATION because the primary frame does not show them: use plain dark charcoal work trousers and simple worn dark grey lace-up work boots consistent with the existing catalogue. Hands relaxed down at the sides, empty and visible, no gun, knife, helmet or extra equipment. Entire head, both hands and both complete boot soles must fit inside the canvas with a small clear margin. Use a portrait 2:3 canvas, ideally 1024 by 1536. Fully TRANSPARENT alpha background: no floor, shadow plane, glow, halo, fog, vignette or painted backdrop. A single isolated person only. No UI, captions, title or text except the small in-universe PETROVITCH name tape and tiny costume badge marks.",
+      "refs": [
+        "fx-opening-frame-260.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "5efa2057d774c84507888906fe5d23bc760afadabddcc1cefbffb476fadc09a4",
+      "screenExact": false
     }
   ]
 }

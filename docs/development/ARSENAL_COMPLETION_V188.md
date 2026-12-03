@@ -946,3 +946,18 @@ Les 283 entrées conservent donc **178 plaques natives et 105 silhouettes
 Canvas provisoires**. L’entrée `weapon-195-sevastopol-pump-shotgun` reste
 ouverte et aucune fidélité 1:1 n’est certifiée. Les références et le reçu du
 refus sont conservés séparément dans les preuves de travail.
+
+### Sixième passe — réessai explicitement demandé
+
+Le 3 décembre 2026, la demande du propriétaire de réessayer les refus entraîne
+un unique nouvel appel pour l’entrée 195. Le prompt original, le même outil
+ImageGen et les trois références du créateur restent identiques : aucune
+reformulation ni autre voie de génération n’est utilisée. L’outil refuse de
+nouveau la sortie avec `moderation_blocked` (HTTP 400, catégorie `illicit`).
+Ce résultat décrit le filtre et ne constitue pas un jugement sur les références.
+
+Aucun PNG n’est produit ; aucun profil, résolveur, paramètre ou rechargement
+n’est modifié. Les compteurs restent **178 plaques natives et 105 silhouettes
+Canvas provisoires**. L’entrée 195 reste ouverte. Le reçu distinct est conservé
+dans `work/pass6-arsenal/retry-receipt.json` ; aucun autre essai ni changement
+d’outil n’est engagé pour contourner ce refus.

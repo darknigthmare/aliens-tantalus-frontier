@@ -6,7 +6,7 @@ Profils humains et créatures natifs, lieux, props et placements, équipements, 
 
 ## État de production
 
-**279 fiches**, **94 PNG runtime**, **8 illustrations de production**, **181 fiches sans image du sujet**, **180 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **97 PNG runtime**, **8 illustrations de production**, **178 fiches sans image du sujet**, **177 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
 Définition, génération, intégration et validations restent distinctes. Les illustrations de production servent à la bible ; leur présence ne modifie pas l’intégration en jeu. Aucun statut de fidélité 1:1 n’est certifié.
 
@@ -15,7 +15,7 @@ Définition, génération, intégration et validations restent distinctes. Les i
 | Personnages et créatures | 45 | 28 | 1 | 1 | 16 | 16 |
 | Lieux | 52 | 0 | 3 | 2 | 50 | 49 |
 | Armes et équipements | 27 | 15 | 0 | 0 | 12 | 12 |
-| Props et mobilier | 112 | 47 | 1 | 1 | 64 | 64 |
+| Props et mobilier | 112 | 50 | 1 | 1 | 61 | 61 |
 | Véhicules | 5 | 0 | 1 | 1 | 4 | 4 |
 | Vaisseaux | 5 | 0 | 1 | 1 | 4 | 4 |
 | Terrains et matériaux | 31 | 0 | 1 | 1 | 30 | 30 |
@@ -6302,7 +6302,7 @@ Structure porteuse avec base et passage visibles. 6 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Habillage statique du décor gantry dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -6310,17 +6310,16 @@ Structure porteuse avec base et passage visibles. 6 placement(s) de base.
 
 **Localisation :** Garage des prospecteurs ; Magasin de fret ; Processeur six ; Monte-charge du processeur ; Hangar scientifique ; Atelier de manutention
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-110,"right":123,"top":-237,"bottom":0,"width":233,"height":237,"centerX":6.5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-gantry](../assets/prop-gantry.png) — 1244 × 1264, pose static, ancre 621.5/1114
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -9050,7 +9049,7 @@ Machine rotative dans son volume industriel. 3 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Habillage statique du décor turbine dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -9058,17 +9057,16 @@ Machine rotative dans son volume industriel. 3 placement(s) de base.
 
 **Localisation :** Processeur six
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[{"id":"processor6-cover1","room":"processor6","footprint":{"w":260,"d":0.16}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-112,"right":112,"top":-173,"bottom":-1,"width":224,"height":172,"centerX":0,"mountHeight":1},"physicalFootprints":[{"id":"processor6-cover1","room":"processor6","footprint":{"w":260,"d":0.16}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-turbine](../assets/prop-turbine.png) — 1431 × 1099, pose static, ancre 716/1002
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -9094,7 +9092,7 @@ Commande montée sur son réseau de fluides. 4 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Habillage statique du décor valve dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -9102,17 +9100,16 @@ Commande montée sur son réseau de fluides. 4 placement(s) de base.
 
 **Localisation :** Station de pompage ; Processeur six ; Dérivation des eaux grises
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-120,"right":98,"top":-131,"bottom":0,"width":218,"height":131,"centerX":-11,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-valve](../assets/prop-valve.png) — 1617 × 973, pose static, ancre 784/882
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**

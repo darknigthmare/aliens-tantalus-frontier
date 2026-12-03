@@ -1,3 +1,4 @@
+import { getPlayerCostumeBackV185 } from './player-costume-parts-v185.js';
 import { getPlayerCostumeBackV184 } from './player-costume-parts-v184.js';
 import { getPlayerCostumeBackV183 } from './player-costume-parts-v183.js';
 import { getPlayerCostumeWaistPouchV181 } from './player-costume-parts-v181.js';
@@ -222,7 +223,7 @@ export function resolvePlayerModularRigV126({bodyRig,appearance,images}={}) {
   const layers=[];
   const waistPouch=getPlayerCostumeWaistPouchV181(slots.back,bodyRig.facing);
   if(slots.back && !waistPouch) {
-    const colonialBack=getPlayerCostumeBackV184(slots.back)||getPlayerCostumeBackV183(slots.back)||getPlayerColonialBackV129(slots.back,bodyRig.facing);
+    const colonialBack=getPlayerCostumeBackV185(slots.back)||getPlayerCostumeBackV184(slots.back)||getPlayerCostumeBackV183(slots.back)||getPlayerColonialBackV129(slots.back,bodyRig.facing);
     const p=colonialBack?.part || PLAYER_MODULAR_RIG_PARTS_V126.back[slots.back];
     const anchor=point(sourceShoulders.near.x-8,sourceShoulders.near.y-12);
     layers.push(layer('back','back',slots.back,colonialBack?.asset || HEAD_BACK,

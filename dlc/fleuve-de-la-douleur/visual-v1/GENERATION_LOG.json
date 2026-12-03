@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "94 PNG runtime : les 91 antérieurs sont conservés, puis trois nouveaux originaux ImageGen non retouchés couvrent grille de ventilation, panneau fermé et caisse de fret. Neuf consommateurs décoratifs sont admis ; neuf caisses physiques et tous les objectifs restent natifs. Texte W-Y décoratif conservé au-dessus du PNG ; SERVICE physique natif inchangé. Aucune animation complète ni fidélité film/roman 1:1 certifiée. La génération adulte refusée le 2 décembre reste un échec historique sans nouvelle tentative.",
+  "coverage": "97 PNG runtime : les94 antérieurs sont conservés, puis trois nouveaux originaux ImageGen non retouchés couvrent portique de service, conduite avec vanne et turbine statique. Douze consommateurs décoratifs sont admis ; la turbine physique et tous les objectifs restent natifs. Aucune animation complète ni fidélité film/roman1:1 certifiée. Les refus historiques du service restent des tentatives sans PNG, sans nouvel essai.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -2429,6 +2429,207 @@
           "Ratio complet et enveloppe native conservés ; détails et correspondance filmique non certifiés."
         ]
       }
+    },
+    {
+      "id": "prop-gantry",
+      "file": "assets/prop-gantry.png",
+      "sourceFilename": "exec-51244bf9-3c75-4c37-bf95-62acf42443c1.png",
+      "sha256": "e9e566d645762045c662f89c24f46728ad359013a4507eaf03985730fae09e53",
+      "bytes": 429204,
+      "pixels": {
+        "width": 1244,
+        "height": 1264
+      },
+      "bounds": {
+        "x": 143,
+        "y": 149,
+        "w": 957,
+        "h": 965
+      },
+      "anchor": {
+        "x": 621.5,
+        "y": 1114
+      },
+      "height": 237,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create ONE complete isolated 2D game prop sprite. The FIRST supplied image is the authoritative silhouette, proportions, near-front view and component layout of this exact original game prop. The SECOND supplies ONLY detailed weathered olive-grey painted-steel materials, restrained palette and realistic painted game style, never its console shape or controls. Preserve the native reference geometry closely. Near-orthographic frontal view matching the first reference, neutral soft top-left light. Entire object with generous transparent padding, TRUE transparent RGBA background, no room, wall, floor, cast shadow, atmosphere, text, logo, watermark, frame, extra objects, people or sprite sheet. This is a presentation adaptation of an original game design, not a certified film prop. Render the EMPTY SERVICE GANTRY, overall visible width:height233:237. Exactly TWO straight thin vertical steel posts support ONE straight rectangular top beam. Entire interior gap must remain open and transparent. From the middle underside of the beam hang ONE thin vertical cable and ONE small angular open hook at approximately half frame height, matching the first reference. Keep both post bottoms, the entire beam, cable and hook inside the image. Keep the beam and posts slim as drawn; no diagonal braces, platform, base crossbar, wheels, added machinery, cargo, control box, chains, sign or bolts that change the silhouette. Use subtle small surface wear and manufacturing seams only.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-console.png",
+          "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "baselineCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+          "kind": "gantry",
+          "roomId": "garage",
+          "propId": "garage-set-3",
+          "phase": 0,
+          "sha256": "da220be88e43111614e3cc8ecb6ea4bdcdc4f8d7273db2fd777107d28f50b028",
+          "method": "Separate real Canvas rendering before PNG binding, with complete silhouette inside the reference frame; no live simulation mutation."
+        }
+      ],
+      "batch": "props-pass6-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "exact": false,
+        "note": "Habillage statique du décor gantry dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Portique entier avec vide ajouré, câble et crochet ; conduite coudée avec volant à quatre branches ; turbine statique à douze pales.",
+          "Ratios sources complets et enveloppes natives conservés ; très faibles pixels périphériques natifs intacts.",
+          "Matériaux et détails interprétés, aucune fidélité filmique1:1 certifiée."
+        ]
+      }
+    },
+    {
+      "id": "prop-valve",
+      "file": "assets/prop-valve.png",
+      "sourceFilename": "exec-dce4b4c0-53f4-4d8d-a067-119a35b508c7.png",
+      "sha256": "74e6cda8ecb7038d5486cab16789c6ff4b16bc8613644d4a79f8ceeb82a30110",
+      "bytes": 695750,
+      "pixels": {
+        "width": 1617,
+        "height": 973
+      },
+      "bounds": {
+        "x": 181,
+        "y": 103,
+        "w": 1206,
+        "h": 779
+      },
+      "anchor": {
+        "x": 784.0,
+        "y": 882
+      },
+      "height": 131,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create ONE complete isolated 2D game prop sprite. The FIRST supplied image is the authoritative silhouette, proportions, near-front view and component layout of this exact original game prop. The SECOND supplies ONLY detailed weathered olive-grey painted-steel materials, restrained palette and realistic painted game style, never its console shape or controls. Preserve the native reference geometry closely. Near-orthographic frontal view matching the first reference, neutral soft top-left light. Entire object with generous transparent padding, TRUE transparent RGBA background, no room, wall, floor, cast shadow, atmosphere, text, logo, watermark, frame, extra objects, people or sprite sheet. This is a presentation adaptation of an original game design, not a certified film prop. Render the COMPLETE SERVICE PIPE AND HANDWHEEL, overall visible width:height218:131. One long horizontal dark olive steel pipe runs across the upper half, then makes one90degree elbow down at the RIGHT end to the bottom. Four pale metal mounting straps spaced along the horizontal pipe as in the source; middle straps can be obscured by the wheel. Centered in front of the horizontal pipe is one round muted brass handwheel with exactly FOUR straight radial spokes forming a plus sign, a small central hub and no numbers or instruments. The circular wheel is approximately one quarter of the total width. Maintain the long tube, right elbow, full vertical tail and all ends; no wall plate, left downpipe, extra tubes, dials, levers, connectors, valves or text. Keep the original overall silhouette and component positions.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-console.png",
+          "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "baselineCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+          "kind": "valve",
+          "roomId": "pump",
+          "propId": "pump-set-2",
+          "phase": 0,
+          "sha256": "f834197562edd8b5bda9a8b033677a1cc4056dee748ae5dd7771d647518e7b1b",
+          "method": "Separate real Canvas rendering before PNG binding, with complete silhouette inside the reference frame; no live simulation mutation."
+        }
+      ],
+      "batch": "props-pass6-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "exact": false,
+        "note": "Habillage statique du décor valve dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Portique entier avec vide ajouré, câble et crochet ; conduite coudée avec volant à quatre branches ; turbine statique à douze pales.",
+          "Ratios sources complets et enveloppes natives conservés ; très faibles pixels périphériques natifs intacts.",
+          "Matériaux et détails interprétés, aucune fidélité filmique1:1 certifiée."
+        ]
+      }
+    },
+    {
+      "id": "prop-turbine",
+      "file": "assets/prop-turbine.png",
+      "sourceFilename": "exec-bf279b31-547a-4a56-bb93-7a4213cd5634.png",
+      "sha256": "462ae598e9913d461102d55ccfb61cef0fa248afc59dd54655376cb38acac24c",
+      "bytes": 1963977,
+      "pixels": {
+        "width": 1431,
+        "height": 1099
+      },
+      "bounds": {
+        "x": 128,
+        "y": 99,
+        "w": 1176,
+        "h": 903
+      },
+      "anchor": {
+        "x": 716.0,
+        "y": 1002
+      },
+      "height": 172,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create ONE complete isolated 2D game prop sprite. The FIRST supplied image is the authoritative silhouette, proportions, near-front view and component layout of this exact original game prop. The SECOND supplies ONLY detailed weathered olive-grey painted-steel materials, restrained palette and realistic painted game style, never its console shape or controls. Preserve the native reference geometry closely. Near-orthographic frontal view matching the first reference, neutral soft top-left light. Entire object with generous transparent padding, TRUE transparent RGBA background, no room, wall, floor, cast shadow, atmosphere, text, logo, watermark, frame, extra objects, people or sprite sheet. This is a presentation adaptation of an original game design, not a certified film prop. Render the STATIC INDUSTRIAL TURBINE FRONT, overall visible width:height224:172. A wide squat rectangular dark olive steel housing contains ONE large circular rotor centered slightly above the housing mid-height, as in the source. Inside the circular recess preserve exactly TWELVE fixed curved dark blades in a radial ring and ONE small round olive hub in the center. Complete square housing, all corners and bottom must be inside the image; no legs, ground, base, extra pipes, cables, lights, controls, screen, gauges or labels. This native turbine is a static front illustration: no motion blur, spin lines or changing operational lights. Follow the first reference geometry; detailed panel seams and subtle wear may refine only the materials.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-console.png",
+          "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "baselineCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+          "kind": "turbine",
+          "roomId": "processor6",
+          "propId": "processor6-set-0",
+          "phase": 0,
+          "sha256": "4bc95fafcb63f01c61323375a96ea16623182a5c58201d3696f7222a0710a5c7",
+          "method": "Separate real Canvas rendering before PNG binding, with complete silhouette inside the reference frame; no live simulation mutation."
+        }
+      ],
+      "batch": "props-pass6-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "exact": false,
+        "note": "Habillage statique du décor turbine dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Portique entier avec vide ajouré, câble et crochet ; conduite coudée avec volant à quatre branches ; turbine statique à douze pales.",
+          "Ratios sources complets et enveloppes natives conservés ; très faibles pixels périphériques natifs intacts.",
+          "Matériaux et détails interprétés, aucune fidélité filmique1:1 certifiée."
+        ]
+      }
     }
   ],
   "notSelected": [
@@ -2617,6 +2818,58 @@
           "Original project props; no exact film/roman correspondence certified.",
           "Nine physical crate variants remain native, no physical-art closure claimed.",
           "Source DLC route only; no global build, full campaign, terminal suite or remote CI result claimed."
+        ]
+      }
+    },
+    {
+      "id": "props-pass6-20261203",
+      "sourceCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+      "assets": 3,
+      "newOriginals": 3,
+      "eligibleDecorativeInstances": 12,
+      "protectedPhysicalInstances": 1,
+      "generatedPngBytes": 3088931,
+      "pixelEditing": "none",
+      "exact": false,
+      "scope": "gantry6,valve4,turbine2; one physical turbine, portals/objectives/interactive valve bodies stay native.",
+      "rejectedCandidatesReview": "Historical quality/transparency drafts were already superseded by admitted final medical/locker/plant/cabinet PNGs. The M41A draft had a subsequent service refusal; no retry made. No service-refused adult/flame/pulse generation retried; only adult has a documented moderation_blocked status.",
+      "validation": {
+        "nodeCommand": "node --test scripts/verify-river-of-pain-sprites.mjs",
+        "nodePassed": 38,
+        "admittedDecorativeLayoutCount": 45,
+        "allDecorativeMapInstancesComparedToNative": 182,
+        "allPhysicalMapInstancesComparedToNative": 31,
+        "browserCommand": "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/verify-river-of-pain-sprites-browser.py --root <checkout> --output <external-evidence> --executable /usr/bin/chromium --dlc-only",
+        "browserPassed": 310,
+        "browserVersion": "154.0.8037.57",
+        "captures": 30,
+        "observedDecorativeRendererIds": [
+          "garage-set-3",
+          "stores-set-3",
+          "processor6-set-3",
+          "lift-set-2",
+          "hangar-set-2",
+          "workshop-set-8",
+          "pump-set-2",
+          "pump-set-4",
+          "processor6-set-1",
+          "drain-set-6",
+          "processor6-set-0",
+          "processor6-set-2"
+        ],
+        "protectedPhysicalPlacementIds": [
+          "processor6-cover1"
+        ],
+        "nativeInteraction": "Real E opens the existing pressure board. Three native toggle buttons followed by APPLIQUER LE RÉGLAGE earn chapter index2 objective pressure (objective1→2). Actual page reload preserves full observed player and pressure board switches[false,true,true],load2/capacity2,solvedtrue,attempts1. Earlier rescue_kit is disclosed initial progression.",
+        "nativeCollision": "D input meets the unchanged physical processor6-cover1 footprint; W(depth) then D walks around it. startX900,blocked945.8333,detour1420.8333/z0.25.",
+        "fixtureDisclosure": "Ten declared native room/kind imports plus collision and pressure approaches. Processor6 uses its actual chapter index2/Brackett. No live simulation assignment, chapter earning or continuous traversal claimed.",
+        "visualReview": "Three1440x1000 and three390x844 family captures, plus native pressure board, inspected. Body proportions and transparency intact; native foreground equipment can partly obscure the portique posts and pipe tail. Renderer-consumer counts do not imply simultaneous full silhouettes.",
+        "priorAssets": "All94 previous manifest rows and PNG bytes unchanged;222 recovered source files separately verified.",
+        "limits": [
+          "Source DLC route only; no global or built distribution check claimed.",
+          "Service workers blocked; offline cache not tested.",
+          "One physical turbine remains entirely native.",
+          "No whole campaign or film/roman1:1 certification."
         ]
       }
     }

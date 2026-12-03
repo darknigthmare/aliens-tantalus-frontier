@@ -47,7 +47,9 @@ import { publicCostumePathAdmissionV181, verifyPublicCostumeAdmissionsV181 } fro
 import { publicCostumePathAdmissionV182, verifyPublicCostumeAdmissionsV182 } from './public-costume-admissions-v182.mjs';
 import { publicCostumePathAdmissionV183, verifyPublicCostumeAdmissionsV183 } from './public-costume-admissions-v183.mjs';
 import { publicCostumePathAdmissionV184, verifyPublicCostumeAdmissionsV184 } from './public-costume-admissions-v184.mjs';
+import { publicCostumePathAdmissionV185, verifyPublicCostumeAdmissionsV185 } from './public-costume-admissions-v185.mjs';
 import { publicVoyageArtPathAdmissionV190, verifyPublicVoyageArtV190 } from './public-voyage-art-v190.mjs';
+import { publicVoyageCanopyPathAdmissionV191, verifyPublicVoyageCanopyV191 } from './public-voyage-canopy-v191.mjs';
 import { publicStoryDossierArtPathAdmissionV188, verifyPublicStoryDossierArtV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189, verifyPublicStoryDossierArtV189 } from './public-story-dossier-art-v189.mjs';
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
@@ -73,15 +75,22 @@ const SCRIPT_FILES = new Set([
   'qa-costume-parts-v183.py',
   'verify-bibles-continuation-pass4-20261203.mjs',
   'public-costume-admissions-v184.mjs',
+  'public-costume-admissions-v185.mjs',
+  'verify-costume-parts-v185.mjs',
+  'qa-costume-parts-v185.py',
   'verify-costume-parts-v184.mjs',
   'qa-costume-parts-v184.py',
   'verify-bibles-continuation-pass5-20261203.mjs',
+  'verify-bibles-continuation-pass6-20261203.mjs',
   'verify-reload-ci-coverage-pass5.py',
   'verify-reload-ci-parallel-pass5.mjs',
   'ci-workflow-fixtures-pass5.mjs',
   'public-voyage-art-v190.mjs',
   'verify-voyage-art-v190.mjs',
   'qa-voyage-art-v190.py',
+  'public-voyage-canopy-v191.mjs',
+  'verify-voyage-canopy-v191.mjs',
+  'qa-voyage-canopy-v191.py',
   'public-costume-admissions-v182.mjs',
   'verify-costume-parts-v182.mjs',
   'qa-costume-parts-v182.py',
@@ -1347,7 +1356,10 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
     || path === 'docs/development/QZ17_DOSSIER_ILLUSTRATIONS_V189_20261202.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS4_20261203.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS5_20261203.json'
+    || path === 'docs/development/BIBLES_CONTINUATION_PASS6_20261203.json'
+    || path === 'docs/development/VOYAGE_CANOPY_V191_PASS6_20261203.json'
     || path === 'docs/development/COSTUMES_V184.json'
+    || path === 'docs/development/COSTUMES_V185.json'
     || path === 'docs/development/VOYAGE_ART_V190_PASS5_20261203.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS3_20261202.json') return !directory && !built;
   const dossierArtAdmissionV189 = publicStoryDossierArtPathAdmissionV189(path, { directory });
@@ -1447,10 +1459,14 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (arbiterAdmissionV190 !== null) return arbiterAdmissionV190;
   const costumeAdmissionV183 = publicCostumePathAdmissionV183(path, { directory });
   if (costumeAdmissionV183 !== null) return costumeAdmissionV183;
+  const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(path, { directory });
+  if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
   const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(path, { directory });
   if (voyageArtAdmissionV190 !== null) return voyageArtAdmissionV190;
   const costumeAdmissionV184 = publicCostumePathAdmissionV184(path, { directory });
   if (costumeAdmissionV184 !== null) return costumeAdmissionV184;
+  const costumeAdmissionV185 = publicCostumePathAdmissionV185(path, { directory, built });
+  if (costumeAdmissionV185 !== null) return costumeAdmissionV185;
   const costumeAdmissionV182 = publicCostumePathAdmissionV182(path, { directory });
   if (costumeAdmissionV182 !== null) return costumeAdmissionV182;
   const costumeAdmissionV181 = publicCostumePathAdmissionV181(path, { directory });
@@ -1521,6 +1537,12 @@ const BIBLES_SOURCE_METADATA_PASS5_20261203 = new Map([
   ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '1c84d255c3e7278b2a2d9f6b875147c32f529e2ea88305a1d0e86dc352955aad'],
 ]);
 
+const BIBLES_SOURCE_METADATA_PASS6_20261203 = new Map([
+  ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "2c1c3cc6b3a9e3cc9d6dbc9f1f53f8f9e1fb6eb32dc509404ce19de31d984be9"],
+  ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "1b9a5792cb64b2762633abca0c8f25654314b446c9080eac52943e7d9e79c3b1"],
+  ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "1f90764dd5acd2244cc35dc4e7446f36e47466d1b64ad4910034833bdbdc86db"],
+]);
+
 export async function verifyPublicReleaseV86(root = process.cwd(), { built = basename(resolve(root)) === 'dist' } = {}) {
   const validation = validateContent();
   assert.equal(validation.ok, true, `Gameplay registry invalid: ${validation.failures.join(', ')}`);
@@ -1578,7 +1600,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
         assert.equal(digest, AI_TOOLS_FILE_SHA256_V188.get(path), `Unreviewed AI tooling bytes: ${path}`);
         continue;
       }
-      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
+      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
       if (!built && reviewedBibleMetadata) {
         const digest = createHash('sha256').update(await readFile(join(directory, entry.name))).digest('hex');
         assert.equal(digest, reviewedBibleMetadata, 'Changed bible generation provenance: ' + path);
@@ -1618,7 +1640,9 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicCostumeAdmissionsV182(root, { strict: true });
   await verifyPublicCostumeAdmissionsV183(root, { strict: true });
   await verifyPublicCostumeAdmissionsV184(root, { strict: true });
+  await verifyPublicCostumeAdmissionsV185(root, { strict: true });
   await verifyPublicVoyageArtV190(root, { strict: true });
+  await verifyPublicVoyageCanopyV191(root, { strict: true });
   await verifyPublicStoryDossierArtV188(root);
   await verifyPublicStoryDossierArtV189(root);
   await verifyCampaignArtAdmissionsV180(root);

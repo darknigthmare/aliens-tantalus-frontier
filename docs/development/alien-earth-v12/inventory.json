@@ -16,7 +16,7 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 29
+    "generatedImages": 33
   },
   "chapters": [
     {
@@ -12679,6 +12679,146 @@
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
       "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "chibuzo-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png",
+      "bytes": 1561785,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "22e39e311a8c4f9bf15416d529ec0aa11887871e4f5b00e8c44ad12c8930fe47",
+      "gitBlobSha": "7f4256827e26c2947d8b4dffef000c553cff069a",
+      "label": "Chibuzo — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-group"
+      ],
+      "sourceClass": "official-episode5-still-with-published-spatial-caption",
+      "alpha128XYWH": [
+        288,
+        17,
+        429,
+        1505
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+    },
+    {
+      "id": "malachite-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/malachite-idle.png",
+      "bytes": 1555072,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "e8eead391ce1962ee694d4ef06ca2165b640ac471c861baca3badc3a496795ce",
+      "gitBlobSha": "dfdf002625ae62a23ff50bad515a86b46cf43857",
+      "label": "Malachite — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-group"
+      ],
+      "sourceClass": "official-episode5-still-with-published-spatial-caption",
+      "alpha128XYWH": [
+        261,
+        15,
+        435,
+        1508
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+    },
+    {
+      "id": "shmuel-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png",
+      "bytes": 1617404,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "63abaa9e5091c844e3f9964f0aa5abbeaa390a68cbb0da222fa21450c5f81cb6",
+      "gitBlobSha": "7cbd25fd4422b88dd41e267887e4099086d3600c",
+      "label": "Shmuel — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-group"
+      ],
+      "sourceClass": "official-episode5-still-with-published-spatial-caption",
+      "alpha128XYWH": [
+        257,
+        11,
+        465,
+        1515
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+    },
+    {
+      "id": "petrovich-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png",
+      "bytes": 1690958,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "5efa2057d774c84507888906fe5d23bc760afadabddcc1cefbffb476fadc09a4",
+      "gitBlobSha": "c43d6f70e2e79e86c5c1f89a4cd04c2a6bce5b1a",
+      "label": "Petrovich — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-petrovitch-opening"
+      ],
+      "sourceClass": "official-fx-opening-frame-with-readable-character-name-tape",
+      "alpha128XYWH": [
+        268,
+        16,
+        446,
+        1512
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Official FX opening frame at 260.000 s identifies PETROVITCH by readable chest tape, not actor resemblance. Only seated head and upper costume documented. Standing pose, trousers, footwear, rear, reverse profile and occluded tailoring adapted. Face, hair, insignia glyphs and colours under scene lighting not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-opening-scene",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds.",
+      "alphaRange": [
+        0,
+        254
+      ]
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -13031,10 +13171,6 @@
   ],
   "remaining": {
     "humansWithoutIndividualPNG": [
-      "chibuzo",
-      "shmuel",
-      "malachite",
-      "petrovich",
       "sullivan"
     ],
     "creatureProfilesWithoutNewPNG": [
@@ -13063,7 +13199,11 @@
       "zaveri-idle",
       "rahim-idle",
       "clem-idle",
-      "teng-idle"
+      "teng-idle",
+      "chibuzo-idle",
+      "malachite-idle",
+      "shmuel-idle",
+      "petrovich-idle"
     ],
     "roomMetricBlueprints": "not obtained",
     "completeRoomRasterBackgrounds": 0,

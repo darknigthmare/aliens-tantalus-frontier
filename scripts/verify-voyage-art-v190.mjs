@@ -8,6 +8,7 @@ import { VOYAGE_ART_V190 as art, voyageArtImageV190 as imageFor, resetVoyageArtF
 import { VOYAGE_CINEMATICS_V188 as sequences, VOYAGE_CINEMATIC_SLOTS_V188 as slots,
   drawVoyageShotV188 as draw, voyageCinematicSourcesV188 as eager } from '../src/voyage-cinematics-v188.js';
 import { CinematicPlayerV188, cinematicDurationV188 } from '../src/story-cinematics-v188.js';
+import { VOYAGE_CANOPY_V191 } from '../src/voyage-canopy-art-v191.js';
 
 const hash = data => createHash('sha256').update(data).digest('hex');
 function surface({ failDraw = false } = {}) {
@@ -124,7 +125,7 @@ test('the real cinematic player relays its constructor and a late old decode can
     createElement(tag) { return { tag, children: [], setAttribute() {}, append(...nodes) { this.children.push(...nodes); }, remove() { this.removed = true; }, getContext() { return s.ctx; } }; } };
   const player = new CinematicPlayerV188({ document, now: () => now, requestFrame: cb => frames.push(cb), ImageCtor: mock.ImageCtor });
   const first = player.play('cin-voyage-full'); assert.deepEqual(mock.requests, ['/assets/openai/hub/rooms/command-cryo.png']);
-  now = 7100; frames.shift()(); assert.deepEqual(mock.requests, ['/assets/openai/hub/rooms/command-cryo.png', art.base.path]);
+  now = 7100; frames.shift()(); assert.deepEqual(mock.requests, ['/assets/openai/hub/rooms/command-cryo.png', art.base.path, VOYAGE_CANOPY_V191.path]);
   const oldFrame = frames.shift(), oldImage = mock.objects.find(x => x.source === art.base.path);
   player.stop('skipped'); assert.equal(await first, 'skipped');
   const replacement = player.play('cin-voyage-short'); assert.ok(mock.requests.includes(art.ship.path));

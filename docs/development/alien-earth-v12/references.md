@@ -87,3 +87,19 @@ Les trois sources s’arrêtent avant les pieds. Les bas de vêtements, chaussur
 - Teng : [même galerie FX](https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one), Mr Teng à gauche face à Morrow. Fichier de travail `fx-e05-teng-morrow.png` (octets JPEG natifs), SHA-256 `e7d9c8318836d714db24fb07df2fc2824e63956b5286e062582e966cfc52e2a5`. Crâne chauve, col brun et veste marine partielle sont visibles.
 
 Les fichiers source 3000×2000 sont conservés intacts en travail, hors distribution. Morrow raster sert seulement de style, pas de preuve des costumes. Aucune vue complète du bas, du dos ou du profil opposé n’est acquise. Le devant et les poches de Teng, les jambes et chaussures des deux personnages sont adaptés ; les écussons et visages ne sont pas certifiés 1:1. L’image de groupe séparée Malachite/Chibuzo/Shmuel n’est pas utilisée pour attribuer un costume individuel à Clem ou Teng.
+
+
+## Sixième passe — attribution spatiale du groupe FX
+
+La [galerie FX](https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one) fournit la photographie originale du groupe. Les légendes publiées de la même photo attribuée à Patrick Brown/FX donnent les positions : Malachite à gauche, Chibuzo au centre, Shmuel à droite. Le [Los Angeles Times](https://www.latimes.com/entertainment-arts/awards/story/2026-06-02/alien-earth-fx-episode-5-in-space-no-one-noah-hawley-babou-ceesay) corrobore cette attribution ; [Fangirlish](https://fangirlish.com/2025/09/02/alien-earth-season-1-episode-5-review-in-space-no-one/) reprend également cette attribution spatiale de la légende de presse FX. Fandomwire est un relais non vérifié indépendamment et n’est pas retenu pour cette attribution. Cette information résout la réserve précédente, sans identification depuis le visage ou l’âge seuls.
+
+Seuls visage et haut de tenue assis sont documentés. Les bas de tenue, poses debout et sens opposés restent adaptés ; aucune certification 1:1. Les photographies de référence ne sont pas redistribuées.
+
+
+## Sixième passe — identité directe de Petrovich
+
+La [scène d’ouverture publiée par FX](https://www.fxnetworks.com/shows/alien-earth/video-extras/video/689cdaf346e0fb00018e39be), à **260,000 s**, montre le marquage de poitrine PETROVITCH lisible. Le [podcast officiel FX E05](https://www.fxnetworks.com/shows/alien-earth/podcast/episode-5) confirme le nom du rôle et Enzo Cilenti. La paire de noms parlés à 294,730–296,280 s reste insuffisante à elle seule ; cette admission repose sur le marquage visuel individuel du plan de 260 s.
+
+Vidéo source publique, flux vidéo copié/remuxé : SHA-256 `e2a39aa6d3f22e03b5b4301e7f3ebd6b51f5bcd09dfce30f233ae13f210d5a2a`, 134959872 octets. Frame native 1920 × 1080 : SHA-256 `02259f724a3cc14b23844ea299fa8fe92e8c87b3332d8d79341d3161a36430ef`, 1263744 octets. Extraction d’une frame native seulement, sans recadrage, redimensionnement, recolorisation ni génération. Sources conservées hors dépôt et non redistribuées. Morrow ne fournit que le style du catalogue ; sa tête et son identité ne sont pas réemployées.
+
+Le plan ne documente que le haut de tenue assis. Pose debout et bas de tenue sont adaptés. Les plans complémentaires 255, 264 et 298 s ne fournissent pas de bas de tenue individuellement attribué à Petrovich. Sullivan reste sans référence visuelle primaire individuelle admise : la légende secondaire The Direct et la paire de noms parlés ne suffisent pas.

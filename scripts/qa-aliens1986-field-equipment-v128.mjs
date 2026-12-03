@@ -10,7 +10,7 @@ import * as O from '../modules/aliens-1986/v114/src/operation-v114.mjs';
 const root=resolve(import.meta.dirname,'..'),output=resolve(process.argv[2]||'/workspace/work/pass5-aliens/browser');
 let pw;try{pw=await import('playwright');}catch{pw=createRequire(join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'qa-field-v128.cjs'))('playwright');}
 const derived=await renderAliens1986RasterV116({root}),registry=parseAliens1986RegistryV116(derived.html).registry,fixtures=fieldEquipmentFixturesV128();
-assert.equal(derived.presentationExtensionRevision,128);assert.equal(derived.assetRevision,127);assert.equal(derived.assets.length,172);await mkdir(output,{recursive:true});
+assert.ok(derived.presentationExtensionRevision>=128,'Field equipment pilot requires preserving V128 hooks');assert.equal(derived.assetRevision,127);assert.equal(derived.assets.length,172);await mkdir(output,{recursive:true});
 const html=`<!doctype html><meta charset="utf-8"><style>body{margin:12px;background:#10252b;color:#dfead7;font:14px system-ui}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}article{min-width:0;background:#1a3037;padding:8px}canvas{width:100%;height:auto}h2{font-size:14px}</style><h1>Aliens1986 — V128, objets de terrain</h1><p>Positions et blessures initiales déclarées, stock ramassé et soin démarré par les fonctions natives. Aucun événement de campagne ajouté.</p><main></main><script type="module">
 import {Renderer} from '/derived/preview/renderer.mjs';import {Renderer as Baseline} from '/baseline/preview/renderer.mjs';import * as O from '/derived/src/operation-v114.mjs';
 const cases=[],input=await(await fetch('/fixture-data')).json(),original=CanvasRenderingContext2D.prototype.drawImage;

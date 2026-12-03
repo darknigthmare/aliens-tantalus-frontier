@@ -17,7 +17,8 @@ export const COVENANT_ASSETS_V017 = 'assets/openai/sprites/alien-covenant-v017';
 export const COVENANT_ASSETS_V021 = 'assets/openai/sprites/alien-covenant-v021';
 export const COVENANT_ASSETS_V022 = 'assets/openai/sprites/alien-covenant-v022';
 export const COVENANT_ASSETS_V023 = 'assets/openai/sprites/alien-covenant-v023';
-export const COVENANT_ASSET_ROOTS = Object.freeze([COVENANT_ASSETS_V011, COVENANT_ASSETS_V012, COVENANT_ASSETS_V013, COVENANT_ASSETS_V014, COVENANT_ASSETS_V015, COVENANT_ASSETS_V016, COVENANT_ASSETS_V017, COVENANT_ASSETS_V021, COVENANT_ASSETS_V022, COVENANT_ASSETS_V023]);
+export const COVENANT_ASSETS_V024 = 'assets/openai/sprites/alien-covenant-v024';
+export const COVENANT_ASSET_ROOTS = Object.freeze([COVENANT_ASSETS_V011, COVENANT_ASSETS_V012, COVENANT_ASSETS_V013, COVENANT_ASSETS_V014, COVENANT_ASSETS_V015, COVENANT_ASSETS_V016, COVENANT_ASSETS_V017, COVENANT_ASSETS_V021, COVENANT_ASSETS_V022, COVENANT_ASSETS_V023, COVENANT_ASSETS_V024]);
 // Historical export names remain stable. V019 promotes sixteen walk frames;
 // V020 admits two seat originals at four native decorative occurrences.
 // Other V015 furniture remains source-only.
@@ -45,6 +46,8 @@ const REVIEWED_COVENANT_PROVENANCE_SHA256_V014 = '1fd31f3a6473e95fddb9e3e4dfc41a
 export const COVENANT_PROVENANCE_V016 = COVENANT_ASSETS_V016 + '/manifest.json';
 export const COVENANT_PROVENANCE_V017 = COVENANT_ASSETS_V017 + '/manifest.json';
 const REVIEWED_COVENANT_SOURCE_METADATA = new Map([
+  ['docs/covenant/BIBLE_COVENANT_V024.json', 'dde542db5d79ba6df2c38a1d242d680e8c8a778fc92f2c146c7c7c8f1bfa9099'],
+  ['assets/openai/sprites/alien-covenant-v024/manifest.json', 'a55170b44d5b117a1da3f777da3d7203344b39c50df6740fe933b200796ec743'],
   ['docs/covenant/BIBLE_COVENANT_V023.json', '5a643b0c4d2cc8a0a0698ad799070d4a04d66de0bf0e19efe00819d3a690941e'],
   ['assets/openai/sprites/alien-covenant-v023/manifest.json', '3a3208bf8e62121ecd6de9d2dc578eb37ab704ccc9f1897d613f5c62717fe3cf'],
   ['docs/covenant/BIBLE_COVENANT_V022.json', '2c0add1ee755e9d307ddb0839b2f0639897ca92b3b6108de89c0bff7b4c27a49'],

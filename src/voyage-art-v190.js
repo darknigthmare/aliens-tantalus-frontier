@@ -1,5 +1,6 @@
 // V190: presentation of existing voyage shots. No trip, actor or clock writes.
 // Sources are requested only when the corresponding native shot is drawn.
+import { resetVoyageCanopyFailuresV191 } from './voyage-canopy-art-v191.js';
 export const VOYAGE_ART_V190 = Object.freeze({
   ship: Object.freeze({ id: 'tantalus-reused', path: '/assets/openai/ui/title/v79/orbitals/orbitals-01-tantalus-transport.png',
     width: 1600, height: 900, crop: Object.freeze([92, 219, 1411, 411]), mirror: true }),
@@ -36,6 +37,7 @@ export function voyageArtImageV190(images, scene, ImageCtor = globalThis.Image) 
 /** A new native play may retry failed sources, without eagerly requesting any. */
 export function resetVoyageArtFailuresV190(images) {
   if (!images || typeof images !== 'object') return;
+  resetVoyageCanopyFailuresV191(images);
   for (const asset of Object.values(VOYAGE_ART_V190)) {
     const image = images[asset.path];
     if (Object.hasOwn(images, asset.path) && (image === null || image?.complete && !ready(image, asset))) delete images[asset.path];

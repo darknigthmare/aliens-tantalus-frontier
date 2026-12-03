@@ -2646,6 +2646,93 @@
         "status": "project-reference-adaptation",
         "note": "Habillage statique du décor crate dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Plaque vierge ; légende W-Y peinte séparément par le texte natif. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
       }
+    },
+    {
+      "id": "prop-gantry",
+      "file": "assets/prop-gantry.png",
+      "bounds": {
+        "x": 143,
+        "y": 149,
+        "w": 957,
+        "h": 965
+      },
+      "anchor": {
+        "x": 621.5,
+        "y": 1114
+      },
+      "sha256": "e9e566d645762045c662f89c24f46728ad359013a4507eaf03985730fae09e53",
+      "height": 237,
+      "category": "prop",
+      "targetIds": [
+        "gantry"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "exact": false,
+        "note": "Habillage statique du décor gantry dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-valve",
+      "file": "assets/prop-valve.png",
+      "bounds": {
+        "x": 181,
+        "y": 103,
+        "w": 1206,
+        "h": 779
+      },
+      "anchor": {
+        "x": 784.0,
+        "y": 882
+      },
+      "sha256": "74e6cda8ecb7038d5486cab16789c6ff4b16bc8613644d4a79f8ceeb82a30110",
+      "height": 131,
+      "category": "prop",
+      "targetIds": [
+        "valve"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "exact": false,
+        "note": "Habillage statique du décor valve dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-turbine",
+      "file": "assets/prop-turbine.png",
+      "bounds": {
+        "x": 128,
+        "y": 99,
+        "w": 1176,
+        "h": 903
+      },
+      "anchor": {
+        "x": 716.0,
+        "y": 1002
+      },
+      "sha256": "462ae598e9913d461102d55ccfb61cef0fa248afc59dd54655376cb38acac24c",
+      "height": 172,
+      "category": "prop",
+      "targetIds": [
+        "turbine"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "exact": false,
+        "note": "Habillage statique du décor turbine dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée."
+      }
     }
   ]
 }

@@ -4,6 +4,46 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## Lot 10 — portique, conduite avec vanne et turbine
+
+Trois nouveaux originaux ImageGen, soit **3 088 931 octets**, portent le
+registre à **97 PNG runtime**. Chaque référence de géométrie est un rendu
+Canvas complet d’un vrai objet du modèle v0.9, avant raccordement du PNG.
+La console précédente fournit uniquement les matériaux et la palette. Les
+sorties sont conservées byte-identiques, sans retouche, recadrage ou conversion.
+
+Les **douze consommateurs décoratifs** couvrent six portiques, quatre conduites
+avec vanne et deux turbines. La turbine dotée d’une emprise physique conserve
+son dessin natif intégral. Les vannes d’objectif et leurs tableaux de pression,
+les passages et les autres objets interactifs gardent leurs propres dessins,
+libellés, signaux et règles. Ces trois corps décoratifs sont statiques dans le
+modèle : le rotor de cette turbine n’est pas le ventilateur animé.
+
+Les enveloppes issues des vrais appels Canvas mesurent 233 × 237 pour le
+portique, 218 × 131 pour la conduite et 224 × 172 pour la turbine. Les PNG
+entiers gardent leur ratio, leur transparence et leur ancre basse ; ils sont
+contenus dans ces enveloppes sans étirement. Les proportions générées, détails
+et matériaux restent des adaptations du projet, **exact: false** ; aucune
+fidélité film/roman 1:1 n’est certifiée. Une image absente ou invalide laisse
+le rendu natif complet. La bible suit **178 sujets sans image dédiée** et
+**177 fiches sans aucune image**, avec ses huit illustrations inchangées.
+
+L’historique des candidats rejetés a été relu : les écarts de qualité ou
+transparence des accessoires médicaux, du casier, de la plante et du panneau
+incendie avaient déjà été remplacés par leurs versions admises. Le M41A avait
+un premier écart de silhouette, puis une correction refusée par le service.
+Aucun de ces refus de service, ni la tentative adulte explicitement bloquée
+par modération, n’a été relancé dans ce lot.
+
+La recette passe **38 tests Node** et **310 contrôles Chromium**, avec
+les **97 PNG décodés**, **30 captures** et aucune erreur JavaScript, HTTP
+ou réseau. Ses limites figurent dans le registre de génération. Les départs
+importés sont déclarés ; ils ne constituent pas une traversée continue de la
+colonie. Les consommateurs sont relevés dans les véritables frames du jeu,
+avec captures desktop et mobile, collision et contournement par les commandes
+natives, manipulation du tableau de pression sur E et boutons, puis recharge
+de page. Le cache hors ligne et une campagne complète restent hors du parcours.
+
 ## Lot 9 — grille, panneau et caisse de fret
 
 Trois nouveaux originaux ImageGen, soit **4 649 920 octets**, portent le

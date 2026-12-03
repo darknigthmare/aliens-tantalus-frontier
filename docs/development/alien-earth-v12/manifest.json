@@ -4,9 +4,9 @@
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
   "date": "2026-12-03",
-  "status": "pass5-native-source-catalogue-scoped-validation-passed",
-  "completedImages": 29,
-  "generatedBytesTotal": 44613900,
+  "status": "pass6-petrovich-source-catalogue-scoped-validation-passed",
+  "completedImages": 33,
+  "generatedBytesTotal": 51039119,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -1239,6 +1239,146 @@
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
       "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "chibuzo-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png",
+      "bytes": 1561785,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "22e39e311a8c4f9bf15416d529ec0aa11887871e4f5b00e8c44ad12c8930fe47",
+      "gitBlobSha": "7f4256827e26c2947d8b4dffef000c553cff069a",
+      "label": "Chibuzo — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-group"
+      ],
+      "sourceClass": "official-episode5-still-with-published-spatial-caption",
+      "alpha128XYWH": [
+        288,
+        17,
+        429,
+        1505
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+    },
+    {
+      "id": "malachite-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/malachite-idle.png",
+      "bytes": 1555072,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "e8eead391ce1962ee694d4ef06ca2165b640ac471c861baca3badc3a496795ce",
+      "gitBlobSha": "dfdf002625ae62a23ff50bad515a86b46cf43857",
+      "label": "Malachite — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-group"
+      ],
+      "sourceClass": "official-episode5-still-with-published-spatial-caption",
+      "alpha128XYWH": [
+        261,
+        15,
+        435,
+        1508
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+    },
+    {
+      "id": "shmuel-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png",
+      "bytes": 1617404,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "63abaa9e5091c844e3f9964f0aa5abbeaa390a68cbb0da222fa21450c5f81cb6",
+      "gitBlobSha": "7cbd25fd4422b88dd41e267887e4099086d3600c",
+      "label": "Shmuel — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-group"
+      ],
+      "sourceClass": "official-episode5-still-with-published-spatial-caption",
+      "alpha128XYWH": [
+        257,
+        11,
+        465,
+        1515
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+    },
+    {
+      "id": "petrovich-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png",
+      "bytes": 1690958,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "5efa2057d774c84507888906fe5d23bc760afadabddcc1cefbffb476fadc09a4",
+      "gitBlobSha": "c43d6f70e2e79e86c5c1f89a4cd04c2a6bce5b1a",
+      "label": "Petrovich — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-petrovitch-opening"
+      ],
+      "sourceClass": "official-fx-opening-frame-with-readable-character-name-tape",
+      "alpha128XYWH": [
+        268,
+        16,
+        446,
+        1512
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Official FX opening frame at 260.000 s identifies PETROVITCH by readable chest tape, not actor resemblance. Only seated head and upper costume documented. Standing pose, trousers, footwear, rear, reverse profile and occluded tailoring adapted. Face, hair, insignia glyphs and colours under scene lighting not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-opening-scene",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds.",
+      "alphaRange": [
+        0,
+        254
+      ]
     }
   ],
   "references": [
@@ -1499,6 +1639,46 @@
       "referenceImageRedistributed": false,
       "fullBodyReferenceAvailable": false,
       "identityBasis": "Official FX gallery explicitly identifies seated Mr Teng facing Morrow on the luminous table. Original image inspected: Teng on left and Morrow on right; not inferred from filename or secondary caption."
+    },
+    {
+      "id": "fx-pass6-group",
+      "label": "Official FX seated Maginot group; published FX photo captions identify left-to-right Malachite, Chibuzo, Shmuel.",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one",
+      "local": "fx-episode5-group.png",
+      "kind": "official-episode5-still",
+      "sourceImageSha256": "cfeb9c3522cf225eea030e42f364f77c9babcf725ba5e67136bbe043395a4bcb",
+      "sourceImageBytes": 984919,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "captionCorroboration": [
+        "https://www.latimes.com/entertainment-arts/awards/story/2026-06-02/alien-earth-fx-episode-5-in-space-no-one-noah-hawley-babou-ceesay",
+        "https://fangirlish.com/2025/09/02/alien-earth-season-1-episode-5-review-in-space-no-one/"
+      ],
+      "identityBasis": "Official FX image inspected; explicit left-to-right spatial captions independently checked in Los Angeles Times and Fangirlish, crediting Patrick Brown/FX. Fandomwire is an unverified relay and is not retained as independent attribution."
+    },
+    {
+      "id": "fx-pass6-petrovitch-opening",
+      "label": "Official FX opening scene at 260.000 s: readable PETROVITCH chest name tape.",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/video-extras/video/689cdaf346e0fb00018e39be",
+      "local": "fx-opening-frame-260.png",
+      "kind": "official-fx-video-native-frame",
+      "sourceImageSha256": "02259f724a3cc14b23844ea299fa8fe92e8c87b3332d8d79341d3161a36430ef",
+      "sourceImageBytes": 1263744,
+      "sourceVideoUrl": "https://fxvideo.akamaized.net/689cdaf346e0fb00018e39be/index_master.m3u8",
+      "sourceVideoSha256": "e2a39aa6d3f22e03b5b4301e7f3ebd6b51f5bcd09dfce30f233ae13f210d5a2a",
+      "sourceVideoBytes": 134959872,
+      "sourceTimeSeconds": 260.0,
+      "sourceFrameDimensions": [
+        1920,
+        1080
+      ],
+      "frameMethod": "ffmpeg accurate seek at 260.000 seconds; one decoded native frame, no crop, resize, recolour or synthesis.",
+      "sourceContainerMethod": "Prior public HLS video-only packet copy remux; no audio fetched.",
+      "identityBasis": "PETROVITCH is visibly readable on the photographed chest tape. The official FX podcast episode 5 links the role name to Enzo Cilenti; no face/age-only attribution.",
+      "castNameSource": "https://www.fxnetworks.com/shows/alien-earth/podcast/episode-5",
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "supplementaryFrames": "255 s shows Shmuel;264 s shows Zaveri and Bronski;298 s is a group shot. Inspected but not used to invent unseen Petrovich clothing."
     }
   ],
   "originalModule": {
@@ -1520,8 +1700,8 @@
     }
   ],
   "verification": {
-    "pngSignature": "all27 checked",
-    "pngIHDRDimensions": "all27 checked",
+    "pngSignature": "all32 checked",
+    "pngIHDRDimensions": "all32 checked",
     "pngFormat": "RGBA8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
@@ -2031,6 +2211,283 @@
         "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "b21ccb02a4e42c8143acabd8f5f047411a6b5eaca9e5e58119a980b7c565303d",
         "modules/alien-earth/v12/tests/raster-v12.test.mjs": "b2609f44372b9bc516b734bbde40f84b174b5dedcb4fca9b4f5f8a4ffb849a5d"
       }
+    },
+    "pass6_20261203": {
+      "state": "SCOPED_SOURCE_QA_PASSED",
+      "baseline": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+      "assets": [
+        "chibuzo-idle",
+        "malachite-idle",
+        "shmuel-idle"
+      ],
+      "newOriginalPngs": 3,
+      "newOriginalPngBytes": 4734261,
+      "exactCertified": false,
+      "newWorldActors": 0,
+      "catalogueOnly": true,
+      "historical29AssetsUnchanged": true,
+      "sourcePixelsModified": false,
+      "node": {
+        "raster": {
+          "passed": 43,
+          "failed": 0,
+          "newTests": 3
+        },
+        "lifecycle": {
+          "passed": 4,
+          "failed": 0
+        },
+        "scope": "Production loader with declared Image doubles, actual Canvas state stack and native renderer. Own costume, two facings,24 ordinary chapter/role exclusions,11 action/costume exclusions per role,loading/decode/dimensions/draw failure fallbacks. Native R17/R64 preserve world/save; Shmuel remains field-console speaker, never a new body."
+      },
+      "nativeBrowser": {
+        "state": "PASSED_SOURCE_MODULE_ROUTE",
+        "passedChecks": 7,
+        "browser": "Chromium /usr/bin/chromium, headless",
+        "fixtureDeclaration": "Fresh isolated browser storage; normal native Earth source module route without QA observer; no derivative or global build is claimed; no save or actor fixture injected. Real title/pause buttons, catalogue tabs, keyboard movement, repeated catalogue entry and a native profile reload. Module imports read diagnostics/selectors only.",
+        "sourceRoute": "/modules/alien-earth/v12/index.html",
+        "actualPlayerXInitial": 120,
+        "actualPlayerXAfterKeyboard": 243.74999999999991,
+        "nativeProfileReload": {
+          "beforePlayer": {
+            "x": 243.74999999999991,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "afterPlayer": {
+            "x": 243.74999999999991,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "room": "R01",
+          "objectives": []
+        },
+        "gameplaySaveUnchangedWhileInCatalogue": true,
+        "desktopCards": 3,
+        "mobileCards": 3,
+        "mobileViewport": 390,
+        "worldChapterExclusions": 24,
+        "pageErrors": [],
+        "resourceErrors": [],
+        "reportSha256": "28a00f6b757d0d11284d79d268676ab95af2f13b9210a4369731c56bcdbc0928",
+        "captures": [
+          {
+            "file": "chibuzo-catalogue-desktop.png",
+            "sha256": "9e718302b1feff38c15c766cf2fe0aa16ca93b62228381545850111f5a0bb4a0"
+          },
+          {
+            "file": "malachite-catalogue-desktop.png",
+            "sha256": "03e98c7db1c0cebc971d2f5873c97f2638aa44bf6cbd6cf3d0e041ce9c0505fe"
+          },
+          {
+            "file": "shmuel-catalogue-desktop.png",
+            "sha256": "86fcee88fd12e546ab3e47236ebbeb46f16dad098d96dc8b373256a93cb76665"
+          },
+          {
+            "file": "chibuzo-catalogue-mobile.png",
+            "sha256": "65d64fb858fd20fd24827f7648e04a5ead4ada1b5e0000c26a0ba51467e16f08"
+          },
+          {
+            "file": "malachite-catalogue-mobile.png",
+            "sha256": "676080c769a0ebcad35d21a203a27742083e496664e0d3f1f7835a59f46c18ba"
+          },
+          {
+            "file": "shmuel-catalogue-mobile.png",
+            "sha256": "29e9151bd4eb5d9b1b2d73f46eae6bc82aec1fb088b44bd7d26c4d8f01a0991a"
+          }
+        ],
+        "scope": "Native title/pause References and Silhouettes, real keyboard travel, export, reload and Continue; no actor/save fixture injected. No current derivative/global build, host roundtrip, complete campaign or file:// closure."
+      },
+      "visualReview": {
+        "local": "Official FX seated group image, all three original PNGs and six desktop/mobile cards inspected. Spatial caption basis supplied and independently checked by validation_build in LATimes/Fangirlish.",
+        "independent": "No automatic artistic1:1 approval.",
+        "limits": [
+          "Partial seated upper-costume still only; standing poses, legs, footwear, backs and reverse profiles adapted.",
+          "Chibuzo hair volume and badge glyphs, Malachite occluded tailoring, Shmuel braces and small marks reconstructed.",
+          "Original faint alpha halo retained without retouching. Runtime source rectangle uses alpha128bounds plus8padding; no pixels edited."
+        ]
+      },
+      "distributionBuild": {
+        "state": "NOT_RUN_BY_CHILD",
+        "reason": "Root owns shared gates/package/build; exact three-path admission supplied as an external work patch only."
+      },
+      "historicalManifest": "modules/alien-earth/v12/MANIFEST_SHA256.json is unchanged recovered V11 manifest(179 historical entries), containing none of the rasterV12 additions; current32 PNG hashes are held in this production manifest.",
+      "sourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "1df92535d4d4c84a6c131ff243f6f672be69b8e28bb2b04aa5056d5d91dfc9c6",
+        "modules/alien-earth/v12/tests/raster-v12.test.mjs": "109a2b789c440b8225e4443a7c3eea6964dbef19511a89b66afd5a392e483468"
+      },
+      "initialTestAttempt": "First42/43 attempt used undefined engine.props in the new test oracle; corrected to observe the real renderer.prop after a declared near-console R64 start. Product code unchanged for this correction; first log retained externally."
+    },
+    "pass6Petrovich_20261203": {
+      "state": "SCOPED_SOURCE_QA_PASSED",
+      "baseline": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+      "assets": [
+        "petrovich-idle"
+      ],
+      "newOriginalPngs": 1,
+      "newOriginalPngBytes": 1690958,
+      "exactCertified": false,
+      "catalogueOnly": true,
+      "newWorldActors": 0,
+      "historical32AssetsUnchanged": true,
+      "sourcePixelsModified": false,
+      "node": {
+        "prior43RasterReplayed": {
+          "passed": 43,
+          "failed": 0,
+          "logSha256": "8c8691b67bb88e53ea9c7cde745a2d7bc6bbf294f23c84594253e658699b1f73"
+        },
+        "currentRaster": {
+          "passed": 46,
+          "failed": 0,
+          "newTests": 3,
+          "logSha256": "375a1e8ad67519564dca315ed26fcd24555c9673b0024050d2966bc069269512"
+        },
+        "lifecycleReplayed": {
+          "passed": 4,
+          "failed": 0,
+          "logSha256": "aa6353ea7693a95372b0bfdff455fcb2604f37737ceb36f91a6b4ed5c2c39348"
+        },
+        "scope": "Actual production loader/Canvas/renderer with declared Image doubles. Petrovich own costume, both facings, eight ordinary chapter exclusions, action/foreign-costume exclusions, loading/decode/dimensions/draw failures; real R17/R65 model and saves unchanged."
+      },
+      "nativeBrowser": {
+        "state": "PASSED_SOURCE_MODULE_ROUTE",
+        "passedChecks": 7,
+        "fixtureDeclaration": "Fresh isolated browser storage; normal native Earth source module route without QA observer; no derivative or global build is claimed; no save or actor fixture injected. Real title/pause buttons, catalogue tabs, keyboard movement, repeated catalogue entry and a native profile reload. Module imports read diagnostics/selectors only.",
+        "sourceRoute": "/modules/alien-earth/v12/index.html",
+        "catalogueRoles": [
+          "chibuzo",
+          "malachite",
+          "shmuel",
+          "petrovich"
+        ],
+        "desktopCards": 4,
+        "mobileCards": 4,
+        "mobileViewport": 390,
+        "worldChapterExclusions": 32,
+        "actualPlayerXAfterKeyboard": 254.9774999999999,
+        "nativeProfileReload": {
+          "beforePlayer": {
+            "x": 254.9774999999999,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "afterPlayer": {
+            "x": 254.9774999999999,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "room": "R01",
+          "objectives": []
+        },
+        "pageErrors": [],
+        "resourceErrors": [],
+        "reportSha256": "fd74d19ac2459adf2096bb805c489bdc2840732123f48e1ed24314d8c28129af",
+        "captures": [
+          {
+            "file": "chibuzo-catalogue-desktop.png",
+            "sha256": "9e718302b1feff38c15c766cf2fe0aa16ca93b62228381545850111f5a0bb4a0"
+          },
+          {
+            "file": "malachite-catalogue-desktop.png",
+            "sha256": "5be9a7301c7b9196afb261181a5d0cf0064f18552dfb6a0f615e9411ba91be7a"
+          },
+          {
+            "file": "shmuel-catalogue-desktop.png",
+            "sha256": "86fcee88fd12e546ab3e47236ebbeb46f16dad098d96dc8b373256a93cb76665"
+          },
+          {
+            "file": "petrovich-catalogue-desktop.png",
+            "sha256": "2b279f5307182c93edd81c7c00878a12f41d899a11f99114ef557ab917d46b2a"
+          },
+          {
+            "file": "chibuzo-catalogue-mobile.png",
+            "sha256": "65d64fb858fd20fd24827f7648e04a5ead4ada1b5e0000c26a0ba51467e16f08"
+          },
+          {
+            "file": "malachite-catalogue-mobile.png",
+            "sha256": "676080c769a0ebcad35d21a203a27742083e496664e0d3f1f7835a59f46c18ba"
+          },
+          {
+            "file": "shmuel-catalogue-mobile.png",
+            "sha256": "29e9151bd4eb5d9b1b2d73f46eae6bc82aec1fb088b44bd7d26c4d8f01a0991a"
+          },
+          {
+            "file": "petrovich-catalogue-mobile.png",
+            "sha256": "491159afc6111121ed71925c9d13a81f502c781b2c8f1dc25939070e1e01ab29"
+          }
+        ],
+        "scope": "Real native References/Silhouettes, keyboard movement, pause, export, reload/Continue; no actor/save fixture injected. Source module only, not a derivative or global build."
+      },
+      "visualReview": {
+        "inspected": [
+          "Official FX native frame at260.000s; PETROVITCH tape readable",
+          "Supplementary official frames at255s,264s,298s (not used for unseen clothing)",
+          "Generated original, Morrow style reference, Petrovich native desktop/mobile cards"
+        ],
+        "limits": [
+          "Standing pose and full lower body adapted; primary view only shows seated upper costume.",
+          "Face, exact colours under scene lighting, badge glyphs, back and reverse view not certified.",
+          "Faint original alpha halo retained; source rectangle is alpha128 bounds plus8px, no pixel editing."
+        ]
+      },
+      "reference": {
+        "id": "fx-pass6-petrovitch-opening",
+        "label": "Official FX opening scene at 260.000 s: readable PETROVITCH chest name tape.",
+        "page": "https://www.fxnetworks.com/shows/alien-earth/video-extras/video/689cdaf346e0fb00018e39be",
+        "local": "fx-opening-frame-260.png",
+        "kind": "official-fx-video-native-frame",
+        "sourceImageSha256": "02259f724a3cc14b23844ea299fa8fe92e8c87b3332d8d79341d3161a36430ef",
+        "sourceImageBytes": 1263744,
+        "sourceVideoUrl": "https://fxvideo.akamaized.net/689cdaf346e0fb00018e39be/index_master.m3u8",
+        "sourceVideoSha256": "e2a39aa6d3f22e03b5b4301e7f3ebd6b51f5bcd09dfce30f233ae13f210d5a2a",
+        "sourceVideoBytes": 134959872,
+        "sourceTimeSeconds": 260.0,
+        "sourceFrameDimensions": [
+          1920,
+          1080
+        ],
+        "frameMethod": "ffmpeg accurate seek at 260.000 seconds; one decoded native frame, no crop, resize, recolour or synthesis.",
+        "sourceContainerMethod": "Prior public HLS video-only packet copy remux; no audio fetched.",
+        "identityBasis": "PETROVITCH is visibly readable on the photographed chest tape. The official FX podcast episode 5 links the role name to Enzo Cilenti; no face/age-only attribution.",
+        "castNameSource": "https://www.fxnetworks.com/shows/alien-earth/podcast/episode-5",
+        "referenceImageRedistributed": false,
+        "fullBodyReferenceAvailable": false,
+        "supplementaryFrames": "255 s shows Shmuel;264 s shows Zaveri and Bronski;298 s is a group shot. Inspected but not used to invent unseen Petrovich clothing."
+      },
+      "distributionBuild": {
+        "state": "NOT_RUN_BY_CHILD",
+        "reason": "Root owns global gates/build; incremental exact one-path admission proposed externally."
+      },
+      "criticalSourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-data.js": "c2cfcdea2ed4ca311627bbc43fd072c24a4a3f37692ca98b802cddf36543f432",
+        "modules/alien-earth/v12/src/alien-earth-core.js": "9675ba6ba3998fa734b586b8adea7cabbcea9bc40cdfb82c820245ab13033d47",
+        "modules/alien-earth/v12/src/alien-earth-renderer.js": "f2029338bdf2c30f4c8acab6ab93d533f4f0a18441117af285d5934cc14a1f44",
+        "modules/alien-earth/v12/src/alien-earth-ui.js": "8edcc70e8b181dd3eeb7378f835db1e6d04d37facaf29e0ad55d0f2f65fb659f",
+        "modules/alien-earth/v12/MANIFEST_SHA256.json": "b5c0bde45f955579953747c9d1ea3616a5d364e7625f3dc08f7ca72631bb65d3"
+      },
+      "sourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "a4a020edba39717dfaeaa49ae7b30c4184105b4b321eb6364ebd5fed73d16760",
+        "modules/alien-earth/v12/tests/raster-v12.test.mjs": "f10008c1a3bb221552b0358e7575a679f430b069f0c971988a245a2de5f76ca8"
+      },
+      "remainingHumansWithoutIndividualPng": [
+        "sullivan"
+      ]
     }
   },
   "history": [
@@ -2078,6 +2535,20 @@
       "completedImages": 27,
       "generatedBytesTotal": 41512217,
       "sourceBaseCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+      "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass6-group",
+      "completedImages": 29,
+      "generatedBytesTotal": 44613900,
+      "sourceBaseCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+      "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass6-petrovich",
+      "completedImages": 32,
+      "generatedBytesTotal": 49348161,
+      "sourceBaseCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
       "earlierVerificationPreserved": true
     }
   ],

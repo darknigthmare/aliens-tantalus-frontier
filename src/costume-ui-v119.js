@@ -1,3 +1,4 @@
+import { PLAYER_COSTUME_OUTFITS_V185 } from './player-costume-parts-v185.js';
 import { PLAYER_COSTUME_OUTFITS_V184 } from './player-costume-parts-v184.js';
 import { PLAYER_COSTUME_OUTFITS_V183 } from './player-costume-parts-v183.js';
 import { PLAYER_COSTUME_OUTFITS_V182 } from './player-costume-parts-v182.js';
@@ -25,7 +26,7 @@ const typeLabels = Object.freeze({ 'crew-coveralls':'Combinaison utilitaire', 'e
 const appearancePresetByCostumeV129 = Object.freeze({
   'franchise-hicks-combat': 'uscm-hicks-v129',
   'franchise-hudson-combat': 'uscm-hudson-v129',
-  ...Object.fromEntries([...PLAYER_COSTUME_OUTFITS_V165, ...PLAYER_COSTUME_OUTFITS_V180, ...PLAYER_COSTUME_OUTFITS_V181, ...PLAYER_COSTUME_OUTFITS_V182, ...PLAYER_COSTUME_OUTFITS_V183, ...PLAYER_COSTUME_OUTFITS_V184].map(outfit => [outfit.costumeId, outfit.id]))
+  ...Object.fromEntries([...PLAYER_COSTUME_OUTFITS_V165, ...PLAYER_COSTUME_OUTFITS_V180, ...PLAYER_COSTUME_OUTFITS_V181, ...PLAYER_COSTUME_OUTFITS_V182, ...PLAYER_COSTUME_OUTFITS_V183, ...PLAYER_COSTUME_OUTFITS_V184, ...PLAYER_COSTUME_OUTFITS_V185].map(outfit => [outfit.costumeId, outfit.id]))
 });
 
 /** Read-only model. Filters belong to the UI, never to the profile/save schema. */

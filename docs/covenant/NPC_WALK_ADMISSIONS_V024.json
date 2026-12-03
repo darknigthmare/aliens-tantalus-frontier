@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "release": "0.24.0",
+  "sourceManifest": "assets/openai/sprites/alien-covenant-v024/manifest.json",
+  "sourceManifestSha256": "a55170b44d5b117a1da3f777da3d7203344b39c50df6740fe933b200796ec743",
+  "nativeSimulationUnchanged": true,
+  "isolatedTableauUnchanged": true,
+  "exact": false,
+  "verified1to1": false,
+  "newOriginalPngs": 8,
+  "consumer": {
+    "id": "weyland-opening",
+    "room": "whiteroom",
+    "role": "weyland",
+    "profile": "weyland",
+    "speed": 22,
+    "route": [
+      {
+        "x": 1520,
+        "z": 0.68
+      },
+      {
+        "x": 1590,
+        "z": 0.68
+      }
+    ],
+    "untilVisited": null
+  },
+  "cycle": {
+    "id": "weyland-walk",
+    "kind": "human",
+    "key": "weyland",
+    "state": "walk",
+    "consumer": "npc",
+    "actors": [
+      "weyland-opening"
+    ],
+    "angularFrequency": 2.1,
+    "frames": [
+      "weyland-walk-01",
+      "weyland-walk-02",
+      "weyland-walk-03",
+      "weyland-walk-04",
+      "weyland-walk-05",
+      "weyland-walk-06",
+      "weyland-walk-07",
+      "weyland-walk-08"
+    ]
+  },
+  "nativeGuards": "Exact unarmed native actor/profile/room, real consecutive displacement, grounded, active scene. Native pause preserves phase; incompatible/airborne state or failed phase uses native fallback.",
+  "poseReview": "Contact, compression, passing and toe-off poses inspected; two early quality candidates excluded. Film gait and full suit fidelity not certified.",
+  "davidScope": "Historical incomplete five poses/refusal remain intact, zero promotion.",
+  "scalePolicy": "One fixed pixels-to-world scale across eight intact originals, max122gameunits matching historical idle. Horizontal torso-band alpha centre; vertical anchor at measured alpha bottom."
+}
