@@ -593,45 +593,30 @@
     }
   },
   "validation": {
-    "state": "SOURCE_FROZEN_SCOPED_PASS_FULL_RELEASE_PENDING",
-    "productSourceCommit": "pending",
+    "state": "TARGETED_AND_NATIVE_PASS_FULL_GLOBAL_NOT_RUN_REMOTE_CI_PENDING",
+    "productSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
     "seventhSourceChain": {
-      "baseline": "a2066f8015412aee1cf33b98c02e26e300399d1c",
-      "successors": 71,
-      "jsonSha256": "de6232e528cb534cfd6b80a6b0151c634cbc615040e50480fcd9822f35c538a4",
-      "historicalInverseHosts": 6,
-      "historicalInverseObjectSha256": "0d545743bd31d98ab7e44fad793643b26997e321dfd5e5cab6ffc116459255e0",
-      "oldTablesByteUnchanged": true,
-      "oldInverseObjectsByteUnchanged": 7,
-      "historicalBodiesByteUnchanged": 36,
-      "handoffSha256": "cc216586a39278a87f431aa0a51c93472a798a24f91b8fe8cac277575a85f48d",
-      "terminalSha256": "ea7d04722e48868771dd401546b636950001fdc85332464bcbe4b55b6e384838"
-    },
-    "sourceCheck": {
-      "passed": true,
-      "files": 7726,
-      "assets": 2285,
-      "privateDocuments": 0,
-      "logSha256": "aa7f935da2f7186f0ca9b5502d55380ab9797d3827ef5b89a5603b3363566ee4",
-      "sourceCommit": "a2066f8015412aee1cf33b98c02e26e300399d1c",
-      "scope": "Frozen pre-commit source check before the four private catalogue-pointer corrections; final product check/build/global pending."
-    },
-    "releaseBuild": "pending",
-    "builtArtifactCheck": "pending",
-    "nodeReleaseRun": "pending",
-    "nativeBuiltReplays": "pending",
-    "previousHeadResultsNotTransferred": true,
-    "newRemoteCi": "New source head must provide its own CI result.",
-    "initialSeventhSourceFreeze": {
-      "handoff": "work/pass7-validation/handoff-frozen.json",
-      "sha256": "b3151dbe4bcf436052a99100cba6be8bfe71ccb51d60579c90a52d248cae3c14",
-      "scope": "Initial71-row source freeze; the subsequent change is four private Earth catalogue pointers only. Aliens55 and River21 scoped results remain retained, not falsely rerun."
-    },
-    "scopedFrozenRuns": {
-      "historical-and-seven-chains": {
-        "status": "PASS",
-        "exitCode": 0,
-        "footer": {
+      "handoff": {
+        "path": "/workspace/work/pass7-validation/postglobal-product-k2/handoff-refrozen-k2-validated.json",
+        "sha256": "a2e3ed3feef7c8f56432c8122410200600cdbeafa865008b071ddd892e4a7413",
+        "bytes": 14276
+      },
+      "successors": 72,
+      "tableJsonSha256": "1ee97603cbfd9f37c807c53d680089bd23db1fedec4c16cf26424619bcb3d024",
+      "executedRuns": {
+        "historicalAndSevenChains": {
+          "log": {
+            "path": "/workspace/work/pass7-validation/postglobal-product-k2/historical-and-seven-chains-k2.log",
+            "sha256": "34091786608cc67fa1d9a99c9f2557b0810d35f54d75040fbaac4fd760fc8693",
+            "bytes": 8929
+          },
+          "processReceipt": {
+            "path": "/workspace/work/pass7-validation/postglobal-product-k2/historical-and-seven-chains-k2-process.json",
+            "sha256": "73e4b6194816f4b9a2638ae6247d08544736e0c9e4b8d6cb3d115517c1b65acf",
+            "bytes": 1036
+          },
+          "exitCode": 0,
+          "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
           "tests": 79,
           "suites": 0,
           "pass": 79,
@@ -639,21 +624,22 @@
           "cancelled": 0,
           "skipped": 0,
           "todo": 0,
-          "duration_ms": 12972.653611
+          "duration_ms": 22075.754899,
+          "status": "PASS"
         },
-        "log": {
-          "path": "/workspace/work/pass7-validation/postdoc-qa/historical-and-seven-chains.log",
-          "sha256": "375b2d8c887fc5a0de7b7f649f6f6cb9b976da13ee1aef67a57a7cd02abdefca"
-        },
-        "process": {
-          "path": "/workspace/work/pass7-validation/postdoc-qa/historical-and-seven-chains-process.json",
-          "sha256": "cd045131b060351da5317c7f5feda80ec00845de7406487112604abc055bc679"
-        }
-      },
-      "shared-audit": {
-        "status": "PASS",
-        "exitCode": 0,
-        "footer": {
+        "sharedAudit": {
+          "log": {
+            "path": "/workspace/work/pass7-validation/postglobal-product-k2/shared-audit-k2.log",
+            "sha256": "6022c550f13af037f3c0fef327f9853417babd2af4fe80322c99595f67a8e3fd",
+            "bytes": 10654
+          },
+          "processReceipt": {
+            "path": "/workspace/work/pass7-validation/postglobal-product-k2/shared-audit-k2-process.json",
+            "sha256": "7d1426f2dfcdc42cb7933b01b133f0e47656f672353e68588e793a0862cb5ecc",
+            "bytes": 582
+          },
+          "exitCode": 0,
+          "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
           "tests": 134,
           "suites": 0,
           "pass": 134,
@@ -661,18 +647,372 @@
           "cancelled": 0,
           "skipped": 0,
           "todo": 0,
-          "duration_ms": 4665.967855
+          "duration_ms": 9186.478607,
+          "status": "PASS"
         },
-        "log": {
-          "path": "/workspace/work/pass7-validation/postdoc-qa/shared-audit.log",
-          "sha256": "a223e23f5b9719bbcbc44aaa67afb403de96a4f18f121feb4e0b18604e673242"
-        },
-        "process": {
-          "path": "/workspace/work/pass7-validation/postdoc-qa/shared-audit-process.json",
-          "sha256": "897727b4165c5b367d638c12a9d7f75e3b78d05173db2a577efd919fea27104f"
+        "aliensFull": {
+          "log": {
+            "path": "/workspace/work/pass7-validation/postglobal-product-k2/aliens-full-k2.log",
+            "sha256": "f829dc01c7cd9b10b46b6b6b6cb1d09042859efe9467f4c3a150850b3704673c",
+            "bytes": 6064
+          },
+          "processReceipt": {
+            "path": "/workspace/work/pass7-validation/postglobal-product-k2/aliens-full-k2-process.json",
+            "sha256": "7045ef9fe887f1e2a2c3a49aa1a2aeec4d7bfdf55e90b9d3f0e9d85195ac47a8",
+            "bytes": 681
+          },
+          "exitCode": 0,
+          "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+          "tests": 55,
+          "suites": 0,
+          "pass": 55,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 82374.516185,
+          "status": "PASS"
         }
       }
-    }
+    },
+    "sourceCheck": {
+      "log": {
+        "path": "/workspace/work/pass7-k2-source-check.log",
+        "sha256": "aa7f935da2f7186f0ca9b5502d55380ab9797d3827ef5b89a5603b3363566ee4",
+        "bytes": 397
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-k2-source-check-process.json",
+        "sha256": "f398d25836f4896b79ed3b92e4a036c590956ffea31aec8e3635192dd004b7ff",
+        "bytes": 577
+      },
+      "exitCode": 0,
+      "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+      "observedOutput": {
+        "ok": true,
+        "version": "143.0.0",
+        "files": 7726,
+        "assets": 2285,
+        "privateDocuments": 0
+      },
+      "status": "PASS"
+    },
+    "releaseBuild": {
+      "log": {
+        "path": "/workspace/work/pass7-k2-build.log",
+        "sha256": "554a68224f3bd9f312632e5baae98e43f46519cb3317d47a898170ed3b83fe49",
+        "bytes": 515
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-k2-build-process.json",
+        "sha256": "d06a6a0ce7713f34889862976a98cba7ddafdbe0395808eb9c6b4543cfd017b6",
+        "bytes": 576
+      },
+      "exitCode": 0,
+      "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+      "observedOutput": null,
+      "status": "PASS"
+    },
+    "builtArtifactCheck": {
+      "log": {
+        "path": "/workspace/work/pass7-k2-built-check.log",
+        "sha256": "8f3e2116fcf8767b49cbe0878581b76b96b182a6c56dcfe03f2324d29c1a0c22",
+        "bytes": 542
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-k2-built-check-process.json",
+        "sha256": "872766f3afac939d8d08aef2fc170a8e6acca83b3113a71f6320d630ee698a6f",
+        "bytes": 583
+      },
+      "exitCode": 0,
+      "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+      "observedOutput": {
+        "ok": true,
+        "buildId": "143.0.0+abb0f446dfb9",
+        "sourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+        "files": 3223,
+        "shell": 959,
+        "manifestSha256": "fbaf3f343cbe67ba2b1a0cd0bc25208c8f16c7c565c078293f84bb1c3c141de0"
+      },
+      "status": "PASS"
+    },
+    "nodeReleaseRun": {
+      "state": "NOT_RUN_FOR_THIS_PRODUCT",
+      "status": "NOT_RUN",
+      "sourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+      "reason": "No full-global run is claimed for the corrected K2 product. Its actual targeted/build/native evidence must be supplied separately."
+    },
+    "nativeBuiltReplays": [
+      {
+        "id": "confrontation-portraits-v192-k2",
+        "role": "confrontation",
+        "status": "PASS",
+        "checks": 90,
+        "report": {
+          "path": "/workspace/work/pass7-confrontation/qa/built-k2/report.json",
+          "sha256": "c9102fe24e342d8b87657f3192e3c3af22edd415fb489c032f4af8a1312c74d8",
+          "bytes": 38893
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-confrontation/qa/built-k2/http-identity-before.json",
+          "sha256": "e40b807055e8e06b2d7e2b1f40d59f7fd1fb00baf19d4b18ceef7738f3d753d4",
+          "bytes": 279
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-confrontation/qa/built-k2/http-identity-after.json",
+          "sha256": "e40b807055e8e06b2d7e2b1f40d59f7fd1fb00baf19d4b18ceef7738f3d753d4",
+          "bytes": 279
+        },
+        "method": "Direct canonical repo pilot; two actual Halloran UI journeys, plus declared native CASSIUSUI/lifecycle/timer fixtures and fixed-time Canvas comparisons;90 checks are an envelope, not90 missions.",
+        "captures": 9
+      },
+      {
+        "id": "costumes-v186-actual-built",
+        "role": "costumes",
+        "status": "PASS",
+        "checks": 30,
+        "report": {
+          "path": "/workspace/work/pass7-costumes/native-built-k2/report.json",
+          "sha256": "e1fc416dc42743c0628610cf48df7d033c977e59c2c3c3b086acb704d781db34",
+          "bytes": 971131
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-costumes/native-built-k2/identity-before.json",
+          "sha256": "e40b807055e8e06b2d7e2b1f40d59f7fd1fb00baf19d4b18ceef7738f3d753d4",
+          "bytes": 279
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-costumes/native-built-k2/identity-after.json",
+          "sha256": "e40b807055e8e06b2d7e2b1f40d59f7fd1fb00baf19d4b18ceef7738f3d753d4",
+          "bytes": 279
+        },
+        "method": "Native Save import and costume/equipment buttons, physical hub walking, real preview controls and keyboard/mouse actions on disclosed editor floors. Separate original-image fixtures on light/dark backgrounds.",
+        "captures": 202,
+        "limitations": [
+          "Automated Chromium, no human participants or canonical1:1 certification.",
+          "Source stability receipt covers the costume/player pipeline and original pixels, not parallel unrelated workstreams.",
+          "Only the two new modular adaptations are observed. No precomposed reference cells are used as playable art.",
+          "The14armory preview modes are presentation observations, separate from native mission actions.",
+          "Reference boards retain their illustrative baked props; live outfits instead use separate parts and real held equipment.",
+          "The imported QA floor and enemy encounter use the existing editor. They are not campaign or Forge feature completion."
+        ]
+      },
+      {
+        "id": "covenant-walter-v025-native-built-k2",
+        "role": "walter",
+        "status": "PASS",
+        "checks": 94,
+        "report": {
+          "path": "/workspace/work/pass7-covenant/native-built-walter94-k2/evidence/browser.json",
+          "sha256": "7bed91975c00ef56ff568843a824f8e0eaa10fdce31f31ac41628145793cea3b",
+          "bytes": 608285
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-covenant/native-built-walter94-k2/identity-before.json",
+          "sha256": "c4253b839085af8945d1d6651a44e07338293ce72a9ae237b97ca54e8e2fc3a0",
+          "bytes": 464
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-covenant/native-built-walter94-k2/identity-after.json",
+          "sha256": "47d9bd5ef4bd277dbac06d9a345c5d91616af68f444a99c518094ee477958adc",
+          "bytes": 464
+        },
+        "method": "Work-only canonical transport adapter targets real served dist at port4789; no source server or reconstruction. All 94 checks, eight contexts, gestures and timeouts preserved. Prepared native room archives from the frozen source are declared fixtures.",
+        "contexts": 8,
+        "limitations": [
+          "Prepared room archives are not a full campaign traversal or human playtest.",
+          "Mobile viewport and touch are Chromium emulation, not a physical phone.",
+          "Sixteen independent generated game poses; likeness, costume details and filmed gait are not certified 1:1.",
+          "Neither native consumer has an untilVisited retirement rule. Departure tests room-scoped absence, not an invented narrative retirement.",
+          "NPCs have no native jump/fall route. Airborne and stale-observation rejection are separate Node fixtures."
+        ]
+      },
+      {
+        "id": "voyage-navigation-v192-k2",
+        "role": "voyage",
+        "status": "PASS",
+        "checks": 18,
+        "report": {
+          "path": "/workspace/work/pass7-campaign-art/native-built-k2/report.json",
+          "sha256": "e5bc24d44f2f8820366cd0553ffc947cf11639246dcf7896ec9fa9f853d43c75",
+          "bytes": 6500
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-campaign-art/native-built-k2/http-identity-before.json",
+          "sha256": "e40b807055e8e06b2d7e2b1f40d59f7fd1fb00baf19d4b18ceef7738f3d753d4",
+          "bytes": 279
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-campaign-art/native-built-k2/http-identity-after.json",
+          "sha256": "e40b807055e8e06b2d7e2b1f40d59f7fd1fb00baf19d4b18ceef7738f3d753d4",
+          "bytes": 279
+        },
+        "method": "18 native K2 BUILD route checks; one disclosed initial fixture and an expected HTTP503 image-failure context. Real D/E, map cancellation/reconfirmation, pause, menu and reload/Continue. Five native captures; read-only drawImage observer. No SOURCE renderer pixel comparison invoked or counted as BUILD.",
+        "captures": 5
+      }
+    ],
+    "previousHeadResultsNotTransferred": true,
+    "newRemoteCi": "Await observed CI on the final source head; K full-global failure and older a206/75b24 CI remain separate.",
+    "releaseArtifact": {
+      "sourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+      "buildId": "143.0.0+abb0f446dfb9",
+      "manifestSha256": "fbaf3f343cbe67ba2b1a0cd0bc25208c8f16c7c565c078293f84bb1c3c141de0",
+      "saveSchema": 52,
+      "files": 3223,
+      "buildInfo": {
+        "path": "/workspace/work/pass7-validation/postglobal-product-k2/product-k2-evidence/build-info.json",
+        "sha256": "b2925386dfaa99663ff087ef81fb2a5072e540e83614722f3b14a4f6dec47176",
+        "bytes": 615930
+      }
+    },
+    "correctionEvidence": {
+      "diagnosis": {
+        "path": "/workspace/work/pass7-v182-exit-diagnostic/diagnosis.json",
+        "sha256": "839fb96232832d5dba930e9af00dd2175b872fa6a78947efd7c43ad42d6f572e",
+        "bytes": 8411
+      },
+      "publicManifestDiff": {
+        "path": "/workspace/work/pass7-k-to-k2-public-manifest-diff.json",
+        "sha256": "c32deda36c0a7ae3a27e7fb23f9145650dfe36ceb965879dfed1884fa80f3014",
+        "bytes": 147
+      },
+      "actualPublicManifestDifference": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "index.html",
+          "src/hub-voyage-v188.js",
+          "src/release-info-v143.js",
+          "sw.js"
+        ]
+      },
+      "committedSourceEndpoints": {
+        "src/hub-voyage-v188.js": "135ed84ada1c25a5619b343806696ce72dce398850d7f39d52034e5c6da1ea94",
+        "scripts/verify-voyage-navigation-v192.mjs": "5effea4f94699a7e163290dee8fa6d6abb89856f03fc60839f2f51f87e87e6a4",
+        "scripts/verify-aliens1986-raster-defeats-v127.mjs": "1c29bf012cf574d504214864c048b261a13cce26015d74608f304a702656b0ce"
+      },
+      "historicalSourceQaDocumentUnchanged": true,
+      "preservedHistoricalAndOriginalOracleSha256": {
+        "docs/development/VOYAGE_NAVIGATION_V192_PASS7_20261203.json": "aded110b3b12d6105433c39e612fe8d8bf94ccfda874bf9c43fa7d8ac0d2ede0",
+        "scripts/verify-hub-door-bay-v178.mjs": "911a2b2cc34d5d085e1e3c530614b331dc332a41bbb536913f73fa8ef73c60bd"
+      }
+    },
+    "targetedChecks": [
+      {
+        "id": "historical-and-seven-chains",
+        "roles": [
+          "history"
+        ],
+        "log": {
+          "path": "/workspace/work/pass7-validation/postglobal-product-k2/historical-and-seven-chains-k2.log",
+          "sha256": "34091786608cc67fa1d9a99c9f2557b0810d35f54d75040fbaac4fd760fc8693",
+          "bytes": 8929
+        },
+        "processReceipt": {
+          "path": "/workspace/work/pass7-validation/postglobal-product-k2/historical-and-seven-chains-k2-process.json",
+          "sha256": "73e4b6194816f4b9a2638ae6247d08544736e0c9e4b8d6cb3d115517c1b65acf",
+          "bytes": 1036
+        },
+        "exitCode": 0,
+        "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+        "tests": 79,
+        "suites": 0,
+        "pass": 79,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 22075.754899,
+        "status": "PASS"
+      },
+      {
+        "id": "shared-audit",
+        "roles": [
+          "audit"
+        ],
+        "log": {
+          "path": "/workspace/work/pass7-validation/postglobal-product-k2/shared-audit-k2.log",
+          "sha256": "6022c550f13af037f3c0fef327f9853417babd2af4fe80322c99595f67a8e3fd",
+          "bytes": 10654
+        },
+        "processReceipt": {
+          "path": "/workspace/work/pass7-validation/postglobal-product-k2/shared-audit-k2-process.json",
+          "sha256": "7d1426f2dfcdc42cb7933b01b133f0e47656f672353e68588e793a0862cb5ecc",
+          "bytes": 582
+        },
+        "exitCode": 0,
+        "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+        "tests": 134,
+        "suites": 0,
+        "pass": 134,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 9186.478607,
+        "status": "PASS"
+      },
+      {
+        "id": "aliens-full",
+        "roles": [
+          "Aliens"
+        ],
+        "log": {
+          "path": "/workspace/work/pass7-validation/postglobal-product-k2/aliens-full-k2.log",
+          "sha256": "f829dc01c7cd9b10b46b6b6b6cb1d09042859efe9467f4c3a150850b3704673c",
+          "bytes": 6064
+        },
+        "processReceipt": {
+          "path": "/workspace/work/pass7-validation/postglobal-product-k2/aliens-full-k2-process.json",
+          "sha256": "7045ef9fe887f1e2a2c3a49aa1a2aeec4d7bfdf55e90b9d3f0e9d85195ac47a8",
+          "bytes": 681
+        },
+        "exitCode": 0,
+        "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+        "tests": 55,
+        "suites": 0,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 82374.516185,
+        "status": "PASS"
+      },
+      {
+        "id": "corrective-startup-hub-voyage-v178-aliens127",
+        "roles": [
+          "startup",
+          "hub",
+          "V178",
+          "Voyage",
+          "Aliens127"
+        ],
+        "log": {
+          "path": "/workspace/work/pass7-k2-corrective-targeted.log",
+          "sha256": "df75524e3646e50c7d771eab265ccf14fda07bb9c276dd1902f22dec6868f314",
+          "bytes": 13972
+        },
+        "processReceipt": {
+          "path": "/workspace/work/pass7-k2-corrective-targeted-process.json",
+          "sha256": "1bd4f8044a0970fc05758df3ed5ed45e6a389e472107ac57d37ae850adcfb624",
+          "bytes": 1005
+        },
+        "exitCode": 0,
+        "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+        "tests": 118,
+        "suites": 0,
+        "pass": 118,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 103782.18548,
+        "status": "PASS"
+      }
+    ],
+    "previousProductResultsNotTransferred": true,
+    "fullGlobalSuccessClaimed": false
   },
   "remaining": {
     "costumes": [
@@ -729,5 +1069,330 @@
       "work/pass7-earth/native-final/mobile-curly-native.png",
       "work/pass7-campaign-art/native-final/desktop-navigation-table-native.png"
     ]
+  },
+  "previousProductValidation": {
+    "sourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+    "releaseArtifact": {
+      "sourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+      "buildId": "143.0.0+daffa33704ad",
+      "manifestSha256": "09fc519d84639bf6a39386146429a9a089e4859675173149223754125bc159fe",
+      "saveSchema": 52,
+      "files": 3223,
+      "buildInfo": {
+        "path": "/workspace/work/pass7-validation/product-k-evidence/build-info.json",
+        "sha256": "64cb192a0c5e5e7bc2e98927a060376b28e51587ee656694d47033adbcecc38c",
+        "bytes": 615930
+      }
+    },
+    "sourceCheck": {
+      "log": {
+        "path": "/workspace/work/pass7-source-check-product.log",
+        "sha256": "aa7f935da2f7186f0ca9b5502d55380ab9797d3827ef5b89a5603b3363566ee4",
+        "bytes": 397
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-source-check-product-process.json",
+        "sha256": "68a08dcdbd7a89f333e54a567eb24702ed2d2cfddd3e118c9488a78d46db9c1b",
+        "bytes": 576
+      },
+      "exitCode": 0,
+      "observedSourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+      "observedOutput": {
+        "ok": true,
+        "version": "143.0.0",
+        "files": 7726,
+        "assets": 2285,
+        "privateDocuments": 0
+      },
+      "status": "PASS"
+    },
+    "releaseBuild": {
+      "log": {
+        "path": "/workspace/work/pass7-build-frozen.log",
+        "sha256": "e8e55a44c259138a3c021ab2673f65268fbc864ec932017d6e704f3213f89308",
+        "bytes": 515
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-build-process.json",
+        "sha256": "412e6c517e988e512067c42af34833204b7436f125145ea67692208869e66421",
+        "bytes": 576
+      },
+      "exitCode": 0,
+      "observedSourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+      "observedOutput": null,
+      "status": "PASS"
+    },
+    "builtArtifactCheck": {
+      "log": {
+        "path": "/workspace/work/pass7-built-check-frozen.log",
+        "sha256": "57e1fda74154e06ee9ca5e6430ee819eae653ca1127ebac3bf206609af0f3997",
+        "bytes": 542
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-built-check-process.json",
+        "sha256": "e4a903d82b2f5370bc0bc82ee29e2de417d4563f8e720a2ef32c1b638ecd8e70",
+        "bytes": 582
+      },
+      "exitCode": 0,
+      "observedSourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+      "observedOutput": {
+        "ok": true,
+        "buildId": "143.0.0+daffa33704ad",
+        "sourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+        "files": 3223,
+        "shell": 959,
+        "manifestSha256": "09fc519d84639bf6a39386146429a9a089e4859675173149223754125bc159fe"
+      },
+      "status": "PASS"
+    },
+    "nodeReleaseRun": {
+      "log": {
+        "path": "/workspace/work/pass7-validation/product-k-evidence/node-release-all-frozen.log",
+        "sha256": "d3816c6bff9a36d549b01f4b3e88be5585aecfc6a8cb0a83ce0dcf96f41badf9",
+        "bytes": 994648
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-validation/product-k-evidence/node-process.json",
+        "sha256": "29df6eed0a158ef1b1ad6af031a08c8fd5fc3f6e55f6d731d730a91e37be94cf",
+        "bytes": 580
+      },
+      "exitCode": 1,
+      "observedSourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+      "tests": 8751,
+      "suites": 0,
+      "pass": 8748,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "duration_ms": 1880127.100331,
+      "uniqueTestFiles": 470,
+      "status": "FAIL",
+      "observedSkipLines": [
+        "﹣ V176 optional physical V175 fixture has exact opaque reconstruction (0.148929ms) # SKIP"
+      ]
+    },
+    "sourceChain": {
+      "handoff": {
+        "path": "/workspace/work/pass7-validation/postdoc-qa/handoff-refrozen.json",
+        "sha256": "cc216586a39278a87f431aa0a51c93472a798a24f91b8fe8cac277575a85f48d",
+        "bytes": 11954
+      },
+      "successors": 71,
+      "tableJsonSha256": "de6232e528cb534cfd6b80a6b0151c634cbc615040e50480fcd9822f35c538a4",
+      "executedRuns": {
+        "historicalAndSevenChains": {
+          "log": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/historical-and-seven-chains.log",
+            "sha256": "375b2d8c887fc5a0de7b7f649f6f6cb9b976da13ee1aef67a57a7cd02abdefca",
+            "bytes": 8908
+          },
+          "processReceipt": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/historical-and-seven-chains-process.json",
+            "sha256": "cd045131b060351da5317c7f5feda80ec00845de7406487112604abc055bc679",
+            "bytes": 916
+          },
+          "exitCode": 0,
+          "observedSourceCommit": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+          "tests": 79,
+          "suites": 0,
+          "pass": 79,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 12972.653611,
+          "status": "PASS"
+        },
+        "sharedAudit": {
+          "log": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/shared-audit.log",
+            "sha256": "a223e23f5b9719bbcbc44aaa67afb403de96a4f18f121feb4e0b18604e673242",
+            "bytes": 10630
+          },
+          "processReceipt": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/shared-audit-process.json",
+            "sha256": "897727b4165c5b367d638c12a9d7f75e3b78d05173db2a577efd919fea27104f",
+            "bytes": 461
+          },
+          "exitCode": 0,
+          "observedSourceCommit": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+          "tests": 134,
+          "suites": 0,
+          "pass": 134,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 4665.967855,
+          "status": "PASS"
+        }
+      }
+    },
+    "nativeBuiltReplays": [
+      {
+        "id": "confrontation-portraits-v192",
+        "role": "confrontation",
+        "status": "PASS",
+        "checks": 90,
+        "report": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/confrontation/report.json",
+          "sha256": "4ed6f35d215321db86f1d168d0901a9511d6836085f91344ed492bcd62e1eea6",
+          "bytes": 38906
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/confrontation/identity-before.json",
+          "sha256": "8fb7a0e322e4fa763ca3aad8a2ee25705ffc72266de943c6cfbe5b03452a0243",
+          "bytes": 279
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/confrontation/identity-after.json",
+          "sha256": "8fb7a0e322e4fa763ca3aad8a2ee25705ffc72266de943c6cfbe5b03452a0243",
+          "bytes": 279
+        },
+        "method": "Direct canonical repo pilot; two actual Halloran UI journeys, plus declared native CASSIUSUI/lifecycle/timer fixtures and fixed-time Canvas comparisons;90 checks are an envelope, not90 missions.",
+        "captures": 9
+      },
+      {
+        "id": "costumes-v186-actual-built",
+        "role": "costumes",
+        "status": "PASS",
+        "checks": 30,
+        "report": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/costumes/report.json",
+          "sha256": "9e989acbca7d212865d082182145220445e8eaf36233eaf6d8f0583aebe91d5a",
+          "bytes": 970894
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/costumes/identity-before.json",
+          "sha256": "8fb7a0e322e4fa763ca3aad8a2ee25705ffc72266de943c6cfbe5b03452a0243",
+          "bytes": 279
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/costumes/identity-after.json",
+          "sha256": "8fb7a0e322e4fa763ca3aad8a2ee25705ffc72266de943c6cfbe5b03452a0243",
+          "bytes": 279
+        },
+        "method": "Native Save import and costume/equipment buttons, physical hub walking, real preview controls and keyboard/mouse actions on disclosed editor floors. Separate original-image fixtures on light/dark backgrounds.",
+        "captures": 202,
+        "limitations": [
+          "Automated Chromium, no human participants or canonical1:1 certification.",
+          "Source stability receipt covers the costume/player pipeline and original pixels, not parallel unrelated workstreams.",
+          "Only the two new modular adaptations are observed. No precomposed reference cells are used as playable art.",
+          "The14armory preview modes are presentation observations, separate from native mission actions.",
+          "Reference boards retain their illustrative baked props; live outfits instead use separate parts and real held equipment.",
+          "The imported QA floor and enemy encounter use the existing editor. They are not campaign or Forge feature completion."
+        ]
+      },
+      {
+        "id": "covenant-walter-v025-native-built",
+        "role": "walter",
+        "status": "PASS",
+        "checks": 94,
+        "report": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/walter/report.json",
+          "sha256": "206eae09c11411da865b1381a1a70df0835708f3cd8cb7c4e539eea65bea736d",
+          "bytes": 563277
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/walter/identity-before.json",
+          "sha256": "a99b1ed836788165cd936403e830df107ece83be616d30dbf2cd8878e0e6bfe8",
+          "bytes": 464
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/walter/identity-after.json",
+          "sha256": "cc2e12e8e0258c05e4b37da0c2b351a5238bf739a105e56f81afcd043ebea2e0",
+          "bytes": 464
+        },
+        "method": "Work-only canonical transport adapter targets real served dist at port4789; no source server or reconstruction. All 94 checks, eight contexts, gestures and timeouts preserved. Prepared native room archives from the frozen source are declared fixtures.",
+        "contexts": 8,
+        "limitations": [
+          "Prepared room archives are not a full campaign traversal or human playtest.",
+          "Mobile viewport and touch are Chromium emulation, not a physical phone.",
+          "Sixteen independent generated game poses; likeness, costume details and filmed gait are not certified 1:1.",
+          "Neither native consumer has an untilVisited retirement rule. Departure tests room-scoped absence, not an invented narrative retirement.",
+          "NPCs have no native jump/fall route. Airborne and stale-observation rejection are separate Node fixtures."
+        ]
+      },
+      {
+        "id": "voyage-navigation-v192",
+        "role": "voyage",
+        "status": "PASS",
+        "checks": 18,
+        "report": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/voyage/report.json",
+          "sha256": "17a919ea61737efbd37f2a4b6bbff6308ea1b9fb674346fd64a2047d43ec8f0e",
+          "bytes": 6497
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/voyage/identity-before.json",
+          "sha256": "8fb7a0e322e4fa763ca3aad8a2ee25705ffc72266de943c6cfbe5b03452a0243",
+          "bytes": 279
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/voyage/identity-after.json",
+          "sha256": "8fb7a0e322e4fa763ca3aad8a2ee25705ffc72266de943c6cfbe5b03452a0243",
+          "bytes": 279
+        },
+        "method": "18 native BUILD source-route checks; one disclosed initial fixture and an expected HTTP503 image-failure context. Real D/E, map cancellation/reconfirmation, pause, menu and reload/Continue. Five native captures; read-only drawImage observer. No SOURCE renderer pixel comparison invoked or counted as BUILD.",
+        "captures": 5
+      }
+    ],
+    "transferredToCurrentProduct": false,
+    "historicalSourcePreparation": {
+      "scope": "Historical pre-commit source preparations; original process identities and receipts retained. These are not current K2 proofs.",
+      "transferredToCurrentProduct": false,
+      "scopedFrozenRuns": {
+        "historical-and-seven-chains": {
+          "status": "PASS",
+          "exitCode": 0,
+          "footer": {
+            "tests": 79,
+            "suites": 0,
+            "pass": 79,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "duration_ms": 12972.653611
+          },
+          "log": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/historical-and-seven-chains.log",
+            "sha256": "375b2d8c887fc5a0de7b7f649f6f6cb9b976da13ee1aef67a57a7cd02abdefca"
+          },
+          "process": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/historical-and-seven-chains-process.json",
+            "sha256": "cd045131b060351da5317c7f5feda80ec00845de7406487112604abc055bc679"
+          }
+        },
+        "shared-audit": {
+          "status": "PASS",
+          "exitCode": 0,
+          "footer": {
+            "tests": 134,
+            "suites": 0,
+            "pass": 134,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "duration_ms": 4665.967855
+          },
+          "log": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/shared-audit.log",
+            "sha256": "a223e23f5b9719bbcbc44aaa67afb403de96a4f18f121feb4e0b18604e673242"
+          },
+          "process": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/shared-audit-process.json",
+            "sha256": "897727b4165c5b367d638c12a9d7f75e3b78d05173db2a577efd919fea27104f"
+          }
+        }
+      },
+      "initialSeventhSourceFreeze": {
+        "handoff": "work/pass7-validation/handoff-frozen.json",
+        "sha256": "b3151dbe4bcf436052a99100cba6be8bfe71ccb51d60579c90a52d248cae3c14",
+        "scope": "Initial71-row source freeze; the subsequent change is four private Earth catalogue pointers only. Aliens55 and River21 scoped results remain retained, not falsely rerun."
+      }
+    }
   }
 }
