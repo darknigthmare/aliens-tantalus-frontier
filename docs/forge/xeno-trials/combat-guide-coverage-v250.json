@@ -1,0 +1,2855 @@
+{
+  "roster": {
+    "previous": 202,
+    "current": 202,
+    "researchModels": 15,
+    "researchOverlap": 13,
+    "uniqueIdentities": 204,
+    "uniqueAppearances": 205,
+    "newCharacterDrawings": 48,
+    "newPresentationDrawings": 0,
+    "previousNewPresentationDrawings": 2,
+    "newCombatPhases": 35,
+    "newCombatTextures": 12,
+    "newIndividualChapters": 0,
+    "individualRoutes": 34,
+    "individualChapters": 136,
+    "modelsWithoutDedicatedRoute": 168,
+    "fighterIds": [
+      "warrior",
+      "runner",
+      "arachnoid",
+      "defender",
+      "grid",
+      "spitter",
+      "prowler",
+      "razor-claws",
+      "chrysalis",
+      "smasher",
+      "predalien",
+      "xenoborg",
+      "royal-guard",
+      "queen",
+      "ravager",
+      "crusher-acm",
+      "boiler",
+      "burster",
+      "stalker-arcade",
+      "gorilla",
+      "rhino",
+      "panther",
+      "mantis",
+      "ultramorph",
+      "synth-trooper",
+      "synth-guard",
+      "synth-sniper",
+      "synth-heavy",
+      "armored-joe",
+      "combat-synth",
+      "mecha",
+      "mecha-2",
+      "mechanoid",
+      "albino-joe",
+      "albino-combat-synth",
+      "albino-runner",
+      "albino-crusher",
+      "albino-ravager",
+      "albino-burster",
+      "albino-six",
+      "albino-ripper",
+      "armored-runner",
+      "armored-ravager",
+      "armored-red",
+      "armored-k-series",
+      "armored-ripper",
+      "armored-ripper-queen",
+      "acid-runner",
+      "acid-lurker",
+      "acid-ravager",
+      "acid-boiler",
+      "acid-joe",
+      "acid-combat-synth",
+      "user-antilope",
+      "user-brute",
+      "user-carrier",
+      "user-spiker",
+      "user-warrior-red",
+      "user-phantera-black",
+      "user-rhino",
+      "user-chameleon",
+      "user-chameleon-2",
+      "user-trex-king",
+      "user-trex-queen",
+      "user-big-xeno",
+      "user-pale-spined",
+      "user-tiger-biped",
+      "user-raised-crest",
+      "user-bulbous-quadruped",
+      "user-black-bone-raptor",
+      "user-blue-violet-biped",
+      "user-skeletal-quadruped",
+      "user-red-horned",
+      "cryo-runner",
+      "cryo-crusher",
+      "cryo-lurker",
+      "cryo-ravager",
+      "cryo-boiler",
+      "cryo-burster",
+      "cryo-monica",
+      "cryo-ripper",
+      "cryo-ripper-queen",
+      "cryo-foundry-crusher",
+      "cryo-reef-stalker",
+      "cryo-pale-hunter",
+      "cryo-dust-runner",
+      "cryo-salvage-brute",
+      "cryo-caravan-stalker",
+      "cryo-joe",
+      "cryo-combat-synth",
+      "armored-foundry-crusher",
+      "armored-reef-stalker",
+      "armored-pale-hunter",
+      "armored-dust-runner",
+      "armored-salvage-brute",
+      "armored-caravan-stalker",
+      "acid-queen",
+      "acid-crusher",
+      "acid-burster",
+      "acid-k-series",
+      "acid-ripper",
+      "acid-ripper-queen",
+      "acid-foundry-crusher",
+      "import-joe-classic",
+      "import-joe-battle",
+      "import-joe-hazmat",
+      "import-joe-tactical",
+      "import-blue-drone",
+      "import-blue-queen",
+      "user-open-crest",
+      "user-green-dome",
+      "user-violet-lobes",
+      "user-green-vesicles",
+      "user-black-dome",
+      "user-black-fin",
+      "user-orange-biped",
+      "user-unclassified-multiarm",
+      "user-flesh-experiment",
+      "user-renaissance",
+      "import-engineer-armorsuit",
+      "import-engineer-battlesuit",
+      "import-engineer-behemotsuit",
+      "import-engineer-ceremonialsuit",
+      "import-engineer-mala-kak",
+      "import-engineer-original-space-jokey-variant",
+      "import-engineer-respirator",
+      "import-engineer-spacejokey",
+      "import-engineer-suit-open",
+      "import-engineer-wararmor",
+      "import-engineer-woman",
+      "import-synth-eloise",
+      "import-synth-jerri-1",
+      "import-synth-jerri-2",
+      "import-wy-apesuit",
+      "import-wy-covenant-david",
+      "import-alien-king-from-alien-extemrination",
+      "import-green-alien-king",
+      "import-xeno-gorillaxeno",
+      "import-xeno-kingrogue",
+      "import-xeno-spacejokeygiant",
+      "import-game-afe-synth-warden",
+      "import-game-afe2-warden",
+      "import-game-afe2-bulwark",
+      "import-game-dd-wy-commando",
+      "import-game-afe2-exploder",
+      "import-game-afe2-harbinger",
+      "import-game-dd-synthetic",
+      "import-game-dd-guardian",
+      "synth-incinerator",
+      "synth-detonator",
+      "synth-containment",
+      "synth-enforcer",
+      "afe2-engineer-hybrid",
+      "synth-peacekeeper",
+      "afe2-spider",
+      "afe2-igniter",
+      "afe2-bombardier",
+      "afe2-huntsman",
+      "import-xeno-titan-queen-nolegs",
+      "synth-good-boy",
+      "synth-tecsek",
+      "synth-automated-powerloader",
+      "dd-darwin-era-cultist",
+      "drive-v123-acm-boiler",
+      "drive-v123-acm-crusher",
+      "drive-v123-afe-burster",
+      "drive-v123-afe-prowler",
+      "drive-v123-afe-runner",
+      "drive-v123-afe-spitter",
+      "drive-v123-comic-rogue-king",
+      "drive-v123-creature-alien3-runner",
+      "drive-v123-creature-aliens-queen-mobile",
+      "drive-v123-creature-prometheus-engineer-biosuit",
+      "drive-v123-creature-resurrection-newborn-v2",
+      "drive-v123-creature-romulus-offspring",
+      "drive-v123-fte-pathogen-brute-profile-v13",
+      "drive-v123-fte-pathogen-popper-profile-v13",
+      "drive-v123-fte-pathogen-queen-right-v13",
+      "drive-v123-fte-pathogen-runner-nodules-v13",
+      "drive-v123-fte-pathogen-stalker-profile-v13",
+      "drive-v123-kenner-gorilla",
+      "drive-v123-neca-panther-kenner-tribute-v14",
+      "drive-v123-neca-rhino-kenner-orange-v14",
+      "drive-v123-neca-rhino-kenner-version2-blue-v14",
+      "drive-v123-neca-snake-series13-v14",
+      "drive-v123-game-working-joe-hazard",
+      "drive-v123-game-working-joe-standard",
+      "drive-v123-prometheus-engineer-chair-suit-v16",
+      "drive-v123-game-combat-synthetic-avp2",
+      "mire-v209-bigchap",
+      "mire-v210-scorched",
+      "mire-v209-deacon",
+      "mire-v209-neomorph",
+      "mire-v210-predalien-avpr",
+      "mire-v209-praetorian",
+      "mire-v210-praetorian-avp",
+      "mire-v210-praetorian-afe",
+      "mire-v210-praetorian-afe2",
+      "mire-v209-six",
+      "mire-v210-siren",
+      "mire-v210-striker",
+      "mire-v209-blight"
+    ],
+    "newIndividualRoutes": 0
+  },
+  "rows": [
+    {
+      "source": "general",
+      "sections": "01-03,17",
+      "id": "identity",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-data-v96.js",
+        "src/xeno-trials-recruits-v230.js"
+      ],
+      "assessment": "V245 preserves202selectable models and131arenas; every new drawing belongs to an existing exact profile/variant. No global canonical1to1 certification."
+    },
+    {
+      "source": "general",
+      "sections": "04-05",
+      "id": "combat",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-engine-v96.js",
+        "src/xeno-trials-duo-v236.js",
+        "src/xeno-trials-coop-v235.js",
+        "src/xeno-trials-input-buffer-v239.js"
+      ],
+      "assessment": "V249 adds a shared native crouch plan against one emitted high horizontal pulse in hard ordinary duel, with full reaction time and physical body clearance. Unsupported cases retain prior decisions. GlobalG21 balance and other modes/threats remain open."
+    },
+    {
+      "source": "general",
+      "sections": "06",
+      "id": "supers-finishers",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-supers-v148.js",
+        "src/xeno-trials-duo-v236.js",
+        "src/xeno-trials-finishers-v207.js",
+        "src/xeno-trials-team-finisher-v238.js",
+        "src/xeno-trials-finishers-v208.js",
+        "src/xeno-trials-finishers-v209.js",
+        "src/xeno-trials-finishers-v210.js",
+        "src/xeno-trials-finishers-v211.js",
+        "src/xeno-trials-finishers-v212.js",
+        "src/xeno-trials-finishers-v221.js",
+        "src/xeno-trials-finishers-v222.js"
+      ],
+      "assessment": "V238 engages a narrow optional post-verdict MIRE joint consignment. Two living compatible winners and the native defeated target remain mandatory; no bonus damage, resurrection, reward or painted anatomical team finisher is implied. C1 resolves eight finisher layers against actual current-sector fixtures after physical transit, keeping origin configuration and result provenance unchanged. Two native destination journeys and detached fixture projections are distinguished."
+    },
+    {
+      "source": "general",
+      "sections": "07,18",
+      "id": "presentation",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-relations-v237.js",
+        "src/xeno-trials-relations-ui-v237.js"
+      ],
+      "assessment": "V249 source-admits 48 attack/passive drawings, including 12 recovered V248 refusal keys. BigChap 4/Deacon 4 remain open; the Boiler quality correction and its excluded first version are counted separately."
+    },
+    {
+      "source": "general",
+      "sections": "08",
+      "id": "individual-stories",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-character-routes-v236.js",
+        "src/xeno-trials-modes-v119.js",
+        "src/xeno-trials-character-routes-v238.js"
+      ],
+      "assessment": "The 34 published routes / 136 chapters are preserved; V249 adds no route and 168 models still lack a dedicated route."
+    },
+    {
+      "source": "general",
+      "sections": "09-10",
+      "id": "campaign",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-arbiter-campaign-v190.js",
+        "src/xeno-trials-modes-v119.js"
+      ],
+      "assessment": "Integrated AB-40 investigation and standalone MIRE campaign exist; chapter art and narrative scenes remain partial."
+    },
+    {
+      "source": "general",
+      "sections": "11-12",
+      "id": "bosses-modes",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-coop-v235.js",
+        "src/xeno-trials-coop-checkpoint-v236.js"
+      ],
+      "assessment": "The existing80free cooperative protocols retain40boss finales, weak15–35HPescorts and140–310HPmajor contacts. V236 adds a separately owned verified-transcript checkpoint contract; no new boss transformation, campaign co-op or online mode is inferred."
+    },
+    {
+      "source": "general",
+      "sections": "13-16",
+      "id": "arenas",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-stage-hazards-v188.js",
+        "src/xeno-trials-stage-events-v211.js",
+        "src/xeno-trials-stage-links-v239.js",
+        "src/xeno-trials-transit-art-v239.js",
+        "src/xeno-trials-finishers-v207.js",
+        "src/xeno-trials-finishers-v208.js",
+        "src/xeno-trials-finishers-v209.js",
+        "src/xeno-trials-finishers-v210.js",
+        "src/xeno-trials-finishers-v211.js",
+        "src/xeno-trials-finishers-v212.js",
+        "src/xeno-trials-finishers-v221.js",
+        "src/xeno-trials-finishers-v222.js"
+      ],
+      "assessment": "131 arenas retained. V239 introduces one opt-in original MIRE physical two-way link between containment-deck and tantalus-cargo for free local duel without assists/Clash. Both native bodies must enter the visible aperture and supply fresh consent. Other graphs/modes and built-browser/reload acceptance remain open. C1 resolves eight finisher layers against actual current-sector fixtures after physical transit, keeping origin configuration and result provenance unchanged. Two native destination journeys and detached fixture projections are distinguished."
+    },
+    {
+      "source": "general",
+      "sections": "19-22",
+      "id": "interface-training-accessibility",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-runtime-v96.js",
+        "src/xeno-trials-lab-diagnostics-v237.js",
+        "src/xeno-trials-replay-takeover-v237.js",
+        "src/xeno-trials-lab-sequences-v238.js",
+        "src/xeno-trials-low-defense-training-v243.js",
+        "src/xeno-trials-low-defense-training-ui-v243.js"
+      ],
+      "assessment": "Eleven advanced workshops remain. Inactive standalone menu construction uses the compact media atlas even while online; active online and campaign behavior remain. Source CPU/browser evidence is not final built or global offline certification."
+    },
+    {
+      "source": "general",
+      "sections": "23",
+      "id": "network-replays",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-replay-v232.js",
+        "src/xeno-trials-replay-takeover-v237.js",
+        "src/xeno-trials-coop-checkpoint-v236.js"
+      ],
+      "assessment": "A V237 sandbox fork must verify the compatible complete transcript before reconstructing its chosen native operation. It neither hydrates an untrusted snapshot nor settles a campaign ticket. The separate V236 co-op memory remains; network/rollback/ranking are not implemented."
+    },
+    {
+      "source": "general",
+      "sections": "24-29",
+      "id": "progression-validation",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-progress-v96.js",
+        "src/xeno-trials-archive-walk-v237.js",
+        "src/xeno-trials-replay-takeover-v237.js"
+      ],
+      "assessment": "Native sandbox takeover and archive walking must preserve campaign tickets and awards. The former remains pedagogical and the latter delegates existing clue/fragment proof transactions; movement alone grants no character or economic reward."
+    },
+    {
+      "source": "extension01",
+      "sections": "33-38",
+      "id": "teams-tag-assists",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-tag-v232.js",
+        "src/xeno-trials-assists-v232.js",
+        "src/xeno-trials-duo-v236.js",
+        "src/xeno-trials-assist-counterplay-v239.js",
+        "src/xeno-trials-defense-v208.js",
+        "src/xeno-trials-ripostes-v208.js"
+      ],
+      "assessment": "Optional localtag+assists admits Super+Assist for both logical owners, requires two living available members and their earned resources, then aligns real native action windows. Actual damage, interrupts, whiffs, guard and exposed reserve remain physical; missing unique duo choreography and team finishers are not closed. V239 permits the existing native riposte after a melee parry against the exact exposed light/heavy support, with42ticks recovery and full native costs. It never redirects counter contact to the active teammate; existing caste secondary effects remain unchanged. Other counterplay profiles remain open."
+    },
+    {
+      "source": "extension01",
+      "sections": "31-32",
+      "id": "taunts-selection",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-selection-motion-v230.js",
+        "src/xeno-trials-presentation-v211.js"
+      ],
+      "assessment": "Existing taunts retain their rules. V240 adds exact painted selection cells for Runner, adult Neomorph, Prowler and Spitter; full actor-specific painted choreography remains partial."
+    },
+    {
+      "source": "extension01",
+      "sections": "39",
+      "id": "clash",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-clash-v233.js",
+        "src/xeno-trials-clash-v237.js",
+        "src/xeno-trials-engine-v96.js"
+      ],
+      "assessment": "V237 scopes one additional optional airborne melee compatibility group from true native uncommitted contacts. The historical grounded group, independent responses, third-party refusal and bounded clocks remain authoritative. Other groups/campaign/network are open."
+    },
+    {
+      "source": "extension01",
+      "sections": "42-43",
+      "id": "bonus-stages",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-archive-map-v234.js",
+        "src/xeno-trials-investigations-v235.js",
+        "src/xeno-trials-archive-survey-v238.js",
+        "src/xeno-trials-archive-survey-ui-v238.js"
+      ],
+      "assessment": "The12-node/14-link archive walk retains V234 fragment proofs and storage. V238 adds an optional ordered three-relay physical survey followed by console return, not a new franchise arena, fragment, roster entry or economic reward."
+    },
+    {
+      "source": "extension02",
+      "sections": "50-53,63",
+      "id": "slots-discovery",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-investigations-v236.js",
+        "src/xeno-trials-archive-walk-v237.js",
+        "src/xeno-trials-archive-walk-ui-v237.js"
+      ],
+      "assessment": "The relay survey remains a visible original MIRE terminal activity. Global secret/rumour/identified masking across roster names, images, voices, codex and accessible labels remains unimplemented."
+    },
+    {
+      "source": "extension02",
+      "sections": "54-56",
+      "id": "costumes-stages-routes",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-character-routes-v236.js",
+        "src/xeno-trials-archive-walk-v237.js"
+      ],
+      "assessment": "202models and131arenas retain identifiers. V240 adds no route, arena or costume; its36new painted drawings are separately admitted project adaptations with canonExact:false."
+    },
+    {
+      "source": "extension02",
+      "sections": "57-58,64-65",
+      "id": "local-acquisition",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-archive-map-v234.js",
+        "src/xeno-trials-archive-walk-v237.js",
+        "src/xeno-trials-progress-v96.js"
+      ],
+      "assessment": "Walking interactions must delegate existing evidence/claim rules and preserve owner/idempotence checks. No new currency, paid ticket or server entitlement comes from entering a corridor."
+    },
+    {
+      "source": "extension02",
+      "sections": "59-62,66-67",
+      "id": "subscriber-access",
+      "status": "deferred",
+      "evidence": [
+        "src/xeno-trials-offline-v223.js",
+        "src/xeno-trials-progress-v96.js"
+      ],
+      "assessment": "No verified membership service, subscription offer or entitlement backend is added. Cached media, local acquisitions, loans, cooperative results and enquiry clues do not authenticate subscription access or expiry."
+    },
+    {
+      "source": "extension01",
+      "sections": "40-41",
+      "id": "entities-projectile-ownership",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-engine-v96.js",
+        "src/xeno-trials-coop-v234.js",
+        "src/xeno-trials-coop-v235.js"
+      ],
+      "assessment": "Reserve/member and P1/P2 instance ownership remain explicit. The cooperative director finds the actual enemy boss while its two friendly slots remain stable. Projectiles and acid preserve real emitters, telegraphs identify the boss attack instance, and enemies target a living friendly. No ally is consumed as an enemy wave slot or harmed by friendly fire. Other trap-selection/assist-target contact groups remain open. V239 adds exact assist-deployment proof for counter contact; placed traps and other contact groups remain open."
+    },
+    {
+      "source": "extension01",
+      "sections": "44-49",
+      "id": "extension-production-validation",
+      "status": "adapted",
+      "evidence": [
+        "docs/forge/xeno-trials/backlog-v237.json",
+        "docs/forge/xeno-trials/V237-PRIORITIES.md"
+      ],
+      "assessment": "All66requirements,68sections,640review units and8616anchors preserve their source objects and identities. V242 adds64previously absent main-phase cells, not64complete animations; full Bible/canonical1:1 completion remains false."
+    }
+  ],
+  "sectionMapCorrection": "V232 Extension01 ranges were approximate and incorrect. V233 uses actual numbered headings:31-32 taunts,33-38 teams,39 Clash,40-41 entities,42-43 bonus/Krypt,44-49 production/interface/validation. V232 kept immutable as historical evidence.",
+  "tracking": {
+    "priorities": "docs/forge/xeno-trials/V250-PRIORITIES.md",
+    "backlog": "docs/forge/xeno-trials/backlog-v250.json",
+    "gameplay": "docs/forge/xeno-trials/V250-GAMEPLAY.md",
+    "workstreams": 66,
+    "sourceSections": 68,
+    "sourceReviewUnits": 640,
+    "legacyV146Anchors": 8616,
+    "modelsWithoutDedicatedRoute": 168,
+    "priorityP3": "local-user-requested-scheduling-not-a-Bible-priority"
+  },
+  "baseline": "409126f5ce4b4ca5e63a17f3448a94a139b26409",
+  "revision": 250,
+  "sourceDocuments": [
+    {
+      "id": "general",
+      "file": "Combat_Games_Guide_General_v1.0.txt",
+      "proofId": "XT250-PRIVATE-PROOF-018",
+      "sha256": "11d47b890fb1dbcc5cb194349f375786a823a98b8544db76d7d23c9c7e11deea",
+      "suppliedBy": "reprise-v230",
+      "redistributed": false
+    },
+    {
+      "id": "extension01",
+      "file": "Combat_Games_Extension_01_Tag_Taunts_Bonus_v1.0.txt",
+      "proofId": "XT250-PRIVATE-PROOF-019",
+      "sha256": "fc0b6b418218a757bf4980cc02111529445b1d683b151618970020e8d6433c83",
+      "suppliedBy": "reprise-v230",
+      "redistributed": false
+    },
+    {
+      "id": "extension02",
+      "file": "Combat_Games_Extension_02_Slots_Verrouilles_Deblocages_Abonnes_v1.0.txt",
+      "proofId": "XT250-PRIVATE-PROOF-020",
+      "sha256": "b55e17f4abe75920d8d1c9e2e17057ce9831cf60c470ae537c584b3b9cd188f0",
+      "suppliedBy": "reprise-v230",
+      "redistributed": false
+    }
+  ],
+  "sourceOnly": true,
+  "globalCompletionClaim": false,
+  "canonExactApproval": false,
+  "previousCoverageFile": "docs/forge/xeno-trials/combat-guide-coverage-v249.json",
+  "historicalSnapshots": [
+    {
+      "path": "docs/forge/xeno-trials/combat-guide-coverage-v249.json",
+      "sha256": "6e988e10eacb5cae3f8ac22e71a1548ff09de7c5957dc21f378cd304ed0b0e48",
+      "immutableHistoricalSnapshot": true
+    }
+  ],
+  "targetedVerification": [
+    {
+      "id": "XT250-PAINTED-XENO",
+      "revision": 250,
+      "kind": "source-family-native-contract",
+      "status": "passed",
+      "actualCases": 12,
+      "newV250ScriptCases": 12,
+      "additionalHistoricalTargetedCases": 0,
+      "testFiles": [
+        "scripts/verify-xeno-trials-painted-xeno-v250.mjs"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/xeno-trials-painted-xeno-v250.js",
+          "sha256": "94ec1c66d970a710f7c1efbf2c723750aaaf9a55d1e67829dd9bd592474604c5"
+        },
+        {
+          "path": "scripts/verify-xeno-trials-painted-xeno-v250.mjs",
+          "sha256": "28d2406ec53128e3df00662c0796fcf935f17173286c00716814a5b3424666e0"
+        }
+      ],
+      "proofs": [
+        {
+          "proofId": "XT250-PRIVATE-PROOF-001",
+          "sha256": "fc2c80bd776e0fdfb40c147bcc22df391f1fabc1f26d495d0c88ad009bb39fc5"
+        },
+        {
+          "proofId": "XT250-PRIVATE-PROOF-002",
+          "sha256": "7775c92be817491ce8d9622bb7077f3f75192365173ae8f2b228f4f35d4104c8"
+        }
+      ],
+      "reporterFormat": "spec",
+      "requirementIds": [
+        "XT-P1-ASSETS",
+        "XT-P1-ART-BLOCKED"
+      ],
+      "sourceOnly": true,
+      "finalAcceptanceClaim": false,
+      "countsAddedToFinal": false
+    },
+    {
+      "id": "XT250-PAINTED-SYNTH",
+      "revision": 250,
+      "kind": "source-family-native-contract",
+      "status": "passed",
+      "actualCases": 7,
+      "newV250ScriptCases": 7,
+      "additionalHistoricalTargetedCases": 0,
+      "testFiles": [
+        "scripts/verify-xeno-trials-painted-synth-v250.mjs"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/xeno-trials-painted-synth-v250.js",
+          "sha256": "e01cac1c5657ea81e37e177551e5869573a57ebfcb17eea99bc362f1c31b100a"
+        },
+        {
+          "path": "scripts/verify-xeno-trials-painted-synth-v250.mjs",
+          "sha256": "e3e356c7895ffee3861980e519e9a2aff025b18911647bf06cda2602e16efa12"
+        }
+      ],
+      "proofs": [
+        {
+          "proofId": "XT250-PRIVATE-PROOF-003",
+          "sha256": "b18682eb6ce84f2316e72da79fc720dce543f86313fa927490ab6bd00f4ecd84"
+        },
+        {
+          "proofId": "XT250-PRIVATE-PROOF-004",
+          "sha256": "b3f936f1c71d7eb8b4531a8949fca3e98e6bf67ebe1c1afc010c084ab0319a96"
+        }
+      ],
+      "reporterFormat": "spec",
+      "requirementIds": [
+        "XT-P1-ASSETS",
+        "XT-P1-ART-BLOCKED"
+      ],
+      "sourceOnly": true,
+      "finalAcceptanceClaim": false,
+      "countsAddedToFinal": false
+    },
+    {
+      "id": "XT250-PAINTED-HUMANOID",
+      "revision": 250,
+      "kind": "source-family-native-contract",
+      "status": "passed",
+      "actualCases": 10,
+      "newV250ScriptCases": 10,
+      "additionalHistoricalTargetedCases": 0,
+      "testFiles": [
+        "scripts/verify-xeno-trials-painted-humanoid-v250.mjs"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/xeno-trials-painted-humanoid-v250.js",
+          "sha256": "d7af295e54e1be5a3a28338967cecfbbf059cd37a7bfe9b1b9cc362b0fea42e4"
+        },
+        {
+          "path": "scripts/verify-xeno-trials-painted-humanoid-v250.mjs",
+          "sha256": "b70af095b26de4ad0c8a5f8f67bd2985a279929ed616318bc4a8a0bf10009648"
+        }
+      ],
+      "proofs": [
+        {
+          "proofId": "XT250-PRIVATE-PROOF-005",
+          "sha256": "5926404f6f58b28b6c5563a9e748536d07db69cc2d9a10f16da902dbbf948367"
+        },
+        {
+          "proofId": "XT250-PRIVATE-PROOF-006",
+          "sha256": "96d11ebfe8c290cddc1915d3ec7d4ea8af70755b51fe02c385d91dbcb9b9bb6a"
+        }
+      ],
+      "reporterFormat": "spec",
+      "requirementIds": [
+        "XT-P1-ASSETS",
+        "XT-P1-ART-BLOCKED"
+      ],
+      "sourceOnly": true,
+      "finalAcceptanceClaim": false,
+      "countsAddedToFinal": false
+    },
+    {
+      "id": "XT250-PAINTED-RETRIES",
+      "revision": 250,
+      "kind": "source-family-native-contract",
+      "status": "passed",
+      "actualCases": 8,
+      "newV250ScriptCases": 8,
+      "additionalHistoricalTargetedCases": 0,
+      "testFiles": [
+        "scripts/verify-xeno-trials-painted-retries-v250.mjs"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/xeno-trials-painted-retries-v250.js",
+          "sha256": "1888ea1d54ebf7020da1d711f967db0a31c7f008c1cd2b61fdca1d851b5d72de"
+        },
+        {
+          "path": "scripts/verify-xeno-trials-painted-retries-v250.mjs",
+          "sha256": "2d0237a2a19b604f58a157c4b6eaaee137b329fa6518cbd5c037248d5bd7d809"
+        }
+      ],
+      "proofs": [
+        {
+          "proofId": "XT250-PRIVATE-PROOF-007",
+          "sha256": "099476e1e738c7547da92e9875423c022bd73eec6a8f20e9bed8c0f85358d238"
+        },
+        {
+          "proofId": "XT250-PRIVATE-PROOF-008",
+          "sha256": "08091ce0849b5ed8909660c7082ecc9c10f9cf7a57fd2abb6e96a17cd6f0681d"
+        }
+      ],
+      "reporterFormat": "spec",
+      "requirementIds": [
+        "XT-P1-ASSETS",
+        "XT-P1-ART-BLOCKED"
+      ],
+      "sourceOnly": true,
+      "finalAcceptanceClaim": false,
+      "countsAddedToFinal": false
+    },
+    {
+      "id": "XT250-PAINTED-COMMON",
+      "revision": 250,
+      "kind": "source-common-contract",
+      "status": "passed",
+      "actualCases": 23,
+      "newV250ScriptCases": 23,
+      "additionalHistoricalTargetedCases": 0,
+      "testFiles": [
+        "scripts/verify-xeno-trials-painted-atlas-v250.mjs"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/xeno-trials-painted-atlas-v250.js",
+          "sha256": "eaf548359c5e1b520b65d6b953ec682948cfa31af001233cfb1f124b3aad48f8"
+        },
+        {
+          "path": "scripts/verify-xeno-trials-painted-atlas-v250.mjs",
+          "sha256": "f035fc7854ea0ae34f34ad917e87002b8a88b88be9267896e86f2a0f180a1f94"
+        }
+      ],
+      "proofs": [
+        {
+          "proofId": "XT250-PRIVATE-PROOF-009",
+          "sha256": "7a9c1b32c02e312f82ea45f3c00011599addcf9c7ea53957a617a33c8fc8d6a8"
+        },
+        {
+          "proofId": "XT250-PRIVATE-PROOF-010",
+          "sha256": "43b3b694bf1687fef1d4a6d500751bb4537bce78b44c35245de19541b163cc60"
+        }
+      ],
+      "reporterFormat": "tap",
+      "requirementIds": [
+        "XT-P1-ASSETS",
+        "XT-P1-ART-BLOCKED"
+      ],
+      "sourceOnly": true,
+      "finalAcceptanceClaim": false,
+      "countsAddedToFinal": false
+    },
+    {
+      "id": "XT250-NATIVE-ART",
+      "revision": 250,
+      "kind": "source-native-command-renderer",
+      "status": "passed",
+      "actualCases": 45,
+      "newV250ScriptCases": 45,
+      "additionalHistoricalTargetedCases": 0,
+      "testFiles": [
+        "scripts/verify-xeno-trials-runtime-v250.mjs"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/xeno-trials-runtime-v96.js",
+          "sha256": "1eb161a16877c22414cd391811998ee6b3f5021a4df49cda9b214744d2a904a1"
+        },
+        {
+          "path": "src/xeno-trials-presentation-art-v230.js",
+          "sha256": "9d7b8ea655d6165bbeb0078cbd422d376c920ce0fc6a09c2e81a46c048058319"
+        },
+        {
+          "path": "src/xeno-trials-painted-atlas-v250.js",
+          "sha256": "eaf548359c5e1b520b65d6b953ec682948cfa31af001233cfb1f124b3aad48f8"
+        },
+        {
+          "path": "scripts/verify-xeno-trials-runtime-v250.mjs",
+          "sha256": "29ab099961a80f1809c3fb519dcadd0f73b3d030b5da64178e00249314ee2358"
+        }
+      ],
+      "proofs": [
+        {
+          "proofId": "XT250-PRIVATE-PROOF-011",
+          "sha256": "7a9c1b32c02e312f82ea45f3c00011599addcf9c7ea53957a617a33c8fc8d6a8"
+        },
+        {
+          "proofId": "XT250-PRIVATE-PROOF-012",
+          "sha256": "70732329cfadd2e5d5f081954d5f3c00d7ce73b63fcf5b8196b222cf2c80410c"
+        }
+      ],
+      "reporterFormat": "tap",
+      "requirementIds": [
+        "XT-P1-ASSETS",
+        "XT-P1-ART-BLOCKED"
+      ],
+      "sourceOnly": true,
+      "finalAcceptanceClaim": false,
+      "countsAddedToFinal": false
+    },
+    {
+      "id": "XT250-AUTONOMOUS-AIMED-ACID",
+      "revision": 250,
+      "kind": "source-native-gameplay",
+      "status": "passed",
+      "actualCases": 93,
+      "newV250ScriptCases": 16,
+      "additionalHistoricalTargetedCases": 77,
+      "testFiles": [
+        "scripts/verify-xeno-trials-ai-v250.mjs"
+      ],
+      "sourceFiles": [
+        {
+          "path": "src/xeno-trials-ai-v250.js",
+          "sha256": "cdfaea651837d2da14935c2dec5307bab13140d5b209acb0cd59959d11da5a3f"
+        },
+        {
+          "path": "src/xeno-trials-engine-v96.js",
+          "sha256": "ae8d92221849c3e3e43aeb5dd9506a0344da1bb7e145407ca6e7cdcab65a83ff"
+        },
+        {
+          "path": "src/xeno-trials-replay-v232.js",
+          "sha256": "bc0da3c5b10d3d664213e24e39107ba8de9e50c1eedc6a9974a488271f50bf3b"
+        },
+        {
+          "path": "scripts/verify-xeno-trials-ai-v250.mjs",
+          "sha256": "7f03412cfdb6da6bf8f18d975db2fafae2852ae1e8eb9783ca195ccf527de978"
+        }
+      ],
+      "proofs": [
+        {
+          "proofId": "XT250-PRIVATE-PROOF-013",
+          "sha256": "033d0e4716e66230be8751fa80b9c93847789ef86a4207edf690f3adae0c428f"
+        },
+        {
+          "proofId": "XT250-PRIVATE-PROOF-014",
+          "sha256": "66ecb3b1a564252f7439a5c806515709bb8c82daaadff3c836c0fbb1a7de7a4e"
+        }
+      ],
+      "reporterFormat": "spec",
+      "requirementIds": [
+        "XT-P1-AI",
+        "XT-P0-DEFENSE",
+        "XT-P1-ENEMIES"
+      ],
+      "sourceOnly": true,
+      "finalAcceptanceClaim": false,
+      "countsAddedToFinal": false
+    }
+  ],
+  "sourceBrowserObservations": [],
+  "verificationState": "source-only-targeted-proofs-final-acceptance-pending",
+  "deliveryScope": "Only exact admitted V250 drawings and the bounded current AI change; no prior result is promoted to current acceptance.",
+  "v250": {
+    "sourceOnly": true,
+    "baselineCommit": "409126f5ce4b4ca5e63a17f3448a94a139b26409",
+    "counts": {
+      "normalInitialImageCalls": 12,
+      "directRetryImageCalls": 2,
+      "qualityEditImageCalls": 2,
+      "totalImageCalls": 16,
+      "successfulPNGOutputsIncludingExcludedVersions": 16,
+      "familyAcceptedFinalPNGFiles": 14,
+      "excludedSuccessfulOutputVersions": 2,
+      "normalDistinctDrawingsProduced": 48,
+      "retryDistinctDrawingsProduced": 8,
+      "distinctDrawingsProduced": 56,
+      "familyAcceptedDrawings": 56,
+      "normalRefusals": 0,
+      "retryRefusals": 0,
+      "totalRefusals": 0,
+      "rasterPixelEdits": 0,
+      "newRosterIdentities": 0,
+      "extraDistinctKeysFromQualityEdits": 0,
+      "normalTargetDrawings": 48,
+      "normalInitialPlannedDrawings": 48,
+      "normalRegistryAdmittedDrawings": 48,
+      "normalRegistryPNGFiles": 12,
+      "registryAdmittedDrawings": 56,
+      "registryPNGFiles": 14,
+      "registryExistingIdentities": 14,
+      "retriedDrawings": 8,
+      "retriedPNGFiles": 2,
+      "newAttackDrawings": 42,
+      "newGuardDrawings": 9,
+      "newPassiveLowDrawings": 2,
+      "newEvadeDrawings": 3,
+      "newPresentationDrawings": 0,
+      "cumulativePaintedRegistryFrames": 532,
+      "cumulativePaintedRegistryPNGFiles": 134,
+      "newRosterModels": 0,
+      "newArenas": 0,
+      "newRoutes": 0,
+      "newChapters": 0,
+      "newAdvancedWorkshop": 0,
+      "advancedWorkshops": 11
+    },
+    "spritePlan": {
+      "status": "SOURCE_ADMITTED_FINAL_ACCEPTANCE_PENDING",
+      "schema": 250,
+      "baselineCommit": "409126f5ce4b4ca5e63a17f3448a94a139b26409",
+      "counts": {
+        "normalInitialImageCalls": 12,
+        "directRetryImageCalls": 2,
+        "qualityEditImageCalls": 2,
+        "totalImageCalls": 16,
+        "successfulPNGOutputsIncludingExcludedVersions": 16,
+        "familyAcceptedFinalPNGFiles": 14,
+        "excludedSuccessfulOutputVersions": 2,
+        "normalDistinctDrawingsProduced": 48,
+        "retryDistinctDrawingsProduced": 8,
+        "distinctDrawingsProduced": 56,
+        "familyAcceptedDrawings": 56,
+        "normalRefusals": 0,
+        "retryRefusals": 0,
+        "totalRefusals": 0,
+        "rasterPixelEdits": 0,
+        "newRosterIdentities": 0,
+        "extraDistinctKeysFromQualityEdits": 0,
+        "normalTargetDrawings": 48,
+        "normalInitialPlannedDrawings": 48,
+        "normalRegistryAdmittedDrawings": 48,
+        "normalRegistryPNGFiles": 12,
+        "registryAdmittedDrawings": 56,
+        "registryPNGFiles": 14,
+        "registryExistingIdentities": 14,
+        "retriedDrawings": 8,
+        "retriedPNGFiles": 2,
+        "newAttackDrawings": 42,
+        "newGuardDrawings": 9,
+        "newPassiveLowDrawings": 2,
+        "newEvadeDrawings": 3,
+        "newPresentationDrawings": 0,
+        "cumulativePaintedRegistryFrames": 532,
+        "cumulativePaintedRegistryPNGFiles": 134,
+        "newRosterModels": 0,
+        "newArenas": 0,
+        "newRoutes": 0,
+        "newChapters": 0,
+        "newAdvancedWorkshop": 0,
+        "advancedWorkshops": 11
+      },
+      "targets": [
+        {
+          "fighterId": "drive-v123-acm-crusher",
+          "profileId": "pose-v123-drive-acm-crusher",
+          "variant": null,
+          "normalLot": true,
+          "edition": "Aliens: Colonial Marines (2013)",
+          "editionQualification": "Sprite utilisateur importé avec ses pixels natifs et son alpha mesuré. Version originale et identité précédente conservées. Pose fixe ; taille, collisions et statistiques de simulation adaptées au projet. Aucune animation complète ni fidélité canonique 1:1 certifiée.",
+          "source": {
+            "path": "/assets/user/drive-v123/enemies/acm-crusher.png",
+            "sha256": "7c4ec54415712f6ff0a03cda10d39c04b5114ae4fdf75f52fb5d46d2fb21db25",
+            "physicalWidth": 1536,
+            "physicalHeight": 1024,
+            "format": "PNG",
+            "width": 1536,
+            "height": 1024,
+            "logicalWidth": 1536,
+            "logicalHeight": 1024,
+            "textureWidth": 1536,
+            "textureHeight": 1024,
+            "rect": [
+              0,
+              0,
+              1536,
+              1024
+            ],
+            "facing": 1,
+            "logicalVersusPhysical": "logical-source-size-equals-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-drive-v123-acm-crusher-low-windup",
+              "kind": "pose",
+              "action": "low",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-drive-v123-acm-crusher-low-contact",
+              "kind": "pose",
+              "action": "low",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-drive-v123-acm-crusher-low-recovery",
+              "kind": "pose",
+              "action": "low",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-drive-v123-acm-crusher-evade",
+              "kind": "evade",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/xeno/drive-acm-crusher-low-evade-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        },
+        {
+          "fighterId": "drive-v123-game-combat-synthetic-avp2",
+          "profileId": "pose-v123-drive-game-combat-synthetic-avp2",
+          "variant": null,
+          "normalLot": true,
+          "edition": "Aliens versus Predator 2 (2001)",
+          "editionQualification": "Existing exact project/user adaptation; no canonical1:1 approval or borrowed edition.",
+          "source": {
+            "path": "/assets/user/drive-v123/enemies/game-combat-synthetic-avp2.png",
+            "sha256": "152450addbfcb4bdd7e8ec35c7c1f43a465d51056028551b26261090cb091ed6",
+            "physicalWidth": 1024,
+            "physicalHeight": 1536,
+            "format": "PNG",
+            "width": 1024,
+            "height": 1536,
+            "logicalWidth": 1024,
+            "logicalHeight": 1536,
+            "textureWidth": 1024,
+            "textureHeight": 1536,
+            "rect": [
+              0,
+              0,
+              1024,
+              1536
+            ],
+            "facing": 1,
+            "logicalVersusPhysical": "logical-source-size-equals-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-drive-v123-game-combat-synthetic-avp2-heavy-windup",
+              "kind": "pose",
+              "action": "heavy",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-drive-v123-game-combat-synthetic-avp2-heavy-contact",
+              "kind": "pose",
+              "action": "heavy",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-drive-v123-game-combat-synthetic-avp2-heavy-recovery",
+              "kind": "pose",
+              "action": "heavy",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-drive-v123-game-combat-synthetic-avp2-guard",
+              "kind": "guard",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/synth/combat-synthetic-avp2-heavy-guard-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        },
+        {
+          "fighterId": "drive-v123-game-working-joe-hazard",
+          "profileId": "pose-v123-drive-game-working-joe-hazard",
+          "variant": null,
+          "normalLot": true,
+          "edition": "Alien: Isolation (2014)",
+          "editionQualification": "Existing exact project/user adaptation; no canonical1:1 approval or borrowed edition.",
+          "source": {
+            "path": "/assets/user/drive-v123/enemies/game-working-joe-hazard.png",
+            "sha256": "15f264d12367d9bc3377839864ade8e9eb502126f16fc58bff832456ceec8b07",
+            "physicalWidth": 1024,
+            "physicalHeight": 1536,
+            "format": "PNG",
+            "width": 1024,
+            "height": 1536,
+            "logicalWidth": 1024,
+            "logicalHeight": 1536,
+            "textureWidth": 1024,
+            "textureHeight": 1536,
+            "rect": [
+              0,
+              0,
+              1024,
+              1536
+            ],
+            "facing": 1,
+            "logicalVersusPhysical": "logical-source-size-equals-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-drive-v123-game-working-joe-hazard-low-windup",
+              "kind": "pose",
+              "action": "low",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-drive-v123-game-working-joe-hazard-low-contact",
+              "kind": "pose",
+              "action": "low",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-drive-v123-game-working-joe-hazard-low-recovery",
+              "kind": "pose",
+              "action": "low",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-drive-v123-game-working-joe-hazard-guard",
+              "kind": "guard",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/synth/hazard-joe-low-guard-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        },
+        {
+          "fighterId": "drive-v123-prometheus-engineer-chair-suit-v16",
+          "profileId": "pose-v123-drive-prometheus-engineer-chair-suit-v16",
+          "variant": null,
+          "normalLot": true,
+          "edition": "Prometheus (2012)",
+          "editionQualification": "Exact existing V123 Altered user specimen, qualified with Prometheus (2012) edition context; separate from its original Space Jockey counterpart.",
+          "source": {
+            "path": "/assets/user/drive-v123/enemies/prometheus-engineer-chair-suit-v16.png",
+            "sha256": "8c39f9677bd34a97ff3e64e8189c9c31dcbea8b34d792f5372312d340d8da743",
+            "physicalWidth": 1024,
+            "physicalHeight": 1536,
+            "format": "PNG",
+            "width": 1024,
+            "height": 1536,
+            "logicalWidth": 1024,
+            "logicalHeight": 1536,
+            "textureWidth": 1024,
+            "textureHeight": 1536,
+            "rect": [
+              0,
+              0,
+              1024,
+              1536
+            ],
+            "facing": 1,
+            "logicalVersusPhysical": "logical-source-size-equals-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-drive-v123-prometheus-engineer-chair-suit-v16-low-windup",
+              "kind": "pose",
+              "action": "low",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-drive-v123-prometheus-engineer-chair-suit-v16-low-contact",
+              "kind": "pose",
+              "action": "low",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-drive-v123-prometheus-engineer-chair-suit-v16-low-recovery",
+              "kind": "pose",
+              "action": "low",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-drive-v123-prometheus-engineer-chair-suit-v16-evade",
+              "kind": "evade",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        },
+        {
+          "fighterId": "import-engineer-armorsuit",
+          "profileId": "pose-v105-import-engineer-armorsuit",
+          "variant": null,
+          "normalLot": true,
+          "edition": "Pack 270926 — design utilisateur, simulation non canonique",
+          "editionQualification": "Exact supplied Pack270926 user design; no certified film costume or canonical reconstruction is claimed.",
+          "source": {
+            "path": "/assets/openai/sprites/static-import-v105/engineer-armorsuit.png",
+            "sha256": "8ec6c6e19885f2ff4f1a368d1944f01dce11423e62f59271fb03da9a528faddc",
+            "physicalWidth": 904,
+            "physicalHeight": 1739,
+            "format": "PNG",
+            "width": 904,
+            "height": 1739,
+            "logicalWidth": 904,
+            "logicalHeight": 1739,
+            "textureWidth": 904,
+            "textureHeight": 1739,
+            "rect": [
+              0,
+              0,
+              904,
+              1739
+            ],
+            "facing": 1,
+            "logicalVersusPhysical": "logical-source-size-equals-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-import-engineer-armorsuit-heavy-windup",
+              "kind": "pose",
+              "action": "heavy",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-import-engineer-armorsuit-heavy-contact",
+              "kind": "pose",
+              "action": "heavy",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-import-engineer-armorsuit-heavy-recovery",
+              "kind": "pose",
+              "action": "heavy",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-import-engineer-armorsuit-guard",
+              "kind": "guard",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        },
+        {
+          "fighterId": "import-engineer-battlesuit",
+          "profileId": "pose-v106-import-engineer-battlesuit",
+          "variant": null,
+          "normalLot": true,
+          "edition": "Pack 270926 — design utilisateur, simulation non canonique",
+          "editionQualification": "Exact supplied Pack270926 user design; no certified film costume or canonical reconstruction is claimed.",
+          "source": {
+            "path": "/assets/openai/sprites/static-import-v106/engineer-battlesuit.png",
+            "sha256": "ac70046fea2137b88645df096713e9a8740d8916c7fde59f03d4514d7d055a5d",
+            "physicalWidth": 1119,
+            "physicalHeight": 1405,
+            "format": "PNG",
+            "width": 1119,
+            "height": 1405,
+            "logicalWidth": 1119,
+            "logicalHeight": 1405,
+            "textureWidth": 1119,
+            "textureHeight": 1405,
+            "rect": [
+              0,
+              0,
+              1119,
+              1405
+            ],
+            "facing": -1,
+            "logicalVersusPhysical": "logical-source-size-equals-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-import-engineer-battlesuit-heavy-windup",
+              "kind": "pose",
+              "action": "heavy",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-import-engineer-battlesuit-heavy-contact",
+              "kind": "pose",
+              "action": "heavy",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-import-engineer-battlesuit-heavy-recovery",
+              "kind": "pose",
+              "action": "heavy",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-import-engineer-battlesuit-guard",
+              "kind": "guard",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/humanoid/engineer-battlesuit-heavy-guard-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        },
+        {
+          "fighterId": "import-engineer-respirator",
+          "profileId": "pose-v106-import-engineer-respirator",
+          "variant": null,
+          "normalLot": true,
+          "edition": "Pack 270926 — design utilisateur, simulation non canonique",
+          "editionQualification": "Exact supplied Pack270926 user design; no certified film costume or canonical reconstruction is claimed.",
+          "source": {
+            "path": "/assets/openai/sprites/static-import-v106/engineer-respirator.png",
+            "sha256": "f28aaede973fe09efba81c2ed631587f41999741fb1366c80f3f65fec584a97d",
+            "physicalWidth": 1085,
+            "physicalHeight": 1449,
+            "format": "PNG",
+            "width": 1085,
+            "height": 1449,
+            "logicalWidth": 1085,
+            "logicalHeight": 1449,
+            "textureWidth": 1085,
+            "textureHeight": 1449,
+            "rect": [
+              0,
+              0,
+              1085,
+              1449
+            ],
+            "facing": 1,
+            "logicalVersusPhysical": "logical-source-size-equals-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-import-engineer-respirator-low-windup",
+              "kind": "pose",
+              "action": "low",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-import-engineer-respirator-low-contact",
+              "kind": "pose",
+              "action": "low",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-import-engineer-respirator-low-recovery",
+              "kind": "pose",
+              "action": "low",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-import-engineer-respirator-guard",
+              "kind": "guard",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/humanoid/engineer-respirator-low-guard-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        },
+        {
+          "fighterId": "import-game-afe-synth-warden",
+          "profileId": "pose-v106-import-game-afe-synth-warden",
+          "variant": null,
+          "normalLot": true,
+          "edition": "Aliens: Fireteam Elite (2021)",
+          "editionQualification": "Existing exact project/user adaptation; no canonical1:1 approval or borrowed edition.",
+          "source": {
+            "path": "/assets/openai/sprites/static-game-v106/game-afe-synth-warden.png",
+            "sha256": "019e4e3a3c1c184b8ded522ce17d129ba844965abbfbcb62d61d0f7598d9462e",
+            "physicalWidth": 1024,
+            "physicalHeight": 1536,
+            "format": "PNG",
+            "width": 1024,
+            "height": 1536,
+            "logicalWidth": 1024,
+            "logicalHeight": 1536,
+            "textureWidth": 1024,
+            "textureHeight": 1536,
+            "rect": [
+              0,
+              0,
+              1024,
+              1536
+            ],
+            "facing": -1,
+            "logicalVersusPhysical": "logical-source-size-equals-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-import-game-afe-synth-warden-anti-air-windup",
+              "kind": "pose",
+              "action": "anti-air",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-import-game-afe-synth-warden-anti-air-contact",
+              "kind": "pose",
+              "action": "anti-air",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-import-game-afe-synth-warden-anti-air-recovery",
+              "kind": "pose",
+              "action": "anti-air",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-import-game-afe-synth-warden-low",
+              "kind": "low",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/synth/synth-warden-anti-air-low-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        },
+        {
+          "fighterId": "import-wy-covenant-david",
+          "profileId": "pose-v106-import-wy-covenant-david",
+          "variant": null,
+          "normalLot": true,
+          "edition": "Pack 270926 — design utilisateur, simulation non canonique",
+          "editionQualification": "Existing exact project/user adaptation; no canonical1:1 approval or borrowed edition.",
+          "source": {
+            "path": "/assets/openai/sprites/static-import-v106/wy-covenant-david.png",
+            "sha256": "f0b7e966868af9f5020ad84f9413ec20de0932bbd1b304ae507e7acf9ca6bf73",
+            "physicalWidth": 1198,
+            "physicalHeight": 1313,
+            "format": "PNG",
+            "width": 1198,
+            "height": 1313,
+            "logicalWidth": 1198,
+            "logicalHeight": 1313,
+            "textureWidth": 1198,
+            "textureHeight": 1313,
+            "rect": [
+              0,
+              0,
+              1198,
+              1313
+            ],
+            "facing": -1,
+            "logicalVersusPhysical": "logical-source-size-equals-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-import-wy-covenant-david-light-windup",
+              "kind": "pose",
+              "action": "light",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-import-wy-covenant-david-light-contact",
+              "kind": "pose",
+              "action": "light",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-import-wy-covenant-david-light-recovery",
+              "kind": "pose",
+              "action": "light",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-import-wy-covenant-david-guard",
+              "kind": "guard",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/synth/david-pack270926-light-guard-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        },
+        {
+          "fighterId": "mantis",
+          "profileId": "pose-v96-kenner-mantis",
+          "variant": null,
+          "normalLot": true,
+          "edition": "Aliens — Kenner / NECA Series 10",
+          "editionQualification": "Adaptation fan-made du Mantis Alien Kenner Tribute NECA, comparée visuellement à Mantis1 : matière verte translucide, exosquelette gris argent, longue crête ajourée, deux avant-bras allongés dentelés, deux jambes et queue segmentée. Pose et détails sont interprétés, sans certification 1:1. Canvas natif complet conservé sans recadrage ; marge supérieure de six pixels au seuil alpha 16 et franges alpha très faibles au bord documentées. Identité de figurine/licence, pas caste de film ; groupe engineered et statistiques sont un placement de jeu non canonique, sans mécanique de saisie ni animation dédiée.",
+          "source": {
+            "path": "/assets/openai/sprites/static-enemy-v96/mantis-alien-neca.png",
+            "sha256": "d84bcb3069b7eb0119fb627a6f5aef5eb60da3478b3e18a9d254a4302a564ef7",
+            "physicalWidth": 1226,
+            "physicalHeight": 1283,
+            "format": "PNG",
+            "width": 1226,
+            "height": 1283,
+            "logicalWidth": 1226,
+            "logicalHeight": 1283,
+            "textureWidth": 1226,
+            "textureHeight": 1283,
+            "rect": [
+              0,
+              0,
+              1226,
+              1283
+            ],
+            "facing": 1,
+            "logicalVersusPhysical": "logical-source-size-equals-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-mantis-low-windup",
+              "kind": "pose",
+              "action": "low",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-mantis-low-contact",
+              "kind": "pose",
+              "action": "low",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-mantis-low-recovery",
+              "kind": "pose",
+              "action": "low",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-mantis-guard",
+              "kind": "guard",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/xeno/mantis-low-guard-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        },
+        {
+          "fighterId": "mire-v209-bigchap",
+          "profileId": "v209-big-chap",
+          "variant": null,
+          "normalLot": false,
+          "edition": "Alien (1979)",
+          "editionQualification": null,
+          "source": {
+            "path": "/assets/openai/sprites/normalized/enemy-profiles-v66/enemy-004-drone-big-chap.webp",
+            "sha256": "fcbe7d2625a8878afc5d91fc34636d27f8ac6f4f40ed34bebf052a5883ccd9fb",
+            "physicalWidth": 1024,
+            "physicalHeight": 2048,
+            "format": "WEBP",
+            "width": 256,
+            "height": 256,
+            "logicalWidth": 256,
+            "logicalHeight": 256,
+            "textureWidth": 1024,
+            "textureHeight": 2048,
+            "rect": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "facing": 1,
+            "logicalVersusPhysical": "logical-source-size-differs-from-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-retry-big-chap-anti-air-windup",
+              "kind": "pose",
+              "action": "anti-air",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-retry-big-chap-anti-air-contact",
+              "kind": "pose",
+              "action": "anti-air",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-retry-big-chap-anti-air-recovery",
+              "kind": "pose",
+              "action": "anti-air",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-retry-big-chap-low",
+              "kind": "low",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/retries/big-chap-anti-air-low-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        },
+        {
+          "fighterId": "mire-v209-deacon",
+          "profileId": "castes-film_deacon_2012",
+          "variant": null,
+          "normalLot": false,
+          "edition": "Prometheus (2012)",
+          "editionQualification": null,
+          "source": {
+            "path": "/assets/user/castes-v87/film_deacon_2012.png",
+            "sha256": "6788ba772edfcb4b7989b1fa55606670c610a9fec74230316b5e36c906048853",
+            "physicalWidth": 1536,
+            "physicalHeight": 1024,
+            "format": "PNG",
+            "width": 1536,
+            "height": 1024,
+            "logicalWidth": 1536,
+            "logicalHeight": 1024,
+            "textureWidth": 1536,
+            "textureHeight": 1024,
+            "rect": [
+              0,
+              0,
+              1536,
+              1024
+            ],
+            "facing": 1,
+            "logicalVersusPhysical": "logical-source-size-equals-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-retry-deacon-low-windup",
+              "kind": "pose",
+              "action": "low",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-retry-deacon-low-contact",
+              "kind": "pose",
+              "action": "low",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-retry-deacon-low-recovery",
+              "kind": "pose",
+              "action": "low",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-retry-deacon-evade",
+              "kind": "evade",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/retries/deacon-low-evade-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        },
+        {
+          "fighterId": "panther",
+          "profileId": "pose-v94-kenner-panther",
+          "variant": null,
+          "normalLot": true,
+          "edition": "Aliens — Kenner / NECA (figurines)",
+          "editionQualification": "Adaptation fan-made du Panther Alien Ultimate Kenner Tribute NECA, relue contre la photographie fabricant Panther2. Pose fixe et canvas natif conservés ; comportement de proximité simplifié, sans gadget ou animation inventé. Identité de figurine explicite, sans certification 1:1.",
+          "source": {
+            "path": "/assets/openai/sprites/static-enemy-v94/kenner-panther-neca.png",
+            "sha256": "575f23d532b10eb34f2dd0df9e8a860e1511cdecf4e7ab20eb5fa7742acc549c",
+            "physicalWidth": 1310,
+            "physicalHeight": 1201,
+            "format": "PNG",
+            "width": 1310,
+            "height": 1201,
+            "logicalWidth": 1310,
+            "logicalHeight": 1201,
+            "textureWidth": 1310,
+            "textureHeight": 1201,
+            "rect": [
+              0,
+              0,
+              1310,
+              1201
+            ],
+            "facing": 1,
+            "logicalVersusPhysical": "logical-source-size-equals-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-panther-low-windup",
+              "kind": "pose",
+              "action": "low",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-panther-low-contact",
+              "kind": "pose",
+              "action": "low",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-panther-low-recovery",
+              "kind": "pose",
+              "action": "low",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-panther-guard",
+              "kind": "guard",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/xeno/panther-low-guard-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        },
+        {
+          "fighterId": "xenoborg",
+          "profileId": "castes-game_xenoborg_avp1999",
+          "variant": null,
+          "normalLot": true,
+          "edition": "Aliens versus Predator (1999)",
+          "editionQualification": "Existing supplied game specimen; poses are project adaptations without canonical1:1 approval.",
+          "source": {
+            "path": "/assets/user/castes-v87/game_xenoborg_avp1999.png",
+            "sha256": "d6532326d96fbdd14e7feb8d19946b92edac55a0f8ae88ccc916cc692b192a09",
+            "physicalWidth": 1536,
+            "physicalHeight": 1024,
+            "format": "PNG",
+            "width": 1536,
+            "height": 1024,
+            "logicalWidth": 1536,
+            "logicalHeight": 1024,
+            "textureWidth": 1536,
+            "textureHeight": 1024,
+            "rect": [
+              0,
+              0,
+              1536,
+              1024
+            ],
+            "facing": 1,
+            "logicalVersusPhysical": "logical-source-size-equals-physical-texture"
+          },
+          "states": [
+            {
+              "id": "v250-xenoborg-anti-air-windup",
+              "kind": "pose",
+              "action": "anti-air",
+              "phase": "windup"
+            },
+            {
+              "id": "v250-xenoborg-anti-air-contact",
+              "kind": "pose",
+              "action": "anti-air",
+              "phase": "contact"
+            },
+            {
+              "id": "v250-xenoborg-anti-air-recovery",
+              "kind": "pose",
+              "action": "anti-air",
+              "phase": "recovery"
+            },
+            {
+              "id": "v250-xenoborg-guard",
+              "kind": "guard",
+              "action": null,
+              "phase": null
+            }
+          ],
+          "PNGPaths": [
+            "/assets/openai/xeno-trials-v250/xeno/xenoborg-anti-air-guard-atlas-v250.png"
+          ],
+          "legacySeams": [],
+          "canonExact": false
+        }
+      ],
+      "phaseDelta": {
+        "status": "post-source-exact-phase-delta-not-browser-or-animation-acceptance",
+        "baselineCommit": "409126f5ce4b4ca5e63a17f3448a94a139b26409",
+        "mainMissingBefore": 8232,
+        "mainMissingAfter": 8181,
+        "supplementaryMissingBefore": 1163,
+        "supplementaryMissingAfter": 1155,
+        "newUniqueDrawings": 56,
+        "newPNGFiles": 14,
+        "closedSlots": [
+          {
+            "fighterId": "xenoborg",
+            "variant": null,
+            "section": "states",
+            "state": "guard",
+            "phase": "hold"
+          },
+          {
+            "fighterId": "xenoborg",
+            "variant": null,
+            "section": "states",
+            "state": "anti-air",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "xenoborg",
+            "variant": null,
+            "section": "states",
+            "state": "anti-air",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "xenoborg",
+            "variant": null,
+            "section": "states",
+            "state": "anti-air",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "panther",
+            "variant": null,
+            "section": "states",
+            "state": "guard",
+            "phase": "hold"
+          },
+          {
+            "fighterId": "panther",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "panther",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "panther",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "mantis",
+            "variant": null,
+            "section": "states",
+            "state": "guard",
+            "phase": "hold"
+          },
+          {
+            "fighterId": "mantis",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "mantis",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "mantis",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "import-engineer-armorsuit",
+            "variant": null,
+            "section": "states",
+            "state": "guard",
+            "phase": "hold"
+          },
+          {
+            "fighterId": "import-engineer-armorsuit",
+            "variant": null,
+            "section": "states",
+            "state": "ground-heavy",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "import-engineer-armorsuit",
+            "variant": null,
+            "section": "states",
+            "state": "ground-heavy",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "import-engineer-armorsuit",
+            "variant": null,
+            "section": "states",
+            "state": "ground-heavy",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "import-engineer-battlesuit",
+            "variant": null,
+            "section": "states",
+            "state": "guard",
+            "phase": "hold"
+          },
+          {
+            "fighterId": "import-engineer-battlesuit",
+            "variant": null,
+            "section": "states",
+            "state": "ground-heavy",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "import-engineer-battlesuit",
+            "variant": null,
+            "section": "states",
+            "state": "ground-heavy",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "import-engineer-battlesuit",
+            "variant": null,
+            "section": "states",
+            "state": "ground-heavy",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "import-engineer-respirator",
+            "variant": null,
+            "section": "states",
+            "state": "guard",
+            "phase": "hold"
+          },
+          {
+            "fighterId": "import-engineer-respirator",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "import-engineer-respirator",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "import-engineer-respirator",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "import-wy-covenant-david",
+            "variant": null,
+            "section": "states",
+            "state": "guard",
+            "phase": "hold"
+          },
+          {
+            "fighterId": "import-wy-covenant-david",
+            "variant": null,
+            "section": "states",
+            "state": "ground-light",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "import-wy-covenant-david",
+            "variant": null,
+            "section": "states",
+            "state": "ground-light",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "import-wy-covenant-david",
+            "variant": null,
+            "section": "states",
+            "state": "ground-light",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "import-game-afe-synth-warden",
+            "variant": null,
+            "section": "states",
+            "state": "anti-air",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "import-game-afe-synth-warden",
+            "variant": null,
+            "section": "states",
+            "state": "anti-air",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "import-game-afe-synth-warden",
+            "variant": null,
+            "section": "states",
+            "state": "anti-air",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "import-game-afe-synth-warden",
+            "variant": null,
+            "section": "supplementary",
+            "state": "crouch",
+            "phase": "hold"
+          },
+          {
+            "fighterId": "drive-v123-acm-crusher",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "drive-v123-acm-crusher",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "drive-v123-acm-crusher",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "drive-v123-acm-crusher",
+            "variant": null,
+            "section": "supplementary",
+            "state": "evade",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "drive-v123-acm-crusher",
+            "variant": null,
+            "section": "supplementary",
+            "state": "evade",
+            "phase": "travel"
+          },
+          {
+            "fighterId": "drive-v123-game-working-joe-hazard",
+            "variant": null,
+            "section": "states",
+            "state": "guard",
+            "phase": "hold"
+          },
+          {
+            "fighterId": "drive-v123-game-working-joe-hazard",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "drive-v123-game-working-joe-hazard",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "drive-v123-game-working-joe-hazard",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "drive-v123-prometheus-engineer-chair-suit-v16",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "drive-v123-prometheus-engineer-chair-suit-v16",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "drive-v123-prometheus-engineer-chair-suit-v16",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "drive-v123-prometheus-engineer-chair-suit-v16",
+            "variant": null,
+            "section": "supplementary",
+            "state": "evade",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "drive-v123-prometheus-engineer-chair-suit-v16",
+            "variant": null,
+            "section": "supplementary",
+            "state": "evade",
+            "phase": "travel"
+          },
+          {
+            "fighterId": "drive-v123-game-combat-synthetic-avp2",
+            "variant": null,
+            "section": "states",
+            "state": "guard",
+            "phase": "hold"
+          },
+          {
+            "fighterId": "drive-v123-game-combat-synthetic-avp2",
+            "variant": null,
+            "section": "states",
+            "state": "ground-heavy",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "drive-v123-game-combat-synthetic-avp2",
+            "variant": null,
+            "section": "states",
+            "state": "ground-heavy",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "drive-v123-game-combat-synthetic-avp2",
+            "variant": null,
+            "section": "states",
+            "state": "ground-heavy",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "mire-v209-bigchap",
+            "variant": null,
+            "section": "states",
+            "state": "anti-air",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "mire-v209-bigchap",
+            "variant": null,
+            "section": "states",
+            "state": "anti-air",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "mire-v209-bigchap",
+            "variant": null,
+            "section": "states",
+            "state": "anti-air",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "mire-v209-bigchap",
+            "variant": null,
+            "section": "supplementary",
+            "state": "crouch",
+            "phase": "hold"
+          },
+          {
+            "fighterId": "mire-v209-deacon",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "contact"
+          },
+          {
+            "fighterId": "mire-v209-deacon",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "mire-v209-deacon",
+            "variant": null,
+            "section": "states",
+            "state": "low",
+            "phase": "windup"
+          },
+          {
+            "fighterId": "mire-v209-deacon",
+            "variant": null,
+            "section": "supplementary",
+            "state": "evade",
+            "phase": "recovery"
+          },
+          {
+            "fighterId": "mire-v209-deacon",
+            "variant": null,
+            "section": "supplementary",
+            "state": "evade",
+            "phase": "travel"
+          }
+        ],
+        "reopenedSlots": [],
+        "baselineInventorySha256": "6ffb642d1b84082272685ee8894506ef049a77943d2c853c4a6c88d52336155e",
+        "currentInventorySha256": "a8a3bf1231064f8d3143d6a4c4b6285cc37319f88e933aa7bece2d793a149556",
+        "mainMissingSlotsFilled": 51,
+        "supplementaryMissingSlotsFilled": 8
+      },
+      "noNewRoster": true,
+      "canonExactApproval": false,
+      "historicalResultsTransferred": false,
+      "approvedInitialNormalPlanSha256": "6ba8792f30a24163baf85f2afb755b247c2dc1097b0a512bd0c39d11f6e144a4",
+      "initialPlanIsImmutable": true,
+      "priorRefusalClosure": {
+        "revision": 250,
+        "status": "EXACT_EIGHT_V249_REFUSAL_KEYS_SOURCE_RECOVERED_NOT_UNIVERSAL_HISTORY_CLOSURE",
+        "baselineCommit": "409126f5ce4b4ca5e63a17f3448a94a139b26409",
+        "recoveredRefusedV249Keys": 8,
+        "recoveredRows": [
+          {
+            "fighterId": "mire-v209-bigchap",
+            "profileId": "v209-big-chap",
+            "variant": null,
+            "kind": "pose",
+            "action": "anti-air",
+            "phase": "windup",
+            "canonicalKey": "anti-air:windup",
+            "baselineGetterMatches": 0,
+            "currentGetterMatches": 1,
+            "admittedFrameId": "v250-retry-big-chap-anti-air-windup",
+            "path": "/assets/openai/xeno-trials-v250/retries/big-chap-anti-air-low-atlas-v250.png",
+            "sha256": "4203c7c59bfc0e31da41ee58b2d933628e43859b068726175ec5485a0fe0c74d",
+            "sourceRect": [
+              0,
+              0,
+              768,
+              512
+            ]
+          },
+          {
+            "fighterId": "mire-v209-bigchap",
+            "profileId": "v209-big-chap",
+            "variant": null,
+            "kind": "pose",
+            "action": "anti-air",
+            "phase": "contact",
+            "canonicalKey": "anti-air:contact",
+            "baselineGetterMatches": 0,
+            "currentGetterMatches": 1,
+            "admittedFrameId": "v250-retry-big-chap-anti-air-contact",
+            "path": "/assets/openai/xeno-trials-v250/retries/big-chap-anti-air-low-atlas-v250.png",
+            "sha256": "4203c7c59bfc0e31da41ee58b2d933628e43859b068726175ec5485a0fe0c74d",
+            "sourceRect": [
+              768,
+              0,
+              768,
+              512
+            ]
+          },
+          {
+            "fighterId": "mire-v209-bigchap",
+            "profileId": "v209-big-chap",
+            "variant": null,
+            "kind": "pose",
+            "action": "anti-air",
+            "phase": "recovery",
+            "canonicalKey": "anti-air:recovery",
+            "baselineGetterMatches": 0,
+            "currentGetterMatches": 1,
+            "admittedFrameId": "v250-retry-big-chap-anti-air-recovery",
+            "path": "/assets/openai/xeno-trials-v250/retries/big-chap-anti-air-low-atlas-v250.png",
+            "sha256": "4203c7c59bfc0e31da41ee58b2d933628e43859b068726175ec5485a0fe0c74d",
+            "sourceRect": [
+              0,
+              512,
+              768,
+              512
+            ]
+          },
+          {
+            "fighterId": "mire-v209-bigchap",
+            "profileId": "v209-big-chap",
+            "variant": null,
+            "kind": "low",
+            "action": null,
+            "phase": null,
+            "canonicalKey": "crouch:hold",
+            "baselineGetterMatches": 0,
+            "currentGetterMatches": 1,
+            "admittedFrameId": "v250-retry-big-chap-low",
+            "path": "/assets/openai/xeno-trials-v250/retries/big-chap-anti-air-low-atlas-v250.png",
+            "sha256": "4203c7c59bfc0e31da41ee58b2d933628e43859b068726175ec5485a0fe0c74d",
+            "sourceRect": [
+              768,
+              512,
+              768,
+              512
+            ]
+          },
+          {
+            "fighterId": "mire-v209-deacon",
+            "profileId": "castes-film_deacon_2012",
+            "variant": null,
+            "kind": "pose",
+            "action": "low",
+            "phase": "windup",
+            "canonicalKey": "low:windup",
+            "baselineGetterMatches": 0,
+            "currentGetterMatches": 1,
+            "admittedFrameId": "v250-retry-deacon-low-windup",
+            "path": "/assets/openai/xeno-trials-v250/retries/deacon-low-evade-atlas-v250.png",
+            "sha256": "c356a5ff5f13ffe99bb4c97ebe17976643d884f855d785451bd157657fdba4e2",
+            "sourceRect": [
+              0,
+              0,
+              768,
+              512
+            ]
+          },
+          {
+            "fighterId": "mire-v209-deacon",
+            "profileId": "castes-film_deacon_2012",
+            "variant": null,
+            "kind": "pose",
+            "action": "low",
+            "phase": "contact",
+            "canonicalKey": "low:contact",
+            "baselineGetterMatches": 0,
+            "currentGetterMatches": 1,
+            "admittedFrameId": "v250-retry-deacon-low-contact",
+            "path": "/assets/openai/xeno-trials-v250/retries/deacon-low-evade-atlas-v250.png",
+            "sha256": "c356a5ff5f13ffe99bb4c97ebe17976643d884f855d785451bd157657fdba4e2",
+            "sourceRect": [
+              768,
+              0,
+              768,
+              512
+            ]
+          },
+          {
+            "fighterId": "mire-v209-deacon",
+            "profileId": "castes-film_deacon_2012",
+            "variant": null,
+            "kind": "pose",
+            "action": "low",
+            "phase": "recovery",
+            "canonicalKey": "low:recovery",
+            "baselineGetterMatches": 0,
+            "currentGetterMatches": 1,
+            "admittedFrameId": "v250-retry-deacon-low-recovery",
+            "path": "/assets/openai/xeno-trials-v250/retries/deacon-low-evade-atlas-v250.png",
+            "sha256": "c356a5ff5f13ffe99bb4c97ebe17976643d884f855d785451bd157657fdba4e2",
+            "sourceRect": [
+              0,
+              512,
+              768,
+              512
+            ]
+          },
+          {
+            "fighterId": "mire-v209-deacon",
+            "profileId": "castes-film_deacon_2012",
+            "variant": null,
+            "kind": "evade",
+            "action": null,
+            "phase": null,
+            "canonicalKey": "evade:travel+recovery",
+            "baselineGetterMatches": 0,
+            "currentGetterMatches": 1,
+            "admittedFrameId": "v250-retry-deacon-evade",
+            "path": "/assets/openai/xeno-trials-v250/retries/deacon-low-evade-atlas-v250.png",
+            "sha256": "c356a5ff5f13ffe99bb4c97ebe17976643d884f855d785451bd157657fdba4e2",
+            "sourceRect": [
+              768,
+              512,
+              768,
+              512
+            ]
+          }
+        ],
+        "currentV250RefusedGroups": 0,
+        "currentV250RefusedKeys": 0,
+        "currentV250RefusedRows": [],
+        "preV241UniversalCompletionClaim": false,
+        "qualityExclusionsAreNotModerationRefusals": true,
+        "finalBrowserOrPublicationAcceptanceClaim": false
+      },
+      "sourceAdmissionAndFinalAcceptanceSeparate": true
+    },
+    "phaseDelta": {
+      "status": "post-source-exact-phase-delta-not-browser-or-animation-acceptance",
+      "baselineCommit": "409126f5ce4b4ca5e63a17f3448a94a139b26409",
+      "mainMissingBefore": 8232,
+      "mainMissingAfter": 8181,
+      "supplementaryMissingBefore": 1163,
+      "supplementaryMissingAfter": 1155,
+      "newUniqueDrawings": 56,
+      "newPNGFiles": 14,
+      "closedSlots": [
+        {
+          "fighterId": "xenoborg",
+          "variant": null,
+          "section": "states",
+          "state": "guard",
+          "phase": "hold"
+        },
+        {
+          "fighterId": "xenoborg",
+          "variant": null,
+          "section": "states",
+          "state": "anti-air",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "xenoborg",
+          "variant": null,
+          "section": "states",
+          "state": "anti-air",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "xenoborg",
+          "variant": null,
+          "section": "states",
+          "state": "anti-air",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "panther",
+          "variant": null,
+          "section": "states",
+          "state": "guard",
+          "phase": "hold"
+        },
+        {
+          "fighterId": "panther",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "panther",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "panther",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "mantis",
+          "variant": null,
+          "section": "states",
+          "state": "guard",
+          "phase": "hold"
+        },
+        {
+          "fighterId": "mantis",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "mantis",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "mantis",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "import-engineer-armorsuit",
+          "variant": null,
+          "section": "states",
+          "state": "guard",
+          "phase": "hold"
+        },
+        {
+          "fighterId": "import-engineer-armorsuit",
+          "variant": null,
+          "section": "states",
+          "state": "ground-heavy",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "import-engineer-armorsuit",
+          "variant": null,
+          "section": "states",
+          "state": "ground-heavy",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "import-engineer-armorsuit",
+          "variant": null,
+          "section": "states",
+          "state": "ground-heavy",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "import-engineer-battlesuit",
+          "variant": null,
+          "section": "states",
+          "state": "guard",
+          "phase": "hold"
+        },
+        {
+          "fighterId": "import-engineer-battlesuit",
+          "variant": null,
+          "section": "states",
+          "state": "ground-heavy",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "import-engineer-battlesuit",
+          "variant": null,
+          "section": "states",
+          "state": "ground-heavy",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "import-engineer-battlesuit",
+          "variant": null,
+          "section": "states",
+          "state": "ground-heavy",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "import-engineer-respirator",
+          "variant": null,
+          "section": "states",
+          "state": "guard",
+          "phase": "hold"
+        },
+        {
+          "fighterId": "import-engineer-respirator",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "import-engineer-respirator",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "import-engineer-respirator",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "import-wy-covenant-david",
+          "variant": null,
+          "section": "states",
+          "state": "guard",
+          "phase": "hold"
+        },
+        {
+          "fighterId": "import-wy-covenant-david",
+          "variant": null,
+          "section": "states",
+          "state": "ground-light",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "import-wy-covenant-david",
+          "variant": null,
+          "section": "states",
+          "state": "ground-light",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "import-wy-covenant-david",
+          "variant": null,
+          "section": "states",
+          "state": "ground-light",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "import-game-afe-synth-warden",
+          "variant": null,
+          "section": "states",
+          "state": "anti-air",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "import-game-afe-synth-warden",
+          "variant": null,
+          "section": "states",
+          "state": "anti-air",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "import-game-afe-synth-warden",
+          "variant": null,
+          "section": "states",
+          "state": "anti-air",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "import-game-afe-synth-warden",
+          "variant": null,
+          "section": "supplementary",
+          "state": "crouch",
+          "phase": "hold"
+        },
+        {
+          "fighterId": "drive-v123-acm-crusher",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "drive-v123-acm-crusher",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "drive-v123-acm-crusher",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "drive-v123-acm-crusher",
+          "variant": null,
+          "section": "supplementary",
+          "state": "evade",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "drive-v123-acm-crusher",
+          "variant": null,
+          "section": "supplementary",
+          "state": "evade",
+          "phase": "travel"
+        },
+        {
+          "fighterId": "drive-v123-game-working-joe-hazard",
+          "variant": null,
+          "section": "states",
+          "state": "guard",
+          "phase": "hold"
+        },
+        {
+          "fighterId": "drive-v123-game-working-joe-hazard",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "drive-v123-game-working-joe-hazard",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "drive-v123-game-working-joe-hazard",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "drive-v123-prometheus-engineer-chair-suit-v16",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "drive-v123-prometheus-engineer-chair-suit-v16",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "drive-v123-prometheus-engineer-chair-suit-v16",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "drive-v123-prometheus-engineer-chair-suit-v16",
+          "variant": null,
+          "section": "supplementary",
+          "state": "evade",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "drive-v123-prometheus-engineer-chair-suit-v16",
+          "variant": null,
+          "section": "supplementary",
+          "state": "evade",
+          "phase": "travel"
+        },
+        {
+          "fighterId": "drive-v123-game-combat-synthetic-avp2",
+          "variant": null,
+          "section": "states",
+          "state": "guard",
+          "phase": "hold"
+        },
+        {
+          "fighterId": "drive-v123-game-combat-synthetic-avp2",
+          "variant": null,
+          "section": "states",
+          "state": "ground-heavy",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "drive-v123-game-combat-synthetic-avp2",
+          "variant": null,
+          "section": "states",
+          "state": "ground-heavy",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "drive-v123-game-combat-synthetic-avp2",
+          "variant": null,
+          "section": "states",
+          "state": "ground-heavy",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "mire-v209-bigchap",
+          "variant": null,
+          "section": "states",
+          "state": "anti-air",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "mire-v209-bigchap",
+          "variant": null,
+          "section": "states",
+          "state": "anti-air",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "mire-v209-bigchap",
+          "variant": null,
+          "section": "states",
+          "state": "anti-air",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "mire-v209-bigchap",
+          "variant": null,
+          "section": "supplementary",
+          "state": "crouch",
+          "phase": "hold"
+        },
+        {
+          "fighterId": "mire-v209-deacon",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "contact"
+        },
+        {
+          "fighterId": "mire-v209-deacon",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "mire-v209-deacon",
+          "variant": null,
+          "section": "states",
+          "state": "low",
+          "phase": "windup"
+        },
+        {
+          "fighterId": "mire-v209-deacon",
+          "variant": null,
+          "section": "supplementary",
+          "state": "evade",
+          "phase": "recovery"
+        },
+        {
+          "fighterId": "mire-v209-deacon",
+          "variant": null,
+          "section": "supplementary",
+          "state": "evade",
+          "phase": "travel"
+        }
+      ],
+      "reopenedSlots": [],
+      "baselineInventorySha256": "6ffb642d1b84082272685ee8894506ef049a77943d2c853c4a6c88d52336155e",
+      "currentInventorySha256": "a8a3bf1231064f8d3143d6a4c4b6285cc37319f88e933aa7bece2d793a149556",
+      "mainMissingSlotsFilled": 51,
+      "supplementaryMissingSlotsFilled": 8
+    },
+    "nativeCPU": {
+      "sourceSections": [
+        "G21",
+        "G04"
+      ],
+      "runtimeEvidence": [
+        "src/xeno-trials-ai-v250.js",
+        "src/xeno-trials-engine-v96.js",
+        "src/xeno-trials-replay-v232.js"
+      ],
+      "scope": "Bounded autonomous hard-CPU defense against one actually emitted aimed-acid projectile, using its native circle, velocity, gravity and collision geometry; existing tactics retain priority.",
+      "nativeSourceModules": 139,
+      "nativeSourcePin": "d37601d8ced4efcb36c11aec57effaaf5e22ae2c2b46c61426146a09e285e42f",
+      "oldNativeSourceModules": 138,
+      "oldNativeSourcePin": "b6ad01953254259d32e3bd853c538e3d5d8983d776c19d2252e4054fd1db7fbf",
+      "oldReplaysExplicitlyRejectedWithoutMutation": true,
+      "freshReplayAndCheckpointRequired": true,
+      "newWorkshop": false,
+      "coachUsedForAutonomousProof": false,
+      "directP2UsedForAutonomousProof": false,
+      "globalG21CompletionClaim": false,
+      "allModelOrDifficultyBalanceCertification": false,
+      "sourceBrowserAcceptanceClaim": false,
+      "finalBuiltBrowserAcceptancePending": true,
+      "newGroundTakeoffRequiresFullObservationAndReaction": true,
+      "alreadyAirborneSteeringStartsNoNewReactionDelay": true,
+      "predictionScope": "One currently observed object through clearance; no prediction of future attacks or pushes.",
+      "otherThreatOrModeCoverageClaim": false
+    },
+    "advancedWorkshops": 11,
+    "newWorkshops": 0,
+    "noNewRoutes": true,
+    "historicalResultsTransferred": false,
+    "finalAcceptancePending": true
+  }
+}
