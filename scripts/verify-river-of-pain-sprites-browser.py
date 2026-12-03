@@ -44,6 +44,29 @@ OBSERVE_PLAYER_POSE = r"""() => {
 }"""
 
 
+OBSERVE_PROPS = r"""() => {
+  const renderer=ROP_APP.renderer,prop=renderer.prop,object=renderer.object,draw=ROP_SPRITES.draw;
+  let current=null;
+  globalThis.__ropPropObservation={calls:{},assets:{},objects:{}};
+  renderer.prop=function(body,room,state){
+    const previous=current;current=body.id;
+    __ropPropObservation.calls[current]=(__ropPropObservation.calls[current]||0)+1;
+    __ropPropObservation.assets[current]=null;
+    try{return prop.call(this,body,room,state);}finally{current=previous;}
+  };
+  renderer.object=function(body,active,found,room,state){
+    __ropPropObservation.objects[body.id]={active:!!active,found:!!found};
+    return object.call(this,body,active,found,room,state);
+  };
+  ROP_SPRITES.draw=function(ctx,entry,placement){
+    const result=draw.call(this,ctx,entry,placement);
+    if(result&&current&&ctx===renderer.ctx)__ropPropObservation.assets[current]=entry.asset.id;
+    return result;
+  };
+  globalThis.__ropStopPropObservation=()=>{renderer.prop=prop;renderer.object=object;ROP_SPRITES.draw=draw;};
+}"""
+
+
 def storage(frame, dlc=False):
     return frame.evaluate("""({prefix,dlc}) => Object.fromEntries(
       Object.keys(localStorage).sort().filter(k=>k.startsWith(prefix)===dlc)
@@ -509,6 +532,99 @@ def main():
                     frame.wait_for_function("kind=>__ropCreatureObservation['declared-'+kind]===kind+'-dead-right'",arg=kind)
                     screenshot("06-native-"+kind+"-corpse.png")
                     frame.evaluate("__ropStopCreatureObservation()")
+            if all(any(a["id"] == "prop-" + kind for a in assets) for kind in ["console", "arcade", "washer"]):
+                # Each imported room is a declared initial position, not a
+                # traversal of the preceding colony. No live state is assigned.
+                report["propFixtures"]=[]
+                rooms=[("ops","console"),("science","console"),("records","console"),
+                    ("survey","console"),("hangar","console"),("shuttle","console"),
+                    ("relay","console"),("recreation","arcade"),("wash","washer")]
+
+                def import_prop_fixture(room_id,kind,collision=False):
+                    prepared=frame.evaluate(r"""({roomId,kind,collision})=>{
+                      const s=ROP_CORE.createState('story','hybrid'),room=ROP_DATA.rooms.find(r=>r.id===roomId);
+                      const prop=room.props.find(p=>p.kind===kind&&(collision?!!p.collidable:!p.collidable&&!p.footprint));
+                      s.room=roomId;s.visited=[roomId];
+                      if(collision){s.player.x=prop.x-prop.footprint.w/2-60;s.player.z=prop.z;}
+                      else{s.player.x=prop.x+40;s.player.z=.7;}
+                      if(roomId==='ops'&&!collision){
+                        // The first conversation is declared earlier; E must
+                        // actually earn the next terminal objective below.
+                        const terminal=room.objects.find(o=>o.id==='brief');
+                        s.objective=1;s.player.x=terminal.x;s.player.z=terminal.z;
+                      }
+                      return new ROP_CORE.Simulation(ROP_CORE.validateState(s)).save();
+                    }""",{"roomId":room_id,"kind":kind,"collision":collision})
+                    fixture_file=output/("declared-prop-"+room_id+("-collision" if collision else "")+".json")
+                    fixture_file.write_text(prepared,encoding="utf-8")
+                    report["propFixtures"].append({"room":room_id,"kind":kind,"file":fixture_file.name,
+                        "preparation":"validated native import; earlier rooms/first conversation declared, no live state mutation",
+                        "purpose":"collision and physical detour" if collision else "real room props and native rendering"})
+                    frame.locator("#import-file").set_input_files(str(fixture_file))
+                    frame.get_by_role("button",name="CHARGER",exact=True).click()
+                    frame.get_by_role("button",name="REPRENDRE LE PARCOURS",exact=True).click()
+                    frame.wait_for_function("room=>ROP_APP.simulation.s.room===room&&!ROP_APP.modal",arg=room_id)
+                    frame.evaluate(OBSERVE_PROPS)
+                    frame.locator("#scene").focus()
+
+                observed_placements=[]
+                physical_placements=[]
+                for room_id,kind in rooms:
+                    import_prop_fixture(room_id,kind)
+                    frame.wait_for_function(r"""kind=>{
+                      const r=ROP_APP.simulation.room;
+                      return r.props.filter(p=>p.kind===kind&&!p.collidable&&!p.footprint)
+                        .every(p=>__ropPropObservation.assets[p.id]==='prop-'+kind);
+                    }""",arg=kind)
+                    rows=frame.evaluate(r"""kind=>ROP_APP.simulation.room.props.filter(p=>p.kind===kind).map(p=>({
+                      room:ROP_APP.simulation.s.room,id:p.id,physical:!!(p.collidable||p.footprint),
+                      called:__ropPropObservation.calls[p.id]||0,asset:__ropPropObservation.assets[p.id]||null}))""",kind)
+                    check("Native room uses only its admitted decorative "+kind+" images: "+room_id,
+                        all(r["called"]>0 and (r["asset"] is None if r["physical"] else r["asset"]=="prop-"+kind) for r in rows))
+                    observed_placements.extend(r for r in rows if not r["physical"])
+                    physical_placements.extend(r for r in rows if r["physical"])
+                    if room_id in ["ops","recreation","wash"]:
+                        screenshot("07-native-prop-"+kind+".png")
+                        page.set_viewport_size({"width":390,"height":844})
+                        frame.wait_for_timeout(120)
+                        check("Native "+kind+" remains selected at 390px",frame.evaluate("kind=>Object.values(__ropPropObservation.assets).includes('prop-'+kind)",kind))
+                        screenshot("07-mobile-prop-"+kind+".png")
+                        page.set_viewport_size(original_viewport)
+                    if room_id=="ops":
+                        check("Native terminal keeps its active objective and never borrows the decorative console PNG",
+                            frame.evaluate("()=>__ropPropObservation.objects.brief?.active&&__ropPropObservation.assets.brief===null&&ROP_APP.simulation.candidates()[0]?.ref.id==='brief'"))
+                        page.keyboard.press("KeyE")
+                        frame.wait_for_function("ROP_APP.simulation.s.objective===2")
+                        check("Real E interaction earns the terminal objective",frame.evaluate("ROP_APP.simulation.s.objective===2"))
+                        page.keyboard.press("Escape")
+                        frame.wait_for_function("Boolean(ROP_APP.modal)")
+                        before_props_reload=observed(frame)
+                        page.reload(wait_until="domcontentloaded")
+                        frame=page if args.file_only else game_frame(page)
+                        frame.locator("#continue").click()
+                        frame.get_by_role("button",name="REPRENDRE LE PARCOURS",exact=True).wait_for(state="visible")
+                        check("Real reload preserves the earned terminal objective and native profile",observed(frame)==before_props_reload)
+                    else:
+                        page.keyboard.press("Escape")
+                    frame.evaluate("globalThis.__ropStopPropObservation?.()")
+                report["nativePropPlacements"]=observed_placements
+                report["protectedPhysicalPlacements"]=physical_placements
+                check("All thirteen newly admitted placements are observed in their actual native rooms",len(observed_placements)==13 and len({r["id"] for r in observed_placements})==13)
+                check("All four physical props retain their native bodies",len(physical_placements)==4 and all(r["asset"] is None for r in physical_placements))
+                for room_id,kind in [("ops","console"),("recreation","arcade"),("wash","washer")]:
+                    import_prop_fixture(room_id,kind,True)
+                    obstacle=frame.evaluate("kind=>ROP_APP.simulation.room.props.find(p=>p.kind===kind&&p.collidable)",kind)
+                    before_collision=frame.evaluate("ROP_APP.simulation.s.player.x")
+                    page.keyboard.down("KeyD");page.wait_for_timeout(700);page.keyboard.up("KeyD")
+                    stopped=frame.evaluate("ROP_APP.simulation.s.player.x")
+                    check("Native "+kind+" footprint blocks a real forward walk",before_collision<stopped<obstacle["x"]-obstacle["footprint"]["w"]/2)
+                    page.keyboard.down("KeyW");page.wait_for_timeout(700);page.keyboard.up("KeyW")
+                    page.keyboard.down("KeyD");page.wait_for_timeout(1900);page.keyboard.up("KeyD")
+                    after_detour=frame.evaluate("({x:ROP_APP.simulation.s.player.x,z:ROP_APP.simulation.s.player.z})")
+                    check("A real depth detour passes the native "+kind+" footprint",after_detour["x"]>obstacle["x"]+obstacle["footprint"]["w"]/2)
+                    report["propFixtures"][-1]["movement"]={"startX":before_collision,"blockedX":stopped,"afterDetour":after_detour,"nativeObstacle":obstacle["id"]}
+                    page.keyboard.press("Escape");frame.evaluate("__ropStopPropObservation()")
+                report["limitations"].append("Nine prop-room starts and three collision approaches are declared native imports, not a continuous colony playthrough. All 13 new decorative placements are observed; four physical bodies and a real terminal interaction keep their native rules.")
             if not args.file_only:
                 frame.locator("#scene").focus()
                 page.keyboard.press("F6")

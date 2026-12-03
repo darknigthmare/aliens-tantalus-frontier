@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "repository": "darknigthmare/aliens-tantalus-frontier",
+  "baseCommit": "cea3d4ba0c284923d89f3f35d504f96e38c1506f",
+  "branch": "codex/bibles-continuation-20261202",
+  "pullRequest": "https://github.com/darknigthmare/aliens-tantalus-frontier/pull/89",
+  "scope": "Quatrième continuation des bibles actives, vingt originaux et corrections de mouvement/rechargement révélées par la recette native.",
+  "newOriginalPngCount": 20,
+  "newOriginalPngs": [
+    {
+      "path": "assets/dlc/aliens-1986/v127/characters/hicks-defeated-right.png",
+      "bytes": 1851562,
+      "sha256": "91b4b24a805cfa013b74a23eba32ab9c5d663f1ac408047556e16d3daccceb67",
+      "size": [
+        1983,
+        793
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/dlc/aliens-1986/v127/characters/hudson-defeated-right.png",
+      "bytes": 2157014,
+      "sha256": "043d365ea0dc9aacaf16ea718bbe951fc247e98f8033f67e7dfe5de24da2474d",
+      "size": [
+        2172,
+        724
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-01.png",
+      "bytes": 2023012,
+      "sha256": "17fda0238f95020013495184cef5eb48e78428b2627be9facfa613bff9eba1f7",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-02.png",
+      "bytes": 1948443,
+      "sha256": "a73f04991094084fb47e4a032dc98551d18ce4bdb194ec7b881661774b1c1a6e",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-03.png",
+      "bytes": 1856618,
+      "sha256": "9d32a35e9312184179890e3179c55801a21dad4a06ffdc66fdf2e9e22be3b2a5",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-04.png",
+      "bytes": 1913021,
+      "sha256": "8bb88e62513f779efb307c225e41d3b9644409dbb6604062bb78fef3f6604bfe",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-05.png",
+      "bytes": 1932882,
+      "sha256": "cd1533fddd105e5c592fe74bffac373330a2458095cb6e06ee730747dc0799e0",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-06.png",
+      "bytes": 1913000,
+      "sha256": "de5ad6f03163a141caf60f9b0bc0b74ccf64011281a2d7c4fba2758620adcb75",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-07.png",
+      "bytes": 1828215,
+      "sha256": "f32799d7f17b0a7c85b703335a2b5d0199d31cf5054649fea6a5ebac3a79cece",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-08.png",
+      "bytes": 1974536,
+      "sha256": "104e637149315d62d1618c65cefa2ce1647e8aa7e834c0b022a328f0560122c9",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v183/covenant-expedition/legs.png",
+      "bytes": 1659888,
+      "sha256": "5c455f06df00555287267d2a6047e9dd3f0d2be55fe87ea6317967cc3cc138b5",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v183/covenant-expedition/upper.png",
+      "bytes": 2069963,
+      "sha256": "eb6beca991f51fe732e243639517c8d431b4c0a438f306ca855a9c9e79dcba11",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v183/prometheus-expedition/legs.png",
+      "bytes": 1392103,
+      "sha256": "afc7c9a361e84766bbc0c9a93db948349c667f227d66c2e922992df85eda8fb0",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v183/prometheus-expedition/upper.png",
+      "bytes": 1659580,
+      "sha256": "de96cf653a1342ca239c8985faf982300f26250151576f0d79f99afc7d600781",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-arcade.png",
+      "bytes": 1520701,
+      "sha256": "39afbcbb36b73fbb33ade2d41bbbf064d610358a14924acabc7d87eb2d40a4f3",
+      "size": [
+        907,
+        1734
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-console.png",
+      "bytes": 1915602,
+      "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+      "size": [
+        1346,
+        1169
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-washer.png",
+      "bytes": 1634448,
+      "sha256": "3e71db67114265aded90cfc9e4c5cd36f831a74e889bab59317425bb9b89e670",
+      "size": [
+        1320,
+        1192
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/rahim-idle.png",
+      "bytes": 1652021,
+      "sha256": "64f1255e5751438bce8faefdd73db3e5b273d01b9093aec922b6d0e5303c1ced",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/yutani-idle.png",
+      "bytes": 1455116,
+      "sha256": "81b43c0e88379da4038ffc4400407175e483c8c8f9dfe64b8f1be523d68a1abd",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png",
+      "bytes": 1581347,
+      "sha256": "5724bd90e1287b3b122f3cc0b1fbd873e553d3c3a9cab60b9c4fc24118002536",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    }
+  ],
+  "exactCopiedPngCount": 0,
+  "approved1to1": 0,
+  "workstreams": [
+    {
+      "id": "player-costumes-v183",
+      "newOutfits": [
+        "franchise-prometheus-expedition",
+        "franchise-covenant-expedition"
+      ],
+      "newAtlases": 4,
+      "equippableFranchiseCostumes": 21,
+      "modularCostumes": 20,
+      "missingCostumesRemaining": 10,
+      "nodeTests": {
+        "new": 6,
+        "geometry": 23,
+        "shared": 69
+      },
+      "nativeChecks": 26,
+      "nativeCaptures": 201,
+      "coldCacheChecks": 6,
+      "evidence": "work/pass4-costumes/handoff.json",
+      "limits": [
+        "Vickers stunt suit without undocumented helmet; Tennessee IVA variant, not the yellow expedition suit.",
+        "Helmet and pack remain independent cosmetic slots; no functional protection, identity or weapon is granted.",
+        "The Propstore Vickers display is composite: Vickers stunt suit, IAN-labelled boots and M1 armour; it does not establish a complete screen-worn Vickers set."
+      ]
+    },
+    {
+      "id": "covenant-v022",
+      "newOriginalPngs": 8,
+      "productionPngs": 171,
+      "runtimePngs": 115,
+      "cataloguePngs": 56,
+      "cycles": 10,
+      "phases": 80,
+      "mobileNpcProfilesWithoutWalkRemaining": 10,
+      "spriteTests": 69,
+      "globalCovenantNodeTests": 87,
+      "nativeChecks": 84,
+      "cycleChecks": 22,
+      "evidence": "work/pass4-covenant/handoff-frozen.json",
+      "limits": [
+        "Karine uses her actual lander-hold patrol and chronological removal.",
+        "Walk amplitude is stylized; David remains incomplete and no failed generation is credited.",
+        "V017–V021 historical bibles and old image bytes remain unchanged."
+      ]
+    },
+    {
+      "id": "aliens1986-v127",
+      "newOriginalPngs": 2,
+      "productionPngs": 172,
+      "presentationExtensionRevision": 127,
+      "assetRevision": 127,
+      "newNodeTests": 6,
+      "predecessorNodeTests": 18,
+      "presentationChecks": 350,
+      "renderCases": 45,
+      "nativeJourneys": 4,
+      "evidence": "work/pass4-aliens/admissions-inputs.json",
+      "limits": [
+        "Hicks and Hudson defeat poses are alternate operation failure states, not filmed deaths.",
+        "The exact derived app.show hook exposes the existing failure controls without advancing paused gameplay.",
+        "Raw historical V114 source and the earlier V116 selector insertion remain unchanged."
+      ]
+    },
+    {
+      "id": "alien-earth",
+      "newCatalogueCharacters": [
+        "yutani",
+        "zaveri",
+        "rahim"
+      ],
+      "newWorldNpcs": 0,
+      "productionPngs": 27,
+      "humanSilhouettes": 18,
+      "charactersWithoutPngRemaining": 7,
+      "rasterTests": 38,
+      "derivativeChecks": 6,
+      "nativeChecks": 7,
+      "evidence": "work/pass4-earth/handoff.json",
+      "limits": [
+        "FX primary portraits document the upper clothing; unseen lower body and opposite view remain adaptations.",
+        "Yutani gaze, Zaveri belt and Rahim insignia are simplified; the FX alt spelling Zaverni is documented."
+      ]
+    },
+    {
+      "id": "river-of-pain",
+      "newOriginalPngs": 3,
+      "productionPngs": 91,
+      "decorativeInstances": 13,
+      "physicalInstancesKeptNative": 4,
+      "nativeRoomsObserved": 9,
+      "subjectsWithoutDedicatedImageRemaining": 184,
+      "subjectsWithoutAnyImageRemaining": 183,
+      "spriteNodeTests": 38,
+      "integrationNodeTests": 21,
+      "nativeChecks": 245,
+      "captures": 16,
+      "evidence": "work/pass4-river/receipt.json",
+      "limits": [
+        "Console, arcade and washer are original project designs based on the recovered Canvas geometry and material palette.",
+        "No physical or objective object is silently replaced; E advances the native objective and reload preserves it.",
+        "No retry or workaround of the earlier adult generation refusal."
+      ]
+    },
+    {
+      "id": "player-stop",
+      "nodeTests": 19,
+      "sourceNativeChecks": 28,
+      "captures": 44,
+      "evidence": "work/pass4-player-stop/summary.json",
+      "limits": [
+        "Source-tree mode pins45served/local modules and14native images; this is separate from the final built artifact receipt.",
+        "The existing stance30px/contact0.5px/collision guards are unchanged."
+      ]
+    },
+    {
+      "id": "special-feed-reload",
+      "state": "SCOPED_VALIDATION_PASS_FINAL_BUILD_PENDING",
+      "evidence": "work/pass4-reload/",
+      "limits": [
+        "Final bonus requires a corroborated transfer receipt; restore never creates ammunition."
+      ],
+      "nodeTests": 97,
+      "targetedPrototypeChecks": 23,
+      "targetedPrototypeCells": 2,
+      "targetedPrototypeCaptures": 12,
+      "targetedPrototypeResumes": [
+        "tank"
+      ],
+      "independentReadOnlyReview": "No additional concrete bug found; no edits by reviewer",
+      "finalNativeMatrix": "pending on final release build:64 matrix cells plus2 actual one-projectile EMPTY probes and2 native reload resumes"
+    }
+  ],
+  "validation": {
+    "state": "SOURCE_FROZEN_SCOPED_PASS_FULL_RELEASE_PENDING",
+    "historicalEvidenceTransferred": false,
+    "oldReceiptTablesPreserved": [
+      {
+        "count": 69,
+        "jsonSha256": "41c92786a0b440f7539ccd9346889d4bc967ef04a5761d231df0a7e38d1747fe"
+      },
+      {
+        "count": 69,
+        "jsonSha256": "12877ddf8474955c07dd9f102fd04c23e4d3e53ec5c6f380d36d6e0ecb9b7de2"
+      },
+      {
+        "count": 72,
+        "jsonSha256": "47121b270dd40f8d3ea38cf84c0ddee4679e2707aac50307b0c2917fb51814e5"
+      }
+    ],
+    "sourceCheck": {
+      "passed": true,
+      "files": 7533,
+      "assets": 2231,
+      "privateDocuments": 0
+    },
+    "releaseBuild": "pending",
+    "builtArtifactCheck": "pending",
+    "nodeReleaseRun": {
+      "state": "pending",
+      "declaredUniqueFiles": 456
+    },
+    "nativeRig15Preflight": {
+      "passed": 393,
+      "profiles": 15,
+      "report": "work/pass4-ci/rigs-v163-native/report.json",
+      "scope": "Corrected V163 driver observing the previously frozen88ad23bb runtime; final build confirmation remains separate."
+    },
+    "previousHeadRemoteCi": {
+      "failed": [
+        "Native V163 trials: old fifteen-rig oracle rejects an admitted V197 Brute outro",
+        "Native V163 player: final stop spread31.28 exceeds unchanged30pixel bound",
+        "Native V163 weapons-title: physical feed transfer happens before completion and the tactical perfect bonus loses its transfer receipt"
+      ],
+      "successfulDlcChecks": [
+        "aliens1986",
+        "covenant",
+        "earth",
+        "host-roundtrips",
+        "dlc",
+        "rigs-v165"
+      ],
+      "logs": "work/pass4-ci/",
+      "headCommit": "cea3d4ba0c284923d89f3f35d504f96e38c1506f",
+      "observedMergeBuildCommit": "0a3027b52d79175cb51771bb95d4690e45db198a"
+    },
+    "fourthReceiptTable": {
+      "count": 69,
+      "jsonSha256": "53877c7003a5b9d5c34562da7735cf0c3da1a4e8f3f0c17a7ab1b718240084c4"
+    },
+    "strictHistoricalChecks": {
+      "passed": 58,
+      "fail": 0,
+      "skipped": 0,
+      "originalHistoricalTestsUnchanged": 36,
+      "currentToBaselineInverseHosts": 9,
+      "previousRecoveryObjectsUnchanged": 4
+    },
+    "sharedAuditChecks": {
+      "passed": 134,
+      "fail": 0,
+      "skipped": 0,
+      "overlapsHistoricalChecks": true
+    }
+  },
+  "visualReview": {
+    "reviewer": "root",
+    "scope": "Independent assistant visual inspection of the production board/native captures and source comparison page. This is not human/franchise 1:1 approval.",
+    "references": [
+      "work/pass4-covenant/board.png",
+      "work/pass4-costumes/review-preview.png",
+      "work/pass4-earth/browser-native/yutani-catalogue-desktop.png",
+      "work/pass4-earth/browser-native/zaveri-catalogue-desktop.png",
+      "work/pass4-earth/browser-native/rahim-catalogue-desktop.png",
+      "work/pass4-aliens/native-debug/native-defeat-390.png",
+      "work/pass4-river/browser-first/07-native-prop-console.png",
+      "work/pass4-river/browser-first/07-native-prop-arcade.png",
+      "work/pass4-river/browser-first/07-mobile-prop-washer.png"
+    ],
+    "approved1to1": 0
+  }
+}

@@ -7,9 +7,9 @@
 - [Notes éditoriales](EDITORIAL_NOTES.json) : compléments sourcés et distinctions de continuité.
 - [Registre des illustrations](PRODUCTION_ASSETS.json) : images de production réservées à la bible, avec fichiers, références, interprétations et provenance de génération.
 
-La bible couvre le modèle récupéré de **River of Pain** et les manquants identifiés dans les références consultées : **279 fiches**, **88 PNG runtime**, **547 placements de props**, **118 détails de phase**, **128 portails / 64 connexions**. Les 84 fiches avec PNG runtime peuvent partager une même image ; elles ne constituent pas 84 images distinctes. Les illustrations de production sont comptées séparément à partir de leur registre.
+La bible couvre le modèle récupéré de **River of Pain** et les manquants identifiés dans les références consultées : **279 fiches**, **91 PNG runtime**, **547 placements de props**, **118 détails de phase**, **128 portails / 64 connexions**. Les 87 fiches avec PNG runtime peuvent partager une même image ; elles ne constituent pas 87 images distinctes. Les illustrations de production sont comptées séparément à partir de leur registre.
 
-Cette édition contient **8 illustrations de production** totalisant **19 582 657 octets**, liées à **9 fiches**, dont **8 sujets principaux** et **1 fiche avec contexte uniquement**. **187 fiches restent sans image propre au sujet** et **186 sans aucune image associée**. La terrasse des antennes conserve son besoin d’illustration propre ; la tour Uplink dispose d’une fiche documentaire distincte.
+Cette édition contient **8 illustrations de production** totalisant **19 582 657 octets**, liées à **9 fiches**, dont **8 sujets principaux** et **1 fiche avec contexte uniquement**. **184 fiches restent sans image propre au sujet** et **183 sans aucune image associée**. La terrasse des antennes conserve son besoin d’illustration propre ; la tour Uplink dispose d’une fiche documentaire distincte.
 
 La récupération spatiale est datée du **16 mai 2179**. Moore reste au poste de pilotage, séparé du groupe qui descend. Le **pistolet-grappin de la navette** et les **bras de capture de la baie** sont deux éléments distincts. La **Terre vue depuis Gateway** est un cadre orbital documentaire, séparé de **LV-426, lune de Hadley’s Hope**.
 

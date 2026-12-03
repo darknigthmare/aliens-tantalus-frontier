@@ -16,7 +16,7 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 24
+    "generatedImages": 27
   },
   "chapters": [
     {
@@ -10635,10 +10635,11 @@
       "note": "Tenue sombre et coiffure attachée ; portrait de registre, pas présence physique ajoutée à Neverland.",
       "source": "FX_CAST",
       "status": "silhouette provisoire à affiner",
-      "generatedAsset": null,
+      "generatedAsset": "yutani-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "observedAppearance20261203FX": "Portrait FX : coiffure sculptée, fines boucles dorées, vêtement sombre texturé et large col blanc croisé."
     },
     {
       "id": "zaveri",
@@ -10652,10 +10653,11 @@
       "note": "Médecin/scientifique du Maginot ; silhouette de registre dédiée, uniforme de bord stylisé.",
       "source": "FX_IMMERSIVE",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "zaveri-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "observedAppearance20261203FX": "Photo FX épisode 5 : carré sombre, débardeur côtelé écru et ceinture noire ; pose sans outil adaptée."
     },
     {
       "id": "rahim",
@@ -10669,10 +10671,11 @@
       "note": "Équipage du Maginot ; silhouette dédiée, détails de scène encore à affiner.",
       "source": "FX_IMMERSIVE",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "rahim-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "observedAppearance20261203FX": "Photo FX épisode 5 : cheveux ondulés, barbe fournie, chemise olive à poches et tricot ajouré ; insignes simplifiés."
     },
     {
       "id": "chibuzo",
@@ -12504,6 +12507,108 @@
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
       "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "yutani-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/yutani-idle.png",
+      "bytes": 1455116,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "81b43c0e88379da4038ffc4400407175e483c8c8f9dfe64b8f1be523d68a1abd",
+      "gitBlobSha": "abb80b4699e6193fc16411323a36dff16b6afc7a",
+      "label": "Yutani — portrait FX adapté",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass4-yutani"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        305,
+        14,
+        399,
+        1512
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only head and shoulders documented. Lower jacket, trousers, footwear, side pose, face direction and reverse side are adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "zaveri-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png",
+      "bytes": 1581347,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "5724bd90e1287b3b122f3cc0b1fbd873e553d3c3a9cab60b9c4fc24118002536",
+      "gitBlobSha": "0401f481b00d1e7d175d457b43007434110c5daf",
+      "label": "Dr. Zaveri — débardeur écru, sans outil",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass4-zaveri"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        300,
+        19,
+        401,
+        1502
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Source is a turned upper-body action with a blowtorch. Empty-handed upright pose, full trouser legs, boots, simplified belt/holster and reverse side are adaptations; no tool action reproduced. FX alt spells Zaverni; the established character ID remains zaveri.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "rahim-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rahim-idle.png",
+      "bytes": 1652021,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "64f1255e5751438bce8faefdd73db3e5b273d01b9093aec922b6d0e5303c1ced",
+      "gitBlobSha": "4490f9b73fce9b3af04b1edd6f943cee4b64244f",
+      "label": "Rahim — chemise olive",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass4-rahim"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        265,
+        9,
+        465,
+        1521
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only upper body documented. Lower trousers, footwear, relaxed arms, reverse side and simplified/omitted shoulder/chest insignia are adaptations; name typography is not certified.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -12856,9 +12961,6 @@
   ],
   "remaining": {
     "humansWithoutIndividualPNG": [
-      "yutani",
-      "zaveri",
-      "rahim",
       "chibuzo",
       "shmuel",
       "malachite",
@@ -12888,7 +12990,10 @@
       "tootles-idle",
       "siberian-idle",
       "rashidi-idle",
-      "atom-idle"
+      "atom-idle",
+      "yutani-idle",
+      "zaveri-idle",
+      "rahim-idle"
     ],
     "roomMetricBlueprints": "not obtained",
     "completeRoomRasterBackgrounds": 0,

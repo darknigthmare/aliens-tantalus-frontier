@@ -292,6 +292,48 @@
       ],
       "status": "generated-original-integrated-native-catalogue-only",
       "screenExact": false
+    },
+    {
+      "id": "yutani-idle",
+      "date": "2026-12-03",
+      "pass": "Pass4 after cea3d4ba",
+      "prompt": "Create a new isolated full-body still game character sprite based on the FIRST reference, the official FX portrait of Yutani from Alien: Earth. The SECOND reference (Morrow sprite) is ONLY the established rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow its identity or costume. Preserve the documented dark polished sculptural hair with rolled front fringe and looped arrangement behind the head, long fine gold earrings, dark textured tailored wrap/jacket with a broad white folded crossover inner collar. Calm composed expression, arms relaxed, empty hands, no weapon, no bag, no scene or text. The source is only a head/shoulder portrait: use restrained adapted matching dark straight trousers and plain black formal shoes for the unobserved lower body, without adding insignia or decorative motifs. Semi-realistic painted 2D game art, clear readable body silhouette and believable anatomy. Whole head and both feet entirely visible, standing on one baseline, approximately 90-96 percent of a portrait 1024x1536 frame. True transparent background, no environment, no cast shadow or glow. This is an adapted game asset, not a photograph or a certified exact reproduction.",
+      "refs": [
+        "yutani-reference.jpg",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "81b43c0e88379da4038ffc4400407175e483c8c8f9dfe64b8f1be523d68a1abd",
+      "screenExact": false
+    },
+    {
+      "id": "zaveri-idle",
+      "date": "2026-12-03",
+      "pass": "Pass4 after cea3d4ba",
+      "prompt": "Create a new isolated full-body still game character sprite based on the FIRST reference, the official FX episode-five production still of Dr Zaveri from Alien: Earth (the FX alt text spells Zaverni). The SECOND reference (Morrow sprite) is ONLY the established rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow its identity or clothing. Keep the documented medium warm brown skin, short dark bob hair with a center/soft off-center part, off-white ribbed sleeveless vest, pale cream trousers visible at the waist, and broad black utility belt/webbing seen across her waist/hips. Change the crouched over-shoulder action into a calm upright idle stance, both empty hands resting at her sides: this pose is explicitly an adaptation. Do not retain the blowtorch, flame or any weapon. Complete the unseen trouser legs conservatively in the same cream cloth with plain dark work shoes as an adaptation; do not invent logos, medical coat, backpack, armor or gadgets. Semi-realistic painted 2D game art, clear readable silhouette and believable anatomy. Whole head and both feet entirely visible, one ground baseline, approximately 90-96 percent of a portrait 1024x1536 frame. True transparent background, no environment, no cast shadow or glow. This is an adapted game asset, not a photograph or certified exact reproduction.",
+      "refs": [
+        "zaveri-reference.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "5724bd90e1287b3b122f3cc0b1fbd873e553d3c3a9cab60b9c4fc24118002536",
+      "screenExact": false
+    },
+    {
+      "id": "rahim-idle",
+      "date": "2026-12-03",
+      "pass": "Pass4 after cea3d4ba",
+      "prompt": "Create a new isolated full-body still game character sprite based on the FIRST reference, the official FX episode-five production still explicitly identifying Rahim from Alien: Earth. The SECOND reference (Morrow sprite) is ONLY the established rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow identity or costume. Preserve his swept dark wavy side-parted hair, full dark beard with scattered grey, olive green collared utility shirt with buttoned chest pockets and epaulettes, rolled sleeves showing the forearms, grey-green open-knit inner shirt and small dark cord necklace. Keep the documented chest name RAHIM if readable, without inventing any other text or badges. Calm neutral idle, arms relaxed at sides, both hands empty, no weapon or tool. The source ends near the waist: complete unseen legs in restrained matching darker olive work trousers and plain dark work shoes as explicit adaptations. Semi-realistic painted 2D game art, clear readable silhouette, believable anatomy. Whole head and both feet entirely visible, same baseline, approximately 90-96 percent of portrait 1024x1536 frame. True transparent background, no scene, no cast shadow or glow. This is an adapted game asset, not a photograph or certified exact reproduction.",
+      "refs": [
+        "rahim-reference.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "64f1255e5751438bce8faefdd73db3e5b273d01b9093aec922b6d0e5303c1ced",
+      "screenExact": false
     }
   ]
 }

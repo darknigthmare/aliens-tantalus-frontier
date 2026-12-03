@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { getXenoTrialsArtV96, getXenoTrialsFighterV96 } from '../src/xeno-trials-data-v96.js';
 import {
   createXenoTrialsMatchV96, getXenoTrialsSnapshotV96, nextXenoTrialsRoundV96, stepXenoTrialsMatchV96
@@ -212,4 +213,41 @@ test('native rig QA admits only exact served V197 terminal receipts and preserve
   assert.equal((await inspect({state:removed,fighterId:id,expected})).ok,false);
   const changedExpected = {...expected,sequenceId:id+'::forged::v197'};
   assert.equal((await inspect({state,fighterId:id,expected:changedExpected})).ok,false);
+});
+
+test('the legacy fifteen-rig driver reads the exact shared predicate without executing a driver and admits the real Brute verdicts', async () => {
+  const path = new URL('./qa-native-rig-catalog-v163.py', import.meta.url);
+  const program = `import ast,json,sys,tempfile
+from pathlib import Path
+p=Path(sys.argv[1]);tree=ast.parse(p.read_text())
+node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='read_terminal_admission')
+scope={'ast':ast,'Path':Path};exec(compile(ast.Module(body=[node],type_ignores=[]),str(p),'exec'),scope)
+read=scope['read_terminal_admission'];value=read(p.with_name('qa-native-rig-catalog-v165.py'))
+with tempfile.TemporaryDirectory() as d:
+ f=Path(d)/'candidate.py'
+ f.write_text("raise RuntimeError('must never execute')\\nTERMINAL_ADMISSION_JS = 'safe literal'\\n")
+ assert read(f)=='safe literal'
+ for text in ["TERMINAL_ADMISSION_JS=3", "TERMINAL_ADMISSION_JS='a'\\nTERMINAL_ADMISSION_JS='b'", "TERMINAL_ADMISSION_JS=str('computed')", "x='missing'"]:
+  f.write_text(text)
+  try:read(f)
+  except (ValueError,TypeError):pass
+  else:raise AssertionError('Malformed or computed predicate admitted')
+print(json.dumps(value))`;
+  const shared = JSON.parse(execFileSync('python3', ['-B', '-c', program, path.pathname], { encoding: 'utf8' }));
+  const expected = readFileSync(new URL('./qa-native-rig-catalog-v165.py', import.meta.url), 'utf8')
+    .match(/TERMINAL_ADMISSION_JS = r"""([\s\S]*?)"""/)[1];
+  assert.equal(shared, expected);
+  const inspect = Function('return (' + shared.replaceAll("'/src/", "'" + new URL('../src/', import.meta.url).href) + ')')();
+  const id = 'drive-v123-fte-pathogen-brute-profile-v13';
+  for (const winner of ['player', 'opponent']) {
+    const state = createXenoTrialsMatchV96({ playerId: id, opponentId: 'prowler', introSeconds: 0 });
+    state.phase = 'match-over';
+    state.fighters.find(fighter => fighter.side !== winner).hp = 0;
+    state.result = { completed: true, winner, reason: 'ko', matchId: state.config.matchId, durationTicks: state.tick };
+    state.outroV155 = { ...createXenoTrialsPilotOutroV197(state), elapsedMs: 500 };
+    assert.ok(state.outroV155.participants.some(participant => participant.fighterId === id));
+    const before = JSON.stringify(state);
+    assert.equal((await inspect({ state, fighterId: id })).ok, true);
+    assert.equal(JSON.stringify(state), before);
+  }
 });

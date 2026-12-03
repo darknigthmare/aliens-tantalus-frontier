@@ -6,6 +6,18 @@ import { COVENANT_SOURCE_V011, COVENANT_PUBLIC_V011, COVENANT_ASSETS_V011,
   COVENANT_SOURCE_ONLY_ASSETS_V015, COVENANT_SOURCE_ONLY_PROVENANCE_V015 } from './build-covenant-v011.mjs';
 
 const SOURCE_FILES = new Set([
+  'docs/covenant/history/RUNTIME_V021.json',
+  'docs/covenant/NPC_WALK_ADMISSIONS_V022.json',
+  'scripts/qa-covenant-npc-v022.py',
+  'scripts/build-covenant-bible-v022.py',
+  'docs/covenant/BIBLE_COVENANT_V022.json',
+  'docs/covenant/BIBLE_COVENANT_V022.md',
+  'docs/covenant/BIBLE_COVENANT_V022.html',
+  'docs/covenant/qa/v022/browser.json',
+  'docs/covenant/qa/v022/desktop-normal.png',
+  'docs/covenant/qa/v022/desktop-failed-karine-phase.png',
+  'docs/covenant/qa/v022/mobile-normal.png',
+  'docs/covenant/qa/v022/mobile-failed-karine-phase.png',
   'docs/covenant/history/RUNTIME_V020.json',
   'docs/covenant/NPC_WALK_ADMISSIONS_V021.json',
   'scripts/qa-covenant-npc-v021.py',

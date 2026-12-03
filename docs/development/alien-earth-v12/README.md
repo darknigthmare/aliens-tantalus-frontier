@@ -47,7 +47,7 @@ Le rapport conserve les essais locaux qui avaient planté, ainsi que les trois m
 
 - [BIBLE.md](BIBLE.md) : 25 personnages, 70 salles, 49 types de props, 8 profils de créatures, armes, outils, véhicules, terrains et manquants connus.
 - [inventory.json](inventory.json) : inventaire structuré détaillé, portails et sources V11 conservées avec leur date d’origine.
-- [manifest.json](manifest.json) : 24 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
+- [manifest.json](manifest.json) : 27 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
 - [references.md](references.md) : provenance et limites des photographies, portraits et concepts.
 - [generation-ledger.json](generation-ledger.json) : prompts utilisés et deux corrections ciblées des nouveaux props.
 - [CONTINUATION.md](CONTINUATION.md) : reprise technique, historique de panne et vérifications.
@@ -127,6 +127,10 @@ Les portraits FX et le groupe D23 documentent les visages et la tenue grise ; po
 
 ## Troisième lot du 2 décembre — Siberian, Rashidi et Atom
 
-[Siberian](../../../modules/alien-earth/v12/assets/raster-v12/siberian-idle.png), [Rashidi](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png) et [Atom Eins](../../../modules/alien-earth/v12/assets/raster-v12/atom-idle.png) disposent de PNG individuels dans le vrai catalogue de silhouettes. Le total est de 24 PNG, dont 15 humains ; 10 personnages restent sans PNG. Leurs portraits FX documentent les visages et les hauts de tenue ; bas des vêtements, chaussures, pose et côté opposé sont adaptés. Aucun état de combat ni ressemblance 1:1 n’est certifié.
+[Siberian](../../../modules/alien-earth/v12/assets/raster-v12/siberian-idle.png), [Rashidi](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png) et [Atom Eins](../../../modules/alien-earth/v12/assets/raster-v12/atom-idle.png) disposent de PNG individuels dans le vrai catalogue de silhouettes. Le total de cette troisième passe était de 24 PNG, dont 15 humains ; 10 personnages restaient sans PNG. Leurs portraits FX documentent les visages et les hauts de tenue ; bas des vêtements, chaussures, pose et côté opposé sont adaptés. Aucun état de combat ni ressemblance 1:1 n’est certifié.
 
 Ces trois fichiers requièrent un aperçu catalogue et la tenue FX exacte du personnage. La locutrice Siberian du scan R06 reste associée à sa console native, pas à un corps ajouté ; Rashidi et Atom ne deviennent pas non plus des PNJ. Les erreurs d’image conservent le dessin existant. Les limites et la reprise vérifiée figurent dans `CONTINUATION.md`.
+
+## Quatrième lot du 3 décembre — Yutani, Zaveri et Rahim
+
+Trois PNG natifs sans retouche sont raccordés au vrai catalogue. Total : **27 PNG, 18 humains, sept personnages sans PNG**. Portrait Yutani et photos FX de l’épisode 5 pour Zaveri/Rahim ; bas de tenue, parties masquées et vues opposées adaptés. L’alt FX « Zaverni » ne renomme pas l’ID `zaveri`. La tâche field R63 garde sa console de hauteur 85 ; aucun corps de monde ajouté. Les poses d’action et les images indisponibles gardent leur fallback. Voir `CONTINUATION.md` et les reçus courants du manifeste.

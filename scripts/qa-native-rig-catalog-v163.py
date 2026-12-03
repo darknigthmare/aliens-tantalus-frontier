@@ -2,7 +2,7 @@
 No menu/unlock journey, full walk, capture choreography or source-game1:1 claim.
 The controller owns all RAF, actor, HP, result and presentation state.
 """
-import argparse,base64,json,os
+import argparse,ast,base64,hashlib,json,os,subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 p=argparse.ArgumentParser();p.add_argument('--base',default=os.environ.get('ATF_BASE_URL','http://127.0.0.1:4173'));p.add_argument('--output',type=Path,required=True);p.add_argument('--ids',nargs='+',help='Preview only: exact fighter IDs, space separated. Default executes all15. Subset reports are ineligible for final recipe evidence.');args=p.parse_args()
@@ -10,6 +10,15 @@ out=args.output.resolve();repo=Path(__file__).resolve().parents[1]
 if out==repo or repo in out.parents:raise SystemExit('Evidence must remain outside the repository')
 out.mkdir(parents=True,exist_ok=True)
 report={'schema':163,'status':'running','releaseEvidenceEligible':not bool(args.ids),'selectedIds':args.ids,'scope':'15 explicitly labelled source-pixel render fixtures and native controller introductions/results on the public one-HP rule; not a menu/unlock, gameplay-capture or complete locomotion certification.','limitations':['Native source pixels with small authored upper-body poses.','Hidden limbs, costume art and full walks are not reconstructed.','Fixture poses are separate from actual native RAF introductions and CPU outcomes.','One native terminal per identity is observed; deterministic Node fixtures separately cover both wins/losses and draws.','Canonical source-game1:1 remains unapproved.'],'profiles':[],'checks':[],'captures':[],'poseSamples':[],'nativeTerminals':[],'pageErrors':[],'requestFailures':[],'httpErrors':[]}
+def read_terminal_admission(path):
+ # Parse only the shared literal: importing the driver would start its browser.
+ tree=ast.parse(Path(path).read_text())
+ values=[n.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='TERMINAL_ADMISSION_JS' for t in n.targets)]
+ if len(values)!=1:raise ValueError('Expected exactly one shared terminal admission literal')
+ value=ast.literal_eval(values[0])
+ if not isinstance(value,str):raise ValueError('Terminal admission must be a JavaScript string literal')
+ return value
+TERMINAL_ADMISSION_JS=read_terminal_admission(Path(__file__).with_name('qa-native-rig-catalog-v165.py'))
 def check(label,ok,evidence=None):
  if not ok:raise AssertionError(label)
  report['checks'].append({'status':'passed','label':label,'evidence':evidence})
@@ -22,6 +31,14 @@ with sync_playwright() as pw:
  page.on('pageerror',lambda e:report['pageErrors'].append(str(e)));page.on('requestfailed',lambda r:report['requestFailures'].append({'url':r.url,'failure':r.failure}));page.on('response',lambda r:report['httpErrors'].append({'url':r.url,'status':r.status})if r.status>=400 else None)
  try:
   page.route(args.base.rstrip('/')+'/',lambda route:route.fulfill(status=200,content_type='text/html',body=HOST));page.goto(args.base.rstrip('/')+'/',wait_until='domcontentloaded')
+  driver_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()
+  report['harnessCommit']=driver_head;report['harnessClean']=not bool(subprocess.check_output(['git','status','--porcelain'],cwd=repo,text=True))
+  report['driverSha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+  report['terminalAdmissionDriverSha256']=hashlib.sha256(Path(__file__).with_name('qa-native-rig-catalog-v165.py').read_bytes()).hexdigest()
+  def identity():
+   payload=page.evaluate("async()=>{const r=await fetch('/build-info.json',{cache:'no-store'});if(!r.ok)throw new Error('Missing build-info');const raw=await r.text();return {raw,info:JSON.parse(raw)}}")
+   return {'sourceCommit':payload['info'].get('sourceCommit'),'buildId':payload['info'].get('buildId'),'buildInfoSha256':hashlib.sha256(payload['raw'].encode()).hexdigest()}
+  report['identityBefore']=identity()
   inventory=page.evaluate('''async()=>{
    window.R=await import('/src/xeno-trials-rig-v154.js');window.C=await import('/src/xeno-trials-rig-data-v163.js');window.rigImages=new Map();
    for(const r of C.XENO_TRIALS_RIG_DATA_V163){const image=new Image();image.src=r.path;await image.decode();rigImages.set(r.id,image);}
@@ -90,15 +107,26 @@ with sync_playwright() as pw:
    page.wait_for_function("()=>rigRuntime.getState().phase==='match-over'&&rigResults.length===1",polling='raf')
    terminal=page.evaluate("()=>({state:rigRuntime.getState(),results:structuredClone(rigResults),png:document.querySelector('#arena').toDataURL('image/png')})")
    check(profile+': native CPU result reaches its callback exactly once',terminal['state']['result']['completed'] and len(terminal['results'])==1)
-   for key in ['outroV155','terminalV156','landingV157','exitV157']:
-    phase=terminal['state'].get(key)
-    check(profile+': no unsupported historical '+key,not phase or all(p['fighterId']!=rig['fighterId'] for p in phase.get('participants',[])))
+   admission=page.evaluate(TERMINAL_ADMISSION_JS,{'state':terminal['state'],'fighterId':rig['fighterId']})
+   if admission['pending']:
+    # The first result callback can precede the first non-neutral RAF. Observe
+    # the next actual native pose; never assign an outro clock or engine state.
+    participant=next(x['participant'] for x in admission['checks'] if x.get('pending'))
+    expected={key:participant[key] for key in ['fighterId','sequenceId','rigId']}
+    page.wait_for_function('async expected=>{const oracle=('+TERMINAL_ADMISSION_JS+');return (await oracle({state:rigRuntime.getState(),fighterId:expected.fighterId,expected})).ok}',arg=expected,polling='raf',timeout=25000)
+    terminal=page.evaluate("()=>({state:rigRuntime.getState(),results:structuredClone(rigResults),png:document.querySelector('#arena').toDataURL('image/png')})")
+    admission=page.evaluate(TERMINAL_ADMISSION_JS,{'state':terminal['state'],'fighterId':rig['fighterId'],'expected':expected})
+   report.setdefault('nativeTerminalAdmissions',[]).append({'profile':profile,**admission})
+   check(profile+': exact terminal admission and any awaited participant remain observed',admission['ok'],admission)
+   for evidence in admission['checks']:
+    check(profile+': no unsupported historical '+evidence['key'],evidence['accepted'],evidence)
    capture(rig['fighterId']+'-native-terminal.png',terminal,'Actual native CPU outcome after keyboard approach and normalized public one-HP rule. No match state or result injection; any historical Prowler sequence remains separately admitted.')
    report['nativeTerminals'].append({'profile':profile,'winner':terminal['state']['result']['winner'],'tick':terminal['state']['tick'],'resultCallbacks':len(terminal['results'])})
    page.wait_for_function("()=>{const s=rigRuntime.getState();return ![s.outroV155,s.terminalV156,s.landingV157,s.exitV157].some(v=>v?.phase==='playing')}",polling='raf',timeout=25000)
    final=page.evaluate('()=>rigRuntime.getState()');page.keyboard.press('KeyJ');page.wait_for_timeout(80)
    check(profile+': terminal controls cannot replay a result or reopen combat',page.evaluate('()=>rigResults.length')==1 and page.evaluate('()=>rigRuntime.getState().tick')==final['tick'])
    page.locator('#stop').click();stopped=page.evaluate('()=>rigRuntime.getState()');check(profile+': native stop clears rig receipts',not stopped['rigViewsV154'])
+  report['identityAfter']=identity();check('Same served build before and after the full native catalogue',report['identityAfter']==report['identityBefore'])
   check('No browser exception, failed request or HTTP error',not(report['pageErrors']or report['requestFailures']or report['httpErrors']));report['status']='passed-subset'if args.ids else'passed'
  except Exception as e:
   report['status']='failed';report['error']=str(e)

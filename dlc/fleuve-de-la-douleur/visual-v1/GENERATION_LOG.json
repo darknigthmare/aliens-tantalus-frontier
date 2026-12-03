@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "88 PNG runtime : 85 antérieurs conservés, puis trois copies natives exactes pour adulte immobile, adulte inerte et facehugger inerte. Aucun nouveau PNG unique généré dans ce lot ; la tentative adulte du 2 décembre est bloquée et consignée. Les nouveaux consommateurs ne certifient ni animation complète ni fidélité 1:1.",
+  "coverage": "91 PNG runtime : les 88 antérieurs sont conservés, puis trois nouveaux originaux ImageGen non retouchés couvrent console technique, borne de loisirs et machine de buanderie. Treize placements décoratifs sont admis ; quatre exemplaires physiques de ces familles et tous les objectifs restent natifs. Aucune animation complète ni fidélité film/roman 1:1 certifiée. La génération adulte refusée le 2 décembre reste un échec historique sans nouvelle tentative.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -2036,6 +2036,201 @@
         "status": "existing-project-reference-reuse",
         "note": "Réemploi byte-identique du PNG déjà présent dans le DLC Aliens1986 : assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png. Corps inerte uniquement après hp<=0 et état dead natifs ; pose fixe, aucune séquence de décès animée ni fidélité 1:1 certifiée."
       }
+    },
+    {
+      "id": "prop-console",
+      "file": "assets/prop-console.png",
+      "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+      "sourceFilename": "exec-fe3f29db-3842-4243-89b9-631c9b709851.png",
+      "bytes": 1915602,
+      "pixels": {
+        "width": 1346,
+        "height": 1169
+      },
+      "bounds": {
+        "x": 139,
+        "y": 110,
+        "w": 1132,
+        "h": 978
+      },
+      "anchor": {
+        "x": 705.0,
+        "y": 1088
+      },
+      "height": 78,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Use the FIRST supplied reference as the authority for the complete silhouette, body proportions, frontal/right-side view, parts and control positions of this exact original project's prop. The SECOND reference supplies ONLY the weathered olive-grey painted-steel materials, restrained wear and realistic painted 2D game rendering; do not copy its vending products or silhouette. Produce ONE isolated complete prop sprite with true transparent RGBA background, generous transparent padding, no wall, room, floor, cast shadow, text, logo, watermark, frame or sprite sheet. Preserve the native reference geometry closely while adding physically plausible restrained surface detail. No extra objects, people or equipment. This is a presentation adaptation of an original game design, not an asserted exact film prop. Render the short broad TECHNICAL CONTROL CONSOLE. Overall visible body ratio width:height about90:78. Retain the rectangular lower pedestal cabinet, its slight visible RIGHT face and top plane, the central short vertical support, the wide sloped control deck with eight small square controls (three muted amber and five dark), and the large upright dark teal display with three pale green non-readable horizontal data bars. All eight buttons and the whole cabinet remain visible. No keyboards, joysticks, antennae, wheels, cables, added labels or screen words. Near-orthographic frontal view matching the first reference, neutral soft top-left light.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-vending.png",
+          "sha256": "26ac63de868e4ab6abcf96906db5af03a649ee3f51c852583cb914798f5dacfa",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "kind": "console",
+          "roomId": "ops",
+          "propId": "ops-set-0",
+          "phase": 0,
+          "sha256": "96f0087fb89b75260baa2a18d8feed9c0923de1ba1b39c2d4a39e8c914888670",
+          "method": "Separate real Canvas reference rendering; not a new game state or campaign result."
+        }
+      ],
+      "batch": "props-pass4-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor console dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Composants et silhouette de la référence Canvas conservés ; objet entier et fond transparent.",
+          "Faibles pixels périphériques et fins liserés du PNG natif conservés ; aucune retouche de contour.",
+          "La mise à l’échelle conserve le ratio et contient l’objet dans son enveloppe native ; proportions détaillées et correspondance filmique non certifiées."
+        ]
+      }
+    },
+    {
+      "id": "prop-arcade",
+      "file": "assets/prop-arcade.png",
+      "sha256": "39afbcbb36b73fbb33ade2d41bbbf064d610358a14924acabc7d87eb2d40a4f3",
+      "sourceFilename": "exec-ecbfc88b-2627-4c35-83af-9e6689ae6add.png",
+      "bytes": 1520701,
+      "pixels": {
+        "width": 907,
+        "height": 1734
+      },
+      "bounds": {
+        "x": 136,
+        "y": 188,
+        "w": 635,
+        "h": 1395
+      },
+      "anchor": {
+        "x": 453.5,
+        "y": 1583
+      },
+      "height": 176,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Use the FIRST supplied reference as the authority for the complete silhouette, body proportions, frontal/right-side view, parts and control positions of this exact original project's prop. The SECOND reference supplies ONLY the weathered olive-grey painted-steel materials, restrained wear and realistic painted 2D game rendering; do not copy its vending products or silhouette. Produce ONE isolated complete prop sprite with true transparent RGBA background, generous transparent padding, no wall, room, floor, cast shadow, text, logo, watermark, frame or sprite sheet. Preserve the native reference geometry closely while adding physically plausible restrained surface detail. No extra objects, people or equipment. This is a presentation adaptation of an original game design, not an asserted exact film prop. Render the tall narrow RECREATION ARCADE TERMINAL. Overall visible body ratio width:height about92:176. Keep the tall square-edged olive metal rectangular cabinet with a shallow top plane and slim visible RIGHT side; preserve the large inset dark-teal screen in the upper/middle front. The screen contains an abstract game grid of exactly three rows by four small rectangles, muted amber first row, sage second row, dusty blue-grey third row. These are FLAT screen graphics, not physical product boxes or shelves. Preserve the small horizontal dark slot below the screen toward the LEFT and the single square pale button toward the RIGHT below it. Flat lower solid cabinet panel. No marquee, joystick, stools, products, weapons, cables or writing. Near-orthographic frontal view matching the first reference, neutral soft top-left light.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-vending.png",
+          "sha256": "26ac63de868e4ab6abcf96906db5af03a649ee3f51c852583cb914798f5dacfa",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "kind": "arcade",
+          "roomId": "recreation",
+          "propId": "recreation-set-0",
+          "phase": 0,
+          "sha256": "207d28ea93306056266595f7e7443b002b1f679169259555a34c7b5db9bf83cb",
+          "method": "Separate real Canvas reference rendering; not a new game state or campaign result."
+        }
+      ],
+      "batch": "props-pass4-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor arcade dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Composants et silhouette de la référence Canvas conservés ; objet entier et fond transparent.",
+          "Faibles pixels périphériques et fins liserés du PNG natif conservés ; aucune retouche de contour.",
+          "La mise à l’échelle conserve le ratio et contient l’objet dans son enveloppe native ; proportions détaillées et correspondance filmique non certifiées."
+        ]
+      }
+    },
+    {
+      "id": "prop-washer",
+      "file": "assets/prop-washer.png",
+      "sha256": "3e71db67114265aded90cfc9e4c5cd36f831a74e889bab59317425bb9b89e670",
+      "sourceFilename": "exec-71b4777b-06a6-4a78-8a20-77cb7ea81ed0.png",
+      "bytes": 1634448,
+      "pixels": {
+        "width": 1320,
+        "height": 1192
+      },
+      "bounds": {
+        "x": 155,
+        "y": 159,
+        "w": 1010,
+        "h": 880
+      },
+      "anchor": {
+        "x": 660.0,
+        "y": 1039
+      },
+      "height": 104,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Use the FIRST supplied reference as the authority for the complete silhouette, body proportions, frontal/right-side view, parts and control positions of this exact original project's prop. The SECOND reference supplies ONLY the weathered olive-grey painted-steel materials, restrained wear and realistic painted 2D game rendering; do not copy its vending products or silhouette. Produce ONE isolated complete prop sprite with true transparent RGBA background, generous transparent padding, no wall, room, floor, cast shadow, text, logo, watermark, frame or sprite sheet. Preserve the native reference geometry closely while adding physically plausible restrained surface detail. No extra objects, people or equipment. This is a presentation adaptation of an original game design, not an asserted exact film prop. Render the squat broad COLONY LAUNDRY WASHING MACHINE. Overall visible body ratio width:height about115:104. Retain the simple box-shaped olive-grey industrial cabinet, shallow top plane and slim visible RIGHT face. Preserve the large circular front-loading porthole centered on the upper/middle front: thick pale sage metal ring, very dark teal glass, one restrained soft sage oval reflection low on the glass. The door is closed and stationary, not spinning. Keep a plain lower front panel and industrial steel edges with small screws; no added screens, text, control tower, baskets, hoses, laundry outside, floor feet or pedestal. Near-orthographic frontal view matching the first reference, neutral soft top-left light.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-vending.png",
+          "sha256": "26ac63de868e4ab6abcf96906db5af03a649ee3f51c852583cb914798f5dacfa",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "kind": "washer",
+          "roomId": "wash",
+          "propId": "wash-set-0",
+          "phase": 0,
+          "sha256": "898f6cf21a830d25c4124eeabe3334eb9e08a00723affb4eb38f205082395166",
+          "method": "Separate real Canvas reference rendering; not a new game state or campaign result."
+        }
+      ],
+      "batch": "props-pass4-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor washer dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Composants et silhouette de la référence Canvas conservés ; objet entier et fond transparent.",
+          "Faibles pixels périphériques et fins liserés du PNG natif conservés ; aucune retouche de contour.",
+          "La mise à l’échelle conserve le ratio et contient l’objet dans son enveloppe native ; proportions détaillées et correspondance filmique non certifiées."
+        ]
+      }
     }
   ],
   "notSelected": [
@@ -2122,6 +2317,56 @@
       "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
       "alphaBoundsThreshold": 16,
       "generatedPngBytes": 48930500
+    },
+    {
+      "id": "props-pass4-20261203",
+      "sourceCommit": "cea3d4ba0c284923d89f3f35d504f96e38c1506f",
+      "assets": 3,
+      "newOriginals": 3,
+      "eligibleDecorativeInstances": 13,
+      "protectedPhysicalInstances": 4,
+      "generatedPngBytes": 5070751,
+      "pixelEditing": "none",
+      "scope": "console 8/10, arcade 2/3, washer 3/4; no actor, collision, objective, save or acquisition change.",
+      "validation": {
+        "nodeCommand": "node --test scripts/verify-river-of-pain-sprites.mjs",
+        "nodePassed": 38,
+        "browserCommand": "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/verify-river-of-pain-sprites-browser.py --root <checkout> --output <external-evidence> --executable /usr/bin/chromium --dlc-only",
+        "browserPassed": 245,
+        "browserVersion": "154.0.8037.57",
+        "captures": 16,
+        "observedDecorativePlacementIds": [
+          "ops-set-0",
+          "ops-set-2",
+          "science-set-1",
+          "records-set-2",
+          "survey-set-1",
+          "hangar-set-3",
+          "shuttle-set-2",
+          "relay-set-2",
+          "recreation-set-0",
+          "recreation-set-2",
+          "wash-set-0",
+          "wash-set-1",
+          "wash-set-4"
+        ],
+        "protectedPhysicalPlacementIds": [
+          "ops-cover1",
+          "ops-cover2",
+          "recreation-cover1",
+          "wash-cover1"
+        ],
+        "nativeInteraction": "Real E advances chapter0 terminal objective1 to2; ordinary reload retains the earned objective.",
+        "nativeCollision": "Real KeyD input is blocked by each of console/arcade/washer physical footprints, then KeyW (depth, native Z alias) and KeyD pass around the footprint.",
+        "fixtureDisclosure": "Nine declared native room starts and three collision approaches, imported through ordinary UI; no continuous campaign or live save injection.",
+        "visualReview": "Three native desktop and three 390 px mobile captures inspected; source PNG proportions remain complete and inside the native body envelope.",
+        "priorAssets": "All88 previous manifest records remain identical and their PNG bytes were not changed.",
+        "limits": [
+          "Offline cache not tested; service workers blocked.",
+          "Original project props; no exact film/roman correspondence certified.",
+          "Four physical variants remain native, no physical-art closure claimed."
+        ]
+      }
     }
   ],
   "generationAttempts": [

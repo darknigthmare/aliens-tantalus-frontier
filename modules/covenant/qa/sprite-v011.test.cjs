@@ -551,14 +551,14 @@ test('new costume cycles reject foreign rooms, unsupplied order and cross-versio
 
 function npcWalkingManifest(frequency = 2.1, key = 'walter') {
   const onboard = ['ricks', 'oram'].includes(key);
-  const room = key === 'faris' ? 'landercockpit' : onboard ? 'bridge' : key === 'upworth' ? 'comms' : 'cryo';
-  const version = key === 'faris' ? '021' : onboard ? '015' : key === 'upworth' ? '017' : '014', actorId = key === 'faris' ? 'faris-cockpit' : key + '-' + room;
+  const room = key === 'karine' ? 'landerhold' : key === 'faris' ? 'landercockpit' : onboard ? 'bridge' : key === 'upworth' ? 'comms' : 'cryo';
+  const version = key === 'karine' ? '022' : key === 'faris' ? '021' : onboard ? '015' : key === 'upworth' ? '017' : '014', actorId = key === 'karine' ? 'karine-hold' : key === 'faris' ? 'faris-cockpit' : key + '-' + room;
   const frames = Array.from({ length: 8 }, (_, index) => {
     const id = key + '-walk-' + String(index + 1).padStart(2, '0');
     return asset({ id, key, state: 'walk', rooms: [room], actors: [actorId],
       path: '/assets/openai/sprites/alien-covenant-v' + version + '/' + id + '.png' });
   });
-  return { schemaVersion: 1, release: key === 'faris' ? '0.21.0' : onboard ? '0.19.0' : key === 'upworth' ? '0.17.0' : '0.14.0', assets: frames, cycles: [{
+  return { schemaVersion: 1, release: key === 'karine' ? '0.22.0' : key === 'faris' ? '0.21.0' : onboard ? '0.19.0' : key === 'upworth' ? '0.17.0' : '0.14.0', assets: frames, cycles: [{
     id: key + '-walk', kind: 'human', key, state: 'walk', consumer: 'npc',
     actors: [actorId], angularFrequency: frequency, frames: frames.map(row => row.id)
   }] };
@@ -567,11 +567,11 @@ function npcWalkingManifest(frequency = 2.1, key = 'walter') {
 function npcHarness(key = 'walter') {
   // Accessors let the test advance an external observation timeline while the
   // actual objects read by the renderer remain deeply frozen.
-  const room = key === 'faris' ? 'landercockpit' : ['ricks', 'oram'].includes(key) ? 'bridge' : key === 'upworth' ? 'comms' : 'cryo';
-  const speed = ['ricks', 'upworth', 'faris'].includes(key) ? 22 : 26;
-  const timeline = { time: 0, x: key === 'faris' ? 580 : key === 'upworth' ? 1050 : 450, z: .5, y: 0, facing: 1, phase: 'walk',
+  const room = key === 'karine' ? 'landerhold' : key === 'faris' ? 'landercockpit' : ['ricks', 'oram'].includes(key) ? 'bridge' : key === 'upworth' ? 'comms' : 'cryo';
+  const speed = ['ricks', 'upworth', 'faris', 'karine'].includes(key) ? 22 : 26;
+  const timeline = { time: 0, x: key === 'karine' ? 350 : key === 'faris' ? 580 : key === 'upworth' ? 1050 : 450, z: .5, y: 0, facing: 1, phase: 'walk',
     room, profile: key, gun: null };
-  const person = freeze({ id: key === 'faris' ? 'faris-cockpit' : key + '-' + room, room,
+  const person = freeze({ id: key === 'karine' ? 'karine-hold' : key === 'faris' ? 'faris-cockpit' : key + '-' + room, room,
     get x() { return timeline.x; }, get z() { return timeline.z; }, get y() { return timeline.y; },
     get facing() { return timeline.facing; }, get phase() { return timeline.phase; } });
   const h = harness([], { manifest: npcWalkingManifest(2.1, key), engine: {
@@ -1100,7 +1100,7 @@ test('three bridge occurrences share one decoded original and a failed seat pres
 });
 
 test('V021 preserves all 99 V020 bindings and admits only one complete exact Faris consumer', () => {
-  const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../dlc/covenant/sprites-v011.json'), 'utf8'));
+  const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../docs/covenant/history/RUNTIME_V021.json'), 'utf8'));
   const previous = seatsV020(), compiled = compileManifest(raw);
   assert.equal(raw.release, '0.21.0'); assert.equal(compiled.entries.length, 107); assert.equal(compiled.cycles.length, 9);
   for (const row of previous.assets) assert.deepEqual(raw.assets.find(entry => entry.id === row.id), row);
@@ -1169,6 +1169,82 @@ test('one failed Faris phase disables her entire cycle without disabling other c
   for (const image of created.slice(0, 7)) { image.naturalWidth = 140; image.naturalHeight = 240; image.onload(); }
   created[7].onerror();
   assert.equal(registry.sprite('human', 'faris', 'walk', 'landercockpit', .1, 'faris-cockpit'), null);
+  registry.sprite('human', 'daniels-work', 'walk', 'cryo', .1);
+  for (const image of created.slice(8)) { image.naturalWidth = 140; image.naturalHeight = 240; image.onload(); }
+  assert.ok(registry.sprite('human', 'daniels-work', 'walk', 'cryo', .1));
+});
+
+
+test('V022 preserves all 107 V021 bindings and admits only one complete exact Karine consumer', () => {
+  const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../dlc/covenant/sprites-v011.json'), 'utf8'));
+  const previous = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../docs/covenant/history/RUNTIME_V021.json'), 'utf8')), compiled = compileManifest(raw);
+  assert.equal(raw.release, '0.22.0'); assert.equal(compiled.entries.length, 115); assert.equal(compiled.cycles.length, 10);
+  for (const row of previous.assets) assert.deepEqual(raw.assets.find(entry => entry.id === row.id), row);
+  for (const row of previous.cycles) assert.deepEqual(raw.cycles.find(entry => entry.id === row.id), row);
+  const cycle = compiled.cycle('human', 'karine', 'walk', 'landerhold', 'karine-hold');
+  assert.equal(cycle.frames.length, 8);
+  for (const room of ['cryo', 'bridge', 'landercockpit']) assert.equal(compiled.cycle('human', 'karine', 'walk', room, 'karine-hold'), null);
+  assert.equal(compiled.cycle('human', 'karine', 'walk', 'landerhold', 'faris-cockpit'), null);
+  for (const change of [
+    m => m.assets.pop(), m => { m.cycles[0].frames[0] = 'karine-walk-09'; },
+    m => { m.assets[0].actors = ['faris-cockpit']; }, m => { m.assets[0].rooms = ['landercockpit']; },
+    m => { m.assets[0].key = 'faris'; }, m => { m.assets[0].state = 'idle'; },
+    m => { m.assets[0].path = m.assets[0].path.replace('v022', 'v011'); },
+    m => { m.assets[0].kind = 'prop'; }, m => { m.release = '0.20.0'; }, m => { m.release = '0.21.0'; }, m => { m.cycles[0].actors = ['faris-cockpit']; }
+  ]) { const invalid = npcWalkingManifest(2.1, 'karine'); change(invalid); assert.throws(() => compileManifest(invalid)); }
+});
+
+test('the real unchanged Karine patrol draws eight phases both ways and stays pure through pause', () => {
+  const { CovenantEngine } = require('../dlc/covenant/core.js'), data = require('../dlc/covenant/content.js');
+  const engine = new CovenantEngine(data); engine.enter('landerhold');
+  const person = engine.crew().find(row => row.id === 'karine-hold');
+  const h = harness([], { manifest: npcWalkingManifest(2.1, 'karine'), realEngine: engine });
+  const seen = { '-1': new Set(), '1': new Set() }, beforePlayer = JSON.stringify(engine.state.player);
+  for (let tick = 0; tick < 7200; tick++) {
+    engine.tick(1 / 60, {}); const before = JSON.stringify(engine.state), count = h.commands.length;
+    h.renderer.human(person, engine.crewRole(person), person.phase === 'walk');
+    assert.equal(JSON.stringify(engine.state), before);
+    for (const row of h.commands.slice(count)) if (row[0] === 'drawImage') seen[person.facing].add(row[1].id);
+    if (seen['-1'].size === 8 && seen['1'].size === 8) break;
+  }
+  assert.equal(seen['-1'].size, 8); assert.equal(seen['1'].size, 8);
+  assert.equal(JSON.stringify(engine.state.player), beforePlayer);
+  engine.paused = true; const before = JSON.stringify(engine.state), count = h.commands.length;
+  for (let tick = 0; tick < 4; tick++) h.renderer.human(person, 'karine', true);
+  assert.equal(JSON.stringify(engine.state), before);
+  assert.equal(new Set(h.commands.slice(count).filter(row => row[0] === 'drawImage').map(row => row[1].id)).size, 1);
+});
+
+test('Karine rejects blocked intent, incompatible state, stale observation and departure', () => {
+  for (const invalidate of [
+    h => h.step(0), h => { h.timeline.phase = 'idle'; h.step(); },
+    h => { h.timeline.y = 1; h.step(); }, h => { h.timeline.gun = 'f90'; h.step(); },
+    h => { h.timeline.profile = 'faris'; h.step(); }, h => { h.timeline.room = 'landercockpit'; h.step(); },
+    h => h.step(1, .2), h => { h.timeline.time -= 1; h.step(); }
+  ]) {
+    const h = npcHarness('karine'); h.draw(); h.step(); h.draw(); assert.equal(h.pngs().length, 1);
+    invalidate(h); h.draw(); assert.equal(h.pngs().length, 1);
+  }
+  const { CovenantEngine } = require('../dlc/covenant/core.js'), data = require('../dlc/covenant/content.js');
+  const engine = new CovenantEngine(data); engine.enter('landerhold');
+  const person = engine.crew().find(row => row.id === 'karine-hold');
+  const h = harness([], { manifest: npcWalkingManifest(2.1, 'karine'), realEngine: engine });
+  h.renderer.human(person, 'karine'); engine.state.visited.push('medlander');
+  assert.equal(engine.crew().some(row => row.id === person.id), false);
+  person.phase = 'walk'; person.x += 1; engine.state.time += 1 / 60;
+  h.renderer.human(person, 'karine', true);
+  assert.equal(h.commands.filter(row => row[0] === 'drawImage').length, 0);
+});
+
+test('one failed Karine phase disables her entire cycle without disabling other costumes', () => {
+  const npc = npcWalkingManifest(2.1, 'karine'), player = walkingManifest();
+  const raw = { ...npc, assets: [...npc.assets, ...player.assets], cycles: [...npc.cycles, ...player.cycles] }, created = [];
+  class ImageDouble { constructor() { created.push(this); } }
+  const registry = createRegistry({ manifest: raw, ImageClass: ImageDouble });
+  registry.sprite('human', 'karine', 'walk', 'landerhold', .1, 'karine-hold');
+  for (const image of created.slice(0, 7)) { image.naturalWidth = 140; image.naturalHeight = 240; image.onload(); }
+  created[7].onerror();
+  assert.equal(registry.sprite('human', 'karine', 'walk', 'landerhold', .1, 'karine-hold'), null);
   registry.sprite('human', 'daniels-work', 'walk', 'cryo', .1);
   for (const image of created.slice(8)) { image.naturalWidth = 140; image.naturalHeight = 240; image.onload(); }
   assert.ok(registry.sprite('human', 'daniels-work', 'walk', 'cryo', .1));

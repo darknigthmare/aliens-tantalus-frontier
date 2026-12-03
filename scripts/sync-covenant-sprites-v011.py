@@ -338,6 +338,47 @@ def reviewed_v021_faris_cycle():
     return entries, [cycle]
 
 
+def reviewed_v022_karine_cycle():
+    folder = ROOT / 'assets/openai/sprites/alien-covenant-v022'
+    source = json.loads((folder / 'manifest.json').read_text())
+    review = json.loads((ROOT / 'docs/covenant/NPC_WALK_ADMISSIONS_V022.json').read_text())
+    expected_actor = dict(id='karine-hold', room='landerhold', role='karine', profile='karine', speed=22,
+                          route=[dict(x=350, z=.5), dict(x=420, z=.5)], untilVisited='medlander')
+    frames = ['karine-walk-' + str(index).zfill(2) for index in range(1, 9)]
+    cycle = dict(id='karine-walk', kind='human', key='karine', state='walk', consumer='npc',
+                 actors=['karine-hold'], angularFrequency=2.1, frames=frames)
+    if (review.get('schemaVersion') != 1 or review.get('release') != '0.22.0'
+            or review.get('sourceManifest') != str((folder / 'manifest.json').relative_to(ROOT))
+            or review.get('sourceManifestSha256') != hashlib.sha256((folder / 'manifest.json').read_bytes()).hexdigest()
+            or review.get('consumer') != expected_actor or review.get('cycle') != cycle
+            or review.get('nativeSimulationUnchanged') is not True
+            or review.get('newOriginalPngs') != 8 or review.get('exact') is not False):
+        raise ValueError('V022 admission review must match its exact source and native consumer')
+    if (source.get('schemaVersion') != 1 or source.get('release') != '0.22.0'
+            or source.get('verified1to1') is not False or source.get('exact') is not False
+            or source.get('nativeConsumer') != expected_actor or source.get('cycles') != [cycle]
+            or [row['id'] for row in source['assets']] != frames):
+        raise ValueError('V022 requires eight original Karine phases and the exact native consumer')
+    native = json.loads(subprocess.run(['node', '-e',
+        "const data=require('./modules/covenant/dlc/covenant/content.js');"
+        "const {appearance}=require('./modules/covenant/dlc/covenant/fidelity.js');"
+        "const a=data.actors.find(a=>a.id==='karine-hold');"
+        "const profile=appearance({data,actorDefs:new Map(data.actors.map(x=>[x.id,x])),room:data.rooms.find(r=>r.id===a.room)},a,a.role);"
+        "process.stdout.write(JSON.stringify({id:a.id,room:a.room,role:a.role,profile:profile.id,speed:a.speed,route:a.route,untilVisited:a.untilVisited,gun:profile.gun||null}));"],
+        text=True, capture_output=True, cwd=ROOT, check=True).stdout)
+    if native != {**expected_actor, 'gun': None}:
+        raise ValueError('V022 Karine consumer changed from the reviewed unarmed native patrol')
+    entries = []
+    for row in source['assets']:
+        if (row['kind'] != 'human' or row['rendererKey'] != 'karine' or row['state'] != 'walk'
+                or row['rooms'] != ['landerhold'] or row['actors'] != ['karine-hold']
+                or row['runtimeAdmission'] != 'npc-cycle-frame'
+                or row['path'] != str((folder / (row['id'] + '.png')).relative_to(ROOT))):
+            raise ValueError('V022 frame must belong only to its exact Karine cycle')
+        entries.append(measured_continuation(row, ROOT / row['path'], 'human', 'karine', 'walk'))
+    return entries, [cycle]
+
+
 def main():
     inventory = json.loads(INVENTORY.read_text())
     profiles = {row['id']: row for row in inventory['profiles']}
@@ -457,6 +498,10 @@ def main():
     manifest['release'] = '0.21.0'
     manifest['assets'] += additions
     manifest['cycles'] += faris_cycle
+    additions, karine_cycle = reviewed_v022_karine_cycle()
+    manifest['release'] = '0.22.0'
+    manifest['assets'] += additions
+    manifest['cycles'] += karine_cycle
     serialized = json.dumps(manifest, ensure_ascii=False, indent=2) + '\n'
     # Validate the complete candidate before replacing the last working registry.
     subprocess.run(['node', '-e',

@@ -69,3 +69,13 @@ Les portraits individuels ont été récupérés sur la [galerie officielle FX](
 | rashidi-reference.jpg | `2f56f974714ce0cf473bce0bb18734e17d866cc012af7b2cd7808a3bec797174` | Cheveux sombres ondulés, barbe courte, petite boucle argentée, chaîne et débardeur gris. |
 
 Le PNG Morrow existant fournit uniquement le style de rendu. Bas des vêtements, pantalons, chaussures, détails masqués, pose de profil et côté opposé sont adaptés ; les portraits ne prouvent pas ces parties. Aucune variante armée, action ou ressemblance 1:1 n’est certifiée. Les photographies restent hors du dépôt ; les trois originaux générés sont conservés sans retouche, y compris un éventuel faible halo natif sur fond clair.
+
+## Passe 4 du 3 décembre — références primaires FX
+
+- Yutani — portrait FX adapté : [page FX](https://www.fxnetworks.com/shows/alien-earth/characters), fichier de travail `yutani-reference.jpg`, SHA-256 `a82901abf0436eb9e3ef91a517f55457b37bd6fa2d37dc93ed740fdc32db116f`. Portrait FX : coiffure sculptée, fines boucles dorées, vêtement sombre texturé et large col blanc croisé.
+- Dr. Zaveri — débardeur écru, sans outil : [page FX](https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one), fichier de travail `zaveri-reference.png`, SHA-256 `1991e862e96fc5429c0dfc38eec9e42a2bef6345ba67330bfb831af56e7230d3`. Photo FX épisode 5 : carré sombre, débardeur côtelé écru et ceinture noire ; pose sans outil adaptée.
+- Rahim — chemise olive : [page FX](https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one), fichier de travail `rahim-reference.png`, SHA-256 `c581353b8a86c93fd7fb8b999d361fc080b974393b4bc4ae42e3a666225c14aa`. Photo FX épisode 5 : cheveux ondulés, barbe fournie, chemise olive à poches et tricot ajouré ; insignes simplifiés.
+
+La page FX nomme explicitement Rahim ; la légende Zaveri utilise la transcription « Zaverni ». Le rôle et l’identifiant historiques restent Zaveri/`zaveri`, sans nouveau personnage. Les photographies ne sont pas redistribuées. Morrow sert uniquement au style de dessin et au cadrage, jamais à l’identité ou au costume.
+
+Les trois sources s’arrêtent avant les pieds. Les bas de vêtements, chaussures, sens opposés, poses de repos et détails masqués restent adaptés ; la ceinture/les étuis de Zaveri et les insignes de Rahim sont simplifiés. Le chalumeau de la source Zaveri est absent de la pose sans outil. Les visages et la typographie du nom de Rahim ne sont pas certifiés 1:1. Les originaux RGBA sont copiés intacts avec leur faible halo d’alpha.

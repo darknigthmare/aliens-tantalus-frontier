@@ -1,0 +1,136 @@
+{
+  "schema": "aliens1986-raster-supplement-v127",
+  "version": 127,
+  "presentationVersion": 127,
+  "date": "2026-12-03",
+  "sourceCommit": "cea3d4ba0c284923d89f3f35d504f96e38c1506f",
+  "baseManifests": [
+    {
+      "path": "docs/development/aliens-1986-sprites-v116/manifest.json",
+      "sha256": "b9213752445a01e293f44bccface374d3d3882e8ae071baefaa75bf04d589af6",
+      "assetCount": 123
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v117/manifest.json",
+      "sha256": "09df948f5ee55c2b9b2494924475b7113468edddfa4d803caaf1323ee4804a62",
+      "assetCount": 7
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v118/manifest.json",
+      "sha256": "ba671cbbd67b8d16fe7b1173fb0f61240e05d0379431589b35a7a81dec963d9e",
+      "assetCount": 11
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v119/manifest.json",
+      "sha256": "ea0eac131e69262aafb1a08398013b941d0cb028c831892752dd6a9ca3c19fb0",
+      "assetCount": 6
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v120/manifest.json",
+      "sha256": "a9e47d98744b2ffe18199ef0e00bc9879379d66b442736d46031c6761ae89437",
+      "assetCount": 4
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v121/manifest.json",
+      "sha256": "80424f4dd7a15fc56759c428d88917e7c2a5b713260c41244184fe6f62906f90",
+      "assetCount": 4
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v122/manifest.json",
+      "sha256": "6579c0f0bd346cb2849e7261b5edce061c495636e7119dd82352cbcfcf5ff780",
+      "assetCount": 9
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v123/manifest.json",
+      "sha256": "6c7da69916b672d109fd324f35740452df51efb29256cee76cf1fcbaa97e737e",
+      "assetCount": 2
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v124/manifest.json",
+      "sha256": "953698e33d15d45e9e198f31342cc21fba55242efc5539b41572895c6ab7ad90",
+      "assetCount": 3
+    },
+    {
+      "path": "docs/development/aliens-1986-costumes-v126/manifest.json",
+      "sha256": "c01702b7bfd07ae9886d9b30c3e8a0b2ebf80839d7a9f2cbbab84f91cfabaa22",
+      "assetCount": 1
+    }
+  ],
+  "counts": {
+    "base": 170,
+    "added": 2,
+    "total": 172
+  },
+  "addedBytes": 4008576,
+  "filmFidelityValidated": false,
+  "assets": [
+    {
+      "id": "hicks-defeated-right",
+      "path": "assets/dlc/aliens-1986/v127/characters/hicks-defeated-right.png",
+      "sha256": "91b4b24a805cfa013b74a23eba32ab9c5d663f1ac408047556e16d3daccceb67",
+      "bytes": 1851562,
+      "width": 1983,
+      "height": 793,
+      "bbox": [
+        32,
+        93,
+        1967,
+        738
+      ],
+      "pivot": [
+        999.5,
+        738
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "pixelMode": "RGBA",
+      "bboxStatus": "alpha128-measured",
+      "category": "characters",
+      "pose": "defeated",
+      "heldWeapon": false,
+      "runtimeEligible": true,
+      "animated": false,
+      "frameCount": 1,
+      "filmFidelityValidated": false,
+      "nativeBytesPreserved": true,
+      "origin": "v127-native-imagegen-reference-edit",
+      "publicationOrigin": "new-generation-20261203"
+    },
+    {
+      "id": "hudson-defeated-right",
+      "path": "assets/dlc/aliens-1986/v127/characters/hudson-defeated-right.png",
+      "sha256": "043d365ea0dc9aacaf16ea718bbe951fc247e98f8033f67e7dfe5de24da2474d",
+      "bytes": 2157014,
+      "width": 2172,
+      "height": 724,
+      "bbox": [
+        24,
+        8,
+        2156,
+        713
+      ],
+      "pivot": [
+        1090.0,
+        713
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "pixelMode": "RGBA",
+      "bboxStatus": "alpha128-measured",
+      "category": "characters",
+      "pose": "defeated",
+      "heldWeapon": false,
+      "runtimeEligible": true,
+      "animated": false,
+      "frameCount": 1,
+      "filmFidelityValidated": false,
+      "nativeBytesPreserved": true,
+      "origin": "v127-native-imagegen-reference-edit",
+      "publicationOrigin": "new-generation-20261203"
+    }
+  ]
+}

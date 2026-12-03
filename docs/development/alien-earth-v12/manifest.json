@@ -3,10 +3,10 @@
   "project": "Aliens Tantalus",
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
-  "date": "2026-12-02",
-  "status": "fx-portrait-native-catalogue-adaptations-scoped-validation-passed",
-  "completedImages": 24,
-  "generatedBytesTotal": 36823733,
+  "date": "2026-12-03",
+  "status": "pass4-native-catalogue-scoped-validation-passed",
+  "completedImages": 27,
+  "generatedBytesTotal": 41512217,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -1069,6 +1069,108 @@
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
       "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "yutani-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/yutani-idle.png",
+      "bytes": 1455116,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "81b43c0e88379da4038ffc4400407175e483c8c8f9dfe64b8f1be523d68a1abd",
+      "gitBlobSha": "abb80b4699e6193fc16411323a36dff16b6afc7a",
+      "label": "Yutani — portrait FX adapté",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass4-yutani"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        305,
+        14,
+        399,
+        1512
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only head and shoulders documented. Lower jacket, trousers, footwear, side pose, face direction and reverse side are adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "zaveri-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png",
+      "bytes": 1581347,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "5724bd90e1287b3b122f3cc0b1fbd873e553d3c3a9cab60b9c4fc24118002536",
+      "gitBlobSha": "0401f481b00d1e7d175d457b43007434110c5daf",
+      "label": "Dr. Zaveri — débardeur écru, sans outil",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass4-zaveri"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        300,
+        19,
+        401,
+        1502
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Source is a turned upper-body action with a blowtorch. Empty-handed upright pose, full trouser legs, boots, simplified belt/holster and reverse side are adaptations; no tool action reproduced. FX alt spells Zaverni; the established character ID remains zaveri.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "rahim-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rahim-idle.png",
+      "bytes": 1652021,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "64f1255e5751438bce8faefdd73db3e5b273d01b9093aec922b6d0e5303c1ced",
+      "gitBlobSha": "4490f9b73fce9b3af04b1edd6f943cee4b64244f",
+      "label": "Rahim — chemise olive",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass4-rahim"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        265,
+        9,
+        465,
+        1521
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only upper body documented. Lower trousers, footwear, relaxed arms, reverse side and simplified/omitted shoulder/chest insignia are adaptations; name typography is not certified.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
     }
   ],
   "references": [
@@ -1269,6 +1371,42 @@
       "sourceImageBytes": 110294,
       "referenceImageRedistributed": false,
       "fullBodyReferenceAvailable": false
+    },
+    {
+      "id": "fx-pass4-yutani",
+      "label": "Headshot of Sandra Yi Sencindiver as Yutani",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "yutani-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "a82901abf0436eb9e3ef91a517f55457b37bd6fa2d37dc93ed740fdc32db116f",
+      "sourceImageBytes": 88180,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "transcriptionNote": null
+    },
+    {
+      "id": "fx-pass4-zaveri",
+      "label": " Zaverni from FX's 'Alien: Earth' looking behind her holding a blowtorch.",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one",
+      "local": "zaveri-reference.png",
+      "kind": "official-episode5-still",
+      "sourceImageSha256": "1991e862e96fc5429c0dfc38eec9e42a2bef6345ba67330bfb831af56e7230d3",
+      "sourceImageBytes": 1599633,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "transcriptionNote": "FX alt spells Zaverni; existing canonical ID zaveri retained."
+    },
+    {
+      "id": "fx-pass4-rahim",
+      "label": "Rahim from FX's 'Alien: Earth' wearing a green collared button up with one hand on his hip.",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one",
+      "local": "rahim-reference.png",
+      "kind": "official-episode5-still",
+      "sourceImageSha256": "c581353b8a86c93fd7fb8b999d361fc080b974393b4bc4ae42e3a666225c14aa",
+      "sourceImageBytes": 724815,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "transcriptionNote": null
     }
   ],
   "originalModule": {
@@ -1290,8 +1428,8 @@
     }
   ],
   "verification": {
-    "pngSignature": "all24 checked",
-    "pngIHDRDimensions": "all24 checked",
+    "pngSignature": "all27 checked",
+    "pngIHDRDimensions": "all27 checked",
     "pngFormat": "RGBA8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
@@ -1583,6 +1721,123 @@
         "modules/alien-earth/v12/src/alien-earth-ui.js": "8edcc70e8b181dd3eeb7378f835db1e6d04d37facaf29e0ad55d0f2f65fb659f",
         "modules/alien-earth/v12/tests/raster-v12.test.mjs": "590ac83ca5100525cbe7f4cce7e8d50067cbda29a5c9a4dc1f4b3d005a732690"
       }
+    },
+    "pass4_20261203": {
+      "date": "2026-12-03",
+      "sourceBaseCommit": "cea3d4ba0c284923d89f3f35d504f96e38c1506f",
+      "state": "SCOPED_CATALOGUE_AND_PROFILE_RELOAD_PASS_NOT_WORLD_OR_GLOBAL_CLOSURE",
+      "newImages": [
+        "yutani-idle",
+        "zaveri-idle",
+        "rahim-idle"
+      ],
+      "originalPixelsModified": false,
+      "rasterTests": {
+        "command": "node --test modules/alien-earth/v12/tests/raster-v12.test.mjs",
+        "passed": 38,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "c296e6f09dd4517eb4056fdeb0af1c1c59e6425b988a3dbd9a123d47b007252a",
+        "specificRegression": "Prepared Node R63/C05 field-task fixture draws its native height85 console; no new human actor or save mutation."
+      },
+      "derivativeTests": {
+        "command": "node --test --test-name-pattern 'closed admission|real development router|archive inventory|public derivative|portable output|builder refuses' scripts/verify-alien-earth-integration-v12.mjs",
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "c37d51bdcaf57ddf4b139ed91f89bc83c1f284623707379c14aaf8d7e6e12e8a",
+        "scope": "Six selected tests, not the complete module, host or integration suite."
+      },
+      "browser": {
+        "ok": true,
+        "passedChecks": 7,
+        "browser": "Chromium /usr/bin/chromium, headless",
+        "fixtureDeclaration": "Fresh isolated browser storage; normal published Earth route without QA observer; no save or actor fixture injected. Real title/pause buttons, catalogue tabs, keyboard movement, repeated catalogue entry and a native profile reload. Module imports read diagnostics/selectors only.",
+        "actualPlayerXInitial": 120,
+        "actualPlayerXAfterKeyboard": 244.60500000033525,
+        "nativeProfileReload": {
+          "beforePlayer": {
+            "x": 244.60500000033525,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "afterPlayer": {
+            "x": 244.60500000033525,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "room": "R01",
+          "objectives": []
+        },
+        "gameplaySaveUnchangedWhileInCatalogue": true,
+        "desktopCards": 3,
+        "mobileCards": 3,
+        "mobileViewport": 390,
+        "pageErrors": [],
+        "resourceErrors": [],
+        "reportSha256": "b1a95c314cdfec7737a5712552d6c53b517d677a64085ef9fdb20f27c5837aa3",
+        "captures": [
+          {
+            "file": "yutani-catalogue-desktop.png",
+            "sha256": "2e94f87b1710529d2edd92dc03c9b141b08d6ab2d64fba6ea64e215adbc2c510"
+          },
+          {
+            "file": "zaveri-catalogue-desktop.png",
+            "sha256": "0f2d48afbe0582ed7c28b6df70e7bfbc247c1d4b26bd28cb38e41641d994d171"
+          },
+          {
+            "file": "rahim-catalogue-desktop.png",
+            "sha256": "8fd652438a0a98ff41c79d1a3a37e1de4f08ef01d54ba599962a0a381092359e"
+          },
+          {
+            "file": "yutani-catalogue-mobile.png",
+            "sha256": "f43020d009cc7dcba9ec77dd866510c16fcdc22981776e03af707deb0593ea6d"
+          },
+          {
+            "file": "zaveri-catalogue-mobile.png",
+            "sha256": "d535c6105d89f3b7a08000ba16a32a63ddf2d8bef1b5117803e9b429b822641c"
+          },
+          {
+            "file": "rahim-catalogue-mobile.png",
+            "sha256": "dd557f75d85ecb23ba67f2d9b1216470613f9eba76a75d2699221a0549e5a4c5"
+          }
+        ],
+        "scope": "Normal derivative route, actual title/pause References and Silhouettes, keyboard movement, export, reload and Continue. No save or actor fixture injected; no full campaign, host or file:// portable claim."
+      },
+      "build": {
+        "files": 52,
+        "modules": 23,
+        "images": 27
+      },
+      "worldNPCAdded": 0,
+      "screenExact": false,
+      "remainingHumanPNGCount": 7,
+      "visualReview": {
+        "local": "All three originals, official photographs and six desktop/mobile cards inspected.",
+        "independent": "Requested from root; no automatic artistic1:1 approval.",
+        "limits": [
+          "Only portraits/upper-body photographs documented; lower clothing, footwear and reverse side adapted.",
+          "Yutani head direction, Zaveri relaxed empty-hand pose and simplified utility belt, Rahim simplified badges/name typography remain adaptations.",
+          "FX alt spells Zaverni; original zaveri ID retained.",
+          "Native alpha halos retained without retouching."
+        ]
+      },
+      "earlierPreparationChecks": {
+        "raster": "First run retained in work: manifest not yet updated and the new Node fixture initially expected scan height98 instead of field height85. Corrected fixture and final manifest pass38/38.",
+        "derivative": "First run4/6 while three new paths awaited root admission. Final unchanged product rerun passes6/6 after explicit admission."
+      },
+      "sourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "da2f102e50ee9840fa8ca8d7a088e0dc5961d10bd5c9b0b683786c63f5a87694",
+        "modules/alien-earth/v12/tests/raster-v12.test.mjs": "341a949441baa03a0ab4da200927bd7db6ebf64ff6aaa0a259eb1b58d645aea7"
+      }
     }
   },
   "history": [
@@ -1617,10 +1872,17 @@
       "newImages": 3,
       "historicalEvidenceTransferred": false,
       "scope": "Siberian, Rashidi and Atom catalogue-only adaptations. Siberian scan remains a console; no campaign actors added."
+    },
+    {
+      "checkpoint": "2026-12-03 pass4 from cea3d4ba",
+      "generatedImagesBefore": 24,
+      "newImages": 3,
+      "historicalEvidenceTransferred": false,
+      "scope": "Yutani, Zaveri and Rahim catalogue-only adapted references; R63 field task remains its native console."
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "Current24-image native catalogue: 7 scoped browser checks passed, including a real profile reload; no current full campaign, native host roundtrip or file:// portable closure. Earlier receipts retain their source scope.",
+  "finalBrowserValidationScope": "Current27-image native catalogue:7 scoped checks passed with a real profile reload; no current full campaign, host roundtrip or file:// portable closure. Historical receipts keep their source scope.",
   "runtimeUnchangedSinceValidatedCommit": false,
-  "continuationBaseCommit": "9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4"
+  "continuationBaseCommit": "cea3d4ba0c284923d89f3f35d504f96e38c1506f"
 }

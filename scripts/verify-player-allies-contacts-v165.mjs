@@ -304,3 +304,32 @@ test('the real squad simulation and draw methods retain one room-owned walking p
   assert.equal(frames.size, 4); assert.equal(host.squadTelemetry.rendered, 121);
   assert.deepEqual([...seenContexts], ['explicit-room-test-fixture:npc.tamsin-velez.locomotion']);
 });
+
+
+test('the real exponential braking witness finishes below the existing stance bound without sliding its retained support', () => {
+  // Projected native CI stop trace: simulation time, position, velocity and
+  // heading only. No browser actor, render clock or state is changed by QA.
+  const seed = {"schema":129,"context":"mission:1","surface":"mission","time":6.739000000000022,"x":1198.913269779661,"y":868,"facing":1,"direction":1,"grounded":true,"crouching":false,"gait":"walk","cycles":1.17434551145914,"phase":0.1743455114591399,"stride":139.82150532195985,"duty":0.28056445077719183,"footLift":16.39821307458549,"distance":1244.0515076277652,"entrance":6.279979038923329,"hasWalked":true,"moving":true,"stopOffsets":null,"stopRecoveryV165":null,"settle":0,"settleProgress":0,"source":"observed-ground-displacement","headingChangeV165":{"from":-1,"to":1,"at":6.689000000000021,"retainedTravel":1237.7715285888419,"retainedGroundHistory":true,"depthSidesSwapped":true,"contact":"ankle-pivot-not-fixed-toe"},"gaitTransition":{"feet":{"near":{"offset":-6.852228399915739,"lift":0,"angle":0,"travel":0,"swingTravel":0,"swingSpan":100.59256147446398},"far":{"offset":4.22458545952575,"lift":2.906268720191005,"angle":-0.00770633636049458,"travel":0,"swingTravel":0,"swingSpan":45.533500802635984}}}};
+  const samples = [[6.739000000000022,1198.913269779661,868,160.59233537722156,1],[6.755700000000023,1201.767775202254,868,180.38424861573685,1],[6.789100000000023,1206.4349831676761,868,105.70892116898175,1],[6.805700000000023,1207.9760490173892,868,81.0518675735724,1],[6.822300000000023,1209.1576547304342,868,62.14617616485128,1],[6.839000000000023,1210.0684071279334,868,47.57413780486356,1],[6.855700000000024,1210.7656062596998,868,36.41895169659951,1],[6.872300000000024,1211.2965359307373,868,27.92407695999899,1],[6.889000000000023,1211.705763362073,868,21.376438058629294,1],[6.905700000000024,1212.0190351257331,868,16.364089840068186,1],[6.922400000000025,1212.2588509112643,868,12.52703727156842,1],[6.939000000000024,1212.4414749426498,868,9.605052769399851,1],[6.955700000000025,1212.5822370197025,868,7.352859536558988,1],[6.9723000000000255,1212.689429871585,868,5.637773906438579,1],[6.989000000000025,1212.7720514650396,868,4.315828411165685,1],[7.005700000000026,1212.8352999433087,868,3.303852758861484,1],[7.022400000000027,1212.8837179153675,868,2.529165205918932,1],[7.0390000000000255,1212.9205890714063,868,1.9392267092967517,1],[7.0557000000000265,1212.9490084446288,868,1.4845167377350552,1],[7.0724000000000276,1212.9707640418587,868,1.1364271820568732,1],[7.089000000000026,1212.9873313202074,868,0.8713507284767579,1],[7.105700000000027,1213.0001009677385,868,0.6670363679811695,1],[7.122400000000028,1213.0098763877056,868,0.510629648508268,1],[7.139000000000027,1213.0173205457243,868,0,1],[7.155600000000029,1213.0173205457243,868,0,1],[7.1723000000000265,1213.0173205457243,868,0,1],[7.189000000000028,1213.0173205457243,868,0,1],[7.205700000000029,1213.0173205457243,868,0,1],[7.22240000000003,1213.0173205457243,868,0,1],[7.239100000000031,1213.0173205457243,868,0,1],[7.255700000000029,1213.0173205457243,868,0,1],[7.27240000000003,1213.0173205457243,868,0,1],[7.289000000000029,1213.0173205457243,868,0,1]];
+  let state = structuredClone(seed), previous = null, supportPairs = 0;
+  for (const [time, x, y, vx, facing] of samples) {
+    const subject = actor({ x, y, w: 42, vx, facing });
+    state = advancePlayerLocomotionStateV129(state, subject, time, { context: seed.context, surface: seed.surface });
+    const current = rig(subject, state);
+    if (previous) for (const side of ['near', 'far']) {
+      if (previous.contacts.feet[side].planted && current.contacts.feet[side].planted) {
+        assert.ok(Math.abs(current.contacts.feet[side].point.x - previous.contacts.feet[side].point.x) < .5,
+          'The retained contact stays within the native subpixel tolerance');
+        supportPairs++;
+      }
+      assert.ok(current.legs[side].heel.y <= y + subject.h + 1e-6);
+      assert.ok(current.legs[side].toe.y <= y + subject.h + 1e-6);
+    }
+    previous = current;
+  }
+  assert.ok(supportPairs > 30);
+  assert.equal(state.moving, false); assert.equal(state.stopRecoveryV165, null);
+  assert.equal(previous.mode, 'idle');
+  assert.ok(Math.abs(previous.legs.near.ankle.x - previous.legs.far.ankle.x) < 30,
+    'The same observed stop must retain a compact final stance');
+});

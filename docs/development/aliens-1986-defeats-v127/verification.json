@@ -1,0 +1,353 @@
+{
+  "schema": "aliens1986-defeat-verification-v127",
+  "state": "SCOPED_NATIVE_DEFEAT_PASS",
+  "sourceBaseCommit": "cea3d4ba0c284923d89f3f35d504f96e38c1506f",
+  "testedSourceState": "working-tree V127 canonical derivative including native visibility hook",
+  "node": {
+    "v127Tests": 6,
+    "predecessorTests": 18,
+    "total": 24,
+    "passCount": 24,
+    "fail": 0,
+    "sourceAdmissionPending": false,
+    "command": "node --test scripts/verify-aliens1986-raster-states-v124.mjs scripts/verify-aliens1986-raster-equipment-v125.mjs scripts/verify-aliens1986-raster-costumes-v126.mjs scripts/verify-aliens1986-raster-defeats-v127.mjs",
+    "logSha256": "fd7ae57b63314e953dbd7ed4cef9a678ff2b1a6f30d1041683c662e9e8878558"
+  },
+  "browser": {
+    "ok": true,
+    "preparedStateChecks": 45,
+    "nativeJourneys": [
+      {
+        "width": 1280,
+        "id": "hicks",
+        "visibility": {
+          "body": {
+            "x": 329.0106941177668,
+            "y": 375.92009237480744,
+            "width": 81.75638954224435,
+            "height": 27.252129847414782
+          },
+          "panel": {
+            "x": 12,
+            "y": 721.21875,
+            "width": 680,
+            "height": 166.78125
+          },
+          "overlap": false,
+          "canvasAtBody": true,
+          "playVisible": true,
+          "insideViewport": true
+        },
+        "nativeFileImport": true,
+        "nativeAttack": true,
+        "retry": true,
+        "menu": true,
+        "reloadCheckpoint": true,
+        "newOperationClassClean": true,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "id": "hudson",
+        "visibility": {
+          "body": {
+            "x": 76.18397219080349,
+            "y": 168.0811712190586,
+            "width": 30.444555618393004,
+            "height": 10.067266280941402
+          },
+          "panel": {
+            "x": 12,
+            "y": 697.828125,
+            "width": 366,
+            "height": 190.171875
+          },
+          "overlap": false,
+          "canvasAtBody": true,
+          "playVisible": true,
+          "insideViewport": true
+        },
+        "nativeFileImport": true,
+        "nativeAttack": true,
+        "retry": true,
+        "menu": true,
+        "reloadCheckpoint": true,
+        "newOperationClassClean": true,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "id": "ripley",
+        "mode": "operation",
+        "legacyPreserved": true,
+        "legacy": {
+          "custom": false,
+          "playHidden": true,
+          "panelTop": 0
+        },
+        "errors": []
+      },
+      {
+        "width": 390,
+        "id": "ripley",
+        "mode": "inspection",
+        "legacyPreserved": true,
+        "legacy": {
+          "custom": false,
+          "playHidden": true,
+          "panelTop": 0
+        },
+        "errors": []
+      }
+    ],
+    "contexts": [
+      {
+        "mode": "normal",
+        "states": 9,
+        "pageErrors": [],
+        "httpErrors": [],
+        "unexpectedRequestFailures": []
+      },
+      {
+        "mode": "hicks-unavailable",
+        "states": 9,
+        "pageErrors": [],
+        "httpErrors": [],
+        "unexpectedRequestFailures": []
+      },
+      {
+        "mode": "hudson-unavailable",
+        "states": 9,
+        "pageErrors": [],
+        "httpErrors": [],
+        "unexpectedRequestFailures": []
+      },
+      {
+        "mode": "dimension-invalid",
+        "states": 9,
+        "pageErrors": [],
+        "httpErrors": [],
+        "unexpectedRequestFailures": []
+      },
+      {
+        "mode": "base-unavailable",
+        "states": 9,
+        "pageErrors": [],
+        "httpErrors": [],
+        "unexpectedRequestFailures": []
+      }
+    ],
+    "receiptSha256": "c396562b06027e7a8bebbf8c26a883c8ace300fc2f8a18c7794ef66363e4ec06",
+    "captures": [
+      {
+        "file": "base-unavailable.png",
+        "sha256": "327dc91b600db85252e28aaaab96a1228fb9e980dccd5f17e875c59a175c94ea",
+        "imageEdited": false
+      },
+      {
+        "file": "dimension-invalid.png",
+        "sha256": "41046718fb146e0569211fe289efde1d5bd2a2bf93055ffaff35b85db9d85cbd",
+        "imageEdited": false
+      },
+      {
+        "file": "hicks-unavailable.png",
+        "sha256": "2a8c3cd18d52e49ca68751241c39f2a09e9685b9547020cfd9f371527992ead5",
+        "imageEdited": false
+      },
+      {
+        "file": "hudson-unavailable.png",
+        "sha256": "9cf88aac78316d58aec19acce60b62ffeda9c9afc0d5df4259c9f9d38f25763f",
+        "imageEdited": false
+      },
+      {
+        "file": "native-defeat-1280.png",
+        "sha256": "523bc29240a8b71a919d7520bfc0896e67840d6016802dec856dfd575a2b0788",
+        "imageEdited": false
+      },
+      {
+        "file": "native-defeat-390.png",
+        "sha256": "b98b9ad391bce88da7463c4b6c341027e814287a835905a5e1cd4c8af0038eda",
+        "imageEdited": false
+      },
+      {
+        "file": "native-legacy-inspection.png",
+        "sha256": "140d551cb01c3b3c8a73fa0a40980ea33f51efa799795458ebc32e9d1717a719",
+        "imageEdited": false
+      },
+      {
+        "file": "native-legacy-operation.png",
+        "sha256": "140d551cb01c3b3c8a73fa0a40980ea33f51efa799795458ebc32e9d1717a719",
+        "imageEdited": false
+      },
+      {
+        "file": "normal-details.png",
+        "sha256": "39e1fde539c83655459c6b2a4956820ac12c33f08c1f2e7b3801b8153a98f481",
+        "imageEdited": false
+      },
+      {
+        "file": "normal.png",
+        "sha256": "cf8cb4812e4890bdb6c44f266611274b8fae2fd8cb3ccddced62dfa34d12b6f7",
+        "imageEdited": false
+      }
+    ],
+    "baseline": "Same canonical derivative with only installRasterDefeatsV127 omitted.",
+    "command": "node scripts/qa-aliens1986-defeats-v127.mjs <evidence-output>"
+  },
+  "sources": {
+    "modules/aliens-1986/v127/raster-defeats-v127.mjs": "d9c1f0048aae8f2a12ca11af37f348b36b6405194aaa7b318e6209c45e4e5b67",
+    "modules/aliens-1986/v127/qa/defeat-fixtures-v127.mjs": "82d09d9e4732b5870412ab6286677bbfa6fafa9498462ddb8c683e46f297d861",
+    "scripts/verify-aliens1986-raster-defeats-v127.mjs": "ed331689a8f70adacb546b1d96845f0d8ae0db17c54d9de83aa1577a8ed8b4ae",
+    "scripts/qa-aliens1986-defeats-v127.mjs": "9e4234fc33c7266955dbe6e4ff4124e180b508b5909b6abe02018839b86440b9",
+    "scripts/verify-aliens1986-dlc-integration.mjs": "e05e89fed5afb2d22aff0c18993ba14b90d2bffb6443199fd1c26dd7a14822ab",
+    "scripts/verify-aliens1986-raster-presentation-v116.mjs": "8c15322aaf489f3df56948696b38feaaea62f4581900d00eab0a879404e32429"
+  },
+  "canonicalDerivative": {
+    "deriverSha256": "d369058cceb928f307096ad390306a2140eae7a333b34a3cb2fdf6135b11e1ab",
+    "gameSha256": "dc5bbb9511431f64a50bdf7b1ff0d28d8949488afe9bd3734f697b111eeae4d3",
+    "assetRevision": 127,
+    "presentationExtensionRevision": 127,
+    "assetCount": 172
+  },
+  "historicalImmutableScopes": {
+    "paths": [
+      "modules/aliens-1986/v114",
+      "modules/aliens-1986/v116",
+      "modules/aliens-1986/v124",
+      "modules/aliens-1986/v125",
+      "modules/aliens-1986/v126",
+      "assets/dlc/aliens-1986/v115",
+      "assets/dlc/aliens-1986/v124",
+      "assets/dlc/aliens-1986/v126"
+    ],
+    "changedFiles": []
+  },
+  "fixtures": {
+    "initialPositionsAndHp14Declared": true,
+    "nativeWarriorAttack": true,
+    "nativeHp0DeathFailurePause": true,
+    "nativeFileImportAndCheckpoint": true,
+    "nativeBodyRectangleUnoccluded": true,
+    "nativeRetryMenuReloadAndClassCleanup": true,
+    "legacyPlayerDefeatOperationAndInspectionPreserved": true
+  },
+  "newNativePngCount": 2,
+  "sourcePngBytesEdited": false,
+  "filmFidelityValidated": false,
+  "filmDeathClaimed": false,
+  "completeAnimationCyclesValidated": 0,
+  "limits": [
+    "Declared initial positions andHP14; native Warrior attack and operation failure, no full campaign.",
+    "Two non-canonical static game-defeat poses, not filmed deaths or complete animations.",
+    "Costume references are existing local source images, not newly verified primary film photography.",
+    "Left-facing poses mirror the native right image and do not resolve asymmetric franchise details.",
+    "The first attempts retained in browser and browser-after-ui-ready stop on QA readiness/duplicate button selection; the final browser-final receipt is separate."
+  ],
+  "gallery": {
+    "ok": true,
+    "results": [
+      {
+        "width": 1440,
+        "images": [
+          {
+            "width": 1024,
+            "height": 1536,
+            "alt": "Référence locale de Hicks debout avec casque, armure et lampe"
+          },
+          {
+            "width": 1983,
+            "height": 793,
+            "alt": "Hicks allongé au sol, sans arme ni blessure graphique"
+          },
+          {
+            "width": 1024,
+            "height": 1536,
+            "alt": "Référence locale de Hudson debout avec caméra de casque et marquages d’armure"
+          },
+          {
+            "width": 2172,
+            "height": 724,
+            "alt": "Hudson allongé au sol, sans arme ni blessure graphique"
+          }
+        ],
+        "overflow": false,
+        "links": [
+          "http://127.0.0.1:41905/docs/development/aliens-1986-defeats-v127/bible.md",
+          "http://127.0.0.1:41905/docs/development/aliens-1986-defeats-v127/bible.json",
+          "http://127.0.0.1:41905/docs/development/aliens-1986-defeats-v127/verification.json",
+          "http://127.0.0.1:41905/docs/development/aliens-1986-defeats-v127/references.md"
+        ]
+      },
+      {
+        "width": 390,
+        "images": [
+          {
+            "width": 1024,
+            "height": 1536,
+            "alt": "Référence locale de Hicks debout avec casque, armure et lampe"
+          },
+          {
+            "width": 1983,
+            "height": 793,
+            "alt": "Hicks allongé au sol, sans arme ni blessure graphique"
+          },
+          {
+            "width": 1024,
+            "height": 1536,
+            "alt": "Référence locale de Hudson debout avec caméra de casque et marquages d’armure"
+          },
+          {
+            "width": 2172,
+            "height": 724,
+            "alt": "Hudson allongé au sol, sans arme ni blessure graphique"
+          }
+        ],
+        "overflow": false,
+        "links": [
+          "http://127.0.0.1:41905/docs/development/aliens-1986-defeats-v127/bible.md",
+          "http://127.0.0.1:41905/docs/development/aliens-1986-defeats-v127/bible.json",
+          "http://127.0.0.1:41905/docs/development/aliens-1986-defeats-v127/verification.json",
+          "http://127.0.0.1:41905/docs/development/aliens-1986-defeats-v127/references.md"
+        ]
+      }
+    ],
+    "captures": [
+      {
+        "file": "gallery-1440.png",
+        "sha256": "e96db1f86112be6d6cc9bde63dd7436ff5eb6749000ef187f65433298a1d79b8",
+        "imageEdited": false
+      },
+      {
+        "file": "gallery-390.png",
+        "sha256": "2a26495584e61aaf62870f48bee0b4bde140e17f9ca790ba94df85f182b5b37d",
+        "imageEdited": false
+      }
+    ]
+  },
+  "independentReview": {
+    "scope": "Selection, horizontal source scale, native desktop/mobile captures and compact failure panel/actions",
+    "blockingFindings": 0,
+    "filmFidelityCertification": false,
+    "reviewerDomain": "Fleuve gameplay peer; read-only"
+  },
+  "globalAliensAlias": {
+    "state": "NOT_COVERED_UNTIL_ROOT_PASS4_SOURCE_FREEZE",
+    "command": "npm run test:dlc:aliens1986:node",
+    "preFreezeLog": "/workspace/work/pass4-aliens/alias-aliens-preflight.log",
+    "reason": "Shared historical/source succession checks depend on the root-owned PASS4 source table, not frozen yet; separate from scoped24 and presentation350 passing checks.",
+    "preFreezeResult": {
+      "tests": 57,
+      "passed": 53,
+      "failed": 4,
+      "failedScope": "Two shared audit checks and two shared main-succession checks; V127 integration assertions and presentation350 passed.",
+      "logSha256": "101b48409c1a1e3132308c1440c317770871d9f834037ef16c887c352d4a603c"
+    }
+  },
+  "presentation": {
+    "pass": true,
+    "unitChecks": 350,
+    "exactHistoricalAppFileSha256": "a89b5cde04481006c94a5fdaedf9ce7e178109c24a93ccb78b4851a1822350f3",
+    "expectedAppEdits": "Exactly six prior atlas/copy edits plus the unique optional V127 show hook; app dependencies equal historical dependencies plus atlasV122.",
+    "legacyOptionalHumanSelectorHookPreserved": true,
+    "appDependencyEqualityVerified": true
+  }
+}

@@ -4,6 +4,47 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## Lot 8 — console, loisirs et buanderie, 3 décembre 2026
+
+Trois nouveaux originaux ImageGen, soit **5 070 751 octets**, portent le
+registre à **91 PNG runtime**. La console technique, la borne de loisirs
+et la machine de buanderie reprennent leurs silhouettes et composants des
+dessins Canvas v0.9 du projet. Le PNG `prop-vending` fournit uniquement une
+référence de matériaux et de palette. Les sorties PNG restent byte-identiques
+aux originaux livrés, sans retouche, recadrage ou conversion.
+
+La couverture est précisément de **13 placements décoratifs** : huit consoles
+sur dix, deux bornes sur trois et trois machines sur quatre. Les quatre
+exemplaires avec emprise physique restent sous rendu natif intégral. Les
+postes synthétiques d’objectif et d’interaction restent également natifs :
+aucun écran actif, libellé, signal ou retour d’action n’est masqué par un décor.
+Ces trois corps décoratifs sont statiques dans le modèle original, y compris
+lors des changements de phase, de temps ou de circuit électrique.
+
+Les enveloppes sont mesurées depuis les véritables appels Canvas : console
+90 × 78, borne 92 × 176, machine 115 × 104 unités du modèle. Chaque PNG est
+contenu dans son enveloppe, garde son ratio complet et son ancre basse ; une
+image absente ou invalide restitue le dessin natif. Ces mesures sont des choix
+du projet, sans cotation officielle ni fidélité film/roman 1:1 certifiée.
+
+La bible conserve **279 fiches** et passe à **184 sujets sans image dédiée**
+et **183 fiches sans aucune image associée**. Les trois familles ont désormais
+une image propre ; leurs exemplaires physiques et les animations manquantes
+restent des travaux distincts. Aucune nouvelle tentative n’a été faite pour
+l’adulte dont la génération avait été refusée.
+
+La recette locale passe **38 tests Node** et **245 contrôles Chromium** en
+mode DLC seul, avec les 91 PNG décodés et seize captures. Neuf positions de
+départ de salle, importées depuis des sauvegardes validées, permettent
+l’observation des treize placements décoratifs dans leurs consommateurs réels.
+Trois approches de collision sont également déclarées : D rencontre l’emprise,
+puis W (alias Z) / D permet de la contourner en profondeur, sans changer l’obstacle. E
+réalise le véritable objectif du tableau de service ; une recharge ordinaire
+conserve cette progression. Les captures des trois familles en 1440 × 1000 et
+390 × 844 ont été relues. Ces départs importés ne constituent pas une traversée
+continue de la colonie ni une validation artistique 1:1. Le cache hors ligne et
+une campagne complète restent hors de ce parcours.
+
 ## Lot 7 — adulte et corps inertes, 2 décembre 2026
 
 Trois nouveaux raccordements portent le registre à **88 PNG runtime**.

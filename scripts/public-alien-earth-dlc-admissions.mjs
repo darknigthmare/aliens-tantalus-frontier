@@ -33,6 +33,8 @@ export const EARTH_RASTER_FILES_V12 = Object.freeze([
   'assets/raster-v12/tootles-idle.png',
   'assets/raster-v12/siberian-idle.png', 'assets/raster-v12/rashidi-idle.png',
   'assets/raster-v12/atom-idle.png',
+  'assets/raster-v12/yutani-idle.png', 'assets/raster-v12/zaveri-idle.png',
+  'assets/raster-v12/rahim-idle.png',
   'assets/raster-v12/zoo-cylinder.png', 'assets/raster-v12/zoo-console.png',
   'assets/raster-v12/zoo-lab-table.png', 'assets/raster-v12/zoo-cabinet.png',
   'assets/raster-v12/zoo-wall-light.png',

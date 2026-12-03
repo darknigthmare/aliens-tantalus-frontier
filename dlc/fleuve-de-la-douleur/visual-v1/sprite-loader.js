@@ -55,7 +55,8 @@
     bench: [-64, 61, -69, 0], vending: [-41, 51, -176, 0],
     rack: [-62, 62, -170, 1], shelf: [-62, 62, -170, 1], medicine: [-62, 62, -170, 1],
     cupboard: [-45, 45, -158, 0], fridge: [-45, 45, -158, 0],
-    table: [-87, 90, -57, 0], stove: [-50, 60, -87, 0], linen: [-41.5, 51.5, -89, 0]
+    table: [-87, 90, -57, 0], stove: [-50, 60, -87, 0], linen: [-41.5, 51.5, -89, 0],
+    console: [-40, 50, -78, 0], arcade: [-41, 51, -176, 0], washer: [-52.5, 62.5, -104, 0]
   };
   const propLayouts = Object.freeze(Object.fromEntries(Object.entries(propEnvelopeRows)
     .map(([kind, [left, right, top, bottom]]) => [kind, Object.freeze({

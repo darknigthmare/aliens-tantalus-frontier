@@ -9,6 +9,7 @@ import { resolvePlayerBodyRigV125 } from '../src/player-body-rig-v125.js';
 import { startTacticalReloadV77, pressTacticalReloadV77, updateTacticalReloadV77,
   cancelTacticalReloadV77, captureTacticalReloadV77, restoreTacticalReloadV77,
   getTacticalReloadHudV77 } from '../src/tactical-reload-v77.js';
+import { recordTacticalReloadTransferV77 } from '../src/tactical-reload-v77.js';
 import { getReloadPresentationProgressV163 as progress,
   RELOAD_DISCARD_PROGRESS_V163 } from '../src/reload-presentation-v163.js';
 
@@ -22,13 +23,25 @@ const near = (a, b, epsilon = 1e-8) => assert.ok(Math.abs(a - b) <= epsilon, `${
 const samePoint = (a, b) => { near(a.x, b.x); near(a.y, b.y); };
 const outcomes = { failed: .2, success: .44, perfect: .54 };
 
+test('ordinary numeric reload restore cannot opt itself into partial-transfer credits',()=>{
+  const w=named('M41A Pulse Rifle'),a=actor();assert.equal(startTacticalReloadV77(a,w),true);
+  const before=[a.ammo,a.ammoReserve];a.ammo+=2;a.ammoReserve-=2;
+  assert.equal(recordTacticalReloadTransferV77(a,...before),true);
+  const state=captureTacticalReloadV77(a),target=actor({ammo:a.ammo,ammoReserve:a.ammoReserve});
+  assert.equal(restoreTacticalReloadV77(target,state,w),false);
+  assert.equal(target.tacticalReload,null);assert.deepEqual([target.ammo,target.ammoReserve],[a.ammo,a.ammoReserve]);
+  // The trusted native owner may opt in, but must corroborate its receipt:
+  // the V188 integration regressions separately reject missing/forged proofs.
+  assert.equal(restoreTacticalReloadV77(target,state,w,{allowPartialTransfer:true}),true);
+});
+
 test('the native browser transfer oracle accepts a reserve-limited load and rejects lost or duplicated rounds', () => {
   const w = named('M41A Pulse Rifle'), cases = [];
   for (const [ammo, reserve] of [[0, 14], [7, 72]]) {
     const a = actor({ ammo, ammoReserve: reserve, magazineSize: 18 });
     const before = { player: { ammo, reserve, magazineSize: 18 } };
     assert.equal(startTacticalReloadV77(a, w), true);
-    const during = { player: { ...before.player } };
+    const during = { player: { ...before.player }, reload: captureTacticalReloadV77(a) };
     updateTacticalReloadV77(a, a.tacticalReload.completeAt + 1, { weapon: w });
     cases.push({ before, after: { player: { ammo: a.ammo, reserve: a.ammoReserve }, reload: a.tacticalReload }, loading: [during] });
   }
@@ -51,6 +64,37 @@ for case in json.loads(sys.argv[2]):
 print(json.dumps(results))
 `, new URL('./qa-reload-branches-v163.py', import.meta.url).pathname, JSON.stringify(cases)], { encoding: 'utf8' }));
   assert.deepEqual(results, [[true, false, false, false, false, false], [true, false, false, false, false, false]]);
+});
+
+test('the browser oracle requires the exact V171 insertion beat and cumulative metadata for each specialized feed',()=>{
+  // Declared oracle-input fixtures, not browser gameplay. Native-composition
+  // counterparts cover the actual V171/V77 accounting and save owners.
+  const cases=['tube','cylinder','tank','belt','cell','single'].map(kind=>{
+    const loaded=kind==='single'?1:3,progress=kind==='tube'?.5:kind==='cylinder'?.78:kind==='single'?.90:.88;
+    const delta=kind==='tube'?1:loaded;
+    const before={player:{ammo:0,reserve:10,magazineSize:loaded},arsenal:{bridged:true,kind}};
+    const after={player:{ammo:loaded,reserve:10-loaded},reload:{phase:'complete',transferred:true,roundsLoaded:loaded,bonusRemaining:0,result:'normal',profile:{perfectBonusRounds:3}}};
+    const loading=[{player:{ammo:delta,reserve:10-delta},reload:{phase:'reloading',transferred:true,roundsLoaded:delta,bonusRemaining:0},arsenal:{pending:{progress,planned:loaded,inserted:delta}}}];
+    return {before,after,loading};
+  });
+  const results=JSON.parse(execFileSync('python3',['-B','-c',String.raw`
+import ast,copy,json,sys
+from pathlib import Path
+tree=ast.parse(Path(sys.argv[1]).read_text())
+node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='reload_transfer_matches')
+scope={};exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual reload oracle>','exec'),scope)
+verify=scope[node.name];results=[]
+for case in json.loads(sys.argv[2]):
+ before,after,loading=case['before'],case['after'],case['loading'];row=[verify(before,after,loading)]
+ bad=copy.deepcopy(loading);bad[0]['arsenal']['pending']['progress']=.1;row.append(verify(before,after,bad))
+ bad=copy.deepcopy(loading);bad[0]['reload']['roundsLoaded']=0;row.append(verify(before,after,bad))
+ bad=copy.deepcopy(loading);bad[0]['player']['reserve']+=1;row.append(verify(before,after,bad))
+ bad=copy.deepcopy(loading);bad[0]['reload']['bonusRemaining']=1;row.append(verify(before,after,bad))
+ bad=copy.deepcopy(after);bad['reload']['result']='perfect';row.append(verify(before,bad,loading))
+ results.append(row)
+print(json.dumps(results))
+`,new URL('./qa-reload-branches-v163.py',import.meta.url).pathname,JSON.stringify(cases)],{encoding:'utf8'}));
+  assert.deepEqual(results,cases.map(()=>[true,false,false,false,false,false]));
 });
 
 test('the accepted second press cannot jump the native hand, rigid weapon or service phase', () => {

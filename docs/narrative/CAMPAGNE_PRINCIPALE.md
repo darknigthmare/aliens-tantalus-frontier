@@ -5620,3 +5620,20 @@ Continuation de `84962a3a4dffda195b706692ac0ae5bd779b96c3` : **dix-huit nouveaux
 | Bioforge | Reprise de la même sortie en phase `return`, avec position, inventaire, décontamination partielle ou terminée et porte ; refus transactionnel si l’écriture échoue. | Checkpoint optionnel dans `runtimeV81`, sans changement du schéma principal 52. En fermeture brutale, dernière période de 0,5 s possiblement perdue ; aucun temps hors ligne crédité. |
 
 Les inventaires historiques et leurs reçus restent inchangés. Les résultats actuels, les sources réemployées, les échecs conservés et les limites de fidélité figurent dans le [rapport de cette troisième passe](../development/BIBLES_CONTINUATION_PASS3_20261202.json). Les poses intégrées et leurs contrôles techniques ne constituent pas une certification artistique 1:1.
+
+
+### Quatrième passe du 3 décembre 2026
+
+Continuation de `cea3d4ba0c284923d89f3f35d504f96e38c1506f` : **vingt nouveaux PNG originaux**, conservés sans retouche de pixels. Les quatre lots de bibles actives et les tenues partagées ont chacun des consommateurs vérifiés ; les fiches documentaires sans corps natif ne créent pas de nouveaux PNJ.
+
+| Domaine | Travail intégré | Portée et suite |
+| --- | --- | --- |
+| Tenues V183 | Combinaison Vickers de *Prometheus* sans casque et tenue Tennessee IVA de *Covenant* ; quatre atlas. Le casque à deux vues et le pack IVA disposent de leurs vrais slots cosmétiques indépendants. | 21 tenues franchise équipables sur 31, dont 20 modulaires ; dix restent sans art joueur. Les vêtements conservent l’identité Echo9 et les propriétés de l’équipement. Le présentoir Vickers est composite ; il ne certifie pas une tenue complète portée à l’écran. |
+| Covenant V022 | Huit phases de Karine sur la vraie patrouille `karine-hold` du lander, dans les deux sens et jusqu’à son retrait natif. | 171 PNG, 115 au rendu, 56 au catalogue ; dix cycles et 80 phases. Dix profils PNJ mobiles restent sans cycle. David conserve ses cinq poses incomplètes ; les phases Karine restent une adaptation illustrée. |
+| Aliens 1986 V127 | Hicks et Hudson reçoivent deux poses horizontales de défaite dans l’opération échouée. Le panneau natif conserve ses actions tout en laissant voir les corps admissibles, également sur téléphone. | 172 PNG. Les autres échecs et modes gardent leur panneau historique. Ces poses représentent un état du jeu et ne documentent pas une mort filmée de Hicks. |
+| Alien: Earth | Yutani, Dr. Zaveri et Rahim dans le catalogue natif de références FX. | 27 PNG, dont 18 silhouettes humaines ; sept personnages restent sans PNG. Jambes, sens opposé et certains détails sont adaptés ; leurs répliques de console ne deviennent pas des corps de campagne. |
+| Fleuve | Trois décors originaux : poste console, borne de loisirs et machine de buanderie. Treize occurrences décoratives sont observées dans neuf salles. | 91 PNG, 184 sujets sans image dédiée. Les quatre exemplaires physiques et les objectifs conservent leur représentation native ; collisions, E et recharge restent sous l’autorité du jeu. |
+| Mouvement du joueur | Une décélération réelle laissait un écartement de chevilles de 31,28 pixels après la récupération. Le pied libre revient désormais au plus près du neutre compatible avec l’appui conservé et la borne de repos. | Borne de 30 pixels, dérive d’appui de 0,5 pixel et collisions inchangées. Les contrôles natifs couvrent arrêt, demi-tour, pause, alliés et contacts avec l’arme. |
+| Rechargement spécial | Les transferts physiques anticipés des mécanismes V171 sont rapprochés du reçu tactique, de son bonus final et de sa reprise. | Conservation des munitions et preuve du transfert restent nécessaires ; aucun crédit partiel ou bonus non corroboré ne doit être admis à la recharge. |
+
+Le [rapport de cette quatrième passe](../development/BIBLES_CONTINUATION_PASS4_20261203.json) distingue les contrôles ciblés, la validation globale et les limites encore ouvertes. Les tables historiques, les anciens PNG et les bibles Covenant V017–V021 conservent leurs octets. Aucun nouvel original n’est déclaré fidèle à 1:1 par sa seule génération ou par les tests techniques.

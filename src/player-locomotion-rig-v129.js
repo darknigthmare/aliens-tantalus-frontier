@@ -33,6 +33,7 @@ const freeze = value => {
 export const PLAYER_LOCOMOTION_PRESENTATION_V129 = freeze({
   schema: 129, ...HUMAN_LEG_DIMENSIONS_V136, settleDuration: .12,
   stopRecoveryDurationV165: .16, stopRecoveryLiftV165: 6,
+  stopRecoveryMaxSpreadV165: 58,
   walk: { stride: 176, ...HUMAN_GAIT_PROFILES_V133.walk },
   run: { stride: 216, ...HUMAN_GAIT_PROFILES_V133.run },
   crouch: { stride: 80, ...HUMAN_GAIT_PROFILES_V133.crouch },
@@ -234,9 +235,19 @@ export function advancePlayerLocomotionStateV129(previous, actor, timeSeconds,
     const candidates = free.length ? free : ['near', 'far'];
     const side = candidates.reduce((best, side) => Math.abs(shapes[side].offset)
       > Math.abs(shapes[best].offset) ? side : best, candidates[0]);
-    if (Math.abs(shapes[side].offset) > 4 * scale) next.stopRecoveryV165 = {
+    const retained = side === 'near' ? 'far' : 'near';
+    // Exponential braking can leave the retained support behind the pelvis.
+    // Place only the free boot as close to neutral as the compact stance
+    // permits; neither the retained support nor the physical actor moves.
+    const hipDelta = facing * (PLAYER_HUMAN_PROPORTIONS_V160.hips[side]
+      - PLAYER_HUMAN_PROPORTIONS_V160.hips[retained]) * scale;
+    const limit = C.stopRecoveryMaxSpreadV165 * scale;
+    const targetOffset = clamp(0, shapes[retained].offset - hipDelta - limit,
+      shapes[retained].offset - hipDelta + limit);
+    const correction = Math.abs(shapes[side].offset - targetOffset);
+    if (correction > 4 * scale || Math.abs(targetOffset) > 1e-7 && correction > 1e-7) next.stopRecoveryV165 = {
       side, startedAt: now, from: { offset: shapes[side].offset,
-        lift: shapes[side].lift, angle: shapes[side].angle }, targetOffset: 0 };
+        lift: shapes[side].lift, angle: shapes[side].angle }, targetOffset };
   }
   if (prior && !postureChanged && (gait !== prior.gait || Math.abs(stride - prior.stride) > 1e-7
     || Math.abs(profile.duty - (prior.duty ?? C[prior.gait].duty)) > 1e-7 || prior.stopOffsets && striding)) {

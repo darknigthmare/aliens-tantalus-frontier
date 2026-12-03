@@ -10,7 +10,7 @@
     "rebuildMode": "local_png_bytes_verified",
     "currentSourceHashes": {
       "model": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
-      "manifest": "b32d47bdb6aaa3f173f79468262aa2c36546394ce5d466c85fbf2de8118a3b9c",
+      "manifest": "49eb73d84034cdbc543f3531a0ea65d64ce16b0f82f098e266afb7fe0b51c480",
       "notes": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
       "production": "a10078b3ce8a9ce3d173cb1faf8e2325975967019d3a9aad3f5d79ce5a60f7a9"
     }
@@ -94,17 +94,17 @@
       "terrains": 31,
       "planetes": 2
     },
-    "pngFiles": 88,
-    "recordsWithPng": 84,
-    "recordsWithoutPng": 195,
+    "pngFiles": 91,
+    "recordsWithPng": 87,
+    "recordsWithoutPng": 192,
     "productionPngFiles": 8,
     "recordsWithProductionPng": 9,
     "recordsWithPrimaryProductionPng": 8,
     "recordsWithProductionContextOnly": 1,
-    "recordsWithAnyPng": 93,
-    "recordsWithoutAnyPng": 186,
-    "recordsWithDedicatedPng": 92,
-    "recordsWithoutDedicatedPng": 187,
+    "recordsWithAnyPng": 96,
+    "recordsWithoutAnyPng": 183,
+    "recordsWithDedicatedPng": 95,
+    "recordsWithoutDedicatedPng": 184,
     "imageCoverageByCategory": {
       "personnages": {
         "runtime": 28,
@@ -128,11 +128,11 @@
         "withoutDedicated": 12
       },
       "props": {
-        "runtime": 41,
+        "runtime": 44,
         "production": 1,
         "productionSubject": 1,
-        "withoutAny": 70,
-        "withoutDedicated": 70
+        "withoutAny": 67,
+        "withoutDedicated": 67
       },
       "vehicules": {
         "runtime": 0,
@@ -13474,13 +13474,22 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Habillage statique du décor arcade dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée.",
       "gameplay": "Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif. ",
       "locations": [
         "recreation"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -41,
+          "right": 51,
+          "top": -176,
+          "bottom": 0,
+          "width": 92,
+          "height": 176,
+          "centerX": 5,
+          "mountHeight": 0
+        },
         "physicalFootprints": [
           {
             "id": "recreation-cover1",
@@ -13532,14 +13541,18 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "recreation-set-0",
+          "recreation-set-2"
+        ],
         "mounts": [
           "renderer"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-arcade"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
@@ -13550,9 +13563,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -13560,7 +13573,41 @@
       "nativeId": "prop-arcade",
       "category": "props",
       "name": "Borne de loisirs",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-arcade",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-arcade.png",
+          "sha256": "39afbcbb36b73fbb33ade2d41bbbf064d610358a14924acabc7d87eb2d40a4f3",
+          "bytes": 1520701,
+          "pixels": {
+            "width": 907,
+            "height": 1734
+          },
+          "alphaBounds": {
+            "x": 136,
+            "y": 188,
+            "w": 635,
+            "h": 1395
+          },
+          "anchor": {
+            "x": 453.5,
+            "y": 1583
+          },
+          "displayHeight": 176,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "project-reference-adaptation",
+            "note": "Habillage statique du décor arcade dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {
@@ -16014,7 +16061,7 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Habillage statique du décor console dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée.",
       "gameplay": "Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif. ",
       "locations": [
         "ops",
@@ -16026,7 +16073,16 @@
         "relay"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -40,
+          "right": 50,
+          "top": -78,
+          "bottom": 0,
+          "width": 90,
+          "height": 78,
+          "centerX": 5,
+          "mountHeight": 0
+        },
         "physicalFootprints": [
           {
             "id": "ops-cover1",
@@ -16160,14 +16216,24 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "ops-set-0",
+          "ops-set-2",
+          "science-set-1",
+          "records-set-2",
+          "survey-set-1",
+          "hangar-set-3",
+          "shuttle-set-2",
+          "relay-set-2"
+        ],
         "mounts": [
           "renderer"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-console"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.",
         "Pupitre et instrumentation propres à chaque salle ; un concept A.P. ne valide pas tous les contrôles.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
@@ -16179,9 +16245,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -16189,7 +16255,41 @@
       "nativeId": "prop-console",
       "category": "props",
       "name": "Console technique",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-console",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-console.png",
+          "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+          "bytes": 1915602,
+          "pixels": {
+            "width": 1346,
+            "height": 1169
+          },
+          "alphaBounds": {
+            "x": 139,
+            "y": 110,
+            "w": 1132,
+            "h": 978
+          },
+          "anchor": {
+            "x": 705,
+            "y": 1088
+          },
+          "displayHeight": 78,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "project-reference-adaptation",
+            "note": "Habillage statique du décor console dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {
@@ -28395,13 +28495,22 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Habillage statique du décor washer dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée.",
       "gameplay": "Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif. ",
       "locations": [
         "wash"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -52.5,
+          "right": 62.5,
+          "top": -104,
+          "bottom": 0,
+          "width": 115,
+          "height": 104,
+          "centerX": 5,
+          "mountHeight": 0
+        },
         "physicalFootprints": [
           {
             "id": "wash-cover1",
@@ -28463,14 +28572,19 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "wash-set-0",
+          "wash-set-1",
+          "wash-set-4"
+        ],
         "mounts": [
           "renderer"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-washer"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
@@ -28481,9 +28595,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -28491,7 +28605,41 @@
       "nativeId": "prop-washer",
       "category": "props",
       "name": "Machine de buanderie",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-washer",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-washer.png",
+          "sha256": "3e71db67114265aded90cfc9e4c5cd36f831a74e889bab59317425bb9b89e670",
+          "bytes": 1634448,
+          "pixels": {
+            "width": 1320,
+            "height": 1192
+          },
+          "alphaBounds": {
+            "x": 155,
+            "y": 159,
+            "w": 1010,
+            "h": 880
+          },
+          "anchor": {
+            "x": 660,
+            "y": 1039
+          },
+          "displayHeight": 104,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "project-reference-adaptation",
+            "note": "Habillage statique du décor washer dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {

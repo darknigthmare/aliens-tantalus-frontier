@@ -30,7 +30,7 @@ valeur est rangée en trois statuts :
 | Art tenu | 178 armes à plaque native inchangées ; les ajouts dessinent une silhouette Canvas derrière des emplacements nommés `held-weapon-placeholder-*` (fusil à pompe, lance-flammes, puis au lot B pistolet, fusil, pistolet-mitrailleur, précision, arme lourde, lanceur, énergie, aiguillon) | Plaques natives requises (pas de génération d’image) |
 | Tir secondaire (lot C) | `src/weapon-secondary-fire-v188.js` : action réaffectable « Tir secondaire » (N), bouton tactile, manette ; lance-grenades 30 mm natif du M41A (contrat V174), combinaison M41A + M240 de Ripley, F90 + SL40, M41A/2, Draco, deux canons du ZX-76, coup par coup du VP78 ; second compteur du HUD ; reprise `player.secondaryFireV188` ; stand de tir | Joueur seulement ; valeurs [PROPOSÉ] ; voir la section « Lot C » |
 | Engins lancés (lot C) | huit entrées portées par l’action de lancer V130 (admission exacte par champ et mécanisme), effet déclaré appliqué dans le rayon | Mines lancées, pas posées ; pas de feu persistant |
-| Sauvegardes | état du pont sous `player/coop.arsenalFeedV188` (schéma 188) dans la reprise ; une alimentation falsifiée ou absente est reconstruite depuis les nombres ; anciennes sauvegardes intactes ; option `arsenalFeedsV188: false` | Transaction de rechargement en cours non reprise (V77 la relance ou la solde) |
+| Sauvegardes | état du pont sous `player/coop.arsenalFeedV188` (schéma 188) dans la reprise ; nombres de munitions conservés ; transaction en cours reprise avec son plan, sa progression et ses insertions V171 validés, puis appariée à l’horloge V77 restaurée par GameProduction ; option `arsenalFeedsV188: false` | Un crédit d’insertion partiel ou complété sans reçu valide est refusé sans bonus ; un ancien compteur V77 nul est récupéré seulement depuis une insertion V171 corroborée |
 
 ## Armes ajoutées (identifiants nouveaux, rien de renuméroté)
 
@@ -879,3 +879,45 @@ Mesures de toutes les armes du catalogue (219) au stand de tir et réglages qui 
 - **Autres valeurs [PROPOSÉ]** : Type 99 (28), L59 (22), M-90 (20), Ripper (60), hache d'incendie (46), M39 (30), F44AA (30), cadence du M42A (2/s) et de la Cryo Lance (4/s).
 
 Ces valeurs sont des réglages de jeu mesurés, pas des caractéristiques de la franchise ; `canonExact` reste faux partout.
+
+## Comptage des insertions natives — passe du 2026-12-03
+
+Le Ripper 036 insérait réellement sa recharge V171 à 88 % du geste, mais V77
+ne comptait que le solde transféré à la fin : une insertion déjà effectuée
+apparaissait donc comme `roundsLoaded: 0`, et un perfect perdait son bonus.
+Le pont enregistre maintenant chaque transfert conservatif dans le compteur
+V77. La fin n’ajoute que le solde et accorde au plus trois tirs perfect, dans
+la limite du nombre réellement chargé. La pause ne progresse pas ; une
+annulation conserve les unités déjà insérées et ne donne aucun bonus.
+
+À la reprise, V188 valide le propriétaire, l’instance d’arme, les nombres et
+la transaction V171 dans `super.applyResumeState`. GameProduction restaure
+ensuite V77 et apparie l’horloge à ce reçu exact. Un crédit partiel ou complété
+non corroboré est refusé sans changer les munitions. Un ancien compteur V77
+nul est récupéré seulement depuis l’insertion V171 valide. Les alimentations
+hors pont gardent la restauration historique stricte. Une capture exécutée
+dans le callback de fin ou juste après annulation finalise une copie du reçu,
+sans modifier l’alimentation vivante, l’inventaire ni les statistiques.
+
+Validation ciblée : **97/97 tests Node**, couvrant tube, barillet, bande,
+réservoir, cellule et vrai tir unique 011, transferts normal/perfect,
+pause/annulation/reprise, sauvegardes anciennes et reçus absents, étrangers ou
+incohérents. Le test du tir unique 011 part d’un tube vide : sa capacité 1
+interdit une recharge tactique partielle. Le libellé historique `single` de
+la QA de présentation désigne distinctement le cloueur 118 à boîte ; deux
+probes EMPTY normal/perfect du vrai 011 s’ajoutent à la matrice.
+
+Le prototype déclaré `working-tree-reload-prototype-f8841908c909` a passé
+**2/2 cellules tank tactiques** (normal et perfect, premier essai) et une
+vraie pause/sauvegarde/recharge de page/continuation après insertion :
+23 contrôles, 12 captures, aucune erreur navigateur ou réseau, identité
+servie inchangée. Temps muraux par cellule : 78,971 s et 70,381 s ; ils incluent
+le parcours import/déploiement. Reçu :
+`/workspace/work/pass4-reload/native-tank-corrected/report.json`.
+Ce contrôle ciblé sur sources n’est pas le parcours du build final. Le premier
+prototype est conservé comme **incomplet, 7 cellules terminées sur 18 prévues**.
+La QA complète prévue comporte 64 cellules de présentation, deux probes EMPTY
+011 et seulement les deux reprises natives box/tank réellement codées ; son
+verdict doit provenir des reçus du build final. Aucun délai, seuil, budget de
+munitions ou réglage d’arme n’a été augmenté pour cette correction. Aucune
+nouvelle image ou fidélité 1:1 n’est revendiquée.

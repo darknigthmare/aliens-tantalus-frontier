@@ -1,0 +1,773 @@
+{
+  "schemaVersion": 1,
+  "version": "0.22.0",
+  "release": "0.22.0",
+  "exact": false,
+  "verified1to1": false,
+  "title": "Karine Oram — eight original hold patrol phases",
+  "nativeConsumer": {
+    "id": "karine-hold",
+    "room": "landerhold",
+    "role": "karine",
+    "profile": "karine",
+    "speed": 22,
+    "route": [
+      {
+        "x": 350,
+        "z": 0.5
+      },
+      {
+        "x": 420,
+        "z": 0.5
+      }
+    ],
+    "untilVisited": "medlander"
+  },
+  "scalePolicy": "One fixed pixels-to-world scale across eight intact original images; per-frame measured support anchor.",
+  "pixelsToWorldScale": 0.08209959623149395,
+  "sourceReferences": [
+    {
+      "path": "assets/openai/sprites/alien-covenant-v011/karine.png",
+      "sha256": "e61c5790bc0281d9b3ba93061a3867b7437c1f496da537515151d17aa0b964ba",
+      "scope": "Established generated idle identity; original bytes unchanged, no 1:1 certification."
+    },
+    {
+      "file": "karine-field-imdb.jpg",
+      "url": "https://m.media-amazon.com/images/M/MV5BYTI2MTNhMjgtNTI4OC00YzVkLTk3MjUtZTUyNTE2ODRjMjdiXkEyXkFqcGc%40._V1_.jpg",
+      "source": "https://www.imdb.com/title/tt2316204/mediaviewer/rm1322021888/",
+      "credit": "Alien: Covenant (2017) studio film still, distributed via IMDb image CDN",
+      "bytes": 159068,
+      "sha256": "4f113e88c993f6477d059d778ff7bdd5096ad057f8e841d4e59c60530afaeb97",
+      "visuallyInspected": true,
+      "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+    },
+    {
+      "file": "ledward-interview.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/598b5f49d482e97953d22893/922c6fc2-ed1b-42f5-8cbc-55ad6513eb39/aliencovenant155.jpg",
+      "source": "https://www.perfectorganism.com/home/2021/11/9/176-interviewing-alien-covenants-benjamin-rigby-anatomy-of-a-scene-the-medbay-exquisite-corpse-dissecting-alien-covenant-part-four",
+      "credit": "Film still accompanying direct Benjamin Rigby interview on Perfect Organism podcast, 2021-11-09",
+      "bytes": 38138,
+      "sha256": "44636c47337b67341761be1c47fcf855f148822da4ad5c9d503158f46b4d2898",
+      "visuallyInspected": true,
+      "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+    }
+  ],
+  "assets": [
+    {
+      "id": "karine-walk-01",
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-01.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "karine",
+      "state": "walk",
+      "phaseName": "contact-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2023012,
+      "sha256": "17fda0238f95020013495184cef5eb48e78428b2627be9facfa613bff9eba1f7",
+      "gitBlobSha": "5fe40df5cfac97d93c66871e8b9db42aa71e7d42",
+      "alphaBounds": [
+        102,
+        15,
+        878,
+        1501
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        492.0,
+        1501
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of KARINE ORAM (Carmen Ejogo), Alien: Covenant 2017, for an existing side-view game. Image1 is the established full-body generated idle: preserve this exact identity, mature natural face, slim proportions, costume, viewpoint, lighting and backpack. Image2 is the real film/studio close-up: Karine is the WOMAN ON THE LEFT/front; use her face and photographed cap/hood/harness details, not the man. Image3 shows the same woman's sleeve/glove/field outfit on the LEFT, not the man. Do not copy the other person, medical situation or background. Karine wears the specific soft DARK OLIVE QUILTED EXPLORER CAP with rounded ear flaps and small blue wing badge, NO baseball visor or helmet; generous BEIGE-TAN anorak hood folded around shoulders, dark olive scarf tucked into collar, sand-beige practical button-front anorak, olive harness with radio and rectangular buckles, olive field backpack with rolled equipment, dark olive field trousers, BROWN work gloves, dark hiking boots. Both gloved hands empty, no rifle/scanner/tool, no added armor or objects. Preserve all clothing and straps; only the calm natural walking pose changes. Three-quarter SIDE view facing SCREEN RIGHT, head and torso right, realistic live-action practical textiles and subdued neutral illumination; no cartoon, glamorization or toy. Exactly ONE person, complete cap, backpack and both entire boot soles inside a portrait1024x1536 canvas. Match same camera distance; head near y100 and planted support line near y1440 with generous transparent padding at every edge. Actual RGBA with alpha ZERO everywhere outside physical person/equipment and in limb gaps. No scene, floor, ground shadow, halo, haze, matte, checkerboard, letters, labels, numbers or multiple frames. IMPORTANT: a restrained unhurried walking cycle, short natural step, upright torso, opposing small arm swing. Exactly ONE planted/supporting foot in passing and up phases, the other visibly airborne; never both feet flying. PHASE01 — NEAR LEG CONTACT. Camera-near leg goes FORWARD to screen-right with heel touching the support line, toes slightly up; far leg trails BACK screen-left with heel raised, toe supporting. Camera-near arm swings BACK screen-left and far arm forward. Short calm step, not a long lunge.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/karine.png",
+          "sha256": "e61c5790bc0281d9b3ba93061a3867b7437c1f496da537515151d17aa0b964ba",
+          "scope": "Established generated idle identity; original bytes unchanged, no 1:1 certification."
+        },
+        {
+          "file": "karine-field-imdb.jpg",
+          "url": "https://m.media-amazon.com/images/M/MV5BYTI2MTNhMjgtNTI4OC00YzVkLTk3MjUtZTUyNTE2ODRjMjdiXkEyXkFqcGc%40._V1_.jpg",
+          "source": "https://www.imdb.com/title/tt2316204/mediaviewer/rm1322021888/",
+          "credit": "Alien: Covenant (2017) studio film still, distributed via IMDb image CDN",
+          "bytes": 159068,
+          "sha256": "4f113e88c993f6477d059d778ff7bdd5096ad057f8e841d4e59c60530afaeb97",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "ledward-interview.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/598b5f49d482e97953d22893/922c6fc2-ed1b-42f5-8cbc-55ad6513eb39/aliencovenant155.jpg",
+          "source": "https://www.perfectorganism.com/home/2021/11/9/176-interviewing-alien-covenants-benjamin-rigby-anatomy-of-a-scene-the-medbay-exquisite-corpse-dissecting-alien-covenant-part-four",
+          "credit": "Film still accompanying direct Benjamin Rigby interview on Perfect Organism podcast, 2021-11-09",
+          "bytes": 38138,
+          "sha256": "44636c47337b67341761be1c47fcf855f148822da4ad5c9d503158f46b4d2898",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "edgeAlphaMaximum": 1,
+        "bboxAtOrAbove32": [
+          102,
+          15,
+          878,
+          1501
+        ]
+      },
+      "limitations": [
+        "Face, cap, anorak, scarf, harness and backpack are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Pose amplitude, hidden surfaces, fine markings and fabric folds are illustrated adaptations, not certified film likeness or motion capture.",
+        "Requested wide padding was not reached: actual alpha bounds are measured; no PNG is cropped or rescaled."
+      ],
+      "logicalHeight": 122.0
+    },
+    {
+      "id": "karine-walk-02",
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-02.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "karine",
+      "state": "walk",
+      "phaseName": "down-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1948443,
+      "sha256": "a73f04991094084fb47e4a032dc98551d18ce4bdb194ec7b881661774b1c1a6e",
+      "gitBlobSha": "865426c2d25fdfbbc4992054474814fb1dc428c8",
+      "alphaBounds": [
+        133,
+        18,
+        842,
+        1494
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        681.0,
+        1494
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of KARINE ORAM (Carmen Ejogo), Alien: Covenant 2017, for an existing side-view game. Image1 is the established full-body generated idle: preserve this exact identity, mature natural face, slim proportions, costume, viewpoint, lighting and backpack. Image2 is the real film/studio close-up: Karine is the WOMAN ON THE LEFT/front; use her face and photographed cap/hood/harness details, not the man. Image3 shows the same woman's sleeve/glove/field outfit on the LEFT, not the man. Do not copy the other person, medical situation or background. Karine wears the specific soft DARK OLIVE QUILTED EXPLORER CAP with rounded ear flaps and small blue wing badge, NO baseball visor or helmet; generous BEIGE-TAN anorak hood folded around shoulders, dark olive scarf tucked into collar, sand-beige practical button-front anorak, olive harness with radio and rectangular buckles, olive field backpack with rolled equipment, dark olive field trousers, BROWN work gloves, dark hiking boots. Both gloved hands empty, no rifle/scanner/tool, no added armor or objects. Preserve all clothing and straps; only the calm natural walking pose changes. Three-quarter SIDE view facing SCREEN RIGHT, head and torso right, realistic live-action practical textiles and subdued neutral illumination; no cartoon, glamorization or toy. Exactly ONE person, complete cap, backpack and both entire boot soles inside a portrait1024x1536 canvas. Match same camera distance; head near y100 and planted support line near y1440 with generous transparent padding at every edge. Actual RGBA with alpha ZERO everywhere outside physical person/equipment and in limb gaps. No scene, floor, ground shadow, halo, haze, matte, checkerboard, letters, labels, numbers or multiple frames. IMPORTANT: a restrained unhurried walking cycle, short natural step, upright torso, opposing small arm swing. Exactly ONE planted/supporting foot in passing and up phases, the other visibly airborne; never both feet flying. PHASE02 — NEAR WEIGHT ACCEPTANCE. Camera-near leg stays FORWARD screen-right with whole sole firmly planted, knee softly bent taking weight; far leg trails behind, knee bending as its toe leaves ground. Pelvis slightly lower. Near hand begins returning from behind the hip toward neutral. In this call Image1 is the preceding accepted walking pose, not the idle: keep its identity, clothing and camera, but change its leg/arm arrangement into the precisely specified next phase. Preserve the opposite arm swing when applicable. The toe-off pose must be clearly distinct from heel contact and the passing pose.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-01.png",
+          "sha256": "17fda0238f95020013495184cef5eb48e78428b2627be9facfa613bff9eba1f7",
+          "scope": "Accepted preceding cycle image used for identity and pose continuity."
+        },
+        {
+          "file": "karine-field-imdb.jpg",
+          "url": "https://m.media-amazon.com/images/M/MV5BYTI2MTNhMjgtNTI4OC00YzVkLTk3MjUtZTUyNTE2ODRjMjdiXkEyXkFqcGc%40._V1_.jpg",
+          "source": "https://www.imdb.com/title/tt2316204/mediaviewer/rm1322021888/",
+          "credit": "Alien: Covenant (2017) studio film still, distributed via IMDb image CDN",
+          "bytes": 159068,
+          "sha256": "4f113e88c993f6477d059d778ff7bdd5096ad057f8e841d4e59c60530afaeb97",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "ledward-interview.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/598b5f49d482e97953d22893/922c6fc2-ed1b-42f5-8cbc-55ad6513eb39/aliencovenant155.jpg",
+          "source": "https://www.perfectorganism.com/home/2021/11/9/176-interviewing-alien-covenants-benjamin-rigby-anatomy-of-a-scene-the-medbay-exquisite-corpse-dissecting-alien-covenant-part-four",
+          "credit": "Film still accompanying direct Benjamin Rigby interview on Perfect Organism podcast, 2021-11-09",
+          "bytes": 38138,
+          "sha256": "44636c47337b67341761be1c47fcf855f148822da4ad5c9d503158f46b4d2898",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "edgeAlphaMaximum": 1,
+        "bboxAtOrAbove32": [
+          133,
+          18,
+          842,
+          1494
+        ]
+      },
+      "limitations": [
+        "Face, cap, anorak, scarf, harness and backpack are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Pose amplitude, hidden surfaces, fine markings and fabric folds are illustrated adaptations, not certified film likeness or motion capture.",
+        "Requested wide padding was not reached: actual alpha bounds are measured; no PNG is cropped or rescaled."
+      ],
+      "logicalHeight": 121.17900403768506
+    },
+    {
+      "id": "karine-walk-03",
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-03.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "karine",
+      "state": "walk",
+      "phaseName": "passing-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1856618,
+      "sha256": "9d32a35e9312184179890e3179c55801a21dad4a06ffdc66fdf2e9e22be3b2a5",
+      "gitBlobSha": "b36f617d9b78f7cdbf3df21021d66667dd24c3dc",
+      "alphaBounds": [
+        175,
+        34,
+        802,
+        1509
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        539.0,
+        1509
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of KARINE ORAM (Carmen Ejogo), Alien: Covenant 2017, for an existing side-view game. Image1 is the established full-body generated idle: preserve this exact identity, mature natural face, slim proportions, costume, viewpoint, lighting and backpack. Image2 is the real film/studio close-up: Karine is the WOMAN ON THE LEFT/front; use her face and photographed cap/hood/harness details, not the man. Image3 shows the same woman's sleeve/glove/field outfit on the LEFT, not the man. Do not copy the other person, medical situation or background. Karine wears the specific soft DARK OLIVE QUILTED EXPLORER CAP with rounded ear flaps and small blue wing badge, NO baseball visor or helmet; generous BEIGE-TAN anorak hood folded around shoulders, dark olive scarf tucked into collar, sand-beige practical button-front anorak, olive harness with radio and rectangular buckles, olive field backpack with rolled equipment, dark olive field trousers, BROWN work gloves, dark hiking boots. Both gloved hands empty, no rifle/scanner/tool, no added armor or objects. Preserve all clothing and straps; only the calm natural walking pose changes. Three-quarter SIDE view facing SCREEN RIGHT, head and torso right, realistic live-action practical textiles and subdued neutral illumination; no cartoon, glamorization or toy. Exactly ONE person, complete cap, backpack and both entire boot soles inside a portrait1024x1536 canvas. Match same camera distance; head near y100 and planted support line near y1440 with generous transparent padding at every edge. Actual RGBA with alpha ZERO everywhere outside physical person/equipment and in limb gaps. No scene, floor, ground shadow, halo, haze, matte, checkerboard, letters, labels, numbers or multiple frames. IMPORTANT: a restrained unhurried walking cycle, short natural step, upright torso, opposing small arm swing. Exactly ONE planted/supporting foot in passing and up phases, the other visibly airborne; never both feet flying. PHASE03 — TRUE NEAR-STANCE PASSING. Near supporting leg is nearly VERTICAL directly beneath pelvis, boot flat on support line. FAR knee is visibly bent about45degrees and travels beside the support knee; its lower leg folds BACK beneath the pelvis, lifted boot directly BESIDE the support ANKLE, about10cm off floor. Both boots close together horizontally UNDER THE BODY, not out in front. No straight swinging leg or long forward step. The airborne boot is aroundcanvas x500/y1340, not x750. Arms nearly neutral.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/karine.png",
+          "sha256": "e61c5790bc0281d9b3ba93061a3867b7437c1f496da537515151d17aa0b964ba",
+          "scope": "Established generated idle identity; original bytes unchanged, no 1:1 certification."
+        },
+        {
+          "file": "karine-field-imdb.jpg",
+          "url": "https://m.media-amazon.com/images/M/MV5BYTI2MTNhMjgtNTI4OC00YzVkLTk3MjUtZTUyNTE2ODRjMjdiXkEyXkFqcGc%40._V1_.jpg",
+          "source": "https://www.imdb.com/title/tt2316204/mediaviewer/rm1322021888/",
+          "credit": "Alien: Covenant (2017) studio film still, distributed via IMDb image CDN",
+          "bytes": 159068,
+          "sha256": "4f113e88c993f6477d059d778ff7bdd5096ad057f8e841d4e59c60530afaeb97",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "ledward-interview.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/598b5f49d482e97953d22893/922c6fc2-ed1b-42f5-8cbc-55ad6513eb39/aliencovenant155.jpg",
+          "source": "https://www.perfectorganism.com/home/2021/11/9/176-interviewing-alien-covenants-benjamin-rigby-anatomy-of-a-scene-the-medbay-exquisite-corpse-dissecting-alien-covenant-part-four",
+          "credit": "Film still accompanying direct Benjamin Rigby interview on Perfect Organism podcast, 2021-11-09",
+          "bytes": 38138,
+          "sha256": "44636c47337b67341761be1c47fcf855f148822da4ad5c9d503158f46b4d2898",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "edgeAlphaMaximum": 0,
+        "bboxAtOrAbove32": [
+          175,
+          34,
+          802,
+          1509
+        ]
+      },
+      "limitations": [
+        "Face, cap, anorak, scarf, harness and backpack are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Pose amplitude, hidden surfaces, fine markings and fabric folds are illustrated adaptations, not certified film likeness or motion capture.",
+        "Requested wide padding was not reached: actual alpha bounds are measured; no PNG is cropped or rescaled."
+      ],
+      "logicalHeight": 121.09690444145357
+    },
+    {
+      "id": "karine-walk-04",
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-04.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "karine",
+      "state": "walk",
+      "phaseName": "up-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1913021,
+      "sha256": "8bb88e62513f779efb307c225e41d3b9644409dbb6604062bb78fef3f6604bfe",
+      "gitBlobSha": "79e3ed419b3214bad8039944d10c07e968a26d28",
+      "alphaBounds": [
+        142,
+        33,
+        852,
+        1500
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        327.0,
+        1500
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of KARINE ORAM (Carmen Ejogo), Alien: Covenant 2017, for an existing side-view game. Image1 is the established full-body generated idle: preserve this exact identity, mature natural face, slim proportions, costume, viewpoint, lighting and backpack. Image2 is the real film/studio close-up: Karine is the WOMAN ON THE LEFT/front; use her face and photographed cap/hood/harness details, not the man. Image3 shows the same woman's sleeve/glove/field outfit on the LEFT, not the man. Do not copy the other person, medical situation or background. Karine wears the specific soft DARK OLIVE QUILTED EXPLORER CAP with rounded ear flaps and small blue wing badge, NO baseball visor or helmet; generous BEIGE-TAN anorak hood folded around shoulders, dark olive scarf tucked into collar, sand-beige practical button-front anorak, olive harness with radio and rectangular buckles, olive field backpack with rolled equipment, dark olive field trousers, BROWN work gloves, dark hiking boots. Both gloved hands empty, no rifle/scanner/tool, no added armor or objects. Preserve all clothing and straps; only the calm natural walking pose changes. Three-quarter SIDE view facing SCREEN RIGHT, head and torso right, realistic live-action practical textiles and subdued neutral illumination; no cartoon, glamorization or toy. Exactly ONE person, complete cap, backpack and both entire boot soles inside a portrait1024x1536 canvas. Match same camera distance; head near y100 and planted support line near y1440 with generous transparent padding at every edge. Actual RGBA with alpha ZERO everywhere outside physical person/equipment and in limb gaps. No scene, floor, ground shadow, halo, haze, matte, checkerboard, letters, labels, numbers or multiple frames. IMPORTANT: a restrained unhurried walking cycle, short natural step, upright torso, opposing small arm swing. Exactly ONE planted/supporting foot in passing and up phases, the other visibly airborne; never both feet flying. PHASE04 — NEAR TOE-OFF, DISTINCT UP PHASE. Near supporting leg is beneath and slightly BEHIND pelvis; heel visibly raised, ONLY ITS TOE touching support line, pushing pelvis/head modestly higher about3cm. FAR knee bends about35degrees and swings gently forward; shin folds downward/back, boot hangs beneath knee about10cm OFF the floor with toes down. No straight forward knee or heel contact. Short modest stride, not high-knee marching. Near arm gently forward, far arm back. In this call Image1 is the preceding accepted walking pose, not the idle: keep its identity, clothing and camera, but change its leg/arm arrangement into the precisely specified next phase. Preserve the opposite arm swing when applicable. The toe-off pose must be clearly distinct from heel contact and the passing pose.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-03.png",
+          "sha256": "9d32a35e9312184179890e3179c55801a21dad4a06ffdc66fdf2e9e22be3b2a5",
+          "scope": "Accepted preceding cycle image used for identity and pose continuity."
+        },
+        {
+          "file": "karine-field-imdb.jpg",
+          "url": "https://m.media-amazon.com/images/M/MV5BYTI2MTNhMjgtNTI4OC00YzVkLTk3MjUtZTUyNTE2ODRjMjdiXkEyXkFqcGc%40._V1_.jpg",
+          "source": "https://www.imdb.com/title/tt2316204/mediaviewer/rm1322021888/",
+          "credit": "Alien: Covenant (2017) studio film still, distributed via IMDb image CDN",
+          "bytes": 159068,
+          "sha256": "4f113e88c993f6477d059d778ff7bdd5096ad057f8e841d4e59c60530afaeb97",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "ledward-interview.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/598b5f49d482e97953d22893/922c6fc2-ed1b-42f5-8cbc-55ad6513eb39/aliencovenant155.jpg",
+          "source": "https://www.perfectorganism.com/home/2021/11/9/176-interviewing-alien-covenants-benjamin-rigby-anatomy-of-a-scene-the-medbay-exquisite-corpse-dissecting-alien-covenant-part-four",
+          "credit": "Film still accompanying direct Benjamin Rigby interview on Perfect Organism podcast, 2021-11-09",
+          "bytes": 38138,
+          "sha256": "44636c47337b67341761be1c47fcf855f148822da4ad5c9d503158f46b4d2898",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "edgeAlphaMaximum": 1,
+        "bboxAtOrAbove32": [
+          142,
+          33,
+          852,
+          1500
+        ]
+      },
+      "limitations": [
+        "Face, cap, anorak, scarf, harness and backpack are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Pose amplitude, hidden surfaces, fine markings and fabric folds are illustrated adaptations, not certified film likeness or motion capture.",
+        "Requested wide padding was not reached: actual alpha bounds are measured; no PNG is cropped or rescaled."
+      ],
+      "logicalHeight": 120.44010767160162
+    },
+    {
+      "id": "karine-walk-05",
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-05.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "karine",
+      "state": "walk",
+      "phaseName": "contact-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1932882,
+      "sha256": "cd1533fddd105e5c592fe74bffac373330a2458095cb6e06ee730747dc0799e0",
+      "gitBlobSha": "b92f2b28d88b127a54368bd45959abde18bde094",
+      "alphaBounds": [
+        80,
+        20,
+        925,
+        1500
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        486.5,
+        1500
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of KARINE ORAM (Carmen Ejogo), Alien: Covenant 2017, for an existing side-view game. Image1 is the established full-body generated idle: preserve this exact identity, mature natural face, slim proportions, costume, viewpoint, lighting and backpack. Image2 is the real film/studio close-up: Karine is the WOMAN ON THE LEFT/front; use her face and photographed cap/hood/harness details, not the man. Image3 shows the same woman's sleeve/glove/field outfit on the LEFT, not the man. Do not copy the other person, medical situation or background. Karine wears the specific soft DARK OLIVE QUILTED EXPLORER CAP with rounded ear flaps and small blue wing badge, NO baseball visor or helmet; generous BEIGE-TAN anorak hood folded around shoulders, dark olive scarf tucked into collar, sand-beige practical button-front anorak, olive harness with radio and rectangular buckles, olive field backpack with rolled equipment, dark olive field trousers, BROWN work gloves, dark hiking boots. Both gloved hands empty, no rifle/scanner/tool, no added armor or objects. Preserve all clothing and straps; only the calm natural walking pose changes. Three-quarter SIDE view facing SCREEN RIGHT, head and torso right, realistic live-action practical textiles and subdued neutral illumination; no cartoon, glamorization or toy. Exactly ONE person, complete cap, backpack and both entire boot soles inside a portrait1024x1536 canvas. Match same camera distance; head near y100 and planted support line near y1440 with generous transparent padding at every edge. Actual RGBA with alpha ZERO everywhere outside physical person/equipment and in limb gaps. No scene, floor, ground shadow, halo, haze, matte, checkerboard, letters, labels, numbers or multiple frames. IMPORTANT: a restrained unhurried walking cycle, short natural step, upright torso, opposing small arm swing. Exactly ONE planted/supporting foot in passing and up phases, the other visibly airborne; never both feet flying. PHASE05 — OPPOSITE FAR LEG CONTACT. FAR leg goes FORWARD screen-right, heel touching support line with toes slightly up. Camera-NEAR leg goes BACK screen-left with heel raised, toe supporting. CRITICAL: the camera-near gloved hand must swing FORWARD screen-right in front of the hip, not hang behind at the left edge; far hand moves back. Opposite leg/arm arrangement to01; do not repeat01.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/karine.png",
+          "sha256": "e61c5790bc0281d9b3ba93061a3867b7437c1f496da537515151d17aa0b964ba",
+          "scope": "Established generated idle identity; original bytes unchanged, no 1:1 certification."
+        },
+        {
+          "file": "karine-field-imdb.jpg",
+          "url": "https://m.media-amazon.com/images/M/MV5BYTI2MTNhMjgtNTI4OC00YzVkLTk3MjUtZTUyNTE2ODRjMjdiXkEyXkFqcGc%40._V1_.jpg",
+          "source": "https://www.imdb.com/title/tt2316204/mediaviewer/rm1322021888/",
+          "credit": "Alien: Covenant (2017) studio film still, distributed via IMDb image CDN",
+          "bytes": 159068,
+          "sha256": "4f113e88c993f6477d059d778ff7bdd5096ad057f8e841d4e59c60530afaeb97",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "ledward-interview.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/598b5f49d482e97953d22893/922c6fc2-ed1b-42f5-8cbc-55ad6513eb39/aliencovenant155.jpg",
+          "source": "https://www.perfectorganism.com/home/2021/11/9/176-interviewing-alien-covenants-benjamin-rigby-anatomy-of-a-scene-the-medbay-exquisite-corpse-dissecting-alien-covenant-part-four",
+          "credit": "Film still accompanying direct Benjamin Rigby interview on Perfect Organism podcast, 2021-11-09",
+          "bytes": 38138,
+          "sha256": "44636c47337b67341761be1c47fcf855f148822da4ad5c9d503158f46b4d2898",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "edgeAlphaMaximum": 1,
+        "bboxAtOrAbove32": [
+          80,
+          20,
+          925,
+          1500
+        ]
+      },
+      "limitations": [
+        "Face, cap, anorak, scarf, harness and backpack are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Pose amplitude, hidden surfaces, fine markings and fabric folds are illustrated adaptations, not certified film likeness or motion capture.",
+        "Requested wide padding was not reached: actual alpha bounds are measured; no PNG is cropped or rescaled."
+      ],
+      "logicalHeight": 121.50740242261104
+    },
+    {
+      "id": "karine-walk-06",
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-06.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "karine",
+      "state": "walk",
+      "phaseName": "down-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1913000,
+      "sha256": "de5ad6f03163a141caf60f9b0bc0b74ccf64011281a2d7c4fba2758620adcb75",
+      "gitBlobSha": "3b9467a64f5e71087db94e0df1a74e653f21921e",
+      "alphaBounds": [
+        101,
+        22,
+        866,
+        1487
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        525.0,
+        1487
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of KARINE ORAM (Carmen Ejogo), Alien: Covenant 2017, for an existing side-view game. Image1 is the established full-body generated idle: preserve this exact identity, mature natural face, slim proportions, costume, viewpoint, lighting and backpack. Image2 is the real film/studio close-up: Karine is the WOMAN ON THE LEFT/front; use her face and photographed cap/hood/harness details, not the man. Image3 shows the same woman's sleeve/glove/field outfit on the LEFT, not the man. Do not copy the other person, medical situation or background. Karine wears the specific soft DARK OLIVE QUILTED EXPLORER CAP with rounded ear flaps and small blue wing badge, NO baseball visor or helmet; generous BEIGE-TAN anorak hood folded around shoulders, dark olive scarf tucked into collar, sand-beige practical button-front anorak, olive harness with radio and rectangular buckles, olive field backpack with rolled equipment, dark olive field trousers, BROWN work gloves, dark hiking boots. Both gloved hands empty, no rifle/scanner/tool, no added armor or objects. Preserve all clothing and straps; only the calm natural walking pose changes. Three-quarter SIDE view facing SCREEN RIGHT, head and torso right, realistic live-action practical textiles and subdued neutral illumination; no cartoon, glamorization or toy. Exactly ONE person, complete cap, backpack and both entire boot soles inside a portrait1024x1536 canvas. Match same camera distance; head near y100 and planted support line near y1440 with generous transparent padding at every edge. Actual RGBA with alpha ZERO everywhere outside physical person/equipment and in limb gaps. No scene, floor, ground shadow, halo, haze, matte, checkerboard, letters, labels, numbers or multiple frames. IMPORTANT: a restrained unhurried walking cycle, short natural step, upright torso, opposing small arm swing. Exactly ONE planted/supporting foot in passing and up phases, the other visibly airborne; never both feet flying. PHASE06 — OPPOSITE FAR WEIGHT ACCEPTANCE. FAR leg is FORWARD screen-right with entire sole planted and knee softly bent taking weight; NEAR leg trails behind, knee bending and toe leaving ground. Near arm remains a little FORWARD with its gloved hand in front of hip, beginning to return toward neutral; far arm back. Pelvis slightly lower. Do not revert to near-arm-back pose02. In this call Image1 is the preceding accepted walking pose, not the idle: keep its identity, clothing and camera, but change its leg/arm arrangement into the precisely specified next phase. Preserve the opposite arm swing when applicable. The toe-off pose must be clearly distinct from heel contact and the passing pose.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-05.png",
+          "sha256": "cd1533fddd105e5c592fe74bffac373330a2458095cb6e06ee730747dc0799e0",
+          "scope": "Accepted preceding cycle image used for identity and pose continuity."
+        },
+        {
+          "file": "karine-field-imdb.jpg",
+          "url": "https://m.media-amazon.com/images/M/MV5BYTI2MTNhMjgtNTI4OC00YzVkLTk3MjUtZTUyNTE2ODRjMjdiXkEyXkFqcGc%40._V1_.jpg",
+          "source": "https://www.imdb.com/title/tt2316204/mediaviewer/rm1322021888/",
+          "credit": "Alien: Covenant (2017) studio film still, distributed via IMDb image CDN",
+          "bytes": 159068,
+          "sha256": "4f113e88c993f6477d059d778ff7bdd5096ad057f8e841d4e59c60530afaeb97",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "ledward-interview.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/598b5f49d482e97953d22893/922c6fc2-ed1b-42f5-8cbc-55ad6513eb39/aliencovenant155.jpg",
+          "source": "https://www.perfectorganism.com/home/2021/11/9/176-interviewing-alien-covenants-benjamin-rigby-anatomy-of-a-scene-the-medbay-exquisite-corpse-dissecting-alien-covenant-part-four",
+          "credit": "Film still accompanying direct Benjamin Rigby interview on Perfect Organism podcast, 2021-11-09",
+          "bytes": 38138,
+          "sha256": "44636c47337b67341761be1c47fcf855f148822da4ad5c9d503158f46b4d2898",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "edgeAlphaMaximum": 1,
+        "bboxAtOrAbove32": [
+          101,
+          22,
+          866,
+          1487
+        ]
+      },
+      "limitations": [
+        "Face, cap, anorak, scarf, harness and backpack are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Pose amplitude, hidden surfaces, fine markings and fabric folds are illustrated adaptations, not certified film likeness or motion capture.",
+        "Requested wide padding was not reached: actual alpha bounds are measured; no PNG is cropped or rescaled."
+      ],
+      "logicalHeight": 120.27590847913864
+    },
+    {
+      "id": "karine-walk-07",
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-07.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "karine",
+      "state": "walk",
+      "phaseName": "passing-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1828215,
+      "sha256": "f32799d7f17b0a7c85b703335a2b5d0199d31cf5054649fea6a5ebac3a79cece",
+      "gitBlobSha": "b494c63f2fc99d1f9709cccc77a82dab858e55fe",
+      "alphaBounds": [
+        177,
+        22,
+        801,
+        1505
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        521.0,
+        1505
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of KARINE ORAM (Carmen Ejogo), Alien: Covenant 2017, for an existing side-view game. Image1 is the established full-body generated idle: preserve this exact identity, mature natural face, slim proportions, costume, viewpoint, lighting and backpack. Image2 is the real film/studio close-up: Karine is the WOMAN ON THE LEFT/front; use her face and photographed cap/hood/harness details, not the man. Image3 shows the same woman's sleeve/glove/field outfit on the LEFT, not the man. Do not copy the other person, medical situation or background. Karine wears the specific soft DARK OLIVE QUILTED EXPLORER CAP with rounded ear flaps and small blue wing badge, NO baseball visor or helmet; generous BEIGE-TAN anorak hood folded around shoulders, dark olive scarf tucked into collar, sand-beige practical button-front anorak, olive harness with radio and rectangular buckles, olive field backpack with rolled equipment, dark olive field trousers, BROWN work gloves, dark hiking boots. Both gloved hands empty, no rifle/scanner/tool, no added armor or objects. Preserve all clothing and straps; only the calm natural walking pose changes. Three-quarter SIDE view facing SCREEN RIGHT, head and torso right, realistic live-action practical textiles and subdued neutral illumination; no cartoon, glamorization or toy. Exactly ONE person, complete cap, backpack and both entire boot soles inside a portrait1024x1536 canvas. Match same camera distance; head near y100 and planted support line near y1440 with generous transparent padding at every edge. Actual RGBA with alpha ZERO everywhere outside physical person/equipment and in limb gaps. No scene, floor, ground shadow, halo, haze, matte, checkerboard, letters, labels, numbers or multiple frames. IMPORTANT: a restrained unhurried walking cycle, short natural step, upright torso, opposing small arm swing. Exactly ONE planted/supporting foot in passing and up phases, the other visibly airborne; never both feet flying. PHASE07 — TRUE OPPOSITE PASSING. FAR supporting leg is almost VERTICAL directly beneath pelvis, boot flat on support line. NEAR knee is visibly bent about45degrees and passes in front of supporting knee; its lower leg folds BACK under pelvis, lifted boot right BESIDE the other ANKLE about10cm above floor. The bent near leg crosses close to the stance leg. Both boots close together horizontally UNDER THE BODY; absolutely no straight leg reaching screen-right. Airborne boot aroundcanvas x500/y1340, not x750. Arms nearly neutral.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/karine.png",
+          "sha256": "e61c5790bc0281d9b3ba93061a3867b7437c1f496da537515151d17aa0b964ba",
+          "scope": "Established generated idle identity; original bytes unchanged, no 1:1 certification."
+        },
+        {
+          "file": "karine-field-imdb.jpg",
+          "url": "https://m.media-amazon.com/images/M/MV5BYTI2MTNhMjgtNTI4OC00YzVkLTk3MjUtZTUyNTE2ODRjMjdiXkEyXkFqcGc%40._V1_.jpg",
+          "source": "https://www.imdb.com/title/tt2316204/mediaviewer/rm1322021888/",
+          "credit": "Alien: Covenant (2017) studio film still, distributed via IMDb image CDN",
+          "bytes": 159068,
+          "sha256": "4f113e88c993f6477d059d778ff7bdd5096ad057f8e841d4e59c60530afaeb97",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "ledward-interview.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/598b5f49d482e97953d22893/922c6fc2-ed1b-42f5-8cbc-55ad6513eb39/aliencovenant155.jpg",
+          "source": "https://www.perfectorganism.com/home/2021/11/9/176-interviewing-alien-covenants-benjamin-rigby-anatomy-of-a-scene-the-medbay-exquisite-corpse-dissecting-alien-covenant-part-four",
+          "credit": "Film still accompanying direct Benjamin Rigby interview on Perfect Organism podcast, 2021-11-09",
+          "bytes": 38138,
+          "sha256": "44636c47337b67341761be1c47fcf855f148822da4ad5c9d503158f46b4d2898",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "edgeAlphaMaximum": 1,
+        "bboxAtOrAbove32": [
+          177,
+          22,
+          801,
+          1505
+        ]
+      },
+      "limitations": [
+        "Face, cap, anorak, scarf, harness and backpack are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Pose amplitude, hidden surfaces, fine markings and fabric folds are illustrated adaptations, not certified film likeness or motion capture.",
+        "Requested wide padding was not reached: actual alpha bounds are measured; no PNG is cropped or rescaled."
+      ],
+      "logicalHeight": 121.75370121130553
+    },
+    {
+      "id": "karine-walk-08",
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-08.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "karine",
+      "state": "walk",
+      "phaseName": "up-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1974536,
+      "sha256": "104e637149315d62d1618c65cefa2ce1647e8aa7e834c0b022a328f0560122c9",
+      "gitBlobSha": "ada1b16fdf202b2ca60b149159118855919ddc30",
+      "alphaBounds": [
+        110,
+        23,
+        870,
+        1505
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        216.5,
+        1505
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of KARINE ORAM (Carmen Ejogo), Alien: Covenant 2017, for an existing side-view game. Image1 is the established full-body generated idle: preserve this exact identity, mature natural face, slim proportions, costume, viewpoint, lighting and backpack. Image2 is the real film/studio close-up: Karine is the WOMAN ON THE LEFT/front; use her face and photographed cap/hood/harness details, not the man. Image3 shows the same woman's sleeve/glove/field outfit on the LEFT, not the man. Do not copy the other person, medical situation or background. Karine wears the specific soft DARK OLIVE QUILTED EXPLORER CAP with rounded ear flaps and small blue wing badge, NO baseball visor or helmet; generous BEIGE-TAN anorak hood folded around shoulders, dark olive scarf tucked into collar, sand-beige practical button-front anorak, olive harness with radio and rectangular buckles, olive field backpack with rolled equipment, dark olive field trousers, BROWN work gloves, dark hiking boots. Both gloved hands empty, no rifle/scanner/tool, no added armor or objects. Preserve all clothing and straps; only the calm natural walking pose changes. Three-quarter SIDE view facing SCREEN RIGHT, head and torso right, realistic live-action practical textiles and subdued neutral illumination; no cartoon, glamorization or toy. Exactly ONE person, complete cap, backpack and both entire boot soles inside a portrait1024x1536 canvas. Match same camera distance; head near y100 and planted support line near y1440 with generous transparent padding at every edge. Actual RGBA with alpha ZERO everywhere outside physical person/equipment and in limb gaps. No scene, floor, ground shadow, halo, haze, matte, checkerboard, letters, labels, numbers or multiple frames. IMPORTANT: a restrained unhurried walking cycle, short natural step, upright torso, opposing small arm swing. Exactly ONE planted/supporting foot in passing and up phases, the other visibly airborne; never both feet flying. PHASE08 — OPPOSITE FAR TOE-OFF, DISTINCT UP PHASE. FAR stance leg trails slightly BEHIND pelvis, heel visibly raised, ONLY ITS TOE on support line, modestly lifting pelvis/head about3cm. NEAR swinging knee visibly bends about35degrees and travels gently forward; shin folds downward/back so its boot hangs under knee about10cm ABOVE floor, toes slightly down. No straight leg or heel-contact split stride, no high-knee marching. Near arm gently back, far arm forward. In this call Image1 is the preceding accepted walking pose, not the idle: keep its identity, clothing and camera, but change its leg/arm arrangement into the precisely specified next phase. Preserve the opposite arm swing when applicable. The toe-off pose must be clearly distinct from heel contact and the passing pose.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-07.png",
+          "sha256": "f32799d7f17b0a7c85b703335a2b5d0199d31cf5054649fea6a5ebac3a79cece",
+          "scope": "Accepted preceding cycle image used for identity and pose continuity."
+        },
+        {
+          "file": "karine-field-imdb.jpg",
+          "url": "https://m.media-amazon.com/images/M/MV5BYTI2MTNhMjgtNTI4OC00YzVkLTk3MjUtZTUyNTE2ODRjMjdiXkEyXkFqcGc%40._V1_.jpg",
+          "source": "https://www.imdb.com/title/tt2316204/mediaviewer/rm1322021888/",
+          "credit": "Alien: Covenant (2017) studio film still, distributed via IMDb image CDN",
+          "bytes": 159068,
+          "sha256": "4f113e88c993f6477d059d778ff7bdd5096ad057f8e841d4e59c60530afaeb97",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "ledward-interview.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/598b5f49d482e97953d22893/922c6fc2-ed1b-42f5-8cbc-55ad6513eb39/aliencovenant155.jpg",
+          "source": "https://www.perfectorganism.com/home/2021/11/9/176-interviewing-alien-covenants-benjamin-rigby-anatomy-of-a-scene-the-medbay-exquisite-corpse-dissecting-alien-covenant-part-four",
+          "credit": "Film still accompanying direct Benjamin Rigby interview on Perfect Organism podcast, 2021-11-09",
+          "bytes": 38138,
+          "sha256": "44636c47337b67341761be1c47fcf855f148822da4ad5c9d503158f46b4d2898",
+          "visuallyInspected": true,
+          "referenceScope": "Film face, cap, anorak and gear; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "edgeAlphaMaximum": 1,
+        "bboxAtOrAbove32": [
+          110,
+          23,
+          870,
+          1505
+        ]
+      },
+      "limitations": [
+        "Face, cap, anorak, scarf, harness and backpack are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Pose amplitude, hidden surfaces, fine markings and fabric folds are illustrated adaptations, not certified film likeness or motion capture.",
+        "Requested wide padding was not reached: actual alpha bounds are measured; no PNG is cropped or rescaled."
+      ],
+      "logicalHeight": 121.67160161507402
+    }
+  ],
+  "cycles": [
+    {
+      "id": "karine-walk",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "karine-hold"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "karine-walk-01",
+        "karine-walk-02",
+        "karine-walk-03",
+        "karine-walk-04",
+        "karine-walk-05",
+        "karine-walk-06",
+        "karine-walk-07",
+        "karine-walk-08"
+      ]
+    }
+  ],
+  "limitations": [
+    "An illustrated walk adapted to the game, not a reconstruction certified 1:1 to a filmed gait.",
+    "Native route, speed, collision, departure rule and save format are unchanged.",
+    "David V016 retains only five incomplete catalogue phases; the historical phase03 tool rejection is preserved without a new generation or admission."
+  ]
+}

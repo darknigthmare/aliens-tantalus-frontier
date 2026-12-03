@@ -70,6 +70,21 @@ function syncActor(actor) {
   actor.reloadClock = actor.reloading ? Math.max(0, state.completeAt - state.elapsed) : 0;
 }
 
+/** Record an insertion already performed by an interruptible native feed.
+ * This moves no inventory and grants no bonus before the V77 clock completes. */
+export function recordTacticalReloadTransferV77(actor, ammoBefore, reserveBefore) {
+  const state = actor?.tacticalReload;
+  if (state?.phase !== 'reloading' || state.weaponReloadIdV167
+    || ![ammoBefore, reserveBefore, actor.ammo, actor.ammoReserve, state.roundsLoaded].every(Number.isSafeInteger)
+    || ammoBefore < 0 || reserveBefore < 0 || actor.ammoReserve < 0) return false;
+  const loaded = actor.ammo - ammoBefore;
+  if (loaded <= 0 || actor.ammo > state.magazineSize || reserveBefore - actor.ammoReserve !== loaded
+    || state.roundsLoaded < 0 || state.roundsLoaded + loaded > state.magazineSize) return false;
+  state.roundsLoaded += loaded;
+  state.transferred = true;
+  return true;
+}
+
 function interruptionReason(actor, state, weapon) {
   if (actor.alive === false || actor.downed) return 'incapacitated';
   if (actor.ventTransit) return 'vent-transit';
@@ -132,7 +147,8 @@ export function pressTacticalReloadV77(actor, weapon = null, { paused = false } 
   return true;
 }
 
-/** Cancellation never moves ammunition. Also clears any remaining perfect rounds. */
+/** Cancellation never moves ammunition. Already inserted rounds remain counted;
+ * any perfect bonus is cleared. */
 export function cancelTacticalReloadV77(actor, reason = 'interrupted') {
   if (!actor?.tacticalReload) return false;
   const state = actor.tacticalReload;
@@ -181,9 +197,10 @@ export function updateTacticalReloadV77(actor, delta, { paused = false, weapon =
   } else {
     if (next < state.completeAt) { syncActor(actor); return null; }
     // Numeric legacy path: no new physical magazines are created.
-    loaded = Math.min(Math.max(0, state.magazineSize - rounds(actor.ammo)), rounds(actor.ammoReserve));
-    actor.ammo = rounds(actor.ammo) + loaded;
-    actor.ammoReserve = rounds(actor.ammoReserve) - loaded;
+    const remaining = Math.min(Math.max(0, state.magazineSize - rounds(actor.ammo)), rounds(actor.ammoReserve));
+    actor.ammo = rounds(actor.ammo) + remaining;
+    actor.ammoReserve = rounds(actor.ammoReserve) - remaining;
+    loaded = state.roundsLoaded + remaining;
   }
   state.transferred = true;
   state.roundsLoaded = loaded;
@@ -230,16 +247,20 @@ function validSnapshot(state) {
   if (!Number.isInteger(state.bonusRemaining) || state.bonusRemaining < 0 || state.bonusRemaining > Math.min(state.roundsLoaded, profile.perfectBonusRounds)) return false;
   if (state.bonusRemaining && (state.phase !== 'complete' || state.result !== 'perfect')) return false;
   if (state.phase === 'complete') return state.transferred === true && state.elapsed === state.completeAt && state.cancelReason === null;
-  if (state.transferred !== false || state.roundsLoaded !== 0 || state.bonusRemaining !== 0) return false;
+  if (typeof state.transferred !== 'boolean' || state.transferred !== (state.roundsLoaded > 0)
+    || state.weaponReloadIdV167 && state.roundsLoaded !== 0 || state.bonusRemaining !== 0) return false;
   return state.phase === 'cancelled'
     ? typeof state.cancelReason === 'string' && state.cancelReason.length > 0 && state.cancelReason.length <= 160
     : state.cancelReason === null && state.elapsed < state.completeAt && state.feedbackRemaining === 0;
 }
 
 /** Restore inventory first. This restores the clock/attempt/bonus only, never ammunition. */
-export function restoreTacticalReloadV77(actor, snapshot, weapon = null) {
+export function restoreTacticalReloadV77(actor, snapshot, weapon = null, { allowPartialTransfer = false } = {}) {
   if (!actor) return false;
-  const valid = validSnapshot(snapshot) && (snapshot.phase === 'cancelled' || !interruptionReason(actor, snapshot, weapon));
+  const valid = validSnapshot(snapshot)
+    && (allowPartialTransfer || snapshot.phase === 'complete' || snapshot.roundsLoaded === 0 && !snapshot.transferred)
+    && (snapshot.phase === 'complete' || snapshot.roundsLoaded <= rounds(actor.ammo))
+    && (snapshot.phase === 'cancelled' || !interruptionReason(actor, snapshot, weapon));
   actor.tacticalReload = valid ? clone(snapshot) : null;
   syncActor(actor);
   return Boolean(valid);

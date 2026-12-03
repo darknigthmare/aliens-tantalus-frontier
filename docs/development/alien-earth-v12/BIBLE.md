@@ -1,14 +1,14 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-Mise à jour du 2 décembre 2026. Cette bible décrit le module effectivement récupéré, les ressources produites et leurs usages réels. Les plans, dialogues et paramètres ludiques restent une adaptation ; aucune certification globale de fidélité 1:1 n’est attribuée.
+Mise à jour du 3 décembre 2026. Cette bible décrit le module effectivement récupéré, les ressources produites et leurs usages réels. Les plans, dialogues et paramètres ludiques restent une adaptation ; aucune certification globale de fidélité 1:1 n’est attribuée.
 
 ## État de cette révision
 
-La base V11 vérifiée est conservée sous `modules/alien-earth/v12` avec ses 180 fichiers historiques et un reçu de provenance. La version source reste 11.0.0 et le schéma de sauvegarde reste 11. La présentation V12 ajoute l’entrée depuis le Tantalus, le retour vers le titre hôte, le chargeur raster et vingt-quatre PNG individuels.
+La base V11 vérifiée est conservée sous `modules/alien-earth/v12` avec ses 180 fichiers historiques et un reçu de provenance. La version source reste 11.0.0 et le schéma de sauvegarde reste 11. La présentation V12 ajoute l’entrée depuis le Tantalus, le retour vers le titre hôte, le chargeur raster et vingt-sept PNG individuels.
 
 Les huit premières images de la PR78 sont conservées. Sept images sont ajoutées : Wendy, Kirsh, Curly, Nibs, une applique avec ses états allumé/éteint et une pipette. Une pose isolée ne constitue pas une animation complète. Trois nouvelles silhouettes — Kirsh, Curly, Nibs — sont actuellement utilisées par le catalogue : leur costume ou leur absence de PNJ talk empêche de revendiquer leur apparition dans la campagne actuelle.
 
-Les signatures PNG, dimensions, alpha et empreintes des vingt-quatre ressources sont contrôlées. Les tests du module, les contrôles du fichier autonome et les allers-retours vers le Tantalus sont documentés séparément dans [le rapport navigateur](qa/browser-report.json) et [le rapport de tests](qa/test-report.json). Les résultats acquis sur la première base à huit images restent identifiés comme historiques.
+Les signatures PNG, dimensions, alpha et empreintes des vingt-sept ressources sont contrôlées. Les tests du module, les contrôles du fichier autonome et les allers-retours vers le Tantalus sont documentés séparément dans [le rapport navigateur](qa/browser-report.json) et [le rapport de tests](qa/test-report.json). Les résultats acquis sur la première base à huit images restent identifiés comme historiques.
 
 ## 1. Ressources réellement présentes
 
@@ -38,6 +38,9 @@ Les signatures PNG, dimensions, alpha et empreintes des vingt-quatre ressources 
 | Siberian — portrait FX adapté | Catalogue | Tresses bordeaux et casque de communication ; la tâche scan R06 reste une console. |
 | Rashidi — portrait FX adapté | Catalogue | Débardeur gris, chaîne et boucle d’oreille ; aucun acteur ajouté. |
 | Atom Eins — portrait FX adapté | Catalogue | Crâne chauve, costume marine et cravate ; aucun acteur ajouté. |
+| Yutani — portrait FX adapté | Catalogue | Coiffure sculptée, col blanc croisé ; aucun corps ajouté. |
+| Dr. Zaveri — photo FX épisode 5 | Catalogue | Débardeur écru et ceinture simplifiée ; R63 reste une console. |
+| Rahim — photo FX épisode 5 | Catalogue | Chemise olive ; insignes simplifiés, aucune tâche talk ajoutée. |
 
 Le lot du 2 décembre ajoute trois attentes : Sylvia en C01/R01 et Boy en C08/R31 sont effectivement utilisés pour leurs dialogues natifs ; Morrow mains libres est au catalogue seulement, car son équipement de campagne reste le pistolet WY. Aucun dessin ne masque le pistolet. Les gardes de chapitre, déplacement, action, accroupissement, conduit et portage gardent les animations existantes.
 
@@ -64,9 +67,9 @@ Les sources visuelles sont décrites dans [references.md](references.md). Les ph
 | siberian / Siberian | Portrait FX : tresses bordeaux/magenta, casque de communication, veste de secours à sangles visibles. | siberian-idle — catalogue | R06 : locutrice du scan, console conservée ; aucun corps PNJ |
 | rashidi / Rashidi | Portrait FX : cheveux sombres ondulés, barbe courte, boucle argentée, chaîne et débardeur gris. | rashidi-idle — catalogue | Aucune tâche talk ni acteur ajouté |
 | atom / Atom Eins | Portrait FX : crâne chauve, visage rasé, costume marine, chemise blanche et cravate sombre. | atom-idle — catalogue | Aucune tâche talk ni acteur ajouté |
-| yutani / Yutani | Tenue sombre et coiffure attachée ; portrait de registre, pas présence physique ajoutée à Neverland. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
-| zaveri / Dr. Zaveri | Médecin/scientifique du Maginot ; silhouette de registre dédiée, uniforme de bord stylisé. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
-| rahim / Rahim | Équipage du Maginot ; silhouette dédiée, détails de scène encore à affiner. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
+| yutani / Yutani | Portrait FX : coiffure sculptée, fines boucles dorées, vêtement sombre texturé et large col blanc croisé. | yutani-idle — catalogue | Aucune tâche talk ni acteur ajouté |
+| zaveri / Dr. Zaveri | Photo FX épisode 5 : carré sombre, débardeur côtelé écru et ceinture noire ; pose sans outil adaptée. | zaveri-idle — catalogue | R63 : tâche field, console conservée ; aucun corps PNJ |
+| rahim / Rahim | Photo FX épisode 5 : cheveux ondulés, barbe fournie, chemise olive à poches et tricot ajouré ; insignes simplifiés. | rahim-idle — catalogue | Aucune tâche talk ni acteur ajouté |
 | chibuzo / Chibuzo | Membre d’équipage du Maginot ; tenue de bord stylisée. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | shmuel / Shmuel | Ingénierie du Maginot ; tenue de travail stylisée, pas de visage photoréaliste. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | malachite / Malachite | Technicien de l’engineering bay ; silhouette dédiée. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
@@ -75,7 +78,7 @@ Les sources visuelles sont décrites dans [references.md](references.md). Les ph
 | teng / Teng | Équipage du Maginot ; profil visuel provisoire. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | sullivan / Sullivan | Équipage du Maginot ; profil visuel provisoire. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 
-Les trois personnages jouables sont Wendy, Joe et Morrow. Les quinze PNG humains concernent Joe, Arthur sain, Wendy, Kirsh, Curly, Nibs, Morrow, Sylvia, Boy, Smee, Slightly, Tootles, Siberian, Rashidi et Atom. **Dix références n’ont encore aucun PNG individuel : yutani, zaveri, rahim, chibuzo, shmuel, malachite, clem, petrovich, teng, sullivan.**
+Les trois personnages jouables sont Wendy, Joe et Morrow. Les dix-huit PNG humains concernent Joe, Arthur sain, Wendy, Kirsh, Curly, Nibs, Morrow, Sylvia, Boy, Smee, Slightly, Tootles, Siberian, Rashidi, Atom, Yutani, Zaveri et Rahim. **Sept références n’ont encore aucun PNG individuel : chibuzo, shmuel, malachite, clem, petrovich, teng, sullivan.**
 
 Wendy grise est admise uniquement en C03/index 2, immobile, debout, sans arme ni action en cours. Le massicot, le portage, les conduits et l’accroupissement conservent les animations existantes. Curly et Nibs ont aussi une garde C03 ; leur fallback animé garde la palette grise dans ce chapitre pour éviter un changement de couleur entre attente et marche. Kirsh conserve un sélecteur idle sain sans arme, mais les tâches qui le nomment dessinent des dispositifs et ne le font pas apparaître comme PNJ talk.
 
@@ -356,3 +359,11 @@ Trois fichiers individuels complètent le catalogue natif : 24 images cumulées,
 L’aperçu requiert à la fois la surface catalogue et l’identifiant exact de la tenue FX du personnage. Une pose de monde ordinaire ne sélectionne aucun de ces trois PNG dans les huit chapitres. Siberian nommée dans le scan AE-06 ne devient pas un PNJ : ce consommateur dessine toujours une console. Rashidi et Atom n’ont aucune tâche talk. Aucun rôle, dialogue, corps ni arme n’est inventé pour promouvoir les images hors catalogue. Les gardes d’action et les erreurs de chargement gardent le rendu historique.
 
 La validation ciblée et le parcours de consultation/reprise sont attribués à cette source, sous `verification.continuation20261202FXPortraits` dans le manifeste et dans `CONTINUATION.md`. Les récépissés antérieurs à 21 images conservent leur date et leur portée.
+
+## 14. Quatrième continuation du 3 décembre — Yutani, Zaveri et Rahim
+
+Trois originaux image_gen complètent le catalogue : **27 PNG, dont 18 humains ; sept personnages restent sans PNG individuel**. Yutani vient du portrait officiel FX ; Zaveri et Rahim des photos officielles FX de l’épisode 5. L’alt FX écrit « Zaverni » : cette transcription est conservée dans la provenance, tandis que l’identifiant établi `zaveri` reste inchangé.
+
+Les jambes, chaussures, parties masquées et vues opposées sont adaptées. Le regard tourné de Yutani, la pose calme sans chalumeau et la ceinture simplifiée de Zaveri, les insignes simplifiés de Rahim ne sont pas des preuves 1:1. L’alpha natif conserve un faible halo ; aucun PNG n’a été retouché. L’aperçu affiche ces limites et requiert la surface catalogue avec la tenue FX du bon personnage.
+
+La tâche field AE-63/R63 nomme Zaveri mais dessine une console native de hauteur 85 ; aucun nouveau corps n’est ajouté. Yutani et Rahim n’ont aucune tâche talk. Les gardes d’action et d’équipement, ainsi que le fallback d’erreur, conservent le rendu existant. Les contrôles et la reprise native sont consignés dans `CONTINUATION.md` et `verification.pass4_20261203` du manifeste ; les reçus antérieurs ne valent pas validation de ce lot.

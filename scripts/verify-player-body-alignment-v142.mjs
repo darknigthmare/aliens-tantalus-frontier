@@ -1,3 +1,4 @@
+import { PLAYER_COSTUME_PART_ASSETS_V183 } from '../src/player-costume-parts-v183.js';
 import { PLAYER_COSTUME_PART_ASSETS_V182 } from '../src/player-costume-parts-v182.js';
 import { PLAYER_COSTUME_PART_ASSETS_V181 } from '../src/player-costume-parts-v181.js';
 import { PLAYER_COSTUME_PART_ASSETS_V180 } from '../src/player-costume-parts-v180.js';
@@ -24,7 +25,7 @@ import {resolveHeldWeaponProfileV125} from '../src/held-weapon-profiles-v125.js'
 
 const assets=[...PLAYER_BODY_RIG_ASSETS_V125,...PLAYER_MODULAR_RIG_ASSETS_V126,
   ...PLAYER_TRANSIT_RIG_ASSETS_V128,...PLAYER_COLONIAL_RIG_ASSETS_V129,...PLAYER_COLONIAL_RIG_ASSETS_V141,
-  ...PLAYER_COSTUME_PART_ASSETS_V165, ...PLAYER_COSTUME_PART_ASSETS_V180, ...PLAYER_COSTUME_PART_ASSETS_V181, ...PLAYER_COSTUME_PART_ASSETS_V182];
+  ...PLAYER_COSTUME_PART_ASSETS_V165, ...PLAYER_COSTUME_PART_ASSETS_V180, ...PLAYER_COSTUME_PART_ASSETS_V181, ...PLAYER_COSTUME_PART_ASSETS_V182, ...PLAYER_COSTUME_PART_ASSETS_V183];
 const legDefinitions={...PLAYER_COLONIAL_LEG_DEFINITIONS_V129,...PLAYER_COSTUME_LEG_DEFINITIONS_V165};
 const images=new Map(assets.map(a=>[a.imageKey,{complete:true,naturalWidth:a.sourceWidth,naturalHeight:a.sourceHeight}]));
 const actor=patch=>({x:250,y:532,w:42,h:92,facing:1,grounded:true,alive:true,vx:0,vy:0,costumeId:'costume-001',...patch});

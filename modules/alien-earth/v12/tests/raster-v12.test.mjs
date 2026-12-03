@@ -480,3 +480,42 @@ test('Siberian naming an R06 scan never turns that native console into an invent
   assert.equal(trace.images().filter(call=>['siberian-idle','rashidi-idle','atom-idle'].includes(call.args[0].id)).length,0);
   assert.equal(JSON.stringify(engine.state),before);assert.equal(trace.depth(),0);
 });
+
+test('Yutani, Zaveri and Rahim require their own FX catalogue costume, including safe action and image fallbacks',()=>{
+  imageEnvironment('ready');
+  for(const role of ['yutani','zaveri','rahim']){
+    const preview=getEarthRasterPreviewPoseV12(role),trace=canvasTrace();
+    assert.equal(preview.cataloguePreview,true);assert.equal(preview.referenceCostume,'fx-'+role);
+    assert.match(preview.referenceNote,/Bas de tenue adapt|bas de tenue adapt/);
+    assert.equal(ASSETS[role+'-idle'].catalogueOnly,true);assert.equal(ASSETS[role+'-idle'].exact,false);
+    assert.equal(ASSETS[role+'-idle'].costumeSource,role==='yutani'?'fx-portrait':'fx-episode5');
+    drawReferenceHumanV11(trace.c,120,240,role,preview);
+    assert.deepEqual(trace.images().map(call=>call.args[0].id),[role+'-idle']);assert.equal(trace.depth(),0);
+    for(let chapter=0;chapter<8;chapter++)assert.equal(selectEarthRasterHumanV12(role,{chapter,weapon:'none'}),null);
+    for(const change of [{moving:true},{acting:true},{crouching:true},{carrying:true},{lowPassage:true},{weapon:'mcsx'},{initial:true},{raster:false},{cataloguePreview:false},{referenceCostume:'fx-siberian'}])
+      assert.equal(selectEarthRasterHumanV12(role,{...preview,...change}),null,role+' '+JSON.stringify(change));
+    preview.referenceCostume='forged';assert.equal(getEarthRasterPreviewPoseV12(role).referenceCostume,'fx-'+role);
+  }
+  for(const mode of ['error','wrong-size']){
+    imageEnvironment(mode);
+    for(const role of ['yutani','zaveri','rahim']){
+      const trace=canvasTrace();drawReferenceHumanV11(trace.c,120,240,role,getEarthRasterPreviewPoseV12(role));
+      assert.equal(trace.images().length,0);assert.ok(trace.calls.some(call=>call.name==='roundRect'));assert.equal(trace.depth(),0);
+    }
+  }
+});
+
+test('Zaveri remains the R63 field console speaker and the three catalogue references create no talk actor',()=>{
+  imageEnvironment('ready');
+  const state=newState();state.chapter=4;state.room='R63';state.visited=['R63'];
+  state.completed=EARTH_DATA.chapters.slice(0,4).flatMap(chapter=>chapter.goals);state.player.x=1400;state.player.z=125;
+  const engine=new EarthEngine(state),trace=canvasTrace(),renderer=rendererFor(trace),props=[];
+  const original=renderer.prop.bind(renderer);renderer.prop=(prop,host)=>{props.push(prop);return original(prop,host);};
+  const before=JSON.stringify(engine.state);renderer.draw(engine,0);
+  assert.equal(engine.room.task.kind,'field');assert.equal(engine.room.task.speaker,'Zaveri');
+  assert.ok(props.some(prop=>prop.type==='console'&&prop.x===engine.room.task.x-48&&prop.w===96&&prop.h===85));
+  assert.equal(trace.images().filter(call=>['yutani-idle','zaveri-idle','rahim-idle'].includes(call.args[0].id)).length,0);
+  for(const role of ['yutani','zaveri','rahim'])
+    assert.equal(EARTH_DATA.rooms.filter(room=>room.task?.kind==='talk'&&EARTH_DATA.speakerRoles[room.task.speaker]===role).length,0);
+  assert.equal(JSON.stringify(engine.state),before);assert.equal(trace.depth(),0);
+});

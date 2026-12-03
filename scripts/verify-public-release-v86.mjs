@@ -45,6 +45,7 @@ import { publicCostumePathAdmissionV165, verifyPublicCostumeAdmissionsV165 } fro
 import { publicCostumePathAdmissionV180, verifyPublicCostumeAdmissionsV180 } from './public-costume-admissions-v180.mjs';
 import { publicCostumePathAdmissionV181, verifyPublicCostumeAdmissionsV181 } from './public-costume-admissions-v181.mjs';
 import { publicCostumePathAdmissionV182, verifyPublicCostumeAdmissionsV182 } from './public-costume-admissions-v182.mjs';
+import { publicCostumePathAdmissionV183, verifyPublicCostumeAdmissionsV183 } from './public-costume-admissions-v183.mjs';
 import { publicStoryDossierArtPathAdmissionV188, verifyPublicStoryDossierArtV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189, verifyPublicStoryDossierArtV189 } from './public-story-dossier-art-v189.mjs';
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
@@ -65,6 +66,10 @@ const ROOT_FILES = new Set([
 ]);
 const SCRIPT_FILES = new Set([
   'verify-bibles-continuation-pass3-20261202.mjs',
+  'public-costume-admissions-v183.mjs',
+  'verify-costume-parts-v183.mjs',
+  'qa-costume-parts-v183.py',
+  'verify-bibles-continuation-pass4-20261203.mjs',
   'public-costume-admissions-v182.mjs',
   'verify-costume-parts-v182.mjs',
   'qa-costume-parts-v182.py',
@@ -1328,6 +1333,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
     || path === 'docs/development/BIBLES_CONTINUATION_PASS2_20261202.json'
     || path === 'docs/development/QZ17_DOSSIER_ILLUSTRATIONS_20261202.json'
     || path === 'docs/development/QZ17_DOSSIER_ILLUSTRATIONS_V189_20261202.json'
+    || path === 'docs/development/BIBLES_CONTINUATION_PASS4_20261203.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS3_20261202.json') return !directory && !built;
   const dossierArtAdmissionV189 = publicStoryDossierArtPathAdmissionV189(path, { directory });
   if (dossierArtAdmissionV189 !== null) return dossierArtAdmissionV189;
@@ -1424,6 +1430,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (franchiseAdmissionV192 !== null) return franchiseAdmissionV192;
   const arbiterAdmissionV190 = publicArbiterPathAdmissionV190(path, { directory });
   if (arbiterAdmissionV190 !== null) return arbiterAdmissionV190;
+  const costumeAdmissionV183 = publicCostumePathAdmissionV183(path, { directory });
+  if (costumeAdmissionV183 !== null) return costumeAdmissionV183;
   const costumeAdmissionV182 = publicCostumePathAdmissionV182(path, { directory });
   if (costumeAdmissionV182 !== null) return costumeAdmissionV182;
   const costumeAdmissionV181 = publicCostumePathAdmissionV181(path, { directory });
@@ -1480,6 +1488,12 @@ const BIBLES_SOURCE_METADATA_20261202 = new Map([
   ['docs/development/QZ17_DOSSIER_ILLUSTRATIONS_20261202.json', '6ad9e702bca70c8a1ebf665c6ba786361af8d96635ff856feb2d08e82eba5cf7'],
   ['docs/development/aliens-1986-sprites-v124/generation-ledger.json',
     '1a0ec1e80ca4cce4ef91473ea790c7542eb78c1bd38a4d6df2eec38cc86a0216']
+]);
+
+const BIBLES_SOURCE_METADATA_PASS4_20261203 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '740aa2d13e36cb3f4a97a460daad23b2990277e96e2070f295cb7fc557c25251'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '88576ca6ab41b2ac427c171049374f987f25d701b1c6fffa25c5b7197c6e2e13'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '35d88ec53a5f655148966d81b3b7eb99708c975c92da3579f26a36e973f25253']
 ]);
 
 export async function verifyPublicReleaseV86(root = process.cwd(), { built = basename(resolve(root)) === 'dist' } = {}) {
@@ -1539,9 +1553,10 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
         assert.equal(digest, AI_TOOLS_FILE_SHA256_V188.get(path), `Unreviewed AI tooling bytes: ${path}`);
         continue;
       }
-      if (!built && BIBLES_SOURCE_METADATA_20261202.has(path)) {
+      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
+      if (!built && reviewedBibleMetadata) {
         const digest = createHash('sha256').update(await readFile(join(directory, entry.name))).digest('hex');
-        assert.equal(digest, BIBLES_SOURCE_METADATA_20261202.get(path), 'Changed bible generation provenance: ' + path);
+        assert.equal(digest, reviewedBibleMetadata, 'Changed bible generation provenance: ' + path);
         continue;
       }
       if (ROOT_FILES.has(path) || path === 'src/vendor/supabase-LICENSE.txt' || /\.(?:js|mjs|py|json|css|html|md|webmanifest)$/i.test(path)) {
@@ -1576,6 +1591,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicCostumeAdmissionsV180(root, { strict: true });
   await verifyPublicCostumeAdmissionsV181(root, { strict: true });
   await verifyPublicCostumeAdmissionsV182(root, { strict: true });
+  await verifyPublicCostumeAdmissionsV183(root, { strict: true });
   await verifyPublicStoryDossierArtV188(root);
   await verifyPublicStoryDossierArtV189(root);
   await verifyCampaignArtAdmissionsV180(root);

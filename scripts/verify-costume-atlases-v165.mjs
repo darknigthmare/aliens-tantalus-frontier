@@ -1,3 +1,4 @@
+import { PLAYER_COSTUME_OUTFITS_V183 } from '../src/player-costume-parts-v183.js';
 import { PLAYER_COSTUME_OUTFITS_V182 } from '../src/player-costume-parts-v182.js';
 import { PLAYER_COSTUME_OUTFITS_V181 } from '../src/player-costume-parts-v181.js';
 import { PLAYER_COSTUME_OUTFITS_V180 } from '../src/player-costume-parts-v180.js';
@@ -623,7 +624,7 @@ test('V165 missing selected clothing fails before any partial outfit is drawn',(
 });
 
 test('V165 archives separate live modular clothing from illustrative full-body boards',()=>{
-  assert.equal(buildCostumeArchivesModelV119().modularReadyCount,PLAYER_COSTUME_OUTFITS_V165.length+PLAYER_COSTUME_LINKED_OUTFITS_V165.length+PLAYER_COSTUME_OUTFITS_V180.length+PLAYER_COSTUME_OUTFITS_V181.length + PLAYER_COSTUME_OUTFITS_V182.length);
+  assert.equal(buildCostumeArchivesModelV119().modularReadyCount,PLAYER_COSTUME_OUTFITS_V165.length+PLAYER_COSTUME_LINKED_OUTFITS_V165.length+PLAYER_COSTUME_OUTFITS_V180.length+PLAYER_COSTUME_OUTFITS_V181.length + PLAYER_COSTUME_OUTFITS_V182.length + PLAYER_COSTUME_OUTFITS_V183.length);
   for(const outfit of PLAYER_COSTUME_OUTFITS_V165){const html=renderCostumeArchiveCardV119(getCostumeV119(outfit.costumeId));
     assert.match(html,/TENUE MODULAIRE ADAPTÉE/);
     if(getPlayerCostumePreviewSkinV165(outfit.costumeId))assert.match(html,/Illustration de la tenue/);

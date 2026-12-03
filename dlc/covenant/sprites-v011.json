@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.21.0",
+  "release": "0.22.0",
   "sourceModuleVersion": "0.10.0",
   "verified1to1": false,
   "assets": [
@@ -3595,6 +3595,262 @@
       "actors": [
         "faris-cockpit"
       ]
+    },
+    {
+      "id": "karine-walk-01",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2023012,
+      "sha256": "17fda0238f95020013495184cef5eb48e78428b2627be9facfa613bff9eba1f7",
+      "alphaBounds": [
+        102,
+        15,
+        878,
+        1501
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        492.0,
+        1501
+      ],
+      "logicalHeight": 122.0,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-02",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1948443,
+      "sha256": "a73f04991094084fb47e4a032dc98551d18ce4bdb194ec7b881661774b1c1a6e",
+      "alphaBounds": [
+        133,
+        18,
+        842,
+        1494
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        681.0,
+        1494
+      ],
+      "logicalHeight": 121.17900403768506,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-03",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1856618,
+      "sha256": "9d32a35e9312184179890e3179c55801a21dad4a06ffdc66fdf2e9e22be3b2a5",
+      "alphaBounds": [
+        175,
+        34,
+        802,
+        1509
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        539.0,
+        1509
+      ],
+      "logicalHeight": 121.09690444145357,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-04",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1913021,
+      "sha256": "8bb88e62513f779efb307c225e41d3b9644409dbb6604062bb78fef3f6604bfe",
+      "alphaBounds": [
+        142,
+        33,
+        852,
+        1500
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        327.0,
+        1500
+      ],
+      "logicalHeight": 120.44010767160162,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-05",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-05.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1932882,
+      "sha256": "cd1533fddd105e5c592fe74bffac373330a2458095cb6e06ee730747dc0799e0",
+      "alphaBounds": [
+        80,
+        20,
+        925,
+        1500
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        486.5,
+        1500
+      ],
+      "logicalHeight": 121.50740242261104,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-06",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1913000,
+      "sha256": "de5ad6f03163a141caf60f9b0bc0b74ccf64011281a2d7c4fba2758620adcb75",
+      "alphaBounds": [
+        101,
+        22,
+        866,
+        1487
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        525.0,
+        1487
+      ],
+      "logicalHeight": 120.27590847913864,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-07",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1828215,
+      "sha256": "f32799d7f17b0a7c85b703335a2b5d0199d31cf5054649fea6a5ebac3a79cece",
+      "alphaBounds": [
+        177,
+        22,
+        801,
+        1505
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        521.0,
+        1505
+      ],
+      "logicalHeight": 121.75370121130553,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-08",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1974536,
+      "sha256": "104e637149315d62d1618c65cefa2ce1647e8aa7e834c0b022a328f0560122c9",
+      "alphaBounds": [
+        110,
+        23,
+        870,
+        1505
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        216.5,
+        1505
+      ],
+      "logicalHeight": 121.67160161507402,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
     }
   ],
   "cycles": [
@@ -3772,6 +4028,27 @@
         "faris-walk-06",
         "faris-walk-07",
         "faris-walk-08"
+      ]
+    },
+    {
+      "id": "karine-walk",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "karine-hold"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "karine-walk-01",
+        "karine-walk-02",
+        "karine-walk-03",
+        "karine-walk-04",
+        "karine-walk-05",
+        "karine-walk-06",
+        "karine-walk-07",
+        "karine-walk-08"
       ]
     }
   ]

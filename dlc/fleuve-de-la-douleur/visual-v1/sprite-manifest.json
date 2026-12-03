@@ -2478,6 +2478,90 @@
         "status": "existing-project-reference-reuse",
         "note": "Réemploi byte-identique du PNG déjà présent dans le DLC Aliens1986 : assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png. Corps inerte uniquement après hp<=0 et état dead natifs ; pose fixe, aucune séquence de décès animée ni fidélité 1:1 certifiée."
       }
+    },
+    {
+      "id": "prop-console",
+      "file": "assets/prop-console.png",
+      "bounds": {
+        "x": 139,
+        "y": 110,
+        "w": 1132,
+        "h": 978
+      },
+      "anchor": {
+        "x": 705.0,
+        "y": 1088
+      },
+      "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+      "height": 78,
+      "category": "prop",
+      "targetIds": [
+        "console"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor console dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-arcade",
+      "file": "assets/prop-arcade.png",
+      "bounds": {
+        "x": 136,
+        "y": 188,
+        "w": 635,
+        "h": 1395
+      },
+      "anchor": {
+        "x": 453.5,
+        "y": 1583
+      },
+      "sha256": "39afbcbb36b73fbb33ade2d41bbbf064d610358a14924acabc7d87eb2d40a4f3",
+      "height": 176,
+      "category": "prop",
+      "targetIds": [
+        "arcade"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor arcade dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-washer",
+      "file": "assets/prop-washer.png",
+      "bounds": {
+        "x": 155,
+        "y": 159,
+        "w": 1010,
+        "h": 880
+      },
+      "anchor": {
+        "x": 660.0,
+        "y": 1039
+      },
+      "sha256": "3e71db67114265aded90cfc9e4c5cd36f831a74e889bab59317425bb9b89e670",
+      "height": 104,
+      "category": "prop",
+      "targetIds": [
+        "washer"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor washer dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      }
     }
   ]
 }
