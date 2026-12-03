@@ -1751,6 +1751,24 @@
         "XT-P0-UI",
         "XT-P0-A11Y"
       ]
+    },
+    {
+      "id": "XT247-LEGACY240-CONTACT-WITNESS-FIX",
+      "kind": "targeted-source-node-file-after-test-witness-fix",
+      "status": "passed",
+      "actualCases": 12,
+      "testFile": "scripts/verify-xeno-trials-runtime-v240.mjs",
+      "testFileSha256": "a6ef2028a1ac7a0e2d64ce98f39a65838522c39da168331e10aebfc95f053182",
+      "receipt": "/workspace/tantalus-inventory/reprise-v247/audit/runtime-v240-contact-fix-targeted.tap",
+      "receiptSha256": "90bd5c0415a9b1e89fa4e9d533b126fc3816418a2167b8d752b1a0027fc2ef9d",
+      "fixScope": "Explicit low/anti-air contact capture and exact historical path/rect, preventing new recovery drawings from replacing the historical witness.",
+      "productAndAssetBytesUnchangedFromC1": true,
+      "targetedCasesSeparateFrom126AndFinalTotals": true,
+      "finalAcceptance": false,
+      "requirementIds": [
+        "XT-P1-ASSETS",
+        "XT-P1-ART-BLOCKED"
+      ]
     }
   ],
   "sourceBrowserObservations": [],

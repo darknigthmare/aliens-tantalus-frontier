@@ -179,15 +179,23 @@ test('physical low, anti-air and evasion states use the admitted synth costume r
   const h = host({ config: config('synth-guard', 'runner') }); t.after(() => h.runtime.stop()); await h.start();
   h.key('KeyC'); h.tap('KeyJ'); h.frames(2); h.key('KeyC', false);
   let low = null;
-  for (let n = 0; n < 120; n++) { h.frames(); if (playerReceipt(h)?.action === 'low') low = playerReceipt(h); }
+  // Later atlases add windup/recovery bookends. This historical witness must
+  // still observe the original contact, rather than the last attack drawing.
+  for (let n = 0; n < 120; n++) { h.frames(); const receipt = playerReceipt(h);
+    if (receipt?.action === 'low' && receipt.phase === 'contact') low = receipt; }
   assert.equal(low?.kind, 'low-hit');
   h.tap('KeyU'); let antiAir = null;
-  for (let n = 0; n < 120; n++) { h.frames(); if (playerReceipt(h)?.action === 'anti-air') antiAir = playerReceipt(h); }
+  for (let n = 0; n < 120; n++) { h.frames(); const receipt = playerReceipt(h);
+    if (receipt?.action === 'anti-air' && receipt.phase === 'contact') antiAir = receipt; }
   assert.equal(antiAir?.kind, 'anti-air');
   h.tap('ShiftLeft'); let evade = null;
   for (let n = 0; n < 80; n++) { h.frames(); if (playerReceipt(h)?.action === 'evade') evade = playerReceipt(h); }
   assert.equal(evade?.kind, 'evade');
-  for (const receipt of [low, antiAir, evade]) assert.equal(receipt.fighterId, 'synth-guard');
+  for (const receipt of [low, antiAir, evade]) {
+    assert.equal(receipt.fighterId, 'synth-guard');
+    const frame = XENO_TRIALS_PAINTED_FRAMES_V240.find(row => row.fighterId === 'synth-guard' && row.kind === receipt.kind);
+    assert.ok(frame); assert.equal(receipt.path, frame.path); assert.deepEqual(receipt.sourceRect, frame.sourceRect);
+  }
   assert.equal(h.state().fighters[0].hp, getXenoTrialsFighterV96('synth-guard').hp);
 });
 
