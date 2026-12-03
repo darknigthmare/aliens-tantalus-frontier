@@ -6,7 +6,7 @@ Profils humains et créatures natifs, lieux, props et placements, équipements, 
 
 ## État de production
 
-**279 fiches**, **91 PNG runtime**, **8 illustrations de production**, **184 fiches sans image du sujet**, **183 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **94 PNG runtime**, **8 illustrations de production**, **181 fiches sans image du sujet**, **180 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
 Définition, génération, intégration et validations restent distinctes. Les illustrations de production servent à la bible ; leur présence ne modifie pas l’intégration en jeu. Aucun statut de fidélité 1:1 n’est certifié.
 
@@ -15,7 +15,7 @@ Définition, génération, intégration et validations restent distinctes. Les i
 | Personnages et créatures | 45 | 28 | 1 | 1 | 16 | 16 |
 | Lieux | 52 | 0 | 3 | 2 | 50 | 49 |
 | Armes et équipements | 27 | 15 | 0 | 0 | 12 | 12 |
-| Props et mobilier | 112 | 44 | 1 | 1 | 67 | 67 |
+| Props et mobilier | 112 | 47 | 1 | 1 | 64 | 64 |
 | Véhicules | 5 | 0 | 1 | 1 | 4 | 4 |
 | Vaisseaux | 5 | 0 | 1 | 1 | 4 | 4 |
 | Terrains et matériaux | 31 | 0 | 1 | 1 | 30 | 30 |
@@ -5766,7 +5766,7 @@ Conteneur souvent utilisé comme couverture physique. 11 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Habillage statique du décor crate dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Plaque vierge ; légende W-Y peinte séparément par le texte natif. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -5774,17 +5774,16 @@ Conteneur souvent utilisé comme couverture physique. 11 placement(s) de base.
 
 **Localisation :** Aire d’atterrissage ; Garage des prospecteurs ; Bureau des prospecteurs ; Magasin de fret ; Piste du plateau ; Plateau des relevés ; Accès au processeur un ; Terrasse des antennes ; Atelier de manutention
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[{"id":"pad-cover1","room":"pad","footprint":{"w":160,"d":0.13}},{"id":"garage-cover3","room":"garage","footprint":{"w":120,"d":0.12}},{"id":"survey-cover2","room":"survey","footprint":{"w":190,"d":0.14}},{"id":"stores-cover2","room":"stores","footprint":{"w":180,"d":0.13}},{"id":"road-cover1","room":"road","footprint":{"w":160,"d":0.13}},{"id":"plateau-cover1","room":"plateau","footprint":{"w":160,"d":0.13}},{"id":"approach-cover1","room":"approach","footprint":{"w":160,"d":0.13}},{"id":"aerial-cover1","room":"aerial","footprint":{"w":240,"d":0.16}},{"id":"workshop-cover3","room":"workshop","footprint":{"w":150,"d":0.12}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-48,"right":58,"top":-73,"bottom":0,"width":106,"height":73,"centerX":5,"mountHeight":0},"physicalFootprints":[{"id":"pad-cover1","room":"pad","footprint":{"w":160,"d":0.13}},{"id":"garage-cover3","room":"garage","footprint":{"w":120,"d":0.12}},{"id":"survey-cover2","room":"survey","footprint":{"w":190,"d":0.14}},{"id":"stores-cover2","room":"stores","footprint":{"w":180,"d":0.13}},{"id":"road-cover1","room":"road","footprint":{"w":160,"d":0.13}},{"id":"plateau-cover1","room":"plateau","footprint":{"w":160,"d":0.13}},{"id":"approach-cover1","room":"approach","footprint":{"w":160,"d":0.13}},{"id":"aerial-cover1","room":"aerial","footprint":{"w":240,"d":0.16}},{"id":"workshop-cover3","room":"workshop","footprint":{"w":150,"d":0.12}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-crate](../assets/prop-crate.png) — 1513 × 1039, pose static, ancre 766.5/901
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -6476,7 +6475,7 @@ Protection de conduit ou de sol dans la bonne orientation. 6 placement(s) de bas
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Habillage statique du décor grille dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Aucune ouverture, interaction ou signal supplémentaire créé. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -6484,17 +6483,16 @@ Protection de conduit ou de sol dans la bonne orientation. 6 placement(s) de bas
 
 **Localisation :** Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-67,"right":67,"top":-65,"bottom":0,"width":134,"height":65,"centerX":0,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-grille](../assets/prop-grille.png) — 1799 × 874, pose static, ancre 899.5/746
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -6693,7 +6691,7 @@ Ouverture technique distincte d’un conduit traversable. 1 placement(s) de base
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Habillage statique du décor hatch dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Aucune ouverture, interaction ou signal supplémentaire créé. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -6701,17 +6699,16 @@ Ouverture technique distincte d’un conduit traversable. 1 placement(s) de base
 
 **Localisation :** Navette de la Compagnie
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-52.5,"right":62.5,"top":-170,"bottom":0,"width":115,"height":170,"centerX":5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-hatch](../assets/prop-hatch.png) — 1033 × 1522, pose static, ancre 515/1348
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**

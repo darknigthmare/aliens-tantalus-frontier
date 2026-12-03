@@ -519,3 +519,43 @@ test('Zaveri remains the R63 field console speaker and the three catalogue refer
     assert.equal(EARTH_DATA.rooms.filter(room=>room.task?.kind==='talk'&&EARTH_DATA.speakerRoles[room.task.speaker]===role).length,0);
   assert.equal(JSON.stringify(engine.state),before);assert.equal(trace.depth(),0);
 });
+
+test('Clem and Teng require their own catalogue costume and preserve world, action and image fallbacks',()=>{
+  imageEnvironment('ready');
+  for(const role of ['clem','teng']){
+    const preview=getEarthRasterPreviewPoseV12(role);
+    assert.equal(preview.cataloguePreview,true);assert.equal(preview.referenceCostume,'fx-'+role);
+    assert.match(preview.referenceNote,/bas de tenue/);assert.match(preview.referenceNote,/adapt/);
+    assert.equal(ASSETS[role+'-idle'].catalogueOnly,true);assert.equal(ASSETS[role+'-idle'].exact,false);
+    assert.equal(ASSETS[role+'-idle'].costumeSource,'fx-episode5');
+    for(const facing of [-1,1]){
+      const trace=canvasTrace();drawReferenceHumanV11(trace.c,120,240,role,{...preview,facing});
+      assert.deepEqual(trace.images().map(call=>call.args[0].id),[role+'-idle']);assert.equal(trace.depth(),0);
+    }
+    for(let chapter=0;chapter<8;chapter++)assert.equal(selectEarthRasterHumanV12(role,{chapter,weapon:'none'}),null);
+    for(const change of [{moving:true},{acting:true},{crouching:true},{carrying:true},{lowPassage:true},{weapon:'wy-pistol'},
+      {initial:true},{raster:false},{cataloguePreview:false},{referenceCostume:'fx-'+(role==='clem'?'teng':'clem')}])
+      assert.equal(selectEarthRasterHumanV12(role,{...preview,...change}),null,role+' '+JSON.stringify(change));
+    preview.referenceCostume='forged';assert.equal(getEarthRasterPreviewPoseV12(role).referenceCostume,'fx-'+role);
+  }
+  for(const mode of ['error','wrong-size']){
+    imageEnvironment(mode);
+    for(const role of ['clem','teng']){
+      const trace=canvasTrace();drawReferenceHumanV11(trace.c,120,240,role,getEarthRasterPreviewPoseV12(role));
+      assert.equal(trace.images().length,0);assert.ok(trace.calls.some(call=>call.name==='roundRect'));assert.equal(trace.depth(),0);
+    }
+  }
+});
+
+test('the real Maginot room does not acquire a Clem or Teng actor or change its save through catalogue admission',()=>{
+  imageEnvironment('ready');
+  const state=newState();state.chapter=4;state.room='R17';state.visited=['R17'];
+  state.completed=EARTH_DATA.chapters.slice(0,4).flatMap(chapter=>chapter.goals);
+  const engine=new EarthEngine(state),trace=canvasTrace(),before=JSON.stringify(engine.state);
+  rendererFor(trace).draw(engine,0);
+  for(const role of ['clem','teng']){
+    assert.deepEqual(EARTH_DATA.rooms.filter(room=>EARTH_DATA.speakerRoles[room.task?.speaker]===role),[]);
+    assert.equal(trace.images().filter(call=>call.args[0].id===role+'-idle').length,0);
+  }
+  assert.equal(engine.room.id,'R17');assert.equal(JSON.stringify(engine.state),before);assert.equal(trace.depth(),0);
+});

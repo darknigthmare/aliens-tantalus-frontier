@@ -46,6 +46,8 @@ import { publicCostumePathAdmissionV180, verifyPublicCostumeAdmissionsV180 } fro
 import { publicCostumePathAdmissionV181, verifyPublicCostumeAdmissionsV181 } from './public-costume-admissions-v181.mjs';
 import { publicCostumePathAdmissionV182, verifyPublicCostumeAdmissionsV182 } from './public-costume-admissions-v182.mjs';
 import { publicCostumePathAdmissionV183, verifyPublicCostumeAdmissionsV183 } from './public-costume-admissions-v183.mjs';
+import { publicCostumePathAdmissionV184, verifyPublicCostumeAdmissionsV184 } from './public-costume-admissions-v184.mjs';
+import { publicVoyageArtPathAdmissionV190, verifyPublicVoyageArtV190 } from './public-voyage-art-v190.mjs';
 import { publicStoryDossierArtPathAdmissionV188, verifyPublicStoryDossierArtV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189, verifyPublicStoryDossierArtV189 } from './public-story-dossier-art-v189.mjs';
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
@@ -70,6 +72,15 @@ const SCRIPT_FILES = new Set([
   'verify-costume-parts-v183.mjs',
   'qa-costume-parts-v183.py',
   'verify-bibles-continuation-pass4-20261203.mjs',
+  'public-costume-admissions-v184.mjs',
+  'verify-costume-parts-v184.mjs',
+  'qa-costume-parts-v184.py',
+  'verify-bibles-continuation-pass5-20261203.mjs',
+  'verify-reload-ci-coverage-pass5.py',
+  'verify-reload-ci-parallel-pass5.mjs',
+  'public-voyage-art-v190.mjs',
+  'verify-voyage-art-v190.mjs',
+  'qa-voyage-art-v190.py',
   'public-costume-admissions-v182.mjs',
   'verify-costume-parts-v182.mjs',
   'qa-costume-parts-v182.py',
@@ -1334,6 +1345,9 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
     || path === 'docs/development/QZ17_DOSSIER_ILLUSTRATIONS_20261202.json'
     || path === 'docs/development/QZ17_DOSSIER_ILLUSTRATIONS_V189_20261202.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS4_20261203.json'
+    || path === 'docs/development/BIBLES_CONTINUATION_PASS5_20261203.json'
+    || path === 'docs/development/COSTUMES_V184.json'
+    || path === 'docs/development/VOYAGE_ART_V190_PASS5_20261203.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS3_20261202.json') return !directory && !built;
   const dossierArtAdmissionV189 = publicStoryDossierArtPathAdmissionV189(path, { directory });
   if (dossierArtAdmissionV189 !== null) return dossierArtAdmissionV189;
@@ -1432,6 +1446,10 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (arbiterAdmissionV190 !== null) return arbiterAdmissionV190;
   const costumeAdmissionV183 = publicCostumePathAdmissionV183(path, { directory });
   if (costumeAdmissionV183 !== null) return costumeAdmissionV183;
+  const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(path, { directory });
+  if (voyageArtAdmissionV190 !== null) return voyageArtAdmissionV190;
+  const costumeAdmissionV184 = publicCostumePathAdmissionV184(path, { directory });
+  if (costumeAdmissionV184 !== null) return costumeAdmissionV184;
   const costumeAdmissionV182 = publicCostumePathAdmissionV182(path, { directory });
   if (costumeAdmissionV182 !== null) return costumeAdmissionV182;
   const costumeAdmissionV181 = publicCostumePathAdmissionV181(path, { directory });
@@ -1496,6 +1514,12 @@ const BIBLES_SOURCE_METADATA_PASS4_20261203 = new Map([
   ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '35d88ec53a5f655148966d81b3b7eb99708c975c92da3579f26a36e973f25253']
 ]);
 
+const BIBLES_SOURCE_METADATA_PASS5_20261203 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', 'cad66927f749d859af740182505e1ce3c162f2e7ab15bb66c1d6e7b547daf15c'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '6fe366b2b21f04b49a8642c935ba2ad10e950de45ec109d53b28fb19838d3158'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '1c84d255c3e7278b2a2d9f6b875147c32f529e2ea88305a1d0e86dc352955aad'],
+]);
+
 export async function verifyPublicReleaseV86(root = process.cwd(), { built = basename(resolve(root)) === 'dist' } = {}) {
   const validation = validateContent();
   assert.equal(validation.ok, true, `Gameplay registry invalid: ${validation.failures.join(', ')}`);
@@ -1553,7 +1577,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
         assert.equal(digest, AI_TOOLS_FILE_SHA256_V188.get(path), `Unreviewed AI tooling bytes: ${path}`);
         continue;
       }
-      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
+      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
       if (!built && reviewedBibleMetadata) {
         const digest = createHash('sha256').update(await readFile(join(directory, entry.name))).digest('hex');
         assert.equal(digest, reviewedBibleMetadata, 'Changed bible generation provenance: ' + path);
@@ -1592,6 +1616,8 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicCostumeAdmissionsV181(root, { strict: true });
   await verifyPublicCostumeAdmissionsV182(root, { strict: true });
   await verifyPublicCostumeAdmissionsV183(root, { strict: true });
+  await verifyPublicCostumeAdmissionsV184(root, { strict: true });
+  await verifyPublicVoyageArtV190(root, { strict: true });
   await verifyPublicStoryDossierArtV188(root);
   await verifyPublicStoryDossierArtV189(root);
   await verifyCampaignArtAdmissionsV180(root);

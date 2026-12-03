@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "91 PNG runtime : les 88 antérieurs sont conservés, puis trois nouveaux originaux ImageGen non retouchés couvrent console technique, borne de loisirs et machine de buanderie. Treize placements décoratifs sont admis ; quatre exemplaires physiques de ces familles et tous les objectifs restent natifs. Aucune animation complète ni fidélité film/roman 1:1 certifiée. La génération adulte refusée le 2 décembre reste un échec historique sans nouvelle tentative.",
+  "coverage": "94 PNG runtime : les 91 antérieurs sont conservés, puis trois nouveaux originaux ImageGen non retouchés couvrent grille de ventilation, panneau fermé et caisse de fret. Neuf consommateurs décoratifs sont admis ; neuf caisses physiques et tous les objectifs restent natifs. Texte W-Y décoratif conservé au-dessus du PNG ; SERVICE physique natif inchangé. Aucune animation complète ni fidélité film/roman 1:1 certifiée. La génération adulte refusée le 2 décembre reste un échec historique sans nouvelle tentative.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -2231,6 +2231,204 @@
           "La mise à l’échelle conserve le ratio et contient l’objet dans son enveloppe native ; proportions détaillées et correspondance filmique non certifiées."
         ]
       }
+    },
+    {
+      "id": "prop-grille",
+      "file": "assets/prop-grille.png",
+      "sha256": "c46f7b9ae0c8f82186b0b99104a4cc6db46f18224912a3b2597ba7735cc92338",
+      "sourceFilename": "exec-03ce772f-b8ec-4562-b06d-c6191d071cbb.png",
+      "bytes": 1380860,
+      "pixels": {
+        "width": 1799,
+        "height": 874
+      },
+      "bounds": {
+        "x": 143,
+        "y": 128,
+        "w": 1513,
+        "h": 618
+      },
+      "anchor": {
+        "x": 899.5,
+        "y": 746
+      },
+      "height": 65,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create ONE complete isolated 2D game prop sprite. Use the FIRST supplied image as the authority for this exact original project's silhouette, proportions, view and components. The SECOND image supplies ONLY restrained weathered olive-grey painted-steel materials, wear and the detailed realistic painted game style, never its console shape or controls. Preserve the native reference geometry closely. Near-orthographic frontal view matching the first reference, neutral soft top-left light. Entire object with generous transparent padding, TRUE transparent RGBA background, no room, wall, floor, cast shadow, atmospheric glow, text, logo, watermark, frame, extra objects, people or sprite sheet. This is a presentation adaptation of an original game design, not a certified film prop. Render the low wide rectangular TECHNICAL VENT GRILLE. Body width:height ratio134:65. A thin rectangular worn muted sage metal perimeter surrounds a very dark empty aperture with exactly NINE evenly spaced thick VERTICAL metal bars, all parallel and straight, each about5 units wide and57 units high. All nine bars sit entirely inside the134-by65 outer frame. Keep the wide shallow silhouette and flat frontal view. Dark gaps between the bars remain dark, no visible room beyond. No fan, diagonal mesh, horizontal louvres, hinge, latch, ducts, display, light or label. Small restrained screw heads on the perimeter are acceptable; no added supporting cabinet or stand.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-console.png",
+          "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "baselineCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+          "kind": "grille",
+          "roomId": "vent_hab",
+          "propId": "vent_hab-set-0",
+          "phase": 0,
+          "sha256": "63cd49e934c8d7cfe173fb4f32cf71b7c164ff2ca12b4eb6dcaeb61d3a705595",
+          "method": "Separate real Canvas rendering before PNG binding, with complete silhouette inside the reference frame; no live simulation mutation."
+        }
+      ],
+      "batch": "props-pass5-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor grille dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Aucune ouverture, interaction ou signal supplémentaire créé. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète, neuf barreaux pour la grille, panneau fermé et trois renforts pour la caisse ; plaque vierge pour le texte natif.",
+          "Faibles pixels périphériques et fins liserés du PNG natif conservés ; aucune retouche de contour.",
+          "Ratio complet et enveloppe native conservés ; détails et correspondance filmique non certifiés."
+        ]
+      }
+    },
+    {
+      "id": "prop-hatch",
+      "file": "assets/prop-hatch.png",
+      "sha256": "cf4b3456ec370f4a34c360f11b89fff707b2e8145fc952b299a224d66039ec97",
+      "sourceFilename": "exec-3a06162a-b42d-443e-972e-01d790813798.png",
+      "bytes": 1472862,
+      "pixels": {
+        "width": 1033,
+        "height": 1522
+      },
+      "bounds": {
+        "x": 144,
+        "y": 163,
+        "w": 742,
+        "h": 1185
+      },
+      "anchor": {
+        "x": 515.0,
+        "y": 1348
+      },
+      "height": 170,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create ONE complete isolated 2D game prop sprite. Use the FIRST supplied image as the authority for this exact original project's silhouette, proportions, view and components. The SECOND image supplies ONLY restrained weathered olive-grey painted-steel materials, wear and the detailed realistic painted game style, never its console shape or controls. Preserve the native reference geometry closely. Near-orthographic frontal view matching the first reference, neutral soft top-left light. Entire object with generous transparent padding, TRUE transparent RGBA background, no room, wall, floor, cast shadow, atmospheric glow, text, logo, watermark, frame, extra objects, people or sprite sheet. This is a presentation adaptation of an original game design, not a certified film prop. Render the tall CLOSED SERVICE HATCH PANEL. Overall body width:height ratio115:170 including the slim RIGHT side and shallow top plane. Keep the rectangular olive steel housing standing vertically, square industrial corners, and its single tall closed dark-teal inset rectangular front panel, centered in the front housing with narrow even borders and a small lower margin. It is an equipment service panel, not an open doorway. Preserve the exact large inset shape and clean outline of the first reference. No handle, wheel, keypad, display, stripes, printed label, hinges outside the body, platform, feet, threshold, window contents or opening. The complete closed panel and right-side plane must be visible.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-console.png",
+          "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "baselineCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+          "kind": "hatch",
+          "roomId": "shuttle",
+          "propId": "shuttle-set-4",
+          "phase": 0,
+          "sha256": "bc4091c03c31404c6158b9d0013fc5cede63d2104b6cf2a2b9013fda6da66adc",
+          "method": "Separate real Canvas rendering before PNG binding, with complete silhouette inside the reference frame; no live simulation mutation."
+        }
+      ],
+      "batch": "props-pass5-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor hatch dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Aucune ouverture, interaction ou signal supplémentaire créé. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète, neuf barreaux pour la grille, panneau fermé et trois renforts pour la caisse ; plaque vierge pour le texte natif.",
+          "Faibles pixels périphériques et fins liserés du PNG natif conservés ; aucune retouche de contour.",
+          "Ratio complet et enveloppe native conservés ; détails et correspondance filmique non certifiés."
+        ]
+      }
+    },
+    {
+      "id": "prop-crate",
+      "file": "assets/prop-crate.png",
+      "sha256": "aaea4483eb13436bd789ebe2b85369461c1d6304431d31cf4c5beaa482e0d74d",
+      "sourceFilename": "exec-7c972074-614a-4892-97d4-8e835fe6f93b.png",
+      "bytes": 1796198,
+      "pixels": {
+        "width": 1513,
+        "height": 1039
+      },
+      "bounds": {
+        "x": 152,
+        "y": 125,
+        "w": 1229,
+        "h": 776
+      },
+      "anchor": {
+        "x": 766.5,
+        "y": 901
+      },
+      "height": 73,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create ONE complete isolated 2D game prop sprite. Use the FIRST supplied image as the authority for this exact original project's silhouette, proportions, view and components. The SECOND image supplies ONLY restrained weathered olive-grey painted-steel materials, wear and the detailed realistic painted game style, never its console shape or controls. Preserve the native reference geometry closely. Near-orthographic frontal view matching the first reference, neutral soft top-left light. Entire object with generous transparent padding, TRUE transparent RGBA background, no room, wall, floor, cast shadow, atmospheric glow, text, logo, watermark, frame, extra objects, people or sprite sheet. This is a presentation adaptation of an original game design, not a certified film prop. Render the CLOSED FREIGHT CRATE, overall width:height ratio106:73. Keep the broad low rectangular olive steel box, shallow top plane and slim visible RIGHT side. Preserve exactly THREE dark vertical reinforcing straps running down the front, at the same left, center and right positions as in the first reference. Preserve the centered flat ochre rectangular label plaque in the upper middle of the front, but make that plaque COMPLETELY BLANK: remove the reference letters; absolutely no writing, logo or symbols. The native game draws its own label over this area. Keep all corners, the whole bottom and all three straps inside the image. No wheels, handles, side doors, cargo, opening, lock, weapons, ribbons or extra containers.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-console.png",
+          "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "baselineCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+          "kind": "crate",
+          "roomId": "stores",
+          "propId": "stores-set-0",
+          "phase": 0,
+          "sha256": "e5baea22585b82b4d90c947f0110a0f397cf3b9eeec70214227ae7469b865dde",
+          "method": "Separate real Canvas rendering before PNG binding, with complete silhouette inside the reference frame; no live simulation mutation."
+        }
+      ],
+      "batch": "props-pass5-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor crate dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Plaque vierge ; légende W-Y peinte séparément par le texte natif. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète, neuf barreaux pour la grille, panneau fermé et trois renforts pour la caisse ; plaque vierge pour le texte natif.",
+          "Faibles pixels périphériques et fins liserés du PNG natif conservés ; aucune retouche de contour.",
+          "Ratio complet et enveloppe native conservés ; détails et correspondance filmique non certifiés."
+        ]
+      }
     }
   ],
   "notSelected": [
@@ -2365,6 +2563,60 @@
           "Offline cache not tested; service workers blocked.",
           "Original project props; no exact film/roman correspondence certified.",
           "Four physical variants remain native, no physical-art closure claimed."
+        ]
+      }
+    },
+    {
+      "id": "props-pass5-20261203",
+      "sourceCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+      "assets": 3,
+      "newOriginals": 3,
+      "eligibleDecorativeInstances": 9,
+      "protectedPhysicalInstances": 9,
+      "generatedPngBytes": 4649920,
+      "pixelEditing": "none",
+      "scope": "grille6, hatch1, crate2; the nine physical crates, all portals, objectives and interactive containers keep their native rendering and behaviour.",
+      "validation": {
+        "nodeCommand": "node --test scripts/verify-river-of-pain-sprites.mjs",
+        "nodePassed": 38,
+        "browserCommand": "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/verify-river-of-pain-sprites-browser.py --root <checkout> --output <external-evidence> --executable /usr/bin/chromium --dlc-only",
+        "browserPassed": 283,
+        "browserVersion": "154.0.8037.57",
+        "captures": 23,
+        "observedDecorativeRendererIds": [
+          "vent_hab-set-0",
+          "vent_hab-set-2",
+          "vent_med-set-0",
+          "vent_med-set-2",
+          "vent_survey-set-0",
+          "vent_survey-set-2",
+          "shuttle-set-4",
+          "stores-set-0",
+          "stores-set-4"
+        ],
+        "protectedPhysicalPlacementIds": [
+          "stores-cover2",
+          "pad-cover1",
+          "garage-cover3",
+          "survey-cover2",
+          "road-cover1",
+          "plateau-cover1",
+          "approach-cover1",
+          "aerial-cover1",
+          "workshop-cover3"
+        ],
+        "nativeLabels": "Decorative crates retain W-Y painted by native text above the blank PNG plaque; physical crates retain their complete native SERVICE drawing.",
+        "nativeInteraction": "Real E, fast opening (1.05 seconds), E again and native supply button transfer exactly24 ammo from stock24 to0, reserve90 to114; ordinary page reload retains exact player and finite stock.",
+        "nativeCollision": "Real KeyD input is blocked by stores-cover2, then KeyW (depth, native Z alias) and KeyD pass around its unchanged physical footprint.",
+        "fixtureDisclosure": "Declared ordinary room imports; Newt chapter index6 for vents, Brackett departure chapter index13 for shuttle. No continuous campaign or live save injection.",
+        "visualReview": "Three native1440x1000 and three390x844 family captures inspected, plus native supply UI. Complete original PNG proportions are contained in native model envelopes. First stores crate is partly obscured by native shutter; second crate centered for review. Nine recorded renderer consumers do not imply nine fully visible silhouettes.",
+        "priorAssets": "All91 previous manifest records remain identical and their tracked PNG bytes were not changed; recovered source subtree untouched.",
+        "qaCorrections": "Two earlier attempts retained externally: physical crates correctly paint SERVICE rather than decorative W-Y; timed native opening requires E again. An intermediate passing run used a wrong chapter fixture for shuttle and an obscured crate framing; final run corrects both without product changes.",
+        "limits": [
+          "Offline cache not tested; service workers blocked.",
+          "Original project props; no exact film/roman correspondence certified.",
+          "Nine physical crate variants remain native, no physical-art closure claimed.",
+          "Source DLC route only; no global build, full campaign, terminal suite or remote CI result claimed."
         ]
       }
     }

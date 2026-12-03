@@ -22,6 +22,8 @@ export const EARTH_RASTER_ASSETS_V12=Object.freeze({
   'yutani-idle':Object.freeze({id:'yutani-idle',path:'assets/raster-v12/yutani-idle.png',width:1024,height:1536,bounds:Object.freeze([304,14,401,1513]),source:Object.freeze([296,6,417,1529]),pivot:Object.freeze([507.0,1527]),kind:'human',catalogueOnly:true,costumeSource:'fx-portrait',exact:false}),
   'zaveri-idle':Object.freeze({id:'zaveri-idle',path:'assets/raster-v12/zaveri-idle.png',width:1024,height:1536,bounds:Object.freeze([299,18,402,1503]),source:Object.freeze([291,10,418,1519]),pivot:Object.freeze([502.5,1521]),kind:'human',catalogueOnly:true,costumeSource:'fx-episode5',exact:false}),
   'rahim-idle':Object.freeze({id:'rahim-idle',path:'assets/raster-v12/rahim-idle.png',width:1024,height:1536,bounds:Object.freeze([265,8,466,1523]),source:Object.freeze([257,0,482,1536]),pivot:Object.freeze([509.0,1531]),kind:'human',catalogueOnly:true,costumeSource:'fx-episode5',exact:false}),
+  'clem-idle':Object.freeze({id:'clem-idle',path:'assets/raster-v12/clem-idle.png',width:1024,height:1536,bounds:Object.freeze([277,17,459,1511]),source:Object.freeze([269,9,475,1527]),pivot:Object.freeze([506.5,1528]),kind:'human',catalogueOnly:true,costumeSource:'fx-episode5',exact:false}),
+  'teng-idle':Object.freeze({id:'teng-idle',path:'assets/raster-v12/teng-idle.png',width:1024,height:1536,bounds:Object.freeze([256,16,451,1511]),source:Object.freeze([248,8,467,1527]),pivot:Object.freeze([481.5,1527]),kind:'human',catalogueOnly:true,costumeSource:'fx-episode5',exact:false}),
   'zoo-cylinder':Object.freeze({id:'zoo-cylinder',path:'assets/raster-v12/zoo-cylinder.png',width:887,height:1774,bounds:Object.freeze([186,53,511,1640]),source:Object.freeze([178,45,527,1656]),pivot:Object.freeze([441.5,1693]),kind:'prop',exact:false}),
   'zoo-console':Object.freeze({id:'zoo-console',path:'assets/raster-v12/zoo-console.png',width:1536,height:1024,bounds:Object.freeze([407,49,762,910]),source:Object.freeze([399,41,778,926]),pivot:Object.freeze([788,959]),kind:'prop',exact:false}),
   'zoo-lab-table':Object.freeze({id:'zoo-lab-table',path:'assets/raster-v12/zoo-lab-table.png',width:1774,height:887,bounds:Object.freeze([41,146,1691,627]),source:Object.freeze([33,138,1707,643]),pivot:Object.freeze([886.5,773]),kind:'prop',exact:false}),
@@ -162,7 +164,7 @@ export function selectEarthRasterHumanV12(role,pose={}){
   // These uniforms have no authored campaign actor. An ordinary world pose
   // never opts into a catalogue image or silently invents a new NPC presence.
   if(['smee','slightly','tootles'].includes(role))return pose.cataloguePreview===true&&pose.chapter===2&&weapon==='none'&&!pose.initial?role+'-idle':null;
-  if(['siberian','rashidi','atom','yutani','zaveri','rahim'].includes(role))return pose.cataloguePreview===true&&pose.referenceCostume==='fx-'+role&&weapon==='none'&&!pose.initial?role+'-idle':null;
+  if(['siberian','rashidi','atom','yutani','zaveri','rahim','clem','teng'].includes(role))return pose.cataloguePreview===true&&pose.referenceCostume==='fx-'+role&&weapon==='none'&&!pose.initial?role+'-idle':null;
   if(role==='joe'&&weapon==='mcsx'&&pose.chapter!==6)return 'joe-mcsx-idle';
   if(role==='arthur'&&weapon==='none')return 'arthur-idle';
   if(role==='kirsh'&&weapon==='none')return 'kirsh-idle';
@@ -178,6 +180,8 @@ export function isEarthRasterActionActiveV12(engine){
 // Catalogue-only preview of a documented costume; callers must not write this
 // pose into an actor or save. Gameplay continues to use its actual chapter.
 export function getEarthRasterPreviewPoseV12(role){
+  const pass5Note={clem:'Chemise grège retroussée et gilet olive. Pose debout, bas de tenue et vue opposée adaptés ; écussons simplifiés.',teng:'Veste marine à col brun. Coupe frontale, poches, bas de tenue et vue opposée adaptés.'}[role];
+  if(pass5Note)return {weapon:'none',initial:false,moving:false,acting:false,crouching:false,lowPassage:false,carrying:false,cataloguePreview:true,referenceCostume:'fx-'+role,referenceLabel:'Référence FX · aperçu adapté',referenceNote:pass5Note};
   const pass4Note={yutani:'Coiffure sculptée, boucles dorées et col blanc croisé. Bas de tenue adapté.',zaveri:'Carré sombre, débardeur écru et ceinture noire. Pose sans outil et bas de tenue adaptés.',rahim:'Barbe fournie, chemise olive et tricot ajouré. Insignes simplifiés ; bas de tenue adapté.'}[role];
   if(pass4Note)return {weapon:'none',initial:false,moving:false,acting:false,crouching:false,lowPassage:false,carrying:false,cataloguePreview:true,referenceCostume:'fx-'+role,referenceLabel:'Référence FX · aperçu adapté',referenceNote:pass4Note};
   if(['siberian','rashidi','atom'].includes(role))return {weapon:'none',initial:false,moving:false,acting:false,crouching:false,lowPassage:false,carrying:false,cataloguePreview:true,referenceCostume:'fx-'+role,referenceLabel:'Référence FX · aperçu adapté',referenceNote:role==='siberian'?'Tresses bordeaux, casque de communication et veste de secours. Bas de tenue adapté.':role==='rashidi'?'Débardeur gris, chaîne et boucle d’oreille. Bas de tenue adapté.':'Crâne chauve, costume marine et cravate. Bas de tenue adapté.'};

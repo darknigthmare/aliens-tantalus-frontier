@@ -12,6 +12,7 @@
     locker: ['STOCK', 0, -98, 9, '#c3c4a2'],
     cupboard: ['STOCK', 0, -98, 9, '#c3c4a2'],
     fridge: ['STOCK', 0, -98, 9, '#c3c4a2'],
+    crate: ['W-Y', 0, -37, 10, '#2d3e39'],
     'warning-board': ['!', 0, -115, 17, '#daca8c']
   });
   P.person = function (body, id, player, multiplier) {

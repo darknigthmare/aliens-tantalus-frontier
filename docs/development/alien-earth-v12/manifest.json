@@ -4,9 +4,9 @@
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
   "date": "2026-12-03",
-  "status": "pass4-native-catalogue-scoped-validation-passed",
-  "completedImages": 27,
-  "generatedBytesTotal": 41512217,
+  "status": "pass5-native-source-catalogue-scoped-validation-passed",
+  "completedImages": 29,
+  "generatedBytesTotal": 44613900,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -1171,6 +1171,74 @@
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
       "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "clem-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/clem-idle.png",
+      "bytes": 1681135,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "ec2b32f29fa605bd3725f3f4acc285d7820c9b503a0a0475c911b8c414ceadd6",
+      "gitBlobSha": "b80306fdaa55a4746d8a74ed3f0a0c01fe2311b2",
+      "label": "Clem — gilet olive du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass5-clem"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        278,
+        20,
+        457,
+        1508
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Seated photograph documents face, shirt, vest and partial trousers only. Standing pose, full lower legs, footwear, rear/reverse side and unreadable patch glyphs are adaptations; facial likeness is not certified.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "teng-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/teng-idle.png",
+      "bytes": 1420548,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "388e2ef0222e863adc3532f49699987366417855b30b35bc590674986be29203",
+      "gitBlobSha": "de382cc0cb42b0ef8824a2b175e222847f5f2718",
+      "label": "Teng — veste marine à col brun",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass5-teng"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        256,
+        17,
+        451,
+        1509
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Photograph documents bald head, brown collar and partial navy jacket only. Standing frontal construction, pocket layout, cuffs, waistband, trousers, footwear and rear/reverse side are adaptations; facial likeness and insignia are not certified.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
     }
   ],
   "references": [
@@ -1407,6 +1475,30 @@
       "referenceImageRedistributed": false,
       "fullBodyReferenceAvailable": false,
       "transcriptionNote": null
+    },
+    {
+      "id": "fx-pass5-clem",
+      "label": "Official FX episode5 still identifying Morrow and Clem; Clem is on the right, left person has MORROW name tape.",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one",
+      "local": "fx-e05-morrow-clem.jpg",
+      "kind": "official-episode5-still",
+      "sourceImageSha256": "0cd74aea578ff901cef8e23d2bac7b2f60d042529d30d9392fef4d22f5a367d3",
+      "sourceImageBytes": 872525,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "identityBasis": "Official FX gallery names Morrow and Clem; visible MORROW name tape identifies the left person, making Clem the right person. Original image inspected."
+    },
+    {
+      "id": "fx-pass5-teng",
+      "label": "Official FX episode5 still identifying Mr Teng facing Morrow; Teng is seated on the left.",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one",
+      "local": "fx-e05-teng-morrow.png",
+      "kind": "official-episode5-still",
+      "sourceImageSha256": "e7d9c8318836d714db24fb07df2fc2824e63956b5286e062582e966cfc52e2a5",
+      "sourceImageBytes": 751605,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "identityBasis": "Official FX gallery explicitly identifies seated Mr Teng facing Morrow on the luminous table. Original image inspected: Teng on left and Morrow on right; not inferred from filename or secondary caption."
     }
   ],
   "originalModule": {
@@ -1838,6 +1930,107 @@
         "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "da2f102e50ee9840fa8ca8d7a088e0dc5961d10bd5c9b0b683786c63f5a87694",
         "modules/alien-earth/v12/tests/raster-v12.test.mjs": "341a949441baa03a0ab4da200927bd7db6ebf64ff6aaa0a259eb1b58d645aea7"
       }
+    },
+    "pass5_20261203": {
+      "date": "2026-12-03",
+      "sourceBaseCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+      "state": "SCOPED_SOURCE_MODULE_CATALOGUE_AND_PROFILE_RELOAD_PASS_NOT_DISTRIBUTION_OR_WORLD_CLOSURE",
+      "newImages": [
+        "clem-idle",
+        "teng-idle"
+      ],
+      "originalPixelsModified": false,
+      "worldNPCAdded": 0,
+      "screenExact": false,
+      "remainingHumanPNGCount": 5,
+      "fullBodyReferenceAvailable": false,
+      "sourceLimits": {
+        "clem": "Seated photograph documents face, shirt, vest and partial trousers only. Standing pose, full lower legs, footwear, rear/reverse side and unreadable patch glyphs are adaptations; facial likeness is not certified.",
+        "teng": "Photograph documents bald head, brown collar and partial navy jacket only. Standing frontal construction, pocket layout, cuffs, waistband, trousers, footwear and rear/reverse side are adaptations; facial likeness and insignia are not certified."
+      },
+      "rasterTests": {
+        "command": "node --test modules/alien-earth/v12/tests/raster-v12.test.mjs",
+        "passed": 40,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "f54e51760a9fcb4027c17a1deb64a676164f3bb6840483bae16fb041244b176b",
+        "specificRegression": "Prepared Node R17/C05 production renderer fixture creates no Clem/Teng actor and does not mutate state; exact catalogue, action, image and opposite-facing guards tested."
+      },
+      "browser": {
+        "ok": true,
+        "passedChecks": 7,
+        "browser": "Chromium /usr/bin/chromium, headless",
+        "fixtureDeclaration": "Fresh isolated browser storage; normal native Earth source module route without QA observer; no derivative or global build is claimed; no save or actor fixture injected. Real title/pause buttons, catalogue tabs, keyboard movement, repeated catalogue entry and a native profile reload. Module imports read diagnostics/selectors only.",
+        "sourceRoute": "/modules/alien-earth/v12/index.html",
+        "actualPlayerXInitial": 120,
+        "actualPlayerXAfterKeyboard": 247.48499999999999,
+        "nativeProfileReload": {
+          "beforePlayer": {
+            "x": 247.48499999999999,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "afterPlayer": {
+            "x": 247.48499999999999,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "room": "R01",
+          "objectives": []
+        },
+        "gameplaySaveUnchangedWhileInCatalogue": true,
+        "desktopCards": 2,
+        "mobileCards": 2,
+        "mobileViewport": 390,
+        "pageErrors": [],
+        "resourceErrors": [],
+        "reportSha256": "8c09321ab9f0cb23acf7035b1cc7013f63a6b0a0541c2b618d0aeee651e08c27",
+        "captures": [
+          {
+            "file": "clem-catalogue-desktop.png",
+            "sha256": "2c12d851e44b18b696fb319974c9dcff8eb7e2e1209e1f9fc631849d1f75088a"
+          },
+          {
+            "file": "teng-catalogue-desktop.png",
+            "sha256": "16ef2ddf3f09fdaac8cff945b94ca71048994f2beef80c4362fce26728a08726"
+          },
+          {
+            "file": "clem-catalogue-mobile.png",
+            "sha256": "d8b6aff8fb81ca3edc521c2abebec86e1d00f963e0819edd34564eeecda80945"
+          },
+          {
+            "file": "teng-catalogue-mobile.png",
+            "sha256": "a744106b62305e3707b884bfb9748756fd6d88f0790ac43cae16a8275281e9df"
+          }
+        ],
+        "scope": "Native source module route, actual title/pause References and Silhouettes, keyboard movement, export, reload and Continue. No save/actor fixture injected; no current derivative/global build, host roundtrip, complete campaign or file:// portable closure."
+      },
+      "visualReview": {
+        "local": "Both native originals, primary FX photographs and four desktop/mobile cards inspected.",
+        "independent": "Requested from root; no automatic artistic1:1 approval.",
+        "limits": [
+          "Partial upper-costume stills only; standing poses, legs, footwear, backs and reverse profiles adapted.",
+          "Teng frontal construction, pocket layout, cuffs and waistband adapted because partly hidden.",
+          "Clem shoulder badge glyphs simplified; facial likeness not certified.",
+          "Native alpha halos retained without retouching."
+        ]
+      },
+      "distributionBuild": {
+        "state": "NOT_RUN_BY_CHILD",
+        "reason": "Root owns shared gates and package/build; exact two-path admission supplied as a work patch only."
+      },
+      "sourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "b21ccb02a4e42c8143acabd8f5f047411a6b5eaca9e5e58119a980b7c565303d",
+        "modules/alien-earth/v12/tests/raster-v12.test.mjs": "b2609f44372b9bc516b734bbde40f84b174b5dedcb4fca9b4f5f8a4ffb849a5d"
+      }
     }
   },
   "history": [
@@ -1879,10 +2072,17 @@
       "newImages": 3,
       "historicalEvidenceTransferred": false,
       "scope": "Yutani, Zaveri and Rahim catalogue-only adapted references; R63 field task remains its native console."
+    },
+    {
+      "phase": "before-pass5-clem-teng",
+      "completedImages": 27,
+      "generatedBytesTotal": 41512217,
+      "sourceBaseCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+      "earlierVerificationPreserved": true
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "Current27-image native catalogue:7 scoped checks passed with a real profile reload; no current full campaign, host roundtrip or file:// portable closure. Historical receipts keep their source scope.",
+  "finalBrowserValidationScope": "Current29-image source module catalogue:7 scoped checks passed with a real profile reload; no current derivative/global build, full campaign, host roundtrip or file:// portable closure. Historical receipts keep their source scope.",
   "runtimeUnchangedSinceValidatedCommit": false,
-  "continuationBaseCommit": "cea3d4ba0c284923d89f3f35d504f96e38c1506f"
+  "continuationBaseCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6"
 }

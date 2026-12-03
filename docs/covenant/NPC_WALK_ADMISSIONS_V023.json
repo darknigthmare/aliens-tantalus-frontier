@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "release": "0.23.0",
+  "sourceManifest": "assets/openai/sprites/alien-covenant-v023/manifest.json",
+  "sourceManifestSha256": "3a3208bf8e62121ecd6de9d2dc578eb37ab704ccc9f1897d613f5c62717fe3cf",
+  "nativeSimulationUnchanged": true,
+  "exact": false,
+  "verified1to1": false,
+  "newOriginalPngs": 8,
+  "consumer": {
+    "id": "tennessee-eva",
+    "room": "sailaccess",
+    "role": "tennessee-eva",
+    "profile": "tennessee-eva",
+    "speed": 22,
+    "route": [
+      {
+        "x": 1160,
+        "z": 0.5
+      },
+      {
+        "x": 1230,
+        "z": 0.5
+      }
+    ],
+    "untilVisited": "landing"
+  },
+  "cycle": {
+    "id": "tennessee-eva-walk",
+    "kind": "human",
+    "key": "tennessee-eva",
+    "state": "walk",
+    "consumer": "npc",
+    "actors": [
+      "tennessee-eva"
+    ],
+    "angularFrequency": 2.1,
+    "frames": [
+      "tennessee-eva-walk-01",
+      "tennessee-eva-walk-02",
+      "tennessee-eva-walk-03",
+      "tennessee-eva-walk-04",
+      "tennessee-eva-walk-05",
+      "tennessee-eva-walk-06",
+      "tennessee-eva-walk-07",
+      "tennessee-eva-walk-08"
+    ]
+  },
+  "nativeGuards": "Exact unarmed native actor/profile/room; real consecutive displacement, grounded, active presence. Native pause preserves phase; incompatible/falling state or failed phase uses native fallback.",
+  "poseReview": "Two contact, two compression, two passing and two toe-off illustrations inspected; three earlier candidates excluded. Mechanical gait and face are not certified1:1.",
+  "davidScope": "Historical incomplete five poses/refusal remain intact, zero promotion.",
+  "scalePolicy": "One fixed pixels-to-world scale across eight intact originals, max139gameunits matching the historical idle. Horizontal torso-band alpha centre avoids alternating-foot pivot jumps; vertical anchor is measured alpha bottom."
+}

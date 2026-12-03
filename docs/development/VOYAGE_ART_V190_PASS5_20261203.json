@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "baseCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+  "scope": "Partial artwork for the existing interstellar voyage cinematics, bible 13.8 / spec 015 T021. No new shot, event, trip rule, actor identity or piece of evidence.",
+  "status": "PARTIAL_ART_TARGETED_VALIDATION_PASS",
+  "approved1to1": 0,
+  "verified1to1": false,
+  "newOriginalProductionPngs": 1,
+  "newExactPngCopies": 0,
+  "reusedExistingPngsWithoutCopy": 1,
+  "imageGenCalls": 4,
+  "assets": [
+    {
+      "path": "assets/story/voyage-v190/cryopod-base.png",
+      "sha256": "d2a78694fd1b1b847373a6b9ad041c1352e23db3796cda2ad76569a2ba0adeea",
+      "bytes": 1129132,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alpha128Bbox": [
+        84,
+        208,
+        2092,
+        598
+      ]
+    },
+    {
+      "path": "assets/openai/ui/title/v79/orbitals/orbitals-01-tantalus-transport.png",
+      "sha256": "22fb27544fcbe3da7ea20755b8d9cc60a87187885b1b387027ce903e6a9586ef",
+      "bytes": 661590,
+      "width": 1600,
+      "height": 900,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alpha128Bbox": [
+        92,
+        219,
+        1503,
+        630
+      ]
+    },
+    {
+      "path": "assets/openai/hub/props/cryopod.png",
+      "sha256": "5792ee4f6296348e15e3870f6d3b61c210e3df7bb30d3519fb545393ba8aa6cb",
+      "bytes": 53492,
+      "width": 241,
+      "height": 131,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alpha128Bbox": [
+        10,
+        11,
+        230,
+        121
+      ]
+    },
+    {
+      "path": "assets/openai/hub/rooms/command-cryo.png",
+      "sha256": "a0fa2e8f553cf114bffc249cae8b701699c7af3551800c46d43f96c155d50f0b",
+      "bytes": 2097334,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alphaRange": null,
+      "alpha128Bbox": null
+    }
+  ],
+  "rejectedCandidates": [
+    {
+      "id": "candidate-01",
+      "sha256": "d040b3be3a23776e1ff4e070463cb5d662132de3d1c82649062bb2b1326aa8ca",
+      "bytes": 847359,
+      "alpha128Bbox": [
+        98,
+        271,
+        2061,
+        525
+      ],
+      "reason": "Too thin: the aspect-preserving render left the feet above the original lower-body floor.",
+      "production": false
+    },
+    {
+      "id": "candidate-02",
+      "sha256": "a3c2b6b486ca4fd754bb9d704785a4e932b37734ddcd30f5f652b2ad245a6905",
+      "bytes": 1712486,
+      "alpha128Bbox": [
+        79,
+        119,
+        2101,
+        620
+      ],
+      "reason": "Too deep: fitting the native height would move both deck ends too far inward.",
+      "production": false
+    },
+    {
+      "id": "candidate-03",
+      "sha256": "c3513e5fd2a873f1d73186836214208af0c80c2fa01425c88c1c864d3536310a",
+      "bytes": 1029963,
+      "alpha128Bbox": [
+        86,
+        209,
+        2089,
+        545
+      ],
+      "reason": "Still too thin for simultaneous deck/floor alignment.",
+      "production": false
+    }
+  ],
+  "bindings": [
+    {
+      "scene": "departure",
+      "slot": "voyage-cin-departure",
+      "source": "assets/openai/ui/title/v79/orbitals/orbitals-01-tantalus-transport.png",
+      "role": "Ship only, mirrored from the exact left-facing original; native trajectory, planet, stars and drive plume retained."
+    },
+    {
+      "scene": "crossing",
+      "slot": "voyage-cin-crossing",
+      "source": "assets/openai/ui/title/v79/orbitals/orbitals-01-tantalus-transport.png",
+      "role": "Ship only; native streaks, day counter and trip captions retained."
+    },
+    {
+      "scene": "hypersleep",
+      "slot": "voyage-cin-hypersleep",
+      "source": "assets/story/voyage-v190/cryopod-base.png",
+      "role": "Lower capsule body only; native sleeper, glass canopy and its hinge, glow, frost and alarm remain."
+    },
+    {
+      "scene": "wake",
+      "slot": "voyage-cin-wake",
+      "source": "assets/story/voyage-v190/cryopod-base.png",
+      "role": "Lower capsule body only; native sleeper, glass canopy and its hinge, glow, frost and alarm remain."
+    },
+    {
+      "scene": "alarm-wake",
+      "slot": "voyage-cin-alarm-wake",
+      "source": "assets/story/voyage-v190/cryopod-base.png",
+      "role": "Lower capsule body only; native sleeper, glass canopy and its hinge, glow, frost and alarm remain."
+    }
+  ],
+  "nativeGeometry": {
+    "canvas": [
+      1280,
+      720
+    ],
+    "podLowerBody": [
+      768,
+      149.04
+    ],
+    "finalVisibleCrop": [
+      84,
+      208,
+      2008,
+      390
+    ],
+    "finalCropRatio": 5.148717948717949,
+    "nativeRatio": 5.152979066022545,
+    "renderedWidth": 767.3649230769231,
+    "horizontalInsetEachSide": 0.31753846153844734,
+    "upperDeckAndFeetYUnchanged": true,
+    "nonUniformImageScaling": false
+  },
+  "sourceReferences": [
+    {
+      "path": "assets/openai/ui/title/v79/orbitals/orbitals-01-tantalus-transport.png",
+      "scope": "Existing original Tantalus transport project art, inspected before reuse; no film or photographic claim."
+    },
+    {
+      "path": "assets/openai/hub/props/cryopod.png",
+      "scope": "Existing original project cryopod inspected for material, lower-housing structure and amber hardware."
+    },
+    {
+      "path": "src/voyage-cinematics-v188.js",
+      "scope": "Authoritative native shot definitions and geometry, six stable IDs."
+    },
+    {
+      "path": "specs/015-voyage-interstellaire/tasks.md",
+      "scope": "T021 explicitly tracks missing voyage art; the complete art task remains open."
+    }
+  ],
+  "implementation": {
+    "module": "src/voyage-art-v190.js",
+    "phaseLazyLoad": true,
+    "eagerCryoRoomUnchanged": true,
+    "decodeHandlersInstalled": 0,
+    "renderTimersInstalled": 0,
+    "failedSourcesRetryAtNewPlay": true,
+    "missingConstructorKeepsNativeFallback": true,
+    "wrongDimensionsKeepNativeFallback": true
+  },
+  "limits": [
+    "Project adaptation, no canonical 1:1 certification or human approval.",
+    "The capsule base is newly designed from the project prop, not a reconstruction of a film cryopod.",
+    "The sleeper, glass hood, frost, planet discs, stars/streaks, drive plume and counters remain native Canvas.",
+    "The first pods-walk scene still uses the existing cryo background and native crew silhouettes.",
+    "All six shot IDs, durations 34/8/10 s and the voyage data contract are preserved; the larger T021 art task stays partial."
+  ],
+  "validation": {
+    "newNodeTests": 7,
+    "existingVoyageDomainTests": 29,
+    "acceptedNativeReceipt": {
+      "name": "native-final-accepted/report.json",
+      "sha256": "7b273b066a0259a81529a27334c002e2f93ce9ad188ba23a9767c2022b2a7b79",
+      "location": "Local work evidence outside the repository and public distribution",
+      "checksPassed": 163,
+      "checksFailed": 0,
+      "captures": 16,
+      "rendererComparisons": 144,
+      "playerLifecycleChecks": 4,
+      "nativeJourneyChecks": 12,
+      "finalIntegrityChecks": 3,
+      "pageErrors": 0,
+      "requestFailures": 0,
+      "httpErrors": 0,
+      "sourceFilesPinnedBeforeAndAfter": 7,
+      "sourcePinsStable": true,
+      "baselineSha256": "df49634fd584c2ad1051c9f360d084f03c04b517ad520014bb20fc1aa7813e8d",
+      "browser": "154.0.8037.57"
+    },
+    "fixtureScope": "Declared fixed-time renderer comparisons against the exact old voyage source; no live actor or clock injection.",
+    "nativeScope": "Disclosed profile with an actually preconfirmed route from Cocyte to Nacre-7, starts near the cryo pod. Real D/E/Space/Escape/menu/reload on desktop and 390 px touch viewport; no new journey outcome is assigned by the driver.",
+    "visualInspection": {
+      "captures": [
+        "desktop-hypersleep-native.png",
+        "mobile-wake-native.png"
+      ],
+      "result": "Accepted chassis deck/floor alignment and native canopy/sleeper preservation on desktop and mobile. No human or canonical 1:1 approval is implied."
+    }
+  },
+  "generation": {
+    "tool": "ImageGen",
+    "acceptedCandidate": "candidate-04",
+    "referenceCandidateSha256": "c3513e5fd2a873f1d73186836214208af0c80c2fa01425c88c1c864d3536310a",
+    "acceptedInstructionSpacingNormalized": "Make one small precise geometry revision to this transparent side-view capsule chassis. KEEP the same overall width, horizontal orientation, metal style, top flat deck, endcaps and two feet. The visible object currently spans about 2003 pixels wide and 336 pixels high. It needs to span about 2003 pixels wide and 396 pixels high: add ONLY about 60 pixels of lower machine-housing depth (roughly 18 percent of its current total height), without making it wider. Add one shallow horizontal band of mechanical housing below the existing central lower beam, above the feet; lower both feet by that same small amount. Preserve the feet size, the top deck and all upper details. This is a MODEST depth increase, not doubling the height. The final visible silhouette ratio should be approximately 5.05 times wider than tall. Keep the existing wide 3:1 transparent canvas with the whole revised object centred and all feet fully inside transparent padding. Absolutely no person, glass, canopy, lid, headboard or object above the flat top deck. No text, logo, background, floor or shadow plane. Crisp painted 2D orthographic side elevation, no perspective; everything outside the chassis is transparent alpha.",
+    "productionBytes": "Exact original PNG bytes; no resize, recolour, alpha editing or re-encoding.",
+    "geometryMeasurement": "Read-only alpha-128 bounds; crop is applied solely by the Canvas renderer.",
+    "rejectedCandidatesDistribution": "The first three candidates remain outside the repository and distribution."
+  }
+}

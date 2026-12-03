@@ -79,3 +79,11 @@ Le PNG Morrow existant fournit uniquement le style de rendu. Bas des vêtements,
 La page FX nomme explicitement Rahim ; la légende Zaveri utilise la transcription « Zaverni ». Le rôle et l’identifiant historiques restent Zaveri/`zaveri`, sans nouveau personnage. Les photographies ne sont pas redistribuées. Morrow sert uniquement au style de dessin et au cadrage, jamais à l’identité ou au costume.
 
 Les trois sources s’arrêtent avant les pieds. Les bas de vêtements, chaussures, sens opposés, poses de repos et détails masqués restent adaptés ; la ceinture/les étuis de Zaveri et les insignes de Rahim sont simplifiés. Le chalumeau de la source Zaveri est absent de la pose sans outil. Les visages et la typographie du nom de Rahim ne sont pas certifiés 1:1. Les originaux RGBA sont copiés intacts avec leur faible halo d’alpha.
+
+
+## Cinquième passe — références FX de Clem et Teng
+
+- Clem : [galerie FX de l’épisode 5](https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one), photo nommant Morrow et Clem ; le badge MORROW identifie le personnage de gauche, Clem est à droite. Fichier de travail `fx-e05-morrow-clem.jpg`, SHA-256 `0cd74aea578ff901cef8e23d2bac7b2f60d042529d30d9392fef4d22f5a367d3`. Visage, chemise grège retroussée, gilet olive et une partie du pantalon sont visibles.
+- Teng : [même galerie FX](https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one), Mr Teng à gauche face à Morrow. Fichier de travail `fx-e05-teng-morrow.png` (octets JPEG natifs), SHA-256 `e7d9c8318836d714db24fb07df2fc2824e63956b5286e062582e966cfc52e2a5`. Crâne chauve, col brun et veste marine partielle sont visibles.
+
+Les fichiers source 3000×2000 sont conservés intacts en travail, hors distribution. Morrow raster sert seulement de style, pas de preuve des costumes. Aucune vue complète du bas, du dos ou du profil opposé n’est acquise. Le devant et les poches de Teng, les jambes et chaussures des deux personnages sont adaptés ; les écussons et visages ne sont pas certifiés 1:1. L’image de groupe séparée Malachite/Chibuzo/Shmuel n’est pas utilisée pour attribuer un costume individuel à Clem ou Teng.

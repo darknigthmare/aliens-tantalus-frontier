@@ -22,6 +22,8 @@ import { PUBLIC_COSTUME_ASSET_PATHS_V180, publicCostumePathAdmissionV180 } from 
 import { PUBLIC_COSTUME_ASSET_PATHS_V181, publicCostumePathAdmissionV181 } from './public-costume-admissions-v181.mjs';
 import { PUBLIC_COSTUME_ASSET_PATHS_V182, publicCostumePathAdmissionV182 } from './public-costume-admissions-v182.mjs';
 import { PUBLIC_COSTUME_ASSET_PATHS_V183, publicCostumePathAdmissionV183 } from './public-costume-admissions-v183.mjs';
+import { PUBLIC_COSTUME_ASSET_PATHS_V184, publicCostumePathAdmissionV184 } from './public-costume-admissions-v184.mjs';
+import { publicVoyageArtPathAdmissionV190 } from './public-voyage-art-v190.mjs';
 import { publicStoryDossierArtPathAdmissionV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189 } from './public-story-dossier-art-v189.mjs';
 import { relative } from 'node:path';
@@ -44,6 +46,10 @@ const costumeDirectoriesV182 = new Set(PUBLIC_COSTUME_ASSET_PATHS_V182.flatMap(p
   return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('/'));
 }));
 const costumeDirectoriesV183 = new Set(PUBLIC_COSTUME_ASSET_PATHS_V183.flatMap(path => {
+  const parts = path.split('/');
+  return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('/'));
+}));
+const costumeDirectoriesV184 = new Set(PUBLIC_COSTUME_ASSET_PATHS_V184.flatMap(path => {
   const parts = path.split('/');
   return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('/'));
 }));
@@ -329,6 +335,10 @@ export function createBuildAssetFilter(projectRoot, {
     if (dossierArtAdmissionV188 !== null) return dossierArtAdmissionV188;
     const costumeAdmissionV183 = publicCostumePathAdmissionV183(sourcePath, { directory: costumeDirectoriesV183.has(sourcePath) });
     if (costumeAdmissionV183 !== null) return costumeAdmissionV183;
+    const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(sourcePath, { directory: sourcePath === 'assets/story/voyage-v190' });
+    if (voyageArtAdmissionV190 !== null) return voyageArtAdmissionV190;
+    const costumeAdmissionV184 = publicCostumePathAdmissionV184(sourcePath, { directory: costumeDirectoriesV184.has(sourcePath) });
+    if (costumeAdmissionV184 !== null) return costumeAdmissionV184;
     const costumeAdmissionV182 = publicCostumePathAdmissionV182(sourcePath, { directory: costumeDirectoriesV182.has(sourcePath) });
     if (costumeAdmissionV182 !== null) return costumeAdmissionV182;
     const costumeAdmissionV181 = publicCostumePathAdmissionV181(sourcePath, { directory: costumeDirectoriesV181.has(sourcePath) });

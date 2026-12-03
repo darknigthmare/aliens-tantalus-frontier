@@ -1,0 +1,326 @@
+{
+  "schema": 184,
+  "baseCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+  "scope": "Two existing missing costume identities; original generated clothing adaptations on the existing Echo9 operator.",
+  "outfits": [
+    {
+      "id": "outfit-nostromo-dallas-compression-v184",
+      "costumeId": "franchise-nostromo-dallas-compression",
+      "slug": "nostromo-dallas-compression",
+      "name": "Compression Nostromo · adaptation Dallas",
+      "label": "Compression Nostromo · adaptation Dallas",
+      "sourceWork": "Alien (1979)",
+      "sourceCharacter": "Dallas · modèle sous licence NECA",
+      "description": "Combinaison rose mauve matelassée, plastron vert bronze vieilli, filets écrus et grèves claires ; casque et pack cosmétiques amovibles, adaptés sur votre opérateur.",
+      "collection": "franchise-modular-v184",
+      "provenance": "licensed-model-photograph-adaptation",
+      "references": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-alien-series-4-action-figures"
+      ],
+      "limits": [
+        "Référence : photographies officielles du modèle NECA sous licence ; aucun costume de tournage Dallas inspecté.",
+        "Casque sans verre rempli, pack et boîtiers vestimentaires purement cosmétiques ; aucun pistolet, outil, lampe ou protection fonctionnelle ajouté.",
+        "Petits motifs, sangles, plaques neutres, tuyaux et vues opposées adaptés ; fidélité exacte non certifiée."
+      ],
+      "exact": false,
+      "cosmeticOnly": true,
+      "runtimeMode": "separated-echo9-parts",
+      "slots": {
+        "helmet": "helmet-nostromo-dallas-compression-v184",
+        "mask": null,
+        "torso": "torso-nostromo-dallas-compression-v184",
+        "arms": "arms-nostromo-dallas-compression-v184",
+        "legs": "legs-nostromo-dallas-compression-v184",
+        "back": "back-nostromo-dallas-compression-v184"
+      }
+    },
+    {
+      "id": "outfit-nostromo-ripley-compression-v184",
+      "costumeId": "franchise-nostromo-ripley-compression",
+      "slug": "nostromo-ripley-compression",
+      "name": "Compression Nostromo · adaptation Ripley",
+      "label": "Compression Nostromo · adaptation Ripley",
+      "sourceWork": "Alien (1979)",
+      "sourceCharacter": "Ripley · modèle blanc sous licence NECA",
+      "description": "Combinaison de compression blanc gris à plastron lamellaire, filets et grèves verticales ; casque et pack cosmétiques amovibles, adaptés sur votre opérateur.",
+      "collection": "franchise-modular-v184",
+      "provenance": "licensed-model-photograph-adaptation",
+      "references": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-alien-series-4-action-figures"
+      ],
+      "limits": [
+        "Variante blanche du modèle NECA sous licence, explicitement distincte du vêtement fin de secours du Narcissus ; aucune fusion de références.",
+        "Casque sans verre rempli et pack sont des pièces cosmétiques ; ni harpon, chat, lampe ni protection fonctionnelle ajoutés.",
+        "Détails de dos partiellement documentés, pack et vue opposée adaptés ; fidélité exacte non certifiée."
+      ],
+      "exact": false,
+      "cosmeticOnly": true,
+      "runtimeMode": "separated-echo9-parts",
+      "slots": {
+        "helmet": "helmet-nostromo-ripley-compression-v184",
+        "mask": null,
+        "torso": "torso-nostromo-ripley-compression-v184",
+        "arms": "arms-nostromo-ripley-compression-v184",
+        "legs": "legs-nostromo-ripley-compression-v184",
+        "back": "back-nostromo-ripley-compression-v184"
+      }
+    }
+  ],
+  "sourceReference": {
+    "page": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-alien-series-4-action-figures",
+    "nature": "Official licensed NECA product photographs, not film-production costume photos or screen-use proof",
+    "identityEvidence": [
+      "Manufacturer page explicitly names Dallas in Nostromo Compression Suit and Ripley in Compression Suit",
+      "Actual white Ripley figure packaging photographed in page reads RIPLEY (COMPRESSION SUIT)",
+      "Actual pink/green Dallas figure front chest carries DALLAS nameplate",
+      "No filename-only identification used"
+    ],
+    "usedPhotographs": [
+      {
+        "file": "1300x-Dallas.jpg",
+        "page": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-alien-series-4-action-figures",
+        "sha256": "165907de2fe37da8fdc2aea874a5b89ba7c3ef7c71e6304b4d3fabddabf43849",
+        "visuallyInspected": true
+      },
+      {
+        "file": "1300x-Dallas1.jpg",
+        "page": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-alien-series-4-action-figures",
+        "sha256": "dff636ca6550afcf993b91fc09b988a77f1f2a27f61805d2cb7873d1500634f6",
+        "visuallyInspected": true
+      },
+      {
+        "file": "1300x-Dallas5.jpg",
+        "page": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-alien-series-4-action-figures",
+        "sha256": "fb4ea928f8ffca1e25b3a5f1328623b7f262814b66fecbae11e47b0df7f4820f",
+        "visuallyInspected": true
+      },
+      {
+        "file": "1300x-Ripley_Spacesuitsuit.jpg",
+        "page": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-alien-series-4-action-figures",
+        "sha256": "00989b50047e9b552ab6f3e897631bad20e90a19d92f33015a2098654d056759",
+        "visuallyInspected": true
+      },
+      {
+        "file": "1300x-Ripley9.jpg",
+        "page": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-alien-series-4-action-figures",
+        "sha256": "72efb40bd13cef800bb5d84c2d922a4c8ab152246b4e2fc4a66cd08623b6d0f7",
+        "visuallyInspected": true
+      },
+      {
+        "file": "1300x-Ripley10.jpg",
+        "page": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-alien-series-4-action-figures",
+        "sha256": "733f931003796f68f85447f79ea32ab07f59d7ed16f8396ae3caa8a5b708a834",
+        "visuallyInspected": true
+      },
+      {
+        "file": "1300x-Ripley16.jpg",
+        "page": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-alien-series-4-action-figures",
+        "sha256": "c4066cf2d91b1416a694b6766e32ecbe2ce29168e92b5f283bf95d352ddd509e",
+        "visuallyInspected": true
+      }
+    ],
+    "disambiguation": "Dallas and Ripley are both explicitly named by the manufacturer. No Kane identity added. The white licensed Ripley model is not silently combined with the thin Narcissus emergency production garment."
+  },
+  "generation": {
+    "tool": "image_gen",
+    "calls": 5,
+    "retainedAtlases": 4,
+    "pixelEditsAfterFinalImageGeneration": false,
+    "rejectedCandidate": "First Ripley lower-body atlas put ribbed shin guards on some thigh pieces and missed them on some shin pieces. A final image_gen edit corrected all four thighs and all four shins before admission. No local PNG edit was applied.",
+    "details": [
+      "Upper native atlases retain isolated torso shells, arm segments and hands plus two opposing hollow helmets and one independent pack.",
+      "Lower native atlases contain separated pelvises, thigh/shin components and opposite-facing boot cutouts.",
+      "Measured alpha bounds and source landmarks are transferred onto the existing rig; boots retain real opaque sole contacts."
+    ]
+  },
+  "assets": [
+    {
+      "id": "player.echo9.costume-parts-v184.nostromo-dallas-compression.upper",
+      "kind": "costume-upper-parts",
+      "rigType": "echo9",
+      "imageKey": "playerCostumePartsV184:nostromo-dallas-compression:upper",
+      "path": "/assets/openai/sprites/player/costume-parts-v184/nostromo-dallas-compression/upper.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "6f97d44b5104cb493baa100e315854d0367c102e4424b699cca984f6053f8d7e",
+      "sourceFacing": 1,
+      "exact": false,
+      "visualStatus": "adapted-separated-outfit-parts",
+      "provenance": "imagegen-adaptation-of-documented-costume-reference",
+      "pixelEditsAfterGeneration": false,
+      "bytes": 2204829
+    },
+    {
+      "id": "player.echo9.costume-parts-v184.nostromo-dallas-compression.legs",
+      "kind": "costume-legs-parts",
+      "rigType": "echo9",
+      "imageKey": "playerCostumePartsV184:nostromo-dallas-compression:legs",
+      "path": "/assets/openai/sprites/player/costume-parts-v184/nostromo-dallas-compression/legs.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "2537003595d326484f4d77529f4bde26445930dbd6a7db383565cd7da5181981",
+      "sourceFacing": 1,
+      "exact": false,
+      "visualStatus": "adapted-separated-outfit-parts",
+      "provenance": "imagegen-adaptation-of-documented-costume-reference",
+      "pixelEditsAfterGeneration": false,
+      "bytes": 1731579
+    },
+    {
+      "id": "player.echo9.costume-parts-v184.nostromo-ripley-compression.upper",
+      "kind": "costume-upper-parts",
+      "rigType": "echo9",
+      "imageKey": "playerCostumePartsV184:nostromo-ripley-compression:upper",
+      "path": "/assets/openai/sprites/player/costume-parts-v184/nostromo-ripley-compression/upper.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "fae1a162e380c1fb94759e236fa46ab84e3bc421b2d91a762dd7c6ca0f8244b9",
+      "sourceFacing": 1,
+      "exact": false,
+      "visualStatus": "adapted-separated-outfit-parts",
+      "provenance": "imagegen-adaptation-of-documented-costume-reference",
+      "pixelEditsAfterGeneration": false,
+      "bytes": 2127817
+    },
+    {
+      "id": "player.echo9.costume-parts-v184.nostromo-ripley-compression.legs",
+      "kind": "costume-legs-parts",
+      "rigType": "echo9",
+      "imageKey": "playerCostumePartsV184:nostromo-ripley-compression:legs",
+      "path": "/assets/openai/sprites/player/costume-parts-v184/nostromo-ripley-compression/legs.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d55b5557476ceacf0c631162bc9bcc75ed6f345e8928ebb7d4746079ee4d7266",
+      "sourceFacing": 1,
+      "exact": false,
+      "visualStatus": "adapted-separated-outfit-parts",
+      "provenance": "imagegen-adaptation-of-documented-costume-reference",
+      "pixelEditsAfterGeneration": false,
+      "bytes": 1657995
+    }
+  ],
+  "technical": {
+    "rig": "Existing Echo9 2D modular rig with existing mission/hub/preview renderers",
+    "slots": "helmet, mask, torso, arms, legs, back; mask remains null. Helmet and pack are removable cosmetic items, not functional equipment.",
+    "newCosmeticItems": 10,
+    "collisionGameplayChanges": false,
+    "identityChanges": false,
+    "weaponIssuance": false,
+    "resourceChanges": false,
+    "canonical1to1Certifications": 0,
+    "measurements": {
+      "nostromo-dallas-compression": {
+        "torsoApertures": {
+          "upright": {
+            "neckPixels": 814,
+            "armPixels": 4133,
+            "maxAlpha": 16
+          },
+          "forward": {
+            "neckPixels": 1106,
+            "armPixels": 3693,
+            "maxAlpha": 16
+          },
+          "compact": {
+            "neckPixels": 2144,
+            "armPixels": 3497,
+            "maxAlpha": 16
+          }
+        },
+        "helmetFaceApertures": {
+          "right": {
+            "facePixels": 10991,
+            "maxAlpha": 16
+          },
+          "left": {
+            "facePixels": 11335,
+            "maxAlpha": 16
+          }
+        }
+      },
+      "nostromo-ripley-compression": {
+        "torsoApertures": {
+          "upright": {
+            "neckPixels": 681,
+            "armPixels": 4256,
+            "maxAlpha": 16
+          },
+          "forward": {
+            "neckPixels": 242,
+            "armPixels": 3877,
+            "maxAlpha": 16
+          },
+          "compact": {
+            "neckPixels": 1935,
+            "armPixels": 2827,
+            "maxAlpha": 16
+          }
+        },
+        "helmetFaceApertures": {
+          "right": {
+            "facePixels": 11756,
+            "maxAlpha": 16
+          },
+          "left": {
+            "facePixels": 11704,
+            "maxAlpha": 16
+          }
+        }
+      }
+    }
+  },
+  "limits": [
+    "Licensed manufacturer models are not inspected screen-used costume evidence.",
+    "Generated ornament, lace scale, piping, seams, plaques and asymmetries remain adapted; exact:false for both outfits and every generated atlas.",
+    "Transparent helmet face apertures substitute for filled reflective dome glass so the existing operator remains visible. This is a technical adaptation, not a reconstruction of transparent glass.",
+    "Backpack details and the opposite view use limited manufacturer angles and a mirrored pack attachment; their exact asymmetry is not established.",
+    "Three torso families are selected by existing runtime pose rules and reflected for the opposite facing; no new actor identity or anatomy is synthesized."
+  ],
+  "verification": {
+    "commands": [
+      "node --test scripts/verify-costume-parts-v184.mjs",
+      "python3 -B scripts/qa-costume-parts-v184.py --base <source-server> --output <outside-repository-output>"
+    ],
+    "technicalChecks": "Six dedicated Node tests passed. Native and cold-load observations cover only these two adaptations; no historical receipt is transferred.",
+    "publicRelease": "Source provenance only. Public admission/cache/build and final frozen-release QA are owned by release verification.",
+    "native": {
+      "mode": "current-working-tree-source-dev-server",
+      "checks": 28,
+      "captures": 202,
+      "stableFiles": 104,
+      "sourceAndDistributionUnchanged": true,
+      "chromium": "154.0.8037.57",
+      "limitations": "Automated current-source Chromium observations on declared Forge floors; separate from final frozen-build QA and human/canonical approval."
+    },
+    "coldReload": {
+      "checks": 6,
+      "status": "passed",
+      "sourceAndDistributionUnchanged": true,
+      "method": "Native wardrobe selection, real page reload, cache-disabled hub and fresh mission without reopening wardrobe or armory."
+    },
+    "combinedNode": {
+      "suites": 6,
+      "tests": 82,
+      "passed": 82,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        "scripts/verify-costume-parts-v184.mjs",
+        "scripts/verify-player-body-alignment-v142.mjs",
+        "scripts/verify-player-climb-contacts-v139.mjs",
+        "scripts/verify-player-modular-rig-v126.mjs",
+        "scripts/verify-costume-atlases-v165.mjs",
+        "scripts/verify-player-appearance-v126.mjs"
+      ]
+    },
+    "historicalNativePngsUnchanged": 16
+  }
+}

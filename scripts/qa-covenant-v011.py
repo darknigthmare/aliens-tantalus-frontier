@@ -440,10 +440,10 @@ def main():
                   and all(len(cycle["frames"]) == 8 and cycle["rooms"] for cycle in player_cycles),
                   [{"id": cycle["id"], "key": cycle.get("key"), "rooms": cycle.get("rooms")} for cycle in player_cycles])
             npc_cycles = [cycle for cycle in walk_cycles if cycle.get("consumer") == "npc"]
-            check("NPC cycles are restricted to the six existing unarmed presences",
-                  len(npc_cycles) == 6 and {row["id"] for row in npc_cycles} == {"walter-walk", "upworth-walk", "ricks-walk", "oram-walk", "faris-walk", "karine-walk"}
-                  and all(row["actors"] == [{"walter": "walter-cryo", "upworth": "upworth-comms", "ricks": "ricks-bridge", "oram": "oram-bridge", "faris": "faris-cockpit", "karine": "karine-hold"}[row["key"]]]
-                          and row["rooms"] == [{"walter": "cryo", "upworth": "comms", "ricks": "bridge", "oram": "bridge", "faris": "landercockpit", "karine": "landerhold"}[row["key"]]] for row in npc_cycles), npc_cycles)
+            check("NPC cycles are restricted to the seven existing unarmed presences",
+                  len(npc_cycles) == 7 and {row["id"] for row in npc_cycles} == {"walter-walk", "upworth-walk", "ricks-walk", "oram-walk", "faris-walk", "karine-walk", "tennessee-eva-walk"}
+                  and all(row["actors"] == [{"walter": "walter-cryo", "upworth": "upworth-comms", "ricks": "ricks-bridge", "oram": "oram-bridge", "faris": "faris-cockpit", "karine": "karine-hold", "tennessee-eva": "tennessee-eva"}[row["key"]]]
+                          and row["rooms"] == [{"walter": "cryo", "upworth": "comms", "ricks": "bridge", "oram": "bridge", "faris": "landercockpit", "karine": "landerhold", "tennessee-eva": "sailaccess"}[row["key"]]] for row in npc_cycles), npc_cycles)
             observe_native_npc(page, next(row for row in npc_cycles if row["key"] == "walter"))
             opening_cycle = next(cycle for cycle in walk_cycles if cycle["key"] == "daniels-work")
             if walk_cycles:

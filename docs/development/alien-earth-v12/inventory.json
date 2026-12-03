@@ -16,7 +16,7 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 27
+    "generatedImages": 29
   },
   "chapters": [
     {
@@ -10740,10 +10740,11 @@
       "note": "Équipage du Maginot ; profil visuel provisoire, variantes à compléter.",
       "source": "EP05_SPACES",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "clem-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "observedAppearancePass5FX": "Photo FX épisode5 : cheveux sombres séparés, chemise grège à manches retroussées et gilet olive à poches ; écussons simplifiés."
     },
     {
       "id": "petrovich",
@@ -10774,10 +10775,11 @@
       "note": "Équipage du Maginot ; profil visuel provisoire.",
       "source": "EP05_SPACES",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "teng-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "observedAppearancePass5FX": "Photo FX épisode5 : crâne chauve, veste marine à col brun et sous-col clair ; coupe frontale et poches adaptées."
     },
     {
       "id": "sullivan",
@@ -12609,6 +12611,74 @@
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
       "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "clem-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/clem-idle.png",
+      "bytes": 1681135,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "ec2b32f29fa605bd3725f3f4acc285d7820c9b503a0a0475c911b8c414ceadd6",
+      "gitBlobSha": "b80306fdaa55a4746d8a74ed3f0a0c01fe2311b2",
+      "label": "Clem — gilet olive du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass5-clem"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        278,
+        20,
+        457,
+        1508
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Seated photograph documents face, shirt, vest and partial trousers only. Standing pose, full lower legs, footwear, rear/reverse side and unreadable patch glyphs are adaptations; facial likeness is not certified.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "teng-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/teng-idle.png",
+      "bytes": 1420548,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "388e2ef0222e863adc3532f49699987366417855b30b35bc590674986be29203",
+      "gitBlobSha": "de382cc0cb42b0ef8824a2b175e222847f5f2718",
+      "label": "Teng — veste marine à col brun",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass5-teng"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        256,
+        17,
+        451,
+        1509
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Photograph documents bald head, brown collar and partial navy jacket only. Standing frontal construction, pocket layout, cuffs, waistband, trousers, footwear and rear/reverse side are adaptations; facial likeness and insignia are not certified.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -12964,9 +13034,7 @@
       "chibuzo",
       "shmuel",
       "malachite",
-      "clem",
       "petrovich",
-      "teng",
       "sullivan"
     ],
     "creatureProfilesWithoutNewPNG": [
@@ -12993,7 +13061,9 @@
       "atom-idle",
       "yutani-idle",
       "zaveri-idle",
-      "rahim-idle"
+      "rahim-idle",
+      "clem-idle",
+      "teng-idle"
     ],
     "roomMetricBlueprints": "not obtained",
     "completeRoomRasterBackgrounds": 0,

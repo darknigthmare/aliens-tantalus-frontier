@@ -35,6 +35,6 @@ test('new native PNG bytes, dimensions and all170 predecessor records remain exa
  for(const p of manifests.at(-1).baseManifests)assert.equal(hash(await readFile(new URL('../'+p.path,import.meta.url))),p.sha256);
 });
 test('canonical derivative installs V127 after V124–V126 and keeps native simulation registry unchanged',async()=>{
- const r=await renderAliens1986RasterV116({root}),registry=parseAliens1986RegistryV116(r.html).registry;assert.equal(r.assetRevision,127);assert.equal(r.presentationExtensionRevision,127);assert.equal(r.assets.length,172);assert.ok(registry['preview/renderer.mjs'].source.indexOf('installRasterDefeatsV127(Renderer,')>registry['preview/renderer.mjs'].source.indexOf('installRasterCostumesV126(Renderer)'));
+ const r=await renderAliens1986RasterV116({root}),registry=parseAliens1986RegistryV116(r.html).registry;assert.equal(r.assetRevision,127);assert.ok(r.presentationExtensionRevision>=127,'Defeat hooks must remain available in the canonical presentation successor');assert.equal(r.assets.length,172);assert.ok(registry['preview/renderer.mjs'].source.indexOf('installRasterDefeatsV127(Renderer,')>registry['preview/renderer.mjs'].source.indexOf('installRasterCostumesV126(Renderer)'));
  const base=parseAliens1986RegistryV116(await readFile(new URL('../modules/aliens-1986/v114/JOUER_ALIENS_V114.html',import.meta.url),'utf8')).registry;for(const name of Object.keys(base).filter(n=>n.startsWith('src/')&&!n.includes('fidelity')))assert.deepEqual(registry[name],base[name],name);
 });

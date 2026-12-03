@@ -53,7 +53,7 @@ par le stand de tir. Les numéros 194–196
 | ID | Arme | Source citée | Documenté | Adapté [PROPOSÉ] | À définir |
 | --- | --- | --- | --- | --- | --- |
 | weapon-194-hicks-ithaca-37-shotgun | Hicks Ithaca 37 Shotgun | *Aliens* (1986) à l’écran ; identification de l’accessoire par l’IMFDB (https://www.imfdb.org/wiki/Aliens, https://www.imfdb.org/wiki/Ithaca_37_%22Stakeout%22) et le wiki AVP — sources **secondaires** | fusil à pompe, alimentation tube (mécanisme de l’arme réelle) | capacité 4, cadence 1,5/s, dégâts, rechargement 2,6 s | Stakeout d’usine ou modèle long recoupé (débattu) ; chambrage 12 ga [À VÉRIFIER] ; plaque native |
-| weapon-195-sevastopol-pump-shotgun | Sevastopol Pump Shotgun | Manuel officiel Feral d’*Alien: Isolation* (https://www.feralinteractive.com/en/manuals/alienisolation/latest/steam/ : « Select shotgun ») | la classe « Shotgun » | tube et pompe, capacité 4, cadence 1,3/s | désignation « Model 37 12 Gauge » (wiki secondaire) ; munition ; plaque |
+| weapon-195-sevastopol-pump-shotgun | Sevastopol Pump Shotgun | Manuel officiel Feral d’*Alien: Isolation* (https://www.feralinteractive.com/en/manuals/alienisolation/latest/steam/ : « Select shotgun ») ; [trois vues de production publiées par son créateur Jack Perry](https://sinhouse.artstation.com/projects/6l6XV?album_id=938880) | la classe « Shotgun » ; silhouette, carénage clair, zones noires et bandes rouges visibles sur les vues du créateur | tube et pompe, capacité 4, cadence 1,3/s | désignation « Model 37 12 Gauge » (wiki secondaire) ; munition ; plaque native toujours absente, production bloquée |
 | weapon-196-sevastopol-flamethrower | Sevastopol Flamethrower | Même manuel (« Select flamethrower ») | la classe « Flamethrower » | réservoir 80 unités, débit, dégâts | contenance réelle, apparence ; plaque |
 
 Les dossiers d’origine restent `RESEARCH_ONLY` dans l’index V171 ; la vue de
@@ -921,3 +921,28 @@ La QA complète prévue comporte 64 cellules de présentation, deux probes EMPTY
 verdict doit provenir des reçus du build final. Aucun délai, seuil, budget de
 munitions ou réglage d’arme n’a été augmenté pour cette correction. Aucune
 nouvelle image ou fidélité 1:1 n’est revendiquée.
+
+## Cinquième passe — référence acquise, production du sprite 195 bloquée
+
+Le fusil à pompe de Sevastopol conserve sa plaque Canvas provisoire. Trois
+vues publiées par **Jack Perry**, qui indique avoir conçu et modélisé ce
+shotgun pour *Alien: Isolation*, ont été récupérées et inspectées : un profil
+complet et deux vues de trois quarts. La [page du créateur](https://sinhouse.artstation.com/projects/6l6XV?album_id=938880)
+documente le carénage gris clair, l’avant noir ajouré à deux bandes rouges
+usées, la pompe nervurée, la poignée arrière et la crosse avec renfort.
+Ces vues ne fournissent ni mesures physiques ni nouvel atlas d’actions ; elles
+ne justifient aucune équivalence à un Ithaca ou à un autre modèle du catalogue.
+
+**État : production bloquée.** L’outil de génération d’image a refusé la
+création du sprite ; aucun PNG n’a été produit et aucune nouvelle tentative
+ou substitution d’outil n’est effectuée. Aucun profil visuel vide, aucune
+admission ni modification du résolveur n’est ajouté. Les statistiques,
+états et rechargements restent inchangés. Le relevé de référence utilise la
+composition de production QZ18, trois tirs réels par cas, les quatre résultats
+de rechargement et une pause, annulation et reprise ; ses doubles de
+DOM/images/RAF sont déclarés dans le reçu de travail.
+
+Les 283 entrées conservent donc **178 plaques natives et 105 silhouettes
+Canvas provisoires**. L’entrée `weapon-195-sevastopol-pump-shotgun` reste
+ouverte et aucune fidélité 1:1 n’est certifiée. Les références et le reçu du
+refus sont conservés séparément dans les preuves de travail.

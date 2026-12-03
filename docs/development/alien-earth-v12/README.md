@@ -1,6 +1,6 @@
 # Alien: Earth — intégration et sprites V12
 
-Cette révision restaure le module V11 complet, raccorde son lancement depuis le Tantalus et conserve vingt-quatre PNG individuels. Le lot du 26 novembre avait ajouté sept images depuis le point de récupération initial PR78 ; le 2 décembre ajoute les attentes de Morrow, Sylvia et Boy. Les rapports QA distinguent les tests du module, les contrôles du fichier autonome et les allers-retours vers l’hôte, avec leurs fixtures et leurs limites.
+Cette révision restaure le module V11 complet, raccorde son lancement depuis le Tantalus et conserve vingt-neuf PNG individuels. Le lot du 26 novembre avait ajouté sept images depuis le point de récupération initial PR78 ; le 2 décembre ajoute les attentes de Morrow, Sylvia et Boy. Les rapports QA distinguent les tests du module, les contrôles du fichier autonome et les allers-retours vers l’hôte, avec leurs fixtures et leurs limites.
 
 ## Ressources et usages
 
@@ -47,7 +47,7 @@ Le rapport conserve les essais locaux qui avaient planté, ainsi que les trois m
 
 - [BIBLE.md](BIBLE.md) : 25 personnages, 70 salles, 49 types de props, 8 profils de créatures, armes, outils, véhicules, terrains et manquants connus.
 - [inventory.json](inventory.json) : inventaire structuré détaillé, portails et sources V11 conservées avec leur date d’origine.
-- [manifest.json](manifest.json) : 27 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
+- [manifest.json](manifest.json) : 29 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
 - [references.md](references.md) : provenance et limites des photographies, portraits et concepts.
 - [generation-ledger.json](generation-ledger.json) : prompts utilisés et deux corrections ciblées des nouveaux props.
 - [CONTINUATION.md](CONTINUATION.md) : reprise technique, historique de panne et vérifications.
@@ -134,3 +134,10 @@ Ces trois fichiers requièrent un aperçu catalogue et la tenue FX exacte du per
 ## Quatrième lot du 3 décembre — Yutani, Zaveri et Rahim
 
 Trois PNG natifs sans retouche sont raccordés au vrai catalogue. Total : **27 PNG, 18 humains, sept personnages sans PNG**. Portrait Yutani et photos FX de l’épisode 5 pour Zaveri/Rahim ; bas de tenue, parties masquées et vues opposées adaptés. L’alt FX « Zaverni » ne renomme pas l’ID `zaveri`. La tâche field R63 garde sa console de hauteur 85 ; aucun corps de monde ajouté. Les poses d’action et les images indisponibles gardent leur fallback. Voir `CONTINUATION.md` et les reçus courants du manifeste.
+
+
+## Cinquième lot — Clem et Teng
+
+Deux PNG natifs sans retouche rejoignent le catalogue : **29 PNG, 20 humains et cinq personnages sans PNG individuel**. Les clichés FX identifient les deux personnages et leurs hauts de tenue. Pose debout, jambes, chaussures, dos et sens opposés restent adaptés ; la coupe frontale et les poches de Teng sont également reconstituées. Aucun corps de monde ajouté, aucun remplacement des voix de console, aucune fidélité 1:1 acquise. Contrôles et limites dans `CONTINUATION.md` et `verification.pass5_20261203`.
+
+Validation courante du cinquième lot : **40/40 tests raster et 7/7 contrôles Chromium** sur le module source. Quatre captures natives desktop/mobile, mouvement clavier et export/reload/Continuer exacts ; aucune erreur observée. Le dérivé/global build n’a pas été lancé par ce lot.

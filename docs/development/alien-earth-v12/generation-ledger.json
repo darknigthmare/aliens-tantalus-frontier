@@ -334,6 +334,34 @@
       "nativeBytesPreserved": true,
       "sha256": "64f1255e5751438bce8faefdd73db3e5b273d01b9093aec922b6d0e5303c1ced",
       "screenExact": false
+    },
+    {
+      "id": "clem-idle",
+      "date": "2026-12-03",
+      "pass": "Pass5 after ad140b3a",
+      "prompt": "Create a new isolated full-body still game character sprite based on the FIRST reference, the official FX episode-five production photograph of Morrow and Clem from Alien: Earth. The character to depict is CLEM, the young dark-haired man seated on the RIGHT in that photograph; do not depict the man on the left wearing the MORROW name tape. The SECOND reference (Morrow full-body sprite) is ONLY the established semi-realistic painted game rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow its identity or costume. Preserve Clem's short dark centre-parted hair with loose curved fringe, clean-shaven face, pale grey-khaki utility shirt with sleeves rolled to the forearms, the visible blue-bordered rectangular Maginot shoulder patches with small warm-coloured top stripes, and the brown-olive sleeveless padded utility vest with ribbed shoulder sections, broad front pockets and small dark wing insignia. Convert the seated pose into a calm upright idle stance with both arms relaxed and both hands empty; do not include his cup or the table. Continue the partly visible pale grey-khaki cargo trousers conservatively and use plain dark work shoes as explicit adaptations of unseen lower legs and footwear. Do not invent weapons, bag, additional armour, gadgets, new emblems or readable text. Whole head and both feet entirely visible, one ground baseline, approximately 90-96 percent of a portrait 1024x1536 frame, clear readable silhouette and believable anatomy. True transparent background, no scene, no cast shadow or glow. This is an adapted game asset based on a partial costume source, not a photograph or a certified exact reproduction.",
+      "refs": [
+        "fx-e05-morrow-clem.jpg",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "ec2b32f29fa605bd3725f3f4acc285d7820c9b503a0a0475c911b8c414ceadd6",
+      "screenExact": false
+    },
+    {
+      "id": "teng-idle",
+      "date": "2026-12-03",
+      "pass": "Pass5 after ad140b3a",
+      "prompt": "Create a new isolated full-body still game character sprite based on the FIRST reference, the official FX episode-five production photograph of Mr Teng facing Morrow from Alien: Earth. Depict TENG, the bald man seated on the LEFT in a dark blue jacket, not Morrow in the light shirt on the right. The SECOND reference (Morrow full-body sprite) is ONLY the established semi-realistic painted game rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow its identity or light shirt. Preserve Teng's bald scalp, clean-shaven face, dark navy work jacket with a contrasting warm brown folded collar, the pale inner-shirt edge visible at his neck, and a restrained small pale wing patch on his chest where visible in the source. Keep the jacket construction understated because the torso is partly hidden; do not invent extra insignia or readable lettering. Convert the seated profile into a calm upright idle stance with arms relaxed at his sides and both hands empty. Complete the unseen lower body conservatively with matching dark navy straight work trousers and plain dark work shoes; these lower legs, footwear, rear construction and opposite profile are adaptations, not documented costume views. Do not add a weapon, tool, bag, cup, table, armour or gadgets. Whole head and both feet entirely visible, one ground baseline, approximately 90-96 percent of a portrait 1024x1536 frame, clear readable silhouette and believable anatomy. True transparent background, no environment, no cast shadow or glow. This is an adapted game asset based on a partial costume source, not a photograph or a certified exact reproduction.",
+      "refs": [
+        "fx-e05-teng-morrow.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "388e2ef0222e863adc3532f49699987366417855b30b35bc590674986be29203",
+      "screenExact": false
     }
   ]
 }

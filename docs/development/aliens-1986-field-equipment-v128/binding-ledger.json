@@ -1,0 +1,45 @@
+{
+  "schema": "aliens1986-field-equipment-binding-ledger-v128",
+  "bindings": [
+    {
+      "id": "medical-kit",
+      "consumer": "native-medical-action-floor-object",
+      "nativeAction": "medical",
+      "nativeValidation": "logistics-v114.checkExecution",
+      "operatorId": "ripley",
+      "target": "actual-team-actor-in-current-world",
+      "presentation": "isotropic30px-tall-bag-on-visible-clear-reachable-floor, native-z-sort",
+      "simulationEdits": false,
+      "heldHandAnimation": false
+    },
+    {
+      "id": "m314-tracker",
+      "consumer": "native-motion-detector-HUD",
+      "nativeControl": "T / #pulse",
+      "presentation": "stable44px-contained-illustration-before-the-existing-tracker-canvas",
+      "nativeTelemetryUnchanged": true,
+      "simulationEdits": false,
+      "heldHandAnimation": false
+    }
+  ],
+  "guards": {
+    "mode": "operation",
+    "status": "active",
+    "paused": false,
+    "operator": "exact current world/team ripley player, living, original appearance",
+    "room": "native OPERATION_ROOMS",
+    "medical": "actual current action medical, all checkExecution snapshots/stock/reach valid, actual target in world/team, clear visible floor anchor",
+    "tracker": "actual #tracker canvas in #contactbar and renderer current session; native tracker schema108 bounded finite ledger"
+  },
+  "fallback": "Do not add a bag layer or HUD image if pending, failed, dimensions invalid or context excluded; original care/detector remains native.",
+  "cleanup": "Existing app.show hook retained via V127 panel method wrapper; any native panel hides image.",
+  "sourceV114Edited": false,
+  "simulationEdits": false,
+  "verification": {
+    "status": "scoped-passed",
+    "preparedChecks": 24,
+    "nativeJourneys": 5,
+    "htmlSha256": "7e80058aef7f52171ec970317c1cfad4a6e11c5ee556b0d54e5ec2cce6fdda2d",
+    "receipt": "verification.json"
+  }
+}

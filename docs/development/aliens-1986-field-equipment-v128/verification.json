@@ -1,0 +1,264 @@
+{
+  "schema": "aliens1986-field-equipment-verification-v128",
+  "status": "scoped-verification-passed-global-freeze-not-claimed",
+  "assetRevision": 127,
+  "presentationExtensionRevision": 128,
+  "assetCount": 172,
+  "newPngs": 0,
+  "simulationEdits": false,
+  "filmFidelityValidated": false,
+  "completeAnimationCyclesValidated": 0,
+  "completeCampaignValidated": false,
+  "derivedHtmlSha256": "7e80058aef7f52171ec970317c1cfad4a6e11c5ee556b0d54e5ec2cce6fdda2d",
+  "sourceInputs": [
+    {
+      "path": "scripts/derive-aliens1986-raster-v116.mjs",
+      "sha256": "c5c23501ef3dbf1d56eb6bc16cfe8fb439b2a72d6493765345d600b438b02d2e",
+      "bytes": 49188
+    },
+    {
+      "path": "modules/aliens-1986/v128/raster-field-equipment-v128.mjs",
+      "sha256": "7c8945f4a33125cb597243600f90b92707823d7c157f6d8a065d085bb194e767",
+      "bytes": 4756
+    },
+    {
+      "path": "modules/aliens-1986/v128/qa/field-equipment-fixtures-v128.mjs",
+      "sha256": "de48974afd0352cbc65e957d018831bc1c6b176d35977c516cf514f632a03a01",
+      "bytes": 2377
+    },
+    {
+      "path": "scripts/verify-aliens1986-field-equipment-v128.mjs",
+      "sha256": "1b16871015081fe4f1aaf004df05fe1ee5143195362aa5d1fd73ccc205fb20c4",
+      "bytes": 11050
+    },
+    {
+      "path": "scripts/qa-aliens1986-field-equipment-v128.mjs",
+      "sha256": "508020a9490cbac944cf64089c6dc2f7016a7cf65f30873da36c754580d8d246",
+      "bytes": 15539
+    },
+    {
+      "path": "scripts/qa-aliens1986-states-v124.mjs",
+      "sha256": "0ae86c3ffa79907d8e55c846ce6c07ad53ff379948ed2a818225fb7a350e29be",
+      "bytes": 9501
+    },
+    {
+      "path": "scripts/qa-aliens1986-defeats-v127.mjs",
+      "sha256": "278721441a4011d4b2d19753cdb3acb981f473e0030a9fecbc859820830533b5",
+      "bytes": 16343
+    },
+    {
+      "path": "scripts/verify-aliens1986-raster-defeats-v127.mjs",
+      "sha256": "311140e541bf767d1000578c1fb2936ef822fba39dc210b6d5611a5bd27b434d",
+      "bytes": 6428
+    }
+  ],
+  "historicalSourcePreservation": {
+    "v114AppSha256": "a89b5cde04481006c94a5fdaedf9ce7e178109c24a93ccb78b4851a1822350f3",
+    "v114RendererSha256": "eb77ed0054f06889f57e7be41796916994d15d0b0fb978882da01fecb184de8b",
+    "v114GameSha256": "9f1b902e7546dff18867d9b0d1cb638bc9d256863654be5e2e74bc5cb301548d",
+    "previousAssetAndBibleEdits": false,
+    "all172PredecessorAssetRecordsPreserved": true,
+    "publicPresentationInputs": 26
+  },
+  "initialConditionsDeclared": [
+    "Ripley860,220; Hicks830,270; Hudson790,290 in native v109-reserve; squad native hold",
+    "Initial target HP70; finite reserve-medical collected through native stock action",
+    "Prepared action fixtures use native fieldAction and advance, restored by native import; browser journeys start before care",
+    "No campaign chronology, damage, clocks, tracker samples or resource debit injected into the live application"
+  ],
+  "node": {
+    "command": "node --test scripts/verify-aliens1986-raster-states-v124.mjs scripts/verify-aliens1986-raster-equipment-v125.mjs scripts/verify-aliens1986-raster-costumes-v126.mjs scripts/verify-aliens1986-raster-defeats-v127.mjs scripts/verify-aliens1986-field-equipment-v128.mjs",
+    "tests": 32,
+    "passed": 32,
+    "newV128Tests": 8,
+    "receipt": {
+      "path": "/workspace/work/pass5-aliens/node32.log",
+      "sha256": "b3238bfd1308dacdd4a808101d4f349db5ed0e859656907d9691e77406c71af0",
+      "bytes": 4403
+    }
+  },
+  "presentation": {
+    "command": "node scripts/verify-aliens1986-raster-presentation-v116.mjs",
+    "checks": 357,
+    "passed": 357,
+    "exactHistoricalAppComparison": "six prior atlas/copy edits, retained exact V127 app.show hook, one exact V128 tracker HUD callback after native telemetry draw",
+    "exactHistoricalItemsComparison": "one optional medical item expansion in unchanged native sorted item line",
+    "receipt": {
+      "path": "/workspace/work/pass5-aliens/presentation-final.log",
+      "sha256": "201b65abf466416a4d688a9f1dc202201db44095a177bcfc99da4eadadd77aad",
+      "bytes": 394
+    }
+  },
+  "browser": {
+    "command": "node scripts/qa-aliens1986-field-equipment-v128.mjs /workspace/work/pass5-aliens/browser-fourth",
+    "preparedStateChecks": 24,
+    "nativeJourneys": 5,
+    "preparedModes": [
+      "normal",
+      "medical-unavailable",
+      "tracker-unavailable",
+      "dimension-invalid"
+    ],
+    "nativeModes": [
+      {
+        "width": 1280,
+        "mode": "normal"
+      },
+      {
+        "width": 390,
+        "mode": "normal"
+      },
+      {
+        "width": 390,
+        "mode": "medical-unavailable"
+      },
+      {
+        "width": 390,
+        "mode": "tracker-unavailable"
+      },
+      {
+        "width": 390,
+        "mode": "dimension-invalid"
+      }
+    ],
+    "nativeActions": [
+      "native file import and validation",
+      "native I/Hicks field care heals30, debits1 finite stock at completion",
+      "native movement cancels second care without debit or HP change",
+      "native T accepted twice, immediate cooldown refusal and stale-measure label after expiry",
+      "native pause/export/menu confirmation/checkpoint reload",
+      "native inspection opened through its details summary and excluded from image binding"
+    ],
+    "assertions": [
+      "every prepared render leaves exported simulation state unchanged",
+      "ineligible, unavailable or dimension-invalid kit adds no draw and has0 differing canvas channels against inherited baseline",
+      "native actor ordering matches inherited renderer",
+      "floor contact and isotropic source scale",
+      "real tracker canvas remains visible, separate from HUD image",
+      "native controls fit1280/390 viewport with no contactbar overflow",
+      "pause/menu/reload/inspection clean HUD visibility"
+    ],
+    "receipt": {
+      "path": "/workspace/work/pass5-aliens/browser-fourth/field-equipment-v128-report.json",
+      "sha256": "966e7073233598f227610f6f662ecbc1bd5d9c1db156650dd7229bd1b1f479e0",
+      "bytes": 260899
+    }
+  },
+  "legacy": {
+    "directionsV123": {
+      "checks": 33,
+      "passed": 33,
+      "fullAssetCount": 172,
+      "receipt": {
+        "path": "/workspace/work/pass5-aliens/directions-final/directions-v123-report.json",
+        "sha256": "970c94762d144d0b9770222ddfd30dea8857cc506a3aa79d259dc0b7e179c7c4",
+        "bytes": 120665
+      }
+    },
+    "statesV124": {
+      "preparedStates": 24,
+      "normalChecks": 12,
+      "fallbackPixelComparisons": 12,
+      "nativeCanonicalGameBoot": true,
+      "assetRevision": 127,
+      "receipt": {
+        "path": "/workspace/work/pass5-aliens/legacy-v124/receipt.json",
+        "sha256": "bcfaf76ef3dfa0d938b63ee9a4cb5cdaec563892158ba4c75af32798d7b0a890",
+        "bytes": 17503
+      }
+    },
+    "defeatsV127": {
+      "nativeOnly": true,
+      "nativeJourneys": 4,
+      "preparedStateChecks": 0,
+      "receipt": {
+        "path": "/workspace/work/pass5-aliens/legacy-v127/defeats-v127-report.json",
+        "sha256": "79a5bc75b26302dac19f86f981d904bedd2a48a2c7a6a0dd63bfc70cfdf9ea7d",
+        "bytes": 2446
+      }
+    }
+  },
+  "gallery": {
+    "viewports": [
+      1280,
+      390
+    ],
+    "imagesPerViewport": 2,
+    "linksPerViewport": 5,
+    "overflow": false,
+    "receipt": {
+      "path": "/workspace/work/pass5-aliens/gallery/report.json",
+      "sha256": "0d2f387a75aae853a096bbf5476c9d44d468ee1d8a5f1786b7cb2e7615865acd",
+      "bytes": 2240
+    }
+  },
+  "captures": [
+    {
+      "path": "/workspace/work/pass5-aliens/browser-fourth/native-care-1280-normal.png",
+      "sha256": "53401812cdb1f9ddf37316613c9fcdf7e6501d1c62c48381b3bf28f08b5f331d",
+      "bytes": 497240,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass5-aliens/browser-fourth/native-care-390-normal.png",
+      "sha256": "ff83562c77442e6c546df6e8b645368eeb8a116fff6c8ca2f21f3de1cfde12c6",
+      "bytes": 175777,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass5-aliens/browser-fourth/native-care-390-medical-unavailable.png",
+      "sha256": "34b447f5613c55afc803e666bdb157a41dda6ff34a396510543bfbdab78afdae",
+      "bytes": 175619,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass5-aliens/browser-fourth/native-care-390-tracker-unavailable.png",
+      "sha256": "8e7ecba8529cbaf48724126fc9e4c7b03c055f754c053d950ec31d27f26e3261",
+      "bytes": 174064,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass5-aliens/browser-fourth/native-care-390-dimension-invalid.png",
+      "sha256": "3cf2b1899c7217dd4ec86c140f464d3113b9345b6eed76a72193d348ac06568b",
+      "bytes": 174004,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass5-aliens/browser-fourth/normal-details.png",
+      "sha256": "d0e4659ddd5f0781422e7524a655cf7095c1e56d2f4c34e7d9e7f3ddeb505905",
+      "bytes": 216009,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass5-aliens/gallery/gallery-1280.png",
+      "sha256": "335874e96f0fd4fcdf51e9ab0b4cd695df016df64c6b43de1657e96d3a8f4122",
+      "bytes": 271588,
+      "imageEdited": false
+    },
+    {
+      "path": "/workspace/work/pass5-aliens/gallery/gallery-390.png",
+      "sha256": "bf252f03152b74c7d9c1c7a4013fbb025bf6020f53585a02b27ca23b2d127d48",
+      "bytes": 163622,
+      "imageEdited": false
+    }
+  ],
+  "priorQAReceipts": {
+    "browser-initial.log": "rejected QA fixture: inspection details was not opened",
+    "browser-second.log": "rejected QA oracle: canvas expiry text was incorrectly expected in the separate label",
+    "browser-final.log": "rejected QA fixture: native leave confirmation was auto-dismissed; final test accepts dialogue and waits for menu visibility",
+    "productSourceChangesBetweenTheseAttempts": false
+  },
+  "globalChecks": {
+    "status": "pending-root-PASS5-freeze",
+    "globalAliasesClaimedPassed": false,
+    "note": "Historical global source-ancestry receipts require root final source table. No global or build suite is claimed by this document."
+  },
+  "limits": [
+    "Declared starting positions, native stock collection and initialHP70; actual I/T commands and native completion in bundled app.",
+    "M314 is a stable HUD illustration; no held-hand animation or additional telemetry.",
+    "Static open medical bag is placed on clear floor for treatment, no dedicated actor gesture or filmed scene claimed.",
+    "No held medical/tracker grip pose or animation; no new film-reference examination in this reuse pass.",
+    "Mobile world scene retains its native scale; the bag is correspondingly small. HUD illustration is44CSSpx.",
+    "Door-frame and chronological human variants remain open; no invented scene or film death."
+  ]
+}

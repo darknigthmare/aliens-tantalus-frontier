@@ -1,0 +1,55 @@
+{
+  "schema": "aliens1986-presentation-bindings-v128",
+  "version": 128,
+  "presentationVersion": 128,
+  "assetRevision": 127,
+  "counts": {
+    "base": 172,
+    "added": 0,
+    "total": 172,
+    "existingAssetsBound": 2
+  },
+  "filmFidelityValidated": false,
+  "newAssets": [],
+  "usedAssets": [
+    {
+      "id": "medical-kit",
+      "path": "assets/dlc/aliens-1986/v115/props/medical-kit.png",
+      "sha256": "21c7ad9a633307e67f3f103160c9bdd9af96582de7cc7b1ac58ca7ff98e28bcf",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2130139,
+      "binding": {
+        "id": "medical-kit",
+        "consumer": "native-medical-action-floor-object",
+        "nativeAction": "medical",
+        "nativeValidation": "logistics-v114.checkExecution",
+        "operatorId": "ripley",
+        "target": "actual-team-actor-in-current-world",
+        "presentation": "isotropic30px-tall-bag-on-visible-clear-reachable-floor, native-z-sort",
+        "simulationEdits": false,
+        "heldHandAnimation": false
+      }
+    },
+    {
+      "id": "m314-tracker",
+      "path": "assets/dlc/aliens-1986/v115/props/m314-tracker.png",
+      "sha256": "d8884dfc1f643427e65a8af88dd1a3bb9b40e891931d5c9c6901a8c426a6a528",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2380460,
+      "binding": {
+        "id": "m314-tracker",
+        "consumer": "native-motion-detector-HUD",
+        "nativeControl": "T / #pulse",
+        "presentation": "stable44px-contained-illustration-before-the-existing-tracker-canvas",
+        "nativeTelemetryUnchanged": true,
+        "simulationEdits": false,
+        "heldHandAnimation": false
+      }
+    }
+  ],
+  "historicalSourcePreserved": true,
+  "simulationEdits": false,
+  "generatedImages": 0
+}

@@ -458,6 +458,16 @@ export async function renderAliens1986RasterV116({root=process.cwd()}={}) {
       '../v114/src/operation-scenes-v114.mjs':'src/operation-scenes-v114.mjs'
     }};
   }
+  {
+    const path='modules/aliens-1986/v128/raster-field-equipment-v128.mjs',source=await readFile(resolve(root,path),'utf8'),sha256=hash(source);
+    sourceHashes[path]=sha256;
+    registry['v128/raster-field-equipment-v128.mjs']={source,sha256,deps:{
+      '../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs',
+      '../v114/src/logistics-v114.mjs':'src/logistics-v114.mjs',
+      '../v114/src/operation-scenes-v114.mjs':'src/operation-scenes-v114.mjs',
+      '../v114/src/spatial-core-v108.mjs':'src/spatial-core-v108.mjs'
+    }};
+  }
   const renderer=registry['preview/renderer.mjs'];
   if(!renderer)throw new Error('V114 renderer was not found.');
   renderer.source=replaceOnce(renderer.source,
@@ -494,6 +504,12 @@ export async function renderAliens1986RasterV116({root=process.cwd()}={}) {
   renderer.source=replaceOnce(renderer.source,
     "rect(c,p.x-7,p.y-9,14,9,live?'#75887b':'#34473f','#9bb09a');circle(c,p.x,p.y-8,4,live?'#f0d6a0':'#4f6256');",
     "if(!this.rasterBeaconBodyV125?.(b,world,session)){rect(c,p.x-7,p.y-9,14,9,live?'#75887b':'#34473f','#9bb09a');circle(c,p.x,p.y-8,4,live?'#f0d6a0':'#4f6256');}");
+  renderer.source+="\nimport {installRasterFieldEquipmentV128} from '../v128/raster-field-equipment-v128.mjs';\n";
+  renderer.source+='installRasterFieldEquipmentV128(Renderer,'+JSON.stringify(entries)+');\n';
+  renderer.deps['../v128/raster-field-equipment-v128.mjs']='v128/raster-field-equipment-v128.mjs';
+  renderer.source=replaceOnce(renderer.source,
+    '...world.actors.filter(a=>a.kind',
+    '...(this.rasterMedicalItemsV128?.(world,session)||[]),...world.actors.filter(a=>a.kind');
   renderer.sha256=hash(renderer.source);
   const app=registry['preview/app.mjs'];
   if(!app)throw new Error('V114 application was not found.');
@@ -512,13 +528,16 @@ export async function renderAliens1986RasterV116({root=process.cwd()}={}) {
   app.source=replaceOnce(app.source,
     'if(!name)canvas.focus();}',
     'if(!name)canvas.focus();renderer.rasterDefeatPanelV127?.(name,session);}');
+  app.source=replaceOnce(app.source,
+    "d.fillText('PAS UNE CARTE RADAR',129,58);",
+    "d.fillText('PAS UNE CARTE RADAR',129,58);renderer.rasterTrackerV128?.(cv,session);");
   app.sha256=hash(app.source);
   const fidelity=registry['src/fidelity-v114.mjs'];
   fidelity.source=replaceOnce(fidelity.source,'Œufs et ovipositeur procéduraux','Œufs et ovipositeur de décor');
   fidelity.sha256=hash(fidelity.source);
   let html=base.slice(0,start)+JSON.stringify(registry).replace(/<\//g,'<\\/')+base.slice(end);
-  html=replaceOnce(html,'<title>','<meta name="aliens-raster-version" content="116"><meta name="aliens-raster-extension-version" content="127"><meta name="aliens-raster-asset-version" content="127"><title>');
-  return {html,sha256:hash(html),assets,sourceHashes,manifestSha256:hash(manifestText),supplementManifestSha256:hash(supplementText),supplementManifestSha256V118:hash(supplementV118Text),supplementManifestSha256V119:hash(supplementV119Text),supplementManifestSha256V120:hash(supplementV120Text),supplementManifestSha256V121:hash(supplementV121Text),supplementManifestSha256V122:hash(supplementV122Text),supplementManifestSha256V123:hash(supplementV123Text),supplementManifestSha256V124:hash(supplementV124Text),supplementManifestSha256V126:hash(supplementV126Text),supplementManifestSha256V127:hash(supplementV127Text),presentationExtensionRevision:127,assetRevision:127,baseSha256:V114_HTML_SHA256};
+  html=replaceOnce(html,'<title>','<meta name="aliens-raster-version" content="116"><meta name="aliens-raster-extension-version" content="128"><meta name="aliens-raster-asset-version" content="127"><title>');
+  return {html,sha256:hash(html),assets,sourceHashes,manifestSha256:hash(manifestText),supplementManifestSha256:hash(supplementText),supplementManifestSha256V118:hash(supplementV118Text),supplementManifestSha256V119:hash(supplementV119Text),supplementManifestSha256V120:hash(supplementV120Text),supplementManifestSha256V121:hash(supplementV121Text),supplementManifestSha256V122:hash(supplementV122Text),supplementManifestSha256V123:hash(supplementV123Text),supplementManifestSha256V124:hash(supplementV124Text),supplementManifestSha256V126:hash(supplementV126Text),supplementManifestSha256V127:hash(supplementV127Text),presentationExtensionRevision:128,assetRevision:127,baseSha256:V114_HTML_SHA256};
 }
 export async function writeAliens1986RasterV116({root=process.cwd(),destination=resolve(root,'dist/dlc/aliens-1986/game.html')}={}) {
   if([V114_HTML_PATH,'dlc/aliens-1986/game.html'].some(path=>resolve(destination)===resolve(root,path)))throw new Error('Cannot overwrite a preserved V114 source HTML.');

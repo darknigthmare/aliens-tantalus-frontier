@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "repository": "darknigthmare/aliens-tantalus-frontier",
+  "baseCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+  "branch": "codex/bibles-continuation-20261202",
+  "pullRequest": 89,
+  "scope": "Fifth continuation across all active bibles, using parallel domain agents and shared integration. No assertion that every remaining bible task or1:1 art is complete.",
+  "newOriginalPngCount": 18,
+  "cumulativeNewOriginalPngsInPr": 83,
+  "newOriginalPngs": [
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v184/nostromo-dallas-compression/legs.png",
+      "sha256": "2537003595d326484f4d77529f4bde26445930dbd6a7db383565cd7da5181981",
+      "bytes": 1731579,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v184/nostromo-dallas-compression/upper.png",
+      "sha256": "6f97d44b5104cb493baa100e315854d0367c102e4424b699cca984f6053f8d7e",
+      "bytes": 2204829,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v184/nostromo-ripley-compression/legs.png",
+      "sha256": "d55b5557476ceacf0c631162bc9bcc75ed6f345e8928ebb7d4746079ee4d7266",
+      "bytes": 1657995,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v184/nostromo-ripley-compression/upper.png",
+      "sha256": "fae1a162e380c1fb94759e236fa46ab84e3bc421b2d91a762dd7c6ca0f8244b9",
+      "bytes": 2127817,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-01.png",
+      "sha256": "57c86e7461e7c7c2e6644048aa90aad4b090964ab4fcaff93aa7c850e8f6a4c4",
+      "bytes": 2291156,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-02.png",
+      "sha256": "219300649a6485680982cea6c58169d4481d4f18171cf3f6268d6200fb9e5433",
+      "bytes": 2192097,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-03.png",
+      "sha256": "71abf16ff1876dfe8de21de14e1e2dfaa33af1c9b792262d243e0f1d0370e7ef",
+      "bytes": 2020923,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-04.png",
+      "sha256": "015b3b5c3c00d4ebcc7c372f25d9e614356d59e2eca870e1f43f3411fe06839c",
+      "bytes": 2122269,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-05.png",
+      "sha256": "9c9783a066e346b0873aa57a371e3b5cd7ee615b96fdd27e23dd1fb40af209fb",
+      "bytes": 2245852,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-06.png",
+      "sha256": "a53e7347b4a29c5ffc941b52ad5fedaafd4f24c8e0adde9cce541ba553c3f8a7",
+      "bytes": 2220830,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-07.png",
+      "sha256": "db28bae40e7db305d2a99632f93f0c3170a0f6031fc132c2c53807d2bc852a2d",
+      "bytes": 2080146,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-08.png",
+      "sha256": "b2d6b0f16dded9b8391ad24efe6e5a81534590307918147eaaba6b5f5582e015",
+      "bytes": 2143703,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/clem-idle.png",
+      "sha256": "ec2b32f29fa605bd3725f3f4acc285d7820c9b503a0a0475c911b8c414ceadd6",
+      "bytes": 1681135,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/teng-idle.png",
+      "sha256": "388e2ef0222e863adc3532f49699987366417855b30b35bc590674986be29203",
+      "bytes": 1420548,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-grille.png",
+      "sha256": "c46f7b9ae0c8f82186b0b99104a4cc6db46f18224912a3b2597ba7735cc92338",
+      "bytes": 1380860,
+      "width": 1799,
+      "height": 874,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-hatch.png",
+      "sha256": "cf4b3456ec370f4a34c360f11b89fff707b2e8145fc952b299a224d66039ec97",
+      "bytes": 1472862,
+      "width": 1033,
+      "height": 1522,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-crate.png",
+      "sha256": "aaea4483eb13436bd789ebe2b85369461c1d6304431d31cf4c5beaa482e0d74d",
+      "bytes": 1796198,
+      "width": 1513,
+      "height": 1039,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    },
+    {
+      "path": "assets/story/voyage-v190/cryopod-base.png",
+      "sha256": "d2a78694fd1b1b847373a6b9ad041c1352e23db3796cda2ad76569a2ba0adeea",
+      "bytes": 1129132,
+      "width": 2172,
+      "height": 724,
+      "bitDepth": 8,
+      "colorType": 6,
+      "sourceBytesPreserved": true,
+      "exact": false
+    }
+  ],
+  "exactCopiedPngCount": 0,
+  "explicitReusedExistingPngBindings": [
+    {
+      "path": "assets/dlc/aliens-1986/v115/props/medical-kit.png",
+      "sha256": "21c7ad9a633307e67f3f103160c9bdd9af96582de7cc7b1ac58ca7ff98e28bcf"
+    },
+    {
+      "path": "assets/dlc/aliens-1986/v115/props/m314-tracker.png",
+      "sha256": "d8884dfc1f643427e65a8af88dd1a3bb9b40e891931d5c9c6901a8c426a6a528"
+    },
+    {
+      "path": "assets/openai/ui/title/v79/orbitals/orbitals-01-tantalus-transport.png",
+      "sha256": "22fb27544fcbe3da7ea20755b8d9cc60a87187885b1b387027ce903e6a9586ef"
+    }
+  ],
+  "approved1to1": 0,
+  "workstreams": [
+    {
+      "id": "player-costumes-v184",
+      "newOutfits": 2,
+      "newAtlases": 4,
+      "equippableFranchiseCostumes": 23,
+      "modularCostumes": 22,
+      "remaining": 8,
+      "nodeChecks": 82,
+      "dedicatedNodeTests": 6,
+      "nativeChecks": 28,
+      "nativeCaptures": 202,
+      "coldCacheChecks": 6,
+      "sourceScopeFilesStable": 104,
+      "historicalPngsV180To183Unchanged": 16,
+      "limits": "Licensed NECA models inspected, not measurements of filmed costumes; operator identity and functional equipment remain native. No1:1 approval."
+    },
+    {
+      "id": "covenant-v023",
+      "newOriginalPngs": 8,
+      "productionPngs": 179,
+      "runtimePngs": 123,
+      "cataloguePngs": 56,
+      "cycles": 11,
+      "phases": 88,
+      "mobileProfilesWithoutWalkRemaining": 9,
+      "spriteTests": 74,
+      "globalCovenantNodeTests": 92,
+      "fullNativeChecks": 85,
+      "cycleChecks": 30,
+      "contexts": 4,
+      "floorProjectionMaximumErrorPixels": 2.4591872829660133e-05,
+      "protectedHistoricalFilesUnchanged": 221,
+      "historicalBibleVersions": [
+        "017",
+        "018",
+        "019",
+        "020",
+        "021",
+        "022"
+      ],
+      "limits": "Ground patrol adaptation, with measured torso pivot; FBFX suit references and historical idle continuity do not certify face, text or film EVA choreography."
+    },
+    {
+      "id": "aliens1986-v128",
+      "newOriginalPngs": 0,
+      "productionCataloguePngs": 172,
+      "assetRevision": 127,
+      "presentationRevision": 128,
+      "newNativeBindings": [
+        "medical-kit",
+        "m314-tracker"
+      ],
+      "nodeChecksV124To128": 32,
+      "presentationChecks": 357,
+      "rendererCases": 24,
+      "nativeJourneys": 5,
+      "directionChecks": 33,
+      "limits": "Floor object only during accepted medical action and stable tracker HUD illustration. No held hand animation, simulated measurements or new narrative actor state. Door-frame and missing chronological consumers remain open."
+    },
+    {
+      "id": "alien-earth",
+      "newCataloguePngs": 2,
+      "productionPngs": 29,
+      "humanSilhouettes": 20,
+      "humansWithoutPngRemaining": 5,
+      "remainingIds": [
+        "chibuzo",
+        "shmuel",
+        "malachite",
+        "petrovich",
+        "sullivan"
+      ],
+      "nodeTests": 40,
+      "nativeChecks": 7,
+      "newWorldNpcs": 0,
+      "limits": "Official FX partial references; unseen lower clothing, reverse view and some coat/insignia details are adapted."
+    },
+    {
+      "id": "river-of-pain",
+      "newOriginalPngs": 3,
+      "runtimeSpritePaths": 94,
+      "separateBibleIllustrationPaths": 8,
+      "allPngPathsBothScopes": 102,
+      "bibleRecords": 279,
+      "subjectsWithoutDedicatedImageRemaining": 181,
+      "subjectsWithoutAnyImageRemaining": 180,
+      "newDecorativeConsumers": 9,
+      "nativePhysicalCratesPreserved": 9,
+      "spriteTests": 38,
+      "integrationTests": 21,
+      "nativeChecks": 283,
+      "captures": 23,
+      "limits": "Imported chapter starts are disclosed. One decorative crate remains partly occluded by the native cabinet. Physics, objectives and original source files are preserved; not a full campaign or offline certification."
+    },
+    {
+      "id": "voyage-art-v190",
+      "newOriginalPngs": 1,
+      "reusedWithoutCopy": 1,
+      "rejectedCandidates": 3,
+      "newNodeTests": 7,
+      "existingVoyageTests": 29,
+      "nativeChecks": 163,
+      "captures": 16,
+      "pixelIdenticalFallbackComparisons": 144,
+      "sourceScopeFilesStable": 7,
+      "limits": "Only the lower chassis and reused ship artwork are illustrated; native overlays and motion remain. T021 remains partial; no franchise1:1 approval."
+    },
+    {
+      "id": "arsenal-195",
+      "state": "IMAGE_GENERATION_BLOCKED_NO_PNG",
+      "inspectedCreatorViews": 3,
+      "newOriginalPngs": 0,
+      "profilesAdded": 0,
+      "runtimeChanges": 0,
+      "limits": "Image tool rejected output; no alternative attempt, empty profile or substitute asset admitted. References and refusal evidence remain documented."
+    },
+    {
+      "id": "reload-ci-parallel",
+      "parallelGroups": [
+        [
+          "box",
+          "tank",
+          "tube",
+          "single"
+        ],
+        [
+          "drum",
+          "cell",
+          "cylinder",
+          "belt"
+        ]
+      ],
+      "requiredUniqueMatrixCells": 64,
+      "requiredNativeSingleEmptyProbes": 2,
+      "requiredNativeResumes": [
+        "box",
+        "tank"
+      ],
+      "jobBudgetMinutes": 55,
+      "permissions": "contents:read",
+      "controllerTests": 5,
+      "exactHistoricalWorkflowInverseTests": 2,
+      "nativePilotChanged": false,
+      "limits": "Controller tests use disclosed synthetic receipts. Prior native receipts are not transferred to this head; no measured native wall-time reduction is claimed."
+    }
+  ],
+  "validation": {
+    "state": "SOURCE_FROZEN_SCOPED_PASS_FULL_RELEASE_PENDING",
+    "historicalEvidenceTransferred": false,
+    "declaredUniqueNodeFiles": 461,
+    "sourceCheck": {
+      "passed": true,
+      "files": 7591,
+      "assets": 2245,
+      "privateDocuments": 0
+    },
+    "releaseBuild": "pending",
+    "builtArtifactCheck": "pending",
+    "nodeReleaseRun": "pending",
+    "fifthSourceChain": {
+      "baseline": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+      "successors": 65,
+      "jsonSha256": "7aa36790b78ebeff22da1ffb945937971b1063dda93099e14b19a88cf82c5d8e",
+      "historicalAndFiveChainTests": 65,
+      "sharedAuditTests": 134,
+      "sharedAuditOverlapsHistorical": true,
+      "inverseHosts": 9,
+      "priorInverseObjectsUnchanged": 5,
+      "originalHistoricalTestsUnchanged": 36,
+      "terminalSha256": "a42fdabed3818eec13b0b94a334b1d7194632ab4b6485b24aa0e5cd04fbe00da",
+      "historicalVerifierSha256": "f6d9baed88d8a25ec9f3a46cc6c82f9f438e71e725a0109593ba3d03173bed8a"
+    },
+    "remoteCi": "New head needs its own result.",
+    "sharedPreflight": {
+      "passed": 22,
+      "fail": 0,
+      "skipped": 0,
+      "scope": "Full native QA resource/source tests, parallel CI controller and new voyage art tests; includes synthetic controller fixtures."
+    },
+    "aliensNodeAlias": {
+      "passed": 58,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "visualReview": {
+    "reviewer": "root",
+    "approved1to1": 0,
+    "scope": "Independent assistant inspection of production/native boards and supplied reference comparison pages, not human or franchise approval.",
+    "references": [
+      "work/pass5-costumes/review-preview.png",
+      "work/pass5-earth/browser-native/clem-catalogue-desktop.png",
+      "work/pass5-earth/browser-native/teng-catalogue-desktop.png",
+      "work/pass5-covenant/board.png",
+      "work/pass5-covenant/references/review.png",
+      "work/pass5-campaign-art/native-final-accepted/desktop-hypersleep-native.png",
+      "work/pass5-campaign-art/native-final-accepted/mobile-wake-native.png"
+    ]
+  }
+}

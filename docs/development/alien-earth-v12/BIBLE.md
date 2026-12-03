@@ -4,11 +4,11 @@ Mise à jour du 3 décembre 2026. Cette bible décrit le module effectivement r�
 
 ## État de cette révision
 
-La base V11 vérifiée est conservée sous `modules/alien-earth/v12` avec ses 180 fichiers historiques et un reçu de provenance. La version source reste 11.0.0 et le schéma de sauvegarde reste 11. La présentation V12 ajoute l’entrée depuis le Tantalus, le retour vers le titre hôte, le chargeur raster et vingt-sept PNG individuels.
+La base V11 vérifiée est conservée sous `modules/alien-earth/v12` avec ses 180 fichiers historiques et un reçu de provenance. La version source reste 11.0.0 et le schéma de sauvegarde reste 11. La présentation V12 ajoute l’entrée depuis le Tantalus, le retour vers le titre hôte, le chargeur raster et vingt-neuf PNG individuels.
 
 Les huit premières images de la PR78 sont conservées. Sept images sont ajoutées : Wendy, Kirsh, Curly, Nibs, une applique avec ses états allumé/éteint et une pipette. Une pose isolée ne constitue pas une animation complète. Trois nouvelles silhouettes — Kirsh, Curly, Nibs — sont actuellement utilisées par le catalogue : leur costume ou leur absence de PNJ talk empêche de revendiquer leur apparition dans la campagne actuelle.
 
-Les signatures PNG, dimensions, alpha et empreintes des vingt-sept ressources sont contrôlées. Les tests du module, les contrôles du fichier autonome et les allers-retours vers le Tantalus sont documentés séparément dans [le rapport navigateur](qa/browser-report.json) et [le rapport de tests](qa/test-report.json). Les résultats acquis sur la première base à huit images restent identifiés comme historiques.
+Les signatures PNG, dimensions, alpha et empreintes des vingt-neuf ressources sont contrôlées. Les tests du module, les contrôles du fichier autonome et les allers-retours vers le Tantalus sont documentés séparément dans [le rapport navigateur](qa/browser-report.json) et [le rapport de tests](qa/test-report.json). Les résultats acquis sur la première base à huit images restent identifiés comme historiques.
 
 ## 1. Ressources réellement présentes
 
@@ -41,6 +41,8 @@ Les signatures PNG, dimensions, alpha et empreintes des vingt-sept ressources so
 | Yutani — portrait FX adapté | Catalogue | Coiffure sculptée, col blanc croisé ; aucun corps ajouté. |
 | Dr. Zaveri — photo FX épisode 5 | Catalogue | Débardeur écru et ceinture simplifiée ; R63 reste une console. |
 | Rahim — photo FX épisode 5 | Catalogue | Chemise olive ; insignes simplifiés, aucune tâche talk ajoutée. |
+| Clem — gilet olive du Maginot | Catalogue | Chemise grège retroussée ; pose debout et bas de tenue adaptés, aucun acteur ajouté. |
+| Teng — veste marine à col brun | Catalogue | Construction frontale, poches et bas adaptés, aucun acteur ajouté. |
 
 Le lot du 2 décembre ajoute trois attentes : Sylvia en C01/R01 et Boy en C08/R31 sont effectivement utilisés pour leurs dialogues natifs ; Morrow mains libres est au catalogue seulement, car son équipement de campagne reste le pistolet WY. Aucun dessin ne masque le pistolet. Les gardes de chapitre, déplacement, action, accroupissement, conduit et portage gardent les animations existantes.
 
@@ -73,12 +75,12 @@ Les sources visuelles sont décrites dans [references.md](references.md). Les ph
 | chibuzo / Chibuzo | Membre d’équipage du Maginot ; tenue de bord stylisée. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | shmuel / Shmuel | Ingénierie du Maginot ; tenue de travail stylisée, pas de visage photoréaliste. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | malachite / Malachite | Technicien de l’engineering bay ; silhouette dédiée. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
-| clem / Clem | Équipage du Maginot ; profil visuel provisoire, variantes à compléter. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
+| clem / Clem | Photo FX épisode 5 : cheveux sombres, chemise grège retroussée et gilet olive à poches. | clem-idle — catalogue | Aucune tâche ni acteur ajouté |
 | petrovich / Petrovich | Équipage du Maginot ; profil visuel provisoire. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
-| teng / Teng | Équipage du Maginot ; profil visuel provisoire. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
+| teng / Teng | Photo FX épisode 5 : crâne chauve, veste marine à col brun ; parties masquées adaptées. | teng-idle — catalogue | Aucune tâche ni acteur ajouté |
 | sullivan / Sullivan | Équipage du Maginot ; profil visuel provisoire. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 
-Les trois personnages jouables sont Wendy, Joe et Morrow. Les dix-huit PNG humains concernent Joe, Arthur sain, Wendy, Kirsh, Curly, Nibs, Morrow, Sylvia, Boy, Smee, Slightly, Tootles, Siberian, Rashidi, Atom, Yutani, Zaveri et Rahim. **Sept références n’ont encore aucun PNG individuel : chibuzo, shmuel, malachite, clem, petrovich, teng, sullivan.**
+Les trois personnages jouables sont Wendy, Joe et Morrow. Les vingt PNG humains concernent Joe, Arthur sain, Wendy, Kirsh, Curly, Nibs, Morrow, Sylvia, Boy, Smee, Slightly, Tootles, Siberian, Rashidi, Atom, Yutani, Zaveri, Rahim, Clem et Teng. **Cinq références n’ont encore aucun PNG individuel : chibuzo, shmuel, malachite, petrovich, sullivan.**
 
 Wendy grise est admise uniquement en C03/index 2, immobile, debout, sans arme ni action en cours. Le massicot, le portage, les conduits et l’accroupissement conservent les animations existantes. Curly et Nibs ont aussi une garde C03 ; leur fallback animé garde la palette grise dans ce chapitre pour éviter un changement de couleur entre attente et marche. Kirsh conserve un sélecteur idle sain sans arme, mais les tâches qui le nomment dessinent des dispositifs et ne le font pas apparaître comme PNJ talk.
 
@@ -367,3 +369,14 @@ Trois originaux image_gen complètent le catalogue : **27 PNG, dont 18 humains ;
 Les jambes, chaussures, parties masquées et vues opposées sont adaptées. Le regard tourné de Yutani, la pose calme sans chalumeau et la ceinture simplifiée de Zaveri, les insignes simplifiés de Rahim ne sont pas des preuves 1:1. L’alpha natif conserve un faible halo ; aucun PNG n’a été retouché. L’aperçu affiche ces limites et requiert la surface catalogue avec la tenue FX du bon personnage.
 
 La tâche field AE-63/R63 nomme Zaveri mais dessine une console native de hauteur 85 ; aucun nouveau corps n’est ajouté. Yutani et Rahim n’ont aucune tâche talk. Les gardes d’action et d’équipement, ainsi que le fallback d’erreur, conservent le rendu existant. Les contrôles et la reprise native sont consignés dans `CONTINUATION.md` et `verification.pass4_20261203` du manifeste ; les reçus antérieurs ne valent pas validation de ce lot.
+
+
+## 15. Cinquième continuation — Clem et Teng
+
+Deux originaux image_gen complètent le catalogue : **29 PNG, dont 20 humains ; cinq personnages restent sans PNG individuel**. Les deux photos de la galerie officielle FX de l’épisode 5 identifient Clem à droite de Morrow, et Teng à gauche face à Morrow. Les photographies sont documentées et ne sont pas redistribuées comme ressources.
+
+Les poses debout, jambes, chaussures, dos et vues opposées restent adaptés. Chez Teng, la construction frontale, les poches, poignets et ceinture de veste sont également adaptés car la photo ne montre qu’un profil partiel. Les petits écussons de Clem sont simplifiés ; aucune ressemblance faciale ni fidélité 1:1 n’est certifiée. Les halos alpha natifs sont conservés sans retouche.
+
+Les deux ressources sont sélectionnées seulement par le catalogue et leur propre tenue FX. Clem et Teng ne sont locuteurs d’aucune tâche dans les 70 salles : aucun corps ni dialogue n’est créé. Les poses d’action, armes incompatibles, erreurs de chargement et dimensions invalides conservent le dessin existant. Les résultats courants figureront dans `verification.pass5_20261203` ; les reçus antérieurs gardent leur portée.
+
+Validation ciblée de cette cinquième passe : **40/40 tests raster, 7/7 contrôles Chromium**, quatre cartes desktop/mobile inspectées et une vraie reprise de profil en R01. Le module source est vérifié ; aucun nouveau build de distribution ni parcours complet n’est revendiqué.

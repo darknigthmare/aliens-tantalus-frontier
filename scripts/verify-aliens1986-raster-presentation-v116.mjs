@@ -171,9 +171,9 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   const presentationOnly=new Set(['preview/renderer.mjs','preview/app.mjs','src/fidelity-v114.mjs']);
   for(const [key,entry] of Object.entries(before))if(!presentationOnly.has(key))assert.deepEqual(after[key],entry,'Unrelated V114 module changed: '+key);
   assert.match(first.html,/<meta name="aliens-raster-version" content="116">/);
-  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="127">/);
+  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="128">/);
   assert.match(first.html,/<meta name="aliens-raster-asset-version" content="127">/);
-  assert.equal(first.assetRevision,127);assert.equal(first.presentationExtensionRevision,127);
+  assert.equal(first.assetRevision,127);assert.equal(first.presentationExtensionRevision,128);
   assert.equal(first.assets.length,172);
   assert.equal(after['preview/renderer.mjs'].deps['../v118/raster-props-v118.mjs'],'v118/raster-props-v118.mjs');
   assert.deepEqual(after['v118/raster-props-v118.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
@@ -188,7 +188,7 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   assert.ok(rendererSource.lastIndexOf('installRasterFurnitureV121(Renderer,')>rendererSource.lastIndexOf('installRasterFurnitureV120(Renderer,'));
   assert.equal(after['preview/renderer.mjs'].deps['../v121/raster-furniture-v121.mjs'],'v121/raster-furniture-v121.mjs');
   assert.deepEqual(after['v121/raster-furniture-v121.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
-  for(const sourcePath of ['v116/sprite-loader-v116.mjs','v116/raster-renderer-v116.mjs','v118/raster-props-v118.mjs','v119/raster-furniture-v119.mjs','v120/raster-furniture-v120.mjs','v121/raster-furniture-v121.mjs','v122/raster-atlas-v122.mjs','v124/raster-states-v124.mjs','v125/raster-equipment-v125.mjs','v126/raster-costumes-v126.mjs','v127/raster-defeats-v127.mjs']) {
+  for(const sourcePath of ['v116/sprite-loader-v116.mjs','v116/raster-renderer-v116.mjs','v118/raster-props-v118.mjs','v119/raster-furniture-v119.mjs','v120/raster-furniture-v120.mjs','v121/raster-furniture-v121.mjs','v122/raster-atlas-v122.mjs','v124/raster-states-v124.mjs','v125/raster-equipment-v125.mjs','v126/raster-costumes-v126.mjs','v127/raster-defeats-v127.mjs','v128/raster-field-equipment-v128.mjs']) {
     const original=await readFile(resolve(root,'modules/aliens-1986/'+sourcePath),'utf8');
     let expected=original;
     if(sourcePath==='v116/raster-renderer-v116.mjs') {
@@ -203,11 +203,26 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   assert.ok(rendererSource.lastIndexOf('installRasterDefeatsV127(Renderer,')>rendererSource.lastIndexOf('installRasterCostumesV126(Renderer)'));
   assert.equal(after['preview/renderer.mjs'].deps['../v127/raster-defeats-v127.mjs'],'v127/raster-defeats-v127.mjs');
   assert.deepEqual(after['v127/raster-defeats-v127.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs','../v114/src/operation-scenes-v114.mjs':'src/operation-scenes-v114.mjs'});
+  assert.ok(rendererSource.lastIndexOf('installRasterFieldEquipmentV128(Renderer,')>rendererSource.lastIndexOf('installRasterDefeatsV127(Renderer,'));
+  assert.equal(after['preview/renderer.mjs'].deps['../v128/raster-field-equipment-v128.mjs'],'v128/raster-field-equipment-v128.mjs');
+  assert.deepEqual(after['v128/raster-field-equipment-v128.mjs'].deps,{
+    '../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs',
+    '../v114/src/logistics-v114.mjs':'src/logistics-v114.mjs',
+    '../v114/src/operation-scenes-v114.mjs':'src/operation-scenes-v114.mjs',
+    '../v114/src/spatial-core-v108.mjs':'src/spatial-core-v108.mjs'
+  });
+  const itemsLine=before['preview/renderer.mjs'].source.split('\n').find(line=>line.includes('const items=['));
+  const itemAnchor='...world.actors.filter(a=>a.kind';
+  assert.equal(itemsLine.split(itemAnchor).length,2,'Exact historical native actor-list anchor occurs once.');
+  const expectedItems=itemsLine.replace(itemAnchor,'...(this.rasterMedicalItemsV128?.(world,session)||[]),'+itemAnchor);
+  assert.equal(rendererSource.split('\n').find(line=>line.includes('const items=[')),expectedItems,'Only one optional medical item enters the native sorted list.');
+  assert.equal(rendererSource.split('rasterMedicalItemsV128?.(world,session)').length,2);
   const manifestPaths=[...Array.from({length:9},(_,i)=>'docs/development/aliens-1986-sprites-v'+(116+i)+'/manifest.json'),'docs/development/aliens-1986-costumes-v126/manifest.json','docs/development/aliens-1986-defeats-v127/manifest.json'];
   const manifests=await Promise.all(manifestPaths.map(path=>readFile(resolve(root,path),'utf8').then(JSON.parse)));
   const predecessors=manifests.slice(0,-1).flatMap(m=>m.assets);
   assert.equal(predecessors.length,170);
   assert.deepEqual(first.assets.slice(0,170),predecessors.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
+  assert.deepEqual(first.assets,manifests.flatMap(m=>m.assets).map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})),'All172 V127 records remain byte-identical with no V128 raster addition.');
   const entries=validateSpriteEntriesV116(manifests.flatMap(m=>m.assets));
   const rawApp=await readFile(resolve(root,'modules/aliens-1986/v114/preview/app.mjs'),'utf8');
   assert.equal(hash(rawApp),'a89b5cde04481006c94a5fdaedf9ce7e178109c24a93ccb78b4851a1822350f3');
@@ -222,7 +237,9 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   replaceApp('Les costumes sont distincts mais restent procéduraux stylisés.','Les images disponibles habillent les personnages et objets ; les poses absentes gardent le rendu de secours. Les clés de pose ne constituent pas des cycles animés complets.');
   const showAnchor='if(!name)canvas.focus();}',showHook='if(!name)canvas.focus();renderer.rasterDefeatPanelV127?.(name,session);}';
   replaceApp(showAnchor,showHook);
-  assert.equal(after['preview/app.mjs'].source,expectedApp,'Only the six prior atlas/copy edits and exact V127 app.show hook are admitted.');
+  const trackerAnchor="d.fillText('PAS UNE CARTE RADAR',129,58);";
+  replaceApp(trackerAnchor,trackerAnchor+'renderer.rasterTrackerV128?.(cv,session);');
+  assert.equal(after['preview/app.mjs'].source,expectedApp,'Only the six prior atlas/copy edits, exact V127 app.show hook and exact V128 tracker HUD hook are admitted.');
   assert.equal(after['preview/app.mjs'].sha256,hash(expectedApp));
   assert.deepEqual(after['preview/app.mjs'].deps,{...before['preview/app.mjs'].deps,'../v122/raster-atlas-v122.mjs':'v122/raster-atlas-v122.mjs'});
   assert.equal(after['preview/app.mjs'].deps['../v122/raster-atlas-v122.mjs'],'v122/raster-atlas-v122.mjs');

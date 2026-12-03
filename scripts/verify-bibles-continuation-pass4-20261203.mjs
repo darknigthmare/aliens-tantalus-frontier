@@ -12,6 +12,7 @@ import {
   reviewedBiblesContinuationPass2Digest20261202 as reviewedFromFirst,
   reviewedBiblesContinuationPass3Digest20261202 as reviewedFromSecond,
   reviewedBiblesContinuationPass4Digest20261203 as reviewed,
+  reviewedBiblesContinuationPass5Digest20261203 as reviewedNext,
   verifyBiblesContinuationPass4_20261203 as verify,
   avpHostRuntimeSources20261125 as runtimeView
 } from './audit-dlc-avp-2004-20261125.mjs';
@@ -54,7 +55,7 @@ test('pass 4 verifies current bytes without self-admission, transferred executio
       assert.notEqual(hash, '0'.repeat(64));
     }
     assert.notEqual(receipt.previousSha256, receipt.currentSha256, path);
-    assert.equal(digest(readSource(path)), receipt.currentSha256, 'Current bytes differ from the frozen receipt: ' + path);
+    assert.equal(digest(readSource(path)), reviewedNext(path, receipt.currentSha256), 'Current bytes differ from the composed frozen receipts: ' + path);
   }
   assert.deepEqual(verify(), { successors: rows.length, historicalEvidenceTransferred: false, approved1to1: 0 });
 });
@@ -66,14 +67,14 @@ test('pass 4 requires the exact published predecessor and rejects forged, older 
       assert.equal(receipt.previousSha256, predecessor.currentSha256, path);
       assert.throws(() => reviewed(path, predecessor.previousSha256), /Broken third-pass-to-bibles-pass-4/);
     }
-    assert.equal(reviewed(path, receipt.previousSha256), receipt.currentSha256, path);
+    assert.equal(reviewed(path, receipt.previousSha256), reviewedNext(path, receipt.currentSha256), path);
     assert.throws(() => reviewed(path, '0'.repeat(64)), /Broken third-pass-to-bibles-pass-4/);
     const forged = (receipt.previousSha256[0] === 'a' ? 'b' : 'a') + receipt.previousSha256.slice(1);
     assert.throws(() => reviewed(path, forged), /Broken third-pass-to-bibles-pass-4/);
     assert.throws(() => reviewed(path, receipt.currentSha256), /Broken third-pass-to-bibles-pass-4/);
-    if (third[path]) assert.equal(reviewedFromSecond(path, third[path].previousSha256), receipt.currentSha256, path);
-    if (second[path]) assert.equal(reviewedFromFirst(path, second[path].previousSha256), receipt.currentSha256, path);
-    if (first[path]) assert.equal(reviewedFromMain(path, first[path].previousSha256), receipt.currentSha256, path);
+    if (third[path]) assert.equal(reviewedFromSecond(path, third[path].previousSha256), reviewedNext(path, receipt.currentSha256), path);
+    if (second[path]) assert.equal(reviewedFromFirst(path, second[path].previousSha256), reviewedNext(path, receipt.currentSha256), path);
+    if (first[path]) assert.equal(reviewedFromMain(path, first[path].previousSha256), reviewedNext(path, receipt.currentSha256), path);
   }
   for (const path of ['src/unlisted.js', '__proto__', 'constructor'])
     assert.equal(reviewed(path, 'historical'), 'historical');
@@ -90,12 +91,12 @@ test('pass 4 detects missing and changed real worker, player and reload source b
   }
 });
 
-test('runtime views traverse all four exact bible endpoints, preserve inputs and remain idempotent', () => {
+test('runtime views traverse all four historical bible endpoints to the latest reviewed bytes, preserve inputs and remain idempotent', () => {
   const rows = entries();
   for (const [path, receipt] of rows) {
     const endpoints = new Set([receipt.previousSha256, receipt.currentSha256,
       ...[first[path], second[path], third[path]].filter(Boolean).flatMap(row => [row.previousSha256, row.currentSha256])]);
-    const expected = { [path]: receipt.currentSha256 };
+    const expected = { [path]: reviewedNext(path, receipt.currentSha256) };
     for (const endpoint of endpoints) {
       const input = Object.freeze({ [path]: endpoint });
       const result = runtimeView(input);
@@ -108,7 +109,7 @@ test('runtime views traverse all four exact bible endpoints, preserve inputs and
   }
   const mixed = { 'src/unlisted.js': 'historical', ...Object.fromEntries(rows.map(([path, receipt]) =>
     [path, first[path]?.previousSha256 || second[path]?.previousSha256 || third[path]?.previousSha256 || receipt.previousSha256])) };
-  const expected = { 'src/unlisted.js': 'historical', ...Object.fromEntries(rows.map(([path, receipt]) => [path, receipt.currentSha256])) };
+  const expected = { 'src/unlisted.js': 'historical', ...Object.fromEntries(rows.map(([path, receipt]) => [path, reviewedNext(path, receipt.currentSha256)])) };
   assert.deepEqual(runtimeView(mixed), expected);
   assert.deepEqual(runtimeView(expected), expected);
   assert.deepEqual(runtimeView({ 'src/unlisted.js': 'historical' }), { 'src/unlisted.js': 'historical' });

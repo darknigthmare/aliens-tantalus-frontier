@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.22.0",
+  "release": "0.23.0",
   "sourceModuleVersion": "0.10.0",
   "verified1to1": false,
   "assets": [
@@ -3851,6 +3851,262 @@
       "actors": [
         "karine-hold"
       ]
+    },
+    {
+      "id": "tennessee-eva-walk-01",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2291156,
+      "sha256": "57c86e7461e7c7c2e6644048aa90aad4b090964ab4fcaff93aa7c850e8f6a4c4",
+      "alphaBounds": [
+        84,
+        43,
+        927,
+        1469
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        473.5,
+        1469
+      ],
+      "logicalHeight": 134.20040622884224,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-02",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2192097,
+      "sha256": "219300649a6485680982cea6c58169d4481d4f18171cf3f6268d6200fb9e5433",
+      "alphaBounds": [
+        98,
+        41,
+        933,
+        1478
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        506.0,
+        1478
+      ],
+      "logicalHeight": 135.23561272850372,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-03",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2020923,
+      "sha256": "71abf16ff1876dfe8de21de14e1e2dfaa33af1c9b792262d243e0f1d0370e7ef",
+      "alphaBounds": [
+        151,
+        33,
+        934,
+        1478
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        508.5,
+        1478
+      ],
+      "logicalHeight": 135.98849018280296,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-04",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2122269,
+      "sha256": "015b3b5c3c00d4ebcc7c372f25d9e614356d59e2eca870e1f43f3411fe06839c",
+      "alphaBounds": [
+        89,
+        30,
+        860,
+        1507
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        548.75,
+        1507
+      ],
+      "logicalHeight": 139.0,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-05",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-05.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2245852,
+      "sha256": "9c9783a066e346b0873aa57a371e3b5cd7ee615b96fdd27e23dd1fb40af209fb",
+      "alphaBounds": [
+        41,
+        59,
+        986,
+        1446
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        518.5,
+        1446
+      ],
+      "logicalHeight": 130.53012863913338,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-06",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2220830,
+      "sha256": "a53e7347b4a29c5ffc941b52ad5fedaafd4f24c8e0adde9cce541ba553c3f8a7",
+      "alphaBounds": [
+        107,
+        56,
+        916,
+        1472
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        504.0,
+        1472
+      ],
+      "logicalHeight": 133.25930941096817,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-07",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2080146,
+      "sha256": "db28bae40e7db305d2a99632f93f0c3170a0f6031fc132c2c53807d2bc852a2d",
+      "alphaBounds": [
+        120,
+        23,
+        829,
+        1488
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        496.25,
+        1488
+      ],
+      "logicalHeight": 137.87068381855113,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-08",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2143703,
+      "sha256": "b2d6b0f16dded9b8391ad24efe6e5a81534590307918147eaaba6b5f5582e015",
+      "alphaBounds": [
+        140,
+        23,
+        991,
+        1454
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        550.0,
+        1454
+      ],
+      "logicalHeight": 134.6709546377793,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
     }
   ],
   "cycles": [
@@ -4049,6 +4305,27 @@
         "karine-walk-06",
         "karine-walk-07",
         "karine-walk-08"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "tennessee-eva"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "tennessee-eva-walk-01",
+        "tennessee-eva-walk-02",
+        "tennessee-eva-walk-03",
+        "tennessee-eva-walk-04",
+        "tennessee-eva-walk-05",
+        "tennessee-eva-walk-06",
+        "tennessee-eva-walk-07",
+        "tennessee-eva-walk-08"
       ]
     }
   ]

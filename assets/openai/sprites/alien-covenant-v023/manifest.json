@@ -1,0 +1,602 @@
+{
+  "schemaVersion": 1,
+  "version": "0.23.0",
+  "release": "0.23.0",
+  "exact": false,
+  "verified1to1": false,
+  "title": "Tennessee EVA — eight original Big Yellow patrol phases",
+  "nativeConsumer": {
+    "id": "tennessee-eva",
+    "room": "sailaccess",
+    "role": "tennessee-eva",
+    "profile": "tennessee-eva",
+    "speed": 22,
+    "route": [
+      {
+        "x": 1160,
+        "z": 0.5
+      },
+      {
+        "x": 1230,
+        "z": 0.5
+      }
+    ],
+    "untilVisited": "landing"
+  },
+  "scalePolicy": "One fixed pixels-to-world scale across eight intact originals, max139gameunits matching the historical idle. Horizontal torso-band alpha centre avoids alternating-foot pivot jumps; vertical anchor is measured alpha bottom.",
+  "pixelsToWorldScale": 0.0941096817874069,
+  "sourceReferences": [
+    {
+      "path": "assets/openai/sprites/alien-covenant-v011/tennessee-eva.png",
+      "sha256": "89f32778b7568347fe8f78f90631de93a0297b627fa5cd4f6d59a119402f8967",
+      "scope": "Established generated idle identity; no newly inspected primary face reference or 1:1 facial certification."
+    },
+    {
+      "file": "fbfx-eva-1.jpg",
+      "url": "https://static.wixstatic.com/media/a9c6f0_e5b2977e5a524994adf40603479d8f12~mv2.jpg",
+      "source": "https://www.fbfx.co.uk/film-alien-covenant",
+      "credit": "FBFX official Alien: Covenant film effects/costume portfolio",
+      "bytes": 8291303,
+      "sha256": "0cc8b9ea15d50883ddbbd8950e9a49a941af8e0fe8bfda0b109bbb4da6e1812e",
+      "visuallyInspected": true,
+      "referenceScope": "FBFX primary film EVA equipment; full-body view is small/underlit. Workshop image documents suit only; workshop participant is not Tennessee."
+    },
+    {
+      "file": "fbfx-eva-2.jpg",
+      "url": "https://static.wixstatic.com/media/a9c6f0_266c692901d74f479c8e1fcd5f42ae95~mv2.jpg",
+      "source": "https://www.fbfx.co.uk/film-alien-covenant",
+      "credit": "FBFX official Alien: Covenant film effects/costume portfolio",
+      "bytes": 107584,
+      "sha256": "6a577e75e238f99b94068fbddd7829a9739a3a9392c7b369c27cb161129c6aaf",
+      "visuallyInspected": true,
+      "referenceScope": "FBFX primary film EVA equipment; full-body view is small/underlit. Workshop image documents suit only; workshop participant is not Tennessee."
+    },
+    {
+      "file": "fbfx-eva-6.jpg",
+      "url": "https://static.wixstatic.com/media/a9c6f0_d6813df5495d4a2c9b9b605f30c2fe57~mv2.jpg",
+      "source": "https://www.fbfx.co.uk/film-alien-covenant",
+      "credit": "FBFX official Alien: Covenant film effects/costume portfolio",
+      "bytes": 144323,
+      "sha256": "2ae5fcb6a0c05c2e6d62c96c316ce24c0204911fbbeb6ef700bdc2d8b6871b26",
+      "visuallyInspected": true,
+      "referenceScope": "FBFX primary film EVA equipment; full-body view is small/underlit. Workshop image documents suit only; workshop participant is not Tennessee."
+    }
+  ],
+  "assets": [
+    {
+      "id": "tennessee-eva-walk-01",
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-01.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "tennessee-eva",
+      "state": "walk",
+      "phaseName": "contact-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2291156,
+      "sha256": "57c86e7461e7c7c2e6644048aa90aad4b090964ab4fcaff93aa7c850e8f6a4c4",
+      "gitBlobSha": "8f8f8c66451fcdebcb881662d6ee0b9e4de3a5bb",
+      "alphaBounds": [
+        84,
+        43,
+        927,
+        1469
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        473.5,
+        1469
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of the visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 680.0
+      },
+      "logicalHeight": 134.20040622884224,
+      "sourceFacing": 1,
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Produce ONE full-body transparent game-animation sprite of Tennessee Faris from Alien: Covenant (2017), inside his bulky yellow BIG YELLOW hard EVA suit. Image1 is the established generated game idle: keep his exact broad proportions, bearded face behind the helmet window, yellow armor construction, helmet cage/lights/antenna/backpack, dark flexible joints, silver joint rings, segmented gloves and massive boots. Images2 and3 are PRIMARY FBFX film equipment references, not extra people. Maintain a right-facing three-quarter SIDE view, same camera and suit scale as image1; face looks along travel to the RIGHT. The rigid chest/helmet stay upright and coherent; only articulated shoulders/hips/knees/ankles change. This is a conservative heavy mechanical WALK, not a run, leap, ballet pose, kneeling pose or zero-gravity floating. Hands EMPTY, modest natural opposing arm swing. Exactly one person and ONE phase. Entire helmet/antenna and both complete boot soles visible. Generous transparent padding on ALL sides (aim 10%). Genuine transparent alpha background, no backdrop, floor, shadow, black halo, yellow aura, fog or text labels. Preserve opaque physical suit and clear helmet glazing; no transparent body. Do not copy the existing idle's outer yellow glow. Do not add a tether or machinery to this isolated character. Photographed materials, consistent warm yellow paint and light scuffs; no invented new suit markings. Lower-body joint motion is an explicit game adaptation, not a claim of filmed motion capture.\nWALK PHASE 01 / contact-near: Near leg (camera side) reaches FORWARD/right, knee mostly extended, front boot heel gently contacting the baseline; far leg is back with heel lifting, toe at baseline. Near arm back, far arm forward. Clear grounded contact with a restrained stride.",
+      "inputReferences": [
+        "/workspace/tantalus-bibles-current-20261202/assets/openai/sprites/alien-covenant-v011/tennessee-eva.png",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-1.jpg",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-2.jpg"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 931066,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Walking articulation and joint clearance are a game adaptation; not filmed gait or mechanical engineering certification.",
+        "Subtle camera, paint detail, face and lettering variation remain unverified; inverse view is mirrored.",
+        "Low-alpha edge residuals<=1 are retained; no image pixels have been retouched."
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-02",
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-02.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "tennessee-eva",
+      "state": "walk",
+      "phaseName": "down-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2192097,
+      "sha256": "219300649a6485680982cea6c58169d4481d4f18171cf3f6268d6200fb9e5433",
+      "gitBlobSha": "193e58447223c931fbac46e74c6b2279cb7617a3",
+      "alphaBounds": [
+        98,
+        41,
+        933,
+        1478
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        506.0,
+        1478
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of the visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 694
+      },
+      "logicalHeight": 135.23561272850372,
+      "sourceFacing": 1,
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Produce ONE full-body transparent game-animation sprite of Tennessee Faris from Alien: Covenant (2017), inside his bulky yellow BIG YELLOW hard EVA suit. Image1 is the preceding accepted generated walk phase: keep his exact broad proportions, bearded face behind the helmet window, yellow armor construction, helmet cage/lights/antenna/backpack, dark flexible joints, silver joint rings, segmented gloves and massive boots. Images2 and3 are PRIMARY FBFX film equipment references, not extra people. Maintain a right-facing three-quarter SIDE view, same camera and suit scale as image1; face looks along travel to the RIGHT. The rigid chest/helmet stay upright and coherent; only articulated shoulders/hips/knees/ankles change. This is a conservative heavy mechanical WALK, not a run, leap, ballet pose, kneeling pose or zero-gravity floating. Hands EMPTY, modest natural opposing arm swing. Exactly one person and ONE phase. Entire helmet/antenna and both complete boot soles visible. Generous transparent padding on ALL sides (aim 10%). Genuine transparent alpha background, no backdrop, floor, shadow, black halo, yellow aura, fog or text labels. Preserve opaque physical suit and clear helmet glazing; no transparent body. Do not copy the existing idle's outer yellow glow. Do not add a tether or machinery to this isolated character. Photographed materials, consistent warm yellow paint and light scuffs; no invented new suit markings. Lower-body joint motion is an explicit game adaptation, not a claim of filmed motion capture.\nPreserve the leg/arm ownership and costume of attached phase1, progressing it into the NEXT phase; do not revert to the other half-stride. WALK PHASE 2 down-near: After near-heel contact: near/support boot is now flat under the forward half of the body and its knee flexes slightly to absorb weight; far/rear boot leaves the ground with knee bending. Pelvis a little lower than contact. Arms advance subtly toward their neutral crossing.",
+      "inputReferences": [
+        "/workspace/generated_images/exec-4db86181-3582-4572-b6cd-3847a2386467.png",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-1.jpg",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-2.jpg"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 951642,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Walking articulation and joint clearance are a game adaptation; not filmed gait or mechanical engineering certification.",
+        "Subtle camera, paint detail, face and lettering variation remain unverified; inverse view is mirrored.",
+        "Low-alpha edge residuals<=1 are retained; no image pixels have been retouched."
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-03",
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-03.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "tennessee-eva",
+      "state": "walk",
+      "phaseName": "passing-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2020923,
+      "sha256": "71abf16ff1876dfe8de21de14e1e2dfaa33af1c9b792262d243e0f1d0370e7ef",
+      "gitBlobSha": "515dc849af62bd705875ad3ca150a218b8b6984f",
+      "alphaBounds": [
+        151,
+        33,
+        934,
+        1478
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        508.5,
+        1478
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of the visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 569
+      },
+      "logicalHeight": 135.98849018280296,
+      "sourceFacing": 1,
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Produce ONE full-body transparent game-animation sprite of Tennessee Faris from Alien: Covenant (2017), inside his bulky yellow BIG YELLOW hard EVA suit. Image1 is the established generated game idle: keep his exact broad proportions, bearded face behind the helmet window, yellow armor construction, helmet cage/lights/antenna/backpack, dark flexible joints, silver joint rings, segmented gloves and massive boots. Images2 and3 are PRIMARY FBFX film equipment references, not extra people. Maintain a right-facing three-quarter SIDE view, same camera and suit scale as image1; face looks along travel to the RIGHT. The rigid chest/helmet stay upright and coherent; only articulated shoulders/hips/knees/ankles change. This is a conservative heavy mechanical WALK, not a run, leap, ballet pose, kneeling pose or zero-gravity floating. Hands EMPTY, modest natural opposing arm swing. Exactly one person and ONE phase. Entire helmet/antenna and both complete boot soles visible. Generous transparent padding on ALL sides (aim 10%). Genuine transparent alpha background, no backdrop, floor, shadow, black halo, yellow aura, fog or text labels. Preserve opaque physical suit and clear helmet glazing; no transparent body. Do not copy the existing idle's outer yellow glow. Do not add a tether or machinery to this isolated character. Photographed materials, consistent warm yellow paint and light scuffs; no invented new suit markings. Lower-body joint motion is an explicit game adaptation, not a claim of filmed motion capture.\nWALK PHASE 03 / passing-near: Distinct PASSING pose: near/support leg is nearly vertical directly under the pelvis, boot planted. Far/SWING knee is visibly FLEXED and passes directly UNDER/near the pelvis, boot raised behind its knee, close beside support shin, NOT stretched far forward. Both knees and feet remain readable. Arms close to neutral. Never reuse the contact stance.",
+      "inputReferences": [
+        "/workspace/tantalus-bibles-current-20261202/assets/openai/sprites/alien-covenant-v011/tennessee-eva.png",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-1.jpg",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-2.jpg"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 998005,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Walking articulation and joint clearance are a game adaptation; not filmed gait or mechanical engineering certification.",
+        "Subtle camera, paint detail, face and lettering variation remain unverified; inverse view is mirrored.",
+        "Low-alpha edge residuals<=1 are retained; no image pixels have been retouched."
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-04",
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-04.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "tennessee-eva",
+      "state": "walk",
+      "phaseName": "up-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2122269,
+      "sha256": "015b3b5c3c00d4ebcc7c372f25d9e614356d59e2eca870e1f43f3411fe06839c",
+      "gitBlobSha": "66817df54de145577f2d83141b2ac0e30f876ecf",
+      "alphaBounds": [
+        89,
+        30,
+        860,
+        1507
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        548.75,
+        1507
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of the visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 323
+      },
+      "logicalHeight": 139.0,
+      "sourceFacing": 1,
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Produce ONE full-body transparent game-animation sprite of Tennessee Faris from Alien: Covenant (2017), inside his bulky yellow BIG YELLOW hard EVA suit. Image1 is the preceding accepted generated walk phase: keep his exact broad proportions, bearded face behind the helmet window, yellow armor construction, helmet cage/lights/antenna/backpack, dark flexible joints, silver joint rings, segmented gloves and massive boots. Images2 and3 are PRIMARY FBFX film equipment references, not extra people. Maintain a right-facing three-quarter SIDE view, same camera and suit scale as image1; face looks along travel to the RIGHT. The rigid chest/helmet stay upright and coherent; only articulated shoulders/hips/knees/ankles change. This is a conservative heavy mechanical WALK, not a run, leap, ballet pose, kneeling pose or zero-gravity floating. Hands EMPTY, modest natural opposing arm swing. Exactly one person and ONE phase. Entire helmet/antenna and both complete boot soles visible. Generous transparent padding on ALL sides (aim 10%). Genuine transparent alpha background, no backdrop, floor, shadow, black halo, yellow aura, fog or text labels. Preserve opaque physical suit and clear helmet glazing; no transparent body. Do not copy the existing idle's outer yellow glow. Do not add a tether or machinery to this isolated character. Photographed materials, consistent warm yellow paint and light scuffs; no invented new suit markings. Lower-body joint motion is an explicit game adaptation, not a claim of filmed motion capture.\nPreserve the leg/arm ownership and costume of attached phase3, progressing it into the NEXT phase; do not revert to the other half-stride. WALK PHASE 4 up-near: Distinct UP/transfer pose AFTER passing: near/support heel raised onto its toe, support leg straightening and pelvis slightly raised; far bent swing knee moves just ahead of hip and far boot is lifted in a modest armored stride. Keep swing knee bent, not an exaggerated high march; not another two-heel contact. Near arm starts forward and far arm starts back.",
+      "inputReferences": [
+        "/workspace/generated_images/exec-ec4d9aa6-c395-463c-b61c-47701dd319fd.png",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-1.jpg",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-2.jpg"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 991808,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Walking articulation and joint clearance are a game adaptation; not filmed gait or mechanical engineering certification.",
+        "Subtle camera, paint detail, face and lettering variation remain unverified; inverse view is mirrored.",
+        "Low-alpha edge residuals<=1 are retained; no image pixels have been retouched."
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-05",
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-05.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "tennessee-eva",
+      "state": "walk",
+      "phaseName": "contact-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2245852,
+      "sha256": "9c9783a066e346b0873aa57a371e3b5cd7ee615b96fdd27e23dd1fb40af209fb",
+      "gitBlobSha": "46dbf71145b5e67517cf3269427acca2bb32c32a",
+      "alphaBounds": [
+        41,
+        59,
+        986,
+        1446
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        518.5,
+        1446
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of the visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 791.0
+      },
+      "logicalHeight": 130.53012863913338,
+      "sourceFacing": 1,
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Produce ONE full-body transparent game-animation sprite of Tennessee Faris from Alien: Covenant (2017), inside his bulky yellow BIG YELLOW hard EVA suit. Image1 is the established generated game idle: keep his exact broad proportions, bearded face behind the helmet window, yellow armor construction, helmet cage/lights/antenna/backpack, dark flexible joints, silver joint rings, segmented gloves and massive boots. Images2 and3 are PRIMARY FBFX film equipment references, not extra people. Maintain a right-facing three-quarter SIDE view, same camera and suit scale as image1; face looks along travel to the RIGHT. The rigid chest/helmet stay upright and coherent; only articulated shoulders/hips/knees/ankles change. This is a conservative heavy mechanical WALK, not a run, leap, ballet pose, kneeling pose or zero-gravity floating. Hands EMPTY, modest natural opposing arm swing. Exactly one person and ONE phase. Entire helmet/antenna and both complete boot soles visible. Generous transparent padding on ALL sides (aim 10%). Genuine transparent alpha background, no backdrop, floor, shadow, black halo, yellow aura, fog or text labels. Preserve opaque physical suit and clear helmet glazing; no transparent body. Do not copy the existing idle's outer yellow glow. Do not add a tether or machinery to this isolated character. Photographed materials, consistent warm yellow paint and light scuffs; no invented new suit markings. Lower-body joint motion is an explicit game adaptation, not a claim of filmed motion capture.\nWALK PHASE 5 contact-far. CRITICAL OPPOSITE HALF-STRIDE correction from attached CONTACT1. Change the limb order: the large NEAREST-CAMERA thigh and shin MUST slope BACK toward the LEFT of the image, its boot trailing far LEFT on the toe. The farther/narrower leg reaches FORWARD toward the RIGHT with the heel on the ground. The large nearest-camera shoulder/arm swings FORWARD RIGHT, with its empty glove clearly IN FRONT of the waist/chest at image-right; far arm goes BACK left. The nearer thigh must NOT be the forward/right thigh as in attached pose1. Keep head/chest facing RIGHT; do NOT flip the whole image. This reversal must be unmistakable.",
+      "inputReferences": [
+        "/workspace/generated_images/exec-4db86181-3582-4572-b6cd-3847a2386467.png",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-1.jpg",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-2.jpg"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 949088,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Walking articulation and joint clearance are a game adaptation; not filmed gait or mechanical engineering certification.",
+        "Subtle camera, paint detail, face and lettering variation remain unverified; inverse view is mirrored.",
+        "Low-alpha edge residuals<=1 are retained; no image pixels have been retouched."
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-06",
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-06.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "tennessee-eva",
+      "state": "walk",
+      "phaseName": "down-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2220830,
+      "sha256": "a53e7347b4a29c5ffc941b52ad5fedaafd4f24c8e0adde9cce541ba553c3f8a7",
+      "gitBlobSha": "492e0d20f9228fa229cc354d6cc784c498f692a1",
+      "alphaBounds": [
+        107,
+        56,
+        916,
+        1472
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        504.0,
+        1472
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of the visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 770
+      },
+      "logicalHeight": 133.25930941096817,
+      "sourceFacing": 1,
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Produce ONE full-body transparent game-animation sprite of Tennessee Faris from Alien: Covenant (2017), inside his bulky yellow BIG YELLOW hard EVA suit. Image1 is the preceding accepted generated walk phase: keep his exact broad proportions, bearded face behind the helmet window, yellow armor construction, helmet cage/lights/antenna/backpack, dark flexible joints, silver joint rings, segmented gloves and massive boots. Images2 and3 are PRIMARY FBFX film equipment references, not extra people. Maintain a right-facing three-quarter SIDE view, same camera and suit scale as image1; face looks along travel to the RIGHT. The rigid chest/helmet stay upright and coherent; only articulated shoulders/hips/knees/ankles change. This is a conservative heavy mechanical WALK, not a run, leap, ballet pose, kneeling pose or zero-gravity floating. Hands EMPTY, modest natural opposing arm swing. Exactly one person and ONE phase. Entire helmet/antenna and both complete boot soles visible. Generous transparent padding on ALL sides (aim 10%). Genuine transparent alpha background, no backdrop, floor, shadow, black halo, yellow aura, fog or text labels. Preserve opaque physical suit and clear helmet glazing; no transparent body. Do not copy the existing idle's outer yellow glow. Do not add a tether or machinery to this isolated character. Photographed materials, consistent warm yellow paint and light scuffs; no invented new suit markings. Lower-body joint motion is an explicit game adaptation, not a claim of filmed motion capture.\nPreserve the leg/arm ownership and costume of attached phase5, progressing it into the NEXT phase; do not revert to the other half-stride. WALK PHASE 6 down-far: After far-heel contact: far/support boot is flat and its knee flexes slightly under weight; near/rear boot lifts off with knee bending. Pelvis a little lower than contact. Reverse the leg ownership of phase2; arms subtly approach neutral. The NEAR leg remains the BACK/swing leg like the attached source; far leg is the front/support, the nearest-camera arm stays in the forward half of its swing.",
+      "inputReferences": [
+        "/workspace/generated_images/exec-37dbe412-5ca6-4236-83aa-53e7b01bf6d3.png",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-1.jpg",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-2.jpg"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 930449,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Walking articulation and joint clearance are a game adaptation; not filmed gait or mechanical engineering certification.",
+        "Subtle camera, paint detail, face and lettering variation remain unverified; inverse view is mirrored.",
+        "Low-alpha edge residuals<=1 are retained; no image pixels have been retouched."
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-07",
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-07.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "tennessee-eva",
+      "state": "walk",
+      "phaseName": "passing-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2080146,
+      "sha256": "db28bae40e7db305d2a99632f93f0c3170a0f6031fc132c2c53807d2bc852a2d",
+      "gitBlobSha": "c980b667b82783461406666540049ba822907c85",
+      "alphaBounds": [
+        120,
+        23,
+        829,
+        1488
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        496.25,
+        1488
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of the visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 575
+      },
+      "logicalHeight": 137.87068381855113,
+      "sourceFacing": 1,
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Produce ONE full-body transparent game-animation sprite of Tennessee Faris from Alien: Covenant (2017), inside his bulky yellow BIG YELLOW hard EVA suit. Image1 is the established generated game idle: keep his exact broad proportions, bearded face behind the helmet window, yellow armor construction, helmet cage/lights/antenna/backpack, dark flexible joints, silver joint rings, segmented gloves and massive boots. Images2 and3 are PRIMARY FBFX film equipment references, not extra people. Maintain a right-facing three-quarter SIDE view, same camera and suit scale as image1; face looks along travel to the RIGHT. The rigid chest/helmet stay upright and coherent; only articulated shoulders/hips/knees/ankles change. This is a conservative heavy mechanical WALK, not a run, leap, ballet pose, kneeling pose or zero-gravity floating. Hands EMPTY, modest natural opposing arm swing. Exactly one person and ONE phase. Entire helmet/antenna and both complete boot soles visible. Generous transparent padding on ALL sides (aim 10%). Genuine transparent alpha background, no backdrop, floor, shadow, black halo, yellow aura, fog or text labels. Preserve opaque physical suit and clear helmet glazing; no transparent body. Do not copy the existing idle's outer yellow glow. Do not add a tether or machinery to this isolated character. Photographed materials, consistent warm yellow paint and light scuffs; no invented new suit markings. Lower-body joint motion is an explicit game adaptation, not a claim of filmed motion capture.\nWALK PHASE 7 passing-far. CRITICAL OPPOSITE PASSING correction from attached PASSING3. The large nearest-camera leg is now the BENT SWING leg: nearest-camera thigh angles SLIGHTLY BACK/LEFT from the hip; knee visibly bent and lower shin tucked BACK LEFT with the boot lifted. The farther/narrower leg is the straight VERTICAL SUPPORT beneath the RIGHT side of the pelvis, with its boot planted. SHOW the near bent thigh/knee OVERLAPPING IN FRONT of the far straight support leg; do NOT draw the nearest-camera knee/shin as the vertical planted support like attached pose3. Both legs must be separately readable. The large nearest-camera shoulder/arm has started moving FORWARD RIGHT, glove ahead of the waist. Head still faces RIGHT, no whole-image flip.",
+      "inputReferences": [
+        "/workspace/generated_images/exec-ec4d9aa6-c395-463c-b61c-47701dd319fd.png",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-1.jpg",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-2.jpg"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 994251,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Walking articulation and joint clearance are a game adaptation; not filmed gait or mechanical engineering certification.",
+        "Subtle camera, paint detail, face and lettering variation remain unverified; inverse view is mirrored.",
+        "Low-alpha edge residuals<=1 are retained; no image pixels have been retouched."
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-08",
+      "path": "assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-08.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "tennessee-eva",
+      "state": "walk",
+      "phaseName": "up-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2143703,
+      "sha256": "b2d6b0f16dded9b8391ad24efe6e5a81534590307918147eaaba6b5f5582e015",
+      "gitBlobSha": "a6536fae570c5ba8844462d8ef8adcb3ec1a0497",
+      "alphaBounds": [
+        140,
+        23,
+        991,
+        1454
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        550.0,
+        1454
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of the visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 264.0
+      },
+      "logicalHeight": 134.6709546377793,
+      "sourceFacing": 1,
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. ONE isolated full-body transparent game sprite, Tennessee Faris from Alien: Covenant in BIG YELLOW hard yellow EVA suit. Images1 and2 are the same established generated character; images3 and4 are primary FBFX film equipment. Preserve face inside helmet, yellow helmet cage/backpack/antenna, chest shell and all silver joint rings, massive yellow segmented gloves and boots. Same RIGHT-facing three-quarter side camera and yellow color. No additional person, floor, shadow, label or halo. Entire body head to sole, transparent alpha outside physical suit, generous empty margins.\nThis is WALK phase08, the OPPOSITE UP/TRANSFER of image2 (phase04), progressing AFTER image1 (phase07). CRITICAL: the LARGE NEAREST-CAMERA THIGH NOW SWINGS FORWARD TO THE RIGHT, its knee just AHEAD/right of the pelvis and clearly bent; its boot lifted just forward of the support shin. The FARTHER leg is the straightening SUPPORT swept BACK LEFT, with only its TOE at ground and heel visibly LIFTED. Pelvis subtly RAISED. Do NOT keep the near boot curled behind like image1. Do NOT plant the front boot flat. Do NOT copy phase04's near-support/far-swing leg ownership. Nearest-camera knee plate overlaps IN FRONT of far leg while raised on image-right; far narrow shin and toe support visible on image-left. Low-amplitude heavy armor walk: bent swing knee around45degrees, foot modestly off ground, not knee-high marching, floating, running or kneeling. Arms counterbalance modestly with nearest arm starting BACK and far arm forward. Keep head/chest upright and facing RIGHT, not a whole-image mirror. This game articulation is not film motion capture.",
+      "inputReferences": [
+        "/workspace/generated_images/exec-d365edd0-3ee2-48b3-9f6b-4d32aced9f50.png",
+        "/workspace/generated_images/exec-9fdeed3e-6525-42fd-9c6b-50096d940003.png",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-1.jpg",
+        "/workspace/work/pass5-covenant/references/fbfx-eva-2.jpg"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 974090,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Walking articulation and joint clearance are a game adaptation; not filmed gait or mechanical engineering certification.",
+        "Subtle camera, paint detail, face and lettering variation remain unverified; inverse view is mirrored.",
+        "Low-alpha edge residuals<=1 are retained; no image pixels have been retouched."
+      ]
+    }
+  ],
+  "cycles": [
+    {
+      "id": "tennessee-eva-walk",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "tennessee-eva"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "tennessee-eva-walk-01",
+        "tennessee-eva-walk-02",
+        "tennessee-eva-walk-03",
+        "tennessee-eva-walk-04",
+        "tennessee-eva-walk-05",
+        "tennessee-eva-walk-06",
+        "tennessee-eva-walk-07",
+        "tennessee-eva-walk-08"
+      ]
+    }
+  ],
+  "discardedCandidateCount": 3,
+  "discardedCandidates": [
+    {
+      "phase": 5,
+      "sha256": "f7682b160d6952d23804806fa9c6f28214cb469560d3d4f44fc85b42119002db",
+      "reason": "Visual inspection: repeats near-forward contact instead of reversing leg/arm ownership.",
+      "inProduction": false
+    },
+    {
+      "phase": 7,
+      "sha256": "713460cff1470116baf5bbc45fe7098928ffb7a3c74109c45e7795b480acd65d",
+      "reason": "Visual inspection: repeats near-support passing instead of opposite-leg passing.",
+      "inProduction": false
+    },
+    {
+      "phase": 8,
+      "sha256": "5a081040a076dfdca62b56b8a387d23681f064cfc2b33a0ccba1dc32e8c379e2",
+      "reason": "Visual inspection: repeats opposite passing with flat support boot; insufficient toe-off/forward transfer.",
+      "inProduction": false
+    }
+  ],
+  "unavailableCurrentPassReference": {
+    "url": "https://img.youtube.com/vi/VLmtyhSV3Ss/maxresdefault.jpg",
+    "reason": "HTTP tunnel403; not used as a newly inspected face source."
+  },
+  "limitations": [
+    "Illustrated grounded walk for the existing game course, not the film’s weightless solar-sail choreography.",
+    "Hard-shell articulation, lower legs, boot contacts and reverse view remain adaptations; film face/lettering not certified.",
+    "Native route/speed/collision/retirement/save format unchanged; no new actor or console presence.",
+    "David V016 retains five incomplete catalogue poses; no rejected historical generation is retried."
+  ]
+}

@@ -19,7 +19,8 @@
     'ricks-bridge': Object.freeze({ room: 'bridge', role: 'ricks', profile: 'ricks', untilVisited: 'infirmary' }),
     'oram-bridge': Object.freeze({ room: 'bridge', role: 'oram', profile: 'oram', untilVisited: 'landing' }),
     'faris-cockpit': Object.freeze({ room: 'landercockpit', role: 'faris', profile: 'faris', untilVisited: 'burning' }),
-    'karine-hold': Object.freeze({ room: 'landerhold', role: 'karine', profile: 'karine', untilVisited: 'medlander' })
+    'karine-hold': Object.freeze({ room: 'landerhold', role: 'karine', profile: 'karine', untilVisited: 'medlander' }),
+    'tennessee-eva': Object.freeze({ room: 'sailaccess', role: 'tennessee-eva', profile: 'tennessee-eva', untilVisited: 'landing' })
   });
   const WEAPON_BOX = {
     f90: [-9, -19, 75, 21], sl40: [-9, -19, 75, 26],

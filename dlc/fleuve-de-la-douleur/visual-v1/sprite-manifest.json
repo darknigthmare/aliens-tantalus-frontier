@@ -2562,6 +2562,90 @@
         "status": "project-reference-adaptation",
         "note": "Habillage statique du décor washer dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
       }
+    },
+    {
+      "id": "prop-grille",
+      "file": "assets/prop-grille.png",
+      "bounds": {
+        "x": 143,
+        "y": 128,
+        "w": 1513,
+        "h": 618
+      },
+      "anchor": {
+        "x": 899.5,
+        "y": 746
+      },
+      "sha256": "c46f7b9ae0c8f82186b0b99104a4cc6db46f18224912a3b2597ba7735cc92338",
+      "height": 65,
+      "category": "prop",
+      "targetIds": [
+        "grille"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor grille dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Aucune ouverture, interaction ou signal supplémentaire créé. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-hatch",
+      "file": "assets/prop-hatch.png",
+      "bounds": {
+        "x": 144,
+        "y": 163,
+        "w": 742,
+        "h": 1185
+      },
+      "anchor": {
+        "x": 515.0,
+        "y": 1348
+      },
+      "sha256": "cf4b3456ec370f4a34c360f11b89fff707b2e8145fc952b299a224d66039ec97",
+      "height": 170,
+      "category": "prop",
+      "targetIds": [
+        "hatch"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor hatch dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Aucune ouverture, interaction ou signal supplémentaire créé. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-crate",
+      "file": "assets/prop-crate.png",
+      "bounds": {
+        "x": 152,
+        "y": 125,
+        "w": 1229,
+        "h": 776
+      },
+      "anchor": {
+        "x": 766.5,
+        "y": 901
+      },
+      "sha256": "aaea4483eb13436bd789ebe2b85369461c1d6304431d31cf4c5beaa482e0d74d",
+      "height": 73,
+      "category": "prop",
+      "targetIds": [
+        "crate"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor crate dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Plaque vierge ; légende W-Y peinte séparément par le texte natif. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      }
     }
   ]
 }

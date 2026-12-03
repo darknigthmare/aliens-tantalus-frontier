@@ -4,6 +4,45 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## Lot 9 — grille, panneau et caisse de fret
+
+Trois nouveaux originaux ImageGen, soit **4 649 920 octets**, portent le
+registre à **94 PNG runtime**. Les références principales sont des rendus
+Canvas complets des objets v0.9 réellement présents ; le PNG de console
+précédent sert uniquement de référence de matériaux et de palette. Les
+fichiers livrés restent byte-identiques aux sorties, sans retouche,
+recadrage ou conversion.
+
+Le raccord couvre **neuf consommateurs décoratifs** : six grilles dans les
+trois conduits, le panneau fermé de la navette et les deux caisses de fret
+du magasin. Les **neuf caisses avec emprise physique** gardent leur dessin
+natif intégral, dont le libellé SERVICE. La légende W-Y des deux caisses
+décoratives est peinte par le texte natif au-dessus de la plaque vierge du
+PNG. Les portails, objectifs, conteneurs interactifs, écrans et signaux
+restent gérés par leurs consommateurs natifs.
+
+Les enveloppes proviennent des véritables appels Canvas : grille 134 × 65,
+panneau 115 × 170 et caisse 106 × 73 unités du modèle. Chaque PNG garde son
+ratio complet et son ancre basse ; il est contenu dans l’enveloppe sans
+étirement. Les proportions générées diffèrent légèrement du dessin de
+référence : ce sont des adaptations du projet, sans fidélité film/roman
+1:1 certifiée. Une image absente ou invalide restitue le dessin natif.
+La bible suit désormais **181 sujets sans image dédiée** et **180 fiches
+sans aucune image** ; les variantes physiques restent un travail distinct.
+
+La recette locale passe **38 tests Node** et **283 contrôles Chromium**,
+avec les **94 PNG décodés**, **23 captures** et aucune erreur JavaScript,
+HTTP ou réseau. Ses limites sont consignées dans le registre de génération.
+Les salles sont des départs déclarés, importés par l’interface ordinaire ;
+les conduits utilisent Newt au chapitre d’index 6 et la navette Brackett au
+chapitre d’index 13. Le premier décor caisse reste partiellement masqué par
+le volet natif : ses appels de rendu sont observés, tandis que le second
+est centré pour les captures. Les observations des neuf consommateurs ne
+signifient donc pas neuf silhouettes simultanément visibles. Collision,
+détour en profondeur, ouverture sur E, transfert de la réserve finie et
+recharge de page utilisent les véritables commandes du jeu. Aucun parcours
+continu de campagne, cache hors ligne ou nouveau résultat CI n’est revendiqué.
+
 ## Lot 8 — console, loisirs et buanderie, 3 décembre 2026
 
 Trois nouveaux originaux ImageGen, soit **5 070 751 octets**, portent le
