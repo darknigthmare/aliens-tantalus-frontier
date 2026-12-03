@@ -1,0 +1,329 @@
+{
+  "schema": 186,
+  "baseCommit": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+  "scope": "Two existing missing costume identities with primary creator references: one production suit and one explicitly labelled preproduction-concept variant. No final Dark Descent model certification.",
+  "outfits": [
+    {
+      "slug": "fireteam-ape-mk3",
+      "name": "APE Mk.3 · adaptation Ophion",
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "sourceCharacter": "APEsuit Mk.3 · modèle de production",
+      "description": "Plaques ivoire usées, sous-couche grège, gants sombres et bottes noires ; casque grillagé amovible, adapté sur votre opérateur.",
+      "references": [
+        "https://ophionstudios.artstation.com/projects/QXge8B",
+        "https://store.steampowered.com/app/1643354/"
+      ],
+      "limits": [
+        "Références : planche face, dos, profil et chaussures du studio producteur Ophion, recoupée aux captures officielles du Frontier Freelancer Pack.",
+        "Textures, petits raccords et vues opposées adaptés ; casque opaque conservant votre identité enregistrée, aucun pack non documenté ajouté.",
+        "Plaques, grille et casque purement cosmétiques ; aucun filtre, protection, jumelles, arme ou ressource fonctionnels délivrés ; fidélité exacte non certifiée."
+      ],
+      "referenceStage": "production-model",
+      "variantLabel": "APE Mk.3 · adaptation du modèle de production",
+      "id": "outfit-fireteam-ape-mk3-v186",
+      "costumeId": "franchise-fireteam-ape-mk3",
+      "label": "APE Mk.3 · adaptation Ophion",
+      "collection": "franchise-modular-v186",
+      "provenance": "game-artist-primary-reference-adaptation",
+      "exact": false,
+      "cosmeticOnly": true,
+      "runtimeMode": "separated-echo9-parts",
+      "slots": {
+        "helmet": "helmet-fireteam-ape-mk3-v186",
+        "mask": null,
+        "torso": "torso-fireteam-ape-mk3-v186",
+        "arms": "arms-fireteam-ape-mk3-v186",
+        "legs": "legs-fireteam-ape-mk3-v186",
+        "back": null
+      }
+    },
+    {
+      "slug": "dark-descent-marine",
+      "name": "Marine de Lethe · étude préliminaire",
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceCharacter": "Marine · concept préliminaire 2018–2019",
+      "description": "Plastron olive sombre à sangles, pantalon tactique et bottes lacées ; casque ouvert amovible, d’après les recherches préliminaires du jeu.",
+      "references": [
+        "https://arnaudgrimber.artstation.com/projects/5vY11z",
+        "https://arnaudgrimber.artstation.com/projects/ob6WQk"
+      ],
+      "limits": [
+        "Variante : concepts préliminaires 2018–2019 publiés par Arnaud Grimber, membre de l’équipe concept Tindalos ; aucun modèle final du jeu revendiqué.",
+        "Armure, base textile, gants, bottes et casque documentés ; vues opposées, petits motifs et peau adaptée à votre opérateur, sans visage ni tatouages copiés.",
+        "Casque, micro et boîtier latéral décoratifs ; pas de radio, caméra, protection, arme ou outil fonctionnels délivrés ; fidélité exacte non certifiée."
+      ],
+      "referenceStage": "preproduction-concept",
+      "variantLabel": "Concept préliminaire 2018–2019 · adaptation, distincte du modèle final",
+      "id": "outfit-dark-descent-marine-v186",
+      "costumeId": "franchise-dark-descent-marine",
+      "label": "Marine de Lethe · étude préliminaire",
+      "collection": "franchise-modular-v186",
+      "provenance": "game-artist-primary-reference-adaptation",
+      "exact": false,
+      "cosmeticOnly": true,
+      "runtimeMode": "separated-echo9-parts",
+      "slots": {
+        "helmet": "helmet-dark-descent-marine-v186",
+        "mask": null,
+        "torso": "torso-dark-descent-marine-v186",
+        "arms": "arms-dark-descent-marine-v186",
+        "legs": "legs-dark-descent-marine-v186",
+        "back": null
+      }
+    }
+  ],
+  "sourceReferences": {
+    "nature": "Primary production studio/game concept artist portfolios, corroborated by official publisher storefront screenshots. All photographs used by ImageGen inspected locally before calls.",
+    "usedPhotographs": [
+      {
+        "file": "fireteam/ophion-2-image-0.jpg",
+        "page": "https://ophionstudios.artstation.com/projects/QXge8B",
+        "visible": "Creator studio explicitly describes character work for Cold Iron. APE03 Suit turnaround shows complete body front/rear/profile, open/closed armor plates, padded sleeves, gauntlets, helmet and exact black boots.",
+        "visuallyInspected": true,
+        "sha256": "62ced9c8f55387b270b1af0a329aa975fd9d64640bafcc83fa5775c9ff761a9f"
+      },
+      {
+        "file": "fireteam/ape-steam-2.jpg",
+        "page": "https://store.steampowered.com/app/1643354/",
+        "visible": "Official publisher Frontier Freelancer screenshot shows textured ivory APE Mk.3 skins with taupe underlayer and wear; page explicitly lists APEsuit Mk.3 and separate helmet. Weapons excluded from generation.",
+        "visuallyInspected": true,
+        "sha256": "9834e7311c06211e4c7774d880851c04e8f1bc0310ae854da82eae3b82eee74d"
+      },
+      {
+        "file": "fireteam/ape-steam-3.jpg",
+        "page": "https://store.steampowered.com/app/1643354/",
+        "visible": "Official head-accessory screenshot shows distinct APE Mk.3 closed helmet with circular lenses and grille; other shown masks/helmets are not substituted.",
+        "visuallyInspected": true,
+        "sha256": "2efac18cda179eb414e4f3e508e918a63dc48590cab5eeb00dcb187a3cba4923"
+      },
+      {
+        "file": "darkdescent/ob6WQk-3.jpg",
+        "page": "https://arnaudgrimber.artstation.com/projects/ob6WQk",
+        "visible": "Creator explicitly labels early armor explorations2018/2019 for Tindalos. Complete chest/shoulder shell front/rear/side and assembly are visible; tiny names/decals omitted.",
+        "visuallyInspected": true,
+        "sha256": "64e66e14e7a537083ed108891a437aa798e5053eaed782e7345041a93d1f23df"
+      },
+      {
+        "file": "darkdescent/ob6WQk-2.jpg",
+        "page": "https://arnaudgrimber.artstation.com/projects/ob6WQk",
+        "visible": "Early olive marine helmet side and headset/camera callouts. Images in embedded reference collage are not treated as an actual final-game costume.",
+        "visuallyInspected": true,
+        "sha256": "68e53b5dc4667c97a6beac73113ebba50a5e46562f8ee6faf1203705540862f9"
+      },
+      {
+        "file": "darkdescent/5vY11z-14.jpg",
+        "page": "https://arnaudgrimber.artstation.com/projects/5vY11z",
+        "visible": "Creator early-character exploration sheet explicitly reads MARINES MANDATORY EQUIPEMENT; complete armored operator with bare arms, gloves, helmet, belt, groin armor, shin pads, boots. Face/tattoos/functional implements omitted.",
+        "visuallyInspected": true,
+        "sha256": "1ec0fb6099d80e6bd020221cacaa158ecabc844ff49a4d1aa95efc40cbf56aaa"
+      },
+      {
+        "file": "darkdescent/5vY11z-13.jpg",
+        "page": "https://arnaudgrimber.artstation.com/projects/5vY11z",
+        "visible": "Creator sheet MARINES BASE labels cotton tank, belt, triple-seam tactical pants and old military boots, full front/rear and boot/sole photos.",
+        "visuallyInspected": true,
+        "sha256": "c1bf693962c55a6c3b057d37d65e1fbe568f3768e668d0902cc57fadf3be83b2"
+      },
+      {
+        "file": "darkdescent/ob6WQk-1.jpg",
+        "page": "https://arnaudgrimber.artstation.com/projects/ob6WQk",
+        "visible": "Creator early shin/knee armor sheet, front/rear/side with two straps and lower edges. Blood marks not copied.",
+        "visuallyInspected": true,
+        "sha256": "a7fac1a0b8649187b4fc979d8f674ebfa5fca1926b6b7464b146fe487ffc7b05"
+      }
+    ],
+    "identityEvidence": [
+      "Ophion explicitly names APE03 Suit and states it created the AFE characters with Cold Iron. Its pictured helmet/plates match official Frontier Freelancer APEsuit Mk.3 screenshots.",
+      "Arnaud Grimber explicitly states he worked on the Tindalos concept team in2018/2019. Both selected projects are titled Early armor/characters explorations. MARINES BASE and MANDATORY EQUIPEMENT labels are visible in the selected sheets.",
+      "The Lethe adaptation is explicitly a preproduction concept in the archive and preset. It does not claim to reproduce the released game model.",
+      "No character identity, class label, source role or clothing variant is inferred only from a filename."
+    ]
+  },
+  "assets": [
+    {
+      "id": "player.echo9.costume-parts-v186.fireteam-ape-mk3.upper",
+      "kind": "costume-upper-parts",
+      "rigType": "echo9",
+      "imageKey": "playerCostumePartsV186:fireteam-ape-mk3:upper",
+      "path": "/assets/openai/sprites/player/costume-parts-v186/fireteam-ape-mk3/upper.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "04e8ac88bcdaf157b2fcff599796826a0aee0adc3e903cc584e20219aea5de43",
+      "sourceFacing": 1,
+      "exact": false,
+      "visualStatus": "adapted-separated-outfit-parts",
+      "provenance": "imagegen-adaptation-of-documented-costume-reference",
+      "pixelEditsAfterGeneration": false,
+      "originalBytesUnmodified": true
+    },
+    {
+      "id": "player.echo9.costume-parts-v186.fireteam-ape-mk3.legs",
+      "kind": "costume-legs-parts",
+      "rigType": "echo9",
+      "imageKey": "playerCostumePartsV186:fireteam-ape-mk3:legs",
+      "path": "/assets/openai/sprites/player/costume-parts-v186/fireteam-ape-mk3/legs.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "98c633e10ce8f801792c31ada5ae7af59818616f7be7c83fd5e320a006976f5b",
+      "sourceFacing": 1,
+      "exact": false,
+      "visualStatus": "adapted-separated-outfit-parts",
+      "provenance": "imagegen-adaptation-of-documented-costume-reference",
+      "pixelEditsAfterGeneration": false,
+      "originalBytesUnmodified": true
+    },
+    {
+      "id": "player.echo9.costume-parts-v186.dark-descent-marine.upper",
+      "kind": "costume-upper-parts",
+      "rigType": "echo9",
+      "imageKey": "playerCostumePartsV186:dark-descent-marine:upper",
+      "path": "/assets/openai/sprites/player/costume-parts-v186/dark-descent-marine/upper.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f84e70ffcd88c2cd0da19f7811939ee9693017402033cb064701c69b222f183b",
+      "sourceFacing": 1,
+      "exact": false,
+      "visualStatus": "adapted-separated-outfit-parts",
+      "provenance": "imagegen-adaptation-of-documented-costume-reference",
+      "pixelEditsAfterGeneration": false,
+      "originalBytesUnmodified": true
+    },
+    {
+      "id": "player.echo9.costume-parts-v186.dark-descent-marine.legs",
+      "kind": "costume-legs-parts",
+      "rigType": "echo9",
+      "imageKey": "playerCostumePartsV186:dark-descent-marine:legs",
+      "path": "/assets/openai/sprites/player/costume-parts-v186/dark-descent-marine/legs.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f607a831af8ccd54821c7d1f749882925f65db727b4c50e18b8a3e390d109f3c",
+      "sourceFacing": 1,
+      "exact": false,
+      "visualStatus": "adapted-separated-outfit-parts",
+      "provenance": "imagegen-adaptation-of-documented-costume-reference",
+      "pixelEditsAfterGeneration": false,
+      "originalBytesUnmodified": true
+    }
+  ],
+  "generation": {
+    "tool": "image_gen",
+    "calls": 5,
+    "retainedAtlases": 4,
+    "technicalRetries": 1,
+    "retryReason": "First Lethe lower atlas duplicated knee pads on thigh pieces. A final image-generation edit removed the two thigh pads and placed all knee caps at the top of the shin components.",
+    "pixelEditsAfterFinalImageGeneration": false,
+    "templateRole": "Existing V183 native separated atlas supplies geometry/layout only; appearance follows the viewed primary source sheets and official game textures.",
+    "previousDraftReview": [
+      {
+        "pass": 4,
+        "sha256": "4d4356ec996db6693d3b6c494854ebe9c1b735e264efc100d7770cf2d812d0e7",
+        "entries": [
+          "covenant-upper-corrected",
+          "prometheus-upper",
+          "prometheus-legs",
+          "covenant-upper",
+          "covenant-legs"
+        ],
+        "review": "Prior technical drafts relate to already integrated historical outfits, not one of the four remaining IDs. Their corrected originals are preserved; no refusal workaround or recertification.",
+        "workReceipt": "pass4-costumes/generation-log.json"
+      },
+      {
+        "pass": 5,
+        "sha256": "6fed8f91e921f381c35decbba299c698cbcf7479a23ad9c8e0e9abb101c3a3ca",
+        "entries": [
+          "v184_dallas_upper",
+          "v184_dallas_legs",
+          "v184_ripley_upper",
+          "v184_ripley_legs"
+        ],
+        "review": "Prior technical drafts relate to already integrated historical outfits, not one of the four remaining IDs. Their corrected originals are preserved; no refusal workaround or recertification.",
+        "workReceipt": "pass5-costumes/generation-log.json"
+      },
+      {
+        "pass": 6,
+        "sha256": "227ad7feb2aeab36547d0347753d49ba5c55c87857b6dc085e0efe47462bb8a5",
+        "entries": [
+          "rain-upper",
+          "rain-legs",
+          "rain-legs-corrected",
+          "hazmat-upper",
+          "hazmat-legs"
+        ],
+        "review": "Prior technical drafts relate to already integrated historical outfits, not one of the four remaining IDs. Their corrected originals are preserved; no refusal workaround or recertification.",
+        "workReceipt": "pass6-costumes/generation-log.json"
+      }
+    ],
+    "moderationWorkarounds": 0,
+    "exact": false
+  },
+  "geometry": {
+    "runtimeBodyPartsMeasured": 50,
+    "helmetPartsMeasured": 4,
+    "backPackParts": 0,
+    "method": "Native alpha connected-component measurement, anatomical anchor transfer and native preview/hub calibration. No source pixels rewritten.",
+    "slots": "Each outfit provides helmet, torso, arms and legs; mask/back remain null. Both preserve all six existing slots and functional equipment independently.",
+    "alpha": "Transparent neck/arm openings measured. APE helmet is opaque as documented; concept helmet has a true transparent open face region. Native light/dark fixtures remain separate from visual reference approval.",
+    "feet": "Four real opposite boot views per lower atlas, measured actual opaque sole rows.",
+    "historicalAtlasCountPreserved": 24
+  },
+  "validation": {
+    "specificNode": "scripts/verify-costume-parts-v186.mjs",
+    "nativePilot": "scripts/qa-costume-parts-v186.py",
+    "nativeModes": "Explicit --source-tree for dev; default requires full source commit, build ID, exact build-info SHA and manifest identity. Served costume modules and local pixels are checked before/after.",
+    "sourceResult": {
+      "status": "passed",
+      "specificNodeTests": 7,
+      "combinedNodeSuites": 6,
+      "combinedNodeTests": 83,
+      "failed": 0,
+      "skipped": 0,
+      "nativeChecks": 30,
+      "nativeCaptures": 202,
+      "coldReloadHubMissionChecks": 6,
+      "observedSourceFiles": 114,
+      "observedServedPipelineModules": 6,
+      "sourceAndPixelsUnchanged": true,
+      "chromium": "154.0.8037.57"
+    },
+    "builtResult": "Pending immutable-build replay; no prior source/build QA transferred."
+  },
+  "remaining": [
+    {
+      "id": "franchise-david8",
+      "status": "missing",
+      "reason": "Direct costume-designer text identifies board-uniform variants, but no adequate primary full visual reference obtained. NECA blue EVA is not substituted."
+    },
+    {
+      "id": "franchise-walter",
+      "status": "missing",
+      "reason": "Holovis and Madame Tussauds primary uniform photos show upper garment; full trousers/boots remain undocumented. Rechecked in synthetics research receipt."
+    },
+    {
+      "id": "franchise-fireteam-specialist",
+      "status": "missing",
+      "reason": "Official release notes document the skin family; inspected creator Lancer/KM57 sheets do not establish which exact model is Specialist, so no class/variant inferred."
+    },
+    {
+      "id": "franchise-dark-descent-technician",
+      "status": "missing",
+      "reason": "Inspected Focus/Steam game images and creator concepts do not establish a distinct Tecker garment. A civilian colony engineer is not substituted."
+    }
+  ],
+  "limits": [
+    "All outfits/atlases exact:false. Generation, source presence, geometry tests and native actions are not canonical 1:1 approval.",
+    "The Lethe outfit is an early concept adaptation, explicitly distinct from the final released game model; final-model fidelity remains unresolved.",
+    "Creator torso turnarounds feed the established three-family mirrored torso renderer. Small asymmetries, fine decals, textured rear details, skin and attachments are adapted.",
+    "APE chest binoculars/canisters and both outfits’ functional implements are omitted. No pack invented; helmets/camera housing/microphone/armor plates are cosmetic and issue no armour, oxygen, filter, weapon, tool, inventory resource or usable camera.",
+    "Lethe retains Echo9 face and identity; no source face/tattoo copied. APE closed helmet conceals the underlying face until removed, without replacing identity.",
+    "Faint low-alpha edge remnants remain in unmodified generated pixels; native light/dark compositing is reviewed separately.",
+    "All31 existing franchise IDs preserved. Four entries still have no playable outfit, and the final-game Lethe clothing remains unverified despite its playable concept variant."
+  ]
+}

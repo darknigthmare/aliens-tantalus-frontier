@@ -1,0 +1,154 @@
+{
+  "schema": "aliens1986-raster-supplement-v130",
+  "version": 130,
+  "presentationVersion": 130,
+  "date": "2026-12-03",
+  "sourceCommit": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+  "baseManifests": [
+    {
+      "path": "docs/development/aliens-1986-sprites-v116/manifest.json",
+      "sha256": "b9213752445a01e293f44bccface374d3d3882e8ae071baefaa75bf04d589af6",
+      "assetCount": 123
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v117/manifest.json",
+      "sha256": "09df948f5ee55c2b9b2494924475b7113468edddfa4d803caaf1323ee4804a62",
+      "assetCount": 7
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v118/manifest.json",
+      "sha256": "ba671cbbd67b8d16fe7b1173fb0f61240e05d0379431589b35a7a81dec963d9e",
+      "assetCount": 11
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v119/manifest.json",
+      "sha256": "ea0eac131e69262aafb1a08398013b941d0cb028c831892752dd6a9ca3c19fb0",
+      "assetCount": 6
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v120/manifest.json",
+      "sha256": "a9e47d98744b2ffe18199ef0e00bc9879379d66b442736d46031c6761ae89437",
+      "assetCount": 4
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v121/manifest.json",
+      "sha256": "80424f4dd7a15fc56759c428d88917e7c2a5b713260c41244184fe6f62906f90",
+      "assetCount": 4
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v122/manifest.json",
+      "sha256": "6579c0f0bd346cb2849e7261b5edce061c495636e7119dd82352cbcfcf5ff780",
+      "assetCount": 9
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v123/manifest.json",
+      "sha256": "6c7da69916b672d109fd324f35740452df51efb29256cee76cf1fcbaa97e737e",
+      "assetCount": 2
+    },
+    {
+      "path": "docs/development/aliens-1986-sprites-v124/manifest.json",
+      "sha256": "953698e33d15d45e9e198f31342cc21fba55242efc5539b41572895c6ab7ad90",
+      "assetCount": 3
+    },
+    {
+      "path": "docs/development/aliens-1986-costumes-v126/manifest.json",
+      "sha256": "c01702b7bfd07ae9886d9b30c3e8a0b2ebf80839d7a9f2cbbab84f91cfabaa22",
+      "assetCount": 1
+    },
+    {
+      "path": "docs/development/aliens-1986-defeats-v127/manifest.json",
+      "sha256": "10fcb14662d9bf2a9a0e07435b9a9e43fe63e3037264567bd94b0f3d6c6e0036",
+      "assetCount": 2
+    }
+  ],
+  "counts": {
+    "base": 172,
+    "added": 2,
+    "total": 174
+  },
+  "addedBytes": 4118439,
+  "filmFidelityValidated": false,
+  "assets": [
+    {
+      "id": "door-frame-damaged",
+      "path": "assets/dlc/aliens-1986/v130/architecture/door-frame-damaged.png",
+      "sha256": "2f1f79a5f629809cccf608d88d7242ad8dfc53d7e5ffd4a1d723eacb4f472af0",
+      "bytes": 1960815,
+      "width": 1024,
+      "height": 1536,
+      "bbox": [
+        126,
+        50,
+        898,
+        1485
+      ],
+      "pivot": [
+        512,
+        1485
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceApertureAlphaRange": [
+        0,
+        2
+      ],
+      "pixelMode": "RGBA",
+      "bboxStatus": "alpha128-measured",
+      "category": "architecture",
+      "pose": "static",
+      "heldWeapon": false,
+      "runtimeEligible": true,
+      "animated": false,
+      "frameCount": 1,
+      "nativeBytesPreserved": true,
+      "filmFidelityValidated": false,
+      "origin": "new-v130-imagegen-reference-edit",
+      "referenceId": "door-frame"
+    },
+    {
+      "id": "door-frame-reinforced",
+      "path": "assets/dlc/aliens-1986/v130/architecture/door-frame-reinforced.png",
+      "sha256": "41a6713dd735f6f96c47b929d009eb0e14a96b01afed11c637a18924d6534bef",
+      "bytes": 2157624,
+      "width": 1024,
+      "height": 1536,
+      "bbox": [
+        79,
+        52,
+        945,
+        1486
+      ],
+      "pivot": [
+        512,
+        1486
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceApertureAlphaRange": [
+        0,
+        15
+      ],
+      "pixelMode": "RGBA",
+      "bboxStatus": "alpha128-measured",
+      "category": "architecture",
+      "pose": "static",
+      "heldWeapon": false,
+      "runtimeEligible": true,
+      "animated": false,
+      "frameCount": 1,
+      "nativeBytesPreserved": true,
+      "filmFidelityValidated": false,
+      "origin": "new-v130-imagegen-reference-edit",
+      "referenceId": "door-frame"
+    }
+  ],
+  "limits": [
+    "Project-specific structural damage and reinforcement, not certified film props.",
+    "Seven admitted front north-wall faces only; native opening is fully clipped out.",
+    "No breached frame, internal/reverse/south-facing frame or new simulation event supplied."
+  ]
+}

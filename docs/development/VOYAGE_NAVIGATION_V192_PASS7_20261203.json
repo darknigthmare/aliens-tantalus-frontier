@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "baseline": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+  "state": "SCOPED_SOURCE_VALIDATED_NOT_GLOBAL_CLOSURE",
+  "lot": "voyage-navigation-body-v192",
+  "task": "T021 remains partial",
+  "newOriginalPngs": 1,
+  "approved1to1": 0,
+  "asset": {
+    "path": "assets/story/voyage-v192/navigation-table-body.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 1772741,
+    "sha256": "e1257415231620bcd3bc04279607653eb7e6134a72b4a008fa09622e2edbec9d",
+    "format": "RGBA8 PNG",
+    "crop": [
+      57,
+      44,
+      2058,
+      649
+    ],
+    "alpha128BoundsXYWH": [
+      57,
+      44,
+      2058,
+      649
+    ],
+    "originalImagegenBytesPreserved": true,
+    "pixelEditingAfterGeneration": false,
+    "exact": false
+  },
+  "sourcesInspected": [
+    {
+      "path": "assets/openai/hub/props/operations-table-side-v72.webp",
+      "sha256": "0b92ad29b041fd218b791aa5659a71360b3c55af24b2368bb7ce0a8941c1be92",
+      "bytes": 380820,
+      "inspectedLocally": true,
+      "scope": "Existing project long-table materials and industrial side-view style; not a canonical franchise 1:1 source."
+    },
+    {
+      "path": "assets/story/voyage-v190/cryopod-base.png",
+      "sha256": "d2a78694fd1b1b847373a6b9ad041c1352e23db3796cda2ad76569a2ba0adeea",
+      "bytes": 1129132,
+      "inspectedLocally": true,
+      "scope": "Existing accepted Tantalus machinery style only; not copied as a new original."
+    },
+    {
+      "path": "specs/015-voyage-interstellaire/tasks.md",
+      "slot": "T021 / voyage-navigation-table",
+      "scope": "Declared still-missing navigation table illustration; source geometry comes from existing VOYAGE_NAV_TABLE_V188."
+    },
+    {
+      "path": "src/hub-voyage-v188.js",
+      "baselineSha256": "efb509fbe0a8964f414d508f862106c995c188ac4775a6df1b044c7b0d630b94",
+      "scope": "Native body geometry x400,w170,h54,floor624,deck0/bridge. Render-only geometry reference made in work; no production placeholder introduced."
+    }
+  ],
+  "generation": {
+    "tool": "ImageGen",
+    "calls": 2,
+    "productionOriginals": 1,
+    "finalPrompt": "Rebuild the navigation-table body in image 1 to match the MUCH TALLER authoritative silhouette in image 2. Image 1 is too flat: its visible body is 2066 pixels wide by396 pixels high, ratio5.22; the required visible body is about2066 pixels wide by656 pixels high, ratio3.15. Image2 is the correct silhouette: a flat, full-width tabletop at the top, then one broad inset central pedestal down to the ground. Keep the overall width, industrial metal materials and restrained copper trim from image1, but extend the lower pedestal vertically by about260 pixels. Add genuine stacked mechanical housing depth below the current tabletop; do not make a wider table and do not leave it floating. Match the top/total height proportions in image2. The result should read as a standing ship navigation table with an inset pedestal, not a shallow capsule base. Do NOT draw a cryopod, hologram, floating projection, monitor rising above the top, person, floor, shadow plane, words or background. Use true transparent alpha outside the entire complete table body, with all edges and feet inside clear canvas margins. Keep the existing wide3:1 canvas. Orthographic side elevation without perspective; no nonuniformly stretched-looking details. Painted 2D game prop.\n",
+    "rejectedCandidate": {
+      "reason": "First body too flat: opaque silhouette ratio5.217 instead native170/54≈3.148. Corrected with a second ImageGen call using the native shape reference. No pixel manipulation. Rejected original retained outside repository.",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1257098,
+      "sha256": "cd237caa1c634c662b55ef6b4776184da82efcee8089ae9b2a9ee270e6283c5a",
+      "toolRefusal": false
+    },
+    "sourceImagesRedistributedAsNewOriginals": false
+  },
+  "nativeConsumer": {
+    "module": "src/hub-voyage-v188.js",
+    "helper": "src/voyage-navigation-art-v192.js",
+    "surface": "Existing deck0/bridge drawInteractionProp only, before actors",
+    "bodyBox": {
+      "x": 400,
+      "width": 170,
+      "height": 54,
+      "floorY": 624
+    },
+    "uniformScale": 0.0826044703595724,
+    "renderedHeight": 53.61030126336249,
+    "nativeTopInsetPixels": 0.38969873663751287,
+    "preserved": [
+      "Native holographic projection, stars and plotted line",
+      "Native E contact, priority110, reach110 and collider bounds",
+      "Native room/deck/Forge guard",
+      "Customizable player and crew draw order",
+      "Native navigation rules, confirmations, costs, pod actions, cinematics and save schema",
+      "Historical V190/V191 originals and exact reused ship PNG"
+    ]
+  },
+  "loadingAndFailure": {
+    "lazy": "Requested once per propImages cache when the actual bridge prop is drawn. No preload at unrelated-room start.",
+    "callbacks": "No onload/onerror callback, timer or animation loop. A late decode cannot address a previous room.",
+    "fallback": "Identical native body primitives while pending, failed, wrong dimensions, unavailable ImageCtor or draw failure. A later hub start retries only this failed image.",
+    "sourcePngDimensionsRequired": [
+      2172,
+      724
+    ]
+  },
+  "verification": {
+    "node": {
+      "passed": 48,
+      "failed": 0,
+      "newNavigationTests": 6,
+      "compatibilityTestsIncluded": 42,
+      "logSha256": "c76a55bbb38a8cfe5cf98ceefe2fa69fcceb305283f2ef7f9ff0dff3177a4bde",
+      "scope": "Production helper/mixin with declared Image/Canvas/Base doubles; cache, absent constructor, constructor failure, decode/dimension/draw errors, guards, no late callbacks, overlays/contacts/state. First5/6 attempt exposed missing inherited stroke starting state and was corrected before the final48 rerun."
+    },
+    "nativeBrowser": {
+      "state": "PASSED_SOURCE_ROUTE",
+      "passedChecks": 18,
+      "captures": [
+        {
+          "file": "desktop-navigation-table-native.png",
+          "sha256": "70d53c77570ea80e77e877345683dfdf771840387a1d663bbaf210ae0d0dabde"
+        },
+        {
+          "file": "desktop-navigation-map-native.png",
+          "sha256": "b8d0438263b3400e58914b32b46e6455c5538ba0e7e4340e1422dd9466ae0d05"
+        },
+        {
+          "file": "mobile-navigation-table-native.png",
+          "sha256": "356f1209e3608c65ff4c1681007ec9aee3d2b0f30251266a8f29a31bf7626e4c"
+        },
+        {
+          "file": "mobile-navigation-map-native.png",
+          "sha256": "113194b31296a278b44768b6a99f4b69905449d8b834f54c09a1d8d2ff6fc855"
+        },
+        {
+          "file": "desktop-navigation-fallback-native.png",
+          "sha256": "61685f195afb874384c1044f90d987427c70e80fb91468153262cc657e200e76"
+        }
+      ],
+      "reportSha256": "5051fa414f07db7dd9ac2d88ec9bdaf73ca420699dfca3c20ff5ea4e188bbabd",
+      "driverSha256": "977e1e4b6e0cb1483656e4def9589a4688df108e737fa534aacfd81a829c5990",
+      "fixtureDeclaration": "One disclosed initial createDefaultSave-based profile: Cocyte orbit, Nacre unlocked, pending trip confirmed using actual confirmVoyageV188, bridge deck0 x200, completed Port Meridien/cinematics. Seeded once before load in isolated browser localStorage. Actual D/E navigation table, native map cancellation/confirmation, menu and reload/Continue; no subsequent actor/clock/task/voyage mutation. Source route, not a build. Read-only drawImage observer records this new PNG only.",
+      "sourcePins": {
+        "src/hub-voyage-v188.js": "735ae43c63299db9ad2ebf726e0dac47392d64cfd893b55035e8c0e1dde36abe",
+        "src/voyage-navigation-art-v192.js": "4a4484eed07ac6614bb26d471876260d8316fbaf054177fa87cdc2355bb5924e",
+        "assets/story/voyage-v192/navigation-table-body.png": "e1257415231620bcd3bc04279607653eb7e6134a72b4a008fa09622e2edbec9d",
+        "src/voyage-v188.js": "c6711f48ff205438673063aa9e6e5a1ce8b3fc5cce06e8701ddce27342e95f53",
+        "src/voyage-ui-v188.js": "b69f4f69139362c69324334a3868f3462a2510101c014a500d0f3d136bda8574",
+        "src/voyage-cinematics-v188.js": "6dabde82e117d01152befe00314c27e3b4d0f4901d70986bff0dc3ba987e115c",
+        "src/voyage-art-v190.js": "a7668829f6a984fc0a69bdc7c67613e87b9f83ea4fd6d33551499f7348c5850b",
+        "src/voyage-canopy-art-v191.js": "f52c2ac756709db58726d20bd68ce3a4262380001440f7e33748f168f1dfdd2d",
+        "assets/story/voyage-v190/cryopod-base.png": "d2a78694fd1b1b847373a6b9ad041c1352e23db3796cda2ad76569a2ba0adeea",
+        "assets/story/voyage-v191/cryopod-canopy-rim.png": "5cb4078f4880f1387879904e5912d3ca06f06d88b98b6f71268104d9ccb1d720"
+      },
+      "normalPageErrors": [],
+      "normalHttpErrors": [],
+      "scope": "Desktop1440 and390px: real D/E at bridge, map pause, native cancel/reconfirm Nacre, no trip debit, menu and reload/Continue; declared HTTP503 fallback still opens map. No pod transit/new cinematic journey is claimed.",
+      "firstAttempt": "Thirteen successful assertions, then work-driver failure trying hidden mobile rail button. Corrected by opening actual mobile menu; final18 checks rerun, product unchanged."
+    },
+    "sourcePixels": {
+      "passed": 24,
+      "captures": [
+        {
+          "file": "desktop-navigation-loaded-source-fixture.png",
+          "sha256": "88bf79fc6d0413f4c310aa27f61bab2962c114ebb4f7256486bccd5ae0eeaade"
+        },
+        {
+          "file": "mobile-navigation-loaded-source-fixture.png",
+          "sha256": "fab8bfce30fb319969d56d9563e2dd8fbb983f2c7642ab26029d992682c1408f"
+        }
+      ],
+      "reportSha256": "34992a45265dc3ae62fb0b1cbc8637f6778b11920e4a4eb6e0ce5891d2827d72",
+      "driverSha256": "2fd3487c035d77d8e483fbc088acc053dc96e8e2b721c8203a7daf100a72a5a0",
+      "scope": "Declared StubBase source Canvas fixtures, not native campaign scenes: six room/deck/Forge cases × FR/EN × two viewports. Native fallback pixel equality against immutable pre-change module, loaded differences confined to170×54 body; projection and outside pixels unchanged.",
+      "baselineSha256": "efb509fbe0a8964f414d508f862106c995c188ac4775a6df1b044c7b0d630b94"
+    },
+    "visualReview": {
+      "accepted": true,
+      "inspected": [
+        "Both generated table candidates",
+        "Loaded native bridge desktop and390px",
+        "Native fallback desktop",
+        "Native mobile map confirmation",
+        "Source fixed-render loaded table"
+      ],
+      "limits": [
+        "Tantalus project adaptation; no external franchise model or1:1 certification.",
+        "One physical table body; holographic UI and navigation data remain native.",
+        "No operator identity, crew animation or dormant person is baked into the PNG."
+      ]
+    },
+    "buildGlobal": "NOT_RUN_BY_CHILD"
+  },
+  "remaining": [
+    "T021 still partial: map/system/orbit/contact illustration coverage and other slots remain open.",
+    "Crew/dormant customizable operator and all animation variants remain native or incomplete; no forced actor sprite.",
+    "Franchise 1:1 visual certification remains open."
+  ],
+  "publicAdmission": "Root owns precise source-path and PNG admission, SW and package wiring."
+}

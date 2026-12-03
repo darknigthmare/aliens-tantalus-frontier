@@ -47,6 +47,10 @@ import { AVP_HOST_BASELINE_20261125 as baseline, AVP_HOST_SUCCESSORS_20261125 as
   TANTALUS_PASSE12_BASELINE_20261128 as passe12Baseline,
   TANTALUS_PASSE12_SUCCESSORS_20261128 as passe12Successors,
   MAIN_SHARED_SKILL_GUIDANCE_SUCCESSORS_20261130 as sharedGuideSuccessors,
+  BIBLES_CONTINUATION_PASS7_BASELINE_20261203 as biblesPass7Baseline,
+  BIBLES_CONTINUATION_PASS7_SUCCESSORS_20261203 as biblesPass7Successors,
+  reviewedBiblesContinuationPass7Digest20261203 as advanceBiblesPass7,
+  verifyBiblesContinuationPass7_20261203 as verifyBiblesPass7,
   BIBLES_CONTINUATION_PASS6_BASELINE_20261203 as biblesPass6Baseline,
   BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203 as biblesPass6Successors,
   reviewedBiblesContinuationPass6Digest20261203 as advanceBiblesPass6,
@@ -974,7 +978,163 @@ const biblesPass6PublishedRecovery = {
     ]
   ]
 };
+// Only exact changed historical hosts are reconstructed to published a2066f80.
+// Current and baseline byte spans are prepared once; Git is never consulted by
+// this verifier. All seven older inverse objects remain byte-identical.
+const biblesPass7PublishedRecovery = {
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": [
+    [
+      0,
+      113401
+    ],
+    "- **Fidélité** : ton de la compagnie qui « cite » (§1.3) ; audience de l'ICC (*Aliens*, 1986). Clause 14 reprise du §21 (CE-05) ; autres numéros de clause et répliques **[PROPOSÉ]**. Portrait de Halloran : substitut Canvas (buste sur écran CRT, emplacement `confrontation-halloran-crt`), aucune fidélité « 1:1 ».\n",
+    [
+      114169,
+      678864
+    ]
+  ],
+  "package.json": [
+    [
+      0,
+      27807
+    ],
+    "    \"test:bibles:continuation:20261203:pass6\": \"node --test scripts/verify-costume-parts-v185.mjs scripts/verify-aliens1986-door-frames-v129.mjs scripts/verify-bibles-continuation-pass6-20261203.mjs scripts/verify-voyage-canopy-v191.mjs\"\n",
+    [
+      28409,
+      28518
+    ]
+  ],
+  "scripts/build-asset-filter.mjs": [
+    [
+      0,
+      3242
+    ],
+    [
+      3362,
+      3530
+    ],
+    [
+      3720,
+      5398
+    ],
+    [
+      5609,
+      28040
+    ],
+    [
+      28551,
+      29398
+    ],
+    [
+      29611,
+      38243
+    ]
+  ],
+  "scripts/verify-audit-v143.mjs": [
+    [
+      0,
+      20062
+    ],
+    "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass6-20261203');\n",
+    [
+      20138,
+      48511
+    ]
+  ],
+  "scripts/verify-public-release-v86.mjs": [
+    [
+      0,
+      5576
+    ],
+    [
+      5698,
+      5923
+    ],
+    [
+      6181,
+      8032
+    ],
+    [
+      8137,
+      8304
+    ],
+    [
+      8546,
+      74331
+    ],
+    [
+      74430,
+      74955
+    ],
+    [
+      75186,
+      75368
+    ],
+    [
+      75422,
+      82769
+    ],
+    [
+      83155,
+      83790
+    ],
+    [
+      83947,
+      89594
+    ],
+    [
+      90069,
+      93857
+    ],
+    "      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);\n",
+    [
+      94140,
+      96788
+    ],
+    [
+      96855,
+      96976
+    ],
+    [
+      97108,
+      98391
+    ]
+  ],
+  "sw.js": [
+    [
+      0,
+      91
+    ],
+    "const CACHE = 'atf-v143-bibles-continuation-pass6-20261203';\n",
+    [
+      152,
+      4890
+    ],
+    [
+      4929,
+      4994
+    ],
+    [
+      5079,
+      52284
+    ]
+  ]
+};
+function publishedBeforeBiblesPass7(path, current) {
+  const receipt = biblesPass7Successors[path], edits = biblesPass7PublishedRecovery[path];
+  assert.ok(receipt && Array.isArray(edits), 'Missing bible pass 7 inverse edits: ' + path);
+  assert.equal(sha(current), receipt.currentSha256, 'Unreviewed bible pass 7 source bytes: ' + path);
+  const published = Buffer.concat(edits.map(edit => {
+    if (typeof edit === 'string') return Buffer.from(edit);
+    assert.ok(Array.isArray(edit) && edit.length === 2 && Number.isSafeInteger(edit[0]) && Number.isSafeInteger(edit[1])
+      && edit[0] >= 0 && edit[0] < edit[1] && edit[1] <= current.length, 'Invalid bible pass 7 inverse edit: ' + path);
+    return current.subarray(edit[0], edit[1]);
+  }));
+  assert.equal(sha(published), receipt.previousSha256, 'Bible pass 7 inverse edits must recover exact a2066f80 bytes: ' + path);
+  return published;
+}
 function publishedBeforeBiblesPass6(path, current) {
+  if (Object.hasOwn(biblesPass7PublishedRecovery, path)) current = publishedBeforeBiblesPass7(path, current);
   const receipt = biblesPass6Successors[path], edits = biblesPass6PublishedRecovery[path];
   assert.ok(receipt && Array.isArray(edits), 'Missing bible pass 6 inverse edits: ' + path);
   assert.equal(sha(current), receipt.currentSha256, 'Unreviewed bible pass 6 source bytes: ' + path);
@@ -989,6 +1149,7 @@ function publishedBeforeBiblesPass6(path, current) {
 }
 function publishedBeforeBiblesPass5(path, current) {
   if (Object.hasOwn(biblesPass6PublishedRecovery, path)) current = publishedBeforeBiblesPass6(path, current);
+  else if (Object.hasOwn(biblesPass7PublishedRecovery, path)) current = publishedBeforeBiblesPass7(path, current);
   const receipt = biblesPass5Successors[path], edits = biblesPass5PublishedRecovery[path];
   assert.ok(receipt && Array.isArray(edits), 'Missing bible pass 5 inverse edits: ' + path);
   assert.equal(sha(current), receipt.currentSha256, 'Unreviewed bible pass 5 source bytes: ' + path);
@@ -1004,6 +1165,7 @@ function publishedBeforeBiblesPass5(path, current) {
 function publishedBeforeBiblesPass4(path, current) {
   if (Object.hasOwn(biblesPass5PublishedRecovery, path)) current = publishedBeforeBiblesPass5(path, current);
   else if (Object.hasOwn(biblesPass6PublishedRecovery, path)) current = publishedBeforeBiblesPass6(path, current);
+  else if (Object.hasOwn(biblesPass7PublishedRecovery, path)) current = publishedBeforeBiblesPass7(path, current);
   const receipt = biblesPass4Successors[path], edits = biblesPass4PublishedRecovery[path];
   assert.ok(receipt && Array.isArray(edits), 'Missing bible pass 4 inverse edits: ' + path);
   assert.equal(sha(current), receipt.currentSha256, 'Unreviewed bible pass 4 source bytes: ' + path);
@@ -1020,6 +1182,7 @@ function publishedBeforeBiblesPass3(path, current) {
   if (Object.hasOwn(biblesPass4PublishedRecovery, path)) current = publishedBeforeBiblesPass4(path, current);
   else if (Object.hasOwn(biblesPass5PublishedRecovery, path)) current = publishedBeforeBiblesPass5(path, current);
   else if (Object.hasOwn(biblesPass6PublishedRecovery, path)) current = publishedBeforeBiblesPass6(path, current);
+  else if (Object.hasOwn(biblesPass7PublishedRecovery, path)) current = publishedBeforeBiblesPass7(path, current);
   const receipt = biblesPass3Successors[path], edits = biblesPass3PublishedRecovery[path];
   assert.ok(receipt && Array.isArray(edits), 'Missing bible pass 3 inverse edits: ' + path);
   assert.equal(sha(current), receipt.currentSha256, 'Unreviewed bible pass 3 source bytes: ' + path);
@@ -1037,6 +1200,7 @@ function publishedBeforeBiblesPass2(path, current) {
   else if (Object.hasOwn(biblesPass4PublishedRecovery, path)) current = publishedBeforeBiblesPass4(path, current);
   else if (Object.hasOwn(biblesPass5PublishedRecovery, path)) current = publishedBeforeBiblesPass5(path, current);
   else if (Object.hasOwn(biblesPass6PublishedRecovery, path)) current = publishedBeforeBiblesPass6(path, current);
+  else if (Object.hasOwn(biblesPass7PublishedRecovery, path)) current = publishedBeforeBiblesPass7(path, current);
   const receipt = biblesPass2Successors[path], edits = biblesPass2PublishedRecovery[path];
   assert.ok(receipt && Array.isArray(edits), 'Missing bible pass 2 inverse edits: ' + path);
   assert.equal(sha(current), receipt.currentSha256, 'Unreviewed bible pass 2 source bytes: ' + path);
@@ -1055,6 +1219,7 @@ function publishedBeforeBibles(path, current) {
   else if (Object.hasOwn(biblesPass4PublishedRecovery, path)) current = publishedBeforeBiblesPass4(path, current);
   else if (Object.hasOwn(biblesPass5PublishedRecovery, path)) current = publishedBeforeBiblesPass5(path, current);
   else if (Object.hasOwn(biblesPass6PublishedRecovery, path)) current = publishedBeforeBiblesPass6(path, current);
+  else if (Object.hasOwn(biblesPass7PublishedRecovery, path)) current = publishedBeforeBiblesPass7(path, current);
   const receipt = biblesSuccessors[path], edits = biblesPublishedRecovery[path];
   assert.ok(receipt && Array.isArray(edits), 'Missing bible continuation inverse edits: ' + path);
   assert.equal(sha(current), receipt.currentSha256, 'Unreviewed bible continuation source bytes: ' + path);
@@ -1068,8 +1233,10 @@ function publishedBeforeBibles(path, current) {
   return published;
 }
 const beforeBibles = (path, digest) => {
-  const beforePass6 = biblesPass6Successors[path]?.currentSha256 === digest
-    ? biblesPass6Successors[path].previousSha256 : digest;
+  const beforePass7 = biblesPass7Successors[path]?.currentSha256 === digest
+    ? biblesPass7Successors[path].previousSha256 : digest;
+  const beforePass6 = biblesPass6Successors[path]?.currentSha256 === beforePass7
+    ? biblesPass6Successors[path].previousSha256 : beforePass7;
   const beforePass5 = biblesPass5Successors[path]?.currentSha256 === beforePass6
     ? biblesPass5Successors[path].previousSha256 : beforePass6;
   const beforePass4 = biblesPass4Successors[path]?.currentSha256 === beforePass5
@@ -1093,7 +1260,8 @@ function readCurrent(path) {
     : Object.hasOwn(biblesPass3PublishedRecovery, path) ? publishedBeforeBiblesPass3(path, head)
     : Object.hasOwn(biblesPass4PublishedRecovery, path) ? publishedBeforeBiblesPass4(path, head)
     : Object.hasOwn(biblesPass5PublishedRecovery, path) ? publishedBeforeBiblesPass5(path, head)
-    : Object.hasOwn(biblesPass6PublishedRecovery, path) ? publishedBeforeBiblesPass6(path, head) : head;
+    : Object.hasOwn(biblesPass6PublishedRecovery, path) ? publishedBeforeBiblesPass6(path, head)
+    : Object.hasOwn(biblesPass7PublishedRecovery, path) ? publishedBeforeBiblesPass7(path, head) : head;
   if (path !== guidePath) return bytes;
   const receipt = sharedGuideSuccessors[path], tail = Buffer.from(guideSuffix);
   assert.equal(sha(bytes), receipt.currentSha256, 'Unreviewed shared skill guidance');
@@ -1114,7 +1282,8 @@ const currentGuideReader = reader => path => {
     || biblesPass3Successors[path]?.previousSha256 === sha(bytes)
     || biblesPass4Successors[path]?.previousSha256 === sha(bytes)
     || biblesPass5Successors[path]?.previousSha256 === sha(bytes)
-    || biblesPass6Successors[path]?.previousSha256 === sha(bytes)) return readLive(path);
+    || biblesPass6Successors[path]?.previousSha256 === sha(bytes)
+    || biblesPass7Successors[path]?.previousSha256 === sha(bytes)) return readLive(path);
   return path===guidePath && sha(bytes)===sharedGuideSuccessors[path].previousSha256 ? readLive(path) : bytes;
 };
 const verifyPasse12 = (reader = readCurrent) => verifyLatest(currentGuideReader(reader));
@@ -2325,7 +2494,7 @@ test('historical host reconstruction requires current bible bytes and refuses ol
     const current = readLive(path), published = publishedBeforeBibles(path, current);
     assert.equal(sha(published), biblesSuccessors[path].previousSha256, path);
     for (const altered of [published, Buffer.concat([current, Buffer.from(' ')])])
-      assert.throws(() => publishedBeforeBibles(path, altered), /Unreviewed bible (?:continuation|pass 2|pass 3|pass 4|pass 5|pass 6) source bytes/, path);
+      assert.throws(() => publishedBeforeBibles(path, altered), /Unreviewed bible (?:continuation|pass 2|pass 3|pass 4|pass 5|pass 6|pass 7) source bytes/, path);
     assert.throws(() => verifyLatest(candidate => candidate === path ? published : readLive(candidate)),
       /Unreviewed (?:AVP host|Tantalus passe 12) source bytes/, path);
   }
@@ -2334,7 +2503,7 @@ test('historical host reconstruction requires current bible bytes and refuses ol
     const current = readLive(path), published = publishedBeforeBiblesPass2(path, current);
     assert.equal(sha(published), biblesPass2Successors[path].previousSha256, path);
     for (const altered of [published, Buffer.concat([current, Buffer.from(' ')])])
-      assert.throws(() => publishedBeforeBiblesPass2(path, altered), /Unreviewed bible (?:pass 2|pass 3|pass 4|pass 5|pass 6) source bytes/, path);
+      assert.throws(() => publishedBeforeBiblesPass2(path, altered), /Unreviewed bible (?:pass 2|pass 3|pass 4|pass 5|pass 6|pass 7) source bytes/, path);
     assert.throws(() => verifyLatest(candidate => candidate === path ? published : readLive(candidate)),
       /Unreviewed (?:AVP host|Tantalus passe 12) source bytes/, path);
   }
@@ -2377,7 +2546,7 @@ test('pass 3 historical inverse accepts only pinned current hosts and reconstruc
     assert.equal(sha(published), biblesPass3Successors[path].previousSha256, path);
     const alteredPrefix = Buffer.from(current); alteredPrefix[0] ^= 1;
     for (const altered of [published, current.subarray(0, -1), alteredPrefix, Buffer.concat([current, Buffer.from(' ')])])
-      assert.throws(() => publishedBeforeBiblesPass3(path, altered), /Unreviewed bible (?:pass 3|pass 4|pass 5|pass 6) source bytes/, path);
+      assert.throws(() => publishedBeforeBiblesPass3(path, altered), /Unreviewed bible (?:pass 3|pass 4|pass 5|pass 6|pass 7) source bytes/, path);
     assert.throws(() => verifyBiblesPass3(candidate => candidate === path ? published : readLive(candidate)),
       /Unreviewed bibles pass 3 source bytes/, path);
   }
@@ -2420,7 +2589,7 @@ test('pass 4 historical inverse accepts only pinned current hosts and reconstruc
     assert.equal(sha(published), biblesPass4Successors[path].previousSha256, path);
     const alteredPrefix = Buffer.from(current); alteredPrefix[0] ^= 1;
     for (const altered of [published, current.subarray(0, -1), alteredPrefix, Buffer.concat([current, Buffer.from(' ')])])
-      assert.throws(() => publishedBeforeBiblesPass4(path, altered), /Unreviewed bible (?:pass 4|pass 5|pass 6) source bytes/, path);
+      assert.throws(() => publishedBeforeBiblesPass4(path, altered), /Unreviewed bible (?:pass 4|pass 5|pass 6|pass 7) source bytes/, path);
     assert.throws(() => verifyBiblesPass4(candidate => candidate === path ? published : readLive(candidate)),
       /Unreviewed bibles pass 4 source bytes/, path);
   }
@@ -2463,7 +2632,7 @@ test('pass 5 historical inverse accepts only pinned current hosts and reconstruc
     assert.equal(sha(published), biblesPass5Successors[path].previousSha256, path);
     const alteredPrefix = Buffer.from(current); alteredPrefix[0] ^= 1;
     for (const altered of [published, current.subarray(0, -1), alteredPrefix, Buffer.concat([current, Buffer.from(' ')])])
-      assert.throws(() => publishedBeforeBiblesPass5(path, altered), /Unreviewed bible (?:pass 5|pass 6) source bytes/, path);
+      assert.throws(() => publishedBeforeBiblesPass5(path, altered), /Unreviewed bible (?:pass 5|pass 6|pass 7) source bytes/, path);
     assert.throws(() => verifyBiblesPass5(candidate => candidate === path ? published : readLive(candidate)),
       /Unreviewed bibles pass 5 source bytes/, path);
   }
@@ -2481,8 +2650,9 @@ test('bible pass 6 advances only exact 73aab333 predecessors and refuses prior, 
   for (const [path, receipt] of Object.entries(biblesPass6Successors)) {
     assert.ok(Object.isFrozen(receipt), path);
     assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256'], path);
-    assert.equal(advanceBiblesPass6(path, receipt.previousSha256), receipt.currentSha256, path);
-    assert.equal(sha(readLive(path)), receipt.currentSha256, path);
+    const head = advanceBiblesPass7(path, receipt.currentSha256);
+    assert.equal(advanceBiblesPass6(path, receipt.previousSha256), head, path);
+    assert.equal(sha(readLive(path)), head, path);
     for (const endpoint of [receipt.currentSha256, '0'.repeat(64), undefined])
       assert.throws(() => advanceBiblesPass6(path, endpoint), /Broken fifth-pass-to-bibles-pass-6 source chain/, path);
     const priorStage = biblesPass5Successors[path] || biblesPass4Successors[path] || biblesPass3Successors[path] || biblesPass2Successors[path] || biblesSuccessors[path];
@@ -2505,8 +2675,50 @@ test('pass 6 historical inverse accepts only pinned current hosts and reconstruc
     assert.equal(sha(published), biblesPass6Successors[path].previousSha256, path);
     const alteredPrefix = Buffer.from(current); alteredPrefix[0] ^= 1;
     for (const altered of [published, current.subarray(0, -1), alteredPrefix, Buffer.concat([current, Buffer.from(' ')])])
-      assert.throws(() => publishedBeforeBiblesPass6(path, altered), /Unreviewed bible pass 6 source bytes/, path);
+      assert.throws(() => publishedBeforeBiblesPass6(path, altered), /Unreviewed bible (?:pass 6|pass 7) source bytes/, path);
     assert.throws(() => verifyBiblesPass6(candidate => candidate === path ? published : readLive(candidate)),
       /Unreviewed bibles pass 6 source bytes/, path);
+  }
+});
+
+
+// Exact current terminal control. An inverse fixture is never an admission for
+// old production input, and the proof machinery cannot certify itself.
+test('bible pass 7 advances only exact a2066f80 predecessors and refuses prior, repeated or altered current bytes', () => {
+  assert.equal(biblesPass7Baseline, 'a2066f8015412aee1cf33b98c02e26e300399d1c');
+  assert.ok(Object.isFrozen(biblesPass7Successors));
+  for (const path of [audit, 'scripts/verify-dlc-audit-succession.mjs', 'scripts/verify-bibles-continuation-pass7-20261203.mjs'])
+    assert.equal(Object.hasOwn(biblesPass7Successors, path), false);
+  assert.equal(verifyBiblesPass7().successors, Object.keys(biblesPass7Successors).length);
+  for (const [path, receipt] of Object.entries(biblesPass7Successors)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256'], path);
+    assert.equal(advanceBiblesPass7(path, receipt.previousSha256), receipt.currentSha256, path);
+    assert.equal(sha(readLive(path)), receipt.currentSha256, path);
+    for (const endpoint of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => advanceBiblesPass7(path, endpoint), /Broken sixth-pass-to-bibles-pass-7 source chain/, path);
+    const priorStage = biblesPass6Successors[path] || biblesPass5Successors[path] || biblesPass4Successors[path] || biblesPass3Successors[path] || biblesPass2Successors[path] || biblesSuccessors[path];
+    if (priorStage) {
+      assert.equal(receipt.previousSha256, priorStage.currentSha256, path);
+      assert.throws(() => advanceBiblesPass7(path, priorStage.previousSha256), /Broken sixth-pass-to-bibles-pass-7 source chain/, path);
+    }
+    const altered = Buffer.concat([readLive(path), Buffer.from(' ')]);
+    assert.throws(() => verifyBiblesPass7(candidate => candidate === path ? altered : readLive(candidate)),
+      /Unreviewed bibles pass 7 source bytes/, path);
+  }
+  for (const path of ['src/unreviewed.js', '__proto__', 'constructor', audit, 'scripts/verify-dlc-audit-succession.mjs'])
+    assert.equal(advanceBiblesPass7(path, 'unreviewed'), 'unreviewed', path);
+});
+
+test('pass 7 historical inverse accepts only pinned current hosts and reconstructs exact a2066f80 bytes without Git', () => {
+  assert.equal(Object.keys(biblesPass7PublishedRecovery).length, 6);
+  for (const path of Object.keys(biblesPass7PublishedRecovery)) {
+    const current = readLive(path), published = publishedBeforeBiblesPass7(path, current);
+    assert.equal(sha(published), biblesPass7Successors[path].previousSha256, path);
+    const alteredPrefix = Buffer.from(current); alteredPrefix[0] ^= 1;
+    for (const altered of [published, current.subarray(0, -1), alteredPrefix, Buffer.concat([current, Buffer.from(' ')])])
+      assert.throws(() => publishedBeforeBiblesPass7(path, altered), /Unreviewed bible pass 7 source bytes/, path);
+    assert.throws(() => verifyBiblesPass7(candidate => candidate === path ? published : readLive(candidate)),
+      /Unreviewed bibles pass 7 source bytes/, path);
   }
 });

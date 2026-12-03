@@ -10,7 +10,7 @@
     "rebuildMode": "local_png_bytes_verified",
     "currentSourceHashes": {
       "model": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
-      "manifest": "24a7343e03d6b1dfbff5d70fa2d4a45f007a2aba06c0dc3201a1e056ee86f687",
+      "manifest": "232e26ca7e4d7449f399b83c43f19f9607371c572857c45dfe2da74e75a6b3b8",
       "notes": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
       "production": "a10078b3ce8a9ce3d173cb1faf8e2325975967019d3a9aad3f5d79ce5a60f7a9"
     }
@@ -94,17 +94,17 @@
       "terrains": 31,
       "planetes": 2
     },
-    "pngFiles": 97,
-    "recordsWithPng": 93,
-    "recordsWithoutPng": 186,
+    "pngFiles": 101,
+    "recordsWithPng": 97,
+    "recordsWithoutPng": 182,
     "productionPngFiles": 8,
     "recordsWithProductionPng": 9,
     "recordsWithPrimaryProductionPng": 8,
     "recordsWithProductionContextOnly": 1,
-    "recordsWithAnyPng": 102,
-    "recordsWithoutAnyPng": 177,
-    "recordsWithDedicatedPng": 101,
-    "recordsWithoutDedicatedPng": 178,
+    "recordsWithAnyPng": 106,
+    "recordsWithoutAnyPng": 173,
+    "recordsWithDedicatedPng": 105,
+    "recordsWithoutDedicatedPng": 174,
     "imageCoverageByCategory": {
       "personnages": {
         "runtime": 28,
@@ -128,11 +128,11 @@
         "withoutDedicated": 12
       },
       "props": {
-        "runtime": 50,
+        "runtime": 54,
         "production": 1,
         "productionSubject": 1,
-        "withoutAny": 61,
-        "withoutDedicated": 61
+        "withoutAny": 57,
+        "withoutDedicated": 57
       },
       "vehicules": {
         "runtime": 0,
@@ -13742,7 +13742,7 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Balise sur un poteau fin ; la lentille neutre laisse le moteur dessiner son signal et son halo selon la phase. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise.",
       "gameplay": "Décor sans collision pour ses instances de base. ",
       "locations": [
         "pad",
@@ -13752,7 +13752,16 @@
         "aerial"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -18,
+          "right": 18,
+          "top": -142,
+          "bottom": 0,
+          "width": 36,
+          "height": 142,
+          "centerX": 0,
+          "mountHeight": 0
+        },
         "physicalFootprints": [],
         "units": "coordonnees_logiques ; z = profondeur_normalisee"
       },
@@ -13842,15 +13851,25 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "pad-set-0",
+          "pad-set-3",
+          "road-set-0",
+          "road-set-3",
+          "plateau-set-2",
+          "approach-set-1",
+          "approach-set-4",
+          "aerial-set-9"
+        ],
         "mounts": [
           "renderer",
           "floor"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-beacon"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
       "acceptance": [
@@ -13860,9 +13879,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -13870,7 +13889,41 @@
       "nativeId": "prop-beacon",
       "category": "props",
       "name": "Balise d’approche",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-beacon",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-beacon.png",
+          "sha256": "7d75cc397b0aec5845806378d8941dee6ca226b941e52c77c9d05ab5b76d81d3",
+          "bytes": 158610,
+          "pixels": {
+            "width": 1189,
+            "height": 1323
+          },
+          "alphaBounds": {
+            "x": 489,
+            "y": 325,
+            "w": 211,
+            "h": 800
+          },
+          "anchor": {
+            "x": 594.5,
+            "y": 1125
+          },
+          "displayHeight": 142,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Balise sur un poteau fin ; la lentille neutre laisse le moteur dessiner son signal et son halo selon la phase. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {
@@ -13887,7 +13940,7 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Lit bas à deux pieds et oreiller à droite ; texture et couture adaptées. La couverture native conserve sa couleur de phase au-dessus du corps PNG. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise.",
       "gameplay": "Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif. ",
       "locations": [
         "jorden",
@@ -13896,7 +13949,16 @@
         "biomed"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -81,
+          "right": 81,
+          "top": -40,
+          "bottom": 9,
+          "width": 162,
+          "height": 49,
+          "centerX": 0,
+          "mountHeight": -9
+        },
         "physicalFootprints": [
           {
             "id": "med-cover1",
@@ -14010,14 +14072,22 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "jorden-set-0",
+          "jorden-set-4",
+          "med-set-0",
+          "med-set-2",
+          "med-set-5",
+          "isolation-set-0"
+        ],
         "mounts": [
           "renderer"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-bed"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
@@ -14028,9 +14098,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -14038,7 +14108,41 @@
       "nativeId": "prop-bed",
       "category": "props",
       "name": "Lit",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-bed",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-bed.png",
+          "sha256": "2b861e21c6b72352b87cb2edbe6ba0ff8448aed8c6c2586fafb6820cc2ba7cfc",
+          "bytes": 1565069,
+          "pixels": {
+            "width": 2172,
+            "height": 724
+          },
+          "alphaBounds": {
+            "x": 54,
+            "y": 92,
+            "w": 2065,
+            "h": 568
+          },
+          "anchor": {
+            "x": 1086.5,
+            "y": 660
+          },
+          "displayHeight": 49,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Lit bas à deux pieds et oreiller à droite ; texture et couture adaptées. La couverture native conserve sa couleur de phase au-dessus du corps PNG. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {
@@ -17890,7 +17994,7 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Caisse de carburant décorative, plaque vierge ; la légende FUEL reste du texte Canvas natif. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise.",
       "gameplay": "Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif. ",
       "locations": [
         "pad",
@@ -17900,7 +18004,16 @@
         "workshop"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -48,
+          "right": 58,
+          "top": -73,
+          "bottom": 0,
+          "width": 106,
+          "height": 73,
+          "centerX": 5,
+          "mountHeight": 0
+        },
         "physicalFootprints": [
           {
             "id": "hangar-cover1",
@@ -17995,15 +18108,21 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "pad-set-2",
+          "garage-set-2",
+          "hangar-set-1",
+          "workshop-set-7"
+        ],
         "mounts": [
           "renderer",
           "floor"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-fuel"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
@@ -18014,9 +18133,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -18024,7 +18143,41 @@
       "nativeId": "prop-fuel",
       "category": "props",
       "name": "Réserve de carburant",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-fuel",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-fuel.png",
+          "sha256": "db54b44dcfc8061d2db4ffa503ce7d951c628e4de9598962fee0305fe33720b3",
+          "bytes": 1142370,
+          "pixels": {
+            "width": 1510,
+            "height": 1042
+          },
+          "alphaBounds": {
+            "x": 220,
+            "y": 175,
+            "w": 1073,
+            "h": 687
+          },
+          "anchor": {
+            "x": 756.5,
+            "y": 862
+          },
+          "displayHeight": 73,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Caisse de carburant décorative, plaque vierge ; la légende FUEL reste du texte Canvas natif. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {
@@ -26400,7 +26553,7 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Cuve cylindrique : silhouette adaptée depuis le rendu natif. Sept bandes sur le PNG contre six dans la référence ; écart documentaire conservé, écran natif redessiné. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise.",
       "gameplay": "Décor avec 4 exemplaire(s) physique(s) conservés sous rendu natif. ",
       "locations": [
         "science",
@@ -26409,7 +26562,16 @@
         "drain"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -55,
+          "right": 55,
+          "top": -182,
+          "bottom": 2,
+          "width": 110,
+          "height": 184,
+          "centerX": 0,
+          "mountHeight": -2
+        },
         "physicalFootprints": [
           {
             "id": "pump-cover1",
@@ -26568,15 +26730,23 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "science-set-5",
+          "pump-set-0",
+          "pump-set-3",
+          "coolant-set-0",
+          "coolant-set-3",
+          "drain-set-0"
+        ],
         "mounts": [
           "renderer",
           "floor"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-tank"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
@@ -26587,9 +26757,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -26597,7 +26767,41 @@
       "nativeId": "prop-tank",
       "category": "props",
       "name": "Cuve",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-tank",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-tank.png",
+          "sha256": "f6eaf720807a932c2f0342d08f2bcc87d2a3ab16c2c9030edcd22e1ab3d502bf",
+          "bytes": 1385538,
+          "pixels": {
+            "width": 971,
+            "height": 1619
+          },
+          "alphaBounds": {
+            "x": 151,
+            "y": 136,
+            "w": 670,
+            "h": 1346
+          },
+          "anchor": {
+            "x": 486,
+            "y": 1482
+          },
+          "displayHeight": 184,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Cuve cylindrique : silhouette adaptée depuis le rendu natif. Sept bandes sur le PNG contre six dans la référence ; écart documentaire conservé, écran natif redessiné. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {

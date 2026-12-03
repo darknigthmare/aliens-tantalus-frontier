@@ -146,7 +146,9 @@
     "test:bibles:continuation:20261202:pass3": "node --test scripts/verify-costume-parts-v182.mjs scripts/verify-aliens1986-raster-costumes-v126.mjs scripts/verify-story-dossier-illustrations-v189.mjs scripts/verify-bibles-continuation-pass3-20261202.mjs",
     "test:bibles:continuation:20261203:pass4": "node --test scripts/verify-costume-parts-v183.mjs scripts/verify-aliens1986-raster-defeats-v127.mjs scripts/verify-bibles-continuation-pass4-20261203.mjs",
     "test:bibles:continuation:20261203:pass5": "node --test scripts/verify-costume-parts-v184.mjs scripts/verify-aliens1986-field-equipment-v128.mjs scripts/verify-reload-ci-parallel-pass5.mjs scripts/verify-bibles-continuation-pass5-20261203.mjs scripts/verify-voyage-art-v190.mjs",
-    "test:bibles:continuation:20261203:pass6": "node --test scripts/verify-costume-parts-v185.mjs scripts/verify-aliens1986-door-frames-v129.mjs scripts/verify-bibles-continuation-pass6-20261203.mjs scripts/verify-voyage-canopy-v191.mjs"
+    "test:bibles:continuation:20261203:pass6": "node --test scripts/verify-costume-parts-v185.mjs scripts/verify-aliens1986-door-frames-v129.mjs scripts/verify-bibles-continuation-pass6-20261203.mjs scripts/verify-voyage-canopy-v191.mjs",
+    "test:bibles:continuation:20261203:pass7": "node --test scripts/verify-costume-parts-v186.mjs scripts/verify-aliens1986-door-states-v130.mjs scripts/verify-bibles-continuation-pass7-20261203.mjs scripts/verify-voyage-navigation-v192.mjs scripts/verify-confrontation-art-v192.mjs",
+    "qa:confrontation:art:v192": "node scripts/qa-confrontation-art-v192.mjs"
   },
   "engines": {
     "node": ">=22"

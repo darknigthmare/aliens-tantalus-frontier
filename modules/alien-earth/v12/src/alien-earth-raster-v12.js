@@ -9,6 +9,7 @@ export const EARTH_RASTER_ASSETS_V12=Object.freeze({
   'wendy-idle':Object.freeze({id:'wendy-idle',path:'assets/raster-v12/wendy-idle.png',width:1024,height:1536,bounds:Object.freeze([265,23,428,1494]),source:Object.freeze([257,15,444,1510]),pivot:Object.freeze([479,1517]),kind:'human',costumeChapter:2,exact:false}),
   'kirsh-idle':Object.freeze({id:'kirsh-idle',path:'assets/raster-v12/kirsh-idle.png',width:1024,height:1536,bounds:Object.freeze([276,24,436,1501]),source:Object.freeze([268,16,452,1517]),pivot:Object.freeze([488,1525]),kind:'human',exact:false}),
   'curly-idle':Object.freeze({id:'curly-idle',path:'assets/raster-v12/curly-idle.png',width:1024,height:1536,bounds:Object.freeze([285,20,420,1507]),source:Object.freeze([277,12,436,1523]),pivot:Object.freeze([485,1527]),kind:'human',costumeChapter:2,exact:false}),
+  'curly-neverland-idle':Object.freeze({id:'curly-neverland-idle',path:'assets/raster-v12/curly-neverland-idle.png',width:1024,height:1536,bounds:Object.freeze([284,20,425,1505]),source:Object.freeze([276,12,441,1521]),pivot:Object.freeze([496.5,1525]),kind:'human',costumeChapter:5,nativeRoom:'R21',nativeTask:'AE-21',exact:false}),
   'nibs-idle':Object.freeze({id:'nibs-idle',path:'assets/raster-v12/nibs-idle.png',width:1024,height:1536,bounds:Object.freeze([286,19,399,1504]),source:Object.freeze([278,11,415,1520]),pivot:Object.freeze([478,1523]),kind:'human',costumeChapter:2,exact:false}),
   'morrow-idle':Object.freeze({id:'morrow-idle',path:'assets/raster-v12/morrow-idle.png',width:1024,height:1536,bounds:Object.freeze([272,17,439,1510]),source:Object.freeze([264,9,455,1526]),pivot:Object.freeze([491.5,1527]),kind:'human',costumeChapter:4,exact:false}),
   'sylvia-idle':Object.freeze({id:'sylvia-idle',path:'assets/raster-v12/sylvia-idle.png',width:1024,height:1536,bounds:Object.freeze([315,10,388,1520]),source:Object.freeze([307,2,404,1534]),pivot:Object.freeze([509,1530]),kind:'human',costumeChapter:0,exact:false}),
@@ -165,6 +166,7 @@ export function drawEarthRasterWeaponV12(c,x,y,id){
 export function selectEarthRasterHumanV12(role,pose={}){
   if(pose.raster===false||pose.moving||pose.acting||pose.crouching||pose.lowPassage||pose.carrying)return null;
   const weapon=pose.weapon??(role==='joe'?'mcsx':role==='morrow'?'wy-pistol':'none');
+  if(role==='curly'&&pose.chapter===5&&pose.nativeRoomId==='R21'&&pose.nativeTaskId==='AE-21'&&weapon==='none'&&!pose.initial)return 'curly-neverland-idle';
   // These uniforms have no authored campaign actor. An ordinary world pose
   // never opts into a catalogue image or silently invents a new NPC presence.
   if(['smee','slightly','tootles'].includes(role))return pose.cataloguePreview===true&&pose.chapter===2&&weapon==='none'&&!pose.initial?role+'-idle':null;

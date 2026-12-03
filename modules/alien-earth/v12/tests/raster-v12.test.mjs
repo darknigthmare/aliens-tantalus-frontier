@@ -670,3 +670,42 @@ test('Petrovich catalogue artwork leaves real Maginot room content, player and s
   assert.equal(EARTH_DATA.rooms.filter(room=>EARTH_DATA.speakerRoles[room.task?.speaker]==='petrovich').length,0);
   assert.equal(JSON.stringify(EARTH_DATA.rooms),beforeData);
 });
+
+test('Curly Neverland is admitted only by the actual R21/AE-21 C06 idle context, keeping rescue preview separate',()=>{
+  imageEnvironment('ready');const pose={chapter:5,nativeRoomId:'R21',nativeTaskId:'AE-21',weapon:'none'};
+  assert.equal(selectEarthRasterHumanV12('curly',pose),'curly-neverland-idle');
+  assert.equal(selectEarthRasterHumanV12('curly',getEarthRasterPreviewPoseV12('curly')),'curly-idle');
+  for(const facing of [-1,1]){
+    const trace=canvasTrace();drawReferenceHumanV11(trace.c,150,500,'curly',{...pose,facing});
+    assert.deepEqual(trace.images().map(c=>c.args[0].id),['curly-neverland-idle']);assert.equal(trace.depth(),0);
+    assert.equal(diagnostic('curly-neverland-idle').lastDraw.facing,facing);
+  }
+  for(const change of [{chapter:2},{nativeRoomId:'R22'},{nativeTaskId:'AE-22'},{nativeRoomId:undefined},{nativeTaskId:undefined},
+    {moving:true},{acting:true},{crouching:true},{lowPassage:true},{carrying:true},{weapon:'mcsx'},{initial:true},{raster:false}]){
+    assert.notEqual(selectEarthRasterHumanV12('curly',{...pose,...change}),'curly-neverland-idle');
+  }
+  assert.notEqual(selectEarthRasterHumanV12('nibs',pose),'curly-neverland-idle');
+});
+
+test('Curly Neverland keeps the native human fallback when its own image is loading, rejected, malformed or undrawable',()=>{
+  const pose={chapter:5,nativeRoomId:'R21',nativeTaskId:'AE-21',weapon:'none'};
+  for(const mode of ['loading','error','wrong-size','ready']){
+    const env=imageEnvironment(mode),trace=canvasTrace({rejectImage:mode==='ready'});
+    drawReferenceHumanV11(trace.c,150,500,'curly',pose);
+    assert.equal(trace.images().length,0);assert.ok(trace.calls.some(call=>call.name==='roundRect'));
+    assert.equal(trace.depth(),0);assert.equal(diagnostic('curly-neverland-idle').draws,0);
+    assert.equal(diagnostic('curly-neverland-idle').status,mode==='loading'?'loading':'error');assert.equal(env.images.length,1);
+  }
+});
+
+test('the real R21 renderer dresses its existing Curly actor without changing the task, world or save',()=>{
+  imageEnvironment('ready');const beforeData=JSON.stringify(EARTH_DATA.rooms),state=newState();
+  state.chapter=5;state.room='R21';state.visited=['R21'];state.player.x=1300;
+  state.completed=EARTH_DATA.chapters.slice(0,5).flatMap(chapter=>chapter.goals);
+  const engine=new EarthEngine(state),trace=canvasTrace(),before=JSON.stringify(engine.state);
+  rendererFor(trace).draw(engine,0);
+  assert.equal(engine.room.task.id,'AE-21');assert.equal(engine.room.task.kind,'talk');assert.equal(engine.room.task.speaker,'Curly');
+  assert.equal(trace.images().filter(call=>call.args[0].id==='curly-neverland-idle').length,1);
+  assert.equal(trace.images().filter(call=>call.args[0].id==='curly-idle').length,0);
+  assert.equal(JSON.stringify(engine.state),before);assert.equal(JSON.stringify(EARTH_DATA.rooms),beforeData);assert.equal(trace.depth(),0);
+});

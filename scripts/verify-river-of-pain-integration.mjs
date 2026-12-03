@@ -150,6 +150,11 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "1b9a5792cb64b2762633abca0c8f25654314b446c9080eac52943e7d9e79c3b1"],
     ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "1f90764dd5acd2244cc35dc4e7446f36e47466d1b64ad4910034833bdbdc86db"],
   ]);
+  const pass7SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "06683a82cbfd031c5b4d80ac191153a9922ef84f4abafb5e1b73cdb60a9ff4db"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "c26168ee2c48c56fc04eeb2c3f33530d4e06e9f193a3f5194bda0f8063eb8d89"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "ec2b748cdbf13e3fbee8538c181bdb414ab13ce208158fba946c99f7b324ff14"],
+  ]);
   for (const path of [...manifest.visualSourceFiles,
     'docs/development/RIVER_OF_PAIN_SPRITE_INVENTORY.md',
     'docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md',
@@ -162,7 +167,7 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     if (/\.(?:js|mjs|py|json|css|html|md|webmanifest)$/i.test(path)) {
       const bytes = await readFile(join(root, path));
       if (sourceOnlyMetadata.has(path)) {
-        assert.equal(createHash('sha256').update(bytes).digest('hex'), pass6SourceOnlyMetadata.get(path) || pass5SourceOnlyMetadata.get(path) || currentSourceOnlyMetadata.get(path) || sourceOnlyMetadata.get(path),
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), pass7SourceOnlyMetadata.get(path) || pass6SourceOnlyMetadata.get(path) || pass5SourceOnlyMetadata.get(path) || currentSourceOnlyMetadata.get(path) || sourceOnlyMetadata.get(path),
           'Changed exact source-only provenance: ' + path);
         assert.equal(isPublicDistributionTextV86(bytes.toString('utf8')), false,
           'Generation UUIDs must remain rejected by the public-text scanner: ' + path);

@@ -22,7 +22,7 @@
 - [x] T103 Quête `ship-bioforge` « Ce qu'on garde en vie » (décision du 2026-11-23) : débat Inez / BISHOP-9 joué comme face-à-face sans tir (entrée `ship-bioforge-care` de la spec 010), choix de conservation enregistré dans `crewQuestsV188`, protocole affiché au stockage froid et sous la file d'admission, accès narratif à la Bioforge (conservé pour les sauvegardes qui l'ont déjà utilisée). Bible §8.6.
 - [ ] T108 Présence d'Inez et de BISHOP-9 dans le laboratoire (galerie d'observation) ; portraits définitifs et voix du débat (substituts Canvas aujourd'hui).
 - [ ] T109 Effet de jeu du protocole sur les règles de session, s'il est souhaité (question B7) : aujourd'hui texte, loyauté, stress et recherche seulement.
-- [ ] T104 Reprise exacte pendant la sortie : une sauvegarde en phase `return` repart de la salle de contrôle, retour par le terminal.
+- [x] T104 Reprise exacte pendant la sortie (PASS3) : rechargement réel `SaveSystem` de la position, des ressources et de la décontamination partielle ou terminée ; franchissement et retour au hub persistés une seule fois (`scripts/verify-bioforge-lab-v188.mjs`, QA `scripts/qa-bioforge-lab-v188.mjs`). Le checkpoint reste additif à `runtimeV81` et ne crédite aucun temps hors ligne ; une fermeture brutale sans événement de cycle de vie peut perdre les dernières 0,5 s. Preuve : `docs/development/BIBLES_CONTINUATION_PASS3_20261202.json`, lot `bioforge-egress` (198 tests Node, 40 contrôles sur le build statique de cette passe).
 - [ ] T105 Lisibilité mobile du canvas (390 px : marine ≈ 28 px) : zoom ou cadrage dédié à définir.
 - [ ] T106 Son des cycles (sas, décontamination, incinérateur).
 - [ ] T107 Escalade des échelles par l'opérateur (les passerelles restent réservées aux spécimens).

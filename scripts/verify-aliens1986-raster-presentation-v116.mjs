@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {createSpriteStoreV116,validateSpriteEntriesV116} from '../modules/aliens-1986/v116/sprite-loader-v116.mjs';
 import {humanAssetIdV116,creatureAssetIdV116,propSelectionV116,installRasterRendererV116} from '../modules/aliens-1986/v116/raster-renderer-v116.mjs';
-import {renderAliens1986RasterV116,parseAliens1986RegistryV116,V114_HTML_PATH,V114_HTML_SHA256,SUPPLEMENT_IDS_V117} from './derive-aliens1986-raster-v116.mjs';
+import {renderAliens1986RasterV116,parseAliens1986RegistryV116,V114_HTML_PATH,V114_HTML_SHA256,SUPPLEMENT_IDS_V117,compileAliens1986RasterSupplementV130,SUPPLEMENT_PATH_V130} from './derive-aliens1986-raster-v116.mjs';
 import {runPropsUnitChecksV118} from './verify-aliens1986-raster-props-v118.mjs';
 import {runFurnitureUnitChecksV119} from './verify-aliens1986-raster-furniture-v119.mjs';
 import {runFurnitureUnitChecksV120} from './verify-aliens1986-raster-furniture-v120.mjs';
@@ -171,10 +171,10 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   const presentationOnly=new Set(['preview/renderer.mjs','preview/app.mjs','src/fidelity-v114.mjs']);
   for(const [key,entry] of Object.entries(before))if(!presentationOnly.has(key))assert.deepEqual(after[key],entry,'Unrelated V114 module changed: '+key);
   assert.match(first.html,/<meta name="aliens-raster-version" content="116">/);
-  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="129">/);
-  assert.match(first.html,/<meta name="aliens-raster-asset-version" content="127">/);
-  assert.equal(first.assetRevision,127);assert.equal(first.presentationExtensionRevision,129);
-  assert.equal(first.assets.length,172);
+  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="130">/);
+  assert.match(first.html,/<meta name="aliens-raster-asset-version" content="130">/);
+  assert.equal(first.assetRevision,130);assert.equal(first.presentationExtensionRevision,130);
+  assert.equal(first.assets.length,174);
   assert.equal(after['preview/renderer.mjs'].deps['../v118/raster-props-v118.mjs'],'v118/raster-props-v118.mjs');
   assert.deepEqual(after['v118/raster-props-v118.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
   const rendererSource=after['preview/renderer.mjs'].source;
@@ -188,7 +188,7 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   assert.ok(rendererSource.lastIndexOf('installRasterFurnitureV121(Renderer,')>rendererSource.lastIndexOf('installRasterFurnitureV120(Renderer,'));
   assert.equal(after['preview/renderer.mjs'].deps['../v121/raster-furniture-v121.mjs'],'v121/raster-furniture-v121.mjs');
   assert.deepEqual(after['v121/raster-furniture-v121.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
-  for(const sourcePath of ['v116/sprite-loader-v116.mjs','v116/raster-renderer-v116.mjs','v118/raster-props-v118.mjs','v119/raster-furniture-v119.mjs','v120/raster-furniture-v120.mjs','v121/raster-furniture-v121.mjs','v122/raster-atlas-v122.mjs','v124/raster-states-v124.mjs','v125/raster-equipment-v125.mjs','v126/raster-costumes-v126.mjs','v127/raster-defeats-v127.mjs','v128/raster-field-equipment-v128.mjs','v129/raster-door-frames-v129.mjs']) {
+  for(const sourcePath of ['v116/sprite-loader-v116.mjs','v116/raster-renderer-v116.mjs','v118/raster-props-v118.mjs','v119/raster-furniture-v119.mjs','v120/raster-furniture-v120.mjs','v121/raster-furniture-v121.mjs','v122/raster-atlas-v122.mjs','v124/raster-states-v124.mjs','v125/raster-equipment-v125.mjs','v126/raster-costumes-v126.mjs','v127/raster-defeats-v127.mjs','v128/raster-field-equipment-v128.mjs','v129/raster-door-frames-v129.mjs','v130/raster-door-states-v130.mjs']) {
     const original=await readFile(resolve(root,'modules/aliens-1986/'+sourcePath),'utf8');
     let expected=original;
     if(sourcePath==='v116/raster-renderer-v116.mjs') {
@@ -218,6 +218,14 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
     '../v114/src/operation-scenes-v114.mjs':'src/operation-scenes-v114.mjs',
     '../v114/src/contact-v114.mjs':'src/contact-v114.mjs'
   });
+  assert.ok(rendererSource.lastIndexOf('installRasterDoorStatesV130(Renderer,')>rendererSource.lastIndexOf('installRasterDoorFramesV129(Renderer,'));
+  assert.equal(after['preview/renderer.mjs'].deps['../v130/raster-door-states-v130.mjs'],'v130/raster-door-states-v130.mjs');
+  assert.deepEqual(after['v130/raster-door-states-v130.mjs'].deps,{
+    '../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs',
+    '../v129/raster-door-frames-v129.mjs':'v129/raster-door-frames-v129.mjs',
+    '../v114/src/operation-scenes-v114.mjs':'src/operation-scenes-v114.mjs',
+    '../v114/src/contact-v114.mjs':'src/contact-v114.mjs'
+  });
   const itemsLine=before['preview/renderer.mjs'].source.split('\n').find(line=>line.includes('const items=['));
   const itemAnchor='...world.actors.filter(a=>a.kind';
   assert.equal(itemsLine.split(itemAnchor).length,2,'Exact historical native actor-list anchor occurs once.');
@@ -229,8 +237,14 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   const predecessors=manifests.slice(0,-1).flatMap(m=>m.assets);
   assert.equal(predecessors.length,170);
   assert.deepEqual(first.assets.slice(0,170),predecessors.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
-  assert.deepEqual(first.assets,manifests.flatMap(m=>m.assets).map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})),'All172 V127 records remain byte-identical with no V128 raster addition.');
-  const entries=validateSpriteEntriesV116(manifests.flatMap(m=>m.assets));
+  assert.deepEqual(first.assets.slice(0,172),manifests.flatMap(m=>m.assets).map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})),'All172 V127 records remain byte-identical with no V128 raster addition.');
+  const v130Text=await readFile(resolve(root,SUPPLEMENT_PATH_V130),'utf8');
+  const compiled130=compileAliens1986RasterSupplementV130(...await Promise.all(manifestPaths.map(path=>readFile(resolve(root,path),'utf8'))),v130Text);
+  assert.deepEqual(first.assets,compiled130.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
+  assert.deepEqual(first.assets.slice(172).map(asset=>asset.id),['door-frame-damaged','door-frame-reinforced']);
+  const previousEntries=validateSpriteEntriesV116(manifests.flatMap(m=>m.assets));
+  const entries=compiled130.entries;
+  assert.deepEqual(entries.slice(0,172),previousEntries);
   const rawApp=await readFile(resolve(root,'modules/aliens-1986/v114/preview/app.mjs'),'utf8');
   assert.equal(hash(rawApp),'a89b5cde04481006c94a5fdaedf9ce7e178109c24a93ccb78b4851a1822350f3');
   assert.equal(rawApp,before['preview/app.mjs'].source,'Historical app file must remain byte-identical to preserved V114.');
@@ -246,9 +260,13 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   replaceApp(showAnchor,showHook);
   const trackerAnchor="d.fillText('PAS UNE CARTE RADAR',129,58);";
   replaceApp(trackerAnchor,trackerAnchor+'renderer.rasterTrackerV128?.(cv,session);');
-  assert.equal(after['preview/app.mjs'].source,expectedApp,'Only the six prior atlas/copy edits, exact V127 app.show hook and exact V128 tracker HUD hook are admitted.');
+  assert.equal(after['preview/app.mjs'].source,expectedApp,'Only the six prior atlas/copy edits, exact V127 app.show hook, exact V128 tracker HUD hook and V130 catalogue suffix are admitted.');
   assert.equal(after['preview/app.mjs'].sha256,hash(expectedApp));
-  assert.equal(after['preview/app.mjs'].sha256,'01fbdbce8ce77632286a8feed4387b9df0c2beed6b11df30c817224d4d397897','V129 adds no app substitution or asset records beyond V128.');
+  const currentCatalogue=JSON.stringify(entries),previousCatalogue=JSON.stringify(previousEntries);
+  assert.equal(after['preview/app.mjs'].source.split(currentCatalogue).length,2,'Only one exact V130 catalogue JSON occurrence may change.');
+  const recoveredV129App=after['preview/app.mjs'].source.replace(currentCatalogue,previousCatalogue);
+  assert.equal(hash(recoveredV129App),'01fbdbce8ce77632286a8feed4387b9df0c2beed6b11df30c817224d4d397897','Removing only the exact two-entry V130 catalogue suffix recovers V129 byte for byte.');
+  assert.equal(after['preview/app.mjs'].sha256,'994fb0ff8024c66cd9fe7f9e18cfbca3a8289497bfb6b0b2f3b3d67d13f1c425');
   assert.deepEqual(after['preview/app.mjs'].deps,{...before['preview/app.mjs'].deps,'../v122/raster-atlas-v122.mjs':'v122/raster-atlas-v122.mjs'});
   assert.equal(after['preview/app.mjs'].deps['../v122/raster-atlas-v122.mjs'],'v122/raster-atlas-v122.mjs');
   assert.deepEqual(after['v122/raster-atlas-v122.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});

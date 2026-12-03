@@ -1,0 +1,164 @@
+{
+  "schema": "aliens1986-door-states-verification-v130",
+  "baseline": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+  "assetRevision": 130,
+  "presentationVersion": 130,
+  "catalogueImages": 174,
+  "historicalPrefixImages": 172,
+  "newOriginalPngs": 2,
+  "copiesOfPriorPngs": 0,
+  "nativeBytesPreserved": true,
+  "exact": false,
+  "filmFidelityValidated": false,
+  "completeAnimationCyclesValidated": 0,
+  "sourceInputs": [
+    {
+      "path": "scripts/derive-aliens1986-raster-v116.mjs",
+      "sha256": "8db56d08dbb861be42de750499998df4908773aea2c6bc5027e31060bdfce1b1",
+      "bytes": 53470
+    },
+    {
+      "path": "modules/aliens-1986/v130/raster-door-states-v130.mjs",
+      "sha256": "30bbb6871e0412dee3c9b0c8b42ddd1b448b088c0bb8d281498b0102bed7876a",
+      "bytes": 3866
+    },
+    {
+      "path": "modules/aliens-1986/v130/qa/door-state-fixtures-v130.mjs",
+      "sha256": "288fcb8f4c6fb3be6466992b88bc1be78b1aa2e18e9597189075a52132066e73",
+      "bytes": 2255
+    },
+    {
+      "path": "scripts/verify-aliens1986-door-states-v130.mjs",
+      "sha256": "e637abf0d7185459ed73e4cbb5dd6e71b11389412b81571d261af2f18172fda9",
+      "bytes": 8437
+    },
+    {
+      "path": "scripts/qa-aliens1986-door-states-v130.mjs",
+      "sha256": "e66a14470c97cdcda774741e5a5d4d9a1678280c96da039260e34ef790090a31",
+      "bytes": 19174
+    }
+  ],
+  "manifestSha256": "4fe0af0fb24a0d076a5dfadbcd93c84a64372d1c4548c75ef471fad2c7e2be9e",
+  "canonicalGameSha256": "0063d8905c93ae1676b3c57d34c8dc061a662acdfb970ffb80b090c63b62d846",
+  "node": {
+    "ownTests": 7,
+    "legacyTests": 16,
+    "directionalUnitAssertions": 29,
+    "preflightChecks": 7,
+    "logs": [
+      {
+        "path": "/workspace/work/pass7-aliens/node-v130-final.log",
+        "sha256": "64b720b5a6c3cc12781abbe8dd2a66e9fe338f4260d15c1376d75635800db019"
+      },
+      {
+        "path": "/workspace/work/pass7-aliens/legacy-node.log",
+        "sha256": "ab0389e13d1198ca0085d8c91c242599dcc005add19b4cdc2327502c4d2d17d6"
+      },
+      {
+        "path": "/workspace/work/pass7-aliens/directions-unit.log",
+        "sha256": "4069c1d1f322f4adeb338e52b96a2ecd6f9b6c250b37b337f4a288e3436cef2c"
+      },
+      {
+        "path": "/workspace/work/pass7-aliens/directions-preflight.log",
+        "sha256": "b8a56f9a7926d669580726b226604f73beff3d7bd40900e5a94dc73d6bd5a36b"
+      }
+    ]
+  },
+  "browser": {
+    "v130": {
+      "path": "/workspace/work/pass7-aliens/browser-fix2/door-states-v130-report.json",
+      "sha256": "dc12c99df0c951ab48d407d0640dbc1e7d2970bf3804c3870ada722b250408b4",
+      "preparedChecks": 56,
+      "nativeJourneys": 5,
+      "gameSha256": "0063d8905c93ae1676b3c57d34c8dc061a662acdfb970ffb80b090c63b62d846",
+      "assetCount": 174
+    },
+    "v128": {
+      "path": "/workspace/work/pass7-aliens/legacy-v128/field-equipment-v128-report.json",
+      "sha256": "19228e7a3b0a7cb152c359507846a33991e3f1296fc4c6cbdc6d6d8d7785c62f",
+      "preparedChecks": 24,
+      "nativeJourneys": 5,
+      "gameSha256": "0063d8905c93ae1676b3c57d34c8dc061a662acdfb970ffb80b090c63b62d846",
+      "assetCount": 174
+    },
+    "v129": {
+      "path": "/workspace/work/pass7-aliens/legacy-v129/door-frames-v129-report.json",
+      "sha256": "8ca6659b0357bf1a21f90cd9af4a041ab3870ccb393249f81b7c9b2c7fb2b574",
+      "preparedChecks": 56,
+      "nativeJourneys": 5,
+      "gameSha256": "0063d8905c93ae1676b3c57d34c8dc061a662acdfb970ffb80b090c63b62d846",
+      "assetCount": 174
+    },
+    "directions": {
+      "path": "/workspace/work/pass7-aliens/directions/directions-v123-report.json",
+      "sha256": "a13477bffd17e7df59d037115b860a314610a760a2f1ffb0e859155655cf4834",
+      "checks": 33,
+      "passed": 33
+    },
+    "preflight": {
+      "path": "/workspace/work/pass7-aliens/directions-preflight.log",
+      "sha256": "b8a56f9a7926d669580726b226604f73beff3d7bd40900e5a94dc73d6bd5a36b",
+      "checks": 7,
+      "pngCount": 174,
+      "sixMutationsRefused": true,
+      "browserDependency": false
+    }
+  },
+  "gallery": {
+    "path": "/workspace/work/pass7-aliens/gallery-report.json",
+    "sha256": "7c390154f38d0d08c4433014de421e62f208e61bc481c979bd412840d857d64e",
+    "viewports": [
+      1280,
+      390
+    ],
+    "sourceImagesEach": 3
+  },
+  "nativeScope": "Only Hadley↔mess face was played. Other six admitted faces have canonical geometry and selector guards, no native traversal claim.",
+  "fallback": "All normal/absent/wrong-dimension/Canvas failure prepared runs preserve the exact inherited aperture pixels and actor draw order; refusals and unavailable overlays have zero full-canvas pixel difference against baseline without only installRasterDoorStatesV130.",
+  "fixtureDisclosure": "Positions, finite stock retrieval, initial remembered enemy trail and enemy reset are declared before file import. Native functions produce all hp/brace/plate ledgers. Browser controls are real J/O/R/U/E, held keyboard/touch, save and reload; no actor, simulation clock or health injection during the journey. Canvas interception only records draws or declares the explicit failure cases.",
+  "priorFailuresRetained": [
+    {
+      "path": "/workspace/work/pass7-aliens/node-v130.log",
+      "sha256": "1f251f49b588b6495a931c25a7d25853d926a8ea1ad16fca78492f9262b00403",
+      "classification": "QA setup/oracle error, corrected in own QA/tests; no product state or criterion changed."
+    },
+    {
+      "path": "/workspace/work/pass7-aliens/browser.log",
+      "sha256": "daf730f61669d619f2a7a3ef166d6e8ded5c85fb382a19a0f62089f24de00a9e",
+      "classification": "QA setup/oracle error, corrected in own QA/tests; no product state or criterion changed."
+    },
+    {
+      "path": "/workspace/work/pass7-aliens/browser-fix1.log",
+      "sha256": "daf730f61669d619f2a7a3ef166d6e8ded5c85fb382a19a0f62089f24de00a9e",
+      "classification": "QA setup/oracle error, corrected in own QA/tests; no product state or criterion changed."
+    }
+  ],
+  "independentReview": {
+    "reviewerDomain": "chantiers_gameplay",
+    "scope": "Read-only module and two actual390px screenshots",
+    "blockingDefectFound": false,
+    "limits": "Not a film1:1 certification, no separate replay by reviewer."
+  },
+  "historicalRefusals": {
+    "reviewedIds": [
+      "hicks-wounded",
+      "warrior-walk-right",
+      "facehugger-attack-right",
+      "facehugger-death-right"
+    ],
+    "originalExactRejectedPayloadPreserved": false,
+    "allAlreadySuppliedByRealV123OrV124Assets": true,
+    "newRetryCalls": 0,
+    "perItemReceipts": "/workspace/work/pass7-aliens/retries",
+    "historicalRefusalNotReclassified": true
+  },
+  "remaining": [
+    "Breached frame",
+    "33 other native link faces and25 internal doors outside current geometry scope",
+    "Full locomotion/action cycles and independent film exactness review",
+    "Chronological Bishop/Gorman/loader consumers, inherited terrain, vehicle and campaign gaps",
+    "Unrecovered historical source bytes"
+  ],
+  "globalSuiteOrBuildClaimed": false,
+  "sharedOraclesOwnedByRoot": true
+}

@@ -21,7 +21,9 @@
     'faris-cockpit': Object.freeze({ room: 'landercockpit', role: 'faris', profile: 'faris', untilVisited: 'burning' }),
     'karine-hold': Object.freeze({ room: 'landerhold', role: 'karine', profile: 'karine', untilVisited: 'medlander' }),
     'tennessee-eva': Object.freeze({ room: 'sailaccess', role: 'tennessee-eva', profile: 'tennessee-eva', untilVisited: 'landing' }),
-    'weyland-opening': Object.freeze({ room: 'whiteroom', role: 'weyland', profile: 'weyland' })
+    'weyland-opening': Object.freeze({ room: 'whiteroom', role: 'weyland', profile: 'weyland' }),
+    'walter-nave': Object.freeze({ room: 'nave', role: 'walter', profile: 'walter-injured' }),
+    'synthetic-return': Object.freeze({ room: 'returncryo', role: 'walter', profile: 'walter-injured' })
   });
   const WEAPON_BOX = {
     f90: [-9, -19, 75, 21], sl40: [-9, -19, 75, 26],
@@ -108,7 +110,11 @@
       const gun = player ? (E.state.weapon && !E.room.safePresentation ? E.currentWeapon().id : null) : profile.gun;
       const npcMoving = this.observedNpcWalk(actor, profile, gun, role);
       const state = walking ? (player && E.motion?.run ? 'run' : 'walk') : gun ? 'armed' : 'idle';
-      const sprite = !special && this.visual('human', profile.id, state, actor.id || null);
+      // These are two views of the existing profile, never new characters.
+      // Its anatomical left-hand state must never be horizontally reflected.
+      const visualKey = !player && profile.id === 'walter-injured' && state === 'walk'
+        ? profile.id + ((actor.facing || 1) === -1 ? '-left' : '-right') : profile.id;
+      const sprite = !special && this.visual('human', visualKey, state, actor.id || null);
       // Free hands in the neutral source do not imply a validated armed pose.
       if (!sprite || gun && !sprite.entry.heldGrip) return super.human(actor, role, moving);
       // Player cycles retain their native moved flag. The NPC cycle additionally

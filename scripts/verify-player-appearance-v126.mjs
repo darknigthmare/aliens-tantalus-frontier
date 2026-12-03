@@ -1,3 +1,4 @@
+import { PLAYER_COSTUME_OUTFITS_V186 } from '../src/player-costume-parts-v186.js';
 import { PLAYER_COSTUME_OUTFITS_V185 } from '../src/player-costume-parts-v185.js';
 import { PLAYER_COSTUME_OUTFITS_V184 } from '../src/player-costume-parts-v184.js';
 import { PLAYER_COSTUME_OUTFITS_V183 } from '../src/player-costume-parts-v183.js';
@@ -573,8 +574,8 @@ test('V165 archive equipment admits the matching film clothes and keeps other do
   assert.doesNotMatch(nostromo, /data-costume-appearance-v129/);
   const ready = buildCostumeArchivesModelV119({ save, COSTUMES, filters: { availability: 'ready' } });
   assert.ok(ready.entries.some(entry => entry.id === 'franchise-nostromo-crew'));
-  assert.equal(ready.modularReadyCount, 12 + PLAYER_COSTUME_OUTFITS_V180.length + PLAYER_COSTUME_OUTFITS_V181.length + PLAYER_COSTUME_OUTFITS_V182.length + PLAYER_COSTUME_OUTFITS_V183.length + PLAYER_COSTUME_OUTFITS_V184.length + PLAYER_COSTUME_OUTFITS_V185.length);
-  assert.equal(ready.entries.length, 13 + PLAYER_COSTUME_OUTFITS_V180.length + PLAYER_COSTUME_OUTFITS_V181.length + PLAYER_COSTUME_OUTFITS_V182.length + PLAYER_COSTUME_OUTFITS_V183.length + PLAYER_COSTUME_OUTFITS_V184.length + PLAYER_COSTUME_OUTFITS_V185.length);
+  assert.equal(ready.modularReadyCount, 12 + PLAYER_COSTUME_OUTFITS_V180.length + PLAYER_COSTUME_OUTFITS_V181.length + PLAYER_COSTUME_OUTFITS_V182.length + PLAYER_COSTUME_OUTFITS_V183.length + PLAYER_COSTUME_OUTFITS_V184.length + PLAYER_COSTUME_OUTFITS_V185.length + PLAYER_COSTUME_OUTFITS_V186.length);
+  assert.equal(ready.entries.length, 13 + PLAYER_COSTUME_OUTFITS_V180.length + PLAYER_COSTUME_OUTFITS_V181.length + PLAYER_COSTUME_OUTFITS_V182.length + PLAYER_COSTUME_OUTFITS_V183.length + PLAYER_COSTUME_OUTFITS_V184.length + PLAYER_COSTUME_OUTFITS_V185.length + PLAYER_COSTUME_OUTFITS_V186.length);
   for (const id of ['franchise-hicks-combat', 'franchise-hudson-combat', 'franchise-vasquez-bdu', 'franchise-rain-jacket'])
     assert.ok(ready.entries.some(entry => entry.id === id));
   const missing = buildCostumeArchivesModelV119({ save, COSTUMES, filters: { availability: 'missing', character: 'Hicks' } });

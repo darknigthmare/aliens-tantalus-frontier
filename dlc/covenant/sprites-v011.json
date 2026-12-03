@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.24.0",
+  "release": "0.25.0",
   "sourceModuleVersion": "0.10.0",
   "verified1to1": false,
   "assets": [
@@ -4363,6 +4363,550 @@
       "actors": [
         "weyland-opening"
       ]
+    },
+    {
+      "id": "walter-injured-right-walk-01",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1963803,
+      "sha256": "3b61fbbe47bb6c5e2e2556d40c724cd13266c0a88b801ca05ef8966e23afd3a0",
+      "alphaBounds": [
+        165,
+        15,
+        846,
+        1519
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        494.5,
+        1519
+      ],
+      "logicalHeight": 120.79526003949967,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-02",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1880867,
+      "sha256": "c53f7720d7e9d24819c0b04fcfd7af4f159cd4ec36affb29a1f907899c7ab833",
+      "alphaBounds": [
+        122,
+        14,
+        871,
+        1510
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        504.0,
+        1510
+      ],
+      "logicalHeight": 120.15273206056617,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-03",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1811804,
+      "sha256": "c621d191a7501d457bc77f386e3e089d5f34a1248173dabd585eabab195a0ae3",
+      "alphaBounds": [
+        224,
+        14,
+        850,
+        1524
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        508.0,
+        1524
+      ],
+      "logicalHeight": 121.2771560236998,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-04",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1910638,
+      "sha256": "e9cd8f184d0a71638a05701d17dce9683a823f2d61a3d6c309fc2074037d6f0f",
+      "alphaBounds": [
+        144,
+        8,
+        946,
+        1515
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        501.0,
+        1515
+      ],
+      "logicalHeight": 121.03620803159974,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-05",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-05.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1971513,
+      "sha256": "2780931c3bc1da7fbd0b1ecbc738e5472cd9fbc8be849a45d7a785e152233197",
+      "alphaBounds": [
+        46,
+        12,
+        980,
+        1521
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        480.75,
+        1521
+      ],
+      "logicalHeight": 121.1968400263331,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-06",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1842580,
+      "sha256": "7a4b0d71ae0ddf3383b0b72b5403be9482a387e861e133b8ffeea5dc761084c4",
+      "alphaBounds": [
+        103,
+        13,
+        849,
+        1505
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        509.0,
+        1505
+      ],
+      "logicalHeight": 119.83146807109941,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-07",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1782387,
+      "sha256": "86f4597af8c48d76b1d00eeb9ca514394fef7e043654a49e53158d9510f2db71",
+      "alphaBounds": [
+        232,
+        23,
+        816,
+        1511
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        502.5,
+        1511
+      ],
+      "logicalHeight": 119.51020408163265,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-08",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1944060,
+      "sha256": "1d634cd3d3e647cadf2b8e35f7452744a0c7a7ffae0440f922c9c162ba78ce05",
+      "alphaBounds": [
+        83,
+        10,
+        948,
+        1492
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        474.5,
+        1492
+      ],
+      "logicalHeight": 119.02830809743251,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-01",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1801334,
+      "sha256": "2f19ef90eedc11ecbdf6166d6f3eb6dcf1475491ef3211a4777a360613aaecbd",
+      "alphaBounds": [
+        107,
+        8,
+        901,
+        1523
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        518.5,
+        1523
+      ],
+      "logicalHeight": 121.67873601053324,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-02",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1892764,
+      "sha256": "03ffe8538131e98734bbe20976519853967ee103ea7431acc28a87de165d4189",
+      "alphaBounds": [
+        127,
+        14,
+        902,
+        1511
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        493.5,
+        1511
+      ],
+      "logicalHeight": 120.23304805793285,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-03",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1766418,
+      "sha256": "7ddbdb571c3d86f371aaf2392dc6b20c82ef64a99d57e192971f3dcacf0e661b",
+      "alphaBounds": [
+        188,
+        9,
+        745,
+        1515
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        503.25,
+        1515
+      ],
+      "logicalHeight": 120.95589203423305,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-04",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1892864,
+      "sha256": "058bb184f566469dd8a9067286d66a07fe4fe790b93c8499b12f6fc8bef9615c",
+      "alphaBounds": [
+        79,
+        7,
+        888,
+        1499
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        524.5,
+        1499
+      ],
+      "logicalHeight": 119.83146807109941,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-05",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-05.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1921556,
+      "sha256": "5b2fdd0072f2e8df9e8356dc7ff7b03f22d5f90f9e9951151d412a0852016dc1",
+      "alphaBounds": [
+        80,
+        8,
+        936,
+        1527
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        509.0,
+        1527
+      ],
+      "logicalHeight": 122.0,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-06",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1915438,
+      "sha256": "f947bd117c5ca502f610429f2163eeda587aad4315117172c91341459e70bd2c",
+      "alphaBounds": [
+        127,
+        10,
+        916,
+        1515
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        491.75,
+        1515
+      ],
+      "logicalHeight": 120.87557603686636,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-07",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1722088,
+      "sha256": "0205c9240c9da87b1b46e6d6735233b0991604076cbcc055b2e3f7d3b34e5441",
+      "alphaBounds": [
+        182,
+        7,
+        755,
+        1523
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        506.5,
+        1523
+      ],
+      "logicalHeight": 121.75905200789994,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-08",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1863068,
+      "sha256": "0fa6593239640a925abd229dd70dfb1d9bb0562667ac4029299fbe7e828cc7ef",
+      "alphaBounds": [
+        91,
+        9,
+        859,
+        1528
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        502.5,
+        1528
+      ],
+      "logicalHeight": 122.0,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
     }
   ],
   "cycles": [
@@ -4603,6 +5147,50 @@
         "weyland-walk-06",
         "weyland-walk-07",
         "weyland-walk-08"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "walter-injured-right-walk-01",
+        "walter-injured-right-walk-02",
+        "walter-injured-right-walk-03",
+        "walter-injured-right-walk-04",
+        "walter-injured-right-walk-05",
+        "walter-injured-right-walk-06",
+        "walter-injured-right-walk-07",
+        "walter-injured-right-walk-08"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "walter-injured-left-walk-01",
+        "walter-injured-left-walk-02",
+        "walter-injured-left-walk-03",
+        "walter-injured-left-walk-04",
+        "walter-injured-left-walk-05",
+        "walter-injured-left-walk-06",
+        "walter-injured-left-walk-07",
+        "walter-injured-left-walk-08"
       ]
     }
   ]

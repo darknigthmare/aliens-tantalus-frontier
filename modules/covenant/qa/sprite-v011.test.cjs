@@ -1348,7 +1348,7 @@ test('Tennessee EVA archive roundtrip resets render observations and preserves c
 });
 
 test('V024 preserves all 123 V023 bindings and admits only one complete exact Weyland consumer', () => {
-  const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../dlc/covenant/sprites-v011.json'), 'utf8'));
+  const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../docs/covenant/history/RUNTIME_V024.json'), 'utf8'));
   const previous = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../docs/covenant/history/RUNTIME_V023.json'), 'utf8')), compiled = compileManifest(raw);
   assert.equal(raw.release, '0.24.0'); assert.equal(compiled.entries.length, 131); assert.equal(compiled.cycles.length, 12);
   for (const row of previous.assets) assert.deepEqual(raw.assets.find(entry => entry.id === row.id), row);
@@ -1435,4 +1435,174 @@ test('Weyland archive roundtrip resets render observations and preserves exact s
   assert.ok(draws() > first);
   engine.enter('cryo'); assert.equal(engine.crew().some(a => a.id === 'weyland-opening'), false);
   assert.equal(engine.room.tableau, undefined);
+});
+
+function injuredWalkingManifest() {
+  const assets = [], cycles = [];
+  for (const [view, sourceFacing] of [['right', 1], ['left', -1]]) {
+    const key = 'walter-injured-' + view;
+    const frames = Array.from({ length: 8 }, (_, i) => {
+      const id = key + '-walk-' + String(i + 1).padStart(2, '0');
+      const row = asset({ id, key, state: 'walk', sourceFacing, rooms: ['nave', 'returncryo'],
+        actors: ['walter-nave', 'synthetic-return'], path: '/assets/openai/sprites/alien-covenant-v025/' + id + '.png' });
+      assets.push(row); return id;
+    });
+    cycles.push({ id: key + '-walk', kind: 'human', key, state: 'walk', consumer: 'npc',
+      actors: ['walter-nave', 'synthetic-return'], angularFrequency: 2.1, frames });
+  }
+  return { schemaVersion: 1, release: '0.25.0', assets, cycles };
+}
+function injuredHarness() {
+  const timeline = { time: 0, x: 1920, z: .12, y: 0, phase: 'walk', facing: 1,
+    room: 'nave', profile: 'walter-injured', gun: null };
+  const person = freeze({ id: 'walter-nave', room: 'nave',
+    get x() { return timeline.x; }, get z() { return timeline.z; }, get y() { return timeline.y; },
+    get facing() { return timeline.facing; }, get phase() { return timeline.phase; } });
+  const h = harness([], { manifest: injuredWalkingManifest(), engine: {
+    state: { get time() { return timeline.time; }, weapon: false },
+    room: { get id() { return timeline.room; } },
+    appearance: () => freeze({ id: timeline.profile, gun: timeline.gun }), paused: false
+  } });
+  h.renderer.W = 4000; // Canvas double only; native gameplay coordinates are untouched.
+  return { ...h, timeline, person, draw: () => h.renderer.human(person, 'walter', true),
+    step: (dx = timeline.facing * 26 / 60, dt = 1 / 60) => { timeline.time += dt; timeline.x += dx; },
+    pngs: () => h.commands.filter(row => row[0] === 'drawImage') };
+}
+
+test('V025 preserves all 131 historical bindings and adds only sixteen intact paired Walter originals', () => {
+  const root = path.join(__dirname, '../../..');
+  const raw = JSON.parse(fs.readFileSync(path.join(root, 'dlc/covenant/sprites-v011.json'), 'utf8'));
+  const previous = JSON.parse(fs.readFileSync(path.join(root, 'docs/covenant/history/RUNTIME_V024.json'), 'utf8'));
+  const source = JSON.parse(fs.readFileSync(path.join(root, 'assets/openai/sprites/alien-covenant-v025/manifest.json'), 'utf8'));
+  const compiled = compileManifest(raw);
+  assert.equal(raw.release, '0.25.0'); assert.equal(compiled.entries.length, 147); assert.equal(compiled.cycles.length, 14);
+  for (const row of previous.assets) assert.deepEqual(raw.assets.find(entry => entry.id === row.id), row);
+  for (const row of previous.cycles) assert.deepEqual(raw.cycles.find(entry => entry.id === row.id), row);
+  assert.equal(source.assets.length, 16); assert.equal(source.nativeConsumers.length, 2);
+  assert.equal(source.distinctVisualCycleGroups, 1); assert.equal(source.newRealProfiles, 0);
+  const hashes = new Set();
+  for (const row of source.assets) {
+    const bytes = fs.readFileSync(path.join(root, row.path));
+    const hash = require('node:crypto').createHash('sha256').update(bytes).digest('hex'); hashes.add(hash);
+    assert.equal(hash, row.sha256); assert.equal(bytes.length, row.bytes);
+    assert.equal(row.profile, 'walter-injured'); assert.equal(row.exact, false);
+    assert.equal(row.originalBytesPreserved, true); assert.equal(row.resized, false);
+    const actual = raw.assets.find(a => a.id === row.id);
+    assert.equal(actual.sha256, row.sha256); assert.equal(actual.sourceFacing, row.sourceFacing);
+    assert.equal(actual.anchor[1], actual.alphaBounds[3]); assert.ok(actual.logicalHeight <= 122);
+  }
+  assert.equal(hashes.size, 16, 'Every direction/phase is a distinct original, never a mirrored alias');
+  for (const [room, actor] of [['nave', 'walter-nave'], ['returncryo', 'synthetic-return']]) {
+    for (const side of ['right', 'left']) assert.equal(compiled.cycle('human', 'walter-injured-' + side, 'walk', room, actor).frames.length, 8);
+  }
+});
+
+test('V025 requires two complete asymmetric Walter views and exact native actor-room pairs', () => {
+  const m = injuredWalkingManifest(), compiled = compileManifest(m);
+  assert.equal(compiled.entries.length, 16); assert.equal(compiled.cycles.length, 2);
+  for (const view of ['right', 'left']) {
+    const key = 'walter-injured-' + view;
+    for (const [room, id] of [['nave', 'walter-nave'], ['returncryo', 'synthetic-return']]) {
+      const cycle = compiled.cycle('human', key, 'walk', room, id);
+      assert.equal(cycle.frames.length, 8);
+      assert.ok(cycle.frames.every(f => f.sourceFacing === (view === 'left' ? -1 : 1)));
+    }
+    for (const [room, id] of [['nave', 'synthetic-return'], ['returncryo', 'walter-nave'], ['cryo', 'walter-cryo']]) {
+      assert.equal(compiled.resolve('human', key, 'walk', room, .1, id), null);
+    }
+  }
+  for (const change of [
+    m => { m.cycles.pop(); m.assets.splice(8); }, m => { m.assets[8].sourceFacing = 1; },
+    m => { m.assets[0].sourceFacing = -1; }, m => { m.assets[0].actors = ['walter-cryo']; },
+    m => { m.assets[0].rooms = ['cryo']; }, m => { m.assets[0].state = 'idle'; },
+    m => { m.assets[0].heldGrip = [60, 100]; }, m => { m.release = '0.24.0'; },
+    m => { m.assets[0].key = 'walter'; }, m => { m.assets[0].path = m.assets[0].path.replace('v025', 'v011'); }
+  ]) { const bad = injuredWalkingManifest(); change(bad); assert.throws(() => compileManifest(bad)); }
+});
+
+test('both actual injured-Walter patrols draw all sixteen originals without reflecting the left-hand state', () => {
+  const { CovenantEngine } = require('../dlc/covenant/core.js'), data = require('../dlc/covenant/content.js');
+  for (const [room, id] of [['nave', 'walter-nave'], ['returncryo', 'synthetic-return']]) {
+    const engine = new CovenantEngine(data); engine.enter(room); // Declared room fixture, real native route/tick.
+    const h = harness([], { manifest: injuredWalkingManifest(), realEngine: engine }); h.renderer.W = 4000;
+    const initialPlayer = JSON.stringify(engine.state.player), seen = { '-1': new Set(), '1': new Set() };
+    const person = engine.crew().find(row => row.id === id);
+    for (let tick = 0; tick < 7200 && (seen['-1'].size < 8 || seen['1'].size < 8); tick++) {
+      engine.tick(1 / 60, {}); const before = JSON.stringify(engine.state), count = h.commands.length;
+      h.renderer.human(person, engine.crewRole(person), person.phase === 'walk');
+      assert.equal(JSON.stringify(engine.state), before);
+      for (const row of h.commands.slice(count)) {
+        if (row[0] === 'scale') assert.equal(row[1], 1, 'No horizontal reflection in either source view');
+        if (row[0] === 'drawImage') {
+          assert.ok(row[1].id.includes(person.facing === -1 ? '-left-' : '-right-'));
+          seen[person.facing].add(row[1].id);
+        }
+      }
+    }
+    assert.equal(seen['-1'].size, 8); assert.equal(seen['1'].size, 8);
+    assert.equal(JSON.stringify(engine.state.player), initialPlayer);
+    engine.paused = true; const before = JSON.stringify(engine.state), count = h.commands.length;
+    for (let i = 0; i < 4; i++) h.renderer.human(person, 'walter', true);
+    assert.equal(JSON.stringify(engine.state), before);
+    assert.equal(new Set(h.commands.slice(count).filter(r => r[0] === 'drawImage').map(r => r[1].id)).size, 1);
+  }
+});
+
+test('injured-Walter views reject blocked, airborne, armed, foreign and stale observations', () => {
+  for (const invalidate of [
+    h => h.step(0), h => { h.timeline.phase = 'attack'; h.step(); },
+    h => { h.timeline.phase = 'idle'; h.step(); }, h => { h.timeline.y = 1; h.step(); },
+    h => { h.timeline.gun = 'ar15'; h.step(); }, h => { h.timeline.gun = 'f90'; h.step(); },
+    h => { h.timeline.profile = 'walter'; h.step(); }, h => { h.timeline.room = 'returncryo'; h.step(); },
+    h => h.step(1, .2), h => { h.timeline.time -= 1; h.step(); }
+  ]) {
+    const h = injuredHarness(); h.draw(); h.step(); h.draw(); assert.equal(h.pngs().length, 1);
+    invalidate(h); h.draw(); assert.equal(h.pngs().length, 1);
+  }
+  for (const profile of ['lope', 'rosenthal', 'hallett', 'ledward', 'ankor', 'cole']) {
+    const h = injuredHarness(); h.timeline.profile = profile; h.timeline.gun = 'ar15';
+    h.draw(); h.step(); h.draw(); assert.equal(h.pngs().length, 0);
+  }
+});
+
+test('one unavailable phase disables both injured-Walter directions while unrelated costumes remain usable', () => {
+  const npc = injuredWalkingManifest(), player = walkingManifest();
+  const raw = { ...npc, assets: [...npc.assets, ...player.assets], cycles: [...npc.cycles, ...player.cycles] }, created = [];
+  class ImageDouble { constructor() { created.push(this); } }
+  const registry = createRegistry({ manifest: raw, ImageClass: ImageDouble });
+  registry.sprite('human', 'walter-injured-right', 'walk', 'nave', .1, 'walter-nave');
+  assert.equal(created.length, 16, 'Both source directions load as one complete presentation group');
+  for (const im of created.slice(0, 15)) { im.naturalWidth = 140; im.naturalHeight = 240; im.onload(); }
+  created[15].onerror();
+  for (const key of ['walter-injured-right', 'walter-injured-left']) {
+    assert.equal(registry.sprite('human', key, 'walk', 'nave', .1, 'walter-nave'), null);
+    assert.equal(registry.inspect().cycles.find(c => c.key === key).ready, false);
+  }
+  registry.sprite('human', 'daniels-work', 'walk', 'cryo', .1);
+  for (const im of created.slice(16)) { im.naturalWidth = 140; im.naturalHeight = 240; im.onload(); }
+  assert.ok(registry.sprite('human', 'daniels-work', 'walk', 'cryo', .1));
+});
+
+test('injured-Walter archive import resets observations and final identity retains the same native costume', () => {
+  const { CovenantEngine } = require('../dlc/covenant/core.js'), data = require('../dlc/covenant/content.js');
+  for (const [room, id] of [['nave', 'walter-nave'], ['returncryo', 'synthetic-return']]) {
+    const engine = new CovenantEngine(data); engine.enter(room);
+    const h = harness([], { manifest: injuredWalkingManifest(), realEngine: engine }); h.renderer.W = 4000;
+    const draws = () => h.commands.filter(r => r[0] === 'drawImage').length;
+    const draw = () => { const a = engine.crew().find(v => v.id === id); if (a) h.renderer.human(a, engine.crewRole(a), a.phase === 'walk'); };
+    for (let t = 0; t < 300 && !draws(); t++) { engine.tick(1 / 60, {}); draw(); }
+    assert.ok(draws() > 0);
+    const archive = engine.export(), bytes = JSON.stringify(archive), x = engine.state.crew[id].x;
+    draw(); assert.equal(JSON.stringify(engine.export()), bytes);
+    engine.import(archive); assert.equal(engine.state.crew[id].x, x);
+    const count = draws(); draw(); assert.equal(draws(), count, 'Import needs a fresh actual displacement');
+    for (let t = 0; t < 60 && draws() === count; t++) { engine.tick(1 / 60, {}); draw(); }
+    assert.ok(draws() > count);
+    if (id === 'synthetic-return') {
+      const a = engine.crew().find(v => v.id === id); // Separate ending-state role fixture, no new story transition.
+      engine.state.complete = true;
+      assert.equal(engine.crewRole(a), 'walter'); assert.equal(engine.appearance(a, engine.crewRole(a)).id, 'walter-injured');
+    }
+    engine.enter('cryo'); assert.equal(engine.crew().some(v => v.id === id), false);
+  }
 });

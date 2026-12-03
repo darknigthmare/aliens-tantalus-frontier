@@ -103,3 +103,10 @@ La [scène d’ouverture publiée par FX](https://www.fxnetworks.com/shows/alien
 Vidéo source publique, flux vidéo copié/remuxé : SHA-256 `e2a39aa6d3f22e03b5b4301e7f3ebd6b51f5bcd09dfce30f233ae13f210d5a2a`, 134959872 octets. Frame native 1920 × 1080 : SHA-256 `02259f724a3cc14b23844ea299fa8fe92e8c87b3332d8d79341d3161a36430ef`, 1263744 octets. Extraction d’une frame native seulement, sans recadrage, redimensionnement, recolorisation ni génération. Sources conservées hors dépôt et non redistribuées. Morrow ne fournit que le style du catalogue ; sa tête et son identité ne sont pas réemployées.
 
 Le plan ne documente que le haut de tenue assis. Pose debout et bas de tenue sont adaptés. Les plans complémentaires 255, 264 et 298 s ne fournissent pas de bas de tenue individuellement attribué à Petrovich. Sullivan reste sans référence visuelle primaire individuelle admise : la légende secondaire The Direct et la paire de noms parlés ne suffisent pas.
+
+
+## Septième passe — Curly marine de Neverland
+
+La photographie Patrick Brown/FX de l’épisode 4 publiée dans [l’entretien de Suttirat Anne Larlarb pour The Credits](https://www.motionpictures.org/2025/09/costume-designer-suttirat-anne-larlarb-on-dressing-scorching-corporate-controlled-future-in-alien-earth/) donne un ordre gauche→droite de cinq noms, terminé par Curly. La personne à droite porte tee-shirt marine, ceinture noire et pantalon bleu. Source JPEG téléchargée intacte : SHA-256 `5076354ccd3a872108ce419321773b9e1598c1db0bd82e9c7f4e37778b9bf7da`, 113626 octets. La photographie reste hors dépôt.
+
+Cette tenue d’E04 est adaptée pour l’acteur Curly déjà écrit en R21/C06. Elle ne prouve pas une scène exacte E06. Pose debout, jambes, chaussures et sens opposés restent adaptés ; l’ancien PNG de sauvetage reste distinct. Sullivan reste non attribuée et aucun nouveau PNG n’est inventé pour elle. Le payload original du refus `xenomorph-maginot` n’est pas retrouvé ; aucune fausse répétition identique ni autre requête de remplacement.

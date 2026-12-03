@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass6-20261203';
+const CACHE = 'atf-v143-bibles-continuation-pass7-20261203';
 const SHELL = Object.freeze([
   '/src/dlc-menu.js',
   '/src/xeno-trials-visual-assets-v205.js',
@@ -117,8 +117,11 @@ const SHELL = Object.freeze([
   '/src/player-costume-parts-v183.js',
   '/src/player-costume-parts-v184.js',
   '/src/player-costume-parts-v185.js',
+  '/src/player-costume-parts-v186.js',
   '/src/voyage-art-v190.js',
   '/src/voyage-canopy-art-v191.js',
+  '/src/voyage-navigation-art-v192.js',
+  '/src/confrontation-portrait-art-v192.js',
   '/src/story-dossier-illustrations-v188.js',
   '/src/story-dossier-illustrations-v189.js',
   '/src/player-costume-atlases-v165.js',

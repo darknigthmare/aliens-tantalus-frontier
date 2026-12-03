@@ -418,6 +418,20 @@
       "nativeBytesPreserved": true,
       "sha256": "5efa2057d774c84507888906fe5d23bc760afadabddcc1cefbffb476fadc09a4",
       "screenExact": false
+    },
+    {
+      "id": "curly-neverland-idle",
+      "date": "2026-12-03",
+      "pass": "PASS7 after a2066f80",
+      "prompt": "Create ONE isolated full-body still character sprite: CURLY (Erana James) from Alien: Earth, in her NEVERLAND casual outfit. In image 1, the official Patrick Brown/FX photograph, Curly is the woman at the FAR RIGHT, wearing a dark navy short-sleeve crew-neck T-shirt tucked into dark blue loose cargo/work trousers with a plain black belt. The published photo caption identifies her explicitly as Curly. Preserve her own warm tan complexion, facial proportions, dark centre-parted hair and two long braided plaits, navy T-shirt and subdued blue trousers. Do not depict any of the other people, the table, cushions, fork or scene. Image 2 is the existing Curly game sprite for matching her identity, adult proportions, detailed painted game-art style, calm THREE-QUARTER RIGHT-FACING stance and portrait framing; do not copy its grey coverall. Depict the navy outfit from image 1, not a jumpsuit or jacket. Convert her seated pose to a relaxed upright idle with both hands empty, fingers natural and arms down at the sides. The photograph shows only part of her trousers and footwear: complete the lower legs with plain dark navy work-trouser fabric and simple dark low work shoes as an explicit game adaptation; do not invent ornate equipment or insignia. Entire head, both hands and both complete soles must be inside the portrait 2:3 canvas with clear small margins. Single character only. True transparent alpha background, no halo, glow, scene, floor, shadow plane, title, labels or extra text. Restrained semi-realistic painted 2D game shading consistent with the second image. No weapon, helmet, bag or tool.",
+      "refs": [
+        "fx-e04-curly-group.jpg",
+        "curly-idle.png (identity/style only; rescue costume not reused)"
+      ],
+      "status": "generated-original-integrated-existing-native-actor",
+      "nativeBytesPreserved": true,
+      "sha256": "3801b9940c7bcd73febfd9f8b1ab842db940bc9b75a750b6eae68c5792580af4",
+      "screenExact": false
     }
   ]
 }

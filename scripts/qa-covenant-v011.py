@@ -127,7 +127,7 @@ def main():
             "nativeStorage": "Opaque sentinel values" if args.skip_title else "createDefaultSave(1..3), QA names, selected profile 1",
             "creatureCaptures": "Separate browser context; existing go(room,true), explicit enemy pose and camera placement; not a playthrough",
             "walkCostumes": "Daniels field at landing and EVA at sailaccess use separate prepared rooms and empty hands; movement then uses real keyboard/RAF. David uses the public isolated prologue button, without campaign injection.",
-            "npcWalking": "Walter is observed on his original opening cryo patrol before any player movement; no actor, route, speed, phase or clock injection.",
+            "npcWalking": "Walter and Upworth are observed in opening rooms reached by real controls; other missing-phase cases prepare declared existing rooms. Injured Walter uses the native nave route, reached by keyboard around its urn. Two direction-specific cycle objects represent one profile, never a mirrored wrist. No actor, route, speed, phase or clock injection.",
             "background": "The prepared landing room checks a sky-only PNG before native world geometry; it does not claim campaign traversal to the planet.",
             "missingImages": "Separate browser context; PNG requests deliberately aborted",
             "clock": "Real requestAnimationFrame and wall clock",
@@ -440,10 +440,16 @@ def main():
                   and all(len(cycle["frames"]) == 8 and cycle["rooms"] for cycle in player_cycles),
                   [{"id": cycle["id"], "key": cycle.get("key"), "rooms": cycle.get("rooms")} for cycle in player_cycles])
             npc_cycles = [cycle for cycle in walk_cycles if cycle.get("consumer") == "npc"]
-            check("NPC cycles are restricted to the eight existing unarmed presences",
-                  len(npc_cycles) == 8 and {row["id"] for row in npc_cycles} == {"walter-walk", "upworth-walk", "ricks-walk", "oram-walk", "faris-walk", "karine-walk", "tennessee-eva-walk", "weyland-walk"}
-                  and all(row["actors"] == [{"walter": "walter-cryo", "upworth": "upworth-comms", "ricks": "ricks-bridge", "oram": "oram-bridge", "faris": "faris-cockpit", "karine": "karine-hold", "tennessee-eva": "tennessee-eva", "weyland": "weyland-opening"}[row["key"]]]
-                          and row["rooms"] == [{"walter": "cryo", "upworth": "comms", "ricks": "bridge", "oram": "bridge", "faris": "landercockpit", "karine": "landerhold", "tennessee-eva": "sailaccess", "weyland": "whiteroom"}[row["key"]]] for row in npc_cycles), npc_cycles)
+            expected_npc_scopes = {
+                "walter": (["walter-cryo"], ["cryo"]), "upworth": (["upworth-comms"], ["comms"]),
+                "ricks": (["ricks-bridge"], ["bridge"]), "oram": (["oram-bridge"], ["bridge"]),
+                "faris": (["faris-cockpit"], ["landercockpit"]), "karine": (["karine-hold"], ["landerhold"]),
+                "tennessee-eva": (["tennessee-eva"], ["sailaccess"]), "weyland": (["weyland-opening"], ["whiteroom"]),
+                "walter-injured-right": (["walter-nave", "synthetic-return"], ["nave", "returncryo"]),
+                "walter-injured-left": (["walter-nave", "synthetic-return"], ["nave", "returncryo"])}
+            check("Ten NPC cycle objects preserve nine unarmed profiles and exact existing consumer scopes",
+                  len(npc_cycles) == 10 and {row["id"] for row in npc_cycles} == {key + "-walk" for key in expected_npc_scopes}
+                  and all((row["actors"], row["rooms"]) == expected_npc_scopes[row["key"]] for row in npc_cycles), npc_cycles)
             observe_native_npc(page, next(row for row in npc_cycles if row["key"] == "walter"))
             opening_cycle = next(cycle for cycle in walk_cycles if cycle["key"] == "daniels-work")
             if walk_cycles:
@@ -753,6 +759,12 @@ def main():
                     room = cycle["rooms"][0] if npc else {"daniels": "landing", "daniels-eva": "sailaccess"}[key]
                     partial_page.evaluate("""room=>{const q=__COVENANT_QA__;
                         q.go(room,true);q.engine.state.weapon=false;q.resume();}""", room)
+                if key in ("walter-injured-right", "walter-injured-left"):
+                    # Prepared nave entry only; the player's real keyboard route
+                    # avoids the native urn at x1440/z.55, then follows the camera.
+                    # Neither actor nor player coordinates are assigned.
+                    move_to(partial_page, {"x": 1250, "z": .3})
+                    move_to(partial_page, {"x": 1710, "z": .3})
                 if npc and key in ("ricks", "oram", "weyland"):
                     # The native bridge and white room span beyond the starting viewport.
                     # Reach the scoped patrol with real camera-follow controls
@@ -788,7 +800,7 @@ def main():
                       complete_fallback, {"blockedPhase": missing_phase, "expectedPNGFailure": True,
                       "gameplayStateInjected": prepared, "nativeNpcPatrol": npc,
                       "actorId": actor_id, "declaredRooms": cycle["rooms"],
-                      "cameraReachedByKeyboard": npc and key in ("ricks", "oram", "weyland"), "pageErrors": partial_errors})
+                      "cameraReachedByKeyboard": npc and key in ("ricks", "oram", "weyland", "walter-injured-right", "walter-injured-left"), "pageErrors": partial_errors})
                 receipt["incompleteWalkCycles"].append({"id": cycle["id"], "blockedPhase": missing_phase,
                     "room": before["room"], "actorId": actor_id,
                     "gameplayStateInjected": prepared, "nativeNpcPatrol": npc, "passed": complete_fallback})

@@ -634,3 +634,8 @@ Les étagères occupent l’enveloppe native y=-170 à y=+1. Les tables et le
 mobilier bas utilisent leurs propres dimensions. Chaque PNG reste entier,
 avec un redimensionnement uniforme, et seules les instances décoratives
 réellement définies dans la salle utilisent cette présentation.
+
+
+## Passe7 — couverture courante
+
+101 PNG runtime +8 illustrations documentaires séparées. La bible contient279 sujets :174 restent sans image dédiée et173 sans aucune image. Le lot ajoute quatre familles de décor déjà présentes : lit6, cuve6, balise8, carburant4. Les deux lits, quatre cuves et deux caisses de carburant physiques restent vectoriels. Leurs corps ne sont pas assimilés aux variantes décoratives. Les appels renderer, les intersections avec le canvas et les silhouettes visibles dans les captures sont des preuves distinctes.

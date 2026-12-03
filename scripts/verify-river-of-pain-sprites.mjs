@@ -103,6 +103,8 @@ function nativeBodyBounds(calls) {
   const points = [];
   for (const { method, args } of calls) {
     const [x, y, a, b] = args;
+    // The beacon bloom is an unbounded light surface, not its solid body.
+    if (method === 'fillRect' && x === -70 && y === -206 && a === 140 && b === 140) continue;
     if (method === 'fillRect' || method === 'strokeRect') points.push([x, y], [x + a, y + b]);
     else if (method === 'moveTo' || method === 'lineTo') points.push([x, y]);
     else if (method === 'arc') points.push([x - a, y - a], [x + a, y + a]);
@@ -749,7 +751,7 @@ test('only static noncollidable props change; physical cover, portal and object 
 
 test('decorative prop contracts match real native body bounds, including wall mounts and wheel bottoms', async () => {
   const fixture = await runtime(), candidates = roomProps(fixture.context);
-  assert.equal(Object.keys(propLayouts).length, 45);
+  assert.equal(Object.keys(propLayouts).length, 49);
   for (const [kind, layout] of Object.entries(propLayouts)) {
     const candidate = candidates.find(row => row.prop.kind === kind && decorative(row.prop));
     assert.ok(candidate, kind + ' exists as decorative content in the frozen map.');
@@ -775,7 +777,7 @@ test('decorative prop contracts match real native body bounds, including wall mo
   }
 });
 
-test('all 182 admitted map instances use PNGs; all 31 physical instances retain their exact native rendering', async () => {
+test('all 206 admitted map instances use PNGs; all 39 physical instances retain their exact native rendering', async () => {
   const native = await runtime(), covered = await runtime(Object.keys(propLayouts).map(kind => propAsset(kind)));
   const beforeMap = JSON.stringify(covered.context.ROP_DATA.rooms), beforeState = JSON.stringify(covered.sim.s);
   let admitted = 0, physical = 0;
@@ -793,7 +795,7 @@ test('all 182 admitted map instances use PNGs; all 31 physical instances retain 
       assert.equal(JSON.stringify(covered.calls), JSON.stringify(native.calls), prop.id + ': complete native body.');
     }
   }
-  assert.equal(admitted, 182); assert.equal(physical, 31);
+  assert.equal(admitted, 206); assert.equal(physical, 39);
   assert.equal(JSON.stringify(covered.context.ROP_DATA.rooms), beforeMap, 'Positions, routes and footprints stay native.');
   assert.equal(JSON.stringify(covered.sim.s), beforeState, 'Rendering does not mutate simulation or saves.');
 });
@@ -894,14 +896,14 @@ test('native captions retain their exact words, world position, size and colour 
       assert.equal(imagePaint.globalAlpha, originalPaint.globalAlpha);
     }
   }
-  assert.deepEqual([...labels].sort(), ['!', 'FIRE', 'STOCK', 'UNITÉ OBSTÉTRICALE', 'W-Y']);
+  assert.deepEqual([...labels].sort(), ['!', 'FIRE', 'FUEL', 'STOCK', 'UNITÉ OBSTÉTRICALE', 'W-Y']);
 });
 
 test('new decorative PNG failures restore the whole native body and caption without changing save state', async () => {
   // Exercise both native dispatch paths: fidelity P.prop and architecture
   // P.extraProp. A failure in the outer adapter must not trigger a second PNG
   // attempt when the original body delegates to extraProp.
-  for (const kind of ['natal-unit', 'fire-cabinet']) {
+  for (const kind of ['natal-unit', 'fire-cabinet', 'bed', 'tank', 'beacon', 'fuel']) {
     const native = await runtime(), { room, prop } = roomProps(native.context).find(row => row.prop.kind === kind);
     native.calls.length = 0; native.renderer.prop(prop, room, native.sim.s);
     const failedCanvas = await runtime([propAsset(prop.kind)]);
@@ -915,10 +917,10 @@ test('new decorative PNG failures restore the whole native body and caption with
   }
 });
 
-test('admitted native props are static through phase, time and circuit changes; dynamic hardware remains native', async () => {
+test('static admitted native bodies remain stable; other dynamic hardware remains native', async () => {
   const fixture = await runtime([], null, { recordStyles: true });
   const candidates = roomProps(fixture.context);
-  for (const kind of Object.keys(propLayouts)) {
+  for (const kind of Object.keys(propLayouts).filter(kind => !['bed', 'beacon'].includes(kind))) {
     const { room, prop } = candidates.find(row => row.prop.kind === kind && decorative(row.prop));
     fixture.sim.s.phase = 0; fixture.renderer.time = 0;
     fixture.calls.length = 0; fixture.renderer.prop(prop, room, fixture.sim.s);
@@ -941,6 +943,47 @@ test('admitted native props are static through phase, time and circuit changes; 
     covered.calls.length = 0;
     covered.renderer.prop(candidate.prop, candidate.room, covered.sim.s);
     assert.equal(pngs(covered.calls).length, 0, kind + ': no static image masks dynamic cues.');
+  }
+});
+
+test('illustrated beds, tanks and beacons retain their exact native state surfaces in every phase', async () => {
+  const native = await runtime(), covered = await runtime(['bed', 'tank', 'beacon'].map(kind => propAsset(kind)));
+  const paint = fixture => {
+    const calls = [];
+    for (const method of ['rect', 'glow']) {
+      const original = fixture.renderer[method];
+      fixture.renderer[method] = function (...args) {
+        const paintArgs = [...args];
+        // The native rr helper supplies an explicit absent stroke argument.
+        // Omitting that optional argument has identical Canvas semantics.
+        while (paintArgs.length && paintArgs.at(-1) === undefined) paintArgs.pop();
+        calls.push({ method, args: paintArgs }); return original.apply(this, args);
+      };
+    }
+    return calls;
+  };
+  const originalPaint = paint(native), illustratedPaint = paint(covered);
+  const relevant = (kind, calls) => calls.filter(({ method, args: [x, y, w, h] }) =>
+    kind === 'bed' ? method === 'rect' && x === -73 && y === -28 && w === 100 && h === 19
+      : kind === 'tank' ? method === 'rect' && (x === -13 && y === -112 || x === -8 && y === -108)
+        : method === 'glow' && x === 0 && y === -136 && w === 70
+          || method === 'rect' && x === -14 && y === -138 && w === 28 && h === 10);
+  for (const kind of ['bed', 'tank', 'beacon']) {
+    const { prop, room } = roomProps(covered.context).find(row => row.prop.kind === kind && decorative(row.prop));
+    for (const phase of [0, 1, 2, 3, 4]) {
+      native.sim.s.phase = covered.sim.s.phase = phase;
+      const before = JSON.stringify(covered.sim.s), canvasBefore = covered.canvasState();
+      originalPaint.length = illustratedPaint.length = native.calls.length = covered.calls.length = 0;
+      native.renderer.prop(prop, room, native.sim.s); covered.renderer.prop(prop, room, covered.sim.s);
+      const expected = relevant(kind, originalPaint), actual = relevant(kind, illustratedPaint);
+      assert.equal(expected.length, kind === 'bed' ? 1 : 2);
+      assert.deepEqual(actual, expected, kind + ': native state colours, geometry and glow survive phase ' + phase);
+      assert.equal(pngs(covered.calls).length, 1, 'Only the static body is illustrated.');
+      assert.equal(JSON.stringify(covered.sim.s), before);
+      assert.deepEqual(covered.canvasState(), canvasBefore, 'State overlays restore the enclosing Canvas state.');
+      if (kind === 'bed') assert.equal(actual[0].args[4], phase < 2 ? '#566d69' : '#524b3e');
+      if (kind === 'beacon') assert.equal(actual[1].args[4], phase < 2 ? '#e4d29e' : '#d79666');
+    }
   }
 });
 

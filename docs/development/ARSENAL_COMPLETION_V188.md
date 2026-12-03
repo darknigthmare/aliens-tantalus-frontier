@@ -961,3 +961,15 @@ n’est modifié. Les compteurs restent **178 plaques natives et 105 silhouettes
 Canvas provisoires**. L’entrée 195 reste ouverte. Le reçu distinct est conservé
 dans `work/pass6-arsenal/retry-receipt.json` ; aucun autre essai ni changement
 d’outil n’est engagé pour contourner ce refus.
+
+### Septième passe — nouveau réessai à l’identique
+
+La nouvelle demande explicite du 3 décembre 2026 entraîne un appel supplémentaire
+pour l’entrée 195, avec le prompt original et les trois mêmes vues de Jack Perry
+réinspectées. Le même outil ImageGen refuse encore la sortie : HTTP 400,
+`moderation_blocked`, catégorie `illicit`. Cet essai ne produit aucun PNG.
+
+Le reçu distinct est conservé dans `work/pass7-arsenal/retry-receipt.json`.
+Aucune autre formulation, aucun autre modèle ni autre outil n’est essayé après
+ce refus. Les **178 plaques natives et 105 silhouettes Canvas provisoires**,
+les profils et les mécanismes de rechargement conservent leurs octets.

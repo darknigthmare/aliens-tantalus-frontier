@@ -4,9 +4,9 @@
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
   "date": "2026-12-03",
-  "status": "pass6-petrovich-source-catalogue-scoped-validation-passed",
-  "completedImages": 33,
-  "generatedBytesTotal": 51039119,
+  "status": "pass7-curly-neverland-scoped-source-validated",
+  "completedImages": 34,
+  "generatedBytesTotal": 52501419,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -1379,6 +1379,60 @@
         0,
         254
       ]
+    },
+    {
+      "id": "curly-neverland-idle",
+      "label": "Curly — tenue marine de Neverland",
+      "kind": "human",
+      "roleId": "curly",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png",
+      "bytes": 1462300,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "3801b9940c7bcd73febfd9f8b1ab842db940bc9b75a750b6eae68c5792580af4",
+      "gitBlobSha": "2cc4c06bbee82d1ee1b87cb026fbe1aad79eb1de",
+      "alpha128XYWH": [
+        284,
+        20,
+        425,
+        1505
+      ],
+      "referenceKeys": [
+        "credits-fx-e04-curly-neverland"
+      ],
+      "sourceClass": "fx-individually-captioned-press-photograph-with-costume-designer-interview",
+      "scope": "Existing Curly talk actor only: R21/AE-21/chapter index5. No body, task, text, collider, reward or save field added.",
+      "useSurface": "world",
+      "screenExact": false,
+      "animationFrames": 1,
+      "costumeChapter": 5,
+      "nativeRoomId": "R21",
+      "nativeTaskId": "AE-21",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "existing-native-talk-actor-idle",
+      "fullBodyReferenceAvailable": false,
+      "sourceLimit": "Navy tee, belt, braids and partial trousers from captioned FX E04 photograph. Standing pose, lower legs, shoes, reverse profile and occluded tailoring adapted. R21/C06 is an existing authored adaptation, not a reconstruction of that photograph. Original faint alpha halo retained without editing.",
+      "renderer": {
+        "bounds": [
+          284,
+          20,
+          425,
+          1505
+        ],
+        "source": [
+          276,
+          12,
+          441,
+          1521
+        ],
+        "pivot": [
+          496.5,
+          1525
+        ],
+        "exact": false
+      }
     }
   ],
   "references": [
@@ -1679,6 +1733,22 @@
       "referenceImageRedistributed": false,
       "fullBodyReferenceAvailable": false,
       "supplementaryFrames": "255 s shows Shmuel;264 s shows Zaveri and Bronski;298 s is a group shot. Inspected but not used to invent unseen Petrovich clothing."
+    },
+    {
+      "id": "credits-fx-e04-curly-neverland",
+      "label": "Curly at the far right of the individually attributed FX Episode4 group press photo, alongside the costume designer interview.",
+      "page": "https://www.motionpictures.org/2025/09/costume-designer-suttirat-anne-larlarb-on-dressing-scorching-corporate-controlled-future-in-alien-earth/",
+      "imageUrl": "https://www.motionpictures.org/wp-content/uploads/2025/09/AE_104_PBR-3105-0149r-1024x598.jpg",
+      "local": "fx-e04-curly-group.jpg",
+      "sourceImageSha256": "5076354ccd3a872108ce419321773b9e1598c1db0bd82e9c7f4e37778b9bf7da",
+      "sourceImageBytes": 113626,
+      "sourcePageSha256": "55165e0a4d3033be119feb28131c8546c10a5ea50c92ee9e38fd43737d44e5fc",
+      "kind": "fx-press-photograph-in-costume-designer-interview",
+      "publishedIndividualCaption": "Erana James as Curly",
+      "identityBasis": "Published left-to-right FX press caption names five people, ending in Curly, matching the inspected far-right woman. No face or age inference.",
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "sceneScope": "Official Episode4 Neverland costume. Its use on the existing original-adaptation R21/C06 actor is documented; no claim that this is a frame-exact E06 outfit/scene."
     }
   ],
   "originalModule": {
@@ -1700,8 +1770,8 @@
     }
   ],
   "verification": {
-    "pngSignature": "all32 checked",
-    "pngIHDRDimensions": "all32 checked",
+    "pngSignature": "all34 checked",
+    "pngIHDRDimensions": "all34 checked",
     "pngFormat": "RGBA8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
@@ -2488,6 +2558,120 @@
       "remainingHumansWithoutIndividualPng": [
         "sullivan"
       ]
+    },
+    "pass7_20261203": {
+      "state": "SCOPED_SOURCE_VALIDATED_NOT_GLOBAL_CLOSURE",
+      "baseline": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+      "assets": [
+        "curly-neverland-idle"
+      ],
+      "newWorldActors": 0,
+      "exactCertified": false,
+      "newNativeConsumer": "Existing R21/AE-21 Curly idle only",
+      "sourceSceneCostume": "Episode4 Neverland photograph; adapted use in the existing R21/C06 game scene",
+      "sullivan": "No new primary individual attribution admitted.",
+      "xenomorphMaginotRetry": {
+        "attempted": false,
+        "originalPromptPayloadFound": false,
+        "reason": "The refusal and Weta reference are recorded, but no exact original prompt/payload was recovered from the available provenance and work prompt archives. No false identical retry or substitute request."
+      },
+      "node": {
+        "original46Replayed": 46,
+        "rasterPassed": 49,
+        "lifecyclePassed": 4,
+        "failed": 0,
+        "logs": {
+          "node-original-46.log": "fc5001c0728b7c4844c165956b69c37148d219a506fdc2445cd3b7de88e007c3",
+          "node-raster-final.log": "5a1d2a8474f316e7c0be0ae6779ff824bbf2f39a894fd71ef0d91abcd3be783c",
+          "node-lifecycle.log": "650d8d866b8aaadadf149a055cd52c9c3a99e3e4f50d0abea3bf5bb73e013efd"
+        },
+        "scope": "Production raster loader/Canvas/renderer tests with declared Image doubles. Exact R21/AE-21/chapter5 admission, both facings, other-context/action/costume exclusions, pending/error/dimensions/draw failure fallback. The original46 are included in49, not an additional49+46 total."
+      },
+      "nativeBrowser": {
+        "state": "PASSED_SOURCE_MODULE_ROUTE",
+        "passedChecks": 16,
+        "captures": [
+          {
+            "file": "desktop-curly-native.png",
+            "sha256": "ac1a5a1d0ba72c7c5b0ce5e6c15e45dfbf0b643930070deda2afe5b6e5fbe59a"
+          },
+          {
+            "file": "desktop-curly-dialogue-native.png",
+            "sha256": "986200ab9568264aa723ee5a9c5e8df13598aa41062124e5cef75381c1f22e45"
+          },
+          {
+            "file": "desktop-curly-rescue-catalogue.png",
+            "sha256": "e656068e1355de7c61a7ce9a439a9fb559387236bbf45b6501cbe76e1836f2de"
+          },
+          {
+            "file": "mobile-curly-native.png",
+            "sha256": "47bf4eccd826b075fa3e31acc54b0e1340d180fa13cb311dd1e22b68c6a50343"
+          },
+          {
+            "file": "mobile-curly-dialogue-native.png",
+            "sha256": "fd600e5b09c3deca45023f85808df10f9bac479294c3a451aa61ba0183551ea6"
+          },
+          {
+            "file": "mobile-curly-rescue-catalogue.png",
+            "sha256": "156fa3e65b5b9eff3afbef773f555056c22bfdcb1c8f35d720227192b33e3481"
+          },
+          {
+            "file": "desktop-curly-fallback-native.png",
+            "sha256": "5e8a3ad9bf1ea1a07d3e9bb5177df92ca00effe0a584ce825c9ab7b4121ed5e5"
+          }
+        ],
+        "reportSha256": "0d3ff8ac0ca5b9d6badb69f98cfc9b088d69b044db32ca3caa8c39b3cf2b1deb",
+        "driverSha256": "b9a56e3255144afc9dd225a9018b3c94f00500e4f9c28ab8054dd3eeb60a6451",
+        "sourceRoute": "/modules/alien-earth/v12/index.html",
+        "fixtureDeclaration": "Disclosed newState-based initial C06/R21 save, previous chapter main goals complete, playerx1260/z125; imported through the actual native file input. Real keyboard movement/E/dialogue choice/pause/export/reload/Continue. No live actor, clock, task result or dialogue writes. Source module route, not a build.",
+        "sourcePins": {
+          "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "a297b75c75c3fcca584733396937a043c5f619da638d10525ef3bfd454928577",
+          "modules/alien-earth/v12/src/alien-earth-renderer.js": "90f5dd8979418c48f23a5cb5519aa7ad2eaecde6d6c3352c9e8b465561b26900",
+          "modules/alien-earth/v12/src/alien-earth-core.js": "9675ba6ba3998fa734b586b8adea7cabbcea9bc40cdfb82c820245ab13033d47",
+          "modules/alien-earth/v12/src/alien-earth-data.js": "c2cfcdea2ed4ca311627bbc43fd072c24a4a3f37692ca98b802cddf36543f432",
+          "modules/alien-earth/v12/src/alien-earth-ui.js": "8edcc70e8b181dd3eeb7378f835db1e6d04d37facaf29e0ad55d0f2f65fb659f",
+          "modules/alien-earth/v12/assets/raster-v12/curly-idle.png": "6a70201431f6de776e85fe0a37e55e6fb41f17ff6716dc10d65208e686290e9e",
+          "modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png": "3801b9940c7bcd73febfd9f8b1ab842db940bc9b75a750b6eae68c5792580af4"
+        },
+        "pageErrors": [],
+        "resourceErrors": [],
+        "firstAttempt": "One failed case-sensitive dialogue text assertion in the work driver; unchanged product, corrected to actual uppercase heading; retained separately. Final16 checks actually rerun."
+      },
+      "visualReview": {
+        "inspected": [
+          "Captioned FX E04 photograph",
+          "New transparent original",
+          "Native Curly R21 desktop/mobile390",
+          "Native dialogue and original rescue catalogue card",
+          "Native Canvas fallback under declaredHTTP503"
+        ],
+        "accepted": true,
+        "exact": false,
+        "limits": [
+          "R21/C06 costume use is an explicit adaptation of the captioned E04 source, not a scene-exact E06 claim.",
+          "Partially hidden lower legs, footwear, reverse profile and standing pose are adapted.",
+          "One idle original, no new animation set or player identity. Original faint alpha halo retained."
+        ]
+      },
+      "integrity": {
+        "historicalAssetRowsPreserved": 33,
+        "historicalPngBytesPreserved": 33,
+        "criticalDataCoreUiUnchanged": true,
+        "newOriginalMatchesImagegenBytes": true,
+        "newSourcePins": {
+          "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "a297b75c75c3fcca584733396937a043c5f619da638d10525ef3bfd454928577",
+          "modules/alien-earth/v12/src/alien-earth-renderer.js": "90f5dd8979418c48f23a5cb5519aa7ad2eaecde6d6c3352c9e8b465561b26900",
+          "modules/alien-earth/v12/tests/raster-v12.test.mjs": "f80bdbe44f30ef978ab4880a0022d266c990f1ed18fcd70b12f0e0bf84d6d103"
+        }
+      },
+      "counts": {
+        "productionPng": 34,
+        "humanPngVariants": 25,
+        "distinctHumanRoles": 24,
+        "humansStillWithoutIndividualPng": [
+          "sullivan"
+        ]
+      }
     }
   },
   "history": [
@@ -2550,10 +2734,17 @@
       "generatedBytesTotal": 49348161,
       "sourceBaseCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
       "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass7-curly-neverland",
+      "completedImages": 33,
+      "generatedBytesTotal": 51039119,
+      "sourceBaseCommit": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+      "earlierVerificationPreserved": true
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "Current29-image source module catalogue:7 scoped checks passed with a real profile reload; no current derivative/global build, full campaign, host roundtrip or file:// portable closure. Historical receipts keep their source scope.",
+  "finalBrowserValidationScope": "PASS7:16 scoped source-route checks passed,7 captures, desktop1440 and mobile390. One declared initial C06/R21 profile imported using native UI; real keyboard movement/E/dialogue choice/export/reload/Continue, catalogue separation and HTTP503 fallback. No global build, host roundtrip, complete campaign or portable file closure.",
   "runtimeUnchangedSinceValidatedCommit": false,
   "continuationBaseCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6"
 }

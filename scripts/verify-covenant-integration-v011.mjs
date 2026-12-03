@@ -275,7 +275,7 @@ test('four unchanged player walk cycles follow the real costume scopes without i
   const { manifest, compiled } = await covenantManifestV011(root);
   const data = require('../modules/covenant/dlc/covenant/content.js');
   const { appearance } = require('../modules/covenant/dlc/covenant/fidelity.js');
-  assert.equal(manifest.release, '0.24.0');
+  assert.equal(manifest.release, '0.25.0');
   const playerCycles = compiled.cycles.filter(row => row.consumer !== 'npc');
   assert.deepEqual(playerCycles.map(row => row.key).sort(),
     ['daniels', 'daniels-eva', 'daniels-work', 'david-young']);
@@ -418,9 +418,9 @@ test('V015 preserves all 22 originals while V019 walks and two V020 seats have e
     assert.equal(admit(row.path, { built: true }), /^(?:(?:ricks|oram)-walk-0[1-8]|prop-seat-(?:covenant-bridge|lander))$/.test(row.id));
   }
   const { manifest, compiled } = await covenantManifestV011(root);
-  assert.equal(manifest.release, '0.24.0', 'The cumulative release must identify its actual runtime');
-  assert.equal(compiled.entries.length, 131);
-  assert.equal(compiled.cycles.length, 12);
+  assert.equal(manifest.release, '0.25.0', 'The cumulative release must identify its actual runtime');
+  assert.equal(compiled.entries.length, 147);
+  assert.equal(compiled.cycles.length, 14);
   const promoted = compiled.entries.filter(row => row.path.startsWith('/' + COVENANT_SOURCE_ONLY_ASSETS_V015 + '/'));
   assert.equal(promoted.length, 18);
   assert.ok(promoted.every(row => /^(?:(?:ricks|oram)-walk-0[1-8]|prop-seat-(?:covenant-bridge|lander))$/.test(row.id)));

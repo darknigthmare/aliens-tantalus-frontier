@@ -168,3 +168,14 @@ Le sprite demeure un **aperçu de catalogue**, mains libres et tenue propre. Auc
 Les anciens **43 tests raster** ont été rejoués sur cet ajout, puis la suite enrichie passe **46/46** ; les **quatre tests de persistance** sont également rejoués. Le parcours natif source passe **sept contrôles et huit captures** pour Chibuzo, Malachite, Shmuel et Petrovich sur desktop et à 390 px : clavier, export, reload/Continuer et catalogue sans mutation du stockage. Les quatre PNG restent exclus des 32 combinaisons ordinaires rôle/chapitre.
 
 Validation courante : `verification.pass6Petrovich_20261203` dans le manifeste. Le reçu antérieur des trois premiers PNG garde sa portée historique. Aucun build global, trajet hôte ou file:// n’est validé ici.
+
+
+## Septième passe — Curly dans sa tenue de Neverland
+
+Le catalogue de production contient **34 PNG, dont 25 silhouettes humaines pour 24 rôles distincts** : Curly dispose de deux tenues. Sullivan reste sans PNG individuellement attribué. Les 33 originaux précédents sont conservés sans retouche.
+
+Le nouveau tee-shirt et pantalon marine de Curly proviennent de la photographie de presse FX de l’épisode 4, explicitement légendée dans [l’entretien de la costumière](https://www.motionpictures.org/2025/09/costume-designer-suttirat-anne-larlarb-on-dressing-scorching-corporate-controlled-future-in-alien-earth/). La pose debout, les jambes, chaussures, vues opposées et détails masqués sont adaptés. L’emploi sur la scène existante R21/C06 est une adaptation de tenue, pas une certification du costume d’un plan E06.
+
+Le sprite remplace seulement l’idle du **PNJ Curly déjà présent en R21, tâche AE-21, chapitre index 5**. Il exige ce contexte natif précis. Le costume de sauvetage C03 reste séparé et le joueur n’est pas remplacé. Aucun corps, dialogue, objectif, récompense ou volume physique n’est ajouté. Le repli Canvas garde les actions et les chargements refusés. Aucun `exact:true`. Validation courante : `verification.pass7_20261203`.
+
+Validation PASS7 ciblée rejouée : **49 tests raster + 4 de persistance**, dont les 46 anciens raster rejoués, puis **16 contrôles navigateur source et 7 captures**. Bureau et 390 px : déplacement clavier, interaction E, choix existant AE-21, export, rechargement/Continuer, conservation du catalogue de sauvetage et repli sous échec HTTP503 déclaré. Les comparaisons de chargement utilisent des doubles Image déclarés ; le parcours natif utilise un profil initial C06/R21 importé par l’interface et ne force ensuite aucun acteur, résultat ou horloge. Les 33 anciens PNG et lignes de manifeste sont conservés. Aucun build global ni parcours complet de campagne revendiqué.

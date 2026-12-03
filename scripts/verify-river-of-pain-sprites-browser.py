@@ -47,7 +47,7 @@ OBSERVE_PLAYER_POSE = r"""() => {
 OBSERVE_PROPS = r"""() => {
   const renderer=ROP_APP.renderer,prop=renderer.prop,object=renderer.object,text=renderer.text,draw=ROP_SPRITES.draw;
   let current=null;
-  globalThis.__ropPropObservation={calls:{},assets:{},objects:{},labels:{}};
+  globalThis.__ropPropObservation={calls:{},assets:{},objects:{},labels:{},bounds:{}};
   renderer.prop=function(body,room,state){
     const previous=current;current=body.id;
     __ropPropObservation.calls[current]=(__ropPropObservation.calls[current]||0)+1;
@@ -65,7 +65,15 @@ OBSERVE_PROPS = r"""() => {
   };
   ROP_SPRITES.draw=function(ctx,entry,placement){
     const result=draw.call(this,ctx,entry,placement);
-    if(result&&current&&ctx===renderer.ctx)__ropPropObservation.assets[current]=entry.asset.id;
+    if(result&&current&&ctx===renderer.ctx){
+      __ropPropObservation.assets[current]=entry.asset.id;
+      const a=entry.asset,b=a.bounds,u=a.height/b.h*placement.scale,m=ctx.getTransform();
+      const lo=m.transformPoint(new DOMPoint(placement.x+(b.x-a.anchor.x)*u,placement.y+(b.y-a.anchor.y)*u));
+      const hi=m.transformPoint(new DOMPoint(placement.x+(b.x+b.w-a.anchor.x)*u,placement.y+(b.y+b.h-a.anchor.y)*u));
+      __ropPropObservation.bounds[current]={left:lo.x,top:lo.y,right:hi.x,bottom:hi.y,
+        canvasWidth:ctx.canvas.width,canvasHeight:ctx.canvas.height,
+        intersectsCanvas:hi.x>0&&lo.x<ctx.canvas.width&&hi.y>0&&lo.y<ctx.canvas.height};
+    }
     return result;
   };
   globalThis.__ropStopPropObservation=()=>{renderer.prop=prop;renderer.object=object;renderer.text=text;ROP_SPRITES.draw=draw;};
@@ -545,8 +553,8 @@ def main():
                     ("survey","console"),("hangar","console"),("shuttle","console"),
                     ("relay","console"),("recreation","arcade"),("wash","washer")]
 
-                def import_prop_fixture(room_id,kind,collision=False,supply=False,pressure=False):
-                    prepared=frame.evaluate(r"""({roomId,kind,collision,supply,pressure})=>{
+                def import_prop_fixture(room_id,kind,collision=False,supply=False,pressure=False,beacon=False,collapse=False):
+                    prepared=frame.evaluate(r"""({roomId,kind,collision,supply,pressure,beacon,collapse})=>{
                       const s=ROP_CORE.createState('story','hybrid'),room=ROP_DATA.rooms.find(r=>r.id===roomId);
                       const matching=room.props.filter(p=>p.kind===kind&&(collision?!!p.collidable:!p.collidable&&!p.footprint));
                       // The first decorative stores crate is behind the native
@@ -562,11 +570,17 @@ def main():
                         const def=ROP_DATA.characters[s.character];
                         s.player.ammo=def.clip;s.player.reserve=def.reserve;s.player.medkits=def.medkits;s.player.flares=def.flares;
                       }
+                      if(beacon||collapse){
+                        const ch=ROP_DATA.chapters[beacon?3:7];s.chapter=ch.index;s.character=ch.character;s.phase=ch.phase;
+                        const def=ROP_DATA.characters[s.character];
+                        s.player.ammo=def.clip;s.player.reserve=def.reserve;s.player.medkits=def.medkits;s.player.flares=def.flares;
+                      }
                       s.room=roomId;s.visited=[roomId];
                       if(collision||prop.collidable){s.player.x=prop.x-prop.footprint.w/2-60;s.player.z=prop.z;}
                       else{s.player.x=prop.x+40;s.player.z=.7;}
                       if(supply){const c=ROP_DATA.life.containers.find(c=>c.id==='supply-cargo');s.player.x=c.x;s.player.z=c.z;}
                       if(pressure){const o=room.objects.find(o=>o.id==='pressure');s.objective=1;s.player.x=o.x;s.player.z=o.z;}
+                      if(beacon){const o=room.objects.find(o=>o.id==='beacon');s.objective=2;s.player.x=o.x;s.player.z=o.z;}
                       if(roomId==='ops'&&!collision){
                         // The first conversation is declared earlier; E must
                         // actually earn the next terminal objective below.
@@ -574,8 +588,8 @@ def main():
                         s.objective=1;s.player.x=terminal.x;s.player.z=terminal.z;
                       }
                       return new ROP_CORE.Simulation(ROP_CORE.validateState(s)).save();
-                    }""",{"roomId":room_id,"kind":kind,"collision":collision,"supply":supply,"pressure":pressure})
-                    fixture_file=output/("declared-prop-"+room_id+"-"+kind+("-collision" if collision else "-supply" if supply else "-pressure" if pressure else "")+".json")
+                    }""",{"roomId":room_id,"kind":kind,"collision":collision,"supply":supply,"pressure":pressure,"beacon":beacon,"collapse":collapse})
+                    fixture_file=output/("declared-prop-"+room_id+"-"+kind+("-collision" if collision else "-supply" if supply else "-pressure" if pressure else "-beacon-objective" if beacon else "-collapse" if collapse else "")+".json")
                     fixture_file.write_text(prepared,encoding="utf-8")
                     report["propFixtures"].append({"room":room_id,"kind":kind,"file":fixture_file.name,
                         "preparation":"validated native import; earlier rooms/first conversation declared, no live state mutation",
@@ -772,6 +786,64 @@ def main():
                 check("Ordinary reload retains earned pressure and the exact native channel configuration",observed(frame)==saved_pressure and frame.evaluate("ROP_COLONY.boardReading(ROP_APP.simulation.s,'pressure')")==board)
                 report['nativePass6Pressure']={'board':board,'state':saved_pressure,'earlierObjectiveDeclared':'chapter index2 rescue_kit; not earned by this route'}
                 report['limitations'].append('Pass6 uses ten declared room/kind starts plus collision and pressure approaches, imported through native UI. Twelve decorative renderer consumers and one physical turbine are recorded; no continuous campaign. Real D/depth input proves unchanged collision; E and three board toggles earn pressure, then page reload preserves it.')
+            if all(any(a["id"]=="prop-"+kind for a in assets) for kind in ["bed","tank","beacon","fuel"]):
+                pass7_rooms=[("jorden","bed"),("med","bed"),("isolation","bed"),("biomed","bed"),
+                    ("science","tank"),("pump","tank"),("coolant","tank"),("drain","tank"),
+                    ("pad","beacon"),("road","beacon"),("plateau","beacon"),("approach","beacon"),("aerial","beacon"),
+                    ("pad","fuel"),("garage","fuel"),("hangar","fuel"),("aerial","fuel"),("workshop","fuel")]
+                decorative7=[];physical7=[];visible7=[]
+                for room_id,kind in pass7_rooms:
+                    import_prop_fixture(room_id,kind)
+                    frame.wait_for_function(r"""kind=>ROP_APP.simulation.room.props.filter(p=>p.kind===kind).every(p=>
+                      __ropPropObservation.calls[p.id]>0&&((p.collidable||p.footprint)
+                        ?__ropPropObservation.assets[p.id]===null:__ropPropObservation.assets[p.id]==='prop-'+kind))""",arg=kind)
+                    rows=frame.evaluate(r"""kind=>ROP_APP.simulation.room.props.filter(p=>p.kind===kind).map(p=>({
+                      room:ROP_APP.simulation.s.room,id:p.id,physical:!!(p.collidable||p.footprint),
+                      called:__ropPropObservation.calls[p.id]||0,asset:__ropPropObservation.assets[p.id]||null,
+                      bounds:__ropPropObservation.bounds[p.id]||null}))""",kind)
+                    check("Pass7 preserves actual "+kind+" presentation ownership in "+room_id,
+                        all(r["called"]>0 and (r["asset"] is None if r["physical"] else r["asset"]=="prop-"+kind) for r in rows))
+                    decorative7.extend(r for r in rows if not r["physical"]);physical7.extend(r for r in rows if r["physical"])
+                    if (room_id,kind) in [("jorden","bed"),("science","tank"),("pad","beacon"),("pad","fuel")]:
+                        shown=[r for r in rows if not r['physical'] and r['bounds'] and r['bounds']['intersectsCanvas']]
+                        check("Pass7 "+kind+" has a real on-canvas body at desktop",bool(shown));visible7.extend(shown)
+                        screenshot("10-native-prop-"+kind+".png")
+                        page.set_viewport_size({"width":390,"height":844});frame.wait_for_timeout(160)
+                        check("Pass7 "+kind+" body intersects the real390px canvas",frame.evaluate("kind=>ROP_APP.simulation.room.props.some(p=>p.kind===kind&&__ropPropObservation.assets[p.id]==='prop-'+kind&&__ropPropObservation.bounds[p.id]?.intersectsCanvas)",kind))
+                        screenshot("10-mobile-prop-"+kind+".png");page.set_viewport_size(original_viewport)
+                    page.keyboard.press("Escape");frame.evaluate("__ropStopPropObservation()")
+                report['nativePass7PropPlacements']=decorative7;report['protectedPass7PhysicalPlacements']=physical7
+                report['nativePass7OnCanvasSample']=visible7
+                check("All24 Pass7 decorative renderer consumers are observed",len(decorative7)==24 and len({r['id'] for r in decorative7})==24)
+                check("All8 physical beds/tanks/fuel cases keep their original native bodies",len(physical7)==8 and all(r['asset'] is None for r in physical7))
+                # Actual collision and detour; no position assignment after import.
+                import_prop_fixture('pump','tank',True)
+                obstacle=frame.evaluate("()=>ROP_APP.simulation.room.props.find(p=>p.kind==='tank'&&p.collidable)")
+                initial_x=frame.evaluate('ROP_APP.simulation.s.player.x')
+                page.keyboard.down('KeyD');page.wait_for_timeout(700);page.keyboard.up('KeyD')
+                blocked_x=frame.evaluate('ROP_APP.simulation.s.player.x')
+                check('Physical tank blocks real D input at its unchanged footprint',initial_x<blocked_x<obstacle['x']-obstacle['footprint']['w']/2)
+                page.keyboard.down('KeyW');page.wait_for_timeout(700);page.keyboard.up('KeyW')
+                page.keyboard.down('KeyD');page.wait_for_timeout(1900);page.keyboard.up('KeyD')
+                detour=frame.evaluate('({x:ROP_APP.simulation.s.player.x,z:ROP_APP.simulation.s.player.z})')
+                check('Real depth input passes around the protected physical tank',detour['x']>obstacle['x']+obstacle['footprint']['w']/2)
+                report['propFixtures'][-1]['movement']={'startX':initial_x,'blockedX':blocked_x,'afterDetour':detour,'nativeObstacle':obstacle['id']}
+                screenshot('10-native-tank-detour.png');page.keyboard.press('Escape');frame.evaluate('__ropStopPropObservation()')
+                # Coordinates/tractor are disclosed prior progress. The beacon
+                # itself is earned only by the actual objective action below.
+                import_prop_fixture('plateau','beacon',beacon=True)
+                frame.wait_for_function("__ropPropObservation.objects.beacon?.active&&__ropPropObservation.assets.beacon===null")
+                check('Active native beacon objective stays separate from decorative PNG posts',frame.evaluate("ROP_APP.simulation.candidates()[0]?.ref.id==='beacon'"))
+                screenshot('10-native-beacon-objective.png');page.keyboard.press('KeyE')
+                frame.wait_for_function("ROP_APP.simulation.s.objective===3&&ROP_APP.simulation.s.collected.includes('beacon')")
+                check('Actual E and native task timer earn the beacon objective',frame.evaluate("ROP_APP.simulation.s.collected.includes('beacon')"))
+                page.keyboard.press('Escape');frame.wait_for_function('Boolean(ROP_APP.modal)')
+                saved_beacon=observed(frame);frame.evaluate('__ropStopPropObservation()')
+                page.reload(wait_until='domcontentloaded');frame=page if args.file_only else game_frame(page)
+                frame.locator('#continue').click();frame.get_by_role('button',name='REPRENDRE LE PARCOURS',exact=True).wait_for(state='visible')
+                check('Real reload preserves earned beacon and exact native player state',observed(frame)==saved_beacon)
+                report['nativePass7Beacon']={'state':saved_beacon,'earlierObjectivesDeclared':['coordinates','tractor'],'earlierObjectivesEarnedThisRoute':False}
+                report['limitations'].append('Pass7 uses18 declared room/kind imports plus a physical tank approach and chapter3 beacon approach.24 renderer consumers are observed, with per-body screen bounds; this does not assert24 unobscured silhouettes. Four families have desktop/mobile native captures. Eight collidable variants and objective beacons remain native. D/W detour and E task are real; prior coordinates/tractor are declared, not earned here. Existing pressure-board journey is independently replayed above.')
             if not args.file_only:
                 frame.locator("#scene").focus()
                 page.keyboard.press("F6")

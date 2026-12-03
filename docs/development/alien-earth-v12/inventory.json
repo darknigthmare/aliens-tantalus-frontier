@@ -16,7 +16,7 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 33
+    "generatedImages": 34
   },
   "chapters": [
     {
@@ -10689,7 +10689,7 @@
       "note": "Membre d’équipage du Maginot ; tenue de bord stylisée.",
       "source": "EP05_SPACES",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "chibuzo-idle",
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false
@@ -10706,7 +10706,7 @@
       "note": "Ingénierie du Maginot ; tenue de travail stylisée, pas de visage photoréaliste.",
       "source": "EP05_SPACES",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "shmuel-idle",
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false
@@ -10723,7 +10723,7 @@
       "note": "Technicien de l’engineering bay ; silhouette dédiée.",
       "source": "EP05_SPACES",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "malachite-idle",
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false
@@ -10758,7 +10758,7 @@
       "note": "Équipage du Maginot ; profil visuel provisoire.",
       "source": "EP05_SPACES",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "petrovich-idle",
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false
@@ -12819,6 +12819,60 @@
         0,
         254
       ]
+    },
+    {
+      "id": "curly-neverland-idle",
+      "label": "Curly — tenue marine de Neverland",
+      "kind": "human",
+      "roleId": "curly",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png",
+      "bytes": 1462300,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "3801b9940c7bcd73febfd9f8b1ab842db940bc9b75a750b6eae68c5792580af4",
+      "gitBlobSha": "2cc4c06bbee82d1ee1b87cb026fbe1aad79eb1de",
+      "alpha128XYWH": [
+        284,
+        20,
+        425,
+        1505
+      ],
+      "referenceKeys": [
+        "credits-fx-e04-curly-neverland"
+      ],
+      "sourceClass": "fx-individually-captioned-press-photograph-with-costume-designer-interview",
+      "scope": "Existing Curly talk actor only: R21/AE-21/chapter index5. No body, task, text, collider, reward or save field added.",
+      "useSurface": "world",
+      "screenExact": false,
+      "animationFrames": 1,
+      "costumeChapter": 5,
+      "nativeRoomId": "R21",
+      "nativeTaskId": "AE-21",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "existing-native-talk-actor-idle",
+      "fullBodyReferenceAvailable": false,
+      "sourceLimit": "Navy tee, belt, braids and partial trousers from captioned FX E04 photograph. Standing pose, lower legs, shoes, reverse profile and occluded tailoring adapted. R21/C06 is an existing authored adaptation, not a reconstruction of that photograph. Original faint alpha halo retained without editing.",
+      "renderer": {
+        "bounds": [
+          284,
+          20,
+          425,
+          1505
+        ],
+        "source": [
+          276,
+          12,
+          441,
+          1521
+        ],
+        "pivot": [
+          496.5,
+          1525
+        ],
+        "exact": false
+      }
     }
   ],
   "sourcesAsRecordedInV11": [

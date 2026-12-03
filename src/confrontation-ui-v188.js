@@ -11,14 +11,17 @@
 // Keyboard: 1-9 present the matching piece, S stays silent, Tab / arrows move
 // between buttons, Enter or Space activates. Escape cannot dismiss a hearing.
 //
-// Portraits: no franchise likeness and no generated image. Halloran speaks over a
+// Portraits: no franchise likeness. Halloran speaks over a
 // QZ link (bible §2.3: « ne s'adresse au Tantalus que par messages différés »), so
 // she is a CRT bust drawn with primitives behind the named slot of her entry;
-// CASSIUS is its core. Both are Canvas placeholders [PROPOSÉ].
+// CASSIUS is its core. V192 adds project artwork in these two exact slots;
+// their historical primitives remain the complete loading/error fallback.
 // Quest `ship-bioforge` (owner decision 2026-11-23): BISHOP-9 is a synthetic bust (project
 // character, no actor's likeness: a pale even face, a neat parting, a status light at the collar)
 // and Inez Harlow, who listens, a small scientist bust (lab coat, goggles pushed up). Canvas
 // placeholders too, behind the named slots of the entry.
+
+import { createConfrontationPortraitPoolV192, drawConfrontationPortraitV192 } from './confrontation-portrait-art-v192.js';
 
 export const CONFRONTATION_STAGE_V188 = Object.freeze({ width: 960, height: 360 });
 const W = CONFRONTATION_STAGE_V188.width, H = CONFRONTATION_STAGE_V188.height, BAR = 22;
@@ -117,7 +120,7 @@ const PORTRAITS = Object.freeze({ 'crt-bust': drawCrtBust, 'core-eye': drawCoreE
  * Paints one frame of the stage from a view (confrontationViewV188). Pure drawing:
  * `reveal` in [0, 1] is the share of the citation already shown (1 with reduced motion).
  */
-export function drawConfrontationStageV188(ctx, view, { language = 'fr', time = 0, reveal = 1, reducedMotion = false } = {}) {
+export function drawConfrontationStageV188(ctx, view, { language = 'fr', time = 0, reveal = 1, reducedMotion = false, portraits = null } = {}) {
   if (!ctx || !view) return null;
   const lang = language === 'en' ? 'en' : 'fr', still = Boolean(reducedMotion), shown = still ? 1 : Math.max(0, Math.min(1, reveal));
   ctx.save(); ctx.textAlign = 'left';
@@ -126,7 +129,13 @@ export function drawConfrontationStageV188(ctx, view, { language = 'fr', time = 
   // portrait frame, as in the cinematic lower third
   const px = 28, py = BAR + 30, size = 176;
   ctx.fillStyle = '#0a1210'; ctx.fillRect(px - 4, py - 4, size + 8, size + 8);
-  (PORTRAITS[view.portrait] || drawCrtBust)(ctx, px, py, size, time, still);
+  const nativePortrait = PORTRAITS[view.portrait] || drawCrtBust;
+  if (view.portrait === 'core-eye') {
+    nativePortrait(ctx, px, py, size, time, still);
+    if (portraits?.get(view) && !drawConfrontationPortraitV192(ctx, view, portraits, {x:px,y:py,size,time,still}))
+      nativePortrait(ctx, px, py, size, time, still);
+  } else if (!drawConfrontationPortraitV192(ctx, view, portraits, {x:px,y:py,size,time,still}))
+    nativePortrait(ctx, px, py, size, time, still);
   ctx.strokeStyle = 'rgba(131,213,161,.6)'; ctx.lineWidth = 1; ctx.strokeRect(px - 3.5, py - 3.5, size + 7, size + 7);
   ctx.fillStyle = '#7f9a8a'; ctx.font = '12px monospace'; wrap(ctx, view.role, size + 8).slice(0, 2).forEach((row, i) => ctx.fillText(row, px - 4, py + size + 22 + i * 15));
   // speaker and citation
@@ -199,20 +208,20 @@ export function openConfrontationDialogV188({ document = globalThis.document, la
   Object.assign(list.style, { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '6px', margin: '8px 0' });
   const footer = document.createElement('footer'); footer.style.flexWrap = 'wrap';
   const ctx = canvas.getContext?.('2d');
-  let closed = false, shownAt = now(), lastKey = '', timerStart = now();
+  let closed = false, shownAt = now(), lastKey = '', timerStart = now(), portraits = null;
   const view = () => getView();
   const paint = () => {
     if (closed || !ctx) return;
     const current = view(), key = `${current.status}:${current.round}`;
     if (key !== lastKey) { lastKey = key; shownAt = now(); timerStart = now(); }
     const elapsed = (now() - shownAt) / 1000;
-    drawConfrontationStageV188(ctx, current, { language: lang, time: elapsed, reveal: elapsed / 1.4, reducedMotion });
+    drawConfrontationStageV188(ctx, current, { language: lang, time: elapsed, reveal: elapsed / 1.4, reducedMotion, portraits });
     if (roundSeconds > 0 && current.status === 'open' && (now() - timerStart) / 1000 >= roundSeconds) { timerStart = now(); act(null); return; }
     if (!reducedMotion || roundSeconds > 0) requestFrame?.(paint);
   };
   const close = () => {
     if (closed) return;
-    closed = true; document.removeEventListener?.('keydown', onKey, true);
+    closed = true; portraits?.dispose(); document.removeEventListener?.('keydown', onKey, true);
     const final = view(); dialog.close?.(); dialog.remove(); onClose?.(final);
   };
   function act(pieceId) {
@@ -269,6 +278,7 @@ export function openConfrontationDialogV188({ document = globalThis.document, la
   }
   dialog.addEventListener('cancel', event => event.preventDefault()); // a hearing cannot be dismissed
   document.addEventListener?.('keydown', onKey, true);
+  portraits = createConfrontationPortraitPoolV192(view(), { onReady: () => { if (!closed && reducedMotion && roundSeconds <= 0) paint(); } });
   dialog.append(heading, canvas, live, status, list, footer); document.body.append(dialog);
   render(); dialog.showModal?.(); paint();
   return Object.freeze({ dialog, close, render, act });

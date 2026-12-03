@@ -243,7 +243,7 @@ export class EarthRenderer{
   const c=this.c,r=engine.room,t=r.task,x=t.x-this.camera,y=this.foot(t.z),done=engine.state.completed.includes(t.id),active=near(engine.player,t),p=PALETTES[r.kit];
   if(x<-130||x>1380)return;
   if(t.kind==='talk'&&t.speaker!=='Wendy'){
-   const role=EARTH_DATA.speakerRoles[t.speaker]||'civil';drawHuman(c,x,y,role,{scale:.94,time:this.time,facing:-1,chapter:engine.state.chapter});
+   const role=EARTH_DATA.speakerRoles[t.speaker]||'civil';drawHuman(c,x,y,role,{scale:.94,time:this.time,facing:-1,chapter:engine.state.chapter,nativeRoomId:r.id,nativeTaskId:t.id});
   }else if(t.kind==='rescue'){
    this.prop({x:t.x-52,z:t.z,w:95,d:18,h:73,type:'console'},engine);
    if(t.reward?.survivor&&!engine.state.survivors[t.reward.survivor])drawHuman(c,x-55,y,'civil',{scale:.9,time:0,crouching:true});

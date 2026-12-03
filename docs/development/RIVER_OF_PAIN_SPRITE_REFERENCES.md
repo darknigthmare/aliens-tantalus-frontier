@@ -274,3 +274,8 @@ Elle distingue les lieux de 2173/2179, la carte coloniale et les scènes
 documentaires hors de cette carte. Les plans conceptuels de Ron Cobb et les
 accessoires de production restent des références de design, sans plan métrique
 du DLC ni attribution automatique aux personnages du roman.
+
+
+## Passe7 — références natives et limites
+
+Les quatre nouvelles images reposent sur des captures séparées de `ROP_Renderer.prop`, dans `src/river-of-pain/render.js`, pour les vrais objets `jorden-set-0` (lit), `science-set-5` (cuve), `pad-set-0` (balise) et `pad-set-2` (carburant). Ces références fixent la silhouette et la géométrie du projet, pas un modèle de tournage. Les prompts, hashes des captures et de la source, dimensions et limites sont consignés dans `GENERATION_LOG.json`. La source générée reste intacte ; matériaux, usure et coutures sont adaptés. La cuve a sept bandes contre six sur le dessin natif. Le scénario, les dimensions physiques et les interactions ne sont pas déduits de ces images.

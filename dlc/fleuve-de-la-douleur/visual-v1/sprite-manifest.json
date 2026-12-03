@@ -2733,6 +2733,118 @@
         "exact": false,
         "note": "Habillage statique du décor turbine dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée."
       }
+    },
+    {
+      "id": "prop-bed",
+      "file": "assets/prop-bed.png",
+      "category": "prop",
+      "targetIds": [
+        "bed"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 49,
+      "bounds": {
+        "x": 54,
+        "y": 92,
+        "w": 2065,
+        "h": 568
+      },
+      "anchor": {
+        "x": 1086.5,
+        "y": 660
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "2b861e21c6b72352b87cb2edbe6ba0ff8448aed8c6c2586fafb6820cc2ba7cfc",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Lit bas à deux pieds et oreiller à droite ; texture et couture adaptées. La couverture native conserve sa couleur de phase au-dessus du corps PNG. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+      }
+    },
+    {
+      "id": "prop-tank",
+      "file": "assets/prop-tank.png",
+      "category": "prop",
+      "targetIds": [
+        "tank"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 184,
+      "bounds": {
+        "x": 151,
+        "y": 136,
+        "w": 670,
+        "h": 1346
+      },
+      "anchor": {
+        "x": 486.0,
+        "y": 1482
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "f6eaf720807a932c2f0342d08f2bcc87d2a3ab16c2c9030edcd22e1ab3d502bf",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Cuve cylindrique : silhouette adaptée depuis le rendu natif. Sept bandes sur le PNG contre six dans la référence ; écart documentaire conservé, écran natif redessiné. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+      }
+    },
+    {
+      "id": "prop-beacon",
+      "file": "assets/prop-beacon.png",
+      "category": "prop",
+      "targetIds": [
+        "beacon"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 142,
+      "bounds": {
+        "x": 489,
+        "y": 325,
+        "w": 211,
+        "h": 800
+      },
+      "anchor": {
+        "x": 594.5,
+        "y": 1125
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "7d75cc397b0aec5845806378d8941dee6ca226b941e52c77c9d05ab5b76d81d3",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Balise sur un poteau fin ; la lentille neutre laisse le moteur dessiner son signal et son halo selon la phase. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+      }
+    },
+    {
+      "id": "prop-fuel",
+      "file": "assets/prop-fuel.png",
+      "category": "prop",
+      "targetIds": [
+        "fuel"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 73,
+      "bounds": {
+        "x": 220,
+        "y": 175,
+        "w": 1073,
+        "h": 687
+      },
+      "anchor": {
+        "x": 756.5,
+        "y": 862
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "db54b44dcfc8061d2db4ffa503ce7d951c628e4de9598962fee0305fe33720b3",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Caisse de carburant décorative, plaque vierge ; la légende FUEL reste du texte Canvas natif. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+      }
     }
   ]
 }

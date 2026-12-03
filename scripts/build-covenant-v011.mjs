@@ -18,7 +18,8 @@ export const COVENANT_ASSETS_V021 = 'assets/openai/sprites/alien-covenant-v021';
 export const COVENANT_ASSETS_V022 = 'assets/openai/sprites/alien-covenant-v022';
 export const COVENANT_ASSETS_V023 = 'assets/openai/sprites/alien-covenant-v023';
 export const COVENANT_ASSETS_V024 = 'assets/openai/sprites/alien-covenant-v024';
-export const COVENANT_ASSET_ROOTS = Object.freeze([COVENANT_ASSETS_V011, COVENANT_ASSETS_V012, COVENANT_ASSETS_V013, COVENANT_ASSETS_V014, COVENANT_ASSETS_V015, COVENANT_ASSETS_V016, COVENANT_ASSETS_V017, COVENANT_ASSETS_V021, COVENANT_ASSETS_V022, COVENANT_ASSETS_V023, COVENANT_ASSETS_V024]);
+export const COVENANT_ASSETS_V025 = 'assets/openai/sprites/alien-covenant-v025';
+export const COVENANT_ASSET_ROOTS = Object.freeze([COVENANT_ASSETS_V011, COVENANT_ASSETS_V012, COVENANT_ASSETS_V013, COVENANT_ASSETS_V014, COVENANT_ASSETS_V015, COVENANT_ASSETS_V016, COVENANT_ASSETS_V017, COVENANT_ASSETS_V021, COVENANT_ASSETS_V022, COVENANT_ASSETS_V023, COVENANT_ASSETS_V024, COVENANT_ASSETS_V025]);
 // Historical export names remain stable. V019 promotes sixteen walk frames;
 // V020 admits two seat originals at four native decorative occurrences.
 // Other V015 furniture remains source-only.
@@ -46,6 +47,8 @@ const REVIEWED_COVENANT_PROVENANCE_SHA256_V014 = '1fd31f3a6473e95fddb9e3e4dfc41a
 export const COVENANT_PROVENANCE_V016 = COVENANT_ASSETS_V016 + '/manifest.json';
 export const COVENANT_PROVENANCE_V017 = COVENANT_ASSETS_V017 + '/manifest.json';
 const REVIEWED_COVENANT_SOURCE_METADATA = new Map([
+  ['docs/covenant/BIBLE_COVENANT_V025.json', '0b435340283dd990de6034609b7a425f22985aaf904cec3e38397304ebd5ecee'],
+  ['assets/openai/sprites/alien-covenant-v025/manifest.json', '6c7ec512d285fc25d2c6eba30a07b852e877622e988b55c6f181e72821c8255f'],
   ['docs/covenant/BIBLE_COVENANT_V024.json', 'dde542db5d79ba6df2c38a1d242d680e8c8a778fc92f2c146c7c7c8f1bfa9099'],
   ['assets/openai/sprites/alien-covenant-v024/manifest.json', 'a55170b44d5b117a1da3f777da3d7203344b39c50df6740fe933b200796ec743'],
   ['docs/covenant/BIBLE_COVENANT_V023.json', '5a643b0c4d2cc8a0a0698ad799070d4a04d66de0bf0e19efe00819d3a690941e'],

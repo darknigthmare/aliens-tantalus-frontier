@@ -1,13 +1,14 @@
 // V188 spec 015 — the voyage aboard the Tantalus: the navigation table on the bridge, the player's
 // hypersleep pod in the cryo bay, and the place a mid-route wake sends the player to (the stowaway).
-// The navigation table and the stowaway are drawn with primitives behind named slots
-// (`voyage-navigation-table`, `voyage-wake-contact`); the pod is the cryo bay's existing open capsule
-// (the one the player woke from in the prologue), which only gains a ready light. No bitmap is added.
+// V192 illustrates only the physical navigation table body; its projection and
+// stowaway retain native primitives (`voyage-navigation-table`, `voyage-wake-contact`).
+// The pod is the cryo bay's existing open capsule, with the native ready light.
 // The contacts move no actor, open no door and grant nothing: E reports the contact to the application,
 // which owns the rules (`voyage-v188.js`). Same pattern as `hub-echo8-locker-v188.js`.
 
 // Owner decision V-5 (2026-11-28): the stowaway entered on the manifest works in the vehicle bay (voyage-stowaway-v188.js).
 import { VOYAGE_STOWAWAY_NPC_V188 } from './voyage-stowaway-v188.js';
+import { voyageNavigationImageV192, drawVoyageNavigationBodyV192, resetVoyageNavigationFailuresV192 } from './voyage-navigation-art-v192.js';
 
 export const VOYAGE_NAV_TABLE_V188 = Object.freeze({ deck: 0, roomId: 'bridge', x: 400, w: 170, h: 54, reach: 110, floorY: 624 });
 // The cryo bay's capsule art stands on the room's interaction point (world x 4720, collider 188 px wide).
@@ -29,6 +30,10 @@ export function withHubVoyageV188(Base) {
   if (Base.hubVoyageV188) return Base;
   return class HubVoyageV188 extends Base {
     static hubVoyageV188 = true;
+    start(hubState = {}) {
+      resetVoyageNavigationFailuresV192(this.propImages);
+      return super.start(hubState);
+    }
     /** `state`: `{ podArmed, searchActive, stowawayAboard, labels: { table, pod, podArmed, search, stowaway } }`, set by the application on every save change. */
     setVoyageStateV188(state = {}) {
       this.voyageHubStateV188 = { podArmed: state.podArmed === true, searchActive: state.searchActive === true, stowawayAboard: state.stowawayAboard === true, labels: { ...(state.labels || {}) } };
@@ -125,9 +130,14 @@ export function withHubVoyageV188(Base) {
       ctx.save();
       if (room?.id === VOYAGE_NAV_TABLE_V188.roomId && deck === VOYAGE_NAV_TABLE_V188.deck) {
         const { x, w, h, floorY } = VOYAGE_NAV_TABLE_V188, top = floorY - h;
+        const image = voyageNavigationImageV192(this.propImages, this.ImageCtor);
+        if (!drawVoyageNavigationBodyV192(ctx, image, VOYAGE_NAV_TABLE_V188)) {
         ctx.fillStyle = '#16242a'; ctx.fillRect(x + 14, top + 14, w - 28, h - 14); // pedestal
         ctx.fillStyle = '#22363d'; ctx.fillRect(x, top, w, 16); // table top
         ctx.strokeStyle = '#3e5a62'; ctx.lineWidth = 2; ctx.strokeRect(x + 1, top + 1, w - 2, 14);
+        }
+        // Keep the native overlay's starting Canvas state after either body.
+        ctx.strokeStyle = '#3e5a62'; ctx.lineWidth = 2;
         ctx.fillStyle = 'rgba(141,240,176,.16)'; ctx.beginPath(); ctx.moveTo(x + 18, top); ctx.lineTo(x + w - 18, top); ctx.lineTo(x + w - 44, top - 46); ctx.lineTo(x + 44, top - 46); ctx.closePath(); ctx.fill(); // projection
         ctx.fillStyle = '#fff2c8'; for (let i = 0; i < 7; i++) ctx.fillRect(x + 50 + (i * 37) % (w - 100), top - 40 + (i * 17) % 34, 2, 2); // stars
         ctx.strokeStyle = '#8df0b0'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 62, top - 14); ctx.lineTo(x + w - 66, top - 34); ctx.stroke(); // plotted course

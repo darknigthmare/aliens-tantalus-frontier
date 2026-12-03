@@ -431,3 +431,8 @@ La construction historique du lot 2 a validé le manifeste de 70 images et recon
 dérivé. La recette du lot 2 porte sur les proportions, les légendes et la
 composition dans les scènes réelles ; le bilan historique du lot 1 reste
 identifié séparément.
+
+
+## Passe7 — quatre objets de niveau, 3 décembre2026
+
+Le catalogue passe à101 PNG runtime, en conservant les97 antérieurs. Les nouveaux originaux sont `prop-bed`, `prop-tank`, `prop-beacon` et `prop-fuel`. Ils habillent24 placements décoratifs existants ; les huit variantes physiques, les objectifs, leurs collisions, les commandes E et les sauvegardes restent natifs. La couverture de lit, l’écran de cuve, le feu/halo de balise et le texte FUEL sont redessinés par le moteur au-dessus des corps PNG. Les images sont entières, sans retouche, étirage ni certification1:1. La cuve comporte une bande de renfort supplémentaire ; sa silhouette plus étroite est contenue par mise à l’échelle uniforme dans l’enveloppe native.

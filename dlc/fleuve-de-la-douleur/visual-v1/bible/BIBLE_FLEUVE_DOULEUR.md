@@ -6,7 +6,7 @@ Profils humains et créatures natifs, lieux, props et placements, équipements, 
 
 ## État de production
 
-**279 fiches**, **97 PNG runtime**, **8 illustrations de production**, **178 fiches sans image du sujet**, **177 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **101 PNG runtime**, **8 illustrations de production**, **174 fiches sans image du sujet**, **173 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
 Définition, génération, intégration et validations restent distinctes. Les illustrations de production servent à la bible ; leur présence ne modifie pas l’intégration en jeu. Aucun statut de fidélité 1:1 n’est certifié.
 
@@ -15,7 +15,7 @@ Définition, génération, intégration et validations restent distinctes. Les i
 | Personnages et créatures | 45 | 28 | 1 | 1 | 16 | 16 |
 | Lieux | 52 | 0 | 3 | 2 | 50 | 49 |
 | Armes et équipements | 27 | 15 | 0 | 0 | 12 | 12 |
-| Props et mobilier | 112 | 50 | 1 | 1 | 61 | 61 |
+| Props et mobilier | 112 | 54 | 1 | 1 | 57 | 57 |
 | Véhicules | 5 | 0 | 1 | 1 | 4 | 4 |
 | Vaisseaux | 5 | 0 | 1 | 1 | 4 | 4 |
 | Terrains et matériaux | 31 | 0 | 1 | 1 | 30 | 30 |
@@ -4979,7 +4979,7 @@ Repère lumineux de la zone d’arrivée. 8 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Balise sur un poteau fin ; la lentille neutre laisse le moteur dessiner son signal et son halo selon la phase. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -4987,17 +4987,16 @@ Repère lumineux de la zone d’arrivée. 8 placement(s) de base.
 
 **Localisation :** Aire d’atterrissage ; Piste du plateau ; Plateau des relevés ; Accès au processeur un ; Terrasse des antennes
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-18,"right":18,"top":-142,"bottom":0,"width":36,"height":142,"centerX":0,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-beacon](../assets/prop-beacon.png) — 1189 × 1323, pose static, ancre 594.5/1125
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -5027,7 +5026,7 @@ Distinguer mobilier médical et domestique selon la salle. 8 placement(s) de bas
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Lit bas à deux pieds et oreiller à droite ; texture et couture adaptées. La couverture native conserve sa couleur de phase au-dessus du corps PNG. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -5035,17 +5034,16 @@ Distinguer mobilier médical et domestique selon la salle. 8 placement(s) de bas
 
 **Localisation :** Logement des Jorden ; Infirmerie ; Chambre d’isolement ; Atelier biomédical
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[{"id":"med-cover1","room":"med","footprint":{"w":210,"d":0.14}},{"id":"biomed-cover1","room":"biomed","footprint":{"w":205,"d":0.13}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-81,"right":81,"top":-40,"bottom":9,"width":162,"height":49,"centerX":0,"mountHeight":-9},"physicalFootprints":[{"id":"med-cover1","room":"med","footprint":{"w":210,"d":0.14}},{"id":"biomed-cover1","room":"biomed","footprint":{"w":205,"d":0.13}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-bed](../assets/prop-bed.png) — 2172 × 724, pose static, ancre 1086.5/660
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -6255,7 +6253,7 @@ Conteneur en zone extérieure ou de maintenance. 6 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Caisse de carburant décorative, plaque vierge ; la légende FUEL reste du texte Canvas natif. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -6263,17 +6261,16 @@ Conteneur en zone extérieure ou de maintenance. 6 placement(s) de base.
 
 **Localisation :** Aire d’atterrissage ; Garage des prospecteurs ; Hangar scientifique ; Terrasse des antennes ; Atelier de manutention
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[{"id":"hangar-cover1","room":"hangar","footprint":{"w":245,"d":0.16}},{"id":"aerial-cover2","room":"aerial","footprint":{"w":180,"d":0.13}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-48,"right":58,"top":-73,"bottom":0,"width":106,"height":73,"centerX":5,"mountHeight":0},"physicalFootprints":[{"id":"hangar-cover1","room":"hangar","footprint":{"w":245,"d":0.16}},{"id":"aerial-cover2","room":"aerial","footprint":{"w":180,"d":0.13}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-fuel](../assets/prop-fuel.png) — 1510 × 1042, pose static, ancre 756.5/862
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -8652,7 +8649,7 @@ Réservoir avec base et conduites cohérentes. 10 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Cuve cylindrique : silhouette adaptée depuis le rendu natif. Sept bandes sur le PNG contre six dans la référence ; écart documentaire conservé, écran natif redessiné. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -8660,17 +8657,16 @@ Réservoir avec base et conduites cohérentes. 10 placement(s) de base.
 
 **Localisation :** Laboratoire de la Compagnie ; Station de pompage ; Galerie du refroidissement ; Dérivation des eaux grises
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[{"id":"pump-cover1","room":"pump","footprint":{"w":210,"d":0.17}},{"id":"coolant-cover1","room":"coolant","footprint":{"w":160,"d":0.13}},{"id":"drain-cover1","room":"drain","footprint":{"w":280,"d":0.16}},{"id":"drain-cover3","room":"drain","footprint":{"w":190,"d":0.1}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-55,"right":55,"top":-182,"bottom":2,"width":110,"height":184,"centerX":0,"mountHeight":-2},"physicalFootprints":[{"id":"pump-cover1","room":"pump","footprint":{"w":210,"d":0.17}},{"id":"coolant-cover1","room":"coolant","footprint":{"w":160,"d":0.13}},{"id":"drain-cover1","room":"drain","footprint":{"w":280,"d":0.16}},{"id":"drain-cover3","room":"drain","footprint":{"w":190,"d":0.1}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-tank](../assets/prop-tank.png) — 971 × 1619, pose static, ancre 486/1482
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 

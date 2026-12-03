@@ -28,10 +28,12 @@ def verify_history(version, tables_out=None, package_output=None):
     historical runtime live in a disposable copied context; the real current
     cumulative runtime is read only and is never replaced, even temporarily.
     """
-    snapshot_release = {'v019': '019', 'v020': '020', 'v021': '021', 'v022': '022', 'v023': '023'}.get(version, '017')
+    snapshot_release = {'v019': '019', 'v020': '020', 'v021': '021', 'v022': '022', 'v023': '023', 'v024': '024'}.get(version, '017')
     snapshot_path = f'docs/covenant/history/RUNTIME_V{snapshot_release}.json'
     snapshot = (ROOT / snapshot_path).read_bytes()
     expected_snapshot, expected_count, expected_cycles = (
+        ('82fdcc062e1f36738e71819108cc9e985f7d3bb9cac272d6f221d2e21e88de41', 131, 12)
+        if version == 'v024' else
         ('4cc6e525434da906af77beaafda3cac3b74f6ffe06ae0e9ae765991024fda41b', 123, 11)
         if version == 'v023' else
         ('ab18bf4b597d38b479c7af8eba3f71bae27e78a08d08f69b9fea2e6a6e980a2d', 115, 10)
@@ -59,10 +61,10 @@ def verify_history(version, tables_out=None, package_output=None):
                 raise ValueError('Historical runtime binding changed: ' + row['id'])
 
     frozen_documents = [f'docs/covenant/BIBLE_COVENANT_V{release}.{ext}'
-                        for release in ('017', '018', '019', '020', '021', '022', '023') for ext in ('json', 'md', 'html')]
+                        for release in ('017', '018', '019', '020', '021', '022', '023', '024') for ext in ('json', 'md', 'html')]
     frozen_documents.append('docs/covenant/BIBLE_COVENANT_V017.xlsx')
     frozen_builders = [f'scripts/build-covenant-bible-v{release}.py'
-                       for release in ('014', '016', '017', '018', '020', '021', '022', '023')]
+                       for release in ('014', '016', '017', '018', '020', '021', '022', '023', '024')]
     protected = [runtime_path, snapshot_path, *frozen_documents, *frozen_builders,
                  'scripts/package-covenant-sprites-v017.py']
     original_hashes = {path: sha((ROOT / path).read_bytes()) for path in protected}
@@ -119,12 +121,19 @@ def verify_history(version, tables_out=None, package_output=None):
                              'docs/covenant/qa/v022/browser.json',
                              'assets/openai/sprites/alien-covenant-v022/manifest.json'):
                     copied(path)
-            else:
+            elif version == 'v023':
                 for path in ('docs/covenant/BIBLE_COVENANT_V022.json',
                              'docs/covenant/history/RUNTIME_V022.json',
                              'docs/covenant/NPC_WALK_ADMISSIONS_V023.json',
                              'docs/covenant/qa/v023/browser.json',
                              'assets/openai/sprites/alien-covenant-v023/manifest.json'):
+                    copied(path)
+            else:
+                for path in ('docs/covenant/BIBLE_COVENANT_V023.json',
+                             'docs/covenant/history/RUNTIME_V023.json',
+                             'docs/covenant/NPC_WALK_ADMISSIONS_V024.json',
+                             'docs/covenant/qa/v024/browser.json',
+                             'assets/openai/sprites/alien-covenant-v024/manifest.json'):
                     copied(path)
             target_runtime = context / runtime_path
             target_runtime.parent.mkdir(parents=True, exist_ok=True)
@@ -293,7 +302,7 @@ Les photographies de référence et les limites propres aux deux personnages res
                          bibleSha256=sha((DOC/'BIBLE_COVENANT_V019.json').read_bytes())),indent=2))
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--verify-history', choices=('v017', 'v018', 'v019', 'v020', 'v021', 'v022', 'v023'),
+    parser.add_argument('--verify-history', choices=('v017', 'v018', 'v019', 'v020', 'v021', 'v022', 'v023', 'v024'),
                         help='Verify frozen documents in an isolated historical runtime context')
     parser.add_argument('--package-history', choices=('v017',),
                         help='Reproduce the frozen V017 bible and pack in the isolated 81-image context')

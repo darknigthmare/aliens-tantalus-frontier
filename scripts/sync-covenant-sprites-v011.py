@@ -462,6 +462,59 @@ def reviewed_v024_weyland_cycle():
     return entries, [cycle]
 
 
+def reviewed_v025_directional_walter_cycles():
+    """One existing asymmetric profile, two independently drawn directions.
+
+    The aliases never create actors. Both consumers and their room pairing are
+    checked against the unchanged native content and appearance selector.
+    """
+    folder = ROOT / 'assets/openai/sprites/alien-covenant-v025'
+    source = json.loads((folder / 'manifest.json').read_text())
+    review = json.loads((ROOT / 'docs/covenant/NPC_WALK_ADMISSIONS_V025.json').read_text())
+    consumers = [dict(id='walter-nave', room='nave', role='walter', profile='walter-injured', speed=26,
+                      route=[dict(x=1920, z=.12), dict(x=2050, z=.12)], untilVisited=None),
+                 dict(id='synthetic-return', room='returncryo', role='walter', profile='walter-injured', speed=26,
+                      route=[dict(x=1630, z=.5), dict(x=1710, z=.5)], untilVisited=None)]
+    cycles = [dict(id='walter-injured-' + side + '-walk', kind='human', key='walter-injured-' + side,
+                   state='walk', consumer='npc', actors=[a['id'] for a in consumers], angularFrequency=2.1,
+                   frames=['walter-injured-' + side + '-walk-' + str(i).zfill(2) for i in range(1, 9)])
+              for side in ['right', 'left']]
+    if (review.get('schemaVersion') != 1 or review.get('release') != '0.25.0'
+            or review.get('sourceManifest') != str((folder / 'manifest.json').relative_to(ROOT))
+            or review.get('sourceManifestSha256') != hashlib.sha256((folder / 'manifest.json').read_bytes()).hexdigest()
+            or review.get('consumers') != consumers or review.get('cycles') != cycles
+            or review.get('actualProfile') != 'walter-injured' or review.get('pairedDirectionsRequired') is not True
+            or review.get('nativeSimulationUnchanged') is not True
+            or review.get('newOriginalPngs') != 16 or review.get('exact') is not False):
+        raise ValueError('V025 requires the exact paired-direction Walter admission review')
+    if (source.get('schemaVersion') != 1 or source.get('release') != '0.25.0'
+            or source.get('verified1to1') is not False or source.get('exact') is not False
+            or source.get('nativeConsumers') != consumers or source.get('cycles') != cycles
+            or [a['id'] for a in source.get('assets', [])] != [f for c in cycles for f in c['frames']]):
+        raise ValueError('V025 requires sixteen originals and the two exact native consumers')
+    native = json.loads(subprocess.run(['node', '-e',
+        "const data=require('./modules/covenant/dlc/covenant/content.js');"
+        "const {appearance}=require('./modules/covenant/dlc/covenant/fidelity.js');"
+        "const defs=new Map(data.actors.map(x=>[x.id,x]));"
+        "process.stdout.write(JSON.stringify(['walter-nave','synthetic-return'].map(id=>{const a=defs.get(id);"
+        "const p=appearance({data,actorDefs:defs,room:data.rooms.find(r=>r.id===a.room)},a,a.role);"
+        "return {id:a.id,room:a.room,role:a.role,profile:p.id,speed:a.speed,route:a.route,untilVisited:a.untilVisited||null,gun:p.gun||null};})));"],
+        text=True, capture_output=True, cwd=ROOT, check=True).stdout)
+    if native != [{**a, 'gun': None} for a in consumers]:
+        raise ValueError('V025 consumers changed from the existing unarmed injured-Walter patrols')
+    entries = []
+    for row in source['assets']:
+        side = 1 if row['rendererKey'] == 'walter-injured-right' else -1
+        if (row['kind'] != 'human' or row['rendererKey'] not in [c['key'] for c in cycles]
+                or row['profile'] != 'walter-injured' or row['state'] != 'walk'
+                or row['rooms'] != ['nave', 'returncryo'] or row['actors'] != [a['id'] for a in consumers]
+                or row['sourceFacing'] != side or row['runtimeAdmission'] != 'npc-cycle-frame'
+                or row['path'] != str((folder / (row['id'] + '.png')).relative_to(ROOT))):
+            raise ValueError('V025 frame must keep its exact actor pair, room scope and independently drawn side')
+        entries.append(measured_continuation(row, ROOT / row['path'], 'human', row['rendererKey'], 'walk'))
+    return entries, cycles
+
+
 def main():
     inventory = json.loads(INVENTORY.read_text())
     profiles = {row['id']: row for row in inventory['profiles']}
@@ -593,6 +646,10 @@ def main():
     manifest['release'] = '0.24.0'
     manifest['assets'] += additions
     manifest['cycles'] += weyland_cycle
+    additions, injured_walter_cycles = reviewed_v025_directional_walter_cycles()
+    manifest['release'] = '0.25.0'
+    manifest['assets'] += additions
+    manifest['cycles'] += injured_walter_cycles
     serialized = json.dumps(manifest, ensure_ascii=False, indent=2) + '\n'
     # Validate the complete candidate before replacing the last working registry.
     subprocess.run(['node', '-e',

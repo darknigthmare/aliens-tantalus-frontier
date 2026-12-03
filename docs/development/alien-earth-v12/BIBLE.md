@@ -4,11 +4,11 @@ Mise à jour du 3 décembre 2026. Cette bible décrit le module effectivement r�
 
 ## État de cette révision
 
-La base V11 vérifiée est conservée sous `modules/alien-earth/v12` avec ses 180 fichiers historiques et un reçu de provenance. La version source reste 11.0.0 et le schéma de sauvegarde reste 11. La présentation V12 ajoute l’entrée depuis le Tantalus, le retour vers le titre hôte, le chargeur raster et vingt-neuf PNG individuels.
+La base V11 vérifiée est conservée sous `modules/alien-earth/v12` avec ses 180 fichiers historiques et un reçu de provenance. La version source reste 11.0.0 et le schéma de sauvegarde reste 11. La présentation V12 ajoute l’entrée depuis le Tantalus, le retour vers le titre hôte, le chargeur raster et **34 PNG individuels, dont 25 variantes humaines pour 24 rôles distincts**.
 
-Les huit premières images de la PR78 sont conservées. Sept images sont ajoutées : Wendy, Kirsh, Curly, Nibs, une applique avec ses états allumé/éteint et une pipette. Une pose isolée ne constitue pas une animation complète. Trois nouvelles silhouettes — Kirsh, Curly, Nibs — sont actuellement utilisées par le catalogue : leur costume ou leur absence de PNJ talk empêche de revendiquer leur apparition dans la campagne actuelle.
+Les huit premières images de la PR78 sont conservées. Le lot historique à quinze images avait ajouté Wendy, Kirsh, Curly, Nibs, une applique avec ses états allumé/éteint et une pipette. Une pose isolée ne constitue pas une animation complète. Kirsh, Nibs et le costume de sauvetage de Curly restent au catalogue. La variante marine de Curly est désormais utilisée sur son dialogue existant R21/AE-21/C06, comme adaptation d’une tenue attestée en E04.
 
-Les signatures PNG, dimensions, alpha et empreintes des vingt-neuf ressources sont contrôlées. Les tests du module, les contrôles du fichier autonome et les allers-retours vers le Tantalus sont documentés séparément dans [le rapport navigateur](qa/browser-report.json) et [le rapport de tests](qa/test-report.json). Les résultats acquis sur la première base à huit images restent identifiés comme historiques.
+Les signatures PNG, dimensions, alpha et empreintes des 34 ressources sont contrôlées. Les tests du module, les contrôles du fichier autonome et les allers-retours vers le Tantalus sont documentés séparément dans [le rapport navigateur](qa/browser-report.json) et [le rapport de tests](qa/test-report.json). Les résultats acquis sur la première base à huit images restent identifiés comme historiques.
 
 ## 1. Ressources réellement présentes
 
@@ -25,6 +25,7 @@ Les signatures PNG, dimensions, alpha et empreintes des vingt-neuf ressources so
 | Wendy — tenue de sauvetage | Monde et catalogue | C03/index 2 seulement, idle debout et mains libres ; joueur et aperçu. Les actions et le massicot gardent leur rendu animé. |
 | Kirsh — tenue grise | Catalogue | Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle. |
 | Curly — tenue de sauvetage | Catalogue | Catalogue C03/index 2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas. |
+| Curly — tenue marine de Neverland | Monde | R21/AE-21/C06 seulement ; tenue E04 adaptée à la scène originale du jeu. |
 | Nibs — tenue de sauvetage | Catalogue | Catalogue C03/index 2, idle mains libres. Aucun PNJ talk ou survivant Nibs présent dans les données actuelles. |
 | Zoo — applique allumée à deux bandes | Aperçu de référence | Référence visuelle et aperçu de validation. Le sélecteur alimenté est prêt, mais R18 reste intrinsèquement hors tension. |
 | Zoo — applique éteinte à deux bandes | Monde | État réellement utilisé sur R18-wall0, R18-wall2 et R18-wall4, sans modifier alimentation ni collisions. |
@@ -43,6 +44,10 @@ Les signatures PNG, dimensions, alpha et empreintes des vingt-neuf ressources so
 | Rahim — photo FX épisode 5 | Catalogue | Chemise olive ; insignes simplifiés, aucune tâche talk ajoutée. |
 | Clem — gilet olive du Maginot | Catalogue | Chemise grège retroussée ; pose debout et bas de tenue adaptés, aucun acteur ajouté. |
 | Teng — veste marine à col brun | Catalogue | Construction frontale, poches et bas adaptés, aucun acteur ajouté. |
+| Chibuzo — tenue de bord | Catalogue | Référence primaire documentée ; pose debout et bas de tenue adaptés, aucun acteur ajouté. |
+| Malachite — tenue de bord | Catalogue | Référence primaire documentée ; pose debout et bas de tenue adaptés, aucun acteur ajouté. |
+| Shmuel — tenue de bord | Catalogue | Référence primaire documentée ; pose debout et bas de tenue adaptés, aucun acteur ajouté. |
+| Petrovich — chemise grège | Catalogue | Bande PETROVITCH lisible sur le plan FX à 260 s ; pose debout et bas de tenue adaptés, aucun acteur ajouté. |
 
 Le lot du 2 décembre ajoute trois attentes : Sylvia en C01/R01 et Boy en C08/R31 sont effectivement utilisés pour leurs dialogues natifs ; Morrow mains libres est au catalogue seulement, car son équipement de campagne reste le pistolet WY. Aucun dessin ne masque le pistolet. Les gardes de chapitre, déplacement, action, accroupissement, conduit et portage gardent les animations existantes.
 
@@ -60,7 +65,7 @@ Les sources visuelles sont décrites dans [references.md](references.md). Les ph
 | kirsh / Kirsh | Cheveux platine courts, col roulé noir, tenue grise. | kirsh-idle — catalogue | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | sylvia / Dame Sylvia | Chevelure courte bouclée asymétrique, veste ivoire et col imprimé. | sylvia-idle | R01/C01, idle |
 | arthur / Arthur Sylvia | Lunettes fines, barbe, veste bleue à liseré orangé. | arthur-idle | R04 |
-| curly / Curly | Tresses sombres, frange séparée ; ne réutilise plus le modèle de Wendy. | curly-idle — catalogue | R21 |
+| curly / Curly | Tresses sombres, frange séparée ; deux costumes distincts. | curly-idle — catalogue C03 ; curly-neverland-idle — monde R21/AE-21/C06 | R21, idle seulement |
 | boy / Boy Kavalier | Cheveux bouclés, robe de chambre crème à motifs verts ; pieds nus. | boy-idle | R31/C08, idle |
 | nibs / Nibs | Cheveux roux et palette brune distincte. | nibs-idle — catalogue | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | smee / Smee | Portrait FX : cheveux courts texturés, moustache et barbe courte ; combinaison grise du groupe officiel D23. | smee-idle — catalogue | Aucune tâche talk ni nouveau PNJ |
@@ -72,17 +77,17 @@ Les sources visuelles sont décrites dans [references.md](references.md). Les ph
 | yutani / Yutani | Portrait FX : coiffure sculptée, fines boucles dorées, vêtement sombre texturé et large col blanc croisé. | yutani-idle — catalogue | Aucune tâche talk ni acteur ajouté |
 | zaveri / Dr. Zaveri | Photo FX épisode 5 : carré sombre, débardeur côtelé écru et ceinture noire ; pose sans outil adaptée. | zaveri-idle — catalogue | R63 : tâche field, console conservée ; aucun corps PNJ |
 | rahim / Rahim | Photo FX épisode 5 : cheveux ondulés, barbe fournie, chemise olive à poches et tricot ajouré ; insignes simplifiés. | rahim-idle — catalogue | Aucune tâche talk ni acteur ajouté |
-| chibuzo / Chibuzo | Membre d’équipage du Maginot ; tenue de bord stylisée. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
-| shmuel / Shmuel | Ingénierie du Maginot ; tenue de travail stylisée, pas de visage photoréaliste. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
-| malachite / Malachite | Technicien de l’engineering bay ; silhouette dédiée. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
+| chibuzo / Chibuzo | Membre d’équipage du Maginot ; tenue de bord stylisée. | chibuzo-idle — catalogue | Catalogue / autres fonctions ; aucune tâche talk identifiée |
+| shmuel / Shmuel | Ingénierie du Maginot ; tenue de travail stylisée, pas de visage photoréaliste. | shmuel-idle — catalogue | Catalogue / autres fonctions ; aucune tâche talk identifiée |
+| malachite / Malachite | Technicien de l’engineering bay ; silhouette dédiée. | malachite-idle — catalogue | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | clem / Clem | Photo FX épisode 5 : cheveux sombres, chemise grège retroussée et gilet olive à poches. | clem-idle — catalogue | Aucune tâche ni acteur ajouté |
-| petrovich / Petrovich | Équipage du Maginot ; profil visuel provisoire. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
+| petrovich / Petrovich | Équipage du Maginot ; profil visuel provisoire. | petrovich-idle — catalogue | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | teng / Teng | Photo FX épisode 5 : crâne chauve, veste marine à col brun ; parties masquées adaptées. | teng-idle — catalogue | Aucune tâche ni acteur ajouté |
 | sullivan / Sullivan | Équipage du Maginot ; profil visuel provisoire. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 
-Les trois personnages jouables sont Wendy, Joe et Morrow. Les vingt PNG humains concernent Joe, Arthur sain, Wendy, Kirsh, Curly, Nibs, Morrow, Sylvia, Boy, Smee, Slightly, Tootles, Siberian, Rashidi, Atom, Yutani, Zaveri, Rahim, Clem et Teng. **Cinq références n’ont encore aucun PNG individuel : chibuzo, shmuel, malachite, petrovich, sullivan.**
+Les trois personnages jouables sont Wendy, Joe et Morrow. Les 25 PNG humains couvrent 24 rôles distincts : Curly dispose de deux tenues. **Sullivan seule reste sans PNG individuel attribué.**
 
-Wendy grise est admise uniquement en C03/index 2, immobile, debout, sans arme ni action en cours. Le massicot, le portage, les conduits et l’accroupissement conservent les animations existantes. Curly et Nibs ont aussi une garde C03 ; leur fallback animé garde la palette grise dans ce chapitre pour éviter un changement de couleur entre attente et marche. Kirsh conserve un sélecteur idle sain sans arme, mais les tâches qui le nomment dessinent des dispositifs et ne le font pas apparaître comme PNJ talk.
+Wendy grise est admise uniquement en C03/index 2, immobile, debout, sans arme ni action en cours. Le massicot, le portage, les conduits et l’accroupissement conservent les animations existantes. Le costume de sauvetage de Curly et celui de Nibs ont aussi une garde C03 ; leur fallback animé garde la palette grise dans ce chapitre pour éviter un changement de couleur entre attente et marche. Kirsh conserve un sélecteur idle sain sans arme, mais les tâches qui le nomment dessinent des dispositifs et ne le font pas apparaître comme PNJ talk.
 
 Arthur sain reste distinct d’Arthur infecté (`eye_host`). Joe porte déjà son fusil dans sa pose PNG : un second dessin de MCS-X serait incorrect. Les tenues, vues opposées, interactions, attaques, blessures et animations faciales de chaque personnage restent à couvrir séparément.
 
@@ -402,3 +407,14 @@ Le sprite demeure un **aperçu de catalogue**, mains libres et tenue propre. Auc
 Les anciens **43 tests raster** ont été rejoués sur cet ajout, puis la suite enrichie passe **46/46** ; les **quatre tests de persistance** sont également rejoués. Le parcours natif source passe **sept contrôles et huit captures** pour Chibuzo, Malachite, Shmuel et Petrovich sur desktop et à 390 px : clavier, export, reload/Continuer et catalogue sans mutation du stockage. Les quatre PNG restent exclus des 32 combinaisons ordinaires rôle/chapitre.
 
 Validation courante : `verification.pass6Petrovich_20261203` dans le manifeste. Le reçu antérieur des trois premiers PNG garde sa portée historique. Aucun build global, trajet hôte ou file:// n’est validé ici.
+
+
+## Septième passe — Curly dans sa tenue de Neverland
+
+Le catalogue de production contient **34 PNG, dont 25 silhouettes humaines pour 24 rôles distincts** : Curly dispose de deux tenues. Sullivan reste sans PNG individuellement attribué. Les 33 originaux précédents sont conservés sans retouche.
+
+Le nouveau tee-shirt et pantalon marine de Curly proviennent de la photographie de presse FX de l’épisode 4, explicitement légendée dans [l’entretien de la costumière](https://www.motionpictures.org/2025/09/costume-designer-suttirat-anne-larlarb-on-dressing-scorching-corporate-controlled-future-in-alien-earth/). La pose debout, les jambes, chaussures, vues opposées et détails masqués sont adaptés. L’emploi sur la scène existante R21/C06 est une adaptation de tenue, pas une certification du costume d’un plan E06.
+
+Le sprite remplace seulement l’idle du **PNJ Curly déjà présent en R21, tâche AE-21, chapitre index 5**. Il exige ce contexte natif précis. Le costume de sauvetage C03 reste séparé et le joueur n’est pas remplacé. Aucun corps, dialogue, objectif, récompense ou volume physique n’est ajouté. Le repli Canvas garde les actions et les chargements refusés. Aucun `exact:true`. Validation courante : `verification.pass7_20261203`.
+
+Validation PASS7 ciblée rejouée : **49 tests raster + 4 de persistance**, dont les 46 anciens raster rejoués, puis **16 contrôles navigateur source et 7 captures**. Bureau et 390 px : déplacement clavier, interaction E, choix existant AE-21, export, rechargement/Continuer, conservation du catalogue de sauvetage et repli sous échec HTTP503 déclaré. Les comparaisons de chargement utilisent des doubles Image déclarés ; le parcours natif utilise un profil initial C06/R21 importé par l’interface et ne force ensuite aucun acteur, résultat ou horloge. Les 33 anciens PNG et lignes de manifeste sont conservés. Aucun build global ni parcours complet de campagne revendiqué.

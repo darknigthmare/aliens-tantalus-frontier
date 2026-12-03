@@ -1,0 +1,66 @@
+{
+  "schema": "aliens1986-door-state-prompts-v130",
+  "date": "2026-12-03",
+  "generations": [
+    {
+      "id": "door-frame-damaged",
+      "tool": "image_gen.imagegen",
+      "mode": "reference-edit",
+      "transparent_background": true,
+      "prompt": "Create one transparent-background 1024x1536 portrait game sprite, a DAMAGED version of the first reference's exact industrial sci-fi doorway frame. This is a project-specific environment variant, no film-exact claim. Keep the first reference frontal orthographic camera, full outer silhouette, metal colour, vents, top hydraulic motor, right jamb keypad, bottom sill, proportions, canvas framing and perfectly empty transparent central opening. Preserve every major architectural element and its position. Add clearly visible but localized mechanical dents, chipped grey metal and two bright scrape marks on the OUTER left and right jambs, consistent with the battered finish of reference2. Damage stays on the frame; no door leaf, no wall, no wires crossing or debris covering the empty aperture, no beams across the opening, no holes in the silhouette, no text, no decorative backdrop, no cast shadows outside the object. Full object entirely in canvas. Hard readable game-art edges and subdued realistic worn steel, matching the first reference. Background and entire central walk-through aperture must both be truly transparent.",
+      "references": [
+        {
+          "path": "assets/dlc/aliens-1986/v115/architecture/door-frame.png",
+          "sha256": "4f2c6b67a752d9828545de69e847b4b1d60786a821bb51228bd89e2a621eecc1",
+          "visuallyInspected": true,
+          "role": "local-project-continuity-reference-not-independent-film-proof"
+        },
+        {
+          "path": "assets/dlc/aliens-1986/v117/architecture/door-leaf-damaged.png",
+          "sha256": "a8f4c202b50eacc5fac67cdedbba47c283fcbeb33077450a03f1180dafedf5d5",
+          "visuallyInspected": true,
+          "role": "local-project-continuity-reference-not-independent-film-proof"
+        }
+      ],
+      "outputPath": "assets/dlc/aliens-1986/v130/architecture/door-frame-damaged.png",
+      "outputSha256": "2f1f79a5f629809cccf608d88d7242ad8dfc53d7e5ffd4a1d723eacb4f472af0",
+      "nativeBytesPreserved": true,
+      "pixelEditsOutsideImagegen": false,
+      "resampling": false,
+      "filmFidelityValidated": false,
+      "referenceLimits": "Local generated frame and structural leaf adaptations; no new film-production reference proving exact damage or reinforcement design."
+    },
+    {
+      "id": "door-frame-reinforced",
+      "tool": "image_gen.imagegen",
+      "mode": "reference-edit",
+      "transparent_background": true,
+      "prompt": "Create one transparent-background 1024x1536 portrait game sprite, a REINFORCED version of the first reference's exact industrial sci-fi doorway frame. This is a project-specific environment variant, no film-exact claim. Keep the first reference frontal orthographic camera, full outer silhouette, metal colour, vents, top hydraulic motor, right jamb keypad, bottom sill, proportions, canvas framing and perfectly empty transparent central opening. Preserve every major architectural element and its position. Add clearly visible bolted steel reinforcement plates running vertically on the OUTER jambs and thicker bolted collars around their lower portions, visually related to the heavy steel and exposed bolts in reference2. Plates attach only to the frame outside the opening; do not extend any beam across the central passage. No door leaf, wall, wires, props, floor, text or decorative backdrop. No cast shadows outside the object. Full object entirely in canvas. Hard readable game-art edges and subdued realistic worn steel, matching the first reference. Background and entire central walk-through aperture must both be truly transparent.",
+      "references": [
+        {
+          "path": "assets/dlc/aliens-1986/v115/architecture/door-frame.png",
+          "sha256": "4f2c6b67a752d9828545de69e847b4b1d60786a821bb51228bd89e2a621eecc1",
+          "visuallyInspected": true,
+          "role": "local-project-continuity-reference-not-independent-film-proof"
+        },
+        {
+          "path": "assets/dlc/aliens-1986/v117/architecture/door-leaf-reinforced.png",
+          "sha256": "44facf80cbef7bee784d6c925d40419670bbc0a37dae090b086909f41c374567",
+          "visuallyInspected": true,
+          "role": "local-project-continuity-reference-not-independent-film-proof"
+        }
+      ],
+      "outputPath": "assets/dlc/aliens-1986/v130/architecture/door-frame-reinforced.png",
+      "outputSha256": "41a6713dd735f6f96c47b929d009eb0e14a96b01afed11c637a18924d6534bef",
+      "nativeBytesPreserved": true,
+      "pixelEditsOutsideImagegen": false,
+      "resampling": false,
+      "filmFidelityValidated": false,
+      "referenceLimits": "Local generated frame and structural leaf adaptations; no new film-production reference proving exact damage or reinforcement design."
+    }
+  ],
+  "originalPngs": 2,
+  "copiesOfPriorPngs": 0,
+  "filmFidelityValidated": false,
+  "exact": false
+}

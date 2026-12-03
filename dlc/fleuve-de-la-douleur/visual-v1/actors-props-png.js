@@ -13,6 +13,7 @@
     cupboard: ['STOCK', 0, -98, 9, '#c3c4a2'],
     fridge: ['STOCK', 0, -98, 9, '#c3c4a2'],
     crate: ['W-Y', 0, -37, 10, '#2d3e39'],
+    fuel: ['FUEL', 0, -37, 10, '#2d3e39'],
     'warning-board': ['!', 0, -115, 17, '#daca8c']
   });
   P.person = function (body, id, player, multiplier) {
@@ -141,6 +142,24 @@
         this.ctx.save();
         try { this.text(text, position.x + x * scale, position.y + y * scale, size * scale, color, 'center'); }
         finally { this.ctx.restore(); }
+      }
+      if (drawn && ['bed', 'tank', 'beacon'].includes(prop.kind)) {
+        // Keep the exact native state surfaces above the illustrated body.
+        // In particular a collapse changes the blanket and beacon signal;
+        // baking either colour into a static PNG would lose that information.
+        this.ctx.save();
+        try {
+          this.ctx.translate(position.x, position.y); this.ctx.scale(scale, scale);
+          if (prop.kind === 'bed')
+            this.rect(-73, -28, 100, 19, state.phase < 2 ? '#566d69' : '#524b3e');
+          else if (prop.kind === 'tank') {
+            this.rect(-13, -112, 26, 31, '#082e33', '#a7b39c');
+            this.rect(-8, -108, 16, 18, '#649e8c');
+          } else {
+            this.glow(0, -136, 70, state.phase < 2 ? '#d8bd6d20' : '#e0814922');
+            this.rect(-14, -138, 28, 10, state.phase < 2 ? '#e4d29e' : '#d79666');
+          }
+        } finally { this.ctx.restore(); }
       }
       return drawn;
     }
