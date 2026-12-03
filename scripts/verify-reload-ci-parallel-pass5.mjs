@@ -114,3 +114,98 @@ if(script==='scripts/qa-reload-branches-v163.py'){
     assert.equal(calls.at(-1).script,'scripts/qa-title-compositions-v163.py');
   }finally{rmSync(temp,{recursive:true,force:true});}
 });
+
+
+// Release orchestration doubles below execute the real shell with actual child
+// process groups. They replace only npm/browser drivers and HTTP requests;
+// no success here is a native gameplay observation.
+const fullWorkflow=readFileSync(join(root,'.github/workflows/full-release-v143.yml'),'utf8');
+const fullRun=fullWorkflow.split('      - name: Complete Node suite and native journeys in parallel\n')[1]?.split('      - name: Retain results without distributing private documents\n')[0]?.split('        run: |\n')[1]?.split('\n').map(line=>line.startsWith('          ')?line.slice(10):line).join('\n');
+assert.ok(fullRun,'Missing actual release supervisor');
+const nativeScripts=[...fullRun.matchAll(/(?:python |node )(scripts\/qa-[\w-]+\.(?:py|mjs))/g)].map(x=>x[1]);
+const fixtureSource='a'.repeat(40);
+function releaseHarness(temp,fail='',hold=''){
+  const stub=join(temp,'driver-double.mjs'),events=join(temp,'events.jsonl');
+  mkdirSync(join(temp,'dist'));mkdirSync(join(temp,'atf-release-qa'));
+  writeFileSync(join(temp,'dist/build-info.json'),JSON.stringify({sourceCommit:fixtureSource,buildId:'synthetic-fixture'}));
+  writeFileSync(stub,String.raw`
+import{writeFileSync,readFileSync,appendFileSync,existsSync}from'node:fs';import{join}from'node:path';
+const [kind,...args]=process.argv.slice(2),dir=process.env.RUNNER_TEMP,events=join(dir,'events.jsonl');
+const mark=(name)=>writeFileSync(join(dir,name),String(process.pid));
+const barrier=async(other,budget=3000)=>{const end=Date.now()+budget;while(!existsSync(join(dir,other))&&Date.now()<end)await new Promise(r=>setTimeout(r,5));if(!existsSync(join(dir,other)))throw Error('Sibling did not start concurrently');};
+const hold=()=>new Promise(()=>setInterval(()=>{},100));
+if(kind==='npm'){
+ mark('node.started');await barrier('native.started');
+ if(process.env.QA_HOLD==='cancel')await hold();
+ if(process.env.QA_HOLD==='node-last'){
+  await barrier('native-last',15000);
+  const end=Date.now()+15000;while(!existsSync(join(dir,'server.exited'))&&Date.now()<end)await new Promise(r=>setTimeout(r,5));
+  if(!existsSync(join(dir,'server.exited')))throw Error('Native server survived lane completion while Node waited');
+ }
+ process.exit(process.env.QA_FAIL==='node'||process.env.QA_FAIL==='both'?7:0);
+}else if(kind==='curl')process.stdout.write(readFileSync(join(dir,'dist/build-info.json')));
+else if(kind==='python'&&args[0]==='-c')console.log('/synthetic/chromium');
+else if(kind==='python'&&args[0]==='-m'){
+ mark('server.started');process.on('SIGTERM',()=>{mark('server.exited');process.exit(0);});await hold();
+}else{
+ const script=args[0];appendFileSync(events,JSON.stringify({kind,script,args:args.slice(1)})+'\n');
+ if(script==='scripts/qa-service-worker-v143.py'){mark('native.started');await barrier('node.started');}
+ if(process.env.QA_HOLD==='cancel'&&script==='scripts/qa-forge-playtest-checkpoint-v157.py'){mark('native.held');await hold();}
+ if(script==='scripts/qa-xeno-trials-capture-reception-v158.py')mark('native-last');
+ if(script==='scripts/qa-xeno-trials-v145.py'&&(process.env.QA_FAIL==='native'||process.env.QA_FAIL==='both'))process.exit(9);
+}
+`);
+  mkdirSync(join(temp,'bin'));
+  for(const name of ['npm','python','curl'])writeFileSync(join(temp,'bin',name),`#!/bin/bash\nexec "${process.execPath}" "$QA_STUB" ${name} "$@"\n`,{mode:0o755});
+  writeFileSync(join(temp,'bin','git'),`#!/bin/bash\nprintf '%s\\n' '${fixtureSource}'\n`,{mode:0o755});
+  writeFileSync(join(temp,'bin','node'),`#!/bin/bash\nif [[ "$1" == scripts/qa-* ]]; then exec "${process.execPath}" "$QA_STUB" node "$@"; else exec "${process.execPath}" "$@"; fi\n`,{mode:0o755});
+  const prefix=`export PATH="${join(temp,'bin')}:$PATH"\n`;
+  return{script:prefix+fullRun,events,options:{cwd:temp,env:{...process.env,RUNNER_TEMP:temp,QA_STUB:stub,QA_FAIL:fail,QA_HOLD:hold,PYTHONDONTWRITEBYTECODE:'1'},encoding:'utf8'}};
+}
+test('release parallel supervisor preserves every native command, permissions and45-minute budget',()=>{
+  assert.equal(nativeScripts.length,27);assert.equal(new Set(nativeScripts).size,27);
+  assert.match(fullWorkflow,/^    timeout-minutes: 45$/m);assert.match(fullWorkflow,/^  contents: read$/m);
+  assert.equal((fullRun.match(/npm run test:all/g)||[]).length,1);
+  assert.ok(fullWorkflow.indexOf('Guard and build the complete distribution')<fullWorkflow.indexOf('Complete Node suite and native journeys in parallel'));
+  assert.match(fullWorkflow,/if: always\(\)[\s\S]*name: full-release-evidence/);
+});
+for(const fail of ['', 'node','native','both'])test('release parallel supervisor retains both lane results when '+(fail||'neither')+' fails',()=>{
+  const temp=mkdtempSync(join(tmpdir(),'atf-release-lanes-'));
+  try{
+    const h=releaseHarness(temp,fail,'node-last');
+    const run=spawnSync('bash',['-c',h.script],{...h.options,timeout:20000});
+    assert.equal(run.status,fail?1:0,run.stderr+'\n'+run.stdout);
+    const summary=JSON.parse(readFileSync(join(temp,'atf-release-qa/orchestration.json')));
+    assert.equal(summary.node,['node','both'].includes(fail)?7:0);
+    assert.equal(summary.native,['native','both'].includes(fail)?1:0);assert.equal(summary.identity,0);
+    assert.deepEqual(readFileSync(h.events,'utf8').trim().split('\n').map(JSON.parse).map(x=>x.script),nativeScripts);
+    assert.ok(readFileSync(join(temp,'server.exited'),'utf8'));
+  }finally{rmSync(temp,{recursive:true,force:true});}
+});
+test('release parallel cancellation stops both groups and their real server child',async()=>{
+  const {spawn}=await import('node:child_process');const {existsSync}=await import('node:fs');
+  const temp=mkdtempSync(join(tmpdir(),'atf-release-cancel-'));
+  try{
+    const h=releaseHarness(temp,'','cancel'),child=spawn('bash',['-c',h.script],{...h.options,stdio:'ignore'});
+    const end=Date.now()+5000;while(!existsSync(join(temp,'native.held'))&&Date.now()<end)await new Promise(r=>setTimeout(r,10));
+    assert.ok(existsSync(join(temp,'native.held')),'Both lanes and server must start before cancellation');
+    const done=new Promise(resolve=>child.once('exit',(code,signal)=>resolve({code,signal})));child.kill('SIGTERM');
+    const result=await done;assert.equal(result.code,143);
+    for(const name of ['node.started','server.started','native.held']){
+      const pid=Number(readFileSync(join(temp,name)));let alive=true;
+      for(let i=0;i<100;i++){try{process.kill(pid,0);if(readFileSync('/proc/'+pid+'/stat','utf8').split(' ')[2]==='Z'){alive=false;break;}}catch{alive=false;break;}await new Promise(r=>setTimeout(r,10));}
+      assert.equal(alive,false,'Child survived cancellation: '+name);
+    }
+    assert.equal(JSON.parse(readFileSync(join(temp,'atf-release-qa/orchestration.json'))).status,'cancelled');
+  }finally{rmSync(temp,{recursive:true,force:true});}
+});
+test('CI fixture adapter recovers both exact published workflows and rejects old or corrupted current bytes',async()=>{
+  const {publishedCiWorkflowPass5,CI_WORKFLOW_FIXTURES_PASS5}=await import('./ci-workflow-fixtures-pass5.mjs');
+  for(const path of Object.keys(CI_WORKFLOW_FIXTURES_PASS5)){
+    const bytes=readFileSync(join(root,path)),old=publishedCiWorkflowPass5(path,bytes);
+    const git=execFileSync('git',['show','ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6:'+path],{cwd:root});
+    assert.deepEqual(old,git);
+    for(const bad of [old,bytes.subarray(0,-1),Buffer.concat([bytes,Buffer.from(' ')])])assert.throws(()=>publishedCiWorkflowPass5(path,bad),/Unreviewed current CI workflow fixture/);
+  }
+  const bytes=Buffer.from('unrelated');assert.equal(publishedCiWorkflowPass5('unlisted',bytes),bytes);
+});

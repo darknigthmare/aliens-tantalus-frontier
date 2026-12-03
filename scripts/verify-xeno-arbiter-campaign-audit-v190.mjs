@@ -1,3 +1,4 @@
+import {publishedCiWorkflowPass5} from './ci-workflow-fixtures-pass5.mjs';
 import { AVP_HOST_SUCCESSORS_20261125 } from './audit-dlc-avp-2004-20261125.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -60,6 +61,8 @@ test('the immutable 46 V189, 48 V188 and 71 V186 declarations remain exact witho
     assert.equal(guard().historicalResultsTransferred, false);
 });
 
+{
+  const read = path => publishedCiWorkflowPass5(path, readFileSync(new URL('../' + path, import.meta.url)));
 test('both existing CI workflows add only complete history while retaining their exact jobs and credential isolation', () => {
   const option = '          fetch-depth: 0\n';
   for (const path of ['.github/workflows/full-release-v143.yml', '.github/workflows/non-forge-regression-v163.yml']) {
@@ -69,6 +72,8 @@ test('both existing CI workflows add only complete history while retaining their
     assert.equal(successors[path]?.kind, 'configuration', path);
   }
 });
+}
+
 
 test('strict V190 transitions refuse invented, missing and already advanced predecessors; unknown paths gain no admission', () => {
   for (const [path, receipt] of Object.entries(successors)) {

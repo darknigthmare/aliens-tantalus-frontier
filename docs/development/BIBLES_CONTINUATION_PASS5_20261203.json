@@ -365,14 +365,25 @@
       ],
       "jobBudgetMinutes": 55,
       "permissions": "contents:read",
-      "controllerTests": 5,
+      "controllerTests": 12,
       "exactHistoricalWorkflowInverseTests": 2,
       "nativePilotChanged": false,
-      "limits": "Controller tests use disclosed synthetic receipts. Prior native receipts are not transferred to this head; no measured native wall-time reduction is claimed."
+      "limits": "Controller tests use disclosed synthetic receipts. Prior native receipts are not transferred to this head; no measured native wall-time reduction is claimed.",
+      "controllerTestsScope": "Five reload-controller cases plus seven release orchestration cases in the same declared Node file; executable doubles and synthetic receipts disclosed."
+    },
+    {
+      "id": "release-ci-parallel",
+      "nodeAndBrowserLanes": 2,
+      "preservedBrowserCommands": 27,
+      "jobBudgetMinutes": 45,
+      "permissions": "contents:read",
+      "allCommandsAndArgumentsPreserved": true,
+      "historicalAssertionBlocksPreserved": 3,
+      "limits": "Real shell and process-group orchestration tested with declared command doubles. The next actual CI run must measure duration; no native wall-time reduction is claimed."
     }
   ],
   "validation": {
-    "state": "SOURCE_FROZEN_SCOPED_PASS_FULL_RELEASE_PENDING",
+    "state": "BUILD_NATIVE_AND_CORRECTED_TARGETED_VALIDATION_PASS_NEW_REMOTE_CI_PENDING",
     "historicalEvidenceTransferred": false,
     "declaredUniqueNodeFiles": 461,
     "sourceCheck": {
@@ -381,10 +392,145 @@
       "assets": 2245,
       "privateDocuments": 0
     },
-    "releaseBuild": "pending",
-    "builtArtifactCheck": "pending",
-    "nodeReleaseRun": "pending",
+    "releaseBuild": {
+      "passed": true,
+      "sourceCommit": "bd87e70a84286354a8518c1d129de55ec48b3c01",
+      "buildId": "143.0.0+bd87e70a8428",
+      "manifestSha256": "00f30841337d4d9cc73634af0f1627bf83ce56ef17ebde2cc245ce8d84f779a5",
+      "buildInfoSha256": "8cc85301dd90ab955bdf21f60bfff5d21ef58dec85a504b608199cc921d6a848",
+      "files": 3168,
+      "shellEntries": 954,
+      "saveSchema": 52,
+      "log": "work/pass5-build-frozen.log"
+    },
+    "builtArtifactCheck": {
+      "passed": true,
+      "log": "work/pass5-built-check-frozen.log",
+      "sourceCommit": "bd87e70a84286354a8518c1d129de55ec48b3c01"
+    },
+    "nodeReleaseRun": {
+      "sourceCommit": "bd87e70a84286354a8518c1d129de55ec48b3c01",
+      "uniqueDeclaredFiles": 461,
+      "exitCode": 1,
+      "tests": 8657,
+      "suites": 0,
+      "pass": 8653,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "duration_ms": 1693741.147262,
+      "log": "work/pass5-node-release-all-frozen.log",
+      "sha256": "24fcb73af788923b67b4179d59ef732b9635d0af07a733442340be042cab7d6e",
+      "failures": [
+        "both existing CI workflows add only complete history while retaining their exact jobs and credential isolation (24.867033ms)",
+        "complete-history CI and credential isolation remain byte-identical to the public V190 baseline (20.61204ms)",
+        "complete-history CI and credential isolation remain byte-identical to the public V191 baseline (23.447131ms)"
+      ],
+      "scope": "Actual frozen product run. Three historical CI-byte expectations failed on the new reload orchestration; their later targeted correction is recorded separately. No global pass is claimed for a later head."
+    },
     "fifthSourceChain": {
+      "baseline": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+      "successors": 70,
+      "jsonSha256": "3886d4cc52a63c4b122ffd858bd4cf96ad18e3f7683427a407d8e5adf58992b9",
+      "historicalAndFiveChainTests": 65,
+      "sharedAuditTests": 134,
+      "sharedAuditOverlapsHistorical": true,
+      "inverseHosts": 12,
+      "priorInverseObjectsUnchanged": 5,
+      "originalHistoricalTestsUnchanged": 36,
+      "terminalSha256": "841a18102fcf3d611496f4efe0eb224a2da801e8469f550b31c209db8e4387e0",
+      "historicalVerifierSha256": "adde0871be5ae4bb2d5e50e3efdb5a78bec2424cdd7c92ed7a1a43097f6a6431",
+      "inverseObjectSha256": "bab629060d48f3c0f524bf7f3762494ca08f251d4454dcb3371617cfcd7c365f",
+      "priorFourTablesUnchanged": true,
+      "historicalCiAssertionBlocksPreserved": 3
+    },
+    "remoteCi": "Next published head needs its own real CI result; no prior result transferred.",
+    "sharedPreflight": {
+      "passed": 22,
+      "fail": 0,
+      "skipped": 0,
+      "scope": "Full native QA resource/source tests, parallel CI controller and new voyage art tests; includes synthetic controller fixtures."
+    },
+    "aliensNodeAlias": {
+      "passed": 58,
+      "fail": 0,
+      "skipped": 0
+    },
+    "productSourceCommit": "bd87e70a84286354a8518c1d129de55ec48b3c01",
+    "builtNativeReplays": [
+      {
+        "id": "costumes-v184",
+        "sourceCommit": "bd87e70a84286354a8518c1d129de55ec48b3c01",
+        "checks": 28,
+        "captures": 202,
+        "driver": "Declared work copy; native functions unchanged, explicit repository anchoring and strict built identity added.",
+        "reportSha256": "e839dada4af8439eca004a338c1434bd45e31db3906c6e9b663a19e2bb5a5d67"
+      },
+      {
+        "id": "voyage-v190",
+        "sourceCommit": "bd87e70a84286354a8518c1d129de55ec48b3c01",
+        "nativeBuildChecks": 12,
+        "nativeBuildCaptures": 8,
+        "sourceFixturePixelComparisons": 144,
+        "sourceFixtureLifecycleChecks": 4,
+        "sourceFixtureCaptures": 8,
+        "remainingInitialChecks": 3,
+        "allEnvelopeChecks": 163,
+        "allEnvelopeCaptures": 16,
+        "reportSha256": "500d23c7f9d5705782f3d00df34d84f4b87aad4632594846d448de064bcaed3e",
+        "scope": "Build-native journey and source fixture comparisons are distinct."
+      }
+    ],
+    "v145NativeQaCorrection": {
+      "sourceCommit": "bd87e70a84286354a8518c1d129de55ec48b3c01",
+      "productChanged": false,
+      "oldPilotFailed": true,
+      "oldFailure": "Existing target form hidden after native return to programme; select_option timed out after15000ms.",
+      "correction": "Open the real on-demand programme card again, then verify visible form and unchanged progression.",
+      "timeoutMs": 15000,
+      "forceOrDomMutation": false,
+      "checks": 16,
+      "captures": 4,
+      "workCandidateReportSha256": "00152e94838a4b7d5b2f93369da18d0380170940dea35185cbdce8533ceb9e64",
+      "receiptSha256": "11e8f1169b5de8b90a6b755c2b8ec8d93ae421fd397cad428c5b45d3629de3cc",
+      "canonicalDriverSha256": "7192353a58d3502b5dbe7de6b47fb6ee5547a5a0cb627b043b8cfb11012c003c",
+      "canonicalReportSha256": "76d17c3c901f5eab40d8fb7bc270c04ba1dcdb9ee51ddf8507ae5384d4e8307c",
+      "canonicalReceiptSha256": "f52a4721c9e07469d93c036353ff0be29d2d59caccd2bc4bbe631d57bcded2a9",
+      "execution": "Applied canonical repository driver replayed directly;16 checks and4 capture names match the work candidate. Build and HTTP modules stable before and after."
+    },
+    "postGlobalChanges": {
+      "paths": [
+        ".github/workflows/full-release-v143.yml",
+        "docs/development/BIBLES_CONTINUATION_PASS5_20261203.json",
+        "scripts/audit-dlc-avp-2004-20261125.mjs",
+        "scripts/ci-workflow-fixtures-pass5.mjs",
+        "scripts/qa-xeno-trials-v145.py",
+        "scripts/verify-dlc-audit-succession.mjs",
+        "scripts/verify-public-release-v86.mjs",
+        "scripts/verify-reload-ci-parallel-pass5.mjs",
+        "scripts/verify-xeno-arbiter-campaign-audit-v190.mjs",
+        "scripts/verify-xeno-arbiter-protocols-audit-v191.mjs",
+        "scripts/verify-xeno-franchise-stages-audit-v192.mjs"
+      ],
+      "publicManifestPathsChanged": [],
+      "publicBuildSourceBytesUnchanged": true,
+      "scope": "QA, CI orchestration, historical source verification and source-only evidence. Product and selected art remain frozen at bd87."
+    },
+    "remoteCiPreviousHead": {
+      "sourceCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+      "actionJobs": 28,
+      "successful": 26,
+      "cancelledAtJobBudget": 2,
+      "releaseBudgetMinutes": 45,
+      "reloadBudgetMinutes": 55,
+      "releaseNativeFailure": "V145 hidden target form before job45-minute cancellation.",
+      "reloadMatrixAcceptedBeforeCancellation": 42,
+      "reloadMatrixRequired": 64,
+      "trueSingleProbesAccepted": 2,
+      "scope": "Read-only prior-head diagnosis. These results are not transferred to the new head."
+    },
+    "initialFifthSourceFreeze": {
       "baseline": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
       "successors": 65,
       "jsonSha256": "7aa36790b78ebeff22da1ffb945937971b1063dda93099e14b19a88cf82c5d8e",
@@ -397,17 +543,84 @@
       "terminalSha256": "a42fdabed3818eec13b0b94a334b1d7194632ab4b6485b24aa0e5cd04fbe00da",
       "historicalVerifierSha256": "f6d9baed88d8a25ec9f3a46cc6c82f9f438e71e725a0109593ba3d03173bed8a"
     },
-    "remoteCi": "New head needs its own result.",
-    "sharedPreflight": {
-      "passed": 22,
-      "fail": 0,
-      "skipped": 0,
-      "scope": "Full native QA resource/source tests, parallel CI controller and new voyage art tests; includes synthetic controller fixtures."
+    "postGlobalTargetedValidation": {
+      "status": "passed",
+      "receiptSha256": "4a9e0218342297b2a8f9da97e1ae1710e8a958503795ea2cad19295842439f95",
+      "testRuns": [
+        {
+          "path": "work/pass5-ci-release/historical-three-actual.log",
+          "tests": 22,
+          "passed": 22,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "durationMs": 60553.184464,
+          "exitCode": 0,
+          "sha256": "16382db0b6dfb3df56f36fdfea75426411ba7299189c1306f07216e8986c2480"
+        },
+        {
+          "path": "work/pass5-ci-release/ci-twelve-final.log",
+          "tests": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "durationMs": 8572.086138,
+          "exitCode": 0,
+          "sha256": "6365c29f16581ea572459fc225b6dbba98424d1764a82c5e2a093393d7ad5041"
+        },
+        {
+          "path": "work/pass5-ci-release/historical-and-five-chains-final.log",
+          "tests": 65,
+          "passed": 65,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "durationMs": 13639.79331,
+          "exitCode": 0,
+          "sha256": "37e8256a25910b00c87881fc757e194c46f260666496209634dd673fd8e16826"
+        },
+        {
+          "path": "work/pass5-ci-release/shared-audit-final.log",
+          "tests": 134,
+          "passed": 134,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "durationMs": 4368.157981,
+          "exitCode": 0,
+          "sha256": "db7c95b85f0dbb129a640c0d87c29f80d9c15d9de2ad8ca0176315a3e28d3557"
+        }
+      ],
+      "scope": "Real Bash groups/child processes; npm/browser/HTTP drivers replaced by explicit executable doubles only. No native gameplay receipt is inferred.",
+      "priorFailedTargetedRunsRetained": [
+        {
+          "log": "ci-twelve-actual.log",
+          "passed": 10,
+          "failed": 2,
+          "reason": "Synthetic3s final barrier expired under simultaneous suite load; final wait budget separated from start barrier."
+        },
+        {
+          "log": "historical-and-five-chains-actual.log",
+          "passed": 64,
+          "failed": 1,
+          "reason": "Three previously unchanged expectedPaths hosts needed their first exact PASS5 inverse."
+        }
+      ],
+      "overlappingGroupsNotSummed": true
     },
-    "aliensNodeAlias": {
-      "passed": 58,
-      "fail": 0,
-      "skipped": 0
+    "sourceCheckAfterQa": {
+      "passed": true,
+      "files": 7592,
+      "assets": 2245,
+      "privateDocuments": 0,
+      "log": "work/pass5-source-check-final.log"
+    },
+    "artifactRecheckAfterQa": {
+      "passed": true,
+      "sourceCommit": "bd87e70a84286354a8518c1d129de55ec48b3c01",
+      "manifestSha256": "00f30841337d4d9cc73634af0f1627bf83ce56ef17ebde2cc245ce8d84f779a5",
+      "log": "work/pass5-built-check-final.log"
     }
   },
   "visualReview": {
@@ -423,5 +636,10 @@
       "work/pass5-campaign-art/native-final-accepted/desktop-hypersleep-native.png",
       "work/pass5-campaign-art/native-final-accepted/mobile-wake-native.png"
     ]
+  },
+  "independentInventoryReview": {
+    "status": "passed",
+    "receiptSha256": "a7218cb58bd9da1f793d37094794f8824165f759b53910ed8c6af2b6f55bd7ce",
+    "scope": "Reconciles18 pass5 originals,83 cumulative originals,0 pass5 copies,3 unchanged reused sources and all declared remaining counts against Git and public build."
   }
 }

@@ -2166,6 +2166,10 @@ export function verifyBiblesContinuationPass4_20261203(readSource = readReposito
 // remain immutable; this link transfers neither execution nor 1:1 approval.
 export const BIBLES_CONTINUATION_PASS5_BASELINE_20261203 = 'ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6';
 export const BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203 = Object.freeze({
+  ".github/workflows/full-release-v143.yml": {
+    "previousSha256": "16ef2b6b1b1b1c5268b278ccfc703cb7316b09fe2089a9820c5e3f96aa81982b",
+    "currentSha256": "1c0bf66495624bdbe6011d2f4d5a0966c84f3a3d9fa6134023986f6284eb3c37"
+  },
   ".github/workflows/non-forge-regression-v163.yml": {
     "previousSha256": "3db6cc53887a07224afacb2a0e15df9889d4bd09319d2cf3b2ff91767463e518",
     "currentSha256": "932b9dec917a1cf6135bf9ea643a808e9f05cc12469957fe2ffd3b372698d871"
@@ -2322,6 +2326,10 @@ export const BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203 = Object.freeze({
     "previousSha256": "9621890e73a49d5d6648a2db39d646a508bb1bbf4eb3fc44b21877c686afe683",
     "currentSha256": "d78f6c3fef4aa6843237949424472de695fbad3c28c661486326440c4789d2c3"
   },
+  "scripts/qa-xeno-trials-v145.py": {
+    "previousSha256": "75fbe3ce97bc60e9622e7529aff834447237a55669aad21f5d697caaeb2af975",
+    "currentSha256": "7192353a58d3502b5dbe7de6b47fb6ee5547a5a0cb627b043b8cfb11012c003c"
+  },
   "scripts/river-of-pain-manifest.json": {
     "previousSha256": "705578c103f6652eb238285ee3d6a34c3a578ebdc3c9b0c3550b704950d703c1",
     "currentSha256": "76233c42c8b1a6d443f166f1f7fc385749d52b36ca630977760930ab496f1722"
@@ -2380,7 +2388,7 @@ export const BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203 = Object.freeze({
   },
   "scripts/verify-public-release-v86.mjs": {
     "previousSha256": "4176d4a933a49584332728e511a831c138b0029dd390a3acf1111a4e961c69fa",
-    "currentSha256": "86327c4a83036930d0f7986d7155fff01a9525f1441d19004b696305f3b3dee1"
+    "currentSha256": "775ca632aa666fd806f335af14d5365882aaf65f1d4c41b98f20d375e7f6c563"
   },
   "scripts/verify-river-of-pain-integration.mjs": {
     "previousSha256": "2b8056cbd62d34c46d66f94594129f04272de1ad2fc3c369dfab9215d45a2e0d",
@@ -2393,6 +2401,18 @@ export const BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203 = Object.freeze({
   "scripts/verify-river-of-pain-sprites.mjs": {
     "previousSha256": "4bb01644cd66ef56757cf230a8b03fc69fe137bd8c69cffd9153426331f6adf5",
     "currentSha256": "6a411c0388add455e94437ecbaabecc5ef3c4a6810a38fdbd07c4c95a69ae937"
+  },
+  "scripts/verify-xeno-arbiter-campaign-audit-v190.mjs": {
+    "previousSha256": "2a2d2f1801900a773c0c21925080380b29f9a74d95c2bb2f931e6284c09ef3f1",
+    "currentSha256": "4ab1b158c208237134cac29d3f1892edd9b94b8ff467f68bd8d1082edaf30589"
+  },
+  "scripts/verify-xeno-arbiter-protocols-audit-v191.mjs": {
+    "previousSha256": "780af992f2222106c0867c7c7f974a1e2d6695ddd053a16f622d6a971abee206",
+    "currentSha256": "d5175fef92c81e7908d22c4cdab675950ae53ee81e19cb14aa850d08c11d651d"
+  },
+  "scripts/verify-xeno-franchise-stages-audit-v192.mjs": {
+    "previousSha256": "b56aa0d9094f588afad6d52a5ee0f582f6e23ecbc2bf44551d3581871a98ba3e",
+    "currentSha256": "256f59386cc7e3639b137875a077e2f7863cc5d8aeab141bd294d52dfc2f7a10"
   },
   "src/costume-ui-v119.js": {
     "previousSha256": "6d1919c5fa7fb1d46b6e297ebe4f911f7924f4227714439021b8629927b0058e",

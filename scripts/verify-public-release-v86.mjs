@@ -78,6 +78,7 @@ const SCRIPT_FILES = new Set([
   'verify-bibles-continuation-pass5-20261203.mjs',
   'verify-reload-ci-coverage-pass5.py',
   'verify-reload-ci-parallel-pass5.mjs',
+  'ci-workflow-fixtures-pass5.mjs',
   'public-voyage-art-v190.mjs',
   'verify-voyage-art-v190.mjs',
   'qa-voyage-art-v190.py',

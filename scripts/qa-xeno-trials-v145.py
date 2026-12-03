@@ -39,12 +39,24 @@ def screenshot(page, name):
 
 def setup_duel(page, rules, *, after_abandon=False):
     if after_abandon:
-        # Abandon returns to fighter selection. Use its real back button to
-        # edit the target; returning to the ship hides the external navigation.
+        # Abandon returns to fighter selection; its back button returns to the
+        # programme, where the target form intentionally remains hidden.
         assert state(page)['match'] is None
+        prior_progress = state(page)['progress']
         page.locator('[data-xt="branch-return"]').click()
-    else:
-        page.locator('[data-xt-branch="on-demand"]').click()
+        check('After abandonment the native back button returns to the programme with target fields hidden',
+              page.locator('[data-xt="home"]').is_visible()
+              and page.locator('[data-xt="form"] [name="factionId"]').count() == 1
+              and not page.locator('[data-xt="form"] [name="factionId"]').is_visible())
+        screenshot(page, 'trials-after-abandon-programme.png')
+    page.locator('[data-xt-branch="on-demand"]').click()
+    if after_abandon:
+        check('The real on-demand programme control reopens the visible target form',
+              page.locator('[data-xt="form"] [name="factionId"]').is_visible()
+              and not page.locator('[data-xt="home"]').is_visible())
+        check('Returning to the target creates no duel ticket, reward or progress change',
+              state(page)['match'] is None and state(page)['progress'] == prior_progress)
+        screenshot(page, 'trials-after-abandon-target.png')
     page.locator('[data-xt="form"] [name="factionId"]').select_option('pursuit')
     page.locator('[data-xt="form"] [name="opponentId"]').select_option('runner')
     page.locator('[data-xt="form"] [name="requestedRules"]').select_option(rules)

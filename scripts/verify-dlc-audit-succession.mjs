@@ -697,29 +697,71 @@ const biblesPass5PublishedRecovery = {
       7268
     ],
     [
-      7596,
-      73448
+      7632,
+      73484
     ],
     [
-      73648,
-      80924
+      73684,
+      80960
     ],
     [
-      81232,
-      85929
+      81268,
+      85965
     ],
     [
-      86404,
-      90192
+      86440,
+      90228
     ],
     "      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);\n",
     [
-      90373,
-      92887
+      90409,
+      92923
     ],
     [
-      93013,
-      94296
+      93049,
+      94332
+    ]
+  ],
+  "scripts/verify-xeno-arbiter-campaign-audit-v190.mjs": [
+    [
+      75,
+      4597
+    ],
+    [
+      4708,
+      5341
+    ],
+    [
+      5344,
+      10121
+    ]
+  ],
+  "scripts/verify-xeno-arbiter-protocols-audit-v191.mjs": [
+    [
+      75,
+      5053
+    ],
+    [
+      5164,
+      5696
+    ],
+    [
+      5699,
+      10488
+    ]
+  ],
+  "scripts/verify-xeno-franchise-stages-audit-v192.mjs": [
+    [
+      75,
+      7881
+    ],
+    [
+      7992,
+      8524
+    ],
+    [
+      8527,
+      15310
     ]
   ],
   "src/player-modular-rig-v126.js": [
@@ -2240,7 +2282,7 @@ test('bible pass 5 advances only exact ad140b3a predecessors and refuses prior, 
 });
 
 test('pass 5 historical inverse accepts only pinned current hosts and reconstructs exact ad140b3a bytes without Git', () => {
-  assert.equal(Object.keys(biblesPass5PublishedRecovery).length, 9);
+  assert.equal(Object.keys(biblesPass5PublishedRecovery).length, 12);
   for (const path of Object.keys(biblesPass5PublishedRecovery)) {
     const current = readLive(path), published = publishedBeforeBiblesPass5(path, current);
     assert.equal(sha(published), biblesPass5Successors[path].previousSha256, path);

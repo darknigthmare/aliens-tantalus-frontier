@@ -25,13 +25,12 @@ jobs:
           node-version: '22'
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: All registered Node suites with complete media
+      - name: Prepare release evidence and checkout identity
         shell: bash
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/atf-release-qa"
           git rev-parse HEAD | tee "$RUNNER_TEMP/atf-release-qa/source-commit.txt"
-          npm run test:all 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/node-tests.log"
       - name: Guard and build the complete distribution
         shell: bash
         run: |
@@ -45,106 +44,114 @@ jobs:
           python -m pip install playwright==1.57.0
           python -m playwright install --with-deps chromium
           npm install --prefix "$RUNNER_TEMP/atf-browser" --no-save --ignore-scripts playwright@1.57.0
-      - name: Real worker offline and account-isolation checks
-        run: python scripts/qa-service-worker-v143.py --output "$RUNNER_TEMP/atf-release-qa/worker"
-      - name: Production Forge checkpoint and real reload
-        id: forge_checkpoint
+      - name: Complete Node suite and native journeys in parallel
+        id: complete_regression
         shell: bash
         run: |
-          set -o pipefail
-          python -m http.server 4173 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/atf-release-qa/http-checkpoint.log" 2>&1 &
-          checkpoint_server=$!
-          trap 'kill "$checkpoint_server"' EXIT
-          for i in {1..30}; do curl --fail --silent http://127.0.0.1:4173/build-info.json > /dev/null && break; sleep 1; done
-          export ATF_BASE_URL=http://127.0.0.1:4173
-          export ATF_CHROMIUM_EXECUTABLE="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
-          python scripts/qa-forge-playtest-checkpoint-v157.py --output "$RUNNER_TEMP/atf-release-qa/forge-checkpoint-v157" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/forge-checkpoint-v157.log"
-      - name: Production player controls and modular costumes
-        id: player_journey
-        if: ${{ !cancelled() && (steps.forge_checkpoint.outcome == 'success' || steps.forge_checkpoint.outcome == 'failure') }}
-        shell: bash
-        run: |
-          set -o pipefail
-          python -m http.server 4173 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/atf-release-qa/http-player.log" 2>&1 &
-          player_server=$!
-          trap 'kill "$player_server"' EXIT
-          for i in {1..30}; do curl --fail --silent http://127.0.0.1:4173/build-info.json > /dev/null && break; sleep 1; done
+          set -e -o pipefail
+          export QA_DIR="$RUNNER_TEMP/atf-release-qa"
+          export RELEASE_SOURCE_HEAD="$(git rev-parse HEAD)"
+          node -e 'const b=require("./dist/build-info.json");if(b.sourceCommit!==process.env.RELEASE_SOURCE_HEAD)throw Error("Build and checkout differ");'
+          sha256sum dist/build-info.json > "$QA_DIR/build-info-before.sha256"
           export ATF_BASE_URL=http://127.0.0.1:4173
           export ATF_PLAYWRIGHT_MODULE="$RUNNER_TEMP/atf-browser/node_modules/playwright/index.mjs"
-          export ATF_PLAYER_QA_OUTPUT="$RUNNER_TEMP/atf-release-qa/player"
-          export ATF_CHROMIUM_EXECUTABLE="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
-          node scripts/qa-player-browser-v124.mjs 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/player.log"
-      - name: Production V160 anatomy, motion detector and campaign journeys
-        id: continuation_v160
-        if: ${{ !cancelled() && (steps.forge_checkpoint.outcome == 'success' || steps.forge_checkpoint.outcome == 'failure') && (steps.player_journey.outcome == 'success' || steps.player_journey.outcome == 'failure') }}
-        shell: bash
-        run: |
-          set -o pipefail
-          python -m http.server 4173 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/atf-release-qa/http-continuation-v160.log" 2>&1 &
-          continuation_server=$!
-          trap 'kill "$continuation_server"' EXIT
-          for i in {1..30}; do curl --fail --silent http://127.0.0.1:4173/build-info.json > /dev/null && break; sleep 1; done
-          export ATF_BASE_URL=http://127.0.0.1:4173
-          export ATF_PLAYWRIGHT_MODULE="$RUNNER_TEMP/atf-browser/node_modules/playwright/index.mjs"
-          export ATF_CHROMIUM_EXECUTABLE="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
-          # Run every V160 profile in order, retaining each report on failure.
-          status=0
-          python scripts/qa-player-anatomy-v160.py --base "$ATF_BASE_URL" --comparison-stage after --output "$RUNNER_TEMP/atf-release-qa/player-anatomy-v160" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/player-anatomy-v160.log" || { status=1; echo '::error title=Browser QA::qa-player-anatomy-v160.py failed; inspect its retained report.'; }
-          python scripts/qa-motion-tracker-v160.py --base "$ATF_BASE_URL" --output "$RUNNER_TEMP/atf-release-qa/motion-tracker-v160" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/motion-tracker-v160.log" || { status=1; echo '::error title=Browser QA::qa-motion-tracker-v160.py failed; inspect its retained report.'; }
-          python scripts/qa-campaign-story-v160.py --base "$ATF_BASE_URL" --output "$RUNNER_TEMP/atf-release-qa/campaign-story-v160" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/campaign-story-v160.log" || { status=1; echo '::error title=Browser QA::qa-campaign-story-v160.py failed; inspect its retained report.'; }
-          exit "$status"
-      - name: Production V161 Forge campaign, convoy story and crew service journeys
-        id: continuation_v161
-        if: ${{ !cancelled() && (steps.continuation_v160.outcome == 'success' || steps.continuation_v160.outcome == 'failure') }}
-        shell: bash
-        run: |
-          set -o pipefail
-          python -m http.server 4173 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/atf-release-qa/http-continuation-v161.log" 2>&1 &
-          continuation_server=$!
-          trap 'kill "$continuation_server"' EXIT
-          for i in {1..30}; do curl --fail --silent http://127.0.0.1:4173/build-info.json > /dev/null && break; sleep 1; done
-          export ATF_BASE_URL=http://127.0.0.1:4173
-          export ATF_CHROMIUM_EXECUTABLE="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
-          status=0
-          python scripts/qa-forge-campaign-v161.py --output "$RUNNER_TEMP/atf-release-qa/forge-campaign-v161" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/forge-campaign-v161.log" || { status=1; echo '::error title=Browser QA::qa-forge-campaign-v161.py failed; inspect its retained report.'; }
-          python scripts/qa-campaign-convoy-v161.py --output "$RUNNER_TEMP/atf-release-qa/campaign-convoy-v161" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/campaign-convoy-v161.log" || { status=1; echo '::error title=Browser QA::qa-campaign-convoy-v161.py failed; inspect its retained report.'; }
-          python scripts/qa-npc-service-routes-v161.py --output "$RUNNER_TEMP/atf-release-qa/npc-service-routes-v161" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/npc-service-routes-v161.log" || { status=1; echo '::error title=Browser QA::qa-npc-service-routes-v161.py failed; inspect its retained report.'; }
-          exit "$status"
-      - name: Remaining production menu and tactical gameplay journeys
-        if: ${{ !cancelled() && (steps.forge_checkpoint.outcome == 'success' || steps.forge_checkpoint.outcome == 'failure') && (steps.player_journey.outcome == 'success' || steps.player_journey.outcome == 'failure') && (steps.continuation_v160.outcome == 'success' || steps.continuation_v160.outcome == 'failure') }}
-        shell: bash
-        run: |
-          set -o pipefail
-          python -m http.server 4173 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/atf-release-qa/http.log" 2>&1 &
-          server=$!
-          trap 'kill "$server"' EXIT
-          for i in {1..30}; do curl --fail --silent http://127.0.0.1:4173/build-info.json > /dev/null && break; sleep 1; done
-          export ATF_BASE_URL=http://127.0.0.1:4173
-          export ATF_PLAYWRIGHT_MODULE="$RUNNER_TEMP/atf-browser/node_modules/playwright/index.mjs"
-          export ATF_PLAYER_QA_OUTPUT="$RUNNER_TEMP/atf-release-qa/player"
-          export ATF_CHROMIUM_EXECUTABLE="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
-          # Preserve every scenario's evidence even when another one fails.
-          # pipefail plus the final exit keep any failed assertion blocking CI.
-          status=0
-          python scripts/qa-save-profiles-v144.py --output "$RUNNER_TEMP/atf-release-qa/profiles" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/profiles.log" || { status=1; echo '::error title=Browser QA::qa-save-profiles-v144.py failed; inspect its retained report.'; }
-          python scripts/qa-xeno-trials-v145.py --output "$RUNNER_TEMP/atf-release-qa/trials" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/trials.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-v145.py failed; inspect its retained report.'; }
-          python scripts/qa-xeno-trials-signatures-v147.py --output "$RUNNER_TEMP/atf-release-qa/signatures" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/signatures.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-signatures-v147.py failed; inspect its retained report.'; }
-          python scripts/qa-xeno-trials-controls-v150.py --root dist --output "$RUNNER_TEMP/atf-release-qa/controls" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/controls.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-controls-v150.py failed; inspect its retained report.'; }
-          python scripts/qa-xeno-trials-grapple-v153.py --output "$RUNNER_TEMP/atf-release-qa/grapple" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/grapple.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-grapple-v153.py failed; inspect its retained report.'; }
-          python scripts/qa-xeno-trials-rig-v154.py --output "$RUNNER_TEMP/atf-release-qa/rigs" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/rigs.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-rig-v154.py failed; inspect its retained report.'; }
-          python scripts/qa-xeno-trials-sequences-v155.py --output "$RUNNER_TEMP/atf-release-qa/sequences" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/sequences.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-sequences-v155.py failed; inspect its retained report.'; }
-          python scripts/qa-xeno-trials-presentations-v156.py --output "$RUNNER_TEMP/atf-release-qa/presentations-v156" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/presentations-v156.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-presentations-v156.py failed; inspect its retained report.'; }
-          python scripts/qa-xeno-trials-restraint-v156.py --output "$RUNNER_TEMP/atf-release-qa/restraint-v156" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/restraint-v156.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-restraint-v156.py failed; inspect its retained report.'; }
-          python scripts/qa-forge-narrative-v156.py --output "$RUNNER_TEMP/atf-release-qa/forge-narrative-v156" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/forge-narrative-v156.log" || { status=1; echo '::error title=Browser QA::qa-forge-narrative-v156.py failed; inspect its retained report.'; }
-          ATF_ANNEX_POPULATION_QA_OUTPUT="$RUNNER_TEMP/atf-release-qa/annexes-v156" node scripts/qa-hub-annex-population-v156.mjs 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/annexes-v156.log" || { status=1; echo '::error title=Browser QA::qa-hub-annex-population-v156.mjs failed; inspect its retained report.'; }
-          python scripts/qa-forge-conditions-v157.py --output "$RUNNER_TEMP/atf-release-qa/forge-conditions-v157" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/forge-conditions-v157.log" || { status=1; echo '::error title=Browser QA::qa-forge-conditions-v157.py failed; inspect its retained report.'; }
-          ATF_ANNEX_SERVICE_QA_OUTPUT="$RUNNER_TEMP/atf-release-qa/annex-service-v157" node scripts/qa-hub-annex-service-v157.mjs 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/annex-service-v157.log" || { status=1; echo '::error title=Browser QA::qa-hub-annex-service-v157.mjs failed; inspect its retained report.'; }
-          ATF_COCOON_QA_OUTPUT="$RUNNER_TEMP/atf-release-qa/black-cocoon-presentation-v158" node scripts/qa-black-cocoon-browser-v158.mjs 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/black-cocoon-presentation-v158.log" || { status=1; echo '::error title=Browser QA::qa-black-cocoon-browser-v158.mjs failed; inspect its retained report.'; }
-          python scripts/qa-npc-circulation-v158.py --output "$RUNNER_TEMP/atf-release-qa/npc-circulation-v158" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/npc-circulation-v158.log" || { status=1; echo '::error title=Browser QA::qa-npc-circulation-v158.py failed; inspect its retained report.'; }
-          python scripts/qa-npc-annex-circulation-v159.py --output "$RUNNER_TEMP/atf-release-qa/npc-annex-circulation-v159" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/npc-annex-circulation-v159.log" || { status=1; echo '::error title=Browser QA::qa-npc-annex-circulation-v159.py failed; inspect its retained report.'; }
-          python scripts/qa-forge-npcs-v158.py --output "$RUNNER_TEMP/atf-release-qa/forge-npcs-v158" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/forge-npcs-v158.log" || { status=1; echo '::error title=Browser QA::qa-forge-npcs-v158.py failed; inspect its retained report.'; }
-          python scripts/qa-xeno-trials-capture-reception-v158.py --output "$RUNNER_TEMP/atf-release-qa/xeno-trials-capture-reception-v158" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/xeno-trials-capture-reception-v158.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-capture-reception-v158.py failed; inspect its retained report.'; }
-          exit "$status"
+          export ATF_PLAYER_QA_OUTPUT="$QA_DIR/player"
+          ATF_CHROMIUM_EXECUTABLE="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          export ATF_CHROMIUM_EXECUTABLE
+          node_lane() {
+            set +e
+            set -o pipefail
+            npm run test:all 2>&1 | tee "$QA_DIR/node-tests.log"
+          }
+          native_lane() {
+            set +e
+            set -o pipefail
+            local status=0 server ready=0
+            python scripts/qa-service-worker-v143.py --output "$RUNNER_TEMP/atf-release-qa/worker" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/worker.log" || { status=1; echo "::error title=Browser QA::Native command failed; inspect retained logs."; }
+            python -m http.server 4173 --bind 127.0.0.1 --directory dist > "$QA_DIR/http-native.log" 2>&1 &
+            server=$!
+            trap "kill '$server' 2>/dev/null || true; wait '$server' 2>/dev/null || true" EXIT
+            for i in {1..30}; do
+              if ! kill -0 "$server" 2>/dev/null; then break; fi
+              if curl --fail --silent "$ATF_BASE_URL/build-info.json" > "$QA_DIR/http-build-info.json" && cmp -s dist/build-info.json "$QA_DIR/http-build-info.json" && kill -0 "$server" 2>/dev/null; then ready=1; break; fi
+              sleep 1
+            done
+            if [[ "$ready" != 1 ]]; then echo '::error title=Browser QA::Static server unavailable.'; return 1; fi
+              python scripts/qa-forge-playtest-checkpoint-v157.py --output "$RUNNER_TEMP/atf-release-qa/forge-checkpoint-v157" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/forge-checkpoint-v157.log" || { status=1; echo "::error title=Browser QA::Native command failed; inspect retained logs."; }
+              node scripts/qa-player-browser-v124.mjs 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/player.log" || { status=1; echo "::error title=Browser QA::Native command failed; inspect retained logs."; }
+              python scripts/qa-player-anatomy-v160.py --base "$ATF_BASE_URL" --comparison-stage after --output "$RUNNER_TEMP/atf-release-qa/player-anatomy-v160" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/player-anatomy-v160.log" || { status=1; echo '::error title=Browser QA::qa-player-anatomy-v160.py failed; inspect its retained report.'; }
+              python scripts/qa-motion-tracker-v160.py --base "$ATF_BASE_URL" --output "$RUNNER_TEMP/atf-release-qa/motion-tracker-v160" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/motion-tracker-v160.log" || { status=1; echo '::error title=Browser QA::qa-motion-tracker-v160.py failed; inspect its retained report.'; }
+              python scripts/qa-campaign-story-v160.py --base "$ATF_BASE_URL" --output "$RUNNER_TEMP/atf-release-qa/campaign-story-v160" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/campaign-story-v160.log" || { status=1; echo '::error title=Browser QA::qa-campaign-story-v160.py failed; inspect its retained report.'; }
+              python scripts/qa-forge-campaign-v161.py --output "$RUNNER_TEMP/atf-release-qa/forge-campaign-v161" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/forge-campaign-v161.log" || { status=1; echo '::error title=Browser QA::qa-forge-campaign-v161.py failed; inspect its retained report.'; }
+              python scripts/qa-campaign-convoy-v161.py --output "$RUNNER_TEMP/atf-release-qa/campaign-convoy-v161" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/campaign-convoy-v161.log" || { status=1; echo '::error title=Browser QA::qa-campaign-convoy-v161.py failed; inspect its retained report.'; }
+              python scripts/qa-npc-service-routes-v161.py --output "$RUNNER_TEMP/atf-release-qa/npc-service-routes-v161" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/npc-service-routes-v161.log" || { status=1; echo '::error title=Browser QA::qa-npc-service-routes-v161.py failed; inspect its retained report.'; }
+              python scripts/qa-save-profiles-v144.py --output "$RUNNER_TEMP/atf-release-qa/profiles" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/profiles.log" || { status=1; echo '::error title=Browser QA::qa-save-profiles-v144.py failed; inspect its retained report.'; }
+              python scripts/qa-xeno-trials-v145.py --output "$RUNNER_TEMP/atf-release-qa/trials" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/trials.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-v145.py failed; inspect its retained report.'; }
+              python scripts/qa-xeno-trials-signatures-v147.py --output "$RUNNER_TEMP/atf-release-qa/signatures" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/signatures.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-signatures-v147.py failed; inspect its retained report.'; }
+              python scripts/qa-xeno-trials-controls-v150.py --root dist --output "$RUNNER_TEMP/atf-release-qa/controls" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/controls.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-controls-v150.py failed; inspect its retained report.'; }
+              python scripts/qa-xeno-trials-grapple-v153.py --output "$RUNNER_TEMP/atf-release-qa/grapple" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/grapple.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-grapple-v153.py failed; inspect its retained report.'; }
+              python scripts/qa-xeno-trials-rig-v154.py --output "$RUNNER_TEMP/atf-release-qa/rigs" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/rigs.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-rig-v154.py failed; inspect its retained report.'; }
+              python scripts/qa-xeno-trials-sequences-v155.py --output "$RUNNER_TEMP/atf-release-qa/sequences" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/sequences.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-sequences-v155.py failed; inspect its retained report.'; }
+              python scripts/qa-xeno-trials-presentations-v156.py --output "$RUNNER_TEMP/atf-release-qa/presentations-v156" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/presentations-v156.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-presentations-v156.py failed; inspect its retained report.'; }
+              python scripts/qa-xeno-trials-restraint-v156.py --output "$RUNNER_TEMP/atf-release-qa/restraint-v156" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/restraint-v156.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-restraint-v156.py failed; inspect its retained report.'; }
+              python scripts/qa-forge-narrative-v156.py --output "$RUNNER_TEMP/atf-release-qa/forge-narrative-v156" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/forge-narrative-v156.log" || { status=1; echo '::error title=Browser QA::qa-forge-narrative-v156.py failed; inspect its retained report.'; }
+              ATF_ANNEX_POPULATION_QA_OUTPUT="$RUNNER_TEMP/atf-release-qa/annexes-v156" node scripts/qa-hub-annex-population-v156.mjs 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/annexes-v156.log" || { status=1; echo '::error title=Browser QA::qa-hub-annex-population-v156.mjs failed; inspect its retained report.'; }
+              python scripts/qa-forge-conditions-v157.py --output "$RUNNER_TEMP/atf-release-qa/forge-conditions-v157" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/forge-conditions-v157.log" || { status=1; echo '::error title=Browser QA::qa-forge-conditions-v157.py failed; inspect its retained report.'; }
+              ATF_ANNEX_SERVICE_QA_OUTPUT="$RUNNER_TEMP/atf-release-qa/annex-service-v157" node scripts/qa-hub-annex-service-v157.mjs 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/annex-service-v157.log" || { status=1; echo '::error title=Browser QA::qa-hub-annex-service-v157.mjs failed; inspect its retained report.'; }
+              ATF_COCOON_QA_OUTPUT="$RUNNER_TEMP/atf-release-qa/black-cocoon-presentation-v158" node scripts/qa-black-cocoon-browser-v158.mjs 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/black-cocoon-presentation-v158.log" || { status=1; echo '::error title=Browser QA::qa-black-cocoon-browser-v158.mjs failed; inspect its retained report.'; }
+              python scripts/qa-npc-circulation-v158.py --output "$RUNNER_TEMP/atf-release-qa/npc-circulation-v158" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/npc-circulation-v158.log" || { status=1; echo '::error title=Browser QA::qa-npc-circulation-v158.py failed; inspect its retained report.'; }
+              python scripts/qa-npc-annex-circulation-v159.py --output "$RUNNER_TEMP/atf-release-qa/npc-annex-circulation-v159" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/npc-annex-circulation-v159.log" || { status=1; echo '::error title=Browser QA::qa-npc-annex-circulation-v159.py failed; inspect its retained report.'; }
+              python scripts/qa-forge-npcs-v158.py --output "$RUNNER_TEMP/atf-release-qa/forge-npcs-v158" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/forge-npcs-v158.log" || { status=1; echo '::error title=Browser QA::qa-forge-npcs-v158.py failed; inspect its retained report.'; }
+              python scripts/qa-xeno-trials-capture-reception-v158.py --output "$RUNNER_TEMP/atf-release-qa/xeno-trials-capture-reception-v158" 2>&1 | tee "$RUNNER_TEMP/atf-release-qa/xeno-trials-capture-reception-v158.log" || { status=1; echo '::error title=Browser QA::qa-xeno-trials-capture-reception-v158.py failed; inspect its retained report.'; }
+            return "$status"
+          }
+          run_lane() {
+            set +e
+            local lane="$1" code
+            "${lane}_lane"
+            code=$?
+            printf '%s\n' "$code" > "$QA_DIR/${lane}-exit.txt"
+            return "$code"
+          }
+          export -f node_lane native_lane run_lane
+          # Each lane owns its own process group. Node opens no fixed browser port;
+          # only the serial native lane owns4173. Internal synthetic servers use port0.
+          setsid bash -c 'run_lane node' &
+          node_pid=$!
+          setsid bash -c 'run_lane native' &
+          native_pid=$!
+          cleanup_lanes() {
+            kill -TERM -- "-$node_pid" "-$native_pid" 2>/dev/null || true
+            kill -KILL -- "-$node_pid" "-$native_pid" 2>/dev/null || true
+            wait "$node_pid" 2>/dev/null || true
+            wait "$native_pid" 2>/dev/null || true
+          }
+          on_cancel() {
+            trap - INT TERM
+            cleanup_lanes
+            printf '{"status":"cancelled"}\n' > "$QA_DIR/orchestration.json"
+            exit 143
+          }
+          trap cleanup_lanes EXIT
+          trap on_cancel INT TERM
+          # Waiting for both is deliberate: one failure never discards sibling evidence.
+          set +e
+          wait "$node_pid"; node_status=$?
+          wait "$native_pid"; native_status=$?
+          identity_status=0
+          [[ "$(git rev-parse HEAD)" == "$RELEASE_SOURCE_HEAD" ]] || identity_status=1
+          sha256sum --check "$QA_DIR/build-info-before.sha256" || identity_status=1
+          for lane in node native; do
+            if [[ ! -s "$QA_DIR/${lane}-exit.txt" ]]; then
+              echo "::error title=Release QA::Missing ${lane} exit receipt."
+              identity_status=1
+            fi
+          done
+          printf '{"node":%s,"native":%s,"identity":%s}\n' "$node_status" "$native_status" "$identity_status" > "$QA_DIR/orchestration.json"
+          [[ "$node_status" == 0 ]] || echo '::error title=Node QA::Full Node suite failed; inspect node-tests.log.'
+          [[ "$native_status" == 0 ]] || echo '::error title=Browser QA::Native journeys failed; inspect retained reports.'
+          [[ "$identity_status" == 0 ]] || echo '::error title=Release QA::Checkout or built identity changed.'
+          [[ "$node_status" == 0 && "$native_status" == 0 && "$identity_status" == 0 ]]
       - name: Retain results without distributing private documents
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
