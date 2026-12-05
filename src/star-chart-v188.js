@@ -307,7 +307,8 @@ export const CHART_LANDMARKS_V188 = Object.freeze([
     adapted: t('Dans le projet : simple repère de carte, hors de portée des routes du Tantalus.', 'In the project: a chart marker only, beyond the routes of the Tantalus.'),
     toDefine: t('Sa position et ce qu’il est advenu de la colonie.', 'Its position and what became of the colony.'),
     source: t('Alien: Covenant (2017).', 'Alien: Covenant (2017).') }),
-  landmark('arcturus', 'Arcturus', -14, -8, 'sol', {
+  // Review 2026-12-05: placed about 37 ly from Sol (its real distance, quoted on the card), not 16 ly as before.
+  landmark('arcturus', 'Arcturus', -28, -24, 'sol', {
     title: t('Arcturus', 'Arcturus'),
     documented: t('Étoile réelle, à environ 37 années-lumière du Soleil. Les marines du Sulaco évoquent une permission « arcturienne » (Aliens, 1986).',
       'A real star, about 37 light-years from the Sun. The Sulaco’s marines mention an "Arcturian" shore leave (Aliens, 1986).'),

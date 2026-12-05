@@ -131,7 +131,7 @@ async function skipSequence(page, expectTitle) {
   await page.locator(`.world-node[data-world-id="${NACRE}"]`).click(); await page.waitForTimeout(400);
   const leg = jumpLegV188(COCYTE, NACRE), panel = await page.locator('#galaxy-jump-panel-v116').innerText();
   check('A before departure: distance, days, fuel, tank after, dates, supplies and the navigator are shown',
-    panel.includes(`SAUT LIBRE DANS LE SECTEUR · ${leg.ly} années-lumière · ${leg.days} jours en hypersommeil · ${leg.fuel} unités de carburant · réservoir 64 → ${64 - leg.fuel}`)
+    panel.includes(`SAUT LIBRE DANS LE SECTEUR · ${String(leg.ly).replace('.', ',')} années-lumière · ${leg.days} jours en hypersommeil · ${leg.fuel} unités de carburant · réservoir 64 → ${64 - leg.fuel}`)
     && panel.includes(`Départ jour 1 · arrivée jour ${1 + leg.days}`) && panel.includes(`Vivres du trajet : ${voyageSuppliesCostV188(leg.days)}`) && /MARA VEGA · NAVIGATION/.test(panel) && /Saut libre dans le secteur/.test(panel), panel.slice(0, 600));
   await shot(page, 'a08-route-nacre');
   const before = await stored(page);
@@ -176,7 +176,7 @@ async function skipSequence(page, expectTitle) {
   await shot(page, 'a15-watch-report');
   await page.locator('dialog.content-scene-v188 [data-content-choice-v188="orbit"]').click(); await page.waitForTimeout(3000);
   const orbit = await dialogText(page);
-  check('A orbit view: the world from orbit, the sensor sweep, the trip summary and the landing note', /EN ORBITE · Nacre-7/.test(orbit || '') && /Balayage capteurs · infestation \d+ %/.test(orbit) && /Trajet : [\d.]+ années-lumière en \d+ jours depuis Cocyte/.test(orbit)
+  check('A orbit view: the world from orbit, the sensor sweep, the trip summary and the landing note', /EN ORBITE · Nacre-7/.test(orbit || '') && /Balayage capteurs · infestation \d+[ \u00a0]%/.test(orbit) && /Trajet : [\d.,]+ années-lumière en \d+ jours depuis Cocyte/.test(orbit)
     && /Atterrissage : un seul site/.test(orbit), (orbit || '').slice(0, 400));
   await shot(page, 'a16-orbit-view');
   await page.locator('dialog.content-scene-v188 [data-content-choice-v188="continue"]').click(); await page.waitForTimeout(400);

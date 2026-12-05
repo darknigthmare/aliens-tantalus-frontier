@@ -1307,6 +1307,9 @@ import { ADDED_CINEMATICS_SUCCESSORS_20261205_BASELINE_20261205, ADDED_CINEMATIC
 // BEGIN POST-PASSE-12 IMPORT TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_SUCCESSORS_20261205
 import { TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_BASELINE_20261205, TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_SUCCESSORS_20261205, reviewedTantalusOwnerDecisionsSuccessors2026120520261205 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_SUCCESSORS_20261205
+// BEGIN POST-PASSE-12 IMPORT REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205
+import { REVIEW_REINES_MIRE_SUCCESSORS_20261205_BASELINE_20261205, REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205, reviewedReviewReinesMireSuccessors2026120520261205 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3269,3 +3272,33 @@ test('post-passe-12 tail link TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_SUCCE
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_SUCCESSORS_20261205
+
+// BEGIN POST-PASSE-12 TEST REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205
+test('post-passe-12 tail link REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205 admits exactly its reviewed bytes', () => {
+  assert.equal(REVIEW_REINES_MIRE_SUCCESSORS_20261205_BASELINE_20261205, '914a43612b04cf57a1808d34ee2eb01997796b0a');
+  assert.deepEqual(Object.keys(REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "package.json", "scripts/verify-public-release-v86.mjs", "src/app.js"]);
+  for (const [path, receipt] of Object.entries(REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedReviewReinesMireSuccessors2026120520261205(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedReviewReinesMireSuccessors2026120520261205(path, digest), /Broken Coherence\ review\ REINES\-MIRE\-ANNEXES source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205

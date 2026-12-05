@@ -571,6 +571,7 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-lot-c-decisions-v188.mjs',
   'scripts/verify-added-missions-v188.mjs',
   'scripts/verify-added-outcomes-v188.mjs',
+  'scripts/verify-review-reines-mire-20261205-v188.mjs',
   'scripts/verify-annex-names-v188.mjs',
   'scripts/verify-second-entries-v188.mjs',
   'scripts/qa-aftermath-entries-v188.mjs',
@@ -902,6 +903,7 @@ const FORGE_TOOLING_V140 = new Set([
   'docs/development/PRIORITIES_P0_P1_V188.md',
   // V188 owner decision questionnaire, source-only exact path.
   'docs/development/QUESTIONS_PROPRIETAIRE_V188.md',
+  'docs/development/REVUE_COHERENCE_REINES-MIRE-ANNEXES_20261205.md',
   // V188 content audit (bible against code), source-only exact path.
   'docs/development/AUDIT_CONTENU_V188.md',
   // Source-only narrative design bible; never shipped in a built distribution.
