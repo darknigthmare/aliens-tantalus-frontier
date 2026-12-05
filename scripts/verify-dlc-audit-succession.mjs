@@ -1,3 +1,4 @@
+import './verify-historical-archive-admissions-20261126.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -1297,6 +1298,9 @@ import { AVP_REFERENCE_V002_SUCCESSORS_20261205_BASELINE_20261205, AVP_REFERENCE
 // BEGIN POST-PASSE-12 IMPORT FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205
 import { FIORINA_SPRITES_V117_SUCCESSORS_20261205_BASELINE_20261205, FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205, reviewedFiorinaSpritesV117Successors2026120520261205 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205
+// BEGIN POST-PASSE-12 IMPORT DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205
+import { DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_BASELINE_20261205, DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205, reviewedDlcSourceArchivesSuccessors2026120520261205 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3169,3 +3173,33 @@ test('post-passe-12 tail link FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSOR
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205
+
+// BEGIN POST-PASSE-12 TEST DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205
+test('post-passe-12 tail link DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205 admits exactly its reviewed bytes', () => {
+  assert.equal(DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_BASELINE_20261205, 'ff80e8c63150d6bdcb38ae576060ec13f5906a34');
+  assert.deepEqual(Object.keys(DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205), ["scripts/verify-public-release-v86.mjs"]);
+  for (const [path, receipt] of Object.entries(DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedDlcSourceArchivesSuccessors2026120520261205(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedDlcSourceArchivesSuccessors2026120520261205(path, digest), /Broken DLC\ source\ archives source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205

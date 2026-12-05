@@ -1,3 +1,4 @@
+import { publicRecoveredDlcArchivePathAdmission20261126 } from './dlc-source-archive-admission-20261126.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -78,6 +79,11 @@ export function avpPathAdmission(path, { directory = false, built = false } = {}
   if (path.startsWith('src/dlc/avp-2004/')) return false;
   const { paths, dirs } = reviewedAvpInventory();
   if (paths.has(path)) return !directory && !built;
+  // Only the independently pinned additions under the shared local root.
+  if (path === ARCHIVE_ROOT || path.startsWith(ARCHIVE_ROOT + '/')) {
+    const recovered = publicRecoveredDlcArchivePathAdmission20261126(path, { directory, built });
+    if (recovered !== null) return recovered;
+  }
   if (dirs.has(path) && !['scripts', 'docs', 'docs/development'].includes(path)) return directory && !built;
   if (path.startsWith(SOURCE_ROOT + '/') || path.startsWith(ARCHIVE_ROOT + '/')) return false;
   return null;

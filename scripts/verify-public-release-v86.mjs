@@ -6,6 +6,12 @@ import { publicCovenantPathAdmissionV011 } from './public-covenant-admissions-v0
 import { verifyCovenantBundleV011, verifyCovenantAssetsV011, covenantSourceMetadataPathV011,
   reviewedCovenantSourceMetadataV011 } from './build-covenant-v011.mjs';
 import { publicAlienIsolationDlcPathAdmission, alienIsolationRecoveryFile, verifyAlienIsolationDlcAdmissions } from './public-alien-isolation-dlc-admissions.mjs';
+import { DLC_ARCHIVE_FILES_20261126 } from './dlc-source-archive-admission-20261126.mjs';
+import { HISTORICAL_ARCHIVE_FILES_20261126 } from './historical-archive-admissions-20261126.mjs';
+// Recovered DLC archives (PR #73) keep exact historical bytes, including public
+// reference URLs; their pinned inventory admits only those bytes, never a build.
+const recoveredDlcArchivePin20261126 = path => (Object.hasOwn(DLC_ARCHIVE_FILES_20261126, path) && DLC_ARCHIVE_FILES_20261126[path])
+  || (Object.hasOwn(HISTORICAL_ARCHIVE_FILES_20261126, path) && HISTORICAL_ARCHIVE_FILES_20261126[path]) || null;
 import { avpPathAdmission, verifyAvpAdmission } from './dlc-admission-avp-2004.mjs';
 import { horsDesOmbresPathAdmissionV010, verifyHorsDesOmbresV010 } from './hors-des-ombres-admission-v010.mjs';
 import { DEV_TOOLS_FILES_V188, isDevToolsPublicPathV188 } from './build-dev-tools-v188.mjs';
@@ -1640,7 +1646,8 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
       // Exact historical DLC records are preserved as sources, never runtime.
       // Their complete pinned inventories are checked after this path scan.
       if (!built && isMerDesChagrinsSourceOnly20261125(path)) continue;
-      const recoveredAliens1986 = !built && (aliens1986RecoveryFile(path) || alienIsolationRecoveryFile(path));
+      const recoveredAliens1986 = !built && (aliens1986RecoveryFile(path) || alienIsolationRecoveryFile(path)
+        || recoveredDlcArchivePin20261126(path));
       if (recoveredAliens1986) {
         // Original QA receipts retain historical machine paths. The independently
         // pinned inventory permits only these exact bytes, outside every build.
