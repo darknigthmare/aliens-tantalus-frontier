@@ -51,6 +51,44 @@ export const CRAWLER_CASTE_V188 = Object.freeze({
     // Horror 1, Tension (« mixte ») 2, Action 3; Calm none. `total` stays the default of an unknown register. Always one alive at a time.
     totalByRegister: Object.freeze({ horror: 1, tension: 2, action: 3, calm: 0 }) })
 });
+/**
+ * Owner decision 2026-12-05 (C1): « Le port » had no vent outside its depth section, so its ambient Rampants never came.
+ * A visible vent mouth is added on the floor just outside the section's west end (slot `colony-c1-ambient-vent`,
+ * Canvas primitive): the Rampant climbs out of it and goes back into it. Only an ambient spawn point, not a duct
+ * the squad can enter. Values [PROPOSÉ] (1 m = 51 px): 56 × 34 px grille, its east edge 60 px clear of the section.
+ */
+export const CRAWLER_AMBIENT_EXTRA_VENTS_V188 = Object.freeze({
+  'colony-c1': Object.freeze({ id: 'colony-c1-ambient-vent', slot: 'colony-c1-ambient-vent', side: 'west', w: 56, h: 34, clearance: 60 })
+});
+/** Leaving (2026-12-05, [PROPOSÉ]), through an ambient-only vent: a Rampant that met the squad and lost it (no marine within the
+ * safe zone) for `afterSeconds`, or that never reached it in `noContactSeconds`, goes back to its vent and climbs in. */
+export const CRAWLER_AMBIENT_LEAVE_V188 = Object.freeze({ afterSeconds: 8, noContactSeconds: 45, speedScale: 1.1, arrive: 18 });
+/** Pure: the extra ambient vent of a chapter, placed on the floor platform at the depth section's edge; null when none fits. */
+export function crawlerAmbientExtraVentV188(campaignId, section, platforms = []) {
+  const spec = CRAWLER_AMBIENT_EXTRA_VENTS_V188[String(campaignId || '')];
+  if (!spec || !section || !Number.isFinite(section.x0) || !Number.isFinite(section.floorY)) return null;
+  const edge = spec.side === 'west' ? section.x0 - spec.clearance : section.x1 + spec.clearance;
+  const floor = (Array.isArray(platforms) ? platforms : []).filter(p => !p?.lift && Math.abs(Number(p.y) - section.floorY) < 6)
+    .find(p => spec.side === 'west' ? p.x + 12 <= edge - spec.w && p.x + p.w >= edge - spec.w : p.x <= edge + spec.w && p.x + p.w - 12 >= edge + spec.w);
+  if (!floor) return null;
+  const x = spec.side === 'west' ? Math.min(edge, floor.x + floor.w) - spec.w : Math.max(edge, floor.x);
+  return Object.freeze({ id: spec.id, slot: spec.slot, x, y: section.floorY - spec.h, w: spec.w, h: spec.h, ambientOnlyV188: true });
+}
+/** Canvas primitive of an ambient vent mouth (world coordinates): frame, slats, a dark gap; open while a Rampant uses it. */
+export function drawCrawlerAmbientVentV188(ctx, vent, { open = 0 } = {}) {
+  if (!ctx?.save || !vent) return false;
+  ctx.save();
+  try {
+    const { x, y, w, h } = vent;
+    ctx.fillStyle = '#1b2022'; ctx.fillRect(x - 4, y - 4, w + 8, h + 4);
+    ctx.fillStyle = '#050707'; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = '#4c5652'; const lift = Math.max(0, Math.min(1, open)) * (h - 6);
+    for (let k = 0; k < 5; k++) ctx.fillRect(x + 3, y + 3 + k * 6 - lift * (k + 1) / 5, w - 6, 3);
+    ctx.strokeStyle = '#6b7570'; ctx.lineWidth = 1.5; ctx.strokeRect(x - 4, y - 4, w + 8, h + 4);
+    ctx.fillStyle = 'rgba(208,166,63,.8)'; ctx.fillRect(x - 4, y - 8, w + 8, 3);
+    return true;
+  } catch { return false; } finally { ctx.restore(); }
+}
 /** LD-7: the chapters where the ambient Rampant may climb out of a vent. */
 export const crawlerAmbientChapterV188 = campaign => CRAWLER_CASTE_V188.ambient.chapters.includes(String(campaign?.id || campaign || ''));
 /** LD-7b: how many ambient Rampants a mission of this register may bring (Horror 1, Tension 2, Action 3, Calm 0). */

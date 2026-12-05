@@ -67,7 +67,8 @@ import { isEnemyBatchCombatV66 } from './enemy-batch-combat-v66.js';
 import { ENEMIES } from './content.js';
 import { COLONY_SIEGE_RULES_V188 } from './colony-siege-v188.js';
 import { INTERLUDE_HUNT_RULES_V188 } from './hub-interlude-hunt-v188.js';
-import { CRAWLER_ID_V188, CRAWLER_CASTE_V188, applyCrawlerBodyV188, crawlerCampaignAdmittedV188, drawCrawlerPlaceholderV188, crawlerAmbientChapterV188, crawlerAmbientTotalV188 } from './crawler-caste-v188.js';
+import { CRAWLER_ID_V188, CRAWLER_CASTE_V188, applyCrawlerBodyV188, crawlerCampaignAdmittedV188, drawCrawlerPlaceholderV188, crawlerAmbientChapterV188, crawlerAmbientTotalV188,
+  crawlerAmbientExtraVentV188, drawCrawlerAmbientVentV188, CRAWLER_AMBIENT_LEAVE_V188, CRAWLER_AMBIENT_EXTRA_VENTS_V188 } from './crawler-caste-v188.js';
 import { resolveMissionRegisterV188 } from './mission-register-v188.js';
 
 export const CASTE_BEHAVIORS_V188 = Object.freeze({
@@ -303,12 +304,13 @@ export function withCasteBehaviorsV188(Base) {
       const rules = CRAWLER_CASTE_V188.ambient;
       if (!crawlerAmbientChapterV188(options.campaign) || options.editorProject || options.forgePlaytest || options.forgeSessionV141 || this.editorMode) return null;
       const vents = (Array.isArray(this.vents) ? this.vents : []).filter(vent => Number.isFinite(vent?.x) && Number.isFinite(vent?.y));
-      if (!vents.length) return null;
+      // C1 (2026-12-05): its extra vent is placed once the depth section exists (crawlerAmbientVentsV188).
+      if (!vents.length && !CRAWLER_AMBIENT_EXTRA_VENTS_V188[options.campaign?.id]) return null;
       const previous = Number(saved?.crawlerAmbient?.spawned);
       // LD-7b (2026-12-05): the total follows the mission register (Horror 1, Tension 2, Action 3).
       const register = resolveMissionRegisterV188(options.campaign), total = crawlerAmbientTotalV188(register);
       const spawned = this.lastResumeResult?.applied && Number.isInteger(previous) && previous >= 0 ? Math.min(total, previous) : 0;
-      this.crawlerAmbientV188 = { schema: 188, register, total, spawned, nextAt: rules.firstAfter + spawned * rules.every, held: 0, ids: [] };
+      this.crawlerAmbientV188 = { schema: 188, campaignId: options.campaign?.id || null, register, total, spawned, nextAt: rules.firstAfter + spawned * rules.every, held: 0, ids: [], extraVent: undefined };
       return this.crawlerAmbientV188;
     }
     /** A vent mouth of the level where an ambient Rampant may climb out now: floor under it, the safe zone kept from every
@@ -317,13 +319,60 @@ export function withCasteBehaviorsV188(Base) {
       const rules = CRAWLER_CASTE_V188.ambient, marines = [this.player, this.coopEnabled ? this.coop : null].filter(actor => actor && actor.alive !== false);
       if (!marines.length) return null;
       const section = this.missionDepthSectionV188;
-      const candidates = (this.vents || []).map(vent => ({ vent, x: finite(vent.x) + finite(vent.w) / 2, floorY: finite(vent.y) + finite(vent.h) }))
+      const candidates = [...(this.vents || []), ...this.crawlerAmbientVentsV188()].map(vent => ({ vent, x: finite(vent.x) + finite(vent.w) / 2, floorY: finite(vent.y) + finite(vent.h) }))
         .filter(entry => (this.platforms || []).some(p => !p.lift && entry.x >= p.x && entry.x <= p.x + p.w && Math.abs(finite(p.y) - entry.floorY) < 6))
         .filter(entry => !section || entry.x < section.x0 - 60 || entry.x > section.x1 + 60)
         .map(entry => ({ ...entry, distance: Math.min(...marines.map(actor => Math.hypot(centerX(actor) - entry.x, finite(actor.y) + finite(actor.h) - entry.floorY))) }))
         .filter(entry => entry.distance >= rules.safeZone)
         .sort((a, b) => (a.distance <= 1800) === (b.distance <= 1800) ? a.distance - b.distance : a.distance <= 1800 ? -1 : 1);
       return candidates[0] || null;
+    }
+    /** The extra ambient vent of the chapter (C1), placed from the depth section once it exists; [] elsewhere. */
+    crawlerAmbientVentsV188() {
+      const ambient = this.crawlerAmbientV188;
+      if (!ambient) return [];
+      if (ambient.extraVent === undefined && this.missionDepthSectionV188) ambient.extraVent = crawlerAmbientExtraVentV188(ambient.campaignId, this.missionDepthSectionV188, this.platforms);
+      return ambient.extraVent ? [ambient.extraVent] : [];
+    }
+    /**
+     * Leaving (2026-12-05, [PROPOSÉ]): out of contact for 8 s (no marine within the 900 px safe zone), an ambient Rampant on
+     * its vent's floor walks back to the vent it came from and climbs in (removed, no kill, `crawler-ambient-leave-v188`).
+     * A marine coming back within the safe zone cancels it. Returns true while it handles the creature's step.
+     */
+    stepCrawlerAmbientLeaveV188(enemy, delta) {
+      if (!enemy?.crawlerAmbientV188 || !enemy.alive || !this.crawlerAmbientV188) return false;
+      // Only through an ambient-only vent (C1's); the level's own ducts keep the LD-7 behaviour.
+      const vent = this.crawlerAmbientVentsV188().find(entry => entry.id === enemy.ambientVentIdV188);
+      if (!vent) return false;
+      const marines = [this.player, this.coopEnabled ? this.coop : null].filter(actor => actor && actor.alive !== false);
+      const near = marines.some(actor => Math.hypot(centerX(actor) - centerX(enemy), feetY(actor) - feetY(enemy)) < CRAWLER_CASTE_V188.ambient.safeZone);
+      const step = Math.max(0, finite(delta));
+      if (near) { enemy.ambientContactV188 = true; enemy.ambientAwayV188 = 0; enemy.ambientLeavingV188 = false; return false; }
+      // Away is counted once it has met the squad and lost it; one that never reaches it turns back after the long delay.
+      enemy.ambientAwayV188 = finite(enemy.ambientAwayV188) + step; enemy.ambientOutV188 = finite(enemy.ambientOutV188) + step;
+      const ventX = finite(vent.x) + finite(vent.w) / 2, ventFloor = finite(vent.y) + finite(vent.h);
+      const due = enemy.ambientContactV188 ? enemy.ambientAwayV188 >= CRAWLER_AMBIENT_LEAVE_V188.afterSeconds : enemy.ambientOutV188 >= CRAWLER_AMBIENT_LEAVE_V188.noContactSeconds;
+      if (!due || Math.abs(feetY(enemy) - ventFloor) > 30) return false;
+      enemy.ambientLeavingV188 = true; enemy.alert = false; enemy.attacking = false;
+      if (typeof this.moveEnemyOnMissionSurface === 'function') this.moveEnemyOnMissionSurface(enemy, ventX - finite(enemy.w) / 2, delta, CRAWLER_AMBIENT_LEAVE_V188.speedScale);
+      else enemy.x += Math.sign(ventX - centerX(enemy)) * Math.min(Math.abs(ventX - centerX(enemy)), 90 * delta);
+      if (Math.abs(centerX(enemy) - ventX) <= CRAWLER_AMBIENT_LEAVE_V188.arrive) {
+        enemy.alive = false; enemy.deathClock = 0; enemy.ambientLeftV188 = true;
+        this.enemies = (this.enemies || []).filter(entry => entry !== enemy);
+        this.crawlerAmbientV188.lastExit = { id: enemy.id, ventId: vent.id, at: finite(this.mission?.elapsed) };
+        this.onEvent?.({ type: 'crawler-ambient-leave-v188', enemyId: enemy.id, ventId: vent.id || null, x: Math.round(ventX) });
+      }
+      return true;
+    }
+    drawForgeNpcsV158(ctx) {
+      super.drawForgeNpcsV158?.(ctx);
+      const vents = this.crawlerAmbientVentsV188?.() || [];
+      if (!vents.length || !ctx) return;
+      for (const vent of vents) {
+        const using = (this.enemies || []).some(enemy => enemy.crawlerAmbientV188 && enemy.alive && enemy.ambientVentIdV188 === vent.id
+          && (enemy.ambientLeavingV188 || Math.abs(centerX(enemy) - (vent.x + vent.w / 2)) < 60));
+        drawCrawlerAmbientVentV188(ctx, vent, { open: using ? 1 : 0 });
+      }
     }
     advanceCrawlerAmbientV188() {
       const ambient = this.crawlerAmbientV188, rules = CRAWLER_CASTE_V188.ambient;
@@ -452,6 +501,7 @@ export function withCasteBehaviorsV188(Base) {
       return result;
     }
     updateEnemy(enemy, delta) {
+      if (enemy?.crawlerAmbientV188 && this.stepCrawlerAmbientLeaveV188(enemy, delta)) return undefined;
       // Another system moved the enemy (scripted placement, resume): it leaves the ceiling.
       if (enemy?.casteV188?.mode === 'ceiling' && (enemy.x !== enemy.casteV188.hangX || enemy.y !== enemy.casteV188.hangY)) enemy.casteV188.mode = 'idle';
       if (enemy?.casteV188?.mode === 'ceiling' && this.ceilingOverDepthHoldV188(enemy)) {

@@ -614,12 +614,15 @@ test('LD-7b Action (S4): three ambient Rampants, never two alive at once, each p
   assert.equal(resumed.engine.crawlerAmbientV188.spawned, 3);
   assert.equal(runAmbient(resumed, 120).spawns.length, 0, 'none after the third, resume included');
   run.engine.stop(); resumed.engine.stop();
-  // C1 (Action, 3 allowed): its whole port corridor is a depth-hold section (x 320-4770) holding every vent, so the LD-7
-  // rule « never inside or above a depth hold » keeps it at none — unchanged by LD-7b (owner question LD-7c).
+  // C1 (Action, 3 allowed): its whole port corridor is a depth-hold section (x 320-4770) holding every vent of the level.
+  // Owner decision 2026-12-05 (LD-7c answered): a visible ambient vent stands on the floor just west of the section;
+  // while the squad is at the drop (within 900 px of it) nothing comes; the rest is in verify-review-decisions-b-20261205.
   const c1 = await launch('colony-c1');
   assert.equal(c1.engine.crawlerAmbientV188.total, 3);
-  assert.equal(runAmbient(c1, 100).spawns.length, 0);
+  assert.equal(runAmbient(c1, 100).spawns.length, 0, 'the squad stands next to the new vent: the safe zone holds');
   assert.ok(c1.engine.missionDepthSectionV188.x0 < Math.min(...c1.engine.vents.map(vent => vent.x)));
+  const extra = c1.engine.crawlerAmbientVentsV188();
+  assert.equal(extra.length, 1); assert.ok(extra[0].x + extra[0].w <= c1.engine.missionDepthSectionV188.x0 - 60);
   c1.engine.stop();
 });
 
