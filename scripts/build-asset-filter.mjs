@@ -32,6 +32,9 @@ import { publicConfrontationArtPathAdmissionV192 } from './public-confrontation-
 import { publicStoryDossierArtPathAdmissionV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189 } from './public-story-dossier-art-v189.mjs';
 import { relative } from 'node:path';
+import { merDesChagrinsPathAdmission20261125, MER_PUBLIC_DIRECTORIES_20261125 } from './mer-des-chagrins-admission-20261125.mjs';
+import { merVisualPathAdmission20261126 } from './mer-des-chagrins-visual-admission-20261126.mjs';
+import { ALIENS1986_RUNTIME_ROOT } from './public-aliens1986-dlc-admissions.mjs';
 import { publicCampaignArtPathAdmissionV180 } from './public-campaign-art-admissions-v180.mjs';
 
 const costumeDirectoriesV165 = new Set(PUBLIC_COSTUME_ASSET_PATHS_V165.flatMap(path => {
@@ -303,6 +306,13 @@ export function createBuildAssetFilter(projectRoot, {
     if (sourcePath === '') return true;
     const covenantAdmission = publicCovenantPathAdmissionV011(sourcePath, { directory: sourcePath === 'assets/openai/sprites/alien-covenant-v011', built: true });
     if (covenantAdmission !== null) return covenantAdmission;
+    const merAdmission = merDesChagrinsPathAdmission20261125(sourcePath, {
+      directory: MER_PUBLIC_DIRECTORIES_20261125.includes(sourcePath) || sourcePath === ALIENS1986_RUNTIME_ROOT
+        || merVisualPathAdmission20261126(sourcePath, { directory: true, built: true }) === true, built: true,
+    });
+    if (merAdmission !== null) return merAdmission;
+    // DLC runtimes are copied by their own exact build steps, never by this filter.
+    if (sourcePath === 'dlc' || sourcePath.startsWith('dlc/')) return false;
     const fiorinaSpriteAdmission = publicFiorinaSpritePathAdmissionV115(sourcePath, { directory: sourcePath === FIORINA_SPRITE_DIRECTORY_V115, built: true });
     if (fiorinaSpriteAdmission !== null) return fiorinaSpriteAdmission;
     const productionAdmissionV206 = publicXenoProductionPathAdmissionV206(sourcePath, { built: true });

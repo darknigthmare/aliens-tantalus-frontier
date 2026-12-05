@@ -47,6 +47,7 @@ export class TitleScreenController {
     this.dlcButton = root.querySelector('#title-dlc');
     this.forgeButton = root.querySelector('#title-forge');
     this.riverOfPainButton = root.querySelector('#title-river-of-pain');
+    this.expeditionsLink = root.querySelector('#title-expeditions');
     this.aliens1986Button = root.querySelector('#title-aliens1986');
     this.alienEarthButton = root.querySelector('#title-alien-earth');
     this.covenantButton = root.querySelector('#title-covenant');
@@ -122,7 +123,7 @@ export class TitleScreenController {
   }
 
   menuButtons() {
-    return [this.continueButton, this.newButton, this.dlcButton, this.riverOfPainButton, this.forgeButton, this.aliens1986Button, this.alienEarthButton, this.covenantButton, this.horsDesOmbresButton, this.optionsButton]
+    return [this.continueButton, this.newButton, this.dlcButton, this.riverOfPainButton, this.forgeButton, this.aliens1986Button, this.alienEarthButton, this.covenantButton, this.horsDesOmbresButton, this.expeditionsLink, this.optionsButton]
       .filter((button) => button && !button.hidden && !button.disabled);
   }
 

@@ -118,6 +118,10 @@
     "test:trials:production:v206": "node --test scripts/verify-xeno-production-assets-v206.mjs",
     "test:dlc:aliens1986": "npm --prefix modules/aliens-1986/v114 run check && node --test scripts/verify-aliens1986-dlc-integration.mjs scripts/verify-aliens1986-main-succession-v116.mjs scripts/verify-aliens1986-raster-presentation-v116.mjs",
     "test:dlc:aliens1986:node": "node --test scripts/verify-aliens1986-dlc-integration.mjs scripts/verify-aliens1986-main-succession-v116.mjs scripts/verify-aliens1986-raster-presentation-v116.mjs",
+    "test:dlc:sea-of-sorrows": "node --test scripts/verify-mer-des-chagrins-campaign-20261125.mjs",
+    "test:mer-des-chagrins-import": "node --test scripts/verify-mer-des-chagrins-admission-20261125.mjs",
+    "check:mer-des-chagrins-import": "node scripts/mer-des-chagrins-admission-20261125.mjs",
+    "test:mer-des-chagrins-restore": "python3 scripts/verify-mer-des-chagrins-restore.py",
     "check:dlc:aliens1986": "node scripts/public-aliens1986-dlc-admissions.mjs",
     "qa:dlc:aliens1986": "python3 -B scripts/qa-aliens1986-integration.py",
     "test:dlc": "node --test scripts/verify-dlc-menu.mjs scripts/verify-dlc-avp-2004.mjs scripts/verify-dlc-audit-succession.mjs",
@@ -158,7 +162,11 @@
     "test:dlc:hors-des-ombres": "node --test scripts/verify-hors-des-ombres-integration.mjs",
     "qa:dlc:hors-des-ombres": "node scripts/run-hors-des-ombres-checks.mjs",
     "qa:dlc:hors-des-ombres:browser": "python3 scripts/qa-hors-des-ombres-integration.py",
-    "archive:dlc:hors-des-ombres": "node scripts/reconstruct-hors-des-ombres-archive.mjs"
+    "archive:dlc:hors-des-ombres": "node scripts/reconstruct-hors-des-ombres-archive.mjs",
+    "test:mer-des-chagrins-recovery": "node --test scripts/verify-mer-des-chagrins-recovery-admission-20261126.mjs",
+    "test:mer-des-chagrins-visual": "node --test scripts/verify-mer-png-renderer-20261126.mjs scripts/verify-mer-des-chagrins-visual-admission-20261126.mjs scripts/verify-mer-gallery-20261126.mjs scripts/verify-mer-equipment-ui-20261126.mjs",
+    "check:mer-des-chagrins-sprites": "python3 scripts/verify-mer-sprite-metadata-20261126.py",
+    "qa:mer-des-chagrins:canvas": "node scripts/qa-mer-visual-canvas-20261126.mjs"
   },
   "engines": {
     "node": ">=22"

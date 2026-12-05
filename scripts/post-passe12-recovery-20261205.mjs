@@ -110,3 +110,38 @@ recovery.push([HORS_DES_OMBRES_DLC_SUCCESSORS_20261205, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY HORS_DES_OMBRES_DLC_SUCCESSORS_20261205
+// BEGIN POST-PASSE-12 RECOVERY MER_DES_CHAGRINS_DLC_SUCCESSORS_20261205_SUCCESSORS_20261205
+import { MER_DES_CHAGRINS_DLC_SUCCESSORS_20261205_SUCCESSORS_20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([MER_DES_CHAGRINS_DLC_SUCCESSORS_20261205_SUCCESSORS_20261205, {
+  ".gitattributes": {
+    "ae3bac6d102b94caa77f722c2381ff526c50d3f30d1c52c93e436791d04d8ce6": [[0, 5616]]
+  },
+  ".vercelignore": {
+    "e5d03e1c90b1a1b2111c036ca5ba37aa4704f5644cceef369102c4db00641a80": [[0, 6260]]
+  },
+  "index.html": {
+    "6ad64b6300a88de750cad8b07a5332d6cbbeff4278172401310075b20c5b0495": [[0, 4874], [4993, 45349]]
+  },
+  "package.json": {
+    "559fbb9bfa3f5e4252162dcf338b991c67a54573289e7fc9375b4209673e11b9": [[0, 24649], [25039, 29639], "    \"archive:dlc:hors-des-ombres\": \"node scripts/reconstruct-hors-des-ombres-archive.mjs\"\n", [30269, 30378]]
+  },
+  "scripts/build-asset-filter.mjs": {
+    "3df6e8872446d837304d9026793589e3882d5853fb535baf511082220e66590a": [[0, 3946], [4257, 23598], [24118, 39122]]
+  },
+  "scripts/build-dev-tools-v188.mjs": {
+    "c19b16be02791eb19f7437676cea0ef07493794d6d0da1fc865a3da363c2fc9e": [[0, 1293], [1388, 6597], "    if (!entry.isDirectory() || ['src', 'assets', 'dlc'].includes(entry.name)) continue;\n", [7088, 7860]]
+  },
+  "scripts/build.mjs": {
+    "bdce4c25a1b302d7485c47b9fef3916695bf06296e5801f4c2b31e882249bf2d": [[0, 2582], [2677, 5813], [5948, 9962]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "b5fded1bedca6c4c8261505a839e00b4adb7985ecd8858023bed4326687b6ec9": [[0, 3921], [4285, 76905], [77043, 93103], [93331, 96677], [96847, 100380]]
+  },
+  "src/title-screen-v61.js": {
+    "e56da752ec8251a3c68fcc317a8d17485bb6ad8bfe2828bbedcd9fa7a3380887": [[0, 2158], [2227, 5733], "    return [this.continueButton, this.newButton, this.dlcButton, this.riverOfPainButton, this.forgeButton, this.aliens1986Button, this.alienEarthButton, this.covenantButton, this.horsDesOmbresButton, this.optionsButton]\n", [5975, 19132]]
+  },
+  "title-screen-v61.css": {
+    "88fe408917883476acd0e645178319e231a53dbc4192d5d50d0af79a772be4fd": [[0, 1945], ".title-menu button:focus-visible {\n", [2009, 2161], ".title-menu button {\n", [2197, 2459], [2510, 2726], ".title-menu button:focus-visible {\n", [2811, 5661], "  .title-menu button { min-height: 44px; padding: 10px 12px; font-size: calc(10px * var(--atf-text-scale-v188, 1)); }\n", [5794, 5961]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY MER_DES_CHAGRINS_DLC_SUCCESSORS_20261205_SUCCESSORS_20261205
