@@ -15,6 +15,7 @@
  * not read or written here.
  */
 import { M56_HEAD_SIGHT_SLOT_V188, smartgunHeadSightGeometryV188, drawSmartgunHeadSightV188 } from './held-grip-styles-v188.js';
+import { drawHumanAtlasV133 } from './human-visual-contract-v133.js';
 
 const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
 const freeze = value => {
@@ -365,4 +366,18 @@ export function drawHubCrewSmartgunSightV188(ctx, npc, geometry, { enabled = tru
   const drawn = Boolean(sight) && drawSmartgunHeadSightV188(ctx, sight);
   npc.headSightV188 = drawn ? { slot: M56_HEAD_SIGHT_SLOT_V188, raised: true, atlasId: geometry.id, eyepiece: { ...sight.eyepiece } } : null;
   return drawn;
+}
+/**
+ * Q-M9-b: the hub's `drawNpcLifeV136` step (deck pass and annex pass) for a crew member who wears the sight. The inherited
+ * step runs first (crossfades, door and relay clips draw there and keep no sight); when it draws nothing, the plain atlas
+ * cell is drawn here, exactly as the caller's fallback would, then the raised sight over it, and true is returned so the
+ * caller does not draw the cell twice. Anyone else, or the squad-rig switch off (`settings.squadRigV188 === false` in the
+ * hub's routine context, the save it was started with): the inherited result, untouched.
+ */
+export function drawHubCrewNpcWithSightV188(hub, ctx, image, npc, geometry, inherited) {
+  const drawn = inherited();
+  if (drawn || !HUB_CREW_SMARTGUN_SIGHT_V188.crew[npc?.crewId] || hub?.npcRoutineContextV62?.save?.settings?.squadRigV188 === false) return drawn;
+  if (!drawHumanAtlasV133(ctx, image, geometry)) return drawn;
+  drawHubCrewSmartgunSightV188(ctx, npc, geometry);
+  return true;
 }

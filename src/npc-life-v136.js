@@ -3,7 +3,6 @@ import { buildHubDoorNetworkV58 } from './topology-coherence-v58.js';
 import { getHubBulkheadColliderV134 } from './hub-bulkhead-depth-v134.js';
 import { resolveSpriteSheet } from './sprite-animation-runtime.js';
 import { resolveHumanAtlasGeometryV133, drawHumanAtlasV133 } from './human-visual-contract-v133.js';
-import { drawHubCrewSmartgunSightV188 } from './squad-crew-likeness-v188.js';
 import { getHubInteractionPropBoundsV136 } from './hub-prop-placements-v136.js';
 import { annexNpcDutiesV141, createAnnexNpcsV141 } from './hub-annex-npc-life-v141.js';
 import { buildHubNpcInteractionEvent } from './hub-v52-runtime.js';
@@ -373,8 +372,7 @@ export function withHubNpcLifeV136(Base) {
           column: sample.column, row: sample.row, surface: 'hub' });
         npc.humanVisualV133 = geometry;
         this.drawDepthContactShadowV116?.(ctx, npc, npc.y + npc.h);
-        if (!this.drawNpcLifeV136(ctx, image, npc, sample, geometry) && drawHumanAtlasV133(ctx, image, geometry))
-          drawHubCrewSmartgunSightV188(ctx, npc, geometry, { enabled: this.crewSmartgunSightV188 !== false }); // Q-M9-b
+        this.drawNpcLifeV136(ctx, image, npc, sample, geometry) || drawHumanAtlasV133(ctx, image, geometry);
       }
     }
 

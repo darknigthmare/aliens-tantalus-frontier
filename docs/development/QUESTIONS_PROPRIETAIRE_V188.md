@@ -1543,3 +1543,19 @@ Questions ouvertes issues de ces décisions :
 - **V-7d-b [RÉCIT].** Arrivée par le quai arrière : jouer une variante de CIN-10 (Rook indique le conduit) ou garder la cinématique commune ?
 - **Q-M9-b [PRÉSENTATION].** Au hub, viseur relevé seulement si le M56 est l'arme équipée : l'afficher aussi pour Sanaa à bord quand elle sera dessinée sur le rig du hub ?
 
+
+## Décisions du propriétaire du 2026-12-05 : MD-4b, LD-7b, Q-M9-b — appliquées
+
+Valeurs **[PROPOSÉ]**, réglables sans nouvelle décision. Détail : bible §56.26. Suite : `scripts/verify-owner-decisions-20261205-v188.mjs` (10 tests) ; QA Chromium : `scripts/qa-owner-decisions-20261205-v188.mjs` (lanceur de développement, touches réelles ; entrées `main-aftermath-act4-drain`, `main-aftermath-act4`, `main-sanaa-hub` (nouvelle), `main-smartgun-mission`).
+
+| Question | Réponse | Appliqué |
+| --- | --- | --- |
+| MD-4b | Delta et Kappa suivent l'approche choisie au dépôt et couvrent celle que prend l'escouade | Sortie repérée prise : Kappa (balises 1 et 2, rampe) à 200 / 450 / 620 px de l'échelle de sortie (fossé ou échelle industrielle), sa zone de 610 px couvrant la tête d'échelle ; Delta au-delà (+1050 px, au plus x 4920). Répliques de Harlow FR/EN à l'arrivée et au refus de Delta ; checkpoints et reprise ; zone sûre 900 px et 4 s de grâce gardées ; autre sortie : disposition d'origine. **Interprétation :** « équipes » Delta et Kappa = le point Delta et le site d'extraction Kappa (aucune équipe PNJ de ce nom n'existe) |
+| LD-7b | Selon le registre : Horreur 1, Mixte 2, Action 3 | « Mixte » lu comme le registre Tension (`tension`) ; Calme 0 ; toujours un seul vivant ; autres règles inchangées (directeur de tension, grâce, sections de profondeur, 900 px) |
+| Q-M9-b | Relevé au hub comme celui du joueur, abaissé en mission | Sanaa porte le viseur relevé à bord (posé sur son atlas de marche, faute de rig du hub) ; abaissé en mission (rig inchangé) ; interrupteur des coéquipiers coupé : rien, au hub comme en mission |
+
+Questions ouvertes issues de ces décisions :
+
+- **LD-7c [ÉQUILIBRAGE].** Dans C1 (*Tenir le port*), toute la rue du port est une section de profondeur (x 320-4770) qui contient les quatre conduits : la règle LD-7 « jamais dans une section de profondeur » n'y laisse sortir aucun Rampant, alors que le registre Action en autorise 3. Ajouter une bouche de conduit hors de la rue, autoriser la sortie au fond de la section, ou laisser C1 sans Rampant ambiant ?
+- **MD-4c [NIVEAUX].** Les vagues du maintien de Kappa arrivent toujours par l'ouest de la balise 1 (règle d'Acte IV). Les faire remonter par l'approche elle-même (le fossé ou l'échelle) ?
+- **Q-M9-c [PRÉSENTATION].** Au hub, le viseur n'est posé que sur la planche de marche de Sanaa ; sur une autre planche, pendant un fondu de pose ou derrière une porte, il n'est pas dessiné. Relever les points de tête de ses autres planches, ou attendre Sanaa sur un rig du hub ?

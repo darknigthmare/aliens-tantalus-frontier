@@ -11,6 +11,7 @@ import { HubGame as PhysicalHub } from './hub-v71-runtime.js';
 import { HubGame as PlayerRenderer } from './hub-game.js';
 import { hubPlayerAppearanceSnapshotV126 } from './player-appearance-hub-v126.js';
 import { currentLanguageV185 } from './i18n-v185.js';
+import { drawHubCrewNpcWithSightV188 } from './squad-crew-likeness-v188.js';
 import { stepDepthMoveV188, depthToScreenOffsetV188 } from './hub-depth-rooms-v188.js';
 import { drawDepthPropV188 } from './depth-props-v188.js';
 import { getAsphodeleRoomV188, asphodeleDepthRoomV188, resolveAsphodeleHubV188, normalizeAsphodeleHubV188, asphodeleDoorTargetV188,
@@ -36,6 +37,12 @@ export function withHubAsphodeleV188(Base) {
   if (Base.hubAsphodeleV188) return Base;
   return class HubAsphodeleV188 extends Base {
     static hubAsphodeleV188 = true;
+
+    // Owner decision Q-M9-b (2026-12-05): aboard, Sanaa Doyle wears her smartgun sight raised (squad-crew-likeness-v188.js).
+    // This is the outermost hub layer, so every inherited NPC step (crossfade, clips) runs first; others are untouched.
+    drawNpcLifeV136(ctx, image, npc, sample, geometry) {
+      return drawHubCrewNpcWithSightV188(this, ctx, image, npc, geometry, () => super.drawNpcLifeV136?.(ctx, image, npc, sample, geometry) || false);
+    }
 
     start(state = {}, options = {}) {
       this.asphActiveV188 = false; this.asphStartingV188 = true;

@@ -150,7 +150,9 @@ test('LD-7: an ambient Rampant climbs out of a real vent in colony and station c
   const crawler = engine.enemies.find(enemy => enemy.crawlerAmbientV188);
   assert.equal(crawler.stationLevelSpawnV188, undefined, 'not one of the phase spawns a phase counts');
   assert.deepEqual(engine.stationSpawnPlanV188?.(), written, 'the written encounter of the phase is unchanged');
-  // Tension gate: a refused spawn is deferred, not forced.
+  // Tension gate: a refused spawn is deferred, not forced. LD-7b (2026-12-05): S3 (Horror) now brings one in all; the
+  // injection below allows a second so the gates can be observed (scripts/verify-owner-decisions-20261205-v188.mjs).
+  engine.crawlerAmbientV188.total = 2;
   engine.crawlerAmbientV188.nextAt = 0; engine.enemies = engine.enemies.filter(enemy => !enemy.crawlerAmbientV188);
   const allowed = engine.authoredSpawnAllowedV188; engine.authoredSpawnAllowedV188 = () => false;
   tick(engine, .2); assert.equal(events.filter(event => event.type === 'crawler-ambient-spawn-v188').length, 1); assert.ok(engine.crawlerAmbientV188.held >= 1);

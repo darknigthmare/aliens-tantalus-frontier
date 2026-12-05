@@ -132,6 +132,9 @@ export function buildDevCatalogV188() {
   // Owner decision Q-M9 (2026-11-29): the smartgun sight, the M56 equipped (hub: raised; mission: lowered).
   main('main-smartgun-hub', L('Tantalus · M56 Smartgun équipé (viseur de tête)', 'Tantalus · M56 Smartgun equipped (head sight)'),
     { kind: 'hub', milestone: 'act2', weaponId: 'weapon-005-m56-smartgun', hub: { deck: 0, roomId: 'cryo-bay', positionX: 3900, facing: 1 } }, { sceneId: 'smartgun:hub', keywords: 'q-m9 smartgun viseur sight' });
+  // Owner decision Q-M9-b (2026-12-05): Sanaa Doyle aboard, her smartgun sight raised (lowered in missions).
+  main('main-sanaa-hub', L('Tantalus · Armurerie, Sanaa Doyle (viseur relevé à bord)', 'Tantalus · Armoury, Sanaa Doyle (sight raised aboard)'),
+    { kind: 'hub', milestone: 'act2', hub: { deck: 2, roomId: 'armory', positionX: 1560, facing: 1 } }, { sceneId: 'smartgun:hub-sanaa', keywords: 'q-m9-b sanaa smartgun viseur sight armurerie armory' });
   main('main-smartgun-mission', L('Acte II · QZ-18 avec le M56 Smartgun (viseur de tête)', 'Act II · QZ-18 with the M56 Smartgun (head sight)'),
     mission('special-archive-relay', { weaponId: 'weapon-005-m56-smartgun' }), { sceneId: 'mission:special-archive-relay#smartgun', keywords: 'q-m9 smartgun viseur sight' });
   // Owner decision R1-a (2026-11-29): the Echo-9 strip counts the reserve as « disponibles ».

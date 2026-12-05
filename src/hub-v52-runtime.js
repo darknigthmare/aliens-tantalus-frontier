@@ -1,6 +1,5 @@
 import { drawEcho9MarkingV110 } from './echo9-personnel-v110.js';
 import { resolveHumanAtlasGeometryV133, drawHumanAtlasV133 } from './human-visual-contract-v133.js';
-import { drawHubCrewSmartgunSightV188 } from './squad-crew-likeness-v188.js';
 import {
   HubGame as HubGameV51,
   HUB_DECKS,
@@ -364,11 +363,8 @@ export class HubGame extends HubGameV51 {
         const human = resolveHumanAtlasGeometryV133({ actor: { ...npc, facing },
           sheet: sample.sheet, column: sample.column, row: sample.row, surface: 'hub' });
         npc.humanVisualV133 = human;
-        const life = this.drawNpcLifeV136?.(ctx, sampleImage, npc, sample, human), atlas = !life && drawHumanAtlasV133(ctx, sampleImage, human);
-        const result = life || atlas
+        const result = this.drawNpcLifeV136?.(ctx, sampleImage, npc, sample, human) || drawHumanAtlasV133(ctx, sampleImage, human)
           || super.drawSheetCell(ctx, sampleImage, sample.column, sample.row, x, y, width, height, flip, SPRITE_GRID.columns, SPRITE_GRID.rows);
-        // Q-M9-b (2026-12-05): Sanaa's smartgun sight, raised aboard, over her plainly drawn atlas head (not mid-crossfade or behind a door).
-        if (atlas) drawHubCrewSmartgunSightV188(ctx, npc, human, { enabled: this.crewSmartgunSightV188 !== false });
         const member = this.npcRoutineContextV62?.crew?.find(entry => entry.id === crewId);
         if (sampleImage?.complete && sampleImage.naturalWidth > 0) drawEcho9MarkingV110(ctx, npc, member?.appearanceV110);
         return result;

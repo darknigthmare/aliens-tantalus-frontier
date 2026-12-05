@@ -19,7 +19,7 @@ import { ADDED_DEPOT_COVER_PROPS_V188, ADDED_DEPOT_COVER_RULES_V188, ADDED_DEPOT
 import { CRAWLER_CASTE_V188, crawlerAmbientTotalV188 } from '../src/crawler-caste-v188.js';
 import { resolveMissionRegisterV188 } from '../src/mission-register-v188.js';
 import { resolveHumanAtlasGeometryV133 } from '../src/human-visual-contract-v133.js';
-import { HUB_CREW_SMARTGUN_SIGHT_V188, hubCrewSmartgunHeadV188, drawHubCrewSmartgunSightV188, squadCrewIdentityPainterV188, SQUAD_CREW_LIKENESS_V188 } from '../src/squad-crew-likeness-v188.js';
+import { HUB_CREW_SMARTGUN_SIGHT_V188, hubCrewSmartgunHeadV188, drawHubCrewSmartgunSightV188, drawHubCrewNpcWithSightV188, squadCrewIdentityPainterV188, SQUAD_CREW_LIKENESS_V188 } from '../src/squad-crew-likeness-v188.js';
 import { smartgunHeadSightGeometryV188, M56_HEAD_SIGHT_SLOT_V188 } from '../src/held-grip-styles-v188.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
@@ -288,10 +288,23 @@ test('Q-M9-b hub: drawn raised over Sanaa only; the switch off (or another membe
     assert.equal(drawHubCrewSmartgunSightV188(off.ctx, subject, atlasGeometry(1), options), false);
     assert.deepEqual(off.calls, []); assert.equal('headSightV188' in subject, false);
   }
-  // Wiring: the plain atlas draw of the deck pass and of the annex pass, the app flag from the squad-rig switch.
-  assert.match(read('src/hub-v52-runtime.js'), /const life = this\.drawNpcLifeV136\?\.\(ctx, sampleImage, npc, sample, human\), atlas = !life && drawHumanAtlasV133\(ctx, sampleImage, human\);[\s\S]{0,400}if \(atlas\) drawHubCrewSmartgunSightV188\(ctx, npc, human, \{ enabled: this\.crewSmartgunSightV188 !== false \}\);/);
-  assert.match(read('src/npc-life-v136.js'), /if \(!this\.drawNpcLifeV136\(ctx, image, npc, sample, geometry\) && drawHumanAtlasV133\(ctx, image, geometry\)\)\s*drawHubCrewSmartgunSightV188\(ctx, npc, geometry, \{ enabled: this\.crewSmartgunSightV188 !== false \}\);/);
-  assert.equal((read('src/app.js').match(/crewSmartgunSightV188 = (?:saveSystem\.data|sandbox)\.settings\?\.squadRigV188 !== false;/g) || []).length, 2);
+  // The hub step: the outermost hub layer (hub-asphodele-v188.js) wraps drawNpcLifeV136 for the deck and annex passes.
+  const image = { complete: true, naturalWidth: 1024, naturalHeight: 1024 }, geometry = atlasGeometry(1);
+  const step = (npc, settings, inherited = false) => { const r = recorder(); const hub = { npcRoutineContextV62: { save: { settings } } };
+    return { result: drawHubCrewNpcWithSightV188(hub, r.ctx, image, npc, geometry, () => inherited), calls: r.calls }; };
+  const sanaa = step({ crewId: SANAA }, {});
+  assert.equal(sanaa.result, true, 'the atlas cell is drawn here, then the sight');
+  assert.ok(sanaa.calls.findIndex(call => call[0] === 'drawImage') < sanaa.calls.findIndex(call => call[0] === 'arc'));
+  for (const [label, subject] of [['switch off', step({ crewId: SANAA }, { squadRigV188: false })], ['another member', step({ crewId: 'crew-01-mara-vega' }, {})],
+    ['inherited step drew (crossfade, clip)', step({ crewId: SANAA }, {}, true)]]) {
+    assert.deepEqual(subject.calls, [], label);
+  }
+  assert.equal(step({ crewId: SANAA }, { squadRigV188: false }).result, false);
+  assert.equal(step({ crewId: SANAA }, {}, true).result, true);
+  assert.match(read('src/hub-asphodele-v188.js'), /drawNpcLifeV136\(ctx, image, npc, sample, geometry\) \{\s*return drawHubCrewNpcWithSightV188\(this, ctx, image, npc, geometry, \(\) => super\.drawNpcLifeV136\?\.\(ctx, image, npc, sample, geometry\) \|\| false\);/);
+  // The two callers draw the atlas only when drawNpcLifeV136 returns false (unchanged files).
+  assert.match(read('src/hub-v52-runtime.js'), /this\.drawNpcLifeV136\?\.\(ctx, sampleImage, npc, sample, human\) \|\| drawHumanAtlasV133\(ctx, sampleImage, human\)/);
+  assert.match(read('src/npc-life-v136.js'), /this\.drawNpcLifeV136\(ctx, image, npc, sample, geometry\) \|\| drawHumanAtlasV133\(ctx, image, geometry\);/);
 });
 
 test('Q-M9-b missions: Sanaa’s sight stays lowered on the squad rig; the rig painter of before is unchanged; switch-off path untouched', () => {
