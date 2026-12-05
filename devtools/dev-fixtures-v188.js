@@ -12,7 +12,7 @@
 // The result is migrated (migrateSave) and checked with the save slot validator
 // (inspectSaveSlotV78). What is not simulated is declared in `injections` (no resource
 // rewards are paid for skipped missions; Act I evidence is recorded as found).
-import { createDefaultSave, migrateSave } from '../src/save.js';
+import { createDefaultSave, migrateSave, NEW_TIMELINE_WEAPON_ORDER_V188 } from '../src/save.js';
 import { inspectSaveSlotV78 } from '../src/save-profile-v78.js';
 import { CAMPAIGNS, WORLDS } from '../src/content.js';
 import { createPlayerOnboardingV84, advancePlayerOnboardingV84 } from '../src/player-onboarding-v84.js';
@@ -101,6 +101,7 @@ export function devNewTimelineSaveV188(options = {}) {
   save.openingExerciseV89 = createOpeningExerciseV89();
   save.portMeridienV90 = createPortMeridienV90();
   Object.assign(save.player, { name: onboarding.identity.name, callsign: onboarding.identity.callsign, operatorId: onboarding.identity.id, classId: 'marine' });
+  save.player.weaponIds = [...NEW_TIMELINE_WEAPON_ORDER_V188]; // as SaveSystem.newPlayerTimelineV84 (review 2026-12-05)
   Object.assign(save.hub, { deck: 0, roomId: 'cryo-bay', positionX: 4560, facing: -1, visited: ['cryo-bay'] });
   save.worldId = WORLDS[0].id; save.galaxy.shipWorldIdV116 = WORLDS[0].id;
   return save;

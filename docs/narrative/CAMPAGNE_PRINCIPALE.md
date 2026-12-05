@@ -560,7 +560,7 @@ Le poste de cryostase attend la confirmation ; DAVID-8R accueille la Relève Ech
 
 `hub-opening-exercise-v89.js` : échelle, pas de tir, cibles, rétablissement de la liaison prioritaire.
 
-**[EXISTANT] (V188, séquence `cin-p2`)** La liaison prioritaire, rétablie à la fin de l'exercice, laisse passer un paquet de messages de Port-Méridien vieux de plusieurs jours, d'un coup. Le dernier date de quatre heures. Mara Vega coupe l'exercice.
+**[EXISTANT] (V188, séquence `cin-p2`)** La liaison prioritaire, rétablie à la fin de l'exercice, laisse passer un paquet de messages de Port-Méridien vieux de plusieurs jours, d'un coup. Le dernier date de quatre heures. Mara Vega abrège l'exercice (revue du 2026-12-05 : « Velez, on abrège l'exercice. Echo-9, finissez vos cibles, puis le relais du réacteur : ce paquet doit passer en entier. », pour suivre les objectifs réellement joués ensuite).
 
 **Mise en scène en jeu [EXISTANT] (V188) · [PROPOSÉ]** — quand le signal prioritaire interrompt la qualification, une alerte ambre passe sur le pas de tir.
 
@@ -590,7 +590,9 @@ Salle de briefing. Mara Vega projette Cocyte et la station.
 
 Jouée une fois, entre CIN-02 et le débarquement (33 s). Le dropship d'Orlov descend sous la pluie ; la soute est éclairée en rouge et les hublots ruissellent.
 
-> **Maksim Orlov** — Turbulences jusqu'à deux mille mètres. Le port n'émet plus de balise : je pose à vue.
+> **Maksim Orlov** — Turbulences jusqu'à deux mille mètres. Le port n'émet plus de balise d'approche : je pose à vue.
+
+*Revue du 2026-12-05 : « balise d'approche » sépare l'aide à l'atterrissage, éteinte, de la balise automatique du port, qui annonce encore « aucun survivant » (P-3) ; le message de DAVID-8R au relais (P-2) dit désormais la même chose.*
 >
 > **Tamsin Velez** — Quand la rampe touche, Echo-9 sort en premier. Les vivants d'abord. Le matériel ensuite.
 

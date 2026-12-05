@@ -54,8 +54,8 @@ export const CINEMATICS_V188 = Object.freeze({
   'cin-p2': Object.freeze({ id: 'cin-p2', title: t('La liaison prioritaire', 'The priority link'), music: null, shots: Object.freeze([
     shot(9, 'message-burst', { caption: t('PORT-MÉRIDIEN · 37 MESSAGES EN RETARD · DERNIER : IL Y A 4 H', 'PORT-MÉRIDIEN · 37 DELAYED MESSAGES · LATEST: 4 H AGO') }),
     shot(7, 'dialogue', { scene: 'range', line: line('LT. MARA VEGA', 'crew-01-mara-vega',
-      'Velez, on coupe l’exercice. Echo-9, rendez l’arme au pas de tir et montez en salle de briefing.',
-      'Velez, we cut the exercise. Echo-9, return the weapon to the firing pad and get to the briefing room.') })
+      'Velez, on abrège l’exercice. Echo-9, finissez vos cibles, puis le relais du réacteur : ce paquet doit passer en entier.',
+      'Velez, we cut the drill short. Echo-9, finish your targets, then the reactor relay: I want that packet through in full.') })
   ]) }),
   'cin-02': Object.freeze({ id: 'cin-02', title: t('Le briefing', 'The briefing'), music: 'briefing', shots: Object.freeze([
     shot(13, 'dialogue', { scene: 'hologram', line: line('LT. MARA VEGA', 'crew-01-mara-vega',
@@ -75,8 +75,8 @@ export const CINEMATICS_V188 = Object.freeze({
   'cin-03': Object.freeze({ id: 'cin-03', title: t('Descente sur Port-Méridien', 'Descent to Port-Méridien'), music: 'mission', shots: Object.freeze([
     shot(8, 'dropship-rain', { caption: t('COCYTE · DESCENTE VERS PORT-MÉRIDIEN', 'COCYTE · DESCENT TO PORT-MÉRIDIEN'), camera: Object.freeze({ from: [1.02, 0, -18], to: [1.12, 0, 10] }) }),
     shot(8, 'dialogue', { scene: 'dropship', line: line('MAKSIM ORLOV', 'crew-08-maksim-orlov',
-      'Turbulences jusqu’à deux mille mètres. Le port n’émet plus de balise : je pose à vue.',
-      'Turbulence down to two thousand metres. The port has no beacon left: I’m landing visual.') }),
+      'Turbulences jusqu’à deux mille mètres. Le port n’émet plus de balise d’approche : je pose à vue.',
+      'Turbulence down to two thousand metres. The port has no approach beacon left: I’m landing visual.') }),
     shot(8, 'dialogue', { scene: 'dropship', line: line('TAMSIN VELEZ', 'crew-02-tamsin-velez',
       'Quand la rampe touche, Echo-9 sort en premier. Les vivants d’abord. Le matériel ensuite.',
       'When the ramp touches down, Echo-9 goes out first. The living first. The cargo after.') }),

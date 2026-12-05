@@ -215,6 +215,8 @@ export const RESEARCH_PROJECTS = Object.freeze([
 ]);
 
 const DEFAULT_WEAPONS = ['weapon-001-m41a-pulse-rifle', 'weapon-003-m4a3-service-pistol'];
+/** Review 2026-12-05: a new player timeline equips the M41A (last entry = equipped weapon). */
+export const NEW_TIMELINE_WEAPON_ORDER_V188 = Object.freeze(['weapon-003-m4a3-service-pistol', 'weapon-001-m41a-pulse-rifle']);
 const DEFAULT_EQUIPMENT = ['equipment-001-motion-tracker', 'equipment-006-medkit'];
 const DEFAULT_VEHICLES = ['vehicle-001-m577-armored-personnel-carrier'];
 const CARGO_BRUTAL_CAMPAIGN_ID_V67 = 'special-cargo-brutal';
@@ -2712,6 +2714,9 @@ export class SaveSystem {
     candidate.portMeridienV90 = createPortMeridienV90();
     candidate.needsPlayerCreationV84 = false;
     Object.assign(candidate.player, { name: checked.identity.name, callsign: checked.identity.callsign, operatorId: checked.identity.id, classId: 'marine' });
+    // Review 2026-12-05: the equipped weapon is the last of the loadout (operation brief, mission start,
+    // hub sight). A new Echo-9 leaves cryosleep with the M41A it qualifies on in hand, the M4A3 as sidearm.
+    candidate.player.weaponIds = [...NEW_TIMELINE_WEAPON_ORDER_V188];
     Object.assign(candidate.hub, { deck: 0, roomId: 'cryo-bay', positionX: 4560, facing: -1, visited: ['cryo-bay'] });
     candidate.scene = 'hub';
     return this.writeCandidateV78(candidate, target, { replace: true });

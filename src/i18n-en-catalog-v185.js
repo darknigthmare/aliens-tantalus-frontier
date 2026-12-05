@@ -8020,7 +8020,13 @@ export const EN_CATALOG_V185 = Object.freeze({
 "Le dropship s’est posé sur le plateau : la croûte a résonné sous les patins.": "The dropship set down on the plateau: the crust rang under the skids.",
 "Idris Kwan (radio) : « Vous êtes à l’arrière. Les disjoncteurs de ce côté : pont arrière, habitation, pont de contrôle. Puis le réacteur. »": "Idris Kwan (radio): \"You are aft. The breakers on this side: aft deck, habitation, control deck. Then the reactor.\"",
 "Kwan : « Un secteur en ligne. Les deux autres : l’habitation et le pont de contrôle, au-dessus de vous. »": "Kwan: \"One sector online. The other two: habitation and the control deck, above you.\"",
-"Kwan : « Trois secteurs en ligne. Le réacteur est au milieu de la station : allez-y. »": "Kwan: \"Three sectors online. The reactor is amidships: go.\""
+"Kwan : « Trois secteurs en ligne. Le réacteur est au milieu de la station : allez-y. »": "Kwan: \"Three sectors online. The reactor is amidships: go.\"",
+// Coherence review 2026-12-05 (prologue to Act II): player-facing texts corrected in the playthrough.
+"La colonie demande des secours. Sa balise automatique annonce pourtant qu’il n’y a plus personne. Echo-9 conserve les deux messages : cette contradiction devra être vérifiée sur place.": "The colony is asking for help. Yet its automatic beacon reports nobody left. Echo-9 keeps both messages: this contradiction will have to be checked on site.",
+"Présentation de la tenue Echo-9": "Echo-9 outfit",
+"Tenue Echo-9 · dotation de relève": "Echo-9 outfit · relief issue",
+"Dotation initiale : M41A, M4A3, détecteur de mouvements et kit médical.": "Starting kit: M41A, M4A3, motion tracker and medkit.",
+"FLEUVE DE LA DOULEUR": "RIVER OF PAIN"
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).

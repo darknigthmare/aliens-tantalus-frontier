@@ -49,6 +49,7 @@
     "qa:voyage:v188": "node scripts/qa-voyage-v188.mjs",
     "test:landing-sites:v188": "node --test scripts/verify-landing-sites-v188.mjs",
     "test:voyage-decisions:v188": "node --test scripts/verify-voyage-decisions-v188.mjs",
+    "test:coherence-prologue:v188": "node --test scripts/verify-coherence-prologue-review-v188.mjs",
     "qa:voyage-decisions:v188": "node scripts/qa-voyage-decisions-v188.mjs",
     "qa:confrontation:v188": "node scripts/qa-confrontation-v188.mjs",
     "qa:bioforge:v188": "node scripts/qa-bioforge-lab-v188.mjs",
