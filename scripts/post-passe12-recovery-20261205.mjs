@@ -67,3 +67,17 @@ recovery.push([TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205
+// BEGIN POST-PASSE-12 RECOVERY ALIEN_ISOLATION_DLC_SUCCESSORS_20261205
+import { ALIEN_ISOLATION_DLC_SUCCESSORS_20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([ALIEN_ISOLATION_DLC_SUCCESSORS_20261205, {
+  "package.json": {
+    "8e25f02828caf1959c24778c9c191b131f0d6a20d0dbc9754cc610430b41f64a": [[0, 28509], "    \"test:archives:atelier\": \"node --test scripts/verify-chatgpt-atelier-admission-20261205.mjs\"\n", [28986, 29095]]
+  },
+  "scripts/build.mjs": {
+    "696c02666b0948dad43c2bfded08fd026cbd5ed0d428ea7daf9c908559f61f99": [[0, 207], [281, 5379], [5423, 9437]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "bec2417e7a8ea5767b7db712afba2203d818cec2b42da2b90318b35a214d05a5": [[0, 774], [937, 77043], [77200, 92338], "      const recoveredAliens1986 = !built && aliens1986RecoveryFile(path);\n", [92450, 92714], "        assert.equal(bytes.length, recoveredAliens1986.bytes, 'Changed Aliens 1986 recovery size: ' + path);\n", [92816, 92915], "          'Changed Aliens 1986 recovery bytes: ' + path);\n", [92966, 95740], [95800, 99167]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY ALIEN_ISOLATION_DLC_SUCCESSORS_20261205

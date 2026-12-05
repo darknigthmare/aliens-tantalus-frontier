@@ -1282,6 +1282,9 @@ import { CHATGPT_ARCHIVE_ADMISSION_BASELINE_20261205, CHATGPT_ARCHIVE_ADMISSION_
 // BEGIN POST-PASSE-12 IMPORT TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205
 import { TANTALUS_ATELIER_ARCHIVE_BASELINE_20261205, TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205, reviewedTantalusAtelierArchive20261205 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205
+// BEGIN POST-PASSE-12 IMPORT ALIEN_ISOLATION_DLC_SUCCESSORS_20261205
+import { ALIEN_ISOLATION_DLC_BASELINE_20261205, ALIEN_ISOLATION_DLC_SUCCESSORS_20261205, reviewedAlienIsolationDlc20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT ALIEN_ISOLATION_DLC_SUCCESSORS_20261205
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3004,3 +3007,33 @@ test('post-passe-12 tail link TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205 admit
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205
+
+// BEGIN POST-PASSE-12 TEST ALIEN_ISOLATION_DLC_SUCCESSORS_20261205
+test('post-passe-12 tail link ALIEN_ISOLATION_DLC_SUCCESSORS_20261205 admits exactly its reviewed bytes', () => {
+  assert.equal(ALIEN_ISOLATION_DLC_BASELINE_20261205, '20469bef8b38e2fcfae1c17bf220c100c67e912e');
+  assert.deepEqual(Object.keys(ALIEN_ISOLATION_DLC_SUCCESSORS_20261205), ["package.json", "scripts/build.mjs", "scripts/verify-public-release-v86.mjs"]);
+  for (const [path, receipt] of Object.entries(ALIEN_ISOLATION_DLC_SUCCESSORS_20261205)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedAlienIsolationDlc20261205(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedAlienIsolationDlc20261205(path, digest), /Broken Alien\-Isolation\-DLC source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST ALIEN_ISOLATION_DLC_SUCCESSORS_20261205

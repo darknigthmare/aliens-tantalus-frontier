@@ -5,6 +5,7 @@ import { publicChatgptArchivePathAdmission20261202, verifyChatgptArchive20261202
 import { publicCovenantPathAdmissionV011 } from './public-covenant-admissions-v011.mjs';
 import { verifyCovenantBundleV011, verifyCovenantAssetsV011, covenantSourceMetadataPathV011,
   reviewedCovenantSourceMetadataV011 } from './build-covenant-v011.mjs';
+import { publicAlienIsolationDlcPathAdmission, alienIsolationRecoveryFile, verifyAlienIsolationDlcAdmissions } from './public-alien-isolation-dlc-admissions.mjs';
 import { avpPathAdmission, verifyAvpAdmission } from './dlc-admission-avp-2004.mjs';
 import { DEV_TOOLS_FILES_V188, isDevToolsPublicPathV188 } from './build-dev-tools-v188.mjs';
 import { publicAliens1986DlcPathAdmission, aliens1986RecoveryFile, verifyAliens1986DlcAdmissions } from './public-aliens1986-dlc-admissions.mjs';
@@ -1395,6 +1396,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (covenantAdmission !== null) return covenantAdmission;
   const fiorinaSpriteAdmission = publicFiorinaSpritePathAdmissionV115(path, { directory, built });
   if (fiorinaSpriteAdmission !== null) return fiorinaSpriteAdmission;
+  const isolationAdmission = publicAlienIsolationDlcPathAdmission(path, { directory, built });
+  if (isolationAdmission !== null) return isolationAdmission;
   const aliens1986Admission = publicAliens1986DlcPathAdmission(path, { directory, built });
   if (aliens1986Admission !== null) return aliens1986Admission;
   const avpAdmission = avpPathAdmission(path, { directory, built });
@@ -1597,14 +1600,14 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
         assert.equal(reviewedChatgptArchive20261202(path, bytes), true, 'Changed historical archive: ' + path);
         continue;
       }
-      const recoveredAliens1986 = !built && aliens1986RecoveryFile(path);
+      const recoveredAliens1986 = !built && (aliens1986RecoveryFile(path) || alienIsolationRecoveryFile(path));
       if (recoveredAliens1986) {
         // Original QA receipts retain historical machine paths. The independently
         // pinned inventory permits only these exact bytes, outside every build.
         const bytes = await readFile(join(directory, entry.name));
-        assert.equal(bytes.length, recoveredAliens1986.bytes, 'Changed Aliens 1986 recovery size: ' + path);
+        assert.equal(bytes.length, recoveredAliens1986.bytes, 'Changed recovered DLC size: ' + path);
         assert.equal(createHash('sha256').update(bytes).digest('hex'), recoveredAliens1986.sha256,
-          'Changed Aliens 1986 recovery bytes: ' + path);
+          'Changed recovered DLC bytes: ' + path);
         continue;
       }
       const recoveredEarth = !built && earthRecoveryFileV11(path);
@@ -1649,6 +1652,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   // fixtures. A complete source validation still requires the exact archives.
   await verifyProjectRecoveryArchive20261116(root, { built });
   await verifyAliens1986DlcAdmissions(root, { built });
+  await verifyAlienIsolationDlcAdmissions(root, { built });
   await verifyFiorinaSpriteAdmissionsV115(root);
   if (built) await verifyCovenantAssetsV011(root);
   else await verifyCovenantBundleV011(root);
