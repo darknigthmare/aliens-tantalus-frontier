@@ -7,6 +7,7 @@ import { verifyCovenantBundleV011, verifyCovenantAssetsV011, covenantSourceMetad
   reviewedCovenantSourceMetadataV011 } from './build-covenant-v011.mjs';
 import { publicAlienIsolationDlcPathAdmission, alienIsolationRecoveryFile, verifyAlienIsolationDlcAdmissions } from './public-alien-isolation-dlc-admissions.mjs';
 import { avpPathAdmission, verifyAvpAdmission } from './dlc-admission-avp-2004.mjs';
+import { horsDesOmbresPathAdmissionV010, verifyHorsDesOmbresV010 } from './hors-des-ombres-admission-v010.mjs';
 import { DEV_TOOLS_FILES_V188, isDevToolsPublicPathV188 } from './build-dev-tools-v188.mjs';
 import { publicAliens1986DlcPathAdmission, aliens1986RecoveryFile, verifyAliens1986DlcAdmissions } from './public-aliens1986-dlc-admissions.mjs';
 import { publicFiorinaSpritePathAdmissionV115, verifyFiorinaSpriteAdmissionsV115 } from './public-fiorina-sprite-admissions-v115.mjs';
@@ -1403,6 +1404,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   const avpAdmission = avpPathAdmission(path, { directory, built });
   if (avpAdmission !== null) return avpAdmission;
   if (FIORINA_INTEGRATION_SOURCE_ONLY_V114.has(path)) return !built;
+  const chronicleAdmission = horsDesOmbresPathAdmissionV010(path, { directory, built });
+  if (chronicleAdmission !== null) return chronicleAdmission;
   const recoveryAdmission = projectRecoveryPathAdmission20261116(path, { directory, built });
   if (recoveryAdmission !== null) return recoveryAdmission;
   if (typeof path !== 'string' || !path || path.includes('\\') || path.startsWith('/')) return false;
@@ -1661,6 +1664,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyEarthDlcV12(root, { built });
   await verifyAlienBlackoutRecovery20261125(root, { built });
   await verifyChatgptArchive20261202(root, { built });
+  await verifyHorsDesOmbresV010(root, { built });
   const { USER_REFERENCE_LIBRARY_V100 } = await import(pathToFileURL(join(resolve(root), 'src/user-reference-library-v100.js')).href);
   const registeredJpgs = USER_REFERENCE_LIBRARY_V100.map(entry => entry.path.replace(/^\//, '')).filter(path => path.endsWith('.jpg'));
   assert.deepEqual([...new Set(registeredJpgs)].sort(), [...USER_REFERENCE_JPG_PATHS_V100].sort(), 'Reference JPG allowlist differs from the runtime registry.');

@@ -13,7 +13,7 @@ const START_KEYS = new Set(['Enter', 'Space', 'NumpadEnter']);
 const MENU_KEYS = new Set([...START_KEYS, 'ArrowUp', 'ArrowDown', 'Home', 'End', 'Tab', 'Escape']);
 
 export class TitleScreenController {
-  constructor({ root, app, scene = null, getSave, getRecoveryStatus = () => null, onUnlock, onContinue, onNewTimeline, onForge, onOptions, onDlc, onAliens1986, onCovenant, onRiverOfPain, onAlienEarth }) {
+  constructor({ root, app, scene = null, getSave, getRecoveryStatus = () => null, onUnlock, onContinue, onNewTimeline, onForge, onOptions, onDlc, onAliens1986, onCovenant, onRiverOfPain, onAlienEarth, onHorsDesOmbres }) {
     if (!root || !app) throw new Error('Surface écran titre V61 absente.');
     this.root = root;
     this.app = app;
@@ -24,6 +24,7 @@ export class TitleScreenController {
     this.onContinue = onContinue;
     this.onNewTimeline = onNewTimeline;
     this.onForge = onForge;
+    this.onHorsDesOmbres = onHorsDesOmbres;
     this.onOptions = onOptions;
     this.onDlc = onDlc;
     this.onAliens1986 = onAliens1986;
@@ -49,6 +50,8 @@ export class TitleScreenController {
     this.aliens1986Button = root.querySelector('#title-aliens1986');
     this.alienEarthButton = root.querySelector('#title-alien-earth');
     this.covenantButton = root.querySelector('#title-covenant');
+    this.horsDesOmbresButton = root.querySelector('#title-hors-des-ombres');
+    if (this.horsDesOmbresButton) this.horsDesOmbresButton.hidden = typeof onHorsDesOmbres !== 'function';
     this.optionsButton = root.querySelector('#title-options');
     this.profileStatus = root.querySelector('#title-profile-status');
     this.liveStatus = root.querySelector('#title-live-status');
@@ -72,7 +75,8 @@ export class TitleScreenController {
     };
     for (const [button, action] of [[this.startButton, 'openMenu'], [this.continueButton, 'continueGame'],
       [this.optionsButton, 'openOptions'], [this.newButton, 'requestNewTimeline'], [this.dlcButton, 'openDlc'], [this.forgeButton, 'openForge'],
-      [this.riverOfPainButton, 'openRiverOfPain'], [this.alienEarthButton, 'openAlienEarth']]) {
+      [this.riverOfPainButton, 'openRiverOfPain'], [this.alienEarthButton, 'openAlienEarth'],
+      [this.horsDesOmbresButton, 'openHorsDesOmbres']]) {
       // Historical and embedded title fixtures can omit the optional extension entries.
       if (!button) continue;
       listen(button, 'click', (event) => {
@@ -118,7 +122,7 @@ export class TitleScreenController {
   }
 
   menuButtons() {
-    return [this.continueButton, this.newButton, this.dlcButton, this.riverOfPainButton, this.forgeButton, this.aliens1986Button, this.alienEarthButton, this.covenantButton, this.optionsButton]
+    return [this.continueButton, this.newButton, this.dlcButton, this.riverOfPainButton, this.forgeButton, this.aliens1986Button, this.alienEarthButton, this.covenantButton, this.horsDesOmbresButton, this.optionsButton]
       .filter((button) => button && !button.hidden && !button.disabled);
   }
 
@@ -234,6 +238,17 @@ export class TitleScreenController {
     this.cancelNewTimelineConfirmation();
     // Keep the title visible until its lazy-loaded gallery is ready.
     this.onDlc();
+  }
+
+  openHorsDesOmbres() {
+    if (this.root.hidden || this.state !== 'menu') return;
+    this.cancelNewTimelineConfirmation();
+    if (this.getRecoveryStatus()) {
+      this.liveStatus.textContent = 'Récupérez votre profil dans Système avant de quitter le Tantalus.';
+      return;
+    }
+    // The host callback keeps this menu open when saving is refused or fails.
+    this.onHorsDesOmbres?.();
   }
 
   openForge() {

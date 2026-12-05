@@ -97,3 +97,6 @@ archives/project-recovery-20261116/** -text
 # Recovered DLC source and original archives keep their published byte hashes.
 dlc/fleuve-de-la-douleur/** -text
 archives/river-of-pain/*.zip binary
+
+# Original Hors des ombres delivery and signed receipts retain exact bytes.
+archives/dlc-hors-des-ombres-v010/** -text

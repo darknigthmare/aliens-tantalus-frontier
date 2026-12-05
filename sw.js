@@ -2,6 +2,14 @@
 const CACHE = 'atf-v143-bibles-continuation-pass7-20261203';
 const SHELL = Object.freeze([
   '/src/dlc-menu.js',
+  '/src/hors-des-ombres-launch-v010.js',
+  '/dlc/alien-hors-des-ombres/index.html',
+  '/src/oth-v1/oth-data.js',
+  '/src/oth-v1/oth-engine.js',
+  '/src/oth-v1/oth-render.js',
+  '/src/oth-v1/oth-ui.js',
+  '/src/oth-v1/oth-ui.css',
+  '/src/oth-v1/oth-bridge.js',
   '/src/xeno-trials-visual-assets-v205.js',
   '/src/xeno-trials-priority-air-data-v204.js',
   '/src/xeno-trials-priority-ground-data-v204.js',

@@ -81,3 +81,32 @@ recovery.push([ALIEN_ISOLATION_DLC_SUCCESSORS_20261205, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY ALIEN_ISOLATION_DLC_SUCCESSORS_20261205
+// BEGIN POST-PASSE-12 RECOVERY HORS_DES_OMBRES_DLC_SUCCESSORS_20261205
+import { HORS_DES_OMBRES_DLC_SUCCESSORS_20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([HORS_DES_OMBRES_DLC_SUCCESSORS_20261205, {
+  ".gitattributes": {
+    "ce0bbf6a5278550f6d06d56612e6058251c8ba4db9ee4562b489406f95aafcb6": [[0, 5496]]
+  },
+  "index.html": {
+    "6ca227e3f9865e83d6f40ee4fdb27050d2cee2849f1f4ee7a225c98f43b0f4c2": [[0, 5099], [5188, 45094], [45214, 45230]]
+  },
+  "package.json": {
+    "b4700001e35fd8a812fab7c0df98862d6a8adf23aea3926579a5f1a060e9d75d": [[0, 28907], "    \"qa:dlc:isolation\": \"python3 -B scripts/qa-alien-isolation-integration.py\"\n", [29339, 29448]]
+  },
+  "scripts/build.mjs": {
+    "0762f2512d7cf099e8986e241904bc0e1a435196c028ffcb6f9c1ed63a31dc1f": [[0, 438], [523, 5508], [5718, 9732]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "726b4400e051343a69de0cd7eb667cf56d6e74e50ed6ddc3fdefb0528e5ab48b": [[0, 1022], [1134, 77656], [77807, 96465], [96515, 99480]]
+  },
+  "src/app.js": {
+    "f4e381e6824261b4ea48a373418d50d38a55c7b37af782d4f95e084d77d0c4b0": [[104, 70616], [70666, 70769], [70893, 278684], [278949, 421268]]
+  },
+  "src/title-screen-v61.js": {
+    "6be7623e46b291d0420a8dcd49860d4d5dbaa4f8ec4ca265ca8b18a4925edf57": [[0, 661], "  constructor({ root, app, scene = null, getSave, getRecoveryStatus = () => null, onUnlock, onContinue, onNewTimeline, onForge, onOptions, onDlc, onAliens1986, onCovenant, onRiverOfPain, onAlienEarth }) {\n", [883, 1234], [1278, 2362], [2546, 3870], "      [this.riverOfPainButton, 'openRiverOfPain'], [this.alienEarthButton, 'openAlienEarth']]) {\n", [4022, 5664], "    return [this.continueButton, this.newButton, this.dlcButton, this.riverOfPainButton, this.forgeButton, this.aliens1986Button, this.alienEarthButton, this.covenantButton, this.optionsButton]\n", [5884, 10994], [11397, 19041]]
+  },
+  "sw.js": {
+    "64ff4f2697d56c53a9927f1bc5d4c5a904e29080108d52460207508707cb143e": [[0, 204], [465, 52545]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY HORS_DES_OMBRES_DLC_SUCCESSORS_20261205
