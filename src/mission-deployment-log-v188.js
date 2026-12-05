@@ -12,7 +12,8 @@ export const JERI_SOLO_BRIEFING_V188 = 'Infiltration solo · Jeri entre seul dan
 export function missionDeploymentLogV188(engine, allies) {
   const count = Math.max(0, Number(allies) || 0);
   // Owner decision (2026-11-15): the chapter is solo; no AI squad is deployed.
-  if (engine?.isHiveMissionV131?.() && engine.hiveV131?.operationId === 'jeri-false-son') return 'JERI EN INFILTRATION SOLO · aucun marine IA déployé';
-  // P2 text pass (2026-11-15): the line no longer prints the sprite-sheet count.
-  return count === 0 ? 'ESCOUADE DÉPLOYÉE · aucun allié IA physique' : count === 1 ? 'ESCOUADE DÉPLOYÉE · 1 allié IA physique' : `ESCOUADE DÉPLOYÉE · ${count} alliés IA physiques`;
+  if (engine?.isHiveMissionV131?.() && engine.hiveV131?.operationId === 'jeri-false-son') return 'JERI EN INFILTRATION SOLO · aucun marine en appui';
+  // P2 text pass (2026-11-15): the line no longer prints the sprite-sheet count. RM-5 (owner decision 2026-12-05): the
+  // log speaks as the squad net (« marines en appui »), not as the engine (« alliés IA physiques »).
+  return count === 0 ? 'ESCOUADE DÉPLOYÉE · aucun marine en appui' : count === 1 ? 'ESCOUADE DÉPLOYÉE · 1 marine en appui' : `ESCOUADE DÉPLOYÉE · ${count} marines en appui`;
 }

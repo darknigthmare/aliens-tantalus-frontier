@@ -5,7 +5,7 @@
 // The rules live in `voyage-v188.js` and `star-chart-v188.js`; the pictures in `star-map-view-v188.js`.
 // The application passes its own services (`deps`): this module never touches the save storage itself.
 import { CHART_SECTORS_V188, CHART_LANDMARKS_V188, CLOSED_ZONES_V188, worldChartPositionV188, worldSystemV188, chartSystemV188, routeSummaryV188,
-  landmarkCardV188, systemBodiesV188, isWorldOffChartV188, chartSectorV188, TANTALUS_SPEED_SOURCE_V188 } from './star-chart-v188.js';
+  landmarkCardV188, landmarkLogV188, systemBodiesV188, isWorldOffChartV188, chartSectorV188, TANTALUS_SPEED_SOURCE_V188 } from './star-chart-v188.js';
 import { createChartViewV188, fitChartViewV188, sectorChartViewV188, chartToScreenV188, zoomChartViewV188, chartZoomBandV188, bodyOffsetV188, drawStarChartV188,
   drawSystemViewV188, drawOrbitViewV188, drawTitleOrbitV188, drawTitleDiscV188, bindChartInputV188, CHART_ZOOM_LIMITS_V188, VOYAGE_ART_SLOTS_V188 } from './star-map-view-v188.js';
 import { getJumpReadinessV115, getShipWorldIdV116 } from './galaxy-jump-v115.js';
@@ -71,6 +71,7 @@ export function createVoyageUiV188(deps) {
     drawStarChartV188(ctx, W, H, chartModel());
     map.dataset.zoomV188 = chartZoomBandV188(ensureView().scale);
   }
+  const LANDMARK_ON_WORLD_LY_V188 = 4; // [PROPOSÉ] distance under which a landmark pin is read as « on » a charted world
   function placeNodes() {
     const map = byId('star-map'); if (!map) return;
     const { W, H } = mapSize(), current = ensureView();
@@ -87,6 +88,13 @@ export function createVoyageUiV188(deps) {
     const marks = CHART_LANDMARKS_V188.map(mark => `<button type="button" class="landmark-node-v188" data-landmark-v188="${mark.id}" title="${escapeHtml(mark.name)} · ${labels.archive}" aria-label="${escapeHtml(mark.name)} · ${labels.archive}"><span>${escapeHtml(mark.name)}</span></button>`).join('');
     map.insertAdjacentHTML('afterbegin', `<canvas class="star-chart-canvas-v188" data-star-chart-v188 data-art-slot-v188="${VOYAGE_ART_SLOTS_V188.chart}" aria-hidden="true"></canvas>`);
     map.insertAdjacentHTML('beforeend', `${marks}<div class="chart-controls-v188" role="group" aria-label="${en() ? 'Chart view' : 'Vue de la carte'}"><button type="button" class="button compact" data-chart-zoom-v188="in" aria-label="${labels.zoomIn}">+</button><button type="button" class="button compact" data-chart-zoom-v188="out" aria-label="${labels.zoomOut}">−</button><button type="button" class="button compact" data-chart-zoom-v188="fit">${labels.fit}</button><button type="button" class="button compact" data-chart-zoom-v188="sector">${labels.sector}</button></div><p class="chart-help-v188">${labels.help}</p>`);
+    // RM-6 (owner decision 2026-12-05): a landmark that sits on a charted world (LV-426 · Acheron on « Acheron / LV-426 »)
+    // keeps its pin but shows its caption only on hover or focus, so the two labels no longer pile up around Zeta.
+    const charted = [...map.querySelectorAll('.world-node[data-world-id]')].map(node => worldChartPositionV188(node.dataset.worldId)).filter(Boolean);
+    for (const node of map.querySelectorAll('.landmark-node-v188[data-landmark-v188]')) {
+      const mark = CHART_LANDMARKS_V188.find(entry => entry.id === node.dataset.landmarkV188);
+      if (mark && charted.some(at => Math.hypot(at.x - mark.x, at.y - mark.y) < LANDMARK_ON_WORLD_LY_V188)) node.dataset.landmarkOnWorldV188 = 'true';
+    }
     // Phones hide the pins with the chart canvas: the same archive cards stay one tap away in a strip under the map.
     map.parentElement?.querySelector?.('[data-chart-archives-v188]')?.remove();
     map.insertAdjacentHTML('afterend', `<nav class="chart-archives-v188" data-chart-archives-v188 aria-label="${en() ? 'Franchise landmarks: archive cards, not visitable' : 'Repères de la franchise : fiches d’archive, non visitables'}"><p class="eyebrow">${en() ? 'LANDMARKS · ARCHIVES' : 'REPÈRES · ARCHIVES'}</p>${CHART_LANDMARKS_V188.map(mark => `<button type="button" class="button compact" data-landmark-v188="${mark.id}" aria-label="${escapeHtml(mark.name)} · ${labels.archive}">${escapeHtml(mark.name)}</button>`).join('')}</nav>`);
@@ -399,10 +407,12 @@ export function createVoyageUiV188(deps) {
       } });
   }
   function openLandmark(id) {
-    const card = landmarkCardV188(id, lang());
+    // RM-5 (owner decision 2026-12-05): the player reads the navigation log; the fidelity card (landmarkCardV188) stays
+    // the documentation record and never reaches this dialog.
+    const card = landmarkLogV188(id, lang());
     if (!card) return null;
     return openDialog({ slot: null, title: `${en() ? 'ARCHIVE' : 'ARCHIVE'} · ${card.title}`, dismissLabel: en() ? 'CLOSE' : 'FERMER', options: [],
-      text: [card.labels.visit, `${card.labels.documented} — ${card.documented}`, `${card.labels.adapted} — ${card.adapted}`, `${card.labels.toDefine} — ${card.toDefine}`, `${card.labels.source} — ${card.source}`, card.position].join('\n') });
+      text: [card.status, card.log].join('\n') });
   }
   /** Clicks of the galaxy view. Returns true when the click was one of this module's. */
   function handleClick(target) {

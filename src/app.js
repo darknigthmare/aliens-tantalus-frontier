@@ -89,9 +89,9 @@ import { setDialogueSpeakerPortraitV168 } from './npc-dialogue-portraits-v168.js
 import { selectPremiumDossierV119 } from './premium-personnel-v119.js';
 import { getAllCostumesV119, getCostumeV119 } from './franchise-costumes-v119.js';
 import { CostumeArchivesUiV119 } from './costume-ui-v119.js';
-import { getJumpReadinessV115, confirmJumpV115, cancelJumpV116, getJumpProgressV116, isJumpChargingV116, getShipWorldIdV116 } from './galaxy-jump-v115.js';
+import { getJumpReadinessV115, confirmJumpV115, cancelJumpV116, getJumpProgressV116, isJumpChargingV116, getShipWorldIdV116, rebaseJumpClockV188 } from './galaxy-jump-v115.js';
 import { setEcho9MarkingV110 } from './echo9-personnel-v110.js';
-import { isLocalDeveloperEnvironmentV119, isDeveloperShortcutV110, resolvePlayerViewV110, getCommandMissionsV110, commandMetricsV110 } from './player-surfaces-v110.js';
+import { isLocalDeveloperEnvironmentV119, isDeveloperShortcutV110, resolvePlayerViewV110, getCommandMissionsV110, commandMetricsV110, playerEquipmentNameV188 } from './player-surfaces-v110.js';
 import { getShipAnimalHabitatsV87, getShipAnimalRoomInteractionV87, installShipAnimalHabitatV87 } from './ship-animal-habitat-v87.js';
 import { isShipAnimalEnclosureAtlasReadyV87 } from './ship-animal-enclosure-art-v87.js';
 import { isShipAnimalTerrariumAtlasReadyV87 } from './ship-animal-terrarium-art-v87.js';
@@ -202,6 +202,7 @@ import { TitleSceneControllerV79 } from './title-scene-v79.js';
 import { getTitleSceneShipOptionsV87, sanitizeTitleScenePresentationV79 } from './title-scene-catalog-v79.js';
 import { getExcelWeaponBridgeV63 } from './excel-content-bridge-v63.js';
 import { renderWeaponFidelityDossiersV170 } from './weapon-fidelity-ledger-v170.js';
+import { armoryListsWeaponV188, armorySellsWeaponV188, YAUTJA_ARMORY_LOCK_V188 } from './armory-yautja-gate-v188.js';
 import { renderArmoryResupplyV174, purchaseArmoryResupplyV174 } from './armory-resupply-v174.js';
 import { ForgeSaveSystemV62 } from './forge-save-v62.js';
 import { CatalogWorkbenchV62 } from './catalog-ui-v62.js';
@@ -1663,7 +1664,8 @@ function renderClock() {
   const minutes = Math.floor((hour % 1) * 60);
   // Day prefix follows the language (title screen: "J01" / "D01").
   byId('clock').textContent = `${currentLanguageV185() === 'en' ? 'D' : 'J'}${String(day).padStart(2, '0')} ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
-  byId('save-state').textContent = `Profil ${saveSystem.profile} · ${RELEASE.version} · ${number(saveSystem.data.statistics.campaigns)} opérations · ${cloudUiV119?.sync ? (cloudUiV119.sync.state(saveSystem.profile) === 'local' ? 'LOCAL' : cloudUiV119.sync.state(saveSystem.profile) === 'synced' ? 'SYNC OK' : cloudUiV119.sync.state(saveSystem.profile) === 'offline' ? 'HORS LIGNE' : cloudUiV119.sync.state(saveSystem.profile) === 'conflict' ? 'CONFLIT' : 'CLOUD À VÉRIFIER') : 'LOCAL'}`;
+  // IF-12 (owner decision 2026-12-05): no version number on the player screen (it stays in build-info and the dev tools).
+  byId('save-state').textContent = `Profil ${saveSystem.profile} · ${number(saveSystem.data.statistics.campaigns)} opérations · ${cloudUiV119?.sync ? (cloudUiV119.sync.state(saveSystem.profile) === 'local' ? 'LOCAL' : cloudUiV119.sync.state(saveSystem.profile) === 'synced' ? 'SYNC OK' : cloudUiV119.sync.state(saveSystem.profile) === 'offline' ? 'HORS LIGNE' : cloudUiV119.sync.state(saveSystem.profile) === 'conflict' ? 'CONFLIT' : 'CLOUD À VÉRIFIER') : 'LOCAL'}`;
 }
 
 function renderCommand() {
@@ -2691,12 +2693,23 @@ function renderGalaxy() {
   const map = byId('star-map');
   map.style.setProperty('--cell-columns', phoneGrid.columns);
   map.style.setProperty('--cell-rows', phoneGrid.rows);
+  // RM-6 (owner decision 2026-12-05): one label per place. The variants of a place (« — Basin », « — Foundry »…) orbit
+  // the same star; only one of them carries the base name (the Tantalus's orbit, then the selection, then an open
+  // route, then the first), which also clears the pile-up around Zeta II Reticuli. The full name stays on the button.
+  const chartLabelOwnerV188 = new Map();
+  const shipWorldV188 = getShipWorldIdV116(saveSystem.data);
+  const labelRankV188 = world => world.id === shipWorldV188 ? 0 : world.id === activeWorld.id ? 1 : saveSystem.data.galaxy.unlockedWorldIds.includes(world.id) ? 2 : 3;
+  for (const world of worlds) {
+    const base = chartPlaceNameV188(world.name), held = chartLabelOwnerV188.get(base);
+    if (!held || labelRankV188(world) < labelRankV188(held)) chartLabelOwnerV188.set(base, world);
+  }
   map.innerHTML = worlds.map((world) => {
     const point = voyageUiV188.nodePlacement(world);
+    const labelledV188 = chartLabelOwnerV188.get(chartPlaceNameV188(world.name)) === world;
     const cell = phoneGrid.cells.get(world.id) || { col: 0, row: 0 };
     const unlocked = saveSystem.data.galaxy.unlockedWorldIds.includes(world.id);
     const inOrbit = world.id === getShipWorldIdV116(saveSystem.data);
-    return `<button class="world-node ${world.id === activeWorld.id ? 'active' : ''} ${unlocked ? '' : 'locked'} ${inOrbit ? 'in-orbit' : ''}" data-world-id="${world.id}" aria-controls="world-detail" aria-current="${inOrbit ? 'location' : 'false'}" title="${inOrbit ? 'Tantalus en orbite' : 'Sélectionner une destination'}" style="left:${point.left}%;top:${point.top}%;--cell-col:${cell.col};--cell-row:${cell.row}"><span class="world-node-code-v188" aria-hidden="true">${escapeHtml(worldShortCodeV188(world.name))}</span><span class="world-node-name-v188">${escapeHtml(world.name)}${inOrbit ? ' · TANTALUS' : ''}</span></button>`;
+    return `<button class="world-node ${world.id === activeWorld.id ? 'active' : ''} ${unlocked ? '' : 'locked'} ${inOrbit ? 'in-orbit' : ''}" data-world-id="${world.id}" aria-controls="world-detail" aria-current="${inOrbit ? 'location' : 'false'}" aria-label="${escapeHtml(world.name)}${inOrbit ? ' · TANTALUS' : ''}" title="${inOrbit ? 'Tantalus en orbite' : 'Sélectionner une destination'}" style="left:${point.left}%;top:${point.top}%;--cell-col:${cell.col};--cell-row:${cell.row}"><span class="world-node-code-v188" aria-hidden="true">${escapeHtml(worldShortCodeV188(world.name))}</span><span class="world-node-name-v188" data-world-full-name-v188="${escapeHtml(world.name)}"${labelledV188 ? '' : ' hidden'}>${escapeHtml(chartPlaceNameV188(world.name))}${inOrbit ? ' · TANTALUS' : ''}</span></button>`;
   }).join('');
   voyageUiV188.decorateMap(map);
   renderWorldDetail(activeWorld);
@@ -2758,8 +2771,17 @@ function renderGalaxyJumpV116() {
 // One scheduler reads the current profile, never an old captured save. The
 // durable deadline survives reloads; the transactional wrapper rolls back a
 // failed storage write and manual retry prevents a repeated error/toast loop.
+// RM-6 (owner decision 2026-12-05): the chart labels a place by its base name (« Fiorina 161 », not
+// « Fiorina 161 — Basin »); the detail panel keeps the full record name.
+function chartPlaceNameV188(name) { return String(name || '').split(/\s+—\s+/)[0]; }
+
 function tickGalaxyJumpV116() {
   if (standaloneContext || saveSystem.recoveryNeeded || creatorOwnerV84 || saveSystem.data.needsPlayerCreationV84) return;
+  // RM-6 (owner decision 2026-12-05): a charge stored ahead of this clock restarts its 8 s here instead of counting
+  // down for years; the route is kept and no fuel moves (it is charged on arrival only).
+  if (rebaseJumpClockV188(saveSystem.data, WORLDS)) {
+    try { saveSystem.commit(); } catch (error) { console.error('Recalage du compte à rebours non enregistré.', error); }
+  }
   const state = getJumpProgressV116(saveSystem.data, WORLDS);
   if (state?.phase !== 'charging') return;
   if (failedJumpOwnerV116 && ownsTimelineV84(failedJumpOwnerV116)) return;
@@ -2932,7 +2954,7 @@ function renderOperationPlan() {
   const crewNames = preparationCrewV188.deployed.map((id) => resolveCrewDefinitionV85(saveSystem.data.crew.find(member => member.id === id) || { id }, CREW)?.name || id);
   const unavailableCrewRowsV188 = preparationCrewV188.unavailable.map((entry) => `<span>INDISPONIBLE</span><b class="crew-unavailable-v188" data-crew-unavailable-v188="${escapeHtml(entry.id)}">${escapeHtml(entry.status.fr)}</b><span>MOTIF</span><b class="crew-unavailable-reason-v188">${escapeHtml(entry.reason.fr)}</b>`).join('');
   const weapon = WEAPONS.find((entry) => entry.id === saveSystem.data.player.weaponIds.at(-1));
-  const equipment = saveSystem.data.player.equipmentIds.map((id) => EQUIPMENT.find((entry) => entry.id === id)?.name || id);
+  const equipment = saveSystem.data.player.equipmentIds.map((id) => playerEquipmentNameV188(EQUIPMENT.find((entry) => entry.id === id)?.name || id, currentLanguageV185()));
   const specialOperation = getSpecialOperationByCampaignIdV67(campaign.id);
   const arbiterMissionV190 = getArbiterMissionV190(campaign.id);
   const soloOperationV121 = isSoloSpecialOperationV131(campaign.id) || Boolean(arbiterMissionV190);
@@ -3116,6 +3138,9 @@ function procurementActionsV62(record) {
       dataset: { deploymentStatus: vehicleGate.status }
     }];
   }
+  // RM-4 (owner decision 2026-12-05): the Yautja weapons leave the main armoury; an owned one stays equippable.
+  if (!owned && kind === 'weapon' && !armorySellsWeaponV188(item)) return [{ id: 'yautja-locked', label: YAUTJA_ARMORY_LOCK_V188.label, disabled: true,
+    title: YAUTJA_ARMORY_LOCK_V188.title, className: 'is-blocked', variant: 'danger', dataset: {} }];
   if (!owned) {
     const quote = getProcurementQuote(saveSystem.data, kind, item);
     return [{
@@ -3310,6 +3335,8 @@ function renderArmory() {
   byId('armory-count-v121').textContent = `${coverage.geometricFamilies} MODÈLES D’ARMES // ${coverage.finishVariants} FINITIONS // ${CATALOG_COUNTS_V62.equipment} ÉQUIPEMENTS`;
   filter.hidden = catalog !== 'weapons';
   armoryCatalogV62.setPredicate(record => {
+    // RM-4 (2026-12-05): a Yautja weapon is listed only when already owned (save compatibility).
+    if (catalog === 'weapons' && !armoryListsWeaponV188(WEAPONS.find(entry => entry.id === record.id), saveSystem.data)) return false;
     if (catalog !== 'weapons' || filter.value === 'all') return true;
     const reference = resolveWeaponReferenceCoverageV121(record.id);
     if (filter.value === 'models') return reference && !reference.isFinishVariant;
@@ -3355,9 +3382,11 @@ function renderArmory() {
     byId('armory-catalog-v62').insertAdjacentElement('afterend', mount);
     sourcePanel = mount;
   }
+  // RM-5 (2026-12-05): the weapon fidelity ledger (sources, plaque status) is developer evidence, not an armoury panel.
   const wasOpen = sourcePanel.querySelector('details')?.open === true;
-  sourcePanel.innerHTML = renderWeaponFidelityDossiersV170();
-  if (wasOpen) sourcePanel.querySelector('details').open = true;
+  sourcePanel.innerHTML = developerModeV110 ? renderWeaponFidelityDossiersV170() : '';
+  sourcePanel.hidden = !developerModeV110;
+  if (wasOpen && developerModeV110) sourcePanel.querySelector('details').open = true;
   renderPlayerAppearanceV126();
 }
 
@@ -4806,7 +4835,8 @@ function handleGameEvent(event) {
   const levelLogLineV188 = missionLevelLogLineV188(event, { collectables: NARRATIVE_COLLECTABLES_V68, routes: QZ17_ROUTE_CONSEQUENCES_V68 });
   if (levelLogLineV188) log.textContent = levelLogLineV188;
   if (event.type === 'squad-ready') {
-    log.textContent = `ESCOUADE DÉPLOYÉE · ${event.members?.length || 0} alliés IA physiques · ${event.animationSheets || 0} plaques animées`;
+    // RM-5 (2026-12-05): the mission log speaks as the squad's net, not as the engine (no « IA », no sprite sheets).
+    log.textContent = missionDeploymentLogV188(engine, event.members?.length || 0);
   }
   if (event.type === 'squad-action') {
     if (Number(log.dataset.captionUntil || 0) > Date.now()) return;
@@ -5841,7 +5871,9 @@ function bindDelegatedActions() {
     if (target.dataset.procureId) {
       const kind = target.dataset.procureKind;
       const source = kind === 'weapon' ? WEAPONS : kind === 'equipment' ? EQUIPMENT : VEHICLES;
-      runTimedMutation(() => procureCatalogItem(saveSystem.data, kind, source.find((item) => item.id === target.dataset.procureId)), 'Matériel acquis et persisté.');
+      const procured = source.find((item) => item.id === target.dataset.procureId);
+      if (kind === 'weapon' && !armorySellsWeaponV188(procured)) toast(YAUTJA_ARMORY_LOCK_V188.title); // RM-4
+      else runTimedMutation(() => procureCatalogItem(saveSystem.data, kind, procured), 'Matériel acquis et persisté.');
     }
     if (target.dataset.equipId) runTimedMutation(() => equipCatalogItem(saveSystem.data, target.dataset.equipKind, target.dataset.equipId), 'Dotation active modifiée.');
     if (target.dataset.selectVehicle) runTimedMutation(() => selectStrategicVehicle(saveSystem.data, target.dataset.selectVehicle), 'Véhicule affecté à l’opération.');

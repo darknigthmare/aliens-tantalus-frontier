@@ -39,7 +39,7 @@ export function openContentSceneDialogV188({ document = globalThis.document, loa
     heading.textContent = nextTitle; paragraph.textContent = nextText;
     feedback.hidden = !note; feedback.textContent = note || '';
     if (nextSlot) {
-      canvas.hidden = false;
+      canvas.hidden = false; canvas.style.display = 'block';
       const ctx = canvas.getContext?.('2d'), selectedLoader = loaderOf(loader, nextSlot);
       dialog.dataset.contentSceneV188 = nextSlot;
       const drawPicture = () => {
@@ -51,7 +51,9 @@ export function openContentSceneDialogV188({ document = globalThis.document, loa
       releasePicture = selectedLoader.subscribe?.(nextSlot, drawPicture) || (() => {});
       selectedLoader.preload?.([nextSlot]);
       drawPicture();
-    } else canvas.hidden = true;
+    // RM-5 (owner decision 2026-12-05): no picture, no empty frame. The inline `display: block` used to override the
+    // `hidden` attribute, leaving a blank 640×280 area above archive cards.
+    } else { canvas.hidden = true; canvas.style.display = 'none'; }
     footer.replaceChildren();
     for (const entry of nextOptions) {
       const button = Object.assign(document.createElement('button'), { type: 'button', className: 'button', textContent: entry.label });

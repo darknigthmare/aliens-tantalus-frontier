@@ -83,7 +83,7 @@ test('Jeri (hive): solo operation, no AI squad deployed even with a four-marine 
   const jeri = await hive('special-jeri-v131');
   assert.equal(jeri.engine.activeSquadActors().length, 0, 'Jeri infiltrates alone');
   assert.equal(jeri.engine.squadTelemetry.configured, 0);
-  assert.equal(missionDeploymentLogV188(jeri.engine, 0), 'JERI EN INFILTRATION SOLO · aucun marine IA déployé');
+  assert.equal(missionDeploymentLogV188(jeri.engine, 0), 'JERI EN INFILTRATION SOLO · aucun marine en appui');
   const atax = await hive('special-atax-v131');
   assert.ok(atax.engine.activeSquadActors().length > 0, 'A.T.A.X.-Q keeps the selected squad');
 });
@@ -386,9 +386,10 @@ test('English leftovers: waves, leaving the P-5000, the generic squad line witho
   assert.equal(en('ZONE 12s · VAGUES 2/2'), 'ZONE 12s · WAVES 2/2');
   assert.equal(en('V  QUITTER P-5000'), 'V  LEAVE P-5000');
   const { engine } = await launch('pair-001-mire', { keepEnemies: false });
-  for (const [count, fr, english] of [[0, 'ESCOUADE DÉPLOYÉE · aucun allié IA physique', 'SQUAD DEPLOYED · no physical AI ally'],
-    [1, 'ESCOUADE DÉPLOYÉE · 1 allié IA physique', 'SQUAD DEPLOYED · 1 physical AI ally'],
-    [3, 'ESCOUADE DÉPLOYÉE · 3 alliés IA physiques', 'SQUAD DEPLOYED · 3 physical AI allies']]) {
+  // RM-5 (owner decision 2026-12-05): the line speaks as the squad net (no « IA »).
+  for (const [count, fr, english] of [[0, 'ESCOUADE DÉPLOYÉE · aucun marine en appui', 'SQUAD DEPLOYED · no marine in support'],
+    [1, 'ESCOUADE DÉPLOYÉE · 1 marine en appui', 'SQUAD DEPLOYED · 1 marine in support'],
+    [3, 'ESCOUADE DÉPLOYÉE · 3 marines en appui', 'SQUAD DEPLOYED · 3 marines in support']]) {
     const line = missionDeploymentLogV188(engine, count);
     assert.equal(line, fr); assert.doesNotMatch(line, /plaques/); assert.equal(en(line), english);
   }

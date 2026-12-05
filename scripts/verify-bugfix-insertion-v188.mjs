@@ -112,12 +112,12 @@ test('Jeri (hive): solo, no AI squad, and the mission log says so (FR/EN)', asyn
   const allies = engine.activeSquadActors();
   assert.equal(allies.length, 0, 'Jeri infiltrates alone');
   const line = missionDeploymentLogV188(engine, allies.length);
-  assert.equal(line, 'JERI EN INFILTRATION SOLO · aucun marine IA déployé');
+  assert.equal(line, 'JERI EN INFILTRATION SOLO · aucun marine en appui'); // RM-5 (2026-12-05)
   assert.doesNotMatch(line, /ESCOUADE DÉPLOYÉE|plaques/);
   assert.ok(EN_CATALOG_V185[line]);
   // Other missions keep their line; the app writes the line through this function.
   const generic = await launch('pair-001-mire');
-  assert.match(missionDeploymentLogV188(generic.engine, 2), /^ESCOUADE DÉPLOYÉE · 2 alliés IA physiques/);
+  assert.match(missionDeploymentLogV188(generic.engine, 2), /^ESCOUADE DÉPLOYÉE · 2 marines en appui/); // RM-5 (2026-12-05)
   assert.match(readFileSync(new URL('../src/app.js', import.meta.url), 'utf8'), /textContent = missionDeploymentLogV188\(engine, activeAlliesV85\.length\)/);
 });
 

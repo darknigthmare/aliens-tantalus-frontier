@@ -134,6 +134,6 @@ test('north quay: wiring and catalogue', () => {
   assert.match(app, /applyStoryQuaiNordResultV188\(candidate, \{ success: resolvedSuccess, campaignId: operation\.campaignId, result: engine\.storyQuaiNordResultV188\?\.\(\) \|\| null \}\)/);
   assert.match(read('sw.js'), /'\/src\/story-quai-nord-v188\.js'/); assert.match(read('sw.js'), /'\/src\/story-quai-nord-state-v188\.js'/);
   for (const text of ['QZ-18 · LE QUAI NORD', 'Chercher le personnel du message', 'E  LIRE LES NOMS À LA CRAIE', 'E (MAINTENIR)  RÉTABLIR L’ÉNERGIE DU QUAI · {0} %',
-    'Chambre froide ouverte : {0} survivant(s). Les ramener au dropship.', 'BRUIT {0} %', 'SURVIVANTS À BORD {0}/{1}'])
+    'Chambre froide ouverte : {0} survivants. Les ramener au dropship.', 'Chambre froide ouverte : 1 survivant. Le ramener au dropship.', 'BRUIT {0} %', 'SURVIVANTS À BORD {0}/{1}'])
     assert.ok(EN_CATALOG_V185[text] || EN_PATTERNS_V185[text], `EN: ${text}`);
 });

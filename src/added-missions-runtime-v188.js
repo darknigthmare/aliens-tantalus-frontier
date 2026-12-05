@@ -12,6 +12,7 @@ import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { addedDepotExitV188, addedOutcomeRadioV188 } from './added-mission-outcomes-v188.js';
+import { isRouteDepotExteriorV188, drawRouteDepotBackdropV188, drawRouteDepotGroundV188, drawRouteDepotRainV188 } from './route-depot-exterior-v188.js';
 import { DEPOT_EXHIBITS_V188, DEPOT_EXHIBIT_REACH_V188, DEPOT_REVEAL_LINE_V188, placeDepotExhibitsV188, drawDepotExhibitV188, normalizeDepotRevealV188 } from './act4-depot-exhibits-v188.js';
 import { ADDED_MISSION_RULES_V188 as R, addedMissionSpecV188, isAddedMissionV188, addedMissionResultRecordV188, addedGravityAtV188, stepDetectionV188 } from './added-missions-v188.js';
 
@@ -616,6 +617,30 @@ export function withAddedMissionsV188(Base) {
         }
         for (const d of pr.debris) { ctx.fillStyle = '#6d726e'; ctx.fillRect(d.x + Math.sin(d.phase) * 18, d.y + Math.cos(d.phase * .7) * 24, 18, 10); }
       } finally { ctx.restore(); }
+    }
+    // —— Q-IF-4 (2026-12-05): « La route du dépôt » drawn outdoors in the rain (route-depot-exterior-v188.js) ——
+    routeDepotExteriorV188() { return Boolean(this.addedMissionV188 && isRouteDepotExteriorV188(this.addedMissionV188.id)); }
+    routeDepotDrawOptionsV188() {
+      return { cameraX: this.camera?.x || 0, cameraY: this.camera?.y || 0, time: this.animationTime || this.mission?.elapsed || 0,
+        reducedMotion: Boolean(this.accessibilityRuntime?.reducedMotion || this.reducedMotion) };
+    }
+    drawBackdrop(ctx) {
+      if (!this.routeDepotExteriorV188()) return super.drawBackdrop(ctx);
+      drawRouteDepotBackdropV188(ctx, this.routeDepotDrawOptionsV188());
+    }
+    drawFloors(ctx) {
+      if (!this.routeDepotExteriorV188()) return super.drawFloors(ctx);
+      const options = this.routeDepotDrawOptionsV188();
+      for (const floor of (this.platforms || []).filter(platform => platform.floor)) drawRouteDepotGroundV188(ctx, floor, options);
+    }
+    // The colony's interior dressing (pipe shafts, ceiling cables, foreground pipes) has no place on the road.
+    drawMaintenancePipes(ctx) { return this.routeDepotExteriorV188() ? 0 : super.drawMaintenancePipes(ctx); }
+    drawCeilingCables(ctx) { return this.routeDepotExteriorV188() ? 0 : super.drawCeilingCables?.(ctx); }
+    drawForegroundPipes(ctx) { return this.routeDepotExteriorV188() ? 0 : super.drawForegroundPipes?.(ctx); }
+    drawForeground(ctx) {
+      if (!this.routeDepotExteriorV188()) return super.drawForeground(ctx);
+      this.drawHazardForegroundOverlays?.(ctx);
+      drawRouteDepotRainV188(ctx, this.routeDepotDrawOptionsV188());
     }
     drawHud(ctx) {
       super.drawHud(ctx);

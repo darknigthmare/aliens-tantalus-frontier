@@ -267,7 +267,8 @@ export function withStoryQuaiNordV188(Base) {
         pr.opened = true;
         const count = storyQuaiNordSurvivorsAtV188(pr.poweredAt ?? (this.mission?.elapsed || 0));
         pr.survivors = Array.from({ length: count }, (_, index) => ({ id: `survivor-${index + 1}`, row: index % 3, x: q.places.coldroom - 30 + index * 30, state: 'follow' }));
-        this.storyQuaiNordMessageV188(count ? `Chambre froide ouverte : ${count} survivant(s). Les ramener au dropship.` : 'Chambre froide ouverte : trop tard, personne n’a tenu. Rejoindre le dropship.', 6);
+        // Owner decision (2026-12-05): real singular and plural forms instead of « survivant(s) ».
+        this.storyQuaiNordMessageV188(count === 1 ? 'Chambre froide ouverte : 1 survivant. Le ramener au dropship.' : count ? `Chambre froide ouverte : ${count} survivants. Les ramener au dropship.` : 'Chambre froide ouverte : trop tard, personne n’a tenu. Rejoindre le dropship.', 6);
         this.onEvent?.({ type: 'story-quai-nord-opened-v188', survivors: count });
         this.advanceStoryQuaiNordPhaseV188();
         return true;

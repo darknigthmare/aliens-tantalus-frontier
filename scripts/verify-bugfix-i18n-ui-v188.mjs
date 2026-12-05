@@ -130,7 +130,9 @@ test('P2: Armurerie, Véhicules and Xénobiologie dossiers show labels, develope
     assert.doesNotMatch(values, new RegExp(`(^|[ |·])${raw}($|[ |·])`, 'u'), `${raw} shown to the player: ${values}`);
   }
   assert.ok(player.some(row => row.term === 'Famille' && row.value === 'Balistique'), values);
-  assert.ok(player.some(row => row.term === 'Provenance' && row.value === 'Référence sous licence'), values);
+  // RM-5 (owner decision 2026-12-05): provenance is a production note; the developer view keeps it, translated.
+  assert.ok(!player.some(row => row.term === 'Provenance'), `provenance shown to the player: ${values}`);
+  assert.ok(renderDetail(weapon, true).some(row => row.term === 'Provenance' && /^Référence sous licence/u.test(row.value)), 'developer keeps the provenance');
   assert.ok(player.every(row => !row.node.all().some(node => node.tagName === 'CODE')), 'no id element for the player');
   // Sheet ids, identity statuses and the record id are developer evidence.
   assert.ok(!player.detail.all().some(node => node.tagName === 'CODE'), 'no record id under the player heading');

@@ -1265,6 +1265,8 @@ html[data-ingame-stage-v188] .hub-touch-controls { visibility: hidden; }
 }
 .landmark-node-v188 span { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); white-space: nowrap; }
 .star-map[data-zoom-v188='far'] .landmark-node-v188 span { display: none; }
+/* RM-6 (2026-12-05): a landmark on a charted world shows its caption on hover or focus only (no pile-up near Zeta). */
+.landmark-node-v188[data-landmark-on-world-v188] span { display: none; }
 .landmark-node-v188:hover span, .landmark-node-v188:focus-visible span { display: block; color: #e6dcf6; }
 .landmark-node-v188:focus-visible { outline: 2px solid #e3c66f; }
 .chart-controls-v188 { position: absolute; right: 10px; top: 10px; z-index: 3; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }

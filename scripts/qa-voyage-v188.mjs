@@ -112,8 +112,8 @@ async function skipSequence(page, expectTitle) {
   // A landmark opens an archive card and is not a destination.
   await page.locator('.landmark-node-v188[data-landmark-v188="lv-426"]').click(); await page.waitForTimeout(400);
   const card = await dialogText(page);
-  check('A landmark: LV-426 opens an archive card with its sources, and is not a destination', /ARCHIVE · Zeta II Reticuli · LV-426/.test(card || '') && /PAS UNE DESTINATION/.test(card) && /DOCUMENTÉ —/.test(card) && /ADAPTATION DU PROJET —/.test(card)
-    && /À DÉFINIR —/.test(card) && /Alien \(1979\)/.test(card) && /pas une reproduction 1:1/.test(card), (card || '').slice(0, 400));
+  // RM-5 (owner decision 2026-12-05): the player reads the navigation log; the sourced card stays in docs and tests.
+  check('A landmark: LV-426 opens its navigation record (in-universe), and is not a destination', /ARCHIVE · Zeta II Reticuli · LV-426/.test(card || '') && /HORS ROUTE · FICHE DE NAVIGATION/.test(card) && /39 années-lumière/.test(card) && !/ADAPTATION DU PROJET|DOCUMENTÉ —|À DÉFINIR —|1:1|\(1979\)/.test(card), (card || '').slice(0, 400));
   await shot(page, 'a05-landmark-card');
   await page.locator('dialog.content-scene-v188 [data-content-dismiss-v188]').click(); await page.waitForTimeout(300);
   // A closed zone explains itself.

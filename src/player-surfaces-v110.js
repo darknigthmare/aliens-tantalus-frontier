@@ -33,8 +33,20 @@ export function playerCatalogNameV110(name) {
   const identity = parts.filter((part, index) => !receipt.test(part) && (index === 0 || !sourceWork.test(part)));
   // An entirely anonymous reference must still have a recoverable label.
   if (!identity.length) return original;
-  const label = identity.join(' — ');
+  // Owner decision (2026-12-05): the French player screen reads « — altéré »; the English catalogue pattern
+  // « {0} — altéré » gives back « — Altered ». Developer surfaces keep the raw record name.
+  const label = identity.join(' — ').replace(/\s+—\s+Altered$/u, ' — altéré');
   return receipt.test(parts[0]) ? label.replace(/^./u, letter => letter.toUpperCase()) : label;
+}
+
+// Owner decision (2026-12-05): the French player screens name the two base issue items in French; the record
+// names (content ids, catalogue keys) stay unchanged. English keeps the record name.
+export const PLAYER_EQUIPMENT_NAMES_FR_V188 = Object.freeze({ 'Motion Tracker': 'Détecteur de mouvement', Medkit: 'Kit médical' });
+export function playerEquipmentNameV188(name, language = 'fr') {
+  const value = String(name || '');
+  if (language === 'en') return value;
+  const [base, ...grade] = value.split(' — ');
+  return Object.hasOwn(PLAYER_EQUIPMENT_NAMES_FR_V188, base) ? [PLAYER_EQUIPMENT_NAMES_FR_V188[base], ...grade].join(' — ') : value;
 }
 
 export function getCommandMissionsV110(save, campaigns, worldId = '') {
