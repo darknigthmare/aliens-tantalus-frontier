@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "baseCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+  "scope": "Existing voyage-cin-hypersleep, voyage-cin-wake and voyage-cin-alarm-wake canopy rim only; spec 015 T021 / campaign bible 13.8 remain partial.",
+  "status": "PARTIAL_ART_TARGETED_VALIDATION_PASS",
+  "approved1to1": 0,
+  "exact1to1": false,
+  "newOriginalProductionPngs": 1,
+  "newPngCopies": 0,
+  "imageGenCalls": 4,
+  "asset": {
+    "path": "assets/story/voyage-v191/cryopod-canopy-rim.png",
+    "sha256": "5cb4078f4880f1387879904e5912d3ca06f06d88b98b6f71268104d9ccb1d720",
+    "bytes": 418699,
+    "dimensions": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "alpha128Bbox": [
+      117,
+      144,
+      2052,
+      595
+    ],
+    "alpha128Ratio": 4.290465631929046,
+    "alphaCenter": 0,
+    "width": 2172,
+    "height": 724,
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  "candidates": [
+    {
+      "id": "candidate-01",
+      "sha256": "ec182338cac3c03586423be201a6a7794f54efe515958b4b90c401f8af19394c",
+      "bytes": 399430,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "alpha128Bbox": [
+        82,
+        116,
+        2088,
+        605
+      ],
+      "alpha128Ratio": 4.102249488752556,
+      "alphaCenter": 0,
+      "reason": "Too tall for the native glass contour (ratio 4.10).",
+      "production": false,
+      "instruction": "Create exactly ONE detachable cryogenic pod CANOPY RIM game sprite on a truly transparent background. This is a new component for the existing painted 2D project, not a whole pod. Image 1 is the authoritative closed-canopy contour: its visible curved arch is about 4.45 times wider than its height, with a perfectly flat baseline, and its bottom-left corner is the hinge pivot. Match that entire shallow arch contour very closely, including both lower endpoints and broad curved top. Image 2 gives the existing cryopod material style; image 3 is the matching existing lower chassis, which MUST NOT be included in this new sprite. Paint a narrow, finely detailed, worn graphite gunmetal rim around the contour, with small rivets, a thin pale cyan inner seal, and a compact hinge fitting inside the lower-left end of the rim. It must look like a light liftable canopy, not a heavy upper half of the machine. Keep the rim around 2 percent of the arch height thick. The entire large inner opening must be COMPLETELY TRANSPARENT, with zero painted fill: the game supplies the glass tint, sleeper and reflections independently. No glass opacity or black window panel. Preserve transparent alpha both inside the opening and outside the rim. Orthographic exact side elevation, no perspective, no front or top planes, no floor, no shadow plane. No base, mattress, feet, sleeper, person, head, screen, buttons, background, labels or text. The result should be a complete enclosed shallow arch-shaped frame with a thin flat lower rail, centred on a wide 3:1 transparent canvas with enough padding so no rim edge or hinge is cropped. Crisp hand-painted 2D industrial game art matching the provided chassis material, restrained cool highlights, very light weathering."
+    },
+    {
+      "id": "candidate-02",
+      "sha256": "4ac8d4737957302ac9b8cd9437f20551b7fdaae681dbf679ca1ae71c12c21148",
+      "bytes": 1093407,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "alpha128Bbox": [
+        86,
+        148,
+        2087,
+        606
+      ],
+      "alpha128Ratio": 4.368995633187773,
+      "alphaCenter": 4,
+      "reason": "Visible haze was introduced into the opening; unsuitable over the native sleeper/glass.",
+      "production": false,
+      "instruction": "Make only a precise geometry correction to this transparent canopy-rim sprite. Keep its exact overall horizontal width, side view, complete frame, lower-left hinge, materials, rivets, cyan inner seal and transparent opening. Its visible alpha silhouette is currently about 2006 pixels wide by 489 pixels high. It must become about 2006 pixels wide by 450 pixels high, a visible width-to-height ratio about 4.45. Reduce ONLY the rise of the upper arch by about 39 pixels (eight percent of the present total height), keeping the thin flat bottom rail and hinge along the same baseline. This is a very small flattening of the dome, not a radical redesign. The two bottom endpoints remain as widely spaced as before. Preserve the thin frame thickness and fully transparent large inner opening. Keep transparent padding around the complete component on the existing wide 3:1 canvas. Do not add a background, glass fill, mattress, chassis, floor, person, text or another object. All pixels outside the metal rim and cyan seal, including the complete open inner area, must be transparent alpha."
+    },
+    {
+      "id": "candidate-03",
+      "sha256": "5088edfba0a9b4d5b1a3c92c286cafa2308e1afc4d5b66c82f3d788806a52efa",
+      "bytes": 430485,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "alpha128Bbox": [
+        82,
+        113,
+        2087,
+        607
+      ],
+      "alpha128Ratio": 4.058704453441296,
+      "alphaCenter": 0,
+      "reason": "Transparency restored, but the arch returned to a too-tall contour (ratio 4.06).",
+      "production": false,
+      "instruction": "Edit image 1 to make it an EMPTY METAL OUTLINE ONLY. Preserve the current metal arch, lower-left hinge, rivets, cyan inner edge, thin flat bottom rail and exact overall geometry. Remove EVERY trace of the white, cloudy, cyan, grey or frosty material inside the arch. There must be NO glass surface in this sprite, NO haze, NO reflection, NO translucent sheet and NO white patch. The entire inner opening must be a completely empty transparent cutout, alpha zero, exactly like the clear empty opening in image 2. Image 2 is provided solely to demonstrate the desired truly transparent empty opening: do not copy its taller arch geometry. Keep image 1's slightly flatter arch shape and its current frame detail. Preserve transparent alpha outside the rim too. Output only this empty industrial metal canopy frame on the same wide transparent 3:1 canvas. Do not add any object or background and do not paint anything in the empty opening."
+    },
+    {
+      "id": "candidate-04",
+      "sha256": "5cb4078f4880f1387879904e5912d3ca06f06d88b98b6f71268104d9ccb1d720",
+      "bytes": 418699,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "alpha128Bbox": [
+        117,
+        144,
+        2052,
+        595
+      ],
+      "alpha128Ratio": 4.290465631929046,
+      "alphaCenter": 0,
+      "reason": "Accepted after closed/half-open source renderer fixtures, then native desktop/mobile journey captures.",
+      "production": true,
+      "instruction": "Correct the outline geometry of image 1 to match the shallow arch contour in image 2. Image 1's arch is too tall: compress its visible frame vertically by about NINE PERCENT while keeping its horizontal width exactly the same. The visible object should be approximately 2005 pixels wide and 450 pixels high, instead of its current 2005 by 494. Image 2 is the correct target silhouette: follow its shallow broad dome, widely separated feet and flat baseline. Keep the fine gunmetal detailing, thin cyan gasket, rivets and lower-left hinge from image 1. This is only an outline/frame, with a large EMPTY TRANSPARENT CUTOUT inside: alpha zero throughout the inner opening and outside the metal rim. Absolutely no glass fill, frost, haze, reflection, white panel or background. Do not let any material spread into the empty cutout. Keep the object centred with transparent margin on the same wide 3:1 canvas. Change the frame geometry modestly and precisely; do not make a whole capsule or add any other object."
+    }
+  ],
+  "references": [
+    {
+      "path": "assets/openai/hub/props/cryopod.png",
+      "sha256Before": "5792ee4f6296348e15e3870f6d3b61c210e3df7bb30d3519fb545393ba8aa6cb",
+      "inspected": true,
+      "scope": "Project prop materials; not a film reconstruction."
+    },
+    {
+      "path": "assets/story/voyage-v190/cryopod-base.png",
+      "sha256Before": "d2a78694fd1b1b847373a6b9ad041c1352e23db3796cda2ad76569a2ba0adeea",
+      "inspected": true,
+      "scope": "Existing matching chassis; not copied into the new canopy."
+    },
+    {
+      "path": "src/voyage-cinematics-v188.js",
+      "sha256Before": "591eedcbedf870f47c7a7e37db6263b2a5f4ed32bf550d6b572a1c67d2a47693",
+      "inspected": true,
+      "scope": "Native glass contour, hinge, geometry and stable shot definitions at the baseline."
+    }
+  ],
+  "geometryReference": {
+    "role": "Reference-only Canvas rendering of the existing native glass path; no generated production asset counted.",
+    "width": 2400,
+    "height": 660,
+    "sha256": "ec29b9cd76bd5761f43a6ac5111a3f88d4f3b387549b7be1e8e0d81945a9db87"
+  },
+  "integration": {
+    "module": "src/voyage-canopy-art-v191.js",
+    "crop": [
+      117,
+      144,
+      1935,
+      451
+    ],
+    "uniformScale": true,
+    "nativePivotRetained": true,
+    "nativeRailWidth": 737.28,
+    "renderedHeight": 171.841488372093,
+    "nativeGlassHeight": 165.6,
+    "outerRimAboveGlassPixels": 6.241488372093016,
+    "nativeGlassAlwaysDrawn": true,
+    "nativeSleeperAlwaysDrawn": true,
+    "phaseLazyLoad": true,
+    "decodeHandlers": 0,
+    "renderTimers": 0,
+    "retryAtLaterPlay": true,
+    "newSaveFields": 0,
+    "newShotIds": 0
+  },
+  "alphaInspection": {
+    "method": "Read-only Pillow channel inspection; no pixel processing or rewrite.",
+    "range": [
+      0,
+      255
+    ],
+    "centerAlpha": 0,
+    "largeInteriorRect": [
+      650,
+      340,
+      1500,
+      520
+    ],
+    "largeInteriorAlphaRange": [
+      0,
+      2
+    ],
+    "outerMarginAlphaRange": [
+      0,
+      1
+    ],
+    "limit": "Very low-alpha generation noise is preserved; no generated glass fill is used."
+  },
+  "limits": [
+    "Project adaptation, no canonical or human 1:1 approval.",
+    "The sleeper remains the native abstract silhouette: no fixed face or costume is assigned to the customizable player.",
+    "Glass tint, frost, alarm, native hinge rotation, upper/lower captions, ship trajectory and the voyage data contract remain native.",
+    "The frame outer edge rises about 6.24 px above the existing native glass at 1280x720. Rail endpoints and Canvas pivot are unchanged; no non-uniform runtime stretch.",
+    "The fully open native lid can extend outside the cinematic canvas; this framing already exists in the baseline.",
+    "T021 is still open for the crew silhouettes and other voyage/map/orbit artwork."
+  ],
+  "validation": {
+    "node": {
+      "passed": 42,
+      "new": 6,
+      "existingArt": 7,
+      "existingVoyage": 29
+    },
+    "native": {
+      "receipt": "native-final/report.json",
+      "receiptLocation": "Local work evidence outside the repository and public distribution",
+      "sha256": "5b6d7c5bd00999d39136170ab40c2f1c05fa6ca85d5b30db450bc739a2555809",
+      "checksPassed": 163,
+      "checksFailed": 0,
+      "sourceRendererChecks": 144,
+      "sourcePlayerLifecycleChecks": 4,
+      "nativeJourneyChecks": 12,
+      "finalIntegrityChecks": 3,
+      "captures": 16,
+      "sourceFixtureCaptures": 8,
+      "nativeJourneyCaptures": 8,
+      "sourceFilesPinnedBeforeAfter": 9,
+      "sourcePinsStable": true,
+      "pageErrors": 0,
+      "requestFailures": 0,
+      "httpErrors": 0,
+      "nativeBase": "http://127.0.0.1:4173",
+      "browser": "154.0.8037.57",
+      "baselineSha256": "591eedcbedf870f47c7a7e37db6263b2a5f4ed32bf550d6b572a1c67d2a47693",
+      "initialProfileSha256": "3b18cceb1be65b6f97d1f174a44d3a862f9a29cf8f0aa094b33bfe5832538db5",
+      "initialProfile": "Created with existing source save and route-confirmation constructors; seeded once before load into isolated browser contexts.",
+      "nativeActions": "D/E to reach and use the cryopod; Space/Escape; reload/start/Continue. No live actor, clock or trip-result writes.",
+      "sourceFixtureScope": "Private fixture server and fixed renderer progress; separate from actual native application scenes.",
+      "observations": "Read-only drawImage wrapper retains eight observations per source. All three PNGs actually drawn in the native cinematic canvas on both viewports.",
+      "visualInspection": [
+        "Source closed and half-open fixtures",
+        "desktop-hypersleep-native.png",
+        "mobile-wake-native.png"
+      ],
+      "buildClaim": false
+    },
+    "priorQaAttempt": {
+      "receipt": "native-first/report.json",
+      "sha256": "d91416f66b66c93977d9f326330f1f32d8c1d3e896c0bfd84258f9a42718cd86",
+      "status": "failed",
+      "cause": "Observation buffer retained only the last 120 draws, losing earlier ship observations after both pod components. Changed to eight samples per source, then reran. No runtime or asset correction was required."
+    }
+  }
+}

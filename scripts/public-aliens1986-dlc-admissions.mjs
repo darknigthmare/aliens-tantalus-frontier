@@ -346,6 +346,143 @@ export const ALIENS1986_RASTER_ASSET_DIRECTORIES_V123 = Object.freeze([
   ALIENS1986_RASTER_ASSET_ROOT_V123 + '/creatures',
 ]);
 
+// V124 supplies three missing single-frame states; source and assets stay closed.
+export const ALIENS1986_RASTER_SOURCE_SUCCESSORS_V124 = Object.freeze({
+  'scripts/derive-aliens1986-raster-v116.mjs': Object.freeze({
+    previousSha256: '487a1d3cf38d2128b15be96e6362e53496f62f7010e79906d51caa5536743eb3',
+    currentSha256: '7f56458e8b55539af7caba3215d92efab014b5dc1424438e33ff5c396e716a46',
+  }),
+});
+export const ALIENS1986_RASTER_SOURCE_ONLY_FILES_V124 = Object.freeze([
+  'modules/aliens-1986/v124/raster-states-v124.mjs',
+  'scripts/verify-aliens1986-raster-states-v124.mjs',
+  'scripts/qa-aliens1986-states-v124.mjs',
+  ...['manifest.json','index.html','README.md','references.md','generation-ledger.json','bible.md','bible.json','verification.json'].map(name=>'docs/development/aliens-1986-sprites-v124/'+name),
+]);
+export const ALIENS1986_RASTER_SOURCE_SHA256_V124 = Object.freeze({
+  'modules/aliens-1986/v124/raster-states-v124.mjs': '53579a5ca1c3ad0c8b0666edecb033eb67c5308ce67fb7441efcab1ccfda80b6',
+  'docs/development/aliens-1986-sprites-v124/manifest.json': '953698e33d15d45e9e198f31342cc21fba55242efc5539b41572895c6ab7ad90',
+});
+export const ALIENS1986_RASTER_ASSET_ROOT_V124 = 'assets/dlc/aliens-1986/v124';
+export const ALIENS1986_RASTER_ASSET_FILES_V124 = Object.freeze([
+  ALIENS1986_RASTER_ASSET_ROOT_V124+'/creatures/facehugger-attack-right.png',
+  ALIENS1986_RASTER_ASSET_ROOT_V124+'/creatures/facehugger-death-right.png',
+  ALIENS1986_RASTER_ASSET_ROOT_V124+'/characters/hicks-wounded-right.png',
+]);
+const ALIENS1986_RASTER_ASSET_DIRECTORIES_V124 = Object.freeze([
+  ALIENS1986_RASTER_ASSET_ROOT_V124,ALIENS1986_RASTER_ASSET_ROOT_V124+'/creatures',ALIENS1986_RASTER_ASSET_ROOT_V124+'/characters',
+]);
+export function reviewedAliens1986RasterDigestV124(path,endpoint) {
+  const receipt=ALIENS1986_RASTER_SOURCE_SUCCESSORS_V124[path];
+  if(!receipt)return endpoint;
+  assert.equal(endpoint,receipt.previousSha256,'Broken Aliens 1986 V124 presentation predecessor: '+path);
+  return receipt.currentSha256;
+}
+
+// V125 reuses two existing PNGs for engineering and deployed beacons. The
+// historical V124 assets and source receipts above remain unchanged.
+export const ALIENS1986_RASTER_SOURCE_SUCCESSORS_V125 = Object.freeze({
+  'scripts/derive-aliens1986-raster-v116.mjs': Object.freeze({
+    previousSha256: '7f56458e8b55539af7caba3215d92efab014b5dc1424438e33ff5c396e716a46',
+    currentSha256: '0e9f72819efbeee24fef140009db5d1003c03d5d41d3f406e2d1b3f323a4acaa'
+  })
+});
+export const ALIENS1986_RASTER_SOURCE_ONLY_FILES_V125 = Object.freeze([
+  'modules/aliens-1986/v125/raster-equipment-v125.mjs',
+  'modules/aliens-1986/v125/qa/equipment-fixtures-v125.mjs',
+  'scripts/verify-aliens1986-raster-equipment-v125.mjs',
+  'scripts/qa-aliens1986-equipment-v125.mjs',
+  ...['manifest.json', 'index.html', 'README.md', 'references.md', 'bible.md', 'bible.json', 'binding-ledger.json', 'verification.json']
+    .map(name => 'docs/development/aliens-1986-equipment-v125/' + name)
+]);
+export const ALIENS1986_RASTER_SOURCE_SHA256_V125 = Object.freeze({
+  'modules/aliens-1986/v125/raster-equipment-v125.mjs': '94e34a9d6c5333a03da55aab7ba65a6ba3c33f8d1e583f125c9730d6f7053ea2',
+  'docs/development/aliens-1986-equipment-v125/manifest.json': '112d0c66dd6d580e34e00dc52072d5585a3c0190f9681f8794dba6f2806cb677'
+});
+export function reviewedAliens1986RasterDigestV125(path, endpoint) {
+  const receipt = ALIENS1986_RASTER_SOURCE_SUCCESSORS_V125[path];
+  if (!receipt) return endpoint;
+  assert.equal(endpoint, receipt.previousSha256, 'Broken Aliens 1986 V125 presentation predecessor: ' + path);
+  assert.match(receipt.currentSha256, /^[a-f0-9]{64}$/);
+  assert.notEqual(receipt.currentSha256, receipt.previousSha256);
+  return receipt.currentSha256;
+}
+
+// V126 adds one pulse-idle costume pose and reuses Newt's existing drain PNG.
+// Older source and image receipts stay unchanged.
+export const ALIENS1986_RASTER_SOURCE_SUCCESSORS_V126 = Object.freeze({
+  'scripts/derive-aliens1986-raster-v116.mjs': Object.freeze({
+    previousSha256: '0e9f72819efbeee24fef140009db5d1003c03d5d41d3f406e2d1b3f323a4acaa',
+    currentSha256: '3351ee5752fb9ace47f43649a7b8e0ca0cd836c7735bb63b514939cc91163c3f'
+  })
+});
+export const ALIENS1986_RASTER_SOURCE_ONLY_FILES_V126 = Object.freeze([
+  'modules/aliens-1986/v126/raster-costumes-v126.mjs',
+  'modules/aliens-1986/v126/qa/costume-fixtures-v126.mjs',
+  'scripts/verify-aliens1986-raster-costumes-v126.mjs',
+  'scripts/qa-aliens1986-costumes-v126.mjs',
+  ...['manifest.json', 'index.html', 'README.md', 'references.md', 'bible.md', 'bible.json',
+    'prompts.json', 'verification.json', 'binding-ledger.json']
+    .map(name => 'docs/development/aliens-1986-costumes-v126/' + name)
+]);
+export const ALIENS1986_RASTER_SOURCE_SHA256_V126 = Object.freeze({
+  'modules/aliens-1986/v126/raster-costumes-v126.mjs': 'd99ea59fa5612fe463d084721b7664a77546f83b9d4b46cd77d53bcab7030857',
+  'docs/development/aliens-1986-costumes-v126/manifest.json': 'c01702b7bfd07ae9886d9b30c3e8a0b2ebf80839d7a9f2cbbab84f91cfabaa22'
+});
+export const ALIENS1986_RASTER_ASSET_ROOT_V126 = 'assets/dlc/aliens-1986/v126';
+export const ALIENS1986_RASTER_ASSET_FILES_V126 = Object.freeze([
+  ALIENS1986_RASTER_ASSET_ROOT_V126 + '/characters/ripley-hive-pulse-idle-right.png'
+]);
+const ALIENS1986_RASTER_ASSET_DIRECTORIES_V126 = Object.freeze([
+  ALIENS1986_RASTER_ASSET_ROOT_V126, ALIENS1986_RASTER_ASSET_ROOT_V126 + '/characters'
+]);
+export function reviewedAliens1986RasterDigestV126(path, endpoint) {
+  const receipt = ALIENS1986_RASTER_SOURCE_SUCCESSORS_V126[path];
+  if (!receipt) return endpoint;
+  assert.equal(endpoint, receipt.previousSha256, 'Broken Aliens 1986 V126 presentation predecessor: ' + path);
+  assert.match(receipt.currentSha256, /^[a-f0-9]{64}$/);
+  assert.notEqual(receipt.currentSha256, receipt.previousSha256);
+  return receipt.currentSha256;
+}
+
+// V127 adds two operation-defeat poses and a guarded visible failure panel.
+// Older source and image receipts stay unchanged.
+export const ALIENS1986_RASTER_SOURCE_SUCCESSORS_V127 = Object.freeze({
+  'scripts/derive-aliens1986-raster-v116.mjs': Object.freeze({
+    previousSha256: '3351ee5752fb9ace47f43649a7b8e0ca0cd836c7735bb63b514939cc91163c3f',
+    currentSha256: 'd369058cceb928f307096ad390306a2140eae7a333b34a3cb2fdf6135b11e1ab'
+  })
+});
+export const ALIENS1986_RASTER_SOURCE_ONLY_FILES_V127 = Object.freeze([
+  'modules/aliens-1986/v127/raster-defeats-v127.mjs',
+  'modules/aliens-1986/v127/qa/defeat-fixtures-v127.mjs',
+  'scripts/verify-aliens1986-raster-defeats-v127.mjs',
+  'scripts/qa-aliens1986-defeats-v127.mjs',
+  ...['manifest.json', 'index.html', 'README.md', 'references.md', 'bible.md', 'bible.json',
+    'prompts.json', 'verification.json', 'binding-ledger.json']
+    .map(name => 'docs/development/aliens-1986-defeats-v127/' + name)
+]);
+export const ALIENS1986_RASTER_SOURCE_SHA256_V127 = Object.freeze({
+  'modules/aliens-1986/v127/raster-defeats-v127.mjs': 'd9c1f0048aae8f2a12ca11af37f348b36b6405194aaa7b318e6209c45e4e5b67',
+  'docs/development/aliens-1986-defeats-v127/manifest.json': '10fcb14662d9bf2a9a0e07435b9a9e43fe63e3037264567bd94b0f3d6c6e0036'
+});
+export const ALIENS1986_RASTER_ASSET_ROOT_V127 = 'assets/dlc/aliens-1986/v127';
+export const ALIENS1986_RASTER_ASSET_FILES_V127 = Object.freeze([
+  ALIENS1986_RASTER_ASSET_ROOT_V127 + '/characters/hicks-defeated-right.png',
+  ALIENS1986_RASTER_ASSET_ROOT_V127 + '/characters/hudson-defeated-right.png'
+]);
+const ALIENS1986_RASTER_ASSET_DIRECTORIES_V127 = Object.freeze([
+  ALIENS1986_RASTER_ASSET_ROOT_V127, ALIENS1986_RASTER_ASSET_ROOT_V127 + '/characters'
+]);
+export function reviewedAliens1986RasterDigestV127(path, endpoint) {
+  const receipt = ALIENS1986_RASTER_SOURCE_SUCCESSORS_V127[path];
+  if (!receipt) return endpoint;
+  assert.equal(endpoint, receipt.previousSha256, 'Broken Aliens 1986 V127 presentation predecessor: ' + path);
+  assert.match(receipt.currentSha256, /^[a-f0-9]{64}$/);
+  assert.notEqual(receipt.currentSha256, receipt.previousSha256);
+  return receipt.currentSha256;
+}
+
 const checkoutRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const validPath = path => typeof path === 'string' && path.length > 0
@@ -353,6 +490,94 @@ const validPath = path => typeof path === 'string' && path.length > 0
   && path.split('/').every(part => part && part !== '.' && part !== '..');
 
 /** A changed manifest cannot grant itself new source files or new byte hashes. */
+// V128 binds two unchanged historical equipment PNGs; no new raster directory.
+// V114 and every prior presentation source remain pinned at their own revisions.
+export const ALIENS1986_RASTER_SOURCE_SUCCESSORS_V128 = Object.freeze({
+  'scripts/derive-aliens1986-raster-v116.mjs': Object.freeze({
+    previousSha256: 'd369058cceb928f307096ad390306a2140eae7a333b34a3cb2fdf6135b11e1ab',
+    currentSha256: 'c5c23501ef3dbf1d56eb6bc16cfe8fb439b2a72d6493765345d600b438b02d2e'
+  })
+});
+export const ALIENS1986_RASTER_SOURCE_ONLY_FILES_V128 = Object.freeze([
+  'modules/aliens-1986/v128/raster-field-equipment-v128.mjs',
+  'modules/aliens-1986/v128/qa/field-equipment-fixtures-v128.mjs',
+  'scripts/verify-aliens1986-field-equipment-v128.mjs',
+  'scripts/qa-aliens1986-field-equipment-v128.mjs',
+  ...['README.md','bible.md','bible.json','manifest.json','index.html','references.md','binding-ledger.json','verification.json','scope-audit.md']
+    .map(name => 'docs/development/aliens-1986-field-equipment-v128/' + name)
+]);
+export const ALIENS1986_RASTER_SOURCE_SHA256_V128 = Object.freeze({
+  'modules/aliens-1986/v128/raster-field-equipment-v128.mjs': '7c8945f4a33125cb597243600f90b92707823d7c157f6d8a065d085bb194e767',
+  'docs/development/aliens-1986-field-equipment-v128/manifest.json': 'f4360ce737ba278e871bc00483e7b06b9da94926995aca68be29749b74e09e07'
+});
+export function reviewedAliens1986RasterDigestV128(path, endpoint) {
+  const receipt = ALIENS1986_RASTER_SOURCE_SUCCESSORS_V128[path];
+  if (!receipt) return endpoint;
+  assert.equal(endpoint, receipt.previousSha256, 'Broken Aliens 1986 V128 presentation predecessor: ' + path);
+  return receipt.currentSha256;
+}
+
+// V129 binds one unchanged architecture PNG; no new public raster directory.
+export const ALIENS1986_RASTER_SOURCE_SUCCESSORS_V129 = Object.freeze({
+  'scripts/derive-aliens1986-raster-v116.mjs': Object.freeze({
+    previousSha256: 'c5c23501ef3dbf1d56eb6bc16cfe8fb439b2a72d6493765345d600b438b02d2e',
+    currentSha256: '176a1aa57ffd7c42eb785afa9ba5f71439704fa2242a806b0c589bdf0bf7cd4d'
+  })
+});
+export const ALIENS1986_RASTER_SOURCE_ONLY_FILES_V129 = Object.freeze([
+  'modules/aliens-1986/v129/raster-door-frames-v129.mjs',
+  'modules/aliens-1986/v129/qa/door-frame-fixtures-v129.mjs',
+  'scripts/verify-aliens1986-door-frames-v129.mjs',
+  'scripts/qa-aliens1986-door-frames-v129.mjs',
+  ...['README.md','bible.md','bible.json','manifest.json','index.html','references.md','binding-ledger.json','verification.json','scope-audit.md']
+    .map(name => 'docs/development/aliens-1986-door-frames-v129/' + name)
+]);
+export const ALIENS1986_RASTER_SOURCE_SHA256_V129 = Object.freeze({
+  'modules/aliens-1986/v129/raster-door-frames-v129.mjs': 'e97bdb617624324da50fe32174bfbcc7857efb3e778a03ca1121a63d5b705bff',
+  'docs/development/aliens-1986-door-frames-v129/manifest.json': '4ea23d465cffcf49fa2f77d97fa5c85ceeafc90af831f204a0ef553f578ca9b2'
+});
+export function reviewedAliens1986RasterDigestV129(path, endpoint) {
+  const receipt = ALIENS1986_RASTER_SOURCE_SUCCESSORS_V129[path];
+  if (!receipt) return endpoint;
+  assert.equal(endpoint, receipt.previousSha256, 'Broken Aliens 1986 V129 presentation predecessor: ' + path);
+  return receipt.currentSha256;
+}
+
+export const ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130 = Object.freeze({
+  'scripts/derive-aliens1986-raster-v116.mjs': Object.freeze({
+    previousSha256: '176a1aa57ffd7c42eb785afa9ba5f71439704fa2242a806b0c589bdf0bf7cd4d',
+    currentSha256: '8db56d08dbb861be42de750499998df4908773aea2c6bc5027e31060bdfce1b1'
+  })
+});
+export const ALIENS1986_RASTER_SOURCE_ONLY_FILES_V130 = Object.freeze([
+  'modules/aliens-1986/v130/raster-door-states-v130.mjs',
+  'modules/aliens-1986/v130/qa/door-state-fixtures-v130.mjs',
+  'scripts/verify-aliens1986-door-states-v130.mjs',
+  'scripts/qa-aliens1986-door-states-v130.mjs',
+  ...['README.md','bible.md','bible.json','manifest.json','index.html','references.md','prompts.json','binding-ledger.json','verification.json']
+    .map(name => 'docs/development/aliens-1986-door-states-v130/' + name)
+]);
+export const ALIENS1986_RASTER_SOURCE_SHA256_V130 = Object.freeze({
+  'modules/aliens-1986/v130/raster-door-states-v130.mjs': '30bbb6871e0412dee3c9b0c8b42ddd1b448b088c0bb8d281498b0102bed7876a',
+  'docs/development/aliens-1986-door-states-v130/manifest.json': '4fe0af0fb24a0d076a5dfadbcd93c84a64372d1c4548c75ef471fad2c7e2be9e'
+});
+export const ALIENS1986_RASTER_ASSET_ROOT_V130 = 'assets/dlc/aliens-1986/v130';
+export const ALIENS1986_RASTER_ASSET_FILES_V130 = Object.freeze([
+  ALIENS1986_RASTER_ASSET_ROOT_V130 + '/architecture/door-frame-damaged.png',
+  ALIENS1986_RASTER_ASSET_ROOT_V130 + '/architecture/door-frame-reinforced.png'
+]);
+const ALIENS1986_RASTER_ASSET_DIRECTORIES_V130 = Object.freeze([
+  ALIENS1986_RASTER_ASSET_ROOT_V130, ALIENS1986_RASTER_ASSET_ROOT_V130 + '/architecture'
+]);
+export function reviewedAliens1986RasterDigestV130(path, endpoint) {
+  const receipt = ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130[path];
+  if (!receipt) return endpoint;
+  assert.equal(endpoint, receipt.previousSha256, 'Broken Aliens 1986 V130 presentation predecessor: ' + path);
+  assert.match(receipt.currentSha256, /^[a-f0-9]{64}$/);
+  assert.notEqual(receipt.currentSha256, receipt.previousSha256);
+  return receipt.currentSha256;
+}
+
 export function compileAliens1986RecoveryManifest(bytes, expectedSha256 = ALIENS1986_RECOVERY_MANIFEST_SHA256) {
   assert.match(expectedSha256, /^[a-f0-9]{64}$/, 'Invalid reviewed Aliens 1986 inventory digest.');
   assert.equal(digest(bytes), expectedSha256, 'Unreviewed Aliens 1986 recovery manifest bytes.');
@@ -398,6 +623,45 @@ export function aliens1986RecoveryFile(path) {
 /** null delegates unrelated modules to the established release policy. */
 export function publicAliens1986DlcPathAdmission(path, { directory = false, built = false } = {}) {
   if (!validPath(path)) return false;
+  if (path === ALIENS1986_RASTER_ASSET_ROOT_V130 || path.startsWith(ALIENS1986_RASTER_ASSET_ROOT_V130 + '/'))
+    return directory ? ALIENS1986_RASTER_ASSET_DIRECTORIES_V130.includes(path) : ALIENS1986_RASTER_ASSET_FILES_V130.includes(path);
+  if (ALIENS1986_RASTER_SOURCE_ONLY_FILES_V130.includes(path)) return !built && !directory;
+  if (['modules/aliens-1986/v130','modules/aliens-1986/v130/qa','docs/development/aliens-1986-door-states-v130'].includes(path)) return !built && directory;
+  if (path.startsWith('modules/aliens-1986/v130/') || path.startsWith('docs/development/aliens-1986-door-states-v130/')) return false;
+  if (path === 'assets/dlc/aliens-1986/v129' || path.startsWith('assets/dlc/aliens-1986/v129/')) return false;
+  if (ALIENS1986_RASTER_SOURCE_ONLY_FILES_V129.includes(path)) return !built && !directory;
+  if (['modules/aliens-1986/v129','modules/aliens-1986/v129/qa','docs/development/aliens-1986-door-frames-v129'].includes(path)) return !built && directory;
+  if (path.startsWith('modules/aliens-1986/v129/') || path.startsWith('docs/development/aliens-1986-door-frames-v129/')) return false;
+  // V128 reuses existing PNGs and reserves no additional public raster tree.
+  if (path === 'assets/dlc/aliens-1986/v128' || path.startsWith('assets/dlc/aliens-1986/v128/')) return false;
+  if (ALIENS1986_RASTER_SOURCE_ONLY_FILES_V128.includes(path)) return !built && !directory;
+  if (['modules/aliens-1986/v128', 'modules/aliens-1986/v128/qa',
+    'docs/development/aliens-1986-field-equipment-v128'].includes(path)) return !built && directory;
+  if (path.startsWith('modules/aliens-1986/v128/')
+    || path.startsWith('docs/development/aliens-1986-field-equipment-v128/')) return false;
+  if (path === ALIENS1986_RASTER_ASSET_ROOT_V127 || path.startsWith(ALIENS1986_RASTER_ASSET_ROOT_V127 + '/'))
+    return directory ? ALIENS1986_RASTER_ASSET_DIRECTORIES_V127.includes(path) : ALIENS1986_RASTER_ASSET_FILES_V127.includes(path);
+  if (ALIENS1986_RASTER_SOURCE_ONLY_FILES_V127.includes(path)) return !built && !directory;
+  if (['modules/aliens-1986/v127', 'modules/aliens-1986/v127/qa',
+    'docs/development/aliens-1986-defeats-v127'].includes(path)) return !built && directory;
+  if (path.startsWith('modules/aliens-1986/v127/')
+    || path.startsWith('docs/development/aliens-1986-defeats-v127/')) return false;
+  if (path === ALIENS1986_RASTER_ASSET_ROOT_V126 || path.startsWith(ALIENS1986_RASTER_ASSET_ROOT_V126 + '/'))
+    return directory ? ALIENS1986_RASTER_ASSET_DIRECTORIES_V126.includes(path) : ALIENS1986_RASTER_ASSET_FILES_V126.includes(path);
+  if (ALIENS1986_RASTER_SOURCE_ONLY_FILES_V126.includes(path)) return !built && !directory;
+  if (['modules/aliens-1986/v126', 'modules/aliens-1986/v126/qa',
+    'docs/development/aliens-1986-costumes-v126'].includes(path)) return !built && directory;
+  if (path.startsWith('modules/aliens-1986/v126/')
+    || path.startsWith('docs/development/aliens-1986-costumes-v126/')) return false;
+  if (ALIENS1986_RASTER_SOURCE_ONLY_FILES_V125.includes(path)) return !built && !directory;
+  if (['modules/aliens-1986/v125', 'modules/aliens-1986/v125/qa',
+    'docs/development/aliens-1986-equipment-v125'].includes(path)) return !built && directory;
+  if (path.startsWith('modules/aliens-1986/v125/')
+    || path.startsWith('docs/development/aliens-1986-equipment-v125/')) return false;
+  if(path===ALIENS1986_RASTER_ASSET_ROOT_V124 || path.startsWith(ALIENS1986_RASTER_ASSET_ROOT_V124+'/'))return directory?ALIENS1986_RASTER_ASSET_DIRECTORIES_V124.includes(path):ALIENS1986_RASTER_ASSET_FILES_V124.includes(path);
+  if(ALIENS1986_RASTER_SOURCE_ONLY_FILES_V124.includes(path))return !built && !directory;
+  if(['modules/aliens-1986/v124','docs/development/aliens-1986-sprites-v124'].includes(path))return !built && directory;
+  if(path.startsWith('modules/aliens-1986/v124/') || path.startsWith('docs/development/aliens-1986-sprites-v124/'))return false;
   if (path === ALIENS1986_RASTER_ASSET_ROOT_V123 || path.startsWith(ALIENS1986_RASTER_ASSET_ROOT_V123 + '/')) {
     return directory ? ALIENS1986_RASTER_ASSET_DIRECTORIES_V123.includes(path) : ALIENS1986_RASTER_ASSET_FILES_V123.includes(path);
   }
@@ -542,7 +806,7 @@ export async function verifyAliens1986RasterSourcesV116(sourceRoot = checkoutRoo
   const base = resolve(sourceRoot);
   const inputs = [
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V116).map(([path, previous]) =>
-      [path, reviewedAliens1986RasterDigestV123(path, reviewedAliens1986RasterDigestV122(path, reviewedAliens1986RasterDigestV121(path, reviewedAliens1986RasterDigestV120(path, reviewedAliens1986RasterDigestV119(path, reviewedAliens1986RasterDigestV118(path, reviewedAliens1986RasterDigestV117(path, previous)))))))]),
+      [path, reviewedAliens1986RasterDigestV130(path, reviewedAliens1986RasterDigestV129(path, reviewedAliens1986RasterDigestV128(path, reviewedAliens1986RasterDigestV127(path, reviewedAliens1986RasterDigestV126(path, reviewedAliens1986RasterDigestV125(path, reviewedAliens1986RasterDigestV124(path, reviewedAliens1986RasterDigestV123(path, reviewedAliens1986RasterDigestV122(path, reviewedAliens1986RasterDigestV121(path, reviewedAliens1986RasterDigestV120(path, reviewedAliens1986RasterDigestV119(path, reviewedAliens1986RasterDigestV118(path, reviewedAliens1986RasterDigestV117(path, previous))))))))))))))]),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V117),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V118),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V119),
@@ -550,6 +814,13 @@ export async function verifyAliens1986RasterSourcesV116(sourceRoot = checkoutRoo
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V121),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V122),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V123),
+    ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V124),
+    ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V125),
+    ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V126),
+    ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V127),
+    ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V128),
+    ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V129),
+    ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V130),
   ];
   for (const [path, expected] of inputs) {
     assert.match(expected, /^[a-f0-9]{64}$/, 'Unreviewed Aliens 1986 presentation source: ' + path);
@@ -717,6 +988,74 @@ async function verifyAliens1986RasterTreeV123(root, assets) {
     assert.ok(seen.has(path), 'Missing Aliens 1986 V123 raster member: ' + path);
   }
 }
+async function verifyAliens1986RasterTreeV124(root, assets) {
+  const prefix = ALIENS1986_RASTER_ASSET_ROOT_V124 + '/';
+  assert.deepEqual(assets.filter(asset => asset.path.startsWith(prefix)).map(asset => asset.path).sort(),
+    [...ALIENS1986_RASTER_ASSET_FILES_V124].sort(), 'Unapproved Aliens 1986 V124 raster inventory.');
+  const seen = new Set();
+  async function walk(directory) {
+    await assertDirectory(join(root, directory));
+    for (const entry of await readdir(join(root, directory), { withFileTypes: true })) {
+      const path = directory + '/' + entry.name;
+      assert.equal(entry.isSymbolicLink(), false, 'Aliens 1986 V124 raster symlink: ' + path);
+      assert.equal(publicAliens1986DlcPathAdmission(path, { directory: entry.isDirectory() }), true,
+        'Unapproved Aliens 1986 V124 raster member: ' + path);
+      if (entry.isDirectory()) { await walk(path); continue; }
+      assert.ok(entry.isFile(), 'Invalid Aliens 1986 V124 raster member: ' + path);
+      seen.add(path);
+    }
+  }
+  await walk(ALIENS1986_RASTER_ASSET_ROOT_V124);
+  for (const path of ALIENS1986_RASTER_ASSET_FILES_V124) {
+    assert.ok(seen.has(path), 'Missing Aliens 1986 V124 raster member: ' + path);
+  }
+}
+
+async function verifyAliens1986RasterTreeV126(root, assets) {
+  const prefix = ALIENS1986_RASTER_ASSET_ROOT_V126 + '/';
+  assert.deepEqual(assets.filter(asset => asset.path.startsWith(prefix)).map(asset => asset.path).sort(),
+    [...ALIENS1986_RASTER_ASSET_FILES_V126].sort(), 'Unapproved Aliens 1986 V126 raster inventory.');
+  const seen = new Set();
+  async function walk(directory) {
+    await assertDirectory(join(root, directory));
+    for (const entry of await readdir(join(root, directory), { withFileTypes: true })) {
+      const path = directory + '/' + entry.name;
+      assert.equal(entry.isSymbolicLink(), false, 'Aliens 1986 V126 raster symlink: ' + path);
+      assert.equal(publicAliens1986DlcPathAdmission(path, { directory: entry.isDirectory() }), true,
+        'Unapproved Aliens 1986 V126 raster member: ' + path);
+      if (entry.isDirectory()) { await walk(path); continue; }
+      assert.ok(entry.isFile(), 'Invalid Aliens 1986 V126 raster member: ' + path);
+      seen.add(path);
+    }
+  }
+  await walk(ALIENS1986_RASTER_ASSET_ROOT_V126);
+  for (const path of ALIENS1986_RASTER_ASSET_FILES_V126) {
+    assert.ok(seen.has(path), 'Missing Aliens 1986 V126 raster member: ' + path);
+  }
+}
+
+async function verifyAliens1986RasterTreeV127(root, assets) {
+  const prefix = ALIENS1986_RASTER_ASSET_ROOT_V127 + '/';
+  assert.deepEqual(assets.filter(asset => asset.path.startsWith(prefix)).map(asset => asset.path).sort(),
+    [...ALIENS1986_RASTER_ASSET_FILES_V127].sort(), 'Unapproved Aliens 1986 V127 raster inventory.');
+  const seen = new Set();
+  async function walk(directory) {
+    await assertDirectory(join(root, directory));
+    for (const entry of await readdir(join(root, directory), { withFileTypes: true })) {
+      const path = directory + '/' + entry.name;
+      assert.equal(entry.isSymbolicLink(), false, 'Aliens 1986 V127 raster symlink: ' + path);
+      assert.equal(publicAliens1986DlcPathAdmission(path, { directory: entry.isDirectory() }), true,
+        'Unapproved Aliens 1986 V127 raster member: ' + path);
+      if (entry.isDirectory()) { await walk(path); continue; }
+      assert.ok(entry.isFile(), 'Invalid Aliens 1986 V127 raster member: ' + path);
+      seen.add(path);
+    }
+  }
+  await walk(ALIENS1986_RASTER_ASSET_ROOT_V127);
+  for (const path of ALIENS1986_RASTER_ASSET_FILES_V127) {
+    assert.ok(seen.has(path), 'Missing Aliens 1986 V127 raster member: ' + path);
+  }
+}
 
 export async function verifyAliens1986Runtime(root, { sourceRoot = checkoutRoot, built = false } = {}) {
   const base = resolve(root);
@@ -750,6 +1089,9 @@ export async function verifyAliens1986Runtime(root, { sourceRoot = checkoutRoot,
   await verifyAliens1986RasterTreeV121(base, derivative.assets);
   await verifyAliens1986RasterTreeV122(base, derivative.assets);
   await verifyAliens1986RasterTreeV123(base, derivative.assets);
+  await verifyAliens1986RasterTreeV124(base, derivative.assets);
+  await verifyAliens1986RasterTreeV126(base, derivative.assets);
+  await verifyAliens1986RasterTreeV127(base, derivative.assets);
   const seen = new Set();
   // The pinned manifest is the closed asset list, including reviewed host PNGs.
   // Each path stays under assets and every byte is checked independently.

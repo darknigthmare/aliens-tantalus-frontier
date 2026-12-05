@@ -2198,6 +2198,653 @@
         "status": "project-adaptation",
         "note": "Adaptation du type « linen » présent dans le renderer v0.9 et les salles du DLC. Palette et construction cohérentes avec le mobilier industriel de Hadley’s Hope. Forme individuelle non attestée comme accessoire précis du film. Dimensions, placement et légendes natifs conservés ; aucune fidélité 1:1 de l’objet ni état ouvert/animé certifiés. Ancrage mesuré sur alpha ≥ 16 ; le PNG entier reste dessiné, pixels inchangés."
       }
+    },
+    {
+      "id": "brackett-crouch-stowed-right",
+      "file": "assets/brackett-crouch-stowed-right.png",
+      "weapon": "none",
+      "state": "normal",
+      "bounds": {
+        "x": 307,
+        "y": 67,
+        "w": 639,
+        "h": 1190
+      },
+      "anchor": {
+        "x": 586,
+        "y": 1257
+      },
+      "sha256": "c6cdf0bec8ab54e78d791f773271173cdf3765c9f944bd74a2a9f0d38e33f9d1",
+      "category": "person",
+      "targetIds": [
+        "brackett"
+      ],
+      "pose": "crouch",
+      "facing": 1,
+      "height": 82.0491,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile, arme rangée, reconstruite depuis le PNG debout brackett-stowed-right ; identité, uniforme et matériel du projet conservés. Accroupissement, visage et détails non certifiés 1:1 au roman ; aucune action armée ni animation de marche admise."
+      }
+    },
+    {
+      "id": "paris-crouch-stowed-right",
+      "file": "assets/paris-crouch-stowed-right.png",
+      "weapon": "none",
+      "state": "normal",
+      "bounds": {
+        "x": 286,
+        "y": 82,
+        "w": 620,
+        "h": 1183
+      },
+      "anchor": {
+        "x": 560,
+        "y": 1265
+      },
+      "sha256": "a32afe0543e2d15b7494afffa734b143ca8e02956eef737c715a20f6cb0bc2b4",
+      "category": "person",
+      "targetIds": [
+        "paris"
+      ],
+      "pose": "crouch",
+      "facing": 1,
+      "height": 79.4026,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile, arme rangée, reconstruite depuis le PNG debout paris-stowed-right ; identité, uniforme et matériel du projet conservés. Accroupissement, visage et détails non certifiés 1:1 au roman ; aucune action armée ni animation de marche admise."
+      }
+    },
+    {
+      "id": "brackett-crouch-pulse-right",
+      "file": "assets/brackett-crouch-pulse-right.png",
+      "weapon": "pulse",
+      "state": "normal",
+      "bounds": {
+        "x": 217,
+        "y": 63,
+        "w": 931,
+        "h": 1197
+      },
+      "anchor": {
+        "x": 580,
+        "y": 1260
+      },
+      "sha256": "a3e0926b59ab6d7ba83cb64fe15b67905fcf5bb40907a9822bdd0f60f4ec2768",
+      "category": "person",
+      "targetIds": [
+        "brackett"
+      ],
+      "pose": "crouch",
+      "facing": 1,
+      "height": 82.0491,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile portant le M41A du projet ; identité et tenue reprises de brackett-stowed-right, arme d’après le PNG natif V117. Appuis calibrés sur le corps accroupi natif. Position des bras et arme adaptée ; aucune animation de tir ni fidélité roman 1:1 certifiée."
+      }
+    },
+    {
+      "id": "paris-crouch-pulse-right",
+      "file": "assets/paris-crouch-pulse-right.png",
+      "weapon": "pulse",
+      "state": "normal",
+      "bounds": {
+        "x": 231,
+        "y": 81,
+        "w": 846,
+        "h": 1186
+      },
+      "anchor": {
+        "x": 560,
+        "y": 1267
+      },
+      "sha256": "5fac3c67a44fb3b5e7440796a9bfaacf1653d74969b78465c167e31baa214e22",
+      "category": "person",
+      "targetIds": [
+        "paris"
+      ],
+      "pose": "crouch",
+      "facing": 1,
+      "height": 79.4026,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile portant le M41A du projet ; identité et tenue reprises de paris-stowed-right, arme d’après le PNG natif V117. Appuis calibrés sur le corps accroupi natif. Position des bras et arme adaptée ; aucune animation de tir ni fidélité roman 1:1 certifiée."
+      }
+    },
+    {
+      "id": "brackett-idle-pulse-right",
+      "file": "assets/brackett-idle-pulse-right.png",
+      "weapon": "pulse",
+      "state": "normal",
+      "bounds": {
+        "x": 201,
+        "y": 34,
+        "w": 679,
+        "h": 1478
+      },
+      "anchor": {
+        "x": 505,
+        "y": 1512
+      },
+      "sha256": "e4310c0a4cf1bdda88ef165b884a1d4e928b6a0b6dc45f779e613157d696ecee",
+      "category": "person",
+      "targetIds": [
+        "brackett"
+      ],
+      "pose": "idle",
+      "facing": 1,
+      "height": 104.73,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose fixe debout au M41A du projet ; identité, tenue et équipement repris du PNG debout mains vides et du dessin M41A natif V117. Bras et arme reconstruits ; source romanesque exacte non certifiée."
+      }
+    },
+    {
+      "id": "paris-idle-pulse-right",
+      "file": "assets/paris-idle-pulse-right.png",
+      "weapon": "pulse",
+      "state": "normal",
+      "bounds": {
+        "x": 210,
+        "y": 12,
+        "w": 714,
+        "h": 1510
+      },
+      "anchor": {
+        "x": 485,
+        "y": 1522
+      },
+      "sha256": "54d665df232d324a21d37dbe6feb58f2eb458084542d945588d885f55920a427",
+      "category": "person",
+      "targetIds": [
+        "paris"
+      ],
+      "pose": "idle",
+      "facing": 1,
+      "height": 100.78,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose fixe debout au M41A du projet ; identité, tenue et équipement repris du PNG debout mains vides et du dessin M41A natif V117. Bras et arme reconstruits ; source romanesque exacte non certifiée."
+      }
+    },
+    {
+      "id": "newt-crouch-right",
+      "file": "assets/newt-crouch-right.png",
+      "weapon": "none",
+      "state": "normal",
+      "bounds": {
+        "x": 226,
+        "y": 61,
+        "w": 667,
+        "h": 1330
+      },
+      "anchor": {
+        "x": 540,
+        "y": 1391
+      },
+      "sha256": "2a7c8a0d80e987ebb79f578de056306394495c519fcc058bcb64b83e8fde0ba4",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "crouch",
+      "facing": 1,
+      "height": 62.9943,
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile, sans arme, reconstruite depuis le PNG Newt debout admis. Enfant, cheveux, deux bretelles et chaussures conservés. Anatomie et scène adaptées, sans nouvelle tenue ni certification film/roman 1:1. Sélection avant la phase 3 uniquement ; le costume natif tardif reste prioritaire après la chute."
+      }
+    },
+    {
+      "id": "adult-idle-right",
+      "file": "assets/adult-idle-right.png",
+      "weapon": "none",
+      "state": "normal",
+      "bounds": {
+        "x": 65,
+        "y": 26,
+        "w": 1400,
+        "h": 976
+      },
+      "anchor": {
+        "x": 1100,
+        "y": 1002
+      },
+      "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f",
+      "category": "creature",
+      "targetIds": [
+        "adult"
+      ],
+      "pose": "idle",
+      "facing": 1,
+      "height": 111,
+      "fidelity": {
+        "status": "existing-project-reference-reuse",
+        "note": "Réemploi byte-identique de la référence utilisateur film_warrior_aliens_1986.png ; silhouette de Warrior nervuré, queue entière, pieds et tubes conservés. PNG immobile uniquement ; les sources de costume 1986 restent des références distinctes, aucune fidélité film/roman 1:1 certifiée."
+      }
+    },
+    {
+      "id": "adult-dead-right",
+      "file": "assets/adult-dead-right.png",
+      "weapon": "none",
+      "state": "dead",
+      "bounds": {
+        "x": 22,
+        "y": 35,
+        "w": 1846,
+        "h": 767
+      },
+      "anchor": {
+        "x": 1000,
+        "y": 802
+      },
+      "sha256": "a856860b93e01d0b5fc862b7b592c99ab4c10515e3d2accad3c1dbb46b7ed0fb",
+      "category": "creature",
+      "targetIds": [
+        "adult"
+      ],
+      "pose": "idle",
+      "facing": 1,
+      "height": 55,
+      "fidelity": {
+        "status": "existing-project-reference-reuse",
+        "note": "Réemploi byte-identique du PNG déjà présent dans le DLC Aliens1986 : assets/dlc/aliens-1986/v116/creatures/warrior-death-right.png. Corps inerte uniquement après hp<=0 et état dead natifs ; pose fixe, aucune séquence de décès animée ni fidélité 1:1 certifiée."
+      }
+    },
+    {
+      "id": "facehugger-dead-right",
+      "file": "assets/facehugger-dead-right.png",
+      "weapon": "none",
+      "state": "dead",
+      "bounds": {
+        "x": 111,
+        "y": 305,
+        "w": 1275,
+        "h": 411
+      },
+      "anchor": {
+        "x": 820,
+        "y": 716
+      },
+      "sha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8",
+      "category": "creature",
+      "targetIds": [
+        "facehugger"
+      ],
+      "pose": "idle",
+      "facing": 1,
+      "height": 24,
+      "fidelity": {
+        "status": "existing-project-reference-reuse",
+        "note": "Réemploi byte-identique du PNG déjà présent dans le DLC Aliens1986 : assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png. Corps inerte uniquement après hp<=0 et état dead natifs ; pose fixe, aucune séquence de décès animée ni fidélité 1:1 certifiée."
+      }
+    },
+    {
+      "id": "prop-console",
+      "file": "assets/prop-console.png",
+      "bounds": {
+        "x": 139,
+        "y": 110,
+        "w": 1132,
+        "h": 978
+      },
+      "anchor": {
+        "x": 705.0,
+        "y": 1088
+      },
+      "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+      "height": 78,
+      "category": "prop",
+      "targetIds": [
+        "console"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor console dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-arcade",
+      "file": "assets/prop-arcade.png",
+      "bounds": {
+        "x": 136,
+        "y": 188,
+        "w": 635,
+        "h": 1395
+      },
+      "anchor": {
+        "x": 453.5,
+        "y": 1583
+      },
+      "sha256": "39afbcbb36b73fbb33ade2d41bbbf064d610358a14924acabc7d87eb2d40a4f3",
+      "height": 176,
+      "category": "prop",
+      "targetIds": [
+        "arcade"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor arcade dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-washer",
+      "file": "assets/prop-washer.png",
+      "bounds": {
+        "x": 155,
+        "y": 159,
+        "w": 1010,
+        "h": 880
+      },
+      "anchor": {
+        "x": 660.0,
+        "y": 1039
+      },
+      "sha256": "3e71db67114265aded90cfc9e4c5cd36f831a74e889bab59317425bb9b89e670",
+      "height": 104,
+      "category": "prop",
+      "targetIds": [
+        "washer"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor washer dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-grille",
+      "file": "assets/prop-grille.png",
+      "bounds": {
+        "x": 143,
+        "y": 128,
+        "w": 1513,
+        "h": 618
+      },
+      "anchor": {
+        "x": 899.5,
+        "y": 746
+      },
+      "sha256": "c46f7b9ae0c8f82186b0b99104a4cc6db46f18224912a3b2597ba7735cc92338",
+      "height": 65,
+      "category": "prop",
+      "targetIds": [
+        "grille"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor grille dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Aucune ouverture, interaction ou signal supplémentaire créé. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-hatch",
+      "file": "assets/prop-hatch.png",
+      "bounds": {
+        "x": 144,
+        "y": 163,
+        "w": 742,
+        "h": 1185
+      },
+      "anchor": {
+        "x": 515.0,
+        "y": 1348
+      },
+      "sha256": "cf4b3456ec370f4a34c360f11b89fff707b2e8145fc952b299a224d66039ec97",
+      "height": 170,
+      "category": "prop",
+      "targetIds": [
+        "hatch"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor hatch dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Aucune ouverture, interaction ou signal supplémentaire créé. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-crate",
+      "file": "assets/prop-crate.png",
+      "bounds": {
+        "x": 152,
+        "y": 125,
+        "w": 1229,
+        "h": 776
+      },
+      "anchor": {
+        "x": 766.5,
+        "y": 901
+      },
+      "sha256": "aaea4483eb13436bd789ebe2b85369461c1d6304431d31cf4c5beaa482e0d74d",
+      "height": 73,
+      "category": "prop",
+      "targetIds": [
+        "crate"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor crate dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Plaque vierge ; légende W-Y peinte séparément par le texte natif. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-gantry",
+      "file": "assets/prop-gantry.png",
+      "bounds": {
+        "x": 143,
+        "y": 149,
+        "w": 957,
+        "h": 965
+      },
+      "anchor": {
+        "x": 621.5,
+        "y": 1114
+      },
+      "sha256": "e9e566d645762045c662f89c24f46728ad359013a4507eaf03985730fae09e53",
+      "height": 237,
+      "category": "prop",
+      "targetIds": [
+        "gantry"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "exact": false,
+        "note": "Habillage statique du décor gantry dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-valve",
+      "file": "assets/prop-valve.png",
+      "bounds": {
+        "x": 181,
+        "y": 103,
+        "w": 1206,
+        "h": 779
+      },
+      "anchor": {
+        "x": 784.0,
+        "y": 882
+      },
+      "sha256": "74e6cda8ecb7038d5486cab16789c6ff4b16bc8613644d4a79f8ceeb82a30110",
+      "height": 131,
+      "category": "prop",
+      "targetIds": [
+        "valve"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "exact": false,
+        "note": "Habillage statique du décor valve dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-turbine",
+      "file": "assets/prop-turbine.png",
+      "bounds": {
+        "x": 128,
+        "y": 99,
+        "w": 1176,
+        "h": 903
+      },
+      "anchor": {
+        "x": 716.0,
+        "y": 1002
+      },
+      "sha256": "462ae598e9913d461102d55ccfb61cef0fa248afc59dd54655376cb38acac24c",
+      "height": 172,
+      "category": "prop",
+      "targetIds": [
+        "turbine"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "weapon": "none",
+      "state": "normal",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "exact": false,
+        "note": "Habillage statique du décor turbine dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée."
+      }
+    },
+    {
+      "id": "prop-bed",
+      "file": "assets/prop-bed.png",
+      "category": "prop",
+      "targetIds": [
+        "bed"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 49,
+      "bounds": {
+        "x": 54,
+        "y": 92,
+        "w": 2065,
+        "h": 568
+      },
+      "anchor": {
+        "x": 1086.5,
+        "y": 660
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "2b861e21c6b72352b87cb2edbe6ba0ff8448aed8c6c2586fafb6820cc2ba7cfc",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Lit bas à deux pieds et oreiller à droite ; texture et couture adaptées. La couverture native conserve sa couleur de phase au-dessus du corps PNG. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+      }
+    },
+    {
+      "id": "prop-tank",
+      "file": "assets/prop-tank.png",
+      "category": "prop",
+      "targetIds": [
+        "tank"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 184,
+      "bounds": {
+        "x": 151,
+        "y": 136,
+        "w": 670,
+        "h": 1346
+      },
+      "anchor": {
+        "x": 486.0,
+        "y": 1482
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "f6eaf720807a932c2f0342d08f2bcc87d2a3ab16c2c9030edcd22e1ab3d502bf",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Cuve cylindrique : silhouette adaptée depuis le rendu natif. Sept bandes sur le PNG contre six dans la référence ; écart documentaire conservé, écran natif redessiné. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+      }
+    },
+    {
+      "id": "prop-beacon",
+      "file": "assets/prop-beacon.png",
+      "category": "prop",
+      "targetIds": [
+        "beacon"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 142,
+      "bounds": {
+        "x": 489,
+        "y": 325,
+        "w": 211,
+        "h": 800
+      },
+      "anchor": {
+        "x": 594.5,
+        "y": 1125
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "7d75cc397b0aec5845806378d8941dee6ca226b941e52c77c9d05ab5b76d81d3",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Balise sur un poteau fin ; la lentille neutre laisse le moteur dessiner son signal et son halo selon la phase. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+      }
+    },
+    {
+      "id": "prop-fuel",
+      "file": "assets/prop-fuel.png",
+      "category": "prop",
+      "targetIds": [
+        "fuel"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 73,
+      "bounds": {
+        "x": 220,
+        "y": 175,
+        "w": 1073,
+        "h": 687
+      },
+      "anchor": {
+        "x": 756.5,
+        "y": 862
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "db54b44dcfc8061d2db4ffa503ce7d951c628e4de9598962fee0305fe33720b3",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Caisse de carburant décorative, plaque vierge ; la légende FUEL reste du texte Canvas natif. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+      }
     }
   ]
 }

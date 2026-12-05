@@ -230,3 +230,142 @@ test('VFX and audio hooks: V131 shots reach the V188 muzzle pass, pump hulls eje
     assert.equal(rifle.weaponEffectsSnapshotV124()?.counts.casings || 0, 0, 'caseless M41A ejects no brass');
   } finally { rifle.dispose?.(); }
 });
+
+// Declared native-composition fixtures. Existing mission() reserve floor is the
+// only ammo injection; every spent/inserted round below uses real weapon APIs.
+const reloadAccountingFixturesV188=[
+  ['tank','weapon-036-ripper-acid-projector'],['tube','weapon-007-m37a2-pump-shotgun'],
+  ['cylinder','weapon-021-357-magnum-revolver'],['belt','weapon-005-m56-smartgun'],
+  ['cell','weapon-166-p649-hel'],['single','weapon-011-m83-sadar']
+];
+function accountingReloadV188(id,result='normal'){
+  const {engine}=mission(id),actor=engine.player;
+  assert.equal(fireUntil(engine,Math.min(3,actor.magazineSize)),Math.min(3,actor.magazineSize));run(engine,100);
+  const before={ammo:actor.ammo,reserve:actor.ammoReserve};assert.equal(engine.reload(actor),true);
+  if(result==='perfect'){
+    const target=actor.tacticalReload.profile.perfectWindow.reduce((a,b)=>a+b)/2;
+    while(actor.tacticalReload.elapsed/actor.tacticalReload.profile.duration<target)engine.update(STEP);
+    assert.equal(engine.reload(actor),true);assert.equal(actor.tacticalReload.result,'perfect');
+  }
+  return {engine,actor,before};
+}
+function advanceToInsertedV188(engine,actor,before){
+  for(let n=0;n<1000&&actor.ammo===before.ammo;n++)engine.update(STEP);
+  assert.equal(actor.tacticalReload.phase,'reloading');assert.ok(actor.ammo>before.ammo);
+}
+for(const [kind,id] of reloadAccountingFixturesV188){
+  test(kind+': native partial reload accounts normal/perfect transfers once, pauses, cancels and resumes its exact pending feed',()=>{
+    for(const result of ['normal','perfect']){
+      const {engine,actor,before}=accountingReloadV188(id,result);
+      try{
+        let last=before.ammo;
+        for(let n=0;n<1000&&actor.tacticalReload.phase==='reloading';n++){
+          engine.update(STEP);const delta=actor.ammo-before.ammo,state=actor.tacticalReload;
+          assert.equal(total(actor),before.ammo+before.reserve);assert.ok(actor.ammo>=last);last=actor.ammo;
+          assert.equal(before.reserve-actor.ammoReserve,delta);
+          assert.equal(state.roundsLoaded,delta,'actual pre-completion insertions must remain in V77 accounting');
+          if(state.phase==='reloading')assert.equal(state.bonusRemaining,0,'bonus cannot start before completion');
+        }
+        assert.equal(actor.tacticalReload.phase,'complete');
+        assert.equal(actor.tacticalReload.roundsLoaded,actor.magazineSize-before.ammo);
+        assert.equal(actor.tacticalReload.bonusRemaining,result==='perfect'?Math.min(3,actor.magazineSize-before.ammo):0);
+        if(result==='perfect'){
+          const bonus=actor.tacticalReload.bonusRemaining;run(engine,100);
+          const shots=actor.shots;assert.equal(engine.fire(actor),true);
+          // A charged cell weapon accepts the trigger before committing its
+          // round; only that native commitment may consume the bonus.
+          for(let n=0;n<180&&actor.shots===shots;n++)engine.update(STEP);
+          assert.equal(actor.shots,shots+1);assert.equal(actor.tacticalReload.bonusRemaining,bonus-1,'one accepted shot spends one credited perfect round');
+        }
+      }finally{engine.dispose?.();}
+    }
+    const cancelled=accountingReloadV188(id);
+    try{
+      const {engine,actor,before}=cancelled;advanceToInsertedV188(engine,actor,before);
+      const frozen=JSON.stringify({ammo:actor.ammo,reserve:actor.ammoReserve,state:actor.tacticalReload,feed:actor.arsenalFeedV188.feed});
+      engine.togglePause();run(engine,30);assert.equal(JSON.stringify({ammo:actor.ammo,reserve:actor.ammoReserve,state:actor.tacticalReload,feed:actor.arsenalFeedV188.feed}),frozen);engine.togglePause();
+      const loaded=actor.ammo-before.ammo;assert.equal(cancelTacticalReloadV77(actor,'native-test-interrupt'),true);
+      const cancelledSnapshot=engine.captureResumeState(),cancelledResume=mission(id).engine;
+      try{
+        assert.ok(actor.arsenalFeedV188.feed.pending,'capture does not settle the live transaction');
+        assert.equal(cancelledSnapshot.player.arsenalFeedV188.feed.pending,null);
+        assert.equal(cancelledResume.applyResumeState(cancelledSnapshot).tacticalReloadRestoredV77.player,true);
+        assert.equal(cancelledResume.player.tacticalReload.phase,'cancelled');
+        assert.equal(cancelledResume.player.tacticalReload.roundsLoaded,loaded);
+        assert.equal(cancelledResume.player.tacticalReload.bonusRemaining,0);
+        assert.equal(total(cancelledResume.player),before.ammo+before.reserve);
+      }finally{cancelledResume.dispose?.();}
+      engine.update(STEP);
+      assert.equal(actor.tacticalReload.roundsLoaded,loaded);assert.equal(actor.tacticalReload.bonusRemaining,0);
+      assert.equal(actor.ammo,before.ammo+loaded);assert.equal(total(actor),before.ammo+before.reserve);
+    }finally{cancelled.engine.dispose?.();}
+    const original=accountingReloadV188(id,'perfect'),resumed=mission(id).engine;
+    try{
+      advanceToInsertedV188(original.engine,original.actor,original.before);
+      const raw=original.engine.captureResumeState(),copy=structuredClone(raw),receipt=resumed.applyResumeState(raw);
+      assert.equal(receipt.applied,true);assert.equal(receipt.tacticalReloadRestoredV77.player,true);
+      assert.deepEqual(raw,copy);assert.deepEqual(resumed.player.tacticalReload,original.actor.tacticalReload);
+      assert.deepEqual(resumed.player.arsenalFeedV188.feed.pending,original.actor.arsenalFeedV188.feed.pending,'resume must keep the original insertion plan and progress');
+      run(resumed,500);const actor=resumed.player;
+      assert.equal(actor.tacticalReload.phase,'complete');assert.equal(total(actor),original.before.ammo+original.before.reserve);
+      assert.equal(actor.tacticalReload.roundsLoaded,actor.magazineSize-original.before.ammo);
+      assert.equal(actor.tacticalReload.bonusRemaining,Math.min(3,actor.magazineSize-original.before.ammo));
+      const legacy=structuredClone(raw);
+      legacy.player.tacticalReloadV77.roundsLoaded=0;legacy.player.tacticalReloadV77.transferred=false;
+      assert.equal(resumed.applyResumeState(legacy).tacticalReloadRestoredV77.player,true);
+      assert.equal(resumed.player.tacticalReload.roundsLoaded,raw.player.arsenalFeedV188.feed.pending.inserted,
+        'legacy zero metadata is recovered only from the actual pending insertion receipt');
+      run(resumed,500);assert.equal(total(resumed.player),original.before.ammo+original.before.reserve);
+      assert.equal(resumed.player.tacticalReload.bonusRemaining,Math.min(3,actor.magazineSize-original.before.ammo));
+      const completed=resumed.captureResumeState();
+      assert.equal(resumed.applyResumeState(completed).tacticalReloadRestoredV77.player,true,
+        'completed perfect credits retain their actual finalized V171 receipt');
+      for(const corrupt of ['missing','foreign-owner','foreign-instance','inserted-count']){
+        const unproved=structuredClone(raw);
+        if(corrupt==='missing')delete unproved.player.arsenalFeedV188;
+        if(corrupt==='foreign-owner')unproved.player.arsenalFeedV188.feed.ownerId='foreign';
+        if(corrupt==='foreign-instance'){
+          unproved.player.arsenalFeedV188.feed.weaponInstanceId='player:foreign-weapon';
+          unproved.player.arsenalFeedV188.feed.pending.id='player:foreign-weapon:reload:r1';
+        }
+        if(corrupt==='inserted-count')unproved.player.arsenalFeedV188.feed.pending.inserted=0;
+        assert.equal(resumed.applyResumeState(unproved).tacticalReloadRestoredV77.player,false,corrupt);
+        assert.equal(total(resumed.player),original.before.ammo+original.before.reserve);
+        assert.equal(resumed.player.tacticalReload,null,'a rejected special receipt cannot fall back to a perfect credit');
+      }
+      const unprovedComplete=structuredClone(completed);delete unprovedComplete.player.arsenalFeedV188;
+      assert.equal(resumed.applyResumeState(unprovedComplete).tacticalReloadRestoredV77.player,false);
+      assert.equal(total(resumed.player),original.before.ammo+original.before.reserve);
+      assert.equal(resumed.player.tacticalReload,null);
+      const forged=structuredClone(raw);forged.player.tacticalReloadV77.roundsLoaded=raw.player.ammo+1;
+      assert.equal(resumed.applyResumeState(forged).tacticalReloadRestoredV77.player,false);
+      assert.equal(total(resumed.player),original.before.ammo+original.before.reserve);
+      assert.equal(resumed.player.tacticalReload,null,'impossible accounting cannot grant a perfect bonus');
+    }finally{original.engine.dispose?.();resumed.dispose?.();}
+  });
+}
+
+for(const [kind,id] of reloadAccountingFixturesV188){
+  test(kind+': checkpoint at the actual reload-complete event is pure and already has a finalized matching receipt',()=>{
+    const {engine,actor,before}=accountingReloadV188(id,'perfect'),resumed=mission(id).engine;
+    try{
+      const handler=engine.onEvent;let captured=null,count=0;
+      engine.onEvent=function(event){
+        if(event.type==='reload-complete'){
+          const feedBefore=JSON.stringify(actor.arsenalFeedV188.feed),ammo=[actor.ammo,actor.ammoReserve];
+          captured=engine.captureResumeState();count++;
+          assert.equal(JSON.stringify(actor.arsenalFeedV188.feed),feedBefore);
+          assert.deepEqual([actor.ammo,actor.ammoReserve],ammo);
+        }
+        handler?.call(this,event);
+      };
+      run(engine,500);assert.equal(count,1);assert.ok(captured);
+      assert.equal(captured.player.arsenalFeedV188.feed.pending,null);
+      assert.equal(resumed.applyResumeState(captured).tacticalReloadRestoredV77.player,true);
+      assert.equal(resumed.player.tacticalReload.phase,'complete');
+      assert.equal(resumed.player.tacticalReload.roundsLoaded,actor.magazineSize-before.ammo);
+      assert.equal(resumed.player.tacticalReload.bonusRemaining,Math.min(3,actor.magazineSize-before.ammo));
+      assert.equal(total(resumed.player),before.ammo+before.reserve);
+    }finally{engine.dispose?.();resumed.dispose?.();}
+  });
+}

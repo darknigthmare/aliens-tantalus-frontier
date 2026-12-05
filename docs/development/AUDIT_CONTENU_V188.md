@@ -2,6 +2,8 @@
 
 Fichier source de développement, exclu du build public (`scripts/verify-public-release-v86.mjs`).
 
+**Continuation du 2 décembre 2026, seconde passe :** les illustrations des pièces `priority-1843`, `bishop-directive` et `depot-cradles` sont maintenant raccordées au dossier du Commandement, uniquement après acquisition puis ouverture du détail. Ce sont trois reconstitutions originales, sans indice accordé par l'image. Le dossier courant compte huit pièces depuis la décision MD-5 ; ses cinq autres illustrations restent ouvertes. Les totaux historiques ci-dessous ne sont pas recalculés. Provenance et recette : `QZ17_DOSSIER_ILLUSTRATIONS_20261202.json`.
+
 - **Base examinée :** commit `250d81a` (branche de travail du lot V188, 2026-11-15).
 - **Référence :** bible `docs/narrative/CAMPAGNE_PRINCIPALE.md` (§4-§9, §13-§18, §26, §37.3, §38.12, §42-§44, §53, §56) et décisions du questionnaire `docs/development/QUESTIONS_PROPRIETAIRE_V188.md`. Une question sans réponse prend l'option **(Recommandé)**.
 - **Méthode :** chaque élément prévu est cherché dans `src/` (identifiants, modules, raccordement à `app.js`, `save.js`, `content.js`). Un élément seulement listé, décrit ou « préparé hors dépôt » n'est pas compté comme fait.

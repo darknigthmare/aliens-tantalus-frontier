@@ -1,3 +1,4 @@
+import {publishedCiWorkflowPass5} from './ci-workflow-fixtures-pass5.mjs';
 import { AVP_HOST_SUCCESSORS_20261125 } from './audit-dlc-avp-2004-20261125.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -96,6 +97,8 @@ test('all six historical declaration blocks remain exact, including the 27/26/12
     assert.equal(guard().historicalResultsTransferred, false);
 });
 
+{
+  const read = path => publishedCiWorkflowPass5(path, readFileSync(new URL('../' + path, import.meta.url)));
 test('complete-history CI and credential isolation remain byte-identical to the public V191 baseline', () => {
   const option = '          fetch-depth: 0\n';
   for (const path of ['.github/workflows/full-release-v143.yml', '.github/workflows/non-forge-regression-v163.yml']) {
@@ -104,6 +107,8 @@ test('complete-history CI and credential isolation remain byte-identical to the 
     assert.match(text, /          persist-credentials: false\n          fetch-depth: 0\n/);
   }
 });
+}
+
 
 test('the historical fifty-stage prefix survives with only the three explicit V205 backdrop additions', () => {
   const old = baselineStageCatalog();

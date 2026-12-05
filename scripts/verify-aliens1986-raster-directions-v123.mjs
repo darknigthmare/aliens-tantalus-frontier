@@ -3,8 +3,112 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
 import {creatureAssetIdV116,installRasterRendererV116} from '../modules/aliens-1986/v116/raster-renderer-v116.mjs';
 import {installRasterPropsV118,sentrySelectionV118} from '../modules/aliens-1986/v118/raster-props-v118.mjs';
+
+// The real Python preflight is exercised with a declared browser-import stub.
+// This regression runs before CI installs Playwright and must not start a browser.
+const PREFLIGHT_REGRESSION_V123 = String.raw`# Pure stdlib regression of the real pilot preflight. Browser imports are
+# explicitly stubbed; calling them is forbidden. No browser package is needed.
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import types
+
+root = Path(sys.argv[1]).resolve()
+qa_path = Path(sys.argv[2]).resolve()
+def no_browser(*_args, **_kwargs):
+    raise AssertionError('The preflight regression must never start a browser')
+playwright = types.ModuleType('playwright')
+api = types.ModuleType('playwright.sync_api')
+api.sync_playwright = no_browser
+sys.modules['playwright'] = playwright
+sys.modules['playwright.sync_api'] = api
+spec = importlib.util.spec_from_file_location('real_directions_preflight', qa_path)
+pilot = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pilot)
+real_output = subprocess.check_output
+canonical = None
+negative_view = None
+
+def canonical_response(*args, **kwargs):
+    global canonical
+    command = args[0]
+    target = isinstance(command, list) and command[0] == 'node' and '-e' in command and 'renderAliens1986RasterV116' in command[-1]
+    if target and negative_view is not None:
+        return json.dumps(negative_view)
+    value = real_output(*args, **kwargs)
+    if target:
+        canonical = json.loads(value)
+    return value
+
+subprocess.check_output = canonical_response
+try:
+    payload, routes = pilot.preflight(root)
+    assert canonical is not None
+    fields = ('id', 'path', 'sha256', 'bytes')
+    actual = [{key: value[key] for key in fields} for value in payload['assets']]
+    assert actual == canonical['assets']
+    assert len(actual) == len({x['id'] for x in actual}) == len({x['path'] for x in actual})
+    assert pilot.IDS == ['sentry-aim-front', 'warrior-walk-right']
+    assert all('/' + x['path'] in routes for x in actual)
+    hashes = payload['provenance']['manifestHashes']
+    for path, digest in hashes.items():
+        assert hashlib.sha256((root / path).read_bytes()).hexdigest() == digest
+    if canonical['assetRevision'] >= 127:
+        latest = 'docs/development/aliens-1986-defeats-v127/manifest.json'
+        assert latest in hashes
+        manifest = json.loads((root / latest).read_bytes())
+        start = manifest['counts']['base']
+        expected = [{key: value[key] for key in fields} for value in manifest['assets']]
+        assert actual[start:start + len(expected)] == expected
+    if canonical['assetRevision'] >= 130:
+        latest = 'docs/development/aliens-1986-door-states-v130/manifest.json'
+        assert latest in hashes
+        manifest = json.loads((root / latest).read_bytes())
+        start = manifest['counts']['base']
+        expected = [{key: value[key] for key in fields} for value in manifest['assets']]
+        assert start == 172 and len(expected) == 2
+        assert actual[start:] == expected
+    failures = []
+    # These are declared response-view doubles, after the positive call ran the
+    # actual canonical source verifier. No source/PNG/manifest bytes are edited.
+    mutations = [
+        ('omitted last asset', lambda v: v['assets'].pop()),
+        ('reordered full sequence', lambda v: v['assets'].reverse()),
+        ('changed id', lambda v: v['assets'][-1].update(id='unreviewed')),
+        ('changed path', lambda v: v['assets'][-1].update(path='assets/unreviewed.png')),
+        ('changed sha256', lambda v: v['assets'][-1].update(sha256='0' * 64)),
+        ('changed bytes', lambda v: v['assets'][-1].update(bytes=v['assets'][-1]['bytes'] + 1)),
+    ]
+    for label, mutate in mutations:
+        negative_view = json.loads(json.dumps(canonical))
+        mutate(negative_view)
+        try:
+            pilot.preflight(root)
+        except AssertionError:
+            failures.append(label)
+        else:
+            raise AssertionError('Real preflight accepted ' + label)
+    print(json.dumps({'ok': True, 'checks': 1 + len(failures), 'canonicalAssetRevision': canonical['assetRevision'],
+        'verifiedPngCount': len(actual), 'manifestHashes': hashes, 'negativeResponseViewsRefused': failures,
+        'browserStarted': False, 'playwrightDependency': False, 'qaPath': str(qa_path),
+        'qaSha256': hashlib.sha256(qa_path.read_bytes()).hexdigest(),
+        'scope': 'Actual source preflight and canonical verifier positive; declared response doubles negative, no file mutation.'}))
+finally:
+    subprocess.check_output = real_output
+`;
+export function runDirectionalPreflightChecksV123({root=process.cwd(),qaPath=resolve(root,'scripts/qa-aliens1986-directions-v123.py')}={}) {
+  const report=JSON.parse(execFileSync(process.env.ALIENS_PREFLIGHT_PYTHON_V123||'python3',
+    ['-B','-c',PREFLIGHT_REGRESSION_V123,root,qaPath],
+    {cwd:root,env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'},encoding:'utf8',maxBuffer:1024*1024}));
+  assert.equal(report.ok,true);assert.equal(report.browserStarted,false);assert.equal(report.playwrightDependency,false);
+  return report;
+}
 
 const directions=[
   [0,'sentry-idle-right',false],[1,'sentry-aim-front-right',false],
@@ -31,7 +135,7 @@ export async function runDirectionalUnitChecksV123({root=process.cwd()}={}) {
   const world={scene:{id:'v106-sentry',solids:[]},actors:[],time:0,circuits:{},doors:{}};
   const sentry={id:'sentry-a',role:'sentry',kind:'ally',alive:true,x:500,z:220,ammo:100};
   const warrior={id:'fixture-warrior',role:'warrior',kind:'enemy',alive:true,x:500,z:220,facing:1,phase:'idle',route:[{x:600,z:220}]};
-  let checks=0;
+  let checks=runDirectionalPreflightChecksV123({root}).checks;
   function renderer(selected=entries) {
     class FixtureRenderer {
       constructor(){this.c=context();this.session={engineering:{attacks:{}}};this.fallbackActors=0;}

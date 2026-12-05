@@ -48,5 +48,5 @@ jobs:
           python3 scripts/verify-covenant-v018-alpha.py
       - name: Verify continuation document reproducibility
         run: |
-          python3 scripts/build-covenant-bible-v018.py
+          python3 scripts/build-covenant-bible-v019.py --verify-history v018
           git diff --exit-code -- docs/covenant/BIBLE_COVENANT_V018.json docs/covenant/BIBLE_COVENANT_V018.md docs/covenant/BIBLE_COVENANT_V018.html

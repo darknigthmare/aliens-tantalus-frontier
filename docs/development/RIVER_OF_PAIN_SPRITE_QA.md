@@ -424,3 +424,10 @@ Chaque exécution écrit `report.json`. Si le navigateur peut exécuter le parco
 
 La composition doit être revue visuellement avant de conclure sur la fidélité artistique. Des valeurs RGB dans des pixels d’alpha nul ne sont pas un halo visible ; l’image compositée fait foi. Les images sont des poses individuelles et **cette révision n’ajoute aucune animation**. Les mouvements, attaques, morts, raccords et poses absentes utilisent le renderer d’origine. Les armes sans PNG admis conservent leur présentation native.
 
+
+
+## Passe7 — contrôles des surfaces natives
+
+La suite Node ciblée compare49 enveloppes au vrai renderer,206 placements décoratifs et39 variantes physiques. Un nouveau cas compare les rectangles, couleurs et halo natifs des lits, cuves et balises sur cinq phases. Les replis après erreur Canvas ou décodage couvrent aussi les quatre nouvelles familles ; le texte FUEL conserve ses coordonnées, taille et peinture. Les appels d’observation navigateur enregistrent les bornes dessinées : un callback hors champ ne devient pas une silhouette visible. Les scènes de départ importées, le trajet réel, les objectifs antérieurs déclarés et les contrôles de présentation restent distingués dans le reçu.
+
+Rejeu source de la passe7 : **39/39 Node**, **351 contrôles navigateur**, **40 captures**. Quatre familles ont chacune une capture native desktop et390px revue. Les24 consommateurs renderer et huit variantes physiques sont listés dans le reçu ; quatre exemples seulement sont crédités comme silhouettes revues. La cuve physique bloque D à x800,833 depuis x755 ; W puis D permettent x1280/z0,25. Le puzzle de pression est résolu en `[false,true,true]` par ses trois boutons. E puis le vrai délai d’action valident la balise ; reload conserve Anne, plateau et l’objectif3. Les objectifs antérieurs de départ sont explicitement déclarés. Les pannes de décodage/Canvas sont couvertes par les fixtures Node ; aucune panne Chromium ajoutée n’est revendiquée. Aucun build hôte, précache ou parcours intégral n’est validé ici.

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { preservedCovenantRuntimeV017 } from './covenant-historical-runtime-v019.mjs';
 import { readFile, writeFile, readdir, mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -151,8 +152,10 @@ test('standalone build contains only the admitted page, runtime manifest and ori
         entries.map(row => row.id + '.png').sort());
       else await assert.rejects(readdir(join(out, base)), error => error.code === 'ENOENT');
     }
-    await assert.rejects(readdir(join(out, COVENANT_SOURCE_ONLY_ASSETS_V015)), error => error.code === 'ENOENT',
-      'Source-only V015 originals must not be copied into a standalone build');
+    assert.deepEqual((await readdir(join(out, COVENANT_SOURCE_ONLY_ASSETS_V015))).sort(),
+      [...['oram', 'ricks'].flatMap(key => Array.from({ length: 8 }, (_, i) => key + '-walk-0' + (i + 1) + '.png')),
+        'prop-seat-covenant-bridge.png', 'prop-seat-lander.png'].sort(),
+      'Only sixteen V019 walk frames and the two exact V020 seat originals may enter the standalone build');
     assert.equal((await readdir(out)).includes('modules'), false);
     assert.equal((await readdir(out)).includes('docs'), false);
     assert.equal((await readdir(out)).includes('scripts'), false);
@@ -272,7 +275,7 @@ test('four unchanged player walk cycles follow the real costume scopes without i
   const { manifest, compiled } = await covenantManifestV011(root);
   const data = require('../modules/covenant/dlc/covenant/content.js');
   const { appearance } = require('../modules/covenant/dlc/covenant/fidelity.js');
-  assert.equal(manifest.release, '0.17.0');
+  assert.equal(manifest.release, '0.25.0');
   const playerCycles = compiled.cycles.filter(row => row.consumer !== 'npc');
   assert.deepEqual(playerCycles.map(row => row.key).sort(),
     ['daniels', 'daniels-eva', 'daniels-work', 'david-young']);
@@ -329,7 +332,7 @@ test('V014 extends rendering with only the actual unarmed cryo Walter and the la
   // contract while the cumulative V017 release adds separately reviewed scopes.
   const compiled = compileManifest({ ...manifest, release: '0.14.0',
     assets: manifest.assets.filter(row => /\/alien-covenant-v01[1234]\//.test(row.path)),
-    cycles: manifest.cycles.filter(row => row.key !== 'upworth') });
+    cycles: manifest.cycles.filter(row => row.consumer !== 'npc' || row.key === 'walter') });
   const data = require('../modules/covenant/dlc/covenant/content.js');
   const { appearance } = require('../modules/covenant/dlc/covenant/fidelity.js');
   const actorDefs = new Map(data.actors.map(actor => [actor.id, actor]));
@@ -367,7 +370,7 @@ test('V014 extends rendering with only the actual unarmed cryo Walter and the la
 });
 
 
-test('V015 preservation keeps exactly 22 recovered original PNGs in source and no V015 path in distribution', async () => {
+test('V015 preserves all 22 originals while V019 walks and two V020 seats have exact public consumers', async () => {
   const path = COVENANT_SOURCE_ONLY_PROVENANCE_V015;
   const bytes = await readFile(join(root, path));
   assert.equal(reviewedCovenantSourceMetadataV011(path, bytes), true);
@@ -380,7 +383,7 @@ test('V015 preservation keeps exactly 22 recovered original PNGs in source and n
     'prop-medbay-table', 'prop-console-covenant-bridge', 'prop-console-lander-main'
   ];
   assert.equal(source.assets.length, 22);
-  assert.deepEqual(source.cycles, [], 'No V015 animation cycle is admitted into the served runtime');
+  assert.deepEqual(source.cycles, [], 'The original V015 catalogue manifest stays unchanged');
   assert.deepEqual(source.catalogueCycles.map(row => row.id).sort(), ['oram-walk', 'ricks-walk']);
   for (const cycle of source.catalogueCycles) {
     assert.equal(cycle.consumer, 'catalogue-only');
@@ -390,7 +393,7 @@ test('V015 preservation keeps exactly 22 recovered original PNGs in source and n
   }
   assert.deepEqual(source.assets.map(row => row.id).sort(), expectedIds.sort());
   assert.equal(admit(COVENANT_SOURCE_ONLY_ASSETS_V015, { directory: true }), true);
-  assert.equal(admit(COVENANT_SOURCE_ONLY_ASSETS_V015, { directory: true, built: true }), false);
+  assert.equal(admit(COVENANT_SOURCE_ONLY_ASSETS_V015, { directory: true, built: true }), true);
   assert.equal(admit(COVENANT_SOURCE_ONLY_ASSETS_V015 + '/unknown.png'), false);
   assert.equal(admit(COVENANT_SOURCE_ONLY_ASSETS_V015 + '/unknown.png', { built: true }), false);
   for (const id of ['walter-walk-01', 'daniels-walk-01']) {
@@ -412,18 +415,22 @@ test('V015 preservation keeps exactly 22 recovered original PNGs in source and n
     assert.equal(original.readUInt32BE(16), row.width, 'Changed native width: ' + row.id);
     assert.equal(original.readUInt32BE(20), row.height, 'Changed native height: ' + row.id);
     assert.equal(admit(row.path, { built: false }), true);
-    assert.equal(admit(row.path, { built: true }), false);
+    assert.equal(admit(row.path, { built: true }), /^(?:(?:ricks|oram)-walk-0[1-8]|prop-seat-(?:covenant-bridge|lander))$/.test(row.id));
   }
   const { manifest, compiled } = await covenantManifestV011(root);
-  assert.equal(manifest.release, '0.17.0', 'The cumulative release must identify its actual runtime');
-  assert.equal(compiled.entries.length, 81);
-  assert.equal(compiled.cycles.length, 6);
-  assert.equal(compiled.entries.some(row => row.path.startsWith('/' + COVENANT_SOURCE_ONLY_ASSETS_V015 + '/')), false);
-  assert.equal(COVENANT_ASSET_ROOTS.includes(COVENANT_SOURCE_ONLY_ASSETS_V015), false);
+  assert.equal(manifest.release, '0.25.0', 'The cumulative release must identify its actual runtime');
+  assert.equal(compiled.entries.length, 147);
+  assert.equal(compiled.cycles.length, 14);
+  const promoted = compiled.entries.filter(row => row.path.startsWith('/' + COVENANT_SOURCE_ONLY_ASSETS_V015 + '/'));
+  assert.equal(promoted.length, 18);
+  assert.ok(promoted.every(row => /^(?:(?:ricks|oram)-walk-0[1-8]|prop-seat-(?:covenant-bridge|lander))$/.test(row.id)));
+  assert.equal(COVENANT_ASSET_ROOTS.includes(COVENANT_SOURCE_ONLY_ASSETS_V015), true);
 });
 
 test('V017 adds only the native unarmed Upworth patrol and the exact non-solid shore rock', async () => {
-  const { manifest, compiled } = await covenantManifestV011(root);
+  const { manifest } = await preservedCovenantRuntimeV017(root);
+  const { compileManifest } = require('../modules/covenant/dlc/covenant/sprite-registry-v011.js');
+  const compiled = compileManifest(manifest);
   const data = require('../modules/covenant/dlc/covenant/content.js');
   const { appearance } = require('../modules/covenant/dlc/covenant/fidelity.js');
   const actorDefs = new Map(data.actors.map(actor => [actor.id, actor]));

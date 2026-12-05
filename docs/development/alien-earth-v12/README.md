@@ -1,6 +1,6 @@
 # Alien: Earth — intégration et sprites V12
 
-Cette révision restaure le module V11 complet, raccorde son lancement depuis le Tantalus et conserve quinze PNG individuels. Sept images sont nouvelles depuis le point de récupération initial PR78. Les rapports QA distinguent les tests du module, les contrôles du fichier autonome et les allers-retours vers l’hôte, avec leurs fixtures et leurs limites.
+État source courant : **34 PNG, dont 25 variantes humaines pour 24 rôles distincts** ; Sullivan reste sans PNG individuel attribué. Le module V11 et ses sauvegardes sont conservés. Curly dispose du costume de sauvetage au catalogue et d’une variante Neverland pour son dialogue déjà présent en R21/AE-21. Les reçus historiques ci-dessous gardent leur portée ; les nouveaux contrôles PASS7 figurent dans `verification.pass7_20261203` du manifeste.
 
 ## Ressources et usages
 
@@ -17,18 +17,19 @@ Cette révision restaure le module V11 complet, raccorde son lancement depuis le
 | Wendy — tenue de sauvetage | Monde et catalogue | C03/index 2 seulement, idle debout et mains libres ; joueur et aperçu. Les actions et le massicot gardent leur rendu animé. |
 | Kirsh — tenue grise | Catalogue | Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle. |
 | Curly — tenue de sauvetage | Catalogue | Catalogue C03/index 2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas. |
+| Curly — tenue marine de Neverland | Monde | R21/AE-21/C06 seulement ; tenue E04 adaptée à la scène originale du jeu. |
 | Nibs — tenue de sauvetage | Catalogue | Catalogue C03/index 2, idle mains libres. Aucun PNJ talk ou survivant Nibs présent dans les données actuelles. |
 | Zoo — applique allumée à deux bandes | Aperçu de référence | Référence visuelle et aperçu de validation. Le sélecteur alimenté est prêt, mais R18 reste intrinsèquement hors tension. |
 | Zoo — applique éteinte à deux bandes | Monde | État réellement utilisé sur R18-wall0, R18-wall2 et R18-wall4, sans modifier alimentation ni collisions. |
 | Zoo — pipette et support | Monde | Décoration posée sur R18-island lorsque la table raster est dessinée ; aucun nouveau volume de collision. |
 
-Kirsh, Curly et Nibs sont actuellement des silhouettes de catalogue ; leur présence en campagne n’est pas revendiquée. Les poses et détails masqués sont adaptés, et aucune image n’est certifiée identique à l’écran. Les animations restent à compléter.
+Kirsh, Nibs et la tenue de sauvetage de Curly restent des aperçus de catalogue. La variante marine de Curly est admise seulement pour le dialogue existant R21/AE-21/C06. Les poses et détails masqués sont adaptés, et aucune image n’est certifiée identique à l’écran. Les animations restent à compléter.
 
 ## Jouer et générer les fichiers
 
-Le fichier `JOUER_ALIEN_EARTH_V12.html` contient le code, les styles et les quinze images. Il se télécharge puis s’ouvre directement dans le navigateur. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
+Le builder produit `JOUER_ALIEN_EARTH_V12.html` en y embarquant le code, les styles et les ressources admises. Sa génération et son ouverture `file://` sont des contrôles distincts. La passe7 ne revendique pas un nouvel export portable validé. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
 
-Le ZIP `ALIEN_EARTH_V12_MODULE_PUBLIC.zip` contient les quarante fichiers du module public, sous `dlc/alien-earth/v12/`. Cette édition utilise des modules JavaScript : servir le dossier extrait avec un serveur HTTP local, ou l’intégrer à la distribution native.
+Le ZIP `ALIEN_EARTH_V12_MODULE_PUBLIC.zip` est l’export du module public sous `dlc/alien-earth/v12/` ; son nombre de fichiers dépend de la révision construite. Cette édition utilise des modules JavaScript : servir le dossier extrait avec un serveur HTTP local, ou l’intégrer à la distribution native.
 
 Les deux fichiers sont produits par le workflow [Alien Earth DLC](https://github.com/darknigthmare/aliens-tantalus-frontier/actions/workflows/alien-earth-dlc.yml), dans l’artefact `alien-earth-v12-playable` conservé trente jours. Les sources et la commande de reconstruction restent dans le dépôt :
 
@@ -37,7 +38,7 @@ npm run test:dlc:earth
 node scripts/build-alien-earth-dlc.mjs --standalone --output=earth-export/JOUER_ALIEN_EARTH_V12.html
 ```
 
-## Validation de ce lot
+## Validation historique du lot à quinze images
 
 Le [workflow Earth du code final](https://github.com/darknigthmare/aliens-tantalus-frontier/actions/runs/45846386818) passe **1 266 tests Earth**, **7 tests de succession**, **12 contrôles navigateur DLC/portable** et **deux allers-retours hôte consécutifs** dans un même contexte. Le second retour conserve réellement le document en cache et reprend avec l’audio actif. Les sauvegardes de test restent intactes.
 
@@ -47,7 +48,7 @@ Le rapport conserve les essais locaux qui avaient planté, ainsi que les trois m
 
 - [BIBLE.md](BIBLE.md) : 25 personnages, 70 salles, 49 types de props, 8 profils de créatures, armes, outils, véhicules, terrains et manquants connus.
 - [inventory.json](inventory.json) : inventaire structuré détaillé, portails et sources V11 conservées avec leur date d’origine.
-- [manifest.json](manifest.json) : 15 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
+- [manifest.json](manifest.json) : 29 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
 - [references.md](references.md) : provenance et limites des photographies, portraits et concepts.
 - [generation-ledger.json](generation-ledger.json) : prompts utilisés et deux corrections ciblées des nouveaux props.
 - [CONTINUATION.md](CONTINUATION.md) : reprise technique, historique de panne et vérifications.
@@ -109,3 +110,68 @@ Décoration posée sur R18-island lorsque la table raster est dessinée ; aucun 
 | Zoo — table de laboratoire | [zoo-lab-table.png](../../../modules/alien-earth/v12/assets/raster-v12/zoo-lab-table.png) |
 | Zoo — meuble à vitrages dépolis | [zoo-cabinet.png](../../../modules/alien-earth/v12/assets/raster-v12/zoo-cabinet.png) |
 | Arthur — état sain, attente | [arthur-idle.png](../../../modules/alien-earth/v12/assets/raster-v12/arthur-idle.png) |
+
+
+## Continuation du 2 décembre 2026
+
+Trois PNG individuels s’ajoutent aux quinze originaux conservés : [Morrow](../../../modules/alien-earth/v12/assets/raster-v12/morrow-idle.png), [Dame Sylvia](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png) et [Boy Kavalier](../../../modules/alien-earth/v12/assets/raster-v12/boy-idle.png). Sylvia est utilisée pour le dialogue natif R01/C01, Boy pour R31/C08. Morrow reste un aperçu mains libres de catalogue : le pistolet imposé en campagne ne disparaît pas. Les actions et les mauvais chapitres gardent le rendu animé.
+
+L’inventaire passe de dix-neuf à seize personnages sans PNG individuel ; les neuf silhouettes raster restent des poses isolées. Les bas de tenue de Morrow/Sylvia et les poses debout sont des adaptations, avec photographies officielles et empreintes dans `references.md`. Le détail des contrôles actuels et des essais échoués figure dans `CONTINUATION.md` ; les résultats historiques ci-dessus ne sont pas transférés au nouveau lot. Aucune fidélité 1:1 n’est certifiée.
+
+
+## Deuxième lot du 2 décembre — trois silhouettes du groupe des hybrides
+
+[Smee](../../../modules/alien-earth/v12/assets/raster-v12/smee-idle.png), [Slightly](../../../modules/alien-earth/v12/assets/raster-v12/slightly-idle.png) et [Tootles](../../../modules/alien-earth/v12/assets/raster-v12/tootles-idle.png) disposent maintenant de PNG individuels dans le catalogue natif de silhouettes. Les douze PNG humains ne constituent pas douze PNJ intégrés : ces trois ajouts restent des aperçus de référence, avec gardes de surface, costume, action et équipement. Le total est de 21 PNG et 13 personnages sans PNG individuel restent ouverts.
+
+Les portraits FX et le groupe D23 documentent les visages et la tenue grise ; poches masquées, profil, bottes, coutures et côtés cachés sont adaptés. Un léger halo de l’alpha natif est conservé. Aucune animation complète ni ressemblance 1:1 n’est certifiée.
+
+
+## Troisième lot du 2 décembre — Siberian, Rashidi et Atom
+
+[Siberian](../../../modules/alien-earth/v12/assets/raster-v12/siberian-idle.png), [Rashidi](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png) et [Atom Eins](../../../modules/alien-earth/v12/assets/raster-v12/atom-idle.png) disposent de PNG individuels dans le vrai catalogue de silhouettes. Le total de cette troisième passe était de 24 PNG, dont 15 humains ; 10 personnages restaient sans PNG. Leurs portraits FX documentent les visages et les hauts de tenue ; bas des vêtements, chaussures, pose et côté opposé sont adaptés. Aucun état de combat ni ressemblance 1:1 n’est certifié.
+
+Ces trois fichiers requièrent un aperçu catalogue et la tenue FX exacte du personnage. La locutrice Siberian du scan R06 reste associée à sa console native, pas à un corps ajouté ; Rashidi et Atom ne deviennent pas non plus des PNJ. Les erreurs d’image conservent le dessin existant. Les limites et la reprise vérifiée figurent dans `CONTINUATION.md`.
+
+## Quatrième lot du 3 décembre — Yutani, Zaveri et Rahim
+
+Trois PNG natifs sans retouche sont raccordés au vrai catalogue. Total : **27 PNG, 18 humains, sept personnages sans PNG**. Portrait Yutani et photos FX de l’épisode 5 pour Zaveri/Rahim ; bas de tenue, parties masquées et vues opposées adaptés. L’alt FX « Zaverni » ne renomme pas l’ID `zaveri`. La tâche field R63 garde sa console de hauteur 85 ; aucun corps de monde ajouté. Les poses d’action et les images indisponibles gardent leur fallback. Voir `CONTINUATION.md` et les reçus courants du manifeste.
+
+
+## Cinquième lot — Clem et Teng
+
+Deux PNG natifs sans retouche rejoignent le catalogue : **29 PNG, 20 humains et cinq personnages sans PNG individuel**. Les clichés FX identifient les deux personnages et leurs hauts de tenue. Pose debout, jambes, chaussures, dos et sens opposés restent adaptés ; la coupe frontale et les poches de Teng sont également reconstituées. Aucun corps de monde ajouté, aucun remplacement des voix de console, aucune fidélité 1:1 acquise. Contrôles et limites dans `CONTINUATION.md` et `verification.pass5_20261203`.
+
+Validation courante du cinquième lot : **40/40 tests raster et 7/7 contrôles Chromium** sur le module source. Quatre captures natives desktop/mobile, mouvement clavier et export/reload/Continuer exacts ; aucune erreur observée. Le dérivé/global build n’a pas été lancé par ce lot.
+
+
+## Sixième passe — groupe du Maginot
+
+Trois originaux ImageGen complètent le catalogue : **32 PNG, dont 23 silhouettes humaines ; deux personnages restent sans PNG individuel : petrovich et sullivan**. La photographie FX de l’épisode 5 fournit les hauts de tenue. Les légendes spatiales de la photo Patrick Brown/FX, vérifiées dans le Los Angeles Times et Fangirlish, identifient explicitement Malachite à gauche, Chibuzo au centre et Shmuel à droite. Elles lèvent la réserve de la passe précédente sur les deux positions latérales.
+
+Chibuzo porte la chemise olive, Malachite la veste olive et l’écharpe claire, Shmuel la veste camel et les lunettes relevées. Les poses debout, jambes, chaussures, dos et vues opposées restent adaptés ; les cheveux, petits écussons, bretelles et détails masqués ne sont pas certifiés. Les originaux alpha sont conservés sans retouche. Aucun `exact:true` ni acteur de monde n’est ajouté. Les aperçus exigent le catalogue, la tenue propre et des mains libres ; actions, mauvais costume, chargement absent et dimensions invalides conservent le rendu natif.
+
+La recette ciblée passe **43 tests raster et quatre tests de persistance**, avec les trois tenues propres, deux orientations, 24 exclusions de monde et les replis de chargement, décodage, dimensions et dessin. Le parcours natif source passe **sept contrôles**, avec **six captures desktop/mobile**. Une campagne neuve parcourt réellement x120→243,75 au clavier ; export, recharge de page et Continuer conservent le joueur et les objectifs. Le catalogue laisse le stockage intact. Shmuel reste la voix de la tâche field/console native de R64, sans nouveau corps ; aucun des trois rôles n’a de tâche talk.
+
+Les contrôles courants et limites figurent sous `verification.pass6_20261203`. Aucun build global, trajet hôte, campagne complète ni distribution autonome file:// n’est validé ici. Le manifeste SHA V11 historique reste inchangé ; les 32 empreintes actuelles sont celles du manifeste de production. Les reçus précédents gardent leur portée.
+
+
+## Sixième passe — Petrovich, quatrième original
+
+État courant : **33 PNG, dont 24 silhouettes humaines ; Sullivan seul reste sans PNG individuel**. Le gros plan de la [scène d’ouverture FX](https://www.fxnetworks.com/shows/alien-earth/video-extras/video/689cdaf346e0fb00018e39be) à **260,000 s** porte la bande de poitrine **PETROVITCH** lisible. Ce marquage établit l’identité sans déduction de visage ou d’âge ; le nom de rôle `petrovich` reste celui du catalogue existant. La chemise grège, les poches, la moustache et l’écusson sont documentés par ce plan partiel.
+
+Le sprite demeure un **aperçu de catalogue**, mains libres et tenue propre. Aucun nouveau corps, dialogue ou objectif n’est ajouté au monde. Pose debout, pantalon, chaussures, dos et vue opposée sont adaptés. Couleurs sous l’éclairage du plateau, visage, coupe masquée et glyphes des petits insignes ne sont pas certifiés. Le halo alpha léger de l’original est conservé sans retouche ; aucune fidélité 1:1 n’est revendiquée. Les règles, identifiants et sauvegardes existants sont conservés.
+
+Les anciens **43 tests raster** ont été rejoués sur cet ajout, puis la suite enrichie passe **46/46** ; les **quatre tests de persistance** sont également rejoués. Le parcours natif source passe **sept contrôles et huit captures** pour Chibuzo, Malachite, Shmuel et Petrovich sur desktop et à 390 px : clavier, export, reload/Continuer et catalogue sans mutation du stockage. Les quatre PNG restent exclus des 32 combinaisons ordinaires rôle/chapitre.
+
+Validation courante : `verification.pass6Petrovich_20261203` dans le manifeste. Le reçu antérieur des trois premiers PNG garde sa portée historique. Aucun build global, trajet hôte ou file:// n’est validé ici.
+
+
+## Septième passe — Curly dans sa tenue de Neverland
+
+Le catalogue de production contient **34 PNG, dont 25 silhouettes humaines pour 24 rôles distincts** : Curly dispose de deux tenues. Sullivan reste sans PNG individuellement attribué. Les 33 originaux précédents sont conservés sans retouche.
+
+Le nouveau tee-shirt et pantalon marine de Curly proviennent de la photographie de presse FX de l’épisode 4, explicitement légendée dans [l’entretien de la costumière](https://www.motionpictures.org/2025/09/costume-designer-suttirat-anne-larlarb-on-dressing-scorching-corporate-controlled-future-in-alien-earth/). La pose debout, les jambes, chaussures, vues opposées et détails masqués sont adaptés. L’emploi sur la scène existante R21/C06 est une adaptation de tenue, pas une certification du costume d’un plan E06.
+
+Le sprite remplace seulement l’idle du **PNJ Curly déjà présent en R21, tâche AE-21, chapitre index 5**. Il exige ce contexte natif précis. Le costume de sauvetage C03 reste séparé et le joueur n’est pas remplacé. Aucun corps, dialogue, objectif, récompense ou volume physique n’est ajouté. Le repli Canvas garde les actions et les chargements refusés. Aucun `exact:true`. Validation courante : `verification.pass7_20261203`.
+
+Validation PASS7 ciblée rejouée : **49 tests raster + 4 de persistance**, dont les 46 anciens raster rejoués, puis **16 contrôles navigateur source et 7 captures**. Bureau et 390 px : déplacement clavier, interaction E, choix existant AE-21, export, rechargement/Continuer, conservation du catalogue de sauvetage et repli sous échec HTTP503 déclaré. Les comparaisons de chargement utilisent des doubles Image déclarés ; le parcours natif utilise un profil initial C06/R21 importé par l’interface et ne force ensuite aucun acteur, résultat ou horloge. Les 33 anciens PNG et lignes de manifeste sont conservés. Aucun build global ni parcours complet de campagne revendiqué.

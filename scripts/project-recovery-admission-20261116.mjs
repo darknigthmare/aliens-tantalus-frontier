@@ -76,6 +76,8 @@ export function projectRecoveryPathAdmission20261116(path, { directory = false, 
   // development skill inventory. Keep the historical host verifier unchanged.
   const skills = sharedSkillsPathAdmission20261130(path, { directory, built });
   if (skills !== null) return skills;
+  // Exact source-only audit tooling: inverse edits of the post-passe-12 tail links.
+  if (path === 'scripts/post-passe12-recovery-20261205.mjs') return !directory && !built;
   const fortieth = fortiethRecoveryPathAdmission20261126(path, { directory, built });
   if (fortieth !== null) return fortieth;
   if (PROJECT_RECOVERY_TOOLS_20261116.includes(path)) return !directory && !built;

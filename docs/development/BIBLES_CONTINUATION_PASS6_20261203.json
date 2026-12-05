@@ -1,0 +1,911 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "repository": "darknigthmare/aliens-tantalus-frontier",
+  "baseCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+  "branch": "codex/bibles-continuation-20261202",
+  "pullRequest": 89,
+  "scope": "Sixth parallel continuation across current bibles, sprites, illustrations, native consumers and rejection evidence. Remaining bible work and franchise1:1 approval stay open.",
+  "newOriginalPngCount": 20,
+  "priorCumulativeOriginals": 83,
+  "cumulativeNewOriginalPngsInPr": 103,
+  "newOriginalPngs": [
+    {
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-01.png",
+      "sha256": "b27fb515196b9291ed40cf8cecc8e3e1c2da9c10e8177d9692c08225a4e3cbe7",
+      "gitBlobSha1": "d2ec03a6d7b845b862ff4d474d7c6494b8c3c4a1",
+      "bytes": 1350374,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-02.png",
+      "sha256": "d298085f16087b77182b857ece9147bdda19b7e5df1535d38e197615a0cf70b5",
+      "gitBlobSha1": "2ef613f536a42b2ebb2e690f5cb1497bfbb10d1d",
+      "bytes": 1341109,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-03.png",
+      "sha256": "9d1a404412fd9b7418ab091214d48aaf5449eb3034b9a927ef9c84295a7104c4",
+      "gitBlobSha1": "ac21edabebf24fe8ddda6ad03a7416202cf78f8f",
+      "bytes": 1287807,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-04.png",
+      "sha256": "c81699e01374ffa993dfb4ba47b9f1d41114cab888ad4c5ec1a2a81944bec810",
+      "gitBlobSha1": "20e6cdf09949855551d5ce920b70fc3468a44988",
+      "bytes": 1422110,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-05.png",
+      "sha256": "d1939d58c3097439ba44aad77bae6886a52992b53539347d69eb0cee8e4a4301",
+      "gitBlobSha1": "36985310cd0ff1df828e9e21dcd23f5fc6c6a229",
+      "bytes": 1375224,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-06.png",
+      "sha256": "969e54911c864c3fa2bcaff75256df0d6c22ee4dc031abfbac7090bac895ea84",
+      "gitBlobSha1": "b6c2e09c4cc932c1e039cf84119c3b4c905abc8a",
+      "bytes": 1358035,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-07.png",
+      "sha256": "b2c05a83a1fc6e9d736467f4d6f7d19751fcecc7d79929f8c59729aac2a819ed",
+      "gitBlobSha1": "04ead6cfb760e5345aac37d42bd923222217d203",
+      "bytes": 1282411,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-08.png",
+      "sha256": "12ef699d350f2ff7a36ff9c118bfed9eeec5dbdb3bc150d67c5dbc1f16c01308",
+      "gitBlobSha1": "49271b3fe75e6e5da896694c22fb8c392a8df97d",
+      "bytes": 1361576,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v185/rain-pressure/legs.png",
+      "sha256": "d8c37e9e443eec53af25b670d61264124bda6f76a7c9ed5464576a3e401593a4",
+      "gitBlobSha1": "3e45ca2bdfdf9f46580ffa57398d2b6d5505dfb9",
+      "bytes": 1580969,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v185/rain-pressure/upper.png",
+      "sha256": "033969bf9508ee270294de5fba3ce1091c04b83dbd2fa1961428a4ff5198591f",
+      "gitBlobSha1": "2dee2d7c72380f623bd5b3e1d2f033129a7093de",
+      "bytes": 2099989,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v185/romulus-hazmat/legs.png",
+      "sha256": "ab35a0f9a940a02c2b58096b3c15b5381949f7dcdf7a0e9ea5913973bd09c855",
+      "gitBlobSha1": "271bd29ccc2bbf6edd29fd281859654bc84e0293",
+      "bytes": 1203283,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v185/romulus-hazmat/upper.png",
+      "sha256": "a529549939ff24ba89af394762879d23c01a9284f7d509fa486cb46403d01a55",
+      "gitBlobSha1": "0a23c2079750ab47e4f10f4c3d9c45b6847d9905",
+      "bytes": 1630915,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/story/voyage-v191/cryopod-canopy-rim.png",
+      "sha256": "5cb4078f4880f1387879904e5912d3ca06f06d88b98b6f71268104d9ccb1d720",
+      "gitBlobSha1": "376a49cc372f846c8e420f3265a8e9f74797b755",
+      "bytes": 418699,
+      "width": 2172,
+      "height": 724,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-gantry.png",
+      "sha256": "e9e566d645762045c662f89c24f46728ad359013a4507eaf03985730fae09e53",
+      "gitBlobSha1": "f44329675277f23c8e9e139ff87bafce82c6287b",
+      "bytes": 429204,
+      "width": 1244,
+      "height": 1264,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-turbine.png",
+      "sha256": "462ae598e9913d461102d55ccfb61cef0fa248afc59dd54655376cb38acac24c",
+      "gitBlobSha1": "6b9901fb14f3539b17f6646821bdd3cba645aba1",
+      "bytes": 1963977,
+      "width": 1431,
+      "height": 1099,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-valve.png",
+      "sha256": "74e6cda8ecb7038d5486cab16789c6ff4b16bc8613644d4a79f8ceeb82a30110",
+      "gitBlobSha1": "3b6bd77a97142ea23d685d042dc6dea48386b756",
+      "bytes": 695750,
+      "width": 1617,
+      "height": 973,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png",
+      "sha256": "22e39e311a8c4f9bf15416d529ec0aa11887871e4f5b00e8c44ad12c8930fe47",
+      "gitBlobSha1": "7f4256827e26c2947d8b4dffef000c553cff069a",
+      "bytes": 1561785,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/malachite-idle.png",
+      "sha256": "e8eead391ce1962ee694d4ef06ca2165b640ac471c861baca3badc3a496795ce",
+      "gitBlobSha1": "dfdf002625ae62a23ff50bad515a86b46cf43857",
+      "bytes": 1555072,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png",
+      "sha256": "5efa2057d774c84507888906fe5d23bc760afadabddcc1cefbffb476fadc09a4",
+      "gitBlobSha1": "c43d6f70e2e79e86c5c1f89a4cd04c2a6bce5b1a",
+      "bytes": 1690958,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png",
+      "sha256": "63abaa9e5091c844e3f9964f0aa5abbeaa390a68cbb0da222fa21450c5f81cb6",
+      "gitBlobSha1": "7cbd25fd4422b88dd41e267887e4099086d3600c",
+      "bytes": 1617404,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    }
+  ],
+  "exactCopiedPngCount": 0,
+  "modifiedPriorProductionPngs": [],
+  "sourceOnlyQaScreenshotsExcludedFromOriginalCount": true,
+  "approved1to1": 0,
+  "workstreams": [
+    {
+      "id": "costumes-v185",
+      "newOriginalPngs": 4,
+      "newOutfits": 2,
+      "newCosmeticPieces": 9,
+      "equippableFranchiseCostumes": 25,
+      "modularCostumes": 24,
+      "catalogueIds": 31,
+      "remaining": 6,
+      "nodeChecks": 83,
+      "dedicatedNodeCases": 7,
+      "nativeChecks": 28,
+      "captures": 202,
+      "coldCacheChecks": 6,
+      "ownedSourceFilesStable": 109,
+      "servedPipelineModulesStable": 6,
+      "historicalPngsV180To184Unchanged": 20,
+      "handoffSha256": "714e897bcb15e034ad765d76bb8b1950e482703b9b3fa090ada1c74325cc7ab0",
+      "limits": "CAFTCAD production photographs inspected; SCPS page corroboration is distinguished from inaccessible image downloads. Unseen fronts/reverse details adapted. Echo9 identity and functional equipment remain native; no1:1 approval."
+    },
+    {
+      "id": "covenant-v024",
+      "newOriginalPngs": 8,
+      "productionPngs": 187,
+      "runtimePngs": 131,
+      "cataloguePngs": 56,
+      "cycles": 12,
+      "phases": 96,
+      "mobileProfilesWithoutWalkRemaining": 8,
+      "spriteNodeChecks": 79,
+      "targetedNativeChecks": 46,
+      "fullNativeChecks": 86,
+      "historicalFilesUnchanged": 239,
+      "scope": "Weyland native independent whiteroom/prologue tableau only, existing route1520→1590/z0.68/speed22. No campaign encounter, retirement or narrative transition invented.",
+      "limits": "Dark green suit supported by prologue stills and historical idle. Shoes, reverse side and gait adapted; face and film choreography not1:1 certified.",
+      "handoffSha256": "6a8c611f8ad6f6dfeb7cf07c5ce4880bf8f5b82c1fa11e1ec8757db2b01759d4",
+      "rootCompleteNodeAliasChecks": 97
+    },
+    {
+      "id": "aliens1986-v129",
+      "newOriginalPngs": 0,
+      "productionCataloguePngs": 172,
+      "assetRevision": 127,
+      "presentationRevision": 129,
+      "newReusedSourceBindings": [
+        "door-frame"
+      ],
+      "compatibleNorthDoorFaces": 7,
+      "preparedRenders": 56,
+      "nativeJourneys": 5,
+      "nodeChecksV124To129": 40,
+      "presentationChecks": 357,
+      "directionChecks": 33,
+      "admissionPreflights": 3,
+      "legacyV128PreparedRenders": 24,
+      "legacyV128NativeJourneys": 5,
+      "finalOwnedHashesSha256": "87b1d2869a4c4235b9da6b780907ee2c6d65a491db2d186f4f72abb3a7fd08c9",
+      "limits": "Only suitable north-facing link frames. Narrow internal thresholds, other orientations and damaged/reinforced/breached leaves remain native. Prepared rendering fixtures are distinct from real R/E travel; initial nearby-threat refusal retained and later enemy-distance fixture declared."
+    },
+    {
+      "id": "alien-earth",
+      "newCataloguePngs": 4,
+      "productionPngs": 33,
+      "humanSilhouettes": 24,
+      "humansWithoutPngRemaining": 1,
+      "remainingIds": [
+        "sullivan"
+      ],
+      "rasterNodeChecks": 46,
+      "lifecycleChecks": 4,
+      "nativeChecks": 7,
+      "captures": 8,
+      "nativeWorldRoleChapterExclusions": 32,
+      "newWorldActors": 0,
+      "initialThreeRoleReceiptSha256": "dbd447758511813270982a56e6a2a90cda46a00803397decdcee3a8ac3e6e49c",
+      "finalFourRoleReceiptSha256": "65084994430bb3836493effc8ba042e3e171305276c2505f5d90d89a9ac2dedf",
+      "primaryPetrovichFrameSeconds": 260.0,
+      "primaryPetrovichFrameSha256": "02259f724a3cc14b23844ea299fa8fe92e8c87b3332d8d79341d3161a36430ef",
+      "scope": "Native catalogue, actual keyboard movement, export, reload and Continue; no save or actor fixture injected. Shmuel remains the existing R64 console voice.",
+      "limits": "FX seated group with explicit spatial press captions and official Petrovitch name-tape frame. Full standing lower bodies, footwear, reverse profiles, occluded tailoring, small badges and faces not certified. Sullivan remains unassigned; secondary attributed portraits were not admitted."
+    },
+    {
+      "id": "river-of-pain",
+      "newOriginalPngs": 3,
+      "runtimeSpritePaths": 97,
+      "separateBibleIllustrationPaths": 8,
+      "bibleRecords": 279,
+      "subjectsWithoutDedicatedImageRemaining": 178,
+      "subjectsWithoutAnyImageRemaining": 177,
+      "newDecorativeConsumers": 12,
+      "nativePhysicalTurbinesPreserved": 1,
+      "nodeChecks": 38,
+      "envelopes": 45,
+      "nativeChecks": 310,
+      "captures": 30,
+      "recoveredSourcesUnchanged": 222,
+      "priorPngsUnchanged": 94,
+      "handoffSha256": "f3546c93a671375ca2bb99608c9fc3f0448c616036431475a89faeeb156ddf78",
+      "scope": "Gantry, valve and turbine decorative bodies only. Actual collision/detour, E and three native pressure-board controls, durable solved switches[false,true,true] after reload.",
+      "limits": "Declared imported chapter starts and prepared states. Some bodies partly occluded by native equipment; twelve callback consumers do not imply twelve fully visible silhouettes. No full campaign, offline or franchise1:1 closure."
+    },
+    {
+      "id": "voyage-canopy-v191",
+      "newOriginalPngs": 1,
+      "imageGenCalls": 4,
+      "rejectedCandidatesOutsideProduction": 3,
+      "newNodeChecks": 6,
+      "combinedVoyageNodeChecks": 42,
+      "allEnvelopeChecks": 163,
+      "allCaptures": 16,
+      "sourceFixturePixelComparisons": 144,
+      "sourceFixtureLifecycleChecks": 4,
+      "sourceFixtureCaptures": 8,
+      "nativeJourneyChecks": 12,
+      "nativeJourneyCaptures": 8,
+      "sourceFilesStable": 9,
+      "handoffSha256": "fd54cba4ab29a10c0cccee2ffc09694d1bf399390959dc7ce51677c6219c4532",
+      "limits": "Only detachable canopy rim illustrated, fitted uniformly at native hinge; glass, sleeper, frost, captions and time remain native. T021 remains partial; native checks and prepared pixel fixtures have distinct scopes.",
+      "remainingIntegrityChecks": 3
+    },
+    {
+      "id": "arsenal-195-retry",
+      "state": "IMAGE_GENERATION_BLOCKED_AGAIN_NO_PNG",
+      "newAttempts": 1,
+      "sameTool": true,
+      "sameOriginalPromptContentAndThreeReferences": true,
+      "newOriginalPngs": 0,
+      "profilesAdded": 0,
+      "runtimeChanges": 0,
+      "nativePlatesUnchanged": 178,
+      "canvasSilhouettesUnchanged": 105,
+      "retryReceiptSha256": "1d09a4f1ecf6d985cc8e12602fd22a0d93d5b1dde22557bbd40e95e50cbf6f31",
+      "limits": "One fresh attempt explicitly requested by user, using the original fictional-prop prompt and same generator. Output again refused400 moderation_blocked/illicit. No alternate prompt, model or route attempted afterwards."
+    }
+  ],
+  "rejectedWorkReview": {
+    "groups": 15,
+    "sourceRecords": 80,
+    "auditSha256": "35b3f803bd8da0327d1231d523a532b3dcc9b6a5a8a80e43c1b775d29311ca82",
+    "scope": "Filter refusals, unknown tool refusals, superseded quality drafts and missing references are distinct. Already replaced quality drafts are not re-admitted; unsafe/blocked requests are not routed around filters. New source evidence separately unblocked four Earth catalogue identities."
+  },
+  "validation": {
+    "state": "FROZEN_GLOBAL_STALE_METADATA_ORACLE_FAILURE_CORRECTED_BY_TARGETED_QA_SUCCESSOR_NEW_CI_PENDING",
+    "declaredUniqueNodeFiles": 465,
+    "historicalEvidenceTransferred": false,
+    "releaseBuild": {
+      "passed": true,
+      "sourceCommit": "2b7f4919fea2cc621a1e71d5d16d021f6bd0561b",
+      "buildId": "143.0.0+2b7f4919fea2",
+      "files": 3190,
+      "shellEntries": 956,
+      "saveSchema": 52,
+      "manifestSha256": "98dd33cacd5821ffbfd230c027305bc141422d5d949639425dd2403d76e993c3",
+      "buildInfoSha256": "b259abb311df2fdb111d6cd95442c9ef148ff2f8c83154da72d1c585ccb63151",
+      "log": "work/pass6-build-frozen.log"
+    },
+    "builtArtifactCheck": {
+      "passed": true,
+      "sourceCommit": "2b7f4919fea2cc621a1e71d5d16d021f6bd0561b",
+      "log": "work/pass6-built-check-frozen.log"
+    },
+    "nodeReleaseRun": {
+      "sourceCommit": "2b7f4919fea2cc621a1e71d5d16d021f6bd0561b",
+      "declaredUniqueFiles": 465,
+      "tests": 8704,
+      "suites": 0,
+      "pass": 8702,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "duration_ms": 1799714.509227,
+      "exitCode": 1,
+      "log": "work/pass6-node-release-all-frozen.log",
+      "sha256": "3e8b1bc01df9e7e867b93eaafdda8411e7382841119fcb78ab4ae833965bf9f8",
+      "scope": "Actual complete frozen product run; no later source head inherits this execution.",
+      "failures": [
+        "visual tooling and standalone metadata stay source-only and satisfy the shared text privacy guard (14.809033ms)"
+      ]
+    },
+    "sixthSourceChain": {
+      "baseline": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+      "state": "POSTGLOBAL_QA_ONLY_SUCCESSORS_REFROZEN_TARGETED_PASS",
+      "olderTableCounts": [
+        69,
+        69,
+        72,
+        71,
+        70
+      ],
+      "priorInverseObjectsUnchanged": 6,
+      "originalHistoricalTestsUnchanged": 36,
+      "successors": 65,
+      "jsonSha256": "415259ef747dec24d2d50a76311df6cc0ac75af373e7383ee4ccb3b46c60f2a3",
+      "inverseHosts": 7,
+      "inverseObjectSha256": "501f6164daa705b68cc69a43352eff6e8e756ceccaadeae18c5a17154105c1b2",
+      "terminalSha256": "86276c0a9e6e4dc25b864225c1d0e2856ebb4e365c847fba362ace49b667f0f9",
+      "historicalVerifierSha256": "974c90a4c191167b47fa8b69f4ac5df845533fe872d817620ce4c32333a141d9",
+      "oldWitnessesByteEqualToBaseline": true,
+      "tests": 72,
+      "sharedAuditTests": 134,
+      "sharedAuditOverlapsHistorical": true
+    },
+    "newRemoteCi": "Next published source head must provide its own CI result; no prior result transferred.",
+    "scopedPreflight": {
+      "covenant": {
+        "passed": 97,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "07fa102d580da7b033e0c2593257ad4b18e91f619ff194fc0a47b5e9a9d51b24"
+      },
+      "aliensBeforeSixthSourceFreeze": {
+        "passed": 53,
+        "failed": 2,
+        "skipped": 0,
+        "logSha256": "26b54b7c731bfc286fa3af98e9ba638e1b73c579843f48d9130830994b37e01d",
+        "scope": "55 complete integration/presentation cases; two package/source-successor assertions failed before the sixth table was populated. Actual failures are retained; subsequent postFreezeTargeted and postGlobalTargeted replays passed all55."
+      },
+      "costumeAdmission": {
+        "passed": 12,
+        "failed": 0,
+        "receiptSha256": "f6ac0682ef11a0d8464de4e49ffc0bb5522d76167ea4afe4368ca9ae58af6169",
+        "scope": "Real candidate gate/filter bodies with explicitly anchored imports; minimal build fixtures, no real build or gameplay claim."
+      },
+      "canopyAdmission": {
+        "passed": true,
+        "newOriginalsVerified": 1,
+        "negativeCases": 5,
+        "sourceAndBuildClosed": true,
+        "helperSha256": "a858d4057d188973cf8a72da16c85daab90ef9aabdf347306b647a2f434e4206"
+      }
+    },
+    "sourceCheck": {
+      "passed": true,
+      "files": 7650,
+      "assets": 2259,
+      "privateDocuments": 0,
+      "logSha256": "3f81d8498ef50cd3856986742d52d82036fac6d5a488b520a474e14093daf0d6"
+    },
+    "postFreezeTargeted": {
+      "handoffSha256": "00406f326a79c1a7f90b59322e676b90cab8f2c0256c280e9dc3b50bae1d04f6",
+      "testRuns": [
+        {
+          "path": "work/pass6-validation/historical-and-six-chains-first.log",
+          "tests": 72,
+          "passed": 72,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "durationMs": 12176.630402,
+          "exitCode": 0,
+          "sha256": "e4e12cd55cae4eb7ef3174a525dc6d0001f75c00e9e8db1f2872a447b2a8092e"
+        },
+        {
+          "path": "work/pass6-validation/shared-audit-first.log",
+          "tests": 134,
+          "passed": 134,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "durationMs": 3296.762662,
+          "exitCode": 0,
+          "sha256": "6e7bdaec0b8f70ff227982193fe04da168db8dfbb14a18039dae5ee03b23a648"
+        },
+        {
+          "path": "work/pass6-validation/aliens-full-after-freeze-first.log",
+          "tests": 55,
+          "passed": 55,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "durationMs": 64774.610461,
+          "exitCode": 0,
+          "sha256": "9dc42a15543b61b7a6feeb07d21b87eb7e77bfca8a4d76cbde3e9c04a8052128"
+        }
+      ],
+      "groupsOverlapNotSummed": true,
+      "aliensPreGelFailuresResolvedByActualSixthTable": true
+    },
+    "productSourceCommit": "2b7f4919fea2cc621a1e71d5d16d021f6bd0561b",
+    "builtNativeReplays": [
+      {
+        "id": "costumes-v185",
+        "sourceCommit": "2b7f4919fea2cc621a1e71d5d16d021f6bd0561b",
+        "canonicalDriver": true,
+        "checks": 28,
+        "captures": 202,
+        "reportSha256": "01d712a5e6b36e0b30f4aa3df24951c74963308dbdcd4e8e91148bbf8875318d",
+        "nativeReportSha256": "8bda28e095104fb266bba213333bde15b2369c5b9da06456127c1c9721bea85a",
+        "receiptSha256": "2e9a402b726dd4c48a190382740289fad790bb85f8908fbf0ef312576a74bbef",
+        "sourceFilesStable": 109,
+        "httpModulesStable": 6,
+        "browserErrors": 0
+      },
+      {
+        "id": "voyage-canopy-v191",
+        "sourceCommit": "2b7f4919fea2cc621a1e71d5d16d021f6bd0561b",
+        "canonicalDriver": true,
+        "nativeBuildChecks": 12,
+        "nativeBuildCaptures": 8,
+        "sourceFixturePixelComparisons": 144,
+        "sourceFixtureLifecycleChecks": 4,
+        "sourceFixtureCaptures": 8,
+        "remainingIntegrityChecks": 3,
+        "allEnvelopeChecks": 163,
+        "allEnvelopeCaptures": 16,
+        "reportSha256": "112ba24850e0b397b5cbd3b8f1d484f30ce105920b5bdd2dbe42071d927f79df",
+        "envelopeSha256": "d2db9b631f8686fcf81c7d02f7700340f14c4752874255faf2c8024523019a95",
+        "sourceFilesStable": 9,
+        "httpFilesStable": 12,
+        "browserErrors": 0,
+        "scope": "Only12 checks and8 captures are native build journeys; prepared source fixtures have their own scope."
+      }
+    ],
+    "previousPublishedHeadCi": {
+      "associatedHead": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+      "actualReleaseArtifactSourceCommit": "7392f76ad5515f171c97fa0eae28e013f7739503",
+      "checks": 28,
+      "success": 26,
+      "failedRelease": 1,
+      "cancelledAvp": 1,
+      "nodeTests": 8664,
+      "nodePassed": 8663,
+      "nodeSkipped": 1,
+      "nodeFailed": 0,
+      "reloadMatrixCells": 64,
+      "nativeSingleEmptyProbes": 2,
+      "nativeResumes": [
+        "box",
+        "tank"
+      ],
+      "acceptedReloadObservations": 66,
+      "reloadTimingAttempts": 66,
+      "reloadCaptures": 334,
+      "auditSha256": "252fb9a1b6f34a41cc538c823c260673189b403aa8015411eddc334d227461a2",
+      "scope": "Older head and actual merge checkout. Not evidence of execution on product2b7f or a later QA successor."
+    },
+    "postGlobalChanges": {
+      "paths": [
+        "docs/development/BIBLES_CONTINUATION_PASS6_20261203.json",
+        "scripts/audit-dlc-avp-2004-20261125.mjs",
+        "scripts/qa-dlc-avp-2004.mjs",
+        "scripts/qa-player-browser-v124.mjs",
+        "scripts/verify-player-qa-observation-v150.mjs",
+        "scripts/verify-river-of-pain-integration.mjs"
+      ],
+      "publicManifestSourcePathsChanged": [],
+      "publicProductSourceBytesUnchanged": true,
+      "scope": "Only QA drivers, historical source verification metadata and the new source-only report can follow the frozen global run."
+    },
+    "initialSixthSourceFreeze": {
+      "baseline": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+      "state": "FROZEN_PREFLIGHT_PASS",
+      "olderTableCounts": [
+        69,
+        69,
+        72,
+        71,
+        70
+      ],
+      "priorInverseObjectsUnchanged": 6,
+      "originalHistoricalTestsUnchanged": 36,
+      "successors": 61,
+      "jsonSha256": "0c19de1ee59788614536ac1fbebee536521520aa80f89cfd206c420ed9a7ca51",
+      "inverseHosts": 7,
+      "inverseObjectSha256": "501f6164daa705b68cc69a43352eff6e8e756ceccaadeae18c5a17154105c1b2",
+      "terminalSha256": "77a87b312c1d6ddb27f733318779c32a730a22c45dea3ae5335f5ac5043acd4f",
+      "historicalVerifierSha256": "974c90a4c191167b47fa8b69f4ac5df845533fe872d817620ce4c32333a141d9",
+      "oldWitnessesByteEqualToBaseline": true,
+      "tests": 72,
+      "sharedAuditTests": 134,
+      "sharedAuditOverlapsHistorical": true
+    },
+    "postGlobalTargeted": {
+      "handoffSha256": "6ab87de34f7b9b05de08eeb320a1be79bcc175e0e5d4e8e8f91d62e2141331c2",
+      "testRuns": [
+        {
+          "path": "work/pass6-validation/postglobal-qa/historical-and-six-chains.log",
+          "tests": 72,
+          "passed": 72,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "durationMs": 16847.351111,
+          "exitCode": 0,
+          "sha256": "b141a22b0fc905298fce05a131ba8e02ad10fb6151ff21e3d983aaa3d3a2e296"
+        },
+        {
+          "path": "work/pass6-validation/postglobal-qa/shared-audit.log",
+          "tests": 134,
+          "passed": 134,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "durationMs": 6738.582386,
+          "exitCode": 0,
+          "sha256": "066596ec64bb74dedb247d4e0447ec8ff3dd3db0a51df5e815adaacf2e8d9785"
+        },
+        {
+          "path": "work/pass6-validation/postglobal-qa/aliens-full.log",
+          "tests": 55,
+          "passed": 55,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "durationMs": 61662.087934,
+          "exitCode": 0,
+          "sha256": "f551f2a2a158a80199daa3669d74fcb53878dae830a6023c689cda82280019b0"
+        },
+        {
+          "path": "work/pass6-validation/postglobal-qa/river-integration-full.log",
+          "tests": 21,
+          "passed": 21,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "durationMs": 14310.147247,
+          "exitCode": 0,
+          "sha256": "7e79eb63e48a7d43f2dc76bf00cf012c24bc1a80ecff097401679849ef243d80"
+        },
+        {
+          "path": "work/pass6-validation/postglobal-qa/qa-observation-v150.log",
+          "tests": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "durationMs": 257.208333,
+          "exitCode": 0,
+          "sha256": "b62106129dea9a6beefb4f41b8a34e81ed6072985f316d9d9f6c233f6ee53732"
+        },
+        {
+          "path": "work/pass6-validation/postglobal-qa/qa-resources-v187.log",
+          "tests": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0,
+          "durationMs": 2940.026607,
+          "exitCode": 0,
+          "sha256": "e322b54302f5fcb84e2b577f9b6bafbaaabb861037754c5a17b7e18b7cc3ef49"
+        }
+      ],
+      "groupsOverlapNotSummed": true,
+      "scope": "New QA/source-audit bytes have these targeted results; the full run remains attributed to2b7f.",
+      "riverRecoveredSourceQualification": {
+        "log": "/workspace/work/pass6-validation/postglobal-qa/river-source-full.log",
+        "logSha256": "2808bf9de8e3d5fb309222789abf8693b1c5223398fb413592d5be9acb37446e",
+        "summary": "/workspace/work/pass6-validation/postglobal-qa/river-source/river-of-pain-source-K2I8So/summary.json",
+        "summarySha256": "29204995d26a39593f319f4c96228ea1dc137ea508459ab5f3287c95e6736f01",
+        "passed": true,
+        "exitCode": 0,
+        "commands": [
+          {
+            "name": "original-tests",
+            "exitCode": 0,
+            "signal": null,
+            "passed": true
+          },
+          {
+            "name": "original-verifier",
+            "exitCode": 0,
+            "signal": null,
+            "passed": true
+          },
+          {
+            "name": "extract-authentic-v08",
+            "exitCode": 0,
+            "signal": null,
+            "passed": true
+          },
+          {
+            "name": "authentic-upgrade",
+            "exitCode": 0,
+            "signal": null,
+            "passed": true
+          }
+        ],
+        "totals": {
+          "modelChecks": 1246,
+          "traversalScenarios": 42,
+          "installerCases": 28,
+          "packageChecks": 246,
+          "authenticUpgradeCases": 4
+        },
+        "recoveryBefore": {
+          "files": 222,
+          "archives": 9,
+          "version": "0.9.0-candidate.1"
+        },
+        "recoveryAfter": {
+          "files": 222,
+          "archives": 9,
+          "version": "0.9.0-candidate.1"
+        },
+        "scope": "Recovered DLC model, authored traversal, installer, original package verification and authentic v0.8 upgrade on a synthetic host shell; browser integration is separate."
+      }
+    },
+    "avpNativeDiagnostic": {
+      "productSourceCommit": "2b7f4919fea2cc621a1e71d5d16d021f6bd0561b",
+      "canonicalStampedDist": true,
+      "summaryPath": "work/pass6-avp-ci/native-built-summary.json",
+      "summarySha256": "c4ce707acbc5081edeeb7bb71d687711c209741fcc8c499e78e666e84772716a",
+      "original": {
+        "checks": 34,
+        "failed": 0,
+        "pilotSha256": "763fb2f3736784fa8fc32457c0edd32be0a7201d8b4ad0a5d50d31908b392785",
+        "reportSha256": "25f309134c2fca9c3bd0871a5709a9783b5647abbc5d8bf5e0bd755c719fea3a"
+      },
+      "appliedDiagnosticCandidate": {
+        "checks": 34,
+        "failed": 0,
+        "pilotSha256": "901213b97600b6b202354db8a2a65c17bd4ea9ee3724bceb2ed74df275beb316",
+        "reportSha256": "25f309134c2fca9c3bd0871a5709a9783b5647abbc5d8bf5e0bd755c719fea3a",
+        "bytesEqualAppliedSource": true
+      },
+      "finalReportsByteIdentical": true,
+      "distFilesStable": 3200,
+      "publicSourceFilesStable": 3155,
+      "chromiumVersion": "143.0.7499.4",
+      "browserMatchesPriorCi": true,
+      "ciCancellationReproduced": false,
+      "ciCancellationCause": "unknown",
+      "scope": "Original repository pilot and work candidate ran before application. Candidate bytes now exactly match the applied QA source. Only progress logging changed; no assertion, gesture, delay, timeout or verdict changed. Native SaveSystem and isolated quota fixtures remain declared.",
+      "limits": [
+        "These real-dist runs remove the prior replica/stamping limitation. They do not identify why the CI job was cancelled.",
+        "No performance gain, timeout increase or causal fix is claimed.",
+        "The canonical pilot retains its declared native SaveSystem fixture and isolated storage-quota fault case. No extra game state is forced.",
+        "Physical-phone or complete AVP campaign coverage is not claimed."
+      ],
+      "remainingCiDifferences": [
+        "CI uses Ubuntu24.04 and Node22.23.5; its resource conditions were not reproduced."
+      ]
+    },
+    "playerObservationDiagnostic": {
+      "productSourceCommit": "2b7f4919fea2cc621a1e71d5d16d021f6bd0561b",
+      "diagnosis": "QA observer installation race, followed by continued exposure to the deliberate lethal fixture; native revive was accepted and drawn.",
+      "priorWorkCandidateReceipt": "work/pass6-player-ci/final-receipt.json",
+      "priorWorkCandidateReceiptSha256": "b6ccbbfd3198b961e2c10d9169dd8b29d3e3fdbd56c65f97b97e2e9f8365c889",
+      "appliedPilotSha256": "7af2d0b37cd51a83d05782ab9d9c071826dd880720e3d5519c61eacde7969338",
+      "priorWorkCandidateRuns": [
+        {
+          "checks": 32,
+          "captures": 65,
+          "pageErrors": 0,
+          "requestFailures": 0,
+          "declaredClientTransportDelayMs": 0,
+          "reportSha256": "4468ffb79236f14279f3cf81f014533d9f333219c1704cae909b220898091dc7"
+        },
+        {
+          "checks": 32,
+          "captures": 65,
+          "pageErrors": 0,
+          "requestFailures": 0,
+          "declaredClientTransportDelayMs": 1000,
+          "reportSha256": "eac72e9a492821bf980b04155fd557be3264571f89d6c5916215a471f38d1e46"
+        }
+      ],
+      "acknowledgementHandleDisposed": true,
+      "observerTokenDistinctPerInvocation": true,
+      "originalObserverDeadlineMs": 15000,
+      "finalObserverDeadlineMs": 15000,
+      "newProductStateOrClockWrites": false,
+      "pauseAndResumeUseRealKeyboardCommands": true,
+      "initialFailurePreserved": true,
+      "scope": "Work candidate uses anchored imports and an explicit client transport delay experiment; these runs are distinct from the final canonical repository replay recorded separately.",
+      "canonicalAppliedReplay": {
+        "receiptPath": "work/pass6-player-ci/canonical-applied-receipt.json",
+        "receiptSha256": "bc48861396da7195e022dee8103fd2f36f265da32920134cd9283ef89209daaf",
+        "reportSha256": "bc8c2eb35e34150ccaa0980e0a0b5960c7b9dc559c23fe2d81dcda736313c5d4",
+        "scriptExecutedDirectly": true,
+        "scriptSha256": "7af2d0b37cd51a83d05782ab9d9c071826dd880720e3d5519c61eacde7969338",
+        "checks": 32,
+        "captures": 65,
+        "browserErrors": 0,
+        "requestFailures": 0,
+        "productSourceCommit": "2b7f4919fea2cc621a1e71d5d16d021f6bd0561b",
+        "buildIdentity": {
+          "sourceCommit": "2b7f4919fea2cc621a1e71d5d16d021f6bd0561b",
+          "manifestSha256": "98dd33cacd5821ffbfd230c027305bc141422d5d949639425dd2403d76e993c3",
+          "buildInfoSha256": "b259abb311df2fdb111d6cd95442c9ef148ff2f8c83154da72d1c585ccb63151"
+        },
+        "treesUnchanged": {
+          "src": {
+            "files": 837,
+            "bytes": 18046776,
+            "orderedPathsBytesSha256": "54c9269b15eafea3595b70399beb098418d4b5c6b17612994944d074c18fc14c"
+          },
+          "modules": {
+            "files": 1498,
+            "bytes": 222753938,
+            "orderedPathsBytesSha256": "2aac7cda8dd0a7761291a8865162299838f757efbf629ced2a183f5cb257dd4f"
+          },
+          "dist": {
+            "files": 3200,
+            "bytes": 3151595278,
+            "orderedPathsBytesSha256": "4f61cc4f2fe3866fd91318a6bc995414c5d7ee39188f89e84b9c5ef00fb0a9c4"
+          }
+        },
+        "privateQaScriptsUnchanged": 5,
+        "privateReportWriteDuringReplayDeclared": true,
+        "experimentalClientDelayAdded": false,
+        "stateOrClockInjectionAdded": false,
+        "nativeHealthAfterRevive": 33.345,
+        "nativeReviveDrawn": true,
+        "limits": [
+          "No physical gamepad or mobile device is connected.",
+          "The imported editor plans do not supply cover; physical cover interactions are covered by the production runtime integration suite.",
+          "This browser keeps document.hasFocus() true and visibilityState visible after bringToFront on another tab; physical focus loss is not validated in this run.",
+          "Local canonical replay; no new CI success claimed."
+        ]
+      }
+    },
+    "postGlobalReleaseChecks": {
+      "source": {
+        "passed": true,
+        "log": "work/pass6-source-check-postqa.log",
+        "sha256": "3f81d8498ef50cd3856986742d52d82036fac6d5a488b520a474e14093daf0d6",
+        "productSourceCommit": "2b7f4919fea2cc621a1e71d5d16d021f6bd0561b"
+      },
+      "builtArtifact": {
+        "passed": true,
+        "log": "work/pass6-built-check-postqa.log",
+        "sha256": "4934a3545ced965f6c3b12cd8b8d549ba9ed07ffc0496ba42d92bc3cb2a2fd64",
+        "productSourceCommit": "2b7f4919fea2cc621a1e71d5d16d021f6bd0561b"
+      }
+    }
+  },
+  "visualReview": {
+    "reviewer": "root",
+    "approved1to1": 0,
+    "scope": "Assistant inspection of selected originals, primary references and native captures; no human/franchise approval.",
+    "reviewed": [
+      "work/pass6-covenant/board.png",
+      "work/pass6-covenant/references/weyland-prologue-close.webp",
+      "work/pass6-covenant/references/david-prologue-piano.webp",
+      "work/earth-primary-refs-helper-a/fx-episode5-group.png",
+      "production Earth Chibuzo/Malachite/Shmuel originals",
+      "assets/story/voyage-v191/cryopod-canopy-rim.png",
+      "work/pass6-campaign-art/native-final/desktop-hypersleep-native.png",
+      "work/pass6-campaign-art/native-final/mobile-wake-native.png",
+      "work/pass6-costumes/review/reference-rain-pressure-front.jpg",
+      "work/pass6-costumes/review/reference-romulus-hazmat.jpg",
+      "work/pass6-costumes/review/rain-pressure-native-mission-aim.png",
+      "work/pass6-costumes/review/romulus-hazmat-native-mission-tracker.png"
+    ]
+  },
+  "independentInventoryReview": {
+    "passed": true,
+    "receiptSha256": "a5081eb485ac6fa8cd0540b7daa8c6e4e5993dbbd5faf37e965d066cc42b1a58",
+    "scope": "20 production originals,103 cumulative,0 byte-copies,4 Covenant QA screenshots excluded, remaining counts reconciled;32 Earth selector exclusions are not32 world journeys."
+  }
+}

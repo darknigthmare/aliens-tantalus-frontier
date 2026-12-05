@@ -16,7 +16,7 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 15
+    "generatedImages": 34
   },
   "chapters": [
     {
@@ -10389,12 +10389,13 @@
       "note": "Peau brune, cheveux courts texturés, barbe ; veste de bord crème WY.",
       "source": "FX_CAST",
       "status": "silhouette corrigée, visage non photoréaliste",
-      "generatedAsset": null,
+      "generatedAsset": "morrow-idle",
       "talkRooms": [],
       "playableChapters": [
         "C05"
       ],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue/aperçu mains libres seulement; aucune apparition campagne avec ce PNG, car le pistolet WY reste imposé."
     },
     {
       "id": "kirsh",
@@ -10425,12 +10426,13 @@
       "note": "Chevelure courte bouclée asymétrique, veste ivoire et col imprimé.",
       "source": "FX_CAST",
       "status": "silhouette corrigée, visage non photoréaliste",
-      "generatedAsset": null,
+      "generatedAsset": "sylvia-idle",
       "talkRooms": [
         "R01"
       ],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "C01/index0, dialogue natif R01 et aperçu, attente mains libres seulement."
     },
     {
       "id": "arthur",
@@ -10482,12 +10484,13 @@
       "note": "Cheveux bouclés, robe de chambre crème à motifs verts ; pieds nus.",
       "source": "FX_CAST",
       "status": "silhouette corrigée, visage non photoréaliste",
-      "generatedAsset": null,
+      "generatedAsset": "boy-idle",
       "talkRooms": [
         "R31"
       ],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "C08/index7, dialogue natif R31 et aperçu, attente mains libres seulement."
     },
     {
       "id": "nibs",
@@ -10518,10 +10521,12 @@
       "note": "Silhouette dédiée ; détails fins de la tenue encore à vérifier.",
       "source": "FX_CAST",
       "status": "silhouette provisoire à affiner",
-      "generatedAsset": null,
+      "generatedAsset": "smee-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "observedAppearance20261202": "Portrait FX: cheveux courts texturés, moustache et barbe courte. Costume de groupe D23; poches et bottes partiellement occultées."
     },
     {
       "id": "slightly",
@@ -10535,10 +10540,12 @@
       "note": "Cheveux noirs, manches longues ; vêtements distincts.",
       "source": "FX_CAST",
       "status": "silhouette corrigée, visage non photoréaliste",
-      "generatedAsset": null,
+      "generatedAsset": "slightly-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "observedAppearance20261202": "Portrait FX: cheveux noirs avec raie latérale, sourcils épais, barbe légère. Costume de groupe D23."
     },
     {
       "id": "tootles",
@@ -10552,10 +10559,12 @@
       "note": "Silhouette dédiée ; variantes de scène à compléter.",
       "source": "FX_CAST",
       "status": "silhouette provisoire à affiner",
-      "generatedAsset": null,
+      "generatedAsset": "tootles-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "observedAppearance20261202": "Portrait FX: visage allongé, boucles sombres hautes. Costume de groupe D23."
     },
     {
       "id": "siberian",
@@ -10569,10 +10578,12 @@
       "note": "Tenue tactique Prodigy ; coiffure et insignes à affiner sur davantage de plans.",
       "source": "FX_CAST",
       "status": "silhouette provisoire à affiner",
-      "generatedAsset": null,
+      "generatedAsset": "siberian-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "observedAppearance20261202FXPortraits": "Portrait FX: tresses bordeaux/magenta et casque de communication, veste de secours à sangles visibles. Les jambes ne sont pas documentées."
     },
     {
       "id": "rashidi",
@@ -10586,10 +10597,12 @@
       "note": "Tenue de secours ; armes et équipement exacts par scène à compléter.",
       "source": "FX_CAST",
       "status": "silhouette provisoire à affiner",
-      "generatedAsset": null,
+      "generatedAsset": "rashidi-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "observedAppearance20261202FXPortraits": "Portrait FX: cheveux sombres ondulés, barbe courte, petite boucle argentée et chaîne fine, débardeur gris; bas de tenue adapté."
     },
     {
       "id": "atom",
@@ -10603,10 +10616,12 @@
       "note": "Conseiller de Boy Kavalier ; tenue et variantes de scène non certifiées.",
       "source": "FX_CAST",
       "status": "silhouette provisoire à affiner",
-      "generatedAsset": null,
+      "generatedAsset": "atom-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "generatedAssetScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "observedAppearance20261202FXPortraits": "Portrait FX: crâne chauve, visage rasé, costume marine, chemise blanche et cravate sombre; bas de tenue adapté."
     },
     {
       "id": "yutani",
@@ -10620,10 +10635,11 @@
       "note": "Tenue sombre et coiffure attachée ; portrait de registre, pas présence physique ajoutée à Neverland.",
       "source": "FX_CAST",
       "status": "silhouette provisoire à affiner",
-      "generatedAsset": null,
+      "generatedAsset": "yutani-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "observedAppearance20261203FX": "Portrait FX : coiffure sculptée, fines boucles dorées, vêtement sombre texturé et large col blanc croisé."
     },
     {
       "id": "zaveri",
@@ -10637,10 +10653,11 @@
       "note": "Médecin/scientifique du Maginot ; silhouette de registre dédiée, uniforme de bord stylisé.",
       "source": "FX_IMMERSIVE",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "zaveri-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "observedAppearance20261203FX": "Photo FX épisode 5 : carré sombre, débardeur côtelé écru et ceinture noire ; pose sans outil adaptée."
     },
     {
       "id": "rahim",
@@ -10654,10 +10671,11 @@
       "note": "Équipage du Maginot ; silhouette dédiée, détails de scène encore à affiner.",
       "source": "FX_IMMERSIVE",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "rahim-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "observedAppearance20261203FX": "Photo FX épisode 5 : cheveux ondulés, barbe fournie, chemise olive à poches et tricot ajouré ; insignes simplifiés."
     },
     {
       "id": "chibuzo",
@@ -10671,7 +10689,7 @@
       "note": "Membre d’équipage du Maginot ; tenue de bord stylisée.",
       "source": "EP05_SPACES",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "chibuzo-idle",
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false
@@ -10688,7 +10706,7 @@
       "note": "Ingénierie du Maginot ; tenue de travail stylisée, pas de visage photoréaliste.",
       "source": "EP05_SPACES",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "shmuel-idle",
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false
@@ -10705,7 +10723,7 @@
       "note": "Technicien de l’engineering bay ; silhouette dédiée.",
       "source": "EP05_SPACES",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "malachite-idle",
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false
@@ -10722,10 +10740,11 @@
       "note": "Équipage du Maginot ; profil visuel provisoire, variantes à compléter.",
       "source": "EP05_SPACES",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "clem-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "observedAppearancePass5FX": "Photo FX épisode5 : cheveux sombres séparés, chemise grège à manches retroussées et gilet olive à poches ; écussons simplifiés."
     },
     {
       "id": "petrovich",
@@ -10739,7 +10758,7 @@
       "note": "Équipage du Maginot ; profil visuel provisoire.",
       "source": "EP05_SPACES",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "petrovich-idle",
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false
@@ -10756,10 +10775,11 @@
       "note": "Équipage du Maginot ; profil visuel provisoire.",
       "source": "EP05_SPACES",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "teng-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "observedAppearancePass5FX": "Photo FX épisode5 : crâne chauve, veste marine à col brun et sous-col clair ; coupe frontale et poches adaptées."
     },
     {
       "id": "sullivan",
@@ -12192,6 +12212,667 @@
       "kind": "prop",
       "useSurface": "world",
       "scope": "Décoration posée sur R18-island lorsque la table raster est dessinée ; aucun nouveau volume de collision."
+    },
+    {
+      "id": "morrow-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/morrow-idle.png",
+      "bytes": 1613271,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "35ea3363c3f14dfeb2a18d2d7b79f2bf3c374e7688ff130472eeaa9f0ae007bc",
+      "gitBlobSha": "197d7612410a8d9b1d642fdc8404de602e7628f9",
+      "label": "Morrow — tenue de bord, mains libres",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-morrow"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        273,
+        18,
+        438,
+        1508
+      ],
+      "scope": "Catalogue/aperçu mains libres C05 seulement : le pistolet WY imposé en campagne conserve le rendu animé.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "sourceLimit": "Portrait only: lower body and standing pose adapted.",
+      "costumeChapter": 4
+    },
+    {
+      "id": "sylvia-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png",
+      "bytes": 1613042,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "d452af24d87d6747a07a1ebac8f436b8d4c1ac7bb67f2b9260b1fd2d03450c2e",
+      "gitBlobSha": "6a812f8a5b0530cd8ad2723ecb846cb8082d55c9",
+      "label": "Dame Sylvia — attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-sylvia"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        315,
+        14,
+        387,
+        1515
+      ],
+      "scope": "C01/index0, dialogue natif R01 et aperçu, attente mains libres seulement.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "sourceLimit": "Portrait only: lower body and standing pose adapted.",
+      "costumeChapter": 0
+    },
+    {
+      "id": "boy-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-idle.png",
+      "bytes": 1749912,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "49a16a4e1cb05aed5eaee78dfe0628e2a438c307ef26b9ebd9106fbdc0c969a5",
+      "gitBlobSha": "1aedd532af008d456d2a80662490eb698acc27e4",
+      "label": "Boy Kavalier — ensemble brodé, pieds nus",
+      "kind": "human",
+      "referenceKeys": [
+        "d23-boy-costume"
+      ],
+      "sourceClass": "official-series-publicity-still",
+      "alpha128XYWH": [
+        298,
+        11,
+        371,
+        1515
+      ],
+      "scope": "C08/index7, dialogue natif R31 et aperçu, attente mains libres seulement.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "sourceLimit": "Documented seated embroidered costume and bare feet; standing pose adapted.",
+      "costumeChapter": 7
+    },
+    {
+      "id": "smee-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/smee-idle.png",
+      "bytes": 1598291,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "d2fee08cac8c921b6b8a1c297859de974f68c69cc48320599cac0f7819f89922",
+      "gitBlobSha": "1777ea130dea30431c3981db7c6709b602ad2638",
+      "label": "Smee — tenue grise, attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-smee",
+        "d23-group-lost-boys-20261202"
+      ],
+      "sourceClass": "official-character-portrait-and-publicity-group",
+      "alpha128XYWH": [
+        266,
+        20,
+        443,
+        1501
+      ],
+      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
+      "costumeChapter": 2,
+      "catalogueOnly": true,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "slightly-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/slightly-idle.png",
+      "bytes": 1514670,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "014d27796578ed5ca12da4f6bc29e311b28aba1cef1f6b1062a8ddb5a1ad85b0",
+      "gitBlobSha": "f224454fbf25c937b735818c575e176572484ca3",
+      "label": "Slightly — tenue grise, attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-slightly",
+        "d23-group-lost-boys-20261202"
+      ],
+      "sourceClass": "official-character-portrait-and-publicity-group",
+      "alpha128XYWH": [
+        293,
+        41,
+        396,
+        1467
+      ],
+      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
+      "costumeChapter": 2,
+      "catalogueOnly": true,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "tootles-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/tootles-idle.png",
+      "bytes": 1551869,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "81e4ba7e5e01445aadbe02ef219df22890a5992f09b34049df801bd4a5871f64",
+      "gitBlobSha": "e81f2259dda086fe2b10ce56f1ba875a0d3f55cb",
+      "label": "Tootles — tenue grise, attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-tootles",
+        "d23-group-lost-boys-20261202"
+      ],
+      "sourceClass": "official-character-portrait-and-publicity-group",
+      "alpha128XYWH": [
+        280,
+        23,
+        402,
+        1493
+      ],
+      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
+      "costumeChapter": 2,
+      "catalogueOnly": true,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "siberian-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/siberian-idle.png",
+      "bytes": 1579502,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "ededb5224cb3a64ecb6ec99916e29c91a14389e827f6dab99927117051e3b590",
+      "gitBlobSha": "a7e522eebb7bf5f06e1633037e3a3cd648d041fb",
+      "label": "Siberian — tresses et casque de communication",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-siberian"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        287,
+        23,
+        433,
+        1505
+      ],
+      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "rashidi-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png",
+      "bytes": 1592090,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "740fded0df7889ccdc5188a3ccd9a2821efcbad5d42a75864fc9f00436f181fb",
+      "gitBlobSha": "ecab4c3993e6f3f7c0fe90553619f8cffadced4e",
+      "label": "Rashidi — débardeur gris",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-rashidi"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        274,
+        10,
+        438,
+        1519
+      ],
+      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "atom-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/atom-idle.png",
+      "bytes": 1335054,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "094d8c6bde2b12cf0f57ff925c439dc9b0083bfe35bf8239dea319a5317d4de8",
+      "gitBlobSha": "d5acceee4991bbe8cae182dd2fbd4b942f42acac",
+      "label": "Atom Eins — costume marine",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-atom"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        290,
+        20,
+        425,
+        1508
+      ],
+      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "yutani-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/yutani-idle.png",
+      "bytes": 1455116,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "81b43c0e88379da4038ffc4400407175e483c8c8f9dfe64b8f1be523d68a1abd",
+      "gitBlobSha": "abb80b4699e6193fc16411323a36dff16b6afc7a",
+      "label": "Yutani — portrait FX adapté",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass4-yutani"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        305,
+        14,
+        399,
+        1512
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only head and shoulders documented. Lower jacket, trousers, footwear, side pose, face direction and reverse side are adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "zaveri-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png",
+      "bytes": 1581347,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "5724bd90e1287b3b122f3cc0b1fbd873e553d3c3a9cab60b9c4fc24118002536",
+      "gitBlobSha": "0401f481b00d1e7d175d457b43007434110c5daf",
+      "label": "Dr. Zaveri — débardeur écru, sans outil",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass4-zaveri"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        300,
+        19,
+        401,
+        1502
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Source is a turned upper-body action with a blowtorch. Empty-handed upright pose, full trouser legs, boots, simplified belt/holster and reverse side are adaptations; no tool action reproduced. FX alt spells Zaverni; the established character ID remains zaveri.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "rahim-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rahim-idle.png",
+      "bytes": 1652021,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "64f1255e5751438bce8faefdd73db3e5b273d01b9093aec922b6d0e5303c1ced",
+      "gitBlobSha": "4490f9b73fce9b3af04b1edd6f943cee4b64244f",
+      "label": "Rahim — chemise olive",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass4-rahim"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        265,
+        9,
+        465,
+        1521
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only upper body documented. Lower trousers, footwear, relaxed arms, reverse side and simplified/omitted shoulder/chest insignia are adaptations; name typography is not certified.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "clem-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/clem-idle.png",
+      "bytes": 1681135,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "ec2b32f29fa605bd3725f3f4acc285d7820c9b503a0a0475c911b8c414ceadd6",
+      "gitBlobSha": "b80306fdaa55a4746d8a74ed3f0a0c01fe2311b2",
+      "label": "Clem — gilet olive du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass5-clem"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        278,
+        20,
+        457,
+        1508
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Seated photograph documents face, shirt, vest and partial trousers only. Standing pose, full lower legs, footwear, rear/reverse side and unreadable patch glyphs are adaptations; facial likeness is not certified.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "teng-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/teng-idle.png",
+      "bytes": 1420548,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "388e2ef0222e863adc3532f49699987366417855b30b35bc590674986be29203",
+      "gitBlobSha": "de382cc0cb42b0ef8824a2b175e222847f5f2718",
+      "label": "Teng — veste marine à col brun",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass5-teng"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        256,
+        17,
+        451,
+        1509
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Photograph documents bald head, brown collar and partial navy jacket only. Standing frontal construction, pocket layout, cuffs, waistband, trousers, footwear and rear/reverse side are adaptations; facial likeness and insignia are not certified.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "chibuzo-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png",
+      "bytes": 1561785,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "22e39e311a8c4f9bf15416d529ec0aa11887871e4f5b00e8c44ad12c8930fe47",
+      "gitBlobSha": "7f4256827e26c2947d8b4dffef000c553cff069a",
+      "label": "Chibuzo — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-group"
+      ],
+      "sourceClass": "official-episode5-still-with-published-spatial-caption",
+      "alpha128XYWH": [
+        288,
+        17,
+        429,
+        1505
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+    },
+    {
+      "id": "malachite-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/malachite-idle.png",
+      "bytes": 1555072,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "e8eead391ce1962ee694d4ef06ca2165b640ac471c861baca3badc3a496795ce",
+      "gitBlobSha": "dfdf002625ae62a23ff50bad515a86b46cf43857",
+      "label": "Malachite — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-group"
+      ],
+      "sourceClass": "official-episode5-still-with-published-spatial-caption",
+      "alpha128XYWH": [
+        261,
+        15,
+        435,
+        1508
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+    },
+    {
+      "id": "shmuel-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png",
+      "bytes": 1617404,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "63abaa9e5091c844e3f9964f0aa5abbeaa390a68cbb0da222fa21450c5f81cb6",
+      "gitBlobSha": "7cbd25fd4422b88dd41e267887e4099086d3600c",
+      "label": "Shmuel — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-group"
+      ],
+      "sourceClass": "official-episode5-still-with-published-spatial-caption",
+      "alpha128XYWH": [
+        257,
+        11,
+        465,
+        1515
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+    },
+    {
+      "id": "petrovich-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png",
+      "bytes": 1690958,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "5efa2057d774c84507888906fe5d23bc760afadabddcc1cefbffb476fadc09a4",
+      "gitBlobSha": "c43d6f70e2e79e86c5c1f89a4cd04c2a6bce5b1a",
+      "label": "Petrovich — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-petrovitch-opening"
+      ],
+      "sourceClass": "official-fx-opening-frame-with-readable-character-name-tape",
+      "alpha128XYWH": [
+        268,
+        16,
+        446,
+        1512
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Official FX opening frame at 260.000 s identifies PETROVITCH by readable chest tape, not actor resemblance. Only seated head and upper costume documented. Standing pose, trousers, footwear, rear, reverse profile and occluded tailoring adapted. Face, hair, insignia glyphs and colours under scene lighting not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-opening-scene",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds.",
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "id": "curly-neverland-idle",
+      "label": "Curly — tenue marine de Neverland",
+      "kind": "human",
+      "roleId": "curly",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png",
+      "bytes": 1462300,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "3801b9940c7bcd73febfd9f8b1ab842db940bc9b75a750b6eae68c5792580af4",
+      "gitBlobSha": "2cc4c06bbee82d1ee1b87cb026fbe1aad79eb1de",
+      "alpha128XYWH": [
+        284,
+        20,
+        425,
+        1505
+      ],
+      "referenceKeys": [
+        "credits-fx-e04-curly-neverland"
+      ],
+      "sourceClass": "fx-individually-captioned-press-photograph-with-costume-designer-interview",
+      "scope": "Existing Curly talk actor only: R21/AE-21/chapter index5. No body, task, text, collider, reward or save field added.",
+      "useSurface": "world",
+      "screenExact": false,
+      "animationFrames": 1,
+      "costumeChapter": 5,
+      "nativeRoomId": "R21",
+      "nativeTaskId": "AE-21",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "existing-native-talk-actor-idle",
+      "fullBodyReferenceAvailable": false,
+      "sourceLimit": "Navy tee, belt, braids and partial trousers from captioned FX E04 photograph. Standing pose, lower legs, shoes, reverse profile and occluded tailoring adapted. R21/C06 is an existing authored adaptation, not a reconstruction of that photograph. Original faint alpha halo retained without editing.",
+      "renderer": {
+        "bounds": [
+          284,
+          20,
+          425,
+          1505
+        ],
+        "source": [
+          276,
+          12,
+          441,
+          1521
+        ],
+        "pivot": [
+          496.5,
+          1525
+        ],
+        "exact": false
+      }
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -12544,24 +13225,6 @@
   ],
   "remaining": {
     "humansWithoutIndividualPNG": [
-      "morrow",
-      "sylvia",
-      "boy",
-      "smee",
-      "slightly",
-      "tootles",
-      "siberian",
-      "rashidi",
-      "atom",
-      "yutani",
-      "zaveri",
-      "rahim",
-      "chibuzo",
-      "shmuel",
-      "malachite",
-      "clem",
-      "petrovich",
-      "teng",
       "sullivan"
     ],
     "creatureProfilesWithoutNewPNG": [
@@ -12578,7 +13241,23 @@
     "gameWorldUseMissingForGeneratedCharacters": [
       "kirsh-idle",
       "curly-idle",
-      "nibs-idle"
+      "nibs-idle",
+      "morrow-idle",
+      "smee-idle",
+      "slightly-idle",
+      "tootles-idle",
+      "siberian-idle",
+      "rashidi-idle",
+      "atom-idle",
+      "yutani-idle",
+      "zaveri-idle",
+      "rahim-idle",
+      "clem-idle",
+      "teng-idle",
+      "chibuzo-idle",
+      "malachite-idle",
+      "shmuel-idle",
+      "petrovich-idle"
     ],
     "roomMetricBlueprints": "not obtained",
     "completeRoomRasterBackgrounds": 0,

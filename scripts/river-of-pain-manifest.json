@@ -1206,7 +1206,7 @@
   "unrecovered": [
     "Version 0.10 locale mentionnée dans le suivi ; aucun fichier source ni paquet sauvegardé retrouvé."
   ],
-  "visualManifestSha256": "afa580a38a45c066e4bb4cc51aa0f5116410def6fd161ffbfb46927931dffa5c",
+  "visualManifestSha256": "232e26ca7e4d7449f399b83c43f19f9607371c572857c45dfe2da74e75a6b3b8",
   "visualAssets": [
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-idle-right.png",
@@ -1519,6 +1519,98 @@
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-linen.png",
       "sha256": "9a86cd2a3c66a192532850688fdeab2a3ab81f4728aa4c8da75cb44765b798aa"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-crouch-stowed-right.png",
+      "sha256": "c6cdf0bec8ab54e78d791f773271173cdf3765c9f944bd74a2a9f0d38e33f9d1"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-crouch-stowed-right.png",
+      "sha256": "a32afe0543e2d15b7494afffa734b143ca8e02956eef737c715a20f6cb0bc2b4"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-crouch-pulse-right.png",
+      "sha256": "a3e0926b59ab6d7ba83cb64fe15b67905fcf5bb40907a9822bdd0f60f4ec2768"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-crouch-pulse-right.png",
+      "sha256": "5fac3c67a44fb3b5e7440796a9bfaacf1653d74969b78465c167e31baa214e22"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-idle-pulse-right.png",
+      "sha256": "e4310c0a4cf1bdda88ef165b884a1d4e928b6a0b6dc45f779e613157d696ecee"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-idle-pulse-right.png",
+      "sha256": "54d665df232d324a21d37dbe6feb58f2eb458084542d945588d885f55920a427"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-crouch-right.png",
+      "sha256": "2a7c8a0d80e987ebb79f578de056306394495c519fcc058bcb64b83e8fde0ba4"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png",
+      "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-dead-right.png",
+      "sha256": "a856860b93e01d0b5fc862b7b592c99ab4c10515e3d2accad3c1dbb46b7ed0fb"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/facehugger-dead-right.png",
+      "sha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-console.png",
+      "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-arcade.png",
+      "sha256": "39afbcbb36b73fbb33ade2d41bbbf064d610358a14924acabc7d87eb2d40a4f3"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-washer.png",
+      "sha256": "3e71db67114265aded90cfc9e4c5cd36f831a74e889bab59317425bb9b89e670"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-grille.png",
+      "sha256": "c46f7b9ae0c8f82186b0b99104a4cc6db46f18224912a3b2597ba7735cc92338"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-hatch.png",
+      "sha256": "cf4b3456ec370f4a34c360f11b89fff707b2e8145fc952b299a224d66039ec97"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-crate.png",
+      "sha256": "aaea4483eb13436bd789ebe2b85369461c1d6304431d31cf4c5beaa482e0d74d"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-gantry.png",
+      "sha256": "e9e566d645762045c662f89c24f46728ad359013a4507eaf03985730fae09e53"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-valve.png",
+      "sha256": "74e6cda8ecb7038d5486cab16789c6ff4b16bc8613644d4a79f8ceeb82a30110"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-turbine.png",
+      "sha256": "462ae598e9913d461102d55ccfb61cef0fa248afc59dd54655376cb38acac24c"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-bed.png",
+      "sha256": "2b861e21c6b72352b87cb2edbe6ba0ff8448aed8c6c2586fafb6820cc2ba7cfc"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-tank.png",
+      "sha256": "f6eaf720807a932c2f0342d08f2bcc87d2a3ab16c2c9030edcd22e1ab3d502bf"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-beacon.png",
+      "sha256": "7d75cc397b0aec5845806378d8941dee6ca226b941e52c77c9d05ab5b76d81d3"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-fuel.png",
+      "sha256": "db54b44dcfc8061d2db4ffa503ce7d951c628e4de9598962fee0305fe33720b3"
     }
   ]
 }

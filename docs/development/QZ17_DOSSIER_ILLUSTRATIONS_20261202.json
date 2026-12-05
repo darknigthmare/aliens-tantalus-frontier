@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "scope": "Three original Tantalus dossier reconstructions; image display follows the existing acquired-piece rules.",
+  "tool": "image_gen.imagegen",
+  "projectReferences": [
+    {
+      "path": "docs/narrative/CAMPAGNE_PRINCIPALE.md",
+      "sections": [
+        "5.7",
+        "5.4",
+        "5.5"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "priority-1843",
+      "path": "/assets/story/qz17-v188/priority-1843.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2656950,
+      "sha256": "e7c1c5afce09c26ff9717d0127106949a87bf689899d328b67111e1040bdb3e6",
+      "sourcePixelsChanged": false,
+      "verified1to1": false,
+      "originalFilename": "exec-c60e4b58-bd02-4666-80f6-c5ae155efc3e.png"
+    },
+    {
+      "id": "bishop-directive",
+      "path": "/assets/story/qz17-v188/bishop-directive.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2565338,
+      "sha256": "f6488f25f05c1f844cd6782d1e0b92b182f5fa20941de75a6a42c62bc90e6f34",
+      "sourcePixelsChanged": false,
+      "verified1to1": false,
+      "originalFilename": "exec-0dac7faf-8e0a-4185-af43-3ca9249c450e.png"
+    },
+    {
+      "id": "depot-cradles",
+      "path": "/assets/story/qz17-v188/depot-cradles.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2703685,
+      "sha256": "c09c4badab27edc07886bfcbab147397747a5c0267361da8963a37d394dfc3ce",
+      "sourcePixelsChanged": false,
+      "verified1to1": false,
+      "originalFilename": "exec-b4e02ac8-a176-4225-8183-74f75172c066.png"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "priority-1843",
+      "prompt": "Create one original finished cinematic illustration for the existing French retro-industrial science-fiction game ALIENS: TANTALUS FRONTIER. Landscape aspect ratio 3:2, richly painted realistic production-design illustration, restrained 1980s industrial spaceship materials, scuffed dark olive metal, physical toggle switches, curved CRT glass, practical amber and pale green lights, subtle photographic grain. This depicts an ORIGINAL project setting described below, not a reconstruction of any film frame. No modern touchscreens, holograms, neon cyberpunk, logos, watermarks or readable lettering; text and factual claims are rendered separately by the game. Keep the important subject fully visible in the central 80% with breathing room. No humans, no weapons, no visible creature, no invented perpetrator or identifying badge. Opaque full-bleed illustration. Subject: a dockside freight-priority control desk at QZ-18. In the foreground, a battered wedge-shaped CRT terminal and a physical routing lever; its screen contains non-readable amber routing blocks with one active cargo lane and a muted secondary emergency lane, absolutely no legible letters or numbers. Behind a wire-reinforced industrial window is a CLOSED ribbed refrigerated cargo container resting on a rail cradle, cold condensation under dim dock lighting. A paper printout lies face down. The scene must suggest an administrative decision favoring cargo over distress without depicting any person, named author, passenger, or contents of the container. It illustrates the already acquired dossier entry 'Freight priority at 18:43 authorised from Asphodèle', but do not draw any time or words. Eye-level three-quarter camera, medium close view of control desk and closed freight beyond."
+    },
+    {
+      "id": "bishop-directive",
+      "prompt": "Create one original finished cinematic illustration for the existing French retro-industrial science-fiction game ALIENS: TANTALUS FRONTIER. Landscape aspect ratio 3:2, richly painted realistic production-design illustration, restrained 1980s industrial spaceship materials, scuffed dark olive metal, physical toggle switches, curved CRT glass, practical amber and pale green lights, subtle photographic grain. This depicts an ORIGINAL project setting described below, not a reconstruction of any film frame. No modern touchscreens, holograms, neon cyberpunk, logos, watermarks or readable lettering; text and factual claims are rendered separately by the game. Keep the important subject fully visible in the central 80% with breathing room. No humans, no weapons, no visible creature, no invented perpetrator or identifying badge. Opaque full-bleed illustration. Subject: an unmanned quarantine control station aboard the USS Tantalus. Main subject is a squat retro CRT console on a wall-mounted metal shelf. Its screen has non-readable pale green status bars and one amber pause indicator. Immediately beside it, a heavy protective transparent flip-cover sits over the physical incineration switch; the switch is idle, not on fire. Through a narrow reinforced-glass window beyond is a sealed empty quarantine room with closed industrial shutters, visible floor and harsh white practical lighting. Coiled communications cable and a closed thin maintenance binder at the console. No android, person, face, embryo, creature, open specimen, written order or readable words. This is an atmosphere illustration of the acquired BISHOP-9 preservation-directive log; the image must not choose captured-versus-destroyed outcome or invent a hidden culprit. Clean compelling still life, claustrophobic industrial tension, camera slightly above the desk."
+    },
+    {
+      "id": "depot-cradles",
+      "prompt": "Create one original finished cinematic illustration for the existing French retro-industrial science-fiction game ALIENS: TANTALUS FRONTIER. Landscape aspect ratio 3:2, richly painted realistic production-design illustration, restrained 1980s industrial spaceship materials, scuffed dark olive metal, physical toggle switches, curved CRT glass, practical amber and pale green lights, subtle photographic grain. This depicts an ORIGINAL project setting described below, not a reconstruction of any film frame. No modern touchscreens, holograms, neon cyberpunk, logos, watermarks or readable lettering; text and factual claims are rendered separately by the game. Keep the important subject fully visible in the central 80% with breathing room. No humans, no weapons, no visible creature, no invented perpetrator or identifying badge. Opaque full-bleed illustration. Subject: an abandoned underground biological freight depot in the original Cocyte colony setting. Central subject: two OPEN EMPTY refrigerated steel transport cradles with bent inner retaining brackets, condensation and frost at the lower edge. Dense black organic resin climbs the industrial rear wall and forms several EMPTY elongated cocoon shells, their openings dark but clearly containing no human bodies. A compact mechanical recording unit is bolted beside the cradles, with no identifiable signature or legible text. Steel loading rails in the floor lead to a distant closed cold-store door. Restrained cold grey-blue practical light with one distant amber worklamp; grounded heavy industrial architecture. No eggs, facehuggers, xenomorphs, humans, blood, gore, logos or numbered markings. This illustrates the existing Act IV dossier discovery of cradles and cocoons and must preserve uncertainty about cargo contents and who moved them. Wide three-quarter composition, clear foreground cradle silhouette and readable empty resin shells behind."
+    }
+  ],
+  "runtime": {
+    "module": "src/story-dossier-illustrations-v188.js",
+    "consumer": "src/app.js renderCommandMissionsV110, actual story-dossier-v188 list",
+    "ownershipAuthority": "storyDossierV188, unchanged",
+    "requestPolicy": "Absent piece: no detail, image element or request. Acquired piece: native details summary Illustration; request only on opening; successfully decoded full image and translated reconstruction caption.",
+    "errorPolicy": "Keep existing dossier text and summary; append translated unavailable message; no image/figure/reserved image box."
+  },
+  "limitations": [
+    "These pictures are original project adaptations, not film frames or photographic evidence.",
+    "No acquisition, clue, testimony, signer identity, cargo occupant or narrative outcome is granted by an illustration.",
+    "The closed freight container conceals its contents; the quarantine room is empty; transport cradles and cocoon shells are empty.",
+    "No film or canonical 1:1 likeness certified; captions identify reconstructions.",
+    "Source generated PNG pixels are preserved unchanged; responsive display shows the complete image without cropping."
+  ],
+  "validation": {
+    "status": "SCOPED_NATIVE_COMMAND_PASS",
+    "historicalEvidenceTransferred": false,
+    "node": {
+      "command": "node --test scripts/verify-story-dossier-illustrations-v188.mjs scripts/verify-story-dossier-v188.mjs",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "newIllustrationTests": 7,
+      "existingDossierRuleTests": 4,
+      "logSha256": "48ace5e3d3240c91a4483391349901c1eaac65fe94792c2e626676dabc7e8826"
+    },
+    "browser": {
+      "command": "python3 scripts/qa-story-dossier-illustrations-v188.py --base http://127.0.0.1:4190 --output <empty-external-output>",
+      "ok": true,
+      "passedChecks": 10,
+      "source": "Current source application served from the checkout; source/asset digests verified unchanged before and after the journey.",
+      "fixtureMethod": "Import disclosed empty/acquired Save fixtures through the native picker; Command view, native details clicks, real language control, viewport change and profile reload. Browser evaluation reads evidence only.",
+      "fixtures": [
+        {
+          "name": "empty-fixture.json",
+          "sha256": "2ca1bad45659e388994400853fded29b76e70c232a13d042c3dfd8e7399d859d",
+          "declaration": "No dossier piece; cinematic viewing flags only, no archive verdict or completed depot."
+        },
+        {
+          "name": "acquired-fixture.json",
+          "sha256": "8d9052209c1d2219d462691600c4762673e7d17b207e624e0c9f5a94c376b2de",
+          "declaration": "Three already acquired dossier pieces plus all cinematic viewing flags to prevent incidental overlays."
+        }
+      ],
+      "requestFindings": {
+        "absentDossier": 0,
+        "acquiredClosedDetails": 0,
+        "firstOpenRequests": 3,
+        "reloadSelectedRequest": 1,
+        "deliberate404Requests": 1
+      },
+      "evidenceUnchanged": true,
+      "desktopViewport": [
+        1440,
+        1000
+      ],
+      "mobileViewport": [
+        390,
+        844
+      ],
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "nativeProfileReload": true,
+      "expectedImageErrors": [
+        {
+          "scenario": "declared-image-404",
+          "path": "/assets/story/qz17-v188/bishop-directive.png",
+          "status": 404
+        }
+      ],
+      "unexpectedPageErrors": [],
+      "unexpectedResourceErrors": [],
+      "captures": [
+        "empty-dossier.png",
+        "priority-1843-desktop.png",
+        "bishop-directive-desktop.png",
+        "depot-cradles-desktop.png",
+        "priority-1843-mobile.png",
+        "bishop-directive-mobile.png",
+        "depot-cradles-mobile.png",
+        "image-failure-text.png"
+      ],
+      "reportSha256": "beee6eb3918460f1a36239fc1baaded69220256dcb7f95436c6663b98437b08f",
+      "limitations": [
+        "Automated UI observations, not campaign completion or human/franchise 1:1 approval.",
+        "Three acquired pieces are a declared initial fixture, never rewards created by viewing artwork.",
+        "One image 404 is deliberately injected to inspect the text fallback.",
+        "Browser contexts block service workers to isolate the current source; static SW admission deliberately excludes the three images.",
+        "Synthetic acquired-piece fixtures establish display and persistence only, not a played campaign or new clue acquisition."
+      ]
+    },
+    "sourceSha256": {
+      "src/story-dossier-illustrations-v188.js": "cb1ec0bc0ee4d157ee52791376c45022ec9a671864b7f67855f071ba580e2a81",
+      "src/app.js": "f4e381e6824261b4ea48a373418d50d38a55c7b37af782d4f95e084d77d0c4b0",
+      "styles.css": "ac1b34645d3e63cd4cf25f6b34278de00fa21ed316b386ba74d9a322fa3bb82e",
+      "assets/story/qz17-v188/bishop-directive.png": "f6488f25f05c1f844cd6782d1e0b92b182f5fa20941de75a6a42c62bc90e6f34",
+      "assets/story/qz17-v188/depot-cradles.png": "c09c4badab27edc07886bfcbab147397747a5c0267361da8963a37d394dfc3ce",
+      "assets/story/qz17-v188/priority-1843.png": "e7c1c5afce09c26ff9717d0127106949a87bf689899d328b67111e1040bdb3e6"
+    }
+  }
+}

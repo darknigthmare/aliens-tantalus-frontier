@@ -1,0 +1,238 @@
+{
+  "schema": 185,
+  "baseCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+  "scope": "Two existing missing costume identities; original generated clothing adaptations on the existing Echo9 operator.",
+  "outfits": [
+    {
+      "id": "outfit-rain-pressure-v185",
+      "costumeId": "franchise-rain-pressure",
+      "slug": "rain-pressure",
+      "name": "Pression Renaissance · adaptation Rain",
+      "label": "Pression Renaissance · adaptation Rain",
+      "sourceWork": "Alien: Romulus (2024)",
+      "sourceCharacter": "Rain · combinaison de pression",
+      "description": "Coton ciré ocre matelassé, soufflets sombres et raccords gris vieillis ; casque et pack à deux cylindres cosmétiques amovibles, adaptés sur votre opérateur.",
+      "collection": "franchise-modular-v185",
+      "provenance": "costume-designer-photograph-adaptation",
+      "references": [
+        "https://www.caftcad.com/alien-romulus"
+      ],
+      "limits": [
+        "Références : photographies du costume et du casque fournies par le costumier Carlos Rosario, avec un still officiel du studio.",
+        "Face du torse partiellement visible, vues opposées, petits raccords et tuyaux adaptés ; visière rendue sans surface vitrée pour conserver votre visage.",
+        "Casque et pack cosmétiques sans protection, réserve d’air, outil ou arme supplémentaires ; fidélité exacte non certifiée."
+      ],
+      "exact": false,
+      "cosmeticOnly": true,
+      "runtimeMode": "separated-echo9-parts",
+      "slots": {
+        "helmet": "helmet-rain-pressure-v185",
+        "mask": null,
+        "torso": "torso-rain-pressure-v185",
+        "arms": "arms-rain-pressure-v185",
+        "legs": "legs-rain-pressure-v185",
+        "back": "back-rain-pressure-v185"
+      }
+    },
+    {
+      "id": "outfit-romulus-hazmat-v185",
+      "costumeId": "franchise-romulus-hazmat",
+      "slug": "romulus-hazmat",
+      "name": "Récupération Renaissance · adaptation latex",
+      "label": "Récupération Renaissance · adaptation latex",
+      "sourceWork": "Alien: Romulus (2024)",
+      "sourceCharacter": "Équipe de récupération · essayage hazmat",
+      "description": "Combinaison latex jaune, harnais noir à trois lignes claires, gants et bottes noirs ; capuche à visière opaque amovible, sans pack dorsal inventé.",
+      "collection": "franchise-modular-v185",
+      "provenance": "costume-designer-photograph-adaptation",
+      "references": [
+        "https://www.caftcad.com/alien-romulus"
+      ],
+      "limits": [
+        "Référence : photographie intégrale d’essayage du costumier Carlos Rosario et patch Renaissance ; aucune vue arrière inspectée.",
+        "Vues opposées, plis et patch simplifiés ; visière noire opaque fidèle à l’essayage, identité de votre opérateur conservée sous la capuche.",
+        "Capuche et tuyau purement cosmétiques ; aucun filtre, protection, outil ou arme fonctionnels ajoutés ; fidélité exacte non certifiée."
+      ],
+      "exact": false,
+      "cosmeticOnly": true,
+      "runtimeMode": "separated-echo9-parts",
+      "slots": {
+        "helmet": "helmet-romulus-hazmat-v185",
+        "mask": null,
+        "torso": "torso-romulus-hazmat-v185",
+        "arms": "arms-romulus-hazmat-v185",
+        "legs": "legs-romulus-hazmat-v185",
+        "back": null
+      }
+    }
+  ],
+  "sourceReference": {
+    "page": "https://www.caftcad.com/alien-romulus",
+    "nature": "First-person costume-designer interview by CAFTCAD, with designer Carlos Rosario production/fitting photographs and an official 20th Century Studios still; inspected locally before generation.",
+    "identityEvidence": [
+      "The article credits Carlos Rosario as costume designer and explicitly captions the pressure suit and helmet for the lead character Rain, executed by Joshua Balster and SCPS.",
+      "Rosario explicitly describes the designed latex hazmat suits for the opening sequence; the adjacent caption identifies a latex hazmat suit with scientific Renaissance rubber patch.",
+      "The still is credited to 20th Century Studios and explicitly identifies Rain Carradine.",
+      "Identification uses primary article captions, designer statements and the visible fitting board; no filename-only attribution."
+    ],
+    "usedPhotographs": [
+      {
+        "file": "rain-pressure-front.jpg",
+        "page": "https://www.caftcad.com/alien-romulus",
+        "sha256": "b68966bc008ecc2fa77824b64eecf4b7086e8dc3858d6f56b4de48dab0ce94e8",
+        "visuallyInspected": true,
+        "visible": "Full body three-quarter rear: waxed ochre cotton, grey shoulder metal, dark bellows, black harness, two horizontal back cylinders, one fully visible grey boot. This local filename is historical; the view is rear, not front."
+      },
+      {
+        "file": "rain-pressure-helmet.jpg",
+        "page": "https://www.caftcad.com/alien-romulus",
+        "sha256": "3c8ec26cd004b75f7f49bdb314dceae0d24115b8ae0d51a59db0f5d1576a994d",
+        "visuallyInspected": true,
+        "visible": "Helmet rear and side close-up supplied by designer, plus printed side profile board; wear, vents, connectors and neck ring visible."
+      },
+      {
+        "file": "rain-studio-still.jpg",
+        "page": "https://www.caftcad.com/alien-romulus",
+        "sha256": "4ba318d99586a255ae9dc046e03b42047d7322ccaf135130147f41422b3e7250",
+        "visuallyInspected": true,
+        "visible": "Official 20th Century Studios still of Rain supplied on designer interview page; face, transparent visor, neck and partial shoulders visible; no complete front torso view."
+      },
+      {
+        "file": "romulus-hazmat.jpg",
+        "page": "https://www.caftcad.com/alien-romulus",
+        "sha256": "b59dbcc628f6191cfed6f90e70f5ff9186c0474eb6e89769dd178edf9ab23a2f",
+        "visuallyInspected": true,
+        "visible": "Designer fitting board: complete front of yellow latex hazmat costume with black visor/white rim, harness, three stripe waist belt, black rubber gloves and black boots; large Renaissance patch alongside."
+      }
+    ],
+    "manufacturerConfirmation": {
+      "page": "https://scpsunlimited.com/specialty-costume-fabrication/",
+      "text": "SCPS explicitly states it created the spacesuit for Rain Carradine alongside Carlos Rosario.",
+      "photographInspected": false,
+      "limit": "Direct image download returned a SiteGround bot interstitial. That image is not used as a visual reference."
+    }
+  },
+  "assets": [
+    {
+      "id": "player.echo9.costume-parts-v185.rain-pressure.upper",
+      "kind": "costume-upper-parts",
+      "rigType": "echo9",
+      "imageKey": "playerCostumePartsV185:rain-pressure:upper",
+      "path": "/assets/openai/sprites/player/costume-parts-v185/rain-pressure/upper.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "033969bf9508ee270294de5fba3ce1091c04b83dbd2fa1961428a4ff5198591f",
+      "sourceFacing": 1,
+      "exact": false,
+      "visualStatus": "adapted-separated-outfit-parts",
+      "provenance": "imagegen-adaptation-of-documented-costume-reference",
+      "pixelEditsAfterGeneration": false,
+      "originalBytesUnmodified": true
+    },
+    {
+      "id": "player.echo9.costume-parts-v185.rain-pressure.legs",
+      "kind": "costume-legs-parts",
+      "rigType": "echo9",
+      "imageKey": "playerCostumePartsV185:rain-pressure:legs",
+      "path": "/assets/openai/sprites/player/costume-parts-v185/rain-pressure/legs.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d8c37e9e443eec53af25b670d61264124bda6f76a7c9ed5464576a3e401593a4",
+      "sourceFacing": 1,
+      "exact": false,
+      "visualStatus": "adapted-separated-outfit-parts",
+      "provenance": "imagegen-adaptation-of-documented-costume-reference",
+      "pixelEditsAfterGeneration": false,
+      "originalBytesUnmodified": true
+    },
+    {
+      "id": "player.echo9.costume-parts-v185.romulus-hazmat.upper",
+      "kind": "costume-upper-parts",
+      "rigType": "echo9",
+      "imageKey": "playerCostumePartsV185:romulus-hazmat:upper",
+      "path": "/assets/openai/sprites/player/costume-parts-v185/romulus-hazmat/upper.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a529549939ff24ba89af394762879d23c01a9284f7d509fa486cb46403d01a55",
+      "sourceFacing": 1,
+      "exact": false,
+      "visualStatus": "adapted-separated-outfit-parts",
+      "provenance": "imagegen-adaptation-of-documented-costume-reference",
+      "pixelEditsAfterGeneration": false,
+      "originalBytesUnmodified": true
+    },
+    {
+      "id": "player.echo9.costume-parts-v185.romulus-hazmat.legs",
+      "kind": "costume-legs-parts",
+      "rigType": "echo9",
+      "imageKey": "playerCostumePartsV185:romulus-hazmat:legs",
+      "path": "/assets/openai/sprites/player/costume-parts-v185/romulus-hazmat/legs.png",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ab35a0f9a940a02c2b58096b3c15b5381949f7dcdf7a0e9ea5913973bd09c855",
+      "sourceFacing": 1,
+      "exact": false,
+      "visualStatus": "adapted-separated-outfit-parts",
+      "provenance": "imagegen-adaptation-of-documented-costume-reference",
+      "pixelEditsAfterGeneration": false,
+      "originalBytesUnmodified": true
+    }
+  ],
+  "generation": {
+    "tool": "image_gen",
+    "calls": 5,
+    "retainedAtlases": 4,
+    "technicalRetries": 1,
+    "retryReason": "First Rain lower atlas left two far-shin components without the documented tan quilted gaiter panel; corrected by image generation only.",
+    "pixelEditsAfterFinalImageGeneration": false,
+    "templateRole": "Existing native V183 modular atlas supplies layout and anatomical geometry only; costume appearance derives from the inspected Romulus references.",
+    "exact": false
+  },
+  "geometry": {
+    "runtimeBodyPartsMeasured": 50,
+    "helmetOrHoodPartsMeasured": 4,
+    "backPackPartsMeasured": 1,
+    "method": "Native alpha connected-component measurement, anatomical anchor transfer, and real preview/hub calibration. Opposite views are adaptations.",
+    "alpha": "Transparent outer canvas and neck/arm apertures measured; Rain visor opening transparent as a technical adaptation, hazmat visor intentionally opaque as photographed.",
+    "slots": "Rain torso/arms/legs/helmet/back; hazmat torso/arms/legs/helmet, no back or mask. Six existing cosmetic slots preserved.",
+    "feet": "Four separate original shoe/boot views per atlas, with measured actual opaque sole pixels. No resizing or pixel edits after generation."
+  },
+  "validation": {
+    "specificNode": "scripts/verify-costume-parts-v185.mjs",
+    "nativePilot": "scripts/qa-costume-parts-v185.py",
+    "nativeModes": "Explicit --source-tree for dev; default requires full source commit, build ID, exact build-info SHA and manifest identity. Served costume modules and local pixels are checked before/after.",
+    "sourceResult": {
+      "status": "passed",
+      "specificNodeTests": 7,
+      "combinedNodeSuites": 6,
+      "combinedNodeTests": 83,
+      "failed": 0,
+      "skipped": 0,
+      "nativeChecks": 28,
+      "nativeCaptures": 202,
+      "coldReloadHubMissionChecks": 6,
+      "observedSourceFiles": 109,
+      "observedServedPipelineModules": 6,
+      "sourceAndPixelsUnchanged": true,
+      "chromium": "154.0.8037.57"
+    },
+    "builtResult": "Pending immutable-build replay; no prior source/build QA transferred."
+  },
+  "limits": [
+    "Generation and mechanical tests do not certify canonical 1:1 fidelity. All assets and outfits explicitly exact:false.",
+    "Rain front torso is incompletely documented; chest straps, small fittings, opposite views and compact two-cylinder pack scale are adapted. Clear visor surface is omitted so the existing Echo9 face remains visible.",
+    "Hazmat rear and lateral views are not documented. Rubber folds, simplified Renaissance badge, opposite-facing hood and hose placement are adaptations; no pack invented. Its opaque cosmetic visor can conceal the existing face without replacing identity.",
+    "Six generated torso silhouettes per upper atlas feed the existing three-family torso renderer; views mirror according to its established runtime contract. No claim of independent canonical front/back detail.",
+    "Very faint outer red RGB remnants on hazmat generation have alpha <=5/255; source PNG bytes remain untouched. Light/dark native fixtures are inspected to assess actual compositing.",
+    "The cosmetic pack, helmet, hood and hose add no armour, oxygen, filter, weapon, tool, inventory resource or functional equipment.",
+    "All 31 franchise costume IDs are preserved. Six still-missing costume entries remain open after these two integrations."
+  ]
+}

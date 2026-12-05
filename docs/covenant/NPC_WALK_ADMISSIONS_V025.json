@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "release": "0.25.0",
+  "sourceManifest": "assets/openai/sprites/alien-covenant-v025/manifest.json",
+  "sourceManifestSha256": "6c7ec512d285fc25d2c6eba30a07b852e877622e988b55c6f181e72821c8255f",
+  "nativeSimulationUnchanged": true,
+  "exact": false,
+  "verified1to1": false,
+  "newOriginalPngs": 16,
+  "consumers": [
+    {
+      "id": "walter-nave",
+      "room": "nave",
+      "role": "walter",
+      "profile": "walter-injured",
+      "speed": 26,
+      "route": [
+        {
+          "x": 1920,
+          "z": 0.12
+        },
+        {
+          "x": 2050,
+          "z": 0.12
+        }
+      ],
+      "untilVisited": null
+    },
+    {
+      "id": "synthetic-return",
+      "room": "returncryo",
+      "role": "walter",
+      "profile": "walter-injured",
+      "speed": 26,
+      "route": [
+        {
+          "x": 1630,
+          "z": 0.5
+        },
+        {
+          "x": 1710,
+          "z": 0.5
+        }
+      ],
+      "untilVisited": null
+    }
+  ],
+  "cycles": [
+    {
+      "id": "walter-injured-right-walk",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "walter-injured-right-walk-01",
+        "walter-injured-right-walk-02",
+        "walter-injured-right-walk-03",
+        "walter-injured-right-walk-04",
+        "walter-injured-right-walk-05",
+        "walter-injured-right-walk-06",
+        "walter-injured-right-walk-07",
+        "walter-injured-right-walk-08"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "walter-injured-left-walk-01",
+        "walter-injured-left-walk-02",
+        "walter-injured-left-walk-03",
+        "walter-injured-left-walk-04",
+        "walter-injured-left-walk-05",
+        "walter-injured-left-walk-06",
+        "walter-injured-left-walk-07",
+        "walter-injured-left-walk-08"
+      ]
+    }
+  ],
+  "actualProfile": "walter-injured",
+  "pairedDirectionsRequired": true,
+  "nativeGuards": "Exact native unarmed actor/profile/room pairing, real consecutive grounded displacement. Direction-specific independently drawn images; anatomical hand guard unchanged. Any missing phase disables both views. Pause preserves phase; incompatible/airborne/held states fall back.",
+  "poseReview": "All sixteen candidates visually inspected and independently reviewed; initial ipsilateral left contact rejected. Native loop and attachment evidence separate.",
+  "scalePolicy": "One fixed pixels-to-world scale across all sixteen intact originals; maximum 122 game units matches the historical injured idle. Torso-band horizontal anchor, measured alpha-bottom vertical anchor."
+}

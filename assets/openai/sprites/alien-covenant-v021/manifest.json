@@ -1,0 +1,729 @@
+{
+  "schemaVersion": 1,
+  "version": "0.21.0",
+  "release": "0.21.0",
+  "exact": false,
+  "verified1to1": false,
+  "title": "Faris — eight original cockpit patrol phases",
+  "nativeConsumer": {
+    "id": "faris-cockpit",
+    "room": "landercockpit",
+    "role": "faris",
+    "profile": "faris",
+    "speed": 22,
+    "route": [
+      {
+        "x": 580,
+        "z": 0.5
+      },
+      {
+        "x": 650,
+        "z": 0.5
+      }
+    ],
+    "untilVisited": "burning"
+  },
+  "scalePolicy": "One fixed pixels-to-world scale across all eight original frames; per-frame measured support anchor.",
+  "pixelsToWorldScale": 0.08226567768037761,
+  "sourceReferences": [
+    {
+      "path": "assets/openai/sprites/alien-covenant-v011/faris.png",
+      "sha256": "bd3485f6aafa2b89b4827ed044d9d1265447853384290207e89962e030202ad3",
+      "scope": "Established generated idle reference; no 1:1 certification."
+    },
+    {
+      "file": "faris-rigby.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/60dde3137485ff6c95853f9e/9a2c6407-6bed-4875-b34b-0ea5fcdc9c9c/Photo%2B24-04-2016%2C%2B3%2B42%2B17%2BPM.jpg",
+      "sha256": "2d18dead4db13735f9e62e2422bb611ce57887f7948c9de6a91010b269e001c8",
+      "credit": "Benjamin Rigby, individually captioned Amy Seimetz on Alien: Covenant set; face reference.",
+      "visuallyInspected": true,
+      "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+    },
+    {
+      "file": "karine-faris-ledward-medbay.jpg",
+      "url": "https://images8.alphacoders.com/869/thumb-1920-869204.jpg",
+      "sha256": "09855048e24cda3b55009640d003ff59372fdbcf66172b178b8726b5bc86d442",
+      "credit": "Alien: Covenant studio still / 20th Century Fox, redistributed AlphaCoders; Faris is the woman on the far left.",
+      "visuallyInspected": true,
+      "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+    }
+  ],
+  "assets": [
+    {
+      "id": "faris-walk-01",
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-01.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "faris",
+      "state": "walk",
+      "phaseName": "contact-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1801547,
+      "sha256": "4c1e46dd8f2ad5075ec60436509ae3de166f99fb632a31ca822ba8a7b26319ea",
+      "gitBlobSha": "925fc5f9a1d70e3418610ea4554a14343e522d1e",
+      "alphaBounds": [
+        104,
+        30,
+        885,
+        1510
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        511.5,
+        1510
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of MAGGIE FARIS (Amy Seimetz), Alien: Covenant 2017, for an existing two-dimensional game. Image 1 is the established correct identity, outfit, camera, scale and lighting: preserve these. Image 2 is the individually captioned Amy Seimetz film-set photo: face and pulled-back light brown/blond hair only; do not copy its scarf, landscape, camera angle or group setting. Image 3 is the film/studio medical-bay still: Faris is the woman on the FAR LEFT, olive zip-front pilot coverall over a light crew T-shirt, black utility belt with small pouch, clips and hanging ID badge. Do NOT generate the man or the right-side woman. For this cockpit patrol adaptation, retain her empty bare ungloved hands as in image1, not medical gloves. Preserve her natural mature face, physique, olive cotton one-piece coverall, collar, zipper, chest insignia, belt hardware, trouser pockets and dark lace-up boots. Both arms intact, no weapon, no helmet, no new equipment. Photographic realistic practical fabric and materials, no cartoon or illustration. Change only her restrained calm walking pose, not identity, camera, outfit or lighting. Same three-quarter SIDE view facing screen RIGHT, modest short strides and opposing arm swing, torso upright, no turn toward viewer. One isolated person ONLY, head to both complete soles with every extremity inside a PORTRAIT 1024x1536 canvas; person height about1320pixels, head aroundy105 and floor-support line aroundy1430, generous empty transparent padding around every edge. Real RGBA with alpha exactly ZERO outside the physical person and between limbs. No grey/brown halo, haze, floor, ground shadow, background, checkerboard, labels, numbers or multiple frames. PHASE 01. The camera-near leg extends a short step FORWARD to screen-right, heel gently contacting the support line, toes slightly raised. Far leg extends BACK to screen-left, heel lifted and toes supporting. Near arm slightly back, far arm slightly forward.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/faris.png",
+          "sha256": "bd3485f6aafa2b89b4827ed044d9d1265447853384290207e89962e030202ad3",
+          "scope": "Established generated idle reference; no 1:1 certification."
+        },
+        {
+          "file": "faris-rigby.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/60dde3137485ff6c95853f9e/9a2c6407-6bed-4875-b34b-0ea5fcdc9c9c/Photo%2B24-04-2016%2C%2B3%2B42%2B17%2BPM.jpg",
+          "sha256": "2d18dead4db13735f9e62e2422bb611ce57887f7948c9de6a91010b269e001c8",
+          "credit": "Benjamin Rigby, individually captioned Amy Seimetz on Alien: Covenant set; face reference.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "karine-faris-ledward-medbay.jpg",
+          "url": "https://images8.alphacoders.com/869/thumb-1920-869204.jpg",
+          "sha256": "09855048e24cda3b55009640d003ff59372fdbcf66172b178b8726b5bc86d442",
+          "credit": "Alien: Covenant studio still / 20th Century Fox, redistributed AlphaCoders; Faris is the woman on the far left.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "bboxAtOrAbove32": [
+          104,
+          30,
+          885,
+          1510
+        ]
+      },
+      "limitations": [
+        "Face and upper coverall are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Individual source frames vary slightly in fabric folds, identity details and pose geometry; not motion capture or certified film likeness.",
+        "Requested wide padding was not reached: actual alpha bounds are measured and no image is cropped or rescaled."
+      ],
+      "logicalHeight": 121.75320296695887
+    },
+    {
+      "id": "faris-walk-02",
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-02.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "faris",
+      "state": "walk",
+      "phaseName": "down-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1726346,
+      "sha256": "48c5da24066c2692da46ceceea5d7f83d67dbae51905fee4e039ff9b1dd0032b",
+      "gitBlobSha": "0294bac71e4b6c4b4989412e80f4dff82bf85e11",
+      "alphaBounds": [
+        153,
+        21,
+        835,
+        1502
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        651.0,
+        1502
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of MAGGIE FARIS (Amy Seimetz), Alien: Covenant 2017, for an existing two-dimensional game. Image 1 is the established correct identity, outfit, camera, scale and lighting: preserve these. Image 2 is the individually captioned Amy Seimetz film-set photo: face and pulled-back light brown/blond hair only; do not copy its scarf, landscape, camera angle or group setting. Image 3 is the film/studio medical-bay still: Faris is the woman on the FAR LEFT, olive zip-front pilot coverall over a light crew T-shirt, black utility belt with small pouch, clips and hanging ID badge. Do NOT generate the man or the right-side woman. For this cockpit patrol adaptation, retain her empty bare ungloved hands as in image1, not medical gloves. Preserve her natural mature face, physique, olive cotton one-piece coverall, collar, zipper, chest insignia, belt hardware, trouser pockets and dark lace-up boots. Both arms intact, no weapon, no helmet, no new equipment. Photographic realistic practical fabric and materials, no cartoon or illustration. Change only her restrained calm walking pose, not identity, camera, outfit or lighting. Same three-quarter SIDE view facing screen RIGHT, modest short strides and opposing arm swing, torso upright, no turn toward viewer. One isolated person ONLY, head to both complete soles with every extremity inside a PORTRAIT 1024x1536 canvas; person height about1320pixels, head aroundy105 and floor-support line aroundy1430, generous empty transparent padding around every edge. Real RGBA with alpha exactly ZERO outside the physical person and between limbs. No grey/brown halo, haze, floor, ground shadow, background, checkerboard, labels, numbers or multiple frames. PHASE 02. Near leg is FORWARD screen-right with its full sole planted and knee gently bent, weight accepting and pelvis slightly lower. Far leg is BEHIND screen-left, knee beginning to bend, heel lifting and toes about to leave ground. Opposing modest arm swing.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/faris.png",
+          "sha256": "bd3485f6aafa2b89b4827ed044d9d1265447853384290207e89962e030202ad3",
+          "scope": "Established generated idle reference; no 1:1 certification."
+        },
+        {
+          "file": "faris-rigby.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/60dde3137485ff6c95853f9e/9a2c6407-6bed-4875-b34b-0ea5fcdc9c9c/Photo%2B24-04-2016%2C%2B3%2B42%2B17%2BPM.jpg",
+          "sha256": "2d18dead4db13735f9e62e2422bb611ce57887f7948c9de6a91010b269e001c8",
+          "credit": "Benjamin Rigby, individually captioned Amy Seimetz on Alien: Covenant set; face reference.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "karine-faris-ledward-medbay.jpg",
+          "url": "https://images8.alphacoders.com/869/thumb-1920-869204.jpg",
+          "sha256": "09855048e24cda3b55009640d003ff59372fdbcf66172b178b8726b5bc86d442",
+          "credit": "Alien: Covenant studio still / 20th Century Fox, redistributed AlphaCoders; Faris is the woman on the far left.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "bboxAtOrAbove32": [
+          153,
+          21,
+          835,
+          1502
+        ]
+      },
+      "limitations": [
+        "Face and upper coverall are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Individual source frames vary slightly in fabric folds, identity details and pose geometry; not motion capture or certified film likeness.",
+        "Requested wide padding was not reached: actual alpha bounds are measured and no image is cropped or rescaled."
+      ],
+      "logicalHeight": 121.83546864463923
+    },
+    {
+      "id": "faris-walk-03",
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-03.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "faris",
+      "state": "walk",
+      "phaseName": "passing-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1649838,
+      "sha256": "af6849853aa05465ed335814b481e89e6a2f47d7e1445a27830d8e1b4c4056cc",
+      "gitBlobSha": "cd399adffcb6e9d03a8d032f128054465ad10d7a",
+      "alphaBounds": [
+        211,
+        26,
+        803,
+        1487
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        554.0,
+        1487
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of MAGGIE FARIS (Amy Seimetz), Alien: Covenant 2017, for an existing two-dimensional game. Image 1 is the established correct identity, outfit, camera, scale and lighting: preserve these. Image 2 is the individually captioned Amy Seimetz film-set photo: face and pulled-back light brown/blond hair only; do not copy its scarf, landscape, camera angle or group setting. Image 3 is the film/studio medical-bay still: Faris is the woman on the FAR LEFT, olive zip-front pilot coverall over a light crew T-shirt, black utility belt with small pouch, clips and hanging ID badge. Do NOT generate the man or the right-side woman. For this cockpit patrol adaptation, retain her empty bare ungloved hands as in image1, not medical gloves. Preserve her natural mature face, physique, olive cotton one-piece coverall, collar, zipper, chest insignia, belt hardware, trouser pockets and dark lace-up boots. Both arms intact, no weapon, no helmet, no new equipment. Photographic realistic practical fabric and materials, no cartoon or illustration. Change only her restrained calm walking pose, not identity, camera, outfit or lighting. Same three-quarter SIDE view facing screen RIGHT, modest short strides and opposing arm swing, torso upright, no turn toward viewer. One isolated person ONLY, head to both complete soles with every extremity inside a PORTRAIT 1024x1536 canvas; person height about1320pixels, head aroundy105 and floor-support line aroundy1430, generous empty transparent padding around every edge. Real RGBA with alpha exactly ZERO outside the physical person and between limbs. No grey/brown halo, haze, floor, ground shadow, background, checkerboard, labels, numbers or multiple frames. PHASE03, TRUE PASSING POSITION, not a reaching step. The NEAR leg is the straight supporting leg almost VERTICAL directly below the pelvis, its boot flat on the floor. The FAR knee is clearly flexed about60degrees and comes alongside the supporting knee; its lower leg folds BACK under the pelvis and its lifted boot is beside the supporting ANKLE, heel raised about10cm. Both boots remain close together horizontally UNDER THE BODY, never a long straight leg reaching screen-right. The swinging boot should be aroundcanvas x500, y1340, directly below pelvis, NOT out in front aroundx750. Arms nearly neutral. Prioritize the new anatomical pose over Image1's old legs. Preserve only Image1's identity, costume, viewpoint and lighting.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-02.png",
+          "sha256": "48c5da24066c2692da46ceceea5d7f83d67dbae51905fee4e039ff9b1dd0032b",
+          "scope": "Accepted preceding weight-acceptance image as a pose/identity reference."
+        },
+        {
+          "file": "faris-rigby.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/60dde3137485ff6c95853f9e/9a2c6407-6bed-4875-b34b-0ea5fcdc9c9c/Photo%2B24-04-2016%2C%2B3%2B42%2B17%2BPM.jpg",
+          "sha256": "2d18dead4db13735f9e62e2422bb611ce57887f7948c9de6a91010b269e001c8",
+          "credit": "Benjamin Rigby, individually captioned Amy Seimetz on Alien: Covenant set; face reference.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "karine-faris-ledward-medbay.jpg",
+          "url": "https://images8.alphacoders.com/869/thumb-1920-869204.jpg",
+          "sha256": "09855048e24cda3b55009640d003ff59372fdbcf66172b178b8726b5bc86d442",
+          "credit": "Alien: Covenant studio still / 20th Century Fox, redistributed AlphaCoders; Faris is the woman on the far left.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "bboxAtOrAbove32": [
+          211,
+          26,
+          803,
+          1487
+        ]
+      },
+      "limitations": [
+        "Face and upper coverall are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Individual source frames vary slightly in fabric folds, identity details and pose geometry; not motion capture or certified film likeness.",
+        "Requested wide padding was not reached: actual alpha bounds are measured and no image is cropped or rescaled."
+      ],
+      "logicalHeight": 120.19015509103168
+    },
+    {
+      "id": "faris-walk-04",
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-04.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "faris",
+      "state": "walk",
+      "phaseName": "up-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1733966,
+      "sha256": "854eead830e02029f963204830bdc39dba0c2d5e810dbdf3abd314780506ed6f",
+      "gitBlobSha": "7ab71cd51e0aa93386c72ba006b3b5b2c80c5434",
+      "alphaBounds": [
+        129,
+        25,
+        866,
+        1508
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        212.5,
+        1508
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of MAGGIE FARIS (Amy Seimetz), Alien: Covenant 2017, for an existing two-dimensional game. Image 1 is the established correct identity, outfit, camera, scale and lighting: preserve these. Image 2 is the individually captioned Amy Seimetz film-set photo: face and pulled-back light brown/blond hair only; do not copy its scarf, landscape, camera angle or group setting. Image 3 is the film/studio medical-bay still: Faris is the woman on the FAR LEFT, olive zip-front pilot coverall over a light crew T-shirt, black utility belt with small pouch, clips and hanging ID badge. Do NOT generate the man or the right-side woman. For this cockpit patrol adaptation, retain her empty bare ungloved hands as in image1, not medical gloves. Preserve her natural mature face, physique, olive cotton one-piece coverall, collar, zipper, chest insignia, belt hardware, trouser pockets and dark lace-up boots. Both arms intact, no weapon, no helmet, no new equipment. Photographic realistic practical fabric and materials, no cartoon or illustration. Change only her restrained calm walking pose, not identity, camera, outfit or lighting. Same three-quarter SIDE view facing screen RIGHT, modest short strides and opposing arm swing, torso upright, no turn toward viewer. One isolated person ONLY, head to both complete soles with every extremity inside a PORTRAIT 1024x1536 canvas; person height about1320pixels, head aroundy105 and floor-support line aroundy1430, generous empty transparent padding around every edge. Real RGBA with alpha exactly ZERO outside the physical person and between limbs. No grey/brown halo, haze, floor, ground shadow, background, checkerboard, labels, numbers or multiple frames. PHASE04, distinct UP/TOE-OFF POSITION. The near stance leg is stretched beneath and a little BEHIND the pelvis, its heel visibly HIGH off the floor and ONLY THE TOE touching the floor line. This toe push raises the pelvis and head about3cm above the passing pose. The FAR swinging leg is clearly BENT about50degrees at the knee, thigh moves forward but shin folds downward/back so its boot floats beneath the forward knee, toes down and about15cm OFF the floor. Do not straighten that swinging knee into heel contact. A clear airborne bent-knee boot; no large split stride. Near arm gently forward, far arm back. Prioritize the new anatomical pose over Image1's old legs. Preserve only Image1's identity, costume, viewpoint and lighting.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-02.png",
+          "sha256": "48c5da24066c2692da46ceceea5d7f83d67dbae51905fee4e039ff9b1dd0032b",
+          "scope": "Accepted preceding weight-acceptance image as a pose/identity reference."
+        },
+        {
+          "file": "faris-rigby.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/60dde3137485ff6c95853f9e/9a2c6407-6bed-4875-b34b-0ea5fcdc9c9c/Photo%2B24-04-2016%2C%2B3%2B42%2B17%2BPM.jpg",
+          "sha256": "2d18dead4db13735f9e62e2422bb611ce57887f7948c9de6a91010b269e001c8",
+          "credit": "Benjamin Rigby, individually captioned Amy Seimetz on Alien: Covenant set; face reference.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "karine-faris-ledward-medbay.jpg",
+          "url": "https://images8.alphacoders.com/869/thumb-1920-869204.jpg",
+          "sha256": "09855048e24cda3b55009640d003ff59372fdbcf66172b178b8726b5bc86d442",
+          "credit": "Alien: Covenant studio still / 20th Century Fox, redistributed AlphaCoders; Faris is the woman on the far left.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "bboxAtOrAbove32": [
+          129,
+          25,
+          866,
+          1508
+        ]
+      },
+      "limitations": [
+        "Face and upper coverall are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Individual source frames vary slightly in fabric folds, identity details and pose geometry; not motion capture or certified film likeness.",
+        "Requested wide padding was not reached: actual alpha bounds are measured and no image is cropped or rescaled."
+      ],
+      "logicalHeight": 122.0
+    },
+    {
+      "id": "faris-walk-05",
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-05.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "faris",
+      "state": "walk",
+      "phaseName": "contact-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1775084,
+      "sha256": "032e259179381a4a81e8858cbc422b6d7aee6fd5dfe6b97db329a848a25ca743",
+      "gitBlobSha": "ea98e22612b08fcc12f88d28bab655de3a4072b6",
+      "alphaBounds": [
+        88,
+        26,
+        915,
+        1502
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        494.5,
+        1502
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of MAGGIE FARIS (Amy Seimetz), Alien: Covenant 2017, for an existing two-dimensional game. Image 1 is the established correct identity, outfit, camera, scale and lighting: preserve these. Image 2 is the individually captioned Amy Seimetz film-set photo: face and pulled-back light brown/blond hair only; do not copy its scarf, landscape, camera angle or group setting. Image 3 is the film/studio medical-bay still: Faris is the woman on the FAR LEFT, olive zip-front pilot coverall over a light crew T-shirt, black utility belt with small pouch, clips and hanging ID badge. Do NOT generate the man or the right-side woman. For this cockpit patrol adaptation, retain her empty bare ungloved hands as in image1, not medical gloves. Preserve her natural mature face, physique, olive cotton one-piece coverall, collar, zipper, chest insignia, belt hardware, trouser pockets and dark lace-up boots. Both arms intact, no weapon, no helmet, no new equipment. Photographic realistic practical fabric and materials, no cartoon or illustration. Change only her restrained calm walking pose, not identity, camera, outfit or lighting. Same three-quarter SIDE view facing screen RIGHT, modest short strides and opposing arm swing, torso upright, no turn toward viewer. One isolated person ONLY, head to both complete soles with every extremity inside a PORTRAIT 1024x1536 canvas; person height about1320pixels, head aroundy105 and floor-support line aroundy1430, generous empty transparent padding around every edge. Real RGBA with alpha exactly ZERO outside the physical person and between limbs. No grey/brown halo, haze, floor, ground shadow, background, checkerboard, labels, numbers or multiple frames. PHASE 05, opposite to01. FAR leg extends FORWARD screen-right, heel contacting the support line and toes slightly up. NEAR leg extends BACK screen-left, heel raised and toes supporting. Near arm forward, far arm back. Do not merely repeat phase01. CRITICAL anatomical reversal: the visible camera-near arm must swing FORWARD toward screen-right with its bare hand visible in front of the hip, not dangling behind at the left of the silhouette. The camera-near leg goes BACK toward screen-left. The far leg takes the screen-right forward heel contact. This is the opposite arm/leg arrangement to the standard near-leg contact.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/faris.png",
+          "sha256": "bd3485f6aafa2b89b4827ed044d9d1265447853384290207e89962e030202ad3",
+          "scope": "Established generated idle reference; no 1:1 certification."
+        },
+        {
+          "file": "faris-rigby.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/60dde3137485ff6c95853f9e/9a2c6407-6bed-4875-b34b-0ea5fcdc9c9c/Photo%2B24-04-2016%2C%2B3%2B42%2B17%2BPM.jpg",
+          "sha256": "2d18dead4db13735f9e62e2422bb611ce57887f7948c9de6a91010b269e001c8",
+          "credit": "Benjamin Rigby, individually captioned Amy Seimetz on Alien: Covenant set; face reference.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "karine-faris-ledward-medbay.jpg",
+          "url": "https://images8.alphacoders.com/869/thumb-1920-869204.jpg",
+          "sha256": "09855048e24cda3b55009640d003ff59372fdbcf66172b178b8726b5bc86d442",
+          "credit": "Alien: Covenant studio still / 20th Century Fox, redistributed AlphaCoders; Faris is the woman on the far left.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "bboxAtOrAbove32": [
+          88,
+          26,
+          915,
+          1502
+        ]
+      },
+      "limitations": [
+        "Face and upper coverall are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Individual source frames vary slightly in fabric folds, identity details and pose geometry; not motion capture or certified film likeness.",
+        "Requested wide padding was not reached: actual alpha bounds are measured and no image is cropped or rescaled."
+      ],
+      "logicalHeight": 121.42414025623735
+    },
+    {
+      "id": "faris-walk-06",
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-06.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "faris",
+      "state": "walk",
+      "phaseName": "down-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1757383,
+      "sha256": "3dbff1fefb844cc3eab4576e52de110e0331d78f69b76320f5a6eac66ee8c7a3",
+      "gitBlobSha": "0a2da300f45c7954014e62486170f973ca7e3d62",
+      "alphaBounds": [
+        85,
+        27,
+        874,
+        1489
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        514.0,
+        1489
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of MAGGIE FARIS (Amy Seimetz), Alien: Covenant 2017, for an existing two-dimensional game. Image 1 is the established correct identity, outfit, camera, scale and lighting: preserve these. Image 2 is the individually captioned Amy Seimetz film-set photo: face and pulled-back light brown/blond hair only; do not copy its scarf, landscape, camera angle or group setting. Image 3 is the film/studio medical-bay still: Faris is the woman on the FAR LEFT, olive zip-front pilot coverall over a light crew T-shirt, black utility belt with small pouch, clips and hanging ID badge. Do NOT generate the man or the right-side woman. For this cockpit patrol adaptation, retain her empty bare ungloved hands as in image1, not medical gloves. Preserve her natural mature face, physique, olive cotton one-piece coverall, collar, zipper, chest insignia, belt hardware, trouser pockets and dark lace-up boots. Both arms intact, no weapon, no helmet, no new equipment. Photographic realistic practical fabric and materials, no cartoon or illustration. Change only her restrained calm walking pose, not identity, camera, outfit or lighting. Same three-quarter SIDE view facing screen RIGHT, modest short strides and opposing arm swing, torso upright, no turn toward viewer. One isolated person ONLY, head to both complete soles with every extremity inside a PORTRAIT 1024x1536 canvas; person height about1320pixels, head aroundy105 and floor-support line aroundy1430, generous empty transparent padding around every edge. Real RGBA with alpha exactly ZERO outside the physical person and between limbs. No grey/brown halo, haze, floor, ground shadow, background, checkerboard, labels, numbers or multiple frames. PHASE 06. FAR leg is FORWARD screen-right with whole boot sole planted and knee softly bent accepting weight. NEAR leg trails screen-left, knee bending and heel raised, toes leaving ground. Pelvis slightly lower, opposing short arm swing. Preserve Image1's camera-near arm swinging FORWARD screen-right, with the near bare hand in front of the hip, as weight transfers onto the planted FAR leg. Do not put that near hand behind the body at the image-left edge. The camera-near leg is BEHIND bending to leave the ground; the far leg is in front with its boot FLAT, entire sole on the line. This is the next weight-acceptance pose immediately after Image1's far-leg heel contact.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-05.png",
+          "sha256": "032e259179381a4a81e8858cbc422b6d7aee6fd5dfe6b97db329a848a25ca743",
+          "scope": "Accepted opposite contact pose used to preserve arm/leg orientation."
+        },
+        {
+          "file": "faris-rigby.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/60dde3137485ff6c95853f9e/9a2c6407-6bed-4875-b34b-0ea5fcdc9c9c/Photo%2B24-04-2016%2C%2B3%2B42%2B17%2BPM.jpg",
+          "sha256": "2d18dead4db13735f9e62e2422bb611ce57887f7948c9de6a91010b269e001c8",
+          "credit": "Benjamin Rigby, individually captioned Amy Seimetz on Alien: Covenant set; face reference.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "karine-faris-ledward-medbay.jpg",
+          "url": "https://images8.alphacoders.com/869/thumb-1920-869204.jpg",
+          "sha256": "09855048e24cda3b55009640d003ff59372fdbcf66172b178b8726b5bc86d442",
+          "credit": "Alien: Covenant studio still / 20th Century Fox, redistributed AlphaCoders; Faris is the woman on the far left.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "bboxAtOrAbove32": [
+          85,
+          27,
+          874,
+          1489
+        ]
+      },
+      "limitations": [
+        "Face and upper coverall are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Individual source frames vary slightly in fabric folds, identity details and pose geometry; not motion capture or certified film likeness.",
+        "Requested wide padding was not reached: actual alpha bounds are measured and no image is cropped or rescaled."
+      ],
+      "logicalHeight": 120.27242076871207
+    },
+    {
+      "id": "faris-walk-07",
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-07.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "faris",
+      "state": "walk",
+      "phaseName": "passing-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1591589,
+      "sha256": "a6140d99af7892dc6b302da7b118353ff1875c01359c8e0b0c233c42271149a8",
+      "gitBlobSha": "e95be6f24ac4b48f5912abbf0893867b4bd57261",
+      "alphaBounds": [
+        194,
+        29,
+        812,
+        1492
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        538.5,
+        1492
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of MAGGIE FARIS (Amy Seimetz), Alien: Covenant 2017, for an existing two-dimensional game. Image 1 is the established correct identity, outfit, camera, scale and lighting: preserve these. Image 2 is the individually captioned Amy Seimetz film-set photo: face and pulled-back light brown/blond hair only; do not copy its scarf, landscape, camera angle or group setting. Image 3 is the film/studio medical-bay still: Faris is the woman on the FAR LEFT, olive zip-front pilot coverall over a light crew T-shirt, black utility belt with small pouch, clips and hanging ID badge. Do NOT generate the man or the right-side woman. For this cockpit patrol adaptation, retain her empty bare ungloved hands as in image1, not medical gloves. Preserve her natural mature face, physique, olive cotton one-piece coverall, collar, zipper, chest insignia, belt hardware, trouser pockets and dark lace-up boots. Both arms intact, no weapon, no helmet, no new equipment. Photographic realistic practical fabric and materials, no cartoon or illustration. Change only her restrained calm walking pose, not identity, camera, outfit or lighting. Same three-quarter SIDE view facing screen RIGHT, modest short strides and opposing arm swing, torso upright, no turn toward viewer. One isolated person ONLY, head to both complete soles with every extremity inside a PORTRAIT 1024x1536 canvas; person height about1320pixels, head aroundy105 and floor-support line aroundy1430, generous empty transparent padding around every edge. Real RGBA with alpha exactly ZERO outside the physical person and between limbs. No grey/brown halo, haze, floor, ground shadow, background, checkerboard, labels, numbers or multiple frames. PHASE07, TRUE OPPOSITE PASSING POSITION. FAR leg is straight and almost VERTICAL directly below the pelvis, its whole boot flat on the floor. The NEAR knee is clearly flexed about60degrees and passes in front of the supporting knee; its lower leg folds BACK under the pelvis and the lifted boot is beside the other ankle, about10cm above floor. The bent near leg crosses close to the supporting leg. Both boots stay near each other horizontally directly UNDER THE PELVIS. Absolutely no straight extended swinging leg or long forward step. The lifted near boot should be aroundcanvas x500, y1340, not x750. Arms near neutral. Prioritize the new anatomical pose over Image1's old legs. Preserve only Image1's identity, costume, viewpoint and lighting.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-06.png",
+          "sha256": "3dbff1fefb844cc3eab4576e52de110e0331d78f69b76320f5a6eac66ee8c7a3",
+          "scope": "Accepted preceding weight-acceptance image as a pose/identity reference."
+        },
+        {
+          "file": "faris-rigby.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/60dde3137485ff6c95853f9e/9a2c6407-6bed-4875-b34b-0ea5fcdc9c9c/Photo%2B24-04-2016%2C%2B3%2B42%2B17%2BPM.jpg",
+          "sha256": "2d18dead4db13735f9e62e2422bb611ce57887f7948c9de6a91010b269e001c8",
+          "credit": "Benjamin Rigby, individually captioned Amy Seimetz on Alien: Covenant set; face reference.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "karine-faris-ledward-medbay.jpg",
+          "url": "https://images8.alphacoders.com/869/thumb-1920-869204.jpg",
+          "sha256": "09855048e24cda3b55009640d003ff59372fdbcf66172b178b8726b5bc86d442",
+          "credit": "Alien: Covenant studio still / 20th Century Fox, redistributed AlphaCoders; Faris is the woman on the far left.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "bboxAtOrAbove32": [
+          194,
+          29,
+          812,
+          1492
+        ]
+      },
+      "limitations": [
+        "Face and upper coverall are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Individual source frames vary slightly in fabric folds, identity details and pose geometry; not motion capture or certified film likeness.",
+        "Requested wide padding was not reached: actual alpha bounds are measured and no image is cropped or rescaled."
+      ],
+      "logicalHeight": 120.35468644639245
+    },
+    {
+      "id": "faris-walk-08",
+      "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-08.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "faris",
+      "state": "walk",
+      "phaseName": "up-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1706140,
+      "sha256": "f46b7c83872564e320cb3e136941764d4a8b1635923d13cf605e812c1cd7fd55",
+      "gitBlobSha": "d44d69d222d77ab3159c82767849c2ac8e0ee0f7",
+      "alphaBounds": [
+        143,
+        28,
+        795,
+        1476
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        245.0,
+        1476
+      ],
+      "sourceFacing": 1,
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. Create ONE full-body transparent walking-animation game sprite of MAGGIE FARIS (Amy Seimetz), Alien: Covenant 2017, for an existing two-dimensional game. Image 1 is the established correct identity, outfit, camera, scale and lighting: preserve these. Image 2 is the individually captioned Amy Seimetz film-set photo: face and pulled-back light brown/blond hair only; do not copy its scarf, landscape, camera angle or group setting. Image 3 is the film/studio medical-bay still: Faris is the woman on the FAR LEFT, olive zip-front pilot coverall over a light crew T-shirt, black utility belt with small pouch, clips and hanging ID badge. Do NOT generate the man or the right-side woman. For this cockpit patrol adaptation, retain her empty bare ungloved hands as in image1, not medical gloves. Preserve her natural mature face, physique, olive cotton one-piece coverall, collar, zipper, chest insignia, belt hardware, trouser pockets and dark lace-up boots. Both arms intact, no weapon, no helmet, no new equipment. Photographic realistic practical fabric and materials, no cartoon or illustration. Change only her restrained calm walking pose, not identity, camera, outfit or lighting. Same three-quarter SIDE view facing screen RIGHT, modest short strides and opposing arm swing, torso upright, no turn toward viewer. One isolated person ONLY, head to both complete soles with every extremity inside a PORTRAIT 1024x1536 canvas; person height about1320pixels, head aroundy105 and floor-support line aroundy1430, generous empty transparent padding around every edge. Real RGBA with alpha exactly ZERO outside the physical person and between limbs. No grey/brown halo, haze, floor, ground shadow, background, checkerboard, labels, numbers or multiple frames. PHASE08, OPPOSITE UP/TOE-OFF POSITION. The FAR stance leg trails slightly BEHIND, heel visibly raised HIGH and ONLY ITS TOE touching the support line. This ankle push raises pelvis/head about3cm. The NEAR swinging leg has its knee visibly bent about50degrees, thigh moving forward while shin folds downward/back and its boot hangs about15cm ABOVE the floor, toes slightly down under the knee. Do not extend the boot out in front into heel contact. Near arm gently back, far arm forward. Short calm step, not a long lunge. Prioritize the new anatomical pose over Image1's old legs. Preserve only Image1's identity, costume, viewpoint and lighting.",
+      "inputReferences": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v021/faris-walk-06.png",
+          "sha256": "3dbff1fefb844cc3eab4576e52de110e0331d78f69b76320f5a6eac66ee8c7a3",
+          "scope": "Accepted preceding weight-acceptance image as a pose/identity reference."
+        },
+        {
+          "file": "faris-rigby.jpg",
+          "url": "https://images.squarespace-cdn.com/content/v1/60dde3137485ff6c95853f9e/9a2c6407-6bed-4875-b34b-0ea5fcdc9c9c/Photo%2B24-04-2016%2C%2B3%2B42%2B17%2BPM.jpg",
+          "sha256": "2d18dead4db13735f9e62e2422bb611ce57887f7948c9de6a91010b269e001c8",
+          "credit": "Benjamin Rigby, individually captioned Amy Seimetz on Alien: Covenant set; face reference.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        },
+        {
+          "file": "karine-faris-ledward-medbay.jpg",
+          "url": "https://images8.alphacoders.com/869/thumb-1920-869204.jpg",
+          "sha256": "09855048e24cda3b55009640d003ff59372fdbcf66172b178b8726b5bc86d442",
+          "credit": "Alien: Covenant studio still / 20th Century Fox, redistributed AlphaCoders; Faris is the woman on the far left.",
+          "visuallyInspected": true,
+          "referenceScope": "Torso/face; lower legs, boots and walking pose reconstructed."
+        }
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "edgeAlphaAtOrAbove16": 0,
+        "bboxAtOrAbove32": [
+          143,
+          28,
+          795,
+          1476
+        ]
+      },
+      "limitations": [
+        "Face and upper coverall are reference-led; lower legs, boots, reverse-facing view and walking motion are reconstructed.",
+        "Individual source frames vary slightly in fabric folds, identity details and pose geometry; not motion capture or certified film likeness.",
+        "Requested wide padding was not reached: actual alpha bounds are measured and no image is cropped or rescaled."
+      ],
+      "logicalHeight": 119.12070128118678
+    }
+  ],
+  "cycles": [
+    {
+      "id": "faris-walk",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "faris-cockpit"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "faris-walk-01",
+        "faris-walk-02",
+        "faris-walk-03",
+        "faris-walk-04",
+        "faris-walk-05",
+        "faris-walk-06",
+        "faris-walk-07",
+        "faris-walk-08"
+      ]
+    }
+  ],
+  "limitations": [
+    "A complete eight-frame game adaptation, not a reconstruction certified 1:1 to a filmed gait.",
+    "Native route, speed, collision, departure rule and save format are unchanged."
+  ],
+  "revisionScope": "Passing03/07 and toe-off04/08 regenerated after independent pose review; discarded PNGs and prompts remain outside production."
+}

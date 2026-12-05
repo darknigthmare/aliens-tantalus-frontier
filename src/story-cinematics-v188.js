@@ -15,7 +15,7 @@ import { biologicalCinematicSourcesV188, drawBiologicalBackgroundV188, drawBiolo
 import { prologueCinematicSourcesV188, drawPrologueBackgroundV188, drawPrologueSetArtV188, drawPrologueShotV188 } from './prologue-art-v188.js';
 import { QUEENS_CINEMATICS_V188, drawQueensShotV188, queensCinematicSourcesV188 } from './queens-cinematics-v188.js';
 // V188 spec 015: the jump sequences (full, short, mid-route wake), Canvas placeholders.
-import { VOYAGE_CINEMATICS_V188, drawVoyageShotV188, voyageCinematicSourcesV188 } from './voyage-cinematics-v188.js';
+import { VOYAGE_CINEMATICS_V188, drawVoyageShotV188, voyageCinematicSourcesV188, resetVoyageArtFailuresV190 } from './voyage-cinematics-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
 const shot = (seconds, kind, data = {}) => Object.freeze({ seconds, kind, ...data });
@@ -593,7 +593,7 @@ function portrait(ctx, images, crewId, name, x, y, size) {
   ctx.fillText(initials, x + size / 2, y + size / 2 + size / 9); ctx.textAlign = 'left'; return false;
 }
 
-export function drawCinematicFrameV188(ctx, id, time, { images = {}, language = 'fr', reducedMotion = false, context = {} } = {}) {
+export function drawCinematicFrameV188(ctx, id, time, { images = {}, ImageCtor = globalThis.Image, language = 'fr', reducedMotion = false, context = {} } = {}) {
   const at = cinematicShotAtV188(id, time); if (!ctx || !at) return null;
   const { shot: current, local, progress, index } = at, lang = language === 'en' ? 'en' : 'fr';
   pendingCaptions = []; let subtitle = null;
@@ -814,7 +814,7 @@ export function drawCinematicFrameV188(ctx, id, time, { images = {}, language = 
     }
     default:
       if (drawQueensShotV188(ctx, current, { local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H })) break;
-      if (drawVoyageShotV188(ctx, current, { images, local, progress, lang, reducedMotion, context, caption: (text, y) => caption(ctx, text, y), W, H })) break;
+      if (drawVoyageShotV188(ctx, current, { images, ImageCtor, local, progress, lang, reducedMotion, context, caption: (text, y) => caption(ctx, text, y), W, H })) break;
       drawStationShotV188(ctx, current, { images, local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H }); break;
   }
   ctx.restore();
@@ -858,7 +858,8 @@ export class CinematicPlayerV188 {
     const biologicalSources = biologicalCinematicSourcesV188(id);
     const prologueSources = prologueCinematicSourcesV188(id);
     const queensSources = queensCinematicSourcesV188(id); // V188 spec 011: primitives only, no image source
-    const voyageSources = voyageCinematicSourcesV188(id); // V188 spec 015: the existing cryo bay picture only
+    const voyageSources = voyageCinematicSourcesV188(id); // The cryo room only; V190 sources load by phase.
+    if (voyageSources) resetVoyageArtFailuresV190(this.images);
     const sources = new Set(stationSources || act5Sources || biologicalSources || prologueSources || queensSources || voyageSources || Object.values(CINEMATIC_IMAGES_V188));
     for (const entry of CINEMATICS_V188[id]?.shots || []) {
       const profile = entry.line?.crewId ? getNpcDialoguePortraitV168(entry.line.crewId) : null; if (profile) sources.add(profile.source);
@@ -895,7 +896,7 @@ export class CinematicPlayerV188 {
         if (state.done) return;
         const time = elapsed();
         if (time >= duration) return finish('complete');
-        drawCinematicFrameV188(ctx, id, time, { images: this.images, language, reducedMotion, context });
+        drawCinematicFrameV188(ctx, id, time, { images: this.images, ImageCtor: this.ImageCtor, language, reducedMotion, context });
         this.requestFrame?.(frame);
       };
       frame();

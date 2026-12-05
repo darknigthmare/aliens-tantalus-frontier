@@ -1,3 +1,10 @@
+import { PLAYER_COSTUME_OUTFITS_V186 } from './player-costume-parts-v186.js';
+import { PLAYER_COSTUME_OUTFITS_V185 } from './player-costume-parts-v185.js';
+import { PLAYER_COSTUME_OUTFITS_V184 } from './player-costume-parts-v184.js';
+import { PLAYER_COSTUME_OUTFITS_V183 } from './player-costume-parts-v183.js';
+import { PLAYER_COSTUME_OUTFITS_V182 } from './player-costume-parts-v182.js';
+import { PLAYER_COSTUME_OUTFITS_V181 } from './player-costume-parts-v181.js';
+import { PLAYER_COSTUME_OUTFITS_V180 } from './player-costume-parts-v180.js';
 import { FRANCHISE_COSTUMES_V119, canEquipCostumeV119 } from './franchise-costumes-v119.js';
 import { getPlayerCostumeSkinV119 } from './player-costume-skins-v119.js';
 import { getPlayerAppearancePresetV129 } from './player-appearance-v126.js';
@@ -20,7 +27,7 @@ const typeLabels = Object.freeze({ 'crew-coveralls':'Combinaison utilitaire', 'e
 const appearancePresetByCostumeV129 = Object.freeze({
   'franchise-hicks-combat': 'uscm-hicks-v129',
   'franchise-hudson-combat': 'uscm-hudson-v129',
-  ...Object.fromEntries(PLAYER_COSTUME_OUTFITS_V165.map(outfit => [outfit.costumeId, outfit.id]))
+  ...Object.fromEntries([...PLAYER_COSTUME_OUTFITS_V165, ...PLAYER_COSTUME_OUTFITS_V180, ...PLAYER_COSTUME_OUTFITS_V181, ...PLAYER_COSTUME_OUTFITS_V182, ...PLAYER_COSTUME_OUTFITS_V183, ...PLAYER_COSTUME_OUTFITS_V184, ...PLAYER_COSTUME_OUTFITS_V185, ...PLAYER_COSTUME_OUTFITS_V186].map(outfit => [outfit.costumeId, outfit.id]))
 });
 
 /** Read-only model. Filters belong to the UI, never to the profile/save schema. */
@@ -62,7 +69,7 @@ export function renderCostumeArchiveCardV119(entry,{ selectedId=null,appearanceS
     ['Accessoires',Array.isArray(layers.accessories)?layers.accessories.join(' · '):null]].filter(([,value])=>value);
   return `<article class="costume-archive-card-v119 ${selected?'selected':''}" data-archive-costume="${escapeHtml(entry.id)}">
     <header><span class="eyebrow">${escapeHtml(entry.sourceWork)}</span><h3>${escapeHtml(entry.name)}</h3><p>${escapeHtml(entry.sourceCharacter)} · ${escapeHtml(entry.sourceFaction)} · ${escapeHtml(entry.era)}</p></header>
-    ${preview}<p class="costume-archive-status-v119">${outfit?'TENUE MODULAIRE ADAPTÉE · ÉQUIPABLE':ready?'ATLAS JOUEUR DÉDIÉ ADAPTÉ · ÉQUIPABLE':appearancePreset?'TENUE EN PIÈCES SÉPARÉES · ARMURERIE':'VISUEL ABSENT · NON ÉQUIPABLE'}</p>
+    ${preview}${outfit?.variantLabel?`<p class="costume-archive-variant-v186">${escapeHtml(outfit.variantLabel)}</p>`:''}<p class="costume-archive-status-v119">${outfit?'TENUE MODULAIRE ADAPTÉE · ÉQUIPABLE':ready?'ATLAS JOUEUR DÉDIÉ ADAPTÉ · ÉQUIPABLE':appearancePreset?'TENUE EN PIÈCES SÉPARÉES · ARMURERIE':'VISUEL ABSENT · NON ÉQUIPABLE'}</p>
     <dl>${parts.map(([label,value])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>
     <p>${escapeHtml(typeLabels[entry.type] || entry.type)} · Cosmétique uniquement, aucun bonus de combat déduit.</p>
     <p class="costume-archive-reference-v119">${entry.referenceStatus==='documented-primary-reference'?'Référence documentaire disponible':'Référence visuelle à documenter'}${url?` · <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">CONSULTER LA SOURCE</a>`:''}</p>

@@ -1,0 +1,23 @@
+{
+  "schema": "aliens1986-defeat-prompts-v127",
+  "date": "2026-12-03",
+  "tool": "image_gen",
+  "transparent_background": true,
+  "entries": [
+    {
+      "id": "hicks-defeated-right",
+      "reference": "assets/dlc/aliens-1986/v116/characters/hicks-idle-right.png",
+      "output": "assets/dlc/aliens-1986/v127/characters/hicks-defeated-right.png",
+      "prompt": "Create one single full-body transparent PNG game sprite by editing the provided reference. Preserve exactly the same character identity, face, short hair, helmet, headset, shoulder gear, camouflage fatigues, body armour, webbing, pouches, boots, detailed textures and body proportions shown in the reference. Change the standing pose into a non-graphic defeated resting body, lying horizontally on his side on the ground, boots towards screen left and head towards screen right. Eyes closed, relaxed limbs, near arm resting along the body and far arm supported on the ground. Keep his helmet on and his face visible in a slight side view matching the original identity. His full head, shoulders, legs, boots and both hands must fit entirely inside the image. Natural human anatomy, no stretched legs or enlarged head. The body should lie across a landscape canvas, filling most of the width, with a low silhouette and the lowest contact points on one shared ground baseline. No blood, no injury detail, no torn flesh, no dismemberment. No gun, knife, fallen equipment, weapon or muzzle flash. No scenery, no floor texture, no shadow oval, no text added, no glow, no vignette. Truly alpha-transparent background around the full figure. One figure, one static pose only, not a sprite sheet. This is an original non-canonical defeat pose for an existing game, not a claim about a filmed death or exact film reproduction. Retain the HICKS chest name patch, small red heart motif and compact shoulder lamp specific to this source; lamp emits no visible beam."
+    },
+    {
+      "id": "hudson-defeated-right",
+      "reference": "assets/dlc/aliens-1986/v115/characters/hudson-idle-right.png",
+      "output": "assets/dlc/aliens-1986/v127/characters/hudson-defeated-right.png",
+      "prompt": "Create one single full-body transparent PNG game sprite by editing the provided reference. Preserve exactly the same character identity, face, short hair, helmet, headset, shoulder gear, camouflage fatigues, body armour, webbing, pouches, boots, detailed textures and body proportions shown in the reference. Change the standing pose into a non-graphic defeated resting body, lying horizontally on his side on the ground, boots towards screen left and head towards screen right. Eyes closed, relaxed limbs, near arm resting along the body and far arm supported on the ground. Keep his helmet on and his face visible in a slight side view matching the original identity. His full head, shoulders, legs, boots and both hands must fit entirely inside the image. Natural human anatomy, no stretched legs or enlarged head. The body should lie across a landscape canvas, filling most of the width, with a low silhouette and the lowest contact points on one shared ground baseline. No blood, no injury detail, no torn flesh, no dismemberment. No gun, knife, fallen equipment, weapon or muzzle flash. No scenery, no floor texture, no shadow oval, no text added, no glow, no vignette. Truly alpha-transparent background around the full figure. One figure, one static pose only, not a sprite sheet. This is an original non-canonical defeat pose for an existing game, not a claim about a filmed death or exact film reproduction. Retain the source Hudson chest plate with skull and Louise / or Glory markings and the compact helmet camera. Do not copy any Hicks name patch or heart emblem from another identity."
+    }
+  ],
+  "nativeBytesPreserved": true,
+  "filmFidelityValidated": false,
+  "canonicalFilmDeathClaimed": false
+}

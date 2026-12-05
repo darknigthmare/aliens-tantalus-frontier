@@ -117,6 +117,7 @@
     "test:trials:visuals:v205": "node --test scripts/verify-xeno-trials-visual-assets-v205.mjs scripts/verify-xeno-visual-assets-audit-v205.mjs",
     "test:trials:production:v206": "node --test scripts/verify-xeno-production-assets-v206.mjs",
     "test:dlc:aliens1986": "npm --prefix modules/aliens-1986/v114 run check && node --test scripts/verify-aliens1986-dlc-integration.mjs scripts/verify-aliens1986-main-succession-v116.mjs scripts/verify-aliens1986-raster-presentation-v116.mjs",
+    "test:dlc:aliens1986:node": "node --test scripts/verify-aliens1986-dlc-integration.mjs scripts/verify-aliens1986-main-succession-v116.mjs scripts/verify-aliens1986-raster-presentation-v116.mjs",
     "check:dlc:aliens1986": "node scripts/public-aliens1986-dlc-admissions.mjs",
     "qa:dlc:aliens1986": "python3 -B scripts/qa-aliens1986-integration.py",
     "test:dlc": "node --test scripts/verify-dlc-menu.mjs scripts/verify-dlc-avp-2004.mjs scripts/verify-dlc-audit-succession.mjs",
@@ -139,7 +140,15 @@
     "test:dlc:earth": "node --test modules/alien-earth/v12/tests/*.test.mjs scripts/verify-alien-earth-integration-v12.mjs",
     "build:dlc:earth": "node scripts/build-alien-earth-dlc.mjs",
     "qa:dlc:earth": "python3 -B scripts/qa-alien-earth-integration-v12.py",
-    "test:dlc:blackout": "node --test scripts/verify-alien-blackout-admissions-20261125.mjs"
+    "test:dlc:blackout": "node --test scripts/verify-alien-blackout-admissions-20261125.mjs",
+    "test:bibles:continuation:20261202": "node --test scripts/verify-costume-parts-v180.mjs scripts/verify-chatgpt-archive-20261202.mjs scripts/verify-aliens1986-raster-states-v124.mjs scripts/verify-bibles-continuation-20261202.mjs",
+    "test:bibles:continuation:20261202:pass2": "node --test scripts/verify-costume-parts-v181.mjs scripts/verify-aliens1986-raster-equipment-v125.mjs scripts/verify-story-dossier-illustrations-v188.mjs scripts/verify-bibles-continuation-pass2-20261202.mjs",
+    "test:bibles:continuation:20261202:pass3": "node --test scripts/verify-costume-parts-v182.mjs scripts/verify-aliens1986-raster-costumes-v126.mjs scripts/verify-story-dossier-illustrations-v189.mjs scripts/verify-bibles-continuation-pass3-20261202.mjs",
+    "test:bibles:continuation:20261203:pass4": "node --test scripts/verify-costume-parts-v183.mjs scripts/verify-aliens1986-raster-defeats-v127.mjs scripts/verify-bibles-continuation-pass4-20261203.mjs",
+    "test:bibles:continuation:20261203:pass5": "node --test scripts/verify-costume-parts-v184.mjs scripts/verify-aliens1986-field-equipment-v128.mjs scripts/verify-reload-ci-parallel-pass5.mjs scripts/verify-bibles-continuation-pass5-20261203.mjs scripts/verify-voyage-art-v190.mjs",
+    "test:bibles:continuation:20261203:pass6": "node --test scripts/verify-costume-parts-v185.mjs scripts/verify-aliens1986-door-frames-v129.mjs scripts/verify-bibles-continuation-pass6-20261203.mjs scripts/verify-voyage-canopy-v191.mjs",
+    "test:bibles:continuation:20261203:pass7": "node --test scripts/verify-costume-parts-v186.mjs scripts/verify-aliens1986-door-states-v130.mjs scripts/verify-bibles-continuation-pass7-20261203.mjs scripts/verify-voyage-navigation-v192.mjs scripts/verify-confrontation-art-v192.mjs",
+    "qa:confrontation:art:v192": "node scripts/qa-confrontation-art-v192.mjs"
   },
   "engines": {
     "node": ">=22"

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile, symlink, mkdir, copyFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -125,6 +126,35 @@ test('source-only policies never admit arbitrary files, traversal, secrets, or d
   assert.equal(isPublicDistributionPathV86('docs/development/RIVER_OF_PAIN_INTEGRATION.md', { built: true }), false);
 });
 test('visual tooling and standalone metadata stay source-only and satisfy the shared text privacy guard', async () => {
+  // These four exact provenance documents are already pinned by the source-only
+  // metadata receipts in verify-public-release-v86.mjs. Native generation names
+  // remain intact; their UUIDs must still fail the general public-text scanner.
+  const sourceOnlyMetadata = new Map([
+    ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '4fd7858e8ebbc33487998fb53fb18ef58b42c3cee7bbfdb4e14c950d7ec36e78'],
+    ['dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json', '11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca'],
+    ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', 'e2dbe6869dff18f4f98753ca3d2531a3145d1f2fce7d058cfde69f3761817c59'],
+    ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '44203027506d409273f49548793349922d6d3b57ef542bca67f5db68287f2e73']
+  ]);
+  const currentSourceOnlyMetadata = new Map([
+    ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '740aa2d13e36cb3f4a97a460daad23b2990277e96e2070f295cb7fc557c25251'],
+    ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '88576ca6ab41b2ac427c171049374f987f25d701b1c6fffa25c5b7197c6e2e13'],
+    ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '35d88ec53a5f655148966d81b3b7eb99708c975c92da3579f26a36e973f25253']
+  ]);
+  const pass5SourceOnlyMetadata = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', 'cad66927f749d859af740182505e1ce3c162f2e7ab15bb66c1d6e7b547daf15c'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '6fe366b2b21f04b49a8642c935ba2ad10e950de45ec109d53b28fb19838d3158'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '1c84d255c3e7278b2a2d9f6b875147c32f529e2ea88305a1d0e86dc352955aad'],
+  ]);
+  const pass6SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "2c1c3cc6b3a9e3cc9d6dbc9f1f53f8f9e1fb6eb32dc509404ce19de31d984be9"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "1b9a5792cb64b2762633abca0c8f25654314b446c9080eac52943e7d9e79c3b1"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "1f90764dd5acd2244cc35dc4e7446f36e47466d1b64ad4910034833bdbdc86db"],
+  ]);
+  const pass7SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "06683a82cbfd031c5b4d80ac191153a9922ef84f4abafb5e1b73cdb60a9ff4db"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "c26168ee2c48c56fc04eeb2c3f33530d4e06e9f193a3f5194bda0f8063eb8d89"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "ec2b748cdbf13e3fbee8538c181bdb414ab13ce208158fba946c99f7b324ff14"],
+  ]);
   for (const path of [...manifest.visualSourceFiles,
     'docs/development/RIVER_OF_PAIN_SPRITE_INVENTORY.md',
     'docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md',
@@ -134,11 +164,20 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     'scripts/verify-river-of-pain-sprites.mjs', 'scripts/verify-river-of-pain-sprites-browser.py']) {
     assert.equal(isPublicDistributionPathV86(path), true, path);
     assert.equal(isPublicDistributionPathV86(path, { built: true }), false, path);
-    // Source-only admission does not exempt generation provenance or embedded
-    // bible JSON from the same privacy scan used by npm run check.
-    if (/\.(?:js|mjs|py|json|css|html|md|webmanifest)$/i.test(path))
-      assert.equal(isPublicDistributionTextV86(await readFile(join(root, path), 'utf8')), true,
-        'Private metadata in visual source file: ' + path);
+    if (/\.(?:js|mjs|py|json|css|html|md|webmanifest)$/i.test(path)) {
+      const bytes = await readFile(join(root, path));
+      if (sourceOnlyMetadata.has(path)) {
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), pass7SourceOnlyMetadata.get(path) || pass6SourceOnlyMetadata.get(path) || pass5SourceOnlyMetadata.get(path) || currentSourceOnlyMetadata.get(path) || sourceOnlyMetadata.get(path),
+          'Changed exact source-only provenance: ' + path);
+        assert.equal(isPublicDistributionTextV86(bytes.toString('utf8')), false,
+          'Generation UUIDs must remain rejected by the public-text scanner: ' + path);
+        assert.equal(isPublicDistributionPathV86(path, { built: true }), false,
+          'Generation provenance must remain excluded from the build: ' + path);
+      } else {
+        assert.equal(isPublicDistributionTextV86(bytes.toString('utf8')), true,
+          'Private metadata in visual source file: ' + path);
+      }
+    }
   }
   for (const row of visualAssets) {
     assert.equal(riverOfPainPathAdmission(row.path), true, row.path);

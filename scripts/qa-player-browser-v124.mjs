@@ -888,7 +888,12 @@ try {
   };
   // Revive can yield to a genuine hazard hurt pose before a second protocol
   // round trip. Keep the accepted rendered transit and canvas in one sample.
-  const observeTransitFrameV157 = (role, kind) => page.waitForFunction(`(() => {
+  let transitObserverSerialV157 = 0;
+  const observeTransitFrameV157 = (role, kind) => {
+    const token = ++transitObserverSerialV157;
+    const observed = page.waitForFunction(`(() => {
+    globalThis.__ATF_QA_TRANSIT_ARMED_V157__ ||= new Set();
+    globalThis.__ATF_QA_TRANSIT_ARMED_V157__.add(${JSON.stringify(token)});
     const { role, kind } = ${JSON.stringify({ role, kind })};
     const actor = globalThis.__ATF_GAME__?.[role], transit = actor?.playerTransitVisualV128;
     if (!actor?.playerAppearanceVisualV126?.drawn || transit?.kind !== kind || !transit.drawn) return false;
@@ -896,6 +901,16 @@ try {
   })()`, null, { polling: 'raf', timeout: 15000 }).then(async handle => {
     try { return await handle.jsonValue(); } finally { await handle.dispose(); }
   });
+    // This ACK is QA observation state only: the native command must not race
+    // installation of a selector whose valid drawn frame can last one RAF.
+    const armed = page.waitForFunction(token => globalThis.__ATF_QA_TRANSIT_ARMED_V157__?.has(token) === true, token, { timeout: 15000 })
+      .then(async handle => { await handle.dispose(); });
+    // Callers may only await the frame: keep ACK rejection handled as well,
+    // while awaiting observed.armed still propagates its original failure.
+    armed.catch(() => {});
+    observed.armed = armed;
+    return observed;
+  };
   const walkTo = async (role, targetX) => {
     const initialX = await page.evaluate(role => { const actor = globalThis.__ATF_GAME__[role]; return actor.x + actor.w / 2; }, role);
     const right = targetX > initialX, key = role === 'coop' ? right ? 'KeyL' : 'KeyJ' : right ? 'KeyD' : 'KeyA';
@@ -959,10 +974,25 @@ try {
   check('A real hazard produces a grounded modular casualty while the cooperative mission stays active', casualty);
   const observedRevive = observeTransitFrameV157('player', 'revive');
   observedRevive.catch(() => {});
+  await observedRevive.armed;
   await page.keyboard.press('KeyY');
-  const revived = await saveCanvasFrame('31-real-revive.png', 'J2 really revives J1; the same chosen pieces follow its rise', await observedRevive);
+  const revivedFrame = await observedRevive;
+  // The actual rescue is already detached with its framebuffer. J1 is still
+  // standing on the deliberately lethal fixture: pause through the native key
+  // before client-side PNG/report work can leave that living actor on it.
+  await canvas.focus(); await page.keyboard.press('KeyP');
+  const pausedRevive = await snapshot(); assert.equal(pausedRevive.paused, true);
+  assert.equal(pausedRevive.player.alive, true); assert.equal(pausedRevive.player.downed, false);
+  const revived = await saveCanvasFrame('31-real-revive.png', 'J2 really revives J1; the same chosen pieces follow its rise', revivedFrame);
   checkTransitPose(revived, 'revive'); assert.equal(revived.player.alive, true); assert.equal(revived.player.downed, false);
   assert.ok(revived.player.health > 0); assert.equal(revived.player.ammo, downed.player.ammo);
+  const heldRevive = await snapshot();
+  assert.equal(heldRevive.paused, true); assert.equal(heldRevive.elapsed, pausedRevive.elapsed);
+  assert.equal(heldRevive.player.health, pausedRevive.player.health);
+  check('Native pause protects the accepted rescue frame during client-side capture and reporting',
+    { before: pausedRevive.player, after: heldRevive.player, elapsed: heldRevive.elapsed });
+  await canvas.focus(); await page.keyboard.press('KeyP');
+  await page.waitForFunction(() => !globalThis.__ATF_GAME__?.paused && globalThis.__ATF_GAME__.player.alive);
   await walkTo('player', hazard.x - 90);
   await page.waitForFunction(() => !globalThis.__ATF_GAME__.player.playerTransitVisualV128
     && globalThis.__ATF_GAME__.player.playerAppearanceVisualV126?.drawn);

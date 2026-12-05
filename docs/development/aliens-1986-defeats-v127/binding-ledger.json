@@ -1,0 +1,54 @@
+{
+  "schema": "aliens1986-defeat-bindings-v127",
+  "bindings": [
+    {
+      "assetId": "hicks-defeated-right",
+      "actorId": "hicks",
+      "referenceId": "hicks-idle-right",
+      "consumer": "exact-native-recruited-operation-Marine-at-failed-paused-hp0-dead",
+      "scale": "101/baseVisibleHeight * max(baseNativeDimensions)/max(defeatNativeDimensions)",
+      "pivot": [
+        999.5,
+        738
+      ],
+      "left": "native horizontal mirror",
+      "heldWeapon": false,
+      "animationCycle": false,
+      "filmDeathClaimed": false
+    },
+    {
+      "assetId": "hudson-defeated-right",
+      "actorId": "hudson",
+      "referenceId": "hudson-idle-right",
+      "consumer": "exact-native-recruited-operation-Marine-at-failed-paused-hp0-dead",
+      "scale": "101/baseVisibleHeight * max(baseNativeDimensions)/max(defeatNativeDimensions)",
+      "pivot": [
+        1090.0,
+        713
+      ],
+      "left": "native horizontal mirror",
+      "heldWeapon": false,
+      "animationCycle": false,
+      "filmDeathClaimed": false
+    }
+  ],
+  "sharedGuards": [
+    "exact-team-object",
+    "exact-current-world-and-room",
+    "native-operation-room",
+    "mode-operation",
+    "status-failed",
+    "paused-true",
+    "kind-ally-role-marine",
+    "recruited-true",
+    "hp0-alivefalse-phasedead",
+    "appearance-id-matches-actor-id"
+  ],
+  "fallback": "Inherited actor renderer when excluded or new PNG/base image pending, failed or dimension-invalid.",
+  "presentationHook": "Native app.show invokes renderer.rasterDefeatPanelV127 after historical visibility/pause/focus handling.",
+  "panel": "Same native actions; compact lower panel and visible world only for admitted defeats; class removed on other panels.",
+  "pausedLoad": "Only last admitted failure render can be redrawn after image load/error; no simulation tick.",
+  "simulationWrites": false,
+  "newCampaignEvent": false,
+  "filmFidelityValidated": false
+}

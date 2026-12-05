@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "78 PNG individuels : 42 images du lot 1, 28 décors du lot 2 et 8 décors du lot 3. Les 36 types de décors supplémentaires couvrent 148 instances décoratives ; 17 instances physiques des mêmes types conservent leur dessin natif. Poses fixes et interprétations ne certifient pas une reproduction 1:1 ni toutes les animations.",
+  "coverage": "101 PNG runtime : les97 antérieurs sont conservés ; quatre nouveaux originaux ImageGen non retouchés couvrent lit, cuve, balise et réserve de carburant décoratifs.24 consommateurs décoratifs sont admissibles ; huit variantes physiques et tous les objectifs restent natifs. Couverture de lit, écran de cuve, feu/halo de balise et légende FUEL demeurent natifs. Les comparaisons préparées, appels renderer et silhouettes visibles sont distingués ; aucune fidélité film/roman1:1 certifiée.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -1666,6 +1666,1162 @@
       },
       "batch": "props-v3-20261126",
       "alphaBoundsThresholdInclusive": 16
+    },
+    {
+      "id": "brackett-crouch-stowed-right",
+      "file": "assets/brackett-crouch-stowed-right.png",
+      "sha256": "c6cdf0bec8ab54e78d791f773271173cdf3765c9f944bd74a2a9f0d38e33f9d1",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/brackett-stowed-right.png",
+          "sha256": "39187b73b56a75a0115c0589aad2c1986ea9a7426450db46378925c2c18ab5f9"
+        }
+      ],
+      "prompt": "Edit the supplied character reference into ONE new complete full-body game sprite. This is Brackett, the same existing River of Pain character design: preserve the exact face identity, age, gender, skin tone, hairstyle, camouflage helmet and radio earpiece, battered olive camouflage armored cuirass, shoulder plates, straps, belt, groin armor, trousers, shin guards and black boots. Repose this SAME person into a quiet, stationary LOW CROUCH facing RIGHT in the same strict side view: torso upright but lowered, hips down, both knees deeply bent, both boots flat on the same baseline, hands relaxed loosely in front of thighs, no weapon in either hand. Both hands have natural fingers. No firearm, no backpack, no new equipment, no invented insignia. The crouch should reduce total height to about 72 percent of the standing figure while keeping the head size and all limb proportions identical. Entire helmet, body, hands, knees and both boots inside the canvas with clear transparent margins. Keep the existing detailed realistic painterly military 2D game rendering and muted palette. Absolutely TRUE TRANSPARENT RGBA background, no black or grey studio backdrop, no aura, no halo, no floor, no shadow, no text, no frame. One character only; do not make a sprite sheet. This asset is an adaptation of the project's supplied design, not an assertion of a canonical actor likeness.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79*.67+36",
+        "modelHeight": 87,
+        "anchor": "midpoint of visible boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Visage, tenue, casque, mains vides et deux bottes conservés ; silhouette entière dans le PNG.",
+          "Très faibles pixels périphériques et liserés colorés fins conservés dans le fichier natif ; lecture à échelle du jeu à vérifier.",
+          "La pose ne fournit pas de cycle de déplacement ni de comparaison canonique de scène."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile, arme rangée, reconstruite depuis le PNG debout brackett-stowed-right ; identité, uniforme et matériel du projet conservés. Accroupissement, visage et détails non certifiés 1:1 au roman ; aucune action armée ni animation de marche admise."
+      }
+    },
+    {
+      "id": "paris-crouch-stowed-right",
+      "file": "assets/paris-crouch-stowed-right.png",
+      "sha256": "a32afe0543e2d15b7494afffa734b143ca8e02956eef737c715a20f6cb0bc2b4",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/paris-stowed-right.png",
+          "sha256": "1b51611c61d4ea40d247ec43604eceb8dcc398b8bfd99bef4a824f4573bc6944"
+        }
+      ],
+      "prompt": "Edit the supplied character reference into ONE new complete full-body game sprite. This is Paris, the same existing River of Pain character design: preserve the exact face identity, age, gender, skin tone, hairstyle, camouflage helmet and radio earpiece, battered olive camouflage armored cuirass, shoulder plates, straps, belt, groin armor, trousers, shin guards and black boots. Repose this SAME person into a quiet, stationary LOW CROUCH facing RIGHT in the same strict side view: torso upright but lowered, hips down, both knees deeply bent, both boots flat on the same baseline, hands relaxed loosely in front of thighs, no weapon in either hand. Both hands have natural fingers. No firearm, no backpack, no new equipment, no invented insignia. The crouch should reduce total height to about 72 percent of the standing figure while keeping the head size and all limb proportions identical. Entire helmet, body, hands, knees and both boots inside the canvas with clear transparent margins. Keep the existing detailed realistic painterly military 2D game rendering and muted palette. Absolutely TRUE TRANSPARENT RGBA background, no black or grey studio backdrop, no aura, no halo, no floor, no shadow, no text, no frame. One character only; do not make a sprite sheet. This asset is an adaptation of the project's supplied design, not an assertion of a canonical actor likeness.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79*.67+36",
+        "modelHeight": 82,
+        "anchor": "midpoint of visible boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Visage, tenue, casque, mains vides et deux bottes conservés ; silhouette entière dans le PNG.",
+          "Très faibles pixels périphériques et liserés colorés fins conservés dans le fichier natif ; lecture à échelle du jeu à vérifier.",
+          "La pose ne fournit pas de cycle de déplacement ni de comparaison canonique de scène."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile, arme rangée, reconstruite depuis le PNG debout paris-stowed-right ; identité, uniforme et matériel du projet conservés. Accroupissement, visage et détails non certifiés 1:1 au roman ; aucune action armée ni animation de marche admise."
+      }
+    },
+    {
+      "id": "brackett-crouch-pulse-right",
+      "file": "assets/brackett-crouch-pulse-right.png",
+      "sha256": "a3e0926b59ab6d7ba83cb64fe15b67905fcf5bb40907a9822bdd0f60f4ec2768",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/brackett-crouch-stowed-right.png",
+          "sha256": "c6cdf0bec8ab54e78d791f773271173cdf3765c9f944bd74a2a9f0d38e33f9d1"
+        },
+        {
+          "projectFile": "assets/openai/equipment/v117-weapons/m41a-pulse-rifle-native-v117.png",
+          "sha256": "8ec28caf174cd92c2d9b26d5cb6e249a8370591fc3d294575626702f903f2cc2"
+        }
+      ],
+      "prompt": "Edit the FIRST supplied crouched character image. Keep the SAME brackett face, helmet, hairstyle, camouflage, armor, straps, clothing, bent knees, low crouch, boot placement and entire-body framing. Change ONLY the arms and hands to hold the pulse rifle shown in the SECOND reference, comfortably across the upper thighs at low ready, muzzle pointing RIGHT and perfectly horizontal, butt close to chest/shoulder. The near right hand wraps the black pistol grip behind the magazine; index finger rests straight beside the trigger guard. The far left hand supports the ribbed lower forward grenade-launcher pump, without covering the muzzle. Both hands have natural anatomy and wrap actual grip surfaces. Preserve the recognizable exact olive-and-black M41A design from the weapon reference: long integrated top carry handle, skeletal rear stock, vertical box magazine under center receiver, dark ribbed lower pump-launcher and double front barrel assembly. It must look like this prop reference, not a modern AR15, not a shotgun, no scope, no invented accessory. The full rifle and both boot soles remain inside generous canvas margins. The character is stationary and is NOT looking through a sight or firing. Same detailed realistic painterly military 2D game rendering. TRUE transparent RGBA background, entirely absent background, no floor, no shadow, no aura or colored halo, no writing. One complete character per PNG, no sheet. This is a new presentation pose of the project's existing character, not a canonical actor likeness.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79*.67+36",
+        "modelHeight": 87,
+        "anchor": "midpoint of visible boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Identité, tenue, posture, deux contacts de main sur le M41A et deux semelles visibles.",
+          "Arme et bras reconstruits, détails du prop et légère frange colorée non certifiés 1:1.",
+          "Tir, visée, blessure, mouvement et M240 restent natifs ; cette image ne déplace ni projectile ni collision."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile portant le M41A du projet ; identité et tenue reprises de brackett-stowed-right, arme d’après le PNG natif V117. Appuis calibrés sur le corps accroupi natif. Position des bras et arme adaptée ; aucune animation de tir ni fidélité roman 1:1 certifiée."
+      }
+    },
+    {
+      "id": "paris-crouch-pulse-right",
+      "file": "assets/paris-crouch-pulse-right.png",
+      "sha256": "5fac3c67a44fb3b5e7440796a9bfaacf1653d74969b78465c167e31baa214e22",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/paris-crouch-stowed-right.png",
+          "sha256": "a32afe0543e2d15b7494afffa734b143ca8e02956eef737c715a20f6cb0bc2b4"
+        },
+        {
+          "projectFile": "assets/openai/equipment/v117-weapons/m41a-pulse-rifle-native-v117.png",
+          "sha256": "8ec28caf174cd92c2d9b26d5cb6e249a8370591fc3d294575626702f903f2cc2"
+        }
+      ],
+      "prompt": "Edit the FIRST supplied crouched character image. Keep the SAME paris face, helmet, hairstyle, camouflage, armor, straps, clothing, bent knees, low crouch, boot placement and entire-body framing. Change ONLY the arms and hands to hold the pulse rifle shown in the SECOND reference, comfortably across the upper thighs at low ready, muzzle pointing RIGHT and perfectly horizontal, butt close to chest/shoulder. The near right hand wraps the black pistol grip behind the magazine; index finger rests straight beside the trigger guard. The far left hand supports the ribbed lower forward grenade-launcher pump, without covering the muzzle. Both hands have natural anatomy and wrap actual grip surfaces. Preserve the recognizable exact olive-and-black M41A design from the weapon reference: long integrated top carry handle, skeletal rear stock, vertical box magazine under center receiver, dark ribbed lower pump-launcher and double front barrel assembly. It must look like this prop reference, not a modern AR15, not a shotgun, no scope, no invented accessory. The full rifle and both boot soles remain inside generous canvas margins. The character is stationary and is NOT looking through a sight or firing. Same detailed realistic painterly military 2D game rendering. TRUE transparent RGBA background, entirely absent background, no floor, no shadow, no aura or colored halo, no writing. One complete character per PNG, no sheet. This is a new presentation pose of the project's existing character, not a canonical actor likeness.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79*.67+36",
+        "modelHeight": 82,
+        "anchor": "midpoint of visible boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Identité, tenue, posture, deux contacts de main sur le M41A et deux semelles visibles.",
+          "Arme et bras reconstruits, détails du prop et légère frange colorée non certifiés 1:1.",
+          "Tir, visée, blessure, mouvement et M240 restent natifs ; cette image ne déplace ni projectile ni collision."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile portant le M41A du projet ; identité et tenue reprises de paris-stowed-right, arme d’après le PNG natif V117. Appuis calibrés sur le corps accroupi natif. Position des bras et arme adaptée ; aucune animation de tir ni fidélité roman 1:1 certifiée."
+      }
+    },
+    {
+      "id": "brackett-idle-pulse-right",
+      "file": "assets/brackett-idle-pulse-right.png",
+      "sha256": "e4310c0a4cf1bdda88ef165b884a1d4e928b6a0b6dc45f779e613157d696ecee",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/brackett-stowed-right.png",
+          "sha256": "39187b73b56a75a0115c0589aad2c1986ea9a7426450db46378925c2c18ab5f9"
+        },
+        {
+          "projectFile": "assets/openai/equipment/v117-weapons/m41a-pulse-rifle-native-v117.png",
+          "sha256": "8ec28caf174cd92c2d9b26d5cb6e249a8370591fc3d294575626702f903f2cc2"
+        }
+      ],
+      "prompt": "Edit the FIRST supplied full-body standing character reference. This is the same existing River of Pain game character brackett. Preserve the SAME face identity, age, gender, skin tone, hairstyle, camouflage helmet and radio earpiece, battered olive camouflage armor, shoulder plates, straps, belt, trousers, shin guards, black boots and entire-body framing. The person stays STANDING quietly, straight upright, facing RIGHT in the same side view, both boot soles on one level, no stride or action. Change ONLY the arms and hands to hold the pulse rifle shown in the SECOND reference across the waist at a relaxed low-ready position, muzzle RIGHT and horizontal, rear stock near the right side of the chest. Near right hand around the black pistol grip behind the magazine; index finger rests straight beside the trigger guard. Far left hand supports the ribbed lower forward grenade-launcher pump. Both hands have natural anatomy and contact real grips. Preserve the recognizable olive-and-black M41A design from the prop reference: long integrated top carry handle, skeletal rear stock, vertical box magazine below center receiver, dark ribbed lower pump-launcher and double front barrel assembly. This exact reference family, no modern AR15, no scope or invented attachments. Entire helmet, boots and whole rifle inside generous transparent margins. No aiming, firing, recoil or glow. Same detailed realistic painterly military 2D game finish and muted palette. Absolutely TRUE TRANSPARENT RGBA background, no black/grey backdrop, no aura, no halo, no floor, no shadow, no writing. ONE complete character per PNG, no sheet. This is a new presentation pose of the project's supplied design, not an assertion of canonical actor likeness.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79+36",
+        "modelHeight": 87,
+        "anchor": "midpoint of visible shoe/boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète, mêmes identité et tenue ; membres et appuis revus.",
+          "Détails reconstruits et direction opposée par miroir du lecteur existant ; aucune certification canonique.",
+          "La pose ne fournit pas de cycle de marche, course, tir ou visée."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose fixe debout au M41A du projet ; identité, tenue et équipement repris du PNG debout mains vides et du dessin M41A natif V117. Bras et arme reconstruits ; source romanesque exacte non certifiée."
+      }
+    },
+    {
+      "id": "paris-idle-pulse-right",
+      "file": "assets/paris-idle-pulse-right.png",
+      "sha256": "54d665df232d324a21d37dbe6feb58f2eb458084542d945588d885f55920a427",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/paris-stowed-right.png",
+          "sha256": "1b51611c61d4ea40d247ec43604eceb8dcc398b8bfd99bef4a824f4573bc6944"
+        },
+        {
+          "projectFile": "assets/openai/equipment/v117-weapons/m41a-pulse-rifle-native-v117.png",
+          "sha256": "8ec28caf174cd92c2d9b26d5cb6e249a8370591fc3d294575626702f903f2cc2"
+        }
+      ],
+      "prompt": "Edit the FIRST supplied full-body standing character reference. This is the same existing River of Pain game character paris. Preserve the SAME face identity, age, gender, skin tone, hairstyle, camouflage helmet and radio earpiece, battered olive camouflage armor, shoulder plates, straps, belt, trousers, shin guards, black boots and entire-body framing. The person stays STANDING quietly, straight upright, facing RIGHT in the same side view, both boot soles on one level, no stride or action. Change ONLY the arms and hands to hold the pulse rifle shown in the SECOND reference across the waist at a relaxed low-ready position, muzzle RIGHT and horizontal, rear stock near the right side of the chest. Near right hand around the black pistol grip behind the magazine; index finger rests straight beside the trigger guard. Far left hand supports the ribbed lower forward grenade-launcher pump. Both hands have natural anatomy and contact real grips. Preserve the recognizable olive-and-black M41A design from the prop reference: long integrated top carry handle, skeletal rear stock, vertical box magazine below center receiver, dark ribbed lower pump-launcher and double front barrel assembly. This exact reference family, no modern AR15, no scope or invented attachments. Entire helmet, boots and whole rifle inside generous transparent margins. No aiming, firing, recoil or glow. Same detailed realistic painterly military 2D game finish and muted palette. Absolutely TRUE TRANSPARENT RGBA background, no black/grey backdrop, no aura, no halo, no floor, no shadow, no writing. ONE complete character per PNG, no sheet. This is a new presentation pose of the project's supplied design, not an assertion of canonical actor likeness.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79+36",
+        "modelHeight": 82,
+        "anchor": "midpoint of visible shoe/boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète, mêmes identité et tenue ; membres et appuis revus.",
+          "Détails reconstruits et direction opposée par miroir du lecteur existant ; aucune certification canonique.",
+          "La pose ne fournit pas de cycle de marche, course, tir ou visée."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose fixe debout au M41A du projet ; identité, tenue et équipement repris du PNG debout mains vides et du dessin M41A natif V117. Bras et arme reconstruits ; source romanesque exacte non certifiée."
+      }
+    },
+    {
+      "id": "newt-crouch-right",
+      "file": "assets/newt-crouch-right.png",
+      "sha256": "2a7c8a0d80e987ebb79f578de056306394495c519fcc058bcb64b83e8fde0ba4",
+      "tool": "image_gen",
+      "createdOn": "2026-12-02",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "file": "assets/newt-idle-right.png",
+          "sha256": "d05fa2224dc42bf5e5e9841560bd7aa948c81c255f9786cee81ecf9e29b1e1b5"
+        }
+      ],
+      "prompt": "Repose the supplied Newt full-body game character into ONE new complete full-body game sprite. Preserve this SAME small child, same child's face, dark blonde/light brown untidy long hair, dusty tan-brown long-sleeve shirt, faded blue-grey bib overalls with BOTH shoulder straps fastened, practical dark closed shoes and realistic child proportions. Do not age up, glamorize or redesign her. She is stationary in a quiet LOW CROUCH facing RIGHT in the same side view: torso upright but lowered, hips down, knees bent, both shoe soles flat on one invisible ground line; hands resting naturally on her own knees with normal fingers. Empty hands, no weapon, no helmet, no new prop, no toy, no other person. Preserve head size relative to the body and all fabric details and muted palette of the supplied existing sprite. Full head, hair, hands, knees and both shoes entirely inside generous transparent margins. One single quiet crouched pose, no crawling, no stride or action. Same detailed realistic painterly 2D game artwork as reference. True transparent RGBA background, no floor, no shadow, no black or grey backdrop, no colored aura or halo, no frame or writing, no sheet. This is a presentation adaptation of the project's supplied design, not an assertion of scene-by-scene film fidelity.",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "nativePose": "h*.79*.67+36",
+        "modelHeight": 51,
+        "anchor": "midpoint of visible shoe/boot support at alpha16 baseline",
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète, mêmes identité et tenue ; membres et appuis revus.",
+          "Détails reconstruits et direction opposée par miroir du lecteur existant ; aucune certification canonique.",
+          "La pose ne fournit pas de cycle de marche, course, tir ou visée."
+        ]
+      },
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Pose accroupie immobile, sans arme, reconstruite depuis le PNG Newt debout admis. Enfant, cheveux, deux bretelles et chaussures conservés. Anatomie et scène adaptées, sans nouvelle tenue ni certification film/roman 1:1. Sélection avant la phase 3 uniquement ; le costume natif tardif reste prioritaire après la chute."
+      }
+    },
+    {
+      "id": "adult-idle-right",
+      "file": "assets/adult-idle-right.png",
+      "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f",
+      "tool": "native-byte-copy",
+      "admittedOn": "2026-12-02",
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "projectFile": "assets/user/castes-v87/film_warrior_aliens_1986.png",
+          "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f"
+        }
+      ],
+      "production": "existing-source-reuse-no-new-image-generated",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "anchor": "whole silhouette support at alpha16 baseline",
+        "displayHeightModelUnits": 111,
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète et fichier d’origine conservé byte pour byte.",
+          "Hauteur et appui sont des réglages de présentation du projet, pas des mesures officielles.",
+          "Mouvement, attaque, bash, conduit et acide restent au moteur natif."
+        ]
+      },
+      "fidelity": {
+        "status": "existing-project-reference-reuse",
+        "note": "Réemploi byte-identique de la référence utilisateur film_warrior_aliens_1986.png ; silhouette de Warrior nervuré, queue entière, pieds et tubes conservés. PNG immobile uniquement ; les sources de costume 1986 restent des références distinctes, aucune fidélité film/roman 1:1 certifiée."
+      }
+    },
+    {
+      "id": "adult-dead-right",
+      "file": "assets/adult-dead-right.png",
+      "sha256": "a856860b93e01d0b5fc862b7b592c99ab4c10515e3d2accad3c1dbb46b7ed0fb",
+      "tool": "native-byte-copy",
+      "admittedOn": "2026-12-02",
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "projectFile": "assets/dlc/aliens-1986/v116/creatures/warrior-death-right.png",
+          "sha256": "a856860b93e01d0b5fc862b7b592c99ab4c10515e3d2accad3c1dbb46b7ed0fb"
+        }
+      ],
+      "production": "existing-source-reuse-no-new-image-generated",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "anchor": "whole silhouette support at alpha16 baseline",
+        "displayHeightModelUnits": 55,
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète et fichier d’origine conservé byte pour byte.",
+          "Hauteur et appui sont des réglages de présentation du projet, pas des mesures officielles.",
+          "Mouvement, attaque, bash, conduit et acide restent au moteur natif."
+        ]
+      },
+      "fidelity": {
+        "status": "existing-project-reference-reuse",
+        "note": "Réemploi byte-identique du PNG déjà présent dans le DLC Aliens1986 : assets/dlc/aliens-1986/v116/creatures/warrior-death-right.png. Corps inerte uniquement après hp<=0 et état dead natifs ; pose fixe, aucune séquence de décès animée ni fidélité 1:1 certifiée."
+      }
+    },
+    {
+      "id": "facehugger-dead-right",
+      "file": "assets/facehugger-dead-right.png",
+      "sha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8",
+      "tool": "native-byte-copy",
+      "admittedOn": "2026-12-02",
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "referenceAssets": [
+        {
+          "projectFile": "assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png",
+          "sha256": "896b841a8770381a1c708c4d020c47f09f97c96734f4d8fc72ac75cdeaf25bf8"
+        }
+      ],
+      "production": "existing-source-reuse-no-new-image-generated",
+      "calibration": {
+        "alphaThresholdInclusive": 16,
+        "anchor": "whole silhouette support at alpha16 baseline",
+        "displayHeightModelUnits": 24,
+        "officialMeasurements": false
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète et fichier d’origine conservé byte pour byte.",
+          "Hauteur et appui sont des réglages de présentation du projet, pas des mesures officielles.",
+          "Mouvement, attaque, bash, conduit et acide restent au moteur natif."
+        ]
+      },
+      "fidelity": {
+        "status": "existing-project-reference-reuse",
+        "note": "Réemploi byte-identique du PNG déjà présent dans le DLC Aliens1986 : assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png. Corps inerte uniquement après hp<=0 et état dead natifs ; pose fixe, aucune séquence de décès animée ni fidélité 1:1 certifiée."
+      }
+    },
+    {
+      "id": "prop-console",
+      "file": "assets/prop-console.png",
+      "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+      "sourceFilename": "exec-fe3f29db-3842-4243-89b9-631c9b709851.png",
+      "bytes": 1915602,
+      "pixels": {
+        "width": 1346,
+        "height": 1169
+      },
+      "bounds": {
+        "x": 139,
+        "y": 110,
+        "w": 1132,
+        "h": 978
+      },
+      "anchor": {
+        "x": 705.0,
+        "y": 1088
+      },
+      "height": 78,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Use the FIRST supplied reference as the authority for the complete silhouette, body proportions, frontal/right-side view, parts and control positions of this exact original project's prop. The SECOND reference supplies ONLY the weathered olive-grey painted-steel materials, restrained wear and realistic painted 2D game rendering; do not copy its vending products or silhouette. Produce ONE isolated complete prop sprite with true transparent RGBA background, generous transparent padding, no wall, room, floor, cast shadow, text, logo, watermark, frame or sprite sheet. Preserve the native reference geometry closely while adding physically plausible restrained surface detail. No extra objects, people or equipment. This is a presentation adaptation of an original game design, not an asserted exact film prop. Render the short broad TECHNICAL CONTROL CONSOLE. Overall visible body ratio width:height about90:78. Retain the rectangular lower pedestal cabinet, its slight visible RIGHT face and top plane, the central short vertical support, the wide sloped control deck with eight small square controls (three muted amber and five dark), and the large upright dark teal display with three pale green non-readable horizontal data bars. All eight buttons and the whole cabinet remain visible. No keyboards, joysticks, antennae, wheels, cables, added labels or screen words. Near-orthographic frontal view matching the first reference, neutral soft top-left light.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-vending.png",
+          "sha256": "26ac63de868e4ab6abcf96906db5af03a649ee3f51c852583cb914798f5dacfa",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "kind": "console",
+          "roomId": "ops",
+          "propId": "ops-set-0",
+          "phase": 0,
+          "sha256": "96f0087fb89b75260baa2a18d8feed9c0923de1ba1b39c2d4a39e8c914888670",
+          "method": "Separate real Canvas reference rendering; not a new game state or campaign result."
+        }
+      ],
+      "batch": "props-pass4-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor console dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Composants et silhouette de la référence Canvas conservés ; objet entier et fond transparent.",
+          "Faibles pixels périphériques et fins liserés du PNG natif conservés ; aucune retouche de contour.",
+          "La mise à l’échelle conserve le ratio et contient l’objet dans son enveloppe native ; proportions détaillées et correspondance filmique non certifiées."
+        ]
+      }
+    },
+    {
+      "id": "prop-arcade",
+      "file": "assets/prop-arcade.png",
+      "sha256": "39afbcbb36b73fbb33ade2d41bbbf064d610358a14924acabc7d87eb2d40a4f3",
+      "sourceFilename": "exec-ecbfc88b-2627-4c35-83af-9e6689ae6add.png",
+      "bytes": 1520701,
+      "pixels": {
+        "width": 907,
+        "height": 1734
+      },
+      "bounds": {
+        "x": 136,
+        "y": 188,
+        "w": 635,
+        "h": 1395
+      },
+      "anchor": {
+        "x": 453.5,
+        "y": 1583
+      },
+      "height": 176,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Use the FIRST supplied reference as the authority for the complete silhouette, body proportions, frontal/right-side view, parts and control positions of this exact original project's prop. The SECOND reference supplies ONLY the weathered olive-grey painted-steel materials, restrained wear and realistic painted 2D game rendering; do not copy its vending products or silhouette. Produce ONE isolated complete prop sprite with true transparent RGBA background, generous transparent padding, no wall, room, floor, cast shadow, text, logo, watermark, frame or sprite sheet. Preserve the native reference geometry closely while adding physically plausible restrained surface detail. No extra objects, people or equipment. This is a presentation adaptation of an original game design, not an asserted exact film prop. Render the tall narrow RECREATION ARCADE TERMINAL. Overall visible body ratio width:height about92:176. Keep the tall square-edged olive metal rectangular cabinet with a shallow top plane and slim visible RIGHT side; preserve the large inset dark-teal screen in the upper/middle front. The screen contains an abstract game grid of exactly three rows by four small rectangles, muted amber first row, sage second row, dusty blue-grey third row. These are FLAT screen graphics, not physical product boxes or shelves. Preserve the small horizontal dark slot below the screen toward the LEFT and the single square pale button toward the RIGHT below it. Flat lower solid cabinet panel. No marquee, joystick, stools, products, weapons, cables or writing. Near-orthographic frontal view matching the first reference, neutral soft top-left light.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-vending.png",
+          "sha256": "26ac63de868e4ab6abcf96906db5af03a649ee3f51c852583cb914798f5dacfa",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "kind": "arcade",
+          "roomId": "recreation",
+          "propId": "recreation-set-0",
+          "phase": 0,
+          "sha256": "207d28ea93306056266595f7e7443b002b1f679169259555a34c7b5db9bf83cb",
+          "method": "Separate real Canvas reference rendering; not a new game state or campaign result."
+        }
+      ],
+      "batch": "props-pass4-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor arcade dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Composants et silhouette de la référence Canvas conservés ; objet entier et fond transparent.",
+          "Faibles pixels périphériques et fins liserés du PNG natif conservés ; aucune retouche de contour.",
+          "La mise à l’échelle conserve le ratio et contient l’objet dans son enveloppe native ; proportions détaillées et correspondance filmique non certifiées."
+        ]
+      }
+    },
+    {
+      "id": "prop-washer",
+      "file": "assets/prop-washer.png",
+      "sha256": "3e71db67114265aded90cfc9e4c5cd36f831a74e889bab59317425bb9b89e670",
+      "sourceFilename": "exec-71b4777b-06a6-4a78-8a20-77cb7ea81ed0.png",
+      "bytes": 1634448,
+      "pixels": {
+        "width": 1320,
+        "height": 1192
+      },
+      "bounds": {
+        "x": 155,
+        "y": 159,
+        "w": 1010,
+        "h": 880
+      },
+      "anchor": {
+        "x": 660.0,
+        "y": 1039
+      },
+      "height": 104,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Use the FIRST supplied reference as the authority for the complete silhouette, body proportions, frontal/right-side view, parts and control positions of this exact original project's prop. The SECOND reference supplies ONLY the weathered olive-grey painted-steel materials, restrained wear and realistic painted 2D game rendering; do not copy its vending products or silhouette. Produce ONE isolated complete prop sprite with true transparent RGBA background, generous transparent padding, no wall, room, floor, cast shadow, text, logo, watermark, frame or sprite sheet. Preserve the native reference geometry closely while adding physically plausible restrained surface detail. No extra objects, people or equipment. This is a presentation adaptation of an original game design, not an asserted exact film prop. Render the squat broad COLONY LAUNDRY WASHING MACHINE. Overall visible body ratio width:height about115:104. Retain the simple box-shaped olive-grey industrial cabinet, shallow top plane and slim visible RIGHT face. Preserve the large circular front-loading porthole centered on the upper/middle front: thick pale sage metal ring, very dark teal glass, one restrained soft sage oval reflection low on the glass. The door is closed and stationary, not spinning. Keep a plain lower front panel and industrial steel edges with small screws; no added screens, text, control tower, baskets, hoses, laundry outside, floor feet or pedestal. Near-orthographic frontal view matching the first reference, neutral soft top-left light.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-vending.png",
+          "sha256": "26ac63de868e4ab6abcf96906db5af03a649ee3f51c852583cb914798f5dacfa",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "kind": "washer",
+          "roomId": "wash",
+          "propId": "wash-set-0",
+          "phase": 0,
+          "sha256": "898f6cf21a830d25c4124eeabe3334eb9e08a00723affb4eb38f205082395166",
+          "method": "Separate real Canvas reference rendering; not a new game state or campaign result."
+        }
+      ],
+      "batch": "props-pass4-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor washer dessiné par le renderer v0.9 du projet. Silhouette, parties et emprise natives servent de référence ; matériaux repris du PNG vending admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; objectifs synthétiques, interactions et exemplaires collidables restent entièrement natifs. PNG entier non retouché, ancre et calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Composants et silhouette de la référence Canvas conservés ; objet entier et fond transparent.",
+          "Faibles pixels périphériques et fins liserés du PNG natif conservés ; aucune retouche de contour.",
+          "La mise à l’échelle conserve le ratio et contient l’objet dans son enveloppe native ; proportions détaillées et correspondance filmique non certifiées."
+        ]
+      }
+    },
+    {
+      "id": "prop-grille",
+      "file": "assets/prop-grille.png",
+      "sha256": "c46f7b9ae0c8f82186b0b99104a4cc6db46f18224912a3b2597ba7735cc92338",
+      "sourceFilename": "exec-03ce772f-b8ec-4562-b06d-c6191d071cbb.png",
+      "bytes": 1380860,
+      "pixels": {
+        "width": 1799,
+        "height": 874
+      },
+      "bounds": {
+        "x": 143,
+        "y": 128,
+        "w": 1513,
+        "h": 618
+      },
+      "anchor": {
+        "x": 899.5,
+        "y": 746
+      },
+      "height": 65,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create ONE complete isolated 2D game prop sprite. Use the FIRST supplied image as the authority for this exact original project's silhouette, proportions, view and components. The SECOND image supplies ONLY restrained weathered olive-grey painted-steel materials, wear and the detailed realistic painted game style, never its console shape or controls. Preserve the native reference geometry closely. Near-orthographic frontal view matching the first reference, neutral soft top-left light. Entire object with generous transparent padding, TRUE transparent RGBA background, no room, wall, floor, cast shadow, atmospheric glow, text, logo, watermark, frame, extra objects, people or sprite sheet. This is a presentation adaptation of an original game design, not a certified film prop. Render the low wide rectangular TECHNICAL VENT GRILLE. Body width:height ratio134:65. A thin rectangular worn muted sage metal perimeter surrounds a very dark empty aperture with exactly NINE evenly spaced thick VERTICAL metal bars, all parallel and straight, each about5 units wide and57 units high. All nine bars sit entirely inside the134-by65 outer frame. Keep the wide shallow silhouette and flat frontal view. Dark gaps between the bars remain dark, no visible room beyond. No fan, diagonal mesh, horizontal louvres, hinge, latch, ducts, display, light or label. Small restrained screw heads on the perimeter are acceptable; no added supporting cabinet or stand.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-console.png",
+          "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "baselineCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+          "kind": "grille",
+          "roomId": "vent_hab",
+          "propId": "vent_hab-set-0",
+          "phase": 0,
+          "sha256": "63cd49e934c8d7cfe173fb4f32cf71b7c164ff2ca12b4eb6dcaeb61d3a705595",
+          "method": "Separate real Canvas rendering before PNG binding, with complete silhouette inside the reference frame; no live simulation mutation."
+        }
+      ],
+      "batch": "props-pass5-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor grille dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Aucune ouverture, interaction ou signal supplémentaire créé. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète, neuf barreaux pour la grille, panneau fermé et trois renforts pour la caisse ; plaque vierge pour le texte natif.",
+          "Faibles pixels périphériques et fins liserés du PNG natif conservés ; aucune retouche de contour.",
+          "Ratio complet et enveloppe native conservés ; détails et correspondance filmique non certifiés."
+        ]
+      }
+    },
+    {
+      "id": "prop-hatch",
+      "file": "assets/prop-hatch.png",
+      "sha256": "cf4b3456ec370f4a34c360f11b89fff707b2e8145fc952b299a224d66039ec97",
+      "sourceFilename": "exec-3a06162a-b42d-443e-972e-01d790813798.png",
+      "bytes": 1472862,
+      "pixels": {
+        "width": 1033,
+        "height": 1522
+      },
+      "bounds": {
+        "x": 144,
+        "y": 163,
+        "w": 742,
+        "h": 1185
+      },
+      "anchor": {
+        "x": 515.0,
+        "y": 1348
+      },
+      "height": 170,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create ONE complete isolated 2D game prop sprite. Use the FIRST supplied image as the authority for this exact original project's silhouette, proportions, view and components. The SECOND image supplies ONLY restrained weathered olive-grey painted-steel materials, wear and the detailed realistic painted game style, never its console shape or controls. Preserve the native reference geometry closely. Near-orthographic frontal view matching the first reference, neutral soft top-left light. Entire object with generous transparent padding, TRUE transparent RGBA background, no room, wall, floor, cast shadow, atmospheric glow, text, logo, watermark, frame, extra objects, people or sprite sheet. This is a presentation adaptation of an original game design, not a certified film prop. Render the tall CLOSED SERVICE HATCH PANEL. Overall body width:height ratio115:170 including the slim RIGHT side and shallow top plane. Keep the rectangular olive steel housing standing vertically, square industrial corners, and its single tall closed dark-teal inset rectangular front panel, centered in the front housing with narrow even borders and a small lower margin. It is an equipment service panel, not an open doorway. Preserve the exact large inset shape and clean outline of the first reference. No handle, wheel, keypad, display, stripes, printed label, hinges outside the body, platform, feet, threshold, window contents or opening. The complete closed panel and right-side plane must be visible.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-console.png",
+          "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "baselineCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+          "kind": "hatch",
+          "roomId": "shuttle",
+          "propId": "shuttle-set-4",
+          "phase": 0,
+          "sha256": "bc4091c03c31404c6158b9d0013fc5cede63d2104b6cf2a2b9013fda6da66adc",
+          "method": "Separate real Canvas rendering before PNG binding, with complete silhouette inside the reference frame; no live simulation mutation."
+        }
+      ],
+      "batch": "props-pass5-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor hatch dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Aucune ouverture, interaction ou signal supplémentaire créé. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète, neuf barreaux pour la grille, panneau fermé et trois renforts pour la caisse ; plaque vierge pour le texte natif.",
+          "Faibles pixels périphériques et fins liserés du PNG natif conservés ; aucune retouche de contour.",
+          "Ratio complet et enveloppe native conservés ; détails et correspondance filmique non certifiés."
+        ]
+      }
+    },
+    {
+      "id": "prop-crate",
+      "file": "assets/prop-crate.png",
+      "sha256": "aaea4483eb13436bd789ebe2b85369461c1d6304431d31cf4c5beaa482e0d74d",
+      "sourceFilename": "exec-7c972074-614a-4892-97d4-8e835fe6f93b.png",
+      "bytes": 1796198,
+      "pixels": {
+        "width": 1513,
+        "height": 1039
+      },
+      "bounds": {
+        "x": 152,
+        "y": 125,
+        "w": 1229,
+        "h": 776
+      },
+      "anchor": {
+        "x": 766.5,
+        "y": 901
+      },
+      "height": 73,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create ONE complete isolated 2D game prop sprite. Use the FIRST supplied image as the authority for this exact original project's silhouette, proportions, view and components. The SECOND image supplies ONLY restrained weathered olive-grey painted-steel materials, wear and the detailed realistic painted game style, never its console shape or controls. Preserve the native reference geometry closely. Near-orthographic frontal view matching the first reference, neutral soft top-left light. Entire object with generous transparent padding, TRUE transparent RGBA background, no room, wall, floor, cast shadow, atmospheric glow, text, logo, watermark, frame, extra objects, people or sprite sheet. This is a presentation adaptation of an original game design, not a certified film prop. Render the CLOSED FREIGHT CRATE, overall width:height ratio106:73. Keep the broad low rectangular olive steel box, shallow top plane and slim visible RIGHT side. Preserve exactly THREE dark vertical reinforcing straps running down the front, at the same left, center and right positions as in the first reference. Preserve the centered flat ochre rectangular label plaque in the upper middle of the front, but make that plaque COMPLETELY BLANK: remove the reference letters; absolutely no writing, logo or symbols. The native game draws its own label over this area. Keep all corners, the whole bottom and all three straps inside the image. No wheels, handles, side doors, cargo, opening, lock, weapons, ribbons or extra containers.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-console.png",
+          "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "baselineCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+          "kind": "crate",
+          "roomId": "stores",
+          "propId": "stores-set-0",
+          "phase": 0,
+          "sha256": "e5baea22585b82b4d90c947f0110a0f397cf3b9eeec70214227ae7469b865dde",
+          "method": "Separate real Canvas rendering before PNG binding, with complete silhouette inside the reference frame; no live simulation mutation."
+        }
+      ],
+      "batch": "props-pass5-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "note": "Habillage statique du décor crate dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. Plaque vierge ; légende W-Y peinte séparément par le texte natif. PNG entier non retouché, calibration alpha16 ; fidélité film/roman 1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Silhouette complète, neuf barreaux pour la grille, panneau fermé et trois renforts pour la caisse ; plaque vierge pour le texte natif.",
+          "Faibles pixels périphériques et fins liserés du PNG natif conservés ; aucune retouche de contour.",
+          "Ratio complet et enveloppe native conservés ; détails et correspondance filmique non certifiés."
+        ]
+      }
+    },
+    {
+      "id": "prop-gantry",
+      "file": "assets/prop-gantry.png",
+      "sourceFilename": "exec-51244bf9-3c75-4c37-bf95-62acf42443c1.png",
+      "sha256": "e9e566d645762045c662f89c24f46728ad359013a4507eaf03985730fae09e53",
+      "bytes": 429204,
+      "pixels": {
+        "width": 1244,
+        "height": 1264
+      },
+      "bounds": {
+        "x": 143,
+        "y": 149,
+        "w": 957,
+        "h": 965
+      },
+      "anchor": {
+        "x": 621.5,
+        "y": 1114
+      },
+      "height": 237,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create ONE complete isolated 2D game prop sprite. The FIRST supplied image is the authoritative silhouette, proportions, near-front view and component layout of this exact original game prop. The SECOND supplies ONLY detailed weathered olive-grey painted-steel materials, restrained palette and realistic painted game style, never its console shape or controls. Preserve the native reference geometry closely. Near-orthographic frontal view matching the first reference, neutral soft top-left light. Entire object with generous transparent padding, TRUE transparent RGBA background, no room, wall, floor, cast shadow, atmosphere, text, logo, watermark, frame, extra objects, people or sprite sheet. This is a presentation adaptation of an original game design, not a certified film prop. Render the EMPTY SERVICE GANTRY, overall visible width:height233:237. Exactly TWO straight thin vertical steel posts support ONE straight rectangular top beam. Entire interior gap must remain open and transparent. From the middle underside of the beam hang ONE thin vertical cable and ONE small angular open hook at approximately half frame height, matching the first reference. Keep both post bottoms, the entire beam, cable and hook inside the image. Keep the beam and posts slim as drawn; no diagonal braces, platform, base crossbar, wheels, added machinery, cargo, control box, chains, sign or bolts that change the silhouette. Use subtle small surface wear and manufacturing seams only.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-console.png",
+          "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "baselineCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+          "kind": "gantry",
+          "roomId": "garage",
+          "propId": "garage-set-3",
+          "phase": 0,
+          "sha256": "da220be88e43111614e3cc8ecb6ea4bdcdc4f8d7273db2fd777107d28f50b028",
+          "method": "Separate real Canvas rendering before PNG binding, with complete silhouette inside the reference frame; no live simulation mutation."
+        }
+      ],
+      "batch": "props-pass6-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "exact": false,
+        "note": "Habillage statique du décor gantry dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Portique entier avec vide ajouré, câble et crochet ; conduite coudée avec volant à quatre branches ; turbine statique à douze pales.",
+          "Ratios sources complets et enveloppes natives conservés ; très faibles pixels périphériques natifs intacts.",
+          "Matériaux et détails interprétés, aucune fidélité filmique1:1 certifiée."
+        ]
+      }
+    },
+    {
+      "id": "prop-valve",
+      "file": "assets/prop-valve.png",
+      "sourceFilename": "exec-dce4b4c0-53f4-4d8d-a067-119a35b508c7.png",
+      "sha256": "74e6cda8ecb7038d5486cab16789c6ff4b16bc8613644d4a79f8ceeb82a30110",
+      "bytes": 695750,
+      "pixels": {
+        "width": 1617,
+        "height": 973
+      },
+      "bounds": {
+        "x": 181,
+        "y": 103,
+        "w": 1206,
+        "h": 779
+      },
+      "anchor": {
+        "x": 784.0,
+        "y": 882
+      },
+      "height": 131,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create ONE complete isolated 2D game prop sprite. The FIRST supplied image is the authoritative silhouette, proportions, near-front view and component layout of this exact original game prop. The SECOND supplies ONLY detailed weathered olive-grey painted-steel materials, restrained palette and realistic painted game style, never its console shape or controls. Preserve the native reference geometry closely. Near-orthographic frontal view matching the first reference, neutral soft top-left light. Entire object with generous transparent padding, TRUE transparent RGBA background, no room, wall, floor, cast shadow, atmosphere, text, logo, watermark, frame, extra objects, people or sprite sheet. This is a presentation adaptation of an original game design, not a certified film prop. Render the COMPLETE SERVICE PIPE AND HANDWHEEL, overall visible width:height218:131. One long horizontal dark olive steel pipe runs across the upper half, then makes one90degree elbow down at the RIGHT end to the bottom. Four pale metal mounting straps spaced along the horizontal pipe as in the source; middle straps can be obscured by the wheel. Centered in front of the horizontal pipe is one round muted brass handwheel with exactly FOUR straight radial spokes forming a plus sign, a small central hub and no numbers or instruments. The circular wheel is approximately one quarter of the total width. Maintain the long tube, right elbow, full vertical tail and all ends; no wall plate, left downpipe, extra tubes, dials, levers, connectors, valves or text. Keep the original overall silhouette and component positions.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-console.png",
+          "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "baselineCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+          "kind": "valve",
+          "roomId": "pump",
+          "propId": "pump-set-2",
+          "phase": 0,
+          "sha256": "f834197562edd8b5bda9a8b033677a1cc4056dee748ae5dd7771d647518e7b1b",
+          "method": "Separate real Canvas rendering before PNG binding, with complete silhouette inside the reference frame; no live simulation mutation."
+        }
+      ],
+      "batch": "props-pass6-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "exact": false,
+        "note": "Habillage statique du décor valve dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Portique entier avec vide ajouré, câble et crochet ; conduite coudée avec volant à quatre branches ; turbine statique à douze pales.",
+          "Ratios sources complets et enveloppes natives conservés ; très faibles pixels périphériques natifs intacts.",
+          "Matériaux et détails interprétés, aucune fidélité filmique1:1 certifiée."
+        ]
+      }
+    },
+    {
+      "id": "prop-turbine",
+      "file": "assets/prop-turbine.png",
+      "sourceFilename": "exec-bf279b31-547a-4a56-bb93-7a4213cd5634.png",
+      "sha256": "462ae598e9913d461102d55ccfb61cef0fa248afc59dd54655376cb38acac24c",
+      "bytes": 1963977,
+      "pixels": {
+        "width": 1431,
+        "height": 1099
+      },
+      "bounds": {
+        "x": 128,
+        "y": 99,
+        "w": 1176,
+        "h": 903
+      },
+      "anchor": {
+        "x": 716.0,
+        "y": 1002
+      },
+      "height": 172,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create ONE complete isolated 2D game prop sprite. The FIRST supplied image is the authoritative silhouette, proportions, near-front view and component layout of this exact original game prop. The SECOND supplies ONLY detailed weathered olive-grey painted-steel materials, restrained palette and realistic painted game style, never its console shape or controls. Preserve the native reference geometry closely. Near-orthographic frontal view matching the first reference, neutral soft top-left light. Entire object with generous transparent padding, TRUE transparent RGBA background, no room, wall, floor, cast shadow, atmosphere, text, logo, watermark, frame, extra objects, people or sprite sheet. This is a presentation adaptation of an original game design, not a certified film prop. Render the STATIC INDUSTRIAL TURBINE FRONT, overall visible width:height224:172. A wide squat rectangular dark olive steel housing contains ONE large circular rotor centered slightly above the housing mid-height, as in the source. Inside the circular recess preserve exactly TWELVE fixed curved dark blades in a radial ring and ONE small round olive hub in the center. Complete square housing, all corners and bottom must be inside the image; no legs, ground, base, extra pipes, cables, lights, controls, screen, gauges or labels. This native turbine is a static front illustration: no motion blur, spin lines or changing operational lights. Follow the first reference geometry; detailed panel seams and subtle wear may refine only the materials.",
+      "referenceAssets": [
+        {
+          "file": "assets/prop-console.png",
+          "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+          "role": "materials-and-palette-only"
+        }
+      ],
+      "referenceRenders": [
+        {
+          "sourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+          "baselineCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+          "kind": "turbine",
+          "roomId": "processor6",
+          "propId": "processor6-set-0",
+          "phase": 0,
+          "sha256": "4bc95fafcb63f01c61323375a96ea16623182a5c58201d3696f7222a0710a5c7",
+          "method": "Separate real Canvas rendering before PNG binding, with complete silhouette inside the reference frame; no live simulation mutation."
+        }
+      ],
+      "batch": "props-pass6-20261203",
+      "fidelity": {
+        "status": "project-reference-adaptation",
+        "exact": false,
+        "note": "Habillage statique du décor turbine dessiné par le renderer v0.9 du projet. Silhouette et composants natifs observés avant raccordement ; matériaux repris du PNG console admis. Seuls les vrais exemplaires décoratifs sans collision ni empreinte physique sont admissibles ; passages, objectifs, conteneurs et exemplaires collidables restent entièrement natifs. PNG entier non retouché, calibration alpha16 ; fidélité film/roman1:1 non certifiée."
+      },
+      "visualReview": {
+        "status": "reviewed_with_limitations",
+        "notes": [
+          "Portique entier avec vide ajouré, câble et crochet ; conduite coudée avec volant à quatre branches ; turbine statique à douze pales.",
+          "Ratios sources complets et enveloppes natives conservés ; très faibles pixels périphériques natifs intacts.",
+          "Matériaux et détails interprétés, aucune fidélité filmique1:1 certifiée."
+        ]
+      }
+    },
+    {
+      "id": "prop-bed",
+      "file": "assets/prop-bed.png",
+      "sha256": "2b861e21c6b72352b87cb2edbe6ba0ff8448aed8c6c2586fafb6820cc2ba7cfc",
+      "bytes": 1565069,
+      "pixels": {
+        "width": 2172,
+        "height": 724
+      },
+      "bounds": {
+        "x": 54,
+        "y": 92,
+        "w": 2065,
+        "h": 568
+      },
+      "anchor": {
+        "x": 1086.5,
+        "y": 660
+      },
+      "height": 49,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create one transparent-background 2D game prop PNG, a single empty utilitarian colony bunk bed, based closely on the attached exact native Canvas reference. Preserve the reference silhouette and side elevation: very low and wide, overall visible width to height about 3.35:1, flat mattress and grey-green drab blanket, single light pillow at RIGHT, simple metal frame across front, two straight short square legs, narrow LEFT vertical foot/end post. No person, no wheels, no tall headboard, no hospital machinery. Develop only material detail and clean industrial painted-metal edges, fine wear and seams in the same muted desaturated olive-grey/teal palette. Slight top face visibility matches reference, fixed side-on game view, no new perspective or additional room. The object must stand by itself with completely transparent space through and between its legs and around all edges; do not include the dark reference background, cast shadow, floor, glow, text, watermark, extra props, or border. Occupy most of a suitably wide canvas without cropping any pixel of the object. This is a project-specific artistic adaptation of the supplied renderer, not a claim of film accuracy.",
+      "referenceMethod": "Separate Canvas fixture invoking the real native ROP_Renderer.prop, without assigning live simulation state.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+      "referenceSourceSha256": "3c1aa81f368d4aacbaae427ec447750dff0ae112f59b0b0cee460758d577793a",
+      "referenceCaptureSha256": "d16e6f779a68566beff66c3c6cbc77ffc66e94844e6151042d0421f262a0b537",
+      "referenceNativeProp": {
+        "room": "jorden",
+        "id": "jorden-set-0",
+        "phase": 0
+      },
+      "exact": false,
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "note": "Lit bas à deux pieds et oreiller à droite ; texture et couture adaptées. La couverture native conserve sa couleur de phase au-dessus du corps PNG. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+      }
+    },
+    {
+      "id": "prop-tank",
+      "file": "assets/prop-tank.png",
+      "sha256": "f6eaf720807a932c2f0342d08f2bcc87d2a3ab16c2c9030edcd22e1ab3d502bf",
+      "bytes": 1385538,
+      "pixels": {
+        "width": 971,
+        "height": 1619
+      },
+      "bounds": {
+        "x": 151,
+        "y": 136,
+        "w": 670,
+        "h": 1346
+      },
+      "anchor": {
+        "x": 486.0,
+        "y": 1482
+      },
+      "height": 184,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create one transparent-background 2D game prop PNG, a single upright colony industrial storage tank, based closely on attached exact native Canvas reference. Preserve its simple cylindrical silhouette and straight side-on game projection, overall visible width to height about 0.60:1: broad shallow elliptical top, tall straight cylindrical shell, shallow elliptical base, exactly six horizontal reinforcement bands, one small dark rectangular gauge/control inset on the FRONT at mid upper height. NO legs, pipes, wheels, protruding valves, side accessories, domed tower, text or warning symbols. Muted desaturated grey-teal and olive industrial painted metal with subtle honest surface wear, restrained clean outlines, enough contrast at small game size. Keep the gauge recess dark and simple because native Canvas draws its live green display on top. Preserve the attached native geometry and readable silhouette, merely enrich material detail. All space around object completely transparent; remove dark reference background, floor, cast shadow, glow, text, watermark and border. Full object visible without clipping. A project-specific artistic adaptation, no film accuracy certification.",
+      "referenceMethod": "Separate Canvas fixture invoking the real native ROP_Renderer.prop, without assigning live simulation state.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+      "referenceSourceSha256": "3c1aa81f368d4aacbaae427ec447750dff0ae112f59b0b0cee460758d577793a",
+      "referenceCaptureSha256": "db4215fa58f1c8b7d22a1a47a598241040fdc2d102a0c5e3cb5a1c99a5a50d1f",
+      "referenceNativeProp": {
+        "room": "science",
+        "id": "science-set-5",
+        "phase": 0
+      },
+      "exact": false,
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "note": "Cuve cylindrique : silhouette adaptée depuis le rendu natif. Sept bandes sur le PNG contre six dans la référence ; écart documentaire conservé, écran natif redessiné. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+      }
+    },
+    {
+      "id": "prop-beacon",
+      "file": "assets/prop-beacon.png",
+      "sha256": "7d75cc397b0aec5845806378d8941dee6ca226b941e52c77c9d05ab5b76d81d3",
+      "bytes": 158610,
+      "pixels": {
+        "width": 1189,
+        "height": 1323
+      },
+      "bounds": {
+        "x": 489,
+        "y": 325,
+        "w": 211,
+        "h": 800
+      },
+      "anchor": {
+        "x": 594.5,
+        "y": 1125
+      },
+      "height": 142,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create one transparent-background 2D game prop PNG: the single slender rectangular approach beacon shown by the attached exact native Canvas reference. Preserve its exact silhouette and side/front game projection: a very narrow straight square steel post, topped with one low rectangular horizontal lamp housing, overall visible body width to height about 0.255:1; lamp housing about 3.6 times the post width, height about one seventh of total. No feet, tripod, base plate, cables, antenna, extra lamps, rounded streetlight, terrain or other object. Post desaturated industrial teal-grey, housing worn olive-grey metal. The front lamp lens should be neutral pale matte glass WITHOUT emitted glow, because the native renderer draws its phase-dependent amber or red signal over it. Add only restrained material wear and seams, keep original proportions and silhouette. Completely transparent background and all surrounding space, no reference background, floor, cast shadow, emitted light, text, logos, watermark or border. Entire object centered and uncropped. This is an adaptation of supplied game art, not certified film accuracy.",
+      "referenceMethod": "Separate Canvas fixture invoking the real native ROP_Renderer.prop, without assigning live simulation state.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+      "referenceSourceSha256": "3c1aa81f368d4aacbaae427ec447750dff0ae112f59b0b0cee460758d577793a",
+      "referenceCaptureSha256": "5f2bc9fcf0cb03911435261412c7ad595612c53e3207e46140d916869e5ce7f0",
+      "referenceNativeProp": {
+        "room": "pad",
+        "id": "pad-set-0",
+        "phase": 0
+      },
+      "exact": false,
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "note": "Balise sur un poteau fin ; la lentille neutre laisse le moteur dessiner son signal et son halo selon la phase. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+      }
+    },
+    {
+      "id": "prop-fuel",
+      "file": "assets/prop-fuel.png",
+      "sha256": "db54b44dcfc8061d2db4ffa503ce7d951c628e4de9598962fee0305fe33720b3",
+      "bytes": 1142370,
+      "pixels": {
+        "width": 1510,
+        "height": 1042
+      },
+      "bounds": {
+        "x": 220,
+        "y": 175,
+        "w": 1073,
+        "h": 687
+      },
+      "anchor": {
+        "x": 756.5,
+        "y": 862
+      },
+      "height": 73,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 16,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-03",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create one transparent-background 2D game prop PNG: a single sealed industrial colony fuel storage case, based closely on attached exact native Canvas reference. Preserve the exact low rectangular shipping-case silhouette and modest top and RIGHT side perspective of reference, visible width to height about 1.45:1. Front dark desaturated grey-teal painted metal, three wide darker vertical reinforcement ribs/straps across front, shallow flat top and narrow RIGHT side face. The front has a blank muted pale ochre rectangular label plaque in the same place and proportion as reference. DO NOT WRITE FUEL or any letters on it: native Canvas will add the real text. No canister handles, barrels, jerrycans, pipes, explosive material, leaking liquid, flame, wheels, person or additional props. Develop surface detail only: restrained scratches, metal seams, subtle edge wear, readable fixed game sprite. Completely transparent background outside and around the full object, no dark reference background, floor, cast shadow, glow, watermark, frame or border. Full object visible with some transparent margin, no cropping. Project-specific renderer adaptation, not certified film accuracy.",
+      "referenceMethod": "Separate Canvas fixture invoking the real native ROP_Renderer.prop, without assigning live simulation state.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+      "referenceSourceSha256": "3c1aa81f368d4aacbaae427ec447750dff0ae112f59b0b0cee460758d577793a",
+      "referenceCaptureSha256": "f6ff9c4ed3c4539f275bc41c249a0958e5c06c2ead4f6dda472ba840326a15d7",
+      "referenceNativeProp": {
+        "room": "pad",
+        "id": "pad-set-2",
+        "phase": 0
+      },
+      "exact": false,
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "note": "Caisse de carburant décorative, plaque vierge ; la légende FUEL reste du texte Canvas natif. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
+      }
     }
   ],
   "notSelected": [
@@ -1752,6 +2908,249 @@
       "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
       "alphaBoundsThreshold": 16,
       "generatedPngBytes": 48930500
+    },
+    {
+      "id": "props-pass4-20261203",
+      "sourceCommit": "cea3d4ba0c284923d89f3f35d504f96e38c1506f",
+      "assets": 3,
+      "newOriginals": 3,
+      "eligibleDecorativeInstances": 13,
+      "protectedPhysicalInstances": 4,
+      "generatedPngBytes": 5070751,
+      "pixelEditing": "none",
+      "scope": "console 8/10, arcade 2/3, washer 3/4; no actor, collision, objective, save or acquisition change.",
+      "validation": {
+        "nodeCommand": "node --test scripts/verify-river-of-pain-sprites.mjs",
+        "nodePassed": 38,
+        "browserCommand": "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/verify-river-of-pain-sprites-browser.py --root <checkout> --output <external-evidence> --executable /usr/bin/chromium --dlc-only",
+        "browserPassed": 245,
+        "browserVersion": "154.0.8037.57",
+        "captures": 16,
+        "observedDecorativePlacementIds": [
+          "ops-set-0",
+          "ops-set-2",
+          "science-set-1",
+          "records-set-2",
+          "survey-set-1",
+          "hangar-set-3",
+          "shuttle-set-2",
+          "relay-set-2",
+          "recreation-set-0",
+          "recreation-set-2",
+          "wash-set-0",
+          "wash-set-1",
+          "wash-set-4"
+        ],
+        "protectedPhysicalPlacementIds": [
+          "ops-cover1",
+          "ops-cover2",
+          "recreation-cover1",
+          "wash-cover1"
+        ],
+        "nativeInteraction": "Real E advances chapter0 terminal objective1 to2; ordinary reload retains the earned objective.",
+        "nativeCollision": "Real KeyD input is blocked by each of console/arcade/washer physical footprints, then KeyW (depth, native Z alias) and KeyD pass around the footprint.",
+        "fixtureDisclosure": "Nine declared native room starts and three collision approaches, imported through ordinary UI; no continuous campaign or live save injection.",
+        "visualReview": "Three native desktop and three 390 px mobile captures inspected; source PNG proportions remain complete and inside the native body envelope.",
+        "priorAssets": "All88 previous manifest records remain identical and their PNG bytes were not changed.",
+        "limits": [
+          "Offline cache not tested; service workers blocked.",
+          "Original project props; no exact film/roman correspondence certified.",
+          "Four physical variants remain native, no physical-art closure claimed."
+        ]
+      }
+    },
+    {
+      "id": "props-pass5-20261203",
+      "sourceCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+      "assets": 3,
+      "newOriginals": 3,
+      "eligibleDecorativeInstances": 9,
+      "protectedPhysicalInstances": 9,
+      "generatedPngBytes": 4649920,
+      "pixelEditing": "none",
+      "scope": "grille6, hatch1, crate2; the nine physical crates, all portals, objectives and interactive containers keep their native rendering and behaviour.",
+      "validation": {
+        "nodeCommand": "node --test scripts/verify-river-of-pain-sprites.mjs",
+        "nodePassed": 38,
+        "browserCommand": "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/verify-river-of-pain-sprites-browser.py --root <checkout> --output <external-evidence> --executable /usr/bin/chromium --dlc-only",
+        "browserPassed": 283,
+        "browserVersion": "154.0.8037.57",
+        "captures": 23,
+        "observedDecorativeRendererIds": [
+          "vent_hab-set-0",
+          "vent_hab-set-2",
+          "vent_med-set-0",
+          "vent_med-set-2",
+          "vent_survey-set-0",
+          "vent_survey-set-2",
+          "shuttle-set-4",
+          "stores-set-0",
+          "stores-set-4"
+        ],
+        "protectedPhysicalPlacementIds": [
+          "stores-cover2",
+          "pad-cover1",
+          "garage-cover3",
+          "survey-cover2",
+          "road-cover1",
+          "plateau-cover1",
+          "approach-cover1",
+          "aerial-cover1",
+          "workshop-cover3"
+        ],
+        "nativeLabels": "Decorative crates retain W-Y painted by native text above the blank PNG plaque; physical crates retain their complete native SERVICE drawing.",
+        "nativeInteraction": "Real E, fast opening (1.05 seconds), E again and native supply button transfer exactly24 ammo from stock24 to0, reserve90 to114; ordinary page reload retains exact player and finite stock.",
+        "nativeCollision": "Real KeyD input is blocked by stores-cover2, then KeyW (depth, native Z alias) and KeyD pass around its unchanged physical footprint.",
+        "fixtureDisclosure": "Declared ordinary room imports; Newt chapter index6 for vents, Brackett departure chapter index13 for shuttle. No continuous campaign or live save injection.",
+        "visualReview": "Three native1440x1000 and three390x844 family captures inspected, plus native supply UI. Complete original PNG proportions are contained in native model envelopes. First stores crate is partly obscured by native shutter; second crate centered for review. Nine recorded renderer consumers do not imply nine fully visible silhouettes.",
+        "priorAssets": "All91 previous manifest records remain identical and their tracked PNG bytes were not changed; recovered source subtree untouched.",
+        "qaCorrections": "Two earlier attempts retained externally: physical crates correctly paint SERVICE rather than decorative W-Y; timed native opening requires E again. An intermediate passing run used a wrong chapter fixture for shuttle and an obscured crate framing; final run corrects both without product changes.",
+        "limits": [
+          "Offline cache not tested; service workers blocked.",
+          "Original project props; no exact film/roman correspondence certified.",
+          "Nine physical crate variants remain native, no physical-art closure claimed.",
+          "Source DLC route only; no global build, full campaign, terminal suite or remote CI result claimed."
+        ]
+      }
+    },
+    {
+      "id": "props-pass6-20261203",
+      "sourceCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+      "assets": 3,
+      "newOriginals": 3,
+      "eligibleDecorativeInstances": 12,
+      "protectedPhysicalInstances": 1,
+      "generatedPngBytes": 3088931,
+      "pixelEditing": "none",
+      "exact": false,
+      "scope": "gantry6,valve4,turbine2; one physical turbine, portals/objectives/interactive valve bodies stay native.",
+      "rejectedCandidatesReview": "Historical quality/transparency drafts were already superseded by admitted final medical/locker/plant/cabinet PNGs. The M41A draft had a subsequent service refusal; no retry made. No service-refused adult/flame/pulse generation retried; only adult has a documented moderation_blocked status.",
+      "validation": {
+        "nodeCommand": "node --test scripts/verify-river-of-pain-sprites.mjs",
+        "nodePassed": 38,
+        "admittedDecorativeLayoutCount": 45,
+        "allDecorativeMapInstancesComparedToNative": 182,
+        "allPhysicalMapInstancesComparedToNative": 31,
+        "browserCommand": "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/verify-river-of-pain-sprites-browser.py --root <checkout> --output <external-evidence> --executable /usr/bin/chromium --dlc-only",
+        "browserPassed": 310,
+        "browserVersion": "154.0.8037.57",
+        "captures": 30,
+        "observedDecorativeRendererIds": [
+          "garage-set-3",
+          "stores-set-3",
+          "processor6-set-3",
+          "lift-set-2",
+          "hangar-set-2",
+          "workshop-set-8",
+          "pump-set-2",
+          "pump-set-4",
+          "processor6-set-1",
+          "drain-set-6",
+          "processor6-set-0",
+          "processor6-set-2"
+        ],
+        "protectedPhysicalPlacementIds": [
+          "processor6-cover1"
+        ],
+        "nativeInteraction": "Real E opens the existing pressure board. Three native toggle buttons followed by APPLIQUER LE RÉGLAGE earn chapter index2 objective pressure (objective1→2). Actual page reload preserves full observed player and pressure board switches[false,true,true],load2/capacity2,solvedtrue,attempts1. Earlier rescue_kit is disclosed initial progression.",
+        "nativeCollision": "D input meets the unchanged physical processor6-cover1 footprint; W(depth) then D walks around it. startX900,blocked945.8333,detour1420.8333/z0.25.",
+        "fixtureDisclosure": "Ten declared native room/kind imports plus collision and pressure approaches. Processor6 uses its actual chapter index2/Brackett. No live simulation assignment, chapter earning or continuous traversal claimed.",
+        "visualReview": "Three1440x1000 and three390x844 family captures, plus native pressure board, inspected. Body proportions and transparency intact; native foreground equipment can partly obscure the portique posts and pipe tail. Renderer-consumer counts do not imply simultaneous full silhouettes.",
+        "priorAssets": "All94 previous manifest rows and PNG bytes unchanged;222 recovered source files separately verified.",
+        "limits": [
+          "Source DLC route only; no global or built distribution check claimed.",
+          "Service workers blocked; offline cache not tested.",
+          "One physical turbine remains entirely native.",
+          "No whole campaign or film/roman1:1 certification."
+        ]
+      }
+    },
+    {
+      "id": "props-pass7-20261203",
+      "sourceCommit": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+      "assets": 4,
+      "newOriginals": 4,
+      "eligibleDecorativeInstances": 24,
+      "protectedPhysicalInstances": 8,
+      "generatedPngBytes": 4251587,
+      "pixelEditing": "none",
+      "exact": false,
+      "scope": "bed6,tank6,beacon8,fuel4; all physical variants and synthesized objective hardware stay native; phase blanket and signal overlays remain native.",
+      "qualityLimitations": [
+        "Tank has seven reinforcement bands versus six in the native reference and a narrower body; complete original is uniformly contained in the native body envelope.",
+        "Fine surface wear, material seams and bed tailoring are project adaptations, not film measurements."
+      ],
+      "validation": {
+        "state": "SOURCE_NODE_AND_NATIVE_PASS",
+        "nodePassed": 39,
+        "admittedDecorativeLayoutCount": 49,
+        "allDecorativeMapInstancesComparedToNative": 206,
+        "allPhysicalMapInstancesComparedToNative": 39,
+        "nodeCommand": "node --test scripts/verify-river-of-pain-sprites.mjs",
+        "browserCommand": "PYTHONDONTWRITEBYTECODE=1 python -B scripts/verify-river-of-pain-sprites-browser.py --root <checkout> --output <external-evidence> --executable /usr/bin/chromium --dlc-only",
+        "browserPassed": 351,
+        "browserVersion": "154.0.8037.57",
+        "captures": 40,
+        "observedDecorativeRendererIds": [
+          "jorden-set-0",
+          "jorden-set-4",
+          "med-set-0",
+          "med-set-2",
+          "med-set-5",
+          "isolation-set-0",
+          "science-set-5",
+          "pump-set-0",
+          "pump-set-3",
+          "coolant-set-0",
+          "coolant-set-3",
+          "drain-set-0",
+          "pad-set-0",
+          "pad-set-3",
+          "road-set-0",
+          "road-set-3",
+          "plateau-set-2",
+          "approach-set-1",
+          "approach-set-4",
+          "aerial-set-9",
+          "pad-set-2",
+          "garage-set-2",
+          "hangar-set-1",
+          "workshop-set-7"
+        ],
+        "protectedPhysicalIds": [
+          "med-cover1",
+          "biomed-cover1",
+          "pump-cover1",
+          "coolant-cover1",
+          "drain-cover1",
+          "drain-cover3",
+          "hangar-cover1",
+          "aerial-cover2"
+        ],
+        "visuallyReviewedOnCanvasSampleIds": [
+          "jorden-set-0",
+          "science-set-5",
+          "pad-set-0",
+          "pad-set-2"
+        ],
+        "evidenceScope": "Source DLC, declared native imports, real D/W/E, pressure puzzle, beacon task and reload; presentation fixture separate. Not offline, host return or whole campaign.",
+        "artReview": "Four desktop and four390px native captures reviewed. Tank material/rib count and bed texture adapted; no exact certification."
+      }
+    }
+  ],
+  "generationAttempts": [
+    {
+      "date": "2026-12-02",
+      "tool": "image_gen",
+      "result": "blocked_no_output",
+      "scope": "png_adulte_idle",
+      "requestId": "42f6748d-e2d2-4d57-b206-fb902be60f1d",
+      "moderationStage": "output",
+      "categories": [
+        "other"
+      ],
+      "note": "HTTP400 moderation_blocked ; aucun nouveau PNG produit. La référence utilisateur existante est réemployée séparément, sans retouche et sans présenter cette admission comme une génération réussie.",
+      "prompt": "Create ONE complete transparent 2D game creature sprite from the supplied Aliens (1986) Warrior reference. Preserve this SAME specific ridged Warrior identity and anatomy: long ribbed elongated cranium WITHOUT the smooth translucent 1979 dome, metallic black/charcoal biomechanical skin with muted silver highlights, exposed ribbed torso, narrow waist, four dorsal tubes, two long arms with clawed hands, two digitigrade legs with clawed feet, long segmented tail ending in a pointed blade. Keep the exact side-facing-RIGHT orientation, quietly standing stationary with knees slightly bent, mouth closed, arms relaxed, both feet planted on one common invisible baseline. Keep skull profile, dorsal tubes, finger count, chest structure, proportions, tail segmentation and complete curled tail from the reference as faithfully as possible. Full head, every dorsal tube, both hands, both feet and the ENTIRE tail and its blade must remain within generous transparent margins; do not crop or add body parts. One creature only, no prey, no props, no attack, no action line, no wounds, blood, acid, smoke or effects. Render as detailed restrained realistic painterly military-horror 2D game art, orthographic side view, matching the supplied reference's design and materials. Absolutely TRUE transparent RGBA background, no black or grey backdrop, no aura, no halo, no floor, no shadow, no writing or frame, no sprite sheet. This is a new presentation asset based on the project's supplied franchise reference; exact cinematic anatomy and motion remain subject to comparison."
     }
   ]
 }

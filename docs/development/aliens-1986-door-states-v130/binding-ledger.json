@@ -1,0 +1,163 @@
+{
+  "schema": "aliens1986-door-state-bindings-v130",
+  "assets": [
+    {
+      "id": "door-frame-damaged",
+      "path": "assets/dlc/aliens-1986/v130/architecture/door-frame-damaged.png",
+      "sha256": "2f1f79a5f629809cccf608d88d7242ad8dfc53d7e5ffd4a1d723eacb4f472af0",
+      "bytes": 1960815,
+      "width": 1024,
+      "height": 1536,
+      "bbox": [
+        126,
+        50,
+        898,
+        1485
+      ],
+      "pivot": [
+        512,
+        1485
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceApertureAlphaRange": [
+        0,
+        2
+      ],
+      "pixelMode": "RGBA",
+      "bboxStatus": "alpha128-measured",
+      "category": "architecture",
+      "pose": "static",
+      "heldWeapon": false,
+      "runtimeEligible": true,
+      "animated": false,
+      "frameCount": 1,
+      "nativeBytesPreserved": true,
+      "filmFidelityValidated": false,
+      "origin": "new-v130-imagegen-reference-edit",
+      "referenceId": "door-frame"
+    },
+    {
+      "id": "door-frame-reinforced",
+      "path": "assets/dlc/aliens-1986/v130/architecture/door-frame-reinforced.png",
+      "sha256": "41a6713dd735f6f96c47b929d009eb0e14a96b01afed11c637a18924d6534bef",
+      "bytes": 2157624,
+      "width": 1024,
+      "height": 1536,
+      "bbox": [
+        79,
+        52,
+        945,
+        1486
+      ],
+      "pivot": [
+        512,
+        1486
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceApertureAlphaRange": [
+        0,
+        15
+      ],
+      "pixelMode": "RGBA",
+      "bboxStatus": "alpha128-measured",
+      "category": "architecture",
+      "pose": "static",
+      "heldWeapon": false,
+      "runtimeEligible": true,
+      "animated": false,
+      "frameCount": 1,
+      "nativeBytesPreserved": true,
+      "filmFidelityValidated": false,
+      "origin": "new-v130-imagegen-reference-edit",
+      "referenceId": "door-frame"
+    }
+  ],
+  "faces": [
+    {
+      "roomId": "v106-hadley",
+      "exitId": "hadley-to-mess",
+      "states": [
+        "native-hp1to99-brace0-notbreached",
+        "native-hp100-brace1to72-notbreached"
+      ],
+      "nativeBrowserJourney": true,
+      "nodeGeometryChecked": true
+    },
+    {
+      "roomId": "v106-medlab",
+      "exitId": "medlab-to-service",
+      "states": [
+        "native-hp1to99-brace0-notbreached",
+        "native-hp100-brace1to72-notbreached"
+      ],
+      "nativeBrowserJourney": false,
+      "nodeGeometryChecked": true
+    },
+    {
+      "roomId": "v106-medlab",
+      "exitId": "medlab-to-conduit",
+      "states": [
+        "native-hp1to99-brace0-notbreached",
+        "native-hp100-brace1to72-notbreached"
+      ],
+      "nativeBrowserJourney": false,
+      "nodeGeometryChecked": true
+    },
+    {
+      "roomId": "v107-operations",
+      "exitId": "ops-to-service",
+      "states": [
+        "native-hp1to99-brace0-notbreached",
+        "native-hp100-brace1to72-notbreached"
+      ],
+      "nativeBrowserJourney": false,
+      "nodeGeometryChecked": true
+    },
+    {
+      "roomId": "v107-operations",
+      "exitId": "ops-to-optics",
+      "states": [
+        "native-hp1to99-brace0-notbreached",
+        "native-hp100-brace1to72-notbreached"
+      ],
+      "nativeBrowserJourney": false,
+      "nodeGeometryChecked": true
+    },
+    {
+      "roomId": "v107-service",
+      "exitId": "service-to-reserve",
+      "states": [
+        "native-hp1to99-brace0-notbreached",
+        "native-hp100-brace1to72-notbreached"
+      ],
+      "nativeBrowserJourney": false,
+      "nodeGeometryChecked": true
+    },
+    {
+      "roomId": "v109-reserve",
+      "exitId": "reserve-to-service",
+      "states": [
+        "native-hp1to99-brace0-notbreached",
+        "native-hp100-brace1to72-notbreached"
+      ],
+      "nativeBrowserJourney": false,
+      "nodeGeometryChecked": true
+    }
+  ],
+  "simulationEdits": false,
+  "nativeApertureFullyClippedOut": true,
+  "filmFidelityValidated": false,
+  "remaining": [
+    "Breached frame",
+    "33 other link faces and25 internal doors",
+    "Reverse/south-facing/depth-first frames",
+    "Film exact structural props, all full animation cycles and inherited campaign/terrain/vehicle gaps"
+  ],
+  "exact": false
+}

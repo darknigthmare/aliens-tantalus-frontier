@@ -1,0 +1,1398 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "repository": "darknigthmare/aliens-tantalus-frontier",
+  "baseCommit": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+  "branch": "codex/bibles-continuation-20261202",
+  "pullRequest": 89,
+  "scope": "Seventh parallel continuation: original bible artwork, existing native consumers, remaining work and refusal evidence. No franchise1:1 approval.",
+  "newOriginalPngCount": 30,
+  "priorCumulativeOriginals": 103,
+  "cumulativeNewOriginalPngsInPr": 133,
+  "newOriginalPngs": [
+    {
+      "path": "assets/dlc/aliens-1986/v130/architecture/door-frame-damaged.png",
+      "sha256": "2f1f79a5f629809cccf608d88d7242ad8dfc53d7e5ffd4a1d723eacb4f472af0",
+      "gitBlobSha1": "05dd27f4783f8c646007f2131e8bc95da296a9b5",
+      "bytes": 1960815,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/dlc/aliens-1986/v130/architecture/door-frame-reinforced.png",
+      "sha256": "41a6713dd735f6f96c47b929d009eb0e14a96b01afed11c637a18924d6534bef",
+      "gitBlobSha1": "36d9ed9b660718e014bf7e2090348f80792dcc3f",
+      "bytes": 2157624,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-01.png",
+      "sha256": "2f19ef90eedc11ecbdf6166d6f3eb6dcf1475491ef3211a4777a360613aaecbd",
+      "gitBlobSha1": "6bcaa7e97e46cdb54a262ca970418709e1349cc4",
+      "bytes": 1801334,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-02.png",
+      "sha256": "03ffe8538131e98734bbe20976519853967ee103ea7431acc28a87de165d4189",
+      "gitBlobSha1": "a55ed932a49886acf6401cae1adb93c74afeaddc",
+      "bytes": 1892764,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-03.png",
+      "sha256": "7ddbdb571c3d86f371aaf2392dc6b20c82ef64a99d57e192971f3dcacf0e661b",
+      "gitBlobSha1": "7b26f102a2edc29aca8f24186ee996391e2f6cc8",
+      "bytes": 1766418,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-04.png",
+      "sha256": "058bb184f566469dd8a9067286d66a07fe4fe790b93c8499b12f6fc8bef9615c",
+      "gitBlobSha1": "035fc758725a961ce58cc62d4fed239106547ea0",
+      "bytes": 1892864,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-05.png",
+      "sha256": "5b2fdd0072f2e8df9e8356dc7ff7b03f22d5f90f9e9951151d412a0852016dc1",
+      "gitBlobSha1": "95b1ee8b30bf761a72929b8fb2f61a05851013e3",
+      "bytes": 1921556,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-06.png",
+      "sha256": "f947bd117c5ca502f610429f2163eeda587aad4315117172c91341459e70bd2c",
+      "gitBlobSha1": "bfa3eeba9f6e5226e2f88494d10714897999ca20",
+      "bytes": 1915438,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-07.png",
+      "sha256": "0205c9240c9da87b1b46e6d6735233b0991604076cbcc055b2e3f7d3b34e5441",
+      "gitBlobSha1": "999f26205a69ebba44cc857108df2effa8a4bd3f",
+      "bytes": 1722088,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-08.png",
+      "sha256": "0fa6593239640a925abd229dd70dfb1d9bb0562667ac4029299fbe7e828cc7ef",
+      "gitBlobSha1": "33447bac81dc12d004cf4420485778de36120fb0",
+      "bytes": 1863068,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-01.png",
+      "sha256": "3b61fbbe47bb6c5e2e2556d40c724cd13266c0a88b801ca05ef8966e23afd3a0",
+      "gitBlobSha1": "44d459f2afb119e548fead3dcd65393486de2cc6",
+      "bytes": 1963803,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-02.png",
+      "sha256": "c53f7720d7e9d24819c0b04fcfd7af4f159cd4ec36affb29a1f907899c7ab833",
+      "gitBlobSha1": "edc04ca0f3f498c21405ce5feba8826245c91860",
+      "bytes": 1880867,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-03.png",
+      "sha256": "c621d191a7501d457bc77f386e3e089d5f34a1248173dabd585eabab195a0ae3",
+      "gitBlobSha1": "a93a9f70a13a7f4535900687f2f7183f6fa5dbdf",
+      "bytes": 1811804,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-04.png",
+      "sha256": "e9cd8f184d0a71638a05701d17dce9683a823f2d61a3d6c309fc2074037d6f0f",
+      "gitBlobSha1": "f76c6d3500ef3d31b4144b04e7130e6220fde143",
+      "bytes": 1910638,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-05.png",
+      "sha256": "2780931c3bc1da7fbd0b1ecbc738e5472cd9fbc8be849a45d7a785e152233197",
+      "gitBlobSha1": "cdf6c9c19accb1d2850733ce6360de049f97b334",
+      "bytes": 1971513,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-06.png",
+      "sha256": "7a4b0d71ae0ddf3383b0b72b5403be9482a387e861e133b8ffeea5dc761084c4",
+      "gitBlobSha1": "fd1df2e508d0e5d2dbe8a6ccb52621846e2a21b8",
+      "bytes": 1842580,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-07.png",
+      "sha256": "86f4597af8c48d76b1d00eeb9ca514394fef7e043654a49e53158d9510f2db71",
+      "gitBlobSha1": "7230bc058722a31e938e6d0b3bf1751315ecfb86",
+      "bytes": 1782387,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-08.png",
+      "sha256": "1d634cd3d3e647cadf2b8e35f7452744a0c7a7ffae0440f922c9c162ba78ce05",
+      "gitBlobSha1": "22f277b5aa1d304a198a53d55ebf934e6fb34a27",
+      "bytes": 1944060,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v186/dark-descent-marine/legs.png",
+      "sha256": "f607a831af8ccd54821c7d1f749882925f65db727b4c50e18b8a3e390d109f3c",
+      "gitBlobSha1": "dcb4d3effa8a02d0baa54913138040c3861bce88",
+      "bytes": 1398254,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v186/dark-descent-marine/upper.png",
+      "sha256": "f84e70ffcd88c2cd0da19f7811939ee9693017402033cb064701c69b222f183b",
+      "gitBlobSha1": "1f6656f7166fc8643a8d20b27acf1954e38ea53d",
+      "bytes": 1905806,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v186/fireteam-ape-mk3/legs.png",
+      "sha256": "98c633e10ce8f801792c31ada5ae7af59818616f7be7c83fd5e320a006976f5b",
+      "gitBlobSha1": "4772acc098378bed78ecf764477dc7930465a6c7",
+      "bytes": 1573602,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v186/fireteam-ape-mk3/upper.png",
+      "sha256": "04e8ac88bcdaf157b2fcff599796826a0aee0adc3e903cc584e20219aea5de43",
+      "gitBlobSha1": "b4ccb8c56299e29f0581dc84e891d56e36eee931",
+      "bytes": 1934873,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/story/confrontation-v192/cassius-core-ring.png",
+      "sha256": "1b407cbfc491593f8718b6052b3ee609caa99bf3d37b6368b251743f7b51c3b3",
+      "gitBlobSha1": "a4e6539017c1ee1fb994467c3c666e60fd663e96",
+      "bytes": 1321281,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/story/confrontation-v192/halloran-crt.png",
+      "sha256": "2794901177ffae191ff4afe7772a475d7bfc4184276d9689dd972d2bf4fc9772",
+      "gitBlobSha1": "f13a6dca3ef2c2f8aae837ce0ef6b09164251a37",
+      "bytes": 1329664,
+      "width": 1254,
+      "height": 1254,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/story/voyage-v192/navigation-table-body.png",
+      "sha256": "e1257415231620bcd3bc04279607653eb7e6134a72b4a008fa09622e2edbec9d",
+      "gitBlobSha1": "33f83775a5418d056008bc80beb450d4ae632d47",
+      "bytes": 1772741,
+      "width": 2172,
+      "height": 724,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-beacon.png",
+      "sha256": "7d75cc397b0aec5845806378d8941dee6ca226b941e52c77c9d05ab5b76d81d3",
+      "gitBlobSha1": "746390c858691e13aed1e0a590c83dcc02be03a2",
+      "bytes": 158610,
+      "width": 1189,
+      "height": 1323,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-bed.png",
+      "sha256": "2b861e21c6b72352b87cb2edbe6ba0ff8448aed8c6c2586fafb6820cc2ba7cfc",
+      "gitBlobSha1": "b409e6f247f1d6986ee4e26246b19d2c4ce92480",
+      "bytes": 1565069,
+      "width": 2172,
+      "height": 724,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-fuel.png",
+      "sha256": "db54b44dcfc8061d2db4ffa503ce7d951c628e4de9598962fee0305fe33720b3",
+      "gitBlobSha1": "a78a08810960becfc9391ad427e07a28ac9f52a1",
+      "bytes": 1142370,
+      "width": 1510,
+      "height": 1042,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-tank.png",
+      "sha256": "f6eaf720807a932c2f0342d08f2bcc87d2a3ab16c2c9030edcd22e1ab3d502bf",
+      "gitBlobSha1": "544fe0d11f0bacb386919134c90c7d2b90cdaebf",
+      "bytes": 1385538,
+      "width": 971,
+      "height": 1619,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png",
+      "sha256": "3801b9940c7bcd73febfd9f8b1ab842db940bc9b75a750b6eae68c5792580af4",
+      "gitBlobSha1": "2cc4c06bbee82d1ee1b87cb026fbe1aad79eb1de",
+      "bytes": 1462300,
+      "width": 1024,
+      "height": 1536,
+      "bitDepth": 8,
+      "colorType": 6,
+      "exact": false,
+      "productionPixelsEditedAfterGeneration": false
+    }
+  ],
+  "copiedHistoricalPngs": 0,
+  "modifiedPriorProductionPngs": [],
+  "sourceOnlyQaScreenshotsExcludedFromOriginalCount": true,
+  "approved1to1": 0,
+  "workstreams": [
+    {
+      "id": "costumes",
+      "newPNG": 4,
+      "equippable": 27,
+      "total": 31,
+      "modular": 26,
+      "missing": [
+        "David8",
+        "Walter",
+        "Fireteam Specialist",
+        "Dark Descent Technician"
+      ],
+      "preproductionVariant": "Dark Descent marine concept2018–2019, finalmodelnotverified",
+      "node": 83,
+      "native": 30,
+      "captures": 202,
+      "cold": 6,
+      "receipt": "work/pass7-costumes/handoff.json",
+      "receiptSha256": "94227c39dbf635650a793b42bb23e65fda884b1ba04308e11ed709eacb3a12e6",
+      "approved1to1": 0
+    },
+    {
+      "id": "aliens",
+      "newPNG": 2,
+      "catalogue": 174,
+      "assetRevision": 130,
+      "presentation": 130,
+      "nodeNew": 7,
+      "preparedRenders": 56,
+      "journeys": 5,
+      "receipt": "work/pass7-aliens/HANDOFF.md",
+      "receiptSha256": "3df8fd5896c67f1a0ad20c2fb9c2d809ce9455fa0c9af4abe479906a760eb479",
+      "approved1to1": 0
+    },
+    {
+      "id": "river",
+      "newPNG": 4,
+      "runtime": 101,
+      "bible": 8,
+      "noDedicated": 174,
+      "noAny": 173,
+      "node": 39,
+      "native": 351,
+      "captures": 40,
+      "consumers": 24,
+      "physicalVariantsPreserved": 8,
+      "receipt": "work/pass7-river/receipt.json",
+      "receiptSha256": "a54e28b381e17606f7be8609b3b0c89020b294210d9742878df59b3f429cba2c",
+      "approved1to1": 0
+    },
+    {
+      "id": "earth",
+      "newPNG": 1,
+      "totalPNG": 34,
+      "humanVariants": 25,
+      "distinctHumans": 24,
+      "missing": [
+        "Sullivan"
+      ],
+      "rasterNode": 49,
+      "lifecycle": 4,
+      "native": 16,
+      "captures": 7,
+      "receipt": "work/pass7-earth/receipt.json",
+      "receiptSha256": "5097d0d990779a4a02c8ebc91dd724b3704e068b8efc952500c070cea0c13001",
+      "approved1to1": 0
+    },
+    {
+      "id": "voyage",
+      "newPNG": 1,
+      "node": 48,
+      "native": 18,
+      "capturesNative": 5,
+      "preparedPixelSource": 24,
+      "capturesSource": 2,
+      "receipt": "work/pass7-campaign-art/handoff.json",
+      "receiptSha256": "9d40d689dc4f68f0eb3b701954921fedd6b6a418982712fcec098c02e0352c93",
+      "approved1to1": 0
+    },
+    {
+      "id": "confrontation",
+      "newPNG": 2,
+      "node": 7,
+      "coreNativeCenterClipRadiusRatio": 0.2,
+      "rawCenterAlphaMax": 1,
+      "sourceUnedited": true,
+      "sourceEnvelopeChecks": 90,
+      "nativeHalloranJourneys": 2,
+      "sourceCaptures": 9,
+      "preparedCanvasPairs": 32,
+      "deliberateFailedRequests": 3,
+      "otherFailedRequests": 0,
+      "sourcePilotCanonicalDirect": true,
+      "sourceReceiptSha256": "0308a991a18a5c09bed3725e56a12ffdedd9a97da40a0cc6ed228e5dfecf1375",
+      "nativeQaState": "CANONICAL_SOURCE_PASS90",
+      "receipt": "work/pass7-confrontation/qa/receipt-source-final.json",
+      "receiptSha256": "0308a991a18a5c09bed3725e56a12ffdedd9a97da40a0cc6ed228e5dfecf1375",
+      "approved1to1": 0
+    },
+    {
+      "id": "covenant",
+      "newPNG": 16,
+      "productionPNG": 203,
+      "runtimePNG": 147,
+      "cataloguePNG": 56,
+      "cycleObjects": 14,
+      "walkingProfiles": 13,
+      "phaseImages": 112,
+      "mobileProfilesWithoutWalk": 7,
+      "node": 85,
+      "targetedEnvelope": 94,
+      "targetedContexts": 8,
+      "fullNativeEnvelope": 88,
+      "historicalFilesUnchanged": 267,
+      "exactHistoricalFormatsReproduced": 24,
+      "runtimePair": {
+        "profile": "walter-injured",
+        "actors": [
+          "walter-nave",
+          "synthetic-return"
+        ],
+        "directionalSeries": 2,
+        "framesPerDirection": 8,
+        "mirroring": false,
+        "missingOneImageDisablesBoth": true,
+        "newActorOrRoute": false
+      },
+      "sourceQaPassed": true,
+      "fullCampaignClaim": false,
+      "capAndGait": "documented project adaptations, not1:1",
+      "receipt": "work/pass7-covenant/handoff-frozen.json",
+      "receiptSha256": "6a477048dba963b85e4b9c2052f462236aedccaf5b02e804653fa54d969c15d7",
+      "approved1to1": 0
+    }
+  ],
+  "refusalReview": {
+    "groups": 15,
+    "receiptSha256": "1597c641635a6470ca2efc14c5a1fd6f052b96e95f889f0d06debfae4920d94d",
+    "scope": "Counts are grouped evidence, not a count of generator calls. Known payloads and still-missing assets are distinguished from unavailable prompts and already-admitted replacements. Lope stopped after a fresh refusal; no cycle credited."
+  },
+  "arsenal195Retry": {
+    "state": "refused again400outputillicit",
+    "attempts": 1,
+    "samePayload": true,
+    "newPngs": 0,
+    "receipt": "work/pass7-arsenal/retry-receipt.json",
+    "stopped": true
+  },
+  "covenantStatus": {
+    "sourceFrozen": true,
+    "Lope": "no production asset or cycle; stopped after input violence filter refusal",
+    "Walter": "16 originals,2 independentdirections,1injuredprofile,2existingactors,94targeted+88fullnativePASS",
+    "remainingMobileProfilesWithoutWalk": 7
+  },
+  "previousPublishedHeadCi": {
+    "associatedHead": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+    "actualCheckout": "75b24ddaa3b81c196485c9944d319f02e1052270",
+    "releaseCancelled45min": true,
+    "nodeTests": 8708,
+    "pass": 8707,
+    "fail": 0,
+    "skipped": 1,
+    "nativeFailure": "NPCcirculationv15830s liftHabitat/medicalservice14h",
+    "diagnosisOwner": "costumes_sprites",
+    "work": "work/pass7-npc-circulation-ci",
+    "CICauseNotYetEstablished": true,
+    "actionsPassed": 27,
+    "actionsCancelled": 1,
+    "vercel": "pending at last readback",
+    "nativePassed": 24,
+    "nativeFailed": 1,
+    "nativePartial": 1,
+    "nativeNotExecuted": 1,
+    "ciAudit": "work/pass7-validation/ci-audit-final-29.json",
+    "npcDiagnosis": "work/pass7-npc-circulation-ci/diagnosis.json",
+    "npcDiagnosisScope": "two bounded local observations passed the exact condition; no full-native-suite verdict; deadline unchanged; precise CI cause remains unknown",
+    "runtimeCompare": {
+      "modulesHttpMatched": 27,
+      "pilotMatched": 1,
+      "publicManifestEntriesMatched": 3187,
+      "manifestEntries": 3190,
+      "differentStampedFiles": [
+        "index.html",
+        "src/release-info-v143.js",
+        "sw.js"
+      ]
+    },
+    "weaponsCoverage": {
+      "cells": 64,
+      "singleEmptyProbes": 2,
+      "accepted": 66,
+      "attempts": 67,
+      "captures": 339,
+      "positiveChecks": 862,
+      "nodeContracts": 345
+    },
+    "avpNode": 62,
+    "avpNative": 34,
+    "bridgeNode": 49
+  },
+  "preflight": {
+    "sourceCheckBeforeCovenantFreeze": {
+      "exitCode": 1,
+      "cause": "Covenant editable modules and compiled page were changing during its unfinished lot; no release result claimed.",
+      "log": "work/pass7-source-check-prechain.log",
+      "sha256": "a4a2673f9003f2ffec63d985c7e77243a34e39640e193a1e9441d647ea26cd33"
+    },
+    "rootArtGates": {
+      "groupsPassed": 9,
+      "groupsFailed": 0,
+      "sourceAndBuildAdmissionActuallyExecuted": true,
+      "log": "work/pass7-confrontation/gates-final.log",
+      "firstProbeFailurePreserved": "work/pass7-confrontation/gates-first.log",
+      "fix": "New development-script paths are now explicitly source-only in both helpers and real V86/build-filter callbacks."
+    }
+  },
+  "validation": {
+    "state": "TARGETED_AND_NATIVE_PASS_FULL_GLOBAL_NOT_RUN_REMOTE_CI_PENDING",
+    "productSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+    "seventhSourceChain": {
+      "handoff": {
+        "path": "/workspace/work/pass7-validation/postglobal-product-k2/handoff-refrozen-k2-validated.json",
+        "sha256": "a2e3ed3feef7c8f56432c8122410200600cdbeafa865008b071ddd892e4a7413",
+        "bytes": 14276
+      },
+      "successors": 72,
+      "tableJsonSha256": "1ee97603cbfd9f37c807c53d680089bd23db1fedec4c16cf26424619bcb3d024",
+      "executedRuns": {
+        "historicalAndSevenChains": {
+          "log": {
+            "path": "/workspace/work/pass7-validation/postglobal-product-k2/historical-and-seven-chains-k2.log",
+            "sha256": "34091786608cc67fa1d9a99c9f2557b0810d35f54d75040fbaac4fd760fc8693",
+            "bytes": 8929
+          },
+          "processReceipt": {
+            "path": "/workspace/work/pass7-validation/postglobal-product-k2/historical-and-seven-chains-k2-process.json",
+            "sha256": "73e4b6194816f4b9a2638ae6247d08544736e0c9e4b8d6cb3d115517c1b65acf",
+            "bytes": 1036
+          },
+          "exitCode": 0,
+          "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+          "tests": 79,
+          "suites": 0,
+          "pass": 79,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 22075.754899,
+          "status": "PASS"
+        },
+        "sharedAudit": {
+          "log": {
+            "path": "/workspace/work/pass7-validation/postglobal-product-k2/shared-audit-k2.log",
+            "sha256": "6022c550f13af037f3c0fef327f9853417babd2af4fe80322c99595f67a8e3fd",
+            "bytes": 10654
+          },
+          "processReceipt": {
+            "path": "/workspace/work/pass7-validation/postglobal-product-k2/shared-audit-k2-process.json",
+            "sha256": "7d1426f2dfcdc42cb7933b01b133f0e47656f672353e68588e793a0862cb5ecc",
+            "bytes": 582
+          },
+          "exitCode": 0,
+          "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+          "tests": 134,
+          "suites": 0,
+          "pass": 134,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 9186.478607,
+          "status": "PASS"
+        },
+        "aliensFull": {
+          "log": {
+            "path": "/workspace/work/pass7-validation/postglobal-product-k2/aliens-full-k2.log",
+            "sha256": "f829dc01c7cd9b10b46b6b6b6cb1d09042859efe9467f4c3a150850b3704673c",
+            "bytes": 6064
+          },
+          "processReceipt": {
+            "path": "/workspace/work/pass7-validation/postglobal-product-k2/aliens-full-k2-process.json",
+            "sha256": "7045ef9fe887f1e2a2c3a49aa1a2aeec4d7bfdf55e90b9d3f0e9d85195ac47a8",
+            "bytes": 681
+          },
+          "exitCode": 0,
+          "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+          "tests": 55,
+          "suites": 0,
+          "pass": 55,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 82374.516185,
+          "status": "PASS"
+        }
+      }
+    },
+    "sourceCheck": {
+      "log": {
+        "path": "/workspace/work/pass7-k2-source-check.log",
+        "sha256": "aa7f935da2f7186f0ca9b5502d55380ab9797d3827ef5b89a5603b3363566ee4",
+        "bytes": 397
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-k2-source-check-process.json",
+        "sha256": "f398d25836f4896b79ed3b92e4a036c590956ffea31aec8e3635192dd004b7ff",
+        "bytes": 577
+      },
+      "exitCode": 0,
+      "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+      "observedOutput": {
+        "ok": true,
+        "version": "143.0.0",
+        "files": 7726,
+        "assets": 2285,
+        "privateDocuments": 0
+      },
+      "status": "PASS"
+    },
+    "releaseBuild": {
+      "log": {
+        "path": "/workspace/work/pass7-k2-build.log",
+        "sha256": "554a68224f3bd9f312632e5baae98e43f46519cb3317d47a898170ed3b83fe49",
+        "bytes": 515
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-k2-build-process.json",
+        "sha256": "d06a6a0ce7713f34889862976a98cba7ddafdbe0395808eb9c6b4543cfd017b6",
+        "bytes": 576
+      },
+      "exitCode": 0,
+      "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+      "observedOutput": null,
+      "status": "PASS"
+    },
+    "builtArtifactCheck": {
+      "log": {
+        "path": "/workspace/work/pass7-k2-built-check.log",
+        "sha256": "8f3e2116fcf8767b49cbe0878581b76b96b182a6c56dcfe03f2324d29c1a0c22",
+        "bytes": 542
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-k2-built-check-process.json",
+        "sha256": "872766f3afac939d8d08aef2fc170a8e6acca83b3113a71f6320d630ee698a6f",
+        "bytes": 583
+      },
+      "exitCode": 0,
+      "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+      "observedOutput": {
+        "ok": true,
+        "buildId": "143.0.0+abb0f446dfb9",
+        "sourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+        "files": 3223,
+        "shell": 959,
+        "manifestSha256": "fbaf3f343cbe67ba2b1a0cd0bc25208c8f16c7c565c078293f84bb1c3c141de0"
+      },
+      "status": "PASS"
+    },
+    "nodeReleaseRun": {
+      "state": "NOT_RUN_FOR_THIS_PRODUCT",
+      "status": "NOT_RUN",
+      "sourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+      "reason": "No full-global run is claimed for the corrected K2 product. Its actual targeted/build/native evidence must be supplied separately."
+    },
+    "nativeBuiltReplays": [
+      {
+        "id": "confrontation-portraits-v192-k2",
+        "role": "confrontation",
+        "status": "PASS",
+        "checks": 90,
+        "report": {
+          "path": "/workspace/work/pass7-confrontation/qa/built-k2/report.json",
+          "sha256": "c9102fe24e342d8b87657f3192e3c3af22edd415fb489c032f4af8a1312c74d8",
+          "bytes": 38893
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-confrontation/qa/built-k2/http-identity-before.json",
+          "sha256": "e40b807055e8e06b2d7e2b1f40d59f7fd1fb00baf19d4b18ceef7738f3d753d4",
+          "bytes": 279
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-confrontation/qa/built-k2/http-identity-after.json",
+          "sha256": "e40b807055e8e06b2d7e2b1f40d59f7fd1fb00baf19d4b18ceef7738f3d753d4",
+          "bytes": 279
+        },
+        "method": "Direct canonical repo pilot; two actual Halloran UI journeys, plus declared native CASSIUSUI/lifecycle/timer fixtures and fixed-time Canvas comparisons;90 checks are an envelope, not90 missions.",
+        "captures": 9
+      },
+      {
+        "id": "costumes-v186-actual-built",
+        "role": "costumes",
+        "status": "PASS",
+        "checks": 30,
+        "report": {
+          "path": "/workspace/work/pass7-costumes/native-built-k2/report.json",
+          "sha256": "e1fc416dc42743c0628610cf48df7d033c977e59c2c3c3b086acb704d781db34",
+          "bytes": 971131
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-costumes/native-built-k2/identity-before.json",
+          "sha256": "e40b807055e8e06b2d7e2b1f40d59f7fd1fb00baf19d4b18ceef7738f3d753d4",
+          "bytes": 279
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-costumes/native-built-k2/identity-after.json",
+          "sha256": "e40b807055e8e06b2d7e2b1f40d59f7fd1fb00baf19d4b18ceef7738f3d753d4",
+          "bytes": 279
+        },
+        "method": "Native Save import and costume/equipment buttons, physical hub walking, real preview controls and keyboard/mouse actions on disclosed editor floors. Separate original-image fixtures on light/dark backgrounds.",
+        "captures": 202,
+        "limitations": [
+          "Automated Chromium, no human participants or canonical1:1 certification.",
+          "Source stability receipt covers the costume/player pipeline and original pixels, not parallel unrelated workstreams.",
+          "Only the two new modular adaptations are observed. No precomposed reference cells are used as playable art.",
+          "The14armory preview modes are presentation observations, separate from native mission actions.",
+          "Reference boards retain their illustrative baked props; live outfits instead use separate parts and real held equipment.",
+          "The imported QA floor and enemy encounter use the existing editor. They are not campaign or Forge feature completion."
+        ]
+      },
+      {
+        "id": "covenant-walter-v025-native-built-k2",
+        "role": "walter",
+        "status": "PASS",
+        "checks": 94,
+        "report": {
+          "path": "/workspace/work/pass7-covenant/native-built-walter94-k2/evidence/browser.json",
+          "sha256": "7bed91975c00ef56ff568843a824f8e0eaa10fdce31f31ac41628145793cea3b",
+          "bytes": 608285
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-covenant/native-built-walter94-k2/identity-before.json",
+          "sha256": "c4253b839085af8945d1d6651a44e07338293ce72a9ae237b97ca54e8e2fc3a0",
+          "bytes": 464
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-covenant/native-built-walter94-k2/identity-after.json",
+          "sha256": "47d9bd5ef4bd277dbac06d9a345c5d91616af68f444a99c518094ee477958adc",
+          "bytes": 464
+        },
+        "method": "Work-only canonical transport adapter targets real served dist at port4789; no source server or reconstruction. All 94 checks, eight contexts, gestures and timeouts preserved. Prepared native room archives from the frozen source are declared fixtures.",
+        "contexts": 8,
+        "limitations": [
+          "Prepared room archives are not a full campaign traversal or human playtest.",
+          "Mobile viewport and touch are Chromium emulation, not a physical phone.",
+          "Sixteen independent generated game poses; likeness, costume details and filmed gait are not certified 1:1.",
+          "Neither native consumer has an untilVisited retirement rule. Departure tests room-scoped absence, not an invented narrative retirement.",
+          "NPCs have no native jump/fall route. Airborne and stale-observation rejection are separate Node fixtures."
+        ]
+      },
+      {
+        "id": "voyage-navigation-v192-k2",
+        "role": "voyage",
+        "status": "PASS",
+        "checks": 18,
+        "report": {
+          "path": "/workspace/work/pass7-campaign-art/native-built-k2/report.json",
+          "sha256": "e5bc24d44f2f8820366cd0553ffc947cf11639246dcf7896ec9fa9f853d43c75",
+          "bytes": 6500
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-campaign-art/native-built-k2/http-identity-before.json",
+          "sha256": "e40b807055e8e06b2d7e2b1f40d59f7fd1fb00baf19d4b18ceef7738f3d753d4",
+          "bytes": 279
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-campaign-art/native-built-k2/http-identity-after.json",
+          "sha256": "e40b807055e8e06b2d7e2b1f40d59f7fd1fb00baf19d4b18ceef7738f3d753d4",
+          "bytes": 279
+        },
+        "method": "18 native K2 BUILD route checks; one disclosed initial fixture and an expected HTTP503 image-failure context. Real D/E, map cancellation/reconfirmation, pause, menu and reload/Continue. Five native captures; read-only drawImage observer. No SOURCE renderer pixel comparison invoked or counted as BUILD.",
+        "captures": 5
+      }
+    ],
+    "previousHeadResultsNotTransferred": true,
+    "newRemoteCi": "Await observed CI on the final source head; K full-global failure and older a206/75b24 CI remain separate.",
+    "releaseArtifact": {
+      "sourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+      "buildId": "143.0.0+abb0f446dfb9",
+      "manifestSha256": "fbaf3f343cbe67ba2b1a0cd0bc25208c8f16c7c565c078293f84bb1c3c141de0",
+      "saveSchema": 52,
+      "files": 3223,
+      "buildInfo": {
+        "path": "/workspace/work/pass7-validation/postglobal-product-k2/product-k2-evidence/build-info.json",
+        "sha256": "b2925386dfaa99663ff087ef81fb2a5072e540e83614722f3b14a4f6dec47176",
+        "bytes": 615930
+      }
+    },
+    "correctionEvidence": {
+      "diagnosis": {
+        "path": "/workspace/work/pass7-v182-exit-diagnostic/diagnosis.json",
+        "sha256": "839fb96232832d5dba930e9af00dd2175b872fa6a78947efd7c43ad42d6f572e",
+        "bytes": 8411
+      },
+      "publicManifestDiff": {
+        "path": "/workspace/work/pass7-k-to-k2-public-manifest-diff.json",
+        "sha256": "c32deda36c0a7ae3a27e7fb23f9145650dfe36ceb965879dfed1884fa80f3014",
+        "bytes": 147
+      },
+      "actualPublicManifestDifference": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "index.html",
+          "src/hub-voyage-v188.js",
+          "src/release-info-v143.js",
+          "sw.js"
+        ]
+      },
+      "committedSourceEndpoints": {
+        "src/hub-voyage-v188.js": "135ed84ada1c25a5619b343806696ce72dce398850d7f39d52034e5c6da1ea94",
+        "scripts/verify-voyage-navigation-v192.mjs": "5effea4f94699a7e163290dee8fa6d6abb89856f03fc60839f2f51f87e87e6a4",
+        "scripts/verify-aliens1986-raster-defeats-v127.mjs": "1c29bf012cf574d504214864c048b261a13cce26015d74608f304a702656b0ce"
+      },
+      "historicalSourceQaDocumentUnchanged": true,
+      "preservedHistoricalAndOriginalOracleSha256": {
+        "docs/development/VOYAGE_NAVIGATION_V192_PASS7_20261203.json": "aded110b3b12d6105433c39e612fe8d8bf94ccfda874bf9c43fa7d8ac0d2ede0",
+        "scripts/verify-hub-door-bay-v178.mjs": "911a2b2cc34d5d085e1e3c530614b331dc332a41bbb536913f73fa8ef73c60bd"
+      }
+    },
+    "targetedChecks": [
+      {
+        "id": "historical-and-seven-chains",
+        "roles": [
+          "history"
+        ],
+        "log": {
+          "path": "/workspace/work/pass7-validation/postglobal-product-k2/historical-and-seven-chains-k2.log",
+          "sha256": "34091786608cc67fa1d9a99c9f2557b0810d35f54d75040fbaac4fd760fc8693",
+          "bytes": 8929
+        },
+        "processReceipt": {
+          "path": "/workspace/work/pass7-validation/postglobal-product-k2/historical-and-seven-chains-k2-process.json",
+          "sha256": "73e4b6194816f4b9a2638ae6247d08544736e0c9e4b8d6cb3d115517c1b65acf",
+          "bytes": 1036
+        },
+        "exitCode": 0,
+        "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+        "tests": 79,
+        "suites": 0,
+        "pass": 79,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 22075.754899,
+        "status": "PASS"
+      },
+      {
+        "id": "shared-audit",
+        "roles": [
+          "audit"
+        ],
+        "log": {
+          "path": "/workspace/work/pass7-validation/postglobal-product-k2/shared-audit-k2.log",
+          "sha256": "6022c550f13af037f3c0fef327f9853417babd2af4fe80322c99595f67a8e3fd",
+          "bytes": 10654
+        },
+        "processReceipt": {
+          "path": "/workspace/work/pass7-validation/postglobal-product-k2/shared-audit-k2-process.json",
+          "sha256": "7d1426f2dfcdc42cb7933b01b133f0e47656f672353e68588e793a0862cb5ecc",
+          "bytes": 582
+        },
+        "exitCode": 0,
+        "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+        "tests": 134,
+        "suites": 0,
+        "pass": 134,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 9186.478607,
+        "status": "PASS"
+      },
+      {
+        "id": "aliens-full",
+        "roles": [
+          "Aliens"
+        ],
+        "log": {
+          "path": "/workspace/work/pass7-validation/postglobal-product-k2/aliens-full-k2.log",
+          "sha256": "f829dc01c7cd9b10b46b6b6b6cb1d09042859efe9467f4c3a150850b3704673c",
+          "bytes": 6064
+        },
+        "processReceipt": {
+          "path": "/workspace/work/pass7-validation/postglobal-product-k2/aliens-full-k2-process.json",
+          "sha256": "7045ef9fe887f1e2a2c3a49aa1a2aeec4d7bfdf55e90b9d3f0e9d85195ac47a8",
+          "bytes": 681
+        },
+        "exitCode": 0,
+        "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+        "tests": 55,
+        "suites": 0,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 82374.516185,
+        "status": "PASS"
+      },
+      {
+        "id": "corrective-startup-hub-voyage-v178-aliens127",
+        "roles": [
+          "startup",
+          "hub",
+          "V178",
+          "Voyage",
+          "Aliens127"
+        ],
+        "log": {
+          "path": "/workspace/work/pass7-k2-corrective-targeted.log",
+          "sha256": "df75524e3646e50c7d771eab265ccf14fda07bb9c276dd1902f22dec6868f314",
+          "bytes": 13972
+        },
+        "processReceipt": {
+          "path": "/workspace/work/pass7-k2-corrective-targeted-process.json",
+          "sha256": "1bd4f8044a0970fc05758df3ed5ed45e6a389e472107ac57d37ae850adcfb624",
+          "bytes": 1005
+        },
+        "exitCode": 0,
+        "observedSourceCommit": "abb0f446dfb928fc2359b70bd5f32f1762b4444b",
+        "tests": 118,
+        "suites": 0,
+        "pass": 118,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 103782.18548,
+        "status": "PASS"
+      }
+    ],
+    "previousProductResultsNotTransferred": true,
+    "fullGlobalSuccessClaimed": false
+  },
+  "remaining": {
+    "costumes": [
+      "David8",
+      "Walter",
+      "Fireteam Specialist",
+      "Dark Descent Technician"
+    ],
+    "darkDescentFinalMarineModel": "Not verified; equipped adaptation is explicitly a2018–2019 preproduction concept.",
+    "earth": [
+      "Sullivan"
+    ],
+    "earthIdentityCount": "25 human PNG variants cover24 distinct characters; Curly has two outfits.",
+    "river": {
+      "subjectsWithoutDedicatedImage": 174,
+      "subjectsWithoutAnyImage": 173
+    },
+    "voyage": "T021 remains partial for maps/orbits, projection, contacts and other art.",
+    "confrontation": "T015 BISHOP-9/Inez portraits and voices remain open; the new Halloran face and CASSIUS housing are project art proposals.",
+    "covenant": "Seven mobile profiles without admitted walk remain, including Lope stopped after a filter refusal; two independent Walter directions are admitted without mirroring. Fourteen cycle objects cover thirteen walking profiles.",
+    "fidelity": "Technical/natural-interface checks do not certify franchise likeness, unknown views or human art approval."
+  },
+  "independentInventoryReview": {
+    "passed": true,
+    "receipt": "work/pass7-final-count-review/summary.json",
+    "sha256": "29c4c19a28634da8b244c9e1d9cfd8ce232d8792a582e7281a0d5661ff01044f",
+    "newOriginals": 30,
+    "cumulativeOriginals": 133,
+    "allMatchRetainedImageGenOriginals": true,
+    "oldPngModified": 0,
+    "oldPngCopied": 0,
+    "sourceOnlyCovenantCapturesExcluded": 8
+  },
+  "sourceOnlyMetadataReconciliation": {
+    "receipt": "work/pass7-earth/catalogue-pointer-successor.json",
+    "sha256": "1e0b08e0c06e629ae7f7e4f9c1c1847af2b6b9c7a54cb0bf0dc8afd5487e51b0",
+    "scope": "Exactly four generatedAsset pointers now link to the already-existing catalogue PNGs; counts/runtime/status/PNG unchanged. Previous owner receipts retain their original source snapshot hashes."
+  },
+  "visualReview": {
+    "reviewer": "root",
+    "approved1to1": 0,
+    "scope": "Technical selected native captures and source references; not human/franchise art approval.",
+    "reviewed": [
+      "work/pass7-costumes/review/reference-fireteam-ophion-2-image-0.jpg",
+      "work/pass7-costumes/review/reference-darkdescent-5vY11z-14.jpg",
+      "work/pass7-costumes/review/fireteam-ape-mk3-native-mission-aim.png",
+      "work/pass7-costumes/review/dark-descent-marine-native-mission-tracker.png",
+      "work/pass7-covenant/walter-board.png",
+      "work/pass7-covenant/references/rsp-walter-01A.jpg",
+      "work/pass7-covenant/qa-native-final/desktop-nave-normal.png",
+      "work/pass7-covenant/qa-native-final/desktop-returncryo-normal.png",
+      "work/pass7-confrontation/qa/source-final/halloran-390-loaded.png",
+      "work/pass7-confrontation/qa/source-final/cassius-1280-loaded.png",
+      "work/pass7-earth/native-final/mobile-curly-native.png",
+      "work/pass7-campaign-art/native-final/desktop-navigation-table-native.png"
+    ]
+  },
+  "previousProductValidation": {
+    "sourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+    "releaseArtifact": {
+      "sourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+      "buildId": "143.0.0+daffa33704ad",
+      "manifestSha256": "09fc519d84639bf6a39386146429a9a089e4859675173149223754125bc159fe",
+      "saveSchema": 52,
+      "files": 3223,
+      "buildInfo": {
+        "path": "/workspace/work/pass7-validation/product-k-evidence/build-info.json",
+        "sha256": "64cb192a0c5e5e7bc2e98927a060376b28e51587ee656694d47033adbcecc38c",
+        "bytes": 615930
+      }
+    },
+    "sourceCheck": {
+      "log": {
+        "path": "/workspace/work/pass7-source-check-product.log",
+        "sha256": "aa7f935da2f7186f0ca9b5502d55380ab9797d3827ef5b89a5603b3363566ee4",
+        "bytes": 397
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-source-check-product-process.json",
+        "sha256": "68a08dcdbd7a89f333e54a567eb24702ed2d2cfddd3e118c9488a78d46db9c1b",
+        "bytes": 576
+      },
+      "exitCode": 0,
+      "observedSourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+      "observedOutput": {
+        "ok": true,
+        "version": "143.0.0",
+        "files": 7726,
+        "assets": 2285,
+        "privateDocuments": 0
+      },
+      "status": "PASS"
+    },
+    "releaseBuild": {
+      "log": {
+        "path": "/workspace/work/pass7-build-frozen.log",
+        "sha256": "e8e55a44c259138a3c021ab2673f65268fbc864ec932017d6e704f3213f89308",
+        "bytes": 515
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-build-process.json",
+        "sha256": "412e6c517e988e512067c42af34833204b7436f125145ea67692208869e66421",
+        "bytes": 576
+      },
+      "exitCode": 0,
+      "observedSourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+      "observedOutput": null,
+      "status": "PASS"
+    },
+    "builtArtifactCheck": {
+      "log": {
+        "path": "/workspace/work/pass7-built-check-frozen.log",
+        "sha256": "57e1fda74154e06ee9ca5e6430ee819eae653ca1127ebac3bf206609af0f3997",
+        "bytes": 542
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-built-check-process.json",
+        "sha256": "e4a903d82b2f5370bc0bc82ee29e2de417d4563f8e720a2ef32c1b638ecd8e70",
+        "bytes": 582
+      },
+      "exitCode": 0,
+      "observedSourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+      "observedOutput": {
+        "ok": true,
+        "buildId": "143.0.0+daffa33704ad",
+        "sourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+        "files": 3223,
+        "shell": 959,
+        "manifestSha256": "09fc519d84639bf6a39386146429a9a089e4859675173149223754125bc159fe"
+      },
+      "status": "PASS"
+    },
+    "nodeReleaseRun": {
+      "log": {
+        "path": "/workspace/work/pass7-validation/product-k-evidence/node-release-all-frozen.log",
+        "sha256": "d3816c6bff9a36d549b01f4b3e88be5585aecfc6a8cb0a83ce0dcf96f41badf9",
+        "bytes": 994648
+      },
+      "processReceipt": {
+        "path": "/workspace/work/pass7-validation/product-k-evidence/node-process.json",
+        "sha256": "29df6eed0a158ef1b1ad6af031a08c8fd5fc3f6e55f6d731d730a91e37be94cf",
+        "bytes": 580
+      },
+      "exitCode": 1,
+      "observedSourceCommit": "daffa33704ade3a5ebade5d89292297f4e695b23",
+      "tests": 8751,
+      "suites": 0,
+      "pass": 8748,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "duration_ms": 1880127.100331,
+      "uniqueTestFiles": 470,
+      "status": "FAIL",
+      "observedSkipLines": [
+        "﹣ V176 optional physical V175 fixture has exact opaque reconstruction (0.148929ms) # SKIP"
+      ]
+    },
+    "sourceChain": {
+      "handoff": {
+        "path": "/workspace/work/pass7-validation/postdoc-qa/handoff-refrozen.json",
+        "sha256": "cc216586a39278a87f431aa0a51c93472a798a24f91b8fe8cac277575a85f48d",
+        "bytes": 11954
+      },
+      "successors": 71,
+      "tableJsonSha256": "de6232e528cb534cfd6b80a6b0151c634cbc615040e50480fcd9822f35c538a4",
+      "executedRuns": {
+        "historicalAndSevenChains": {
+          "log": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/historical-and-seven-chains.log",
+            "sha256": "375b2d8c887fc5a0de7b7f649f6f6cb9b976da13ee1aef67a57a7cd02abdefca",
+            "bytes": 8908
+          },
+          "processReceipt": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/historical-and-seven-chains-process.json",
+            "sha256": "cd045131b060351da5317c7f5feda80ec00845de7406487112604abc055bc679",
+            "bytes": 916
+          },
+          "exitCode": 0,
+          "observedSourceCommit": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+          "tests": 79,
+          "suites": 0,
+          "pass": 79,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 12972.653611,
+          "status": "PASS"
+        },
+        "sharedAudit": {
+          "log": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/shared-audit.log",
+            "sha256": "a223e23f5b9719bbcbc44aaa67afb403de96a4f18f121feb4e0b18604e673242",
+            "bytes": 10630
+          },
+          "processReceipt": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/shared-audit-process.json",
+            "sha256": "897727b4165c5b367d638c12a9d7f75e3b78d05173db2a577efd919fea27104f",
+            "bytes": 461
+          },
+          "exitCode": 0,
+          "observedSourceCommit": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+          "tests": 134,
+          "suites": 0,
+          "pass": 134,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 4665.967855,
+          "status": "PASS"
+        }
+      }
+    },
+    "nativeBuiltReplays": [
+      {
+        "id": "confrontation-portraits-v192",
+        "role": "confrontation",
+        "status": "PASS",
+        "checks": 90,
+        "report": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/confrontation/report.json",
+          "sha256": "4ed6f35d215321db86f1d168d0901a9511d6836085f91344ed492bcd62e1eea6",
+          "bytes": 38906
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/confrontation/identity-before.json",
+          "sha256": "8fb7a0e322e4fa763ca3aad8a2ee25705ffc72266de943c6cfbe5b03452a0243",
+          "bytes": 279
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/confrontation/identity-after.json",
+          "sha256": "8fb7a0e322e4fa763ca3aad8a2ee25705ffc72266de943c6cfbe5b03452a0243",
+          "bytes": 279
+        },
+        "method": "Direct canonical repo pilot; two actual Halloran UI journeys, plus declared native CASSIUSUI/lifecycle/timer fixtures and fixed-time Canvas comparisons;90 checks are an envelope, not90 missions.",
+        "captures": 9
+      },
+      {
+        "id": "costumes-v186-actual-built",
+        "role": "costumes",
+        "status": "PASS",
+        "checks": 30,
+        "report": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/costumes/report.json",
+          "sha256": "9e989acbca7d212865d082182145220445e8eaf36233eaf6d8f0583aebe91d5a",
+          "bytes": 970894
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/costumes/identity-before.json",
+          "sha256": "8fb7a0e322e4fa763ca3aad8a2ee25705ffc72266de943c6cfbe5b03452a0243",
+          "bytes": 279
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/costumes/identity-after.json",
+          "sha256": "8fb7a0e322e4fa763ca3aad8a2ee25705ffc72266de943c6cfbe5b03452a0243",
+          "bytes": 279
+        },
+        "method": "Native Save import and costume/equipment buttons, physical hub walking, real preview controls and keyboard/mouse actions on disclosed editor floors. Separate original-image fixtures on light/dark backgrounds.",
+        "captures": 202,
+        "limitations": [
+          "Automated Chromium, no human participants or canonical1:1 certification.",
+          "Source stability receipt covers the costume/player pipeline and original pixels, not parallel unrelated workstreams.",
+          "Only the two new modular adaptations are observed. No precomposed reference cells are used as playable art.",
+          "The14armory preview modes are presentation observations, separate from native mission actions.",
+          "Reference boards retain their illustrative baked props; live outfits instead use separate parts and real held equipment.",
+          "The imported QA floor and enemy encounter use the existing editor. They are not campaign or Forge feature completion."
+        ]
+      },
+      {
+        "id": "covenant-walter-v025-native-built",
+        "role": "walter",
+        "status": "PASS",
+        "checks": 94,
+        "report": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/walter/report.json",
+          "sha256": "206eae09c11411da865b1381a1a70df0835708f3cd8cb7c4e539eea65bea736d",
+          "bytes": 563277
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/walter/identity-before.json",
+          "sha256": "a99b1ed836788165cd936403e830df107ece83be616d30dbf2cd8878e0e6bfe8",
+          "bytes": 464
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/walter/identity-after.json",
+          "sha256": "cc2e12e8e0258c05e4b37da0c2b351a5238bf739a105e56f81afcd043ebea2e0",
+          "bytes": 464
+        },
+        "method": "Work-only canonical transport adapter targets real served dist at port4789; no source server or reconstruction. All 94 checks, eight contexts, gestures and timeouts preserved. Prepared native room archives from the frozen source are declared fixtures.",
+        "contexts": 8,
+        "limitations": [
+          "Prepared room archives are not a full campaign traversal or human playtest.",
+          "Mobile viewport and touch are Chromium emulation, not a physical phone.",
+          "Sixteen independent generated game poses; likeness, costume details and filmed gait are not certified 1:1.",
+          "Neither native consumer has an untilVisited retirement rule. Departure tests room-scoped absence, not an invented narrative retirement.",
+          "NPCs have no native jump/fall route. Airborne and stale-observation rejection are separate Node fixtures."
+        ]
+      },
+      {
+        "id": "voyage-navigation-v192",
+        "role": "voyage",
+        "status": "PASS",
+        "checks": 18,
+        "report": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/voyage/report.json",
+          "sha256": "17a919ea61737efbd37f2a4b6bbff6308ea1b9fb674346fd64a2047d43ec8f0e",
+          "bytes": 6497
+        },
+        "identityBefore": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/voyage/identity-before.json",
+          "sha256": "8fb7a0e322e4fa763ca3aad8a2ee25705ffc72266de943c6cfbe5b03452a0243",
+          "bytes": 279
+        },
+        "identityAfter": {
+          "path": "/workspace/work/pass7-validation/product-k-evidence/native/voyage/identity-after.json",
+          "sha256": "8fb7a0e322e4fa763ca3aad8a2ee25705ffc72266de943c6cfbe5b03452a0243",
+          "bytes": 279
+        },
+        "method": "18 native BUILD source-route checks; one disclosed initial fixture and an expected HTTP503 image-failure context. Real D/E, map cancellation/reconfirmation, pause, menu and reload/Continue. Five native captures; read-only drawImage observer. No SOURCE renderer pixel comparison invoked or counted as BUILD.",
+        "captures": 5
+      }
+    ],
+    "transferredToCurrentProduct": false,
+    "historicalSourcePreparation": {
+      "scope": "Historical pre-commit source preparations; original process identities and receipts retained. These are not current K2 proofs.",
+      "transferredToCurrentProduct": false,
+      "scopedFrozenRuns": {
+        "historical-and-seven-chains": {
+          "status": "PASS",
+          "exitCode": 0,
+          "footer": {
+            "tests": 79,
+            "suites": 0,
+            "pass": 79,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "duration_ms": 12972.653611
+          },
+          "log": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/historical-and-seven-chains.log",
+            "sha256": "375b2d8c887fc5a0de7b7f649f6f6cb9b976da13ee1aef67a57a7cd02abdefca"
+          },
+          "process": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/historical-and-seven-chains-process.json",
+            "sha256": "cd045131b060351da5317c7f5feda80ec00845de7406487112604abc055bc679"
+          }
+        },
+        "shared-audit": {
+          "status": "PASS",
+          "exitCode": 0,
+          "footer": {
+            "tests": 134,
+            "suites": 0,
+            "pass": 134,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0,
+            "duration_ms": 4665.967855
+          },
+          "log": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/shared-audit.log",
+            "sha256": "a223e23f5b9719bbcbc44aaa67afb403de96a4f18f121feb4e0b18604e673242"
+          },
+          "process": {
+            "path": "/workspace/work/pass7-validation/postdoc-qa/shared-audit-process.json",
+            "sha256": "897727b4165c5b367d638c12a9d7f75e3b78d05173db2a577efd919fea27104f"
+          }
+        }
+      },
+      "initialSeventhSourceFreeze": {
+        "handoff": "work/pass7-validation/handoff-frozen.json",
+        "sha256": "b3151dbe4bcf436052a99100cba6be8bfe71ccb51d60579c90a52d248cae3c14",
+        "scope": "Initial71-row source freeze; the subsequent change is four private Earth catalogue pointers only. Aliens55 and River21 scoped results remain retained, not falsely rerun."
+      }
+    }
+  }
+}

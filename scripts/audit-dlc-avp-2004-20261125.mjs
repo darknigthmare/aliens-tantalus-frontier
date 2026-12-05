@@ -929,8 +929,11 @@ export const AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130 = Object.freeze({
   })
 });
 export function reviewedAvpReliefReconciliationDigest20261130(path, endpoint) {
-  return advanceReceipt(path, endpoint, AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130,
-    'Broken current-host-to-AVP-relief source chain: ');
+  // 2026-12-05: like every post-passe-12 branch, the relief link ends in the
+  // shared tail (exact joins and later links); its own receipt is unchanged.
+  return reviewedPostPasse12Tail20261205(path,
+    advanceReceipt(path, endpoint, AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130,
+      'Broken current-host-to-AVP-relief source chain: '));
 }
 // END AVP RELIEF RECONCILIATION RECEIPT 20261130
 
@@ -942,18 +945,2246 @@ export const MAIN_SHARED_SKILL_GUIDANCE_SUCCESSORS_20261130 = Object.freeze({
   })
 });
 export function reviewedMainSharedSkillGuidance20261130(path, endpoint) {
-  return advanceReceipt(path, endpoint, MAIN_SHARED_SKILL_GUIDANCE_SUCCESSORS_20261130,
-    'Broken passe12-to-shared-skill-guidance source chain: ');
+  return reviewedBiblesContinuationDigest20261202(path,
+    advanceReceipt(path, endpoint, MAIN_SHARED_SKILL_GUIDANCE_SUCCESSORS_20261130,
+      'Broken passe12-to-shared-skill-guidance source chain: '));
 }
 
-// Union of the two links published after passe 12 (2026-12-05 merge of main
-// 9ea42ab0 into the Tantalus line): our AVP relief build filter and main's
-// shared skill guidance. Their paths are disjoint, so each digest crosses at
-// most one of them; neither historical block above is modified.
-export function reviewedAfterTantalusPasse12_20261205(path, endpoint) {
-  return reviewedMainSharedSkillGuidance20261130(path,
-    reviewedAvpReliefReconciliationDigest20261130(path, endpoint));
+// BEGIN BIBLES CONTINUATION RECEIPTS 20261202
+// Exact descendants of the current main checkout, with no inherited art or QA
+// certification. This terminal never admits its own bytes.
+export const BIBLES_CONTINUATION_BASELINE_20261202 = '9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4';
+export const BIBLES_CONTINUATION_SUCCESSORS_20261202 = Object.freeze({
+  ".github/workflows/alien-earth-dlc.yml": {
+    "previousSha256": "b1a7160bc72b7f27218a94960f7d39df627f4a3ef3c38c3ee03525ba0b9443ef",
+    "currentSha256": "3105693477871bd837c731cb57cd4a0138afce605fdf5cd92af9e5d22d2ba1f6"
+  },
+  ".github/workflows/covenant-v017-bible.yml": {
+    "previousSha256": "88d40071d8014f75836b0e2f6595dedfc948534d18818e2249e606aa0b06fdf5",
+    "currentSha256": "e03c8b34979c7b808fc3617e530e72f41c8a6e5a76df99dfa84bac8fc3c5c76e"
+  },
+  ".github/workflows/covenant-v018-architecture.yml": {
+    "previousSha256": "cbe320fab9e2f7c0bbf8f42e0c63d866d06e62ae20837d243ebd46f9914a63ba",
+    "currentSha256": "9e009e4078fdb2b5f32678b09df99ddb693c721f0415d7ec046b9d0c0c54b84e"
+  },
+  "dlc/covenant/index.html": {
+    "previousSha256": "e83c6f8b51068aca7f1d70de2cec95e1f36ec7566fb2e6dcab5beb46a46b4bfc",
+    "currentSha256": "a272b418e9f80d14653ce34c332a751fdaab1afc314ea7b61fa7eb76f6a7c450"
+  },
+  "dlc/covenant/sprites-v011.json": {
+    "previousSha256": "f43305542a68190d5f44b53305612e58664ddc556ee89e264735e5af9ec1046d",
+    "currentSha256": "6fddef724b7e743b3a36f19a09696cb1c6e018b7e56fe01a880dd1a0e5caca57"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GALLERY.html": {
+    "previousSha256": "d7396bce9641c7aa0e97b24195614c46f11662c8b44ead429e6e487faf750423",
+    "currentSha256": "abf3fd36ca3a610cd160a9a8db59d9e7e5ae179cdd2646c19ecbe48420505f61"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json": {
+    "previousSha256": "414b7f61fce3b79315fba40415724244e5355384ebb181c560f046f135f6fd24",
+    "currentSha256": "deac2fb9efc09089c564d1ad2df95b17d1257909abf53d9d22134475137c50b4"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/JOUER.html": {
+    "previousSha256": "81052e40e01f91df501be7d8c353c6d4c2f21303c20122559df2dafb62ea85d3",
+    "currentSha256": "ecce99a8253064c6affb86d3b90e633dbf00df095bf8110020f837aad3da5eb0"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/README.md": {
+    "previousSha256": "f1d7417a1bdaabfd457862ad57b766ceddb54da6e194ce8360a876cd656514df",
+    "currentSha256": "4caad41fb454e9824cd2c4d70fe05f602835cd2c17cf0e175c19588e95373a68"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js": {
+    "previousSha256": "23b416290a817c4b06d1e42dd02f68dd904fca08073fa668147f2a77ac6955ca",
+    "currentSha256": "105b025c1f484b2a97d4bb1bc555ba7367a37a8a9b9cbdb4a01050b39f336f01"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html": {
+    "previousSha256": "210a3651aa52778778e81285309ba777086a0be1ba665fbcaf4343399f6a9219",
+    "currentSha256": "478a65775e77c6d39d138d5fa3af8c22d2f66fcc7b99cea35c21d6e992e9122e"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json": {
+    "previousSha256": "17d31b7648d9430a9d8a5aa9b2b9409be7680a0bdf551451be39a65a2d39ff10",
+    "currentSha256": "c907e07f1a847fcaaa71508bba185bd30b0290d3c9bf3fee0dff815457480f6f"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.md": {
+    "previousSha256": "6d177b41f7bcaf6993dfadbf803794ced94cc27f48700986292a94bdec12b4dc",
+    "currentSha256": "9af02cdc05b12ac50210c9aba5d88887cb85119ed562336fb373980a08c8b79c"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/README.md": {
+    "previousSha256": "30dc4e26a32a2a94b07a8c2838224c768fd821462acf60397bdd9f7928461dc4",
+    "currentSha256": "08ffe8807810d8b92dde188bcf42b9a8a4ed54782f696eb03865ef4f367573ef"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/sprite-manifest.json": {
+    "previousSha256": "afa580a38a45c066e4bb4cc51aa0f5116410def6fd161ffbfb46927931dffa5c",
+    "currentSha256": "cfc192c7d044df0914c3cf5d4befa55b45ed3ed5ba68ad7f64d1a39e3a35e8ce"
+  },
+  "docs/development/alien-earth-v12/BIBLE.md": {
+    "previousSha256": "09794fd436ebaeab8d1277b19ac5257f631c965ec2b026115cab0b9bfde0e2f6",
+    "currentSha256": "55ab626c654c4c71a7cd9a386ae338e5f9767c8398f91a0e56465bdbcda6b327"
+  },
+  "docs/development/alien-earth-v12/CONTINUATION.md": {
+    "previousSha256": "b3afcf59f314e82bd561190668e98006354f778973f26125552c591f1b90f235",
+    "currentSha256": "c337f9ee3060f3768fe2deb97c8347a5b15c44978d9564c697147ef9262bfc7e"
+  },
+  "docs/development/alien-earth-v12/README.md": {
+    "previousSha256": "347cff68d31093169dbe15554201c239f041cec37e3982947cdacb097cb581d0",
+    "currentSha256": "0f5fb2c1756f45a8ecddda483dfbd2d426a7443f5666d24348335f58bf719695"
+  },
+  "docs/development/alien-earth-v12/generation-ledger.json": {
+    "previousSha256": "89ccc4093d61201b9596b3a6c496c89f7463907fa3c9c661df489a42dbbf3cf4",
+    "currentSha256": "d2c35d3962d78a1be3c9a13ceb0549a17e38003a64e139cac93dbe105174861f"
+  },
+  "docs/development/alien-earth-v12/inventory.json": {
+    "previousSha256": "6ba46a891d5c43da0d3bc7beef5050dad7e4de8cf26b1aae54277d33217d48e9",
+    "currentSha256": "b8cde371710ae22ace2b8209b1e869ab8651b1f3ba2050f0f829ba907eba76b6"
+  },
+  "docs/development/alien-earth-v12/manifest.json": {
+    "previousSha256": "7688e6ea9129cb482192e33574f5762d5fb5edb0b6e44ed5f57e5c169f91ba29",
+    "currentSha256": "bb9a98ded642c3527f5f0297e4964b5059cb870571c03343e81b16fe81751513"
+  },
+  "docs/development/alien-earth-v12/qa/browser-report.json": {
+    "previousSha256": "08f7f1d3c1ef7f96f01e0163dacd3e9c2bb8e774c8d84ae15b29fed1452dac0d",
+    "currentSha256": "12319f4ee98a958cf760d33b39676b21c24f2b941ad5af258bc6f67cf469d8a7"
+  },
+  "docs/development/alien-earth-v12/qa/test-report.json": {
+    "previousSha256": "d0f9ea6819b9304f0163491683708e71031cf34a35bd8e78dbf29c47e9059532",
+    "currentSha256": "d7fdb838a8b24c27e85725cbe82892941ca9ea083285aefcf1253a84e99626b1"
+  },
+  "docs/development/alien-earth-v12/references.md": {
+    "previousSha256": "19c18c0007ca026fed1a3c74412117a355ffd2691de98ed68dd94fd9ff3587cb",
+    "currentSha256": "f5d866bb687517e0212a989f0e6aa9276398e772e62bd3702feb815c84a76567"
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "previousSha256": "3e690509c63e26243976fd0fd5034634512c74e3eb49cd0331648f9a73d0781d",
+    "currentSha256": "fd5b980d0cff7639f804ac2aec993b44445d132d107377a3fa2de16d1fa6f6e4"
+  },
+  "modules/alien-earth/v12/src/alien-earth-raster-v12.js": {
+    "previousSha256": "713f9789077aae9082ec44dad502a1b7254ec141c3fd74be4e3c154a3d624d85",
+    "currentSha256": "e450b478c974ca8affe9f2720f10a8f9250cac989fe1a5dab503876c01b418ab"
+  },
+  "modules/alien-earth/v12/src/alien-earth-ui.js": {
+    "previousSha256": "5339547b2a992d71283dbf7707cf200635ed23cffad7140ba97d66091c5b72a5",
+    "currentSha256": "26022c0a6991690cbb1023f22379b42cf492b1cbf1bcd7f3ba38adb418b03527"
+  },
+  "modules/alien-earth/v12/tests/raster-v12.test.mjs": {
+    "previousSha256": "c167383b47392bcd8cdddad8fdf7bd3797e971991413c3c89745179d2243f900",
+    "currentSha256": "ec4b0663ce89c5cca409a57d3be6226cc5657b2097ef556a7ddfa43baf9455bf"
+  },
+  "modules/covenant/dlc/covenant/sprite-art-v011.js": {
+    "previousSha256": "80fccc4b6c4988800123234c5c3514cc5fa341074239d37c5c90de58374373e0",
+    "currentSha256": "936ec3015cc6fc1e82700238ca708f77536a94910aaa77a190ad764b8765485d"
+  },
+  "modules/covenant/dlc/covenant/sprite-registry-v011.js": {
+    "previousSha256": "09ddc45736eb20653eab50152773b06dde31e3b0da68e3baa615285ba793827c",
+    "currentSha256": "384204e3d7b1e6a3be5310ecd223331ac667122f0d598ed9db6c39ba26d50adb"
+  },
+  "modules/covenant/qa/sprite-v011.test.cjs": {
+    "previousSha256": "efaeaffc716d695afa33d6569619d1237cf520279f73fdb97ff42b1c145e7d23",
+    "currentSha256": "5abc4100e40240344cbfd2f80b88dc3ff3a9514651263f72f2f9e37e9b76e053"
+  },
+  "package.json": {
+    "previousSha256": "0a5e968ed9dfd3b4caba9777648fd42812c181f000532fcdb9d74f7d8c479d2c",
+    "currentSha256": "e1cb0566b2baa20ea735faf731780d5e71a173cace48c1545450fe5376e91fbd"
+  },
+  "scripts/audit-native-qa-resources-v187.mjs": {
+    "previousSha256": "d350c05ffb85b62c058e500cad569eceada53284cdea511dceb9f19f4df67faf",
+    "currentSha256": "51f7354e29a52cb9fe80a720ae5a40a1afa62aef2147c3b020846665a8b8f400"
+  },
+  "scripts/build-asset-filter.mjs": {
+    "previousSha256": "088d0ede8a8460c2b56329f3372e2b4c77d62b6b4a51d8dc65a16d2b180d2785",
+    "currentSha256": "daf055cf81551a9ee240cdbcdfcc1857db73f3daa5c9e99ccfceb125bb278e87"
+  },
+  "scripts/build-covenant-v011.mjs": {
+    "previousSha256": "6e9c4f2bfed2b7626f78f92c4f5476b5fc52988b75ff1d452a5098062ba25bef",
+    "currentSha256": "7031abebae0cd17635de69309df22c18a7e18e391ed3fbba5786f794b1a20f2a"
+  },
+  "scripts/build-river-of-pain-bible.mjs": {
+    "previousSha256": "217887c79d8caba83b71283da39fafb7ce1b9337c625879218a7595a5591c351",
+    "currentSha256": "fd54d99514f84d5b3cc0ca3ffb4933dbd84fdae239f3e5c65cedf729d5ce430d"
+  },
+  "scripts/derive-aliens1986-raster-v116.mjs": {
+    "previousSha256": "487a1d3cf38d2128b15be96e6362e53496f62f7010e79906d51caa5536743eb3",
+    "currentSha256": "7f56458e8b55539af7caba3215d92efab014b5dc1424438e33ff5c396e716a46"
+  },
+  "scripts/public-alien-earth-dlc-admissions.mjs": {
+    "previousSha256": "28cdaf6f08fc20545a1d871714fc3f84a39cab0fb3d27562a4213a491fc9f854",
+    "currentSha256": "8e5e567eb39b0dbc5720073f2005fcdc1cdf6214ba9406a276f7a80da2656709"
+  },
+  "scripts/public-aliens1986-dlc-admissions.mjs": {
+    "previousSha256": "c1bd5fa07e767573de50239255ab8eb4abca6c42c123fcb4d0046053cbba36fc",
+    "currentSha256": "4aefcce7dba1087ebad4e50914b7e832db8c24a447e0e8e27d03c976fd1265e5"
+  },
+  "scripts/public-covenant-admissions-v011.mjs": {
+    "previousSha256": "757ab36ccb2d03ccc325dee8d1ec17cddaeea5a23ac5bee46f8e509a7d7194df",
+    "currentSha256": "89301f00ec53e1dc9cc5a7d6720e7e8691bb7b4acee7681b463434a581b2a4aa"
+  },
+  "scripts/qa-alien-earth-integration-v12.py": {
+    "previousSha256": "32be52703a8482d33e7209a1cfbf08b8b4544e38e5ab71b3d4c90457de520e7e",
+    "currentSha256": "f344b830847effd388586ab377c92cf5ce2462359c9feed6915db3312b652dfc"
+  },
+  "scripts/qa-covenant-v011.py": {
+    "previousSha256": "3a5afb04008bbf33fbe50741c42abbe1f1b9c98d32c11dc9da8174ba75d7d29f",
+    "currentSha256": "15c9b50131913756a651ba4dcedba03f1da3d7e72d9b61b4a2e49f52168058ef"
+  },
+  "scripts/river-of-pain-manifest.json": {
+    "previousSha256": "7cf255a37d5d0ef3f78cd740eb2a49f61c60ff3fdfe530b8cd30a80592ee9670",
+    "currentSha256": "96581cf5cbe5ba5a58044e1fd165ef94a0e31dca37d5e6476390bf79128e33fe"
+  },
+  "scripts/sync-covenant-sprites-v011.py": {
+    "previousSha256": "1ba4f5482b4b4543e80061854893ef40ccdcabbcee73f5391215903ba843794f",
+    "currentSha256": "40452ca999a9ac568e9086abd4abc919024e959941693ff3b47dbcf64fdc1be5"
+  },
+  "scripts/verify-aliens1986-dlc-integration.mjs": {
+    "previousSha256": "40086234bb4e9a421d8a4bc8c2265b062bcff6d795483a06a11eadf7217dc953",
+    "currentSha256": "2736f8e804c987e5edfc613d4cb63a464646ab43717b8d8b75f15fa07e318fe9"
+  },
+  "scripts/verify-aliens1986-main-succession-v116.mjs": {
+    "previousSha256": "cdbe4fa0540e1521e49b374e804416ceb54f5136bc502bf830c2959cedbafa26",
+    "currentSha256": "482255b7e01450ba7be617e701acb09e0fc04e8611ef6afd1e7f66e61ab8c291"
+  },
+  "scripts/verify-aliens1986-raster-presentation-v116.mjs": {
+    "previousSha256": "a222001299699f6ecb2e3e0c6558d6f4a9a32fb0d4d142dd0b319f0ad62a2459",
+    "currentSha256": "de813592c9a97da4a6dd888aacf9dd9156475221f6375e50d7df81ce48b43d44"
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "previousSha256": "8bc7a0edd6d59b6323ed66be564d259f9834c1db8b596c78a7f65899ee1b8556",
+    "currentSha256": "3907cd77be5d2127267b61479d53404eb1bc390bb987ea0d196a5a8e8afcea6c"
+  },
+  "scripts/verify-costume-atlases-v165.mjs": {
+    "previousSha256": "9110d44e1c69721d8ba26eb83b61f2bbd6e709d6db11664db167632068ef1dee",
+    "currentSha256": "37c66294f65b09132a5b46deae0aa9ba4c0799df94949eba8f69375fdccaeef1"
+  },
+  "scripts/verify-covenant-integration-v011.mjs": {
+    "previousSha256": "4c1df4e6ee90ab5e68990d661c4747fc865624f8ca3dc8f68ececf9594862bc2",
+    "currentSha256": "255187cfb35c5822d61b51563148cdd5b3a85e2764a75973932cab7bac227650"
+  },
+  "scripts/verify-covenant-local-recovery-20261126.mjs": {
+    "previousSha256": "4ff952336a8f2bae02110bfe65c640c28cbacc502b1236ec84229b8e2738bb6f",
+    "currentSha256": "04fb1f5f130c416dc279bf09633ac4f5a08d57c0db1e01385654e2d9d8509c3a"
+  },
+  "scripts/verify-covenant-v017-preservation.mjs": {
+    "previousSha256": "5a1b70bfd05e9eae5369e348c0dca29440520ffb716878b3edb78fa4d632a0d5",
+    "currentSha256": "2c8aa45f31e7557617733144818878ff0efcf1e822d7177e0c720d4c677e7ebe"
+  },
+  "scripts/verify-covenant-v018.mjs": {
+    "previousSha256": "f3beadfac9ca070d2a90bcf63087b6e4b7c72f20528d27bdc9f4bc10fb314d08",
+    "currentSha256": "7e588cc1b167ba77894a7d2322da6fee923daa97acd7f44ad0c41dfdc051ec81"
+  },
+  "scripts/verify-hub-training-v132.mjs": {
+    "previousSha256": "15e6c37725b8ca94ef8441fa2095737461de740033e6aba8be8b3d849f84783f",
+    "currentSha256": "5191bb2b3492b8390a76681b7b534ccb942708cfec00ca435b7e1e533f96700f"
+  },
+  "scripts/verify-player-appearance-v126.mjs": {
+    "previousSha256": "5eae7584cc69bf96b3ac8f680fa3b96bc62e5ece1f8be3b3b0315fdec54b5ea1",
+    "currentSha256": "720920e1980281d09533e098e5b6d24ffb3a36e2056b82861bf001ac7c1f01f4"
+  },
+  "scripts/verify-player-body-alignment-v142.mjs": {
+    "previousSha256": "4307b2a31a08acb73b8a809f81cda40a67097578dc96cdc38f2a697bf7625318",
+    "currentSha256": "ae929df4b3b9f1a9a7b2b0b8415cc772bc307435e21df74fa8340ccf704894f5"
+  },
+  "scripts/verify-player-climb-contacts-v139.mjs": {
+    "previousSha256": "b2ff2118867ee1072d02ea7586f23967e38a956e585bc16b90dea7e55607ccc4",
+    "currentSha256": "c637357d3c41fe37c72bef9a6f334c46d27ad9254dee976209759987c91cfa66"
+  },
+  "scripts/verify-player-modular-rig-v126.mjs": {
+    "previousSha256": "96d2fb0110dfdbd3444c4df582bf9bd389ac3533329a780cadd1c7e70528a883",
+    "currentSha256": "04723f60782c021ebff6f83e89f3ce7f5ed1023760076cc0aa32beeb53c20b6a"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "7a6e92d38baed3a790793be8ae7cea923eb7fd7125c0878ba58a630243cb7f23",
+    "currentSha256": "af9241385425b580e3296d59c855bb244db58dd658720d20ec4bdc9447847b07"
+  },
+  "scripts/verify-river-of-pain-sprites-browser.py": {
+    "previousSha256": "c84fa93e47f2aaff1aec21c06a8c1c21e4d0eef279ca6a83e758b076119dedb6",
+    "currentSha256": "d1eccd2599109e1635fba8ae945c272db0fa2b99028f6a652d6bbf0a4cac237e"
+  },
+  "scripts/verify-river-of-pain-sprites.mjs": {
+    "previousSha256": "8697e58c1215225cbf9570f82b9280bde9027848a7ca175585fcfcdf9741aa59",
+    "currentSha256": "914334f3132ec3328cdd663e9f3872a5e82d44c600273ef1ebeed374de8a609b"
+  },
+  "scripts/verify-river-of-pain-succession.mjs": {
+    "previousSha256": "8a380dc048fb3f86c2be87808add10132fca74a5057bb39d568e5b3da9c77a04",
+    "currentSha256": "c9c18b89c9d5da3d6e3d0b8ce38c71e6f3810182dec09eb22b1d71a08c52017a"
+  },
+  "src/costume-ui-v119.js": {
+    "previousSha256": "4a113a45cb2dadc48b88a8835249d8078968eac4642514b7599cdedae4b15e4a",
+    "currentSha256": "0519f807dd33f1afee8052f73da34fedf794c52e9600e388cfd89726802f748e"
+  },
+  "src/franchise-costumes-v119.js": {
+    "previousSha256": "147afb5919da23a0fda98409ef8914484938786e05f78f1936fe4813e52e32ef",
+    "currentSha256": "ac9a629620d3ba2f1620cd64860f7c24a272acff3603276e3c56040573536862"
+  },
+  "src/hub-training-v132.js": {
+    "previousSha256": "17cd3c36b48fe48dad6fd49d46f28791ad19d19e4f7fc10d776ca53de541e18e",
+    "currentSha256": "d64a627ba390ae6c286981469802bf03a392db94eab585fc1f22bfb9c6232bfd"
+  },
+  "src/player-appearance-v126.js": {
+    "previousSha256": "69c62a380a15d2d3b34e950620cd514fa780b531d016071029a17215c5ee59e1",
+    "currentSha256": "a039750d8b8a0aa9482b53e1d68f3d3cb0d307b523990c431dff4db24628fa38"
+  },
+  "src/player-costume-outfits-v165.js": {
+    "previousSha256": "9a28b82d1dabd95c926052d85d7aaccbc25a32abd96e8590d8a7b6d365da7f42",
+    "currentSha256": "b9d6a663f5f4866651b6832b57ba7599275bc7e4cd6512bb6f3c3c71abedc670"
+  },
+  "src/player-costume-parts-v165.js": {
+    "previousSha256": "7913947158b5ad5431f09f151009069060a49fdbfa94d71598d11caad7eb74b3",
+    "currentSha256": "77652c07beb7022b4ed25076a47737fd06c40bd51801b874c4df697455312c3b"
+  },
+  "sw.js": {
+    "previousSha256": "3f120c7359a1ad60c39b47b876a6f94d719a1d5d27b10a4bef2eb63c407075aa",
+    "currentSha256": "243bedf2ca24bde5291c7733c83eaf6a78bba0f00586ce7a821a65503c35d5bf"
+  }
+});
+Object.values(BIBLES_CONTINUATION_SUCCESSORS_20261202).forEach(Object.freeze);
+export function reviewedBiblesContinuationDigest20261202(path, endpoint) {
+  return reviewedBiblesContinuationPass2Digest20261202(path,
+    advanceReceipt(path, endpoint, BIBLES_CONTINUATION_SUCCESSORS_20261202,
+      'Broken current-main-to-bibles-continuation source chain: '));
 }
+export function verifyBiblesContinuation20261202(readSource = readRepository) {
+  assert.ok(!Object.hasOwn(BIBLES_CONTINUATION_SUCCESSORS_20261202, 'scripts/audit-dlc-avp-2004-20261125.mjs'));
+  for (const [path, receipt] of Object.entries(BIBLES_CONTINUATION_SUCCESSORS_20261202)) {
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    assert.equal(sha(readSource(path)), reviewedBiblesContinuationDigest20261202(path, receipt.previousSha256),
+      'Unreviewed bibles continuation source bytes: ' + path);
+  }
+  return { successors: Object.keys(BIBLES_CONTINUATION_SUCCESSORS_20261202).length,
+    historicalEvidenceTransferred: false, approved1to1: 0 };
+}
+// END BIBLES CONTINUATION RECEIPTS 20261202
+
+// BEGIN BIBLES CONTINUATION PASS 2 RECEIPTS 20261202
+// This new link starts at the published first pass. Its receipts do not replace
+// the 69 first-pass records above, and they transfer no earlier test results.
+export const BIBLES_CONTINUATION_PASS2_BASELINE_20261202 = '2b45e2226d1f1839fa63aa7a6df1f9aaf83b2c0a';
+export const BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202 = Object.freeze({
+  ".github/workflows/covenant-v011.yml": {
+    "previousSha256": "53ce91b9f728bfa9630a68c944312cb20dc888bdadeff9e59983ebbe424b0c40",
+    "currentSha256": "dc53ed0c0b65a4cc2bfb1d6a33a653318c47d1d40620526638c74ce60c8b7689"
+  },
+  "dlc/covenant/index.html": {
+    "previousSha256": "a272b418e9f80d14653ce34c332a751fdaab1afc314ea7b61fa7eb76f6a7c450",
+    "currentSha256": "56c854fdc21ec786b4688cc4b695a2d70e517012207373d72606f6956b8369aa"
+  },
+  "dlc/covenant/sprites-v011.json": {
+    "previousSha256": "6fddef724b7e743b3a36f19a09696cb1c6e018b7e56fe01a880dd1a0e5caca57",
+    "currentSha256": "ba095183218a5e0714702c2d900c094dcc37f042a9415f80b9b88b1c05fd3123"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GALLERY.html": {
+    "previousSha256": "abf3fd36ca3a610cd160a9a8db59d9e7e5ae179cdd2646c19ecbe48420505f61",
+    "currentSha256": "046f6b6c4353aabdf5bcd39f7172f41eb010eb95ad89120e061bbacbb93ddf8f"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json": {
+    "previousSha256": "deac2fb9efc09089c564d1ad2df95b17d1257909abf53d9d22134475137c50b4",
+    "currentSha256": "e190af745e25909a323770fad9af7007f8dc8a485617e3065203671bcc4b3bf4"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/JOUER.html": {
+    "previousSha256": "ecce99a8253064c6affb86d3b90e633dbf00df095bf8110020f837aad3da5eb0",
+    "currentSha256": "56670828074784f66d94188db5da2c7cbc04cfc4678672e8fb5e8eeb6d7d62dc"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/README.md": {
+    "previousSha256": "4caad41fb454e9824cd2c4d70fe05f602835cd2c17cf0e175c19588e95373a68",
+    "currentSha256": "f105390ac22541bc9cd405888cd058afc155b3a5597fd6fa6a3f5745fc24634a"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js": {
+    "previousSha256": "105b025c1f484b2a97d4bb1bc555ba7367a37a8a9b9cbdb4a01050b39f336f01",
+    "currentSha256": "c5d458312c0a8005413caf93dc78397a1121a02d4c21db1ad476e6790346d28c"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html": {
+    "previousSha256": "478a65775e77c6d39d138d5fa3af8c22d2f66fcc7b99cea35c21d6e992e9122e",
+    "currentSha256": "5c7d5b1d980e265875e64b5823a6d903733923aee925732cc1fb0faaea2043d6"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json": {
+    "previousSha256": "c907e07f1a847fcaaa71508bba185bd30b0290d3c9bf3fee0dff815457480f6f",
+    "currentSha256": "6da3b6582d4d90c34459ad0121dd8c6e5681c136d4bc1e7d794e7b8eded1a80b"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.md": {
+    "previousSha256": "9af02cdc05b12ac50210c9aba5d88887cb85119ed562336fb373980a08c8b79c",
+    "currentSha256": "5982e80de795dbe5eda672aa224d6d5dab30fa620cc65bcc293f1c11c0a346be"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/README.md": {
+    "previousSha256": "08ffe8807810d8b92dde188bcf42b9a8a4ed54782f696eb03865ef4f367573ef",
+    "currentSha256": "6eaa1c7ac802efd22dc3382430e03ebfbcfc87f8f2c5dd8620bbd88c2e3fda14"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/sprite-manifest.json": {
+    "previousSha256": "cfc192c7d044df0914c3cf5d4befa55b45ed3ed5ba68ad7f64d1a39e3a35e8ce",
+    "currentSha256": "398400a02c4dd29b1c3784da53f67b7546ed475d8f786a9d31893db4704ad9bf"
+  },
+  "docs/development/AUDIT_CONTENU_V188.md": {
+    "previousSha256": "67e72b8354781658efbf47b4f309b9124d351aab28f8ca15dceb055087b045a7",
+    "currentSha256": "0579d2d4718c222d40f1d3bf4f21194d56f2c81f68fffeaed2ae8a64ce0b5621"
+  },
+  "docs/development/alien-earth-v12/BIBLE.md": {
+    "previousSha256": "55ab626c654c4c71a7cd9a386ae338e5f9767c8398f91a0e56465bdbcda6b327",
+    "currentSha256": "74b885fa132016c0fc27edb8ac1f84e27ede8b8a38927b8b1e7da3b1c23789cf"
+  },
+  "docs/development/alien-earth-v12/CONTINUATION.md": {
+    "previousSha256": "c337f9ee3060f3768fe2deb97c8347a5b15c44978d9564c697147ef9262bfc7e",
+    "currentSha256": "38ed8a8ebfd37634a0b9cfe1b0c3aa3840a83b18c3c401c4c165fc67baf6ba8c"
+  },
+  "docs/development/alien-earth-v12/README.md": {
+    "previousSha256": "0f5fb2c1756f45a8ecddda483dfbd2d426a7443f5666d24348335f58bf719695",
+    "currentSha256": "a3f5760d526f1011be306a485321aa294521f119010e7a22db0ecd97e80e383b"
+  },
+  "docs/development/alien-earth-v12/generation-ledger.json": {
+    "previousSha256": "d2c35d3962d78a1be3c9a13ceb0549a17e38003a64e139cac93dbe105174861f",
+    "currentSha256": "706ae414e2e9bd8eb57e1c61bf191edec7b49db75f8092119f72fda03ed1b1d5"
+  },
+  "docs/development/alien-earth-v12/inventory.json": {
+    "previousSha256": "b8cde371710ae22ace2b8209b1e869ab8651b1f3ba2050f0f829ba907eba76b6",
+    "currentSha256": "087f0cf77ba3a42b214a69628fb609372b379cd0a5f86bab18760793cff6199a"
+  },
+  "docs/development/alien-earth-v12/manifest.json": {
+    "previousSha256": "bb9a98ded642c3527f5f0297e4964b5059cb870571c03343e81b16fe81751513",
+    "currentSha256": "92e7cac4501492a65b5fc877f38b1282f23d83e9def0b82f192b6944f3ec0cc4"
+  },
+  "docs/development/alien-earth-v12/references.md": {
+    "previousSha256": "f5d866bb687517e0212a989f0e6aa9276398e772e62bd3702feb815c84a76567",
+    "currentSha256": "6a617d38607e156f35a18b69eca80f2aaa8d2306adafe8edb1d48441a7d8f685"
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "previousSha256": "fd5b980d0cff7639f804ac2aec993b44445d132d107377a3fa2de16d1fa6f6e4",
+    "currentSha256": "2f6b22378aa4fe0f5264fbd937a498add90077f03c9661a1df6206660832ffa8"
+  },
+  "modules/alien-earth/v12/src/alien-earth-raster-v12.js": {
+    "previousSha256": "e450b478c974ca8affe9f2720f10a8f9250cac989fe1a5dab503876c01b418ab",
+    "currentSha256": "ebf53c76e16bc1fb41c41e84dd793094f1c50de5866ce1f658c4a7aff7d9f1c5"
+  },
+  "modules/alien-earth/v12/tests/raster-v12.test.mjs": {
+    "previousSha256": "ec4b0663ce89c5cca409a57d3be6226cc5657b2097ef556a7ddfa43baf9455bf",
+    "currentSha256": "5d8df615be000d50ee47f1d5846fe8ad2b739d96ee60c821099b794515ba5dc3"
+  },
+  "modules/covenant/dlc/covenant/sprite-art-v011.js": {
+    "previousSha256": "936ec3015cc6fc1e82700238ca708f77536a94910aaa77a190ad764b8765485d",
+    "currentSha256": "cb2a4ee1391a4fed198a8b5581c5d180d4b6a3771e51e6ce057dd86eebfb7425"
+  },
+  "modules/covenant/dlc/covenant/sprite-registry-v011.js": {
+    "previousSha256": "384204e3d7b1e6a3be5310ecd223331ac667122f0d598ed9db6c39ba26d50adb",
+    "currentSha256": "b4c454e56e8431b77effabb611e5ef2cfd4dbb1fd6e5f76c37b34c9b22fa5bb4"
+  },
+  "modules/covenant/qa/sprite-v011.test.cjs": {
+    "previousSha256": "5abc4100e40240344cbfd2f80b88dc3ff3a9514651263f72f2f9e37e9b76e053",
+    "currentSha256": "776c4c4b141758c3c4b90fbb4f50e6eacc7221c6fc2a6f8e3899329880985ea4"
+  },
+  "package.json": {
+    "previousSha256": "e1cb0566b2baa20ea735faf731780d5e71a173cace48c1545450fe5376e91fbd",
+    "currentSha256": "03c503570f1a99ce89da0277a27100b16d2d18403af6950f479df981a50d03a9"
+  },
+  "scripts/build-asset-filter.mjs": {
+    "previousSha256": "daf055cf81551a9ee240cdbcdfcc1857db73f3daa5c9e99ccfceb125bb278e87",
+    "currentSha256": "7d22313a8b4769e87431f447496bf5328abc8857f64ccb811b5647fe490428d5"
+  },
+  "scripts/build-covenant-bible-v019.py": {
+    "previousSha256": "5e17e2f73aa21243960aa4cf96ad8e42868a149ac1614ff60b9428db0caaf147",
+    "currentSha256": "3f9dc1714045a85304078736780273a2f3310ef654789c7ef8cbcfad711e9a73"
+  },
+  "scripts/build-covenant-v011.mjs": {
+    "previousSha256": "7031abebae0cd17635de69309df22c18a7e18e391ed3fbba5786f794b1a20f2a",
+    "currentSha256": "1739d5101de7f1558b67fac9d43f6af093177138bca04a26e460783ebde21641"
+  },
+  "scripts/build-river-of-pain-bible.mjs": {
+    "previousSha256": "fd54d99514f84d5b3cc0ca3ffb4933dbd84fdae239f3e5c65cedf729d5ce430d",
+    "currentSha256": "60ee2f4fee5d325476ebaaafe30e50819dbca2f709cd1a238f8be8f71fb88fed"
+  },
+  "scripts/derive-aliens1986-raster-v116.mjs": {
+    "previousSha256": "7f56458e8b55539af7caba3215d92efab014b5dc1424438e33ff5c396e716a46",
+    "currentSha256": "0e9f72819efbeee24fef140009db5d1003c03d5d41d3f406e2d1b3f323a4acaa"
+  },
+  "scripts/public-alien-earth-dlc-admissions.mjs": {
+    "previousSha256": "8e5e567eb39b0dbc5720073f2005fcdc1cdf6214ba9406a276f7a80da2656709",
+    "currentSha256": "0d5c5239e3d53f727ea96304795906f749bb81a0e095da220560ebaecabce8b3"
+  },
+  "scripts/public-aliens1986-dlc-admissions.mjs": {
+    "previousSha256": "4aefcce7dba1087ebad4e50914b7e832db8c24a447e0e8e27d03c976fd1265e5",
+    "currentSha256": "765e30edf902f69c73036970091c708643d7ee4ee0b178141ead49a6326288f8"
+  },
+  "scripts/public-covenant-admissions-v011.mjs": {
+    "previousSha256": "89301f00ec53e1dc9cc5a7d6720e7e8691bb7b4acee7681b463434a581b2a4aa",
+    "currentSha256": "51a63affd365027ae4ae975696c29d179e4c3afafb3db62a5fb770b6800ad4c4"
+  },
+  "scripts/qa-aliens1986-directions-v123.py": {
+    "previousSha256": "e7ec1158fb8c239af05aa3de59269d9941b7f1126a11a036ea23b767d8a6dc1d",
+    "currentSha256": "576ac39a17562c70c56b06d4c5419048acea9fb736e583bef7e261301b3679c6"
+  },
+  "scripts/qa-native-rig-catalog-v163.py": {
+    "previousSha256": "f8d8dc2132558bc87982a373f560a9b19088d9b5180f3f31ca5458b582ba0aec",
+    "currentSha256": "ecbc90b483386ae38e5ce362a60147f0c1b2300557e231d15058ea7fc4c79c72"
+  },
+  "scripts/qa-native-rig-catalog-v165.py": {
+    "previousSha256": "bf251b0effa0591746f2cf358347bf3d9295185b76f1e91f99138eb6be10dcdc",
+    "currentSha256": "447b46ee6555f231c17911d469b1aae9e501dd89c4bfcf012f208adce628ac27"
+  },
+  "scripts/qa-player-allies-contacts-v165.py": {
+    "previousSha256": "262dabc6caa04972f8d719ff4bb12d39b4420a6ac6d04630752f9dd4e2129c41",
+    "currentSha256": "da4e2084e59ce1968659b631480785d1807260928266752c1c27ee8972c60613"
+  },
+  "scripts/qa-reload-branches-v163.py": {
+    "previousSha256": "db9a83522793fbec7958222d05d5469ce96f46910395dad4caef784c5fb96204",
+    "currentSha256": "b86c0d818c8ab613361f5f7e0d79d53118d82c13597cbe8f6f4b0112467a0f09"
+  },
+  "scripts/qa-trials-continuity-v163.py": {
+    "previousSha256": "be26d35484c30516f1a6a243d4a74e993389c551bb57fddd1121caf0252d3e76",
+    "currentSha256": "856a90cf3acd23fe3f2f92e1b718684eefc990787e538e2e50592180110ef8d3"
+  },
+  "scripts/qa-xeno-trials-capture-v163.py": {
+    "previousSha256": "3f338ef56a2a0389ad28e0724ab510521eb9aa1f0acc26be3ca6ff8dcdc135b5",
+    "currentSha256": "9e173d5270f07be600672b84d0c8bb1b3f4aaad1a5929d098e87d3c396705dbf"
+  },
+  "scripts/river-of-pain-manifest.json": {
+    "previousSha256": "96581cf5cbe5ba5a58044e1fd165ef94a0e31dca37d5e6476390bf79128e33fe",
+    "currentSha256": "d52d9baec35d0bf73b770aa47a5cac66ca4fe054e50f93b78a5d9f8352152dbb"
+  },
+  "scripts/sync-covenant-sprites-v011.py": {
+    "previousSha256": "40452ca999a9ac568e9086abd4abc919024e959941693ff3b47dbcf64fdc1be5",
+    "currentSha256": "0601e705f45e91932f48055cfa98a7f9b63bb4e4c0c7d83008f16096b158c5c5"
+  },
+  "scripts/verify-aliens1986-raster-presentation-v116.mjs": {
+    "previousSha256": "de813592c9a97da4a6dd888aacf9dd9156475221f6375e50d7df81ce48b43d44",
+    "currentSha256": "653f36c7e9eea2d19fce9d9826bc13fc9d30c57ae4669ef282555608ce3aad3b"
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "previousSha256": "3907cd77be5d2127267b61479d53404eb1bc390bb987ea0d196a5a8e8afcea6c",
+    "currentSha256": "47bca55ae28f46f07aa4801226847e1f486f85b8f894c38b6c259c298f2b133c"
+  },
+  "scripts/verify-bibles-continuation-20261202.mjs": {
+    "previousSha256": "df1958e6fc753135fbc9eb8f7855ce268ce10f7f572d94e74865986ac28b5ae2",
+    "currentSha256": "ceaf1c992a6c3a3f4632105479c4be1303d5cd73c9a6aa1c0b599073acde68ac"
+  },
+  "scripts/verify-capture-observation-v177.mjs": {
+    "previousSha256": "3bcc9fac691aa886d4d5ce1c2918edccca0d8ff8b5e9b8c81e0099718a1de669",
+    "currentSha256": "30397a0f2f5ca79b98368176eca4148300f1fe5d417daaef6f0ca4dd5065e4d2"
+  },
+  "scripts/verify-costume-atlases-v165.mjs": {
+    "previousSha256": "37c66294f65b09132a5b46deae0aa9ba4c0799df94949eba8f69375fdccaeef1",
+    "currentSha256": "18aa9d16f6b73d6fe6418ad9386d35fb8a83e62ae8e1daf7dbe924438567b192"
+  },
+  "scripts/verify-covenant-integration-v011.mjs": {
+    "previousSha256": "255187cfb35c5822d61b51563148cdd5b3a85e2764a75973932cab7bac227650",
+    "currentSha256": "4c091aee79a8050425b60fd251e078de53e3a65791c256f44fc94ae6e03adffe"
+  },
+  "scripts/verify-legacy-operations-v131.mjs": {
+    "previousSha256": "5f6d68c9ebf657650f7700d40d512fd939c7d1bc32b0968af8e457e6669cc2fe",
+    "currentSha256": "2635be5cf01088f53c431691781d322064ae574c0cbd831afa7031ec75e5f0f6"
+  },
+  "scripts/verify-player-allies-contacts-v165.mjs": {
+    "previousSha256": "f7921f4ead67d315da3894fb3b7cf01e0c531f3d478e6b09780d0594232f39e3",
+    "currentSha256": "4376faeab4c942a76b0a9c36ee9c5860edb554b9f88cbbac234e44a6305b0681"
+  },
+  "scripts/verify-player-appearance-v126.mjs": {
+    "previousSha256": "720920e1980281d09533e098e5b6d24ffb3a36e2056b82861bf001ac7c1f01f4",
+    "currentSha256": "38517713a66974241ea3e84280ce9c7ed68ca6247170233c2d1ef2d2110bfa64"
+  },
+  "scripts/verify-player-body-alignment-v142.mjs": {
+    "previousSha256": "ae929df4b3b9f1a9a7b2b0b8415cc772bc307435e21df74fa8340ccf704894f5",
+    "currentSha256": "69e1a75f3722e0ebb02c3630c921613604a3bbcc25a3b9d499f38b200996df63"
+  },
+  "scripts/verify-player-climb-contacts-v139.mjs": {
+    "previousSha256": "c637357d3c41fe37c72bef9a6f334c46d27ad9254dee976209759987c91cfa66",
+    "currentSha256": "b0e780754a5033af04741cc76e35fe1c8fc1389795bbfd4f77395be7937212ac"
+  },
+  "scripts/verify-player-modular-rig-v126.mjs": {
+    "previousSha256": "04723f60782c021ebff6f83e89f3ce7f5ed1023760076cc0aa32beeb53c20b6a",
+    "currentSha256": "afae7e202c519732d517141ad031fb60393755cdb281bbd5ac32727d81d9a6d4"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "af9241385425b580e3296d59c855bb244db58dd658720d20ec4bdc9447847b07",
+    "currentSha256": "c254e46d191d6b5ccf08878a38bf14190e0f7732d1a29ae84d055fb459eb8cb2"
+  },
+  "scripts/verify-reload-presentation-v163.mjs": {
+    "previousSha256": "7751841c22a3c8daa104cc9112b6df6406e040f1e385a67ff9561913287c7683",
+    "currentSha256": "61801d13831f6e3888bfabe4f3dc485e6b1e6a23cc1ec724c688931f0177f3f9"
+  },
+  "scripts/verify-river-of-pain-sprites-browser.py": {
+    "previousSha256": "d1eccd2599109e1635fba8ae945c272db0fa2b99028f6a652d6bbf0a4cac237e",
+    "currentSha256": "d529e77b8efd2f36da08a56b49644ffba893a3292c411353f34e4e2692cfe1e8"
+  },
+  "scripts/verify-river-of-pain-sprites.mjs": {
+    "previousSha256": "914334f3132ec3328cdd663e9f3872a5e82d44c600273ef1ebeed374de8a609b",
+    "currentSha256": "97bc872cab33712f6e43293fe31917b41a424c9265afa600d92beec6e15da550"
+  },
+  "src/app.js": {
+    "previousSha256": "cd240c73c9120912af2de8e1a6fe3eb12c7ad393feac00883450c4c428b30d27",
+    "currentSha256": "f4e381e6824261b4ea48a373418d50d38a55c7b37af782d4f95e084d77d0c4b0"
+  },
+  "src/costume-ui-v119.js": {
+    "previousSha256": "0519f807dd33f1afee8052f73da34fedf794c52e9600e388cfd89726802f748e",
+    "currentSha256": "b6c03c4bb42e758ec262fe1c755760c6227c971e1c39bf7690edfa176b9f4899"
+  },
+  "src/player-appearance-v126.js": {
+    "previousSha256": "a039750d8b8a0aa9482b53e1d68f3d3cb0d307b523990c431dff4db24628fa38",
+    "currentSha256": "eb370d5b743430f586f5aeb281ed8d6b6520003f7450021649b9185d6bf944f7"
+  },
+  "src/player-costume-outfits-v165.js": {
+    "previousSha256": "b9d6a663f5f4866651b6832b57ba7599275bc7e4cd6512bb6f3c3c71abedc670",
+    "currentSha256": "9cbd8945b76fea00d5e86f36865dab66a1e971df9168d83870a8b72b8c419833"
+  },
+  "src/player-costume-parts-v165.js": {
+    "previousSha256": "77652c07beb7022b4ed25076a47737fd06c40bd51801b874c4df697455312c3b",
+    "currentSha256": "d863d31df39084965853c11424ccafec51d808c656f982ddbeb96649b89015d3"
+  },
+  "src/player-modular-rig-v126.js": {
+    "previousSha256": "d3ccf80b025cafa7af58b0b6e34dea03e6a5802f34538748e4d1a7dd3677fd49",
+    "currentSha256": "4c53873863c9234a12aa58659cf96b39552e0ebed5994f83651c396ef355dfaf"
+  },
+  "styles.css": {
+    "previousSha256": "abd1c026465c3c92fec7cc451a494c7fffaf8dc0244fde69e17d0a3d4acf36d6",
+    "currentSha256": "ac1b34645d3e63cd4cf25f6b34278de00fa21ed316b386ba74d9a322fa3bb82e"
+  },
+  "sw.js": {
+    "previousSha256": "243bedf2ca24bde5291c7733c83eaf6a78bba0f00586ce7a821a65503c35d5bf",
+    "currentSha256": "97d2a946a3653ff0f0b720938bba73bb7badd20278b32c6c0da47de79a29f829"
+  }
+});
+Object.values(BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202).forEach(Object.freeze);
+export function reviewedBiblesContinuationPass2Digest20261202(path, endpoint) {
+  return reviewedBiblesContinuationPass3Digest20261202(path,
+    advanceReceipt(path, endpoint, BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202,
+      'Broken first-pass-to-bibles-pass-2 source chain: '));
+}
+export function verifyBiblesContinuationPass2_20261202(readSource = readRepository) {
+  assert.ok(!Object.hasOwn(BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202, ownPath));
+  for (const [path, receipt] of Object.entries(BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202)) {
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    const first = BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+    if (first) assert.equal(receipt.previousSha256, first.currentSha256,
+      'Pass 2 must preserve the exact first-pass endpoint: ' + path);
+    assert.equal(sha(readSource(path)), reviewedBiblesContinuationPass2Digest20261202(path, receipt.previousSha256),
+      'Unreviewed bibles pass 2 source bytes: ' + path);
+  }
+  return { successors: Object.keys(BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202).length,
+    historicalEvidenceTransferred: false, approved1to1: 0 };
+}
+// END BIBLES CONTINUATION PASS 2 RECEIPTS 20261202
+
+// BEGIN BIBLES CONTINUATION PASS 3 RECEIPTS 20261202
+// Exact descendants of the published second pass, without changing either
+// previous receipt table or transferring historical execution/art approvals.
+export const BIBLES_CONTINUATION_PASS3_BASELINE_20261202 = '84962a3a4dffda195b706692ac0ae5bd779b96c3';
+export const BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202 = Object.freeze({
+  "dlc/covenant/index.html": {
+    "previousSha256": "56c854fdc21ec786b4688cc4b695a2d70e517012207373d72606f6956b8369aa",
+    "currentSha256": "120ad251dfa7fab62837e929bf6a6ae69c790f266b28dd6da6a97617cf1336f2"
+  },
+  "dlc/covenant/sprites-v011.json": {
+    "previousSha256": "ba095183218a5e0714702c2d900c094dcc37f042a9415f80b9b88b1c05fd3123",
+    "currentSha256": "e3e1b01c45e8ddf3c4f6fece498f7cb47bdcbdf728efecf644c176ec605b6f65"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GALLERY.html": {
+    "previousSha256": "046f6b6c4353aabdf5bcd39f7172f41eb010eb95ad89120e061bbacbb93ddf8f",
+    "currentSha256": "6b00343b7a9bd48f8cacfb66473cdd16d44ac3053cb6695a864198a20f35900f"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json": {
+    "previousSha256": "e190af745e25909a323770fad9af7007f8dc8a485617e3065203671bcc4b3bf4",
+    "currentSha256": "4fd7858e8ebbc33487998fb53fb18ef58b42c3cee7bbfdb4e14c950d7ec36e78"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/JOUER.html": {
+    "previousSha256": "56670828074784f66d94188db5da2c7cbc04cfc4678672e8fb5e8eeb6d7d62dc",
+    "currentSha256": "5aab44b7656d90bb053658b07c5514c55ccb774de45f5fd5c47beb5f96881eea"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/README.md": {
+    "previousSha256": "f105390ac22541bc9cd405888cd058afc155b3a5597fd6fa6a3f5745fc24634a",
+    "currentSha256": "a22770ca753a4b945b2d73bd804b3c3416987179cbc78bec4989baef28cadbcb"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html": {
+    "previousSha256": "5c7d5b1d980e265875e64b5823a6d903733923aee925732cc1fb0faaea2043d6",
+    "currentSha256": "44203027506d409273f49548793349922d6d3b57ef542bca67f5db68287f2e73"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json": {
+    "previousSha256": "6da3b6582d4d90c34459ad0121dd8c6e5681c136d4bc1e7d794e7b8eded1a80b",
+    "currentSha256": "e2dbe6869dff18f4f98753ca3d2531a3145d1f2fce7d058cfde69f3761817c59"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.md": {
+    "previousSha256": "5982e80de795dbe5eda672aa224d6d5dab30fa620cc65bcc293f1c11c0a346be",
+    "currentSha256": "86b2ca693268d5bc819a001b9903a23d5970ce17a8f9e40cc36ca7a4a0934716"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json": {
+    "previousSha256": "db6ba7a1e1c76429cb00572fe5c39e3ebed244dc7c791e9e302af24f15b1c4e4",
+    "currentSha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/README.md": {
+    "previousSha256": "6eaa1c7ac802efd22dc3382430e03ebfbcfc87f8f2c5dd8620bbd88c2e3fda14",
+    "currentSha256": "5a94d89171240f207b4848e2c92daca56bcdca5627df8362f9aa9ad7625ff06a"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/creature-png.js": {
+    "previousSha256": "919b48dffabd43c97f1876d20907dc84e3dc5653d32136539d84aadfef8328f4",
+    "currentSha256": "b4c597ff48d18785320910f38e8b4cc08730fa730466d7f9c9fc7da735a03fdb"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/sprite-loader.js": {
+    "previousSha256": "099a9f461f05d0edb8831c5dd4011856c9c95e1f36194d7000c0be749c6a7fdd",
+    "currentSha256": "6eee8ade19955d129a5bd0f1de583f8da2ab5f0cdfd9981895f4e3b6b58056a0"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/sprite-manifest.json": {
+    "previousSha256": "398400a02c4dd29b1c3784da53f67b7546ed475d8f786a9d31893db4704ad9bf",
+    "currentSha256": "b32d47bdb6aaa3f173f79468262aa2c36546394ce5d466c85fbf2de8118a3b9c"
+  },
+  "docs/development/BIOFORGE_AUDIT_V188.md": {
+    "previousSha256": "6ffccf540e23391be9bbd27c8e4dbc0485ad96d7742fd7c462bc9a368b8612ab",
+    "currentSha256": "3900a8ff5632c372a3839cc321db133a6b3ab46fdfefed91353b97f0d1a2af41"
+  },
+  "docs/development/alien-earth-v12/BIBLE.md": {
+    "previousSha256": "74b885fa132016c0fc27edb8ac1f84e27ede8b8a38927b8b1e7da3b1c23789cf",
+    "currentSha256": "91005ca4f3fc95785c22c9584725e35f3d96fa136943059bbf34a0e914e2f83f"
+  },
+  "docs/development/alien-earth-v12/CONTINUATION.md": {
+    "previousSha256": "38ed8a8ebfd37634a0b9cfe1b0c3aa3840a83b18c3c401c4c165fc67baf6ba8c",
+    "currentSha256": "e48e60e6d6f5270bf4037a8ce56003d2080e0eb9ececb9aae23f901b5d8db052"
+  },
+  "docs/development/alien-earth-v12/README.md": {
+    "previousSha256": "a3f5760d526f1011be306a485321aa294521f119010e7a22db0ecd97e80e383b",
+    "currentSha256": "8a61f9f9e93df1a7cccb9e97a65de1c8a64a77c55f9ab88158c30cf464a1bb2c"
+  },
+  "docs/development/alien-earth-v12/generation-ledger.json": {
+    "previousSha256": "706ae414e2e9bd8eb57e1c61bf191edec7b49db75f8092119f72fda03ed1b1d5",
+    "currentSha256": "d8c31a6279cc109880fbb668fa0193f2365093cc6625ff0142dfaf2e1791b838"
+  },
+  "docs/development/alien-earth-v12/inventory.json": {
+    "previousSha256": "087f0cf77ba3a42b214a69628fb609372b379cd0a5f86bab18760793cff6199a",
+    "currentSha256": "b25140b87d3be51d8236baa2ee16d7b9c981cd6e8e50f975add23dfd31cd02eb"
+  },
+  "docs/development/alien-earth-v12/manifest.json": {
+    "previousSha256": "92e7cac4501492a65b5fc877f38b1282f23d83e9def0b82f192b6944f3ec0cc4",
+    "currentSha256": "54c64e010e6c870b3f7c4e7f240fcaea16be6b0d5ad18c680f892d7bb1b6f876"
+  },
+  "docs/development/alien-earth-v12/references.md": {
+    "previousSha256": "6a617d38607e156f35a18b69eca80f2aaa8d2306adafe8edb1d48441a7d8f685",
+    "currentSha256": "d82c09a5caddf5dbc4c16912f335a091a2412ca52399c3071d105e1ba15b42c3"
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "previousSha256": "2f6b22378aa4fe0f5264fbd937a498add90077f03c9661a1df6206660832ffa8",
+    "currentSha256": "64d182b917b5aa549548f148f117dbfc1a8f846ee54fca61d7d2e6224b10ad03"
+  },
+  "modules/alien-earth/v12/src/alien-earth-raster-v12.js": {
+    "previousSha256": "ebf53c76e16bc1fb41c41e84dd793094f1c50de5866ce1f658c4a7aff7d9f1c5",
+    "currentSha256": "ead0f596028f37b0880537ebd29df7684350f6cea4a81c8dcdd943b188203714"
+  },
+  "modules/alien-earth/v12/src/alien-earth-ui.js": {
+    "previousSha256": "26022c0a6991690cbb1023f22379b42cf492b1cbf1bcd7f3ba38adb418b03527",
+    "currentSha256": "8edcc70e8b181dd3eeb7378f835db1e6d04d37facaf29e0ad55d0f2f65fb659f"
+  },
+  "modules/alien-earth/v12/tests/raster-v12.test.mjs": {
+    "previousSha256": "5d8df615be000d50ee47f1d5846fe8ad2b739d96ee60c821099b794515ba5dc3",
+    "currentSha256": "590ac83ca5100525cbe7f4cce7e8d50067cbda29a5c9a4dc1f4b3d005a732690"
+  },
+  "modules/covenant/dlc/covenant/sprite-art-v011.js": {
+    "previousSha256": "cb2a4ee1391a4fed198a8b5581c5d180d4b6a3771e51e6ce057dd86eebfb7425",
+    "currentSha256": "db7892f6c629a17c62799b1fb6706063797e097b343c67725337e3300fb9bc2b"
+  },
+  "modules/covenant/dlc/covenant/sprite-registry-v011.js": {
+    "previousSha256": "b4c454e56e8431b77effabb611e5ef2cfd4dbb1fd6e5f76c37b34c9b22fa5bb4",
+    "currentSha256": "0ddcffc2a24434502b628119e190720e317070b89afca6270ef6a499f93e52f4"
+  },
+  "modules/covenant/qa/sprite-v011.test.cjs": {
+    "previousSha256": "776c4c4b141758c3c4b90fbb4f50e6eacc7221c6fc2a6f8e3899329880985ea4",
+    "currentSha256": "988899ee079b4a1c7fdfc9ff3b52b93016041a9a952d5a9e5b670697a667964a"
+  },
+  "package.json": {
+    "previousSha256": "03c503570f1a99ce89da0277a27100b16d2d18403af6950f479df981a50d03a9",
+    "currentSha256": "f45d92f5daea939595c3fa06bd9b61afae01d79b9921e8ca5f5196b2bb94731a"
+  },
+  "scripts/build-asset-filter.mjs": {
+    "previousSha256": "7d22313a8b4769e87431f447496bf5328abc8857f64ccb811b5647fe490428d5",
+    "currentSha256": "a33f0b7d775ee692a9e99669a0d00c1a0988c1835b52cb877aa1d21be3b1296c"
+  },
+  "scripts/build-covenant-bible-v019.py": {
+    "previousSha256": "3f9dc1714045a85304078736780273a2f3310ef654789c7ef8cbcfad711e9a73",
+    "currentSha256": "885851553ac33eb7c3648f323b668fca61e63cc63421213589f2f5a5a32b8af3"
+  },
+  "scripts/build-covenant-v011.mjs": {
+    "previousSha256": "1739d5101de7f1558b67fac9d43f6af093177138bca04a26e460783ebde21641",
+    "currentSha256": "43a512293c8611f2d7f8531bcd9b264a5165a653c7207f9fe9206047244b609c"
+  },
+  "scripts/build-river-of-pain-bible.mjs": {
+    "previousSha256": "60ee2f4fee5d325476ebaaafe30e50819dbca2f709cd1a238f8be8f71fb88fed",
+    "currentSha256": "3c02d852da20147fb55f48f96f5c0d0c5350a0ac6e3aef53402303deef678a77"
+  },
+  "scripts/derive-aliens1986-raster-v116.mjs": {
+    "previousSha256": "0e9f72819efbeee24fef140009db5d1003c03d5d41d3f406e2d1b3f323a4acaa",
+    "currentSha256": "3351ee5752fb9ace47f43649a7b8e0ca0cd836c7735bb63b514939cc91163c3f"
+  },
+  "scripts/public-alien-earth-dlc-admissions.mjs": {
+    "previousSha256": "0d5c5239e3d53f727ea96304795906f749bb81a0e095da220560ebaecabce8b3",
+    "currentSha256": "8f52abc9114bfa18a975a9de1bc0d4fbde254cd7806c3143bc9e3a2a366bea58"
+  },
+  "scripts/public-aliens1986-dlc-admissions.mjs": {
+    "previousSha256": "765e30edf902f69c73036970091c708643d7ee4ee0b178141ead49a6326288f8",
+    "currentSha256": "e95ae21ee55d3f6cdb78e702f5d8ab02b6210d8748127581736d05f6b96df065"
+  },
+  "scripts/public-covenant-admissions-v011.mjs": {
+    "previousSha256": "51a63affd365027ae4ae975696c29d179e4c3afafb3db62a5fb770b6800ad4c4",
+    "currentSha256": "46367ee435b99fa09f97c6bf0a88bcc3ade1cad07353cd2ef704e6af775090ba"
+  },
+  "scripts/qa-aliens1986-directions-v123.py": {
+    "previousSha256": "576ac39a17562c70c56b06d4c5419048acea9fb736e583bef7e261301b3679c6",
+    "currentSha256": "39efad2d07c9adbef2102101694799504ce3796625f3a60d696e140d410608c5"
+  },
+  "scripts/qa-aliens1986-equipment-v125.mjs": {
+    "previousSha256": "ce008e91d48a0f4aa3c765e6b78c2b3d233cf85ab100cf1d3928695e3a315dd4",
+    "currentSha256": "a915194c6a8f3fed2acd44043f6325c6360969fd71ee7e0d644bad274734132e"
+  },
+  "scripts/qa-bioforge-lab-v188.mjs": {
+    "previousSha256": "8d1f7406aec03ada055c5c0ad87a96dcc86f9d70f5622b890a91460ad57c0f53",
+    "currentSha256": "e07ee53ef679dec8a49ddd619c6efaa6a208e31b556e57fddc0d2041085a985e"
+  },
+  "scripts/qa-covenant-v011.py": {
+    "previousSha256": "15c9b50131913756a651ba4dcedba03f1da3d7e72d9b61b4a2e49f52168058ef",
+    "currentSha256": "010602fd3f7c6c4c889671744e9686bbb14e0b62f7296da4173c4aa4c3f8f471"
+  },
+  "scripts/qa-native-rig-catalog-v165.py": {
+    "previousSha256": "447b46ee6555f231c17911d469b1aae9e501dd89c4bfcf012f208adce628ac27",
+    "currentSha256": "fad650b7add54dc9aa80dfb34abdd476864a0dcb84041323f374b1ff26bfc63e"
+  },
+  "scripts/river-of-pain-manifest.json": {
+    "previousSha256": "d52d9baec35d0bf73b770aa47a5cac66ca4fe054e50f93b78a5d9f8352152dbb",
+    "currentSha256": "72da39161b16336db56a27e92ebf392592b5cf8dceb43b4720074458116c8fd9"
+  },
+  "scripts/sync-covenant-sprites-v011.py": {
+    "previousSha256": "0601e705f45e91932f48055cfa98a7f9b63bb4e4c0c7d83008f16096b158c5c5",
+    "currentSha256": "0e98b877f02708b08b4a715f35bc27740439722954957cd688c35a1f281775a6"
+  },
+  "scripts/verify-aliens1986-dlc-integration.mjs": {
+    "previousSha256": "2736f8e804c987e5edfc613d4cb63a464646ab43717b8d8b75f15fa07e318fe9",
+    "currentSha256": "6a00b7357d4d0463b88ecde54e1114d622cf159a2ecf4d99b3abbb2708425cf4"
+  },
+  "scripts/verify-aliens1986-raster-presentation-v116.mjs": {
+    "previousSha256": "653f36c7e9eea2d19fce9d9826bc13fc9d30c57ae4669ef282555608ce3aad3b",
+    "currentSha256": "9182350b37e673d8c17a02c9bee661d1410274e08f8afbdd333e4b91f1b6b6c9"
+  },
+  "scripts/verify-aliens1986-raster-states-v124.mjs": {
+    "previousSha256": "72b7597a105e2963f21310225fbbfdb942eebbcc2fb75b0a84decf35811ea99e",
+    "currentSha256": "be2096bd12fe890235807969c0339fb48576556421cbce3a21305f7e8b50bfc6"
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "previousSha256": "47bca55ae28f46f07aa4801226847e1f486f85b8f894c38b6c259c298f2b133c",
+    "currentSha256": "78909e9f3b59586f0cbf937b6af118dd5dd7aba8e9ed9149a08cb9ece33d7b29"
+  },
+  "scripts/verify-bibles-continuation-pass2-20261202.mjs": {
+    "previousSha256": "0fcdcbe019aac5bbdfb821f42cf48f5239d28702dfaab055c7c2799615d40f13",
+    "currentSha256": "edf1866ee56fb891142801e95454ff2ff9f587ad1b7ec8abcc49a09c3c7765c4"
+  },
+  "scripts/verify-bioforge-lab-v188.mjs": {
+    "previousSha256": "b2aa81998d5ebd6fe10b099fcd9ee1f7ab12d311ff898b79a9da3a099c6183d3",
+    "currentSha256": "955fd2249135be38ace0829b428455a3984722c938f71854a686d5d14dd2ad23"
+  },
+  "scripts/verify-costume-atlases-v165.mjs": {
+    "previousSha256": "18aa9d16f6b73d6fe6418ad9386d35fb8a83e62ae8e1daf7dbe924438567b192",
+    "currentSha256": "bdde4066f937254451330b5834afbd3ba0c98724ccc4c11b362e918967ebc10a"
+  },
+  "scripts/verify-covenant-integration-v011.mjs": {
+    "previousSha256": "4c091aee79a8050425b60fd251e078de53e3a65791c256f44fc94ae6e03adffe",
+    "currentSha256": "9d9e2f186cfb3e8e06b5e06ab28c73b82c4f115350ec5693651685c9d49b8d10"
+  },
+  "scripts/verify-player-appearance-v126.mjs": {
+    "previousSha256": "38517713a66974241ea3e84280ce9c7ed68ca6247170233c2d1ef2d2110bfa64",
+    "currentSha256": "2b17d94cfd36e5f3c4bcad700b3cc9cf784650fa8df5ca12e2180d484464ebbb"
+  },
+  "scripts/verify-player-body-alignment-v142.mjs": {
+    "previousSha256": "69e1a75f3722e0ebb02c3630c921613604a3bbcc25a3b9d499f38b200996df63",
+    "currentSha256": "6ee1241dcff47cf57489e3db76a3215c5e96f4c5d775a635dc6ee7de3f3190af"
+  },
+  "scripts/verify-player-climb-contacts-v139.mjs": {
+    "previousSha256": "b0e780754a5033af04741cc76e35fe1c8fc1389795bbfd4f77395be7937212ac",
+    "currentSha256": "4cff1f6cc6235af7ff6e4c8a79d050e4a85d22d26994563f7495584814b4d503"
+  },
+  "scripts/verify-player-modular-rig-v126.mjs": {
+    "previousSha256": "afae7e202c519732d517141ad031fb60393755cdb281bbd5ac32727d81d9a6d4",
+    "currentSha256": "2f5fa46373800e4fca3f006d8afa93bf05cc4a2b56d9207c7facdc61a77b3dd2"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "c254e46d191d6b5ccf08878a38bf14190e0f7732d1a29ae84d055fb459eb8cb2",
+    "currentSha256": "ef06fe2cbba8d73f84dadfbecea1ee45b7edd2abe7e54686d6a254010136b13a"
+  },
+  "scripts/verify-river-of-pain-integration.mjs": {
+    "previousSha256": "65a89cdf019b0be2f410969a6fbcc61cdf4ee14cc7e572faeccba04caa736e24",
+    "currentSha256": "8b13b0dbed0dfc19ba6aaa3edd6968bc6d1f0a06848915455eb18712d369f514"
+  },
+  "scripts/verify-river-of-pain-sprites-browser.py": {
+    "previousSha256": "d529e77b8efd2f36da08a56b49644ffba893a3292c411353f34e4e2692cfe1e8",
+    "currentSha256": "749793ef5dbd2ea9b5926158f0a7e72f45dc73a1eb6a32e6ca9cd86101420dd1"
+  },
+  "scripts/verify-river-of-pain-sprites.mjs": {
+    "previousSha256": "97bc872cab33712f6e43293fe31917b41a424c9265afa600d92beec6e15da550",
+    "currentSha256": "4df9bebcf8fc3e05fa0078173865687f503874267000981fb359b666cbcebde7"
+  },
+  "scripts/verify-xeno-trials-pilot-sequences-v197.mjs": {
+    "previousSha256": "bbcd1f814cd6384cb11632ed2ef1cef1d13091f31885856d7ca5966b5d2ec453",
+    "currentSha256": "091fd88744310d207f657e2d87308ec6b48df916e2c1513ba8bdb697525781bd"
+  },
+  "specs/013-bioforge/spec.md": {
+    "previousSha256": "a5ad9f411ee151ef0456f1edf22df897802ae189c29995d1485c833b220c3f86",
+    "currentSha256": "d8dafe6d9759641fe4b873f5258b729e793f5ea5fdf4dbdbb7d2dd4a188d6f88"
+  },
+  "src/bioforge-lab-layout-v188.js": {
+    "previousSha256": "5da94341630917b58338c5f014f5214ec04ce29e4517251d319769730a3ed035",
+    "currentSha256": "4b7bb6b1b0effd16dcf41540daaea77407e783d910f3d77fe01d4614cd6ad9b2"
+  },
+  "src/bioforge-lab-runtime-v188.js": {
+    "previousSha256": "0006361cf7415e29ba61ac7803a10812076ee1d83f1eaa80a9d054a2d8e2e119",
+    "currentSha256": "9acc14f76c21ac7dc8ff558954e82b7694324156c12fb4d7883091adbf2d6bce"
+  },
+  "src/bioforge-session-v80.js": {
+    "previousSha256": "f9a76229c03632a4e5e62db0d9af3ab51e1425e9a442181ac8db4f1e1782c9f1",
+    "currentSha256": "a38aca8c24e3584f8965db4bc4c217155696a717b4c1991ea140b1cbf53b0dc6"
+  },
+  "src/costume-ui-v119.js": {
+    "previousSha256": "b6c03c4bb42e758ec262fe1c755760c6227c971e1c39bf7690edfa176b9f4899",
+    "currentSha256": "1b23f8539ff871c458c4e6c6214644e7f97e448153af89972417dcaf872b1eda"
+  },
+  "src/player-appearance-v126.js": {
+    "previousSha256": "eb370d5b743430f586f5aeb281ed8d6b6520003f7450021649b9185d6bf944f7",
+    "currentSha256": "2e1b7d0a148e674097b2a069316fe92ffea916161b863b4cde9f850d65f343b0"
+  },
+  "src/player-costume-outfits-v165.js": {
+    "previousSha256": "9cbd8945b76fea00d5e86f36865dab66a1e971df9168d83870a8b72b8c419833",
+    "currentSha256": "d49d9a4f94d89a0e1ca548acd5114e5086199c5f0cb5cfdb865cf329a548f4dc"
+  },
+  "src/player-costume-parts-v165.js": {
+    "previousSha256": "d863d31df39084965853c11424ccafec51d808c656f982ddbeb96649b89015d3",
+    "currentSha256": "d5db36bdd4b79a4712d9c186e3126aa7081e6f857b91b52f0c032451a9246be8"
+  },
+  "src/story-dossier-illustrations-v188.js": {
+    "previousSha256": "cb1ec0bc0ee4d157ee52791376c45022ec9a671864b7f67855f071ba580e2a81",
+    "currentSha256": "0bc552a783427de5fd0d18bb9af5c9d63f654318c1a11c788ed8b873e609304f"
+  },
+  "sw.js": {
+    "previousSha256": "97d2a946a3653ff0f0b720938bba73bb7badd20278b32c6c0da47de79a29f829",
+    "currentSha256": "e260ece2eb3a65533ce336d9f4ea6478a0e6014f8924739727198ed7e6d13001"
+  }
+});
+Object.values(BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202).forEach(Object.freeze);
+export function reviewedBiblesContinuationPass3Digest20261202(path, endpoint) {
+  return reviewedBiblesContinuationPass4Digest20261203(path,
+    advanceReceipt(path, endpoint, BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202,
+      'Broken second-pass-to-bibles-pass-3 source chain: '));
+}
+export function verifyBiblesContinuationPass3_20261202(readSource = readRepository) {
+  assert.ok(!Object.hasOwn(BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202, ownPath));
+  for (const [path, receipt] of Object.entries(BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202)) {
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    const previous = BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202[path]
+      || BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+    if (previous) assert.equal(receipt.previousSha256, previous.currentSha256,
+      'Pass 3 must preserve the exact published endpoint: ' + path);
+    assert.equal(sha(readSource(path)), reviewedBiblesContinuationPass3Digest20261202(path, receipt.previousSha256),
+      'Unreviewed bibles pass 3 source bytes: ' + path);
+  }
+  return { successors: Object.keys(BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202).length,
+    historicalEvidenceTransferred: false, approved1to1: 0 };
+}
+// END BIBLES CONTINUATION PASS 3 RECEIPTS 20261202
+
+// BEGIN BIBLES CONTINUATION PASS 4 RECEIPTS 20261203
+// Exact descendants of the published third pass. All three historical tables
+// remain immutable; this link transfers neither execution nor 1:1 approval.
+export const BIBLES_CONTINUATION_PASS4_BASELINE_20261203 = 'cea3d4ba0c284923d89f3f35d504f96e38c1506f';
+export const BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203 = Object.freeze({
+  "dlc/covenant/index.html": {
+    "previousSha256": "120ad251dfa7fab62837e929bf6a6ae69c790f266b28dd6da6a97617cf1336f2",
+    "currentSha256": "2e9251acc715cc69153375a90aa1ffd3760366b28d9fc51fe0cd6993cc3c1fc3"
+  },
+  "dlc/covenant/sprites-v011.json": {
+    "previousSha256": "e3e1b01c45e8ddf3c4f6fece498f7cb47bdcbdf728efecf644c176ec605b6f65",
+    "currentSha256": "ab18bf4b597d38b479c7af8eba3f71bae27e78a08d08f69b9fea2e6a6e980a2d"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GALLERY.html": {
+    "previousSha256": "6b00343b7a9bd48f8cacfb66473cdd16d44ac3053cb6695a864198a20f35900f",
+    "currentSha256": "d17b6d4c73f64382bd71cf7ccb0d0d563bf36b2c9afd14fd2cdb1530360d0a40"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json": {
+    "previousSha256": "4fd7858e8ebbc33487998fb53fb18ef58b42c3cee7bbfdb4e14c950d7ec36e78",
+    "currentSha256": "740aa2d13e36cb3f4a97a460daad23b2990277e96e2070f295cb7fc557c25251"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/JOUER.html": {
+    "previousSha256": "5aab44b7656d90bb053658b07c5514c55ccb774de45f5fd5c47beb5f96881eea",
+    "currentSha256": "4086a4065071f92d6ec3e8ba890cbf32414f7d6d194e8847b3617df13b404694"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/README.md": {
+    "previousSha256": "a22770ca753a4b945b2d73bd804b3c3416987179cbc78bec4989baef28cadbcb",
+    "currentSha256": "bf0c087b2202f1303089eaa49a82731ee3db5bd52bfdb6cf549955b82ee29a69"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html": {
+    "previousSha256": "44203027506d409273f49548793349922d6d3b57ef542bca67f5db68287f2e73",
+    "currentSha256": "88576ca6ab41b2ac427c171049374f987f25d701b1c6fffa25c5b7197c6e2e13"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json": {
+    "previousSha256": "e2dbe6869dff18f4f98753ca3d2531a3145d1f2fce7d058cfde69f3761817c59",
+    "currentSha256": "35d88ec53a5f655148966d81b3b7eb99708c975c92da3579f26a36e973f25253"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.md": {
+    "previousSha256": "86b2ca693268d5bc819a001b9903a23d5970ce17a8f9e40cc36ca7a4a0934716",
+    "currentSha256": "1f91d3ffdf331ad961360a8026d420d9b74b758a9cfc9958b3bc2a676d86fdce"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/README.md": {
+    "previousSha256": "5a94d89171240f207b4848e2c92daca56bcdca5627df8362f9aa9ad7625ff06a",
+    "currentSha256": "a2e35ee14300f39ba6cfd5fd50fe5d1441bd28ec2408675f0e7abd84095f4d03"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/sprite-loader.js": {
+    "previousSha256": "6eee8ade19955d129a5bd0f1de583f8da2ab5f0cdfd9981895f4e3b6b58056a0",
+    "currentSha256": "86a0f2817f0df3ac9ea0146ebbb8255f533b2763ad2a173c75caa798c4cbd0f9"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/sprite-manifest.json": {
+    "previousSha256": "b32d47bdb6aaa3f173f79468262aa2c36546394ce5d466c85fbf2de8118a3b9c",
+    "currentSha256": "49eb73d84034cdbc543f3531a0ea65d64ce16b0f82f098e266afb7fe0b51c480"
+  },
+  "docs/development/ARSENAL_COMPLETION_V188.md": {
+    "previousSha256": "551ce25f42f85d9edb7f620bc7b1e5240dbd7a8ae5ef5a3c05e7fc804d02ce89",
+    "currentSha256": "5dfa7611653fb99c1bbccbe69acfc3e0fa5f1bcbe3044262237e64024652bb7d"
+  },
+  "docs/development/alien-earth-v12/BIBLE.md": {
+    "previousSha256": "91005ca4f3fc95785c22c9584725e35f3d96fa136943059bbf34a0e914e2f83f",
+    "currentSha256": "e3b7c3c5d2d5449888baa36554937772b7fcf7cc0f63bc93936870f485acc42b"
+  },
+  "docs/development/alien-earth-v12/CONTINUATION.md": {
+    "previousSha256": "e48e60e6d6f5270bf4037a8ce56003d2080e0eb9ececb9aae23f901b5d8db052",
+    "currentSha256": "8f802d6d6bda38390db535ef58d2e52d43b5734a3d0db4cd909c6c272a83c9c5"
+  },
+  "docs/development/alien-earth-v12/README.md": {
+    "previousSha256": "8a61f9f9e93df1a7cccb9e97a65de1c8a64a77c55f9ab88158c30cf464a1bb2c",
+    "currentSha256": "0448dee54811724f6a6d6df58716d2d4d54dd7dc07c13e7a5cbac6106143f6a8"
+  },
+  "docs/development/alien-earth-v12/generation-ledger.json": {
+    "previousSha256": "d8c31a6279cc109880fbb668fa0193f2365093cc6625ff0142dfaf2e1791b838",
+    "currentSha256": "8f168a08ce572226a6f9564b3e1947fae48dfc5acb7ac142aaa853b6897890d0"
+  },
+  "docs/development/alien-earth-v12/inventory.json": {
+    "previousSha256": "b25140b87d3be51d8236baa2ee16d7b9c981cd6e8e50f975add23dfd31cd02eb",
+    "currentSha256": "fda722d565a96383ed45c91056a7932318a9351842caf74013e51defc9419f82"
+  },
+  "docs/development/alien-earth-v12/manifest.json": {
+    "previousSha256": "54c64e010e6c870b3f7c4e7f240fcaea16be6b0d5ad18c680f892d7bb1b6f876",
+    "currentSha256": "345b3fe496597b1ecab5c07efdd4d28c288373df1bd5aa19dbb6715c77d4b231"
+  },
+  "docs/development/alien-earth-v12/references.md": {
+    "previousSha256": "d82c09a5caddf5dbc4c16912f335a091a2412ca52399c3071d105e1ba15b42c3",
+    "currentSha256": "f23b46baf013138a6443c5490c644f9414d19828641077f8a8df4bee2cde0d7d"
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "previousSha256": "64d182b917b5aa549548f148f117dbfc1a8f846ee54fca61d7d2e6224b10ad03",
+    "currentSha256": "534b211f714398afa678f9858354881e710d462a3509537fba4629b4cc22e3b0"
+  },
+  "modules/alien-earth/v12/src/alien-earth-raster-v12.js": {
+    "previousSha256": "ead0f596028f37b0880537ebd29df7684350f6cea4a81c8dcdd943b188203714",
+    "currentSha256": "da2f102e50ee9840fa8ca8d7a088e0dc5961d10bd5c9b0b683786c63f5a87694"
+  },
+  "modules/alien-earth/v12/tests/raster-v12.test.mjs": {
+    "previousSha256": "590ac83ca5100525cbe7f4cce7e8d50067cbda29a5c9a4dc1f4b3d005a732690",
+    "currentSha256": "341a949441baa03a0ab4da200927bd7db6ebf64ff6aaa0a259eb1b58d645aea7"
+  },
+  "modules/covenant/dlc/covenant/sprite-art-v011.js": {
+    "previousSha256": "db7892f6c629a17c62799b1fb6706063797e097b343c67725337e3300fb9bc2b",
+    "currentSha256": "bcb3fcb0808d09f375fb3640ee7b5e469247090fa25ade24cd308fe61a206a3b"
+  },
+  "modules/covenant/dlc/covenant/sprite-registry-v011.js": {
+    "previousSha256": "0ddcffc2a24434502b628119e190720e317070b89afca6270ef6a499f93e52f4",
+    "currentSha256": "0ad834a7473c1b0483cf69f620b8b989a83da5bb699c831bd36840113705b8b6"
+  },
+  "modules/covenant/qa/sprite-v011.test.cjs": {
+    "previousSha256": "988899ee079b4a1c7fdfc9ff3b52b93016041a9a952d5a9e5b670697a667964a",
+    "currentSha256": "59a0a92f43cc5b2ff1ab5ccd963b33d492bde278f3e997440bb42882f2b13140"
+  },
+  "package.json": {
+    "previousSha256": "f45d92f5daea939595c3fa06bd9b61afae01d79b9921e8ca5f5196b2bb94731a",
+    "currentSha256": "876f9196b2e2ce5cc5b65d42c89d863edab55c21d0fc62b54c93d05f2365fa68"
+  },
+  "scripts/build-asset-filter.mjs": {
+    "previousSha256": "a33f0b7d775ee692a9e99669a0d00c1a0988c1835b52cb877aa1d21be3b1296c",
+    "currentSha256": "3345bf4399fecc58f2281897c015437e60192584b064ceda2d0ef2de170b7d18"
+  },
+  "scripts/build-covenant-bible-v019.py": {
+    "previousSha256": "885851553ac33eb7c3648f323b668fca61e63cc63421213589f2f5a5a32b8af3",
+    "currentSha256": "e9abc35caee01751ad1dfefe3261b2c8e2f4c788be1c9a50b2246b27f18a7445"
+  },
+  "scripts/build-covenant-v011.mjs": {
+    "previousSha256": "43a512293c8611f2d7f8531bcd9b264a5165a653c7207f9fe9206047244b609c",
+    "currentSha256": "7749883b8ecb3c364d16a2e76800485c7e1183c8fc905dc5b27ff6e1040537c4"
+  },
+  "scripts/derive-aliens1986-raster-v116.mjs": {
+    "previousSha256": "3351ee5752fb9ace47f43649a7b8e0ca0cd836c7735bb63b514939cc91163c3f",
+    "currentSha256": "d369058cceb928f307096ad390306a2140eae7a333b34a3cb2fdf6135b11e1ab"
+  },
+  "scripts/public-alien-earth-dlc-admissions.mjs": {
+    "previousSha256": "8f52abc9114bfa18a975a9de1bc0d4fbde254cd7806c3143bc9e3a2a366bea58",
+    "currentSha256": "0454ab150cb0b56570a5e3d9aaac4d0e10ba7ec029b75148ad6338a6c8cdfead"
+  },
+  "scripts/public-aliens1986-dlc-admissions.mjs": {
+    "previousSha256": "e95ae21ee55d3f6cdb78e702f5d8ab02b6210d8748127581736d05f6b96df065",
+    "currentSha256": "fa269f60e02c0d66c974d652ed5e6d63499d084f297e850812576cf15027eb85"
+  },
+  "scripts/public-covenant-admissions-v011.mjs": {
+    "previousSha256": "46367ee435b99fa09f97c6bf0a88bcc3ade1cad07353cd2ef704e6af775090ba",
+    "currentSha256": "c49869ee05de7bf47a18e7a4d63093d187577c4249cc34da53b3feccd81286f1"
+  },
+  "scripts/qa-aliens1986-directions-v123.py": {
+    "previousSha256": "39efad2d07c9adbef2102101694799504ce3796625f3a60d696e140d410608c5",
+    "currentSha256": "8128435c0d93f7d5965fa7e7d061c7d354dc79339851518b905ab9c4ee394d61"
+  },
+  "scripts/qa-covenant-v011.py": {
+    "previousSha256": "010602fd3f7c6c4c889671744e9686bbb14e0b62f7296da4173c4aa4c3f8f471",
+    "currentSha256": "9621890e73a49d5d6648a2db39d646a508bb1bbf4eb3fc44b21877c686afe683"
+  },
+  "scripts/qa-native-rig-catalog-v163.py": {
+    "previousSha256": "ecbc90b483386ae38e5ce362a60147f0c1b2300557e231d15058ea7fc4c79c72",
+    "currentSha256": "9a9f4f2dda0926ecdec49bc14b76199aa908334b563c4698198daeb91217e2b9"
+  },
+  "scripts/qa-player-allies-contacts-v165.py": {
+    "previousSha256": "da4e2084e59ce1968659b631480785d1807260928266752c1c27ee8972c60613",
+    "currentSha256": "fe21db227fc4cb08c95e35342c4b90652d74eb655a4543439c2f7754f19a0f80"
+  },
+  "scripts/qa-reload-branches-v163.py": {
+    "previousSha256": "b86c0d818c8ab613361f5f7e0d79d53118d82c13597cbe8f6f4b0112467a0f09",
+    "currentSha256": "f50d0d488d2e90c0338a9bb96a6664132701eed49415b1343701b76aacb0822a"
+  },
+  "scripts/river-of-pain-manifest.json": {
+    "previousSha256": "72da39161b16336db56a27e92ebf392592b5cf8dceb43b4720074458116c8fd9",
+    "currentSha256": "705578c103f6652eb238285ee3d6a34c3a578ebdc3c9b0c3550b704950d703c1"
+  },
+  "scripts/sync-covenant-sprites-v011.py": {
+    "previousSha256": "0e98b877f02708b08b4a715f35bc27740439722954957cd688c35a1f281775a6",
+    "currentSha256": "753eb197fdf0181959b57e93b9a91cc9ba218f477a34210b0db869c40c037f37"
+  },
+  "scripts/verify-aliens1986-dlc-integration.mjs": {
+    "previousSha256": "6a00b7357d4d0463b88ecde54e1114d622cf159a2ecf4d99b3abbb2708425cf4",
+    "currentSha256": "e05e89fed5afb2d22aff0c18993ba14b90d2bffb6443199fd1c26dd7a14822ab"
+  },
+  "scripts/verify-aliens1986-raster-directions-v123.mjs": {
+    "previousSha256": "a4276d7541ad2beddbd822987618c7d29fc045c4fd700ff93fcc998db41da10c",
+    "currentSha256": "4879db80b053a5a1ef6992ea761ebdc293826741abf646759d61223d97295bb5"
+  },
+  "scripts/verify-aliens1986-raster-presentation-v116.mjs": {
+    "previousSha256": "9182350b37e673d8c17a02c9bee661d1410274e08f8afbdd333e4b91f1b6b6c9",
+    "currentSha256": "8c15322aaf489f3df56948696b38feaaea62f4581900d00eab0a879404e32429"
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "previousSha256": "78909e9f3b59586f0cbf937b6af118dd5dd7aba8e9ed9149a08cb9ece33d7b29",
+    "currentSha256": "3302d338b443ace77c4840b2ee5328173e217a13d5946f43c4dd31f34508e27c"
+  },
+  "scripts/verify-bibles-continuation-pass3-20261202.mjs": {
+    "previousSha256": "c02f6679032d1044c3bdbe5ed84e16cbf5b4557ebdb400e3a25c3bbda0c3132e",
+    "currentSha256": "53b66d00ba4074f07e68492f01d56a138f63324456b5d5291cfa0b1040767aff"
+  },
+  "scripts/verify-costume-atlases-v165.mjs": {
+    "previousSha256": "bdde4066f937254451330b5834afbd3ba0c98724ccc4c11b362e918967ebc10a",
+    "currentSha256": "95b1777cf2a78f3e325f2516a23615d3a8f5523193535064752eca7e5edecf54"
+  },
+  "scripts/verify-covenant-integration-v011.mjs": {
+    "previousSha256": "9d9e2f186cfb3e8e06b5e06ab28c73b82c4f115350ec5693651685c9d49b8d10",
+    "currentSha256": "e40df7f6d962a7708cd176e9b07b24b8a7b0e507e68e503b0911779ab075bde6"
+  },
+  "scripts/verify-player-allies-contacts-v165.mjs": {
+    "previousSha256": "4376faeab4c942a76b0a9c36ee9c5860edb554b9f88cbbac234e44a6305b0681",
+    "currentSha256": "f7b66481301c443a84625d3d053d65e177d10fd8db25bd888027a7cea59adfed"
+  },
+  "scripts/verify-player-appearance-v126.mjs": {
+    "previousSha256": "2b17d94cfd36e5f3c4bcad700b3cc9cf784650fa8df5ca12e2180d484464ebbb",
+    "currentSha256": "85ac9aa975bcf6a285641998823a4cffbd535af7bc46e2dc7d584ea3d1f17ed4"
+  },
+  "scripts/verify-player-body-alignment-v142.mjs": {
+    "previousSha256": "6ee1241dcff47cf57489e3db76a3215c5e96f4c5d775a635dc6ee7de3f3190af",
+    "currentSha256": "0bc81403b2379491285cd1cfa79a19d988275c08f70533f6d49adf7ce0fd68c9"
+  },
+  "scripts/verify-player-climb-contacts-v139.mjs": {
+    "previousSha256": "4cff1f6cc6235af7ff6e4c8a79d050e4a85d22d26994563f7495584814b4d503",
+    "currentSha256": "63e8dd2f5ba1ab4d47a9d0e7f54c15b265db0b726dd093da8d7b03adc1671d0e"
+  },
+  "scripts/verify-player-modular-rig-v126.mjs": {
+    "previousSha256": "2f5fa46373800e4fca3f006d8afa93bf05cc4a2b56d9207c7facdc61a77b3dd2",
+    "currentSha256": "86d22071003311c7a0e73a81ab6047930adb9a9215398c292bc680faba948cde"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "ef06fe2cbba8d73f84dadfbecea1ee45b7edd2abe7e54686d6a254010136b13a",
+    "currentSha256": "4176d4a933a49584332728e511a831c138b0029dd390a3acf1111a4e961c69fa"
+  },
+  "scripts/verify-reload-presentation-v163.mjs": {
+    "previousSha256": "61801d13831f6e3888bfabe4f3dc485e6b1e6a23cc1ec724c688931f0177f3f9",
+    "currentSha256": "def69405f5d78344f89f54df94e8517d50b6cee90c792d99632f9ea00af77a5c"
+  },
+  "scripts/verify-river-of-pain-integration.mjs": {
+    "previousSha256": "8b13b0dbed0dfc19ba6aaa3edd6968bc6d1f0a06848915455eb18712d369f514",
+    "currentSha256": "2b8056cbd62d34c46d66f94594129f04272de1ad2fc3c369dfab9215d45a2e0d"
+  },
+  "scripts/verify-river-of-pain-sprites-browser.py": {
+    "previousSha256": "749793ef5dbd2ea9b5926158f0a7e72f45dc73a1eb6a32e6ca9cd86101420dd1",
+    "currentSha256": "dc4932a67cd2b4e72761fa3f3e04ac9fb25be6db49d3784a13a1378a1e523edb"
+  },
+  "scripts/verify-river-of-pain-sprites.mjs": {
+    "previousSha256": "4df9bebcf8fc3e05fa0078173865687f503874267000981fb359b666cbcebde7",
+    "currentSha256": "4bb01644cd66ef56757cf230a8b03fc69fe137bd8c69cffd9153426331f6adf5"
+  },
+  "scripts/verify-weapon-arsenal-v188.mjs": {
+    "previousSha256": "2f5f2757311a9ba8253c9c7b6b58f58197ae0e7887e179716d0b7a3a697efa41",
+    "currentSha256": "91125edc354edd35cdf5f37eca098d8a2d3d017d50fda6b9f58e64063a5a690b"
+  },
+  "scripts/verify-xeno-trials-pilot-sequences-v197.mjs": {
+    "previousSha256": "091fd88744310d207f657e2d87308ec6b48df916e2c1513ba8bdb697525781bd",
+    "currentSha256": "b5bb7ecff86273ccb3a9ad3d8e25f0e1c14e8ccf2c4b6808304d88fbb69f51a6"
+  },
+  "specs/014-arsenal/spec.md": {
+    "previousSha256": "e3a8479d915274e084fe0556c817979f4cc42953a2c63e592a7ecae46697e5bb",
+    "currentSha256": "ba7344119c05c29c5f91f89d7f69cbfa21e5f12cccdfefe3d52a2d83e4360f77"
+  },
+  "src/costume-ui-v119.js": {
+    "previousSha256": "1b23f8539ff871c458c4e6c6214644e7f97e448153af89972417dcaf872b1eda",
+    "currentSha256": "6d1919c5fa7fb1d46b6e297ebe4f911f7924f4227714439021b8629927b0058e"
+  },
+  "src/game-production-runtime.js": {
+    "previousSha256": "1df09c7e94f021c90411f017ca86a6cfeb7b77b90dabde0db8a52980c6d2d195",
+    "currentSha256": "3881eaa5127ebe4c077fce65f053a07504a3dd09a10d1db6e53a4d45f8943aec"
+  },
+  "src/player-appearance-v126.js": {
+    "previousSha256": "2e1b7d0a148e674097b2a069316fe92ffea916161b863b4cde9f850d65f343b0",
+    "currentSha256": "642e80f2ab72e449f06c535b436942c483e9c20ad849748c399337b8ea4c7213"
+  },
+  "src/player-costume-outfits-v165.js": {
+    "previousSha256": "d49d9a4f94d89a0e1ca548acd5114e5086199c5f0cb5cfdb865cf329a548f4dc",
+    "currentSha256": "546077ef38199893fabe815eccbec960b109c3cdebe0cb30e6abe8a41930f445"
+  },
+  "src/player-costume-parts-v165.js": {
+    "previousSha256": "d5db36bdd4b79a4712d9c186e3126aa7081e6f857b91b52f0c032451a9246be8",
+    "currentSha256": "c1b902b45c3fce3401c23324eede911b58f5fb03f5d05b22599da2c88eac6251"
+  },
+  "src/player-locomotion-rig-v129.js": {
+    "previousSha256": "38116925dd81dae5867d2951c50d90153c80ac21551093ac3d5e5e054922a8c1",
+    "currentSha256": "bcf7ba7b70322c996d7a2f3c5a41db3729444af50a6571ebc1ecf1ed85f4e38d"
+  },
+  "src/player-modular-rig-v126.js": {
+    "previousSha256": "4c53873863c9234a12aa58659cf96b39552e0ebed5994f83651c396ef355dfaf",
+    "currentSha256": "b7f00c192523af09efba457c7a7d624de00123d420b0fcee5597bb43827e07ff"
+  },
+  "src/tactical-reload-v77.js": {
+    "previousSha256": "f792032340ea32b017d3ffcfa935a4cd7fd1ec5eab277902e6c873aa49bb6dc3",
+    "currentSha256": "ba508788454cf263c8d4098840d566c85db5b6b8b87b49b3ba47c9b3b967f9d9"
+  },
+  "src/weapon-arsenal-runtime-v188.js": {
+    "previousSha256": "f7656eceecf43ac88730dacbcdcf1995d50a9830a332d757535651c0241c4bc9",
+    "currentSha256": "65b287ba63c68e823a46a5702017215bf959266be60a2107861eb1c53cb7cb9e"
+  },
+  "sw.js": {
+    "previousSha256": "e260ece2eb3a65533ce336d9f4ea6478a0e6014f8924739727198ed7e6d13001",
+    "currentSha256": "0aa4d9749bcae8ab02f2165fd8f8a5d7f447d169f5338d28394c0f4c196c6638"
+  }
+});
+Object.values(BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203).forEach(Object.freeze);
+export function reviewedBiblesContinuationPass4Digest20261203(path, endpoint) {
+  return reviewedBiblesContinuationPass5Digest20261203(path,
+    advanceReceipt(path, endpoint, BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203,
+      'Broken third-pass-to-bibles-pass-4 source chain: '));
+}
+export function verifyBiblesContinuationPass4_20261203(readSource = readRepository) {
+  assert.ok(!Object.hasOwn(BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203, ownPath));
+  for (const [path, receipt] of Object.entries(BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203)) {
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    const previous = BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202[path]
+      || BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202[path]
+      || BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+    if (previous) assert.equal(receipt.previousSha256, previous.currentSha256,
+      'Pass 4 must preserve the exact published endpoint: ' + path);
+    assert.equal(sha(readSource(path)), reviewedBiblesContinuationPass4Digest20261203(path, receipt.previousSha256),
+      'Unreviewed bibles pass 4 source bytes: ' + path);
+  }
+  return { successors: Object.keys(BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203).length,
+    historicalEvidenceTransferred: false, approved1to1: 0 };
+}
+// END BIBLES CONTINUATION PASS 4 RECEIPTS 20261203
+
+// BEGIN BIBLES CONTINUATION PASS 5 RECEIPTS 20261203
+// Exact descendants of the published fourth pass. The four historical tables
+// remain immutable; this link transfers neither execution nor 1:1 approval.
+export const BIBLES_CONTINUATION_PASS5_BASELINE_20261203 = 'ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6';
+export const BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203 = Object.freeze({
+  ".github/workflows/full-release-v143.yml": {
+    "previousSha256": "16ef2b6b1b1b1c5268b278ccfc703cb7316b09fe2089a9820c5e3f96aa81982b",
+    "currentSha256": "1c0bf66495624bdbe6011d2f4d5a0966c84f3a3d9fa6134023986f6284eb3c37"
+  },
+  ".github/workflows/non-forge-regression-v163.yml": {
+    "previousSha256": "3db6cc53887a07224afacb2a0e15df9889d4bd09319d2cf3b2ff91767463e518",
+    "currentSha256": "932b9dec917a1cf6135bf9ea643a808e9f05cc12469957fe2ffd3b372698d871"
+  },
+  "dlc/covenant/index.html": {
+    "previousSha256": "2e9251acc715cc69153375a90aa1ffd3760366b28d9fc51fe0cd6993cc3c1fc3",
+    "currentSha256": "db27782ba41ff975e3ad9f68f010115071010aa37d8fb9ed65d59502a0cf551b"
+  },
+  "dlc/covenant/sprites-v011.json": {
+    "previousSha256": "ab18bf4b597d38b479c7af8eba3f71bae27e78a08d08f69b9fea2e6a6e980a2d",
+    "currentSha256": "4cc6e525434da906af77beaafda3cac3b74f6ffe06ae0e9ae765991024fda41b"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GALLERY.html": {
+    "previousSha256": "d17b6d4c73f64382bd71cf7ccb0d0d563bf36b2c9afd14fd2cdb1530360d0a40",
+    "currentSha256": "2b009e56cb845506959c5032b823234d100edbac8a88c974848be3da777b459a"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json": {
+    "previousSha256": "740aa2d13e36cb3f4a97a460daad23b2990277e96e2070f295cb7fc557c25251",
+    "currentSha256": "cad66927f749d859af740182505e1ce3c162f2e7ab15bb66c1d6e7b547daf15c"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/JOUER.html": {
+    "previousSha256": "4086a4065071f92d6ec3e8ba890cbf32414f7d6d194e8847b3617df13b404694",
+    "currentSha256": "042b14d08ba97c4c30c669f4706730c59df6087b2e10e3567e264dab1108dd2d"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/README.md": {
+    "previousSha256": "bf0c087b2202f1303089eaa49a82731ee3db5bd52bfdb6cf549955b82ee29a69",
+    "currentSha256": "2f9f4f7acf37051e2ce00c1cff6a6e51fcac8d06cacad6a5051df19e697487bb"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js": {
+    "previousSha256": "c5d458312c0a8005413caf93dc78397a1121a02d4c21db1ad476e6790346d28c",
+    "currentSha256": "0377e7763f831d97e3fcd29a8c11695ca65c8d21e4d7a925dd1d857c227efd4d"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html": {
+    "previousSha256": "88576ca6ab41b2ac427c171049374f987f25d701b1c6fffa25c5b7197c6e2e13",
+    "currentSha256": "6fe366b2b21f04b49a8642c935ba2ad10e950de45ec109d53b28fb19838d3158"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json": {
+    "previousSha256": "35d88ec53a5f655148966d81b3b7eb99708c975c92da3579f26a36e973f25253",
+    "currentSha256": "1c84d255c3e7278b2a2d9f6b875147c32f529e2ea88305a1d0e86dc352955aad"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.md": {
+    "previousSha256": "1f91d3ffdf331ad961360a8026d420d9b74b758a9cfc9958b3bc2a676d86fdce",
+    "currentSha256": "3ee9e3ffdcc1975801cf812a3f6606d19a4d00b6da106ad5b14d4405ba8a9a5e"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/README.md": {
+    "previousSha256": "a2e35ee14300f39ba6cfd5fd50fe5d1441bd28ec2408675f0e7abd84095f4d03",
+    "currentSha256": "30402c5e4af0e8038824db574a15e4591c3d8533969910567e0e0311098a7579"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/sprite-loader.js": {
+    "previousSha256": "86a0f2817f0df3ac9ea0146ebbb8255f533b2763ad2a173c75caa798c4cbd0f9",
+    "currentSha256": "bc94b20c0213bcd9892fe8b2c1f7e576cbfebdb6b61f9721b5f4f7197350e213"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/sprite-manifest.json": {
+    "previousSha256": "49eb73d84034cdbc543f3531a0ea65d64ce16b0f82f098e266afb7fe0b51c480",
+    "currentSha256": "98e18ae29755bacee0ccbcae059a878a6250958121132f3c8875284a3fafcdf5"
+  },
+  "docs/development/ARSENAL_COMPLETION_V188.md": {
+    "previousSha256": "5dfa7611653fb99c1bbccbe69acfc3e0fa5f1bcbe3044262237e64024652bb7d",
+    "currentSha256": "6b5b128e87242cdf83dd646417c6f120669be52a0b7edd2dd4a610e233b40259"
+  },
+  "docs/development/alien-earth-v12/BIBLE.md": {
+    "previousSha256": "e3b7c3c5d2d5449888baa36554937772b7fcf7cc0f63bc93936870f485acc42b",
+    "currentSha256": "3ecefe32b59bc8a1df795f5cf54eaed8aa034d6d79c307784e66c71b8d3d4a5c"
+  },
+  "docs/development/alien-earth-v12/CONTINUATION.md": {
+    "previousSha256": "8f802d6d6bda38390db535ef58d2e52d43b5734a3d0db4cd909c6c272a83c9c5",
+    "currentSha256": "eed9a11f382855f17d6ecf0cfdec919472ca4a5f2b2783d329c1bbf78a96cbf7"
+  },
+  "docs/development/alien-earth-v12/README.md": {
+    "previousSha256": "0448dee54811724f6a6d6df58716d2d4d54dd7dc07c13e7a5cbac6106143f6a8",
+    "currentSha256": "268f424f79ef4582978b51f3e960035b9776a249ab9aa1aa2b1c17799df7e5eb"
+  },
+  "docs/development/alien-earth-v12/generation-ledger.json": {
+    "previousSha256": "8f168a08ce572226a6f9564b3e1947fae48dfc5acb7ac142aaa853b6897890d0",
+    "currentSha256": "7c68cda2fed60156691ff10036e0612407503e31bed6d2bc9df5f185fc23a700"
+  },
+  "docs/development/alien-earth-v12/inventory.json": {
+    "previousSha256": "fda722d565a96383ed45c91056a7932318a9351842caf74013e51defc9419f82",
+    "currentSha256": "47d9a1ae31fba5bf7215c1f32dd6a9b49eeb8ec0ac9b189f7ef5f68eb085dc68"
+  },
+  "docs/development/alien-earth-v12/manifest.json": {
+    "previousSha256": "345b3fe496597b1ecab5c07efdd4d28c288373df1bd5aa19dbb6715c77d4b231",
+    "currentSha256": "1165790bf92f9cd1e810b86f7d4791456dc00b8e27aae838dbe2e5fb6fb44784"
+  },
+  "docs/development/alien-earth-v12/references.md": {
+    "previousSha256": "f23b46baf013138a6443c5490c644f9414d19828641077f8a8df4bee2cde0d7d",
+    "currentSha256": "a76231340ec9c418f3389ee2c1cac03d81e19ff711c8759c130737396c299ad5"
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "previousSha256": "534b211f714398afa678f9858354881e710d462a3509537fba4629b4cc22e3b0",
+    "currentSha256": "2f5613300fb7dc180dd943a728a42fad8ad5b5014b8f3f2a01fa2388c0e79ac5"
+  },
+  "modules/alien-earth/v12/src/alien-earth-raster-v12.js": {
+    "previousSha256": "da2f102e50ee9840fa8ca8d7a088e0dc5961d10bd5c9b0b683786c63f5a87694",
+    "currentSha256": "b21ccb02a4e42c8143acabd8f5f047411a6b5eaca9e5e58119a980b7c565303d"
+  },
+  "modules/alien-earth/v12/tests/raster-v12.test.mjs": {
+    "previousSha256": "341a949441baa03a0ab4da200927bd7db6ebf64ff6aaa0a259eb1b58d645aea7",
+    "currentSha256": "b2609f44372b9bc516b734bbde40f84b174b5dedcb4fca9b4f5f8a4ffb849a5d"
+  },
+  "modules/covenant/dlc/covenant/sprite-art-v011.js": {
+    "previousSha256": "bcb3fcb0808d09f375fb3640ee7b5e469247090fa25ade24cd308fe61a206a3b",
+    "currentSha256": "7a028abddad7972a8255a9b74f67d9b1065305349b4afbf0f094290ee5cd84d9"
+  },
+  "modules/covenant/dlc/covenant/sprite-registry-v011.js": {
+    "previousSha256": "0ad834a7473c1b0483cf69f620b8b989a83da5bb699c831bd36840113705b8b6",
+    "currentSha256": "d346fc0fc7974bd4ddb2529a4f4124181d13fede296e54c025cacd59d839b0f0"
+  },
+  "modules/covenant/qa/sprite-v011.test.cjs": {
+    "previousSha256": "59a0a92f43cc5b2ff1ab5ccd963b33d492bde278f3e997440bb42882f2b13140",
+    "currentSha256": "5e1ea452295e2f27327f2821bc5fff258ebc18c17d814f74508833365eeba916"
+  },
+  "package.json": {
+    "previousSha256": "876f9196b2e2ce5cc5b65d42c89d863edab55c21d0fc62b54c93d05f2365fa68",
+    "currentSha256": "70209df8d461d4f07dfafd298485fe06f1e46d4a640e9416e4e79c41202e97e7"
+  },
+  "scripts/build-asset-filter.mjs": {
+    "previousSha256": "3345bf4399fecc58f2281897c015437e60192584b064ceda2d0ef2de170b7d18",
+    "currentSha256": "18b984ef1e36b6d5904678d9d187c3e84861f81f35dd96dca8bfc5021000792f"
+  },
+  "scripts/build-covenant-bible-v019.py": {
+    "previousSha256": "e9abc35caee01751ad1dfefe3261b2c8e2f4c788be1c9a50b2246b27f18a7445",
+    "currentSha256": "d71cd05dd8ace2f65aba93e176880ead3ba32c96fa596e7f4a9b6425ef4fc2e2"
+  },
+  "scripts/build-covenant-v011.mjs": {
+    "previousSha256": "7749883b8ecb3c364d16a2e76800485c7e1183c8fc905dc5b27ff6e1040537c4",
+    "currentSha256": "d66294e0a7939d0735ce8a402e89e4115803790cec346a0e7fc9b3eba2c27c71"
+  },
+  "scripts/derive-aliens1986-raster-v116.mjs": {
+    "previousSha256": "d369058cceb928f307096ad390306a2140eae7a333b34a3cb2fdf6135b11e1ab",
+    "currentSha256": "c5c23501ef3dbf1d56eb6bc16cfe8fb439b2a72d6493765345d600b438b02d2e"
+  },
+  "scripts/public-alien-earth-dlc-admissions.mjs": {
+    "previousSha256": "0454ab150cb0b56570a5e3d9aaac4d0e10ba7ec029b75148ad6338a6c8cdfead",
+    "currentSha256": "fcc84397d5cfeb009096ad8c45e864fa85126a40f09c601a7579a3970fc81967"
+  },
+  "scripts/public-aliens1986-dlc-admissions.mjs": {
+    "previousSha256": "fa269f60e02c0d66c974d652ed5e6d63499d084f297e850812576cf15027eb85",
+    "currentSha256": "c88ed33d731a624afa5dc41ce896884034006121d97341a2faf6043bc0fdefc1"
+  },
+  "scripts/public-covenant-admissions-v011.mjs": {
+    "previousSha256": "c49869ee05de7bf47a18e7a4d63093d187577c4249cc34da53b3feccd81286f1",
+    "currentSha256": "92bee8ff1ce73ebb4c0f443543cf515cb693c64bce37eb241ade072b6cdcee6d"
+  },
+  "scripts/qa-aliens1986-defeats-v127.mjs": {
+    "previousSha256": "9e4234fc33c7266955dbe6e4ff4124e180b508b5909b6abe02018839b86440b9",
+    "currentSha256": "278721441a4011d4b2d19753cdb3acb981f473e0030a9fecbc859820830533b5"
+  },
+  "scripts/qa-aliens1986-states-v124.mjs": {
+    "previousSha256": "446c125b6a718af068ddb2eeaaabb8cd870357f328abf715c9cb0f0c9ade7cc5",
+    "currentSha256": "0ae86c3ffa79907d8e55c846ce6c07ad53ff379948ed2a818225fb7a350e29be"
+  },
+  "scripts/qa-covenant-v011.py": {
+    "previousSha256": "9621890e73a49d5d6648a2db39d646a508bb1bbf4eb3fc44b21877c686afe683",
+    "currentSha256": "d78f6c3fef4aa6843237949424472de695fbad3c28c661486326440c4789d2c3"
+  },
+  "scripts/qa-xeno-trials-v145.py": {
+    "previousSha256": "75fbe3ce97bc60e9622e7529aff834447237a55669aad21f5d697caaeb2af975",
+    "currentSha256": "7192353a58d3502b5dbe7de6b47fb6ee5547a5a0cb627b043b8cfb11012c003c"
+  },
+  "scripts/river-of-pain-manifest.json": {
+    "previousSha256": "705578c103f6652eb238285ee3d6a34c3a578ebdc3c9b0c3550b704950d703c1",
+    "currentSha256": "76233c42c8b1a6d443f166f1f7fc385749d52b36ca630977760930ab496f1722"
+  },
+  "scripts/sync-covenant-sprites-v011.py": {
+    "previousSha256": "753eb197fdf0181959b57e93b9a91cc9ba218f477a34210b0db869c40c037f37",
+    "currentSha256": "6454e23f2287c202d978bc608564c0abbb152c8cfc629d7a76221b9033da67d7"
+  },
+  "scripts/verify-aliens1986-dlc-integration.mjs": {
+    "previousSha256": "e05e89fed5afb2d22aff0c18993ba14b90d2bffb6443199fd1c26dd7a14822ab",
+    "currentSha256": "f756d6b38c30e3fe56372926c77fda1523e8473ff4ed529672c8c17b8e53b40f"
+  },
+  "scripts/verify-aliens1986-raster-defeats-v127.mjs": {
+    "previousSha256": "ed331689a8f70adacb546b1d96845f0d8ae0db17c54d9de83aa1577a8ed8b4ae",
+    "currentSha256": "311140e541bf767d1000578c1fb2936ef822fba39dc210b6d5611a5bd27b434d"
+  },
+  "scripts/verify-aliens1986-raster-presentation-v116.mjs": {
+    "previousSha256": "8c15322aaf489f3df56948696b38feaaea62f4581900d00eab0a879404e32429",
+    "currentSha256": "63551a37dd41b652d027d277a3981be7758473ca443f5f2212d20dbb043bdff4"
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "previousSha256": "3302d338b443ace77c4840b2ee5328173e217a13d5946f43c4dd31f34508e27c",
+    "currentSha256": "750f48b608868b32a1be0b07affa3f78ba39e1241316b077da471a50f43be63c"
+  },
+  "scripts/verify-bibles-continuation-pass4-20261203.mjs": {
+    "previousSha256": "cd16cbf436048fb350ffc0eec1a488a035bd0776286be596ab008c0b46d36a47",
+    "currentSha256": "9f335caff70f473a729adeae3e72f40029bdd0210a0bfa2c1d45593c02e01670"
+  },
+  "scripts/verify-costume-atlases-v165.mjs": {
+    "previousSha256": "95b1777cf2a78f3e325f2516a23615d3a8f5523193535064752eca7e5edecf54",
+    "currentSha256": "17f6f9b18388f81dbd2c3c0e47b48854bb84bff780e7edc66959182c1ba6723c"
+  },
+  "scripts/verify-covenant-integration-v011.mjs": {
+    "previousSha256": "e40df7f6d962a7708cd176e9b07b24b8a7b0e507e68e503b0911779ab075bde6",
+    "currentSha256": "acea60085251f5b82f008e4f49e4faa8a1343618823d8d7b3adfcab4b7ea1965"
+  },
+  "scripts/verify-native-qa-resources-v187.mjs": {
+    "previousSha256": "f973ff0874cf3342154645ca79c1ea791af37c317c74a2229fa2404346f123d2",
+    "currentSha256": "3d548693c1256d6768186d6f578fba9e8c2fac78211184dda9743b2216217aa9"
+  },
+  "scripts/verify-player-appearance-v126.mjs": {
+    "previousSha256": "85ac9aa975bcf6a285641998823a4cffbd535af7bc46e2dc7d584ea3d1f17ed4",
+    "currentSha256": "410407e73b69e24845e497dded5a4c6a49065837360ec8a33720e0590f3f0d2e"
+  },
+  "scripts/verify-player-body-alignment-v142.mjs": {
+    "previousSha256": "0bc81403b2379491285cd1cfa79a19d988275c08f70533f6d49adf7ce0fd68c9",
+    "currentSha256": "4867369d4114f457ed8502b438a535c32e75d917c7756038e5cd04411d2060a8"
+  },
+  "scripts/verify-player-climb-contacts-v139.mjs": {
+    "previousSha256": "63e8dd2f5ba1ab4d47a9d0e7f54c15b265db0b726dd093da8d7b03adc1671d0e",
+    "currentSha256": "4d7ce6a024972021098d4f86c528802d4d11d7e470148e873652aaebb8a46026"
+  },
+  "scripts/verify-player-modular-rig-v126.mjs": {
+    "previousSha256": "86d22071003311c7a0e73a81ab6047930adb9a9215398c292bc680faba948cde",
+    "currentSha256": "f9817c40c59d23a0181808bb4ec80de66640455bc6e5ad4dd07a42024495dbb5"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "4176d4a933a49584332728e511a831c138b0029dd390a3acf1111a4e961c69fa",
+    "currentSha256": "775ca632aa666fd806f335af14d5365882aaf65f1d4c41b98f20d375e7f6c563"
+  },
+  "scripts/verify-river-of-pain-integration.mjs": {
+    "previousSha256": "2b8056cbd62d34c46d66f94594129f04272de1ad2fc3c369dfab9215d45a2e0d",
+    "currentSha256": "9240c2830b4c31eaabffe94dabd3b235e99eaa2ac909ebef7743b33bd2c5e5d1"
+  },
+  "scripts/verify-river-of-pain-sprites-browser.py": {
+    "previousSha256": "dc4932a67cd2b4e72761fa3f3e04ac9fb25be6db49d3784a13a1378a1e523edb",
+    "currentSha256": "5525e5884232b239ee297a5896c3d008480f4ab683dae8fa8d79b56ceaa4f390"
+  },
+  "scripts/verify-river-of-pain-sprites.mjs": {
+    "previousSha256": "4bb01644cd66ef56757cf230a8b03fc69fe137bd8c69cffd9153426331f6adf5",
+    "currentSha256": "6a411c0388add455e94437ecbaabecc5ef3c4a6810a38fdbd07c4c95a69ae937"
+  },
+  "scripts/verify-xeno-arbiter-campaign-audit-v190.mjs": {
+    "previousSha256": "2a2d2f1801900a773c0c21925080380b29f9a74d95c2bb2f931e6284c09ef3f1",
+    "currentSha256": "4ab1b158c208237134cac29d3f1892edd9b94b8ff467f68bd8d1082edaf30589"
+  },
+  "scripts/verify-xeno-arbiter-protocols-audit-v191.mjs": {
+    "previousSha256": "780af992f2222106c0867c7c7f974a1e2d6695ddd053a16f622d6a971abee206",
+    "currentSha256": "d5175fef92c81e7908d22c4cdab675950ae53ee81e19cb14aa850d08c11d651d"
+  },
+  "scripts/verify-xeno-franchise-stages-audit-v192.mjs": {
+    "previousSha256": "b56aa0d9094f588afad6d52a5ee0f582f6e23ecbc2bf44551d3581871a98ba3e",
+    "currentSha256": "256f59386cc7e3639b137875a077e2f7863cc5d8aeab141bd294d52dfc2f7a10"
+  },
+  "src/costume-ui-v119.js": {
+    "previousSha256": "6d1919c5fa7fb1d46b6e297ebe4f911f7924f4227714439021b8629927b0058e",
+    "currentSha256": "12b3e7b34be29cdbfd84351445abe239113796bd7135af384fb22735c0ea983a"
+  },
+  "src/player-appearance-v126.js": {
+    "previousSha256": "642e80f2ab72e449f06c535b436942c483e9c20ad849748c399337b8ea4c7213",
+    "currentSha256": "4fffddf8e0f0370788fac0fa22ad632610b3344c24c5dcb8abb6ca3f2d4bfa72"
+  },
+  "src/player-costume-outfits-v165.js": {
+    "previousSha256": "546077ef38199893fabe815eccbec960b109c3cdebe0cb30e6abe8a41930f445",
+    "currentSha256": "fe5f2b7734442c4dc0f8e432723f71a68f6fc3929ec595733a0ddba2a75f925b"
+  },
+  "src/player-costume-parts-v165.js": {
+    "previousSha256": "c1b902b45c3fce3401c23324eede911b58f5fb03f5d05b22599da2c88eac6251",
+    "currentSha256": "968924ad1f5db8c149dcd10914fec5029a0cbd9c7029608057feaf53650de28c"
+  },
+  "src/player-modular-rig-v126.js": {
+    "previousSha256": "b7f00c192523af09efba457c7a7d624de00123d420b0fcee5597bb43827e07ff",
+    "currentSha256": "9e7c825991e6bdc501f7422b658f6c4c31e619f2efbabe5607690b8d4f4605c5"
+  },
+  "src/story-cinematics-v188.js": {
+    "previousSha256": "b87bc385e4b90059ae8b27851ed8ab6468118cbe9cb427f72b6ee34a5b60386d",
+    "currentSha256": "21f2e079b8a74b187f7f2b62771595e090de0654237c4022a29ed8767d5d6f55"
+  },
+  "src/voyage-cinematics-v188.js": {
+    "previousSha256": "df49634fd584c2ad1051c9f360d084f03c04b517ad520014bb20fc1aa7813e8d",
+    "currentSha256": "591eedcbedf870f47c7a7e37db6263b2a5f4ed32bf550d6b572a1c67d2a47693"
+  },
+  "sw.js": {
+    "previousSha256": "0aa4d9749bcae8ab02f2165fd8f8a5d7f447d169f5338d28394c0f4c196c6638",
+    "currentSha256": "006386dbb7030ddacc044cdbe79c141a645f51a1776a9da75035a030062b227b"
+  }
+});
+Object.values(BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203).forEach(Object.freeze);
+export function reviewedBiblesContinuationPass5Digest20261203(path, endpoint) {
+  return reviewedBiblesContinuationPass6Digest20261203(path,
+    advanceReceipt(path, endpoint, BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203,
+      'Broken fourth-pass-to-bibles-pass-5 source chain: '));
+}
+export function verifyBiblesContinuationPass5_20261203(readSource = readRepository) {
+  assert.ok(!Object.hasOwn(BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203, ownPath));
+  for (const [path, receipt] of Object.entries(BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203)) {
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    const previous = BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203[path]
+      || BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202[path]
+      || BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202[path]
+      || BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+    if (previous) assert.equal(receipt.previousSha256, previous.currentSha256,
+      'Pass 5 must preserve the exact published endpoint: ' + path);
+    assert.equal(sha(readSource(path)), reviewedBiblesContinuationPass5Digest20261203(path, receipt.previousSha256),
+      'Unreviewed bibles pass 5 source bytes: ' + path);
+  }
+  return { successors: Object.keys(BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203).length,
+    historicalEvidenceTransferred: false, approved1to1: 0 };
+}
+// END BIBLES CONTINUATION PASS 5 RECEIPTS 20261203
+
+// BEGIN BIBLES CONTINUATION PASS 6 RECEIPTS 20261203
+// Exact descendants of the published fifth pass. The five historical tables
+// remain immutable; this link transfers neither execution nor 1:1 approval.
+export const BIBLES_CONTINUATION_PASS6_BASELINE_20261203 = '73aab3334cdc56cc72138ec155cc91938c5981ef';
+export const BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203 = Object.freeze({
+  "dlc/covenant/index.html": {
+    "previousSha256": "db27782ba41ff975e3ad9f68f010115071010aa37d8fb9ed65d59502a0cf551b",
+    "currentSha256": "f381ea740633fe578ae7b5f3afddc71738c11fd1a7b64eced4353d642caa543f"
+  },
+  "dlc/covenant/sprites-v011.json": {
+    "previousSha256": "4cc6e525434da906af77beaafda3cac3b74f6ffe06ae0e9ae765991024fda41b",
+    "currentSha256": "82fdcc062e1f36738e71819108cc9e985f7d3bb9cac272d6f221d2e21e88de41"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GALLERY.html": {
+    "previousSha256": "2b009e56cb845506959c5032b823234d100edbac8a88c974848be3da777b459a",
+    "currentSha256": "3837e409dda388d9f8eebbe65d8b72185552379380ff2cd9dcff77cb5e76e09e"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json": {
+    "previousSha256": "cad66927f749d859af740182505e1ce3c162f2e7ab15bb66c1d6e7b547daf15c",
+    "currentSha256": "2c1c3cc6b3a9e3cc9d6dbc9f1f53f8f9e1fb6eb32dc509404ce19de31d984be9"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/JOUER.html": {
+    "previousSha256": "042b14d08ba97c4c30c669f4706730c59df6087b2e10e3567e264dab1108dd2d",
+    "currentSha256": "c87c79b13cd20349d5815360facc56686278690aa937334ac6d461798c7318b0"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/README.md": {
+    "previousSha256": "2f9f4f7acf37051e2ce00c1cff6a6e51fcac8d06cacad6a5051df19e697487bb",
+    "currentSha256": "64d3145cbe535b57691f9908ade20b1cfc598a7eba2190d17f2d39883d537333"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html": {
+    "previousSha256": "6fe366b2b21f04b49a8642c935ba2ad10e950de45ec109d53b28fb19838d3158",
+    "currentSha256": "1b9a5792cb64b2762633abca0c8f25654314b446c9080eac52943e7d9e79c3b1"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json": {
+    "previousSha256": "1c84d255c3e7278b2a2d9f6b875147c32f529e2ea88305a1d0e86dc352955aad",
+    "currentSha256": "1f90764dd5acd2244cc35dc4e7446f36e47466d1b64ad4910034833bdbdc86db"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.md": {
+    "previousSha256": "3ee9e3ffdcc1975801cf812a3f6606d19a4d00b6da106ad5b14d4405ba8a9a5e",
+    "currentSha256": "258a3bf7af49bbfe5969ec21ad59319f0b8b2a56c85db3da61a9b1d992dbcdf8"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/README.md": {
+    "previousSha256": "30402c5e4af0e8038824db574a15e4591c3d8533969910567e0e0311098a7579",
+    "currentSha256": "22ea86d386998632a5145cd1f7bbfcc32cc85dc29ab3b2f680178cf286d38530"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/sprite-loader.js": {
+    "previousSha256": "bc94b20c0213bcd9892fe8b2c1f7e576cbfebdb6b61f9721b5f4f7197350e213",
+    "currentSha256": "9cbbea12cdc8f8d1ec1d60a1ff57df7d9fadf9dfb8da2e01741a3a26832db295"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/sprite-manifest.json": {
+    "previousSha256": "98e18ae29755bacee0ccbcae059a878a6250958121132f3c8875284a3fafcdf5",
+    "currentSha256": "24a7343e03d6b1dfbff5d70fa2d4a45f007a2aba06c0dc3201a1e056ee86f687"
+  },
+  "docs/development/ARSENAL_COMPLETION_V188.md": {
+    "previousSha256": "6b5b128e87242cdf83dd646417c6f120669be52a0b7edd2dd4a610e233b40259",
+    "currentSha256": "db0fb17c54a8e71882f947af809c8f311bb2b0cfe7ddbba41f331ec296144278"
+  },
+  "docs/development/alien-earth-v12/BIBLE.md": {
+    "previousSha256": "3ecefe32b59bc8a1df795f5cf54eaed8aa034d6d79c307784e66c71b8d3d4a5c",
+    "currentSha256": "2f7cbf6d8cc3f05b2c8d91d5fe8c616b0a005521abf7d7068247f38cd5ba6194"
+  },
+  "docs/development/alien-earth-v12/CONTINUATION.md": {
+    "previousSha256": "eed9a11f382855f17d6ecf0cfdec919472ca4a5f2b2783d329c1bbf78a96cbf7",
+    "currentSha256": "07529fbb2071e038e68f9fef9797cdad15ae587bb6eb6f6adfe409425bb61587"
+  },
+  "docs/development/alien-earth-v12/README.md": {
+    "previousSha256": "268f424f79ef4582978b51f3e960035b9776a249ab9aa1aa2b1c17799df7e5eb",
+    "currentSha256": "1e539998a70f91eb846cd6dd7fa02bc5cb9644169812aa864467371e19a747f8"
+  },
+  "docs/development/alien-earth-v12/generation-ledger.json": {
+    "previousSha256": "7c68cda2fed60156691ff10036e0612407503e31bed6d2bc9df5f185fc23a700",
+    "currentSha256": "00838afe95cf255d05b1666958ba6d504c30faf9eb5cd0bb154996b91d155cfa"
+  },
+  "docs/development/alien-earth-v12/inventory.json": {
+    "previousSha256": "47d9a1ae31fba5bf7215c1f32dd6a9b49eeb8ec0ac9b189f7ef5f68eb085dc68",
+    "currentSha256": "a726a479ed9c1be782b549b8403b258f627751a175178e3e5fb27d10a9e63604"
+  },
+  "docs/development/alien-earth-v12/manifest.json": {
+    "previousSha256": "1165790bf92f9cd1e810b86f7d4791456dc00b8e27aae838dbe2e5fb6fb44784",
+    "currentSha256": "b9ce507ff0f02cb9d9312abea87eff8b51a0065eef8a47d5e1b6b9cce4ed09c2"
+  },
+  "docs/development/alien-earth-v12/references.md": {
+    "previousSha256": "a76231340ec9c418f3389ee2c1cac03d81e19ff711c8759c130737396c299ad5",
+    "currentSha256": "13916723e2db060ae4df8661e2fa4af9bf6ff4c03f7711d208095d45e00de73f"
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "previousSha256": "2f5613300fb7dc180dd943a728a42fad8ad5b5014b8f3f2a01fa2388c0e79ac5",
+    "currentSha256": "f58e347d49d06229ae91ae3deec491492c2f044a0b2847d7806e7b53dfa6ea02"
+  },
+  "modules/alien-earth/v12/src/alien-earth-raster-v12.js": {
+    "previousSha256": "b21ccb02a4e42c8143acabd8f5f047411a6b5eaca9e5e58119a980b7c565303d",
+    "currentSha256": "a4a020edba39717dfaeaa49ae7b30c4184105b4b321eb6364ebd5fed73d16760"
+  },
+  "modules/alien-earth/v12/tests/raster-v12.test.mjs": {
+    "previousSha256": "b2609f44372b9bc516b734bbde40f84b174b5dedcb4fca9b4f5f8a4ffb849a5d",
+    "currentSha256": "f10008c1a3bb221552b0358e7575a679f430b069f0c971988a245a2de5f76ca8"
+  },
+  "modules/covenant/dlc/covenant/sprite-art-v011.js": {
+    "previousSha256": "7a028abddad7972a8255a9b74f67d9b1065305349b4afbf0f094290ee5cd84d9",
+    "currentSha256": "cde4a571b40043ab33620d9b146496111b9d46ce71a7de8da4ff8798c49cd8b0"
+  },
+  "modules/covenant/dlc/covenant/sprite-registry-v011.js": {
+    "previousSha256": "d346fc0fc7974bd4ddb2529a4f4124181d13fede296e54c025cacd59d839b0f0",
+    "currentSha256": "209a2cbc87a5dcc5c0fc3459c7a800b67c34e2e71bfbcb83488b2bb8d1a7be59"
+  },
+  "modules/covenant/qa/sprite-v011.test.cjs": {
+    "previousSha256": "5e1ea452295e2f27327f2821bc5fff258ebc18c17d814f74508833365eeba916",
+    "currentSha256": "a6360f2c6d24cd813d77e9baf083e6d054f2c9f4d283312704d8e9a54c3e555b"
+  },
+  "package.json": {
+    "previousSha256": "70209df8d461d4f07dfafd298485fe06f1e46d4a640e9416e4e79c41202e97e7",
+    "currentSha256": "a43492e5a6eaaa8bca771411b653646d055beb368df2a0b9d9db4ef7f825a31a"
+  },
+  "scripts/build-asset-filter.mjs": {
+    "previousSha256": "18b984ef1e36b6d5904678d9d187c3e84861f81f35dd96dca8bfc5021000792f",
+    "currentSha256": "fe681e7cfbc82271b8e60879e54e050b2164f9c2cbb7251f78460c1f201bb77b"
+  },
+  "scripts/build-covenant-bible-v019.py": {
+    "previousSha256": "d71cd05dd8ace2f65aba93e176880ead3ba32c96fa596e7f4a9b6425ef4fc2e2",
+    "currentSha256": "9fc61260d1ac0d989187d2aac2c08ebeb4fd77678e117fed5f4770eba58f6e0a"
+  },
+  "scripts/build-covenant-v011.mjs": {
+    "previousSha256": "d66294e0a7939d0735ce8a402e89e4115803790cec346a0e7fc9b3eba2c27c71",
+    "currentSha256": "d5c24b1582b427f2fa8f80a050838affa08eb5d182211419e071f2a3c57e86c9"
+  },
+  "scripts/derive-aliens1986-raster-v116.mjs": {
+    "previousSha256": "c5c23501ef3dbf1d56eb6bc16cfe8fb439b2a72d6493765345d600b438b02d2e",
+    "currentSha256": "176a1aa57ffd7c42eb785afa9ba5f71439704fa2242a806b0c589bdf0bf7cd4d"
+  },
+  "scripts/public-alien-earth-dlc-admissions.mjs": {
+    "previousSha256": "fcc84397d5cfeb009096ad8c45e864fa85126a40f09c601a7579a3970fc81967",
+    "currentSha256": "f60e8c00cf948be74215b6457fce352218704f4296f63768695c6fa4356cdde4"
+  },
+  "scripts/public-aliens1986-dlc-admissions.mjs": {
+    "previousSha256": "c88ed33d731a624afa5dc41ce896884034006121d97341a2faf6043bc0fdefc1",
+    "currentSha256": "b289a7dc0a48c332ca76fac1afd52b3573d7e98e06f1d89faf252f00d381d969"
+  },
+  "scripts/public-covenant-admissions-v011.mjs": {
+    "previousSha256": "92bee8ff1ce73ebb4c0f443543cf515cb693c64bce37eb241ade072b6cdcee6d",
+    "currentSha256": "bf2aea6bbccfd5a05867a4298e453d488eb239ba994a5232aa8519fa1bb3b5ef"
+  },
+  "scripts/qa-aliens1986-field-equipment-v128.mjs": {
+    "previousSha256": "508020a9490cbac944cf64089c6dc2f7016a7cf65f30873da36c754580d8d246",
+    "currentSha256": "8a7c63fd60a06e1af56e089dd0ef1314075acceb20d4a96dab743ddd39ce7afa"
+  },
+  "scripts/qa-covenant-v011.py": {
+    "previousSha256": "d78f6c3fef4aa6843237949424472de695fbad3c28c661486326440c4789d2c3",
+    "currentSha256": "cdda27fba0452310fcfcbff77da33c186e687a3e3ccade5bcc0cb174f08eba82"
+  },
+  "scripts/qa-dlc-avp-2004.mjs": {
+    "previousSha256": "763fb2f3736784fa8fc32457c0edd32be0a7201d8b4ad0a5d50d31908b392785",
+    "currentSha256": "901213b97600b6b202354db8a2a65c17bd4ea9ee3724bceb2ed74df275beb316"
+  },
+  "scripts/qa-player-browser-v124.mjs": {
+    "previousSha256": "8f2bcf5944a269d966d1090c2d76e249b046289d0833832ecd1775517840d3d6",
+    "currentSha256": "7af2d0b37cd51a83d05782ab9d9c071826dd880720e3d5519c61eacde7969338"
+  },
+  "scripts/river-of-pain-manifest.json": {
+    "previousSha256": "76233c42c8b1a6d443f166f1f7fc385749d52b36ca630977760930ab496f1722",
+    "currentSha256": "44821e63938f5a659b8fa757af667ad1235cfc57bc6ec58b630b9e56b218398c"
+  },
+  "scripts/sync-covenant-sprites-v011.py": {
+    "previousSha256": "6454e23f2287c202d978bc608564c0abbb152c8cfc629d7a76221b9033da67d7",
+    "currentSha256": "36e5f9fe61842fa93fcd7e5e695fdce02f9a23392e7b61f6e75e41d54b1fd042"
+  },
+  "scripts/verify-aliens1986-dlc-integration.mjs": {
+    "previousSha256": "f756d6b38c30e3fe56372926c77fda1523e8473ff4ed529672c8c17b8e53b40f",
+    "currentSha256": "ed7ec07eb8fdf3d0f883cc2f47d4efa215b3cf6fe4d08ecf03e898c43c9133e3"
+  },
+  "scripts/verify-aliens1986-field-equipment-v128.mjs": {
+    "previousSha256": "1b16871015081fe4f1aaf004df05fe1ee5143195362aa5d1fd73ccc205fb20c4",
+    "currentSha256": "a390fdc84ae69992c4231190069771fad01ee73d6cede33100292957c32a7d81"
+  },
+  "scripts/verify-aliens1986-raster-presentation-v116.mjs": {
+    "previousSha256": "63551a37dd41b652d027d277a3981be7758473ca443f5f2212d20dbb043bdff4",
+    "currentSha256": "3a96d4fef28df334e6681126b5d5161002e6a1a29a98ac871533478015feefed"
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "previousSha256": "750f48b608868b32a1be0b07affa3f78ba39e1241316b077da471a50f43be63c",
+    "currentSha256": "bee6c213b80091cdbf03bc8e38a9cfbf3cd7f175db08256b6c042a718c1e5ae3"
+  },
+  "scripts/verify-bibles-continuation-pass5-20261203.mjs": {
+    "previousSha256": "dae1ed3ed7b13fc7fc8193b80d0dc9fe0d91ac8f0093bb8fa222d9d33936c78c",
+    "currentSha256": "9fa97376b2dd1563a4be9d66de493263f56177d3c1b7fe88664233d6871f3211"
+  },
+  "scripts/verify-costume-atlases-v165.mjs": {
+    "previousSha256": "17f6f9b18388f81dbd2c3c0e47b48854bb84bff780e7edc66959182c1ba6723c",
+    "currentSha256": "dd741b0e3ca0836390a3d81a92a655b69e45a248d74db3bc1fc2640e32c4a745"
+  },
+  "scripts/verify-covenant-integration-v011.mjs": {
+    "previousSha256": "acea60085251f5b82f008e4f49e4faa8a1343618823d8d7b3adfcab4b7ea1965",
+    "currentSha256": "96cc6b99e179665fd3f39de19fd62c30092870c124a40da3d9282ea1a56ae9a2"
+  },
+  "scripts/verify-player-appearance-v126.mjs": {
+    "previousSha256": "410407e73b69e24845e497dded5a4c6a49065837360ec8a33720e0590f3f0d2e",
+    "currentSha256": "4efdba2824f1094ab4a91383418e3ab3572b672bd147b6918d977e9b5cf58f83"
+  },
+  "scripts/verify-player-body-alignment-v142.mjs": {
+    "previousSha256": "4867369d4114f457ed8502b438a535c32e75d917c7756038e5cd04411d2060a8",
+    "currentSha256": "1dbc4670ef796f216bd3bcdc9c9070c25193d30b85273d9a076ddeb63bf808a2"
+  },
+  "scripts/verify-player-climb-contacts-v139.mjs": {
+    "previousSha256": "4d7ce6a024972021098d4f86c528802d4d11d7e470148e873652aaebb8a46026",
+    "currentSha256": "8582f3268d48516310455d9c0385a5a2acbbdee32237ca6e5349de86a47e6d1f"
+  },
+  "scripts/verify-player-modular-rig-v126.mjs": {
+    "previousSha256": "f9817c40c59d23a0181808bb4ec80de66640455bc6e5ad4dd07a42024495dbb5",
+    "currentSha256": "10bc758b5a5297119c2de56d4e789b367d3937b32a1f96f9d7567ddcdc219711"
+  },
+  "scripts/verify-player-qa-observation-v150.mjs": {
+    "previousSha256": "206b45ab03c63392be1fe32d7fd566677b674d37246b7d9fb8741375a483320c",
+    "currentSha256": "08e477e77765298df8be5f37edf226d66a0b824442c948dadac5b62462f3c3f1"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "775ca632aa666fd806f335af14d5365882aaf65f1d4c41b98f20d375e7f6c563",
+    "currentSha256": "108c2d3e2b61a775e30b7f486d360c4bd4d1222f07e00791be470264b04dc038"
+  },
+  "scripts/verify-river-of-pain-integration.mjs": {
+    "previousSha256": "9240c2830b4c31eaabffe94dabd3b235e99eaa2ac909ebef7743b33bd2c5e5d1",
+    "currentSha256": "df579661e11b2155961284b52e69041e3d1f017d72ae5fe6ba081699f2358b4b"
+  },
+  "scripts/verify-river-of-pain-sprites-browser.py": {
+    "previousSha256": "5525e5884232b239ee297a5896c3d008480f4ab683dae8fa8d79b56ceaa4f390",
+    "currentSha256": "fb6878f3c0c91e5cc99adf2e0a27bc9efb92fa59dcdf90a312962903bdb8bd46"
+  },
+  "scripts/verify-river-of-pain-sprites.mjs": {
+    "previousSha256": "6a411c0388add455e94437ecbaabecc5ef3c4a6810a38fdbd07c4c95a69ae937",
+    "currentSha256": "7bb78594edc6306a7f9fd6e75a79734afbfd9abdd134717f08d7aff18cdf7ad1"
+  },
+  "scripts/verify-voyage-art-v190.mjs": {
+    "previousSha256": "5e0d477ec9b78d6a1daa584bcf7687824e15e973a2d90538bfd44bb9ced33f80",
+    "currentSha256": "5daddb9edc5c24939a3e6e8edf64ae45352a5488bb4ecc3eac2f6cb55d90b1f7"
+  },
+  "src/costume-ui-v119.js": {
+    "previousSha256": "12b3e7b34be29cdbfd84351445abe239113796bd7135af384fb22735c0ea983a",
+    "currentSha256": "f4b2b77d35fe5a247fe29f4234039f58cad0dab9826e1c6eb7600bf3d0690d24"
+  },
+  "src/player-appearance-v126.js": {
+    "previousSha256": "4fffddf8e0f0370788fac0fa22ad632610b3344c24c5dcb8abb6ca3f2d4bfa72",
+    "currentSha256": "ff5dd076341b566d213a267af2c71bf8e75ea7265463a7e2d0554c92e7a14332"
+  },
+  "src/player-costume-outfits-v165.js": {
+    "previousSha256": "fe5f2b7734442c4dc0f8e432723f71a68f6fc3929ec595733a0ddba2a75f925b",
+    "currentSha256": "5f78d9b7615804eb6355ee6add7a86f037dfa96febff06df7c0e5720386d0947"
+  },
+  "src/player-costume-parts-v165.js": {
+    "previousSha256": "968924ad1f5db8c149dcd10914fec5029a0cbd9c7029608057feaf53650de28c",
+    "currentSha256": "7e8877981e12a590cfb15440d43ed4e7c4bcafb97dd96359e2bfc16884fb17ec"
+  },
+  "src/player-modular-rig-v126.js": {
+    "previousSha256": "9e7c825991e6bdc501f7422b658f6c4c31e619f2efbabe5607690b8d4f4605c5",
+    "currentSha256": "b4a7df2b6bcb8f81010faea3db2e9cfc3e779deae3aeffe8a6be5ea5978b7a5f"
+  },
+  "src/voyage-art-v190.js": {
+    "previousSha256": "d8109e58d8c1a383b1f43d797812a27d9fa7b83b6dd764ceebb1242da9f08eba",
+    "currentSha256": "a7668829f6a984fc0a69bdc7c67613e87b9f83ea4fd6d33551499f7348c5850b"
+  },
+  "src/voyage-cinematics-v188.js": {
+    "previousSha256": "591eedcbedf870f47c7a7e37db6263b2a5f4ed32bf550d6b572a1c67d2a47693",
+    "currentSha256": "6dabde82e117d01152befe00314c27e3b4d0f4901d70986bff0dc3ba987e115c"
+  },
+  "sw.js": {
+    "previousSha256": "006386dbb7030ddacc044cdbe79c141a645f51a1776a9da75035a030062b227b",
+    "currentSha256": "77d85f5523e8be6ac802b2f18499b07e257d175ae8347c73822cde5c68593c86"
+  }
+});
+Object.values(BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203).forEach(Object.freeze);
+export function reviewedBiblesContinuationPass6Digest20261203(path, endpoint) {
+  return reviewedBiblesContinuationPass7Digest20261203(path,
+    advanceReceipt(path, endpoint, BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203,
+      'Broken fifth-pass-to-bibles-pass-6 source chain: '));
+}
+export function verifyBiblesContinuationPass6_20261203(readSource = readRepository) {
+  assert.ok(!Object.hasOwn(BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203, ownPath));
+  for (const [path, receipt] of Object.entries(BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203)) {
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    const previous = BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203[path]
+      || BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203[path]
+      || BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202[path]
+      || BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202[path]
+      || BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+    if (previous) assert.equal(receipt.previousSha256, previous.currentSha256,
+      'Pass 6 must preserve the exact published endpoint: ' + path);
+    assert.equal(sha(readSource(path)), reviewedBiblesContinuationPass6Digest20261203(path, receipt.previousSha256),
+      'Unreviewed bibles pass 6 source bytes: ' + path);
+  }
+  return { successors: Object.keys(BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203).length,
+    historicalEvidenceTransferred: false, approved1to1: 0 };
+}
+// END BIBLES CONTINUATION PASS 6 RECEIPTS 20261203
+
+// BEGIN BIBLES CONTINUATION PASS 7 RECEIPTS 20261203
+// Exact descendants of the published sixth pass. The six historical tables
+// remain immutable; this link transfers neither execution nor 1:1 approval.
+export const BIBLES_CONTINUATION_PASS7_BASELINE_20261203 = 'a2066f8015412aee1cf33b98c02e26e300399d1c';
+export const BIBLES_CONTINUATION_PASS7_SUCCESSORS_20261203 = Object.freeze({
+  "dlc/covenant/index.html": {
+    "previousSha256": "f381ea740633fe578ae7b5f3afddc71738c11fd1a7b64eced4353d642caa543f",
+    "currentSha256": "dcaa4e30fb2ec52e6320d3fbd6a715443dc0196349d7937780b22d3d4c0d9273"
+  },
+  "dlc/covenant/sprites-v011.json": {
+    "previousSha256": "82fdcc062e1f36738e71819108cc9e985f7d3bb9cac272d6f221d2e21e88de41",
+    "currentSha256": "e06d710e4fce1853ca61c14b8f6d495adb9d9df2a0de398211a62da56f76a99d"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GALLERY.html": {
+    "previousSha256": "3837e409dda388d9f8eebbe65d8b72185552379380ff2cd9dcff77cb5e76e09e",
+    "currentSha256": "1b66f93b812a38473d82be2555645b2ec99a18a38dc5b723fe60c8da7ce42de9"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json": {
+    "previousSha256": "2c1c3cc6b3a9e3cc9d6dbc9f1f53f8f9e1fb6eb32dc509404ce19de31d984be9",
+    "currentSha256": "06683a82cbfd031c5b4d80ac191153a9922ef84f4abafb5e1b73cdb60a9ff4db"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/JOUER.html": {
+    "previousSha256": "c87c79b13cd20349d5815360facc56686278690aa937334ac6d461798c7318b0",
+    "currentSha256": "1b522424fb362b4b6a1de002b4ce3d444f2ceddb663cdbcbe4f6baf637f7dcdd"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/README.md": {
+    "previousSha256": "64d3145cbe535b57691f9908ade20b1cfc598a7eba2190d17f2d39883d537333",
+    "currentSha256": "b32dbea98117d206dcd27ec08a52931a36a05c02498c7ab41a14b992abac9396"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js": {
+    "previousSha256": "0377e7763f831d97e3fcd29a8c11695ca65c8d21e4d7a925dd1d857c227efd4d",
+    "currentSha256": "e7b298701aa38f562de1883dddd756b86c0bc296cc657c0ee68682d8b8caa0d9"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html": {
+    "previousSha256": "1b9a5792cb64b2762633abca0c8f25654314b446c9080eac52943e7d9e79c3b1",
+    "currentSha256": "c26168ee2c48c56fc04eeb2c3f33530d4e06e9f193a3f5194bda0f8063eb8d89"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json": {
+    "previousSha256": "1f90764dd5acd2244cc35dc4e7446f36e47466d1b64ad4910034833bdbdc86db",
+    "currentSha256": "ec2b748cdbf13e3fbee8538c181bdb414ab13ce208158fba946c99f7b324ff14"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.md": {
+    "previousSha256": "258a3bf7af49bbfe5969ec21ad59319f0b8b2a56c85db3da61a9b1d992dbcdf8",
+    "currentSha256": "894a846e769d0b71e41b96bc8165bba899b305a94ea405a986cb15d1bc786ded"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/sprite-loader.js": {
+    "previousSha256": "9cbbea12cdc8f8d1ec1d60a1ff57df7d9fadf9dfb8da2e01741a3a26832db295",
+    "currentSha256": "e556463eb8912c3c8a065250c94d9d81583945e9837a82c194244ea50c94c6f6"
+  },
+  "dlc/fleuve-de-la-douleur/visual-v1/sprite-manifest.json": {
+    "previousSha256": "24a7343e03d6b1dfbff5d70fa2d4a45f007a2aba06c0dc3201a1e056ee86f687",
+    "currentSha256": "232e26ca7e4d7449f399b83c43f19f9607371c572857c45dfe2da74e75a6b3b8"
+  },
+  "docs/development/ARSENAL_COMPLETION_V188.md": {
+    "previousSha256": "db0fb17c54a8e71882f947af809c8f311bb2b0cfe7ddbba41f331ec296144278",
+    "currentSha256": "b101ac8b07a6447eab1d4949047a9cd44ed87dd383d6f46af01e1f22f624eee5"
+  },
+  "docs/development/RIVER_OF_PAIN_SPRITE_INVENTORY.md": {
+    "previousSha256": "e17fb3ea9b2a51b44524cd00edd213a99249a4284336aaa90cec3e1e5fbe2169",
+    "currentSha256": "f2e737b806958707e19761036a334e04cf49a3e42f95be9d47959d34e3c914e5"
+  },
+  "docs/development/RIVER_OF_PAIN_SPRITE_QA.md": {
+    "previousSha256": "83191dcf960ddfd43d66030f9860c8dd0269bdb3c1d831a324ad5d6691e491ba",
+    "currentSha256": "e62d956282b188d19b532b492e9f81e7f77dd7d602e838ab55f09f3ebea01773"
+  },
+  "docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md": {
+    "previousSha256": "b2390dc69e1817bb7d5a8c536f359b0dd63df5f439579b2bbfc39759a9e249db",
+    "currentSha256": "d7aff668e9c90fef3faa96a8f7edef60b50d0df2c836d060dc76a577eae5c0f6"
+  },
+  "docs/development/alien-earth-v12/BIBLE.md": {
+    "previousSha256": "2f7cbf6d8cc3f05b2c8d91d5fe8c616b0a005521abf7d7068247f38cd5ba6194",
+    "currentSha256": "e46d021d9f7b8b244a53b12ac647561d2d0add36cd50ae11469d21c6eda014d6"
+  },
+  "docs/development/alien-earth-v12/CONTINUATION.md": {
+    "previousSha256": "07529fbb2071e038e68f9fef9797cdad15ae587bb6eb6f6adfe409425bb61587",
+    "currentSha256": "b6bca218a7743e7f73cf3b9301dd93ac6c93adef9ef107d2b6f5f0686796c422"
+  },
+  "docs/development/alien-earth-v12/README.md": {
+    "previousSha256": "1e539998a70f91eb846cd6dd7fa02bc5cb9644169812aa864467371e19a747f8",
+    "currentSha256": "4e12f1977e1a74aa9c4f6b58f470cd9c743c6ae541294f80838f4e2bce4fedc7"
+  },
+  "docs/development/alien-earth-v12/generation-ledger.json": {
+    "previousSha256": "00838afe95cf255d05b1666958ba6d504c30faf9eb5cd0bb154996b91d155cfa",
+    "currentSha256": "4ba8857f9d4660d73e7cb42a56e3ca14fccb9449c2dd7e7367646c58829b31c9"
+  },
+  "docs/development/alien-earth-v12/inventory.json": {
+    "previousSha256": "a726a479ed9c1be782b549b8403b258f627751a175178e3e5fb27d10a9e63604",
+    "currentSha256": "687639c6e5da57b73ece128cbe9d3b20fe3af2be49819fd89b249649911e3881"
+  },
+  "docs/development/alien-earth-v12/manifest.json": {
+    "previousSha256": "b9ce507ff0f02cb9d9312abea87eff8b51a0065eef8a47d5e1b6b9cce4ed09c2",
+    "currentSha256": "142754b07783db17d3f2f1cffea5e2eda2e9d304d4ee2f8bab38ca6ed9287204"
+  },
+  "docs/development/alien-earth-v12/references.md": {
+    "previousSha256": "13916723e2db060ae4df8661e2fa4af9bf6ff4c03f7711d208095d45e00de73f",
+    "currentSha256": "97bb303a9bc2341d7c9e75697f24d87b0e18603ab298a1e45f4111289135ef1a"
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "previousSha256": "f58e347d49d06229ae91ae3deec491492c2f044a0b2847d7806e7b53dfa6ea02",
+    "currentSha256": "089b9857714c0354606cc01f2d777be7aaea7a09807b707aad0be45a0cfcb564"
+  },
+  "modules/alien-earth/v12/src/alien-earth-raster-v12.js": {
+    "previousSha256": "a4a020edba39717dfaeaa49ae7b30c4184105b4b321eb6364ebd5fed73d16760",
+    "currentSha256": "a297b75c75c3fcca584733396937a043c5f619da638d10525ef3bfd454928577"
+  },
+  "modules/alien-earth/v12/src/alien-earth-renderer.js": {
+    "previousSha256": "f2029338bdf2c30f4c8acab6ab93d533f4f0a18441117af285d5934cc14a1f44",
+    "currentSha256": "90f5dd8979418c48f23a5cb5519aa7ad2eaecde6d6c3352c9e8b465561b26900"
+  },
+  "modules/alien-earth/v12/tests/raster-v12.test.mjs": {
+    "previousSha256": "f10008c1a3bb221552b0358e7575a679f430b069f0c971988a245a2de5f76ca8",
+    "currentSha256": "f80bdbe44f30ef978ab4880a0022d266c990f1ed18fcd70b12f0e0bf84d6d103"
+  },
+  "modules/covenant/dlc/covenant/sprite-art-v011.js": {
+    "previousSha256": "cde4a571b40043ab33620d9b146496111b9d46ce71a7de8da4ff8798c49cd8b0",
+    "currentSha256": "a3f3b261cdf27efb2d56bb43a073ceed6fc87233a329bef8d12dd61afabe0ed7"
+  },
+  "modules/covenant/dlc/covenant/sprite-registry-v011.js": {
+    "previousSha256": "209a2cbc87a5dcc5c0fc3459c7a800b67c34e2e71bfbcb83488b2bb8d1a7be59",
+    "currentSha256": "99ad1bde60918b46782ce2017f5c561fd71edbd08493fd0c83f7e53f692c453c"
+  },
+  "modules/covenant/qa/sprite-v011.test.cjs": {
+    "previousSha256": "a6360f2c6d24cd813d77e9baf083e6d054f2c9f4d283312704d8e9a54c3e555b",
+    "currentSha256": "e1e1b111624e4e6d189e81f540c920e9632c1116f459fce843b6d2fdf60d2d8a"
+  },
+  "package.json": {
+    "previousSha256": "a43492e5a6eaaa8bca771411b653646d055beb368df2a0b9d9db4ef7f825a31a",
+    "currentSha256": "6bbc4e0c98cf1d821d6e7dbae0d21b634413463ea3e33092d0537a6d0ae79357"
+  },
+  "scripts/build-asset-filter.mjs": {
+    "previousSha256": "fe681e7cfbc82271b8e60879e54e050b2164f9c2cbb7251f78460c1f201bb77b",
+    "currentSha256": "33436514c5136cd03279a5df712010a56f3a3f1b7445d93686988da85f0dbc5d"
+  },
+  "scripts/build-covenant-bible-v019.py": {
+    "previousSha256": "9fc61260d1ac0d989187d2aac2c08ebeb4fd77678e117fed5f4770eba58f6e0a",
+    "currentSha256": "de4b3a05b5c582c11f5fdba929fe3f4d9cd355c5f4494096bb8d14f7f6d9bc87"
+  },
+  "scripts/build-covenant-v011.mjs": {
+    "previousSha256": "d5c24b1582b427f2fa8f80a050838affa08eb5d182211419e071f2a3c57e86c9",
+    "currentSha256": "a8d4b6c70636b5e15ce51a2f462bf848ec2422e43c553bbd5fbab2a3fbe6cd58"
+  },
+  "scripts/derive-aliens1986-raster-v116.mjs": {
+    "previousSha256": "176a1aa57ffd7c42eb785afa9ba5f71439704fa2242a806b0c589bdf0bf7cd4d",
+    "currentSha256": "8db56d08dbb861be42de750499998df4908773aea2c6bc5027e31060bdfce1b1"
+  },
+  "scripts/public-alien-earth-dlc-admissions.mjs": {
+    "previousSha256": "f60e8c00cf948be74215b6457fce352218704f4296f63768695c6fa4356cdde4",
+    "currentSha256": "46104ee99825380a806ec0c2c3f42175827755ed76ad15abb45917a11fcfb967"
+  },
+  "scripts/public-aliens1986-dlc-admissions.mjs": {
+    "previousSha256": "b289a7dc0a48c332ca76fac1afd52b3573d7e98e06f1d89faf252f00d381d969",
+    "currentSha256": "e0c54c4f2265f92fb5523cdd57651cfe9d02240005333724ecad51a517b21ed4"
+  },
+  "scripts/public-covenant-admissions-v011.mjs": {
+    "previousSha256": "bf2aea6bbccfd5a05867a4298e453d488eb239ba994a5232aa8519fa1bb3b5ef",
+    "currentSha256": "1290b4ff62213c626f5c88e0b7de52bb1028d8729069b90c2b7b34be9da0ce00"
+  },
+  "scripts/qa-aliens1986-directions-v123.py": {
+    "previousSha256": "8128435c0d93f7d5965fa7e7d061c7d354dc79339851518b905ab9c4ee394d61",
+    "currentSha256": "6330cbfb9beaa76eb2413725a2f8e3f7077c8e09187f93bd4863f858c0c4a48d"
+  },
+  "scripts/qa-aliens1986-door-frames-v129.mjs": {
+    "previousSha256": "67fb525e68596f531209581772b25adb4c385b7c63f491aac25df8ea7e12d235",
+    "currentSha256": "c3c7f335c5d0c4c86c1ee71f45d40b80421a86488fc456ca4ae2a4033174c679"
+  },
+  "scripts/qa-aliens1986-field-equipment-v128.mjs": {
+    "previousSha256": "8a7c63fd60a06e1af56e089dd0ef1314075acceb20d4a96dab743ddd39ce7afa",
+    "currentSha256": "5da935d44ca0e869f9a6f616107bb0ac7a01f19d77928f3fd17624a08f38c600"
+  },
+  "scripts/qa-covenant-v011.py": {
+    "previousSha256": "cdda27fba0452310fcfcbff77da33c186e687a3e3ccade5bcc0cb174f08eba82",
+    "currentSha256": "3a0be396d5621aac40db51a0d9aceae3944b1ade609e3d3e2656c3a0ad7850a8"
+  },
+  "scripts/river-of-pain-manifest.json": {
+    "previousSha256": "44821e63938f5a659b8fa757af667ad1235cfc57bc6ec58b630b9e56b218398c",
+    "currentSha256": "a0d5aff3cf68707840f28764ac6c09ddc24012a93669ad1d1e2bc63da7d2d26c"
+  },
+  "scripts/sync-covenant-sprites-v011.py": {
+    "previousSha256": "36e5f9fe61842fa93fcd7e5e695fdce02f9a23392e7b61f6e75e41d54b1fd042",
+    "currentSha256": "ce1eb871eb5528dd36f5185bd0f0c31cb14ca91f188f468bc5ce78799c388ace"
+  },
+  "scripts/verify-aliens1986-dlc-integration.mjs": {
+    "previousSha256": "ed7ec07eb8fdf3d0f883cc2f47d4efa215b3cf6fe4d08ecf03e898c43c9133e3",
+    "currentSha256": "d420d8c73eabcd1bbb254b9beff3f1da3e8a222f5058aac26013616a7ea27a4a"
+  },
+  "scripts/verify-aliens1986-door-frames-v129.mjs": {
+    "previousSha256": "a7aeaf1b48ca2772e5dbfd8782bcad0ea8627cbb3f570bafe38a41b0fa2feac2",
+    "currentSha256": "44375ddcd22e373b9fbfc05febced78936b672a8ff90b57a52a94b82a4348821"
+  },
+  "scripts/verify-aliens1986-field-equipment-v128.mjs": {
+    "previousSha256": "a390fdc84ae69992c4231190069771fad01ee73d6cede33100292957c32a7d81",
+    "currentSha256": "f974694d6f0fa8077fe77e48a8afaef9fa550b6dde7d6bb8c8d9a2fb4fbcc3ee"
+  },
+  "scripts/verify-aliens1986-raster-defeats-v127.mjs": {
+    "previousSha256": "311140e541bf767d1000578c1fb2936ef822fba39dc210b6d5611a5bd27b434d",
+    "currentSha256": "1c29bf012cf574d504214864c048b261a13cce26015d74608f304a702656b0ce"
+  },
+  "scripts/verify-aliens1986-raster-directions-v123.mjs": {
+    "previousSha256": "4879db80b053a5a1ef6992ea761ebdc293826741abf646759d61223d97295bb5",
+    "currentSha256": "305ca88040c3f4229a7b8aa25730dedcfe99bf554b5145df3139449e1ad60252"
+  },
+  "scripts/verify-aliens1986-raster-presentation-v116.mjs": {
+    "previousSha256": "3a96d4fef28df334e6681126b5d5161002e6a1a29a98ac871533478015feefed",
+    "currentSha256": "e0761d53f22f420a602557cffab67200d8eae303b205fa9d21081a655c3f35ed"
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "previousSha256": "bee6c213b80091cdbf03bc8e38a9cfbf3cd7f175db08256b6c042a718c1e5ae3",
+    "currentSha256": "fab527c98cce876dbc9243da44b065420e6e494433027d456ac4f10ef95206aa"
+  },
+  "scripts/verify-bibles-continuation-pass6-20261203.mjs": {
+    "previousSha256": "50004f2c5e7392dd060f3aa6ee7d1a71c8dc5a48ac202e70b198119fb6dbe2a4",
+    "currentSha256": "24cf5888eb34cb674deec70d311df3b16f040e4298afea44c52e498bdc6c85c8"
+  },
+  "scripts/verify-costume-atlases-v165.mjs": {
+    "previousSha256": "dd741b0e3ca0836390a3d81a92a655b69e45a248d74db3bc1fc2640e32c4a745",
+    "currentSha256": "fdc0967b5d8253898e20b956308c0ff9e5f2a6f11146a151babc8a5e3682e063"
+  },
+  "scripts/verify-covenant-integration-v011.mjs": {
+    "previousSha256": "96cc6b99e179665fd3f39de19fd62c30092870c124a40da3d9282ea1a56ae9a2",
+    "currentSha256": "2f0ab5d2996c308f00991f364d44b58d8a22a4c67942632830d64e7f8d3d6805"
+  },
+  "scripts/verify-player-appearance-v126.mjs": {
+    "previousSha256": "4efdba2824f1094ab4a91383418e3ab3572b672bd147b6918d977e9b5cf58f83",
+    "currentSha256": "1420c7e4648de29bd6aba4c79b023573f8ead2d24b0956a87d3b8d3a47f6e74c"
+  },
+  "scripts/verify-player-body-alignment-v142.mjs": {
+    "previousSha256": "1dbc4670ef796f216bd3bcdc9c9070c25193d30b85273d9a076ddeb63bf808a2",
+    "currentSha256": "5f8728035c65b1a7bb5f598380f4b6d9f4f223210cbf3ecfe6c2f65f5883c950"
+  },
+  "scripts/verify-player-climb-contacts-v139.mjs": {
+    "previousSha256": "8582f3268d48516310455d9c0385a5a2acbbdee32237ca6e5349de86a47e6d1f",
+    "currentSha256": "b5973af71975b154d72e1e02ea751e189565a56665b11901a0e479806421dbdb"
+  },
+  "scripts/verify-player-modular-rig-v126.mjs": {
+    "previousSha256": "10bc758b5a5297119c2de56d4e789b367d3937b32a1f96f9d7567ddcdc219711",
+    "currentSha256": "0b41e7b1af0a2d40ac9a26df63c455cfb9127eda4924f627db3d9f56d591d477"
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "previousSha256": "108c2d3e2b61a775e30b7f486d360c4bd4d1222f07e00791be470264b04dc038",
+    "currentSha256": "f75a998f7bcb041b402e51cb6b8a76f8fc46e0502e8f6124a2c71a6cdaea7819"
+  },
+  "scripts/verify-river-of-pain-integration.mjs": {
+    "previousSha256": "df579661e11b2155961284b52e69041e3d1f017d72ae5fe6ba081699f2358b4b",
+    "currentSha256": "87f177ab04d8442b9bf5cce151ec618e0b736bb39f7606de2f5946e9a3bd1298"
+  },
+  "scripts/verify-river-of-pain-sprites-browser.py": {
+    "previousSha256": "fb6878f3c0c91e5cc99adf2e0a27bc9efb92fa59dcdf90a312962903bdb8bd46",
+    "currentSha256": "f33c01c8a551543acdc348e24fb5e357b2769bf72f8c95ba3ad8b86db3f6e7e5"
+  },
+  "scripts/verify-river-of-pain-sprites.mjs": {
+    "previousSha256": "7bb78594edc6306a7f9fd6e75a79734afbfd9abdd134717f08d7aff18cdf7ad1",
+    "currentSha256": "2ce5f2e7b3c793263023953f1384a183641784cb9d0c58fc7e0485d4e22ca2a5"
+  },
+  "specs/010-face-a-face/tasks.md": {
+    "previousSha256": "6e73b742f7e0d3c1adc07bf3c9dc54e478ed0be71321dd3430aed15a4cf24bca",
+    "currentSha256": "d0a30b911f16277be7b316bc8b642525c80f8ac1364c8f82989a94683f6c7cf0"
+  },
+  "specs/013-bioforge/tasks.md": {
+    "previousSha256": "d0958e6cecb5f354c374915154ca13d0d6b0bbf694f4d21057dc4efc49040ee2",
+    "currentSha256": "5f7629ea0c7d2c2909e1e40e652d16e3d784f19ebc2b5636f0844aa82de47061"
+  },
+  "specs/015-voyage-interstellaire/tasks.md": {
+    "previousSha256": "c1f3497b9243d3dcf35e63a83bacc4f257c603486733450330a6e7423baceb2e",
+    "currentSha256": "d5608ffe94d2b4c2dfefb45abcbf6d1cd1d7a40445a69795f269702807e5ec11"
+  },
+  "src/confrontation-ui-v188.js": {
+    "previousSha256": "695576746346545d6301d2525763f152c914f1c3d610d2ff72569feba9607a3c",
+    "currentSha256": "a28e63bd8b238cd65ec569e84bc3dd7074a47647d31bf17d226d76afc9b82967"
+  },
+  "src/costume-ui-v119.js": {
+    "previousSha256": "f4b2b77d35fe5a247fe29f4234039f58cad0dab9826e1c6eb7600bf3d0690d24",
+    "currentSha256": "1977c1b7b51e9e96219847db3c207fe754b5ec4f563fa0b93dddf7128e55fc26"
+  },
+  "src/hub-voyage-v188.js": {
+    "previousSha256": "efb509fbe0a8964f414d508f862106c995c188ac4775a6df1b044c7b0d630b94",
+    "currentSha256": "135ed84ada1c25a5619b343806696ce72dce398850d7f39d52034e5c6da1ea94"
+  },
+  "src/player-appearance-v126.js": {
+    "previousSha256": "ff5dd076341b566d213a267af2c71bf8e75ea7265463a7e2d0554c92e7a14332",
+    "currentSha256": "760291490ba40e4aaa8d17e51f0d87983170e402f9c03ee6c3fbd589c7ebb62e"
+  },
+  "src/player-costume-outfits-v165.js": {
+    "previousSha256": "5f78d9b7615804eb6355ee6add7a86f037dfa96febff06df7c0e5720386d0947",
+    "currentSha256": "40d986685112303964b208a2612a926ad653cf91156b7a024565714e03b30d96"
+  },
+  "src/player-costume-parts-v165.js": {
+    "previousSha256": "7e8877981e12a590cfb15440d43ed4e7c4bcafb97dd96359e2bfc16884fb17ec",
+    "currentSha256": "2c85d8f3f17f1f9952aea5acdeb4786033c20c522ac3052d7c1e020236f602e8"
+  },
+  "sw.js": {
+    "previousSha256": "77d85f5523e8be6ac802b2f18499b07e257d175ae8347c73822cde5c68593c86",
+    "currentSha256": "64ff4f2697d56c53a9927f1bc5d4c5a904e29080108d52460207508707cb143e"
+  }
+});
+Object.values(BIBLES_CONTINUATION_PASS7_SUCCESSORS_20261203).forEach(Object.freeze);
+export function reviewedBiblesContinuationPass7Digest20261203(path, endpoint) {
+  // 2026-12-05 join into the Tantalus line: the bible chain ends in the shared
+  // post-passe-12 tail (exact joins and later links), like every other branch.
+  return reviewedPostPasse12Tail20261205(path,
+    advanceReceipt(path, endpoint, BIBLES_CONTINUATION_PASS7_SUCCESSORS_20261203,
+      'Broken sixth-pass-to-bibles-pass-7 source chain: '));
+}
+export function verifyBiblesContinuationPass7_20261203(readSource = readRepository) {
+  assert.ok(!Object.hasOwn(BIBLES_CONTINUATION_PASS7_SUCCESSORS_20261203, ownPath));
+  for (const [path, receipt] of Object.entries(BIBLES_CONTINUATION_PASS7_SUCCESSORS_20261203)) {
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    const previous = BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203[path]
+      || BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203[path]
+      || BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203[path]
+      || BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202[path]
+      || BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202[path]
+      || BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+    if (previous) assert.equal(receipt.previousSha256, previous.currentSha256,
+      'Pass 7 must preserve the exact published endpoint: ' + path);
+    assert.equal(sha(readSource(path)), reviewedBiblesContinuationPass7Digest20261203(path, receipt.previousSha256),
+      'Unreviewed bibles pass 7 source bytes: ' + path);
+  }
+  return { successors: Object.keys(BIBLES_CONTINUATION_PASS7_SUCCESSORS_20261203).length,
+    historicalEvidenceTransferred: false, approved1to1: 0 };
+}
+// END BIBLES CONTINUATION PASS 7 RECEIPTS 20261203
+
+// BEGIN POST-PASSE-12 LINK BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205
+// Join of PR #89 (bible passes 1-7, from main 9ea42ab0) with the Tantalus line: the build
+// filter keeps both the AVP relief exclusion (PR #74) and the bible admissions; the Covenant
+// admission keeps both sides' entries.
+// Generated by regen-postlink.py: previous = exact chain endpoint (alternates =
+// the other branch ends it joins), current = reviewed live bytes.
+export const BIBLES_TANTALUS_JOIN_BASELINE_20261205 = '43b8707149313fc5cd39f83a72bf7edd86e500f2';
+export const BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205 = Object.freeze({
+  'scripts/build-asset-filter.mjs': Object.freeze({
+    previousSha256: '33436514c5136cd03279a5df712010a56f3a3f1b7445d93686988da85f0dbc5d',
+    currentSha256: '3df6e8872446d837304d9026793589e3882d5853fb535baf511082220e66590a',
+    alternateSha256s: Object.freeze(['2aa2662aa9e6158b9aef2cd5c3154e59da6fb9c2aa3a283b34e17eda014a2319'])
+  }),
+  'scripts/public-covenant-admissions-v011.mjs': Object.freeze({
+    previousSha256: '1290b4ff62213c626f5c88e0b7de52bb1028d8729069b90c2b7b34be9da0ce00',
+    currentSha256: '8ff34bd94688a430358db0c74661430f14b8d6d8bcc3b7744f7e56a4587ab9b3'
+  })
+});
+export function reviewedBiblesTantalusJoin20261205(path, endpoint) {
+  return advancePostPasse12Link20261205(path, endpoint, BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205,
+    'Broken bibles-and-Tantalus-join source chain: ');
+}
+// END POST-PASSE-12 LINK BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205
+
+// BEGIN POST-PASSE-12 BRANCHES 20261205
+// Links published after passe 12 form parallel branches from the same passe 12
+// endpoint: our AVP relief build filter (PR #74) and main's shared skill
+// guidance, which continues into the seven bible passes (PR #89). Every branch
+// ends in reviewedPostPasse12Tail20261205; a path changed by several branches
+// must reach the same reviewed bytes through an exact join receipt of the tail.
+// Listed in chain order (regen-postlink.py reads this list; the union helper
+// below calls the matching branch heads).
+const postPasse12Branches20261205 = () => [
+  [AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130],
+  [MAIN_SHARED_SKILL_GUIDANCE_SUCCESSORS_20261130, BIBLES_CONTINUATION_SUCCESSORS_20261202,
+    BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202, BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202,
+    BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203, BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203,
+    BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203, BIBLES_CONTINUATION_PASS7_SUCCESSORS_20261203],
+];
+const postPasse12BranchHeads20261205 = () => [reviewedAvpReliefReconciliationDigest20261130,
+  reviewedMainSharedSkillGuidance20261130];
+// END POST-PASSE-12 BRANCHES 20261205
+
+// Union of the links published after passe 12 (2026-12-05 joins into the
+// Tantalus line). Each branch advances the same endpoint; unchanged branches
+// are ignored and the changed ones must agree after the shared tail. Neither
+// historical block above is modified.
+export function reviewedAfterTantalusPasse12_20261205(path, endpoint) {
+  const ends = postPasse12BranchHeads20261205().map(head => head(path, endpoint))
+    .filter(digest => digest !== endpoint).map(digest => reviewedPostPasse12Tail20261205(path, digest));
+  if (!ends.length) return reviewedPostPasse12Tail20261205(path, endpoint);
+  assert.ok(ends.every(digest => digest === ends[0]), 'Diverging post-passe-12 branches without an exact join: ' + path);
+  return ends[0];
+}
+
+// BEGIN POST-PASSE-12 TAIL 20261205
+// Generated by regen-postlink.py. The shared tail after every post-passe-12
+// branch: exact joins and later reviewed links, oldest first.
+const postPasse12TailLinks20261205 = () => [BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205];
+function advancePostPasse12Link20261205(path, endpoint, receipts, message) {
+  if (!Object.hasOwn(receipts, path)) return endpoint;
+  const receipt = receipts[path];
+  assert.ok(endpoint === receipt.previousSha256 || (receipt.alternateSha256s || []).includes(endpoint), message + path);
+  return receipt.currentSha256;
+}
+// Resumable: a digest already equal to a tail link's current continues after it.
+export function reviewedPostPasse12Tail20261205(path, endpoint) {
+  const links = postPasse12TailLinks20261205();
+  const start = links.findLastIndex(link => Object.hasOwn(link, path) && link[path].currentSha256 === endpoint) + 1;
+  return links.slice(start).reduce((digest, link) => advancePostPasse12Link20261205(path, digest, link,
+    'Broken post-passe-12 tail source chain: '), endpoint);
+}
+// Runtime views: a digest that the tail knows (a predecessor, a join branch end
+// or a current) resolves through the tail; anything else returns undefined.
+function advancePostPasse12From20261205(path, digest) {
+  const known = postPasse12TailLinks20261205().some(link => Object.hasOwn(link, path)
+    && [link[path].previousSha256, link[path].currentSha256, ...(link[path].alternateSha256s || [])].includes(digest));
+  return known ? reviewedPostPasse12Tail20261205(path, digest) : undefined;
+}
+// END POST-PASSE-12 TAIL 20261205
 
 // Final link of every chain that resolves through this terminal, whichever
 // branch published the endpoint: an unlisted path keeps its endpoint, a listed
@@ -1091,10 +3322,166 @@ function hostReceiptChains(path) {
 // Each branch retains its valid chain. Only exact recorded endpoints from either
 // parent, the reviewed merge and its exact documentary successor may appear in
 // a runtime source view. This does not admit the document to built gameplay.
+// 2026-12-05: every post-passe-12 branch ends in the shared tail. A digest that
+// is already a tail current is settled as is; every other digest goes through
+// the historical view below, whose branch endpoints then continue into the tail.
 export function avpHostRuntimeSources20261125(view) {
+  const settled = {}, rest = {};
+  for (const [path, digest] of Object.entries(view))
+    (postPasse12TailLinks20261205().some(link => Object.hasOwn(link, path) && link[path].currentSha256 === digest)
+      ? settled : rest)[path] = digest;
+  const result = { ...avpHostRuntimeSourcesBeforeTail20261205(rest) };
+  for (const path of Object.keys(result)) {
+    const after = advancePostPasse12From20261205(path, result[path]);
+    if (after !== undefined) result[path] = after;
+  }
+  return Object.freeze({ ...result, ...settled });
+}
+
+function avpHostRuntimeSourcesBeforeTail20261205(view) {
   const result = { ...view };
+  const secondPassPaths = new Set();
+  const historicalPaths = new Set([...hostPaths(), ...Object.keys(TANTALUS_PASSE12_SUCCESSORS_20261128)]);
+  for (const [path, receipt] of Object.entries(BIBLES_CONTINUATION_PASS7_SUCCESSORS_20261203)) {
+    if (!Object.hasOwn(result, path)) continue;
+    if (result[path] === receipt.previousSha256 || result[path] === receipt.currentSha256) {
+      result[path] = receipt.currentSha256;
+      secondPassPaths.add(path);
+    } else if (!historicalPaths.has(path)) {
+      const sixth = BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203[path];
+      const fifth = BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203[path];
+      const fourth = BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203[path];
+      const third = BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202[path];
+      const second = BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202[path];
+      const first = BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+      if (sixth && result[path] === sixth.previousSha256)
+        result[path] = reviewedBiblesContinuationPass6Digest20261203(path, result[path]);
+      else if (fifth && result[path] === fifth.previousSha256)
+        result[path] = reviewedBiblesContinuationPass5Digest20261203(path, result[path]);
+      else if (fourth && result[path] === fourth.previousSha256)
+        result[path] = reviewedBiblesContinuationPass4Digest20261203(path, result[path]);
+      else if (third && result[path] === third.previousSha256)
+        result[path] = reviewedBiblesContinuationPass3Digest20261202(path, result[path]);
+      else if (second && result[path] === second.previousSha256)
+        result[path] = reviewedBiblesContinuationPass2Digest20261202(path, result[path]);
+      else {
+        assert.equal(result[path], first?.previousSha256, 'Incorrect AVP host runtime view predecessor: ' + path);
+        result[path] = reviewedBiblesContinuationDigest20261202(path, result[path]);
+      }
+      secondPassPaths.add(path);
+    }
+  }
+  for (const [path, receipt] of Object.entries(BIBLES_CONTINUATION_PASS6_SUCCESSORS_20261203)) {
+    if (!Object.hasOwn(result, path)) continue;
+    if (secondPassPaths.has(path)) continue;
+    if (result[path] === receipt.previousSha256 || result[path] === receipt.currentSha256) {
+      result[path] = reviewedBiblesContinuationPass7Digest20261203(path, receipt.currentSha256);
+      secondPassPaths.add(path);
+    } else if (!historicalPaths.has(path)) {
+      const fifth = BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203[path];
+      const fourth = BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203[path];
+      const third = BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202[path];
+      const second = BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202[path];
+      const first = BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+      if (fifth && result[path] === fifth.previousSha256)
+        result[path] = reviewedBiblesContinuationPass5Digest20261203(path, result[path]);
+      else if (fourth && result[path] === fourth.previousSha256)
+        result[path] = reviewedBiblesContinuationPass4Digest20261203(path, result[path]);
+      else if (third && result[path] === third.previousSha256)
+        result[path] = reviewedBiblesContinuationPass3Digest20261202(path, result[path]);
+      else if (second && result[path] === second.previousSha256)
+        result[path] = reviewedBiblesContinuationPass2Digest20261202(path, result[path]);
+      else {
+        assert.equal(result[path], first?.previousSha256, 'Incorrect AVP host runtime view predecessor: ' + path);
+        result[path] = reviewedBiblesContinuationDigest20261202(path, result[path]);
+      }
+      secondPassPaths.add(path);
+    }
+  }
+  for (const [path, receipt] of Object.entries(BIBLES_CONTINUATION_PASS5_SUCCESSORS_20261203)) {
+    if (!Object.hasOwn(result, path)) continue;
+    if (secondPassPaths.has(path)) continue;
+    if (result[path] === receipt.previousSha256 || result[path] === receipt.currentSha256) {
+      result[path] = reviewedBiblesContinuationPass6Digest20261203(path, receipt.currentSha256);
+      secondPassPaths.add(path);
+    } else if (!historicalPaths.has(path)) {
+      const fourth = BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203[path];
+      const third = BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202[path];
+      const second = BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202[path];
+      const first = BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+      if (fourth && result[path] === fourth.previousSha256)
+        result[path] = reviewedBiblesContinuationPass4Digest20261203(path, result[path]);
+      else if (third && result[path] === third.previousSha256)
+        result[path] = reviewedBiblesContinuationPass3Digest20261202(path, result[path]);
+      else if (second && result[path] === second.previousSha256)
+        result[path] = reviewedBiblesContinuationPass2Digest20261202(path, result[path]);
+      else {
+        assert.equal(result[path], first?.previousSha256, 'Incorrect AVP host runtime view predecessor: ' + path);
+        result[path] = reviewedBiblesContinuationDigest20261202(path, result[path]);
+      }
+      secondPassPaths.add(path);
+    }
+  }
+  for (const [path, receipt] of Object.entries(BIBLES_CONTINUATION_PASS4_SUCCESSORS_20261203)) {
+    if (!Object.hasOwn(result, path)) continue;
+    if (secondPassPaths.has(path)) continue;
+    if (result[path] === receipt.previousSha256 || result[path] === receipt.currentSha256) {
+      result[path] = reviewedBiblesContinuationPass5Digest20261203(path, receipt.currentSha256);
+      secondPassPaths.add(path);
+    } else if (!historicalPaths.has(path)) {
+      const third = BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202[path];
+      const second = BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202[path];
+      const first = BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+      if (third && result[path] === third.previousSha256)
+        result[path] = reviewedBiblesContinuationPass3Digest20261202(path, result[path]);
+      else if (second && result[path] === second.previousSha256)
+        result[path] = reviewedBiblesContinuationPass2Digest20261202(path, result[path]);
+      else {
+        assert.equal(result[path], first?.previousSha256, 'Incorrect AVP host runtime view predecessor: ' + path);
+        result[path] = reviewedBiblesContinuationDigest20261202(path, result[path]);
+      }
+      secondPassPaths.add(path);
+    }
+  }
+  for (const [path, receipt] of Object.entries(BIBLES_CONTINUATION_PASS3_SUCCESSORS_20261202)) {
+    if (!Object.hasOwn(result, path)) continue;
+    if (secondPassPaths.has(path)) continue;
+    if (result[path] === receipt.previousSha256 || result[path] === receipt.currentSha256) {
+      result[path] = reviewedBiblesContinuationPass4Digest20261203(path, receipt.currentSha256);
+      secondPassPaths.add(path);
+    } else if (!historicalPaths.has(path)) {
+      const second = BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202[path];
+      const first = BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+      if (second && result[path] === second.previousSha256)
+        result[path] = reviewedBiblesContinuationPass2Digest20261202(path, result[path]);
+      else {
+        assert.equal(result[path], first?.previousSha256, 'Incorrect AVP host runtime view predecessor: ' + path);
+        result[path] = reviewedBiblesContinuationDigest20261202(path, result[path]);
+      }
+      secondPassPaths.add(path);
+    }
+  }
+  for (const [path, receipt] of Object.entries(BIBLES_CONTINUATION_PASS2_SUCCESSORS_20261202)) {
+    if (!Object.hasOwn(result, path)) continue;
+    if (secondPassPaths.has(path)) continue;
+    if (result[path] === receipt.previousSha256 || result[path] === receipt.currentSha256) {
+      result[path] = reviewedBiblesContinuationPass3Digest20261202(path, receipt.currentSha256);
+      secondPassPaths.add(path);
+    } else if (!historicalPaths.has(path)) {
+      const first = BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+      assert.equal(result[path], first?.previousSha256, 'Incorrect AVP host runtime view predecessor: ' + path);
+      result[path] = reviewedBiblesContinuationDigest20261202(path, result[path]);
+      secondPassPaths.add(path);
+    }
+  }
   for (const path of hostPaths()) {
     if (!Object.hasOwn(result, path)) continue;
+    if (secondPassPaths.has(path)) continue;
+    const bibles = BIBLES_CONTINUATION_SUCCESSORS_20261202[path];
+    if (bibles && result[path] === bibles.currentSha256) {
+      result[path] = reviewedBiblesContinuationPass2Digest20261202(path, result[path]);
+      continue;
+    }
     const { covenant, documents } = hostReceiptChains(path);
     const endpoints = new Set([covenant, documents].flatMap(chain => chain.length
       ? [chain[0].previousSha256, ...chain.map(receipt => receipt.currentSha256)] : []));
@@ -1108,6 +3495,7 @@ export function avpHostRuntimeSources20261125(view) {
         'Broken merged-bible-to-Covenant-V017 source chain: ' + path);
       endpoints.add(continuation.previousSha256); endpoints.add(continuation.currentSha256);
     }
+    { const after = advancePostPasse12From20261205(path, result[path]); if (after !== undefined) { result[path] = after; continue; } }
     const relief = AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130[path];
     if (relief && result[path] === relief.currentSha256) continue;
     const passe12 = TANTALUS_PASSE12_SUCCESSORS_20261128[path];
@@ -1128,6 +3516,8 @@ export function avpHostRuntimeSources20261125(view) {
   const hosts = new Set(hostPaths());
   for (const [path, receipt] of Object.entries(TANTALUS_PASSE12_SUCCESSORS_20261128)) {
     if (hosts.has(path) || !Object.hasOwn(result, path)) continue;
+    if (secondPassPaths.has(path)) continue;
+    { const after = advancePostPasse12From20261205(path, result[path]); if (after !== undefined) { result[path] = after; continue; } }
     const guide = MAIN_SHARED_SKILL_GUIDANCE_SUCCESSORS_20261130[path];
     if (guide && result[path] === guide.currentSha256) continue;
     if (result[path] === receipt.currentSha256) {
@@ -1321,6 +3711,15 @@ export function verifyAvpHostSources20261125(readSource = readRepository) {
   }
   for (const path of Object.keys(AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130))
     assert.ok(!Object.hasOwn(MAIN_SHARED_SKILL_GUIDANCE_SUCCESSORS_20261130, path), 'Post-passe-12 links must stay disjoint: ' + path);
+  // BEGIN POST-PASSE-12 CHAIN CHECK BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205
+  assert.ok(Object.isFrozen(BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205));
+  for (const [path, receipt] of Object.entries(BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205)) {
+    assert.ok(Object.isFrozen(receipt));
+    const alternates = receipt.alternateSha256s || [];
+    assert.ok((!receipt.alternateSha256s || Object.isFrozen(alternates)) && new Set([receipt.previousSha256, ...alternates]).size === alternates.length + 1
+      && ![receipt.previousSha256, ...alternates].includes(receipt.currentSha256), 'Malformed post-passe-12 receipt: ' + path);
+  }
+  // END POST-PASSE-12 CHAIN CHECK BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205
   assert.ok(Object.isFrozen(TANTALUS_PASSE12_SUCCESSORS_20261128));
   for (const [path, receipt] of Object.entries(TANTALUS_PASSE12_SUCCESSORS_20261128)) {
     assert.ok(Object.isFrozen(receipt));

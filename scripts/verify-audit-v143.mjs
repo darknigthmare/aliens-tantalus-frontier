@@ -273,7 +273,7 @@ test('colony cards: invalid and newly private responses cannot leave a usable ca
 });
 test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matriarch, MANTA, HADAL, Broodstorm, Queen Mother and adapted guards stay lazy through installation and survive a later network interruption', async () => {
   const h = host();
-  assert.equal(h.api.CACHE, 'atf-v143-tantalus-arsenal-reines-voyage-combat-escouade-classes-suites-recit-rampant-20261129');
+  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-20261203');
   await h.dispatch('install');
   const cache = await h.caches.open(h.api.CACHE);
   assert.equal(h.api.SHELL.filter(path => path === '/src/biological-art-v188.js').length, 1,
@@ -484,6 +484,15 @@ test('release runner deduplicates aliases and refuses an empty or executable she
     'test:alias': 'node --test scripts/one.mjs', 'test:all': 'node scripts/test-release-v143.mjs' }), ['scripts/one.mjs', 'scripts/two.mjs']);
   assert.throws(() => collectReleaseTestsV143({}));
   assert.throws(() => collectReleaseTestsV143({ 'test:bad': 'node --test scripts/ok.mjs;evil' }));
+});
+test('release runner covers the Aliens integration, source succession and presentation behind the preserved npm preflight', async () => {
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.ok(pkg.scripts['test:dlc:aliens1986'].startsWith('npm --prefix modules/aliens-1986/v114 run check && node --test '));
+  const files = collectReleaseTestsV143(pkg.scripts);
+  for (const path of ['scripts/verify-aliens1986-dlc-integration.mjs',
+    'scripts/verify-aliens1986-main-succession-v116.mjs', 'scripts/verify-aliens1986-raster-presentation-v116.mjs']) {
+    assert.equal(files.filter(file => file === path).length, 1, 'Missing or duplicated Aliens release coverage: ' + path);
+  }
 });
 test('release runner includes the complete Earth suite once and keeps other globs closed', async () => {
   const directory = 'modules/alien-earth/v12/tests/';

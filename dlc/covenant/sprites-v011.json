@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.17.0",
+  "release": "0.25.0",
   "sourceModuleVersion": "0.10.0",
   "verified1to1": false,
   "assets": [
@@ -2751,6 +2751,2162 @@
         "landing"
       ],
       "imagePolicy": "transparent-sprite"
+    },
+    {
+      "id": "ricks-walk-01",
+      "kind": "human",
+      "key": "ricks",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/ricks-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1754619,
+      "sha256": "141b291fcd3054aa70663a664c1157e455dcc6ba915745a34f758972163a1c37",
+      "alphaBounds": [
+        74,
+        27,
+        903,
+        1500
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        505,
+        1500
+      ],
+      "logicalHeight": 120.12433155080214,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "ricks-bridge"
+      ],
+      "imagePolicy": "transparent-sprite"
+    },
+    {
+      "id": "ricks-walk-02",
+      "kind": "human",
+      "key": "ricks",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/ricks-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1724473,
+      "sha256": "d31760ba62547fc3073bb79b6d26c1b07a8476844ec6834f5fdc8439018e4bf2",
+      "alphaBounds": [
+        111,
+        28,
+        863,
+        1502
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        510,
+        1502
+      ],
+      "logicalHeight": 120.20588235294117,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "ricks-bridge"
+      ],
+      "imagePolicy": "transparent-sprite"
+    },
+    {
+      "id": "ricks-walk-03",
+      "kind": "human",
+      "key": "ricks",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/ricks-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1499657,
+      "sha256": "6fe5cd674690b1c91289fbf8c53f09c2f3b111ae6bada8840b8737bc3de29478",
+      "alphaBounds": [
+        280,
+        27,
+        724,
+        1508
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        505,
+        1508
+      ],
+      "logicalHeight": 120.85828877005348,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "ricks-bridge"
+      ],
+      "imagePolicy": "transparent-sprite"
+    },
+    {
+      "id": "ricks-walk-04",
+      "kind": "human",
+      "key": "ricks",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/ricks-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1751492,
+      "sha256": "4faf90e444093d0893b6bc068028b1711e1d513cdb4d5e5034afc28633d4bdb7",
+      "alphaBounds": [
+        141,
+        26,
+        931,
+        1497
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        510,
+        1497
+      ],
+      "logicalHeight": 119.96122994652407,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "ricks-bridge"
+      ],
+      "imagePolicy": "transparent-sprite"
+    },
+    {
+      "id": "ricks-walk-05",
+      "kind": "human",
+      "key": "ricks",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/ricks-walk-05.png",
+      "width": 1024,
+      "height": 1535,
+      "bytes": 983118,
+      "sha256": "7bbad5c024f2a9b8d84c32f8d82ff78749611b886de58cda7c00dcf5d4a78dc4",
+      "alphaBounds": [
+        38,
+        23,
+        977,
+        1514
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        510,
+        1514
+      ],
+      "logicalHeight": 121.59224598930481,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "ricks-bridge"
+      ],
+      "imagePolicy": "transparent-sprite"
+    },
+    {
+      "id": "ricks-walk-06",
+      "kind": "human",
+      "key": "ricks",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/ricks-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1638207,
+      "sha256": "923762e387b87366e068e8ecc727458597ae6ae4b1c5f44cb5cb17f93118cd4f",
+      "alphaBounds": [
+        85,
+        19,
+        852,
+        1495
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        515,
+        1495
+      ],
+      "logicalHeight": 120.36898395721926,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "ricks-bridge"
+      ],
+      "imagePolicy": "transparent-sprite"
+    },
+    {
+      "id": "ricks-walk-07",
+      "kind": "human",
+      "key": "ricks",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/ricks-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1504261,
+      "sha256": "d8d28795fb8eba4745ae82c6043f95e76722a8f9a0d0ae975395ea631891c388",
+      "alphaBounds": [
+        282,
+        31,
+        684,
+        1499
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        500,
+        1499
+      ],
+      "logicalHeight": 119.79812834224599,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "ricks-bridge"
+      ],
+      "imagePolicy": "transparent-sprite"
+    },
+    {
+      "id": "ricks-walk-08",
+      "kind": "human",
+      "key": "ricks",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/ricks-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1705898,
+      "sha256": "fa4eb2a4534356eab31efe2c6f745fcee2978e390210624c284fa8b44915aa3f",
+      "alphaBounds": [
+        121,
+        32,
+        908,
+        1475
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        505,
+        1475
+      ],
+      "logicalHeight": 117.67780748663101,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "ricks-bridge"
+      ],
+      "imagePolicy": "transparent-sprite"
+    },
+    {
+      "id": "oram-walk-01",
+      "kind": "human",
+      "key": "oram",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/oram-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1607014,
+      "sha256": "fd8644466668e17a0b9417ca657fef551271faee5adb13011e41185775558b32",
+      "alphaBounds": [
+        83,
+        26,
+        888,
+        1506
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        475,
+        1506
+      ],
+      "logicalHeight": 122,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "oram-bridge"
+      ]
+    },
+    {
+      "id": "oram-walk-02",
+      "kind": "human",
+      "key": "oram",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/oram-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1626600,
+      "sha256": "124ba708d2cf4cb87edf9cfbe2b0f09982e33adcf67ba937385f9ac9bf1f4bd3",
+      "alphaBounds": [
+        98,
+        40,
+        875,
+        1504
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        465,
+        1504
+      ],
+      "logicalHeight": 122,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "oram-bridge"
+      ]
+    },
+    {
+      "id": "oram-walk-03",
+      "kind": "human",
+      "key": "oram",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/oram-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1513296,
+      "sha256": "02eb335c09572fdb52f18de180ca14e89283f932c08d71cddd3018150a49be6c",
+      "alphaBounds": [
+        322,
+        26,
+        750,
+        1504
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        480,
+        1504
+      ],
+      "logicalHeight": 122,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "oram-bridge"
+      ]
+    },
+    {
+      "id": "oram-walk-04",
+      "kind": "human",
+      "key": "oram",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/oram-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1658400,
+      "sha256": "09874043f558563ff9e94bb7e0223cec9012764b3bd114592ca0700565e8b17e",
+      "alphaBounds": [
+        119,
+        23,
+        956,
+        1514
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        490,
+        1514
+      ],
+      "logicalHeight": 122,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "oram-bridge"
+      ]
+    },
+    {
+      "id": "oram-walk-05",
+      "kind": "human",
+      "key": "oram",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/oram-walk-05.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1607306,
+      "sha256": "76a633bc3da12c605e1c8ab9294568074442ebe2b1d3ee8ae02863e8a838cd3b",
+      "alphaBounds": [
+        68,
+        26,
+        946,
+        1493
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        475,
+        1493
+      ],
+      "logicalHeight": 122,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "oram-bridge"
+      ]
+    },
+    {
+      "id": "oram-walk-06",
+      "kind": "human",
+      "key": "oram",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/oram-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1665384,
+      "sha256": "3ae97698ecc31104995a9b8f6eafe623cbd7eedf0f41af8048c9235c228dddfb",
+      "alphaBounds": [
+        85,
+        40,
+        868,
+        1487
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        485,
+        1487
+      ],
+      "logicalHeight": 122,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "oram-bridge"
+      ]
+    },
+    {
+      "id": "oram-walk-07",
+      "kind": "human",
+      "key": "oram",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/oram-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1516962,
+      "sha256": "584ea77a38a12817718ed7ca9e9ecf4f35d9326b5950b9e8affad32e00d143b7",
+      "alphaBounds": [
+        274,
+        26,
+        743,
+        1503
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        490,
+        1503
+      ],
+      "logicalHeight": 122,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "oram-bridge"
+      ]
+    },
+    {
+      "id": "oram-walk-08",
+      "kind": "human",
+      "key": "oram",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v015/oram-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1737258,
+      "sha256": "5c5bdaad9722f9ad313724939df1c7ee855d9cee8925c84bb84361fb12ad6e27",
+      "alphaBounds": [
+        112,
+        20,
+        968,
+        1512
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        490,
+        1512
+      ],
+      "logicalHeight": 122,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V019 promotion of unchanged V015 cycle; exact native onboard actor only. Generated game motion, not certified film likeness or motion.",
+      "rooms": [
+        "bridge"
+      ],
+      "actors": [
+        "oram-bridge"
+      ]
+    },
+    {
+      "id": "prop-seat-covenant-bridge",
+      "kind": "prop",
+      "key": "bridge-detail-1",
+      "state": "idle",
+      "path": "/assets/openai/sprites/alien-covenant-v015/prop-seat-covenant-bridge.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2162292,
+      "sha256": "94c3b6f92e11d5554ff800270c74debcb1e32947be2324e62a6f5c5299b49b6f",
+      "alphaBounds": [
+        30,
+        38,
+        973,
+        1498
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        501.5,
+        1498
+      ],
+      "logicalHeight": 100,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V020: unchanged V015 production-concept seat at exact inert native occurrences. Final-film variant and 1:1 fidelity are not certified.",
+      "rooms": [
+        "bridge"
+      ],
+      "imagePolicy": "transparent-sprite",
+      "instances": [
+        "bridge-detail-1",
+        "bridge-detail-2",
+        "bridge-detail-3"
+      ]
+    },
+    {
+      "id": "prop-seat-lander",
+      "kind": "prop",
+      "key": "landercockpit-f10-0",
+      "state": "idle",
+      "path": "/assets/openai/sprites/alien-covenant-v015/prop-seat-lander.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2261677,
+      "sha256": "5db3e5b8a9cd19f12a2ceb1578119332231112c59f7c29a60b7b6e3c7924ca46",
+      "alphaBounds": [
+        38,
+        46,
+        984,
+        1492
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        511.0,
+        1492
+      ],
+      "logicalHeight": 100,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "V020: unchanged V015 production-concept seat at exact inert native occurrences. Final-film variant and 1:1 fidelity are not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "imagePolicy": "transparent-sprite",
+      "instances": [
+        "landercockpit-f10-0"
+      ]
+    },
+    {
+      "id": "faris-walk-01",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1801547,
+      "sha256": "4c1e46dd8f2ad5075ec60436509ae3de166f99fb632a31ca822ba8a7b26319ea",
+      "alphaBounds": [
+        104,
+        30,
+        885,
+        1510
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        511.5,
+        1510
+      ],
+      "logicalHeight": 121.75320296695887,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-02",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1726346,
+      "sha256": "48c5da24066c2692da46ceceea5d7f83d67dbae51905fee4e039ff9b1dd0032b",
+      "alphaBounds": [
+        153,
+        21,
+        835,
+        1502
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        651.0,
+        1502
+      ],
+      "logicalHeight": 121.83546864463923,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-03",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1649838,
+      "sha256": "af6849853aa05465ed335814b481e89e6a2f47d7e1445a27830d8e1b4c4056cc",
+      "alphaBounds": [
+        211,
+        26,
+        803,
+        1487
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        554.0,
+        1487
+      ],
+      "logicalHeight": 120.19015509103168,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-04",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1733966,
+      "sha256": "854eead830e02029f963204830bdc39dba0c2d5e810dbdf3abd314780506ed6f",
+      "alphaBounds": [
+        129,
+        25,
+        866,
+        1508
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        212.5,
+        1508
+      ],
+      "logicalHeight": 122.0,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-05",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-05.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1775084,
+      "sha256": "032e259179381a4a81e8858cbc422b6d7aee6fd5dfe6b97db329a848a25ca743",
+      "alphaBounds": [
+        88,
+        26,
+        915,
+        1502
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        494.5,
+        1502
+      ],
+      "logicalHeight": 121.42414025623735,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-06",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1757383,
+      "sha256": "3dbff1fefb844cc3eab4576e52de110e0331d78f69b76320f5a6eac66ee8c7a3",
+      "alphaBounds": [
+        85,
+        27,
+        874,
+        1489
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        514.0,
+        1489
+      ],
+      "logicalHeight": 120.27242076871207,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-07",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1591589,
+      "sha256": "a6140d99af7892dc6b302da7b118353ff1875c01359c8e0b0c233c42271149a8",
+      "alphaBounds": [
+        194,
+        29,
+        812,
+        1492
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        538.5,
+        1492
+      ],
+      "logicalHeight": 120.35468644639245,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "faris-walk-08",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v021/faris-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1706140,
+      "sha256": "f46b7c83872564e320cb3e136941764d4a8b1635923d13cf605e812c1cd7fd55",
+      "alphaBounds": [
+        143,
+        28,
+        795,
+        1476
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        245.0,
+        1476
+      ],
+      "logicalHeight": 119.12070128118678,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landercockpit"
+      ],
+      "actors": [
+        "faris-cockpit"
+      ]
+    },
+    {
+      "id": "karine-walk-01",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2023012,
+      "sha256": "17fda0238f95020013495184cef5eb48e78428b2627be9facfa613bff9eba1f7",
+      "alphaBounds": [
+        102,
+        15,
+        878,
+        1501
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        492.0,
+        1501
+      ],
+      "logicalHeight": 122.0,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-02",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1948443,
+      "sha256": "a73f04991094084fb47e4a032dc98551d18ce4bdb194ec7b881661774b1c1a6e",
+      "alphaBounds": [
+        133,
+        18,
+        842,
+        1494
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        681.0,
+        1494
+      ],
+      "logicalHeight": 121.17900403768506,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-03",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1856618,
+      "sha256": "9d32a35e9312184179890e3179c55801a21dad4a06ffdc66fdf2e9e22be3b2a5",
+      "alphaBounds": [
+        175,
+        34,
+        802,
+        1509
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        539.0,
+        1509
+      ],
+      "logicalHeight": 121.09690444145357,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-04",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1913021,
+      "sha256": "8bb88e62513f779efb307c225e41d3b9644409dbb6604062bb78fef3f6604bfe",
+      "alphaBounds": [
+        142,
+        33,
+        852,
+        1500
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        327.0,
+        1500
+      ],
+      "logicalHeight": 120.44010767160162,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-05",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-05.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1932882,
+      "sha256": "cd1533fddd105e5c592fe74bffac373330a2458095cb6e06ee730747dc0799e0",
+      "alphaBounds": [
+        80,
+        20,
+        925,
+        1500
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        486.5,
+        1500
+      ],
+      "logicalHeight": 121.50740242261104,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-06",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1913000,
+      "sha256": "de5ad6f03163a141caf60f9b0bc0b74ccf64011281a2d7c4fba2758620adcb75",
+      "alphaBounds": [
+        101,
+        22,
+        866,
+        1487
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        525.0,
+        1487
+      ],
+      "logicalHeight": 120.27590847913864,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-07",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1828215,
+      "sha256": "f32799d7f17b0a7c85b703335a2b5d0199d31cf5054649fea6a5ebac3a79cece",
+      "alphaBounds": [
+        177,
+        22,
+        801,
+        1505
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        521.0,
+        1505
+      ],
+      "logicalHeight": 121.75370121130553,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "karine-walk-08",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v022/karine-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1974536,
+      "sha256": "104e637149315d62d1618c65cefa2ce1647e8aa7e834c0b022a328f0560122c9",
+      "alphaBounds": [
+        110,
+        23,
+        870,
+        1505
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        216.5,
+        1505
+      ],
+      "logicalHeight": 121.67160161507402,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "landerhold"
+      ],
+      "actors": [
+        "karine-hold"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-01",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2291156,
+      "sha256": "57c86e7461e7c7c2e6644048aa90aad4b090964ab4fcaff93aa7c850e8f6a4c4",
+      "alphaBounds": [
+        84,
+        43,
+        927,
+        1469
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        473.5,
+        1469
+      ],
+      "logicalHeight": 134.20040622884224,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-02",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2192097,
+      "sha256": "219300649a6485680982cea6c58169d4481d4f18171cf3f6268d6200fb9e5433",
+      "alphaBounds": [
+        98,
+        41,
+        933,
+        1478
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        506.0,
+        1478
+      ],
+      "logicalHeight": 135.23561272850372,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-03",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2020923,
+      "sha256": "71abf16ff1876dfe8de21de14e1e2dfaa33af1c9b792262d243e0f1d0370e7ef",
+      "alphaBounds": [
+        151,
+        33,
+        934,
+        1478
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        508.5,
+        1478
+      ],
+      "logicalHeight": 135.98849018280296,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-04",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2122269,
+      "sha256": "015b3b5c3c00d4ebcc7c372f25d9e614356d59e2eca870e1f43f3411fe06839c",
+      "alphaBounds": [
+        89,
+        30,
+        860,
+        1507
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        548.75,
+        1507
+      ],
+      "logicalHeight": 139.0,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-05",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-05.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2245852,
+      "sha256": "9c9783a066e346b0873aa57a371e3b5cd7ee615b96fdd27e23dd1fb40af209fb",
+      "alphaBounds": [
+        41,
+        59,
+        986,
+        1446
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        518.5,
+        1446
+      ],
+      "logicalHeight": 130.53012863913338,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-06",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2220830,
+      "sha256": "a53e7347b4a29c5ffc941b52ad5fedaafd4f24c8e0adde9cce541ba553c3f8a7",
+      "alphaBounds": [
+        107,
+        56,
+        916,
+        1472
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        504.0,
+        1472
+      ],
+      "logicalHeight": 133.25930941096817,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-07",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2080146,
+      "sha256": "db28bae40e7db305d2a99632f93f0c3170a0f6031fc132c2c53807d2bc852a2d",
+      "alphaBounds": [
+        120,
+        23,
+        829,
+        1488
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        496.25,
+        1488
+      ],
+      "logicalHeight": 137.87068381855113,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk-08",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v023/tennessee-eva-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2143703,
+      "sha256": "b2d6b0f16dded9b8391ad24efe6e5a81534590307918147eaaba6b5f5582e015",
+      "alphaBounds": [
+        140,
+        23,
+        991,
+        1454
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        550.0,
+        1454
+      ],
+      "logicalHeight": 134.6709546377793,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "sailaccess"
+      ],
+      "actors": [
+        "tennessee-eva"
+      ]
+    },
+    {
+      "id": "weyland-walk-01",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1350374,
+      "sha256": "b27fb515196b9291ed40cf8cecc8e3e1c2da9c10e8177d9692c08225a4e3cbe7",
+      "alphaBounds": [
+        197,
+        16,
+        805,
+        1528
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        479.5,
+        1528
+      ],
+      "logicalHeight": 122.0,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-02",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1341109,
+      "sha256": "d298085f16087b77182b857ece9147bdda19b7e5df1535d38e197615a0cf70b5",
+      "alphaBounds": [
+        221,
+        22,
+        738,
+        1512
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        499.5,
+        1512
+      ],
+      "logicalHeight": 120.22486772486772,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-03",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1287807,
+      "sha256": "9d1a404412fd9b7418ab091214d48aaf5449eb3034b9a927ef9c84295a7104c4",
+      "alphaBounds": [
+        252,
+        20,
+        662,
+        1524
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        497.5,
+        1524
+      ],
+      "logicalHeight": 121.35449735449735,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-04",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1422110,
+      "sha256": "c81699e01374ffa993dfb4ba47b9f1d41114cab888ad4c5ec1a2a81944bec810",
+      "alphaBounds": [
+        138,
+        21,
+        819,
+        1522
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        503.5,
+        1522
+      ],
+      "logicalHeight": 121.11243386243386,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-05",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-05.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1375224,
+      "sha256": "d1939d58c3097439ba44aad77bae6886a52992b53539347d69eb0cee8e4a4301",
+      "alphaBounds": [
+        119,
+        26,
+        840,
+        1512
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        501.5,
+        1512
+      ],
+      "logicalHeight": 119.90211640211639,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-06",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1358035,
+      "sha256": "969e54911c864c3fa2bcaff75256df0d6c22ee4dc031abfbac7090bac895ea84",
+      "alphaBounds": [
+        175,
+        27,
+        772,
+        1513
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        507.5,
+        1513
+      ],
+      "logicalHeight": 119.90211640211639,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-07",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1282411,
+      "sha256": "b2c05a83a1fc6e9d736467f4d6f7d19751fcecc7d79929f8c59729aac2a819ed",
+      "alphaBounds": [
+        233,
+        27,
+        688,
+        1509
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        520.0,
+        1509
+      ],
+      "logicalHeight": 119.57936507936508,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "weyland-walk-08",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v024/weyland-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1361576,
+      "sha256": "12ef699d350f2ff7a36ff9c118bfed9eeec5dbdb3bc150d67c5dbc1f16c01308",
+      "alphaBounds": [
+        186,
+        24,
+        807,
+        1512
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        510.5,
+        1512
+      ],
+      "logicalHeight": 120.06349206349206,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-01",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1963803,
+      "sha256": "3b61fbbe47bb6c5e2e2556d40c724cd13266c0a88b801ca05ef8966e23afd3a0",
+      "alphaBounds": [
+        165,
+        15,
+        846,
+        1519
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        494.5,
+        1519
+      ],
+      "logicalHeight": 120.79526003949967,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-02",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1880867,
+      "sha256": "c53f7720d7e9d24819c0b04fcfd7af4f159cd4ec36affb29a1f907899c7ab833",
+      "alphaBounds": [
+        122,
+        14,
+        871,
+        1510
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        504.0,
+        1510
+      ],
+      "logicalHeight": 120.15273206056617,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-03",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1811804,
+      "sha256": "c621d191a7501d457bc77f386e3e089d5f34a1248173dabd585eabab195a0ae3",
+      "alphaBounds": [
+        224,
+        14,
+        850,
+        1524
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        508.0,
+        1524
+      ],
+      "logicalHeight": 121.2771560236998,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-04",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1910638,
+      "sha256": "e9cd8f184d0a71638a05701d17dce9683a823f2d61a3d6c309fc2074037d6f0f",
+      "alphaBounds": [
+        144,
+        8,
+        946,
+        1515
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        501.0,
+        1515
+      ],
+      "logicalHeight": 121.03620803159974,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-05",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-05.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1971513,
+      "sha256": "2780931c3bc1da7fbd0b1ecbc738e5472cd9fbc8be849a45d7a785e152233197",
+      "alphaBounds": [
+        46,
+        12,
+        980,
+        1521
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        480.75,
+        1521
+      ],
+      "logicalHeight": 121.1968400263331,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-06",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1842580,
+      "sha256": "7a4b0d71ae0ddf3383b0b72b5403be9482a387e861e133b8ffeea5dc761084c4",
+      "alphaBounds": [
+        103,
+        13,
+        849,
+        1505
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        509.0,
+        1505
+      ],
+      "logicalHeight": 119.83146807109941,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-07",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1782387,
+      "sha256": "86f4597af8c48d76b1d00eeb9ca514394fef7e043654a49e53158d9510f2db71",
+      "alphaBounds": [
+        232,
+        23,
+        816,
+        1511
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        502.5,
+        1511
+      ],
+      "logicalHeight": 119.51020408163265,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-08",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1944060,
+      "sha256": "1d634cd3d3e647cadf2b8e35f7452744a0c7a7ffae0440f922c9c162ba78ce05",
+      "alphaBounds": [
+        83,
+        10,
+        948,
+        1492
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        474.5,
+        1492
+      ],
+      "logicalHeight": 119.02830809743251,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-01",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-01.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1801334,
+      "sha256": "2f19ef90eedc11ecbdf6166d6f3eb6dcf1475491ef3211a4777a360613aaecbd",
+      "alphaBounds": [
+        107,
+        8,
+        901,
+        1523
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        518.5,
+        1523
+      ],
+      "logicalHeight": 121.67873601053324,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-02",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-02.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1892764,
+      "sha256": "03ffe8538131e98734bbe20976519853967ee103ea7431acc28a87de165d4189",
+      "alphaBounds": [
+        127,
+        14,
+        902,
+        1511
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        493.5,
+        1511
+      ],
+      "logicalHeight": 120.23304805793285,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-03",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-03.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1766418,
+      "sha256": "7ddbdb571c3d86f371aaf2392dc6b20c82ef64a99d57e192971f3dcacf0e661b",
+      "alphaBounds": [
+        188,
+        9,
+        745,
+        1515
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        503.25,
+        1515
+      ],
+      "logicalHeight": 120.95589203423305,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-04",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-04.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1892864,
+      "sha256": "058bb184f566469dd8a9067286d66a07fe4fe790b93c8499b12f6fc8bef9615c",
+      "alphaBounds": [
+        79,
+        7,
+        888,
+        1499
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        524.5,
+        1499
+      ],
+      "logicalHeight": 119.83146807109941,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-05",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-05.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1921556,
+      "sha256": "5b2fdd0072f2e8df9e8356dc7ff7b03f22d5f90f9e9951151d412a0852016dc1",
+      "alphaBounds": [
+        80,
+        8,
+        936,
+        1527
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        509.0,
+        1527
+      ],
+      "logicalHeight": 122.0,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-06",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-06.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1915438,
+      "sha256": "f947bd117c5ca502f610429f2163eeda587aad4315117172c91341459e70bd2c",
+      "alphaBounds": [
+        127,
+        10,
+        916,
+        1515
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        491.75,
+        1515
+      ],
+      "logicalHeight": 120.87557603686636,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-07",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-07.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1722088,
+      "sha256": "0205c9240c9da87b1b46e6d6735233b0991604076cbcc055b2e3f7d3b34e5441",
+      "alphaBounds": [
+        182,
+        7,
+        755,
+        1523
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        506.5,
+        1523
+      ],
+      "logicalHeight": 121.75905200789994,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-08",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "path": "/assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1863068,
+      "sha256": "0fa6593239640a925abd229dd70dfb1d9bb0562667ac4029299fbe7e828cc7ef",
+      "alphaBounds": [
+        91,
+        9,
+        859,
+        1528
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        502.5,
+        1528
+      ],
+      "logicalHeight": 122.0,
+      "sourceFacing": -1,
+      "verified1to1": false,
+      "note": "Generated pose; only the declared state and consumer are available. Film fidelity is not certified.",
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ]
     }
   ],
   "cycles": [
@@ -2865,6 +5021,176 @@
         "upworth-walk-06",
         "upworth-walk-07",
         "upworth-walk-08"
+      ]
+    },
+    {
+      "id": "ricks-walk",
+      "kind": "human",
+      "key": "ricks",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "ricks-bridge"
+      ],
+      "angularFrequency": 1.8,
+      "frames": [
+        "ricks-walk-01",
+        "ricks-walk-02",
+        "ricks-walk-03",
+        "ricks-walk-04",
+        "ricks-walk-05",
+        "ricks-walk-06",
+        "ricks-walk-07",
+        "ricks-walk-08"
+      ]
+    },
+    {
+      "id": "oram-walk",
+      "kind": "human",
+      "key": "oram",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "oram-bridge"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "oram-walk-01",
+        "oram-walk-02",
+        "oram-walk-03",
+        "oram-walk-04",
+        "oram-walk-05",
+        "oram-walk-06",
+        "oram-walk-07",
+        "oram-walk-08"
+      ]
+    },
+    {
+      "id": "faris-walk",
+      "kind": "human",
+      "key": "faris",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "faris-cockpit"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "faris-walk-01",
+        "faris-walk-02",
+        "faris-walk-03",
+        "faris-walk-04",
+        "faris-walk-05",
+        "faris-walk-06",
+        "faris-walk-07",
+        "faris-walk-08"
+      ]
+    },
+    {
+      "id": "karine-walk",
+      "kind": "human",
+      "key": "karine",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "karine-hold"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "karine-walk-01",
+        "karine-walk-02",
+        "karine-walk-03",
+        "karine-walk-04",
+        "karine-walk-05",
+        "karine-walk-06",
+        "karine-walk-07",
+        "karine-walk-08"
+      ]
+    },
+    {
+      "id": "tennessee-eva-walk",
+      "kind": "human",
+      "key": "tennessee-eva",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "tennessee-eva"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "tennessee-eva-walk-01",
+        "tennessee-eva-walk-02",
+        "tennessee-eva-walk-03",
+        "tennessee-eva-walk-04",
+        "tennessee-eva-walk-05",
+        "tennessee-eva-walk-06",
+        "tennessee-eva-walk-07",
+        "tennessee-eva-walk-08"
+      ]
+    },
+    {
+      "id": "weyland-walk",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "weyland-opening"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "weyland-walk-01",
+        "weyland-walk-02",
+        "weyland-walk-03",
+        "weyland-walk-04",
+        "weyland-walk-05",
+        "weyland-walk-06",
+        "weyland-walk-07",
+        "weyland-walk-08"
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "walter-injured-right-walk-01",
+        "walter-injured-right-walk-02",
+        "walter-injured-right-walk-03",
+        "walter-injured-right-walk-04",
+        "walter-injured-right-walk-05",
+        "walter-injured-right-walk-06",
+        "walter-injured-right-walk-07",
+        "walter-injured-right-walk-08"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "walter-injured-left-walk-01",
+        "walter-injured-left-walk-02",
+        "walter-injured-left-walk-03",
+        "walter-injured-left-walk-04",
+        "walter-injured-left-walk-05",
+        "walter-injured-left-walk-06",
+        "walter-injured-left-walk-07",
+        "walter-injured-left-walk-08"
       ]
     }
   ]

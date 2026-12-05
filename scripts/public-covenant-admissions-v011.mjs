@@ -6,6 +6,94 @@ import { COVENANT_SOURCE_V011, COVENANT_PUBLIC_V011, COVENANT_ASSETS_V011,
   COVENANT_SOURCE_ONLY_ASSETS_V015, COVENANT_SOURCE_ONLY_PROVENANCE_V015 } from './build-covenant-v011.mjs';
 
 const SOURCE_FILES = new Set([
+  'docs/covenant/history/RUNTIME_V024.json',
+  'docs/covenant/NPC_WALK_ADMISSIONS_V025.json',
+  'scripts/qa-covenant-npc-v025.py',
+  'scripts/build-covenant-bible-v025.py',
+  'docs/covenant/BIBLE_COVENANT_V025.json',
+  'docs/covenant/BIBLE_COVENANT_V025.md',
+  'docs/covenant/BIBLE_COVENANT_V025.html',
+  'docs/covenant/qa/v025/browser.json',
+  'docs/covenant/qa/v025/desktop-nave-normal.png',
+  'docs/covenant/qa/v025/desktop-nave-failed-walter-phase.png',
+  'docs/covenant/qa/v025/desktop-returncryo-normal.png',
+  'docs/covenant/qa/v025/desktop-returncryo-failed-walter-phase.png',
+  'docs/covenant/qa/v025/mobile-nave-normal.png',
+  'docs/covenant/qa/v025/mobile-nave-failed-walter-phase.png',
+  'docs/covenant/qa/v025/mobile-returncryo-normal.png',
+  'docs/covenant/qa/v025/mobile-returncryo-failed-walter-phase.png',
+  'docs/covenant/history/RUNTIME_V023.json',
+  'docs/covenant/NPC_WALK_ADMISSIONS_V024.json',
+  'scripts/qa-covenant-npc-v024.py',
+  'scripts/build-covenant-bible-v024.py',
+  'docs/covenant/BIBLE_COVENANT_V024.json',
+  'docs/covenant/BIBLE_COVENANT_V024.md',
+  'docs/covenant/BIBLE_COVENANT_V024.html',
+  'docs/covenant/qa/v024/browser.json',
+  'docs/covenant/qa/v024/desktop-normal.png',
+  'docs/covenant/qa/v024/desktop-failed-weyland-phase.png',
+  'docs/covenant/qa/v024/mobile-normal.png',
+  'docs/covenant/qa/v024/mobile-failed-weyland-phase.png',
+  'docs/covenant/history/RUNTIME_V022.json',
+  'docs/covenant/NPC_WALK_ADMISSIONS_V023.json',
+  'scripts/qa-covenant-npc-v023.py',
+  'scripts/build-covenant-bible-v023.py',
+  'docs/covenant/BIBLE_COVENANT_V023.json',
+  'docs/covenant/BIBLE_COVENANT_V023.md',
+  'docs/covenant/BIBLE_COVENANT_V023.html',
+  'docs/covenant/qa/v023/browser.json',
+  'docs/covenant/qa/v023/desktop-normal.png',
+  'docs/covenant/qa/v023/desktop-failed-tennessee-phase.png',
+  'docs/covenant/qa/v023/mobile-normal.png',
+  'docs/covenant/qa/v023/mobile-failed-tennessee-phase.png',
+  'docs/covenant/history/RUNTIME_V021.json',
+  'docs/covenant/NPC_WALK_ADMISSIONS_V022.json',
+  'scripts/qa-covenant-npc-v022.py',
+  'scripts/build-covenant-bible-v022.py',
+  'docs/covenant/BIBLE_COVENANT_V022.json',
+  'docs/covenant/BIBLE_COVENANT_V022.md',
+  'docs/covenant/BIBLE_COVENANT_V022.html',
+  'docs/covenant/qa/v022/browser.json',
+  'docs/covenant/qa/v022/desktop-normal.png',
+  'docs/covenant/qa/v022/desktop-failed-karine-phase.png',
+  'docs/covenant/qa/v022/mobile-normal.png',
+  'docs/covenant/qa/v022/mobile-failed-karine-phase.png',
+  'docs/covenant/history/RUNTIME_V020.json',
+  'docs/covenant/NPC_WALK_ADMISSIONS_V021.json',
+  'scripts/qa-covenant-npc-v021.py',
+  'scripts/build-covenant-bible-v021.py',
+  'docs/covenant/BIBLE_COVENANT_V021.json',
+  'docs/covenant/BIBLE_COVENANT_V021.md',
+  'docs/covenant/BIBLE_COVENANT_V021.html',
+  'docs/covenant/qa/v021/browser.json',
+  'docs/covenant/qa/v021/normal.png',
+  'docs/covenant/qa/v021/failed-faris-phase.png',
+  'docs/covenant/history/RUNTIME_V019.json',
+  'docs/covenant/PROP_ADMISSIONS_V020.json',
+  'scripts/qa-covenant-props-v020.py',
+  'scripts/build-covenant-bible-v020.py',
+  'docs/covenant/BIBLE_COVENANT_V020.json',
+  'docs/covenant/BIBLE_COVENANT_V020.md',
+  'docs/covenant/BIBLE_COVENANT_V020.html',
+  'docs/covenant/qa/v020/browser.json',
+  'docs/covenant/qa/v020/bridge-normal.png',
+  'docs/covenant/qa/v020/bridge-fallback.png',
+  'docs/covenant/qa/v020/landercockpit-normal.png',
+  'docs/covenant/qa/v020/landercockpit-fallback.png',
+  'scripts/covenant-historical-runtime-v019.mjs',
+  'docs/covenant/history/RUNTIME_V017.json',
+  'docs/covenant/history/sprite-art-v017.js.txt',
+  'docs/covenant/history/sprite-registry-v017.js.txt',
+  'docs/covenant/history/covenant-v017.html',
+  'docs/covenant/NPC_WALK_ADMISSIONS_V019.json',
+  'scripts/qa-covenant-npc-v019.py',
+  'scripts/build-covenant-bible-v019.py',
+  'docs/covenant/BIBLE_COVENANT_V019.json',
+  'docs/covenant/BIBLE_COVENANT_V019.md',
+  'docs/covenant/BIBLE_COVENANT_V019.html',
+  'docs/covenant/qa/v019/browser.json',
+  'docs/covenant/qa/v019/npc-bridge-normal.png',
+  'docs/covenant/qa/v019/npc-bridge-failed-phase.png',
   'scripts/covenant-local-recovery-20261126.mjs',
   'scripts/verify-covenant-local-recovery-20261126.mjs',
   'scripts/package-covenant-sprites-v017.py',
@@ -92,11 +180,17 @@ const SOURCE_ONLY_PNG_PATHS_V015 = new Set([
   'prop-console-covenant-bridge',
   'prop-console-lander-main'
 ].map(id => COVENANT_SOURCE_ONLY_ASSETS_V015 + '/' + id + '.png'));
+const PROMOTED_WALK_PNG_PATHS_V019 = new Set([...SOURCE_ONLY_PNG_PATHS_V015]
+  .filter(path => /\/(?:ricks|oram)-walk-0[1-8]\.png$/.test(path)));
+const PROMOTED_SEAT_PNG_PATHS_V020 = new Set([
+  COVENANT_SOURCE_ONLY_ASSETS_V015 + '/prop-seat-covenant-bridge.png',
+  COVENANT_SOURCE_ONLY_ASSETS_V015 + '/prop-seat-lander.png'
+]);
 const cache = new Map();
 
 function admittedAssets(built) {
   const manifests = built ? [COVENANT_MANIFEST_V011]
-    : [...COVENANT_ASSET_ROOTS.map(base => base + '/manifest.json'), COVENANT_SOURCE_ONLY_PROVENANCE_V015];
+    : COVENANT_ASSET_ROOTS.map(base => base + '/manifest.json');
   const assets = new Set();
   for (const manifestPath of manifests) {
     const url = new URL('../' + manifestPath, import.meta.url);
@@ -153,10 +247,12 @@ export function publicCovenantPathAdmissionV011(path, { directory = false, built
   if (architecture !== null) return architecture;
   const recovered = covenantLocalRecoveryAdmission(path, { directory, built });
   if (recovered !== null) return recovered;
-  // Intercept the entire V015 tree before the host's general image policy.
-  // Its reviewed originals are archived in source; none may enter a built release.
-  if (path === COVENANT_SOURCE_ONLY_ASSETS_V015) return !built && directory;
+  // V019's sixteen walk frames and V020's two seats are the only promoted
+  // V015 originals. Consoles, metadata and unknown paths remain source-only.
+  if (path === COVENANT_SOURCE_ONLY_ASSETS_V015) return directory;
   if (path.startsWith(COVENANT_SOURCE_ONLY_ASSETS_V015 + '/')) {
+    if (built) return !directory && (PROMOTED_WALK_PNG_PATHS_V019.has(path)
+      || PROMOTED_SEAT_PNG_PATHS_V020.has(path)) && admittedAssets(true).has(path);
     return !built && !directory && (path === COVENANT_SOURCE_ONLY_PROVENANCE_V015
       || SOURCE_ONLY_PNG_PATHS_V015.has(path) && admittedAssets(false).has(path));
   }

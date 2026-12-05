@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { WEAPONS } from '../src/content-core-v50.js';
+import { execFileSync } from 'node:child_process';
+import { WEAPONS, WORLDS, LEVEL_SEEDS } from '../src/content-core-v50.js';
+import { getArsenalProfileV188 } from '../src/weapon-arsenal-v188.js';
+import { ARCHIVE_RELAY_CAMPAIGN_V122 } from '../src/archive-relay-state-v122.js';
+import { buildArchiveRelayLevelV122 } from '../src/archive-relay-runtime-v122.js';
+import { missionV136 } from './forge-native-host-v136.mjs';
 import { USER_EQUIPMENT_V95 } from '../src/user-equipment-v95.js';
 import { resolveHeldWeaponProfileV125 } from '../src/held-weapon-profiles-v125.js';
 import { getHeldWeaponPoseV125 } from '../src/held-weapon-renderer-v125.js';
@@ -8,6 +13,7 @@ import { resolvePlayerBodyRigV125 } from '../src/player-body-rig-v125.js';
 import { startTacticalReloadV77, pressTacticalReloadV77, updateTacticalReloadV77,
   cancelTacticalReloadV77, captureTacticalReloadV77, restoreTacticalReloadV77,
   getTacticalReloadHudV77 } from '../src/tactical-reload-v77.js';
+import { recordTacticalReloadTransferV77 } from '../src/tactical-reload-v77.js';
 import { getReloadPresentationProgressV163 as progress,
   RELOAD_DISCARD_PROGRESS_V163 } from '../src/reload-presentation-v163.js';
 
@@ -20,6 +26,80 @@ const pose = (a, w, aim = { x: a.facing, y: 0 }) => getHeldWeaponPoseV125({ acto
 const near = (a, b, epsilon = 1e-8) => assert.ok(Math.abs(a - b) <= epsilon, `${a} differs from ${b}`);
 const samePoint = (a, b) => { near(a.x, b.x); near(a.y, b.y); };
 const outcomes = { failed: .2, success: .44, perfect: .54 };
+
+test('ordinary numeric reload restore cannot opt itself into partial-transfer credits',()=>{
+  const w=named('M41A Pulse Rifle'),a=actor();assert.equal(startTacticalReloadV77(a,w),true);
+  const before=[a.ammo,a.ammoReserve];a.ammo+=2;a.ammoReserve-=2;
+  assert.equal(recordTacticalReloadTransferV77(a,...before),true);
+  const state=captureTacticalReloadV77(a),target=actor({ammo:a.ammo,ammoReserve:a.ammoReserve});
+  assert.equal(restoreTacticalReloadV77(target,state,w),false);
+  assert.equal(target.tacticalReload,null);assert.deepEqual([target.ammo,target.ammoReserve],[a.ammo,a.ammoReserve]);
+  // The trusted native owner may opt in, but must corroborate its receipt:
+  // the V188 integration regressions separately reject missing/forged proofs.
+  assert.equal(restoreTacticalReloadV77(target,state,w,{allowPartialTransfer:true}),true);
+});
+
+test('the native browser transfer oracle accepts a reserve-limited load and rejects lost or duplicated rounds', () => {
+  const w = named('M41A Pulse Rifle'), cases = [];
+  for (const [ammo, reserve] of [[0, 14], [7, 72]]) {
+    const a = actor({ ammo, ammoReserve: reserve, magazineSize: 18 });
+    const before = { player: { ammo, reserve, magazineSize: 18 } };
+    assert.equal(startTacticalReloadV77(a, w), true);
+    const during = { player: { ...before.player }, reload: captureTacticalReloadV77(a) };
+    updateTacticalReloadV77(a, a.tacticalReload.completeAt + 1, { weapon: w });
+    cases.push({ before, after: { player: { ammo: a.ammo, reserve: a.ammoReserve }, reload: a.tacticalReload }, loading: [during] });
+  }
+  const results = JSON.parse(execFileSync('python3', ['-B', '-c', String.raw`
+import ast,copy,json,sys
+from pathlib import Path
+tree=ast.parse(Path(sys.argv[1]).read_text())
+node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='reload_transfer_matches')
+scope={};exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual reload oracle>','exec'),scope)
+verify=scope[node.name];results=[]
+for case in json.loads(sys.argv[2]):
+ before,after,loading=case['before'],case['after'],case['loading']
+ result=[verify(before,after,loading)]
+ for key in ['ammo','reserve']:
+  bad=copy.deepcopy(after);bad['player'][key]+=1;result.append(verify(before,bad,loading))
+ bad=copy.deepcopy(after);bad['reload']['roundsLoaded']+=1;result.append(verify(before,bad,loading))
+ bad=copy.deepcopy(after);bad['reload']['transferred']=False;result.append(verify(before,bad,loading))
+ bad=copy.deepcopy(loading);bad[0]['player']['ammo']+=1;result.append(verify(before,after,bad))
+ results.append(result)
+print(json.dumps(results))
+`, new URL('./qa-reload-branches-v163.py', import.meta.url).pathname, JSON.stringify(cases)], { encoding: 'utf8' }));
+  assert.deepEqual(results, [[true, false, false, false, false, false], [true, false, false, false, false, false]]);
+});
+
+test('the browser oracle requires the exact V171 insertion beat and cumulative metadata for each specialized feed',()=>{
+  // Declared oracle-input fixtures, not browser gameplay. Native-composition
+  // counterparts cover the actual V171/V77 accounting and save owners.
+  const cases=['tube','cylinder','tank','belt','cell','single'].map(kind=>{
+    const loaded=kind==='single'?1:3,progress=kind==='tube'?.5:kind==='cylinder'?.78:kind==='single'?.90:.88;
+    const delta=kind==='tube'?1:loaded;
+    const before={player:{ammo:0,reserve:10,magazineSize:loaded},arsenal:{bridged:true,kind}};
+    const after={player:{ammo:loaded,reserve:10-loaded},reload:{phase:'complete',transferred:true,roundsLoaded:loaded,bonusRemaining:0,result:'normal',profile:{perfectBonusRounds:3}}};
+    const loading=[{player:{ammo:delta,reserve:10-delta},reload:{phase:'reloading',transferred:true,roundsLoaded:delta,bonusRemaining:0},arsenal:{pending:{progress,planned:loaded,inserted:delta}}}];
+    return {before,after,loading};
+  });
+  const results=JSON.parse(execFileSync('python3',['-B','-c',String.raw`
+import ast,copy,json,sys
+from pathlib import Path
+tree=ast.parse(Path(sys.argv[1]).read_text())
+node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='reload_transfer_matches')
+scope={};exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual reload oracle>','exec'),scope)
+verify=scope[node.name];results=[]
+for case in json.loads(sys.argv[2]):
+ before,after,loading=case['before'],case['after'],case['loading'];row=[verify(before,after,loading)]
+ bad=copy.deepcopy(loading);bad[0]['arsenal']['pending']['progress']=.1;row.append(verify(before,after,bad))
+ bad=copy.deepcopy(loading);bad[0]['reload']['roundsLoaded']=0;row.append(verify(before,after,bad))
+ bad=copy.deepcopy(loading);bad[0]['player']['reserve']+=1;row.append(verify(before,after,bad))
+ bad=copy.deepcopy(loading);bad[0]['reload']['bonusRemaining']=1;row.append(verify(before,after,bad))
+ bad=copy.deepcopy(after);bad['reload']['result']='perfect';row.append(verify(before,bad,loading))
+ results.append(row)
+print(json.dumps(results))
+`,new URL('./qa-reload-branches-v163.py',import.meta.url).pathname,JSON.stringify(cases)],{encoding:'utf8'}));
+  assert.deepEqual(results,cases.map(()=>[true,false,false,false,false,false]));
+});
 
 test('the accepted second press cannot jump the native hand, rigid weapon or service phase', () => {
   const w = named('M41A Pulse Rifle');
@@ -176,3 +256,57 @@ test('presentation is pure and malformed or legacy minimalist states remain fini
     const value = progress(state); assert.ok(Number.isFinite(value) && value >= 0 && value <= 1);
   }
 });
+
+// Declared production-composition fixtures; the shared host only supplies
+// DOM/image/RAF doubles. No actor, capacity or inventory assignment is used.
+for (const [id, catalogueCapacity, nativeCapacity] of [
+  ['weapon-141-357-magnum-revolver-prototype', 44, 6], ['weapon-011-m83-sadar', 72, 1]
+]) {
+  test(id + ': browser admission follows the exact native bridge and preserves the original ammunition issue', () => {
+    const weapon = WEAPONS.find(entry => entry.id === id);
+    const world = WORLDS.find(entry => entry.id === ARCHIVE_RELAY_CAMPAIGN_V122.worldId) || WORLDS[0];
+    const options = { weapon, world, campaign: ARCHIVE_RELAY_CAMPAIGN_V122,
+      missionLevel: buildArchiveRelayLevelV122({ world, campaign: ARCHIVE_RELAY_CAMPAIGN_V122, levelSeeds: LEVEL_SEEDS, seed: 426 }) };
+    const engine = missionV136(options).engine;
+    const historical = missionV136({ ...options, arsenalFeedsV188: false }).engine;
+    try {
+      assert.equal(weapon.magazine, catalogueCapacity);
+      assert.equal(historical.player.magazineSize, catalogueCapacity);
+      assert.equal(engine.player.magazineSize, nativeCapacity);
+      const a = engine.player, before = [a.ammo, a.ammoReserve];
+      assert.equal(a.ammo + a.ammoReserve, historical.player.ammo + historical.player.ammoReserve);
+      const initial = { kind: engine.isArchiveRelayV122(), forge: Boolean(engine.forgeSessionV141),
+        weaponId: engine.weaponDescriptorV124(a).id,
+        // The browser draw observer stamps this same resolved pose profile ID.
+        visual: { weaponId: pose(a, weapon).profile.weaponId },
+        player: { ammo: a.ammo, reserve: a.ammoReserve, magazineSize: a.magazineSize, shots: a.shots },
+        arsenal: engine.getArsenalStateV188() };
+      assert.equal(initial.kind, true); assert.equal(initial.forge, false);
+      assert.equal(initial.visual.weaponId, id);
+      const data = { weapon, arsenal: getArsenalProfileV188(weapon) };
+      const results = JSON.parse(execFileSync('python3', ['-B', '-c', String.raw`
+import ast,copy,json,sys
+from pathlib import Path
+tree=ast.parse(Path(sys.argv[1]).read_text())
+node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='native_loadout_matches')
+scope={};exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual native admission>','exec'),scope)
+verify=scope[node.name];initial,data=json.loads(sys.argv[2]);before=copy.deepcopy([initial,data]);results=[verify(initial,data)]
+for path,value in [
+ (['player','magazineSize'],data['weapon']['magazine']),(['player','magazineSize'],True),
+ (['weaponId'],'foreign'),(['visual','weaponId'],'foreign'),(['kind'],False),(['forge'],True),
+ (['arsenal','bridged'],False),(['arsenal','kind'],'foreign'),(['arsenal','capacity'],data['weapon']['magazine']),
+ (['arsenal','profile','feed','runtimeCapacity'],data['weapon']['magazine']),
+ (['arsenal','loaded'],initial['player']['ammo']+1),(['arsenal','reserve'],initial['player']['reserve']+1),
+ (['player','ammo'],initial['player']['ammo']-1),(['player','reserve'],-1),
+ (['player','shots'],1),(['arsenal','pending'],{})]:
+ bad=copy.deepcopy(initial);target=bad
+ for key in path[:-1]:target=target[key]
+ target[path[-1]]=value;results.append(verify(bad,data))
+results.extend([verify({},data),verify(initial,{})]);assert [initial,data]==before
+print(json.dumps(results))
+`, new URL('./qa-reload-branches-v163.py', import.meta.url).pathname, JSON.stringify([initial, data])], { encoding: 'utf8' }));
+      assert.deepEqual(results, [true, ...Array(18).fill(false)]);
+      assert.deepEqual([a.ammo, a.ammoReserve], before);
+    } finally { engine.dispose?.(); historical.dispose?.(); }
+  });
+}

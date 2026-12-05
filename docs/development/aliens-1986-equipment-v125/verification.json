@@ -1,0 +1,58 @@
+{
+  "schema": "aliens1986-equipment-verification-v125",
+  "state": "SCOPED_NATIVE_EQUIPMENT_PASS",
+  "sourceBaseCommit": "2b45e2226d1f1839fa63aa7a6df1f9aaf83b2c0a",
+  "testedSourceState": "working-tree V125",
+  "node": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "command": "node --test scripts/verify-aliens1986-raster-equipment-v125.mjs"
+  },
+  "browser": {
+    "ok": true,
+    "preparedStateChecks": 21,
+    "nativeOperationStarted": true,
+    "contexts": [
+      {
+        "mode": "normal",
+        "states": 7,
+        "pageErrors": [],
+        "httpErrors": [],
+        "unexpectedRequestFailures": []
+      },
+      {
+        "mode": "equipment-unavailable",
+        "states": 7,
+        "pageErrors": [],
+        "httpErrors": [],
+        "unexpectedRequestFailures": []
+      },
+      {
+        "mode": "character-unavailable",
+        "states": 7,
+        "pageErrors": [],
+        "httpErrors": [],
+        "unexpectedRequestFailures": []
+      }
+    ],
+    "receiptSha256": "c382fb5f8bd1ed740d25c16a34532f0370794766ad41fb59e37752ed3d1efb29",
+    "command": "node scripts/qa-aliens1986-equipment-v125.mjs <evidence-output>",
+    "baseline": "Same canonical derivative with only installRasterEquipmentV125 omitted; historical V116–V124 presentation and simulation preserved."
+  },
+  "sources": {
+    "modules/aliens-1986/v125/raster-equipment-v125.mjs": "94e34a9d6c5333a03da55aab7ba65a6ba3c33f8d1e583f125c9730d6f7053ea2",
+    "modules/aliens-1986/v125/qa/equipment-fixtures-v125.mjs": "055fd7bc58aa220589816465bcff050f0ca6f81b6cea6c65b7d01ea8bb731077",
+    "scripts/verify-aliens1986-raster-equipment-v125.mjs": "adc932e4cc832719b605a8edec27095ba081d7b450e8a1654f21336018ff52a4",
+    "scripts/qa-aliens1986-equipment-v125.mjs": "ce008e91d48a0f4aa3c765e6b78c2b3d233cf85ab100cf1d3928695e3a315dd4",
+    "scripts/qa-aliens1986-directions-v123.py": "576ac39a17562c70c56b06d4c5419048acea9fb736e583bef7e261301b3679c6"
+  },
+  "imageBytesUnchanged": true,
+  "humanValidation": false,
+  "filmFidelityValidated": false,
+  "completeAnimationCyclesValidated": 0,
+  "limits": [
+    "Explicit initial positions/enemy stimulus and restored native action fixtures; no complete campaign or film-accuracy certification.",
+    "Two existing unchanged static PNGs, not new animations."
+  ]
+}

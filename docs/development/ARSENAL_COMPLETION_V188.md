@@ -30,7 +30,7 @@ valeur est rangée en trois statuts :
 | Art tenu | 178 armes à plaque native inchangées ; les ajouts dessinent une silhouette Canvas derrière des emplacements nommés `held-weapon-placeholder-*` (fusil à pompe, lance-flammes, puis au lot B pistolet, fusil, pistolet-mitrailleur, précision, arme lourde, lanceur, énergie, aiguillon) | Plaques natives requises (pas de génération d’image) |
 | Tir secondaire (lot C) | `src/weapon-secondary-fire-v188.js` : action réaffectable « Tir secondaire » (N), bouton tactile, manette ; lance-grenades 30 mm natif du M41A (contrat V174), combinaison M41A + M240 de Ripley, F90 + SL40, M41A/2, Draco, deux canons du ZX-76, coup par coup du VP78 ; second compteur du HUD ; reprise `player.secondaryFireV188` ; stand de tir | Joueur seulement ; valeurs [PROPOSÉ] ; voir la section « Lot C » |
 | Engins lancés (lot C) | huit entrées portées par l’action de lancer V130 (admission exacte par champ et mécanisme), effet déclaré appliqué dans le rayon | Mines lancées, pas posées ; pas de feu persistant |
-| Sauvegardes | état du pont sous `player/coop.arsenalFeedV188` (schéma 188) dans la reprise ; une alimentation falsifiée ou absente est reconstruite depuis les nombres ; anciennes sauvegardes intactes ; option `arsenalFeedsV188: false` | Transaction de rechargement en cours non reprise (V77 la relance ou la solde) |
+| Sauvegardes | état du pont sous `player/coop.arsenalFeedV188` (schéma 188) dans la reprise ; nombres de munitions conservés ; transaction en cours reprise avec son plan, sa progression et ses insertions V171 validés, puis appariée à l’horloge V77 restaurée par GameProduction ; option `arsenalFeedsV188: false` | Un crédit d’insertion partiel ou complété sans reçu valide est refusé sans bonus ; un ancien compteur V77 nul est récupéré seulement depuis une insertion V171 corroborée |
 
 ## Armes ajoutées (identifiants nouveaux, rien de renuméroté)
 
@@ -53,7 +53,7 @@ par le stand de tir. Les numéros 194–196
 | ID | Arme | Source citée | Documenté | Adapté [PROPOSÉ] | À définir |
 | --- | --- | --- | --- | --- | --- |
 | weapon-194-hicks-ithaca-37-shotgun | Hicks Ithaca 37 Shotgun | *Aliens* (1986) à l’écran ; identification de l’accessoire par l’IMFDB (https://www.imfdb.org/wiki/Aliens, https://www.imfdb.org/wiki/Ithaca_37_%22Stakeout%22) et le wiki AVP — sources **secondaires** | fusil à pompe, alimentation tube (mécanisme de l’arme réelle) | capacité 4, cadence 1,5/s, dégâts, rechargement 2,6 s | Stakeout d’usine ou modèle long recoupé (débattu) ; chambrage 12 ga [À VÉRIFIER] ; plaque native |
-| weapon-195-sevastopol-pump-shotgun | Sevastopol Pump Shotgun | Manuel officiel Feral d’*Alien: Isolation* (https://www.feralinteractive.com/en/manuals/alienisolation/latest/steam/ : « Select shotgun ») | la classe « Shotgun » | tube et pompe, capacité 4, cadence 1,3/s | désignation « Model 37 12 Gauge » (wiki secondaire) ; munition ; plaque |
+| weapon-195-sevastopol-pump-shotgun | Sevastopol Pump Shotgun | Manuel officiel Feral d’*Alien: Isolation* (https://www.feralinteractive.com/en/manuals/alienisolation/latest/steam/ : « Select shotgun ») ; [trois vues de production publiées par son créateur Jack Perry](https://sinhouse.artstation.com/projects/6l6XV?album_id=938880) | la classe « Shotgun » ; silhouette, carénage clair, zones noires et bandes rouges visibles sur les vues du créateur | tube et pompe, capacité 4, cadence 1,3/s | désignation « Model 37 12 Gauge » (wiki secondaire) ; munition ; plaque native toujours absente, production bloquée |
 | weapon-196-sevastopol-flamethrower | Sevastopol Flamethrower | Même manuel (« Select flamethrower ») | la classe « Flamethrower » | réservoir 80 unités, débit, dégâts | contenance réelle, apparence ; plaque |
 
 Les dossiers d’origine restent `RESEARCH_ONLY` dans l’index V171 ; la vue de
@@ -879,3 +879,97 @@ Mesures de toutes les armes du catalogue (219) au stand de tir et réglages qui 
 - **Autres valeurs [PROPOSÉ]** : Type 99 (28), L59 (22), M-90 (20), Ripper (60), hache d'incendie (46), M39 (30), F44AA (30), cadence du M42A (2/s) et de la Cryo Lance (4/s).
 
 Ces valeurs sont des réglages de jeu mesurés, pas des caractéristiques de la franchise ; `canonExact` reste faux partout.
+
+## Comptage des insertions natives — passe du 2026-12-03
+
+Le Ripper 036 insérait réellement sa recharge V171 à 88 % du geste, mais V77
+ne comptait que le solde transféré à la fin : une insertion déjà effectuée
+apparaissait donc comme `roundsLoaded: 0`, et un perfect perdait son bonus.
+Le pont enregistre maintenant chaque transfert conservatif dans le compteur
+V77. La fin n’ajoute que le solde et accorde au plus trois tirs perfect, dans
+la limite du nombre réellement chargé. La pause ne progresse pas ; une
+annulation conserve les unités déjà insérées et ne donne aucun bonus.
+
+À la reprise, V188 valide le propriétaire, l’instance d’arme, les nombres et
+la transaction V171 dans `super.applyResumeState`. GameProduction restaure
+ensuite V77 et apparie l’horloge à ce reçu exact. Un crédit partiel ou complété
+non corroboré est refusé sans changer les munitions. Un ancien compteur V77
+nul est récupéré seulement depuis l’insertion V171 valide. Les alimentations
+hors pont gardent la restauration historique stricte. Une capture exécutée
+dans le callback de fin ou juste après annulation finalise une copie du reçu,
+sans modifier l’alimentation vivante, l’inventaire ni les statistiques.
+
+Validation ciblée : **97/97 tests Node**, couvrant tube, barillet, bande,
+réservoir, cellule et vrai tir unique 011, transferts normal/perfect,
+pause/annulation/reprise, sauvegardes anciennes et reçus absents, étrangers ou
+incohérents. Le test du tir unique 011 part d’un tube vide : sa capacité 1
+interdit une recharge tactique partielle. Le libellé historique `single` de
+la QA de présentation désigne distinctement le cloueur 118 à boîte ; deux
+probes EMPTY normal/perfect du vrai 011 s’ajoutent à la matrice.
+
+Le prototype déclaré `working-tree-reload-prototype-f8841908c909` a passé
+**2/2 cellules tank tactiques** (normal et perfect, premier essai) et une
+vraie pause/sauvegarde/recharge de page/continuation après insertion :
+23 contrôles, 12 captures, aucune erreur navigateur ou réseau, identité
+servie inchangée. Temps muraux par cellule : 78,971 s et 70,381 s ; ils incluent
+le parcours import/déploiement. Reçu :
+`/workspace/work/pass4-reload/native-tank-corrected/report.json`.
+Ce contrôle ciblé sur sources n’est pas le parcours du build final. Le premier
+prototype est conservé comme **incomplet, 7 cellules terminées sur 18 prévues**.
+La QA complète prévue comporte 64 cellules de présentation, deux probes EMPTY
+011 et seulement les deux reprises natives box/tank réellement codées ; son
+verdict doit provenir des reçus du build final. Aucun délai, seuil, budget de
+munitions ou réglage d’arme n’a été augmenté pour cette correction. Aucune
+nouvelle image ou fidélité 1:1 n’est revendiquée.
+
+## Cinquième passe — référence acquise, production du sprite 195 bloquée
+
+Le fusil à pompe de Sevastopol conserve sa plaque Canvas provisoire. Trois
+vues publiées par **Jack Perry**, qui indique avoir conçu et modélisé ce
+shotgun pour *Alien: Isolation*, ont été récupérées et inspectées : un profil
+complet et deux vues de trois quarts. La [page du créateur](https://sinhouse.artstation.com/projects/6l6XV?album_id=938880)
+documente le carénage gris clair, l’avant noir ajouré à deux bandes rouges
+usées, la pompe nervurée, la poignée arrière et la crosse avec renfort.
+Ces vues ne fournissent ni mesures physiques ni nouvel atlas d’actions ; elles
+ne justifient aucune équivalence à un Ithaca ou à un autre modèle du catalogue.
+
+**État : production bloquée.** L’outil de génération d’image a refusé la
+création du sprite ; aucun PNG n’a été produit et aucune nouvelle tentative
+ou substitution d’outil n’est effectuée. Aucun profil visuel vide, aucune
+admission ni modification du résolveur n’est ajouté. Les statistiques,
+états et rechargements restent inchangés. Le relevé de référence utilise la
+composition de production QZ18, trois tirs réels par cas, les quatre résultats
+de rechargement et une pause, annulation et reprise ; ses doubles de
+DOM/images/RAF sont déclarés dans le reçu de travail.
+
+Les 283 entrées conservent donc **178 plaques natives et 105 silhouettes
+Canvas provisoires**. L’entrée `weapon-195-sevastopol-pump-shotgun` reste
+ouverte et aucune fidélité 1:1 n’est certifiée. Les références et le reçu du
+refus sont conservés séparément dans les preuves de travail.
+
+### Sixième passe — réessai explicitement demandé
+
+Le 3 décembre 2026, la demande du propriétaire de réessayer les refus entraîne
+un unique nouvel appel pour l’entrée 195. Le prompt original, le même outil
+ImageGen et les trois références du créateur restent identiques : aucune
+reformulation ni autre voie de génération n’est utilisée. L’outil refuse de
+nouveau la sortie avec `moderation_blocked` (HTTP 400, catégorie `illicit`).
+Ce résultat décrit le filtre et ne constitue pas un jugement sur les références.
+
+Aucun PNG n’est produit ; aucun profil, résolveur, paramètre ou rechargement
+n’est modifié. Les compteurs restent **178 plaques natives et 105 silhouettes
+Canvas provisoires**. L’entrée 195 reste ouverte. Le reçu distinct est conservé
+dans `work/pass6-arsenal/retry-receipt.json` ; aucun autre essai ni changement
+d’outil n’est engagé pour contourner ce refus.
+
+### Septième passe — nouveau réessai à l’identique
+
+La nouvelle demande explicite du 3 décembre 2026 entraîne un appel supplémentaire
+pour l’entrée 195, avec le prompt original et les trois mêmes vues de Jack Perry
+réinspectées. Le même outil ImageGen refuse encore la sortie : HTTP 400,
+`moderation_blocked`, catégorie `illicit`. Cet essai ne produit aucun PNG.
+
+Le reçu distinct est conservé dans `work/pass7-arsenal/retry-receipt.json`.
+Aucune autre formulation, aucun autre modèle ni autre outil n’est essayé après
+ce refus. Les **178 plaques natives et 105 silhouettes Canvas provisoires**,
+les profils et les mécanismes de rechargement conservent leurs octets.

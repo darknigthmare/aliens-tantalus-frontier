@@ -12,6 +12,7 @@ import {
   BIOFORGE_ROOM_IDS_V80, BIOFORGE_DOOR_IDS_V80, createBioforgeLevelV80, validateBioforgeLevelV80
 } from '../src/bioforge-level-v80.js';
 import { createBioforgeV80, startBioforgeSessionV80, advanceBioforgeSessionV80, sanitizeBioforgeV80 } from '../src/bioforge-session-v80.js';
+import { SaveSystem } from '../src/save.js';
 import {
   BIOFORGE_LAB_ZONES_V188, BIOFORGE_LAB_PROPS_V188, BIOFORGE_LAB_INTERACTIONS_V188, BIOFORGE_LAB_PROP_SLOTS_V188,
   BIOFORGE_OBSERVATION_GALLERY_V188, BIOFORGE_EXIT_DECON_SECONDS_V188, BIOFORGE_LAB_PHASE_LABELS_V188,
@@ -292,7 +293,7 @@ async function purgedInCell() {
 
 test('physical exit: purge, walk, reports, interrupted then complete decontamination, door, hub return', async () => {
   const subject = await purgedInCell(), { engine, events, commits } = subject;
-  const savedBefore = commits.length, durable = JSON.stringify(engine.bioforgeRootV80);
+  const savedBefore = commits.length, durable = structuredClone(engine.bioforgeRootV80);
   subject.key('keydown', 'KeyD');
   assert.equal(engine.bioforgeAmbulatoryV188, 'egress');
   assert.equal(engine.running, true);
@@ -320,10 +321,133 @@ test('physical exit: purge, walk, reports, interrupted then complete decontamina
   await walk(subject, 2900);
   assert.ok(events.some(event => event.type === 'bioforge-egress-complete'));
   assert.equal(engine.running, false);
-  assert.equal(commits.length, savedBefore, 'the exit walk writes nothing');
-  assert.equal(JSON.stringify(engine.bioforgeRootV80), durable, 'the session state is unchanged by the walk');
+  assert.ok(commits.length > savedBefore, 'the exit checkpoints its real physical state');
+  assert.deepEqual({ ...engine.bioforgeRootV80, runtimeV81: null }, { ...durable, runtimeV81: null },
+    'exit checkpoints do not create a session or change its result, history or records');
+  assert.equal(commits.at(-1).runtimeV81.egressV188.done, true);
   subject.key('keydown', 'KeyD'); subject.key('keyup', 'KeyD');
   assert.equal(engine.running, false, 'a finished exit is not walked again');
+});
+
+function saveStore() {
+  const values = new Map();
+  return { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)),
+    removeItem: key => values.delete(key) };
+}
+
+function reloadReturn(subject, saved) {
+  subject.engine.prepare(saved);
+  subject.engine.armBioforgeAmbulatoryV188(true);
+  return subject;
+}
+
+test('return resume: real SaveSystem reload preserves position, resources and a partial decontamination without another session', async () => {
+  const subject = await purgedInCell(), { engine } = subject;
+  const storage = saveStore(), save = new SaveSystem(storage);
+  save.load(1);
+  engine.onBioforgePersistV80 = state => { save.commit({ bioforgeV80: structuredClone(state) }); return true; };
+  await walk(subject, 2544);
+  engine.stop({ purge: false, reason: 'page-unload' });
+  const stored = new SaveSystem(storage); stored.load(1);
+  assert.equal(stored.data.bioforgeV80.runtimeV81.physicalV87.player.x, engine.player.x);
+  const other = reloadReturn(prepared(), stored.data.bioforgeV80), r = other.engine;
+  assert.equal(r.player.x, engine.player.x);
+  assert.equal(r.player.ammo, engine.player.ammo);
+  assert.equal(r.player.ammoReserve, engine.player.ammoReserve);
+  assert.equal(r.player.armor, engine.player.armor);
+  assert.deepEqual(r.inventory, engine.inventory);
+  assert.equal(r.running, false, 'opening the view does not simulate time or launch a session');
+  assert.equal(r.bioforgeRootV80.activeSession.id, engine.bioforgeRootV80.activeSession.id);
+  assert.equal(r.bioforgeRootV80.serial, 1);
+  assert.equal(r.bioforgeTransferStageV80, engine.bioforgeTransferStageV80);
+  assert.equal(r.enemies.length, 0, 'purged bodies do not return');
+  assert.equal(r.doors.find(door => door.id === 'hub-return').open, false);
+  press(other);
+  assert.match(r.bioforgeLabCaptionV188.text, /INCINÉRATEUR · CYCLE CONFIRMÉ/,
+    'the resumed report reads the persisted completed purge');
+  r.onBioforgePersistV80 = engine.onBioforgePersistV80;
+  await walk(other, 2700); press(other); simulate(r, .8);
+  assert.ok(r.bioforgeExitDeconV188.clock > .7 && r.bioforgeExitDeconV188.clock < 1);
+  r.stop({ purge: false, reason: 'page-unload' });
+  const savedClock = r.bioforgeExitDeconV188.clock, savedX = r.player.x;
+  const loaded = new SaveSystem(storage); loaded.load(1);
+  const resumed = reloadReturn(prepared(), loaded.data.bioforgeV80), resumedEngine = resumed.engine;
+  assert.deepEqual(resumedEngine.bioforgeExitDeconV188, r.bioforgeExitDeconV188);
+  assert.equal(resumedEngine.player.x, savedX);
+  simulate(resumedEngine, 20);
+  assert.equal(resumedEngine.bioforgeExitDeconV188.clock, savedClock, 'no offline time is credited');
+  press(resumed);
+  assert.equal(resumedEngine.bioforgeExitDeconV188.clock, savedClock, 'resuming with E does not restart the cycle');
+  simulate(resumedEngine, BIOFORGE_EXIT_DECON_SECONDS_V188 - savedClock - .1);
+  assert.equal(resumedEngine.doors.find(door => door.id === 'hub-return').open, false);
+  simulate(resumedEngine, .2);
+  assert.equal(resumedEngine.bioforgeExitDeconV188.complete, true);
+  assert.equal(resumedEngine.doors.find(door => door.id === 'hub-return').open, true);
+  assert.deepEqual(resumedEngine.bioforgeRootV80.history, engine.bioforgeRootV80.history);
+  assert.deepEqual(resumedEngine.bioforgeRootV80.records, engine.bioforgeRootV80.records);
+});
+
+test('return resume: completed decontamination survives a reload, crossing is persisted once and cannot be walked again', async () => {
+  const subject = await purgedInCell(), { engine } = subject;
+  await walk(subject, 2700); press(subject); simulate(engine, 2.5);
+  engine.stop({ purge: false });
+  const other = reloadReturn(prepared(), sanitizeBioforgeV80(engine.bioforgeRootV80));
+  assert.equal(other.engine.bioforgeExitDeconV188.complete, true);
+  assert.equal(other.engine.doors.find(door => door.id === 'hub-return').open, true);
+  await walk(other, 2900);
+  assert.equal(other.events.filter(event => event.type === 'bioforge-egress-complete').length, 1);
+  const after = reloadReturn(prepared(), sanitizeBioforgeV80(other.commits.at(-1)));
+  press(after); await walk(after, 2800);
+  assert.equal(after.engine.running, false);
+  assert.equal(after.engine.bioforgeEgressDoneV188, true);
+  assert.equal(after.events.filter(event => event.type === 'bioforge-egress-complete').length, 0);
+});
+
+test('return resume: legacy saves and invalid, foreign or misplaced decontamination cannot unlock the exit', async () => {
+  const subject = await purgedInCell(), { engine } = subject;
+  await walk(subject, 2700); press(subject); simulate(engine, 2.5); engine.stop({ purge: false });
+  const raw = structuredClone(engine.bioforgeRootV80);
+  const cases = [
+    state => { delete state.runtimeV81.egressV188; },
+    state => { state.runtimeV81.egressV188.sessionId = 'bioforge.foreign'; },
+    state => { state.runtimeV81.egressV188.decon.clock = Infinity; },
+    state => { state.runtimeV81.egressV188.decon.active = true; },
+    state => { state.runtimeV81.egressV188.extra = true; },
+    state => { state.runtimeV81.egressV188.done = true; }
+  ];
+  for (const mutate of cases) {
+    const saved = structuredClone(raw); mutate(saved);
+    const other = reloadReturn(prepared(), saved);
+    assert.equal(other.engine.bioforgeExitDeconV188.complete, false);
+    assert.equal(other.engine.doors.find(door => door.id === 'hub-return').open, false);
+    assert.equal(other.engine.bioforgeRootV80.activeSession.id, raw.activeSession.id);
+  }
+  const misplaced = structuredClone(raw);
+  Object.assign(misplaced.runtimeV81.egressV188.decon, { active: true, complete: false, clock: .8 });
+  misplaced.runtimeV81.physicalV87.player.x = 2544;
+  const other = reloadReturn(prepared(), misplaced);
+  assert.equal(other.engine.bioforgeExitDeconV188.active, false);
+  assert.equal(other.engine.bioforgeExitDeconV188.clock, 0);
+  assert.equal(other.engine.bioforgeExitDeconV188.interrupted, 1);
+  const noCharges = structuredClone(raw); noCharges.runtimeV81.physicalV87.inventory = {};
+  const empty = reloadReturn(prepared(), noCharges);
+  assert.equal(empty.engine.inventory.medkits, undefined, 'an absent saved charge is not refilled by preparation defaults');
+});
+
+test('return persistence refusal restores the last durable position and cycle; no decontamination or return success is emitted', async () => {
+  const subject = await purgedInCell(), { engine, events, commits } = subject;
+  await walk(subject, 2700); press(subject); simulate(engine, .6);
+  const durable = structuredClone(commits.at(-1)), before = events.length;
+  engine.onBioforgePersistV80 = () => false;
+  simulate(engine, 3);
+  assert.equal(engine.bioforgeLastErrorV80, 'persistence-failed');
+  assert.equal(engine.running, false);
+  assert.equal(engine.player.x, durable.runtimeV81.physicalV87.player.x);
+  assert.deepEqual(engine.bioforgeExitDeconV188, durable.runtimeV81.egressV188.decon);
+  assert.equal(engine.doors.find(door => door.id === 'hub-return').open, false);
+  assert.ok(events.slice(before).some(event => event.type === 'bioforge-persistence-failed'));
+  assert.equal(events.slice(before).some(event => ['bioforge-exit-decon-complete', 'bioforge-egress-complete'].includes(event.type)), false);
+  assert.equal(engine.beginBioforgeAmbulatoryV188(), false);
 });
 
 test('no exit walk for a downed operator, outside the cell, or after a failed commit', async () => {

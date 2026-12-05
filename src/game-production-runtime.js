@@ -221,7 +221,7 @@ export class GameEngine extends withMissionDropshipHandoverV188(withMissionDepth
         enabled: this.experimentalPhysicalMagazinesV167
           && canInitializeDetachableFeedV193(descriptor, actor).detachable });
       weaponFeedRestoredV167[role] = Boolean(actor.weaponFeedV167);
-      tacticalReloadRestoredV77[role] = restoreTacticalReloadV77(actor, rawState?.[role]?.tacticalReloadV77, this.reloadWeaponV77(actor));
+      tacticalReloadRestoredV77[role] = this.restoreArsenalTacticalReloadV188?.(actor, rawState?.[role]) ?? restoreTacticalReloadV77(actor, rawState?.[role]?.tacticalReloadV77, this.reloadWeaponV77(actor));
       if (this[role]?.reloading) this[role].actionClock = this[role].reloadClock;
     }
     const placeablesRestoredV86 = this.restorePlaceablesAfterSupportV86(rawState);

@@ -24,6 +24,29 @@ import { AVP_HOST_SUCCESSORS_20261125, reviewedAvpHostDigest20261125 } from './a
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
+// An exact reversible workflow successor; no historical V187 receipt changes.
+const RELOAD_WORKFLOW_PASS5 = Object.freeze({"previousSha256": "3db6cc53887a07224afacb2a0e15df9889d4bd09319d2cf3b2ff91767463e518", "currentSha256": "932b9dec917a1cf6135bf9ea643a808e9f05cc12469957fe2ffd3b372698d871", "previousBlock": "            weapons-title)\n              python scripts/qa-reload-branches-v163.py --base \"$ATF_BASE_URL\" --stage after --output \"$RUNNER_TEMP/atf-gameplay-v163/reloads\" 2>&1 | tee \"$RUNNER_TEMP/atf-gameplay-v163/reloads.log\" || { status=1; annotate_failure scripts/qa-reload-branches-v163.py \"$RUNNER_TEMP/atf-gameplay-v163/reloads/report.json\"; }\n              python scripts/qa-title-compositions-v163.py --base \"$ATF_BASE_URL\" --stage after --output \"$RUNNER_TEMP/atf-gameplay-v163/title\" 2>&1 | tee \"$RUNNER_TEMP/atf-gameplay-v163/title.log\" || { status=1; annotate_failure scripts/qa-title-compositions-v163.py \"$RUNNER_TEMP/atf-gameplay-v163/title/report.json\"; }\n              ;;\n", "currentBlock": "            weapons-title)\n              ( python -B scripts/qa-reload-branches-v163.py --base \"$ATF_BASE_URL\" --stage after --feeds box tank tube single --output \"$RUNNER_TEMP/atf-gameplay-v163/reloads-a\" 2>&1 | tee \"$RUNNER_TEMP/atf-gameplay-v163/reloads-a.log\" ) &\n              reloads_a_pid=$!\n              ( python -B scripts/qa-reload-branches-v163.py --base \"$ATF_BASE_URL\" --stage after --feeds drum cell cylinder belt --output \"$RUNNER_TEMP/atf-gameplay-v163/reloads-b\" 2>&1 | tee \"$RUNNER_TEMP/atf-gameplay-v163/reloads-b.log\" ) &\n              reloads_b_pid=$!\n              wait \"$reloads_a_pid\" || { status=1; annotate_failure scripts/qa-reload-branches-v163.py \"$RUNNER_TEMP/atf-gameplay-v163/reloads-a/report.json\"; }\n              wait \"$reloads_b_pid\" || { status=1; annotate_failure scripts/qa-reload-branches-v163.py \"$RUNNER_TEMP/atf-gameplay-v163/reloads-b/report.json\"; }\n              python -B scripts/verify-reload-ci-coverage-pass5.py --reports \"$RUNNER_TEMP/atf-gameplay-v163/reloads-a/report.json\" \"$RUNNER_TEMP/atf-gameplay-v163/reloads-b/report.json\" --source \"$source_head\" --output \"$RUNNER_TEMP/atf-gameplay-v163/reload-coverage.json\" 2>&1 | tee \"$RUNNER_TEMP/atf-gameplay-v163/reload-coverage.log\" || { status=1; annotate_failure scripts/verify-reload-ci-coverage-pass5.py \"$RUNNER_TEMP/atf-gameplay-v163/reload-coverage.json\"; }\n              python scripts/qa-title-compositions-v163.py --base \"$ATF_BASE_URL\" --stage after --output \"$RUNNER_TEMP/atf-gameplay-v163/title\" 2>&1 | tee \"$RUNNER_TEMP/atf-gameplay-v163/title.log\" || { status=1; annotate_failure scripts/qa-title-compositions-v163.py \"$RUNNER_TEMP/atf-gameplay-v163/title/report.json\"; }\n              ;;\n"});
+function workflowBeforeParallelReloadsPass5(source) {
+  const digest = sha(source);
+  if (digest === RELOAD_WORKFLOW_PASS5.previousSha256) return source;
+  assert.equal(digest, RELOAD_WORKFLOW_PASS5.currentSha256, 'Unreviewed parallel reload workflow bytes');
+  assert.equal(source.split(RELOAD_WORKFLOW_PASS5.currentBlock).length - 1, 1);
+  const previous = source.replace(RELOAD_WORKFLOW_PASS5.currentBlock, RELOAD_WORKFLOW_PASS5.previousBlock);
+  assert.equal(sha(previous), RELOAD_WORKFLOW_PASS5.previousSha256);
+  return previous;
+}
+
+test('parallel reload workflow has an exact idempotent inverse and rejects changed branches', () => {
+  const current = read('.github/workflows/non-forge-regression-v163.yml').toString();
+  const prior = workflowBeforeParallelReloadsPass5(current);
+  assert.equal(sha(prior), RELOAD_WORKFLOW_PASS5.previousSha256);
+  assert.equal(workflowBeforeParallelReloadsPass5(prior), prior);
+  for (const altered of [current + '\n# unreviewed', current.replace('box tank tube single', 'box tank tube'),
+    current.replace('timeout-minutes: 55', 'timeout-minutes: 56'),
+    current.replace('wait "$reloads_b_pid"', ': "$reloads_b_pid"')])
+    assert.throws(() => workflowBeforeParallelReloadsPass5(altered), /Unreviewed parallel reload workflow bytes/);
+});
+
 test('V187 verifies its exact QA sources, preserved scenario engine and historical V163 bytes', () => {
   assert.equal(NATIVE_QA_RESOURCES_BASELINE_V187, '8219837892fc8c5ede58f2c500a934192fea1ae0');
   assert.deepEqual(verifyNativeQaResourcesV187(), { successors: 8, preserved: 7 });
@@ -67,7 +90,7 @@ test('V187 continues the exact V180 dependency guard instead of removing its imm
 
 test('V187 resource selection and 55 minute job survive the exact V190 complete-history checkout addition', () => {
   const path = '.github/workflows/non-forge-regression-v163.yml';
-  const workflow = read(path).toString();
+  const workflow = workflowBeforeParallelReloadsPass5(read(path).toString());
   const option = ' --dependency-resource-profile ci-slow4';
   assert.equal(workflow.split(option).length - 1, 1);
   const sourceHistoryOption = '          fetch-depth: 0\n';

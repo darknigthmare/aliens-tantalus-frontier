@@ -103,6 +103,8 @@ function nativeBodyBounds(calls) {
   const points = [];
   for (const { method, args } of calls) {
     const [x, y, a, b] = args;
+    // The beacon bloom is an unbounded light surface, not its solid body.
+    if (method === 'fillRect' && x === -70 && y === -206 && a === 140 && b === 140) continue;
     if (method === 'fillRect' || method === 'strokeRect') points.push([x, y], [x + a, y + b]);
     else if (method === 'moveTo' || method === 'lineTo') points.push([x, y]);
     else if (method === 'arc') points.push([x - a, y - a], [x + a, y + a]);
@@ -167,6 +169,8 @@ test('manifest declares one whole PNG and refuses ambiguous coverage, paths and 
     category: 'item', pose: 'inventory', facing: 0, weapon: 'none' })] }).assets.length, 1);
   assert.throws(() => validateManifest({ ...empty(), assets: [asset({ id: 'unknown-item', targetIds: ['free-health'],
     category: 'item', pose: 'inventory', facing: 0, weapon: 'none' })] }), /native life item/);
+  assert.throws(()=>validateManifest({...empty(),assets:[asset({state:'dead'})]}),/native creature dead/);
+  assert.throws(()=>validateManifest({...empty(),assets:[asset({category:'creature',targetIds:['invented'],weapon:'none',state:'dead'})]}),/native creature dead/);
 });
 
 test('alpha bounds calibrate size, foot anchor stays at the projected point and mirroring draws the whole image', async () => {
@@ -375,6 +379,124 @@ test('a baked M41A body is never displayed with M240 selected; an explicitly cov
   assert.equal(pngs(calls).length, 0);
 });
 
+test('Brackett and Paris use their own crouched PNG only while stationary with the weapon put away', async () => {
+  const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json'), 'utf8'));
+  const admitted = manifest.assets.filter(row => ['brackett-crouch-stowed-right', 'paris-crouch-stowed-right'].includes(row.id));
+  assert.equal(admitted.length, 2);
+  class RealPoseImage extends FakeImage {
+    constructor() { super(); this.naturalWidth = 1207; this.naturalHeight = 1303; }
+  }
+  for (const id of ['brackett', 'paris']) {
+    const subject = await runtime(admitted, null, { ImageClass: RealPoseImage });
+    const { renderer, calls, sim } = subject;
+    sim.s.character = id;
+    const before = JSON.stringify(sim.s), body = person({ crouch: true, stowed: true });
+    renderer.person(body, id, true);
+    assert.equal(pngs(calls).length, 1);
+    assert.ok(pngs(calls)[0].args[0].src.endsWith('/' + id + '-crouch-stowed-right.png'));
+    for (const facing of [-1, 1]) {
+      calls.length = 0; renderer.person({ ...body, facing }, id, true);
+      assert.equal(pngs(calls).length, 1);
+      const pose = admitted.find(row => row.targetIds.includes(id)), draw = pngs(calls)[0].args;
+      assert.ok(Math.abs((draw[2] + pose.anchor.y * draw[4] / 1303)) < 1e-9,
+        'The complete PNG keeps its measured opaque boot baseline at the physical support point');
+    }
+    for (const changes of [{ stowed: false }, { crouch: false }, { reload: 1 }, { hurt: 1 }, { hp: 0 },
+      { aim: { x: 1, z: 0 } }, { x: 350, walk: .3 }]) {
+      calls.length = 0; renderer.person({ ...body, ...changes }, id, true);
+      assert.equal(pngs(calls).length, 0, 'Uncovered physical/action state retains the original renderer');
+    }
+    calls.length = 0; renderer.person({ ...body, x: 350, walk: .3 }, id, true);
+    assert.equal(pngs(calls).length, 1, 'A stopped actor resumes the crouched pose despite its accumulated walk phase');
+    assert.equal(JSON.stringify(sim.s), before, 'Drawing the pose never changes the simulation or saved state');
+    const pose = admitted.find(row => row.targetIds.includes(id));
+    assert.ok(Math.abs(pose.height - (subject.context.ROP_DATA.appearances[id].height * .79 * .67 + 36)) < 1e-9,
+      'Scale follows the native crouched head-to-foot envelope, not the standing height');
+  }
+});
+
+test('missing crouch PNGs keep the full native body and never reuse standing art for the crouch', async () => {
+  class MissingPoseImage extends FakeImage {
+    set src(value) { this.url = value; queueMicrotask(() => this.onerror && this.onerror(new Error('Declared PNG failure'))); }
+    get src() { return this.url; }
+  }
+  const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json'), 'utf8'));
+  const poses = manifest.assets.filter(row => ['brackett-crouch-stowed-right', 'paris-crouch-stowed-right'].includes(row.id));
+  const subject = await runtime(poses, null, { ImageClass: MissingPoseImage });
+  for (const id of ['brackett', 'paris']) {
+    const body = person({ crouch: true, stowed: true });
+    subject.calls.length = 0; subject.nativePerson.call(subject.renderer, body, id, true);
+    const expected = JSON.stringify(subject.calls);
+    subject.calls.length = 0; subject.renderer.person(body, id, true);
+    assert.equal(JSON.stringify(subject.calls), expected, 'The same native Canvas commands remain authoritative when media fails');
+  }
+});
+
+test('native crouch with M41A selects the armed pose and immediately yields to fire, M240, aim or motion', async () => {
+  const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json'), 'utf8'));
+  const poses = manifest.assets.filter(row => row.pose === 'crouch' && row.weapon === 'pulse');
+  assert.equal(poses.length, 2);
+  class RealPoseImage extends FakeImage {
+    constructor() { super(); this.naturalWidth = 1207; this.naturalHeight = 1303; }
+  }
+  for (const id of ['brackett', 'paris']) {
+    const { renderer, calls, sim } = await runtime(poses, null, { ImageClass: RealPoseImage });
+    sim.s.character = id;
+    const before = JSON.stringify(sim.s), body = person({ crouch: true });
+    renderer.person(body, id, true);
+    assert.ok(pngs(calls)[0].args[0].src.endsWith('/' + id + '-crouch-pulse-right.png'));
+    sim.cooldown = .05; calls.length = 0; renderer.person(body, id, true);
+    assert.equal(pngs(calls).length, 0, 'Firing stays on the native animated weapon and muzzle');
+    sim.cooldown = 0; sim.s.armory.kits[id].selected = 'flame';
+    calls.length = 0; renderer.person(body, id, true); assert.equal(pngs(calls).length, 0);
+    sim.s.armory.kits[id].selected = 'pulse';
+    for (const changes of [{ stowed: true }, { aim: { x: 1, z: 0 } }, { x: 350, walk: .2 }, { reload: 1 }, { hurt: 1 }]) {
+      calls.length = 0; renderer.person({ ...body, ...changes }, id, true);
+      assert.equal(pngs(calls).length, 0);
+    }
+    assert.equal(JSON.stringify(sim.s), before);
+  }
+});
+
+test('standing Marines keep their own M41A PNG while native action states and other weapons remain authoritative', async () => {
+  const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json'), 'utf8'));
+  const poses = manifest.assets.filter(row => row.pose === 'idle' && row.weapon === 'pulse');
+  assert.equal(poses.length, 2);
+  class RealStandingImage extends FakeImage {
+    constructor() { super(); this.naturalWidth = 1024; this.naturalHeight = 1536; }
+  }
+  for (const id of ['brackett', 'paris']) {
+    const { renderer, calls, sim } = await runtime(poses, null, { ImageClass: RealStandingImage });
+    sim.s.character = id;const before = JSON.stringify(sim.s);
+    renderer.person(person(), id, true);
+    assert.ok(pngs(calls)[0].args[0].src.endsWith('/' + id + '-idle-pulse-right.png'));
+    for (const body of [person({ crouch: true }), person({ stowed: true }), person({ aim: { x: 1, z: 0 } }),
+      person({ hurt: 1 }), person({ reload: 1 }), person({ x: 350, walk: .2 })]) {
+      calls.length=0;renderer.person(body,id,true);assert.equal(pngs(calls).length,0);
+    }
+    calls.length=0;sim.cooldown=.1;renderer.person(person(),id,true);assert.equal(pngs(calls).length,0);
+    sim.cooldown=0;sim.s.armory.kits[id].selected='flame';
+    calls.length=0;renderer.person(person(),id,true);assert.equal(pngs(calls).length,0);
+    sim.s.armory.kits[id].selected='pulse';assert.equal(JSON.stringify(sim.s),before);
+  }
+});
+
+test('Newt crouches unarmed in her early-colony wardrobe and keeps the late-collapse body native', async () => {
+  const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json'), 'utf8'));
+  const pose = manifest.assets.find(row => row.id==='newt-crouch-right');assert.ok(pose);
+  class RealNewtImage extends FakeImage {
+    constructor() { super();this.naturalWidth=1102;this.naturalHeight=1428; }
+  }
+  const { renderer,calls,sim,nativePerson }=await runtime([pose],null,{ImageClass:RealNewtImage});
+  sim.s.character='newt';sim.s.phase=1;const before=JSON.stringify(sim.s),body=person({crouch:true});
+  renderer.person(body,'newt',true);assert.ok(pngs(calls)[0].args[0].src.endsWith('/newt-crouch-right.png'));
+  calls.length=0;renderer.person({...body,stowed:true},'newt',true);assert.equal(pngs(calls).length,1);
+  calls.length=0;renderer.person({...body,x:350,walk:.2},'newt',true);assert.equal(pngs(calls).length,0);
+  sim.s.phase=3;calls.length=0;nativePerson.call(renderer,body,'newt',true);const expected=JSON.stringify(calls);
+  calls.length=0;renderer.person(body,'newt',true);assert.equal(JSON.stringify(calls),expected);
+  sim.s.phase=1;assert.equal(JSON.stringify(sim.s),before);
+});
+
 test('resident appearance identity wins over its anne call argument; uncovered residents remain original', async () => {
   const { renderer, calls, context } = await runtime([
     asset({ id: 'anne-idle', targetIds: ['anne'], weapon: 'none' }),
@@ -561,6 +683,41 @@ test('creature hook retains native windup, shutter bash and duct entry warnings 
   assert.equal(JSON.stringify(enemy), before);
 });
 
+test('three creature admissions preserve their existing source PNG bytes exactly', async()=>{
+  const pairs=[['adult-idle-right','assets/user/castes-v87/film_warrior_aliens_1986.png'],
+    ['adult-dead-right','assets/dlc/aliens-1986/v116/creatures/warrior-death-right.png'],
+    ['facehugger-dead-right','assets/dlc/aliens-1986/v124/creatures/facehugger-death-right.png']];
+  const manifest=JSON.parse(await readFile(join(visual,'sprite-manifest.json'),'utf8'));
+  for(const [id,source]of pairs){const row=manifest.assets.find(a=>a.id===id);assert.ok(row,id);
+    const bytes=await readFile(join(visual,row.file));
+    assert.equal(digest(bytes),row.sha256);assert.deepEqual(bytes,await readFile(join(root,source)),id);
+  }
+});
+
+test('native creature corpses select only their own dead image without producing kills or changing acid',async()=>{
+  const manifest=JSON.parse(await readFile(join(visual,'sprite-manifest.json'),'utf8'));
+  const rows=manifest.assets.filter(a=>['adult-idle-right','adult-dead-right','facehugger-dead-right'].includes(a.id));
+  class CreatureImage extends FakeImage{
+    set src(value){if(value.endsWith('/adult-dead-right.png')){this.naturalWidth=1900;this.naturalHeight=828;}
+      else{this.naturalWidth=1536;this.naturalHeight=1024;}super.src=value;}
+    get src(){return super.src;}
+  }
+  for(const kind of ['adult','facehugger']){
+    const subject=await runtime(rows,null,{ImageClass:CreatureImage}),{renderer,calls,sim}=subject;
+    const enemy={id:'corpse-'+kind,kind,x:500,z:.7,facing:1,hp:0,state:'dead'};
+    const before=JSON.stringify(sim.s),body=JSON.stringify(enemy);
+    renderer.creature(enemy);assert.ok(pngs(calls)[0].args[0].src.endsWith('/'+kind+'-dead-right.png'));
+    assert.equal(JSON.stringify(sim.s),before);assert.equal(JSON.stringify(enemy),body);
+    for(const changes of [{hp:72,state:'dead'},{hp:0,state:'windup'},{hp:72,state:'chase'},
+      {hp:72,state:'windup'},{x:530}]){calls.length=0;renderer.creature({...enemy,...changes});assert.equal(pngs(calls).length,0);}
+    calls.length=0;renderer.creature(enemy); // first sample returns from the moving observation
+    calls.length=0;renderer.creature(enemy);assert.equal(pngs(calls).length,1);
+    const native=await runtime();native.renderer.creature(enemy);
+    const failed=await runtime([rows.find(a=>a.id===kind+'-dead-right')],null,{ImageClass:CreatureImage});
+    verifyNativeAfterCanvasError(failed,()=>failed.renderer.creature(enemy),native.calls);
+  }
+});
+
 test('actor projection remains identical in lateral and depth positions, including connector multiplier', async () => {
   const { renderer, calls } = await runtime([asset({ id: 'anne-idle', targetIds: ['anne'], weapon: 'none' })]);
   renderer.scale = 1.5; renderer.cam = 100; renderer.h = 760;
@@ -594,7 +751,7 @@ test('only static noncollidable props change; physical cover, portal and object 
 
 test('decorative prop contracts match real native body bounds, including wall mounts and wheel bottoms', async () => {
   const fixture = await runtime(), candidates = roomProps(fixture.context);
-  assert.equal(Object.keys(propLayouts).length, 36);
+  assert.equal(Object.keys(propLayouts).length, 49);
   for (const [kind, layout] of Object.entries(propLayouts)) {
     const candidate = candidates.find(row => row.prop.kind === kind && decorative(row.prop));
     assert.ok(candidate, kind + ' exists as decorative content in the frozen map.');
@@ -620,7 +777,7 @@ test('decorative prop contracts match real native body bounds, including wall mo
   }
 });
 
-test('all 148 admitted map instances use PNGs; all 17 physical instances retain their exact native rendering', async () => {
+test('all 206 admitted map instances use PNGs; all 39 physical instances retain their exact native rendering', async () => {
   const native = await runtime(), covered = await runtime(Object.keys(propLayouts).map(kind => propAsset(kind)));
   const beforeMap = JSON.stringify(covered.context.ROP_DATA.rooms), beforeState = JSON.stringify(covered.sim.s);
   let admitted = 0, physical = 0;
@@ -638,7 +795,7 @@ test('all 148 admitted map instances use PNGs; all 17 physical instances retain 
       assert.equal(JSON.stringify(covered.calls), JSON.stringify(native.calls), prop.id + ': complete native body.');
     }
   }
-  assert.equal(admitted, 148); assert.equal(physical, 17);
+  assert.equal(admitted, 206); assert.equal(physical, 39);
   assert.equal(JSON.stringify(covered.context.ROP_DATA.rooms), beforeMap, 'Positions, routes and footprints stay native.');
   assert.equal(JSON.stringify(covered.sim.s), beforeState, 'Rendering does not mutate simulation or saves.');
 });
@@ -739,14 +896,14 @@ test('native captions retain their exact words, world position, size and colour 
       assert.equal(imagePaint.globalAlpha, originalPaint.globalAlpha);
     }
   }
-  assert.deepEqual([...labels].sort(), ['!', 'FIRE', 'STOCK', 'UNITÉ OBSTÉTRICALE']);
+  assert.deepEqual([...labels].sort(), ['!', 'FIRE', 'FUEL', 'STOCK', 'UNITÉ OBSTÉTRICALE', 'W-Y']);
 });
 
 test('new decorative PNG failures restore the whole native body and caption without changing save state', async () => {
   // Exercise both native dispatch paths: fidelity P.prop and architecture
   // P.extraProp. A failure in the outer adapter must not trigger a second PNG
   // attempt when the original body delegates to extraProp.
-  for (const kind of ['natal-unit', 'fire-cabinet']) {
+  for (const kind of ['natal-unit', 'fire-cabinet', 'bed', 'tank', 'beacon', 'fuel']) {
     const native = await runtime(), { room, prop } = roomProps(native.context).find(row => row.prop.kind === kind);
     native.calls.length = 0; native.renderer.prop(prop, room, native.sim.s);
     const failedCanvas = await runtime([propAsset(prop.kind)]);
@@ -760,10 +917,10 @@ test('new decorative PNG failures restore the whole native body and caption with
   }
 });
 
-test('admitted native props are static through phase, time and circuit changes; dynamic hardware remains native', async () => {
+test('static admitted native bodies remain stable; other dynamic hardware remains native', async () => {
   const fixture = await runtime([], null, { recordStyles: true });
   const candidates = roomProps(fixture.context);
-  for (const kind of Object.keys(propLayouts)) {
+  for (const kind of Object.keys(propLayouts).filter(kind => !['bed', 'beacon'].includes(kind))) {
     const { room, prop } = candidates.find(row => row.prop.kind === kind && decorative(row.prop));
     fixture.sim.s.phase = 0; fixture.renderer.time = 0;
     fixture.calls.length = 0; fixture.renderer.prop(prop, room, fixture.sim.s);
@@ -786,6 +943,47 @@ test('admitted native props are static through phase, time and circuit changes; 
     covered.calls.length = 0;
     covered.renderer.prop(candidate.prop, candidate.room, covered.sim.s);
     assert.equal(pngs(covered.calls).length, 0, kind + ': no static image masks dynamic cues.');
+  }
+});
+
+test('illustrated beds, tanks and beacons retain their exact native state surfaces in every phase', async () => {
+  const native = await runtime(), covered = await runtime(['bed', 'tank', 'beacon'].map(kind => propAsset(kind)));
+  const paint = fixture => {
+    const calls = [];
+    for (const method of ['rect', 'glow']) {
+      const original = fixture.renderer[method];
+      fixture.renderer[method] = function (...args) {
+        const paintArgs = [...args];
+        // The native rr helper supplies an explicit absent stroke argument.
+        // Omitting that optional argument has identical Canvas semantics.
+        while (paintArgs.length && paintArgs.at(-1) === undefined) paintArgs.pop();
+        calls.push({ method, args: paintArgs }); return original.apply(this, args);
+      };
+    }
+    return calls;
+  };
+  const originalPaint = paint(native), illustratedPaint = paint(covered);
+  const relevant = (kind, calls) => calls.filter(({ method, args: [x, y, w, h] }) =>
+    kind === 'bed' ? method === 'rect' && x === -73 && y === -28 && w === 100 && h === 19
+      : kind === 'tank' ? method === 'rect' && (x === -13 && y === -112 || x === -8 && y === -108)
+        : method === 'glow' && x === 0 && y === -136 && w === 70
+          || method === 'rect' && x === -14 && y === -138 && w === 28 && h === 10);
+  for (const kind of ['bed', 'tank', 'beacon']) {
+    const { prop, room } = roomProps(covered.context).find(row => row.prop.kind === kind && decorative(row.prop));
+    for (const phase of [0, 1, 2, 3, 4]) {
+      native.sim.s.phase = covered.sim.s.phase = phase;
+      const before = JSON.stringify(covered.sim.s), canvasBefore = covered.canvasState();
+      originalPaint.length = illustratedPaint.length = native.calls.length = covered.calls.length = 0;
+      native.renderer.prop(prop, room, native.sim.s); covered.renderer.prop(prop, room, covered.sim.s);
+      const expected = relevant(kind, originalPaint), actual = relevant(kind, illustratedPaint);
+      assert.equal(expected.length, kind === 'bed' ? 1 : 2);
+      assert.deepEqual(actual, expected, kind + ': native state colours, geometry and glow survive phase ' + phase);
+      assert.equal(pngs(covered.calls).length, 1, 'Only the static body is illustrated.');
+      assert.equal(JSON.stringify(covered.sim.s), before);
+      assert.deepEqual(covered.canvasState(), canvasBefore, 'State overlays restore the enclosing Canvas state.');
+      if (kind === 'bed') assert.equal(actual[0].args[4], phase < 2 ? '#566d69' : '#524b3e');
+      if (kind === 'beacon') assert.equal(actual[1].args[4], phase < 2 ? '#e4d29e' : '#d79666');
+    }
   }
 });
 

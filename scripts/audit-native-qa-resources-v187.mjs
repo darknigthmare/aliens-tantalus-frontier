@@ -15,6 +15,7 @@ import { reviewedCompletionDigestV186 } from './audit-xeno-trials-completion-v18
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { reviewedTantalusPrioritiesDigestV188 } from './audit-tantalus-priorities-v188.mjs';
+import { reviewedBiblesContinuationDigest20261202 } from './audit-dlc-avp-2004-20261125.mjs';
 
 const readRepository = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -77,7 +78,7 @@ export function reviewedMainTantalusMergeDigest20261129(path, endpoint) {
   assert.equal(endpoint, receipt.previousSha256, 'Broken main-to-Tantalus merge predecessor: ' + path);
   assert.ok(validHash(receipt.currentSha256), 'Invalid main-to-Tantalus merge digest: ' + path);
   assert.notEqual(receipt.currentSha256, receipt.previousSha256, 'A merge successor must change bytes: ' + path);
-  return receipt.currentSha256;
+  return reviewedBiblesContinuationDigest20261202(path, receipt.currentSha256);
 }
 export function verifyMainTantalusMergeSuccession20261129(readSource = readRepository) {
   for (const [path, receipt] of Object.entries(MAIN_TANTALUS_MERGE_SUCCESSORS_20261129)) {

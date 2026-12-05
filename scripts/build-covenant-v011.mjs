@@ -11,10 +11,18 @@ export const COVENANT_ASSETS_V011 = 'assets/openai/sprites/alien-covenant-v011';
 export const COVENANT_ASSETS_V012 = 'assets/openai/sprites/alien-covenant-v012';
 export const COVENANT_ASSETS_V013 = 'assets/openai/sprites/alien-covenant-v013';
 export const COVENANT_ASSETS_V014 = 'assets/openai/sprites/alien-covenant-v014';
+export const COVENANT_ASSETS_V015 = 'assets/openai/sprites/alien-covenant-v015';
 export const COVENANT_ASSETS_V016 = 'assets/openai/sprites/alien-covenant-v016';
 export const COVENANT_ASSETS_V017 = 'assets/openai/sprites/alien-covenant-v017';
-export const COVENANT_ASSET_ROOTS = Object.freeze([COVENANT_ASSETS_V011, COVENANT_ASSETS_V012, COVENANT_ASSETS_V013, COVENANT_ASSETS_V014, COVENANT_ASSETS_V016, COVENANT_ASSETS_V017]);
-// V015 originals remain source-only; the cumulative served manifest controls runtime admission.
+export const COVENANT_ASSETS_V021 = 'assets/openai/sprites/alien-covenant-v021';
+export const COVENANT_ASSETS_V022 = 'assets/openai/sprites/alien-covenant-v022';
+export const COVENANT_ASSETS_V023 = 'assets/openai/sprites/alien-covenant-v023';
+export const COVENANT_ASSETS_V024 = 'assets/openai/sprites/alien-covenant-v024';
+export const COVENANT_ASSETS_V025 = 'assets/openai/sprites/alien-covenant-v025';
+export const COVENANT_ASSET_ROOTS = Object.freeze([COVENANT_ASSETS_V011, COVENANT_ASSETS_V012, COVENANT_ASSETS_V013, COVENANT_ASSETS_V014, COVENANT_ASSETS_V015, COVENANT_ASSETS_V016, COVENANT_ASSETS_V017, COVENANT_ASSETS_V021, COVENANT_ASSETS_V022, COVENANT_ASSETS_V023, COVENANT_ASSETS_V024, COVENANT_ASSETS_V025]);
+// Historical export names remain stable. V019 promotes sixteen walk frames;
+// V020 admits two seat originals at four native decorative occurrences.
+// Other V015 furniture remains source-only.
 export const COVENANT_SOURCE_ONLY_ASSETS_V015 = 'assets/openai/sprites/alien-covenant-v015';
 export const COVENANT_SOURCE_ONLY_PROVENANCE_V015 = COVENANT_SOURCE_ONLY_ASSETS_V015 + '/manifest.json';
 export const COVENANT_MANIFEST_V011 = COVENANT_PUBLIC_V011 + '/sprites-v011.json';
@@ -39,6 +47,18 @@ const REVIEWED_COVENANT_PROVENANCE_SHA256_V014 = '1fd31f3a6473e95fddb9e3e4dfc41a
 export const COVENANT_PROVENANCE_V016 = COVENANT_ASSETS_V016 + '/manifest.json';
 export const COVENANT_PROVENANCE_V017 = COVENANT_ASSETS_V017 + '/manifest.json';
 const REVIEWED_COVENANT_SOURCE_METADATA = new Map([
+  ['docs/covenant/BIBLE_COVENANT_V025.json', '0b435340283dd990de6034609b7a425f22985aaf904cec3e38397304ebd5ecee'],
+  ['assets/openai/sprites/alien-covenant-v025/manifest.json', '6c7ec512d285fc25d2c6eba30a07b852e877622e988b55c6f181e72821c8255f'],
+  ['docs/covenant/BIBLE_COVENANT_V024.json', 'dde542db5d79ba6df2c38a1d242d680e8c8a778fc92f2c146c7c7c8f1bfa9099'],
+  ['assets/openai/sprites/alien-covenant-v024/manifest.json', 'a55170b44d5b117a1da3f777da3d7203344b39c50df6740fe933b200796ec743'],
+  ['docs/covenant/BIBLE_COVENANT_V023.json', '5a643b0c4d2cc8a0a0698ad799070d4a04d66de0bf0e19efe00819d3a690941e'],
+  ['assets/openai/sprites/alien-covenant-v023/manifest.json', '3a3208bf8e62121ecd6de9d2dc578eb37ab704ccc9f1897d613f5c62717fe3cf'],
+  ['docs/covenant/BIBLE_COVENANT_V022.json', '2c0add1ee755e9d307ddb0839b2f0639897ca92b3b6108de89c0bff7b4c27a49'],
+  ['assets/openai/sprites/alien-covenant-v022/manifest.json', '4d748c2b6c09eac301d02a9913a408f4850763db8ec8fbcda52919b0e9f9e2a3'],
+  ['docs/covenant/BIBLE_COVENANT_V021.json', '0798a0f4e48081e168e2d31cc4e24e2081a0392e2f0fb5604fed86bad6e8d85d'],
+  ['assets/openai/sprites/alien-covenant-v021/manifest.json', '2e5d7f9441874aa1b0484efd9a0550fa86bb2d34d3edd54032b90b5e0c7ed21e'],
+  ['docs/covenant/BIBLE_COVENANT_V020.json', '9d2578b40626166293537de08c76580c3d2019aa8d1a32758c6ca58d2eb36645'],
+  ['docs/covenant/BIBLE_COVENANT_V019.json', 'add0d154ae2f52276db1937f542542d4aed0a2d15f8b29e0b019037f9b5ff300'],
   // Exact V018 prompts and primary-reference records remain outside all builds.
   ['assets/openai/sprites/alien-covenant-v018/manifest.json', '071eed8d03b782e5cb5a379cf17229fd9869b2334b865c43a18c9925889962d4'],
   ['docs/covenant/BIBLE_COVENANT_V018.json', 'a20cc90244d76e6a8c67a6e67a1f24b082cb224caeb1090283a7ae5ef89393ed'],

@@ -3,14 +3,14 @@
   "project": "Aliens Tantalus",
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
-  "date": "2026-11-26",
-  "status": "module-portable-and-scoped-host-integration-validated",
-  "completedImages": 15,
-  "generatedBytesTotal": 22676032,
+  "date": "2026-12-03",
+  "status": "pass7-curly-neverland-scoped-source-validated",
+  "completedImages": 34,
+  "generatedBytesTotal": 52501419,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
-  "finalBrowserValidation": true,
+  "finalBrowserValidation": false,
   "screenExactCertification": false,
   "baseCommit": "07ee99d56480780044c74d4f1eb11f31b07fef13",
   "recoveryCheckpointCommit": "c3fd0cdc72c58a9a4fd89684c00dc64125cee80d",
@@ -772,6 +772,667 @@
         ],
         "exact": false
       }
+    },
+    {
+      "id": "morrow-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/morrow-idle.png",
+      "bytes": 1613271,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "35ea3363c3f14dfeb2a18d2d7b79f2bf3c374e7688ff130472eeaa9f0ae007bc",
+      "gitBlobSha": "197d7612410a8d9b1d642fdc8404de602e7628f9",
+      "label": "Morrow — tenue de bord, mains libres",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-morrow"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        273,
+        18,
+        438,
+        1508
+      ],
+      "scope": "Catalogue/aperçu mains libres C05 seulement : le pistolet WY imposé en campagne conserve le rendu animé.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "sourceLimit": "Portrait only: lower body and standing pose adapted.",
+      "costumeChapter": 4
+    },
+    {
+      "id": "sylvia-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png",
+      "bytes": 1613042,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "d452af24d87d6747a07a1ebac8f436b8d4c1ac7bb67f2b9260b1fd2d03450c2e",
+      "gitBlobSha": "6a812f8a5b0530cd8ad2723ecb846cb8082d55c9",
+      "label": "Dame Sylvia — attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-sylvia"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        315,
+        14,
+        387,
+        1515
+      ],
+      "scope": "C01/index0, dialogue natif R01 et aperçu, attente mains libres seulement.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "sourceLimit": "Portrait only: lower body and standing pose adapted.",
+      "costumeChapter": 0
+    },
+    {
+      "id": "boy-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-idle.png",
+      "bytes": 1749912,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "49a16a4e1cb05aed5eaee78dfe0628e2a438c307ef26b9ebd9106fbdc0c969a5",
+      "gitBlobSha": "1aedd532af008d456d2a80662490eb698acc27e4",
+      "label": "Boy Kavalier — ensemble brodé, pieds nus",
+      "kind": "human",
+      "referenceKeys": [
+        "d23-boy-costume"
+      ],
+      "sourceClass": "official-series-publicity-still",
+      "alpha128XYWH": [
+        298,
+        11,
+        371,
+        1515
+      ],
+      "scope": "C08/index7, dialogue natif R31 et aperçu, attente mains libres seulement.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "sourceLimit": "Documented seated embroidered costume and bare feet; standing pose adapted.",
+      "costumeChapter": 7
+    },
+    {
+      "id": "smee-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/smee-idle.png",
+      "bytes": 1598291,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "d2fee08cac8c921b6b8a1c297859de974f68c69cc48320599cac0f7819f89922",
+      "gitBlobSha": "1777ea130dea30431c3981db7c6709b602ad2638",
+      "label": "Smee — tenue grise, attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-smee",
+        "d23-group-lost-boys-20261202"
+      ],
+      "sourceClass": "official-character-portrait-and-publicity-group",
+      "alpha128XYWH": [
+        266,
+        20,
+        443,
+        1501
+      ],
+      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
+      "costumeChapter": 2,
+      "catalogueOnly": true,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "slightly-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/slightly-idle.png",
+      "bytes": 1514670,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "014d27796578ed5ca12da4f6bc29e311b28aba1cef1f6b1062a8ddb5a1ad85b0",
+      "gitBlobSha": "f224454fbf25c937b735818c575e176572484ca3",
+      "label": "Slightly — tenue grise, attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-slightly",
+        "d23-group-lost-boys-20261202"
+      ],
+      "sourceClass": "official-character-portrait-and-publicity-group",
+      "alpha128XYWH": [
+        293,
+        41,
+        396,
+        1467
+      ],
+      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
+      "costumeChapter": 2,
+      "catalogueOnly": true,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "tootles-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/tootles-idle.png",
+      "bytes": 1551869,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "81e4ba7e5e01445aadbe02ef219df22890a5992f09b34049df801bd4a5871f64",
+      "gitBlobSha": "e81f2259dda086fe2b10ce56f1ba875a0d3f55cb",
+      "label": "Tootles — tenue grise, attente",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-tootles",
+        "d23-group-lost-boys-20261202"
+      ],
+      "sourceClass": "official-character-portrait-and-publicity-group",
+      "alpha128XYWH": [
+        280,
+        23,
+        402,
+        1493
+      ],
+      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
+      "costumeChapter": 2,
+      "catalogueOnly": true,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "siberian-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/siberian-idle.png",
+      "bytes": 1579502,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "ededb5224cb3a64ecb6ec99916e29c91a14389e827f6dab99927117051e3b590",
+      "gitBlobSha": "a7e522eebb7bf5f06e1633037e3a3cd648d041fb",
+      "label": "Siberian — tresses et casque de communication",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-siberian"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        287,
+        23,
+        433,
+        1505
+      ],
+      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "rashidi-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png",
+      "bytes": 1592090,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "740fded0df7889ccdc5188a3ccd9a2821efcbad5d42a75864fc9f00436f181fb",
+      "gitBlobSha": "ecab4c3993e6f3f7c0fe90553619f8cffadced4e",
+      "label": "Rashidi — débardeur gris",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-rashidi"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        274,
+        10,
+        438,
+        1519
+      ],
+      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "atom-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/atom-idle.png",
+      "bytes": 1335054,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "094d8c6bde2b12cf0f57ff925c439dc9b0083bfe35bf8239dea319a5317d4de8",
+      "gitBlobSha": "d5acceee4991bbe8cae182dd2fbd4b942f42acac",
+      "label": "Atom Eins — costume marine",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-characters-atom"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        290,
+        20,
+        425,
+        1508
+      ],
+      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+    },
+    {
+      "id": "yutani-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/yutani-idle.png",
+      "bytes": 1455116,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "81b43c0e88379da4038ffc4400407175e483c8c8f9dfe64b8f1be523d68a1abd",
+      "gitBlobSha": "abb80b4699e6193fc16411323a36dff16b6afc7a",
+      "label": "Yutani — portrait FX adapté",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass4-yutani"
+      ],
+      "sourceClass": "official-character-portrait",
+      "alpha128XYWH": [
+        305,
+        14,
+        399,
+        1512
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only head and shoulders documented. Lower jacket, trousers, footwear, side pose, face direction and reverse side are adaptations.",
+      "costumeSource": "fx-portrait",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "zaveri-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png",
+      "bytes": 1581347,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "5724bd90e1287b3b122f3cc0b1fbd873e553d3c3a9cab60b9c4fc24118002536",
+      "gitBlobSha": "0401f481b00d1e7d175d457b43007434110c5daf",
+      "label": "Dr. Zaveri — débardeur écru, sans outil",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass4-zaveri"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        300,
+        19,
+        401,
+        1502
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Source is a turned upper-body action with a blowtorch. Empty-handed upright pose, full trouser legs, boots, simplified belt/holster and reverse side are adaptations; no tool action reproduced. FX alt spells Zaverni; the established character ID remains zaveri.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "rahim-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rahim-idle.png",
+      "bytes": 1652021,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "64f1255e5751438bce8faefdd73db3e5b273d01b9093aec922b6d0e5303c1ced",
+      "gitBlobSha": "4490f9b73fce9b3af04b1edd6f943cee4b64244f",
+      "label": "Rahim — chemise olive",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass4-rahim"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        265,
+        9,
+        465,
+        1521
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Only upper body documented. Lower trousers, footwear, relaxed arms, reverse side and simplified/omitted shoulder/chest insignia are adaptations; name typography is not certified.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "clem-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/clem-idle.png",
+      "bytes": 1681135,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "ec2b32f29fa605bd3725f3f4acc285d7820c9b503a0a0475c911b8c414ceadd6",
+      "gitBlobSha": "b80306fdaa55a4746d8a74ed3f0a0c01fe2311b2",
+      "label": "Clem — gilet olive du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass5-clem"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        278,
+        20,
+        457,
+        1508
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Seated photograph documents face, shirt, vest and partial trousers only. Standing pose, full lower legs, footwear, rear/reverse side and unreadable patch glyphs are adaptations; facial likeness is not certified.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "teng-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/teng-idle.png",
+      "bytes": 1420548,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "388e2ef0222e863adc3532f49699987366417855b30b35bc590674986be29203",
+      "gitBlobSha": "de382cc0cb42b0ef8824a2b175e222847f5f2718",
+      "label": "Teng — veste marine à col brun",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass5-teng"
+      ],
+      "sourceClass": "official-episode5-still",
+      "alpha128XYWH": [
+        256,
+        17,
+        451,
+        1509
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Photograph documents bald head, brown collar and partial navy jacket only. Standing frontal construction, pocket layout, cuffs, waistband, trousers, footwear and rear/reverse side are adaptations; facial likeness and insignia are not certified.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+    },
+    {
+      "id": "chibuzo-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png",
+      "bytes": 1561785,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "22e39e311a8c4f9bf15416d529ec0aa11887871e4f5b00e8c44ad12c8930fe47",
+      "gitBlobSha": "7f4256827e26c2947d8b4dffef000c553cff069a",
+      "label": "Chibuzo — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-group"
+      ],
+      "sourceClass": "official-episode5-still-with-published-spatial-caption",
+      "alpha128XYWH": [
+        288,
+        17,
+        429,
+        1505
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+    },
+    {
+      "id": "malachite-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/malachite-idle.png",
+      "bytes": 1555072,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "e8eead391ce1962ee694d4ef06ca2165b640ac471c861baca3badc3a496795ce",
+      "gitBlobSha": "dfdf002625ae62a23ff50bad515a86b46cf43857",
+      "label": "Malachite — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-group"
+      ],
+      "sourceClass": "official-episode5-still-with-published-spatial-caption",
+      "alpha128XYWH": [
+        261,
+        15,
+        435,
+        1508
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+    },
+    {
+      "id": "shmuel-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png",
+      "bytes": 1617404,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "63abaa9e5091c844e3f9964f0aa5abbeaa390a68cbb0da222fa21450c5f81cb6",
+      "gitBlobSha": "7cbd25fd4422b88dd41e267887e4099086d3600c",
+      "label": "Shmuel — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-group"
+      ],
+      "sourceClass": "official-episode5-still-with-published-spatial-caption",
+      "alpha128XYWH": [
+        257,
+        11,
+        465,
+        1515
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-episode5",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+    },
+    {
+      "id": "petrovich-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png",
+      "bytes": 1690958,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "5efa2057d774c84507888906fe5d23bc760afadabddcc1cefbffb476fadc09a4",
+      "gitBlobSha": "c43d6f70e2e79e86c5c1f89a4cd04c2a6bce5b1a",
+      "label": "Petrovich — tenue du Maginot",
+      "kind": "human",
+      "referenceKeys": [
+        "fx-pass6-petrovitch-opening"
+      ],
+      "sourceClass": "official-fx-opening-frame-with-readable-character-name-tape",
+      "alpha128XYWH": [
+        268,
+        16,
+        446,
+        1512
+      ],
+      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "native-catalogue-preview-only",
+      "sourceLimit": "Official FX opening frame at 260.000 s identifies PETROVITCH by readable chest tape, not actor resemblance. Only seated head and upper costume documented. Standing pose, trousers, footwear, rear, reverse profile and occluded tailoring adapted. Face, hair, insignia glyphs and colours under scene lighting not certified. Original faint alpha halo retained without pixel editing.",
+      "costumeSource": "fx-opening-scene",
+      "catalogueOnly": true,
+      "fullBodyReferenceAvailable": false,
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds.",
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "id": "curly-neverland-idle",
+      "label": "Curly — tenue marine de Neverland",
+      "kind": "human",
+      "roleId": "curly",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png",
+      "bytes": 1462300,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "3801b9940c7bcd73febfd9f8b1ab842db940bc9b75a750b6eae68c5792580af4",
+      "gitBlobSha": "2cc4c06bbee82d1ee1b87cb026fbe1aad79eb1de",
+      "alpha128XYWH": [
+        284,
+        20,
+        425,
+        1505
+      ],
+      "referenceKeys": [
+        "credits-fx-e04-curly-neverland"
+      ],
+      "sourceClass": "fx-individually-captioned-press-photograph-with-costume-designer-interview",
+      "scope": "Existing Curly talk actor only: R21/AE-21/chapter index5. No body, task, text, collider, reward or save field added.",
+      "useSurface": "world",
+      "screenExact": false,
+      "animationFrames": 1,
+      "costumeChapter": 5,
+      "nativeRoomId": "R21",
+      "nativeTaskId": "AE-21",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "existing-native-talk-actor-idle",
+      "fullBodyReferenceAvailable": false,
+      "sourceLimit": "Navy tee, belt, braids and partial trousers from captioned FX E04 photograph. Standing pose, lower legs, shoes, reverse profile and occluded tailoring adapted. R21/C06 is an existing authored adaptation, not a reconstruction of that photograph. Original faint alpha halo retained without editing.",
+      "renderer": {
+        "bounds": [
+          284,
+          20,
+          425,
+          1505
+        ],
+        "source": [
+          276,
+          12,
+          441,
+          1521
+        ],
+        "pivot": [
+          496.5,
+          1525
+        ],
+        "exact": false
+      }
     }
   ],
   "references": [
@@ -869,6 +1530,225 @@
       "sourceImageSha256": "99ebfa2c94a00a79ab25e75715d2dee2281b436fb9e1a9442c916dc9557e9a38",
       "sourceImageBytes": 95269,
       "referenceImageRedistributed": false
+    },
+    {
+      "id": "fx-characters-morrow",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "sourceImageSha256": "0eb3a6c38623a713cae942125da174ed1e751129f20ca2d88afe043408a4404d",
+      "sourceImageBytes": 80580,
+      "referenceImageRedistributed": false,
+      "local": "morrow-reference.jpg",
+      "label": "Morrow — portrait officiel",
+      "kind": "official-character-portrait"
+    },
+    {
+      "id": "fx-characters-sylvia",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "sourceImageSha256": "795e38d9a11c0c122a44f440fc03208852e0c8be69bd5ca40d4a67639bcdfb2d",
+      "sourceImageBytes": 112344,
+      "referenceImageRedistributed": false,
+      "local": "sylvia-reference.jpg",
+      "label": "Dame Sylvia — portrait officiel",
+      "kind": "official-character-portrait"
+    },
+    {
+      "id": "d23-boy-costume",
+      "page": "https://d23.com/meet-the-cast-and-characters-of-fxs-alien-earth/",
+      "sourceImageSha256": "9179f1d2d91c429ea2c875c1b1ba9241e6cef4b90950851879d41db7e842e218",
+      "sourceImageBytes": 242567,
+      "referenceImageRedistributed": false,
+      "local": "boy-reference.jpg",
+      "label": "Boy Kavalier — costume brodé",
+      "kind": "official-series-publicity-still"
+    },
+    {
+      "id": "fx-characters-smee",
+      "label": "Headshot of Jonathan Ajayi as Smee",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "smee-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "a2cd56f1a6c334d101f952ef3bb1c66d1e9cbc7c576ff2564da62b86694fd6a1",
+      "sourceImageBytes": 75748,
+      "referenceImageRedistributed": false
+    },
+    {
+      "id": "fx-characters-tootles",
+      "label": "Headshot of Kit Young as Tootles",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "tootles-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "eeb53b66add8a11f65cc88c88c4d66d31cfde1a300a6a7c63b949cf1dc9c4418",
+      "sourceImageBytes": 84260,
+      "referenceImageRedistributed": false
+    },
+    {
+      "id": "fx-characters-slightly",
+      "label": "slightly",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "slightly-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "0463b809d505743a5aa3c9045f75067245f38088fc45d8966ac0d7bc2148ecd1",
+      "sourceImageBytes": 71497,
+      "referenceImageRedistributed": false
+    },
+    {
+      "id": "d23-group-lost-boys-20261202",
+      "label": "d23-group",
+      "page": "https://d23.com/meet-the-cast-and-characters-of-fxs-alien-earth/",
+      "local": "d23-group-reference.jpg",
+      "kind": "official-series-publicity-still",
+      "sourceImageSha256": "2e997e5ab8858db761f846f01e3fb473175021bbc92ef1ad9c6f9987d6f923c6",
+      "sourceImageBytes": 349641,
+      "referenceImageRedistributed": false
+    },
+    {
+      "id": "fx-characters-siberian",
+      "label": "Headshot of Diêm Camille as Siberian",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "siberian-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "c5c9b313d8459b307c1ac2d15ae725f838aca584cdaeb0613f6b4b314c9c3eeb",
+      "sourceImageBytes": 104902,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false
+    },
+    {
+      "id": "fx-characters-atom",
+      "label": "Headshot of Adrian Edmondson as Atom Eins",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "atom-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "3026213fff4ae7425dabc03d474ea1046bf3fa74ecc8befb9dac6d763e4e5738",
+      "sourceImageBytes": 67904,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false
+    },
+    {
+      "id": "fx-characters-rashidi",
+      "label": "Headshot of Moe Bar-El as Rashidi",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "rashidi-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "2f56f974714ce0cf473bce0bb18734e17d866cc012af7b2cd7808a3bec797174",
+      "sourceImageBytes": 110294,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false
+    },
+    {
+      "id": "fx-pass4-yutani",
+      "label": "Headshot of Sandra Yi Sencindiver as Yutani",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/characters",
+      "local": "yutani-reference.jpg",
+      "kind": "official-character-portrait",
+      "sourceImageSha256": "a82901abf0436eb9e3ef91a517f55457b37bd6fa2d37dc93ed740fdc32db116f",
+      "sourceImageBytes": 88180,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "transcriptionNote": null
+    },
+    {
+      "id": "fx-pass4-zaveri",
+      "label": " Zaverni from FX's 'Alien: Earth' looking behind her holding a blowtorch.",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one",
+      "local": "zaveri-reference.png",
+      "kind": "official-episode5-still",
+      "sourceImageSha256": "1991e862e96fc5429c0dfc38eec9e42a2bef6345ba67330bfb831af56e7230d3",
+      "sourceImageBytes": 1599633,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "transcriptionNote": "FX alt spells Zaverni; existing canonical ID zaveri retained."
+    },
+    {
+      "id": "fx-pass4-rahim",
+      "label": "Rahim from FX's 'Alien: Earth' wearing a green collared button up with one hand on his hip.",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one",
+      "local": "rahim-reference.png",
+      "kind": "official-episode5-still",
+      "sourceImageSha256": "c581353b8a86c93fd7fb8b999d361fc080b974393b4bc4ae42e3a666225c14aa",
+      "sourceImageBytes": 724815,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "transcriptionNote": null
+    },
+    {
+      "id": "fx-pass5-clem",
+      "label": "Official FX episode5 still identifying Morrow and Clem; Clem is on the right, left person has MORROW name tape.",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one",
+      "local": "fx-e05-morrow-clem.jpg",
+      "kind": "official-episode5-still",
+      "sourceImageSha256": "0cd74aea578ff901cef8e23d2bac7b2f60d042529d30d9392fef4d22f5a367d3",
+      "sourceImageBytes": 872525,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "identityBasis": "Official FX gallery names Morrow and Clem; visible MORROW name tape identifies the left person, making Clem the right person. Original image inspected."
+    },
+    {
+      "id": "fx-pass5-teng",
+      "label": "Official FX episode5 still identifying Mr Teng facing Morrow; Teng is seated on the left.",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one",
+      "local": "fx-e05-teng-morrow.png",
+      "kind": "official-episode5-still",
+      "sourceImageSha256": "e7d9c8318836d714db24fb07df2fc2824e63956b5286e062582e966cfc52e2a5",
+      "sourceImageBytes": 751605,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "identityBasis": "Official FX gallery explicitly identifies seated Mr Teng facing Morrow on the luminous table. Original image inspected: Teng on left and Morrow on right; not inferred from filename or secondary caption."
+    },
+    {
+      "id": "fx-pass6-group",
+      "label": "Official FX seated Maginot group; published FX photo captions identify left-to-right Malachite, Chibuzo, Shmuel.",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one",
+      "local": "fx-episode5-group.png",
+      "kind": "official-episode5-still",
+      "sourceImageSha256": "cfeb9c3522cf225eea030e42f364f77c9babcf725ba5e67136bbe043395a4bcb",
+      "sourceImageBytes": 984919,
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "captionCorroboration": [
+        "https://www.latimes.com/entertainment-arts/awards/story/2026-06-02/alien-earth-fx-episode-5-in-space-no-one-noah-hawley-babou-ceesay",
+        "https://fangirlish.com/2025/09/02/alien-earth-season-1-episode-5-review-in-space-no-one/"
+      ],
+      "identityBasis": "Official FX image inspected; explicit left-to-right spatial captions independently checked in Los Angeles Times and Fangirlish, crediting Patrick Brown/FX. Fandomwire is an unverified relay and is not retained as independent attribution."
+    },
+    {
+      "id": "fx-pass6-petrovitch-opening",
+      "label": "Official FX opening scene at 260.000 s: readable PETROVITCH chest name tape.",
+      "page": "https://www.fxnetworks.com/shows/alien-earth/video-extras/video/689cdaf346e0fb00018e39be",
+      "local": "fx-opening-frame-260.png",
+      "kind": "official-fx-video-native-frame",
+      "sourceImageSha256": "02259f724a3cc14b23844ea299fa8fe92e8c87b3332d8d79341d3161a36430ef",
+      "sourceImageBytes": 1263744,
+      "sourceVideoUrl": "https://fxvideo.akamaized.net/689cdaf346e0fb00018e39be/index_master.m3u8",
+      "sourceVideoSha256": "e2a39aa6d3f22e03b5b4301e7f3ebd6b51f5bcd09dfce30f233ae13f210d5a2a",
+      "sourceVideoBytes": 134959872,
+      "sourceTimeSeconds": 260.0,
+      "sourceFrameDimensions": [
+        1920,
+        1080
+      ],
+      "frameMethod": "ffmpeg accurate seek at 260.000 seconds; one decoded native frame, no crop, resize, recolour or synthesis.",
+      "sourceContainerMethod": "Prior public HLS video-only packet copy remux; no audio fetched.",
+      "identityBasis": "PETROVITCH is visibly readable on the photographed chest tape. The official FX podcast episode 5 links the role name to Enzo Cilenti; no face/age-only attribution.",
+      "castNameSource": "https://www.fxnetworks.com/shows/alien-earth/podcast/episode-5",
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "supplementaryFrames": "255 s shows Shmuel;264 s shows Zaveri and Bronski;298 s is a group shot. Inspected but not used to invent unseen Petrovich clothing."
+    },
+    {
+      "id": "credits-fx-e04-curly-neverland",
+      "label": "Curly at the far right of the individually attributed FX Episode4 group press photo, alongside the costume designer interview.",
+      "page": "https://www.motionpictures.org/2025/09/costume-designer-suttirat-anne-larlarb-on-dressing-scorching-corporate-controlled-future-in-alien-earth/",
+      "imageUrl": "https://www.motionpictures.org/wp-content/uploads/2025/09/AE_104_PBR-3105-0149r-1024x598.jpg",
+      "local": "fx-e04-curly-group.jpg",
+      "sourceImageSha256": "5076354ccd3a872108ce419321773b9e1598c1db0bd82e9c7f4e37778b9bf7da",
+      "sourceImageBytes": 113626,
+      "sourcePageSha256": "55165e0a4d3033be119feb28131c8546c10a5ea50c92ee9e38fd43737d44e5fc",
+      "kind": "fx-press-photograph-in-costume-designer-interview",
+      "publishedIndividualCaption": "Erana James as Curly",
+      "identityBasis": "Published left-to-right FX press caption names five people, ending in Curly, matching the inspected far-right woman. No face or age inference.",
+      "referenceImageRedistributed": false,
+      "fullBodyReferenceAvailable": false,
+      "sceneScope": "Official Episode4 Neverland costume. Its use on the existing original-adaptation R21/C06 actor is documented; no claim that this is a frame-exact E06 outfit/scene."
     }
   ],
   "originalModule": {
@@ -890,8 +1770,8 @@
     }
   ],
   "verification": {
-    "pngSignature": "all15 checked",
-    "pngIHDRDimensions": "all15 checked",
+    "pngSignature": "all34 checked",
+    "pngIHDRDimensions": "all34 checked",
     "pngFormat": "RGBA8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
@@ -931,6 +1811,867 @@
       "rejectedWrongPredecessors": 9,
       "rejectedIsolatedCorruptions": 9,
       "runtimeChanged": false
+    },
+    "continuation20261202": {
+      "date": "2026-12-02",
+      "sourceBaseCommit": "9ea42ab0f83e7a1c896bccc1f7d1e767502c42b4",
+      "state": "SCOPED_VALIDATION_NOT_GLOBAL_CLOSURE",
+      "newImages": [
+        "morrow-idle",
+        "sylvia-idle",
+        "boy-idle"
+      ],
+      "moduleTests": {
+        "command": "node --test modules/alien-earth/v12/tests/*.test.mjs",
+        "tests": 1252,
+        "passed": 1252,
+        "failed": 0,
+        "skipped": 0,
+        "rasterTestsIncluded": 32,
+        "logSha256": "ca4fc918caa50c20eaa64e6dcccdef8de9d3957061ba4c185c746de58dee9698"
+      },
+      "integration": "15 passed and 1 terminal host-source hash awaiting shared release reconciliation; not marked globally passed",
+      "httpDlc": {
+        "passedChecks": 11,
+        "runOverallOk": false,
+        "declaredScope": "--skip-title: DLC only; no native host-menu roundtrip certification",
+        "allRasterImagesDecoded": 18,
+        "newHumanSlotsDrawn": [
+          "morrow",
+          "sylvia",
+          "boy"
+        ],
+        "pageErrors": [],
+        "resourceErrors": [],
+        "portableFileStatus": "BLOCKED_BY_BROWSER_POLICY_ERR_BLOCKED_BY_ADMINISTRATOR",
+        "reportSha256": "363d23abdace926d3cc5efa8c784c5ac5c712193e544cc6ed54ae837b703ced1"
+      },
+      "priorityEncounters": {
+        "ok": true,
+        "checks": 2,
+        "rooms": [
+          "R01",
+          "R31"
+        ],
+        "fixtureDeclaration": "Production __EARTH_QA.loadRoom initializes R01 and R31 separately, setting preceding chapters complete only for scene access. Real keyboard movement and E then open native dialogue; no full campaign playthrough claimed. Morrow remains catalogue-only.",
+        "reportSha256": "772a4c50a078d75cdba7c5c50ea2620bab0ae3268055e8850112836cc640e59a"
+      },
+      "earlierAttempt": {
+        "passedChecks": 0,
+        "error": "Title/visibility fixture bytes differed. Kept as failed; direct diagnostic and subsequent unchanged-code retry preserved fixture bytes; initial cause not established."
+      },
+      "humanWorldAdmission": {
+        "sylvia-idle": "C01/R01 idle only",
+        "boy-idle": "C08/R31 idle only",
+        "morrow-idle": "catalogue only; campaign pistol prevents empty-hand sprite"
+      },
+      "screenExact": false,
+      "remainingHumanPNGCount": 16,
+      "build": {
+        "files": 43,
+        "modules": 23,
+        "images": 18,
+        "portableGenerated": true,
+        "portableFileBrowserVerified": false
+      }
+    },
+    "continuation20261202LostBoys": {
+      "date": "2026-12-02",
+      "sourceBaseCommit": "2b45e222",
+      "scope": "THREE_NATIVE_CATALOGUE_PREVIEWS_ONLY",
+      "state": "SCOPED_CATALOGUE_PASS_NOT_WORLD_OR_GLOBAL_CLOSURE",
+      "newImages": [
+        "smee-idle",
+        "slightly-idle",
+        "tootles-idle"
+      ],
+      "originalPixelsModified": false,
+      "rasterTests": {
+        "command": "node --test modules/alien-earth/v12/tests/raster-v12.test.mjs",
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "dd63725d162ba5558962f289b28fccb0b8da8173b1daad2b6c6781d316bd3aea"
+      },
+      "derivativeTests": {
+        "command": "node --test --test-name-pattern 'closed admission|real development router|archive inventory|public derivative|portable output|builder refuses' scripts/verify-alien-earth-integration-v12.mjs",
+        "passed": 6,
+        "failed": 0,
+        "scope": "Six selected admission/builder/portable-generation tests, not the complete integration or host suite.",
+        "logSha256": "1601725cd5298e1de73979c2412a63c74a797f1c348a3a8e6f982448334f3442"
+      },
+      "browser": {
+        "ok": true,
+        "passedChecks": 6,
+        "browser": "Chromium /usr/bin/chromium, headless",
+        "fixtureDeclaration": "Fresh isolated browser storage; normal published Earth route without QA observer; no save or actor fixture injected. Real title/pause buttons, catalogue tabs, keyboard movement, and repeated catalogue entry. Module imports read diagnostics/selectors only.",
+        "actualPlayerXAfterKeyboard": 247.48500000000007,
+        "actualPlayerXInitial": 120,
+        "gameplaySaveUnchangedWhileInCatalogue": true,
+        "desktopCards": 3,
+        "mobileCards": 3,
+        "mobileViewport": 390,
+        "pageErrors": [],
+        "resourceErrors": [],
+        "reportSha256": "ffe96fe8d795741b07ac5927fc7e276df9c1ca453833e05f1c6bb4ee3c55a543",
+        "earlierHarnessFailuresRetained": [
+          {
+            "checks": 0,
+            "reason": "New test selector matched both inert HUD and active title buttons."
+          },
+          {
+            "checks": 1,
+            "reason": "New test compared lowercase string against CSS-uppercase innerText."
+          },
+          {
+            "checks": 3,
+            "reason": "New test requested pause resume action on the actual briefing, whose action is start."
+          }
+        ],
+        "captures": [
+          "smee-catalogue-desktop.png",
+          "slightly-catalogue-desktop.png",
+          "tootles-catalogue-desktop.png",
+          "smee-catalogue-mobile.png",
+          "slightly-catalogue-mobile.png",
+          "tootles-catalogue-mobile.png"
+        ]
+      },
+      "worldNPCAdded": 0,
+      "screenExact": false,
+      "remainingHumanPNGCount": 13,
+      "build": {
+        "files": 46,
+        "modules": 23,
+        "images": 21
+      },
+      "independentReview": "Smee, FX portrait and D23 group reviewed by root; occulted pockets, boots, opposite profile, likeness and native alpha halo remain unverified adaptations.",
+      "sourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "ebf53c76e16bc1fb41c41e84dd793094f1c50de5866ce1f658c4a7aff7d9f1c5",
+        "modules/alien-earth/v12/tests/raster-v12.test.mjs": "5d8df615be000d50ee47f1d5846fe8ad2b739d96ee60c821099b794515ba5dc3"
+      }
+    },
+    "continuation20261202FXPortraits": {
+      "date": "2026-12-02",
+      "sourceBaseCommit": "84962a3a",
+      "scope": "THREE_FX_PORTRAIT_CATALOGUE_ADAPTATIONS_ONLY",
+      "state": "SCOPED_CATALOGUE_AND_PROFILE_RELOAD_PASS_NOT_WORLD_OR_GLOBAL_CLOSURE",
+      "newImages": [
+        "siberian-idle",
+        "rashidi-idle",
+        "atom-idle"
+      ],
+      "originalPixelsModified": false,
+      "rasterTests": {
+        "command": "node --test modules/alien-earth/v12/tests/raster-v12.test.mjs",
+        "passed": 36,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "5b35ba87851221d86496047a6794adfe0f988bb47f2b4fc3987e771eacaeb193",
+        "specificRegression": "The R06 Siberian scan still draws its native console and admits none of the new catalogue-only PNGs; scan scene is a declared Node test fixture, not a browser campaign encounter."
+      },
+      "derivativeTests": {
+        "command": "node --test --test-name-pattern 'closed admission|real development router|archive inventory|public derivative|portable output|builder refuses' scripts/verify-alien-earth-integration-v12.mjs",
+        "passed": 6,
+        "failed": 0,
+        "scope": "Six selected admission/builder/portable-generation tests, not the complete integration or host suite.",
+        "logSha256": "c7008556228546068553b9ed6f72bbb5bf98dd2aadd0f091ab64d26ddb3e8793"
+      },
+      "browser": {
+        "ok": true,
+        "passedChecks": 7,
+        "browser": "Chromium /usr/bin/chromium, headless",
+        "fixtureDeclaration": "Fresh isolated browser storage; normal published Earth route without QA observer; no save or actor fixture injected. Real title/pause buttons, catalogue tabs, keyboard movement, repeated catalogue entry and a native profile reload. Module imports read diagnostics/selectors only.",
+        "actualPlayerXAfterKeyboard": 243.77249999999984,
+        "actualPlayerXInitial": 120,
+        "gameplaySaveUnchangedWhileInCatalogue": true,
+        "nativeProfileReload": {
+          "beforePlayer": {
+            "x": 243.77249999999984,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "afterPlayer": {
+            "x": 243.77249999999984,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "room": "R01",
+          "objectives": []
+        },
+        "desktopCards": 3,
+        "mobileCards": 3,
+        "mobileViewport": 390,
+        "pageErrors": [],
+        "resourceErrors": [],
+        "reportSha256": "431a204710ac8046514ee2e690f849ee41b8e04fe5e6701f3ef5f30096ff58eb",
+        "captures": [
+          {
+            "file": "siberian-catalogue-desktop.png",
+            "sha256": "da6e1650a77e3834105d2726a363f699d30c525799c0cbb069a97a8c29855792"
+          },
+          {
+            "file": "rashidi-catalogue-desktop.png",
+            "sha256": "22485b5e1fed3261563c5454bfc8eb8d9188ce03c988fe34889ce12c7d172501"
+          },
+          {
+            "file": "atom-catalogue-desktop.png",
+            "sha256": "35d5c289f30af6b1a28c921699bb75b8279997e8c710f8de0df9fee75615578e"
+          },
+          {
+            "file": "siberian-catalogue-mobile.png",
+            "sha256": "ff4fb3a19b1c1d5e34bbacf537080240e238ebe52daeb76132bd59c615965075"
+          },
+          {
+            "file": "rashidi-catalogue-mobile.png",
+            "sha256": "3896ee05364d63312a704d14e91700a092ba93b4598c804350796ab8f5d9b4a9"
+          },
+          {
+            "file": "atom-catalogue-mobile.png",
+            "sha256": "70225cca22f92843f0dde95ae3c988ad4b2aac598c3b555c1e26e8983780af4f"
+          }
+        ],
+        "scope": "Normal derivative route, actual title/pause References and Silhouettes UI, keyboard movement, export, reload and Continue. No actor/save fixture injected; no full campaign, host roundtrip or portable file:// claim."
+      },
+      "worldNPCAdded": 0,
+      "screenExact": false,
+      "remainingHumanPNGCount": 10,
+      "build": {
+        "files": 49,
+        "modules": 23,
+        "images": 24
+      },
+      "visualReview": {
+        "local": "All three generated originals and their primary FX portraits inspected; all six native desktop/mobile cards read. Captures retained for independent review.",
+        "limits": [
+          "Portraits prove faces and upper costume only; trousers, footwear, side pose, obscured details and opposite side are adaptations.",
+          "No facial likeness or costume is certified 1:1.",
+          "Original faint alpha edge halo preserved; no image retouch.",
+          "Siberian scan is a console consumer, not a human body. Rashidi and Atom have no campaign talk consumer."
+        ]
+      },
+      "sourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "ead0f596028f37b0880537ebd29df7684350f6cea4a81c8dcdd943b188203714",
+        "modules/alien-earth/v12/src/alien-earth-ui.js": "8edcc70e8b181dd3eeb7378f835db1e6d04d37facaf29e0ad55d0f2f65fb659f",
+        "modules/alien-earth/v12/tests/raster-v12.test.mjs": "590ac83ca5100525cbe7f4cce7e8d50067cbda29a5c9a4dc1f4b3d005a732690"
+      }
+    },
+    "pass4_20261203": {
+      "date": "2026-12-03",
+      "sourceBaseCommit": "cea3d4ba0c284923d89f3f35d504f96e38c1506f",
+      "state": "SCOPED_CATALOGUE_AND_PROFILE_RELOAD_PASS_NOT_WORLD_OR_GLOBAL_CLOSURE",
+      "newImages": [
+        "yutani-idle",
+        "zaveri-idle",
+        "rahim-idle"
+      ],
+      "originalPixelsModified": false,
+      "rasterTests": {
+        "command": "node --test modules/alien-earth/v12/tests/raster-v12.test.mjs",
+        "passed": 38,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "c296e6f09dd4517eb4056fdeb0af1c1c59e6425b988a3dbd9a123d47b007252a",
+        "specificRegression": "Prepared Node R63/C05 field-task fixture draws its native height85 console; no new human actor or save mutation."
+      },
+      "derivativeTests": {
+        "command": "node --test --test-name-pattern 'closed admission|real development router|archive inventory|public derivative|portable output|builder refuses' scripts/verify-alien-earth-integration-v12.mjs",
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "c37d51bdcaf57ddf4b139ed91f89bc83c1f284623707379c14aaf8d7e6e12e8a",
+        "scope": "Six selected tests, not the complete module, host or integration suite."
+      },
+      "browser": {
+        "ok": true,
+        "passedChecks": 7,
+        "browser": "Chromium /usr/bin/chromium, headless",
+        "fixtureDeclaration": "Fresh isolated browser storage; normal published Earth route without QA observer; no save or actor fixture injected. Real title/pause buttons, catalogue tabs, keyboard movement, repeated catalogue entry and a native profile reload. Module imports read diagnostics/selectors only.",
+        "actualPlayerXInitial": 120,
+        "actualPlayerXAfterKeyboard": 244.60500000033525,
+        "nativeProfileReload": {
+          "beforePlayer": {
+            "x": 244.60500000033525,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "afterPlayer": {
+            "x": 244.60500000033525,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "room": "R01",
+          "objectives": []
+        },
+        "gameplaySaveUnchangedWhileInCatalogue": true,
+        "desktopCards": 3,
+        "mobileCards": 3,
+        "mobileViewport": 390,
+        "pageErrors": [],
+        "resourceErrors": [],
+        "reportSha256": "b1a95c314cdfec7737a5712552d6c53b517d677a64085ef9fdb20f27c5837aa3",
+        "captures": [
+          {
+            "file": "yutani-catalogue-desktop.png",
+            "sha256": "2e94f87b1710529d2edd92dc03c9b141b08d6ab2d64fba6ea64e215adbc2c510"
+          },
+          {
+            "file": "zaveri-catalogue-desktop.png",
+            "sha256": "0f2d48afbe0582ed7c28b6df70e7bfbc247c1d4b26bd28cb38e41641d994d171"
+          },
+          {
+            "file": "rahim-catalogue-desktop.png",
+            "sha256": "8fd652438a0a98ff41c79d1a3a37e1de4f08ef01d54ba599962a0a381092359e"
+          },
+          {
+            "file": "yutani-catalogue-mobile.png",
+            "sha256": "f43020d009cc7dcba9ec77dd866510c16fcdc22981776e03af707deb0593ea6d"
+          },
+          {
+            "file": "zaveri-catalogue-mobile.png",
+            "sha256": "d535c6105d89f3b7a08000ba16a32a63ddf2d8bef1b5117803e9b429b822641c"
+          },
+          {
+            "file": "rahim-catalogue-mobile.png",
+            "sha256": "dd557f75d85ecb23ba67f2d9b1216470613f9eba76a75d2699221a0549e5a4c5"
+          }
+        ],
+        "scope": "Normal derivative route, actual title/pause References and Silhouettes, keyboard movement, export, reload and Continue. No save or actor fixture injected; no full campaign, host or file:// portable claim."
+      },
+      "build": {
+        "files": 52,
+        "modules": 23,
+        "images": 27
+      },
+      "worldNPCAdded": 0,
+      "screenExact": false,
+      "remainingHumanPNGCount": 7,
+      "visualReview": {
+        "local": "All three originals, official photographs and six desktop/mobile cards inspected.",
+        "independent": "Requested from root; no automatic artistic1:1 approval.",
+        "limits": [
+          "Only portraits/upper-body photographs documented; lower clothing, footwear and reverse side adapted.",
+          "Yutani head direction, Zaveri relaxed empty-hand pose and simplified utility belt, Rahim simplified badges/name typography remain adaptations.",
+          "FX alt spells Zaverni; original zaveri ID retained.",
+          "Native alpha halos retained without retouching."
+        ]
+      },
+      "earlierPreparationChecks": {
+        "raster": "First run retained in work: manifest not yet updated and the new Node fixture initially expected scan height98 instead of field height85. Corrected fixture and final manifest pass38/38.",
+        "derivative": "First run4/6 while three new paths awaited root admission. Final unchanged product rerun passes6/6 after explicit admission."
+      },
+      "sourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "da2f102e50ee9840fa8ca8d7a088e0dc5961d10bd5c9b0b683786c63f5a87694",
+        "modules/alien-earth/v12/tests/raster-v12.test.mjs": "341a949441baa03a0ab4da200927bd7db6ebf64ff6aaa0a259eb1b58d645aea7"
+      }
+    },
+    "pass5_20261203": {
+      "date": "2026-12-03",
+      "sourceBaseCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+      "state": "SCOPED_SOURCE_MODULE_CATALOGUE_AND_PROFILE_RELOAD_PASS_NOT_DISTRIBUTION_OR_WORLD_CLOSURE",
+      "newImages": [
+        "clem-idle",
+        "teng-idle"
+      ],
+      "originalPixelsModified": false,
+      "worldNPCAdded": 0,
+      "screenExact": false,
+      "remainingHumanPNGCount": 5,
+      "fullBodyReferenceAvailable": false,
+      "sourceLimits": {
+        "clem": "Seated photograph documents face, shirt, vest and partial trousers only. Standing pose, full lower legs, footwear, rear/reverse side and unreadable patch glyphs are adaptations; facial likeness is not certified.",
+        "teng": "Photograph documents bald head, brown collar and partial navy jacket only. Standing frontal construction, pocket layout, cuffs, waistband, trousers, footwear and rear/reverse side are adaptations; facial likeness and insignia are not certified."
+      },
+      "rasterTests": {
+        "command": "node --test modules/alien-earth/v12/tests/raster-v12.test.mjs",
+        "passed": 40,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "f54e51760a9fcb4027c17a1deb64a676164f3bb6840483bae16fb041244b176b",
+        "specificRegression": "Prepared Node R17/C05 production renderer fixture creates no Clem/Teng actor and does not mutate state; exact catalogue, action, image and opposite-facing guards tested."
+      },
+      "browser": {
+        "ok": true,
+        "passedChecks": 7,
+        "browser": "Chromium /usr/bin/chromium, headless",
+        "fixtureDeclaration": "Fresh isolated browser storage; normal native Earth source module route without QA observer; no derivative or global build is claimed; no save or actor fixture injected. Real title/pause buttons, catalogue tabs, keyboard movement, repeated catalogue entry and a native profile reload. Module imports read diagnostics/selectors only.",
+        "sourceRoute": "/modules/alien-earth/v12/index.html",
+        "actualPlayerXInitial": 120,
+        "actualPlayerXAfterKeyboard": 247.48499999999999,
+        "nativeProfileReload": {
+          "beforePlayer": {
+            "x": 247.48499999999999,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "afterPlayer": {
+            "x": 247.48499999999999,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "room": "R01",
+          "objectives": []
+        },
+        "gameplaySaveUnchangedWhileInCatalogue": true,
+        "desktopCards": 2,
+        "mobileCards": 2,
+        "mobileViewport": 390,
+        "pageErrors": [],
+        "resourceErrors": [],
+        "reportSha256": "8c09321ab9f0cb23acf7035b1cc7013f63a6b0a0541c2b618d0aeee651e08c27",
+        "captures": [
+          {
+            "file": "clem-catalogue-desktop.png",
+            "sha256": "2c12d851e44b18b696fb319974c9dcff8eb7e2e1209e1f9fc631849d1f75088a"
+          },
+          {
+            "file": "teng-catalogue-desktop.png",
+            "sha256": "16ef2ddf3f09fdaac8cff945b94ca71048994f2beef80c4362fce26728a08726"
+          },
+          {
+            "file": "clem-catalogue-mobile.png",
+            "sha256": "d8b6aff8fb81ca3edc521c2abebec86e1d00f963e0819edd34564eeecda80945"
+          },
+          {
+            "file": "teng-catalogue-mobile.png",
+            "sha256": "a744106b62305e3707b884bfb9748756fd6d88f0790ac43cae16a8275281e9df"
+          }
+        ],
+        "scope": "Native source module route, actual title/pause References and Silhouettes, keyboard movement, export, reload and Continue. No save/actor fixture injected; no current derivative/global build, host roundtrip, complete campaign or file:// portable closure."
+      },
+      "visualReview": {
+        "local": "Both native originals, primary FX photographs and four desktop/mobile cards inspected.",
+        "independent": "Requested from root; no automatic artistic1:1 approval.",
+        "limits": [
+          "Partial upper-costume stills only; standing poses, legs, footwear, backs and reverse profiles adapted.",
+          "Teng frontal construction, pocket layout, cuffs and waistband adapted because partly hidden.",
+          "Clem shoulder badge glyphs simplified; facial likeness not certified.",
+          "Native alpha halos retained without retouching."
+        ]
+      },
+      "distributionBuild": {
+        "state": "NOT_RUN_BY_CHILD",
+        "reason": "Root owns shared gates and package/build; exact two-path admission supplied as a work patch only."
+      },
+      "sourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "b21ccb02a4e42c8143acabd8f5f047411a6b5eaca9e5e58119a980b7c565303d",
+        "modules/alien-earth/v12/tests/raster-v12.test.mjs": "b2609f44372b9bc516b734bbde40f84b174b5dedcb4fca9b4f5f8a4ffb849a5d"
+      }
+    },
+    "pass6_20261203": {
+      "state": "SCOPED_SOURCE_QA_PASSED",
+      "baseline": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+      "assets": [
+        "chibuzo-idle",
+        "malachite-idle",
+        "shmuel-idle"
+      ],
+      "newOriginalPngs": 3,
+      "newOriginalPngBytes": 4734261,
+      "exactCertified": false,
+      "newWorldActors": 0,
+      "catalogueOnly": true,
+      "historical29AssetsUnchanged": true,
+      "sourcePixelsModified": false,
+      "node": {
+        "raster": {
+          "passed": 43,
+          "failed": 0,
+          "newTests": 3
+        },
+        "lifecycle": {
+          "passed": 4,
+          "failed": 0
+        },
+        "scope": "Production loader with declared Image doubles, actual Canvas state stack and native renderer. Own costume, two facings,24 ordinary chapter/role exclusions,11 action/costume exclusions per role,loading/decode/dimensions/draw failure fallbacks. Native R17/R64 preserve world/save; Shmuel remains field-console speaker, never a new body."
+      },
+      "nativeBrowser": {
+        "state": "PASSED_SOURCE_MODULE_ROUTE",
+        "passedChecks": 7,
+        "browser": "Chromium /usr/bin/chromium, headless",
+        "fixtureDeclaration": "Fresh isolated browser storage; normal native Earth source module route without QA observer; no derivative or global build is claimed; no save or actor fixture injected. Real title/pause buttons, catalogue tabs, keyboard movement, repeated catalogue entry and a native profile reload. Module imports read diagnostics/selectors only.",
+        "sourceRoute": "/modules/alien-earth/v12/index.html",
+        "actualPlayerXInitial": 120,
+        "actualPlayerXAfterKeyboard": 243.74999999999991,
+        "nativeProfileReload": {
+          "beforePlayer": {
+            "x": 243.74999999999991,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "afterPlayer": {
+            "x": 243.74999999999991,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "room": "R01",
+          "objectives": []
+        },
+        "gameplaySaveUnchangedWhileInCatalogue": true,
+        "desktopCards": 3,
+        "mobileCards": 3,
+        "mobileViewport": 390,
+        "worldChapterExclusions": 24,
+        "pageErrors": [],
+        "resourceErrors": [],
+        "reportSha256": "28a00f6b757d0d11284d79d268676ab95af2f13b9210a4369731c56bcdbc0928",
+        "captures": [
+          {
+            "file": "chibuzo-catalogue-desktop.png",
+            "sha256": "9e718302b1feff38c15c766cf2fe0aa16ca93b62228381545850111f5a0bb4a0"
+          },
+          {
+            "file": "malachite-catalogue-desktop.png",
+            "sha256": "03e98c7db1c0cebc971d2f5873c97f2638aa44bf6cbd6cf3d0e041ce9c0505fe"
+          },
+          {
+            "file": "shmuel-catalogue-desktop.png",
+            "sha256": "86fcee88fd12e546ab3e47236ebbeb46f16dad098d96dc8b373256a93cb76665"
+          },
+          {
+            "file": "chibuzo-catalogue-mobile.png",
+            "sha256": "65d64fb858fd20fd24827f7648e04a5ead4ada1b5e0000c26a0ba51467e16f08"
+          },
+          {
+            "file": "malachite-catalogue-mobile.png",
+            "sha256": "676080c769a0ebcad35d21a203a27742083e496664e0d3f1f7835a59f46c18ba"
+          },
+          {
+            "file": "shmuel-catalogue-mobile.png",
+            "sha256": "29e9151bd4eb5d9b1b2d73f46eae6bc82aec1fb088b44bd7d26c4d8f01a0991a"
+          }
+        ],
+        "scope": "Native title/pause References and Silhouettes, real keyboard travel, export, reload and Continue; no actor/save fixture injected. No current derivative/global build, host roundtrip, complete campaign or file:// closure."
+      },
+      "visualReview": {
+        "local": "Official FX seated group image, all three original PNGs and six desktop/mobile cards inspected. Spatial caption basis supplied and independently checked by validation_build in LATimes/Fangirlish.",
+        "independent": "No automatic artistic1:1 approval.",
+        "limits": [
+          "Partial seated upper-costume still only; standing poses, legs, footwear, backs and reverse profiles adapted.",
+          "Chibuzo hair volume and badge glyphs, Malachite occluded tailoring, Shmuel braces and small marks reconstructed.",
+          "Original faint alpha halo retained without retouching. Runtime source rectangle uses alpha128bounds plus8padding; no pixels edited."
+        ]
+      },
+      "distributionBuild": {
+        "state": "NOT_RUN_BY_CHILD",
+        "reason": "Root owns shared gates/package/build; exact three-path admission supplied as an external work patch only."
+      },
+      "historicalManifest": "modules/alien-earth/v12/MANIFEST_SHA256.json is unchanged recovered V11 manifest(179 historical entries), containing none of the rasterV12 additions; current32 PNG hashes are held in this production manifest.",
+      "sourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "1df92535d4d4c84a6c131ff243f6f672be69b8e28bb2b04aa5056d5d91dfc9c6",
+        "modules/alien-earth/v12/tests/raster-v12.test.mjs": "109a2b789c440b8225e4443a7c3eea6964dbef19511a89b66afd5a392e483468"
+      },
+      "initialTestAttempt": "First42/43 attempt used undefined engine.props in the new test oracle; corrected to observe the real renderer.prop after a declared near-console R64 start. Product code unchanged for this correction; first log retained externally."
+    },
+    "pass6Petrovich_20261203": {
+      "state": "SCOPED_SOURCE_QA_PASSED",
+      "baseline": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+      "assets": [
+        "petrovich-idle"
+      ],
+      "newOriginalPngs": 1,
+      "newOriginalPngBytes": 1690958,
+      "exactCertified": false,
+      "catalogueOnly": true,
+      "newWorldActors": 0,
+      "historical32AssetsUnchanged": true,
+      "sourcePixelsModified": false,
+      "node": {
+        "prior43RasterReplayed": {
+          "passed": 43,
+          "failed": 0,
+          "logSha256": "8c8691b67bb88e53ea9c7cde745a2d7bc6bbf294f23c84594253e658699b1f73"
+        },
+        "currentRaster": {
+          "passed": 46,
+          "failed": 0,
+          "newTests": 3,
+          "logSha256": "375a1e8ad67519564dca315ed26fcd24555c9673b0024050d2966bc069269512"
+        },
+        "lifecycleReplayed": {
+          "passed": 4,
+          "failed": 0,
+          "logSha256": "aa6353ea7693a95372b0bfdff455fcb2604f37737ceb36f91a6b4ed5c2c39348"
+        },
+        "scope": "Actual production loader/Canvas/renderer with declared Image doubles. Petrovich own costume, both facings, eight ordinary chapter exclusions, action/foreign-costume exclusions, loading/decode/dimensions/draw failures; real R17/R65 model and saves unchanged."
+      },
+      "nativeBrowser": {
+        "state": "PASSED_SOURCE_MODULE_ROUTE",
+        "passedChecks": 7,
+        "fixtureDeclaration": "Fresh isolated browser storage; normal native Earth source module route without QA observer; no derivative or global build is claimed; no save or actor fixture injected. Real title/pause buttons, catalogue tabs, keyboard movement, repeated catalogue entry and a native profile reload. Module imports read diagnostics/selectors only.",
+        "sourceRoute": "/modules/alien-earth/v12/index.html",
+        "catalogueRoles": [
+          "chibuzo",
+          "malachite",
+          "shmuel",
+          "petrovich"
+        ],
+        "desktopCards": 4,
+        "mobileCards": 4,
+        "mobileViewport": 390,
+        "worldChapterExclusions": 32,
+        "actualPlayerXAfterKeyboard": 254.9774999999999,
+        "nativeProfileReload": {
+          "beforePlayer": {
+            "x": 254.9774999999999,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "afterPlayer": {
+            "x": 254.9774999999999,
+            "z": 125,
+            "hp": 120,
+            "energy": 100,
+            "ammo": 12,
+            "reserve": 24,
+            "facing": 1
+          },
+          "room": "R01",
+          "objectives": []
+        },
+        "pageErrors": [],
+        "resourceErrors": [],
+        "reportSha256": "fd74d19ac2459adf2096bb805c489bdc2840732123f48e1ed24314d8c28129af",
+        "captures": [
+          {
+            "file": "chibuzo-catalogue-desktop.png",
+            "sha256": "9e718302b1feff38c15c766cf2fe0aa16ca93b62228381545850111f5a0bb4a0"
+          },
+          {
+            "file": "malachite-catalogue-desktop.png",
+            "sha256": "5be9a7301c7b9196afb261181a5d0cf0064f18552dfb6a0f615e9411ba91be7a"
+          },
+          {
+            "file": "shmuel-catalogue-desktop.png",
+            "sha256": "86fcee88fd12e546ab3e47236ebbeb46f16dad098d96dc8b373256a93cb76665"
+          },
+          {
+            "file": "petrovich-catalogue-desktop.png",
+            "sha256": "2b279f5307182c93edd81c7c00878a12f41d899a11f99114ef557ab917d46b2a"
+          },
+          {
+            "file": "chibuzo-catalogue-mobile.png",
+            "sha256": "65d64fb858fd20fd24827f7648e04a5ead4ada1b5e0000c26a0ba51467e16f08"
+          },
+          {
+            "file": "malachite-catalogue-mobile.png",
+            "sha256": "676080c769a0ebcad35d21a203a27742083e496664e0d3f1f7835a59f46c18ba"
+          },
+          {
+            "file": "shmuel-catalogue-mobile.png",
+            "sha256": "29e9151bd4eb5d9b1b2d73f46eae6bc82aec1fb088b44bd7d26c4d8f01a0991a"
+          },
+          {
+            "file": "petrovich-catalogue-mobile.png",
+            "sha256": "491159afc6111121ed71925c9d13a81f502c781b2c8f1dc25939070e1e01ab29"
+          }
+        ],
+        "scope": "Real native References/Silhouettes, keyboard movement, pause, export, reload/Continue; no actor/save fixture injected. Source module only, not a derivative or global build."
+      },
+      "visualReview": {
+        "inspected": [
+          "Official FX native frame at260.000s; PETROVITCH tape readable",
+          "Supplementary official frames at255s,264s,298s (not used for unseen clothing)",
+          "Generated original, Morrow style reference, Petrovich native desktop/mobile cards"
+        ],
+        "limits": [
+          "Standing pose and full lower body adapted; primary view only shows seated upper costume.",
+          "Face, exact colours under scene lighting, badge glyphs, back and reverse view not certified.",
+          "Faint original alpha halo retained; source rectangle is alpha128 bounds plus8px, no pixel editing."
+        ]
+      },
+      "reference": {
+        "id": "fx-pass6-petrovitch-opening",
+        "label": "Official FX opening scene at 260.000 s: readable PETROVITCH chest name tape.",
+        "page": "https://www.fxnetworks.com/shows/alien-earth/video-extras/video/689cdaf346e0fb00018e39be",
+        "local": "fx-opening-frame-260.png",
+        "kind": "official-fx-video-native-frame",
+        "sourceImageSha256": "02259f724a3cc14b23844ea299fa8fe92e8c87b3332d8d79341d3161a36430ef",
+        "sourceImageBytes": 1263744,
+        "sourceVideoUrl": "https://fxvideo.akamaized.net/689cdaf346e0fb00018e39be/index_master.m3u8",
+        "sourceVideoSha256": "e2a39aa6d3f22e03b5b4301e7f3ebd6b51f5bcd09dfce30f233ae13f210d5a2a",
+        "sourceVideoBytes": 134959872,
+        "sourceTimeSeconds": 260.0,
+        "sourceFrameDimensions": [
+          1920,
+          1080
+        ],
+        "frameMethod": "ffmpeg accurate seek at 260.000 seconds; one decoded native frame, no crop, resize, recolour or synthesis.",
+        "sourceContainerMethod": "Prior public HLS video-only packet copy remux; no audio fetched.",
+        "identityBasis": "PETROVITCH is visibly readable on the photographed chest tape. The official FX podcast episode 5 links the role name to Enzo Cilenti; no face/age-only attribution.",
+        "castNameSource": "https://www.fxnetworks.com/shows/alien-earth/podcast/episode-5",
+        "referenceImageRedistributed": false,
+        "fullBodyReferenceAvailable": false,
+        "supplementaryFrames": "255 s shows Shmuel;264 s shows Zaveri and Bronski;298 s is a group shot. Inspected but not used to invent unseen Petrovich clothing."
+      },
+      "distributionBuild": {
+        "state": "NOT_RUN_BY_CHILD",
+        "reason": "Root owns global gates/build; incremental exact one-path admission proposed externally."
+      },
+      "criticalSourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-data.js": "c2cfcdea2ed4ca311627bbc43fd072c24a4a3f37692ca98b802cddf36543f432",
+        "modules/alien-earth/v12/src/alien-earth-core.js": "9675ba6ba3998fa734b586b8adea7cabbcea9bc40cdfb82c820245ab13033d47",
+        "modules/alien-earth/v12/src/alien-earth-renderer.js": "f2029338bdf2c30f4c8acab6ab93d533f4f0a18441117af285d5934cc14a1f44",
+        "modules/alien-earth/v12/src/alien-earth-ui.js": "8edcc70e8b181dd3eeb7378f835db1e6d04d37facaf29e0ad55d0f2f65fb659f",
+        "modules/alien-earth/v12/MANIFEST_SHA256.json": "b5c0bde45f955579953747c9d1ea3616a5d364e7625f3dc08f7ca72631bb65d3"
+      },
+      "sourceSha256": {
+        "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "a4a020edba39717dfaeaa49ae7b30c4184105b4b321eb6364ebd5fed73d16760",
+        "modules/alien-earth/v12/tests/raster-v12.test.mjs": "f10008c1a3bb221552b0358e7575a679f430b069f0c971988a245a2de5f76ca8"
+      },
+      "remainingHumansWithoutIndividualPng": [
+        "sullivan"
+      ]
+    },
+    "pass7_20261203": {
+      "state": "SCOPED_SOURCE_VALIDATED_NOT_GLOBAL_CLOSURE",
+      "baseline": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+      "assets": [
+        "curly-neverland-idle"
+      ],
+      "newWorldActors": 0,
+      "exactCertified": false,
+      "newNativeConsumer": "Existing R21/AE-21 Curly idle only",
+      "sourceSceneCostume": "Episode4 Neverland photograph; adapted use in the existing R21/C06 game scene",
+      "sullivan": "No new primary individual attribution admitted.",
+      "xenomorphMaginotRetry": {
+        "attempted": false,
+        "originalPromptPayloadFound": false,
+        "reason": "The refusal and Weta reference are recorded, but no exact original prompt/payload was recovered from the available provenance and work prompt archives. No false identical retry or substitute request."
+      },
+      "node": {
+        "original46Replayed": 46,
+        "rasterPassed": 49,
+        "lifecyclePassed": 4,
+        "failed": 0,
+        "logs": {
+          "node-original-46.log": "fc5001c0728b7c4844c165956b69c37148d219a506fdc2445cd3b7de88e007c3",
+          "node-raster-final.log": "5a1d2a8474f316e7c0be0ae6779ff824bbf2f39a894fd71ef0d91abcd3be783c",
+          "node-lifecycle.log": "650d8d866b8aaadadf149a055cd52c9c3a99e3e4f50d0abea3bf5bb73e013efd"
+        },
+        "scope": "Production raster loader/Canvas/renderer tests with declared Image doubles. Exact R21/AE-21/chapter5 admission, both facings, other-context/action/costume exclusions, pending/error/dimensions/draw failure fallback. The original46 are included in49, not an additional49+46 total."
+      },
+      "nativeBrowser": {
+        "state": "PASSED_SOURCE_MODULE_ROUTE",
+        "passedChecks": 16,
+        "captures": [
+          {
+            "file": "desktop-curly-native.png",
+            "sha256": "ac1a5a1d0ba72c7c5b0ce5e6c15e45dfbf0b643930070deda2afe5b6e5fbe59a"
+          },
+          {
+            "file": "desktop-curly-dialogue-native.png",
+            "sha256": "986200ab9568264aa723ee5a9c5e8df13598aa41062124e5cef75381c1f22e45"
+          },
+          {
+            "file": "desktop-curly-rescue-catalogue.png",
+            "sha256": "e656068e1355de7c61a7ce9a439a9fb559387236bbf45b6501cbe76e1836f2de"
+          },
+          {
+            "file": "mobile-curly-native.png",
+            "sha256": "47bf4eccd826b075fa3e31acc54b0e1340d180fa13cb311dd1e22b68c6a50343"
+          },
+          {
+            "file": "mobile-curly-dialogue-native.png",
+            "sha256": "fd600e5b09c3deca45023f85808df10f9bac479294c3a451aa61ba0183551ea6"
+          },
+          {
+            "file": "mobile-curly-rescue-catalogue.png",
+            "sha256": "156fa3e65b5b9eff3afbef773f555056c22bfdcb1c8f35d720227192b33e3481"
+          },
+          {
+            "file": "desktop-curly-fallback-native.png",
+            "sha256": "5e8a3ad9bf1ea1a07d3e9bb5177df92ca00effe0a584ce825c9ab7b4121ed5e5"
+          }
+        ],
+        "reportSha256": "0d3ff8ac0ca5b9d6badb69f98cfc9b088d69b044db32ca3caa8c39b3cf2b1deb",
+        "driverSha256": "b9a56e3255144afc9dd225a9018b3c94f00500e4f9c28ab8054dd3eeb60a6451",
+        "sourceRoute": "/modules/alien-earth/v12/index.html",
+        "fixtureDeclaration": "Disclosed newState-based initial C06/R21 save, previous chapter main goals complete, playerx1260/z125; imported through the actual native file input. Real keyboard movement/E/dialogue choice/pause/export/reload/Continue. No live actor, clock, task result or dialogue writes. Source module route, not a build.",
+        "sourcePins": {
+          "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "a297b75c75c3fcca584733396937a043c5f619da638d10525ef3bfd454928577",
+          "modules/alien-earth/v12/src/alien-earth-renderer.js": "90f5dd8979418c48f23a5cb5519aa7ad2eaecde6d6c3352c9e8b465561b26900",
+          "modules/alien-earth/v12/src/alien-earth-core.js": "9675ba6ba3998fa734b586b8adea7cabbcea9bc40cdfb82c820245ab13033d47",
+          "modules/alien-earth/v12/src/alien-earth-data.js": "c2cfcdea2ed4ca311627bbc43fd072c24a4a3f37692ca98b802cddf36543f432",
+          "modules/alien-earth/v12/src/alien-earth-ui.js": "8edcc70e8b181dd3eeb7378f835db1e6d04d37facaf29e0ad55d0f2f65fb659f",
+          "modules/alien-earth/v12/assets/raster-v12/curly-idle.png": "6a70201431f6de776e85fe0a37e55e6fb41f17ff6716dc10d65208e686290e9e",
+          "modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png": "3801b9940c7bcd73febfd9f8b1ab842db940bc9b75a750b6eae68c5792580af4"
+        },
+        "pageErrors": [],
+        "resourceErrors": [],
+        "firstAttempt": "One failed case-sensitive dialogue text assertion in the work driver; unchanged product, corrected to actual uppercase heading; retained separately. Final16 checks actually rerun."
+      },
+      "visualReview": {
+        "inspected": [
+          "Captioned FX E04 photograph",
+          "New transparent original",
+          "Native Curly R21 desktop/mobile390",
+          "Native dialogue and original rescue catalogue card",
+          "Native Canvas fallback under declaredHTTP503"
+        ],
+        "accepted": true,
+        "exact": false,
+        "limits": [
+          "R21/C06 costume use is an explicit adaptation of the captioned E04 source, not a scene-exact E06 claim.",
+          "Partially hidden lower legs, footwear, reverse profile and standing pose are adapted.",
+          "One idle original, no new animation set or player identity. Original faint alpha halo retained."
+        ]
+      },
+      "integrity": {
+        "historicalAssetRowsPreserved": 33,
+        "historicalPngBytesPreserved": 33,
+        "criticalDataCoreUiUnchanged": true,
+        "newOriginalMatchesImagegenBytes": true,
+        "newSourcePins": {
+          "modules/alien-earth/v12/src/alien-earth-raster-v12.js": "a297b75c75c3fcca584733396937a043c5f619da638d10525ef3bfd454928577",
+          "modules/alien-earth/v12/src/alien-earth-renderer.js": "90f5dd8979418c48f23a5cb5519aa7ad2eaecde6d6c3352c9e8b465561b26900",
+          "modules/alien-earth/v12/tests/raster-v12.test.mjs": "f80bdbe44f30ef978ab4880a0022d266c990f1ed18fcd70b12f0e0bf84d6d103"
+        }
+      },
+      "counts": {
+        "productionPng": 34,
+        "humanPngVariants": 25,
+        "distinctHumanRoles": 24,
+        "humansStillWithoutIndividualPng": [
+          "sullivan"
+        ]
+      }
     }
   },
   "history": [
@@ -945,9 +2686,65 @@
       "generatedImages": 15,
       "runtimeCodeIncluded": true,
       "note": "V11 restored; 15 individual PNGs, module and portable validated. Current CI passes 12 DLC/portable checks and 2 consecutive native menu round trips, including an observed cached return with audio running. Local GPU/browser failures remain recorded separately."
+    },
+    {
+      "checkpoint": "2026-12-02 before three-priority-human continuation",
+      "generatedImages": 15,
+      "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
+      "verificationScope": "Historical final15* receipts above; not validation of the current18-image source."
+    },
+    {
+      "checkpoint": "Lost Boys continuation from 2b45e222",
+      "generatedImagesBefore": 18,
+      "newImages": 3,
+      "historicalEvidenceTransferred": false,
+      "scope": "Native catalogue-only silhouettes; prior 18-image evidence retains its recorded source."
+    },
+    {
+      "checkpoint": "FX portrait catalogue continuation from 84962a3a",
+      "generatedImagesBefore": 21,
+      "newImages": 3,
+      "historicalEvidenceTransferred": false,
+      "scope": "Siberian, Rashidi and Atom catalogue-only adaptations. Siberian scan remains a console; no campaign actors added."
+    },
+    {
+      "checkpoint": "2026-12-03 pass4 from cea3d4ba",
+      "generatedImagesBefore": 24,
+      "newImages": 3,
+      "historicalEvidenceTransferred": false,
+      "scope": "Yutani, Zaveri and Rahim catalogue-only adapted references; R63 field task remains its native console."
+    },
+    {
+      "phase": "before-pass5-clem-teng",
+      "completedImages": 27,
+      "generatedBytesTotal": 41512217,
+      "sourceBaseCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6",
+      "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass6-group",
+      "completedImages": 29,
+      "generatedBytesTotal": 44613900,
+      "sourceBaseCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+      "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass6-petrovich",
+      "completedImages": 32,
+      "generatedBytesTotal": 49348161,
+      "sourceBaseCommit": "73aab3334cdc56cc72138ec155cc91938c5981ef",
+      "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass7-curly-neverland",
+      "completedImages": 33,
+      "generatedBytesTotal": 51039119,
+      "sourceBaseCommit": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+      "earlierVerificationPreserved": true
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "12 combined DLC/portable checks plus two consecutive host-menu round trips in one browser context on the complete native distribution; not a full 70-room playthrough.",
-  "runtimeUnchangedSinceValidatedCommit": true
+  "finalBrowserValidationScope": "PASS7:16 scoped source-route checks passed,7 captures, desktop1440 and mobile390. One declared initial C06/R21 profile imported using native UI; real keyboard movement/E/dialogue choice/export/reload/Continue, catalogue separation and HTTP503 fallback. No global build, host roundtrip, complete campaign or portable file closure.",
+  "runtimeUnchangedSinceValidatedCommit": false,
+  "continuationBaseCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6"
 }

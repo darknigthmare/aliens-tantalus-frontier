@@ -1,0 +1,96 @@
+{
+  "schema": "aliens1986-equipment-bindings-v125",
+  "version": 125,
+  "date": "2026-12-02",
+  "sourceBaseCommit": "2b45e2226d1f1839fa63aa7a6df1f9aaf83b2c0a",
+  "presentationExtensionRevision": 125,
+  "assetRevision": 124,
+  "catalogueImages": 169,
+  "newImages": 0,
+  "modifiedImageBytes": false,
+  "filmFidelityValidated": false,
+  "simulationEdits": false,
+  "bindings": [
+    {
+      "assetId": "welder",
+      "consumer": "admitted-player-engineering",
+      "actionKinds": [
+        "brace",
+        "cut-brace",
+        "repair-hatch"
+      ],
+      "gate": "Native V114 checkExecution, exact live Ripley player and room/session references; loaded ripley-interact-right required.",
+      "personAssetId": "ripley-interact-right",
+      "handSourcePixels": [
+        884,
+        302
+      ],
+      "gripSourcePixels": [
+        500,
+        900
+      ],
+      "nozzleSourcePixels": [
+        475,
+        335
+      ],
+      "renderHeight": 21,
+      "sourceFacing": -1,
+      "completeAnimation": false
+    },
+    {
+      "assetId": "beacon",
+      "consumer": "native-deployed-beacon-body",
+      "gate": "Exact marker object in the current native ledger and room, existing 36-second lifetime.",
+      "renderHeight": 28,
+      "expiredAlpha": 0.45,
+      "chargesModified": false,
+      "lightingModified": false,
+      "completeAnimation": false
+    }
+  ],
+  "sourceFiles": {
+    "modules/aliens-1986/v125/raster-equipment-v125.mjs": "94e34a9d6c5333a03da55aab7ba65a6ba3c33f8d1e583f125c9730d6f7053ea2",
+    "modules/aliens-1986/v125/qa/equipment-fixtures-v125.mjs": "055fd7bc58aa220589816465bcff050f0ca6f81b6cea6c65b7d01ea8bb731077",
+    "scripts/verify-aliens1986-raster-equipment-v125.mjs": "adc932e4cc832719b605a8edec27095ba081d7b450e8a1654f21336018ff52a4",
+    "scripts/qa-aliens1986-equipment-v125.mjs": "ce008e91d48a0f4aa3c765e6b78c2b3d233cf85ab100cf1d3928695e3a315dd4",
+    "scripts/qa-aliens1986-directions-v123.py": "576ac39a17562c70c56b06d4c5419048acea9fb736e583bef7e261301b3679c6"
+  },
+  "reusedAssets": [
+    {
+      "id": "beacon",
+      "path": "assets/dlc/aliens-1986/v115/props/beacon.png",
+      "sha256": "97b9beb81815baac04ec60525cd23f72ffc6320ceb547f8a6337c89b143eef96",
+      "bytes": 1631322,
+      "width": 1024,
+      "height": 1536,
+      "bbox": [
+        299,
+        53,
+        724,
+        1508
+      ],
+      "pivot": [
+        511.5,
+        1508
+      ]
+    },
+    {
+      "id": "welder",
+      "path": "assets/dlc/aliens-1986/v115/props/welder.png",
+      "sha256": "9bc1729277f37eac774c197858361d60cc869c2ec42a2b8f2910d3567537218a",
+      "bytes": 808868,
+      "width": 1254,
+      "height": 1254,
+      "bbox": [
+        321,
+        94,
+        948,
+        1178
+      ],
+      "pivot": [
+        634.5,
+        1178
+      ]
+    }
+  ]
+}

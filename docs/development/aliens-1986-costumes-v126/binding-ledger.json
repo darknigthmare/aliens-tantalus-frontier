@@ -1,0 +1,51 @@
+{
+  "schema": "aliens1986-costume-bindings-v126",
+  "bindings": [
+    {
+      "assetId": "newt-drain",
+      "origin": "existing-v115-unchanged",
+      "consumer": "exact-native-recruited-child-escort-at-rest",
+      "roomIds": [
+        "v114-colony-drain"
+      ],
+      "actorId": "newt",
+      "renderHeight": 66,
+      "selectedWeapon": null,
+      "simulationEdits": false,
+      "completeAnimation": false
+    },
+    {
+      "assetId": "ripley-hive-pulse-idle-right",
+      "origin": "new-v126-imagegen-reference-edit",
+      "consumer": "exact-native-player-at-rest-in-inspection",
+      "roomIds": [
+        "v114-processor-gallery",
+        "v114-hive-cocoons",
+        "v114-queen-nursery"
+      ],
+      "actorId": "ripley",
+      "renderHeight": 101,
+      "selectedWeapon": "pulse",
+      "heldWeapon": true,
+      "footPivotSourcePixels": [
+        455,
+        1526
+      ],
+      "simulationEdits": false,
+      "completeAnimation": false
+    }
+  ],
+  "sharedExclusions": [
+    "foreign-world-or-actor-alias",
+    "unrecruited-or-dead",
+    "hp-not-100",
+    "phase-not-idle",
+    "clock-aim-hurt-invulnerability-reload",
+    "walking-or-route-or-observed-player-displacement",
+    "session-action-or-transition",
+    "cover-or-post"
+  ],
+  "fallback": "Original V116 human selector and inherited V124/V125 presentation when excluded or PNG not ready, failed or dimension-invalid.",
+  "noSimulationWrites": true,
+  "filmFidelityValidated": false
+}

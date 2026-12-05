@@ -33,3 +33,80 @@ Species19 repose sur un concept Wētā du cycle biologique, et non une mesure du
 La source de style des nouveaux personnages est la famille de PNG déjà produite ; elle ne sert pas de preuve de costume. Les prompts exacts, références d’entrée et corrections sont dans [generation-ledger.json](generation-ledger.json).
 
 La validation du chargement, des silhouettes à l’échelle de jeu et des placements demeure distincte de cette provenance. Une photographie officielle ne garantit ni une géométrie métrique complète, ni tous les raccords spatiaux de la campagne.
+
+
+## Continuation du 2 décembre 2026 — trois personnages prioritaires
+
+- Morrow : [portrait officiel FX](https://www.fxnetworks.com/shows/alien-earth/characters/babou-ceesay-morrow), référence `morrow-reference.jpg`, SHA-256 `0eb3a6c38623a713cae942125da174ed1e751129f20ca2d88afe043408a4404d`. Visage, cheveux, barbe et surchemise crème documentés ; pantalon et chaussures non visibles adaptés. Le PNG mains libres ne remplace jamais le pistolet de campagne.
+- Dame Sylvia : [portrait officiel FX](https://www.fxnetworks.com/shows/alien-earth/characters/essie-davis-dame-sylvia), référence `sylvia-reference.jpg`, SHA-256 `795e38d9a11c0c122a44f440fc03208852e0c8be69bd5ca40d4a67639bcdfb2d`. Boucles asymétriques, boucles d’oreilles, col imprimé et veste claire documentés ; bas de tenue et pose debout adaptés.
+- Boy Kavalier : [photographie officielle D23](https://d23.com/meet-the-cast-and-characters-of-fxs-alien-earth/), référence `boy-reference.jpg`, SHA-256 `9179f1d2d91c429ea2c875c1b1ba9241e6cef4b90950851879d41db7e842e218`. Ensemble crème à bandes brodées, chemise blanche et pieds nus visibles ; passage de la position assise à l’attente debout adapté.
+
+Le PNG Arthur existant donne uniquement le style de rendu. Aucun de ses attributs de costume n’est une preuve pour ces personnages. Les photographies sources restent hors du dépôt ; les trois originaux générés sont conservés sans retouche. Les recadrages sont des rectangles Canvas. Aucune fidélité 1:1, animation complète, vue opposée ou variante d’action n’est déclarée terminée.
+
+
+## Deuxième lot du 2 décembre — Smee, Slightly et Tootles
+
+Les trois portraits ont été consultés sur la [galerie officielle FX](https://www.fxnetworks.com/shows/alien-earth/characters). La photo de groupe de l’[article officiel D23](https://d23.com/meet-the-cast-and-characters-of-fxs-alien-earth/) identifie de gauche à droite Smee, Slightly, Wendy, Kirsh, Tootles, Curly et Nibs ; elle fournit la famille de combinaisons de sauvetage, avec ceintures et bottes. Smee est partiellement masqué derrière Slightly. Le nom Slightly est confirmé par le titre de la fiche FX, dont l’attribut alt comporte la faute « Slighty ».
+
+| Référence locale descriptive | SHA-256 des octets consultés | Limite |
+| --- | --- | --- |
+| smee-reference.jpg | `a2cd56f1a6c334d101f952ef3bb1c66d1e9cbc7c576ff2564da62b86694fd6a1` | Portrait de visage, pas costume complet ni vue latérale métrique. |
+| tootles-reference.jpg | `eeb53b66add8a11f65cc88c88c4d66d31cfde1a300a6a7c63b949cf1dc9c4418` | Portrait de visage, pas costume complet ni vue latérale métrique. |
+| slightly-reference.jpg | `0463b809d505743a5aa3c9045f75067245f38088fc45d8966ac0d7bc2148ecd1` | Portrait de visage, pas costume complet ni vue latérale métrique. |
+| d23-group-reference.jpg | `2e997e5ab8858db761f846f01e3fb473175021bbc92ef1ad9c6f9987d6f923c6` | Groupe : dos, détail des bottes et parties masquées non établis. |
+
+Le PNG Wendy déjà présent donne uniquement la famille de rendu. Les sources photographiques ne sont pas redistribuées. Les trois PNG générés conservent leurs octets et leur alpha d’origine ; un halo subtil peut rester visible sur les fonds clairs. Les détails occultés, poches de cuisse, bottes, coutures et vue opposée ne sont pas certifiés ; les visages sont des adaptations, pas une ressemblance 1:1 acquise.
+
+
+## Troisième lot du 2 décembre — portraits de Siberian, Rashidi et Atom
+
+Les portraits individuels ont été récupérés sur la [galerie officielle FX](https://www.fxnetworks.com/shows/alien-earth/characters), puis rapprochés des fiches de [Diêm Camille / Siberian](https://www.fxnetworks.com/shows/alien-earth/characters/diem-camille-siberian), [Moe Bar-El / Rashidi](https://www.fxnetworks.com/shows/alien-earth/characters/moe-bar-el-rashidi) et [Adrian Edmondson / Atom Eins](https://www.fxnetworks.com/shows/alien-earth/characters/adrian-edmondson-atom-eins). Les visages et parties supérieures sont documentés, pas des tenues métriques complètes.
+
+| Référence descriptive | SHA-256 des octets consultés | Apparence documentée |
+| --- | --- | --- |
+| siberian-reference.jpg | `c5c9b313d8459b307c1ac2d15ae725f838aca584cdaeb0613f6b4b314c9c3eeb` | Tresses bordeaux/magenta, casque à microphone, veste bleu-gris et sangles visibles. |
+| atom-reference.jpg | `3026213fff4ae7425dabc03d474ea1046bf3fa74ecc8befb9dac6d763e4e5738` | Crâne chauve, visage rasé, veste marine, chemise blanche et cravate sombre. |
+| rashidi-reference.jpg | `2f56f974714ce0cf473bce0bb18734e17d866cc012af7b2cd7808a3bec797174` | Cheveux sombres ondulés, barbe courte, petite boucle argentée, chaîne et débardeur gris. |
+
+Le PNG Morrow existant fournit uniquement le style de rendu. Bas des vêtements, pantalons, chaussures, détails masqués, pose de profil et côté opposé sont adaptés ; les portraits ne prouvent pas ces parties. Aucune variante armée, action ou ressemblance 1:1 n’est certifiée. Les photographies restent hors du dépôt ; les trois originaux générés sont conservés sans retouche, y compris un éventuel faible halo natif sur fond clair.
+
+## Passe 4 du 3 décembre — références primaires FX
+
+- Yutani — portrait FX adapté : [page FX](https://www.fxnetworks.com/shows/alien-earth/characters), fichier de travail `yutani-reference.jpg`, SHA-256 `a82901abf0436eb9e3ef91a517f55457b37bd6fa2d37dc93ed740fdc32db116f`. Portrait FX : coiffure sculptée, fines boucles dorées, vêtement sombre texturé et large col blanc croisé.
+- Dr. Zaveri — débardeur écru, sans outil : [page FX](https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one), fichier de travail `zaveri-reference.png`, SHA-256 `1991e862e96fc5429c0dfc38eec9e42a2bef6345ba67330bfb831af56e7230d3`. Photo FX épisode 5 : carré sombre, débardeur côtelé écru et ceinture noire ; pose sans outil adaptée.
+- Rahim — chemise olive : [page FX](https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one), fichier de travail `rahim-reference.png`, SHA-256 `c581353b8a86c93fd7fb8b999d361fc080b974393b4bc4ae42e3a666225c14aa`. Photo FX épisode 5 : cheveux ondulés, barbe fournie, chemise olive à poches et tricot ajouré ; insignes simplifiés.
+
+La page FX nomme explicitement Rahim ; la légende Zaveri utilise la transcription « Zaverni ». Le rôle et l’identifiant historiques restent Zaveri/`zaveri`, sans nouveau personnage. Les photographies ne sont pas redistribuées. Morrow sert uniquement au style de dessin et au cadrage, jamais à l’identité ou au costume.
+
+Les trois sources s’arrêtent avant les pieds. Les bas de vêtements, chaussures, sens opposés, poses de repos et détails masqués restent adaptés ; la ceinture/les étuis de Zaveri et les insignes de Rahim sont simplifiés. Le chalumeau de la source Zaveri est absent de la pose sans outil. Les visages et la typographie du nom de Rahim ne sont pas certifiés 1:1. Les originaux RGBA sont copiés intacts avec leur faible halo d’alpha.
+
+
+## Cinquième passe — références FX de Clem et Teng
+
+- Clem : [galerie FX de l’épisode 5](https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one), photo nommant Morrow et Clem ; le badge MORROW identifie le personnage de gauche, Clem est à droite. Fichier de travail `fx-e05-morrow-clem.jpg`, SHA-256 `0cd74aea578ff901cef8e23d2bac7b2f60d042529d30d9392fef4d22f5a367d3`. Visage, chemise grège retroussée, gilet olive et une partie du pantalon sont visibles.
+- Teng : [même galerie FX](https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one), Mr Teng à gauche face à Morrow. Fichier de travail `fx-e05-teng-morrow.png` (octets JPEG natifs), SHA-256 `e7d9c8318836d714db24fb07df2fc2824e63956b5286e062582e966cfc52e2a5`. Crâne chauve, col brun et veste marine partielle sont visibles.
+
+Les fichiers source 3000×2000 sont conservés intacts en travail, hors distribution. Morrow raster sert seulement de style, pas de preuve des costumes. Aucune vue complète du bas, du dos ou du profil opposé n’est acquise. Le devant et les poches de Teng, les jambes et chaussures des deux personnages sont adaptés ; les écussons et visages ne sont pas certifiés 1:1. L’image de groupe séparée Malachite/Chibuzo/Shmuel n’est pas utilisée pour attribuer un costume individuel à Clem ou Teng.
+
+
+## Sixième passe — attribution spatiale du groupe FX
+
+La [galerie FX](https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one) fournit la photographie originale du groupe. Les légendes publiées de la même photo attribuée à Patrick Brown/FX donnent les positions : Malachite à gauche, Chibuzo au centre, Shmuel à droite. Le [Los Angeles Times](https://www.latimes.com/entertainment-arts/awards/story/2026-06-02/alien-earth-fx-episode-5-in-space-no-one-noah-hawley-babou-ceesay) corrobore cette attribution ; [Fangirlish](https://fangirlish.com/2025/09/02/alien-earth-season-1-episode-5-review-in-space-no-one/) reprend également cette attribution spatiale de la légende de presse FX. Fandomwire est un relais non vérifié indépendamment et n’est pas retenu pour cette attribution. Cette information résout la réserve précédente, sans identification depuis le visage ou l’âge seuls.
+
+Seuls visage et haut de tenue assis sont documentés. Les bas de tenue, poses debout et sens opposés restent adaptés ; aucune certification 1:1. Les photographies de référence ne sont pas redistribuées.
+
+
+## Sixième passe — identité directe de Petrovich
+
+La [scène d’ouverture publiée par FX](https://www.fxnetworks.com/shows/alien-earth/video-extras/video/689cdaf346e0fb00018e39be), à **260,000 s**, montre le marquage de poitrine PETROVITCH lisible. Le [podcast officiel FX E05](https://www.fxnetworks.com/shows/alien-earth/podcast/episode-5) confirme le nom du rôle et Enzo Cilenti. La paire de noms parlés à 294,730–296,280 s reste insuffisante à elle seule ; cette admission repose sur le marquage visuel individuel du plan de 260 s.
+
+Vidéo source publique, flux vidéo copié/remuxé : SHA-256 `e2a39aa6d3f22e03b5b4301e7f3ebd6b51f5bcd09dfce30f233ae13f210d5a2a`, 134959872 octets. Frame native 1920 × 1080 : SHA-256 `02259f724a3cc14b23844ea299fa8fe92e8c87b3332d8d79341d3161a36430ef`, 1263744 octets. Extraction d’une frame native seulement, sans recadrage, redimensionnement, recolorisation ni génération. Sources conservées hors dépôt et non redistribuées. Morrow ne fournit que le style du catalogue ; sa tête et son identité ne sont pas réemployées.
+
+Le plan ne documente que le haut de tenue assis. Pose debout et bas de tenue sont adaptés. Les plans complémentaires 255, 264 et 298 s ne fournissent pas de bas de tenue individuellement attribué à Petrovich. Sullivan reste sans référence visuelle primaire individuelle admise : la légende secondaire The Direct et la paire de noms parlés ne suffisent pas.
+
+
+## Septième passe — Curly marine de Neverland
+
+La photographie Patrick Brown/FX de l’épisode 4 publiée dans [l’entretien de Suttirat Anne Larlarb pour The Credits](https://www.motionpictures.org/2025/09/costume-designer-suttirat-anne-larlarb-on-dressing-scorching-corporate-controlled-future-in-alien-earth/) donne un ordre gauche→droite de cinq noms, terminé par Curly. La personne à droite porte tee-shirt marine, ceinture noire et pantalon bleu. Source JPEG téléchargée intacte : SHA-256 `5076354ccd3a872108ce419321773b9e1598c1db0bd82e9c7f4e37778b9bf7da`, 113626 octets. La photographie reste hors dépôt.
+
+Cette tenue d’E04 est adaptée pour l’acteur Curly déjà écrit en R21/C06. Elle ne prouve pas une scène exacte E06. Pose debout, jambes, chaussures et sens opposés restent adaptés ; l’ancien PNG de sauvetage reste distinct. Sullivan reste non attribuée et aucun nouveau PNG n’est inventé pour elle. Le payload original du refus `xenomorph-maginot` n’est pas retrouvé ; aucune fausse répétition identique ni autre requête de remplacement.

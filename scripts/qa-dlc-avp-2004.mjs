@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { writeFileSync, writeSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { resolve, join, extname, sep } from 'node:path';
@@ -8,6 +9,24 @@ import { tmpdir } from 'node:os';
 const root = resolve(process.env.ATF_DLC_QA_ROOT || 'dist');
 const output = resolve(process.env.ATF_DLC_QA_OUTPUT || join(tmpdir(), 'atf-avp-host-qa'));
 await mkdir(output, { recursive: true });
+const checks = [];
+const observedPageErrors = [];
+const startedAt = new Date().toISOString();
+let profileName = 'setup', stage = 'initializing';
+// A partial receipt is evidence of progress, never a successful verdict.
+// Keep diagnostics outside the distribution and independent of browser state.
+function checkpoint(nextStage, lastCheck = null) {
+  stage = nextStage;
+  const progress = { suite: 'avp-host-browser', status: 'partial', verdict: null,
+    sourceRoot: root, startedAt, updatedAt: new Date().toISOString(), profile: profileName,
+    stage, lastCheck, passed: checks.filter(check => check.ok).length,
+    failed: checks.filter(check => !check.ok).length, checks, observedPageErrors };
+  try { writeFileSync(join(output, 'progress.json'), JSON.stringify(progress, null, 2) + '\n'); }
+  catch (error) { try { writeSync(2, '[avp-qa] partial receipt: ' + error.message + '\n'); } catch {} }
+  try { writeSync(1, '[avp-qa] ' + JSON.stringify({ at: progress.updatedAt, profile: profileName,
+    stage, lastCheck, passed: progress.passed, failed: progress.failed }) + '\n'); } catch {}
+}
+checkpoint('browser-tools-import');
 const { chromium } = await import(process.env.ATF_PLAYWRIGHT_MODULE
   ? pathToFileURL(resolve(process.env.ATF_PLAYWRIGHT_MODULE)).href : 'playwright');
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -25,13 +44,13 @@ const server = createServer(async (req, res) => {
     res.end(await readFile(file));
   } catch { res.writeHead(404).end(); }
 });
+checkpoint('http-server-start');
 await new Promise(resolveReady => server.listen(0, '127.0.0.1', resolveReady));
 const base = 'http://127.0.0.1:' + server.address().port;
 let browser = null;
-const checks = [];
-const observedPageErrors = [];
 function check(name, condition, detail = null) {
   checks.push({ name, ok: Boolean(condition), ...(detail ? { detail } : {}) });
+  checkpoint(stage, name);
   assert.ok(condition, name);
 }
 const nativeSnapshot = page => page.evaluate(() => Object.fromEntries(Object.keys(localStorage)
@@ -41,7 +60,9 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // merely by displaying the title. Use the real public SaveSystem API, validate
 // its stored slot, then navigate to a fresh native boot before taking snapshots.
 async function createNativeProfileFixture(page, name) {
+  checkpoint('native-profile-navigation');
   await page.goto(base + '/src/dlc/avp-2004/index.html', { waitUntil: 'load', timeout: 120000 });
+  checkpoint('native-profile-save-system');
   const fixture = await page.evaluate(async () => {
     const { SaveSystem, SAVE_SCHEMA } = await import('/src/save.js');
     const store = new SaveSystem(localStorage);
@@ -54,7 +75,9 @@ async function createNativeProfileFixture(page, name) {
     fixture.status === 'ready' && fixture.schema === fixture.expectedSchema && fixture.profile === 1, fixture);
 }
 async function openHostMenu(page) {
+  checkpoint('host-navigation');
   await page.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 120000 });
+  checkpoint('host-title-ready');
   await page.waitForFunction(() => document.documentElement.classList.contains('title-mode'), null, { timeout: 120000 });
   await page.locator('#intro-v188').waitFor({ state: 'detached', timeout: 20000 });
   const start = page.locator('#title-start');
@@ -62,6 +85,7 @@ async function openHostMenu(page) {
   await page.locator('#title-dlc').waitFor({ state: 'visible' });
 }
 async function openExpedition(page) {
+  checkpoint('expedition-launch');
   await page.locator('#title-dlc').click();
   await page.locator('#dlc-expeditions[open]').waitFor();
   await page.locator('[data-dlc-launch="avp-2004"]').click();
@@ -70,12 +94,15 @@ async function openExpedition(page) {
 }
 let fatal = null;
 try {
+  checkpoint('browser-launch');
   browser = await chromium.launch({ headless: true,
     ...(process.env.ATF_CHROMIUM_EXECUTABLE ? { executablePath: process.env.ATF_CHROMIUM_EXECUTABLE } : {}) });
   for (const profile of [
     { name: 'desktop', viewport: { width: 1365, height: 900 } },
     { name: 'mobile', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }
   ]) {
+    profileName = profile.name;
+    checkpoint('context-start');
     const context = await browser.newContext({ viewport: profile.viewport, isMobile: !!profile.isMobile,
       hasTouch: !!profile.hasTouch, reducedMotion: 'reduce', acceptDownloads: true });
     const page = await context.newPage(), errors = [];
@@ -84,6 +111,7 @@ try {
     await openHostMenu(page);
     const before = await nativeSnapshot(page);
     check(profile.name + ': real native profile exists before launch', Object.keys(before).length > 0);
+    checkpoint('gallery-open-close-focus');
     await page.locator('#title-dlc').click();
     await page.locator('#dlc-expeditions[open]').waitFor();
     const box = await page.locator('#dlc-expeditions').boundingBox();
@@ -95,6 +123,7 @@ try {
     check(profile.name + ': production page has no QA shortcut', await page.evaluate(() => typeof globalThis.__AVP_TEST__ === 'undefined'));
     check(profile.name + ': opening keeps native profile byte-for-byte', same(before, await nativeSnapshot(page)));
     check(profile.name + ': host return is visible on the expedition title', await page.locator('#host-return').isVisible());
+    checkpoint('expedition-start-move-pause');
     await page.locator('#new-game').click();
     await page.locator('#title').waitFor({ state: 'hidden' });
     await page.keyboard.down('ArrowRight');
@@ -102,6 +131,7 @@ try {
     await page.keyboard.up('ArrowRight');
     await page.locator('#pause-button').click();
     await page.locator('#pause-host-return').waitFor({ state: 'visible' });
+    checkpoint('notebook-export-import');
     const downloaded = page.waitForEvent('download');
     await page.locator('#export-save').click();
     const download = await downloaded;
@@ -111,7 +141,9 @@ try {
     await page.locator('#panel').waitFor({ state: 'hidden' });
     await page.locator('#pause-button').click();
     check(profile.name + ': export/import leaves the native profile intact', same(before, await nativeSnapshot(page)));
+    checkpoint('pause-capture');
     await page.screenshot({ path: join(output, profile.name + '-avp-pause.png'), fullPage: true });
+    checkpoint('host-return');
     await page.locator('#pause-host-return').click();
     await page.waitForURL(base + '/');
     await page.waitForFunction(() => document.documentElement.classList.contains('title-mode'));
@@ -122,15 +154,19 @@ try {
     if (await page.locator('#title-start').isVisible()) await page.locator('#title-start').click();
     await openExpedition(page);
     check(profile.name + ': notebook can be resumed after a real navigation', await page.locator('#continue-game').isEnabled());
+    checkpoint('notebook-resume');
     await page.locator('#continue-game').click();
     await page.locator('#title').waitFor({ state: 'hidden' });
     await page.locator('#pause-button').click();
     check(profile.name + ': resumed pause still offers host return', await page.locator('#pause-host-return').isVisible());
     check(profile.name + ': no browser execution error', errors.length === 0, errors);
+    checkpoint('context-close');
     await context.close();
   }
   // Explicit fault injection: the browser refuses only AVP notebook writes.
   // Native profiles are real; this does not alter gameplay or teleport actors.
+  profileName = 'quota';
+  checkpoint('quota-context-start');
   const blocked = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, acceptDownloads: true });
   await blocked.addInitScript(() => {
     const write = Storage.prototype.setItem;
@@ -144,17 +180,20 @@ try {
   await openHostMenu(page);
   const before = await nativeSnapshot(page);
   await openExpedition(page);
+  checkpoint('quota-start-return');
   await page.locator('#new-game').click();
   await page.locator('#title').waitFor({ state: 'hidden' });
   await page.locator('#pause-button').click();
   await page.locator('#pause-host-return').click();
   await page.locator('#host-export').waitFor({ state: 'visible' });
   check('quota: failed save keeps the expedition open', page.url().includes('/src/dlc/avp-2004/'));
+  checkpoint('quota-notebook-export');
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#host-export').click();
   const download = await downloadPromise;
   const notebook = JSON.parse(await readFile(await download.path(), 'utf8'));
   check('quota: notebook remains exportable', notebook.schema === 10 && notebook.dlc === 'avp-2004-rite-under-ice');
+  checkpoint('quota-stay-and-unsaved-exit');
   await page.locator('#host-stay').click();
   check('quota: staying restores pause', await page.locator('#pause-host-return').isVisible());
   await page.locator('#pause-host-return').click();
@@ -164,8 +203,10 @@ try {
   await page.locator('#intro-v188').waitFor({ state: 'detached', timeout: 20000 });
   check('quota: explicit unsaved exit retains native profile', same(before, await nativeSnapshot(page)));
   check('quota: unsaved notebook was not falsely created', await page.evaluate(() => localStorage.getItem('atf.dlc.avp2004.v1.slot1') === null));
+  checkpoint('quota-context-close');
   await blocked.close();
 } catch (error) {
+  checkpoint('failure-diagnostics');
   const pages = [];
   for (const [index, page] of (browser?.contexts().flatMap(context => context.pages()) || []).entries()) {
     try {
@@ -176,10 +217,13 @@ try {
   }
   fatal = { message: error.message, stack: error.stack, pages, observedPageErrors };
 } finally {
+  checkpoint('browser-close');
   await browser?.close();
+  checkpoint('http-server-close');
   await new Promise(done => server.close(done));
   const report = { suite: 'avp-host-browser', sourceRoot: root, method: 'Chromium on a real HTTP origin; actual host boot, menu, keyboard, navigation, export/import and notebook persistence. Each fresh browser context first receives a native profile created and validated by the real SaveSystem public API; no campaign advancement is injected. One isolated storage-quota fault fixture.',
     passed: checks.filter(check => check.ok).length, failed: checks.filter(check => !check.ok).length, checks, fatal };
+  checkpoint('final-report-write');
   await writeFile(join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));
 }

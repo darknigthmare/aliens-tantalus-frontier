@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "version": "0.24.0",
+  "release": "0.24.0",
+  "exact": false,
+  "verified1to1": false,
+  "title": "Weyland — eight original independent prologue patrol phases",
+  "nativeConsumer": {
+    "id": "weyland-opening",
+    "room": "whiteroom",
+    "role": "weyland",
+    "profile": "weyland",
+    "speed": 22,
+    "route": [
+      {
+        "x": 1520,
+        "z": 0.68
+      },
+      {
+        "x": 1590,
+        "z": 0.68
+      }
+    ],
+    "untilVisited": null
+  },
+  "isolatedTableauUnchanged": true,
+  "scalePolicy": "One fixed pixels-to-world scale across eight intact originals, max122gameunits matching historical idle. Horizontal torso-band alpha centre; vertical anchor at measured alpha bottom.",
+  "pixelsToWorldScale": 0.08068783068783068,
+  "sourceReferences": [
+    {
+      "path": "assets/openai/sprites/alien-covenant-v011/weyland.png",
+      "sha256": "37c2998af59c694276e0f70ea90b9808f7f277fee1bc1d67b056425ab4f152c0",
+      "scope": "Established generated idle identity; original bytes unchanged, no1:1 certification."
+    },
+    {
+      "file": "weyland-prologue-close.webp",
+      "url": "https://www.avpcentral.com/images/peter-weyland/weyland-close-up.webp",
+      "source": "https://www.avpcentral.com/peter-weyland",
+      "credit": "Alien: Covenant (2017) film frame / 20th Century Fox, republished AvP Central",
+      "bytes": 54074,
+      "sha256": "65ad973fb8066bbb1f939df3750a16d956b1045b632d6f3032efbd69153f7efa",
+      "visuallyInspected": true,
+      "referenceScope": "Actual Covenant prologue film frame on a secondary host: Weyland wears a forest-green suit and near-black shirt; hands behind back in the piano frame. Feet/rear/complete gait are not visible."
+    },
+    {
+      "file": "david-prologue-piano.webp",
+      "url": "https://www.avpcentral.com/images/peter-weyland/david-plays-for-weyland.webp",
+      "source": "https://www.avpcentral.com/peter-weyland",
+      "credit": "Alien: Covenant (2017) film frame / 20th Century Fox, republished AvP Central",
+      "bytes": 40120,
+      "sha256": "a488bb49d3e479fb0af2c1f6f3eee26220dad69b97a6e8a21f733a45e3ef0a73",
+      "visuallyInspected": true,
+      "referenceScope": "Actual Covenant prologue film frame on a secondary host: Weyland wears a forest-green suit and near-black shirt; hands behind back in the piano frame. Feet/rear/complete gait are not visible."
+    }
+  ],
+  "assets": [
+    {
+      "id": "weyland-walk-01",
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-01.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "weyland",
+      "state": "walk",
+      "phaseName": "contact-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1350374,
+      "sha256": "b27fb515196b9291ed40cf8cecc8e3e1c2da9c10e8177d9692c08225a4e3cbe7",
+      "gitBlobSha": "d2ec03a6d7b845b862ff4d474d7c6494b8c3c4a1",
+      "alphaBounds": [
+        197,
+        16,
+        805,
+        1528
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        479.5,
+        1528
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 638
+      },
+      "logicalHeight": 122.0,
+      "sourceFacing": 1,
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. ONE isolated full-body walking-animation game sprite of PETER WEYLAND, Guy Pearce as he appears in the white-room prologue of Alien: Covenant (2017). Image1 is the established generated game idle: preserve the lean mature middle-aged human identity, clean-shaven face and neatly combed short salt-and-pepper hair; no elderly Prometheus prosthetics. Image2 is his actual film closeup. Image3 shows Weyland standing IN THE BACKGROUND in the FOREST-GREEN suit; NOT the white-clad android sitting at the piano. Keep the specific dark forest-green tailored single-breasted blazer with notch lapels and ONE pale/silver waist button, matching green straight suit trousers, near-black buttoned collared shirt, no tie; plain dark low-heeled lace-up dress shoes are a conservative game reconstruction. Preserve this slim adult anatomy and face, never turn him into David. Keep BOTH EMPTY HANDS clasped/resting BEHIND HIS LOWER BACK like the standing film reference, not a held prop, not folded in front. Jacket should stay consistent; no floppy coat-tails. This is a calm conservative HUMAN WALK, not running, floating or an exaggerated march. Same right-facing THREE-QUARTER SIDE camera in all phases: head looking RIGHT, chest at the same slight30-degree angle toward camera, no torso/camera yaw between frames. Whole person head to both soles, same proportions; aim10% transparent padding all around. Genuinely transparent alpha outside physical person, opaque body, no background, floor, shadow, glowing halo or text. Photographed materials matching existing game art. Exactly ONE person and ONE phase. Primary references do not establish footwear, reverse view or a filmed walking cycle; this is a declared game adaptation.\nWALK PHASE 1 / contact-near: CONTACT1: NEAREST-CAMERA leg slopes FORWARD to the image-RIGHT, knee nearly extended; near boot heel just touches baseline, toe slightly lifted. FAR leg slopes BACK image-left, heel lifted with toe contacting baseline. Keep the near thigh/knee visibly in front of far leg. Restrained stride, body upright, hands behind lower back.",
+      "inputReferences": [
+        "/workspace/tantalus-bibles-current-20261202/assets/openai/sprites/alien-covenant-v011/weyland.png",
+        "/workspace/work/pass6-covenant/references/weyland-prologue-close.webp",
+        "/workspace/work/pass6-covenant/references/david-prologue-piano.webp"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1158106,
+        "edgeAlphaMax": 3,
+        "pass": true
+      },
+      "limitations": [
+        "Shoes, lower tailoring, reverse view and walking phases are game reconstructions; not a filmed gait.",
+        "Fine facial likeness and suit details remain uncertified; subtle pose/camera variation persists.",
+        "Low-alpha edge residuals are retained without retouching any original image."
+      ]
+    },
+    {
+      "id": "weyland-walk-02",
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-02.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "weyland",
+      "state": "walk",
+      "phaseName": "down-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1341109,
+      "sha256": "d298085f16087b77182b857ece9147bdda19b7e5df1535d38e197615a0cf70b5",
+      "gitBlobSha": "2ef613f536a42b2ebb2e690f5cb1497bfbb10d1d",
+      "alphaBounds": [
+        221,
+        22,
+        738,
+        1512
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        499.5,
+        1512
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 629.0
+      },
+      "logicalHeight": 120.22486772486772,
+      "sourceFacing": 1,
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. ONE isolated full-body walking-animation game sprite of PETER WEYLAND, Guy Pearce as he appears in the white-room prologue of Alien: Covenant (2017). Image1 is the preceding accepted generated walk phase: preserve the lean mature middle-aged human identity, clean-shaven face and neatly combed short salt-and-pepper hair; no elderly Prometheus prosthetics. Image2 is his actual film closeup. Image3 shows Weyland standing IN THE BACKGROUND in the FOREST-GREEN suit; NOT the white-clad android sitting at the piano. Keep the specific dark forest-green tailored single-breasted blazer with notch lapels and ONE pale/silver waist button, matching green straight suit trousers, near-black buttoned collared shirt, no tie; plain dark low-heeled lace-up dress shoes are a conservative game reconstruction. Preserve this slim adult anatomy and face, never turn him into David. Keep BOTH EMPTY HANDS clasped/resting BEHIND HIS LOWER BACK like the standing film reference, not a held prop, not folded in front. Jacket should stay consistent; no floppy coat-tails. This is a calm conservative HUMAN WALK, not running, floating or an exaggerated march. Same right-facing THREE-QUARTER SIDE camera in all phases: head looking RIGHT, chest at the same slight30-degree angle toward camera, no torso/camera yaw between frames. Whole person head to both soles, same proportions; aim10% transparent padding all around. Genuinely transparent alpha outside physical person, opaque body, no background, floor, shadow, glowing halo or text. Photographed materials matching existing game art. Exactly ONE person and ONE phase. Primary references do not establish footwear, reverse view or a filmed walking cycle; this is a declared game adaptation.\nProgress the same near/far leg identity from attached phase1 into this NEXT phase; no camera/torso rotation or costume swap. WALK PHASE 2 / down-near: DOWN2 after contact1: nearest-camera/front support shoe planted flat, its knee slightly flexed absorbing weight; FAR/rear knee begins bending and foot leaves ground. Pelvis subtly lower than contact. Keep near leg as front support, no leg swap.",
+      "inputReferences": [
+        "/workspace/generated_images/exec-ffbe5029-79e9-4f63-af47-a34b2bbc862a.png",
+        "/workspace/work/pass6-covenant/references/weyland-prologue-close.webp",
+        "/workspace/work/pass6-covenant/references/david-prologue-piano.webp"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1176006,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Shoes, lower tailoring, reverse view and walking phases are game reconstructions; not a filmed gait.",
+        "Fine facial likeness and suit details remain uncertified; subtle pose/camera variation persists.",
+        "Low-alpha edge residuals are retained without retouching any original image."
+      ]
+    },
+    {
+      "id": "weyland-walk-03",
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-03.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "weyland",
+      "state": "walk",
+      "phaseName": "passing-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1287807,
+      "sha256": "9d1a404412fd9b7418ab091214d48aaf5449eb3034b9a927ef9c84295a7104c4",
+      "gitBlobSha": "ac21edabebf24fe8ddda6ad03a7416202cf78f8f",
+      "alphaBounds": [
+        252,
+        20,
+        662,
+        1524
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        497.5,
+        1524
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 574
+      },
+      "logicalHeight": 121.35449735449735,
+      "sourceFacing": 1,
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. ONE isolated full-body walking-animation game sprite of PETER WEYLAND, Guy Pearce as he appears in the white-room prologue of Alien: Covenant (2017). Image1 is the established generated game idle: preserve the lean mature middle-aged human identity, clean-shaven face and neatly combed short salt-and-pepper hair; no elderly Prometheus prosthetics. Image2 is his actual film closeup. Image3 shows Weyland standing IN THE BACKGROUND in the FOREST-GREEN suit; NOT the white-clad android sitting at the piano. Keep the specific dark forest-green tailored single-breasted blazer with notch lapels and ONE pale/silver waist button, matching green straight suit trousers, near-black buttoned collared shirt, no tie; plain dark low-heeled lace-up dress shoes are a conservative game reconstruction. Preserve this slim adult anatomy and face, never turn him into David. Keep BOTH EMPTY HANDS clasped/resting BEHIND HIS LOWER BACK like the standing film reference, not a held prop, not folded in front. Jacket should stay consistent; no floppy coat-tails. This is a calm conservative HUMAN WALK, not running, floating or an exaggerated march. Same right-facing THREE-QUARTER SIDE camera in all phases: head looking RIGHT, chest at the same slight30-degree angle toward camera, no torso/camera yaw between frames. Whole person head to both soles, same proportions; aim10% transparent padding all around. Genuinely transparent alpha outside physical person, opaque body, no background, floor, shadow, glowing halo or text. Photographed materials matching existing game art. Exactly ONE person and ONE phase. Primary references do not establish footwear, reverse view or a filmed walking cycle; this is a declared game adaptation.\nWALK PHASE 3 / passing-near: PASSING3: nearest-camera leg is nearly VERTICAL under the pelvis, shoe planted. The FAR SWING leg passes UNDER/close to the pelvis with a CLEARLY BENT KNEE and the lifted shoe close beside/behind support shin, NOT stretched far forward. Both knees/feet individually readable. Hands behind back; avoid repeating a contact stride.",
+      "inputReferences": [
+        "/workspace/tantalus-bibles-current-20261202/assets/openai/sprites/alien-covenant-v011/weyland.png",
+        "/workspace/work/pass6-covenant/references/weyland-prologue-close.webp",
+        "/workspace/work/pass6-covenant/references/david-prologue-piano.webp"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1198044,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Shoes, lower tailoring, reverse view and walking phases are game reconstructions; not a filmed gait.",
+        "Fine facial likeness and suit details remain uncertified; subtle pose/camera variation persists.",
+        "Low-alpha edge residuals are retained without retouching any original image."
+      ]
+    },
+    {
+      "id": "weyland-walk-04",
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-04.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "weyland",
+      "state": "walk",
+      "phaseName": "up-near",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1422110,
+      "sha256": "c81699e01374ffa993dfb4ba47b9f1d41114cab888ad4c5ec1a2a81944bec810",
+      "gitBlobSha": "20e6cdf09949855551d5ce920b70fc3468a44988",
+      "alphaBounds": [
+        138,
+        21,
+        819,
+        1522
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        503.5,
+        1522
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 239
+      },
+      "logicalHeight": 121.11243386243386,
+      "sourceFacing": 1,
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. ONE full-body transparent walking game sprite of Peter Weyland (Guy Pearce), Alien: Covenant prologue, same exact forest-green tailored suit, pale waist button, near-black collared shirt, dark shoes, face/hair and camera as first two generated references; remaining images are actual film references. Hands empty BEHIND lower back in every frame. Right-facing3/4 camera, no torso rotation, entire person and soles, generous transparent margins, no floor/shadow/halo/text.\nThis is PHASE04 UP/TRANSFER, NOT CONTACT. Image1 is phase03 (NEAR leg vertical support / FAR leg folded underneath). Image2 is the OPPOSITE up phase08; do not copy its leg ownership. CRITICAL now: the NEAREST-CAMERA leg MUST be the SUPPORT swept BACK LEFT, straightening and rolling onto its TOE with its heel CLEARLY RAISED. The FARTHER leg MUST swing FORWARD RIGHT with knee CLEARLY BENT about45degrees, FAR SHOE visibly AIRBORNE in front, its sole about8-12cm above the baseline, so both heels are NOT on the ground. Show the narrow FAR knee/shoe forward-right behind the larger NEAR support thigh. The near shoe is on the LEFT at ground; the far shoe is on the RIGHT and RAISED. A low restrained human stride, not knee-high marching, running, floating or kneeling. Pelvis subtly RAISED, upright spine and calm expression. Do NOT repeat a wide near-forward contact stance or nearly straight front leg. Maintain the exact same camera and physical suit size.",
+      "inputReferences": [
+        "/workspace/generated_images/exec-08a5552b-c513-4ac3-b0c4-268751d69d17.png",
+        "/workspace/generated_images/exec-1f1427e1-40b2-419c-91f0-6a7fe0ada8ac.png",
+        "/workspace/work/pass6-covenant/references/weyland-prologue-close.webp",
+        "/workspace/work/pass6-covenant/references/david-prologue-piano.webp"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1167589,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Shoes, lower tailoring, reverse view and walking phases are game reconstructions; not a filmed gait.",
+        "Fine facial likeness and suit details remain uncertified; subtle pose/camera variation persists.",
+        "Low-alpha edge residuals are retained without retouching any original image."
+      ]
+    },
+    {
+      "id": "weyland-walk-05",
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-05.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "weyland",
+      "state": "walk",
+      "phaseName": "contact-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1375224,
+      "sha256": "d1939d58c3097439ba44aad77bae6886a52992b53539347d69eb0cee8e4a4301",
+      "gitBlobSha": "36985310cd0ff1df828e9e21dcd23f5fc6c6a229",
+      "alphaBounds": [
+        119,
+        26,
+        840,
+        1512
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        501.5,
+        1512
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 649.0
+      },
+      "logicalHeight": 119.90211640211639,
+      "sourceFacing": 1,
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. ONE isolated full-body walking-animation game sprite of PETER WEYLAND, Guy Pearce as he appears in the white-room prologue of Alien: Covenant (2017). Image1 is the accepted opposite passing phase07: preserve the lean mature middle-aged human identity, clean-shaven face and neatly combed short salt-and-pepper hair; no elderly Prometheus prosthetics. Image2 is his actual film closeup. Image3 shows Weyland standing IN THE BACKGROUND in the FOREST-GREEN suit; NOT the white-clad android sitting at the piano. Keep the specific dark forest-green tailored single-breasted blazer with notch lapels and ONE pale/silver waist button, matching green straight suit trousers, near-black buttoned collared shirt, no tie; plain dark low-heeled lace-up dress shoes are a conservative game reconstruction. Preserve this slim adult anatomy and face, never turn him into David. Keep BOTH EMPTY HANDS clasped/resting BEHIND HIS LOWER BACK like the standing film reference, not a held prop, not folded in front. Jacket should stay consistent; no floppy coat-tails. This is a calm conservative HUMAN WALK, not running, floating or an exaggerated march. Same right-facing THREE-QUARTER SIDE camera in all phases: head looking RIGHT, chest at the same slight30-degree angle toward camera, no torso/camera yaw between frames. Whole person head to both soles, same proportions; aim10% transparent padding all around. Genuinely transparent alpha outside physical person, opaque body, no background, floor, shadow, glowing halo or text. Photographed materials matching existing game art. Exactly ONE person and ONE phase. Primary references do not establish footwear, reverse view or a filmed walking cycle; this is a declared game adaptation.\nCRITICAL PHASE05 OPPOSITE CONTACT. Retain the leg identity from attached phase07: the NEAREST-CAMERA leg that is bent and lifted in image1 must now EXTEND BACK toward IMAGE-LEFT with its TOE touching the ground and heel lifted. Show its CAMERA-SIDE trouser OUTSEAM and knee in the foreground all the way to the LEFT/TRAILING shoe. The FARTHER leg extends FORWARD toward IMAGE-RIGHT, far heel gently touching the ground with toe slightly up. The NEAR/rear thigh must OVERLAP IN FRONT OF the FAR/forward thigh at the crossing. Do NOT draw the right/forward trouser leg on the near side in front. Keep hands behind back and head/body SAME right-facing3/4 camera, no whole-image flip, no torso rotation. Calm moderate stride, both legs nearly extended at contact. Full body and both soles, no shadows or background.",
+      "inputReferences": [
+        "/workspace/generated_images/exec-d7c4c54c-ad35-4987-ac9e-3fb471cfa505.png",
+        "/workspace/work/pass6-covenant/references/weyland-prologue-close.webp",
+        "/workspace/work/pass6-covenant/references/david-prologue-piano.webp"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1179033,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Shoes, lower tailoring, reverse view and walking phases are game reconstructions; not a filmed gait.",
+        "Fine facial likeness and suit details remain uncertified; subtle pose/camera variation persists.",
+        "Low-alpha edge residuals are retained without retouching any original image."
+      ]
+    },
+    {
+      "id": "weyland-walk-06",
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-06.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "weyland",
+      "state": "walk",
+      "phaseName": "down-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1358035,
+      "sha256": "969e54911c864c3fa2bcaff75256df0d6c22ee4dc031abfbac7090bac895ea84",
+      "gitBlobSha": "b6c2e09c4cc932c1e039cf84119c3b4c905abc8a",
+      "alphaBounds": [
+        175,
+        27,
+        772,
+        1513
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        507.5,
+        1513
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 665
+      },
+      "logicalHeight": 119.90211640211639,
+      "sourceFacing": 1,
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. ONE isolated full-body walking-animation game sprite of PETER WEYLAND, Guy Pearce as he appears in the white-room prologue of Alien: Covenant (2017). Image1 is the preceding accepted generated walk phase: preserve the lean mature middle-aged human identity, clean-shaven face and neatly combed short salt-and-pepper hair; no elderly Prometheus prosthetics. Image2 is his actual film closeup. Image3 shows Weyland standing IN THE BACKGROUND in the FOREST-GREEN suit; NOT the white-clad android sitting at the piano. Keep the specific dark forest-green tailored single-breasted blazer with notch lapels and ONE pale/silver waist button, matching green straight suit trousers, near-black buttoned collared shirt, no tie; plain dark low-heeled lace-up dress shoes are a conservative game reconstruction. Preserve this slim adult anatomy and face, never turn him into David. Keep BOTH EMPTY HANDS clasped/resting BEHIND HIS LOWER BACK like the standing film reference, not a held prop, not folded in front. Jacket should stay consistent; no floppy coat-tails. This is a calm conservative HUMAN WALK, not running, floating or an exaggerated march. Same right-facing THREE-QUARTER SIDE camera in all phases: head looking RIGHT, chest at the same slight30-degree angle toward camera, no torso/camera yaw between frames. Whole person head to both soles, same proportions; aim10% transparent padding all around. Genuinely transparent alpha outside physical person, opaque body, no background, floor, shadow, glowing halo or text. Photographed materials matching existing game art. Exactly ONE person and ONE phase. Primary references do not establish footwear, reverse view or a filmed walking cycle; this is a declared game adaptation.\nProgress the same near/far leg identity from attached phase5 into this NEXT phase; no camera/torso rotation or costume swap. WALK PHASE 6 / down-far: OPPOSITE DOWN6 after contact5: FAR/front support shoe flat and knee slightly flexed under weight. NEAREST-CAMERA leg remains REAR/LEFT, bending its knee with its shoe beginning to lift. Body slightly lowered. Preserve the opposite leg ownership from attached contact5, not a return to near-forward.",
+      "inputReferences": [
+        "/workspace/generated_images/exec-76670b89-02d0-4af3-aed2-ff9a6d5e57b1.png",
+        "/workspace/work/pass6-covenant/references/weyland-prologue-close.webp",
+        "/workspace/work/pass6-covenant/references/david-prologue-piano.webp"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1188855,
+        "edgeAlphaMax": 0,
+        "pass": true
+      },
+      "limitations": [
+        "Shoes, lower tailoring, reverse view and walking phases are game reconstructions; not a filmed gait.",
+        "Fine facial likeness and suit details remain uncertified; subtle pose/camera variation persists.",
+        "Low-alpha edge residuals are retained without retouching any original image."
+      ]
+    },
+    {
+      "id": "weyland-walk-07",
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-07.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "weyland",
+      "state": "walk",
+      "phaseName": "passing-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1282411,
+      "sha256": "b2c05a83a1fc6e9d736467f4d6f7d19751fcecc7d79929f8c59729aac2a819ed",
+      "gitBlobSha": "04ead6cfb760e5345aac37d42bd923222217d203",
+      "alphaBounds": [
+        233,
+        27,
+        688,
+        1509
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        520.0,
+        1509
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 580
+      },
+      "logicalHeight": 119.57936507936508,
+      "sourceFacing": 1,
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. ONE isolated full-body walking-animation game sprite of PETER WEYLAND, Guy Pearce as he appears in the white-room prologue of Alien: Covenant (2017). Image1 is the established generated game idle: preserve the lean mature middle-aged human identity, clean-shaven face and neatly combed short salt-and-pepper hair; no elderly Prometheus prosthetics. Image2 is his actual film closeup. Image3 shows Weyland standing IN THE BACKGROUND in the FOREST-GREEN suit; NOT the white-clad android sitting at the piano. Keep the specific dark forest-green tailored single-breasted blazer with notch lapels and ONE pale/silver waist button, matching green straight suit trousers, near-black buttoned collared shirt, no tie; plain dark low-heeled lace-up dress shoes are a conservative game reconstruction. Preserve this slim adult anatomy and face, never turn him into David. Keep BOTH EMPTY HANDS clasped/resting BEHIND HIS LOWER BACK like the standing film reference, not a held prop, not folded in front. Jacket should stay consistent; no floppy coat-tails. This is a calm conservative HUMAN WALK, not running, floating or an exaggerated march. Same right-facing THREE-QUARTER SIDE camera in all phases: head looking RIGHT, chest at the same slight30-degree angle toward camera, no torso/camera yaw between frames. Whole person head to both soles, same proportions; aim10% transparent padding all around. Genuinely transparent alpha outside physical person, opaque body, no background, floor, shadow, glowing halo or text. Photographed materials matching existing game art. Exactly ONE person and ONE phase. Primary references do not establish footwear, reverse view or a filmed walking cycle; this is a declared game adaptation.\nWALK PHASE 7 / passing-far: OPPOSITE PASSING7: the NEAREST-CAMERA thigh is the BENT SWING leg passing beneath/near the pelvis, knee flexed and shoe lifted just behind the support shin; show its bent thigh/knee overlapping IN FRONT of the farther straight support. The FARTHER/narrower leg is nearly VERTICAL under the right side of the pelvis, shoe planted. Do NOT draw nearest leg as the vertical planted support like phase3. Clear bent knee and separate legs, hands behind back.",
+      "inputReferences": [
+        "/workspace/tantalus-bibles-current-20261202/assets/openai/sprites/alien-covenant-v011/weyland.png",
+        "/workspace/work/pass6-covenant/references/weyland-prologue-close.webp",
+        "/workspace/work/pass6-covenant/references/david-prologue-piano.webp"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1201209,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Shoes, lower tailoring, reverse view and walking phases are game reconstructions; not a filmed gait.",
+        "Fine facial likeness and suit details remain uncertified; subtle pose/camera variation persists.",
+        "Low-alpha edge residuals are retained without retouching any original image."
+      ]
+    },
+    {
+      "id": "weyland-walk-08",
+      "path": "assets/openai/sprites/alien-covenant-v024/weyland-walk-08.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "weyland",
+      "state": "walk",
+      "phaseName": "up-far",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1361576,
+      "sha256": "12ef699d350f2ff7a36ff9c118bfed9eeec5dbdb3bc150d67c5dbc1f16c01308",
+      "gitBlobSha": "49271b3fe75e6e5da896694c22fb8c392a8df97d",
+      "alphaBounds": [
+        186,
+        24,
+        807,
+        1512
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        510.5,
+        1512
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in52–55percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection.",
+        "supportBandMedianForComparison": 301
+      },
+      "logicalHeight": 120.06349206349206,
+      "sourceFacing": 1,
+      "rooms": [
+        "whiteroom"
+      ],
+      "actors": [
+        "weyland-opening"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "Use case: identity-preserve. ONE isolated full-body walking-animation game sprite of PETER WEYLAND, Guy Pearce as he appears in the white-room prologue of Alien: Covenant (2017). Image1 is the preceding accepted generated walk phase: preserve the lean mature middle-aged human identity, clean-shaven face and neatly combed short salt-and-pepper hair; no elderly Prometheus prosthetics. Image2 is his actual film closeup. Image3 shows Weyland standing IN THE BACKGROUND in the FOREST-GREEN suit; NOT the white-clad android sitting at the piano. Keep the specific dark forest-green tailored single-breasted blazer with notch lapels and ONE pale/silver waist button, matching green straight suit trousers, near-black buttoned collared shirt, no tie; plain dark low-heeled lace-up dress shoes are a conservative game reconstruction. Preserve this slim adult anatomy and face, never turn him into David. Keep BOTH EMPTY HANDS clasped/resting BEHIND HIS LOWER BACK like the standing film reference, not a held prop, not folded in front. Jacket should stay consistent; no floppy coat-tails. This is a calm conservative HUMAN WALK, not running, floating or an exaggerated march. Same right-facing THREE-QUARTER SIDE camera in all phases: head looking RIGHT, chest at the same slight30-degree angle toward camera, no torso/camera yaw between frames. Whole person head to both soles, same proportions; aim10% transparent padding all around. Genuinely transparent alpha outside physical person, opaque body, no background, floor, shadow, glowing halo or text. Photographed materials matching existing game art. Exactly ONE person and ONE phase. Primary references do not establish footwear, reverse view or a filmed walking cycle; this is a declared game adaptation.\nProgress the same near/far leg identity from attached phase7 into this NEXT phase; no camera/torso rotation or costume swap. WALK PHASE 8 / up-far: OPPOSITE UP8 after passing7: NEAREST-CAMERA large thigh now swings FORWARD RIGHT, knee clearly bent modestly ahead of pelvis and shoe lifted. FARTHER support leg trails BACK LEFT, straightening with only TOE at ground and heel visibly LIFTED. Pelvis raised. Do NOT leave near foot curled behind as in passing7; do NOT plant the front shoe flat. Reverse support/swing ownership from phase4 while still facing RIGHT. Hands behind back.",
+      "inputReferences": [
+        "/workspace/generated_images/exec-d7c4c54c-ad35-4987-ac9e-3fb471cfa505.png",
+        "/workspace/work/pass6-covenant/references/weyland-prologue-close.webp",
+        "/workspace/work/pass6-covenant/references/david-prologue-piano.webp"
+      ],
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1185684,
+        "edgeAlphaMax": 1,
+        "pass": true
+      },
+      "limitations": [
+        "Shoes, lower tailoring, reverse view and walking phases are game reconstructions; not a filmed gait.",
+        "Fine facial likeness and suit details remain uncertified; subtle pose/camera variation persists.",
+        "Low-alpha edge residuals are retained without retouching any original image."
+      ]
+    }
+  ],
+  "cycles": [
+    {
+      "id": "weyland-walk",
+      "kind": "human",
+      "key": "weyland",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "weyland-opening"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "weyland-walk-01",
+        "weyland-walk-02",
+        "weyland-walk-03",
+        "weyland-walk-04",
+        "weyland-walk-05",
+        "weyland-walk-06",
+        "weyland-walk-07",
+        "weyland-walk-08"
+      ]
+    }
+  ],
+  "discardedCandidateCount": 2,
+  "discardedCandidates": [
+    {
+      "phase": 5,
+      "sha256": "85b2fabf76b22feb9dc06f7c2343ad1f5ffe5dabe41d6de4dc9d7ba10d0e5701",
+      "reason": "Quality review: opposite contact leg ownership remains insufficiently legible relative to phase01; regenerate from the opposite passing reference.",
+      "inProduction": false
+    },
+    {
+      "phase": 4,
+      "sha256": "605f795fb29741fa9cb734e96e6cc362ea9fafa5ab8e1dd97ce2848617f11a80",
+      "reason": "Quality review: phase04 remained too close to a contact stride, with insufficient bent far swing knee and heel-rise transfer.",
+      "inProduction": false
+    }
+  ],
+  "limitations": [
+    "Existing independent white-room tableau only; no new campaign connection, actor, route, chronology or retirement condition.",
+    "Film frames document face/green upper suit and hands-behind-back stance, not shoes/reverse view or this walk.",
+    "Illustrated movement adapted to native patrol; not filmed motion capture or1:1 certification.",
+    "Historical David/weapon/creature/statue tool refusals untouched and not retried."
+  ]
+}

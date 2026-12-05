@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "release": "0.22.0",
+  "sourceManifest": "assets/openai/sprites/alien-covenant-v022/manifest.json",
+  "sourceManifestSha256": "4d748c2b6c09eac301d02a9913a408f4850763db8ec8fbcda52919b0e9f9e2a3",
+  "nativeSimulationUnchanged": true,
+  "exact": false,
+  "verified1to1": false,
+  "newOriginalPngs": 8,
+  "consumer": {
+    "id": "karine-hold",
+    "room": "landerhold",
+    "role": "karine",
+    "profile": "karine",
+    "speed": 22,
+    "route": [
+      {
+        "x": 350,
+        "z": 0.5
+      },
+      {
+        "x": 420,
+        "z": 0.5
+      }
+    ],
+    "untilVisited": "medlander"
+  },
+  "cycle": {
+    "id": "karine-walk",
+    "kind": "human",
+    "key": "karine",
+    "state": "walk",
+    "consumer": "npc",
+    "actors": [
+      "karine-hold"
+    ],
+    "angularFrequency": 2.1,
+    "frames": [
+      "karine-walk-01",
+      "karine-walk-02",
+      "karine-walk-03",
+      "karine-walk-04",
+      "karine-walk-05",
+      "karine-walk-06",
+      "karine-walk-07",
+      "karine-walk-08"
+    ]
+  },
+  "nativeGuards": "Exact actor, profile and room; actual consecutive observed displacement; hands empty, grounded, active presence. Native pause preserves phase; incompatible state or failed phase uses native fallback.",
+  "poseReview": "Contact, passing under pelvis and toe-off poses are distinct. Knee amplitude remains illustrated; no anatomical or filmed-gait 1:1 certification.",
+  "davidScope": "Five historical V016 poses remain incomplete catalogue-only; old phase03 image-tool rejection retained, no new David generation."
+}

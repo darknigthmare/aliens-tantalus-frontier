@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "date": "2026-11-26",
+  "date": "2026-12-02",
   "tool": "image_gen.imagegen",
-  "policy": "One individual asset per output; final generated PNG bytes preserved. The wall-light and pipette each have one recorded image-generation correction. Source photographs are not redistributed.",
+  "policy": "One individual asset per output; all final generated PNG bytes preserved. Original historical corrections and the three priority idle humans retain their exact prompts and source roles. Source photographs are not redistributed.",
   "entries": [
     {
       "id": "mcsx",
@@ -184,6 +184,254 @@
       "path": "modules/alien-earth/v12/assets/raster-v12/zoo-wall-light-off.png",
       "referencePage": "https://www.fxnetworks.com/shows/alien-earth/production-design",
       "notes": "Unpowered variant derived by image generation from the selected lamp. Needed because R18 is intrinsically unpowered. No world or collision mutation."
+    },
+    {
+      "id": "morrow-idle",
+      "date": "2026-12-02",
+      "prompt": "Create exactly ONE isolated full-body 2D game character sprite of Morrow (Babou Ceesay) from Alien: Earth. Match the first official FX portrait for likeness: sturdy adult Black man with dark brown skin, close short tightly curled black hair, neat short full beard, serious calm expression and broad face. Match his pale cream light utility overshirt with point collar, shoulder seams, chest pockets with slim dark-green detail and white undershirt. He stands idle in RIGHT-facing three-quarter side view, arms lowered, empty relaxed hands. No weapon, no holster, no tactical equipment, no helmet. The portrait does not show his lower body: use unobtrusive muted dark grey plain work trousers and simple charcoal work boots as an explicitly restrained adaptation, without invented logos or extra costume details. The second reference is ONLY for the existing game's rendering style and calm full-height idle composition, NOT that person's face or clothing. Whole head, beard, both hands and all shoes visible with generous transparent margins; same foot baseline. High-detail cinematic realistic hand-painted 2D sprite matching the existing family. Native transparent background with alpha zero outside person, no backdrop, no environment, no floor or cast shadow, no haze or glow, no label, writing, diagram, collage or additional poses. One unarmed man only.",
+      "refs": [
+        "morrow-reference.jpg",
+        "arthur-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-idle-only",
+      "screenExact": false
+    },
+    {
+      "id": "sylvia-idle",
+      "date": "2026-12-02",
+      "prompt": "Create exactly ONE isolated full-body 2D game character sprite of Dame Sylvia (Essie Davis) from Alien: Earth, based on the first official FX reference image for identity. Use the second reference ONLY for rendering style, scale and calm right-facing three-quarter idle stance, not its costume or male body. Preserve Sylvia's pale complexion, blue eyes, mature face, short asymmetrical dark wavy curls, small antique oval gold earrings, subtly patterned dark green-brown open shirt collar and pale ivory fitted utility jacket. She is standing calmly facing RIGHT, arms lowered naturally, empty relaxed hands, feet on the same baseline. The official portrait does not show the lower body: complete unobtrusively with plain muted warm-grey straight trousers and low dark practical shoes, with no added belts, insignia, hat, instruments or gadgets; these lower parts are a restrained adaptation, not claimed documentary costume. Whole head, curls, all fingers and shoes fully visible with transparent margins. High-detail restrained cinematic hand-painted realistic 2D character art matching the provided existing sprite family. Native transparent background with alpha zero outside the silhouette, no environment, no backdrop, no haze or glow, no cast shadow or floor, no text, label, collage or extra poses. One woman only, no weapons.",
+      "refs": [
+        "sylvia-reference.jpg",
+        "arthur-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-idle-only",
+      "screenExact": false
+    },
+    {
+      "id": "boy-idle",
+      "date": "2026-12-02",
+      "prompt": "Create exactly ONE isolated full-body 2D game character sprite of Boy Kavalier (Samuel Blenkin) from Alien: Earth based on the FIRST official D23 photograph. Preserve the slim pale young adult male, tousled dark curly hair, clean-shaven narrow face and youthful self-assured expression. Preserve the photograph's exact cream ivory matching jacket and trousers with open repeating horizontal green-grey embroidered bands, white soft-collared shirt and BARE FEET (no shoes, no socks). Change only the pose from reclining to quiet standing idle, facing RIGHT in three-quarter side profile. Both arms hang naturally beside the body with empty relaxed hands, feet grounded on the same baseline, no exaggerated gesture. The second reference gives ONLY existing game rendering style and upright composition, NOT its face, coat or trousers. Entire head, all curls, fingers and bare toes visible with generous alpha-transparent margins. High-detail restrained cinematic hand-painted realistic 2D character art in the existing sprite family's style; match the supplied costume pattern closely, no invented logos or jewelry. Native transparent background, alpha zero outside the silhouette, no room, chair, floor, cast shadow, haze, glow, text, label, collage, other person or extra pose. Exactly one person, no weapons.",
+      "refs": [
+        "boy-reference.jpg",
+        "arthur-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-idle-only",
+      "screenExact": false
+    },
+    {
+      "id": "smee-idle",
+      "date": "2026-12-02",
+      "pass": "Lost Boys continuation after 2b45e222",
+      "prompt": "Identity: Smee (Jonathan Ajayi) from Alien: Earth. He is the far-LEFT adult Black man behind Slightly in the D23 group, not the man in front. Broad adult face, dark brown skin, short round natural tightly curled black hair, neat short moustache and close beard along jaw and chin; strong build. Preserve his own face and avoid substituting Morrow. Create exactly ONE isolated full-body 2D game character sprite, facing RIGHT in a quiet three-quarter side view, arms resting naturally, both hands empty, both feet grounded on the same baseline. The FIRST official FX portrait is the facial identity reference. The SECOND official D23 group photograph is the uniform reference; the THIRD existing Wendy sprite gives ONLY hand-painted game rendering style and upright framing. Reproduce the grey-green zip-front practical rescue coverall, chest flap pockets, modest collar, dark utility belt, straight grey cargo trousers and practical dark ankle boots visible in the group. Long sleeves, no rolled short sleeve. No weapon, no helmet, no invented insignia, no added backpack or harness. Keep a visually clean human silhouette, visible face, fingers, all footwear; 8 percent transparent margins on all sides. Match the first photograph's face without copying the blue night lighting; use neutral soft light and restrained natural skin values. Fine detailed realistic hand-painted 2D art matching the third reference family. Native transparent background alpha zero outside the figure; no environment, backdrop, haze, glow, floor or cast shadow; no text, label, collage, frame or additional pose. The back and obscured small uniform details are restrained adaptations; do not invent decorative details.",
+      "refs": [
+        "smee-reference.jpg",
+        "d23-group-reference.jpg",
+        "wendy-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "screenExact": false
+    },
+    {
+      "id": "slightly-idle",
+      "date": "2026-12-02",
+      "pass": "Lost Boys continuation after 2b45e222",
+      "prompt": "Identity: Slightly (Adarsh Gourav) from Alien: Earth. He is the SECOND man from LEFT in the D23 group (in front of Smee). Slim adult South Asian man with warm medium-brown complexion, thick straight brows, large dark eyes, straight black hair swept to his left with a side part, subtle short stubble and narrow lips. Preserve his own face; do not use curly-haired Tootles or Kirsh. Create exactly ONE isolated full-body 2D game character sprite, facing RIGHT in a quiet three-quarter side view, arms resting naturally, both hands empty, both feet grounded on the same baseline. The FIRST official FX portrait is the facial identity reference. The SECOND official D23 group photograph is the uniform reference; the THIRD existing Wendy sprite gives ONLY hand-painted game rendering style and upright framing. Reproduce the grey-green zip-front practical rescue coverall, chest flap pockets, modest collar, dark utility belt, straight grey cargo trousers and practical dark ankle boots visible in the group. Long sleeves, no rolled short sleeve. No weapon, no helmet, no invented insignia, no added backpack or harness. Keep a visually clean human silhouette, visible face, fingers, all footwear; 8 percent transparent margins on all sides. Match the first photograph's face without copying the blue night lighting; use neutral soft light and restrained natural skin values. Fine detailed realistic hand-painted 2D art matching the third reference family. Native transparent background alpha zero outside the figure; no environment, backdrop, haze, glow, floor or cast shadow; no text, label, collage, frame or additional pose. The back and obscured small uniform details are restrained adaptations; do not invent decorative details.",
+      "refs": [
+        "slightly-reference.jpg",
+        "d23-group-reference.jpg",
+        "wendy-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "screenExact": false
+    },
+    {
+      "id": "tootles-idle",
+      "date": "2026-12-02",
+      "pass": "Lost Boys continuation after 2b45e222",
+      "prompt": "Identity: Tootles (Kit Young) from Alien: Earth. He is immediately RIGHT of Kirsh, the tall silver-haired man at the centre of the D23 group; not the silver-haired man. Tall lean adult Black/mixed-race man with warm medium-brown skin, a long slim clean-shaven face and short dark high natural curly hair. Preserve his distinctive long face and brow, not Smee's beard or Slightly's straight side-parted hair. Create exactly ONE isolated full-body 2D game character sprite, facing RIGHT in a quiet three-quarter side view, arms resting naturally, both hands empty, both feet grounded on the same baseline. The FIRST official FX portrait is the facial identity reference. The SECOND official D23 group photograph is the uniform reference; the THIRD existing Wendy sprite gives ONLY hand-painted game rendering style and upright framing. Reproduce the grey-green zip-front practical rescue coverall, chest flap pockets, modest collar, dark utility belt, straight grey cargo trousers and practical dark ankle boots visible in the group. Long sleeves, no rolled short sleeve. No weapon, no helmet, no invented insignia, no added backpack or harness. Keep a visually clean human silhouette, visible face, fingers, all footwear; 8 percent transparent margins on all sides. Match the first photograph's face without copying the blue night lighting; use neutral soft light and restrained natural skin values. Fine detailed realistic hand-painted 2D art matching the third reference family. Native transparent background alpha zero outside the figure; no environment, backdrop, haze, glow, floor or cast shadow; no text, label, collage, frame or additional pose. The back and obscured small uniform details are restrained adaptations; do not invent decorative details.",
+      "refs": [
+        "tootles-reference.jpg",
+        "d23-group-reference.jpg",
+        "wendy-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "screenExact": false
+    },
+    {
+      "id": "siberian-idle",
+      "date": "2026-12-02",
+      "pass": "FX portrait continuation after 84962a3a",
+      "prompt": "Create exactly ONE isolated full-body 2D game catalogue character sprite of Siberian (Diêm Camille) from Alien: Earth, based on the FIRST official FX portrait for her identity and visible clothing. Preserve the adult Black woman's dark brown skin, strong expressive face, vivid burgundy-magenta long braids swept across one side and tied back with several braids falling in front, and the black communications headset with a slim cheek microphone shown in the portrait. Preserve her blue-grey/grey-green rescue utility jacket and the black webbing shoulder straps actually visible in the portrait; no added armour plates, firearm, holster, knife, helmet or invented equipment. Standing calmly in three-quarter side view facing RIGHT, both empty hands lowered naturally, feet on the same baseline. The official portrait does not show lower body: complete unobtrusively with plain muted charcoal straight work trousers and simple dark work boots; these are restrained adaptations and are not documented costume. Small unreadable patches must remain unobtrusive without invented lettering or symbols. The SECOND reference gives ONLY existing game rendering style and full-height framing, not its male identity, haircut, skin, costume or gear. Detailed cinematic hand-painted realistic 2D art in the existing game sprite family; neutral soft lighting, no blue portrait-light cast. Whole hair, microphone, fingertips and boots visible, clean generous alpha-transparent margins. True transparent background, alpha zero outside the figure, no backdrop, floor, cast shadow, halo, glow, atmosphere, text, label, collage, frames or extra pose. Exactly one unarmed adult woman.",
+      "refs": [
+        "siberian-reference.jpg",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "screenExact": false
+    },
+    {
+      "id": "rashidi-idle",
+      "date": "2026-12-02",
+      "pass": "FX portrait continuation after 84962a3a",
+      "prompt": "Create exactly ONE isolated full-body 2D game catalogue character sprite of Rashidi (Moe Bar-El) from Alien: Earth based on the FIRST official FX portrait. Preserve the adult man's warm olive complexion, thick dark wavy swept hair, heavy brows, deep-set eyes, strong nose and jaw, subtle close dark beard stubble, small silver hoop earring on the ear shown in the portrait and thin silver necklace. Match the light grey ribbed sleeveless vest/tank top actually visible in that reference. Do NOT replace it with a rescue uniform, jacket or armour. Standing at quiet idle, three-quarter side view facing RIGHT, both hands empty and lowered naturally, feet grounded on the same baseline. The portrait does not show trousers and footwear: complete unobtrusively with plain muted dark grey straight work trousers and simple charcoal work boots, explicitly restrained adaptations without invented logos, gear or jewellery. No weapon, holster, belt accessories, tools, scars or helmet. The SECOND reference is ONLY for the existing game's full-height framing and detailed realistic hand-painted 2D rendering style, never its clothes or face. Neutral soft lighting and restrained natural palette without the portrait's teal cast. Whole hair, necklace, all fingers and shoes fully visible with generous alpha-transparent margins. Native transparent background with alpha zero outside person, no backdrop, floor, cast shadow, haze, glow, halo, text, caption, collage, frames, other figure or extra pose. Exactly one unarmed adult man.",
+      "refs": [
+        "rashidi-reference.jpg",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "screenExact": false
+    },
+    {
+      "id": "atom-idle",
+      "date": "2026-12-02",
+      "pass": "FX portrait continuation after 84962a3a",
+      "prompt": "Create exactly ONE isolated full-body 2D game catalogue character sprite of Atom Eins (Adrian Edmondson) from Alien: Earth, based on the FIRST official FX portrait. Preserve his older pale face, fully bald head, clean-shaven cheeks and chin, deep forehead lines, heavy attentive brows, distinctive ears and sober expression. Preserve the dark navy formal business jacket, crisp white collared shirt and very dark tie with subtle tiny dots seen in that portrait. No beard, grey hair, glasses, corporate badge or invented emblem. Quiet upright standing three-quarter side view facing RIGHT, arms lowered naturally with both empty hands relaxed, both feet on the same baseline. The portrait does not show the lower jacket/trousers/shoes: complete unobtrusively with a plain matching navy suit lower section and simple black formal shoes, restrained adaptations, no decorative futurist details. The SECOND reference gives ONLY detailed realistic hand-painted game art style and full-height idle framing, NOT its face, hair or light utility costume. Neutral soft lighting, natural pale skin, no deep blue portrait-light cast. Entire bald head, all fingers, tie and both shoes fully visible with generous transparent margins. Native transparent background alpha zero outside the person, no environment, backdrop, floor or cast shadow, haze, halo, glow, text, label, frame, collage, additional character or pose. Exactly one unarmed older adult man.",
+      "refs": [
+        "atom-reference.jpg",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "screenExact": false
+    },
+    {
+      "id": "yutani-idle",
+      "date": "2026-12-03",
+      "pass": "Pass4 after cea3d4ba",
+      "prompt": "Create a new isolated full-body still game character sprite based on the FIRST reference, the official FX portrait of Yutani from Alien: Earth. The SECOND reference (Morrow sprite) is ONLY the established rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow its identity or costume. Preserve the documented dark polished sculptural hair with rolled front fringe and looped arrangement behind the head, long fine gold earrings, dark textured tailored wrap/jacket with a broad white folded crossover inner collar. Calm composed expression, arms relaxed, empty hands, no weapon, no bag, no scene or text. The source is only a head/shoulder portrait: use restrained adapted matching dark straight trousers and plain black formal shoes for the unobserved lower body, without adding insignia or decorative motifs. Semi-realistic painted 2D game art, clear readable body silhouette and believable anatomy. Whole head and both feet entirely visible, standing on one baseline, approximately 90-96 percent of a portrait 1024x1536 frame. True transparent background, no environment, no cast shadow or glow. This is an adapted game asset, not a photograph or a certified exact reproduction.",
+      "refs": [
+        "yutani-reference.jpg",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "81b43c0e88379da4038ffc4400407175e483c8c8f9dfe64b8f1be523d68a1abd",
+      "screenExact": false
+    },
+    {
+      "id": "zaveri-idle",
+      "date": "2026-12-03",
+      "pass": "Pass4 after cea3d4ba",
+      "prompt": "Create a new isolated full-body still game character sprite based on the FIRST reference, the official FX episode-five production still of Dr Zaveri from Alien: Earth (the FX alt text spells Zaverni). The SECOND reference (Morrow sprite) is ONLY the established rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow its identity or clothing. Keep the documented medium warm brown skin, short dark bob hair with a center/soft off-center part, off-white ribbed sleeveless vest, pale cream trousers visible at the waist, and broad black utility belt/webbing seen across her waist/hips. Change the crouched over-shoulder action into a calm upright idle stance, both empty hands resting at her sides: this pose is explicitly an adaptation. Do not retain the blowtorch, flame or any weapon. Complete the unseen trouser legs conservatively in the same cream cloth with plain dark work shoes as an adaptation; do not invent logos, medical coat, backpack, armor or gadgets. Semi-realistic painted 2D game art, clear readable silhouette and believable anatomy. Whole head and both feet entirely visible, one ground baseline, approximately 90-96 percent of a portrait 1024x1536 frame. True transparent background, no environment, no cast shadow or glow. This is an adapted game asset, not a photograph or certified exact reproduction.",
+      "refs": [
+        "zaveri-reference.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "5724bd90e1287b3b122f3cc0b1fbd873e553d3c3a9cab60b9c4fc24118002536",
+      "screenExact": false
+    },
+    {
+      "id": "rahim-idle",
+      "date": "2026-12-03",
+      "pass": "Pass4 after cea3d4ba",
+      "prompt": "Create a new isolated full-body still game character sprite based on the FIRST reference, the official FX episode-five production still explicitly identifying Rahim from Alien: Earth. The SECOND reference (Morrow sprite) is ONLY the established rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow identity or costume. Preserve his swept dark wavy side-parted hair, full dark beard with scattered grey, olive green collared utility shirt with buttoned chest pockets and epaulettes, rolled sleeves showing the forearms, grey-green open-knit inner shirt and small dark cord necklace. Keep the documented chest name RAHIM if readable, without inventing any other text or badges. Calm neutral idle, arms relaxed at sides, both hands empty, no weapon or tool. The source ends near the waist: complete unseen legs in restrained matching darker olive work trousers and plain dark work shoes as explicit adaptations. Semi-realistic painted 2D game art, clear readable silhouette, believable anatomy. Whole head and both feet entirely visible, same baseline, approximately 90-96 percent of portrait 1024x1536 frame. True transparent background, no scene, no cast shadow or glow. This is an adapted game asset, not a photograph or certified exact reproduction.",
+      "refs": [
+        "rahim-reference.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "64f1255e5751438bce8faefdd73db3e5b273d01b9093aec922b6d0e5303c1ced",
+      "screenExact": false
+    },
+    {
+      "id": "clem-idle",
+      "date": "2026-12-03",
+      "pass": "Pass5 after ad140b3a",
+      "prompt": "Create a new isolated full-body still game character sprite based on the FIRST reference, the official FX episode-five production photograph of Morrow and Clem from Alien: Earth. The character to depict is CLEM, the young dark-haired man seated on the RIGHT in that photograph; do not depict the man on the left wearing the MORROW name tape. The SECOND reference (Morrow full-body sprite) is ONLY the established semi-realistic painted game rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow its identity or costume. Preserve Clem's short dark centre-parted hair with loose curved fringe, clean-shaven face, pale grey-khaki utility shirt with sleeves rolled to the forearms, the visible blue-bordered rectangular Maginot shoulder patches with small warm-coloured top stripes, and the brown-olive sleeveless padded utility vest with ribbed shoulder sections, broad front pockets and small dark wing insignia. Convert the seated pose into a calm upright idle stance with both arms relaxed and both hands empty; do not include his cup or the table. Continue the partly visible pale grey-khaki cargo trousers conservatively and use plain dark work shoes as explicit adaptations of unseen lower legs and footwear. Do not invent weapons, bag, additional armour, gadgets, new emblems or readable text. Whole head and both feet entirely visible, one ground baseline, approximately 90-96 percent of a portrait 1024x1536 frame, clear readable silhouette and believable anatomy. True transparent background, no scene, no cast shadow or glow. This is an adapted game asset based on a partial costume source, not a photograph or a certified exact reproduction.",
+      "refs": [
+        "fx-e05-morrow-clem.jpg",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "ec2b32f29fa605bd3725f3f4acc285d7820c9b503a0a0475c911b8c414ceadd6",
+      "screenExact": false
+    },
+    {
+      "id": "teng-idle",
+      "date": "2026-12-03",
+      "pass": "Pass5 after ad140b3a",
+      "prompt": "Create a new isolated full-body still game character sprite based on the FIRST reference, the official FX episode-five production photograph of Mr Teng facing Morrow from Alien: Earth. Depict TENG, the bald man seated on the LEFT in a dark blue jacket, not Morrow in the light shirt on the right. The SECOND reference (Morrow full-body sprite) is ONLY the established semi-realistic painted game rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow its identity or light shirt. Preserve Teng's bald scalp, clean-shaven face, dark navy work jacket with a contrasting warm brown folded collar, the pale inner-shirt edge visible at his neck, and a restrained small pale wing patch on his chest where visible in the source. Keep the jacket construction understated because the torso is partly hidden; do not invent extra insignia or readable lettering. Convert the seated profile into a calm upright idle stance with arms relaxed at his sides and both hands empty. Complete the unseen lower body conservatively with matching dark navy straight work trousers and plain dark work shoes; these lower legs, footwear, rear construction and opposite profile are adaptations, not documented costume views. Do not add a weapon, tool, bag, cup, table, armour or gadgets. Whole head and both feet entirely visible, one ground baseline, approximately 90-96 percent of a portrait 1024x1536 frame, clear readable silhouette and believable anatomy. True transparent background, no environment, no cast shadow or glow. This is an adapted game asset based on a partial costume source, not a photograph or a certified exact reproduction.",
+      "refs": [
+        "fx-e05-teng-morrow.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "388e2ef0222e863adc3532f49699987366417855b30b35bc590674986be29203",
+      "screenExact": false
+    },
+    {
+      "id": "chibuzo-idle",
+      "date": "2026-12-03",
+      "pass": "Pass6 after73aab333",
+      "prompt": "Create one new isolated full-body still game character sprite based on the FIRST reference, an official FX episode-five production photograph from Alien: Earth. Depict only CHIBUZO, the adult woman at the CENTRE in the green work shirt whose chest name tape identifies her. Do not depict either of the two men. Preserve her facial features, dark hair swept back with a rounded crown, small stud earrings, olive-green collared work shirt, buttoned flap chest pockets, name tape and blue-bordered orange/yellow Maginot upper-arm badge visible in the photograph. The SECOND reference (Morrow full-body game sprite) supplies only rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow its male identity, beard or pale-grey costume. Convert the seated pose to a relaxed upright idle with both hands empty and arms by her sides. The photograph does not show the lower body: continue conservatively with plain olive work trousers and dark work shoes as explicit adaptations of unseen clothing. Do not invent armour, weapons, bags, tools, jewellery beyond the visible small earrings, extra badges or new readable lettering. Keep both feet and all of the head fully inside a portrait frame with comfortable margins, one ground baseline, readable anatomy and restrained semi-realistic painted game shading. True transparent background; no scene, table, bottles, furniture, shadow or glow. This is a game adaptation of a partial reference, not a photograph or a certified exact full-costume reproduction.",
+      "refs": [
+        "fx-episode5-group.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "22e39e311a8c4f9bf15416d529ec0aa11887871e4f5b00e8c44ad12c8930fe47",
+      "screenExact": false
+    },
+    {
+      "id": "malachite-idle",
+      "date": "2026-12-03",
+      "pass": "Pass6 after73aab333",
+      "prompt": "Create one new isolated full-body still game character sprite based on the FIRST reference, the official FX episode-five production photograph from Alien: Earth. Depict only MALACHITE, the young adult man seated on the LEFT in the olive jacket and loose light scarf. Published captions of this Patrick Brown/FX photograph explicitly identify the left-to-right order as Malachite, Chibuzo, Shmuel. Do not depict the woman or the older man. Preserve his short tousled dark-brown fringe, youthful clean-shaven face, olive work jacket with shoulder tabs, large open collar, ribbed cuffs, visible patch details, light khaki inner work shirt and the soft loosely wrapped light beige scarf at his neck. The SECOND reference (Morrow full-body game sprite) supplies only rendering style, adult scale, quiet three-quarter right-facing stance and full-body framing; do not borrow its identity or pale shirt. Convert the seated pose to a relaxed upright idle with arms down and both hands empty, without the fork, bottle, cup or table. The lower body is unseen: plain olive work trousers and dark work shoes are explicit conservative adaptations. No weapon, tools, bag, extra emblems, armour or new readable lettering. Entire head and both feet visible with comfortable portrait margins, one ground baseline and believable anatomy. Restrained semi-realistic painted game shading. True transparent background, no environment, no shadow or glow. This is a game adaptation of a partial official photograph, not a certified exact full-costume reproduction.",
+      "refs": [
+        "fx-episode5-group.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "e8eead391ce1962ee694d4ef06ca2165b640ac471c861baca3badc3a496795ce",
+      "screenExact": false
+    },
+    {
+      "id": "shmuel-idle",
+      "date": "2026-12-03",
+      "pass": "Pass6 after73aab333",
+      "prompt": "Create one new isolated full-body still game character sprite based on the FIRST reference, the official FX episode-five production photograph from Alien: Earth. Depict only SHMUEL, the older man seated on the RIGHT in the camel-brown utility jacket with protective goggles on his forehead. Published captions of this Patrick Brown/FX photograph explicitly identify the left-to-right order as Malachite, Chibuzo, Shmuel. Do not depict the younger man or woman. Preserve his short greying hair, short grey beard and moustache, weathered face, rounded dark industrial goggles resting above his forehead with their strap, camel-brown utility jacket with large upper-arm pocket and blue-bordered orange/yellow Maginot badge, blue-grey inner shirt, dark suspenders visible near the open jacket and olive fingerless work gloves. Keep details restrained where occluded. The SECOND reference (Morrow full-body game sprite) supplies only rendering style, adult scale, quiet three-quarter right-facing stance and framing; do not borrow its face or pale shirt. Convert the seated pose to a calm upright idle with both hands empty and arms down, without bottle, cup or table. The photograph does not show the full lower body: plain dark olive work trousers and dark work boots are explicit adaptations of unseen clothing. No weapon, bag, tools, extra emblems, armour or new readable lettering. Whole head, goggles and both feet inside a portrait frame with comfortable margins, one ground baseline and believable anatomy. Restrained semi-realistic painted game shading. True transparent background, no scene, shadow or glow. This is a game adaptation of a partial official photograph, not a certified exact full-costume reproduction.",
+      "refs": [
+        "fx-episode5-group.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "63abaa9e5091c844e3f9964f0aa5abbeaa390a68cbb0da222fa21450c5f81cb6",
+      "screenExact": false
+    },
+    {
+      "id": "petrovich-idle",
+      "date": "2026-12-03",
+      "pass": "Pass6 Petrovich after32-PNG handoff",
+      "prompt": "Create ONE full-body standing character sprite for an existing 2D game catalogue: Petrovitch, the USCSS Maginot engineer from Alien: Earth, shown in a neutral unarmed idle pose, turned three-quarters toward the RIGHT. Image 1 is the PRIMARY identity and upper-costume reference: the official FX scene has the readable PETROVITCH chest name tape. Use this man’s visible dark brown medium-length hair, brown moustache and light stubble, facial proportions, and worn pale grey-beige utility shirt. Keep the open collar with white undershirt, two flap chest pockets, black PETROVITCH lettering above the character’s right chest pocket as visible on the reference, a small dark green wing-shaped patch above the opposite pocket, and the muted orange/yellow/blue Maginot upper-arm badge. Do not copy the seated posture, table, background or other people. Image 2 is ONLY the established Morrow GAME ART STYLE and framing reference: match its detailed hand-painted 2D realistic game illustration, restrained shading, muted industrial palette, three-quarter angle, anatomically natural proportions and full-body head-to-boots framing. Do not copy Morrow’s face, hair or identity. Standing posture and the lower body are explicitly an ADAPTATION because the primary frame does not show them: use plain dark charcoal work trousers and simple worn dark grey lace-up work boots consistent with the existing catalogue. Hands relaxed down at the sides, empty and visible, no gun, knife, helmet or extra equipment. Entire head, both hands and both complete boot soles must fit inside the canvas with a small clear margin. Use a portrait 2:3 canvas, ideally 1024 by 1536. Fully TRANSPARENT alpha background: no floor, shadow plane, glow, halo, fog, vignette or painted backdrop. A single isolated person only. No UI, captions, title or text except the small in-universe PETROVITCH name tape and tiny costume badge marks.",
+      "refs": [
+        "fx-opening-frame-260.png",
+        "morrow-idle.png (style only)"
+      ],
+      "status": "generated-original-integrated-native-catalogue-only",
+      "nativeBytesPreserved": true,
+      "sha256": "5efa2057d774c84507888906fe5d23bc760afadabddcc1cefbffb476fadc09a4",
+      "screenExact": false
+    },
+    {
+      "id": "curly-neverland-idle",
+      "date": "2026-12-03",
+      "pass": "PASS7 after a2066f80",
+      "prompt": "Create ONE isolated full-body still character sprite: CURLY (Erana James) from Alien: Earth, in her NEVERLAND casual outfit. In image 1, the official Patrick Brown/FX photograph, Curly is the woman at the FAR RIGHT, wearing a dark navy short-sleeve crew-neck T-shirt tucked into dark blue loose cargo/work trousers with a plain black belt. The published photo caption identifies her explicitly as Curly. Preserve her own warm tan complexion, facial proportions, dark centre-parted hair and two long braided plaits, navy T-shirt and subdued blue trousers. Do not depict any of the other people, the table, cushions, fork or scene. Image 2 is the existing Curly game sprite for matching her identity, adult proportions, detailed painted game-art style, calm THREE-QUARTER RIGHT-FACING stance and portrait framing; do not copy its grey coverall. Depict the navy outfit from image 1, not a jumpsuit or jacket. Convert her seated pose to a relaxed upright idle with both hands empty, fingers natural and arms down at the sides. The photograph shows only part of her trousers and footwear: complete the lower legs with plain dark navy work-trouser fabric and simple dark low work shoes as an explicit game adaptation; do not invent ornate equipment or insignia. Entire head, both hands and both complete soles must be inside the portrait 2:3 canvas with clear small margins. Single character only. True transparent alpha background, no halo, glow, scene, floor, shadow plane, title, labels or extra text. Restrained semi-realistic painted 2D game shading consistent with the second image. No weapon, helmet, bag or tool.",
+      "refs": [
+        "fx-e04-curly-group.jpg",
+        "curly-idle.png (identity/style only; rescue costume not reused)"
+      ],
+      "status": "generated-original-integrated-existing-native-actor",
+      "nativeBytesPreserved": true,
+      "sha256": "3801b9940c7bcd73febfd9f8b1ab842db940bc9b75a750b6eae68c5792580af4",
+      "screenExact": false
     }
   ]
 }

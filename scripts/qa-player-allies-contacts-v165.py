@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 import os
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 import urllib.request
@@ -20,6 +21,7 @@ parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--comparison-stage', choices=['before', 'after'], required=True)
 parser.add_argument('--expect-source', help='Exact served sourceCommit, including the historical before identity')
 parser.add_argument('--fixture', type=Path, help='Reuse the actual disclosed floor JSON from the before run')
+parser.add_argument('--source-tree', action='store_true', help='Observe the current source dev server with exact local/served player pipeline hashes, instead of a built distribution')
 args = parser.parse_args()
 repo = Path(__file__).resolve().parents[1]
 output = args.output.resolve()
@@ -32,6 +34,26 @@ script_start_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 
 
 def identity():
+    if args.source_tree:
+        # A dev server has no build-info.json. Identify its actual served bytes;
+        # never attach a historical distribution identity to changed sources.
+        paths = sorted({str(p.relative_to(repo)) for p in (repo / 'src').glob('player-*.js')}
+                       | {'src/game.js', 'src/game-production-runtime.js', 'src/game-production-core.js',
+                          'src/game-v52-runtime.js', 'src/npc-mission-runtime-v55.js',
+                          'src/sprite-animation-runtime.js', 'src/human-patrol-animation-v133.js',
+                          'src/weapon-actions-v130.js'})
+        rows = {}
+        for path in paths:
+            local = (repo / path).read_bytes()
+            with urllib.request.urlopen(args.base.rstrip('/') + '/' + path, timeout=20) as response:
+                served = response.read()
+            if served != local:
+                raise AssertionError('The source dev server serves different player pipeline bytes: ' + path)
+            rows[path] = hashlib.sha256(served).hexdigest()
+        return {'mode': 'current-working-tree-source-dev-server',
+                'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip(),
+                'sourceDigest': hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest(),
+                'sourceFiles': rows}
     with urllib.request.urlopen(args.base.rstrip('/') + '/build-info.json', timeout=20) as response:
         raw = response.read()
     info = json.loads(raw)
@@ -52,6 +74,8 @@ report = {'status': 'running', 'stage': args.comparison_stage, 'startedAt': date
                          'A profile turn pivots the boot around its ankle; its reflected sole midpoint is not a fixed contact.',
                          'Native allied observations concern the three default companions. Sixteen alerted identities and room-context composition have separate unit coverage; this empty floor need not trigger combat alert.']}
 report['sourceCommit'] = report['identityBefore']['sourceCommit']
+if args.source_tree:
+    report['limitations'].append('Source dev-server observation: the exact served player pipeline is checked against the working tree; this is not final built-distribution QA.')
 
 
 def check(label, condition):
@@ -121,6 +145,45 @@ def capture(page, name):
     frame = page.evaluate('''() => {const row=(''' + OBSERVE + ''')();
       return {...row,png:document.querySelector('#game-canvas').toDataURL('image/png')};}''')
     save_frame(name, frame)
+
+
+def observed_art_identity(page):
+    # Query existing production descriptors and loaded images; do not rewrite
+    # a sprite, actor, action clock or browser scheduler for this receipt.
+    assets = page.evaluate('''async () => {
+      const e=__ATF_GAME__,{resolveSpriteSheet}=await import('/src/sprite-animation-runtime.js');
+      const descriptors=[...e.collectPlayerWeaponAssetsV125()];
+      for(const actor of e.squadActors||[]) {
+        const id=actor.v52Animation?.sheetId||actor.humanVisualV133?.id;
+        // The same native ally uses its mission/fire page and its distance-
+        // owned locomotion page during this journey. Pin both registered
+        // views before walking, rather than mistaking a real clip change
+        // for altered image bytes at the end.
+        const stem=id?.replace(/\.(?:mission|locomotion)$/,'');
+        for(const candidate of [id,stem+'.mission',stem+'.locomotion']) {
+          const sheet=resolveSpriteSheet(candidate);if(sheet)descriptors.push(sheet);
+        }
+      }
+      return [...new Map(descriptors.filter(a=>a?.path).map(a=>[a.path,a])).values()].map(a=>{
+        const image=e.images.get(a.imageKey);
+        return {path:a.path,declaredSha256:a.sha256||null,loaded:!!image?.complete,
+          width:image?.naturalWidth||0,height:image?.naturalHeight||0};});
+    }''')
+    rows = {}
+    for asset in assets:
+        path = asset['path']
+        if not path.startswith('/assets/') or '..' in path.split('/'):
+            raise AssertionError('Unexpected observed source-art path: ' + path)
+        local = (repo / path.lstrip('/')).read_bytes()
+        with urllib.request.urlopen(args.base.rstrip('/') + path, timeout=20) as response:
+            served = response.read()
+        digest = hashlib.sha256(served).hexdigest()
+        if served != local or asset['declaredSha256'] and digest != asset['declaredSha256']:
+            raise AssertionError('Observed source-art bytes differ: ' + path)
+        if not asset['loaded'] or asset['width'] <= 0 or asset['height'] <= 0:
+            raise AssertionError('Observed source art is not decoded: ' + path)
+        rows[path] = {**asset, 'sha256': digest, 'bytes': len(served)}
+    return rows
 
 
 def cycle(page, direction):
@@ -219,13 +282,12 @@ def stop_case(page, index, phase_bin):
             leg = b['legs'][side]
             penetrations.append(max(leg['heel']['y'], leg['toe']['y']) - floor)
             if a['contacts']['feet'][side]['planted'] and b['contacts']['feet'][side]['planted']:
-                old = a['legs'][side]['sole']
-                drifting.append(math.hypot(leg['sole']['x'] - old['x'], leg['sole']['y'] - old['y']))
+                drifting.append(supported_contact_drift(a, b, side))
     final = rows[-1]['visual']['locomotion']
     spread = abs(final['legs']['near']['ankle']['x'] - final['legs']['far']['ankle']['x'])
     metrics = {'case': index, 'targetPhaseBin': phase_bin, 'actualReleasePhase': rows[0]['visual']['locomotion']['phase'],
                'observedFrames': len(rows), 'stopRecoveryObservedSamples': recovery_samples,
-               'restAnkleSpread': spread, 'maximumConsecutiveSupportedSoleDrift': max(drifting, default=0),
+               'restAnkleSpread': spread, 'maximumConsecutiveSupportedContactDrift': max(drifting, default=0),
                'maximumBootBelowFloor': max(penetrations, default=0), 'finalMode': final['mode']}
     report.setdefault('stops', []).append(metrics)
     check('stop' + str(index) + ': reached supports stay fixed and actual boots remain above the deck',
@@ -233,6 +295,35 @@ def stop_case(page, index, phase_bin):
     if args.comparison_stage == 'after':
         check('stop' + str(index) + ': the final rest uses a bounded stance after the one-shot recovery',
               spread < 30 and final['mode'] == 'idle' and not final.get('stopRecoveryV165'))
+
+
+def supported_contact_drift(previous, current, side):
+    # V188 rolls an opaque boot around its planted toe or heel. The geometric
+    # sole midpoint can move while this actual ground contact remains fixed.
+    return math.dist([previous['contacts']['feet'][side]['point'][axis] for axis in ['x', 'y']],
+                     [current['contacts']['feet'][side]['point'][axis] for axis in ['x', 'y']])
+
+
+def pause_case(page):
+    page.locator('#game-canvas').focus()
+    page.keyboard.press('KeyP')
+    page.wait_for_function('()=>__ATF_GAME__.paused')
+    before = page.evaluate(OBSERVE)
+    page.wait_for_timeout(350)
+    after = page.evaluate(OBSERVE)
+    collider = ['x', 'y', 'w', 'h', 'vx', 'vy', 'facing']
+    same_body = all(before['player'][key] == after['player'][key] for key in collider)
+    report['pause'] = {'timeBefore': before['time'], 'timeAfter': after['time'],
+                       'collisionUnchanged': same_body,
+                       'locomotionUnchanged': before['locomotionState'] == after['locomotionState'],
+                       'feetUnchanged': before['visual']['locomotion']['legs'] == after['visual']['locomotion']['legs'],
+                       'weaponUnchanged': before['weapon'] == after['weapon']}
+    check('Native pause advances no simulation tick, body, foot contact or held weapon',
+          before['paused'] and after['paused'] and before['time'] == after['time']
+          and all(report['pause'][key] for key in ['collisionUnchanged', 'locomotionUnchanged', 'feetUnchanged', 'weaponUnchanged']))
+    capture(page, 'paused-native.png')
+    page.keyboard.press('KeyP')
+    page.wait_for_function('()=>!__ATF_GAME__.paused')
 
 
 def turn_case(page, target):
@@ -297,7 +388,7 @@ with sync_playwright() as pw:
     page.on('response', lambda q: report['httpErrors'].append({'url': q.url, 'status': q.status}) if q.status >= 400 else None)
     page.on('dialog', lambda d: d.accept() if d.type == 'confirm' and 'Remplacer le projet ouvert' in d.message else d.dismiss())
     try:
-        check('The served build has the exact declared source identity',
+        check('The served source pipeline has the declared Git baseline' if args.source_tree else 'The served build has the exact declared source identity',
               not args.expect_source or report['identityBefore']['sourceCommit'] == args.expect_source)
         page.goto(args.base, wait_until='domcontentloaded')
         page.locator('#title-start').click(timeout=45000)
@@ -317,6 +408,9 @@ with sync_playwright() as pw:
         page.locator('#editor-play').click()
         page.wait_for_function('()=>__ATF_GAME__?.running&&__ATF_GAME__.player?.grounded&&__ATF_GAME__.player.playerAppearanceVisualV126?.drawn', timeout=90000)
         capture(page, 'idle-before-motion.png')
+        if args.source_tree:
+            report['sourceArtBefore'] = observed_art_identity(page)
+            check('Source mode uses decoded native player/allied art with exact local and served bytes', bool(report['sourceArtBefore']))
         cycle(page, 1)
         page.wait_for_function('()=>!__ATF_GAME__.player.playerLocomotionStateV129?.stopRecoveryV165')
         capture(page, 'idle-after-right.png')
@@ -347,6 +441,7 @@ with sync_playwright() as pw:
         check('Eight native aim directions keep the operator on its actual floor', all(
             x['state']['player']['grounded'] and abs(x['state']['player']['vx']) < 1
             for x in report['captures'] if x['file'].startswith('aim-')))
+        pause_case(page)
         allies = report.get('alliedObservations', {})
         check('The three original native companions are observed without inserting or cloning an actor', len(allies) == 3)
         references = [value for item in allies.values() for value in item['standingReferences']]
@@ -360,6 +455,9 @@ with sync_playwright() as pw:
                   all(item['movingSamples'] >= 5 and len(item['walkingFrames']) >= 3
                       and item['eligibleMovingWithWrongClip'] == 0 for item in allies.values()))
         check('No browser or asset request error was observed', not report['pageErrors'] and not report['httpErrors'] and not report['requestFailures'])
+        if args.source_tree:
+            report['sourceArtAfter'] = observed_art_identity(page)
+            check('The native source art is unchanged through the full observation', report['sourceArtBefore'] == report['sourceArtAfter'])
         report['status'] = 'passed'
     except Exception as error:
         report['status'] = 'failed'

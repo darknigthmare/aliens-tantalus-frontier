@@ -12,6 +12,8 @@
     locker: ['STOCK', 0, -98, 9, '#c3c4a2'],
     cupboard: ['STOCK', 0, -98, 9, '#c3c4a2'],
     fridge: ['STOCK', 0, -98, 9, '#c3c4a2'],
+    crate: ['W-Y', 0, -37, 10, '#2d3e39'],
+    fuel: ['FUEL', 0, -37, 10, '#2d3e39'],
     'warning-board': ['!', 0, -115, 17, '#daca8c']
   });
   P.person = function (body, id, player, multiplier) {
@@ -24,14 +26,19 @@
     const key = (body.appearance ? 'resident:' : player ? 'player:' : 'person:') + identity;
     const moving = sprites && sprites.moving(this, key, body);
     if (!sprites || !identity || moving || body.aim || body.hurt > 0 || body.hp <= 0
-      || body.reload > 0 || body.crouch && body.stowed
+      || body.reload > 0
       || state && state.passages && state.passages.transit
+      // This crouch keeps both overall straps from the early-colony reference.
+      // The late collapse has a different native wardrobe state.
+      || identity === 'newt' && body.crouch && state && state.phase >= 3
       || player && state && state.status === 'dead'
       || player && sim && sim.cooldown > 0) return originalPerson.call(this, body, id, player, multiplier);
     const armed = !body.appearance && (id === 'brackett' || id === 'paris');
     const weapon = armed && !body.stowed ? player && state
       ? root.ROP_ARMORY.active(state) : 'pulse' : 'none';
-    const pose = body.stowed ? 'stowed' : body.crouch ? 'crouch' : 'idle';
+    // Crouching is a real body state, including when a Marine has put away
+    // their weapon. A standing stowed PNG cannot represent that lower pose.
+    const pose = body.crouch ? 'crouch' : body.stowed ? 'stowed' : 'idle';
     const facing = body.facing || 1;
     let entry = sprites.select({ category: 'person', targetId: identity,
       pose, weapon, state: 'normal', facing });
@@ -135,6 +142,24 @@
         this.ctx.save();
         try { this.text(text, position.x + x * scale, position.y + y * scale, size * scale, color, 'center'); }
         finally { this.ctx.restore(); }
+      }
+      if (drawn && ['bed', 'tank', 'beacon'].includes(prop.kind)) {
+        // Keep the exact native state surfaces above the illustrated body.
+        // In particular a collapse changes the blanket and beacon signal;
+        // baking either colour into a static PNG would lose that information.
+        this.ctx.save();
+        try {
+          this.ctx.translate(position.x, position.y); this.ctx.scale(scale, scale);
+          if (prop.kind === 'bed')
+            this.rect(-73, -28, 100, 19, state.phase < 2 ? '#566d69' : '#524b3e');
+          else if (prop.kind === 'tank') {
+            this.rect(-13, -112, 26, 31, '#082e33', '#a7b39c');
+            this.rect(-8, -108, 16, 18, '#649e8c');
+          } else {
+            this.glow(0, -136, 70, state.phase < 2 ? '#d8bd6d20' : '#e0814922');
+            this.rect(-14, -138, 28, 10, state.phase < 2 ? '#e4d29e' : '#d79666');
+          }
+        } finally { this.ctx.restore(); }
       }
       return drawn;
     }

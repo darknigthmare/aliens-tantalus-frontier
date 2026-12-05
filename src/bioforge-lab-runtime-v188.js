@@ -9,8 +9,8 @@
 //  - read-only laboratory interactions (cold storage, terminal, analysis,
 //    incinerator) and in-world prompts;
 //  - the lab presentation (bioforge-lab-render-v188.js).
-// Neither walk writes the save: the periodic physical checkpoint is suppressed
-// while no session is fighting. Session rules, ids and saves are unchanged.
+// The standby walk does not write a save. The post-purge exit checkpoints its
+// physical position and decontamination through the existing V81 save envelope.
 import {
   BIOFORGE_ENTRY_MIST_SECONDS_V188, createBioforgeExitDeconV188, stepBioforgeExitDeconV188, isInsideBioforgeExitBoothV188,
   resolveBioforgeLabInteractionV188, getBioforgeTankDisplayV188, getBioforgeAdmissionBoardV188, getBioforgeLabZoneV188,
@@ -21,6 +21,7 @@ import {
   createBioforgeLabVfxV188, drawBioforgeLabBackV188, drawBioforgeLabPartitionsV188, drawBioforgeLabFrontV188,
   drawBioforgeLabCaptionV188, stepBioforgeLabAmbienceV188, BIOFORGE_LAB_FOREGROUND_ALPHA_V188
 } from './bioforge-lab-render-v188.js';
+import { restoreBioforgePlayerPhysicalV87 } from './bioforge-physical-state-v87.js';
 
 export const BIOFORGE_AMBULATORY_KEYS_V188 = Object.freeze(['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'KeyE']);
 export const BIOFORGE_PURGE_ANIMATION_SECONDS_V188 = 1.6;
@@ -47,6 +48,7 @@ export function withBioforgeContainmentLabV188(Base) {
       this.bioforgeLabCaptionV188 = null;
       this.bioforgePurgeAnimationV188 = 0;
       this.bioforgeEgressDoneV188 = false;
+      this.bioforgeEgressCheckpointClockV188 = 0;
       this.bioforgeLabDisplayCacheV188 = { key: null, tanks: [], board: [] };
       // The V51 keydown handler ignores keys while the engine is stopped. This
       // second listener only starts a lab walk; every later key goes through it.
@@ -82,8 +84,6 @@ export function withBioforgeContainmentLabV188(Base) {
       this.paused = false;
       this.bioforgeSnapshotClockV87 = 0;
       if (mode === 'egress') {
-        this.bioforgeExitDeconV188 = createBioforgeExitDeconV188();
-        this.bioforgePurgeAnimationV188 = 0;
         this.syncBioforgePhaseV80();
       }
       this.preparePlayerWeaponAssetsV125?.();
@@ -114,8 +114,79 @@ export function withBioforgeContainmentLabV188(Base) {
       this.endBioforgeAmbulatoryV188();
       this.bioforgeEgressDoneV188 = false;
       this.bioforgeExitDeconV188 = createBioforgeExitDeconV188();
+      this.bioforgeEgressCheckpointClockV188 = 0;
       this.bioforgeLabCaptionV188 = null;
-      return super.prepare(rawState, options);
+      const result = super.prepare(rawState, options);
+      if (this.bioforgeRootV80.activeSession?.phase === 'return') {
+        // prepare() is the application's real return-phase consumer. It must not
+        // call start(), which explicitly launches another terminal session.
+        this.bioforgeDurableStateV87 = structuredClone(this.bioforgeRootV80);
+        this.restoreBioforgeEgressV188();
+        this.preparePlayerWeaponAssetsV125?.();
+        this.draw();
+      }
+      return Object.freeze({ ...result, ...this.getBioforgeSnapshotV80() });
+    }
+
+    captureBioforgeRuntimeStateV81() {
+      const state = super.captureBioforgeRuntimeStateV81();
+      const session = this.bioforgeRootV80?.activeSession;
+      const cell = this.doors?.find(door => door.id === 'arena-containment');
+      if (state && session?.phase === 'return' && cell && this.player?.alive && this.player.x >= cell.x + cell.w) {
+        state.egressV188 = { schema: 188, sessionId: session.id, done: this.bioforgeEgressDoneV188 === true,
+          purgeAnimation: Math.min(BIOFORGE_PURGE_ANIMATION_SECONDS_V188, Math.max(0, this.bioforgePurgeAnimationV188 || 0)),
+          decon: { ...this.bioforgeExitDeconV188 } };
+      }
+      return state;
+    }
+
+    restoreBioforgeEgressV188() {
+      const root = this.bioforgeRootV80, saved = root?.runtimeV81;
+      if (root?.activeSession?.phase !== 'return') return false;
+      this.bioforgeExitDeconV188 = createBioforgeExitDeconV188();
+      this.bioforgeEgressDoneV188 = false;
+      this.bioforgePurgeAnimationV188 = 0;
+      const physical = saved?.physicalV87;
+      if (saved?.physicalInvalidV87 || !physical || physical.enemies.length
+        || !restoreBioforgePlayerPhysicalV87(this.player, physical.player)) return false;
+      this.inventory = { salvage: 0, securityKeys: 0, ...physical.inventory };
+      this.bioforgePhaseClockV80 = saved.phaseClock;
+      this.bioforgeTransferStageV80 = saved.transferStage;
+      const egress = saved.egressV188;
+      if (egress) {
+        this.bioforgeExitDeconV188 = { ...egress.decon };
+        this.bioforgeEgressDoneV188 = egress.done;
+        this.bioforgePurgeAnimationV188 = egress.purgeAnimation;
+        // An interrupted save cannot retain an active cycle outside the booth.
+        if (this.bioforgeExitDeconV188.active && !isInsideBioforgeExitBoothV188(this.bioforgeLevelV80, this.player)) {
+          this.bioforgeExitDeconV188.active = false;
+          this.bioforgeExitDeconV188.clock = 0;
+          this.bioforgeExitDeconV188.interrupted += 1;
+        }
+      }
+      const exit = this.doors?.find(door => door.id === 'hub-return');
+      if (!this.bioforgeExitDeconV188.complete && exit) this.player.x = Math.min(this.player.x, exit.x - this.player.w);
+      this.player.jumpBuffer = 0;
+      this.clearGameplayInput?.();
+      this.camera.x = Math.max(0, Math.min(this.bioforgeLevelV80.world.width - VIEW_W, this.player.x - 430));
+      this.syncBioforgePhaseV80();
+      this.updateBioforgeDoorVisualsV80(1, true);
+      return true;
+    }
+
+    persistBioforgeV80(event = null) {
+      const state = super.persistBioforgeV80(event);
+      if (this.bioforgeLastErrorV80 === 'persistence-failed' && this.bioforgeRootV80?.activeSession?.phase === 'return') {
+        this.restoreBioforgeEgressV188();
+      }
+      return state;
+    }
+
+    checkpointBioforgeEgressV188(type = 'bioforge-egress-checkpoint') {
+      if (this.bioforgeLastErrorV80 === 'persistence-failed') return false;
+      this.bioforgeEgressCheckpointClockV188 = 0;
+      this.persistBioforgeV80({ type });
+      return this.bioforgeLastErrorV80 !== 'persistence-failed';
     }
 
     start(options = {}) {
@@ -137,21 +208,28 @@ export function withBioforgeContainmentLabV188(Base) {
     }
 
     stop(options = {}) {
+      const egress = this.bioforgeAmbulatoryV188 === 'egress';
+      if (egress) this.checkpointBioforgeEgressV188('bioforge-egress-suspended');
       this.bioforgeAmbulatoryArmedV188 = false;
       this.bioforgeAmbulatoryV188 = null;
-      return super.stop(options);
+      const result = super.stop(options);
+      return this.bioforgeLastErrorV80 === 'persistence-failed' ? false : result;
     }
 
     purgeBioforgeV80(reason = 'manual-purge') {
       this.bioforgeAmbulatoryV188 = null;
       this.bioforgeEgressDoneV188 = false;
       this.bioforgePurgeAnimationV188 = 0;
+      this.bioforgeExitDeconV188 = createBioforgeExitDeconV188();
+      this.bioforgeEgressCheckpointClockV188 = 0;
       return super.purgeBioforgeV80(reason);
     }
 
     syncBioforgePhaseV80() {
       const phase = super.syncBioforgePhaseV80();
-      if (this.bioforgeAmbulatoryV188 === 'egress' && !this.bioforgeExitDeconV188?.complete) {
+      const cell = this.doors?.find(door => door.id === 'arena-containment');
+      if (this.bioforgeRootV80?.activeSession?.phase === 'return' && cell && this.player?.x >= cell.x + cell.w
+        && !this.bioforgeExitDeconV188?.complete) {
         const door = this.doors?.find(entry => entry.id === 'hub-return');
         if (door) {
           if (door.open) door.visualDirection = 'closing';
@@ -162,7 +240,7 @@ export function withBioforgeContainmentLabV188(Base) {
     }
 
     update(delta) {
-      // No periodic physical checkpoint while walking outside a fight.
+      // Standby is unsaved; return checkpoints run after the decon tick below.
       if (this.bioforgeAmbulatoryV188) this.bioforgeSnapshotClockV87 = 0;
       super.update(delta);
       if (!this.running || this.paused || this.enemyAtlasLoadingPausedV65) return;
@@ -182,6 +260,9 @@ export function withBioforgeContainmentLabV188(Base) {
       const decon = this.bioforgeExitDeconV188;
       const wasComplete = decon.complete, wasActive = decon.active;
       stepBioforgeExitDeconV188(decon, { dt, inside: isInsideBioforgeExitBoothV188(this.bioforgeLevelV80, this.player) });
+      this.bioforgeEgressCheckpointClockV188 += dt;
+      if ((wasActive !== decon.active || wasComplete !== decon.complete || this.bioforgeEgressCheckpointClockV188 >= .5)
+        && !this.checkpointBioforgeEgressV188()) return;
       if (wasActive && !decon.active && !decon.complete) {
         this.setBioforgeLabCaptionV188('DÉCONTAMINATION INTERROMPUE · RESTEZ DANS LA CABINE');
         this.emitBioforgeV80({ type: 'bioforge-exit-decon-interrupted' });
@@ -194,6 +275,7 @@ export function withBioforgeContainmentLabV188(Base) {
       const exit = this.doors.find(door => door.id === 'hub-return');
       if (decon.complete && exit?.open && this.player.x + this.player.w >= exit.x + exit.w - 4) {
         this.bioforgeEgressDoneV188 = true;
+        if (!this.checkpointBioforgeEgressV188('bioforge-egress-completed')) return;
         this.endBioforgeAmbulatoryV188();
         this.emitBioforgeV80({ type: 'bioforge-egress-complete', sessionId: this.bioforgeRootV80.activeSession?.id || null });
       }
@@ -241,7 +323,11 @@ export function withBioforgeContainmentLabV188(Base) {
       let report = null;
       if (target.kind === 'cold-storage') report = buildBioforgeColdStorageReportV188(root, this.bioforgeCarePolicyV188 || null);
       else if (target.kind === 'analysis') report = buildBioforgeAnalysisReportV188(root);
-      else if (target.kind === 'incinerator') report = buildBioforgeIncineratorReportV188(this.bioforgeLastPurgeV80);
+      else if (target.kind === 'incinerator') {
+        const session = root?.activeSession;
+        const confirmed = session?.phase === 'return' && session.purge?.completedAt != null;
+        report = buildBioforgeIncineratorReportV188(this.bioforgeLastPurgeV80 || (confirmed ? { completed: true } : null));
+      }
       else if (target.kind === 'terminal') {
         this.setBioforgeLabCaptionV188('TERMINAL DE CONTRÔLE · COMPOSITION ET LANCEMENT');
         this.emitBioforgeV80({ type: 'bioforge-terminal-requested' });
@@ -252,6 +338,7 @@ export function withBioforgeContainmentLabV188(Base) {
         else if (!isInsideBioforgeExitBoothV188(this.bioforgeLevelV80, this.player)) this.setBioforgeLabCaptionV188('ENTREZ DANS LA CABINE DE DÉCONTAMINATION');
         else if (!decon.active) {
           decon.active = true; decon.clock = 0;
+          if (!this.checkpointBioforgeEgressV188('bioforge-exit-decon-started')) return false;
           this.setBioforgeLabCaptionV188('DÉCONTAMINATION EN COURS · RESTEZ DANS LA CABINE');
           this.emitBioforgeV80({ type: 'bioforge-exit-decon-started', seconds: BIOFORGE_EXIT_DECON_SECONDS_V188 });
         }

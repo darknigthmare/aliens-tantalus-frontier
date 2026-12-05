@@ -1,3 +1,10 @@
+import { PLAYER_COSTUME_OUTFITS_V186 } from './player-costume-parts-v186.js';
+import { PLAYER_COSTUME_OUTFITS_V185 } from './player-costume-parts-v185.js';
+import { PLAYER_COSTUME_OUTFITS_V184 } from './player-costume-parts-v184.js';
+import { PLAYER_COSTUME_OUTFITS_V183 } from './player-costume-parts-v183.js';
+import { PLAYER_COSTUME_OUTFITS_V182 } from './player-costume-parts-v182.js';
+import { PLAYER_COSTUME_OUTFITS_V181 } from './player-costume-parts-v181.js';
+import { PLAYER_COSTUME_OUTFITS_V180 } from './player-costume-parts-v180.js';
 const freeze = value => {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
     Object.values(value).forEach(freeze); Object.freeze(value);
@@ -69,7 +76,7 @@ export const PLAYER_COSTUME_LINKED_OUTFITS_V165 = freeze([
 export const PLAYER_COSTUME_EQUIPPABLE_OUTFITS_V165 = freeze([
   ...PLAYER_COSTUME_OUTFITS_V165, ...PLAYER_COSTUME_LINKED_OUTFITS_V165
 ]);
-const byCostume = new Map(PLAYER_COSTUME_EQUIPPABLE_OUTFITS_V165.map(entry => [entry.costumeId, entry]));
+const byCostume = new Map([...PLAYER_COSTUME_EQUIPPABLE_OUTFITS_V165, ...PLAYER_COSTUME_OUTFITS_V180, ...PLAYER_COSTUME_OUTFITS_V181, ...PLAYER_COSTUME_OUTFITS_V182, ...PLAYER_COSTUME_OUTFITS_V183, ...PLAYER_COSTUME_OUTFITS_V184, ...PLAYER_COSTUME_OUTFITS_V185, ...PLAYER_COSTUME_OUTFITS_V186].map(entry => [entry.costumeId, entry]));
 export const getCostumeOutfitV165 = costumeId => byCostume.get(costumeId) || null;
 
 const labels = { torso: 'Haut', arms: 'Manches et gants', legs: 'Pantalon et bottes', helmet: 'Casque creux' };

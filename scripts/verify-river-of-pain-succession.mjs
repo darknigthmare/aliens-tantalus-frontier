@@ -54,8 +54,8 @@ test('the V187 module keeps its no-self-receipt invariant and imports only the t
   const terminalPath = 'scripts/audit-native-qa-resources-v187.mjs';
   // After the merge into the Tantalus line this module also relays to the two
   // reviewed successor chains (Tantalus V188, Xeno Trials completion V186); it
-  // imports no other audit and never admits its own bytes.
+  // also relays the exact combined bible successor, and never admits its own bytes.
   assert.deepEqual([...read(terminalPath).toString().matchAll(/from\s+['\"]([^'\"]*audit-[^'\"]*)['\"]/g)].map(m => m[1]).sort(),
-    ['./audit-tantalus-priorities-v188.mjs', './audit-xeno-trials-completion-v186.mjs']);
+    ['./audit-dlc-avp-2004-20261125.mjs', './audit-tantalus-priorities-v188.mjs', './audit-xeno-trials-completion-v186.mjs']);
   assert.ok(!Object.hasOwn(RIVER_OF_PAIN_SUCCESSORS_20261125, terminalPath));
 });

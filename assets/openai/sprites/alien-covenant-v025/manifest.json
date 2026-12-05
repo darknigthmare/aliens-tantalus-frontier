@@ -1,0 +1,1198 @@
+{
+  "schemaVersion": 1,
+  "version": "0.25.0",
+  "release": "0.25.0",
+  "title": "Walter injured — two independent directional walk cycles, one existing profile",
+  "exact": false,
+  "verified1to1": false,
+  "nativeConsumers": [
+    {
+      "id": "walter-nave",
+      "room": "nave",
+      "role": "walter",
+      "profile": "walter-injured",
+      "speed": 26,
+      "route": [
+        {
+          "x": 1920,
+          "z": 0.12
+        },
+        {
+          "x": 2050,
+          "z": 0.12
+        }
+      ],
+      "untilVisited": null
+    },
+    {
+      "id": "synthetic-return",
+      "room": "returncryo",
+      "role": "walter",
+      "profile": "walter-injured",
+      "speed": 26,
+      "route": [
+        {
+          "x": 1630,
+          "z": 0.5
+        },
+        {
+          "x": 1710,
+          "z": 0.5
+        }
+      ],
+      "untilVisited": null
+    }
+  ],
+  "sourceReferences": [
+    {
+      "path": "assets/openai/sprites/alien-covenant-v011/walter-injured.png",
+      "sha256": "b8e247a76d09613f8dcedc18f312e33546e1c8ab607aaf921515b34d15e39395",
+      "scope": "Established generated game identity and non-graphic closed LEFT wrist cap; not a primary film reference."
+    },
+    {
+      "url": "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01A.jpg",
+      "source": "https://www.artofvfx.com/alien-covenant-anthony-smith-vfx-supervisor-rising-sun-pictures/",
+      "bytes": 36835,
+      "sha256": "7bdd8373165a8f5b605377279a1b8323f001579158038e68ffbc9c9a756ec674",
+      "file": "rsp-walter-01A.jpg",
+      "credit": "Rising Sun Pictures VFX plate, published with supervisor Anthony Smith interview",
+      "visuallyInspected": true,
+      "generationInput": false,
+      "referenceScope": "Same photographed view before/after VFX, not two independent views. Actor LEFT wrist hand removal is established. Finished 01A used only for lateral proof; the original 01B plate and existing closed-cap game design guide the non-graphic adaptation."
+    },
+    {
+      "url": "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+      "source": "https://www.artofvfx.com/alien-covenant-anthony-smith-vfx-supervisor-rising-sun-pictures/",
+      "bytes": 31640,
+      "sha256": "5d620f9cf6152615ec5db38179f73bb28f11c6d27d8e705e040425342f34e54c",
+      "file": "rsp-walter-01B.jpg",
+      "credit": "Rising Sun Pictures VFX plate, published with supervisor Anthony Smith interview",
+      "visuallyInspected": true,
+      "generationInput": true,
+      "referenceScope": "Same photographed view before/after VFX, not two independent views. Actor LEFT wrist hand removal is established. Finished 01A used only for lateral proof; the original 01B plate and existing closed-cap game design guide the non-graphic adaptation."
+    },
+    {
+      "file": "crew-ramp-gq.jpg",
+      "url": "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg",
+      "source": "https://www.gq.com/story/alien-franchise-has-a-badass-new-look",
+      "credit": "Mark Rogers / 20th Century Fox production still, published in GQ interview with costume designer Craig Green",
+      "bytes": 224465,
+      "sha256": "22e94a00732f1b0b7b47ccb970f72f80a739fa2c37272a0c83d06c0251c49d25",
+      "retrieved": true,
+      "visuallyInspected": true,
+      "generationInput": true,
+      "referenceScope": "Original Mark Rogers/Fox production still republished with costume interview. Walter front centre in pale cap; field costume/trousers/boots visible. No complete post-hand-loss walk or reverse turn is established."
+    }
+  ],
+  "cycles": [
+    {
+      "id": "walter-injured-right-walk",
+      "kind": "human",
+      "key": "walter-injured-right",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "walter-injured-right-walk-01",
+        "walter-injured-right-walk-02",
+        "walter-injured-right-walk-03",
+        "walter-injured-right-walk-04",
+        "walter-injured-right-walk-05",
+        "walter-injured-right-walk-06",
+        "walter-injured-right-walk-07",
+        "walter-injured-right-walk-08"
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk",
+      "kind": "human",
+      "key": "walter-injured-left",
+      "state": "walk",
+      "consumer": "npc",
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "angularFrequency": 2.1,
+      "frames": [
+        "walter-injured-left-walk-01",
+        "walter-injured-left-walk-02",
+        "walter-injured-left-walk-03",
+        "walter-injured-left-walk-04",
+        "walter-injured-left-walk-05",
+        "walter-injured-left-walk-06",
+        "walter-injured-left-walk-07",
+        "walter-injured-left-walk-08"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "walter-injured-right-walk-01",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-01.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-right",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "right-contact",
+      "anatomicalPhase": 1,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1963803,
+      "sha256": "3b61fbbe47bb6c5e2e2556d40c724cd13266c0a88b801ca05ef8966e23afd3a0",
+      "gitBlobSha": "44d459f2afb119e548fead3dcd65393486de2cc6",
+      "alphaBounds": [
+        165,
+        15,
+        846,
+        1519
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        494.5,
+        1519
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 120.79526003949967,
+      "sourceFacing": 1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the established generated walter-injured game idle: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nRIGHT-FACING three-quarter FRONT-SIDE view: face and travel point screen RIGHT, chest slightly toward camera. Anatomical RIGHT arm is nearer camera (intact glove), anatomical LEFT wrist-cap farther side.\nPHASE01 — anatomical RIGHT LEG contact: RIGHT leg reaches FORWARD in walking direction, knee nearly extended, heel contacts floor with toes gently lifted; LEFT leg is BACK with heel raised/toe support. Left arm swings slightly forward, right arm slightly back.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v011/walter-injured.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1078771,
+        "edgeAlphaMax": 1,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-02",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-02.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-right",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "right-down",
+      "anatomicalPhase": 2,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1880867,
+      "sha256": "c53f7720d7e9d24819c0b04fcfd7af4f159cd4ec36affb29a1f907899c7ab833",
+      "gitBlobSha": "edc04ca0f3f498c21405ce5feba8826245c91860",
+      "alphaBounds": [
+        122,
+        14,
+        871,
+        1510
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        504.0,
+        1510
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 120.15273206056617,
+      "sourceFacing": 1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the established generated direction-specific Walter walking reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nAdvance the attached RIGHT-FACING right-leg contact into the DOWN pose, preserving anatomical RIGHT intact glove near camera and LEFT wrist-cap farther side. Keep gentle opposing arm swing, not ipsilateral.\nPHASE02 — RIGHT support DOWN: RIGHT forward foot planted flat, right knee flexes under body weight, pelvis subtly LOWERS. LEFT rear knee bends and its foot leaves floor.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-01.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1100837,
+        "edgeAlphaMax": 1,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-03",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-03.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-right",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "right-passing",
+      "anatomicalPhase": 3,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1811804,
+      "sha256": "c621d191a7501d457bc77f386e3e089d5f34a1248173dabd585eabab195a0ae3",
+      "gitBlobSha": "a93a9f70a13a7f4535900687f2f7183f6fa5dbdf",
+      "alphaBounds": [
+        224,
+        14,
+        850,
+        1524
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        508.0,
+        1524
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 121.2771560236998,
+      "sourceFacing": 1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the established generated direction-specific Walter walking reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nKEEP RIGHT-FACING view and exact side of LEFT wrist cap; keep RIGHT leg as near support. The LEFT swing knee bends sharply underneath pelvis; do not extend a straight foot forward.\nPHASE03 — RIGHT support PASSING: RIGHT leg vertical directly beneath pelvis, planted shoe. LEFT swing knee distinctly bent, foot airborne passing UNDER/just behind pelvis beside the supporting calf; never a straight forward kick.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-02.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1093313,
+        "edgeAlphaMax": 1,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-04",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-04.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-right",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "right-up",
+      "anatomicalPhase": 4,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1910638,
+      "sha256": "e9cd8f184d0a71638a05701d17dce9683a823f2d61a3d6c309fc2074037d6f0f",
+      "gitBlobSha": "f76c6d3500ef3d31b4144b04e7130e6220fde143",
+      "alphaBounds": [
+        144,
+        8,
+        946,
+        1515
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        501.0,
+        1515
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 121.03620803159974,
+      "sourceFacing": 1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the independently reviewed direction-specific Walter contact reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nKEEP the RIGHT-FACING view: anatomical RIGHT side is nearer camera, LEFT wrist-cap farther side.\nRIGHT leg is the vertical SUPPORT, with its heel raised and toe touching ground. LEFT leg is the bent-knee FORWARD SWING, its boot airborne toward screen RIGHT. For arm opposition, intact RIGHT glove swings FORWARD toward screen RIGHT; capped LEFT arm swings BACK toward screen LEFT.\nPHASE04 — RIGHT support UP: RIGHT supporting heel clearly lifted, toes alone touch floor; pelvis subtly RISES. LEFT swing thigh moves FORWARD, knee flexed and boot still airborne, leading toward left contact. Different from contact and passing, restrained height.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-01.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1110223,
+        "edgeAlphaMax": 4,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-05",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-05.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-right",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "left-contact",
+      "anatomicalPhase": 5,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1971513,
+      "sha256": "2780931c3bc1da7fbd0b1ecbc738e5472cd9fbc8be849a45d7a785e152233197",
+      "gitBlobSha": "cdf6c9c19accb1d2850733ce6360de049f97b334",
+      "alphaBounds": [
+        46,
+        12,
+        980,
+        1521
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        480.75,
+        1521
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 121.1968400263331,
+      "sourceFacing": 1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the independently reviewed direction-specific Walter contact reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nKEEP the RIGHT-FACING view: anatomical RIGHT side is nearer camera, LEFT wrist-cap farther side.\nOpposite contact to Image1: LEFT leg FORWARD toward screen RIGHT, heel just contacting; RIGHT leg BACK toward screen LEFT, on rear toe. For arm opposition, intact RIGHT glove FORWARD toward screen RIGHT, capped LEFT arm BACK toward screen LEFT. Keep BOTH the arm and leg identities; never repeat the RIGHT-leg-forward Image1 contact.\nPHASE05 — anatomical LEFT LEG contact, opposite to01: LEFT leg reaches FORWARD in walking direction, knee nearly extended, heel touches with toes lifted; RIGHT leg angles BACK with heel raised/toe support. Near/far leg identity MUST swap from01, not copy its leg shape.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-01.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1067709,
+        "edgeAlphaMax": 1,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-06",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-06.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-right",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "left-down",
+      "anatomicalPhase": 6,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1842580,
+      "sha256": "7a4b0d71ae0ddf3383b0b72b5403be9482a387e861e133b8ffeea5dc761084c4",
+      "gitBlobSha": "fd1df2e508d0e5d2dbe8a6ccb52621846e2a21b8",
+      "alphaBounds": [
+        103,
+        13,
+        849,
+        1505
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        509.0,
+        1505
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 119.83146807109941,
+      "sourceFacing": 1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the independently reviewed direction-specific Walter contact reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nKeep RIGHT-FACING view; anatomical RIGHT side is near camera with intact glove, LEFT capped wrist is farther.\nThe anatomical LEFT leg must now be the FORWARD SUPPORT toward screen RIGHT, with flat shoe and slightly bent knee. Anatomical RIGHT rear leg bends/lifts toward screen LEFT. This is the OPPOSITE support to phase02. RIGHT glove remains forward toward screen RIGHT, LEFT capped arm back toward screen LEFT.\nPHASE06 — LEFT support DOWN: LEFT forward shoe flat and left knee flexes to accept weight; RIGHT rear knee bends and foot leaves floor. Pelvis subtly lower than contact.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-01.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1107779,
+        "edgeAlphaMax": 0,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-07",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-07.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-right",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "left-passing",
+      "anatomicalPhase": 7,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1782387,
+      "sha256": "86f4597af8c48d76b1d00eeb9ca514394fef7e043654a49e53158d9510f2db71",
+      "gitBlobSha": "7230bc058722a31e938e6d0b3bf1751315ecfb86",
+      "alphaBounds": [
+        232,
+        23,
+        816,
+        1511
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        502.5,
+        1511
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 119.51020408163265,
+      "sourceFacing": 1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the independently reviewed direction-specific Walter contact reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nKeep RIGHT-FACING view; anatomical RIGHT side is near camera with intact glove, LEFT capped wrist is farther.\nThe anatomical LEFT support leg is VERTICAL under pelvis, planted shoe. Anatomical RIGHT swing knee is strongly flexed and passes close UNDER/behind pelvis with airborne boot beside supporting calf, not a forward kick. Opposite support leg to03. Both arms approach neutral midpoint; keep left wrist-cap and right glove.\nPHASE07 — LEFT support PASSING: LEFT leg vertical below pelvis with shoe planted. RIGHT swing knee sharply bent, foot airborne passing UNDER/just behind pelvis beside supporting calf, not extended straight forward. Opposite support leg to03.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-01.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1145533,
+        "edgeAlphaMax": 1,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-right-walk-08",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-08.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-right",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "left-up",
+      "anatomicalPhase": 8,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1944060,
+      "sha256": "1d634cd3d3e647cadf2b8e35f7452744a0c7a7ffae0440f922c9c162ba78ce05",
+      "gitBlobSha": "22f277b5aa1d304a198a53d55ebf934e6fb34a27",
+      "alphaBounds": [
+        83,
+        10,
+        948,
+        1492
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        474.5,
+        1492
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 119.02830809743251,
+      "sourceFacing": 1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the independently reviewed direction-specific Walter contact reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nKEEP the RIGHT-FACING view: anatomical RIGHT side is nearer camera, LEFT wrist-cap farther side.\nLEFT leg is the vertical SUPPORT with heel raised/toe on ground; RIGHT knee SWINGS FORWARD toward screen RIGHT, boot airborne. For opposition the capped LEFT arm swings FORWARD toward screen RIGHT; intact RIGHT glove swings BACK toward screen LEFT.\nPHASE08 — LEFT support UP: LEFT heel visibly raised, toe supporting, pelvis subtly rises; RIGHT swing thigh moves FORWARD with knee flexed and boot airborne, leading back to right contact01. Different from contact/passing.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-right-walk-01.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1094130,
+        "edgeAlphaMax": 1,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-01",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-01.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-left",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "right-contact",
+      "anatomicalPhase": 1,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1801334,
+      "sha256": "2f19ef90eedc11ecbdf6166d6f3eb6dcf1475491ef3211a4777a360613aaecbd",
+      "gitBlobSha": "6bcaa7e97e46cdb54a262ca970418709e1349cc4",
+      "alphaBounds": [
+        107,
+        8,
+        901,
+        1523
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        518.5,
+        1523
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 121.67873601053324,
+      "sourceFacing": -1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the established generated direction-specific Walter walking reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nCorrect ONLY arm swing in the LEFT-FACING reference: the anatomical RIGHT leg is forward toward screen LEFT, so the intact RIGHT GLOVED ARM swings BACK toward screen RIGHT, behind the hip. The anatomical LEFT closed wrist-cap arm swings FORWARD toward screen LEFT, in front of the hip. NO ipsilateral arm-and-leg swing. Keep the missing cap attached to the same anatomical left shoulder and do not mirror the body or costume. The right glove may be partially occluded behind the torso but must remain anatomically present.\nPHASE01 — anatomical RIGHT LEG contact: RIGHT leg reaches FORWARD in walking direction, knee nearly extended, heel contacts floor with toes gently lifted; LEFT leg is BACK with heel raised/toe support. Left arm swings slightly forward, right arm slightly back.",
+      "inputReferences": [
+        "work-only rejected candidate sha256:2f6f0b69d8aa43c0053ca02d66854a0858b20ff5b3379423580971ed4ff61358",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1112496,
+        "edgeAlphaMax": 2,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-02",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-02.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-left",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "right-down",
+      "anatomicalPhase": 2,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1892764,
+      "sha256": "03ffe8538131e98734bbe20976519853967ee103ea7431acc28a87de165d4189",
+      "gitBlobSha": "a55ed932a49886acf6401cae1adb93c74afeaddc",
+      "alphaBounds": [
+        127,
+        14,
+        902,
+        1511
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        493.5,
+        1511
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 120.23304805793285,
+      "sourceFacing": -1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the established generated direction-specific Walter walking reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nKEEP LEFT-FACING new view, never mirror. Anatomical LEFT capped wrist is near camera; RIGHT intact glove is far. Preserve the opposite swing from the approved contact: left cap forward toward screenLEFT, right glove back toward screenRIGHT; approach neutral as weight lowers.\nPHASE02 — RIGHT support DOWN: RIGHT forward foot planted flat, right knee flexes under body weight, pelvis subtly LOWERS. LEFT rear knee bends and its foot leaves floor.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-01.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1072324,
+        "edgeAlphaMax": 1,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-03",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-03.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-left",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "right-passing",
+      "anatomicalPhase": 3,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1766418,
+      "sha256": "7ddbdb571c3d86f371aaf2392dc6b20c82ef64a99d57e192971f3dcacf0e661b",
+      "gitBlobSha": "7b26f102a2edc29aca8f24186ee996391e2f6cc8",
+      "alphaBounds": [
+        188,
+        9,
+        745,
+        1515
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        503.25,
+        1515
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 120.95589203423305,
+      "sourceFacing": -1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the independently reviewed direction-specific Walter contact reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nKeep LEFT-FACING view; anatomical LEFT capped wrist is nearer camera, RIGHT intact glove is farther. NEVER mirror the image or exchange limbs.\nThe anatomical RIGHT support leg is now VERTICAL under the pelvis. Anatomical LEFT swing knee is clearly flexed, boot tucked close behind the support calf, not a forward kick. Both arms approach their neutral midpoint while retaining intact right glove and left wrist-cap.\nPHASE03 — RIGHT support PASSING: RIGHT leg vertical directly beneath pelvis, planted shoe. LEFT swing knee distinctly bent, foot airborne passing UNDER/just behind pelvis beside the supporting calf; never a straight forward kick.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-01.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1145269,
+        "edgeAlphaMax": 2,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-04",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-04.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-left",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "right-up",
+      "anatomicalPhase": 4,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1892864,
+      "sha256": "058bb184f566469dd8a9067286d66a07fe4fe790b93c8499b12f6fc8bef9615c",
+      "gitBlobSha": "035fc758725a961ce58cc62d4fed239106547ea0",
+      "alphaBounds": [
+        79,
+        7,
+        888,
+        1499
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        524.5,
+        1499
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 119.83146807109941,
+      "sourceFacing": -1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the independently reviewed direction-specific Walter contact reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nKEEP the LEFT-FACING view: anatomical LEFT capped arm is nearer camera, RIGHT intact glove farther side. No image mirroring; preserve costume sidedness.\nRIGHT leg is the vertical SUPPORT, with its heel raised and toe touching ground. LEFT leg is the bent-knee FORWARD SWING, its boot airborne toward screen LEFT. For arm opposition, intact RIGHT glove swings FORWARD toward screen LEFT; capped LEFT arm swings BACK toward screen RIGHT.\nPHASE04 — RIGHT support UP: RIGHT supporting heel clearly lifted, toes alone touch floor; pelvis subtly RISES. LEFT swing thigh moves FORWARD, knee flexed and boot still airborne, leading toward left contact. Different from contact and passing, restrained height.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-01.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1080548,
+        "edgeAlphaMax": 3,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-05",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-05.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-left",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "left-contact",
+      "anatomicalPhase": 5,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1921556,
+      "sha256": "5b2fdd0072f2e8df9e8356dc7ff7b03f22d5f90f9e9951151d412a0852016dc1",
+      "gitBlobSha": "95b1ee8b30bf761a72929b8fb2f61a05851013e3",
+      "alphaBounds": [
+        80,
+        8,
+        936,
+        1527
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        509.0,
+        1527
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 122.0,
+      "sourceFacing": -1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the independently reviewed direction-specific Walter contact reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nKEEP the LEFT-FACING view: anatomical LEFT capped arm is nearer camera, RIGHT intact glove farther side. No image mirroring; preserve costume sidedness.\nOpposite contact to Image1: LEFT leg FORWARD toward screen LEFT, heel just contacting; RIGHT leg BACK toward screen RIGHT, on rear toe. For arm opposition, intact RIGHT glove FORWARD toward screen LEFT, capped LEFT arm BACK toward screen RIGHT. Keep BOTH the arm and leg identities; never repeat the RIGHT-leg-forward Image1 contact.\nPHASE05 — anatomical LEFT LEG contact, opposite to01: LEFT leg reaches FORWARD in walking direction, knee nearly extended, heel touches with toes lifted; RIGHT leg angles BACK with heel raised/toe support. Near/far leg identity MUST swap from01, not copy its leg shape.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-01.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1070916,
+        "edgeAlphaMax": 2,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-06",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-06.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-left",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "left-down",
+      "anatomicalPhase": 6,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1915438,
+      "sha256": "f947bd117c5ca502f610429f2163eeda587aad4315117172c91341459e70bd2c",
+      "gitBlobSha": "bfa3eeba9f6e5226e2f88494d10714897999ca20",
+      "alphaBounds": [
+        127,
+        10,
+        916,
+        1515
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        491.75,
+        1515
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 120.87557603686636,
+      "sourceFacing": -1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the independently reviewed direction-specific Walter contact reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nKeep LEFT-FACING view; anatomical LEFT capped wrist is nearer camera, RIGHT intact glove is farther. NEVER mirror the image or exchange limbs.\nThe anatomical LEFT leg must now be the FORWARD SUPPORT toward screen LEFT, with flat shoe and slightly bent knee. Anatomical RIGHT rear leg bends/lifts toward screen RIGHT. This is the OPPOSITE support to phase02. RIGHT glove remains forward toward screen LEFT, LEFT capped arm back toward screen RIGHT.\nPHASE06 — LEFT support DOWN: LEFT forward shoe flat and left knee flexes to accept weight; RIGHT rear knee bends and foot leaves floor. Pelvis subtly lower than contact.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-01.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1071012,
+        "edgeAlphaMax": 1,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-07",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-07.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-left",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "left-passing",
+      "anatomicalPhase": 7,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1722088,
+      "sha256": "0205c9240c9da87b1b46e6d6735233b0991604076cbcc055b2e3f7d3b34e5441",
+      "gitBlobSha": "999f26205a69ebba44cc857108df2effa8a4bd3f",
+      "alphaBounds": [
+        182,
+        7,
+        755,
+        1523
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        506.5,
+        1523
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 121.75905200789994,
+      "sourceFacing": -1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the independently reviewed direction-specific Walter contact reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nKeep LEFT-FACING view; anatomical LEFT capped wrist is nearer camera, RIGHT intact glove is farther. NEVER mirror the image or exchange limbs.\nThe anatomical LEFT support leg is VERTICAL under pelvis, planted shoe. Anatomical RIGHT swing knee is strongly flexed and passes close UNDER/behind pelvis with airborne boot beside supporting calf, not a forward kick. Opposite support leg to03. Both arms approach neutral midpoint; keep left wrist-cap and right glove.\nPHASE07 — LEFT support PASSING: LEFT leg vertical below pelvis with shoe planted. RIGHT swing knee sharply bent, foot airborne passing UNDER/just behind pelvis beside supporting calf, not extended straight forward. Opposite support leg to03.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-01.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1145169,
+        "edgeAlphaMax": 4,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    },
+    {
+      "id": "walter-injured-left-walk-08",
+      "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-08.png",
+      "kind": "human",
+      "category": "character-animation",
+      "rendererKey": "walter-injured-left",
+      "profile": "walter-injured",
+      "state": "walk",
+      "phaseName": "left-up",
+      "anatomicalPhase": 8,
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1863068,
+      "sha256": "0fa6593239640a925abd229dd70dfb1d9bb0562667ac4029299fbe7e828cc7ef",
+      "gitBlobSha": "33447bac81dc12d004cf4420485778de36120fb0",
+      "alphaBounds": [
+        91,
+        9,
+        859,
+        1528
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        502.5,
+        1528
+      ],
+      "anchorMeasurement": {
+        "horizontal": "Median centre of widest contiguous alpha>=32 interval per row in 52–55 percent of visible height.",
+        "vertical": "Bottom measured alpha>=32 bound; native floor projection."
+      },
+      "logicalHeight": 122.0,
+      "sourceFacing": -1,
+      "rooms": [
+        "nave",
+        "returncryo"
+      ],
+      "actors": [
+        "walter-nave",
+        "synthetic-return"
+      ],
+      "runtimeAdmission": "npc-cycle-frame",
+      "generationTool": "image_gen.imagegen",
+      "generationPrompt": "ONE full-body walking-animation game sprite of WALTER (Michael Fassbender), the adult synthetic in the Planet4 field costume from Alien: Covenant (2017). Image1 is the independently reviewed direction-specific Walter contact reference: preserve its mature clean-shaven face, slim adult proportions, OFF-WHITE neck-flap cap, weathered charcoal-brown field jacket over green collared shirt, grey diamond-quilted trousers, chest straps/radio/belt, dark rugged boots and specific left-chest Covenant patch/right-chest silver patterned strip. Image2 is an original Rising Sun Pictures VFX plate showing which anatomical wrist has no hand; image3 is the film costume production still (Walter front centre in pale cap). FIXED ANATOMY: anatomical LEFT hand absent, left forearm ends at wrist with a clean CLOSED pale synthetic cap, no fingers/glove on that side. Anatomical RIGHT hand intact, gloved and empty. Keep the existing non-graphic closed wrist-cap design from image1, no open injury, fluids, tissue, loose parts or injury event. Arms swing gently in opposition to walking legs, no held prop or weapon. A calm upright HUMAN WALK with restrained stride and distinct weight transfer, not running or marching. Photorealistic game materials and neutral soft light. Exactly ONE person, ONE phase, head to both complete soles, comfortable transparent margin, portrait1024x1536. Transparent RGBA outside the actual body and in limb gaps; opaque clothing/body, no floor, shadow, glow, haze, text, scenery or duplicate figures. Costume fine details, facial likeness and motion remain declared adaptations, not certified1:1.\nKEEP the LEFT-FACING view: anatomical LEFT capped arm is nearer camera, RIGHT intact glove farther side. No image mirroring; preserve costume sidedness.\nLEFT leg is the vertical SUPPORT with heel raised/toe on ground; RIGHT knee SWINGS FORWARD toward screen LEFT, boot airborne. For opposition the capped LEFT arm swings FORWARD toward screen LEFT; intact RIGHT glove swings BACK toward screen RIGHT.\nPHASE08 — LEFT support UP: LEFT heel visibly raised, toe supporting, pelvis subtly rises; RIGHT swing thigh moves FORWARD with knee flexed and boot airborne, leading back to right contact01. Different from contact/passing.",
+      "inputReferences": [
+        "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-01.png",
+        "https://www.artofvfx.com/wp-content/uploads/2017/06/AlienCovenant_RSP_ITW_01B.jpg",
+        "https://media.gq.com/photos/591f56c9e26e0c4044f5b6e4/master/w_1600%2Cc_limit/DF-08664.jpg"
+      ],
+      "referencePathPolicy": "Published byte-identical aliases or original source URLs; exact invocation paths retained in work receipt.",
+      "originalBytesPreserved": true,
+      "resized": false,
+      "exact": false,
+      "verified1to1": false,
+      "alphaQA": {
+        "transparentPixels": 1114848,
+        "edgeAlphaMax": 3,
+        "bodyAlphaMax": 254,
+        "pass": true
+      },
+      "limitations": [
+        "Two independently drawn directions; no pixel reflection or hand-side swap.",
+        "Film plates establish costume and absent LEFT hand, not a complete filmed gait. Face, typography, footwear detail and motion are adapted.",
+        "Low-alpha edge residuals remain in intact original bytes."
+      ]
+    }
+  ],
+  "distinctVisualCycleGroups": 1,
+  "newRealProfiles": 0,
+  "directionalCycleObjects": 2,
+  "pixelsToWorldScale": 0.08031599736668861,
+  "scalePolicy": "One fixed pixels-to-world scale across all sixteen intact originals; maximum 122 game units matches the historical injured idle. Torso-band horizontal anchor, measured alpha-bottom vertical anchor.",
+  "discardedCandidateCount": 1,
+  "discardedCandidates": [
+    {
+      "side": "left",
+      "phase": 1,
+      "sha256": "2f6f0b69d8aa43c0053ca02d66854a0858b20ff5b3379423580971ed4ff61358",
+      "reason": "Quality: left-facing initial contact appears to swing intact right arm with right leg; correct opposition before propagating the view.",
+      "inProduction": false
+    }
+  ],
+  "limitations": [
+    "Only two existing unarmed consumers; no new actor, route, chronology, injury event or retirement rule.",
+    "Anatomical LEFT hand remains absent with a closed synthetic cap, RIGHT glove remains intact. No mirror allowed.",
+    "Both direction sets must decode completely or both use native fallback.",
+    "RSP before/after plates are one photographed view. GQ and Dazed versions of the same ramp photograph are not separate views.",
+    "Lope generation stopped after a tool refusal; all thirteen candidates remain outside production and give zero runtime/cycle credit.",
+    "Historical David five poses remain incomplete and receive zero walk credit. Original refused invocation payloads were not reconstructed."
+  ]
+}

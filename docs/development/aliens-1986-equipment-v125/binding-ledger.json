@@ -1,0 +1,89 @@
+{
+  "schema": "aliens1986-equipment-binding-ledger-v125",
+  "date": "2026-12-02",
+  "generatorCalls": 0,
+  "sourcePixelEdits": false,
+  "assets": [
+    {
+      "id": "beacon",
+      "path": "assets/dlc/aliens-1986/v115/props/beacon.png",
+      "sha256": "97b9beb81815baac04ec60525cd23f72ffc6320ceb547f8a6337c89b143eef96",
+      "bytes": 1631322,
+      "width": 1024,
+      "height": 1536,
+      "bbox": [
+        299,
+        53,
+        724,
+        1508
+      ],
+      "pivot": [
+        511.5,
+        1508
+      ]
+    },
+    {
+      "id": "welder",
+      "path": "assets/dlc/aliens-1986/v115/props/welder.png",
+      "sha256": "9bc1729277f37eac774c197858361d60cc869c2ec42a2b8f2910d3567537218a",
+      "bytes": 808868,
+      "width": 1254,
+      "height": 1254,
+      "bbox": [
+        321,
+        94,
+        948,
+        1178
+      ],
+      "pivot": [
+        634.5,
+        1178
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "assetId": "welder",
+      "consumer": "admitted-player-engineering",
+      "actionKinds": [
+        "brace",
+        "cut-brace",
+        "repair-hatch"
+      ],
+      "gate": "Native V114 checkExecution, exact live Ripley player and room/session references; loaded ripley-interact-right required.",
+      "personAssetId": "ripley-interact-right",
+      "handSourcePixels": [
+        884,
+        302
+      ],
+      "gripSourcePixels": [
+        500,
+        900
+      ],
+      "nozzleSourcePixels": [
+        475,
+        335
+      ],
+      "renderHeight": 21,
+      "sourceFacing": -1,
+      "completeAnimation": false
+    },
+    {
+      "assetId": "beacon",
+      "consumer": "native-deployed-beacon-body",
+      "gate": "Exact marker object in the current native ledger and room, existing 36-second lifetime.",
+      "renderHeight": 28,
+      "expiredAlpha": 0.45,
+      "chargesModified": false,
+      "lightingModified": false,
+      "completeAnimation": false
+    }
+  ],
+  "visualInspection": [
+    "Both engineering directions and all three gestures inspected in native rendered rooms.",
+    "Welder grip and effect originate from the same source transform.",
+    "Live and expired beacon feet inspected on native floor; no second procedural body when PNG ready.",
+    "Default procedural body/effect preserved when images are blocked."
+  ],
+  "filmFidelityValidated": false
+}

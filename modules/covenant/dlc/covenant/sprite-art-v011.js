@@ -7,9 +7,23 @@
   const TABLETOP = new Set(['flute', 'notebook', 'necklace', 'teaset', 'medtray', 'surgicaltray']);
   const LIVE_PROPS = new Set(['console', 'navigationdisplay', 'crane', 'freight-cart', 'freight-rail', 'freight-dock',
     'maintenance-fan', 'stone-crown', 'hydraulic-lever', 'counterweight', 'sluice-gauge']);
+  const SEAT_OCCURRENCES_V020 = Object.freeze({
+    'bridge-detail-1': Object.freeze({ room: 'bridge', kind: 'seat', xOffset: 60 }),
+    'bridge-detail-2': Object.freeze({ room: 'bridge', kind: 'seat', xOffset: 0 }),
+    'bridge-detail-3': Object.freeze({ room: 'bridge', kind: 'seat', xOffset: 0 }),
+    'landercockpit-f10-0': Object.freeze({ room: 'landercockpit', kind: 'chair', xOffset: 0 })
+  });
   const NPC_WALK_ACTORS = Object.freeze({
     'walter-cryo': Object.freeze({ room: 'cryo', role: 'walter', profile: 'walter' }),
-    'upworth-comms': Object.freeze({ room: 'comms', role: 'upworth', profile: 'upworth' })
+    'upworth-comms': Object.freeze({ room: 'comms', role: 'upworth', profile: 'upworth' }),
+    'ricks-bridge': Object.freeze({ room: 'bridge', role: 'ricks', profile: 'ricks', untilVisited: 'infirmary' }),
+    'oram-bridge': Object.freeze({ room: 'bridge', role: 'oram', profile: 'oram', untilVisited: 'landing' }),
+    'faris-cockpit': Object.freeze({ room: 'landercockpit', role: 'faris', profile: 'faris', untilVisited: 'burning' }),
+    'karine-hold': Object.freeze({ room: 'landerhold', role: 'karine', profile: 'karine', untilVisited: 'medlander' }),
+    'tennessee-eva': Object.freeze({ room: 'sailaccess', role: 'tennessee-eva', profile: 'tennessee-eva', untilVisited: 'landing' }),
+    'weyland-opening': Object.freeze({ room: 'whiteroom', role: 'weyland', profile: 'weyland' }),
+    'walter-nave': Object.freeze({ room: 'nave', role: 'walter', profile: 'walter-injured' }),
+    'synthetic-return': Object.freeze({ room: 'returncryo', role: 'walter', profile: 'walter-injured' })
   });
   const WEAPON_BOX = {
     f90: [-9, -19, 75, 21], sl40: [-9, -19, 75, 26],
@@ -22,7 +36,9 @@
       this.spriteRegistry = root.CovenantSpritesV011;
       this.spriteDrawsV011 = { human: 0, creature: 0, weapon: 0, prop: 0, background: 0 };
       this.spriteFrameDrawsV012 = Object.create(null);
-      this.npcWalkObservationV014 = null;
+      this.npcWalkObservationV014 = null; // Read-only QA compatibility: most recently observed actor.
+      this.npcWalkObservationsV019 = new Map();
+      this.npcWalkContextV019 = null;
     }
     visual(kind, key, state = 'idle', actorId = null) {
       return this.spriteRegistry?.sprite(kind, key, state, this.engine.room.id,
@@ -30,28 +46,37 @@
     }
     observedNpcWalk(actor, profile, gun, role) {
       const E = this.engine, time = E.state.time;
-      let previous = this.npcWalkObservationV014;
+      const context = this.npcWalkContextV019;
       // The native phase is an intent set before collision handling. Only a
       // consecutive observed displacement can admit the supplied NPC cycle.
       // These observations belong to this renderer, never to an actor or save.
-      if (previous && (previous.state !== E.state || previous.room !== E.room.id
-        || !Number.isFinite(time) || time < previous.time || time - previous.time > .1)) {
-        previous = null; this.npcWalkObservationV014 = null;
+      if (context && (context.state !== E.state || context.room !== E.room.id
+        || !Number.isFinite(time) || time < context.time || time - context.time > .1)) {
+        this.npcWalkObservationsV019.clear(); this.npcWalkObservationV014 = null;
       }
+      this.npcWalkContextV019 = { state: E.state, room: E.room.id, time };
       const scope = NPC_WALK_ACTORS[actor.id];
+      let previous = this.npcWalkObservationsV019.get(actor.id);
       if (!scope || actor.room !== scope.room || E.room.id !== scope.room
         || role !== scope.role || profile.id !== scope.profile || gun || !Number.isFinite(time)
+        || scope.untilVisited && E.state.visited?.includes(scope.untilVisited)
         || !Number.isFinite(actor.x) || !Number.isFinite(actor.z) || (actor.y || 0) !== 0) {
-        if (scope) this.npcWalkObservationV014 = null;
+        this.npcWalkObservationsV019.delete(actor.id); this.npcWalkObservationV014 = null;
         return false;
       }
       const sameActor = previous?.actor === actor;
       if (sameActor && time === previous.time && actor.x === previous.x && actor.z === previous.z
-        && actor.phase === previous.phase) return previous.moving;
-      const moving = actor.phase === 'walk' && sameActor && time > previous.time
+        && actor.phase === previous.phase) {
+        // A paused frame can draw the player or another patrol first. Restore
+        // this actor's compatibility view from its unchanged keyed observation.
+        this.npcWalkObservationV014 = previous;
+        return previous.moving;
+      }
+      const moving = actor.phase === 'walk' && sameActor && time > previous.time && time - previous.time <= .1
         && Math.hypot(actor.x - previous.x, (actor.z - previous.z) * 510) > .01;
-      this.npcWalkObservationV014 = { state: E.state, room: E.room.id, actor, time,
-        x: actor.x, z: actor.z, phase: actor.phase, moving: !!moving };
+      this.npcWalkObservationsV019.set(actor.id, { actor, time,
+        x: actor.x, z: actor.z, phase: actor.phase, moving: !!moving });
+      this.npcWalkObservationV014 = this.npcWalkObservationsV019.get(actor.id);
       return !!moving;
     }
     drawPose(sprite, height, anchor = null) {
@@ -85,7 +110,11 @@
       const gun = player ? (E.state.weapon && !E.room.safePresentation ? E.currentWeapon().id : null) : profile.gun;
       const npcMoving = this.observedNpcWalk(actor, profile, gun, role);
       const state = walking ? (player && E.motion?.run ? 'run' : 'walk') : gun ? 'armed' : 'idle';
-      const sprite = !special && this.visual('human', profile.id, state, actor.id || null);
+      // These are two views of the existing profile, never new characters.
+      // Its anatomical left-hand state must never be horizontally reflected.
+      const visualKey = !player && profile.id === 'walter-injured' && state === 'walk'
+        ? profile.id + ((actor.facing || 1) === -1 ? '-left' : '-right') : profile.id;
+      const sprite = !special && this.visual('human', visualKey, state, actor.id || null);
       // Free hands in the neutral source do not imply a validated armed pose.
       if (!sprite || gun && !sprite.entry.heldGrip) return super.human(actor, role, moving);
       // Player cycles retain their native moved flag. The NPC cycle additionally
@@ -142,8 +171,22 @@
       this.c.drawImage(sprite.image, ...b.slice(0, 2), width, height, dx, dy, width * fit, height * fit);
       this.c.restore(); this.spriteDrawsV011.weapon++;
     }
+    seatPresentationV020(o) {
+      const seat = SEAT_OCCURRENCES_V020[o.id];
+      return seat && this.engine.room.id === seat.room && o.kind === seat.kind && o.solid === false
+        ? { ...o, x: o.x + seat.xOffset } : null;
+    }
     prop(o) {
       const E = this.engine;
+      const seat = this.seatPresentationV020(o);
+      if (seat) {
+        // Presentation only: one background seat clears the rear-wall door.
+        // The same anchor and contact shadow apply to PNG and native fallback.
+        o = seat;
+        const p = this.propPoint(o);
+        if (p.x >= -o.w && p.x <= this.W + o.w)
+          this.ellipse(p.x, p.y + p.s, o.w * .44 * p.s, 3 * p.s, '#020f0b90');
+      }
       if (o.renderSuppressedByExit && E.room.exits.some(e => e.id === o.renderSuppressedByExit)) return;
       if (o.renderSuppressedBy && E.room.props.some(p => p.id === o.renderSuppressedBy)) return;
       if (LIVE_PROPS.has(o.kind)

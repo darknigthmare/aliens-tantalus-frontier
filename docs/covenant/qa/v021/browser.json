@@ -1,0 +1,2961 @@
+{
+  "ok": true,
+  "sourceBefore": {
+    "dlc/covenant/index.html": "120ad251dfa7fab62837e929bf6a6ae69c790f266b28dd6da6a97617cf1336f2",
+    "dlc/covenant/sprites-v011.json": "e3e1b01c45e8ddf3c4f6fece498f7cb47bdcbdf728efecf644c176ec605b6f65",
+    "modules/covenant/dlc/covenant/sprite-art-v011.js": "db7892f6c629a17c62799b1fb6706063797e097b343c67725337e3300fb9bc2b",
+    "modules/covenant/dlc/covenant/sprite-registry-v011.js": "0ddcffc2a24434502b628119e190720e317070b89afca6270ef6a499f93e52f4",
+    "modules/covenant/dlc/covenant/core.js": "6052d2b6ce8c31308f55512126f72613133e206dc937afcfd196e2699d92fadf",
+    "modules/covenant/dlc/covenant/content.js": "bb75178f8beaa504e393251c44a2aceec851318175642082cf4b5b6d90c4e680",
+    "assets/openai/sprites/alien-covenant-v021/manifest.json": "2e5d7f9441874aa1b0484efd9a0550fa86bb2d34d3edd54032b90b5e0c7ed21e",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-01.png": "4c1e46dd8f2ad5075ec60436509ae3de166f99fb632a31ca822ba8a7b26319ea",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-02.png": "48c5da24066c2692da46ceceea5d7f83d67dbae51905fee4e039ff9b1dd0032b",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-03.png": "af6849853aa05465ed335814b481e89e6a2f47d7e1445a27830d8e1b4c4056cc",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-04.png": "854eead830e02029f963204830bdc39dba0c2d5e810dbdf3abd314780506ed6f",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-05.png": "032e259179381a4a81e8858cbc422b6d7aee6fd5dfe6b97db329a848a25ca743",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-06.png": "3dbff1fefb844cc3eab4576e52de110e0331d78f69b76320f5a6eac66ee8c7a3",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-07.png": "a6140d99af7892dc6b302da7b118353ff1875c01359c8e0b0c233c42271149a8",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-08.png": "f46b7c83872564e320cb3e136941764d4a8b1635923d13cf605e812c1cd7fd55"
+  },
+  "checks": [
+    {
+      "name": "normal: original Faris presence and route exist",
+      "ok": true
+    },
+    {
+      "name": "normal: all intended phases draw in both native travel directions",
+      "ok": true
+    },
+    {
+      "name": "normal: rendering does not write simulation state",
+      "ok": true
+    },
+    {
+      "name": "normal: all eight original Faris walk images decoded",
+      "ok": true
+    },
+    {
+      "name": "normal: every measured support touches the native floor in both directions",
+      "ok": true
+    },
+    {
+      "name": "normal: pause preserves the exact Faris phase and simulation",
+      "ok": true
+    },
+    {
+      "name": "failed-faris-phase: original Faris presence and route exist",
+      "ok": true
+    },
+    {
+      "name": "failed-faris-phase: all intended phases draw in both native travel directions",
+      "ok": true
+    },
+    {
+      "name": "failed-faris-phase: rendering does not write simulation state",
+      "ok": true
+    },
+    {
+      "name": "failed-faris-phase: failed phase disables the entire Faris cycle and preserves visible fallback",
+      "ok": true
+    },
+    {
+      "name": "Native PNGs and runtime sources remain unchanged during observation",
+      "ok": true
+    },
+    {
+      "name": "No browser page errors",
+      "ok": true
+    }
+  ],
+  "contexts": [
+    {
+      "mode": "normal",
+      "fixture": {
+        "room": "landercockpit",
+        "player": {
+          "x": 1000,
+          "z": 0.92,
+          "y": 0,
+          "hp": 100,
+          "stamina": 100,
+          "facing": 1
+        },
+        "actors": [
+          {
+            "id": "faris-cockpit",
+            "room": "landercockpit",
+            "x": 580,
+            "z": 0.5,
+            "y": 0,
+            "facing": -1,
+            "node": 0,
+            "wait": 2,
+            "phase": "idle",
+            "nav": [],
+            "navClock": 0
+          }
+        ],
+        "definitions": [
+          {
+            "id": "faris-cockpit",
+            "name": "Faris",
+            "role": "faris",
+            "identity": "faris",
+            "appearance": "faris",
+            "room": "landercockpit",
+            "x": 580,
+            "z": 0.5,
+            "route": [
+              {
+                "x": 580,
+                "z": 0.5
+              },
+              {
+                "x": 650,
+                "z": 0.5
+              }
+            ],
+            "speed": 22,
+            "solid": false,
+            "greeting": "Le lander reste notre point de retour. Le poste de pilotage et le compartiment m\u00e9dical ne doivent pas devenir une seule zone de circulation.",
+            "topics": [
+              {
+                "id": "poste",
+                "label": "Votre poste",
+                "reply": "Le lander reste notre point de retour. Le poste de pilotage et le compartiment m\u00e9dical ne doivent pas devenir une seule zone de circulation."
+              }
+            ],
+            "codex": "voice-faris-cockpit",
+            "source": "R\u00e9plique originale ; pr\u00e9sence et tenue inspir\u00e9es du montage cin\u00e9ma.",
+            "referenceIds": [
+              "ACOV-008"
+            ],
+            "untilVisited": "burning"
+          }
+        ]
+      },
+      "observation": {
+        "pure": true,
+        "state": {
+          "format": "ATF-COVENANT",
+          "version": 1,
+          "revision": 10,
+          "state": {
+            "schema": 1,
+            "revision": 10,
+            "difficulty": "explorer",
+            "room": "landercockpit",
+            "player": {
+              "x": 1000,
+              "z": 0.5,
+              "y": 0,
+              "hp": 100,
+              "stamina": 100,
+              "facing": 1
+            },
+            "ammo": 10,
+            "reserve": 48,
+            "weapon": false,
+            "actions": [
+              "cryo-a1",
+              "cryo-a2",
+              "service-a1",
+              "service-a2",
+              "bridge-a1",
+              "bridge-a2",
+              "comms-a1"
+            ],
+            "visited": [
+              "cryo",
+              "landercockpit"
+            ],
+            "codex": [
+              "room-cryo",
+              "room-service",
+              "room-cabin",
+              "room-bridge",
+              "room-comms",
+              "room-landing",
+              "room-wheat",
+              "room-ravine",
+              "room-forest",
+              "room-juggernaut",
+              "room-pilot",
+              "room-medlander",
+              "room-burning",
+              "room-reeds",
+              "room-necropolis",
+              "room-court",
+              "room-workshop",
+              "room-gallery",
+              "room-garden",
+              "room-crypt",
+              "room-shaw",
+              "room-catacomb",
+              "room-nave",
+              "room-plaza",
+              "room-lifter",
+              "room-infirmary",
+              "room-corridor",
+              "room-cargo",
+              "room-returncryo",
+              "room-embryos",
+              "daniels",
+              "walter",
+              "david",
+              "tennessee",
+              "neo",
+              "xeno",
+              "hugger",
+              "exposure",
+              "weapons",
+              "canon",
+              "spaces",
+              "crane",
+              "airlock",
+              "credits",
+              "fieldcraft",
+              "diversion",
+              "care",
+              "attention",
+              "room-coolantwalk",
+              "room-evaclocker",
+              "room-cistern",
+              "room-undercroft",
+              "room-stores",
+              "room-relay",
+              "thresholds",
+              "hiding",
+              "pursuit",
+              "maintenance",
+              "routing",
+              "survey-cryometry",
+              "survey-coolanttrace",
+              "survey-carrier",
+              "survey-grain",
+              "survey-sporetrace",
+              "survey-hull",
+              "survey-medlock",
+              "survey-ash",
+              "survey-drawings",
+              "survey-silence",
+              "survey-absence",
+              "survey-seals",
+              "survey-overload",
+              "survey-manifest",
+              "voice-walter-cryo",
+              "voice-oram-bridge",
+              "voice-lope-landing",
+              "voice-david-necropolis",
+              "voice-david-court",
+              "voice-walter-nave",
+              "voice-synthetic-return",
+              "surveys",
+              "voices",
+              "defense",
+              "surveillance",
+              "power-budget",
+              "cctv-blind",
+              "local-speakers",
+              "network-persistence",
+              "network-flight",
+              "network-log",
+              "ship-sound-route",
+              "rotor-coolantduct-fan-1",
+              "room-coolantduct",
+              "rotor-filterduct-fan-1",
+              "room-filterduct",
+              "rotor-freightduct-fan-1",
+              "rotor-freightduct-fan-2",
+              "room-freightduct",
+              "crawl-routes",
+              "fan-isolation",
+              "duct-pursuit",
+              "room-aqueduct",
+              "room-sluiceworks",
+              "room-effigybasin",
+              "room-reliquary",
+              "water-clue-1",
+              "water-clue-2",
+              "water-clue-3",
+              "water-memory",
+              "water-crowns",
+              "water-cycle",
+              "air-wind-note",
+              "air-field-note",
+              "room-windfall",
+              "room-sporehollow",
+              "room-surveyblind",
+              "air-detector",
+              "air-colonies",
+              "air-wind",
+              "air-access",
+              "freight-stores-carriage",
+              "freight-cargo-carriage-west",
+              "freight-cargo-carriage-east",
+              "freight-handling",
+              "freight-sight",
+              "freight-cost",
+              "freight-safety",
+              "room-funeralairlock",
+              "room-evaprep",
+              "room-sailaccess",
+              "room-landerhold",
+              "room-landercockpit",
+              "room-landermed",
+              "room-davidquarters",
+              "room-musicroom",
+              "room-washroom",
+              "room-colonistvault",
+              "room-whiteroom",
+              "voice-tennessee-eva",
+              "voice-faris-cockpit",
+              "voice-karine-hold",
+              "voice-upworth-comms",
+              "voice-ricks-bridge",
+              "voice-rosenthal-expedition",
+              "voice-hallett-expedition",
+              "voice-ledward-expedition",
+              "voice-ankor-expedition",
+              "voice-cole-expedition",
+              "voice-weyland-opening",
+              "equipment-f90",
+              "equipment-beretta",
+              "equipment-ar15",
+              "equipment-shotgun",
+              "fidelity-guide"
+            ],
+            "enemies": {},
+            "collected": [],
+            "observed": [],
+            "inventory": {
+              "medkit": 2,
+              "decoy": 4
+            },
+            "flashlight": true,
+            "sequence": null,
+            "doors": {
+              "cabin-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "gallery-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "stores-door": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "relay-hatch": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "cargo-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "cargo-main": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "coolantduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "coolantduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "reliquary-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              }
+            },
+            "hidden": null,
+            "workProgress": {},
+            "surveyProgress": {},
+            "surveys": [],
+            "contacts": [],
+            "crew": {
+              "walter-cryo": {
+                "id": "walter-cryo",
+                "room": "cryo",
+                "x": 450,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              },
+              "faris-cockpit": {
+                "id": "faris-cockpit",
+                "room": "landercockpit",
+                "x": 592.4608000000015,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 0,
+                "phase": "walk",
+                "nav": [],
+                "navClock": 0
+              }
+            },
+            "shoveDelay": 0,
+            "exposure": 0,
+            "complete": false,
+            "time": 47.89720000000002,
+            "stats": {
+              "shots": 0,
+              "hits": 0,
+              "deaths": 0,
+              "steps": 189.00000000000003,
+              "diversions": 0,
+              "heals": 0,
+              "evaded": 0,
+              "crossings": 0,
+              "doorsForced": 0,
+              "hides": 0,
+              "repairs": 0,
+              "surveys": 0,
+              "conversations": 0,
+              "shoves": 0
+            },
+            "arsenal": {
+              "version": 1,
+              "selected": "f90",
+              "owned": [],
+              "clips": {
+                "f90": 0,
+                "beretta": 0,
+                "ar15": 0,
+                "shotgun": 0
+              }
+            },
+            "freight": {
+              "version": 1,
+              "carts": {
+                "stores-carriage": {
+                  "x": 920
+                },
+                "cargo-carriage-west": {
+                  "x": 880
+                },
+                "cargo-carriage-east": {
+                  "x": 1820
+                }
+              },
+              "parked": [],
+              "distance": 0
+            },
+            "atmosphere": {
+              "version": 1,
+              "sources": {
+                "air-colony-1": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-2": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-3": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-4": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-5": {
+                  "remaining": 0,
+                  "cooldown": 0
+                }
+              },
+              "activations": 0,
+              "pulses": 0
+            },
+            "network": {
+              "version": 1,
+              "circuits": {
+                "auxiliary": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "habitation": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "freight": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                }
+              },
+              "cooldowns": {
+                "cargo-signal": 0,
+                "stores-signal": 0,
+                "corridor-signal": 0
+              },
+              "signals": [],
+              "viewed": [],
+              "terminals": [],
+              "log": []
+            },
+            "maintenance": {
+              "version": 1,
+              "fans": {
+                "coolantduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 2.9965370466576373,
+                  "progress": 0
+                },
+                "filterduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 2.9965370466576373,
+                  "progress": 0
+                },
+                "freightduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 2.9965370466576373,
+                  "progress": 0
+                },
+                "freightduct-fan-2": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 2.9965370466576373,
+                  "progress": 0
+                }
+              }
+            },
+            "archaeology": {
+              "version": 1,
+              "rings": {
+                "water-ring-1": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-2": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-3": {
+                  "index": 0,
+                  "progress": 0
+                }
+              },
+              "activated": false,
+              "elapsed": 0,
+              "attempts": 0
+            }
+          },
+          "checkpoint": {
+            "schema": 1,
+            "revision": 10,
+            "difficulty": "explorer",
+            "room": "landercockpit",
+            "player": {
+              "x": 160,
+              "z": 0.5,
+              "y": 0,
+              "hp": 100,
+              "stamina": 100,
+              "facing": 1
+            },
+            "ammo": 10,
+            "reserve": 48,
+            "weapon": false,
+            "actions": [
+              "cryo-a1",
+              "cryo-a2",
+              "service-a1",
+              "service-a2",
+              "bridge-a1",
+              "bridge-a2",
+              "comms-a1"
+            ],
+            "visited": [
+              "cryo",
+              "landercockpit"
+            ],
+            "codex": [
+              "room-cryo",
+              "room-service",
+              "room-cabin",
+              "room-bridge",
+              "room-comms",
+              "room-landing",
+              "room-wheat",
+              "room-ravine",
+              "room-forest",
+              "room-juggernaut",
+              "room-pilot",
+              "room-medlander",
+              "room-burning",
+              "room-reeds",
+              "room-necropolis",
+              "room-court",
+              "room-workshop",
+              "room-gallery",
+              "room-garden",
+              "room-crypt",
+              "room-shaw",
+              "room-catacomb",
+              "room-nave",
+              "room-plaza",
+              "room-lifter",
+              "room-infirmary",
+              "room-corridor",
+              "room-cargo",
+              "room-returncryo",
+              "room-embryos",
+              "daniels",
+              "walter",
+              "david",
+              "tennessee",
+              "neo",
+              "xeno",
+              "hugger",
+              "exposure",
+              "weapons",
+              "canon",
+              "spaces",
+              "crane",
+              "airlock",
+              "credits",
+              "fieldcraft",
+              "diversion",
+              "care",
+              "attention",
+              "room-coolantwalk",
+              "room-evaclocker",
+              "room-cistern",
+              "room-undercroft",
+              "room-stores",
+              "room-relay",
+              "thresholds",
+              "hiding",
+              "pursuit",
+              "maintenance",
+              "routing",
+              "survey-cryometry",
+              "survey-coolanttrace",
+              "survey-carrier",
+              "survey-grain",
+              "survey-sporetrace",
+              "survey-hull",
+              "survey-medlock",
+              "survey-ash",
+              "survey-drawings",
+              "survey-silence",
+              "survey-absence",
+              "survey-seals",
+              "survey-overload",
+              "survey-manifest",
+              "voice-walter-cryo",
+              "voice-oram-bridge",
+              "voice-lope-landing",
+              "voice-david-necropolis",
+              "voice-david-court",
+              "voice-walter-nave",
+              "voice-synthetic-return",
+              "surveys",
+              "voices",
+              "defense",
+              "surveillance",
+              "power-budget",
+              "cctv-blind",
+              "local-speakers",
+              "network-persistence",
+              "network-flight",
+              "network-log",
+              "ship-sound-route",
+              "rotor-coolantduct-fan-1",
+              "room-coolantduct",
+              "rotor-filterduct-fan-1",
+              "room-filterduct",
+              "rotor-freightduct-fan-1",
+              "rotor-freightduct-fan-2",
+              "room-freightduct",
+              "crawl-routes",
+              "fan-isolation",
+              "duct-pursuit",
+              "room-aqueduct",
+              "room-sluiceworks",
+              "room-effigybasin",
+              "room-reliquary",
+              "water-clue-1",
+              "water-clue-2",
+              "water-clue-3",
+              "water-memory",
+              "water-crowns",
+              "water-cycle",
+              "air-wind-note",
+              "air-field-note",
+              "room-windfall",
+              "room-sporehollow",
+              "room-surveyblind",
+              "air-detector",
+              "air-colonies",
+              "air-wind",
+              "air-access",
+              "freight-stores-carriage",
+              "freight-cargo-carriage-west",
+              "freight-cargo-carriage-east",
+              "freight-handling",
+              "freight-sight",
+              "freight-cost",
+              "freight-safety",
+              "room-funeralairlock",
+              "room-evaprep",
+              "room-sailaccess",
+              "room-landerhold",
+              "room-landercockpit",
+              "room-landermed",
+              "room-davidquarters",
+              "room-musicroom",
+              "room-washroom",
+              "room-colonistvault",
+              "room-whiteroom",
+              "voice-tennessee-eva",
+              "voice-faris-cockpit",
+              "voice-karine-hold",
+              "voice-upworth-comms",
+              "voice-ricks-bridge",
+              "voice-rosenthal-expedition",
+              "voice-hallett-expedition",
+              "voice-ledward-expedition",
+              "voice-ankor-expedition",
+              "voice-cole-expedition",
+              "voice-weyland-opening",
+              "equipment-f90",
+              "equipment-beretta",
+              "equipment-ar15",
+              "equipment-shotgun",
+              "fidelity-guide"
+            ],
+            "enemies": {},
+            "collected": [],
+            "observed": [],
+            "inventory": {
+              "medkit": 2,
+              "decoy": 4
+            },
+            "flashlight": true,
+            "sequence": null,
+            "doors": {
+              "cabin-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "gallery-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "stores-door": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "relay-hatch": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "cargo-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "cargo-main": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "coolantduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "coolantduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "reliquary-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              }
+            },
+            "hidden": null,
+            "workProgress": {},
+            "surveyProgress": {},
+            "surveys": [],
+            "contacts": [],
+            "crew": {
+              "walter-cryo": {
+                "id": "walter-cryo",
+                "room": "cryo",
+                "x": 450,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              },
+              "faris-cockpit": {
+                "id": "faris-cockpit",
+                "room": "landercockpit",
+                "x": 580,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              }
+            },
+            "shoveDelay": 0,
+            "exposure": 0,
+            "complete": false,
+            "time": 0,
+            "stats": {
+              "shots": 0,
+              "hits": 0,
+              "deaths": 0,
+              "steps": 0,
+              "diversions": 0,
+              "heals": 0,
+              "evaded": 0,
+              "crossings": 0,
+              "doorsForced": 0,
+              "hides": 0,
+              "repairs": 0,
+              "surveys": 0,
+              "conversations": 0,
+              "shoves": 0
+            },
+            "arsenal": {
+              "version": 1,
+              "selected": "f90",
+              "owned": [],
+              "clips": {
+                "f90": 0,
+                "beretta": 0,
+                "ar15": 0,
+                "shotgun": 0
+              }
+            },
+            "freight": {
+              "version": 1,
+              "carts": {
+                "stores-carriage": {
+                  "x": 920
+                },
+                "cargo-carriage-west": {
+                  "x": 880
+                },
+                "cargo-carriage-east": {
+                  "x": 1820
+                }
+              },
+              "parked": [],
+              "distance": 0
+            },
+            "atmosphere": {
+              "version": 1,
+              "sources": {
+                "air-colony-1": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-2": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-3": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-4": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-5": {
+                  "remaining": 0,
+                  "cooldown": 0
+                }
+              },
+              "activations": 0,
+              "pulses": 0
+            },
+            "network": {
+              "version": 1,
+              "circuits": {
+                "auxiliary": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "habitation": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "freight": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                }
+              },
+              "cooldowns": {},
+              "signals": [],
+              "viewed": [],
+              "terminals": [],
+              "log": []
+            },
+            "maintenance": {
+              "version": 1,
+              "fans": {
+                "coolantduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                },
+                "filterduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                },
+                "freightduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                },
+                "freightduct-fan-2": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                }
+              }
+            },
+            "archaeology": {
+              "version": 1,
+              "rings": {
+                "water-ring-1": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-2": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-3": {
+                  "index": 0,
+                  "progress": 0
+                }
+              },
+              "activated": false,
+              "elapsed": 0,
+              "attempts": 0
+            }
+          }
+        },
+        "draws": [
+          {
+            "id": "faris-walk-05",
+            "actor": "faris-cockpit",
+            "x": 638.291200000002,
+            "z": 0.5,
+            "time": 43.39750000000002,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 121.42414025623735,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-06",
+            "actor": "faris-cockpit",
+            "x": 594.2912000000006,
+            "z": 0.5,
+            "time": 23.18209999999991,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 120.27242076871207,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-07",
+            "actor": "faris-cockpit",
+            "x": 596.1238000000011,
+            "z": 0.5,
+            "time": 41.480800000000016,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 120.35468644639245,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-08",
+            "actor": "faris-cockpit",
+            "x": 604.9238000000013,
+            "z": 0.5,
+            "time": 41.880800000000015,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 119.12070128118678,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-01",
+            "actor": "faris-cockpit",
+            "x": 612.9912000000015,
+            "z": 0.5,
+            "time": 42.247500000000024,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 121.75320296695887,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-02",
+            "actor": "faris-cockpit",
+            "x": 621.4238000000016,
+            "z": 0.5,
+            "time": 42.630800000000015,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 121.83546864463923,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-03",
+            "actor": "faris-cockpit",
+            "x": 629.4890000000019,
+            "z": 0.5,
+            "time": 42.99740000000003,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 120.19015509103168,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-02",
+            "actor": "faris-cockpit",
+            "x": 637.5563999999996,
+            "z": 0.5,
+            "time": 27.665299999999828,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 121.83546864463923,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-03",
+            "actor": "faris-cockpit",
+            "x": 634.6238000000019,
+            "z": 0.5,
+            "time": 45.98070000000001,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 120.19015509103168,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-04",
+            "actor": "faris-cockpit",
+            "x": 626.1956000000017,
+            "z": 0.5,
+            "time": 46.36380000000002,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 122,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-05",
+            "actor": "faris-cockpit",
+            "x": 617.7608000000016,
+            "z": 0.5,
+            "time": 46.74720000000002,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 121.42414025623735,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-06",
+            "actor": "faris-cockpit",
+            "x": 610.0608000000016,
+            "z": 0.5,
+            "time": 47.09720000000002,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 120.27242076871207,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-07",
+            "actor": "faris-cockpit",
+            "x": 601.2608000000016,
+            "z": 0.5,
+            "time": 47.49720000000003,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 120.35468644639245,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-08",
+            "actor": "faris-cockpit",
+            "x": 593.1956000000016,
+            "z": 0.5,
+            "time": 47.86380000000002,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 119.12070128118678,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-04",
+            "actor": "faris-cockpit",
+            "x": 637.556400000002,
+            "z": 0.5,
+            "time": 43.36410000000002,
+            "phase": "walk",
+            "facing": 1,
+            "moved": true,
+            "a": 1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 122,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          },
+          {
+            "id": "faris-walk-01",
+            "actor": "faris-cockpit",
+            "x": 592.4608000000015,
+            "z": 0.5,
+            "time": 47.89720000000002,
+            "phase": "walk",
+            "facing": -1,
+            "moved": true,
+            "a": -1.0342105627059937,
+            "d": 1.0342105627059937,
+            "height": 121.75320296695887,
+            "groundError": 2.266007834350603e-05,
+            "supportAtAlphaBottom": true
+          }
+        ],
+        "fallbacks": {
+          "faris-cockpit": 3
+        },
+        "registry": {
+          "status": "ready",
+          "error": null,
+          "admitted": 107,
+          "cycles": [
+            {
+              "id": "daniels-work-walk",
+              "key": "daniels-work",
+              "rooms": [
+                "cryo",
+                "service",
+                "cabin",
+                "funeralairlock",
+                "evaprep",
+                "bridge",
+                "comms"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "daniels-work-walk-01",
+                "daniels-work-walk-02",
+                "daniels-work-walk-03",
+                "daniels-work-walk-04",
+                "daniels-work-walk-05",
+                "daniels-work-walk-06",
+                "daniels-work-walk-07",
+                "daniels-work-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "daniels-walk",
+              "key": "daniels",
+              "rooms": [
+                "landing",
+                "wheat",
+                "ravine",
+                "forest",
+                "juggernaut",
+                "pilot",
+                "medlander",
+                "burning",
+                "reeds",
+                "necropolis",
+                "court",
+                "workshop",
+                "gallery",
+                "garden",
+                "crypt",
+                "shaw",
+                "catacomb",
+                "nave",
+                "plaza",
+                "infirmary",
+                "corridor",
+                "returncryo",
+                "embryos",
+                "coolantwalk",
+                "evaclocker",
+                "cistern",
+                "undercroft",
+                "stores",
+                "relay",
+                "aqueduct",
+                "sluiceworks",
+                "effigybasin",
+                "reliquary",
+                "windfall",
+                "sporehollow",
+                "surveyblind",
+                "landerhold",
+                "landercockpit",
+                "landermed",
+                "davidquarters",
+                "musicroom",
+                "washroom",
+                "colonistvault"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "daniels-walk-01",
+                "daniels-walk-02",
+                "daniels-walk-03",
+                "daniels-walk-04",
+                "daniels-walk-05",
+                "daniels-walk-06",
+                "daniels-walk-07",
+                "daniels-walk-08"
+              ],
+              "ready": true
+            },
+            {
+              "id": "daniels-eva-walk",
+              "key": "daniels-eva",
+              "rooms": [
+                "lifter",
+                "cargo",
+                "sailaccess"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "daniels-eva-walk-01",
+                "daniels-eva-walk-02",
+                "daniels-eva-walk-03",
+                "daniels-eva-walk-04",
+                "daniels-eva-walk-05",
+                "daniels-eva-walk-06",
+                "daniels-eva-walk-07",
+                "daniels-eva-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "david-young-walk",
+              "key": "david-young",
+              "rooms": [
+                "whiteroom"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "david-young-walk-01",
+                "david-young-walk-02",
+                "david-young-walk-03",
+                "david-young-walk-04",
+                "david-young-walk-05",
+                "david-young-walk-06",
+                "david-young-walk-07",
+                "david-young-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "walter-walk",
+              "key": "walter",
+              "rooms": [
+                "cryo"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "walter-cryo"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "walter-walk-01",
+                "walter-walk-02",
+                "walter-walk-03",
+                "walter-walk-04",
+                "walter-walk-05",
+                "walter-walk-06",
+                "walter-walk-07",
+                "walter-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "upworth-walk",
+              "key": "upworth",
+              "rooms": [
+                "comms"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "upworth-comms"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "upworth-walk-01",
+                "upworth-walk-02",
+                "upworth-walk-03",
+                "upworth-walk-04",
+                "upworth-walk-05",
+                "upworth-walk-06",
+                "upworth-walk-07",
+                "upworth-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "ricks-walk",
+              "key": "ricks",
+              "rooms": [
+                "bridge"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "ricks-bridge"
+              ],
+              "angularFrequency": 1.8,
+              "frames": [
+                "ricks-walk-01",
+                "ricks-walk-02",
+                "ricks-walk-03",
+                "ricks-walk-04",
+                "ricks-walk-05",
+                "ricks-walk-06",
+                "ricks-walk-07",
+                "ricks-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "oram-walk",
+              "key": "oram",
+              "rooms": [
+                "bridge"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "oram-bridge"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "oram-walk-01",
+                "oram-walk-02",
+                "oram-walk-03",
+                "oram-walk-04",
+                "oram-walk-05",
+                "oram-walk-06",
+                "oram-walk-07",
+                "oram-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "faris-walk",
+              "key": "faris",
+              "rooms": [
+                "landercockpit"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "faris-cockpit"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "faris-walk-01",
+                "faris-walk-02",
+                "faris-walk-03",
+                "faris-walk-04",
+                "faris-walk-05",
+                "faris-walk-06",
+                "faris-walk-07",
+                "faris-walk-08"
+              ],
+              "ready": true
+            }
+          ],
+          "images": [
+            {
+              "id": "prop-urn",
+              "status": "ready"
+            },
+            {
+              "id": "david",
+              "status": "ready"
+            },
+            {
+              "id": "daniels",
+              "status": "ready"
+            },
+            {
+              "id": "prop-seat-lander",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-01",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-02",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-03",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-04",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-05",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-06",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-07",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-08",
+              "status": "ready"
+            },
+            {
+              "id": "faris",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-01",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-02",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-03",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-04",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-05",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-06",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-07",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-08",
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "capture": "normal.png"
+    },
+    {
+      "mode": "failed-faris-phase",
+      "fixture": {
+        "room": "landercockpit",
+        "player": {
+          "x": 1000,
+          "z": 0.92,
+          "y": 0,
+          "hp": 100,
+          "stamina": 100,
+          "facing": 1
+        },
+        "actors": [
+          {
+            "id": "faris-cockpit",
+            "room": "landercockpit",
+            "x": 580,
+            "z": 0.5,
+            "y": 0,
+            "facing": -1,
+            "node": 0,
+            "wait": 2,
+            "phase": "idle",
+            "nav": [],
+            "navClock": 0
+          }
+        ],
+        "definitions": [
+          {
+            "id": "faris-cockpit",
+            "name": "Faris",
+            "role": "faris",
+            "identity": "faris",
+            "appearance": "faris",
+            "room": "landercockpit",
+            "x": 580,
+            "z": 0.5,
+            "route": [
+              {
+                "x": 580,
+                "z": 0.5
+              },
+              {
+                "x": 650,
+                "z": 0.5
+              }
+            ],
+            "speed": 22,
+            "solid": false,
+            "greeting": "Le lander reste notre point de retour. Le poste de pilotage et le compartiment m\u00e9dical ne doivent pas devenir une seule zone de circulation.",
+            "topics": [
+              {
+                "id": "poste",
+                "label": "Votre poste",
+                "reply": "Le lander reste notre point de retour. Le poste de pilotage et le compartiment m\u00e9dical ne doivent pas devenir une seule zone de circulation."
+              }
+            ],
+            "codex": "voice-faris-cockpit",
+            "source": "R\u00e9plique originale ; pr\u00e9sence et tenue inspir\u00e9es du montage cin\u00e9ma.",
+            "referenceIds": [
+              "ACOV-008"
+            ],
+            "untilVisited": "burning"
+          }
+        ]
+      },
+      "observation": {
+        "pure": true,
+        "state": {
+          "format": "ATF-COVENANT",
+          "version": 1,
+          "revision": 10,
+          "state": {
+            "schema": 1,
+            "revision": 10,
+            "difficulty": "explorer",
+            "room": "landercockpit",
+            "player": {
+              "x": 1000,
+              "z": 0.5,
+              "y": 0,
+              "hp": 100,
+              "stamina": 100,
+              "facing": 1
+            },
+            "ammo": 10,
+            "reserve": 48,
+            "weapon": false,
+            "actions": [
+              "cryo-a1",
+              "cryo-a2",
+              "service-a1",
+              "service-a2",
+              "bridge-a1",
+              "bridge-a2",
+              "comms-a1"
+            ],
+            "visited": [
+              "cryo",
+              "landercockpit"
+            ],
+            "codex": [
+              "room-cryo",
+              "room-service",
+              "room-cabin",
+              "room-bridge",
+              "room-comms",
+              "room-landing",
+              "room-wheat",
+              "room-ravine",
+              "room-forest",
+              "room-juggernaut",
+              "room-pilot",
+              "room-medlander",
+              "room-burning",
+              "room-reeds",
+              "room-necropolis",
+              "room-court",
+              "room-workshop",
+              "room-gallery",
+              "room-garden",
+              "room-crypt",
+              "room-shaw",
+              "room-catacomb",
+              "room-nave",
+              "room-plaza",
+              "room-lifter",
+              "room-infirmary",
+              "room-corridor",
+              "room-cargo",
+              "room-returncryo",
+              "room-embryos",
+              "daniels",
+              "walter",
+              "david",
+              "tennessee",
+              "neo",
+              "xeno",
+              "hugger",
+              "exposure",
+              "weapons",
+              "canon",
+              "spaces",
+              "crane",
+              "airlock",
+              "credits",
+              "fieldcraft",
+              "diversion",
+              "care",
+              "attention",
+              "room-coolantwalk",
+              "room-evaclocker",
+              "room-cistern",
+              "room-undercroft",
+              "room-stores",
+              "room-relay",
+              "thresholds",
+              "hiding",
+              "pursuit",
+              "maintenance",
+              "routing",
+              "survey-cryometry",
+              "survey-coolanttrace",
+              "survey-carrier",
+              "survey-grain",
+              "survey-sporetrace",
+              "survey-hull",
+              "survey-medlock",
+              "survey-ash",
+              "survey-drawings",
+              "survey-silence",
+              "survey-absence",
+              "survey-seals",
+              "survey-overload",
+              "survey-manifest",
+              "voice-walter-cryo",
+              "voice-oram-bridge",
+              "voice-lope-landing",
+              "voice-david-necropolis",
+              "voice-david-court",
+              "voice-walter-nave",
+              "voice-synthetic-return",
+              "surveys",
+              "voices",
+              "defense",
+              "surveillance",
+              "power-budget",
+              "cctv-blind",
+              "local-speakers",
+              "network-persistence",
+              "network-flight",
+              "network-log",
+              "ship-sound-route",
+              "rotor-coolantduct-fan-1",
+              "room-coolantduct",
+              "rotor-filterduct-fan-1",
+              "room-filterduct",
+              "rotor-freightduct-fan-1",
+              "rotor-freightduct-fan-2",
+              "room-freightduct",
+              "crawl-routes",
+              "fan-isolation",
+              "duct-pursuit",
+              "room-aqueduct",
+              "room-sluiceworks",
+              "room-effigybasin",
+              "room-reliquary",
+              "water-clue-1",
+              "water-clue-2",
+              "water-clue-3",
+              "water-memory",
+              "water-crowns",
+              "water-cycle",
+              "air-wind-note",
+              "air-field-note",
+              "room-windfall",
+              "room-sporehollow",
+              "room-surveyblind",
+              "air-detector",
+              "air-colonies",
+              "air-wind",
+              "air-access",
+              "freight-stores-carriage",
+              "freight-cargo-carriage-west",
+              "freight-cargo-carriage-east",
+              "freight-handling",
+              "freight-sight",
+              "freight-cost",
+              "freight-safety",
+              "room-funeralairlock",
+              "room-evaprep",
+              "room-sailaccess",
+              "room-landerhold",
+              "room-landercockpit",
+              "room-landermed",
+              "room-davidquarters",
+              "room-musicroom",
+              "room-washroom",
+              "room-colonistvault",
+              "room-whiteroom",
+              "voice-tennessee-eva",
+              "voice-faris-cockpit",
+              "voice-karine-hold",
+              "voice-upworth-comms",
+              "voice-ricks-bridge",
+              "voice-rosenthal-expedition",
+              "voice-hallett-expedition",
+              "voice-ledward-expedition",
+              "voice-ankor-expedition",
+              "voice-cole-expedition",
+              "voice-weyland-opening",
+              "equipment-f90",
+              "equipment-beretta",
+              "equipment-ar15",
+              "equipment-shotgun",
+              "fidelity-guide"
+            ],
+            "enemies": {},
+            "collected": [],
+            "observed": [],
+            "inventory": {
+              "medkit": 2,
+              "decoy": 4
+            },
+            "flashlight": true,
+            "sequence": null,
+            "doors": {
+              "cabin-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "gallery-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "stores-door": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "relay-hatch": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "cargo-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "cargo-main": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "coolantduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "coolantduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "reliquary-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              }
+            },
+            "hidden": null,
+            "workProgress": {},
+            "surveyProgress": {},
+            "surveys": [],
+            "contacts": [],
+            "crew": {
+              "walter-cryo": {
+                "id": "walter-cryo",
+                "room": "cryo",
+                "x": 450,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              },
+              "faris-cockpit": {
+                "id": "faris-cockpit",
+                "room": "landercockpit",
+                "x": 611.1651999999995,
+                "z": 0.5,
+                "y": 0,
+                "facing": 1,
+                "node": 1,
+                "wait": 0,
+                "phase": "walk",
+                "nav": [],
+                "navClock": 0
+              }
+            },
+            "shoveDelay": 0,
+            "exposure": 0,
+            "complete": false,
+            "time": 5.833000000000008,
+            "stats": {
+              "shots": 0,
+              "hits": 0,
+              "deaths": 0,
+              "steps": 189.00000000000003,
+              "diversions": 0,
+              "heals": 0,
+              "evaded": 0,
+              "crossings": 0,
+              "doorsForced": 0,
+              "hides": 0,
+              "repairs": 0,
+              "surveys": 0,
+              "conversations": 0,
+              "shoves": 0
+            },
+            "arsenal": {
+              "version": 1,
+              "selected": "f90",
+              "owned": [],
+              "clips": {
+                "f90": 0,
+                "beretta": 0,
+                "ar15": 0,
+                "shotgun": 0
+              }
+            },
+            "freight": {
+              "version": 1,
+              "carts": {
+                "stores-carriage": {
+                  "x": 920
+                },
+                "cargo-carriage-west": {
+                  "x": 880
+                },
+                "cargo-carriage-east": {
+                  "x": 1820
+                }
+              },
+              "parked": [],
+              "distance": 0
+            },
+            "atmosphere": {
+              "version": 1,
+              "sources": {
+                "air-colony-1": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-2": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-3": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-4": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-5": {
+                  "remaining": 0,
+                  "cooldown": 0
+                }
+              },
+              "activations": 0,
+              "pulses": 0
+            },
+            "network": {
+              "version": 1,
+              "circuits": {
+                "auxiliary": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "habitation": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "freight": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                }
+              },
+              "cooldowns": {
+                "cargo-signal": 0,
+                "stores-signal": 0,
+                "corridor-signal": 0
+              },
+              "signals": [],
+              "viewed": [],
+              "terminals": [],
+              "log": []
+            },
+            "maintenance": {
+              "version": 1,
+              "fans": {
+                "coolantduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0.8809616210245588,
+                  "progress": 0
+                },
+                "filterduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0.8809616210245588,
+                  "progress": 0
+                },
+                "freightduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0.8809616210245588,
+                  "progress": 0
+                },
+                "freightduct-fan-2": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0.8809616210245588,
+                  "progress": 0
+                }
+              }
+            },
+            "archaeology": {
+              "version": 1,
+              "rings": {
+                "water-ring-1": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-2": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-3": {
+                  "index": 0,
+                  "progress": 0
+                }
+              },
+              "activated": false,
+              "elapsed": 0,
+              "attempts": 0
+            }
+          },
+          "checkpoint": {
+            "schema": 1,
+            "revision": 10,
+            "difficulty": "explorer",
+            "room": "landercockpit",
+            "player": {
+              "x": 160,
+              "z": 0.5,
+              "y": 0,
+              "hp": 100,
+              "stamina": 100,
+              "facing": 1
+            },
+            "ammo": 10,
+            "reserve": 48,
+            "weapon": false,
+            "actions": [
+              "cryo-a1",
+              "cryo-a2",
+              "service-a1",
+              "service-a2",
+              "bridge-a1",
+              "bridge-a2",
+              "comms-a1"
+            ],
+            "visited": [
+              "cryo",
+              "landercockpit"
+            ],
+            "codex": [
+              "room-cryo",
+              "room-service",
+              "room-cabin",
+              "room-bridge",
+              "room-comms",
+              "room-landing",
+              "room-wheat",
+              "room-ravine",
+              "room-forest",
+              "room-juggernaut",
+              "room-pilot",
+              "room-medlander",
+              "room-burning",
+              "room-reeds",
+              "room-necropolis",
+              "room-court",
+              "room-workshop",
+              "room-gallery",
+              "room-garden",
+              "room-crypt",
+              "room-shaw",
+              "room-catacomb",
+              "room-nave",
+              "room-plaza",
+              "room-lifter",
+              "room-infirmary",
+              "room-corridor",
+              "room-cargo",
+              "room-returncryo",
+              "room-embryos",
+              "daniels",
+              "walter",
+              "david",
+              "tennessee",
+              "neo",
+              "xeno",
+              "hugger",
+              "exposure",
+              "weapons",
+              "canon",
+              "spaces",
+              "crane",
+              "airlock",
+              "credits",
+              "fieldcraft",
+              "diversion",
+              "care",
+              "attention",
+              "room-coolantwalk",
+              "room-evaclocker",
+              "room-cistern",
+              "room-undercroft",
+              "room-stores",
+              "room-relay",
+              "thresholds",
+              "hiding",
+              "pursuit",
+              "maintenance",
+              "routing",
+              "survey-cryometry",
+              "survey-coolanttrace",
+              "survey-carrier",
+              "survey-grain",
+              "survey-sporetrace",
+              "survey-hull",
+              "survey-medlock",
+              "survey-ash",
+              "survey-drawings",
+              "survey-silence",
+              "survey-absence",
+              "survey-seals",
+              "survey-overload",
+              "survey-manifest",
+              "voice-walter-cryo",
+              "voice-oram-bridge",
+              "voice-lope-landing",
+              "voice-david-necropolis",
+              "voice-david-court",
+              "voice-walter-nave",
+              "voice-synthetic-return",
+              "surveys",
+              "voices",
+              "defense",
+              "surveillance",
+              "power-budget",
+              "cctv-blind",
+              "local-speakers",
+              "network-persistence",
+              "network-flight",
+              "network-log",
+              "ship-sound-route",
+              "rotor-coolantduct-fan-1",
+              "room-coolantduct",
+              "rotor-filterduct-fan-1",
+              "room-filterduct",
+              "rotor-freightduct-fan-1",
+              "rotor-freightduct-fan-2",
+              "room-freightduct",
+              "crawl-routes",
+              "fan-isolation",
+              "duct-pursuit",
+              "room-aqueduct",
+              "room-sluiceworks",
+              "room-effigybasin",
+              "room-reliquary",
+              "water-clue-1",
+              "water-clue-2",
+              "water-clue-3",
+              "water-memory",
+              "water-crowns",
+              "water-cycle",
+              "air-wind-note",
+              "air-field-note",
+              "room-windfall",
+              "room-sporehollow",
+              "room-surveyblind",
+              "air-detector",
+              "air-colonies",
+              "air-wind",
+              "air-access",
+              "freight-stores-carriage",
+              "freight-cargo-carriage-west",
+              "freight-cargo-carriage-east",
+              "freight-handling",
+              "freight-sight",
+              "freight-cost",
+              "freight-safety",
+              "room-funeralairlock",
+              "room-evaprep",
+              "room-sailaccess",
+              "room-landerhold",
+              "room-landercockpit",
+              "room-landermed",
+              "room-davidquarters",
+              "room-musicroom",
+              "room-washroom",
+              "room-colonistvault",
+              "room-whiteroom",
+              "voice-tennessee-eva",
+              "voice-faris-cockpit",
+              "voice-karine-hold",
+              "voice-upworth-comms",
+              "voice-ricks-bridge",
+              "voice-rosenthal-expedition",
+              "voice-hallett-expedition",
+              "voice-ledward-expedition",
+              "voice-ankor-expedition",
+              "voice-cole-expedition",
+              "voice-weyland-opening",
+              "equipment-f90",
+              "equipment-beretta",
+              "equipment-ar15",
+              "equipment-shotgun",
+              "fidelity-guide"
+            ],
+            "enemies": {},
+            "collected": [],
+            "observed": [],
+            "inventory": {
+              "medkit": 2,
+              "decoy": 4
+            },
+            "flashlight": true,
+            "sequence": null,
+            "doors": {
+              "cabin-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "gallery-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "stores-door": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "relay-hatch": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "cargo-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "cargo-main": {
+                "open": true,
+                "amount": 1,
+                "stress": 0
+              },
+              "coolantduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "coolantduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "filterduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-1": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "freightduct-grille-2": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              },
+              "reliquary-return": {
+                "open": false,
+                "amount": 0,
+                "stress": 0
+              }
+            },
+            "hidden": null,
+            "workProgress": {},
+            "surveyProgress": {},
+            "surveys": [],
+            "contacts": [],
+            "crew": {
+              "walter-cryo": {
+                "id": "walter-cryo",
+                "room": "cryo",
+                "x": 450,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              },
+              "faris-cockpit": {
+                "id": "faris-cockpit",
+                "room": "landercockpit",
+                "x": 580,
+                "z": 0.5,
+                "y": 0,
+                "facing": -1,
+                "node": 0,
+                "wait": 2,
+                "phase": "idle",
+                "nav": [],
+                "navClock": 0
+              }
+            },
+            "shoveDelay": 0,
+            "exposure": 0,
+            "complete": false,
+            "time": 0,
+            "stats": {
+              "shots": 0,
+              "hits": 0,
+              "deaths": 0,
+              "steps": 0,
+              "diversions": 0,
+              "heals": 0,
+              "evaded": 0,
+              "crossings": 0,
+              "doorsForced": 0,
+              "hides": 0,
+              "repairs": 0,
+              "surveys": 0,
+              "conversations": 0,
+              "shoves": 0
+            },
+            "arsenal": {
+              "version": 1,
+              "selected": "f90",
+              "owned": [],
+              "clips": {
+                "f90": 0,
+                "beretta": 0,
+                "ar15": 0,
+                "shotgun": 0
+              }
+            },
+            "freight": {
+              "version": 1,
+              "carts": {
+                "stores-carriage": {
+                  "x": 920
+                },
+                "cargo-carriage-west": {
+                  "x": 880
+                },
+                "cargo-carriage-east": {
+                  "x": 1820
+                }
+              },
+              "parked": [],
+              "distance": 0
+            },
+            "atmosphere": {
+              "version": 1,
+              "sources": {
+                "air-colony-1": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-2": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-3": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-4": {
+                  "remaining": 0,
+                  "cooldown": 0
+                },
+                "air-colony-5": {
+                  "remaining": 0,
+                  "cooldown": 0
+                }
+              },
+              "activations": 0,
+              "pulses": 0
+            },
+            "network": {
+              "version": 1,
+              "circuits": {
+                "auxiliary": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "habitation": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                },
+                "freight": {
+                  "lights": true,
+                  "cameras": true,
+                  "speakers": false
+                }
+              },
+              "cooldowns": {},
+              "signals": [],
+              "viewed": [],
+              "terminals": [],
+              "log": []
+            },
+            "maintenance": {
+              "version": 1,
+              "fans": {
+                "coolantduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                },
+                "filterduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                },
+                "freightduct-fan-1": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                },
+                "freightduct-fan-2": {
+                  "isolated": false,
+                  "spin": 1,
+                  "angle": 0,
+                  "progress": 0
+                }
+              }
+            },
+            "archaeology": {
+              "version": 1,
+              "rings": {
+                "water-ring-1": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-2": {
+                  "index": 0,
+                  "progress": 0
+                },
+                "water-ring-3": {
+                  "index": 0,
+                  "progress": 0
+                }
+              },
+              "activated": false,
+              "elapsed": 0,
+              "attempts": 0
+            }
+          }
+        },
+        "draws": [],
+        "fallbacks": {
+          "faris-cockpit": 59
+        },
+        "registry": {
+          "status": "ready",
+          "error": null,
+          "admitted": 107,
+          "cycles": [
+            {
+              "id": "daniels-work-walk",
+              "key": "daniels-work",
+              "rooms": [
+                "cryo",
+                "service",
+                "cabin",
+                "funeralairlock",
+                "evaprep",
+                "bridge",
+                "comms"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "daniels-work-walk-01",
+                "daniels-work-walk-02",
+                "daniels-work-walk-03",
+                "daniels-work-walk-04",
+                "daniels-work-walk-05",
+                "daniels-work-walk-06",
+                "daniels-work-walk-07",
+                "daniels-work-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "daniels-walk",
+              "key": "daniels",
+              "rooms": [
+                "landing",
+                "wheat",
+                "ravine",
+                "forest",
+                "juggernaut",
+                "pilot",
+                "medlander",
+                "burning",
+                "reeds",
+                "necropolis",
+                "court",
+                "workshop",
+                "gallery",
+                "garden",
+                "crypt",
+                "shaw",
+                "catacomb",
+                "nave",
+                "plaza",
+                "infirmary",
+                "corridor",
+                "returncryo",
+                "embryos",
+                "coolantwalk",
+                "evaclocker",
+                "cistern",
+                "undercroft",
+                "stores",
+                "relay",
+                "aqueduct",
+                "sluiceworks",
+                "effigybasin",
+                "reliquary",
+                "windfall",
+                "sporehollow",
+                "surveyblind",
+                "landerhold",
+                "landercockpit",
+                "landermed",
+                "davidquarters",
+                "musicroom",
+                "washroom",
+                "colonistvault"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "daniels-walk-01",
+                "daniels-walk-02",
+                "daniels-walk-03",
+                "daniels-walk-04",
+                "daniels-walk-05",
+                "daniels-walk-06",
+                "daniels-walk-07",
+                "daniels-walk-08"
+              ],
+              "ready": true
+            },
+            {
+              "id": "daniels-eva-walk",
+              "key": "daniels-eva",
+              "rooms": [
+                "lifter",
+                "cargo",
+                "sailaccess"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "daniels-eva-walk-01",
+                "daniels-eva-walk-02",
+                "daniels-eva-walk-03",
+                "daniels-eva-walk-04",
+                "daniels-eva-walk-05",
+                "daniels-eva-walk-06",
+                "daniels-eva-walk-07",
+                "daniels-eva-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "david-young-walk",
+              "key": "david-young",
+              "rooms": [
+                "whiteroom"
+              ],
+              "consumer": "player",
+              "actors": [],
+              "angularFrequency": 11,
+              "frames": [
+                "david-young-walk-01",
+                "david-young-walk-02",
+                "david-young-walk-03",
+                "david-young-walk-04",
+                "david-young-walk-05",
+                "david-young-walk-06",
+                "david-young-walk-07",
+                "david-young-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "walter-walk",
+              "key": "walter",
+              "rooms": [
+                "cryo"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "walter-cryo"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "walter-walk-01",
+                "walter-walk-02",
+                "walter-walk-03",
+                "walter-walk-04",
+                "walter-walk-05",
+                "walter-walk-06",
+                "walter-walk-07",
+                "walter-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "upworth-walk",
+              "key": "upworth",
+              "rooms": [
+                "comms"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "upworth-comms"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "upworth-walk-01",
+                "upworth-walk-02",
+                "upworth-walk-03",
+                "upworth-walk-04",
+                "upworth-walk-05",
+                "upworth-walk-06",
+                "upworth-walk-07",
+                "upworth-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "ricks-walk",
+              "key": "ricks",
+              "rooms": [
+                "bridge"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "ricks-bridge"
+              ],
+              "angularFrequency": 1.8,
+              "frames": [
+                "ricks-walk-01",
+                "ricks-walk-02",
+                "ricks-walk-03",
+                "ricks-walk-04",
+                "ricks-walk-05",
+                "ricks-walk-06",
+                "ricks-walk-07",
+                "ricks-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "oram-walk",
+              "key": "oram",
+              "rooms": [
+                "bridge"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "oram-bridge"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "oram-walk-01",
+                "oram-walk-02",
+                "oram-walk-03",
+                "oram-walk-04",
+                "oram-walk-05",
+                "oram-walk-06",
+                "oram-walk-07",
+                "oram-walk-08"
+              ],
+              "ready": false
+            },
+            {
+              "id": "faris-walk",
+              "key": "faris",
+              "rooms": [
+                "landercockpit"
+              ],
+              "consumer": "npc",
+              "actors": [
+                "faris-cockpit"
+              ],
+              "angularFrequency": 2.1,
+              "frames": [
+                "faris-walk-01",
+                "faris-walk-02",
+                "faris-walk-03",
+                "faris-walk-04",
+                "faris-walk-05",
+                "faris-walk-06",
+                "faris-walk-07",
+                "faris-walk-08"
+              ],
+              "ready": false
+            }
+          ],
+          "images": [
+            {
+              "id": "prop-urn",
+              "status": "ready"
+            },
+            {
+              "id": "david",
+              "status": "ready"
+            },
+            {
+              "id": "daniels",
+              "status": "ready"
+            },
+            {
+              "id": "prop-seat-lander",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-01",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-02",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-03",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-04",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-05",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-06",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-07",
+              "status": "ready"
+            },
+            {
+              "id": "daniels-walk-08",
+              "status": "ready"
+            },
+            {
+              "id": "faris",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-01",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-02",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-03",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-04",
+              "status": "unavailable"
+            },
+            {
+              "id": "faris-walk-05",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-06",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-07",
+              "status": "ready"
+            },
+            {
+              "id": "faris-walk-08",
+              "status": "ready"
+            }
+          ]
+        }
+      },
+      "capture": "failed-faris-phase.png"
+    }
+  ],
+  "errors": [],
+  "fixture": "QA go(landercockpit,true), player x1000/z0.92; real native patrols and RAF thereafter. No actor, route, speed, phase, facing or time writes.",
+  "limitations": [
+    "Prepared rendering contexts, not full campaign traversal or human playtest.",
+    "Generated game walks; film likeness and motion fidelity are not certified."
+  ],
+  "chromium": "154.0.8037.57",
+  "sourceAfter": {
+    "dlc/covenant/index.html": "120ad251dfa7fab62837e929bf6a6ae69c790f266b28dd6da6a97617cf1336f2",
+    "dlc/covenant/sprites-v011.json": "e3e1b01c45e8ddf3c4f6fece498f7cb47bdcbdf728efecf644c176ec605b6f65",
+    "modules/covenant/dlc/covenant/sprite-art-v011.js": "db7892f6c629a17c62799b1fb6706063797e097b343c67725337e3300fb9bc2b",
+    "modules/covenant/dlc/covenant/sprite-registry-v011.js": "0ddcffc2a24434502b628119e190720e317070b89afca6270ef6a499f93e52f4",
+    "modules/covenant/dlc/covenant/core.js": "6052d2b6ce8c31308f55512126f72613133e206dc937afcfd196e2699d92fadf",
+    "modules/covenant/dlc/covenant/content.js": "bb75178f8beaa504e393251c44a2aceec851318175642082cf4b5b6d90c4e680",
+    "assets/openai/sprites/alien-covenant-v021/manifest.json": "2e5d7f9441874aa1b0484efd9a0550fa86bb2d34d3edd54032b90b5e0c7ed21e",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-01.png": "4c1e46dd8f2ad5075ec60436509ae3de166f99fb632a31ca822ba8a7b26319ea",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-02.png": "48c5da24066c2692da46ceceea5d7f83d67dbae51905fee4e039ff9b1dd0032b",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-03.png": "af6849853aa05465ed335814b481e89e6a2f47d7e1445a27830d8e1b4c4056cc",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-04.png": "854eead830e02029f963204830bdc39dba0c2d5e810dbdf3abd314780506ed6f",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-05.png": "032e259179381a4a81e8858cbc422b6d7aee6fd5dfe6b97db329a848a25ca743",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-06.png": "3dbff1fefb844cc3eab4576e52de110e0331d78f69b76320f5a6eac66ee8c7a3",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-07.png": "a6140d99af7892dc6b302da7b118353ff1875c01359c8e0b0c233c42271149a8",
+    "assets/openai/sprites/alien-covenant-v021/faris-walk-08.png": "f46b7c83872564e320cb3e136941764d4a8b1635923d13cf605e812c1cd7fd55"
+  }
+}

@@ -4,6 +4,236 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## Lot 10 — portique, conduite avec vanne et turbine
+
+Trois nouveaux originaux ImageGen, soit **3 088 931 octets**, portent le
+registre à **97 PNG runtime**. Chaque référence de géométrie est un rendu
+Canvas complet d’un vrai objet du modèle v0.9, avant raccordement du PNG.
+La console précédente fournit uniquement les matériaux et la palette. Les
+sorties sont conservées byte-identiques, sans retouche, recadrage ou conversion.
+
+Les **douze consommateurs décoratifs** couvrent six portiques, quatre conduites
+avec vanne et deux turbines. La turbine dotée d’une emprise physique conserve
+son dessin natif intégral. Les vannes d’objectif et leurs tableaux de pression,
+les passages et les autres objets interactifs gardent leurs propres dessins,
+libellés, signaux et règles. Ces trois corps décoratifs sont statiques dans le
+modèle : le rotor de cette turbine n’est pas le ventilateur animé.
+
+Les enveloppes issues des vrais appels Canvas mesurent 233 × 237 pour le
+portique, 218 × 131 pour la conduite et 224 × 172 pour la turbine. Les PNG
+entiers gardent leur ratio, leur transparence et leur ancre basse ; ils sont
+contenus dans ces enveloppes sans étirement. Les proportions générées, détails
+et matériaux restent des adaptations du projet, **exact: false** ; aucune
+fidélité film/roman 1:1 n’est certifiée. Une image absente ou invalide laisse
+le rendu natif complet. La bible suit **178 sujets sans image dédiée** et
+**177 fiches sans aucune image**, avec ses huit illustrations inchangées.
+
+L’historique des candidats rejetés a été relu : les écarts de qualité ou
+transparence des accessoires médicaux, du casier, de la plante et du panneau
+incendie avaient déjà été remplacés par leurs versions admises. Le M41A avait
+un premier écart de silhouette, puis une correction refusée par le service.
+Aucun de ces refus de service, ni la tentative adulte explicitement bloquée
+par modération, n’a été relancé dans ce lot.
+
+La recette passe **38 tests Node** et **310 contrôles Chromium**, avec
+les **97 PNG décodés**, **30 captures** et aucune erreur JavaScript, HTTP
+ou réseau. Ses limites figurent dans le registre de génération. Les départs
+importés sont déclarés ; ils ne constituent pas une traversée continue de la
+colonie. Les consommateurs sont relevés dans les véritables frames du jeu,
+avec captures desktop et mobile, collision et contournement par les commandes
+natives, manipulation du tableau de pression sur E et boutons, puis recharge
+de page. Le cache hors ligne et une campagne complète restent hors du parcours.
+
+## Lot 9 — grille, panneau et caisse de fret
+
+Trois nouveaux originaux ImageGen, soit **4 649 920 octets**, portent le
+registre à **94 PNG runtime**. Les références principales sont des rendus
+Canvas complets des objets v0.9 réellement présents ; le PNG de console
+précédent sert uniquement de référence de matériaux et de palette. Les
+fichiers livrés restent byte-identiques aux sorties, sans retouche,
+recadrage ou conversion.
+
+Le raccord couvre **neuf consommateurs décoratifs** : six grilles dans les
+trois conduits, le panneau fermé de la navette et les deux caisses de fret
+du magasin. Les **neuf caisses avec emprise physique** gardent leur dessin
+natif intégral, dont le libellé SERVICE. La légende W-Y des deux caisses
+décoratives est peinte par le texte natif au-dessus de la plaque vierge du
+PNG. Les portails, objectifs, conteneurs interactifs, écrans et signaux
+restent gérés par leurs consommateurs natifs.
+
+Les enveloppes proviennent des véritables appels Canvas : grille 134 × 65,
+panneau 115 × 170 et caisse 106 × 73 unités du modèle. Chaque PNG garde son
+ratio complet et son ancre basse ; il est contenu dans l’enveloppe sans
+étirement. Les proportions générées diffèrent légèrement du dessin de
+référence : ce sont des adaptations du projet, sans fidélité film/roman
+1:1 certifiée. Une image absente ou invalide restitue le dessin natif.
+La bible suit désormais **181 sujets sans image dédiée** et **180 fiches
+sans aucune image** ; les variantes physiques restent un travail distinct.
+
+La recette locale passe **38 tests Node** et **283 contrôles Chromium**,
+avec les **94 PNG décodés**, **23 captures** et aucune erreur JavaScript,
+HTTP ou réseau. Ses limites sont consignées dans le registre de génération.
+Les salles sont des départs déclarés, importés par l’interface ordinaire ;
+les conduits utilisent Newt au chapitre d’index 6 et la navette Brackett au
+chapitre d’index 13. Le premier décor caisse reste partiellement masqué par
+le volet natif : ses appels de rendu sont observés, tandis que le second
+est centré pour les captures. Les observations des neuf consommateurs ne
+signifient donc pas neuf silhouettes simultanément visibles. Collision,
+détour en profondeur, ouverture sur E, transfert de la réserve finie et
+recharge de page utilisent les véritables commandes du jeu. Aucun parcours
+continu de campagne, cache hors ligne ou nouveau résultat CI n’est revendiqué.
+
+## Lot 8 — console, loisirs et buanderie, 3 décembre 2026
+
+Trois nouveaux originaux ImageGen, soit **5 070 751 octets**, portent le
+registre à **91 PNG runtime**. La console technique, la borne de loisirs
+et la machine de buanderie reprennent leurs silhouettes et composants des
+dessins Canvas v0.9 du projet. Le PNG `prop-vending` fournit uniquement une
+référence de matériaux et de palette. Les sorties PNG restent byte-identiques
+aux originaux livrés, sans retouche, recadrage ou conversion.
+
+La couverture est précisément de **13 placements décoratifs** : huit consoles
+sur dix, deux bornes sur trois et trois machines sur quatre. Les quatre
+exemplaires avec emprise physique restent sous rendu natif intégral. Les
+postes synthétiques d’objectif et d’interaction restent également natifs :
+aucun écran actif, libellé, signal ou retour d’action n’est masqué par un décor.
+Ces trois corps décoratifs sont statiques dans le modèle original, y compris
+lors des changements de phase, de temps ou de circuit électrique.
+
+Les enveloppes sont mesurées depuis les véritables appels Canvas : console
+90 × 78, borne 92 × 176, machine 115 × 104 unités du modèle. Chaque PNG est
+contenu dans son enveloppe, garde son ratio complet et son ancre basse ; une
+image absente ou invalide restitue le dessin natif. Ces mesures sont des choix
+du projet, sans cotation officielle ni fidélité film/roman 1:1 certifiée.
+
+La bible conserve **279 fiches** et passe à **184 sujets sans image dédiée**
+et **183 fiches sans aucune image associée**. Les trois familles ont désormais
+une image propre ; leurs exemplaires physiques et les animations manquantes
+restent des travaux distincts. Aucune nouvelle tentative n’a été faite pour
+l’adulte dont la génération avait été refusée.
+
+La recette locale passe **38 tests Node** et **245 contrôles Chromium** en
+mode DLC seul, avec les 91 PNG décodés et seize captures. Neuf positions de
+départ de salle, importées depuis des sauvegardes validées, permettent
+l’observation des treize placements décoratifs dans leurs consommateurs réels.
+Trois approches de collision sont également déclarées : D rencontre l’emprise,
+puis W (alias Z) / D permet de la contourner en profondeur, sans changer l’obstacle. E
+réalise le véritable objectif du tableau de service ; une recharge ordinaire
+conserve cette progression. Les captures des trois familles en 1440 × 1000 et
+390 × 844 ont été relues. Ces départs importés ne constituent pas une traversée
+continue de la colonie ni une validation artistique 1:1. Le cache hors ligne et
+une campagne complète restent hors de ce parcours.
+
+## Lot 7 — adulte et corps inertes, 2 décembre 2026
+
+Trois nouveaux raccordements portent le registre à **88 PNG runtime**.
+Ce sont **trois copies byte-identiques de fichiers déjà présents**, soit
+**5 234 141 octets** : référence utilisateur du Warrior nervuré pour l'adulte
+immobile, corps inerte du Warrior du DLC Aliens1986 V116 et corps inerte
+du facehugger V124. Aucun nouveau PNG unique n'a été généré dans ce lot.
+La tentative ImageGen d'adulte vivant a été refusée au stade de sortie et
+n'a produit aucun fichier ; son échec reste consigné séparément.
+
+L'adulte remplace son corps vectoriel lorsqu'il est réellement immobile,
+y compris dans une scène mise en pause. Marche, poursuite, préparation
+d'attaque, frappe de volet et entrée en conduit gardent leurs présentations
+natives et leurs avertissements. Le corps inerte n'est sélectionné que
+pour une créature dont les PV sont déjà nuls et l'état déjà `dead` ; il ne
+produit ni élimination, ni acide, ni ressource. Une image absente, invalide
+ou impossible à dessiner restitue le rendu natif complet.
+
+Le choix des identités et des états vient du modèle Fleuve existant ; les
+échelles et ancrages restent des réglages de présentation. Les copies
+conservent leurs pixels et leur transparence d'origine. Ces poses fixes
+ne constituent ni une animation complète de décès, ni une locomotion,
+ni une certification de fidélité film/roman 1:1.
+
+La bible reste à **279 fiches**. L'adulte n'est plus un sujet dépourvu de
+PNG : **187 sujets sans image dédiée** et **186 fiches sans aucune image**
+restent suivis. Les deux états de corps inerte complètent des consommateurs
+réels ; les mouvements et gestes absents restent explicitement ouverts.
+
+La recette locale passe **38 tests Node** et **216 contrôles Chromium en
+mode DLC seul**, avec les 88 PNG décodés et dix captures. Deux rencontres
+vivantes sont préparées par des sauvegardes validées et importées par
+l'interface ordinaire. Les tirs réels sur F produisent trois impacts pour
+l'adulte et un pour le facehugger, une élimination et une flaque d'acide
+native chacun ; aucun résultat n'est injecté. Export et import conservent
+le corps, l'acide, les munitions et les compteurs. Le validateur historique
+vide uniquement le cache de navigation `enemy.path`, normalisation
+explicitement contrôlée. Les captures des deux corps inertes ont été relues
+à l'échelle du jeu. Ce parcours borné ne remplace pas une campagne complète.
+
+## Lot 6 — Marines debout au M41A et Newt accroupie, 2 décembre 2026
+
+Trois nouveaux PNG, soit **5 230 262 octets**, portent le registre à **85
+images**. Brackett et Paris possèdent désormais chacun leur propre pose
+debout au M41A : elle est utilisée par le joueur et les présences de scène
+quand ils sont immobiles avec cette arme. Les mêmes visages, costumes et
+équipements sont repris des PNG admis ; le dessin M41A natif V117 fournit
+la référence supplémentaire de l'arme. Tir, visée, mouvement, blessure,
+rechargement et M240 gardent leur présentation native.
+
+Newt dispose d'une pose accroupie sans arme, appelée par la touche **C**.
+Elle conserve la tenue de début de colonie et ses deux bretelles. La phase
+3, après la chute, reprend le dessin natif correspondant à son costume
+tardif ; la nouvelle pose n'est pas appliquée à cette variante. Aucune
+dotation, collision, règle de mission ou sauvegarde n'est modifiée.
+
+Les trois PNG sont conservés entiers, sans retouche de pixels. Le registre
+de génération garde leurs prompts, références et mesures alpha. Les
+ancrages suivent les appuis et les hauteurs natives ; le sens opposé utilise
+le miroir du lecteur existant. Ce lot livre des poses fixes et ne certifie
+ni l'anatomie de chaque animation, ni une reproduction film/roman 1:1.
+
+La recette locale passe **36 tests Node** et **204 contrôles Chromium en
+mode DLC seul**, avec les 85 PNG décodés avant/après export et rechargement
+réels. Brackett est observé depuis une nouvelle partie ; Paris et Newt
+depuis deux fixtures validées importées par l'interface ordinaire, sans
+revendiquer les chapitres précédents comme joués. Les captures des deux
+Marines debout et de Newt accroupie ont été relues à l'échelle du jeu.
+La bible reste à 279 fiches et 188 sujets sans image dédiée : ces états
+complètent des identités déjà illustrées.
+
+## Lot 5 — poses accroupies de Brackett et Paris, 2 décembre 2026
+
+Le registre contient désormais **82 PNG**, dont quatre nouveaux originaux
+totalisant **5 127 225 octets**. Brackett et Paris possèdent chacun une pose
+accroupie avec M41A et une pose accroupie mains vides. Les images reprennent
+leurs identités et costumes des PNG debout du projet ; le M41A utilise le
+dessin natif V117 comme référence supplémentaire. Les octets antérieurs sont
+conservés, et aucun nouveau fichier n'est issu d'une retouche de pixels.
+
+La touche **C** appelle réellement la pose M41A du personnage vivant quand
+il est immobile, accroupi et porte cette arme. Marche, visée, tir,
+rechargement, blessure, passage et M240 gardent leur rendu natif. Une image
+absente ou en erreur restitue le corps natif complet. Les deux poses mains
+vides ne sont sélectionnées que si le consommateur fournit explicitement
+`stowed` ; aucun nouveau bouton de rangement d'arme n'est ajouté au jeu.
+
+Les ancrages suivent les deux semelles, les silhouettes au seuil alpha ≥ 16
+et la hauteur du corps accroupi du renderer (`h × .79 × .67 + 36`). Ces
+mesures sont des unités du projet. Les quatre PNG restent des poses fixes,
+sans cycle de marche, animation de tir ou fidélité romanesque 1:1 certifiée.
+Le registre de génération conserve les références, prompts et limites de
+revue ; de faibles pixels alpha et de fins liserés périphériques restent
+présents dans les originaux natifs.
+
+La bible reste à **279 fiches** et **188 sujets sans image dédiée** : ces
+quatre états améliorent deux identités déjà illustrées, sans supprimer
+artificiellement d'autres manquants. Les illustrations de production restent
+au nombre de huit et conservent leur usage documentaire.
+
+La vérification locale de ce lot passe **34 tests Node** et **194 contrôles
+Chromium en mode DLC seul**. La recette ouvre le jeu, emploie la touche C
+sur Brackett, vérifie le retour debout, marche, exporte et recharge réellement
+la sauvegarde, puis décode et dessine les 82 PNG. Paris est contrôlée par
+la même touche après import ordinaire d'une fixture validée du chapitre 9 ;
+les huit chapitres précédents ne sont pas présentés comme joués. Les deux
+captures accroupies ont été relues à l'échelle du jeu. Ce résultat local
+ne constitue ni une recette du titre hôte, ni une campagne complète, ni une
+validation humaine ou artistique 1:1.
+
 ## Lot 4 — huit illustrations documentées dans la bible
 
 Le 26 novembre 2026, huit études visuelles complètent la
@@ -201,3 +431,8 @@ La construction historique du lot 2 a validé le manifeste de 70 images et recon
 dérivé. La recette du lot 2 porte sur les proportions, les légendes et la
 composition dans les scènes réelles ; le bilan historique du lot 1 reste
 identifié séparément.
+
+
+## Passe7 — quatre objets de niveau, 3 décembre2026
+
+Le catalogue passe à101 PNG runtime, en conservant les97 antérieurs. Les nouveaux originaux sont `prop-bed`, `prop-tank`, `prop-beacon` et `prop-fuel`. Ils habillent24 placements décoratifs existants ; les huit variantes physiques, les objectifs, leurs collisions, les commandes E et les sauvegardes restent natifs. La couverture de lit, l’écran de cuve, le feu/halo de balise et le texte FUEL sont redessinés par le moteur au-dessus des corps PNG. Les images sont entières, sans retouche, étirage ni certification1:1. La cuve comporte une bande de renfort supplémentaire ; sa silhouette plus étroite est contenue par mise à l’échelle uniforme dans l’enveloppe native.

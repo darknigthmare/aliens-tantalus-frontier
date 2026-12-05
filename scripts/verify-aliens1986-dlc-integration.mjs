@@ -42,6 +42,13 @@ import {
   ALIENS1986_RASTER_BASELINE_V123, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123,
   ALIENS1986_RASTER_ASSET_ROOT_V123, ALIENS1986_RASTER_ASSET_FILES_V123,
   ALIENS1986_RASTER_ASSET_DIRECTORIES_V123,
+  ALIENS1986_RASTER_SOURCE_SHA256_V124, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V124, reviewedAliens1986RasterDigestV124,
+  ALIENS1986_RASTER_SOURCE_SHA256_V125, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V125, reviewedAliens1986RasterDigestV125,
+  ALIENS1986_RASTER_SOURCE_SHA256_V126, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V126, reviewedAliens1986RasterDigestV126,
+  ALIENS1986_RASTER_SOURCE_SHA256_V127, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V127, reviewedAliens1986RasterDigestV127,
+  ALIENS1986_RASTER_SOURCE_SHA256_V128, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V128, ALIENS1986_RASTER_SOURCE_ONLY_FILES_V128, reviewedAliens1986RasterDigestV128,
+  ALIENS1986_RASTER_SOURCE_SHA256_V129, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V129, ALIENS1986_RASTER_SOURCE_ONLY_FILES_V129, reviewedAliens1986RasterDigestV129,
+  ALIENS1986_RASTER_SOURCE_SHA256_V130, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130, reviewedAliens1986RasterDigestV130,
   compileAliens1986RecoveryManifest, publicAliens1986DlcPathAdmission,
   reviewedAliens1986Recovery, verifyAliens1986DlcAdmissions, verifyAliens1986Runtime,
   verifyAliens1986RasterSourcesV116, reviewedAliens1986RasterDigestV117, reviewedAliens1986RasterDigestV118, reviewedAliens1986RasterDigestV119, reviewedAliens1986RasterDigestV120, reviewedAliens1986RasterDigestV121, reviewedAliens1986RasterDigestV122, reviewedAliens1986RasterDigestV123,
@@ -56,6 +63,7 @@ import {
   compileAliens1986RasterSupplementV121, SUPPLEMENT_SHA256_V120, SUPPLEMENT_PATH_V121, SUPPLEMENT_IDS_V121,
   compileAliens1986RasterSupplementV122, SUPPLEMENT_SHA256_V121, SUPPLEMENT_PATH_V122, SUPPLEMENT_IDS_V122,
   compileAliens1986RasterSupplementV123, SUPPLEMENT_SHA256_V122, SUPPLEMENT_PATH_V123, SUPPLEMENT_IDS_V123,
+  SUPPLEMENT_PATH_V124, SUPPLEMENT_PATH_V126, SUPPLEMENT_PATH_V127, SUPPLEMENT_PATH_V130,
 } from './derive-aliens1986-raster-v116.mjs';
 import { AVP_ALIENS_INCOMING_SOURCES_20261125, reviewedAliensIncomingDigest20261125 } from './audit-dlc-avp-2004-20261125.mjs';
 import {
@@ -386,16 +394,16 @@ test('a built tree rejects the recovered corpus even when its files are valid', 
   await assert.rejects(verifyAliens1986DlcAdmissions(directory, { built: true }), /Changed Aliens 1986 runtime/);
 });
 
-test('the builder adds V123 while preserving V114 and all 164 earlier records', async t => {
+test('the builder binds V130 while preserving V114 and all172 predecessors as an exact prefix', async t => {
   const output = await temp(t);
   const originalHtml = await readFile(join(root, ALIENS1986_RUNTIME_ROOT, 'game.html'));
   const derivative = await renderAliens1986RasterV116({ root });
   const result = await buildAliens1986Dlc(root, output);
   assert.equal(result.runtimeFiles, 2);
   assert.equal(result.rasterRevision, 116);
-  assert.equal(result.rasterAssetRevision, 123);
-  assert.equal(result.rasterExtensionRevision, 123);
-  assert.equal(result.rasterAssets, 166);
+  assert.equal(result.rasterAssetRevision, 130);
+  assert.equal(result.rasterExtensionRevision, 130);
+  assert.equal(result.rasterAssets, 174);
   assert.equal(result.rasterAssets, derivative.assets.length);
   assert.equal(result.gameSha256, derivative.sha256);
   assert.deepEqual((await readdir(output)).sort(), ['assets', 'dlc']);
@@ -420,8 +428,18 @@ test('the builder adds V123 while preserving V114 and all 164 earlier records', 
   const v122Manifest = JSON.parse(await readFile(join(root, SUPPLEMENT_PATH_V122), 'utf8'));
   const v123Manifest = JSON.parse(await readFile(join(root, SUPPLEMENT_PATH_V123), 'utf8'));
   assert.deepEqual(derivative.assets.slice(155,164),v122Manifest.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
-  assert.deepEqual(derivative.assets.slice(164),v123Manifest.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
-  for (const asset of [derivative.assets[0], derivative.assets[123], derivative.assets[130], derivative.assets[141], derivative.assets[147], derivative.assets[151], derivative.assets[155], derivative.assets[164]]) {
+  assert.deepEqual(derivative.assets.slice(164,166),v123Manifest.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
+  const v124Manifest = JSON.parse(await readFile(join(root, SUPPLEMENT_PATH_V124), 'utf8'));
+  const v126Manifest = JSON.parse(await readFile(join(root, SUPPLEMENT_PATH_V126), 'utf8'));
+  assert.deepEqual(derivative.assets.slice(166,169),v124Manifest.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
+  assert.deepEqual(derivative.assets.slice(169,170),v126Manifest.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
+  const v127Manifest = JSON.parse(await readFile(join(root, SUPPLEMENT_PATH_V127), 'utf8'));
+  assert.deepEqual(derivative.assets.slice(170,172),v127Manifest.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
+  const v130Manifest = JSON.parse(await readFile(join(root, SUPPLEMENT_PATH_V130), 'utf8'));
+  assert.equal(derivative.assets.slice(0, 172).length, 172);
+  assert.deepEqual(derivative.assets.slice(172), v130Manifest.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
+  assert.deepEqual(derivative.assets.slice(172).map(asset=>asset.id), ['door-frame-damaged', 'door-frame-reinforced']);
+  for (const asset of [derivative.assets[172], derivative.assets[173], derivative.assets[0], derivative.assets[123], derivative.assets[130], derivative.assets[141], derivative.assets[147], derivative.assets[151], derivative.assets[155], derivative.assets[164], derivative.assets[166], derivative.assets[169], derivative.assets[170], derivative.assets[171]]) {
     const bytes = await readFile(join(output, asset.path));
     await writeFile(join(output, asset.path), Buffer.from('unreviewed raster change'));
     await assert.rejects(verifyAliens1986Runtime(output, { built: true }), /Changed Aliens 1986 raster bytes/);
@@ -510,7 +528,7 @@ test('the builder adds V123 while preserving V114 and all 164 earlier records', 
     await assert.rejects(verifyAliens1986Runtime(output, { built }), /Aliens 1986 V123 raster symlink/);
     await rm(missingV123);
     await cp(join(root, ALIENS1986_RASTER_ASSET_FILES_V123[1]), missingV123);
-    assert.equal((await verifyAliens1986Runtime(output, { built })).rasterAssets, 166);
+    assert.equal((await verifyAliens1986Runtime(output, { built })).rasterAssets, 174);
   }
 });
 
@@ -524,7 +542,7 @@ test('the builder rejects a linked output before copying files through it', asyn
 
 test('each reviewed presentation input rejects changed bytes without rewriting the original inventory', async t => {
   const output = await temp(t);
-  const paths = [...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V116), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V117), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V118), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V119), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V120), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V121), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V122), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V123)];
+  const paths = [...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V116), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V117), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V118), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V119), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V120), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V121), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V122), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V123), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V124), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V125), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V126), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V127), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V128), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V129), ...Object.keys(ALIENS1986_RASTER_SOURCE_SHA256_V130)];
   for (const path of paths) {
     await mkdir(dirname(join(output, path)), { recursive: true });
     await cp(join(root, path), join(output, path));
@@ -973,12 +991,57 @@ test('V123 preserves seven manifests and rejects altered geometry, count and fid
   }
 });
 
-test('V123 continues only the derivative from the exact published V122 endpoint',async()=>{
+test('V123 through V130 continue only the derivative through their exact published predecessor endpoints',async()=>{
   const path='scripts/derive-aliens1986-raster-v116.mjs';
   assert.equal(ALIENS1986_RASTER_BASELINE_V123,'870a95c9f319f3caaa5f76498cbfb2e0f7be5dbf');
   assert.deepEqual(Object.keys(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123),[path]);
   assert.equal(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123[path].previousSha256,'6e356ed943bb6cf2b41ac31c5c7b77f306c46fb61430d36c9d5c9ff266fc5761');
-  assert.equal(reviewedAliens1986RasterDigestV123(path,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V122[path].currentSha256),hash(await readFile(join(root,path))));
+  assert.equal(reviewedAliens1986RasterDigestV123(path,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V122[path].currentSha256),ALIENS1986_RASTER_SOURCE_SUCCESSORS_V124[path].previousSha256);
+  const v124Endpoint=reviewedAliens1986RasterDigestV124(path,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123[path].currentSha256);
+  assert.equal(v124Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V124[path].currentSha256);
+  assert.deepEqual(Object.keys(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V125),[path]);
+  assert.deepEqual(Object.keys(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V126),[path]);
+  assert.equal(v124Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V125[path].previousSha256);
+  const v125Endpoint=reviewedAliens1986RasterDigestV125(path,v124Endpoint);
+  assert.equal(v125Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V125[path].currentSha256);
+  assert.equal(v125Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V126[path].previousSha256);
+  const v126Endpoint=reviewedAliens1986RasterDigestV126(path,v125Endpoint);
+  assert.equal(v126Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V126[path].currentSha256);
+  assert.deepEqual(Object.keys(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V127),[path]);
+  assert.equal(v126Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V127[path].previousSha256);
+  const v127Endpoint=reviewedAliens1986RasterDigestV127(path,v126Endpoint);
+  assert.equal(v127Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V127[path].currentSha256);
+  assert.deepEqual(Object.keys(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V128),[path]);
+  assert.equal(v127Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V128[path].previousSha256);
+  const v128Endpoint=reviewedAliens1986RasterDigestV128(path,v127Endpoint);
+  assert.equal(v128Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V128[path].currentSha256);
+  assert.deepEqual(Object.keys(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V129),[path]);
+  assert.equal(v128Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V129[path].previousSha256);
+  const v129Endpoint=reviewedAliens1986RasterDigestV129(path,v128Endpoint);
+  assert.equal(v129Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V129[path].currentSha256);
+  assert.deepEqual(Object.keys(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130),[path]);
+  assert.equal(v129Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130[path].previousSha256);
+  assert.equal(reviewedAliens1986RasterDigestV130(path,v129Endpoint),hash(await readFile(join(root,path))));
+  for(const ancestor of [ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123[path].currentSha256,v124Endpoint,v125Endpoint,v126Endpoint,v127Endpoint,v128Endpoint])
+    assert.throws(()=>reviewedAliens1986RasterDigestV130(path,ancestor),/Broken Aliens 1986 V130 presentation predecessor/);
+  for(const ancestor of [ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123[path].currentSha256,v124Endpoint,v125Endpoint,v126Endpoint,v127Endpoint])
+    assert.throws(()=>reviewedAliens1986RasterDigestV129(path,ancestor),/Broken Aliens 1986 V129 presentation predecessor/);
+  for(const ancestor of [ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123[path].currentSha256,v124Endpoint,v125Endpoint,v126Endpoint])
+    assert.throws(()=>reviewedAliens1986RasterDigestV128(path,ancestor),/Broken Aliens 1986 V128 presentation predecessor/);
+  for(const ancestor of [ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123[path].currentSha256,v124Endpoint,v125Endpoint])
+    assert.throws(()=>reviewedAliens1986RasterDigestV127(path,ancestor),/Broken Aliens 1986 V127 presentation predecessor/);
+  for(const [resolver,receipt,version] of [
+    [reviewedAliens1986RasterDigestV125,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V125[path],125],
+    [reviewedAliens1986RasterDigestV126,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V126[path],126],
+    [reviewedAliens1986RasterDigestV127,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V127[path],127],
+    [reviewedAliens1986RasterDigestV128,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V128[path],128],
+    [reviewedAliens1986RasterDigestV129,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V129[path],129],
+    [reviewedAliens1986RasterDigestV130,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130[path],130],
+  ]) {
+    for(const bad of [receipt.currentSha256,'0'.repeat(64),undefined])
+      assert.throws(()=>resolver(path,bad),new RegExp('Broken Aliens 1986 V'+version+' presentation predecessor'));
+    assert.equal(resolver('unrelated','stable'),'stable');
+  }
   assert.throws(()=>reviewedAliens1986RasterDigestV123(path,'0'.repeat(64)),/Broken Aliens 1986 V123 presentation predecessor/);
   assert.equal(reviewedAliens1986RasterDigestV123('unrelated','stable'),'stable');
 });
@@ -1094,4 +1157,36 @@ test('a published DLC is not mistaken for hidden developer tools while unknown d
   assert.equal(await findBuiltDevToolsPathV188(output), DEV_TOOLS_DEFAULT_PATH_V188);
   await mkdir(join(output, 'unexpected-folder'));
   await assert.rejects(findBuiltDevToolsPathV188(output), /exactly one hidden directory/);
+});
+
+
+test('V128 admits only its exact source files and nine documents, with no new PNG tree or build-time source leakage',()=>{
+  const dir='docs/development/aliens-1986-field-equipment-v128';
+  const docs=['README.md','bible.md','bible.json','manifest.json','index.html','references.md','binding-ledger.json','verification.json','scope-audit.md'].map(name=>dir+'/'+name);
+  assert.deepEqual(ALIENS1986_RASTER_SOURCE_ONLY_FILES_V128.filter(path=>path.startsWith('docs/')).sort(),docs.sort());
+  assert.equal(ALIENS1986_RASTER_SOURCE_ONLY_FILES_V128.length,13);
+  for(const path of ALIENS1986_RASTER_SOURCE_ONLY_FILES_V128){assert.equal(publicAliens1986DlcPathAdmission(path),true,path);assert.equal(publicAliens1986DlcPathAdmission(path,{built:true}),false,path);assert.equal(publicAliens1986DlcPathAdmission(path,{directory:true}),false,path);}
+  for(const path of ['modules/aliens-1986/v128','modules/aliens-1986/v128/qa',dir]){assert.equal(publicAliens1986DlcPathAdmission(path,{directory:true}),true);assert.equal(publicAliens1986DlcPathAdmission(path,{directory:true,built:true}),false);}
+  for(const path of ['modules/aliens-1986/v128/private.mjs',dir+'/private.json',dir+'/unreviewed/file.json'])assert.equal(publicAliens1986DlcPathAdmission(path),false,path);
+  for(const built of [false,true])for(const path of ['assets/dlc/aliens-1986/v128','assets/dlc/aliens-1986/v128/props','assets/dlc/aliens-1986/v128/props/medical-kit.png'])for(const directory of [false,true]){
+    assert.equal(publicAliens1986DlcPathAdmission(path,{built,directory}),false,path);
+    assert.equal(publicReleasePathAdmissionV123(path,{built,directory}),null,'V123 middleware defers raster paths; the global checker must still reject: '+path);
+    assert.equal(isPublicDistributionPathV86(path,{built,directory}),false,path);
+  }
+});
+
+
+test('V129 admits only its exact source files and nine documents while refusing every ungenerated raster sibling',()=>{
+  const dir='docs/development/aliens-1986-door-frames-v129';
+  const docs=['README.md','bible.md','bible.json','manifest.json','index.html','references.md','binding-ledger.json','verification.json','scope-audit.md'].map(name=>dir+'/'+name);
+  assert.deepEqual(ALIENS1986_RASTER_SOURCE_ONLY_FILES_V129.filter(path=>path.startsWith('docs/')).sort(),docs.sort());
+  assert.equal(ALIENS1986_RASTER_SOURCE_ONLY_FILES_V129.length,13);
+  for(const path of ALIENS1986_RASTER_SOURCE_ONLY_FILES_V129){assert.equal(publicAliens1986DlcPathAdmission(path),true,path);assert.equal(publicAliens1986DlcPathAdmission(path,{built:true}),false,path);assert.equal(publicAliens1986DlcPathAdmission(path,{directory:true}),false,path);}
+  for(const path of ['modules/aliens-1986/v129','modules/aliens-1986/v129/qa',dir]){assert.equal(publicAliens1986DlcPathAdmission(path,{directory:true}),true);assert.equal(publicAliens1986DlcPathAdmission(path,{directory:true,built:true}),false);}
+  for(const path of ['modules/aliens-1986/v129/private.mjs',dir+'/private.json',dir+'/unreviewed/file.json'])assert.equal(publicAliens1986DlcPathAdmission(path),false,path);
+  for(const built of [false,true])for(const path of ['assets/dlc/aliens-1986/v129','assets/dlc/aliens-1986/v129/architecture','assets/dlc/aliens-1986/v129/architecture/door-frame.png'])for(const directory of [false,true]){
+    assert.equal(publicAliens1986DlcPathAdmission(path,{built,directory}),false,path);
+    assert.equal(publicReleasePathAdmissionV123(path,{built,directory}),null,'V123 middleware defers raster paths; global must reject: '+path);
+    assert.equal(isPublicDistributionPathV86(path,{built,directory}),false,path);
+  }
 });

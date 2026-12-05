@@ -95,11 +95,11 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
           "$RUNNER_TEMP/covenant-v011-tools/bin/python" -B scripts/qa-covenant-v011.py --root dist --source-root . --output "$RUNNER_TEMP/covenant-v011-evidence/browser"
-      - name: Cumulative original PNG pack and offline animation catalogue
+      - name: Frozen V017 original PNG pack and offline animation catalogue (81-image historical fixture)
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
-          "$RUNNER_TEMP/covenant-v011-tools/bin/python" -B scripts/package-covenant-sprites-v017.py --output "$RUNNER_TEMP/covenant-v017-pack" 2>&1 | tee "$RUNNER_TEMP/covenant-v011-evidence/package-v017.log"
+          "$RUNNER_TEMP/covenant-v011-tools/bin/python" -B scripts/build-covenant-bible-v019.py --package-history v017 --output "$RUNNER_TEMP/covenant-v017-pack" 2>&1 | tee "$RUNNER_TEMP/covenant-v011-evidence/package-v017.log"
           "$RUNNER_TEMP/covenant-v011-tools/bin/python" -B scripts/qa-covenant-catalogue-v017.py --catalogue "$RUNNER_TEMP/covenant-v017-pack/ALIEN_COVENANT_SPRITES_V0.17/index.html" --output "$RUNNER_TEMP/covenant-v011-evidence/catalogue"
       - name: Preserve logs, reached-scene screenshots and declared fixture captures
         if: always()

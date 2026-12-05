@@ -1,0 +1,1004 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "repository": "darknigthmare/aliens-tantalus-frontier",
+  "baseCommit": "cea3d4ba0c284923d89f3f35d504f96e38c1506f",
+  "branch": "codex/bibles-continuation-20261202",
+  "pullRequest": "https://github.com/darknigthmare/aliens-tantalus-frontier/pull/89",
+  "scope": "Fourth continuation across all active bibles. Twenty original production PNGs, frozen product validated globally; later QA-only corrections validated separately with unchanged public product files. No claim that all remaining bible work or1:1 art is complete.",
+  "newOriginalPngCount": 20,
+  "newOriginalPngs": [
+    {
+      "path": "assets/dlc/aliens-1986/v127/characters/hicks-defeated-right.png",
+      "bytes": 1851562,
+      "sha256": "91b4b24a805cfa013b74a23eba32ab9c5d663f1ac408047556e16d3daccceb67",
+      "size": [
+        1983,
+        793
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/dlc/aliens-1986/v127/characters/hudson-defeated-right.png",
+      "bytes": 2157014,
+      "sha256": "043d365ea0dc9aacaf16ea718bbe951fc247e98f8033f67e7dfe5de24da2474d",
+      "size": [
+        2172,
+        724
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-01.png",
+      "bytes": 2023012,
+      "sha256": "17fda0238f95020013495184cef5eb48e78428b2627be9facfa613bff9eba1f7",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-02.png",
+      "bytes": 1948443,
+      "sha256": "a73f04991094084fb47e4a032dc98551d18ce4bdb194ec7b881661774b1c1a6e",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-03.png",
+      "bytes": 1856618,
+      "sha256": "9d32a35e9312184179890e3179c55801a21dad4a06ffdc66fdf2e9e22be3b2a5",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-04.png",
+      "bytes": 1913021,
+      "sha256": "8bb88e62513f779efb307c225e41d3b9644409dbb6604062bb78fef3f6604bfe",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-05.png",
+      "bytes": 1932882,
+      "sha256": "cd1533fddd105e5c592fe74bffac373330a2458095cb6e06ee730747dc0799e0",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-06.png",
+      "bytes": 1913000,
+      "sha256": "de5ad6f03163a141caf60f9b0bc0b74ccf64011281a2d7c4fba2758620adcb75",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-07.png",
+      "bytes": 1828215,
+      "sha256": "f32799d7f17b0a7c85b703335a2b5d0199d31cf5054649fea6a5ebac3a79cece",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v022/karine-walk-08.png",
+      "bytes": 1974536,
+      "sha256": "104e637149315d62d1618c65cefa2ce1647e8aa7e834c0b022a328f0560122c9",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v183/covenant-expedition/legs.png",
+      "bytes": 1659888,
+      "sha256": "5c455f06df00555287267d2a6047e9dd3f0d2be55fe87ea6317967cc3cc138b5",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v183/covenant-expedition/upper.png",
+      "bytes": 2069963,
+      "sha256": "eb6beca991f51fe732e243639517c8d431b4c0a438f306ca855a9c9e79dcba11",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v183/prometheus-expedition/legs.png",
+      "bytes": 1392103,
+      "sha256": "afc7c9a361e84766bbc0c9a93db948349c667f227d66c2e922992df85eda8fb0",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v183/prometheus-expedition/upper.png",
+      "bytes": 1659580,
+      "sha256": "de96cf653a1342ca239c8985faf982300f26250151576f0d79f99afc7d600781",
+      "size": [
+        1254,
+        1254
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-arcade.png",
+      "bytes": 1520701,
+      "sha256": "39afbcbb36b73fbb33ade2d41bbbf064d610358a14924acabc7d87eb2d40a4f3",
+      "size": [
+        907,
+        1734
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-console.png",
+      "bytes": 1915602,
+      "sha256": "5f9d7d6a7dabd62235b889ebfd59c0d541d68579cd1d95f77f5cf079173bd14f",
+      "size": [
+        1346,
+        1169
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-washer.png",
+      "bytes": 1634448,
+      "sha256": "3e71db67114265aded90cfc9e4c5cd36f831a74e889bab59317425bb9b89e670",
+      "size": [
+        1320,
+        1192
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/rahim-idle.png",
+      "bytes": 1652021,
+      "sha256": "64f1255e5751438bce8faefdd73db3e5b273d01b9093aec922b6d0e5303c1ced",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/yutani-idle.png",
+      "bytes": 1455116,
+      "sha256": "81b43c0e88379da4038ffc4400407175e483c8c8f9dfe64b8f1be523d68a1abd",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png",
+      "bytes": 1581347,
+      "sha256": "5724bd90e1287b3b122f3cc0b1fbd873e553d3c3a9cab60b9c4fc24118002536",
+      "size": [
+        1024,
+        1536
+      ],
+      "sourcePixelsChanged": false,
+      "verified1to1": false
+    }
+  ],
+  "exactCopiedPngCount": 0,
+  "approved1to1": 0,
+  "workstreams": [
+    {
+      "id": "player-costumes-v183",
+      "newOutfits": [
+        "franchise-prometheus-expedition",
+        "franchise-covenant-expedition"
+      ],
+      "newAtlases": 4,
+      "equippableFranchiseCostumes": 21,
+      "modularCostumes": 20,
+      "missingCostumesRemaining": 10,
+      "nodeTests": {
+        "new": 6,
+        "geometry": 23,
+        "shared": 69
+      },
+      "nativeChecks": 26,
+      "nativeCaptures": 201,
+      "coldCacheChecks": 6,
+      "evidence": "work/pass4-costumes/handoff.json",
+      "limits": [
+        "Vickers stunt suit without undocumented helmet; Tennessee IVA variant, not the yellow expedition suit.",
+        "Helmet and pack remain independent cosmetic slots; no functional protection, identity or weapon is granted.",
+        "The Propstore Vickers display is composite: Vickers stunt suit, IAN-labelled boots and M1 armour; it does not establish a complete screen-worn Vickers set."
+      ]
+    },
+    {
+      "id": "covenant-v022",
+      "newOriginalPngs": 8,
+      "productionPngs": 171,
+      "runtimePngs": 115,
+      "cataloguePngs": 56,
+      "cycles": 10,
+      "phases": 80,
+      "mobileNpcProfilesWithoutWalkRemaining": 10,
+      "spriteTests": 69,
+      "globalCovenantNodeTests": 87,
+      "nativeChecks": 84,
+      "cycleChecks": 22,
+      "evidence": "work/pass4-covenant/handoff-frozen.json",
+      "limits": [
+        "Karine uses her actual lander-hold patrol and chronological removal.",
+        "Walk amplitude is stylized; David remains incomplete and no failed generation is credited.",
+        "V017–V021 historical bibles and old image bytes remain unchanged."
+      ]
+    },
+    {
+      "id": "aliens1986-v127",
+      "newOriginalPngs": 2,
+      "productionPngs": 172,
+      "presentationExtensionRevision": 127,
+      "assetRevision": 127,
+      "newNodeTests": 6,
+      "predecessorNodeTests": 18,
+      "presentationChecks": 350,
+      "renderCases": 45,
+      "nativeJourneys": 4,
+      "evidence": "work/pass4-aliens/admissions-inputs.json",
+      "limits": [
+        "Hicks and Hudson defeat poses are alternate operation failure states, not filmed deaths.",
+        "The exact derived app.show hook exposes the existing failure controls without advancing paused gameplay.",
+        "Raw historical V114 source and the earlier V116 selector insertion remain unchanged."
+      ],
+      "productionPngsScope": "Pinned catalogue paths; this is not a count of fully integrated chronological actor states.",
+      "finalAliensNodeTests": 57,
+      "postQaPresentationChecks": 357,
+      "postQaPresentationScope": "The original350 presentation assertions plus7 source-preflight checks."
+    },
+    {
+      "id": "alien-earth",
+      "newCatalogueCharacters": [
+        "yutani",
+        "zaveri",
+        "rahim"
+      ],
+      "newWorldNpcs": 0,
+      "productionPngs": 27,
+      "humanSilhouettes": 18,
+      "charactersWithoutPngRemaining": 7,
+      "rasterTests": 38,
+      "derivativeChecks": 6,
+      "nativeChecks": 7,
+      "evidence": "work/pass4-earth/handoff.json",
+      "limits": [
+        "FX primary portraits document the upper clothing; unseen lower body and opposite view remain adaptations.",
+        "Yutani gaze, Zaveri belt and Rahim insignia are simplified; the FX alt spelling Zaverni is documented."
+      ]
+    },
+    {
+      "id": "river-of-pain",
+      "newOriginalPngs": 3,
+      "productionPngs": 91,
+      "decorativeInstances": 13,
+      "physicalInstancesKeptNative": 4,
+      "nativeRoomsObserved": 9,
+      "subjectsWithoutDedicatedImageRemaining": 184,
+      "subjectsWithoutAnyImageRemaining": 183,
+      "spriteNodeTests": 38,
+      "integrationNodeTests": 21,
+      "nativeChecks": 245,
+      "captures": 16,
+      "evidence": "work/pass4-river/receipt.json",
+      "limits": [
+        "Console, arcade and washer are original project designs based on the recovered Canvas geometry and material palette.",
+        "No physical or objective object is silently replaced; E advances the native objective and reload preserves it.",
+        "No retry or workaround of the earlier adult generation refusal."
+      ],
+      "productionPngsScope": "Runtime sprite registry: unique paths, including prior exact copies.",
+      "separateBibleIllustrationFiles": 8,
+      "pngPathsAcrossBothScopes": 99
+    },
+    {
+      "id": "player-stop",
+      "nodeTests": 19,
+      "sourceNativeChecks": 28,
+      "captures": 44,
+      "evidence": "work/pass4-player-stop/summary.json",
+      "limits": [
+        "Source-tree mode pins45served/local modules and14native images; this is separate from the final built artifact receipt.",
+        "The existing stance30px/contact0.5px/collision guards are unchanged."
+      ]
+    },
+    {
+      "id": "special-feed-reload",
+      "state": "FINAL_NATIVE_COVERAGE_PASS_QA_ONLY_DELTA_VALIDATED",
+      "evidence": "work/pass4-reload/",
+      "limits": [
+        "Final bonus requires a corroborated transfer receipt; restore never creates ammunition."
+      ],
+      "nodeTests": 97,
+      "targetedPrototypeChecks": 23,
+      "targetedPrototypeCells": 2,
+      "targetedPrototypeCaptures": 12,
+      "targetedPrototypeResumes": [
+        "tank"
+      ],
+      "independentReadOnlyReview": "No additional concrete bug found; no edits by reviewer",
+      "finalNativeMatrix": {
+        "uniqueCells": 64,
+        "nativeSingleEmptyProbes": 2,
+        "repeatMatrixObservations": 2,
+        "nativeResumes": [
+          "box",
+          "tank"
+        ],
+        "positiveChecks": 935,
+        "captures": 344,
+        "executionCount": 4
+      },
+      "qaAdmissionNodeTests": 12
+    }
+  ],
+  "validation": {
+    "state": "LOCAL_PRODUCT_GLOBAL_NATIVE_AND_TARGETED_QA_CHECKS_PASS",
+    "historicalEvidenceTransferred": false,
+    "oldReceiptTablesPreserved": [
+      {
+        "count": 69,
+        "jsonSha256": "41c92786a0b440f7539ccd9346889d4bc967ef04a5761d231df0a7e38d1747fe"
+      },
+      {
+        "count": 69,
+        "jsonSha256": "12877ddf8474955c07dd9f102fd04c23e4d3e53ec5c6f380d36d6e0ecb9b7de2"
+      },
+      {
+        "count": 72,
+        "jsonSha256": "47121b270dd40f8d3ea38cf84c0ddee4679e2707aac50307b0c2917fb51814e5"
+      }
+    ],
+    "sourceCheck": {
+      "passed": true,
+      "files": 7533,
+      "assets": 2231,
+      "privateDocuments": 0,
+      "sourceCommit": "e4b2786edcee7fbf1fe3a5e638a1d4bb4e335765"
+    },
+    "releaseBuild": {
+      "passed": true,
+      "sourceCommit": "e4b2786edcee7fbf1fe3a5e638a1d4bb4e335765",
+      "buildId": "143.0.0+e4b2786edcee",
+      "files": 3148,
+      "shell": 952,
+      "saveSchema": 52,
+      "manifestSha256": "3f5e67b16abe554e5e7b2a3ffe9c58827d67b506b6a9c657af41d66d9159cd48",
+      "buildInfoSha256": "46d934159540a7deb02df32ed3397598e1b3035263f7614efb554730a47af9f9"
+    },
+    "builtArtifactCheck": {
+      "passed": true,
+      "sourceCommit": "e4b2786edcee7fbf1fe3a5e638a1d4bb4e335765"
+    },
+    "nodeReleaseRun": {
+      "state": "PASS",
+      "sourceCommit": "e4b2786edcee7fbf1fe3a5e638a1d4bb4e335765",
+      "harnessClean": true,
+      "declaredUniqueFiles": 456,
+      "tests": 8613,
+      "pass": 8612,
+      "fail": 0,
+      "skipped": 1,
+      "durationMs": 2532491.446668,
+      "logSha256": "8712f08a0f9ccedc2004dc6cbcbaddf5f10cad2feea8938e70bb91fb932812c8",
+      "optionalSkip": "V176 optional physical V175 fixture has exact opaque reconstruction; optional physical fixture absent",
+      "scope": "Full run on frozen product commit, before separately validated QA-only deltas."
+    },
+    "nativeRig15Preflight": {
+      "passed": 393,
+      "profiles": 15,
+      "report": "work/pass4-ci/rigs-v163-native/report.json",
+      "scope": "Corrected V163 driver observing the previously frozen88ad23bb runtime; final build confirmation remains separate."
+    },
+    "previousHeadRemoteCi": {
+      "failed": [
+        "Native V163 trials: old fifteen-rig oracle rejects an admitted V197 Brute outro",
+        "Native V163 player: final stop spread31.28 exceeds unchanged30pixel bound",
+        "Native V163 weapons-title: physical feed transfer happens before completion and the tactical perfect bonus loses its transfer receipt"
+      ],
+      "successfulDlcChecks": [
+        "aliens1986",
+        "covenant",
+        "earth",
+        "host-roundtrips",
+        "dlc",
+        "rigs-v165"
+      ],
+      "logs": "work/pass4-ci/",
+      "headCommit": "cea3d4ba0c284923d89f3f35d504f96e38c1506f",
+      "observedMergeBuildCommit": "0a3027b52d79175cb51771bb95d4690e45db198a"
+    },
+    "fourthReceiptTable": {
+      "count": 71,
+      "jsonSha256": "f3c9be3924d8e7c15c3e2a030544c96dbd1c1b41b3f3c554e3044f658d8332c5"
+    },
+    "strictHistoricalChecks": {
+      "passed": 58,
+      "fail": 0,
+      "skipped": 0,
+      "originalHistoricalTestsUnchanged": 36,
+      "currentToBaselineInverseHosts": 9,
+      "previousRecoveryObjectsUnchanged": 4
+    },
+    "sharedAuditChecks": {
+      "passed": 134,
+      "fail": 0,
+      "skipped": 0,
+      "overlapsHistoricalChecks": true
+    },
+    "validatedProductCommit": "e4b2786edcee7fbf1fe3a5e638a1d4bb4e335765",
+    "initialFrozenE4ReceiptTable": {
+      "count": 69,
+      "jsonSha256": "53877c7003a5b9d5c34562da7735cf0c3da1a4e8f3f0c17a7ab1b718240084c4"
+    },
+    "nativePlayerFinal": {
+      "passed": 26,
+      "captures": 44,
+      "reportSha256": "204c6c1c5e27046c53bfdaa6a8742e7fe276856334f3a59bbe90c153b6be94c9",
+      "sourceCommit": "e4b2786edcee7fbf1fe3a5e638a1d4bb4e335765",
+      "sourceTreeMode": false,
+      "finalStopSpreadPixels": [
+        20.6257,
+        7.7653,
+        21.8709
+      ],
+      "unchangedSpreadBoundPixels": 30,
+      "maximumSupportDriftPixels": 0.017285,
+      "unchangedSupportDriftBoundPixels": 0.5,
+      "penetrationPixels": 0,
+      "identityStable": true,
+      "errors": 0
+    },
+    "nativeRig15Final": {
+      "passed": 393,
+      "profiles": 15,
+      "poseSamples": 180,
+      "nativeTerminalAdmissions": 15,
+      "captures": 60,
+      "reportSha256": "fe5195dedc043d71f0e7c692e672e0f82abb5e3e79c5aaa47fba134ba948146f",
+      "sourceCommit": "e4b2786edcee7fbf1fe3a5e638a1d4bb4e335765",
+      "harnessClean": true,
+      "identityStable": true,
+      "errors": 0,
+      "limits": "Fifteen disclosed one-HP native duels ended in CPU victories; no new claim about player victories, unlock menus, full locomotion or1:1 art."
+    },
+    "qaCommit": "981a584e6303df2e2d47bdda02ae7fc107da1bab",
+    "nativeReloadFinal": {
+      "status": "coverage-passed",
+      "identity": {
+        "sourceCommit": "e4b2786edcee7fbf1fe3a5e638a1d4bb4e335765",
+        "buildId": "143.0.0+e4b2786edcee",
+        "buildInfoSha256": "46d934159540a7deb02df32ed3397598e1b3035263f7614efb554730a47af9f9"
+      },
+      "manifestSha256": "3f5e67b16abe554e5e7b2a3ffe9c58827d67b506b6a9c657af41d66d9159cd48",
+      "matrixCells": 64,
+      "extraNailgunRepeatObservations": 2,
+      "acceptedObservations": 68,
+      "executionCount": 4,
+      "nativeSingleEmptyProbes": 2,
+      "nativeResumes": [
+        "box",
+        "tank"
+      ],
+      "attemptsIncludingRetainedTimingMisses": 68,
+      "checks": 935,
+      "captures": 344,
+      "separateFailureAdmissionCaptures": 2,
+      "aggregateSha256": "5cc604a8abb455408d4e2c2365ab9ff76ec5fb02c6354ca14a13c65d3c95cb3d",
+      "evidenceFiles": 418,
+      "evidenceManifestSha256": "1d5525d2a370f396627cb98dce21693acfec2a713c8fe1f88edd1e93a08340fc",
+      "scope": "Four disclosed executions; original A/B admission-oracle stops remain failed receipts. Their completed observations and initial emissions were rechecked by the exact corrected guard; C/D executed the corrected copy. Timing, simulation and transfer checks were unchanged.",
+      "receipts": [
+        {
+          "path": "work/pass4-reload/native-final-a/report.json",
+          "sha256": "0c511fb948aa1b21cdc7e156118b16a9290046a331ba0800899b320f297e42ca",
+          "originalStatus": "failed",
+          "role": "original-partial-before-011-admission",
+          "driverSha256": "69940034f8c2f5c467bdbd4222d384b738b1bf5a62c1b4e358fd4db51b5d76e2",
+          "checks": 457,
+          "captures": 164,
+          "acceptedMatrixCells": 32,
+          "acceptedSingleProbes": 0,
+          "nativeResumes": [
+            "box",
+            "tank"
+          ]
+        },
+        {
+          "path": "work/pass4-reload/native-final-b/report.json",
+          "sha256": "093ed3eb16b1ecc0d71486a59385e3954b7eb7788c3d05e977b668eef78a0daf",
+          "originalStatus": "failed",
+          "role": "original-partial-before-141-admission",
+          "driverSha256": "69940034f8c2f5c467bdbd4222d384b738b1bf5a62c1b4e358fd4db51b5d76e2",
+          "checks": 148,
+          "captures": 80,
+          "acceptedMatrixCells": 16,
+          "acceptedSingleProbes": 0,
+          "nativeResumes": []
+        },
+        {
+          "path": "work/pass4-reload/native-final-c/report.json",
+          "sha256": "d2dd7e81d22a8eacf76f94b32a1446a58c2f0c5c7af6bd694ce645244231e964",
+          "originalStatus": "passed",
+          "role": "corrected-cylinder-belt",
+          "driverSha256": "1062b9eb99e41a93083f0e6819a8553cb1eaf560b442bd78e2a9f3cabe6cdaa7",
+          "checks": 228,
+          "captures": 80,
+          "acceptedMatrixCells": 16,
+          "acceptedSingleProbes": 0,
+          "nativeResumes": []
+        },
+        {
+          "path": "work/pass4-reload/native-final-d/report.json",
+          "sha256": "29ec4ca4c629e4e9ce2326b0754f3a0ed0416bed84e480296f2c230c1955a013",
+          "originalStatus": "passed",
+          "role": "corrected-single-probes-with-disclosed-nailgun-repeats",
+          "driverSha256": "1062b9eb99e41a93083f0e6819a8553cb1eaf560b442bd78e2a9f3cabe6cdaa7",
+          "checks": 102,
+          "captures": 20,
+          "acceptedMatrixCells": 2,
+          "acceptedSingleProbes": 2,
+          "nativeResumes": []
+        }
+      ]
+    },
+    "postGlobalQaChanges": {
+      "paths": [
+        "scripts/qa-aliens1986-directions-v123.py",
+        "scripts/verify-aliens1986-raster-directions-v123.mjs",
+        "scripts/qa-reload-branches-v163.py",
+        "scripts/verify-reload-presentation-v163.mjs",
+        "scripts/audit-dlc-avp-2004-20261125.mjs"
+      ],
+      "productFilesChanged": 0,
+      "collectorUniqueFiles": 456,
+      "reason": "Complete current Aliens inventory and exact native-feed admission, with actual preflight and production-composition regressions; table4 re-frozen.",
+      "historicalAndChainTests": 58,
+      "sharedAuditTests": 134,
+      "sharedAuditOverlapsHistoricalTests": true,
+      "reloadNodeTests": 12,
+      "aliensNodeTests": 57,
+      "aliensPreflightChecks": 7,
+      "aliensNativeFixtureChecks": 33,
+      "aliensNodeLogSha256": "6beb5093c20324ed3ff22e8f79c0efdab3dbd12136bcba710284f9a6538dbe6a",
+      "reloadNodeLogSha256": "46526e2ef73cf24dcda48657f252c8e63ab2282cb3e89c47e562df54a35c483e",
+      "terminalSha256": "a9cbbe3c9f49bc649c03b71fac215e6b900b8f7b9435ff58e94fdb268f5bceee",
+      "historicVerifierSha256": "b6ea66f782a96c75b757244d69b16ed50fa52b4cf61d55bda43b72ad3e726096"
+    },
+    "finalSourceCheck": {
+      "passed": true,
+      "files": 7533,
+      "assets": 2231,
+      "privateDocuments": 0,
+      "qaCommit": "981a584e6303df2e2d47bdda02ae7fc107da1bab",
+      "scope": "QA commit with the final source-only report update; public product remains the frozen e4 artifact."
+    },
+    "remoteCi": "New head must receive its own CI result; no remote success is transferred from a previous head."
+  },
+  "visualReview": {
+    "reviewer": "root",
+    "scope": "Independent assistant visual inspection of the production board/native captures and source comparison page. This is not human/franchise 1:1 approval.",
+    "references": [
+      "work/pass4-covenant/board.png",
+      "work/pass4-costumes/review-preview.png",
+      "work/pass4-earth/browser-native/yutani-catalogue-desktop.png",
+      "work/pass4-earth/browser-native/zaveri-catalogue-desktop.png",
+      "work/pass4-earth/browser-native/rahim-catalogue-desktop.png",
+      "work/pass4-aliens/native-debug/native-defeat-390.png",
+      "work/pass4-river/browser-first/07-native-prop-console.png",
+      "work/pass4-river/browser-first/07-native-prop-arcade.png",
+      "work/pass4-river/browser-first/07-mobile-prop-washer.png"
+    ],
+    "approved1to1": 0
+  },
+  "remainingInventoryCrossCheck": {
+    "sourceCommit": "e4b2786edcee7fbf1fe3a5e638a1d4bb4e335765",
+    "counts": {
+      "costumes": {
+        "total": 31,
+        "equippable": 21,
+        "missing": 10
+      },
+      "covenant": {
+        "productionUniquePng": 171,
+        "runtimePng": 115,
+        "catalogueOnly": 56,
+        "cycles": 10,
+        "phases": 80,
+        "mobileProfilesWithoutWalk": 10
+      },
+      "earth": {
+        "pngs": 27,
+        "humanSilhouettes": 18,
+        "humansWithoutIndividualPng": 7
+      },
+      "river": {
+        "spriteRegistryPngs": 91,
+        "bibleOnlyIllustrations": 8,
+        "allUniquePngsBothScopes": 99,
+        "records": 279,
+        "withoutDedicated": 184,
+        "withoutAny": 183,
+        "contextOnlyException": "rop:lieux:aerial"
+      },
+      "aliens": {
+        "cataloguePngs": 172,
+        "uniqueIds": 172,
+        "allStatesIntegrated": false
+      }
+    },
+    "missingCostumes": [
+      {
+        "id": "franchise-nostromo-dallas-compression",
+        "name": "Combinaison de compression de Dallas",
+        "referenceStatus": "documented-primary-reference"
+      },
+      {
+        "id": "franchise-nostromo-ripley-compression",
+        "name": "Combinaison de compression de Ripley",
+        "referenceStatus": "documented-primary-reference"
+      },
+      {
+        "id": "franchise-david8",
+        "name": "Uniforme de David 8",
+        "referenceStatus": "reference-pending"
+      },
+      {
+        "id": "franchise-walter",
+        "name": "Uniforme de Walter",
+        "referenceStatus": "reference-pending"
+      },
+      {
+        "id": "franchise-rain-pressure",
+        "name": "Combinaison spatiale de Rain",
+        "referenceStatus": "documented-primary-reference"
+      },
+      {
+        "id": "franchise-romulus-hazmat",
+        "name": "Tenue de récupération contaminée",
+        "referenceStatus": "documented-primary-reference"
+      },
+      {
+        "id": "franchise-fireteam-specialist",
+        "name": "Tenue de spécialiste colonial",
+        "referenceStatus": "documented-primary-reference"
+      },
+      {
+        "id": "franchise-fireteam-ape-mk3",
+        "name": "Combinaison APE Mk.3",
+        "referenceStatus": "documented-primary-reference"
+      },
+      {
+        "id": "franchise-dark-descent-marine",
+        "name": "Tenue de marine de Lethe",
+        "referenceStatus": "reference-pending"
+      },
+      {
+        "id": "franchise-dark-descent-technician",
+        "name": "Tenue de technicien de Lethe",
+        "referenceStatus": "reference-pending"
+      }
+    ],
+    "covenantMovingProfilesWithoutWalk": [
+      {
+        "id": "walter-injured",
+        "name": "Walter — blessure / David déguisé",
+        "movingActorIds": [
+          "walter-nave",
+          "synthetic-return"
+        ],
+        "sourceReferenceIds": [
+          "ACOV-029"
+        ]
+      },
+      {
+        "id": "david",
+        "name": "David — hôte du sanctuaire",
+        "movingActorIds": [
+          "david-necropolis",
+          "david-court"
+        ],
+        "sourceReferenceIds": [
+          "ACOV-015"
+        ]
+      },
+      {
+        "id": "lope",
+        "name": "Sergent Lope — expédition",
+        "movingActorIds": [
+          "lope-landing"
+        ],
+        "sourceReferenceIds": [
+          "ACOV-011"
+        ]
+      },
+      {
+        "id": "tennessee-eva",
+        "name": "Tennessee — EVA",
+        "movingActorIds": [
+          "tennessee-eva"
+        ],
+        "sourceReferenceIds": [
+          "ACOV-013"
+        ]
+      },
+      {
+        "id": "rosenthal",
+        "name": "Rosenthal — expédition",
+        "movingActorIds": [
+          "rosenthal-expedition"
+        ],
+        "sourceReferenceIds": [
+          "ACOV-010"
+        ]
+      },
+      {
+        "id": "hallett",
+        "name": "Sergent Hallett — expédition",
+        "movingActorIds": [
+          "hallett-expedition"
+        ],
+        "sourceReferenceIds": [
+          "ACOV-012"
+        ]
+      },
+      {
+        "id": "ledward",
+        "name": "Ledward — expédition",
+        "movingActorIds": [
+          "ledward-expedition"
+        ],
+        "sourceReferenceIds": [
+          "ACOV-007"
+        ]
+      },
+      {
+        "id": "ankor",
+        "name": "Ankor — expédition",
+        "movingActorIds": [
+          "ankor-expedition"
+        ],
+        "sourceReferenceIds": [
+          "ACOV-001"
+        ]
+      },
+      {
+        "id": "cole",
+        "name": "Cole — expédition",
+        "movingActorIds": [
+          "cole-expedition"
+        ],
+        "sourceReferenceIds": [
+          "ACOV-003"
+        ]
+      },
+      {
+        "id": "weyland",
+        "name": "Peter Weyland — pièce blanche",
+        "movingActorIds": [
+          "weyland-opening"
+        ],
+        "sourceReferenceIds": [
+          "ACOV-018"
+        ]
+      }
+    ],
+    "earthMissing": [
+      {
+        "id": "chibuzo",
+        "name": "Chibuzo"
+      },
+      {
+        "id": "shmuel",
+        "name": "Shmuel"
+      },
+      {
+        "id": "malachite",
+        "name": "Malachite"
+      },
+      {
+        "id": "clem",
+        "name": "Clem"
+      },
+      {
+        "id": "petrovich",
+        "name": "Petrovich"
+      },
+      {
+        "id": "teng",
+        "name": "Teng"
+      },
+      {
+        "id": "sullivan",
+        "name": "Sullivan"
+      }
+    ],
+    "aliensNextMissing": [
+      {
+        "id": "m314-tracker",
+        "pngExists": true,
+        "missing": "Dedicated hand/pose integration",
+        "specificPrimaryFilmPropReference": "not associated; NECA marine secondary context only"
+      },
+      {
+        "id": "medical-kit",
+        "pngExists": true,
+        "missing": "Dedicated care gesture integration",
+        "specificPrimaryFilmPropReference": "not associated; generic studio medical context only"
+      },
+      {
+        "id": "door-frame",
+        "pngExists": true,
+        "missing": "Dedicated native jamb binding",
+        "specificPrimaryFilmPropReference": "not associated; general Hadley context only"
+      },
+      {
+        "id": "ripley-death-right",
+        "pngExists": false,
+        "missing": "Selector image absent",
+        "specificPrimaryFilmPropReference": "no corresponding filmed death associated; would require explicit game defeat adaptation"
+      },
+      {
+        "id": "newt-death-right",
+        "pngExists": false,
+        "missing": "Selector image absent",
+        "specificPrimaryFilmPropReference": "no corresponding filmed death associated; would require explicit game defeat adaptation"
+      }
+    ],
+    "riverAll184WithoutDedicatedImageSource": "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json",
+    "riverContextOnlyException": "rop:lieux:aerial",
+    "canonicalSourceFiles": [
+      "src/franchise-costumes-v119.js",
+      "docs/covenant/BIBLE_COVENANT_V022.json",
+      "docs/development/alien-earth-v12/inventory.json",
+      "docs/development/aliens-1986-defeats-v127/bible.json"
+    ]
+  },
+  "earthReferencePreparation": {
+    "sourcePage": "https://www.fxnetworks.com/shows/alien-earth/galleries/in-space-no-one",
+    "scope": "Official partial reference photographs for a future asset batch; no new production PNG or catalogue-status update in this pass.",
+    "summary": {
+      "targetCharacters": 7,
+      "distinctDownloadedAndVisuallyReviewedOfficialStillImages": 3,
+      "targetNamesExplicitlyAssociatedWithThoseImages": 5,
+      "individualIdentificationsCertain": 2,
+      "individualIdentificationStrongTextCue": 1,
+      "individualGroupPositionsUnresolved": 2,
+      "noUniquePrimaryVisualReferenceAdmitted": 2,
+      "fullBodyTurnaroundsOrWalkingReferencesObtained": 0,
+      "generatedImages": 0,
+      "repositoryEdits": 0,
+      "verified1to1": false
+    },
+    "stills": [
+      {
+        "id": "group",
+        "bytes": 984919,
+        "sha256": "cfeb9c3522cf225eea030e42f364f77c9babcf725ba5e67136bbe043395a4bcb",
+        "actualEncoding": "JPEG",
+        "width": 3000,
+        "height": 2000,
+        "sourceBytesUnmodified": true
+      },
+      {
+        "id": "clem",
+        "bytes": 872525,
+        "sha256": "0cd74aea578ff901cef8e23d2bac7b2f60d042529d30d9392fef4d22f5a367d3",
+        "actualEncoding": "JPEG",
+        "width": 3000,
+        "height": 2000,
+        "sourceBytesUnmodified": true
+      },
+      {
+        "id": "teng",
+        "bytes": 751605,
+        "sha256": "e7d9c8318836d714db24fb07df2fc2824e63956b5286e062582e966cfc52e2a5",
+        "actualEncoding": "JPEG",
+        "width": 3000,
+        "height": 2000,
+        "sourceBytesUnmodified": true
+      }
+    ],
+    "identification": [
+      {
+        "id": "chibuzo",
+        "status": "strong-text-cue-not-independent-caption",
+        "visibleCostume": [
+          "olive-green collared work shirt, buttoned flap chest pockets",
+          "dark name lettering above chest pocket, appears CHIBUZO",
+          "blue/yellow/orange sleeve badge"
+        ],
+        "fullBodyReferenceObtained": false
+      },
+      {
+        "id": "shmuel",
+        "status": "not-established",
+        "visibleCostume": "Do not assign the left olive jacket/scarf or right camel jacket/goggles costume to this individual until a primary identification is established.",
+        "fullBodyReferenceObtained": false
+      },
+      {
+        "id": "malachite",
+        "status": "not-established",
+        "visibleCostume": "Do not assign the left olive jacket/scarf or right camel jacket/goggles costume to this individual until a primary identification is established.",
+        "fullBodyReferenceObtained": false
+      },
+      {
+        "id": "clem",
+        "status": "certain-within-primary-caption-context",
+        "visibleCostume": "Clem seated on right, clear face and torso: pale grey-khaki utility shirt, rolled sleeves with two Maginot shoulder patches, brown-olive sleeveless padded vest with front pockets and wing insignia, forearms, hands and partial pale cargo trousers.",
+        "fullBodyReferenceObtained": false
+      },
+      {
+        "id": "teng",
+        "status": "certain-within-primary-caption-context",
+        "visibleCostume": "Seated left profile and partial upper body; bald head, dark navy work jacket with brown collar and cuffs, pale inner shirt visible at the neck, partial wing patch and hands. Morrow partially occludes the scene.",
+        "fullBodyReferenceObtained": false
+      },
+      {
+        "id": "petrovich",
+        "status": "not-established",
+        "visibleCostume": "Not assigned to this identity.",
+        "fullBodyReferenceObtained": false
+      },
+      {
+        "id": "sullivan",
+        "status": "not-established",
+        "visibleCostume": "Not assigned to this identity.",
+        "fullBodyReferenceObtained": false
+      }
+    ],
+    "independentRootVisualInspection": true,
+    "approved1to1": 0
+  }
+}

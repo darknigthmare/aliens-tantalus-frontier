@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { createContext, runInContext } from 'node:vm';
@@ -10,7 +10,100 @@ import { playIntroV188, INTRO_TIMING_V188 } from '../src/intro-sequence-v188.js'
 import { WORLDS, WEAPONS, ENEMIES, LEVEL_SEEDS } from '../src/content-core-v50.js';
 import { buildLegacyMissionV131, withLegacyMissionsV131, LEGACY_CAMPAIGNS_V131 } from '../src/legacy-operations-v131.js';
 import { LEGACY_STATIONS_V131, createLegacyOperationStateV131, validateLegacyOperationStateV131 } from '../src/legacy-operation-state-v131.js';
-import { beginOperation, createDefaultSave, recordOperationResumeState, resolveOperation, migrateSave } from '../src/save.js';
+import { beginOperation, createDefaultSave, recordOperationResumeState, resolveOperation, migrateSave, getOperationBrief } from '../src/save.js';
+import { queensLockReasonV188, queensReturnSceneDueV188, queensDebriefDueV188 } from '../src/side-campaign-queens-v188.js';
+
+test('the browser Broodstorm input grants only declared prerequisites and remains unplayed through save migration', () => {
+  const source = process.env.ATF_CONTINUITY_DRIVER_SOURCE || fileURLToPath(new URL('./qa-trials-continuity-v163.py', import.meta.url));
+  const raw = JSON.parse(execFileSync('python3', ['-B', '-c', String.raw`
+import ast,json,subprocess,sys
+from pathlib import Path
+tree=ast.parse(Path(sys.argv[1]).read_text())
+node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='fixture')
+scope={'json':json,'subprocess':subprocess,'REPO':Path(sys.argv[2])}
+exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual browser input>','exec'),scope)
+raw,_=scope['fixture']('QA disclosed Broodstorm prerequisites',True)
+print(raw.decode())
+`, source, fileURLToPath(new URL('..', import.meta.url))], { encoding: 'utf8' }));
+  const save = migrateSave(raw), id = 'special-broodstorm-v131';
+  const campaign = LEGACY_CAMPAIGNS_V131.find(value => value.id === id);
+  assert.equal(queensLockReasonV188(save, id), null);
+  assert.equal(queensReturnSceneDueV188(save), null, 'Previously granted chapters cannot reopen their old return scenes over the launch button.');
+  assert.equal(queensDebriefDueV188(save), null);
+  assert.equal(getOperationBrief(save, campaign, WORLDS.find(value => value.id === campaign.worldId)).ready, true);
+  assert.equal(save.strategy.plannedCampaignId, id);
+  assert.equal(save.strategy.currentOperation, null);
+  assert.equal(save.galaxy.completedCampaignIds.includes(id), false);
+  assert.equal(save.sideCampaignsV188.queens.done.includes(id), false);
+  assert.equal(Object.hasOwn(save.storyCampaignV188.act5, 'convoyV188'), false);
+  const fresh = createDefaultSave();
+  assert.deepEqual(save.galaxy.resources, fresh.galaxy.resources, 'The fixture grants no extra strategic resources.');
+  assert.deepEqual(save.player.weaponIds, fresh.player.weaponIds, 'The original equipment remains unchanged.');
+});
+
+test('Broodstorm preparation leaves the return flight to the unchanged critical budget', () => {
+  // Declared callback fixture after six real waves: the callback itself is
+  // extracted from the browser pilot, with clock/page/steering host doubles.
+  // This checks phase ownership, not another played flight or combat result.
+  const source = process.env.ATF_CONTINUITY_DRIVER_SOURCE || fileURLToPath(new URL('./qa-trials-continuity-v163.py', import.meta.url));
+  const result = JSON.parse(execFileSync('python3', ['-B', '-c', String.raw`"""Exercise the exact pilot callback with a disclosed completed-wave fixture.
+
+This is a callback regression, not another native flight or combat receipt.
+"""
+import ast
+import copy
+import json
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+source = Path(sys.argv[1])
+tree = ast.parse(source.read_text())
+node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'secure_brood_save')
+
+
+def observe(phase):
+    calls = []
+    state = {'running': True, 'player': {'alive': True}, 'mission': {'state': 'active'},
+             'legacy': {'stage': 1, 'bombs': 2 if phase == 'preparation' else 1,
+                        'nests': [0, 140] if phase == 'preparation' else [0, 70],
+                        'wave': 6, 'escort': {'x': 1300, 'y': 320, 'arrived': False}},
+             'bombs': [], 'contacts': [], 'ready': True,
+             'savePolicy': {'allowed': True, 'reason': 'clear'},
+             'vehicle': {'x': 1721, 'y': 262, 'w': 180, 'h': 86}}
+    before = copy.deepcopy(state)
+    page = SimpleNamespace(
+        locator=lambda selector: SimpleNamespace(focus=lambda **kw: calls.append(('focus', selector))),
+        keyboard=SimpleNamespace(up=lambda key: calls.append(('up', key)), down=lambda key: calls.append(('down', key))),
+        mouse=SimpleNamespace(up=lambda **kw: calls.append(('mouse-up', kw))),
+    )
+    scope = {'time': SimpleNamespace(monotonic=lambda: 100), 'brood': lambda _: copy.deepcopy(state),
+             'steer_brood': lambda page, x, y, deadline: calls.append(('steer', x, y, deadline))}
+    exec(compile(ast.Module(body=[node], type_ignores=[]), str(source), 'exec'), scope)
+    report = {}
+    scope['secure_brood_save'](page, 145, report, expected_bombs=state['legacy']['bombs'],
+                               expected_nests=state['legacy']['nests'], phase=phase)
+    assert state == before, 'The pilot may read the native clearance, not manufacture its result.'
+    record = report['nativeBroodstormPreparation' if phase == 'preparation' else 'nativeBroodstormSaveWindow']
+    assert record['flightBudgetSeconds'] == 45
+    assert record['beforeCriticalFlight' if phase == 'preparation' else 'beforeFinalDrop']['savePolicy']['allowed']
+    steering = [call for call in calls if call[0] == 'steer']
+    if phase == 'preparation':
+        assert not steering, 'Preparation redundantly spends its remaining budget returning to the second nest.'
+    else:
+        assert steering == [('steer', 1560, 550, 145)], 'Critical flight must retain its actual return and original deadline.'
+    return {'phase': phase, 'steeringCalls': len(steering), 'budgetSeconds': 45, 'stateUnchanged': True}
+
+
+results = [observe('preparation'), observe('critical')]
+print(json.dumps({'status': 'passed', 'checks': 2, 'callbackFixture': True, 'results': results}))
+`, source], { encoding: 'utf8' }));
+  assert.equal(result.status, 'passed'); assert.equal(result.callbackFixture, true);
+  assert.deepEqual(result.results, [
+    { phase: 'preparation', steeringCalls: 0, budgetSeconds: 45, stateUnchanged: true },
+    { phase: 'critical', steeringCalls: 1, budgetSeconds: 45, stateUnchanged: true }
+  ]);
+});
 
 // The shipped engine, combat, collision and real raster files are used. Only
 // browser host APIs are supplied here. No production progression is mocked.

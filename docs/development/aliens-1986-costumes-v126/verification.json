@@ -1,0 +1,225 @@
+{
+  "schema": "aliens1986-costume-verification-v126",
+  "state": "SCOPED_NATIVE_COSTUME_PASS",
+  "sourceBaseCommit": "84962a3a4dffda195b706692ac0ae5bd779b96c3",
+  "testedSourceState": "V126 body/registry QA before final two HTML metadata corrections; directions rerun on final tagged canonical derivative",
+  "node": {
+    "tests": 6,
+    "passCount": 6,
+    "fail": 0,
+    "command": "node --test scripts/verify-aliens1986-raster-costumes-v126.mjs"
+  },
+  "browser": {
+    "ok": true,
+    "preparedStateChecks": 64,
+    "nativeOperationStarted": true,
+    "contexts": [
+      {
+        "mode": "normal",
+        "states": 16,
+        "pageErrors": [],
+        "httpErrors": [],
+        "unexpectedRequestFailures": []
+      },
+      {
+        "mode": "newt-unavailable",
+        "states": 16,
+        "pageErrors": [],
+        "httpErrors": [],
+        "unexpectedRequestFailures": []
+      },
+      {
+        "mode": "ripley-unavailable",
+        "states": 16,
+        "pageErrors": [],
+        "httpErrors": [],
+        "unexpectedRequestFailures": []
+      },
+      {
+        "mode": "dimension-invalid",
+        "states": 16,
+        "pageErrors": [],
+        "httpErrors": [],
+        "unexpectedRequestFailures": []
+      }
+    ],
+    "receiptSha256": "c02bab53c3a5707126cf171a9e8c4837d34da3335abefc0d8d6a1d38f70bd223",
+    "captures": [
+      {
+        "file": "dimension-invalid.png",
+        "sha256": "dcfc89cbe1b0197c36798a391c9aebdf5937fe4375588d86d88ca58a44c1b296",
+        "imageEdited": false
+      },
+      {
+        "file": "native-operation.png",
+        "sha256": "a521ffeab03bdc3931c67769408cc50f5dbc90c9583f01085551bac6c6a82aed",
+        "imageEdited": false
+      },
+      {
+        "file": "newt-unavailable.png",
+        "sha256": "d524fdf748807b59ee0c0e6c7d80a5a8d622fc68518065ad535dd010919be3ee",
+        "imageEdited": false
+      },
+      {
+        "file": "normal-details.png",
+        "sha256": "afd982dcbb3ac7d63e66cba8b3a3ce52e97ab405ab73e2dfea0228b8926aa3af",
+        "imageEdited": false
+      },
+      {
+        "file": "normal.png",
+        "sha256": "8c5e49b62d10bc3a67e28e57f7ac50cf83e1351ee1cecd157d208ac5a81c468e",
+        "imageEdited": false
+      },
+      {
+        "file": "ripley-unavailable.png",
+        "sha256": "61b470634333e008835832e23a40060c10b42875c1e0d5511f80172f97b1ef72",
+        "imageEdited": false
+      }
+    ],
+    "baseline": "Same canonical derivative with only installRasterCostumesV126 omitted.",
+    "command": "node scripts/qa-aliens1986-costumes-v126.mjs <evidence-output>",
+    "receiptStage": "Before extension/asset HTML meta tags were corrected from125/124 to126/126; 64 checks not rerun after metadata-only change."
+  },
+  "sources": {
+    "modules/aliens-1986/v126/raster-costumes-v126.mjs": "d99ea59fa5612fe463d084721b7664a77546f83b9d4b46cd77d53bcab7030857",
+    "modules/aliens-1986/v126/qa/costume-fixtures-v126.mjs": "90c71e8291bbe91d95f382275e2f40e60a0d698579adada7026e92881f3acbad",
+    "scripts/verify-aliens1986-raster-costumes-v126.mjs": "c586e136117cdd63023eb0dbc2b5f42391e53e0284a760c7b8dac4f9b467b0ae",
+    "scripts/qa-aliens1986-costumes-v126.mjs": "f7b546edab03c72c248d25432d56f8d940048f61edf14de046f2f0fcbb6636e3",
+    "scripts/qa-aliens1986-directions-v123.py": "39efad2d07c9adbef2102101694799504ce3796625f3a60d696e140d410608c5",
+    "scripts/qa-aliens1986-equipment-v125.mjs": "a915194c6a8f3fed2acd44043f6325c6360969fd71ee7e0d644bad274734132e",
+    "scripts/verify-aliens1986-raster-states-v124.mjs": "be2096bd12fe890235807969c0339fb48576556421cbce3a21305f7e8b50bfc6"
+  },
+  "fixtures": {
+    "count": 16,
+    "initialPositionAndLowHealthStatesDeclared": true,
+    "nativeHatchAndEscortTransfers": true,
+    "nativeAlternateWeaponAcquisitionAndEquip": true,
+    "inspectionRoomChangePrepared": true,
+    "preservedConsumers": [
+      "hicks-wounded-right",
+      "welder"
+    ],
+    "negativeStates": [
+      "Newt moving",
+      "Newt low health",
+      "native hatch action",
+      "outside drain",
+      "Ripley moving",
+      "native pulse shot cooldown",
+      "outside hive",
+      "native flame weapon selected"
+    ]
+  },
+  "sourceImagesEdited": false,
+  "newNativePngCount": 1,
+  "filmFidelityValidated": false,
+  "completeAnimationCyclesValidated": 0,
+  "humanFilmValidation": false,
+  "limits": [
+    "Explicit starting positions and low-health fixtures; no complete campaign or film-accuracy certification.",
+    "Two static state consumers (one unchanged Newt reference, one generated armed Ripley pose), not full cycles.",
+    "Left-facing states mirror the right source and do not resolve asymmetric franchise details.",
+    "normal-details.png focuses the positive costume cases; complete normal.png and numeric receipt cover negative states.",
+    "The first attempts retained in work/browser and work/browser-final failed while an unchanged V125 image was still decoding; final readiness follows actual native cache counters, not a fixed delay.",
+    "The original64-check V126 browser receipt predates the final HTML identity correction. Exact reversal of only its two meta tags reproduces the previous full HTML hash; directions33 was rerun on the final tagged derivative."
+  ],
+  "predecessorRegressions": {
+    "v125Node": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0
+    },
+    "v125Browser": {
+      "preparedStateChecks": 21,
+      "pass": 21,
+      "receiptSha256": "dc139cc7a4077abb307c2988c289447a57ae125536a63b9161cc600f276d3380"
+    },
+    "v123Browser": {
+      "checks": 33,
+      "pass": 33,
+      "fail": 0,
+      "receiptSha256": "c9c7cb0b0cfe6b02a7c99b19053a440fd1dfbdf9ddefacf59a58bc13b00831e9",
+      "rerunAfterFinalHtmlTags": true,
+      "deriverSha256": "3351ee5752fb9ace47f43649a7b8e0ca0cd836c7735bb63b514939cc91163c3f",
+      "gameSha256": "e2c3236b5f76d2f015ef0505a1ee54ea0f9a37100908f7bdfa2ef55f1ff3d80d",
+      "timestampUtc": "2026-12-02T18:21:17.622802+00:00",
+      "preflightFailureRetained": true
+    },
+    "v124Node": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "contract": "Canonical derivative preserves the exact compiled169-record V124 prefix; native Hicks cover/fire/recovery guard unchanged."
+    }
+  },
+  "gallery": {
+    "viewports": [
+      1440,
+      390
+    ],
+    "nativeImagesLoaded": 3,
+    "brokenLinks": 0,
+    "horizontalOverflow": false,
+    "captures": [
+      {
+        "file": "gallery-1440.png",
+        "sha256": "d239f8f19cdb8195d37eaaa790e1cda853acc3ecc82bdf5b1bd714b16fccf8ba",
+        "imageEdited": false
+      },
+      {
+        "file": "gallery-390.png",
+        "sha256": "25d2f4b12e52a0431f7ed0c7468c8652a49074f2163b803a9253e3a183310862",
+        "imageEdited": false
+      }
+    ]
+  },
+  "independentReview": {
+    "scope": "Selection, weapon, chronology and final browser captures",
+    "blockingFindings": 0,
+    "filmFidelityCertification": false,
+    "note": "Negative cases use complete normal.png and numeric receipt; the positive-only details framing is not their proof."
+  },
+  "historicalImmutableScopes": {
+    "paths": [
+      "modules/aliens-1986/v114",
+      "modules/aliens-1986/v116",
+      "modules/aliens-1986/v124",
+      "modules/aliens-1986/v125",
+      "assets/dlc/aliens-1986/v115",
+      "assets/dlc/aliens-1986/v124",
+      "assets/openai/equipment/v117-weapons/m41a-pulse-rifle-native-v117.png"
+    ],
+    "changedFiles": [],
+    "comparisonBase": "84962a3a4dffda195b706692ac0ae5bd779b96c3"
+  },
+  "finalHtmlMetadataVerification": {
+    "schema": "aliens1986-final-html-tags-v126",
+    "verifiedAtUtc": "2026-12-02T18:21:54.448Z",
+    "deriverSha256": "3351ee5752fb9ace47f43649a7b8e0ca0cd836c7735bb63b514939cc91163c3f",
+    "previousDeriverSha256": "3a1b9f1476a73fd0645308ee1d12f019eabd81e40396ceef025d0d4847b1c354",
+    "exactTwoTagSourceReversalVerified": true,
+    "exactTwoTagRenderedHtmlReversalVerified": true,
+    "embeddedRegistrySha256": "a6b1057c5a9ddd7aa25b75bb234ed8bf31d456a1cce82a33a353c4c5ed836b34",
+    "finalHtmlSha256": "e2c3236b5f76d2f015ef0505a1ee54ea0f9a37100908f7bdfa2ef55f1ff3d80d",
+    "previousHtmlSha256": "d4e0ae1ebbe4ba757d6520e934d58f69aaae0e15f75cd25e9762736a685a8ac6",
+    "finalMetaTags": {
+      "presentationExtension": 126,
+      "asset": 126
+    },
+    "assetCount": 170,
+    "directions": {
+      "rerunAfterFinalTags": true,
+      "checks": 33,
+      "passed": 33,
+      "receiptSha256": "c9c7cb0b0cfe6b02a7c99b19053a440fd1dfbdf9ddefacf59a58bc13b00831e9",
+      "timestampUtc": "2026-12-02T18:21:17.622802+00:00",
+      "path": "/workspace/work/aliens-v126/v123-regression-final-tags/directions-v123-report.json"
+    },
+    "v126Browser64": {
+      "receiptStage": "before final HTML metadata correction",
+      "rerunAfterTags": false,
+      "scope": "Rendered body and embedded registry identical by exact two-tag reversal; 64-check receipt is retained as its original pre-correction evidence."
+    },
+    "evidenceReceiptSha256": "5eb2678b1748ea1b59cdf7d1d6eb14709f3eed87636ad81c06502c2d2a7a4f03"
+  }
+}

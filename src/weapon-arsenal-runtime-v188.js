@@ -20,6 +20,7 @@
  */
 import { getArsenalProfileV188, ARSENAL_THROWN_DEVICES_V188, ARSENAL_STATUS_CARRIER_V188 } from './weapon-arsenal-v188.js';
 import { ARSENAL_PLACEHOLDER_SLOTS_V188 } from './weapon-provisional-plaque-v188.js';
+import { recordTacticalReloadTransferV77, restoreTacticalReloadV77 } from './tactical-reload-v77.js';
 import { resolveWeaponActionProfileV131 } from './weapon-actions-v131.js';
 import { createSpecialFeedV171, fireSpecialFeedV171, cycleSpecialFeedV171, beginSpecialReloadV171,
   advanceSpecialReloadV171, cancelSpecialReloadV171, captureSpecialFeedV171, restoreSpecialFeedV171,
@@ -189,8 +190,10 @@ export function withArsenalFeedsV188(Base) {
         if (!beginSpecialReloadV171(feed, 'r' + record.reloadSerial)) return;
       }
       const progress = Math.min(0.999, Math.max(feed.pending.progress, (finite(state.elapsed) + Math.max(0, finite(delta))) / state.completeAt));
+      const ammoBefore = feed.loaded, reserveBefore = feed.reserve;
       if (advanceSpecialReloadV171(feed, 'r' + record.reloadSerial, progress)) {
         actor.ammo = feed.loaded; actor.ammoReserve = feed.reserve;
+        recordTacticalReloadTransferV77(actor, ammoBefore, reserveBefore);
       }
     }
 
@@ -200,11 +203,16 @@ export function withArsenalFeedsV188(Base) {
       const phase = actor.tacticalReload?.phase;
       if (phase === 'reloading' && record.reloadState === actor.tacticalReload) return;
       if (phase === 'complete') {
-        // V77 performed the remaining numeric transfer; the feed follows the numbers.
-        this.arsenalStatsV188.reloads++;
-        record.feed.pending = null;
-        const profile = this.arsenalBridgeProfileV188(actor), role = this.arsenalRoleV188(actor);
-        if (profile && role) this.createArsenalFeedV188(actor, profile, role);
+        // V77 already moved the numeric remainder. Finalize the matching pure
+        // feed once and retain its receipt for checkpoint/bonus verification.
+        if (advanceSpecialReloadV171(record.feed, 'r' + record.reloadSerial, 1)
+          && record.feed.loaded === rounds(actor.ammo) && record.feed.reserve === rounds(actor.ammoReserve)) {
+          this.arsenalStatsV188.reloads++;
+        } else {
+          actor.tacticalReload.bonusRemaining = 0;
+          const profile = this.arsenalBridgeProfileV188(actor), role = this.arsenalRoleV188(actor);
+          if (profile && role) this.createArsenalFeedV188(actor, profile, role);
+        }
       } else {
         this.arsenalStatsV188.interrupted++;
         cancelSpecialReloadV171(record.feed, 'r' + record.reloadSerial);
@@ -371,11 +379,55 @@ export function withArsenalFeedsV188(Base) {
     captureResumeState() {
       const state = super.captureResumeState();
       for (const role of ['player', 'coop']) {
-        const record = this[role]?.arsenalFeedV188, feed = record && captureSpecialFeedV171(record.feed);
+        const record = this[role]?.arsenalFeedV188;
+        let feed = record && captureSpecialFeedV171(record.feed);
+        // A synchronous reload-complete listener can checkpoint before this
+        // mixin's post-update settlement. Finalize only the detached snapshot;
+        // the live feed, inventory and counters remain untouched by capture.
+        if (feed?.pending && this[role]?.tacticalReload?.phase === 'complete') {
+          if (!advanceSpecialReloadV171(feed, 'r' + record.reloadSerial, 1)
+            || feed.loaded !== rounds(this[role].ammo) || feed.reserve !== rounds(this[role].ammoReserve)) feed = null;
+        }
+        if (feed?.pending && this[role]?.tacticalReload?.phase === 'cancelled') {
+          if (!cancelSpecialReloadV171(feed, 'r' + record.reloadSerial)) feed = null;
+        }
         if (state?.[role] && feed) state[role].arsenalFeedV188 = { schema: 188, weaponId: record.weaponId, kind: record.kind,
           templateId: record.templateId, lastShots: record.lastShots, cycleDue: record.cycleDue, feed };
       }
       return state;
+    }
+
+    /** GameProduction restores V77 after this mixin restores its V171 feed.
+     * undefined = not this mechanism; false = rejected, never legacy fallback. */
+    restoreArsenalTacticalReloadV188(actor, raw) {
+      if (!this.arsenalBridgeProfileV188(actor)) return undefined;
+      const reject = () => { actor.tacticalReload = null; actor.reloading = false; actor.reloadClock = 0; return false; };
+      if (!restoreTacticalReloadV77(actor, raw?.tacticalReloadV77, this.reloadWeaponV77(actor), { allowPartialTransfer: true })) return false;
+      const record = actor.arsenalFeedV188, state = actor.tacticalReload, feed = record?.feed;
+      if (raw?.arsenalFeedV188 && !record?.resumeFeedValidatedV188) return reject();
+      if (state.phase === 'reloading') {
+        if (record?.resumeFeedValidatedV188 && feed.pending) {
+          const inserted = feed.pending.inserted;
+          // Old checkpoints kept the actual V171 insertion but zero V77 metadata.
+          if (state.roundsLoaded === 0 && !state.transferred && inserted > 0)
+            recordTacticalReloadTransferV77(actor, feed.loaded - inserted, feed.reserve + inserted);
+          if (state.roundsLoaded !== inserted) return reject();
+          record.reloadState = actor.tacticalReload;
+        } else if (state.roundsLoaded > 0 || state.transferred) return reject();
+      } else if (state.roundsLoaded > 0) {
+        if (!record?.resumeFeedValidatedV188) return reject();
+        if (state.phase === 'complete') {
+          const receipt = [...feed.events].reverse().find(event => event.type === 'reload-complete');
+          if (!receipt || receipt.units !== state.roundsLoaded || !feed.receipts.includes('reload:' + receipt.receipt)) return reject();
+        } else {
+          const cancelled = [...feed.events].reverse().find(event => event.type === 'reload-interrupted');
+          const amount = feed.pending?.inserted ?? (cancelled && feed.receipts.includes('cancel:' + cancelled.receipt)
+            ? feed.events.filter(event => event.receipt === cancelled.receipt && ['individual-shell-inserted','cylinder-rounds-loaded','linked-belt-fed','fuel-tank-replenished','cell-charged','single-projectile-chambered'].includes(event.type))
+              .reduce((sum,event) => sum + (Number.isSafeInteger(event.units) && event.units > 0 ? event.units : 0), 0) : -1);
+          if (amount !== state.roundsLoaded) return reject();
+        }
+      }
+      return true;
     }
 
     applyResumeState(rawState) {
@@ -387,6 +439,9 @@ export function withArsenalFeedsV188(Base) {
         arsenalFeedRestoredV188[role] = false;
         if (!actor) continue;
         delete actor.arsenalFeedV188;
+        // The outer GameProduction owner will restore its exact V77 snapshot.
+        // A previous live clock must not inhibit mechanism-capacity restoration.
+        actor.tacticalReload = null; actor.reloading = false; actor.reloadClock = 0;
         // Normalize the mechanism capacity first (the generic resume restores the catalogue magazine).
         const record = this.syncArsenalFeedV188(actor);
         const profile = this.arsenalBridgeProfileV188(actor), raw = rawState?.[role]?.arsenalFeedV188;
@@ -394,11 +449,26 @@ export function withArsenalFeedsV188(Base) {
           && raw.templateId === profile.feed.bridgeTemplateId) {
           const feed = restoreSpecialFeedV171(raw.feed, { ownerId: role, weaponDefinitionId: profile.feed.bridgeTemplateId,
             expectedTotal: rounds(actor.ammo) + rounds(actor.ammoReserve) });
-          if (feed && feed.loaded === rounds(actor.ammo) && feed.capacity === profile.feed.runtimeCapacity) {
-            // An interrupted reload transaction is not resumed by the feed: the
-            // inserted rounds are already in `loaded`; V77 restarts or settles the clock.
-            feed.pending = null;
+          if (feed && feed.weaponInstanceId === role + ':' + profile.weaponId && feed.loaded === rounds(actor.ammo) && feed.capacity === profile.feed.runtimeCapacity) {
+            // Keep the same validated insertion plan/progress and receipt when
+            // its native V77 clock resumes. Never transfer its inserted rounds again.
+            const state = rawState?.[role]?.tacticalReloadV77;
+            const pendingSerial = feed.pending?.id.startsWith(feed.weaponInstanceId + ':reload:r')
+              ? Number(feed.pending.id.slice((feed.weaponInstanceId + ':reload:r').length)) : null;
+            if (feed.pending && state?.phase === 'reloading') {
+              if (!Number.isSafeInteger(pendingSerial) || pendingSerial < 1
+                || feed.pending.inserted > feed.loaded) {
+                continue;
+              }
+              record.reloadSerial = pendingSerial;
+            } else feed.pending = null;
+            // Completed/cancelled receipts must not collide with the next R.
+            for (const receipt of feed.receipts) {
+              const match = /^(?:reload|cancel):r([1-9]\d*)$/.exec(receipt);
+              if (match && Number.isSafeInteger(Number(match[1]))) record.reloadSerial = Math.max(record.reloadSerial, Number(match[1]));
+            }
             record.feed = feed;
+            record.resumeFeedValidatedV188 = true;
             record.cycleDue = feed.needsCycle ? finite(this.animationTime) : null;
             arsenalFeedRestoredV188[role] = true;
           }

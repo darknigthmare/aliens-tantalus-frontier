@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "baseline": "a2066f8015412aee1cf33b98c02e26e300399d1c",
+  "scope": "Spec010 T012, exactly the existing Halloran CRT and CASSIUS core slots. T015 remains open.",
+  "newOriginalPngs": 2,
+  "approved1to1": 0,
+  "assets": [
+    {
+      "path": "assets/story/confrontation-v192/halloran-crt.png",
+      "sha256": "2794901177ffae191ff4afe7772a475d7bfc4184276d9689dd972d2bf4fc9772",
+      "bytes": 1329664,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "pixelsEditedAfterGeneration": false
+    },
+    {
+      "path": "assets/story/confrontation-v192/cassius-core-ring.png",
+      "sha256": "1b407cbfc491593f8718b6052b3ee609caa99bf3d37b6368b251743f7b51c3b3",
+      "bytes": 1321281,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "pixelsEditedAfterGeneration": false,
+      "centerDiskAlphaMax": 1,
+      "centerAlphaResidualsClippedAtRuntime": true,
+      "nativeCenterClipRadiusRatio": 0.2,
+      "centerDiskRadiusRatio": 0.16666666666666666,
+      "nativeExcludedDiskRadiusRatio": 0.2,
+      "nativeExcludedDiskAlphaMax": 2
+    }
+  ],
+  "prompts": [
+    {
+      "id": "halloran-crt",
+      "prompt": "Create one square 1024 by 1024 original illustrated portrait for the existing fictional project character Director Halloran in Aliens: Tantalus Frontier. The attached image is the actual current Canvas placeholder, defining frontal centered head-and-shoulders composition, short severe hair, a high-collared dark business jacket and green CRT palette. Adapt that simple placeholder into a detailed, readable retrofuturist painted 2D game portrait: an adult female corporate regional director, composed, reserved expression, short neatly combed hair, high-collared jacket without badges, no weapon or props. Her specific face, age details and tailoring are a new project art proposal; do not copy any actor or named film character. Head fully in frame, eyes horizontal, shoulders reach the lower edge, face centered, dark green clothes and desaturated pale green skin under a monochrome green monitor transmission. Subtle painterly shading and crisp silhouette readable at 176 pixels. True transparent background outside the bust, no room or frame, no scanlines, glow, text, letters or symbols; the live game draws its own CRT backdrop and scanlines. Keep all important hair inside the square with about eight percent top margin.",
+      "reference": "work/pass7-confrontation/halloran-native-reference.png"
+    },
+    {
+      "id": "cassius-core-ring",
+      "prompt": "Create one square 1024 by 1024 isolated original mechanical portrait element for the fictional station computer CASSIUS in Aliens: Tantalus Frontier. The attached current native Canvas diagram is authoritative for shape and palette: a precisely centered circular amber-bronze ring with twelve equally spaced radial index bars, viewed straight on with no perspective, centered at exactly 512,512. Illustrate only this outer ring as a detailed retrofuturist industrial computer iris housing in warm aged bronze and amber, with subtle machined seams and small recessed fasteners. Outer radius about 415 pixels, inner radius about 300 pixels; the entire central circle of radius at least 250 pixels must be fully transparent alpha0, completely empty, because the native game paints the live pulsing amber eye behind this element. Index bars cross the ring radially at twelve equal positions as in the diagram; no lettering, extra markers, numbers or screen graphics. True transparent background everywhere outside the ring as well, including all margins. No disk, glowing eye, lens, image, humanoid face, backdrop, shadow, smoke, ambient glow, caption or frame. Keep the circular geometry perfectly circular and the full ring inside the square.",
+      "reference": "work/pass7-confrontation/cassius-native-reference.png"
+    }
+  ],
+  "referenceMethod": "Prepared capture of the actual historical drawConfrontationStageV188 on source4173, reduced motion and a declared display-only view; not a native gameplay journey.",
+  "adaptation": "Halloran is an original project character: the face, apparent age and tailoring are an art proposal, never a film actor's likeness. The circular CASSIUS housing is a project mechanical design. Current raw originals are1254x1254 despite1024x1024 requested.",
+  "runtime": {
+    "module": "src/confrontation-portrait-art-v192.js",
+    "consumer": "src/confrontation-ui-v188.js",
+    "idAndSlotAdmission": true,
+    "dialogOwnedLoader": true,
+    "closedDialogDropsHandlers": true,
+    "reducedMotionRedrawOnLoad": true,
+    "extraRafLoops": 0,
+    "gameplayStateWrites": 0,
+    "frameClipping": "Existing176px square, uniform scale",
+    "cassiusNativeEye": "Native pulsing eye is drawn first; a radius0.20 of the frame is excluded from ring compositing. The unedited PNG has sparse alpha1/alpha2 residuals, documented and excluded, rather than claimed perfectly transparent."
+  },
+  "validation": {
+    "nodeModuleChecks": 7,
+    "log": "work/pass7-confrontation/node-module-final.log",
+    "nativeBrowser": {
+      "state": "passed",
+      "receiptSha256": "0308a991a18a5c09bed3725e56a12ffdedd9a97da40a0cc6ed228e5dfecf1375",
+      "envelopeChecks": 90,
+      "captures": 9,
+      "actualHalloranJourneys": 2,
+      "cassiusUiFixtureNotFullS2Mission": true,
+      "preparedCanvasPairs": 32,
+      "pageErrors": 0,
+      "deliberatelyAbortedImageRequests": 3,
+      "otherFailedRequests": 0,
+      "runtimeInputsStable": 9,
+      "canonicalBuiltReplay": "pending",
+      "sourcePilotExecutedDirectly": true,
+      "executionProvenanceClarificationSha256": "5a14438dfd5c0744fd158bff6791669ddf2de02e3b96829ebd1a4c47002afe0e"
+    },
+    "closedDistributionGateChecks": {
+      "passed": 9,
+      "failed": 0,
+      "logSha256": "deb4ee9d0ba475c0e83a5b9d50e658573fd1204f76018bdb38147d219e2b3e84",
+      "scope": "Actual source policy/build filter and minimal copied native-byte fixture; aliases, corrupt PNG, extra file, symlink, changed runtime rejected. No real build claim."
+    }
+  },
+  "limits": [
+    "No franchise1:1 approval or human art approval.",
+    "Some generated edge pixels contain low-alpha color fringes; original PNG bytes remain untouched.",
+    "No new hearing, reply, dossier piece, rule, timer, save schema or outcome.",
+    "BISHOP-9 and Inez Harlow retain their historical placeholders; T015 remains open.",
+    "Source fixture rendering and actual native interface interaction are distinct evidence."
+  ]
+}
