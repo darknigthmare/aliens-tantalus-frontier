@@ -204,7 +204,9 @@ const COLONY_MAIN = Object.freeze(['colony-c1', 'colony-c2', 'colony-c3', 'colon
 // A choice set to false is left pending (the launcher entry opens on that decision).
 function applyPendingDecisions(save, choices) {
   if (choices.cassius !== false && cassiusChoicePendingV188(save)) chooseCassiusV188(save, choices.cassius || 'rewrite');
-  if (choices.c4 !== false && colonyC4DecisionPendingV188(save)) chooseColonyC4V188(save, choices.c4 || 'marshals');
+  // Review 2026-12-05: the default was 'quarantine', not one of the C4 options (marshals, exile, mediation), so the decision
+  // stayed pending in every fixture past C4 and its dialog opened over the council, the endings and the Nacre-7 call.
+  if (choices.c4 !== false && colonyC4DecisionPendingV188(save) && !chooseColonyC4V188(save, choices.c4 || 'marshals')) throw new Error(`fixture: C4 choice ${choices.c4 || 'marshals'} refused`);
   if (choices.colonyGrue !== false && colonyGrueDecisionPendingV188(save)) chooseColonyGrueV188(save, choices.colonyGrue || 'accept');
   if (choices.grue !== false && gruePactPendingV188(save)) chooseGruePactV188(save, choices.grue || 'accept');
   if (choices.rask !== false && queensRaskChoicePendingV188(save)) chooseQueensRaskEggV188(save, choices.rask || 'destroy');

@@ -181,6 +181,8 @@ function applyToggles() {
     if (t.noSpawns && engine.hordeDirectorV132) engine.hordeDirectorV132.phase = 'exhausted';
   }
   const hub = api.hubEngine;
+  // Review 2026-12-05: « Mode dieu » also covers the marine of the ship level (hub crises, the Interlude hunt).
+  if (t.godMode && hub?.running && hub.player?.alive) hub.player.health = Math.max(Number(hub.player.health) || 0, hub.player.maxHealth || 100);
   if (t.reveal && hub?.state?.visited && hub.running) {
     const rooms = (hub.decks || []).flatMap(deck => deck.rooms || []).map(room => room.id);
     for (const id of rooms) if (!hub.state.visited.includes(id)) hub.state.visited.push(id);
@@ -202,6 +204,13 @@ export function instrumentEngine(engine) {
     return result;
   };
   engine.draw = () => { const result = draw(); try { drawOverlays(engine); } catch (error) { log('overlay-error', { message: error.message }); } return result; };
+}
+/** The ship level runs its own loop: the toggles that concern it (god mode, reveal) are applied after each of its updates. */
+export function instrumentHubV188(hub) {
+  if (!hub || hub.devInstrumentedV188 || typeof hub.update !== 'function') return;
+  hub.devInstrumentedV188 = true;
+  const update = hub.update.bind(hub);
+  hub.update = delta => { const result = update(delta); applyToggles(); return result; };
 }
 /** Advances one 1/60 s step while paused (frame step). */
 export function frameStepV188(steps = 1) {
@@ -325,6 +334,7 @@ globalThis.__ATF_DEV_V188__ = {
 if (session.active) {
   mountHud();
   waitFor(() => globalThis.__ATF_V51__?.engine, { label: 'engine' }).then(engine => instrumentEngine(engine)).catch(() => {});
+  waitFor(() => globalThis.__ATF_V51__?.hubEngine, { label: 'hub' }).then(hub => instrumentHubV188(hub)).catch(() => {});
   runLaunch().then(() => { state.status = 'ready'; log('landed', { scene: state.landed }); })
     .catch(error => { state.status = 'error'; state.error = error.message; log('error', { message: error.message }); console.warn('[dev session]', error); });
 } else {
