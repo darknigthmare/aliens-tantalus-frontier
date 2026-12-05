@@ -324,6 +324,14 @@ const seatSummaryPartsV188 = seats => {
 const rawEnumIdsV188 = (key, rawValue, catalog) => (Array.isArray(rawValue) ? rawValue : [rawValue])
   .filter(entry => typeof entry === 'string' && catalogValueLabelV188(key, entry, { catalog }));
 
+/** RM-5 (2026-12-05): a canonical model name without its dated work citation, for the player's screen. */
+export function playerCanonicalNameV188(name) {
+  return String(name || '').replace(/\s*\(([^()]*)\)\s*$/u, (whole, inner) => {
+    const kept = inner.split(/\s*,\s*/u).filter(part => !/\b(?:19|20|21|22)\d{2}\b/u.test(part));
+    return kept.length ? ` (${kept.join(', ')})` : '';
+  });
+}
+
 function appendDefinitionRows(documentRef, target, values, options = {}) {
   for (const [key, rawValue] of visibleEntries(values)) {
     if (key === 'encounterWorldIds' && values.habitats?.length) continue;
@@ -1013,7 +1021,9 @@ export class CatalogWorkbenchV62 {
     const section = this.renderSection('IDENTIFICATION DU MODÈLE', 'weapon-reference-v120');
     section.dataset.weaponGeometry = geometry.baseId;
     section.dataset.weaponReferenceStatus = reference.status;
-    section.append(createElement(this.document, 'p', 'catalog-v62__fact-note', geometry.canonicalName));
+    // RM-5 (2026-12-05): the player's model line drops the film citation (« Flamethrower (Nostromo, Alien 1979) » reads
+    // « Flamethrower (Nostromo) »); the developer view keeps the full canonical name.
+    section.append(createElement(this.document, 'p', 'catalog-v62__fact-note', this.developerModeV110 ? geometry.canonicalName : playerCanonicalNameV188(geometry.canonicalName)));
     // RM-5 (2026-12-05): the player reads the armourer's line; plate status, caveat, cited rate and links are developer evidence.
     if (!this.developerModeV110) {
       section.append(createElement(this.document, 'p', 'catalog-v62__fact-note', coverage.isFinishVariant

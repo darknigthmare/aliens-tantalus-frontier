@@ -1,6 +1,6 @@
 // V188 — Chromium QA of the added-mission cinematics on the real page (src/added-cinematics-v188.js):
 // CIN-21, CIN-73 (mission start), CIN-59 (the ridge of « L'atterrissage »), CIN-50 (the grille of « La route du
-// dépôt », helmet degradation), CIN-50-COURT (Act IV after CIN-50), CIN-10-ARRIÈRE (QZ-17 by the aft quay), then
+// dépôt », helmet degradation), the Act IV full replay of CIN-50 (marker cin-50-acte4), a CIN-A annex intro, CIN-10-ARRIÈRE (QZ-17 by the aft quay), then
 // the replay from Système → Cinématiques and one play with reduced motion.
 // Real inputs: the dev launcher (search field, launch button), Space (next shot), Escape and the PASSER button
 // (skip), E pressed or held in the level, clicks on the archive buttons.

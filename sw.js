@@ -392,6 +392,7 @@ const SHELL = Object.freeze([
   '/src/act4-depot-exhibits-v188.js',
   '/src/route-depot-exterior-v188.js',
   '/src/armory-yautja-gate-v188.js',
+  '/src/equipment-names-fr-v188.js',
   '/src/star-map-view-v188.js',
   '/src/voyage-ui-v188.js',
   '/src/hub-voyage-v188.js',

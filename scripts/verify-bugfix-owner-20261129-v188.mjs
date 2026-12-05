@@ -356,5 +356,5 @@ test('medkit key: keys 1-9 use the numbered dock items through the button path; 
   assert.equal(key('Digit2'), false); assert.deepEqual(errors, ['Santé déjà au maximum.'], 'a disabled item says why');
   dock.engine.isHiveMissionV131 = () => true; assert.equal(key('Digit1'), false);
   assert.equal(dock.handleHotkeyV188({ code: 'Digit1', target: { tagName: 'INPUT' } }), false);
-  assert.match(read('src/placeables-ui-v86.js'), /\$\{index \+ 1\}\. \$\{escape\(item\.name\)\}/, 'the numbers the keys follow are the dock labels');
+  assert.match(read('src/placeables-ui-v86.js'), /\$\{index \+ 1\}\. \$\{escape\(playerEquipmentNameV188\(item\.name, /, 'the numbers the keys follow are the dock labels');
 });

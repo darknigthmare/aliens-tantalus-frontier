@@ -39,15 +39,8 @@ export function playerCatalogNameV110(name) {
   return receipt.test(parts[0]) ? label.replace(/^./u, letter => letter.toUpperCase()) : label;
 }
 
-// Owner decision (2026-12-05): the French player screens name the two base issue items in French; the record
-// names (content ids, catalogue keys) stay unchanged. English keeps the record name.
-export const PLAYER_EQUIPMENT_NAMES_FR_V188 = Object.freeze({ 'Motion Tracker': 'Détecteur de mouvement', Medkit: 'Kit médical' });
-export function playerEquipmentNameV188(name, language = 'fr') {
-  const value = String(name || '');
-  if (language === 'en') return value;
-  const [base, ...grade] = value.split(' — ');
-  return Object.hasOwn(PLAYER_EQUIPMENT_NAMES_FR_V188, base) ? [PLAYER_EQUIPMENT_NAMES_FR_V188[base], ...grade].join(' — ') : value;
-}
+// Owner decision (2026-12-05): French names of the two base issue items (equipment-names-fr-v188.js).
+export { PLAYER_EQUIPMENT_NAMES_FR_V188, playerEquipmentNameV188 } from './equipment-names-fr-v188.js';
 
 export function getCommandMissionsV110(save, campaigns, worldId = '') {
   const unlocked = new Set(save?.galaxy?.unlockedWorldIds || []);

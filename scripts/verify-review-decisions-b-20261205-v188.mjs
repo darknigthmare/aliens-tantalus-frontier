@@ -35,6 +35,7 @@ import { PROVISIONAL_PLAQUE_LABEL_V188, PROVISIONAL_PLAQUE_PLAYER_LABEL_V188 } f
 import { CHART_LANDMARKS_V188, landmarkCardV188, landmarkLogV188 } from '../src/star-chart-v188.js';
 import { isYautjaWeaponV188, armoryListsWeaponV188, armorySellsWeaponV188, YAUTJA_ARMORY_LOCK_V188 } from '../src/armory-yautja-gate-v188.js';
 import { playerCatalogNameV110, playerEquipmentNameV188 } from '../src/player-surfaces-v110.js';
+import { playerCanonicalNameV188 } from '../src/catalog-ui-v62.js';
 import { JUMP_CHARGE_MS_V116, getJumpProgressV116, jumpClockAheadV188, rebaseJumpClockV188 } from '../src/galaxy-jump-v115.js';
 import { STATION_S1_CRANK_CLEARANCE_V188 } from '../src/station-mission-levels-v188.js';
 import { EN_CATALOG_V185, EN_PATTERNS_V185 } from '../src/i18n-en-catalog-v185.js';
@@ -247,6 +248,8 @@ test('RM-5: the player screens speak in the universe voice; production notes sta
     /if \(production\) appendDefinitionRows\(this\.document, canonData, record\.canonFacts\.source/, /if \(!technical\) return; \/\/ RM-5/,
     /'AUCUNE IMAGE AUX ARCHIVES'/, /Modèle référencé à l’armurerie du Tantalus\./]) assert.match(catalog, gate);
   assert.match(app, /sourcePanel\.innerHTML = developerModeV110 \? renderWeaponFidelityDossiersV170\(\) : '';/);
+  assert.equal(playerCanonicalNameV188('Flamethrower (Nostromo, Alien 1979)'), 'Flamethrower (Nostromo)', 'no film citation on the model line');
+  assert.equal(playerCanonicalNameV188('M41A Pulse Rifle'), 'M41A Pulse Rifle');
   // Landmarks: a navigation record, not a fidelity card; the card stays the documentation record.
   for (const mark of CHART_LANDMARKS_V188) for (const language of ['fr', 'en']) {
     const log = landmarkLogV188(mark.id, language);
@@ -289,6 +292,7 @@ test('French screens: bestiary filters, « — altéré », issue kit names and 
   assert.equal(playerEquipmentNameV188('Medkit', 'en'), 'Medkit');
   assert.equal(playerEquipmentNameV188('Flashlight'), 'Flashlight');
   assert.match(app, /playerEquipmentNameV188\(EQUIPMENT\.find\(\(entry\) => entry\.id === id\)\?\.name \|\| id, currentLanguageV185\(\)\)/);
+  assert.match(read('src/placeables-ui-v86.js'), /\$\{escape\(playerEquipmentNameV188\(item\.name, model\.language \|\| globalThis\.document\?\.documentElement\?\.lang \|\| 'fr'\)\)\}/, 'mission equipment bar');
   const quay = read('src/story-quai-nord-v188.js');
   assert.doesNotMatch(quay, /\$\{count\} survivant\(s\)/);
   assert.match(quay, /count === 1 \? 'Chambre froide ouverte : 1 survivant\. Le ramener au dropship\.' : count \? `Chambre froide ouverte : \$\{count\} survivants\./);
