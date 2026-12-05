@@ -965,3 +965,5 @@ Détail : bible §56.26 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_
 
 Vérifications : `scripts/verify-owner-decisions-20261205-v188.mjs` (10 tests) ; test LD-7 de `scripts/verify-owner-decisions-20261129b-v188.mjs` adapté (S3 n'en amène plus qu'un) ; QA Chromium `scripts/qa-owner-decisions-20261205-v188.mjs` (lanceur, touches réelles ; entrées `main-aftermath-act4-drain`, `main-aftermath-act4`, `main-sanaa-hub`, `main-smartgun-mission`).
 
+Reçus d'audit : les cinq fichiers épinglés modifiés par ce lot (cette page, les questions du propriétaire, la bible, `package.json`, `scripts/verify-public-release-v86.mjs`) avancent par un lien après la passe 12 et le lien des reliefs AVP : `TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205` dans `scripts/audit-dlc-avp-2004-20261125.mjs` (base `7d5bc45e`), avec ses éditions inverses dans `scripts/verify-dlc-audit-succession.mjs`. Aucun reçu publié n'est réécrit.
+

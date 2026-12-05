@@ -51,7 +51,10 @@ import { AVP_HOST_BASELINE_20261125 as baseline, AVP_HOST_SUCCESSORS_20261125 as
   AVP_RELIEF_RECONCILIATION_BASELINE_20261130 as reliefBaseline,
   AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130 as reliefSuccessors,
   reviewedAvpReliefReconciliationDigest20261130 as advanceRelief,
-  reviewedTantalusPasse12Digest20261128 as advanceOnlyPasse12 } from './audit-dlc-avp-2004-20261125.mjs';
+  TANTALUS_OWNER_DECISIONS_BASELINE_20261205 as ownerBaseline,
+  TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205 as ownerSuccessors,
+  reviewedTantalusOwnerDecisions20261205 as advanceOwner,
+  reviewedTantalusPasse12Digest20261128 as advanceOnlyLatestPasse12 } from './audit-dlc-avp-2004-20261125.mjs';
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 import { createBuildAssetFilter, EXCLUDED_BUILD_ASSET_PATHS } from './build-asset-filter.mjs';
 import { reviewedAfterNativeQaResourcesV187 as reviewedAfterNativeQaResourcesPasse12 } from './audit-native-qa-resources-v187.mjs';
@@ -65,8 +68,28 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 // assertions. Both endpoints are pinned; unknown current bytes fail closed.
 const reliefGuardPath = 'scripts/build-asset-filter.mjs';
 const reliefExclusion = "  'assets/openai/sprites/avp2004-reliefs-v001',\n";
+// Owner decisions of 2026-12-05: the reviewed bytes of each path of that link are rebuilt into its exact previous
+// bytes (the chain endpoint before the link) by recorded inverse edits; unknown live bytes fail closed.
+// BEGIN TANTALUS OWNER DECISIONS RECOVERY 20261205
+const ownerDecisionsRecovery20261205 = {
+  "docs/development/AUDIT_CONTENU_V188.md": [[0, 163556], "| MD-4 arrivée de l'Acte IV | Fossé (caniveau, échelle, fossé dessinés) ou tête d'échelle industrielle selon l'approche ; zone sûre, grâce, checkpoint, reprise | Art du fossé ; Delta inchangé (question MD-4b) |\n", [163805, 164620], "| LD-7 « Rampant » ambiant | C1-C4, S1-S4, sous le directeur de tension | Équilibrage (question LD-7b) |\n| Q-M9 viseur | Sanaa (mission), joueur (mission abaissé, hub relevé) | **Art définitif** ; Sanaa au hub (question Q-M9-b) |\n", [164894, 165325]],
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": [[0, 161722]],
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": [[0, 637240], "- *La route du dépôt* → Acte IV : la sortie repérée part à moitié faite (fossé → vanne du circuit de refroidissement, clôture → échelle industrielle), état et checkpoint ; plan d'opération, réplique de Harlow, repère sur la sortie. Adaptation de « change le point de départ de la sortie » (§5.10) ; le point Delta n'est pas déplacé (MD-4).\n", [637680, 645422], "| **MD-4 → B** | Acte IV : pris par la sortie repérée, le point d'arrivée en surface suit l'approche de *La route du dépôt*. **Fossé** : la vanne vide un caniveau sous le bloc de sécurité (prolongement du tunnel, 3600 → 3962 px) ; une échelle monte au fossé de drainage (x ≈ 3902), l'arrivée est 160 px plus loin à pied. **Clôture** : l'arrivée est à 160 px de la tête de l'échelle industrielle (`colony-e19`). À l'arrivée : créatures non alertées à moins de 900 px renvoyées dans le tunnel au-delà de 900 px, 4 s de grâce, checkpoint « surface » pris là ; reprise valide. L'autre sortie garde le point d'origine ; Delta et Kappa ne bougent pas | `src/added-missions-runtime-v188.js` |\n", [646193, 650169], [653877, 662852]],
+  "package.json": [[0, 9643], "    \"test:priorities:v188\": \"node --test scripts/verify-tantalus-priorities-v188.mjs scripts/verify-tension-director-v188.mjs scripts/verify-story-slice-v188.mjs scripts/verify-audio-cues-v188.mjs scripts/verify-combat-feel-v188.mjs scripts/verify-run-options-v188.mjs scripts/verify-accessibility-v188.mjs scripts/verify-reactive-lines-v188.mjs scripts/verify-caste-behaviors-v188.mjs scripts/verify-combat-register-v188.mjs scripts/verify-combat-castes-v188.mjs scripts/verify-combat-squad-v188.mjs scripts/verify-combat-rules-v188.mjs scripts/verify-origin-abilities-v188.mjs scripts/verify-story-cinematics-v188.mjs scripts/verify-story-dossier-v188.mjs scripts/verify-colony-reconstruction-v188.mjs scripts/verify-intro-v188.mjs scripts/verify-title-vfx-v188.mjs scripts/verify-ingame-staging-v188.mjs scripts/verify-hub-depth-rooms-v188.mjs scripts/verify-mission-depth-v188.mjs scripts/verify-cinematic-coherence-v188.mjs scripts/verify-qz17-coherence-v188.mjs scripts/verify-quay-coherence-v188.mjs scripts/verify-prologue-rooms-v188.mjs scripts/verify-bugfix-campaign-v188.mjs scripts/verify-bugfix-first-hour-v188.mjs scripts/verify-bugfix-story-missions-v188.mjs scripts/verify-bugfix-hub-ui-v188.mjs scripts/verify-bugfix-interaction-v188.mjs scripts/verify-bugfix-mobile-ui-v188.mjs scripts/verify-bugfix-hub-story-v188.mjs scripts/verify-bugfix-i18n-v188.mjs scripts/verify-bugfix-systems-v188.mjs scripts/verify-bugfix-i18n-ui-v188.mjs scripts/verify-bugfix-missions-generic-v188.mjs scripts/verify-bugfix-interaction-modes-v188.mjs scripts/verify-bugfix-audio-settings-v188.mjs scripts/verify-bugfix-insertion-v188.mjs scripts/verify-bugfix-texts-v188.mjs scripts/verify-bugfix-playthrough-v188.mjs scripts/verify-placeholder-portraits-v188.mjs scripts/verify-colony-portraits-v188.mjs scripts/verify-bugfix-decisions-v188.mjs scripts/verify-insertion-cinematic-v188.mjs scripts/verify-dropship-handover-v188.mjs scripts/verify-depth-holds-v188.mjs scripts/verify-bugfix-playthrough-modes-v188.mjs scripts/verify-content-gaps-v188.mjs scripts/verify-vfx-v188.mjs scripts/verify-gameplay-gaps-v188.mjs scripts/verify-asphodele-hub-v188.mjs scripts/verify-asphodele-hub-2-v188.mjs scripts/verify-creature-scale-v188.mjs scripts/verify-colony-crew-v188.mjs scripts/verify-colony-levels-v188.mjs scripts/verify-visual-fixes-v188.mjs scripts/verify-act5-endings-v188.mjs scripts/verify-act5-convoy-race-v188.mjs scripts/verify-m577-everywhere-v188.mjs scripts/verify-confrontation-v188.mjs scripts/verify-cargo-matriarch-art-v188.mjs scripts/verify-manta-art-v188.mjs scripts/verify-hadal-player-art-v188.mjs scripts/verify-broodstorm-queen-art-v188.mjs scripts/verify-queen-mother-art-v188.mjs scripts/verify-queen-mother-guard-art-v188.mjs scripts/verify-queen-mother-choir-art-v188.mjs scripts/verify-station-levels-v188.mjs scripts/verify-queens-levels-v188.mjs scripts/verify-side-campaign-queens-v188.mjs scripts/verify-bugfix-full-run-v188.mjs scripts/verify-owner-decisions-20261123-v188.mjs scripts/verify-dev-tools-v188.mjs scripts/verify-bioforge-lab-v188.mjs scripts/verify-player-motion-v188.mjs scripts/verify-player-posture-v188.mjs scripts/verify-squad-motion-rig-v188.mjs scripts/verify-colony-siege-v188.mjs scripts/verify-interlude-hunt-v188.mjs scripts/verify-story-quai-nord-v188.mjs scripts/verify-bugfix-playthrough-20261128-v188.mjs scripts/verify-mission-classes-v188.mjs scripts/verify-campaigns-after-fiorina-v188.mjs scripts/verify-lot-c-decisions-v188.mjs scripts/verify-added-missions-v188.mjs scripts/verify-added-outcomes-v188.mjs scripts/verify-annex-names-v188.mjs scripts/verify-second-entries-v188.mjs scripts/verify-bugfix-owner-20261129-v188.mjs scripts/verify-crawler-caste-v188.mjs scripts/verify-owner-decisions-20261129-v188.mjs scripts/verify-owner-decisions-20261129b-v188.mjs\",\n", [13526, 26527]],
+  "scripts/verify-public-release-v86.mjs": [[0, 35714], [35948, 86895]]
+};
+// END TANTALUS OWNER DECISIONS RECOVERY 20261205
+function beforeOwnerBytes(path, bytes) {
+  const receipt = ownerSuccessors[path], edits = ownerDecisionsRecovery20261205[path];
+  assert.ok(Array.isArray(edits), 'Missing owner decisions inverse edits: ' + path);
+  assert.equal(sha(bytes), receipt.currentSha256, 'Unreviewed owner decisions 20261205 bytes: ' + path);
+  const previous = Buffer.concat(edits.map(edit => typeof edit === 'string' ? Buffer.from(edit) : bytes.subarray(edit[0], edit[1])));
+  assert.equal(sha(previous), receipt.previousSha256, 'Owner decisions inverse edits must recover the exact previous bytes: ' + path);
+  return previous;
+}
 function readCurrent(path) {
   const bytes = readLive(path);
+  if (Object.hasOwn(ownerSuccessors, path)) return beforeOwnerBytes(path, bytes);
   if (path !== reliefGuardPath) return bytes;
   const receipt = reliefSuccessors[path];
   assert.equal(sha(bytes), receipt.currentSha256, 'Unreviewed live relief build filter');
@@ -76,15 +99,21 @@ function readCurrent(path) {
   assert.equal(sha(original), receipt.previousSha256, 'Exact pre-relief filter not recovered');
   return original;
 }
-const beforeRelief = (path, digest) => reliefSuccessors[path]?.currentSha256 === digest
+const beforeReliefOnly = (path, digest) => reliefSuccessors[path]?.currentSha256 === digest
   ? reliefSuccessors[path].previousSha256 : digest;
+const beforeOwner = (path, digest) => ownerSuccessors[path]?.currentSha256 === digest
+  ? ownerSuccessors[path].previousSha256 : digest;
+// Every link after passe 12, newest first: the owner decisions of 2026-12-05, then the AVP relief.
+const beforeRelief = (path, digest) => beforeReliefOnly(path, beforeOwner(path, digest));
+const advanceOnlyPasse12 = (path, endpoint) => beforeOwner(path, advanceOnlyLatestPasse12(path, endpoint));
 const advancePasse12 = (path, endpoint) => beforeRelief(path, advanceLatest(path, endpoint));
 const advanceAliensPasse12 = (path, endpoint) => beforeRelief(path, advanceAliensLatest(path, endpoint));
 const runtimeViewPasse12 = view => Object.freeze(Object.fromEntries(Object.entries(runtimeViewLatest(view))
   .map(([path,digest]) => [path,beforeRelief(path,digest)])));
 const currentReliefReader = reader => path => {
   const bytes = reader(path);
-  return path === reliefGuardPath && sha(bytes) === reliefSuccessors[path].previousSha256
+  return (path === reliefGuardPath && sha(bytes) === reliefSuccessors[path].previousSha256)
+    || (Object.hasOwn(ownerSuccessors, path) && sha(bytes) === ownerSuccessors[path].previousSha256)
     ? readLive(path) : bytes;
 };
 const verifyPasse12 = (reader = readCurrent) => verifyLatest(currentReliefReader(reader));
@@ -1362,4 +1391,18 @@ test('AVP relief real build copy excludes all candidates and retains an unrelate
     await assert.rejects(readFile(join(output,directory,'avp2004-ritual-wall-panel.png')),{code:'ENOENT'});
     await assert.rejects(readFile(join(output,directory,'unknown','extra.png')),{code:'ENOENT'});
   } finally {await rm(temporary,{recursive:true,force:true});}
+});
+
+test('owner decisions 20261205 advance exactly their reviewed paths after passe 12 and the AVP relief, and reject other bytes', () => {
+  assert.match(ownerBaseline, /^7d5bc45e[0-9a-f]{32}$/);
+  assert.ok(Object.isFrozen(ownerSuccessors));
+  for (const [path, receipt] of Object.entries(ownerSuccessors)) {
+    assert.ok(!Object.hasOwn(reliefSuccessors, path));
+    assert.equal(sha(readCurrent(path)), receipt.previousSha256, path);
+    assert.equal(sha(readLive(path)), receipt.currentSha256, path);
+    assert.equal(advanceOwner(path, receipt.previousSha256), receipt.currentSha256);
+    assert.throws(() => advanceOwner(path, receipt.currentSha256), /Broken passe12-to-owner-decisions-20261205 source chain/);
+    assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readLive(candidate), Buffer.from(' ')]) : readLive(candidate)));
+  }
+  verifyLatest(readLive);
 });

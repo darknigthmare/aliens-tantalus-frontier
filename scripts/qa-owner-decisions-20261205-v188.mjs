@@ -117,10 +117,12 @@ for (const [name, entry, exit, holdMs] of [['ditch', 'main-aftermath-act4-drain'
   const refused = await read(() => { const e = globalThis.__ATF_V51__.engine; return { abandoned: e.blackCocoonV121.deltaAbandoned, journal: [...e.blackCocoonV121.journal], x: Math.round(e.player.x + e.player.w / 2) }; });
   check(`MD-4b · ${name}: real D to Delta beyond the approach, E has it evaluated and refused (checkpoint)`, reachedDelta && /DELTA/.test(deltaPrompt) && refused.abandoned && refused.journal.includes('delta'), { deltaPrompt, refused });
   await shot(`md4b-${name}-delta`);
-  for (const key of ['beacon2', 'beacon1']) {
-    const target = ready.cover[key].x;
-    await walkTo(target, { tolerance: 30 });
-    await holdE(2400);
+  for (const [index, key] of [[1, 'beacon2'], [0, 'beacon1']]) {
+    // Real A and E held; a hit pauses a held action, so up to three tries.
+    for (let attempt = 0; attempt < 3 && !(await read(i => globalThis.__ATF_V51__.engine.blackCocoonV121.beacons[i], index)); attempt++) {
+      await walkTo(ready.cover[key].x, { tolerance: 30 });
+      await holdE(2400);
+    }
   }
   const kappa = await read(() => { const e = globalThis.__ATF_V51__.engine, s = e.blackCocoonV121, c = e.blackCocoonCheckpointV121; return { beacons: [...s.beacons], phase: s.phase, x: Math.round(e.player.x + e.player.w / 2),
     checkpointX: c ? Math.round(c.player.x + e.player.w / 2) : null, inZone: Math.abs(e.player.x + e.player.w / 2 - e.blackCocoonPropsV121.beacon2.x) < 610 }; });

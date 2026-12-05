@@ -934,13 +934,46 @@ export function reviewedAvpReliefReconciliationDigest20261130(path, endpoint) {
 }
 // END AVP RELIEF RECONCILIATION RECEIPT 20261130
 
+// BEGIN TANTALUS OWNER DECISIONS RECEIPT 20261205
+// Owner decisions of 2026-12-05 (MD-4b, LD-7b, Q-M9-b): the reviewed documentation, suite wiring and source admission
+// of that lot, one link after every existing chain (passe 12, then the AVP relief link, disjoint from it). previous =
+// each path's chain endpoint (its exact bytes at the baseline commit), current = the reviewed bytes of the lot.
+export const TANTALUS_OWNER_DECISIONS_BASELINE_20261205 = '7d5bc45e2c68745325ad53c55e5b8156e906b738';
+export const TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205 = Object.freeze({
+  'docs/development/AUDIT_CONTENU_V188.md': Object.freeze({
+    previousSha256: '67e72b8354781658efbf47b4f309b9124d351aab28f8ca15dceb055087b045a7',
+    currentSha256: 'e1fe60f4eb928fee5f8fb1d5820acc15c3ace143a6148bb946b72b7e2d1d926a'
+  }),
+  'docs/development/QUESTIONS_PROPRIETAIRE_V188.md': Object.freeze({
+    previousSha256: 'b37999c521ecd84020a34d1428e284a8bacd4914724f53a366f29c6d2d82aefa',
+    currentSha256: '451043cfbbd28ef97f1848d0f65e177499a1801a06236f70a1cbe07564b93d08'
+  }),
+  'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
+    previousSha256: '3e690509c63e26243976fd0fd5034634512c74e3eb49cd0331648f9a73d0781d',
+    currentSha256: 'e387ff9d3e96a3b970ccb634e0b8b9142672ced45ebac082cc534f7553d1eb4b'
+  }),
+  'package.json': Object.freeze({
+    previousSha256: '0a5e968ed9dfd3b4caba9777648fd42812c181f000532fcdb9d74f7d8c479d2c',
+    currentSha256: 'f85987a9b6849dc549ac7adef003db5b3128fb7fe40cad5d87e50510c5c15b2f'
+  }),
+  'scripts/verify-public-release-v86.mjs': Object.freeze({
+    previousSha256: '7a6e92d38baed3a790793be8ae7cea923eb7fd7125c0878ba58a630243cb7f23',
+    currentSha256: '6f933a96a928c6f9be17bc1a927ae0c8101ddfd10c56d9452f05bd762f2ed5e5'
+  })
+});
+export function reviewedTantalusOwnerDecisions20261205(path, endpoint) {
+  return advanceReceipt(path, endpoint, TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205,
+    'Broken passe12-to-owner-decisions-20261205 source chain: ');
+}
+// END TANTALUS OWNER DECISIONS RECEIPT 20261205
+
 // Final link of every chain that resolves through this terminal, whichever
 // branch published the endpoint: an unlisted path keeps its endpoint, a listed
 // path must arrive with its exact ba7d8a4d bytes.
 export function reviewedTantalusPasse12Digest20261128(path, endpoint) {
   const published = advanceReceipt(path, endpoint, TANTALUS_PASSE12_SUCCESSORS_20261128,
     'Broken published-head-to-Tantalus-passe-12 source chain: ');
-  return reviewedAvpReliefReconciliationDigest20261130(path, published);
+  return reviewedTantalusOwnerDecisions20261205(path, reviewedAvpReliefReconciliationDigest20261130(path, published));
 }
 
 export function reviewedCovenantV017BibleDigest20261126(path, endpoint) {
@@ -1089,9 +1122,11 @@ export function avpHostRuntimeSources20261125(view) {
     }
     const relief = AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130[path];
     if (relief && result[path] === relief.currentSha256) continue;
+    const owner = TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205[path];
+    if (owner && result[path] === owner.currentSha256) continue;
     const passe12 = TANTALUS_PASSE12_SUCCESSORS_20261128[path];
     if (passe12 && result[path] === passe12.currentSha256) {
-      result[path] = reviewedAvpReliefReconciliationDigest20261130(path, result[path]);
+      result[path] = reviewedTantalusOwnerDecisions20261205(path, reviewedAvpReliefReconciliationDigest20261130(path, result[path]));
       continue;
     }
     assert.ok(endpoints.has(result[path]), 'Incorrect AVP host runtime view predecessor: ' + path);
@@ -1106,7 +1141,13 @@ export function avpHostRuntimeSources20261125(view) {
   // exact ba7d8a4d bytes or the reviewed merged bytes, never a third digest.
   const hosts = new Set(hostPaths());
   for (const [path, receipt] of Object.entries(TANTALUS_PASSE12_SUCCESSORS_20261128)) {
-    if (hosts.has(path) || !Object.hasOwn(result, path) || result[path] === receipt.currentSha256) continue;
+    if (hosts.has(path) || !Object.hasOwn(result, path)) continue;
+    const owner = TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205[path];
+    if (owner && result[path] === owner.currentSha256) continue;
+    if (result[path] === receipt.currentSha256) {
+      result[path] = reviewedTantalusOwnerDecisions20261205(path, result[path]);
+      continue;
+    }
     result[path] = reviewedTantalusPasse12Digest20261128(path, result[path]);
   }
   return Object.freeze(result);
@@ -1295,8 +1336,16 @@ export function verifyAvpHostSources20261125(readSource = readRepository) {
   assert.ok(Object.isFrozen(TANTALUS_PASSE12_SUCCESSORS_20261128));
   for (const [path, receipt] of Object.entries(TANTALUS_PASSE12_SUCCESSORS_20261128)) {
     assert.ok(Object.isFrozen(receipt));
-    assert.equal(reviewedTantalusPasse12Digest20261128(path, receipt.previousSha256), receipt.currentSha256);
-    assert.equal(sha(readSource(path)), receipt.currentSha256, 'Unreviewed Tantalus passe 12 source bytes: ' + path);
+    const expected = reviewedTantalusOwnerDecisions20261205(path, reviewedAvpReliefReconciliationDigest20261130(path, receipt.currentSha256));
+    assert.equal(reviewedTantalusPasse12Digest20261128(path, receipt.previousSha256), expected);
+    assert.equal(sha(readSource(path)), expected, 'Unreviewed Tantalus passe 12 source bytes: ' + path);
+  }
+  assert.ok(Object.isFrozen(TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205));
+  for (const [path, receipt] of Object.entries(TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205)) {
+    assert.ok(Object.isFrozen(receipt));
+    assert.ok(!Object.hasOwn(AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130, path), 'The owner decisions link is disjoint from the relief link: ' + path);
+    assert.equal(sha(readSource(path)), reviewedTantalusOwnerDecisions20261205(path, receipt.previousSha256),
+      'Unreviewed owner decisions 20261205 bytes: ' + path);
   }
   return Object.freeze({ baselineCommit: AVP_HOST_BASELINE_20261125, successors: paths.length,
     joinedSuccessors: Object.keys(AVP_FIORINA_JOIN_SUCCESSORS_20261125).length,
