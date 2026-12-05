@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-revue-b';
 const SHELL = Object.freeze([
   '/src/dlc-menu.js',
   '/src/hors-des-ombres-launch-v010.js',
@@ -389,6 +389,9 @@ const SHELL = Object.freeze([
   '/src/voyage-v188.js',
   '/src/voyage-cinematics-v188.js',
   '/src/added-cinematics-v188.js',
+  '/src/act4-depot-exhibits-v188.js',
+  '/src/route-depot-exterior-v188.js',
+  '/src/armory-yautja-gate-v188.js',
   '/src/star-map-view-v188.js',
   '/src/voyage-ui-v188.js',
   '/src/hub-voyage-v188.js',
