@@ -95,4 +95,11 @@ Clés de catalogue ajoutées (exact, bloc annexé, sans retri) : les cinq textes
 
 ## 6. Vérifications
 
-Voir la section « Vérifications » du compte rendu de livraison (commit de cette revue) : suite `scripts/verify-coherence-prologue-review-v188.mjs`, suites des systèmes touchés, `npm run i18n:check`, `npm run test:all`.
+Exécutées sur la base 43b87071 et les commits de cette revue :
+
+- `node --test scripts/verify-coherence-prologue-review-v188.mjs` : 6/6.
+- Suites des systèmes touchés (story-slice, dev-tools, campaign-art-v180, bugfix-insertion, insertion-cinematic, bugfix-i18n, bugfix-texts, xeno-trials-i18n-v186, side-campaign-queens, m577-everywhere) : 124 tests, 0 échec.
+- `npm run i18n:check` : réussi (7 981 entrées exactes, 692 motifs).
+- `npm run test:all` : 8 427 tests, 8 319 réussis, 107 échecs, 1 ignoré. 106 échecs sont des reçus d'audit qui épinglent les octets de fichiers modifiés ici (`package.json`, `scripts/verify-public-release-v86.mjs`, `docs/narrative/CAMPAGNE_PRINCIPALE.md`, `src/mission-insertion-ui-v62.js`, `docs/development/QUESTIONS_PROPRIETAIRE_V188.md`) ; les reçus ne sont pas régénérés dans ce lot. Le dernier (`verify-capture-observation-v177`, EPIPE) est un test instable connu : relancé seul, 27/27.
+- `npm run check` échoue déjà sur la base (« Unapproved distribution path: archives/chatgpt-2026-12 ») ; indépendant de cette revue.
+- Parcours navigateur : voir la section 1 (parcours réel et entrées injectées par le lanceur de développement).
