@@ -224,6 +224,18 @@ export function buildDevCatalogV188() {
     add(`cinematic-${id}`, 'cinematics', L(`${id.toUpperCase()} · ${CINEMATICS_V188[id].title?.fr || CINEMATICS_V188[id].titleFr || ''}`.trim(), `${id.toUpperCase()} · ${CINEMATICS_V188[id].title?.en || ''}`.trim()),
       { kind: 'cinematic', cinematicId: id, ...(late || queens ? { milestone: 'act5-done' } : { milestone: 'act2' }) }, { keywords: id });
   }
+  // V188 added cinematics (src/added-cinematics-v188.js): each one at its real trigger, not yet seen (it plays once).
+  // CIN-21 / CIN-73 at the mission start; CIN-59 on the ridge and CIN-50 at the depot grille (walk there, E);
+  // the CIN-50 reprise at Act IV start with CIN-50 already seen; CIN-10's variant when QZ-17 is entered by the aft quay.
+  for (const [id, fr, en, launch] of [
+    ['cin-21', 'départ du « Quai nord »', 'start of “The north quay”', mission('story-quai-nord', { milestone: 'act2' })],
+    ['cin-73', 'départ du « Moyeu »', 'start of “The hub”', mission('story-moyeu', { milestone: 'stations' })],
+    ['cin-59', 'crête de « L’atterrissage » (E sur la crête)', 'ridge of “The landing” (E on the ridge)', mission('story-recuperation', { milestone: 'council' })],
+    ['cin-50', 'grille de « La route du dépôt » (E maintenu)', 'grille of “The depot road” (hold E)', mission('story-route-depot', { milestone: 'act4', before: ['colony-c3'] })],
+    ['cin-50-court', 'départ de l’Acte IV, CIN-50 déjà vue', 'Act IV start, CIN-50 already seen', mission('special-black-cocoon', { milestone: 'interlude', cinematicsSeen: ['cin-50'] })],
+    ['cin-10-arriere', 'QZ-17 par le quai arrière', 'QZ-17 by the aft quay', mission('special-narrative-qz17', { milestone: 'act2', landingSite: 'sas-arriere' })]])
+    add(`cinematic-trigger-${id}`, 'cinematics', L(`Déclencheur ${id.toUpperCase()} · ${fr}`, `Trigger ${id.toUpperCase()} · ${en}`), launch,
+      { sceneId: `mission:${launch.campaignId}#${id}`, keywords: `déclencheur trigger ${id}` });
   // Special operations (V131 and earlier), outside the chapters already listed.
   const listed = new Set(['special-archive-relay', 'special-narrative-qz17', 'special-apc-convoy', 'special-c12-horde', 'special-black-cocoon', ...QUEENS_CHAPTER_IDS_V188]);
   for (const item of CAMPAIGNS.filter(c => /^special-/.test(c.id) && !listed.has(c.id))) {

@@ -47,6 +47,8 @@
     "test:all": "node scripts/test-release-v143.mjs",
     "test:voyage:v188": "node --test scripts/verify-voyage-v188.mjs",
     "qa:voyage:v188": "node scripts/qa-voyage-v188.mjs",
+    "test:added-cinematics:v188": "node --test scripts/verify-added-cinematics-v188.mjs",
+    "qa:added-cinematics:v188": "node scripts/qa-added-cinematics-v188.mjs",
     "test:landing-sites:v188": "node --test scripts/verify-landing-sites-v188.mjs",
     "test:voyage-decisions:v188": "node --test scripts/verify-voyage-decisions-v188.mjs",
     "qa:voyage-decisions:v188": "node scripts/qa-voyage-decisions-v188.mjs",
