@@ -942,23 +942,15 @@ export const TANTALUS_OWNER_DECISIONS_BASELINE_20261205 = '7d5bc45e2c68745325ad5
 export const TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205 = Object.freeze({
   'docs/development/AUDIT_CONTENU_V188.md': Object.freeze({
     previousSha256: '67e72b8354781658efbf47b4f309b9124d351aab28f8ca15dceb055087b045a7',
-    currentSha256: 'e1fe60f4eb928fee5f8fb1d5820acc15c3ace143a6148bb946b72b7e2d1d926a'
+    currentSha256: '7e1ab264cb67007450cbb5474a37359a0018881cce1ddc2f094e3e41190c5382'
   }),
   'docs/development/QUESTIONS_PROPRIETAIRE_V188.md': Object.freeze({
     previousSha256: 'b37999c521ecd84020a34d1428e284a8bacd4914724f53a366f29c6d2d82aefa',
-    currentSha256: '451043cfbbd28ef97f1848d0f65e177499a1801a06236f70a1cbe07564b93d08'
+    currentSha256: '24aef285a87ec8301fb45e0f955f0a14a0d6909df767331b1d6f63cdf9276f29'
   }),
   'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
     previousSha256: '3e690509c63e26243976fd0fd5034634512c74e3eb49cd0331648f9a73d0781d',
-    currentSha256: 'e387ff9d3e96a3b970ccb634e0b8b9142672ced45ebac082cc534f7553d1eb4b'
-  }),
-  'package.json': Object.freeze({
-    previousSha256: '0a5e968ed9dfd3b4caba9777648fd42812c181f000532fcdb9d74f7d8c479d2c',
-    currentSha256: 'f85987a9b6849dc549ac7adef003db5b3128fb7fe40cad5d87e50510c5c15b2f'
-  }),
-  'scripts/verify-public-release-v86.mjs': Object.freeze({
-    previousSha256: '7a6e92d38baed3a790793be8ae7cea923eb7fd7125c0878ba58a630243cb7f23',
-    currentSha256: '6f933a96a928c6f9be17bc1a927ae0c8101ddfd10c56d9452f05bd762f2ed5e5'
+    currentSha256: '9f4e5149e55b8023603dca16f5ecb6c19eba24fe6ea9fad4ca80cc52697c46ed'
   })
 });
 export function reviewedTantalusOwnerDecisions20261205(path, endpoint) {

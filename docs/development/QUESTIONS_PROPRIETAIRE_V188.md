@@ -1546,7 +1546,7 @@ Questions ouvertes issues de ces décisions :
 
 ## Décisions du propriétaire du 2026-12-05 : MD-4b, LD-7b, Q-M9-b — appliquées
 
-Valeurs **[PROPOSÉ]**, réglables sans nouvelle décision. Détail : bible §56.26. Suite : `scripts/verify-owner-decisions-20261205-v188.mjs` (10 tests) ; QA Chromium : `scripts/qa-owner-decisions-20261205-v188.mjs` (lanceur de développement, touches réelles ; entrées `main-aftermath-act4-drain`, `main-aftermath-act4`, `main-sanaa-hub` (nouvelle), `main-smartgun-mission`).
+Valeurs **[PROPOSÉ]**, réglables sans nouvelle décision. Détail : bible §56.26. Suite : bloc du 2026-12-05 à la fin de `scripts/verify-owner-decisions-20261129b-v188.mjs` (10 tests) ; QA Chromium : sections `md4b-ditch`, `md4b-ladder`, `qm9b-hub`, `qm9b-mission` de `scripts/qa-owner-decisions-20261129b-v188.mjs` (lanceur de développement, touches réelles ; entrées `main-aftermath-act4-drain`, `main-aftermath-act4`, `main-sanaa-hub` (nouvelle), `main-smartgun-mission`).
 
 | Question | Réponse | Appliqué |
 | --- | --- | --- |

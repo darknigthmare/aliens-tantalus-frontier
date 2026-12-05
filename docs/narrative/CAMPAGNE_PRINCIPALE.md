@@ -5513,7 +5513,7 @@ Fidélité (Q-M9) : documenté — *Aliens* (1986), Vasquez et Drake portent un 
 
 ### 56.26 Décisions du propriétaire du 2026-12-05 : Delta et Kappa selon l'approche, « Rampant » ambiant selon le registre, viseur de Sanaa à bord — [PARTIEL] V188
 
-Valeurs **[PROPOSÉ]** ; aucune fidélité « 1:1 » ; aucune image produite. Décisions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-12-05). Suite : `scripts/verify-owner-decisions-20261205-v188.mjs` ; QA Chromium : `scripts/qa-owner-decisions-20261205-v188.mjs`.
+Valeurs **[PROPOSÉ]** ; aucune fidélité « 1:1 » ; aucune image produite. Décisions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-12-05). Suite : bloc du 2026-12-05 à la fin de `scripts/verify-owner-decisions-20261129b-v188.mjs` (10 tests) ; QA Chromium : sections `md4b-ditch`, `md4b-ladder`, `qm9b-hub`, `qm9b-mission` de `scripts/qa-owner-decisions-20261129b-v188.mjs`.
 
 | Décision | Ce qui change en jeu | Code |
 | --- | --- | --- |
