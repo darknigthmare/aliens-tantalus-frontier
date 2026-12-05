@@ -1543,3 +1543,14 @@ Questions ouvertes issues de ces décisions :
 - **V-7d-b [RÉCIT].** Arrivée par le quai arrière : jouer une variante de CIN-10 (Rook indique le conduit) ou garder la cinématique commune ?
 - **Q-M9-b [PRÉSENTATION].** Au hub, viseur relevé seulement si le M56 est l'arme équipée : l'afficher aussi pour Sanaa à bord quand elle sera dessinée sur le rig du hub ?
 
+## Revue INTERLUDE-FIN (2026-12-05) — questions ouvertes
+
+Constats détaillés : `docs/development/REVUE_COHERENCE_INTERLUDE-FIN_20261205.md`. Aucune de ces questions n'a reçu de valeur par défaut ; le comportement actuel est inchangé.
+
+- **Q-IF-1 [RÉCIT · UNIVERS].** La crise de l'Interlude fait naître 4 xénomorphes adultes d'un seul conteneur ou blessé ; le joueur les abat tous, puis le choix dit « La créature est maîtrisée… LA CAPTURER ». La bible parle d'une « créature unique ». A : une seule créature (blessée ou acculée, puis tenue dans la cellule de quarantaine) ; B : garder 4 menaces et réécrire le texte du choix (par exemple, capturer celle qui reste vivante) ; C : autre.
+- **Q-IF-2 [COMBAT].** Au hub, l'invite dit « F / ENTRÉE — TIRER », mais garder F ne tire qu'une balle (le marine meurt en 8 à 10 s) ; taper F règle la traque sans dégâts, et la soudure et le routage deviennent facultatifs. Faut-il un tir maintenu au hub, et quelle difficulté pour la traque ? (Aucun rééquilibrage fait.)
+- **Q-IF-3 [NIVEAUX].** Acte IV : les berceaux QZ17, les cocons humains aux badges de Port-Méridien et de QZ-18 et l'enregistreur signé Asphodèle (§5.5) ne sont pas dans le niveau ; la pièce « Berceaux et cocons du dépôt » est accordée à la fin de mission. Les placer dans la galerie basse avec une interaction qui donne la pièce ?
+- **Q-IF-4 [NIVEAUX].** « La route du dépôt » se joue dans un gabarit intérieur de colonie. Créer l'extérieur sous la pluie prévu, ou garder l'intérieur ?
+- **Q-IF-5 [PRÉSENTATION].** Le conseil de guerre nomme la fin qui découlera du choix (« → « Les vivants, sans preuve » »). Garder, ou ne montrer que la conséquence ?
+- **Q-IF-6 [UNIVERS].** L'ordinateur du Tantalus s'appelle MU/TH/UR, nom de celui du *Nostromo* (*Alien*, 1979). Garder ce choix (bible §1) ou donner un autre nom à l'ordinateur du Tantalus ?
+- **Q-IF-7 [RÉCIT].** Épilogue `origin-18` : « Tout le convoi est arrivé. C'est rare. » est dit même quand la Reine a arraché la remorque des colons. Conditionner la ligne à l'issue du convoi, ou écrire une variante ?

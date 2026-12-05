@@ -827,6 +827,8 @@ const FORGE_TOOLING_V140 = new Set([
   'docs/development/QUESTIONS_PROPRIETAIRE_V188.md',
   // V188 content audit (bible against code), source-only exact path.
   'docs/development/AUDIT_CONTENU_V188.md',
+  // Coherence review of the INTERLUDE-FIN segment (2026-12-05), source-only exact path.
+  'docs/development/REVUE_COHERENCE_INTERLUDE-FIN_20261205.md',
   // Source-only narrative design bible; never shipped in a built distribution.
   'docs/narrative',
   'docs/narrative/CAMPAGNE_PRINCIPALE.md',

@@ -35,6 +35,7 @@ import { queensStateV188, QUEENS_NACRE_WORLD_ID_V188, QUEENS_ECHO_WORLD_ID_V188,
   queensReturnSceneDueV188, queensDebriefDueV188, queensLockReasonV188, queensPendingChoiceV188, queensCampaignCompleteV188 } from '../src/side-campaign-queens-v188.js';
 import { QUEENS_CREW_QUESTS_V188 } from '../src/queens-crew-quests-v188.js';
 import { crewQuestActionsV188 } from '../src/crew-quests-v188.js';
+import { colonyC4DecisionPendingV188 } from '../src/colony-missions-v188.js';
 
 const catalog = buildDevCatalogV188();
 const sessions = new Map(catalog.filter(entry => !entry.blocked).map(entry => [entry.id, buildDevSessionV188(entry, { language: 'fr' })]));
@@ -133,6 +134,13 @@ test('story states: Interlude, council, hearing, each ending, epilogue, Saison d
   // The moved chapters are listed with their arc, not among the special operations.
   for (const id of QUEENS_CHAPTER_IDS_V188) assert.equal(catalog.filter(entry => entry.launch.campaignId === id).every(entry => entry.category === 'queens'), true, id);
   assert.equal(saveOf('colony-c4-decision').colonyMissionsV188.c4, null);
+  // Review 2026-12-05: past C4, the fixtures settle the decision with a real option (the former default 'quarantine' was refused,
+  // so its dialog opened over the council, the endings and the Nacre-7 call).
+  for (const id of ['main-council', 'main-halloran-hearing', 'main-act5-last-run', 'ending-relay-speaks', 'ending-epilogue', 'ending-credits', 'queens-call']) {
+    assert.equal(saveOf(id).colonyMissionsV188.c4, 'marshals', id);
+    assert.equal(colonyC4DecisionPendingV188(saveOf(id)), false, id);
+  }
+  assert.equal(colonyC4DecisionPendingV188(saveOf('colony-c4-decision')), true);
   assert.equal(saveOf('station-cassius-choice').stationV188.cassius, null);
   assert.equal(saveOf('station-intro').stationV188.introHeard, false);
 });
@@ -466,4 +474,11 @@ test('finish pass (owner decision of 2026-11-28): every finish derived from its 
     if (row.finish) { assert.ok(row.before, `${row.id}: measured before`); assert.ok(text.includes(`\`${row.id}\``), `the report lists ${row.id}`); }
   }
   assert.match(text, /## Finitions dérivées du modèle de base/);
+});
+
+test('god mode also covers the marine of the ship level (review 2026-12-05)', () => {
+  const source = readFileSync(new URL('../devtools/dev-session-v188.js', import.meta.url), 'utf8');
+  assert.match(source, /export function instrumentHubV188\(hub\)/);
+  assert.match(source, /hubEngine, \{ label: 'hub' \}\)\.then\(hub => instrumentHubV188\(hub\)\)/, 'the hub loop applies the toggles');
+  assert.match(source, /t\.godMode && hub\?\.running && hub\.player\?\.alive\) hub\.player\.health = /, 'a dead marine is not revived');
 });
