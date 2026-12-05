@@ -836,7 +836,7 @@ Détail : bible §56.22 ; défauts appliqués et questions : `docs/development/Q
 | Évacuation (`act5-evacuation`) | Trois colonnes escortées, arrêt devant une créature, embarquement suspendu si la zone est menacée, pertes comptées, état lisible ; issue dans `siegeV188` | Art de la navette et de la zone. Pertes retirées de l'appel **et de la population** de Port-Méridien (LC-2, 2026-11-28) |
 | Traque de l'Interlude (pont 2) | Coupure de courant, routage lumières / caméras / cloisons, caméras par salle, soudure des cloisons (2 au plus) qui cèdent sous les griffes, cloisons alimentées, acide persistant | Soudures et routage **sauvegardés** dans la crise du hub (LC-4, 2026-11-28) ; acide de session ; pont 3 sans ces systèmes ; art du tableau et des cordons de soudure |
 | Mission ajoutée `story-quai-nord` | Couche jouable et testée (bruit du générateur qui attire les drones, chambre froide, 0-4 survivants, issue additive lue par l'appel) | **Admise au catalogue** après Fiorina par le lien revu `scripts/audit-campaigns-after-fiorina-v188.mjs` (LC-3, 2026-11-28) : verrou, liste, lancement, issue ; décor, CIN-21 |
-| Autres missions du §5.9-§5.10 | **Construites en [PARTIEL] le 2026-11-28** (couche `src/added-missions-runtime-v188.js`, bible §56.23) : `story-route-depot` (fossé ou patrouille), `story-moyeu` (gravité variable propre à la mission), `story-recuperation` (observation sans être vu), les huit annexes ; admises au catalogue (LC-3) | Issues enregistrées mais pas encore lues (départ de l'Acte IV, S4, conseil de guerre, casier d'Echo-8, Grue, sécurité) ; décors, PNJ, commandos, CIN-21/50/59/73 ; checkpoints de phase dans le lanceur |
+| Autres missions du §5.9-§5.10 | **Construites en [PARTIEL] le 2026-11-28** (couche `src/added-missions-runtime-v188.js`, bible §56.23) : `story-route-depot` (fossé ou patrouille), `story-moyeu` (gravité variable propre à la mission), `story-recuperation` (observation sans être vu), les huit annexes ; admises au catalogue (LC-3) | Issues enregistrées mais pas encore lues (départ de l'Acte IV, S4, conseil de guerre, casier d'Echo-8, Grue, sécurité) ; décors, PNJ, commandos ; ~~CIN-21/50/59/73~~ (placeholders Canvas le 2026-12-05, section finale) ; checkpoints de phase dans le lanceur |
 | Petits points | Fusées éclairantes (dans C5) | Perche de capture, capteurs sismiques, scanner de contamination : **effets propres** (LC-5, 2026-11-28, `src/field-equipment-v188.js`), marqueurs en primitives ; récupérateurs de S4 : ne tirent pas (décision du propriétaire), inchangé |
 
 Vérifications : `scripts/verify-colony-siege-v188.mjs`, `scripts/verify-interlude-hunt-v188.mjs`, `scripts/verify-story-quai-nord-v188.mjs` ; QA Chromium `scripts/qa-campaign-sieges-v188.mjs` (lanceur de développement, entrées `colony-c5-recovery`, `main-act5-evacuation`, `main-interlude-alert`).
@@ -944,7 +944,7 @@ Détail : bible §56.25 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_
 | MD-4 arrivée de l'Acte IV | Fossé (caniveau, échelle, fossé dessinés) ou tête d'échelle industrielle selon l'approche ; zone sûre, grâce, checkpoint, reprise | Art du fossé ; Delta inchangé (question MD-4b) |
 | MD-5 ordre écrit | 8ᵉ pièce du dossier, manche de l'audience, seuil de Vega gardé | Relecture de la réplique de Halloran |
 | MC-1b noms des échos | 206 noms uniques, distincts des annexes | Relecture d'un échantillon à l'œil |
-| V-7d QZ-17 | Entrée par le quai arrière et le conduit de maintenance (forçage manuel), CIN-10 et tableau « à distance » | Variante de CIN-10 (question V-7d-b) ; QZ-17 complet non rejoué depuis l'arrière jusqu'au verdict |
+| V-7d QZ-17 | Entrée par le quai arrière et le conduit de maintenance (forçage manuel), CIN-10 et tableau « à distance » | ~~Variante de CIN-10 (question V-7d-b)~~ CIN-10-ARRIÈRE au départ par le quai arrière (2026-12-05, placeholder Canvas) ; QZ-17 complet non rejoué depuis l'arrière jusqu'au verdict |
 | V-7e 3.1 et S2 | Plateau (une membrane de moins, atterrissage bruyant) ; S2 par le sas arrière (disjoncteurs du côté arrière) | Parcours complet des deux missions par le nouveau site |
 | R1-a Echo-9 | « disponibles en réserve » | — |
 | LD-6 « Rampant » | Recherche faite, caste du projet marquée, Prowler cité | Art définitif |
@@ -953,3 +953,15 @@ Détail : bible §56.25 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_
 
 Vérifications : `scripts/verify-owner-decisions-20261129b-v188.mjs` (13 tests), test Q-M9 de `scripts/verify-squad-motion-rig-v188.mjs`, suites mises à jour (`verify-confrontation-v188`, `verify-story-dossier-v188`, `verify-act5-endings-v188`, `verify-landing-sites-v188`, `verify-second-entries-v188`, `verify-story-cinematics-v188`, `verify-crawler-caste-v188`) ; QA Chromium `scripts/qa-owner-decisions-20261129b-v188.mjs`.
 
+## Cinématiques des missions ajoutées (2026-12-05)
+
+| Élément | Avant | Après | Reste |
+| --- | --- | --- | --- |
+| CIN-21 « Le quai nord » (25 s) | Manquant | **Partiel** : départ de `story-quai-nord` | Art de la dalle, du dropship posé, de la civière |
+| CIN-73 « Le moyeu » (20 s) | Manquant | **Partiel** : départ de `story-moyeu` | Art des rayons et du moyeu |
+| CIN-59 « L'atterrissage » (20 s) | Manquant | **Partiel** : crête de `story-recuperation` | Transport de la compagnie et commandos (primitives) |
+| CIN-50 (dégradation) | Sans dégradation, seulement au départ de l'Acte IV | **Partiel** : dégradation progressive ; aussi à la grille de `story-route-depot` ; reprise CIN-50-COURT (8 s) | Art définitif de la dégradation |
+| CIN-10-ARRIÈRE (30 s) | Question V-7d-b | **Partiel** : départ de QZ-17 par le site `sas-arriere` | Art du quai arrière |
+| Annexes ajoutées (8) | — | Aucune cinématique prévue par la bible ; aucune ajoutée | — |
+
+Module `src/added-cinematics-v188.js` (emplacements `added-cin-*`, primitives Canvas, aucune image générée) ; déclencheurs, sources et limites : bible §56.26. Seule image lue : la peinture existante du dropship de CIN-10. Une cinématique due pendant l'atterrissage en niveau attend sa fin (correction générale : la pause de CIN-10 sautait l'atterrissage sans mettre la mission en pause). Tests : `scripts/verify-added-cinematics-v188.mjs` (6 tests) ; QA Chromium : `scripts/qa-added-cinematics-v188.mjs` (35 contrôles). Rien n'est déclaré terminé : ces séquences sont des placeholders.

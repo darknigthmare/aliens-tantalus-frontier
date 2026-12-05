@@ -928,7 +928,7 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 
 **État V188 (2026-11-28) :** les huit annexes ci-dessus sont jouables en **[PARTIEL]** (couche commune `src/added-missions-runtime-v188.js`, §56.23) ; décors, PNJ et effets en primitives Canvas nommées, art à créer.
 
-**Cinématiques ajoutées :** CIN-21, CIN-59, CIN-73 (CIN-49 n'est pas nécessaire : `story-route-depot` enchaîne sur CIN-50). Elles suivent les contraintes du §10. **Non produites** (V188).
+**Cinématiques ajoutées :** CIN-21, CIN-59, CIN-73 (CIN-49 n'est pas nécessaire : `story-route-depot` enchaîne sur CIN-50). Elles suivent les contraintes du §10. ~~**Non produites** (V188).~~ **[PARTIEL] V188 (2026-12-05)** : produites en placeholders Canvas (§56.26). Les huit annexes n'ont pas de cinématique dans cette bible ; aucune n'est ajoutée.
 
 ### 5.11 Acte V jouable, fins et épilogue — [PARTIEL] V188 (spec 006, 2026-11-15)
 
@@ -1553,16 +1553,16 @@ Les chapitres Mire Archive 001, Protocole Z-110, Jeri, Éloïse, A.T.A.X.-Q, Le 
 | CIN-01 | Le casier vide | Prologue | 20 s | [EXISTANT] V188 (placeholder Canvas) |
 | CIN-02 | Le briefing | Prologue | 45 s | [EXISTANT] V188 (placeholder Canvas) |
 | CIN-03 | Descente sur Port-Méridien | Prologue | 33 s | [EXISTANT] V188 (placeholder Canvas) ; [PROPOSÉ] §56.11 |
-| CIN-10 | Les quais déserts | Acte I | 30 s | [EXISTANT] V188 |
+| CIN-10 | Les quais déserts | Acte I | 30 s | [EXISTANT] V188 ; variante CIN-10-ARRIÈRE (30 s) par le quai arrière, V-7d-b (placeholder Canvas, 2026-12-05, §56.26) |
 | CIN-11 | Ouvert de l'intérieur | Acte I | 25 s | [EXISTANT] V188 (placeholder Canvas) |
 | CIN-20 | Treize minutes | Acte II | 40 s | [EXISTANT] V188 (placeholder Canvas) |
-| CIN-21 | Le quai nord | `story-quai-nord` | 25 s | [PROPOSÉ] |
+| CIN-21 | Le quai nord | `story-quai-nord` | 25 s | [EXISTANT] V188 (placeholder Canvas, 2026-12-05 ; départ de mission, §56.26) |
 | CIN-31 | Le sas refermé | Acte III | 30 s | [EXISTANT] V188 (placeholder Canvas) |
 | CIN-40 | Jun Park ne répond plus | Interlude | 30 s | [EXISTANT] V188 (placeholder Canvas) |
 | CIN-41 | Ce que BISHOP-9 savait | Interlude | 45 s | [EXISTANT] V188 (placeholder Canvas) |
-| CIN-50 | Les dernières images | Acte IV | 35 s | [EXISTANT] V188 (placeholder Canvas) |
+| CIN-50 | Les dernières images | Acte IV | 35 s | [EXISTANT] V188 (placeholder Canvas) ; dégradation de caméra casque et déclenchement à la grille de `story-route-depot` ; reprise CIN-50-COURT (8 s) au départ de l'Acte IV si déjà vue (2026-12-05, §56.26) |
 | CIN-51 | Contrôle biologique | Acte IV | 25 s | [EXISTANT] V188 (placeholder Canvas) |
-| CIN-59 | L'atterrissage | `story-recuperation` | 20 s | [PROPOSÉ] |
+| CIN-59 | L'atterrissage | `story-recuperation` | 20 s | [EXISTANT] V188 (placeholder Canvas, 2026-12-05 ; sur la crête, §56.26) |
 | CIN-60 | Dernier départ | Acte V | 30 s | [PROPOSÉ] |
 | CIN-61 | Les portes du port | Acte V | 45 s | [PROPOSÉ] |
 | CIN-70 | Six heures de silence | Station | 40 s | [EXISTANT] V188 (placeholder Canvas, §7.6) |
@@ -1573,7 +1573,7 @@ Les chapitres Mire Archive 001, Protocole Z-110, Jeri, Éloïse, A.T.A.X.-Q, Le 
 | CIN-70 | Six heures de silence | Station | 40 s | [PROPOSÉ] |
 | CIN-71 | La voix de CASSIUS | Station S2 | 40 s | [PROPOSÉ] |
 | CIN-72 | Le dernier enregistrement d'Echo-8 | Station S3 | 30 s | [PROPOSÉ] |
-| CIN-73 | Le moyeu | `story-moyeu` | 20 s | [PROPOSÉ] |
+| CIN-73 | Le moyeu | `story-moyeu` | 20 s | [EXISTANT] V188 (placeholder Canvas, 2026-12-05 ; départ de mission, §56.26) |
 | CIN-80 | Premières lumières | Colonie, palier *Rétablie* | 30 s | [PROPOSÉ] |
 | CIN-90 | Fins (×3) | Épilogue | 60 s | [EXISTANT] V188 (`cin-90-relay`, `cin-90-freight`, `cin-90-living`, placeholder Canvas) |
 | CIN-92 | Ce que le retour devra raconter | Épilogue | 49 s | [EXISTANT] V188 (placeholder Canvas) ; identifiant [PROPOSÉ] |
@@ -5384,7 +5384,7 @@ Issue enregistrée une fois (première réussite, pas au rejeu) : `storyCampaign
 
 **Mission ajoutée `story-quai-nord` « Le quai nord » (§5.10) — [PARTIEL] V188, non raccordée à la liste des opérations (raccordée le 2026-11-28 par le lien LC-3, §56.23).** Couche `src/story-quai-nord-v188.js` (registre Horreur, gabarit `colony-multiroute` de l'Acte II ; la rue tient lieu de dalle du quai nord) : civière de 18:54 → noms à la craie sur la porte blindée → rétablir l'énergie du quai (E maintenu **8 s**) : le générateur fait du bruit (**12,5 % / s**, évènements de bruit de rayon **1 100 px** pour la perception des créatures) et attire les drones (un toutes les **4 s** pendant la remise en route, **9 s** ensuite, 3 à la fois) → la chambre froide s'ouvre : **4** survivants, un de moins par **90 s** au-delà de **5 min** → les ramener au dropship (une créature au contact en emporte un). Issue additive `storyCampaignV188.quaiNordV188.survivors` (0-4), ajoutée à l'appel de CIN-61 ; aucune pièce de dossier. Verrou : après l'Acte II. **Non raccordé** : l'entrée de campagne n'est pas admise dans `CAMPAIGNS`, dont le nombre (527, Fiorina en dernier) est épinglé par le reçu historique de `scripts/audit-tantalus-priorities-v188.mjs` ; l'admettre demande un successeur de reçu revu (question LC-3). Le verrou, le filtre de liste, l'option de lancement et l'enregistrement de l'issue sont déjà branchés dans `src/app.js` et s'activeront avec l'admission.
 
-**Reste du §5.9-§5.10 (non construit au lot C ; construit en [PARTIEL] le 2026-11-28, §56.23).** `story-route-depot` (patrouille contournée par le fossé ou nettoyée dans le bruit, `story-depot-approach`), `story-moyeu` (gravité réduite par palier : aucune mécanique de gravité variable dans le moteur), `story-recuperation` (observation sans être vu, avantages du conseil de guerre), et les huit annexes (`colony-a-ecole`, `colony-a-pluie`, `colony-a-registre`, `colony-a-ferme`, `station-a-kessler`, `station-a-ivarsson`, `station-a-anneau`, `station-a-sas`) : même blocage d'admission au catalogue des campagnes, plus leurs mécaniques propres. Cinématiques CIN-21, CIN-59, CIN-73 non faites.
+**Reste du §5.9-§5.10 (non construit au lot C ; construit en [PARTIEL] le 2026-11-28, §56.23).** `story-route-depot` (patrouille contournée par le fossé ou nettoyée dans le bruit, `story-depot-approach`), `story-moyeu` (gravité réduite par palier : aucune mécanique de gravité variable dans le moteur), `story-recuperation` (observation sans être vu, avantages du conseil de guerre), et les huit annexes (`colony-a-ecole`, `colony-a-pluie`, `colony-a-registre`, `colony-a-ferme`, `station-a-kessler`, `station-a-ivarsson`, `station-a-anneau`, `station-a-sas`) : même blocage d'admission au catalogue des campagnes, plus leurs mécaniques propres. Cinématiques CIN-21, CIN-59, CIN-73 non faites (faites en placeholders Canvas le 2026-12-05, §56.26).
 
 **Petits points du lot.** Fusées éclairantes : faites pour C5 (ci-dessus), pas d'objet d'inventaire. Perche de capture, capteurs sismiques et scanner de contamination : toujours l'effet générique (`live-restraint`, `deep-scan`) — non faits dans ce lot. Récupérateurs armés de S4 : décision du propriétaire, ils ne tirent pas ; inchangé.
 
@@ -5446,7 +5446,7 @@ Valeurs **[PROPOSÉ]**. Suite : `scripts/verify-lot-c-decisions-v188.mjs`.
 | `station-a-anneau` | après *Le pacte de l'anneau* | marché → défense 75 s → retour | trois étals à intégrité, griffés à 6/s par créature | `stalls` tenus (0-3) |
 | `station-a-sas` | après S1 | sas → gaine → retour | nid de 3 créatures à purger dans la gaine | `purged` |
 
-Sauvegarde additive `storyCampaignV188.addedMissionsV188[id]` (absente des anciennes sauvegardes, normalisée), écrite à la première réussite seulement ; une rejouée n'écrit rien. ~~**Non raccordé**~~ *Raccordé le 2026-11-29 (décision MD-1, §56.24) : chaque issue a une suite visible et annoncée.* Non produits : CIN-21, CIN-50 (dégradation), CIN-59, CIN-73 ; décors, PNJ, commandos et transport de la compagnie (primitives) ; points de checkpoint de ces missions dans le lanceur de développement (entrées de mission seulement).
+Sauvegarde additive `storyCampaignV188.addedMissionsV188[id]` (absente des anciennes sauvegardes, normalisée), écrite à la première réussite seulement ; une rejouée n'écrit rien. ~~**Non raccordé**~~ *Raccordé le 2026-11-29 (décision MD-1, §56.24) : chaque issue a une suite visible et annoncée.* Non produits : ~~CIN-21, CIN-50 (dégradation), CIN-59, CIN-73~~ (placeholders Canvas le 2026-12-05, §56.26) ; décors, PNJ, commandos et transport de la compagnie (primitives) ; points de checkpoint de ces missions dans le lanceur de développement (entrées de mission seulement).
 
 ### 56.24 Décisions du propriétaire du 2026-11-29 : suites des missions ajoutées, noms des annexes, secondes entrées — [PARTIEL] V188
 
@@ -5574,3 +5574,22 @@ Les 141 PNG antérieurs, leurs six manifestes et les bibles historiques conserve
 Les résultats de vérification et leur portée sont consignés dans les documents liés et les reçus du commit publié. Les parcours réellement joués, les scènes préparées et les erreurs d’images injectées sont distingués. Un succès technique ne certifie pas la ressemblance avec le film.
 
 **Aucune fidélité filmique 1:1 n’est certifiée.** Film, prologue officiel, document de fabrication et adaptation du projet gardent leurs preuves propres. Les manquants d’armes, les séquences incomplètes et les refus antérieurs restent suivis. Planet 4, Origae-6 et la Terre conservent des rôles documentaires distincts ; aucune surface d’Origae-6 n’est présentée comme visitée.
+
+### 56.26 Cinématiques des missions ajoutées et variante de CIN-10 (V188, 2026-12-05) — [PARTIEL] V188
+
+Demande du propriétaire : produire les cinématiques marquées manquantes (CIN-21, CIN-50, CIN-59, CIN-73), celles que la bible prévoit pour les onze missions ajoutées et `story-quai-nord` (§5.10 : CIN-21, CIN-59, CIN-73, et CIN-50 pour `story-route-depot` ; aucune pour les huit annexes), et une variante de CIN-10 pour l'arrivée par le quai arrière de QZ-17 (question V-7d-b). Module `src/added-cinematics-v188.js`, joint à `CINEMATICS_V188` ; même lecteur Canvas que les autres séquences. **Placeholders** : chaque plan est une primitive Canvas derrière un emplacement nommé (`added-cin-*`) ; aucune image générée. Répliques **[PROPOSÉ]**.
+
+| ID | Déclencheur | Durée | Contenu |
+| --- | --- | --- | --- |
+| CIN-10-ARRIÈRE | Départ de QZ-17 avec le site `sas-arriere` (au lieu de CIN-10) | 30 s | Quai arrière sous la pluie, UD-4L (peinture existante de CIN-10) au loin, bouche du conduit au cadre rayé et plaque MANUEL ; tableau des accès du niveau agrandi (même dessin, mêmes quatre accès, « AUCUN NE RÉPOND À DISTANCE ») ; Rook (radio) : « Quatre accès. Aucun ne répond à distance. Le conduit de maintenance, si : en manuel, à sa bouche arrière. Le détecteur est calme. Trop calme. » |
+| CIN-21 | Départ de `story-quai-nord` (premier lancement, pas sur une reprise) | 25 s | Le dropship d'Orlov se pose sur la dalle ; le poste 2 est vide, pinces ouvertes ; la civière au bord du quai ; Asha (radio) : « La navette est partie à 18:54. La civière est restée. Cherchez les noms du message. » |
+| CIN-50 | Départ de l'Acte IV (existant) **ou** grille de `story-route-depot` (E maintenu, « transition directe ») ; la première occurrence joue | 35 s | Plans inchangés ; la caméra casque se dégrade progressivement (déchirures, blocs figés, « TRAMES PERDUES »), puis la coupure |
+| CIN-50-COURT | Départ de l'Acte IV quand CIN-50 a déjà été vue à la grille | 8 s | Dernières secondes de la caméra casque, puis « SIGNAL PERDU » |
+| CIN-59 | `story-recuperation`, prise de position sur la crête (étape 2 de la fiche) | 20 s | Vue aux jumelles : un transport sans marquage se pose ; rampe, deux colonnes de commandos, chariots de caisses de confinement (aucun compte affiché : compter reste le travail du joueur) ; Vega (radio) : « Pas de marquage, pas de pavillon. Comptez, et ne bougez pas. » |
+| CIN-73 | Départ de `story-moyeu` (premier lancement, pas sur une reprise) | 20 s | Depuis l'anneau, six rayons vers le moyeu ; les sections s'éteignent de l'extérieur vers le centre ; Idris Kwan (radio) : « Les sections s'éteignent vers le centre, une par une. Ce n'est pas une panne. On nous montre le chemin. » |
+
+**Comportement.** Passables (Échap ou PASSER), plan suivant (Espace, Entrée, clic) ; jouées une fois par sauvegarde (entière la première fois ; seule CIN-50 a une reprise courte, comme le projet le fait pour le saut et l'insertion), enregistrées dans `storyCampaignV188.cinematicsSeen` (additif, validateur inchangé), revisibles dans Système → Cinématiques ; aucune récompense. Mouvement réduit (réglage ou préférence du système) : caméra fixe, pluie, bruit et dégradation figés. Sons : signaux existants (`audio-cues-v188.js`) à leur seconde (pluie, verrou, détecteur, pas, cris), abandonnés si le plan est passé. La mission est en pause sous la cinématique ; une cinématique due pendant l'atterrissage en niveau attend sa fin (avant, la pause sautait l'atterrissage sans mettre la mission en pause : cela valait aussi pour CIN-10). Les insertions de QZ-17 (deux sites) et du quai nord restent courtes avant leur cinématique d'approche non vue.
+
+**Sources (jamais 1:1).** Documenté : arrivée sous la pluie et détecteur « calme », caméras casque dégradées (*Aliens*, 1986) ; équipe de récupération de la compagnie (*Alien 3*, 1992). Adapté du projet : quai arrière et tableau de QZ-17 (V-7d), dalle et civière du quai nord (§5.10, CIN-20), rayons d'Asphodèle (ambiance de station tournante, *Alien: Isolation*, 2014, non reproduite). À définir : transport de la compagnie, commandos, rayon et moyeu, dalle du quai nord (art à créer).
+
+**Outils.** Lanceur de développement : une entrée de relecture par séquence et une entrée « Déclencheur » par séquence (mission réelle au point de déclenchement ; la reprise CIN-50-COURT déclare CIN-50 vue). Tests : `scripts/verify-added-cinematics-v188.mjs` ; QA Chromium : `scripts/qa-added-cinematics-v188.mjs` (fixtures et injections déclarées en tête).

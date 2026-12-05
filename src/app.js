@@ -1285,9 +1285,16 @@ function playStagedBeatV188(id) {
 // What the outermost cinematic paused and the mood it interrupted: a cinematic that replaces
 // another one (CinematicPlayerV188 resolves the first as 'replaced') inherits this return.
 let cinematicReturnV188 = null;
+// V188: a cinematic due while the in-level landing still holds the squad follows it (pausing then would skip the
+// landing instead of pausing the mission); it plays on `insertion-handover-complete-v188`.
+let deferredCinematicV188 = null;
 function playStoryCinematicV188(id, { once = true, record = true, context = {} } = {}) {
   const seen = saveSystem.data?.storyCampaignV188?.cinematicsSeen || [];
   if (!CINEMATICS_V188[id] || once && seen.includes(id)) return Promise.resolve('already-seen');
+  if (activeView === 'play' && engine.running && engine.dropshipHandoverBlocksV188?.()) {
+    deferredCinematicV188?.resolve('replaced');
+    return new Promise(resolve => { deferredCinematicV188 = { id, options: { once, record, context }, resolve }; });
+  }
   // Act V plates draw their counts and labels from the save (also when replayed from Settings).
   if (/^cin-(6\d|9\d)/.test(id) && !context.act5) context = { ...context, act5: act5CinematicContextV188(saveSystem.data, document.documentElement.lang) };
   const resumeHub = activeView === 'hub' && hubEngine.running;
@@ -4141,6 +4148,7 @@ function startMissionRuntimeV62(context) {
   });
 }
 function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
+  if (deferredCinematicV188) { deferredCinematicV188.resolve('cancelled'); deferredCinematicV188 = null; }
   destroyMissionInsertionUiV62();
   pendingMissionLaunchV62 = null;
   insertionMissionV188 = isFiorinaCampaignV114(context.campaign) ? null : { world: context.world, campaign: context.campaign, handover: insertionHandoverV188
@@ -4702,6 +4710,11 @@ function handleGameEvent(event) {
   if (!standaloneContext) {
     const extraction = extractionFlowOnEventV188(extractionFlowV188, event);
     if (extraction.action === 'play-extraction') { void playExtractionCinematicV188(extraction.boarding); return true; }
+  }
+  // V188: a story cinematic held during the in-level landing plays once the squad is down.
+  if (event?.type === 'insertion-handover-complete-v188' && deferredCinematicV188) {
+    const deferred = deferredCinematicV188; deferredCinematicV188 = null;
+    queueMicrotask(() => void playStoryCinematicV188(deferred.id, deferred.options).then(deferred.resolve));
   }
   // V188: the in-level landing and boarding events carry no state of their own (rewards
   // stay with mission-complete): they are not persisted.
