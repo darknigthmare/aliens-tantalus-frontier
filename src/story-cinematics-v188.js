@@ -16,6 +16,9 @@ import { prologueCinematicSourcesV188, drawPrologueBackgroundV188, drawPrologueS
 import { QUEENS_CINEMATICS_V188, drawQueensShotV188, queensCinematicSourcesV188 } from './queens-cinematics-v188.js';
 // V188 spec 015: the jump sequences (full, short, mid-route wake), Canvas placeholders.
 import { VOYAGE_CINEMATICS_V188, drawVoyageShotV188, voyageCinematicSourcesV188 } from './voyage-cinematics-v188.js';
+// V188: CIN-21, CIN-59, CIN-73, the CIN-50 reprise and the aft-quay variant of CIN-10 (added-cinematics-v188.js, Canvas placeholders).
+import { ADDED_CINEMATICS_V188, drawAddedCinematicShotV188, drawAddedCinematicBackgroundV188, drawHelmetDegradeV188,
+  addedCinematicSourcesV188, addedCinematicArtIdV188, addedCinematicCuesDueV188 } from './added-cinematics-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
 const shot = (seconds, kind, data = {}) => Object.freeze({ seconds, kind, ...data });
@@ -219,7 +222,9 @@ export const CINEMATICS_V188 = Object.freeze({
   // V188 spec 011: CQ-01 to CQ-06, « La Saison des Reines » (queens-cinematics-v188.js, Canvas placeholders).
   ...QUEENS_CINEMATICS_V188,
   // V188 spec 015: the jump sequence of the Tantalus (voyage-cinematics-v188.js, Canvas placeholders).
-  ...VOYAGE_CINEMATICS_V188
+  ...VOYAGE_CINEMATICS_V188,
+  // V188: the cinematics of the added missions (bible §5.10) and the aft-quay arrival of QZ-17 (V-7d-b).
+  ...ADDED_CINEMATICS_V188
 });
 export const CINEMATIC_IDS_V188 = Object.freeze(Object.keys(CINEMATICS_V188));
 
@@ -484,6 +489,7 @@ function drawSet(ctx, scene, { cast = null, time = 0, reducedMotion = false, spe
 function background(ctx, images, scene, time, reducedMotion, { cast = null, speakerId = null, cinematicId = null } = {}) {
   const set = { cast, time, reducedMotion, speakerId, cinematicId };
   const prologue = () => drawPrologueBackgroundV188(ctx, images, cinematicId, scene, { time, reducedMotion });
+  if (drawAddedCinematicBackgroundV188(ctx, images, cinematicId, scene, { time, reducedMotion, W, H })) return;
   if (drawAct5DialogueV188(ctx, cinematicId, scene, { images, time, reducedMotion })) return;
   if (drawBiologicalBackgroundV188(ctx, images, cinematicId, scene, { time, reducedMotion, speakerId })) return;
   if (drawStationBackgroundV188(ctx, images, cinematicId, scene, { time, reducedMotion, W, H })) {
@@ -601,7 +607,8 @@ export function drawCinematicFrameV188(ctx, id, time, { images = {}, language = 
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   const camera = cinematicCameraV188(current, progress, reducedMotion);
   ctx.save(); ctx.translate(W / 2 + camera.x, H / 2 + camera.y); ctx.scale(camera.zoom, camera.zoom); ctx.translate(-W / 2, -H / 2);
-  const biological = () => drawBiologicalShotV188(ctx, id, current, { images, local, progress, lang, reducedMotion, context, caption: (text, y) => caption(ctx, text, y) });
+  const artId = addedCinematicArtIdV188(id); // CIN-50-COURT reuses CIN-50's corridor
+  const biological = () => drawBiologicalShotV188(ctx, artId, current, { images, local, progress, lang, reducedMotion, context, caption: (text, y) => caption(ctx, text, y) });
   const prologue = () => drawPrologueShotV188(ctx, id, current, { images, local, progress, lang, reducedMotion,
     caption: (text, y) => caption(ctx, text, y), rain: (time, still, color) => rain(ctx, time, still, color),
     drawSet: scene => drawSet(ctx, scene, { images, cinematicId: id, time: local, reducedMotion }) });
@@ -730,7 +737,7 @@ export function drawCinematicFrameV188(ctx, id, time, { images = {}, language = 
       ctx.fillStyle = '#e15b4f'; ctx.font = '14px monospace'; ctx.fillText('● REC', 40, 50); caption(ctx, current.caption?.[lang]); break;
     }
     case 'signal-lost': {
-      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); const seed = ['cin-50', 'cin-72'].includes(id) && reducedMotion ? 3 : Math.floor(local * 30);
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); const seed = ['cin-50', 'cin-72'].includes(artId) && reducedMotion ? 3 : Math.floor(local * 30);
       if (progress < .2) { ctx.fillStyle = 'rgba(220,230,225,.5)'; for (let i = 0; i < 900; i++) ctx.fillRect(((i * 7919 + seed * 104729) % W), ((i * 6271 + seed * 1299709) % H), 3, 3); }
       caption(ctx, current.caption?.[lang], 380); break;
     }
@@ -813,6 +820,7 @@ export function drawCinematicFrameV188(ctx, id, time, { images = {}, language = 
       subtitle = current; break;
     }
     default:
+      if (drawAddedCinematicShotV188(ctx, current, { images, local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H })) break;
       if (drawQueensShotV188(ctx, current, { local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H })) break;
       if (drawVoyageShotV188(ctx, current, { images, local, progress, lang, reducedMotion, context, caption: (text, y) => caption(ctx, text, y), W, H })) break;
       drawStationShotV188(ctx, current, { images, local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H }); break;
@@ -821,7 +829,11 @@ export function drawCinematicFrameV188(ctx, id, time, { images = {}, language = 
   if (current.kind !== 'title' && current.kind !== 'credits') grain(ctx, local, reducedMotion);
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, LETTERBOX_V188); ctx.fillRect(0, H - LETTERBOX_V188, W, LETTERBOX_V188);
   if (id === 'cin-72' && current.kind === 'helmet-cam') drawStationHelmetHudV188(ctx);
-  if (id === 'cin-50' && current.kind === 'helmet-cam') drawBiologicalHelmetHudV188(ctx);
+  if (artId === 'cin-50' && current.kind === 'helmet-cam') {
+    // The feed degrades as Echo-9 nears the depot (bible §5.5, §5.10): mild at first, torn and blocked before the cut.
+    drawHelmetDegradeV188(ctx, { strength: id === 'cin-50-court' ? .6 + progress * .4 : .12 + progress * .88, local, reducedMotion, W, H });
+    drawBiologicalHelmetHudV188(ctx);
+  }
   if (subtitle) drawSubtitleV188(ctx, images, subtitle, progress, lang, local, reducedMotion);
   drawCaptions(ctx);
   // Fade to black only where the scene changes; lines of one conversation cut directly.
@@ -855,11 +867,12 @@ export class CinematicPlayerV188 {
   preload(id) {
     const stationSources = stationCinematicSourcesV188(id);
     const act5Sources = act5CinematicSourcesV188(id);
-    const biologicalSources = biologicalCinematicSourcesV188(id);
+    const biologicalSources = biologicalCinematicSourcesV188(addedCinematicArtIdV188(id));
+    const addedSources = addedCinematicSourcesV188(id); // V188 added cinematics: the UD-4L painting for the aft quay, primitives otherwise
     const prologueSources = prologueCinematicSourcesV188(id);
     const queensSources = queensCinematicSourcesV188(id); // V188 spec 011: primitives only, no image source
     const voyageSources = voyageCinematicSourcesV188(id); // V188 spec 015: the existing cryo bay picture only
-    const sources = new Set(stationSources || act5Sources || biologicalSources || prologueSources || queensSources || voyageSources || Object.values(CINEMATIC_IMAGES_V188));
+    const sources = new Set(stationSources || act5Sources || biologicalSources || prologueSources || queensSources || voyageSources || addedSources || Object.values(CINEMATIC_IMAGES_V188));
     for (const entry of CINEMATICS_V188[id]?.shots || []) {
       const profile = entry.line?.crewId ? getNpcDialoguePortraitV168(entry.line.crewId) : null; if (profile) sources.add(profile.source);
       const colony = !entry.line?.crewId ? getColonyPortraitV188(entry.line?.speaker) : null;
@@ -869,7 +882,7 @@ export class CinematicPlayerV188 {
       const image = new this.ImageCtor(); image.src = source; this.images[source] = image;
     }
   }
-  play(id, { language = 'fr', reducedMotion = false, context = {} } = {}) {
+  play(id, { language = 'fr', reducedMotion = false, context = {}, onCue = null } = {}) {
     if (!CINEMATICS_V188[id] || !this.document?.body) return Promise.resolve('unavailable');
     this.stop('replaced'); this.preload(id);
     const overlay = this.document.createElement('div'); overlay.className = 'cinematic-v188'; overlay.setAttribute('role', 'dialog');
@@ -880,7 +893,7 @@ export class CinematicPlayerV188 {
     overlay.append(canvas, skip); this.document.body.append(overlay);
     const ctx = canvas.getContext('2d'), duration = cinematicDurationV188(id);
     return new Promise(resolve => {
-      const state = { id, start: this.now(), offset: 0, overlay, resolve, done: false };
+      const state = { id, start: this.now(), offset: 0, overlay, resolve, done: false, cueAt: -1 };
       const finish = reason => { if (state.done) return; state.done = true; this.document.removeEventListener?.('keydown', onKey, true); overlay.remove(); this.active = null; resolve(reason); };
       const elapsed = () => (this.now() - state.start) / 1000 + state.offset;
       const next = () => { const at = cinematicShotAtV188(id, elapsed()); if (!at) return finish('complete'); state.offset += at.shot.seconds - at.local; };
@@ -895,6 +908,8 @@ export class CinematicPlayerV188 {
         if (state.done) return;
         const time = elapsed();
         if (time >= duration) return finish('complete');
+        // Audio cues of the existing set, at their time (a cue skipped past by Space is dropped).
+        if (onCue) { for (const cue of addedCinematicCuesDueV188(id, state.cueAt, time)) { try { onCue(cue); } catch { /* audio is optional */ } } state.cueAt = time; }
         drawCinematicFrameV188(ctx, id, time, { images: this.images, language, reducedMotion, context });
         this.requestFrame?.(frame);
       };
