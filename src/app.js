@@ -66,6 +66,7 @@ import { InGameStagingV188, STAGED_BEATS_V188 } from './ingame-staging-v188.js';
 import { openStoryChoiceDialogV188 } from './story-choice-ui-v188.js';
 import { CinematicPlayerV188, CINEMATICS_V188 } from './story-cinematics-v188.js';
 import { addedMissionStartCinematicV188, addedEventCinematicV188, addedQz17ApproachCinematicV188, act4Cin50PlanV188 } from './added-cinematics-v188.js';
+import { openDepotRevealV188, markDepotExhibitExaminedV188 } from './act4-depot-exhibits-v188.js';
 import { InsertionCinematicPlayerV188, buildInsertionHandoverV188, buildInsertionSequenceV188, insertionWorldProfileV188, insertionSeenWorldIdsV188,
   selectInsertionLengthV188, markInsertionWorldSeenV188, createExtractionFlowV188, extractionFlowOnEventV188 } from './insertion-cinematic-v188.js';
 import { colorblindPaletteActiveV188 } from './colorblind-palette-v188.js';
@@ -4877,6 +4878,14 @@ function handleGameEvent(event) {
   if (event.type === 'special-operation-started' && event.campaignId === 'special-black-cocoon') {
     const plan = act4Cin50PlanV188({ seen: saveSystem.data.storyCampaignV188?.cinematicsSeen });
     if (plan) void playStoryCinematicV188(plan.id, { once: !plan.replay }).then(result => { if (plan.marker && result !== 'replaced') markAct4Cin50ReplayV188(plan.marker); });
+  }
+  // Q-IF-3 (2026-12-05): the depot exhibits; the dossier piece needs the three examined (record opened at Act IV start).
+  if ((event.type === 'special-operation-started' && event.campaignId === 'special-black-cocoon') || event.type === 'depot-exhibit-examined-v188') {
+    try {
+      const candidate = clone(saveSystem.data);
+      const changed = event.type === 'depot-exhibit-examined-v188' ? markDepotExhibitExaminedV188(candidate, event.id) : openDepotRevealV188(candidate);
+      if (changed) { saveSystem.commit(candidate); try { renderCommandMissionsV110(); } catch { /* the panel redraws with the next view */ } }
+    } catch (error) { toast(error.message); }
   }
   // V188 added cinematics: CIN-59 on the ridge, CIN-50 at the depot grille.
   const addedCinematicV188 = addedEventCinematicV188(event, { seen: saveSystem.data.storyCampaignV188?.cinematicsSeen });

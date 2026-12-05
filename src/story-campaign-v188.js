@@ -3,6 +3,7 @@
 // (onboardingV84, openingV88, openingExerciseV89, portMeridienV90, operations).
 // This module derives the current step from them and persists only what no
 // other record holds: which story debriefs the player has opened.
+import { normalizeDepotRevealV188 } from './act4-depot-exhibits-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { normalizeAct5V188 } from './story-act5-state-v188.js';
 import { normalizeConfrontationsV188 } from './confrontation-state-v188.js';
@@ -70,6 +71,9 @@ export function normalizeStoryCampaignV188(raw) {
   if (addedMissions) base.addedMissionsV188 = addedMissions;
   const confrontations = normalizeConfrontationsV188(raw.confrontationsV188);
   if (confrontations) base.confrontationsV188 = confrontations;
+  // Act IV depot exhibits examined (owner decision Q-IF-3, 2026-12-05): additive, present once Act IV started under the rule.
+  const depotReveal = normalizeDepotRevealV188(raw.depotRevealV188);
+  if (depotReveal) base.depotRevealV188 = depotReveal;
   return base;
 }
 

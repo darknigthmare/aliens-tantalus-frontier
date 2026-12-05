@@ -1,6 +1,7 @@
 // V188 — the QZ17 dossier (`story-dossier`, bible §5.7) and the final choice
 // (§5.7.1). Pure: every piece is read from state the game already records;
 // nothing is granted by a cinematic or a dialogue.
+import { depotRevealHeldV188 } from './act4-depot-exhibits-v188.js';
 import { normalizeStoryCampaignV188 } from './story-campaign-v188.js';
 import { cassiusOrdersRecoveredV188, asphodeleRetakenV188 } from './station-asphodele-v188.js';
 import { asphodeleRelayReadyV188 } from './asphodele-hub-v188.js';
@@ -20,7 +21,9 @@ export const DOSSIER_PIECES_V188 = Object.freeze([
   Object.freeze({ id: 'bishop-directive', source: 'interlude', label: t('Directive de préservation de BISHOP-9', 'BISHOP-9’s preservation directive'),
     held: save => normalizeStoryCampaignV188(save?.storyCampaignV188).interlude?.phase === 'resolved' }),
   Object.freeze({ id: 'depot-cradles', source: 'act-4', label: t('Berceaux et cocons du dépôt', 'Depot cradles and cocoons'),
-    held: save => has(save?.galaxy?.completedCampaignIds, 'special-black-cocoon') }),
+    // Owner decision Q-IF-3 (2026-12-05): held once the three depot exhibits are examined (act4-depot-exhibits-v188.js);
+    // a save that completed Act IV before the rule (no `depotRevealV188` record) keeps it.
+    held: save => depotRevealHeldV188(save) }),
   // V188 spec 005: S2 copies the archived orders, whatever is later done to CASSIUS (§5.7.1).
   Object.freeze({ id: 'cassius-orders', source: 'station-s2', label: t('Ordres de livraison archivés par CASSIUS', 'Delivery orders archived by CASSIUS'), held: save => cassiusOrdersRecoveredV188(save) }),
   // V188 colony lot: the colony annex « Ce que le quai a vu » (bible §6.2), opened after C1.
