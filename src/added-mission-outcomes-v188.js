@@ -93,7 +93,10 @@ const TEXT = Object.freeze({
   ferme: t('La dernière ferme → Port-Méridien : +{family} personnes ; semences {seeds}.', 'The last farm → Port-Méridien: +{family} people; seeds {seeds}.'),
   seedsYes: t('emportées (vivres +8)', 'taken (supplies +8)'), seedsNo: t('laissées', 'left behind'),
   ivarsson: t('L’administratrice → front d’Asphodèle : ce qu’Ivarsson a signé, et les levées de quarantaine qu’on lui a refusées (aucune nouvelle pièce).', 'The administrator → Asphodèle front: what Ivarsson signed, and the quarantine releases she was refused (no new piece).'),
-  quai: t('Le quai nord → Port-Méridien : {n} survivant(s) installé(s), présents à l’appel des portes.', 'The north quay → Port-Méridien: {n} survivor(s) settled, present at the gates roll call.'),
+  quai: t('Le quai nord → Port-Méridien : {n} survivants installés, présents à l’appel des portes.', 'The north quay → Port-Méridien: {n} survivors settled, present at the gates roll call.'),
+  // Review 2026-12-05: no « 0 survivant(s) … présents » line; singular and none have their own wording.
+  quaiOne: t('Le quai nord → Port-Méridien : un survivant installé, présent à l’appel des portes.', 'The north quay → Port-Méridien: one survivor settled, present at the gates roll call.'),
+  quaiNone: t('Le quai nord → Port-Méridien : personne n’est revenu ; les noms à la craie restent sur la dalle.', 'The north quay → Port-Méridien: nobody came back; the chalked names stay on the slab.'),
   // At the place where the effect applies.
   planBlackCocoon: t('Route du dépôt : la sortie {exit} a été repérée en surface ; elle part à moitié préparée.', 'Depot road: the {exit} exit was scouted on the surface; it starts half prepared.'),
   radioBlackCocoon: t('HARLOW (radio) · « Votre relevé de la route du dépôt : la sortie {exit} est à moitié dégagée. Prenez-la. »', 'HARLOW (radio) · "Your depot-road survey: the {exit} exit is half cleared. Take it."'),
@@ -115,7 +118,7 @@ export function addedOutcomeLinesV188(save, language = 'fr') {
   const lang = L(language), out = [];
   const add = (id, text) => out.push(Object.freeze({ id, text }));
   const quai = addedQuaiNordSurvivorsV188(save);
-  if (quai !== null) add('story-quai-nord', fill(pick(TEXT.quai, lang), { n: quai }));
+  if (quai !== null) add('story-quai-nord', fill(pick(quai === 0 ? TEXT.quaiNone : quai === 1 ? TEXT.quaiOne : TEXT.quai, lang), { n: quai }));
   if (addedClassroomOpenV188(save)) add('colony-a-ecole', pick(TEXT.ecole, lang));
   if (addedWaterRuledOutV188(save)) add('colony-a-pluie', pick(TEXT.pluie, lang));
   if (addedRegisterPageMissingV188(save)) add('colony-a-registre', pick(TEXT.registre, lang));
