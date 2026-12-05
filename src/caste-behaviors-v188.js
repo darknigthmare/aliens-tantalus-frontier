@@ -67,7 +67,8 @@ import { isEnemyBatchCombatV66 } from './enemy-batch-combat-v66.js';
 import { ENEMIES } from './content.js';
 import { COLONY_SIEGE_RULES_V188 } from './colony-siege-v188.js';
 import { INTERLUDE_HUNT_RULES_V188 } from './hub-interlude-hunt-v188.js';
-import { CRAWLER_ID_V188, CRAWLER_CASTE_V188, applyCrawlerBodyV188, crawlerCampaignAdmittedV188, drawCrawlerPlaceholderV188, crawlerAmbientChapterV188 } from './crawler-caste-v188.js';
+import { CRAWLER_ID_V188, CRAWLER_CASTE_V188, applyCrawlerBodyV188, crawlerCampaignAdmittedV188, drawCrawlerPlaceholderV188, crawlerAmbientChapterV188, crawlerAmbientTotalV188 } from './crawler-caste-v188.js';
+import { resolveMissionRegisterV188 } from './mission-register-v188.js';
 
 export const CASTE_BEHAVIORS_V188 = Object.freeze({
   schema: 188,
@@ -304,8 +305,10 @@ export function withCasteBehaviorsV188(Base) {
       const vents = (Array.isArray(this.vents) ? this.vents : []).filter(vent => Number.isFinite(vent?.x) && Number.isFinite(vent?.y));
       if (!vents.length) return null;
       const previous = Number(saved?.crawlerAmbient?.spawned);
-      const spawned = this.lastResumeResult?.applied && Number.isInteger(previous) && previous >= 0 ? Math.min(rules.total, previous) : 0;
-      this.crawlerAmbientV188 = { schema: 188, spawned, nextAt: rules.firstAfter + spawned * rules.every, held: 0, ids: [] };
+      // LD-7b (2026-12-05): the total follows the mission register (Horror 1, Tension 2, Action 3).
+      const register = resolveMissionRegisterV188(options.campaign), total = crawlerAmbientTotalV188(register);
+      const spawned = this.lastResumeResult?.applied && Number.isInteger(previous) && previous >= 0 ? Math.min(total, previous) : 0;
+      this.crawlerAmbientV188 = { schema: 188, register, total, spawned, nextAt: rules.firstAfter + spawned * rules.every, held: 0, ids: [] };
       return this.crawlerAmbientV188;
     }
     /** A vent mouth of the level where an ambient Rampant may climb out now: floor under it, the safe zone kept from every
@@ -324,7 +327,7 @@ export function withCasteBehaviorsV188(Base) {
     }
     advanceCrawlerAmbientV188() {
       const ambient = this.crawlerAmbientV188, rules = CRAWLER_CASTE_V188.ambient;
-      if (!ambient || this.mission?.state !== 'active' || ambient.spawned >= rules.total) return null;
+      if (!ambient || this.mission?.state !== 'active' || ambient.spawned >= (Number.isInteger(ambient.total) ? ambient.total : rules.total)) return null;
       const now = finite(this.mission?.elapsed);
       if (now < ambient.nextAt || this.insertionGraceActiveV188?.()) return null;
       const alive = (this.enemies || []).filter(enemy => enemy.crawlerAmbientV188 && enemy.alive).length;
