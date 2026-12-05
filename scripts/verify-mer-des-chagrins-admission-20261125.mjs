@@ -18,7 +18,8 @@ import { createBuildAssetFilter } from './build-asset-filter.mjs';
 import { ALIENS1986_RUNTIME_ROOT, ALIENS1986_RUNTIME_FILES } from './public-aliens1986-dlc-admissions.mjs';
 import { renderAliens1986RasterV116 } from './derive-aliens1986-raster-v116.mjs';
 // The verified Aliens runtime also requires the exact raster files its derivative loads.
-const aliens1986RasterFiles = async () => (await renderAliens1986RasterV116({ root: process.cwd() })).assets.map(asset => asset.path);
+const aliens1986Derivative = () => renderAliens1986RasterV116({ root: process.cwd() });
+const aliens1986RasterFiles = async () => (await aliens1986Derivative()).assets.map(asset => asset.path);
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const encode = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
@@ -202,6 +203,8 @@ async function addRealAliensRuntime(output) {
   await mkdir(join(output, ALIENS1986_RUNTIME_ROOT), { recursive: true });
   for (const path of ALIENS1986_RUNTIME_FILES)
     await writeFile(join(output, path), await readFile(new URL('../' + path, import.meta.url)));
+  // As in a real build, the shipped game page is the derived raster page.
+  await writeFile(join(output, ALIENS1986_RUNTIME_ROOT, 'game.html'), (await aliens1986Derivative()).html);
   for (const path of await aliens1986RasterFiles()) {
     await mkdir(join(output, dirname(path)), { recursive: true });
     await writeFile(join(output, path), await readFile(new URL('../' + path, import.meta.url)));

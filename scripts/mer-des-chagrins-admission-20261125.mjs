@@ -273,7 +273,8 @@ export async function verifyMerDesChagrinsBuilt20261125(root, {
   let aliensRuntime = null;
   try { await lstat(join(root, ALIENS1986_RUNTIME_ROOT)); }
   catch (error) { if (error.code !== 'ENOENT') throw error; aliensRuntime = false; }
-  if (aliensRuntime !== false) aliensRuntime = await verifyAliens1986Runtime(root);
+  // A built Aliens 1986 runtime carries the derived raster game page, never the source bytes.
+  if (aliensRuntime !== false) aliensRuntime = await verifyAliens1986Runtime(root, { built: true });
   let visualRuntime = null;
   try { await lstat(join(root, MER_VISUAL_ROOT_20261126)); }
   catch (error) { if (error.code !== 'ENOENT') throw error; visualRuntime = false; }
