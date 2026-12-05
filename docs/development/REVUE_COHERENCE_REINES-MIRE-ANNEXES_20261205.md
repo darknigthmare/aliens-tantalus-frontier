@@ -74,4 +74,9 @@ Captures (petites, hors dépôt) : dossier de travail de la session. Aucune imag
 
 ## 6. Vérifications
 
-Voir le message de livraison : suites des systèmes touchés, `npm run i18n:check`, `npm run test:all`.
+- `node --test scripts/verify-review-reines-mire-20261205-v188.mjs` : 5/5.
+- Suites des systèmes touchés (missions ajoutées et suites, outils de développement, sites d'atterrissage, classes de mission, niveaux et campagne de la Saison des Reines, « Le quai nord », voyage et décisions du voyage) : 118/118.
+- QA Chromium `scripts/qa-queens-levels-v188.mjs` (2.1, 2.2, 3.1) : 46/46.
+- `npm run i18n:check` : réussi.
+- `npm run test:all` : 8317 réussis, 108 échecs. 107 sont des reçus d'audit qui refusent les octets des fichiers épinglés modifiés ici (`package.json`, `scripts/verify-public-release-v86.mjs`, `src/app.js`, `docs/narrative/CAMPAGNE_PRINCIPALE.md`, `docs/development/QUESTIONS_PROPRIETAIRE_V188.md`) ; l'intégrateur chaîne les reçus. Le dernier (`verify-legacy-operations-v131`, fondu de l'intro) est connu instable : relancé seul, 25/25.
+- Non exécutés : `check`, `build`, `check:built` (hors demande de ce lot de relecture).
