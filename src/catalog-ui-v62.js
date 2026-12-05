@@ -985,7 +985,9 @@ export class CatalogWorkbenchV62 {
     const weapon = record.catalog === 'weapons' ? resolveAlienBaseWeaponReferenceV1(record.id) : null;
     if (!dossier && !master && !weapon) return;
     const technical = Boolean(this.developerModeV110);
-    if (!technical) return; // RM-5 (2026-12-05): works and reference links are sources; they stay developer evidence.
+    // RM-5 (2026-12-05, option A): the player keeps one short archive line naming the work; the documentary notes
+    // and the outside reference links stay developer evidence, and a record without a documented work shows nothing.
+    if (!technical && !dossier?.sourceWork && !weapon?.work) return;
     const section = this.renderSection(technical ? 'RÉFÉRENCES PARTAGÉES — APERÇU DOCUMENTAIRE' : 'RÉFÉRENCES', 'shared-alien-base-v1');
     if (technical) section.dataset.sharedIdentity = master?.id || dossier?.id || weapon?.id || '';
     section.append(createElement(this.document,'p','catalog-v62__fact-note',
@@ -1002,7 +1004,7 @@ export class CatalogWorkbenchV62 {
       'Recherche uniquement : modèle non admis dans les armes jouables.'));
     if (technical) section.append(createElement(this.document,'p','catalog-v62__fact-note',
       'Projection documentaire ; aucune certification 1:1, admission gameplay ou validation canonique des rapprochements en attente.'));
-    const sources = [...(dossier?.sourceLinks || []).map(x => x.url), ...(weapon?.sourceUrl ? [weapon.sourceUrl] : [])];
+    const sources = technical ? [...(dossier?.sourceLinks || []).map(x => x.url), ...(weapon?.sourceUrl ? [weapon.sourceUrl] : [])] : [];
     for (const raw of [...new Set(sources)].slice(0,3)) {
       let url;
       try { url = new URL(raw); } catch { continue; }

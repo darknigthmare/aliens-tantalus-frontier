@@ -53,7 +53,9 @@ test('phone grid gives every world its own cell with a touch target of at least 
 test('galaxy map markup keeps desktop positions and the full accessible name', () => {
   assert.match(app, /style="left:\$\{point\.left\}%;top:\$\{point\.top\}%;--cell-col:\$\{cell\.col\};--cell-row:\$\{cell\.row\}"/);
   assert.match(app, /<span class="world-node-code-v188" aria-hidden="true">/);
-  assert.match(app, /<span class="world-node-name-v188">\$\{escapeHtml\(world\.name\)\}/);
+  // RM-6 (2026-12-05): one label per place name; the button keeps the full world name as its accessible name.
+  assert.match(app, /aria-label="\$\{escapeHtml\(world\.name\)\}/);
+  assert.match(app, /<span class="world-node-name-v188" data-world-full-name-v188="\$\{escapeHtml\(world\.name\)\}"/);
   assert.match(app, /aria-controls="world-detail"/);
   assert.match(app, /openWorldSheetV188\(\);\n\s*\}\n\s*if \(target\.hasAttribute\('data-world-sheet-close-v188'\)\) closeWorldSheetV188\(\);/);
   assert.match(app, /event\.key !== 'Escape' \|\| !worldSheetOpenV188/);

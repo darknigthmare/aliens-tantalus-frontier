@@ -245,7 +245,7 @@ test('RM-5: the player screens speak in the universe voice; production notes sta
   const catalog = read('src/catalog-ui-v62.js');
   assert.match(catalog, /const production = Boolean\(this\.developerModeV110\);/);
   for (const gate of [/if \(production && record\.visual\?\.illustrationNote\)/, /if \(production && record\.catalogPolicyV105\?\.note\)/, /if \(production && appearances/,
-    /if \(production\) appendDefinitionRows\(this\.document, canonData, record\.canonFacts\.source/, /if \(!technical\) return; \/\/ RM-5/,
+    /if \(production\) appendDefinitionRows\(this\.document, canonData, record\.canonFacts\.source/, /if \(!technical && !dossier\?\.sourceWork && !weapon\?\.work\) return;/, /const sources = technical \? \[/,
     /'AUCUNE IMAGE AUX ARCHIVES'/, /Modèle référencé à l’armurerie du Tantalus\./]) assert.match(catalog, gate);
   assert.match(app, /sourcePanel\.innerHTML = developerModeV110 \? renderWeaponFidelityDossiersV170\(\) : '';/);
   assert.equal(playerCanonicalNameV188('Flamethrower (Nostromo, Alien 1979)'), 'Flamethrower (Nostromo)', 'no film citation on the model line');
