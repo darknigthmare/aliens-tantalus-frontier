@@ -16,6 +16,8 @@ import { jumpLegV188, closedZoneForWorldV188, isWorldOffChartV188, legKindTextV1
 const t = (fr, en) => Object.freeze({ fr, en });
 const L = language => language === 'en' ? 'en' : 'fr';
 const fill = (text, values) => String(text).replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ''));
+// French decimals take a comma (« 4,2 années-lumière »); review 2026-12-05.
+const lyText = (ly, language) => L(language) === 'fr' ? String(ly).replace('.', ',') : ly;
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 const int = (value, low, high, fallback = low) => { const number = Math.floor(Number(value)); return Number.isFinite(number) ? clamp(number, low, high) : fallback; };
 const worldKnown = id => typeof id === 'string' && WORLDS.some(world => world.id === id);
@@ -468,7 +470,7 @@ export const voyageTextV188 = (key, language = 'fr', values = {}) => fill(UI[key
 /** The line shown before departure for one direct jump (`leg` from `jumpLegV188`). */
 export function voyageRouteLineV188(leg, tank, language = 'fr') {
   if (!leg) return '';
-  return fill(UI[leg.kind === 'system' ? 'system' : 'route'][L(language)], { kind: legKindTextV188(leg.kind, language).toUpperCase(), ly: leg.ly, days: leg.days, fuel: leg.fuel, tank, after: tank - leg.fuel });
+  return fill(UI[leg.kind === 'system' ? 'system' : 'route'][L(language)], { kind: legKindTextV188(leg.kind, language).toUpperCase(), ly: lyText(leg.ly, language), days: leg.days, fuel: leg.fuel, tank, after: tank - leg.fuel });
 }
 
 // —— Navigator: Mara Vega comments the route at the navigation table ([PROPOSÉ] lines) ——
@@ -501,7 +503,7 @@ export function navigatorCommentV188(save, { readiness = null, route = null, des
   else if (readiness.codes?.includes('locked')) say('locked');
   else if (readiness.codes?.length) say('blocked');
   else {
-    say(route.direct.kind, { ly: route.direct.ly, days: route.direct.days, fuel: route.direct.fuel });
+    say(route.direct.kind, { ly: lyText(route.direct.ly, lang), days: route.direct.days, fuel: route.direct.fuel });
     if (route.recommended === 'route') say('staged', { stop: worldName(route.nextStopId), jumps: route.route.legs.length });
     else if (route.direct.days >= 21) say('long', { days: route.direct.days });
   }
@@ -535,14 +537,14 @@ export function voyageLogV188(save, language = 'fr', worldName = id => id, limit
 const REPORT = Object.freeze({
   heading: t('MU/TH/UR · RAPPORT DE VEILLE', 'MU/TH/UR · WATCH REPORT'),
   trip: t('Trajet {origin} → {destination} : {ly} années-lumière, {days} jours. Départ jour {depart}, arrivée jour {arrive}.', 'Trip {origin} → {destination}: {ly} light-years, {days} days. Departure day {depart}, arrival day {arrive}.'),
-  cost: t('Consommé : {fuel} unités de carburant, {supplies} unités de vivres.', 'Consumed: {fuel} fuel units, {supplies} supply units.'),
+  cost: t('Consommé : {fuel} u. de carburant, {supplies} u. de vivres.', 'Consumed: {fuel} u. of fuel, {supplies} u. of supplies.'),
   rationed: t('Vivres épuisés avant l’arrivée : l’équipage a été rationné. Moral en baisse.', 'Supplies ran out before arrival: the crew was rationed. Morale is down.'),
   quiet: t('Veille sans incident. Aucun réveil en cours de route.', 'Uneventful watch. No mid-route wake.'),
   wake: t('Réveil en cours de route : {title}. Décision : {choice}.', 'Mid-route wake: {title}. Decision: {choice}.'),
   messages: t('{n} messages reçus en retard : voir le Commandement.', '{n} messages received late: see Command.'),
-  worlds: t('Pendant le sommeil : {n} mondes suivis ont changé, {alerts} alertes, {unlocks} routes ouvertes.', 'During sleep: {n} tracked worlds changed, {alerts} alerts, {unlocks} routes opened.'),
+  worlds: t('Pendant le sommeil : mondes suivis changés : {n} · alertes : {alerts} · routes ouvertes : {unlocks}.', 'During sleep: tracked worlds changed: {n} · alerts: {alerts} · routes opened: {unlocks}.'),
   age: t('Sommeil cumulé de l’équipage : {days} jours. Les colonies ont vécu ces jours ; l’équipage, non.', 'Crew’s cumulative sleep: {days} days. The colonies lived those days; the crew did not.'),
-  change: t('{world} : infestation {i0} % → {i1} %, stabilité {s0} % → {s1} %', '{world}: infestation {i0}% → {i1}%, stability {s0}% → {s1}%')
+  change: t('{world} : infestation {i0}\u00a0% → {i1}\u00a0%, stabilité {s0}\u00a0% → {s1}\u00a0%', '{world}: infestation {i0}% → {i1}%, stability {s0}% → {s1}%')
 });
 export const VOYAGE_REPORT_TEXT_V188 = REPORT;
 /** MU/TH/UR's watch report on waking: `{ heading, lines, changes }`, or null when there was no jump. */
@@ -550,7 +552,7 @@ export function watchReportV188(save, language = 'fr', worldName = id => id) {
   const lang = L(language), state = voyageStateV188(save), arrival = state.lastArrival;
   if (!arrival) return null;
   const event = wakeEventV188(arrival.wakeId), lines = [];
-  lines.push(fill(REPORT.trip[lang], { origin: worldName(arrival.originId), destination: worldName(arrival.destinationId), ly: arrival.ly, days: arrival.days, depart: arrival.departDay, arrive: arrival.arriveDay }));
+  lines.push(fill(REPORT.trip[lang], { origin: worldName(arrival.originId), destination: worldName(arrival.destinationId), ly: lyText(arrival.ly, lang), days: arrival.days, depart: arrival.departDay, arrive: arrival.arriveDay }));
   lines.push(fill(REPORT.cost[lang], { fuel: arrival.fuel, supplies: arrival.supplies }));
   if (arrival.rationed) lines.push(REPORT.rationed[lang]);
   lines.push(event ? fill(REPORT.wake[lang], { title: event.title[lang], choice: event.choices.find(item => item.id === arrival.choiceId)?.label[lang] || '—' }) : REPORT.quiet[lang]);

@@ -229,6 +229,10 @@ test('franchise landmarks are archive cards: documented, adapted and to define a
   assert.equal(WORLDS.some(entry => /^(?:Terre|Earth)$/i.test(entry.name)), false);
   assert.equal(CAMPAIGNS.some(entry => /^(?:Terre|Earth)$/i.test(world(entry.worldId)?.name || '')), false, 'no operation on Earth');
   assert.equal(landmarkCardV188('nope'), null);
+  // Review 2026-12-05: a landmark whose card quotes a real distance sits at that distance on the flat chart (Sol at the origin).
+  const arcturus = CHART_LANDMARKS_V188.find(entry => entry.id === 'arcturus');
+  assert.ok(Math.abs(Math.hypot(arcturus.x, arcturus.y) - 37) < 1.5, 'Arcturus is about 37 ly from Sol, as its card says');
+  assert.match(landmarkCardV188('arcturus', 'fr').documented, /37 années-lumière/);
 });
 
 // —— 5. The flow: map, pod, arrival ——
@@ -278,9 +282,9 @@ test('the worlds evolve during the trip and the arrival summary records it', () 
   assert.equal(finalizeArrivalV188(save), false, 'once');
   const report = watchReportV188(save, 'fr', nameOf);
   assert.equal(report.heading, 'MU/TH/UR · RAPPORT DE VEILLE');
-  assert.match(report.lines[0], /Trajet Cocyte → Nacre-7 : [\d.]+ années-lumière, \d+ jours\. Départ jour 1, arrivée jour \d+\./);
+  assert.match(report.lines[0], /Trajet Cocyte → Nacre-7 : [\d.,]+ années-lumière, \d+ jours\. Départ jour 1, arrivée jour \d+\./);
   assert.match(report.lines.join('\n'), /Veille sans incident/); assert.match(report.lines.join('\n'), /4 messages reçus en retard/);
-  assert.match(report.changes[0], /^Nacre-7 : infestation \d+ % → \d+ %, stabilité \d+ % → \d+ %$/);
+  assert.match(report.changes[0], /^Nacre-7 : infestation \d+\u00a0% → \d+\u00a0%, stabilité \d+\u00a0% → \d+\u00a0%$/);
   assert.match(watchReportV188(save, 'en', nameOf).lines[0], /^Trip Cocyte → Nacre-7: [\d.]+ light-years, \d+ days\./);
   assert.equal(watchReportV188(ready(), 'fr', nameOf), null);
   assert.equal(markArrivalSeenV188(save, 'report'), true); assert.equal(markArrivalSeenV188(save, 'report'), false); assert.equal(markArrivalSeenV188(save, 'orbit'), true);
@@ -464,7 +468,7 @@ test('the navigator comments the route; the line before departure shows distance
   assert.equal(VOYAGE_NAVIGATOR_V188.crewId, 'crew-01-mara-vega');
   const comment = (destinationId, language = 'fr') => navigatorCommentV188(save, { readiness: getJumpReadinessV115(save, world(destinationId), WORLDS),
     route: routeSummaryV188(save, COCYTE, destinationId), destinationId, worldName: nameOf }, language);
-  assert.match(comment(NACRE).lines[0], /Saut libre dans le secteur : [\d.]+ années-lumière, \d+ jours de sommeil/);
+  assert.match(comment(NACRE).lines[0], /Saut libre dans le secteur : [\d.,]+ années-lumière, \d+ jours de sommeil/);
   assert.match(comment(NACRE, 'en').lines[0], /Free jump inside the sector/);
   assert.match(comment(ACHERON).lines[0], /Couloir balisé/); assert.match(comment(COCYTE).lines[0], /On y est déjà/);
   assert.match(comment(FIORINA).lines[0], /Zone fermée/); assert.match(comment(KORARI).lines[0], /Aucune route ouverte/);
@@ -474,7 +478,7 @@ test('the navigator comments the route; the line before departure shows distance
   assert.match(comment(KORARI).lines[0], /Pas assez de carburant/);
   assert.equal(comment(NACRE).speaker, 'MARA VEGA');
   const line = voyageRouteLineV188(jumpLegV188(COCYTE, NACRE), 64, 'fr'), leg = jumpLegV188(COCYTE, NACRE);
-  assert.equal(line, `SAUT LIBRE DANS LE SECTEUR · ${leg.ly} années-lumière · ${leg.days} jours en hypersommeil · ${leg.fuel} unités de carburant · réservoir 64 → ${64 - leg.fuel}`);
+  assert.equal(line, `SAUT LIBRE DANS LE SECTEUR · ${String(leg.ly).replace('.', ',')} années-lumière · ${leg.days} jours en hypersommeil · ${leg.fuel} unités de carburant · réservoir 64 → ${64 - leg.fuel}`);
   assert.match(voyageRouteLineV188(jumpLegV188(COCYTE, ACHERON), 64, 'en'), /^SURVEYED JUMP LANE · [\d.]+ light-years · \d+ days in hypersleep · \d+ fuel units · tank 64 → \d+$/);
   confirmVoyageV188(save, world(NACRE), WORLDS);
   assert.match(navigatorCommentV188(save, {}, 'fr').lines[0], /Les caissons vous attendent/);

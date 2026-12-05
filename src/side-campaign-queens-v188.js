@@ -25,6 +25,8 @@ const t = (fr, en) => Object.freeze({ fr, en });
 const L = language => language === 'en' ? 'en' : 'fr';
 const has = (list, id) => Array.isArray(list) && list.includes(id);
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ''));
+// French elision before a vowel: « en orbite d’Echo Basin », not « de Echo Basin » (review 2026-12-05).
+const elideOrbitFr = (text, lang) => lang === 'fr' ? text.replace(/ de (?=[AEIOUÉÈ])/u, ' d’') : text;
 
 export const QUEENS_CAMPAIGN_ID_V188 = 'queens';
 export const QUEENS_NACRE_WORLD_ID_V188 = 'world-31-nacre-7';
@@ -935,7 +937,7 @@ export function queensSnapshotV188(save, language = 'fr', { fuel = null, days = 
       steps: Object.freeze(steps), nextId: next?.id || null, blockedHint: !open || next ? null : blocked ? queensLockTextV188(blocked.lock, lang) : null,
       sides: Object.freeze(arc.sides.map(entry => step(entry.id))),
       contracts: Object.freeze(arc.contracts.map(entry => Object.freeze({ id: entry.id, name: queensCampaignNameV188(entry.id, lang), count: state.contracts[entry.queensContractV188] || 0 }))),
-      orbit: open && !done ? (shipWorld(save) === arc.worldId ? fill(PANEL.orbitHere[lang], { world }) : fill(PANEL.orbitAway[lang], { world, fuel: cost ?? '—', days: daysByWorld?.[arc.worldId] ?? days })) : null });
+      orbit: open && !done ? (shipWorld(save) === arc.worldId ? elideOrbitFr(fill(PANEL.orbitHere[lang], { world }), lang) : fill(PANEL.orbitAway[lang], { world, fuel: cost ?? '—', days: daysByWorld?.[arc.worldId] ?? days })) : null });
   };
   const arcs = ARCS.map(arcView), opened = arcs.filter(arc => arc.open);
   const current = opened.find(arc => !arc.complete) || opened.at(-1) || arcs[0];

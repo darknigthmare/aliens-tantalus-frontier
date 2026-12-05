@@ -203,7 +203,7 @@ const COLONY_MAIN = Object.freeze(['colony-c1', 'colony-c2', 'colony-c3', 'colon
 // A choice set to false is left pending (the launcher entry opens on that decision).
 function applyPendingDecisions(save, choices) {
   if (choices.cassius !== false && cassiusChoicePendingV188(save)) chooseCassiusV188(save, choices.cassius || 'rewrite');
-  if (choices.c4 !== false && colonyC4DecisionPendingV188(save)) chooseColonyC4V188(save, choices.c4 || 'quarantine');
+  if (choices.c4 !== false && colonyC4DecisionPendingV188(save)) chooseColonyC4V188(save, choices.c4 || 'marshals');
   if (choices.colonyGrue !== false && colonyGrueDecisionPendingV188(save)) chooseColonyGrueV188(save, choices.colonyGrue || 'accept');
   if (choices.grue !== false && gruePactPendingV188(save)) chooseGruePactV188(save, choices.grue || 'accept');
   if (choices.rask !== false && queensRaskChoicePendingV188(save)) chooseQueensRaskEggV188(save, choices.rask || 'destroy');

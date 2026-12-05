@@ -219,9 +219,9 @@ export function createVoyageUiV188(deps) {
   function orbitText(world) {
     const data = save(), state = data.galaxy?.worldState?.[world.id] || {}, arrival = voyageStateV188(data).lastArrival, lines = [];
     lines.push(en() ? `Sensor sweep · infestation ${Math.round(state.infestation ?? 0)}% · stability ${Math.round(state.stability ?? 0)}% · quarantine ${Math.round(state.quarantine ?? 0)}% · population ${Math.round(state.population ?? 0)}`
-      : `Balayage capteurs · infestation ${Math.round(state.infestation ?? 0)} % · stabilité ${Math.round(state.stability ?? 0)} % · quarantaine ${Math.round(state.quarantine ?? 0)} % · population ${Math.round(state.population ?? 0)}`);
+      : `Balayage capteurs · infestation ${Math.round(state.infestation ?? 0)}\u00a0% · stabilité ${Math.round(state.stability ?? 0)}\u00a0% · quarantaine ${Math.round(state.quarantine ?? 0)}\u00a0% · population ${Math.round(state.population ?? 0)}`);
     if (arrival && arrival.destinationId === world.id) lines.push(en() ? `Trip: ${arrival.ly} light-years in ${arrival.days} days from ${nameOf(arrival.originId)} · ${arrival.fuel} fuel · ${arrival.supplies} supplies · day ${arrival.departDay} → day ${arrival.arriveDay}`
-      : `Trajet : ${arrival.ly} années-lumière en ${arrival.days} jours depuis ${nameOf(arrival.originId)} · ${arrival.fuel} carburant · ${arrival.supplies} vivres · jour ${arrival.departDay} → jour ${arrival.arriveDay}`);
+      : `Trajet : ${String(arrival.ly).replace('.', ',')} années-lumière en ${arrival.days} jours depuis ${nameOf(arrival.originId)} · ${arrival.fuel} carburant · ${arrival.supplies} vivres · jour ${arrival.departDay} → jour ${arrival.arriveDay}`);
     const gap = crewAgeGapV188(data);
     if (gap.sleptDays) lines.push(en() ? `Crew’s cumulative hypersleep: ${gap.sleptDays} days over ${gap.jumps} jump${gap.jumps > 1 ? 's' : ''}.` : `Hypersommeil cumulé de l’équipage : ${gap.sleptDays} jours sur ${gap.jumps} saut${gap.jumps > 1 ? 's' : ''}.`);
     return lines;
