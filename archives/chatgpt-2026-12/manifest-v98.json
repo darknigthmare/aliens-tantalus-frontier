@@ -1,0 +1,56 @@
+{
+  "name": "MIRE Archive 004 — Alien Resurrection",
+  "version": "V98",
+  "campaignId": "mire-archive-004-alien-resurrection",
+  "operationId": "mire-archive-004",
+  "worldId": "world-14-usm-auriga",
+  "mode": "MIRE",
+  "counts": {
+    "chapters": 20,
+    "runtimeRooms": 60,
+    "proofs": 24,
+    "masteryChallenges": 12,
+    "secondaryObjectives": 20,
+    "primaryMilestones": 60,
+    "reactiveZones": 60,
+    "replayChaptersV98": 20,
+    "replayTerminalsV98": 20,
+    "replayModifiersV98": 6,
+    "eliteReplayWavesV98": 5,
+    "postCampaignUnlocksV98": 8,
+    "v98SoakTicks": 24000
+  },
+  "features": [
+    "isolated chapter replay",
+    "canonical V92-V97 snapshot and restore",
+    "six replay modifiers",
+    "five optional elite replay waves",
+    "per-chapter best time and score",
+    "S/A/B/C/D replay grades",
+    "persistent run statistics",
+    "eight post-campaign unlocks",
+    "V97-to-V98 save migration"
+  ],
+  "integration": {
+    "campaignTargetBefore": 440,
+    "campaignTargetAfter": 441,
+    "specialOperationsBefore": 19,
+    "specialOperationsAfter": 20,
+    "supportsUpgradeFrom": ["main", "V92", "V93", "V94", "V95", "V96", "V97"],
+    "projectReleaseLeftUnchanged": "86.0.0"
+  },
+  "qa": {
+    "v92RuntimeTests": "11/11",
+    "v93RuntimeTests": "22/22",
+    "v94RuntimeTests": "22/22",
+    "v95RuntimeTests": "27/27",
+    "v96RuntimeTests": "31/31",
+    "v97RuntimeTests": "39/39",
+    "v98RuntimeTests": "40/40",
+    "cumulativeGameplayTests": "192/192",
+    "v98LongRunTicks": 24000,
+    "installerRoundTrip": "PASS",
+    "syntaxCheck": "49 JS/MJS PASS",
+    "githubPublished": false
+  }
+}

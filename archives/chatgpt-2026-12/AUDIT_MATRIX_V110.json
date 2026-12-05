@@ -1,0 +1,866 @@
+{
+  "schema": 1,
+  "version": "110.0.0",
+  "audits": [
+    {
+      "chapterId": "ar01-clone-eight",
+      "title": "Clone n°8",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Réveil postopératoire -> extraction de la Reine -> tests/observation de Ripley 8"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar02-betty-docking",
+      "title": "Le Betty",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Approche du Betty -> baie d’amarrage Auriga -> contrôle militaire"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Maintenance gantries and dock service ladders are part of the submarine-pen scale; they frame the Betty without becoming mandatory platforming."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar03-host-cargo",
+      "title": "Cargaison vivante",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Couloir restreint -> chambre des cryotubes -> observation et système d’œufs au plafond"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar04-containment",
+      "title": "Confinement",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Galerie cellule -> commande de conditionnement -> observation scientifique"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "A single maintenance catwalk above the repeated containment cells gives technicians access to gas/camera services; the player never needs an arbitrary platform chain."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar05-acid-breach",
+      "title": "Sang acide",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Cellule des adultes -> sacrifice et corrosion du plancher -> sous-plancher de maintenance"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "The only vertical transition is the floor breach created by Xenomorph acid, followed by the lower maintenance space."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar06-collapse",
+      "title": "Effondrement de la sécurité",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Coursives d’évacuation -> poste sécurité -> baie des capsules"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Verticality is confined to the escape-pod bay, where launch arms, cylindrical pod wells and service gantries justify two maintenance ladders."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar07-join-betty",
+      "title": "Alliance forcée",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Grande salle de conférence/basket -> arrestation/fusillade -> sortie service"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar08-clone-lab",
+      "title": "Les sept précédentes",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Archives clonage -> clones ratés numérotés -> Clone 7 et incinération"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar09-host-room",
+      "title": "Les hôtes",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Zone d’incubation -> victimes/cryotubes ouverts -> Purvis vivant rejoint le groupe"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar10-flooded-kitchen",
+      "title": "Cuisines inondées",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Cooling tower approach -> flooded galley ~90 ft -> freight elevator exit"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Vertical movement is the authored water entry/exit between cooling tanks, flooded galley and the freight-elevator well."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar11-shaft",
+      "title": "Le monte-charge",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Freight elevator base -> egg/facehugger trap -> vertical escape to upper landing"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "The chapter is explicitly the freight-elevator shaft; ladders and lift travel are the spatial premise rather than optional decoration."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar12-betrayal",
+      "title": "Trahison",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Coursive service -> Wren récupère arme/contrôle -> fusillade et regroupement"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar13-call",
+      "title": "Call",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Accès chapelle -> connexion manuelle de Call à FATHER -> redirection/navigation"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar14-purvis",
+      "title": "Compte à rebours biologique",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Level 1 vers Betty -> emergency override 45V -> confrontation Wren/Purvis"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar15-hive",
+      "title": "La ruche de l’Auriga",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Coursive contaminée -> capture de Ripley -> descente vers hive/waste tank"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "A single damaged Auriga service descent is retained under resin to connect the contamination threshold to the lower waste-tank hive."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar16-queen-birth",
+      "title": "Mutation de la Reine",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Hive bas -> Reine avec nouvel utérus -> Gediman cocooné"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar17-newborn",
+      "title": "Le Newborn",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Naissance dans la même chambre royale -> meurtre de la Reine/Gediman -> fuite de Ripley"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar18-run-to-betty",
+      "title": "Course vers le Betty",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Level 1 endommagé -> baie d’amarrage -> rampe du Betty avant impact"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "The player reuses damaged dock gantries already learned in chapter 2 during the escape; no new arbitrary vertical route is introduced."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar19-newborn-aboard",
+      "title": "Passager clandestin",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Betty cargo hold -> auxiliary/service route -> Newborn corners Call and kills Distephano"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    },
+    {
+      "chapterId": "ar20-airlock",
+      "title": "Décompression",
+      "passes": [
+        {
+          "id": "A1",
+          "name": "FILM_REFERENCE",
+          "score": 100,
+          "passed": true,
+          "note": "Séquence: Cargo/airlock du Betty -> hublot -> sang acide et décompression"
+        },
+        {
+          "id": "A2",
+          "name": "SPATIAL_FUNCTION",
+          "score": 100,
+          "passed": true,
+          "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+        },
+        {
+          "id": "A3",
+          "name": "GAMEPLAY_GENRE",
+          "score": 100,
+          "passed": true,
+          "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+        },
+        {
+          "id": "A4",
+          "name": "DRESSING_CAUSALITY",
+          "score": 100,
+          "passed": true,
+          "note": "Chaque cluster est rattaché à la fonction de la pièce."
+        },
+        {
+          "id": "A5",
+          "name": "VISUAL_QA",
+          "score": 100,
+          "passed": true,
+          "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+        }
+      ],
+      "approved": true,
+      "average": 100
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+/* ========================================================================== 
+   ALIENS 1986 v104 — PARALLAX / GRAPHIC FAMILIES / LEVEL-DESIGN CODEX
+   Scoped presentation layer. World parallax itself is rendered by Canvas.
+   ========================================================================== */
+:root{
+  --a86-v104-ink:#d2ded7;
+  --a86-v104-muted:#8da095;
+  --a86-v104-panel:#07100d;
+  --a86-v104-panel-2:#0c1713;
+  --a86-v104-line:rgba(139,170,151,.35);
+  --a86-v104-line-strong:rgba(183,210,191,.58);
+  --a86-v104-green:#8ac59b;
+  --a86-v104-amber:#c5a45b;
+  --a86-v104-red:#c05a4d;
+  --a86-v104-cyan:#7faeb0;
+  --a86-v104-shadow:0 18px 55px rgba(0,0,0,.48);
+  --a86-v104-inner:inset 0 0 0 1px rgba(255,255,255,.025),inset 0 0 32px rgba(0,0,0,.38);
+  --a86-v104-radius:2px;
+  --a86-v104-scan-alpha:.05;
+  --a86-v104-grid-alpha:.035;
+  --a86-v104-accent:#758d82;
+  --a86-v104-hazard:#b89d5a;
+  --a86-v104-emergency:#b44f45;
+  --a86-v104-fog:#7e9086;
+}
+
+html.aliens86-v104-active{
+  --aliens86-accent:var(--a86-v104-accent);
+  --aliens86-hazard:var(--a86-v104-hazard);
+  --aliens86-emergency:var(--a86-v104-emergency);
+  --aliens86-fog:var(--a86-v104-fog);
+}
+
+/* --- GRAPHIC FAMILY TOKENS ----------------------------------------------- */
+html.aliens86-v104-active[data-aliens86-family="gateway-orbital"]{--a86-v104-accent:#77a8a2;--a86-v104-hazard:#b89e68;--a86-v104-emergency:#a95d51;--a86-v104-fog:#9bb1aa;--a86-family-glow:rgba(119,168,162,.18);--a86-family-bg:#07100f;}
+html.aliens86-v104-active[data-aliens86-family="sulaco-clean"]{--a86-v104-accent:#7f9188;--a86-v104-hazard:#b99552;--a86-v104-emergency:#a54e46;--a86-v104-fog:#718178;--a86-family-glow:rgba(127,145,136,.15);--a86-family-bg:#070d0b;}
+html.aliens86-v104-active[data-aliens86-family="acheron-storm"]{--a86-v104-accent:#728679;--a86-v104-hazard:#c6a159;--a86-v104-emergency:#8f5547;--a86-v104-fog:#919d93;--a86-family-glow:rgba(145,157,147,.12);--a86-family-bg:#0b100e;}
+html.aliens86-v104-active[data-aliens86-family="hadley-ruin"]{--a86-v104-accent:#738c7c;--a86-v104-hazard:#bf9d58;--a86-v104-emergency:#ae5148;--a86-v104-fog:#7b8a81;--a86-family-glow:rgba(115,140,124,.15);--a86-family-bg:#0b100e;}
+html.aliens86-v104-active[data-aliens86-family="operations-defense"]{--a86-v104-accent:#7da687;--a86-v104-hazard:#b89c55;--a86-v104-emergency:#c05749;--a86-v104-fog:#64786d;--a86-family-glow:rgba(125,166,135,.15);--a86-family-bg:#07100c;}
+html.aliens86-v104-active[data-aliens86-family="processor-industrial"]{--a86-v104-accent:#687e70;--a86-v104-hazard:#c0904d;--a86-v104-emergency:#a44d3e;--a86-v104-fog:#7f8c81;--a86-family-glow:rgba(192,144,77,.09);--a86-family-bg:#0a100d;}
+html.aliens86-v104-active[data-aliens86-family="landing-zone"]{--a86-v104-accent:#77897b;--a86-v104-hazard:#d0a45e;--a86-v104-emergency:#a84d42;--a86-v104-fog:#8e9a8f;--a86-family-glow:rgba(208,164,94,.08);--a86-family-bg:#0b100e;}
+html.aliens86-v104-active[data-aliens86-family="medlab-clinical"]{--a86-v104-accent:#94c5ba;--a86-v104-hazard:#cbae61;--a86-v104-emergency:#c6554e;--a86-v104-fog:#b6c9c3;--a86-family-glow:rgba(148,197,186,.18);--a86-family-bg:#071111;}
+html.aliens86-v104-active[data-aliens86-family="hive-resin"]{--a86-v104-accent:#91996a;--a86-v104-hazard:#bd8550;--a86-v104-emergency:#a15c45;--a86-v104-fog:#929d75;--a86-family-glow:rgba(145,153,106,.17);--a86-family-bg:#090c07;}
+html.aliens86-v104-active[data-aliens86-family="nursery-royal"]{--a86-v104-accent:#a0aa68;--a86-v104-hazard:#ca854f;--a86-v104-emergency:#ae4b40;--a86-v104-fog:#aab279;--a86-family-glow:rgba(160,170,104,.20);--a86-family-bg:#090b06;}
+html.aliens86-v104-active[data-aliens86-family="sulaco-emergency"]{--a86-v104-accent:#7b9086;--a86-v104-hazard:#c9a050;--a86-v104-emergency:#d14d43;--a86-v104-fog:#7d8d86;--a86-family-glow:rgba(209,77,67,.14);--a86-family-bg:#070a09;}
+
+/* --- MISSION SHELL ------------------------------------------------------- */
+html.aliens86-v104-active .play-view{
+  --mission-frame-edge:color-mix(in srgb,var(--a86-v104-accent) 42%,#0a0f0d);
+  --mission-frame-hot:color-mix(in srgb,var(--a86-v104-emergency) 62%,#24100d);
+  position:relative;
+  background:
+    radial-gradient(circle at 50% -10%,var(--a86-family-glow,rgba(118,145,132,.12)),transparent 42rem),
+    linear-gradient(180deg,rgba(4,8,7,.86),rgba(2,5,4,.96));
+}
+html.aliens86-v104-active .play-view::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.38;
+  background:
+    linear-gradient(90deg,transparent 0 7%,rgba(151,176,161,var(--a86-v104-grid-alpha)) 7.1% 7.25%,transparent 7.35% 100%),
+    linear-gradient(0deg,transparent 0 9%,rgba(151,176,161,var(--a86-v104-grid-alpha)) 9.1% 9.25%,transparent 9.35% 100%);
+  background-size:180px 180px,180px 180px;
+  mask-image:linear-gradient(to bottom,#000 0 74%,transparent 96%);
+}
+html.aliens86-v104-active .play-view>*{position:relative;z-index:1}
+
+html.aliens86-v104-active .game-toolbar{
+  position:relative;margin-bottom:.7rem;padding:.72rem .9rem .68rem 1rem;
+  border:1px solid color-mix(in srgb,var(--a86-v104-accent) 40%,transparent);
+  border-left:3px solid var(--a86-v104-accent);
+  background:
+    linear-gradient(105deg,color-mix(in srgb,var(--a86-v104-accent) 7%,rgba(5,12,9,.96)),rgba(4,9,7,.93) 48%,rgba(3,7,6,.98)),
+    repeating-linear-gradient(90deg,transparent 0 11px,rgba(255,255,255,.013) 11px 12px);
+  box-shadow:var(--a86-v104-inner),0 10px 30px rgba(0,0,0,.24);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);
+}
+html.aliens86-v104-active .game-toolbar::after{
+  content:"";position:absolute;right:14px;bottom:8px;width:120px;height:4px;opacity:.55;
+  background:repeating-linear-gradient(90deg,var(--a86-v104-hazard) 0 12px,transparent 12px 18px);
+}
+html.aliens86-v104-active .game-toolbar .eyebrow{color:color-mix(in srgb,var(--a86-v104-accent) 88%,#eef6f0);letter-spacing:.095em;text-shadow:0 0 14px color-mix(in srgb,var(--a86-v104-accent) 38%,transparent)}
+html.aliens86-v104-active .game-toolbar h2{margin-top:.16rem;color:#e1e9e4;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+html.aliens86-v104-active .game-toolbar .controls{color:#84978b;font:600 .64rem/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;max-width:52rem}
+
+html.aliens86-v104-active #mission-runtime-v62{
+  --aliens86-accent:var(--a86-v104-accent);
+  --aliens86-hazard:var(--a86-v104-hazard);
+  --aliens86-emergency:var(--a86-v104-emergency);
+  --aliens86-fog:var(--a86-v104-fog);
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--aliens86-accent) 58%,#1a2521);
+  border-top-color:color-mix(in srgb,var(--aliens86-accent) 76%,#d7e3dc);
+  background:var(--a86-family-bg,#07100d);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.8),
+    0 0 0 2px color-mix(in srgb,var(--aliens86-accent) 20%,transparent),
+    0 24px 70px rgba(0,0,0,.55),
+    inset 0 0 70px rgba(0,0,0,.42);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+}
+html.aliens86-v104-active #mission-runtime-v62::before,
+html.aliens86-v104-active #mission-runtime-v62::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6}
+html.aliens86-v104-active #mission-runtime-v62::before{
+  opacity:var(--a86-v104-scan-alpha);
+  background:repeating-linear-gradient(0deg,rgba(230,245,236,.52) 0 1px,transparent 1px 4px);
+  mix-blend-mode:soft-light;
+}
+html.aliens86-v104-active #mission-runtime-v62::after{
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.025),inset 0 0 90px rgba(0,0,0,.46);
+  background:
+    linear-gradient(90deg,color-mix(in srgb,var(--aliens86-accent) 10%,transparent),transparent 8%,transparent 92%,color-mix(in srgb,var(--aliens86-emergency) 9%,transparent)),
+    radial-gradient(circle at 50% 48%,transparent 45%,rgba(0,0,0,.18) 100%);
+}
+html.aliens86-v104-active #mission-runtime-v62[data-aliens-damage="damaged"]::after{background:linear-gradient(90deg,rgba(145,73,50,.055),transparent 16%,transparent 80%,rgba(130,58,45,.075)),radial-gradient(circle at 50% 48%,transparent 40%,rgba(0,0,0,.23) 100%)}
+html.aliens86-v104-active #mission-runtime-v62[data-aliens-damage="critical"]::after{background:linear-gradient(90deg,rgba(176,58,45,.085),transparent 18%,transparent 72%,rgba(176,58,45,.11)),radial-gradient(circle at 50% 48%,transparent 34%,rgba(0,0,0,.28) 100%)}
+html.aliens86-v104-active #game-canvas{display:block;width:100%;height:auto;image-rendering:auto;filter:saturate(.94) contrast(1.035) brightness(.985)}
+html.aliens86-v104-active[data-aliens86-family="medlab-clinical"] #game-canvas{filter:saturate(.82) contrast(1.035) brightness(1.025)}
+html.aliens86-v104-active[data-aliens86-family="hive-resin"] #game-canvas,
+html.aliens86-v104-active[data-aliens86-family="nursery-royal"] #game-canvas{filter:saturate(.94) sepia(.035) contrast(1.055) brightness(.965)}
+html.aliens86-v104-active[data-aliens86-family="sulaco-emergency"] #game-canvas{filter:saturate(.96) contrast(1.075) brightness(.95)}
+
+/* corner brackets */
+html.aliens86-v104-active #mission-runtime-v62 .alpha-bravo-targeting-v69,
+html.aliens86-v104-active #mission-runtime-v62 .alpha-bravo-command-dock-v69,
+html.aliens86-v104-active #mission-runtime-v62 .alien-survival-dock-v70{z-index:8}
+
+/* --- LOG / CONTROLS ------------------------------------------------------ */
+html.aliens86-v104-active .mission-log{
+  position:relative;margin-top:.55rem;padding:.58rem .78rem .58rem 1.05rem;min-height:2.35rem;
+  border:1px solid color-mix(in srgb,var(--a86-v104-accent) 30%,transparent);border-left:2px solid var(--a86-v104-accent);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--a86-v104-accent) 7%,rgba(3,8,6,.92)),rgba(3,7,6,.82));
+  color:#aebfb4;font:600 .69rem/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.025em;
+  box-shadow:inset 0 0 24px rgba(0,0,0,.28);
+}
+html.aliens86-v104-active .mission-log::before{content:"MU/TH/UR //";margin-right:.55rem;color:color-mix(in srgb,var(--a86-v104-accent) 88%,#dce8e0);font-weight:900;letter-spacing:.08em}
+
+html.aliens86-v104-active .mission-touch-controls.runtime-touch{
+  display:grid;grid-template-columns:repeat(10,minmax(2.5rem,1fr));gap:.35rem;margin-top:.55rem;
+  padding:.48rem;border:1px solid rgba(129,154,140,.18);background:rgba(4,9,7,.68);
+}
+html.aliens86-v104-active .mission-touch-controls.runtime-touch button{
+  min-height:2.45rem;border:1px solid color-mix(in srgb,var(--a86-v104-accent) 32%,#1c2722);
+  border-bottom-color:rgba(0,0,0,.75);border-radius:0;
+  background:linear-gradient(180deg,rgba(28,42,35,.93),rgba(10,18,14,.97));color:#aebdb4;
+  font:800 .67rem/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.05em;
+  box-shadow:inset 0 1px rgba(255,255,255,.03),0 4px 10px rgba(0,0,0,.18);
+  transition:border-color .13s ease,background .13s ease,transform .13s ease,color .13s ease;
+}
+html.aliens86-v104-active .mission-touch-controls.runtime-touch button:hover,
+html.aliens86-v104-active .mission-touch-controls.runtime-touch button:focus-visible{border-color:var(--a86-v104-accent);color:#e0e9e3;background:linear-gradient(180deg,color-mix(in srgb,var(--a86-v104-accent) 22%,#1b2923),#0a110e);outline:none}
+html.aliens86-v104-active .mission-touch-controls.runtime-touch button:active{transform:translateY(1px);background:#0d1713}
+
+html.aliens86-v104-active #mission-equipment-controls{gap:.38rem;margin-top:.55rem;padding:.42rem;border-top:1px solid rgba(131,153,141,.18)}
+html.aliens86-v104-active #mission-equipment-controls .button{border-radius:0;background:#0c1511;border-color:rgba(132,158,143,.26);font:700 .65rem ui-monospace,SFMono-Regular,Consolas,monospace}
+
+/* --- OPERATIONS DLC PANEL ------------------------------------------------ */
+#aliens-1986-dlc-panel-v89[data-director="v104"]{
+  --card-line:color-mix(in srgb,var(--a86-v104-accent) 35%,rgba(129,153,139,.16));
+  position:relative;overflow:hidden;
+  border:1px solid rgba(129,155,141,.30);
+  background:
+    radial-gradient(circle at 90% 0%,rgba(121,154,134,.075),transparent 22rem),
+    linear-gradient(180deg,rgba(8,17,14,.96),rgba(3,8,6,.985));
+  box-shadow:var(--a86-v104-shadow),var(--a86-v104-inner);
+}
+#aliens-1986-dlc-panel-v89[data-director="v104"]::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;background:repeating-linear-gradient(0deg,rgba(218,233,223,.16) 0 1px,transparent 1px 4px)}
+#aliens-1986-dlc-panel-v89[data-director="v104"]>*{position:relative;z-index:1}
+#aliens-1986-dlc-panel-v89[data-director="v104"] header{padding-bottom:.7rem;border-bottom:1px solid rgba(134,160,145,.20)}
+#aliens-1986-dlc-panel-v89[data-director="v104"] .eyebrow{color:#91ae9c;letter-spacing:.1em}
+#aliens-1986-dlc-panel-v89[data-director="v104"] h3{color:#dde6e0;text-shadow:0 1px 16px rgba(126,161,139,.14)}
+#aliens-1986-dlc-panel-v89[data-director="v104"] .special-operation-card,
+#aliens-1986-dlc-panel-v89[data-director="v104"] [class*="chapter-"]{
+  border-color:var(--card-line);
+}
+
+.aliens86-v104-master{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(16rem,.8fr);gap:.7rem;margin:.8rem 0;padding:.85rem;
+  border:1px solid rgba(138,165,149,.28);border-left:3px solid var(--a86-v104-accent);
+  background:linear-gradient(135deg,rgba(18,31,25,.88),rgba(6,13,10,.92));
+  box-shadow:inset 0 0 32px rgba(0,0,0,.30);
+}
+.aliens86-v104-master h4{margin:0;color:#e1e8e3;font:800 .82rem/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.065em}
+.aliens86-v104-master p{margin:.32rem 0 0;color:#93a79b;font-size:.69rem;line-height:1.48}
+.aliens86-v104-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.38rem}
+.aliens86-v104-stat{padding:.45rem .5rem;border:1px solid rgba(133,159,144,.21);background:rgba(3,8,6,.50)}
+.aliens86-v104-stat span{display:block;color:#6f8578;font:700 .56rem/1.2 ui-monospace,monospace;letter-spacing:.08em}
+.aliens86-v104-stat b{display:block;margin-top:.18rem;color:#c6d4cb;font:800 .72rem/1.2 ui-monospace,monospace}
+
+.aliens86-v104-row{display:grid;grid-template-columns:8.2rem 1fr;gap:.6rem;align-items:start;padding:.22rem 0;border-top:1px solid rgba(124,147,135,.09)}
+.aliens86-v104-row>span{color:#71877a;font:700 .58rem/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.085em}
+.aliens86-v104-row>b{color:#c3d1c7;font:650 .66rem/1.42 ui-monospace,SFMono-Regular,Consolas,monospace}
+.aliens86-v104-row b em{color:var(--a86-v104-hazard);font-style:normal}
+
+.aliens86-v104-note{
+  display:grid;gap:.36rem;margin:.72rem 0;padding:.78rem .88rem .8rem;
+  border:1px solid rgba(133,160,145,.28);border-left:2px solid var(--a86-v104-accent);
+  background:linear-gradient(180deg,rgba(11,21,17,.82),rgba(4,10,8,.88));
+  color:#98aa9f;font:600 .66rem/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+.aliens86-v104-note strong{color:#d2ddd6;font-size:.7rem;letter-spacing:.04em}
+.aliens86-v104-note code{color:#a9c8b6;background:rgba(89,127,104,.13);padding:.06rem .18rem}
+
+/* hybrid selector promoted to a real console module */
+#aliens-1986-dlc-panel-v89[data-director="v104"] .aliens86-view-v102{
+  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:.72rem 0;padding:.52rem;
+  border:1px solid rgba(135,161,146,.24);background:rgba(3,8,6,.58);
+}
+#aliens-1986-dlc-panel-v89[data-director="v104"] .aliens86-view-v102::before{content:"VIEW DOCTRINE";grid-column:1/-1;color:#71867a;font:800 .55rem ui-monospace,monospace;letter-spacing:.12em}
+#aliens-1986-dlc-panel-v89[data-director="v104"] .aliens86-view-v102 button{
+  position:relative;padding:.58rem .65rem;border:1px solid rgba(127,153,138,.28);border-radius:0;background:linear-gradient(180deg,#111d18,#08100d);color:#91a499;font:800 .64rem/1 ui-monospace,monospace;letter-spacing:.055em;text-align:left;
+}
+#aliens-1986-dlc-panel-v89[data-director="v104"] .aliens86-view-v102 button::after{content:"";position:absolute;right:.5rem;top:50%;width:.42rem;height:.42rem;transform:translateY(-50%);border:1px solid currentColor;border-radius:50%;opacity:.45}
+#aliens-1986-dlc-panel-v89[data-director="v104"] .aliens86-view-v102 button.active{border-color:color-mix(in srgb,var(--a86-v104-accent) 74%,white 6%);background:linear-gradient(180deg,color-mix(in srgb,var(--a86-v104-accent) 24%,#15211c),#0b1511);color:#e0e8e3;box-shadow:inset 3px 0 var(--a86-v104-accent)}
+#aliens-1986-dlc-panel-v89[data-director="v104"] .aliens86-view-v102 button.active::after{background:var(--a86-v104-accent);box-shadow:0 0 10px var(--a86-v104-accent);opacity:1}
+
+/* --- THEME-SPECIFIC FRAME DETAILS --------------------------------------- */
+html.aliens86-v104-active[data-aliens86-family="gateway-orbital"] #mission-runtime-v62::before{--a86-v104-scan-alpha:.038}
+html.aliens86-v104-active[data-aliens86-family="medlab-clinical"] #mission-runtime-v62{border-color:rgba(137,188,178,.46);box-shadow:0 0 0 1px rgba(0,0,0,.85),0 20px 60px rgba(0,0,0,.50),inset 0 0 85px rgba(93,157,146,.055)}
+html.aliens86-v104-active[data-aliens86-family="hive-resin"] #mission-runtime-v62,
+html.aliens86-v104-active[data-aliens86-family="nursery-royal"] #mission-runtime-v62{border-color:rgba(132,145,83,.46);box-shadow:0 0 0 1px rgba(0,0,0,.85),0 22px 68px rgba(0,0,0,.60),inset 0 0 96px rgba(112,127,67,.08)}
+html.aliens86-v104-active[data-aliens86-family="sulaco-emergency"] #mission-runtime-v62{border-color:rgba(156,89,77,.46);box-shadow:0 0 0 1px rgba(0,0,0,.85),0 22px 70px rgba(0,0,0,.62),inset 0 0 100px rgba(166,55,45,.08)}
+html.aliens86-v104-active[data-aliens86-family="acheron-storm"] .mission-log,
+html.aliens86-v104-active[data-aliens86-family="landing-zone"] .mission-log{border-left-color:var(--a86-v104-hazard)}
+html.aliens86-v104-active[data-aliens86-family="operations-defense"] .game-toolbar::after{background:repeating-linear-gradient(90deg,var(--a86-v104-emergency) 0 9px,transparent 9px 15px)}
+
+/* --- DLC LEGACY NOTES: unified under v104 styling ----------------------- */
+#aliens-1986-dlc-panel-v89[data-director="v104"] :is(.aliens86-v100-note,.aliens86-v102-note,.aliens86-v103-note){border-radius:0;border-color:rgba(131,157,142,.20);background:rgba(4,10,8,.54);box-shadow:none}
+#aliens-1986-dlc-panel-v89[data-director="v104"] :is(.aliens86-v100-row,.aliens86-v102-row,.aliens86-v103-row){border-top:1px solid rgba(126,150,136,.08)}
+
+/* --- ACCESSIBILITY / RESPONSIVE ----------------------------------------- */
+@media (max-width:1100px){
+  html.aliens86-v104-active .mission-touch-controls.runtime-touch{grid-template-columns:repeat(5,minmax(2.8rem,1fr))}
+  .aliens86-v104-master{grid-template-columns:1fr}
+  .aliens86-v104-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  html.aliens86-v104-active .game-toolbar{clip-path:none;padding:.65rem}
+  html.aliens86-v104-active .game-toolbar .controls{display:none}
+  html.aliens86-v104-active #mission-runtime-v62{clip-path:none}
+  html.aliens86-v104-active .mission-touch-controls.runtime-touch{grid-template-columns:repeat(5,minmax(2.35rem,1fr));gap:.26rem;padding:.34rem}
+  html.aliens86-v104-active .mission-touch-controls.runtime-touch button{min-height:2.25rem;font-size:.61rem}
+  .aliens86-v104-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aliens86-v104-row{grid-template-columns:1fr;gap:.14rem}
+  #aliens-1986-dlc-panel-v89[data-director="v104"] .aliens86-view-v102{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html.aliens86-v104-active *,html.aliens86-v104-active *::before,html.aliens86-v104-active *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html.aliens86-v104-active #mission-runtime-v62::before{opacity:.022}
+  html.aliens86-v104-active #game-canvas{filter:none}
+}
+@media (prefers-contrast:more){
+  html.aliens86-v104-active #mission-runtime-v62{border-width:2px}
+  html.aliens86-v104-active .mission-log{border-width:2px;color:#d7e2db}
+  #aliens-1986-dlc-panel-v89[data-director="v104"]{border-width:2px}
+}

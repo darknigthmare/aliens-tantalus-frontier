@@ -1,0 +1,1315 @@
+{
+  "schema": 1,
+  "version": "108.0.0",
+  "dlc": "MIRE Archive 004 - Alien Resurrection",
+  "cumulativeFrom": "92.0.0",
+  "gameplayTests": 719,
+  "syntaxFiles": 126,
+  "v108": {
+    "tests": 59,
+    "depthLayouts": 21,
+    "barriers": 42,
+    "shutters": 63,
+    "responders": 105,
+    "fractureDecals": 126,
+    "codexRulesTotal": 88,
+    "visualReportPages": 10
+  },
+  "files": [
+    {
+      "path": "README_V100.md",
+      "bytes": 3404,
+      "sha256": "58fa9788326d579516220a29118e08d916884086b679f338a45d50a90ade2e13"
+    },
+    {
+      "path": "README_V101.md",
+      "bytes": 2204,
+      "sha256": "27e86acc14fd7dea3059a7e67a4c7f785354e6f1f5e0711a3371af22c3883945"
+    },
+    {
+      "path": "README_V102.md",
+      "bytes": 2793,
+      "sha256": "ca8643473f0d8bda04ae97854302919cc67f2144c0cb804ea9e73f72d354d5d4"
+    },
+    {
+      "path": "README_V103.md",
+      "bytes": 1015,
+      "sha256": "da185d1de998ea50723c3876c65c04cdce6c3fbe2231a0ebf841d535be8ea63b"
+    },
+    {
+      "path": "README_V104.md",
+      "bytes": 1543,
+      "sha256": "8ede7ac74bee3b687ba1e235933fa82fa6cfff4412c3036a633d1f965598fa6b"
+    },
+    {
+      "path": "README_V105.md",
+      "bytes": 815,
+      "sha256": "7991fedb578c8de8fbbe6708d926d8ba9146fdd4af83a4044b888738afab33ac"
+    },
+    {
+      "path": "README_V106.md",
+      "bytes": 816,
+      "sha256": "d8d2347633848e591123e4ffab664b83be71a221879cee7c38721612fc2b55fd"
+    },
+    {
+      "path": "README_V107.md",
+      "bytes": 835,
+      "sha256": "e80b1a607a696cece7b2ef3b2411af9c4b12364394a8fa2919fcb7176dcbcb0a"
+    },
+    {
+      "path": "README_V108.md",
+      "bytes": 1169,
+      "sha256": "9c2943a14122336d3f7e7bbfbf51a84285f42de1f9a0225ebadec92e86e48304"
+    },
+    {
+      "path": "README_V95.md",
+      "bytes": 2612,
+      "sha256": "96c422164b96a9b29bb8a1f9f0e0a7b9bd8df8b0f5ec3efa1d7255b8bcd29424"
+    },
+    {
+      "path": "README_V96.md",
+      "bytes": 2908,
+      "sha256": "9fd4d3e6f63849e629d511d1dfddef1858ff2c1d615a3648e9375ff20376e7f7"
+    },
+    {
+      "path": "README_V97.md",
+      "bytes": 3620,
+      "sha256": "8f8b0cf597f81f79fb79fce58c3fd893da7ac5f3afc2d729dd15f2e68d939d63"
+    },
+    {
+      "path": "README_V98.md",
+      "bytes": 2327,
+      "sha256": "62401c3245106d0cb7c6728542c704d26770c3d15a3903fa8efe96322f9f09ef"
+    },
+    {
+      "path": "README_V99.md",
+      "bytes": 2784,
+      "sha256": "69cde039f5066091ba2f71fdec96f97a730d3f400c3f1df014a11bfc66c95267"
+    },
+    {
+      "path": "assets/README_MIRE004_ARENA_ASSET_SLOTS_V106.md",
+      "bytes": 920,
+      "sha256": "7c4bf06b1f97ec9911300cecb0989681e4f5e1b4bd1b352ae49700a6728a98c1"
+    },
+    {
+      "path": "assets/README_MIRE004_ASSET_SLOTS.md",
+      "bytes": 706,
+      "sha256": "d99dcbdc44c9da261c4adb4f42d96caafda8382a0320534eb7439d2f52033cf3"
+    },
+    {
+      "path": "assets/README_MIRE004_DIRECTIONAL_ASSET_SLOTS_V105.md",
+      "bytes": 1336,
+      "sha256": "33fba43430e60b07a7dfb1001ac1c8827ae1ea6aeba67c6c601efab9cae9f806"
+    },
+    {
+      "path": "assets/README_MIRE004_HYBRID_ASSET_SLOTS_V102.md",
+      "bytes": 1278,
+      "sha256": "aca9758479e55760cfdafa30a5a4e0968cf32a78239e09f7dff1ad1b0e046a39"
+    },
+    {
+      "path": "assets/README_MIRE004_INTEGRITY_ASSET_SLOTS_V108.md",
+      "bytes": 642,
+      "sha256": "4630b4bb75df1abb70bcf8f51d0423f8d61eca8be57001e02ee3a57f2ee48e0a"
+    },
+    {
+      "path": "assets/README_MIRE004_RESILIENCE_ASSET_SLOTS_V107.md",
+      "bytes": 833,
+      "sha256": "cecbf4d315386e60aa2792db1c40523fa9154d8611fc0a1f94d15f33cc7d46c9"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V100.md",
+      "bytes": 4376,
+      "sha256": "0f927e8c9baf6bb1a4070eab0de7f46d1b28f4dc8507867e77c5ccaa42bb2453"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V101.md",
+      "bytes": 2745,
+      "sha256": "61aea8e8e52737ab7caf45bedf7dcfc7458ed43cef8ce0aa4af67c87ab449751"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V102.md",
+      "bytes": 4888,
+      "sha256": "4e8f895b963578115aa1727b4394b398ac7d5d6e6f2b13b42605ee69beebe150"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V103.md",
+      "bytes": 1448,
+      "sha256": "f25d1136930659157538983649992735d43115e42fe8f1b4a75bcd0052c88be8"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V104.md",
+      "bytes": 2056,
+      "sha256": "b3d18d8e82dd24a70a6a063d1fc892409e16c14b4b1551dd3e056ed2c98edcd9"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V105.md",
+      "bytes": 1145,
+      "sha256": "85fcf42aaf4812d31c2c8b1057ce8b97c659d92b31c6e8d77769b745b03ae063"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V106.md",
+      "bytes": 1910,
+      "sha256": "0b22befcfebc783882bc97372b96446275ec8870d7ab1f9dc7b4bb1d12aa7b05"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V107.md",
+      "bytes": 2546,
+      "sha256": "607952f8b631a6340d495934e71d98ad79c8eb4840a5c673e31a648c0f51e824"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V108.md",
+      "bytes": 1431,
+      "sha256": "47a5780931af676293b2dbb3beeb18181770afaaca57cb08a730c9bc02899d9a"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V92.md",
+      "bytes": 6646,
+      "sha256": "f0ce980107569f4d28af6561d7e18d6c1086fc2b5967d842cb990a8060919182"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V93.md",
+      "bytes": 7597,
+      "sha256": "1a2958a4341b3ac043ed131c12aefdfa93a8464bd5bb3ab0321b9e8b3cdda2aa"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V94.md",
+      "bytes": 8914,
+      "sha256": "f506c328ccfe86e7bf138f25fc849f30b257467866fc356c376010b1f0c55462"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V95.md",
+      "bytes": 5056,
+      "sha256": "7b219e74cbe8ba3de79f25acf0b4be61fe92df3ad9561f66097fc20e00c4bfe1"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V96.md",
+      "bytes": 4191,
+      "sha256": "2cf30714a7dfeeb962883fa3f424bfe2b370717c56a59486810e18a65ed29597"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V97.md",
+      "bytes": 4689,
+      "sha256": "a89df5f33c4ae18e6bb4cf26481fbbbd68486a4f15344daaa2e97b8a6a4ed38b"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V98.md",
+      "bytes": 3116,
+      "sha256": "6804ef9c65e49c0855bba5c1972352e0614cf033c5f7a7ce065f304158e9ccba"
+    },
+    {
+      "path": "docs/ALIEN_RESURRECTION_DLC_V99.md",
+      "bytes": 4520,
+      "sha256": "01246ace683f559b78f92121800581a4a797b6956cf67c9ff2cfdbbec3e6524f"
+    },
+    {
+      "path": "docs/CODEX_ARENA_AFTERMACTH_V106.md",
+      "bytes": 1678,
+      "sha256": "69632da4b4a378dac7e44218988c5cfd1223ee931d678117e808069d727449d2"
+    },
+    {
+      "path": "docs/CODEX_ARENA_RESILIENCE_V107.md",
+      "bytes": 2527,
+      "sha256": "21f87283abdb58420c7470a118ed5bfe3771432ca0feb14012eda7b14c9732c7"
+    },
+    {
+      "path": "docs/CODEX_COMBAT_HYBRID_V105.md",
+      "bytes": 3506,
+      "sha256": "49c06c008cd516bfb38614289a6090ed01985945ff13dad0d042ec53f248bbd8"
+    },
+    {
+      "path": "docs/CODEX_HYBRID_ALIEN_RESURRECTION_V102.md",
+      "bytes": 14132,
+      "sha256": "8806ffb3511f89ce42b109dab186a47e0df4138fa6adf66b3dc0298185edab43"
+    },
+    {
+      "path": "docs/CODEX_INTEGRITE_ARENE_V108.md",
+      "bytes": 1895,
+      "sha256": "fc96633c24229492f31aad545b02db5379b56ddfe2b6106015e98e82e582de29"
+    },
+    {
+      "path": "docs/CODEX_NAVIGATION_HYBRID_V104.md",
+      "bytes": 1621,
+      "sha256": "d8a0e5d441e839ebde929e38436f298e979af79a16a37c75c251002cf94178cc"
+    },
+    {
+      "path": "docs/CODEX_VISUEL_HYBRID_V103.md",
+      "bytes": 3749,
+      "sha256": "acf6a18b50ca7bbe33451b2db1f594d65b8e5b9b1ed9ea7d41d097dea6f8e061"
+    },
+    {
+      "path": "docs/HYBRID_VIEW_MATRIX_V102.json",
+      "bytes": 67995,
+      "sha256": "ea6c28ec8fb2a70ee46b495249bf8b5ed16edb9290dbd4798f6958e69e35e207"
+    },
+    {
+      "path": "docs/HYBRID_VISUAL_MATRIX_V103.json",
+      "bytes": 46337,
+      "sha256": "c496ab981b5d1576a826d1e0220f709a7f47e6f96dc9116f47a4430de64ae96b"
+    },
+    {
+      "path": "docs/QA_REPORT_V100.md",
+      "bytes": 1931,
+      "sha256": "19137b99320337049cb08892af89c4243dc2d7f325acbef20e83f449cdbb8893"
+    },
+    {
+      "path": "docs/QA_REPORT_V101.md",
+      "bytes": 1251,
+      "sha256": "8b3ae8a17a12feafc34408be7a03030fc5fdd17d5f4d00cad90d2bebbd48f1c1"
+    },
+    {
+      "path": "docs/QA_REPORT_V102.md",
+      "bytes": 2632,
+      "sha256": "0aa1761977888a88b637a27d7f572c2298c1c65efff0c2fc5a7cb41bcb7071ee"
+    },
+    {
+      "path": "docs/QA_REPORT_V103.md",
+      "bytes": 2259,
+      "sha256": "ce7cc2f746b95b0b7efa34bd1120463b2f72644e5d849756c7b29b8771977238"
+    },
+    {
+      "path": "docs/QA_REPORT_V104.md",
+      "bytes": 1190,
+      "sha256": "1e70bfc7ab97db72380e7b23f69d5c498e824f3c126546a6c8a7b924ec83cf0d"
+    },
+    {
+      "path": "docs/QA_REPORT_V105.md",
+      "bytes": 1423,
+      "sha256": "36675b8aa3f88c3ea880f3b2b4ca309bdeae35b8660516d4d4dd7d6ffe9fb33c"
+    },
+    {
+      "path": "docs/QA_REPORT_V106.md",
+      "bytes": 1779,
+      "sha256": "bbfbcf2b31c6067773dfdfba190021bcd646a9702158142d317134b9636066d7"
+    },
+    {
+      "path": "docs/QA_REPORT_V107.md",
+      "bytes": 1925,
+      "sha256": "9eccc7776003723c5d73336086189b31d30ca9b14a50ee6579b72c91dbe60a2b"
+    },
+    {
+      "path": "docs/QA_REPORT_V108.md",
+      "bytes": 1208,
+      "sha256": "7b727945839d2f6218c65ebc6dfe18856ecb6f327fcdeff7f36a04633cb40eb4"
+    },
+    {
+      "path": "docs/QA_REPORT_V92.md",
+      "bytes": 1689,
+      "sha256": "70b202578e1e29e5e93bd198337b5bd6bfdbe73c0d0ca31ad1463b1f9c75c594"
+    },
+    {
+      "path": "docs/QA_REPORT_V93.md",
+      "bytes": 2467,
+      "sha256": "1bd99aaeca07a663608f4bdcc93c02c5083e5792220b1309b153212c7debb539"
+    },
+    {
+      "path": "docs/QA_REPORT_V94.md",
+      "bytes": 2533,
+      "sha256": "d2b03f25c65c4fffc67ec82c7e78501997aad7d918d59b4200253fcf186d7bdd"
+    },
+    {
+      "path": "docs/QA_REPORT_V95.md",
+      "bytes": 2663,
+      "sha256": "3fabb56f635b9d7b50a5dd248225488f7d6490cf55b23f23ad748786cadb933f"
+    },
+    {
+      "path": "docs/QA_REPORT_V96.md",
+      "bytes": 2010,
+      "sha256": "2707b5128d9a3313f4061abac48139a789af90a5df01cce797ecec618b447e6e"
+    },
+    {
+      "path": "docs/QA_REPORT_V97.md",
+      "bytes": 2507,
+      "sha256": "d26a2c5eb34476135c3326680f81afaa3ce4a72116a8555d062fddffd3519686"
+    },
+    {
+      "path": "docs/QA_REPORT_V98.md",
+      "bytes": 1095,
+      "sha256": "ac5248a9a1b1e400558c8a3b4a5940dcddc19003a623326b8e6545c3cfaeb843"
+    },
+    {
+      "path": "docs/QA_REPORT_V99.md",
+      "bytes": 2616,
+      "sha256": "1e4fae6a64e0ad024007464f05fc52b8be6c39799ad675ba7cec8cc615c88642"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V103.md",
+      "bytes": 3980,
+      "sha256": "737b27d7bade4084bd87606c578cb1a05305963447d5e8758100320fa3b48b09"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V103.pdf",
+      "bytes": 329793,
+      "sha256": "724af510ee6c97ccdb44864dbb7a32496785ce950439c8eb3a7ff3460fbc61bc"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V104.md",
+      "bytes": 2583,
+      "sha256": "c4f8ddba75c222793f69c04a6fbbb6a53358e9995f4f1906e771a4a9571d1304"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V104.pdf",
+      "bytes": 382043,
+      "sha256": "cf38edfe9b843c4b88fc845427e3501175bbc137eed806c31cd103130fcd00be"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V105.md",
+      "bytes": 2757,
+      "sha256": "cb1b81ba69f67759ec2ca3cc4f312eafdac83b2434e0c0a21d563e86fd0aa851"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V105.pdf",
+      "bytes": 477144,
+      "sha256": "9cabe6f4a10bd44c744066f21b37fa77d70b1bc1b8a6cad5617bf51c8cf844ba"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V106.md",
+      "bytes": 2528,
+      "sha256": "05d80aac612c83a6a540351d41d30445d7d82978e9589e069710c8021acc8c2c"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V106.pdf",
+      "bytes": 484875,
+      "sha256": "b8782d4a4559954fcaae083c124a66df114432c5e8a8c5a94bd20e4302e50b5a"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V107.md",
+      "bytes": 2037,
+      "sha256": "b38b20831049321e454ee17567b7dc7a1d2b89340d2375f7676a506c6217282f"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V107.pdf",
+      "bytes": 451937,
+      "sha256": "1b83b5951b34062b0aac1b65ff6840e1ac3a29cd8443b6599f317b96e83baf3a"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V108.md",
+      "bytes": 1665,
+      "sha256": "c36f4e339257d80f6c974730be91ef3e0108ae70e2b64ba5e65414a2c21ec1a9"
+    },
+    {
+      "path": "docs/RAPPORT_VISUEL_V108.pdf",
+      "bytes": 366679,
+      "sha256": "c1e902bd2eb01cd8af47174c0cfc87352132f7fbf7fe2d0eefd406171efe7d29"
+    },
+    {
+      "path": "docs/screenshots/00_v105_v106_comparison.png",
+      "bytes": 78872,
+      "sha256": "f2ea0ceebe79e8f02f27fb43b18ef5e16d2e5a09140e45b152d5cea26ce82dfe"
+    },
+    {
+      "path": "docs/screenshots/00_v106_v107_comparison.png",
+      "bytes": 77533,
+      "sha256": "1ffe26a8f09bca743dd1fe50f668ee41e800d5ccac46837deee89e1ef0b42881"
+    },
+    {
+      "path": "docs/screenshots/00_v107_v108_comparison.png",
+      "bytes": 63544,
+      "sha256": "6fb22fbb67dc87fac20ea9fe1b96e58931580ec539d21f3d13de9d3048e4a01d"
+    },
+    {
+      "path": "docs/screenshots/01_ch02_barrier_damage.png",
+      "bytes": 24664,
+      "sha256": "8737b7079beccfd4caabfecea0a5a198e39ef545f9497af109a88c29621329df"
+    },
+    {
+      "path": "docs/screenshots/01_ch02_corrosion_reroute.png",
+      "bytes": 40843,
+      "sha256": "f3db00b4734fa368ac5c10851573d52b53aad38019a491627c2483a232d243eb"
+    },
+    {
+      "path": "docs/screenshots/01_ch02_hit_alert.png",
+      "bytes": 39102,
+      "sha256": "2b2ecd439e16a1c9a0121fb5002a9c8284db21e4087b90ece52c882fb54fae43"
+    },
+    {
+      "path": "docs/screenshots/02_ch07_alert_propagation.png",
+      "bytes": 38071,
+      "sha256": "0caa912ecff1665c2e847b8b21a862125565bc87707dd49816d7cf4871701d5b"
+    },
+    {
+      "path": "docs/screenshots/02_ch07_collapsed_shortcut.png",
+      "bytes": 25687,
+      "sha256": "c62c59a5630fc8cc77b55d3acf686b41091eddbeae16bd5888229834700158bb"
+    },
+    {
+      "path": "docs/screenshots/02_ch07_multi_lane_sweep.png",
+      "bytes": 40687,
+      "sha256": "e896d3270f94869a45fe0d3174a7868f685879163862201ad78d07d4b1b8a787"
+    },
+    {
+      "path": "docs/screenshots/03_ch15_aftermath_acid.png",
+      "bytes": 41518,
+      "sha256": "502d6aa5a335c4d3b33dc18f2e525fd7476abeb04354fe5a0e3160b7b44c8404"
+    },
+    {
+      "path": "docs/screenshots/03_ch15_corpse_soft_obstacle.png",
+      "bytes": 36981,
+      "sha256": "efa4ca9c9dcc3cb839d03d44613e2b49ff39aa586c51b91475285aa790718201"
+    },
+    {
+      "path": "docs/screenshots/03_ch15_emergency_shutters.png",
+      "bytes": 26673,
+      "sha256": "ff372cb2ec094d23e554f7c4282955aa3f5189af894f008b83ce087fb8ba06f0"
+    },
+    {
+      "path": "docs/screenshots/04_ch16_auriga_blackout.png",
+      "bytes": 38730,
+      "sha256": "45f55fe41f7d6bb2a068a29699d5ee4630f78c38acaf9e4e8ac0ecb436c56a32"
+    },
+    {
+      "path": "docs/screenshots/04_ch16_companion_avoidance.png",
+      "bytes": 27019,
+      "sha256": "9e31129e66697744ec50aa55a0db4b48586565b8f4afe9c16309afadb697baca"
+    },
+    {
+      "path": "docs/screenshots/04_ch16_critical_alert.png",
+      "bytes": 44341,
+      "sha256": "8856e0c89efbb9852b944a8df31dcd5055e1b5da0c8f36b0d06d76e6143e405b"
+    },
+    {
+      "path": "docs/screenshots/05_ch18_blackout_integrity.png",
+      "bytes": 27020,
+      "sha256": "71a2bc7ac93589e0582b777b9171284a15b1451b04e820184f68f5307509f704"
+    },
+    {
+      "path": "docs/screenshots/05_ch18_companion_injury.png",
+      "bytes": 39353,
+      "sha256": "bd7f04df102db00df5c1bd88d375a4282ab04caf75ffced5652fe6cbb75681a5"
+    },
+    {
+      "path": "docs/screenshots/05_ch18_dressing_chase.png",
+      "bytes": 44095,
+      "sha256": "40c26cdfb46863b6d2c8d2ca378daa6432d84f937f63bc633faad4e6eb0e4252"
+    },
+    {
+      "path": "docs/screenshots/06_ch15_afterbattle.png",
+      "bytes": 39673,
+      "sha256": "6d7fa0d4da719dfd2fd10b9db8abf72333d469210db7a7fa7cdc42513dbc3050"
+    },
+    {
+      "path": "docs/screenshots/06_ch15_dynamic_routes.png",
+      "bytes": 24857,
+      "sha256": "2ff31456b35fa37c29fb27c625be90c24b6fe4023573ff15ed6fe8db2be561f6"
+    },
+    {
+      "path": "docs/screenshots/06_ch15_resilience_overview.png",
+      "bytes": 37467,
+      "sha256": "7d6851ba8b31f5ecd969708a7a0f3739b0638666391458fba94daeff93417769"
+    },
+    {
+      "path": "docs/screenshots/07_ch20_final_profile.png",
+      "bytes": 21204,
+      "sha256": "5ff2e0272e392803efee7ceb792cfb0615dc29668c49b89084db6fcd22221a64"
+    },
+    {
+      "path": "docs/screenshots/07_ch20_final_profile_v107.png",
+      "bytes": 21351,
+      "sha256": "d3931b385c0d760c59761810bb1707847fc267b4c9c8b50642ac053ffafa3aa0"
+    },
+    {
+      "path": "docs/screenshots/07_ch20_final_profile_v108.png",
+      "bytes": 21461,
+      "sha256": "ceb0dfdc4bcbd5f0979334c969fe54ab180102f1e9dba0035f29c6b7e5fcd51d"
+    },
+    {
+      "path": "docs/screenshots/08_console_v106_codex.png",
+      "bytes": 43835,
+      "sha256": "0f9521a2de36ad2a5e1ddaad739202d3ac9de30eb8d256e750c64f86b51120d4"
+    },
+    {
+      "path": "docs/screenshots/08_console_v107_codex.png",
+      "bytes": 44927,
+      "sha256": "0e94c540032a52aab50a6e52b0c0bd320a3c2579e14ee584c762030d9d21767b"
+    },
+    {
+      "path": "docs/screenshots/08_console_v108_codex.png",
+      "bytes": 46376,
+      "sha256": "56944b67fa02d63eb60dd80ea956d285d316879602f01237423509b9a9066f20"
+    },
+    {
+      "path": "manifest-v100.json",
+      "bytes": 5038,
+      "sha256": "75246090a738b6df023d0c6e36269d2d47d4c562b099fffe4e7458a46670b382"
+    },
+    {
+      "path": "manifest-v101.json",
+      "bytes": 5451,
+      "sha256": "b7e6463b75db03787768d4356e7f964cd64c6a12aaaf8bf43a49f441b5e0c01f"
+    },
+    {
+      "path": "manifest-v102.json",
+      "bytes": 6252,
+      "sha256": "fe78cb337b5185b342dcb5f0564669739043f62473b71f729c40b287868670c3"
+    },
+    {
+      "path": "manifest-v103.json",
+      "bytes": 25984,
+      "sha256": "1841d3701cff6bdcd823f086990287e5f6ac76668610b44647d1ad65f36e1c94"
+    },
+    {
+      "path": "manifest-v104.json",
+      "bytes": 30814,
+      "sha256": "8a6957b21c71103ab921019ad1eac443013c9a06eadd5e633adbacae0df1378c"
+    },
+    {
+      "path": "manifest-v105.json",
+      "bytes": 34903,
+      "sha256": "6be957ce564f546a4e20fd857a250c4ca3a2ef4391546616ca1a69bdb44a4332"
+    },
+    {
+      "path": "manifest-v106.json",
+      "bytes": 35454,
+      "sha256": "7b14e093496c43ecbf143d08849f549ac162ea4e2d417c38a6c1d172d8a7d700"
+    },
+    {
+      "path": "manifest-v107.json",
+      "bytes": 40113,
+      "sha256": "efefb70efca37cdd616ffcb980b44c4eaf67911954849bd892490a21291b7b57"
+    },
+    {
+      "path": "manifest-v93.json",
+      "bytes": 1791,
+      "sha256": "9efe561c3c51a5cd98e8ffaf0717b0c6656734ec7d2f3f62735b8084e7bc4b12"
+    },
+    {
+      "path": "manifest-v94.json",
+      "bytes": 2068,
+      "sha256": "6d10181117e0e6e14ce2bc4b880c3fc138d4a804808a90526bf5cf9e16d1d5de"
+    },
+    {
+      "path": "manifest-v95.json",
+      "bytes": 2667,
+      "sha256": "77ee23d28a24d50853e6d3b22aa234cc615a75c5e4c456ff519fe230a75a8019"
+    },
+    {
+      "path": "manifest-v96.json",
+      "bytes": 3264,
+      "sha256": "f044260a5f5ceb3136f7fffbff5c63dc8e356d1854dd6273298ef648db97bd45"
+    },
+    {
+      "path": "manifest-v97.json",
+      "bytes": 3797,
+      "sha256": "0eea57e1ec8206c76734c4b56b4c082e81c6d4d6298c266fa7ff85a6ada9c502"
+    },
+    {
+      "path": "manifest-v98.json",
+      "bytes": 1622,
+      "sha256": "f27f3e103b7505b5ad512bace01ab2ec071ae6c601091c7b71f1b530c2f97205"
+    },
+    {
+      "path": "manifest-v99.json",
+      "bytes": 1969,
+      "sha256": "8fccd93e347c9fe6e2da06e9b634f88d23a8e09ce49666bdadc189b3a6766525"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v100.mjs",
+      "bytes": 9167,
+      "sha256": "1fba833ba382f3c4211d6c70f15bcdded06d27936ce4fc25fa51efbc81412fb4"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v101.mjs",
+      "bytes": 9293,
+      "sha256": "89c7026768169db1ca8d150f75c0819283b94a8e5994888cf2a78c3f4050bfc1"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v102.mjs",
+      "bytes": 9657,
+      "sha256": "65a2ec51657446769ba2db9f19aee4a93744f4130bdd6876726714371defd52d"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v103.mjs",
+      "bytes": 9980,
+      "sha256": "f7bb3d63c77e37439e2b36e2a7f455b3778e80ebca2f525438974ad3f2b79979"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v104.mjs",
+      "bytes": 10304,
+      "sha256": "4a50d4d1a54bab75b2abef2b9d2b4973ee69c38bbd88bf0ce9a3efc3875e8c7e"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v105.mjs",
+      "bytes": 10567,
+      "sha256": "15a4b4340081ecd0fc6202c38ebbd444afe30718ccaaef88c0a36370578c9cb0"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v106.mjs",
+      "bytes": 10735,
+      "sha256": "2e393ea7630ea9719e241ac3280b6c5b9d717d5261edc75588cd6599a53cb6f1"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v107.mjs",
+      "bytes": 10963,
+      "sha256": "e37e41784d700e0ddc7f07afb8f54d89cf14068e4b7a787ba468f4d7972aaff4"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v108.mjs",
+      "bytes": 11138,
+      "sha256": "ad6dffaf0022feb2b5239ca0670cf121fb570a06025d2a913718472202fa1114"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v92.mjs",
+      "bytes": 6171,
+      "sha256": "b564b0de5e6804902ca151bb5322b24cbbd034cfe05892fe3dd2c0a849d4e8c0"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v93.mjs",
+      "bytes": 8264,
+      "sha256": "21170f14a5dc8970b178f20cd732118f4e7b4f4cd579e4fa3d30f5853c4ecb41"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v94.mjs",
+      "bytes": 9809,
+      "sha256": "7beee30e81be14821151a1bb3ef010510a3f746b87e07cb9f05ba182d5a41ea9"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v95.mjs",
+      "bytes": 11350,
+      "sha256": "0260842984f9d5274dc10489cc26d34f71885ae8f26a63959da9d560062c4380"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v96.mjs",
+      "bytes": 10087,
+      "sha256": "14f6fda7dc9c49cdc573eeab85ace8f5cea14d8ef7d29398f85b3cff607e7d05"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v97.mjs",
+      "bytes": 11256,
+      "sha256": "b69a18ff142a9073b00e46696da898918a78fbc51e5022e12992ba1435094336"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v98.mjs",
+      "bytes": 12583,
+      "sha256": "e055d79f9fdd1173d1f62ce0c4c2426c1fe1436a416f9fd3456014a4297f41fe"
+    },
+    {
+      "path": "scripts/install-alien-resurrection-v99.mjs",
+      "bytes": 14198,
+      "sha256": "a788e39eb80fe28090b59177a40f09833234ac404e8eae8143bd5fea212fd923"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v100.mjs",
+      "bytes": 1420,
+      "sha256": "cb7f914bb3bf92bd509294a3beb3210ce72c7dec13f5a3aa338be24531eb5742"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v101.mjs",
+      "bytes": 1418,
+      "sha256": "0be6be1a64760cf960e22044f81d453c39f8a12a5ff706554d98996d96e2ab5d"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v102.mjs",
+      "bytes": 1418,
+      "sha256": "b0fa550f8a7ef6decaacca673d84062da0ae61312c2748303910bf5a8b86f668"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v103.mjs",
+      "bytes": 1418,
+      "sha256": "1a8d20d808c0435042f20a1198f240392240b17f0fd536b8192bf7023565de04"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v104.mjs",
+      "bytes": 1418,
+      "sha256": "191e5661b897a325bb543abb8262830e333aae2ee5d31d0cb1576049ff5ebb41"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v105.mjs",
+      "bytes": 1418,
+      "sha256": "0791e17aa8f3e0fcc0ea322fb85c179a30f7f4f587a66f487a5daf896e94b63e"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v106.mjs",
+      "bytes": 1418,
+      "sha256": "5749c0f634578dad0f6788b82df172e84fa42090a1ac19cf5852b4db7fc4d6cc"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v107.mjs",
+      "bytes": 1418,
+      "sha256": "7019a9d7d2b15cbaafbbdfc579f4c4637be5729b5f759c42791139ab4e6628a6"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v108.mjs",
+      "bytes": 1418,
+      "sha256": "7f680fe008dadc6b561f074a722296975cbc7ee2c006e098b8d4508acdc58ee2"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v92.mjs",
+      "bytes": 1712,
+      "sha256": "2e42efba8f814fcf025eb24028f2deef204d4991921ec1009f74b8b4a6d88f21"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v93.mjs",
+      "bytes": 1566,
+      "sha256": "e53b790d14dc3880e7beee31fd5331cc8359f2b9bbbceb8b3c18240ed3ab3911"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v94.mjs",
+      "bytes": 1441,
+      "sha256": "d23cfd986d484e4bbe1f7cd99888e76d042b4630017b87b5b5e048c305d13b1f"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v95.mjs",
+      "bytes": 1441,
+      "sha256": "d8b0cce23b7436ae95c3098aef55a60c8759900e26b3db90ed8e9c7e3ec597c5"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v96.mjs",
+      "bytes": 1419,
+      "sha256": "8830d69f0e7bd993fcb3adb1c1313a971808377c3aa90e04688959fd551efee2"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v97.mjs",
+      "bytes": 1419,
+      "sha256": "4f143e6393bcce57143663d86f8129d43e98a1f11b4e5e2d597a21bb7e519797"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v98.mjs",
+      "bytes": 1419,
+      "sha256": "07e03f1d673513df16c59fde3de18f0b3bf0c17d80b21bdbd975990726d256f9"
+    },
+    {
+      "path": "scripts/revert-alien-resurrection-v99.mjs",
+      "bytes": 1419,
+      "sha256": "20d356d0cf053f05bde681cad0fd37d789bb881372c96fb752eb479e0cf902ec"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v100.mjs",
+      "bytes": 21590,
+      "sha256": "389f33956fb62becdddcd3e9464932b82f91210dc2f47c57ada17b0361cb6109"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v101.mjs",
+      "bytes": 14321,
+      "sha256": "d91752dc03e3cc4a9696ea5993152608680207a4a50d4b3e3e4808691a808bb6"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v102.mjs",
+      "bytes": 18706,
+      "sha256": "258558e19fd026539d6877659aad46b9d638ca049c409e0baad1dfd9271d25aa"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v103.mjs",
+      "bytes": 14970,
+      "sha256": "b613047a3f5e2fc2ef22e703255fd7066ec7694b9ac0e049baac9159469ef218"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v104.mjs",
+      "bytes": 17167,
+      "sha256": "af053e981d909c3ccf38f041cd683f973412b378e7dcd8a160d5a2a9564e2424"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v105.mjs",
+      "bytes": 18336,
+      "sha256": "13d873d4725aba76e382a1e604ed9166785002af919c2ed782dcd678de6850cc"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v106.mjs",
+      "bytes": 23857,
+      "sha256": "d27b83110fd29ff410debdb620385a007331f51e877319f28cb8154a1a47193c"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v107.mjs",
+      "bytes": 22309,
+      "sha256": "aff4ad142a7d375f29cb714efe4e54d46782de7c880e9f2f5c160a1d946225a3"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v108.mjs",
+      "bytes": 22204,
+      "sha256": "7fe156adc1361d0c0b3a7dd8c008f0ac9e0a198f3331e836dbf4acf8c4455e20"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v92.mjs",
+      "bytes": 11334,
+      "sha256": "64db49bc0ff044aface0ef6c37aaea7fb0cbfa4b359aba524dc81aa553003d4b"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v93.mjs",
+      "bytes": 21445,
+      "sha256": "1eb06ed49c6dc822ddddf77091666e45c43e65f70d8dfe792b076bf434bda3bd"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v94.mjs",
+      "bytes": 19291,
+      "sha256": "f0af82098a2d47d5446fc4e9ef01ae257eeb8788ed8baa9317d378807b596106"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v95.mjs",
+      "bytes": 20106,
+      "sha256": "1f16e6112e9a4e865749ecf0cd2742c6489de36a35876a81d64665110f1a859a"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v96.mjs",
+      "bytes": 23420,
+      "sha256": "f24c7ee8c62403708e51302c243c9c7395f5e2972ad4a26ba11ef7bc37baac0f"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v97.mjs",
+      "bytes": 24606,
+      "sha256": "af7c588c70b0c29e44136cb1eecc98229c1d815843af6cc0c42214430e785511"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v98.mjs",
+      "bytes": 18504,
+      "sha256": "a4f026de4fa904a99da8531d9379047c6ec6234fd3f2e24635cad4545b338d81"
+    },
+    {
+      "path": "scripts/verify-alien-resurrection-v99.mjs",
+      "bytes": 26879,
+      "sha256": "7b18ef361d2dbe214463e9b0e74e722fc7103fbfbcd6557b8729f009195d0976"
+    },
+    {
+      "path": "scripts/verify-installer-v100.mjs",
+      "bytes": 5945,
+      "sha256": "1baffede75f5939b8446fe83ef4c140c8e855ff7ae063a815bf2553344414b08"
+    },
+    {
+      "path": "scripts/verify-installer-v101.mjs",
+      "bytes": 5607,
+      "sha256": "f8350a12c79226f954587bd48d641ca0a99c028278631cd53d75820736d0ab7a"
+    },
+    {
+      "path": "scripts/verify-installer-v102.mjs",
+      "bytes": 5663,
+      "sha256": "c32383cee558f604f4bc09dd93112297f35c2c3904d5f9073b85e898f4a28da0"
+    },
+    {
+      "path": "scripts/verify-installer-v103.mjs",
+      "bytes": 5666,
+      "sha256": "bbdb738289256d4dbb9dabff798edf53d65fd0c351621dcc292d045db8035ff9"
+    },
+    {
+      "path": "scripts/verify-installer-v104.mjs",
+      "bytes": 5829,
+      "sha256": "4ea4c1ea54053c94e0d3effcbd5d38959716214029c96d7e8b5a5ffcc007c455"
+    },
+    {
+      "path": "scripts/verify-installer-v105.mjs",
+      "bytes": 6091,
+      "sha256": "f4afb0b0ba354947cd1fd82bc03ff999d2533f0ec2ba274e27d032385569e27e"
+    },
+    {
+      "path": "scripts/verify-installer-v106.mjs",
+      "bytes": 6332,
+      "sha256": "06d11e1ee263bfd91550e105ff44c259a306fbcf5f239e5621e58af41d25ad41"
+    },
+    {
+      "path": "scripts/verify-installer-v107.mjs",
+      "bytes": 6600,
+      "sha256": "daae8a9e3063343490b956b84fa18578eb9b12e833611ebff1b8cb07b3f77c3c"
+    },
+    {
+      "path": "scripts/verify-installer-v108.mjs",
+      "bytes": 6834,
+      "sha256": "7ce79934096652e72eedbd9e2a50f3daa5cf9c27753e87a7f590717c9f2235b7"
+    },
+    {
+      "path": "scripts/verify-installer-v92.mjs",
+      "bytes": 4041,
+      "sha256": "7859b8bfc492efa2af64418213130cf1f60383cea130b128d0c090ef7cb0fe25"
+    },
+    {
+      "path": "scripts/verify-installer-v93.mjs",
+      "bytes": 5246,
+      "sha256": "85941ff0c63b0499cb07049ace7a9d754e5f9fad5acbf31dc91b8931a93a56b3"
+    },
+    {
+      "path": "scripts/verify-installer-v94.mjs",
+      "bytes": 6745,
+      "sha256": "0165b3796e8c85aca159aa1198694388cfd85ff69e6f67a025ae567f22a4f656"
+    },
+    {
+      "path": "scripts/verify-installer-v95.mjs",
+      "bytes": 6028,
+      "sha256": "eb3bf8cd5314d97731d25a2dc00a4cd69cd30860df7e998ce9384880eff030d7"
+    },
+    {
+      "path": "scripts/verify-installer-v96.mjs",
+      "bytes": 5714,
+      "sha256": "4a594c3f05c6749431dbf4e40e1938f8cf07eb2a0018e44d8b9d2bbf294d5567"
+    },
+    {
+      "path": "scripts/verify-installer-v97.mjs",
+      "bytes": 5754,
+      "sha256": "f73c38d3ccb402c033a0023abafcb1ff5b119613485903276694836118cef060"
+    },
+    {
+      "path": "scripts/verify-installer-v98.mjs",
+      "bytes": 5844,
+      "sha256": "8c6bc2a46df2ed210f7285f3774c63d39f721ec7e85e372aa899f7b0e0d16052"
+    },
+    {
+      "path": "scripts/verify-installer-v99.mjs",
+      "bytes": 5945,
+      "sha256": "2496a12e18b5902a19f96d9ce1e51bdc54933dac2ecdfa2d3d1cce60ef35565d"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v100.js",
+      "bytes": 1407,
+      "sha256": "e71f6dd01199ec7546278fd2e00aab97a95dca58bd04df8b094100fb9fc04323"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v101.js",
+      "bytes": 1261,
+      "sha256": "6c30a6b6557891539a8aef669c6c66a8a92cf46318fc6738698fee25410ed471"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v102.js",
+      "bytes": 3041,
+      "sha256": "5c80de2030a8a25e5e1949f6320d845d4c1d0166a5b57a972c6a454fec906638"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v103.js",
+      "bytes": 6894,
+      "sha256": "d35e7ddb493245e9ae82067171bc2c126aeda426f91b4aecfea64aa059971a50"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v104.js",
+      "bytes": 5383,
+      "sha256": "44300483468b63a804082251e18b590cb006d6999b25da25918bf11058511473"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v105.js",
+      "bytes": 8089,
+      "sha256": "693eaf7f79dd0e8def83809a14c3bac78f79aac3e6d364c4926d00a85201a1f4"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v106.js",
+      "bytes": 7091,
+      "sha256": "02175d5a3c4e1a1f05a025d72939adf71e073741712799ced3c550943c7e6825"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v107.js",
+      "bytes": 6794,
+      "sha256": "6fb2617487b1f2a1b406e964675dff851fb99796f13ea0e750841cb98ab7e0e5"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v108.js",
+      "bytes": 6027,
+      "sha256": "893a3f13cd27e2925cffc1bb2a321b06b4d94c0371227c920076ae48322ed57e"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v92.js",
+      "bytes": 9541,
+      "sha256": "96237b53c5e8fea4f175a2f9fcf7b1e919cd2a3436653a7e14b99602c6dad0bb"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v93.js",
+      "bytes": 16721,
+      "sha256": "38a1f6d30bd915727c3601b7ee8fca2874780d6e3046f9a94ee3d7bd4cbb4ee2"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v94.js",
+      "bytes": 6562,
+      "sha256": "602c6a240ad6f6cb2a96cf201f61ffc1bff58e72ab236bc32de0f0bfe82bfc6d"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v95.js",
+      "bytes": 4503,
+      "sha256": "069e5ee63062e3bae0114c95073082b09ff97d3b5e4be0d9f8f68aa4c76f8d66"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v96.js",
+      "bytes": 3467,
+      "sha256": "8763834fc5f9f085538817bb975810fb2b4cffb4ee36a9d709e4c32bc6aacf70"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v97.js",
+      "bytes": 2287,
+      "sha256": "41ff96dbfe97103dd0d9c3c59fe5242eac628efbd58eb159b3e286513aa79380"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v98.js",
+      "bytes": 1673,
+      "sha256": "5a947255d6387370fd8f7480c4016ddb5a33af84c6cf6256e2a2b9d2f30f41e8"
+    },
+    {
+      "path": "src/mire-alien-resurrection-level-v99.js",
+      "bytes": 1570,
+      "sha256": "4bdc20497896d7c09cc4ee2af14325e81ffd2be02577c05828bd6552e49339a1"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v100.js",
+      "bytes": 38013,
+      "sha256": "ff25c225499ec93f269f14a7be56e1c7f02afd04bc90926bcad89031cc0869a8"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v101.js",
+      "bytes": 18140,
+      "sha256": "f52a5bcd1380f997286edd1d079be4cdbe958b4b4c4ba7d67b37c0c5b70ecc98"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v102.js",
+      "bytes": 22890,
+      "sha256": "c87d292a79d53fd32d25631b32a226383f2908a702e87d68b3a2816300eaeb13"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v103.js",
+      "bytes": 15224,
+      "sha256": "a8e79b0d927d4bcbcf61dd6e0ce6470e04345fd872350dfbb9f97e53420aac3e"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v104.js",
+      "bytes": 17262,
+      "sha256": "9dd1aa5aa536c85c7c1be3526fa3d044e2cf9fb686ac84e35edd75d1a779abe8"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v105.js",
+      "bytes": 17777,
+      "sha256": "0110004556735f0cde1ef75ed9cb81734d8831aa310f309afa7586ef2317b2e3"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v106.js",
+      "bytes": 23047,
+      "sha256": "09267ab2545044f2db34a54290875886115bf3260d280da98c4982c6808738f7"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v107.js",
+      "bytes": 20666,
+      "sha256": "a030e11cece6cca170ffc8b8bfd4b0f12bb6cb214c56345a304379eb57027cd3"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v108.js",
+      "bytes": 20292,
+      "sha256": "a3d8a22367785fb5bd42495dd6b300b9df4ca9d9a22f43f62723f2cd5c1b64a0"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v92.js",
+      "bytes": 41802,
+      "sha256": "cd3f5becd9715df3440a3825f8ce0aa44362956b3176f70c3eee916795d8215b"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v93.js",
+      "bytes": 45597,
+      "sha256": "34fcb7474cb5f8b5de5682766ff5c0473dfa6d94617e237acb9199b6f18111b2"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v94.js",
+      "bytes": 32942,
+      "sha256": "918a84af3380f6512f41ae9f720e721543b9848edaec44695852281122c69ce5"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v95.js",
+      "bytes": 26021,
+      "sha256": "0814adf697b82fc7050fdf1be98daa27386cc01e4376bd477e51ad71bc81fc22"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v96.js",
+      "bytes": 28851,
+      "sha256": "7d22b59dfb1a4dd19a77504771797c2a2fbaf283f64c56f430446bba483ac369"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v97.js",
+      "bytes": 22653,
+      "sha256": "875ce97734655dfa43e65c8f8163a5bee5f327f2ec28e20525ffb2aacc7c2038"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v98.js",
+      "bytes": 18822,
+      "sha256": "1d44b0c24d28798efbd60239ea17faa27d24f5962d0603b4bcba80638046c84e"
+    },
+    {
+      "path": "src/mire-alien-resurrection-runtime-v99.js",
+      "bytes": 25867,
+      "sha256": "6dcbf13dd82a5673a5aeba1a75d5f436f3ccc2f70dc1e81e41eb826c880d478a"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v100.js",
+      "bytes": 13417,
+      "sha256": "08aeb30a3227a4c254f1fc01dbbe6b67c555ac3005091e78361047a132ff7189"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v101.js",
+      "bytes": 7900,
+      "sha256": "bc25a8c0a191a954da41f6a6a5deedd216ffcff7c45c944a343a18e0c509e7de"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v102.js",
+      "bytes": 12510,
+      "sha256": "685e6517ef8db3f596d04690efa12d364939c0c7330e1835469eb03a2453312e"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v103.js",
+      "bytes": 5247,
+      "sha256": "3aef9ef0cfacf17fedb4cdef45942a85815d8e563111cd9950bf25fafd10ba8f"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v104.js",
+      "bytes": 5640,
+      "sha256": "6e5b47bf6110e8900b393816e65dfd2e5cd1238df5cd83fa73023c342508ecb5"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v105.js",
+      "bytes": 5507,
+      "sha256": "94de5ba8eb97a0abcae098669ebfd4d1366cc2604544c915779763655d66874d"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v106.js",
+      "bytes": 5759,
+      "sha256": "bf754691a371e7484b1f7a695b518e188d712d2f1d547b7c3fb4d6b8d1ff7ca8"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v107.js",
+      "bytes": 6138,
+      "sha256": "24dd0f7e97c9cac20abe8551d3eaa5ad9de0e360e25624a7d0bf783c26b2b817"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v108.js",
+      "bytes": 6569,
+      "sha256": "33a4cdfbe8493fc86591effc5094bc0782e5af83f24d88700f9626be521cb062"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v92.js",
+      "bytes": 19446,
+      "sha256": "7067d6fff45d9674bfc754ca9dff8dc540543287a0880bb9807498968b25e4fe"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v93.js",
+      "bytes": 10536,
+      "sha256": "9d80d856d288da8ca96b6228bd355a018415f3ac7552e1004aedd37376a950a9"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v94.js",
+      "bytes": 12617,
+      "sha256": "9969dcac282ab1d7460894fd6d357c2b1cc87669cb1cec865e580cf953ec81ef"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v95.js",
+      "bytes": 14183,
+      "sha256": "d9a2fcc750a963994eae32e5f10fab8c6143d68cd22d0512443cf14fe19d837f"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v96.js",
+      "bytes": 17617,
+      "sha256": "333d10469de541a884bd4602ff22afe6efc1ef486cc6b3fea3240e38a8d7a705"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v97.js",
+      "bytes": 20716,
+      "sha256": "9447605f19dae221106cbd0df8b0a4ea44549ee83d8432f573f0a1da2828b9a4"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v98.js",
+      "bytes": 9885,
+      "sha256": "b4e2b5aac5d36b79d0d512e9a323cafc70da3e049b5ba876966ad73be30aa6e7"
+    },
+    {
+      "path": "src/mire-alien-resurrection-v99.js",
+      "bytes": 13293,
+      "sha256": "1e1b420af695337b1938adfc3afdaea0522ed9317da5b827b7b87cf3e75cccd7"
+    },
+    {
+      "path": "visual/build-v108-report.py",
+      "bytes": 3191,
+      "sha256": "61cac4dca576884989bad6a69caea8b9c0c68136bbb280405ec58eb616ffcfa2"
+    },
+    {
+      "path": "visual/export-v104-scenes.mjs",
+      "bytes": 1543,
+      "sha256": "cb1bb88a0b33d2f5f79521e1b0e7b7809ee2cbaaae3c457ece82b3a05fdb1f3b"
+    },
+    {
+      "path": "visual/export-v105-scenes.mjs",
+      "bytes": 1861,
+      "sha256": "272b02aa66b162100a79386461df6e938b8e231dfce2979f0201ff5e3e9277b4"
+    },
+    {
+      "path": "visual/export-v106-scenes.mjs",
+      "bytes": 2169,
+      "sha256": "7bf3585c9e957b9b5e796171e0db1a63b5a0f12ff23c917a621ef335e9bda619"
+    },
+    {
+      "path": "visual/export-v107-scenes.mjs",
+      "bytes": 2504,
+      "sha256": "2454d70603d3025311d029e2876b006975c5035e6ef2826df919a9802dccdd8b"
+    },
+    {
+      "path": "visual/export-v108-scenes.mjs",
+      "bytes": 1259,
+      "sha256": "a9640b345305a811165ac854479f5cf0e8d187ef2bc94009404f397d19c4ba8e"
+    },
+    {
+      "path": "visual/render-v104-screens.py",
+      "bytes": 10363,
+      "sha256": "2272a4be209e8debb8a3d4027cf1350381444da11eb2c06988e2b9f57578f880"
+    },
+    {
+      "path": "visual/render-v105-screens.py",
+      "bytes": 12011,
+      "sha256": "74bca2feb67793687533ae007ec8b8170518d495702dc77760d7e3829e6bbcdb"
+    },
+    {
+      "path": "visual/render-v106-screens.py",
+      "bytes": 11136,
+      "sha256": "e51e7327c631b71e574bf1cdf8620334d73df11c5e5dc728f258a93446379fce"
+    },
+    {
+      "path": "visual/render-v107-screens.py",
+      "bytes": 11242,
+      "sha256": "a409d7d8d75bb0a836c20e01412e64e2c176fe18eb416eb0c20a72f501583b93"
+    },
+    {
+      "path": "visual/render-v108-screens.py",
+      "bytes": 11667,
+      "sha256": "3f86f89e3400731b39f2ca268024bc9ecc1c6d91f20031e1e00ce0d61a56480b"
+    },
+    {
+      "path": "visual/v103-harness.html",
+      "bytes": 2649,
+      "sha256": "baf20a26189ed45dd0d9c8212ecc936e16154b076eab757e0a50f546e6c88dd6"
+    },
+    {
+      "path": "visual/v103-harness.js",
+      "bytes": 8735,
+      "sha256": "0369890b201cda22efa1278d54735ab5fa8dcd32a074f57dab628d1c5b4a75f5"
+    },
+    {
+      "path": "visual/v103-scenes.json",
+      "bytes": 33751,
+      "sha256": "d124f48809c54bcbcb32881d574811b50e01722be28748cab2a4e95a30db6f57"
+    },
+    {
+      "path": "visual/v104-harness.html",
+      "bytes": 2632,
+      "sha256": "f1972aa1b63bd73079c6e5308dcda9777055bb62f16b06c862e29544af3d28b7"
+    },
+    {
+      "path": "visual/v104-harness.js",
+      "bytes": 9019,
+      "sha256": "5a078a5e3657234ace7d176e6f19dfa10ca03a9ac9948aaf79bd46e934d68e04"
+    },
+    {
+      "path": "visual/v104-scenes.json",
+      "bytes": 82813,
+      "sha256": "e71ab9d7d71b2ce860da451777dd0832a6b2299a86391ee3ae4a3f4286e2bff4"
+    },
+    {
+      "path": "visual/v105-scenes.json",
+      "bytes": 168159,
+      "sha256": "d25f1231af7ec2fc1124a858f01453ff8c591d6724bdb1f95f192b8f5edb7311"
+    },
+    {
+      "path": "visual/v106-harness.html",
+      "bytes": 2389,
+      "sha256": "090331b86291f6bc3802e46f178f28c0d4f84ad9eeeadc3ed15937e64e4cd8b2"
+    },
+    {
+      "path": "visual/v106-harness.js",
+      "bytes": 10400,
+      "sha256": "7b3df03d6950875eb0b4f1b0ed81370203db19cf0a77e8b0563af2b4faf43087"
+    },
+    {
+      "path": "visual/v106-scenes.json",
+      "bytes": 290548,
+      "sha256": "c05a48ed657f22c215f302b2fa78ab0c3d890246c39e18d7d7ec120c67d1ea2d"
+    },
+    {
+      "path": "visual/v107-scenes.json",
+      "bytes": 451992,
+      "sha256": "b8d50acd75f8b98314117f7c58478957b254be512fd07d07de7244aee0ffc071"
+    },
+    {
+      "path": "visual/v108-scenes.json",
+      "bytes": 233272,
+      "sha256": "b56d2019249afacd97bfab21be50acb09d87ae0ea58b2076e09f5205c0e84826"
+    }
+  ]
+}

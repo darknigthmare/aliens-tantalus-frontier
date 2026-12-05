@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "fixture": "/tmp/alien3-v92-install-0fpYYV",
+  "cumulativeInstall": true,
+  "versions": [
+    "V88",
+    "V89",
+    "V90",
+    "V91",
+    "V92"
+  ],
+  "runtimeQa": {
+    "routes": 4,
+    "nodes": 48,
+    "edges": 75,
+    "shutters": 3,
+    "steamValves": 3,
+    "prisonerCommands": 3,
+    "evidenceV92": "12/12",
+    "codexV92": "12/12",
+    "gradeV92": "S+++",
+    "masterArchivePerfect": true,
+    "shuttersUsed": 2,
+    "shuttersBreached": 1,
+    "steamPurges": 1,
+    "prisonerOrders": 3
+  },
+  "fullUninstallBitPerfect": true,
+  "restoredFiles": [
+    "src/special-operations-v67.js",
+    "src/mission-levels-v52.js",
+    "src/game-v52-level-runtime.js",
+    "src/game-production-runtime.js",
+    "src/app.js"
+  ]
+}

@@ -934,13 +934,34 @@ export function reviewedAvpReliefReconciliationDigest20261130(path, endpoint) {
 }
 // END AVP RELIEF RECONCILIATION RECEIPT 20261130
 
+// Main's reviewed CodeGraph documentation append, after the exact passe 12 guide.
+export const MAIN_SHARED_SKILL_GUIDANCE_SUCCESSORS_20261130 = Object.freeze({
+  'AGENTS.md': Object.freeze({
+    previousSha256: '6bbb220edf16c0225f2c2cb1efd8ff476a128b3224c462b2045f1ef37598070b',
+    currentSha256: 'ecbab22bdd818227e367016e6ca9747907583247bff0d462835934c7c230cbf2'
+  })
+});
+export function reviewedMainSharedSkillGuidance20261130(path, endpoint) {
+  return advanceReceipt(path, endpoint, MAIN_SHARED_SKILL_GUIDANCE_SUCCESSORS_20261130,
+    'Broken passe12-to-shared-skill-guidance source chain: ');
+}
+
+// Union of the two links published after passe 12 (2026-12-05 merge of main
+// 9ea42ab0 into the Tantalus line): our AVP relief build filter and main's
+// shared skill guidance. Their paths are disjoint, so each digest crosses at
+// most one of them; neither historical block above is modified.
+export function reviewedAfterTantalusPasse12_20261205(path, endpoint) {
+  return reviewedMainSharedSkillGuidance20261130(path,
+    reviewedAvpReliefReconciliationDigest20261130(path, endpoint));
+}
+
 // Final link of every chain that resolves through this terminal, whichever
 // branch published the endpoint: an unlisted path keeps its endpoint, a listed
 // path must arrive with its exact ba7d8a4d bytes.
 export function reviewedTantalusPasse12Digest20261128(path, endpoint) {
   const published = advanceReceipt(path, endpoint, TANTALUS_PASSE12_SUCCESSORS_20261128,
     'Broken published-head-to-Tantalus-passe-12 source chain: ');
-  return reviewedAvpReliefReconciliationDigest20261130(path, published);
+  return reviewedAfterTantalusPasse12_20261205(path, published);
 }
 
 export function reviewedCovenantV017BibleDigest20261126(path, endpoint) {
@@ -1091,7 +1112,7 @@ export function avpHostRuntimeSources20261125(view) {
     if (relief && result[path] === relief.currentSha256) continue;
     const passe12 = TANTALUS_PASSE12_SUCCESSORS_20261128[path];
     if (passe12 && result[path] === passe12.currentSha256) {
-      result[path] = reviewedAvpReliefReconciliationDigest20261130(path, result[path]);
+      result[path] = reviewedAfterTantalusPasse12_20261205(path, result[path]);
       continue;
     }
     assert.ok(endpoints.has(result[path]), 'Incorrect AVP host runtime view predecessor: ' + path);
@@ -1106,7 +1127,13 @@ export function avpHostRuntimeSources20261125(view) {
   // exact ba7d8a4d bytes or the reviewed merged bytes, never a third digest.
   const hosts = new Set(hostPaths());
   for (const [path, receipt] of Object.entries(TANTALUS_PASSE12_SUCCESSORS_20261128)) {
-    if (hosts.has(path) || !Object.hasOwn(result, path) || result[path] === receipt.currentSha256) continue;
+    if (hosts.has(path) || !Object.hasOwn(result, path)) continue;
+    const guide = MAIN_SHARED_SKILL_GUIDANCE_SUCCESSORS_20261130[path];
+    if (guide && result[path] === guide.currentSha256) continue;
+    if (result[path] === receipt.currentSha256) {
+      result[path] = reviewedAfterTantalusPasse12_20261205(path, result[path]);
+      continue;
+    }
     result[path] = reviewedTantalusPasse12Digest20261128(path, result[path]);
   }
   return Object.freeze(result);
@@ -1292,11 +1319,14 @@ export function verifyAvpHostSources20261125(readSource = readRepository) {
     assert.equal(sha(readSource(path)), reviewedAvpReliefReconciliationDigest20261130(path, receipt.previousSha256),
       'Unreviewed AVP relief reconciliation bytes: ' + path);
   }
+  for (const path of Object.keys(AVP_RELIEF_RECONCILIATION_SUCCESSORS_20261130))
+    assert.ok(!Object.hasOwn(MAIN_SHARED_SKILL_GUIDANCE_SUCCESSORS_20261130, path), 'Post-passe-12 links must stay disjoint: ' + path);
   assert.ok(Object.isFrozen(TANTALUS_PASSE12_SUCCESSORS_20261128));
   for (const [path, receipt] of Object.entries(TANTALUS_PASSE12_SUCCESSORS_20261128)) {
     assert.ok(Object.isFrozen(receipt));
-    assert.equal(reviewedTantalusPasse12Digest20261128(path, receipt.previousSha256), receipt.currentSha256);
-    assert.equal(sha(readSource(path)), receipt.currentSha256, 'Unreviewed Tantalus passe 12 source bytes: ' + path);
+    const expected = reviewedAfterTantalusPasse12_20261205(path, receipt.currentSha256);
+    assert.equal(reviewedTantalusPasse12Digest20261128(path, receipt.previousSha256), expected);
+    assert.equal(sha(readSource(path)), expected, 'Unreviewed Tantalus passe 12 source bytes: ' + path);
   }
   return Object.freeze({ baselineCommit: AVP_HOST_BASELINE_20261125, successors: paths.length,
     joinedSuccessors: Object.keys(AVP_FIORINA_JOIN_SUCCESSORS_20261125).length,

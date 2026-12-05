@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "validation": {
+    "ok": true,
+    "failures": [],
+    "counts": {
+      "nodes": 72,
+      "edges": 119,
+      "routes": 4,
+      "zones": 6,
+      "hybridSectors": 9,
+      "depthLanes": 3,
+      "dedicatedCodex": 66,
+      "codexTerminals": 5,
+      "evidence": 20
+    }
+  },
+  "hybrid": {
+    "sectorsVisited": 9,
+    "transitions": 16,
+    "depthSeconds": 11.55,
+    "sideSeconds": 11.05,
+    "laneChanges": 3,
+    "laneEvades": 1,
+    "laneContacts": 1
+  },
+  "dedicatedCodex": {
+    "total": 66,
+    "unlocked": 66,
+    "viewed": 6,
+    "terminals": 5
+  },
+  "evidenceRecovered": 20,
+  "perfectArchive": {
+    "inheritedV96": true,
+    "sectorsComplete": true,
+    "lanesComplete": true,
+    "balanceComplete": true,
+    "codexComplete": true,
+    "runnerDepthComplete": true,
+    "perfect": true
+  },
+  "grade": "S++++++++",
+  "completionGrade": "S",
+  "resume": {
+    "restored": true,
+    "codex": 66,
+    "sectors": 9
+  }
+}

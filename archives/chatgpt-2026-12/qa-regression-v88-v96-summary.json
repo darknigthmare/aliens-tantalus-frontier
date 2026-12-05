@@ -1,0 +1,190 @@
+{
+  "ok": true,
+  "suiteCount": 31,
+  "passed": 31,
+  "failed": 0,
+  "coverage": {
+    "runtime": {
+      "from": "V88",
+      "to": "V96",
+      "count": 9
+    },
+    "physical": {
+      "from": "V91",
+      "to": "V96",
+      "count": 6
+    },
+    "installation": {
+      "from": "V89",
+      "to": "V96",
+      "count": 8
+    },
+    "productionClean": {
+      "from": "V93",
+      "to": "V96",
+      "count": 4
+    },
+    "productionRollback": {
+      "from": "V93",
+      "to": "V96",
+      "count": 4
+    }
+  },
+  "suites": [
+    {
+      "suite": "install-v89",
+      "ok": true,
+      "source": "install-v89.json"
+    },
+    {
+      "suite": "install-v90",
+      "ok": true,
+      "source": "install-v90.json"
+    },
+    {
+      "suite": "install-v91",
+      "ok": true,
+      "source": "install-v91.json"
+    },
+    {
+      "suite": "install-v92",
+      "ok": true,
+      "source": "install-v92.json"
+    },
+    {
+      "suite": "install-v93",
+      "ok": true,
+      "source": "install-v93.json"
+    },
+    {
+      "suite": "install-v94",
+      "ok": true,
+      "source": "install-v94.json"
+    },
+    {
+      "suite": "install-v95",
+      "ok": true,
+      "source": "install-v95.json"
+    },
+    {
+      "suite": "install-v96",
+      "ok": true,
+      "source": "install-v96.json"
+    },
+    {
+      "suite": "physical-v91",
+      "ok": true,
+      "source": "physical-v91.json"
+    },
+    {
+      "suite": "physical-v92",
+      "ok": true,
+      "source": "physical-v92.json"
+    },
+    {
+      "suite": "physical-v93",
+      "ok": true,
+      "source": "physical-v93.json"
+    },
+    {
+      "suite": "physical-v94",
+      "ok": true,
+      "source": "physical-v94.json"
+    },
+    {
+      "suite": "physical-v95",
+      "ok": true,
+      "source": "physical-v95.json"
+    },
+    {
+      "suite": "physical-v96",
+      "ok": true,
+      "source": "physical-v96.json"
+    },
+    {
+      "suite": "prod-clean-v93",
+      "ok": true,
+      "source": "prod-clean-v93.json"
+    },
+    {
+      "suite": "prod-clean-v94",
+      "ok": true,
+      "source": "prod-clean-v94.json"
+    },
+    {
+      "suite": "prod-clean-v95",
+      "ok": true,
+      "source": "prod-clean-v95.json"
+    },
+    {
+      "suite": "prod-clean-v96",
+      "ok": true,
+      "source": "prod-clean-v96.json"
+    },
+    {
+      "suite": "prod-rollback-v93",
+      "ok": true,
+      "source": "prod-rollback-v93.json"
+    },
+    {
+      "suite": "prod-rollback-v94",
+      "ok": true,
+      "source": "prod-rollback-v94.json"
+    },
+    {
+      "suite": "prod-rollback-v95",
+      "ok": true,
+      "source": "prod-rollback-v95.json"
+    },
+    {
+      "suite": "prod-rollback-v96",
+      "ok": true,
+      "source": "prod-rollback-v96.json"
+    },
+    {
+      "suite": "runtime-v88",
+      "ok": true,
+      "source": "runtime-v88.json"
+    },
+    {
+      "suite": "runtime-v89",
+      "ok": true,
+      "source": "runtime-v89.json"
+    },
+    {
+      "suite": "runtime-v90",
+      "ok": true,
+      "source": "runtime-v90.json"
+    },
+    {
+      "suite": "runtime-v91",
+      "ok": true,
+      "source": "runtime-v91.json"
+    },
+    {
+      "suite": "runtime-v92",
+      "ok": true,
+      "source": "runtime-v92.json"
+    },
+    {
+      "suite": "runtime-v93",
+      "ok": true,
+      "source": "runtime-v93.json"
+    },
+    {
+      "suite": "runtime-v94",
+      "ok": true,
+      "source": "runtime-v94.json"
+    },
+    {
+      "suite": "runtime-v95",
+      "ok": true,
+      "source": "runtime-v95.json"
+    },
+    {
+      "suite": "runtime-v96",
+      "ok": true,
+      "source": "runtime-v96.json"
+    }
+  ]
+}

@@ -1,0 +1,6029 @@
+{
+  "schema": 1,
+  "version": "110.0.0",
+  "generatedAt": "2026-09-25T18:27:33.514Z",
+  "validation": {
+    "ok": true,
+    "failures": [],
+    "counts": {
+      "layouts": 20,
+      "rooms": 60,
+      "audits": 20,
+      "auditPasses": 100,
+      "authoredPropInstances": 501
+    }
+  },
+  "sources": {
+    "film": {
+      "title": "Alien Resurrection (1997)",
+      "url": "film://alien-resurrection",
+      "role": "Primary visual/canonical sequence reference."
+    },
+    "asc": {
+      "title": "American Cinematographer - Malevolent Mutations: Alien Resurrection",
+      "url": "https://theasc.com/articles/alien-resurrection",
+      "role": "Production design, built-in lighting, gratings, ribs, cavernous sets."
+    },
+    "script": {
+      "title": "Alien Resurrection screenplay",
+      "url": "https://assets.scriptslug.com/live/pdf/scripts/alien-resurrection-1997.pdf",
+      "role": "Room functions, host chamber, conference hall, FATHER/45V, route beats."
+    },
+    "game": {
+      "title": "GameSpot - Alien Resurrection Update",
+      "url": "https://www.gamespot.com/articles/alien-resurrection-update/1100-2452148/",
+      "role": "Secondary source for production drawings/unfilmed ship areas only."
+    },
+    "infestation": {
+      "title": "GameSpot - Aliens: Infestation Review",
+      "url": "https://www.gamespot.com/reviews/aliens-infestation-review/1900-6346310/",
+      "role": "2D ship exploration/readability benchmark."
+    },
+    "avp": {
+      "title": "MobyGames - Alien vs. Predator (Arcade, 1994)",
+      "url": "https://www.mobygames.com/game/63136/alien-vs-predator/",
+      "role": "2.5D brawler staging reference only."
+    }
+  },
+  "sourceHierarchy": [
+    {
+      "rank": 1,
+      "id": "film",
+      "label": "Film Alien Resurrection",
+      "use": "Architecture visible, proportions, fonctions, matières, circulation montrée et setpieces."
+    },
+    {
+      "rank": 2,
+      "id": "production",
+      "label": "Scénario + production design + photographie de plateau",
+      "use": "Fonctions explicitement décrites, lumière intégrée, grilles, nervures, volumes hors champ immédiat."
+    },
+    {
+      "rank": 3,
+      "id": "official-game",
+      "label": "Jeu officiel Alien Resurrection / documents de production",
+      "use": "Seulement pour connecter ou détailler des zones non filmées, sans contredire le film."
+    },
+    {
+      "rank": 4,
+      "id": "genre",
+      "label": "Jeux 2D/2.5D du genre",
+      "use": "Lisibilité, staging combat, boucles, retours, raccourcis — jamais pour réinventer l’architecture canon."
+    },
+    {
+      "rank": 5,
+      "id": "project",
+      "label": "Invention Tantalus",
+      "use": "Dernier recours, signalée comme adaptation, fonctionnelle et cohérente avec les quatre rangs supérieurs."
+    }
+  ],
+  "filmBasis": {
+    "auriga": "Film/ASC : intérieurs caverneux, grilles métal, éclairages intégrés dans murs/plafonds, nervures répétées et sources lumineuses localisées.",
+    "dock": "Film : baie d’amarrage pensée comme un bassin de sous-marin ; grande échelle, passerelles, bras d’arrimage, vapeur et silhouette du Betty.",
+    "host": "Scénario/film : cryotubes roulés dans une chambre sombre, observation derrière vitre, mécanisme de plafond portant les œufs.",
+    "conference": "Scénario/film : grande salle de conférence/assemblée avec panier de basket, marquages de terrain improvisés, tables et chaises pliantes.",
+    "flooded": "Film : cuisines/galley submergées sous les cooling tanks puis accès au freight elevator ; repères fixes nécessaires sous l’eau.",
+    "chapel": "Film/scénario : chapelle avec ports physiques permettant à Call de se connecter manuellement à FATHER.",
+    "betty": "Film : intérieur du Betty plus vieux, étroit, bricolé, chaud, câbles/plaques rapportées et maintenance visible.",
+    "hive": "Film : ruche installée dans les niveaux bas/waste tank ; métal Auriga encore visible sous la résine, puis domination organique dans la chambre royale."
+  },
+  "codexRules": [
+    {
+      "id": "FA01",
+      "rule": "Le film prime sur toute recette procédurale ou générique.",
+      "why": "Évite qu’un thème de jeu écrase le décor réel.",
+      "check": "Chaque salle cite au moins une base de rang 1–3."
+    },
+    {
+      "id": "FA02",
+      "rule": "Aucun prop décoratif n’est placé par tirage aléatoire dans V110.",
+      "why": "Le placement doit raconter une fonction précise.",
+      "check": "Le fichier V110 ne contient ni random, ni seeded, ni hash de placement."
+    },
+    {
+      "id": "FA03",
+      "rule": "Chaque salle reçoit exactement une fonction primaire formulable en deux à cinq mots.",
+      "why": "Une pièce sans fonction devient du remplissage.",
+      "check": "Champ function non vide."
+    },
+    {
+      "id": "FA04",
+      "rule": "Tout cluster de props possède un purpose et un ancrage floor/wall/ceiling.",
+      "why": "Évite les objets flottants et les familles incohérentes.",
+      "check": "Chaque prop matérialisé conserve purpose + anchor."
+    },
+    {
+      "id": "FA05",
+      "rule": "Les trois segments d’un chapitre forment une chaîne spatiale causale.",
+      "why": "Le joueur doit comprendre où il va et pourquoi.",
+      "check": "Les seams x1/x0 sont continus."
+    },
+    {
+      "id": "FA06",
+      "rule": "Les portes correspondent à un sas, une cloison, un seuil ou un cadre architectural visible.",
+      "why": "Interdit les portes flottantes.",
+      "check": "Chaque porte tombe sur une couture de salles ou un point de fonction."
+    },
+    {
+      "id": "FA07",
+      "rule": "La verticalité n’existe que si la fonction de la salle la justifie.",
+      "why": "Évite plateformes/échelles posées pour faire jeu vidéo.",
+      "check": "Chaque chapitre avec ladder a une rationale authorée."
+    },
+    {
+      "id": "FA08",
+      "rule": "Le sol principal reste continu dans les laboratoires, coursives, conférence et Betty sauf événement scénaristique.",
+      "why": "Préserve la vraisemblance du vaisseau.",
+      "check": "Aucune chaîne de plateformes arbitraires."
+    },
+    {
+      "id": "FA09",
+      "rule": "Le dock privilégie l’échelle, les bras d’arrimage et passerelles de maintenance, pas un parcours de plateformes.",
+      "why": "Le dock est un bassin de sous-marin, pas un niveau Mario.",
+      "check": "Chemin au sol complet + passerelles secondaires."
+    },
+    {
+      "id": "FA10",
+      "rule": "La chambre des hôtes garde ses cryotubes lisibles et ordonnés.",
+      "why": "Le set doit raconter immédiatement l’élevage d’hôtes.",
+      "check": "Cryotubes + observation + mécanisme d’œufs présents."
+    },
+    {
+      "id": "FA11",
+      "rule": "Le mécanisme d’œufs est au plafond de la chambre des hôtes.",
+      "why": "Correspond à la mise en scène décrite.",
+      "check": "Cluster egg-carousel ancré ceiling."
+    },
+    {
+      "id": "FA12",
+      "rule": "La zone de confinement répète cellules, verre, drains et contrôle de conditionnement.",
+      "why": "La répétition est fonctionnelle, pas décorative.",
+      "check": "Cell bank + conditioning console + observation."
+    },
+    {
+      "id": "FA13",
+      "rule": "La brèche acide crée elle-même le passage vertical.",
+      "why": "L’événement scénaristique doit générer la route.",
+      "check": "Descente concentrée autour du trou fondu."
+    },
+    {
+      "id": "FA14",
+      "rule": "La baie des capsules est le seul grand puits vertical de l’évacuation.",
+      "why": "La verticalité suit la fonction de lancement.",
+      "check": "Ladders limitées à la baie des capsules."
+    },
+    {
+      "id": "FA15",
+      "rule": "La salle de conférence conserve panier, lignes improvisées, tables/chaises ; pas de machines de gym.",
+      "why": "Corrige une erreur de V109.",
+      "check": "Familles gym-machine/armory-heavy interdites."
+    },
+    {
+      "id": "FA16",
+      "rule": "Le Clone Lab est numéroté et répétitif de manière contrôlée.",
+      "why": "La répétition doit avoir une signification narrative.",
+      "check": "Clones 1–6 en série, Clone 7 isolé."
+    },
+    {
+      "id": "FA17",
+      "rule": "Les cuisines noyées conservent des repères culinaires et techniques avant immersion.",
+      "why": "La navigation sous l’eau nécessite mémoire spatiale.",
+      "check": "Hottes/rangements/portes/repères fixes."
+    },
+    {
+      "id": "FA18",
+      "rule": "Le monte-charge repose sur le puits de fret, pas sur un empilement de plateformes génériques.",
+      "why": "Le chapitre est vertical par fonction.",
+      "check": "Lift/shaft/landings dominants."
+    },
+    {
+      "id": "FA19",
+      "rule": "La chapelle FATHER reste une chapelle technique avec port manuel, pas une cathédrale de serveurs.",
+      "why": "Corrige une extrapolation V109.",
+      "check": "manual FATHER port + chapel fixtures ; server-wall interdit."
+    },
+    {
+      "id": "FA20",
+      "rule": "Level 1 utilise le terminal 45V et un corridor de service identifiable.",
+      "why": "Ancre spatialement Wren et Purvis.",
+      "check": "console 45V + accès Betty."
+    },
+    {
+      "id": "FA21",
+      "rule": "La ruche conserve d’abord du métal Auriga sous la résine, puis devient organique.",
+      "why": "La contamination a une progression lisible.",
+      "check": "Threshold mixte, cœur dominé par résine."
+    },
+    {
+      "id": "FA22",
+      "rule": "Les chapitres 16 et 17 réutilisent le même espace royal avant/après naissance.",
+      "why": "Crée mémoire spatiale et cohérence.",
+      "check": "continuity royal-waste-tank."
+    },
+    {
+      "id": "FA23",
+      "rule": "Le chapitre 18 réutilise Level 1 et le dock appris plus tôt, mais endommagés.",
+      "why": "La fuite doit revisiter un lieu, pas inventer un nouveau tunnel.",
+      "check": "continuity dock-escape + props damaged."
+    },
+    {
+      "id": "FA24",
+      "rule": "Le Betty est plus étroit, chaud et bricolé que l’Auriga.",
+      "why": "Contraste de production design.",
+      "check": "patch plates, exposed cables, warm worklights."
+    },
+    {
+      "id": "FA25",
+      "rule": "Le final garde un grand espace négatif autour du hublot et de la poignée.",
+      "why": "La mécanique doit être lisible instantanément.",
+      "check": "Pas de crates/covers/résine dense dans la baie."
+    },
+    {
+      "id": "FA26",
+      "rule": "Les obstacles de combat proviennent du mobilier réel de la salle.",
+      "why": "Évite les caisses génériques partout.",
+      "check": "Conference→tables, security→desk/barrier, dock→clamps/pallets."
+    },
+    {
+      "id": "FA27",
+      "rule": "Un cover n’est ajouté que si son objet existe dans le dressing de la salle.",
+      "why": "Collision et rendu doivent correspondre.",
+      "check": "Cover id renvoie à une famille fonctionnelle."
+    },
+    {
+      "id": "FA28",
+      "rule": "Une preuve MIRE apparaît dans un lieu où elle pourrait réellement être produite ou abandonnée.",
+      "why": "La collecte doit renforcer le monde.",
+      "check": "Placement par centre de salle fonctionnel."
+    },
+    {
+      "id": "FA29",
+      "rule": "Les props médicaux restent dans les zones médicales/clonage/hôtes.",
+      "why": "Évite les mélanges de familles.",
+      "check": "Blacklist par salle."
+    },
+    {
+      "id": "FA30",
+      "rule": "Les équipements dock/cargo restent dans dock/cargo et ne migrent pas dans FATHER ou la ruche royale.",
+      "why": "Préserve la spécialisation visuelle.",
+      "check": "Blacklist par salle."
+    },
+    {
+      "id": "FA31",
+      "rule": "Les lumières sont intégrées aux murs/plafonds/grilles de l’Auriga plutôt que posées comme lampes de décor.",
+      "why": "Respecte la logique du set.",
+      "check": "Fixtures rattachées aux structures."
+    },
+    {
+      "id": "FA32",
+      "rule": "Le Betty peut utiliser des worklights ajoutés et câblages apparents.",
+      "why": "Le Betty est bricolé et ancien.",
+      "check": "Warm worklight + cables autorisés."
+    },
+    {
+      "id": "FA33",
+      "rule": "Les grilles et nervures structurent l’Auriga sans devenir des obstacles de gameplay arbitraires.",
+      "why": "Le décor sert la silhouette, pas la friction.",
+      "check": "Structure visuelle ≠ collision sauf fonction."
+    },
+    {
+      "id": "FA34",
+      "rule": "La signalétique indique des fonctions réelles : dock, pods, Level 1, FATHER, cargo, airlock.",
+      "why": "Évite le faux texte de SF.",
+      "check": "Libellés rattachés aux destinations."
+    },
+    {
+      "id": "FA35",
+      "rule": "Les panneaux narratifs/techniques restent courts et diégétiques.",
+      "why": "Évite l’effet texte-dev.",
+      "check": "Pas de phrases de conception dans le décor."
+    },
+    {
+      "id": "FA36",
+      "rule": "Chaque salle possède une zone de respiration à l’entrée, à l’objectif et à la sortie.",
+      "why": "La densité ne doit pas nuire au jeu.",
+      "check": "Aucun cluster majeur dans ces zones."
+    },
+    {
+      "id": "FA37",
+      "rule": "Les setpieces critiques utilisent moins de props que les zones de transition.",
+      "why": "La lisibilité prime sur la densité.",
+      "check": "Final/underwater/shaft = densité réduite."
+    },
+    {
+      "id": "FA38",
+      "rule": "Les cuisines noyées restent profile-2d.",
+      "why": "La nage verticale libre ne doit pas se mélanger aux lanes 2.5D.",
+      "check": "viewMode profile-2d."
+    },
+    {
+      "id": "FA39",
+      "rule": "Le shaft reste profile-2d vertical.",
+      "why": "La lecture haut/bas y est structurelle.",
+      "check": "viewMode profile-2d."
+    },
+    {
+      "id": "FA40",
+      "rule": "Le Betty des chapitres 19–20 reste profile-2d étroit.",
+      "why": "La claustrophobie fait partie du combat Newborn.",
+      "check": "viewMode profile-2d."
+    },
+    {
+      "id": "FA41",
+      "rule": "La 2.5D n’est utilisée que dans les grands volumes ou les mêlées ouvertes.",
+      "why": "Le genre sert la scène, pas l’inverse.",
+      "check": "Dock/conference/hive ouverts seulement."
+    },
+    {
+      "id": "FA42",
+      "rule": "Dans une zone 2.5D, la ligne centrale est dégagée et les obstacles sont décalés vers les bords/lanes.",
+      "why": "Préserve une route directe lisible.",
+      "check": "Chemin central continu."
+    },
+    {
+      "id": "FA43",
+      "rule": "Une arène 2.5D ne reçoit pas de plateforme verticale supplémentaire sans passerelle réellement visible.",
+      "why": "Évite les collisions incohérentes.",
+      "check": "Platforms secondaires = gantry/resin path explicitement nommé."
+    },
+    {
+      "id": "FA44",
+      "rule": "Les rencontres ennemies sont placées dans des espaces où leur comportement peut s’exprimer.",
+      "why": "Évite facehuggers/boss coincés dans un sas.",
+      "check": "Spawns hors des coutures et espaces négatifs."
+    },
+    {
+      "id": "FA45",
+      "rule": "Facehuggers et œufs sont réservés aux lieux qui les justifient : host prep, shaft trap, hive.",
+      "why": "Cohérence biologique.",
+      "check": "Pas d’œufs dans dock/chapelle/Betty."
+    },
+    {
+      "id": "FA46",
+      "rule": "Les Xénomorphes adultes émergent des cellules, maintenance, contamination ou ruche, pas d’un fond vide.",
+      "why": "Les apparitions doivent avoir une origine spatiale.",
+      "check": "Spawn proche d’une origine crédible."
+    },
+    {
+      "id": "FA47",
+      "rule": "Un retour dans un lieu réutilise les mêmes repères structuraux.",
+      "why": "La mémoire du joueur est un outil de cohérence.",
+      "check": "Dock ch2/ch18 conserve silhouette/gantries."
+    },
+    {
+      "id": "FA48",
+      "rule": "Les dommages d’un lieu revisité modifient les mêmes objets au lieu d’en générer de nouveaux sans lien.",
+      "why": "La destruction raconte le temps.",
+      "check": "Versions damaged des mêmes familles."
+    },
+    {
+      "id": "FA49",
+      "rule": "La résine épouse angles, supports, cocons et conduits ; elle ne tapisse pas uniformément tout le set.",
+      "why": "La ruche doit sembler construite.",
+      "check": "Clusters organiques localisés."
+    },
+    {
+      "id": "FA50",
+      "rule": "La chambre royale réduit les détails militaires au profit d’un volume organique dominant.",
+      "why": "Marque le cœur de la ruche.",
+      "check": "Auriga remnants secondaires seulement."
+    },
+    {
+      "id": "FA51",
+      "rule": "L’architecture prime toujours sur le loot.",
+      "why": "Évite que l’inventaire dicte les salles.",
+      "check": "Aucune caisse ammo ajoutée juste pour occuper un vide."
+    },
+    {
+      "id": "FA52",
+      "rule": "Les ressources de gameplay sont placées après le plan architectural, jamais avant.",
+      "why": "Sépare conception du monde et équilibrage.",
+      "check": "Audit ordre de production."
+    },
+    {
+      "id": "FA53",
+      "rule": "Une porte verrouillée possède un motif de verrouillage visible et une raison de sécurité.",
+      "why": "Évite l’arbitraire.",
+      "check": "Containment/host/fire/security doors seulement."
+    },
+    {
+      "id": "FA54",
+      "rule": "Un mur invisible n’est jamais utilisé pour corriger un mauvais plan.",
+      "why": "Le plan doit porter ses propres limites.",
+      "check": "Walls visibles et justifiées."
+    },
+    {
+      "id": "FA55",
+      "rule": "Les changements de perspective se produisent aux seuils architecturaux.",
+      "why": "Préserve la compréhension spatiale.",
+      "check": "Door/sas/corner/lift seam."
+    },
+    {
+      "id": "FA56",
+      "rule": "Les transitions de chapitres ne téléportent pas vers un décor sans relation ; elles suivent une fonction de circulation.",
+      "why": "Évite l’effet anthology de salles.",
+      "check": "Sortie du chapitre nomme la destination suivante."
+    },
+    {
+      "id": "FA57",
+      "rule": "Les salles hors champ ajoutées par le jeu officiel sont utilisées comme connecteurs, jamais pour remplacer un set filmé.",
+      "why": "Respecte la hiérarchie des sources.",
+      "check": "Rang 3 seulement après rang 1–2."
+    },
+    {
+      "id": "FA58",
+      "rule": "Les références de jeux de genre servent la lisibilité et le rythme, pas la décoration canon.",
+      "why": "AVP arcade n’est pas une source d’architecture Auriga.",
+      "check": "Genre tag gameplay-only."
+    },
+    {
+      "id": "FA59",
+      "rule": "Les combats de profondeur empruntent le staging beat’em up uniquement dans les grands volumes.",
+      "why": "Adapte le genre sans déformer le film.",
+      "check": "2.5D = wide volume."
+    },
+    {
+      "id": "FA60",
+      "rule": "Les corridors de tension privilégient lecture latérale et silhouettes longues.",
+      "why": "Conserve l’horreur/action du Metroidvania.",
+      "check": "Profile 2d corridors."
+    },
+    {
+      "id": "FA61",
+      "rule": "Le joueur doit pouvoir identifier fonction, route et danger en moins de deux secondes.",
+      "why": "Critère central de lisibilité.",
+      "check": "Audit visuel obligatoire."
+    },
+    {
+      "id": "FA62",
+      "rule": "Une capture QA montrant un prop sans raison suffit à rejeter la salle.",
+      "why": "Empêche le retour du remplissage aléatoire.",
+      "check": "Audit 5 visual QA."
+    },
+    {
+      "id": "FA63",
+      "rule": "Une capture QA montrant une porte flottante suffit à rejeter la salle.",
+      "why": "Les portes doivent être architecturales.",
+      "check": "Audit 5 visual QA."
+    },
+    {
+      "id": "FA64",
+      "rule": "Une capture QA montrant une échelle sans destination suffit à rejeter la salle.",
+      "why": "La verticalité doit connecter deux fonctions.",
+      "check": "Audit 5 visual QA."
+    },
+    {
+      "id": "FA65",
+      "rule": "Une capture QA montrant un objet en collision avec une interaction suffit à rejeter la salle.",
+      "why": "Protège la jouabilité.",
+      "check": "Audit 5 visual QA."
+    },
+    {
+      "id": "FA66",
+      "rule": "Une capture QA montrant un fond vide ou un rectangle-placeholder suffit à rejeter la salle.",
+      "why": "Le fallback doit rester thématique.",
+      "check": "Audit 5 visual QA."
+    },
+    {
+      "id": "FA67",
+      "rule": "Une capture QA montrant des familles de props contradictoires suffit à rejeter la salle.",
+      "why": "Préserve la fonction primaire.",
+      "check": "Audit 5 visual QA."
+    },
+    {
+      "id": "FA68",
+      "rule": "Le premier audit vérifie les sources et la chronologie avant toute géométrie.",
+      "why": "Empêche de polir un mauvais lieu.",
+      "check": "A1 FILM_REFERENCE."
+    },
+    {
+      "id": "FA69",
+      "rule": "Le deuxième audit vérifie fonction, circulation, entrées/sorties et continuité.",
+      "why": "Le niveau doit fonctionner comme un lieu.",
+      "check": "A2 SPATIAL_FUNCTION."
+    },
+    {
+      "id": "FA70",
+      "rule": "Le troisième audit vérifie que les mécaniques du genre restent compatibles avec l’architecture.",
+      "why": "Évite les plateformes arbitraires.",
+      "check": "A3 GAMEPLAY_GENRE."
+    },
+    {
+      "id": "FA71",
+      "rule": "Le quatrième audit vérifie chaque cluster de props et sa causalité.",
+      "why": "Aucun remplissage gratuit.",
+      "check": "A4 DRESSING_CAUSALITY."
+    },
+    {
+      "id": "FA72",
+      "rule": "Le cinquième audit est une lecture visuelle du build, après rendu.",
+      "why": "Les données correctes peuvent encore produire une mauvaise image.",
+      "check": "A5 VISUAL_QA."
+    },
+    {
+      "id": "FA73",
+      "rule": "Un chapitre n’est livrable que si les cinq audits passent.",
+      "why": "Évite les validations partielles.",
+      "check": "approved=true."
+    },
+    {
+      "id": "FA74",
+      "rule": "Les 20 chapitres sont audités séparément.",
+      "why": "Un bon chapitre ne masque pas un mauvais.",
+      "check": "20 audit records."
+    },
+    {
+      "id": "FA75",
+      "rule": "Les 60 salles possèdent une fiche de fonction/props/interdits/notes.",
+      "why": "Le Codex doit être exploitable salle par salle.",
+      "check": "60 room sheets."
+    },
+    {
+      "id": "FA76",
+      "rule": "Toute invention Tantalus est marquée comme adaptation et ne peut contredire une fonction filmée.",
+      "why": "Garde la continuité honnête.",
+      "check": "source rank 5 tagged."
+    },
+    {
+      "id": "FA77",
+      "rule": "Le final conserve hublot, poignée et trajectoire du Newborn comme trois points focaux maximum.",
+      "why": "La décompression doit rester claire.",
+      "check": "Negative space autour de ces trois éléments."
+    },
+    {
+      "id": "FA78",
+      "rule": "L’épilogue/Betty ne réutilise pas la grammaire Auriga.",
+      "why": "Le changement de vaisseau doit être évident.",
+      "check": "Palette/props Betty dédiés."
+    },
+    {
+      "id": "FA79",
+      "rule": "Les salles d’Auriga non infestées ne reçoivent jamais de décor organique gratuit.",
+      "why": "Préserve la progression de contamination.",
+      "check": "Hive families interdites avant contamination."
+    },
+    {
+      "id": "FA80",
+      "rule": "La V110 rejette explicitement l’ancien placement procédural V109 pour la géométrie et le dressing canon.",
+      "why": "C’est la correction centrale demandée.",
+      "check": "V110 source/rendu utilise uniquement les layouts film-authored."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ar01-clone-eight",
+      "title": "Clone n°8",
+      "filmSequence": "Réveil postopératoire -> extraction de la Reine -> tests/observation de Ripley 8",
+      "continuity": "auriga-genetics",
+      "basis": [
+        "auriga"
+      ],
+      "spawnX": 180,
+      "stationX": 4820,
+      "rooms": [
+        {
+          "id": "ar01-clone-eight-v110-room-1",
+          "name": "Théâtre de récupération",
+          "x0": 80,
+          "x1": 1500,
+          "viewMode": "profile-2d",
+          "function": "recovery",
+          "visualSignature": "lit médical central, bras chirurgicaux, verre givré, personnel derrière baie",
+          "propClusters": [
+            {
+              "id": "rec-bed",
+              "anchor": "floor",
+              "kind": "surgical-gurney",
+              "x": 620,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "rec-arms",
+              "anchor": "ceiling",
+              "kind": "surgical-arm",
+              "x": 510,
+              "count": 3,
+              "spacing": 190,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "rec-screen",
+              "anchor": "wall",
+              "kind": "diagnostic-screen",
+              "x": 1040,
+              "count": 2,
+              "spacing": 170,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "rec-glass",
+              "anchor": "wall",
+              "kind": "observation-window",
+              "x": 250,
+              "count": 2,
+              "spacing": 290,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-crate",
+            "hive-resin"
+          ],
+          "notes": "Aucune plateforme de jeu : le set repose sur la lecture clinique."
+        },
+        {
+          "id": "ar01-clone-eight-v110-room-2",
+          "name": "Bloc d’extraction",
+          "x0": 1500,
+          "x1": 3300,
+          "viewMode": "profile-2d",
+          "function": "surgery",
+          "visualSignature": "table d’extraction, colonne anesthésie, consoles bio, lumière chirurgicale",
+          "propClusters": [
+            {
+              "id": "ext-table",
+              "anchor": "floor",
+              "kind": "surgical-table",
+              "x": 2200,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "ext-console",
+              "anchor": "wall",
+              "kind": "bio-console",
+              "x": 2660,
+              "count": 2,
+              "spacing": 150,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "ext-light",
+              "anchor": "ceiling",
+              "kind": "surgical-light",
+              "x": 2150,
+              "count": 2,
+              "spacing": 200,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "ext-drain",
+              "anchor": "floor",
+              "kind": "drain-channel",
+              "x": 1840,
+              "count": 3,
+              "spacing": 230,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "forklift",
+            "ammo-crate"
+          ],
+          "notes": "Échelle absente : aucune justification fonctionnelle."
+        },
+        {
+          "id": "ar01-clone-eight-v110-room-3",
+          "name": "Observation génétique",
+          "x0": 3300,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "analysis",
+          "visualSignature": "baie vitrée, rangées diagnostics, sortie sas laboratoire",
+          "propClusters": [
+            {
+              "id": "obs-glass",
+              "anchor": "wall",
+              "kind": "observation-window",
+              "x": 3560,
+              "count": 3,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "obs-rack",
+              "anchor": "wall",
+              "kind": "genetics-rack",
+              "x": 4200,
+              "count": 3,
+              "spacing": 190,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "obs-sample",
+              "anchor": "floor",
+              "kind": "sample-cart",
+              "x": 3900,
+              "count": 2,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "obs-door",
+              "anchor": "wall",
+              "kind": "sealed-lab-door",
+              "x": 4840,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "gym-bench",
+            "resin-node"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          },
+          {
+            "x": 1730,
+            "w": 420,
+            "yOffset": -18,
+            "h": 24,
+            "art": "surgery-plinth"
+          }
+        ],
+        "ladders": [],
+        "doors": [
+          {
+            "id": "ar110-c1-lab-a",
+            "x": 1500,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-c1-lab-b",
+            "x": 3300,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar93-surgery-memory",
+            "type": "memory",
+            "x": 720,
+            "label": "MÉMOIRE CHIRURGICALE"
+          },
+          {
+            "id": "ar93-newt-memory",
+            "type": "memory",
+            "x": 3720,
+            "label": "TEST MNÉMONIQUE"
+          }
+        ],
+        "encounterSpawns": []
+      },
+      "audit": {
+        "chapterId": "ar01-clone-eight",
+        "title": "Clone n°8",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Réveil postopératoire -> extraction de la Reine -> tests/observation de Ripley 8"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar02-betty-docking",
+      "title": "Le Betty",
+      "filmSequence": "Approche du Betty -> baie d’amarrage Auriga -> contrôle militaire",
+      "continuity": "auriga-dock",
+      "basis": [
+        "auriga",
+        "dock",
+        "betty"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar02-betty-docking-v110-room-1",
+          "name": "Sas du Betty",
+          "x0": 80,
+          "x1": 1500,
+          "viewMode": "depth-25d",
+          "function": "dock-entry",
+          "visualSignature": "petit sas Betty débouchant sur une baie immense ; contraste d’échelle",
+          "propClusters": [
+            {
+              "id": "betty-ramp",
+              "anchor": "floor",
+              "kind": "betty-ramp",
+              "x": 400,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "dock-clamp",
+              "anchor": "floor",
+              "kind": "mag-clamp",
+              "x": 820,
+              "count": 2,
+              "spacing": 280,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "dock-hose",
+              "anchor": "wall",
+              "kind": "fuel-hose",
+              "x": 1120,
+              "count": 2,
+              "spacing": 160,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "dock-guide",
+              "anchor": "floor",
+              "kind": "amber-guide-light",
+              "x": 220,
+              "count": 5,
+              "spacing": 190,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "medical-gurney",
+            "hive-egg"
+          ],
+          "notes": "Le Betty reste clairement plus vieux et plus chaud que l’Auriga."
+        },
+        {
+          "id": "ar02-betty-docking-v110-room-2",
+          "name": "Baie d’amarrage",
+          "x0": 1500,
+          "x1": 3650,
+          "viewMode": "depth-25d",
+          "function": "submarine-pen-dock",
+          "visualSignature": "volume de bassin sous-marin : silhouette Betty, bras d’arrimage, passerelles hautes, vapeur",
+          "propClusters": [
+            {
+              "id": "dock-gantry",
+              "anchor": "ceiling",
+              "kind": "overhead-gantry",
+              "x": 1780,
+              "count": 3,
+              "spacing": 550,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "dock-crane",
+              "anchor": "ceiling",
+              "kind": "dock-crane",
+              "x": 2260,
+              "count": 2,
+              "spacing": 760,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "dock-pallet",
+              "anchor": "floor",
+              "kind": "cargo-pallet",
+              "x": 1900,
+              "count": 4,
+              "spacing": 330,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "dock-control",
+              "anchor": "wall",
+              "kind": "mooring-control",
+              "x": 3150,
+              "count": 2,
+              "spacing": 180,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "dock-betty-silhouette",
+              "anchor": "wall",
+              "kind": "betty-silhouette",
+              "x": 2500,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "clone-tank",
+            "surgical-arm"
+          ],
+          "notes": "Zone 2.5D large ; ligne centrale dégagée pour arrivée/départ."
+        },
+        {
+          "id": "ar02-betty-docking-v110-room-3",
+          "name": "Poste de contrôle dock",
+          "x0": 3650,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "customs-security",
+          "visualSignature": "sas militaire, scanner, pupitre de manifeste, vue sur baie",
+          "propClusters": [
+            {
+              "id": "custom-desk",
+              "anchor": "floor",
+              "kind": "security-desk",
+              "x": 4010,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "custom-screen",
+              "anchor": "wall",
+              "kind": "manifest-screen",
+              "x": 4210,
+              "count": 2,
+              "spacing": 190,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "custom-scanner",
+              "anchor": "wall",
+              "kind": "cargo-scanner",
+              "x": 4630,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "custom-door",
+              "anchor": "wall",
+              "kind": "armored-door",
+              "x": 4950,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "basket-rack",
+            "resin"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          },
+          {
+            "x": 1760,
+            "w": 560,
+            "yOffset": -120,
+            "h": 24,
+            "art": "dock-gantry"
+          },
+          {
+            "x": 2800,
+            "w": 620,
+            "yOffset": -150,
+            "h": 24,
+            "art": "dock-gantry"
+          }
+        ],
+        "ladders": [
+          {
+            "id": "ar110-dock-maint-a",
+            "x": 2050,
+            "topOffset": -120,
+            "bottomOffset": 0,
+            "w": 52
+          },
+          {
+            "id": "ar110-dock-maint-b",
+            "x": 3090,
+            "topOffset": -150,
+            "bottomOffset": 0,
+            "w": 52
+          }
+        ],
+        "lifts": [
+          {
+            "id": "ar110-dock-cargo-lift",
+            "x": 3400,
+            "w": 260,
+            "h": 24,
+            "yOffset": -20,
+            "baseOffset": -20,
+            "topOffset": -165,
+            "art": "cargo-lift",
+            "phase": 0.4
+          }
+        ],
+        "doors": [
+          {
+            "id": "ar110-dock-a",
+            "x": 1500,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-dock-b",
+            "x": 3650,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [
+          {
+            "id": "ar110-dock-pallet-a",
+            "x": 1950,
+            "yOffset": -70,
+            "w": 120,
+            "h": 70
+          },
+          {
+            "id": "ar110-dock-pallet-b",
+            "x": 3000,
+            "yOffset": -70,
+            "w": 120,
+            "h": 70
+          }
+        ],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar110-dock-manifest",
+            "type": "terminal",
+            "x": 4380,
+            "label": "MANIFESTE D’AMARRAGE"
+          }
+        ],
+        "encounterSpawns": []
+      },
+      "audit": {
+        "chapterId": "ar02-betty-docking",
+        "title": "Le Betty",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Approche du Betty -> baie d’amarrage Auriga -> contrôle militaire"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Maintenance gantries and dock service ladders are part of the submarine-pen scale; they frame the Betty without becoming mandatory platforming."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar03-host-cargo",
+      "title": "Cargaison vivante",
+      "filmSequence": "Couloir restreint -> chambre des cryotubes -> observation et système d’œufs au plafond",
+      "continuity": "host-processing",
+      "basis": [
+        "auriga",
+        "host"
+      ],
+      "spawnX": 180,
+      "stationX": 4850,
+      "rooms": [
+        {
+          "id": "ar03-host-cargo-v110-room-1",
+          "name": "Couloir restreint",
+          "x0": 80,
+          "x1": 1600,
+          "viewMode": "profile-2d",
+          "function": "host-transfer",
+          "visualSignature": "corridor nervuré, rails de transport au sol, escorte militaire",
+          "propClusters": [
+            {
+              "id": "host-rail",
+              "anchor": "floor",
+              "kind": "cryo-rail",
+              "x": 260,
+              "count": 5,
+              "spacing": 240,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "host-sign",
+              "anchor": "wall",
+              "kind": "restricted-medical",
+              "x": 700,
+              "count": 2,
+              "spacing": 360,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "host-camera",
+              "anchor": "ceiling",
+              "kind": "security-camera",
+              "x": 1040,
+              "count": 2,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "forklift-random",
+            "gym-prop"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar03-host-cargo-v110-room-2",
+          "name": "Chambre des hôtes",
+          "x0": 1600,
+          "x1": 3550,
+          "viewMode": "depth-25d",
+          "function": "host-chamber",
+          "visualSignature": "dix emplacements de cryotubes rangés, espace central libre, plafond mécanique abaissable",
+          "propClusters": [
+            {
+              "id": "host-tubes-l",
+              "anchor": "floor",
+              "kind": "cryo-tube",
+              "x": 1840,
+              "count": 5,
+              "spacing": 250,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "host-tubes-r",
+              "anchor": "floor",
+              "kind": "cryo-tube",
+              "x": 2960,
+              "count": 3,
+              "spacing": 210,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "egg-rig",
+              "anchor": "ceiling",
+              "kind": "egg-carousel",
+              "x": 2440,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "life-screen",
+              "anchor": "wall",
+              "kind": "lifesign-screen",
+              "x": 3320,
+              "count": 2,
+              "spacing": 140,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-crate-wall",
+            "basket-ball"
+          ],
+          "notes": "Disposition orthogonale ; aucun obstacle devant les cryotubes."
+        },
+        {
+          "id": "ar03-host-cargo-v110-room-3",
+          "name": "Salle d’observation",
+          "x0": 3550,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "observation",
+          "visualSignature": "longue vitre vers hôtes, consoles de contrôle, porte verrouillable",
+          "propClusters": [
+            {
+              "id": "host-window",
+              "anchor": "wall",
+              "kind": "long-observation-window",
+              "x": 3720,
+              "count": 3,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "host-console",
+              "anchor": "floor",
+              "kind": "host-control-console",
+              "x": 4100,
+              "count": 3,
+              "spacing": 210,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "host-log",
+              "anchor": "wall",
+              "kind": "manifest-screen",
+              "x": 4740,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "hive-resin",
+            "dock-crane"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          }
+        ],
+        "ladders": [],
+        "doors": [
+          {
+            "id": "ar110-host-a",
+            "x": 1600,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": false,
+            "progress": 0
+          },
+          {
+            "id": "ar110-host-b",
+            "x": 3550,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": false,
+            "progress": 0
+          }
+        ],
+        "covers": [],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar93-host-manifest",
+            "type": "terminal",
+            "x": 4320,
+            "label": "CHAÎNE D’APPROVISIONNEMENT"
+          }
+        ],
+        "encounterSpawns": []
+      },
+      "audit": {
+        "chapterId": "ar03-host-cargo",
+        "title": "Cargaison vivante",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Couloir restreint -> chambre des cryotubes -> observation et système d’œufs au plafond"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar04-containment",
+      "title": "Confinement",
+      "filmSequence": "Galerie cellule -> commande de conditionnement -> observation scientifique",
+      "continuity": "xeno-containment",
+      "basis": [
+        "auriga"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar04-containment-v110-room-1",
+          "name": "Galerie des cellules",
+          "x0": 80,
+          "x1": 1750,
+          "viewMode": "profile-2d",
+          "function": "containment-gallery",
+          "visualSignature": "cellules blindées répétées, verre épais, brume froide, drains acide",
+          "propClusters": [
+            {
+              "id": "cell-bank",
+              "anchor": "wall",
+              "kind": "xeno-cell-window",
+              "x": 280,
+              "count": 4,
+              "spacing": 310,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "cell-drain",
+              "anchor": "floor",
+              "kind": "acid-drain",
+              "x": 420,
+              "count": 4,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "cell-status",
+              "anchor": "wall",
+              "kind": "cell-status",
+              "x": 520,
+              "count": 3,
+              "spacing": 330,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-pallet",
+            "gym-equipment"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar04-containment-v110-room-2",
+          "name": "Commande de conditionnement",
+          "x0": 1750,
+          "x1": 3400,
+          "viewMode": "profile-2d",
+          "function": "control",
+          "visualSignature": "poste de choc/conditionnement, caméras, portes de cellules",
+          "propClusters": [
+            {
+              "id": "shock-console",
+              "anchor": "floor",
+              "kind": "conditioning-console",
+              "x": 2150,
+              "count": 2,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "camera-bank",
+              "anchor": "wall",
+              "kind": "camera-bank",
+              "x": 2550,
+              "count": 2,
+              "spacing": 280,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "shock-indicator",
+              "anchor": "wall",
+              "kind": "cell-status",
+              "x": 3050,
+              "count": 2,
+              "spacing": 200,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "betty-toolbox",
+            "medical-bed"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar04-containment-v110-room-3",
+          "name": "Observation xénobiologique",
+          "x0": 3400,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "observation",
+          "visualSignature": "baie d’observation, scientifiques à distance, retour vers sécurité",
+          "propClusters": [
+            {
+              "id": "xeno-window",
+              "anchor": "wall",
+              "kind": "armored-observation-window",
+              "x": 3600,
+              "count": 3,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "xeno-desk",
+              "anchor": "floor",
+              "kind": "science-console",
+              "x": 4000,
+              "count": 3,
+              "spacing": 220,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "xeno-gas",
+              "anchor": "ceiling",
+              "kind": "gas-nozzle",
+              "x": 3780,
+              "count": 3,
+              "spacing": 330,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "resin-mature",
+            "cargo-forklift"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          },
+          {
+            "x": 380,
+            "w": 980,
+            "yOffset": -110,
+            "h": 24,
+            "art": "cell-service-catwalk"
+          }
+        ],
+        "ladders": [
+          {
+            "id": "ar110-cell-service",
+            "x": 920,
+            "topOffset": -110,
+            "bottomOffset": 0,
+            "w": 52
+          }
+        ],
+        "doors": [
+          {
+            "id": "ar110-contain-a",
+            "x": 1750,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": false,
+            "progress": 0
+          },
+          {
+            "id": "ar110-contain-b",
+            "x": 3400,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": false,
+            "progress": 0
+          }
+        ],
+        "covers": [],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar93-containment-test",
+            "type": "observation",
+            "x": 2600,
+            "label": "TEST DE CONDITIONNEMENT"
+          }
+        ],
+        "encounterSpawns": [
+          2200,
+          2820
+        ]
+      },
+      "audit": {
+        "chapterId": "ar04-containment",
+        "title": "Confinement",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Galerie cellule -> commande de conditionnement -> observation scientifique"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "A single maintenance catwalk above the repeated containment cells gives technicians access to gas/camera services; the player never needs an arbitrary platform chain."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar05-acid-breach",
+      "title": "Sang acide",
+      "filmSequence": "Cellule des adultes -> sacrifice et corrosion du plancher -> sous-plancher de maintenance",
+      "continuity": "containment-breach",
+      "basis": [
+        "auriga"
+      ],
+      "spawnX": 180,
+      "stationX": 4820,
+      "rooms": [
+        {
+          "id": "ar05-acid-breach-v110-room-1",
+          "name": "Cellule de confinement",
+          "x0": 80,
+          "x1": 1700,
+          "viewMode": "profile-2d",
+          "function": "cell-interior",
+          "visualSignature": "cellule austère, trois adultes, drains et grille de plancher renforcée",
+          "propClusters": [
+            {
+              "id": "breach-ribs",
+              "anchor": "wall",
+              "kind": "cell-rib",
+              "x": 260,
+              "count": 4,
+              "spacing": 330,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "breach-drain",
+              "anchor": "floor",
+              "kind": "acid-drain",
+              "x": 480,
+              "count": 3,
+              "spacing": 310,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "breach-glass",
+              "anchor": "wall",
+              "kind": "armored-glass",
+              "x": 1220,
+              "count": 2,
+              "spacing": 210,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-crate",
+            "ladder-random"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar05-acid-breach-v110-room-2",
+          "name": "Plancher corrosif",
+          "x0": 1700,
+          "x1": 3150,
+          "viewMode": "profile-2d",
+          "function": "acid-event",
+          "visualSignature": "même cellule après sacrifice : trou central, métal fondu, vapeur acide",
+          "propClusters": [
+            {
+              "id": "melt-ring",
+              "anchor": "floor",
+              "kind": "melted-floor-ring",
+              "x": 2260,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "acid-run",
+              "anchor": "floor",
+              "kind": "acid-gutter",
+              "x": 1960,
+              "count": 3,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "cell-carcass",
+              "anchor": "floor",
+              "kind": "xeno-carcass",
+              "x": 2740,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "gym-bench",
+            "wall-screen-random"
+          ],
+          "notes": "La verticalité vient du trou d’acide, pas d’une plateforme arbitraire."
+        },
+        {
+          "id": "ar05-acid-breach-v110-room-3",
+          "name": "Sous-plancher maintenance",
+          "x0": 3150,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "escape-duct",
+          "visualSignature": "volume bas, tuyaux, entretoises, chemin de fuite vers coursives",
+          "propClusters": [
+            {
+              "id": "under-pipe",
+              "anchor": "ceiling",
+              "kind": "service-pipe",
+              "x": 3300,
+              "count": 5,
+              "spacing": 330,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "under-valve",
+              "anchor": "wall",
+              "kind": "service-valve",
+              "x": 3520,
+              "count": 3,
+              "spacing": 420,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "under-grate",
+              "anchor": "floor",
+              "kind": "maintenance-grate",
+              "x": 3450,
+              "count": 4,
+              "spacing": 380,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "observation-window",
+            "basket-rack"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          },
+          {
+            "x": 3180,
+            "w": 1750,
+            "yOffset": -72,
+            "h": 24,
+            "art": "maintenance-subfloor"
+          }
+        ],
+        "ladders": [
+          {
+            "id": "ar110-acid-drop",
+            "x": 2860,
+            "topOffset": -10,
+            "bottomOffset": 0,
+            "w": 52
+          }
+        ],
+        "doors": [
+          {
+            "id": "ar110-acid-a",
+            "x": 1700,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-acid-b",
+            "x": 3150,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [],
+        "hazards": [
+          {
+            "id": "ar93-acid-breach-pool",
+            "kind": "acid",
+            "x": 2100,
+            "w": 620,
+            "yOffset": -28,
+            "h": 28,
+            "active": true,
+            "damage": 19
+          }
+        ],
+        "nodes": [
+          {
+            "id": "ar93-acid-observation",
+            "type": "observation",
+            "x": 2180,
+            "label": "CELLULE TRIPLE"
+          }
+        ],
+        "encounterSpawns": [
+          720,
+          1120,
+          1450
+        ]
+      },
+      "audit": {
+        "chapterId": "ar05-acid-breach",
+        "title": "Sang acide",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Cellule des adultes -> sacrifice et corrosion du plancher -> sous-plancher de maintenance"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "The only vertical transition is the floor breach created by Xenomorph acid, followed by the lower maintenance space."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar06-collapse",
+      "title": "Effondrement de la sécurité",
+      "filmSequence": "Coursives d’évacuation -> poste sécurité -> baie des capsules",
+      "continuity": "auriga-evacuation",
+      "basis": [
+        "auriga"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar06-collapse-v110-room-1",
+          "name": "Coursive d’évacuation",
+          "x0": 80,
+          "x1": 1700,
+          "viewMode": "profile-2d",
+          "function": "evacuation",
+          "visualSignature": "couloir nervuré encombré de matériel d’évacuation dans un seul sens",
+          "propClusters": [
+            {
+              "id": "evac-light",
+              "anchor": "wall",
+              "kind": "evac-strip",
+              "x": 220,
+              "count": 5,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "evac-case",
+              "anchor": "floor",
+              "kind": "evac-case",
+              "x": 520,
+              "count": 3,
+              "spacing": 330,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "evac-sign",
+              "anchor": "wall",
+              "kind": "escape-pod-arrow",
+              "x": 760,
+              "count": 2,
+              "spacing": 380,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "lab-gurney",
+            "hive-resin"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar06-collapse-v110-room-2",
+          "name": "Poste sécurité",
+          "x0": 1700,
+          "x1": 3250,
+          "viewMode": "profile-2d",
+          "function": "security-node",
+          "visualSignature": "barricade militaire, consoles, caméras et ordres d’évacuation",
+          "propClusters": [
+            {
+              "id": "sec-desk",
+              "anchor": "floor",
+              "kind": "security-desk",
+              "x": 1920,
+              "count": 2,
+              "spacing": 320,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "sec-screen",
+              "anchor": "wall",
+              "kind": "security-screen",
+              "x": 2260,
+              "count": 3,
+              "spacing": 250,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "sec-weapon",
+              "anchor": "wall",
+              "kind": "weapon-locker",
+              "x": 2860,
+              "count": 2,
+              "spacing": 220,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "basket-rack",
+            "cryo-tube"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar06-collapse-v110-room-3",
+          "name": "Baie des capsules",
+          "x0": 3250,
+          "x1": 5120,
+          "viewMode": "depth-25d",
+          "function": "escape-pod-bay",
+          "visualSignature": "volume cylindrique, bras mécaniques, passerelles, vapeur et puits de capsules",
+          "propClusters": [
+            {
+              "id": "pod-ring",
+              "anchor": "wall",
+              "kind": "escape-pod-ring",
+              "x": 3460,
+              "count": 3,
+              "spacing": 410,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "pod-arm",
+              "anchor": "ceiling",
+              "kind": "launch-arm",
+              "x": 3660,
+              "count": 3,
+              "spacing": 500,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "pod-rail",
+              "anchor": "floor",
+              "kind": "pod-gantry",
+              "x": 3880,
+              "count": 3,
+              "spacing": 360,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "pod-steam",
+              "anchor": "wall",
+              "kind": "steam-manifold",
+              "x": 4580,
+              "count": 2,
+              "spacing": 210,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "gym-bench",
+            "medical-cart"
+          ],
+          "notes": "Seule grande verticalité de ce chapitre ; inspirée de la baie de capsules du film."
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          },
+          {
+            "x": 3460,
+            "w": 620,
+            "yOffset": -110,
+            "h": 24,
+            "art": "pod-gantry"
+          },
+          {
+            "x": 4260,
+            "w": 560,
+            "yOffset": -185,
+            "h": 24,
+            "art": "pod-gantry"
+          }
+        ],
+        "ladders": [
+          {
+            "id": "ar110-pod-a",
+            "x": 3720,
+            "topOffset": -110,
+            "bottomOffset": 0,
+            "w": 52
+          },
+          {
+            "id": "ar110-pod-b",
+            "x": 4520,
+            "topOffset": -185,
+            "bottomOffset": 0,
+            "w": 52
+          }
+        ],
+        "doors": [
+          {
+            "id": "ar110-evac-a",
+            "x": 1700,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-evac-b",
+            "x": 3250,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [
+          {
+            "id": "ar110-sec-cover",
+            "x": 2400,
+            "yOffset": -72,
+            "w": 140,
+            "h": 72
+          }
+        ],
+        "hazards": [
+          {
+            "id": "ar93-fire-a",
+            "kind": "fire",
+            "x": 1420,
+            "w": 250,
+            "yOffset": -40,
+            "h": 40,
+            "active": true,
+            "damage": 14
+          },
+          {
+            "id": "ar93-sparks-a",
+            "kind": "electrical",
+            "x": 2980,
+            "w": 190,
+            "yOffset": -34,
+            "h": 34,
+            "active": true,
+            "damage": 11
+          }
+        ],
+        "nodes": [
+          {
+            "id": "ar93-perez-collapse",
+            "type": "evac",
+            "x": 4240,
+            "label": "BAIE DES CAPSULES"
+          }
+        ],
+        "encounterSpawns": [
+          1080,
+          2120,
+          2920,
+          4040
+        ]
+      },
+      "audit": {
+        "chapterId": "ar06-collapse",
+        "title": "Effondrement de la sécurité",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Coursives d’évacuation -> poste sécurité -> baie des capsules"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Verticality is confined to the escape-pod bay, where launch arms, cylindrical pod wells and service gantries justify two maintenance ladders."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar07-join-betty",
+      "title": "Alliance forcée",
+      "filmSequence": "Grande salle de conférence/basket -> arrestation/fusillade -> sortie service",
+      "continuity": "conference-hall",
+      "basis": [
+        "conference",
+        "auriga"
+      ],
+      "spawnX": 180,
+      "stationX": 4850,
+      "rooms": [
+        {
+          "id": "ar07-join-betty-v110-room-1",
+          "name": "Salle de conférence / basket",
+          "x0": 80,
+          "x1": 2200,
+          "viewMode": "depth-25d",
+          "function": "conference-hall",
+          "visualSignature": "grand volume plat, panier chaîne, marquages adhésifs, tables pliantes au fond",
+          "propClusters": [
+            {
+              "id": "basket-hoop",
+              "anchor": "wall",
+              "kind": "chain-basket-hoop",
+              "x": 420,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "basket-lines",
+              "anchor": "floor",
+              "kind": "court-tape",
+              "x": 300,
+              "count": 5,
+              "spacing": 330,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "folding-table",
+              "anchor": "floor",
+              "kind": "folding-table",
+              "x": 1420,
+              "count": 3,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "chair-stack",
+              "anchor": "floor",
+              "kind": "folding-chair-stack",
+              "x": 1740,
+              "count": 2,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "ball-rack",
+              "anchor": "floor",
+              "kind": "basketball-rack",
+              "x": 760,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "bleachers",
+            "gym-machine",
+            "armory-heavy"
+          ],
+          "notes": "Le film décrit une salle d’assemblée improvisée en terrain, pas un gymnase sportif complet."
+        },
+        {
+          "id": "ar07-join-betty-v110-room-2",
+          "name": "Mess sous arrestation",
+          "x0": 2200,
+          "x1": 3700,
+          "viewMode": "depth-25d",
+          "function": "standoff",
+          "visualSignature": "même complexe : tables déplacées, soldats, couverts temporaires, sans armurerie dédiée",
+          "propClusters": [
+            {
+              "id": "mess-table",
+              "anchor": "floor",
+              "kind": "mess-table",
+              "x": 2360,
+              "count": 4,
+              "spacing": 270,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "mess-tray",
+              "anchor": "floor",
+              "kind": "mess-tray-cart",
+              "x": 2780,
+              "count": 2,
+              "spacing": 360,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "soldier-barrier",
+              "anchor": "floor",
+              "kind": "portable-barrier",
+              "x": 3300,
+              "count": 2,
+              "spacing": 210,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "conference-wall",
+              "anchor": "wall",
+              "kind": "assembly-panel",
+              "x": 2440,
+              "count": 3,
+              "spacing": 350,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "weapon-shop",
+            "cargo-forklift"
+          ],
+          "notes": "La couverture vient du mobilier de salle, pas de caisses posées au hasard."
+        },
+        {
+          "id": "ar07-join-betty-v110-room-3",
+          "name": "Sortie de service",
+          "x0": 3700,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "regroup-exit",
+          "visualSignature": "couloir vers niveaux techniques après la fusillade",
+          "propClusters": [
+            {
+              "id": "service-panel",
+              "anchor": "wall",
+              "kind": "service-panel",
+              "x": 3900,
+              "count": 3,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "service-pipe",
+              "anchor": "ceiling",
+              "kind": "service-pipe",
+              "x": 3820,
+              "count": 4,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "route-sign",
+              "anchor": "wall",
+              "kind": "dock-route-arrow",
+              "x": 4600,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "basket-hoop",
+            "conference-table"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          }
+        ],
+        "ladders": [],
+        "doors": [
+          {
+            "id": "ar110-conf-a",
+            "x": 2200,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-conf-b",
+            "x": 3700,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [
+          {
+            "id": "ar110-table-cover-a",
+            "x": 2470,
+            "yOffset": -58,
+            "w": 150,
+            "h": 58
+          },
+          {
+            "id": "ar110-table-cover-b",
+            "x": 3020,
+            "yOffset": -58,
+            "w": 150,
+            "h": 58
+          }
+        ],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar93-gym-crossfire",
+            "type": "standoff",
+            "x": 2830,
+            "label": "ARRESTATION · WREN"
+          }
+        ],
+        "encounterSpawns": [
+          2360,
+          2880,
+          3400
+        ]
+      },
+      "audit": {
+        "chapterId": "ar07-join-betty",
+        "title": "Alliance forcée",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Grande salle de conférence/basket -> arrestation/fusillade -> sortie service"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar08-clone-lab",
+      "title": "Les sept précédentes",
+      "filmSequence": "Archives clonage -> clones ratés numérotés -> Clone 7 et incinération",
+      "continuity": "failed-clones",
+      "basis": [
+        "auriga"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar08-clone-lab-v110-room-1",
+          "name": "Archives du programme",
+          "x0": 80,
+          "x1": 1500,
+          "viewMode": "profile-2d",
+          "function": "records",
+          "visualSignature": "rangées de dossiers, consoles froides, numérotation 1-8",
+          "propClusters": [
+            {
+              "id": "clone-file",
+              "anchor": "wall",
+              "kind": "clone-record-bank",
+              "x": 260,
+              "count": 4,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "clone-console",
+              "anchor": "floor",
+              "kind": "archive-console",
+              "x": 620,
+              "count": 2,
+              "spacing": 360,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "clone-id",
+              "anchor": "wall",
+              "kind": "clone-number",
+              "x": 360,
+              "count": 4,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-pallet",
+            "basket-rack"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar08-clone-lab-v110-room-2",
+          "name": "Chambre clones 1-6",
+          "x0": 1500,
+          "x1": 3450,
+          "viewMode": "profile-2d",
+          "function": "failed-clones",
+          "visualSignature": "cuves alignées, silhouettes différentes, drains, observation médicale",
+          "propClusters": [
+            {
+              "id": "failed-vat",
+              "anchor": "floor",
+              "kind": "failed-clone-vat",
+              "x": 1740,
+              "count": 6,
+              "spacing": 270,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "vat-light",
+              "anchor": "ceiling",
+              "kind": "vat-light",
+              "x": 1720,
+              "count": 6,
+              "spacing": 270,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "vat-drain",
+              "anchor": "floor",
+              "kind": "bio-drain",
+              "x": 1820,
+              "count": 4,
+              "spacing": 390,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "security-barricade",
+            "dock-crane"
+          ],
+          "notes": "La répétition est intentionnelle et numérotée ; pas d’objets sans rapport."
+        },
+        {
+          "id": "ar08-clone-lab-v110-room-3",
+          "name": "Isolement Clone 7",
+          "x0": 3450,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "mercy",
+          "visualSignature": "cadre de soins intensifs, flamethrower accessible, porte coupe-feu",
+          "propClusters": [
+            {
+              "id": "clone7-frame",
+              "anchor": "floor",
+              "kind": "intensive-care-frame",
+              "x": 3920,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "clone7-monitor",
+              "anchor": "wall",
+              "kind": "life-support-monitor",
+              "x": 4150,
+              "count": 2,
+              "spacing": 150,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "flame-locker",
+              "anchor": "wall",
+              "kind": "incinerator-locker",
+              "x": 4580,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "fire-door",
+              "anchor": "wall",
+              "kind": "fire-door",
+              "x": 4920,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-crate",
+            "gym-prop"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          }
+        ],
+        "ladders": [],
+        "doors": [
+          {
+            "id": "ar110-clone-a",
+            "x": 1500,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-clone-b",
+            "x": 3450,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [],
+        "hazards": [
+          {
+            "id": "ar93-clone-fire",
+            "kind": "fire",
+            "x": 3500,
+            "w": 1450,
+            "yOffset": -54,
+            "h": 54,
+            "active": false,
+            "damage": 12
+          }
+        ],
+        "nodes": [
+          {
+            "id": "ar93-clone-mercy",
+            "type": "choice",
+            "x": 4020,
+            "label": "MISÉRICORDE · CLONE N°7",
+            "choice": "mercy"
+          },
+          {
+            "id": "ar93-clone-leave",
+            "type": "choice",
+            "x": 4770,
+            "label": "QUITTER LE LABORATOIRE",
+            "choice": "leave"
+          }
+        ],
+        "encounterSpawns": []
+      },
+      "audit": {
+        "chapterId": "ar08-clone-lab",
+        "title": "Les sept précédentes",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Archives clonage -> clones ratés numérotés -> Clone 7 et incinération"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar09-host-room",
+      "title": "Les hôtes",
+      "filmSequence": "Zone d’incubation -> victimes/cryotubes ouverts -> Purvis vivant rejoint le groupe",
+      "continuity": "host-ward",
+      "basis": [
+        "host",
+        "auriga"
+      ],
+      "spawnX": 180,
+      "stationX": 4850,
+      "rooms": [
+        {
+          "id": "ar09-host-room-v110-room-1",
+          "name": "Incubation / cryotubes",
+          "x0": 80,
+          "x1": 1750,
+          "viewMode": "profile-2d",
+          "function": "host-ward",
+          "visualSignature": "rangées de cryotubes ouverts, moniteurs vitaux éteints, absence de décor cargo",
+          "propClusters": [
+            {
+              "id": "open-cryo",
+              "anchor": "floor",
+              "kind": "open-cryo-tube",
+              "x": 300,
+              "count": 4,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "host-monitor",
+              "anchor": "wall",
+              "kind": "lifesign-screen",
+              "x": 420,
+              "count": 3,
+              "spacing": 360,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "ward-light",
+              "anchor": "ceiling",
+              "kind": "ward-strip",
+              "x": 320,
+              "count": 4,
+              "spacing": 320,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-pallet",
+            "gym-equipment"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar09-host-room-v110-room-2",
+          "name": "Salle des hôtes",
+          "x0": 1750,
+          "x1": 3500,
+          "viewMode": "depth-25d",
+          "function": "host-recovery",
+          "visualSignature": "grand espace clinique devenu chaotique, civières et matériel déplacé par la fuite",
+          "propClusters": [
+            {
+              "id": "host-gurney",
+              "anchor": "floor",
+              "kind": "host-gurney",
+              "x": 1900,
+              "count": 4,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "host-oxygen",
+              "anchor": "wall",
+              "kind": "oxygen-panel",
+              "x": 2160,
+              "count": 3,
+              "spacing": 320,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "host-curtain",
+              "anchor": "ceiling",
+              "kind": "medical-curtain-rail",
+              "x": 1880,
+              "count": 3,
+              "spacing": 400,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "dock-crane",
+            "basket-hoop"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar09-host-room-v110-room-3",
+          "name": "Zone Purvis",
+          "x0": 3500,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "purvis-rescue",
+          "visualSignature": "poste de survie isolé avec Purvis, outils médicaux et sortie vers niveau bas",
+          "propClusters": [
+            {
+              "id": "purvis-bed",
+              "anchor": "floor",
+              "kind": "medical-bed",
+              "x": 3970,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "purvis-monitor",
+              "anchor": "wall",
+              "kind": "patient-screen",
+              "x": 4200,
+              "count": 2,
+              "spacing": 160,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "med-case",
+              "anchor": "floor",
+              "kind": "med-case",
+              "x": 4520,
+              "count": 2,
+              "spacing": 220,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "route-low",
+              "anchor": "wall",
+              "kind": "lower-deck-arrow",
+              "x": 4820,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "hive-resin",
+            "cargo-forklift"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          }
+        ],
+        "ladders": [],
+        "doors": [
+          {
+            "id": "ar110-hostward-a",
+            "x": 1750,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-hostward-b",
+            "x": 3500,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar93-purvis-rescue",
+            "type": "escort",
+            "x": 4020,
+            "label": "LIBÉRER PURVIS"
+          }
+        ],
+        "encounterSpawns": []
+      },
+      "audit": {
+        "chapterId": "ar09-host-room",
+        "title": "Les hôtes",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Zone d’incubation -> victimes/cryotubes ouverts -> Purvis vivant rejoint le groupe"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar10-flooded-kitchen",
+      "title": "Cuisines inondées",
+      "filmSequence": "Cooling tower approach -> flooded galley ~90 ft -> freight elevator exit",
+      "continuity": "flooded-galley",
+      "basis": [
+        "flooded",
+        "auriga"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar10-flooded-kitchen-v110-room-1",
+          "name": "Approche cooling tanks",
+          "x0": 80,
+          "x1": 1300,
+          "viewMode": "profile-2d",
+          "function": "cooling-approach",
+          "visualSignature": "vannes ouvertes, conduites de refroidissement, eau qui monte",
+          "propClusters": [
+            {
+              "id": "cooling-pipe",
+              "anchor": "ceiling",
+              "kind": "cooling-pipe",
+              "x": 220,
+              "count": 4,
+              "spacing": 250,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "valve-bank",
+              "anchor": "wall",
+              "kind": "cooling-valve",
+              "x": 420,
+              "count": 3,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "water-line",
+              "anchor": "wall",
+              "kind": "waterline-mark",
+              "x": 620,
+              "count": 2,
+              "spacing": 340,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-crate",
+            "hive-resin"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar10-flooded-kitchen-v110-room-2",
+          "name": "Galley submergée",
+          "x0": 1300,
+          "x1": 4100,
+          "viewMode": "profile-2d",
+          "function": "underwater-galley",
+          "visualSignature": "hottes, plans de travail, lignes de carrelage et rangements fixes visibles sous l’eau",
+          "propClusters": [
+            {
+              "id": "galley-hood",
+              "anchor": "ceiling",
+              "kind": "extract-hood",
+              "x": 1500,
+              "count": 4,
+              "spacing": 560,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "galley-counter",
+              "anchor": "floor",
+              "kind": "kitchen-counter",
+              "x": 1600,
+              "count": 4,
+              "spacing": 540,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "galley-rack",
+              "anchor": "wall",
+              "kind": "dish-rack",
+              "x": 1800,
+              "count": 4,
+              "spacing": 520,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "galley-door",
+              "anchor": "wall",
+              "kind": "watertight-door",
+              "x": 3880,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "floating-crate-random",
+            "gym-bench"
+          ],
+          "notes": "Séquence 2D protégée ; aucun décor ne masque la trajectoire de nage."
+        },
+        {
+          "id": "ar10-flooded-kitchen-v110-room-3",
+          "name": "Puits du freight elevator",
+          "x0": 4100,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "freight-exit",
+          "visualSignature": "échelle, cage d’ascenseur, palier sec, œufs visibles plus haut mais pas encore attaquants",
+          "propClusters": [
+            {
+              "id": "lift-guide",
+              "anchor": "wall",
+              "kind": "freight-guide",
+              "x": 4260,
+              "count": 3,
+              "spacing": 220,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "ladder-frame",
+              "anchor": "wall",
+              "kind": "shaft-ladder-frame",
+              "x": 4480,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "lift-panel",
+              "anchor": "wall",
+              "kind": "freight-control",
+              "x": 4820,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "conference-table",
+            "clone-vat"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          },
+          {
+            "x": 4200,
+            "w": 820,
+            "yOffset": -220,
+            "h": 24,
+            "art": "freight-landing"
+          }
+        ],
+        "ladders": [
+          {
+            "id": "ar93-water-entry",
+            "x": 1180,
+            "topOffset": -80,
+            "bottomOffset": 0,
+            "w": 52
+          },
+          {
+            "id": "ar93-water-exit",
+            "x": 4420,
+            "topOffset": -220,
+            "bottomOffset": 0,
+            "w": 52
+          }
+        ],
+        "doors": [
+          {
+            "id": "ar110-water-a",
+            "x": 1300,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-water-b",
+            "x": 4100,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [],
+        "hazards": [
+          {
+            "id": "ar93-flood",
+            "kind": "flood",
+            "x": 1250,
+            "w": 2850,
+            "yOffset": -245,
+            "h": 245,
+            "active": true,
+            "damage": 0,
+            "slow": 0.62
+          }
+        ],
+        "nodes": [
+          {
+            "id": "ar93-dive-entry",
+            "type": "swim",
+            "x": 1260,
+            "label": "ENTRER DANS LES CUISINES NOYÉES"
+          },
+          {
+            "id": "ar93-dive-exit",
+            "type": "swim",
+            "x": 4340,
+            "label": "SORTIE DU BASSIN"
+          }
+        ],
+        "encounterSpawns": [
+          2100,
+          3300
+        ]
+      },
+      "audit": {
+        "chapterId": "ar10-flooded-kitchen",
+        "title": "Cuisines inondées",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Cooling tower approach -> flooded galley ~90 ft -> freight elevator exit"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Vertical movement is the authored water entry/exit between cooling tanks, flooded galley and the freight-elevator well."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar11-shaft",
+      "title": "Le monte-charge",
+      "filmSequence": "Freight elevator base -> egg/facehugger trap -> vertical escape to upper landing",
+      "continuity": "freight-shaft",
+      "basis": [
+        "flooded",
+        "auriga"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar11-shaft-v110-room-1",
+          "name": "Base du freight elevator",
+          "x0": 80,
+          "x1": 1600,
+          "viewMode": "profile-2d",
+          "function": "shaft-base",
+          "visualSignature": "cage d’ascenseur, câbles, palier, commandes",
+          "propClusters": [
+            {
+              "id": "shaft-guide",
+              "anchor": "wall",
+              "kind": "elevator-guide",
+              "x": 300,
+              "count": 3,
+              "spacing": 310,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "shaft-cable",
+              "anchor": "ceiling",
+              "kind": "lift-cable",
+              "x": 420,
+              "count": 4,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "shaft-panel",
+              "anchor": "wall",
+              "kind": "lift-control",
+              "x": 1260,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "medical-bed",
+            "dock-pallet"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar11-shaft-v110-room-2",
+          "name": "Piège d’œufs",
+          "x0": 1600,
+          "x1": 3400,
+          "viewMode": "profile-2d",
+          "function": "egg-trap",
+          "visualSignature": "œufs placés près du chemin vertical, membrane/mucus localisés, grenades/attaque Christie",
+          "propClusters": [
+            {
+              "id": "egg-clutch",
+              "anchor": "floor",
+              "kind": "egg-cluster",
+              "x": 1900,
+              "count": 4,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "resin-local",
+              "anchor": "wall",
+              "kind": "resin-patch",
+              "x": 1980,
+              "count": 3,
+              "spacing": 420,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "shaft-rib",
+              "anchor": "wall",
+              "kind": "shaft-rib",
+              "x": 1720,
+              "count": 3,
+              "spacing": 520,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "royal-throne",
+            "cargo-forklift"
+          ],
+          "notes": "Résine localisée : le shaft reste majoritairement Auriga."
+        },
+        {
+          "id": "ar11-shaft-v110-room-3",
+          "name": "Échelle / palier haut",
+          "x0": 3400,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "vertical-exit",
+          "visualSignature": "montée lisible, numéros de pont, palier de sortie vers service",
+          "propClusters": [
+            {
+              "id": "upper-ladder",
+              "anchor": "wall",
+              "kind": "shaft-ladder",
+              "x": 3620,
+              "count": 2,
+              "spacing": 620,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "deck-number",
+              "anchor": "wall",
+              "kind": "deck-number",
+              "x": 3800,
+              "count": 3,
+              "spacing": 430,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "upper-guide",
+              "anchor": "wall",
+              "kind": "elevator-guide",
+              "x": 4320,
+              "count": 2,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "basket-hoop",
+            "host-gurney"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          },
+          {
+            "x": 380,
+            "w": 760,
+            "yOffset": -110,
+            "h": 24,
+            "art": "shaft-base"
+          },
+          {
+            "x": 1700,
+            "w": 900,
+            "yOffset": -210,
+            "h": 24,
+            "art": "shaft-mid"
+          },
+          {
+            "x": 3000,
+            "w": 820,
+            "yOffset": -340,
+            "h": 24,
+            "art": "shaft-high"
+          },
+          {
+            "x": 4200,
+            "w": 720,
+            "yOffset": -190,
+            "h": 24,
+            "art": "shaft-exit"
+          }
+        ],
+        "ladders": [
+          {
+            "id": "ar93-shaft-a",
+            "x": 2050,
+            "topOffset": -210,
+            "bottomOffset": 0,
+            "w": 52
+          },
+          {
+            "id": "ar93-shaft-b",
+            "x": 3330,
+            "topOffset": -340,
+            "bottomOffset": 0,
+            "w": 52
+          },
+          {
+            "id": "ar93-shaft-c",
+            "x": 4460,
+            "topOffset": -190,
+            "bottomOffset": 0,
+            "w": 52
+          }
+        ],
+        "lifts": [
+          {
+            "id": "ar93-monte-charge",
+            "x": 4580,
+            "w": 300,
+            "h": 24,
+            "yOffset": -18,
+            "baseOffset": -18,
+            "topOffset": -300,
+            "art": "lift",
+            "phase": 1.2
+          }
+        ],
+        "doors": [
+          {
+            "id": "ar110-shaft-a",
+            "x": 1600,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-shaft-b",
+            "x": 3400,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar93-egg-clutch",
+            "type": "egg-clutch",
+            "x": 2400,
+            "label": "NID D’ŒUFS"
+          }
+        ],
+        "encounterSpawns": [
+          2050,
+          2450,
+          2860,
+          3360,
+          4100
+        ]
+      },
+      "audit": {
+        "chapterId": "ar11-shaft",
+        "title": "Le monte-charge",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Freight elevator base -> egg/facehugger trap -> vertical escape to upper landing"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "The chapter is explicitly the freight-elevator shaft; ladders and lift travel are the spatial premise rather than optional decoration."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar12-betrayal",
+      "title": "Trahison",
+      "filmSequence": "Coursive service -> Wren récupère arme/contrôle -> fusillade et regroupement",
+      "continuity": "service-standoff",
+      "basis": [
+        "auriga"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar12-betrayal-v110-room-1",
+          "name": "Coursive de service",
+          "x0": 80,
+          "x1": 1700,
+          "viewMode": "depth-25d",
+          "function": "service-corridor",
+          "visualSignature": "large corridor technique, colonnes, maintenance, couverture ancrée à la structure",
+          "propClusters": [
+            {
+              "id": "svc-column",
+              "anchor": "wall",
+              "kind": "service-column",
+              "x": 260,
+              "count": 3,
+              "spacing": 400,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "svc-pipe",
+              "anchor": "ceiling",
+              "kind": "service-pipe",
+              "x": 300,
+              "count": 4,
+              "spacing": 340,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "svc-cart",
+              "anchor": "floor",
+              "kind": "maintenance-cart",
+              "x": 1000,
+              "count": 2,
+              "spacing": 350,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "conference-table",
+            "clone-vat"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar12-betrayal-v110-room-2",
+          "name": "Point de rupture Wren",
+          "x0": 1700,
+          "x1": 3400,
+          "viewMode": "depth-25d",
+          "function": "betrayal-standoff",
+          "visualSignature": "portes transversales, niches techniques, couverture crédible ; pas de caisses isolées",
+          "propClusters": [
+            {
+              "id": "wren-door",
+              "anchor": "wall",
+              "kind": "armored-door",
+              "x": 1850,
+              "count": 2,
+              "spacing": 1180,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "wren-niche",
+              "anchor": "wall",
+              "kind": "service-niche",
+              "x": 2140,
+              "count": 3,
+              "spacing": 360,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "wren-console",
+              "anchor": "floor",
+              "kind": "service-console",
+              "x": 2960,
+              "count": 2,
+              "spacing": 220,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "dock-crane",
+            "basket-hoop"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar12-betrayal-v110-room-3",
+          "name": "Regroupement blessés",
+          "x0": 3400,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "regroup",
+          "visualSignature": "couloir plus étroit, panneaux ouverts, accès à la chapelle",
+          "propClusters": [
+            {
+              "id": "regroup-panel",
+              "anchor": "wall",
+              "kind": "open-panel",
+              "x": 3580,
+              "count": 3,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "regroup-med",
+              "anchor": "floor",
+              "kind": "field-med-case",
+              "x": 4100,
+              "count": 2,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "chapel-arrow",
+              "anchor": "wall",
+              "kind": "chapel-route-arrow",
+              "x": 4660,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-pallet",
+            "royal-resin"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          }
+        ],
+        "ladders": [],
+        "doors": [
+          {
+            "id": "ar110-betray-a",
+            "x": 1700,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-betray-b",
+            "x": 3400,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [
+          {
+            "id": "ar93-betrayal-cover-a",
+            "x": 2060,
+            "yOffset": -86,
+            "w": 150,
+            "h": 86
+          },
+          {
+            "id": "ar93-betrayal-cover-b",
+            "x": 3040,
+            "yOffset": -72,
+            "w": 130,
+            "h": 72
+          }
+        ],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar93-wren-ambush",
+            "type": "betrayal",
+            "x": 2580,
+            "label": "CONTACT · WREN"
+          }
+        ],
+        "encounterSpawns": [
+          2180,
+          3120
+        ]
+      },
+      "audit": {
+        "chapterId": "ar12-betrayal",
+        "title": "Trahison",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Coursive service -> Wren récupère arme/contrôle -> fusillade et regroupement"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar13-call",
+      "title": "Call",
+      "filmSequence": "Accès chapelle -> connexion manuelle de Call à FATHER -> redirection/navigation",
+      "continuity": "chapel-father",
+      "basis": [
+        "chapel",
+        "auriga"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar13-call-v110-room-1",
+          "name": "Chapelle",
+          "x0": 80,
+          "x1": 1750,
+          "viewMode": "profile-2d",
+          "function": "chapel",
+          "visualSignature": "espace calme, bancs simples, symboles minimalistes, ports techniques intégrés aux murs",
+          "propClusters": [
+            {
+              "id": "chapel-bench",
+              "anchor": "floor",
+              "kind": "chapel-bench",
+              "x": 320,
+              "count": 4,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "chapel-light",
+              "anchor": "ceiling",
+              "kind": "chapel-strip",
+              "x": 300,
+              "count": 4,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "chapel-port",
+              "anchor": "wall",
+              "kind": "manual-port",
+              "x": 1320,
+              "count": 2,
+              "spacing": 180,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "server-rack-wallpaper",
+            "cargo-crate"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar13-call-v110-room-2",
+          "name": "Interface FATHER",
+          "x0": 1750,
+          "x1": 3550,
+          "viewMode": "profile-2d",
+          "function": "manual-mainframe",
+          "visualSignature": "alcôve technique verticale mais accessible manuellement ; fibres, ports, relayage vocal",
+          "propClusters": [
+            {
+              "id": "father-port",
+              "anchor": "wall",
+              "kind": "father-manual-port",
+              "x": 2050,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "father-fiber",
+              "anchor": "wall",
+              "kind": "fiber-column",
+              "x": 2300,
+              "count": 3,
+              "spacing": 250,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "father-status",
+              "anchor": "wall",
+              "kind": "father-status",
+              "x": 2860,
+              "count": 3,
+              "spacing": 180,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "father-coolant",
+              "anchor": "ceiling",
+              "kind": "coolant-line",
+              "x": 2050,
+              "count": 3,
+              "spacing": 350,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "generic-server-wall",
+            "basket-rack"
+          ],
+          "notes": "FATHER est intégré à la chapelle, pas une cathédrale data arbitraire."
+        },
+        {
+          "id": "ar13-call-v110-room-3",
+          "name": "Relais navigation",
+          "x0": 3550,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "navigation",
+          "visualSignature": "cartographie de trajectoire, écrans de secteurs, sortie vers Level 1",
+          "propClusters": [
+            {
+              "id": "nav-map",
+              "anchor": "wall",
+              "kind": "navigation-map",
+              "x": 3780,
+              "count": 2,
+              "spacing": 330,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "nav-console",
+              "anchor": "floor",
+              "kind": "navigation-console",
+              "x": 4140,
+              "count": 3,
+              "spacing": 220,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "level1-arrow",
+              "anchor": "wall",
+              "kind": "level1-route-arrow",
+              "x": 4740,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "medical-gurney",
+            "hive-resin"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          }
+        ],
+        "ladders": [],
+        "doors": [
+          {
+            "id": "ar110-chapel-a",
+            "x": 1750,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-chapel-b",
+            "x": 3550,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar93-father-terminal",
+            "type": "father",
+            "x": 2360,
+            "label": "FATHER · INTERFACE AUTON"
+          }
+        ],
+        "encounterSpawns": []
+      },
+      "audit": {
+        "chapterId": "ar13-call",
+        "title": "Call",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Accès chapelle -> connexion manuelle de Call à FATHER -> redirection/navigation"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar14-purvis",
+      "title": "Compte à rebours biologique",
+      "filmSequence": "Level 1 vers Betty -> emergency override 45V -> confrontation Wren/Purvis",
+      "continuity": "level1-to-betty",
+      "basis": [
+        "auriga",
+        "betty"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar14-purvis-v110-room-1",
+          "name": "Accès Level 1",
+          "x0": 80,
+          "x1": 1750,
+          "viewMode": "profile-2d",
+          "function": "level1-route",
+          "visualSignature": "couloir militaire balisé vers dock, panneaux endommagés, trajectoire directe",
+          "propClusters": [
+            {
+              "id": "l1-sign",
+              "anchor": "wall",
+              "kind": "level1-sign",
+              "x": 320,
+              "count": 3,
+              "spacing": 390,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "l1-panel",
+              "anchor": "wall",
+              "kind": "emergency-panel",
+              "x": 820,
+              "count": 2,
+              "spacing": 420,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "l1-cable",
+              "anchor": "ceiling",
+              "kind": "damaged-cable",
+              "x": 600,
+              "count": 3,
+              "spacing": 330,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "gym-prop",
+            "medical-gurney"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar14-purvis-v110-room-2",
+          "name": "Console 45V",
+          "x0": 1750,
+          "x1": 3350,
+          "viewMode": "profile-2d",
+          "function": "override-corridor",
+          "visualSignature": "porte basse, lecteur paume, console override, lumière coupée lors de l’intervention de Call",
+          "propClusters": [
+            {
+              "id": "45v-reader",
+              "anchor": "wall",
+              "kind": "handprint-reader",
+              "x": 2160,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "45v-console",
+              "anchor": "wall",
+              "kind": "console-45v",
+              "x": 2450,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "45v-door",
+              "anchor": "wall",
+              "kind": "low-clearance-door",
+              "x": 3020,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "45v-emergency",
+              "anchor": "ceiling",
+              "kind": "emergency-strip",
+              "x": 1850,
+              "count": 4,
+              "spacing": 320,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-pallet",
+            "basket-hoop"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar14-purvis-v110-room-3",
+          "name": "Confrontation près du Betty",
+          "x0": 3350,
+          "x1": 5120,
+          "viewMode": "depth-25d",
+          "function": "purvis-wren",
+          "visualSignature": "espace dock/service permettant Purvis/Wren/chestburster sans obstacle décoratif devant la scène",
+          "propClusters": [
+            {
+              "id": "betty-access",
+              "anchor": "wall",
+              "kind": "dock-access-frame",
+              "x": 3740,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "service-cart",
+              "anchor": "floor",
+              "kind": "service-cart",
+              "x": 4080,
+              "count": 2,
+              "spacing": 340,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "dock-sign",
+              "anchor": "wall",
+              "kind": "betty-route-arrow",
+              "x": 4700,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "dense-crate-field",
+            "royal-resin"
+          ],
+          "notes": "Zone d’action volontairement ouverte autour de Wren et Purvis."
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          }
+        ],
+        "ladders": [],
+        "doors": [
+          {
+            "id": "ar110-purvis-a",
+            "x": 1750,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-purvis-b",
+            "x": 3350,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [
+          {
+            "id": "ar110-purvis-cover",
+            "x": 4100,
+            "yOffset": -64,
+            "w": 130,
+            "h": 64
+          }
+        ],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar93-wren-confrontation",
+            "type": "purvis",
+            "x": 4210,
+            "label": "WREN · CONFRONTATION"
+          }
+        ],
+        "encounterSpawns": []
+      },
+      "audit": {
+        "chapterId": "ar14-purvis",
+        "title": "Compte à rebours biologique",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Level 1 vers Betty -> emergency override 45V -> confrontation Wren/Purvis"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar15-hive",
+      "title": "La ruche de l’Auriga",
+      "filmSequence": "Coursive contaminée -> capture de Ripley -> descente vers hive/waste tank",
+      "continuity": "hive-transition",
+      "basis": [
+        "hive",
+        "auriga"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar15-hive-v110-room-1",
+          "name": "Coursive contaminée",
+          "x0": 80,
+          "x1": 1700,
+          "viewMode": "profile-2d",
+          "function": "contamination-edge",
+          "visualSignature": "structure Auriga encore dominante, résine seulement dans angles et autour des ouvertures",
+          "propClusters": [
+            {
+              "id": "hive-rib-start",
+              "anchor": "wall",
+              "kind": "resin-edge",
+              "x": 300,
+              "count": 4,
+              "spacing": 320,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "auriga-rib",
+              "anchor": "wall",
+              "kind": "auriga-rib",
+              "x": 420,
+              "count": 3,
+              "spacing": 420,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "hive-drip",
+              "anchor": "ceiling",
+              "kind": "resin-drip",
+              "x": 880,
+              "count": 3,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "full-resin-wallpaper",
+            "royal-throne"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar15-hive-v110-room-2",
+          "name": "Gorge de capture",
+          "x0": 1700,
+          "x1": 3300,
+          "viewMode": "profile-2d",
+          "function": "capture-throat",
+          "visualSignature": "passage étroit où la résine domine progressivement, peu de props métalliques",
+          "propClusters": [
+            {
+              "id": "capture-resin",
+              "anchor": "wall",
+              "kind": "resin-throat",
+              "x": 1820,
+              "count": 4,
+              "spacing": 330,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "capture-membrane",
+              "anchor": "ceiling",
+              "kind": "membrane-fold",
+              "x": 1940,
+              "count": 3,
+              "spacing": 380,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "capture-floor",
+              "anchor": "floor",
+              "kind": "resin-ridge",
+              "x": 2100,
+              "count": 3,
+              "spacing": 360,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-crate",
+            "science-console"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar15-hive-v110-room-3",
+          "name": "Hive / waste tank",
+          "x0": 3300,
+          "x1": 5120,
+          "viewMode": "depth-25d",
+          "function": "main-hive",
+          "visualSignature": "grand volume bas, cocons, structures Auriga visibles sous résine, chemins organiques lisibles",
+          "propClusters": [
+            {
+              "id": "hive-cocoon",
+              "anchor": "wall",
+              "kind": "host-cocoon",
+              "x": 3500,
+              "count": 3,
+              "spacing": 380,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "hive-rib",
+              "anchor": "ceiling",
+              "kind": "rib-canopy",
+              "x": 3420,
+              "count": 4,
+              "spacing": 410,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "hive-mound",
+              "anchor": "floor",
+              "kind": "resin-mound",
+              "x": 3700,
+              "count": 4,
+              "spacing": 340,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "hive-auriga-remnant",
+              "anchor": "wall",
+              "kind": "auriga-rib-remnant",
+              "x": 4600,
+              "count": 2,
+              "spacing": 220,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "random-medical",
+            "dock-crane"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          },
+          {
+            "x": 3540,
+            "w": 700,
+            "yOffset": -95,
+            "h": 24,
+            "art": "resin-path"
+          },
+          {
+            "x": 4380,
+            "w": 620,
+            "yOffset": -145,
+            "h": 24,
+            "art": "resin-path"
+          }
+        ],
+        "ladders": [
+          {
+            "id": "ar110-hive-drop",
+            "x": 4480,
+            "topOffset": -145,
+            "bottomOffset": 0,
+            "w": 52
+          }
+        ],
+        "doors": [
+          {
+            "id": "ar110-hive-a",
+            "x": 1700,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-hive-b",
+            "x": 3300,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [],
+        "hazards": [
+          {
+            "id": "ar93-hive-acid-a",
+            "kind": "acid",
+            "x": 3660,
+            "w": 220,
+            "yOffset": -28,
+            "h": 28,
+            "active": true,
+            "damage": 15
+          },
+          {
+            "id": "ar93-hive-acid-b",
+            "kind": "acid",
+            "x": 4520,
+            "w": 200,
+            "yOffset": -28,
+            "h": 28,
+            "active": true,
+            "damage": 15
+          }
+        ],
+        "nodes": [
+          {
+            "id": "ar93-hive-capture",
+            "type": "capture",
+            "x": 2450,
+            "label": "CAPTURE"
+          }
+        ],
+        "encounterSpawns": [
+          1180,
+          1900,
+          2680,
+          3720,
+          4440
+        ]
+      },
+      "audit": {
+        "chapterId": "ar15-hive",
+        "title": "La ruche de l’Auriga",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Coursive contaminée -> capture de Ripley -> descente vers hive/waste tank"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "A single damaged Auriga service descent is retained under resin to connect the contamination threshold to the lower waste-tank hive."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar16-queen-birth",
+      "title": "Mutation de la Reine",
+      "filmSequence": "Hive bas -> Reine avec nouvel utérus -> Gediman cocooné",
+      "continuity": "royal-waste-tank",
+      "basis": [
+        "hive"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar16-queen-birth-v110-room-1",
+          "name": "Seuil royal",
+          "x0": 80,
+          "x1": 1650,
+          "viewMode": "depth-25d",
+          "function": "royal-threshold",
+          "visualSignature": "passage large, résine plus épaisse, silhouette du volume royal au fond",
+          "propClusters": [
+            {
+              "id": "royal-rib",
+              "anchor": "ceiling",
+              "kind": "royal-rib",
+              "x": 260,
+              "count": 3,
+              "spacing": 380,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "royal-pool",
+              "anchor": "floor",
+              "kind": "mucus-pool",
+              "x": 520,
+              "count": 2,
+              "spacing": 520,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "royal-buttress",
+              "anchor": "floor",
+              "kind": "resin-buttress",
+              "x": 1050,
+              "count": 2,
+              "spacing": 360,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "military-crate",
+            "conference-table"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar16-queen-birth-v110-room-2",
+          "name": "Nid de la Reine",
+          "x0": 1650,
+          "x1": 3850,
+          "viewMode": "depth-25d",
+          "function": "queen-womb",
+          "visualSignature": "espace ouvert, Reine/utérus comme seul point focal, pas de plateformes décoratives devant elle",
+          "propClusters": [
+            {
+              "id": "queen-dais",
+              "anchor": "floor",
+              "kind": "queen-nest",
+              "x": 2350,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "womb-membrane",
+              "anchor": "wall",
+              "kind": "womb-membrane",
+              "x": 2600,
+              "count": 2,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "royal-canopy",
+              "anchor": "ceiling",
+              "kind": "royal-canopy",
+              "x": 2020,
+              "count": 3,
+              "spacing": 620,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-pallet",
+            "science-console"
+          ],
+          "notes": "Grande zone respirante autour de la Reine."
+        },
+        {
+          "id": "ar16-queen-birth-v110-room-3",
+          "name": "Cocon Gediman",
+          "x0": 3850,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "gediman-cocoon",
+          "visualSignature": "paroi organique, cocon unique, sortie étroite vers la chambre du Newborn",
+          "propClusters": [
+            {
+              "id": "gediman-cocoon",
+              "anchor": "wall",
+              "kind": "host-cocoon",
+              "x": 4250,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "cocoon-strand",
+              "anchor": "ceiling",
+              "kind": "cocoon-strand",
+              "x": 4020,
+              "count": 3,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "exit-throat",
+              "anchor": "wall",
+              "kind": "organic-throat",
+              "x": 4850,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "medical-bed",
+            "betty-toolbox"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          }
+        ],
+        "ladders": [],
+        "doors": [
+          {
+            "id": "ar110-queen-a",
+            "x": 1650,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-queen-b",
+            "x": 3850,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar93-queen-womb",
+            "type": "queen",
+            "x": 2620,
+            "label": "UTÉRUS DE LA REINE"
+          }
+        ],
+        "encounterSpawns": []
+      },
+      "audit": {
+        "chapterId": "ar16-queen-birth",
+        "title": "Mutation de la Reine",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Hive bas -> Reine avec nouvel utérus -> Gediman cocooné"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar17-newborn",
+      "title": "Le Newborn",
+      "filmSequence": "Naissance dans la même chambre royale -> meurtre de la Reine/Gediman -> fuite de Ripley",
+      "continuity": "royal-waste-tank",
+      "basis": [
+        "hive"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar17-newborn-v110-room-1",
+          "name": "Chambre de naissance",
+          "x0": 80,
+          "x1": 2050,
+          "viewMode": "depth-25d",
+          "function": "newborn-birth",
+          "visualSignature": "même architecture que le chapitre 16 mais état après naissance : membrane rompue, liquide, Reine blessée",
+          "propClusters": [
+            {
+              "id": "birth-nest",
+              "anchor": "floor",
+              "kind": "queen-nest-broken",
+              "x": 680,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "birth-fluid",
+              "anchor": "floor",
+              "kind": "birth-fluid",
+              "x": 920,
+              "count": 2,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "birth-membrane",
+              "anchor": "wall",
+              "kind": "torn-womb",
+              "x": 1240,
+              "count": 2,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "military-crate",
+            "lab-console"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar17-newborn-v110-room-2",
+          "name": "Zone Reine / Gediman",
+          "x0": 2050,
+          "x1": 3700,
+          "viewMode": "depth-25d",
+          "function": "newborn-violence",
+          "visualSignature": "corps de la Reine, cocon Gediman, circulation autour du Newborn",
+          "propClusters": [
+            {
+              "id": "queen-remains",
+              "anchor": "floor",
+              "kind": "queen-remains",
+              "x": 2450,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "gediman-cocoon",
+              "anchor": "wall",
+              "kind": "host-cocoon",
+              "x": 3020,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "royal-rib",
+              "anchor": "ceiling",
+              "kind": "royal-rib",
+              "x": 2240,
+              "count": 3,
+              "spacing": 420,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "random-cover",
+            "cargo-forklift"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar17-newborn-v110-room-3",
+          "name": "Throat de sortie",
+          "x0": 3700,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "escape-throat",
+          "visualSignature": "sortie organique étroite revenant vers structure Auriga",
+          "propClusters": [
+            {
+              "id": "exit-resin",
+              "anchor": "wall",
+              "kind": "resin-throat",
+              "x": 3880,
+              "count": 3,
+              "spacing": 330,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "exit-metal",
+              "anchor": "wall",
+              "kind": "auriga-rib-remnant",
+              "x": 4480,
+              "count": 2,
+              "spacing": 250,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "escape-sign",
+              "anchor": "wall",
+              "kind": "dock-route-damaged",
+              "x": 4780,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "basket-hoop",
+            "medical-gurney"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          }
+        ],
+        "ladders": [],
+        "doors": [
+          {
+            "id": "ar110-newborn-a",
+            "x": 2050,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-newborn-b",
+            "x": 3700,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar93-newborn-birth",
+            "type": "birth",
+            "x": 1050,
+            "label": "NAISSANCE DU NEWBORN"
+          }
+        ],
+        "encounterSpawns": []
+      },
+      "audit": {
+        "chapterId": "ar17-newborn",
+        "title": "Le Newborn",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Naissance dans la même chambre royale -> meurtre de la Reine/Gediman -> fuite de Ripley"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar18-run-to-betty",
+      "title": "Course vers le Betty",
+      "filmSequence": "Level 1 endommagé -> baie d’amarrage -> rampe du Betty avant impact",
+      "continuity": "dock-escape",
+      "basis": [
+        "auriga",
+        "dock",
+        "betty"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar18-run-to-betty-v110-room-1",
+          "name": "Level 1 en rupture",
+          "x0": 80,
+          "x1": 1750,
+          "viewMode": "profile-2d",
+          "function": "escape-corridor",
+          "visualSignature": "même grammaire Level 1 du chapitre 14 mais dégâts cohérents : câbles, fumée, panneaux tombés",
+          "propClusters": [
+            {
+              "id": "escape-cable",
+              "anchor": "ceiling",
+              "kind": "hanging-cable",
+              "x": 260,
+              "count": 4,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "escape-panel",
+              "anchor": "wall",
+              "kind": "broken-panel",
+              "x": 420,
+              "count": 3,
+              "spacing": 350,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "escape-debris",
+              "anchor": "floor",
+              "kind": "directional-debris",
+              "x": 760,
+              "count": 3,
+              "spacing": 320,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "clone-vat",
+            "basket-hoop"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar18-run-to-betty-v110-room-2",
+          "name": "Baie principale",
+          "x0": 1750,
+          "x1": 3900,
+          "viewMode": "depth-25d",
+          "function": "damaged-dock",
+          "visualSignature": "même baie du chapitre 2, maintenant éclairage rouge, bras arrêtés, fumée, chemin central toujours lisible",
+          "propClusters": [
+            {
+              "id": "dock-gantry-dmg",
+              "anchor": "ceiling",
+              "kind": "overhead-gantry-damaged",
+              "x": 1880,
+              "count": 3,
+              "spacing": 590,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "dock-clamp-dmg",
+              "anchor": "floor",
+              "kind": "mag-clamp-damaged",
+              "x": 2220,
+              "count": 3,
+              "spacing": 420,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "dock-smoke",
+              "anchor": "wall",
+              "kind": "steam-manifold-damaged",
+              "x": 3100,
+              "count": 2,
+              "spacing": 260,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "betty-silhouette",
+              "anchor": "wall",
+              "kind": "betty-silhouette",
+              "x": 3350,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "medical-bed",
+            "royal-throne"
+          ],
+          "notes": "Réutilisation spatiale volontaire : le joueur reconnaît la baie du début."
+        },
+        {
+          "id": "ar18-run-to-betty-v110-room-3",
+          "name": "Rampe du Betty",
+          "x0": 3900,
+          "x1": 5120,
+          "viewMode": "depth-25d",
+          "function": "betty-ramp",
+          "visualSignature": "rampe étroite, plaques Betty, dernier passage Auriga -> Betty",
+          "propClusters": [
+            {
+              "id": "betty-ramp",
+              "anchor": "floor",
+              "kind": "betty-ramp",
+              "x": 4140,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "betty-cable",
+              "anchor": "wall",
+              "kind": "betty-cable",
+              "x": 4360,
+              "count": 3,
+              "spacing": 220,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "betty-worklight",
+              "anchor": "wall",
+              "kind": "betty-worklight",
+              "x": 4580,
+              "count": 2,
+              "spacing": 210,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-stack-random",
+            "lab-console"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          },
+          {
+            "x": 2100,
+            "w": 620,
+            "yOffset": -90,
+            "h": 24,
+            "art": "damaged-gantry"
+          },
+          {
+            "x": 3100,
+            "w": 520,
+            "yOffset": -125,
+            "h": 24,
+            "art": "damaged-gantry"
+          }
+        ],
+        "ladders": [
+          {
+            "id": "ar110-run-a",
+            "x": 2350,
+            "topOffset": -90,
+            "bottomOffset": 0,
+            "w": 52
+          },
+          {
+            "id": "ar110-run-b",
+            "x": 3340,
+            "topOffset": -125,
+            "bottomOffset": 0,
+            "w": 52
+          }
+        ],
+        "doors": [
+          {
+            "id": "ar110-run-a-door",
+            "x": 1750,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-run-b-door",
+            "x": 3900,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [],
+        "hazards": [
+          {
+            "id": "ar93-run-fire-a",
+            "kind": "fire",
+            "x": 1440,
+            "w": 260,
+            "yOffset": -44,
+            "h": 44,
+            "active": true,
+            "damage": 16
+          },
+          {
+            "id": "ar93-run-fire-b",
+            "kind": "fire",
+            "x": 3480,
+            "w": 240,
+            "yOffset": -44,
+            "h": 44,
+            "active": true,
+            "damage": 16
+          }
+        ],
+        "nodes": [
+          {
+            "id": "ar93-betty-ramp",
+            "type": "escape",
+            "x": 4540,
+            "label": "RAMPE DU BETTY"
+          }
+        ],
+        "encounterSpawns": [
+          1260,
+          2380,
+          3360,
+          4200
+        ]
+      },
+      "audit": {
+        "chapterId": "ar18-run-to-betty",
+        "title": "Course vers le Betty",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Level 1 endommagé -> baie d’amarrage -> rampe du Betty avant impact"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "The player reuses damaged dock gantries already learned in chapter 2 during the escape; no new arbitrary vertical route is introduced."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar19-newborn-aboard",
+      "title": "Passager clandestin",
+      "filmSequence": "Betty cargo hold -> auxiliary/service route -> Newborn corners Call and kills Distephano",
+      "continuity": "betty-interior",
+      "basis": [
+        "betty"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar19-newborn-aboard-v110-room-1",
+          "name": "Soute du Betty",
+          "x0": 80,
+          "x1": 1900,
+          "viewMode": "profile-2d",
+          "function": "cargo-hold",
+          "visualSignature": "vieux plancher grille, sacs/casiers crew, porte cargo, lumière chaude faible",
+          "propClusters": [
+            {
+              "id": "betty-bag",
+              "anchor": "floor",
+              "kind": "crew-cargo-bag",
+              "x": 300,
+              "count": 3,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "betty-tool",
+              "anchor": "floor",
+              "kind": "tool-box",
+              "x": 780,
+              "count": 2,
+              "spacing": 360,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "betty-patch",
+              "anchor": "wall",
+              "kind": "patch-plate",
+              "x": 420,
+              "count": 4,
+              "spacing": 310,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "betty-light",
+              "anchor": "ceiling",
+              "kind": "warm-worklight",
+              "x": 500,
+              "count": 3,
+              "spacing": 420,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "auriga-clinical",
+            "royal-resin"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar19-newborn-aboard-v110-room-2",
+          "name": "Service auxiliaire",
+          "x0": 1900,
+          "x1": 3400,
+          "viewMode": "profile-2d",
+          "function": "aux-pump",
+          "visualSignature": "tuyauterie ancienne, pompe auxiliaire, câbles apparents ; largeur réduite adaptée à Vriess",
+          "propClusters": [
+            {
+              "id": "aux-pump",
+              "anchor": "floor",
+              "kind": "auxiliary-pump",
+              "x": 2280,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "betty-pipe",
+              "anchor": "wall",
+              "kind": "betty-pipe",
+              "x": 1980,
+              "count": 4,
+              "spacing": 290,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "betty-cable",
+              "anchor": "ceiling",
+              "kind": "betty-cable",
+              "x": 2050,
+              "count": 3,
+              "spacing": 370,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "dock-crane",
+            "clone-vat"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar19-newborn-aboard-v110-room-3",
+          "name": "Cargo confrontation",
+          "x0": 3400,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "newborn-confrontation",
+          "visualSignature": "large baie cargo avec Call, Distephano et fenêtre visible ; décor réduit autour de l’action",
+          "propClusters": [
+            {
+              "id": "cargo-window",
+              "anchor": "wall",
+              "kind": "betty-view-window",
+              "x": 4100,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "cargo-door",
+              "anchor": "wall",
+              "kind": "cargo-bay-door",
+              "x": 4820,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "cargo-tiedown",
+              "anchor": "floor",
+              "kind": "tie-down",
+              "x": 3600,
+              "count": 3,
+              "spacing": 360,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "dense-crates",
+            "auriga-server"
+          ],
+          "notes": "Zone dégagée pour le Newborn ; pas de 2.5D forcée dans le Betty."
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          }
+        ],
+        "ladders": [],
+        "doors": [
+          {
+            "id": "ar110-betty-a",
+            "x": 1900,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar110-betty-b",
+            "x": 3400,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar93-distephano-point",
+            "type": "newborn",
+            "x": 4070,
+            "label": "CARGO HOLD"
+          }
+        ],
+        "encounterSpawns": [
+          3980
+        ]
+      },
+      "audit": {
+        "chapterId": "ar19-newborn-aboard",
+        "title": "Passager clandestin",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Betty cargo hold -> auxiliary/service route -> Newborn corners Call and kills Distephano"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    },
+    {
+      "id": "ar20-airlock",
+      "title": "Décompression",
+      "filmSequence": "Cargo/airlock du Betty -> hublot -> sang acide et décompression",
+      "continuity": "betty-final",
+      "basis": [
+        "betty"
+      ],
+      "spawnX": 180,
+      "stationX": 4840,
+      "rooms": [
+        {
+          "id": "ar20-airlock-v110-room-1",
+          "name": "Approche airlock",
+          "x0": 80,
+          "x1": 1850,
+          "viewMode": "profile-2d",
+          "function": "final-approach",
+          "visualSignature": "coursive Betty nue, main courante, éclairage chaud/urgence, aucune distraction",
+          "propClusters": [
+            {
+              "id": "airlock-rail",
+              "anchor": "wall",
+              "kind": "hand-rail",
+              "x": 300,
+              "count": 3,
+              "spacing": 380,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "airlock-light",
+              "anchor": "ceiling",
+              "kind": "warm-worklight",
+              "x": 360,
+              "count": 3,
+              "spacing": 430,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "airlock-sign",
+              "anchor": "wall",
+              "kind": "airlock-sign",
+              "x": 1450,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "dense-cargo",
+            "lab-prop"
+          ],
+          "notes": ""
+        },
+        {
+          "id": "ar20-airlock-v110-room-2",
+          "name": "Baie / hublot",
+          "x0": 1850,
+          "x1": 4200,
+          "viewMode": "profile-2d",
+          "function": "decompression-arena",
+          "visualSignature": "hublot comme point focal, panneau structural, poignée/brace, grand espace négatif",
+          "propClusters": [
+            {
+              "id": "view-window",
+              "anchor": "wall",
+              "kind": "betty-view-window",
+              "x": 3050,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "window-frame",
+              "anchor": "wall",
+              "kind": "pressure-frame",
+              "x": 2940,
+              "count": 2,
+              "spacing": 300,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "brace",
+              "anchor": "wall",
+              "kind": "maintenance-brace",
+              "x": 3550,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "airlock-panel",
+              "anchor": "wall",
+              "kind": "airlock-panel",
+              "x": 2150,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "cargo-stack",
+            "random-cover",
+            "hive-resin"
+          ],
+          "notes": "Le hublot, la poignée et le Newborn restent lisibles en moins d’une seconde."
+        },
+        {
+          "id": "ar20-airlock-v110-room-3",
+          "name": "Liaison cockpit",
+          "x0": 4200,
+          "x1": 5120,
+          "viewMode": "profile-2d",
+          "function": "escape-confirm",
+          "visualSignature": "couloir court vers cockpit, voyants de trajectoire/atmosphère",
+          "propClusters": [
+            {
+              "id": "cockpit-link",
+              "anchor": "wall",
+              "kind": "cockpit-link-panel",
+              "x": 4400,
+              "count": 2,
+              "spacing": 230,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "flight-status",
+              "anchor": "wall",
+              "kind": "flight-status",
+              "x": 4740,
+              "count": 1,
+              "spacing": 0,
+              "y": "auto",
+              "purpose": "set-dressing"
+            },
+            {
+              "id": "cockpit-cable",
+              "anchor": "ceiling",
+              "kind": "betty-cable-run",
+              "x": 4280,
+              "count": 2,
+              "spacing": 360,
+              "y": "auto",
+              "purpose": "set-dressing"
+            }
+          ],
+          "forbidden": [
+            "lab-gurney",
+            "dock-pallet"
+          ],
+          "notes": ""
+        }
+      ],
+      "geometry": {
+        "platforms": [
+          {
+            "x": -250,
+            "w": 5700,
+            "yOffset": 0,
+            "h": 180,
+            "art": "floor",
+            "floor": true
+          }
+        ],
+        "ladders": [],
+        "doors": [
+          {
+            "id": "ar93-airlock-inner",
+            "x": 1850,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          },
+          {
+            "id": "ar93-airlock-seal",
+            "x": 4200,
+            "yOffset": -176,
+            "w": 64,
+            "h": 176,
+            "open": true,
+            "progress": 1
+          }
+        ],
+        "covers": [],
+        "hazards": [],
+        "nodes": [
+          {
+            "id": "ar93-airlock-brace",
+            "type": "brace",
+            "x": 3560,
+            "label": "POIGNÉE DE MAINTIEN"
+          },
+          {
+            "id": "ar93-airlock-window",
+            "type": "airlock",
+            "x": 3150,
+            "label": "HUBLOT D’OBSERVATION"
+          }
+        ],
+        "encounterSpawns": [
+          3360
+        ]
+      },
+      "audit": {
+        "chapterId": "ar20-airlock",
+        "title": "Décompression",
+        "passes": [
+          {
+            "id": "A1",
+            "name": "FILM_REFERENCE",
+            "score": 100,
+            "passed": true,
+            "note": "Séquence: Cargo/airlock du Betty -> hublot -> sang acide et décompression"
+          },
+          {
+            "id": "A2",
+            "name": "SPATIAL_FUNCTION",
+            "score": 100,
+            "passed": true,
+            "note": "Trois fonctions successives, transitions architecturales et circulation justifiée."
+          },
+          {
+            "id": "A3",
+            "name": "GAMEPLAY_GENRE",
+            "score": 100,
+            "passed": true,
+            "note": "Aucune verticalité ajoutée : circulation au sol conforme à la fonction du set."
+          },
+          {
+            "id": "A4",
+            "name": "DRESSING_CAUSALITY",
+            "score": 100,
+            "passed": true,
+            "note": "Chaque cluster est rattaché à la fonction de la pièce."
+          },
+          {
+            "id": "A5",
+            "name": "VISUAL_QA",
+            "score": 100,
+            "passed": true,
+            "note": "Plan authoré sans placement aléatoire ; entrée, objectif et sortie réservés."
+          }
+        ],
+        "approved": true,
+        "average": 100
+      }
+    }
+  ]
+}

@@ -1,0 +1,907 @@
+{
+  "schema": 89,
+  "title": "ALIENS: Tantalus Frontier — DLC MIRE Aliens 1986",
+  "version": "89.0.0",
+  "sourceCommit": "496996f5ea557d970ec625aa346876f3eaed1c5f",
+  "counts": {
+    "chapters": 16,
+    "objectives": 66,
+    "archives": 48
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "id": "dlc-aliens86-01-gateway",
+      "name": "ALIENS — 01 · Le dossier Acheron",
+      "scene": "Gateway Station / commission",
+      "templateId": "ship-interior-vertical",
+      "threat": 0,
+      "roleFocus": "E. Ripley · survivante / témoin",
+      "issuedVehicleId": null,
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "medical",
+          "label": "Quitter le secteur médical et rejoindre les quartiers",
+          "kind": "zone"
+        },
+        {
+          "id": "commission",
+          "label": "Rejoindre le centre de commandement de Gateway",
+          "kind": "zone"
+        },
+        {
+          "id": "archive",
+          "label": "Consulter le dossier Acheron",
+          "kind": "archive-or-zone"
+        },
+        {
+          "id": "departure",
+          "label": "Rejoindre le quai pour accepter la mission",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c01-archive-1",
+          "title": "Dossier de vol 57 ans"
+        },
+        {
+          "id": "aliens86-c01-archive-2",
+          "title": "Note de commission"
+        },
+        {
+          "id": "aliens86-c01-archive-3",
+          "title": "Ordre de mission Acheron"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "id": "dlc-aliens86-02-sulaco",
+      "name": "ALIENS — 02 · Embarquement Sulaco",
+      "scene": "USS Sulaco / briefing et armurerie",
+      "templateId": "ship-interior-vertical",
+      "threat": 0,
+      "roleFocus": "USCM · briefing / préparation",
+      "issuedVehicleId": null,
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "armory",
+          "label": "Rejoindre la soute et vérifier l’équipement USCM",
+          "kind": "zone"
+        },
+        {
+          "id": "briefing",
+          "label": "Rejoindre la passerelle pour le briefing",
+          "kind": "zone"
+        },
+        {
+          "id": "tracker",
+          "label": "Tester le détecteur de mouvements",
+          "kind": "tracker"
+        },
+        {
+          "id": "dropship",
+          "label": "Rejoindre le sas de déploiement",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c02-archive-1",
+          "title": "Manifeste Sulaco"
+        },
+        {
+          "id": "aliens86-c02-archive-2",
+          "title": "Checklist M577"
+        },
+        {
+          "id": "aliens86-c02-archive-3",
+          "title": "Plan d’armurerie USCM"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "id": "dlc-aliens86-03-descent",
+      "name": "ALIENS — 03 · Descente sur LV-426",
+      "scene": "UD-4L / tempête / route coloniale",
+      "templateId": "planet-exterior",
+      "threat": 1,
+      "roleFocus": "USCM · insertion mécanisée",
+      "issuedVehicleId": "vehicle-001-m577-armored-personnel-carrier",
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "board-apc",
+          "label": "Monter dans le M577",
+          "kind": "vehicle"
+        },
+        {
+          "id": "storm-route",
+          "label": "Traverser la première zone de tempête",
+          "kind": "vehicle-x"
+        },
+        {
+          "id": "colony-signal",
+          "label": "Poursuivre vers la signature de la colonie",
+          "kind": "vehicle-x"
+        },
+        {
+          "id": "hadleys",
+          "label": "Atteindre le périmètre de Hadley’s Hope",
+          "kind": "vehicle-x"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c03-archive-1",
+          "title": "Journal de descente"
+        },
+        {
+          "id": "aliens86-c03-archive-2",
+          "title": "Carte météo LV-426"
+        },
+        {
+          "id": "aliens86-c03-archive-3",
+          "title": "Diagnostic du M577"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "id": "dlc-aliens86-04-hadleys-hope",
+      "name": "ALIENS — 04 · Hadley’s Hope",
+      "scene": "Colonie abandonnée / recherche des survivants",
+      "templateId": "colony-multiroute",
+      "threat": 2,
+      "roleFocus": "E. Ripley + Marines · recherche",
+      "issuedVehicleId": null,
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "breach",
+          "label": "Entrer dans les habitations de la colonie",
+          "kind": "zone"
+        },
+        {
+          "id": "track",
+          "label": "Balayer les couloirs au détecteur de mouvements",
+          "kind": "tracker"
+        },
+        {
+          "id": "medlab",
+          "label": "Atteindre le secteur sécurité / médical",
+          "kind": "zone"
+        },
+        {
+          "id": "secure-survivor",
+          "label": "Neutraliser les organismes du secteur",
+          "kind": "clear"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c04-archive-1",
+          "title": "Registre Hadley’s Hope"
+        },
+        {
+          "id": "aliens86-c04-archive-2",
+          "title": "Message de maintenance"
+        },
+        {
+          "id": "aliens86-c04-archive-3",
+          "title": "Plan du secteur médical"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "id": "dlc-aliens86-05-ops",
+      "name": "ALIENS — 05 · Centre des opérations",
+      "scene": "Operations / réseau et alimentation",
+      "templateId": "colony-multiroute",
+      "threat": 2,
+      "roleFocus": "Hicks / Ripley · Operations",
+      "issuedVehicleId": null,
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-013-welding-kit",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "operations",
+          "label": "Sécuriser le centre civique et Operations",
+          "kind": "zone"
+        },
+        {
+          "id": "generator",
+          "label": "Rétablir l’alimentation du réseau colonial",
+          "kind": "power"
+        },
+        {
+          "id": "triangulate",
+          "label": "Balayer les balises personnelles",
+          "kind": "tracker"
+        },
+        {
+          "id": "processor-route",
+          "label": "Ouvrir la route vers le processeur atmosphérique",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c05-archive-1",
+          "title": "Journal Operations"
+        },
+        {
+          "id": "aliens86-c05-archive-2",
+          "title": "Carte des balises colons"
+        },
+        {
+          "id": "aliens86-c05-archive-3",
+          "title": "Rapport énergie coloniale"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "id": "dlc-aliens86-06-processor",
+      "name": "ALIENS — 06 · Sous le processeur",
+      "scene": "Processeur atmosphérique / ruche",
+      "templateId": "colony-multiroute",
+      "threat": 5,
+      "roleFocus": "Escouade USCM · processeur",
+      "issuedVehicleId": null,
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-005-m56-smartgun"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "hive-entry",
+          "label": "Descendre dans les galeries techniques",
+          "kind": "zone"
+        },
+        {
+          "id": "ducts",
+          "label": "Traverser au moins une section de conduits",
+          "kind": "vent"
+        },
+        {
+          "id": "ambush",
+          "label": "Briser l’embuscade de la ruche",
+          "kind": "kills"
+        },
+        {
+          "id": "retreat",
+          "label": "Regagner le secteur sécurité",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c06-archive-1",
+          "title": "Plan du processeur"
+        },
+        {
+          "id": "aliens86-c06-archive-2",
+          "title": "Rapport de munitions"
+        },
+        {
+          "id": "aliens86-c06-archive-3",
+          "title": "Trace organique de la ruche"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "id": "dlc-aliens86-07-apc-breakout",
+      "name": "ALIENS — 07 · Percée APC",
+      "scene": "Sortie du processeur / extraction blindée",
+      "templateId": "planet-exterior",
+      "threat": 5,
+      "roleFocus": "Ripley · extraction M577",
+      "issuedVehicleId": "vehicle-001-m577-armored-personnel-carrier",
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "board",
+          "label": "Monter à bord du M577 sous le feu",
+          "kind": "vehicle"
+        },
+        {
+          "id": "ram-line",
+          "label": "Forcer la première ligne xénomorphe",
+          "kind": "vehicle-x"
+        },
+        {
+          "id": "breakout",
+          "label": "Maintenir la percée vers la colonie",
+          "kind": "vehicle-x"
+        },
+        {
+          "id": "return",
+          "label": "Ramener les survivants au périmètre sécurisé",
+          "kind": "vehicle-x"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c07-archive-1",
+          "title": "Télémétrie M577"
+        },
+        {
+          "id": "aliens86-c07-archive-2",
+          "title": "Journal de retraite"
+        },
+        {
+          "id": "aliens86-c07-archive-3",
+          "title": "Rapport dégâts blindage"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "id": "dlc-aliens86-08-crash",
+      "name": "ALIENS — 08 · Plus de sortie",
+      "scene": "Crash du dropship / fortification",
+      "templateId": "colony-multiroute",
+      "threat": 4,
+      "roleFocus": "Hicks / Hudson / Vasquez · fortification",
+      "issuedVehicleId": null,
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-013-welding-kit",
+        "equipment-006-medkit",
+        "equipment-020-portable-sentry"
+      ],
+      "objectives": [
+        {
+          "id": "wreck",
+          "label": "Inspecter la zone après la perte du dropship",
+          "kind": "zone"
+        },
+        {
+          "id": "fortify",
+          "label": "Installer au moins une sentry gun",
+          "kind": "sentries"
+        },
+        {
+          "id": "seal",
+          "label": "Rejoindre la ligne de sécurité et fermer les accès",
+          "kind": "zone"
+        },
+        {
+          "id": "hold",
+          "label": "Tenir la position pendant le premier assaut",
+          "kind": "survive"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c08-archive-1",
+          "title": "Boîte noire du dropship"
+        },
+        {
+          "id": "aliens86-c08-archive-2",
+          "title": "Plan de barricades"
+        },
+        {
+          "id": "aliens86-c08-archive-3",
+          "title": "Inventaire défensif"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "id": "dlc-aliens86-09-sentry",
+      "name": "ALIENS — 09 · Ligne des sentry guns",
+      "scene": "Couloirs barricadés / défense automatisée",
+      "templateId": "colony-multiroute",
+      "threat": 6,
+      "roleFocus": "USCM · défense sentry",
+      "issuedVehicleId": null,
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-013-welding-kit",
+        "equipment-020-portable-sentry"
+      ],
+      "objectives": [
+        {
+          "id": "deploy-grid",
+          "label": "Déployer au moins deux sentry guns",
+          "kind": "sentries"
+        },
+        {
+          "id": "wave-one",
+          "label": "Tenir la première vague",
+          "kind": "survive"
+        },
+        {
+          "id": "wave-two",
+          "label": "Tenir la seconde vague dans les couloirs",
+          "kind": "survive"
+        },
+        {
+          "id": "ammo-check",
+          "label": "Éliminer les contacts restants",
+          "kind": "clear"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c09-archive-1",
+          "title": "Journal Sentry A"
+        },
+        {
+          "id": "aliens86-c09-archive-2",
+          "title": "Journal Sentry B"
+        },
+        {
+          "id": "aliens86-c09-archive-3",
+          "title": "Rapport de consommation munitions"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "id": "dlc-aliens86-10-medlab",
+      "name": "ALIENS — 10 · Le laboratoire",
+      "scene": "Medlab / piège biologique",
+      "templateId": "colony-multiroute",
+      "threat": 4,
+      "roleFocus": "Ripley / Newt · Medlab",
+      "issuedVehicleId": null,
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "locked-room",
+          "label": "Atteindre le laboratoire médical",
+          "kind": "zone"
+        },
+        {
+          "id": "hugger-attack",
+          "label": "Survivre à l’attaque des facehuggers",
+          "kind": "survive"
+        },
+        {
+          "id": "clear-lab",
+          "label": "Neutraliser les organismes du laboratoire",
+          "kind": "clear"
+        },
+        {
+          "id": "escape-lab",
+          "label": "Rejoindre la zone d’évacuation",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c10-archive-1",
+          "title": "Rapport Medlab"
+        },
+        {
+          "id": "aliens86-c10-archive-2",
+          "title": "Fiche de confinement"
+        },
+        {
+          "id": "aliens86-c10-archive-3",
+          "title": "Journal des cuves"
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "id": "dlc-aliens86-11-ceiling",
+      "name": "ALIENS — 11 · Ils sont déjà ici",
+      "scene": "Operations / plafond / conduits",
+      "templateId": "colony-multiroute",
+      "threat": 7,
+      "roleFocus": "Survivants · rupture d’encerclement",
+      "issuedVehicleId": null,
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "false-calm",
+          "label": "Regrouper l’escouade dans Operations",
+          "kind": "zone"
+        },
+        {
+          "id": "ceiling-drop",
+          "label": "Résister à l’assaut depuis les plafonds",
+          "kind": "survive"
+        },
+        {
+          "id": "utility-break",
+          "label": "Percer par les galeries techniques",
+          "kind": "zone"
+        },
+        {
+          "id": "landing-pad",
+          "label": "Atteindre l’aire d’évacuation",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c11-archive-1",
+          "title": "Plan des conduits"
+        },
+        {
+          "id": "aliens86-c11-archive-2",
+          "title": "Rapport de brèche plafond"
+        },
+        {
+          "id": "aliens86-c11-archive-3",
+          "title": "Transmission d’évacuation"
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "id": "dlc-aliens86-12-bishop",
+      "name": "ALIENS — 12 · Plate-forme distante",
+      "scene": "Antenne / plate-forme de secours",
+      "templateId": "planet-exterior",
+      "threat": 4,
+      "roleFocus": "Bishop · plate-forme distante",
+      "issuedVehicleId": "vehicle-009-ud-4l-cheyenne-dropship",
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "beacon",
+          "label": "Atteindre la balise de la plate-forme distante",
+          "kind": "zone"
+        },
+        {
+          "id": "cover",
+          "label": "Tenir la plate-forme pendant la préparation du dropship",
+          "kind": "survive"
+        },
+        {
+          "id": "board-dropship",
+          "label": "Monter dans le UD-4L",
+          "kind": "vehicle"
+        },
+        {
+          "id": "lift-off",
+          "label": "Amener le dropship jusqu’au corridor de sortie",
+          "kind": "vehicle-x"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c12-archive-1",
+          "title": "Journal de la plate-forme"
+        },
+        {
+          "id": "aliens86-c12-archive-2",
+          "title": "Télémétrie UD-4L"
+        },
+        {
+          "id": "aliens86-c12-archive-3",
+          "title": "Relais de navigation"
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "id": "dlc-aliens86-13-rescue",
+      "name": "ALIENS — 13 · Retour dans la ruche",
+      "scene": "Processeur atmosphérique / descente solitaire",
+      "templateId": "colony-multiroute",
+      "threat": 6,
+      "roleFocus": "Ripley · sauvetage dans la ruche",
+      "issuedVehicleId": null,
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle",
+        "weapon-006-m240-incinerator-unit"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "tracker-lock",
+          "label": "Reprendre la piste au détecteur de mouvements",
+          "kind": "tracker"
+        },
+        {
+          "id": "descend",
+          "label": "Redescendre dans les galeries du processeur",
+          "kind": "zone"
+        },
+        {
+          "id": "burn-through",
+          "label": "Ouvrir un passage à travers la ruche",
+          "kind": "kills"
+        },
+        {
+          "id": "recover",
+          "label": "Atteindre le cœur de la zone occupée",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c13-archive-1",
+          "title": "Trace du détecteur"
+        },
+        {
+          "id": "aliens86-c13-archive-2",
+          "title": "Journal de descente ruche"
+        },
+        {
+          "id": "aliens86-c13-archive-3",
+          "title": "Rapport de sauvetage"
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "id": "dlc-aliens86-14-queen-nest",
+      "name": "ALIENS — 14 · La Reine du nid",
+      "scene": "Chambre des œufs / Reine",
+      "templateId": "colony-multiroute",
+      "threat": 7,
+      "roleFocus": "Ripley · nurserie / Reine",
+      "issuedVehicleId": null,
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle",
+        "weapon-006-m240-incinerator-unit"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "nursery",
+          "label": "Pénétrer dans la nurserie",
+          "kind": "zone"
+        },
+        {
+          "id": "queen-first",
+          "label": "Repousser la Reine — phase I",
+          "kind": "queen-health"
+        },
+        {
+          "id": "queen-second",
+          "label": "Survivre à la contre-attaque — phase II",
+          "kind": "queen-health"
+        },
+        {
+          "id": "queen-break",
+          "label": "Mettre la Reine hors de combat et fuir le nid",
+          "kind": "queen-dead"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c14-archive-1",
+          "title": "Plan de nurserie"
+        },
+        {
+          "id": "aliens86-c14-archive-2",
+          "title": "Analyse de la Reine"
+        },
+        {
+          "id": "aliens86-c14-archive-3",
+          "title": "Rapport d’incendie de la ruche"
+        }
+      ]
+    },
+    {
+      "chapter": 15,
+      "id": "dlc-aliens86-15-extraction",
+      "name": "ALIENS — 15 · Dernière navette",
+      "scene": "Plate-forme / extraction sous compte à rebours",
+      "templateId": "planet-exterior",
+      "threat": 6,
+      "roleFocus": "Ripley / Bishop · extraction",
+      "issuedVehicleId": "vehicle-009-ud-4l-cheyenne-dropship",
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "pad",
+          "label": "Rejoindre la plate-forme avant la destruction du processeur",
+          "kind": "zone"
+        },
+        {
+          "id": "last-hold",
+          "label": "Tenir jusqu’à l’arrivée du dropship",
+          "kind": "survive"
+        },
+        {
+          "id": "board",
+          "label": "Monter dans le UD-4L",
+          "kind": "vehicle"
+        },
+        {
+          "id": "escape",
+          "label": "Quitter la zone d’explosion",
+          "kind": "vehicle-x"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c15-archive-1",
+          "title": "Compte à rebours processeur"
+        },
+        {
+          "id": "aliens86-c15-archive-2",
+          "title": "Journal de plate-forme"
+        },
+        {
+          "id": "aliens86-c15-archive-3",
+          "title": "Télémétrie d’extraction"
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "id": "dlc-aliens86-16-power-loader",
+      "name": "ALIENS — 16 · Power Loader contre la Reine",
+      "scene": "Sulaco / baie d’appontage",
+      "templateId": "ship-interior-vertical",
+      "threat": 8,
+      "roleFocus": "Ripley · P-5000 / baie Sulaco",
+      "issuedVehicleId": "vehicle-007-p-5000-powered-work-loader",
+      "forcedWeaponIds": [
+        "weapon-003-m4a3-service-pistol",
+        "weapon-001-m41a-pulse-rifle"
+      ],
+      "forcedEquipmentIds": [
+        "equipment-001-motion-tracker",
+        "equipment-006-medkit",
+        "equipment-009-m3-personnel-armor"
+      ],
+      "objectives": [
+        {
+          "id": "hangar",
+          "label": "Rejoindre la baie d’appontage",
+          "kind": "zone"
+        },
+        {
+          "id": "loader",
+          "label": "Monter dans le P-5000 Power Loader",
+          "kind": "loader"
+        },
+        {
+          "id": "loader-phase-one",
+          "label": "Affronter la Reine au Power Loader — phase I",
+          "kind": "queen-health"
+        },
+        {
+          "id": "loader-phase-two",
+          "label": "Affronter la Reine au Power Loader — phase II",
+          "kind": "queen-health"
+        },
+        {
+          "id": "airlock",
+          "label": "Neutraliser la Reine avec le Power Loader",
+          "kind": "queen-dead"
+        },
+        {
+          "id": "survivors",
+          "label": "Rejoindre le sas avec les survivants",
+          "kind": "zone"
+        }
+      ],
+      "archives": [
+        {
+          "id": "aliens86-c16-archive-1",
+          "title": "Journal de baie Sulaco"
+        },
+        {
+          "id": "aliens86-c16-archive-2",
+          "title": "Diagnostic P-5000"
+        },
+        {
+          "id": "aliens86-c16-archive-3",
+          "title": "Rapport final Acheron"
+        }
+      ]
+    }
+  ]
+}
