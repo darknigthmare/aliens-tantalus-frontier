@@ -1301,6 +1301,9 @@ import { FIORINA_SPRITES_V117_SUCCESSORS_20261205_BASELINE_20261205, FIORINA_SPR
 // BEGIN POST-PASSE-12 IMPORT DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205
 import { DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_BASELINE_20261205, DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205, reviewedDlcSourceArchivesSuccessors2026120520261205 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205
+// BEGIN POST-PASSE-12 IMPORT ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205
+import { ADDED_CINEMATICS_SUCCESSORS_20261205_BASELINE_20261205, ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205, reviewedAddedCinematicsSuccessors2026120520261205 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3203,3 +3206,33 @@ test('post-passe-12 tail link DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205
+
+// BEGIN POST-PASSE-12 TEST ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205
+test('post-passe-12 tail link ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205 admits exactly its reviewed bytes', () => {
+  assert.equal(ADDED_CINEMATICS_SUCCESSORS_20261205_BASELINE_20261205, '939c495cd524fa91b6406f4834ddb00ba22e979f');
+  assert.deepEqual(Object.keys(ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205), ["docs/development/AUDIT_CONTENU_V188.md", "docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "scripts/verify-story-cinematics-v188.mjs", "src/app.js", "src/story-cinematics-v188.js", "sw.js"]);
+  for (const [path, receipt] of Object.entries(ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedAddedCinematicsSuccessors2026120520261205(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedAddedCinematicsSuccessors2026120520261205(path, digest), /Broken Added\ story\ cinematics source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205

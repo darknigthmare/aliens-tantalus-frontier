@@ -1540,6 +1540,20 @@ Questions ouvertes issues de ces décisions :
 
 - **MD-4b [NIVEAUX].** Faut-il aussi déplacer Delta (le point de pose refusé) selon l'approche ? Aujourd'hui seul le point de sortie en surface change.
 - **LD-7b [ÉQUILIBRAGE].** Deux Rampants ambiants par mission (60 s puis 90 s) : garder, ou relier au registre (Horreur moins, Action plus) ?
-- **V-7d-b [RÉCIT].** Arrivée par le quai arrière : jouer une variante de CIN-10 (Rook indique le conduit) ou garder la cinématique commune ?
+- ~~**V-7d-b [RÉCIT].** Arrivée par le quai arrière : jouer une variante de CIN-10 (Rook indique le conduit) ou garder la cinématique commune ?~~ **Répondu le 2026-12-05 : variante** (CIN-10-ARRIÈRE, section du 2026-12-05).
 - **Q-M9-b [PRÉSENTATION].** Au hub, viseur relevé seulement si le M56 est l'arme équipée : l'afficher aussi pour Sanaa à bord quand elle sera dessinée sur le rig du hub ?
 
+## Décisions du propriétaire du 2026-12-05 : cinématiques manquantes — appliquées
+
+Demande : produire CIN-21, CIN-50, CIN-59, CIN-73, les cinématiques prévues pour les missions ajoutées et une variante de CIN-10 pour le quai arrière de QZ-17, dans le lecteur Canvas du projet. Détail : bible §56.26.
+
+| Question | Réponse | Appliqué |
+| --- | --- | --- |
+| V-7d-b | Variante | CIN-10-ARRIÈRE (30 s) au départ de QZ-17 par le site `sas-arriere` : quai arrière, tableau « Quatre accès. Aucun ne répond à distance. » (dessin du niveau), conduit MANUEL, Rook à la radio |
+| Cinématiques du §5.10 | Les produire | CIN-21 (départ du quai nord), CIN-59 (crête), CIN-73 (départ du moyeu), CIN-50 dégradée et jouée aussi à la grille de la route du dépôt, reprise CIN-50-COURT ; placeholders Canvas, répliques [PROPOSÉ] |
+
+Questions ouvertes issues de ces décisions :
+
+- **CIN-A [RÉCIT].** Les huit annexes ajoutées n'ont pas de cinématique dans la bible ; aucune n'a été inventée. **A.** Garder ainsi. **(Recommandé)** **B.** Écrire une courte ouverture pour les annexes d'horreur (`colony-a-pluie`, `station-a-sas`).
+- **CIN-B [PRÉSENTATION].** CIN-50 vue à la grille de la route du dépôt : au départ de l'Acte IV, la reprise courte (8 s) est jouée. **A.** Garder la reprise. **(Recommandé)** **B.** Ne rien rejouer. **C.** Rejouer CIN-50 en entier.
+- **CIN-C [PRÉSENTATION].** Les cinématiques de départ jouent après l'atterrissage en niveau (avant, CIN-10 sautait l'atterrissage). **A.** Garder. **(Recommandé)** **B.** Couper l'atterrissage quand une cinématique d'approche suit.

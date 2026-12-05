@@ -196,3 +196,38 @@ recovery.push([DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205
+// BEGIN POST-PASSE-12 RECOVERY ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205
+import { ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205, {
+  "docs/development/AUDIT_CONTENU_V188.md": {
+    "0579d2d4718c222d40f1d3bf4f21194d56f2c81f68fffeaed2ae8a64ce0b5621": [[0, 147617], "| Autres missions du §5.9-§5.10 | **Construites en [PARTIEL] le 2026-11-28** (couche `src/added-missions-runtime-v188.js`, bible §56.23) : `story-route-depot` (fossé ou patrouille), `story-moyeu` (gravité variable propre à la mission), `story-recuperation` (observation sans être vu), les huit annexes ; admises au catalogue (LC-3) | Issues enregistrées mais pas encore lues (départ de l'Acte IV, S4, conseil de guerre, casier d'Echo-8, Grue, sécurité) ; décors, PNJ, commandos, CIN-21/50/59/73 ; checkpoints de phase dans le lanceur |\n", [148222, 164644], "| V-7d QZ-17 | Entrée par le quai arrière et le conduit de maintenance (forçage manuel), CIN-10 et tableau « à distance » | Variante de CIN-10 (question V-7d-b) ; QZ-17 complet non rejoué depuis l'arrière jusqu'au verdict |\n", [164961, 165972]]
+  },
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "b37999c521ecd84020a34d1428e284a8bacd4914724f53a366f29c6d2d82aefa": [[0, 161397], "- **V-7d-b [RÉCIT].** Arrivée par le quai arrière : jouer une variante de CIN-10 (Rook indique le conduit) ou garder la cinématique commune ?\n", [161627, 161806]]
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "089b9857714c0354606cc01f2d777be7aaea7a09807b707aad0be45a0cfcb564": [[0, 97883], "**Cinématiques ajoutées :** CIN-21, CIN-59, CIN-73 (CIN-49 n'est pas nécessaire : `story-route-depot` enchaîne sur CIN-50). Elles suivent les contraintes du §10. **Non produites** (V188).\n", [98243, 201328], "| CIN-10 | Les quais déserts | Acte I | 30 s | [EXISTANT] V188 |\n", [201499, 201674], "| CIN-21 | Le quai nord | `story-quai-nord` | 25 s | [PROPOSÉ] |\n", [201808, 202084], "| CIN-50 | Les dernières images | Acte IV | 35 s | [EXISTANT] V188 (placeholder Canvas) |\n", [202351, 202441], "| CIN-59 | L'atterrissage | `story-recuperation` | 20 s | [PROPOSÉ] |\n", [202575, 203402], "| CIN-73 | Le moyeu | `story-moyeu` | 20 s | [PROPOSÉ] |\n", [203528, 622500], "**Reste du §5.9-§5.10 (non construit au lot C ; construit en [PARTIEL] le 2026-11-28, §56.23).** `story-route-depot` (patrouille contournée par le fossé ou nettoyée dans le bruit, `story-depot-approach`), `story-moyeu` (gravité réduite par palier : aucune mécanique de gravité variable dans le moteur), `story-recuperation` (observation sans être vu, avantages du conseil de guerre), et les huit annexes (`colony-a-ecole`, `colony-a-pluie`, `colony-a-registre`, `colony-a-ferme`, `station-a-kessler`, `station-a-ivarsson`, `station-a-anneau`, `station-a-sas`) : même blocage d'admission au catalogue des campagnes, plus leurs mécaniques propres. Cinématiques CIN-21, CIN-59, CIN-73 non faites.\n", [623263, 637236], "Sauvegarde additive `storyCampaignV188.addedMissionsV188[id]` (absente des anciennes sauvegardes, normalisée), écrite à la première réussite seulement ; une rejouée n'écrit rien. ~~**Non raccordé**~~ *Raccordé le 2026-11-29 (décision MD-1, §56.24) : chaque issue a une suite visible et annoncée.* Non produits : CIN-21, CIN-50 (dégradation), CIN-59, CIN-73 ; décors, PNJ, commandos et transport de la compagnie (primitives) ; points de checkpoint de ces missions dans le lanceur de développement (entrées de mission seulement).\n", [637829, 683702]]
+  },
+  "package.json": {
+    "464db877dcce9f1e43d30b24382670e34a8e327b4ca2f5d28f1f67dc1883ba55": [[0, 8672], [8839, 30545]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "c7ed6ce2252f80a784e98449d455292e4b4920d53a99d5eb42683504be883e8e": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-20261205');\n", [20172, 48545]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "2f58efa1386b60e456bd881f8faa8ecc4610534bc80cf902ef299823becec1aa": [[0, 42596], [42817, 103145]]
+  },
+  "scripts/verify-story-cinematics-v188.mjs": {
+    "eda98dfa8c9cda58217895f7f9dd5955c06189e18a4bbc926204f97c723abfbe": [[0, 1687], "  assert.deepEqual(CINEMATIC_IDS_V188, ['cin-00', 'cin-01', 'cin-p2', 'cin-02', 'cin-03', 'cin-p3-wren', 'cin-p3-ferro', 'cin-20', 'cin-10', 'cin-11', 'cin-qz17-retour', 'cin-doyenne', 'cin-31', 'cin-50', 'cin-51', 'cin-40', 'cin-41', 'cin-60', 'cin-61', 'cin-90-relay', 'cin-90-freight', 'cin-90-living', 'cin-92', 'cin-99-credits', 'cin-20-rook', 'cin-70', 'cin-71', 'cin-72', 'cin-cq-01', 'cin-cq-02', 'cin-cq-03', 'cin-cq-04', 'cin-cq-05', 'cin-cq-06', 'cin-voyage-full', 'cin-voyage-short', 'cin-voyage-wake']); // V188 spec 006: + Act V and endings; spec 007: + the station cinematics; spec 011: + CQ-01 to CQ-06\n", [2435, 36577]]
+  },
+  "src/app.js": {
+    "d8455fea322a9a8be8f616f4aaec47248349ca16e23cc0806e507f6b7f5df6d2": [[0, 8711], [8845, 83062], [83302, 83561], [83820, 84904], "  return cinematicPlayerV188.play(id, { language: document.documentElement.lang, context,\n    reducedMotion: Boolean(saveSystem.data?.settings?.reducedMotion) }).then(result => {\n", [85185, 285630], "  const storyApproach = context.campaign?.id === 'special-narrative-qz17' && !(story.cinematicsSeen || []).includes('cin-10');\n", [286112, 289172], [289279, 294831], [295188, 328321], [328685, 337030], "  if (event.type === 'special-operation-started' && event.campaignId === 'special-narrative-qz17') void playStoryCinematicV188('cin-10');\n", [337505, 337778], [338103, 423848]]
+  },
+  "src/story-cinematics-v188.js": {
+    "21f2e079b8a74b187f7f2b62771595e090de0654237c4022a29ed8767d5d6f55": [[0, 1940], [2310, 21230], "  ...VOYAGE_CINEMATICS_V188\n", [21393, 42670], [42782, 52856], "  const biological = () => drawBiologicalShotV188(ctx, id, current, { images, local, progress, lang, reducedMotion, context, caption: (text, y) => caption(ctx, text, y) });\n", [53118, 64016], "      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); const seed = ['cin-50', 'cin-72'].includes(id) && reducedMotion ? 3 : Math.floor(local * 30);\n", [64169, 71451], [71611, 72401], "  if (id === 'cin-50' && current.kind === 'helmet-cam') drawBiologicalHelmetHudV188(ctx);\n", [72767, 75171], "    const biologicalSources = biologicalCinematicSourcesV188(id);\n", [75402, 75746], "    const sources = new Set(stationSources || act5Sources || biologicalSources || prologueSources || queensSources || voyageSources || Object.values(CINEMATIC_IMAGES_V188));\n", [75936, 76592], "  play(id, { language = 'fr', reducedMotion = false, context = {} } = {}) {\n", [76682, 77536], "      const state = { id, start: this.now(), offset: 0, overlay, resolve, done: false };\n", [77636, 78701], [78969, 79238]]
+  },
+  "sw.js": {
+    "a6b2aadd3d344eb1478c30c303ee6e52d958e9662cacd88384dca6554c22f720": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-20261205';\n", [186, 16849], [16884, 52614]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205

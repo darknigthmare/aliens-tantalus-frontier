@@ -65,6 +65,7 @@ import { deriveStoryCampaignV188, storyChapterDoneV188, markStoryDebriefSeenV188
 import { InGameStagingV188, STAGED_BEATS_V188 } from './ingame-staging-v188.js';
 import { openStoryChoiceDialogV188 } from './story-choice-ui-v188.js';
 import { CinematicPlayerV188, CINEMATICS_V188 } from './story-cinematics-v188.js';
+import { addedMissionStartCinematicV188, addedEventCinematicV188, addedQz17ApproachCinematicV188 } from './added-cinematics-v188.js';
 import { InsertionCinematicPlayerV188, buildInsertionHandoverV188, buildInsertionSequenceV188, insertionWorldProfileV188, insertionSeenWorldIdsV188,
   selectInsertionLengthV188, markInsertionWorldSeenV188, createExtractionFlowV188, extractionFlowOnEventV188 } from './insertion-cinematic-v188.js';
 import { colorblindPaletteActiveV188 } from './colorblind-palette-v188.js';
@@ -1291,9 +1292,16 @@ function playStagedBeatV188(id) {
 // What the outermost cinematic paused and the mood it interrupted: a cinematic that replaces
 // another one (CinematicPlayerV188 resolves the first as 'replaced') inherits this return.
 let cinematicReturnV188 = null;
+// V188: a cinematic due while the in-level landing still holds the squad follows it (pausing then would skip the
+// landing instead of pausing the mission); it plays on `insertion-handover-complete-v188`.
+let deferredCinematicV188 = null;
 function playStoryCinematicV188(id, { once = true, record = true, context = {} } = {}) {
   const seen = saveSystem.data?.storyCampaignV188?.cinematicsSeen || [];
   if (!CINEMATICS_V188[id] || once && seen.includes(id)) return Promise.resolve('already-seen');
+  if (activeView === 'play' && engine.running && engine.dropshipHandoverBlocksV188?.()) {
+    deferredCinematicV188?.resolve('replaced');
+    return new Promise(resolve => { deferredCinematicV188 = { id, options: { once, record, context }, resolve }; });
+  }
   // Act V plates draw their counts and labels from the save (also when replayed from Settings).
   if (/^cin-(6\d|9\d)/.test(id) && !context.act5) context = { ...context, act5: act5CinematicContextV188(saveSystem.data, document.documentElement.lang) };
   const resumeHub = activeView === 'hub' && hubEngine.running;
@@ -1308,8 +1316,8 @@ function playStoryCinematicV188(id, { once = true, record = true, context = {} }
     : { viewBefore: activeView, sceneBefore: audio.scene, resumeHub, resumeMission };
   const music = CINEMATICS_V188[id].music;
   if (music) audio.setMusicMoodV188(music); else audio.stopMusic?.(0.6);
-  return cinematicPlayerV188.play(id, { language: document.documentElement.lang, context,
-    reducedMotion: Boolean(saveSystem.data?.settings?.reducedMotion) }).then(result => {
+  return cinematicPlayerV188.play(id, { language: document.documentElement.lang, context, onCue: cue => audio.cue(cue),
+    reducedMotion: Boolean(saveSystem.data?.settings?.reducedMotion || globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) }).then(result => {
     if (record && !creatorOwnerV84) {
       // V188 full run: dossier pieces can depend on a seen cinematic (CIN-20-ROOK), so the Command dossier is redrawn.
       try { const candidate = clone(saveSystem.data); if (markStoryCinematicSeenV188(candidate, id)) { saveSystem.commit(candidate); try { renderCommandMissionsV110(); } catch { /* the panel redraws with the next view */ } } } catch (error) { toast(error.message); }
@@ -4108,7 +4116,10 @@ function insertionCinematicPlanV188(context) {
   if (!context?.world || context.operationLoadout?.resumeState || standaloneContext || isFiorinaCampaignV114(context.campaign)) return null;
   const story = normalizeStoryCampaignV188(saveSystem.data.storyCampaignV188);
   // QZ-17 opens on its own approach cinematic (CIN-10): the insertion stays short before it.
-  const storyApproach = context.campaign?.id === 'special-narrative-qz17' && !(story.cinematicsSeen || []).includes('cin-10');
+  // V188: the aft-quay arrival opens on its CIN-10 variant, « Le quai nord » on CIN-21 (added-cinematics-v188.js).
+  const approachCinematicV188 = context.campaign?.id === 'special-narrative-qz17' ? addedQz17ApproachCinematicV188(selectedLandingSiteV188(saveSystem.data, context.campaign))
+    : context.campaign?.id === 'story-quai-nord' ? 'cin-21' : null;
+  const storyApproach = Boolean(approachCinematicV188) && !(story.cinematicsSeen || []).includes(approachCinematicV188);
   const { short } = selectInsertionLengthV188({ worldId: context.world.id, seenWorldIds: insertionSeenWorldIdsV188(saveSystem.data, 'insertion'),
     alwaysFull: saveSystem.data.settings.insertionAlwaysFullV188 === true });
   // Owner decision 2026-11-22: the colony streets of C1, C3, C4 are reached on foot (no M577 under the belly).
@@ -4151,6 +4162,7 @@ function startMissionRuntimeV62(context) {
   });
 }
 function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
+  if (deferredCinematicV188) { deferredCinematicV188.resolve('cancelled'); deferredCinematicV188 = null; }
   destroyMissionInsertionUiV62();
   pendingMissionLaunchV62 = null;
   insertionMissionV188 = isFiorinaCampaignV114(context.campaign) ? null : { world: context.world, campaign: context.campaign, handover: insertionHandoverV188
@@ -4240,6 +4252,9 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
   setupAlienSurvivalDockV70().refresh();
   renderMissionEquipment();
   byId('game-canvas').focus({ preventScroll: true });
+  // V188: « Le quai nord » opens on CIN-21, « Le moyeu » on CIN-73 (first launch, never on a mid-mission resume).
+  const startCinematicV188 = addedMissionStartCinematicV188(campaign.id, { seen: saveSystem.data.storyCampaignV188?.cinematicsSeen, resumed: resumedMissionV88 });
+  if (startCinematicV188) void playStoryCinematicV188(startCinematicV188);
 }
 
 function handleMissionInsertionHooksV62(hooks) {
@@ -4710,6 +4725,11 @@ function handleGameEvent(event) {
     const extraction = extractionFlowOnEventV188(extractionFlowV188, event);
     if (extraction.action === 'play-extraction') { void playExtractionCinematicV188(extraction.boarding); return true; }
   }
+  // V188: a story cinematic held during the in-level landing plays once the squad is down.
+  if (event?.type === 'insertion-handover-complete-v188' && deferredCinematicV188) {
+    const deferred = deferredCinematicV188; deferredCinematicV188 = null;
+    queueMicrotask(() => void playStoryCinematicV188(deferred.id, deferred.options).then(deferred.resolve));
+  }
   // V188: the in-level landing and boarding events carry no state of their own (rewards
   // stay with mission-complete): they are not persisted.
   if (/^insertion-handover-(started|complete)-v188$/.test(event?.type || '') || event?.type === 'extraction-boarding-complete-v188'
@@ -4842,9 +4862,14 @@ function handleGameEvent(event) {
   if (enemyV188?.isBoss || event.type === 'mecha-boss-warning-v131') audio.setMusicMoodV188('boss');
   if (event.type === 'boss-defeated' || event.type === 'mecha-boss-defeated-v131') audio.setMusicMoodV188('mission');
   // Act I cinematics (bible §5.1): approach at insertion, the opened cradle on the maintenance route.
-  if (event.type === 'special-operation-started' && event.campaignId === 'special-narrative-qz17') void playStoryCinematicV188('cin-10');
+  // V-7d-b: entered by the aft quay (landing site `sas-arriere`), QZ-17 opens on the variant of CIN-10.
+  if (event.type === 'special-operation-started' && event.campaignId === 'special-narrative-qz17' && engine.landingSiteV188?.siteId === 'sas-arriere') void playStoryCinematicV188(addedQz17ApproachCinematicV188('sas-arriere'));
+  else if (event.type === 'special-operation-started' && event.campaignId === 'special-narrative-qz17') void playStoryCinematicV188('cin-10');
   if (event.type === 'narrative-route-unlocked' && event.choiceId === 'follow-maintenance-trace') void playStoryCinematicV188('cin-11');
   if (event.type === 'special-operation-started' && event.campaignId === 'special-black-cocoon') void playStoryCinematicV188('cin-50');
+  // V188 added cinematics: CIN-59 on the ridge, CIN-50 at the depot grille, the CIN-50 reprise at Act IV once CIN-50 was seen.
+  const addedCinematicV188 = addedEventCinematicV188(event, { seen: saveSystem.data.storyCampaignV188?.cinematicsSeen });
+  if (addedCinematicV188) void playStoryCinematicV188(addedCinematicV188);
   // Act III: a sealed container aboard knocks from inside during the C-12 defence; Inez notes the time.
   if (event.type === 'c12-horde-radio' && event.id === 'swarm-breach'
     && (normalizeStoryCampaignV188(saveSystem.data.storyCampaignV188).m577Manifest?.containers || 0) > 0) {

@@ -749,6 +749,9 @@ const FORGE_TOOLING_V140 = new Set([
   // V188 interstellar voyage (spec 015): suite, browser QA and spec, source-only exact paths.
   'scripts/verify-voyage-v188.mjs',
   'scripts/qa-voyage-v188.mjs',
+  // V188 added-mission cinematics (CIN-21, CIN-59, CIN-73, CIN-50, CIN-10 aft quay): suite and browser QA, source-only exact paths.
+  'scripts/verify-added-cinematics-v188.mjs',
+  'scripts/qa-added-cinematics-v188.mjs',
   // Owner decisions of 2026-11-28 on the voyage (start at Cocyte, landing sites, stowaway, phone chart).
   'scripts/verify-landing-sites-v188.mjs',
   'scripts/verify-voyage-decisions-v188.mjs',

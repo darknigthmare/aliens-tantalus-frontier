@@ -21,7 +21,7 @@ import { createOpeningExerciseV89 } from '../src/opening-exercise-v89.js';
 import { createPortMeridienV90, PORT_PHASES_V90, PORT_RECEIPT_V90 } from '../src/port-meridien-v90.js';
 import { applyProvingGroundQualificationV81, PROVING_GROUND_COURSE_ID_V81 } from '../src/hub-annex-services-v71.js';
 import { markStoryDebriefSeenV188, normalizeStoryCampaignV188, startInterludeV188, interludeCrisisClearedV188, rescueJunParkV188,
-  resolveInterludeV188, INTERLUDE_JUN_VENT_NODE_V188, deriveStoryCampaignV188, m577ManifestFromContainersV188 } from '../src/story-campaign-v188.js';
+  resolveInterludeV188, INTERLUDE_JUN_VENT_NODE_V188, deriveStoryCampaignV188, m577ManifestFromContainersV188, markStoryCinematicSeenV188 } from '../src/story-campaign-v188.js';
 import { createHubCrisis, resolveHubCrisisEvent } from '../src/world-crisis-core.js';
 import { filterUnlockedCampaignsV188, stationLockReasonV188, markStationIntroHeardV188, chooseCassiusV188, cassiusChoicePendingV188,
   stationReturnSceneDueV188, markStationSceneSeenV188 } from '../src/station-asphodele-v188.js';
@@ -477,6 +477,8 @@ export function buildDevSaveV188(launch, options = {}) {
       visited: [...new Set([...(save.asphodeleHubV188.visited || []), room.id])] };
   }
   if (launch.voyage) voyageStep(save, ledger, launch.voyage.step);
+  // V188 added cinematics: a cinematic declared as already seen (e.g. CIN-50 before the Act IV reprise).
+  for (const id of launch.cinematicsSeen || []) { if (markStoryCinematicSeenV188(save, id)) ledger.injections.add('cinematics-seen'); }
   // Spec 015 (V-7): a landing site chosen as the orbit view records it (a declared choice, not a bypass).
   if (launch.landingSite) {
     const campaign = CAMPAIGNS.find(entry => entry.id === launch.campaignId);
