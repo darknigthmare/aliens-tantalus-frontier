@@ -1,0 +1,97 @@
+{
+  "schema": 176,
+  "status": "OPAQUE_PIXEL_ROUNDTRIP_PASSED",
+  "sourceAtlases": 8,
+  "canClaimNativeRig": false,
+  "canClaimFilmOneToOne": false,
+  "results": [
+    {
+      "outfit": "ripley_fury161",
+      "kind": "upper",
+      "sourceOpaque": 618536,
+      "restoredOpaque": 618536,
+      "opaqueCoveragePercent": 100,
+      "overlaps": 0,
+      "incorrect": 0,
+      "uncovered": 0,
+      "extra": 0
+    },
+    {
+      "outfit": "ripley_fury161",
+      "kind": "lower",
+      "sourceOpaque": 443559,
+      "restoredOpaque": 443559,
+      "opaqueCoveragePercent": 100,
+      "overlaps": 0,
+      "incorrect": 0,
+      "uncovered": 0,
+      "extra": 0
+    },
+    {
+      "outfit": "ripley8_resurrection",
+      "kind": "upper",
+      "sourceOpaque": 516087,
+      "restoredOpaque": 516087,
+      "opaqueCoveragePercent": 100,
+      "overlaps": 0,
+      "incorrect": 0,
+      "uncovered": 0,
+      "extra": 0
+    },
+    {
+      "outfit": "ripley8_resurrection",
+      "kind": "lower",
+      "sourceOpaque": 482847,
+      "restoredOpaque": 482847,
+      "opaqueCoveragePercent": 100,
+      "overlaps": 0,
+      "incorrect": 0,
+      "uncovered": 0,
+      "extra": 0
+    },
+    {
+      "outfit": "andy_romulus",
+      "kind": "upper",
+      "sourceOpaque": 630539,
+      "restoredOpaque": 630539,
+      "opaqueCoveragePercent": 100,
+      "overlaps": 0,
+      "incorrect": 0,
+      "uncovered": 0,
+      "extra": 0
+    },
+    {
+      "outfit": "andy_romulus",
+      "kind": "lower",
+      "sourceOpaque": 525814,
+      "restoredOpaque": 525814,
+      "opaqueCoveragePercent": 100,
+      "overlaps": 0,
+      "incorrect": 0,
+      "uncovered": 0,
+      "extra": 0
+    },
+    {
+      "outfit": "navarro_romulus",
+      "kind": "upper",
+      "sourceOpaque": 643305,
+      "restoredOpaque": 643305,
+      "opaqueCoveragePercent": 100,
+      "overlaps": 0,
+      "incorrect": 0,
+      "uncovered": 0,
+      "extra": 0
+    },
+    {
+      "outfit": "navarro_romulus",
+      "kind": "lower",
+      "sourceOpaque": 495870,
+      "restoredOpaque": 495870,
+      "opaqueCoveragePercent": 100,
+      "overlaps": 0,
+      "incorrect": 0,
+      "uncovered": 0,
+      "extra": 0
+    }
+  ]
+}

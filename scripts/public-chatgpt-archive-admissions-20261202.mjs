@@ -1132,6 +1132,8 @@ export async function verifyChatgptArchive20261202(root, { built = false } = {})
     catch (error) { if (error?.code === 'ENOENT') return; throw error; }
     for (const entry of entries) {
       const path = relative + '/' + entry.name;
+      // PR #90 workshop subtree: verified by its own exact admission.
+      if (path === 'archives/chatgpt-2026-12/atelier-octobre') continue;
       assert.equal(entry.isSymbolicLink(), false, 'ChatGPT December archive symlink: ' + path);
       if (entry.isDirectory()) {
         assert.ok(directories.has(path), 'Unapproved ChatGPT December archive directory: ' + path);

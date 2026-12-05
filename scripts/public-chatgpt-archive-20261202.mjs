@@ -1088,6 +1088,8 @@ export function reviewedChatgptArchive20261202(path, bytes) {
     && createHash('sha256').update(bytes).digest('hex') === row.sha256);
 }
 export function publicChatgptArchiveAdmission20261202(path, { directory = false, built = false } = {}) {
+  // PR #90 workshop subtree: its own exact admission (project-recovery dispatch).
+  if (path === 'archives/chatgpt-2026-12/atelier-octobre' || path.startsWith('archives/chatgpt-2026-12/atelier-octobre/')) return null;
   if (path === 'scripts/public-chatgpt-archive-20261202.mjs' || path === 'scripts/verify-chatgpt-archive-20261202.mjs') return !built && !directory;
   if (path === 'archives/chatgpt-2026-12') return !built && directory;
   if (path.startsWith('archives/chatgpt-2026-12/')) return !built && !directory && files.has(path);

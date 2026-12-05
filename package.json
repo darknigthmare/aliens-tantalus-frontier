@@ -149,7 +149,8 @@
     "test:bibles:continuation:20261203:pass6": "node --test scripts/verify-costume-parts-v185.mjs scripts/verify-aliens1986-door-frames-v129.mjs scripts/verify-bibles-continuation-pass6-20261203.mjs scripts/verify-voyage-canopy-v191.mjs",
     "test:bibles:continuation:20261203:pass7": "node --test scripts/verify-costume-parts-v186.mjs scripts/verify-aliens1986-door-states-v130.mjs scripts/verify-bibles-continuation-pass7-20261203.mjs scripts/verify-voyage-navigation-v192.mjs scripts/verify-confrontation-art-v192.mjs",
     "qa:confrontation:art:v192": "node scripts/qa-confrontation-art-v192.mjs",
-    "test:archives:chatgpt": "node --test scripts/verify-chatgpt-archive-admissions-20261202.mjs"
+    "test:archives:chatgpt": "node --test scripts/verify-chatgpt-archive-admissions-20261202.mjs",
+    "test:archives:atelier": "node --test scripts/verify-chatgpt-atelier-admission-20261205.mjs"
   },
   "engines": {
     "node": ">=22"

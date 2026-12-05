@@ -1279,6 +1279,9 @@ import { BIBLES_TANTALUS_JOIN_BASELINE_20261205, BIBLES_TANTALUS_JOIN_SUCCESSORS
 // BEGIN POST-PASSE-12 IMPORT CHATGPT_ARCHIVE_ADMISSION_SUCCESSORS_20261205
 import { CHATGPT_ARCHIVE_ADMISSION_BASELINE_20261205, CHATGPT_ARCHIVE_ADMISSION_SUCCESSORS_20261205, reviewedChatgptArchiveAdmission20261205 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT CHATGPT_ARCHIVE_ADMISSION_SUCCESSORS_20261205
+// BEGIN POST-PASSE-12 IMPORT TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205
+import { TANTALUS_ATELIER_ARCHIVE_BASELINE_20261205, TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205, reviewedTantalusAtelierArchive20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -2923,7 +2926,7 @@ test('post-passe-12 tail link BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205 admits ex
     for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
       assert.throws(() => reviewedBiblesTantalusJoin20261205(path, digest), /Broken bibles\-and\-Tantalus\-join source chain/, path);
     const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
-    assert.equal(sha(readLive(path)), receipt.previousSha256, path);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
     if (Object.hasOwn(passe12Successors, path)) {
       assert.equal(sha(readCurrent(path)), before, path);
       assert.equal(advanceAfterPasse12(path, before), live, path);
@@ -2953,7 +2956,7 @@ test('post-passe-12 tail link CHATGPT_ARCHIVE_ADMISSION_SUCCESSORS_20261205 admi
     for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
       assert.throws(() => reviewedChatgptArchiveAdmission20261205(path, digest), /Broken ChatGPT\-archive\-admission source chain/, path);
     const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
-    assert.equal(sha(readLive(path)), receipt.previousSha256, path);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
     if (Object.hasOwn(passe12Successors, path)) {
       assert.equal(sha(readCurrent(path)), before, path);
       assert.equal(advanceAfterPasse12(path, before), live, path);
@@ -2971,3 +2974,33 @@ test('post-passe-12 tail link CHATGPT_ARCHIVE_ADMISSION_SUCCESSORS_20261205 admi
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST CHATGPT_ARCHIVE_ADMISSION_SUCCESSORS_20261205
+
+// BEGIN POST-PASSE-12 TEST TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205
+test('post-passe-12 tail link TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205 admits exactly its reviewed bytes', () => {
+  assert.equal(TANTALUS_ATELIER_ARCHIVE_BASELINE_20261205, 'f54f3821b044ed4318f4f94f4d97fd9c09db9150');
+  assert.deepEqual(Object.keys(TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205), ["package.json"]);
+  for (const [path, receipt] of Object.entries(TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedTantalusAtelierArchive20261205(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedTantalusAtelierArchive20261205(path, digest), /Broken Tantalus\-atelier\-archive source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205
