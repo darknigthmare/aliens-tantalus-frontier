@@ -542,7 +542,7 @@ test('PR15: the actual app review callback restores focus to the replaced topic 
     APC_CONVOY_CAMPAIGN_V121: { id: 'other-convoy' }, BLACK_COCOON_CAMPAIGN_V121: { id: 'other-cocoon' },
     ARCHIVE_RELAY_CAMPAIGN_V122: campaign, escapeHtml: String, formatCost: () => '',
     byId: id => id === 'operation-plan' ? root : id === 'operation-launch' ? launch : null,
-    launchCampaign() {}, abandonBlockedOperationV69() {}, renderCommandMissionsV110() {}, annexNameV188: () => null, addedOutcomePlanNoticeV188: () => null,
+    launchCampaign() {}, abandonBlockedOperationV69() {}, renderCommandMissionsV110() {}, annexNameV188: () => null, annexSettingNoteV188: () => null, ANNEX_NOSTROMO_SISTER_SHIP_V188: { place: '' }, addedOutcomePlanNoticeV188: () => null,
     mountCampaignDebriefV160, mountCampaignDebriefV161, recordCampaignStoryReviewV160(candidate, id, topic) {
       const result = recordCampaignStoryReviewV160(candidate, id, topic); accepted.push(result); return result;
     }, toast: message => errors.push(message) };
@@ -863,7 +863,7 @@ async function driveNativeReturnConsultation({ seen = [], alreadyDebriefed = fal
     unlockedCampaignsV188: list => filterQueensCampaignsV188(system.data, filterColonyCampaignsV188(system.data,
       filterAct5CampaignsV188(system.data, filterUnlockedCampaignsV188(system.data, list)))),
     storyStateV188: () => deriveStoryWithAct5V188(system.data, { language: 'fr' }),
-    missionNameV188: entry => entry.name, annexNameV188: () => null, addedOutcomePlanNoticeV188: () => null, addedWrenDetailV188: () => '', renderAddedOutcomesPanelV188() {}, renderSpecialOperationsV67() {}, relabelCampaignFiltersV188() {}, campaignMatchesFilterV188, classifyMissionV188,
+    missionNameV188: entry => entry.name, annexNameV188: () => null, annexSettingNoteV188: () => null, ANNEX_NOSTROMO_SISTER_SHIP_V188: { place: '' }, addedOutcomePlanNoticeV188: () => null, addedWrenDetailV188: () => '', renderAddedOutcomesPanelV188() {}, renderSpecialOperationsV67() {}, relabelCampaignFiltersV188() {}, campaignMatchesFilterV188, classifyMissionV188,
     renderColonyReconstructionV188() {}, renderStationFrontV188() {}, renderQueensPanelV188() {}, renderCrewQuestsPanelV188() {}, renderAct5PanelV188() {},
     preserveCampaignStoryReturnV160, preserveConvoyReturnHistoryV162, preserveLetheContinuityV163,
     mountCampaignDebriefV160, mountCampaignDebriefV161, mountConvoyReturnHistoryV162, mountLetheContinuityV163,

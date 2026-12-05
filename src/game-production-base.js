@@ -1,3 +1,4 @@
+import { selectStoryEncounterRosterV188 } from './story-encounter-roster-v188.js';
 import { GameEngine as FinalGameEngine } from './game-final-runtime.js';
 import { firstProjectileObstacleV83 } from './projectile-collision-v83.js';
 import { collectProjectileCollisionsV83 } from './projectile-collision-v83.js';
@@ -200,12 +201,21 @@ export class GameEngine extends FinalGameEngine {
     this.captionDirectorV84 = new CombatCaptionDirectorV84();
     this.cameraShake = 0;
     this.penetrationTelemetry = { shots: 0, hits: 0, passThroughs: 0, familyEffects: {} };
-    this.encounterSelection = selectEnemyEncounterCatalog(options.enemyCatalog, { world: options.world, campaign: options.campaign, levelSeed: options.levelSeed }, 18 + (Number(options.world?.danger) || 5) * 2);
+    // V188 owner decision Q-R1 (2026-12-05): a story chapter with an approved creature list uses it instead of the draw.
+    this.encounterSelection = selectStoryEncounterRosterV188(options.enemyCatalog, { campaign: options.campaign })
+      || selectEnemyEncounterCatalog(options.enemyCatalog, { world: options.world, campaign: options.campaign, levelSeed: options.levelSeed }, 18 + (Number(options.world?.danger) || 5) * 2);
     const snapshot = super.start({ ...options, enemyCatalog: [...this.encounterSelection.selected] });
     this.weaponBallistics = buildWeaponBallisticsRuntime(this.weaponRuntime);
     this.configureNeuroCounterplay();
     this.pushCaption('mission', `Insertion : ${campaignObjectiveLabelV188(this.missionPlan.campaign.objective)}`);
     return { ...snapshot, ...this.getProductionSnapshot() };
+  }
+
+  // V188 Q-R1: a creature of an approved story list carries the Marine's name (no catalogue or « Altered » label).
+  createEnemy(source = {}, ...rest) {
+    const enemy = super.createEnemy(source, ...rest);
+    if (enemy && typeof source?.marineNameV188 === 'string') enemy.name = source.marineNameV188;
+    return enemy;
   }
 
   configureVehicleRuntime() {

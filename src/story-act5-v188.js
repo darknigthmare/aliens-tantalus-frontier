@@ -507,6 +507,22 @@ export const ACT5_ORIGIN_RETURN_LINES_V188 = Object.freeze({ // bible §2.4.2, �
   'origin-19': t('« Je ne me suis pas caché, cette fois. »', '"I didn’t hide this time."'),
   'origin-20': t('« Je ne sais toujours pas d’où je viens. Je sais où je vais. »', '"I still don’t know where I’m from. I know where I’m going."')
 });
+// Owner decision Q-IF-7 (2026-12-05): the convoy line of origin 18 follows the vehicles that really arrived:
+// the M577 and its trailers, less those dropped on the road and the one the bridge took (§5.11). Variants [PROPOSÉ].
+export const ACT5_ORIGIN18_CONVOY_LINES_V188 = Object.freeze({
+  2: ACT5_ORIGIN_RETURN_LINES_V188['origin-18'],
+  1: t('« Le blindé est arrivé avec une remorque sur deux. On ramène ce qu’on peut. »', '"The APC made it with one trailer out of two. You bring back what you can."'),
+  0: t('« Le blindé est arrivé seul. Les remorques sont restées sur la route. »', '"The APC made it alone. The trailers stayed on the road."')
+});
+/** The convoy at the port: `{ arrived, total, trailers }` (the M577 counts as one vehicle; it always arrives once the final missions are won). */
+export function act5ConvoyArrivedV188(save) {
+  const state = act5StateV188(save), lost = new Set(convoyOf(state).drops.map(drop => drop.trailer));
+  if (state.bridge) lost.add(state.bridge);
+  else if (completed(save).includes('act5-depot-queen')) lost.add(ACT5_BRIDGE_DEFAULT_V188); // the bridge always took one
+  const trailers = ACT5_TRAILER_IDS_V188.filter(id => !lost.has(id)).length;
+  return Object.freeze({ arrived: 1 + trailers, total: 1 + ACT5_TRAILER_IDS_V188.length, trailers });
+}
+export const act5Origin18LineV188 = save => ACT5_ORIGIN18_CONVOY_LINES_V188[act5ConvoyArrivedV188(save).trailers] || ACT5_ORIGIN18_CONVOY_LINES_V188[0];
 // [PROPOSÉ] one last line per crew member and ending (§5.8 « chaque personnage a une réplique finale selon la fin »).
 const line3 = (relay, freight, living) => Object.freeze({ 'relay-speaks': relay, 'freight-first': freight, 'living-without-proof': living });
 export const ACT5_CREW_EPILOGUE_V188 = Object.freeze({
@@ -607,7 +623,8 @@ export function act5EpilogueV188(save, language = 'fr') {
     : EPILOGUE_TEXT[freight.place === 'ravine' ? 'freightEmptyRavine' : 'freightEmptyRoad'][lang] });
   facts.push({ id: 'cryo', text: EPILOGUE_TEXT.cryo[lang] });
   facts.push({ id: 'locker', text: `${EPILOGUE_TEXT.locker[lang]} ${act5LockerLabelV188(save, lang)}.` });
-  const origin = ACT5_ORIGIN_RETURN_LINES_V188[save?.player?.originV188] || ACT5_ORIGIN_RETURN_LINES_V188['origin-20'];
+  const origin = save?.player?.originV188 === 'origin-18' ? act5Origin18LineV188(save)
+    : ACT5_ORIGIN_RETURN_LINES_V188[save?.player?.originV188] || ACT5_ORIGIN_RETURN_LINES_V188['origin-20'];
   facts.push({ id: 'echo-9', text: `ECHO-9 · ${origin[lang]}` });
   return Object.freeze(facts.map(fact => Object.freeze(fact)));
 }

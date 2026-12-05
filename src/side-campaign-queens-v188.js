@@ -619,12 +619,29 @@ export const queensCampaignCompleteV188 = save => queensArcCompleteV188(save, 3)
 
 // —— Return scenes, once each, at the briefing table (bible §14.4-§14.6; texts [PROPOSÉ]) ——
 const EGG_AFTER = Object.freeze({
-  neutralised: t('La créature est abattue au pont de quarantaine. BISHOP-9 incinère le caisson et ce qu’il contenait. Inez ne proteste pas. Le Tantalus garde ses dégâts, et la pièce du fil QZ17 reste au dossier : les relevés de l’œuf, pas l’œuf. TR-0 attend sous l’orbite.',
-    'The creature is put down on the quarantine deck. BISHOP-9 incinerates the case and what it held. Inez does not object. The Tantalus keeps its damage, and the piece of the QZ17 thread stays on file: the egg’s readings, not the egg. TR-0 waits below the orbit.'),
-  extracted: t('L’équipe a été évacuée du pont de quarantaine ; l’équipage a fini le travail au lance-flammes, section par section. Le Tantalus garde ses dégâts et ses blessés. La pièce du fil QZ17 reste au dossier : les relevés de l’œuf, pas l’œuf. TR-0 attend sous l’orbite.',
-    'The team was evacuated from the quarantine deck; the crew finished the job with flamethrowers, section by section. The Tantalus keeps its damage and its wounded. The piece of the QZ17 thread stays on file: the egg’s readings, not the egg. TR-0 waits below the orbit.')
+  neutralised: t('La créature est abattue au pont de quarantaine. BISHOP-9 incinère le caisson et ce qu’il contenait. Inez ne proteste pas. Le Tantalus garde ses dégâts, et la pièce du fil QZ17 reste au dossier : les relevés de l’œuf, pas l’œuf. Le nom de Dace Kowalczyk est inscrit au registre de bord. TR-0 attend sous l’orbite.',
+    'The creature is put down on the quarantine deck. BISHOP-9 incinerates the case and what it held. Inez does not object. The Tantalus keeps its damage, and the piece of the QZ17 thread stays on file: the egg’s readings, not the egg. Dace Kowalczyk’s name is entered in the ship’s log. TR-0 waits below the orbit.'),
+  extracted: t('L’équipe a été évacuée du pont de quarantaine ; l’équipage a fini le travail au lance-flammes, section par section. Le Tantalus garde ses dégâts et ses blessés. La pièce du fil QZ17 reste au dossier : les relevés de l’œuf, pas l’œuf. Le nom de Dace Kowalczyk est inscrit au registre de bord. TR-0 attend sous l’orbite.',
+    'The team was evacuated from the quarantine deck; the crew finished the job with flamethrowers, section by section. The Tantalus keeps its damage and its wounded. The piece of the QZ17 thread stays on file: the egg’s readings, not the egg. Dace Kowalczyk’s name is entered in the ship’s log. TR-0 waits below the orbit.')
 });
 const scene = (slot, title, text) => Object.freeze({ slot, title, text });
+// Owner decision RM-1 (2026-12-05): the seized egg's crisis shows the documented cycle before the hunt — the egg
+// opens and a facehugger escapes, a named host is found, the chestburster, then the adult (Alien, 1979: Kane, the
+// facehugger that lets go and dies, the burst at the meal, the fast growth; Alien³, 1992: an egg that hatches in
+// transit and finds a host aboard). The host, Dace Kowalczyk, night-watch technician of the Tantalus, is [PROPOSÉ]:
+// a crew member awake during the transit (bible §1.3 rule 2, the crews take turns). The last page is the alert.
+export const QUEENS_EGG_HOST_V188 = Object.freeze({ name: 'Dace Kowalczyk', role: t('technicien de quart', 'night-watch technician') });
+export const QUEENS_EGG_CYCLE_V188 = Object.freeze([
+  scene('queens-egg-facehugger', t('Alerte biologique · pont de quarantaine', 'Biological alert · quarantine deck'),
+    t('L’alarme du pont 2 sonne avant la fin du réveil. Le caisson saisi à Sous-Récif est ouvert de l’intérieur ; l’œuf royal s’est ouvert en quatre lèvres, vide. Au-dessus, la grille d’aération pend à une seule vis. BISHOP-9 : « Il a éclos pendant le transit. Un parasite. Il a répondu à quelque chose : nous approchions de ce monde. Il cherchait un hôte, et un seul membre d’équipage était éveillé. »',
+      'The deck 2 alarm sounds before the wake-up is over. The case seized at Sous-Récif is open from the inside; the royal egg has opened in four lips, empty. Above it, the vent grille hangs by a single screw. BISHOP-9: "It hatched during the transit. A parasite. It answered something: we were nearing this world. It was looking for a host, and only one crew member was awake."')),
+  scene('queens-egg-host', t('Salle des pompes · le technicien de quart', 'Pump room · the night-watch technician'),
+    t('Dace Kowalczyk, le technicien de quart, est retrouvé dans la salle des pompes du pont 2, inconscient, le parasite serré sur le visage, la queue nouée autour de la gorge. Inez interdit de couper : le sang de la chose ronge le métal. À l’infirmerie, quelques heures plus tard, le parasite se détache de lui-même et meurt sous la couchette. Kowalczyk se réveille. Il a faim. Il plaisante.',
+      'Dace Kowalczyk, the night-watch technician, is found in the deck 2 pump room, unconscious, the parasite clamped on his face, its tail knotted around his throat. Inez forbids cutting: the thing’s blood eats through metal. In the infirmary, a few hours later, the parasite lets go on its own and dies under the bunk. Kowalczyk wakes up. He is hungry. He makes jokes.')),
+  scene('queens-egg-burst', t('Infirmerie · l’éclosion', 'Infirmary · the burst'),
+    t('Il mange sa première ration quand la douleur le plie en deux. BISHOP-9 le sangle sur la table, Sanaa Doyle tient ses épaules. Sa poitrine s’ouvre. La chose qui en sort est petite, pâle, couverte de sang, plus rapide que les mains qui la cherchent : elle file sous les armoires et disparaît dans un conduit. Kowalczyk ne se relève pas.',
+      'He is eating his first ration when the pain folds him in two. BISHOP-9 straps him to the table, Sanaa Doyle holds his shoulders. His chest opens. The thing that comes out is small, pale, covered in blood, faster than the hands looking for it: it slips under the cabinets and vanishes into a duct. Kowalczyk does not get up again.'))
+]);
 export const QUEENS_SCENES_V188 = Object.freeze({
   'queens-1-1-quai': scene('queens-quay', t('Sous-Récif · la salle des pompes', 'Sous-Récif · the pump room'),
     t('Le Dr Ilse Navarre ouvre la porte de la salle des pompes au troisième appel. Onze survivants derrière elle. « Ils ne viennent pas par les plates-formes. Ils viennent d’en dessous. Les bassins d’élevage sont pleins de quelque chose qui n’est pas à nous. » Elle demande qu’on relance les pompes.',
@@ -682,9 +699,10 @@ export const QUEENS_SCENES_V188 = Object.freeze({
   'tr0-arrival': scene('queens-tr0', t('TR-0 · orbite', 'TR-0 · orbit'),
     t('Le Tantalus sort d’hypersommeil au-dessus d’un monde qu’aucune carte civile ne porte. Aucune mer, aucune forêt : une surface noire, veinée, qui bouge lentement. Les capteurs ne trouvent pas de sol nu. Inez regarde longtemps l’écran. « Ce n’est pas une ruche sur un monde. C’est le monde. »',
       'The Tantalus comes out of hypersleep above a world no civilian chart carries. No sea, no forest: a black, veined surface, moving slowly. The sensors find no bare ground. Inez looks at the screen for a long time. "It isn’t a hive on a world. It is the world."')),
-  'egg-crisis-alert': scene('queens-egg-crisis', t('Alerte biologique · pont de quarantaine', 'Biological alert · quarantine deck'),
-    t('L’alarme du pont 2 sonne avant la fin du réveil. Le caisson saisi à Sous-Récif est ouvert de l’intérieur ; l’œuf royal est vide. BISHOP-9 a scellé la quarantaine. « L’éclosion a commencé pendant l’hypersommeil. Elle a répondu à quelque chose : nous approchions de ce monde. » La créature est à bord. Rejoignez le pont de quarantaine du Tantalus : l’arc 3 attendra.',
-      'The deck 2 alarm sounds before the wake-up is over. The case seized at Sous-Récif is open from the inside; the royal egg is empty. BISHOP-9 has sealed the quarantine. "The hatching began during hypersleep. It answered something: we were nearing this world." The creature is aboard. Go to the Tantalus quarantine deck: Arc 3 will wait.')),
+  // Owner decision RM-1 (2026-12-05): the full cycle, page by page (QUEENS_EGG_CYCLE_V188 opens the alert).
+  'egg-crisis-alert': scene('queens-egg-crisis', t('Pont 2 · la créature a grandi', 'Deck 2 · the creature has grown'),
+    t('Quelques heures plus tard, les capteurs du pont 2 relèvent une forme de plus de deux mètres dans les conduits, et une peau de mue abandonnée près de la quarantaine. Ce n’est plus un nouveau-né. BISHOP-9 a scellé le pont. Rejoignez le pont de quarantaine du Tantalus : l’arc 3 attendra.',
+      'A few hours later, the deck 2 sensors pick up a shape over two metres tall in the ducts, and a shed skin left near the quarantine. It is no longer a newborn. BISHOP-9 has sealed the deck. Go to the Tantalus quarantine deck: Arc 3 will wait.')),
   'egg-crisis-after': scene('queens-egg-crisis', t('Pont de quarantaine · après l’alerte', 'Quarantine deck · after the alert'),
     EGG_AFTER.neutralised), // the text follows the outcome: `queensSceneV188`
   'queens-3-1-peau': scene('queens-tr0', t('La peau · l’entrée de Base Ombelle', 'The skin · the way into Ombelle Base'),
@@ -711,6 +729,10 @@ export function queensSceneV188(save, sceneId, language = 'fr') {
   const entry = QUEENS_SCENES_V188[sceneId], lang = L(language);
   if (!entry) return null;
   const text = sceneId === 'egg-crisis-after' ? (EGG_AFTER[queensStateV188(save).eggCrisis?.outcome] || EGG_AFTER.neutralised)[lang] : entry.text[lang];
+  if (sceneId === 'egg-crisis-alert') { // RM-1: the cycle pages, then the alert; the dialog opens on the first page
+    const pages = Object.freeze([...QUEENS_EGG_CYCLE_V188, entry].map(page => Object.freeze({ slot: page.slot, title: page.title[lang], text: page.text[lang] })));
+    return Object.freeze({ ...pages[0], pages });
+  }
   return Object.freeze({ slot: entry.slot, title: entry.title[lang], text });
 }
 /** The next scene to show at the briefing table, or null: mission returns in story order, arrivals, the egg crisis. */

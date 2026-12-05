@@ -108,7 +108,7 @@ test('English: door plates, HUD and title ship option are translated', () => {
   assert.equal(en('COOP PV 80 ARM 20'), 'COOP HP 80 ARM 20');
   assert.equal(en('S  COUVERTURE · F  TIR · R  RECHARGER'), 'S  COVER · F  FIRE · R  RELOAD');
   assert.equal(en('Classe Conestoga · Tantalus / Sulaco'), 'Conestoga class · Tantalus / Sulaco');
-  assert.match(en('MU/TH/UR · X · LV-426 · COLONIE À ROUTES MULTIPLES · RISQUE 42%'), /RISK 42%$/);
+  assert.match(en('ARGOS · X · LV-426 · COLONIE À ROUTES MULTIPLES · RISQUE 42%'), /RISK 42%$/);
 });
 
 test('economy: accented French messages, translated in English, logic unchanged', () => {

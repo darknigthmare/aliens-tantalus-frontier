@@ -3,9 +3,12 @@
 export const LEGACY_CAMPAIGNS_V131 = Object.freeze([
   { id: 'special-nostromo-v131', kind: 'nostromo', specialOperationId: 'mire-archive-001', name: 'MIRE · NOSTROMO',
     worldId: 'world-15-uscss-nostromo', year: 2122, mode: 'CHRONIQUE', templateId: 'ship-interior-vertical',
-    objective: 'Rejouer la chaîne signal, quarantaine, chasse et fuite à bord de Narcissus.',
-    summary: 'Chapitre solo : script physique, portes, synchronisation et compte à rebours.',
-    limitations: 'Costume Nostromo existant adapté ; opérateur du casting actuel. Les sept membres et Jones ne disposent pas de leurs propres animations. Derelict et actes extérieurs non produits.' },
+    // Owner decision RM-2 (2026-12-05): faithful to Alien (1979). The player is a member of the Nostromo crew with
+    // no firearm (flamethrower, motion tracker, the ducts); the creature is driven back, never killed, and the
+    // chapter is won by escaping aboard the Narcissus. Mission id and one-time reward unchanged.
+    objective: 'Rejouer la chaîne signal, quarantaine, traque dans les conduits et fuite à bord du Narcissus : la créature survit.',
+    summary: 'Chapitre solo : membre d’équipage du Nostromo, sans arme à feu. Lance-flammes, détecteur de mouvement et conduits ; portes, synchronisation et compte à rebours.',
+    limitations: 'Costume d’équipage du Nostromo adapté, sans visage propre. Les sept membres et Jones ne disposent pas de leurs propres animations. Derelict et actes extérieurs non produits.' },
   { id: 'special-black-abyss-v131', kind: 'abyss', specialOperationId: 'black-abyss', name: 'ABYSSE NOIR · THALASSA-7',
     // V188 spec 011 (bible §13.4, Q15): the chapter now belongs to « La Saison des Reines », Arc 1, on Nacre-7.
     // Additive move: deployments started before it keep their Ceto id (`legacyWorldIdsV188`, operation-receipts-v131.js).
@@ -29,7 +32,7 @@ export const LEGACY_STATIONS_V131 = Object.freeze({
     { id: 'wake', label: 'RÉVEIL', x: 160, y: 518, seconds: 1.5 },
     { id: 'signal', label: 'SIGNAL / DERELICT · JOURNAL', x: 530, y: 518, seconds: 2 },
     { id: 'quarantine', label: 'QUARANTAINE', x: 900, y: 518, seconds: 3 },
-    { id: 'hunt', label: 'CONTENTION / CHASSE', x: 1290, y: 518, seconds: 2 },
+    { id: 'hunt', label: 'CONDUITS · REPOUSSER AU FEU', x: 1290, y: 518, seconds: 2 },
     { id: 'order937', label: 'ORDRE 937', x: 1680, y: 518, seconds: 2 },
     { id: 'destruct', label: 'AUTODESTRUCTION', x: 2020, y: 518, seconds: 4 },
     { id: 'escape', label: 'NARCISSUS · DÉPART', x: 270, y: 518, seconds: 3 }
@@ -102,7 +105,10 @@ export function validateLegacyOperationStateV131(raw) {
   const expected = raw.kind === 'nostromo' ? raw.stage >= 3 ? ['hunt'] : []
     : raw.kind === 'abyss' ? raw.stage >= 4 ? ['predator'] : []
     : [...Array.from({ length: raw.wave }, () => 'fighter'), ...(raw.stage >= 3 ? ['queen'] : [])];
-  if (roles.slice().sort().join() !== expected.sort().join()
+  // RM-2: the Nostromo creature driven back into the ducts leaves the chapter alive (no actor) from the hunt on;
+  // a checkpoint saved before that decision keeps its killed hunter and stays admitted.
+  const fledNostromo = raw.kind === 'nostromo' && raw.stage >= 3 && roles.length === 0;
+  if (!fledNostromo && roles.slice().sort().join() !== expected.sort().join()
     || raw.kind === 'broodstorm' && Array.from({ length: raw.wave }, (_, index) => `fighter-${index}`).some(id => !raw.actors.some(actor => actor.id === id))
     || raw.kind === 'nostromo' && raw.stage >= 4 && raw.actors.some(actor => actor.role === 'hunt' && actor.alive)
     || raw.kind === 'abyss' && raw.stage >= 5 && raw.actors.some(actor => actor.role === 'predator' && actor.alive)
@@ -118,7 +124,7 @@ export function validateLegacyOperationStateV131(raw) {
 export function legacyOperationDossierV131(state) {
   const campaign = LEGACY_CAMPAIGNS_V131.find(entry => entry.kind === state.kind);
   const station = LEGACY_STATIONS_V131[state.kind][state.stage];
-  const controls = state.kind === 'nostromo' ? 'A/D déplacer · F tirer · R recharger · maintenir E au poste'
+  const controls = state.kind === 'nostromo' ? 'A/D déplacer · F lance-flammes · Q détecteur de mouvement · R recharger · maintenir E au poste'
     : state.kind === 'abyss' ? 'A/D/W/S ou flèches : nage/vol MANTA · Q mode HADAL · E embarquer/sortir/poste · F tirer'
       : 'A/D/W/S ou flèches : vol · F tirer · B bombarder · Q aile suivi/suppression · maintenir E au poste';
   return { title: state.complete ? 'CHAPITRE TERMINÉ' : station.label, instruction: controls, station: { ...station },

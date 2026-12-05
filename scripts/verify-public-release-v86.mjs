@@ -572,6 +572,7 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-added-missions-v188.mjs',
   'scripts/verify-added-outcomes-v188.mjs',
   'scripts/verify-review-reines-mire-20261205-v188.mjs',
+  'scripts/verify-review-decisions-a-20261205-v188.mjs',
   'scripts/verify-annex-names-v188.mjs',
   'scripts/verify-second-entries-v188.mjs',
   'scripts/qa-aftermath-entries-v188.mjs',

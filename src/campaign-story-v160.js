@@ -57,7 +57,7 @@ const PHASES = Object.freeze({
   briefing: Object.freeze({ title: 'Le message arrivé trop tard',
     location: 'TANTALUS · SALLE DE BRIEFING',
     lines: Object.freeze([
-      LINE('MU/TH/UR', 'QZ-18. Le relais de Cocyte ne répond plus. Sa mémoire locale est notre seule piste.'),
+      LINE('ARGOS', 'QZ-18. Le relais de Cocyte ne répond plus. Sa mémoire locale est notre seule piste.'),
       LINE('Inez Harlow · liaison science', 'Ramenez les relevés, pas une accusation. Une panne aujourd’hui ne prouve pas une panne au moment de la détresse.'),
       LINE('Echo-9', 'Je remets le poste en service, puis je confronte les documents avant d’ouvrir la sortie.')
     ]),
@@ -66,7 +66,7 @@ const PHASES = Object.freeze({
     location: 'TANTALUS · PRÉPARATION AU DÉPART',
     lines: Object.freeze([
       LINE('Inez Harlow · liaison science', 'La mission reste la même. Choisissez ce que nous préparerons au retour : une analyse technique ou une consigne pour l’équipage.'),
-      LINE('MU/TH/UR', 'Le complément de bilan exige le dossier complet et un retour validé. Une retraite ne remplace pas les pièces manquantes.')
+      LINE('ARGOS', 'Le complément de bilan exige le dossier complet et un retour validé. Une retraite ne remplace pas les pièces manquantes.')
     ]), objective: 'Choisir un protocole de compte rendu, ou conserver le bilan standard.' }),
   approach: Object.freeze({ title: 'À portée du relais',
     location: 'COCYTE · APPROCHE DE QZ-18',
@@ -237,7 +237,7 @@ export function campaignStoryReturnV160(save) {
     { id: 'identity', label: 'Peut-on accuser Voss ?', speaker: 'Inez Harlow · liaison science',
       answer: evidence ? 'Non. Voss laisse son badge au pupitre à 18:39 ; il est utilisé à 18:43 sans image exploitable. Le droit d’accès est identifié, la personne ne l’est pas. Cette limite reste dans le compte rendu.'
         : 'Aucune identification personnelle n’est établie. Un nom de badge ou un indice isolé ne remplace pas les pièces manquantes.' },
-    { id: 'return', label: success ? 'Quel bilan pour le Tantalus ?' : 'Comment reprendre l’enquête ?', speaker: 'MU/TH/UR',
+    { id: 'return', label: success ? 'Quel bilan pour le Tantalus ?' : 'Comment reprendre l’enquête ?', speaker: 'ARGOS',
       answer: !success ? 'La sortie est close sans dossier validé. Les pertes, blessures et conséquences stratégiques du bilan restent enregistrées. Une nouvelle sortie exige un nouvel ordre ; relire cette transmission n’efface rien.'
         : !evidence ? 'Le résultat opérationnel est conservé, mais les six pièces permanentes ne correspondent pas à cette sortie. Aucun complément de protocole n’est attribué.'
           : ledger?.receipt && protocol ? `Le dossier est conservé. Le protocole « ${protocol.label} » a été traité au retour : +${ledger.receipt.amount} ${ledger.receipt.key === 'research' ? 'recherche' : 'moral'}${ledger.receipt.amount < 2 ? ' (plafond de stockage atteint)' : ''}. Relire les échanges ne verse aucun second complément.`

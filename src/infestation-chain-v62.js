@@ -276,7 +276,7 @@ export function planInfestationAdvanceV62(save, options = {}) {
   const before = JSON.stringify(chain);
 
   if (chain.stage === 'exposure' && elapsed >= 2 && effectiveRisk >= 26) {
-    pushEvidence(chain, generatedEvidence(chain, 'system', atHours, 'Écart de journal de confinement', 'MU/TH/UR'));
+    pushEvidence(chain, generatedEvidence(chain, 'system', atHours, 'Écart de journal de confinement', 'ARGOS'));
     setStage(chain, 'anomaly', atHours, 'Anomalie reliée à l’exposition enregistrée');
   }
   if (chain.stage === 'anomaly' && (elapsed >= 5 || chain.evidence.length >= 2)) {

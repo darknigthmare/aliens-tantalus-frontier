@@ -49,6 +49,7 @@ import { applyStoryQuaiNordResultV188 } from '../src/story-quai-nord-v188.js';
 import { getShipWorldIdV116 } from '../src/galaxy-jump-v115.js';
 import { confirmVoyageV188, departVoyageV188, arriveVoyageV188, finalizeArrivalV188, bindWakeCrisisV188, completeWakeAboardV188, wakeEventV188, resolveWakeChoiceV188, chooseLandingSiteV188 } from '../src/voyage-v188.js';
 import { deliverTravelMessagesV188 } from '../src/travel-messages-v188.js';
+import { velezM41aReminderDueV188, markVelezM41aReminderV188 } from '../src/story-coherence-decisions-v188.js';
 
 export const DEV_FIXTURE_SCHEMA_V188 = 188;
 export const DEV_LETHE_WORLD_V188 = 'world-05-lethe';
@@ -502,6 +503,8 @@ export function buildDevSaveV188(launch, options = {}) {
     if (block) throw new Error(`fixture: target ${launch.campaignId} blocked (${block})`);
     save.strategy.plannedCampaignId = launch.campaignId;
   }
+  // Q-R4 (2026-12-05): Velez's one-time M41A reminder would interrupt the launch; a dev launch records it as heard (declared).
+  if ((launch.kind === 'mission' || launch.kind === 'range') && velezM41aReminderDueV188(save) && markVelezM41aReminderV188(save)) ledger.injections.add('velez-m41a-reminder-heard');
   const migrated = migrateSave(clone(save), 1);
   const inspection = inspectSaveSlotV78(JSON.stringify(migrated));
   if (inspection.status !== 'ready') throw new Error(`fixture: save validator refused (${inspection.status})`);

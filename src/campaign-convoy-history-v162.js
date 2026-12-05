@@ -167,7 +167,7 @@ export function convoyReturnHistoryV162(save) {
     protocolLabel: entry.protocolId === 'hull-review' ? 'Bilan du blindage' : entry.protocolId === 'route-review' ? 'Mémoire du corridor' : 'Bilan standard',
     selectedTopic: entry.activeTopic || (entry.protocolId === 'hull-review' ? 'vehicle' : entry.protocolId === 'route-review' ? 'route' : 'return'),
     questions: [
-      { id: 'vehicle', label: 'Le blindé', speaker: 'MU/TH/UR', answer: entry.success
+      { id: 'vehicle', label: 'Le blindé', speaker: 'ARGOS', answer: entry.success
         ? `Le M577 est rentré au périmètre. Blindage au retour : ${Math.ceil(entry.summary.hull)}/340. Le relevé est transmis à l’atelier.`
         : 'Le retour du M577 n’a pas été confirmé. Les dernières positions reçues restent dans le journal de la liaison.' },
       { id: 'route', label: 'Le corridor', speaker: 'Rook · liaison reconnaissance',

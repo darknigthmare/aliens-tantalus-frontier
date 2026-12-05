@@ -76,6 +76,18 @@ export const QZ17_ACCESS_POINTS_V188 = Object.freeze([
   Object.freeze({ id: 'maintenance', kind: 'vent', ref: 'ship-command-depth-entrance', fr: 'CONDUIT DE MAINTENANCE', en: 'MAINTENANCE DUCT', override: true })
 ]);
 export const QZ17_CRADLE_EXIT_VENT_V188 = 'ship-airlock-wall-exit';
+// Owner decision Q-R3 (2026-12-05): the written enemy positions are kept, but the entry patrol (the awake
+// `ship-dock-patrol`, an immediate fight a few hundred px from the insertion) gives way to signs before the
+// first contact (bible §1.3 rule 8, §5.1): fresh resin, acid marks and a tracker beep at each of its places.
+// The first contact is the hold's decompression wave, as written. A resumed mission keeps its saved actors.
+export const QZ17_ENTRY_PATROL_SPAWN_V188 = 'ship-dock-patrol';
+export const QZ17_SIGN_KINDS_V188 = Object.freeze(['resin', 'acid', 'resin']);
+/** [PROPOSÉ] A sign speaks once, when the marine comes within `captionRadius` px; its tracker beep starts at `beepRadius`. */
+export const QZ17_SIGN_RULES_V188 = Object.freeze({ captionRadius: 260, beepRadius: 520 });
+export const QZ17_SIGN_CAPTIONS_V188 = Object.freeze({
+  resin: Object.freeze({ fr: 'Résine fraîche sur la cloison. Encore souple.', en: 'Fresh resin on the bulkhead. Still soft.' }),
+  acid: Object.freeze({ fr: 'Traces d’acide : le pont est rongé jusqu’à la tôle.', en: 'Acid marks: the deck is eaten down to the plating.' })
+});
 const HOLD_SLEEPER_SPAWN = 'ship-cargo-stalkers';
 const isEnglish = () => globalThis.document?.documentElement?.lang === 'en';
 const list = value => Array.isArray(value) ? value : [];
@@ -94,8 +106,53 @@ export function withQz17LevelDressingV188(Base) {
       this.qz17DressingV188 = null; this.qz17CradleArtPreparedV188 = false;
       const result = super.start(options);
       this.qz17DressingV188 = this.qz17DressingActiveV188 ? this.applyQz17DressingV188() : null;
+      this.qz17SignsV188 = this.qz17DressingActiveV188 ? this.replaceQz17EntryPatrolV188() : [];
       this.prepareQz17CradleArtV188();
       return result;
+    }
+
+    /** Q-R3: the awake entry patrol leaves its places to signs (resin, acid, tracker beep); a resumed mission keeps its actors. */
+    replaceQz17EntryPatrolV188() {
+      // A patrol creature already sent to an open rear entry (CB-1, owner decision of 2026-11-28) keeps that role: it
+      // is far from the insertion and comes later, from behind; only the places at the entry become signs.
+      const patrol = list(this.enemies).filter(enemy => enemy.levelSpawnId === QZ17_ENTRY_PATROL_SPAWN_V188 && (enemy.alive || enemy.dormant) && !enemy.rearEntryV130);
+      const signs = patrol.map((enemy, index) => Object.freeze({ id: `qz17-sign-${index}`, kind: QZ17_SIGN_KINDS_V188[index % QZ17_SIGN_KINDS_V188.length],
+        x: Math.round(enemy.x + enemy.w / 2), y: Math.round(Number.isFinite(enemy.groundY) ? enemy.groundY : enemy.y + enemy.h) }));
+      let keyLost = false;
+      if (this.lastResumeResult?.applied !== true) for (const enemy of patrol) {
+        if (enemy.dormant) continue; // a sleeper of the patrol keeps its written place and its own wake-up
+        keyLost ||= Boolean(enemy.keyCarrier);
+        enemy.alive = false; enemy.dormant = false; enemy.health = 0; enemy.deathClock = 0; enemy.keyCarrier = false; enemy.qz17ReplacedBySignV188 = true;
+      }
+      // The security key the level gives to its first creature passes to the first creature that still comes.
+      if (keyLost) { const next = list(this.enemies).find(enemy => !enemy.qz17ReplacedBySignV188 && (enemy.alive || enemy.dormant) && !enemy.isBoss); if (next) next.keyCarrier = true; }
+      this.qz17SignStateV188 = new Map(signs.map(sign => [sign.id, { spoken: false, beeped: false }]));
+      return signs;
+    }
+
+    update(delta) {
+      const result = super.update(delta);
+      if (this.qz17SignsV188?.length && this.running && !this.paused && this.mission?.state === 'active' && this.player) this.advanceQz17SignsV188();
+      return result;
+    }
+
+    advanceQz17SignsV188() {
+      const p = this.player, px = p.x + p.w / 2, py = p.y + p.h, now = Number(this.mission?.elapsed) || 0;
+      for (const sign of this.qz17SignsV188) {
+        const state = this.qz17SignStateV188.get(sign.id), distance = Math.hypot(sign.x - px, sign.y - py);
+        if (!state) continue;
+        // A tracker beep (the motion tracker shows a brief echo at the sign, tension-director-v188.js) before the marine sees it.
+        if (!state.beeped && distance < QZ17_SIGN_RULES_V188.beepRadius && !this.falseEchoV188) {
+          state.beeped = true;
+          this.falseEchoV188 = { id: `qz17-sign-echo-${sign.id}`, x: sign.x, y: sign.y - 40, startedAt: now, source: 'ventilation', sourceId: sign.id, anchored: true, revealed: true };
+          this.onEvent?.({ type: 'false-echo-v188', source: 'qz17-sign', sourceId: sign.id, anchored: true });
+        }
+        if (!state.spoken && distance < QZ17_SIGN_RULES_V188.captionRadius) {
+          state.spoken = true;
+          this.pushCaption?.('environment', QZ17_SIGN_CAPTIONS_V188[sign.kind][isEnglish() ? 'en' : 'fr']);
+          this.onEvent?.({ type: 'qz17-sign-v188', sign: sign.kind, id: sign.id });
+        }
+      }
     }
 
     prepareQz17CradleArtV188() {
@@ -203,6 +260,7 @@ export function withQz17LevelDressingV188(Base) {
           if (Number.isFinite(dressing.serviceDeckY)) drawDepthPropV188(ctx, box, { x: box.x, y: dressing.serviceDeckY - box.h, w: box.w, h: box.h });
           if (dressing.board) drawQz17AccessBoardV188(ctx, dressing.board, isEnglish());
           if (dressing.cradle) drawQz17CradleAlcoveV188(ctx, dressing.cradle, this.qz17MaintenanceRouteOpenV188(), isEnglish(), { images: this.images });
+          for (const sign of this.qz17SignsV188 || []) drawQz17SignV188(ctx, sign);
         } finally { ctx.restore(); }
       }
       return super.drawWorld(ctx);
@@ -261,4 +319,22 @@ export function drawQz17CradleAlcoveV188(ctx, alcove, open, english = false, { i
   ctx.fillStyle = '#e9d07a'; ctx.fillText(QZ17_GHOST_CARGO_ID_V188, cx + c.w / 2, cy + c.h - 8);
   ctx.fillStyle = '#a7c4cf'; ctx.fillText(english ? 'COLD CHAIN · BROKEN' : 'CHAÎNE DU FROID · ROMPUE', x + w / 2, y + 14);
   ctx.textAlign = 'left';
+}
+
+/** Q-R3 signs, Canvas placeholders: resin sheets up the wall, or an acid-pitted patch of deck with a thin smoke. */
+export function drawQz17SignV188(ctx, sign) {
+  const { x, y } = sign;
+  if (sign.kind === 'resin') {
+    ctx.fillStyle = 'rgba(28,34,36,.92)';
+    ctx.beginPath(); ctx.moveTo(x - 46, y); ctx.bezierCurveTo(x - 50, y - 70, x - 18, y - 120, x - 6, y - 150);
+    ctx.bezierCurveTo(x + 10, y - 110, x + 44, y - 80, x + 40, y); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(110,135,130,.55)'; ctx.lineWidth = 2;
+    for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(x - 36 + i * 17, y - 4); ctx.quadraticCurveTo(x - 30 + i * 15, y - 60 - i * 9, x - 8 + i * 4, y - 110 + i * 6); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(190,220,200,.35)'; ctx.fillRect(x - 12, y - 70, 3, 22); ctx.fillRect(x + 14, y - 46, 2, 16); // wet sheen
+    return;
+  }
+  ctx.fillStyle = 'rgba(160,190,40,.55)'; ctx.beginPath(); ctx.ellipse(x, y - 3, 44, 7, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#0b0f0e'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.ellipse(x - 32 + i * 13, y - 3, 4 + (i % 2) * 2, 2.5, 0, 0, Math.PI * 2); ctx.fill(); } // pitted plating
+  ctx.strokeStyle = 'rgba(200,220,170,.25)'; ctx.lineWidth = 2;
+  for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(x - 18 + i * 18, y - 8); ctx.quadraticCurveTo(x - 26 + i * 18, y - 30, x - 14 + i * 18, y - 52); ctx.stroke(); } // smoke
 }

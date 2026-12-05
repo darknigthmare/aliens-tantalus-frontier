@@ -14,8 +14,10 @@ async function hold() {
   return { ...run, section, p, place };
 }
 function enemyFrom(engine, section, x, z) {
-  const enemy = engine.spawnedEnemiesV188.find(entry => entry.alive !== false) || engine.spawnedEnemiesV188[0];
-  Object.assign(enemy, { alive: true, dormant: false, x, y: section.floorY - enemy.h, health: 500, maxHealth: 500, depthZ: z, attackClock: 99, rangedClock: 99, pendingMelee: false });
+  // Fixture: the first written creature (since Q-R3, 2026-12-05, the entry patrol is a sign: it is revived here as the test target).
+  const enemy = engine.spawnedEnemiesV188.find(entry => entry.qz17ReplacedBySignV188) || engine.spawnedEnemiesV188.find(entry => entry.alive !== false) || engine.spawnedEnemiesV188[0];
+  // Injection: the slowest depth walk (40 px/s) so the band, not the caste's speed, decides a hit (the Act I list of Q-R1 has a faster drone).
+  Object.assign(enemy, { alive: true, dormant: false, x, y: section.floorY - enemy.h, health: 500, maxHealth: 500, depthZ: z, attackClock: 99, rangedClock: 99, pendingMelee: false, speed: 40 });
   engine.enemies = [enemy]; return enemy;
 }
 

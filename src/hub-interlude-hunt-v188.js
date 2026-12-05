@@ -20,6 +20,14 @@
 // retrouvés à la reprise ; l'acide et la soudure en cours restent de la session.
 // Toutes les valeurs sont [PROPOSÉ].
 //
+// Décisions du propriétaire du 2026-12-05 (revue INTERLUDE-FIN, Q-IF-1 et Q-IF-2) : une seule créature, plus
+// résistante, traquée à travers le pont (et non quatre menaces) ; le tir maintenu du hub (F ou Entrée) tire en
+// continu comme en mission. Pour que la traque ne se résume pas à tenir la gâchette, la créature encaisse
+// (dégâts réduits tant qu’elle a une issue), fuit après une rafale et se régénère en fuyant ; au bout du pont
+// elle passe par un conduit et ressort à l’autre bout de son secteur. Elle ne prend tous les dégâts qu’acculée :
+// entre le marine et une cloison qui la retient (soudée, ou fermée sous l’énergie des cloisons). Souder et router
+// redeviennent nécessaires. Chaque blessure (28 points encaissés) laisse une flaque d’acide. Valeurs `INTERLUDE_STALKER_V188` : [PROPOSÉ].
+//
 // Fidélité (aucune fidélité « 1:1 ») — documenté : portes soudées et conduits
 // (*Alien*, 1979 ; *Aliens*, 1986), sang acide (*Alien*, 1979) ; adapté par le
 // projet : tableau de routage à trois voies, cloisons alimentées ; à définir :
@@ -35,6 +43,13 @@ export const INTERLUDE_HUNT_RULES_V188 = Object.freeze({
   routes: Object.freeze(['lights', 'cameras', 'doors'])
 });
 const R = INTERLUDE_HUNT_RULES_V188;
+/** Q-IF-1/Q-IF-2 (2026-12-05): the one creature of the hunt. All values [PROPOSÉ]. */
+export const INTERLUDE_STALKER_V188 = Object.freeze({
+  health: 420, damage: 12, attackSeconds: .9, reach: 16, speed: 118, w: 56, h: 80,
+  openDamageFactor: .1, edgeReach: 24,
+  woundForAcid: 28, burstToFlee: 40, burstDecayPerSecond: 4, fleeSeconds: 5, fleeSpeed: 210, regenPerSecond: 8
+});
+const S = INTERLUDE_STALKER_V188;
 export const INTERLUDE_HUNT_ROUTE_LABELS_V188 = Object.freeze({
   off: Object.freeze({ fr: 'COUPÉ', en: 'CUT' }), lights: Object.freeze({ fr: 'LUMIÈRES', en: 'LIGHTS' }),
   cameras: Object.freeze({ fr: 'CAMÉRAS', en: 'CAMERAS' }), doors: Object.freeze({ fr: 'CLOISONS', en: 'BULKHEADS' })
@@ -142,15 +157,91 @@ export function withHubInterludeHuntV188(Base) {
       }
       return result;
     }
+    /** Q-IF-1: the Interlude crisis brings one tougher creature, whatever count the host recorded. */
+    configureCrisis(rawCrisis) {
+      const result = super.configureCrisis(rawCrisis);
+      if (this.crisis?.deckV188 !== INTERLUDE_HUNT_DECK_V188) return result;
+      const crisisEnemies = [...(this.enemies || []), ...(this.crisisHeldV188 || [])].filter(enemy => enemy.source === 'crisis');
+      const [stalker] = crisisEnemies;
+      if (!stalker) return result;
+      const drop = new Set(crisisEnemies.slice(1));
+      this.enemies = (this.enemies || []).filter(enemy => !drop.has(enemy));
+      this.crisisHeldV188 = (this.crisisHeldV188 || []).filter(enemy => !drop.has(enemy));
+      const floor = stalker.y + stalker.h;
+      Object.assign(stalker, { health: S.health, maxHealth: S.health, damage: S.damage, speed: S.speed, w: S.w, h: S.h, y: floor - S.h,
+        stalkerV188: true, burstV188: 0, fleeV188: 0 });
+      this.crisis.initialThreats = 1;
+      return result;
+    }
+    interludeStalkerV188() { return (this.enemies || []).find(enemy => enemy.stalkerV188 && enemy.alive) || null; }
+    /** The side the creature would run to (away from the marine): -1 or 1. */
+    interludeStalkerAwayV188(enemy) { return Math.sign(centre(enemy) - centre(this.player)) || enemy.fleeDirV188 || 1; }
+    /** Cornered: shut in between the marine and a bulkhead that holds it, on its way out. The deck ends are vents, not corners. */
+    interludeStalkerCorneredV188(enemy, hunt = this.interludeHuntV188) {
+      const away = this.interludeStalkerAwayV188(enemy), x = centre(enemy);
+      return interludeBlockingDoorsV188(this.interludeHuntBulkheadsV188(), hunt).some(door => Math.sign(door.x - x) === away);
+    }
     updateCombat(delta) {
       const hunt = this.interludeHuntActiveV188() ? this.interludeHuntV188State() : null;
       const alive = hunt ? (this.enemies || []).filter(enemy => enemy.alive) : [];
+      const stalker = hunt ? this.interludeStalkerV188() : null, dt = Math.max(0, Math.min(.1, Number(delta) || 0));
+      let stalkerBefore = null;
+      if (stalker) {
+        // Q-IF-2: with a way out it shrugs off most of a shot; held against a bulkhead it takes all of it.
+        const cornered = this.interludeStalkerCorneredV188(stalker, hunt);
+        for (const projectile of this.projectiles || []) {
+          projectile.baseDamageV188 ??= projectile.damage;
+          projectile.damage = cornered ? projectile.baseDamageV188 : projectile.baseDamageV188 * S.openDamageFactor;
+        }
+        if (stalker.fleeV188 > 0) stalker.attackClock = Math.max(stalker.attackClock || 0, .5);
+        stalkerBefore = { x: stalker.x, health: stalker.health, cornered };
+      }
       const result = super.updateCombat(delta);
+      if (stalker && stalker.alive) this.stepInterludeStalkerV188(stalker, stalkerBefore, dt);
       if (hunt) for (const enemy of alive) if (!enemy.alive && hunt.acid.length < 32) {
         hunt.acid.push({ x: centre(enemy), remaining: R.acid.seconds, clock: 0 });
         hunt.acid = hunt.acid.slice(-R.acid.cap);
       }
       return result;
+    }
+    stepInterludeStalkerV188(stalker, before, dt) {
+      const taken = Math.max(0, before.health - stalker.health), hunt = this.interludeHuntV188;
+      // Acid blood (Alien, 1979): every wound of a shot's weight spills a pool where it stands.
+      stalker.woundV188 = (stalker.woundV188 || 0) + taken;
+      while (hunt && stalker.woundV188 >= S.woundForAcid) {
+        stalker.woundV188 -= S.woundForAcid;
+        hunt.acid.push({ x: centre(stalker), remaining: R.acid.seconds, clock: 0 }); hunt.acid = hunt.acid.slice(-R.acid.cap);
+      }
+      stalker.burstV188 = Math.max(0, (stalker.burstV188 || 0) - S.burstDecayPerSecond * dt) + taken;
+      if (stalker.fleeV188 <= 0 && !before.cornered && stalker.burstV188 >= S.burstToFlee) {
+        stalker.fleeV188 = S.fleeSeconds; stalker.burstV188 = 0; stalker.fleeDirV188 = this.interludeStalkerAwayV188(stalker);
+        this.interludeHuntMessageV188('La créature encaisse et décroche. Acculez-la contre une cloison.', 4);
+        this.onAction?.({ action: 'interlude-hunt:creature-fled', health: Math.round(stalker.health) });
+      }
+      if (!(stalker.fleeV188 > 0)) {
+        // It closes the last stride: the hub's crisis creatures stop a step short of the marine, this one strikes.
+        const reach = (stalker.w + this.player.w) / 2 + S.reach;
+        if (this.player?.alive && stalker.attackClock <= 0 && Math.abs(centre(stalker) - centre(this.player)) <= reach) {
+          this.damagePlayer(stalker.damage); stalker.attackClock = S.attackSeconds; stalker.attacking = true;
+        }
+        return;
+      }
+      if (before.cornered) { stalker.fleeV188 = 0; return; } // held at a bulkhead: it turns and fights
+      stalker.fleeV188 = Math.max(0, stalker.fleeV188 - dt);
+      stalker.health = Math.min(stalker.maxHealth, stalker.health + S.regenPerSecond * dt);
+      stalker.facing = stalker.fleeDirV188; stalker.attacking = false;
+      stalker.x = Math.max(10, Math.min(HUB_WORLD.width - stalker.w - 10, before.x + stalker.fleeDirV188 * S.fleeSpeed * dt));
+      const atEdge = stalker.fleeDirV188 < 0 ? stalker.x <= 10 + S.edgeReach : stalker.x >= HUB_WORLD.width - stalker.w - 10 - S.edgeReach;
+      if (!atEdge) return;
+      // The deck end is a vent: it comes out at the other end of its sector (the nearest holding bulkhead or the other end).
+      const back = -stalker.fleeDirV188, x = centre(stalker);
+      const doors = interludeBlockingDoorsV188(this.interludeHuntBulkheadsV188(), this.interludeHuntV188).filter(door => Math.sign(door.x - x) === back)
+        .sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x));
+      const exitX = doors[0] ? doors[0].x - back * (stalker.w / 2 + 40) : (back < 0 ? 10 + S.edgeReach + 40 + stalker.w / 2 : HUB_WORLD.width - 10 - S.edgeReach - 40 - stalker.w / 2);
+      stalker.x = Math.max(10, Math.min(HUB_WORLD.width - stalker.w - 10, exitX - stalker.w / 2));
+      stalker.fleeV188 = 0; stalker.ventedV188 = (stalker.ventedV188 || 0) + 1;
+      this.interludeHuntMessageV188('Elle s’engouffre dans un conduit… et ressort plus loin.', 4);
+      this.onAction?.({ action: 'interlude-hunt:creature-vented', x: Math.round(stalker.x) });
     }
     stepInterludeHuntHoldV188(dt) {
       const hunt = this.interludeHuntV188, holding = hunt?.holding;

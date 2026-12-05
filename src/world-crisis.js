@@ -164,7 +164,7 @@ export function simulateGalaxy(save, options = {}) {
       severity: 'critical',
       message: hud.locationKnown
         ? `Rupture de confinement confirmée sur le pont ${crisis.deck + 1} du Tantalus.`
-        : 'MU/TH/UR confirme une rupture de confinement dont la localisation reste incertaine.',
+        : 'ARGOS confirme une rupture de confinement dont la localisation reste incertaine.',
       day: result.clock.day,
       hour: result.clock.hour
     };

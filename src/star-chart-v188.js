@@ -186,8 +186,8 @@ export const CLOSED_ZONES_V188 = Object.freeze([
     how: t('À faire : terminer « Le dernier relais » (QZ-18). Les archives du relais donnent au Tantalus le code de transit du secteur.',
       'To do: complete "The last relay" (QZ-18). The relay archives give the Tantalus the sector transit code.') }),
   Object.freeze({ id: 'deep-exclusion', sectorId: 'deep', kind: 'forbidden', isOpen: save => save?.storyCampaignV188?.act5?.phase === 'complete',
-    why: t('Espace profond : zone d’exclusion militaire. MU/TH/UR refuse de tracer une route sans autorisation de l’Administration coloniale.',
-      'Deep Space: military exclusion zone. MU/TH/UR refuses to plot a course without Colonial Administration clearance.'),
+    why: t('Espace profond : zone d’exclusion militaire. ARGOS refuse de tracer une route sans autorisation de l’Administration coloniale.',
+      'Deep Space: military exclusion zone. ARGOS refuses to plot a course without Colonial Administration clearance.'),
     how: t('À faire : conclure la campagne principale (Acte V). L’Administration lève alors l’interdiction pour le Tantalus.',
       'To do: conclude the main campaign (Act V). The Administration then lifts the ban for the Tantalus.') })
 ]);

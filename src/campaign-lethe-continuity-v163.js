@@ -296,7 +296,7 @@ function questions(chapter, entry) {
       : 'Le contrôle biologique complet n’est pas confirmé. Une liaison, une balise ou un embarquement partiel ne suffit pas pour clore le retour.';
   }
   return [
-    { id: 'objective', label: 'Ce qui est établi', speaker: 'MU/TH/UR', answer: objective },
+    { id: 'objective', label: 'Ce qui est établi', speaker: 'ARGOS', answer: objective },
     { id: 'conduct', label: 'Le déroulement', speaker: 'Rook · liaison reconnaissance', answer: conduct },
     { id: 'return', label: 'La suite à bord', speaker: chapter.id === 'cocoon' ? 'Inez Harlow · liaison science' : 'Echo-9', answer: returned }
   ];

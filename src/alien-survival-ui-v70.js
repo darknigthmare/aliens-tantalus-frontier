@@ -265,7 +265,7 @@ export class AlienSurvivalDockV70 {
     const header = element(this.document, 'header', { className: 'alien-survival-header-v70' });
     const heading = element(this.document, 'div');
     heading.append(
-      element(this.document, 'span', { className: 'alien-survival-kicker-v70', text: 'MU/TH/UR · SURVIE' }),
+      element(this.document, 'span', { className: 'alien-survival-kicker-v70', text: 'ARGOS · SURVIE' }),
       element(this.document, 'strong', { text: 'SYSTÈMES DU SECTEUR', attributes: { id: headingId } }),
       element(this.document, 'small', { attributes: { 'data-alien-survival-phase': '' } })
     );

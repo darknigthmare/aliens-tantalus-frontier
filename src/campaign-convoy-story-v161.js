@@ -43,20 +43,20 @@ export function chooseConvoyStoryProtocolV161(value, protocolId, { now = 0 } = {
 const line = (speaker, text) => Object.freeze({ speaker, text });
 const phases = Object.freeze({
   briefing: { title: 'Ramener le blindé', location: 'TANTALUS · ORDRE DE CONVOYAGE', lines: [
-    line('MU/TH/UR', 'Cocyte. Le corridor de récupération est coupé. Le M577 doit rejoindre notre périmètre avec son opérateur.'),
+    line('ARGOS', 'Cocyte. Le corridor de récupération est coupé. Le M577 doit rejoindre notre périmètre avec son opérateur.'),
     line('Rook · liaison reconnaissance', 'Deux barrages lourds sont signalés. Je garde la liaison ; l’état du véhicule compte davantage qu’un score.'),
     line('Echo-9', 'Je ramène le blindé. Je confirme le passage au sas avant de déclarer le corridor franchi.')
   ], objective: 'Traverser les trois voies, neutraliser les barrages et confirmer le passage au sas.' },
   preparation: { title: 'Ce que le retour devra raconter', location: 'TANTALUS · MANIFESTE DU M577', lines: [
     line('Rook · liaison reconnaissance', 'Choisissez le point à examiner en premier au retour : le véhicule ou la route. Je préparerai les questions pour que nous ne perdions aucun relevé.'),
-    line('MU/TH/UR', 'Le bilan utilisera les relevés de cette sortie. Une interruption ne sera pas présentée comme une extraction.')
+    line('ARGOS', 'Le bilan utilisera les relevés de cette sortie. Une interruption ne sera pas présentée comme une extraction.')
   ], objective: 'Choisir le premier point du compte rendu, puis confirmer le manifeste du M577.' },
   approach: { title: 'Trois voies, une sortie', location: 'COCYTE · GALERIE DU CORRIDOR', lines: [
     line('Rook · liaison reconnaissance', 'Le couloir offre trois voies. Changez de voie pour reprendre un contact dans l’axe ; les impacts ne traversent pas les autres voies.'),
     line('Echo-9', 'Je surveille le contact, la chaleur et la bande. Une rafale sans marge de refroidissement ne nous ouvrira pas la route.')
   ], objective: 'W/S : voie supérieure/inférieure. Espace : accélérer ; F : tourelle ; R : recharger.' },
   deployment: { title: 'Dernier contrôle avant départ', location: 'COCYTE · M577 AU POINT DE DÉPART', lines: [
-    line('MU/TH/UR', 'Blindé de mission affecté. Le carburant, la bande et la réserve sont finis.'),
+    line('ARGOS', 'Blindé de mission affecté. Le carburant, la bande et la réserve sont finis.'),
     line('Rook · liaison reconnaissance', 'Le mode fini rejoint le sas après les barrages. Le mode sans fin reste un choix distinct avant le départ ; son score ne vaut pas un retour.')
   ], objective: 'Le véhicule attend votre commande E ; aucun départ automatique.' },
   'player-control': { title: 'La liaison reste ouverte', location: 'COCYTE · CONTRÔLE DU CONVOI', lines: [
@@ -86,7 +86,7 @@ export function convoyMilestoneTransmissionV161(id, fallback) {
     'crusher-2': 'Rook : second barrage lourd. Vérifiez la bande avant le contact ; aucune réserve ne se renouvelle en route.',
     'crusher-2-cleared': 'Echo-9 : deuxième barrage franchi. Je garde le M577 roulant jusqu’au périmètre.',
     queen: 'Rook : dernier barrage devant le sas. Pas de récupération tant que le passage du blindé n’est pas confirmé.',
-    'queen-cleared': 'MU/TH/UR : barrage final neutralisé. Maintenez E au sas pour confirmer le passage du M577.'
+    'queen-cleared': 'ARGOS : barrage final neutralisé. Maintenez E au sas pour confirmer le passage du M577.'
   };
   return copy[id] || fallback;
 }
@@ -132,7 +132,7 @@ export function campaignStoryReturnV161(save) {
   const route = evidence?.state;
   const selectedTopic = ledger.activeTopic || (protocol?.id === 'hull-review' ? 'vehicle' : protocol?.id === 'route-review' ? 'route' : 'return');
   const questions = [
-    { id: 'vehicle', label: 'Dans quel état revient le M577 ?', speaker: 'MU/TH/UR',
+    { id: 'vehicle', label: 'Dans quel état revient le M577 ?', speaker: 'ARGOS',
       answer: complete ? `Le M577 est rentré au périmètre. Blindage au retour : ${Math.round(evidence.hull)}/340. Le relevé est transmis à l’atelier.`
         : success ? 'Le retour est enregistré. Le relevé de blindage est indisponible pour cette sortie.'
           : 'Le retour du M577 n’a pas été confirmé. Les dernières positions reçues restent dans le journal de la liaison.' },

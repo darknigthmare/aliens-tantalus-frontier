@@ -16,7 +16,7 @@ const CRYO_ROOM = '/assets/openai/hub/rooms/command-cryo.png';
 
 // Each shot has a fixed caption and a trip line (`detail`) filled from the context when the jump plays.
 const CAPTIONS = Object.freeze({
-  walk: t('TANTALUS · BAIE CRYOGÉNIQUE', 'TANTALUS · CRYO BAY'), sleep: t('HYPERSOMMEIL · MU/TH/UR PREND LA VEILLE', 'HYPERSLEEP · MU/TH/UR TAKES THE WATCH'),
+  walk: t('TANTALUS · BAIE CRYOGÉNIQUE', 'TANTALUS · CRYO BAY'), sleep: t('HYPERSOMMEIL · ARGOS PREND LA VEILLE', 'HYPERSLEEP · ARGOS TAKES THE WATCH'),
   departure: t('DÉPART', 'DEPARTURE'), crossing: t('TRAVERSÉE', 'CROSSING'), wake: t('ARRIVÉE', 'ARRIVAL'), alarm: t('RÉVEIL EN COURS DE ROUTE', 'MID-ROUTE WAKE')
 });
 const DETAILS = Object.freeze({

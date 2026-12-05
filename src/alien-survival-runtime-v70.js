@@ -1270,7 +1270,7 @@ export function withAlienSurvivalRuntimeV70(BaseEngine) {
       ctx.strokeRect(892.5, 112.5, 365, 111);
       ctx.font = '700 11px monospace';
       ctx.fillStyle = '#d7cf9b';
-      ctx.fillText('MU/TH/UR · SYSTÈMES DU SECTEUR', 906, 132);
+      ctx.fillText('ARGOS · SYSTÈMES DU SECTEUR', 906, 132);
       ctx.fillStyle = room.pressure < PRESSURE_DAMAGE_THRESHOLD ? '#f08d70' : '#b9d8ca';
       ctx.fillText(`${room.id.toUpperCase()} · ${room.pressure.toFixed(1)} kPa · O₂ ${Math.round(room.oxygen)}%`, 906, 153);
       ctx.fillStyle = '#9fb8ad';

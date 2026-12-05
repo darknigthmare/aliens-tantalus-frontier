@@ -580,7 +580,10 @@ test('the seized egg: risk recorded in Arc 1, the crisis breaks out aboard on wa
   assert.equal(getJumpReadinessV115(save, nacre, WORLDS).reasons.includes('Crise à bord'), true, 'the existing jump rule holds the ship');
   assert.equal(queensLockReasonV188(save, 'queens-3-1-peau'), 'crisis'); assert.match(queensLockTextV188('crisis', 'en'), /quarantine deck/);
   assert.deepEqual(readScenes(save).slice(-2), ['tr0-arrival', 'egg-crisis-alert']);
-  assert.match(queensSceneV188(save, 'egg-crisis-alert', 'fr').text, /pont de quarantaine du Tantalus/);
+  // Owner decision RM-1 (2026-12-05): the full cycle in pages (parasite, named host, burst, adult); the last page sends the marine to the deck.
+  const eggPages = queensSceneV188(save, 'egg-crisis-alert', 'fr').pages;
+  assert.deepEqual(eggPages.map(page => page.slot), ['queens-egg-facehugger', 'queens-egg-host', 'queens-egg-burst', 'queens-egg-crisis']);
+  assert.match(eggPages.at(-1).text, /pont de quarantaine du Tantalus/);
   assert.ok(queensSnapshotV188(save, 'fr').notes.some(note => /ALERTE : l’œuf a éclos/.test(note)));
   assert.equal(reconcileQueensEggCrisisV188(save, createHubCrisis), null, 'coherent: nothing to repair');
   const reloaded = migrateSave(JSON.parse(JSON.stringify(save)));

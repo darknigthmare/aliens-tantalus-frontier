@@ -102,9 +102,10 @@ test('hunt: acid pools burn while the hunt runs; unwelding; the cap of two welds
   const { hub: h, place, run } = hub(2);
   h.update(STEP);
   const [first, second] = h.enemies.filter(enemy => enemy.alive);
-  assert.ok(second, 'two threats or more');
-  Object.assign(first, { health: 1 }); h.projectiles.push({ x: first.x + 4, y: first.y + 20, w: 18, h: 5, vx: 0, damage: 28, life: 1 });
-  h.updateCombat(STEP); assert.equal(h.interludeHuntV188.acid.length, 1);
+  assert.ok(first && !second, 'one creature (owner decision Q-IF-1, 2026-12-05)');
+  // Injection: one heavy projectile on the creature; with a way out it takes a tenth (28), one wound: one acid pool.
+  h.projectiles.push({ x: first.x + 4, y: first.y + 20, w: 18, h: 5, vx: 0, damage: 280, life: 1 });
+  h.updateCombat(STEP); assert.equal(h.interludeHuntV188.acid.length, 1); assert.ok(first.alive);
   const pool = h.interludeHuntV188.acid[0];
   for (const enemy of h.enemies) if (enemy.alive) enemy.x = pool.x + 3000; // injection: the others far away
   place(pool.x); const health = h.player.health; h.player.invulnerability = 0; run(1.2);
