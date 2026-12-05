@@ -607,7 +607,7 @@ export function drawCinematicFrameV188(ctx, id, time, { images = {}, ImageCtor =
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   const camera = cinematicCameraV188(current, progress, reducedMotion);
   ctx.save(); ctx.translate(W / 2 + camera.x, H / 2 + camera.y); ctx.scale(camera.zoom, camera.zoom); ctx.translate(-W / 2, -H / 2);
-  const artId = addedCinematicArtIdV188(id); // CIN-50-COURT reuses CIN-50's corridor
+  const artId = addedCinematicArtIdV188(id); // identity since the CIN-50 reprise was removed (2026-12-05)
   const biological = () => drawBiologicalShotV188(ctx, artId, current, { images, local, progress, lang, reducedMotion, context, caption: (text, y) => caption(ctx, text, y) });
   const prologue = () => drawPrologueShotV188(ctx, id, current, { images, local, progress, lang, reducedMotion,
     caption: (text, y) => caption(ctx, text, y), rain: (time, still, color) => rain(ctx, time, still, color),
