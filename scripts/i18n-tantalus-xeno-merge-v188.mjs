@@ -1430,7 +1430,12 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "Le dropship s’est posé sur le plateau : la croûte a résonné sous les patins.",
       "Idris Kwan (radio) : « Vous êtes à l’arrière. Les disjoncteurs de ce côté : pont arrière, habitation, pont de contrôle. Puis le réacteur. »",
       "Kwan : « Un secteur en ligne. Les deux autres : l’habitation et le pont de contrôle, au-dessus de vous. »",
-      "Kwan : « Trois secteurs en ligne. Le réacteur est au milieu de la station : allez-y. »"
+      "Kwan : « Trois secteurs en ligne. Le réacteur est au milieu de la station : allez-y. »",
+      "La colonie demande des secours. Sa balise automatique annonce pourtant qu’il n’y a plus personne. Echo-9 conserve les deux messages : cette contradiction devra être vérifiée sur place.",
+      "Présentation de la tenue Echo-9",
+      "Tenue Echo-9 · dotation de relève",
+      "Dotation initiale : M41A, M4A3, détecteur de mouvements et kit médical.",
+      "FLEUVE DE LA DOULEUR"
     ],
     "changed": {
       "Extraire le renseignement synthétique": {

@@ -265,3 +265,44 @@ recovery.push([REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205
+// BEGIN POST-PASSE-12 RECOVERY REVIEW_PROLOGUE_ACTE2_SUCCESSORS_20261205_SUCCESSORS_20261205
+import { REVIEW_PROLOGUE_ACTE2_SUCCESSORS_20261205_SUCCESSORS_20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([REVIEW_PROLOGUE_ACTE2_SUCCESSORS_20261205_SUCCESSORS_20261205, {
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "bd6a219a6d4c254de9333febe5674f6eaa32bedc14e0460c2735a14280604d9e": [[0, 169938]]
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "83bd9d9425d631f45f9506ff1431cc0430b0f6655032f016a582d17ef2a5906c": [[0, 59756], "**[EXISTANT] (V188, séquence `cin-p2`)** La liaison prioritaire, rétablie à la fin de l'exercice, laisse passer un paquet de messages de Port-Méridien vieux de plusieurs jours, d'un coup. Le dernier date de quatre heures. Mara Vega coupe l'exercice.\n", [60218, 61898], "> **Maksim Orlov** — Turbulences jusqu'à deux mille mètres. Le port n'émet plus de balise : je pose à vue.\n", [62268, 693586]]
+  },
+  "package.json": {
+    "e5151728002df7218e522204ce234665e2c89a6e6ead616bc223106bbbf52a3d": [[0, 9013], [9114, 30698]]
+  },
+  "scripts/i18n-tantalus-xeno-merge-v188.mjs": {
+    "439ac9d2f636eb42be0de6ec65e1a039dcb1a9968cdd756aff1b2a318e1c8077": [[0, 96756], "      \"Kwan : « Trois secteurs en ligne. Le réacteur est au milieu de la station : allez-y. »\"\n", [97255, 107919]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "ece20ed3b4f9d35640bc7338d3a2a42b0c8b2ea584a49c0fbe040721b9db0943": [[0, 43069], [43224, 51666], [51820, 103581]]
+  },
+  "src/i18n-en-catalog-v185.js": {
+    "083aedacafcf3d7cb196d4ccc2747b03a490735e3d18cdda588293781101d29b": [[0, 903682], "\"Kwan : « Trois secteurs en ligne. Le réacteur est au milieu de la station : allez-y. »\": \"Kwan: \\\"Three sectors online. The reactor is amidships: go.\\\"\"\n", [904596, 976253]]
+  },
+  "src/i18n-v185.js": {
+    "d31bd4cd1baed14dd64bc067343550add5a207c9fe8b9c094f1910d21f4bc993": [[0, 3312], "    'creator.figureAlt': 'Présentation de la tenue Echo-9 existante',\n    'creator.figure': 'Tenue Echo-9 · apparence de départ existante',\n", [3434, 3781], "    'creator.note': 'Dotation initiale : M41A, M4A3, détecteur de mouvements et kit médical. Ce dossier ne propose pas encore de variantes corporelles animées.',\n", [3878, 16632], "    'dlg.v88.signal.1': 'La colonie demande des secours. Ses balises annoncent pourtant un fonctionnement normal. Echo-9 conserve les deux messages : cette contradiction devra être vérifiée sur place.',\n", [16851, 22049], "    'creator.figureAlt': 'Existing Echo-9 outfit',\n    'creator.figure': 'Echo-9 outfit · existing starting appearance',\n", [22146, 22495], "    'creator.note': 'Starting kit: M41A, M4A3, motion tracker and medkit. This file does not offer animated body variants yet.',\n", [22571, 34241], "    'dlg.v88.signal.1': 'The colony is asking for help. Yet its beacons report normal operation. Echo-9 keeps both messages: this contradiction will have to be checked on site.',\n", [34425, 41664]]
+  },
+  "src/mission-insertion-ui-v62.js": {
+    "f31605ef271ea7cf19b91ac75e3cd2257f9f37ca2251814fa7715111e6cde8c3": [[0, 4483], "    credit: nonEmptyString(candidate.credit || candidate.provider || candidate.provenance, 240),\n", [4723, 35497]]
+  },
+  "src/player-creator-ui-v84.js": {
+    "9236238396c302f012900efb31dff8fad515a36ecbe6c93e7d1a1aa473dd0482": [[0, 1095], "      <div class=\"creator-grid-v84\"><figure><img src=\"/assets/openai/ui/customization/echo9-customization-mannequin-v61.png\" alt=\"Présentation de la tenue Echo-9 existante\" data-i18n-attr=\"alt:creator.figureAlt\" width=\"280\" height=\"330\"><figcaption data-i18n=\"creator.figure\">Tenue Echo-9 · apparence de départ existante</figcaption></figure>\n", [1420, 2611], "      <p class=\"creator-note-v84\" data-i18n=\"creator.note\">Dotation initiale : M41A, M4A3, détecteur de mouvements et kit médical. Ce dossier ne propose pas encore de variantes corporelles animées.</p></section></div>\n", [2764, 6205]]
+  },
+  "src/player-opening-v88.js": {
+    "0cccf6652bb115eb889faf974469edae8a7756746822c513414cb2659aedf18a": [[0, 1164], "  'La colonie demande des secours. Ses balises annoncent pourtant un fonctionnement normal. Echo-9 conserve les deux messages : cette contradiction devra être vérifiée sur place.',\n", [1361, 8500]]
+  },
+  "src/save.js": {
+    "6b73b797df4c3448a04346827d167bab9f18a2afcdfdb1deacfa91dc4f71aa97": [[0, 13529], [13753, 159514], [159799, 167049]]
+  },
+  "src/story-cinematics-v188.js": {
+    "555f4a472ac1a7d64a1ba25b54ecf086eb89d81b70d82679a8a3b3d13ea8baf8": [[0, 5180], "      'Velez, on coupe l’exercice. Echo-9, rendez l’arme au pas de tir et montez en salle de briefing.',\n      'Velez, we cut the exercise. Echo-9, return the weapon to the firing pad and get to the briefing room.') })\n", [5445, 7682], "      'Turbulences jusqu’à deux mille mètres. Le port n’émet plus de balise : je pose à vue.',\n      'Turbulence down to two thousand metres. The port has no beacon left: I’m landing visual.') }),\n", [7911, 79302]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY REVIEW_PROLOGUE_ACTE2_SUCCESSORS_20261205_SUCCESSORS_20261205

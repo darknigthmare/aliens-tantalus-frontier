@@ -756,6 +756,8 @@ const FORGE_TOOLING_V140 = new Set([
   // Owner decisions of 2026-11-28 on the voyage (start at Cocyte, landing sites, stowaway, phone chart).
   'scripts/verify-landing-sites-v188.mjs',
   'scripts/verify-voyage-decisions-v188.mjs',
+  // Coherence review of 2026-12-05 (prologue to Act II): regression suite, source-only exact path.
+  'scripts/verify-coherence-prologue-review-v188.mjs',
   'scripts/qa-voyage-decisions-v188.mjs',
   'specs/015-voyage-interstellaire',
   'specs/015-voyage-interstellaire/spec.md',
@@ -904,6 +906,8 @@ const FORGE_TOOLING_V140 = new Set([
   // V188 owner decision questionnaire, source-only exact path.
   'docs/development/QUESTIONS_PROPRIETAIRE_V188.md',
   'docs/development/REVUE_COHERENCE_REINES-MIRE-ANNEXES_20261205.md',
+  // Coherence review of 2026-12-05, segment prologue to Act II; source-only exact path.
+  'docs/development/REVUE_COHERENCE_PROLOGUE-ACTE2_20261205.md',
   // V188 content audit (bible against code), source-only exact path.
   'docs/development/AUDIT_CONTENU_V188.md',
   // Source-only narrative design bible; never shipped in a built distribution.

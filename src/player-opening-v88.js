@@ -14,7 +14,7 @@ export const OPENING_POSTS_V88 = Object.freeze({
 });
 export const OPENING_SIGNAL_V88 = Object.freeze([
   'Relais auxiliaire rétabli. Un appel de Port-Méridien traverse enfin les réponses automatiques : plusieurs quartiers ne répondent plus.',
-  'La colonie demande des secours. Ses balises annoncent pourtant un fonctionnement normal. Echo-9 conserve les deux messages : cette contradiction devra être vérifiée sur place.',
+  'La colonie demande des secours. Sa balise automatique annonce pourtant qu’il n’y a plus personne. Echo-9 conserve les deux messages : cette contradiction devra être vérifiée sur place.',
   'Avant votre première sortie, chargez un lot de secours au hangar. Médicaments : deux trousses supplémentaires sur le terrain. Énergie : deux unités de carburant économisées au départ. Un seul lot peut embarquer.'
 ]);
 const record = value => !!value && typeof value === 'object' && !Array.isArray(value);

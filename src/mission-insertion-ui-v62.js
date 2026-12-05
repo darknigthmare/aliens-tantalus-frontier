@@ -121,7 +121,9 @@ export function normalizeMissionInsertionMediaV62(candidate) {
     type,
     alt: nonEmptyString(candidate.alt || candidate.title || candidate.description, 500)
       || 'Média d’insertion enregistré',
-    credit: nonEmptyString(candidate.credit || candidate.provider || candidate.provenance, 240),
+    // Review 2026-12-05: the provider/provenance of a bitmap is a production note, never a player caption.
+    credit: nonEmptyString(candidate.credit, 240),
+    provenance: nonEmptyString(candidate.provider || candidate.provenance, 240),
     poster: safeMediaSource(candidate.poster)
   });
 }
