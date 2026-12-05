@@ -231,3 +231,17 @@ recovery.push([ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205
+// BEGIN POST-PASSE-12 RECOVERY TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_SUCCESSORS_20261205
+import { TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_SUCCESSORS_20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_SUCCESSORS_20261205, {
+  "docs/development/AUDIT_CONTENU_V188.md": {
+    "044d41fdcb2bdde03fde37c84fdd5dfe77c1b305a07ee69cec0e6267c210eac0": [[0, 164183], "| MD-4 arrivée de l'Acte IV | Fossé (caniveau, échelle, fossé dessinés) ou tête d'échelle industrielle selon l'approche ; zone sûre, grâce, checkpoint, reprise | Art du fossé ; Delta inchangé (question MD-4b) |\n", [164432, 165332], "| LD-7 « Rampant » ambiant | C1-C4, S1-S4, sous le directeur de tension | Équilibrage (question LD-7b) |\n| Q-M9 viseur | Sanaa (mission), joueur (mission abaissé, hub relevé) | **Art définitif** ; Sanaa au hub (question Q-M9-b) |\n", [165606, 167624]]
+  },
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "12a946db0199299c2d99ad85c3cdb2342aaeaa8bc0e94fe078ac2e0ab110290e": [[0, 163439]]
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "e05dbd2c2b5e26cec7c601730f3c2043045e0cfda4189aacd7372e805515f3e6": [[0, 638432], "- *La route du dépôt* → Acte IV : la sortie repérée part à moitié faite (fossé → vanne du circuit de refroidissement, clôture → échelle industrielle), état et checkpoint ; plan d'opération, réplique de Harlow, repère sur la sortie. Adaptation de « change le point de départ de la sortie » (§5.10) ; le point Delta n'est pas déplacé (MD-4).\n", [638872, 646614], "| **MD-4 → B** | Acte IV : pris par la sortie repérée, le point d'arrivée en surface suit l'approche de *La route du dépôt*. **Fossé** : la vanne vide un caniveau sous le bloc de sécurité (prolongement du tunnel, 3600 → 3962 px) ; une échelle monte au fossé de drainage (x ≈ 3902), l'arrivée est 160 px plus loin à pied. **Clôture** : l'arrivée est à 160 px de la tête de l'échelle industrielle (`colony-e19`). À l'arrivée : créatures non alertées à moins de 900 px renvoyées dans le tunnel au-delà de 900 px, 4 s de grâce, checkpoint « surface » pris là ; reprise valide. L'autre sortie garde le point d'origine ; Delta et Kappa ne bougent pas | `src/added-missions-runtime-v188.js` |\n", [647385, 651361], [655182, 692294]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_SUCCESSORS_20261205

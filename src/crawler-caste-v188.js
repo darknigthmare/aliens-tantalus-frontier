@@ -46,10 +46,18 @@ export const CRAWLER_CASTE_V188 = Object.freeze({
   // relax), never during the insertion grace, always at least `safeZone` px from every marine, never inside or above a
   // depth-hold section. A phase objective never counts it (phases count their own spawns).
   ambient: Object.freeze({ chapters: Object.freeze(['colony-c1', 'colony-c2', 'colony-c3', 'colony-c4', 'station-s1', 'station-s2', 'station-s3', 'station-s4']),
-    firstAfter: 60, every: 90, retry: 5, maxAlive: 1, total: 2, safeZone: 900, serialBase: 980 })
+    firstAfter: 60, every: 90, retry: 5, maxAlive: 1, total: 2, safeZone: 900, serialBase: 980,
+    // Owner decision LD-7b (2026-12-05) [PROPOSÉ]: the number per mission follows the mission register (mission-register-v188.js):
+    // Horror 1, Tension (« mixte ») 2, Action 3; Calm none. `total` stays the default of an unknown register. Always one alive at a time.
+    totalByRegister: Object.freeze({ horror: 1, tension: 2, action: 3, calm: 0 }) })
 });
 /** LD-7: the chapters where the ambient Rampant may climb out of a vent. */
 export const crawlerAmbientChapterV188 = campaign => CRAWLER_CASTE_V188.ambient.chapters.includes(String(campaign?.id || campaign || ''));
+/** LD-7b: how many ambient Rampants a mission of this register may bring (Horror 1, Tension 2, Action 3, Calm 0). */
+export function crawlerAmbientTotalV188(register) {
+  const rules = CRAWLER_CASTE_V188.ambient;
+  return Object.hasOwn(rules.totalByRegister, register) ? rules.totalByRegister[register] : rules.total;
+}
 
 /** The catalogue entry (appended after the V64 hybrids). `behavior` is resolved by the registry in content-core-v50.js. */
 export const CRAWLER_CATALOG_ENTRY_V188 = Object.freeze({

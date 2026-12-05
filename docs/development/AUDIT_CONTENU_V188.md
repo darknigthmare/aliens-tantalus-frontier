@@ -943,15 +943,15 @@ Détail : bible §56.25 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_
 
 | Sujet | Fait | Reste |
 | --- | --- | --- |
-| MD-4 arrivée de l'Acte IV | Fossé (caniveau, échelle, fossé dessinés) ou tête d'échelle industrielle selon l'approche ; zone sûre, grâce, checkpoint, reprise | Art du fossé ; Delta inchangé (question MD-4b) |
+| MD-4 arrivée de l'Acte IV | Fossé (caniveau, échelle, fossé dessinés) ou tête d'échelle industrielle selon l'approche ; zone sûre, grâce, checkpoint, reprise | Art du fossé ; Delta et Kappa suivent l'approche depuis MD-4b (2026-12-05) |
 | MD-5 ordre écrit | 8ᵉ pièce du dossier, manche de l'audience, seuil de Vega gardé | Relecture de la réplique de Halloran |
 | MC-1b noms des échos | 206 noms uniques, distincts des annexes | Relecture d'un échantillon à l'œil |
 | V-7d QZ-17 | Entrée par le quai arrière et le conduit de maintenance (forçage manuel), CIN-10 et tableau « à distance » | ~~Variante de CIN-10 (question V-7d-b)~~ CIN-10-ARRIÈRE au départ par le quai arrière (2026-12-05, placeholder Canvas) ; QZ-17 complet non rejoué depuis l'arrière jusqu'au verdict |
 | V-7e 3.1 et S2 | Plateau (une membrane de moins, atterrissage bruyant) ; S2 par le sas arrière (disjoncteurs du côté arrière) | Parcours complet des deux missions par le nouveau site |
 | R1-a Echo-9 | « disponibles en réserve » | — |
 | LD-6 « Rampant » | Recherche faite, caste du projet marquée, Prowler cité | Art définitif |
-| LD-7 « Rampant » ambiant | C1-C4, S1-S4, sous le directeur de tension | Équilibrage (question LD-7b) |
-| Q-M9 viseur | Sanaa (mission), joueur (mission abaissé, hub relevé) | **Art définitif** ; Sanaa au hub (question Q-M9-b) |
+| LD-7 « Rampant » ambiant | C1-C4, S1-S4, sous le directeur de tension | Nombre selon le registre depuis LD-7b (2026-12-05) |
+| Q-M9 viseur | Sanaa (mission), joueur (mission abaissé, hub relevé) | **Art définitif** ; Sanaa au hub relevé depuis Q-M9-b (2026-12-05) |
 
 Vérifications : `scripts/verify-owner-decisions-20261129b-v188.mjs` (13 tests), test Q-M9 de `scripts/verify-squad-motion-rig-v188.mjs`, suites mises à jour (`verify-confrontation-v188`, `verify-story-dossier-v188`, `verify-act5-endings-v188`, `verify-landing-sites-v188`, `verify-second-entries-v188`, `verify-story-cinematics-v188`, `verify-crawler-caste-v188`) ; QA Chromium `scripts/qa-owner-decisions-20261129b-v188.mjs`.
 
@@ -967,3 +967,12 @@ Vérifications : `scripts/verify-owner-decisions-20261129b-v188.mjs` (13 tests),
 | Annexes ajoutées (8) | — | Aucune cinématique prévue par la bible ; aucune ajoutée | — |
 
 Module `src/added-cinematics-v188.js` (emplacements `added-cin-*`, primitives Canvas, aucune image générée) ; déclencheurs, sources et limites : bible §56.26. Seule image lue : la peinture existante du dropship de CIN-10. Une cinématique due pendant l'atterrissage en niveau attend sa fin (correction générale : la pause de CIN-10 sautait l'atterrissage sans mettre la mission en pause). Tests : `scripts/verify-added-cinematics-v188.mjs` (6 tests) ; QA Chromium : `scripts/qa-added-cinematics-v188.mjs` (35 contrôles). Rien n'est déclaré terminé : ces séquences sont des placeholders.
+## Décisions du propriétaire du 2026-12-05 : Delta et Kappa selon l'approche, « Rampant » selon le registre, viseur de Sanaa à bord
+Détail : bible §56.26 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section du 2026-12-05). Valeurs **[PROPOSÉ]**. Aucune image produite : balises, rampe et viseur restent les primitives et images existantes, **pas de l'art terminé**.
+| Sujet | Fait | Reste |
+| --- | --- | --- |
+| MD-4b Delta et Kappa | Placés selon l'approche (fossé ou échelle industrielle) : Kappa couvre la tête d'échelle, Delta au-delà ; répliques FR/EN ; checkpoints et reprise ; disposition d'origine par l'autre sortie | Art de Kappa et de la rampe ; Acte IV complet non rejoué depuis la résine jusqu'au scan par les deux approches |
+| LD-7b Rampant ambiant | Horreur 1, Tension 2, Action 3, un vivant à la fois | C1 n'en reçoit aucun (section de profondeur sur toute la rue, question LD-7c) |
+| Q-M9-b viseur de Sanaa | Relevé à bord (sur son atlas de marche), abaissé en mission ; interrupteur coupé : rien | **Art définitif** ; Sanaa sur un rig du hub ; points de tête des autres planches |
+Vérifications : bloc du 2026-12-05 à la fin de `scripts/verify-owner-decisions-20261129b-v188.mjs` (10 tests ; le test LD-7 du même fichier est adapté : S3 n'en amène plus qu'un) ; QA Chromium : sections `md4b-ditch`, `md4b-ladder`, `qm9b-hub`, `qm9b-mission` de `scripts/qa-owner-decisions-20261129b-v188.mjs` (lanceur, touches réelles ; entrées `main-aftermath-act4-drain`, `main-aftermath-act4`, `main-sanaa-hub`, `main-smartgun-mission`).
+Reçus d'audit : les trois fichiers épinglés modifiés par ce lot (cette page, les questions du propriétaire, la bible) avancent par un lien après la passe 12 et le lien des reliefs AVP : `TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205` dans `scripts/audit-dlc-avp-2004-20261125.mjs` (base `7d5bc45e`), avec ses éditions inverses dans `scripts/verify-dlc-audit-succession.mjs`. Aucun reçu publié n'est réécrit. Pour ne toucher ni `package.json` ni `scripts/verify-public-release-v86.mjs` (épinglés aussi par la chaîne de `main`), les tests et la QA de ce lot sont ajoutés aux fichiers du 29 novembre, déjà branchés et admis.

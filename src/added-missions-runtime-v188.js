@@ -32,6 +32,38 @@ export function addedMissionPlacesV188(engine) {
   return Object.freeze({ floorY, x0, x1, drop, dropship: drop + 160, at: fraction => Math.round(clear(x0 + (x1 - x0) * fraction)) });
 }
 
+/**
+ * Owner decision MD-4b (2026-12-05) [PROPOSÉ]: Delta and Kappa follow the approach scouted on « La route du dépôt ».
+ * Anchor: the ladder the squad climbs out by (the ditch ladder, or the industrial ladder `colony-e19`). Kappa covers that
+ * approach: its first beacon stands just past the ladder head, the second 250 px on (the centre of the 610 px hold zone,
+ * which takes in the ladder head), the ramp 170 px further. Delta, the point the controller refuses, lies beyond, on the
+ * same deck (at most at the extraction node). Order on foot: arrival → Delta → back to Kappa over the approach.
+ * By the other exit the original layout stays (it was drawn for the original surface point).
+ */
+export const ADDED_DEPOT_COVER_PROPS_V188 = Object.freeze(['delta', 'beacon1', 'beacon2', 'ramp']);
+export const ADDED_DEPOT_COVER_RULES_V188 = Object.freeze({ beacon1: 200, beacon2: 450, ramp: 620, delta: 1050, deltaMaxX: 4920 });
+export function addedDepotCoverV188(arrival) {
+  const anchor = Number.isFinite(arrival?.ladderX) ? arrival.ladderX : Number(arrival?.x) - 160, groundY = arrival?.groundY;
+  if (!Number.isFinite(anchor) || !Number.isFinite(groundY)) return null;
+  const C = ADDED_DEPOT_COVER_RULES_V188;
+  return Object.freeze({ anchorX: Math.round(anchor),
+    beacon1: Object.freeze({ x: Math.round(anchor + C.beacon1), groundY }), beacon2: Object.freeze({ x: Math.round(anchor + C.beacon2), groundY }),
+    ramp: Object.freeze({ x: Math.round(anchor + C.ramp), groundY }), delta: Object.freeze({ x: Math.round(Math.min(C.deltaMaxX, anchor + C.delta)), groundY }) });
+}
+/** MD-4b radio lines (Harlow), FR/EN: at the arrival, and when Delta is refused. */
+export const ADDED_DEPOT_COVER_LINES_V188 = Object.freeze({
+  ditch: Object.freeze({
+    arrival: Object.freeze({ fr: 'Harlow : vous sortez par le fossé. Delta est plus loin à l’est ; Kappa se tient au-dessus du fossé pour vous couvrir.',
+      en: 'Harlow: you are coming out by the ditch. Delta is further east; Kappa holds above the ditch to cover you.' }),
+    delta: Object.freeze({ fr: 'Harlow : revenez sur le fossé. Les balises Kappa sont à la sortie du caniveau ; tenez-la jusqu’au transport.',
+      en: 'Harlow: fall back on the ditch. The Kappa beacons are at the culvert exit; hold it until the transport lands.' }) }),
+  'industrial-ladder': Object.freeze({
+    arrival: Object.freeze({ fr: 'Harlow : vous sortez par l’échelle industrielle. Delta est plus loin à l’est ; Kappa se tient près de la tête d’échelle pour vous couvrir.',
+      en: 'Harlow: you are coming out by the industrial ladder. Delta is further east; Kappa holds by the ladder head to cover you.' }),
+    delta: Object.freeze({ fr: 'Harlow : revenez sur la tête d’échelle. Les balises Kappa la couvrent ; tenez-la jusqu’au transport.',
+      en: 'Harlow: fall back on the ladder head. The Kappa beacons cover it; hold it until the transport lands.' }) })
+});
+
 export function withAddedMissionsV188(Base) {
   if (Base.addedMissionsV188) return Base;
   return class AddedMissionsV188 extends Base {
@@ -88,7 +120,8 @@ export function withAddedMissionsV188(Base) {
      * or by the head of the industrial ladder (fence: colony-e19). The other route keeps the original surface point.
      * At the arrival: the 900 px safe zone (unalerted creatures within it go back down the tunnel, past 900 px), 4 s of
      * grace for an alerted one, and the Black Cocoon surface checkpoint taken there (re-captured after the move).
-     * The extraction (Kappa) and Delta are unchanged. Values [PROPOSÉ].
+     * Owner decision MD-4b (2026-12-05): Delta (the landing point the controller refuses) and Kappa (the extraction: two
+     * beacons and the transport ramp) follow the approach too — see `addedDepotCoverV188`. Values [PROPOSÉ].
      */
     placeAddedDepotArrivalV188(exit) {
       const props = this.blackCocoonPropsV121, geometry = this.blackCocoonColonyGeometryV121;
@@ -110,7 +143,8 @@ export function withAddedMissionsV188(Base) {
         geometry.ladders = [...geometry.ladders.filter(entry => entry.id !== ladder.id), ladder];
         arrival = { kind: 'ditch', route: 'cooling', x: x + OFF_LADDER, ladderX: x, groundY, radius: 100, ladderId: ladder.id, culvert };
       }
-      this.addedDepotArrivalV188 = { ...arrival, original: { x: surface.x, groundY: surface.groundY }, applied: Boolean(this.blackCocoonV121?.surfaceReached) };
+      const original = { x: surface.x, groundY: surface.groundY, cover: Object.fromEntries(ADDED_DEPOT_COVER_PROPS_V188.map(key => [key, { x: props[key].x, groundY: props[key].groundY }])) };
+      this.addedDepotArrivalV188 = { ...arrival, cover: addedDepotCoverV188(arrival), original, applied: Boolean(this.blackCocoonV121?.surfaceReached) };
       this.syncBlackCocoonWorldV121();
       return this.addedDepotArrivalV188;
     }
@@ -121,7 +155,10 @@ export function withAddedMissionsV188(Base) {
       // The ditch ladder answers once the cooling circuit is drained (the scouted valve opened), as e19 once restored.
       if (!state.boarded && arrival.kind === 'ditch' && state.route !== 'cooling') this.ladders = (this.ladders || []).filter(entry => entry.id !== arrival.ladderId);
       const scouted = state.route === arrival.route;
-      Object.assign(props.surface, scouted ? { x: arrival.x, groundY: arrival.groundY, arrivalV188: arrival.kind } : { ...arrival.original, arrivalV188: null });
+      Object.assign(props.surface, scouted ? { x: arrival.x, groundY: arrival.groundY, arrivalV188: arrival.kind } : { x: arrival.original.x, groundY: arrival.original.groundY, arrivalV188: null });
+      // MD-4b: Delta and Kappa stand where they cover the approach taken (the original layout by the other exit).
+      for (const key of ADDED_DEPOT_COVER_PROPS_V188) if (props[key] && arrival.cover?.[key] && arrival.original.cover?.[key])
+        Object.assign(props[key], scouted ? { ...arrival.cover[key], coverV188: arrival.kind } : { ...arrival.original.cover[key], coverV188: null });
     }
     /** MD-4: once, when the surface is reached by the scouted route: safe zone, grace and the checkpoint at the arrival. */
     updateAddedDepotArrivalV188() {
@@ -142,8 +179,19 @@ export function withAddedMissionsV188(Base) {
       this.insertionGraceV188 = { remaining: 4, total: 4, surfaceArrivalV188: true };
       this.checkpoint = { id: 'insertion', x: this.player.x, y: this.player.y };
       this.blackCocoonCheckpointV121 = this.captureBlackCocoonCheckpointV121?.() || this.blackCocoonCheckpointV121;
-      this.onEvent?.({ type: 'added-depot-arrival-v188', arrival: arrival.kind, x: arrival.x, moved, held });
+      this.pushCaption?.('mission', tx(ADDED_DEPOT_COVER_LINES_V188[arrival.kind].arrival));
+      this.onEvent?.({ type: 'added-depot-arrival-v188', arrival: arrival.kind, x: arrival.x, moved, held, cover: clone(arrival.cover) });
       return { moved, held };
+    }
+    /** MD-4b: when Delta is refused after an arrival by the scouted approach, the line says where Kappa covers it. */
+    blackCocoonMilestoneV121(id, text) {
+      const result = super.blackCocoonMilestoneV121(id, text);
+      const arrival = this.addedDepotArrivalV188, state = this.blackCocoonV121;
+      if (id === 'delta' && arrival && state?.route === arrival.route && !arrival.deltaLineV188) {
+        arrival.deltaLineV188 = true;
+        this.pushCaption?.('mission', tx(ADDED_DEPOT_COVER_LINES_V188[arrival.kind].delta));
+      }
+      return result;
     }
     addedFreshRuntimeV188() { return { phaseElapsed: 0, nextSpawnAt: null, spawned: 0, serial: 0, holding: null, sentryClock: 0, defence: null }; }
     addedPhaseV188() { const m = this.addedMissionV188; return m ? m.spec.phases[m.phase] : null; }
