@@ -6,12 +6,16 @@
 //   CIN-50  « Les dernières images » existing sequence (story-cinematics-v188.js), now with the helmet-camera
 //                                    degradation and a second trigger: the grille of `story-route-depot`
 //                                    (« transition directe vers CIN-50 »); its first play stays full;
-//   CIN-50-COURT                     the short reprise at the start of Act IV when CIN-50 was already seen;
+//   CIN-50 at Act IV                 owner decision 2026-12-05 (CIN-50, option C of CIN-B): the short reprise
+//                                    `cin-50-court` is removed; when CIN-50 was already seen at the depot grille,
+//                                    Act IV replays the full CIN-50 once (marker `cin-50-acte4`, not a cinematic);
 //   CIN-10-ARRIÈRE                   variant of CIN-10 when QZ-17 is entered by the aft quay (landing site
 //                                    `sas-arriere`): the board « Quatre accès. Aucun ne répond à distance. »,
 //                                    the maintenance duct marked MANUEL, then Rook.
-// The eight added side missions have no cinematic in the bible (§5.10 « Cinématiques ajoutées : CIN-21, CIN-59,
-// CIN-73 », CIN-49 not needed): none is invented here.
+// CIN-A (owner decision 2026-12-05): the eight side missions added to the campaign open on a short intro
+// (12 s) at their first launch: one establishing shot of the place (named slot `added-cin-annex-*`), then the
+// giver's radio line, the same words as the mission's intro (added-missions-v188.js). Pictures and staging are
+// [PROPOSÉ] project adaptations; they play after the dropship landing like every mission cinematic.
 // They join `CINEMATICS_V188` and play through the same Canvas player: skippable (Escape), next shot (Space,
 // Enter, click), played once per save and recorded in `storyCampaignV188.cinematicsSeen` (additive), replayable
 // from Système → Cinématiques once seen, no reward. Reduced motion: still camera, frozen rain and noise.
@@ -23,6 +27,11 @@ import { QZ17_BOARD_ACCESSES_V188, drawQz17AccessStatusV188 } from './qz17-end-a
 const t = (fr, en) => Object.freeze({ fr, en });
 const shot = (seconds, kind, data = {}) => Object.freeze({ seconds, kind, ...data });
 const line = (speaker, crewId, fr, en) => Object.freeze({ speaker, crewId, text: t(fr, en) });
+/** A CIN-A intro: 7 s on the place, then the giver's radio line over the same place (12 s in all). */
+const annex = (id, title, scene, caption, radioLine) => Object.freeze({ id, title, music: null, shots: Object.freeze([
+  shot(7, 'added-shot', { scene, caption }),
+  shot(5, 'dialogue', { scene, radio: true, line: radioLine })
+]) });
 const ROOK = 'crew-06-rook', ASHA = 'crew-12-asha-mbaye', VEGA = 'crew-01-mara-vega', KWAN = 'crew-03-idris-kwan';
 
 export const ADDED_CINEMATICS_V188 = Object.freeze({
@@ -42,11 +51,6 @@ export const ADDED_CINEMATICS_V188 = Object.freeze({
       'La navette est partie à 18:54. La civière est restée. Cherchez les noms du message.',
       'The shuttle left at 18:54. The stretcher stayed. Look for the names in the message.') })
   ]) }),
-  // CIN-50 short reprise (8 s): Act IV after « La route du dépôt » already played the full CIN-50.
-  'cin-50-court': Object.freeze({ id: 'cin-50-court', title: t('Les dernières images (reprise)', 'The last images (reprise)'), music: null, shots: Object.freeze([
-    shot(5, 'helmet-cam', { caption: t('CAMÉRA CASQUE · ECHO-9 · DERNIÈRES SECONDES', 'HELMET CAM · ECHO-9 · LAST SECONDS') }),
-    shot(3, 'signal-lost', { caption: t('SIGNAL PERDU · AUCUN TÉMOIN EXPLOITABLE', 'SIGNAL LOST · NO USABLE WITNESS') })
-  ]) }),
   // CIN-59 (20 s, bible §5.10): seen from the ridge, a company transport lands; commandos disembark in order.
   'cin-59': Object.freeze({ id: 'cin-59', title: t('L’atterrissage', 'The landing'), music: null, shots: Object.freeze([
     shot(9, 'added-shot', { scene: 'recovery-transport', caption: t('COCYTE · DÉPÔT · ÉQUIPE DE RÉCUPÉRATION', 'COCYTE · DEPOT · RECOVERY TEAM') }),
@@ -61,7 +65,24 @@ export const ADDED_CINEMATICS_V188 = Object.freeze({
     shot(7, 'dialogue', { scene: 'hub-spokes-dark', radio: true, line: line('IDRIS KWAN · RADIO', KWAN,
       'Les sections s’éteignent vers le centre, une par une. Ce n’est pas une panne. On nous montre le chemin.',
       'The sections go dark towards the centre, one by one. It isn’t a fault. Something is showing us the way.') })
-  ]) })
+  ]) }),
+  // —— CIN-A: intros of the eight added side missions (owner decision 2026-12-05; 12 s each, lines from the specs) ——
+  'cin-a-ecole': annex('cin-a-ecole', t('La salle de classe', 'The classroom'), 'annex-classroom', t('PORT-MÉRIDIEN · ÉCOLE · AILE EST', 'PORT-MÉRIDIEN · SCHOOL · EAST WING'),
+    line('ADÈLE SARRAZIN', null, 'Un local sans conduit ouvert. Les enfants ne dorment plus.', 'A room with no open duct. The children no longer sleep.')),
+  'cin-a-pluie': annex('cin-a-pluie', t('Les citernes', 'The cisterns'), 'annex-cisterns', t('PORT-MÉRIDIEN · GOUTTIÈRES ET CITERNES', 'PORT-MÉRIDIEN · GUTTERS AND CISTERNS'),
+    line('LUCIA FERRO', null, 'L’eau de pluie stockée a un goût de métal. Suivez les gouttières.', 'The stored rainwater tastes of metal. Follow the gutters.')),
+  'cin-a-registre': annex('cin-a-registre', t('Le registre du port', 'The port register'), 'annex-harbour-office', t('PORT-MÉRIDIEN · CAPITAINERIE INONDÉE', 'PORT-MÉRIDIEN · FLOODED HARBOUR OFFICE'),
+    line('TOMAS WREN', null, 'La capitainerie prend l’eau. Le registre est sur l’étagère du fond.', 'The harbour office is flooding. The register is on the back shelf.')),
+  'cin-a-ferme': annex('cin-a-ferme', t('La dernière ferme', 'The last farm'), 'annex-greenhouses', t('PORT-MÉRIDIEN · SERRES DU NORD', 'PORT-MÉRIDIEN · NORTH GREENHOUSES'),
+    line('LEILA SØRENSEN · RADIO', 'crew-15-leila-s-rensen', 'Ils ne partiront pas sans leurs semences.', 'They will not leave without their seeds.')),
+  'cin-a-kessler': annex('cin-a-kessler', t('Le casier de Kessler', 'Kessler’s locker'), 'annex-echo8-hold', t('ASPHODÈLE · SOUTE DU DROPSHIP D’ECHO-8', 'ASPHODÈLE · ECHO-8 DROPSHIP HOLD'),
+    line('ECHO-A', 'crew-14-echo-a', 'Le casier du sergent Kessler est dans la soute du dropship d’Echo-8.', 'Sergeant Kessler’s locker is in the hold of Echo-8’s dropship.')),
+  'cin-a-ivarsson': annex('cin-a-ivarsson', t('L’administratrice', 'The administrator'), 'annex-sealed-office', t('ASPHODÈLE · BUREAU DE L’ADMINISTRATION · SCELLÉ', 'ASPHODÈLE · ADMINISTRATION OFFICE · SEALED'),
+    line('ASHA MBAYE · RADIO', ASHA, 'Son journal s’arrête avec les autres. Son bureau, non.', 'Her log stops with the others. Her office does not.')),
+  'cin-a-anneau': annex('cin-a-anneau', t('La nuit de l’anneau', 'The night of the ring'), 'annex-ring-market', t('ASPHODÈLE · MARCHÉ DE L’ANNEAU · COUPURE', 'ASPHODÈLE · RING MARKET · POWER CUT'),
+    line('GRUE · RADIO', null, 'Coupure sur le marché. Tenez les étals jusqu’au retour du courant.', 'Power cut on the market. Hold the stalls until the power is back.')),
+  'cin-a-sas': annex('cin-a-sas', t('Le sas 7', 'Airlock 7'), 'annex-airlock-7', t('ASPHODÈLE · SAS 7 · CYCLE NON DEMANDÉ', 'ASPHODÈLE · AIRLOCK 7 · UNREQUESTED CYCLE'),
+    line('IDRIS KWAN · RADIO', KWAN, 'Le sas 7 s’est encore cyclé. Personne n’était devant.', 'Airlock 7 cycled again. Nobody was in front of it.'))
 });
 export const ADDED_CINEMATIC_IDS_V188 = Object.freeze(Object.keys(ADDED_CINEMATICS_V188));
 
@@ -70,8 +91,18 @@ export const ADDED_CINEMATIC_SLOTS_V188 = Object.freeze({
   'qz17-aft-quay': 'added-cin-qz17-aft-quay', 'qz17-access-board': 'added-cin-qz17-access-board',
   'north-quay-landing': 'added-cin-north-quay-landing', 'north-quay-stretcher': 'added-cin-north-quay-stretcher',
   'recovery-transport': 'added-cin-recovery-transport', 'recovery-commandos': 'added-cin-recovery-commandos', 'recovery-ridge': 'added-cin-recovery-ridge',
-  'hub-spokes': 'added-cin-hub-spokes', 'hub-spokes-dark': 'added-cin-hub-spokes-dark', 'helmet-degrade': 'added-cin-helmet-degrade'
+  'hub-spokes': 'added-cin-hub-spokes', 'hub-spokes-dark': 'added-cin-hub-spokes-dark', 'helmet-degrade': 'added-cin-helmet-degrade',
+  'annex-classroom': 'added-cin-annex-classroom', 'annex-cisterns': 'added-cin-annex-cisterns', 'annex-harbour-office': 'added-cin-annex-harbour-office',
+  'annex-greenhouses': 'added-cin-annex-greenhouses', 'annex-echo8-hold': 'added-cin-annex-echo8-hold', 'annex-sealed-office': 'added-cin-annex-sealed-office',
+  'annex-ring-market': 'added-cin-annex-ring-market', 'annex-airlock-7': 'added-cin-annex-airlock-7'
 });
+/** CIN-A: the side mission each intro opens (first launch only, never on a mid-mission resume). */
+export const ADDED_ANNEX_INTRO_CINEMATICS_V188 = Object.freeze({
+  'colony-a-ecole': 'cin-a-ecole', 'colony-a-pluie': 'cin-a-pluie', 'colony-a-registre': 'cin-a-registre', 'colony-a-ferme': 'cin-a-ferme',
+  'station-a-kessler': 'cin-a-kessler', 'station-a-ivarsson': 'cin-a-ivarsson', 'station-a-anneau': 'cin-a-anneau', 'station-a-sas': 'cin-a-sas'
+});
+/** Act IV replays the full CIN-50 once when the depot grille already showed it; this marker records the replay. */
+export const ACT4_CIN50_REPLAY_MARKER_V188 = 'cin-50-acte4';
 
 /** Where each cinematic plays (documentation for the dev launcher, the tests and the bible §10). */
 export const ADDED_CINEMATIC_TRIGGERS_V188 = Object.freeze({
@@ -80,7 +111,8 @@ export const ADDED_CINEMATIC_TRIGGERS_V188 = Object.freeze({
   'cin-73': Object.freeze({ campaignId: 'story-moyeu', when: 'start' }),
   'cin-59': Object.freeze({ campaignId: 'story-recuperation', when: 'step', step: 'ridge' }),
   'cin-50': Object.freeze({ campaignId: 'story-route-depot', when: 'step', step: 'grille' }),
-  'cin-50-court': Object.freeze({ campaignId: 'special-black-cocoon', when: 'start', afterSeen: 'cin-50' })
+  'cin-50-acte4': Object.freeze({ campaignId: 'special-black-cocoon', when: 'start', afterSeen: 'cin-50', plays: 'cin-50', replay: true }),
+  ...Object.fromEntries(Object.entries(ADDED_ANNEX_INTRO_CINEMATICS_V188).map(([campaignId, id]) => [id, Object.freeze({ campaignId, when: 'start' })]))
 });
 
 /** Sources and status of each picture (never « 1:1 »). */
@@ -89,7 +121,15 @@ export const ADDED_CINEMATIC_FIDELITY_V188 = Object.freeze({
   'cin-21': 'Adapté du projet (bible §5.10, CIN-20) : dalle du quai nord, poste de navette vide, civière. Aucune référence de franchise directe. Répliques [PROPOSÉ].',
   'cin-50': 'Documenté : caméras de casque des marines et leur image dégradée (Aliens, 1986, scène du centre de commandement). Adapté : dégradation progressive (déchirures, blocs, chrominance), coupure. Silhouette au plafond : art existant.',
   'cin-59': 'Documenté : équipe de la compagnie venue récupérer l’« actif » (Alien 3, 1992, dernière partie). Adapté : transport sans marquage, commandos en deux colonnes, caisses de confinement. Le transport et les commandos sont des primitives à créer. Réplique [PROPOSÉ].',
-  'cin-73': 'Documenté : stations et vaisseaux tournants, IA de gestion (Alien: Isolation, Sevastopol, 2014, pour l’ambiance ; jamais reproduit). Adapté : rayons, sections éteintes vers le moyeu. Réplique [PROPOSÉ].'
+  'cin-73': 'Documenté : stations et vaisseaux tournants, IA de gestion (Alien: Isolation, Sevastopol, 2014, pour l’ambiance ; jamais reproduit). Adapté : rayons, sections éteintes vers le moyeu. Réplique [PROPOSÉ].',
+  'cin-a-ecole': 'Adapté du projet (CIN-A, décision du 2026-12-05) : salle de classe de la colonie, pupitres, dessins d’enfants, grille de conduit condamnée. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
+  'cin-a-pluie': 'Adapté du projet (CIN-A, décision du 2026-12-05) : gouttières, citerne de pluie, eau qui goutte, lampes de l’escouade. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
+  'cin-a-registre': 'Adapté du projet (CIN-A, décision du 2026-12-05) : capitainerie inondée, étagères, registre au fond, niveau d’eau. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
+  'cin-a-ferme': 'Adapté du projet (CIN-A, décision du 2026-12-05) : serres en arceaux, bacs de semences, colons qui attendent. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
+  'cin-a-kessler': 'Adapté du projet (CIN-A, décision du 2026-12-05) : soute du dropship d’Echo-8, rangée de casiers, pochoir KESSLER. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
+  'cin-a-ivarsson': 'Adapté du projet (CIN-A, décision du 2026-12-05) : porte scellée, terminal de bureau (interface de station inspirée d’Alien: Isolation, 2014, pour l’ambiance ; jamais reproduite). Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
+  'cin-a-anneau': 'Adapté du projet (CIN-A, décision du 2026-12-05) : étals du marché de l’anneau, éclairage qui tombe section par section. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
+  'cin-a-sas': 'Adapté du projet (CIN-A, décision du 2026-12-05) : sas numéroté 7, voyant de cycle, personne devant. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.'
 });
 
 /** Audio cues of the existing set (audio-cues-v188.js), at seconds from the start of a cinematic. */
@@ -97,36 +137,52 @@ export const ADDED_CINEMATIC_CUES_V188 = Object.freeze({
   'cin-10-arriere': Object.freeze([[0, 'ambience-rain'], [10.4, 'door-locked'], [16, 'tracker-pulse'], [24, 'tracker-pulse']]),
   'cin-21': Object.freeze([[0, 'ambience-rain'], [6.5, 'airlock-depressurize'], [10.4, 'ambience-rain-roof'], [21, 'tracker-far']]),
   'cin-50': Object.freeze([[0, 'ambience-ventilation'], [9, 'tracker-near'], [12.5, 'cry-drone'], [21.6, 'tracker-false-echo']]),
-  'cin-50-court': Object.freeze([[0, 'tracker-near'], [3, 'cry-drone']]),
   'cin-59': Object.freeze([[0, 'ambience-rain'], [5, 'airlock-depressurize'], [9.5, 'step-concrete'], [11, 'step-concrete'], [12.5, 'step-concrete']]),
-  'cin-73': Object.freeze([[0, 'ambience-ventilation'], [2.5, 'door-close'], [5, 'door-close'], [7.5, 'door-close'], [10, 'door-close'], [13.2, 'tracker-false-echo']])
+  'cin-73': Object.freeze([[0, 'ambience-ventilation'], [2.5, 'door-close'], [5, 'door-close'], [7.5, 'door-close'], [10, 'door-close'], [13.2, 'tracker-false-echo']]),
+  'cin-a-ecole': Object.freeze([[0, 'ambience-rain-roof'], [5.5, 'tracker-far']]),
+  'cin-a-pluie': Object.freeze([[0, 'ambience-rain'], [4.5, 'tracker-false-echo']]),
+  'cin-a-registre': Object.freeze([[0, 'ambience-rain'], [5, 'door-locked']]),
+  'cin-a-ferme': Object.freeze([[0, 'ambience-rain-roof'], [6, 'step-concrete']]),
+  'cin-a-kessler': Object.freeze([[0, 'ambience-ventilation'], [4, 'door-close']]),
+  'cin-a-ivarsson': Object.freeze([[0, 'ambience-ventilation'], [3.5, 'door-locked']]),
+  'cin-a-anneau': Object.freeze([[0, 'ambience-ventilation'], [2, 'door-close'], [4.5, 'tracker-near']]),
+  'cin-a-sas': Object.freeze([[0, 'ambience-ventilation'], [3, 'airlock-depressurize'], [6, 'tracker-false-echo']])
 });
 /** Pure: the cues whose time falls in (from, to]; a cue more than one second late is dropped (shot skipped). */
 export function addedCinematicCuesDueV188(id, from, to) {
   return (ADDED_CINEMATIC_CUES_V188[id] || []).filter(([at]) => at > from && at <= to && to - at < 1).map(([, cue]) => cue);
 }
-/** The art of an existing cinematic that a variant reuses (CIN-50-COURT draws CIN-50's corridor). */
-export const addedCinematicArtIdV188 = id => id === 'cin-50-court' ? 'cin-50' : id;
+/** The art of an existing cinematic that a variant reuses (none since the CIN-50 reprise was removed, 2026-12-05). */
+export const addedCinematicArtIdV188 = id => id;
 
 // —— Triggers (pure; the app plays the returned id through playStoryCinematicV188, which skips a seen one) ——
 const seenList = seen => Array.isArray(seen) ? seen : [];
 /** QZ-17's approach: the variant by the aft quay, CIN-10 otherwise. */
 export const addedQz17ApproachCinematicV188 = landingSiteId => landingSiteId === 'sas-arriere' ? 'cin-10-arriere' : 'cin-10';
-/** A mission start: CIN-21 / CIN-73 on the first launch (never on a mid-mission resume), CIN-50-COURT at Act IV. */
+/** A mission start: CIN-21 / CIN-73 / the CIN-A intros on the first launch (never on a mid-mission resume). */
 export function addedMissionStartCinematicV188(campaignId, { seen = [], resumed = false } = {}) {
   if (resumed) return null;
-  const id = campaignId === 'story-quai-nord' ? 'cin-21' : campaignId === 'story-moyeu' ? 'cin-73' : null;
+  const id = campaignId === 'story-quai-nord' ? 'cin-21' : campaignId === 'story-moyeu' ? 'cin-73' : ADDED_ANNEX_INTRO_CINEMATICS_V188[campaignId] || null;
   return id && !seenList(seen).includes(id) ? id : null;
 }
-/** A game event: the ridge of « L'atterrissage », the grille of « La route du dépôt », the start of Act IV. */
+/** A game event: the ridge of « L'atterrissage », the grille of « La route du dépôt » (Act IV: act4Cin50PlanV188). */
 export function addedEventCinematicV188(event, { seen = [] } = {}) {
   const list = seenList(seen);
   let id = null;
   if (event?.type === 'added-mission-step-v188' && event.mission === 'story-recuperation' && event.step === 'ridge') id = 'cin-59';
   else if (event?.type === 'added-mission-step-v188' && event.mission === 'story-route-depot' && event.step === 'grille') id = 'cin-50';
-  // Act IV opens on CIN-50 (story-cinematics' own trigger); when it was already seen at the depot grille, a short reprise.
-  else if (event?.type === 'special-operation-started' && event.campaignId === 'special-black-cocoon' && list.includes('cin-50')) id = 'cin-50-court';
   return id && !list.includes(id) ? id : null;
+}
+/**
+ * Act IV start (owner decision 2026-12-05, CIN-B option C): CIN-50 plays in full. Not seen yet, it is the
+ * ordinary once-only play; already seen at the depot grille, it is replayed once in full (`replay: true`) and
+ * the marker is recorded. A save that saw the removed `cin-50-court` reprise already had its Act IV replay.
+ */
+export function act4Cin50PlanV188({ seen = [] } = {}) {
+  const list = seenList(seen);
+  if (!list.includes('cin-50')) return { id: 'cin-50', replay: false, marker: null };
+  if (list.includes(ACT4_CIN50_REPLAY_MARKER_V188) || list.includes('cin-50-court')) return null;
+  return { id: 'cin-50', replay: true, marker: ACT4_CIN50_REPLAY_MARKER_V188 };
 }
 
 // —— Drawing (primitives only) ——
@@ -270,6 +326,101 @@ function hubSpokes(ctx, { local, progress, reducedMotion, W, H, dark = false }) 
   if (!dark || pulse > .4) glow(ctx, cx, cy, 70, `rgba(233,90,70,${dark ? .25 : .12 + pulse * .1})`); // CASSIUS's core light, last one on
   ctx.fillStyle = '#0c1116'; ctx.fillRect(0, 560, W, 70); ctx.fillStyle = 'rgba(160,200,210,.12)'; for (let x = 0; x < W; x += 90) ctx.fillRect(x, 560, 60, 3); // the ring floor
 }
+// —— CIN-A places (primitives; each stands for its named slot `added-cin-annex-*`) ——
+function room(ctx, W, H, wall, floor) { ctx.fillStyle = wall; ctx.fillRect(0, 0, W, H); ctx.fillStyle = floor; ctx.fillRect(0, 520, W, H - 520); }
+function torch(ctx, x, y, tx, ty, spread = 60, alpha = .07) { ctx.fillStyle = `rgba(230,240,210,${alpha})`; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty - spread); ctx.lineTo(tx, ty + spread); ctx.closePath(); ctx.fill(); }
+function squad(ctx, local, progress, reducedMotion, from = 120) {
+  const step = reducedMotion ? 0 : progress * 90;
+  for (const [i, x] of [from, from + 64, from + 128].entries()) { trooper(ctx, x + step, 520, 92, '#030605', { helmetLamp: true }); torch(ctx, x + step + 10, 450 + i * 4, x + step + 420, 430 + i * 10); }
+}
+function classroom(ctx, { local, progress, reducedMotion, W, H }) {
+  room(ctx, W, H, '#151a1a', '#0d1110');
+  ctx.fillStyle = '#0c1214'; ctx.fillRect(820, 110, 300, 200); // the window, rain outside
+  ctx.save(); ctx.beginPath(); ctx.rect(820, 110, 300, 200); ctx.clip(); ctx.translate(820, 110); rain(ctx, local, reducedMotion, 300, 200, 'rgba(160,190,200,.3)', 40); ctx.restore();
+  ctx.strokeStyle = '#2c3534'; ctx.lineWidth = 6; ctx.strokeRect(820, 110, 300, 200); ctx.beginPath(); ctx.moveTo(970, 110); ctx.lineTo(970, 310); ctx.stroke();
+  const colours = ['#7a5a3a', '#3a6a7a', '#7a3a4a', '#5a7a3a'];
+  for (let i = 0; i < 6; i++) { ctx.fillStyle = colours[i % 4]; ctx.fillRect(120 + i * 95, 150 + (i % 2) * 18, 70, 56); ctx.fillStyle = 'rgba(240,230,200,.5)'; ctx.fillRect(132 + i * 95, 170 + (i % 2) * 18, 30, 4); } // children's drawings
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) { const x = 300 + c * 190 + r * 40, y = 440 + r * 50; ctx.fillStyle = '#3b3328'; ctx.fillRect(x, y, 110, 12); ctx.fillRect(x + 8, y + 12, 8, 40); ctx.fillRect(x + 94, y + 12, 8, 40); } // small desks
+  stripes(ctx, 1150, 380, 90, 60); ctx.fillStyle = '#05080a'; ctx.fillRect(1158, 388, 74, 44); // the duct grille, taped shut
+  ctx.strokeStyle = 'rgba(208,166,63,.85)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(1150, 380); ctx.lineTo(1240, 440); ctx.moveTo(1240, 380); ctx.lineTo(1150, 440); ctx.stroke();
+  squad(ctx, local, progress, reducedMotion, 40);
+}
+function cisterns(ctx, { local, progress, reducedMotion, W, H }) {
+  grad(ctx, 0, H, '#0e161a', '#05080a'); ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#121b1f'; ctx.fillRect(0, 140, W, 40); // the roof edge and its gutter
+  ctx.fillStyle = '#2a3438'; ctx.fillRect(0, 176, W, 14); for (const x of [260, 700, 1100]) ctx.fillRect(x, 190, 16, 260); // downpipes
+  for (const [i, x] of [170, 560, 960].entries()) { ctx.fillStyle = '#1a2428'; ctx.fillRect(x, 330 + i * 10, 220, 190 - i * 10); ctx.fillStyle = '#28343a'; ctx.fillRect(x - 6, 322 + i * 10, 232, 12); ctx.fillStyle = 'rgba(208,166,63,.7)'; ctx.font = '700 14px monospace'; ctx.fillText(`CITERNE ${i + 1}`, x + 50, 380 + i * 10); }
+  ctx.fillStyle = 'rgba(150,170,140,.5)'; for (let i = 0; i < 9; i++) { const y = 200 + ((reducedMotion ? 40 : local * 220) + i * 60) % 240; ctx.fillRect(268 + (i % 3) * 440, y, 3, 8); } // drips from the pipes
+  ctx.fillStyle = '#0b1013'; ctx.fillRect(0, 520, W, H - 520); ctx.fillStyle = 'rgba(120,150,140,.16)'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.ellipse(120 + i * 210, 560 + (i % 2) * 20, 80, 8, 0, 0, Math.PI * 2); ctx.fill(); }
+  squad(ctx, local, progress, reducedMotion, 60); rain(ctx, local, reducedMotion, W, H);
+}
+function harbourOffice(ctx, { local, progress, reducedMotion, W, H }) {
+  room(ctx, W, H, '#141a1c', '#0b1012');
+  for (let i = 0; i < 4; i++) { ctx.fillStyle = '#2a2a24'; ctx.fillRect(760, 160 + i * 80, 420, 10); for (let b = 0; b < 12; b++) { ctx.fillStyle = ['#4a3a2a', '#2e3e46', '#4a2a2a'][(b + i) % 3]; ctx.fillRect(770 + b * 33, 120 + i * 80, 22, 40); } } // back shelves, ledgers
+  ctx.strokeStyle = 'rgba(233,208,122,.8)'; ctx.lineWidth = 3; ctx.strokeRect(1066, 276, 30, 46); // the register, back shelf
+  ctx.fillStyle = '#1e2628'; ctx.fillRect(220, 380, 360, 24); ctx.fillRect(240, 404, 16, 110); ctx.fillRect(544, 404, 16, 110); // the counter
+  const level = 470 - (reducedMotion ? 30 : progress * 40); // the water rises during the shot
+  ctx.fillStyle = 'rgba(40,70,80,.55)'; ctx.fillRect(0, level, W, H - level);
+  ctx.strokeStyle = 'rgba(170,210,220,.25)'; ctx.lineWidth = 2; for (let i = 0; i < 8; i++) { const x = (i * 170 + (reducedMotion ? 0 : local * 40)) % W; ctx.beginPath(); ctx.moveTo(x, level + 4); ctx.lineTo(x + 70, level + 4); ctx.stroke(); }
+  squad(ctx, local, progress, reducedMotion, 40);
+}
+function greenhouses(ctx, { local, progress, reducedMotion, W, H }) {
+  grad(ctx, 0, H, '#0f171a', '#06090b'); ctx.fillRect(0, 0, W, H);
+  for (const [i, x] of [80, 480, 880].entries()) { // greenhouse arches, glass panes catching the floodlight
+    ctx.strokeStyle = '#2c3a36'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x + 160, 520, 160, Math.PI, 0); ctx.stroke();
+    for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(x + k * 80, 520); ctx.lineTo(x + k * 80, 520 - Math.sqrt(Math.max(0, 160 * 160 - (k * 80 - 160) ** 2))); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(140,200,170,.06)'; ctx.beginPath(); ctx.arc(x + 160, 520, 156, Math.PI, 0); ctx.fill();
+    for (let t = 0; t < 4; t++) { ctx.fillStyle = '#2a2418'; ctx.fillRect(x + 30 + t * 70, 470, 54, 18); ctx.fillStyle = '#3f6a3a'; for (let s = 0; s < 4; s++) ctx.fillRect(x + 34 + t * 70 + s * 12, 462 - (i + s) % 3 * 3, 6, 8); } // seed trays
+  }
+  ctx.fillStyle = '#0b1013'; ctx.fillRect(0, 520, W, H - 520);
+  for (const x of [380, 420, 460]) { ctx.fillStyle = '#1c1a16'; ctx.fillRect(x, 452, 26, 68); ctx.beginPath(); ctx.arc(x + 13, 442, 12, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#4a3a22'; ctx.fillRect(x - 4, 480, 34, 22); } // colonists with seed crates
+  squad(ctx, local, progress, reducedMotion, 900); rain(ctx, local, reducedMotion, W, H, 'rgba(160,190,200,.24)', 140);
+}
+function echo8Hold(ctx, { local, progress, reducedMotion, W, H }) {
+  room(ctx, W, H, '#11161a', '#0b0f12');
+  ctx.fillStyle = '#1a2126'; for (let x = 0; x < W; x += 160) ctx.fillRect(x, 80, 18, 440); // hold ribs
+  ctx.fillStyle = 'rgba(200,60,50,.12)'; ctx.fillRect(0, 80, W, 440); // red hold lighting
+  for (let i = 0; i < 7; i++) { const x = 420 + i * 100; ctx.fillStyle = i === 3 ? '#3a4247' : '#262e33'; ctx.fillRect(x, 250, 86, 270); ctx.fillStyle = '#11161a'; ctx.fillRect(x + 8, 270, 70, 6); ctx.fillRect(x + 8, 290, 70, 6); ctx.fillRect(x + 66, 380, 8, 30); } // lockers
+  ctx.fillStyle = 'rgba(233,208,122,.85)'; ctx.font = '700 15px monospace'; ctx.fillText('KESSLER', 724, 340);
+  ctx.fillStyle = 'rgba(233,208,122,.5)'; ctx.font = '700 22px monospace'; ctx.fillText('ECHO-8', 60, 140);
+  const blink = reducedMotion ? 1 : (Math.floor(local * 2) % 2 ? 1 : .3); glow(ctx, 760, 230, 50, `rgba(255,90,70,${.15 * blink})`);
+  squad(ctx, local, progress, reducedMotion, 60);
+}
+function sealedOffice(ctx, { local, progress, reducedMotion, W, H }) {
+  room(ctx, W, H, '#12171b', '#0a0e11');
+  ctx.fillStyle = '#20282e'; ctx.fillRect(460, 150, 360, 370); ctx.fillStyle = '#161c21'; ctx.fillRect(480, 170, 320, 350); // the office door
+  stripes(ctx, 470, 300, 340, 26); ctx.fillStyle = 'rgba(233,208,122,.9)'; ctx.font = '700 15px monospace'; ctx.fillText('SCELLÉ · ADMINISTRATION', 528, 290);
+  ctx.fillStyle = '#0c1410'; ctx.fillRect(880, 280, 180, 130); ctx.strokeStyle = '#2c3a33'; ctx.lineWidth = 6; ctx.strokeRect(880, 280, 180, 130); // wall terminal
+  const lines = Math.max(1, Math.floor((reducedMotion ? 1 : progress) * 5)); ctx.fillStyle = 'rgba(120,230,150,.85)'; ctx.font = '700 12px monospace';
+  for (let i = 0; i < lines; i++) ctx.fillText(['ADM. IVARSSON', 'JOURNAL : FIN', 'BUREAU : ACTIF', 'DERNIÈRE SAISIE', '▮'][i], 896, 306 + i * 20);
+  squad(ctx, local, progress, reducedMotion, 60);
+}
+function ringMarket(ctx, { local, progress, reducedMotion, W, H }) {
+  ctx.fillStyle = '#07090c'; ctx.fillRect(0, 0, W, H);
+  const out = Math.floor((reducedMotion ? .6 : clamp(progress * 1.3, 0, 1)) * 6); // lights fall stall by stall
+  for (let i = 0; i < 6; i++) {
+    const x = 40 + i * 205, lit = i >= out;
+    if (lit) glow(ctx, x + 90, 300, 120, 'rgba(240,200,130,.14)');
+    ctx.fillStyle = lit ? '#3a2e22' : '#151313'; ctx.fillRect(x, 280, 180, 24); // awning
+    ctx.fillStyle = lit ? '#2a2620' : '#101010'; ctx.fillRect(x + 10, 304, 160, 120); ctx.fillStyle = lit ? '#4a3a2a' : '#141414'; for (let k = 0; k < 4; k++) ctx.fillRect(x + 20 + k * 38, 330, 26, 20);
+    ctx.fillStyle = lit ? 'rgba(255,220,150,.9)' : '#222'; ctx.fillRect(x + 84, 270, 12, 8);
+  }
+  ctx.fillStyle = '#0c1116'; ctx.fillRect(0, 520, W, H - 520); ctx.fillStyle = 'rgba(160,200,210,.12)'; for (let x = 0; x < W; x += 90) ctx.fillRect(x, 520, 60, 3); // ring floor curving away
+  squad(ctx, local, progress, reducedMotion, 80);
+}
+function airlock7(ctx, { local, progress, reducedMotion, W, H }) {
+  room(ctx, W, H, '#10151a', '#0a0d10');
+  ctx.fillStyle = '#1c242a'; ctx.fillRect(500, 120, 340, 400); ctx.fillStyle = '#0d1216'; ctx.fillRect(530, 150, 280, 370); // the airlock frame
+  const open = reducedMotion ? 0 : Math.max(0, Math.sin(clamp(progress, 0, 1) * Math.PI)) * 60; // the doors part and close with nobody there
+  ctx.fillStyle = '#2a333a'; ctx.fillRect(530, 150, 140 - open, 370); ctx.fillRect(670 + open, 150, 140 - open, 370);
+  stripes(ctx, 500, 120, 340, 24);
+  ctx.fillStyle = 'rgba(233,208,122,.9)'; ctx.font = '700 64px monospace'; ctx.fillText('7', 880, 260);
+  const blink = reducedMotion ? 1 : (Math.floor(local * 3) % 2 ? 1 : .25); glow(ctx, 670, 100, 40, `rgba(255,170,60,${.35 * blink})`); ctx.fillStyle = `rgba(255,170,60,${blink})`; ctx.fillRect(660, 92, 20, 12);
+  ctx.fillStyle = 'rgba(200,220,230,.07)'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(670, 500 - i * 40 - (reducedMotion ? 0 : local * 20) % 40, 120 - i * 10, 14, 0, 0, Math.PI * 2); ctx.fill(); } // venting mist
+  squad(ctx, local, progress, reducedMotion, 60);
+}
+const ANNEX_SCENES_V188 = Object.freeze({ 'annex-classroom': classroom, 'annex-cisterns': cisterns, 'annex-harbour-office': harbourOffice, 'annex-greenhouses': greenhouses,
+  'annex-echo8-hold': echo8Hold, 'annex-sealed-office': sealedOffice, 'annex-ring-market': ringMarket, 'annex-airlock-7': airlock7 });
 // —— CIN-50 helmet-camera degradation (shared with the grille of « La route du dépôt ») ——
 /** Draws the degradation over the helmet feed; `strength` 0..1 (more tears, blocks and dropouts as it grows). */
 export function drawHelmetDegradeV188(ctx, { strength = .5, local = 0, reducedMotion = false, W = 1280, H = 720 } = {}) {
@@ -303,7 +454,7 @@ export function drawAddedCinematicShotV188(ctx, current, { images = {}, local = 
     case 'recovery-transport': ridgeView(ctx, options); break;
     case 'recovery-commandos': ridgeView(ctx, { ...options, commandos: true }); break;
     case 'hub-spokes': hubSpokes(ctx, options); break;
-    default: return false;
+    default: if (!ANNEX_SCENES_V188[current.scene]) return false; ANNEX_SCENES_V188[current.scene](ctx, options);
   }
   caption(current.caption?.[lang]); return true;
 }
@@ -315,8 +466,9 @@ export function drawAddedCinematicBackgroundV188(ctx, images, cinematicId, scene
   else if (scene === 'north-quay-stretcher') northQuayStretcher(ctx, options);
   else if (scene === 'recovery-ridge') ridgeView(ctx, { ...options, commandos: true, still: true });
   else if (scene === 'hub-spokes-dark') hubSpokes(ctx, { ...options, dark: true });
+  else if (ANNEX_SCENES_V188[scene]) ANNEX_SCENES_V188[scene](ctx, options);
   else return false;
   return true;
 }
 /** Images these cinematics read (the UD-4L painting of CIN-10 only); null means « not one of these ». */
-export const addedCinematicSourcesV188 = id => id === 'cin-10-arriere' ? [DROPSHIP] : ADDED_CINEMATICS_V188[id] && id !== 'cin-50-court' ? [] : null;
+export const addedCinematicSourcesV188 = id => id === 'cin-10-arriere' ? [DROPSHIP] : ADDED_CINEMATICS_V188[id] ? [] : null;

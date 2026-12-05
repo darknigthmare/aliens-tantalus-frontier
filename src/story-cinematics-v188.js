@@ -831,7 +831,7 @@ export function drawCinematicFrameV188(ctx, id, time, { images = {}, ImageCtor =
   if (id === 'cin-72' && current.kind === 'helmet-cam') drawStationHelmetHudV188(ctx);
   if (artId === 'cin-50' && current.kind === 'helmet-cam') {
     // The feed degrades as Echo-9 nears the depot (bible §5.5, §5.10): mild at first, torn and blocked before the cut.
-    drawHelmetDegradeV188(ctx, { strength: id === 'cin-50-court' ? .6 + progress * .4 : .12 + progress * .88, local, reducedMotion, W, H });
+    drawHelmetDegradeV188(ctx, { strength: .12 + progress * .88, local, reducedMotion, W, H });
     drawBiologicalHelmetHudV188(ctx);
   }
   if (subtitle) drawSubtitleV188(ctx, images, subtitle, progress, lang, local, reducedMotion);

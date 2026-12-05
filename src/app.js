@@ -65,7 +65,7 @@ import { deriveStoryCampaignV188, storyChapterDoneV188, markStoryDebriefSeenV188
 import { InGameStagingV188, STAGED_BEATS_V188 } from './ingame-staging-v188.js';
 import { openStoryChoiceDialogV188 } from './story-choice-ui-v188.js';
 import { CinematicPlayerV188, CINEMATICS_V188 } from './story-cinematics-v188.js';
-import { addedMissionStartCinematicV188, addedEventCinematicV188, addedQz17ApproachCinematicV188 } from './added-cinematics-v188.js';
+import { addedMissionStartCinematicV188, addedEventCinematicV188, addedQz17ApproachCinematicV188, act4Cin50PlanV188 } from './added-cinematics-v188.js';
 import { InsertionCinematicPlayerV188, buildInsertionHandoverV188, buildInsertionSequenceV188, insertionWorldProfileV188, insertionSeenWorldIdsV188,
   selectInsertionLengthV188, markInsertionWorldSeenV188, createExtractionFlowV188, extractionFlowOnEventV188 } from './insertion-cinematic-v188.js';
 import { colorblindPaletteActiveV188 } from './colorblind-palette-v188.js';
@@ -1295,6 +1295,11 @@ let cinematicReturnV188 = null;
 // V188: a cinematic due while the in-level landing still holds the squad follows it (pausing then would skip the
 // landing instead of pausing the mission); it plays on `insertion-handover-complete-v188`.
 let deferredCinematicV188 = null;
+/** Records the Act IV replay of CIN-50 (an additive seen marker; markStoryCinematicSeenV188 accepts any cin- id). */
+function markAct4Cin50ReplayV188(marker) {
+  if (creatorOwnerV84) return;
+  try { const candidate = clone(saveSystem.data); if (markStoryCinematicSeenV188(candidate, marker)) saveSystem.commit(candidate); } catch (error) { toast(error.message); }
+}
 function playStoryCinematicV188(id, { once = true, record = true, context = {} } = {}) {
   const seen = saveSystem.data?.storyCampaignV188?.cinematicsSeen || [];
   if (!CINEMATICS_V188[id] || once && seen.includes(id)) return Promise.resolve('already-seen');
@@ -4252,7 +4257,8 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
   setupAlienSurvivalDockV70().refresh();
   renderMissionEquipment();
   byId('game-canvas').focus({ preventScroll: true });
-  // V188: « Le quai nord » opens on CIN-21, « Le moyeu » on CIN-73 (first launch, never on a mid-mission resume).
+  // V188: « Le quai nord » opens on CIN-21, « Le moyeu » on CIN-73, the eight side missions on their CIN-A intro
+  // (first launch, never on a mid-mission resume; after the landing like every mission cinematic).
   const startCinematicV188 = addedMissionStartCinematicV188(campaign.id, { seen: saveSystem.data.storyCampaignV188?.cinematicsSeen, resumed: resumedMissionV88 });
   if (startCinematicV188) void playStoryCinematicV188(startCinematicV188);
 }
@@ -4866,8 +4872,13 @@ function handleGameEvent(event) {
   if (event.type === 'special-operation-started' && event.campaignId === 'special-narrative-qz17' && engine.landingSiteV188?.siteId === 'sas-arriere') void playStoryCinematicV188(addedQz17ApproachCinematicV188('sas-arriere'));
   else if (event.type === 'special-operation-started' && event.campaignId === 'special-narrative-qz17') void playStoryCinematicV188('cin-10');
   if (event.type === 'narrative-route-unlocked' && event.choiceId === 'follow-maintenance-trace') void playStoryCinematicV188('cin-11');
-  if (event.type === 'special-operation-started' && event.campaignId === 'special-black-cocoon') void playStoryCinematicV188('cin-50');
-  // V188 added cinematics: CIN-59 on the ridge, CIN-50 at the depot grille, the CIN-50 reprise at Act IV once CIN-50 was seen.
+  // Act IV opens on the full CIN-50 (owner decision 2026-12-05, CIN-B option C: no short reprise). Seen at the depot
+  // grille, it is replayed in full once and the marker `cin-50-acte4` recorded (it still waits for the landing).
+  if (event.type === 'special-operation-started' && event.campaignId === 'special-black-cocoon') {
+    const plan = act4Cin50PlanV188({ seen: saveSystem.data.storyCampaignV188?.cinematicsSeen });
+    if (plan) void playStoryCinematicV188(plan.id, { once: !plan.replay }).then(result => { if (plan.marker && result !== 'replaced') markAct4Cin50ReplayV188(plan.marker); });
+  }
+  // V188 added cinematics: CIN-59 on the ridge, CIN-50 at the depot grille.
   const addedCinematicV188 = addedEventCinematicV188(event, { seen: saveSystem.data.storyCampaignV188?.cinematicsSeen });
   if (addedCinematicV188) void playStoryCinematicV188(addedCinematicV188);
   // Act III: a sealed container aboard knocks from inside during the C-12 defence; Inez notes the time.
