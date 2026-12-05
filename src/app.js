@@ -993,6 +993,8 @@ function showView(name) {
     hubEngine.playerAppearanceV126 = normalizePlayerAppearanceV126(saveSystem.data.player.appearanceV126);
     // Q-M9 (2026-11-29): the smartgun sight is worn aboard when the equipped weapon is the M56 (any finish).
     hubEngine.playerSmartgunSightV188 = hubSmartgunSightV188(saveSystem.data.player.weaponIds);
+    // Q-M9-b (2026-12-05): Sanaa wears hers raised aboard; the squad-rig switch turns it off with the rig.
+    hubEngine.crewSmartgunSightV188 = saveSystem.data.settings?.squadRigV188 !== false;
     if (!(standaloneContext === 'forge-playtest' && forgePlaytest?.kind === 'ship' && hubEngine.forgeSessionV141)) {
       // Interlude alert: the saved crisis must be the deck-2 quarantine one before the hub spawns it.
       if (!standaloneContext && ownsTimelineV84(hubOwnerV84)) {
@@ -5537,6 +5539,7 @@ function launchForgeShipPlaytestV157(project, { reveal = true } = {}) {
   hubEngine.playerCostumeIdV119 = sandbox.player.costumeId;
   hubEngine.playerAppearanceV126 = normalizePlayerAppearanceV126(sandbox.player.appearanceV126);
   hubEngine.playerSmartgunSightV188 = hubSmartgunSightV188(sandbox.player.weaponIds);
+  hubEngine.crewSmartgunSightV188 = sandbox.settings?.squadRigV188 !== false;
   hubEngine.start(forgePlaytest.hubState, {
     editorProject: project, forgeJourneyV141: true,
     routineContextV62: getHubRoutineContextV62(sandbox)

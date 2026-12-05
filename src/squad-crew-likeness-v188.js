@@ -319,16 +319,50 @@ export function drawSquadCrewLegsV188(ctx, look, { legs, scale = .5 }) {
 }
 
 /** The painter handed to drawPlayerModularRigV126 (`identityV188`). Owner decision Q-M9 (2026-11-29): with
- * `headSight` (the mate holds the M56 on its harness: Sanaa Doyle) the smartgun sight is drawn over the painted head. */
-export function squadCrewIdentityPainterV188(look, { headSight = false } = {}) {
+ * `headSight` (the mate holds the M56 on its harness: Sanaa Doyle) the smartgun sight is drawn over the painted head,
+ * lowered in front of the eye (missions). Q-M9-b (2026-12-05): `headSightRaised` swings it up above the brow, as the
+ * player's aboard — for a hub drawn on the rig. Without `headSight` the painter is the one of before. */
+export function squadCrewIdentityPainterV188(look, { headSight = false, headSightRaised = false } = {}) {
   if (!look) return null;
   return { crewId: look.crewId, slots: look.slots, ...(headSight ? { headSightV188: M56_HEAD_SIGHT_SLOT_V188 } : {}),
     drawHead: (ctx, geometry) => {
       const drawn = drawSquadCrewHeadV188(ctx, look, geometry);
-      if (drawn && headSight) drawSmartgunHeadSightV188(ctx, smartgunHeadSightGeometryV188({ ear: geometry.ear, nose: geometry.nose, facing: geometry.facing }));
+      if (drawn && headSight) drawSmartgunHeadSightV188(ctx, smartgunHeadSightGeometryV188({ ear: geometry.ear, nose: geometry.nose, facing: geometry.facing }, headSightRaised ? { raised: true } : undefined));
       return drawn;
     },
     drawTorso: (ctx, geometry) => drawSquadCrewTorsoV188(ctx, look, geometry),
     drawArm: (ctx, arm) => drawSquadCrewArmV188(ctx, look, arm),
     drawLegs: (ctx, legs) => drawSquadCrewLegsV188(ctx, look, legs) };
+}
+
+/**
+ * Owner decision Q-M9-b (2026-12-05) [PROPOSÉ]: aboard the Tantalus, Sanaa Doyle wears her smartgun sight swung up above
+ * the brow (raised, as the player's in the hub); in missions it stays lowered in front of the eye (the squad rig above).
+ * In the hub she is still drawn from her locomotion atlas (no hub rig yet): the sight is placed from ear and nose points
+ * read once from the alpha of that sheet (source pixels, rightward source; ear = nose − 22 px, the headset cup). Frames of
+ * another sheet (mission sheet) get no sight. Same switch as the squad rig (`squadRigV188`): off, nothing is drawn and no
+ * field is written. Slot `weapon.m56-smartgun.head-sight.v188`, Canvas primitives, no image.
+ */
+export const HUB_CREW_SMARTGUN_SIGHT_V188 = freeze({ schema: 188, status: 'PROPOSÉ', raised: true,
+  crew: { 'crew-07-sanaa-doyle': { atlasId: 'npc.sanaa-doyle.locomotion', cell: 256, earBack: 22, earLift: 1,
+    // Nose tip per frame (row-major, 4 × 4), measured on the alpha of sanaa-doyle-locomotion-sheet.png.
+    noses: [[134, 45], [136, 45], [136, 46], [135, 45], [151, 50], [159, 43], [154, 51], [152, 50],
+      [150, 42], [150, 46], [156, 42], [134, 46], [162, 48], [133, 40], [154, 55], [135, 47]] } } });
+/** Q-M9-b: ear, nose and facing of a hub crew member's drawn atlas head (`humanVisualV133` geometry), or null. */
+export function hubCrewSmartgunHeadV188(npc, geometry) {
+  const entry = HUB_CREW_SMARTGUN_SIGHT_V188.crew[npc?.crewId];
+  if (!entry || geometry?.id !== entry.atlasId || !geometry.sprite || !geometry.source || !(geometry.scale > 0)) return null;
+  const column = Math.round(geometry.source.x / entry.cell), row = Math.round(geometry.source.y / entry.cell), nose = entry.noses[row * 4 + column];
+  if (!nose) return null;
+  const k = geometry.scale, flip = Boolean(geometry.flip);
+  const at = (x, y) => ({ x: geometry.sprite.x + (flip ? entry.cell - x : x) * k, y: geometry.sprite.y + y * k });
+  return { ear: at(nose[0] - entry.earBack, nose[1] - entry.earLift), nose: at(nose[0], nose[1]), facing: flip ? -1 : 1 };
+}
+/** Q-M9-b: draws Sanaa's raised sight over her drawn hub atlas head; records `npc.headSightV188`. Returns true when drawn. */
+export function drawHubCrewSmartgunSightV188(ctx, npc, geometry, { enabled = true } = {}) {
+  if (!enabled || !HUB_CREW_SMARTGUN_SIGHT_V188.crew[npc?.crewId]) return false;
+  const sight = smartgunHeadSightGeometryV188(hubCrewSmartgunHeadV188(npc, geometry), { raised: true });
+  const drawn = Boolean(sight) && drawSmartgunHeadSightV188(ctx, sight);
+  npc.headSightV188 = drawn ? { slot: M56_HEAD_SIGHT_SLOT_V188, raised: true, atlasId: geometry.id, eyepiece: { ...sight.eyepiece } } : null;
+  return drawn;
 }
