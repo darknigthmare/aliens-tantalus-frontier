@@ -1,6 +1,7 @@
 import { publicEarthDlcPathAdmissionV12, earthRecoveryFileV11, verifyEarthDlcV12 } from './public-alien-earth-dlc-admissions.mjs';
 import { riverOfPainPathAdmission, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
 import { publicAlienBlackoutPathAdmission20261125, verifyAlienBlackoutRecovery20261125 } from './public-alien-blackout-admissions-20261125.mjs';
+import { publicChatgptArchivePathAdmission20261202, verifyChatgptArchive20261202 } from './public-chatgpt-archive-admissions-20261202.mjs';
 import { publicCovenantPathAdmissionV011 } from './public-covenant-admissions-v011.mjs';
 import { verifyCovenantBundleV011, verifyCovenantAssetsV011, covenantSourceMetadataPathV011,
   reviewedCovenantSourceMetadataV011 } from './build-covenant-v011.mjs';
@@ -1409,6 +1410,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   // Alien: Blackout v0.7 recovery: exact source-only records, never in a build.
   const blackoutAdmission = publicAlienBlackoutPathAdmission20261125(path, { directory, built });
   if (blackoutAdmission !== null) return blackoutAdmission;
+  const chatgptArchiveAdmission = publicChatgptArchivePathAdmission20261202(path, { directory, built });
+  if (chatgptArchiveAdmission !== null) return chatgptArchiveAdmission;
   if (TANTALUS_XENO_MERGE_SOURCE_ONLY_V188.has(path)) return !built;
   if (XENO_PRODUCTION_SOURCE_ONLY_V206.has(path)) return !built;
   const productionAdmissionV206 = publicXenoProductionPathAdmissionV206(path, { directory, built });
@@ -1653,6 +1656,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   if (built) await verifyRiverOfPainRuntime(root);
   await verifyEarthDlcV12(root, { built });
   await verifyAlienBlackoutRecovery20261125(root, { built });
+  await verifyChatgptArchive20261202(root, { built });
   const { USER_REFERENCE_LIBRARY_V100 } = await import(pathToFileURL(join(resolve(root), 'src/user-reference-library-v100.js')).href);
   const registeredJpgs = USER_REFERENCE_LIBRARY_V100.map(entry => entry.path.replace(/^\//, '')).filter(path => path.endsWith('.jpg'));
   assert.deepEqual([...new Set(registeredJpgs)].sort(), [...USER_REFERENCE_JPG_PATHS_V100].sort(), 'Reference JPG allowlist differs from the runtime registry.');
