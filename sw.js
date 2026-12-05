@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-20261203';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-20261205';
 const SHELL = Object.freeze([
   '/src/dlc-menu.js',
   '/src/hors-des-ombres-launch-v010.js',

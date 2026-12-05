@@ -1294,6 +1294,9 @@ import { MER_DES_CHAGRINS_DLC_SUCCESSORS_20261205_BASELINE_20261205, MER_DES_CHA
 // BEGIN POST-PASSE-12 IMPORT AVP_REFERENCE_V002_SUCCESSORS_20261205_SUCCESSORS_20261205
 import { AVP_REFERENCE_V002_SUCCESSORS_20261205_BASELINE_20261205, AVP_REFERENCE_V002_SUCCESSORS_20261205_SUCCESSORS_20261205, reviewedAvpReferenceV002Successors2026120520261205 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT AVP_REFERENCE_V002_SUCCESSORS_20261205_SUCCESSORS_20261205
+// BEGIN POST-PASSE-12 IMPORT FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205
+import { FIORINA_SPRITES_V117_SUCCESSORS_20261205_BASELINE_20261205, FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205, reviewedFiorinaSpritesV117Successors2026120520261205 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3136,3 +3139,33 @@ test('post-passe-12 tail link AVP_REFERENCE_V002_SUCCESSORS_20261205_SUCCESSORS_
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST AVP_REFERENCE_V002_SUCCESSORS_20261205_SUCCESSORS_20261205
+
+// BEGIN POST-PASSE-12 TEST FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205
+test('post-passe-12 tail link FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205 admits exactly its reviewed bytes', () => {
+  assert.equal(FIORINA_SPRITES_V117_SUCCESSORS_20261205_BASELINE_20261205, 'c996b2b990425fa014f19320bef86469d56f8e88');
+  assert.deepEqual(Object.keys(FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205), [".github/workflows/fiorina-native-v114.yml", "assets/openai/sprites/alien3-fiorina-v115/manifest.json", "scripts/verify-audit-v143.mjs", "sw.js"]);
+  for (const [path, receipt] of Object.entries(FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedFiorinaSpritesV117Successors2026120520261205(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedFiorinaSpritesV117Successors2026120520261205(path, digest), /Broken Fiorina\ V117\ sprites source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205

@@ -171,3 +171,20 @@ recovery.push([AVP_REFERENCE_V002_SUCCESSORS_20261205_SUCCESSORS_20261205, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY AVP_REFERENCE_V002_SUCCESSORS_20261205_SUCCESSORS_20261205
+// BEGIN POST-PASSE-12 RECOVERY FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205
+import { FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205, {
+  ".github/workflows/fiorina-native-v114.yml": {
+    "3ff53274600e735df988b59ffd1f8ba011cb0cbada5a3a83cfe5679f45ddc47d": [[0, 1033], [1137, 4747], "          target = pathlib.Path(os.environ['RUNNER_TEMP']) / 'FIORINA_SPRITES_V116.zip'\n", [4835, 5904], "          name: fiorina-sprites-v116-pack\n          path: ${{ runner.temp }}/FIORINA_SPRITES_V116.zip\n", [6006, 7860], "          name: fiorina-sprites-v116\n", [7897, 8053]]
+  },
+  "assets/openai/sprites/alien3-fiorina-v115/manifest.json": {
+    "db64e2b36aa8a0fa424adf112a1669a0e325c4497067fc38ddbfe140af418e6a": [[0, 24], "  \"revision\": \"fiorina-sprites-v116\",\n", [62, 22177], "        \"Pose de course isolée disponible au catalogue ; cycle incomplet, rendu animé procédural conservé en course.\"\n", [22414, 72012], [97224, 97236]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "fab527c98cce876dbc9243da44b065420e6e494433027d456ac4f10ef95206aa": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-20261203');\n", [20159, 48532]]
+  },
+  "sw.js": {
+    "a28f87136ae787c1669d02d4a4698a2550f6ce0df748f6ac9f2402b83eaad671": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-20261203';\n", [173, 52566]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205
