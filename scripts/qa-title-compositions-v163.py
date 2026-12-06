@@ -320,12 +320,13 @@ with sync_playwright() as pw:
                     check(label + ': every visible menu control fits viewport', all(not c['visible'] or (c['x'] >= 0 and c['y'] >= 0
                           and c['x'] + c['w'] <= size['width'] + .5 and c['y'] + c['h'] <= size['height'] + .5) for c in before['controls']))
                     capture(page, label + '-menu.png')
-                    # Real arrow keys exercise both DLC entries and the deferred
+                    # Real arrow keys exercise the main menu and the deferred
                     # Forge button without entering any of those destinations.
+                    # Owner decision 2026-12-06 (review C): every DLC entry,
+                    # Alien: Blackout included, lives in the EXTENSIONS sub-menu.
                     page.keyboard.press('Home')
                     page.wait_for_function('()=>document.activeElement?.id==="title-continue"')
-                    expected_focus = ['title-continue', 'title-new', 'title-dlc', 'title-river-of-pain', 'title-forge',
-                                      'title-aliens1986', 'title-alien-earth', 'title-covenant', 'title-options']
+                    expected_focus = ['title-continue', 'title-new', 'title-dlc', 'title-forge', 'title-options']
                     focus_order = []
                     for _ in range(len(expected_focus)):
                         focus_order.append(observed(page)['focus'])
@@ -333,6 +334,23 @@ with sync_playwright() as pw:
                     check(label + ': native keyboard reaches each existing menu action once', focus_order == expected_focus)
                     check(label + ': native keyboard wraps to the first menu action',
                           observed(page)['focus'] == expected_focus[0])
+                    page.keyboard.press('ArrowDown')
+                    page.keyboard.press('ArrowDown')
+                    page.wait_for_function('()=>document.activeElement?.id==="title-dlc"')
+                    page.keyboard.press('Enter')
+                    page.wait_for_function('()=>__ATF_V61__.snapshot().state==="dlc"&&document.activeElement?.id==="title-dlc-avp"')
+                    expected_dlc_focus = ['title-dlc-avp', 'title-dlc-isolation', 'title-river-of-pain', 'title-aliens1986',
+                                          'title-alien-earth', 'title-covenant', 'title-hors-des-ombres', 'title-expeditions',
+                                          'title-blackout', 'title-dlc-back']
+                    dlc_focus_order = []
+                    for _ in range(len(expected_dlc_focus)):
+                        dlc_focus_order.append(observed(page)['focus'])
+                        page.keyboard.press('ArrowDown')
+                    check(label + ': native keyboard reaches each DLC entry once, Blackout before RETOUR',
+                          dlc_focus_order == expected_dlc_focus)
+                    check(label + ': native keyboard wraps to the first DLC entry', observed(page)['focus'] == expected_dlc_focus[0])
+                    page.keyboard.press('Escape')
+                    page.wait_for_function('()=>__ATF_V61__.snapshot().state==="menu"&&document.activeElement?.id==="title-dlc"')
                     page.keyboard.press('End')
                     page.keyboard.press('Enter')
                     page.wait_for_function('()=>!__ATF_V61__.snapshot().visible&&document.querySelector("[data-panel=settings]").classList.contains("active")')
@@ -346,7 +364,7 @@ with sync_playwright() as pw:
                     # unexpected gameplay or metadata mutation remains visible.
                     changes = profile_changes(before['profile'], after['profile'])
                     report['rows'].append({'id': label, 'initialProfileSha256': hashlib.sha256(raw).hexdigest(),
-                                           'before': before, 'after': after, 'focusOrder': focus_order,
+                                           'before': before, 'after': after, 'focusOrder': focus_order, 'dlcFocusOrder': dlc_focus_order,
                                            'profileChanges': changes,
                                            'expectedNativeCommitMetadata': {
                                                'updatedAt': 'finite nondecreasing root save timestamp',

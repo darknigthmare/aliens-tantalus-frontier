@@ -51,7 +51,7 @@ export const ADDED_MISSION_SPECS_V188 = Object.freeze({
     result: pr => ({ approach: pr.values.approach === 'drain' ? 'drain' : 'fence' }),
     fields: Object.freeze({ approach: Object.freeze(['enum', Object.freeze(['drain', 'fence'])]) }),
     effect: t('Approche du dépôt enregistrée ({approach}).', 'Depot approach recorded ({approach}).'),
-    fidelity: 'Documenté : installation de la compagnie hors des cartes (Aliens, 1986, Hadley’s Hope et le processeur). Adapté : route, clôture, fossé. À définir : extérieur pluvieux (la rue du gabarit en tient lieu), CIN-50.'
+    fidelity: 'Documenté : installation de la compagnie hors des cartes (Aliens, 1986, Hadley’s Hope et le processeur). Adapté : route, clôture, fossé ; extérieur pluvieux et géométrie propre de la route (chaussée, épaves, pylônes, flaques, portail du dépôt, décision Q-IF-4-b du 2026-12-06, primitives Canvas en attente d’art). À définir : CIN-50.'
   }),
   'story-moyeu': Object.freeze({
     id: 'story-moyeu', nameEn: 'ASPHODÈLE · THE HUB', giver: 'Idris Kwan', register: 'horror', after: ['station-s3'],

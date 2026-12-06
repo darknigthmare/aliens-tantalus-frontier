@@ -95,3 +95,149 @@ export function drawRouteDepotRainV188(ctx, { cameraX = 0, time = 0, reducedMoti
     return true;
   } catch { return false; } finally { ctx.restore(); }
 }
+
+// —— Q-IF-4-b (owner decision 2026-12-06): the road gets its own exterior geometry ——
+// The `colony-multiroute` storeys (catwalks, ladders, lifts, doors, vents, interior walls) are replaced, for this mission
+// only and at start, by one continuous road at the spawn height. Mission id, phases, steps, saves and the deck fractions
+// of the steps are unchanged: the places are still computed from the walking surface at the spawn height (x 95 → 5005).
+// Named slots (Canvas primitives, no image generated; each stands for an art slot to create):
+//   - `route-depot-road`          the paved road: tarmac, worn centre line, kerb (world space);
+//   - `route-depot-pylon`         power pylons beside the road, cables sagging between them;
+//   - `route-depot-puddle`        puddles on the road, catching the depot light;
+//   - `route-depot-wreck-cart`    an overturned cargo cart (cover);
+//   - `route-depot-wreck-truck`   a burnt-out flatbed truck (cover: the bed; the cab stands behind the walking plane);
+//   - `route-depot-wreck-crawler` a stalled colony crawler (cover);
+//   - `route-depot-marker`        the company marker post (step « marker »);
+//   - `route-depot-fence-cut`     the perimeter fence brought to the road, cut from the inside (step « cut »);
+//   - `route-depot-vent-grate`    the warm ventilation grate in the verge (step « vents »);
+//   - `route-depot-culvert`       the drainage culvert mouths: in at the choice, out beyond the patrol (step « approach »);
+//   - `route-depot-gate`          the depot wall and its gate, shut, with the listening grille (step « grille »).
+// Documented in the franchise: tracked colony vehicles and a colony road network on LV-426 (Aliens, 1986). The depot,
+// its road, these wrecks and their placement are project adaptations [PROPOSÉ].
+export const ROUTE_DEPOT_ROAD_SLOTS_V188 = Object.freeze(['route-depot-road', 'route-depot-pylon', 'route-depot-puddle', 'route-depot-wreck-cart',
+  'route-depot-wreck-truck', 'route-depot-wreck-crawler', 'route-depot-marker', 'route-depot-fence-cut', 'route-depot-vent-grate', 'route-depot-culvert', 'route-depot-gate']);
+/** [PROPOSÉ] Wrecks as deck fractions, each at least 150 px from a step, the spawn, the dropship and the ditch exit. */
+export const ROUTE_DEPOT_WRECKS_V188 = Object.freeze([
+  Object.freeze({ id: 'route-depot-wreck-1', art: 'route-depot-wreck-cart', at: .18, w: 92 }),
+  Object.freeze({ id: 'route-depot-wreck-2', art: 'route-depot-wreck-truck', at: .31, w: 112 }),
+  Object.freeze({ id: 'route-depot-wreck-3', art: 'route-depot-wreck-crawler', at: .515, w: 104 }),
+  Object.freeze({ id: 'route-depot-wreck-4', art: 'route-depot-wreck-truck', at: .69, w: 112 }),
+  Object.freeze({ id: 'route-depot-wreck-5', art: 'route-depot-wreck-cart', at: .85, w: 92 })
+]);
+/** Road rules [PROPOSÉ]: cover height (jumpable, as the template's deck covers), gate offset past the grille. */
+export const ROUTE_DEPOT_ROAD_RULES_V188 = Object.freeze({ coverH: 46, gateOffset: 130, gateW: 40, gateH: 260, pylonEvery: 820, roadDepth: 120 });
+
+/**
+ * Pure layout of the road from the template's spawn height and deck extent. `at` mirrors addedMissionPlacesV188 on a
+ * deck with no ladder: x0 + 40 → x1 − 40.
+ */
+export function routeDepotRoadLayoutV188({ floorY = 636, x0 = 55, x1 = 5045 } = {}) {
+  const R = ROUTE_DEPOT_ROAD_RULES_V188, a = x0 + 40, b = x1 - 40, at = fraction => Math.round(a + (b - a) * fraction);
+  const road = Object.freeze({ id: 'route-depot-road-v188', x: x0, y: floorY, w: x1 - x0, h: R.roadDepth, floor: true, art: 'route-depot-road', routeDepotV188: true });
+  const wrecks = ROUTE_DEPOT_WRECKS_V188.map(entry => Object.freeze({ id: entry.id, art: entry.art, x: at(entry.at) - entry.w / 2, y: floorY - R.coverH, w: entry.w, h: R.coverH, routeDepotV188: true }));
+  const gateX = at(.9) + R.gateOffset;
+  const gate = Object.freeze({ id: 'route-depot-gate-v188', art: 'route-depot-gate', x: gateX, y: floorY - R.gateH, w: R.gateW, h: R.gateH, routeDepotV188: true });
+  const pylons = []; for (let x = x0 + 260; x < gateX - 120; x += R.pylonEvery) pylons.push(x);
+  const puddles = [.07, .15, .27, .35, .43, .6, .66, .75, .87].map((fraction, index) => Object.freeze({ x: at(fraction), w: 46 + (index % 3) * 22 }));
+  return Object.freeze({ floorY, x0, x1, at, road, wrecks: Object.freeze(wrecks), gate, walkEnd: gateX, pylons: Object.freeze(pylons), puddles: Object.freeze(puddles),
+    marker: at(.24), fence: Object.freeze({ cut: at(.38), from: at(.38) - 300, to: at(.38) + 300 }), vent: at(.46),
+    culverts: Object.freeze([Object.freeze({ x: at(.56), role: 'in' }), Object.freeze({ x: at(.8), role: 'out' })]), grille: at(.9) });
+}
+
+/** World-space set pieces behind the walking plane: pylons, fence, marker, culverts, vent grate, the depot wall. */
+export function drawRouteDepotSetPiecesV188(ctx, layout, { time = 0, reducedMotion = false } = {}) {
+  if (!ctx?.save || !layout) return false;
+  ctx.save();
+  try {
+    const y = layout.floorY;
+    // route-depot-pylon: lattice pylons, cables between them.
+    ctx.strokeStyle = '#4a5653'; ctx.lineWidth = 3;
+    for (const x of layout.pylons) {
+      ctx.beginPath(); ctx.moveTo(x - 16, y); ctx.lineTo(x, y - 300); ctx.lineTo(x + 16, y); ctx.stroke();
+      ctx.beginPath(); for (let k = 1; k < 6; k++) { const yy = y - k * 50, half = 16 * (1 - k * 50 / 300); ctx.moveTo(x - half, yy); ctx.lineTo(x + half, yy - 50); } ctx.stroke();
+      ctx.fillStyle = '#4a5653'; ctx.fillRect(x - 34, y - 286, 68, 5);
+      const blink = reducedMotion || Math.floor(time * 1.1 + x) % 2 ? .9 : .2; ctx.fillStyle = `rgba(225,91,79,${blink})`; ctx.fillRect(x - 2, y - 306, 4, 4);
+    }
+    ctx.strokeStyle = 'rgba(95,108,104,.9)'; ctx.lineWidth = 1.5;
+    for (let i = 0; i + 1 < layout.pylons.length; i++) for (const dx of [-30, 30]) {
+      const a = layout.pylons[i] + dx, b = layout.pylons[i + 1] + dx;
+      ctx.beginPath(); ctx.moveTo(a, y - 284); ctx.quadraticCurveTo((a + b) / 2, y - 230, b, y - 284); ctx.stroke();
+    }
+    // route-depot-fence-cut: the perimeter fence comes down to the verge; a section is cut and folded back.
+    const f = layout.fence;
+    ctx.strokeStyle = 'rgba(140,150,145,.6)'; ctx.lineWidth = 1;
+    for (const dy of [36, 60, 84, 108]) { ctx.beginPath(); ctx.moveTo(f.from, y - dy); ctx.lineTo(f.cut - 34, y - dy); ctx.moveTo(f.cut + 34, y - dy); ctx.lineTo(f.to, y - dy); ctx.stroke(); }
+    ctx.fillStyle = '#273030'; for (let x = f.from; x <= f.to; x += 75) if (Math.abs(x - f.cut) > 30) ctx.fillRect(x, y - 124, 5, 124);
+    ctx.strokeStyle = 'rgba(190,200,190,.7)'; ctx.beginPath(); for (const dy of [40, 64, 88]) { ctx.moveTo(f.cut - 34, y - dy); ctx.lineTo(f.cut - 20, y - dy + 26); ctx.moveTo(f.cut + 34, y - dy); ctx.lineTo(f.cut + 22, y - dy + 22); } ctx.stroke();
+    ctx.fillStyle = 'rgba(208,166,63,.75)'; ctx.fillRect(f.cut - 120, y - 100, 38, 22); ctx.fillStyle = '#1a1a14'; ctx.fillRect(f.cut - 110, y - 95, 18, 3);
+    // route-depot-marker: a company marker post, no name, no number.
+    ctx.fillStyle = '#5c625e'; ctx.fillRect(layout.marker + 34, y - 64, 18, 64); ctx.fillStyle = '#c9b46a'; ctx.fillRect(layout.marker + 34, y - 60, 18, 6);
+    // route-depot-vent-grate: a warm grate in the verge, steam rising.
+    ctx.fillStyle = '#20282a'; ctx.fillRect(layout.vent + 30, y - 10, 70, 10); ctx.fillStyle = '#39443f'; for (let k = 0; k < 6; k++) ctx.fillRect(layout.vent + 34 + k * 11, y - 9, 5, 8);
+    ctx.fillStyle = 'rgba(180,190,185,.12)'; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.ellipse(layout.vent + 65 + k * 6, y - 26 - k * 22 - (reducedMotion ? 0 : (time * 14) % 20), 22 + k * 6, 9, 0, 0, Math.PI * 2); ctx.fill(); }
+    // route-depot-culvert: concrete mouths in the ditch bank.
+    for (const culvert of layout.culverts) {
+      const x = culvert.x + (culvert.role === 'in' ? 44 : -44);
+      ctx.fillStyle = '#6a6e66'; ctx.beginPath(); ctx.ellipse(x, y - 4, 34, 30, 0, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#07090a'; ctx.beginPath(); ctx.ellipse(x, y - 4, 24, 22, 0, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = 'rgba(120,140,140,.35)'; ctx.fillRect(x - 22, y - 6, 44, 3);
+    }
+    // route-depot-gate (backdrop): the depot wall the gate is set in, floodlit, beyond the walking end.
+    const g = layout.walkEnd;
+    ctx.fillStyle = '#1b2120'; ctx.fillRect(g - 20, y - 330, layout.x1 - g + 40, 330);
+    ctx.fillStyle = '#252d2b'; for (let x = g; x < layout.x1 + 20; x += 120) ctx.fillRect(x, y - 330, 6, 330);
+    ctx.fillStyle = 'rgba(208,166,63,.7)'; for (let x = g + 30; x < layout.x1; x += 60) ctx.fillRect(x, y - 324, 30, 6);
+    const glow = ctx.createRadialGradient(g, y - 300, 10, g, y - 300, 260); glow.addColorStop(0, 'rgba(240,220,170,.28)'); glow.addColorStop(1, 'rgba(240,220,170,0)');
+    ctx.fillStyle = glow; ctx.fillRect(g - 260, y - 560, 520, 560);
+    return true;
+  } catch { return false; } finally { ctx.restore(); }
+}
+
+/** Road surface over the mud ground: tarmac, worn centre line, kerb, puddles. */
+export function drawRouteDepotRoadV188(ctx, layout, { time = 0, reducedMotion = false } = {}) {
+  if (!ctx?.save || !layout) return false;
+  ctx.save();
+  try {
+    const y = layout.floorY, r = layout.road;
+    ctx.fillStyle = '#1d2020'; ctx.fillRect(r.x, y, r.w, 40);
+    ctx.fillStyle = '#2b2f2d'; ctx.fillRect(r.x, y, r.w, 4); // kerb edge catching light
+    ctx.fillStyle = 'rgba(200,190,140,.32)'; for (let x = r.x + 20; x < r.x + r.w; x += 120) ctx.fillRect(x, y + 18, 56, 3); // worn centre line
+    for (const puddle of layout.puddles) {
+      ctx.fillStyle = 'rgba(130,150,150,.28)'; ctx.beginPath(); ctx.ellipse(puddle.x, y + 6, puddle.w, 4, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(240,215,160,.18)'; ctx.fillRect(puddle.x - puddle.w / 3, y + 5, puddle.w / 2, 1.5);
+      if (!reducedMotion && Math.floor(time * 5 + puddle.x) % 3 === 0) { ctx.strokeStyle = 'rgba(180,200,205,.4)'; ctx.beginPath(); ctx.ellipse(puddle.x + 8, y + 6, 7, 2, 0, 0, Math.PI * 2); ctx.stroke(); }
+    }
+    return true;
+  } catch { return false; } finally { ctx.restore(); }
+}
+
+/** One road prop (`route-depot-wreck-*`, `route-depot-gate`) from its collider: x, baseline (feet), height, width. */
+export function drawRouteDepotPropV188(ctx, art, x, baseline, h, w, { english = false } = {}) {
+  if (!ctx?.save || !String(art || '').startsWith('route-depot-')) return false;
+  ctx.save();
+  try {
+    if (art === 'route-depot-wreck-cart') {
+      ctx.fillStyle = '#4a3a28'; ctx.beginPath(); ctx.moveTo(x, baseline); ctx.lineTo(x + 8, baseline - h); ctx.lineTo(x + w - 4, baseline - h + 8); ctx.lineTo(x + w, baseline); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#d0a63f'; ctx.fillRect(x + 12, baseline - h + 12, w - 28, 5);
+      ctx.fillStyle = '#121212'; for (const dx of [16, w - 22]) { ctx.beginPath(); ctx.arc(x + dx, baseline - h - 2, 9, 0, Math.PI * 2); ctx.fill(); }
+    } else if (art === 'route-depot-wreck-truck') {
+      ctx.fillStyle = '#20201c'; ctx.fillRect(x + w - 40, baseline - h - 46, 46, h + 46); // cab, behind the walking plane
+      ctx.fillStyle = '#0d1012'; ctx.fillRect(x + w - 32, baseline - h - 40, 28, 18);
+      ctx.fillStyle = '#3a342c'; ctx.fillRect(x, baseline - h, w - 34, h - 12); ctx.fillStyle = '#2a2622'; ctx.fillRect(x, baseline - h, w - 34, 6);
+      ctx.fillStyle = 'rgba(200,110,50,.35)'; ctx.fillRect(x + 10, baseline - h + 10, 24, 10); // scorch
+      ctx.fillStyle = '#111'; for (const dx of [14, w - 50, w - 12]) { ctx.beginPath(); ctx.arc(x + dx, baseline - 9, 10, 0, Math.PI * 2); ctx.fill(); }
+    } else if (art === 'route-depot-wreck-crawler') {
+      ctx.fillStyle = '#3c4640'; ctx.fillRect(x + 6, baseline - h, w - 12, h - 14); ctx.fillRect(x + w / 2 - 18, baseline - h - 22, 40, 22);
+      ctx.fillStyle = '#e1b84b'; ctx.fillRect(x + w / 2 - 12, baseline - h - 16, 10, 4);
+      ctx.fillStyle = '#161a18'; ctx.fillRect(x, baseline - 16, w, 16); ctx.fillStyle = '#2d332f'; for (let k = 6; k < w; k += 12) ctx.fillRect(x + k, baseline - 13, 6, 10);
+    } else if (art === 'route-depot-gate') {
+      ctx.fillStyle = '#2c3431'; ctx.fillRect(x - 8, baseline - h, w + 16, h);
+      ctx.fillStyle = '#3a4440'; for (let k = 0; k < h; k += 26) ctx.fillRect(x - 6, baseline - h + k, w + 12, 4);
+      ctx.fillStyle = 'rgba(208,166,63,.85)'; for (let k = 0; k < 4; k++) ctx.fillRect(x - 8, baseline - 40 - k * 16, w + 16, 6);
+      ctx.fillStyle = '#0c1012'; ctx.fillRect(x - 6, baseline - 120, w + 12, 44); // the listening grille
+      ctx.fillStyle = '#56615b'; for (let k = 0; k < 5; k++) ctx.fillRect(x - 4, baseline - 116 + k * 8, w + 8, 3);
+      ctx.font = '700 10px monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#d0a63f'; ctx.fillText(english ? 'DEPOT · NO ENTRY' : 'DÉPÔT · ACCÈS INTERDIT', x + w / 2, baseline - h - 8);
+    } else return false;
+    return true;
+  } catch { return false; } finally { ctx.restore(); }
+}

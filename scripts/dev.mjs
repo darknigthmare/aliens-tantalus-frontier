@@ -1,6 +1,7 @@
 import { EARTH_RUNTIME_ROOT_V12, EARTH_RUNTIME_FILES_V12, EARTH_MODULE_ROOT_V12 } from './public-alien-earth-dlc-admissions.mjs';
 import { RIVER_OF_PAIN_RUNTIME, RIVER_OF_PAIN_ROOT } from './river-of-pain-distribution.mjs';
 import { ALIENS1986_RUNTIME_ROOT, ALIENS1986_RUNTIME_FILES } from './public-aliens1986-dlc-admissions.mjs';
+import { ALIEN_BLACKOUT_PUBLIC_FILES_20261206 } from './public-alien-blackout-admissions-20261206.mjs';
 import { renderAliens1986RasterV116 } from './derive-aliens1986-raster-v116.mjs';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -12,6 +13,8 @@ import { stampReleaseHtmlV143 } from './build-release-v143.mjs';
 import { createDevShellStamperV188 } from './dev-tools-server-v188.mjs';
 
 const root = process.cwd();
+// Owner decision 2026-12-06 (RM-7): the title's DLC menu opens Blackout; serve exactly its two public files, as a build does.
+const BLACKOUT_PUBLIC_PATHS = new Set(ALIEN_BLACKOUT_PUBLIC_FILES_20261206.map(row => row.path));
 const port = Number(process.env.PORT || 4173);
 const mime = {
   ...AUDIO_MIME_V77,
@@ -37,7 +40,8 @@ function safePath(url) {
   // The Covenant expedition keeps its own development tree (built separately by build-covenant-v011).
   if (relative.startsWith('dlc/') && relative !== 'dlc/covenant' && !relative.startsWith('dlc/covenant/') && relative !== RIVER_OF_PAIN_ROOT && relative !== RIVER_OF_PAIN_ROOT + '/'
     && relative !== ALIENS1986_RUNTIME_ROOT && relative !== ALIENS1986_RUNTIME_ROOT + '/'
-    && !RIVER_OF_PAIN_RUNTIME.includes(relative) && !ALIENS1986_RUNTIME_FILES.includes(relative)) return null;
+    && !RIVER_OF_PAIN_RUNTIME.includes(relative) && !ALIENS1986_RUNTIME_FILES.includes(relative)
+    && !BLACKOUT_PUBLIC_PATHS.has(relative)) return null;
   if (relative.split(/[\\/]/).some(segment => /^(?:docs?|tests?|scripts|references?|exports?|captures?|screenshots?|\.git|\.env.*|\.qa.*|\.vercel)$/i.test(segment))) return null;
   return join(root, relative);
 }

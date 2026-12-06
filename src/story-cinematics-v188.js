@@ -578,7 +578,9 @@ function background(ctx, images, scene, time, reducedMotion, { cast = null, spea
  * fallback until loaded; this classification does not claim load success. */
 export function cinematicSpeakerPortraitKindV188(line) {
   if (line?.crewId && getNpcDialoguePortraitV168(line.crewId)) return 'crew-crop';
-  return !line?.crewId && getColonyPortraitV188(line?.speaker) ? 'colony-portrait' : 'initials';
+  if (!line?.crewId && getColonyPortraitV188(line?.speaker)) return 'colony-portrait';
+  // CIN-A-1 (owner decision 2026-12-06): Grue's drawn placeholder bust instead of her initials.
+  return !line?.crewId && getPlaceholderPortraitV188(line?.speaker) ? 'placeholder-portrait' : 'initials';
 }
 function portrait(ctx, images, crewId, name, x, y, size) {
   ctx.fillStyle = '#0a1210'; ctx.fillRect(x, y, size, size);
@@ -591,7 +593,7 @@ function portrait(ctx, images, crewId, name, x, y, size) {
   const colony = crewId ? null : getColonyPortraitV188(name);
   if (colony && drawColonyPortraitV188(ctx, images[colony.source], colony,
     { x: x + 4, y: y + 4, width: size - 8 })) return true;
-  // Wren, Ferro, Sarrazin (Q78): keep a readable bust when the art is unavailable.
+  // Wren, Ferro, Sarrazin (Q78), Grue (CIN-A-1): keep a readable bust when the art is unavailable.
   const placeholder = crewId ? null : getPlaceholderPortraitV188(name);
   if (placeholder) { drawPlaceholderPortraitV188(ctx, placeholder, { x: x + 4, y: y + 4, size: size - 8, colorblind: colorblindPaletteActiveV188() }); return true; }
   const initials = String(name).split(/[\s·.]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase();

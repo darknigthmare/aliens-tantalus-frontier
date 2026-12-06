@@ -10,6 +10,10 @@
 //   - Lucia Ferro, médecin: armband on her right upper arm with a cross.
 //   - Adèle Sarrazin, doyenne élue: an elder's scarf wrapped at the neck, two
 //     striped tails with a fringe.
+//   - Grue, captain of the Crucible salvagers at Asphodèle (owner decision CIN-A-1,
+//     2026-12-06): her hub silhouette's colours (olive coat, orange band, dark cap)
+//     as a bust; sign: a salvage harness — a diagonal strap from the near shoulder
+//     and a chest strap, with dark buckles — and a knit watch cap.
 // Documented vs [PROPOSÉ] choices are recorded in the bible next to §2.3.
 //
 // Framing matches the reviewed crew crops (npc-dialogue-portraits-v168.js):
@@ -45,7 +49,14 @@ export const PLACEHOLDER_PORTRAITS_V188 = freeze([
     palette: { skin: '#cfa68a', skinLit: '#e0bba0', skinShade: '#8d6a55', hair: '#a9aaa4', hairLit: '#d3d4ce',
       garment: '#34302d', garmentShade: '#1e1b19', collar: '#46403b',
       sign: '#b0632f', signShade: '#7a4420', mark: '#e4d6ae' },
-    safe: {} } // the rust/cream scarf already passes every simulated deficiency (see the verify script)
+    safe: {} }, // the rust/cream scarf already passes every simulated deficiency (see the verify script)
+  { id: 'placeholder-grue', name: 'GRUE', role: 'capitaine des récupérateurs du Crucible', sign: 'salvage-harness', placeholder: true,
+    // [PROPOSÉ] from her hub silhouette (asph-grue, asphodele-hub-slots-v188.js): ~50 years, weathered,
+    // dark knit cap, olive work coat, orange salvage harness.
+    palette: { skin: '#8a6a50', skinLit: '#a7836a', skinShade: '#5e4636', hair: '#2a2620', hairLit: '#45403a',
+      garment: '#3e3a2e', garmentShade: '#28251d', collar: '#4c4738',
+      sign: '#e48a3a', signShade: '#a8601f', mark: '#16130f' },
+    safe: { sign: '#e69f00', signShade: '#a87400', mark: '#141414' } }
 ]);
 export const PLACEHOLDER_PORTRAIT_SIGNS_V188 = freeze(Object.fromEntries(PLACEHOLDER_PORTRAITS_V188.map(entry => [entry.id, entry.sign])));
 const byName = new Map(PLACEHOLDER_PORTRAITS_V188.map(entry => [entry.name, entry]));
@@ -53,7 +64,9 @@ const byId = new Map(PLACEHOLDER_PORTRAITS_V188.map(entry => [entry.id, entry]))
 
 /** Speaker name (any case or accents) or placeholder id → profile, else null. */
 export function getPlaceholderPortraitV188(nameOrId) {
-  return byId.get(nameOrId) || byName.get(normalizeName(nameOrId)) || null;
+  const name = normalizeName(nameOrId);
+  // A radio line (« GRUE · RADIO ») is the same speaker (owner decision CIN-A-1, 2026-12-06).
+  return byId.get(nameOrId) || byName.get(name) || byName.get(name.replace(/ RADIO$/u, '')) || null;
 }
 
 // —— unit-square drawing helpers (u, v in [0, 1]) ——
@@ -139,6 +152,16 @@ const SIGNS = {
   }
 };
 
+SIGNS['salvage-harness'] = (p, c) => {
+  // Diagonal strap from the near shoulder to the far hip, a chest strap, a waist band (as on her hub silhouette).
+  p.poly([[0.16, 0.70], [0.27, 0.665], [0.86, 1], [0.70, 1]], c.sign);
+  p.poly([[0.16, 0.70], [0.21, 0.685], [0.76, 1], [0.70, 1]], c.signShade);
+  p.rect(0.12, 0.80, 0.80, 0.05, c.sign);
+  p.rect(0.08, 0.95, 0.86, 0.045, c.sign);
+  p.rect(0.47, 0.79, 0.07, 0.07, c.mark); // chest buckle
+  p.rect(0.22, 0.94, 0.06, 0.06, c.mark); p.rect(0.70, 0.94, 0.06, 0.06, c.mark); // waist buckles
+};
+
 const HAIR = {
   'placeholder-tomas-wren'(p, c, cx, cy, rx, ry) { // short cropped, greying, stubble
     p.ellipse(cx - 0.01, cy - 0.06, rx + 0.004, ry - 0.06, c.hair, Math.PI, Math.PI * 2);
@@ -151,6 +174,12 @@ const HAIR = {
     p.ellipse(cx - 0.015, cy - 0.065, rx + 0.006, ry - 0.07, c.hair, Math.PI, Math.PI * 2);
     p.poly([[cx - rx - 0.006, cy - 0.065], [cx - 0.06, cy - 0.065], [cx - 0.10, cy + 0.08], [cx - rx + 0.01, cy + 0.06]], c.hair);
     p.ellipse(cx + 0.01, cy - 0.15, 0.06, 0.012, c.hairLit);
+  },
+  'placeholder-grue'(p, c, cx, cy, rx, ry) { // dark knit watch cap with a folded band, weathered cheek
+    p.ellipse(cx - 0.005, cy - 0.06, rx + 0.014, ry - 0.045, c.hair, Math.PI, Math.PI * 2);
+    p.rect(cx - rx - 0.014, cy - 0.085, 2 * rx + 0.03, 0.05, c.hairLit);
+    p.poly([[cx - rx - 0.01, cy - 0.04], [cx - 0.09, cy - 0.04], [cx - 0.11, cy + 0.05], [cx - rx + 0.01, cy + 0.04]], c.hair);
+    p.rect(cx + 0.09, cy + 0.04, 0.008, 0.06, c.skinShade); // weathered line
   },
   'placeholder-adele-sarrazin'(p, c, cx, cy, rx, ry) { // silver, low knot, lined face
     p.ellipse(cx - 0.155, cy + 0.10, 0.055, 0.05, c.hair);

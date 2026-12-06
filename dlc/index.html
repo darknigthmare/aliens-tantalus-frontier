@@ -42,6 +42,7 @@
     .save-note { margin: 24px 0 0; color: var(--muted); font-size: 13px; }
     footer { margin-top: 28px; color: #859b8d; font-size: 12px; }
     footer p { margin: 6px 0; }
+    footer .credits { margin-top: 18px; color: #617468; font-size: 11px; }
     @media (max-width: 700px) {
       .shell { padding-top: 20px; }
       .top { align-items: flex-start; gap: 15px; }
@@ -58,13 +59,13 @@
   <div class="shell">
     <header class="top">
       <p class="brand">ALIENS<span>TANTALUS FRONTIER</span></p>
-      <a class="back" href="../">← Retour au menu principal</a>
+      <a class="back" href="../" data-en="← Back to the main menu">← Retour au menu principal</a>
     </header>
     <main>
       <div class="intro">
-        <p class="eyebrow">Au-delà du Tantalus</p>
-        <h1>Expéditions</h1>
-        <p>Des histoires à parcourir séparément de votre campagne.</p>
+        <p class="eyebrow" data-en="Beyond the Tantalus">Au-delà du Tantalus</p>
+        <h1 data-en="Expeditions">Expéditions</h1>
+        <p data-en="Stories to travel apart from your campaign.">Des histoires à parcourir séparément de votre campagne.</p>
       </div>
       <article class="expedition" aria-labelledby="sorrows-title">
         <div class="cover" aria-hidden="true">
@@ -76,27 +77,40 @@
           <p class="coordinates">NEW GALVESTON<br>LE SOUS-SOL N’EST PAS VIDE.</p>
         </div>
         <div class="details">
-          <p class="status">Jeu indépendant · Édition visuelle 0.10.1</p>
-          <h2 id="sorrows-title">La Mer des Chagrins</h2>
-          <p class="description">Sous les sables de New Galveston, une présence vous reconnaît. Incarnez Alan Decker, explorez les installations et accompagnez l’expédition dans les profondeurs de LV–178.</p>
-          <ul class="facts" aria-label="Informations de jeu">
-            <li>Exploration et survie</li>
-            <li>Clavier et souris conseillés</li>
+          <p class="status" data-en="Inspection report · LV–178 · signal received">Rapport d’inspection · LV–178 · signal reçu</p>
+          <h2 id="sorrows-title" data-en="Sea of Sorrows">La Mer des Chagrins</h2>
+          <p class="description" data-en="Beneath the sands of New Galveston, a presence knows you. Play as Alan Decker, explore the installations and follow the expedition into the depths of LV–178.">Sous les sables de New Galveston, une présence vous reconnaît. Incarnez Alan Decker, explorez les installations et accompagnez l’expédition dans les profondeurs de LV–178.</p>
+          <ul class="facts" aria-label="Informations de jeu" data-en-label="Play information">
+            <li data-en="Exploration and survival">Exploration et survie</li>
+            <li data-en="Keyboard and mouse advised">Clavier et souris conseillés</li>
           </ul>
           <div class="actions">
-            <a class="action primary" href="sea-of-sorrows-visual/">JOUER</a>
-            <a class="action" href="sea-of-sorrows-visual/galerie.html">VOIR LES SPRITES</a>
-            <a class="action" href="sea-of-sorrows/">VERSION ORIGINALE</a>
+            <a class="action primary" href="sea-of-sorrows-visual/" data-en="PLAY">JOUER</a>
+            <a class="action" href="sea-of-sorrows-visual/galerie.html" data-en="EXPEDITION FILES">DOSSIERS DE L’EXPÉDITION</a>
+            <a class="action" href="sea-of-sorrows/" data-en="FIRST SURVEY">PREMIER RELEVÉ</a>
           </div>
-          <p class="download-note">La campagne reçoit des personnages, des créatures et du matériel illustrés. Pour jouer hors connexion à l’édition originale : <a href="sea-of-sorrows/MER_DES_CHAGRINS_JOUABLE.html" download="MER_DES_CHAGRINS_v0.10.0_JOUABLE.html">télécharger le fichier autonome 0.10.0</a>.</p>
-          <p class="save-note">Cette traversée possède sa propre sauvegarde. Votre campagne Tantalus reste disponible depuis le menu principal.</p>
+          <p class="download-note" data-en-lead="The files show the expedition’s crew, creatures and equipment. To follow the first survey offline: ">Les dossiers montrent l’équipage, les créatures et le matériel de l’expédition. Pour suivre le premier relevé hors connexion : <a href="sea-of-sorrows/MER_DES_CHAGRINS_JOUABLE.html" download="MER_DES_CHAGRINS_v0.10.0_JOUABLE.html" data-en="download the field copy">télécharger la copie de terrain</a>.</p>
+          <p class="save-note" data-en="This crossing keeps its own save. Your Tantalus campaign stays available from the main menu.">Cette traversée possède sa propre sauvegarde. Votre campagne Tantalus reste disponible depuis le menu principal.</p>
         </div>
       </article>
     </main>
     <footer>
-      <p>Adaptation non officielle du roman de James A. Moore. Version de travail.</p>
-      <p>Pour emporter votre progression avec le fichier téléchargé, utilisez Exporter puis Importer dans le menu du jeu.</p>
+      <p data-en="To carry your progress with the downloaded copy, use Export then Import in the game menu.">Pour emporter votre progression avec la copie téléchargée, utilisez Exporter puis Importer dans le menu du jeu.</p>
+      <p class="credits" data-en="Credits · fan work after the novel by James A. Moore, not affiliated with the rights holders.">Crédits · œuvre de fan d’après le roman de James A. Moore, sans lien avec les ayants droit.</p>
     </footer>
   </div>
+  <script>
+    // Owner decision 2026-12-06 (RM-5-b): the page follows the Tantalus language (atf-language-v185); French by default.
+    (() => {
+      let english = false;
+      try { english = localStorage.getItem('atf-language-v185') === 'en'; } catch { english = false; }
+      if (!english) return;
+      document.documentElement.lang = 'en';
+      document.title = 'Expeditions — Aliens: Tantalus Frontier';
+      for (const node of document.querySelectorAll('[data-en]')) node.textContent = node.dataset.en;
+      for (const node of document.querySelectorAll('[data-en-label]')) node.setAttribute('aria-label', node.dataset.enLabel);
+      for (const node of document.querySelectorAll('[data-en-lead]')) if (node.firstChild && node.firstChild.nodeType === 3) node.firstChild.textContent = node.dataset.enLead;
+    })();
+  </script>
 </body>
 </html>

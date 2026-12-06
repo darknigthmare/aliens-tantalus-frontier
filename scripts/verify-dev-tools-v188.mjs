@@ -21,6 +21,7 @@ import { DEV_SESSION_SEARCH_TEST_V188, DEV_TOOLS_DEFAULT_PATH_V188, DEV_TOOLS_FI
   injectDevBootstrapHtmlV188, resolveDevToolsPathV188, shipDevToolsV188, splitDevToolsManifestV188 } from './build-dev-tools-v188.mjs';
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 import { copyMerDesChagrinsRuntime20261125 } from './mer-des-chagrins-admission-20261125.mjs';
+import { MER_CATALOG_20261206 } from './mer-des-chagrins-catalog-20261206.mjs';
 import { inspectSaveSlotV78 } from '../src/save-profile-v78.js';
 import { migrateSave } from '../src/save.js';
 import { CAMPAIGNS, WEAPONS, ENEMIES } from '../src/content.js';
@@ -364,7 +365,7 @@ test('build: reviewed public DLC is distinct from hidden tools; unknown and chan
     mkdirSync(join(output, 'src')); mkdirSync(join(output, 'assets'));
     copyFileSync(join(root, 'index.html'), join(output, 'index.html'));
     await shipDevToolsV188(root, output, { env: {} });
-    await copyMerDesChagrinsRuntime20261125(root, output);
+    await copyMerDesChagrinsRuntime20261125(root, output, { catalog: MER_CATALOG_20261206 });
     assert.equal(await findBuiltDevToolsPathV188(output), DEV_TOOLS_DEFAULT_PATH_V188);
 
     const unexpected = join(output, 'dlc', 'unreviewed.html');

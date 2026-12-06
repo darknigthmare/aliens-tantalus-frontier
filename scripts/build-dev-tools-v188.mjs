@@ -19,6 +19,7 @@ import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { verifyMerDesChagrinsBuilt20261125 } from './mer-des-chagrins-admission-20261125.mjs';
+import { MER_CATALOG_20261206 } from './mer-des-chagrins-catalog-20261206.mjs';
 
 export const DEV_SESSION_QUERY_V188 = 'atf-dev';
 export const DEV_SESSION_VALUE_V188 = 'v188';
@@ -106,7 +107,7 @@ export async function findBuiltDevToolsPathV188(output) {
       // Only the reviewed public catalogue/runtime may coexist with the hidden tools.
       // Verify every path and byte; an arbitrary directory named dlc is not exempt.
       // An empty dlc container (no published DLC) needs no runtime inventory.
-      if ((await readdir(join(output, 'dlc'))).length) await verifyMerDesChagrinsBuilt20261125(output);
+      if ((await readdir(join(output, 'dlc'))).length) await verifyMerDesChagrinsBuilt20261125(output, { catalog: MER_CATALOG_20261206 });
       continue;
     }
     found.push(entry.name);

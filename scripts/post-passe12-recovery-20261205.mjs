@@ -495,3 +495,53 @@ recovery.push([REVIEW_DECISIONS_B_SUCCESSORS_20261206, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY REVIEW_DECISIONS_B_SUCCESSORS_20261206
+// BEGIN POST-PASSE-12 RECOVERY REVIEW_DECISIONS_C_SUCCESSORS_20261206
+import { REVIEW_DECISIONS_C_SUCCESSORS_20261206 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([REVIEW_DECISIONS_C_SUCCESSORS_20261206, {
+  "docs/development/AUDIT_CONTENU_V188.md": {
+    "5aec248963426333b9592edf4859bdb452639b80bdf25d6585df9c35b1d9b3cc": [[0, 173680], "| Route du dépôt (Q-IF-4) | Gabarit intérieur | **Partiel** : décor extérieur sous la pluie | Art ; tracé propre au plein air (Q-IF-4-b) |\n", [173858, 174840]]
+  },
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "168e8fb159f0cbae6ce1c99cbaf4e951603aa5eb41f2ac9ae7df9d83acc77055": [[0, 169700], "| RM-7 [DLC, P2] | Entrées du menu titre | *Alien: Blackout* (`dlc/alien-blackout/`) est publié mais n'a aucune entrée ; « EXTENSIONS » ne contient qu'AVP, les autres DLC ont chacun un bouton. | À regrouper par le lot DLC prévu. |\n", [170071, 172473], "- **Q-R5 [PRÉSENTATION].** Écran titre : à 1280 × 720 le bouton « SYSTÈME » sort de l'écran et la ligne « EN ORBITE » chevauche le menu ; au téléphone, les trois lignes du pied se superposent. **A.** Compacter le menu et masquer le pied quand le menu est ouvert. **B.** Deux colonnes de boutons sur grand écran.\n", [172858, 188300], "- **CIN-A-1 [PRÉSENTATION].** Grue n'a pas de portrait : sa réplique radio dans `cin-a-anneau` (*La nuit de l'anneau*) affiche ses initiales. Produire un portrait, ou garder les initiales ?\n- **RM-5-b [DLC].** Les lignes de version des pages DLC n'ont pas été touchées : ces pages sont épinglées par empreinte et relèvent du lot DLC prévu ; à traiter avec lui, en séparant mentions légales et notes de production.\n- **RM-5-c [PRÉSENTATION].** Le cartouche de mission affiche toujours « ESCOUADE IA » au-dessus des coéquipiers ; le garder (terme de jeu) ou le remplacer (« ESCOUADE ») ?\n", [189243, 189477], "- **Q-IF-4-b [NIVEAUX].** L'extérieur est un décor : le niveau garde les passerelles et échelles du gabarit de colonie. Faut-il un tracé propre au plein air (sol continu, clôture franchissable) ?\n"]
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "a5b46ef79b1918167dd963db6ed6263ce974cb5a63841136c317feff8979f488": [[0, 704824]]
+  },
+  "index.html": {
+    "ab73f66e7d4cea98996225a713d914cd422b692234fe597f583b23c4790e9b02": [[0, 4626], "        <button id=\"title-dlc\" type=\"button\">EXTENSIONS</button>\n", [5308, 5393], "        <button id=\"title-forge\" type=\"button\" data-i18n=\"title.forge\">FRONTIER FORGE</button>\n        <a id=\"title-expeditions\" href=\"/dlc/\" aria-label=\"Expéditions : La Mer des Chagrins\">EXPÉDITIONS · DLC</a>\n", [5393, 5618], "        <button id=\"title-hors-des-ombres\" type=\"button\">HORS DES OMBRES · DLC</button>\n        <button id=\"title-options\" type=\"button\" data-i18n=\"title.options\">SYSTÈME</button>\n", [5995, 46030]]
+  },
+  "package.json": {
+    "c648a53afe17b2fce9479e1cfb57921dc4258f883db6e736363d9c54965effc9": [[0, 9217], [9320, 25433], "    \"check:mer-des-chagrins-import\": \"node scripts/mer-des-chagrins-admission-20261125.mjs\",\n", [25524, 30954]]
+  },
+  "scripts/build-dev-tools-v188.mjs": {
+    "a0fa67d0af59d4453a2a0be09235cb705e3c804f07457775779acfeac54ff916": [[0, 1388], [1468, 7042], "      if ((await readdir(join(output, 'dlc'))).length) await verifyMerDesChagrinsBuilt20261125(output);\n", [7181, 7975]]
+  },
+  "scripts/build.mjs": {
+    "b514f8b3513e2d0b1af4ead005892c23e5cad1753850c9be3cf0e5b88344bbc9": [[0, 2677], [2861, 6077], "await copyMerDesChagrinsRuntime20261125(root, output);\n", [6331, 10345]]
+  },
+  "scripts/dev.mjs": {
+    "00c1bec7c93af131a03c93c5ddc8cd217b5315ced0974f021c9c767e34035568": [[0, 332], [436, 1019], [1244, 2859], "    && !RIVER_OF_PAIN_RUNTIME.includes(relative) && !ALIENS1986_RUNTIME_FILES.includes(relative)) return null;\n", [3014, 5870]]
+  },
+  "scripts/qa-title-compositions-v163.py": {
+    "1b83ecadf3f79ad6d549acdcb0d4af4a28e4eda412a20ee5831fd48779ed6675": [[0, 19005], "                    # Real arrow keys exercise both DLC entries and the deferred\n", [19083, 19162], [19321, 19465], "                    expected_focus = ['title-continue', 'title-new', 'title-dlc', 'title-river-of-pain', 'title-forge',\n                                      'title-aliens1986', 'title-alien-earth', 'title-covenant', 'title-options']\n", [19579, 20081], [21507, 22502], "                                           'before': before, 'after': after, 'focusOrder': focus_order,\n", [22640, 25106]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "6730139613b16fdbd5be1d3911cee97b171bc734ac28d0787fd2f36cf52e2c32": [[0, 234], "import { publicAlienBlackoutPathAdmission20261125, verifyAlienBlackoutRecovery20261125 } from './public-alien-blackout-admissions-20261125.mjs';\n", [459, 43543], [43764, 82683], "  // Alien: Blackout v0.7 recovery: exact source-only records, never in a build.\n  const blackoutAdmission = publicAlienBlackoutPathAdmission20261125(path, { directory, built });\n", [83012, 100721], "  await verifyMerDesChagrinsImport20261125(root, { built });\n", [100813, 101323], "  await verifyAlienBlackoutRecovery20261125(root, { built });\n", [101385, 104455]]
+  },
+  "src/app.js": {
+    "39f5c1cc44fa21cc3e7598b477318bdf6139e266ad0b89a9e23199090396c044": [[0, 19648], [19696, 69498], "  onDlc: () => { void openDlcExtensions(); },\n", [70019, 70329], "      titleScreen.scheduleFocus(titleScreen.aliens1986Button, 'menu');\n", [70411, 70918], "      titleScreen.scheduleFocus(titleScreen.riverOfPainButton, 'menu');\n", [71001, 102724], "let dlcGallery = null;\nlet dlcGalleryLoading = false;\n", [102724, 103479], "async function openDlcExtensions() {\n  if (dlcGalleryLoading || titleScreen.root.hidden || titleScreen.state !== 'menu') return;\n  dlcGalleryLoading = true;\n", [103784, 103792], "    const { DlcMenu } = await import('./dlc-menu.js');\n    // A late module response must not interrupt a campaign or another menu.\n    if (titleScreen.root.hidden || titleScreen.state !== 'menu') return;\n    if (!dlcGallery) dlcGallery = new DlcMenu({\n      onClose: () => {\n        showTitleScreen(); titleScreen.openMenu();\n        titleScreen.scheduleFocus(titleScreen.dlcButton, 'menu');\n      },\n      onLaunch: launchDlcExpedition\n    });\n    titleScreen.hide();\n    byId('app').hidden = true;\n    dlcGallery.open({ language: currentLanguageV185() });\n  } catch (error) {\n    showTitleScreen(); titleScreen.openMenu();\n", [103853, 103925], "      ? 'Expansions could not be opened. Please try again.'\n      : 'Les extensions ne peuvent pas être ouvertes. Réessayez.';\n    titleScreen.scheduleFocus(titleScreen.dlcButton, 'menu');\n  } finally { dlcGalleryLoading = false; }\n", [104121, 431646]]
+  },
+  "src/game-v52-runtime.js": {
+    "e609f9ebe6f63a526ad3706d359bb7478578470414e75b7c5aae5b35341f9558": [[0, 119938], "      ctx.fillStyle = '#9be0ae'; ctx.font = 'bold 11px monospace'; ctx.fillText('ESCOUADE IA', x + 10, y + 15);\n", [120119, 129993]]
+  },
+  "src/story-cinematics-v188.js": {
+    "67bbe9e76e7f7e44c5a82e634b4a9c9c9fd59f37b1ff1ab6c7eea49cfdbb0c31": [[0, 50733], "  return !line?.crewId && getColonyPortraitV188(line?.speaker) ? 'colony-portrait' : 'initials';\n", [51024, 51782], "  // Wren, Ferro, Sarrazin (Q78): keep a readable bust when the art is unavailable.\n", [51882, 79488]]
+  },
+  "src/title-screen-v61.js": {
+    "0431e7775f22d63dc5d54232533d69d6429af0b8d59c6b57084b6ccf8ee16f09": [[0, 460], [4704, 4905], "  constructor({ root, app, scene = null, getSave, getRecoveryStatus = () => null, onUnlock, onContinue, onNewTimeline, onForge, onOptions, onDlc, onAliens1986, onCovenant, onRiverOfPain, onAlienEarth, onHorsDesOmbres }) {\n", [5156, 5757], [5937, 7131], [7902, 9257], "      [this.horsDesOmbresButton, 'openHorsDesOmbres']]) {\n", [9392, 10076], [10300, 11258], [11537, 12299], "    if (this.root.hidden || this.state !== 'menu') return;\n", [12354, 13062], [13112, 13754], [13785, 15356], [15406, 16006], [16056, 16862], "    if (this.root.hidden || this.state !== 'menu' || !this.onDlc) return;\n", [17007, 17142], [18597, 18621], "    if (this.root.hidden || this.state !== 'menu') return;\n", [18676, 19134], "    if (this.root.hidden || this.state !== 'menu') return;\n", [19189, 19397], "    if (this.root.hidden || this.state !== 'menu' || typeof this.onAliens1986 !== 'function') return false;\n", [19501, 19869], "    if (this.root.hidden || this.state !== 'menu' || typeof this.onRiverOfPain !== 'function') return false;\n", [19974, 20240], "    if (this.root.hidden || this.state !== 'menu' || typeof this.onAlienEarth !== 'function') return false;\n", [20344, 22678], "    if (this.state !== 'menu') {\n", [22707, 23144], [23207, 24549], "        if (edge('back') && this.state === 'menu') { this.goBack(); consumed = true; }\n        else if (edge('up') && this.state === 'menu') { this.moveFocus(-1); consumed = true; }\n        else if (edge('down') && this.state === 'menu') { this.moveFocus(1); consumed = true; }\n", [24812, 26191], "      dlcAvailable: Boolean(this.dlcButton && this.onDlc),\n", [26424, 26837]]
+  },
+  "title-screen-v61.css": {
+    "24cb002dec509c818c2b32abddf4bcbdf987f4c126856a7207b4e744240c2c61": [[0, 5961]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY REVIEW_DECISIONS_C_SUCCESSORS_20261206

@@ -1001,8 +1001,22 @@ Détail : bible §56.28 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_
 | Conduit de C1 | Aucun Rampant ambiant (section de profondeur) | **Partiel** : conduit hors section, entrée et sortie | Art du conduit |
 | Kappa | Vagues par l'ouest de la balise 1 | **Partiel** : par l'échelle de l'approche repérée | — |
 | Berceaux, cocons, enregistreur (Q-IF-3) | Absents ; pièce donnée en fin de mission | **Partiel** : trois objets examinables, pièce tenue à l'examen | Art des trois objets |
-| Route du dépôt (Q-IF-4) | Gabarit intérieur | **Partiel** : décor extérieur sous la pluie | Art ; tracé propre au plein air (Q-IF-4-b) |
+| Route du dépôt (Q-IF-4) | Gabarit intérieur | **Partiel** : décor extérieur sous la pluie | Art ; ~~tracé propre au plein air (Q-IF-4-b)~~ fait le 2026-12-06 (revue C) |
 | Écrans du joueur (RM-5, RM-6, IF-12, anglais) | Notes de production, étiquettes de variantes, version, anglais | **Fait** pour les écrans listés | Pages DLC (lot DLC) ; « ESCOUADE IA » (question) |
 | Armes Yautja (RM-4) | En vente | **Fait** : hors vente, possédées gardées | — |
 | Manivelle de S1 (IF-14) | Masquée par l'abri et le fusil | **Fait** | — |
 Vérifications : `scripts/verify-review-decisions-b-20261205-v188.mjs` (13 tests) et suites mises à jour (`verify-added-cinematics-v188`, `verify-story-cinematics-v188`, `verify-owner-decisions-20261129b-v188`, `verify-bugfix-decisions-v188`, `verify-bugfix-insertion-v188`, `verify-bugfix-i18n-ui-v188`, `verify-story-quai-nord-v188`, `verify-bugfix-owner-20261129-v188`, `verify-audit-v143`) ; QA Chromium : `scripts/qa-added-cinematics-v188.mjs` (`cin-a-sas`, `cin-50`) et parcours déclarés dans le rapport du lot. Reçus d'audit des documents épinglés modifiés : non régénérés (consigne du lot).
+
+## Décisions du propriétaire du 2026-12-06, revue C : écran titre, extensions, pages DLC, route du dépôt, Grue
+Détail : bible §56.29 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « revue C »). Valeurs **[PROPOSÉ]**. Aucune image générée : ce qui est ajouté est dessiné en primitives Canvas derrière des emplacements nommés, **placeholder, pas de l'art terminé**.
+| Sujet | Avant | Après | Reste |
+| --- | --- | --- | --- |
+| Menu des extensions | Un bouton par DLC sur l'écran titre, « EXTENSIONS » limité à la galerie AVP/Isolation | **Fait** : une entrée « EXTENSIONS », sous-menu de 9 DLC + RETOUR, clavier, manette, retour au titre | — |
+| *Alien: Blackout* (RM-7) | Publié en source seulement, sans entrée | **Fait** : entrée du sous-menu, cadre `expedition.html`, 2 fichiers admis au build | Expédition en français seulement (RM-7-b) |
+| Écran titre (Q-R5) | « SYSTÈME » hors écran à 1280 × 720, pied superposé au téléphone | **Fait** : menu compact, pied masqué menu ouvert | — |
+| Cartouche « ESCOUADE IA » (RM-5-c) | « ESCOUADE IA » | **Fait** : « ESCOUADE » / « SQUAD » | — |
+| Page des expéditions (RM-5-b) | Version, « Adaptation non officielle… Version de travail », « VOIR LES SPRITES » | **Fait** : voix de l'univers, FR/EN, mention réelle en crédits | Écrans internes des DLC épinglés (RM-5-b-2) |
+| Route du dépôt (Q-IF-4-b) | Passerelles, échelles et portes du gabarit de colonie | **Partiel** : chaussée continue, 5 épaves-abris, pylônes, flaques, clôture coupée, grille chaude, caniveau, borne, portail du dépôt ; passage, arrivée, aller-retour et reprise vérifiés | Art des emplacements `route-depot-*` ; fossé jouable (Q-IF-4-c) |
+| Portrait de Grue (CIN-A-1) | Initiales | **Partiel** : buste de substitution dessiné | Portrait final |
+Vérifications : `scripts/verify-review-decisions-c-20261206-v188.mjs` et suites mises à jour (`verify-dlc-menu`, `verify-alien-blackout-admissions-20261125`, `verify-placeholder-portraits-v188`, `verify-mer-des-chagrins-admission-20261125`) ; QA Chromium sur le build servi en statique, 1280 × 720 et 390 × 844, FR et EN (rapport du lot).
+Intégration (2026-12-06) : les deux modules d'admission publiés sur `main` gardent leurs octets ; la nouvelle page des expéditions est admise par le successeur additif `scripts/mer-des-chagrins-catalog-20261206.mjs` (reçu `dlc/index.html` c45eb662… → bf934688…, passé en `catalog` par `build`, `check` et les outils de développement), *Blackout* par `scripts/public-alien-blackout-admissions-20261206.mjs` (cadre `expedition.html` + page jouable). Le serveur de développement (`scripts/dev.mjs`) sert ces deux fichiers ; `scripts/qa-title-compositions-v163.py` suit l'ordre du menu compact et du sous-menu (Blackout avant RETOUR). Reçus d'audit : maillon de queue `REVIEW_DECISIONS_C_SUCCESSORS_20261206`.

@@ -1,6 +1,7 @@
 import { publicEarthDlcPathAdmissionV12, earthRecoveryFileV11, verifyEarthDlcV12 } from './public-alien-earth-dlc-admissions.mjs';
 import { riverOfPainPathAdmission, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
-import { publicAlienBlackoutPathAdmission20261125, verifyAlienBlackoutRecovery20261125 } from './public-alien-blackout-admissions-20261125.mjs';
+import { publicAlienBlackoutPathAdmission20261206, verifyAlienBlackoutRecovery20261206 } from './public-alien-blackout-admissions-20261206.mjs';
+import { MER_CATALOG_20261206 } from './mer-des-chagrins-catalog-20261206.mjs';
 import { publicChatgptArchivePathAdmission20261202, verifyChatgptArchive20261202 } from './public-chatgpt-archive-admissions-20261202.mjs';
 import { publicCovenantPathAdmissionV011 } from './public-covenant-admissions-v011.mjs';
 import { verifyCovenantBundleV011, verifyCovenantAssetsV011, covenantSourceMetadataPathV011,
@@ -761,6 +762,9 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-coherence-prologue-review-v188.mjs',
   // Owner decisions of 2026-12-05, review B (levels, cinematics, player screens): regression suite, source-only exact path.
   'scripts/verify-review-decisions-b-20261205-v188.mjs',
+  'scripts/verify-review-decisions-c-20261206-v188.mjs',
+  // Review C (2026-12-06): additive successor of the published Mer catalogue pin (dlc/index.html), source-only.
+  'scripts/mer-des-chagrins-catalog-20261206.mjs',
   'scripts/qa-voyage-decisions-v188.mjs',
   'specs/015-voyage-interstellaire',
   'specs/015-voyage-interstellaire/spec.md',
@@ -1467,8 +1471,9 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (earthAdmission !== null) return earthAdmission;
   const riverAdmission = riverOfPainPathAdmission(path, { directory, built });
   if (riverAdmission !== null) return riverAdmission;
-  // Alien: Blackout v0.7 recovery: exact source-only records, never in a build.
-  const blackoutAdmission = publicAlienBlackoutPathAdmission20261125(path, { directory, built });
+  // Alien: Blackout v0.7 recovery: exact source-only records; since 2026-12-06 (RM-7) a build ships exactly the
+  // playable page and its return frame (additive successor module, the 2026-11-25 module keeps its published bytes).
+  const blackoutAdmission = publicAlienBlackoutPathAdmission20261206(path, { directory, built });
   if (blackoutAdmission !== null) return blackoutAdmission;
   const chatgptArchiveAdmission = publicChatgptArchivePathAdmission20261202(path, { directory, built });
   if (chatgptArchiveAdmission !== null) return chatgptArchiveAdmission;
@@ -1712,7 +1717,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   // Scan admitted paths and private text first, including partial adversarial
   // fixtures. A complete source validation still requires the exact archives.
   await verifyProjectRecoveryArchive20261116(root, { built });
-  await verifyMerDesChagrinsImport20261125(root, { built });
+  await verifyMerDesChagrinsImport20261125(root, { built, catalog: MER_CATALOG_20261206 });
   await verifyMerRecoveryArchive20261126(root, { built });
   await verifyMerVisual20261126(root, { built });
   await verifyAliens1986DlcAdmissions(root, { built });
@@ -1723,7 +1728,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyAvpAdmission(root, { built });
   if (built) await verifyRiverOfPainRuntime(root);
   await verifyEarthDlcV12(root, { built });
-  await verifyAlienBlackoutRecovery20261125(root, { built });
+  await verifyAlienBlackoutRecovery20261206(root, { built });
   await verifyChatgptArchive20261202(root, { built });
   await verifyHorsDesOmbresV010(root, { built });
   const { USER_REFERENCE_LIBRARY_V100 } = await import(pathToFileURL(join(resolve(root), 'src/user-reference-library-v100.js')).href);
