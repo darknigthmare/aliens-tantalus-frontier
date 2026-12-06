@@ -43,3 +43,13 @@ export function resolveSafeBuildOutput(projectRoot, requestedOutput = 'dist') {
   assertRealDirectoryChain(output);
   return output;
 }
+
+/** Owner decision 2026-12-06 (XT-250-a): the standalone Xeno Trials package has one fixed output. */
+export function resolveSafeTrialsBuildOutput(projectRoot) {
+  const root = resolve(projectRoot);
+  if (root === parse(root).root) throw new Error('Unsafe Xeno Trials build root.');
+  const output = resolve(root, 'dist-xeno-trials');
+  assertRealDirectoryChain(root);
+  assertRealDirectoryChain(output);
+  return output;
+}

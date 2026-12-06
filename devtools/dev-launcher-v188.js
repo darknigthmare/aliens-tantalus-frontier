@@ -10,8 +10,17 @@ const TOGGLES = [['godMode', 'Mode dieu'], ['infiniteAmmo', 'Munitions infinies'
 const catalog = buildDevCatalogV188();
 const $ = selector => document.querySelector(selector);
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-let prefs = { language: 'fr', difficulty: 'standard', category: '', query: '', toggles: {} };
+// Owner decision 2026-12-06: the launcher starts in the game's saved language (one key, read only; the isolated
+// page never reads the real storage). A language chosen here, or inside a session of this tab, then takes over.
+const readGameLanguageV188 = () => { try { return globalThis.localStorage?.getItem('atf-language-v185') === 'en' ? 'en' : 'fr'; } catch { return 'fr'; } };
+let prefs = { language: readGameLanguageV188(), difficulty: 'standard', category: '', query: '', toggles: {} };
 try { prefs = { ...prefs, ...JSON.parse(sessionStorage.getItem('atf-dev-launcher-prefs-v188') || '{}') }; } catch { /* defaults */ }
+try {
+  const running = JSON.parse(sessionStorage.getItem(DEV_SESSION_KEY_V188) || 'null')?.storage?.['atf-language-v185'];
+  if (running === 'en' || running === 'fr') prefs.language = running;
+} catch { /* no session in this tab */ }
+if (prefs.language !== 'en') prefs.language = 'fr';
+document.documentElement.lang = prefs.language;
 const savePrefs = () => { try { sessionStorage.setItem('atf-dev-launcher-prefs-v188', JSON.stringify(prefs)); } catch { /* ignore */ } };
 
 for (const category of DEV_CATEGORIES_V188) $('[data-dev-category]').insertAdjacentHTML('beforeend',
@@ -51,7 +60,7 @@ function launch(id) {
 }
 $('[data-dev-search]').addEventListener('input', event => { prefs.query = event.target.value; savePrefs(); render(); });
 $('[data-dev-category]').addEventListener('change', event => { prefs.category = event.target.value; savePrefs(); render(); });
-$('[data-dev-language]').addEventListener('change', event => { prefs.language = event.target.value; savePrefs(); render(); });
+$('[data-dev-language]').addEventListener('change', event => { prefs.language = event.target.value === 'en' ? 'en' : 'fr'; document.documentElement.lang = prefs.language; savePrefs(); render(); });
 $('[data-dev-difficulty]').addEventListener('change', event => { prefs.difficulty = event.target.value; savePrefs(); });
 $('[data-dev-toggles]').addEventListener('change', event => {
   if (event.target.matches('[data-dev-toggle]')) prefs.toggles[event.target.dataset.devToggle] = event.target.checked;

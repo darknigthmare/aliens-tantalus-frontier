@@ -13,7 +13,8 @@ import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v
 import { currentLanguageV185 } from './i18n-v185.js';
 import { addedDepotExitV188, addedOutcomeRadioV188 } from './added-mission-outcomes-v188.js';
 import { isRouteDepotExteriorV188, drawRouteDepotBackdropV188, drawRouteDepotGroundV188, drawRouteDepotRainV188, routeDepotRoadLayoutV188,
-  drawRouteDepotSetPiecesV188, drawRouteDepotRoadV188, drawRouteDepotPropV188 } from './route-depot-exterior-v188.js';
+  drawRouteDepotSetPiecesV188, drawRouteDepotRoadV188, drawRouteDepotPropV188, inRouteDepotDitchV188, drawRouteDepotDitchV188 } from './route-depot-exterior-v188.js';
+import { findPlayerCoverV124 } from './player-control-v124.js';
 import { DEPOT_EXHIBITS_V188, DEPOT_EXHIBIT_REACH_V188, DEPOT_REVEAL_LINE_V188, placeDepotExhibitsV188, drawDepotExhibitV188, normalizeDepotRevealV188 } from './act4-depot-exhibits-v188.js';
 import { ADDED_MISSION_RULES_V188 as R, addedMissionSpecV188, isAddedMissionV188, addedMissionResultRecordV188, addedGravityAtV188, stepDetectionV188 } from './added-missions-v188.js';
 
@@ -397,7 +398,17 @@ export function withAddedMissionsV188(Base) {
         pr.values[open.key] = 'skipped'; m.runtime.holding = null; this.onEvent?.({ type: 'added-mission-step-v188', mission: m.id, step: open.key, value: 'skipped' });
         if (!this.addedOpenStepV188()) this.advanceAddedPhaseV188();
       }
-      if (open?.kind === 'choice' && this.player?.alive && centre(this.player) >= p.at(open.beyond) && !m.runtime.patrol) {
+      // Q-IF-4-c: walking the trench below the road is the silent way; the patrol is drawn only by a body on the road.
+      const ditch = this.routeDepotRoadV188?.ditch, inDitch = Boolean(ditch && this.player?.alive && inRouteDepotDitchV188(ditch, this.player));
+      if (inDitch && !m.runtime.ditchEntered) { m.runtime.ditchEntered = true; this.addedMessageV188(tx({ fr: 'Dans le fossé : la route ne vous voit plus.', en: 'In the ditch: the road can no longer see you.' }), 4); }
+      if (open?.kind === 'choice' && open.values?.hold && ditch) {
+        if (inDitch && centre(this.player) >= ditch.exitX - 50) m.runtime.ditchExitReached = true;
+        else if (inDitch && centre(this.player) < ditch.exitX - 120) m.runtime.ditchExitReached = false;
+        if (m.runtime.ditchExitReached && !inDitch && !this.player.climbing && Math.abs(feet(this.player) - p.floorY) < 3 && Math.abs(centre(this.player) - ditch.exitX) < 90) {
+          m.runtime.ditchExitReached = false; this.addedCompleteStepV188(open, open.values.hold);
+        }
+      }
+      if (open?.kind === 'choice' && this.player?.alive && !inDitch && !this.player.climbing && centre(this.player) >= p.at(open.beyond) && !m.runtime.patrol) {
         m.runtime.patrol = true; this.addedMessageV188(tx({ fr: 'Patrouille de drones : la nettoyer, dans le bruit.', en: 'Drone patrol: clear it, in the noise.' }), 5);
         for (let i = 0; i < open.patrol; i++) this.spawnAddedEnemyV188({ near: p.at(open.beyond) + 700 + i * 90, tag: 'patrol' });
       }
@@ -536,6 +547,7 @@ export function withAddedMissionsV188(Base) {
     addedCandidatesV188(actor) {
       const m = this.addedMissionV188;
       if (!m || !actor?.alive || actor.downed || this.mission?.state !== 'active') return [];
+      if (this.routeDepotRoadV188?.ditch && inRouteDepotDitchV188(this.routeDepotRoadV188.ditch, actor)) return []; // Q-IF-4-c: nothing to use from the trench
       const ph = this.addedPhaseV188(), p = m.places, list = [];
       const steps = (ph?.steps || []).filter(entry => !m.progress.done.includes(entry.key) && !m.progress.values[entry.key] && ['inspect', 'hold', 'observe', 'choice'].includes(entry.kind));
       const open = this.addedOpenStepV188();
@@ -676,6 +688,49 @@ export function withAddedMissionsV188(Base) {
       if (road) drawRouteDepotSetPiecesV188(ctx, road, options);
       for (const floor of (this.platforms || []).filter(platform => platform.floor)) drawRouteDepotGroundV188(ctx, floor, options);
       if (road) drawRouteDepotRoadV188(ctx, road, options);
+      if (road?.ditch) drawRouteDepotDitchV188(ctx, road.ditch, options);
+    }
+    // —— Q-IF-4-c (owner decision 2026-12-06): the playable trench below the road (route-depot-ditch) ——
+    // The trench is the road's own terrain, held apart from the template lists (platforms, ladders, covers stay those of
+    // the road): only player bodies use its rungs, its floor, its banks and its shelters; enemies stay on the road.
+    routeDitchBodyV188(entity) {
+      return Boolean(this.routeDepotRoadV188?.ditch && entity && (entity === this.player || (this.coopEnabled && entity === this.coop)));
+    }
+    nearestLadder(entity, direction = 0) {
+      const found = super.nearestLadder(entity, direction), ditch = this.routeDepotRoadV188?.ditch;
+      if (found || !this.routeDitchBodyV188(entity)) return found;
+      const c = centre(entity), f = feet(entity);
+      return ditch.ladders.filter(ladder => Math.abs(c - ladder.x) < 46 && f >= ladder.top - 2 && f <= ladder.bottom + 2
+        && (direction >= 0 || f > ladder.top + .01) && (direction <= 0 || f < ladder.bottom - .01))
+        .sort((a, b) => Number(b.id === entity.ladderId) - Number(a.id === entity.ladderId) || Math.abs(c - a.x) - Math.abs(c - b.x))[0];
+    }
+    resolveVertical(entity, previousBottom) {
+      const result = super.resolveVertical(entity, previousBottom), ditch = this.routeDepotRoadV188?.ditch;
+      if (!this.routeDitchBodyV188(entity) || entity.grounded) return result;
+      const floor = ditch.floor, c = centre(entity);
+      if (c > floor.x && c < floor.x + floor.w && entity.vy >= 0 && previousBottom <= floor.y + 12 && feet(entity) >= floor.y) {
+        entity.y = floor.y - entity.h; entity.vy = 0; entity.grounded = true;
+      }
+      return result;
+    }
+    resolveHorizontal(entity, previousX) {
+      const result = super.resolveHorizontal(entity, previousX), ditch = this.routeDepotRoadV188?.ditch;
+      if (!this.routeDitchBodyV188(entity) || entity.climbing || feet(entity) <= ditch.floorY + 6) return result;
+      // The banks close the trench: in at one mouth, out at the other.
+      const min = ditch.x, max = ditch.x + ditch.w - entity.w;
+      if (entity.x < min || entity.x > max) { entity.x = Math.max(min, Math.min(max, entity.x)); entity.vx = 0; }
+      return result;
+    }
+    findCover(entity) {
+      const found = super.findCover(entity), ditch = this.routeDepotRoadV188?.ditch;
+      if (found || !this.routeDitchBodyV188(entity) || !inRouteDepotDitchV188(ditch, entity)) return found;
+      return findPlayerCoverV124(entity, ditch.shelters);
+    }
+    enemyTargetPerceivedV130(enemy, actor) {
+      const ditch = this.routeDepotRoadV188?.ditch;
+      // Out of sight from the road: a body in the trench is not perceived by an enemy that is not in it with them.
+      if (ditch && this.routeDitchBodyV188(actor) && inRouteDepotDitchV188(ditch, actor) && !inRouteDepotDitchV188(ditch, enemy)) return false;
+      return super.enemyTargetPerceivedV130 ? super.enemyTargetPerceivedV130(enemy, actor) : true;
     }
     // Q-IF-4-b: the zone line names the road, not the colony template's interior zones (as the Act V road does).
     missionLocalZoneV121() {

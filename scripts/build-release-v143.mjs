@@ -39,10 +39,14 @@ export function resolveSourceCommitV143(root, env = process.env, readGit = (cwd)
 
 /** Keep the metadata, title and visible runtime badge on the same build.
  * Also used by the native dev server; no DOM mutation or global replacement. */
-export function stampReleaseHtmlV143(html, { version, buildId = version } = {}) {
+function validateReleaseIdentityV143(html, version, buildId) {
   if (typeof html !== 'string' || !/^\d+\.\d+\.\d+$/.test(version || '')
     || typeof buildId !== 'string' || buildId.length > 100 || !/^[a-zA-Z0-9.+_-]+$/.test(buildId)
     || buildId !== version && !buildId.startsWith(version + '+')) throw new Error('Invalid visible release identity.');
+}
+
+export function stampReleaseHtmlV143(html, { version, buildId = version } = {}) {
+  validateReleaseIdentityV143(html, version, buildId);
   const replaceOne = (pattern, replacement) => {
     if ([...html.matchAll(new RegExp(pattern.source, 'g'))].length !== 1) throw new Error('Release HTML anchor is missing or duplicated.');
     html = html.replace(pattern, replacement);
@@ -53,6 +57,15 @@ export function stampReleaseHtmlV143(html, { version, buildId = version } = {}) 
   replaceOne(/<b(?: id="runtime-version-v143")?(?: title="[^"]*")?>v[0-9.]+<\/b>RUNTIME/,
     () => `<b id="runtime-version-v143" title="${buildId}">v${version}</b>RUNTIME`);
   return html;
+}
+
+/** Owner decision 2026-12-06 (XT-250-a): the standalone Xeno Trials page carries the same build identity
+ * in its release meta only (it has no title badge). Used by the build, the dev server and the Trials package. */
+export function stampXenoTrialsHtmlV207(html, { version, buildId = version } = {}) {
+  validateReleaseIdentityV143(html, version, buildId);
+  const anchor = /(<meta name="atf-release" content=")[^"]*(">)/g;
+  if ([...html.matchAll(anchor)].length !== 1) throw new Error('Trials release HTML anchor is missing or duplicated.');
+  return html.replace(anchor, (_, start, end) => start + buildId + end);
 }
 
 export async function stampReleaseV143(root, output, { env = process.env } = {}) {
@@ -72,6 +85,8 @@ export async function stampReleaseV143(root, output, { env = process.env } = {})
   await writeFile(join(output, 'sw.js'), worker.replace(/^const CACHE = 'atf-v143-[a-z0-9-]+';$/m, `const CACHE = '${cacheName}';`));
   const html = await readFile(join(output, 'index.html'), 'utf8');
   await writeFile(join(output, 'index.html'), stampReleaseHtmlV143(html, release));
+  const trialsHtml = await readFile(join(output, 'xeno-trials.html'), 'utf8');
+  await writeFile(join(output, 'xeno-trials.html'), stampXenoTrialsHtmlV207(trialsHtml, release));
   // Spec 012: the hidden developer tools are fingerprinted by file name only; their directory
   // name is written in no published file (this manifest is itself published).
   const { files: manifest, devTools } = splitDevToolsManifestV188(await fileManifestV143(output), await findBuiltDevToolsPathV188(output));

@@ -763,3 +763,44 @@ recovery.push([XENO_TRIALS_V250_PORT_SUCCESSORS_20261206, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY XENO_TRIALS_V250_PORT_SUCCESSORS_20261206
+// BEGIN POST-PASSE-12 RECOVERY REVIEW_DECISIONS_D_SUCCESSORS_20261206
+import { REVIEW_DECISIONS_D_SUCCESSORS_20261206 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([REVIEW_DECISIONS_D_SUCCESSORS_20261206, {
+  ".vercelignore": {
+    "61fb49ba0ba05b9cec501ba77341a057c2c15e5b26f3f47401b1e9ed1a388a4d": [[0, 18], [35, 6883]]
+  },
+  "docs/development/AUDIT_CONTENU_V188.md": {
+    "0cdb7648e5e2872a8e6ffb142f015b3c55ce5b405f2ceaa23edde0b5f39bd309": [[0, 180800]]
+  },
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "6370fc9f63ecd5f4c8b340850ac324b15969114b04e9c397345ee6dd0daf42e3": [[0, 193937], "- **RM-5-b-2 [DLC].** Les écrans internes des expéditions gardent leurs lignes de production : *La Mer des Chagrins* (« Adaptation non officielle… Version de travail 0.10.0 », « Édition visuelle 0.10.5 », galerie « fidélité 1:1 non certifiée »), *Aliens 1986* (« V114 · BRANCHE AUTONOME »), *Isolation* (« PROTOTYPE 0.8.0 », notice « Adaptation… non officielle »), *Fleuve de la douleur* (« VERSION JOUABLE 0.9 · PROJET DE FAN NON OFFICIEL · DÉCORS PROVISOIRES »), *Covenant* (« Campagne de fan non officielle · version 0.14.0 »), *Alien: Earth* (« Version 12.0.0 »), *AVP* (manifeste épinglé), *Blackout* (notices internes). Chaque fichier est épinglé par son manifeste **et** par des rapports et journaux de génération historiques (reçus) qu'il ne faut pas régénérer. Accepter une révision de ces reçus par DLC, ou laisser ces lignes tant que chaque DLC n'a pas sa propre passe ?\n- **RM-7-b [DLC].** *Alien: Blackout* est présenté en français seulement à l'intérieur de l'expédition (le cadre et le menu sont FR/EN). Traduire l'expédition, ou l'annoncer « en français » dans sa ligne du menu ?\n- **RM-7-c [DLC].** *Hors des ombres* : son écran titre n'offre aucun retour direct au Tantalus ; il faut entrer dans le Marion, ouvrir la pause (II ou Échap) puis « Retour au Tantalus » (ou utiliser le retour du navigateur). L'expédition est épinglée par son manifeste : ajouter ce lien sur son titre avec une révision du manifeste ?\n- **Q-IF-4-c [NIVEAUX].** La route est droite et plate : le fossé de drainage reste un passage maintenu (E) qui téléporte à sa sortie, sans tranchée jouable. Faut-il un fossé en contrebas parcourable, avec ses propres abris ?\n", [196074, 196414], "- **XT-250-a [DISTRIBUTION].** L'édition autonome (`xeno-trials.html`, build `dist-xeno-trials`, worker hors ligne, workflow CI) n'est pas portée. La publier à part, l'intégrer au build principal, ou y renoncer ?\n", [196769, 197349]]
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "58d01df0d0e21d771da5879477a88d3fc6517f3395ad2f3812c7f23bac24fab1": [[0, 93716], "3. Contourner une patrouille de drones par un fossé de drainage, ou la nettoyer (bruit).\n", [93874, 708999]]
+  },
+  "package.json": {
+    "576673c64a4c808ccb5ceee296589e9989e1279a1bb82077c7b472470dc72751": [[0, 264], [423, 9479], [9582, 30986], "    \"test:trials:v207\": \"node --test scripts/verify-xeno-trials-moveset-v207.mjs scripts/verify-xeno-trials-practice-v207.mjs scripts/verify-xeno-trials-finishers-v207.mjs\",\n", [31202, 34831], "    \"test:trials:v223\": \"node --test scripts/verify-xeno-trials-ai-v213.mjs scripts/verify-xeno-trials-finishers-v223.mjs scripts/verify-xeno-trials-grounding-v223.mjs scripts/verify-xeno-trials-horde-minigames-v213.mjs scripts/verify-xeno-trials-poses-v209.mjs scripts/verify-xeno-trials-practice-v223.mjs\",\n", [35184, 44566]]
+  },
+  "scripts/build-release-v143.mjs": {
+    "543c94f49e114898172704ba6ef34958fab6db193093980932f4ebbbdedaafa1": [[0, 2310], "export function stampReleaseHtmlV143(html, { version, buildId = version } = {}) {\n", [2373, 2664], [2804, 3480], [4103, 5609], [5787, 8293]]
+  },
+  "scripts/build.mjs": {
+    "3ed5a3d06a19f58e97c721104415b9f5ea8af367201419fc98f2478d82920263": [[0, 2757], [2854, 6428], [6611, 7463], [7775, 10937]]
+  },
+  "scripts/dev.mjs": {
+    "8ee0bd60213fb32466ea77a3ffb9dbedd6a36b1ca1be646fb54ac9c8dd01b91a": [[0, 436], [565, 981], "import { stampReleaseHtmlV143 } from './build-release-v143.mjs';\n", [1071, 1398], [1608, 2768], [2958, 3038], [3276, 5293], [5409, 6778]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "b2247a6f1b6e6ec632532c17c3290a7a538478a98007a6b2098d4fe86ff80f64": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250');\n", [20225, 48598]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "b0b56b4ecd22f51db1dbd7e946133458ef84991dd28440a2d9c45a88032b0ba3": [[0, 234], [360, 9107], "  'xeno-trials-v96.css', 'xeno-trials-fullscreen-v119.css', 'user-reference-library-v100.css', 'specimen-bench-v106.css'\n", [9395, 44057], [44525, 119591], [119766, 140967], [141012, 144128]]
+  },
+  "src/app.js": {
+    "7c66d672774c09a444c3da6e78fb707eb0e647d0e1d78e1adb2594cb6534c6e2": [[0, 104], [169, 72164], [72309, 72412], [72988, 104809], [105088, 286071], "  const opened = launchHorsDesOmbresV010({ save: handleQuickSaveV86 });\n", [286360, 433251]]
+  },
+  "sw.js": {
+    "660aa0111ee20e49de3978fa915af32393386e69beea22f801f9b25b08f2e6cf": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250';\n", [239, 36603], [36665, 72554]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY REVIEW_DECISIONS_D_SUCCESSORS_20261206

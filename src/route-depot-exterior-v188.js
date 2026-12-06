@@ -141,7 +141,64 @@ export function routeDepotRoadLayoutV188({ floorY = 636, x0 = 55, x1 = 5045 } = 
   const puddles = [.07, .15, .27, .35, .43, .6, .66, .75, .87].map((fraction, index) => Object.freeze({ x: at(fraction), w: 46 + (index % 3) * 22 }));
   return Object.freeze({ floorY, x0, x1, at, road, wrecks: Object.freeze(wrecks), gate, walkEnd: gateX, pylons: Object.freeze(pylons), puddles: Object.freeze(puddles),
     marker: at(.24), fence: Object.freeze({ cut: at(.38), from: at(.38) - 300, to: at(.38) + 300 }), vent: at(.46),
-    culverts: Object.freeze([Object.freeze({ x: at(.56), role: 'in' }), Object.freeze({ x: at(.8), role: 'out' })]), grille: at(.9) });
+    culverts: Object.freeze([Object.freeze({ x: at(.56), role: 'in' }), Object.freeze({ x: at(.8), role: 'out' })]), grille: at(.9),
+    ditch: routeDepotDitchLayoutV188({ floorY, entryX: at(.56) + ROUTE_DEPOT_DITCH_RULES_V188.mouthOffset, exitX: at(.8) - ROUTE_DEPOT_DITCH_RULES_V188.mouthOffset }) });
+}
+
+// —— Q-IF-4-c (owner decision 2026-12-06): the drainage ditch becomes a playable trench below the road ——
+// Named Canvas slots (primitives, no image):
+//   - `route-depot-ditch`          the trench cut along the verge, below the road, with run-off water at the bottom;
+//   - `route-depot-ditch-ladder`   the rungs set in each culvert mouth: one way in, one way out;
+//   - `route-depot-ditch-shelter`  concrete pipe sections lying in the trench, to crouch behind.
+// The trench runs under the road's fourth wreck (a low passage) and out of sight of the road. Its depth, rungs and
+// shelters are project adaptations [PROPOSÉ]; no franchise source documents this ditch.
+export const ROUTE_DEPOT_DITCH_SLOTS_V188 = Object.freeze(['route-depot-ditch', 'route-depot-ditch-ladder', 'route-depot-ditch-shelter']);
+/** [PROPOSÉ] depth deeper than a jump (≈116 px) and than a standing body (92 px); rungs 40 px wide; shelters crouch-high. */
+export const ROUTE_DEPOT_DITCH_RULES_V188 = Object.freeze({ depth: 170, mouthOffset: 44, ladderW: 40, margin: 34, shelterW: 74, shelterH: 40, shelters: Object.freeze([.3, .72]) });
+
+/** Pure layout of the trench between the two culvert mouths: floor, end banks, the two ladders and the shelters. */
+export function routeDepotDitchLayoutV188({ floorY = 636, entryX, exitX } = {}) {
+  const R = ROUTE_DEPOT_DITCH_RULES_V188, bottom = floorY + R.depth, x = entryX - R.margin, w = exitX + R.margin - x;
+  const ladder = (id, lx, role) => Object.freeze({ id, x: lx, top: floorY, bottom, w: R.ladderW, kind: 'ladder', role, art: 'route-depot-ditch-ladder', routeDepotDitchV188: true });
+  const shelters = R.shelters.map((fraction, index) => Object.freeze({ id: `route-depot-ditch-shelter-${index + 1}`, art: 'route-depot-ditch-shelter',
+    x: Math.round(entryX + (exitX - entryX) * fraction - R.shelterW / 2), y: bottom - R.shelterH, w: R.shelterW, h: R.shelterH, routeDepotDitchV188: true }));
+  return Object.freeze({ id: 'route-depot-ditch-v188', art: 'route-depot-ditch', floorY, bottom, x, w, entryX, exitX,
+    floor: Object.freeze({ id: 'route-depot-ditch-floor-v188', x, y: bottom, w, h: 24, routeDepotDitchV188: true }),
+    ladders: Object.freeze([ladder('route-depot-ditch-in', entryX, 'in'), ladder('route-depot-ditch-out', exitX, 'out')]), shelters: Object.freeze(shelters) });
+}
+
+/** A body is in the trench when its feet are below the road and its centre between the banks. */
+export function inRouteDepotDitchV188(ditch, actor) {
+  if (!ditch || !actor) return false;
+  const c = actor.x + (actor.w || 0) / 2, feet = actor.y + (actor.h || 0);
+  return c > ditch.x && c < ditch.x + ditch.w && feet > ditch.floorY + 6;
+}
+
+/** The trench, its rungs and its shelters (world coordinates), drawn behind the walking plane. */
+export function drawRouteDepotDitchV188(ctx, ditch, { time = 0, reducedMotion = false } = {}) {
+  if (!ctx?.save || !ditch) return false;
+  ctx.save();
+  try {
+    const top = ditch.floorY + 40, b = ditch.bottom;
+    // route-depot-ditch: the cut, its banks, the run-off water.
+    ctx.fillStyle = '#0c0f0f'; ctx.fillRect(ditch.x, top, ditch.w, b - top + 8);
+    ctx.fillStyle = '#262b26'; ctx.fillRect(ditch.x - 10, top, 10, b - top + 8); ctx.fillRect(ditch.x + ditch.w, top, 10, b - top + 8);
+    ctx.fillStyle = '#3a3f37'; for (let x = ditch.x; x < ditch.x + ditch.w; x += 64) ctx.fillRect(x, top, 30, 3);
+    ctx.fillStyle = 'rgba(110,130,128,.34)'; ctx.fillRect(ditch.x, b - 4, ditch.w, 8);
+    if (!reducedMotion) { ctx.fillStyle = 'rgba(200,210,205,.18)'; for (let k = 0; k < 8; k++) ctx.fillRect(ditch.x + ((k * 173 + time * 40) % ditch.w), b - 2, 18, 1.5); }
+    // route-depot-ditch-ladder: rungs set in each culvert mouth.
+    for (const ladder of ditch.ladders) {
+      ctx.fillStyle = '#4c524b'; ctx.fillRect(ladder.x - ladder.w / 2, ladder.top, 4, ladder.bottom - ladder.top); ctx.fillRect(ladder.x + ladder.w / 2 - 4, ladder.top, 4, ladder.bottom - ladder.top);
+      ctx.fillStyle = '#8a8f84'; for (let y = ladder.top + 14; y < ladder.bottom; y += 22) ctx.fillRect(ladder.x - ladder.w / 2, y, ladder.w, 3);
+    }
+    // route-depot-ditch-shelter: concrete pipe sections on their side.
+    for (const shelter of ditch.shelters) {
+      ctx.fillStyle = '#5d6159'; ctx.fillRect(shelter.x, shelter.y, shelter.w, shelter.h);
+      ctx.fillStyle = '#121514'; ctx.beginPath(); ctx.ellipse(shelter.x + 10, shelter.y + shelter.h / 2, 7, shelter.h / 2 - 4, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(160,165,150,.4)'; ctx.fillRect(shelter.x, shelter.y, shelter.w, 3);
+    }
+    return true;
+  } catch { return false; } finally { ctx.restore(); }
 }
 
 /** World-space set pieces behind the walking plane: pylons, fence, marker, culverts, vent grate, the depot wall. */

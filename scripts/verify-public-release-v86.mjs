@@ -1,5 +1,6 @@
 import { publicEarthDlcPathAdmissionV12, earthRecoveryFileV11, verifyEarthDlcV12 } from './public-alien-earth-dlc-admissions.mjs';
 import { riverOfPainPathAdmission, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
+import { expeditionVoicePathAdmission20261206, verifyExpeditionVoice20261206 } from './public-expedition-voice-20261206.mjs';
 import { publicAlienBlackoutPathAdmission20261206, verifyAlienBlackoutRecovery20261206 } from './public-alien-blackout-admissions-20261206.mjs';
 import { MER_CATALOG_20261206 } from './mer-des-chagrins-catalog-20261206.mjs';
 import { publicChatgptArchivePathAdmission20261202, verifyChatgptArchive20261202 } from './public-chatgpt-archive-admissions-20261202.mjs';
@@ -82,7 +83,9 @@ const ROOT_FILES = new Set([
   'alien-survival-v70.css', 'bioforge-v80.css', 'catalog-v62.css', 'crew-v85.css', 'hub-level.css',
   'hub-stations-v61.css', 'mission-insertion-v62.css', 'placeables-v86.css', 'player-onboarding-v84.css',
   'runtime-level.css', 'sprite-gallery.css', 'styles-v50.css', 'styles.css', 'title-scene-v79.css', 'title-screen-v61.css',
-  'xeno-trials-v96.css', 'xeno-trials-fullscreen-v119.css', 'user-reference-library-v100.css', 'specimen-bench-v106.css'
+  'xeno-trials-v96.css', 'xeno-trials-fullscreen-v119.css', 'user-reference-library-v100.css', 'specimen-bench-v106.css',
+  // Owner decision 2026-12-06 (XT-250-a): the standalone Xeno Trials page and its stylesheet ship in both builds.
+  'xeno-trials.html', 'xeno-trials-standalone.css'
 ]);
 const SCRIPT_FILES = new Set([
   'verify-bibles-continuation-pass3-20261202.mjs',
@@ -765,6 +768,14 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-review-decisions-c-20261206-v188.mjs',
   // Review C (2026-12-06): additive successor of the published Mer catalogue pin (dlc/index.html), source-only.
   'scripts/mer-des-chagrins-catalog-20261206.mjs',
+  // Review D (2026-12-06): regression suite and the standalone Xeno Trials tooling (XT-250-a), source-only exact paths.
+  'scripts/verify-review-decisions-d-20261206-v188.mjs',
+  'scripts/build-xeno-trials-v207.mjs',
+  'scripts/xeno-trials-offline-worker-v223.mjs',
+  'scripts/verify-xeno-trials-standalone.mjs',
+  'scripts/verify-xeno-trials-artifact-v207.mjs',
+  'scripts/verify-xeno-trials-offline-v223.mjs',
+  '.github/workflows/xeno-trials-standalone-v207.yml',
   'scripts/qa-voyage-decisions-v188.mjs',
   'specs/015-voyage-interstellaire',
   'specs/015-voyage-interstellaire/spec.md',
@@ -2059,6 +2070,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
     const archiveAdmission = publicChatgptArchiveAdmission20261202(path, { directory, built });
     if (archiveAdmission !== null) return archiveAdmission;
   }
+  const expeditionVoiceAdmission = expeditionVoicePathAdmission20261206(path, { directory, built });
+  if (expeditionVoiceAdmission !== null) return expeditionVoiceAdmission;
   const merAdmission = merDesChagrinsPathAdmission20261125(path, { directory, built });
   if (merAdmission !== null) return merAdmission;
   if (AVP_REFERENCE_SOURCE_DIRECTORIES_V002.has(path)) return !built && directory;
@@ -2348,6 +2361,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   if (built) await verifyRiverOfPainRuntime(root);
   await verifyEarthDlcV12(root, { built });
   await verifyAlienBlackoutRecovery20261206(root, { built });
+  await verifyExpeditionVoice20261206(root);
   await verifyChatgptArchive20261202(root, { built });
   await verifyHorsDesOmbresV010(root, { built });
   const { USER_REFERENCE_LIBRARY_V100 } = await import(pathToFileURL(join(resolve(root), 'src/user-reference-library-v100.js')).href);

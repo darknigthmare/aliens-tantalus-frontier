@@ -37,5 +37,7 @@
     }
     frame.addEventListener('load', () => frame.focus());
   </script>
+<!-- Owner decisions 2026-12-06 (RM-5-b-2): the host voice layer, in the game's language. -->
+<script type="module">import { installExpeditionVoiceV188 } from '/src/dlc-voice-v188.js'; installExpeditionVoiceV188(window, { expedition: 'aliens-1986' });</script>
 </body>
 </html>
