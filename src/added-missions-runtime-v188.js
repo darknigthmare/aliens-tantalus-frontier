@@ -12,7 +12,8 @@ import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { addedDepotExitV188, addedOutcomeRadioV188 } from './added-mission-outcomes-v188.js';
-import { isRouteDepotExteriorV188, drawRouteDepotBackdropV188, drawRouteDepotGroundV188, drawRouteDepotRainV188 } from './route-depot-exterior-v188.js';
+import { isRouteDepotExteriorV188, drawRouteDepotBackdropV188, drawRouteDepotGroundV188, drawRouteDepotRainV188, routeDepotRoadLayoutV188,
+  drawRouteDepotSetPiecesV188, drawRouteDepotRoadV188, drawRouteDepotPropV188 } from './route-depot-exterior-v188.js';
 import { DEPOT_EXHIBITS_V188, DEPOT_EXHIBIT_REACH_V188, DEPOT_REVEAL_LINE_V188, placeDepotExhibitsV188, drawDepotExhibitV188, normalizeDepotRevealV188 } from './act4-depot-exhibits-v188.js';
 import { ADDED_MISSION_RULES_V188 as R, addedMissionSpecV188, isAddedMissionV188, addedMissionResultRecordV188, addedGravityAtV188, stepDetectionV188 } from './added-missions-v188.js';
 
@@ -75,10 +76,13 @@ export function withAddedMissionsV188(Base) {
       this.addedMissionV188 = null;
       const spec = !options.editorProject ? addedMissionSpecV188(options.campaign) : null;
       this.addedDepotExitV188 = null; this.addedDepotArrivalV188 = null; this.depotExhibitsV188 = null;
-      const result = super.start(spec ? { ...options, hordeDirectorV132: false } : options);
+      this.routeDepotRoadV188 = null;
+      const road = Boolean(spec && isRouteDepotExteriorV188(spec.id));
+      const result = super.start(spec ? { ...options, hordeDirectorV132: false, ...(road ? { destructibleSceneryV130: false } : {}) } : options);
       if (!spec && !options.editorProject) this.applyAddedDepotExitV188(options);
       if (!spec && !options.editorProject) this.placeDepotExhibitsV188(options);
       if (!spec || !this.missionLevelRuntime || this.editorMode) return result;
+      if (road) this.applyRouteDepotRoadV188();
       const places = addedMissionPlacesV188(this);
       const replay = Array.isArray(options.addedMissionsV188?.completed) && options.addedMissionsV188.completed.includes(spec.id);
       this.addedMissionV188 = { schema: 188, id: spec.id, spec, places, replay, phase: 0, progress: freshProgress(), snapshot: null, checkpointId: null,
@@ -295,6 +299,41 @@ export function withAddedMissionsV188(Base) {
       if (!this.addedPhaseV188().steps.length) { m.finished = true; if (this.mission?.objectives) this.mission.objectives.power = true; }
       return true;
     }
+    /**
+     * Q-IF-4-b (owner decision 2026-12-06): « La route du dépôt » gets its own exterior geometry at start. The three
+     * interior storeys of the `colony-multiroute` template give way to one road at the spawn height (same extent, so the
+     * places and step fractions keep their meaning), five wrecks as cover, and the shut depot gate past the grille.
+     * Off-road pickups and supplies are brought down to the road, clear of the steps; the field clues are placed again.
+     */
+    applyRouteDepotRoadV188() {
+      const anchors = this.missionLevelRuntime?.anchors || {}, floorY = Math.round(anchors.spawn?.y ?? 636);
+      const deck = (this.platforms || []).filter(entry => Math.abs(entry.y - floorY) < 2 && entry.w > 0);
+      const x0 = deck.length ? Math.min(...deck.map(entry => entry.x)) : 55, x1 = deck.length ? Math.max(...deck.map(entry => entry.x + entry.w)) : 5045;
+      const layout = routeDepotRoadLayoutV188({ floorY, x0, x1 });
+      this.routeDepotRoadV188 = layout;
+      this.platforms = [{ ...layout.road }];
+      this.ladders = []; this.lifts = []; this.doors = []; this.vents = []; this.hazards = []; this.rearEntrancesV130 = [];
+      this.walls = [{ ...layout.gate }];
+      this.covers = layout.wrecks.map(entry => ({ ...entry }));
+      // Keep-out: the steps (deck fractions), the spawn, the dropship, the ditch exit and the gate.
+      const spec = addedMissionSpecV188(this.campaign) || {}, busy = [anchors.spawn?.x ?? 180, (anchors.spawn?.x ?? 180) + 160, layout.walkEnd];
+      for (const entry of spec.phases || []) for (const item of entry.steps) { busy.push(layout.at(item.at)); if (Number.isFinite(item.exitAt)) busy.push(layout.at(item.exitAt)); }
+      for (const wreck of layout.wrecks) busy.push(wreck.x + wreck.w / 2);
+      // A step reaches 80 px: nothing else within 150 px of one, items 90 px apart from each other.
+      const placed = [], free = x => busy.every(b => Math.abs(b - x) > 150) && placed.every(b => Math.abs(b - x) > 90);
+      const settle = item => {
+        if (!item || !Number.isFinite(item.x)) return;
+        const half = (item.w || 0) / 2, want = item.x + half;
+        let best = null;
+        for (let c = x0 + 80; c < layout.walkEnd - 200; c += 10) if (free(c) && (best === null || Math.abs(c - want) < Math.abs(best - want))) best = c;
+        if (best === null) return;
+        Object.assign(item, { x: best - half, y: floorY - (item.h || 0) }); placed.push(best);
+      };
+      for (const item of [this.weaponPickup, this.toolPickup, this.archiveTerminal, this.powerNode, ...(this.supplies || [])]) settle(item);
+      this.configureNarrativeEvidenceV132?.();
+      for (const item of this.evidenceActorsV132 || []) settle(item);
+      return layout;
+    }
     restoreAddedPhaseV188(saved, { reposition = false } = {}) {
       const m = this.addedMissionV188;
       m.phase = Math.max(0, Math.min(m.spec.phases.length - 1, saved.phase)); m.progress = { ...freshProgress(), ...clone(saved.progress) };
@@ -305,6 +344,9 @@ export function withAddedMissionsV188(Base) {
       if (m.finished && this.mission?.objectives) this.mission.objectives.power = true;
       m.checkpointId = saved.checkpoint || `${m.id}-${this.addedPhaseV188().id}`;
       if (Number.isFinite(saved.x)) {
+        // Q-IF-4-b: a checkpoint saved on the old interior deck lands on the road, short of the shut depot gate.
+        const road = this.routeDepotRoadV188;
+        if (road) saved = { ...saved, x: Math.max(m.places.x0 - 40, Math.min(road.walkEnd - (this.player?.w || 40) - 8, saved.x)) };
         this.checkpoint = { id: m.checkpointId, x: saved.x, y: m.places.floorY - (this.player?.h || 92) };
         if (reposition && this.player) Object.assign(this.player, { x: saved.x, y: this.checkpoint.y, vx: 0, vy: 0, depthZ: 0 });
       }
@@ -630,8 +672,19 @@ export function withAddedMissionsV188(Base) {
     }
     drawFloors(ctx) {
       if (!this.routeDepotExteriorV188()) return super.drawFloors(ctx);
-      const options = this.routeDepotDrawOptionsV188();
+      const options = this.routeDepotDrawOptionsV188(), road = this.routeDepotRoadV188;
+      if (road) drawRouteDepotSetPiecesV188(ctx, road, options);
       for (const floor of (this.platforms || []).filter(platform => platform.floor)) drawRouteDepotGroundV188(ctx, floor, options);
+      if (road) drawRouteDepotRoadV188(ctx, road, options);
+    }
+    // Q-IF-4-b: wrecks and the depot gate are drawn from their colliders (route-depot-wreck-*, route-depot-gate).
+    drawWorldProp(ctx, key, x, baseline, maxHeight, fallbackWidth) {
+      if (this.routeDepotRoadV188 && String(key || '').startsWith('route-depot-')) return drawRouteDepotPropV188(ctx, key, x, baseline, maxHeight, fallbackWidth, { english: lang() === 'en' });
+      return super.drawWorldProp(ctx, key, x, baseline, maxHeight, fallbackWidth);
+    }
+    drawWall(ctx, wall) {
+      if (this.routeDepotRoadV188 && wall?.routeDepotV188) return drawRouteDepotPropV188(ctx, wall.art, wall.x, wall.y + wall.h, wall.h, wall.w, { english: lang() === 'en' });
+      return super.drawWall(ctx, wall);
     }
     // The colony's interior dressing (pipe shafts, ceiling cables, foreground pipes) has no place on the road.
     drawMaintenancePipes(ctx) { return this.routeDepotExteriorV188() ? 0 : super.drawMaintenancePipes(ctx); }
