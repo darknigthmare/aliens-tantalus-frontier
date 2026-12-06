@@ -28,7 +28,9 @@ export const EXPEDITION_ENGLISH_SOURCE_ONLY_20261206 = Object.freeze([
   'scripts/expedition-english-fleuve-de-la-douleur-v188.json',
   'scripts/expedition-english-hors-des-ombres-v188.json',
   'scripts/expedition-english-mer-des-chagrins-v188.json',
-  'scripts/verify-review-decisions-e-20261206-v188.mjs'
+  'scripts/verify-review-decisions-e-20261206-v188.mjs',
+  // Review E, Q-IF-4-d: the additive successor that runs the published depot suites on the reviewed mission bytes.
+  'scripts/verify-depot-ditch-reviewed-20261206-v188.mjs'
 ]);
 const files = new Map(EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.map(row => [row.path, row]));
 const directories = new Set();

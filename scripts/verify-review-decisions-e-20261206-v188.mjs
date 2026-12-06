@@ -137,3 +137,55 @@ test('Voice layer: a bounded two-generation memo — recurring strings stay cach
   assert.match(layer, /if \(young\.size >= EXPEDITION_VOICE_CACHE_LIMIT_V188\) \{ old = young; young = new Map\(\); \}/);
   assert.doesNotMatch(layer, /cache\.size < 4000/);
 });
+
+// ------------------------------------------------------------------------------------- Q-IF-4-d the depot ditch only
+// Fixture: the production GameEngine in Node (scripts/engine-host-v188.mjs) on the mission's own level (LEVEL_SEEDS,
+// seed 7). Declared injections: the player placed on the road next to a step, health kept full while keys are held.
+async function depotRoad() {
+  const { fixture, tick } = await import('./engine-host-v188.mjs');
+  const { CAMPAIGNS, WORLDS, LEVEL_SEEDS } = await import('../src/content.js');
+  const { buildMissionLevelV52 } = await import('../src/mission-levels-v52.js');
+  const campaign = CAMPAIGNS.find(entry => entry.id === 'story-route-depot'), world = WORLDS.find(entry => entry.id === campaign.worldId);
+  const missionLevel = buildMissionLevelV52({ campaign, world, levelSeeds: LEVEL_SEEDS });
+  const run = await fixture({ campaign, seed: 7, options: { world, missionLevel, narrativeArchiveSave: {} } });
+  const engine = run.engine, p = engine.addedMissionV188.places;
+  const place = x => Object.assign(engine.player, { x: x - engine.player.w / 2, y: p.floorY - engine.player.h, vx: 0, vy: 0, grounded: true, depthZ: 0, facing: 1 });
+  const use = fraction => { place(p.at(fraction)); const ok = engine.interact(engine.player); tick(engine, .2); return ok; };
+  const press = (codes, until, seconds = 30) => {
+    for (const code of codes) engine.keys.add(code);
+    for (let s = 0; s < seconds && !until(); s += 1 / 30) { engine.player.health = engine.player.maxHealth || 100; tick(engine, 1 / 30); }
+    for (const code of codes) engine.keys.delete(code);
+    tick(engine, .2);
+  };
+  return { engine, p, place, use, press, tick, phase: () => engine.addedPhaseV188()?.id };
+}
+
+test('Q-IF-4-d: no held crossing — E at the culvert does nothing; the drain approach comes only from walking the trench', async () => {
+  const { ADDED_MISSION_SPECS_V188 } = await import('../src/added-missions-v188.js');
+  const approach = ADDED_MISSION_SPECS_V188['story-route-depot'].phases.flatMap(phase => phase.steps).find(step => step.key === 'approach');
+  assert.equal(approach.kind, 'choice'); assert.equal(approach.seconds, undefined, 'no duration: nothing to hold');
+  assert.deepEqual(approach.values, { hold: 'drain', beyond: 'fence' }, 'the saved values are unchanged');
+  assert.ok(approach.label.fr && approach.label.en && !/MAINTENIR|HOLD/.test(approach.label.fr + approach.label.en));
+  const { engine, p, place, use, press, tick, phase } = await depotRoad(), ditch = engine.routeDepotRoadV188.ditch;
+  use(.12); use(.24); use(.38); use(.46); assert.equal(phase(), 'patrol');
+  place(p.at(.56));
+  assert.equal(engine.addedCandidatesV188(engine.player).length, 0, 'no prompt at the culvert');
+  const x = engine.player.x;
+  engine.interact(engine.player); engine.keys.add('KeyE');
+  for (let s = 0; s < 4; s += .1) { engine.player.health = engine.player.maxHealth || 100; place(p.at(.56)); tick(engine, .1); }
+  engine.keys.delete('KeyE');
+  assert.equal(phase(), 'patrol', 'holding E crosses nothing'); assert.equal(engine.player.x, x, 'no teleport');
+  assert.equal(engine.addedMissionV188.runtime.holding ?? null, null);
+  // The playable ditch: down the first mouth, along the trench, up the second.
+  place(ditch.entryX);
+  press(['ArrowDown'], () => engine.player.grounded && engine.player.y + engine.player.h >= ditch.bottom - 1, 6);
+  press(['ArrowRight'], () => engine.player.x + engine.player.w / 2 >= ditch.exitX - 4, 20);
+  press(['ArrowUp'], () => phase() === 'grille', 6);
+  assert.equal(phase(), 'grille'); assert.equal(engine.addedMissionV188.progress.values.approach, 'drain');
+  engine.stop?.();
+  // The published suites that held E run on the reviewed bytes through their additive successor.
+  assert.match(read('package.json'), /"test:review-decisions-c:v188": "node --test scripts\/verify-depot-ditch-reviewed-20261206-v188\.mjs"/);
+  assert.doesNotMatch(read('package.json'), /"test:priorities:v188": "[^"]*verify-added-missions-v188\.mjs/);
+  assert.equal(isPublicDistributionPathV86('scripts/verify-depot-ditch-reviewed-20261206-v188.mjs'), true);
+  assert.equal(isPublicDistributionPathV86('scripts/verify-depot-ditch-reviewed-20261206-v188.mjs', { built: true }), false);
+});

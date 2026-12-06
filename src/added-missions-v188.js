@@ -43,8 +43,9 @@ export const ADDED_MISSION_SPECS_V188 = Object.freeze({
         step('inspect', 'cut', .38, t('E  EXAMINER LA CLÔTURE', 'E  EXAMINE THE FENCE'), t('Clôture électrifiée, coupée de l’intérieur.', 'Electrified fence, cut from the inside.')),
         step('inspect', 'vents', .46, t('E  TOUCHER LA VENTILATION', 'E  TOUCH THE VENT'), t('L’air qui sort du sol est chaud. Quelque chose tourne en dessous.', 'The air coming out of the ground is warm. Something runs below.'))]),
       phase('patrol', t('Contourner la patrouille ou la nettoyer', 'Slip past the patrol or clear it'), [
-        step('choice', 'approach', .56, t('E (MAINTENIR)  PASSER PAR LE FOSSÉ DE DRAINAGE', 'E (HOLD)  TAKE THE DRAINAGE DITCH'), t('Le fossé passe sous la patrouille.', 'The ditch runs under the patrol.'),
-          { seconds: 3, beyond: .62, exitAt: .8, patrol: 3, values: Object.freeze({ hold: 'drain', beyond: 'fence' }) })]),
+        // Q-IF-4-d (owner decision 2026-12-06): no held crossing; the drain value comes only from the playable trench.
+        step('choice', 'approach', .56, t('DESCENDRE DANS LE FOSSÉ DE DRAINAGE', 'GO DOWN INTO THE DRAINAGE DITCH'), t('Le fossé passe sous la patrouille.', 'The ditch runs under the patrol.'),
+          { beyond: .62, exitAt: .8, patrol: 3, values: Object.freeze({ hold: 'drain', beyond: 'fence' }) })]),
       phase('grille', t('Atteindre la grille du dépôt', 'Reach the depot grille'), [
         step('hold', 'grille', .9, t('E (MAINTENIR)  ÉCOUTER À LA GRILLE', 'E (HOLD)  LISTEN AT THE GRILLE'), t('La caméra du casque grésille. Le signal se perd.', 'The helmet camera crackles. The signal is lost.'), { seconds: 4, degrade: true })])
     ]),

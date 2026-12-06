@@ -553,6 +553,7 @@ export function withAddedMissionsV188(Base) {
       const open = this.addedOpenStepV188();
       for (const entry of steps) {
         if (entry !== open) continue;
+        if (entry.kind === 'choice' && !Number.isFinite(entry.seconds)) continue; // Q-IF-4-d: a choice without a duration is walked, never held
         const x = p.at(entry.at);
         if (Math.abs(centre(actor) - x) > R.reach || Math.abs(feet(actor) - p.floorY) >= 40) continue;
         const progress = Math.round((m.progress.holdProgress[entry.key] || 0) * 100), holding = m.runtime.holding?.key === entry.key;
