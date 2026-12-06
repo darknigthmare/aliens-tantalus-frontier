@@ -99,6 +99,11 @@ await cp(join(root, 'xeno-arbiter-v190.css'), join(output, 'xeno-arbiter-v190.cs
 await cp(join(root, 'echo9-v110.css'), join(output, 'echo9-v110.css'));
 await cp(join(root, 'player-appearance-v126.css'), join(output, 'player-appearance-v126.css'));
 await cp(join(root, 'xeno-trials-fullscreen-v119.css'), join(output, 'xeno-trials-fullscreen-v119.css'));
+// Owner decision 2026-12-06 (XT-250-a): the standalone Xeno Trials page ships with the main build too;
+// scripts/build-xeno-trials-v207.mjs then packages it alone in dist-xeno-trials/.
+for (const path of ['xeno-trials.html', 'xeno-trials-standalone.css']) {
+  await cp(join(root, path), join(output, path));
+}
 // QA masters, production intermediates and superseded duplicate atlases remain local, never deployed.
 await rm(join(output, 'assets', 'openai', 'sprites', 'raw'), { recursive: true, force: true });
 await rm(join(output, 'assets', 'openai', 'sprites', 'normalized', 'equipment'), { recursive: true, force: true });

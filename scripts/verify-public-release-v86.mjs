@@ -82,7 +82,9 @@ const ROOT_FILES = new Set([
   'alien-survival-v70.css', 'bioforge-v80.css', 'catalog-v62.css', 'crew-v85.css', 'hub-level.css',
   'hub-stations-v61.css', 'mission-insertion-v62.css', 'placeables-v86.css', 'player-onboarding-v84.css',
   'runtime-level.css', 'sprite-gallery.css', 'styles-v50.css', 'styles.css', 'title-scene-v79.css', 'title-screen-v61.css',
-  'xeno-trials-v96.css', 'xeno-trials-fullscreen-v119.css', 'user-reference-library-v100.css', 'specimen-bench-v106.css'
+  'xeno-trials-v96.css', 'xeno-trials-fullscreen-v119.css', 'user-reference-library-v100.css', 'specimen-bench-v106.css',
+  // Owner decision 2026-12-06 (XT-250-a): the standalone Xeno Trials page and its stylesheet ship in both builds.
+  'xeno-trials.html', 'xeno-trials-standalone.css'
 ]);
 const SCRIPT_FILES = new Set([
   'verify-bibles-continuation-pass3-20261202.mjs',
@@ -765,6 +767,14 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-review-decisions-c-20261206-v188.mjs',
   // Review C (2026-12-06): additive successor of the published Mer catalogue pin (dlc/index.html), source-only.
   'scripts/mer-des-chagrins-catalog-20261206.mjs',
+  // Review D (2026-12-06): regression suite and the standalone Xeno Trials tooling (XT-250-a), source-only exact paths.
+  'scripts/verify-review-decisions-d-20261206-v188.mjs',
+  'scripts/build-xeno-trials-v207.mjs',
+  'scripts/xeno-trials-offline-worker-v223.mjs',
+  'scripts/verify-xeno-trials-standalone.mjs',
+  'scripts/verify-xeno-trials-artifact-v207.mjs',
+  'scripts/verify-xeno-trials-offline-v223.mjs',
+  '.github/workflows/xeno-trials-standalone-v207.yml',
   'scripts/qa-voyage-decisions-v188.mjs',
   'specs/015-voyage-interstellaire',
   'specs/015-voyage-interstellaire/spec.md',

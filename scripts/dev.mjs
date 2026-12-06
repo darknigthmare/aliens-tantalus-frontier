@@ -9,7 +9,7 @@ import { extname, join, normalize } from 'node:path';
 import { AUDIO_MIME_V77 } from '../src/audio-assets-v77.js';
 import { writeAudioManifestV77 } from './audio-scan-v77.mjs';
 import { APP_RELEASE_V143 } from '../src/release-info-v143.js';
-import { stampReleaseHtmlV143 } from './build-release-v143.mjs';
+import { stampReleaseHtmlV143, stampXenoTrialsHtmlV207 } from './build-release-v143.mjs';
 import { createDevShellStamperV188 } from './dev-tools-server-v188.mjs';
 
 const root = process.cwd();
@@ -36,6 +36,8 @@ function safePath(url) {
     const file = relative.slice(EARTH_RUNTIME_ROOT_V12.length + 1);
     return EARTH_RUNTIME_FILES_V12.includes(file) ? join(root, EARTH_MODULE_ROOT_V12, file) : null;
   }
+  // Owner decision 2026-12-06 (XT-250-a): the standalone Xeno Trials edition, as /xeno-trials or /xeno-trials.html.
+  if (relative === 'xeno-trials') return join(root, 'xeno-trials.html');
   if (relative === 'archives' || relative.startsWith('archives/')) return null;
   // The Covenant expedition keeps its own development tree (built separately by build-covenant-v011).
   if (relative.startsWith('dlc/') && relative !== 'dlc/covenant' && !relative.startsWith('dlc/covenant/') && relative !== RIVER_OF_PAIN_ROOT && relative !== RIVER_OF_PAIN_ROOT + '/'
@@ -65,6 +67,7 @@ createServer(async (request, response) => {
     if (info.isDirectory()) file = join(file, 'index.html');
     const bytes = await readFile(file);
     const body = file === join(root, 'index.html') ? shellHtml(bytes.toString('utf8'))
+      : file === join(root, 'xeno-trials.html') ? stampXenoTrialsHtmlV207(bytes.toString('utf8'), APP_RELEASE_V143)
       : file === join(root, ALIENS1986_RUNTIME_ROOT, 'game.html') ? aliens1986Development.html : bytes;
     response.writeHead(200, {
       'content-type': mime[extname(file)] || 'application/octet-stream',
