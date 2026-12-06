@@ -320,6 +320,14 @@ function relaunch() {
 }
 /** Discards the dev session: the in-memory profile is dropped, the real localStorage was never written. */
 export function exitSession() {
+  // Owner decision 2026-12-06: a language chosen inside the session goes back to the launcher (this tab only).
+  try {
+    const language = globalThis.localStorage.getItem('atf-language-v185');
+    if (language === 'en' || language === 'fr') {
+      const prefs = JSON.parse(sessionStorage.getItem('atf-dev-launcher-prefs-v188') || '{}');
+      sessionStorage.setItem('atf-dev-launcher-prefs-v188', JSON.stringify({ ...prefs, language }));
+    }
+  } catch { /* the launcher keeps its own choice */ }
   try { session.discard?.(); sessionStorage.removeItem(session.sessionKey); } catch { /* ignore */ }
   location.assign(DEV_LAUNCHER_URL);
 }
