@@ -1,4 +1,5 @@
 import { EQUIPMENT } from './content-core-v50.js';
+import { playerEquipmentNameV188 } from './equipment-names-fr-v188.js';
 
 const escape = (value = '') => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const finite = value => Number.isFinite(Number(value)) ? Number(value) : 0;
@@ -55,9 +56,10 @@ export function buildPlaceableDockModelV86(engine, role = 'player') {
 }
 
 export function renderPlaceableDockMarkupV86(model) {
+  // Owner decision (2026-12-05): « Détecteur de mouvement » and « Kit médical » on the French equipment bar.
   const save = model.showMissionSave ? '<button type="button" id="mission-save-v86" class="button compact" data-placeable-action="save">Sauvegarder la mission</button>' : '';
   const actor = model.coopEnabled ? `<label class="placeable-operator-v86">Opérateur <select data-placeable-operator aria-label="Opérateur des équipements"><option value="player" ${model.role === 'player' ? 'selected' : ''}>J1</option><option value="coop" ${model.role === 'coop' ? 'selected' : ''}>J2</option></select></label>` : '';
-  const equipment = model.items.map((item, index) => `<button type="button" class="button compact" data-use-equipment="${escape(item.id)}"${item.reason ? ` title="${escape(item.reason)}"` : ''} ${item.disabled ? 'disabled' : ''}>${index + 1}. ${escape(item.name)} · ${item.reusable ? item.active ? 'ÉTEINDRE' : 'ALLUMER' : item.available + (item.physical ? ' porté(s)' : '/' + item.maxCharges)}${item.depleted ? ' · ' + item.depleted + ' épuisé(s)' : ''}</button>`).join('');
+  const equipment = model.items.map((item, index) => `<button type="button" class="button compact" data-use-equipment="${escape(item.id)}"${item.reason ? ` title="${escape(item.reason)}"` : ''} ${item.disabled ? 'disabled' : ''}>${index + 1}. ${escape(playerEquipmentNameV188(item.name, model.language || globalThis.document?.documentElement?.lang || 'fr'))} · ${item.reusable ? item.active ? 'ÉTEINDRE' : 'ALLUMER' : item.available + (item.physical ? ' porté(s)' : '/' + item.maxCharges)}${item.depleted ? ' · ' + item.depleted + ' épuisé(s)' : ''}</button>`).join('');
   const preview = model.preview;
   const task = model.task;
   const context = model.fieldAction ? `<div class="placeable-context-v86"><span role="status">${escape(model.fieldAction.label)} · restez en position.</span><button type="button" class="button compact" data-placeable-action="cancel-field">Annuler</button></div>`

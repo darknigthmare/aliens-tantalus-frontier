@@ -8049,7 +8049,20 @@ export const EN_CATALOG_V185 = Object.freeze({
 "Narcissus lancée. Le Nostromo explose derrière elle. La créature n’a pas été tuée.": "Narcissus away. The Nostromo blows up behind her. The creature was not killed.",
 "CONDUIT D’AÉRATION": "AIR DUCT",
 "La créature encaisse et décroche. Acculez-la contre une cloison.": "The creature takes it and breaks off. Corner it against a bulkhead.",
-"Elle s’engouffre dans un conduit… et ressort plus loin.": "It dives into a duct… and comes out further on."
+"Elle s’engouffre dans un conduit… et ressort plus loin.": "It dives into a duct… and comes out further on.",
+// Owner decisions of 2026-12-05 (review B): player screens in the universe voice (RM-5), Yautja armory gate (RM-4), IF-12, French leftovers.
+"ESCOUADE DÉPLOYÉE · aucun marine en appui": "SQUAD DEPLOYED · no marine in support",
+"ESCOUADE DÉPLOYÉE · 1 marine en appui": "SQUAD DEPLOYED · 1 marine in support",
+"JERI EN INFILTRATION SOLO · aucun marine en appui": "JERI INFILTRATING SOLO · no marine in support",
+"SCHÉMA DE L’ARMURERIE": "ARMORY SCHEMATIC",
+"AUCUNE IMAGE AUX ARCHIVES": "NO IMAGE IN THE ARCHIVES",
+"Modèle référencé à l’armurerie du Tantalus.": "Model on record at the Tantalus armory.",
+"Finition du modèle de base : mêmes lignes, réglages propres à cette série.": "Finish of the base model: same lines, settings specific to this series.",
+"ARCHIVE YAUTJA · HORS DOTATION": "YAUTJA ARCHIVE · NOT ISSUED",
+"Matériel non humain : hors de la dotation du Tantalus.": "Non-human materiel: outside the Tantalus issue.",
+"Pathogènes": "Pathogens",
+"Kit médical": "Medkit",
+"Chambre froide ouverte : 1 survivant. Le ramener au dropship.": "Cold room open: 1 survivor. Bring them to the dropship."
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).
@@ -8766,5 +8779,12 @@ export const EN_PATTERNS_V185 = Object.freeze({
 "Convalescence · jour {0}": "Convalescent · day {0}",
 // V188 owner decisions 2026-11-29, second round (R1-a: the Echo-9 reserve count).
 "{0} affectés · {1} disponibles en réserve": "{0} assigned · {1} available in reserve",
-"{0} affectés · {1} disponibles en réserve{2}": "{0} assigned · {1} available in reserve{2}"
+"{0} affectés · {1} disponibles en réserve{2}": "{0} assigned · {1} available in reserve{2}",
+// Owner decisions of 2026-12-05 (review B): player screens in the universe voice (RM-5), Yautja armory gate (RM-4), IF-12, French leftovers.
+"ESCOUADE DÉPLOYÉE · {0} marines en appui": "SQUAD DEPLOYED · {0} marines in support",
+"Profil {0} · {1} opérations · {2}": "Profile {0} · {1} operations · {2}",
+"{0} — aucune image aux archives": "{0} — no image in the archives",
+"{0} — schéma de l’armurerie": "{0} — armory schematic",
+"{0} — altéré": "{0} — Altered",
+"Chambre froide ouverte : {0} survivants. Les ramener au dropship.": "Cold room open: {0} survivors. Bring them to the dropship."
 });

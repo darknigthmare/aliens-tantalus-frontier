@@ -1457,7 +1457,19 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "Narcissus lancée. Le Nostromo explose derrière elle. La créature n’a pas été tuée.",
       "CONDUIT D’AÉRATION",
       "La créature encaisse et décroche. Acculez-la contre une cloison.",
-      "Elle s’engouffre dans un conduit… et ressort plus loin."
+      "Elle s’engouffre dans un conduit… et ressort plus loin.",
+      "ESCOUADE DÉPLOYÉE · aucun marine en appui",
+      "ESCOUADE DÉPLOYÉE · 1 marine en appui",
+      "JERI EN INFILTRATION SOLO · aucun marine en appui",
+      "SCHÉMA DE L’ARMURERIE",
+      "AUCUNE IMAGE AUX ARCHIVES",
+      "Modèle référencé à l’armurerie du Tantalus.",
+      "Finition du modèle de base : mêmes lignes, réglages propres à cette série.",
+      "ARCHIVE YAUTJA · HORS DOTATION",
+      "Matériel non humain : hors de la dotation du Tantalus.",
+      "Pathogènes",
+      "Kit médical",
+      "Chambre froide ouverte : 1 survivant. Le ramener au dropship."
     ],
     "changed": {
       "Extraire le renseignement synthétique": {
@@ -1654,7 +1666,13 @@ export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
       "{0} : blessure grave, convalescence {1} jours.",
       "Convalescence · jour {0}",
       "{0} affectés · {1} disponibles en réserve",
-      "{0} affectés · {1} disponibles en réserve{2}"
+      "{0} affectés · {1} disponibles en réserve{2}",
+      "ESCOUADE DÉPLOYÉE · {0} marines en appui",
+      "Profil {0} · {1} opérations · {2}",
+      "{0} — aucune image aux archives",
+      "{0} — schéma de l’armurerie",
+      "{0} — altéré",
+      "Chambre froide ouverte : {0} survivants. Les ramener au dropship."
     ],
     "changed": {
       "TEMPS {0} S · VISÉE {1}": {

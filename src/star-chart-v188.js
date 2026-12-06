@@ -317,6 +317,31 @@ export const CHART_LANDMARKS_V188 = Object.freeze([
     source: t('Aliens (1986) ; distance astronomique réelle.', 'Aliens (1986); real astronomical distance.') })
 ]);
 export const chartLandmarkV188 = id => CHART_LANDMARKS_V188.find(entry => entry.id === id) || null;
+// RM-5 (owner decision 2026-12-05): what the player reads when opening a landmark is the Tantalus's navigation log, in
+// the universe's voice. The card above (documented / adapted / to define / source / position) stays the developer and
+// documentation record (docs, tests); it no longer reaches the player's screen. Same facts as the « documented » line,
+// without the film citations; nothing the card marks « to define » is asserted here.
+export const LANDMARK_LOGS_V188 = Object.freeze({
+  sol: t('Système d’origine. La station Gateway tient l’orbite terrestre. Aucune opération du Tantalus n’est autorisée dans ce système.',
+    'Home system. Gateway Station holds Earth orbit. No Tantalus operation is authorised in this system.'),
+  'lv-426': t('Zeta II Reticuli, à 39 années-lumière de Sol. Le Nostromo s’y est posé en 2122 ; la colonie de Hadley’s Hope y a été perdue en 2179 avec son processeur atmosphérique. Le relevé ne donne pas de cap fiable.',
+    'Zeta II Reticuli, 39 light-years from Sol. The Nostromo set down there in 2122; the Hadley’s Hope colony was lost there in 2179 with its atmosphere processor. The survey gives no reliable bearing.'),
+  'fiorina-161': t('Ancienne fonderie et pénitencier de Weyland-Yutani. Une capsule du Sulaco s’y est écrasée ; l’établissement a été fermé et scellé. Position non reportée au registre.',
+    'Former Weyland-Yutani foundry and prison. An escape vehicle from the Sulaco crashed there; the facility was closed and sealed. Position not entered in the register.'),
+  thedus: t('Port d’attache inscrit au registre du remorqueur Nostromo et de sa raffinerie avant l’escale de LV-426. Aucune route du Tantalus n’y mène.',
+    'Home port entered in the register of the towing vehicle Nostromo and its refinery before the LV-426 stop. No Tantalus route leads there.'),
+  'origae-6': t('Destination du vaisseau de colonisation Covenant et de ses deux mille colons en hypersommeil. Hors de portée des routes du Tantalus ; aucune nouvelle de la colonie.',
+    'Destination of the colony ship Covenant and its two thousand colonists in hypersleep. Beyond the routes of the Tantalus; no word from the colony.'),
+  arcturus: t('Étoile à environ 37 années-lumière de Sol. Les marines y situent leurs permissions « arcturiennes ». Aucune escale prévue.',
+    'A star about 37 light-years from Sol. Marines place their "Arcturian" shore leave there. No stop planned.')
+});
+/** The player's archive entry for a landmark (title, navigation log, status line), in one language. */
+export function landmarkLogV188(id, language = 'fr') {
+  const entry = chartLandmarkV188(id), lang = L(language), log = LANDMARK_LOGS_V188[id];
+  if (!entry || !log) return null;
+  return Object.freeze({ id: entry.id, title: entry.title[lang], log: log[lang],
+    status: lang === 'en' ? 'OFF ROUTE · NAVIGATION RECORD' : 'HORS ROUTE · FICHE DE NAVIGATION' });
+}
 /** The archive card of a landmark in one language. */
 export function landmarkCardV188(id, language = 'fr') {
   const entry = chartLandmarkV188(id), lang = L(language);

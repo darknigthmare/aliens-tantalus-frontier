@@ -1,3 +1,4 @@
+import { playerEquipmentNameV188 } from '../src/equipment-names-fr-v188.js';
 import { colonyPreparationCrewV188 } from '../src/colony-mission-levels-v188.js';
 import { missionLoadoutVerdictV188 } from '../src/mission-register-v188.js';
 // V188 owner decision A: the operation plan names what a faithful MIRE archive brings back (renderOperationPlan).
@@ -540,7 +541,7 @@ test('PR15: the actual app review callback restores focus to the replaced topic 
     resolveCrewDefinitionV85: member => member, getSpecialOperationByCampaignIdV67: () => null,
     isSoloSpecialOperationV131: () => true, getAlphaBravoStrategicRecoveryV69: () => ({ canAbandon: false }),
     APC_CONVOY_CAMPAIGN_V121: { id: 'other-convoy' }, BLACK_COCOON_CAMPAIGN_V121: { id: 'other-cocoon' },
-    ARCHIVE_RELAY_CAMPAIGN_V122: campaign, escapeHtml: String, formatCost: () => '',
+    ARCHIVE_RELAY_CAMPAIGN_V122: campaign, escapeHtml: String, formatCost: () => '', playerEquipmentNameV188, currentLanguageV185: () => 'fr',
     byId: id => id === 'operation-plan' ? root : id === 'operation-launch' ? launch : null,
     launchCampaign() {}, abandonBlockedOperationV69() {}, renderCommandMissionsV110() {}, annexNameV188: () => null, annexSettingNoteV188: () => null, ANNEX_NOSTROMO_SISTER_SHIP_V188: { place: '' }, addedOutcomePlanNoticeV188: () => null,
     mountCampaignDebriefV160, mountCampaignDebriefV161, recordCampaignStoryReviewV160(candidate, id, topic) {
@@ -872,7 +873,7 @@ async function driveNativeReturnConsultation({ seen = [], alreadyDebriefed = fal
     getSpecialOperationByCampaignIdV67: () => null, isSoloSpecialOperationV131: () => true,
     getAlphaBravoStrategicRecoveryV69: () => ({ canAbandon: false }),
     APC_CONVOY_CAMPAIGN_V121: { id: 'other-convoy' }, BLACK_COCOON_CAMPAIGN_V121: { id: 'other-cocoon' },
-    ARCHIVE_RELAY_CAMPAIGN_V122: campaign, escapeHtml: String, formatCost: () => '',
+    ARCHIVE_RELAY_CAMPAIGN_V122: campaign, escapeHtml: String, formatCost: () => '', playerEquipmentNameV188, currentLanguageV185: () => 'fr',
     byId: id => controls.get(id) || null,
     launchCampaign() { throw Error('This consultation must never launch a mission.'); }, abandonBlockedOperationV69() {}
   };

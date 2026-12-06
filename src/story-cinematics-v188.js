@@ -607,7 +607,7 @@ export function drawCinematicFrameV188(ctx, id, time, { images = {}, ImageCtor =
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   const camera = cinematicCameraV188(current, progress, reducedMotion);
   ctx.save(); ctx.translate(W / 2 + camera.x, H / 2 + camera.y); ctx.scale(camera.zoom, camera.zoom); ctx.translate(-W / 2, -H / 2);
-  const artId = addedCinematicArtIdV188(id); // CIN-50-COURT reuses CIN-50's corridor
+  const artId = addedCinematicArtIdV188(id); // identity since the CIN-50 reprise was removed (2026-12-05)
   const biological = () => drawBiologicalShotV188(ctx, artId, current, { images, local, progress, lang, reducedMotion, context, caption: (text, y) => caption(ctx, text, y) });
   const prologue = () => drawPrologueShotV188(ctx, id, current, { images, local, progress, lang, reducedMotion,
     caption: (text, y) => caption(ctx, text, y), rain: (time, still, color) => rain(ctx, time, still, color),
@@ -831,7 +831,7 @@ export function drawCinematicFrameV188(ctx, id, time, { images = {}, ImageCtor =
   if (id === 'cin-72' && current.kind === 'helmet-cam') drawStationHelmetHudV188(ctx);
   if (artId === 'cin-50' && current.kind === 'helmet-cam') {
     // The feed degrades as Echo-9 nears the depot (bible §5.5, §5.10): mild at first, torn and blocked before the cut.
-    drawHelmetDegradeV188(ctx, { strength: id === 'cin-50-court' ? .6 + progress * .4 : .12 + progress * .88, local, reducedMotion, W, H });
+    drawHelmetDegradeV188(ctx, { strength: .12 + progress * .88, local, reducedMotion, W, H });
     drawBiologicalHelmetHudV188(ctx);
   }
   if (subtitle) drawSubtitleV188(ctx, images, subtitle, progress, lang, local, reducedMotion);

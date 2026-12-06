@@ -3,6 +3,7 @@
 // (onboardingV84, openingV88, openingExerciseV89, portMeridienV90, operations).
 // This module derives the current step from them and persists only what no
 // other record holds: which story debriefs the player has opened.
+import { normalizeDepotRevealV188 } from './act4-depot-exhibits-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { normalizeAct5V188 } from './story-act5-state-v188.js';
 import { normalizeConfrontationsV188 } from './confrontation-state-v188.js';
@@ -14,6 +15,9 @@ export const STORY_RELAY_CAMPAIGN_ID_V188 = 'special-archive-relay';
 export const STORY_ACT_ONE_CAMPAIGN_ID_V188 = 'special-narrative-qz17';
 export const STORY_SLICE_STEPS_V188 = Object.freeze(['creation', 'wake', 'ship', 'port', 'briefing', 'qz18', 'debrief', 'next']);
 const MAX_SEEN = 32;
+// Seen cinematics: 32 could no longer hold the set (49 cinematics with the CIN-A intros, 2026-12-05), so the oldest
+// ids fell off and replayed. The list keeps up to 96 (additive: an older save's list is a subset).
+const MAX_CINEMATICS_SEEN = 96;
 
 const TEXT = Object.freeze({
   briefing: {
@@ -47,7 +51,7 @@ export function normalizeStoryCampaignV188(raw) {
   const seen = Array.isArray(raw.debriefSeen) ? raw.debriefSeen : [];
   base.debriefSeen = [...new Set(seen.filter(id => typeof id === 'string' && /^[a-z0-9-]{1,80}$/.test(id)))].slice(0, MAX_SEEN);
   const cinematics = Array.isArray(raw.cinematicsSeen) ? raw.cinematicsSeen : [];
-  base.cinematicsSeen = [...new Set(cinematics.filter(id => typeof id === 'string' && /^cin-[a-z0-9-]{1,40}$/.test(id)))].slice(0, MAX_SEEN);
+  base.cinematicsSeen = [...new Set(cinematics.filter(id => typeof id === 'string' && /^cin-[a-z0-9-]{1,40}$/.test(id)))].slice(0, MAX_CINEMATICS_SEEN);
   const beats = Array.isArray(raw.beatsSeen) ? raw.beatsSeen : [];
   base.beatsSeen = [...new Set(beats.filter(id => typeof id === 'string' && /^beat-[a-z0-9-]{1,40}$/.test(id)))].slice(0, MAX_SEEN);
   base.m577Manifest = normalizeM577ManifestV188(raw.m577Manifest);
@@ -67,6 +71,9 @@ export function normalizeStoryCampaignV188(raw) {
   if (addedMissions) base.addedMissionsV188 = addedMissions;
   const confrontations = normalizeConfrontationsV188(raw.confrontationsV188);
   if (confrontations) base.confrontationsV188 = confrontations;
+  // Act IV depot exhibits examined (owner decision Q-IF-3, 2026-12-05): additive, present once Act IV started under the rule.
+  const depotReveal = normalizeDepotRevealV188(raw.depotRevealV188);
+  if (depotReveal) base.depotRevealV188 = depotReveal;
   return base;
 }
 
@@ -75,7 +82,7 @@ export function markStoryCinematicSeenV188(save, cinematicId) {
   if (!save || typeof cinematicId !== 'string' || !/^cin-[a-z0-9-]{1,40}$/.test(cinematicId)) return false;
   const state = normalizeStoryCampaignV188(save.storyCampaignV188);
   if (state.cinematicsSeen.includes(cinematicId)) { save.storyCampaignV188 = state; return false; }
-  state.cinematicsSeen = [...state.cinematicsSeen, cinematicId].slice(-MAX_SEEN);
+  state.cinematicsSeen = [...state.cinematicsSeen, cinematicId].slice(-MAX_CINEMATICS_SEEN);
   save.storyCampaignV188 = state; return true;
 }
 

@@ -962,9 +962,9 @@ Vérifications : `scripts/verify-owner-decisions-20261129b-v188.mjs` (13 tests),
 | CIN-21 « Le quai nord » (25 s) | Manquant | **Partiel** : départ de `story-quai-nord` | Art de la dalle, du dropship posé, de la civière |
 | CIN-73 « Le moyeu » (20 s) | Manquant | **Partiel** : départ de `story-moyeu` | Art des rayons et du moyeu |
 | CIN-59 « L'atterrissage » (20 s) | Manquant | **Partiel** : crête de `story-recuperation` | Transport de la compagnie et commandos (primitives) |
-| CIN-50 (dégradation) | Sans dégradation, seulement au départ de l'Acte IV | **Partiel** : dégradation progressive ; aussi à la grille de `story-route-depot` ; reprise CIN-50-COURT (8 s) | Art définitif de la dégradation |
+| CIN-50 (dégradation) | Sans dégradation, seulement au départ de l'Acte IV | **Partiel** : dégradation progressive ; aussi à la grille de `story-route-depot` ; ~~reprise CIN-50-COURT (8 s)~~ remplacée le 2026-12-05 par un rejeu entier unique à l'Acte IV | Art définitif de la dégradation |
 | CIN-10-ARRIÈRE (30 s) | Question V-7d-b | **Partiel** : départ de QZ-17 par le site `sas-arriere` | Art du quai arrière |
-| Annexes ajoutées (8) | — | Aucune cinématique prévue par la bible ; aucune ajoutée | — |
+| Annexes ajoutées (8) | — | ~~Aucune cinématique prévue par la bible ; aucune ajoutée~~ Décision CIN-A du 2026-12-05 : **Partiel**, huit ouvertures de 12 s | Art des huit lieux ; portrait de Grue |
 
 Module `src/added-cinematics-v188.js` (emplacements `added-cin-*`, primitives Canvas, aucune image générée) ; déclencheurs, sources et limites : bible §56.26. Seule image lue : la peinture existante du dropship de CIN-10. Une cinématique due pendant l'atterrissage en niveau attend sa fin (correction générale : la pause de CIN-10 sautait l'atterrissage sans mettre la mission en pause). Tests : `scripts/verify-added-cinematics-v188.mjs` (6 tests) ; QA Chromium : `scripts/qa-added-cinematics-v188.mjs` (35 contrôles). Rien n'est déclaré terminé : ces séquences sont des placeholders.
 ## Décisions du propriétaire du 2026-12-05 : Delta et Kappa selon l'approche, « Rampant » selon le registre, viseur de Sanaa à bord
@@ -991,3 +991,18 @@ Détail : bible §56.27 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_
 | R-10, IF-03, IF-04 | Hadley's Hope détruite en 2179 sur la fiche ; entrée du lanceur à l'atelier ; toast de bord | — |
 Vérifications : `scripts/verify-review-decisions-a-20261205-v188.mjs` (14 tests, branché dans `test:priorities:v188`, admis dans `scripts/verify-public-release-v86.mjs`) ; parcours Chromium décrits en bible §56.27 (lanceur : `main-act1-qz17`, `main-interlude-alert`, `queens-egg-crisis` ; import d'une sauvegarde par défaut pour l'archive Nostromo ; injection ajoutée au lanceur : `velez-m41a-reminder-heard`).
 Reçus d'audit : aucun bloc de reçu n'est réécrit ni régénéré par ce lot ; les fichiers épinglés modifiés (dont cette page, la bible, les questions du propriétaire, `src/app.js`, `package.json`, `sw.js`, `scripts/verify-public-release-v86.mjs`) font échouer les contrôles de reçus correspondants jusqu'à l'ajout d'un lien de succession par le responsable des reçus.
+
+## Décisions du propriétaire du 2026-12-05, revue B : niveaux, cinématiques, écrans du joueur
+Détail : bible §56.28 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « revue B »). Valeurs **[PROPOSÉ]**. Aucune image générée : tout ce qui est ajouté est dessiné en primitives Canvas derrière des emplacements nommés, **placeholder, pas de l'art terminé**.
+| Sujet | Avant | Après | Reste |
+| --- | --- | --- | --- |
+| Ouvertures des annexes (CIN-A) | Aucune | **Partiel** : 8 cinématiques de 12 s, après l'atterrissage | Art des lieux ; portrait de Grue |
+| CIN-50 à l'Acte IV | Reprise courte de 8 s | **Partiel** : rejeu entier unique (`cin-50-acte4`) | — |
+| Conduit de C1 | Aucun Rampant ambiant (section de profondeur) | **Partiel** : conduit hors section, entrée et sortie | Art du conduit |
+| Kappa | Vagues par l'ouest de la balise 1 | **Partiel** : par l'échelle de l'approche repérée | — |
+| Berceaux, cocons, enregistreur (Q-IF-3) | Absents ; pièce donnée en fin de mission | **Partiel** : trois objets examinables, pièce tenue à l'examen | Art des trois objets |
+| Route du dépôt (Q-IF-4) | Gabarit intérieur | **Partiel** : décor extérieur sous la pluie | Art ; tracé propre au plein air (Q-IF-4-b) |
+| Écrans du joueur (RM-5, RM-6, IF-12, anglais) | Notes de production, étiquettes de variantes, version, anglais | **Fait** pour les écrans listés | Pages DLC (lot DLC) ; « ESCOUADE IA » (question) |
+| Armes Yautja (RM-4) | En vente | **Fait** : hors vente, possédées gardées | — |
+| Manivelle de S1 (IF-14) | Masquée par l'abri et le fusil | **Fait** | — |
+Vérifications : `scripts/verify-review-decisions-b-20261205-v188.mjs` (13 tests) et suites mises à jour (`verify-added-cinematics-v188`, `verify-story-cinematics-v188`, `verify-owner-decisions-20261129b-v188`, `verify-bugfix-decisions-v188`, `verify-bugfix-insertion-v188`, `verify-bugfix-i18n-ui-v188`, `verify-story-quai-nord-v188`, `verify-bugfix-owner-20261129-v188`, `verify-audit-v143`) ; QA Chromium : `scripts/qa-added-cinematics-v188.mjs` (`cin-a-sas`, `cin-50`) et parcours déclarés dans le rapport du lot. Reçus d'audit des documents épinglés modifiés : non régénérés (consigne du lot).

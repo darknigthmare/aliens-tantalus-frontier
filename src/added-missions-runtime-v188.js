@@ -12,6 +12,8 @@ import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { addedDepotExitV188, addedOutcomeRadioV188 } from './added-mission-outcomes-v188.js';
+import { isRouteDepotExteriorV188, drawRouteDepotBackdropV188, drawRouteDepotGroundV188, drawRouteDepotRainV188 } from './route-depot-exterior-v188.js';
+import { DEPOT_EXHIBITS_V188, DEPOT_EXHIBIT_REACH_V188, DEPOT_REVEAL_LINE_V188, placeDepotExhibitsV188, drawDepotExhibitV188, normalizeDepotRevealV188 } from './act4-depot-exhibits-v188.js';
 import { ADDED_MISSION_RULES_V188 as R, addedMissionSpecV188, isAddedMissionV188, addedMissionResultRecordV188, addedGravityAtV188, stepDetectionV188 } from './added-missions-v188.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
@@ -72,9 +74,10 @@ export function withAddedMissionsV188(Base) {
     start(options = {}) {
       this.addedMissionV188 = null;
       const spec = !options.editorProject ? addedMissionSpecV188(options.campaign) : null;
-      this.addedDepotExitV188 = null; this.addedDepotArrivalV188 = null;
+      this.addedDepotExitV188 = null; this.addedDepotArrivalV188 = null; this.depotExhibitsV188 = null;
       const result = super.start(spec ? { ...options, hordeDirectorV132: false } : options);
       if (!spec && !options.editorProject) this.applyAddedDepotExitV188(options);
+      if (!spec && !options.editorProject) this.placeDepotExhibitsV188(options);
       if (!spec || !this.missionLevelRuntime || this.editorMode) return result;
       const places = addedMissionPlacesV188(this);
       const replay = Array.isArray(options.addedMissionsV188?.completed) && options.addedMissionsV188.completed.includes(spec.id);
@@ -159,6 +162,61 @@ export function withAddedMissionsV188(Base) {
       // MD-4b: Delta and Kappa stand where they cover the approach taken (the original layout by the other exit).
       for (const key of ADDED_DEPOT_COVER_PROPS_V188) if (props[key] && arrival.cover?.[key] && arrival.original.cover?.[key])
         Object.assign(props[key], scouted ? { ...arrival.cover[key], coverV188: arrival.kind } : { ...arrival.original.cover[key], coverV188: null });
+    }
+    /**
+     * Owner decision Q-IF-3 (2026-12-05): the lower gallery shows the QZ17 cradles, the badged human cocoons and the
+     * Asphodèle recorder (bible §5.5), each examined with E (act4-depot-exhibits-v188.js). What the save already
+     * examined stays examined on a retry or a resume (the app records each one as it happens).
+     */
+    placeDepotExhibitsV188(options) {
+      if (!this.isBlackCocoonV121?.() || !this.blackCocoonV121) return null;
+      const tunnel = (this.platforms || []).find(entry => entry.id === 'bc121-continuous-tunnel');
+      const examined = normalizeDepotRevealV188(options.narrativeArchiveSave?.storyCampaignV188?.depotRevealV188)?.examined || [];
+      this.depotExhibitsV188 = placeDepotExhibitsV188(tunnel, examined);
+      return this.depotExhibitsV188;
+    }
+    depotExhibitCandidatesV188(actor) {
+      const list = this.depotExhibitsV188, state = this.blackCocoonV121;
+      if (!list?.length || !state || state.boarded || state.phase === 'cocoon' || actor !== this.player || !actor?.alive || actor.downed || this.mission?.state !== 'active') return [];
+      return list.filter(entry => Math.abs(centre(actor) - entry.x) <= entry.w / 2 + DEPOT_EXHIBIT_REACH_V188 && Math.abs(feet(actor) - entry.groundY) <= 45)
+        .map(entry => ({ kind: 'depot-exhibit-v188', category: 'action', target: entry, key: entry.id, distance: Math.abs(centre(actor) - entry.x),
+          prompt: tx(DEPOT_EXHIBITS_V188.find(item => item.id === entry.id).prompt) + (entry.examined ? (lang() === 'en' ? ' · AGAIN' : ' · À NOUVEAU') : '') }));
+    }
+    examineDepotExhibitV188(actor, exhibit) {
+      const spec = DEPOT_EXHIBITS_V188.find(item => item.id === exhibit?.id);
+      if (!spec) return false;
+      const first = !exhibit.examined; exhibit.examined = true;
+      this.setInteractionAnimation?.(actor, 'control-use', .6); this.audio?.ui?.();
+      this.pushCaption?.('mission', tx(spec.text));
+      const all = this.depotExhibitsV188.every(entry => entry.examined);
+      if (first && all) this.pushCaption?.('mission', tx(DEPOT_REVEAL_LINE_V188));
+      this.onEvent?.({ type: 'depot-exhibit-examined-v188', id: spec.id, first, all, campaignId: 'special-black-cocoon' });
+      return true;
+    }
+    /**
+     * Owner decision 2026-12-05 (Kappa): taken by its scouted approach, the hold waves come up that approach — the
+     * drained culvert and the ditch ladder (drain), or the foot of the industrial ladder e19 (fence) — alerted, and
+     * climb it (the generic mission navigation uses ladders). The other route keeps the original waves. Same count,
+     * same cap of six, same clock; saved like the original waves (descriptor x / groundY), so a resume keeps them.
+     */
+    addedDepotWaveFootV188() {
+      const arrival = this.addedDepotArrivalV188, state = this.blackCocoonV121;
+      if (!arrival || !state || state.route !== arrival.route) return null;
+      const ladder = (this.ladders || []).find(entry => entry.id === arrival.ladderId);
+      if (!ladder || !Number.isFinite(ladder.bottom)) return null;
+      return { x: ladder.x - 140, groundY: ladder.bottom, ladderId: ladder.id, approach: arrival.kind };
+    }
+    spawnBlackCocoonWaveV121() {
+      const foot = this.addedDepotWaveFootV188();
+      if (!foot) return super.spawnBlackCocoonWaveV121();
+      const active = (this.enemies || []).filter(enemy => enemy.alive).length;
+      if (active >= 6) return 0;
+      let spawned = 0;
+      for (let index = 0; index < Math.min(2, 6 - active); index += 1) {
+        if (this.blackCocoonSpawnV121(index ? 'enemy-006-runner' : 'enemy-005-warrior', foot.x - index * 80, foot.groundY, 'guard', true)) spawned += 1;
+      }
+      this.onEvent?.({ type: 'black-cocoon-wave', wave: this.blackCocoonV121.wavesSpawned, spawned, approach: foot.approach, ladderId: foot.ladderId, x: foot.x, groundY: foot.groundY });
+      return spawned;
     }
     /** MD-4: once, when the surface is reached by the scouted route: safe zone, grace and the checkpoint at the arrival. */
     updateAddedDepotArrivalV188() {
@@ -416,6 +474,13 @@ export function withAddedMissionsV188(Base) {
       if (m.runtime.fireClock >= .5) { m.runtime.fireClock = 0; this.damagePlayer(actor, R.observation.fireDamagePerSecond / 2, { source: 'company-fire-v188' }); }
     }
     updateEnemy(enemy, delta) {
+      // Kappa (2026-12-05): a wave creature still at the foot of the scouted approach heads for the ladder head; the
+      // tactics layer only pursues what it sees, so its patrol home is set on the surface (re-derived on a resume).
+      const foot = enemy?.alive && enemy.blackCocoonRoleV121 === 'guard' && ['hold', 'board'].includes(this.blackCocoonV121?.phase) ? this.addedDepotWaveFootV188() : null;
+      if (foot && enemy.tacticsV130 && enemy.tacticsV130.mode !== 'pursuit' && Math.abs(feet(enemy) - foot.groundY) < 30 && Math.abs(centre(enemy) - foot.x) < 700) {
+        const arrival = this.addedDepotArrivalV188;
+        Object.assign(enemy.tacticsV130, { mode: 'patrol', homeX: arrival.x - enemy.w / 2, homeY: arrival.groundY - enemy.h, lastKnown: null });
+      }
       if (enemy?.addedGraceV188 > 0) { enemy.addedGraceV188 = Math.max(0, enemy.addedGraceV188 - Math.max(0, Number(delta) || 0)); enemy.vx = 0; return; }
       return super.updateEnemy(enemy, delta);
     }
@@ -444,10 +509,16 @@ export function withAddedMissionsV188(Base) {
     }
     interactionCandidatesV188(actor = this.player) {
       const list = super.interactionCandidatesV188(actor);
+      // Q-IF-3: the depot exhibits join the cocoon's own actions; the nearest action wins (the shared selection takes the first).
+      if (this.depotExhibitsV188?.length) { const exhibits = this.depotExhibitCandidatesV188(actor); if (exhibits.length) return [...list, ...exhibits].sort((a, b) => a.distance - b.distance); }
       if (!this.addedMissionV188) return list;
       return [...this.addedCandidatesV188(actor).sort((a, b) => a.distance - b.distance), ...list.filter(entry => !(entry.kind === 'power' || entry.kind === 'objective-hold-v188'))];
     }
     interact(actor = this.player) {
+      if (this.depotExhibitsV188?.length && this.mission?.state === 'active') {
+        const pick = this.selectInteractionTargetV188?.(actor);
+        if (pick?.kind === 'depot-exhibit-v188') return this.examineDepotExhibitV188(actor, pick.target);
+      }
       const choice = this.addedMissionV188 && this.mission?.state === 'active' ? this.selectInteractionTargetV188?.(actor) : null;
       if (choice?.kind !== 'added-mission-v188') return super.interact(actor);
       const m = this.addedMissionV188, entry = this.addedPhaseV188().steps.find(item => item.key === choice.key);
@@ -515,6 +586,10 @@ export function withAddedMissionsV188(Base) {
       }
       const arrival = this.addedDepotArrivalV188;
       if (arrival && ctx && bc && !bc.boarded) drawAddedDepotArrivalV188(ctx, arrival, { drained: bc.route === 'cooling', english: lang() === 'en' });
+      if (this.depotExhibitsV188?.length && ctx && bc && !bc.boarded) {
+        const near = new Set(this.depotExhibitCandidatesV188(this.player).map(entry => entry.key));
+        for (const exhibit of this.depotExhibitsV188) drawDepotExhibitV188(ctx, exhibit, { time: this.mission?.elapsed || 0, english: lang() === 'en', highlight: near.has(exhibit.id) });
+      }
       const m = this.addedMissionV188;
       if (!m || !ctx) return;
       const p = m.places, pr = m.progress, y = p.floorY, ph = this.addedPhaseV188();
@@ -542,6 +617,30 @@ export function withAddedMissionsV188(Base) {
         }
         for (const d of pr.debris) { ctx.fillStyle = '#6d726e'; ctx.fillRect(d.x + Math.sin(d.phase) * 18, d.y + Math.cos(d.phase * .7) * 24, 18, 10); }
       } finally { ctx.restore(); }
+    }
+    // —— Q-IF-4 (2026-12-05): « La route du dépôt » drawn outdoors in the rain (route-depot-exterior-v188.js) ——
+    routeDepotExteriorV188() { return Boolean(this.addedMissionV188 && isRouteDepotExteriorV188(this.addedMissionV188.id)); }
+    routeDepotDrawOptionsV188() {
+      return { cameraX: this.camera?.x || 0, cameraY: this.camera?.y || 0, time: this.animationTime || this.mission?.elapsed || 0,
+        reducedMotion: Boolean(this.accessibilityRuntime?.reducedMotion || this.reducedMotion) };
+    }
+    drawBackdrop(ctx) {
+      if (!this.routeDepotExteriorV188()) return super.drawBackdrop(ctx);
+      drawRouteDepotBackdropV188(ctx, this.routeDepotDrawOptionsV188());
+    }
+    drawFloors(ctx) {
+      if (!this.routeDepotExteriorV188()) return super.drawFloors(ctx);
+      const options = this.routeDepotDrawOptionsV188();
+      for (const floor of (this.platforms || []).filter(platform => platform.floor)) drawRouteDepotGroundV188(ctx, floor, options);
+    }
+    // The colony's interior dressing (pipe shafts, ceiling cables, foreground pipes) has no place on the road.
+    drawMaintenancePipes(ctx) { return this.routeDepotExteriorV188() ? 0 : super.drawMaintenancePipes(ctx); }
+    drawCeilingCables(ctx) { return this.routeDepotExteriorV188() ? 0 : super.drawCeilingCables?.(ctx); }
+    drawForegroundPipes(ctx) { return this.routeDepotExteriorV188() ? 0 : super.drawForegroundPipes?.(ctx); }
+    drawForeground(ctx) {
+      if (!this.routeDepotExteriorV188()) return super.drawForeground(ctx);
+      this.drawHazardForegroundOverlays?.(ctx);
+      drawRouteDepotRainV188(ctx, this.routeDepotDrawOptionsV188());
     }
     drawHud(ctx) {
       super.drawHud(ctx);

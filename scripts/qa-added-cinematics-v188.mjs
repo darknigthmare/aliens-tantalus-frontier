@@ -1,6 +1,6 @@
 // V188 — Chromium QA of the added-mission cinematics on the real page (src/added-cinematics-v188.js):
 // CIN-21, CIN-73 (mission start), CIN-59 (the ridge of « L'atterrissage »), CIN-50 (the grille of « La route du
-// dépôt », helmet degradation), CIN-50-COURT (Act IV after CIN-50), CIN-10-ARRIÈRE (QZ-17 by the aft quay), then
+// dépôt », helmet degradation), the Act IV full replay of CIN-50 (marker cin-50-acte4), a CIN-A annex intro, CIN-10-ARRIÈRE (QZ-17 by the aft quay), then
 // the replay from Système → Cinématiques and one play with reduced motion.
 // Real inputs: the dev launcher (search field, launch button), Space (next shot), Escape and the PASSER button
 // (skip), E pressed or held in the level, clicks on the archive buttons.
@@ -57,9 +57,10 @@ async function waitOverlay(title, timeout = 20000) {
 const landed = () => page.waitForFunction(() => { const e = globalThis.__ATF_V51__.engine; return e.running && !e.paused && !e.dropshipHandoverBlocksV188?.() && e.addedMissionV188; }, null, { timeout: 30000 });
 const title = (id, language = 'fr') => CINEMATICS_V188[id].title[language];
 
-// —— Mission-start cinematics, the variant, the reprise ——
+// —— Mission-start cinematics, the variant, a CIN-A intro, the Act IV full replay of CIN-50 (2026-12-05) ——
 for (const [entryId, cin, language, how] of [['cinematic-trigger-cin-21', 'cin-21', 'fr', 'space'], ['cinematic-trigger-cin-73', 'cin-73', 'en', 'button'],
-  ['cinematic-trigger-cin-10-arriere', 'cin-10-arriere', 'fr', 'space'], ['cinematic-trigger-cin-50-court', 'cin-50-court', 'fr', 'escape']]) {
+  ['cinematic-trigger-cin-10-arriere', 'cin-10-arriere', 'fr', 'space'], ['cinematic-trigger-cin-a-sas', 'cin-a-sas', 'fr', 'space'],
+  ['cinematic-trigger-cin-50-acte4', 'cin-50', 'fr', 'escape']]) {
   if (only && !only.includes(cin)) continue;
   let snap; try { snap = await launch(entryId, language); } catch (error) { check(`${cin}: launched`, false, error.message); continue; }
   check(`${cin}: mission landed`, snap.status === 'ready', { landed: snap.landed, expected: snap.expected });
@@ -73,10 +74,10 @@ for (const [entryId, cin, language, how] of [['cinematic-trigger-cin-21', 'cin-2
   else { await page.keyboard.press('Escape'); await page.waitForTimeout(600); }
   check(`${cin}: closed by ${how}`, !(await overlay()));
   check(`${cin}: seen flag saved`, (await seen()).includes(cin), await seen());
+  if (entryId.endsWith('cin-50-acte4')) check('cin-50: Act IV replay marker saved', (await seen()).includes('cin-50-acte4'), await seen());
   const after = await engineState();
   check(`${cin}: play resumes`, after.running && !after.paused && after.state === 'active', after);
   if (cin === 'cin-10-arriere') check('cin-10-arriere: CIN-10 itself did not play', !(await seen()).includes('cin-10'));
-  if (cin === 'cin-50-court') check('cin-50-court: the full CIN-50 was not replayed', !(await page.evaluate(() => document.querySelector('.cinematic-v188'))));
 }
 
 // —— CIN-59 on the ridge (E pressed at the ridge marker) ——

@@ -433,3 +433,65 @@ recovery.push([REVIEW_DECISIONS_A_SUCCESSORS_20261206, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY REVIEW_DECISIONS_A_SUCCESSORS_20261206
+// BEGIN POST-PASSE-12 RECOVERY REVIEW_DECISIONS_B_SUCCESSORS_20261206
+import { REVIEW_DECISIONS_B_SUCCESSORS_20261206 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([REVIEW_DECISIONS_B_SUCCESSORS_20261206, {
+  "docs/development/AUDIT_CONTENU_V188.md": {
+    "7a6c9944c6a680f44799a42969bc921c9bbbaec4f719b980605a6b0504ef128c": [[0, 166567], "| CIN-50 (dégradation) | Sans dégradation, seulement au départ de l'Acte IV | **Partiel** : dégradation progressive ; aussi à la grille de `story-route-depot` ; reprise CIN-50-COURT (8 s) | Art définitif de la dégradation |\n", [166867, 166994], "| Annexes ajoutées (8) | — | Aucune cinématique prévue par la bible ; aucune ajoutée | — |\n", [167200, 172548]]
+  },
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "5cd305e7d8d6a4948aea25409af1e3e3fbf16e88cc436a750b3d89e5e105ab77": [[0, 183186]]
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "319095a48853e9c3f73815648a34e7a993a3309392fb5961ddfb4aac7b6f862c": [[0, 75605], [75883, 99644], "**Cinématiques ajoutées :** CIN-21, CIN-59, CIN-73 (CIN-49 n'est pas nécessaire : `story-route-depot` enchaîne sur CIN-50). Elles suivent les contraintes du §10. ~~**Non produites** (V188).~~ **[PARTIEL] V188 (2026-12-05)** : produites en placeholders Canvas (§56.26). Les huit annexes n'ont pas de cinématique dans cette bible ; aucune n'est ajoutée.\n", [100124, 203965], "| CIN-50 | Les dernières images | Acte IV | 35 s | [EXISTANT] V188 (placeholder Canvas) ; dégradation de caméra casque et déclenchement à la grille de `story-route-depot` ; reprise CIN-50-COURT (8 s) au départ de l'Acte IV si déjà vue (2026-12-05, §56.26) |\n", [204576, 694017], "| CIN-50-COURT | Départ de l'Acte IV quand CIN-50 a déjà été vue à la grille | 8 s | Dernières secondes de la caméra casque, puis « SIGNAL PERDU » |\n", [694210, 701713]]
+  },
+  "index.html": {
+    "3aad0153e4276fb8d8687136d1c79ac0f18e51237e653aa909236c9da49cc4e4": [[0, 26792], "          <div class=\"section-intro\"><div><p id=\"enemy-count-v88\" class=\"eyebrow\">DOSSIERS // COMPORTEMENTS & HABITATS</p><h2>Xénobiologie tactique</h2></div><div class=\"filter-row\"><select id=\"biology-filter\"><option value=\"all\">Toutes biologies</option><option>xenomorph</option><option>hybrid</option><option>pathogen</option><option>synthetic</option><option>human</option><option value=\"engineer\">Engineers / Ingénieurs</option><option>fauna</option></select><input id=\"enemy-search\" type=\"search\" placeholder=\"Drone, Reine, Newborn, Predalien…\"></div></div>\n", [27458, 45432]]
+  },
+  "package.json": {
+    "c75f7121bceb4eeefb7234eaa3165bedfb5d89e187d1530a56d354a9bd53518d": [[0, 9114], [9217, 30853]]
+  },
+  "scripts/i18n-tantalus-xeno-merge-v188.mjs": {
+    "c1a805dbe3cf63f34fca0e4fdbf70ac66be64024500058c9e75be93cf93cb95e": [[0, 98947], "      \"Elle s’engouffre dans un conduit… et ressort plus loin.\"\n", [99617, 108414], "      \"{0} affectés · {1} disponibles en réserve{2}\"\n", [108755, 110566]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "ec51aa540796ad546a677a4f263151aa92c33323df5111fab3de9cd97349ed7b": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a');\n", [20192, 48565]]
+  },
+  "scripts/verify-campaign-lethe-v163.mjs": {
+    "9df61f949e0e369e2811dd8a5bdaeb99766630b0a015837682a5b58997b73029": [[77, 25769], "    ARCHIVE_RELAY_CAMPAIGN_V122: campaign('special-archive-relay'), escapeHtml: String, formatCost: () => '',\n", [25937, 35179]]
+  },
+  "scripts/verify-campaign-story-v160.mjs": {
+    "501ad97619c033f7c877e971387dfce52a45f6bc261e28c2446b63828159196f": [[77, 41205], "    ARCHIVE_RELAY_CAMPAIGN_V122: campaign, escapeHtml: String, formatCost: () => '',\n", [41348, 65282], "    ARCHIVE_RELAY_CAMPAIGN_V122: campaign, escapeHtml: String, formatCost: () => '',\n", [65425, 82285]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "df9d23441848c304c88b204752f38e862acbf64c1aad2a165230c707697c3bff": [[0, 43281], [43463, 103973]]
+  },
+  "scripts/verify-story-cinematics-v188.mjs": {
+    "cb97c9c147c57d1a9a088f27cab5dc7a3b2b1456d7f034e669b0337373c1e96c": [[0, 1687], "  assert.deepEqual(CINEMATIC_IDS_V188, ['cin-00', 'cin-01', 'cin-p2', 'cin-02', 'cin-03', 'cin-p3-wren', 'cin-p3-ferro', 'cin-20', 'cin-10', 'cin-11', 'cin-qz17-retour', 'cin-doyenne', 'cin-31', 'cin-50', 'cin-51', 'cin-40', 'cin-41', 'cin-60', 'cin-61', 'cin-90-relay', 'cin-90-freight', 'cin-90-living', 'cin-92', 'cin-99-credits', 'cin-20-rook', 'cin-70', 'cin-71', 'cin-72', 'cin-cq-01', 'cin-cq-02', 'cin-cq-03', 'cin-cq-04', 'cin-cq-05', 'cin-cq-06', 'cin-voyage-full', 'cin-voyage-short', 'cin-voyage-wake', 'cin-10-arriere', 'cin-21', 'cin-50-court', 'cin-59', 'cin-73']); // V188: + the added-mission cinematics (added-cinematics-v188.js); V188 spec 006: + Act V and endings; spec 007: + the station cinematics; spec 011: + CQ-01 to CQ-06\n", [2600, 13757], "  assert.match(app, /event\\.campaignId === 'special-black-cocoon'\\) void playStoryCinematicV188\\('cin-50'\\)/);\n", [14144, 37018]]
+  },
+  "src/app.js": {
+    "cf3d53ced61acf044d8cb3120813ec39b6ad42e278e5e874439f94873e83ec0e": [[0, 8895], "import { addedMissionStartCinematicV188, addedEventCinematicV188, addedQz17ApproachCinematicV188 } from './added-cinematics-v188.js';\n", [9147, 10818], "import { getJumpReadinessV115, confirmJumpV115, cancelJumpV116, getJumpProgressV116, isJumpChargingV116, getShipWorldIdV116 } from './galaxy-jump-v115.js';\n", [10995, 11060], "import { isLocalDeveloperEnvironmentV119, isDeveloperShortcutV110, resolvePlayerViewV110, getCommandMissionsV110, commandMetricsV110 } from './player-surfaces-v110.js';\n", [11254, 19981], [20099, 83861], [84228, 105567], "  byId('save-state').textContent = `Profil ${saveSystem.profile} · ${RELEASE.version} · ${number(saveSystem.data.statistics.campaigns)} opérations · ${cloudUiV119?.sync ? (cloudUiV119.sync.state(saveSystem.profile) === 'local' ? 'LOCAL' : cloudUiV119.sync.state(saveSystem.profile) === 'synced' ? 'SYNC OK' : cloudUiV119.sync.state(saveSystem.profile) === 'offline' ? 'HORS LIGNE' : cloudUiV119.sync.state(saveSystem.profile) === 'conflict' ? 'CONFLIT' : 'CLOUD À VÉRIFIER') : 'LOCAL'}`;\n", [106162, 192912], [193768, 193863], [193955, 194176], "    return `<button class=\"world-node ${world.id === activeWorld.id ? 'active' : ''} ${unlocked ? '' : 'locked'} ${inOrbit ? 'in-orbit' : ''}\" data-world-id=\"${world.id}\" aria-controls=\"world-detail\" aria-current=\"${inOrbit ? 'location' : 'false'}\" title=\"${inOrbit ? 'Tantalus en orbite' : 'Sélectionner une destination'}\" style=\"left:${point.left}%;top:${point.top}%;--cell-col:${cell.col};--cell-row:${cell.row}\"><span class=\"world-node-code-v188\" aria-hidden=\"true\">${escapeHtml(worldShortCodeV188(world.name))}</span><span class=\"world-node-name-v188\">${escapeHtml(world.name)}${inOrbit ? ' · TANTALUS' : ''}</span></button>`;\n", [194987, 199355], [199624, 199779], [200167, 214647], "  const equipment = saveSystem.data.player.equipmentIds.map((id) => EQUIPMENT.find((entry) => entry.id === id)?.name || id);\n", [214820, 230791], [231158, 242143], [242376, 244677], [244798, 244869], "  sourcePanel.innerHTML = renderWeaponFidelityDossiersV170();\n  if (wasOpen) sourcePanel.querySelector('details').open = true;\n", [245085, 300108], "  // V188: « Le quai nord » opens on CIN-21, « Le moyeu » on CIN-73 (first launch, never on a mid-mission resume).\n", [300326, 339221], "    log.textContent = `ESCOUADE DÉPLOYÉE · ${event.members?.length || 0} alliés IA physiques · ${event.animationSheets || 0} plaques animées`;\n", [339425, 344112], "  if (event.type === 'special-operation-started' && event.campaignId === 'special-black-cocoon') void playStoryCinematicV188('cin-50');\n  // V188 added cinematics: CIN-59 on the ridge, CIN-50 at the depot grille, the CIN-50 reprise at Act IV once CIN-50 was seen.\n", [345472, 400537], "      runTimedMutation(() => procureCatalogItem(saveSystem.data, kind, source.find((item) => item.id === target.dataset.procureId)), 'Matériel acquis et persisté.');\n", [400854, 431610]]
+  },
+  "src/catalog-ui-v62.js": {
+    "8a33746fc16d07c902fadee2b7807956fd6bf90693ed3cc32af8f345ef714b56": [[0, 2641], [2656, 14574], [14971, 41988], "      this.developerModeV110 ? record.name : playerCatalogNameV110(record.name))) return;\n    const message = createElement(this.document, 'span', 'catalog-v62__media-status', 'MÉDIA VISUEL NON DOCUMENTÉ');\n", [42430, 42483], "    message.setAttribute('aria-label', `${this.developerModeV110 ? record.name : playerCatalogNameV110(record.name)} — média visuel non documenté`);\n", [42671, 45390], [45671, 47123], "    if (record.visual?.illustrationNote) {\n", [47180, 48557], "    if (technical && record.visual?.visualMode === 'static-pose') this.detail.append(createElement(this.document, 'p', 'catalog-v62__fact-note',\n", [48703, 49601], "    if (technical && record.catalogPolicyV105?.note) this.detail.append(createElement(this.document, 'p', 'catalog-v62__fact-note', record.catalogPolicyV105.note));\n", [49767, 50894], "    if (appearances && appearances !== CATALOG_UNKNOWN_V62) {\n", [50970, 51580], "    if (technical) appendDefinitionRows(this.document, canonData, record.canonFacts.source, { status: 'canon', ...valueOptions });\n", [51712, 51864], "    if (technical || canonData.children.length) this.detail.append(canonSection);\n", [51947, 52870], "    else if (record.visualReferenceV106?.sourceCredit) this.detail.append(createElement(this.document, 'p', 'catalog-v62__fact-note', `Référence visuelle : ${record.visualReferenceV106.sourceCredit}`));\n", [52979, 53854], [54156, 55549], "    const sources = [...(dossier?.sourceLinks || []).map(x => x.url), ...(weapon?.sourceUrl ? [weapon.sourceUrl] : [])];\n", [55687, 56681], "    section.append(createElement(this.document, 'p', 'catalog-v62__fact-note', geometry.canonicalName));\n", [57550, 59125], "    if (!reference) return;\n", [59263, 78527], "      if (!this.developerModeV110 && record.catalog === 'enemies') return;\n", [78635, 82386]]
+  },
+  "src/i18n-en-catalog-v185.js": {
+    "81ca5d9172f76c41d6ea9dc0108b3fba798c80e0c9beca8a43c8a0260156dafa": [[0, 907618], "\"Elle s’engouffre dans un conduit… et ressort plus loin.\": \"It dives into a duct… and comes out further on.\"\n", [908869, 980425], "\"{0} affectés · {1} disponibles en réserve{2}\": \"{0} assigned · {1} available in reserve{2}\"\n", [981142, 981146]]
+  },
+  "src/player-surfaces-v110.js": {
+    "4b0772b9ffc5d616635b4704d7a88c8cd1bb16fafbbb599293fb9000c65ea160": [[0, 2103], "  const label = identity.join(' — ');\n", [2408, 2506], [2714, 3595]]
+  },
+  "src/story-campaign-v188.js": {
+    "3805ccdd3e3828200671209a835b227f9434d12975c785d1e7800f4f6463a907": [[0, 380], [454, 1162], [1411, 3424], "  base.cinematicsSeen = [...new Set(cinematics.filter(id => typeof id === 'string' && /^cin-[a-z0-9-]{1,40}$/.test(id)))].slice(0, MAX_SEEN);\n", [3577, 4956], [5207, 5636], "  state.cinematicsSeen = [...state.cinematicsSeen, cinematicId].slice(-MAX_SEEN);\n", [5729, 20991]]
+  },
+  "src/story-cinematics-v188.js": {
+    "cb71b27dad15277fdbb864d73ed445c4ffe1d97d8fc333a3abaa6921be1adffa": [[0, 52920], "  const artId = addedCinematicArtIdV188(id); // CIN-50-COURT reuses CIN-50's corridor\n", [53027, 72669], "    drawHelmetDegradeV188(ctx, { strength: id === 'cin-50-court' ? .6 + progress * .4 : .12 + progress * .88, local, reducedMotion, W, H });\n", [72765, 79278]]
+  },
+  "styles.css": {
+    "ac1b34645d3e63cd4cf25f6b34278de00fa21ed316b386ba74d9a322fa3bb82e": [[0, 42950], [43143, 46055]]
+  },
+  "sw.js": {
+    "9653fc10ff864a6c69f1484a26723bda7becf0470c73026e2e15ad27e55a43fa": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a';\n", [206, 16904], [17055, 52870]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY REVIEW_DECISIONS_B_SUCCESSORS_20261206

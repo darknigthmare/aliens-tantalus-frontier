@@ -257,6 +257,9 @@ function initialProgress(campaignId, places) {
   return { purge: 0, valves: { junction: 0, habitation: 0, ring: 0 }, holdRemaining: R.holdSeconds, arrived: false };
 }
 
+/** IF-14: strip kept free of covers and pickups west of the S1 crank (px, 1 m = 51 px; [PROPOSÉ] ≈ 5 m). */
+export const STATION_S1_CRANK_CLEARANCE_V188 = 260;
+
 export function withStationMissionLevelsV188(Base) {
   if (Base.stationMissionLevelsV188) return Base;
   return class StationMissionLevelsV188 extends Base {
@@ -323,6 +326,7 @@ export function withStationMissionLevelsV188(Base) {
         for (const lift of this.lifts || []) if (lift.x < places.corridor.x1 && lift.x + lift.w > places.corridor.x0) {
           Object.assign(lift, { y: places.decks.low, controlledV130: false, stateV130: 'idle', dwellV130: 0, stationParkedV188: true });
         }
+        this.clearStationS1CrankV188(places);
       }
       if (campaignId === 'station-s4' && this.objective) {
         // The technical team’s shuttle docks at the quay: the extraction moves to the dock floor.
@@ -332,6 +336,36 @@ export function withStationMissionLevelsV188(Base) {
       this.stationDressingSectorV188 = { 'station-s1': 'ring', 'station-s2': 'hub', 'station-s3': 'lower', 'station-s4': 'hub' }[campaignId];
       this.stationLoaderV188 ||= new AsphodeleHubAssetLoaderV188();
       this.stationLoaderV188.preload([...ASPHODELE_MISSION_SLOT_IDS_V188, ...STATION_LEVEL_REUSED_PNGS_V188]);
+    }
+
+    /**
+     * IF-14 (owner decision 2026-12-05): the template's first cover and the M41A plate fell on the crank
+     * station (dock door − 70): a crate stood between the corridor and the crank, and the rifle plate,
+     * closer than the crank, took the E prompt. Both move west of a clear strip in front of the dock door.
+     * Runs before the depth corridor is built (outer mixin), so its footprints follow.
+     */
+    clearStationS1CrankV188(places) {
+      const crankX = places?.crank?.x;
+      if (!Number.isFinite(crankX)) return false;
+      const clear0 = crankX - STATION_S1_CRANK_CLEARANCE_V188, clear1 = (places.x?.dockDoor ?? crankX + 70);
+      const overlaps = (item) => item && item.x < clear1 && item.x + item.w > clear0;
+      let moved = 0;
+      for (const cover of this.covers || []) if (overlaps(cover)) { cover.x = clear0 - cover.w - 24; cover.stationCrankClearedV188 = true; moved += 1; }
+      if (overlaps(this.weaponPickup) && !this.weaponPickup.taken) {
+        const cover = (this.covers || []).find(entry => entry.stationCrankClearedV188);
+        this.weaponPickup.x = (cover ? cover.x : clear0) - this.weaponPickup.w - 30; moved += 1;
+      }
+      this.stationLevelV188.crankClearV188 = { x0: clear0, x1: clear1, moved };
+      return moved > 0;
+    }
+
+    /** At the crank, the crank wins over a pickup (IF-14): the pickups keep their own reach elsewhere. */
+    selectInteractionTargetV188(actor = this.player) {
+      const choice = super.selectInteractionTargetV188(actor);
+      if (!this.stationLevelV188 || choice?.kind === 'station-level-v188') return choice;
+      if (choice?.category !== 'pickup') return choice;
+      const crank = this.stationCandidatesV188(actor).find(entry => entry.key === 'crank');
+      return crank || choice;
     }
 
     /** Door plates, zone line and local plan read the station: a copy of the plan with the station names (ids, art and saves unchanged). */

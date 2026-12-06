@@ -80,8 +80,23 @@ export function prepareJumpV116(save, destination, worlds, now = Date.now()) {
 export function getJumpProgressV116(save, worlds, now = Date.now()) {
   const state = sanitizeJumpStateV116(save.galaxy?.jumpV116, worlds);
   if (!state) return null;
-  const remainingMs = Math.max(0, state.readyAt - finite(now));
+  // RM-6 (owner decision 2026-12-05): a countdown stored by a clock ahead of this one (another device, a dev fixture
+  // at a fixed date, a clock set back) never reads longer than the charge itself (« T−5587790279 s »).
+  const remainingMs = Math.min(JUMP_CHARGE_MS_V116, Math.max(0, state.readyAt - finite(now)));
   return { ...state, remainingMs, progress: Math.max(0, Math.min(1, 1 - remainingMs / JUMP_CHARGE_MS_V116)) };
+}
+
+/** RM-6: whether the stored charge started after `now` (clock moved backwards relative to the save). */
+export function jumpClockAheadV188(save, worlds, now = Date.now()) {
+  const state = sanitizeJumpStateV116(save.galaxy?.jumpV116, worlds);
+  return Boolean(state && state.phase === 'charging' && state.readyAt - finite(now) > JUMP_CHARGE_MS_V116);
+}
+/** RM-6: restart a charge stored ahead of the current clock at `now`, keeping its route; no fuel moves (fuel is
+ * charged only on arrival). Returns whether the save changed. */
+export function rebaseJumpClockV188(save, worlds, now = Date.now()) {
+  if (!jumpClockAheadV188(save, worlds, now) || !Number.isSafeInteger(now) || now < 0) return false;
+  save.galaxy.jumpV116 = { ...save.galaxy.jumpV116, startedAt: now, readyAt: now + JUMP_CHARGE_MS_V116 };
+  return true;
 }
 
 export function cancelJumpV116(save, worlds) {

@@ -8,6 +8,7 @@ import { CAMPAIGNS, WORLDS } from '../src/content.js';
 import { HUB_DECKS } from '../src/hub-opening-v88.js';
 import { ASPHODELE_ROOMS_V188 } from '../src/asphodele-hub-v188.js';
 import { CINEMATICS_V188, CINEMATIC_IDS_V188 } from '../src/story-cinematics-v188.js';
+import { ADDED_ANNEX_INTRO_CINEMATICS_V188 } from '../src/added-cinematics-v188.js';
 import { COLONY_LEVEL_PHASES_V188 } from '../src/colony-mission-levels-v188.js';
 import { STATION_LEVEL_PHASES_V188 } from '../src/station-mission-levels-v188.js';
 import { QUEENS_LEVEL_PHASES_V188 } from '../src/queens-mission-levels-v188.js';
@@ -231,14 +232,17 @@ export function buildDevCatalogV188() {
   }
   // V188 added cinematics (src/added-cinematics-v188.js): each one at its real trigger, not yet seen (it plays once).
   // CIN-21 / CIN-73 at the mission start; CIN-59 on the ridge and CIN-50 at the depot grille (walk there, E);
-  // the CIN-50 reprise at Act IV start with CIN-50 already seen; CIN-10's variant when QZ-17 is entered by the aft quay.
+  // Act IV start with CIN-50 already seen: the full CIN-50 replayed once (owner decision 2026-12-05, no reprise);
+  // CIN-10's variant when QZ-17 is entered by the aft quay; the CIN-A intros of the eight side missions (2026-12-05).
   for (const [id, fr, en, launch] of [
     ['cin-21', 'départ du « Quai nord »', 'start of “The north quay”', mission('story-quai-nord', { milestone: 'act2' })],
     ['cin-73', 'départ du « Moyeu »', 'start of “The hub”', mission('story-moyeu', { milestone: 'stations' })],
     ['cin-59', 'crête de « L’atterrissage » (E sur la crête)', 'ridge of “The landing” (E on the ridge)', mission('story-recuperation', { milestone: 'council' })],
     ['cin-50', 'grille de « La route du dépôt » (E maintenu)', 'grille of “The depot road” (hold E)', mission('story-route-depot', { milestone: 'act4', before: ['colony-c3'] })],
-    ['cin-50-court', 'départ de l’Acte IV, CIN-50 déjà vue', 'Act IV start, CIN-50 already seen', mission('special-black-cocoon', { milestone: 'interlude', cinematicsSeen: ['cin-50'] })],
-    ['cin-10-arriere', 'QZ-17 par le quai arrière', 'QZ-17 by the aft quay', mission('special-narrative-qz17', { milestone: 'act2', landingSite: 'sas-arriere' })]])
+    ['cin-50-acte4', 'départ de l’Acte IV, CIN-50 déjà vue : rejouée en entier', 'Act IV start, CIN-50 already seen: replayed in full', mission('special-black-cocoon', { milestone: 'interlude', cinematicsSeen: ['cin-50'] })],
+    ['cin-10-arriere', 'QZ-17 par le quai arrière', 'QZ-17 by the aft quay', mission('special-narrative-qz17', { milestone: 'act2', landingSite: 'sas-arriere' })],
+    ...Object.entries(ADDED_ANNEX_INTRO_CINEMATICS_V188).map(([campaignId, id]) => [id, `départ de « ${campaignLabel(campaignId).fr} »`, `start of “${campaignLabel(campaignId).en}”`,
+      mission(campaignId, /^colony-/.test(campaignId) ? sideColonyRecipe(campaignId) : { milestone: 'stations', ...(STATION_SIDE_BEFORE[campaignId] ? { before: STATION_SIDE_BEFORE[campaignId] } : {}) })])])
     add(`cinematic-trigger-${id}`, 'cinematics', L(`Déclencheur ${id.toUpperCase()} · ${fr}`, `Trigger ${id.toUpperCase()} · ${en}`), launch,
       { sceneId: `mission:${launch.campaignId}#${id}`, keywords: `déclencheur trigger ${id}` });
   // Special operations (V131 and earlier), outside the chapters already listed.

@@ -1,3 +1,4 @@
+import { playerEquipmentNameV188 } from '../src/equipment-names-fr-v188.js';
 import { colonyPreparationCrewV188 } from '../src/colony-mission-levels-v188.js';
 import { missionLoadoutVerdictV188 } from '../src/mission-register-v188.js';
 // V188 owner decision A: the operation plan names what a faithful MIRE archive brings back (renderOperationPlan).
@@ -343,7 +344,7 @@ test('the actual app renderer atomically selects plans and records readings whil
     getOperationBrief, resolveCrewDefinitionV85: m => m, getSpecialOperationByCampaignIdV67: () => null,
     isSoloSpecialOperationV131: () => true, getAlphaBravoStrategicRecoveryV69: () => ({ canAbandon: false }),
     APC_CONVOY_CAMPAIGN_V121: campaign('special-apc-convoy'), BLACK_COCOON_CAMPAIGN_V121: campaign('special-black-cocoon'),
-    ARCHIVE_RELAY_CAMPAIGN_V122: campaign('special-archive-relay'), escapeHtml: String, formatCost: () => '',
+    ARCHIVE_RELAY_CAMPAIGN_V122: campaign('special-archive-relay'), escapeHtml: String, formatCost: () => '', playerEquipmentNameV188, currentLanguageV185: () => 'fr',
     byId: id => id === 'operation-plan' ? root : id === 'operation-launch' ? launch : null,
     launchCampaign: c => launches.push(c.id), abandonBlockedOperationV69() {}, renderCommandMissionsV110() {},
     toast: message => errors.push(message) };

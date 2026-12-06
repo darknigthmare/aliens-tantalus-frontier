@@ -8,6 +8,9 @@
 export const PROVISIONAL_PLAQUE_SCHEMA_V188 = 188;
 export const PROVISIONAL_PLAQUE_ADMISSION_V188 = 'provisional-plaque-purchasable';
 export const PROVISIONAL_PLAQUE_LABEL_V188 = 'PLAQUE PROVISOIRE · ILLUSTRATION À PRODUIRE';
+/** RM-5 (owner decision 2026-12-05): what the player reads under the same drawing (the armoury's schematic); the
+ * production label above stays for developer mode and the dev docs. */
+export const PROVISIONAL_PLAQUE_PLAYER_LABEL_V188 = 'SCHÉMA DE L’ARMURERIE';
 
 const METAL = '#3b3f3c', DARK = '#2a2c2b', WOOD = '#5b4632', LIGHT = '#6a706b';
 /** Named Canvas placeholder slots. Origin = rear of the receiver on the bore
@@ -107,7 +110,7 @@ export function drawProvisionalPlaqueV188(ctx, weapon, width = 320, height = 160
   return true;
 }
 /** DOM mount for the armory card and dossier. Returns the figure, or null when no 2D canvas exists. */
-export function mountProvisionalPlaqueV188(document, target, weapon, label = '') {
+export function mountProvisionalPlaqueV188(document, target, weapon, label = '', { developer = true } = {}) {
   if (!document || !target || !hasProvisionalPlaqueV188(weapon)) return null;
   const canvas = document.createElement('canvas');
   canvas.width = 320; canvas.height = 160;
@@ -118,12 +121,12 @@ export function mountProvisionalPlaqueV188(document, target, weapon, label = '')
   figure.dataset.provisionalPlaqueV188 = weapon.id;
   figure.dataset.placeholderSlot = provisionalPlaqueSlotV188(weapon);
   figure.dataset.slotV188 = armoryPlaqueSlotV188(weapon);
-  figure.setAttribute('aria-label', `${label || weapon.name} — plaque provisoire dessinée, illustration à produire`);
+  figure.setAttribute('aria-label', developer ? `${label || weapon.name} — plaque provisoire dessinée, illustration à produire` : `${label || weapon.name} — schéma de l’armurerie`);
   figure.style.margin = '0'; figure.style.width = '100%'; figure.style.textAlign = 'center';
   canvas.style.width = '100%'; canvas.style.height = 'auto'; canvas.setAttribute('aria-hidden', 'true');
   const caption = document.createElement('figcaption');
   caption.className = 'catalog-v62__media-status';
-  caption.textContent = PROVISIONAL_PLAQUE_LABEL_V188;
+  caption.textContent = developer ? PROVISIONAL_PLAQUE_LABEL_V188 : PROVISIONAL_PLAQUE_PLAYER_LABEL_V188;
   figure.append(canvas, caption);
   target.append(figure);
   return figure;

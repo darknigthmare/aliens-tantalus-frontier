@@ -51,6 +51,7 @@ const LABELS = Object.freeze({
   claims: 'Faits documentés',
   damage: 'Dégâts',
   description: 'Description',
+  name: 'Nom',
   exact: 'Identité exacte',
   encounterWorldIds: 'Mondes de rencontre',
   encounterStatus: 'Statut de la rencontre',
@@ -322,6 +323,14 @@ const seatSummaryPartsV188 = seats => {
 // Enum ids shown beside their label in developer mode, never to the player.
 const rawEnumIdsV188 = (key, rawValue, catalog) => (Array.isArray(rawValue) ? rawValue : [rawValue])
   .filter(entry => typeof entry === 'string' && catalogValueLabelV188(key, entry, { catalog }));
+
+/** RM-5 (2026-12-05): a canonical model name without its dated work citation, for the player's screen. */
+export function playerCanonicalNameV188(name) {
+  return String(name || '').replace(/\s*\(([^()]*)\)\s*$/u, (whole, inner) => {
+    const kept = inner.split(/\s*,\s*/u).filter(part => !/\b(?:19|20|21|22)\d{2}\b/u.test(part));
+    return kept.length ? ` (${kept.join(', ')})` : '';
+  });
+}
 
 function appendDefinitionRows(documentRef, target, values, options = {}) {
   for (const [key, rawValue] of visibleEntries(values)) {
@@ -820,10 +829,11 @@ export class CatalogWorkbenchV62 {
   renderMissingMedia(target, record) {
     // V188: a weapon admitted with a provisional plaque shows its drawn Canvas plaque (no image).
     if (record.catalog === 'weapons' && mountProvisionalPlaqueV188(this.document, target, WEAPONS_V188.find(entry => entry.id === record.id),
-      this.developerModeV110 ? record.name : playerCatalogNameV110(record.name))) return;
-    const message = createElement(this.document, 'span', 'catalog-v62__media-status', 'MÉDIA VISUEL NON DOCUMENTÉ');
+      this.developerModeV110 ? record.name : playerCatalogNameV110(record.name), { developer: Boolean(this.developerModeV110) })) return;
+    // RM-5 (owner decision 2026-12-05): the player reads the archive's own voice; the production status stays in developer mode.
+    const message = createElement(this.document, 'span', 'catalog-v62__media-status', this.developerModeV110 ? 'MÉDIA VISUEL NON DOCUMENTÉ' : 'AUCUNE IMAGE AUX ARCHIVES');
     message.dataset.catalogMediaMissing = record.id;
-    message.setAttribute('aria-label', `${this.developerModeV110 ? record.name : playerCatalogNameV110(record.name)} — média visuel non documenté`);
+    message.setAttribute('aria-label', this.developerModeV110 ? `${record.name} — média visuel non documenté` : `${playerCatalogNameV110(record.name)} — aucune image aux archives`);
     target.append(message);
   }
 
@@ -871,6 +881,9 @@ export class CatalogWorkbenchV62 {
     }
     const header = createElement(this.document, 'header', 'catalog-v62__detail-header');
     const technical = this.developerModeV110 || record.catalog !== 'enemies';
+    // RM-5 (owner decision 2026-12-05): production notes (illustration status, sources, fidelity, adaptation caveats)
+    // are developer evidence for every catalogue; `technical` keeps only its naming role for the player.
+    const production = Boolean(this.developerModeV110);
     const animationControls = createElement(this.document, 'div');
     this.root.classList.toggle('catalog-v119__vehicle-workbench', this.catalogs.length === 1 && this.catalogs[0] === 'vehicles');
     const preview = record.catalog === 'vehicles' ? this.renderVehicleShowroomV119(record, animationControls)
@@ -888,7 +901,7 @@ export class CatalogWorkbenchV62 {
     this.detail.append(header);
     // Player-facing illustration limits belong beside the image, not in the
     // developer evidence section. Never expose generation receipts or hashes.
-    if (record.visual?.illustrationNote) {
+    if (production && record.visual?.illustrationNote) {
       const caption = createElement(this.document, 'p', 'catalog-v62__fact-note');
       caption.dataset.illustrationCaption = record.id;
       const parts = [record.visual.visualLabel, record.visual.illustrationNote].filter(Boolean);
@@ -907,13 +920,13 @@ export class CatalogWorkbenchV62 {
         : 'Dossier disponible. Aucun spécimen rencontré dans cette campagne. Le laboratoire ne déverrouille pas la découverte.'));
       this.detail.append(section);
     }
-    if (technical && record.visual?.visualMode === 'static-pose') this.detail.append(createElement(this.document, 'p', 'catalog-v62__fact-note',
+    if (production && record.visual?.visualMode === 'static-pose') this.detail.append(createElement(this.document, 'p', 'catalog-v62__fact-note',
       record.visual.usage === 'catalog-inspection-only'
         ? 'Vue d’inspection fixe ; cette adaptation ne produit aucune animation'
         : `${importWalkV107(record.id) ? `Aperçu fixe du dossier · ${importWalkV107(record.id).label} · cycle de marche disponible en campagne, BIOFORGE et Trials${getEnemyImportAttackV109(getEnemyStaticPoseV96(record.id)) ? ' ; frappe légère uniquement dans Xeno Trials' : ''}` : 'Pose fixe native · animations manquantes'} · ${record.visual.historicalBehaviorPreserved ? 'comportement historique conservé' : record.combatBehavior ? 'comportement spécifique documenté et adapté' : 'comportement de campagne simplifié'} · adaptation du projet, fidélité canonique non certifiée.`));
     // Keep playback next to its portrait even when a fourth comparison wraps.
     if (animationControls.children.length) this.detail.append(animationControls);
-    if (technical && record.catalogPolicyV105?.note) this.detail.append(createElement(this.document, 'p', 'catalog-v62__fact-note', record.catalogPolicyV105.note));
+    if (production && record.catalogPolicyV105?.note) this.detail.append(createElement(this.document, 'p', 'catalog-v62__fact-note', record.catalogPolicyV105.note));
     if (record.catalog === 'enemies' && !record.documentaryReferenceV105) this.renderGameplayScaleV72(record);
     this.detail.append(renderTaxonomyPath(this.document, record, technical, Boolean(this.developerModeV110)));
     if (record.catalogPolicyV105?.personnel) {
@@ -927,7 +940,7 @@ export class CatalogWorkbenchV62 {
 
     const canonSection = this.renderSection('FAITS DE RÉFÉRENCE', 'canon');
     const appearances = record.canonFacts.source?.work;
-    if (appearances && appearances !== CATALOG_UNKNOWN_V62) {
+    if (production && appearances && appearances !== CATALOG_UNKNOWN_V62) {
       const observations = this.renderSection('APPARITIONS / RÉFÉRENCES', 'appearances');
       observations.append(createElement(this.document, 'p', 'catalog-v62__fact-note', appearances));
       this.detail.append(observations);
@@ -936,10 +949,10 @@ export class CatalogWorkbenchV62 {
     // Weapon, equipment and vehicle dossiers show their source rows to the player
     // too (technical above); only developer mode adds the raw enum ids.
     const valueOptions = { catalog: record.catalog, technical: Boolean(this.developerModeV110), player: !this.developerModeV110 };
-    if (technical) appendDefinitionRows(this.document, canonData, record.canonFacts.source, { status: 'canon', ...valueOptions });
+    if (production) appendDefinitionRows(this.document, canonData, record.canonFacts.source, { status: 'canon', ...valueOptions });
     appendDefinitionRows(this.document, canonData, record.canonFacts.claims, { status: 'canon', ...valueOptions });
     canonSection.append(canonData);
-    if (technical || canonData.children.length) this.detail.append(canonSection);
+    if (production || canonData.children.length) this.detail.append(canonSection);
 
     if (!record.documentaryReferenceV105) {
       const gameplaySection = this.renderSection('STATISTIQUES DE GAMEPLAY', 'gameplay');
@@ -955,7 +968,7 @@ export class CatalogWorkbenchV62 {
 
     // V188: sheet ids, clip ids and identity statuses stay developer evidence.
     if (this.developerModeV110) this.renderMediaSection(record);
-    else if (record.visualReferenceV106?.sourceCredit) this.detail.append(createElement(this.document, 'p', 'catalog-v62__fact-note', `Référence visuelle : ${record.visualReferenceV106.sourceCredit}`));
+    // RM-5 (2026-12-05): the visual source credit is developer evidence (shown in the media section above).
     this.renderBiologySection(record);
     this.renderSizeSection(record);
     if (record.catalog === 'vehicles') this.renderVehicleStationsV119(record);
@@ -972,6 +985,9 @@ export class CatalogWorkbenchV62 {
     const weapon = record.catalog === 'weapons' ? resolveAlienBaseWeaponReferenceV1(record.id) : null;
     if (!dossier && !master && !weapon) return;
     const technical = Boolean(this.developerModeV110);
+    // RM-5 (2026-12-05, option A): the player keeps one short archive line naming the work; the documentary notes
+    // and the outside reference links stay developer evidence, and a record without a documented work shows nothing.
+    if (!technical && !dossier?.sourceWork && !weapon?.work) return;
     const section = this.renderSection(technical ? 'RÉFÉRENCES PARTAGÉES — APERÇU DOCUMENTAIRE' : 'RÉFÉRENCES', 'shared-alien-base-v1');
     if (technical) section.dataset.sharedIdentity = master?.id || dossier?.id || weapon?.id || '';
     section.append(createElement(this.document,'p','catalog-v62__fact-note',
@@ -988,7 +1004,7 @@ export class CatalogWorkbenchV62 {
       'Recherche uniquement : modèle non admis dans les armes jouables.'));
     if (technical) section.append(createElement(this.document,'p','catalog-v62__fact-note',
       'Projection documentaire ; aucune certification 1:1, admission gameplay ou validation canonique des rapprochements en attente.'));
-    const sources = [...(dossier?.sourceLinks || []).map(x => x.url), ...(weapon?.sourceUrl ? [weapon.sourceUrl] : [])];
+    const sources = technical ? [...(dossier?.sourceLinks || []).map(x => x.url), ...(weapon?.sourceUrl ? [weapon.sourceUrl] : [])] : [];
     for (const raw of [...new Set(sources)].slice(0,3)) {
       let url;
       try { url = new URL(raw); } catch { continue; }
@@ -1007,7 +1023,16 @@ export class CatalogWorkbenchV62 {
     const section = this.renderSection('IDENTIFICATION DU MODÈLE', 'weapon-reference-v120');
     section.dataset.weaponGeometry = geometry.baseId;
     section.dataset.weaponReferenceStatus = reference.status;
-    section.append(createElement(this.document, 'p', 'catalog-v62__fact-note', geometry.canonicalName));
+    // RM-5 (2026-12-05): the player's model line drops the film citation (« Flamethrower (Nostromo, Alien 1979) » reads
+    // « Flamethrower (Nostromo) »); the developer view keeps the full canonical name.
+    section.append(createElement(this.document, 'p', 'catalog-v62__fact-note', this.developerModeV110 ? geometry.canonicalName : playerCanonicalNameV188(geometry.canonicalName)));
+    // RM-5 (2026-12-05): the player reads the armourer's line; plate status, caveat, cited rate and links are developer evidence.
+    if (!this.developerModeV110) {
+      section.append(createElement(this.document, 'p', 'catalog-v62__fact-note', coverage.isFinishVariant
+        ? 'Finition du modèle de base : mêmes lignes, réglages propres à cette série.' : 'Modèle référencé à l’armurerie du Tantalus.'));
+      this.detail.append(section);
+      return;
+    }
     section.append(createElement(this.document, 'p', 'catalog-v62__fact-note', coverage.isFinishVariant
       ? 'Cette finition partage le visuel du modèle de base ; ses réglages de jeu sont conservés.'
       : geometry.primaryMedia.dedicatedNativePlate ? 'Illustration dédiée du modèle ; pose fixe d’inspection.'
@@ -1031,7 +1056,7 @@ export class CatalogWorkbenchV62 {
 
   renderVehicleReferenceV122(record) {
     const reference = record?.catalog === 'vehicles' ? record.vehicleReferenceV122 : null;
-    if (!reference) return;
+    if (!reference || !this.developerModeV110) return; // RM-5 (2026-12-05): production drawings and their limits are developer evidence.
     // Production drawings attest a design, not its final filmed geometry or
     // official crew/performance. Keep these limits beside the player portrait.
     const section = this.renderSection('RÉFÉRENCE DE PRODUCTION', 'vehicle-reference-v122');
@@ -1328,7 +1353,7 @@ export class CatalogWorkbenchV62 {
       for (const note of size.notes) section.append(createElement(this.document, 'p', 'catalog-v62__fact-note', note));
     }
     if (!comparison) {
-      if (!this.developerModeV110 && record.catalog === 'enemies') return;
+      if (!this.developerModeV110) return; // RM-5 (2026-12-05): no production note on the player's screen.
       section.append(createElement(this.document, 'p', 'catalog-v62__fact-note', 'Aucune dimension physique vérifiée et sourcée : comparateur masqué.'));
       this.detail.append(section);
       return;
