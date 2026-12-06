@@ -189,3 +189,43 @@ test('Q-IF-4-d: no held crossing — E at the culvert does nothing; the drain ap
   assert.equal(isPublicDistributionPathV86('scripts/verify-depot-ditch-reviewed-20261206-v188.mjs'), true);
   assert.equal(isPublicDistributionPathV86('scripts/verify-depot-ditch-reviewed-20261206-v188.mjs', { built: true }), false);
 });
+
+// ------------------------------------------------------------------------------------- RM-5-b-4 Covenant's icon
+test('RM-5-b-4: Covenant\'s pinned page is unchanged; the site root gains /favicon.ico, derived from the game icon', async () => {
+  const { SITE_ICON_20261206, SITE_ICON_SOURCE_20261206, siteIconBytes20261206, siteIconPathAdmission20261206, verifySiteIcon20261206 }
+    = await import('./public-site-icon-20261206.mjs');
+  const covenant = read('dlc/covenant/index.html');
+  assert.doesNotMatch(covenant, /rel="?icon/, 'the reviewed Covenant page still declares no icon: the browser falls back to /favicon.ico');
+  const icon = readFileSync(new URL(SITE_ICON_20261206.path, root));
+  assert.ok(icon.equals(siteIconBytes20261206(readFileSync(new URL(SITE_ICON_SOURCE_20261206, root)))));
+  assert.deepEqual([icon.readUInt16LE(2), icon.readUInt16LE(4), icon.readUInt32LE(18)], [1, 1, 22], 'one ICO image');
+  assert.equal(icon.subarray(22, 26).toString('latin1'), '\x89PNG');
+  assert.deepEqual(await verifySiteIcon20261206(new URL('../', import.meta.url).pathname), { ok: true });
+  assert.equal(isPublicDistributionPathV86('favicon.ico', { built: true }), true);
+  assert.equal(siteIconPathAdmission20261206('favicon.ico', { directory: true }), false);
+  assert.equal(isPublicDistributionPathV86('scripts/public-site-icon-20261206.mjs'), true);
+  assert.equal(isPublicDistributionPathV86('scripts/public-site-icon-20261206.mjs', { built: true }), false);
+  assert.match(read('scripts/build.mjs'), /await copySiteIcon20261206\(root, output\);/);
+  assert.match(read('scripts/verify-public-release-v86.mjs'), /await verifySiteIcon20261206\(root\);/);
+  assert.match(read('scripts/dev.mjs'), /'\.ico': 'image\/x-icon'/);
+  // A file is served before any rewrite; the SPA fallback would otherwise answer /favicon.ico with the game page.
+  const fallback = JSON.parse(read('vercel.json')).rewrites.find(row => row.destination === '/index.html');
+  assert.equal(new RegExp('^' + fallback.source + '$').test('/favicon.ico'), true, 'only the file itself keeps /favicon.ico an icon');
+});
+
+// ------------------------------------------------------------------------------------- Xeno Trials in the main deployment
+test('Xeno Trials: the standalone edition ships in the main deployment at /xeno-trials.html (and /xeno-trials)', () => {
+  const config = JSON.parse(read('vercel.json'));
+  assert.equal(config.buildCommand, 'npm run build'); assert.equal(config.outputDirectory, 'dist');
+  assert.ok(config.rewrites.some(row => row.source === '/xeno-trials' && row.destination === '/xeno-trials.html'));
+  const fallback = config.rewrites.find(row => row.destination === '/index.html'), pattern = new RegExp('^' + fallback.source + '$');
+  for (const path of ['/xeno-trials', '/xeno-trials.html']) assert.equal(pattern.test(path), false, `${path} is not the game page`);
+  assert.match(read('scripts/build.mjs'), /for \(const path of \['xeno-trials\.html', 'xeno-trials-standalone\.css'\]\)/);
+  for (const path of ['xeno-trials.html', 'xeno-trials-standalone.css', 'src/xeno-trials-standalone.js', 'src/xeno-trials-standalone-save.js'])
+    assert.equal(isPublicDistributionPathV86(path, { built: true }), true, path);
+  const ignored = read('.vercelignore').split('\n').map(line => line.trim());
+  for (const path of ['xeno-trials.html', 'xeno-trials-standalone.css', 'src', 'src/**']) assert.ok(!ignored.includes(path), `${path} is uploaded`);
+  assert.ok(ignored.includes('dist-xeno-trials'), 'the separate package stays out of the upload');
+  for (const doc of ['docs/development/QUESTIONS_PROPRIETAIRE_V188.md', 'docs/development/AUDIT_CONTENU_V188.md'])
+    assert.match(read(doc), /même déploiement[^\n]*\/xeno-trials\.html/, `${doc} says it ships in the same deployment`);
+});

@@ -32,6 +32,7 @@ import { copyMerDesChagrinsRuntime20261125 } from './mer-des-chagrins-admission-
 import { MER_CATALOG_20261206 } from './mer-des-chagrins-catalog-20261206.mjs';
 import { copyExpeditionVoicePublicFiles20261206 } from './public-expedition-voice-20261206.mjs';
 import { copyExpeditionEnglishPublicFiles20261206 } from './public-expedition-english-20261206.mjs';
+import { copySiteIcon20261206 } from './public-site-icon-20261206.mjs';
 import { copyAlienBlackoutPublicFiles20261206 } from './public-alien-blackout-admissions-20261206.mjs';
 import { resolveSafeBuildOutput } from './build-output-guard.mjs';
 import { writeAudioManifestV77 } from './audio-scan-v77.mjs';
@@ -96,6 +97,8 @@ await copyAlienBlackoutPublicFiles20261206(root, output);
 await copyExpeditionVoicePublicFiles20261206(root, output);
 // Owner decision 2026-12-06 (RM-5-b-3): the expeditions' English copies (exact pins, dlc/expedition-english/).
 await copyExpeditionEnglishPublicFiles20261206(root, output);
+// Owner decision 2026-12-06 (RM-5-b-4): /favicon.ico, derived from the game icon (Covenant opened directly has none).
+await copySiteIcon20261206(root, output);
 await cp(join(root, 'user-reference-library-v100.css'), join(output, 'user-reference-library-v100.css'));
 await cp(join(root, 'specimen-bench-v106.css'), join(output, 'specimen-bench-v106.css'));
 await cp(join(root, 'command-v110.css'), join(output, 'command-v110.css'));
