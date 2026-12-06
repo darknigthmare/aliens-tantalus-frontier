@@ -224,10 +224,15 @@ function cancelOrdinaryCrisisV188(save) {
   save.hub.activeCrisis = null;
   return typeof active.id === 'string' ? active.id : 'crisis';
 }
+// Owner decision 2026-12-05 (Q-IF-1): the quarantine brings one creature, tougher (hub-interlude-hunt-v188.js), not four.
+function oneInterludeCreatureV188(save, crisis) {
+  if (crisis?.id && save?.hub?.activeCrisis && typeof save.hub.activeCrisis === 'object' && save.hub.activeCrisis.id === crisis.id) save.hub.activeCrisis.count = 1;
+  return crisis;
+}
 export function startInterludeV188(save, createCrisis) {
   if (!interludeDueV188(save) || typeof createCrisis !== 'function') return null;
   const replaced = cancelOrdinaryCrisisV188(save);
-  const crisis = createCrisis(save, { ...INTERLUDE_CRISIS_V188, force: true });
+  const crisis = oneInterludeCreatureV188(save, createCrisis(save, { ...INTERLUDE_CRISIS_V188, force: true }));
   if (!crisis?.id) return null;
   const story = normalizeStoryCampaignV188(save.storyCampaignV188);
   story.interlude = { phase: 'alert', crisisId: crisis.id, outcome: null }; save.storyCampaignV188 = story;
@@ -252,7 +257,7 @@ export function reconcileInterludeCrisisV188(save, createCrisis) {
     if (active.resolved === true && alerts.some(alert => alert?.id === `alert-${active.id}-resolved`)) return advanceInterlude(save, story, { crisisCleared: true }) ? 'cleared' : null;
   }
   if (active && active.resolved !== true) save.hub.activeCrisis = null;
-  const crisis = createCrisis(save, { ...INTERLUDE_CRISIS_V188, force: true });
+  const crisis = oneInterludeCreatureV188(save, createCrisis(save, { ...INTERLUDE_CRISIS_V188, force: true }));
   if (!crisis?.id) return null;
   story.interlude = { ...interlude, crisisId: crisis.id }; save.storyCampaignV188 = story;
   return 'rearmed';

@@ -414,13 +414,18 @@ export class HubGame extends HubGameV50 {
     this.crisisSheets = new Map(Object.entries(CRISIS_SPRITES).map(([kind, source]) => [kind, createImage(source)]));
     this.traversalImages = new Map(Object.entries(HUB_TRAVERSAL_ART_FILES).map(([kind, source]) => [kind, createImage(source)]));
     this.v51Initialized = false;
+    // V188 owner decision 2026-12-05 (Q-IF-2): holding F or Enter fires continuously, as in missions.
+    this.fireHeldV188 = new Set();
     globalThis.addEventListener?.('keydown', (event) => {
       if (!this.running || event.repeat || event.defaultPrevented || isHubUiKeyTargetV119(event.target)) return;
       if (event.code === 'KeyF' || event.code === 'Enter') {
         event.preventDefault?.();
+        this.fireHeldV188.add(event.code);
         this.fire();
       }
     });
+    globalThis.addEventListener?.('keyup', (event) => this.fireHeldV188.delete(event.code));
+    globalThis.addEventListener?.('blur', () => this.fireHeldV188.clear());
   }
 
   start(hubState = {}, { editorProject = null } = {}) {
@@ -435,6 +440,7 @@ export class HubGame extends HubGameV50 {
     this.player.crouching = false;
     this.player.climbing = false;
     this.player.fireClock = 0;
+    this.fireHeldV188?.clear();
     this.player.invulnerability = 0;
     this.projectiles = [];
     this.configureTraversal();
@@ -562,7 +568,7 @@ export class HubGame extends HubGameV50 {
   }
 
   setControl(control, active) {
-    if (control === 'fire') { if (active) this.fire(); return; }
+    if (control === 'fire') { if (active) { (this.fireHeldV188 ??= new Set()).add('control'); this.fire(); } else this.fireHeldV188?.delete('control'); return; }
     if (control === 'crouch') {
       active ? this.keys.add('KeyC') : this.keys.delete('KeyC');
       return;
@@ -618,6 +624,7 @@ export class HubGame extends HubGameV50 {
     this.jumpQueued = Math.max(0, this.jumpQueued - delta);
     this.roomChangePulse = Math.max(0, this.roomChangePulse - delta);
     this.player.fireClock = Math.max(0, this.player.fireClock - delta);
+    if (this.fireHeldV188?.size) this.fire();
     this.player.invulnerability = Math.max(0, this.player.invulnerability - delta);
     this.player.shockClock = Math.max(0, (this.player.shockClock || 0) - delta);
     this.hangarHazardCooldown = Math.max(0, (this.hangarHazardCooldown || 0) - delta);

@@ -6,7 +6,7 @@
 // arrival is settled by the existing jump rules (`prepareJumpV116` → `confirmJumpV115`, fuel debited on
 // arrival, `arriveVoyageV188`). A save written at any step resumes at that step.
 //
-// Numbers marked [PROPOSÉ] are project choices (bible §13.8). MU/TH/UR is the project's ship computer (§1).
+// Numbers marked [PROPOSÉ] are project choices (bible §13.8). ARGOS is the project's ship computer (§1).
 import { WORLDS } from './content-core-v50.js';
 import { getJumpReadinessV115, prepareJumpV116, confirmJumpV115, getShipWorldIdV116, JUMP_CHARGE_MS_V116 } from './galaxy-jump-v115.js';
 import { applyJumpTravelTimeV188, infestationJumpGuidanceV188 } from './galaxy-travel-v188.js';
@@ -43,8 +43,8 @@ const choice = (id, label, result, effects = {}, needs = null) => Object.freeze(
 export const WAKE_EVENTS_V188 = Object.freeze([
   Object.freeze({ id: 'breakdown', mode: 'card',
     title: t('Panne du circuit de refroidissement', 'Cooling loop failure'),
-    text: t('MU/TH/UR vous sort du sommeil au jour {day} du trajet. Le circuit de refroidissement des caissons perd de la pression. Sans intervention, il tiendra, mais le réacteur devra compenser jusqu’à l’arrivée.',
-      'MU/TH/UR brings you out of sleep on day {day} of the trip. The pods’ cooling loop is losing pressure. Left alone it will hold, but the reactor will have to compensate until arrival.'),
+    text: t('ARGOS vous sort du sommeil au jour {day} du trajet. Le circuit de refroidissement des caissons perd de la pression. Sans intervention, il tiendra, mais le réacteur devra compenser jusqu’à l’arrivée.',
+      'ARGOS brings you out of sleep on day {day} of the trip. The pods’ cooling loop is losing pressure. Left alone it will hold, but the reactor will have to compensate until arrival.'),
     choices: Object.freeze([
       choice('repair', t('Réparer avec les pièces de l’atelier (6 alliage)', 'Repair with workshop parts (6 alloy)'),
         t('La boucle est remise en pression. Vous retournez au caisson.', 'The loop is back under pressure. You return to the pod.'), { resources: { alloy: -6 } }, { alloy: 6 }),
@@ -53,8 +53,8 @@ export const WAKE_EVENTS_V188 = Object.freeze([
     ]) }),
   Object.freeze({ id: 'distress', mode: 'card',
     title: t('Signal de détresse', 'Distress signal'),
-    text: t('MU/TH/UR vous réveille au jour {day}. Une balise automatique répète un appel à moins d’une année-lumière de la route : un cargo à la dérive, sans réponse radio. L’appel a déjà plusieurs semaines.',
-      'MU/TH/UR wakes you on day {day}. An automatic beacon repeats a call less than a light-year off the route: a drifting freighter, no radio answer. The call is already several weeks old.'),
+    text: t('ARGOS vous réveille au jour {day}. Une balise automatique répète un appel à moins d’une année-lumière de la route : un cargo à la dérive, sans réponse radio. L’appel a déjà plusieurs semaines.',
+      'ARGOS wakes you on day {day}. An automatic beacon repeats a call less than a light-year off the route: a drifting freighter, no radio answer. The call is already several weeks old.'),
     choices: Object.freeze([
       choice('divert', t('Se dérouter (2 jours de plus)', 'Divert (2 more days)'),
         t('Le cargo est vide, ses capsules parties. Vous récupérez ses réserves et consignez sa position.', 'The freighter is empty, its lifeboats gone. You recover its stores and log its position.'),
@@ -64,18 +64,18 @@ export const WAKE_EVENTS_V188 = Object.freeze([
     ]) }),
   Object.freeze({ id: 'pod-fault', mode: 'card',
     title: t('Défaillance d’un caisson', 'Pod malfunction'),
-    text: t('MU/TH/UR vous réveille au jour {day}. Le caisson d’un membre d’Echo-9 affiche une dérive de température. Il peut être stabilisé, ou son occupant réveillé pour le reste du trajet.',
-      'MU/TH/UR wakes you on day {day}. The pod of an Echo-9 member shows a temperature drift. It can be stabilised, or its occupant woken for the rest of the trip.'),
+    text: t('ARGOS vous réveille au jour {day}. Le caisson d’un membre d’Echo-9 affiche une dérive de température. Il peut être stabilisé, ou son occupant réveillé pour le reste du trajet.',
+      'ARGOS wakes you on day {day}. The pod of an Echo-9 member shows a temperature drift. It can be stabilised, or its occupant woken for the rest of the trip.'),
     choices: Object.freeze([
       choice('stabilise', t('Stabiliser avec la pharmacie de bord (2 médical)', 'Stabilise with the ship’s pharmacy (2 medical)'),
         t('Le caisson est stabilisé. Son occupant ne saura rien.', 'The pod is stabilised. Its occupant will never know.'), { resources: { medical: -2 } }, { medical: 2 }),
       choice('wake', t('Réveiller son occupant', 'Wake its occupant'),
-        t('Il passera le reste du trajet éveillé, seul avec MU/TH/UR. Il puise dans les vivres.', 'He will spend the rest of the trip awake, alone with MU/TH/UR. He draws on the stores.'), { systems: { supplies: -2, morale: -1 } })
+        t('Il passera le reste du trajet éveillé, seul avec ARGOS. Il puise dans les vivres.', 'He will spend the rest of the trip awake, alone with ARGOS. He draws on the stores.'), { systems: { supplies: -2, morale: -1 } })
     ]) }),
   Object.freeze({ id: 'hull-breach', mode: 'card',
     title: t('Impact sur la coque', 'Hull impact'),
-    text: t('MU/TH/UR vous réveille au jour {day}. Un impact a ouvert une fuite lente dans une soute. Le compartiment peut être colmaté, ou isolé jusqu’à l’arrivée.',
-      'MU/TH/UR wakes you on day {day}. An impact opened a slow leak in a hold. The compartment can be patched, or sealed off until arrival.'),
+    text: t('ARGOS vous réveille au jour {day}. Un impact a ouvert une fuite lente dans une soute. Le compartiment peut être colmaté, ou isolé jusqu’à l’arrivée.',
+      'ARGOS wakes you on day {day}. An impact opened a slow leak in a hold. The compartment can be patched, or sealed off until arrival.'),
     choices: Object.freeze([
       choice('patch', t('Colmater (4 alliage)', 'Patch (4 alloy)'),
         t('La fuite est colmatée. La coque tient.', 'The leak is patched. The hull holds.'), { resources: { alloy: -4 } }, { alloy: 4 }),
@@ -84,8 +84,8 @@ export const WAKE_EVENTS_V188 = Object.freeze([
     ]) }),
   Object.freeze({ id: 'stowaway', mode: 'aboard', aboard: 'search',
     title: t('Passager clandestin', 'Stowaway'),
-    text: t('MU/TH/UR vous réveille au jour {day}. Une présence non inscrite au manifeste respire dans la baie véhicules, pont industriel. Allez voir, puis décidez.',
-      'MU/TH/UR wakes you on day {day}. A presence missing from the manifest is breathing in the vehicle bay, industrial deck. Go and look, then decide.'),
+    text: t('ARGOS vous réveille au jour {day}. Une présence non inscrite au manifeste respire dans la baie véhicules, pont industriel. Allez voir, puis décidez.',
+      'ARGOS wakes you on day {day}. A presence missing from the manifest is breathing in the vehicle bay, industrial deck. Go and look, then decide.'),
     found: t('Derrière le pont élévateur, un colon de Port-Méridien, monté avec une caisse de fret. Il demande seulement à ne pas être renvoyé.',
       'Behind the vehicle lift, a Port-Méridien colonist who came up with a freight crate. He only asks not to be sent back.'),
     choices: Object.freeze([
@@ -96,8 +96,8 @@ export const WAKE_EVENTS_V188 = Object.freeze([
     ]) }),
   Object.freeze({ id: 'intruder', mode: 'aboard', aboard: 'crisis',
     title: t('Alerte de pont', 'Deck alert'),
-    text: t('MU/TH/UR vous réveille au jour {day}. Une alerte de confinement s’est déclarée à bord pendant le sommeil. Elle doit être traitée sur place avant de reprendre la route.',
-      'MU/TH/UR wakes you on day {day}. A containment alert broke out aboard during sleep. It must be dealt with on the spot before the trip resumes.'),
+    text: t('ARGOS vous réveille au jour {day}. Une alerte de confinement s’est déclarée à bord pendant le sommeil. Elle doit être traitée sur place avant de reprendre la route.',
+      'ARGOS wakes you on day {day}. A containment alert broke out aboard during sleep. It must be dealt with on the spot before the trip resumes.'),
     choices: Object.freeze([
       choice('resume', t('Reprendre le sommeil', 'Go back to sleep'),
         t('L’alerte est close. Vous retournez au caisson.', 'The alert is closed. You return to the pod.'), {})
@@ -298,7 +298,7 @@ export function arriveVoyageV188(save, worlds = WORLDS, now = Date.now()) {
   if (transit.wakeId && transit.phase !== 'resolved') return { status: 'blocked', reasons: ['Réveil en cours de route non résolu'], codes: ['wake'] };
   const destination = destinationOf(worlds, transit.destinationId);
   let readiness = getJumpReadinessV115(save, destination, worlds);
-  // Mid-route the ship is already under way: after a wake, MU/TH/UR draws on the emergency reserve rather than
+  // Mid-route the ship is already under way: after a wake, ARGOS draws on the emergency reserve rather than
   // leave the Tantalus between two stars (fuel up to the cost of the jump, systems up to the jump thresholds).
   const reserve = new Set(['fuel', 'hull', 'power', 'oxygen']);
   if (!readiness.ready && transit.wakeId && readiness.codes.every(code => reserve.has(code))) {
@@ -399,7 +399,7 @@ const GUIDE = Object.freeze({
   locked: [t('Aucune route n’est ouverte vers ce monde, et ce n’est pas une balise de secteur.', 'No route is open to this world, and it is not a sector beacon.'),
     t('À faire : les routes s’ouvrent avec les opérations réussies et les appels reçus au Commandement. Les balises de secteur restent toujours joignables.', 'To do: routes open with successful operations and the calls received at Command. Sector beacons can always be reached.')],
   operation: [t('Une opération est en cours : l’escouade est engagée.', 'An operation is under way: the squad is committed.'), t('À faire : terminer ou abandonner l’opération en cours.', 'To do: finish or abandon the current operation.')],
-  crisis: [t('Une crise est en cours à bord.', 'A crisis is under way aboard.'), t('À faire : neutraliser l’incident sur le pont signalé par MU/TH/UR.', 'To do: neutralise the incident on the deck MU/TH/UR reports.')],
+  crisis: [t('Une crise est en cours à bord.', 'A crisis is under way aboard.'), t('À faire : neutraliser l’incident sur le pont signalé par ARGOS.', 'To do: neutralise the incident on the deck ARGOS reports.')],
   bioforge: [t('Le confinement Bioforge est actif.', 'Bioforge containment is active.'), t('À faire : revenir de la session Bioforge et lancer la purge.', 'To do: return from the Bioforge session and run the purge.')],
   hull: [t('La coque est sous le seuil de sécurité (30 %).', 'The hull is below the safety threshold (30%).'), t('À faire : réparer la coque (modules, atelier).', 'To do: repair the hull (modules, workshop).')],
   power: [t('L’énergie est insuffisante (35 % requis).', 'Power is insufficient (35% required).'), t('À faire : réaffecter du carburant au réacteur (pont ingénierie).', 'To do: reassign fuel to the reactor (engineering deck).')],
@@ -483,7 +483,7 @@ const NAV = Object.freeze({
   direct: t('« Hors couloir, {ly} années-lumière d’un trait. Ça passe, mais le réservoir le sentira : {fuel} unités. »', '"Off-lane, {ly} light-years in one burn. It can be done, but the tank will feel it: {fuel} units."'),
   staged: t('« Je conseille les couloirs : escale à {stop}, {jumps} sauts. Plus long, bien moins cher. »', '"I recommend the lanes: stop-over at {stop}, {jumps} jumps. Longer, far cheaper."'),
   fuel: t('« Pas assez de carburant pour celui-là. Je ne trace pas une route qu’on ne peut pas finir. »', '"Not enough fuel for that one. I do not plot a course we cannot finish."'),
-  closed: t('« Zone fermée. MU/TH/UR refusera le plan de vol, et moi aussi. »', '"Closed zone. MU/TH/UR will refuse the flight plan, and so will I."'),
+  closed: t('« Zone fermée. ARGOS refusera le plan de vol, et moi aussi. »', '"Closed zone. ARGOS will refuse the flight plan, and so will I."'),
   blocked: t('« Le vaisseau n’est pas en état de sauter. Réglez ça d’abord. »', '"The ship is in no state to jump. Settle that first."'),
   locked: t('« Aucune route ouverte vers ce monde. Je peux vous donner la distance, pas le plan de vol. »', '"No route is open to that world. I can give you the distance, not the flight plan."'),
   long: t('« {days} jours. À l’arrivée, les nouvelles qu’on emporte seront vieilles. »', '"{days} days. By the time we arrive, the news we carry will be old."'),
@@ -533,9 +533,9 @@ export function voyageLogV188(save, language = 'fr', worldName = id => id, limit
   });
 }
 
-// —— Arrival: MU/TH/UR's watch report and the trip summary ——
+// —— Arrival: ARGOS's watch report and the trip summary ——
 const REPORT = Object.freeze({
-  heading: t('MU/TH/UR · RAPPORT DE VEILLE', 'MU/TH/UR · WATCH REPORT'),
+  heading: t('ARGOS · RAPPORT DE VEILLE', 'ARGOS · WATCH REPORT'),
   trip: t('Trajet {origin} → {destination} : {ly} années-lumière, {days} jours. Départ jour {depart}, arrivée jour {arrive}.', 'Trip {origin} → {destination}: {ly} light-years, {days} days. Departure day {depart}, arrival day {arrive}.'),
   cost: t('Consommé : {fuel} u. de carburant, {supplies} u. de vivres.', 'Consumed: {fuel} u. of fuel, {supplies} u. of supplies.'),
   rationed: t('Vivres épuisés avant l’arrivée : l’équipage a été rationné. Moral en baisse.', 'Supplies ran out before arrival: the crew was rationed. Morale is down.'),
@@ -547,7 +547,7 @@ const REPORT = Object.freeze({
   change: t('{world} : infestation {i0}\u00a0% → {i1}\u00a0%, stabilité {s0}\u00a0% → {s1}\u00a0%', '{world}: infestation {i0}% → {i1}%, stability {s0}% → {s1}%')
 });
 export const VOYAGE_REPORT_TEXT_V188 = REPORT;
-/** MU/TH/UR's watch report on waking: `{ heading, lines, changes }`, or null when there was no jump. */
+/** ARGOS's watch report on waking: `{ heading, lines, changes }`, or null when there was no jump. */
 export function watchReportV188(save, language = 'fr', worldName = id => id) {
   const lang = L(language), state = voyageStateV188(save), arrival = state.lastArrival;
   if (!arrival) return null;

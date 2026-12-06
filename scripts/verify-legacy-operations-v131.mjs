@@ -484,9 +484,11 @@ test('Nostromo gates collide before script milestones and canonical compatible c
 test('Nostromo real combat, hold sequence, return countdown and terminal event produce one valid isolated receipt', async () => {
   const { engine: e, events } = await fixture();
   for (let index = 0; index < 3; index++) { const station = atStation(e); hold(e, station.seconds); }
-  const hunter = e.enemies[0]; e.player.x = hunter.x - 320; e.player.y = 570 - e.player.h;
-  e.player.pointerAimV83 = { x: 1, y: 0 }; e.keys.add('KeyF'); tick(e, 5); e.keys.clear();
-  assert.equal(hunter.alive, false, 'Real admitted bullets kill the hunter.');
+  const hunter = e.enemies[0]; e.player.x = hunter.x - 160; e.player.y = 570 - e.player.h;
+  assert.equal(e.weaponRuntime.id, 'weapon-197-nostromo-flamethrower', 'RM-2: the crew member carries the flamethrower, no firearm.');
+  e.player.pointerAimV83 = { x: 1, y: 0 }; e.keys.add('KeyF'); tick(e, 5); e.keys.clear(); tick(e, 4);
+  assert.equal(hunter.alive, true, 'RM-2: fire drives the creature back; it is never killed.');
+  assert.ok(!e.enemies.includes(hunter), 'RM-2: the creature fled into the ducts and left the chapter alive.');
   for (let index = 3; index < 6; index++) { const station = atStation(e); hold(e, station.seconds); assert.equal(e.legacyMissionV131.stage, index + 1); }
   const countdown = e.legacyMissionV131.countdown; e.paused = true; tick(e, 10); assert.equal(e.legacyMissionV131.countdown, countdown); e.paused = false;
   let terminalSave; const sink = e.onEvent; e.onEvent = event => { if (event.type === 'mission-complete') { terminalSave = e.captureResumeState(); assert.equal(e.validateLegacyResumeV131(terminalSave).valid, true); } sink(event); };

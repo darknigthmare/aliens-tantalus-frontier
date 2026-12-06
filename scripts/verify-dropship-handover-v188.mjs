@@ -562,7 +562,7 @@ test('terminal capture after native convoy boarding remains admissible and resum
   assert.deepEqual(save.galaxy.resources, resources, 'resume and another completion attempt cannot pay again');
 });
 
-test('Nostromo skips dropship extraction and a completed resume keeps the operator visible with or without the new marker', async t => {
+test('Nostromo skips dropship extraction and a completed resume keeps the crew member visible with or without the new marker', async t => {
   const entry = campaign('special-nostromo-v131'), world = worldOf(entry);
   const missionLevel = buildLegacyMissionV131({ campaign: entry, world, levelSeeds: LEVEL_SEEDS });
   const setup = { campaign: entry, seed: 131, keepEnemies: true,
@@ -582,9 +582,11 @@ test('Nostromo skips dropship extraction and a completed resume keeps the operat
   for (let index = 0; index < 3; index++) useStation();
   await prepare(engine);
   const hunter = engine.enemies[0];
-  Object.assign(engine.player, { x: hunter.x - 320, y: 570 - engine.player.h, pointerAimV83: { x: 1, y: 0 } });
-  engine.keys.add('KeyF'); tick(engine, 5); engine.keys.clear();
-  assert.equal(hunter.alive, false);
+  // Owner decision RM-2 (2026-12-05): the crew member's flamethrower drives the creature back; it flees alive into the ducts.
+  Object.assign(engine.player, { x: hunter.x - 160, y: 570 - engine.player.h, pointerAimV83: { x: 1, y: 0 } });
+  engine.keys.add('KeyF'); tick(engine, 5); engine.keys.clear(); tick(engine, 4);
+  assert.equal(hunter.alive, true, 'the creature survives');
+  assert.ok(!engine.enemies.includes(hunter), 'and leaves through the ducts');
   for (let index = 3; index < 7; index++) useStation();
   assert.equal(engine.mission.state, 'complete');
   assert.equal(events.filter(event => event.type === 'mission-complete').length, 1);
@@ -601,7 +603,7 @@ test('Nostromo skips dropship extraction and a completed resume keeps the operat
     assert.equal(resumed.engine.handoverHiddenV188(resumed.engine.player), false, 'an ignored extraction never counts as boarding');
     const before = resumed.draws.length;
     resumed.engine.drawActor(resumed.ctx, resumed.engine.player);
-    assert.ok(resumed.draws.length > before, 'the completed native operator is still rendered');
+    assert.ok(resumed.draws.length > before, 'the completed crew member is still rendered');
     tick(resumed.engine, 1);
     assert.deepEqual(types(resumed.events).filter(type => /mission-complete|boarding/.test(type)), []);
   }

@@ -15,7 +15,7 @@ const sound = (fr, en, seconds = 3.2) => Object.freeze({ speaker: null, crewId: 
 // Port-Méridien quay posts (port-meridien-v90 PORT_POSTS_V90).
 export const STAGED_BEATS_V188 = Object.freeze({
   // P-1: out of hypersleep in capsule 03, before control is given (texts [PROPOSÉ] §56.11).
-  'beat-wake': Object.freeze({ id: 'beat-wake', grade: 'hypersleep', place: Object.freeze({ scene: 'hub', roomId: 'cryo-bay', prop: 'capsule-03', x: 4736 }), terminal: t('MU/TH/UR · RELÈVE ECHO-9 · CAPSULE 03 · RÉVEIL D’URGENCE', 'MU/TH/UR · ECHO-9 RELIEF · CAPSULE 03 · EMERGENCY WAKE'), lines: Object.freeze([
+  'beat-wake': Object.freeze({ id: 'beat-wake', grade: 'hypersleep', place: Object.freeze({ scene: 'hub', roomId: 'cryo-bay', prop: 'capsule-03', x: 4736 }), terminal: t('ARGOS · RELÈVE ECHO-9 · CAPSULE 03 · RÉVEIL D’URGENCE', 'ARGOS · ECHO-9 RELIEF · CAPSULE 03 · EMERGENCY WAKE'), lines: Object.freeze([
     sound('[La capsule siffle. Le givre fond sur la verrière.]', '[The capsule hisses. Frost melts on the canopy.]', 3.6),
     say('TANTALUS · JOURNAL DE BORD', null, 'Relève Echo-9 sortie d’hypersommeil. Fonctions vitales stables. Confirmez votre réveil au poste de cryostase.',
       'Echo-9 relief out of hypersleep. Vital signs stable. Confirm your wake at the cryostasis station.', { seconds: 6.5 })

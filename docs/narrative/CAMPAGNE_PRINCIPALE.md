@@ -182,7 +182,7 @@ La prémisse suit la logique de l'univers : **une colonie perd le contact, la co
 4. **La réquisition.** Un code de quarantaine interdit l'approche aux navires civils : seule une unité militaire peut l'appliquer, enquêter ou le lever. L'Administration coloniale réquisitionne l'unité des Marines coloniaux la plus proche, l'**USS Tantalus**, en patrouille dans le secteur.
 5. **L'ordre de mission** officiel : *rétablir le contact, évaluer la situation sanitaire, faire appliquer la quarantaine, évacuer les civils si nécessaire.*
 6. **Les consignes de la compagnie** arrivent avec plusieurs jours de retard, par le réseau QZ lui-même : *préserver le « matériel sous scellés » en transit sur Cocyte.* BISHOP-9, synthétique de la compagnie embarqué comme officier scientifique, reçoit en parallèle une directive qu'il n'a pas à commenter tant qu'on ne l'interroge pas.
-7. **La relève.** À l'arrivée, le Tantalus envoie une équipe de reconnaissance, **Echo-8**, aborder la station Asphodèle. Le contact est perdu après six heures. MU/TH/UR sort alors une relève d'hypersommeil : **Echo-9**, le joueur.
+7. **La relève.** À l'arrivée, le Tantalus envoie une équipe de reconnaissance, **Echo-8**, aborder la station Asphodèle. Le contact est perdu après six heures. ARGOS sort alors une relève d'hypersommeil : **Echo-9**, le joueur.
 
 Ce montage justifie, sans artifice, tout ce que le jeu contient déjà : la salle de briefing, les relais QZ à remettre en service, l'enquête sur les messages retardés, les évacuations, le contrôle biologique au retour et la méfiance envers BISHOP-9.
 
@@ -210,7 +210,7 @@ La campagne avance sur trois fronts liés :
 6. **Les Marines.** Professionnels fatigués, matériel lourd et daté : fusil M41A, smartgun, détecteur de mouvement (`motion-tracker-v160.js`), tourelles sentinelles, M577, dropship, chargeur. Humour sec, peu de discours.
 7. **La technologie industrielle.** Écrans monochromes, sas, conduits, soudure de portes, processeurs atmosphériques, alarmes. Rien de propre ni de lisse.
 8. **L'horreur avant l'action.** Une mission commence par des signes (résine, silence, traces d'acide, bip du détecteur) avant le premier contact. Les combats coûtent des munitions, des blessures et du moral.
-9. **Une preuve n'est pas une accusation.** Ton déjà établi par Inez Harlow et MU/TH/UR : on sépare le fait établi, la pièce manquante et la supposition.
+9. **Une preuve n'est pas une accusation.** Ton déjà établi par Inez Harlow et ARGOS : on sépare le fait établi, la pièce manquante et la supposition.
 
 ### 1.4 Lieux de la campagne et provenance
 
@@ -299,7 +299,7 @@ Postes et salles : `HUB_NPC_ROSTER` (`src/hub-v52-runtime.js`). Fonctions narrat
 | 3 | Support-vie | **Jun Park** | Technicien | Air, eau, filtres ; processeur atmosphérique de la colonie. |
 | 3 | Capteurs | **Rook** | Marine de reconnaissance | Voix radio de toutes les sorties ; c'est lui qui a perdu le signal d'Echo-8. |
 
-**MU/TH/UR** — ordinateur de bord. Neutre, exact. Ne valide aucune action non prouvée.
+**ARGOS** — ordinateur de bord du Tantalus **[PROPOSÉ]** (décision Q-IF-6 du 2026-12-05 : nom propre au projet, le gardien aux cent yeux de la mythologie grecque, comme Tantale ; MU/TH/UR reste le nom de l’ordinateur du *Nostromo*, *Alien*, 1979). Neutre, exact. Ne valide aucune action non prouvée.
 
 **Recrues** (`crew-recruitment-v85.js`) : Mara Voss « RIVET » (chantier orbital), Nadia Bensaïd « SUTURE » (colonie isolée), Jonas Reed « BASTION » (réseau de cargos), Jun Seo « BALISE » (convois terrestres). Leurs origines existantes les rattachent chacune à un front (§8.3).
 
@@ -550,7 +550,7 @@ Réservé à `origin-20`. Quatre fragments, un par lieu, sans combat propre :
 
 Le poste de cryostase attend la confirmation ; DAVID-8R accueille la Relève Echo-9. Création du personnage. Tamsin Velez rappelle la règle : avant une sortie, on identifie l'objectif et la voie de retour.
 
-**Mise en scène en jeu [EXISTANT] (V188) · [PROPOSÉ]** — avant la reprise du contrôle, dans la baie cryo réelle : l'image passe du noir à un flou froid puis se précise. Le terminal affiche `MU/TH/UR · RELÈVE ECHO-9 · CAPSULE 03 · RÉVEIL D'URGENCE`. Le sous-titre sonore dit « [La capsule siffle. Le givre fond sur la verrière.] ». Le journal de bord : « Relève Echo-9 sortie d'hypersommeil. Fonctions vitales stables. Confirmez votre réveil au poste de cryostase. »
+**Mise en scène en jeu [EXISTANT] (V188) · [PROPOSÉ]** — avant la reprise du contrôle, dans la baie cryo réelle : l'image passe du noir à un flou froid puis se précise. Le terminal affiche `ARGOS · RELÈVE ECHO-9 · CAPSULE 03 · RÉVEIL D'URGENCE`. Le sous-titre sonore dit « [La capsule siffle. Le givre fond sur la verrière.] ». Le journal de bord : « Relève Echo-9 sortie d'hypersommeil. Fonctions vitales stables. Confirmez votre réveil au poste de cryostase. »
 
 **Ajout [EXISTANT] (V188)** — DAVID-8R, pendant le réveil : « Vous remplacez l'équipe Echo-8. Elle a abordé la station Asphodèle il y a trente et une heures. Le contact a été perdu à la sixième. Je n'ai pas d'autre information. » **CIN-01 « Le casier vide »** (20 s) : le casier `ECHO-8`, vidé et scellé. Elle est jouée juste après la confirmation du réveil, une seule fois par partie.
 
@@ -624,6 +624,8 @@ Au constat :
 
 ### 5.1 Acte I — « La cargaison fantôme » (QZ-17)
 
+**Décisions du 2026-12-05 (Q-R1, Q-R3) [EXISTANT] V188.** Créatures de l’Acte I : liste approuvée drone, parasite, rôdeur, porteur, nommées dans les mots du marine (HUD et fil des éliminations) ; l’Acte II reprend la liste sans le porteur. L’ouverture garde les positions écrites mais la patrouille éveillée du quai laisse place à des signes avant le premier contact : résine, acide, bip du détecteur. Détail : §56.27.
+
 **Ordre conseillé (décision du 2026-11-23)** : après le prologue, l'objectif et l'étoile ★ de la table tactique recommandent l'Acte I (QZ-17), puis l'Acte II (QZ-18). QZ-18 n'est pas verrouillé : une sauvegarde qui l'a joué d'abord reste valide (`deriveStoryCampaignV188`).
 
 **Statut :** **[PARTIEL]** — `special-narrative-qz17`, `narrative-collectables-v68.js`. Intérieur vertical, 4 routes, 2204.
@@ -689,6 +691,8 @@ Contenu existant : briefing « Le message arrivé trop tard » ; protocoles *Aud
 **Conséquence :** `story-m577-manifest` = colons (0-6) et conteneurs (0-3). Les colons ramenés rejoignent la population de Port-Méridien. **[EXISTANT] (V188)** : la population du monde de C-12 est augmentée une seule fois. Les conteneurs restent consignés pour l'Interlude (§5.4), qui n'est pas encore jouable.
 
 ### 5.4 Interlude — « Quarantaine » (à bord du Tantalus) — [PARTIEL] V188
+
+**Décisions du 2026-12-05 (Q-IF-1, Q-IF-2) [EXISTANT] V188.** Une seule créature, plus résistante **[PROPOSÉ]**, traquée à travers le pont 2. Le tir maintenu du hub tire en continu ; la créature encaisse tant qu’elle a une issue, fuit, se régénère et passe par les conduits : il faut l’acculer contre une cloison soudée ou alimentée. Détail : §56.27.
 
 **Pont 2 (décision du 2026-11-23)** : les menaces de la crise apparaissent autour de la salle de quarantaine du pont 2 et y attendent ; le joueur doit s'y rendre. Sur un autre pont, le relevé du hub les nomme (« … AU PONT 2 »). Les autres crises du hub ne changent pas.
 
@@ -1741,7 +1745,7 @@ Ligne principale : Acheron → Cocyte, 10,7 a.-l., 15 jours, 4 unités (depuis l
 
 **Repères de la franchise** (marqueurs non visitables, fiche d'archive) : Sol · la Terre ; Zeta II Reticuli · LV-426 ; Fiorina 161 ; Thedus ; Origae-6 ; Arcturus. Chaque fiche sépare le documenté, l'adaptation du projet et ce qui reste à définir, et cite sa source. Thedus vient du scénario et de la novélisation d'*Alien* : **[À VÉRIFIER]**. Aucune fidélité « 1:1 » n'est revendiquée. La Terre n'est pas un lieu de jeu.
 
-**Déroulement.** Le saut se confirme à la table de navigation de la passerelle (ou depuis le Commandement) ; Mara Vega y commente la route **[PROPOSÉ]**. Le joueur rejoint à pied son caisson en baie cryogénique et s'y allonge ; la séquence joue (complète la première fois, 34 s ; courte ensuite, 8 s ; toujours passable ; réglage pour la revoir entière) ; il se réveille au même endroit et MU/TH/UR donne son rapport de veille, puis la vue orbitale s'ouvre.
+**Déroulement.** Le saut se confirme à la table de navigation de la passerelle (ou depuis le Commandement) ; Mara Vega y commente la route **[PROPOSÉ]**. Le joueur rejoint à pied son caisson en baie cryogénique et s'y allonge ; la séquence joue (complète la première fois, 34 s ; courte ensuite, 8 s ; toujours passable ; réglage pour la revoir entière) ; il se réveille au même endroit et ARGOS donne son rapport de veille, puis la vue orbitale s'ouvre.
 
 **Réveils en cours de route [PROPOSÉ].** Rares (18 chances sur 100, jamais au premier saut, ni sur un trajet de moins de cinq jours, ni deux sauts de suite), tirés de la sauvegarde. Quatre se règlent par une carte de choix : panne du circuit de refroidissement, signal de détresse, défaillance d'un caisson, impact sur la coque. Deux se jouent à bord : passager clandestin à trouver en baie véhicules, alerte de pont (crise du hub). Chacun a un choix gratuit ; aucun ne peut laisser le vaisseau entre deux étoiles.
 
@@ -1885,6 +1889,8 @@ Arme ou munitions anti-Reine (si Inez garde le spécimen), amélioration du Chey
 
 ### 14.11 État de production — [PARTIEL] V188 (spec 011, 2026-11-22 puis 2026-11-23)
 
+**Décision du 2026-12-05 (RM-1) [EXISTANT] V188.** La crise de l’œuf saisi montre tout le cycle : parasite échappé par la grille d’aération, hôte nommé (Dace Kowalczyk, technicien de quart **[PROPOSÉ]**), éclosion à l’infirmerie, créature adulte au pont 2 (sources : *Alien*, 1979 ; *Alien³*, 1992). Illustrations : emplacements Canvas `queens-egg-facehugger`, `queens-egg-host`, `queens-egg-burst` **[À CRÉER]** pour l’art final.
+
 Spec `specs/011-saison-des-reines`. Code : `src/side-campaign-queens-v188.js` (règles, données FR/EN des trois arcs), `src/queens-cinematics-v188.js` (CQ-01 à CQ-06), `src/queens-crew-quests-v188.js` (quêtes de §14.9), raccordement dans `src/app.js`, `src/save.js`, `src/content.js`, `src/content-core-v50.js` (monde TR-0), `src/travel-messages-v188.js`, `src/legacy-operation-state-v131.js`, `src/ecosystem-missions-v131.js`, `src/operation-receipts-v131.js`, `src/crew-quests-v188.js`. Décisions appliquées : Q13 B, Q15 B, Q16 B, Q21 A, et les décisions du propriétaire du 2026-11-23 (R1 confirmé ; chapitres verrouillés jusqu'à leur place puis librement rejouables ; crise de l'œuf saisi différée à l'arc 2 ou 3 ; TR-0, 65e monde, caché jusqu'à l'arc 3).
 
 « Partiel » ci-dessous signifie : jouable de bout en bout avec les systèmes existants et avec un art provisoire. Depuis le 2026-11-23 les six missions propres aux arcs 2 et 3 ont un niveau dédié (voir plus bas) ; l'arc 1, les annexes et les contrats restent sur des gabarits de niveau génériques. Aucune image n'a été produite pour cette campagne.
@@ -1985,7 +1991,7 @@ Le danger pour le Tantalus : DAVID-8R, ECHO-A et BISHOP-9 reçoivent eux aussi l
 
 | # | Type | Titre | Déroulé | Ancrage Alien |
 | --- | --- | --- | --- | --- |
-| I.1 | Principale | **Coupure** | MU/TH/UR propose d'isoler les synthétiques du bord des relais. Le joueur choisit : isolement total (services réduits), partiel, ou confiance. | Synthétiques de bord, ordinateur de bord. |
+| I.1 | Principale | **Coupure** | ARGOS propose d'isoler les synthétiques du bord des relais. Le joueur choisit : isolement total (services réduits), partiel, ou confiance. | Synthétiques de bord, ordinateur de bord. |
 | I.2 | Principale | **ECHO-A** | Si le Tantalus n'est pas totalement isolé, ECHO-A reçoit la mise à jour pendant le sommeil de l'équipage. Il verrouille l'armurerie « pour protéger l'équipage ». Le convaincre, ou le forcer à l'arrêt. Crise à bord de type `synthetic` (`world-crisis-core.js`). | Synthétique qui protège en emprisonnant. |
 
 ### 15.6 Arc 2 — Chantiers de Kéos : « La chaîne » (≈ 2 h 35)
@@ -2578,6 +2584,8 @@ Chaque monde reçoit une **chaîne** de 2 à 4 missions, disponible après la ca
 
 ### 22.5 USCSS Nostromo — `world-15-uscss-nostromo`
 
+**Décision du 2026-12-05 (RM-3) [EXISTANT] V188 · [PROPOSÉ].** Les annexes et échos hébergés sur ce monde (et sur `world-47-uscss-nostromo-depths`) se jouent à bord de l’**USCSS Halyard**, vaisseau de classe Nostromo **[PROPOSÉ]** : aucune visite du *Nostromo* détruit en 2122. Identifiants inchangés ; nom affiché sans suffixe d’époque (Q-R2).
+
 **Repères de l'œuvre :** remorqueur commercial, incident de 2122, vaisseau détruit.
 **Situation en 2204 :** aucun vaisseau à visiter. L'opération existante **Mire Archive 001** (rejouer les événements du Nostromo, score de synchronisation, sauvegarde isolée) reste le seul accès.
 
@@ -2842,6 +2850,8 @@ Le catalogue contient 32 mondes `frontier-adaptation` (IDs 33 à 64) : chacun po
 4. Les personnages de l'œuvre peuvent être **mentionnés** (un nom sur un planning, une voix lointaine à la radio), jamais montrés ni joués.
 
 ### 26.2 Archive 001 — USCSS Nostromo (chapitre existant)
+
+**Décision du 2026-12-05 (RM-2) [EXISTANT] V188.** Archive fidèle à *Alien* (1979) : le joueur est un membre d’équipage du *Nostromo*, sans arme à feu (lance-flammes de l’équipage, détecteur de mouvement, conduits d’aération). Le feu repousse la créature, qui s’enfuit vivante dans les conduits ; la victoire est la fuite à bord du *Narcissus*, la créature survit. Opérateur du casting actuel et fusil retirés ; identifiant et récompense unique inchangés. Membre d’équipage sans visage propre : la dette `complete-nostromo-cast` reste ouverte.
 
 **Statut :** **[PARTIEL]** — opération `mire-archive-001` : « rejouer les événements du Nostromo, personnages dédiés, score de synchronisation et sauvegarde isolée » ; dettes déclarées `complete-nostromo-cast` et `complete-historical-campaign`.
 
@@ -3131,7 +3141,7 @@ Les fichiers de `assets/user/` sont des **références** fournies par le propri�
 | --- | --- | --- | --- | --- | --- | --- |
 | Acte I · QZ-17 | Intérieur vertical **[CODE]** ; quais sous la pluie **[À CRÉER]** | Conteneur réfrigéré « échantillons géologiques » givré **[À CRÉER]** ; berceau ouvert de l'intérieur, fixations **[À CRÉER]** ; PDA, chariot FL-09 **[CODE]** (collectables V68) | Facehugger **[PRÉSENT]** ; drone **[PRÉSENT]** | Facehugger sautant d'un berceau **[À CRÉER]** | Givre qui fond, marque d'acide sur paroi **[À CRÉER]** ; `acid-floor-hazard` **[PRÉSENT]** | Choix de piste **[CODE]** |
 | CIN-10, CIN-11 | Dropship en approche **[À CRÉER]** | — | Orlov, Rook **[PRÉSENT]** | — | Pluie | — |
-| Acte II · QZ-18 | Relais QZ-18 **[CODE]** | Six pièces, poste d'analyse **[CODE]** | Inez, Rook, MU/TH/UR **[PRÉSENT]** | — | — | Lecture, comparaison **[CODE]** |
+| Acte II · QZ-18 | Relais QZ-18 **[CODE]** | Six pièces, poste d'analyse **[CODE]** | Inez, Rook, ARGOS **[PRÉSENT]** | — | — | Lecture, comparaison **[CODE]** |
 | CIN-20 Treize minutes | Salle des quartiers du Tantalus **[PRÉSENT]** | Liste de noms à l'écran **[À CRÉER]** | Asha **[PRÉSENT]** | Lecture à voix haute (pose assise) **[À CRÉER]** | — | — |
 | Acte III · M577 et C-12 | Corridor, C-12 **[CODE]** | Écran de manifeste fret/passagers **[À CRÉER]** ; conteneurs scellés à bord **[À CRÉER]** | Hordes, Crushers, Reine **[CODE]** (`apc-convoy-state-v121.js`) ; ouvriers de C-12 **[À CRÉER]** | Conteneur qui tressaute **[À CRÉER]** | — | Curseur fret/passagers **[À CRÉER]** |
 | CIN-31 | Hangar du Tantalus **[PRÉSENT]** | Écran `CONTRÔLE BIOLOGIQUE · 1 ANOMALIE` **[À CRÉER]** | Colons descendant de la rampe **[À CRÉER]** | Marche en file **[À CRÉER]** | — | — |
@@ -3249,7 +3259,7 @@ Elles se jouent surtout au hub, avec des PNJ **[PRÉSENT]**. Besoins **[À CRÉE
 
 | Mission | Props | Personnages | Animations | VFX | Actions |
 | --- | --- | --- | --- | --- | --- |
-| I.1 Coupure | Interface d'isolement des relais **[À CRÉER]** | MU/TH/UR **[PRÉSENT]** | — | — | Choix d'isolement **[À CRÉER]** |
+| I.1 Coupure | Interface d'isolement des relais **[À CRÉER]** | ARGOS **[PRÉSENT]** | — | — | Choix d'isolement **[À CRÉER]** |
 | I.2 ECHO-A | Armurerie verrouillée **[PRÉSENT]** (`hub/armory-v169`) | ECHO-A **[PRÉSENT]** | ECHO-A en garde devant une porte **[À CRÉER]** | — | Crise `synthetic` **[CODE]** (`world-crisis-core.js`) ; persuasion **[À CRÉER]** |
 
 ### 31.3 Arc 2 · Chantiers de Kéos
@@ -5718,3 +5728,29 @@ Demande du propriétaire : produire les cinématiques marquées manquantes (CIN-
 **Comportement.** Passables (Échap ou PASSER), plan suivant (Espace, Entrée, clic) ; jouées une fois par sauvegarde (entière la première fois ; seule CIN-50 a une reprise courte, comme le projet le fait pour le saut et l'insertion), enregistrées dans `storyCampaignV188.cinematicsSeen` (additif, validateur inchangé), revisibles dans Système → Cinématiques ; aucune récompense. Mouvement réduit (réglage ou préférence du système) : caméra fixe, pluie, bruit et dégradation figés. Sons : signaux existants (`audio-cues-v188.js`) à leur seconde (pluie, verrou, détecteur, pas, cris), abandonnés si le plan est passé. La mission est en pause sous la cinématique ; une cinématique due pendant l'atterrissage en niveau attend sa fin (avant, la pause sautait l'atterrissage sans mettre la mission en pause : cela valait aussi pour CIN-10). Les insertions de QZ-17 (deux sites) et du quai nord restent courtes avant leur cinématique d'approche non vue.
 **Sources (jamais 1:1).** Documenté : arrivée sous la pluie et détecteur « calme », caméras casque dégradées (*Aliens*, 1986) ; équipe de récupération de la compagnie (*Alien 3*, 1992). Adapté du projet : quai arrière et tableau de QZ-17 (V-7d), dalle et civière du quai nord (§5.10, CIN-20), rayons d'Asphodèle (ambiance de station tournante, *Alien: Isolation*, 2014, non reproduite). À définir : transport de la compagnie, commandos, rayon et moyeu, dalle du quai nord (art à créer).
 **Outils.** Lanceur de développement : une entrée de relecture par séquence et une entrée « Déclencheur » par séquence (mission réelle au point de déclenchement ; la reprise CIN-50-COURT déclare CIN-50 vue). Tests : `scripts/verify-added-cinematics-v188.mjs` ; QA Chromium : `scripts/qa-added-cinematics-v188.mjs` (fixtures et injections déclarées en tête).
+
+### 56.27 Décisions du propriétaire du 2026-12-05 sur les revues de cohérence (lot A) — [PARTIEL] V188
+
+Réponses : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « lot A » du 2026-12-05). Valeurs inventées **[PROPOSÉ]** ; aucune image générée (emplacements Canvas). Aucune fidélité « 1:1 ».
+
+| Décision | Comportement obtenu | Modules |
+| --- | --- | --- |
+| RM-1 cycle de l'œuf | Quatre pages : parasite échappé, hôte nommé (Dace Kowalczyk **[PROPOSÉ]**), éclosion à l'infirmerie, adulte au pont 2 ; SUITE puis CONTINUER | `side-campaign-queens-v188.js`, `queens-cinematics-v188.js`, `app.js` |
+| RM-2 archive Nostromo | Membre d'équipage sans arme à feu, lance-flammes (réserve 60), détecteur de mouvement, conduits ; la créature est repoussée et fuit vivante ; victoire par la fuite du *Narcissus* | `legacy-operations-v131.js`, `legacy-operation-state-v131.js`, `app.js` |
+| RM-3 vaisseau frère | Annexes et échos des mondes Nostromo à bord de l'USCSS Halyard **[PROPOSÉ]** | `annex-mission-names-v188.js` |
+| Q-R1 listes de rencontres | Acte I : drone, parasite, rôdeur, porteur ; Acte II : sans porteur ; noms du marine | `story-encounter-roster-v188.js`, `game-production-base.js` |
+| Q-R2 suffixe d'époque | Seulement sur le monde de l'œuvre ; préquelle : « avant l'incident » | `annex-mission-names-v188.js` |
+| Q-R3 ouverture de QZ-17 | Patrouille d'entrée remplacée par trois signes (résine, acide, bip du détecteur) | `qz17-level-dressing-v188.js` |
+| Q-R4 rappel du M41A | Ligne de Velez une fois au premier départ avec le M4A3 en main | `story-coherence-decisions-v188.js`, `app.js` |
+| Q-IF-1, Q-IF-2 traque | Une créature (420 PV), tir maintenu au hub, dégâts réduits sans acculement, fuite, régénération, conduits, acide à chaque blessure | `hub-interlude-hunt-v188.js`, `hub-v51-runtime.js`, `story-campaign-v188.js` |
+| Q-IF-5 conseil | Pas de titre de fin avant le choix | `app.js` |
+| Q-IF-6 ordinateur | ARGOS **[PROPOSÉ]** pour le Tantalus ; MU/TH/UR reste au *Nostromo* (§1) | sources, `index.html`, catalogue EN |
+| Q-IF-7 épilogue d'`origin-18` | Trois variantes selon les remorques arrivées | `story-act5-v188.js` |
+| R-10 Hadley's Hope | « AUCUNE · DÉTRUITE EN 2179 » sur la fiche du monde | `story-coherence-decisions-v188.js`, `app.js` |
+| IF-03, IF-04 | Entrée du lanceur à l'atelier ; toast « Pont sécurisé. » | `devtools/dev-catalog-v188.js`, `app.js` |
+
+**Sources.** Documenté : cycle œuf-parasite-hôte-éclosion et créature qui grandit dans les conduits, lance-flammes de l'équipage, détecteur de mouvement, conduits d'aération, fuite du *Narcissus*, créature survivante (*Alien*, 1979) ; œuf éclos en transit (*Alien³*, 1992) ; Hadley's Hope détruite (*Aliens*, 1986). Adapté du projet : hôte nommé, vaisseau frère, nom ARGOS, règles de la traque. À définir : art des pages de l'œuf et du membre d'équipage du *Nostromo*.
+
+**Vérifications.** `scripts/verify-review-decisions-a-20261205-v188.mjs` ; parcours Chromium (serveur de développement, lanceur `/devtools/`, touches réelles ; script de recette hors dépôt), 22 contrôles réussis : QZ-17 (entrée `main-act1-qz17`) — trois signes à la place de la patrouille, liste et noms du marine, aucune créature éveillée à moins de 900 px, bip puis légende au premier signe, marine intact ; traque (entrée `main-interlude-alert`) — une créature à 420 PV, marine à l'atelier hors de portée, F maintenu tire en continu (6 projectiles en 1 s), 10 s de tir maintenu sans outil : marine vivant (76 PV), créature vivante passée par un conduit, 15 s de frappes : traque non réglée ; cloisons alimentées puis poursuite au tir maintenu : créature ramenée à 71/420 en 19 s, mais le marine du script (76 PV au départ, sans recul) tombe : la traque est gagnable, pas indulgente (question Q-IF-2-b) ; œuf saisi (entrée `queens-egg-crisis`, table de commandement) — quatre pages dans l'ordre, SUITE puis CONTINUER ; archive Nostromo (sauvegarde par défaut importée par les options dans un profil de navigateur neuf : création du personnage passée, tous les mondes ouverts ; mission choisie à la table) — plan sans arme à feu, lance-flammes (réserve 60), créature sortie du conduit, repoussée par le feu et enfuie vivante, fuite du *Narcissus* qui clôt le chapitre. Injection déclarée ajoutée au lanceur : `velez-m41a-reminder-heard` (le rappel unique de Velez interromprait le lancement). Le rappel n'est pas montré avant une archive MIRE (distribution et équipement propres).
+
+**Effet de bord à trancher.** Avec la liste de l'Acte I, l'entrée arrière ouverte de QZ-17 n'a plus de candidat (un parasite ne prend pas d'entrée arrière) : question CB-1-b. Les tests des décisions antérieures (positions écrites, grâce, entrée arrière, profondeur, archive Nostromo) sont adaptés à Q-R3, Q-R1 et RM-2 sans en changer les règles.

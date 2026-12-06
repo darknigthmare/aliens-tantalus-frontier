@@ -85,8 +85,9 @@ test('story chapters and resumed missions keep their authored encounters (QZ-17,
   // Owner decision 2026-11-15: QZ-17 keeps its positions but receives the grace
   // (scripts/verify-bugfix-decisions-v188.mjs item 1).
   assert.equal(engine.insertionSafeZoneV188, null); assert.ok(engine.insertionGraceV188);
-  assert.ok(awake(engine).some(enemy => distance(enemy, engine.player) < INSERTION_SAFE_ZONE_V188.radius),
-    'the QZ-17 hold keeps its authored patrol positions');
+  // Owner decision Q-R3 (2026-12-05): the awake entry patrol's written places now hold signs (no creature is moved).
+  assert.ok(engine.qz17SignsV188?.length > 0 && engine.enemies.filter(enemy => enemy.qz17ReplacedBySignV188).length === engine.qz17SignsV188.length,
+    'the QZ-17 hold keeps its authored places, as signs');
   // A resume restores the saved positions and pressure: no grace is added.
   const generic = await launch('pair-001-mire'), state = generic.engine.captureResumeState();
   assert.ok(generic.engine.insertionGraceV188);

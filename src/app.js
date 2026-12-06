@@ -29,6 +29,7 @@ import { filterStoryQuaiNordCampaignsV188, storyQuaiNordLockReasonV188, storyQua
 // V188 campaign combat lot C: welding, power routing, cameras and acid in the Interlude hunt (deck 2).
 import { withHubInterludeHuntV188 } from './hub-interlude-hunt-v188.js';
 import { openContentSceneDialogV188 } from './content-gap-ui-v188.js';
+import { HUB_CRISIS_CLEARED_TOAST_V188, velezM41aReminderDueV188, markVelezM41aReminderV188, velezM41aReminderTextV188, destroyedSiteV188 } from './story-coherence-decisions-v188.js';
 import { withHubAsphodeleV188 } from './hub-asphodele-v188.js';
 import { asphodeleSaveViewV188, asphodeleShuttleStatusV188, boardAsphodeleV188, returnToTantalusV188, leaveAsphodeleForOperationV188, normalizeAsphodeleHubV188,
   asphodeleLockTextV188, asphodeleTextV188, bringRelayOnlineV188, relayRoomOpenV188, asphodeleRelayReadyV188, gruePactPendingV188, chooseGruePactV188, kesslerTagPendingV188,
@@ -250,7 +251,7 @@ import { createUserReferenceLibraryV100 } from './user-reference-library-v100.js
 import { createUserSpecimenBenchV106 } from './user-specimen-bench-v106.js';
 import { installAutoTranslationV185 } from './i18n-auto-v185.js';
 import { filterAddedMissionsV188, addedMissionLockReasonV188, addedMissionLockTextV188, applyAddedMissionResultV188, ADDED_MISSION_IDS_V188 } from './added-missions-v188.js';
-import { bindAnnexMissionNamesV188, annexMissionNameV188 } from './annex-mission-names-v188.js';
+import { bindAnnexMissionNamesV188, annexMissionNameV188, annexSettingNoteV188, ANNEX_NOSTROMO_SISTER_SHIP_V188 } from './annex-mission-names-v188.js';
 import { addedKesslerBelongingsV188, addedGrueStockBonusV188, addedMarketLeadV188, addedOutcomeLinesV188, addedOutcomePlanNoticeV188, addedWrenDetailV188, addedIvarssonFrontV188 } from './added-mission-outcomes-v188.js';
 import { classifyMissionV188, missionClassLabelV188, campaignMatchesFilterV188, MISSION_CLASS_FILTERS_V188, mireArchiveIsolatedV188, applyMireArchiveRewardV188, mireArchiveRewardTextV188, mireArchivePlanNoticeV188 } from './mission-classes-v188.js';
 import { GALAXY_PHONE_QUERY_V188, snapWorldsToPhoneGridV188, worldShortCodeV188 } from './galaxy-map-mobile-v188.js';
@@ -428,7 +429,7 @@ const VIEW_META = Object.freeze({
   command: ['COMMAND // STRATEGIE', 'Centre de commandement'],
   galaxy: ['NAV // FRONTIER MAP', 'Carte galactique'],
   operations: ['OPS // PLANIFICATION', 'Opérations'],
-  archives: ['MU/TH/UR // ARCHIVES', 'Archives de mission'],
+  archives: ['ARGOS // ARCHIVES', 'Archives de mission'],
   hub: ['SHIP // USS TANTALUS', 'USS Tantalus'],
   armory: ['LOGISTICS // ARMORY', 'Armurerie'],
   bestiary: ['SCIENCE // XENOBIOLOGY', 'Xénobiologie'],
@@ -446,7 +447,7 @@ const HUB_STATION_DIALOGUES_V61 = Object.freeze({
     view: 'operations',
     speaker: 'LT. MARA VEGA',
     portrait: '/assets/openai/ui/dialogue/mara-vega-operations-v61.png',
-    text: 'La table tactique est synchronisée avec MU/TH/UR. Choisissez une zone d’insertion, verrouillez Echo-9 et confirmez le manifeste avant l’embarquement.'
+    text: 'La table tactique est synchronisée avec ARGOS. Choisissez une zone d’insertion, verrouillez Echo-9 et confirmez le manifeste avant l’embarquement.'
   }),
   'dropship-hangar': Object.freeze({
     view: 'operations',
@@ -1208,7 +1209,7 @@ function continueInterludeV188() {
 function chooseInterludeOutcomeV188() {
   const en = document.documentElement.lang === 'en';
   openStoryChoiceDialogV188({ title: en ? 'Quarantine' : 'Quarantaine',
-    intro: en ? 'The creature is contained. Inez and BISHOP-9 ask to study it.' : 'La créature est maîtrisée. Inez et BISHOP-9 demandent à l’étudier.',
+    intro: en ? 'The creature is cornered and down, still alive. Inez and BISHOP-9 ask to study it.' : 'La créature est acculée, à terre, encore vivante. Inez et BISHOP-9 demandent à l’étudier.',
     options: [{ id: 'destroyed', label: en ? 'DESTROY IT' : 'LA DÉTRUIRE' }, { id: 'captured', label: en ? 'CAPTURE IT' : 'LA CAPTURER' }],
     onChoose: (outcome) => {
       try { const candidate = clone(saveSystem.data); if (resolveInterludeV188(candidate, outcome)) { saveSystem.commit(candidate); renderAll(); void playStoryCinematicV188('cin-41'); } }
@@ -1908,8 +1909,17 @@ function queensOnViewV188() {
     if (!commitCandidateV188(candidate => markQueensSceneSeenV188(candidate, sceneId))) return true;
     const scene = queensSceneV188(saveSystem.data, sceneId, lang), cinematic = QUEENS_SCENE_CINEMATICS_V188[sceneId];
     queensSceneOpenV188 = true;
+    // RM-1: a scene with pages (the seized egg's cycle) turns them with NEXT, then closes on the last one.
+    const pages = Array.isArray(scene.pages) && scene.pages.length > 1 ? scene.pages : null;
+    let pageIndexV188 = 0;
+    const pageOptionsV188 = () => [pages && pageIndexV188 < pages.length - 1 ? { id: 'next', label: lang === 'en' ? 'NEXT' : 'SUITE' } : { id: 'continue', label: lang === 'en' ? 'CONTINUE' : 'CONTINUER' }];
     const open = () => openContentSceneDialogV188({ language: lang, loader: queensSceneLoaderV188, slot: scene.slot, title: scene.title, text: scene.text,
-      options: [{ id: 'continue', label: lang === 'en' ? 'CONTINUE' : 'CONTINUER' }], onChoose: () => null,
+      options: pageOptionsV188(), onChoose: (choice) => {
+        if (choice !== 'next' || !pages) return null;
+        pageIndexV188 = Math.min(pages.length - 1, pageIndexV188 + 1);
+        const page = pages[pageIndexV188];
+        return { title: page.title, text: page.text, slot: page.slot, options: pageOptionsV188() };
+      },
       onClose: () => { queensSceneOpenV188 = false; renderAll(); queueMicrotask(markStoryDebriefOnViewV188); } });
     if (cinematic) void playStoryCinematicV188(cinematic).then(open); else open();
     return true;
@@ -2329,7 +2339,8 @@ function openAct5CouncilV188() {
       if (id === 'continue' && page === 1) {
         page = 2; const live = act5CouncilV188(saveSystem.data, lang);
         const header = `${en ? 'QZ17 FILE' : 'DOSSIER QZ17'} · ${live.dossier.count}/${live.dossier.total} · ${live.dossier.signerEstablished ? (en ? 'badge signer established' : 'signataire du badge établi') : (en ? 'badge signer not established' : 'signataire du badge non établi')}`;
-        const lines = live.options.map(option => `${option.label} — ${option.description} ${en ? `→ "${option.ending}"` : `→ « ${option.ending} »`}${option.notes.length ? ` ${option.notes.join(' ')}` : ''}`);
+        // Owner decision Q-IF-5 (2026-12-05): the council describes each line and its consequences; it does not name the ending before the choice.
+        const lines = live.options.map(option => `${option.label} — ${option.description}${option.notes.length ? ` ${option.notes.join(' ')}` : ''}`);
         return { slot: 'war-council-table', text: [header, live.recommend, ...lines, live.transmitClosed].filter(Boolean).join('\n'),
           options: live.options.map(option => ({ id: `option:${option.id}`, label: `${en ? 'RECOMMEND' : 'RECOMMANDER'} · ${option.label.toUpperCase()}` })) };
       }
@@ -2667,8 +2678,10 @@ function renderWorldDetail(world) {
   const diplomacyStatus = remainingHours > 0
     ? `<p class="detail-copy">Relève diplomatique : ${Math.ceil(remainingHours)} h restantes.</p>`
     : '';
+  // V188 R-10 (2026-12-05): a destroyed site (Hadley's Hope, 2179) shows no live population.
+  const destroyedV188 = destroyedSiteV188(world.id), langV188 = document.documentElement.lang === 'en' ? 'en' : 'fr';
   // V188: the close control only shows when the detail is a phone bottom sheet.
-  byId('world-detail').innerHTML = `<button type="button" class="button compact world-sheet-close-v188" data-world-sheet-close-v188 aria-label="Fermer le détail du monde">FERMER</button><p class="eyebrow">${escapeHtml(world.sector)} · DANGER ${world.danger}</p><h3 id="world-detail-title-v188" tabindex="-1">${escapeHtml(world.name)}</h3><p>${escapeHtml(world.description)}</p><div class="mini-tags">${world.biomes.map((biome) => `<span>${escapeHtml(biomeLabelV188(biome))}</span>`).join('')}</div>${voyageUiV188.detailHtml(world)}<div class="data-list"><span>INFESTATION</span><b>${Math.round(state.infestation)}%</b><span>STABILITÉ</span><b>${Math.round(state.stability)}%</b><span>QUARANTAINE</span><b>${Math.round(state.quarantine)}%</b><span>POPULATION</span><b>${number(state.population)}</b></div>${diplomacyStatus}<div class="button-row"><button class="button compact" data-diplomacy="aid" data-world-id="${world.id}" ${diplomacyDisabled}${diplomacyTitle}>AIDE</button><button class="button compact" data-diplomacy="quarantine" data-world-id="${world.id}" ${diplomacyDisabled}${diplomacyTitle}>QUARANTAINE</button><button class="button compact" data-diplomacy="trade" data-world-id="${world.id}" ${diplomacyDisabled}${diplomacyTitle}>COMMERCE</button></div><button class="button primary wide" data-world-operations="${world.id}" ${unlocked ? '' : 'disabled'}>${unlocked ? 'PLANIFIER SUR CE MONDE' : 'ROUTE VERROUILLÉE'}</button>`;
+  byId('world-detail').innerHTML = `<button type="button" class="button compact world-sheet-close-v188" data-world-sheet-close-v188 aria-label="Fermer le détail du monde">FERMER</button><p class="eyebrow">${escapeHtml(world.sector)} · DANGER ${world.danger}</p><h3 id="world-detail-title-v188" tabindex="-1">${escapeHtml(world.name)}</h3><p>${escapeHtml(world.description)}</p>${destroyedV188 ? `<p class="detail-copy">${escapeHtml(destroyedV188.note[langV188])}</p>` : ''}<div class="mini-tags">${world.biomes.map((biome) => `<span>${escapeHtml(biomeLabelV188(biome))}</span>`).join('')}</div>${voyageUiV188.detailHtml(world)}<div class="data-list"><span>INFESTATION</span><b>${Math.round(state.infestation)}%</b><span>STABILITÉ</span><b>${Math.round(state.stability)}%</b><span>QUARANTAINE</span><b>${Math.round(state.quarantine)}%</b><span>POPULATION</span><b>${destroyedV188 ? escapeHtml(destroyedV188.population[langV188]) : number(state.population)}</b></div>${diplomacyStatus}<div class="button-row"><button class="button compact" data-diplomacy="aid" data-world-id="${world.id}" ${diplomacyDisabled}${diplomacyTitle}>AIDE</button><button class="button compact" data-diplomacy="quarantine" data-world-id="${world.id}" ${diplomacyDisabled}${diplomacyTitle}>QUARANTAINE</button><button class="button compact" data-diplomacy="trade" data-world-id="${world.id}" ${diplomacyDisabled}${diplomacyTitle}>COMMERCE</button></div><button class="button primary wide" data-world-operations="${world.id}" ${unlocked ? '' : 'disabled'}>${unlocked ? 'PLANIFIER SUR CE MONDE' : 'ROUTE VERROUILLÉE'}</button>`;
   voyageUiV188.drawSystem(world);
 }
 
@@ -2838,7 +2851,7 @@ function renderCampaigns() {
     const completed = saveSystem.data.galaxy.completedCampaignIds.includes(campaign.id);
     const classV188 = classifyMissionV188(campaign, WORLDS).classId;
     const eyebrowV188 = classV188 === 'campaign' ? campaign.mode : missionClassLabelV188(classV188, document.documentElement.lang);
-    return `<article class="catalog-card ${planned ? 'selected' : ''}" data-index="${index + 1}" data-mission-class-v188="${classV188}"><span class="eyebrow">${escapeHtml(eyebrowV188)} · ${escapeHtml(campaign.source)}</span><h3>${escapeHtml(annexNameV188(campaign) || campaign.name)}</h3><p>${escapeHtml(campaign.summary)}</p><div class="mini-tags"><span>${escapeHtml(campaign.archiveWorld?.name || world?.name || 'Frontier')}</span><span>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))}</span><span>${campaign.routes} routes</span><span>${completed ? 'ACCOMPLIE' : unlocked ? 'OUVERTE' : 'VERROUILLÉE'}</span></div><footer><span>${escapeHtml(campaign.canon)}</span><button class="button compact" data-plan-campaign="${campaign.id}" ${unlocked ? '' : 'disabled'}>${planned ? 'PLANIFIÉE' : 'PLANIFIER'}</button></footer></article>`;
+    return `<article class="catalog-card ${planned ? 'selected' : ''}" data-index="${index + 1}" data-mission-class-v188="${classV188}"><span class="eyebrow">${escapeHtml(eyebrowV188)} · ${escapeHtml(campaign.source)}</span><h3>${escapeHtml(annexNameV188(campaign) || campaign.name)}</h3><p>${escapeHtml(annexSettingNoteV188(campaign, WORLDS, document.documentElement.lang) || campaign.summary)}</p><div class="mini-tags"><span>${escapeHtml(annexSettingNoteV188(campaign, WORLDS) ? ANNEX_NOSTROMO_SISTER_SHIP_V188.place : campaign.archiveWorld?.name || world?.name || 'Frontier')}</span><span>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))}</span><span>${campaign.routes} routes</span><span>${completed ? 'ACCOMPLIE' : unlocked ? 'OUVERTE' : 'VERROUILLÉE'}</span></div><footer><span>${escapeHtml(campaign.canon)}</span><button class="button compact" data-plan-campaign="${campaign.id}" ${unlocked ? '' : 'disabled'}>${planned ? 'PLANIFIÉE' : 'PLANIFIER'}</button></footer></article>`;
   }).join('');
   renderSpecialOperationsV67(term);
   renderOperationPlan();
@@ -2984,7 +2997,7 @@ function renderOperationPlan() {
   const fiorinaSelectorV114 = fiorinaV114
     ? `<label class="field" for="fiorina-cut-v114">VERSION DE L’ARCHIVE<select id="fiorina-cut-v114" ${operation ? 'disabled' : ''}>${FIORINA_CUTS_V114.map(cut => `<option value="${cut.id}" ${cut.id === fiorinaCutV114 ? 'selected' : ''}>${escapeHtml(cut.label)} · ${escapeHtml(cut.detail)}</option>`).join('')}</select></label>`
     : '';
-  byId('operation-plan').innerHTML = `<span class="eyebrow">PLAN OPÉRATIONNEL · ${escapeHtml(campaign.mode)}</span><h3>${escapeHtml(annexNameV188(campaign) || campaign.name)}</h3><p>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))} · ${escapeHtml(campaign.archiveWorld?.name || world.name)}</p>${specialNotice}${loadoutNoticeV188}${fiorinaSelectorV114}${recoveryNotice}<div class="operation-risk"><b>${brief.risk}%</b><span>RISQUE</span></div><div class="data-list"><span>TRANSIT</span><b>${brief.hours} h</b><span>COÛT</span><b>${formatCost(brief.cost)}</b><span>RÉCOMPENSE</span><b>${formatCost(brief.reward)}</b>${researchBonusRowV188(campaign)}<span>ESCOUADE</span><b>${fiorinaV114 ? 'RIPLEY · ARCHIVE SOLO' : soloOperationV121 ? 'UN OPÉRATEUR · SOLO' : escapeHtml(crewNames.join(', ') || 'AUCUNE')}</b>${soloOperationV121 ? '' : unavailableCrewRowsV188}<span>ARME</span><b>${fiorinaV114 ? 'FUSÉES DE DIVERSION' : escapeHtml(weapon?.name || 'AUCUNE')}</b><span>ÉQUIPEMENT</span><b>${fiorinaV114 ? 'OUTILS RÉCUPÉRÉS SUR PLACE' : escapeHtml(equipment.join(', ') || 'AUCUN')}</b><span>VÉHICULE</span><b>${escapeHtml(vehicle?.name || 'AUCUN')}${issuedVehicle ? ' · FOURNI SUR ZONE' : ''}</b></div><div class="button-row"><button id="operation-launch" class="button primary wide" ${launchDisabled ? 'disabled' : ''}>${launchLabel}</button>${recoveryAction}</div>${launchRefusalV188}`;
+  byId('operation-plan').innerHTML = `<span class="eyebrow">PLAN OPÉRATIONNEL · ${escapeHtml(campaign.mode)}</span><h3>${escapeHtml(annexNameV188(campaign) || campaign.name)}</h3><p>${escapeHtml(campaignObjectiveLabelV188(campaign.objective))} · ${escapeHtml(annexSettingNoteV188(campaign, WORLDS) ? ANNEX_NOSTROMO_SISTER_SHIP_V188.place : campaign.archiveWorld?.name || world.name)}</p>${specialNotice}${loadoutNoticeV188}${fiorinaSelectorV114}${recoveryNotice}<div class="operation-risk"><b>${brief.risk}%</b><span>RISQUE</span></div><div class="data-list"><span>TRANSIT</span><b>${brief.hours} h</b><span>COÛT</span><b>${formatCost(brief.cost)}</b><span>RÉCOMPENSE</span><b>${formatCost(brief.reward)}</b>${researchBonusRowV188(campaign)}<span>ESCOUADE</span><b>${fiorinaV114 ? 'RIPLEY · ARCHIVE SOLO' : campaign.id === 'special-nostromo-v131' ? 'ÉQUIPAGE DU NOSTROMO · SOLO' : soloOperationV121 ? 'UN OPÉRATEUR · SOLO' : escapeHtml(crewNames.join(', ') || 'AUCUNE')}</b>${soloOperationV121 ? '' : unavailableCrewRowsV188}<span>ARME</span><b>${fiorinaV114 ? 'FUSÉES DE DIVERSION' : campaign.id === 'special-nostromo-v131' ? 'LANCE-FLAMMES DU NOSTROMO · AUCUNE ARME À FEU' : escapeHtml(weapon?.name || 'AUCUNE')}</b><span>ÉQUIPEMENT</span><b>${fiorinaV114 ? 'OUTILS RÉCUPÉRÉS SUR PLACE' : campaign.id === 'special-nostromo-v131' ? 'DÉTECTEUR DE MOUVEMENT' : escapeHtml(equipment.join(', ') || 'AUCUN')}</b><span>VÉHICULE</span><b>${escapeHtml(vehicle?.name || 'AUCUN')}${issuedVehicle ? ' · FOURNI SUR ZONE' : ''}</b></div><div class="button-row"><button id="operation-launch" class="button primary wide" ${launchDisabled ? 'disabled' : ''}>${launchLabel}</button>${recoveryAction}</div>${launchRefusalV188}`;
   byId('operation-launch').onclick = () => launchCampaign(campaign);
   if (fiorinaV114 && !operation) byId('fiorina-cut-v114').onchange = event => {
     pendingFiorinaCutV114 = event.target.value === 'assembly' ? 'assembly' : 'theatrical';
@@ -4352,7 +4365,7 @@ function startMissionInsertionV62(context) {
   missionInsertionUiV62.focusPrimary();
 }
 
-function launchCampaign(campaign = null) {
+function launchCampaign(campaign = null, options = {}) {
   // V188 spec 015: between the pod and the arrival the ship is between two stars.
   if (voyageInTransitV188(saveSystem.data)) {
     toast(document.documentElement.lang === 'en' ? 'The Tantalus is under way: no operation before arrival. Settle the wake, then return to your pod.' : 'Le Tantalus est en route : aucune opération avant l’arrivée. Réglez le réveil, puis retournez à votre caisson.'); return false;
@@ -4407,6 +4420,17 @@ function launchCampaign(campaign = null) {
       try { const candidate = clone(saveSystem.data); candidate.storyCampaignV188 = { ...normalizeStoryCampaignV188(candidate.storyCampaignV188), m577Manifest: manifest };
         saveSystem.commit(candidate); launchCampaign(campaign); } catch (error) { toast(error.message); }
     } });
+    return false;
+  }
+  // V188 Q-R4 (owner decision of 2026-12-05): no migration; once, at the first departure with the M4A3 in hand
+  // and the M41A in the loadout, Velez points to the armory. The line is stored as heard before it shows.
+  // An archive (MIRE legacy operation) plays its own cast and gear: no reminder there.
+  if (!activeOperation && !options.velezHeardV188 && !LEGACY_CAMPAIGNS_V131.some(entry => entry.id === campaign?.id) && velezM41aReminderDueV188(saveSystem.data)
+    && commitCandidateV188(candidate => markVelezM41aReminderV188(candidate))) {
+    const line = velezM41aReminderTextV188(document.documentElement.lang);
+    openContentSceneDialogV188({ language: document.documentElement.lang, title: line.title, text: line.text,
+      options: [{ id: 'armory', label: line.armory }, { id: 'depart', label: line.depart }],
+      onChoose: (choice) => { queueMicrotask(() => { if (choice === 'armory') showView('armory'); else launchCampaign(campaign, { velezHeardV188: true }); }); return null; } });
     return false;
   }
   const worldId = activeOperation?.worldId || campaign.worldId;
@@ -4495,7 +4519,7 @@ function launchCampaign(campaign = null) {
   pendingResolutionV121 = null;
   byId('retreat-mission').textContent = 'BATTRE EN RETRAITE';
   delete byId('mission-log').dataset.radioUntilV121;
-  byId('mission-log').textContent = `MU/TH/UR · ${campaignObjectiveLabelV188(campaign.objective).toUpperCase()} · ${missionWorld.name} · ${missionLevel.templateLabel.toUpperCase()} · RISQUE ${deployment.operation.risk}%`;
+  byId('mission-log').textContent = `ARGOS · ${campaignObjectiveLabelV188(campaign.objective).toUpperCase()} · ${missionWorld.name} · ${missionLevel.templateLabel.toUpperCase()} · RISQUE ${deployment.operation.risk}%`;
   showView('play');
   startMissionInsertionV62({
     campaign, world: missionWorld, worldState, levelSeed, missionLevel,
@@ -5388,7 +5412,7 @@ function handleHubAction(interaction) {
       strategyLog('CRISE DU TANTALUS', result.message || `${interaction.kind} · ${result.outcome}`, 'crisis', 100, result.outcome !== 'resolved');
       saveSystem.commit();
       renderAll();
-      toast(result.outcome === 'resolved' ? 'Crise neutralisée dans le niveau.' : 'Extraction médicale : dégâts persistants appliqués.');
+      toast(result.outcome === 'resolved' ? HUB_CRISIS_CLEARED_TOAST_V188[document.documentElement.lang === 'en' ? 'en' : 'fr'] : 'Extraction médicale : dégâts persistants appliqués.');
       if (result.outcome === 'resolved' && interludeCrisisClearedV188(saveSystem.data, interaction.crisisId)) { saveSystem.commit(); continueInterludeV188(); }
       // V188 spec 015: a mid-route « deck alert » ends with the hub's own outcome; the trip may then resume at the pod.
       voyageUiV188.onCrisisEnded(result.crisis?.id || interaction.crisisId);

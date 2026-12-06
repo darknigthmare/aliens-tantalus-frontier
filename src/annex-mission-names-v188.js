@@ -63,14 +63,55 @@ export const ANNEX_TITLES_V188 = Object.freeze({
 });
 const FALLBACK_TITLES = Object.freeze([t('L’opération {de}', 'The Operation at {site}'), t('Le dossier {de}', 'The File of {site}'), t('Le relevé {de}', 'The Survey of {site}')]);
 
+// Owner decision RM-3 (2026-12-05): the USCSS Nostromo was destroyed in 2122 (Alien, 1979); an annex played in
+// 2204 cannot board it (bible §22.5). The annexes and echoes hosted on the two Nostromo worlds of the catalogue
+// take place aboard a sister ship of the same class, in service in 2204 [PROPOSÉ]. World ids and campaign ids are
+// unchanged: only the place the player reads moves.
+export const ANNEX_NOSTROMO_HOST_WORLDS_V188 = Object.freeze(['world-15-uscss-nostromo', 'world-47-uscss-nostromo-depths']);
+export const ANNEX_NOSTROMO_SISTER_SHIP_V188 = Object.freeze({
+  place: 'USCSS Halyard',
+  note: t('USCSS Halyard : remorqueur commercial de la même classe que le Nostromo, toujours en service en 2204. Le Nostromo lui-même a été détruit en 2122.',
+    'USCSS Halyard: a commercial towing vessel of the same class as the Nostromo, still in service in 2204. The Nostromo itself was destroyed in 2122.')
+});
+const nostromoHosted = world => ANNEX_NOSTROMO_HOST_WORLDS_V188.includes(world?.id);
 /** The world's place name: the catalogue name without the frontier site suffix (« Ceto — Reach » → « Ceto »). */
-export const annexPlaceNameV188 = world => String(world?.name || '').split(' — ')[0].trim() || 'Frontier';
-/** Era suffix from the work's year, measured from 2204 (empty for an undated work). */
-export function annexEraSuffixV188(source, language = 'fr') {
+export const annexPlaceNameV188 = world => nostromoHosted(world) ? ANNEX_NOSTROMO_SISTER_SHIP_V188.place
+  : String(world?.name || '').split(' — ')[0].trim() || 'Frontier';
+// Owner decision Q-R2 (2026-12-05): the era suffix measured the distance to the source work, not to the place
+// (« Cocyte · …, 111 ans après » read like time travel). It is kept only when the annex is hosted on the world
+// of the work itself; a prequel (the work happens after 2204) reads « avant l'incident », with no number.
+/** Places of each dated work, by the catalogue place name (bible §21.3, §22). A work absent here keeps no suffix. */
+export const ANNEX_WORK_PLACES_V188 = Object.freeze({
+  'Alien 1979': Object.freeze(['USCSS Nostromo', 'Acheron / LV-426']),
+  'Aliens 1986': Object.freeze(['Acheron / LV-426', 'Sulaco Drift', 'Gateway Station']),
+  'Alien 3': Object.freeze(['Fiorina 161', 'Sulaco Drift']),
+  'Alien Resurrection': Object.freeze(['USM Auriga']),
+  Prometheus: Object.freeze(['LV-223']),
+  'Alien Romulus': Object.freeze(['Renaissance Station', 'Jackson’s Star']),
+  'Alien Isolation': Object.freeze(['Sevastopol']),
+  'Aliens Colonial Marines': Object.freeze(['Acheron / LV-426', 'Sulaco Drift']),
+  'Aliens Fireteam Elite': Object.freeze(['LV-895', 'Katanga'])
+});
+/** True when the annex's host world is a place of its source work. */
+export const annexOnWorkWorldV188 = (source, world) => Boolean(world) && !nostromoHosted(world)
+  && (ANNEX_WORK_PLACES_V188[source] || []).includes(annexPlaceNameV188(world));
+/**
+ * Era suffix of an annex. Without `world`, the distance to the work alone (« 82 ans après »; a prequel reads
+ * « avant l'incident »). With `world` (the names below), nothing unless the host world is the work's world.
+ */
+export function annexEraSuffixV188(source, language = 'fr', world = undefined) {
   const year = Object.hasOwn(MISSION_WORK_YEARS_V188, source) ? MISSION_WORK_YEARS_V188[source] : null;
   if (year === null || !Number.isFinite(year) || year === GAME_YEAR_V188) return '';
-  const years = Math.abs(GAME_YEAR_V188 - year), after = year < GAME_YEAR_V188;
-  return L(language) === 'en' ? `, ${years} years ${after ? 'on' : 'before'}` : `, ${years} ans ${after ? 'après' : 'avant'}`;
+  if (world !== undefined && !annexOnWorkWorldV188(source, world)) return '';
+  const en = L(language) === 'en';
+  if (year > GAME_YEAR_V188) return en ? ', before the incident' : ', avant l’incident';
+  const years = GAME_YEAR_V188 - year;
+  return en ? `, ${years} years on` : `, ${years} ans après`;
+}
+/** The setting line shown on an annex card instead of the catalogue summary, or null (RM-3: the Nostromo's sister ship). */
+export function annexSettingNoteV188(campaign, worlds, language = 'fr') {
+  if (!isRenamedAnnexV188(campaign) && !isRenamedEchoV188(campaign)) return null;
+  return ANNEX_NOSTROMO_HOST_WORLDS_V188.includes(campaign.worldId) ? ANNEX_NOSTROMO_SISTER_SHIP_V188.note[L(language)] : null;
 }
 // FNV-1a, 32 bits: stable across engines.
 function hash(text) {
@@ -102,7 +143,7 @@ export function buildAnnexMissionNamesV188(campaigns, worlds) {
     let chosen = null;
     for (let s = 0; s < sites.length && !chosen; s++) for (let k = 0; k < titles.length && !chosen; k++) {
       const title = fillTitle(titles[(start + k) % titles.length], sites[s]);
-      const candidate = Object.freeze({ fr: `${place} · ${title.fr}${annexEraSuffixV188(campaign.source, 'fr')}`, en: `${place} · ${title.en}${annexEraSuffixV188(campaign.source, 'en')}` });
+      const candidate = Object.freeze({ fr: `${place} · ${title.fr}${annexEraSuffixV188(campaign.source, 'fr', world)}`, en: `${place} · ${title.en}${annexEraSuffixV188(campaign.source, 'en', world)}` });
       if (!taken.has(candidate.fr) && !taken.has(candidate.en)) chosen = candidate;
     }
     // Last resort (never reached by the current catalogue): the pair number keeps the name unique.
@@ -137,7 +178,7 @@ export function buildEchoMissionNamesV188(campaigns, worlds, annexNames = buildA
     let chosen = null;
     for (const family of families) for (let s = 0; s < sites.length && !chosen; s++) for (let k = 0; k < family.length && !chosen; k++) {
       const title = fillTitle(family[(start + k) % family.length], sites[s]);
-      const candidate = Object.freeze({ fr: `${place} · ${title.fr}${annexEraSuffixV188(campaign.source, 'fr')}`, en: `${place} · ${title.en}${annexEraSuffixV188(campaign.source, 'en')}` });
+      const candidate = Object.freeze({ fr: `${place} · ${title.fr}${annexEraSuffixV188(campaign.source, 'fr', world)}`, en: `${place} · ${title.en}${annexEraSuffixV188(campaign.source, 'en', world)}` });
       if (!taken.has(candidate.fr) && !taken.has(candidate.en)) chosen = candidate;
     }
     if (!chosen) { const n = campaign.pairId.replace(/^pair-/, ''); chosen = Object.freeze({ fr: `${place} · Écho de terrain ${n}`, en: `${place} · Field Echo ${n}` }); }

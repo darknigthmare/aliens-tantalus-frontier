@@ -329,9 +329,13 @@ test('real Nostromo controls traverse script gates, contain the hunt and certify
     if(index===3) {
       await prepare(engine);
       key('keydown','ShiftLeft');key('keydown','KeyD');key('keydown','KeyF');
-      for(let n=0;n<8*60&&engine.enemies.some(actor=>actor.alive)&&engine.mission.state==='active';n++) await frame();
+      // Owner decision RM-2 (2026-12-05): the crew member's flamethrower drives the creature back until it flees alive
+      // into the duct (it is never killed). The short flame needs a longer burst from this standing position.
+      const hunted=engine.enemies.find(actor=>actor.alive);
+      for(let n=0;n<16*60&&engine.enemies.some(actor=>actor.alive)&&engine.mission.state==='active';n++) await frame();
       key('keyup','KeyF');key('keyup','KeyD');key('keyup','ShiftLeft');
-      assert.equal(engine.enemies.some(actor=>actor.alive),false,`The real weapon contains the hunt before the next script stage: ${JSON.stringify({
+      assert.equal(hunted?.alive,true,'RM-2: the creature survives.');
+      assert.equal(engine.enemies.some(actor=>actor.alive),false,`The real flamethrower drives the hunt off before the next script stage: ${JSON.stringify({
         player:{x:engine.player.x,y:engine.player.y,hp:engine.player.health,armor:engine.player.armor,shots:engine.player.shots,ammo:engine.player.ammo},
         enemies:engine.enemies.map(a=>({id:a.id,x:a.x,y:a.y,w:a.w,h:a.h,hp:a.health})),doors:engine.doors.map(d=>({x:d.x,locked:d.levelLocked,progress:d.progress})),
         aim:engine.player.combatAimV83,state:engine.mission.state,reason:engine.mission.failureReason,loading:engine.enemyAtlasLoadingPausedV65,
@@ -342,12 +346,12 @@ test('real Nostromo controls traverse script gates, contain the hunt and certify
     key('keyup','KeyE');
     if(index<6) assert.equal(engine.legacyMissionV131.stage,index+1,station.id);
   }
-  assert.equal(engine.mission.state,'complete');assert.ok(completedEvent);assert.equal(engine.player.kills,1);
+  assert.equal(engine.mission.state,'complete');assert.ok(completedEvent);assert.equal(engine.player.kills,0,'RM-2: no kill, the creature fled.');
   assert.equal(validateOperationCompletionV131(operation,completedEvent.rewards).valid,true,'The real physical terminal checkpoint is certified.');
   const transplanted=structuredClone(operation);
   transplanted.resumeState.player.x=0;
   assert.equal(validateOperationCompletionV131(transplanted,completedEvent.rewards).valid,false,'A terminal result moved away from Narcissus must be rejected.');
-  const result=resolveOperation(save,{success:true,rewards:completedEvent.rewards,kills:1});
+  const result=resolveOperation(save,{success:true,rewards:completedEvent.rewards,kills:0});
   assert.equal(result.ok,true);assert.equal(result.success,true);
   assert.equal(save.strategy.lastOperation.operationResultV131?.operationId,'mire-archive-001');
   engine.stop();

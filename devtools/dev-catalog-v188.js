@@ -109,8 +109,10 @@ export function buildDevCatalogV188() {
   main('main-act1-qz17', L('Acte I · La cargaison fantôme (QZ-17)', 'Act I · The ghost cargo (QZ-17)'), mission('special-narrative-qz17', { milestone: 'act2' }));
   main('main-act3-convoy', L('Acte III · Corridor de feu (M577, manifeste à signer)', 'Act III · Corridor of fire (M577, manifest to sign)'), mission('special-apc-convoy', { milestone: 'act1' }));
   main('main-act3-c12', L('Acte III · La horde C-12', 'Act III · The C-12 horde'), mission('special-c12-horde', { milestone: 'act1', before: ['special-apc-convoy'] }));
+  // IF-03 (review INTERLUDE-FIN, 2026-12-05): the marine starts in the workshop, at the power junction, two
+  // bulkheads away from the creature of the quarantine (no longer in its reach on arrival).
   main('main-interlude-alert', L('Interlude · Quarantaine à bord (alerte)', 'Interlude · Quarantine aboard (alert)'),
-    { kind: 'hub', milestone: 'act3', interlude: 'alert', hub: { deck: 2, roomId: 'quarantine', positionX: 760, facing: 1 } }, { sceneId: 'interlude:alert' });
+    { kind: 'hub', milestone: 'act3', interlude: 'alert', hub: { deck: 2, roomId: 'workshop', positionX: 2860, facing: -1 } }, { sceneId: 'interlude:alert' });
   main('main-interlude-choice', L('Interlude · Choix : détruire ou capturer', 'Interlude · Choice: destroy or capture'),
     { kind: 'hub', milestone: 'act3', interlude: 'choice', hub: { deck: 2, roomId: 'quarantine', positionX: 760, facing: 1 } }, { sceneId: 'interlude:choice' });
   main('main-act4', L('Acte IV · Cocon noir', 'Act IV · Black cocoon'), mission('special-black-cocoon', { milestone: 'interlude' }));
@@ -267,7 +269,7 @@ export function buildDevCatalogV188() {
     ['stowaway', 'Passager clandestin (à trouver en baie véhicules)', 'Stowaway (to find in the vehicle bay)', { deck: 2, roomId: 'vehicle-bay', positionX: 4200, facing: -1 }],
     ['intruder', 'Alerte de pont (crise à bord)', 'Deck alert (crisis aboard)', CRYO]])
     voyage(`wake-${id}`, L(`Réveil en route · ${fr}`, `Mid-route wake · ${en}`), { kind: 'hub', hub, voyage: { step: `wake:${id}`, ...(['stowaway', 'intruder'].includes(id) ? {} : { open: 'wake-card' }) } });
-  voyage('arrival', L('Arrivée · réveil et rapport de veille de MU/TH/UR', 'Arrival · wake and MU/TH/UR’s watch report'), { kind: 'hub', hub: CRYO, voyage: { step: 'arrived', open: 'report' } });
+  voyage('arrival', L('Arrivée · réveil et rapport de veille de ARGOS', 'Arrival · wake and ARGOS’s watch report'), { kind: 'hub', hub: CRYO, voyage: { step: 'arrived', open: 'report' } });
   voyage('orbit', L('Vue orbitale à l’arrivée', 'Orbit view on arrival'), { kind: 'hub', hub: CRYO, voyage: { step: 'arrived', open: 'orbit' } });
   // Owner decisions of 2026-11-28: the stowaway's fate (V-5), the landing sites (V-7), the phone chart (same entry 'voyage-map').
   voyage('stowaway-aboard', L('Passager clandestin inscrit au manifeste · sa quête (baie véhicules)', 'Stowaway entered on the manifest · his quest (vehicle bay)'),

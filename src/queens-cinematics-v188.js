@@ -165,7 +165,7 @@ export function drawQueensShotV188(ctx, current, { local = 0, progress = 0, lang
 
 // —— Return-scene pictures (content-gap-ui-v188 `loader` contract: draw / preload / subscribe) ——
 export const QUEENS_SCENE_SLOTS_V188 = Object.freeze(['queens-call', 'queens-quay', 'queens-pools', 'queens-trench', 'queens-rask', 'queens-debrief',
-  'queens-canyon', 'queens-eyrie', 'queens-tr0', 'queens-ombelle', 'queens-egg-crisis']);
+  'queens-canyon', 'queens-eyrie', 'queens-tr0', 'queens-ombelle', 'queens-egg-crisis', 'queens-egg-facehugger', 'queens-egg-host', 'queens-egg-burst']);
 export class QueensSceneLoaderV188 {
   preload() {}
   subscribe() { return () => {}; }
@@ -201,6 +201,23 @@ export class QueensSceneLoaderV188 {
       ctx.fillStyle = '#d8dccf'; ctx.fillRect(540, 400, 200, 120); ctx.fillStyle = '#0a0d0f'; ctx.fillRect(560, 380, 160, 70); // lid forced open
       ctx.strokeStyle = '#e9d07a'; ctx.lineWidth = 4; ctx.strokeRect(546, 406, 188, 108);
       ctx.fillStyle = '#b3261e'; ctx.beginPath(); ctx.arc(640, 150, 26, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = 'rgba(179,38,30,.12)'; ctx.fillRect(0, 0, W, H); }
+    else if (slot === 'queens-egg-facehugger') { // RM-1: the opened egg under a hanging vent grille, a thin trail of slime
+      ctx.fillStyle = '#0a0d0f'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#151b1e'; ctx.fillRect(0, 520, W, 200);
+      egg(ctx, 520, 470, 1.4, EGG_TONES[0]); ctx.fillStyle = '#0a0d0f'; ctx.beginPath(); ctx.ellipse(520, 400, 34, 14, 0, 0, Math.PI * 2); ctx.fill(); // open lips
+      ctx.fillStyle = '#2b3438'; ctx.save(); ctx.translate(820, 120); ctx.rotate(.5); ctx.fillRect(0, 0, 160, 70); ctx.restore(); // grille on one screw
+      ctx.fillStyle = '#05080a'; ctx.fillRect(760, 90, 180, 70); ctx.strokeStyle = 'rgba(190,210,170,.35)'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(560, 470); ctx.bezierCurveTo(660, 420, 760, 300, 820, 160); ctx.stroke(); }
+    else if (slot === 'queens-egg-host') { // RM-1: a body on a bunk, the parasite clamped on the face, its tail round the throat
+      ctx.fillStyle = '#0b1012'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#1d2629'; ctx.fillRect(300, 420, 680, 60); // bunk
+      ctx.fillStyle = '#4a5358'; ctx.fillRect(360, 380, 520, 46); ctx.beginPath(); ctx.arc(360, 396, 34, 0, Math.PI * 2); ctx.fill(); // body, head
+      ctx.fillStyle = '#c8c0a4'; ctx.beginPath(); ctx.ellipse(352, 392, 30, 22, 0, 0, Math.PI * 2); ctx.fill(); // the parasite's body
+      ctx.strokeStyle = '#c8c0a4'; ctx.lineWidth = 6; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(352, 392); ctx.lineTo(310 + i * 26, 350 + (i % 2) * 90); ctx.stroke(); }
+      ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(372, 404); ctx.bezierCurveTo(420, 440, 380, 470, 340, 432); ctx.stroke(); }
+    else if (slot === 'queens-egg-burst') { // RM-1: the infirmary table, blood, an open duct grille at floor level
+      ctx.fillStyle = '#0d1214'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#d8dccf'; ctx.fillRect(380, 360, 520, 40); ctx.fillRect(420, 400, 20, 140); ctx.fillRect(840, 400, 20, 140);
+      ctx.fillStyle = '#6e1410'; ctx.beginPath(); ctx.ellipse(640, 362, 90, 10, 0, 0, Math.PI * 2); ctx.fill(); for (let i = 0; i < 6; i++) ctx.fillRect(600 + i * 14, 372, 4, 30 + i * 8);
+      ctx.fillStyle = '#05080a'; ctx.fillRect(1020, 560, 120, 60); ctx.strokeStyle = '#2b3438'; ctx.lineWidth = 3; ctx.strokeRect(1020, 560, 120, 60);
+      ctx.strokeStyle = 'rgba(110,20,16,.8)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(700, 560); ctx.bezierCurveTo(820, 600, 930, 580, 1020, 590); ctx.stroke(); }
     else { ctx.fillStyle = '#0b1210'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = '#2f6d45'; ctx.strokeRect(200.5, 140.5, 880, 420);
       ctx.fillStyle = 'rgba(141,240,176,.5)'; for (let i = 0; i < 8; i++) ctx.fillRect(240, 190 + i * 40, 300 + (i * 97) % 400, 6); }
     ctx.fillStyle = 'rgba(233,208,122,.85)'; ctx.font = '600 22px monospace';

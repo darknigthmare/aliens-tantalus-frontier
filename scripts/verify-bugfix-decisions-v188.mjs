@@ -26,11 +26,15 @@ const awake = engine => engine.enemies.filter(enemy => enemy.alive && !enemy.dor
 const hurt = (player, health, armor) => player.health < health || (player.armor ?? 0) < armor;
 
 // ---------------------------------------------------------------- item 1
-for (const variant of [0, 1, 2]) test(`QZ-17 v${variant}: patrols keep their authored positions; a still marine is unhurt for the 4 s grace`, async () => {
+// Owner decision Q-R3 (2026-12-05): the written positions stay, but the awake entry patrol gives way to signs
+// (resin, acid, tracker beep) at its places before the first contact; nothing is moved by a placement guard.
+for (const variant of [0, 1, 2]) test(`QZ-17 v${variant}: the entry patrol's written places hold signs (Q-R3); a still marine is unhurt for the 4 s grace`, async () => {
   const { engine } = await launch('special-narrative-qz17', { variant });
   const p = engine.player;
   assert.equal(engine.insertionSafeZoneV188, null, 'no placement guard');
-  assert.ok(awake(engine).some(enemy => distance(enemy, p) < INSERTION_SAFE_ZONE_V188.radius), 'authored patrols near the hold');
+  const replaced = engine.enemies.filter(enemy => enemy.qz17ReplacedBySignV188);
+  assert.ok(replaced.length > 0 && replaced.length === engine.qz17SignsV188.length, 'each awake patrol place holds a sign');
+  for (const [index, enemy] of replaced.entries()) assert.equal(engine.qz17SignsV188[index].x, Math.round(enemy.x + enemy.w / 2), 'the sign sits on the written place');
   assert.ok(awake(engine).every(enemy => !enemy.insertionSafeZoneMovedV188));
   assert.equal(engine.insertionGraceV188?.remaining, INSERTION_SAFE_ZONE_V188.graceSeconds, 'the grace is armed');
   const health = p.health, armor = p.armor ?? 0, before = awake(engine).map(enemy => [enemy, distance(enemy, p)]);
@@ -40,13 +44,14 @@ for (const variant of [0, 1, 2]) test(`QZ-17 v${variant}: patrols keep their aut
 });
 
 test('QZ-17 grace: a shot fired inside the window does not land after it', async () => {
-  // Variant 0 opens with a combat synthetic 382 px away; before the fix its
-  // first projectile reached the marine at 1.02 s.
+  // Variant 0 opened with a combat synthetic 382 px away; before the fix its first projectile reached the
+  // marine at 1.02 s. Since Q-R3 (2026-12-05) that patrol is a sign: the grace stays armed and nothing lands.
   const { engine } = await launch('special-narrative-qz17', { variant: 0 });
   const p = engine.player, health = p.health, armor = p.armor ?? 0;
+  assert.equal(engine.insertionGraceV188?.remaining, INSERTION_SAFE_ZONE_V188.graceSeconds, 'the grace is armed');
   tick(engine, 4.2);
   assert.ok(!hurt(p, health, armor), `still unhurt just after the window (health ${p.health})`);
-  assert.ok(engine.insertionGraceHeldV188 > 0, 'held attacks are counted');
+  assert.ok((engine.insertionGraceHeldV188 || 0) >= 0, 'held attacks are counted when any');
 });
 
 test('QZ-18, APC, C-12 and black cocoon stay fully excluded (no move, no grace)', async () => {

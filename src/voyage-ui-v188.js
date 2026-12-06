@@ -1,7 +1,7 @@
 // V188 spec 015 — interface of the interstellar voyage: the star chart over the galaxy map (zoom, pan,
 // plotted route, landmarks), the close system view, the navigation panel (cost, tank, dates, why a jump is
 // refused and what to do, the navigator's comment, the ship log), the pod flow (sleep, mid-route wakes,
-// arrival), MU/TH/UR's watch report, the orbit view and the orbited world behind the title.
+// arrival), ARGOS's watch report, the orbit view and the orbited world behind the title.
 // The rules live in `voyage-v188.js` and `star-chart-v188.js`; the pictures in `star-map-view-v188.js`.
 // The application passes its own services (`deps`): this module never touches the save storage itself.
 import { CHART_SECTORS_V188, CHART_LANDMARKS_V188, CLOSED_ZONES_V188, worldChartPositionV188, worldSystemV188, chartSystemV188, routeSummaryV188,
@@ -198,7 +198,7 @@ export function createVoyageUiV188(deps) {
       ctx.strokeStyle = 'rgba(190,230,240,.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(W * .09, H * .5); ctx.quadraticCurveTo(W * .1, H * .12, W * .22, H * .1); ctx.stroke();
       ctx.fillStyle = wake ? 'rgba(227,198,111,.75)' : 'rgba(141,240,176,.6)'; ctx.fillRect(W * .1, H * .47, W * .38, 5);
       ctx.fillStyle = '#0b1a14'; ctx.fillRect(W * .6, H * .18, W * .32, H * .46); ctx.strokeStyle = wake ? '#e3c66f' : '#4f8966'; ctx.lineWidth = 2; ctx.strokeRect(W * .6, H * .18, W * .32, H * .46);
-      ctx.fillStyle = wake ? '#e3c66f' : '#8df0b0'; ctx.font = '600 13px monospace'; ctx.textAlign = 'left'; ctx.fillText('MU/TH/UR', W * .62, H * .28);
+      ctx.fillStyle = wake ? '#e3c66f' : '#8df0b0'; ctx.font = '600 13px monospace'; ctx.textAlign = 'left'; ctx.fillText('ARGOS', W * .62, H * .28);
       for (let i = 0; i < 5; i++) ctx.fillRect(W * .62, H * (.34 + i * .055), W * (.14 + (i * 37 % 12) / 100), 3);
       if (wake) { ctx.fillStyle = 'rgba(227,160,60,.1)'; ctx.fillRect(0, 0, W, H); }
     }
@@ -267,7 +267,7 @@ export function createVoyageUiV188(deps) {
     if (!event || transit.phase !== 'card') return null;
     const intro = `${event.text[lang()].replace('{day}', transit.spentDays)}${event.found ? `\n${event.found[lang()]}` : ''}`;
     const options = () => wakeChoicesV188(save(), lang()).filter(entry => entry.available).map(entry => ({ id: entry.id, label: entry.label }));
-    return openDialog({ slot: `voyage-wake-${event.id}`, title: `MU/TH/UR · ${event.title[lang()]}`, text: intro, options: options(),
+    return openDialog({ slot: `voyage-wake-${event.id}`, title: `ARGOS · ${event.title[lang()]}`, text: intro, options: options(),
       onChoose: id => {
         if (id === 'back') { syncHub(); return null; }
         let outcome = null;

@@ -1,4 +1,4 @@
-import { VEHICLES } from './content-core-v50.js';
+import { VEHICLES, WEAPONS } from './content-core-v50.js';
 import { buildMissionLevelV52 } from './mission-levels-v52.js';
 import { sweepProjectileAabbV83 } from './projectile-collision-v83.js';
 import { resolveVehicleAnimation, resolveEnemyAnimation } from './sprite-animation-runtime.js';
@@ -19,6 +19,18 @@ const inside = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h &
 const HELD = Object.freeze({ left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], up: ['KeyW', 'ArrowUp'], down: ['KeyS', 'ArrowDown'] });
 const PROFILES = Object.freeze({ hunt: 'enemy-004-drone-big-chap', predator: 'enemy-051-ceto-reef-predator', queen: 'enemy-008-queen', fighter: 'enemy-006-runner' });
 const nests = [{ x: 900, y: 820, w: 120, h: 80 }, { x: 1500, y: 850, w: 120, h: 80 }];
+// Owner decision RM-2 (2026-12-05), Alien (1979): no firearm aboard the Nostromo. The crew member carries the
+// improvised flamethrower (catalogue weapon 197) and the motion tracker; the creature comes out of the air ducts,
+// is driven back by fire and escapes into them alive. Values [PROPOSÉ].
+export const NOSTROMO_ARCHIVE_V188 = Object.freeze({
+  weaponId: 'weapon-197-nostromo-flamethrower', fuelReserve: 60,
+  // Below this health the creature stops fighting and flees into the duct; fire never takes it lower.
+  fleeHealth: 70, fleeSpeed: 260,
+  ducts: Object.freeze([Object.freeze({ id: 'nostromo-duct-a', x: 1440, y: 470, w: 70, h: 44 }), Object.freeze({ id: 'nostromo-duct-b', x: 1720, y: 470, w: 70, h: 44 })]),
+  fledRadio: 'La créature recule devant le feu et s’enfuit dans les conduits d’aération. Elle est toujours à bord.',
+  escapeRadio: 'Narcissus lancée. Le Nostromo explose derrière elle. La créature n’a pas été tuée.'
+});
+const nostromoWeaponV188 = () => WEAPONS.find(entry => entry.id === NOSTROMO_ARCHIVE_V188.weaponId) || null;
 const bells = [{ x: 95, y: 75, w: 190, h: 170 }, { x: 855, y: 350, w: 190, h: 190 }];
 
 // Finite bombardment is part of the chapter checkpoint. Losing a charge in
@@ -93,7 +105,9 @@ export function withLegacyMissionsV131(BaseEngine) {
       if (required.some(role => !this.legacyCatalogV131.has(PROFILES[role]))) throw new Error('Missing admitted legacy encounter profile.');
       const vehicle = campaign.kind === 'broodstorm' ? VEHICLES.find(entry => entry.id === 'vehicle-009-ud-4l-cheyenne-dropship')
         : campaign.kind === 'abyss' ? VEHICLES.find(entry => entry.family === 'submersible') : null;
-      super.start({ ...options, resumeState: undefined, vehicle, crew: [], squad: [], neuroProfile: null,
+      // RM-2: aboard the Nostromo the profile's weapons stay on the Tantalus; the crew member has the flamethrower.
+      const weapon = campaign.kind === 'nostromo' ? nostromoWeaponV188() || options.weapon : options.weapon;
+      super.start({ ...options, weapon, resumeState: undefined, vehicle, crew: [], squad: [], neuroProfile: null,
         apexDossier: null, userCasteCampaignV88: false, verticalWorldV130: false, destructibleSceneryV130: false });
       this.configureLegacyWorldV131(); this.syncLegacyWorldV131();
       if (campaign.kind === 'abyss') preloadMantaArtV188(this.images);
@@ -125,7 +139,8 @@ export function withLegacyMissionsV131(BaseEngine) {
       this.missionLevelBounds = { ...LEGACY_BOUNDS_V131[kind], voidY: 1080 };
       Object.assign(this.player, { x: 140, y: kind === 'nostromo' ? 570 - this.player.h : 180 - this.player.h / 2,
         vx: 0, vy: 0, grounded: kind === 'nostromo', climbing: false, inVehicle: state.aboard, facing: 1,
-        weaponMode: 'rifle', magazineSize: this.weaponRuntime.magazine, ammo: this.weaponRuntime.magazine, ammoReserve: 180 });
+        weaponMode: 'rifle', magazineSize: this.weaponRuntime.magazine, ammo: this.weaponRuntime.magazine,
+        ammoReserve: kind === 'nostromo' ? NOSTROMO_ARCHIVE_V188.fuelReserve : 180 });
       this.inventory.medkits = 2;
       if (kind === 'nostromo') {
         this.player.costumeId = 'franchise-nostromo-crew'; loadPlayerCostumeAssetsV119(this.images, this.player.costumeId);
@@ -171,7 +186,7 @@ export function withLegacyMissionsV131(BaseEngine) {
       // These are chapter pacing targets, not invented timestamps from a film.
       if (state.kind === 'nostromo' && state.elapsed > [25, 50, 80, 125, 155, 185][state.stage]) state.synchronization = Math.max(0, state.synchronization - 5);
       state.journal.push(current.id); state.stage++; state.hold = 0;
-      if (state.kind === 'nostromo' && state.stage === 3) this.spawnLegacyEnemyV131('hunt', 0, 1470, 570);
+      if (state.kind === 'nostromo' && state.stage === 3) this.spawnLegacyEnemyV131('hunt', 0, NOSTROMO_ARCHIVE_V188.ducts[0].x, 570);
       if (state.kind === 'abyss' && state.stage === 4) this.spawnLegacyEnemyV131('predator', 0, 2220, 850);
       if (state.kind === 'broodstorm' && state.stage === 3) this.spawnLegacyEnemyV131('queen', 0, 2330, 440);
       this.syncLegacyWorldV131(); this.checkpoint = { id: 'insertion', x: this.player.x, y: this.player.y };
@@ -290,7 +305,29 @@ export function withLegacyMissionsV131(BaseEngine) {
       this.advanceFieldActionV124?.(actor, delta);
     }
     updateVehicleDriver(actor, delta, controls) { if (!this.isLegacyMissionV131()) return super.updateVehicleDriver(actor, delta, controls); }
+    // RM-2: fire drives the Nostromo creature back; it is never killed by the crew member.
+    applyEnemyDamage(enemy, amount, source = {}) {
+      if (this.legacyMissionV131?.kind !== 'nostromo' || enemy?.legacyRoleV131 !== 'hunt' || !enemy.alive) return super.applyEnemyDamage(enemy, amount, source);
+      if (enemy.legacyFleeingV188) return 0;
+      const allowed = Math.max(0, Math.min(Number(amount) || 0, enemy.health - NOSTROMO_ARCHIVE_V188.fleeHealth));
+      const result = allowed > 0 ? super.applyEnemyDamage(enemy, allowed, source) : 0;
+      if (enemy.alive && enemy.health <= NOSTROMO_ARCHIVE_V188.fleeHealth + 0.001) {
+        enemy.legacyFleeingV188 = true; enemy.attackClock = 2; enemy.attackWindupClock = 0;
+        this.onEvent({ type: 'legacy-operation-radio', operationId: this.legacyMissionV131.operationId, text: NOSTROMO_ARCHIVE_V188.fledRadio });
+      }
+      return result;
+    }
+    updateNostromoFleeV188(enemy, delta) {
+      const duct = NOSTROMO_ARCHIVE_V188.ducts[1], from = center(enemy), dx = duct.x + duct.w / 2 - from.x;
+      enemy.vx = Math.sign(dx) * NOSTROMO_ARCHIVE_V188.fleeSpeed; enemy.vy = 0; if (enemy.vx) enemy.facing = Math.sign(enemy.vx);
+      this.moveLegacyBodyV131(enemy, Math.sign(dx) * Math.min(Math.abs(dx), NOSTROMO_ARCHIVE_V188.fleeSpeed * delta), 0);
+      if (Math.abs(duct.x + duct.w / 2 - center(enemy).x) < 8) { // into the duct: alive, out of the chapter
+        this.enemies = this.enemies.filter(actor => actor !== enemy); this.syncLegacyWorldV131();
+        this.onEvent({ type: 'legacy-nostromo-creature-fled-v188', operationId: this.legacyMissionV131.operationId });
+      }
+    }
     updateEnemy(enemy, delta) {
+      if (this.legacyMissionV131?.kind === 'nostromo' && enemy?.legacyRoleV131 === 'hunt' && enemy.legacyFleeingV188) return this.updateNostromoFleeV188(enemy, delta);
       if (!this.isLegacyMissionV131() || !enemy.legacyRoleV131 || enemy.legacyRoleV131 === 'hunt') return super.updateEnemy(enemy, delta);
       if (!enemy.alive) return;
       const state = this.legacyMissionV131, body = state.aboard ? this.vehicle : this.player;
@@ -427,6 +464,7 @@ export function withLegacyMissionsV131(BaseEngine) {
         retries: this.mission.retries, elapsedSeconds: Math.round(this.mission.elapsed), noCasualty: this.mission.casualties === 0,
         operationId: state.operationId, chapter: state.kind, status: 'partial', synchronization: state.synchronization };
       state.complete = true; state.rewardClaimed = true; state.rewards = rewards; this.syncLegacyWorldV131();
+      if (state.kind === 'nostromo') this.onEvent({ type: 'legacy-operation-radio', operationId: state.operationId, text: NOSTROMO_ARCHIVE_V188.escapeRadio });
       const sink = this.onEvent; this.onEvent = event => { if (event.type === 'mission-complete') { this.mission.rewards = clone(rewards); sink({ ...event, rewards: clone(rewards), operationId: state.operationId }); } else sink(event); };
       let result; try { result = super.completeMission(actor); } finally { this.onEvent = sink; }
       if (!result) { state.complete = false; state.rewardClaimed = false; state.rewards = null; this.syncLegacyWorldV131(); }
@@ -591,6 +629,11 @@ export function withLegacyMissionsV131(BaseEngine) {
       if (state.kind === 'abyss') {
         ctx.fillStyle = '#07577333'; ctx.fillRect(0, 0, 2800, 990);
         for (const bell of bells) { ctx.fillStyle = '#315761aa'; ctx.fillRect(bell.x, bell.y, bell.w, bell.h); ctx.strokeStyle = '#88daca'; ctx.strokeRect(bell.x, bell.y, bell.w, bell.h); ctx.fillStyle = '#bce6da'; ctx.fillText('CLOCHE · AIR', bell.x + 10, bell.y + 20); }
+      }
+      if (state.kind === 'nostromo') for (const duct of NOSTROMO_ARCHIVE_V188.ducts) { // RM-2: the air ducts of the hunt
+        ctx.fillStyle = '#0b0f10'; ctx.fillRect(duct.x, duct.y, duct.w, duct.h); ctx.strokeStyle = '#4c5a5c'; ctx.lineWidth = 3; ctx.strokeRect(duct.x, duct.y, duct.w, duct.h);
+        ctx.fillStyle = '#4c5a5c'; for (let x = duct.x + 8; x < duct.x + duct.w - 4; x += 12) ctx.fillRect(x, duct.y + 4, 4, duct.h - 8);
+        ctx.fillStyle = '#a2dfcc'; ctx.fillText('CONDUIT D’AÉRATION', duct.x - 30, duct.y - 10, 160);
       }
       if (state.kind === 'broodstorm') {
         nests.forEach((box, index) => { ctx.fillStyle = state.nests[index] > 0 ? '#874b3c' : '#282a25'; ctx.fillRect(box.x, box.y, box.w, box.h); ctx.fillStyle = '#f1c394'; ctx.fillText(`NID ${index + 1} · ${state.nests[index]}`, box.x, box.y - 12); });

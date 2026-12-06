@@ -8026,7 +8026,30 @@ export const EN_CATALOG_V185 = Object.freeze({
 "Présentation de la tenue Echo-9": "Echo-9 outfit",
 "Tenue Echo-9 · dotation de relève": "Echo-9 outfit · relief issue",
 "Dotation initiale : M41A, M4A3, détecteur de mouvements et kit médical.": "Starting kit: M41A, M4A3, motion tracker and medkit.",
-"FLEUVE DE LA DOULEUR": "RIVER OF PAIN"
+"FLEUVE DE LA DOULEUR": "RIVER OF PAIN",
+// V188 owner decisions 2026-12-05 (coherence reviews): ARGOS, the Tantalus computer (Q-IF-6), and the new lines.
+"La table tactique est synchronisée avec ARGOS. Choisissez une zone d’insertion, verrouillez Echo-9 et confirmez le manifeste avant l’embarquement.": "The tactical table is synced with ARGOS. Choose an insertion zone, lock in Echo-9 and confirm the manifest before boarding.",
+"Liaison ARGOS active": "ARGOS link active",
+"ARGOS // INITIALISATION DU RUNTIME v86": "ARGOS // RUNTIME INITIALIZATION v86",
+"ARGOS // LIAISON DE COMMANDE": "ARGOS // COMMAND LINK",
+"ARGOS // PREUVES PHYSIQUEMENT RÉCUPÉRÉES": "ARGOS // PHYSICALLY RECOVERED EVIDENCE",
+"ARGOS : barrage final neutralisé. Maintenez E au sas pour confirmer le passage du M577.": "ARGOS: final roadblock neutralized. Hold E at the airlock to confirm the M577's passage.",
+"ARGOS confirme une rupture de confinement dont la localisation reste incertaine.": "ARGOS confirms a containment breach at an uncertain location.",
+"ARGOS · SYSTÈMES DU SECTEUR": "ARGOS · SECTOR SYSTEMS",
+"SCIENCES // ACCRÉDITATION ARGOS": "SCIENCES // ARGOS CLEARANCE",
+"ÉQUIPAGE DU NOSTROMO · SOLO": "NOSTROMO CREW · SOLO",
+"LANCE-FLAMMES DU NOSTROMO · AUCUNE ARME À FEU": "NOSTROMO FLAMETHROWER · NO FIREARM",
+"DÉTECTEUR DE MOUVEMENT": "MOTION TRACKER",
+"Rejouer la chaîne signal, quarantaine, traque dans les conduits et fuite à bord du Narcissus : la créature survit.": "Replay the signal, quarantine, hunt through the ducts and escape aboard the Narcissus: the creature survives.",
+"Chapitre solo : membre d’équipage du Nostromo, sans arme à feu. Lance-flammes, détecteur de mouvement et conduits ; portes, synchronisation et compte à rebours.": "Solo chapter: a member of the Nostromo crew, with no firearm. Flamethrower, motion tracker and ducts; doors, timing and countdown.",
+"Costume d’équipage du Nostromo adapté, sans visage propre. Les sept membres et Jones ne disposent pas de leurs propres animations. Derelict et actes extérieurs non produits.": "Nostromo crew costume adapted, without a face of its own. The seven crew members and Jones have no animations of their own. Derelict and exterior acts not produced.",
+"CONDUITS · REPOUSSER AU FEU": "DUCTS · DRIVE IT BACK WITH FIRE",
+"A/D déplacer · F lance-flammes · Q détecteur de mouvement · R recharger · maintenir E au poste": "A/D move · F flamethrower · Q motion tracker · R reload · hold E at the station",
+"La créature recule devant le feu et s’enfuit dans les conduits d’aération. Elle est toujours à bord.": "The creature recoils from the fire and flees into the air ducts. It is still aboard.",
+"Narcissus lancée. Le Nostromo explose derrière elle. La créature n’a pas été tuée.": "Narcissus away. The Nostromo blows up behind her. The creature was not killed.",
+"CONDUIT D’AÉRATION": "AIR DUCT",
+"La créature encaisse et décroche. Acculez-la contre une cloison.": "The creature takes it and breaks off. Corner it against a bulkhead.",
+"Elle s’engouffre dans un conduit… et ressort plus loin.": "It dives into a duct… and comes out further on."
 });
 export const EN_PATTERNS_V185 = Object.freeze({
 // V188 systems bug hunt (merged via i18n-catalog-maintenance-v186 review).

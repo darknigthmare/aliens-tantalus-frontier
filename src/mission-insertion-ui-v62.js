@@ -48,7 +48,7 @@ const HOOK_HEADING_V188 = 'CANAUX TACTIQUES';
 const HOOK_LINES_V188 = Object.freeze({
   audio: Object.freeze({ label: 'COMMS', text: 'Canal de l’escouade ouvert' }),
   camera: Object.freeze({ label: 'OPTIQUE', text: 'Caméra casque en ligne' }),
-  objective: Object.freeze({ label: 'MU/TH/UR', text: 'Ordres de mission transmis' }),
+  objective: Object.freeze({ label: 'ARGOS', text: 'Ordres de mission transmis' }),
   default: Object.freeze({ label: 'TRANSMISSION', text: 'Signal reçu' })
 });
 
@@ -518,7 +518,7 @@ export class MissionInsertionUiV62 {
       portrait.dataset.character = character;
       portrait.setAttribute('aria-hidden', 'true');
       if (character === 'operator') portrait.textContent = 'E9';
-      if (character === 'mother') portrait.textContent = 'MU/TH/UR';
+      if (character === 'mother') portrait.textContent = 'ARGOS';
       const copy = createElement(this.document, 'div');
       copy.append(createElement(this.document, 'strong', '', line.speaker), createElement(this.document, 'p', '', line.text));
       row.append(portrait, copy); section.append(row);

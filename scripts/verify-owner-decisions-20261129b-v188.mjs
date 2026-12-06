@@ -17,7 +17,7 @@ import { CAMPAIGNS, WORLDS, WEAPONS, ENEMIES, LEVEL_SEEDS } from '../src/content
 import { buildMissionLevelV52 } from '../src/mission-levels-v52.js';
 import { buildBlackCocoonLevelV121 } from '../src/black-cocoon-runtime-v121.js';
 import { landingSiteCatalogueV188, landingSiteRuntimeV188, landingSingleSiteReasonV188, LANDING_SINGLE_SITE_REASONS_V188 } from '../src/landing-sites-v188.js';
-import { buildAnnexMissionNamesV188, buildEchoMissionNamesV188, bindAnnexMissionNamesV188, annexMissionNameV188, isRenamedEchoV188 } from '../src/annex-mission-names-v188.js';
+import { buildAnnexMissionNamesV188, buildEchoMissionNamesV188, bindAnnexMissionNamesV188, annexMissionNameV188, isRenamedEchoV188, annexPlaceNameV188 } from '../src/annex-mission-names-v188.js';
 import { DOSSIER_PIECES_V188, storyDossierV188 } from '../src/story-dossier-v188.js';
 import { HALLORAN_QUAY_AUDIENCE_V188 as H } from '../src/confrontation-entries-v188.js';
 import { createConfrontationRunV188, confrontationWinnableV188, applyConfrontationMoveV188 } from '../src/confrontation-state-v188.js';
@@ -99,7 +99,8 @@ test('MC-1b: the 206 « Écho » missions read proper names (place, type, era), 
     assert.ok(all.every(name => !annexNames.has(name)), `${language}: never an annex name`);
     for (const name of all) { assert.doesNotMatch(name, FORBIDDEN, name); assert.ok(name.length <= 90, name); assert.doesNotMatch(name, /Écho de terrain|Field Echo/, 'no numbered last resort'); }
   }
-  for (const campaign of echoes) assert.ok(names[campaign.id].fr.startsWith(`${worldOf(campaign).name.split(' — ')[0]} · `), campaign.id);
+  // RM-3 (2026-12-05): an echo hosted on a Nostromo world is set aboard the sister ship [PROPOSÉ] (annexPlaceNameV188).
+  for (const campaign of echoes) assert.ok(names[campaign.id].fr.startsWith(`${annexPlaceNameV188(worldOf(campaign))} · `), campaign.id);
   assert.equal(campaignOf('pair-001-frontier').name, 'Acheron / LV-426 — Écho 001', 'catalogue declaration unchanged');
   assert.deepEqual(names['pair-001-frontier'], { fr: 'Acheron / LV-426 · Les retranchés de la zone de fret, 82 ans après', en: 'Acheron / LV-426 · Holdouts of the Freight Yard, 82 years on' });
   bindAnnexMissionNamesV188(CAMPAIGNS, WORLDS);

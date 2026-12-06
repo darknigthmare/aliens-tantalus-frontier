@@ -12,7 +12,7 @@ const SCENES = Object.freeze({
     briefing: scene('Une sortie plutôt qu’une victoire', 'TANTALUS · CENTRE DE COMMANDE',
       'Rétablir l’ascenseur C-12, tenir le délai de remise en service puis rejoindre le sas.',
       line('Rook · liaison reconnaissance', 'Le corridor du convoi mène au complexe, mais C-12 ne reste pas ouvert. La panne de l’ascenseur coupe notre repli.'),
-      line('MU/TH/UR', 'Ordre de mission : rétablissement local et évacuation. Le nombre d’assaillants abattus n’est pas une autorisation de prolonger le contact.')),
+      line('ARGOS', 'Ordre de mission : rétablissement local et évacuation. Le nombre d’assaillants abattus n’est pas une autorisation de prolonger le contact.')),
     preparation: scene('Préparer le moment de repartir', 'TANTALUS · ARMURERIE DE DÉPART',
       'Choisir le point à examiner au retour. Le relais ouvre la séquence ; les réserves se trouvent près de lui.',
       line('Echo-9', 'Je prends les réserves au relais. Si la masse m’oblige à reculer, je garde la passerelle comme seconde ligne.'),
@@ -23,17 +23,17 @@ const SCENES = Object.freeze({
       line('Echo-9', 'Je repère d’abord le repli. Je n’attends pas le dernier contact pour chercher la sortie.')),
     deployment: scene('Le compte à rebours utile', 'C-12 · PALIER DE MAINTENANCE',
       'Activer le relais, puis tenir ou se déplacer pendant les 45 secondes de rétablissement.',
-      line('MU/TH/UR', 'Après activation : quatre secondes d’avertissement. Le rétablissement demande ensuite quarante-cinq secondes.'),
+      line('ARGOS', 'Après activation : quatre secondes d’avertissement. Le rétablissement demande ensuite quarante-cinq secondes.'),
       line('Rook · liaison reconnaissance', 'Tirez pour dégager votre axe et rechargez à couvert. La mission n’exige pas de supprimer tous les contacts.')),
     'player-control': scene('Quitter la zone au bon moment', 'C-12 · CONTRÔLE TACTIQUE',
       'Quand l’ascenseur est disponible, gagner le sas à droite et maintenir E pendant deux secondes.',
       line('Echo-9', 'Relais, délai, sas. La caisse de l’alcôve reste facultative ; je ne confonds pas récupération et extraction.'),
-      line('MU/TH/UR', 'Le retour sera confirmé par le sas refermé. Les relevés interrompus resteront des relevés partiels.'))
+      line('ARGOS', 'Le retour sera confirmé par le sas refermé. Les relevés interrompus resteront des relevés partiels.'))
   }),
   'special-black-cocoon': Object.freeze({
     briefing: scene('Une liaison a disparu', 'TANTALUS · DOSSIER DE RÉCUPÉRATION',
       'Reprendre le contrôle depuis la galerie de la ruche, récupérer le matériel et établir une liaison.',
-      line('MU/TH/UR', 'Dernière liaison reçue depuis les galeries de Lethe. Le dossier reprend au premier signe de conscience de l’opérateur ; sa capture n’a pas de témoin exploitable.'),
+      line('ARGOS', 'Dernière liaison reçue depuis les galeries de Lethe. Le dossier reprend au premier signe de conscience de l’opérateur ; sa capture n’a pas de témoin exploitable.'),
       line('Inez Harlow · liaison science', 'Nous préparerons le contrôle biologique si un transport revient. Nous ne certifierons aucun retour sur la seule émission d’un appel.')),
     preparation: scene('Les limites de la récupération', 'TANTALUS · LIAISON DE SECOURS',
       'Choisir le point du compte rendu : trajet d’exfiltration ou contrôle biologique au retour.',
@@ -42,14 +42,14 @@ const SCENES = Object.freeze({
     approach: scene('Au plus près de la résine', 'LETHE · GALERIES COLONISÉES',
       'Maintenir E pour couper la résine ; forcer avec F produit davantage de bruit.',
       line('Echo-9', 'Je suis vivant. Je cherche un appui et je coupe assez pour me dégager, sans m’épuiser à lutter contre toute la paroi.'),
-      line('MU/TH/UR', 'Liaison indisponible. Les instructions conservées dans l’équipement restent locales jusqu’au rétablissement du relais.')),
+      line('ARGOS', 'Liaison indisponible. Les instructions conservées dans l’équipement restent locales jusqu’au rétablissement du relais.')),
     deployment: scene('Reprendre des moyens avant de courir', 'LETHE · GALERIE BASSE',
       'Après la libération, rejoindre le sac de récupération, puis le relais dans les tunnels est.',
       line('Echo-9', 'Le sac d’abord. Je reste bas dans les galeries et je garde le trajet de retour en vue.'),
       line('Rook · message de liaison conservé', 'Au prochain contact : batterie discrète sur la passerelle ou générateur au relais. Ensuite seulement, chercher une sortie praticable.')),
     'player-control': scene('Chaque confirmation compte', 'COCON NOIR · CONTRÔLE TACTIQUE',
       'Rétablir la liaison, ouvrir une sortie, rejoindre Kappa puis terminer le contrôle biologique à bord.',
-      line('MU/TH/UR', 'La sortie industrielle et le circuit de refroidissement mènent à la surface. Le contrôleur du transport confirmera la zone utilisable.'),
+      line('ARGOS', 'La sortie industrielle et le circuit de refroidissement mènent à la surface. Le contrôleur du transport confirmera la zone utilisable.'),
       line('Echo-9', 'Une balise n’est pas un embarquement. Je garde assez de moyens pour la rampe, puis pour rejoindre le scanner.'))
   })
 });

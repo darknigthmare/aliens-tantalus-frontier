@@ -198,7 +198,7 @@ test('TR-0 stays off the chart until its campaign reveals it; the infestation bl
   const blocked = getJumpReadinessV115(save, world(NACRE), WORLDS);
   assert.ok(blocked.reasons.includes('Infestation à bord non résolue')); assert.ok(blocked.codes.includes('infestation'));
   const entry = jumpGuidanceV188(save, blocked, NACRE, 'fr').find(item => item.code === 'infestation');
-  assert.match(entry.why, /MU\/TH\/UR suit une contamination à bord/); assert.match(entry.how, /console du sas d’arrivée/);
+  assert.match(entry.why, /ARGOS suit une contamination à bord/); assert.match(entry.how, /console du sas d’arrivée/);
   assert.throws(() => confirmVoyageV188(save, world(NACRE), WORLDS), /Infestation à bord non résolue/);
 });
 
@@ -281,7 +281,7 @@ test('the worlds evolve during the trip and the arrival summary records it', () 
   assert.ok(arrival.alerts >= save.galaxy.alerts.length - alertsBefore - 0 && arrival.alerts >= 0);
   assert.equal(finalizeArrivalV188(save), false, 'once');
   const report = watchReportV188(save, 'fr', nameOf);
-  assert.equal(report.heading, 'MU/TH/UR · RAPPORT DE VEILLE');
+  assert.equal(report.heading, 'ARGOS · RAPPORT DE VEILLE');
   assert.match(report.lines[0], /Trajet Cocyte → Nacre-7 : [\d.,]+ années-lumière, \d+ jours\. Départ jour 1, arrivée jour \d+\./);
   assert.match(report.lines.join('\n'), /Veille sans incident/); assert.match(report.lines.join('\n'), /4 messages reçus en retard/);
   assert.match(report.changes[0], /^Nacre-7 : infestation \d+\u00a0% → \d+\u00a0%, stabilité \d+\u00a0% → \d+\u00a0%$/);
@@ -366,7 +366,7 @@ test('every wake event is bilingual, has a choice that costs nothing, and never 
   confirmVoyageV188(poor, world(NACRE), WORLDS); departVoyageV188(poor, WORLDS);
   assert.deepEqual(wakeChoicesV188(poor, 'fr').map(entry => entry.available), [false, true]);
   assert.throws(() => resolveWakeChoiceV188(poor, 'repair'), /Ressources insuffisantes/);
-  // After a wake, MU/TH/UR draws on the emergency reserve rather than strand the ship: the trip always ends.
+  // After a wake, ARGOS draws on the emergency reserve rather than strand the ship: the trip always ends.
   resolveWakeChoiceV188(poor, 'compensate'); poor.galaxy.resources.fuel = 0; poor.hub.systems.power = 10;
   assert.equal(arriveVoyageV188(poor, WORLDS, 1_700_000_300_000).status, 'arrived');
   // But a crisis aboard still holds the jump: it is played in the ship first.

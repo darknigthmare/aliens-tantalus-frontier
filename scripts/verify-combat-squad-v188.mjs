@@ -72,7 +72,15 @@ test('Act I (QZ-17): rear entries only outside the insertion radius, the depth h
   assert.equal(closed['ship-bridge-rear-v130'], 'written-beat', 'the bridge waits for its ambush beat');
   assert.equal(closed['ship-crew-rear-v130'], null, 'the habitation deck is open');
   const moved = engine.enemies.filter(enemy => enemy.rearEntryV130);
-  assert.ok(moved.length >= 1, 'an awake patrol creature is moved to an open rear entry');
+  // Owner decision Q-R1 (2026-12-05): Act I draws from its approved list. With it, the only awake written creature
+  // level with the open entrance (habitation deck) is a parasite, which never takes a rear entry (enemy-tactics-v130.js
+  // `mobile`): no creature is moved on this seed (open question CB-1-b in QUESTIONS_PROPRIETAIRE_V188.md). The rules
+  // below still hold for any creature that is moved.
+  if (!moved.length) {
+    const open = engine.rearEntrancesForTacticsV130().find(entry => entry.id === 'ship-crew-rear-v130');
+    const level = engine.enemies.filter(enemy => enemy.levelSpawnId === 'ship-dock-patrol' && Math.abs(enemy.y + enemy.h - open.floorY) < 45);
+    assert.ok(level.length && level.every(enemy => /facehugger/.test(enemy.id)), 'only a parasite is level with the open entrance');
+  }
   const spawn = engine.missionLevelRuntime.anchors.spawn;
   for (const enemy of moved) {
     const entrance = engine.rearEntrancesForTacticsV130().find(entry => entry.id === enemy.rearEntryV130.entranceId);

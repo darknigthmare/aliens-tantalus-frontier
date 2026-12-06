@@ -169,7 +169,7 @@ async function skipSequence(page, expectTitle) {
     arrived.galaxy.shipWorldIdV116 === NACRE && arrived.galaxy.resources.fuel === before.galaxy.resources.fuel - leg.fuel && arrived.clock.day === before.clock.day + leg.days
     && arrived.hub.systems.supplies === before.hub.systems.supplies - voyageSuppliesCostV188(leg.days) && arrived.voyageV188.jumps === 1 && arrived.hub.roomId === 'cryo-bay' && (await hubState(page)).room === 'cryo-bay',
     { fuel: [before.galaxy.resources.fuel, arrived.galaxy.resources.fuel], day: arrived.clock.day, supplies: arrived.hub.systems.supplies, hub: arrived.hub.roomId });
-  check('A wake: MU/TH/UR gives its watch report (trip, cost, worlds that changed, late messages)', /MU\/TH\/UR · RAPPORT DE VEILLE/.test(reportText || '') && /Trajet Cocyte → Nacre-7/.test(reportText) && /Veille sans incident/.test(reportText)
+  check('A wake: ARGOS gives its watch report (trip, cost, worlds that changed, late messages)', /ARGOS · RAPPORT DE VEILLE/.test(reportText || '') && /Trajet Cocyte → Nacre-7/.test(reportText) && /Veille sans incident/.test(reportText)
     && /messages reçus en retard/.test(reportText) && /Nacre-7 : infestation \d+ % → \d+ %/.test(reportText), (reportText || '').slice(0, 500));
   check('A summary: the worlds evolved during the trip (existing simulation)', arrived.voyageV188.lastArrival.changes.some(row => row.infestation[0] !== row.infestation[1]) && arrived.voyageV188.lastArrival.before === undefined
     && arrived.travelMessagesV188.messages.length === arrived.voyageV188.lastArrival.messages, arrived.voyageV188.lastArrival.changes.slice(0, 2));
@@ -245,7 +245,7 @@ for (const event of WAKE_EVENTS_V188) {
     if (!(await dialogText(page))) { await page.keyboard.press('KeyE'); await page.waitForTimeout(700); }
   }
   const card = await dialogText(page);
-  check(`C ${event.id}: the choice card opens with the event and its choices`, new RegExp(`MU/TH/UR · ${event.title.fr.replace(/[()]/g, '\\$&')}`).test(card || '') && event.choices.some(entry => (card || '').includes(entry.label.fr)), (card || '').slice(0, 300));
+  check(`C ${event.id}: the choice card opens with the event and its choices`, new RegExp(`ARGOS · ${event.title.fr.replace(/[()]/g, '\\$&')}`).test(card || '') && event.choices.some(entry => (card || '').includes(entry.label.fr)), (card || '').slice(0, 300));
   await shot(page, `c-${event.id}-card`);
   const free = event.choices.find(entry => !entry.needs);
   await page.locator(`dialog.content-scene-v188 [data-content-choice-v188="${free.id}"]`).click(); await page.waitForTimeout(500);

@@ -30,7 +30,7 @@ export const VOYAGE_STOWAWAY_TEXT_V188 = Object.freeze({
   prompt: t('E : PARLER À ILAN VARGA', 'E: TALK TO ILAN VARGA'),
   role: t('volontaire inscrit au manifeste · baie véhicules', 'volunteer on the manifest · vehicle bay'),
   idle: t('« Je graisse les chaînes du pont élévateur. C’est mieux que la caisse. »', '"I grease the lift chains. Better than the crate."'),
-  done: t('« J’ai tout dit à votre MU/TH/UR. Je reste ici, si vous voulez bien de moi. »', '"I told your MU/TH/UR everything. I’ll stay here, if you’ll have me."'),
+  done: t('« J’ai tout dit à votre ARGOS. Je reste ici, si vous voulez bien de moi. »', '"I told your ARGOS everything. I’ll stay here, if you’ll have me."'),
   later: t('PLUS TARD', 'LATER'), accept: t('L’ÉCOUTER', 'HEAR HIM OUT')
 });
 
@@ -54,8 +54,8 @@ export const VOYAGE_STOWAWAY_QUEST_V188 = Object.freeze({
       option('pump', t('Une pompe de refroidissement en panne.', 'A failed cooling pump.'))],
     t('Varga : « C’est ce que je n’osais pas dire. »', 'Varga: "That’s what I didn’t dare say."'))
   ]),
-  completion: t('LA CAISSE DU QUAI 4 · MU/TH/UR enregistre la déposition d’Ilan Varga au dossier QZ17 : une caisse voisine, contrôlée au transit d’Asphodèle, s’est ouverte de l’intérieur sur le quai 4. Il reste à bord comme matelot de pont.',
-    'THE QUAY 4 CRATE · MU/TH/UR files Ilan Varga’s statement in the QZ17 dossier: a neighbouring crate, inspected at Asphodèle’s transit, opened from the inside on quay 4. He stays aboard as a deckhand.'),
+  completion: t('LA CAISSE DU QUAI 4 · ARGOS enregistre la déposition d’Ilan Varga au dossier QZ17 : une caisse voisine, contrôlée au transit d’Asphodèle, s’est ouverte de l’intérieur sur le quai 4. Il reste à bord comme matelot de pont.',
+    'THE QUAY 4 CRATE · ARGOS files Ilan Varga’s statement in the QZ17 dossier: a neighbouring crate, inspected at Asphodèle’s transit, opened from the inside on quay 4. He stays aboard as a deckhand.'),
   // [PROPOSÉ] research paid once, like the analysis quests of the Tantalus crew.
   reward: Object.freeze({ research: 3 }),
   doneNote: t('Déposition d’Ilan Varga (quai 4) versée au dossier QZ17.', 'Ilan Varga’s statement (quay 4) filed in the QZ17 dossier.')
