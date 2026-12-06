@@ -1,0 +1,5775 @@
+{
+ "description": "Aliens: River of Pain (dlc/fleuve-de-la-douleur/visual-v1/JOUER.html, the game the wrapper page frames) in English. Reviewed table applied by scripts/build-expedition-english-v188.mjs; the French page keeps its bytes.",
+ "files": [
+  {
+   "source": "dlc/fleuve-de-la-douleur/visual-v1/JOUER.html",
+   "sha256": "1b522424fb362b4b6a1de002b4ce3d444f2ceddb663cdbcbe4f6baf637f7dcdd",
+   "kind": "html",
+   "output": "dlc/expedition-english/fleuve-de-la-douleur/JOUER.html",
+   "patches": [
+    [
+     "' ('+esc(p.kind)+')'",
+     "' ('+esc(({porte:'door',sas:'airlock',escalier:'stairs',coursive:'walkway',conduit:'duct',grille:'grate',corde:'rope','monte-charge':'goods lift',passerelle:'gangway',piste:'track','brèche':'breach','échelle':'ladder'}[p.kind]||p.kind))+')'"
+    ],
+    [
+     "sealed?'Welded':esc(p.kind)}",
+     "sealed?'Welded':esc(({porte:'door',sas:'airlock',escalier:'stairs',coursive:'walkway',conduit:'duct',grille:'grate',corde:'rope','monte-charge':'goods lift',passerelle:'gangway',piste:'track','brèche':'breach','échelle':'ladder'}[p.kind]||p.kind))}"
+    ]
+   ]
+  }
+ ],
+ "entries": [
+  [
+   "ALIEN — Fleuve de la Douleur",
+   "ALIEN — River of Pain"
+  ],
+  [
+   "Terrain de jeu : Q D pour marcher, Z S pour la profondeur, E pour interagir",
+   "Play area: Q D to walk, Z S for depth, E to interact"
+  ],
+  [
+   "Plan · Tab",
+   "Map · Tab"
+  ],
+  [
+   "Seuils · O",
+   "Thresholds · O"
+  ],
+  [
+   "Équipement · I",
+   "Gear · I"
+  ],
+  [
+   "Détours · U",
+   "Detours · U"
+  ],
+  [
+   "Registre des habitants · Y",
+   "Residents' register · Y"
+  ],
+  [
+   "Carnet · J",
+   "Logbook · J"
+  ],
+  [
+   "Pause · Échap",
+   "Pause · Esc"
+  ],
+  [
+   "État du personnage",
+   "Character status"
+  ],
+  [
+   "Soigner · H",
+   "Heal · H"
+  ],
+  [
+   "Fusée · X",
+   "Flare · X"
+  ],
+  [
+   "Recharger · R",
+   "Reload · R"
+  ],
+  [
+   "Détecteur de mouvement",
+   "Motion tracker"
+  ],
+  [
+   "Commandes tactiles",
+   "Touch controls"
+  ],
+  [
+   "Profondeur arrière",
+   "Depth back"
+  ],
+  [
+   "Profondeur avant",
+   "Depth forward"
+  ],
+  [
+   "Conduite du tracteur",
+   "Tractor driving"
+  ],
+  [
+   "PLAN",
+   "MAP"
+  ],
+  [
+   "SEUILS",
+   "THRESHOLDS"
+  ],
+  [
+   "ÉQUIPEMENT",
+   "GEAR"
+  ],
+  [
+   "DÉTOURS",
+   "DETOURS"
+  ],
+  [
+   "COLONIE",
+   "COLONY"
+  ],
+  [
+   "CARNET",
+   "LOGBOOK"
+  ],
+  [
+   "SOINS",
+   "MED"
+  ],
+  [
+   "FUSÉE",
+   "FLARE"
+  ],
+  [
+   "RECHARGER",
+   "RELOAD"
+  ],
+  [
+   "MOUVEMENT",
+   "MOTION"
+  ],
+  [
+   "PIÈCE COURANTE",
+   "CURRENT ROOM"
+  ],
+  [
+   "T · METTRE EN VEILLE",
+   "T · STANDBY"
+  ],
+  [
+   "DISCRET",
+   "QUIET"
+  ],
+  [
+   "Q D / ← → Marcher",
+   "Q D / ← → Walk"
+  ],
+  [
+   "Z S / ↑ ↓ Profondeur",
+   "Z S / ↑ ↓ Depth"
+  ],
+  [
+   "C Se baisser",
+   "C Crouch"
+  ],
+  [
+   "MAJ Courir",
+   "SHIFT Run"
+  ],
+  [
+   "F Tirer · ESPACE + directions Viser",
+   "F Fire · SPACE + directions Aim"
+  ],
+  [
+   "E Utiliser",
+   "E Use"
+  ],
+  [
+   "B Souder",
+   "B Weld"
+  ],
+  [
+   "I Équipement",
+   "I Gear"
+  ],
+  [
+   "L Lampe",
+   "L Lamp"
+  ],
+  [
+   "G Cachette",
+   "G Hiding place"
+  ],
+  [
+   "ENTRÉE Dispositifs locaux · 4 Gaines · 5 Tracteur",
+   "ENTER Local devices · 4 Ducts · 5 Tractor"
+  ],
+  [
+   "BAS",
+   "DOWN"
+  ],
+  [
+   "TIR",
+   "FIRE"
+  ],
+  [
+   "UTILISER",
+   "USE"
+  ],
+  [
+   "ARCHIVES MIRE",
+   "MIRE ARCHIVES"
+  ],
+  [
+   "FLEUVE",
+   "RIVER"
+  ],
+  [
+   "DE LA DOULEUR",
+   "OF PAIN"
+  ],
+  [
+   "Avant le silence, il y avait une ville.",
+   "Before the silence, there was a town."
+  ],
+  [
+   "Hadley’s Hope. Quatre regards sur les dernières lumières d’une colonie. Explorez les blocs habités, gardez les voies de repli ouvertes et trouvez refuge dans les conduits.",
+   "Hadley’s Hope. Four views of a colony’s last lights. Explore the living blocks, keep the ways back open and find refuge in the ducts."
+  ],
+  [
+   "VUE",
+   "VIEW"
+  ],
+  [
+   "2D avec profondeur",
+   "2D with depth"
+  ],
+  [
+   "2D latérale",
+   "Side-on 2D"
+  ],
+  [
+   "DIFFICULTÉ",
+   "DIFFICULTY"
+  ],
+  [
+   "Récit",
+   "Story"
+  ],
+  [
+   "REPRENDRE",
+   "RESUME"
+  ],
+  [
+   "ENTRER DANS HADLEY’S HOPE",
+   "ENTER HADLEY’S HOPE"
+  ],
+  [
+   "CHARGER UN FICHIER",
+   "LOAD A FILE"
+  ],
+  [
+   "À PROPOS DE CETTE RECONSTITUTION",
+   "ABOUT THESE ARCHIVES"
+  ],
+  [
+   "VERSION JOUABLE 0.9",
+   "MIRE ARCHIVES"
+  ],
+  [
+   "PROJET DE FAN NON OFFICIEL",
+   "Credits · fan work after the novel Aliens: River of Pain by Christopher Golden, not affiliated with the rights holders."
+  ],
+  [
+   "COLONIE HADLEY’S HOPE · 2179",
+   "HADLEY’S HOPE COLONY · 2179"
+  ],
+  [
+   "N · ÉCOUTER",
+   "N · LISTEN"
+  ],
+  [
+   "Hadley’s Hope · Les lieux ont une mémoire",
+   "Hadley’s Hope · Places have a memory"
+  ],
+  [
+   "Alien — Le Fleuve des souffrances",
+   "Alien — River of Pain"
+  ],
+  [
+   "Architecture et dialogues originaux : pas de reconstruction 1:1 certifiée du roman.",
+   "Original architecture and dialogue: no certified 1:1 reconstruction of the novel."
+  ],
+  [
+   "Décors procéduraux et personnages articulés dessinés par code, pas les atlas finaux du jeu hôte.",
+   "Procedural sets and articulated characters drawn by code, not the host game's final atlases."
+  ],
+  [
+   "Aucun roman intégral consulté ; détails secondaires appuyés sur synthèses signalées.",
+   "No full novel consulted; secondary details rest on flagged summaries."
+  ],
+  [
+   "Lanceur additionnel : le runtime natif et les 440 campagnes du jeu hôte ne sont pas remplacés.",
+   "Additional launcher: the host game's native runtime and 440 campaigns are not replaced."
+  ],
+  [
+   "Pas de publication GitHub ou Vercel.",
+   "No GitHub or Vercel publishing."
+  ],
+  [
+   "Aire d’atterrissage",
+   "Landing pad"
+  ],
+  [
+   "Périmètre",
+   "Perimeter"
+  ],
+  [
+   "Tour de contrôle et feux d’approche",
+   "Control tower and approach lights"
+  ],
+  [
+   "orientation du trajet",
+   "direction of the route"
+  ],
+  [
+   "fonction propre au lieu",
+   "the place's own function"
+  ],
+  [
+   "obstacle contournable et cachette basse",
+   "obstacle you can walk round and a low hiding place"
+  ],
+  [
+   "Usage quotidien, identité du lieu et orientation",
+   "Daily use, identity of the place and orientation"
+  ],
+  [
+   "Retrouver Paris",
+   "Find Paris"
+  ],
+  [
+   "Vous verrez la tempête plus souvent que le ciel. Les familles, elles, sont ici toute l’année.",
+   "You'll see the storm more often than the sky. The families are here all year round."
+  ],
+  [
+   "Prendre en charge le retour des prospecteurs",
+   "Take charge of the prospectors' return"
+  ],
+  [
+   "Gardez le couloir libre. Je veux des gens qui respirent, pas une foule autour du lit.",
+   "Keep the corridor clear. I want people breathing, not a crowd around the bed."
+  ],
+  [
+   "Bordereau d’arrivée",
+   "Arrival slip"
+  ],
+  [
+   "Bienvenue à Hadley’s Hope. Les nouveaux arrivants doivent se présenter au contrôle colonial avant l’attribution des logements. Ne laissez pas de bagages dans le sas : les équipes de nuit y font passer le matériel lourd.",
+   "Welcome to Hadley’s Hope. New arrivals must report to colonial control before housing is assigned. Don't leave luggage in the airlock: the night crews bring heavy equipment through it."
+  ],
+  [
+   "Sas des arrivants",
+   "Arrivals airlock"
+  ],
+  [
+   "Double porte pressurisée, douche de décontamination",
+   "Pressurised double door, decontamination shower"
+  ],
+  [
+   "Se cacher dans le placard de service",
+   "Hide in the service cupboard"
+  ],
+  [
+   "Rester silencieux. Une créature qui vous a vu entrer peut vous débusquer.",
+   "Stay silent. A creature that saw you go in can flush you out."
+  ],
+  [
+   "Coursive centrale",
+   "Central corridor"
+  ],
+  [
+   "Signalétique des blocs, galerie vitrée",
+   "Block signage, glazed gallery"
+  ],
+  [
+   "Dégagement visuel du seuil ; décoration déplacée, collision inchangée",
+   "Threshold kept visible; decoration moved, collision unchanged"
+  ],
+  [
+   "Emprise physique visible, contournable par le fond ou l’avant.",
+   "Visible physical footprint, you can go round by the back or the front."
+  ],
+  [
+   "Contrôle colonial",
+   "Colonial control"
+  ],
+  [
+   "Baie de supervision et consoles de communications",
+   "Supervision bay and communications consoles"
+  ],
+  [
+   "Déverrouillage à effectuer dans Terrasse des antennes",
+   "Unlocking to be done in Antenna terrace"
+  ],
+  [
+   "poste de travail",
+   "workstation"
+  ],
+  [
+   "Consulter le tableau de service",
+   "Check the duty roster"
+  ],
+  [
+   "Gardez la voie de retour ouverte.",
+   "Keep the way back open."
+  ],
+  [
+   "Relever les dernières balises PDT",
+   "Record the last PDT beacons"
+  ],
+  [
+   "On marque chaque porte derrière nous. Je refuse de perdre quelqu’un à un embranchement.",
+   "We mark every door behind us. I refuse to lose someone at a fork."
+  ],
+  [
+   "Grille de prospection",
+   "Prospecting grid"
+  ],
+  [
+   "Secteur de relevé ajouté à la tournée des Jorden. Coordonnées transmises par liaison Compagnie. Priorité haute. L’équipe de prospection demande une raison ; aucune précision reçue à ce jour.",
+   "Survey sector added to the Jordens' round. Coordinates sent over the Company link. High priority. The prospecting team asks for a reason; no details received so far."
+  ],
+  [
+   "Parler à Al Simpson",
+   "Talk to Al Simpson"
+  ],
+  [
+   "Les arrivants passent au contrôle. Le tableau ne remplace pas une présence : prévenez le poste avant de sortir.",
+   "Arrivals go through control. The board doesn't replace a presence: tell the post before going out."
+  ],
+  [
+   "Administrateur attesté ; dialogue, tenue et poste local interprétés. Référence : extrait de 2173 ; cette mise en scène en 2179 reste originale.",
+   "Attested administrator; dialogue, outfit and local post interpreted. Reference: 2173 excerpt; this 2179 staging remains original."
+  ],
+  [
+   "Poste de la garnison",
+   "Garrison post"
+  ],
+  [
+   "Casiers individuels et table de service",
+   "Personal lockers and service table"
+  ],
+  [
+   "Prendre la dotation",
+   "Draw your issue"
+  ],
+  [
+   "Ordre du jour",
+   "Order of the day"
+  ],
+  [
+   "Relève du poste central à six heures. Révision des joints du garage reportée. Les patrouilles devront signaler toute conduite qui siffle : le processeur six nous a déjà coûté assez de sommeil.",
+   "Central post relieved at six. Garage seal check postponed. Patrols must report any pipe that hisses: processor six has cost us enough sleep already."
+  ],
+  [
+   "Réserve de terrain",
+   "Field store"
+  ],
+  [
+   "Soins et dotation de terrain. Une seule collecte par parcours.",
+   "Healing and field issue. One pickup per run."
+  ],
+  [
+   "Coursive résidentielle",
+   "Residential corridor"
+  ],
+  [
+   "Portes numérotées et fenêtres des logements",
+   "Numbered doors and housing windows"
+  ],
+  [
+   "Déverrouillage à effectuer dans Office de la cuisine",
+   "Unlocking to be done in Kitchen pantry"
+  ],
+  [
+   "trace de vie familiale",
+   "trace of family life"
+  ],
+  [
+   "Logement des Jorden",
+   "Jorden quarters"
+  ],
+  [
+   "Table familiale, lits et dessins d’enfant",
+   "Family table, beds and children's drawings"
+  ],
+  [
+   "Préparer la tournée",
+   "Prepare the round"
+  ],
+  [
+   "On peut retarder les relevés. Pas le chauffage du bloc.",
+   "The surveys can wait. The block's heating can't."
+  ],
+  [
+   "Une table pour quatre",
+   "A table for four"
+  ],
+  [
+   "Anne — Il reste des provisions au réfectoire. Tim a encore déplacé ses affaires dans les conduits. J’ai remis la petite couverture sur le lit de Becky. On rentrera avant que le chauffage recommence à faire du bruit.",
+   "Anne — There are still provisions in the mess. Tim has moved his things into the ducts again. I put the little blanket back on Becky's bed. We'll be home before the heating starts making noise again."
+  ],
+  [
+   "Parler à Tim Jorden",
+   "Talk to Tim Jorden"
+  ],
+  [
+   "Je connais les grilles près de chez nous. Je ne passe pas là où la tôle a été ressoudée.",
+   "I know the grates near our place. I don't go where the sheet metal has been welded back."
+  ],
+  [
+   "Enfant de la famille Jorden, attesté ; tenue et visage interprétés. Référence : extrait de 2173 ; cette mise en scène en 2179 reste originale.",
+   "Child of the Jorden family, attested; outfit and face interpreted. Reference: 2173 excerpt; this 2179 staging remains original."
+  ],
+  [
+   "Réfectoire",
+   "Mess hall"
+  ],
+  [
+   "Tables, cuisine et distributeurs",
+   "Tables, kitchen and dispensers"
+  ],
+  [
+   "Récupérer les provisions",
+   "Collect the provisions"
+  ],
+  [
+   "Accompagner un colon jusqu’au magasin",
+   "Take a colonist to the store"
+  ],
+  [
+   "Colon du bloc C",
+   "Block C colonist"
+  ],
+  [
+   "Trouver de quoi manger",
+   "Find something to eat"
+  ],
+  [
+   "Récupérer la poignée de rechange",
+   "Collect the spare handle"
+  ],
+  [
+   "Emporter poignée de service.",
+   "Take the service handle."
+  ],
+  [
+   "Parler à Bronagh Flaherty",
+   "Talk to Bronagh Flaherty"
+  ],
+  [
+   "Les portions froides sont pour le prochain quart. Refermez les réserves et signalez ce qui manque.",
+   "The cold portions are for the next shift. Close the stores and report what's missing."
+  ],
+  [
+   "Cuisinière attestée ; visage, tenue et état en 2179 interprétés. Référence : extrait de 2173 ; cette mise en scène en 2179 reste originale.",
+   "Attested cook; face, outfit and state in 2179 interpreted. Reference: 2173 excerpt; this 2179 staging remains original."
+  ],
+  [
+   "Centre de loisirs",
+   "Recreation centre"
+  ],
+  [
+   "Jeux, bancs et accès à la maintenance",
+   "Games, benches and access to maintenance"
+  ],
+  [
+   "Les chemins de Tim",
+   "Tim's paths"
+  ],
+  [
+   "Après la grille qui vibre, tourner à gauche. Ne pas poser le pied sur la plaque claire. Elle résonne jusque dans le couloir. Tim dit qu’il connaît un chemin encore plus court.",
+   "After the grate that shakes, turn left. Don't step on the light plate. It echoes all the way down the corridor. Tim says he knows an even shorter way."
+  ],
+  [
+   "Médical",
+   "Medical"
+  ],
+  [
+   "Lits isolés, vitres d’observation et moniteurs",
+   "Isolated beds, observation windows and monitors"
+  ],
+  [
+   "Implantation de jeu documentée",
+   "Documented game layout"
+  ],
+  [
+   "Transmettre le bilan à Komiskey",
+   "Pass the report to Komiskey"
+  ],
+  [
+   "Consulter le registre des patients",
+   "Check the patient register"
+  ],
+  [
+   "Ce n’est pas une cargaison. C’est mon mari.",
+   "It's not cargo. It's my husband."
+  ],
+  [
+   "Priorité médicale",
+   "Medical priority"
+  ],
+  [
+   "Couloir médical dégagé en permanence. Un seul membre de la famille admis auprès des patients. Les demandes de transfert vers le laboratoire doivent être validées par le personnel soignant.",
+   "Medical corridor kept clear at all times. Only one family member allowed with the patients. Requests to transfer to the laboratory must be approved by the nursing staff."
+  ],
+  [
+   "Examiner l’unité médicale",
+   "Examine the medical unit"
+  ],
+  [
+   "L’unité obstétricale est attestée par un extrait du roman. Son implantation ici et son état en 2179 sont interprétés ; ce poste est observable, pas une simulation de chirurgie.",
+   "The obstetric unit is attested by an excerpt from the novel. Its layout here and its state in 2179 are interpreted; this station can be observed, it is not a surgery simulation."
+  ],
+  [
+   "Parler à Joel",
+   "Talk to Joel"
+  ],
+  [
+   "Laissez les portes du service dégagées. Une civière doit pouvoir passer sans contourner vos sacs.",
+   "Keep the ward doors clear. A stretcher must get through without going round your bags."
+  ],
+  [
+   "Infirmier mince attesté ; visage, tenue et état en 2179 interprétés. Référence : extrait de 2173 ; cette mise en scène en 2179 reste originale.",
+   "Attested thin nurse; face, outfit and state in 2179 interpreted. Reference: 2173 excerpt; this 2179 staging remains original."
+  ],
+  [
+   "Chambre d’isolement",
+   "Isolation room"
+  ],
+  [
+   "Lit d’observation et hublot de quarantaine",
+   "Observation bed and quarantine porthole"
+  ],
+  [
+   "Fermer l’isolement médical",
+   "Close the medical isolation"
+  ],
+  [
+   "Le hublot",
+   "The porthole"
+  ],
+  [
+   "L’isolement reste fermé. La vitre ne doit pas être ouverte pour faciliter une observation. Toute intervention sur le patient nécessite deux personnes et un accès libre au sas.",
+   "The isolation stays closed. The pane must not be opened to make observation easier. Any intervention on the patient needs two people and clear access to the airlock."
+  ],
+  [
+   "Laboratoire de la Compagnie",
+   "Company laboratory"
+  ],
+  [
+   "Paillasses, cuves et racks de confinement",
+   "Benches, tanks and containment racks"
+  ],
+  [
+   "Lire la directive scientifique",
+   "Read the scientific directive"
+  ],
+  [
+   "Recevoir la transmission de Brackett",
+   "Receive Brackett's transmission"
+  ],
+  [
+   "Transmission radio de Brackett : un poste, pas un corps de Brackett placé dans le laboratoire.",
+   "Brackett's radio transmission: a station, not Brackett's body placed in the laboratory."
+  ],
+  [
+   "L’échantillon doit demeurer sur place. Les résultats d’observation passent par le canal scientifique avant toute transmission extérieure. Les urgences médicales ne dispensent pas de renseigner la chaîne de possession.",
+   "The sample must remain on site. Observation results go through the scientific channel before any outside transmission. Medical emergencies don't exempt anyone from filling in the chain of custody."
+  ],
+  [
+   "Salle des archives",
+   "Archive room"
+  ],
+  [
+   "Bandes de données et baie réseau",
+   "Data tapes and network bay"
+  ],
+  [
+   "Conserver une copie des échanges",
+   "Keep a copy of the exchanges"
+  ],
+  [
+   "Transmission conservée",
+   "Transmission kept"
+  ],
+  [
+   "Copie locale créée. Si la liaison est coupée, garder les bandes hors de la baie principale. La suppression d’un message ne doit pas supprimer la preuve qu’il a été reçu.",
+   "Local copy made. If the link is cut, keep the tapes away from the main bay. Deleting a message must not delete the proof that it was received."
+  ],
+  [
+   "Retrouver le coupleur de transmission",
+   "Find the transmission coupler"
+  ],
+  [
+   "Emporter coupleur radio.",
+   "Take the radio coupler."
+  ],
+  [
+   "Garage des prospecteurs",
+   "Prospectors' garage"
+  ],
+  [
+   "Tracteur de prospection sur sa voie de service",
+   "Prospecting tractor on its service lane"
+  ],
+  [
+   "Matériel de maintenance rangé",
+   "Maintenance equipment stowed"
+  ],
+  [
+   "Prendre le matériel de secours",
+   "Take the rescue equipment"
+  ],
+  [
+   "Coupez l’arrivée avant de toucher aux vannes. Ici, une mauvaise décision se propage à tout le réseau.",
+   "Shut off the supply before touching the valves. Here, one bad decision spreads through the whole network."
+  ],
+  [
+   "Préparer le tracteur",
+   "Prepare the tractor"
+  ],
+  [
+   "Tracteur des prospecteurs",
+   "Prospectors' tractor"
+  ],
+  [
+   "Le tracteur revient couvert d’une poussière que les filtres n’arrêtent pas correctement. Vérifier les joints avant toute autre sortie. Ne pas déposer les bottes de prospection dans les casiers propres.",
+   "The tractor comes back covered in a dust the filters don't stop properly. Check the seals before any other outing. Don't put prospecting boots in the clean lockers."
+  ],
+  [
+   "Décrocher la chaîne d’entraînement",
+   "Unhook the drive chain"
+  ],
+  [
+   "Emporter chaîne de palan.",
+   "Take the hoist chain."
+  ],
+  [
+   "Bureau des prospecteurs",
+   "Prospectors' office"
+  ],
+  [
+   "Cartes topographiques et postes radio",
+   "Topographic maps and radio sets"
+  ],
+  [
+   "Recevoir la grille de prospection",
+   "Receive the prospecting grid"
+  ],
+  [
+   "La radio passe mal. Je laisse une balise : personne ne retrouvera cette passe de nuit.",
+   "The radio's breaking up. I'm leaving a beacon: no one will find this pass at night."
+  ],
+  [
+   "Renforcer la fermeture du bureau",
+   "Reinforce the office door"
+  ],
+  [
+   "Alimenter le verrou une dernière fois",
+   "Power the lock one last time"
+  ],
+  [
+   "Ne te retourne pas. Compte les virages comme quand vous jouiez.",
+   "Don't look back. Count the turns like when you used to play."
+  ],
+  [
+   "Dégager l’accès au conduit",
+   "Clear the way to the duct"
+  ],
+  [
+   "Mettre Newt à l’abri",
+   "Get Newt to safety"
+  ],
+  [
+   "Dégager Luisa et la conduire au hangar",
+   "Free Luisa and take her to the hangar"
+  ],
+  [
+   "Un bureau transformé",
+   "A transformed office"
+  ],
+  [
+   "Des familles attendent près des cartes. Elles veulent savoir quel bâtiment tient encore. Ne pas donner une destination tant qu’une patrouille n’a pas confirmé le passage.",
+   "Families are waiting near the maps. They want to know which building is still holding. Don't give a destination until a patrol has confirmed the way."
+  ],
+  [
+   "Magasin de fret",
+   "Freight store"
+  ],
+  [
+   "Palettes, rack de levage et allées dégagées",
+   "Pallets, lifting rack and clear aisles"
+  ],
+  [
+   "Mettre le refuge provisoire sous tension",
+   "Power up the temporary refuge"
+  ],
+  [
+   "Récupérer un poste à souder",
+   "Get a welding unit"
+  ],
+  [
+   "La porte n’a pas besoin de tenir toute la nuit. Seulement assez longtemps pour les enfants.",
+   "The door doesn't have to hold all night. Just long enough for the children."
+  ],
+  [
+   "Refuge provisoire",
+   "Temporary refuge"
+  ],
+  [
+   "Le fret peut attendre. Dégager deux allées jusqu’à la porte et réserver les couvertures aux enfants. Les caisses contre le mur ne seront ouvertes qu’en présence d’un responsable.",
+   "The freight can wait. Clear two aisles to the door and keep the blankets for the children. The crates against the wall will only be opened with someone in charge present."
+  ],
+  [
+   "Distribution électrique",
+   "Power distribution"
+  ],
+  [
+   "Deux banques de coupe-circuits et conduites",
+   "Two banks of circuit breakers and conduits"
+  ],
+  [
+   "Réarmer le départ habitat",
+   "Reset the habitat feeder"
+  ],
+  [
+   "Rétablir le circuit de secours",
+   "Restore the emergency circuit"
+  ],
+  [
+   "Fermer derrière le groupe",
+   "Close up behind the group"
+  ],
+  [
+   "Deux circuits",
+   "Two circuits"
+  ],
+  [
+   "Les départs habitat et médical partagent encore un relais. En cas de surcharge, couper les appareils non essentiels avant de réarmer. Un deuxième claquement signifie qu’il faut laisser le coupe-circuit ouvert.",
+   "The habitat and medical feeders still share a relay. In an overload, switch off non-essential devices before resetting. A second click means the breaker must be left open."
+  ],
+  [
+   "Récupérer la clé du collecteur",
+   "Collect the manifold key"
+  ],
+  [
+   "Emporter clé de collecteur.",
+   "Take the manifold key."
+  ],
+  [
+   "Parler à Greg Hansard",
+   "Talk to Greg Hansard"
+  ],
+  [
+   "Un circuit réarmé n’est pas une installation réparée. Gardez une voie sèche jusqu’au répartiteur.",
+   "A reset circuit isn't a repaired installation. Keep a dry way to the distributor."
+  ],
+  [
+   "Ingénieur en chef attesté ; dialogue, tenue et poste local interprétés. Référence : extrait de 2173 ; cette mise en scène en 2179 reste originale.",
+   "Attested chief engineer; dialogue, outfit and local post interpreted. Reference: 2173 excerpt; this 2179 staging remains original."
+  ],
+  [
+   "Station de pompage",
+   "Pumping station"
+  ],
+  [
+   "Collecteurs, vannes et caniveaux protégés",
+   "Manifolds, valves and protected gutters"
+  ],
+  [
+   "Détourner la pression du passage",
+   "Divert the pressure from the passage"
+  ],
+  [
+   "Sous les logements",
+   "Under the housing"
+  ],
+  [
+   "La vanne de retour résiste à froid. Ne pas la forcer tant que le manomètre indique une différence de pression. On a besoin d’eau, pas d’une galerie noyée.",
+   "The return valve resists when cold. Don't force it while the gauge shows a pressure difference. We need water, not a flooded gallery."
+  ],
+  [
+   "Galerie technique",
+   "Technical gallery"
+  ],
+  [
+   "Passage sous les bâtiments, conduites continues",
+   "Passage under the buildings, continuous pipes"
+  ],
+  [
+   "Suivre les traces dans la galerie",
+   "Follow the tracks in the gallery"
+  ],
+  [
+   "Piste du plateau",
+   "Plateau track"
+  ],
+  [
+   "Piquets de balisage, roches et ravines non praticables",
+   "Marker posts, rocks and impassable ravines"
+  ],
+  [
+   "Plateau des relevés",
+   "Survey plateau"
+  ],
+  [
+   "Jalons de prospection, dépôt de service et accès à pied vers l’épave",
+   "Prospecting stakes, service depot and access on foot to the wreck"
+  ],
+  [
+   "brèche",
+   "breach"
+  ],
+  [
+   "Affleurement rocheux hors trajectoire",
+   "Rock outcrop off the route"
+  ],
+  [
+   "Poser une balise sur le plateau",
+   "Place a beacon on the plateau"
+  ],
+  [
+   "Seuil de l’épave",
+   "Wreck threshold"
+  ],
+  [
+   "Épave",
+   "Wreck"
+  ],
+  [
+   "Arches biomécaniques et coque affaissée",
+   "Biomechanical arches and sagging hull"
+  ],
+  [
+   "Seuil : pas de pilote fossile ni d’œuf déplacé hors de sa salle",
+   "Threshold: no fossil pilot and no egg moved out of its chamber"
+  ],
+  [
+   "Examiner le seuil de l’épave",
+   "Examine the wreck threshold"
+  ],
+  [
+   "Une coque étrangère",
+   "An alien hull"
+  ],
+  [
+   "Le métal n’a pas la couleur du métal. Les arches se poursuivent au-delà du faisceau et la radio ne tient plus. Balise posée près du seuil. Ne pas déplacer le tracteur sans prévenir.",
+   "The metal isn't the colour of metal. The arches go on beyond the beam and the radio no longer holds. Beacon placed near the threshold. Don't move the tractor without warning."
+  ],
+  [
+   "Processeur six",
+   "Processor six"
+  ],
+  [
+   "Passerelle industrielle et conduites sous pression",
+   "Industrial walkway and pressurised pipes"
+  ],
+  [
+   "Déverrouillage à effectuer dans Atelier de manutention",
+   "Unlocking to be done in Handling workshop"
+  ],
+  [
+   "Isoler la conduite endommagée",
+   "Isolate the damaged pipe"
+  ],
+  [
+   "Récupérer le rapport d’intervention",
+   "Collect the intervention report"
+  ],
+  [
+   "Intervention interrompue",
+   "Intervention interrupted"
+  ],
+  [
+   "Balisage incomplet sur la piste. Rester du même côté des piquets au retour. La tempête efface les traces de roues en quelques minutes.",
+   "Incomplete marking on the track. Stay on the same side of the posts on the way back. The storm wipes out wheel tracks in minutes."
+  ],
+  [
+   "Accès au processeur un",
+   "Access to processor one"
+  ],
+  [
+   "Pylônes, sas de maintenance et énormes échangeurs",
+   "Pylons, maintenance airlocks and huge exchangers"
+  ],
+  [
+   "Monte-charge du processeur",
+   "Processor goods lift"
+  ],
+  [
+   "Cabine de fret et paliers identifiés",
+   "Freight car and identified landings"
+  ],
+  [
+   "Commander le monte-charge",
+   "Call the goods lift"
+  ],
+  [
+   "N’approchez pas des parois. Repliez-vous par les balises ; ne tirez que pour ouvrir le passage.",
+   "Don't go near the walls. Fall back by the beacons; only fire to open the way."
+  ],
+  [
+   "Soubassements envahis",
+   "Overrun foundations"
+  ],
+  [
+   "Résine sur les structures industrielles, balises PDT",
+   "Resin on the industrial structures, PDT beacons"
+  ],
+  [
+   "progression de la contamination",
+   "spread of the contamination"
+  ],
+  [
+   "Retrouver la source des signaux",
+   "Find the source of the signals"
+  ],
+  [
+   "Signaux immobiles",
+   "Motionless signals"
+  ],
+  [
+   "Plusieurs balises répondent sous le processeur. Aucun déplacement depuis la dernière lecture. Garder une distance avec les parois et ne pas rompre le contact radio.",
+   "Several beacons answer under the processor. No movement since the last reading. Keep your distance from the walls and don't break radio contact."
+  ],
+  [
+   "Galerie du refroidissement",
+   "Cooling gallery"
+  ],
+  [
+   "Passage étroit entre les échangeurs, ruche en arrière-plan",
+   "Narrow passage between the exchangers, hive in the background"
+  ],
+  [
+   "Déverrouillage à effectuer dans Dérivation des eaux grises",
+   "Unlocking to be done in Grey-water bypass"
+  ],
+  [
+   "Baliser la route de repli",
+   "Mark the fallback route"
+  ],
+  [
+   "Aucun trophée",
+   "No trophy"
+  ],
+  [
+   "Repli par le refroidissement. Les lampes portatives indiquent la sortie, pas les embranchements. Si une lampe s’éteint, revenir vers la précédente plutôt que suivre un bruit.",
+   "Fall back through the cooling system. The portable lamps show the way out, not the forks. If a lamp goes out, go back to the previous one rather than follow a noise."
+  ],
+  [
+   "Conduits de l’habitat",
+   "Habitat ducts"
+  ],
+  [
+   "Jonctions basses, grilles et câbles de repérage",
+   "Low junctions, grates and marker cables"
+  ],
+  [
+   "Retrouver les repères de Tim",
+   "Find Tim's markers"
+  ],
+  [
+   "Le tuyau qui vibre revient vers la cuisine. Celui qui siffle va à l’infirmerie.",
+   "The pipe that shakes leads back to the kitchen. The one that hisses goes to the infirmary."
+  ],
+  [
+   "Vérifier le chemin de retour",
+   "Check the way back"
+  ],
+  [
+   "Je suis là. Je suis encore là.",
+   "I'm here. I'm still here."
+  ],
+  [
+   "Se glisser dans le renfoncement",
+   "Slip into the recess"
+  ],
+  [
+   "Retrouver le ruban de Tim",
+   "Find Tim's ribbon"
+  ],
+  [
+   "Emporter ruban de repérage.",
+   "Take marker ribbon."
+  ],
+  [
+   "Conduits de l’infirmerie",
+   "Infirmary ducts"
+  ],
+  [
+   "Grilles d’observation et courbe de service",
+   "Observation grates and service bend"
+  ],
+  [
+   "Écouter derrière la grille",
+   "Listen behind the grate"
+  ],
+  [
+   "Conduits des prospecteurs",
+   "Prospectors' ducts"
+  ],
+  [
+   "Grille de secours au-dessus de la dernière barricade",
+   "Emergency grate above the last barricade"
+  ],
+  [
+   "Passer sans attirer la créature",
+   "Get past without drawing the creature"
+  ],
+  [
+   "Cache des conduits",
+   "Duct hiding place"
+  ],
+  [
+   "Petit renfoncement hors des axes de ventilation",
+   "Small recess away from the ventilation shafts"
+  ],
+  [
+   "Déverrouillage à effectuer dans Renfoncement des câbles",
+   "Unlocking to be done in Cable recess"
+  ],
+  [
+   "Préparer une petite cache",
+   "Prepare a small hiding place"
+  ],
+  [
+   "Regagner la cache",
+   "Get back to the hiding place"
+  ],
+  [
+   "La petite cache",
+   "The little hiding place"
+  ],
+  [
+   "La couverture reste au fond. On peut voir le couloir sans coller les yeux à la grille. Quand les pas s’arrêtent, attendre encore. Toujours attendre encore.",
+   "The blanket stays at the back. You can see the corridor without pressing your eyes to the grate. When the footsteps stop, wait some more. Always wait some more."
+  ],
+  [
+   "Hangar scientifique",
+   "Science hangar"
+  ],
+  [
+   "Navette de service, passerelle et réserves de carburant",
+   "Service shuttle, gangway and fuel stores"
+  ],
+  [
+   "Déverrouiller la navette scientifique",
+   "Unlock the science shuttle"
+  ],
+  [
+   "Vérifier l’embarquement",
+   "Check the boarding"
+  ],
+  [
+   "Aucune trajectoire imposée. Nous choisissons où nous allons.",
+   "No imposed course. We choose where we go."
+  ],
+  [
+   "Accès réservé",
+   "Restricted access"
+  ],
+  [
+   "Embarquement scientifique réservé. Réservoirs vérifiés. Le code d’accès ne doit pas être communiqué sur le réseau général. Un officier de service conteste la restriction ; demande en attente.",
+   "Science boarding restricted. Tanks checked. The access code must not be shared on the general network. A duty officer disputes the restriction; request pending."
+  ],
+  [
+   "Navette de la Compagnie",
+   "Company shuttle"
+  ],
+  [
+   "Sas arrière, sièges et commandes de navigation",
+   "Rear airlock, seats and navigation controls"
+  ],
+  [
+   "Désengager la trajectoire automatique",
+   "Disengage the automatic course"
+  ],
+  [
+   "Décoller",
+   "Take off"
+  ],
+  [
+   "Quatre sièges occupés",
+   "Four seats taken"
+  ],
+  [
+   "Brackett. Paris. Mori. Luisa. Quatre présences à bord. Le sas est fermé. La liste n’est pas celle que nous espérions remplir.",
+   "Brackett. Paris. Mori. Luisa. Four people aboard. The airlock is closed. The list isn't the one we hoped to fill."
+  ],
+  [
+   "Machines, linge abandonné et évier de service",
+   "Machines, abandoned laundry and service sink"
+  ],
+  [
+   "Récupérer de l’eau",
+   "Collect water"
+  ],
+  [
+   "Pas la grande porte. Jamais la grande porte quand on entend les tuyaux.",
+   "Not the big door. Never the big door when you can hear the pipes."
+  ],
+  [
+   "L’eau du lendemain",
+   "Tomorrow's water"
+  ],
+  [
+   "L’eau coule moins fort à cet évier. Ne pas ouvrir le robinet entièrement. Une bouteille pleine tient dans le passage si on la pousse devant soi.",
+   "The water runs weaker at this sink. Don't open the tap all the way. A full bottle fits through the passage if you push it in front of you."
+  ],
+  [
+   "Relais de communications",
+   "Communications relay"
+  ],
+  [
+   "Baie relais et émetteurs directionnels",
+   "Relay bay and directional transmitters"
+  ],
+  [
+   "Ligne sans réponse",
+   "Line with no answer"
+  ],
+  [
+   "Relais alimenté, aucune réponse. Les contrôles locaux sont bons. Répéter l’appel à intervalle court et conserver chaque tentative dans la mémoire de secours.",
+   "Relay powered, no answer. Local checks are good. Repeat the call at short intervals and keep every attempt in the backup memory."
+  ],
+  [
+   "Réserve médicale",
+   "Medical store"
+  ],
+  [
+   "Tiroirs de soins et stockage réfrigéré",
+   "Care drawers and refrigerated storage"
+  ],
+  [
+   "Déverrouillage à effectuer dans Atelier biomédical",
+   "Unlocking to be done in Biomedical workshop"
+  ],
+  [
+   "Prendre les soins d’urgence",
+   "Take the emergency care"
+  ],
+  [
+   "Restez derrière moi. Nous allons jusqu’à la lumière suivante, puis à la suivante.",
+   "Stay behind me. We go to the next light, then the next one."
+  ],
+  [
+   "Dernière réserve",
+   "Last supplies"
+  ],
+  [
+   "Dernier relevé des réserves. Les trousses emportées ne seront pas remplacées avant réapprovisionnement. Signaler un tiroir vide au lieu de le refermer comme si de rien n’était.",
+   "Last stock check. Kits taken will not be replaced before resupply. Report an empty drawer instead of closing it as if nothing happened."
+  ],
+  [
+   "Prendre le contacteur de réserve",
+   "Take the store switch"
+  ],
+  [
+   "Emporter contacteur biomédical.",
+   "Take biomedical switch."
+  ],
+  [
+   "Office de la cuisine",
+   "Kitchen pantry"
+  ],
+  [
+   "Passe-plats, chambre froide et escalier réservé au personnel",
+   "Serving hatch, cold room and staff-only stairs"
+  ],
+  [
+   "Chambre froide derrière la table",
+   "Cold room behind the table"
+  ],
+  [
+   "Cuisson sous la hotte",
+   "Cooking under the hood"
+  ],
+  [
+   "Point de lavage près de l’entrée",
+   "Washing point near the entrance"
+  ],
+  [
+   "Réserve sèche contre la paroi",
+   "Dry store against the wall"
+  ],
+  [
+   "Caisses de provisions près de la réserve",
+   "Provision crates near the store"
+  ],
+  [
+   "Hotte alignée sur le poste de cuisson",
+   "Hood lined up with the cooking station"
+  ],
+  [
+   "Tasse au poste de pause",
+   "Cup at the break station"
+  ],
+  [
+   "Horloge au point de prise de service",
+   "Clock at the clock-in point"
+  ],
+  [
+   "Manteau près de la sortie du personnel",
+   "Coat near the staff exit"
+  ],
+  [
+   "Consignes près de la poignée absente",
+   "Instructions near the missing handle"
+  ],
+  [
+   "Examiner · La porte du personnel",
+   "Examine · The staff door"
+  ],
+  [
+   "Le passage du personnel a perdu sa poignée. Une pièce de rechange attend près de la cuisine.",
+   "The staff passage has lost its handle. A spare part is waiting near the kitchen."
+  ],
+  [
+   "Ajuster la poignée et libérer l’escalier",
+   "Fit the handle and free the stairs"
+  ],
+  [
+   "Accès direct vers la coursive résidentielle",
+   "Direct access to the residential corridor"
+  ],
+  [
+   "Se cacher dans le casier de service",
+   "Hide in the service locker"
+  ],
+  [
+   "Le déverrouillage est conservé entre les chapitres, pour les personnages compatibles.",
+   "The unlock is kept between chapters, for compatible characters."
+  ],
+  [
+   "Architecture et tâche originales pour le jeu.",
+   "Original architecture and task for the game."
+  ],
+  [
+   "Atelier biomédical",
+   "Biomedical workshop"
+  ],
+  [
+   "Banc de réparation, berceaux de moniteurs et porte de la réserve",
+   "Repair bench, monitor cradles and store door"
+  ],
+  [
+   "Baie de réparation du brancard",
+   "Stretcher repair bay"
+  ],
+  [
+   "Moniteur associé à la baie",
+   "Monitor linked to the bay"
+  ],
+  [
+   "Bouteille à côté du brancard",
+   "Bottle next to the stretcher"
+  ],
+  [
+   "Outils fixés au-dessus de l’établi",
+   "Tools fixed above the workbench"
+  ],
+  [
+   "Armoire de composants près du plan de travail",
+   "Component cabinet near the worktop"
+  ],
+  [
+   "Trousse rangée au pied du poste",
+   "Kit stowed at the foot of the station"
+  ],
+  [
+   "Signalétique de la travée médicale",
+   "Medical aisle signage"
+  ],
+  [
+   "Écran de séparation de la baie",
+   "Bay partition screen"
+  ],
+  [
+   "Lampe au poste du brancard",
+   "Lamp at the stretcher station"
+  ],
+  [
+   "Lavage avant retour en réserve",
+   "Washing before return to store"
+  ],
+  [
+   "Examiner · L’atelier de garde",
+   "Examine · The duty workshop"
+  ],
+  [
+   "Le verrou de la porte de réserve ne répond plus. Le contacteur se trouve dans le tiroir de maintenance médicale.",
+   "The store door lock no longer responds. The switch is in the medical maintenance drawer."
+  ],
+  [
+   "Remplacer le contacteur et libérer la réserve",
+   "Replace the switch and free the store"
+  ],
+  [
+   "Boucle directe vers la réserve médicale",
+   "Direct loop to the medical store"
+  ],
+  [
+   "Terrasse des antennes",
+   "Antenna terrace"
+  ],
+  [
+   "Mâts inclinés par le vent, boîtier de synchronisation et cage d’escalier",
+   "Wind-tilted masts, sync box and stairwell"
+  ],
+  [
+   "Premier mât fixé au parapet",
+   "First mast fixed to the parapet"
+  ],
+  [
+   "Mât principal voisin du boîtier",
+   "Main mast next to the box"
+  ],
+  [
+   "Antenne secondaire près du palier",
+   "Secondary antenna near the landing"
+  ],
+  [
+   "Réserve de câble sous le mât principal",
+   "Cable reel under the main mast"
+  ],
+  [
+   "Éclairage de la zone de passage",
+   "Lighting of the walkway area"
+  ],
+  [
+   "Garde-corps arrière de la terrasse",
+   "Rear railing of the terrace"
+  ],
+  [
+   "Poste de service au pied du mât",
+   "Service station at the foot of the mast"
+  ],
+  [
+   "Avertissement au changement de travée",
+   "Warning at the change of bay"
+  ],
+  [
+   "Chemin de câble vers le boîtier",
+   "Cable run to the box"
+  ],
+  [
+   "Balise fixée au palier de sortie",
+   "Beacon fixed to the exit landing"
+  ],
+  [
+   "Examiner · Une fréquence dans le vent",
+   "Examine · A frequency in the wind"
+  ],
+  [
+   "La liaison interne de la terrasse est débranchée. Un coupleur compatible a été rangé avec les bandes du relais.",
+   "The terrace's internal link is unplugged. A compatible coupler was stored with the relay tapes."
+  ],
+  [
+   "Raccorder la liaison et libérer le palier",
+   "Connect the link and free the landing"
+  ],
+  [
+   "Retour vers le contrôle colonial",
+   "Back to colonial control"
+  ],
+  [
+   "Atelier de manutention",
+   "Handling workshop"
+  ],
+  [
+   "Chaîne de palan, établi moteur et galerie vers le processeur six",
+   "Hoist chain, engine bench and gallery to processor six"
+  ],
+  [
+   "Palan suspendu dans son portique",
+   "Hoist hanging in its gantry"
+  ],
+  [
+   "Véhicule immobilisé dans la baie d’entrée",
+   "Vehicle immobilised in the entrance bay"
+  ],
+  [
+   "Train de roue voisin du véhicule",
+   "Wheel assembly next to the vehicle"
+  ],
+  [
+   "Panneau d’outils au poste moteur",
+   "Tool board at the engine station"
+  ],
+  [
+   "Moteur au poste de réparation",
+   "Engine at the repair station"
+  ],
+  [
+   "Diable dans le rangement latéral",
+   "Hand truck in the side storage"
+  ],
+  [
+   "Touret à côté du poste de maintenance",
+   "Cable drum next to the maintenance station"
+  ],
+  [
+   "Réserve fermée à côté du véhicule",
+   "Closed store next to the vehicle"
+  ],
+  [
+   "Portique portant le palan",
+   "Gantry carrying the hoist"
+  ],
+  [
+   "Incendie à proximité de la galerie de sortie",
+   "Fire point near the exit gallery"
+  ],
+  [
+   "Examiner · Le palan immobilisé",
+   "Examine · The stalled hoist"
+  ],
+  [
+   "Le rideau de service bloque la galerie. Une chaîne de rechange est suspendue dans le garage des prospecteurs.",
+   "The service shutter blocks the gallery. A spare chain hangs in the prospectors' garage."
+  ],
+  [
+   "Remonter la chaîne et lever le rideau",
+   "Refit the chain and raise the shutter"
+  ],
+  [
+   "Galerie couverte vers le processeur six",
+   "Covered gallery to processor six"
+  ],
+  [
+   "Dérivation des eaux grises",
+   "Grey-water bypass"
+  ],
+  [
+   "Deux vannes de purge, cuves fermées et passerelle latérale sèche",
+   "Two purge valves, closed tanks and dry side walkway"
+  ],
+  [
+   "Cuve fermée côté entrée",
+   "Closed tank on the entrance side"
+  ],
+  [
+   "Conduite raccordée à la cuve",
+   "Pipe connected to the tank"
+  ],
+  [
+   "Manomètre du premier circuit",
+   "Gauge of the first circuit"
+  ],
+  [
+   "Flexible au poste de maintenance",
+   "Hose at the maintenance station"
+  ],
+  [
+   "Groupe moteur du retour",
+   "Return motor unit"
+  ],
+  [
+   "Coude au départ du moteur",
+   "Elbow at the motor outlet"
+  ],
+  [
+   "Volant de la dérivation",
+   "Bypass handwheel"
+  ],
+  [
+   "Poste incendie près de l’échelle",
+   "Fire point near the ladder"
+  ],
+  [
+   "Consigne avant le retour",
+   "Instructions before the return"
+  ],
+  [
+   "Éclairage de la zone de sortie",
+   "Lighting of the exit area"
+  ],
+  [
+   "Examiner · Le retour des eaux",
+   "Examine · The water return"
+  ],
+  [
+   "La grille de la dérivation est verrouillée. La clé du collecteur a été déposée au tableau électrique.",
+   "The bypass grate is locked. The manifold key was left at the switchboard."
+  ],
+  [
+   "Ouvrir le retour et libérer la grille",
+   "Open the return and free the grate"
+  ],
+  [
+   "Échelle vers la galerie du refroidissement",
+   "Ladder to the cooling gallery"
+  ],
+  [
+   "Renfoncement des câbles",
+   "Cable recess"
+  ],
+  [
+   "Rubans colorés, couverture pliée et petite grille d’observation",
+   "Coloured ribbons, folded blanket and small observation grate"
+  ],
+  [
+   "Dessin servant de repère près de l’entrée",
+   "Drawing used as a marker near the entrance"
+  ],
+  [
+   "Couverture dans le renfoncement sec",
+   "Blanket in the dry recess"
+  ],
+  [
+   "Jouet laissé près de la couverture",
+   "Toy left near the blanket"
+  ],
+  [
+   "Trace au premier coude du conduit",
+   "Mark at the first bend of the duct"
+  ],
+  [
+   "Jonction fixée sur la paroi",
+   "Junction fixed to the wall"
+  ],
+  [
+   "Plaque vissée du coffrage",
+   "Screwed casing plate"
+  ],
+  [
+   "Tasse au petit bivouac",
+   "Cup at the little camp"
+  ],
+  [
+   "Grille alignée sur le passage de l’ombre",
+   "Grate lined up with the shadow passage"
+  ],
+  [
+   "Photo gardée à côté du bivouac",
+   "Photo kept next to the camp"
+  ],
+  [
+   "Examiner · Le fil qui revient",
+   "Examine · The wire that comes back"
+  ],
+  [
+   "Un fil usé rejoint la petite grille. Un ruban neuf permettrait de la tirer sans se coincer les doigts.",
+   "A worn wire runs to the small grate. A new ribbon would let you pull it without catching your fingers."
+  ],
+  [
+   "Nouer le ruban et soulever la petite grille",
+   "Tie the ribbon and lift the small grate"
+  ],
+  [
+   "Passage direct vers la cache des conduits",
+   "Direct passage to the duct hiding place"
+  ],
+  [
+   "Serre vitrée",
+   "Glass greenhouse"
+  ],
+  [
+   "Dôme vitré hémisphérique : présence attestée, culture et plan interprétés",
+   "Hemispherical glass dome: presence attested, crops and layout interpreted"
+  ],
+  [
+   "Observer la serre",
+   "Observe the greenhouse"
+  ],
+  [
+   "La serre hémisphérique est attestée dans l’extrait de River of Pain. Les rangées, cultures et connexions sont une interprétation jouable, pas un relevé du roman.",
+   "The hemispherical greenhouse is attested in the River of Pain excerpt. The rows, crops and connections are a playable interpretation, not a survey of the novel."
+  ],
+  [
+   "Armurerie de la garnison",
+   "Garrison armoury"
+  ],
+  [
+   "Râteliers identifiés et dépôt séparé du poste de commandement",
+   "Labelled racks and a store separate from the command post"
+  ],
+  [
+   "Consulter le râtelier",
+   "Check the rack"
+  ],
+  [
+   "Dotation facultative de jeu. La présence de ces modèles dans Aliens ne prouve pas leur attribution exacte dans River of Pain.",
+   "Optional game issue. These models appearing in Aliens doesn't prove their exact allocation in River of Pain."
+  ],
+  [
+   "Râtelier sous scellés",
+   "Sealed rack"
+  ],
+  [
+   "Les compartiments sont séparés. Inscrire le prélèvement avant de partir ; le râtelier ne sera pas réapprovisionné au prochain passage.",
+   "The compartments are separate. Log what you take before leaving; the rack will not be restocked on the next visit."
+  ],
+  [
+   "Galerie biomécanique",
+   "Biomechanical gallery"
+  ],
+  [
+   "Coque nervurée ; le passage continue au-delà du seuil",
+   "Ribbed hull; the passage continues beyond the threshold"
+  ],
+  [
+   "Consigner : La courbe intérieure",
+   "Log: The inner curve"
+  ],
+  [
+   "Les nervures se rejoignent au-dessus de la marche. Le retour est au même seuil ; ne pas confondre un renfoncement dans la coque et un chemin.",
+   "The ribs meet above the step. The way back is at the same threshold; don't mistake a recess in the hull for a path."
+  ],
+  [
+   "Chambre du pilote",
+   "Pilot chamber"
+  ],
+  [
+   "Siège fossile central, sans déplacement du pilote vers la colonie",
+   "Central fossil seat, with no moving of the pilot to the colony"
+  ],
+  [
+   "Consigner : Le poste immobile",
+   "Log: The motionless station"
+  ],
+  [
+   "Le relief central n’est pas une console coloniale. Observer depuis la bande dégagée ; ne rien arracher au siège.",
+   "The central relief isn't a colonial console. Observe from the clear strip; don't tear anything off the seat."
+  ],
+  [
+   "Cale aux œufs",
+   "Egg hold"
+  ],
+  [
+   "Nappe de brume et ovoides sous la coque ; parcours d’observation original",
+   "Layer of mist and ovoids under the hull; original observation route"
+  ],
+  [
+   "Consigner : Sous la chambre",
+   "Log: Under the chamber"
+  ],
+  [
+   "La corde de reconstitution rejoint le palier supérieur. La brume cache le fond ; les ovoides de cette scène ne sont pas des objets à récolter.",
+   "The reconstruction rope reaches the upper landing. The mist hides the floor; the ovoids in this scene aren't objects to collect."
+  ],
+  [
+   "La relève",
+   "The handover"
+  ],
+  [
+   "Brackett prend ses fonctions dans une colonie qui ressemble encore à une ville.",
+   "Brackett takes up his post in a colony that still looks like a town."
+  ],
+  [
+   "Avant la crise",
+   "Before the crisis"
+  ],
+  [
+   "Les gens d’ici",
+   "The people here"
+  ],
+  [
+   "Anne traverse les lieux ordinaires que la crise rendra bientôt méconnaissables.",
+   "Anne crosses the everyday places the crisis will soon make unrecognisable."
+  ],
+  [
+   "Sous pression",
+   "Under pressure"
+  ],
+  [
+   "Une intervention industrielle expose les tensions de la garnison. Séquence de jeu condensée autour du processeur six.",
+   "An industrial job exposes the tensions in the garrison. Condensed game sequence around processor six."
+  ],
+  [
+   "Les coordonnées",
+   "The coordinates"
+  ],
+  [
+   "La sortie des Jorden rejoint le lieu désigné par la Compagnie. La découverte de Russ est traitée hors champ.",
+   "The Jordens' trip reaches the place named by the Company. Russ's discovery is handled off-screen."
+  ],
+  [
+   "La porte blanche",
+   "The white door"
+  ],
+  [
+   "Le retour des prospecteurs met l’infirmerie au centre de toutes les décisions.",
+   "The prospectors' return puts the infirmary at the centre of every decision."
+  ],
+  [
+   "Premiers incidents",
+   "First incidents"
+  ],
+  [
+   "Priorité de recherche",
+   "Research priority"
+  ],
+  [
+   "Les priorités médicales et celles de la Compagnie divergent.",
+   "Medical priorities and the Company's diverge."
+  ],
+  [
+   "Derrière les grilles",
+   "Behind the grates"
+  ],
+  [
+   "Les jeux dans les conduits deviennent un apprentissage de la survie. Aucun combat pour Newt.",
+   "The games in the ducts become a lesson in survival. No combat for Newt."
+  ],
+  [
+   "Les absents",
+   "The missing"
+  ],
+  [
+   "Les disparitions ont désormais une géographie. Les itinéraires sûrs commencent à se refermer.",
+   "The disappearances now have a geography. The safe routes are starting to close."
+  ],
+  [
+   "La colonie se ferme",
+   "The colony shuts down"
+  ],
+  [
+   "Les lumières rouges",
+   "The red lights"
+  ],
+  [
+   "Paris maintient une route pour les habitants. L’escorte représente une survie locale, pas une évacuation historique supplémentaire.",
+   "Paris keeps a route open for the residents. The escort is a local survival, not an extra historical evacuation."
+  ],
+  [
+   "Fermer, tenir",
+   "Close, hold"
+  ],
+  [
+   "Les prospecteurs transforment leurs outils en moyens de défense.",
+   "The prospectors turn their tools into means of defence."
+  ],
+  [
+   "Sous le processeur",
+   "Under the processor"
+  ],
+  [
+   "Le passage dans la ruche est un échec de sauvetage, pas une chasse à la reine.",
+   "The passage through the hive is a failed rescue, not a hunt for the queen."
+  ],
+  [
+   "La chute",
+   "The fall"
+  ],
+  [
+   "La dernière porte",
+   "The last door"
+  ],
+  [
+   "La défense des Jorden ne change pas leur destin. Le point de vue quitte Anne au moment où Newt passe la grille.",
+   "The Jordens' defence doesn't change their fate. The point of view leaves Anne as Newt goes through the grate."
+  ],
+  [
+   "Une issue réservée",
+   "A reserved way out"
+  ],
+  [
+   "Brackett transmet l’indication d’Hidalgo : la Compagnie dispose d’une issue. Luisa suit Paris jusqu’au hangar.",
+   "Brackett passes on Hidalgo's tip: the Company has a way out. Luisa follows Paris to the hangar."
+  ],
+  [
+   "La sortie existe. Nous allons la rendre accessible à ceux qui sont encore avec nous.",
+   "The way out exists. We'll make it reachable for those still with us."
+  ],
+  [
+   "La trajectoire imposée",
+   "The imposed course"
+  ],
+  [
+   "Brackett, Paris, Mori et Luisa quittent la colonie. Newt n’est pas à bord.",
+   "Brackett, Paris, Mori and Luisa leave the colony. Newt is not aboard."
+  ],
+  [
+   "Il reste quelqu’un",
+   "Someone is still here"
+  ],
+  [
+   "Le point de vue revient dans les conduits. Il faut survivre avec presque rien.",
+   "The point of view returns to the ducts. Survival with almost nothing."
+  ],
+  [
+   "Jusqu’au prochain bruit",
+   "Until the next noise"
+  ],
+  [
+   "La cache devient le dernier lieu habité du parcours. La suite appartient à l’arrivée du Sulaco.",
+   "The hiding place becomes the last inhabited place of the route. What follows belongs to the Sulaco's arrival."
+  ],
+  [
+   "Capitaine · garnison coloniale",
+   "Captain · colonial garrison"
+  ],
+  [
+   "Marine · garnison coloniale",
+   "Marine · colonial garrison"
+  ],
+  [
+   "Prospectrice · Hadley’s Hope",
+   "Prospector · Hadley’s Hope"
+  ],
+  [
+   "Rebecca « Newt » Jorden",
+   "Rebecca “Newt” Jorden"
+  ],
+  [
+   "Habitat · conduits",
+   "Habitat · ducts"
+  ],
+  [
+   "Relève de cuisine",
+   "Kitchen shift"
+  ],
+  [
+   "Les repas du matin restent sur le tableau, même quand le réfectoire se vide. Le personnel a laissé une poignée de rechange côté cuisine pour ne plus emprunter les couloirs publics.",
+   "The morning meals stay on the board, even when the mess hall empties. The staff left a spare handle on the kitchen side so they no longer use the public corridors."
+  ],
+  [
+   "Original — annexe de jeu, pas un extrait du roman",
+   "Original — game annex, not an excerpt from the novel"
+  ],
+  [
+   "Pièces de rechange",
+   "Spare parts"
+  ],
+  [
+   "Un moniteur en panne ne doit pas condamner tout un lit. Les composants compatibles sont stockés dans la réserve, à portée de l’équipe de garde.",
+   "A broken monitor mustn't put a whole bed out of use. Compatible components are stored in the store, within reach of the duty team."
+  ],
+  [
+   "Ligne intérieure",
+   "Internal line"
+  ],
+  [
+   "L’émetteur rétabli ne porte pas au-delà de la colonie. Il ne promet ni secours ni évacuation : il remet seulement les deux cages d’escalier en communication.",
+   "The restored transmitter doesn't reach beyond the colony. It promises neither rescue nor evacuation: it only reconnects the two stairwells."
+  ],
+  [
+   "Ne pas laisser sous charge",
+   "Don't leave under load"
+  ],
+  [
+   "Quand le moteur de levage s’arrête, soulager le contrepoids avant toute intervention. Le passage de service reste un chemin de maintenance, pas une voie pour le tracteur.",
+   "When the lifting motor stops, relieve the counterweight before any work. The service passage remains a maintenance path, not a route for the tractor."
+  ],
+  [
+   "La conduite qui revient",
+   "The pipe that comes back"
+  ],
+  [
+   "Deux repères jaunes identifient le retour vers les cuves fermées. Cette dérivation permet d’éviter les soubassements. Ne jamais ouvrir un réservoir à l’air libre.",
+   "Two yellow markers identify the way back to the closed tanks. This bypass avoids the foundations. Never open a tank to the open air."
+  ],
+  [
+   "Le ruban noué",
+   "The tied ribbon"
+  ],
+  [
+   "Un nœud au ras du sol, puis deux au prochain embranchement. On peut retrouver le passage avec les doigts quand la lumière s’éteint. Personne n’a écrit de nom sur le ruban.",
+   "One knot at floor level, then two at the next fork. You can find the passage with your fingers when the light goes out. No one wrote a name on the ribbon."
+  ],
+  [
+   "La courbe intérieure",
+   "The inner curve"
+  ],
+  [
+   "Le poste immobile",
+   "The motionless station"
+  ],
+  [
+   "Sous la chambre",
+   "Under the chamber"
+  ],
+  [
+   "Auteur, prémisse, colonie, famille Jorden, garnison, épave",
+   "Author, premise, colony, Jorden family, garrison, wreck"
+  ],
+  [
+   "Titre français Le Fleuve des souffrances ; distinguer adaptation sonore et roman",
+   "French title Le Fleuve des souffrances; distinguish audio adaptation and novel"
+  ],
+  [
+   "Christopher Golden — entretien AvPGalaxy",
+   "Christopher Golden — AvPGalaxy interview"
+  ],
+  [
+   "Intention de prélude à Aliens et liens avec les récits préexistants",
+   "Intended as a prelude to Aliens and links with pre-existing stories"
+  ],
+  [
+   "Brackett, Paris, Mori, Luisa ; issue distincte du sort de Newt, navette distincte de l’Onager ; à recouper sur le roman intégral",
+   "Brackett, Paris, Mori, Luisa; way out separate from Newt's fate, shuttle separate from the Onager; to cross-check against the full novel"
+  ],
+  [
+   "Identification des personnages secondaires ; ne pas fusionner médecins et Draper de continuités différentes",
+   "Identification of secondary characters; don't merge doctors and Draper from different continuities"
+  ],
+  [
+   "Titan Books / Daily Dead — extrait autorisé, chapitres Rebecca et Arrivals",
+   "Titan Books / Daily Dead — authorised excerpt, Rebecca and Arrivals chapters"
+  ],
+  [
+   "Anne, Komiskey, matériel médical ; secteurs hors-colonie identifiés, pas roman intégral.",
+   "Anne, Komiskey, medical equipment; off-colony sectors identified, not the full novel."
+  ],
+  [
+   "Christopher Golden — entretien auteur, 30 octobre 2014",
+   "Christopher Golden — author interview, 30 October 2014"
+  ],
+  [
+   "Intérieur de l’épave, groupes du récit ; pas de plan coté.",
+   "Wreck interior, story groups; no dimensioned plan."
+  ],
+  [
+   "NECA — Rescuing Newt, figurines sous licence",
+   "NECA — Rescuing Newt, licensed figures"
+  ],
+  [
+   "Silhouette filmique de Newt ; objets de scènes ultérieures exclus.",
+   "Newt's film silhouette; objects from later scenes excluded."
+  ],
+  [
+   "Propstore — accessoire M240 employé dans Aliens",
+   "Propstore — M240 prop used in Aliens"
+  ],
+  [
+   "Silhouette et nom M240 ; pas une preuve de dotation de Hadley’s Hope dans le roman.",
+   "M240 silhouette and name; not proof that Hadley’s Hope is equipped with it in the novel."
+  ],
+  [
+   "Départ du bloc habitat",
+   "Leaving the habitat block"
+  ],
+  [
+   "Éclairage des logements",
+   "Housing lighting"
+  ],
+  [
+   "Alimentez le chauffage et les logements. La buanderie peut attendre.",
+   "Power the heating and the housing. The laundry can wait."
+  ],
+  [
+   "Tableau du refuge provisoire",
+   "Temporary refuge panel"
+  ],
+  [
+   "Éclairage du refuge",
+   "Refuge lighting"
+  ],
+  [
+   "Ventilation du refuge",
+   "Refuge ventilation"
+  ],
+  [
+   "Treuil de fret",
+   "Freight winch"
+  ],
+  [
+   "Gardez la lumière et l’air. Le treuil doit rester coupé.",
+   "Keep the light and the air. The winch must stay off."
+  ],
+  [
+   "Secours de la maintenance",
+   "Maintenance backup"
+  ],
+  [
+   "Pompes de circulation",
+   "Circulation pumps"
+  ],
+  [
+   "Éclairage des paliers",
+   "Landing lighting"
+  ],
+  [
+   "Atelier des prospecteurs",
+   "Prospectors' workshop"
+  ],
+  [
+   "Répartissez la réserve entre les pompes et les paliers.",
+   "Share the reserve between the pumps and the landings."
+  ],
+  [
+   "Dernière réserve du bureau",
+   "Office's last reserve"
+  ],
+  [
+   "Verrou de la porte",
+   "Door lock"
+  ],
+  [
+   "Balise du conduit",
+   "Duct beacon"
+  ],
+  [
+   "Radio générale",
+   "General radio"
+  ],
+  [
+   "Le verrou et la balise. Rien d’autre ne doit tirer sur cette batterie.",
+   "The lock and the beacon. Nothing else may draw on this battery."
+  ],
+  [
+   "Collecteur du processeur six",
+   "Processor six manifold"
+  ],
+  [
+   "Arrivée principale",
+   "Main inlet"
+  ],
+  [
+   "Purge protégée",
+   "Protected purge"
+  ],
+  [
+   "Dérivation de secours",
+   "Emergency bypass"
+  ],
+  [
+   "Fermez l’arrivée principale, ouvrez la purge et la dérivation.",
+   "Close the main inlet, open the purge and the bypass."
+  ],
+  [
+   "Collecteur de la station de pompage",
+   "Pumping station manifold"
+  ],
+  [
+   "Conduite du passage",
+   "Passage pipe"
+  ],
+  [
+   "Retour au réservoir",
+   "Return to the tank"
+  ],
+  [
+   "Soupape de sécurité",
+   "Safety valve"
+  ],
+  [
+   "Isolez le passage, puis ouvrez le retour et la soupape.",
+   "Isolate the passage, then open the return and the valve."
+  ],
+  [
+   "La porte du personnel",
+   "The staff door"
+  ],
+  [
+   "Poignée de service",
+   "Service handle"
+  ],
+  [
+   "L’atelier de garde",
+   "The duty workshop"
+  ],
+  [
+   "Contacteur biomédical",
+   "Biomedical switch"
+  ],
+  [
+   "Une fréquence dans le vent",
+   "A frequency in the wind"
+  ],
+  [
+   "Coupleur radio",
+   "Radio coupler"
+  ],
+  [
+   "Le palan immobilisé",
+   "The stalled hoist"
+  ],
+  [
+   "Chaîne de palan",
+   "Hoist chain"
+  ],
+  [
+   "Le retour des eaux",
+   "The water return"
+  ],
+  [
+   "Clé de collecteur",
+   "Manifold key"
+  ],
+  [
+   "Le fil qui revient",
+   "The wire that comes back"
+  ],
+  [
+   "Ruban de repérage",
+   "Marker ribbon"
+  ],
+  [
+   "La trappe du fond se déforme. Écartez-vous de l’axe.",
+   "The hatch at the back is buckling. Get away from its axis."
+  ],
+  [
+   "Un bruit sec derrière la cloison de l’atelier.",
+   "A sharp noise behind the workshop partition."
+  ],
+  [
+   "Quelque chose heurte la grille au bout de la passerelle.",
+   "Something hits the grate at the end of the walkway."
+  ],
+  [
+   "Une ombre passe derrière la grille. Elle ne peut pas entrer ici.",
+   "A shadow passes behind the grate. It can't get in here."
+  ],
+  [
+   "Le mât grince. La passerelle tient, mais le vent couvre les pas.",
+   "The mast creaks. The walkway holds, but the wind covers the footsteps."
+  ],
+  [
+   "Dans la cuisine vide, la vaisselle vibre au rythme de la ventilation.",
+   "In the empty kitchen, the dishes rattle in time with the ventilation."
+  ],
+  [
+   "Maintenance de l’habitat",
+   "Habitat maintenance"
+  ],
+  [
+   "Le chauffage finit toujours par gagner contre les coupe-circuits. Jusqu’au prochain quart.",
+   "The heating always wins against the circuit breakers in the end. Until the next shift."
+  ],
+  [
+   "J’ai fermé deux logements vides pour garder les autres au chaud. Je n’aime pas ce silence derrière les portes.",
+   "I closed two empty housing units to keep the others warm. I don't like that silence behind the doors."
+  ],
+  [
+   "Votre poste et votre matériel",
+   "Your post and your equipment"
+  ],
+  [
+   "Les plaques jaunes suivent le départ habitat. Le tableau est en bas, après le magasin de fret. Ne réarmez pas tout ensemble.",
+   "The yellow plates follow the habitat feeder. The board is downstairs, past the freight store. Don't reset everything at once."
+  ],
+  [
+   "Les passages du secteur",
+   "The sector's passages"
+  ],
+  [
+   "L’escalier du personnel débouche près de la cuisine. Sa poignée manque : la relève l’a laissée au réfectoire.",
+   "The staff stairs come out near the kitchen. Its handle is missing: the relief shift left it in the mess hall."
+  ],
+  [
+   "Cuisine collective",
+   "Collective kitchen"
+  ],
+  [
+   "Le café est tiède, mais il est là. Aujourd’hui, c’est une réussite.",
+   "The coffee is lukewarm, but it's there. Today, that's a success."
+  ],
+  [
+   "Je prépare des portions froides. Quand les gens restent près de l’infirmerie, ils oublient de manger.",
+   "I'm preparing cold portions. When people stay near the infirmary, they forget to eat."
+  ],
+  [
+   "Les rations de service sont dans la caisse grise. Prenez seulement ce qui vous manque : personne ne la remplit entre deux passages.",
+   "The service rations are in the grey crate. Only take what you're missing: no one refills it between visits."
+  ],
+  [
+   "L’office a un autre accès vers l’habitat. Regardez le mécanisme avant de partir chercher sa pièce.",
+   "The pantry has another way into the habitat. Look at the mechanism before you go looking for its part."
+  ],
+  [
+   "Soins de proximité",
+   "Local care"
+  ],
+  [
+   "Posez les caisses près du mur. L’allée entre les lits doit rester libre.",
+   "Put the crates down by the wall. The aisle between the beds must stay clear."
+  ],
+  [
+   "On nous apporte des questions à chaque porte. J’aurais préféré des couvertures propres.",
+   "People bring us questions at every door. I'd have preferred clean blankets."
+  ],
+  [
+   "Une trousse emportée n’est plus disponible dans le tiroir. Les réserves de cet atelier sont limitées, même si vous revenez avec un autre uniforme.",
+   "A kit taken is no longer available in the drawer. This workshop's supplies are limited, even if you come back in another uniform."
+  ],
+  [
+   "L’atelier biomédical rejoint la réserve. Le contacteur du verrou est à remplacer ; ne comptez pas sur cette porte avant la réparation.",
+   "The biomedical workshop joins the store. The lock switch needs replacing; don't count on that door before the repair."
+  ],
+  [
+   "Archivage des relevés",
+   "Survey archiving"
+  ],
+  [
+   "La machine a perdu une ligne. La feuille papier, elle, n’a pas bougé.",
+   "The machine lost a line. The paper sheet hasn't moved."
+  ],
+  [
+   "Je garde une copie locale de chaque message. Ce qui disparaît du réseau ne devrait pas disparaître de nos souvenirs.",
+   "I keep a local copy of every message. What disappears from the network shouldn't disappear from our memories."
+  ],
+  [
+   "Les documents trouvés restent dans votre carnet. Mes échanges restent dans le registre des personnes rencontrées, pas dans le compteur des notes.",
+   "Documents you find stay in your logbook. My exchanges stay in the register of people met, not in the notes counter."
+  ],
+  [
+   "Un coupleur de la terrasse a été rangé ici. Il concerne la liaison intérieure, pas un appel vers un vaisseau.",
+   "A terrace coupler was stored here. It's for the internal link, not a call to a ship."
+  ],
+  [
+   "Manutention du fret",
+   "Freight handling"
+  ],
+  [
+   "Chaque palette a sa place. C’est quand on les empile devant les issues que ça devient dangereux.",
+   "Every pallet has its place. It's when they're stacked in front of the exits that it gets dangerous."
+  ],
+  [
+   "J’ai dégagé les allées. Les couvertures sont sur le côté, pas sous les charges.",
+   "I cleared the aisles. The blankets are to the side, not under the loads."
+  ],
+  [
+   "Les coffres gardent ce que vous y laissez. Un fermoir ouvert reste ouvert ; inutile de recommencer la fouille.",
+   "Chests keep what you leave in them. An open clasp stays open; no need to search again."
+  ],
+  [
+   "Le garage mène à l’atelier de manutention. Le palan est immobilisé. La chaîne de rechange n’est pas ici, elle est au garage.",
+   "The garage leads to the handling workshop. The hoist is stalled. The spare chain isn't here, it's in the garage."
+  ],
+  [
+   "Relais des transmissions",
+   "Transmission relay"
+  ],
+  [
+   "Le vent fait chanter les haubans avant qu’on l’entende dans les fenêtres.",
+   "The wind makes the guy wires sing before you hear it in the windows."
+  ],
+  [
+   "Le réseau intérieur tient par intermittence. Je note les silences aussi soigneusement que les réponses.",
+   "The internal network holds on and off. I log the silences as carefully as the answers."
+  ],
+  [
+   "La terrasse sert aux liaisons de la colonie. Un voyant vert ici ne signifie pas que quelqu’un nous a entendus ailleurs.",
+   "The terrace is for the colony's links. A green light here doesn't mean someone heard us elsewhere."
+  ],
+  [
+   "L’antenne a un palier vers le contrôle colonial. Tant que le coupleur manque, l’accès de service reste condamné.",
+   "The antenna has a landing to colonial control. While the coupler is missing, the service access stays sealed."
+  ],
+  [
+   "Ne passez pas sous le palan. À l’arrêt, une machine reste une machine lourde.",
+   "Don't walk under the hoist. When it's stopped, a machine is still a heavy machine."
+  ],
+  [
+   "Le tracteur est prêt, mais la piste n’a jamais été une promenade. Gardez les balises du même côté au retour.",
+   "The tractor is ready, but the track has never been a stroll. Keep the beacons on the same side on the way back."
+  ],
+  [
+   "Un boîtier, un fil et une pile font une balise sonore sur un établi. Elle n’explose pas. Il faut la poser puis s’éloigner avant ses bips.",
+   "A casing, a wire and a battery make a noise beacon on a workbench. It doesn't explode. You place it and move away before it beeps."
+  ],
+  [
+   "Le bruit peut détourner une créature qui vous a perdu. Il ne lui fera pas oublier quelqu’un qu’elle voit déjà.",
+   "Noise can draw off a creature that has lost you. It won't make it forget someone it can already see."
+  ],
+  [
+   "Maintenance biomédicale",
+   "Biomedical maintenance"
+  ],
+  [
+   "Il manque toujours une pièce. Aujourd’hui, au moins, je sais laquelle.",
+   "There's always a part missing. Today, at least, I know which one."
+  ],
+  [
+   "J’ai séparé les pièces réparables des appareils contaminés. Regardez les étiquettes avant de toucher.",
+   "I've separated the repairable parts from the contaminated devices. Check the labels before touching."
+  ],
+  [
+   "L’établi peut assembler une balise sonore ou utiliser une pile pour la lampe. Les composants ne sont consommés qu’à la fin de la manœuvre.",
+   "The workbench can assemble a noise beacon or use a battery for the lamp. Components are only used up at the end of the task."
+  ],
+  [
+   "Le travail au banc reste exposé. Éloignez-vous ou interrompez-vous plutôt que terminer coûte que coûte sous une attaque.",
+   "Bench work leaves you exposed. Move away or stop rather than finish at all costs under attack."
+  ],
+  [
+   "Lingerie de service",
+   "Service laundry"
+  ],
+  [
+   "Les draps propres sont à gauche. Ceux qui attendent leur étiquette ne partent nulle part.",
+   "Clean sheets are on the left. The ones waiting for their label aren't going anywhere."
+  ],
+  [
+   "On demande plus de linge à l’infirmerie. J’attends qu’on me dise quelle porte garder fermée.",
+   "The infirmary is asking for more linen. I'm waiting to be told which door to keep shut."
+  ],
+  [
+   "Vous pouvez ouvrir un fermoir lentement, ou le forcer plus vite. Le bruit du second choix n’est pas seulement une animation.",
+   "You can open a clasp slowly, or force it faster. The noise of the second choice isn't just an animation."
+  ],
+  [
+   "Les coursives mènent aux logements. Une porte de logement dessinée sur un panneau n’est pas forcément une issue praticable.",
+   "The corridors lead to the housing. A housing door drawn on a panel isn't necessarily a usable exit."
+  ],
+  [
+   "Entretien des loisirs",
+   "Recreation upkeep"
+  ],
+  [
+   "Le jeu de droite redémarre tout seul. Je lui accorde encore une chance.",
+   "The game on the right restarts on its own. I'm giving it one more chance."
+  ],
+  [
+   "Les machines sont coupées. On entend les conversations du couloir sans avoir besoin de hausser la voix.",
+   "The machines are off. You can hear the corridor conversations without raising your voice."
+  ],
+  [
+   "Les pas pressés couvrent les petits bruits. Pour écouter à une porte, restez immobile et laissez retomber votre propre vacarme.",
+   "Hurried footsteps cover small noises. To listen at a door, stay still and let your own racket die down."
+  ],
+  [
+   "Les enfants connaissent les conduits. Ce n’est pas un accès de secours pour un adulte chargé de matériel.",
+   "The children know the ducts. It isn't an emergency route for an adult loaded with gear."
+  ],
+  [
+   "Accueil des arrivants",
+   "Arrivals desk"
+  ],
+  [
+   "Les nouveaux cherchent les bureaux. Les habitués cherchent la cafetière.",
+   "New arrivals look for the offices. Regulars look for the coffee pot."
+  ],
+  [
+   "Je répète les dernières consignes tant que le haut-parleur répond. Après, il faudra parler aux gens un par un.",
+   "I repeat the latest instructions as long as the loudspeaker answers. After that, we'll have to talk to people one by one."
+  ],
+  [
+   "Le plan vous aide à choisir une porte, pas à voyager à sa place. Les niveaux sont reliés par les vrais accès de la colonie.",
+   "The map helps you choose a door, not travel in its place. The levels are linked by the colony's real accesses."
+  ],
+  [
+   "Les personnes du registre n’émettent pas de balise de suivi. Leur dernière position est un souvenir, pas une promesse de les y retrouver.",
+   "People in the register don't emit a tracking beacon. Their last position is a memory, not a promise you'll find them there."
+  ],
+  [
+   "Relevés des prospecteurs",
+   "Prospectors' surveys"
+  ],
+  [
+   "Le relief change de couleur à chaque éclaircie. Les coordonnées, elles, restent les mêmes.",
+   "The terrain changes colour with every break in the clouds. The coordinates stay the same."
+  ],
+  [
+   "Les feuilles du secteur sont revenues couvertes de poussière. Les questions suivent plus vite que les réponses.",
+   "The sector sheets came back covered in dust. The questions come faster than the answers."
+  ],
+  [
+   "Les caisses d’outillage contiennent des pièces utiles aux adultes. Les enfants ne prennent ni munitions ni balises sonores.",
+   "The tool crates hold parts useful to adults. Children take neither ammunition nor noise beacons."
+  ],
+  [
+   "Un détour reste facultatif. Avant de réparer une issue, vérifiez de quel côté se trouve votre prochain objectif.",
+   "A detour is optional. Before repairing an exit, check which side your next objective is on."
+  ],
+  [
+   "Casier de relève",
+   "Relief locker"
+  ],
+  [
+   "Mallette de terrain",
+   "Field case"
+  ],
+  [
+   "Réserve de portions froides",
+   "Cold portions store"
+  ],
+  [
+   "Tiroir du logement",
+   "Housing drawer"
+  ],
+  [
+   "Coffret de soins",
+   "Care box"
+  ],
+  [
+   "Pièces de diagnostic",
+   "Diagnostic parts"
+  ],
+  [
+   "Tiroir des transmissions",
+   "Transmissions drawer"
+  ],
+  [
+   "Caisse des prospecteurs",
+   "Prospectors' crate"
+  ],
+  [
+   "Coffre de dotation",
+   "Issue chest"
+  ],
+  [
+   "Panier de dépannage",
+   "Repair basket"
+  ],
+  [
+   "Mallette du palan",
+   "Hoist case"
+  ],
+  [
+   "Petite boîte oubliée",
+   "Small forgotten box"
+  ],
+  [
+   "Banc de préparation",
+   "Preparation bench"
+  ],
+  [
+   "Établi biomédical",
+   "Biomedical workbench"
+  ],
+  [
+   "Établi de maintenance",
+   "Maintenance workbench"
+  ],
+  [
+   "Pile de service",
+   "Service battery"
+  ],
+  [
+   "Fil de raccordement",
+   "Connecting wire"
+  ],
+  [
+   "Boîtier vide",
+   "Empty casing"
+  ],
+  [
+   "Balise sonore",
+   "Noise beacon"
+  ],
+  [
+   "Portion froide",
+   "Cold portion"
+  ],
+  [
+   "Trousse de soins",
+   "Med kit"
+  ],
+  [
+   "Munitions M41A",
+   "M41A ammunition"
+  ],
+  [
+   "Fusée de détresse",
+   "Distress flare"
+  ],
+  [
+   "Assembler une balise sonore",
+   "Assemble a noise beacon"
+  ],
+  [
+   "Recharger la lampe avec une pile",
+   "Recharge the lamp with a battery"
+  ],
+  [
+   "Volet de la galerie",
+   "Gallery shutter"
+  ],
+  [
+   "Volet du bloc habitat",
+   "Habitat block shutter"
+  ],
+  [
+   "Séparation médicale",
+   "Medical partition"
+  ],
+  [
+   "Rideau de manutention",
+   "Handling shutter"
+  ],
+  [
+   "Volet du magasin",
+   "Store shutter"
+  ],
+  [
+   "Volet technique",
+   "Technical shutter"
+  ],
+  [
+   "Séparation du répartiteur",
+   "Distributor partition"
+  ],
+  [
+   "Rideau du hangar",
+   "Hangar shutter"
+  ],
+  [
+   "Avertisseur de la galerie",
+   "Gallery alarm"
+  ],
+  [
+   "Avertisseur médical",
+   "Medical alarm"
+  ],
+  [
+   "Avertisseur du garage",
+   "Garage alarm"
+  ],
+  [
+   "Avertisseur technique",
+   "Technical alarm"
+  ],
+  [
+   "Reprise de manutention",
+   "Handling return"
+  ],
+  [
+   "Descente du fret",
+   "Freight chute"
+  ],
+  [
+   "Collecteur de maintenance",
+   "Maintenance manifold"
+  ],
+  [
+   "Retour de filtration",
+   "Filtration return"
+  ],
+  [
+   "Retour des échangeurs",
+   "Exchanger return"
+  ],
+  [
+   "Reprise de manutention · A",
+   "Handling return · A"
+  ],
+  [
+   "Reprise de manutention · B",
+   "Handling return · B"
+  ],
+  [
+   "Descente du fret · A",
+   "Freight chute · A"
+  ],
+  [
+   "Descente du fret · B",
+   "Freight chute · B"
+  ],
+  [
+   "Collecteur de maintenance · A",
+   "Maintenance manifold · A"
+  ],
+  [
+   "Collecteur de maintenance · B",
+   "Maintenance manifold · B"
+  ],
+  [
+   "Retour de filtration · A",
+   "Filtration return · A"
+  ],
+  [
+   "Retour de filtration · B",
+   "Filtration return · B"
+  ],
+  [
+   "Retour des échangeurs · A",
+   "Exchanger return · A"
+  ],
+  [
+   "Retour des échangeurs · B",
+   "Exchanger return · B"
+  ],
+  [
+   "Tracteur de prospection 01",
+   "Prospecting tractor 01"
+  ],
+  [
+   "Borne du périmètre",
+   "Perimeter post"
+  ],
+  [
+   "Dépôt de prospection",
+   "Prospecting depot"
+  ],
+  [
+   "GRAVIER MEUBLE",
+   "LOOSE GRAVEL"
+  ],
+  [
+   "ORNIÈRES",
+   "RUTS"
+  ],
+  [
+   "interprétation ; visage non décrit par les sources consultées",
+   "interpretation; face not described by the sources consulted"
+  ],
+  [
+   "interprétation ; aucune ressemblance avec une comédienne audio revendiquée",
+   "interpretation; no likeness to an audio actress claimed"
+  ],
+  [
+   "cheveux bouclés attestés ; teinte et tenue interprétées",
+   "curly hair attested; colour and outfit interpreted"
+  ],
+  [
+   "silhouette inspirée du film/licence ; pas de casque de Hicks dans cette époque",
+   "silhouette inspired by the film/licence; no Hicks helmet in this period"
+  ],
+  [
+   "apparence fatiguée attestée ; détails du visage interprétés",
+   "tired appearance attested; facial details interpreted"
+  ],
+  [
+   "silhouette petite et trapue, boucles brunes et yeux bleus attestés ; blouse interprétée",
+   "small, stocky silhouette, brown curls and blue eyes attested; coat interpreted"
+  ],
+  [
+   "enfant distincte de Newt ; apparence provisoire non attestée",
+   "child distinct from Newt; provisional appearance not attested"
+  ],
+  [
+   "personnage de gameplay",
+   "gameplay character"
+  ],
+  [
+   "silhouette provisoire, visage non authentifié",
+   "provisional silhouette, face not authenticated"
+  ],
+  [
+   "Enfant de la famille Jorden, attesté ; tenue et visage interprétés.",
+   "Child of the Jorden family, attested; outfit and face interpreted."
+  ],
+  [
+   "Administrateur attesté ; dialogue, tenue et poste local interprétés.",
+   "Attested administrator; dialogue, outfit and local post interpreted."
+  ],
+  [
+   "Ingénieur en chef attesté ; dialogue, tenue et poste local interprétés.",
+   "Attested chief engineer; dialogue, outfit and local post interpreted."
+  ],
+  [
+   "Infirmier mince attesté ; visage, tenue et état en 2179 interprétés.",
+   "Attested thin nurse; face, outfit and state in 2179 interpreted."
+  ],
+  [
+   "Cuisinière attestée ; visage, tenue et état en 2179 interprétés.",
+   "Attested cook; face, outfit and state in 2179 interpreted."
+  ],
+  [
+   "M41A · fusil à impulsion",
+   "M41A · pulse rifle"
+  ],
+  [
+   "référence visuelle du film ; chargeur de 30 = équilibre de jeu",
+   "visual reference from the film; 30-round magazine = game balance"
+  ],
+  [
+   "M240 · lance-flammes",
+   "M240 · flamethrower"
+  ],
+  [
+   "accessoire du film attesté R4 ; attribution dans ce roman à confirmer",
+   "film prop attested R4; allocation in this novel to be confirmed"
+  ],
+  [
+   "Lance-grenades sous canon",
+   "Underbarrel grenade launcher"
+  ],
+  [
+   "complément du M41A ; règles et réserve originales",
+   "complement to the M41A; original rules and reserve"
+  ],
+  [
+   "La cible 1:1 reste une direction, pas un état certifié. Les références couvrent un extrait, des entretiens et des silhouettes du film.",
+   "The 1:1 target remains a direction, not a certified state. The references cover an excerpt, interviews and silhouettes from the film."
+  ],
+  [
+   "présent · plan original",
+   "present · original plan"
+  ],
+  [
+   "Parcours relié et jouable. Implantation et distances non attestées dans le texte intégral.",
+   "Linked, playable route. Layout and distances not attested in the full text."
+  ],
+  [
+   "Baie et sas du récupérateur",
+   "Salvager bay and airlock"
+  ],
+  [
+   "Séquence extérieure au plan colonial, attestée dans l’extrait. Ne pas la relier à la colonie par une porte.",
+   "Sequence outside the colonial plan, attested in the excerpt. Don't link it to the colony by a door."
+  ],
+  [
+   "Navette retrouvée / couchette de Ripley",
+   "Recovered shuttle / Ripley's bunk"
+  ],
+  [
+   "Service médical de Gateway Station",
+   "Gateway Station medical service"
+  ],
+  [
+   "Cabine de descente de Brackett",
+   "Brackett's descent cabin"
+  ],
+  [
+   "représenté · roman",
+   "depicted · novel"
+  ],
+  [
+   "représenté · original",
+   "depicted · original"
+  ],
+  [
+   "Frères Finch",
+   "Finch brothers"
+  ],
+  [
+   "manquant ou non individualisé",
+   "missing or not individualised"
+  ],
+  [
+   "Identité rencontrée dans l’extrait ; présence physique spécifique non livrée.",
+   "Identity met in the excerpt; specific physical presence not delivered."
+  ],
+  [
+   "Tressa, pilote de descente",
+   "Tressa, descent pilot"
+  ],
+  [
+   "Jernigan, Landers, Fleet et Moore",
+   "Jernigan, Landers, Fleet and Moore"
+  ],
+  [
+   "équipement",
+   "equipment"
+  ],
+  [
+   "présent · tir et rechargement",
+   "present · firing and reloading"
+  ],
+  [
+   "silhouette retravaillée ; 30 coups = valeur de jeu",
+   "reworked silhouette; 30 rounds = game value"
+  ],
+  [
+   "présent · tir directionnel facultatif",
+   "present · optional directional fire"
+  ],
+  [
+   "dotation originale depuis le râtelier ; présence exacte dans le roman non vérifiée",
+   "original issue from the rack; exact presence in the novel not verified"
+  ],
+  [
+   "présent · projectile et explosion",
+   "present · projectile and explosion"
+  ],
+  [
+   "munitions finies ; sans dégâts à travers un obstacle",
+   "finite ammunition; no damage through an obstacle"
+  ],
+  [
+   "Détecteur",
+   "Tracker"
+  ],
+  [
+   "présent · contacts locaux et échos",
+   "present · local contacts and echoes"
+  ],
+  [
+   "comportement simplifié",
+   "simplified behaviour"
+  ],
+  [
+   "présent · batterie et faisceau",
+   "present · battery and beam"
+  ],
+  [
+   "règles de jeu",
+   "game rules"
+  ],
+  [
+   "Poste à souder",
+   "Welding unit"
+  ],
+  [
+   "présent · soudures physiques",
+   "present · physical welds"
+  ],
+  [
+   "autorisation requise",
+   "authorisation required"
+  ],
+  [
+   "présent · soins et partage",
+   "present · care and sharing"
+  ],
+  [
+   "règle de soin simplifiée",
+   "simplified healing rule"
+  ],
+  [
+   "Fusée",
+   "Flare"
+  ],
+  [
+   "présent · éclairage et repli",
+   "present · lighting and fallback"
+  ],
+  [
+   "durée simulée",
+   "simulated duration"
+  ],
+  [
+   "présent · fabrication et diversion",
+   "present · crafting and diversion"
+  ],
+  [
+   "création de gameplay",
+   "gameplay creation"
+  ],
+  [
+   "Balise de repli",
+   "Fallback beacon"
+  ],
+  [
+   "présent · repères persistants",
+   "present · persistent markers"
+  ],
+  [
+   "Piles, fils, boîtiers",
+   "Batteries, wires, casings"
+  ],
+  [
+   "présent · récupération et recettes",
+   "present · salvage and recipes"
+  ],
+  [
+   "présent · conduite et entretien",
+   "present · driving and maintenance"
+  ],
+  [
+   "existence évoquée R1 ; mécanique originale",
+   "existence mentioned R1; original mechanic"
+  ],
+  [
+   "Unité obstétricale",
+   "Obstetric unit"
+  ],
+  [
+   "présent · visible et examinable",
+   "present · visible and examinable"
+  ],
+  [
+   "pas de chirurgie jouable ; emplacement interprété",
+   "no playable surgery; location interpreted"
+  ],
+  [
+   "Robot de découpe de récupération",
+   "Salvage cutting robot"
+  ],
+  [
+   "Appartient à la récupération spatiale de l’extrait, pas à attribuer gratuitement aux Marines.",
+   "Belongs to the excerpt's space salvage, not to be given to the Marines without reason."
+  ],
+  [
+   "Scanner de récupération",
+   "Salvage scanner"
+  ],
+  [
+   "Scaphandre de récupération",
+   "Salvage suit"
+  ],
+  [
+   "Grappin de la navette",
+   "Shuttle grapple"
+  ],
+  [
+   "à vérifier",
+   "to be checked"
+  ],
+  [
+   "Ne pas déduire sa présence dans River of Pain du seul arsenal de la franchise.",
+   "Don't infer its presence in River of Pain from the franchise arsenal alone."
+  ],
+  [
+   "Tourelle automatique",
+   "Automatic turret"
+  ],
+  [
+   "Pistolet de service",
+   "Service pistol"
+  ],
+  [
+   " emporté. Retournez dans ",
+   " taken. Go back to "
+  ],
+  [
+   "Passage de service libéré · ",
+   "Service passage cleared · "
+  ],
+  [
+   "Corde de reconstitution",
+   "Reconstruction rope"
+  ],
+  [
+   "Échelle de service",
+   "Service ladder"
+  ],
+  [
+   "Aucun mouvement perçu. Ce n’est pas une garantie.",
+   "No movement detected. That's no guarantee."
+  ],
+  [
+   "Le bruit du bâtiment masque le passage.",
+   "The building's noise masks the passage."
+  ],
+  [
+   "Des frottements étouffés derrière la cloison.",
+   "Muffled scraping behind the partition."
+  ],
+  [
+   "Quelque chose se déplace au-delà du seuil.",
+   "Something is moving beyond the threshold."
+  ],
+  [
+   "Des coups contre la cloison. Elle est sous pression.",
+   "Blows against the partition. It's under pressure."
+  ],
+  [
+   "Mouvements rapides près du passage. Reculez.",
+   "Rapid movement near the passage. Back off."
+  ],
+  [
+   "Vide · ",
+   "Empty · "
+  ],
+  [
+   "Fouiller · ",
+   "Search · "
+  ],
+  [
+   "Ouvrir · ",
+   "Open · "
+  ],
+  [
+   " · outil pour adultes",
+   " · adult tool"
+  ],
+  [
+   " cherche un abri",
+   " is looking for shelter"
+  ],
+  [
+   "Parler à ",
+   "Talk to "
+  ],
+  [
+   "Attendez une accalmie et approchez la personne.",
+   "Wait for a lull and approach the person."
+  ],
+  [
+   " récupéré",
+   " recovered"
+  ],
+  [
+   "Un adulte doit être près de l’établi.",
+   "An adult must be near the workbench."
+  ],
+  [
+   "Une manœuvre est déjà en cours.",
+   "A task is already under way."
+  ],
+  [
+   "Deux balises déjà emportées.",
+   "Two beacons already taken."
+  ],
+  [
+   "La lampe est déjà chargée.",
+   "The lamp is already charged."
+  ],
+  [
+   "Composants manquants.",
+   "Missing components."
+  ],
+  [
+   "Fermoir ouvert. E permet de consulter la réserve.",
+   "Clasp open. E lets you check the stock."
+  ],
+  [
+   "Balise assemblée. K pour la poser ; éloignez-vous avant les bips.",
+   "Beacon assembled. K to place it; move away before the beeps."
+  ],
+  [
+   "Pile raccordée · lampe rechargée de 45 points au maximum.",
+   "Battery connected · lamp recharged by up to 45 points."
+  ],
+  [
+   "La conversation est interrompue.",
+   "The conversation is interrupted."
+  ],
+  [
+   "Le signal de la balise s’arrête net.",
+   "The beacon's signal stops dead."
+  ],
+  [
+   "Aucune balise sonore. Assemblez-en une sur un établi.",
+   "No noise beacon. Assemble one on a workbench."
+  ],
+  [
+   "Deux balises sont déjà actives.",
+   "Two beacons are already active."
+  ],
+  [
+   "Balise posée · armement dans 3 secondes. Éloignez-vous.",
+   "Beacon placed · arming in 3 seconds. Move away."
+  ],
+  [
+   "Aucun dispositif de ce type dans cette pièce.",
+   "No device of this type in this room."
+  ],
+  [
+   "Revenez au terrain, hors cachette, pour intervenir.",
+   "Get back on the ground, out of hiding, to act."
+  ],
+  [
+   "Approchez la commande dans la pièce.",
+   "Get closer to the control in the room."
+  ],
+  [
+   "Mécanisme détruit : le passage reste ouvert.",
+   "Mechanism destroyed: the passage stays open."
+  ],
+  [
+   "Manœuvre inconnue.",
+   "Unknown task."
+  ],
+  [
+   "Newt peut libérer le volet, pas l’armer.",
+   "Newt can release the shutter, not set it."
+  ],
+  [
+   "Le volet est déjà fermé.",
+   "The shutter is already closed."
+  ],
+  [
+   "Emprise occupée : reculez ou rappelez votre compagnon.",
+   "Footprint occupied: back off or call your companion back."
+  ],
+  [
+   "Le passage est déjà ouvert.",
+   "The passage is already open."
+  ],
+  [
+   "Commande inconnue.",
+   "Unknown control."
+  ],
+  [
+   "Commande réservée aux adultes.",
+   "Control reserved for adults."
+  ],
+  [
+   "Avertisseur détruit.",
+   "Alarm destroyed."
+  ],
+  [
+   "Réserve de déclenchement épuisée.",
+   "Trigger reserve exhausted."
+  ],
+  [
+   "Un signal est déjà engagé.",
+   "A signal is already engaged."
+  ],
+  [
+   "Réarmement en cours : ",
+   "Resetting: "
+  ],
+  [
+   "Circuit coupé : rétablissez son alimentation.",
+   "Circuit cut: restore its power."
+  ],
+  [
+   "Avertisseur armé. Le premier signal arrive dans quatre secondes.",
+   "Alarm set. The first signal comes in four seconds."
+  ],
+  [
+   "Volet fermé. Il retient les adultes, pas les petits parasites.",
+   "Shutter closed. It holds back adults, not the little parasites."
+  ],
+  [
+   "Passage libéré. L’intégrité du volet n’est pas réparée.",
+   "Passage cleared. The shutter's integrity isn't repaired."
+  ],
+  [
+   "FERMÉ",
+   "CLOSED"
+  ],
+  [
+   "DÉTRUIT",
+   "DESTROYED"
+  ],
+  [
+   "OUVERT",
+   "OPEN"
+  ],
+  [
+   "Le volet cède ! Le passage est libre.",
+   "The shutter gives way! The passage is open."
+  ],
+  [
+   "L’avertisseur s’éteint : son circuit est coupé.",
+   "The alarm goes dark: its circuit is cut."
+  ],
+  [
+   "L’avertisseur a été détruit.",
+   "The alarm has been destroyed."
+  ],
+  [
+   "Un personnage se trouve dans un volet fermé.",
+   "A character is inside a closed shutter."
+  ],
+  [
+   "Cette grille n’est pas dans la pièce courante.",
+   "This grate isn't in the current room."
+  ],
+  [
+   "Revenez au terrain pour intervenir.",
+   "Get back on the ground to act."
+  ],
+  [
+   "Approchez la poignée de la grille.",
+   "Get closer to the grate's handle."
+  ],
+  [
+   "Restez silencieux avant d’écouter.",
+   "Stay silent before listening."
+  ],
+  [
+   "La grille a cédé ; aucun verrou ne reste utilisable.",
+   "The grate has given way; no lock is usable any more."
+  ],
+  [
+   "Newt écoute, mais ne manœuvre pas ces grilles industrielles.",
+   "Newt listens, but doesn't operate these industrial grates."
+  ],
+  [
+   "La grille est déjà verrouillée.",
+   "The grate is already locked."
+  ],
+  [
+   "La grille est déjà ouverte.",
+   "The grate is already open."
+  ],
+  [
+   "Un adulte occupe la bouche : attendez qu’elle soit libre.",
+   "An adult is in the vent: wait until it's clear."
+  ],
+  [
+   "Coups contre la grille. Le verrou retient quelque chose.",
+   "Blows against the grate. The lock is holding something back."
+  ],
+  [
+   "Frottements dans la gaine. La sortie n’est pas sûre.",
+   "Scraping in the duct. The exit isn't safe."
+  ],
+  [
+   "Le bruit masque l’écoute. Aucun constat fiable.",
+   "The noise masks your listening. No reliable reading."
+  ],
+  [
+   "Aucun mouvement perçu. Ce n’est pas une garantie de sécurité.",
+   "No movement detected. That's no guarantee of safety."
+  ],
+  [
+   "Grille verrouillée. Une créature engagée peut la forcer.",
+   "Grate locked. A committed creature can force it."
+  ],
+  [
+   "Grille libérée. Ses dégâts ne sont pas réparés.",
+   "Grate released. Its damage isn't repaired."
+  ],
+  [
+   "Écoute interrompue par le bruit.",
+   "Listening interrupted by noise."
+  ],
+  [
+   " · Grille technique · 4 pour examiner",
+   " · Technical grate · 4 to examine"
+  ],
+  [
+   "Un frottement rejoint la gaine ",
+   "A scraping reaches duct "
+  ],
+  [
+   "La grille ",
+   "The grate "
+  ],
+  [
+   " vibre. Éloignez-vous de son ouverture.",
+   " shakes. Get away from its opening."
+  ],
+  [
+   " cède ! Reculez.",
+   " gives way! Back off."
+  ],
+  [
+   "Borne inconnue.",
+   "Unknown post."
+  ],
+  [
+   "Descendez pour utiliser cette borne.",
+   "Get out to use this post."
+  ],
+  [
+   "Approchez la borne à pied.",
+   "Approach the post on foot."
+  ],
+  [
+   "Garez le tracteur dans la zone de service.",
+   "Park the tractor in the service area."
+  ],
+  [
+   "Châssis intact.",
+   "Chassis intact."
+  ],
+  [
+   "Trousse de réparation épuisée.",
+   "Repair kit used up."
+  ],
+  [
+   "Batterie pleine.",
+   "Battery full."
+  ],
+  [
+   "Accumulateur de réserve épuisé.",
+   "Reserve accumulator used up."
+  ],
+  [
+   "Reconstitution suspendue.",
+   "Reconstruction paused."
+  ],
+  [
+   "Terminez l’action en cours.",
+   "Finish the current action."
+  ],
+  [
+   "Préparez le tracteur au chapitre « Les coordonnées ».",
+   "Prepare the tractor in the chapter “The coordinates”."
+  ],
+  [
+   "Vous êtes déjà en cabine.",
+   "You're already in the cab."
+  ],
+  [
+   "Newt ne conduit pas ce tracteur.",
+   "Newt doesn't drive this tractor."
+  ],
+  [
+   "Poursuivez l’escorte à pied. Pas de siège compagnon dans cette version.",
+   "Continue the escort on foot. No companion seat in this version."
+  ],
+  [
+   "Rejoignez le tracteur sur la piste.",
+   "Join the tractor on the track."
+  ],
+  [
+   "Châssis immobilisé : intervention à une borne requise.",
+   "Chassis immobilised: work at a post required."
+  ],
+  [
+   "Batterie vide : recharge de service requise.",
+   "Battery empty: service recharge required."
+  ],
+  [
+   "Voie de sortie occupée. Dégagez le châssis.",
+   "Exit lane occupied. Clear the chassis."
+  ],
+  [
+   "Montez d’abord dans la cabine.",
+   "Get into the cab first."
+  ],
+  [
+   "Immobilisez le tracteur avant de descendre.",
+   "Stop the tractor before getting out."
+  ],
+  [
+   "Aucun appui libre pour descendre.",
+   "No free footing to get out."
+  ],
+  [
+   "Immobilisez le tracteur avant le demi-tour.",
+   "Stop the tractor before turning round."
+  ],
+  [
+   "Transmission indisponible.",
+   "Transmission unavailable."
+  ],
+  [
+   "Avertisseur en recharge.",
+   "Horn recharging."
+  ],
+  [
+   "Batterie insuffisante.",
+   "Not enough battery."
+  ],
+  [
+   "Batterie vide.",
+   "Battery empty."
+  ],
+  [
+   "Cabine fermée. Q/D avancer ou reculer · Z/S braquer · ESPACE freiner · E cabine.",
+   "Cab closed. Q/D forward or back · Z/S steer · SPACE brake · E cab."
+  ],
+  [
+   "La sortie vient d’être occupée.",
+   "The exit has just been occupied."
+  ],
+  [
+   "Vous êtes à pied. Le tracteur reste à son emplacement.",
+   "You're on foot. The tractor stays where it is."
+  ],
+  [
+   "Demi-tour de manœuvre terminé.",
+   "Turnaround manoeuvre complete."
+  ],
+  [
+   "Châssis réparé : +55 au maximum. La trousse est consommée.",
+   "Chassis repaired: up to +55. The kit is used up."
+  ],
+  [
+   "Accumulateur branché : +65 au maximum. La réserve est consommée.",
+   "Accumulator connected: up to +65. The reserve is used up."
+  ],
+  [
+   "Cabine du tracteur · arrêter avant de descendre",
+   "Tractor cab · stop before getting out"
+  ],
+  [
+   "Tracteur · cabine et état du châssis",
+   "Tractor · cab and chassis state"
+  ],
+  [
+   " · réserves finies",
+   " · finite supplies"
+  ],
+  [
+   "TRANSMISSION HORS SERVICE. Descendez ; la route reste praticable à pied.",
+   "TRANSMISSION OUT OF ORDER. Get out; the route can still be walked."
+  ],
+  [
+   "Le châssis encaisse une frappe.",
+   "The chassis takes a hit."
+  ],
+  [
+   "Choc contre un obstacle. Freinez avant de manœuvrer.",
+   "Hit an obstacle. Brake before manoeuvring."
+  ],
+  [
+   "Batterie épuisée. Immobilisez-vous et poursuivez à pied.",
+   "Battery drained. Stop and continue on foot."
+  ],
+  [
+   "Montez en cabine.",
+   "Get into the cab."
+  ],
+  [
+   "Manœuvre en cours.",
+   "Manoeuvre under way."
+  ],
+  [
+   "Cette ouverture se parcourt à pied.",
+   "This opening is crossed on foot."
+  ],
+  [
+   "Immobilisez-vous au jalon de passage.",
+   "Stop at the passage marker."
+  ],
+  [
+   "Rejoignez le jalon de passage.",
+   "Reach the passage marker."
+  ],
+  [
+   "Passage fermé.",
+   "Passage closed."
+  ],
+  [
+   "Arrivée occupée. Aucun passage forcé.",
+   "Arrival occupied. No forced passage."
+  ],
+  [
+   "Tracteur au point d’arrivée. Reprenez la conduite.",
+   "Tractor at the arrival point. Take the wheel again."
+  ],
+  [
+   "Aucun stationnement libre pour migrer le tracteur.",
+   "No free parking space to move the tractor."
+  ],
+  [
+   "Mise à niveau 0.8 : tracteur ajouté sur un appui libre ; votre position est conservée.",
+   "Upgrade 0.8: tractor added on a free footing; your position is kept."
+  ],
+  [
+   "Rejoignez le râtelier avec Brackett ou Paris.",
+   "Go to the rack with Brackett or Paris."
+  ],
+  [
+   "Cette dotation a déjà été prélevée. Aucun réapprovisionnement.",
+   "This issue has already been taken. No resupply."
+  ],
+  [
+   "Dotation facultative emportée. Les réserves sont propres à ce Marine.",
+   "Optional issue taken. The supplies belong to this Marine."
+  ],
+  [
+   "Récupérez d’abord la dotation à l’armurerie.",
+   "Collect the issue from the armoury first."
+  ],
+  [
+   "Réservoir M240 vide. Revenez au M41A.",
+   "M240 tank empty. Switch back to the M41A."
+  ],
+  [
+   "Aucune grenade dans la dotation de ce Marine.",
+   "No grenades in this Marine's issue."
+  ],
+  [
+   "Format de sauvegarde incompatible.",
+   "Incompatible save format."
+  ],
+  [
+   "Aucun appui sûr pour cette ancienne sauvegarde.",
+   "No safe footing for this old save."
+  ],
+  [
+   "Mise à niveau 0.3 : position ajustée vers l’appui libre le plus proche.",
+   "Upgrade 0.3: position moved to the nearest free footing."
+  ],
+  [
+   "Fichier de sauvegarde trop volumineux.",
+   "Save file too large."
+  ],
+  [
+   "Ce fichier ne correspond pas à Hadley’s Hope.",
+   "This file doesn't belong to Hadley’s Hope."
+  ],
+  [
+   "Approchez une personne de service pour lui parler.",
+   "Approach a staff member to talk to them."
+  ],
+  [
+   "Conduit trop étroit",
+   "Duct too narrow"
+  ],
+  [
+   "Accès scientifique verrouillé",
+   "Science access locked"
+  ],
+  [
+   "Désouder · ",
+   "Unweld · "
+  ],
+  [
+   "Attendez l’impact avant de manipuler un poste.",
+   "Wait for the impact before using a station."
+  ],
+  [
+   "Approchez-vous d’une porte, d’un poste ou d’un objet.",
+   "Get closer to a door, a station or an object."
+  ],
+  [
+   "Ce conduit ne laisse passer qu’un enfant.",
+   "Only a child can get through this duct."
+  ],
+  [
+   "La Compagnie a réservé cet accès. Il faut obtenir l’autorisation.",
+   "The Company has reserved this access. You need authorisation."
+  ],
+  [
+   "Document conservé : ",
+   "Document kept: "
+  ],
+  [
+   "Réserve récupérée.",
+   "Supplies recovered."
+  ],
+  [
+   " vous suit. Destination : ",
+   " follows you. Destination: "
+  ],
+  [
+   "Arrêtez-vous et utilisez la cabine : cette porte n’est pas un accès routier.",
+   "Stop and use the cab: this door isn't a road access."
+  ],
+  [
+   "Rappelez votre compagnon avant de passer.",
+   "Call your companion back before going through."
+  ],
+  [
+   "Votre compagnon doit vous rejoindre avant de passer.",
+   "Your companion must join you before you go through."
+  ],
+  [
+   "Du mouvement derrière la porte. Ne restez pas au seuil.",
+   "Movement behind the door. Don't stay at the threshold."
+  ],
+  [
+   "Il faut un poste à souder.",
+   "You need a welding unit."
+  ],
+  [
+   "Le tracteur attend sur la piste, près du garage. Touche 5 : cabine. La route reste ouverte à pied.",
+   "The tractor is waiting on the track, near the garage. Key 5: cab. The route stays open on foot."
+  ],
+  [
+   "Objectif accompli · ",
+   "Objective complete · "
+  ],
+  [
+   "Attendez l’impact avant de changer la projection.",
+   "Wait for the impact before changing the projection."
+  ],
+  [
+   "Changez de présentation après être descendu du tracteur.",
+   "Change presentation after getting off the tractor."
+  ],
+  [
+   "Éloignez-vous de la largeur du volet avant de passer en vue classique.",
+   "Move away from the shutter's width before switching to the classic view."
+  ],
+  [
+   "Soin appliqué.",
+   "Healing applied."
+  ],
+  [
+   "Action interrompue.",
+   "Action interrupted."
+  ],
+  [
+   "Porte soudée.",
+   "Door welded."
+  ],
+  [
+   "Porte libérée.",
+   "Door freed."
+  ],
+  [
+   "La soudure cède. Éloignez-vous de la porte !",
+   "The weld is giving way. Get away from the door!"
+  ],
+  [
+   "La porte ne les a pas arrêtés.",
+   "The door didn't stop them."
+  ],
+  [
+   "Vous quittez la cachette.",
+   "You leave the hiding place."
+  ],
+  [
+   "À couvert. E ou une direction pour sortir.",
+   "In cover. E or a direction to come out."
+  ],
+  [
+   "Lampe déchargée. Coupez-la pour récupérer une faible réserve.",
+   "Lamp drained. Switch it off to recover a small reserve."
+  ],
+  [
+   "Rapprochez-vous pour rassurer votre compagnon.",
+   "Get closer to reassure your companion."
+  ],
+  [
+   "Attendez ici, à couvert.",
+   "Wait here, in cover."
+  ],
+  [
+   "Suivez-moi. On reste ensemble.",
+   "Follow me. We stay together."
+  ],
+  [
+   "Respirez. Je suis juste là.",
+   "Breathe. I'm right here."
+  ],
+  [
+   "Votre compagnon ne peut plus continuer. Reprenez l’escorte au point de contrôle.",
+   "Your companion can't go on. Resume the escort at the checkpoint."
+  ],
+  [
+   "Repère de repli posé.",
+   "Fallback marker placed."
+  ],
+  [
+   "La lampe n’a plus de réserve.",
+   "The lamp has no reserve left."
+  ],
+  [
+   "La créature vous a vu entrer !",
+   "The creature saw you go in!"
+  ],
+  [
+   "Attendez l’impact de la grenade avant de franchir.",
+   "Wait for the grenade's impact before crossing."
+  ],
+  [
+   "Votre compagnon doit vous rejoindre et vous suivre.",
+   "Your companion must join you and follow you."
+  ],
+  [
+   "Franchissement annulé avant engagement.",
+   "Crossing cancelled before committing."
+  ],
+  [
+   "Le passage ne peut pas être achevé. Retour au seuil.",
+   "The passage can't be completed. Back to the threshold."
+  ],
+  [
+   "Approchez une porte ou une grille pour écouter.",
+   "Get close to a door or a grate to listen."
+  ],
+  [
+   "Restez immobile. Le monde continue autour de vous.",
+   "Stay still. The world goes on around you."
+  ],
+  [
+   "Écoute interrompue.",
+   "Listening interrupted."
+  ],
+  [
+   "Copie locale tronquée ou altérée.",
+   "Local copy truncated or corrupted."
+  ],
+  [
+   "Les copies illisibles sont conservées. Importez une partie ou commencez explicitement une nouvelle partie.",
+   "Unreadable copies are kept. Import a game or explicitly start a new game."
+  ],
+  [
+   "Stockage local non autorisé.",
+   "Local storage not allowed."
+  ],
+  [
+   "Compteur local hors limite.",
+   "Local counter out of range."
+  ],
+  [
+   "Écriture locale non vérifiée.",
+   "Local write not verified."
+  ],
+  [
+   "NIVEAU PRINCIPAL",
+   "MAIN LEVEL"
+  ],
+  [
+   "NIVEAU +",
+   "LEVEL +"
+  ],
+  [
+   "SOUS-NIVEAU ",
+   "SUB-LEVEL "
+  ],
+  [
+   "CONFINEMENT / ",
+   "CONTAINMENT / "
+  ],
+  [
+   "PRESSION",
+   "PRESSURE"
+  ],
+  [
+   "RETOUR",
+   "RETURN"
+  ],
+  [
+   "SERVICE RÉTABLI",
+   "SERVICE RESTORED"
+  ],
+  [
+   "ÉCOUTE",
+   "LISTENING"
+  ],
+  [
+   "MOUVEMENT RAPIDE",
+   "RAPID MOVEMENT"
+  ],
+  [
+   "MOUVEMENT PERÇU",
+   "MOVEMENT DETECTED"
+  ],
+  [
+   "RELEVÉ SANS CERTITUDE",
+   "READING WITHOUT CERTAINTY"
+  ],
+  [
+   "RACCORDEMENT À LA CORDE",
+   "CONNECTION TO THE ROPE"
+  ],
+  [
+   "PUITS DE MANUTENTION",
+   "HANDLING SHAFT"
+  ],
+  [
+   "CIRCULATION VERTICALE",
+   "VERTICAL CIRCULATION"
+  ],
+  [
+   "ACCÈS TECHNIQUE",
+   "TECHNICAL ACCESS"
+  ],
+  [
+   "CHAMBRE DE TRANSFERT",
+   "TRANSFER CHAMBER"
+  ],
+  [
+   "NIVEAU ",
+   "LEVEL "
+  ],
+  [
+   "  →  NIVEAU ",
+   "  →  LEVEL "
+  ],
+  [
+   "GUIDAGE · ",
+   "GUIDANCE · "
+  ],
+  [
+   "ENTRAÎNEMENT DE SECOURS",
+   "EMERGENCY DRIVE"
+  ],
+  [
+   "TREUIL EN MOUVEMENT",
+   "WINCH MOVING"
+  ],
+  [
+   "CYCLE INTERVERROUILLÉ",
+   "INTERLOCKED CYCLE"
+  ],
+  [
+   "CHERCHE UN ABRI",
+   "LOOKING FOR SHELTER"
+  ],
+  [
+   "E / P · ÉCHANGER",
+   "E / P · SWAP"
+  ],
+  [
+   "VIDE",
+   "EMPTY"
+  ],
+  [
+   "RÉSERVE ÉPUISÉE",
+   "SUPPLY EXHAUSTED"
+  ],
+  [
+   "E · CONSULTER",
+   "E · CHECK"
+  ],
+  [
+   "E · OUVRIR",
+   "E · OPEN"
+  ],
+  [
+   "E · ÉTABLI",
+   "E · WORKBENCH"
+  ],
+  [
+   "BIP",
+   "BEEP"
+  ],
+  [
+   "· Réserve commune à tous les points de vue.",
+   "· Stock shared by every point of view."
+  ],
+  [
+   "Le fermoir est encore fermé.",
+   "The clasp is still closed."
+  ],
+  [
+   "Choisissez votre façon d’ouvrir. Le temps de lecture est en pause ; la manipulation se fait ensuite dans le monde, sans protection contre les attaques.",
+   "Choose how to open it. Reading time is paused; the handling then happens in the world, with no protection against attacks."
+  ],
+  [
+   "OUVRIR DOUCEMENT",
+   "OPEN GENTLY"
+  ],
+  [
+   "3,2 secondes · bruit faible",
+   "3.2 seconds · low noise"
+  ],
+  [
+   "Prendre le temps de déverrouiller le fermoir.",
+   "Take the time to unlock the clasp."
+  ],
+  [
+   "FORCER LE FERMOIR",
+   "FORCE THE CLASP"
+  ],
+  [
+   "1,05 seconde · bruit élevé",
+   "1.05 seconds · loud noise"
+  ],
+  [
+   "Le claquement peut attirer une créature proche.",
+   "The clack may draw a nearby creature."
+  ],
+  [
+   "Le couvercle reste ouvert dans le niveau.",
+   "The lid stays open in the level."
+  ],
+  [
+   "Une prise partielle laisse le surplus. Aucun objet ne réapparaît en changeant de pièce ou de personnage.",
+   "A partial take leaves the surplus. No object reappears when you change room or character."
+  ],
+  [
+   "FERMOIR OUVERT",
+   "CLASP OPEN"
+  ],
+  [
+   "Épuisé",
+   "Exhausted"
+  ],
+  [
+   "Matériel pour adultes",
+   "Adult equipment"
+  ],
+  [
+   "Réservé aux Marines",
+   "Marines only"
+  ],
+  [
+   "État déjà à 100 %",
+   "Status already at 100%"
+  ],
+  [
+   "Capacité atteinte",
+   "Capacity reached"
+  ],
+  [
+   "Manger sur place · jusqu’à 25 points d’état",
+   "Eat on the spot · up to 25 status points"
+  ],
+  [
+   "Ce qui reste pourra être récupéré plus tard.",
+   "What's left can be collected later."
+  ],
+  [
+   "MANGER UNE PORTION",
+   "EAT A PORTION"
+  ],
+  [
+   "PRENDRE ",
+   "TAKE "
+  ],
+  [
+   "RETOUR AU TERRAIN",
+   "BACK TO THE GROUND"
+  ],
+  [
+   "RÉSERVES DE LA COLONIE",
+   "COLONY SUPPLIES"
+  ],
+  [
+   "Une pile peut alimenter votre lampe, ou devenir le cœur d’une diversion. Les composants sont consommés uniquement après la manœuvre complète.",
+   "A battery can power your lamp, or become the heart of a diversion. Components are only used up after the full task."
+  ],
+  [
+   "Se déplacer ou être blessé interrompt l’assemblage sans retirer les composants. Newt n’utilise pas ces outils.",
+   "Moving or being hurt interrupts the assembly without removing the components. Newt doesn't use these tools."
+  ],
+  [
+   "Non explosive. Pose au sol, délai de 3 secondes, puis 12 secondes de bips. Deux balises actives au maximum.",
+   "Non-explosive. Placed on the ground, 3-second delay, then 12 seconds of beeps. Two active beacons at most."
+  ],
+  [
+   "Ajoute jusqu’à 45 points de batterie. Le surplus au-delà de 100 % est perdu.",
+   "Adds up to 45 battery points. Anything above 100% is lost."
+  ],
+  [
+   "COMMENCER LA MANŒUVRE",
+   "START THE TASK"
+  ],
+  [
+   "ATELIER / MATÉRIEL EMPORTÉ",
+   "WORKSHOP / EQUIPMENT CARRIED"
+  ],
+  [
+   "SERVICE COLONIAL",
+   "COLONIAL SERVICE"
+  ],
+  [
+   "Silhouette du personnage en jeu",
+   "In-game silhouette of the character"
+  ],
+  [
+   "PERSONNAGE ORIGINAL",
+   "ORIGINAL CHARACTER"
+  ],
+  [
+   "La lecture est en pause. Ces échanges ne remplacent pas les scènes du roman et ne modifient pas les objectifs principaux.",
+   "Reading is paused. These exchanges don't replace the novel's scenes and don't change the main objectives."
+  ],
+  [
+   "CONSERVÉ DANS LE REGISTRE",
+   "KEPT IN THE REGISTER"
+  ],
+  [
+   "REPRENDRE SA ROUTE",
+   "GO ON YOUR WAY"
+  ],
+  [
+   "RENCONTRE LOCALE / ",
+   "LOCAL ENCOUNTER / "
+  ],
+  [
+   "PREMIERS INCIDENTS",
+   "FIRST INCIDENTS"
+  ],
+  [
+   "AVANT LA CRISE",
+   "BEFORE THE CRISIS"
+  ],
+  [
+   "Dernier échange :",
+   "Last exchange:"
+  ],
+  [
+   "Ceci est une relecture, pas un appel à distance. La présence actuelle de cette personne n’est pas confirmée par ce registre.",
+   "This is a rereading, not a remote call. This register doesn't confirm the person's current presence."
+  ],
+  [
+   "premiers incidents",
+   "first incidents"
+  ],
+  [
+   "avant la crise",
+   "before the crisis"
+  ],
+  [
+   "Aucun sujet détaillé conservé. Il fallait le demander lors de la rencontre.",
+   "No detailed topic kept. You had to ask during the encounter."
+  ],
+  [
+   "Des noms, des métiers et des phrases entendues avant la rupture. Seules les personnes réellement rencontrées sont consignées ici.",
+   "Names, jobs and phrases heard before the breakdown. Only people you actually met are logged here."
+  ],
+  [
+   "PERSONNES RENCONTRÉES",
+   "PEOPLE MET"
+  ],
+  [
+   "SUJETS CONSERVÉS",
+   "TOPICS KEPT"
+  ],
+  [
+   "Dernier échange ·",
+   "Last exchange ·"
+  ],
+  [
+   "Parlez aux personnes de service dans les blocs habités. E ou P lance l’échange quand vous êtes à proximité.",
+   "Talk to the staff in the inhabited blocks. E or P starts the exchange when you're close."
+  ],
+  [
+   "12 résidents et leurs textes ont été créés pour ce DLC. Ils ne sont pas présentés comme des personnages authentifiés du roman.",
+   "12 residents and their texts were created for this DLC. They aren't presented as authenticated characters from the novel."
+  ],
+  [
+   "La crise a interrompu les routines. Les dernières positions ne prouvent ni une présence actuelle, ni un décès, ni une évacuation.",
+   "The crisis interrupted the routines. Last positions prove neither current presence, nor death, nor evacuation."
+  ],
+  [
+   "TOUS LES CONTACTS",
+   "ALL CONTACTS"
+  ],
+  [
+   "PARLER À ",
+   "TALK TO "
+  ],
+  [
+   "RETOUR AU PARCOURS",
+   "BACK TO THE ROUTE"
+  ],
+  [
+   "Ceux qui habitaient ici",
+   "Those who lived here"
+  ],
+  [
+   "REGISTRE LOCAL / PAS DE SUIVI EN TEMPS RÉEL",
+   "LOCAL REGISTER / NO REAL-TIME TRACKING"
+  ],
+  [
+   "MÉCANISME DÉTRUIT",
+   "MECHANISM DESTROYED"
+  ],
+  [
+   "FERMÉ · ",
+   "CLOSED · "
+  ],
+  [
+   "OUVERT · ",
+   "OPEN · "
+  ],
+  [
+   "LIBÉRER",
+   "RELEASE"
+  ],
+  [
+   "E / ENTRÉE",
+   "E / ENTER"
+  ],
+  [
+   "ALARME",
+   "ALARM"
+  ],
+  [
+   "DÉLAI ",
+   "DELAY "
+  ],
+  [
+   "HORS SERVICE",
+   "OUT OF ORDER"
+  ],
+  [
+   "E / ENTRÉE · ",
+   "E / ENTER · "
+  ],
+  [
+   "FRAPPE IMMINENTE",
+   "BLOW IMMINENT"
+  ],
+  [
+   "VOLET MÉCANIQUE · COMMANDE DES DEUX CÔTÉS",
+   "MECHANICAL SHUTTER · CONTROL ON BOTH SIDES"
+  ],
+  [
+   "Newt peut atteindre la poignée basse pour libérer le passage. Elle ne peut pas armer le volet.",
+   "Newt can reach the low handle to release the passage. She can't set the shutter."
+  ],
+  [
+   "La descente bloque la voie occupée, les tirs et la vision. Une allée libre permet le contournement. Les adultes peuvent briser le volet ; les petits parasites se glissent dessous.",
+   "Lowering it blocks the occupied lane, fire and sight. A clear aisle lets you go round. Adults can break the shutter; the little parasites slip under it."
+  ],
+  [
+   "FERMER · 2,6 s",
+   "CLOSE · 2.6 s"
+  ],
+  [
+   "TIRER LA POIGNÉE BASSE · 1,1 s",
+   "PULL THE LOW HANDLE · 1.1 s"
+  ],
+  [
+   "LIBÉRER · 1,6 s",
+   "RELEASE · 1.6 s"
+  ],
+  [
+   "AVERTISSEUR LOCAL · CIRCUIT",
+   "LOCAL ALARM · CIRCUIT"
+  ],
+  [
+   "cycles restants",
+   "cycles left"
+  ],
+  [
+   "Après 1,2 seconde de manipulation : quatre secondes pour s’éloigner, puis dix secondes de signal. Un adversaire qui voit une personne la garde pour cible.",
+   "After 1.2 seconds of handling: four seconds to get away, then ten seconds of signal. An enemy that sees a person keeps them as its target."
+  ],
+  [
+   "ARMEMENT · ",
+   "ARMING · "
+  ],
+  [
+   "RÉARMEMENT · ",
+   "RESETTING · "
+  ],
+  [
+   "EN VEILLE",
+   "STANDBY"
+  ],
+  [
+   "PROGRAMMER LE SIGNAL · 1,2 s",
+   "SET THE SIGNAL · 1.2 s"
+  ],
+  [
+   "Les commandes se manœuvrent sur place. Ce dossier ne ferme aucune voie à distance et ne suspend pas les attaques pendant le travail.",
+   "The controls are operated on the spot. This file closes no route remotely and doesn't pause attacks during the work."
+  ],
+  [
+   "Gagner du temps, pas rendre une pièce sûre.",
+   "Buy time, not make a room safe."
+  ],
+  [
+   "Un volet garde ses dégâts après réouverture. L’avertisseur exige du courant, possède deux cycles pour toute la reconstitution et peut être détruit. Il attire uniquement les créatures déjà présentes dans la pièce.",
+   "A shutter keeps its damage after reopening. The alarm needs power, has two cycles for the whole reconstruction and can be destroyed. It only draws creatures already in the room."
+  ],
+  [
+   "Aucun volet ou avertisseur utilisable dans cette pièce.",
+   "No usable shutter or alarm in this room."
+  ],
+  [
+   "Tenir les passages",
+   "Hold the passages"
+  ],
+  [
+   "VERROUILLÉE ",
+   "LOCKED "
+  ],
+  [
+   "GRILLE ARRACHÉE",
+   "GRATE TORN OFF"
+  ],
+  [
+   "RETOUR D’AIR",
+   "AIR RETURN"
+  ],
+  [
+   "4 · EXAMINER",
+   "4 · EXAMINE"
+  ],
+  [
+   "COUPS DANS LA GAINE",
+   "BLOWS IN THE DUCT"
+  ],
+  [
+   "SORTIE EN MOUVEMENT",
+   "EXIT MOVING"
+  ],
+  [
+   "DANS LA GAINE",
+   "IN THE DUCT"
+  ],
+  [
+   "GAINE TECHNIQUE · PAS UN PASSAGE JOUEUR",
+   "TECHNICAL DUCT · NOT A PLAYER PASSAGE"
+  ],
+  [
+   "La conduite rejoint",
+   "The pipe joins"
+  ],
+  [
+   ". Le verrou est local. Une créature déjà engagée peut forcer sa sortie.",
+   ". The lock is local. A creature already committed can force its way out."
+  ],
+  [
+   "VERROUILLÉE",
+   "LOCKED"
+  ],
+  [
+   "OUVERTE",
+   "OPEN"
+  ],
+  [
+   "ÉCOUTER · 1,7 s",
+   "LISTEN · 1.7 s"
+  ],
+  [
+   "VERROUILLER · 2 s",
+   "LOCK · 2 s"
+  ],
+  [
+   "LIBÉRER · 1,2 s",
+   "RELEASE · 1.2 s"
+  ],
+  [
+   "Relevé il y a",
+   "Reading taken"
+  ],
+  [
+   "s de simulation. Non actualisé à distance.",
+   "s of simulation ago. Not updated remotely."
+  ],
+  [
+   "Dans le souffle des gaines",
+   "In the breath of the ducts"
+  ],
+  [
+   "Verrouillez ou écoutez uniquement la grille à portée. Le menu se lit en pause ; la manœuvre se déroule ensuite dans le monde, sans protection contre les attaques.",
+   "Only lock or listen at the grate in reach. The menu is read while paused; the task then happens in the world, with no protection against attacks."
+  ],
+  [
+   "Un bruit n’est pas une position exacte.",
+   "A noise isn't an exact position."
+  ],
+  [
+   "Le détecteur marine situe un écho à la bouche proche, pas la créature dans toute la colonie. Une grille ne protège pas contre une arrivée par une porte ou un autre itinéraire.",
+   "The marine tracker places an echo at the nearby vent, not the creature anywhere in the colony. A grate gives no protection against an arrival through a door or another route."
+  ],
+  [
+   "Vos douze derniers relevés",
+   "Your last twelve readings"
+  ],
+  [
+   "Aucune grille technique dans cette pièce. Les conduits de Newt sont un réseau distinct.",
+   "No technical grate in this room. Newt's ducts are a separate network."
+  ],
+  [
+   "Aucune écoute effectuée. Les observations s’obtiennent sur place.",
+   "No listening done. Observations are made on the spot."
+  ],
+  [
+   "TROUSSE ·",
+   "KIT ·"
+  ],
+  [
+   "5 · CABINE",
+   "5 · CAB"
+  ],
+  [
+   "PASSER VERS ",
+   "GO TOWARDS "
+  ],
+  [
+   "Tracteur · Poste de conduite",
+   "Tractor · Driving station"
+  ],
+  [
+   "Le tracteur des prospecteurs",
+   "The prospectors' tractor"
+  ],
+  [
+   "PROSPECTION / TRACTEUR 01",
+   "PROSPECTING / TRACTOR 01"
+  ],
+  [
+   "CHÂSSIS",
+   "CHASSIS"
+  ],
+  [
+   "BATTERIE",
+   "BATTERY"
+  ],
+  [
+   "Le garage, l’épave et les autres accès se visitent à pied. Pas d’écrasement d’ennemis, de siège compagnon ou de commande à distance. La 2D latérale réserve une bande de marche devant le tracteur garé.",
+   "The garage, the wreck and the other accesses are visited on foot. No crushing enemies, no companion seat and no remote control. Side-on 2D keeps a walking strip in front of the parked tractor."
+  ],
+  [
+   "MAINTENANCE / RÉSERVES FINIES",
+   "MAINTENANCE / FINITE SUPPLIES"
+  ],
+  [
+   "trousse ·",
+   "kit ·"
+  ],
+  [
+   "accumulateur. Garez le véhicule près de cette borne puis approchez-la à pied.",
+   "accumulator. Park the vehicle near this post, then approach it on foot."
+  ],
+  [
+   "Aucune borne de prospection dans cette pièce.",
+   "No prospecting post in this room."
+  ],
+  [
+   "Lecture en pause. Montée, descente et entretien reprennent dans le monde, sans invulnérabilité. Une batterie vide n’interdit pas de descendre.",
+   "Reading paused. Getting in, getting out and maintenance resume in the world, with no invulnerability. An empty battery doesn't stop you getting out."
+  ],
+  [
+   "CABINE",
+   "CAB"
+  ],
+  [
+   "GARÉ",
+   "PARKED"
+  ],
+  [
+   "Q/D : mouvement horizontal · Z/S : braquer en profondeur · ESPACE ou C : frein · F : avertisseur · L : phares.",
+   "Q/D: horizontal movement · Z/S: steer in depth · SPACE or C: brake · F: horn · L: headlights."
+  ],
+  [
+   "Le véhicule est accessible après sa préparation au chapitre Les coordonnées. La route reste entièrement praticable à pied.",
+   "The vehicle is available after it's prepared in the chapter The coordinates. The route can still be walked entirely."
+  ],
+  [
+   "DESCENDRE À L’ARRÊT",
+   "GET OUT WHEN STOPPED"
+  ],
+  [
+   "DEMI-TOUR DE MANŒUVRE · 1,2 s",
+   "TURNAROUND MANOEUVRE · 1.2 s"
+  ],
+  [
+   "ÉTEINDRE LES PHARES",
+   "HEADLIGHTS OFF"
+  ],
+  [
+   "ALLUMER LES PHARES",
+   "HEADLIGHTS ON"
+  ],
+  [
+   "AVERTISSEUR LOCAL",
+   "LOCAL HORN"
+  ],
+  [
+   "MONTER EN CABINE · 1,5 s",
+   "GET INTO THE CAB · 1.5 s"
+  ],
+  [
+   "RÉPARER · +55 MAX. · 3,2 s",
+   "REPAIR · +55 MAX. · 3.2 s"
+  ],
+  [
+   "RECHARGER · +65 MAX. · 2,8 s",
+   "RECHARGE · +65 MAX. · 2.8 s"
+  ],
+  [
+   "VÉHICULE / TOUCHE 5",
+   "VEHICLE / KEY 5"
+  ],
+  [
+   "TRACTEUR 01 ·",
+   "TRACTOR 01 ·"
+  ],
+  [
+   "km/h simulés",
+   "simulated km/h"
+  ],
+  [
+   "PISTE DE PROSPECTION",
+   "PROSPECTING TRACK"
+  ],
+  [
+   "HORS SERVICE · E POUR DESCENDRE",
+   "OUT OF ORDER · E TO GET OUT"
+  ],
+  [
+   "ARRÊTEZ-VOUS · E POUR LE PASSAGE",
+   "STOP · E FOR THE PASSAGE"
+  ],
+  [
+   "ESPACE FREIN · E CABINE · F AVERTISSEUR",
+   "SPACE BRAKE · E CAB · F HORN"
+  ],
+  [
+   "PHARES ALLUMÉS",
+   "HEADLIGHTS ON"
+  ],
+  [
+   "PHARES ÉTEINTS",
+   "HEADLIGHTS OFF"
+  ],
+  [
+   "MARCHE ARRIÈRE",
+   "REVERSE"
+  ],
+  [
+   "MARCHE AVANT",
+   "FORWARD"
+  ],
+  [
+   "FREIN",
+   "BRAKE"
+  ],
+  [
+   "← PISTE",
+   "← TRACK"
+  ],
+  [
+   "PISTE →",
+   "TRACK →"
+  ],
+  [
+   "OUVERTURE DE COQUE",
+   "HULL OPENING"
+  ],
+  [
+   "CORDE / N",
+   "ROPE / N"
+  ],
+  [
+   "PALIER LOCAL · ",
+   "LOCAL LANDING · "
+  ],
+  [
+   " m simulés",
+   " simulated m"
+  ],
+  [
+   "CONDUIT FIXÉ À LA PAROI",
+   "DUCT FIXED TO THE WALL"
+  ],
+  [
+   "PASSERELLE AVEC GARDE-CORPS",
+   "WALKWAY WITH RAILING"
+  ],
+  [
+   "SEUIL ARCHITECTURAL",
+   "ARCHITECTURAL THRESHOLD"
+  ],
+  [
+   "DOTATION / 6",
+   "ISSUE / 6"
+  ],
+  [
+   "UNITÉ OBSTÉTRICALE",
+   "OBSTETRIC UNIT"
+  ],
+  [
+   "POSTE DU PILOTE",
+   "PILOT STATION"
+  ],
+  [
+   "Armement et dotation",
+   "Weapons and issue"
+  ],
+  [
+   "Modèles inspirés d’",
+   "Models inspired by"
+  ],
+  [
+   ". Le râtelier et l’attribution des réserves sont des ajouts de jeu, pas l’inventaire intégral attesté du roman.",
+   ". The rack and the allocation of supplies are game additions, not the novel's full attested inventory."
+  ],
+  [
+   "Fusil à impulsion",
+   "Pulse rifle"
+  ],
+  [
+   "Impacts arrêtés au premier obstacle. Chargeur de 30 : équilibre du prototype.",
+   "Impacts stopped at the first obstacle. 30-round magazine: prototype balance."
+  ],
+  [
+   ">ÉQUIPER LE M41A",
+   ">EQUIP THE M41A"
+  ],
+  [
+   "Unité incendiaire",
+   "Incendiary unit"
+  ],
+  [
+   "Jet directionnel borné par les obstacles, réserve finie. F pour utiliser.",
+   "Directional jet limited by obstacles, finite supply. F to use."
+  ],
+  [
+   ">ÉQUIPER LE M240",
+   ">EQUIP THE M240"
+  ],
+  [
+   "3 pour cette dotation. Attention à vous-même et au compagnon. 3 pour tirer en jeu ; explosion sans traverser les parois.",
+   "3 for this issue. Watch yourself and your companion. 3 to fire in game; explosion doesn't go through walls."
+  ],
+  [
+   ">TIRER DANS LA DIRECTION VISÉE",
+   ">FIRE IN THE AIMED DIRECTION"
+  ],
+  [
+   "Râtelier physique · Armurerie de la garnison",
+   "Physical rack · Garrison armoury"
+  ],
+  [
+   ">PRÉLEVER LA DOTATION FACULTATIVE",
+   ">TAKE THE OPTIONAL ISSUE"
+  ],
+  [
+   " cartouches / ",
+   " rounds / "
+  ],
+  [
+   " en réserve",
+   " in reserve"
+  ],
+  [
+   "Non attribué à ce personnage",
+   "Not allocated to this character"
+  ],
+  [
+   " unités de carburant restantes",
+   " fuel units left"
+  ],
+  [
+   "À récupérer au râtelier",
+   "To collect from the rack"
+  ],
+  [
+   "Anne et Newt ne reçoivent pas ces armes.",
+   "Anne and Newt don't receive these weapons."
+  ],
+  [
+   "Dotation déjà prélevée pour ce Marine. Aucun réapprovisionnement.",
+   "Issue already taken for this Marine. No resupply."
+  ],
+  [
+   "Râtelier à portée. Le prélèvement dure deux secondes dans le monde.",
+   "Rack in reach. Taking it lasts two seconds in the world."
+  ],
+  [
+   "Rejoignez le poste à pied. Consulter ce dossier ne donne aucun matériel.",
+   "Go to the station on foot. Reading this file gives no equipment."
+  ],
+  [
+   "RÉFÉRENCES / ÉCARTS",
+   "REFERENCES / GAPS"
+  ],
+  [
+   "6 / DOTATIONS INDIVIDUELLES",
+   "6 / INDIVIDUAL ISSUE"
+  ],
+  [
+   "Références et écarts de fidélité",
+   "References and fidelity gaps"
+  ],
+  [
+   "Aucun pourcentage « 1:1 » n’est attribué. Un lieu relié dans le moteur ne prouve pas que son plan reproduit le roman.",
+   "No “1:1” percentage is given. A place linked in the engine doesn't prove its layout reproduces the novel."
+  ],
+  [
+   "RECHERCHER DANS CETTE CATÉGORIE<input id=\"fidelity-search\" type=\"search\" value=\"",
+   "SEARCH IN THIS CATEGORY<input id=\"fidelity-search\" type=\"search\" value=\""
+  ],
+  [
+   "\" placeholder=\"Manquant, épave, original…\">",
+   "\" placeholder=\"Missing, wreck, original…\">"
+  ],
+  [
+   "entrée(s) affichée(s). Les manques restent visibles ; une fiche ne vaut pas une implémentation.",
+   "entry(ies) shown. Gaps stay visible; a record isn't an implementation."
+  ],
+  [
+   "Sans preuve primaire suffisante pour certifier ce détail.",
+   "No primary evidence sufficient to certify this detail."
+  ],
+  [
+   "LIEUX",
+   "PLACES"
+  ],
+  [
+   "PERSONNAGES",
+   "CHARACTERS"
+  ],
+  [
+   "ÉQUIPEMENTS",
+   "EQUIPMENT"
+  ],
+  [
+   "\" width=\"156\" height=\"155\" aria-label=\"Silhouette de",
+   "\" width=\"156\" height=\"155\" aria-label=\"Silhouette of"
+  ],
+  [
+   "Connexions :",
+   "Connections:"
+  ],
+  [
+   "7 / REGISTRE DE PRODUCTION · ROMAN ≠ FILM ≠ AJOUT DE JEU",
+   "7 / PRODUCTION REGISTER · NOVEL ≠ FILM ≠ GAME ADDITION"
+  ],
+  [
+   "sont décrits dans l’extrait autorisé. Dimensions, implantation et état de cette scène restent interprétés.",
+   "are described in the authorised excerpt. Dimensions, layout and state of this scene remain interpreted."
+  ],
+  [
+   "Les moniteurs clairs et la cloche transparente",
+   "The bright monitors and the transparent bell"
+  ],
+  [
+   "La forme vitrée en demi-sphère",
+   "The half-sphere glass shape"
+  ],
+  [
+   "RÉFÉRENCES",
+   "REFERENCES"
+  ],
+  [
+   "OBSERVATION / RÉFÉRENCE ET INTERPRÉTATION",
+   "OBSERVATION / REFERENCE AND INTERPRETATION"
+  ],
+  [
+   "Dialogue original, pas une citation du roman. Lecture en pause ; aucune récompense ou survie supplémentaire attribuée.",
+   "Original dialogue, not a quote from the novel. Reading paused; no reward or extra survival given."
+  ],
+  [
+   "FICHE / SOURCES",
+   "RECORD / SOURCES"
+  ],
+  [
+   "HADLEY’S HOPE / RENCONTRE",
+   "HADLEY’S HOPE / ENCOUNTER"
+  ],
+  [
+   "M41A — fusil à impulsion",
+   "M41A — pulse rifle"
+  ],
+  [
+   "M240 — lance-flammes",
+   "M240 — flamethrower"
+  ],
+  [
+   "La colonie vit",
+   "The colony lives on"
+  ],
+  [
+   "Copie locale non écrite. La copie précédente reste disponible ; exportez depuis Pause.",
+   "Local copy not written. The previous copy is still available; export from Pause."
+  ],
+  [
+   "Sauvegarde locale indisponible. Utilisez Exporter dans Pause.",
+   "Local save unavailable. Use Export in Pause."
+  ],
+  [
+   "· Chapitre",
+   "· Chapter"
+  ],
+  [
+   "Copie de secours retrouvée",
+   "Backup copy found"
+  ],
+  [
+   "Sauvegarde indépendante",
+   "Independent save"
+  ],
+  [
+   "La sauvegarde ne peut pas être lue. Elle est conservée, sans écrasement automatique.",
+   "The save can't be read. It is kept, with no automatic overwrite."
+  ],
+  [
+   "Stockage local indisponible : exportez votre progression depuis la pause.",
+   "Local storage unavailable: export your progress from the pause menu."
+  ],
+  [
+   "Progression propre à cette reconstitution. Aucun effet sur la Frontière.",
+   "Progress specific to this reconstruction. No effect on the Frontier."
+  ],
+  [
+   "Impossible de reprendre : ",
+   "Unable to resume: "
+  ],
+  [
+   "CHAPITRE",
+   "CHAPTER"
+  ],
+  [
+   "· LIAISON LOCALE",
+   "· LOCAL LINK"
+  ],
+  [
+   "PREMIER REPÈRE",
+   "FIRST MARKER"
+  ],
+  [
+   "Q D / FLÈCHES · E UTILISER · TAB PLAN",
+   "Q D / ARROWS · E USE · TAB MAP"
+  ],
+  [
+   "M41A · soins · fusées de détresse",
+   "M41A · care · distress flares"
+  ],
+  [
+   "Sans armes. Les conduits et la discrétion sont vos meilleurs abris.",
+   "Unarmed. The ducts and stealth are your best shelters."
+  ],
+  [
+   "Sans armes. Des soins et des fusées de détresse pour ouvrir une voie de repli.",
+   "Unarmed. Care and distress flares to open a fallback route."
+  ],
+  [
+   "REPRENDRE LE PARCOURS",
+   "RESUME THE ROUTE"
+  ],
+  [
+   "PRENDRE LE CONTRÔLE",
+   "TAKE CONTROL"
+  ],
+  [
+   "ARCHIVES MIRE / ",
+   "MIRE ARCHIVES / "
+  ],
+  [
+   "Un autre point de vue",
+   "Another point of view"
+  ],
+  [
+   "TERMINÉ",
+   "FINISHED"
+  ],
+  [
+   "La reconstitution passe à",
+   "The reconstruction moves to"
+  ],
+  [
+   ", dans",
+   ", in"
+  ],
+  [
+   "· Les objets récupérés et les changements des lieux sont conservés. Le saut de point de vue n’est pas un déplacement instantané du personnage précédent.",
+   "· Collected objects and changes to places are kept. Switching point of view doesn't instantly move the previous character."
+  ],
+  [
+   "CONTINUER · ",
+   "CONTINUE · "
+  ],
+  [
+   "HADLEY’S HOPE / CHANGEMENT DE POINT DE VUE",
+   "HADLEY’S HOPE / CHANGE OF POINT OF VIEW"
+  ],
+  [
+   "Le signal s’interrompt",
+   "The signal cuts out"
+  ],
+  [
+   "Reprenez au début de ce chapitre avec l’état conservé au point de contrôle.",
+   "Resume at the start of this chapter with the state kept at the checkpoint."
+  ],
+  [
+   "La campagne principale de Tantalus Frontier n’est pas affectée.",
+   "The main Tantalus Frontier campaign is not affected."
+  ],
+  [
+   "La colonie garde ses portes fermées.",
+   "The colony keeps its doors closed."
+  ],
+  [
+   "REPRENDRE AU POINT DE CONTRÔLE",
+   "RESUME AT THE CHECKPOINT"
+  ],
+  [
+   "MENU PRINCIPAL",
+   "MAIN MENU"
+  ],
+  [
+   "LIAISON PERDUE",
+   "LINK LOST"
+  ],
+  [
+   "Les dernières lumières",
+   "The last lights"
+  ],
+  [
+   "La navette s’est éloignée. Dans Hadley’s Hope, quelqu’un compte encore les bruits derrière les grilles.",
+   "The shuttle has gone. In Hadley’s Hope, someone is still counting the noises behind the grates."
+  ],
+  [
+   "Brackett, Paris, Mori et Luisa ont quitté la colonie. Newt reste dans sa cache. Le récit s’arrête avant l’arrivée de l’équipe du Sulaco.",
+   "Brackett, Paris, Mori and Luisa have left the colony. Newt stays in her hiding place. The story stops before the Sulaco team arrives."
+  ],
+  [
+   "CHAPITRES PARCOURUS",
+   "CHAPTERS COMPLETED"
+  ],
+  [
+   "NOTES RETROUVÉES",
+   "NOTES FOUND"
+  ],
+  [
+   "LIEUX VISITÉS",
+   "PLACES VISITED"
+  ],
+  [
+   "ESCORTES MENÉES À TERME",
+   "ESCORTS COMPLETED"
+  ],
+  [
+   "CRÉATURES ABATTUES",
+   "CREATURES KILLED"
+  ],
+  [
+   "MINUTES DE SIMULATION",
+   "SIMULATION MINUTES"
+  ],
+  [
+   "Fin de la version jouable 0.9. Scènes et dialogues originaux : cette reconstitution ne remplace pas le roman de Christopher Golden.",
+   "End of playable version 0.9. Original scenes and dialogue: this reconstruction doesn't replace Christopher Golden's novel."
+  ],
+  [
+   "EXPORTER LA PROGRESSION",
+   "EXPORT PROGRESS"
+  ],
+  [
+   "REVENIR AU MENU",
+   "BACK TO THE MENU"
+  ],
+  [
+   "FIN DE LA RECONSTITUTION",
+   "END OF THE RECONSTRUCTION"
+  ],
+  [
+   "Reprendre son souffle",
+   "Catch your breath"
+  ],
+  [
+   "PRÉSENTATION",
+   "PRESENTATION"
+  ],
+  [
+   "Les pièces et les objectifs restent identiques. Le mode latéral concentre le déplacement sur un plan.",
+   "The rooms and objectives stay the same. Side-on mode keeps movement on one plane."
+  ],
+  [
+   "AMBIANCE SONORE ORIGINALE",
+   "ORIGINAL SOUND AMBIENCE"
+  ],
+  [
+   "> ATTÉNUER LES ANIMATIONS",
+   "> REDUCE ANIMATIONS"
+  ],
+  [
+   "> CONTRASTE RENFORCÉ",
+   "> HIGHER CONTRAST"
+  ],
+  [
+   "TAILLE DE LECTURE",
+   "READING SIZE"
+  ],
+  [
+   "Marcher / profondeur",
+   "Walk / depth"
+  ],
+  [
+   "Q D / Z S · FLÈCHES",
+   "Q D / Z S · ARROWS"
+  ],
+  [
+   "Interagir / tirer",
+   "Interact / fire"
+  ],
+  [
+   "Se baisser / courir",
+   "Crouch / run"
+  ],
+  [
+   "C / MAJ",
+   "C / SHIFT"
+  ],
+  [
+   "Soins / fusée",
+   "Heal / flare"
+  ],
+  [
+   "Visée fixe / détours",
+   "Fixed aim / detours"
+  ],
+  [
+   "ESPACE + DIRECTIONS / U",
+   "SPACE + DIRECTIONS / U"
+  ],
+  [
+   "Recharger / souder",
+   "Reload / weld"
+  ],
+  [
+   "Plan / carnet / équipement",
+   "Map / logbook / gear"
+  ],
+  [
+   "Lampe / détecteur / cachette",
+   "Lamp / tracker / hiding place"
+  ],
+  [
+   "Écouter / dossier des seuils",
+   "Listen / thresholds file"
+  ],
+  [
+   "Habitants / parler / balise sonore",
+   "Residents / talk / noise beacon"
+  ],
+  [
+   "Gaines techniques / dispositifs locaux",
+   "Technical ducts / local devices"
+  ],
+  [
+   "4 / ENTRÉE",
+   "4 / ENTER"
+  ],
+  [
+   "Armement / grenade / références",
+   "Weapons / grenade / references"
+  ],
+  [
+   "Escorte / repère de repli",
+   "Escort / fallback marker"
+  ],
+  [
+   "La simulation est en pause. Sauvegarde indépendante ; les données du Tantalus ne sont pas modifiées.",
+   "The simulation is paused. Independent save; the Tantalus data isn't changed."
+  ],
+  [
+   "Stockage local indisponible : utilisez EXPORTER.",
+   "Local storage unavailable: use EXPORT."
+  ],
+  [
+   "Copie locale vérifiée · récupération automatique sur la copie antérieure.",
+   "Local copy verified · automatic recovery from the previous copy."
+  ],
+  [
+   "L’ancienne sauvegarde est conservée ; les nouvelles copies sont séparées.",
+   "The old save is kept; new copies are separate."
+  ],
+  [
+   "EXPORTER",
+   "EXPORT"
+  ],
+  [
+   "IMPORTER",
+   "IMPORT"
+  ],
+  [
+   "Plan des 47 lieux et des passages de service",
+   "Map of the 47 places and service passages"
+  ],
+  [
+   "\" aria-label=\"Tracer un itinéraire vers",
+   "\" aria-label=\"Plot a route to"
+  ],
+  [
+   "· niveau",
+   "· level"
+  ],
+  [
+   "<svg viewBox=\"0 0 900 325\" class=\"local-plan\" role=\"img\" aria-label=\"Emprises réelles et points d’interaction de",
+   "<svg viewBox=\"0 0 900 325\" class=\"local-plan\" role=\"img\" aria-label=\"Real footprints and interaction points of"
+  ],
+  [
+   "FOND / PAROI DE SERVICE",
+   "BACK / SERVICE WALL"
+  ],
+  [
+   "AVANT / BANDE DE CIRCULATION",
+   "FRONT / WALKING STRIP"
+  ],
+  [
+   "Obstacle :",
+   "Obstacle:"
+  ],
+  [
+   "Verrouillé",
+   "Locked"
+  ],
+  [
+   "Soudé",
+   "Welded"
+  ],
+  [
+   "fermé",
+   "closed"
+  ],
+  [
+   "· dans cette pièce",
+   "· in this room"
+  ],
+  [
+   "Balise sonore locale",
+   "Local noise beacon"
+  ],
+  [
+   "CF ·",
+   "SH ·"
+  ],
+  [
+   "détruit",
+   "destroyed"
+  ],
+  [
+   "verrouillée",
+   "locked"
+  ],
+  [
+   "arrachée",
+   "torn off"
+  ],
+  [
+   "01 · Tracteur stationné · 5 pour la cabine à proximité",
+   "01 · Parked tractor · 5 for the cab when nearby"
+  ],
+  [
+   "G GAINE TECHNIQUE · ◆ OBJECTIF · ◇ DÉTOUR · H CACHETTE · N NOTE · CF VOLET · ! AVERTISSEUR · C RÉSERVE · A ÉTABLI · ● HABITANT LOCAL. Les emprises correspondent aux collisions, pas à des limites inventées pour le plan.",
+   "G TECHNICAL DUCT · ◆ OBJECTIVE · ◇ DETOUR · H HIDING PLACE · N NOTE · SH SHUTTER · ! ALARM · C SUPPLIES · A WORKBENCH · ● LOCAL RESIDENT. The footprints match the collisions, not limits invented for the map."
+  ],
+  [
+   "Les voies de Hadley’s Hope",
+   "The ways of Hadley’s Hope"
+  ],
+  [
+   "Type de plan",
+   "Map type"
+  ],
+  [
+   "\">PIÈCE ACTUELLE",
+   "\">CURRENT ROOM"
+  ],
+  [
+   "◆ VOUS / OBJECTIF",
+   "◆ YOU / OBJECTIVE"
+  ],
+  [
+   "┄ CONDUIT OU VERROU",
+   "┄ DUCT OR LOCK"
+  ],
+  [
+   "◇ ANNEXE",
+   "◇ ANNEX"
+  ],
+  [
+   "● REPÈRES DE REPLI",
+   "● FALLBACK MARKERS"
+  ],
+  [
+   "ITINÉRAIRE PHYSIQUE",
+   "PHYSICAL ROUTE"
+  ],
+  [
+   "OBJECTIF PRINCIPAL",
+   "MAIN OBJECTIVE"
+  ],
+  [
+   "Le plan ne déplace personne. Les portes soudées demandent une désoudure sur place. Une grille verrouillée exige le détour correspondant.",
+   "The map moves no one. Welded doors need unwelding on the spot. A locked grate needs the matching detour."
+  ],
+  [
+   "Aucun passage autorisé pour ce personnage.",
+   "No passage allowed for this character."
+  ],
+  [
+   "DÉTOUR SUIVI",
+   "DETOUR FOLLOWED"
+  ],
+  [
+   "TRACTEUR",
+   "TRACTOR"
+  ],
+  [
+   "TOPOLOGIE DE JEU / PAS UN PLAN OFFICIEL",
+   "GAME TOPOLOGY / NOT AN OFFICIAL MAP"
+  ],
+  [
+   "Les chemins de traverse",
+   "The side paths"
+  ],
+  [
+   "Les chemins de service restent à ouvrir sur place. Aucun détour n’est nécessaire pour terminer la campagne.",
+   "The service paths are opened on the spot. No detour is needed to finish the campaign."
+  ],
+  [
+   "Ces annexes, textes et interventions sont originaux au jeu. Elles ne changent pas le destin des personnages du récit.",
+   "These annexes, texts and interventions are original to the game. They don't change the fate of the story's characters."
+  ],
+  [
+   "PASSAGE OUVERT",
+   "PASSAGE OPEN"
+  ],
+  [
+   "CONDUIT RÉSERVÉ À NEWT",
+   "DUCT FOR NEWT ONLY"
+  ],
+  [
+   "INTERVENTION ADULTE",
+   "ADULT INTERVENTION"
+  ],
+  [
+   "À EXAMINER",
+   "TO EXAMINE"
+  ],
+  [
+   "PIÈCE À RETROUVER",
+   "PART TO FIND"
+  ],
+  [
+   "PRÊT À INSTALLER",
+   "READY TO INSTALL"
+  ],
+  [
+   "EMPORTÉ ·",
+   "TAKEN ·"
+  ],
+  [
+   "NE PLUS SUIVRE",
+   "STOP FOLLOWING"
+  ],
+  [
+   "SUIVRE CE DÉTOUR",
+   "FOLLOW THIS DETOUR"
+  ],
+  [
+   "Lieu exploré",
+   "Place explored"
+  ],
+  [
+   "Repère sur le plan colonial",
+   "Marker on the colonial map"
+  ],
+  [
+   "Newt seule",
+   "Newt alone"
+  ],
+  [
+   "EXPLORATION FACULTATIVE / ",
+   "OPTIONAL EXPLORATION / "
+  ],
+  [
+   " SUR 6",
+   " OF 6"
+  ],
+  [
+   "Les notes retrouvées",
+   "The notes found"
+  ],
+  [
+   "DOCUMENTS CONSERVÉS · Textes originaux du codex de cette adaptation ; aucun extrait du roman.",
+   "DOCUMENTS KEPT · Original codex texts from this adaptation; no excerpt from the novel."
+  ],
+  [
+   "Les documents se trouvent dans les lieux explorés. Approchez-vous de leurs repères et utilisez E.",
+   "The documents are in the places explored. Approach their markers and use E."
+  ],
+  [
+   "CARNET / HADLEY’S HOPE",
+   "LOGBOOK / HADLEY’S HOPE"
+  ],
+  [
+   "Une reconstitution, pas une édition du roman",
+   "A reconstruction, not an edition of the novel"
+  ],
+  [
+   "Campagne de fan inspirée d’",
+   "Fan campaign inspired by"
+  ],
+  [
+   ", de Christopher Golden. L’adaptation audio française porte le titre",
+   ", by Christopher Golden. The French audio adaptation is titled"
+  ],
+  [
+   "Cette version propose 16 chapitres, 47 lieux reliés, 49 objectifs principaux et six détours facultatifs dans un moteur autonome. Les plans, dialogues et textes du carnet sont des créations pour le jeu. Un extrait autorisé a été consulté, pas le roman intégral : la fidélité scène par scène n’est pas certifiée. Le registre 7 conserve les références et les manques.",
+   "This version offers 16 chapters, 47 linked places, 49 main objectives and six optional detours in a standalone engine. The maps, dialogue and logbook texts are creations for the game. An authorised excerpt was consulted, not the full novel: scene-by-scene fidelity isn't certified. Register 7 keeps the references and the gaps."
+  ],
+  [
+   "Les décors et personnages sont dessinés par code. Ce sont des visuels provisoires, pas les atlas finaux de Tantalus Frontier.",
+   "The sets and characters are drawn by code. They're provisional visuals, not Tantalus Frontier's final atlases."
+  ],
+  [
+   "Le parcours MIRE est isolé de la campagne Frontière 2204. Son lanceur ne remplace ni le moteur natif ni le catalogue existant. Aucun contenu officiel n’est distribué avec ce prototype.",
+   "The MIRE route is isolated from the Frontier 2204 campaign. Its launcher replaces neither the native engine nor the existing catalogue. No official content is distributed with this prototype."
+  ],
+  [
+   "Références : Titan Books, Audible France, entretien de Christopher Golden par AvPGalaxy. Détails secondaires recoupés sur AvP Central, à vérifier sur le texte intégral. Sources et limites détaillées dans le dossier fourni.",
+   "References: Titan Books, Audible France, Christopher Golden interview by AvPGalaxy. Secondary details cross-checked on AvP Central, to be checked against the full text. Sources and limits detailed in the supplied file."
+  ],
+  [
+   "FERMER",
+   "CLOSE"
+  ],
+  [
+   "VERSION JOUABLE 0.9 / NOTES DE PRODUCTION",
+   "PLAYABLE VERSION 0.9 / PRODUCTION NOTES"
+  ],
+  [
+   "Export impossible : ",
+   "Export failed: "
+  ],
+  [
+   "Le fichier dépasse 1 Mo.",
+   "The file is over 1 MB."
+  ],
+  [
+   "Charger cette progression ?",
+   "Load this progress?"
+  ],
+  [
+   "La progression actuelle de cette reconstitution sera remplacée. Le Tantalus et la campagne Frontière ne sont pas concernés.",
+   "The current progress of this reconstruction will be replaced. The Tantalus and the Frontier campaign are not affected."
+  ],
+  [
+   "ANNULER",
+   "CANCEL"
+  ],
+  [
+   "CHARGER",
+   "LOAD"
+  ],
+  [
+   "Sauvegarde refusée : ",
+   "Save refused: "
+  ],
+  [
+   "CONSIGNE DE SERVICE",
+   "SERVICE INSTRUCTION"
+  ],
+  [
+   "La manipulation du tableau suspend le temps. Revenez au terrain pour achever la manœuvre.",
+   "Handling the board stops time. Get back on the ground to finish the task."
+  ],
+  [
+   "RÉPARTITEUR / COLONIE",
+   "DISTRIBUTOR / COLONY"
+  ],
+  [
+   "COLLECTEUR / MAINTENANCE",
+   "MANIFOLD / MAINTENANCE"
+  ],
+  [
+   "UNITÉS DE CHARGE",
+   "CHARGE UNITS"
+  ],
+  [
+   "VOIES OUVERTES",
+   "OPEN LANES"
+  ],
+  [
+   "UNITÉ",
+   "UNIT"
+  ],
+  [
+   "VOIE",
+   "LANE"
+  ],
+  [
+   "OUVERT / ACTIF",
+   "OPEN / ACTIVE"
+  ],
+  [
+   "FERMÉ / COUPÉ",
+   "CLOSED / CUT"
+  ],
+  [
+   "La charge dépasse la réserve. Délestez un départ.",
+   "The load exceeds the reserve. Shed a feeder."
+  ],
+  [
+   "Réglez les trois commandes, puis validez.",
+   "Set the three controls, then confirm."
+  ],
+  [
+   "LAISSER LE TABLEAU",
+   "LEAVE THE BOARD"
+  ],
+  [
+   "RÉARMER LE CIRCUIT",
+   "RESET THE CIRCUIT"
+  ],
+  [
+   "APPLIQUER LE RÉGLAGE",
+   "APPLY THE SETTING"
+  ],
+  [
+   "Surcharge. Coupez les départs inutiles.",
+   "Overload. Cut the unneeded feeders."
+  ],
+  [
+   "Le réglage ne respecte pas la consigne. Vérifiez chaque commande.",
+   "The setting doesn't meet the instruction. Check each control."
+  ],
+  [
+   "RÉSEAU ÉLECTRIQUE",
+   "POWER NETWORK"
+  ],
+  [
+   "RÉSEAU DE PRESSION",
+   "PRESSURE NETWORK"
+  ],
+  [
+   "La réserve est dépassée. Délestez un départ.",
+   "The reserve is exceeded. Shed a feeder."
+  ],
+  [
+   "Réglage modifié. Validez lorsque les consignes sont respectées.",
+   "Setting changed. Confirm once the instructions are met."
+  ],
+  [
+   "Ce que vous emportez",
+   "What you carry"
+  ],
+  [
+   "ARMEMENT / 6",
+   "WEAPONS / 6"
+  ],
+  [
+   "RÉFÉRENCES / 7",
+   "REFERENCES / 7"
+  ],
+  [
+   "Piles, fils, boîtiers et balises sonores restent propres à chaque adulte. Les établis servent à les assembler. Chaque personnage conserve ses réserves entre ses chapitres. Les repères de repli apparaissent au sol et sur le plan.",
+   "Batteries, wires, casings and noise beacons belong to each adult. Workbenches are used to assemble them. Each character keeps their supplies between their chapters. Fallback markers appear on the ground and on the map."
+  ],
+  [
+   "Aucune arme",
+   "No weapon"
+  ],
+  [
+   "Lampe portative",
+   "Portable lamp"
+  ],
+  [
+   "Allumée",
+   "On"
+  ],
+  [
+   "Éteinte",
+   "Off"
+  ],
+  [
+   "En service",
+   "In service"
+  ],
+  [
+   "En veille",
+   "On standby"
+  ],
+  [
+   "Outil réservé aux adultes",
+   "Tool for adults only"
+  ],
+  [
+   "Utilisable près d’une porte · B",
+   "Usable near a door · B"
+  ],
+  [
+   "À retrouver dans le magasin",
+   "To be found in the store"
+  ],
+  [
+   " emportée(s) · K pour poser",
+   " carried · K to place"
+  ],
+  [
+   "État",
+   "Status"
+  ],
+  [
+   "ATTENDEZ ICI",
+   "WAIT HERE"
+  ],
+  [
+   "RASSURER",
+   "REASSURE"
+  ],
+  [
+   "SOIGNER",
+   "HEAL"
+  ],
+  [
+   "Attend votre signal",
+   "Waiting for your signal"
+  ],
+  [
+   "Vous suit",
+   "Following you"
+  ],
+  [
+   "TRACTEUR · 5",
+   "TRACTOR · 5"
+  ],
+  [
+   "GAINES TECHNIQUES · 4",
+   "TECHNICAL DUCTS · 4"
+  ],
+  [
+   "DISPOSITIFS LOCAUX · ENTRÉE",
+   "LOCAL DEVICES · ENTER"
+  ],
+  [
+   "ÉQUIPEMENT / TERRAIN",
+   "GEAR / GROUND"
+  ],
+  [
+   "DEVANT VOUS ·",
+   "AHEAD OF YOU ·"
+  ],
+  [
+   "L’écoute se déroule en temps réel. Un silence ne prouve pas que la pièce est vide.",
+   "Listening happens in real time. A silence doesn't prove the room is empty."
+  ],
+  [
+   "Cloison soudée",
+   "Welded partition"
+  ],
+  [
+   "Accès verrouillé",
+   "Access locked"
+  ],
+  [
+   "Conduit réservé à Newt",
+   "Duct for Newt only"
+  ],
+  [
+   "Accès praticable",
+   "Usable access"
+  ],
+  [
+   "Franchissement engagé. Le trajet reprend en fermant ce dossier.",
+   "Crossing under way. The journey resumes when you close this file."
+  ],
+  [
+   "Approchez une porte, un sas ou une grille pour écouter derrière le seuil.",
+   "Approach a door, an airlock or a grate to listen beyond the threshold."
+  ],
+  [
+   "· il y a",
+   "· ago"
+  ],
+  [
+   "Aucun relevé. Les observations apparaissent après une écoute sur le terrain.",
+   "No readings. Observations appear after listening on the ground."
+  ],
+  [
+   "ÉCOUTER AU SEUIL",
+   "LISTEN AT THE THRESHOLD"
+  ],
+  [
+   "ANNULER L’ENGAGEMENT",
+   "CANCEL THE CROSSING"
+  ],
+  [
+   "De l’autre côté",
+   "On the other side"
+  ],
+  [
+   "Dernières observations",
+   "Latest observations"
+  ],
+  [
+   "Le détecteur des Marines distingue les contacts locaux des échos au-delà d’un accès proche. Il ne cartographie pas toute la colonie.",
+   "The Marines' tracker tells local contacts apart from echoes beyond a nearby access. It doesn't map the whole colony."
+  ],
+  [
+   "SEUILS / RECONNAISSANCE",
+   "THRESHOLDS / RECONNAISSANCE"
+  ],
+  [
+   "ENGAGEMENT · une direction pour annuler",
+   "CROSSING · a direction to cancel"
+  ],
+  [
+   "SECOURS · ",
+   "RESCUE · "
+  ],
+  [
+   "FRANCHISSEMENT · ",
+   "CROSSING · "
+  ],
+  [
+   "ÉCOUTE AU SEUIL · RESTEZ IMMOBILE",
+   "LISTENING AT THE THRESHOLD · STAY STILL"
+  ],
+  [
+   "N · ANNULER L’ÉCOUTE",
+   "N · CANCEL LISTENING"
+  ],
+  [
+   " · RELEVÉ ANCIEN",
+   " · OLD READING"
+  ],
+  [
+   "Autre personnage requis",
+   "Another character needed"
+  ],
+  [
+   "RÉSEAU LOCAL · EN LIGNE",
+   "LOCAL NETWORK · ONLINE"
+  ],
+  [
+   "RÉSEAU LOCAL · SECOURS",
+   "LOCAL NETWORK · BACKUP"
+  ],
+  [
+   "LAMPE ",
+   "LAMP "
+  ],
+  [
+   "REPÉRÉ · IL VOUS CHERCHE",
+   "SPOTTED · IT'S LOOKING FOR YOU"
+  ],
+  [
+   "À COUVERT · E POUR SORTIR",
+   "IN COVER · E TO COME OUT"
+  ],
+  [
+   "PANIQUE",
+   "PANIC"
+  ],
+  [
+   "ATTEND",
+   "WAITING"
+  ],
+  [
+   "VOUS SUIT",
+   "FOLLOWING YOU"
+  ],
+  [
+   "GAINE TECHNIQUE",
+   "TECHNICAL DUCT"
+  ],
+  [
+   "ÉCHO AU-DELÀ DU SEUIL",
+   "ECHO BEYOND THE THRESHOLD"
+  ],
+  [
+   "Quitter la cachette",
+   "Leave the hiding place"
+  ],
+  [
+   " · NIVEAU ",
+   " · LEVEL "
+  ],
+  [
+   "VUE LATÉRALE",
+   "SIDE VIEW"
+  ],
+  [
+   "PROFONDEUR",
+   "DEPTH"
+  ],
+  [
+   "ÉTAT ",
+   "STATUS "
+  ],
+  [
+   "SOUFFLE ",
+   "BREATH "
+  ],
+  [
+   "Parcours accompli",
+   "Route complete"
+  ],
+  [
+   "Escorte · ",
+   "Escort · "
+  ],
+  [
+   "Dans cette pièce · approchez du repère lumineux",
+   "In this room · approach the glowing marker"
+  ],
+  [
+   "Passage suivant · ",
+   "Next passage · "
+  ],
+  [
+   "RECHARGEMENT",
+   "RELOADING"
+  ],
+  [
+   " · CARBURANT M240",
+   " · M240 FUEL"
+  ],
+  [
+   "RESTER INVISIBLE",
+   "STAY UNSEEN"
+  ],
+  [
+   "SURVIVRE",
+   "SURVIVE"
+  ],
+  [
+   "Conduits · pas d’armes",
+   "Ducts · no weapons"
+  ],
+  [
+   "${p.medkits} soin${p.medkits>1?'s':''} · ${p.flares} fusée${p.flares>1?'s':''}",
+   "${p.medkits} med kit${p.medkits>1?'s':''} · ${p.flares} flare${p.flares>1?'s':''}"
+  ],
+  [
+   "BRUIT ÉLEVÉ",
+   "LOUD NOISE"
+  ],
+  [
+   "PAS AUDIBLES",
+   "FOOTSTEPS AUDIBLE"
+  ],
+  [
+   "Maintenez votre position…",
+   "Hold your position…"
+  ],
+  [
+   "Commencer une nouvelle reconstitution ?",
+   "Start a new reconstruction?"
+  ],
+  [
+   "La sauvegarde locale de ce DLC sera remplacée. Votre campagne principale reste intacte.",
+   "This DLC's local save will be replaced. Your main campaign stays intact."
+  ],
+  [
+   "COMMENCER",
+   "START"
+  ],
+  [
+   "RÉFÉRENCES ET CONTENU MANQUANT",
+   "REFERENCES AND MISSING CONTENT"
+  ],
+  [
+   "RETOUR AU TANTALUS",
+   "BACK TO THE TANTALUS"
+  ],
+  [
+   "Gauche",
+   "Left"
+  ],
+  [
+   "Droite",
+   "Right"
+  ],
+  [
+   "Fermer",
+   "Close"
+  ],
+  [
+   "Survie",
+   "Survival"
+  ],
+  [
+   "Cauchemar",
+   "Nightmare"
+  ],
+  [
+   "Accueil",
+   "Arrivals"
+  ],
+  [
+   "Infirmerie",
+   "Infirmary"
+  ],
+  [
+   "Recherche",
+   "Research"
+  ],
+  [
+   "Mainmise",
+   "Takeover"
+  ],
+  [
+   "Logistique",
+   "Logistics"
+  ],
+  [
+   "Terraformage",
+   "Terraforming"
+  ],
+  [
+   "Buanderie",
+   "Laundry"
+  ],
+  [
+   "Chauffage",
+   "Heating"
+  ],
+  [
+   "Lance-grenades",
+   "Grenade launcher"
+  ],
+  [
+   "Lampe",
+   "Lamp"
+  ],
+  [
+   "Tracteur",
+   "Tractor"
+  ],
+  [
+   "Escalier",
+   "Stairs"
+  ],
+  [
+   "Monte-charge",
+   "Goods lift"
+  ],
+  [
+   "Poursuivre",
+   "Continue"
+  ],
+  [
+   "Tous",
+   "All"
+  ],
+  [
+   "Adultes",
+   "Adults"
+  ],
+  [
+   "SUIVEZ-MOI",
+   "FOLLOW ME"
+  ],
+  [
+   "\" fill=\"#9ba98b\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\">DÉPLACEMENT LATÉRAL",
+   "\" fill=\"#9ba98b\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"10\">SIDE MOVEMENT"
+  ],
+  [
+   "\" fill=\"#e4efbd\" font-family=\"monospace\" font-size=\"10\">VOUS",
+   "\" fill=\"#e4efbd\" font-family=\"monospace\" font-size=\"10\">YOU"
+  ],
+  [
+   "NIVEAU <select id=\"map-level\"",
+   "LEVEL <select id=\"map-level\""
+  ],
+  [
+   " / 12 repères conservés",
+   " / 12 markers kept"
+  ],
+  [
+   " / ENTRÉE",
+   " / ENTRANCE"
+  ]
+ ]
+}

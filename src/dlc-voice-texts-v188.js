@@ -85,6 +85,9 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
     enPatterns: [[/^Balise (\d+) · P$/, 'Beacon $1 · P'], [/^(\d+) lots · (\d+) soins · (\d+) cartouches$/, '$1 lots · $2 med · $3 rounds'], [/^(\d+) plaque\(s\)$/, '$1 plate(s)']]
   },
   'fleuve-de-la-douleur': {
+    // RM-5-b-3: in English the wrapper opens the English copy of the served game page (same code, same save).
+    frames: [{ selector: '#river-of-pain-game', language: 'en', src: '/dlc/expedition-english/fleuve-de-la-douleur/JOUER.html' },
+      { selector: 'a[href="/dlc/fleuve-de-la-douleur/visual-v1/JOUER.html"]', language: 'en', attribute: 'href', href: '/dlc/expedition-english/fleuve-de-la-douleur/JOUER.html' }],
     voice: [
       { from: 'VERSION JOUABLE 0.9', fr: 'ARCHIVES MIRE', en: 'MIRE ARCHIVES' },
       // The return label sits in a flex control, where a plain trailing space collapses (« REVENIR ÀTANTALUS »): a no-break space keeps the words apart.

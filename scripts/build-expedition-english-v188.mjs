@@ -15,7 +15,8 @@
 //   - a body used anywhere as an object key, an index, a `case` label or one side of an equality is never replaced
 //     (it is data, not text): the table must not list it (the build fails on such an entry);
 //   - every `${…}` expression and every escape of a key must appear unchanged in its English text;
-//   - a file may list reviewed `patches` (exact code, matched once) when its copy lives at another path;
+//   - a file may list reviewed `patches` (exact code, matched once) when its copy lives at another path or shows a
+//     data key as text;
 //   - relative URLs of a copied HTML page keep pointing at the reviewed files (a <base> element), and the relative
 //     imports of a copied module point at the reviewed modules unless that module is copied too.
 //
@@ -346,15 +347,15 @@ export async function buildExpeditionEnglishV188(id, { read = path => readFileSy
     } else if (file.kind === 'js') {
       [text, count] = translateCode(text, table, used, blocked);
       text = rehomeImports(text, file.source, file.output, copied);
-      // `patches`: reviewed exact code changes a copy at another path needs (Alien: Earth recognises its host page by
-      // its path); each `from` must occur exactly once in the translated module.
-      for (const [from, to] of file.patches || []) {
-        if (text.split(from).length !== 2) throw new Error(`Patch for ${file.source} must match exactly once: ${from.slice(0, 60)}`);
-        text = text.replace(from, () => to);
-      }
     } else if (file.kind === 'json') {
       [text, count] = translateJsonText(text, table, used);
     } else throw new Error(`Unknown kind ${file.kind}`);
+    // `patches`: reviewed exact code changes a copy needs (Alien: Earth recognises its host page by its path; River of
+    // Pain shows a data key, a passage kind, as text); each `from` must occur exactly once in the translated file.
+    for (const [from, to] of file.patches || []) {
+      if (text.split(from).length !== 2) throw new Error(`Patch for ${file.source} must match exactly once: ${from.slice(0, 60)}`);
+      text = text.replace(from, () => to);
+    }
     replaced += count;
     outputs.push({ path: file.output, content: Buffer.from(text, 'utf8') });
   }
