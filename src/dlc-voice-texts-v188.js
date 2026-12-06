@@ -25,6 +25,8 @@ const RETURN = { 'Retour au Tantalus': 'Back to the Tantalus', '← Retour au Ta
 export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
   'avp-2004': {
     frameTitle: { fr: 'AVP — Sous la glace · Tantalus Frontier', en: 'AVP — Under the ice · Tantalus Frontier' },
+    // RM-5-b-3: the English copy; `host=tantalus` keeps the hosted behaviour (return button) off its reviewed path.
+    englishTarget: '/dlc/expedition-english/avp-2004/index.html?host=tantalus',
     voice: [
       { from: 'v0.11 · LES LIEUX ET LEURS TRACES', fr: 'CARNET DE BOUVETØYA · LES LIEUX ET LEURS TRACES', en: 'BOUVETØYA LOGBOOK · PLACES AND THEIR TRACES' },
       { from: 'ADAPTATION NON OFFICIELLE · AVP (2004)', fr: FAN.avp.fr, en: FAN.avp.en }
