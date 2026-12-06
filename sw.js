@@ -723,6 +723,7 @@ const SHELL = Object.freeze([
   '/src/route-depot-exterior-v188.js',
   '/src/dlc-voice-v188.js',
   '/src/dlc-voice-texts-v188.js',
+  '/src/xeno-trials-standalone-save.js',
   '/src/armory-yautja-gate-v188.js',
   '/src/equipment-names-fr-v188.js',
   '/src/star-map-view-v188.js',
