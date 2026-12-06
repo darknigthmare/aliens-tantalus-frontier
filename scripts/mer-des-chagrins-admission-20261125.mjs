@@ -19,7 +19,7 @@ export const MER_ARCHIVE_MANIFEST_20261125 = MER_ARCHIVE_ROOT_20261125 + '/MANIF
 export const MER_DLC_MANIFEST_SHA256_20261125 = '540b4857e3c15b536ad993b13c2546dcb5e01b682c0346b55956ce7f9bc9be4b';
 export const MER_ARCHIVE_MANIFEST_SHA256_20261125 = '21ca112319b36e41f7bc921a7b811874ba704b03250cf3cc407db497d79021e0';
 export const MER_CATALOG_20261125 = Object.freeze({
-  path: 'dlc/index.html', sizeBytes: 7028, sha256: 'c45eb662f43c4af95e0a3e274ab38d43bb0946f81debe3747ed7c731b998f262',
+  path: 'dlc/index.html', sizeBytes: 9018, sha256: 'bf93468895f8a25978ad82e9908dc393ec026610a273b5752394875fb3349b8c',
 });
 export const MER_RUNTIME_PATHS_20261125 = Object.freeze([
   'index.html', 'styles.css', 'MER_DES_CHAGRINS_JOUABLE.html',
