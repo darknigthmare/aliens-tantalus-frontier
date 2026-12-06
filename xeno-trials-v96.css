@@ -180,3 +180,271 @@
 .xt-operation-hud-v188 [data-xt="operation-hazard"]:empty{display:none}
 .xt-operation-hud-v188 [data-xt="operation-hazard"][data-active="true"]{color:#ffd2a5;border-color:#e89969}
 .xt-stage-tools-v192{grid-column:1/-1;display:flex;align-items:end;flex-wrap:wrap;gap:10px;padding:12px 0;border-block:1px solid #344650}.xt-stage-tools-v192>label{min-width:180px;flex:1}.xt-stage-tools-v192 nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;width:100%}.xt-stage-tools-v192 nav>span{font:12px monospace;color:#c9d8ca;min-width:210px;text-align:center}.xt-stage-tools-v192>p{width:100%;margin:0;font:11px monospace;color:#a4bac3;overflow-wrap:anywhere}.xt-stage-tools-v192 .button{min-height:44px}.xt-arena-thumbnail>.xt-stage-image-v192{display:block;width:100%;height:100%;overflow:hidden}.xt-stage-scene>.xt-stage-image-v192{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}.xt-stage-image-v192>image{pointer-events:none}@media(max-width:500px){.xt-stage-tools-v192{align-items:stretch}.xt-stage-tools-v192>label,.xt-stage-tools-v192>button{width:100%;flex-basis:100%}.xt-stage-tools-v192 nav{gap:8px}.xt-stage-tools-v192 nav>span{width:100%;order:-1}.xt-stage-tools-v192 nav>.button{flex:1;min-width:0;padding-inline:8px;font-size:10px}}
+
+.xt-practice-hud-v207{display:grid;gap:.5rem;border:1px solid #697861;border-left:3px solid #b1c98f;padding:.75rem;background:#101713}
+.xt-practice-hud-v207[hidden],.xt-practice-hud-v207 [hidden],.xt-program-tools-v186[hidden]{display:none}
+.xt-practice-hud-v207>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.xt-practice-hud-v207 h3,.xt-practice-hud-v207 p{margin:0}
+.xt-practice-hud-v207 progress{accent-color:#b1c98f}
+.xt-practice-hud-v207 [data-xt="practice-target"]{color:#d9e6bc;font-weight:700}
+
+.xt-practice-sandbox-v208{margin:1rem 0;padding:clamp(.75rem,2vw,1.25rem);border:1px solid #697861;background:#101713}
+.xt-practice-sandbox-v208[hidden],.xt-practice-hud-v207 progress[hidden]{display:none}
+.xt-practice-sandbox-v208 summary{cursor:pointer;font-weight:700;color:#d9e6bc}
+.xt-practice-sandbox-v208 form{display:grid;gap:.7rem;margin-top:.7rem}
+.xt-practice-sandbox-v208 p{margin:0}
+.xt-practice-sandbox-v208 p:empty{display:none}
+.xt-practice-sandbox-fields-v208{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem}
+.xt-practice-sandbox-fields-v208 label{display:grid;gap:.3rem;min-width:0;align-content:start}
+.xt-practice-sandbox-fields-v208 select{width:100%;min-width:0;color:#e0ebdb;background:#161f19;border:1px solid #697861;padding:.45rem}
+.xt-practice-sandbox-fields-v208 .xt-practice-checkbox{display:flex;align-items:center;gap:.45rem}
+.xt-practice-sandbox-v208 button[type="submit"]{justify-self:start}
+
+.xt-practice-telemetry-v209{border-top:1px solid #697861;padding-top:.55rem}
+.xt-practice-telemetry-v209[hidden],.xt-practice-telemetry-v209 progress[hidden]{display:none}
+.xt-practice-telemetry-v209 summary{cursor:pointer;color:#d9e6bc;font-weight:700}
+.xt-practice-telemetry-v209 table{width:100%;border-collapse:collapse;margin:.55rem 0}
+.xt-practice-telemetry-v209 th,.xt-practice-telemetry-v209 td{padding:.26rem .38rem;text-align:start;border-block-end:1px solid #3a4c3a}
+.xt-practice-telemetry-v209 p{margin:.45rem 0}
+
+.xt-lab-v209{display:grid;gap:.8rem;margin:1rem auto;max-width:68rem;padding:clamp(.7rem,2vw,1.4rem);border:1px solid #697861;background:#101713;outline:none}
+.xt-lab-v209 header{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.xt-lab-v209 :is(h2,p){margin:0}
+.xt-lab-v209 header span{min-width:3ch;font:700 1.6rem monospace;text-align:end;color:#e5d597}
+.xt-lab-track-v209{position:relative;min-height:clamp(9rem,33vw,15rem);overflow:hidden;border:1px solid #697861;background:linear-gradient(180deg,#25302a 0 60%,#16231b 60%);isolation:isolate}
+.xt-lab-track-v209::after{content:"";position:absolute;inset:67% 0 auto;border-top:2px solid #c9b67755;pointer-events:none}
+.xt-lab-zone-v209{position:absolute;inset:0 40.8%;background:#91be4935;border-inline:1px solid #b6ce66;z-index:-1}
+.xt-lab-specimen-v209{position:absolute;inset:3% auto 40% 50%;max-width:34%;max-height:52%;object-fit:contain;transform:translateX(-50%);pointer-events:none}
+/* The base Ovomorph asset is a 4-column atlas. Show only its first 256px cell. */
+.xt-lab-atlas-v209{position:absolute;inset:0 auto auto 50%;width:min(31%,9rem);aspect-ratio:1;overflow:hidden;transform:translateX(-50%);pointer-events:none}
+.xt-lab-atlas-v209 img{display:block;width:400%;max-width:none;height:auto}
+.xt-lab-specimen-v209[hidden],.xt-lab-atlas-v209 img[hidden],.xt-lab-readings-v209 [hidden]{display:none}
+.xt-lab-echo-v209,.xt-lab-operator-v209,.xt-lab-gate-v209,.xt-lab-site-v209{position:absolute;transform:translateX(-50%)}
+.xt-lab-operator-v209{top:61%;width:.85rem;height:.85rem;background:#cfe4a9;border:1px solid #142513;z-index:2}
+.xt-lab-echo-v209{top:48%;width:1rem;height:.47rem;background:#6bcdd4;border-radius:50%;box-shadow:0 0 .5rem #6bcdd4}
+.xt-lab-gate-v209{inset-block:21% 48%;border-inline-start:3px solid #d4a46d}
+.xt-lab-gate-v209[data-open="true"]{inset-block-end:56%;border-color:#8eb96c}
+.xt-lab-site-v209{inset-block-end:7%;display:grid;place-items:center;width:1.6rem;height:1.6rem;border:1px solid #6b8068;color:#b5c3ae;font:700 .9rem monospace}
+.xt-lab-site-v209[data-state="target"]{background:#dfca88;color:#16251b;border-color:#dfca88}
+.xt-lab-site-v209[data-state="done"]{background:#83a977;color:#111b15}
+.xt-lab-buttons-v209{display:flex;flex-wrap:wrap;gap:.5rem}
+.xt-lab-buttons-v209 [data-lab-input]{touch-action:none;user-select:none}
+.xt-lab-readings-v209{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.xt-lab-readings-v209 p{flex:1 1 100%;font-weight:700;color:#d9e6bc}
+.xt-lab-readings-v209 progress{accent-color:#b0c58f;width:min(100%,12rem)}
+[data-xt="practice-labs"] .xt-activity-board-v119{margin-top:.75rem}
+
+/* MIRE exhibition preparation and the reserve readout live inside the tablet. */
+.xt-exhibition-v232{max-width:1120px;margin:0 auto;padding:clamp(16px,3vw,32px);border:1px solid #7b7955;background:linear-gradient(140deg,#111c22,#071013);box-shadow:inset 0 3px #c4af6d}
+#xeno-trials-v96 .xt-exhibition-form-v232{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.xt-exhibition-form-v232 header{border-bottom:1px solid #506064;padding-bottom:16px}
+.xt-exhibition-format-v232,.xt-exhibition-settings-v232{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.xt-exhibition-teams-v232{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.xt-exhibition-teams-v232 fieldset{display:grid;gap:16px;min-width:0;border:1px solid #596567;padding:20px;background:#ffffff04}
+.xt-exhibition-v232 label{display:grid;gap:8px;color:#c6d1ce;font-size:.85rem;letter-spacing:.04em}
+.xt-exhibition-v232 input,.xt-exhibition-v232 select{max-width:100%;min-width:0;min-height:44px;padding:10px;color:#e1e5da;background:#071013;border:1px solid #6a756e}
+.xt-exhibition-v232 input:focus-visible,.xt-exhibition-v232 select:focus-visible{outline:2px solid #e2c47d;outline-offset:3px}
+.xt-exhibition-v232 .xt-exhibition-check-v232{display:flex;align-items:center;gap:10px;letter-spacing:normal}
+.xt-exhibition-check-v232 input{min-height:24px;width:22px;accent-color:#dac382}
+.xt-replay-archive-v232{margin-top:32px;border-top:1px solid #65716a;padding-top:20px}
+.xt-replay-archive-v232 ul{list-style:none;padding:0;display:grid;gap:12px}
+.xt-replay-archive-v232 li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;background:#ffffff05;border:1px solid #52605d}
+.xt-replay-archive-v232 p{color:#a7b8b5}
+.xt-team-status-v232{font-size:clamp(8px,1.1vw,12px);line-height:1.25;color:#d4c186;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.xt-team-status-v232[hidden]{display:none}
+.xt-replay-controls-v232{display:grid;gap:12px;border:1px solid #566866;padding:16px}
+.xt-replay-controls-v232 input{width:100%}
+@media(max-width:650px){.xt-exhibition-teams-v232{grid-template-columns:1fr}.xt-replay-archive-v232 li{align-items:start;flex-direction:column}.xt-exhibition-v232{padding:16px}.xt-exhibition-teams-v232 fieldset{padding:12px}}
+#xeno-trials-v96 .xt-exhibition-form-v232 > .xt-actions{grid-area:auto}
+
+/* Original MIRE tournament and optional engagement protocols. */
+.xt-exhibition-protocols-v233{border:1px solid #5b6d63;padding:18px;background:#d9c78606}
+.xt-exhibition-protocols-v233 p{font-size:.85rem;line-height:1.6;color:#adbfba}
+.xt-tournament-v233{margin-top:28px;padding-top:22px;border-top:1px solid #687265}
+.xt-tournament-bracket-v233{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}
+.xt-tournament-bracket-v233 section{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.xt-tournament-bracket-v233 h4{font-size:.8rem;color:#dac386;letter-spacing:.08em}
+.xt-tournament-bracket-v233 ol{display:grid;align-content:center;gap:16px;list-style:none;padding:0}
+.xt-tournament-bracket-v233 li{padding:14px;border:1px solid #52615b;background:#051010;min-height:96px}
+.xt-tournament-bracket-v233 li[data-kind="ready"]{border-color:#c2aa6b;background:#a58a3c12}
+.xt-tournament-bracket-v233 li[data-kind="played"]{border-color:#7a9c85}
+.xt-tournament-bracket-v233 strong{font-size:.85rem;line-height:1.45;overflow-wrap:anywhere}
+.xt-tournament-bracket-v233 p{font-size:.75rem;color:#a8b7af;margin:10px 0 0}
+.xt-tournament-setup-v233 fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0}
+.xt-tournament-setup-v233 fieldset p{grid-column:1/-1}
+@media(max-width:650px){.xt-tournament-bracket-v233{grid-template-columns:1fr}.xt-tournament-setup-v233 fieldset{grid-template-columns:1fr}.xt-exhibition-protocols-v233{padding:12px}}
+
+/* Keyboard editor and evidence archive stay in terminal and pause views. */
+.xt-bindings-editor-v234{min-width:0;box-sizing:border-box;width:100%;border-top:1px solid #6d7d68;margin-top:22px;padding-top:18px}
+.xt-pad-bindings-v235{min-width:0;box-sizing:border-box;width:100%;border:1px solid #6d7d68;margin-top:22px;padding:16px}
+.xt-command-list > [data-xt="pad-bindings-editor"]{min-width:0;max-width:100%}
+#xeno-trials-v96[data-xt-step="combat"] .xt-command-list{grid-template-columns:minmax(0,1fr)}
+.xt-pad-bindings-v235{margin-inline:0}
+#xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > [data-xt="advanced-hud"][data-state="complete"],#xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > [data-xt="advanced-hud"][data-state="retry"]{max-height:calc(100% - 12px);width:min(34rem,calc(100% - 12px))}
+.xt-pad-settings-v235{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.xt-pad-settings-v235 label{display:grid;gap:8px;min-width:0;font-size:.8rem}
+.xt-pad-bindings-v235 select,.xt-pad-bindings-v235 input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #62715e;background:#0b1510;color:#d8e3cc;padding:10px;font-size:.8rem}
+.xt-pad-bindings-v235 select:focus-visible,.xt-pad-bindings-v235 input:focus-visible{outline:2px solid #dcc784;outline-offset:2px}
+.xt-pad-bindings-v235 table{table-layout:fixed;min-width:420px}
+#xeno-trials-v96[data-xt-step="combat"] .xt-pad-bindings-v235 > .xt-actions{position:static;inset:auto;width:auto;max-width:100%;margin:12px 0 0}
+@media(max-width:650px){.xt-pad-settings-v235{grid-template-columns:minmax(0,1fr)}.xt-pad-bindings-v235{padding:8px}.xt-pad-bindings-v235 legend{font-size:.75rem}}
+.xt-investigations-grid-v235{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:24px 0}
+.xt-investigation-card-v235{min-width:0;border:1px solid #4b6357;background:#09150f}
+.xt-investigation-card-v235>button{display:flex;flex-direction:column;gap:12px;width:100%;height:100%;min-height:110px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.xt-investigation-card-v235>button[aria-pressed="true"]{border-color:#d0bb7b;background:#bda34916}
+.xt-investigation-card-v235 span{font-size:.7rem;line-height:1.6;color:#a7b8a9}
+.xt-investigation-reader-v235{padding:24px;border:1px solid #64725e;background:#07140de8;line-height:1.65}
+.xt-investigation-clue-v235{padding:20px;margin:18px 0;border-left:3px solid #526a57;background:#26382435}
+.xt-investigation-clue-v235[data-state="ready"]{border-color:#d3b96d}.xt-investigation-clue-v235[data-state="collected"]{border-color:#92bd91}
+.xt-investigation-proofs-v235{padding-left:20px}.xt-investigation-proofs-v235 li{margin:12px 0;overflow-wrap:anywhere}
+.xt-investigation-proofs-v235 button{margin:8px;min-height:40px;font-size:.75rem;white-space:normal}
+.xt-investigation-proofs-v235 [data-proof="complete"]>span{color:#b5d1a3}
+.xt-investigation-fragment-v235{padding:16px;border:1px solid #5a6957;color:#ccd7ba;background:#98ab7410}
+.xt-investigation-authorization-v235{padding:20px;border:1px solid #9b8d5c;background:#a4995510}
+.xt-investigation-reader-v235 button{max-width:100%;white-space:normal}
+@media(max-width:900px){.xt-investigations-grid-v235{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.xt-investigations-grid-v235{grid-template-columns:minmax(0,1fr)}.xt-investigation-reader-v235,.xt-investigation-clue-v235,.xt-investigation-authorization-v235{padding:12px}.xt-investigation-proofs-v235{padding-left:12px}.xt-investigation-proofs-v235 button{margin-left:0}}
+.xt-bindings-table-wrap-v234{max-width:100%;overflow:auto;border:1px solid #526259}
+.xt-bindings-table-v234{border-collapse:collapse;width:100%;font-size:.85rem}
+.xt-bindings-table-v234 th,.xt-bindings-table-v234 td{padding:9px 12px;border-bottom:1px solid #3a4b42;text-align:left}
+.xt-binding-key-v234{min-width:95px;min-height:40px;border:1px solid #7b826b;background:#0c1913;color:#d5dfc9;padding:8px}
+.xt-binding-key-v234:focus-visible,.xt-binding-key-v234[data-xt-bind-pending]{outline:2px solid #dcc784;outline-offset:3px}
+#xeno-trials-v96[data-xt-step="combat"] .xt-bindings-editor-v234 > .xt-actions{position:static;inset:auto;width:auto;max-width:100%;margin:12px 0 0}
+.xt-archive-connections-v234{display:block;width:100%;height:auto;margin:20px 0;background:#07130e;border:1px solid #465e4e}
+.xt-archive-grid-v234{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0}
+.xt-archive-card-v234{padding:18px;border:1px solid #4d6557;background:#07130d;min-width:0}
+.xt-archive-card-v234[data-state="ready"]{border-color:#d3b76a}.xt-archive-card-v234[data-state="collected"]{border-color:#a8c99b}
+.xt-archive-card-v234[data-state="hidden"]{opacity:.6}.xt-archive-card-v234 h4{font-size:1rem;overflow-wrap:anywhere}
+.xt-archive-card-v234 p{font-size:.8rem;line-height:1.5}.xt-archive-card-v234 button{max-width:100%;white-space:normal}
+.xt-archive-reader-v234,.xt-archive-log-v234{padding:20px;border:1px solid #7a866d;background:#ced6a308;margin-top:20px;line-height:1.65}
+.xt-archive-links-v234{font-size:.8rem;line-height:1.6;color:#adbfac}
+.xt-archive-log-v234 li{margin:12px 0}
+.xt-match-hud[data-coop="true"] .xt-horde-telemetry{grid-column:1/-1;grid-row:2;display:flex;flex-direction:row;align-items:center;justify-content:space-between;text-align:center;gap:8px}
+.xt-match-hud[data-coop="true"] .xt-horde-link{display:none}
+.xt-match-hud[data-coop="true"] .xt-horde-counter-row{gap:12px}
+.xt-match-hud[data-coop="true"] .xt-horde-telemetry progress{max-width:120px}
+@media(max-width:650px){.xt-archive-grid-v234{grid-template-columns:1fr}.xt-archive-card-v234{padding:14px}.xt-bindings-table-v234 th,.xt-bindings-table-v234 td{padding:6px}.xt-binding-key-v234{min-width:70px;font-size:.8rem}.xt-match-hud[data-coop="true"] .xt-horde-telemetry{font-size:8px;gap:4px}}
+
+/* Subordinate MIRE observations appear only during introductions and verdicts. */
+.xt-relation-callout-v237{position:absolute;z-index:8;bottom:18%;left:50%;transform:translateX(-50%);width:min(640px,78%);max-height:36%;overflow:hidden;padding:14px 20px;border-left:2px solid #c8b96d;background:#08110fea;color:#dce7d8;pointer-events:none;text-align:left;box-sizing:border-box}
+.xt-relation-callout-v237[hidden]{display:none}
+.xt-lab-sequences-v238{margin-top:12px;padding-top:12px;border-top:1px solid #57704c;min-width:0}
+#xeno-trials-v96 [data-xt="character-route-picker"]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#xeno-trials-v96 [data-xt="character-route-select"]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
+.xt-lab-sequences-v238 h3{font-size:12px;letter-spacing:.08em}.xt-lab-sequences-v238 p{font-size:11px;line-height:1.45}
+.xt-lab-sequence-actions-v238{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.xt-lab-sequence-actions-v238 .button{min-width:0;min-height:44px;white-space:normal;padding:8px;font-size:9px;overflow-wrap:anywhere}
+.xt-team-finish-v238{position:absolute;z-index:9;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,92%);box-sizing:border-box;padding:8px 12px;border-left:2px solid #c8b96d;background:#08110ff2;color:#dce7d8;text-align:center}
+.xt-team-finish-v238[hidden]{display:none}.xt-team-finish-v238 strong{font-size:11px;letter-spacing:.08em}.xt-team-finish-v238 p{font:10px/1.25 monospace;margin:5px 0}
+/* Intro skips clear the tablet's 44px footer actions by a further 10px. */
+@media(orientation:portrait){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"]:not([data-xt-outro="true"]) .xt-actions [data-xt="skip-sequence"]:not([hidden]){top:auto;bottom:calc(var(--xt-tablet-dock,30px) + 54px)}}
+/* The rail's empty center lets presentation controls receive their clicks. */
+#xeno-trials-v96[data-xt-step="combat"] .xt-tablet-rail{pointer-events:none}
+#xeno-trials-v96[data-xt-step="combat"] .xt-tablet-rail > .xt-tablet-fullscreen{pointer-events:auto}
+@media(max-height:520px) and (orientation:landscape){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"]:not([data-xt-outro="true"]) .xt-actions [data-xt="skip-sequence"]:not([hidden]){top:max(4px,env(safe-area-inset-top));bottom:auto}}
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] .xt-team-finish-v238{bottom:0;padding:2px 4px;pointer-events:none}
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] .xt-team-finish-v238 strong{display:none}
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] .xt-team-finish-v238 p{margin:0;font:9px/1.2 monospace}
+@media(max-height:520px){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"]:is([data-xt-team-finish="offered"],[data-xt-team-finish="playing"]) [data-xt="skip-sequence"]{position:fixed;top:max(4px,env(safe-area-inset-top));bottom:auto;left:50%;transform:translateX(-50%);min-height:44px}}
+@media(orientation:portrait){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"]:is([data-xt-team-finish="offered"],[data-xt-team-finish="playing"]) [data-xt="skip-sequence"]{top:auto;bottom:calc(var(--xt-tablet-dock,30px) + 54px)}}
+.xt-team-finish-actions-v238{display:flex;justify-content:center;gap:8px}.xt-team-finish-actions-v238 .button{min-height:44px;min-width:0;padding:6px 10px;font-size:9px;white-space:normal}
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-free-verdict="true"] .xt-result{display:none}
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="offered"] [data-xt="new-duel"],.xt-fullscreen-v119 #xeno-trials-v96[data-xt-team-finish="playing"] [data-xt="new-duel"]{display:none}
+/* Workshops use the space below the native camera floor. Completion controls
+   remain readable without laying a result card over the fighter's supports. */
+#xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > [data-xt="advanced-hud"][data-state]:not([hidden]){box-sizing:border-box;bottom:4px;max-height:calc(19% - 8px);overflow:auto;padding:6px 10px}
+#xeno-trials-v96 [data-xt="advanced-hud"] h3{font-size:12px;margin:0 0 3px}
+#xeno-trials-v96 [data-xt="advanced-hud"] p{font-size:11px;line-height:1.2;margin:3px 0}
+#xeno-trials-v96 [data-xt="advanced-hud"] progress{height:4px;margin:0}
+#xeno-trials-v96 [data-xt="advanced-hud"]:is([data-state="complete"],[data-state="retry"]) progress,#xeno-trials-v96 [data-xt="advanced-hud"][data-state="complete"] [data-xt="advanced-tip"]{display:none}
+#xeno-trials-v96 [data-xt="advanced-hud"] .xt-actions{margin:4px 0 0;gap:6px}
+#xeno-trials-v96 [data-xt="advanced-hud"] .button{min-height:44px;font-size:9px;padding:4px 8px}
+@media(max-height:520px){
+  #xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > [data-xt="advanced-hud"][data-state]:not([hidden]){left:6px;right:6px;bottom:0;width:calc(100% - 12px);height:44px;min-height:44px;max-height:44px;padding:0 4px;border:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+  #xeno-trials-v96 [data-xt="advanced-hud"] h3,#xeno-trials-v96 [data-xt="advanced-hud"] progress{display:none}
+  #xeno-trials-v96 [data-xt="advanced-hud"] [data-xt="advanced-tip"],#xeno-trials-v96 [data-xt="advanced-hud"] [data-xt="advanced-cue"]{grid-area:1/1;margin:0;max-height:20px;overflow:auto;font-size:10px;line-height:1.1}
+  #xeno-trials-v96 [data-xt="advanced-hud"] [data-xt="advanced-tip"]{align-self:start}
+  #xeno-trials-v96 [data-xt="advanced-hud"] [data-xt="advanced-cue"]{align-self:end}
+  #xeno-trials-v96 [data-xt="advanced-hud"] .xt-actions:not([hidden]){position:static;grid-area:1/2;display:flex;flex-wrap:nowrap;margin:0;gap:4px}
+  #xeno-trials-v96 [data-xt="advanced-hud"] .button{box-sizing:border-box;min-height:44px;max-width:140px;white-space:normal;padding:3px 6px}
+}
+@media(max-width:760px) and (min-height:500px) and (max-aspect-ratio:3/4){
+  /* Portrait workshops occupy the lower letterbox already reserved by the
+     tablet layout, so their height follows that space instead of the canvas. */
+  #xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > [data-xt="advanced-hud"][data-state]:not([hidden]){bottom:auto;height:auto;min-height:0;max-height:calc((100cqh - 56cqw) / 2 - 14px)}
+}
+/* Individual endings keep confirmations and tablet navigation apart. The
+   finite ending can be skipped before the next exhibition becomes available.
+   Team endings retain their separately validated placement above. */
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-outro="true"]:not([data-xt-team-finish="offered"]):not([data-xt-team-finish="playing"]) [data-xt="new-duel"]{display:none}
+@media(max-height:520px){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-outro="true"]:not([data-xt-team-finish="offered"]):not([data-xt-team-finish="playing"]) [data-xt="skip-sequence"]:not([hidden]){top:max(4px,env(safe-area-inset-top));bottom:auto;left:50%;transform:translateX(-50%);min-height:44px;transition:none}}
+@media(orientation:portrait){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-outro="true"]:not([data-xt-team-finish="offered"]):not([data-xt-team-finish="playing"]) [data-xt="skip-sequence"]:not([hidden]){top:auto;bottom:calc(var(--xt-tablet-dock,30px) + 118px);transition:none}}
+@media(max-height:520px){.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-free-verdict="true"] [data-xt="new-duel"]{bottom:max(58px,calc(env(safe-area-inset-bottom) + 58px))}.xt-team-finish-v238{padding:5px 10px;bottom:7px}}
+/* A free exhibition has no settlement receipt: its native victory title and
+   relation are the verdict. Keep the return action clear on short tablets. */
+.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-relation-verdict="true"] .xt-result{display:none}
+@media(max-height:520px){
+  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-relation-verdict="true"] [data-xt="new-duel"]{bottom:max(58px,calc(env(safe-area-inset-bottom) + 58px))}
+  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-relation-verdict="true"] .xt-relation-callout-v237{bottom:78px}
+}
+.xt-relation-callout-v237 h3{margin:4px 0 6px;font-size:clamp(12px,1.2vw,17px);line-height:1.2}
+.xt-relation-callout-v237 p{margin:3px 0;font-size:clamp(10px,1vw,13px);line-height:1.4;overflow-wrap:anywhere}
+.xt-relation-callout-v237 .xt-help{font-size:9px;opacity:.7}
+.xt-archive-walk-v237{min-width:0;max-width:100%;padding:clamp(12px,3vw,28px);border:1px solid #71867b;background:#08110f}
+.xt-archive-walk-v237 p{line-height:1.6;overflow-wrap:anywhere}
+.xt-archive-walk-v237 button{max-width:100%;white-space:normal;touch-action:none}
+.xt-archive-walk-v237 canvas:focus-visible{outline:3px solid #d9bf6b;outline-offset:3px}
+@media(max-height:500px){.xt-relation-callout-v237{bottom:13%;max-height:30%;padding:6px 12px}.xt-relation-callout-v237 h3,.xt-relation-callout-v237 .xt-help{display:none}.xt-relation-callout-v237 p{font-size:10px;line-height:1.25}}
+
+/* Keep the paused picture exposed while the laboratory controls own focus. */
+#xeno-trials-v96[data-xt-step="combat"]:has([data-xt="lab-controls"]:not([hidden])){--xt-lab-dock:min(340px,38vw)}
+#xeno-trials-v96[data-xt-step="combat"]:has([data-xt="lab-controls"]:not([hidden])) [data-xt="combat-panel"]{padding-right:calc(var(--xt-tablet-right) + var(--xt-lab-dock) + 12px)}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="pause-overlay"]:has([data-xt="lab-controls"]:not([hidden])){background:transparent;box-shadow:none;border:0;padding:12px;justify-items:end;align-content:center}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list{width:var(--xt-lab-dock,340px);max-height:calc(100% - 24px);overflow-y:auto;box-sizing:border-box;padding:12px;border:1px solid #809185;background:#0b1316f5;gap:8px}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list .xt-command-heading{gap:5px;flex-wrap:nowrap}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list h2{font-size:15px;letter-spacing:.08em}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list .button{font-size:10px;min-height:36px;padding:8px}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list label{display:flex;align-items:center;gap:8px;font-size:12px;min-width:0}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list input[type="checkbox"]{width:18px;min-width:18px;height:18px;margin:0;flex:none}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list select{width:auto;min-width:0;flex:1;font-size:11px;padding:6px;min-height:34px}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list>p:first-of-type{display:none}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list p{font-size:10px;line-height:1.4;margin:0}
+@media(max-width:600px){
+  .xt-relation-callout-v237{width:90%;bottom:18%;max-height:45%;padding:5px 8px}
+  .xt-relation-callout-v237 h3,.xt-relation-callout-v237 .xt-help{display:none}
+  .xt-relation-callout-v237 p{font-size:10px;line-height:1.2}
+  .xt-relation-callout-v237 .eyebrow{font-size:9px}
+}
+@media(orientation:portrait){
+  #xeno-trials-v96[data-xt-step="combat"]:has([data-xt="lab-controls"]:not([hidden])){--xt-lab-dock:min(300px,37vh)}
+  #xeno-trials-v96[data-xt-step="combat"]:has([data-xt="lab-controls"]:not([hidden])) [data-xt="combat-panel"]{padding-right:var(--xt-tablet-right);padding-bottom:calc(var(--xt-tablet-bottom) + var(--xt-lab-dock) + 12px)}
+  #xeno-trials-v96[data-xt-step="combat"] [data-xt="pause-overlay"]:has([data-xt="lab-controls"]:not([hidden])){align-content:end;justify-items:stretch}
+  #xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list{width:100%;max-height:var(--xt-lab-dock);grid-template-columns:minmax(0,1fr) minmax(110px,1fr);gap:6px}
+  #xeno-trials-v96[data-xt-step="combat"] [data-xt="lab-controls"].xt-command-list>:not(label:has(input[type="checkbox"])):not([data-xt="lab-step"]){grid-column:1/-1}
+}
+#xeno-trials-v96[data-xt-step="combat"]:has([data-xt="lab-controls"]:not([hidden])) .xt-arena-screen > [data-xt="practice-hud"]{visibility:hidden}
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="pause-overlay"]:has([data-xt="lab-controls"]:not([hidden])){justify-content:end}
+@media(orientation:portrait){#xeno-trials-v96[data-xt-step="combat"] [data-xt="pause-overlay"]:has([data-xt="lab-controls"]:not([hidden])){justify-content:stretch}}
+#xeno-trials-v96 [data-xt-advanced-start="low-guard-punish"],
+#xeno-trials-v96 [data-xt-advanced-start="assist-punish"],
+#xeno-trials-v96 [data-xt-advanced-start="projectile-defense"],
+#xeno-trials-v96 [data-xt-advanced-selection="projectileDefenseDummy"],
+#xeno-trials-v96 [data-xt-advanced-selection="assistPunishDummy"],
+#xeno-trials-v96 [data-xt-advanced-selection="assistPunishProfile"] {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 12px;
+  line-height: 1.35;
+  padding: 12px 18px;
+  max-width: 100%;
+}
+#xeno-trials-v96 [data-xt-activity^="xt244-"],
+#xeno-trials-v96 [data-xt-activity^="xt245-"],
+#xeno-trials-v96 [data-xt="start"] {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 12px;
+  line-height: 1.35;
+  padding: 12px 18px;
+  max-width: 100%;
+}

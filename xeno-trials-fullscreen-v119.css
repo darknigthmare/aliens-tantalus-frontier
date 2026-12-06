@@ -154,43 +154,1363 @@ html.xt-fullscreen-v119 #xeno-trials-v96.active{
 @media(max-width:760px){.xt-fullscreen-v119 [data-xt-step="combat"] .xt-operation-hud-v188{font-size:9px;padding-top:6px}.xt-fullscreen-v119 .xt-operation-hud-v188>div>strong{font-size:9px}.xt-fullscreen-v119 .xt-operation-hud-v188 [data-xt="operation-hint"]{font-size:8px}}
 @media(max-height:520px){.xt-fullscreen-v119 [data-xt-step="combat"] .xt-operation-hud-v188{font-size:8px;gap:2px 8px;padding-top:4px}.xt-fullscreen-v119 [data-xt-step="combat"] .xt-operation-hud-v188 [data-xt="operation-hint"]{display:none}.xt-fullscreen-v119 [data-xt-step="combat"][data-xt-operation="true"] .xt-controls{gap:4px;bottom:60px}}
 
-/* A short landscape operation has its own instrument rail. The world gets a
-   real, separate viewport; controls never cover a body or the contact line. */
-@media(orientation:landscape) and (max-height:520px){
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"][data-xt-operation="true"]{--xt-operation-rail:min(38vw,320px);height:100dvh;min-height:0;max-height:100dvh}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] :is(.xt-layout,.xt-main,[data-xt="combat-panel"]){min-height:0;max-height:100%;height:100%}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-arena{inset:0 var(--xt-operation-rail) 0 0;width:calc(100% - var(--xt-operation-rail));height:100%;min-height:0;max-height:100%}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-arena canvas{width:100%!important;height:100%!important;min-height:0;max-width:100%;max-height:100%!important;object-fit:contain;aspect-ratio:auto;margin:0}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-match-hud[data-horde="true"]{left:auto;right:6px;top:6px;width:calc(var(--xt-operation-rail) - 12px);box-sizing:border-box;max-height:calc(100dvh - 204px);overflow:auto;overscroll-behavior:contain;pointer-events:auto;grid-template-columns:minmax(0,1fr) 48px;padding:6px;gap:4px 8px}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-vitals{grid-template-rows:auto auto 6px auto 3px;gap:2px}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-vitals>.xt-side{display:none}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-vitals>strong{font-size:10px;min-height:0;line-height:1.2}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-vital-value{font-size:9px;line-height:1.2}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-match-clock [data-xt="clock"]{font-size:23px}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-match-clock [data-xt="score"]{font-size:11px}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-horde-telemetry{grid-column:1/-1;grid-row:2;border:0;padding:0}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-operation-hud-v188{grid-row:3}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-hud-meta-v186{grid-row:4}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] :is(.xt-horde-link,.xt-horde-phase:not([data-reinforcement="true"]),.xt-horde-total,.xt-horde-progress){display:none}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-horde-counter-row{justify-content:space-between;gap:8px}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-horde-counter-row>div{display:flex;align-items:center;gap:6px}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-horde-counter-row strong{font-size:13px;line-height:1}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-horde-counter-row span{font-size:6px}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-operation-hud-v188>div{flex-wrap:nowrap;font-size:8px}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-operation-hud-v188>div>span{display:none}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-operation-hud-v188>div>strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-operation-hud-v188 [data-xt="operation-hazard"]{font-size:8px;line-height:1.25}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));left:auto;right:6px;width:calc(var(--xt-operation-rail) - 12px);bottom:60px;gap:4px}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-controls button{min-height:44px;min-width:0;padding:5px 2px;font-size:8px}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-controls [data-xeno-action="super"]{grid-column:3/span 2;grid-row:3}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-controls [data-xeno-action="interact"]{grid-column:1/span 2;grid-row:3;font-size:9px}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-controls:has([data-xeno-action="super"][hidden]) [data-xeno-action="interact"]{grid-column:1/-1}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-actions{left:auto;right:calc(var(--xt-operation-rail) - 64px);bottom:8px}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"]>.section-intro{right:6px;bottom:8px}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"]>.section-intro>.button{min-height:44px;max-width:calc(var(--xt-operation-rail) - 84px);font-size:8px}
+.xt-parry-status-v208{color:#f6d888;font:700 .65rem/1.2 ui-monospace,monospace;letter-spacing:.03em}
+
+/* Practice has its own interactive panel above the canvas and below the match HUD. */
+.xt-fullscreen-v119 [data-xt-step="combat"] .xt-practice-hud-v207{
+  --xt-practice-top:max(180px,calc(env(safe-area-inset-top) + 168px));
+  --xt-practice-bottom:max(150px,calc(env(safe-area-inset-bottom) + 150px));
+  position:absolute;z-index:8;pointer-events:auto;top:var(--xt-practice-top);
+  inset-inline-start:max(12px,env(safe-area-inset-left));width:min(26rem,calc(100% - 24px));
+  max-height:calc(100dvh - var(--xt-practice-top) - var(--xt-practice-bottom));
+  box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
 }
+.xt-fullscreen-v119 [data-xt-step="combat"] [data-xt="combat-panel"]:has(.xt-super-meter-v148:not([hidden])) .xt-practice-hud-v207{
+  --xt-practice-top:max(208px,calc(env(safe-area-inset-top) + 196px));
+}
+.xt-fullscreen-v119 [data-xt-step="combat"] .xt-practice-hud-v207>.xt-actions{position:static;inset:auto;flex-wrap:wrap}
+.xt-fullscreen-v119 [data-xt-step="combat"] .xt-practice-telemetry-v209 summary{padding-block:.55rem;min-height:2.5rem}
 @media(max-width:760px) and (orientation:portrait){
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-controls [data-xeno-action="super"]{grid-column:3/span 2;grid-row:3}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-controls [data-xeno-action="interact"]{grid-column:1/span 2;grid-row:3}
-  .xt-fullscreen-v119 #xeno-trials-v96[data-xt-operation="true"] .xt-controls:has([data-xeno-action="super"][hidden]) [data-xeno-action="interact"]{grid-column:1/-1}
+  .xt-fullscreen-v119 [data-xt-step="combat"] .xt-practice-hud-v207{--xt-practice-bottom:max(268px,calc(env(safe-area-inset-bottom) + 268px))}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .xt-fullscreen-v119 [data-xt-step="combat"] [data-xt="combat-panel"]:has(.xt-practice-hud-v207:not([hidden])) .xt-practice-hud-v207{
+    --xt-practice-top:max(124px,calc(env(safe-area-inset-top) + 116px));--xt-practice-bottom:60px;
+    width:min(42vw,24rem);padding:.5rem;
+  }
+  .xt-fullscreen-v119 [data-xt-step="combat"] [data-xt="combat-panel"]:has(.xt-practice-hud-v207:not([hidden])) .xt-controls{
+    inset-inline-start:46%;flex-wrap:wrap;
+  }
+}
+
+.xt-fullscreen-v119 [data-xt-step="combat"] [data-xt="combat-panel"]:has(.xt-match-hud[data-horde="true"]) .xt-practice-hud-v207{
+  --xt-practice-top:max(236px,calc(env(safe-area-inset-top) + 224px));
+}
+@media(orientation:landscape) and (max-height:520px){
+  .xt-fullscreen-v119 [data-xt-step="combat"] [data-xt="combat-panel"]:has(.xt-match-hud[data-horde="true"]) .xt-practice-hud-v207{
+    --xt-practice-top:max(152px,calc(env(safe-area-inset-top) + 144px));
+  }
+}
+
+/* MIRE specimen assignment, shared by the integrated and standalone terminals. */
+html.xt-fullscreen-v119 #xeno-trials-v96.active:is([data-xt-step="fighters"],[data-xt-step="target"]) {
+  --xt-crt: #f3eee3;
+  --xt-dim: #b2b9b9;
+  --xt-line: #3b4344;
+  --xt-amber: #f1c36c;
+  --xt-selection-panel: #141a1c;
+  --xt-selection-type: "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  color: var(--xt-crt);
+  background: radial-gradient(ellipse at 50% 0, #262e2d, transparent 65%),
+    repeating-linear-gradient(90deg, #afbbbd08 0 1px, transparent 1px 56px), #0b1012;
+  box-shadow: inset 0 0 0 6px #161d20, inset 0 0 0 7px #3b4344;
+  padding: clamp(15px, 2vw, 28px) clamp(16px, 3.2vw, 52px) 30px;
+}
+
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) > :is(
+  .xt-terminal-header, .xt-terminal-link, .xt-dashboard, .xt-notice, .xt-steps, .xt-briefing-v119, .xt-layout, .xt-status
+) {
+  max-width: 1520px;
+  margin-inline: auto;
+}
+
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) .xt-terminal-header {
+  padding-bottom: 9px;
+  margin-bottom: 0;
+}
+
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) > .xt-notice {
+  display: none;
+}
+
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) .xt-terminal-mark {
+  color: var(--xt-amber);
+}
+
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) .xt-terminal-link {
+  padding-block: 7px;
+  color: #d2d4ce;
+}
+
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) .xt-dashboard {
+  background: #101619;
+  border-left-color: var(--xt-amber);
+  margin-block: 9px;
+}
+
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) .xt-steps {
+  margin-block: 8px;
+}
+
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) .xt-steps [aria-current] {
+  color: var(--xt-amber);
+  border-color: var(--xt-amber);
+}
+
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) .xt-steps span {
+  padding: 7px 11px;
+}
+
+#xeno-trials-v96[data-xt-step="fighters"] .xt-layout {
+  grid-template-columns: minmax(0, 1fr) clamp(246px, 24vw, 324px);
+  gap: clamp(12px, 1.4vw, 22px);
+}
+
+#xeno-trials-v96[data-xt-step="target"] .xt-layout {
+  gap: 16px;
+}
+
+#xeno-trials-v96 .xt-portraits:has(.xt-selection-preview) {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) clamp(34px, 5vw, 72px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 5px 0 0;
+  overflow: hidden;
+  background: linear-gradient(90deg, #2f2518cf, #12181ca8 50%, #15252bcf),
+    repeating-linear-gradient(0deg, #b6c9c319 0 1px, transparent 1px 5px),
+    center 51% / cover url("assets/openai/xeno-trials-v205/stages/containment-deck.png"), #171e21;
+  border: 1px solid #586160;
+}
+
+#xeno-trials-v96 .xt-portraits:has(.xt-selection-preview)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: repeating-linear-gradient(135deg, #f1c36c 0 6px, #292117 6px 12px);
+}
+
+#xeno-trials-v96 .xt-selection-preview {
+  --xt-slot-color: #ffcf7a;
+  display: grid;
+  grid-template-columns: minmax(9rem, 44%) minmax(0, 1fr);
+  grid-template-areas: "identity art" "dossier dossier";
+  align-items: center;
+  align-content: start;
+  gap: 0;
+  text-align: start;
+}
+
+#xeno-trials-v96 .xt-selection-preview[data-slot="target"] {
+  --xt-slot-color: #a9deea;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 44%);
+  grid-template-areas: "art identity" "dossier dossier";
+  text-align: end;
+}
+
+#xeno-trials-v96 .xt-specimen-window {
+  grid-area: art;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(146px, 22dvh, 258px);
+  padding: 10px 3px;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--xt-slot-color) 23%, transparent), transparent 68%);
+}
+
+#xeno-trials-v96 .xt-specimen-window .xt-facing-preview {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  filter: drop-shadow(0 5px 8px #000d);
+}
+
+#xeno-trials-v96 .xt-specimen-window :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#xeno-trials-v96 .xt-specimen-identity {
+  grid-area: identity;
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  padding: 12px clamp(11px, 2.4vw, 33px);
+  color: var(--xt-crt);
+  font: 500 clamp(11px, 1vw, 14px)/1.25 var(--xt-selection-type);
+  letter-spacing: 0;
+}
+
+#xeno-trials-v96 .xt-specimen-slot {
+  color: var(--xt-slot-color);
+  font: 700 clamp(9px, .85vw, 12px)/1.3 monospace;
+  letter-spacing: .08em;
+}
+
+#xeno-trials-v96 .xt-specimen-identity > strong {
+  color: #faf7ec;
+  font: 900 clamp(21px, 3.1vw, 51px)/.98 var(--xt-selection-type);
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-shadow: 0 2px 8px #000c;
+}
+
+#xeno-trials-v96 .xt-specimen-family {
+  color: #e4e4d8;
+}
+
+#xeno-trials-v96 .xt-specimen-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  margin: 4px 0 0;
+}
+
+#xeno-trials-v96 [data-slot="target"] .xt-specimen-stats {
+  justify-content: flex-end;
+}
+
+#xeno-trials-v96 .xt-specimen-stats > div {
+  min-width: 0;
+  padding-inline-start: 7px;
+  border-inline-start: 2px solid var(--xt-slot-color);
+}
+
+#xeno-trials-v96 .xt-specimen-stats dt {
+  color: #c8cbc3;
+  font: 10px/1.4 monospace;
+  text-transform: uppercase;
+}
+
+#xeno-trials-v96 .xt-specimen-stats dd {
+  margin: 2px 0 0;
+  color: #faf7ec;
+  font: 700 clamp(12px, 1.45vw, 19px)/1.1 var(--xt-selection-type);
+}
+
+#xeno-trials-v96 .xt-specimen-hold {
+  color: var(--xt-amber);
+  font: 700 10px/1.4 monospace;
+}
+
+#xeno-trials-v96 .xt-versus {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  color: #f6ddad;
+  border-inline: 1px solid #96967b44;
+  background: linear-gradient(135deg, #f1c36c12, transparent 70%), #111719bf;
+  font: 900 clamp(16px, 3.3vw, 44px)/1 var(--xt-selection-type);
+  letter-spacing: -.06em;
+}
+
+#xeno-trials-v96 :is(.xt-specimen-dossier, .xt-roster-filters) summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 13px 11px;
+  color: #e9e4d5;
+  cursor: pointer;
+  font: 700 12px/1.4 monospace;
+}
+
+#xeno-trials-v96 :is(.xt-specimen-dossier, .xt-roster-filters) summary::marker {
+  color: var(--xt-amber);
+}
+
+#xeno-trials-v96 .xt-specimen-dossier {
+  grid-area: dossier;
+  width: 100%;
+  text-align: start;
+  border-top: 1px solid #6a726661;
+  background: #111719dc;
+}
+
+#xeno-trials-v96 .xt-specimen-dossier > div {
+  display: grid;
+  gap: 7px;
+  padding: 0 14px 16px;
+  color: #d8dfdb;
+}
+
+#xeno-trials-v96 .xt-specimen-dossier p {
+  margin: 0;
+}
+
+#xeno-trials-v96[data-xt-step="fighters"] .xt-roster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  min-width: 0;
+  background: var(--xt-selection-panel);
+  padding: 12px;
+}
+
+#xeno-trials-v96 .xt-roster > :is(.xt-roster-heading, nav, .xt-roster-drawers),
+#xeno-trials-v96 .xt-roster-filters[open],
+#xeno-trials-v96 .xt-roster:has(.xt-roster-filters[open]) .xt-roster-search {
+  grid-column: 1 / -1;
+}
+
+#xeno-trials-v96 .xt-roster-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+#xeno-trials-v96 .xt-roster-heading :is(h3, p) {
+  margin: 0;
+}
+
+#xeno-trials-v96 .xt-roster-heading h3:focus {
+  outline: none;
+}
+
+#xeno-trials-v96 .xt-roster-heading h3,
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) [data-xt="fighter-config-title"] {
+  color: var(--xt-crt);
+  font: 850 clamp(15px, 1.5vw, 21px)/1.15 var(--xt-selection-type);
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+
+#xeno-trials-v96 .xt-roster-heading p {
+  font-family: monospace;
+  color: #c1c7c3;
+}
+
+#xeno-trials-v96 .xt-roster-search {
+  min-width: 0;
+}
+
+#xeno-trials-v96 .xt-roster-search > input {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid var(--xt-line);
+  font-size: 13px;
+}
+
+#xeno-trials-v96 .xt-roster-filters {
+  border: 1px solid var(--xt-line);
+  background: #1b2528;
+}
+
+#xeno-trials-v96 .xt-roster-filters[open] {
+  padding: 0 10px 10px;
+}
+
+#xeno-trials-v96 .xt-roster-filters .xt-filters {
+  margin-bottom: 10px;
+}
+
+#xeno-trials-v96 .xt-roster > .xt-roster-pages {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 2px 0;
+  gap: 5px 8px;
+}
+
+#xeno-trials-v96 .xt-roster-pages .button {
+  min-height: 44px;
+  padding: 7px 9px;
+  font-size: 10px;
+  white-space: normal;
+}
+
+#xeno-trials-v96 [data-xt="roster-selection"] {
+  margin-inline-start: auto;
+}
+
+#xeno-trials-v96 .xt-roster-drawers {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+#xeno-trials-v96 .xt-roster-drawer {
+  min-width: 0;
+  border: 1px solid var(--xt-line);
+  background: #111719;
+}
+
+#xeno-trials-v96 .xt-roster-drawer[open] {
+  border-color: #9c855c;
+}
+
+#xeno-trials-v96 .xt-roster-drawer > summary {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--xt-crt);
+  background: #1b2528;
+  font: 700 12px/1.35 monospace;
+}
+
+#xeno-trials-v96 .xt-roster-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+#xeno-trials-v96 .xt-roster-drawer > summary::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  justify-self: start;
+}
+
+#xeno-trials-v96 .xt-roster-drawer[open] > summary {
+  color: var(--xt-amber);
+  background: #2a2317;
+}
+
+#xeno-trials-v96 .xt-roster-drawer[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+#xeno-trials-v96 .xt-roster-drawer > summary[aria-disabled="true"] {
+  color: #a1aca9;
+  background: #151b1d;
+  cursor: default;
+}
+
+#xeno-trials-v96 .xt-roster-drawer > summary:focus-visible {
+  outline: 2px solid var(--xt-amber);
+  outline-offset: -3px;
+}
+
+#xeno-trials-v96 .xt-roster-drawer-count {
+  min-width: 2ch;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+#xeno-trials-v96[data-xt-step="fighters"] .xt-fighters {
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 6px;
+  max-height: clamp(254px, 44dvh, 520px);
+  padding: 4px;
+  scrollbar-color: #626a68 #101517;
+  scrollbar-gutter: stable;
+}
+
+#xeno-trials-v96 .xt-roster-drawers > p {
+  margin: 0;
+  padding: 6px 2px;
+}
+
+#xeno-trials-v96[data-xt-step="fighters"] .xt-fighter {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  border: 1px solid #465153;
+  background: #0c1215;
+  min-width: 0;
+}
+
+#xeno-trials-v96[data-xt-step="fighters"] .xt-fighter.selected {
+  border-color: var(--xt-amber);
+  box-shadow: 0 0 0 1px var(--xt-amber);
+  background: #292113;
+}
+
+#xeno-trials-v96 .xt-fighter > [data-xt-fighter] {
+  position: relative;
+  padding: 0;
+  color: var(--xt-crt);
+}
+
+#xeno-trials-v96 .xt-fighter > [data-xt-fighter]:focus-visible {
+  z-index: 1;
+  outline-offset: -3px;
+}
+
+#xeno-trials-v96 .xt-fighter .xt-fighter-power {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 1px 5px;
+  padding: 0 4px 5px;
+  color: #b5c4c0;
+  font: 600 10px/1.25 monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+#xeno-trials-v96 .xt-fighter-power b {
+  color: var(--xt-crt);
+}
+
+#xeno-trials-v96 .xt-fighter-thumbnail {
+  display: block;
+  width: 100%;
+  height: clamp(58px, 7vw, 92px);
+  padding: 4px 5px 0;
+  background: radial-gradient(ellipse at center, #526063, #182023 72%);
+  box-sizing: border-box;
+}
+
+#xeno-trials-v96 .xt-fighter.selected .xt-fighter-thumbnail {
+  background: radial-gradient(ellipse at center, #776041, #33261b 72%);
+}
+
+#xeno-trials-v96 .xt-fighter-thumbnail > :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#xeno-trials-v96 [data-owned="false"] .xt-fighter-thumbnail > :is(img, svg) {
+  filter: saturate(.48);
+}
+
+#xeno-trials-v96 .xt-local-preview-v222 {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+}
+
+#xeno-trials-v96 .xt-local-preview-v222 > b {
+  display: block;
+  width: min(100cqw, calc(100cqh * var(--xt-menu-ratio)));
+  aspect-ratio: var(--xt-menu-ratio);
+  background-repeat: no-repeat;
+}
+
+#xeno-trials-v96 :is(.xt-stage-scene, .xt-activity-image) > .xt-local-preview-v222 {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+#xeno-trials-v96 [data-owned="false"] .xt-local-preview-v222 {
+  filter: saturate(.48);
+}
+
+#xeno-trials-v96 .xt-offline-duel-v223 {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+#xeno-trials-v96 .xt-offline-duel-v223 p {
+  margin: 0;
+  color: var(--xt-dim);
+  font: .72rem/1.4 monospace;
+}
+
+#xeno-trials-v96 .xt-offline-library-v224 {
+  margin: 0 0 20px;
+  border: 1px solid var(--xt-line);
+  background: #0d151a;
+}
+
+#xeno-trials-v96 .xt-offline-library-v224 summary {
+  padding: 12px 16px;
+  color: var(--xt-amber);
+  cursor: pointer;
+  font: 600 .85rem/1.4 monospace;
+}
+
+#xeno-trials-v96 .xt-offline-library-v224 summary:focus-visible {
+  outline-offset: -3px;
+}
+
+#xeno-trials-v96 .xt-offline-library-v224 ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#xeno-trials-v96 .xt-offline-library-v224 li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--xt-line);
+}
+
+#xeno-trials-v96 .xt-offline-library-v224 li div {
+  display: grid;
+  gap: 3px;
+}
+
+#xeno-trials-v96 .xt-offline-library-v224 small,
+#xeno-trials-v96 .xt-offline-library-v224 p {
+  color: var(--xt-dim);
+  font: .75rem/1.4 monospace;
+}
+
+#xeno-trials-v96 .xt-offline-library-v224 p {
+  margin: 0;
+  padding: 0 16px 12px;
+}
+
+#xeno-trials-v96 .xt-offline-library-v224 p:empty {
+  padding: 0;
+}
+
+#xeno-trials-v96 .xt-fighter > [data-xt-fighter]:hover .xt-fighter-thumbnail {
+  box-shadow: inset 0 0 0 1px var(--xt-amber);
+}
+
+#xeno-trials-v96 .xt-fighter > button strong {
+  display: grid;
+  place-items: center;
+  min-height: 2.65em;
+  width: 100%;
+  padding: 5px 4px;
+  color: var(--xt-crt);
+  font: 750 12px/1.16 var(--xt-selection-type);
+  overflow-wrap: anywhere;
+}
+
+#xeno-trials-v96 .xt-fighter > :is(.xt-owned, .xt-unlock) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  border-top: 1px solid #465153;
+  background: #1c2528;
+  color: #f2d39a;
+  font: 700 10px/1.2 monospace;
+}
+
+#xeno-trials-v96 .xt-fighter > .xt-owned {
+  color: #c5ddd5;
+}
+
+#xeno-trials-v96 .xt-fighter > .xt-unlock:disabled {
+  cursor: not-allowed;
+  color: #bcbbb1;
+  background: #141a1e;
+}
+
+#xeno-trials-v96 .xt-lock {
+  position: relative;
+  width: 9px;
+  height: 6px;
+  margin-top: 4px;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+}
+
+#xeno-trials-v96 .xt-lock::before {
+  content: "";
+  position: absolute;
+  inset: -5px 1px auto;
+  height: 4px;
+  border: 1px solid currentColor;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) [data-xt="fighter-config"] {
+  padding: 14px;
+  border: 1px solid var(--xt-line);
+  border-top: 2px solid var(--xt-amber);
+  color: var(--xt-crt);
+  background: var(--xt-selection-panel);
+}
+
+#xeno-trials-v96[data-xt-step="fighters"] [data-xt="fighter-config"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+#xeno-trials-v96 [data-xt="fighter-config-title"] {
+  margin: 0;
+}
+
+#xeno-trials-v96 [data-xt="fighter-config"] label:has(> :is([name="playerVariant"],[name="opponentVariant"]):disabled) {
+  display: none;
+}
+
+#xeno-trials-v96 .xt-selection-rules {
+  margin: 0;
+  color: #d7d2c6;
+  font: 11px/1.5 monospace;
+}
+
+#xeno-trials-v96[data-xt-step="fighters"] [data-xt="doctrine"] {
+  margin: 0;
+  font-size: 12px;
+}
+
+#xeno-trials-v96 .xt-selection-hold {
+  margin: 0;
+  color: #f5cf89;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) [data-xt="fighter-config"] .button {
+  min-height: 44px;
+  white-space: normal;
+}
+
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) [data-xt="fighter-config"] .button.primary {
+  color: #201509;
+  background: var(--xt-amber);
+  border-color: var(--xt-amber);
+}
+
+#xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) [data-xt="fighter-config"] .button.primary:hover:not(:disabled) {
+  background: #ffdda0;
+}
+
+@media (max-width: 880px) {
+  #xeno-trials-v96[data-xt-step="fighters"] .xt-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #xeno-trials-v96[data-xt-step="fighters"] .xt-fighters {
+    max-height: clamp(230px, 37dvh, 390px);
+  }
+}
+
+@media (max-width: 640px) {
+  #xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) .xt-terminal-header {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
+    text-align: start;
+  }
+
+  #xeno-trials-v96:is([data-xt-step="fighters"],[data-xt-step="target"]) .xt-terminal-header > button {
+    flex: 0 0 auto;
+    max-width: 38%;
+    white-space: normal;
+  }
+
+  #xeno-trials-v96 .xt-selection-preview,
+  #xeno-trials-v96 .xt-selection-preview[data-slot="target"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "art" "identity" "dossier";
+    grid-template-rows: auto 1fr auto;
+    align-items: stretch;
+    text-align: start;
+  }
+
+  #xeno-trials-v96 .xt-specimen-window {
+    height: clamp(96px, 26vw, 155px);
+    padding: 5px 7px;
+  }
+
+  #xeno-trials-v96 .xt-specimen-identity {
+    align-content: start;
+    gap: 5px;
+    padding: 4px 8px 9px;
+  }
+
+  #xeno-trials-v96 .xt-specimen-identity > strong {
+    font-size: clamp(17px, 4.9vw, 30px);
+  }
+
+  #xeno-trials-v96 [data-slot="target"] .xt-specimen-stats {
+    justify-content: flex-start;
+  }
+
+  #xeno-trials-v96 .xt-specimen-stats {
+    gap: 4px 7px;
+  }
+
+  #xeno-trials-v96 .xt-specimen-stats dt {
+    font-size: 9px;
+  }
+
+  #xeno-trials-v96[data-xt-step="fighters"] .xt-fighters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #xeno-trials-v96 .xt-roster-pages {
+    justify-content: space-between;
+  }
+
+  #xeno-trials-v96 [data-xt="roster-selection"] {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 340px) {
+  #xeno-trials-v96[data-xt-step="fighters"] .xt-fighters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The photo-textured chassis is sliced at the edges of the clear aperture.
+   The same sprite keeps its corner guards intact as the viewport changes. */
+html.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"] {
+  --xt-crt: #eaf0e5;
+  --xt-amber: #f3c46d;
+  --xt-dim: #b6c1bc;
+  --xt-line: #495353;
+  --xt-bezel: clamp(28px, 4.8vw, 78px);
+  --xt-tablet-cap: clamp(48px, 6.5dvh, 74px);
+  --xt-tablet-foot: clamp(52px, 6.8dvh, 78px);
+  --xt-tablet-left: max(var(--xt-bezel), env(safe-area-inset-left));
+  --xt-tablet-right: max(var(--xt-bezel), env(safe-area-inset-right));
+  --xt-tablet-frame-top: calc(var(--xt-tablet-cap) + env(safe-area-inset-top));
+  --xt-tablet-frame-bottom: calc(var(--xt-tablet-foot) + env(safe-area-inset-bottom));
+  --xt-tablet-top: var(--xt-tablet-frame-top);
+  --xt-tablet-bottom: var(--xt-tablet-frame-bottom);
+  --xt-tablet-rail-top: env(safe-area-inset-top);
+  --xt-tablet-rail-height: var(--xt-tablet-cap);
+  --xt-tablet-dock: calc(env(safe-area-inset-bottom) + (var(--xt-tablet-foot) - 44px) / 2);
+  isolation: isolate;
+  background: #0b0f10;
+}
+
+#xeno-trials-v96[data-xt-step="combat"]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: 4;
+  box-sizing: border-box;
+  border: solid #303735;
+  border-width: var(--xt-tablet-frame-top) var(--xt-tablet-right) var(--xt-tablet-frame-bottom) var(--xt-tablet-left);
+  border-image: url("assets/openai/xeno-trials-v216/tablet-chassis.png") 166 147 166 147 stretch;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-tablet-rail {
+  position: absolute;
+  z-index: 9;
+  inset: var(--xt-tablet-rail-top) var(--xt-tablet-right) auto var(--xt-tablet-left);
+  box-sizing: border-box;
+  height: var(--xt-tablet-rail-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: clamp(5px, 1vw, 16px);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-tablet-identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 12px);
+  min-width: 0;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border: 1px solid #646c65;
+  border-radius: 3px;
+  background: #10181af0;
+  box-shadow: inset 0 0 8px #000a, 0 1px 2px #0008;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-tablet-identity .xt-terminal-mark {
+  font-size: 30px;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-tablet-identity .xt-terminal-mark > span {
+  font-size: 23px;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-tablet-identity > div {
+  display: grid;
+  gap: 3px;
+  color: #cbd1cb;
+  font: 9px/1.1 monospace;
+  letter-spacing: .1em;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-tablet-identity strong {
+  color: #f2ede0;
+  font: 800 clamp(10px, 1.1vw, 15px)/1 system-ui, sans-serif;
+  letter-spacing: .08em;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-tablet-fullscreen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  font-size: 9px;
+  background: #151c20;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-tablet-fullscreen[aria-pressed="true"] {
+  color: var(--xt-amber);
+  border-color: var(--xt-amber);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-tablet-fullscreen > span {
+  width: 13px;
+  height: 13px;
+  border: 2px solid currentColor;
+  clip-path: polygon(0 0, 38% 0, 38% 38%, 62% 38%, 62% 0, 100% 0,
+    100% 38%, 62% 38%, 62% 62%, 100% 62%, 100% 100%, 62% 100%,
+    62% 62%, 38% 62%, 38% 100%, 0 100%, 0 62%, 38% 62%, 38% 38%, 0 38%);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="combat-panel"] {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  box-sizing: border-box;
+  padding: var(--xt-tablet-top) var(--xt-tablet-right) var(--xt-tablet-bottom) var(--xt-tablet-left);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-arena {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-area: 1 / 1;
+  align-self: stretch;
+  place-items: center;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
+  background: #090e11;
+  box-shadow: 0 0 0 1px #596363;
+}
+
+/* Canvas and HUD share the 1000 × 560 picture, including when it letterboxes. */
+#xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen {
+  position: relative;
+  width: min(100cqw, calc(100cqh * 25 / 14));
+  aspect-ratio: 25 / 14;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: fill;
+  touch-action: none;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-match-hud {
+  inset: 0 0 auto;
+  width: auto;
+  max-width: none;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr) clamp(40px, 10cqw, 96px) minmax(0, 1fr);
+  gap: clamp(3px, .85cqw, 12px);
+  padding: clamp(5px, 1.35cqw, 18px) clamp(6px, 2.1cqw, 30px);
+  border: 0;
+  background: linear-gradient(#050b0eef, #071416c4 82%, #0815183d);
+  box-shadow: none;
+  pointer-events: none;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-match-hud[data-horde="true"] {
+  grid-template-columns: minmax(0, 1fr) clamp(40px, 12cqw, 112px) minmax(0, 1fr);
+  gap: clamp(3px, .85cqw, 12px);
+  padding: clamp(5px, 1.35cqw, 18px) clamp(6px, 2.1cqw, 30px);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals {
+  grid-template: auto / minmax(0, 1fr) auto;
+  gap: 3px 6px;
+  align-items: center;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals-opponent {
+  grid-template-columns: auto minmax(0, 1fr);
+  text-align: right;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals > :is(.xt-side, .xt-hp-meter, .xt-parry-status-v208) {
+  grid-column: 1 / -1;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals > .xt-side {
+  grid-row: 1;
+  color: var(--xt-amber);
+  font-size: clamp(8px, .92cqw, 12px);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals-opponent > .xt-side {
+  color: #b1e4ef;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals > :is(strong, [data-xt$="-hp-value"]) {
+  grid-row: 2;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals > strong {
+  font-size: clamp(10px, 2.1cqw, 25px);
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vital-value {
+  font-size: clamp(8px, 1.1cqw, 13px);
+  white-space: nowrap;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals .xt-hp-meter {
+  grid-row: 3;
+  height: clamp(6px, 1cqw, 13px);
+  border: 1px solid #829b996e;
+  background: #243538;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-hp-meter[data-low="false"]::-webkit-progress-value {
+  background: linear-gradient(#fff2ab, #d5a64b);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals-opponent .xt-hp-meter[data-low="false"]::-webkit-progress-value {
+  background: linear-gradient(#d2f9ff, #69a9bc);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-hp-meter[data-low="false"]::-moz-progress-bar {
+  background: linear-gradient(#fff2ab, #d5a64b);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals-opponent .xt-hp-meter[data-low="false"]::-moz-progress-bar {
+  background: linear-gradient(#d2f9ff, #69a9bc);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals :is(.xt-stamina-meter, .xt-super-meter-v148) {
+  height: clamp(3px, .38cqw, 5px);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals :is(.xt-stamina-value, .xt-stamina-meter) {
+  grid-row: 4;
+  margin: 0;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals :is(.xt-super-value-v148, .xt-super-meter-v148) {
+  grid-row: 5;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-parry-status-v208 {
+  grid-row: 6;
+  font-size: clamp(7px, .94cqw, 11px);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals-player :is(.xt-stamina-meter, .xt-super-meter-v148),
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals-opponent > .xt-vital-value {
+  grid-column: 1;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals-player > .xt-vital-value,
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals-opponent > :is(strong, .xt-stamina-meter, .xt-super-meter-v148) {
+  grid-column: 2;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-match-clock {
+  align-self: start;
+  justify-content: start;
+  gap: 2px;
+  border-inline: 1px solid #85908945;
+  background: #0b1014b8;
+  font-size: clamp(7px, 1cqw, 12px);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-match-clock [data-xt="clock"] {
+  font-size: clamp(19px, 4.5cqw, 60px);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-match-clock [data-xt="score"] {
+  margin: 0;
+  font-size: clamp(9px, 1.4cqw, 19px);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-horde-telemetry {
+  min-width: 0;
+  padding-inline-start: clamp(3px, 1cqw, 13px);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-horde-counter-row {
+  gap: clamp(3px, 1cqw, 12px);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-horde-counter-row strong {
+  font-size: clamp(13px, 2.7cqw, 28px);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="input-device"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-hud-meta-v186:not(:has([data-xt="retry-checkpoint"]:not([hidden]), [data-xt="checkpoint-status"]:not(:empty))) {
+  display: none;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > .xt-practice-hud-v207 {
+  inset: auto auto 6px 6px;
+  width: min(26rem, calc(100% - 12px));
+  max-height: 42%;
+  background: #0b1419ed;
+  border-color: #51696e;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] > .xt-terminal-header {
+  right: var(--xt-tablet-right);
+  bottom: var(--xt-tablet-dock);
+  padding: 0;
+  margin: 0;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] [data-xt="combat-panel"] > .xt-actions {
+  grid-area: auto;
+  left: var(--xt-tablet-left);
+  bottom: var(--xt-tablet-dock);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-actions [data-xt="taunt"] {
+  display: none;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] :is(
+  [data-xt="combat-panel"] > .xt-actions, .xt-terminal-header
+) > .button {
+  min-height: 44px;
+  border-color: #666e69;
+  background: linear-gradient(#283033, #1a2224);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-pause-overlay-v119 {
+  z-index: 13;
+  inset: var(--xt-tablet-top) var(--xt-tablet-right) var(--xt-tablet-bottom) var(--xt-tablet-left);
+  display: grid;
+  justify-items: center;
+  align-content: safe center;
+  padding: clamp(8px, 2.8vw, 32px);
+  border: 1px solid #646f6b;
+  box-shadow: inset 0 0 0 3px #20292a;
+  background: #0b1316f7;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] :is(.xt-pause-main, .xt-command-list) {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-pause-main {
+  width: min(100%, 380px);
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-pause-main > h2 {
+  margin: 0 0 8px;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-command-list {
+  width: min(100%, 1050px);
+  text-align: start;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-command-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #596761;
+  padding-bottom: 7px;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-command-heading h2 {
+  font-size: clamp(18px, 3vw, 30px);
+  margin: 0;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-command-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-command-columns > section {
+  min-width: 0;
+  padding: clamp(7px, 1.4vw, 16px);
+  border: 1px solid #4d5a5b;
+  background: #152022;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-command-list :is(h3, p, dl, dd) {
+  margin: 0;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-command-columns :is(h3, p) {
+  margin-bottom: 8px;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-command-columns dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding-block: 4px;
+  border-bottom: 1px solid #6f81774b;
+  font-size: 11px;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-command-columns kbd {
+  padding: 2px 4px;
+  border: 1px solid #5f6d60;
+  color: #ffdf9c;
+  background: #0b1214;
+  font: 10px/1.8 monospace;
+  white-space: normal;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-touch-map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 8px;
+  border: 1px solid #626e65;
+}
+
+#xeno-trials-v96[data-xt-step="combat"] .xt-touch-map span {
+  display: grid;
+  place-items: center;
+  min-height: 35px;
+  padding: 3px;
+  border: 1px solid #455956;
+  text-align: center;
+  color: #edebdf;
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 530px) {
+  #xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > .xt-practice-hud-v207 {
+    gap: .35rem;
+    padding: .5rem;
+  }
+
+  #xeno-trials-v96[data-xt-step="combat"] .xt-practice-hud-v207 [data-xt="practice-target"] {
+    order: -1;
+    font-size: .875rem;
+    line-height: 1.25;
+  }
+
+  #xeno-trials-v96[data-xt-step="combat"] :is(.xt-side, .xt-clock-unit, .xt-stamina-value, .xt-super-value-v148, .xt-horde-link) {
+    display: none;
+  }
+
+  #xeno-trials-v96[data-xt-step="combat"] .xt-vitals :is(.xt-stamina-meter, .xt-super-meter-v148) {
+    grid-column: 1 / -1;
+  }
+
+  #xeno-trials-v96[data-xt-step="combat"] .xt-match-clock [data-xt="round"] {
+    font-size: 7px;
+  }
+
+  #xeno-trials-v96[data-xt-step="combat"] :is(.xt-horde-counter-row span, .xt-horde-phase, .xt-horde-total) {
+    font-size: 7px;
+    line-height: 1.1;
+  }
+
+  #xeno-trials-v96[data-xt-step="combat"] :is(.xt-operation-hud-v188, .xt-boss-hud-v186) {
+    margin: 0;
+    padding-top: 2px;
+    gap: 2px 5px;
+    font-size: 8px;
+  }
+
+  #xeno-trials-v96[data-xt-step="combat"] .xt-operation-hud-v188 [data-xt="operation-hint"] {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) and (min-height: 500px) and (max-aspect-ratio: 3/4) {
+  #xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen:has(> .xt-practice-hud-v207:not([hidden])) {
+    overflow: visible;
+  }
+
+  #xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > .xt-practice-hud-v207 {
+    inset: calc(100% + 8px) 6px auto;
+    width: auto;
+    max-height: calc((100cqh - 56cqw) / 2 - 14px);
+  }
+}
+
+@media (orientation: portrait) {
+  html.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"] {
+    --xt-bezel: clamp(14px, 4vw, 31px);
+    --xt-tablet-cap: clamp(23px, 4.6vw, 39px);
+    --xt-tablet-foot: clamp(25px, 5.6vw, 42px);
+    --xt-tablet-rail-top: var(--xt-tablet-frame-top);
+    --xt-tablet-rail-height: 48px;
+    --xt-tablet-top: calc(var(--xt-tablet-frame-top) + var(--xt-tablet-rail-height));
+    --xt-tablet-bottom: calc(var(--xt-tablet-frame-bottom) + 54px);
+    --xt-tablet-dock: calc(var(--xt-tablet-frame-bottom) + 5px);
+  }
+
+  #xeno-trials-v96[data-xt-step="combat"]::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 5;
+    inset: auto var(--xt-tablet-right) var(--xt-tablet-frame-bottom) var(--xt-tablet-left);
+    height: 54px;
+    border-top: 1px solid #485457;
+    background: #171e21;
+  }
+
+  #xeno-trials-v96[data-xt-step="combat"] .xt-tablet-rail {
+    border-bottom: 1px solid #4e5958;
+    background: #171e21;
+  }
+}
+
+@media (max-width: 760px) {
+  #xeno-trials-v96[data-xt-step="combat"] .xt-command-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #xeno-trials-v96[data-xt-step="combat"] [data-xt="combat-panel"] > .xt-actions {
+    max-width: calc(100% - var(--xt-tablet-left) - var(--xt-tablet-right) - 110px);
+  }
+
+  #xeno-trials-v96[data-xt-step="combat"] [data-xt="return"] {
+    max-width: 110px;
+    margin: 0;
+    padding: 4px 7px;
+    white-space: normal;
+  }
+}
+
+@media (orientation: portrait) and (pointer: coarse) {
+  #xeno-trials-v96[data-xt-step="combat"] .xt-command-columns > section:last-child {
+    order: -1;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 370px) {
+  #xeno-trials-v96[data-xt-step="combat"] .xt-tablet-identity .xt-terminal-mark {
+    display: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  html.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"] {
+    --xt-bezel: clamp(16px, 2.7vw, 25px);
+  }
 }

@@ -1325,6 +1325,9 @@ import { REVIEW_DECISIONS_B_BASELINE_20261206, REVIEW_DECISIONS_B_SUCCESSORS_202
 // BEGIN POST-PASSE-12 IMPORT REVIEW_DECISIONS_C_SUCCESSORS_20261206
 import { REVIEW_DECISIONS_C_BASELINE_20261206, REVIEW_DECISIONS_C_SUCCESSORS_20261206, reviewedReviewDecisionsC20261206 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT REVIEW_DECISIONS_C_SUCCESSORS_20261206
+// BEGIN POST-PASSE-12 IMPORT XENO_TRIALS_V250_PORT_SUCCESSORS_20261206
+import { XENO_TRIALS_V250_PORT_BASELINE_20261206, XENO_TRIALS_V250_PORT_SUCCESSORS_20261206, reviewedXenoTrialsV250Port20261206 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT XENO_TRIALS_V250_PORT_SUCCESSORS_20261206
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3470,3 +3473,33 @@ test('post-passe-12 tail link REVIEW_DECISIONS_C_SUCCESSORS_20261206 admits exac
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST REVIEW_DECISIONS_C_SUCCESSORS_20261206
+
+// BEGIN POST-PASSE-12 TEST XENO_TRIALS_V250_PORT_SUCCESSORS_20261206
+test('post-passe-12 tail link XENO_TRIALS_V250_PORT_SUCCESSORS_20261206 admits exactly its reviewed bytes', () => {
+  assert.equal(XENO_TRIALS_V250_PORT_BASELINE_20261206, '841c3489499f07c1b3c1714d70da118abfb4f804');
+  assert.deepEqual(Object.keys(XENO_TRIALS_V250_PORT_SUCCESSORS_20261206), ["docs/development/AUDIT_CONTENU_V188.md", "docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-native-rig-catalog-v163.mjs", "scripts/verify-native-rig-terminal-v163.mjs", "scripts/verify-public-release-v86.mjs", "scripts/verify-trials-navigation-v163.mjs", "scripts/verify-xeno-arbiter-protocols-v191.mjs", "scripts/verify-xeno-trials-acid-v152.mjs", "scripts/verify-xeno-trials-actions-v199.mjs", "scripts/verify-xeno-trials-animation-audio-i18n-v189.mjs", "scripts/verify-xeno-trials-animation-coverage-v189.mjs", "scripts/verify-xeno-trials-animation-coverage-v191.mjs", "scripts/verify-xeno-trials-animation-ui-v189.mjs", "scripts/verify-xeno-trials-castes-v151.mjs", "scripts/verify-xeno-trials-controls-v150.mjs", "scripts/verify-xeno-trials-feedback-v149.mjs", "scripts/verify-xeno-trials-franchise-stage-render-v192.mjs", "scripts/verify-xeno-trials-franchise-stage-ui-v192.mjs", "scripts/verify-xeno-trials-gamepad-v186.mjs", "scripts/verify-xeno-trials-grapple-v153.mjs", "scripts/verify-xeno-trials-horde-ui-v180.mjs", "scripts/verify-xeno-trials-plan-v146.mjs", "scripts/verify-xeno-trials-presentations-v156.mjs", "scripts/verify-xeno-trials-priorities-v197.mjs", "scripts/verify-xeno-trials-priority-actions-v204.mjs", "scripts/verify-xeno-trials-rig-v154.mjs", "scripts/verify-xeno-trials-roster-v179.mjs", "scripts/verify-xeno-trials-sequences-v155.mjs", "scripts/verify-xeno-trials-signatures-v147.mjs", "scripts/verify-xeno-trials-stage-hazards-v188.mjs", "scripts/verify-xeno-trials-supers-v148.mjs", "scripts/verify-xeno-trials-ui-v186.mjs", "scripts/verify-xeno-trials-v145.mjs", "src/app.js", "src/i18n-auto-v185.js", "src/xeno-trials-action-atlas-v199.js", "src/xeno-trials-animation-coverage-v199.js", "src/xeno-trials-audio-v189.js", "src/xeno-trials-capture-v163.js", "src/xeno-trials-combat-contract-v186.js", "src/xeno-trials-data-v96.js", "src/xeno-trials-duel-checkpoint-v197.js", "src/xeno-trials-engine-v96.js", "src/xeno-trials-gamepad-v186.js", "src/xeno-trials-grapple-v153.js", "src/xeno-trials-horde-checkpoint-v186.js", "src/xeno-trials-horde-ui-v180.js", "src/xeno-trials-horde-v180.js", "src/xeno-trials-modes-v119.js", "src/xeno-trials-operation-presentation-v188.js", "src/xeno-trials-operations-v188.js", "src/xeno-trials-pilot-sequences-v197.js", "src/xeno-trials-progress-v96.js", "src/xeno-trials-purge-presentation-v204.js", "src/xeno-trials-reinforcements-v201.js", "src/xeno-trials-rig-v154.js", "src/xeno-trials-roster-v179.js", "src/xeno-trials-runtime-v96.js", "src/xeno-trials-scale-v110.js", "src/xeno-trials-sequences-v155.js", "src/xeno-trials-sprite-atlas-v188.js", "src/xeno-trials-sprite-atlas-v189.js", "src/xeno-trials-sprite-atlas-v191.js", "src/xeno-trials-stage-hazards-render-v188.js", "src/xeno-trials-stage-hazards-v188.js", "src/xeno-trials-ui-v96.js", "sw.js", "xeno-trials-fullscreen-v119.css", "xeno-trials-v96.css"]);
+  for (const [path, receipt] of Object.entries(XENO_TRIALS_V250_PORT_SUCCESSORS_20261206)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedXenoTrialsV250Port20261206(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedXenoTrialsV250Port20261206(path, digest), /Broken xeno\-trials\-v250\-port source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST XENO_TRIALS_V250_PORT_SUCCESSORS_20261206

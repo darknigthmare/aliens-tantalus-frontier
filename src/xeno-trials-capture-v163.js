@@ -4,6 +4,9 @@
 import { XENO_TRIALS_CAPTURE_ATLASES_V163 } from './xeno-trials-capture-data-v163.js';
 import { getXenoTrialsFighterV96, getXenoTrialsArtV96 } from './xeno-trials-data-v96.js';
 import { getXenoTrialsRenderMetricsV110 } from './xeno-trials-scale-v110.js';
+import { getXenoTrialsSpriteAtlasV188, getXenoTrialsSpriteLayoutV188 } from './xeno-trials-sprite-atlas-v188.js';
+import { getXenoTrialsSpriteAtlasV189, getXenoTrialsSpriteLayoutV189 } from './xeno-trials-sprite-atlas-v189.js';
+import { getXenoTrialsRuntimeSpriteAtlas, getXenoTrialsSpriteLayoutV191 } from './xeno-trials-sprite-atlas-v191.js';
 import { getXenoTrialsRigV154, getXenoTrialsRigCueV154, getXenoTrialsRigMeshV154,
  sampleXenoTrialsRigV154, projectXenoTrialsMeshPointV157, xenoTrialsTriangleAreaV154 } from './xeno-trials-rig-v154.js';
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
@@ -30,9 +33,9 @@ function worldPoint(rig,metrics,fighter,p){
   450-fighter.y+(p[1]-metrics.bottom*rig.sourceHeight)*metrics.height/rig.sourceHeight];
 }
 const nonfolding=(mesh,vertices)=>vertices.every(validPoint)&&mesh.triangles.every(ids=>xenoTrialsTriangleAreaV154(...ids.map(i=>vertices[i]))>=xenoTrialsTriangleAreaV154(...ids.map(i=>mesh.vertices[i].source))*.2);
-function limbMeasures(rig,before,after){
+function limbMeasures(rig,before,after,pattern=/^(upper|fore|hand)/){
  const measures=[];
- for(const bone of rig.bones.filter(b=>/^(upper|fore|hand)/.test(b.id))){
+ for(const bone of rig.bones.filter(b=>pattern.test(b.id))){
   const points=[before,after].map(frame=>[bone.pivot,bone.tip].map(p=>projectXenoTrialsMeshPointV157(rig,frame,p)));
   if(points.flat().some(p=>!validPoint(p)))return null;
   const [[a,b],[c,d]]=points,ratio=distance(c,d)/distance(a,b);
@@ -63,6 +66,7 @@ function activeRecord(match){
  if(match?.phase!=='active'||!Array.isArray(match.fighters))return null;
  const hold=match.grappleV153;
  if(hold){
+  if(hold.grabIdV212)return null;
   const attacker=match.fighters.find(f=>f.side===hold.attacker),target=match.fighters.find(f=>f.side===hold.target);
   if(!attacker||!target)return null;
   const direction=Math.sign(hold.targetX-hold.attackerX);
@@ -204,16 +208,189 @@ export function getXenoTrialsCaptureReceiptV163(view,role){
   bounds:{...view.layout.bounds},floor:view.layout.ground,supportY:view.layout.frame.supportY,scale:view.layout.scale,
   engineBodiesUnchanged:true,referenceStatus:view.sourceStatus,statureMethod:view.layout.frame.statureMethod};
 }
+const groundAtlases = [[getXenoTrialsRuntimeSpriteAtlas, getXenoTrialsSpriteLayoutV191],
+ [getXenoTrialsSpriteAtlasV189, getXenoTrialsSpriteLayoutV189], [getXenoTrialsSpriteAtlasV188, getXenoTrialsSpriteLayoutV188]];
+function getGroundPlateV210(target, art, metrics, images, supportIndex) {
+ for (const [getAtlas, layoutAtlas] of groundAtlases) {
+  const source = getAtlas(target, art);
+  const frame = source?.frames.find(value => value.id === 'ko-ground');
+  if (!frame) continue;
+  const { path, sha256, width, height } = source.texture;
+  const atlas = { path, sourceSha256: sha256, sourceWidth: width, sourceHeight: height };
+  if (!ready(images?.get(path), atlas)) continue;
+  const placement = layoutAtlas(source, frame, metrics, { x: target.x, y: 450, facing: target.facing });
+  const support = placement?.supports[supportIndex];
+  if (!validPoint(support) || Math.abs(support[1] - 450) > 8 || Math.abs(placement.bounds.bottom - 450) > 2) continue;
+  return { atlas, groundPlate: true,
+   layout: { ...placement, frame, ground: 450, rootX: target.x, contacts: { supportNear: support } } };
+ }
+ return null;
+}
+function getFloorPair(attacker, target, images, exactRig = null, groundSupport = null) {
+ const direction = Math.sign(target.x - attacker.x);
+ if (!direction || attacker.facing !== direction) return null;
+ const targetArt = getXenoTrialsArtV96(target.id, target.variant);
+ const rig = exactRig || getXenoTrialsRigV154(getXenoTrialsFighterV96(attacker.id), getXenoTrialsArtV96(attacker.id, attacker.variant));
+ if (!rig || !ready(images?.get(rig.path), rig)) return null;
+ const attackerMetrics = getXenoTrialsRenderMetricsV110(attacker.id, attacker.variant);
+ const targetMetrics = getXenoTrialsRenderMetricsV110(target.id, target.variant);
+ let plate;
+ if (Number.isInteger(groundSupport)) plate = getGroundPlateV210(target, targetArt, targetMetrics, images, groundSupport);
+ else {
+  const atlas = getXenoTrialsCaptureAtlasV163(getXenoTrialsFighterV96(target.id), targetArt);
+  if (!atlas || !ready(images?.get(atlas.path), atlas)) return null;
+  const layout = frameLayout(atlas, 3, targetMetrics, target.x, direction, 450);
+  if (layout.frame.fullFloorPin) plate = { atlas, layout };
+ }
+ const clip = Object.hasOwn(rig.poses, 'release') ? 'release' : Object.hasOwn(rig.poses, 'recover') ? 'recover' : 'recovery';
+ const rest = sampleXenoTrialsRigV154(rig, { clip, progress: 1, elapsed: .25, role: 'captor' });
+ if (!rest || !plate) return null;
+ return { attacker, target, rig, attackerMetrics, rest, ...plate };
+}
+function drawnAnchor(pair, pose, key) {
+ return worldPoint(pair.rig, pair.attackerMetrics, pair.attacker,
+  projectXenoTrialsMeshPointV157(pair.rig, pose, pair.rig.contacts[key].point));
+}
+function clawLock(pair, targetAnchor) {
+ const { rig, attackerMetrics, attacker } = pair;
+ const approach = sampleXenoTrialsRigV154(rig, { clip: 'restraint', progress: 1, elapsed: .12, role: 'captor' });
+ if (!approach) return null;
+ const hold = pairedCaptor(rig, approach, attackerMetrics, attacker, [drawnAnchor(pair, approach, 'handNear'), targetAnchor]);
+ const contactGap = distance(drawnAnchor(pair, hold, 'handFar'), targetAnchor);
+ if (!Number.isFinite(contactGap) || contactGap > 8) return null;
+ return { ...pair, hold, targetAnchor, contactGap, contactKey: 'handFar' };
+}
+/** Use the ankle anchor of the native floor plate at the terminal engine root. */
+export function getXenoTrialsFloorLockV207(attacker, target, images) {
+ const pair = getFloorPair(attacker, target, images);
+ return pair && clawLock(pair, pair.layout.contacts.supportNear);
+}
+export function getXenoTrialsCircuitLockV208(attacker, target, images, fixture) {
+ const pair = getFloorPair(attacker, target, images);
+ if (!pair) return null;
+ const { hips, neck } = pair.layout.contacts;
+ if (hips[0] < fixture.left + 8 || hips[0] > fixture.right - 8 || neck[0] < fixture.left || neck[0] > fixture.right) return null;
+ const fromLeft = pair.layout.direction > 0;
+ const pad = fromLeft ? fixture.pads[0] : fixture.pads[1];
+ if (fromLeft ? attacker.x >= fixture.left : attacker.x <= fixture.right) return null;
+ const lock = clawLock(pair, pad);
+ return lock && lock.contactGap <= 5 ? { ...lock, fixture, motion: fixture.kind || 'circuit' } : null;
+}
+export function getXenoTrialsBootLockV208(attacker, target, images, contactKey) {
+ const pair = getFloorPair(attacker, target, images);
+ const counterKey = contactKey === 'footNear' ? 'footFar' : 'footNear';
+ return pair && getSupportLock(pair, { contactKey, supportKeys: [counterKey], motion: 'boot', liftHeight: 6, range: 13, revision: 208 });
+}
+export function getXenoTrialsSupportLockV209(attacker, target, images, rig, profile) {
+ const pair = getFloorPair(attacker, target, images, rig);
+ return pair && getSupportLock(pair, profile);
+}
+export function getXenoTrialsGroundSupportLockV210(attacker, target, images, rig, profile, supportIndex) {
+ const pair = getFloorPair(attacker, target, images, rig, supportIndex);
+ if (!pair) return null;
+ if (profile.motion !== 'claw') return getSupportLock(pair, profile);
+ const lock = clawLock(pair, pair.layout.contacts.supportNear);
+ return lock && { ...lock, motion: 'claw', revision: 210 };
+}
+export function getXenoTrialsGroundApproachLockV213(attacker, target, images, rig, profile, supportIndex, arena) {
+ const pair = getFloorPair(attacker, target, images, rig, supportIndex);
+ if (!pair || ![profile.contactKey, ...profile.supportKeys].every(key => rig.contacts[key])) return null;
+ const direction = attacker.facing;
+ const targetAnchor = pair.layout.contacts.supportNear;
+ const front = drawnAnchor(pair, pair.rest, profile.contactKey);
+ const ideal = direction * (targetAnchor[0] - front[0]);
+ const edge = direction === 1 ? pair.layout.bounds.left : pair.layout.bounds.right;
+ const planted = [...profile.supportKeys.map(key => drawnAnchor(pair, pair.rest, key)[0]), ...(profile.walkSupports || [])];
+ const room = Math.min(...planted.map(x => direction * (edge - x) - 2));
+ const boundary = Math.min(direction === 1 ? arena.right - attacker.x : attacker.x - arena.left,
+  direction * (target.x - attacker.x) - 4);
+ const distanceToContact = Math.min(ideal, room, boundary, 76);
+ if (!Number.isFinite(distanceToContact) || distanceToContact < 8) return null;
+ const offset = distanceToContact * direction;
+ const shifted = { ...pair, attacker: { ...attacker, x: attacker.x + offset } };
+ const lock = getSupportLock(shifted, profile, targetAnchor);
+ return lock && { ...lock, attacker, offset, contactX: shifted.attacker.x };
+}
+export function getXenoTrialsFixtureSupportLockV210(attacker, target, images, rig, profile, fixture) {
+ const pair = getFloorPair(attacker, target, images, rig);
+ if (!pair) return null;
+ const { hips, neck } = pair.layout.contacts;
+ if (hips[0] < fixture.left + 8 || hips[0] > fixture.right - 8 || neck[0] < fixture.left || neck[0] > fixture.right) return null;
+ const fromLeft = pair.layout.direction > 0;
+ if (fromLeft ? attacker.x >= fixture.left : attacker.x <= fixture.right) return null;
+ const anchor = fixture.pads[fromLeft ? 0 : 1];
+ const lock = getSupportLock(pair, { ...profile, motion: fixture.kind }, anchor);
+ return lock && lock.contactGap <= 5 ? { ...lock, fixture } : null;
+}
+function getSupportLock(pair, { contactKey, supportKeys, motion, liftHeight, range, revision }, targetAnchor = pair.layout.contacts.supportNear) {
+ const { rig, attackerMetrics, attacker, rest } = pair;
+ const source = rig.contacts[contactKey]?.point;
+ const supports = supportKeys.map(key => rig.contacts[key]?.point);
+ if (!source || supports.some(value => !value)) return null;
+ const shoe = drawnAnchor(pair, rest, contactKey);
+ if (distance(shoe, targetAnchor) > range) return null;
+ const mesh = getXenoTrialsRigMeshV154(rig);
+ const weights = mesh.vertices.map(({ source: point }) => smooth((point[1] - source[1] + 320) / 200)
+  * smooth(Math.min(...supports.map(support => distance(point, support))) / 155)
+  * Math.exp(-(((point[0] - source[0]) / 155) ** 2 + ((point[1] - source[1]) / 240) ** 2)));
+ const field = { ...rest, vertices: weights.map(weight => [weight, 0]) };
+ const response = projectXenoTrialsMeshPointV157(rig, field, source)?.[0];
+ if (!response || response < .08) return null;
+ const dx = (targetAnchor[0] - shoe[0]) * rig.sourceWidth / (attackerMetrics.width * attacker.facing * rig.sourceFacing * response);
+ const dy = (targetAnchor[1] - shoe[1]) * rig.sourceHeight / (attackerMetrics.height * response);
+ const deform = (xOffset, yOffset) => ({ ...rest, vertices: rest.vertices.map(([x, y], id) => [x + xOffset * weights[id], y + yOffset * weights[id]]) });
+ const hold = deform(dx, dy);
+ const lift = deform(dx * .66, -liftHeight * rig.sourceHeight / (attackerMetrics.height * response));
+ const contactGap = distance(drawnAnchor(pair, hold, contactKey), targetAnchor);
+ const stable = frame => supportKeys.every(key => distance(drawnAnchor(pair, rest, key), drawnAnchor(pair, frame, key)) <= 1.5);
+ if (!nonfolding(mesh, lift.vertices) || !nonfolding(mesh, hold.vertices) || !stable(lift) || !stable(hold)
+  || ![lift, hold].every(frame => limbMeasures(rig, rest, frame, /^(thigh|shin|foot)/)) || contactGap > 8
+  || drawnAnchor(pair, lift, contactKey)[1] >= shoe[1] - 2) return null;
+ return { ...pair, hold, lift, targetAnchor, contactGap, contactKey, supportKeys, motion, revision };
+}
+export function sampleXenoTrialsFloorLockV207(lock, gain) {
+ const { rig, rest, hold, lift, motion, revision = 208 } = lock;
+ const afterLift = lift && gain >= .5;
+ const from = afterLift ? lift : rest, to = lift && !afterLift ? lift : hold;
+ const blend = smooth(lift ? gain * 2 - Number(afterLift) : gain);
+ const vertices = from.vertices.map((point, index) => point.map((value, axis) => value * (1 - blend) + to.vertices[index][axis] * blend));
+ const frame = { ...hold, clip: motion ? `${motion}-lock-v${revision}` : 'floor-lock-v207', active: true, vertices,
+  animation: motion ? `original-native-${motion}-lock-v${revision}` : 'original-native-floor-lock-v207' };
+ frame.contacts = projectContacts(rig, frame);
+ return frame;
+}
+function paintCaptureFrame(ctx, image, layout, alpha) {
+ if (alpha <= 0) return;
+ const [x0, y0, x1, y1] = layout.frame.rect;
+ ctx.save();
+ try {
+  ctx.globalAlpha *= alpha;
+  ctx.translate(layout.originX, layout.originY);
+  ctx.scale(layout.direction * layout.scale, layout.scale);
+  ctx.drawImage(image, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
+ } finally { ctx.restore(); }
+}
+export function drawXenoTrialsFloorLockTargetV207(ctx, image, lock, alpha) {
+ if (!ready(image, lock.atlas) || typeof ctx?.drawImage !== 'function') return null;
+ if (lock.groundPlate) {
+  const { x, y, flip, scale, frame } = lock.layout;
+  ctx.save();
+  try {
+   ctx.globalAlpha *= alpha;
+   ctx.translate(x, y); ctx.scale(flip, 1);
+   ctx.drawImage(image, ...frame.rect, -frame.anchor[0] * scale, -frame.anchor[1] * scale, frame.rect[2] * scale, frame.rect[3] * scale);
+  } finally { ctx.restore(); }
+ } else paintCaptureFrame(ctx, image, lock.layout, alpha);
+ return { drawn: alpha > 0, sourcePath: lock.atlas.path, sourceSha256: lock.atlas.sourceSha256,
+  frameId: lock.layout.frame.id, visualRoot: lock.layout.rootX, floor: lock.layout.ground,
+  ...(lock.groundPlate ? { groundPlate: true, facing: lock.target.facing } : {}) };
+}
 export function drawXenoTrialsCaptureTargetV163(ctx,image,view){
  if(!view||!ready(image,view.atlas)||typeof ctx?.drawImage!=='function')return null;
- const paint=(layout,alpha)=>{if(alpha<=0)return;const[x0,y0,x1,y1]=layout.frame.rect;
-  ctx.save();try{ctx.globalAlpha*=alpha;ctx.translate(layout.originX,layout.originY);ctx.scale(layout.direction*layout.scale,layout.scale);
-   ctx.drawImage(image,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);
-  }finally{ctx.restore();}};
  // Very short transitions between actual articulated poses, never a rigidly
  // rotated portrait. Stable hold/resistance paint one opaque frame only.
- if(view.previous&&view.mix<1)paint(view.previous,1-view.mix);
- paint(view.layout,view.previous?view.mix:1);
+ if(view.previous&&view.mix<1)paintCaptureFrame(ctx,image,view.previous,1-view.mix);
+ paintCaptureFrame(ctx,image,view.layout,view.previous?view.mix:1);
  return{rigId:'capture-atlas-v163-'+view.target.id,clip:view.record.phase==='recovery'?'release':view.record.escapeProgress>0?'struggle':'restraint',
   drawn:true,animation:'original-native-nine-pose-capture-v163',sourcePath:view.atlas.path,sourceSha256:view.atlas.sourceSha256,
   contacts:{...view.layout.contacts,head:view.layout.contacts.neck},canonExact:false,captureV163:getXenoTrialsCaptureReceiptV163(view,'captive')};

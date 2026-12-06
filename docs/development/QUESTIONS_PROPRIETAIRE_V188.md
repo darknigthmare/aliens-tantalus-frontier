@@ -1667,3 +1667,11 @@ QA Chromium (build servi en statique, profil neuf par parcours, 1280 × 720 et 3
 - **RM-7-b [DLC].** *Alien: Blackout* est présenté en français seulement à l'intérieur de l'expédition (le cadre et le menu sont FR/EN). Traduire l'expédition, ou l'annoncer « en français » dans sa ligne du menu ?
 - **RM-7-c [DLC].** *Hors des ombres* : son écran titre n'offre aucun retour direct au Tantalus ; il faut entrer dans le Marion, ouvrir la pause (II ou Échap) puis « Retour au Tantalus » (ou utiliser le retour du navigateur). L'expédition est épinglée par son manifeste : ajouter ce lien sur son titre avec une révision du manifeste ?
 - **Q-IF-4-c [NIVEAUX].** La route est droite et plate : le fossé de drainage reste un passage maintenu (E) qui téléporte à sa sortie, sans tranchée jouable. Faut-il un fossé en contrebas parcourable, avec ses propres abris ?
+
+## Portage du contenu Xeno Trials V250 (2026-12-06) — appliqué
+
+Décision : porter combattants (189 → 202), modes, art de la bible de combat, textes du joueur et suites de jeu de la branche V250, sans adopter son architecture d'audit. Détail : `docs/development/AUDIT_CONTENU_V188.md`, section du 2026-12-06.
+
+**Questions ouvertes**
+- **XT-250-a [DISTRIBUTION].** L'édition autonome (`xeno-trials.html`, build `dist-xeno-trials`, worker hors ligne, workflow CI) n'est pas portée. La publier à part, l'intégrer au build principal, ou y renoncer ?
+- **XT-250-b [AUDIT].** Les tests d'audit historiques que V250 réécrivait (succession V156-V163, audits V186-V206, terminal AVP) n'ont pas été modifiés. Intégration du 2026-12-06 : maillon de queue `XENO_TRIALS_V250_PORT_SUCCESSORS_20261206` ; les suites V156-V159 (effectif de 189) passent par le successeur `scripts/verify-audit-continuation-roster-v250.mjs`. En revanche, le portage modifie une trentaine de suites de jeu Xeno Trials publiées sur `main` (V145-V204, par exemple `roster.slice(0, 189)`) : les garder ainsi, ou les remplacer par des successeurs additifs ?

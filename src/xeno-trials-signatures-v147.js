@@ -1,6 +1,10 @@
 import { getXenoTrialsCasteV151 } from './xeno-trials-castes-v151.js';
 import { getXenoTrialsSuperV148 } from './xeno-trials-supers-v148.js';
+import { getXenoTrialsRiposteV208, XENO_TRIALS_RIPOSTE_KIND_V208 } from './xeno-trials-ripostes-v208.js';
 import { getSynthTrialAttackV110 } from './synth-combat-v110.js';
+import { getXenoTrialsAlternateSignatureV208, XENO_TRIALS_SIGNATURE_KINDS_V208 } from './xeno-trials-signature-kit-v208.js';
+import { getXenoTrialsAirHitV211, XENO_TRIALS_AIR_HIT_V211 } from './xeno-trials-defense-v211.js';
+import { getXenoTrialsGroundGrabV212, XENO_TRIALS_GROUND_GRAB_KIND_V212 } from './xeno-trials-grapple-v212.js';
 
 /** Capability references, not motion capture or canonical balance.
  * Exact IDs + admitted profile IDs prevent accidental inheritance by a namesake,
@@ -60,7 +64,17 @@ export const XENO_TRIALS_SIGNATURES_V147 = freeze([
     spec: { cost: 38, damage: 35, reach: 78, startup: .32, active: .42, recovery: .6, stun: .42, push: 42,
       groundedOnly: true, leapSpeed: 390, leapImpulse: 280, cooldown: 1.9 } }
 ]);
-const byId = new Map(XENO_TRIALS_SIGNATURES_V147.map(entry => [entry.fighterId, entry]));
+// The automaton's clamp belongs to the project conversion. Keep the generic
+// ram's clock and resource cost so an already saved windup can still resume.
+const powerLoaderClampV221 = freeze({
+  id: 'automated-powerloader-clamp-v221', fighterId: 'synth-automated-powerloader', profileId: 'pose-v116-automated-powerloader',
+  label: 'Fermeture de pince', labelEn: 'Clamp closure', style: 'physical', canonExact: false,
+  evidence: 'original-tantalus-conversion', animation: 'existing-static-pose',
+  description: 'Les pinces portent une frappe courte sur une cible au sol. Gardez, sautez ou reculez pendant la préparation.',
+  spec: { cost: 38, damage: 35, reach: 58, startup: .29, active: .12, recovery: .55, stun: .36, push: 48,
+    groundedOnly: true, groundedTargetV208: true, contactHeightRatioV151: .61, cooldown: 1.6 },
+});
+const byId = new Map([...XENO_TRIALS_SIGNATURES_V147, powerLoaderClampV221].map(entry => [entry.fighterId, entry]));
 export function getXenoTrialsSignatureV147(definition) {
   const entry = byId.get(definition?.id);
   return entry && entry.profileId === definition.profileId ? entry : getXenoTrialsCasteV151(definition);
@@ -68,8 +82,18 @@ export function getXenoTrialsSignatureV147(definition) {
 export function getXenoTrialsSpecialStyleV147(definition) {
   return getXenoTrialsSignatureV147(definition)?.style || definition?.special;
 }
+export function getXenoTrialsAttackStyleV147(definition, kind) {
+  const alternate = getXenoTrialsAlternateSignatureV208(definition, kind);
+  if (alternate?.spec.detonationV210) return 'detonation';
+  return alternate?.style || (kind === 'super' ? getXenoTrialsSuperV148(definition)?.styleV209 : null)
+    || getXenoTrialsSpecialStyleV147(definition);
+}
 export function getXenoTrialsAttackV147(definition, kind, fallback) {
+  if (kind === XENO_TRIALS_GROUND_GRAB_KIND_V212) return getXenoTrialsGroundGrabV212(definition)?.spec || null;
+  if (kind === XENO_TRIALS_AIR_HIT_V211) return getXenoTrialsAirHitV211(definition);
   if (kind === 'super') return getXenoTrialsSuperV148(definition)?.spec || null;
+  if (kind === XENO_TRIALS_RIPOSTE_KIND_V208) return getXenoTrialsRiposteV208(definition)?.spec || null;
+  if (XENO_TRIALS_SIGNATURE_KINDS_V208.includes(kind)) return getXenoTrialsAlternateSignatureV208(definition, kind)?.spec || null;
   const entry = getXenoTrialsSignatureV147(definition);
   return (kind === 'special' ? entry?.spec : kind === 'heavy' ? entry?.heavy : null)
     || getSynthTrialAttackV110(definition, kind, fallback);
@@ -105,8 +129,8 @@ export function createXenoTrialsSignatureProjectilesV147(entry, fighter, body, t
     x: direction > 0 ? body.right : body.left, y: spec.projectileHeight / 2,
     direction, vx: direction * spec.projectileSpeed, vy: 0, style: 'ground-wave', radiusV147: spec.projectileHeight / 2 }));
   const x = attack.facing > 0 ? body.right : body.left, y = body.bottom + body.height * .55;
-  const dx = Math.max(32, (targetBody.center - x) * attack.facing);
-  const dy = (targetBody.bottom + targetBody.height * .5) - y;
+  const dx = targetBody ? Math.max(32, (targetBody.center - x) * attack.facing) : 32;
+  const dy = targetBody ? (targetBody.bottom + targetBody.height * .5) - y : 0;
   const angle = Math.max(-1.2, Math.min(1.2, Math.atan2(dy, dx)));
   return (entry.style === 'acid-cluster' ? [-spec.spread, 0, spec.spread] : [0]).map(spread => ({ ...common,
     x, y, direction: attack.facing, vx: attack.facing * Math.cos(angle + spread) * spec.projectileSpeed,

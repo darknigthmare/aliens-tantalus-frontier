@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "9ce0c411f459b325e38d781f35febb9603e4ee83",
+  "provider": "openai-imagegen",
+  "sourceFacing": 1,
+  "status": "integrated-native-crop-geometry-hit-miss-and-two-facing-canvas-reviewed-provisional-fidelity",
+  "canonExact": false,
+  "boundsConvention": "global source pixel [left,top,right-exclusive,bottom-exclusive], every alpha>0 pixel retained",
+  "rootConvention": "global source pixel; rootX visual pelvic-axis ground projection, rootY alpha>=32 toe lower edge (exclusive)",
+  "densityConvention": "one common density per action =916/source windup head-to-toe anatomical stature; never frame-bbox normalization",
+  "files": [
+    {
+      "action": "light",
+      "path": "/assets/openai/xeno-trials-v233/characters/neomorph-light-atlas-v233.png",
+      "sha256": "67df3649e09ed8d7cdda1ccc3111b9cbb9a83007d675b6a0380ebb5bf5a0081f",
+      "width": 1024,
+      "height": 1536,
+      "frames": [
+        {
+          "phase": "windup",
+          "sourceRect": [
+            0,
+            0,
+            1024,
+            547
+          ],
+          "bounds": [
+            23,
+            21,
+            986,
+            544
+          ],
+          "bodyBoundsAlpha8": [
+            173,
+            99,
+            801,
+            467
+          ],
+          "bodyBoundsAlpha32": [
+            173,
+            100,
+            801,
+            466
+          ],
+          "cropEdgeNonzeroAlphaPixels": 0,
+          "bodyHeightAlpha32": 366,
+          "id": "neomorph-light-windup-v233",
+          "rootX": 530,
+          "rootY": 466,
+          "density": 2.5027322404371586,
+          "sourceFacing": 1,
+          "alpha": {
+            "nonzeroPixels": 88902,
+            "opaquePixels": 0,
+            "max": 254,
+            "edgeNonzeroPixels": 0
+          }
+        },
+        {
+          "phase": "contact",
+          "sourceRect": [
+            0,
+            546,
+            1024,
+            458
+          ],
+          "bounds": [
+            79,
+            549,
+            988,
+            1002
+          ],
+          "bodyBoundsAlpha8": [
+            171,
+            577,
+            894,
+            947
+          ],
+          "bodyBoundsAlpha32": [
+            171,
+            577,
+            894,
+            947
+          ],
+          "cropEdgeNonzeroAlphaPixels": 0,
+          "bodyHeightAlpha32": 370,
+          "id": "neomorph-light-contact-v233",
+          "rootX": 515,
+          "rootY": 947,
+          "density": 2.5027322404371586,
+          "sourceFacing": 1,
+          "alpha": {
+            "nonzeroPixels": 89661,
+            "opaquePixels": 0,
+            "max": 254,
+            "edgeNonzeroPixels": 0
+          }
+        },
+        {
+          "phase": "recovery",
+          "sourceRect": [
+            0,
+            1003,
+            1024,
+            533
+          ],
+          "bounds": [
+            57,
+            1004,
+            922,
+            1518
+          ],
+          "bodyBoundsAlpha8": [
+            172,
+            1063,
+            793,
+            1450
+          ],
+          "bodyBoundsAlpha32": [
+            172,
+            1063,
+            793,
+            1450
+          ],
+          "cropEdgeNonzeroAlphaPixels": 0,
+          "bodyHeightAlpha32": 387,
+          "id": "neomorph-light-recovery-v233",
+          "rootX": 520,
+          "rootY": 1450,
+          "density": 2.5027322404371586,
+          "sourceFacing": 1,
+          "alpha": {
+            "nonzeroPixels": 92715,
+            "opaquePixels": 0,
+            "max": 254,
+            "edgeNonzeroPixels": 0
+          }
+        }
+      ],
+      "outerEdgeNonzeroAlphaPixels": 0,
+      "fighterId": "mire-v209-neomorph",
+      "profileId": "castes-film_neomorph_2017",
+      "sourceFacing": 1,
+      "canonExact": false,
+      "originalSha256": "67df3649e09ed8d7cdda1ccc3111b9cbb9a83007d675b6a0380ebb5bf5a0081f",
+      "byteIdentical": true,
+      "authoredStaturePx": 366,
+      "neutralStaturePx": 916,
+      "density": 2.5027322404371586,
+      "source": {
+        "profileId": "castes-film_neomorph_2017",
+        "path": "/assets/user/castes-v87/film_neomorph_2017.png",
+        "sha256": "0b1670263a48fb16f17e83adc3a3608eacba9f1f146818466e99f9cf1d4c1f84",
+        "width": 1536,
+        "height": 1024,
+        "alphaBounds": [
+          28,
+          61,
+          1489,
+          977
+        ],
+        "rootX": 1029.12,
+        "rootY": 977,
+        "staturePx": 916,
+        "sourceFacing": 1,
+        "sourceRect": [
+          0,
+          0,
+          1536,
+          1024
+        ]
+      },
+      "visualStatus": "original-project-film-adaptation-not-exact",
+      "retainedFullNativeImage": true,
+      "revision": 233
+    },
+    {
+      "action": "heavy",
+      "path": "/assets/openai/xeno-trials-v233/characters/neomorph-heavy-atlas-v233.png",
+      "sha256": "946137da9735d2eb778b578a13007c2d23971e4efdd7d7129a7bcd15c90fcc8d",
+      "width": 1024,
+      "height": 1536,
+      "frames": [
+        {
+          "phase": "windup",
+          "sourceRect": [
+            0,
+            0,
+            1024,
+            579
+          ],
+          "bounds": [
+            25,
+            23,
+            884,
+            578
+          ],
+          "bodyBoundsAlpha8": [
+            264,
+            104,
+            743,
+            465
+          ],
+          "bodyBoundsAlpha32": [
+            264,
+            104,
+            743,
+            464
+          ],
+          "cropEdgeNonzeroAlphaPixels": 0,
+          "bodyHeightAlpha32": 360,
+          "id": "neomorph-heavy-windup-v233",
+          "rootX": 500,
+          "rootY": 464,
+          "density": 2.5444444444444443,
+          "sourceFacing": 1,
+          "alpha": {
+            "nonzeroPixels": 79833,
+            "opaquePixels": 0,
+            "max": 254,
+            "edgeNonzeroPixels": 0
+          }
+        },
+        {
+          "phase": "contact",
+          "sourceRect": [
+            0,
+            578,
+            1024,
+            459
+          ],
+          "bounds": [
+            39,
+            579,
+            968,
+            1036
+          ],
+          "bodyBoundsAlpha8": [
+            186,
+            603,
+            867,
+            943
+          ],
+          "bodyBoundsAlpha32": [
+            187,
+            603,
+            866,
+            943
+          ],
+          "cropEdgeNonzeroAlphaPixels": 0,
+          "bodyHeightAlpha32": 340,
+          "id": "neomorph-heavy-contact-v233",
+          "rootX": 510,
+          "rootY": 943,
+          "density": 2.5444444444444443,
+          "sourceFacing": 1,
+          "alpha": {
+            "nonzeroPixels": 95075,
+            "opaquePixels": 0,
+            "max": 254,
+            "edgeNonzeroPixels": 0
+          }
+        },
+        {
+          "phase": "recovery",
+          "sourceRect": [
+            0,
+            1036,
+            1024,
+            500
+          ],
+          "bounds": [
+            33,
+            1037,
+            954,
+            1527
+          ],
+          "bodyBoundsAlpha8": [
+            201,
+            1079,
+            738,
+            1450
+          ],
+          "bodyBoundsAlpha32": [
+            201,
+            1080,
+            737,
+            1450
+          ],
+          "cropEdgeNonzeroAlphaPixels": 0,
+          "bodyHeightAlpha32": 370,
+          "id": "neomorph-heavy-recovery-v233",
+          "rootX": 510,
+          "rootY": 1450,
+          "density": 2.5444444444444443,
+          "sourceFacing": 1,
+          "alpha": {
+            "nonzeroPixels": 86933,
+            "opaquePixels": 0,
+            "max": 254,
+            "edgeNonzeroPixels": 0
+          }
+        }
+      ],
+      "outerEdgeNonzeroAlphaPixels": 0,
+      "fighterId": "mire-v209-neomorph",
+      "profileId": "castes-film_neomorph_2017",
+      "sourceFacing": 1,
+      "canonExact": false,
+      "originalSha256": "946137da9735d2eb778b578a13007c2d23971e4efdd7d7129a7bcd15c90fcc8d",
+      "byteIdentical": true,
+      "authoredStaturePx": 360,
+      "neutralStaturePx": 916,
+      "density": 2.5444444444444443,
+      "source": {
+        "profileId": "castes-film_neomorph_2017",
+        "path": "/assets/user/castes-v87/film_neomorph_2017.png",
+        "sha256": "0b1670263a48fb16f17e83adc3a3608eacba9f1f146818466e99f9cf1d4c1f84",
+        "width": 1536,
+        "height": 1024,
+        "alphaBounds": [
+          28,
+          61,
+          1489,
+          977
+        ],
+        "rootX": 1029.12,
+        "rootY": 977,
+        "staturePx": 916,
+        "sourceFacing": 1,
+        "sourceRect": [
+          0,
+          0,
+          1536,
+          1024
+        ]
+      },
+      "visualStatus": "original-project-film-adaptation-not-exact",
+      "retainedFullNativeImage": true,
+      "revision": 233
+    }
+  ],
+  "generation": {
+    "provider": "openai-imagegen",
+    "transparentBackground": true,
+    "originalDrawings": true,
+    "commercialGameAssetsCopied": false,
+    "canonExact": false,
+    "prompts": [
+      {
+        "key": "neoLightPrompt",
+        "action": "light",
+        "status": "superseded",
+        "note": "First generated row sheet lacked adequate native alpha spacing.",
+        "prompt": "Create an ORIGINAL three-pose combat SPRITE ATLAS of the adult NEOMORPH from Alien: Covenant (2017), faithful to the attached approved project neutral silhouette and pale organic material. This is a fresh drawing family for a 2D game, never a reconstruction of a commercial videogame sprite. The reference is identity/proportions only; remove its background halo.\nOUTPUT MUST BE portrait 1024x1536 PNG with native TRANSPARENT background. Exactly THREE complete full-body drawings stacked VERTICALLY, one inside each 1024x512 row. Each row holds only ONE creature facing RIGHT, strict orthographic side view. Whole body, whole cranium, every fingertip/toe and FULL tail including tip must be visible. Keep AT LEAST 55px clear transparent margin from every row edge, and AT LEAST 60px margin from canvas left/right. Do not cross row boundaries. Make each complete creature approximately 360px from highest head point to planted toes, and under 900px wide. Torso/hip axis near x560. Local foot contact line y445 per row: global y445,957,1469. Use ONE identical anatomical pixel scale for all poses: same skull length, head size, torso, limbs, tail thickness and body volume. Do not enlarge the middle pose or normalize each pose to its own box.\nLOCK IDENTITY from the reference: pale ivory/porcelain flesh with subtle pink-grey veins, narrow organic ribbed torso and slender limbs, smoothly curved elongated rearward skull tapering to LEFT, eyeless short muzzle looking RIGHT, small sharp-toothed mouth, small organic spines down upper back, a long thin smooth fleshy tail tapering to needle tip. Two arms, two digitigrade legs, four long claw digits visible where perspective permits. No black biomechanical tubes, no Queen crown, no Deacon blue color. Keep the neutral's lean adult proportions; no oversized head. Crisp detailed hand-painted 2D game sprite shading, small controlled silver highlights, no photoreal studio lighting or luminous halo.\nACTION LIGHT = quick single near-hand claw swipe. Three GENUINELY DIFFERENT full-body drawings in temporal sequence.\nTOP WINDUP: knees lightly flexed, near elbow pulled back beside ribs with near claw at waist behind chest, far hand guards in front of chest; tail counterbalances behind to left in a low smooth curve.\nMIDDLE CONTACT: near arm extends toward RIGHT at chest height with open striking claw, elbow almost straight; far hand remains bent and guarding at ribs; torso and head lean slightly forward, front foot planted and rear leg braces. Long complete tail remains behind within row.\nBOTTOM RECOVERY: near arm has passed down after swipe, elbow bent and near claw low beside thigh; chest rises, weight returns between feet, far hand guards. Tail settles behind.\nAll three face RIGHT. Keep model, view, material, head and limb scale identical across rows. Transparent empty space with alpha0 and NO shadow, floor, glow, mist, effects, blood, text, labels, panel lines, opponents or extra objects. Do not copy the reference pose three times."
+      },
+      {
+        "key": "neoLightCorrectionPrompt",
+        "action": "light",
+        "status": "retained",
+        "note": "Original native transparent ImageGen correction retained byte for byte.",
+        "prompt": "Correct this three-pose Neomorph sprite atlas for production transparency and spacing. KEEP the same three distinct light-swipe poses, exact creature design, head and body proportions, pale material, RIGHT facing, side view. NO redraw to a different model.\nCRITICAL CHANGES: SHRINK EACH ENTIRE SPRITE TO 72 PERCENT of its current pixel size, uniformly including tail/head/arms/legs. Reposition each small complete creature near the middle of its own row. Feet must be on LOCAL y430 in each row (global430,942,1454), and all body parts must fit local x100..924 and local y90..430. Exactly3 rows in1024x1536 transparent PNG; each row512px high. NO silhouette can touch canvas edges or row boundaries. Leave generous empty bands between rows.\nREMOVE COMPLETELY all grey mist, black background, luminous aura and semi-transparent halo from around the body. Make background TRUE alpha=0 everywhere outside the actual anatomical creature. Do not retain the neutral reference's studio glow. The creature itself must have solid opaque interior and crisp antialiased outline, like a cut-out game sprite. No shadow or fuzzy alpha cloud. Every tail tip, finger, foot and skull point fully intact. Keep one anatomical scale across all three. Near arm back in top; near arm extended RIGHT middle; near arm low recovering bottom. No labels, ground or effects."
+      },
+      {
+        "key": "neoLightFinalPrompt",
+        "action": "light",
+        "status": "superseded",
+        "note": "Later spacing correction had more faint alpha between rows; not retained.",
+        "prompt": "Production cleanup of the attached three-row Neomorph combat sprite atlas. Keep the same THREE whole creatures and their three distinct poses for single-near-hand light swipe: top hand wound back, middle near arm extending right while other arm bent guarding, bottom near claw low after swipe. Keep same exact pale organic Neomorph design and the same long rearward curved skull, thin tail, slim body and limb proportions, facing RIGHT side view.\nRecompose as SMALL isolated CUTOUTS on a fully TRANSPARENT1024x1536 canvas. Every entire creature should be ONLY250PIXELS HIGH, with a maximum width650px including the whole tail. Put each creature centered at x512 with feet on y400,y912,y1424. This is a sparse atlas with HUGE blank spaces, not a poster. Each creature is small inside its512px row. Leave more than100px of completely empty TRANSPARENT canvas around each creature in all directions, between drawings and at every canvas edge. Entire tails remain intact.\nCRITICAL CLEANUP: Erase ALL haze, glow, shadows, scattered faint pixels, aura and black/grey backdrop. Create a crisp alpha cutout of only the body anatomy with opaque interiors. The OUTERMOST100PIXEL BORDER of the full canvas is absolutely empty transparent, alpha0, and the100px-wide horizontal gap between row subjects is also absolutely empty transparent alpha0. Nothing whatsoever on any image edge. No diffuse gradients outside creature, no floor, no labels, no added marks. No new body parts.\nRetain original 3 distinct complete poses and draw all anatomy at ONE common scale. DO NOT stretch, clip, duplicate or enlarge the middle pose. Render high quality detailed 2D game sprite but the transparent EMPTY SPACES dominate this sparse layout."
+      },
+      {
+        "key": "neoHeavyPrompt",
+        "action": "heavy",
+        "status": "superseded",
+        "note": "Initial heavy sheet had faint alpha at lower canvas edge.",
+        "prompt": "Create a NEW HEAVY ATTACK atlas for the SAME adult Neomorph model in the reference three-row light atlas. Preserve exact pale skin, skull shape and skull/body proportions, limb lengths, back spines and thin smooth tail; RIGHT facing orthographic side view, crisp shaded 2D sprite. Original new drawing, not commercial videogame art.\nOUTPUT:1024x1536 portrait TRANSPARENT PNG. EXACTLY3 separate whole-body sprites STACKED VERTICALLY in three512px rows. IMPORTANT: use SMALL compact drawings, each whole creature only 260px HEAD TO TOES. Maximum full width including tail700px. All actual anatomy fits local x160..864,y135..395 per row. Feet local y395 => globals395,907,1419. Identical anatomical pixel scale in all three, head length stays identical. The transparent blank gaps between sprites should be OVER200px, not narrow.\nBACKGROUND: TRUE transparent alpha0 outside cut-out creature. SOLID opaque body interior. No grey lighting halo, smoke, haze, black backdrop, floor/shadow, glow, blur or stray alpha specks anywhere. No painted anything outside anatomy.\nACTION HEAVY = powerful double-claw forward drive, clearly different from the single-hand light swipe. TOP/WINDUP: crouch and shift weight back; BOTH elbows deeply bent, both hands drawn beside upper ribs preparing a two-hand push; spine leans slightly back, tail left in complete compact curl.\nMIDDLE/CONTACT: deep planted forward lunge, front knee strongly bent, rear leg braces, BOTH arms extend RIGHT together in a forceful two-claw push at chest height, one open claw slightly above the other so both readable. Skull points right and torso leans forward. Entire tail behind, no overlap with other rows.\nBOTTOM/RECOVERY: weight comes back between feet, torso rises, BOTH arms lowered after drive with near claw below waist and far elbow bending back beside ribs. Tail loosens left.\nThe three complete poses must show different arm/body positions. Exactly2 arms and2 legs only. Keep the lean adult reference proportions and identical head length. No effects, writing, panels, opponent or blood. Full extremities intact, generous absolutely empty row gutters and outer margins."
+      },
+      {
+        "key": "neoHeavyFinalPrompt",
+        "action": "heavy",
+        "status": "superseded",
+        "note": "Spacing correction retained one faint alpha pixel at lower canvas edge.",
+        "prompt": "Production cleanup of the attached three-row Neomorph combat sprite atlas. Keep the same THREE whole creatures and their three distinct poses for two-hand heavy claw drive: top both hands drawn back at ribs, middle BOTH arms extended right, bottom both hands lowering in recovery. Keep same exact pale organic Neomorph design and the same long rearward curved skull, thin tail, slim body and limb proportions, facing RIGHT side view.\nRecompose as SMALL isolated CUTOUTS on a fully TRANSPARENT1024x1536 canvas. Every entire creature should be ONLY250PIXELS HIGH, with a maximum width650px including the whole tail. Put each creature centered at x512 with feet on y400,y912,y1424. This is a sparse atlas with HUGE blank spaces, not a poster. Each creature is small inside its512px row. Leave more than100px of completely empty TRANSPARENT canvas around each creature in all directions, between drawings and at every canvas edge. Entire tails remain intact.\nCRITICAL CLEANUP: Erase ALL haze, glow, shadows, scattered faint pixels, aura and black/grey backdrop. Create a crisp alpha cutout of only the body anatomy with opaque interiors. The OUTERMOST100PIXEL BORDER of the full canvas is absolutely empty transparent, alpha0, and the100px-wide horizontal gap between row subjects is also absolutely empty transparent alpha0. Nothing whatsoever on any image edge. No diffuse gradients outside creature, no floor, no labels, no added marks. No new body parts.\nRetain original 3 distinct complete poses and draw all anatomy at ONE common scale. DO NOT stretch, clip, duplicate or enlarge the middle pose. Render high quality detailed 2D game sprite but the transparent EMPTY SPACES dominate this sparse layout."
+      },
+      {
+        "key": "neoHeavyEdgeRepairPrompt",
+        "action": "heavy",
+        "status": "retained",
+        "note": "Native ImageGen alpha correction retained byte for byte.",
+        "prompt": "Clean the transparent background of this existing three-pose Neomorph sprite atlas. This is a controlled TRANSPARENCY repair: the entire background outside the creature anatomy must be blank alpha0. Remove the SINGLE stray faint pixel at the lower canvas edge and all detached faint specks, haze or halo. Leave a CLEAR TRANSPARENT BORDER at the bottom and all four edges. Keep all three actual creature drawings unchanged in design, body scale, layout, pale skin, head, full tail, feet, attack poses and facing. Preserve transparent alpha, no added colors or background.\nOutput the same1024x1536 portrait PNG, three separate complete RIGHT-facing full-body sprites in three vertical rows: top heavy windup both hands drawn back, middle both arms driving forward, bottom both claws lowered in recovery. The anatomy is cut out cleanly, with solid opaque interior and crisp antialiased outline only at the body's own edge. Do not add any glow, mist, backdrop, shading, floor or shadow outside the body. Do not clip anatomy. There must be absolutely NO nontransparent pixel touching ANY canvas edge. Keep transparent empty bands between sprites. Original project game art; no extra objects or text."
+      },
+      {
+        "key": "predLightPrompt",
+        "action": "light",
+        "fighterId": "mire-v210-predalien-avpr",
+        "status": "blocked",
+        "note": "Output moderation rejected request; category other. No image produced and no retry.",
+        "prompt": "Create an ORIGINAL combat SPRITE ATLAS of the adult PREDALIEN from Aliens vs. Predator: Requiem (2007), using the attached approved PROJECT NEUTRAL for character design, proportions and material. It is a new drawing family, not any commercial videogame asset.\nOUTPUT1024x1536 portrait PNG with native TRANSPARENT alpha. Exactly THREE complete whole-body drawings STACKED VERTICALLY, one inside each1024x512 row. Every drawing faces RIGHT in strict orthographic side view. Draw small enough: complete head-to-toe stature about330px; total silhouette width including ENTIRE tail under820px. All body parts within x100..924 and local y90..430 of each row. Foot contact local y430 => global430,942,1454. Large completely transparent row gutters. No drawing crossing row lines, no clipping anywhere. Same anatomical pixel scale, head length, torso volume, limbs and tail thickness across all three phases; no frame-specific enlargement.\nIDENTITY LOCK: AVPR film hybrid, NOT Primal Hunt game Predalien. Attached reference's broad smooth dark brown domed cowl, dreadlock-like black tubular appendages from rear/sides of the head, four small open mandible tusks around front toothy mouth; mottled olive-brown/bronze organic armored skin with dark sinews, large ribcage, broad adult shoulders, two muscular arms and two digitigrade legs. Long segmented spiny heavy tail with curved pointed blade. No Queen fan crest, no weapon or Predator armor, no red marks, no human gear. Keep cowl-to-torso ratio like reference, not an enormous bulbous head. Detailed crisp hand-painted 2D sprite shading with controlled silver highlights and warm olive/brown midtones.\nACTION LIGHT: quick near-arm claw swipe at chest height. TOP WINDUP: weight loaded on rear leg, near elbow pulled back and near claw at ribs, far hand bent guarding chest, tail curled behind left. MIDDLE CONTACT: clear new pose, near arm extends RIGHT at shoulder/chest level, claw fingers open; far hand stays guarding lower ribs, chest leans forward, front knee bends, rear foot braces; tail counterbalances fully behind. BOTTOM RECOVERY: near claw drops beside thigh after swipe, elbow bends, weight settles back and chest rises; far hand guards. Three genuinely different drawings.\nCRITICAL ALPHA: solid opaque creature interiors with crisp antialiased silhouette. Absolutely NO grey fog, aura, background shading, cast shadow, floor, glow or semitransparent mist around the sprites. Entire background alpha0. DO NOT imitate the reference image's black/grey studio halo. Transparent empty canvas only. No panels, text, scenery, opponent, blood, motion effects, or extra limbs."
+      },
+      {
+        "key": "queenLightPrompt",
+        "action": "light",
+        "fighterId": "queen",
+        "status": "blocked",
+        "note": "Output moderation rejected request; category violence. No image produced and no retry.",
+        "prompt": "Create an ORIGINAL three-pose combat SPRITE ATLAS of the mobile QUEEN from Aliens (1986), using attached approved project neutral for identity, proportions, dark blue-black material and enormous crown. New game drawings inspired by film/project reference, not any commercial videogame asset.\nOUTPUT:1024x1536 portrait transparent PNG. Exactly THREE complete whole-body sprites STACKED VERTICALLY inside three1024x512 rows, all strict orthographic SIDE VIEW facing RIGHT. Small compact creatures: about300px crown-to-toes per row, under820px wide from tailtip to claw. All anatomy within local x100..924,y100..420. Feet local420 in each row=>global420,932,1444. Generous fully transparent gutters above/below each sprite; no body crosses row boundaries. FULL crest and every crest spike, full tail and its blade tip, all fingers and both feet must fit without clipping. ONE identical anatomical pixel scale, skull/crest size, limb dimensions and tail thickness for all three.\nIDENTITY LOCK: mobile Queen WITHOUT egg sac. Attached reference's elongated low angular skull under an enormous high BACKWARD sweeping ridged fan crown; dark navy gunmetal blue-black biomechanical ribcage, spined back, TWO LONG main claw arms and a distinct pair of TWO SMALL vestigial chest arms (FOUR arms total), two long digitigrade hind legs, very long articulated spiny tail with spear blade. Large adult royal silhouette, small sharp toothy muzzle looks right. Do not simplify away chest arms, tail or crown. Keep the reference proportions, no new design. Controlled cool silver highlights on dark anatomy, crisp detailed hand-painted 2D sprite edges. No luminous outline.\nACTION LIGHT = a fast single LONG main-arm claw swipe to RIGHT. TOP/WINDUP: knees flexed, near long elbow pulled back and near claw by the ribs, far long hand raised guarding chest, small chest-arms tucked; long tail loops fully behind left in compact crescent. MIDDLE/CONTACT: near long arm extends RIGHT at chest height, long open striking claws; far long arm bends guarding; torso leans forward, front knee braces, rear leg stretches. Small arms remain tucked and visible; complete crown and entire tail remain in row. BOTTOM/RECOVERY: near main claw passes down beside knee, elbow bends; chest rises and weight comes back, far long arm guards, small arms visible by ribcage; tail settles behind left.\nThree genuinely different complete body drawings. Same crown dimensions, skin and anatomy throughout. Native alpha transparent background with alpha0 around actual cut-out sprites; solid opaque creature interiors. Absolutely NO grey mist, shadow, floor, halo, glow, backdrop or semitransparent cloud; do not imitate reference's black studio shading. No text, border, panels, blood, effects, scenery or opponents."
+      }
+    ]
+  },
+  "references": [
+    {
+      "kind": "project-neutral",
+      "path": "/assets/user/castes-v87/film_neomorph_2017.png",
+      "status": "whole image visually inspected before editing",
+      "description": "Approved adult Neomorph project adaptation, not exact film certification"
+    },
+    {
+      "kind": "film-creator-interview",
+      "url": "https://www.avpgalaxy.net/website/interviews/colin-shulver/",
+      "status": "search excerpt available; direct page403, not visually reviewed",
+      "description": "Production interview points to pale organic Neomorph design"
+    },
+    {
+      "kind": "film-primary-production-reference",
+      "url": "https://www.stanwinstonschool.com/blog/aliens-30th-anniversary",
+      "status": "text opened for planned Queen family; no Queen atlas generated"
+    }
+  ],
+  "limitations": [
+    "Only6 newly painted phases in2PNG were produced. Predalien AVPR andQueen ImageGen outputs were rejected; their12 planned phases remain absent. No retries.",
+    "All6 poses face RIGHT and retain full body, skull, all claws/toes and complete tail. Heavy contact shows two extended arms; light contact shows one extended arm and one bent guard.",
+    "Faint low-alpha pixels (1..7) remain outside visible anatomy. Source rectangles follow measured fully transparent rows so every alpha>0 pixel belongs to exactly one phase and no native crop or canvas edge contains nonzero alpha. Significant body silhouettes have wide blank gutters; all faint alpha is retained rather than removed by code.",
+    "Generated skull proportions, toe shape, skin specular highlights and back-spine detail vary slightly across poses. Exact film or neutral1:1 fidelity is not certified.",
+    "Common anatomical density preserves existing physical metrics; crouch and recovery change painted height. RootX remains a visual pelvic-axis estimate; native Canvas review checked the planted floor and coherent phase alignment in both facings.",
+    "Independent whole-atlas review found more pronounced shoulder/rib musculature and slightly shorter forearms; heavy skull/tail are more compact than light/neutral and small skull/spine details vary. These are three discrete painted keys, not a certified smooth animation or 1:1 film match."
+  ],
+  "blockedRequests": [
+    {
+      "fighterId": "mire-v210-predalien-avpr",
+      "profileId": "design-v210-predalien-avpr",
+      "attemptedAction": "light",
+      "rejectionStage": "output",
+      "category": "other",
+      "result": "No PNG; no retry and no heavy request."
+    },
+    {
+      "fighterId": "queen",
+      "profileId": "castes-film_queen_aliens_1986",
+      "attemptedAction": "light",
+      "rejectionStage": "output",
+      "category": "violence",
+      "result": "No PNG; no retry and no heavy request."
+    }
+  ],
+  "nativeVerification": {
+    "commands": [
+      {
+        "command": "node --test --test-isolation=none --test-reporter=spec scripts/verify-xeno-trials-combat-art-v233.mjs scripts/verify-xeno-trials-combat-art-v232.mjs scripts/verify-xeno-trials-poses-v209.mjs",
+        "tests": 49,
+        "passed": 49
+      }
+    ],
+    "runtimeStateChanged": false,
+    "newGeneratedPhaseKeys": 6,
+    "newUniquePngFiles": 2,
+    "historical189MainRosterMissingSlots": 7659,
+    "historicalMainRosterDelta": 0,
+    "countingNote": "Neomorph is a supplementary Research identity. Six new action phase drawings do not reduce the historical 189-fighter main-roster missing total.",
+    "assertions": [
+      "Two exact original ImageGen PNG byte receipts, RGBA dimensions, full nonzero alpha bounds, zero nonzero-alpha crop and canvas borders.",
+      "Six generated phases, twelve native phase/facing Canvas renders, constant per-action density and measured alpha>=32 toe anchors.",
+      "Native attacks hit at twenty-unit body gap and miss at one hundred eighty; drawing leaves the complete engine match state unchanged.",
+      "Exact fighter/profile/path/source SHA/source dimensions/facing/full source cell required; altered, incomplete or foreign crops and variants are refused.",
+      "Airborne, stun, reduced motion, missing image and incorrect texture dimensions return native fallback.",
+      "Exact optional offline inclusion and unchanged historical animation coverage; six phases belong to the supplementary Neomorph identity.",
+      "Historical ninety-path fingerprint 125cf9554fbe4e8fce3638b516347f6278ff16d94e21931b555c980680affacd is preserved."
+    ],
+    "canvasReview": {
+      "artifact": "native-pose-density-review-v233.png",
+      "renderer": "actual Canvas 2D through drawXenoTrialsPoseV209 with engine-generated attack ages",
+      "phaseFacingCombinations": 12,
+      "nativeStateUnchanged": true,
+      "analysisOnly": true,
+      "shippedImagesEdited": false
+    }
+  },
+  "review": {
+    "projectNeutralViewed": true,
+    "nativeCanvasMontageViewed": true,
+    "findings": [
+      "Actual Canvas 2D rendered the approved neutral and six retained native crops at the unchanged getXenoTrialsRenderMetricsV110 dimensions, in both facings.",
+      "Engine-generated light attack ages selected windup/contact/recovery at ticks 1/11/21; heavy selected them at ticks 1/28/40 in both seats. No fighter or attack clock was patched for the montage.",
+      "Twelve rendered phase/facing combinations retain the painted toe baseline and complete silhouettes, with one fixed anatomical density for each action.",
+      "The light contact extends one claw while the far hand guards; heavy contact commits both claws and a deeper crouch. Recovery rises modestly and uses the same density, without per-frame normalization.",
+      "The pale organic material, tapered rear cranium, back spines and connected full tail follow the approved project neutral. Small head, muscle and highlight differences remain; film-exact or neutral-exact fidelity is not certified.",
+      "All ninety prior pose paths and their ordering remain unchanged. Queen light V227, Big Chap/Deacon V232 and every earlier action retain their original source bytes and playback."
+    ],
+    "canonExact": false,
+    "bodyStatsOrCollisionChanged": false
+  }
+}
