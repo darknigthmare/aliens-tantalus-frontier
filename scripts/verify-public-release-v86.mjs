@@ -761,6 +761,7 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-coherence-prologue-review-v188.mjs',
   // Owner decisions of 2026-12-05, review B (levels, cinematics, player screens): regression suite, source-only exact path.
   'scripts/verify-review-decisions-b-20261205-v188.mjs',
+  'scripts/verify-review-decisions-c-20261206-v188.mjs',
   'scripts/qa-voyage-decisions-v188.mjs',
   'specs/015-voyage-interstellaire',
   'specs/015-voyage-interstellaire/spec.md',
