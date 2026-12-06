@@ -18,6 +18,12 @@ import { buildMissionLevelV52 } from '../src/mission-levels-v52.js';
 import { ROUTE_DEPOT_DITCH_SLOTS_V188, ROUTE_DEPOT_DITCH_RULES_V188, routeDepotRoadLayoutV188, drawRouteDepotDitchV188,
   inRouteDepotDitchV188 } from '../src/route-depot-exterior-v188.js';
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
+import { EXPEDITION_VOICE_TEXTS_V188 } from '../src/dlc-voice-texts-v188.js';
+import { EXPEDITION_FRAME_TARGETS_V188, EXPEDITION_FRAME_PATH_V188, ALIEN_BLACKOUT_ENGLISH_PATH_V188, compileExpeditionVoiceV188,
+  framedExpeditionEntryV188, expeditionFrameHrefV188, readExpeditionLanguageV188 } from '../src/dlc-voice-v188.js';
+import { buildAlienBlackoutEnglishV188, readAlienBlackoutEnglishInputsV188, ALIEN_BLACKOUT_ENGLISH_OUTPUT_V188 } from './build-alien-blackout-english-v188.mjs';
+import { EXPEDITION_VOICE_PUBLIC_FILES_20261206, verifyExpeditionVoice20261206 } from './public-expedition-voice-20261206.mjs';
+import { STANDALONE_TRIALS_STORAGE_KEY } from '../src/xeno-trials-standalone-save.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const centre = actor => actor.x + actor.w / 2;
@@ -116,4 +122,140 @@ test('Q-IF-4-c: hiding and the round trip — out of sight from the road, back u
   assert.equal(Math.round(feet(resumed.engine.player)), p.floorY, 'resumed on the road');
   assert.equal(inRouteDepotDitchV188(resumed.engine.routeDepotRoadV188.ditch, resumed.engine.player), false);
   resumed.engine.stop?.();
+});
+
+// ---------------------------------------------------------------- RM-5-b-2 / RM-7-b / RM-7-c the expedition voice
+// Production wording that the player must no longer read (module versions, prototype notes, “unofficial adaptation”).
+const PRODUCTION = /\b[Vv]\d{1,3}(?:\.\d+)*\b|PROTOTYPE|[Pp]rototype|BRANCHE AUTONOME|EXTENSION AUTONOME|ADAPTATION NON OFFICIELLE|[Aa]daptation (?:condensée )?non officielle|Version de travail|Édition visuelle \d|1:1/;
+const EXPEDITIONS = ['avp-2004', 'alien-isolation', 'aliens-1986', 'fleuve-de-la-douleur', 'covenant', 'alien-earth', 'hors-des-ombres', 'mer-des-chagrins', 'alien-blackout'];
+
+test('RM-5-b-2: every expedition speaks in the universe\'s voice, and keeps the real fan-work notice as a credits line', () => {
+  assert.deepEqual(Object.keys(EXPEDITION_VOICE_TEXTS_V188).sort(), [...EXPEDITIONS].sort());
+  for (const id of EXPEDITIONS) {
+    const spec = EXPEDITION_VOICE_TEXTS_V188[id];
+    for (const language of ['fr', 'en']) {
+      const { translate } = compileExpeditionVoiceV188(id, language);
+      const outputs = [];
+      for (const rule of spec.voice || []) {
+        if (typeof rule.from !== 'string') { outputs.push(language === 'en' && rule.en !== undefined ? rule.en : rule.fr); continue; }
+        const out = translate(rule.from);
+        assert.notEqual(out, rule.from, `${id}/${language}: « ${rule.from} » is rewritten`);
+        assert.doesNotMatch(out, PRODUCTION, `${id}/${language}: no production wording in « ${out} »`);
+        outputs.push(out);
+      }
+      if (spec.credits) outputs.push(language === 'en' ? spec.credits.en : spec.credits.fr);
+      const notice = language === 'en' ? /fan work[\s\S]*not affiliated with the rights holders/i : /œuvre de fan[\s\S]*sans lien avec les ayants droit/;
+      assert.ok(outputs.some(text => notice.test(text)), `${id}/${language}: the fan-work notice stays, as credits`);
+      // Whitespace around a text node is kept; a string without letters is left alone.
+      assert.equal(translate('  \n'), '  \n'); assert.equal(translate('12 / 40'), '12 / 40');
+    }
+    // French stays French: the English dictionary only applies in English.
+    const fr = compileExpeditionVoiceV188(id, 'fr').translate, en = compileExpeditionVoiceV188(id, 'en').translate;
+    for (const [from, to] of Object.entries(spec.en || {})) {
+      assert.equal(fr(from), from, `${id}: « ${from} » unchanged in French`);
+      assert.equal(en(' ' + from + ' '), ' ' + to + ' ', `${id}: « ${from} » in English`);
+    }
+  }
+  assert.equal(compileExpeditionVoiceV188('unknown'), null);
+  // Regular-expression rules: the Isolation briefing keeps its content, and Blackout's 1:1 disclaimer leaves the screen.
+  const isolation = compileExpeditionVoiceV188('alien-isolation', 'fr').translate('Adaptation condensée non officielle du jeu de 2014. Survivants.');
+  assert.match(isolation, /Sauvegarde locale séparée[\s\S]*œuvre de fan d’après le jeu Alien: Isolation/);
+  const blackout = 'Sept réseaux distincts, 56 pièces et 21 interventions annexes (dont sept maintenances). Les circuits marqués + sur la carte offrent une recharge ou une isolation temporaire des gaines. Plans, objectifs et dialogues originaux : ce prototype autonome n’est pas un portage 1:1 du jeu mobile, ni une fusion au moteur Tantalus. Les pertes persistent entre secteurs ; recommencer restaure les effectifs et les ressources d’entrée du secteur.';
+  assert.equal(compileExpeditionVoiceV188('alien-blackout', 'fr').translate(blackout), blackout.replace(/ Plans, objectifs[^.]*Tantalus\./, ''));
+});
+
+test('RM-7-c: the Hors des ombres title gets « Retour au Tantalus » — the chronicle\'s own exit action (save, then the Tantalus)', () => {
+  const rule = EXPEDITION_VOICE_TEXTS_V188['hors-des-ombres'].titleReturn;
+  assert.deepEqual({ container: rule.container, fr: rule.fr, en: rule.en, action: rule.attributes['data-action'] },
+    { container: '.oth-title-actions', fr: 'Retour au Tantalus', en: 'Back to the Tantalus', action: 'exit' });
+  const ui = read('src/oth-v1/oth-ui.js');
+  assert.match(ui, /oth-title-actions/, 'the title actions container exists');
+  assert.match(ui, /if\(a==='exit'\)\{save\(\);[\s\S]{0,400}location\.href='\/index\.html'/, 'the exit action saves, then leaves for the Tantalus');
+  // In the host frame, a navigation to the Tantalus is lifted to the whole window (src/dlc-voice-v188.js).
+  assert.match(read('src/dlc-voice-v188.js'), /HOST_PATHS = new Set\(\['\/', '\/index\.html'\]\)[\s\S]*win\.top\.location\.assign\(url\.href\)/);
+});
+
+test('RM-5-b-2 / RM-7-b: the title opens pinned expedition pages in the host frame; their bytes and saves are unchanged', () => {
+  for (const [id, href] of Object.entries(EXPEDITION_FRAME_TARGETS_V188)) {
+    const expected = { id, href: `${EXPEDITION_FRAME_PATH_V188}?x=${id}` };
+    assert.deepEqual(framedExpeditionEntryV188({ id, href }), expected);
+    assert.deepEqual(framedExpeditionEntryV188({ href }), { href: expected.href }, `${id} by its address`);
+    assert.equal(expeditionFrameHrefV188(id), expected.href);
+  }
+  // Pages that are not pinned load the layer themselves, and open directly.
+  for (const [path, id] of [['dlc/aliens-1986/index.html', 'aliens-1986'], ['dlc/fleuve-de-la-douleur/index.html', 'fleuve-de-la-douleur'], ['modules/alien-earth/v12/index.html', 'alien-earth']]) {
+    assert.match(read(path), new RegExp(`installExpeditionVoiceV188\\(window, \\{ expedition: '${id}' \\}\\)`), path);
+    assert.equal(framedExpeditionEntryV188({ id, href: '/x/' }).href, '/x/');
+  }
+  const app = read('src/app.js');
+  assert.match(app, /function launchTitleDlcV188\(entry, label, button\) \{[\s\S]*?entry = framedExpeditionEntryV188\(entry\);[\s\S]*?launchDlcExpedition\(entry\);/);
+  assert.match(app, /onCovenant: \(\) => launchTitleDlcV188\(\{ id: 'covenant', href: '\/dlc\/covenant\/\?from=tantalus' \}/);
+  assert.match(app, /framedExpeditionEntryV188\(\{ id: 'hors-des-ombres', href: path \}\)/);
+  assert.match(app, /launchTitleDlcV188\(\{ id: 'mer-des-chagrins', href: '\/dlc\/' \}/);
+  const frame = read('dlc/expedition-voice/index.html');
+  assert.match(frame, /<meta name="robots" content="noindex">|noindex/);
+  assert.match(frame, /<link rel="icon"[^>]+tantalus-frontier-icon-192-v68\.png/, 'the frame declares its icon (no /favicon.ico request)');
+  assert.match(frame, /import \{ startExpeditionFrameV188 \} from '\/src\/dlc-voice-v188\.js';\s*startExpeditionFrameV188\(window\);/);
+  // The language is the game's own key; anything else reads as French.
+  const storage = value => ({ getItem: key => key === 'atf-language-v185' ? value : null });
+  assert.equal(readExpeditionLanguageV188(storage('en')), 'en');
+  assert.equal(readExpeditionLanguageV188(storage('de')), 'fr');
+  assert.equal(readExpeditionLanguageV188({ getItem() { throw new Error('blocked'); } }), 'fr');
+});
+
+test('RM-7-b: Alien: Blackout in English is rebuilt from the reviewed page and its reviewed table, byte for byte', async () => {
+  const { source, entries } = readAlienBlackoutEnglishInputsV188();
+  const { html, replaced, unused } = buildAlienBlackoutEnglishV188(source, entries);
+  assert.deepEqual(unused, []);
+  assert.ok(replaced > 2000, `${replaced} strings`);
+  assert.equal(read(ALIEN_BLACKOUT_ENGLISH_OUTPUT_V188), html);
+  assert.equal('/' + ALIEN_BLACKOUT_ENGLISH_OUTPUT_V188, ALIEN_BLACKOUT_ENGLISH_PATH_V188);
+  assert.match(html, /^<!doctype html>\s*<html lang="en">/i);
+  // Same code, same save: only literals change, so the save key and data ids are those of the French page.
+  for (const key of source.match(/localStorage\.(?:getItem|setItem)\(([^)]{1,60})\)/g) || []) assert.ok(html.includes(key), key);
+  for (const script of html.match(/<script>([\s\S]*?)<\/script>/g)) new Function(script.slice(8, -9));
+  for (const french of ['Retour au Tantalus', 'Commencer', 'Reprendre', 'Sauvegarde']) assert.doesNotMatch(html, new RegExp(`>\\s*${french}`), french);
+  assert.ok(EXPEDITION_VOICE_TEXTS_V188['alien-blackout'].frames.some(rule => rule.language === 'en' && rule.src === ALIEN_BLACKOUT_ENGLISH_PATH_V188));
+});
+
+test('Distribution: the voice files are admitted by exact path and bytes; the builders stay in the source tree', async () => {
+  for (const path of ['src/dlc-voice-v188.js', 'src/dlc-voice-texts-v188.js', ...EXPEDITION_VOICE_PUBLIC_FILES_20261206.map(row => row.path)]) {
+    assert.equal(isPublicDistributionPathV86(path), true, path);
+    assert.equal(isPublicDistributionPathV86(path, { built: true }), true, path);
+  }
+  assert.equal(isPublicDistributionPathV86('dlc/expedition-voice', { directory: true, built: true }), true);
+  assert.equal(isPublicDistributionPathV86('dlc/expedition-voice/other.html', { built: true }), false);
+  for (const path of ['scripts/build-alien-blackout-english-v188.mjs', 'scripts/alien-blackout-english-v188.json', 'scripts/public-expedition-voice-20261206.mjs']) {
+    assert.equal(isPublicDistributionPathV86(path), true, path);
+    assert.equal(isPublicDistributionPathV86(path, { built: true }), false, path);
+  }
+  assert.deepEqual(await verifyExpeditionVoice20261206(new URL('../', import.meta.url).pathname), { ok: true, files: 2 });
+  const sw = read('sw.js');
+  for (const path of ['/src/dlc-voice-v188.js', '/src/dlc-voice-texts-v188.js']) assert.equal(sw.split(`'${path}'`).length, 2, path);
+});
+
+// ---------------------------------------------------------------- XT-250-a and the dev launcher
+test('XT-250-a: Xeno Trials stays in the main game and has its standalone edition, with its own save and a build-only CI', () => {
+  assert.match(read('index.html'), /xeno|XENO/, 'the main game keeps its Xeno Trials');
+  const page = read('xeno-trials.html');
+  assert.match(page, /src\/xeno-trials-standalone\.js/);
+  assert.equal(STANDALONE_TRIALS_STORAGE_KEY, 'atf:xeno-trials:standalone:v1');
+  assert.doesNotMatch(STANDALONE_TRIALS_STORAGE_KEY, /^atf-save|atf-profile/);
+  const workflow = read('.github/workflows/xeno-trials-standalone-v207.yml');
+  assert.match(workflow, /contents: read/);
+  // Commands and actions only (comments and step names describe them): no push, no deployment, no secret.
+  const steps = workflow.split('\n').filter(line => !/^\s*(?:#|-?\s*name:)/.test(line)).join('\n');
+  assert.doesNotMatch(steps, /git push|deploy|vercel|gh-pages|pages@|contents: write|secrets\.|id-token/i);
+  assert.deepEqual([...workflow.matchAll(/uses: ([\w-]+\/[\w-]+)@/g)].map(match => match[1]), ['actions/checkout', 'actions/setup-node', 'actions/upload-artifact']);
+  const pkg = JSON.parse(read('package.json'));
+  assert.ok(pkg.scripts['build:trials'] && pkg.scripts['check:trials:built']);
+  assert.equal(pkg.scripts['test:review-decisions-d:v188'], 'node --test scripts/verify-review-decisions-d-20261206-v188.mjs');
+});
+
+test('Dev launcher: it starts in the game\'s saved language and takes a language chosen inside a session back', () => {
+  const launcher = read('devtools/dev-launcher-v188.js'), session = read('devtools/dev-session-v188.js');
+  assert.match(launcher, /readGameLanguageV188 = \(\) => \{ try \{ return globalThis\.localStorage\?\.getItem\('atf-language-v185'\) === 'en'/);
+  assert.match(launcher, /let prefs = \{ language: readGameLanguageV188\(\)/);
+  assert.match(launcher, /DEV_SESSION_KEY_V188\) \|\| 'null'\)\?\.storage\?\.\['atf-language-v185'\]/);
+  assert.match(session, /export function exitSession\(\) \{[\s\S]{0,400}sessionStorage\.setItem\('atf-dev-launcher-prefs-v188', JSON\.stringify\(\{ \.\.\.prefs, language \}\)\)/);
 });

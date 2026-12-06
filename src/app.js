@@ -1,4 +1,5 @@
 import { launchHorsDesOmbresV010, HORS_DES_OMBRES_EVENT_V010 } from './hors-des-ombres-launch-v010.js';
+import { framedExpeditionEntryV188 } from './dlc-voice-v188.js';
 import { colonySnapshotV188, investColonySiteV188, applyColonyOperationResultV188, COLONY_TIERS_V188, colonyRescuedV188,
   colonySupplySourcesTextV188, colonySuppliesLineV188 } from './colony-reconstruction-v188.js';
 import { filterUnlockedCampaignsV188, stationLockReasonV188, stationLockTextV188, stationSnapshotV188, cassiusChoicePendingV188, chooseCassiusV188, CASSIUS_CHOICES_V188, CASSIUS_DIALOG_V188, stationReturnSceneDueV188, markStationSceneSeenV188, STATION_SCENES_V188 } from './station-asphodele-v188.js';
@@ -1127,10 +1128,18 @@ const titleScreen = new TitleScreenController({
     }
   },
   onHorsDesOmbres: () => openHorsDesOmbresV010(),
+  onCovenant: () => launchTitleDlcV188({ id: 'covenant', href: '/dlc/covenant/?from=tantalus' }, 'Alien: Covenant', titleScreen.covenantButton),
   onOptions: () => {
     titleSceneV79.preservePlacementOnNextShowV87();
     showView('settings');
   }
+});
+// RM-5-b-2 / RM-7-b (2026-12-06): the expeditions page (La Mer des Chagrins) opens in the host frame too; the link keeps
+// its address for a plain open in a new tab.
+titleScreen.expeditionsLink?.addEventListener('click', (event) => {
+  if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  launchTitleDlcV188({ id: 'mer-des-chagrins', href: '/dlc/' }, currentLanguageV185() === 'en' ? 'Alien: Sea of Sorrows' : 'Alien : La Mer des Chagrins', titleScreen.expeditionsLink);
 });
 globalThis.addEventListener(HORS_DES_OMBRES_EVENT_V010, event => {
   event.preventDefault();
@@ -1624,6 +1633,9 @@ const BLACKOUT_EXPEDITION_V188 = Object.freeze({ id: 'alien-blackout', href: '/d
 
 function launchTitleDlcV188(entry, label, button) {
   if (!entry) return false;
+  // Owner decisions 2026-12-06 (RM-5-b-2, RM-7-b): a pinned expedition page opens in the host frame, which says it in
+  // the universe's voice and in the game's language (src/dlc-voice-v188.js); its bytes and its save are unchanged.
+  entry = framedExpeditionEntryV188(entry);
   try {
     launchDlcExpedition(entry);
     return true;
@@ -4036,7 +4048,8 @@ function handleQuickSaveV86() {
 }
 
 function openHorsDesOmbresV010() {
-  const opened = launchHorsDesOmbresV010({ save: handleQuickSaveV86 });
+  // RM-7-c: the Marion opens in the host frame, whose title gains a direct return to the Tantalus.
+  const opened = launchHorsDesOmbresV010({ save: handleQuickSaveV86, navigate: path => globalThis.location.assign(framedExpeditionEntryV188({ id: 'hors-des-ombres', href: path }).href) });
   if (!opened) titleScreen.liveStatus.textContent = 'Le départ est suspendu : vérifiez la sauvegarde du Tantalus avant de réessayer.';
   return opened;
 }

@@ -2,6 +2,7 @@ import { EARTH_RUNTIME_ROOT_V12, EARTH_RUNTIME_FILES_V12, EARTH_MODULE_ROOT_V12 
 import { RIVER_OF_PAIN_RUNTIME, RIVER_OF_PAIN_ROOT } from './river-of-pain-distribution.mjs';
 import { ALIENS1986_RUNTIME_ROOT, ALIENS1986_RUNTIME_FILES } from './public-aliens1986-dlc-admissions.mjs';
 import { ALIEN_BLACKOUT_PUBLIC_FILES_20261206 } from './public-alien-blackout-admissions-20261206.mjs';
+import { EXPEDITION_VOICE_ROOT_20261206, EXPEDITION_VOICE_PUBLIC_FILES_20261206 } from './public-expedition-voice-20261206.mjs';
 import { renderAliens1986RasterV116 } from './derive-aliens1986-raster-v116.mjs';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -15,6 +16,8 @@ import { createDevShellStamperV188 } from './dev-tools-server-v188.mjs';
 const root = process.cwd();
 // Owner decision 2026-12-06 (RM-7): the title's DLC menu opens Blackout; serve exactly its two public files, as a build does.
 const BLACKOUT_PUBLIC_PATHS = new Set(ALIEN_BLACKOUT_PUBLIC_FILES_20261206.map(row => row.path));
+// Owner decisions 2026-12-06 (RM-5-b-2, RM-7-b, RM-7-c): the expedition voice frame and its exact public files.
+const VOICE_PUBLIC_PATHS = new Set(EXPEDITION_VOICE_PUBLIC_FILES_20261206.map(row => row.path));
 const port = Number(process.env.PORT || 4173);
 const mime = {
   ...AUDIO_MIME_V77,
@@ -39,6 +42,8 @@ function safePath(url) {
   // Owner decision 2026-12-06 (XT-250-a): the standalone Xeno Trials edition, as /xeno-trials or /xeno-trials.html.
   if (relative === 'xeno-trials') return join(root, 'xeno-trials.html');
   if (relative === 'archives' || relative.startsWith('archives/')) return null;
+  if (relative === EXPEDITION_VOICE_ROOT_20261206 || relative === EXPEDITION_VOICE_ROOT_20261206 + '/') return join(root, EXPEDITION_VOICE_ROOT_20261206, 'index.html');
+  if (VOICE_PUBLIC_PATHS.has(relative)) return join(root, relative);
   // The Covenant expedition keeps its own development tree (built separately by build-covenant-v011).
   if (relative.startsWith('dlc/') && relative !== 'dlc/covenant' && !relative.startsWith('dlc/covenant/') && relative !== RIVER_OF_PAIN_ROOT && relative !== RIVER_OF_PAIN_ROOT + '/'
     && relative !== ALIENS1986_RUNTIME_ROOT && relative !== ALIENS1986_RUNTIME_ROOT + '/'

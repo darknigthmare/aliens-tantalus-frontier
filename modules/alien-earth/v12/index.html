@@ -5,6 +5,8 @@
 <meta name="theme-color" content="#101e20"><meta name="description" content="Alien: Earth — Les enfants de Neverland. Adaptation jouable non officielle de la saison 1 pour le projet Tantalus Frontier.">
 <title>Alien: Earth — Les enfants de Neverland · V12</title>
 <link rel="stylesheet" href="earth.css">
+<!-- Owner decision 2026-12-06: a declared icon, so Chromium no longer asks for a /favicon.ico that does not exist (intermittent 404). -->
+<link rel="icon" type="image/png" href="/assets/openai/pwa/tantalus-frontier-icon-192-v68.png">
 </head>
 <body>
 <div id="shell" data-state="title">
@@ -28,5 +30,7 @@
 <input id="importFile" type="file" accept="application/json,.json" hidden>
 <noscript>Ce jeu nécessite JavaScript.</noscript>
 <script type="module" src="src/alien-earth-ui.js"></script>
+<!-- Owner decisions 2026-12-06 (RM-5-b-2): the host voice layer, in the game's language. -->
+<script type="module">import { installExpeditionVoiceV188 } from '/src/dlc-voice-v188.js'; installExpeditionVoiceV188(window, { expedition: 'alien-earth' });</script>
 </body>
 </html>

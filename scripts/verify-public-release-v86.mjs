@@ -1,5 +1,6 @@
 import { publicEarthDlcPathAdmissionV12, earthRecoveryFileV11, verifyEarthDlcV12 } from './public-alien-earth-dlc-admissions.mjs';
 import { riverOfPainPathAdmission, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
+import { expeditionVoicePathAdmission20261206, verifyExpeditionVoice20261206 } from './public-expedition-voice-20261206.mjs';
 import { publicAlienBlackoutPathAdmission20261206, verifyAlienBlackoutRecovery20261206 } from './public-alien-blackout-admissions-20261206.mjs';
 import { MER_CATALOG_20261206 } from './mer-des-chagrins-catalog-20261206.mjs';
 import { publicChatgptArchivePathAdmission20261202, verifyChatgptArchive20261202 } from './public-chatgpt-archive-admissions-20261202.mjs';
@@ -2069,6 +2070,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
     const archiveAdmission = publicChatgptArchiveAdmission20261202(path, { directory, built });
     if (archiveAdmission !== null) return archiveAdmission;
   }
+  const expeditionVoiceAdmission = expeditionVoicePathAdmission20261206(path, { directory, built });
+  if (expeditionVoiceAdmission !== null) return expeditionVoiceAdmission;
   const merAdmission = merDesChagrinsPathAdmission20261125(path, { directory, built });
   if (merAdmission !== null) return merAdmission;
   if (AVP_REFERENCE_SOURCE_DIRECTORIES_V002.has(path)) return !built && directory;
@@ -2358,6 +2361,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   if (built) await verifyRiverOfPainRuntime(root);
   await verifyEarthDlcV12(root, { built });
   await verifyAlienBlackoutRecovery20261206(root, { built });
+  await verifyExpeditionVoice20261206(root);
   await verifyChatgptArchive20261202(root, { built });
   await verifyHorsDesOmbresV010(root, { built });
   const { USER_REFERENCE_LIBRARY_V100 } = await import(pathToFileURL(join(resolve(root), 'src/user-reference-library-v100.js')).href);

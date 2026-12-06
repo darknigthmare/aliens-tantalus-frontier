@@ -30,6 +30,7 @@ import { RELEASE, validateContent } from '../src/content.js';
 import { createBuildAssetFilter, EXCLUDED_BUILD_ASSET_PATHS } from './build-asset-filter.mjs';
 import { copyMerDesChagrinsRuntime20261125 } from './mer-des-chagrins-admission-20261125.mjs';
 import { MER_CATALOG_20261206 } from './mer-des-chagrins-catalog-20261206.mjs';
+import { copyExpeditionVoicePublicFiles20261206 } from './public-expedition-voice-20261206.mjs';
 import { copyAlienBlackoutPublicFiles20261206 } from './public-alien-blackout-admissions-20261206.mjs';
 import { resolveSafeBuildOutput } from './build-output-guard.mjs';
 import { writeAudioManifestV77 } from './audio-scan-v77.mjs';
@@ -90,6 +91,8 @@ await copyHorsDesOmbresRuntimeV010(root, output);
 await copyMerDesChagrinsRuntime20261125(root, output, { catalog: MER_CATALOG_20261206 });
 // Owner decision 2026-12-06 (RM-7): Blackout's reviewed playable page and its return frame (exact pins).
 await copyAlienBlackoutPublicFiles20261206(root, output);
+// Owner decisions 2026-12-06 (RM-5-b-2, RM-7-b, RM-7-c): the expedition voice frame and Blackout in English (exact pins).
+await copyExpeditionVoicePublicFiles20261206(root, output);
 await cp(join(root, 'user-reference-library-v100.css'), join(output, 'user-reference-library-v100.css'));
 await cp(join(root, 'specimen-bench-v106.css'), join(output, 'specimen-bench-v106.css'));
 await cp(join(root, 'command-v110.css'), join(output, 'command-v110.css'));
