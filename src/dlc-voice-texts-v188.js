@@ -105,6 +105,7 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'Ce jeu nécessite JavaScript.': 'This game needs JavaScript.' }
   },
   covenant: {
+    englishTarget: '/dlc/expedition-english/covenant/index.html?from=tantalus',
     frameTitle: { fr: 'Alien: Covenant — Le paradis perdu', en: 'Alien: Covenant — Paradise lost' },
     voice: [
       { from: 'Campagne de fan non officielle · version 0.14.0 · Les lieux et les visages', fr: FAN.covenant.fr, en: FAN.covenant.en },
@@ -117,7 +118,8 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'EN ROUTE VERS ORIGAE-6': 'BOUND FOR ORIGAE-6', 'Écouter, observer, garder ses distances.': 'Listen, watch, keep your distance.', 'Souris : visée libre · F : tir': 'Mouse: free aim · F: fire', 'Parler': 'Talk', 'Relever': 'Survey',
       'Écarter': 'Push aside', 'Réseau': 'Network', 'Manutention': 'Handling', 'Détecteur': 'Tracker', 'Carnet': 'Logbook', 'ATMOSPHÈRE · LE JEU CONTINUE': 'ATMOSPHERE · THE GAME GOES ON', 'Ranger': 'Put away', 'ÉTAT': 'CONDITION',
       'SOUFFLE': 'BREATH', 'Arme': 'Weapon', 'ÉQUIPEMENT': 'GEAR', 'Non armée': 'Unarmed', 'RISQUE BIOLOGIQUE': 'BIOHAZARD', 'SOINS': 'MED', 'LEURRES': 'LURES', 'LAMPE': 'LAMP', 'PORTE': 'DOOR', 'ABRI': 'COVER',
-      'Pas feutrés': 'Soft steps', 'Approchez-vous d’un repère.': 'Move close to a marker.', 'Flèches / ZQSD · E agir · Espace franchir · Maj courir · Ctrl discret · F tirer · R recharger': 'Arrows / ZQSD · E act · Space vault · Shift run · Ctrl quiet · F fire · R reload' }
+      'Pas feutrés': 'Soft steps', 'Approchez-vous d’un repère.': 'Move close to a marker.', 'Flèches / ZQSD · E agir · Espace franchir · Maj courir · Ctrl discret · F tirer · R recharger': 'Arrows / ZQSD · E act · Space vault · Shift run · Ctrl quiet · F fire · R reload',
+      'Film cinéma': 'Theatrical film', 'non couvert': 'not covered' }
   },
   'alien-earth': {
     voice: [
