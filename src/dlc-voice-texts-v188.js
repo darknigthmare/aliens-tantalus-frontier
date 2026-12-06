@@ -156,6 +156,11 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'ORBITE DE LV-178': 'LV-178 ORBIT', 'RELAIS LOCAL SEULEMENT': 'LOCAL RELAY ONLY', 'TANTALUS FRONTIER / ARCHIVES': 'TANTALUS FRONTIER / ARCHIVES' }
   },
   'mer-des-chagrins': {
+    // RM-5-b-3: in English the hub's three entries open the English copies of the served pages (same code, same save);
+    // the field copy download stays the French file.
+    frames: [{ selector: 'a[href="sea-of-sorrows-visual/"]', language: 'en', attribute: 'href', href: '/dlc/expedition-english/mer-des-chagrins/index.html' },
+      { selector: 'a[href="sea-of-sorrows-visual/galerie.html"]', language: 'en', attribute: 'href', href: '/dlc/expedition-english/mer-des-chagrins/galerie.html' },
+      { selector: 'a[href="sea-of-sorrows/"]', language: 'en', attribute: 'href', href: '/dlc/expedition-english/mer-des-chagrins/premier-releve.html' }],
     voice: [
       { from: 'Adaptation non officielle du roman de James A. Moore.', fr: FAN.mer.fr, en: FAN.mer.en },
       { from: 'Version de travail 0.10.0 · Sauvegarde indépendante.', fr: 'Sauvegarde propre à la traversée.', en: 'This crossing keeps its own save.' },
@@ -167,7 +172,7 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'Vous percevez leur présence.': 'You sense their presence.', 'Elles reconnaissent la vôtre.': 'They recognise yours.', 'Reprendre': 'Resume', 'Points de repli': 'Fallback points', 'Nouvelle traversée': 'New crossing', 'Réglages de terrain': 'Field settings',
       'Fidélité et sources': 'References and sources', 'Commandes et mission': 'Controls and mission', 'Expérience': 'Experience', 'Exploration': 'Exploration', 'Survie': 'Survival', 'Oppression': 'Oppression', 'Présentation': 'Presentation', 'Hybride': 'Hybrid', 'Latérale': 'Side-on',
       'Ambiance sonore': 'Ambient sound', 'Mouvements réduits': 'Reduced motion', 'Contraste renforcé': 'Higher contrast', 'Éclairage': 'Lighting', 'CLAVIER / SOURIS': 'KEYBOARD / MOUSE', 'Manette': 'Gamepad', 'RAPPORT D’INSPECTION // LV–178': 'INSPECTION REPORT // LV–178',
-      'Le sous-sol n’est pas vide.': 'The ground below is not empty.', 'LES SEUILS DE LA MÉMOIRE': 'THE THRESHOLDS OF MEMORY', 'EXPÉDITION': 'EXPEDITION', 'Carte': 'Map', 'PAUSE TACTIQUE': 'TACTICAL PAUSE', 'Les bons gestes.': 'The right moves.', 'Équipe': 'Team', 'Matériel': 'Equipment',
+      'Le sous-sol n’est pas vide.': 'The ground below is not empty.', 'LE SOUS-SOL N’EST PAS VIDE.': 'THE GROUND BELOW IS NOT EMPTY.', 'LES SEUILS DE LA MÉMOIRE': 'THE THRESHOLDS OF MEMORY', 'EXPÉDITION': 'EXPEDITION', 'Carte': 'Map', 'PAUSE TACTIQUE': 'TACTICAL PAUSE', 'Les bons gestes.': 'The right moves.', 'Équipe': 'Team', 'Matériel': 'Equipment',
       'Lecture': 'Reading', 'COMPTE RENDU': 'REPORT', 'Continuer': 'Continue', 'Poste de contrôle': 'Control post', 'État': 'Condition', 'Filtre': 'Filter', 'Souffle': 'Breath', 'Pression': 'Pressure', 'Tactique': 'Tactics', 'Équipement': 'Equipment', 'Dossiers': 'Files',
       'La mer noire': 'The black sea', 'Le carottier': 'The core drill', 'Relever le carottier': 'Raise the core drill', 'Flèches / ZQSD : avancer · E : interagir': 'Arrows / ZQSD: move · E: interact', 'DÉTECTEUR ABSENT': 'NO TRACKER', 'LAMPE ON': 'LAMP ON', 'Équipement civil': 'Civilian equipment',
       'LAMPE / RADIO': 'LAMP / RADIO', 'Espace : se concentrer': 'Space: focus', 'SAUVEGARDE LOCALE': 'LOCAL SAVE', 'Interagir': 'Interact', 'Tirer': 'Fire', 'Cloison': 'Bulkhead', 'Empathie': 'Empathy', 'Sauvegarde indépendante ·': 'Independent save ·', 'Expéditions': 'Expeditions',

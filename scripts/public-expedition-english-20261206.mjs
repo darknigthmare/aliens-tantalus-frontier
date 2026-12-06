@@ -47,7 +47,23 @@ export const EXPEDITION_ENGLISH_PUBLIC_FILES_20261206 = Object.freeze([
   Object.freeze({ path: 'dlc/expedition-english/hors-des-ombres/src/oth-data.js', bytes: 460075, sha256: '598a3ca801e9d4c1479191e66b0fe0a48aa6df8df1a90304478edc5cb9316d94' }),
   Object.freeze({ path: 'dlc/expedition-english/hors-des-ombres/src/oth-engine.js', bytes: 92697, sha256: '414e5eee03a510d75c67bf4a19a782cc7d9b83df94c081c01927693c73fd90c7' }),
   Object.freeze({ path: 'dlc/expedition-english/hors-des-ombres/src/oth-render.js', bytes: 70342, sha256: '3e07982d6d3b112b0c87f44460b2c2cf47fbe8433fb86ea42c519a15b4a05f4f' }),
-  Object.freeze({ path: 'dlc/expedition-english/hors-des-ombres/src/oth-ui.js', bytes: 62534, sha256: '1d4e318df32ba15be3d406e78eb1a93032a2610b313240b11a174dbc628cb923' })
+  Object.freeze({ path: 'dlc/expedition-english/hors-des-ombres/src/oth-ui.js', bytes: 62534, sha256: '1d4e318df32ba15be3d406e78eb1a93032a2610b313240b11a174dbc628cb923' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/galerie.html', bytes: 7997, sha256: 'e5a29ab68e49e643315bf34c9fc218c0f766004d8a4826fd4e4aa904289851cb' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/index.html', bytes: 7406, sha256: 'ac3270670fb9011a222263ca28763b2b0e45920b597eee2bcff10ac93ccce740' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/premier-releve.html', bytes: 6999, sha256: 'c442a0547f417a817cfda84f32ec04e86ee9af9e3986e5db11a4fb73212253f9' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/src/controls.js', bytes: 2093, sha256: 'bab7db32af0cf0f45d604d16c2e52efd9fe55683d27571f936e16c174e4d1b8a' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/src/core.js', bytes: 87460, sha256: '9064ec53d7776de675c2918f40e378a768ded7e5b96d9633b8b84997d003364a' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/src/data.js', bytes: 239077, sha256: '53b7ec6d619d1b2bcd0566bfa56531811effbc72bcad567a5738a96b36ada21a' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/src/main.js', bytes: 79060, sha256: '4098d29f3e16e10d8456cefcaf1d6b00f984339b6d8c1bc067704da20168b757' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/src/render.js', bytes: 38371, sha256: 'c97f95fa1d56042b21282287019d59fc4d906cd00fb37af487e2e0c19c0e4f7d' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/src/soundscape.js', bytes: 12297, sha256: 'a1167fa2cd44f1e7f371eacb06c4cba596055c986ac1a64bedc3bc857431fbaf' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/src/support.js', bytes: 7158, sha256: 'ad4649155a56053f59f65b65160848dd7c98dcdbc4b3058dd9ec364078c363d4' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/src/tactics-art.js', bytes: 6612, sha256: 'bb575d78801e03f7caf7e2f54b7c4ea8526a94d6e1d492cc6ad2908f29e5dcb0' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/src/world-art.js', bytes: 27315, sha256: 'b9bf0c8ed45d714d0b7eb7d6b0deea4136e14d3cb3397ab9b5472ba73bf877db' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/visual/art-pack.js', bytes: 61982, sha256: 'f891e4c647663836ff20246dd84036e783ff129e7158388f31341e66dee332be' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/visual/equipment-ui.js', bytes: 5707, sha256: '4a1b87998436ea339c05c364d7696c5a4c05a8b6a62b98a658ee9bc5cc41b589' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/visual/gallery.js', bytes: 5991, sha256: '9426eaeedbc907399d08db80b61d214b786230efc8edebbca67d93bcb6eaf425' }),
+  Object.freeze({ path: 'dlc/expedition-english/mer-des-chagrins/visual/png-renderer.js', bytes: 47281, sha256: '16c984cd1ca188d2e20b7c683001e62b04b39032f895e1dcef667f030ef75e7d' })
 ]);
 // END EXPEDITION ENGLISH FILES
 export const EXPEDITION_ENGLISH_SOURCE_ONLY_20261206 = Object.freeze([
