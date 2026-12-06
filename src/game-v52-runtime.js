@@ -2375,7 +2375,7 @@ export function withV52MissionRuntime(BaseEngine) {
       const height = 22 + active.length * 24;
       ctx.fillStyle = 'rgba(3,10,8,.78)'; ctx.fillRect(x, y, width, height);
       ctx.strokeStyle = '#668b71'; ctx.strokeRect(x + 0.5, y + 0.5, width, height);
-      ctx.fillStyle = '#9be0ae'; ctx.font = 'bold 11px monospace'; ctx.fillText('ESCOUADE IA', x + 10, y + 15);
+      ctx.fillStyle = '#9be0ae'; ctx.font = 'bold 11px monospace'; ctx.fillText('ESCOUADE', x + 10, y + 15); // RM-5-c (owner decision 2026-12-06): EN « SQUAD » via the catalogue
       for (const [index, member] of active.entries()) {
         const rowY = y + 31 + index * 24;
         ctx.fillStyle = member.alive ? '#c9d9ce' : '#c66d64';

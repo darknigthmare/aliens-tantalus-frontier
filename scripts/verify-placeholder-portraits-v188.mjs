@@ -36,7 +36,8 @@ function recorder() {
 }
 
 test('the three residents retain their drawn placeholder fallback, never initials', () => {
-  assert.equal(PLACEHOLDER_PORTRAITS_V188.length, 3);
+  // Plus Grue (owner decision CIN-A-1, 2026-12-06), checked in its own test below.
+  assert.equal(PLACEHOLDER_PORTRAITS_V188.length, 4);
   for (const name of NAMES) {
     const profile = getPlaceholderPortraitV188(name);
     assert.ok(profile, name); assert.equal(profile.placeholder, true); assert.equal(profile.sign, SIGNS[name]);
@@ -58,9 +59,10 @@ test('every resident cinematic retains its primitive when the authored image is 
   const seen = new Set();
   for (const [id, cinematic] of Object.entries(CINEMATICS_V188)) for (const shot of cinematic.shots) {
     if (!shot.line || !getPlaceholderPortraitV188(shot.line.speaker)) continue;
-    seen.add(shot.line.speaker); assert.equal(cinematicSpeakerPortraitKindV188(shot.line), 'colony-portrait', id);
+    seen.add(shot.line.speaker);
+    assert.equal(cinematicSpeakerPortraitKindV188(shot.line), shot.line.speaker === 'GRUE · RADIO' ? 'placeholder-portrait' : 'colony-portrait', id);
   }
-  assert.deepEqual([...seen].sort(), [...NAMES].sort());
+  assert.deepEqual([...seen].sort(), [...NAMES, 'GRUE · RADIO'].sort());
   // Real frames: the subtitle portrait paints the bust, no initials text.
   for (const id of ['cin-p3-wren', 'cin-p3-ferro', 'cin-doyenne']) {
     const shots = CINEMATICS_V188[id].shots; let start = 0;
@@ -175,4 +177,23 @@ test('the preserved primitive fallback remains offline, labelled and independent
   assert.match(source, /PLACEHOLDER/); assert.match(source, /NOT\s+(\/\/\s*)?franchise-accurate/);
   assert.doesNotMatch(source, /drawImage|new Image|\.png/);
   for (const profile of PLACEHOLDER_PORTRAITS_V188) assert.ok(Object.isFrozen(profile) && Object.isFrozen(profile.palette));
+});
+
+test('CIN-A-1: Grue’s radio line in cin-a-anneau shows her drawn bust, never her initials', () => {
+  const grue = getPlaceholderPortraitV188('GRUE · RADIO');
+  assert.ok(grue); assert.equal(grue.id, 'placeholder-grue'); assert.equal(grue.sign, 'salvage-harness');
+  assert.equal(getPlaceholderPortraitV188('Grue'), grue);
+  const id = 'cin-a-anneau', shots = CINEMATICS_V188[id].shots; let start = 0, checked = 0;
+  for (const shot of shots) {
+    const time = start + shot.seconds * .9; start += shot.seconds;
+    if (!shot.line) continue;
+    assert.equal(cinematicSpeakerPortraitKindV188(shot.line), 'placeholder-portrait');
+    const ctx = recorder(); drawCinematicFrameV188(ctx, id, time, { language: 'fr' });
+    assert.equal(ctx.calls.some(([key, text]) => key === 'fillText' && (text === 'GR' || text === 'G')), false, 'no initials');
+    assert.ok(ctx.calls.some(([key, x, y, w, h]) => key === 'rect' && x === 74 && w === 80 && h === 80), 'portrait clip in frame');
+    checked++;
+  }
+  assert.equal(checked, 1);
+  // Unrelated speakers keep their path.
+  assert.equal(getPlaceholderPortraitV188('ASHA MBAYE · RADIO'), null);
 });
