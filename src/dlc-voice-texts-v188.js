@@ -73,12 +73,14 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
   'fleuve-de-la-douleur': {
     voice: [
       { from: 'VERSION JOUABLE 0.9', fr: 'ARCHIVES MIRE', en: 'MIRE ARCHIVES' },
+      // The return label sits in a flex control, where a plain trailing space collapses (« REVENIR ÀTANTALUS »): a no-break space keeps the words apart.
+      { from: 'REVENIR À', fr: 'REVENIR AU\u00a0', en: 'BACK TO THE\u00a0' },
       { from: 'PROJET DE FAN NON OFFICIEL', fr: FAN.river.fr, en: FAN.river.en },
       { from: 'À PROPOS DE CETTE RECONSTITUTION', fr: 'À PROPOS DE CES ARCHIVES', en: 'ABOUT THESE ARCHIVES' },
       { from: 'Version d’origine', fr: 'Colonie seule', en: 'Colony alone' },
       { from: 'Ouvrir la version d’origine dans le jeu', fr: 'Ouvrir la colonie seule dans le cadre du jeu', en: 'Open the colony alone in the game frame' }
     ],
-    en: { ...RETURN, 'REVENIR À': 'BACK TO', 'Retour au menu principal de Tantalus': 'Back to the Tantalus main menu', 'Aller au jeu': 'Go to the game', 'Chargement de la colonie…': 'Loading the colony…', 'Ouvrir le jeu directement': 'Open the game directly',
+    en: { ...RETURN, 'Retour au menu principal de Tantalus': 'Back to the Tantalus main menu', 'Aller au jeu': 'Go to the game', 'Chargement de la colonie…': 'Loading the colony…', 'Ouvrir le jeu directement': 'Open the game directly',
       'F6 ramène le clavier au bouton de retour. Échap ouvre la pause du jeu. Cette campagne conserve sa propre sauvegarde.': 'F6 brings the keyboard back to the return button. Escape opens the game pause. This campaign keeps its own save.',
       'Fleuve de la Douleur': 'River of Pain', 'FLEUVE': 'RIVER', 'DE LA DOULEUR': 'OF PAIN', 'Avant le silence, il y avait une ville.': 'Before the silence, there was a town.',
       'Hadley’s Hope. Quatre regards sur les dernières lumières d’une colonie. Explorez les blocs habités, gardez les voies de repli ouvertes et trouvez refuge dans les conduits.': 'Hadley’s Hope. Four views of a colony’s last lights. Explore the living blocks, keep the ways back open and find refuge in the ducts.',
@@ -142,7 +144,7 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
     en: { ...RETURN, 'ALIEN — La Mer des Chagrins': 'ALIEN — Sea of Sorrows', 'LA MER': 'SEA', 'DES CHAGRINS': 'OF SORROWS', 'UNE EXPÉDITION SOUS LES SABLES DE NEW GALVESTON': 'AN EXPEDITION UNDER THE SANDS OF NEW GALVESTON',
       'Vous percevez leur présence.': 'You sense their presence.', 'Elles reconnaissent la vôtre.': 'They recognise yours.', 'Reprendre': 'Resume', 'Points de repli': 'Fallback points', 'Nouvelle traversée': 'New crossing', 'Réglages de terrain': 'Field settings',
       'Fidélité et sources': 'References and sources', 'Commandes et mission': 'Controls and mission', 'Expérience': 'Experience', 'Exploration': 'Exploration', 'Survie': 'Survival', 'Oppression': 'Oppression', 'Présentation': 'Presentation', 'Hybride': 'Hybrid', 'Latérale': 'Side-on',
-      'Ambiance sonore': 'Ambient sound', 'Mouvements réduits': 'Reduced motion', 'Contraste renforcé': 'Higher contrast', 'Éclairage': 'Lighting', 'CLAVIER / SOURIS': 'KEYBOARD / MOUSE', 'Manette': 'Gamepad', 'RAPPORT D’INSPECTION / LV–178': 'INSPECTION REPORT / LV–178',
+      'Ambiance sonore': 'Ambient sound', 'Mouvements réduits': 'Reduced motion', 'Contraste renforcé': 'Higher contrast', 'Éclairage': 'Lighting', 'CLAVIER / SOURIS': 'KEYBOARD / MOUSE', 'Manette': 'Gamepad', 'RAPPORT D’INSPECTION // LV–178': 'INSPECTION REPORT // LV–178',
       'Le sous-sol n’est pas vide.': 'The ground below is not empty.', 'LES SEUILS DE LA MÉMOIRE': 'THE THRESHOLDS OF MEMORY', 'EXPÉDITION': 'EXPEDITION', 'Carte': 'Map', 'PAUSE TACTIQUE': 'TACTICAL PAUSE', 'Les bons gestes.': 'The right moves.', 'Équipe': 'Team', 'Matériel': 'Equipment',
       'Lecture': 'Reading', 'COMPTE RENDU': 'REPORT', 'Continuer': 'Continue', 'Poste de contrôle': 'Control post', 'État': 'Condition', 'Filtre': 'Filter', 'Souffle': 'Breath', 'Pression': 'Pressure', 'Tactique': 'Tactics', 'Équipement': 'Equipment', 'Dossiers': 'Files',
       'La mer noire': 'The black sea', 'Le carottier': 'The core drill', 'Relever le carottier': 'Raise the core drill', 'Flèches / ZQSD : avancer · E : interagir': 'Arrows / ZQSD: move · E: interact', 'DÉTECTEUR ABSENT': 'NO TRACKER', 'LAMPE ON': 'LAMP ON', 'Équipement civil': 'Civilian equipment',
