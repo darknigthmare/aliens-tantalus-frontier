@@ -1331,6 +1331,9 @@ import { XENO_TRIALS_V250_PORT_BASELINE_20261206, XENO_TRIALS_V250_PORT_SUCCESSO
 // BEGIN POST-PASSE-12 IMPORT REVIEW_DECISIONS_D_SUCCESSORS_20261206
 import { REVIEW_DECISIONS_D_BASELINE_20261206, REVIEW_DECISIONS_D_SUCCESSORS_20261206, reviewedReviewDecisionsD20261206 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT REVIEW_DECISIONS_D_SUCCESSORS_20261206
+// BEGIN POST-PASSE-12 IMPORT REVIEW_DECISIONS_E_SUCCESSORS_20261206
+import { REVIEW_DECISIONS_E_BASELINE_20261206, REVIEW_DECISIONS_E_SUCCESSORS_20261206, reviewedReviewDecisionsE20261206 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT REVIEW_DECISIONS_E_SUCCESSORS_20261206
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3536,3 +3539,33 @@ test('post-passe-12 tail link REVIEW_DECISIONS_D_SUCCESSORS_20261206 admits exac
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST REVIEW_DECISIONS_D_SUCCESSORS_20261206
+
+// BEGIN POST-PASSE-12 TEST REVIEW_DECISIONS_E_SUCCESSORS_20261206
+test('post-passe-12 tail link REVIEW_DECISIONS_E_SUCCESSORS_20261206 admits exactly its reviewed bytes', () => {
+  assert.equal(REVIEW_DECISIONS_E_BASELINE_20261206, '982c2ded572e8d64decf3190c9b6442ec5317fb1');
+  assert.deepEqual(Object.keys(REVIEW_DECISIONS_E_SUCCESSORS_20261206), ["docs/development/AUDIT_CONTENU_V188.md", "docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "package.json", "scripts/build.mjs", "scripts/dev.mjs", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "sw.js"]);
+  for (const [path, receipt] of Object.entries(REVIEW_DECISIONS_E_SUCCESSORS_20261206)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedReviewDecisionsE20261206(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedReviewDecisionsE20261206(path, digest), /Broken review\-decisions\-e source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST REVIEW_DECISIONS_E_SUCCESSORS_20261206

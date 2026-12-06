@@ -6,6 +6,9 @@
 //   - `credits`: the real fan-work notice, kept as one credits line (placed after `after`, or at the foot of the page).
 //   - `en` / `enPatterns`: English for the expedition's title, menus, controls and HUD labels. Text not listed stays in
 //     the expedition's own French (the remaining French-only text is listed in docs/development/AUDIT_CONTENU_V188.md).
+//   - `englishTarget` / `frames` (language 'en'): the expedition's English copy (RM-5-b-3, dlc/expedition-english/,
+//     scripts/build-expedition-english-v188.mjs), opened instead of the French page when the game is in English.
+//   - `englishPage` (an expedition that is its own page, not framed): its French paths and its English copy.
 // Titles of the franchise and its places are kept as published (Aliens, Hadley's Hope, Sevastopol, LV-178…).
 const FAN = {
   avp: { fr: 'Crédits · œuvre de fan d’après Alien vs. Predator (2004), sans lien avec les ayants droit.', en: 'Credits · fan work after Alien vs. Predator (2004), not affiliated with the rights holders.' },
@@ -23,6 +26,8 @@ const RETURN = { 'Retour au Tantalus': 'Back to the Tantalus', '← Retour au Ta
 export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
   'avp-2004': {
     frameTitle: { fr: 'AVP — Sous la glace · Tantalus Frontier', en: 'AVP — Under the ice · Tantalus Frontier' },
+    // RM-5-b-3: the English copy; `host=tantalus` keeps the hosted behaviour (return button) off its reviewed path.
+    englishTarget: '/dlc/expedition-english/avp-2004/index.html?host=tantalus',
     voice: [
       { from: 'v0.11 · LES LIEUX ET LEURS TRACES', fr: 'CARNET DE BOUVETØYA · LES LIEUX ET LEURS TRACES', en: 'BOUVETØYA LOGBOOK · PLACES AND THEIR TRACES' },
       { from: 'ADAPTATION NON OFFICIELLE · AVP (2004)', fr: FAN.avp.fr, en: FAN.avp.en }
@@ -34,6 +39,9 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'Aucune progression dans ce carnet.': 'No progress in this logbook.', 'DISCRÈTE': 'QUIET', 'LAMPE ALLUMÉE · L': 'LAMP ON · L', 'Retour à l’expédition': 'Back to the expedition' }
   },
   'alien-isolation': {
+    // RM-5-b-3: in English the wrapper opens the English copy of the served game page (same code, same save).
+    frames: [{ selector: '#isolation-game', language: 'en', src: '/dlc/expedition-english/alien-isolation/game.html' },
+      { selector: 'a[href="./game.html"]', language: 'en', attribute: 'href', href: '/dlc/expedition-english/alien-isolation/game.html' }],
     frameTitle: { fr: 'Alien: Isolation — Tantalus Frontier', en: 'Alien: Isolation — Tantalus Frontier' },
     voice: [
       { from: 'PROTOTYPE 0.8.0 · UNE STATION, DES CHEMINS', fr: 'SEVASTOPOL · UNE STATION, DES CHEMINS', en: 'SEVASTOPOL · ONE STATION, MANY PATHS' },
@@ -51,9 +59,15 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'SYNTONISEUR DE SÉCURITÉ': 'SECURITY TUNER', 'REPRODUIRE LA SÉQUENCE · LE TEMPS CONTINUE': 'REPEAT THE SEQUENCE · TIME KEEPS RUNNING', 'ANNULER': 'CANCEL', 'SIGNAL PERDU': 'SIGNAL LOST',
       'VOUS N’ÊTES': 'YOU ARE', 'PAS SEULE.': 'NOT ALONE.', 'Évitez la course près des conduits. Un casier n’est sûr que si personne ne vous a vue entrer. Le détecteur indique une présence, pas une route sans danger.': 'Do not run near the ducts. A locker is only safe if no one saw you go in. The tracker shows a presence, not a safe route.',
       'REPRENDRE À LA SAUVEGARDE': 'RESUME FROM THE SAVE', 'MENU PRINCIPAL': 'MAIN MENU', 'DERNIÈRE TRANSMISSION': 'LAST TRANSMISSION', 'UNE LUMIÈRE': 'A LIGHT', 'DANS LE VIDE.': 'IN THE VOID.',
-      'OUVRIR LE CODEX': 'OPEN THE CODEX', 'RETOURNER AU MENU': 'BACK TO THE MENU' }
+      'OUVRIR LE CODEX': 'OPEN THE CODEX', 'RETOURNER AU MENU': 'BACK TO THE MENU',
+      // Values the English copy keeps because the game compares them (sound captions, a panel key) and the visual pack adapter.
+      'À GAUCHE': 'LEFT', 'À DROITE': 'RIGHT', 'PAS LOURDS': 'HEAVY FOOTSTEPS', 'PAS MÉCANIQUES': 'MECHANICAL FOOTSTEPS', 'PAS RAPIDES': 'QUICK FOOTSTEPS', 'SAS / PRESSION': 'AIRLOCK / PRESSURE', 'SOUVENIR': 'MEMORY',
+      'Détecteur de mouvements': 'Motion tracker', 'Lampe torche': 'Torch', 'Syntoniseur de sécurité': 'Security tuner', 'Lance-flammes': 'Flamethrower', 'Équipement acquis': 'Equipment acquired' }
   },
   'aliens-1986': {
+    // RM-5-b-3: in English the wrapper opens the English copy of the served page (same code, same save).
+    frames: [{ selector: '#aliens1986-game', language: 'en', src: '/dlc/expedition-english/aliens-1986/game.html' },
+      { selector: 'a[href="./game.html"]', language: 'en', attribute: 'href', href: '/dlc/expedition-english/aliens-1986/game.html' }],
     voice: [
       { from: 'V114 · BRANCHE AUTONOME', fr: 'HADLEY’S HOPE · OPÉRATION DE SAUVETAGE', en: 'HADLEY’S HOPE · RESCUE OPERATION' },
       { from: 'ADAPTATION NON OFFICIELLE', fr: FAN.aliens.fr, en: FAN.aliens.en },
@@ -71,6 +85,9 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
     enPatterns: [[/^Balise (\d+) · P$/, 'Beacon $1 · P'], [/^(\d+) lots · (\d+) soins · (\d+) cartouches$/, '$1 lots · $2 med · $3 rounds'], [/^(\d+) plaque\(s\)$/, '$1 plate(s)']]
   },
   'fleuve-de-la-douleur': {
+    // RM-5-b-3: in English the wrapper opens the English copy of the served game page (same code, same save).
+    frames: [{ selector: '#river-of-pain-game', language: 'en', src: '/dlc/expedition-english/fleuve-de-la-douleur/JOUER.html' },
+      { selector: 'a[href="/dlc/fleuve-de-la-douleur/visual-v1/JOUER.html"]', language: 'en', attribute: 'href', href: '/dlc/expedition-english/fleuve-de-la-douleur/JOUER.html' }],
     voice: [
       { from: 'VERSION JOUABLE 0.9', fr: 'ARCHIVES MIRE', en: 'MIRE ARCHIVES' },
       // The return label sits in a flex control, where a plain trailing space collapses (« REVENIR ÀTANTALUS »): a no-break space keeps the words apart.
@@ -92,6 +109,7 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'Ce jeu nécessite JavaScript.': 'This game needs JavaScript.' }
   },
   covenant: {
+    englishTarget: '/dlc/expedition-english/covenant/index.html?from=tantalus',
     frameTitle: { fr: 'Alien: Covenant — Le paradis perdu', en: 'Alien: Covenant — Paradise lost' },
     voice: [
       { from: 'Campagne de fan non officielle · version 0.14.0 · Les lieux et les visages', fr: FAN.covenant.fr, en: FAN.covenant.en },
@@ -104,9 +122,11 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'EN ROUTE VERS ORIGAE-6': 'BOUND FOR ORIGAE-6', 'Écouter, observer, garder ses distances.': 'Listen, watch, keep your distance.', 'Souris : visée libre · F : tir': 'Mouse: free aim · F: fire', 'Parler': 'Talk', 'Relever': 'Survey',
       'Écarter': 'Push aside', 'Réseau': 'Network', 'Manutention': 'Handling', 'Détecteur': 'Tracker', 'Carnet': 'Logbook', 'ATMOSPHÈRE · LE JEU CONTINUE': 'ATMOSPHERE · THE GAME GOES ON', 'Ranger': 'Put away', 'ÉTAT': 'CONDITION',
       'SOUFFLE': 'BREATH', 'Arme': 'Weapon', 'ÉQUIPEMENT': 'GEAR', 'Non armée': 'Unarmed', 'RISQUE BIOLOGIQUE': 'BIOHAZARD', 'SOINS': 'MED', 'LEURRES': 'LURES', 'LAMPE': 'LAMP', 'PORTE': 'DOOR', 'ABRI': 'COVER',
-      'Pas feutrés': 'Soft steps', 'Approchez-vous d’un repère.': 'Move close to a marker.', 'Flèches / ZQSD · E agir · Espace franchir · Maj courir · Ctrl discret · F tirer · R recharger': 'Arrows / ZQSD · E act · Space vault · Shift run · Ctrl quiet · F fire · R reload' }
+      'Pas feutrés': 'Soft steps', 'Approchez-vous d’un repère.': 'Move close to a marker.', 'Flèches / ZQSD · E agir · Espace franchir · Maj courir · Ctrl discret · F tirer · R recharger': 'Arrows / ZQSD · E act · Space vault · Shift run · Ctrl quiet · F fire · R reload',
+      'Film cinéma': 'Theatrical film', 'non couvert': 'not covered' }
   },
   'alien-earth': {
+    englishPage: { from: ['/dlc/alien-earth/v12/', '/dlc/alien-earth/v12/index.html'], to: '/dlc/expedition-english/alien-earth/index.html' },
     voice: [
       { from: 'Adaptation non officielle de la saison 1 · contient des révélations.', fr: FAN.earth.fr, en: FAN.earth.en },
       { from: 'Dialogues et plans originaux. Version 12.0.0 · Les enfants de Neverland.', fr: 'Dialogues et plans originaux · Les enfants de Neverland.', en: 'Original dialogue and maps · The children of Neverland.' },
@@ -120,6 +140,8 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'Interagir': 'Interact', 'Repousser': 'Push back', 'Tirer': 'Fire', 'Balise sonore': 'Sound beacon', 'Rassurer': 'Reassure', 'Ce jeu nécessite JavaScript.': 'This game needs JavaScript.' }
   },
   'hors-des-ombres': {
+    // RM-5-b-3: in English the frame opens the English copy of the page and its modules (same code, same save).
+    englishTarget: '/dlc/expedition-english/hors-des-ombres/index.html',
     frameTitle: { fr: 'Alien — Hors des ombres', en: 'Alien — Out of the Shadows' },
     voice: [
       { from: 'V0.10 · LE MARION, PIÈCE PAR PIÈCE', fr: 'LE MARION, PIÈCE PAR PIÈCE', en: 'THE MARION, ROOM BY ROOM' },
@@ -134,6 +156,11 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'ORBITE DE LV-178': 'LV-178 ORBIT', 'RELAIS LOCAL SEULEMENT': 'LOCAL RELAY ONLY', 'TANTALUS FRONTIER / ARCHIVES': 'TANTALUS FRONTIER / ARCHIVES' }
   },
   'mer-des-chagrins': {
+    // RM-5-b-3: in English the hub's three entries open the English copies of the served pages (same code, same save);
+    // the field copy download stays the French file.
+    frames: [{ selector: 'a[href="sea-of-sorrows-visual/"]', language: 'en', attribute: 'href', href: '/dlc/expedition-english/mer-des-chagrins/index.html' },
+      { selector: 'a[href="sea-of-sorrows-visual/galerie.html"]', language: 'en', attribute: 'href', href: '/dlc/expedition-english/mer-des-chagrins/galerie.html' },
+      { selector: 'a[href="sea-of-sorrows/"]', language: 'en', attribute: 'href', href: '/dlc/expedition-english/mer-des-chagrins/premier-releve.html' }],
     voice: [
       { from: 'Adaptation non officielle du roman de James A. Moore.', fr: FAN.mer.fr, en: FAN.mer.en },
       { from: 'Version de travail 0.10.0 · Sauvegarde indépendante.', fr: 'Sauvegarde propre à la traversée.', en: 'This crossing keeps its own save.' },
@@ -145,7 +172,7 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'Vous percevez leur présence.': 'You sense their presence.', 'Elles reconnaissent la vôtre.': 'They recognise yours.', 'Reprendre': 'Resume', 'Points de repli': 'Fallback points', 'Nouvelle traversée': 'New crossing', 'Réglages de terrain': 'Field settings',
       'Fidélité et sources': 'References and sources', 'Commandes et mission': 'Controls and mission', 'Expérience': 'Experience', 'Exploration': 'Exploration', 'Survie': 'Survival', 'Oppression': 'Oppression', 'Présentation': 'Presentation', 'Hybride': 'Hybrid', 'Latérale': 'Side-on',
       'Ambiance sonore': 'Ambient sound', 'Mouvements réduits': 'Reduced motion', 'Contraste renforcé': 'Higher contrast', 'Éclairage': 'Lighting', 'CLAVIER / SOURIS': 'KEYBOARD / MOUSE', 'Manette': 'Gamepad', 'RAPPORT D’INSPECTION // LV–178': 'INSPECTION REPORT // LV–178',
-      'Le sous-sol n’est pas vide.': 'The ground below is not empty.', 'LES SEUILS DE LA MÉMOIRE': 'THE THRESHOLDS OF MEMORY', 'EXPÉDITION': 'EXPEDITION', 'Carte': 'Map', 'PAUSE TACTIQUE': 'TACTICAL PAUSE', 'Les bons gestes.': 'The right moves.', 'Équipe': 'Team', 'Matériel': 'Equipment',
+      'Le sous-sol n’est pas vide.': 'The ground below is not empty.', 'LE SOUS-SOL N’EST PAS VIDE.': 'THE GROUND BELOW IS NOT EMPTY.', 'LES SEUILS DE LA MÉMOIRE': 'THE THRESHOLDS OF MEMORY', 'EXPÉDITION': 'EXPEDITION', 'Carte': 'Map', 'PAUSE TACTIQUE': 'TACTICAL PAUSE', 'Les bons gestes.': 'The right moves.', 'Équipe': 'Team', 'Matériel': 'Equipment',
       'Lecture': 'Reading', 'COMPTE RENDU': 'REPORT', 'Continuer': 'Continue', 'Poste de contrôle': 'Control post', 'État': 'Condition', 'Filtre': 'Filter', 'Souffle': 'Breath', 'Pression': 'Pressure', 'Tactique': 'Tactics', 'Équipement': 'Equipment', 'Dossiers': 'Files',
       'La mer noire': 'The black sea', 'Le carottier': 'The core drill', 'Relever le carottier': 'Raise the core drill', 'Flèches / ZQSD : avancer · E : interagir': 'Arrows / ZQSD: move · E: interact', 'DÉTECTEUR ABSENT': 'NO TRACKER', 'LAMPE ON': 'LAMP ON', 'Équipement civil': 'Civilian equipment',
       'LAMPE / RADIO': 'LAMP / RADIO', 'Espace : se concentrer': 'Space: focus', 'SAUVEGARDE LOCALE': 'LOCAL SAVE', 'Interagir': 'Interact', 'Tirer': 'Fire', 'Cloison': 'Bulkhead', 'Empathie': 'Empathy', 'Sauvegarde indépendante ·': 'Independent save ·', 'Expéditions': 'Expeditions',

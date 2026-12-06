@@ -29,6 +29,7 @@ export const EXPEDITION_FRAME_TARGETS_V188 = Object.freeze({
 export const ALIEN_BLACKOUT_ENGLISH_PATH_V188 = '/dlc/expedition-voice/alien-blackout-en.html';
 const HOST_PATHS = new Set(['/', '/index.html']);
 const ATTRIBUTES = ['title', 'aria-label', 'placeholder', 'alt'];
+const ATTRIBUTE_SELECTOR = ATTRIBUTES.map(name => `[${name}]`).join(',');
 const INSTALLED = Symbol.for('atf.expedition-voice.v188');
 
 export function readExpeditionLanguageV188(storage = null) {
@@ -46,6 +47,9 @@ export function framedExpeditionEntryV188(entry) {
   return id ? { ...entry, href: expeditionFrameHrefV188(id) } : entry;
 }
 
+/** Bound of each compiled voice's memo (distinct strings kept). */
+export const EXPEDITION_VOICE_CACHE_LIMIT_V188 = 4096;
+
 function escapeRegExp(text) { return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
 /** Compiles one expedition's rules: voice replacements (both languages), then the English dictionary and patterns. */
@@ -57,17 +61,30 @@ export function compileExpeditionVoiceV188(id, language = 'fr') {
     to: en && rule.en !== undefined ? rule.en : rule.fr }));
   const exact = new Map(en ? Object.entries(spec.en || {}) : []);
   const patterns = en ? (spec.enPatterns || []).map(([from, to]) => [from instanceof RegExp ? from : new RegExp(`^${escapeRegExp(from)}$`), to]) : [];
-  const cache = new Map();
-  const translate = value => {
-    if (typeof value !== 'string' || !/[A-Za-zÀ-ÿ]/.test(value)) return value;
-    if (cache.has(value)) return cache.get(value);
+  // Bounded two-generation memo (owner decision 2026-12-06, voice-layer performance): a string seen again is one Map
+  // lookup with no bookkeeping; once the young generation reaches the bound it becomes the old one (strings still in
+  // use are promoted back on their next draw) and the previous old one is dropped. Memory stays under twice the bound
+  // and a page that draws more distinct strings than the bound keeps its recent ones cached instead of running the
+  // rules again on every draw.
+  let young = new Map(), old = new Map();
+  const rules = value => {
+    if (!/[A-Za-zÀ-ÿ]/.test(value)) return value;
     const lead = value.match(/^\s*/)[0], tail = value.slice(lead.length).match(/\s*$/)[0];
-    let core = value.slice(lead.length, value.length - tail.length), out = core;
+    const core = value.slice(lead.length, value.length - tail.length);
+    let out = core;
     for (const rule of voice) if (rule.test.test(out)) { out = out.replace(rule.test, rule.to); break; }
     if (exact.has(out)) out = exact.get(out);
     else for (const [from, to] of patterns) if (from.test(out)) { out = out.replace(from, to); break; }
-    const result = out === core ? value : lead + out + tail;
-    if (cache.size < 4000) cache.set(value, result);
+    return out === core ? value : lead + out + tail;
+  };
+  const translate = value => {
+    if (typeof value !== 'string') return value;
+    let result = young.get(value);
+    if (result !== undefined) return result;
+    result = old.get(value);
+    if (result === undefined) result = rules(value);
+    if (young.size >= EXPEDITION_VOICE_CACHE_LIMIT_V188) { old = young; young = new Map(); }
+    young.set(value, result);
     return result;
   };
   return { id, language, spec, translate };
@@ -95,7 +112,10 @@ function applyTo(root, voice) {
     const next = voice.translate(node.nodeValue);
     if (next !== node.nodeValue) node.nodeValue = next;
   }
-  const elements = root.nodeType === 1 ? [root, ...root.querySelectorAll('*')] : [...doc.querySelectorAll('*')];
+  // Only the elements that carry one of the listed attributes (one selector query, not every element times four).
+  const scope = root.nodeType === 1 ? root : doc;
+  const elements = [...scope.querySelectorAll(ATTRIBUTE_SELECTOR)];
+  if (root.nodeType === 1 && root.matches(ATTRIBUTE_SELECTOR)) elements.push(root);
   for (const element of elements) for (const name of ATTRIBUTES) {
     const value = element.getAttribute?.(name);
     if (value) { const next = voice.translate(value); if (next !== value) element.setAttribute(name, next); }
@@ -132,8 +152,9 @@ function addTitleReturn(doc, voice) {
 function swapFrames(doc, voice) {
   for (const rule of voice.spec.frames || []) {
     if (rule.language && rule.language !== voice.language) continue;
+    const attribute = rule.attribute || 'src', value = rule[attribute] ?? rule.src;
     const frame = doc.querySelector(rule.selector);
-    if (frame && frame.getAttribute('src') !== rule.src) frame.setAttribute('src', rule.src);
+    if (frame && frame.getAttribute(attribute) !== value) frame.setAttribute(attribute, value);
   }
 }
 
@@ -159,6 +180,13 @@ export function installExpeditionVoiceV188(win, { expedition, language = readExp
   if (!doc || doc[INSTALLED]) return doc?.[INSTALLED] || null;
   const voice = compileExpeditionVoiceV188(expedition, language);
   if (!voice) return null;
+  // RM-5-b-3: an expedition opened as its own page (not in the host frame) goes to its English copy when the game is
+  // saved in English (`englishPage`: the French page's paths and the copy's path). The copy installs the layer again.
+  const englishPage = language === 'en' && win === win.top ? voice.spec.englishPage : null;
+  if (englishPage && englishPage.from.includes(win.location.pathname)) {
+    win.location.replace(englishPage.to + win.location.search + win.location.hash);
+    return null;
+  }
   Object.defineProperty(doc, INSTALLED, { value: voice });
   if (language === 'en') { try { doc.documentElement.lang = 'en'; } catch { /* Read-only document. */ } }
   leaveFrameOnHostReturn(win);
@@ -191,24 +219,67 @@ export function installExpeditionVoiceV188(win, { expedition, language = readExp
   return voice;
 }
 
-function watchChildFrames(win, expedition, language) {
-  const tick = () => {
-    for (const frame of win.document.querySelectorAll('iframe')) {
-      let child = null;
-      try { child = frame.contentWindow; if (!child?.document || child.location.href === 'about:blank') continue; } catch { continue; }
-      if (!child.document[INSTALLED] && child.document.documentElement) installExpeditionVoiceV188(child, { expedition, language });
-    }
+/**
+ * Follows one frame element without polling (owner decision 2026-12-06, voice-layer performance): the layer is
+ * installed when a document of the frame is ready, then only a frame navigation wakes it again. A navigation is
+ * announced by the old document's `pagehide`; from then on, a short watch (one check per animation-free tick, 16 ms,
+ * for at most 10 s) installs the layer as soon as the new document exists, before its scripts draw much. The frame's
+ * `load` event is the fallback. Nothing runs while a document stays in place.
+ */
+export function followExpeditionFrameV188(win, frame, install) {
+  if (!frame || frame[INSTALLED]) return false;
+  Object.defineProperty(frame, INSTALLED, { value: true });
+  let timer = 0;
+  const childOf = () => {
+    try {
+      const child = frame.contentWindow;
+      if (!child?.document?.documentElement || child.location.href === 'about:blank') return { child: null, ready: false };
+      return { child, ready: true };
+    } catch { return { child: null, ready: false, foreign: true }; }
   };
-  win.setInterval(tick, 40);
-  tick();
+  const attempt = previous => {
+    const { child, ready, foreign } = childOf();
+    if (foreign) return true;
+    if (!ready || child.document === previous) return false;
+    if (!child.document[INSTALLED]) install(child);
+    const current = child.document;
+    try { child.addEventListener('pagehide', () => watch(current), { once: true }); } catch { /* Closed window. */ }
+    return true;
+  };
+  const watch = previous => {
+    win.clearTimeout(timer);
+    const until = win.performance.now() + 10000;
+    const step = () => { if (attempt(previous) || win.performance.now() > until) { timer = 0; return; } timer = win.setTimeout(step, 16); };
+    step();
+  };
+  frame.addEventListener('load', () => attempt(null));
+  watch(null);
+  return true;
+}
+
+function watchChildFrames(win, expedition, language) {
+  const follow = frame => followExpeditionFrameV188(win, frame, child => installExpeditionVoiceV188(child, { expedition, language }));
+  for (const frame of win.document.querySelectorAll('iframe')) follow(frame);
+  // Frames added later (a wrapper page that builds its game frame): mutation records, no timer. Only the top page
+  // watches for them; a game document inside a frame rewrites its HUD constantly and adds no frame.
+  if (win !== win.top) return;
+  new win.MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1) continue;
+      if (node.nodeName === 'IFRAME') follow(node);
+      else for (const frame of node.querySelectorAll?.('iframe') || []) follow(frame);
+    }
+  }).observe(win.document.documentElement, { subtree: true, childList: true });
 }
 
 /** Starts the host frame page (dlc/expedition-voice/index.html): `?x=<id>` names one of the frame targets. */
 export function startExpeditionFrameV188(win = globalThis) {
   const doc = win.document, id = new URLSearchParams(win.location.search).get('x');
-  const target = Object.hasOwn(EXPEDITION_FRAME_TARGETS_V188, id) ? EXPEDITION_FRAME_TARGETS_V188[id] : null;
-  if (!target) { win.location.replace('/'); return null; }
+  const known = Object.hasOwn(EXPEDITION_FRAME_TARGETS_V188, id);
+  if (!known) { win.location.replace('/'); return null; }
   const language = readExpeditionLanguageV188(win.localStorage), spec = EXPEDITION_VOICE_TEXTS_V188[id] || {};
+  // RM-5-b-3: in English, the expedition's English copy (dlc/expedition-english/) when it has been translated.
+  const target = language === 'en' && spec.englishTarget ? spec.englishTarget : EXPEDITION_FRAME_TARGETS_V188[id];
   doc.documentElement.lang = language;
   doc.title = (language === 'en' ? spec.frameTitle?.en : spec.frameTitle?.fr) || doc.title;
   const frame = doc.getElementById('expedition-voice-frame');
@@ -219,12 +290,8 @@ export function startExpeditionFrameV188(win = globalThis) {
     frame.focus();
   });
   frame.src = target;
-  const tick = () => {
-    let child = null;
-    try { child = frame.contentWindow; if (!child?.document?.documentElement || child.location.href === 'about:blank') return; } catch { return; }
-    if (HOST_PATHS.has(child.location.pathname)) return;
-    if (!child.document[INSTALLED]) installExpeditionVoiceV188(child, { expedition: id, language });
-  };
-  win.setInterval(tick, 30);
+  followExpeditionFrameV188(win, frame, child => {
+    if (!HOST_PATHS.has(child.location.pathname)) installExpeditionVoiceV188(child, { expedition: id, language });
+  });
   return { id, target, language };
 }

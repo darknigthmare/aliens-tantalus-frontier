@@ -804,3 +804,35 @@ recovery.push([REVIEW_DECISIONS_D_SUCCESSORS_20261206, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY REVIEW_DECISIONS_D_SUCCESSORS_20261206
+// BEGIN POST-PASSE-12 RECOVERY REVIEW_DECISIONS_E_SUCCESSORS_20261206
+import { REVIEW_DECISIONS_E_SUCCESSORS_20261206 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([REVIEW_DECISIONS_E_SUCCESSORS_20261206, {
+  "docs/development/AUDIT_CONTENU_V188.md": {
+    "8cb92b7b40aea99e80bafc855a37a92f2c3d5d8b0dd5082da513c1d10081bb83": [[0, 184490]]
+  },
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "662ef030275160af0cd7d302cd3ea017eb966235be5f680e0499775f0090d7b0": [[0, 202874], "- **Q-IF-4-d [NIVEAUX].** Le passage maintenu (E) du fossé, qui téléporte à la sortie, est gardé : des suites publiées l'épinglent. Le retirer au profit du seul fossé jouable (successeurs additifs de ces suites), ou garder les deux ?\n- **RM-5-b-3 [DLC].** Traduire aussi le contenu en jeu (dialogues, codex, journaux, objectifs) des huit autres DLC, par tables revues comme *Blackout*, DLC par DLC ? Ordre de priorité ?\n- **RM-5-b-4 [DLC].** *Covenant* ouvert directement (`/dlc/covenant/`, hors du cadre) ne déclare pas d'icône : régénérer sa page (`scripts/build-covenant-v011.mjs`, source `modules/covenant/`) avec une icône, ou laisser ?\n", [203875, 203876]]
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "ae6397559f5d4d9514911266c6a24099a6d2568a426a4e7150a541a3956ae237": [[0, 711394]]
+  },
+  "package.json": {
+    "edc5e344d91030e6ce4119b746aa2afddb66dd0438ffe4c4a1d93f9facb5a2cb": [[0, 9376], "    \"test:review-decisions-c:v188\": \"node --test scripts/verify-review-decisions-c-20261206-v188.mjs\",\n", [9481, 9584], [9859, 10656], "    \"test:priorities:v188\": \"node --test scripts/verify-tantalus-priorities-v188.mjs scripts/verify-tension-director-v188.mjs scripts/verify-story-slice-v188.mjs scripts/verify-audio-cues-v188.mjs scripts/verify-combat-feel-v188.mjs scripts/verify-run-options-v188.mjs scripts/verify-accessibility-v188.mjs scripts/verify-reactive-lines-v188.mjs scripts/verify-caste-behaviors-v188.mjs scripts/verify-combat-register-v188.mjs scripts/verify-combat-castes-v188.mjs scripts/verify-combat-squad-v188.mjs scripts/verify-combat-rules-v188.mjs scripts/verify-origin-abilities-v188.mjs scripts/verify-story-cinematics-v188.mjs scripts/verify-story-dossier-v188.mjs scripts/verify-colony-reconstruction-v188.mjs scripts/verify-intro-v188.mjs scripts/verify-title-vfx-v188.mjs scripts/verify-ingame-staging-v188.mjs scripts/verify-hub-depth-rooms-v188.mjs scripts/verify-mission-depth-v188.mjs scripts/verify-cinematic-coherence-v188.mjs scripts/verify-qz17-coherence-v188.mjs scripts/verify-quay-coherence-v188.mjs scripts/verify-prologue-rooms-v188.mjs scripts/verify-bugfix-campaign-v188.mjs scripts/verify-bugfix-first-hour-v188.mjs scripts/verify-bugfix-story-missions-v188.mjs scripts/verify-bugfix-hub-ui-v188.mjs scripts/verify-bugfix-interaction-v188.mjs scripts/verify-bugfix-mobile-ui-v188.mjs scripts/verify-bugfix-hub-story-v188.mjs scripts/verify-bugfix-i18n-v188.mjs scripts/verify-bugfix-systems-v188.mjs scripts/verify-bugfix-i18n-ui-v188.mjs scripts/verify-bugfix-missions-generic-v188.mjs scripts/verify-bugfix-interaction-modes-v188.mjs scripts/verify-bugfix-audio-settings-v188.mjs scripts/verify-bugfix-insertion-v188.mjs scripts/verify-bugfix-texts-v188.mjs scripts/verify-bugfix-playthrough-v188.mjs scripts/verify-placeholder-portraits-v188.mjs scripts/verify-colony-portraits-v188.mjs scripts/verify-bugfix-decisions-v188.mjs scripts/verify-insertion-cinematic-v188.mjs scripts/verify-dropship-handover-v188.mjs scripts/verify-depth-holds-v188.mjs scripts/verify-bugfix-playthrough-modes-v188.mjs scripts/verify-content-gaps-v188.mjs scripts/verify-vfx-v188.mjs scripts/verify-gameplay-gaps-v188.mjs scripts/verify-asphodele-hub-v188.mjs scripts/verify-asphodele-hub-2-v188.mjs scripts/verify-creature-scale-v188.mjs scripts/verify-colony-crew-v188.mjs scripts/verify-colony-levels-v188.mjs scripts/verify-visual-fixes-v188.mjs scripts/verify-act5-endings-v188.mjs scripts/verify-act5-convoy-race-v188.mjs scripts/verify-m577-everywhere-v188.mjs scripts/verify-confrontation-v188.mjs scripts/verify-cargo-matriarch-art-v188.mjs scripts/verify-manta-art-v188.mjs scripts/verify-hadal-player-art-v188.mjs scripts/verify-broodstorm-queen-art-v188.mjs scripts/verify-queen-mother-art-v188.mjs scripts/verify-queen-mother-guard-art-v188.mjs scripts/verify-queen-mother-choir-art-v188.mjs scripts/verify-station-levels-v188.mjs scripts/verify-queens-levels-v188.mjs scripts/verify-side-campaign-queens-v188.mjs scripts/verify-bugfix-full-run-v188.mjs scripts/verify-owner-decisions-20261123-v188.mjs scripts/verify-dev-tools-v188.mjs scripts/verify-bioforge-lab-v188.mjs scripts/verify-player-motion-v188.mjs scripts/verify-player-posture-v188.mjs scripts/verify-squad-motion-rig-v188.mjs scripts/verify-colony-siege-v188.mjs scripts/verify-interlude-hunt-v188.mjs scripts/verify-story-quai-nord-v188.mjs scripts/verify-bugfix-playthrough-20261128-v188.mjs scripts/verify-mission-classes-v188.mjs scripts/verify-campaigns-after-fiorina-v188.mjs scripts/verify-lot-c-decisions-v188.mjs scripts/verify-added-missions-v188.mjs scripts/verify-added-outcomes-v188.mjs scripts/verify-review-reines-mire-20261205-v188.mjs scripts/verify-annex-names-v188.mjs scripts/verify-second-entries-v188.mjs scripts/verify-bugfix-owner-20261129-v188.mjs scripts/verify-crawler-caste-v188.mjs scripts/verify-owner-decisions-20261129-v188.mjs scripts/verify-owner-decisions-20261129b-v188.mjs scripts/verify-review-decisions-a-20261205-v188.mjs\",\n", [14555, 44804]]
+  },
+  "scripts/build.mjs": {
+    "463e538389fb245cdebf178c53c031febe441a21508f518c4630bc9a07f990b5": [[0, 2854], [3027, 6784], [7119, 11445]]
+  },
+  "scripts/dev.mjs": {
+    "f38c009275584673add35bded4576e38cac3a7743a65aad470acdf0f126a44b3": [[0, 565], [666, 1709], [1915, 2313], "  '.webmanifest': 'application/manifest+json; charset=utf-8', '.md': 'text/markdown; charset=utf-8'\n", [2437, 3607], [3678, 7180]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "4ec08cfddc261cea4b7df77a2e8c5286acd4afaf491abbd812e891d3387fa37f": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d');\n", [20233, 48606]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "dafd116035f7e2facec025b58d18d627a18f498419b9700246ffd9c0df4624d7": [[0, 360], [597, 120003], [120545, 141791], [141876, 144992]]
+  },
+  "sw.js": {
+    "66b85a2e393b6b6ec493d521fe068f5ce23107935d4fa8daf09c1b3dd99bebe9": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d';\n", [247, 20149], [20451, 72905]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY REVIEW_DECISIONS_E_SUCCESSORS_20261206

@@ -408,7 +408,8 @@ export function withAddedMissionsV188(Base) {
           m.runtime.ditchExitReached = false; this.addedCompleteStepV188(open, open.values.hold);
         }
       }
-      if (open?.kind === 'choice' && this.player?.alive && !inDitch && !this.player.climbing && centre(this.player) >= p.at(open.beyond) && !m.runtime.patrol) {
+      // Q-IF-4-d: the approach settled by the trench in this very tick draws no patrol (the step is no longer open).
+      if (open?.kind === 'choice' && !pr.values[open.key] && this.player?.alive && !inDitch && !this.player.climbing && centre(this.player) >= p.at(open.beyond) && !m.runtime.patrol) {
         m.runtime.patrol = true; this.addedMessageV188(tx({ fr: 'Patrouille de drones : la nettoyer, dans le bruit.', en: 'Drone patrol: clear it, in the noise.' }), 5);
         for (let i = 0; i < open.patrol; i++) this.spawnAddedEnemyV188({ near: p.at(open.beyond) + 700 + i * 90, tag: 'patrol' });
       }
@@ -553,6 +554,7 @@ export function withAddedMissionsV188(Base) {
       const open = this.addedOpenStepV188();
       for (const entry of steps) {
         if (entry !== open) continue;
+        if (entry.kind === 'choice' && !Number.isFinite(entry.seconds)) continue; // Q-IF-4-d: a choice without a duration is walked, never held
         const x = p.at(entry.at);
         if (Math.abs(centre(actor) - x) > R.reach || Math.abs(feet(actor) - p.floorY) >= 40) continue;
         const progress = Math.round((m.progress.holdProgress[entry.key] || 0) * 100), holding = m.runtime.holding?.key === entry.key;

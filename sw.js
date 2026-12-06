@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e';
 const SHELL = Object.freeze([
   '/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png',
@@ -340,6 +340,11 @@ const SHELL = Object.freeze([
   '/src/oth-v1/oth-ui.js',
   '/src/oth-v1/oth-ui.css',
   '/src/oth-v1/oth-bridge.js',
+  '/dlc/expedition-english/hors-des-ombres/index.html',
+  '/dlc/expedition-english/hors-des-ombres/src/oth-data.js',
+  '/dlc/expedition-english/hors-des-ombres/src/oth-engine.js',
+  '/dlc/expedition-english/hors-des-ombres/src/oth-render.js',
+  '/dlc/expedition-english/hors-des-ombres/src/oth-ui.js',
   '/src/xeno-trials-visual-assets-v205.js',
   '/src/xeno-trials-priority-air-data-v204.js',
   '/src/xeno-trials-priority-ground-data-v204.js',

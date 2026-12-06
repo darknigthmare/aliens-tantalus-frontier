@@ -1,6 +1,8 @@
 import { publicEarthDlcPathAdmissionV12, earthRecoveryFileV11, verifyEarthDlcV12 } from './public-alien-earth-dlc-admissions.mjs';
 import { riverOfPainPathAdmission, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
 import { expeditionVoicePathAdmission20261206, verifyExpeditionVoice20261206 } from './public-expedition-voice-20261206.mjs';
+import { expeditionEnglishPathAdmission20261206, verifyExpeditionEnglish20261206 } from './public-expedition-english-20261206.mjs';
+import { siteIconPathAdmission20261206, verifySiteIcon20261206 } from './public-site-icon-20261206.mjs';
 import { publicAlienBlackoutPathAdmission20261206, verifyAlienBlackoutRecovery20261206 } from './public-alien-blackout-admissions-20261206.mjs';
 import { MER_CATALOG_20261206 } from './mer-des-chagrins-catalog-20261206.mjs';
 import { publicChatgptArchivePathAdmission20261202, verifyChatgptArchive20261202 } from './public-chatgpt-archive-admissions-20261202.mjs';
@@ -2072,6 +2074,12 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   }
   const expeditionVoiceAdmission = expeditionVoicePathAdmission20261206(path, { directory, built });
   if (expeditionVoiceAdmission !== null) return expeditionVoiceAdmission;
+  // Owner decision 2026-12-06 (RM-5-b-3): the expeditions' English copies and their tooling (exact paths).
+  const expeditionEnglishAdmission = expeditionEnglishPathAdmission20261206(path, { directory, built });
+  if (expeditionEnglishAdmission !== null) return expeditionEnglishAdmission;
+  // Owner decision 2026-12-06 (RM-5-b-4): the site icon every page without an icon link falls back to.
+  const siteIconAdmission = siteIconPathAdmission20261206(path, { directory, built });
+  if (siteIconAdmission !== null) return siteIconAdmission;
   const merAdmission = merDesChagrinsPathAdmission20261125(path, { directory, built });
   if (merAdmission !== null) return merAdmission;
   if (AVP_REFERENCE_SOURCE_DIRECTORIES_V002.has(path)) return !built && directory;
@@ -2362,6 +2370,8 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyEarthDlcV12(root, { built });
   await verifyAlienBlackoutRecovery20261206(root, { built });
   await verifyExpeditionVoice20261206(root);
+  await verifyExpeditionEnglish20261206(root);
+  await verifySiteIcon20261206(root);
   await verifyChatgptArchive20261202(root, { built });
   await verifyHorsDesOmbresV010(root, { built });
   const { USER_REFERENCE_LIBRARY_V100 } = await import(pathToFileURL(join(resolve(root), 'src/user-reference-library-v100.js')).href);
