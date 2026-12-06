@@ -182,6 +182,9 @@ test('Q-IF-4-d: no held crossing — E at the culvert does nothing; the drain ap
   press(['ArrowRight'], () => engine.player.x + engine.player.w / 2 >= ditch.exitX - 4, 20);
   press(['ArrowUp'], () => phase() === 'grille', 6);
   assert.equal(phase(), 'grille'); assert.equal(engine.addedMissionV188.progress.values.approach, 'drain');
+  tick(engine, 1);
+  assert.equal(engine.addedMissionV188.runtime.patrol, undefined, 'climbing out of the trench draws no patrol (the silent way stays silent)');
+  assert.equal(engine.enemies.filter(enemy => enemy.alive && enemy.addedMissionV188?.tag === 'patrol').length, 0);
   engine.stop?.();
   // The published suites that held E run on the reviewed bytes through their additive successor.
   assert.match(read('package.json'), /"test:review-decisions-c:v188": "node --test scripts\/verify-depot-ditch-reviewed-20261206-v188\.mjs"/);

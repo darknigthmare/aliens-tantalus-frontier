@@ -408,7 +408,8 @@ export function withAddedMissionsV188(Base) {
           m.runtime.ditchExitReached = false; this.addedCompleteStepV188(open, open.values.hold);
         }
       }
-      if (open?.kind === 'choice' && this.player?.alive && !inDitch && !this.player.climbing && centre(this.player) >= p.at(open.beyond) && !m.runtime.patrol) {
+      // Q-IF-4-d: the approach settled by the trench in this very tick draws no patrol (the step is no longer open).
+      if (open?.kind === 'choice' && !pr.values[open.key] && this.player?.alive && !inDitch && !this.player.climbing && centre(this.player) >= p.at(open.beyond) && !m.runtime.patrol) {
         m.runtime.patrol = true; this.addedMessageV188(tx({ fr: 'Patrouille de drones : la nettoyer, dans le bruit.', en: 'Drone patrol: clear it, in the noise.' }), 5);
         for (let i = 0; i < open.patrol; i++) this.spawnAddedEnemyV188({ near: p.at(open.beyond) + 700 + i * 90, tag: 'patrol' });
       }
