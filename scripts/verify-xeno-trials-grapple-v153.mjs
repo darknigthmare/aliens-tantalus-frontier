@@ -7,6 +7,7 @@ import { createXenoTrialsMatchV96 as create, stepXenoTrialsMatchV96 as step, nex
   setXenoTrialsPausedV96 as pause, XENO_TRIALS_ATTACKS_V96 as base } from '../src/xeno-trials-engine-v96.js';
 import { getXenoTrialsSignatureV147 as signature, getXenoTrialsAttackV147 as spec } from '../src/xeno-trials-signatures-v147.js';
 import { getXenoTrialsSuperV148 as superProfile } from '../src/xeno-trials-supers-v148.js';
+import { XENO_TRIALS_SUPER_KITS_V209, XENO_TRIALS_SUPER_KITS_V210, XENO_TRIALS_SUPER_KITS_V211, XENO_TRIALS_SUPER_KITS_V231, getXenoTrialsPhysicalSuper } from '../src/xeno-trials-super-kits-v209.js';
 import { getXenoTrialsBodyBoundsV105 as bounds, resolveXenoTrialsBodiesV105 as resolve } from '../src/xeno-trials-geometry-v105.js';
 import { stepXenoTrialsBrainV119 as brain } from '../src/xeno-trials-ai-v119.js';
 import { readFileSync } from 'node:fs';
@@ -33,7 +34,12 @@ test('exact identity and three explicitly reviewed targets; no family/name inher
   for(const t of config.targets){assert.equal(def(t.id).profileId,t.profileId);assert.equal(target(def(t.id)),true);assert.equal(target({...def(t.id),profileId:'wrong'}),false);}
   for(const f of roster)if(!config.targets.some(t=>t.id===f.id))assert.equal(target(f),false,f.id);
   assert.equal(target(def('import-wy-apesuit')),false);
-  assert.equal(roster.filter(f=>signature(f)).length,9);assert.equal(roster.filter(f=>superProfile(f)).length,5);
+  const loader = def('synth-automated-powerloader');
+  assert.equal(signature(loader)?.style, 'physical');
+  assert.equal(has(loader), false);
+  assert.equal(target(loader), false);
+  assert.equal(roster.filter(f=>superProfile(f)).length,
+    5 + XENO_TRIALS_SUPER_KITS_V209.length + XENO_TRIALS_SUPER_KITS_V210.length + XENO_TRIALS_SUPER_KITS_V211.length + XENO_TRIALS_SUPER_KITS_V231.length);
 });
 for(const t of config.targets)for(const side of [0,1])test(`${t.id} side ${side}: physical latch without relocation, extra cost or changed body scale`,()=>{
   const opts=side?{playerId:t.id,opponentId:'prowler'}:{opponentId:t.id};
@@ -242,13 +248,14 @@ test('a drawn paired floor pose removes only the legacy connector; static fallba
 test('existing historical attack numerics and super admission are not rewritten for the roster',()=>{
   assert.equal(spec(def('prowler'),'special',base.special).cost,34);assert.equal(spec(def('prowler'),'special',base.special).damage,30);
   for(const f of roster)for(const kind of ['light','heavy','special'])assert.ok(spec(f,kind,base[kind]));
-  assert.equal(superProfile(def('prowler')),null);assert.equal(superProfile(def(HUMAN)),null);
+  assert.equal(superProfile(def('prowler'))?.id,'prowler::super1');
+  assert.equal(superProfile(def(HUMAN)),getXenoTrialsPhysicalSuper(def(HUMAN)));
 });
 
 test('V153 workbook preserves all IDs, exact target selection, open art and source-only documents',async()=>{
   const root=new URL('../docs/forge/xeno-trials/',import.meta.url),p=JSON.parse(readFileSync(new URL('progress-v153.json',root)));
   assert.equal(p.behaviorTests,32);assert.equal(p.documentTests,1);assert.equal(p.testNames.length,32);
-  assert.deepEqual(p.rosterIds,roster.map(f=>f.id));assert.deepEqual(p.mechanic,config);
+  assert.equal(p.rosterIds.length,189);assert.deepEqual(p.rosterIds,roster.slice(0,189).map(f=>f.id));assert.deepEqual(p.mechanic,config);
   assert.equal(p.approved1to1,0);assert.equal(p.newCharacterAnimationClips,0);assert.equal(p.newSupers,0);
   assert.equal(p.openArtTasks.length,28);
   const book=new URL(p.workbook,root);assert.equal(createHash('sha256').update(readFileSync(book)).digest('hex'),p.workbookSha256);

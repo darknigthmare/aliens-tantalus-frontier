@@ -1006,3 +1006,17 @@ Détail : bible §56.28 ; décisions : `docs/development/QUESTIONS_PROPRIETAIRE_
 | Armes Yautja (RM-4) | En vente | **Fait** : hors vente, possédées gardées | — |
 | Manivelle de S1 (IF-14) | Masquée par l'abri et le fusil | **Fait** | — |
 Vérifications : `scripts/verify-review-decisions-b-20261205-v188.mjs` (13 tests) et suites mises à jour (`verify-added-cinematics-v188`, `verify-story-cinematics-v188`, `verify-owner-decisions-20261129b-v188`, `verify-bugfix-decisions-v188`, `verify-bugfix-insertion-v188`, `verify-bugfix-i18n-ui-v188`, `verify-story-quai-nord-v188`, `verify-bugfix-owner-20261129-v188`, `verify-audit-v143`) ; QA Chromium : `scripts/qa-added-cinematics-v188.mjs` (`cin-a-sas`, `cin-50`) et parcours déclarés dans le rapport du lot. Reçus d'audit des documents épinglés modifiés : non régénérés (consigne du lot).
+
+## Xeno Trials V207-V250 : contenu porté sur la branche Tantalus (2026-12-06)
+
+Décision du propriétaire : porter le contenu de jeu de la branche Xeno Trials V250, **sans** son architecture d'audit (modules d'audit, reçus, modules d'admission par empreinte, terminal d'audit). La campagne Tantalus, les DLC et Forge ne sont pas touchés.
+
+| Élément | Avant | Après | Reste |
+| --- | --- | --- | --- |
+| Effectif sélectionnable | 189 combattants | **202** : Big Chap, Scorched, Deacon, Neomorph adulte, Predalien AVPR, Praetorian (MIRE, AVP, AFE, AFE2), Lignée Specimen Six, Siren, Striker, Pathogen Blight (`mire-v209-*`, `mire-v210-*`) | Fidélité franchise : chaque fiche reste une adaptation, jamais « 1:1 » ; détails dans `docs/forge/xeno-trials/V209-GAMEPLAY.md` et suivants |
+| Modes et ateliers | Duel, horde, opérations, ARBITER | **Porté** : équipes et versus local, replays et reprise, tournoi, confrontation, coopération et boss coopératifs, parcours individuels, enquêtes, archives marchables, laboratoire et ateliers d'entraînement (garde basse, défense contre projectiles, punition d'assistance, entraînement des modèles), liaisons manette et clavier | Équilibrage **[PROPOSÉ]** hérité de V250 ; parcours navigateur limité à un duel (voir le rapport du lot) |
+| Art de combat (« bible de combat ») | Ateliers V205-V206 | **Porté** : 239 images (`assets/openai/xeno-trials-v209` à `-v250`, `xeno-trials-menu-v222`), admises par chemin exact dans `scripts/verify-public-release-v86.mjs` | Images générées en amont : **pas une validation canon** ; plusieurs atlas restent des retouches ou des reprises |
+| Textes du joueur | — | **Porté** : catalogue FR/EN `src/i18n-auto-v185.js` (vue Xeno Trials, hors liste Tantalus) | — |
+| Édition autonome `xeno-trials.html` | — | **Non portée** : page, build `dist-xeno-trials`, worker hors ligne et CI relèvent de la distribution | Question au propriétaire |
+
+Contrôles : suites `test:trials:v207` à `test:trials:v250` de `package.json` ; coquille hors ligne `sw.js` (nouveau nom de cache).

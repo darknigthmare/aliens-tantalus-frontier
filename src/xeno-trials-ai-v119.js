@@ -1,6 +1,9 @@
 import { isXenoTrialsGrappledV153 } from './xeno-trials-grapple-v153.js';
 import { getXenoTrialsAcidEscapeV152 } from './xeno-trials-acid-pools-v152.js';
 import { getXenoTrialsSuperReadinessV148 } from './xeno-trials-supers-v148.js';
+import { getXenoTrialsPhysicalSuper } from './xeno-trials-super-kits-v209.js';
+import { getXenoTrialsActiveStrikeV210 } from './xeno-trials-super-kits-v210.js';
+import { getXenoTrialsHurtBoundsV207, getXenoTrialsStrikeBandV207 } from './xeno-trials-moveset-v207.js';
 import { resolveEnemyBehaviorV119 } from './enemy-behavior-registry-v119.js';
 import { getXenoTrialsFighterV96 } from './xeno-trials-data-v96.js';
 import { getXenoTrialsBodyBoundsV105, getXenoTrialsBodyGapV105, XENO_TRIALS_ARENA_V105 } from './xeno-trials-geometry-v105.js';
@@ -116,14 +119,27 @@ export function stepXenoTrialsBrainV119(match, dt, specs, random) {
   };
   const rules = match.config.rulesV119;
   const specialForbidden = rules?.noSpecial || match.config.roundSeconds - match.timeRemaining < (rules?.specialLockSeconds || 0);
+  const physicalSuper = getXenoTrialsPhysicalSuper(definition);
+  const superAllowed = difficulty === 'hard' || !physicalSuper?.spec.hardCpuV211;
   const choose = kind => {
     const spec = getXenoTrialsAttackV147(definition, kind, specs[kind]);
     const lock = match.config.rulesV119;
     const specialLocked = ['special', 'super'].includes(kind) && (lock?.noSpecial || match.config.roundSeconds - match.timeRemaining < (lock?.specialLockSeconds || 0));
     if (!spec || specialLocked || spec.groundedOnly && !view.grounded || cpu.stamina < spec.cost || (['special', 'super'].includes(kind) && cpu.specialCooldown > 0) || brain.input[kind]) return false;
+    if (kind === 'super' && !superAllowed) return false;
+    if (kind === 'super' && physicalSuper) {
+      const target = match.fighters[0], hurt = getXenoTrialsHurtBoundsV207(target);
+      const viable = strike => {
+        const band = getXenoTrialsStrikeBandV207(body, strike);
+        return view.gap <= strike.reach * definition.reach + (strike.approachV208 || 0) * strike.active
+          && (!strike.groundedTargetV208 || target.y === 0) && band.bottom <= hurt.top && hurt.bottom <= band.top;
+      };
+      if (!viable(spec) && (!spec.followThroughV210 || !viable(getXenoTrialsActiveStrikeV210(spec, spec.startup + spec.active)))) return false;
+    }
     next[kind] = true; transition(brain, ['special', 'super'].includes(kind) ? 'SPECIAL_SETUP' : 'COMMIT_ATTACK'); return true;
   };
-  const chooseSignature = () => getXenoTrialsSuperReadinessV148(match, cpu, definition).ready && choose('super') || choose('special');
+  const readySuper = () => superAllowed && getXenoTrialsSuperReadinessV148(match, cpu, definition).ready;
+  const chooseSignature = () => readySuper() && choose('super') || choose('special');
   const light = getXenoTrialsAttackV147(definition, 'light', specs.light), heavy = getXenoTrialsAttackV147(definition, 'heavy', specs.heavy);
   const reach = light.reach * definition.reach, heavyReach = heavy.reach * definition.reach;
   const withinMelee = view.overlap && view.gap <= heavyReach;
@@ -182,7 +198,7 @@ export function stepXenoTrialsBrainV119(match, dt, specs, random) {
     if (view.grounded && view.selfHeight < 260 && random() < profile.jumpUsage) next.jump = true;
   } else if (withinMelee) {
     transition(brain, view.gap <= reach ? 'PRESSURE' : 'PROBE');
-    if (getXenoTrialsSuperReadinessV148(match, cpu, definition).ready && !view.targetAirborne && random() < .65 && choose('super')) { /* earned finite meter */ }
+    if (readySuper() && !view.targetAirborne && random() < .65 && choose('super')) { /* earned finite meter */ }
     else if (view.targetAirborne && view.heightRatio > 1.2 && !view.overlap) transition(brain, 'OBSERVE');
     else if (view.gap <= reach) {
       if (random() < profile.aggression) choose(cpu.stamina > 60 && random() < profile.comboPressure && view.gap <= heavyReach ? 'heavy' : 'light');

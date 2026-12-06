@@ -1,0 +1,750 @@
+{
+  "baseline": "cb2bbc7f8c5bb4cf5a55d580d4c6e2afe4d7b196",
+  "sourceDocuments": [
+    {
+      "file": "Combat_Games_Extension_01_Tag_Taunts_Bonus_v1.0.txt",
+      "sha256": "fc0b6b418218a757bf4980cc02111529445b1d683b151618970020e8d6433c83"
+    },
+    {
+      "file": "Combat_Games_Extension_02_Slots_Verrouilles_Deblocages_Abonnes_v1.0.txt",
+      "sha256": "b55e17f4abe75920d8d1c9e2e17057ce9831cf60c470ae537c584b3b9cd188f0"
+    },
+    {
+      "file": "Combat_Games_Guide_General_v1.0.txt",
+      "sha256": "11d47b890fb1dbcc5cb194349f375786a823a98b8544db76d7d23c9c7e11deea"
+    }
+  ],
+  "globalCompletionClaim": false,
+  "canonExactApproval": false,
+  "roster": {
+    "previous": 202,
+    "current": 202,
+    "researchModels": 15,
+    "researchOverlap": 13,
+    "uniqueIdentities": 204,
+    "uniqueAppearances": 205,
+    "newCharacterDrawings": 0,
+    "newPresentationDrawings": 0,
+    "previousNewPresentationDrawings": 2,
+    "newCombatPhases": 0,
+    "newCombatTextures": 0,
+    "newIndividualChapters": 12,
+    "individualRoutes": 10,
+    "individualChapters": 40,
+    "modelsWithoutDedicatedRoute": 192,
+    "fighterIds": [
+      "warrior",
+      "runner",
+      "arachnoid",
+      "defender",
+      "grid",
+      "spitter",
+      "prowler",
+      "razor-claws",
+      "chrysalis",
+      "smasher",
+      "predalien",
+      "xenoborg",
+      "royal-guard",
+      "queen",
+      "ravager",
+      "crusher-acm",
+      "boiler",
+      "burster",
+      "stalker-arcade",
+      "gorilla",
+      "rhino",
+      "panther",
+      "mantis",
+      "ultramorph",
+      "synth-trooper",
+      "synth-guard",
+      "synth-sniper",
+      "synth-heavy",
+      "armored-joe",
+      "combat-synth",
+      "mecha",
+      "mecha-2",
+      "mechanoid",
+      "albino-joe",
+      "albino-combat-synth",
+      "albino-runner",
+      "albino-crusher",
+      "albino-ravager",
+      "albino-burster",
+      "albino-six",
+      "albino-ripper",
+      "armored-runner",
+      "armored-ravager",
+      "armored-red",
+      "armored-k-series",
+      "armored-ripper",
+      "armored-ripper-queen",
+      "acid-runner",
+      "acid-lurker",
+      "acid-ravager",
+      "acid-boiler",
+      "acid-joe",
+      "acid-combat-synth",
+      "user-antilope",
+      "user-brute",
+      "user-carrier",
+      "user-spiker",
+      "user-warrior-red",
+      "user-phantera-black",
+      "user-rhino",
+      "user-chameleon",
+      "user-chameleon-2",
+      "user-trex-king",
+      "user-trex-queen",
+      "user-big-xeno",
+      "user-pale-spined",
+      "user-tiger-biped",
+      "user-raised-crest",
+      "user-bulbous-quadruped",
+      "user-black-bone-raptor",
+      "user-blue-violet-biped",
+      "user-skeletal-quadruped",
+      "user-red-horned",
+      "cryo-runner",
+      "cryo-crusher",
+      "cryo-lurker",
+      "cryo-ravager",
+      "cryo-boiler",
+      "cryo-burster",
+      "cryo-monica",
+      "cryo-ripper",
+      "cryo-ripper-queen",
+      "cryo-foundry-crusher",
+      "cryo-reef-stalker",
+      "cryo-pale-hunter",
+      "cryo-dust-runner",
+      "cryo-salvage-brute",
+      "cryo-caravan-stalker",
+      "cryo-joe",
+      "cryo-combat-synth",
+      "armored-foundry-crusher",
+      "armored-reef-stalker",
+      "armored-pale-hunter",
+      "armored-dust-runner",
+      "armored-salvage-brute",
+      "armored-caravan-stalker",
+      "acid-queen",
+      "acid-crusher",
+      "acid-burster",
+      "acid-k-series",
+      "acid-ripper",
+      "acid-ripper-queen",
+      "acid-foundry-crusher",
+      "import-joe-classic",
+      "import-joe-battle",
+      "import-joe-hazmat",
+      "import-joe-tactical",
+      "import-blue-drone",
+      "import-blue-queen",
+      "user-open-crest",
+      "user-green-dome",
+      "user-violet-lobes",
+      "user-green-vesicles",
+      "user-black-dome",
+      "user-black-fin",
+      "user-orange-biped",
+      "user-unclassified-multiarm",
+      "user-flesh-experiment",
+      "user-renaissance",
+      "import-engineer-armorsuit",
+      "import-engineer-battlesuit",
+      "import-engineer-behemotsuit",
+      "import-engineer-ceremonialsuit",
+      "import-engineer-mala-kak",
+      "import-engineer-original-space-jokey-variant",
+      "import-engineer-respirator",
+      "import-engineer-spacejokey",
+      "import-engineer-suit-open",
+      "import-engineer-wararmor",
+      "import-engineer-woman",
+      "import-synth-eloise",
+      "import-synth-jerri-1",
+      "import-synth-jerri-2",
+      "import-wy-apesuit",
+      "import-wy-covenant-david",
+      "import-alien-king-from-alien-extemrination",
+      "import-green-alien-king",
+      "import-xeno-gorillaxeno",
+      "import-xeno-kingrogue",
+      "import-xeno-spacejokeygiant",
+      "import-game-afe-synth-warden",
+      "import-game-afe2-warden",
+      "import-game-afe2-bulwark",
+      "import-game-dd-wy-commando",
+      "import-game-afe2-exploder",
+      "import-game-afe2-harbinger",
+      "import-game-dd-synthetic",
+      "import-game-dd-guardian",
+      "synth-incinerator",
+      "synth-detonator",
+      "synth-containment",
+      "synth-enforcer",
+      "afe2-engineer-hybrid",
+      "synth-peacekeeper",
+      "afe2-spider",
+      "afe2-igniter",
+      "afe2-bombardier",
+      "afe2-huntsman",
+      "import-xeno-titan-queen-nolegs",
+      "synth-good-boy",
+      "synth-tecsek",
+      "synth-automated-powerloader",
+      "dd-darwin-era-cultist",
+      "drive-v123-acm-boiler",
+      "drive-v123-acm-crusher",
+      "drive-v123-afe-burster",
+      "drive-v123-afe-prowler",
+      "drive-v123-afe-runner",
+      "drive-v123-afe-spitter",
+      "drive-v123-comic-rogue-king",
+      "drive-v123-creature-alien3-runner",
+      "drive-v123-creature-aliens-queen-mobile",
+      "drive-v123-creature-prometheus-engineer-biosuit",
+      "drive-v123-creature-resurrection-newborn-v2",
+      "drive-v123-creature-romulus-offspring",
+      "drive-v123-fte-pathogen-brute-profile-v13",
+      "drive-v123-fte-pathogen-popper-profile-v13",
+      "drive-v123-fte-pathogen-queen-right-v13",
+      "drive-v123-fte-pathogen-runner-nodules-v13",
+      "drive-v123-fte-pathogen-stalker-profile-v13",
+      "drive-v123-kenner-gorilla",
+      "drive-v123-neca-panther-kenner-tribute-v14",
+      "drive-v123-neca-rhino-kenner-orange-v14",
+      "drive-v123-neca-rhino-kenner-version2-blue-v14",
+      "drive-v123-neca-snake-series13-v14",
+      "drive-v123-game-working-joe-hazard",
+      "drive-v123-game-working-joe-standard",
+      "drive-v123-prometheus-engineer-chair-suit-v16",
+      "drive-v123-game-combat-synthetic-avp2",
+      "mire-v209-bigchap",
+      "mire-v210-scorched",
+      "mire-v209-deacon",
+      "mire-v209-neomorph",
+      "mire-v210-predalien-avpr",
+      "mire-v209-praetorian",
+      "mire-v210-praetorian-avp",
+      "mire-v210-praetorian-afe",
+      "mire-v210-praetorian-afe2",
+      "mire-v209-six",
+      "mire-v210-siren",
+      "mire-v210-striker",
+      "mire-v209-blight"
+    ]
+  },
+  "rows": [
+    {
+      "source": "general",
+      "sections": "01-03,17",
+      "id": "identity",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-data-v96.js",
+        "src/xeno-trials-recruits-v230.js"
+      ],
+      "assessment": "202 selectable roster models, unchanged IDs; the inherited research count remains 204 unique identities and 205 appearances under the V233 overlap convention. No new selectable fighter or canonical fidelity approval."
+    },
+    {
+      "source": "general",
+      "sections": "04-05",
+      "id": "combat",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-engine-v96.js",
+        "src/xeno-trials-coop-v234.js",
+        "scripts/verify-xeno-trials-coop-integration-v234.mjs"
+      ],
+      "assessment": "Existing native 120 Hz combat remains the owner of contact, guard, movement and results. Cooperative weak-contact horde opt-in adds a second friendly input owner and instance-based targeting. Ordinary moves and complete per-identity animation remain partial."
+    },
+    {
+      "source": "general",
+      "sections": "06",
+      "id": "supers-finishers",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-supers-v148.js",
+        "src/xeno-trials-finishers-v207.js"
+      ],
+      "assessment": "Signed outcomes and restricted supported contacts; not a complete painted finisher for every target."
+    },
+    {
+      "source": "general",
+      "sections": "07,18",
+      "id": "presentation",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-poses-v209.js",
+        "docs/forge/xeno-trials/combat-art-v233.json"
+      ],
+      "assessment": "No V234 PNG, painted phase or presentation drawing is added. The two V233 Neomorph atlases and their six phases remain historical production; blocked Predalien AVPR/Queen requests are not counted as drawings. Full animation and exact canonical fidelity remain open."
+    },
+    {
+      "source": "general",
+      "sections": "08",
+      "id": "individual-stories",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-character-routes-v234.js",
+        "src/xeno-trials-modes-v119.js",
+        "src/xeno-trials-character-route-ui-v231.js",
+        "scripts/verify-xeno-trials-character-routes-v234.mjs"
+      ],
+      "assessment": "Ten four-chapter routes, forty chapters. V234 adds Warrior 1986, Runner Alien3 and the existing standard Working Joe Isolation Altered model in twelve bilingual MIRE comparison chapters. Warrior/Runner retain starter ownership without a second grant; Joe has a chapter-scoped loan, unique rewards and a permanent finale. Seven older catalog objects and V231 native checkpoint bytes remain compatible. 192 selectable models still have no dedicated route."
+    },
+    {
+      "source": "general",
+      "sections": "09-10",
+      "id": "campaign",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-arbiter-campaign-v190.js",
+        "src/xeno-trials-modes-v119.js"
+      ],
+      "assessment": "Integrated AB-40 investigation and standalone MIRE campaign exist; chapter art and narrative scenes remain partial."
+    },
+    {
+      "source": "general",
+      "sections": "11-12",
+      "id": "bosses-modes",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-coop-v234.js",
+        "src/xeno-trials-coop-ui-v234.js",
+        "src/xeno-trials-ui-v96.js",
+        "scripts/verify-xeno-trials-coop-v234.mjs"
+      ],
+      "assessment": "Existing V233 local elimination bracket is retained. V234 adds free local cooperation across forty existing weak-contact horde protocols, with two simultaneously controlled friendly actors, no friendly damage, continued play after one KO and a shared terminal verdict. Campaign, boss, minigame and persistent-checkpoint cooperation remain outside this scope."
+    },
+    {
+      "source": "general",
+      "sections": "13-16",
+      "id": "arenas",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-stage-hazards-v188.js",
+        "src/xeno-trials-stage-events-v211.js"
+      ],
+      "assessment": "131 arenas; contextual hazards do not provide all possible physical linked-arena transitions."
+    },
+    {
+      "source": "general",
+      "sections": "19-22",
+      "id": "interface-training-accessibility",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-bindings-v234.js",
+        "src/xeno-trials-bindings-ui-v234.js",
+        "src/xeno-trials-advanced-training-v234.js",
+        "src/xeno-trials-advanced-training-ui-v234.js",
+        "scripts/verify-xeno-trials-runtime-v234.mjs"
+      ],
+      "assessment": "Seventeen keyboard actions can be mapped independently for each local player, with bounded separate preferences and reserved/conflicting code rejection. Four owned-fighter workshops cover tag return, heavy assist, Clash timing/automatic separation and native projectile assist. Native module/runtime checks pass under declared host doubles; final browser and physical-device/accessibility acceptance remain pending. Gamepad remapping is absent."
+    },
+    {
+      "source": "general",
+      "sections": "23",
+      "id": "network-replays",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-replay-v232.js",
+        "src/xeno-trials-runtime-v96.js",
+        "scripts/verify-xeno-trials-runtime-v234.mjs"
+      ],
+      "assessment": "Bounded native replay recording/verification now accepts free cooperative configuration and both human input streams. Replays remain read-only and source-version checked, separate from progression and persistent cooperative checkpoints. No online, rollback or server is added; final browser/archive regression is not claimed here."
+    },
+    {
+      "source": "general",
+      "sections": "24-29",
+      "id": "progression-validation",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-progress-v96.js",
+        "src/xeno-trials-archive-map-v234.js",
+        "src/xeno-trials-bindings-v234.js",
+        "docs/forge/xeno-trials/backlog-v234.json"
+      ],
+      "assessment": "Local route progress, workshop completion markers, terminal archive collection and keyboard preferences have distinct owners and storage boundaries. Free cooperation/replay cannot begin or settle a progression ticket. Targeted Node results are listed separately; full-suite, final browser and distribution validation are not claimed by this document."
+    },
+    {
+      "source": "extension01",
+      "sections": "33-38",
+      "id": "teams-tag-assists",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-assists-v232.js",
+        "src/xeno-trials-assist-profiles-v233.js",
+        "src/xeno-trials-advanced-training-v234.js",
+        "src/xeno-trials-coop-v234.js"
+      ],
+      "assessment": "Existing 2v2 relay and reserve profiles remain source-qualified, including thirty-two projectile kits. Four V234 workshops teach these existing native actions without loans, meter injection or economic rewards. Free cooperative weak-contact hordes are a separate two-friendly mode, not a claim that tag/assist campaign and all horde/boss combinations are complete."
+    },
+    {
+      "source": "extension01",
+      "sections": "31-32",
+      "id": "taunts-selection",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-selection-motion-v230.js",
+        "src/xeno-trials-presentation-v211.js"
+      ],
+      "assessment": "Existing taunts and selection choreography; no new advantage or unique painted sequence for every actor."
+    },
+    {
+      "source": "extension01",
+      "sections": "39",
+      "id": "clash",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-clash-v233.js",
+        "src/xeno-trials-exhibition-presentation-v233.js",
+        "scripts/verify-xeno-trials-clash-v233.mjs"
+      ],
+      "assessment": "Opt-in MIRE confrontation for simultaneous grounded heavy contacts. One timed light response, independent deterministic CPU response, automatic separation alternative, bounded fixed-step scene and native winner impact without bonus. Timer and external action clocks held. Every third-party projectile/residue/assist blocks opening. Other Clash compatibility groups remain open."
+    },
+    {
+      "source": "extension01",
+      "sections": "42-43",
+      "id": "bonus-stages",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-archive-map-v234.js",
+        "src/xeno-trials-ui-v96.js",
+        "scripts/verify-xeno-trials-archive-map-v234.mjs"
+      ],
+      "assessment": "Existing native horde/operations/laboratories are retained. V234 adds a navigable terminal archive map of twelve nodes in four sectors and fourteen links, yielding twelve original MIRE note fragments after saved native gates. This is not a walking Krypt, new physical arena or complete exploration expansion."
+    },
+    {
+      "source": "extension02",
+      "sections": "50-53,63",
+      "id": "slots-discovery",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-ui-v96.js",
+        "src/xeno-trials-progress-v96.js",
+        "src/xeno-trials-archive-map-v234.js"
+      ],
+      "assessment": "Visible locked roster dossiers and permanent CR purchases remain. The terminal map adds gated clues and note collection with sealed content, not a complete hidden roster identity/name/image/voice discovery state."
+    },
+    {
+      "source": "extension02",
+      "sections": "54-56",
+      "id": "costumes-stages-routes",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-character-routes-v234.js",
+        "src/xeno-trials-archive-access-v207.js",
+        "src/xeno-trials-archive-map-v234.js"
+      ],
+      "assessment": "Ten dedicated routes are now available; the twelve terminal archive fragments do not grant costumes, arena rights or fighters. Existing palette/archive access gates remain partial for the broader guide."
+    },
+    {
+      "source": "extension02",
+      "sections": "57-58,64-65",
+      "id": "local-acquisition",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-progress-v96.js",
+        "src/xeno-trials-character-routes-v234.js",
+        "scripts/verify-xeno-trials-character-routes-v234.mjs"
+      ],
+      "assessment": "Permanent credit purchases and eight nonstarter route-final authorizations coexist with two starter dossier completions that never grant a second copy. Chapter rewards and prior purchases remain idempotent. Workshop and archive markers award no CR/XP/fighter. Free cooperation and replay cannot settle progression."
+    },
+    {
+      "source": "extension02",
+      "sections": "59-62,66-67",
+      "id": "subscriber-access",
+      "status": "deferred",
+      "evidence": [
+        "src/xeno-trials-offline-v223.js",
+        "src/xeno-trials-progress-v96.js"
+      ],
+      "assessment": "No verified membership service, subscription offer or entitlement backend is added. Offline media, local tag/cooperation, roster loans and terminal fragments do not establish subscription rights."
+    },
+    {
+      "source": "extension01",
+      "sections": "40-41",
+      "id": "entities-projectile-ownership",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-engine-v96.js",
+        "src/xeno-trials-coop-v234.js",
+        "scripts/verify-xeno-trials-coop-integration-v234.mjs"
+      ],
+      "assessment": "Existing reserve/member deployment ownership remains. Cooperative P1/P2 actors use distinct friendly instances; native projectiles cross an ally without consuming on it, acid cadence and credits retain the emitting instance, and native detonation/death bursts spare teammates. Side-addressed captures/ground grabs and Clash are excluded from cooperative horde play."
+    },
+    {
+      "source": "extension01",
+      "sections": "44-49",
+      "id": "extension-production-validation",
+      "status": "adapted",
+      "evidence": [
+        "scripts/verify-xeno-trials-character-routes-v234.mjs",
+        "scripts/verify-xeno-trials-coop-v234.mjs",
+        "scripts/verify-xeno-trials-coop-integration-v234.mjs",
+        "scripts/verify-xeno-trials-advanced-training-v234.mjs",
+        "scripts/verify-xeno-trials-bindings-v234.mjs",
+        "scripts/verify-xeno-trials-archive-map-v234.mjs",
+        "scripts/verify-xeno-trials-runtime-v234.mjs"
+      ],
+      "assessment": "V234 targeted module, input, ownership, objective, archive and runtime checks are reported with their fixtures. They do not close every guide requirement or certify the final built artifact, browser flow or physical controller."
+    }
+  ],
+  "v231": {
+    "selectableCharacters": 202,
+    "specializedCommands": 808,
+    "newCommands": 38,
+    "newSignatureCommands": 12,
+    "newSupers": 26,
+    "individualRoutes": 1,
+    "routeChapters": 4,
+    "finaleUnlock": "mire-v209-bigchap",
+    "sourceCheckpointFixtures": 20,
+    "newPngFiles": 5,
+    "newNeutralBodies": 2,
+    "newPresentedStates": 3,
+    "scorchedNewDrawing": "blocked-by-generation-tool",
+    "canonExact": false,
+    "strikerOriginalMireRoleAdaptation": true,
+    "predalienFilmReferenceVisualReview": "provisional-text-reference-only",
+    "coldOfflineProductChanges": 0,
+    "coldOfflineCause": "test-closed-browser-before-worker-install-completed",
+    "v230ColdOfflineBaselinePassed": 19,
+    "v231ColdOfflineProof": "separate-exact-artifact-check-required"
+  },
+  "revision": 234,
+  "deliveryScope": {
+    "newSelectableIdentities": 0,
+    "newIndividualChapters": 12,
+    "newCombatPhases": 0,
+    "newCombatTextures": 0,
+    "newModes": [
+      "free-local-cooperative-horde",
+      "advanced-objective-workshops",
+      "navigable-terminal-archive-map",
+      "two-player-keyboard-remapping"
+    ],
+    "newCombatProtocolsFreePlayOnly": true,
+    "cooperativeProtocols": 40,
+    "cooperativeHumanPlayers": 2,
+    "friendlyFire": false,
+    "cooperativeCampaign": false,
+    "cooperativeBosses": false,
+    "cooperativePersistentCheckpoint": false,
+    "advancedWorkshops": 4,
+    "keyboardActionsPerPlayer": 17,
+    "keyboardPlayers": 2,
+    "gamepadRemapping": false,
+    "archiveNodes": 12,
+    "archiveSectors": 4,
+    "archiveLinks": 14,
+    "archiveFragments": 12,
+    "archiveWalkingKrypt": false,
+    "archiveEconomicRewards": false,
+    "projectileAssistEligibleKits": 32,
+    "networkService": false,
+    "subscriptionService": false,
+    "fullBibleCompletion": false
+  },
+  "sectionMapCorrection": "V232 Extension01 ranges were approximate and incorrect. V233 uses actual numbered headings:31-32 taunts,33-38 teams,39 Clash,40-41 entities,42-43 bonus/Krypt,44-49 production/interface/validation. V232 kept immutable as historical evidence.",
+  "sourceOnly": true,
+  "v234": {
+    "individualRoutes": 10,
+    "routeChapters": 40,
+    "newRouteIds": [
+      "warrior-aliens",
+      "runner-alien3",
+      "working-joe-isolation"
+    ],
+    "newRouteFighterIds": [
+      "warrior",
+      "runner",
+      "drive-v123-game-working-joe-standard"
+    ],
+    "routesSaveField": "modesV119.characterRoutesClearedV234",
+    "starterOwnershipRetained": [
+      "warrior",
+      "runner"
+    ],
+    "permanentNewRouteFinale": "drive-v123-game-working-joe-standard",
+    "oldRouteModulesUnchanged": [
+      231,
+      232,
+      233
+    ],
+    "genuineV231CheckpointsRetained": 4,
+    "cooperativeProtocolIds": [
+      "xth180-incoming-1",
+      "xth180-incoming-2",
+      "xth180-incoming-3",
+      "xth180-incoming-4",
+      "xth180-incoming-5",
+      "xth180-quarantine-1",
+      "xth180-quarantine-2",
+      "xth180-quarantine-3",
+      "xth180-quarantine-4",
+      "xth180-quarantine-5",
+      "xth180-extraction-1",
+      "xth180-extraction-2",
+      "xth180-extraction-3",
+      "xth180-extraction-4",
+      "xth180-extraction-5",
+      "xth180-pursuit-1",
+      "xth180-pursuit-2",
+      "xth180-pursuit-3",
+      "xth180-pursuit-4",
+      "xth180-pursuit-5",
+      "xth180-blackout-1",
+      "xth180-blackout-2",
+      "xth180-blackout-3",
+      "xth180-blackout-4",
+      "xth180-blackout-5",
+      "xth180-acid-1",
+      "xth180-acid-2",
+      "xth180-acid-3",
+      "xth180-acid-4",
+      "xth180-acid-5",
+      "xth180-sudden-death-1",
+      "xth180-sudden-death-2",
+      "xth180-sudden-death-3",
+      "xth180-sudden-death-4",
+      "xth180-sudden-death-5",
+      "xth180-royal-1",
+      "xth180-royal-2",
+      "xth180-royal-3",
+      "xth180-royal-4",
+      "xth180-royal-5"
+    ],
+    "advancedWorkshopIds": [
+      "tag-return",
+      "heavy-assist",
+      "clash-timing",
+      "projectile-assist"
+    ],
+    "advancedSaveField": "advancedTrainingClearedV234",
+    "keyboardStorageKey": "atf-xeno-trials-bindings-v234",
+    "archiveStorageKey": "atf:xeno-trials:archive-map:v234",
+    "newPngFiles": 0,
+    "canonExact": false
+  },
+  "targetedVerification": [
+    {
+      "id": "XT234-ROUTES-NODE",
+      "command": "node --test --test-isolation=none --test-reporter=spec scripts/verify-xeno-trials-character-routes-v231.mjs scripts/verify-xeno-trials-character-routes-v232.mjs scripts/verify-xeno-trials-character-routes-v233.mjs scripts/verify-xeno-trials-character-routes-v234.mjs scripts/verify-xeno-trials-character-route-ui-v231.mjs scripts/verify-xeno-trials-recruit-compatibility-v231.mjs",
+      "tests": 49,
+      "passed": 49,
+      "failed": 0,
+      "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+      "conditions": "12 native CPU wins and 12 resumed checkpoints; ownership, loan/purchase/final grant and unique receipts; V231 fixture four saves plus 90-step digest preserved.",
+      "limitation": "UI integration is owned by root; no browser validation performed by route author."
+    },
+    {
+      "id": "XT234-ARCHIVE-NODE",
+      "command": "node --test --test-isolation=none scripts/verify-xeno-trials-archive-map-v234.mjs",
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+      "conditions": "First two fragments use actual native drills without HP/move/coach injection; remaining gate cases use explicitly declared historical save fixtures. Owner/storage/tamper/duplicate/stale/write-failure guards tested.",
+      "limitation": "Root UI connection still in progress; no browser validation performed by archive author."
+    },
+    {
+      "id": "XT234-BINDINGS-NODE",
+      "command": "node --test --test-isolation=none scripts/verify-xeno-trials-bindings-v234.mjs scripts/verify-xeno-trials-local-input-v232.mjs",
+      "tests": 26,
+      "passed": 26,
+      "failed": 0,
+      "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+      "conditions": "17 P2 remaps in the native controller, P2 native hit and P1 relay; rearm, focus, reconnect cleanup; duplicates, reserved/shared/unknown codes and bounded-storage failures rejected.",
+      "limitation": "Keyboard only; UI integration/browser validation pending."
+    },
+    {
+      "id": "XT234-COOP-NATIVE",
+      "command": "node --test --test-isolation=none scripts/verify-xeno-trials-coop-v234.mjs scripts/verify-xeno-trials-coop-integration-v234.mjs",
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+      "conditions": "Native acid projectiles cross friendly body without damage and preserve emitter instance; P2 detonation, Burster bursts on both sides, one ally KO with continued play, friendly grabs/capture refused, isolated P2 guard/getup/release/parry/signatures. Spatial, spawn-grace and low HP/stamina fixtures declared.",
+      "limitation": "No browser or physical-controller certification; injected standard controller fixtures exercise adapter only."
+    },
+    {
+      "id": "XT234-RUNTIME-NODE",
+      "command": "node --test --test-isolation=none scripts/verify-xeno-trials-runtime-v234.mjs",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+      "conditions": "Actual runtime uses remapped P1/P2 commands, rearm/keyup ownership and cooperative input/archive; P2 disconnect pauses. All four workshops complete through native inputs/contacts with no state injection into HP, meter or objective.",
+      "limitation": "No Chromium/physical-controller validation."
+    },
+    {
+      "id": "XT234-TRAINING-NODE",
+      "command": "node --test --test-isolation=none --test-reporter=spec scripts/verify-xeno-trials-advanced-training-v234.mjs",
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+      "conditions": "Ten native cases without HP/meter/stat injections: strict owned configs, tag return/rearm/cooldown, 35-meter heavy and 45-meter projectile contacts, real teacher heavy Clash/timing/auto, pause/early/retry, multi-tick/stale receipts, simulation timeout, 32 exact projectile kits. Two pure UI/selection round-trip cases.",
+      "limitation": "Module and pure UI cases only; source Chromium integration remains pending."
+    },
+    {
+      "id": "XT234-UI-NODE",
+      "command": "node --test --test-isolation=none --test-reporter=spec scripts/verify-xeno-trials-ui-v234.mjs",
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+      "reportedBy": "root",
+      "conditions": "Binding labels/capture, archive owner/write-failure retry and advanced completion persistence/authority/idempotence.",
+      "limitation": "Node interface host cases; no final browser or built-artifact certification."
+    },
+    {
+      "id": "XT234-REPLAY-NODE",
+      "command": "node --test --test-isolation=none --test-reporter=spec scripts/verify-xeno-trials-replay-v232.mjs scripts/verify-xeno-trials-replay-coop-v234.mjs",
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "suiteBreakdown": [
+        {
+          "version": 232,
+          "tests": 10
+        },
+        {
+          "version": 234,
+          "tests": 3
+        }
+      ],
+      "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+      "reportedBy": "root",
+      "conditions": "Native replay source identity, both input streams/releases/pause, bounded archive validation and cooperative rejection at progression boundaries.",
+      "limitation": "Targeted native replay checks; final delivery validation remains separate."
+    }
+  ],
+  "verificationState": {
+    "finalFreeze": false,
+    "fullNodeSuiteFinalClaim": false,
+    "finalBrowserAcceptanceClaim": false,
+    "finalDistributionClaim": false,
+    "targetedResultsAreNotAdditive": true,
+    "fixtures": "Native Node checks use declared spatial/spawn-grace/low-HP/stamina and historical-save cases as stated by their suites. Runtime checks use DOM/RAF/Canvas/image/gamepad host doubles, not physical devices.",
+    "nextChecks": [
+      "final source hashes and replay identity",
+      "full Node suite",
+      "source/build and built-artifact checks",
+      "final browser paths in both editions"
+    ]
+  },
+  "tracking": {
+    "backlog": "docs/forge/xeno-trials/backlog-v234.json",
+    "requirements": 66,
+    "sourceSections": 68,
+    "sourceReviewUnits": 640,
+    "historicalV146Rows": 8616,
+    "globalCompletion": false
+  }
+}

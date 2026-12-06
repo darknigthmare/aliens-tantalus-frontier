@@ -43,6 +43,45 @@ test('deadzone, analog triggers, D-pad and conflicting directions preserve bound
   assertReleased(adapter.sample([fixture], active));
 });
 
+test('V207 stick and R3 actions are independent of guard and require neutral after pause', () => {
+  const adapter = createXenoTrialsGamepadV186(), fixture = pad();
+  const options = { ...active, allowMoves: true, allowInteract: true };
+  adapter.sample([fixture], options);
+  fixture.axes[1] = .75; fixture.axes[3] = -.75;
+  press(fixture, 11);
+  const input = adapter.sample([fixture], options).input;
+  assert.equal(input.crouch, true);
+  assert.equal(input.evade, true);
+  assert.equal(input.antiAir, true);
+  assert.equal(input.guard, false);
+  assert.equal(input.interact, false);
+  assertReleased(adapter.sample([fixture], { ...options, paused: true }));
+  assertReleased(adapter.sample([fixture], options));
+  fixture.axes[1] = fixture.axes[3] = 0;
+  fixture.buttons[11] = { value: 0 };
+  adapter.sample([fixture], options);
+  fixture.axes[1] = .75;
+  assert.equal(adapter.sample([fixture], options).input.crouch, true);
+});
+
+test('V208 right stick chooses one technique and re-arms after an observed neutral frame', () => {
+  const adapter = createXenoTrialsGamepadV186(), fixture = pad();
+  const advanced = { ...active, allowMoves: true, allowAdvanced: true };
+  adapter.sample([fixture], advanced);
+  for (const [x, y, action] of [[.9, .7, 'signature3'], [-.9, -.7, 'signature2'], [.7, .9, 'parry'], [.7, -.9, 'antiAir']]) {
+    fixture.axes = [0, 0, x, y];
+    const { input } = adapter.sample([fixture], advanced);
+    assert.deepEqual(Object.keys(input).filter(key => input[key]), [action]);
+  }
+  assertReleased(adapter.sample([fixture], { ...advanced, paused: true }));
+  assertReleased(adapter.sample([fixture], advanced));
+  fixture.axes[2] = fixture.axes[3] = 0;
+  assertReleased(adapter.sample([fixture], advanced));
+  fixture.axes[3] = .8;
+  assert.equal(adapter.sample([fixture], advanced).input.parry, true);
+  assert.equal(Object.hasOwn(adapter.sample([fixture], { ...active, allowMoves: true }).input, 'parry'), false);
+});
+
 test('Start and Back toggle once per neutral press and can resume while combat is unavailable', () => {
   for (const index of [8, 9]) {
     const adapter = createXenoTrialsGamepadV186(), fixture = pad(); adapter.sample([fixture], active);

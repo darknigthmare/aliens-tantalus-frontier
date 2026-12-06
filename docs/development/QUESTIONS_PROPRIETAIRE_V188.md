@@ -1647,3 +1647,11 @@ Suite de régression : `scripts/verify-review-decisions-b-20261205-v188.mjs` (13
 - **RM-5-c [PRÉSENTATION].** Le cartouche de mission affiche toujours « ESCOUADE IA » au-dessus des coéquipiers ; le garder (terme de jeu) ou le remplacer (« ESCOUADE ») ?
 - **RM-6-b [PRÉSENTATION].** Autour de Zeta II Reticuli, l'étiquette d'« Acheron / LV-426 » passe encore sur le point d'une variante voisine au zoom par défaut. Écarter les variantes d'un même lieu, ou les masquer à ce zoom ?
 - **Q-IF-4-b [NIVEAUX].** L'extérieur est un décor : le niveau garde les passerelles et échelles du gabarit de colonie. Faut-il un tracé propre au plein air (sol continu, clôture franchissable) ?
+
+## Portage du contenu Xeno Trials V250 (2026-12-06) — appliqué
+
+Décision : porter combattants (189 → 202), modes, art de la bible de combat, textes du joueur et suites de jeu de la branche V250, sans adopter son architecture d'audit. Détail : `docs/development/AUDIT_CONTENU_V188.md`, section du 2026-12-06.
+
+**Questions ouvertes**
+- **XT-250-a [DISTRIBUTION].** L'édition autonome (`xeno-trials.html`, build `dist-xeno-trials`, worker hors ligne, workflow CI) n'est pas portée. La publier à part, l'intégrer au build principal, ou y renoncer ?
+- **XT-250-b [AUDIT].** Les tests d'audit historiques que V250 réécrivait (succession V156-V163, audits V186-V206, terminal AVP) n'ont pas été modifiés ; ceux qui échouent attendent le maillon de fin de chaîne de l'orchestrateur.

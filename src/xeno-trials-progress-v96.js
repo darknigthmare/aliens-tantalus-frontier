@@ -1,6 +1,22 @@
+import { normalizeXenoTrialsModelTrainingMarksV240, validCompletionV240 } from './xeno-trials-model-training-v240.js';
+import { XENO_TRIALS_LOW_DEFENSE_ID_V243, validXenoTrialsLowDefenseCompletionV243 } from './xeno-trials-low-defense-training-v243.js';
+import { XENO_TRIALS_ASSIST_PUNISH_ID_V246, validXenoTrialsAssistPunishCompletionV246 } from './xeno-trials-assist-punish-training-v246.js';
+import { XENO_TRIALS_PROJECTILE_DEFENSE_ID_V247, validXenoTrialsProjectileDefenseCompletionV247 } from './xeno-trials-projectile-defense-training-v247.js';
+import { XENO_TRIALS_ADVANCED_TRAINING_V235 as XENO_TRIALS_ADVANCED_TRAINING_V234 } from './xeno-trials-advanced-training-v235.js';
+import { normalizeXenoTrialsInvestigationsProgressV235, collectXenoTrialsInvestigationClueStateV235,
+  claimXenoTrialsInvestigationStateV235 } from './xeno-trials-investigations-v235.js';
+import { normalizeXenoTrialsInvestigationsProgressV236, collectXenoTrialsInvestigationClueStateV236,
+  claimXenoTrialsInvestigationStateV236 } from './xeno-trials-investigations-v236.js';
+import { normalizeXenoTrialsResearchLabProgressV209 } from './xeno-trials-research-lab-v209.js';
+import { normalizeXenoTrialsRecordingV209 } from './xeno-trials-practice-v209.js';
+import { normalizeXenoTrialsSandboxV208 } from './xeno-trials-practice-v208.js';
+import { getXenoTrialsPracticeV207, normalizeXenoTrialsPracticeV207 } from './xeno-trials-practice-v207.js';
 import { XENO_TRIALS_FIGHTERS_V96, XENO_TRIALS_FACTIONS_V96, XENO_TRIALS_STAGES_V96 } from './xeno-trials-data-v96.js';
-import { createXenoTrialsModesProgressV119, normalizeXenoTrialsModesProgressV119, normalizeXenoTrialsRulesV119,
-  resolveXenoTrialsActivityV119, settleXenoTrialsActivityV119 } from './xeno-trials-modes-v119.js';
+import { createXenoTrialsModesProgressV119, normalizeXenoTrialsRulesV119 } from './xeno-trials-modes-v119.js';
+import { normalizeXenoTrialsModesProgressV245 as normalizeXenoTrialsModesProgressV119,
+  resolveXenoTrialsActivityV245 as resolveXenoTrialsActivityV119,
+  settleXenoTrialsActivityV245 as settleXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v245.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 } from './xeno-trials-character-routes-v231.js';
 import { getXenoTrialsHordeProtocolV180 } from './xeno-trials-horde-v180.js';
 import { createXenoTrialsHordeCheckpointV186, normalizeXenoTrialsHordeCheckpointV186,
   isXenoTrialsCheckpointForwardV186 } from './xeno-trials-horde-checkpoint-v186.js';
@@ -9,7 +25,8 @@ import { createXenoTrialsDuelCheckpointV197, normalizeXenoTrialsDuelCheckpointV1
 import { getXenoTrialsOperationV188, validateXenoTrialsOperationSnapshotV188,
   getXenoTrialsOperationReceiptV188, isXenoTrialsOperationForwardV188 } from './xeno-trials-operations-v188.js';
 import { validateXenoTrialsStageHazardsV188, isXenoTrialsStageHazardsForwardV188 } from './xeno-trials-stage-hazards-v188.js';
-import { getArbiterProgramV191, getArbiterArchiveAccessV191 } from './xeno-arbiter-protocols-v191.js';
+import { getArbiterProgramV191 } from './xeno-arbiter-protocols-v191.js';
+import { getXenoTrialsArchiveAccessV207 } from './xeno-trials-archive-access-v207.js';
 
 const fighterIds = new Set(XENO_TRIALS_FIGHTERS_V96.map(f => f.id));
 const factionIds = new Set(XENO_TRIALS_FACTIONS_V96.map(f => f.id));
@@ -17,6 +34,10 @@ const stageIds = new Set(XENO_TRIALS_STAGES_V96.map(f => f.id));
 export const XENO_TRIALS_STARTERS_V96 = Object.freeze(['warrior', 'runner', 'arachnoid']);
 const integer = (value, max = 1000000) => Number.isFinite(value) ? Math.max(0, Math.min(max, Math.floor(value))) : 0;
 const record = value => value && typeof value === 'object' && !Array.isArray(value);
+// A route issues a temporary evaluation specimen. Ordinary roster ownership
+// continues to come from the saved unlock list.
+const routeLoanV231 = (activity, id) => activity?.branch === XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231
+  && activity.forcedPlayerId === id;
 
 /** This is an isolated simulation economy, never campaign money or canonical lore. */
 export function createXenoTrialsProgressV96() {
@@ -39,7 +60,7 @@ export function normalizeXenoTrialsConfigV96(value = {}) {
     ...(horde ? { hordeV180: { protocolId: horde.id } } : {}),
     ...(operation ? { operationV188: { id: operation.id } } : {}),
     ...(record(value.activityV119) ? { activityV119: {
-      branch: ['campaign', 'contracts', 'challenges', 'on-demand', 'horde', 'operations'].includes(value.activityV119.branch) ? value.activityV119.branch : 'on-demand',
+      branch: ['campaign', 'contracts', 'challenges', 'on-demand', 'horde', 'operations', XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231].includes(value.activityV119.branch) ? value.activityV119.branch : 'on-demand',
       id: typeof value.activityV119.id === 'string' ? value.activityV119.id.slice(0, 64) : 'on-demand',
       ...(value.activityV119.branch === 'on-demand' ? { rules: normalizeXenoTrialsRulesV119(value.activityV119.rules) } : {})
     }, rulesV119: normalizeXenoTrialsRulesV119(value.rulesV119) } : {})
@@ -54,6 +75,16 @@ export function normalizeXenoTrialsProgressV96(value) {
   base.unlocked = [...new Set([...base.unlocked, ...(Array.isArray(value.unlocked) ? value.unlocked.filter(id => fighterIds.has(id)) : [])])];
   for (const id of factionIds) base.factionWins[id] = integer(value.factionWins?.[id]);
   base.modesV119 = normalizeXenoTrialsModesProgressV119(value.modesV119);
+  const practice = normalizeXenoTrialsPracticeV207(value.practiceClearedV207);
+  if (practice.length) base.practiceClearedV207 = practice;
+  const labs = normalizeXenoTrialsResearchLabProgressV209(value.practiceLabsClearedV209);
+  if (labs.length) base.practiceLabsClearedV209 = labs;
+  const recording = normalizeXenoTrialsRecordingV209(value.practiceRecordingV209);
+  if (recording) base.practiceRecordingV209 = recording;
+  if (record(value.practiceSandboxV208)) {
+    base.practiceSandboxV208 = normalizeXenoTrialsSandboxV208(value.practiceSandboxV208);
+    if (!recording && base.practiceSandboxV208.behavior === 'recording') base.practiceSandboxV208.behavior = 'cpu';
+  }
   if (base.modesV119.challengeRun && !base.unlocked.includes(base.modesV119.challengeRun.playerId)) base.modesV119.challengeRun = null;
   base.ledger = (Array.isArray(value.ledger) ? value.ledger : []).filter(e => record(e)
     && /^xt96-\d+$/.test(e.matchId) && ['player', 'opponent', 'draw', 'abandoned'].includes(e.winner))
@@ -68,12 +99,13 @@ export function normalizeXenoTrialsProgressV96(value) {
         unlockId: fighterIds.has(e.modeReward.unlockId) ? e.modeReward.unlockId : null, continuing: e.modeReward.continuing === true } } : {}) }));
   const ticket = value.pending;
   if (record(ticket) && ticket.matchId === `xt96-${base.serial}` && base.serial > 0
-    && record(ticket.config) && base.unlocked.includes(ticket.config.playerId)
+    && record(ticket.config)
     && Number.isInteger(ticket.config.seed) && ticket.config.seed > 0 && ticket.config.seed <= 0x7fffffff
     && !base.ledger.some(e => e.matchId === ticket.matchId)) {
+    const activity = ticket.config.activityV119 && resolveXenoTrialsActivityV119(ticket.config.activityV119, base.modesV119);
+    if (!base.unlocked.includes(ticket.config.playerId) && !routeLoanV231(activity, ticket.config.playerId)) return base;
     base.pending = { matchId: ticket.matchId, config: { ...normalizeXenoTrialsConfigV96(ticket.config),
       seed: ticket.config.seed, matchId: ticket.matchId } };
-    const activity = ticket.config.activityV119 && resolveXenoTrialsActivityV119(ticket.config.activityV119, base.modesV119);
     const run = base.modesV119.challengeRun;
     const runMismatch = run && (!activity || activity.branch !== 'challenges' || activity.id !== run.id || ticket.config.playerId !== run.playerId);
     // A resumed series belongs to its current authored wave. A stale ticket
@@ -97,11 +129,55 @@ export function normalizeXenoTrialsProgressV96(value) {
       if (checkpoint) base.pending.duelCheckpointV197 = checkpoint;
     }
   }
+  const modelTrainingMarksV240 = normalizeXenoTrialsModelTrainingMarksV240(value.modelTrainingClearedV240);
+  if (modelTrainingMarksV240.length) base.modelTrainingClearedV240 = modelTrainingMarksV240;
+  if (Array.isArray(value.advancedTrainingClearedV234)) base.advancedTrainingClearedV234 = [...new Set(value.advancedTrainingClearedV234)]
+      .filter(id => id === XENO_TRIALS_LOW_DEFENSE_ID_V243 || id === XENO_TRIALS_ASSIST_PUNISH_ID_V246 || id === XENO_TRIALS_PROJECTILE_DEFENSE_ID_V247
+        || XENO_TRIALS_ADVANCED_TRAINING_V234.some(entry => entry.id === id));
+  if (value.investigationsV235 !== undefined)
+    base.investigationsV235 = normalizeXenoTrialsInvestigationsProgressV235(value.investigationsV235, base);
+  if (value.investigationsV236 !== undefined)
+    base.investigationsV236 = normalizeXenoTrialsInvestigationsProgressV236(value.investigationsV236, base);
   return base;
 }
 
 /** A save-owner guarded caller supplies a live snapshot. The transaction never
  * creates a ticket, grants a reward, changes economy or consumes a result. */
+export function configureXenoTrialsSandboxV208(value, settings) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  if (state.pending) return { applied: false, state };
+  const next = normalizeXenoTrialsSandboxV208(settings);
+  if (next.behavior === 'recording' && !state.practiceRecordingV209) return { applied: false, state };
+  if (JSON.stringify(next) === JSON.stringify(state.practiceSandboxV208)) return { applied: false, unchanged: true, state };
+  state.practiceSandboxV208 = next;
+  return { applied: true, state };
+}
+
+export function saveXenoTrialsRecordingV209(value, clip) {
+  const state = normalizeXenoTrialsProgressV96(value), recording = normalizeXenoTrialsRecordingV209(clip);
+  if (state.pending || !recording) return { applied: false, state };
+  if (JSON.stringify(recording) === JSON.stringify(state.practiceRecordingV209)) return { applied: false, unchanged: true, state };
+  state.practiceRecordingV209 = recording;
+  return { applied: true, state };
+}
+
+export function completeXenoTrialsResearchLabV209(value, id) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  const labs = state.practiceLabsClearedV209 || [];
+  const next = normalizeXenoTrialsResearchLabProgressV209([...labs, id]);
+  if (state.pending || next.length === labs.length) return { applied: false, state };
+  state.practiceLabsClearedV209 = next;
+  return { applied: true, state };
+}
+
+export function completeXenoTrialsPracticeV207(value, id) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  if (state.pending || !getXenoTrialsPracticeV207(id) || state.practiceClearedV207?.includes(id))
+    return { applied: false, state };
+  state.practiceClearedV207 = normalizeXenoTrialsPracticeV207([...(state.practiceClearedV207 || []), id]);
+  return { applied: true, state };
+}
+
 export function checkpointXenoTrialsV186(value, snapshot) {
   const state = normalizeXenoTrialsProgressV96(value), ticket = state.pending;
   if (!ticket || !['horde', 'operations'].includes(ticket.config.activityV119?.branch))
@@ -145,6 +221,8 @@ export function getXenoTrialsUnlockCostV96(id) {
   const fighter = XENO_TRIALS_FIGHTERS_V96.find(f => f.id === id);
   if (!fighter) return null;
   if (XENO_TRIALS_STARTERS_V96.includes(id)) return 0;
+  // Preserve the already published study authorization price after posture correction.
+  if (id === 'mire-v210-striker') return 300;
   // Simulation prices reflect threat, never insertion order or canonical value.
   const identity = `${fighter.id} ${fighter.profileId} ${fighter.label}`.toLowerCase();
   if (/queen|reine/.test(identity)) return 1400;
@@ -164,19 +242,22 @@ export function unlockXenoTrialsFighterV96(value, id) {
   return { applied: true, state };
 }
 
-export function beginXenoTrialsV96(value, configuration, { arbiterProgressV190 } = {}) {
+export function beginXenoTrialsV96(value, configuration, { arbiterProgressV190, standaloneV207 } = {}) {
   const state = normalizeXenoTrialsProgressV96(value);
+  if (configuration?.coopV234 || configuration?.exhibitionV232 || configuration?.replayV232 || configuration?.readOnly)
+    return { applied: false, state, reason: 'exhibition-no-progression' };
   if (state.pending) return { applied: false, state, reason: 'pending-duel' };
   const config = normalizeXenoTrialsConfigV96(configuration);
   const archive = getArbiterProgramV191(config.activityV119?.id);
   if (archive && archive.branch !== config.activityV119.branch)
     return { applied: false, state, reason: 'activity-unavailable' };
-  if (archive && !getArbiterArchiveAccessV191(arbiterProgressV190).available)
+  if (archive && !getXenoTrialsArchiveAccessV207({ arbiterProgressV190, standaloneV207, trialsProgress: state }).available)
     return { applied: false, state, reason: 'arbiter-archives-locked' };
-  if (!state.unlocked.includes(config.playerId)) return { applied: false, state, reason: 'fighter-locked' };
+  const activity = config.activityV119 && resolveXenoTrialsActivityV119(config.activityV119, state.modesV119);
+  if (!state.unlocked.includes(config.playerId) && !routeLoanV231(activity, config.playerId))
+    return { applied: false, state, reason: 'fighter-locked' };
   if (state.modesV119.challengeRun && !config.activityV119) return { applied: false, state, reason: 'activity-unavailable' };
   if (config.activityV119) {
-    const activity = resolveXenoTrialsActivityV119(config.activityV119, state.modesV119);
     if (!activity || (activity.branch === 'contracts' && activity.cycle !== state.modesV119.contractCycle)
       || (state.modesV119.challengeRun && (activity.branch !== 'challenges' || activity.id !== state.modesV119.challengeRun.id))
       || (activity.forcedPlayerId && activity.forcedPlayerId !== config.playerId)
@@ -252,8 +333,10 @@ function validOperationResultV188(config, result) {
     || !Number.isInteger(horde.kills) || horde.kills < 0 || horde.kills > protocol.totalEnemies
     || !Number.isInteger(horde.wavesCleared) || horde.wavesCleared < 0 || horde.wavesCleared > protocol.waves.length
     || horde.kills < protocol.waves.slice(0, horde.wavesCleared).reduce((sum, wave) => sum + wave.total, 0)
-    || !validateXenoTrialsOperationSnapshotV188(receipt.state, config, { tick: result.durationTicks })
-    || !validateXenoTrialsStageHazardsV188(result.stageHazardsV188, { stageId: config.stageId, seed: config.seed, tick: result.durationTicks })) return false;
+    || !validateXenoTrialsOperationSnapshotV188(receipt.state, config, {
+      tick: result.durationTicks, hordeV180: horde, stageHazardsV188: result.stageHazardsV188, playerStats: result.playerStats })
+    || !validateXenoTrialsStageHazardsV188(result.stageHazardsV188, { stageId: config.stageId, seed: config.seed,
+      tick: result.durationTicks, operationId: operation.id, operationState: receipt.state })) return false;
   const { state, ...summary } = receipt;
   if (!equalJson(getXenoTrialsOperationReceiptV188(state, config), summary)) return false;
   if (result.winner === 'player') return result.reason === 'operation-complete' && state.status === 'completed'
@@ -288,7 +371,8 @@ export function settleXenoTrialsV96(value, result) {
     && result?.activityV119?.id === ticket.config.activityV119.id
     && record(result?.rulesV119) && JSON.stringify(normalizeXenoTrialsRulesV119(result.rulesV119)) === JSON.stringify(ticket.config.rulesV119)
     && record(result?.playerStats) && ['hits', 'damage', 'blocks', 'specials'].every(k => Number.isInteger(result.playerStats[k]) && result.playerStats[k] >= 0);
-  if (!ticket || result?.completed !== true || result.matchId !== ticket.matchId
+  if (result?.coopV234 || result?.exhibitionV232 || result?.replayV232 || result?.rewardEligible === false || result?.readOnly
+    || !ticket || result?.completed !== true || result.matchId !== ticket.matchId
     || !modeMatches || !checkpointMatches || !isXenoTrialsDuelResultForwardV197(ticket.duelCheckpointV197, result)
     || !['player', 'opponent', 'draw'].includes(result.winner)
     || !['playerId', 'opponentId', 'factionId', 'stageId', 'difficulty', 'seed'].every(k => result[k] === ticket.config[k])
@@ -301,7 +385,10 @@ export function settleXenoTrialsV96(value, result) {
   const extension = settleXenoTrialsActivityV119(state.modesV119, ticket.config, result);
   state.modesV119 = extension.modes;
   const credits = (won ? 80 + bonus : draw ? 25 : 15) + extension.receipt.bonus, xp = won ? 60 + bonus : draw ? 20 : 10;
-  if (extension.receipt.unlockId && fighterIds.has(extension.receipt.unlockId) && !state.unlocked.includes(extension.receipt.unlockId)) state.unlocked.push(extension.receipt.unlockId);
+  if (extension.receipt.unlockId && fighterIds.has(extension.receipt.unlockId)) {
+    if (!state.unlocked.includes(extension.receipt.unlockId)) state.unlocked.push(extension.receipt.unlockId);
+    else if (ticket.config.activityV119?.branch === XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231) extension.receipt.unlockId = null;
+  }
   state.credits = integer(state.credits + credits); state.xp = integer(state.xp + xp);
   state[won ? 'wins' : draw ? 'draws' : 'losses'] += 1;
   if (won) state.factionWins[ticket.config.factionId] = integer(state.factionWins[ticket.config.factionId]) + 1;
@@ -317,4 +404,100 @@ export function renewXenoTrialsContractsV119(value) {
   const state = normalizeXenoTrialsProgressV96(value);
   if (state.pending || state.modesV119.challengeRun || state.modesV119.contractCycle >= 1000000) return { applied: false, state, reason: 'evaluation-in-progress' };
   state.modesV119.contractCycle++; return { applied: true, state };
+}
+
+/** Advanced workshops award a local completion mark only. */
+export function completeXenoTrialsAdvancedTrainingV234(value, id) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  if (!XENO_TRIALS_ADVANCED_TRAINING_V234.some(entry => entry.id === id) || state.pending)
+    return { applied: false, state, reason: 'advanced-workshop-unavailable' };
+  if (state.advancedTrainingClearedV234?.includes(id)) return { applied: false, state, reason: 'already-complete' };
+  state.advancedTrainingClearedV234 = [...(state.advancedTrainingClearedV234 || []), id];
+  return { applied: true, state };
+}
+
+/** A live native receipt is required; the older bare-id API retains its seven workshops. */
+export function completeXenoTrialsLowDefenseTrainingV243(value, receipt) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  if (state.pending || !validXenoTrialsLowDefenseCompletionV243(receipt, state))
+    return { applied: false, state, reason: 'low-defense-workshop-unavailable' };
+  if (state.advancedTrainingClearedV234?.includes(XENO_TRIALS_LOW_DEFENSE_ID_V243))
+    return { applied: false, state, reason: 'already-complete' };
+  state.advancedTrainingClearedV234 = [...(state.advancedTrainingClearedV234 || []), XENO_TRIALS_LOW_DEFENSE_ID_V243];
+  return { applied: true, state };
+}
+
+/** Only the live, exact support-counter observer can issue this local mark. */
+export function completeXenoTrialsAssistPunishTrainingV246(value, receipt) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  if (state.pending || !validXenoTrialsAssistPunishCompletionV246(receipt, state))
+    return { applied: false, state, reason: 'assist-punish-workshop-unavailable' };
+  if (state.advancedTrainingClearedV234?.includes(XENO_TRIALS_ASSIST_PUNISH_ID_V246))
+    return { applied: false, state, reason: 'already-complete' };
+  state.advancedTrainingClearedV234 = [...(state.advancedTrainingClearedV234 || []), XENO_TRIALS_ASSIST_PUNISH_ID_V246];
+  return { applied: true, state };
+}
+
+/** A live isolated projectile witness issues only this local completion mark. */
+export function completeXenoTrialsProjectileDefenseTrainingV247(value, receipt) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  if (state.pending || !validXenoTrialsProjectileDefenseCompletionV247(receipt, state))
+    return { applied: false, state, reason: 'projectile-defense-workshop-unavailable' };
+  if (state.advancedTrainingClearedV234?.includes(XENO_TRIALS_PROJECTILE_DEFENSE_ID_V247))
+    return { applied: false, state, reason: 'already-complete' };
+  state.advancedTrainingClearedV234 = [...(state.advancedTrainingClearedV234 || []), XENO_TRIALS_PROJECTILE_DEFENSE_ID_V247];
+  return { applied: true, state };
+}
+
+/** Persist an investigation clue only after rechecking its native proof. The UI
+ * additionally owns the live save-owner/canCommit guard, as with practice. */
+export function collectXenoTrialsInvestigationClueV235(value, id) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  const change = collectXenoTrialsInvestigationClueStateV235(state.investigationsV235, id, state);
+  if (!change.applied) return { applied: false, state, reason: change.reason };
+  state.investigationsV235 = change.state;
+  return { applied: true, state, receipt: { investigationId: change.investigationId, clueId: change.clueId, credits: 0, xp: 0 } };
+}
+
+/** Existing roster ownership is granted once; purchasing first does not charge
+ * again, duplicate a model or create an economic or combat receipt. */
+export function claimXenoTrialsInvestigationV235(value, id) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  const change = claimXenoTrialsInvestigationStateV235(state.investigationsV235, id, state);
+  if (!change.applied) return { applied: false, state, reason: change.reason };
+  if (change.unlockId) state.unlocked.push(change.unlockId);
+  state.investigationsV235 = change.state;
+  return { applied: true, state, receipt: { investigationId: change.investigationId,
+    unlockId: change.unlockId, alreadyOwned: change.alreadyOwned, credits: 0, xp: 0 } };
+}
+
+/** The combined terminal delegates historical IDs to their unchanged namespace.
+ * Neither reading the board nor collecting a V235 clue adds a V236 save field. */
+export function collectXenoTrialsInvestigationClueV236(value, id) {
+  if (typeof id === 'string' && id.startsWith('xic235-')) return collectXenoTrialsInvestigationClueV235(value, id);
+  const state = normalizeXenoTrialsProgressV96(value);
+  const change = collectXenoTrialsInvestigationClueStateV236(state.investigationsV236, id, state);
+  if (!change.applied) return { applied: false, state, reason: change.reason };
+  state.investigationsV236 = change.state;
+  return { applied: true, state, receipt: { investigationId: change.investigationId, clueId: change.clueId, credits: 0, xp: 0 } };
+}
+
+export function claimXenoTrialsInvestigationV236(value, id) {
+  if (typeof id === 'string' && id.startsWith('xinv235-')) return claimXenoTrialsInvestigationV235(value, id);
+  const state = normalizeXenoTrialsProgressV96(value);
+  const change = claimXenoTrialsInvestigationStateV236(state.investigationsV236, id, state);
+  if (!change.applied) return { applied: false, state, reason: change.reason };
+  if (change.unlockId) state.unlocked.push(change.unlockId);
+  state.investigationsV236 = change.state;
+  return { applied: true, state, receipt: { investigationId: change.investigationId,
+    unlockId: change.unlockId, alreadyOwned: change.alreadyOwned, credits: 0, xp: 0 } };
+}
+
+/** Local mastery records only; identity/owner admission remains with the UI. */
+export function completeXenoTrialsModelTrainingV240(value, completion) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  if (state.pending || !validCompletionV240(completion, state)) return { applied: false, state, reason: 'model-workshop-unavailable' };
+  if (state.modelTrainingClearedV240?.includes(completion.marker)) return { applied: false, state, reason: 'already-complete' };
+  state.modelTrainingClearedV240 = normalizeXenoTrialsModelTrainingMarksV240([...(state.modelTrainingClearedV240 || []), completion.marker]);
+  return { applied: true, state };
 }

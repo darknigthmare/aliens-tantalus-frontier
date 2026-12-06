@@ -1,0 +1,3394 @@
+{
+  "baseline": "d4fbb4c74767aa7b7b4b7f49f66ca21e1acfc2e8",
+  "sourceDocuments": [
+    {
+      "file": "Combat_Games_Extension_01_Tag_Taunts_Bonus_v1.0.txt",
+      "sha256": "fc0b6b418218a757bf4980cc02111529445b1d683b151618970020e8d6433c83"
+    },
+    {
+      "file": "Combat_Games_Extension_02_Slots_Verrouilles_Deblocages_Abonnes_v1.0.txt",
+      "sha256": "b55e17f4abe75920d8d1c9e2e17057ce9831cf60c470ae537c584b3b9cd188f0"
+    },
+    {
+      "file": "Combat_Games_Guide_General_v1.0.txt",
+      "sha256": "11d47b890fb1dbcc5cb194349f375786a823a98b8544db76d7d23c9c7e11deea"
+    }
+  ],
+  "globalCompletionClaim": false,
+  "canonExactApproval": false,
+  "roster": {
+    "previous": 202,
+    "current": 202,
+    "researchModels": 15,
+    "researchOverlap": 13,
+    "uniqueIdentities": 204,
+    "uniqueAppearances": 205,
+    "newCharacterDrawings": 0,
+    "newPresentationDrawings": 0,
+    "previousNewPresentationDrawings": 2,
+    "newCombatPhases": 0,
+    "newCombatTextures": 0,
+    "newIndividualChapters": 0,
+    "individualRoutes": 22,
+    "individualChapters": 88,
+    "modelsWithoutDedicatedRoute": 180,
+    "fighterIds": [
+      "warrior",
+      "runner",
+      "arachnoid",
+      "defender",
+      "grid",
+      "spitter",
+      "prowler",
+      "razor-claws",
+      "chrysalis",
+      "smasher",
+      "predalien",
+      "xenoborg",
+      "royal-guard",
+      "queen",
+      "ravager",
+      "crusher-acm",
+      "boiler",
+      "burster",
+      "stalker-arcade",
+      "gorilla",
+      "rhino",
+      "panther",
+      "mantis",
+      "ultramorph",
+      "synth-trooper",
+      "synth-guard",
+      "synth-sniper",
+      "synth-heavy",
+      "armored-joe",
+      "combat-synth",
+      "mecha",
+      "mecha-2",
+      "mechanoid",
+      "albino-joe",
+      "albino-combat-synth",
+      "albino-runner",
+      "albino-crusher",
+      "albino-ravager",
+      "albino-burster",
+      "albino-six",
+      "albino-ripper",
+      "armored-runner",
+      "armored-ravager",
+      "armored-red",
+      "armored-k-series",
+      "armored-ripper",
+      "armored-ripper-queen",
+      "acid-runner",
+      "acid-lurker",
+      "acid-ravager",
+      "acid-boiler",
+      "acid-joe",
+      "acid-combat-synth",
+      "user-antilope",
+      "user-brute",
+      "user-carrier",
+      "user-spiker",
+      "user-warrior-red",
+      "user-phantera-black",
+      "user-rhino",
+      "user-chameleon",
+      "user-chameleon-2",
+      "user-trex-king",
+      "user-trex-queen",
+      "user-big-xeno",
+      "user-pale-spined",
+      "user-tiger-biped",
+      "user-raised-crest",
+      "user-bulbous-quadruped",
+      "user-black-bone-raptor",
+      "user-blue-violet-biped",
+      "user-skeletal-quadruped",
+      "user-red-horned",
+      "cryo-runner",
+      "cryo-crusher",
+      "cryo-lurker",
+      "cryo-ravager",
+      "cryo-boiler",
+      "cryo-burster",
+      "cryo-monica",
+      "cryo-ripper",
+      "cryo-ripper-queen",
+      "cryo-foundry-crusher",
+      "cryo-reef-stalker",
+      "cryo-pale-hunter",
+      "cryo-dust-runner",
+      "cryo-salvage-brute",
+      "cryo-caravan-stalker",
+      "cryo-joe",
+      "cryo-combat-synth",
+      "armored-foundry-crusher",
+      "armored-reef-stalker",
+      "armored-pale-hunter",
+      "armored-dust-runner",
+      "armored-salvage-brute",
+      "armored-caravan-stalker",
+      "acid-queen",
+      "acid-crusher",
+      "acid-burster",
+      "acid-k-series",
+      "acid-ripper",
+      "acid-ripper-queen",
+      "acid-foundry-crusher",
+      "import-joe-classic",
+      "import-joe-battle",
+      "import-joe-hazmat",
+      "import-joe-tactical",
+      "import-blue-drone",
+      "import-blue-queen",
+      "user-open-crest",
+      "user-green-dome",
+      "user-violet-lobes",
+      "user-green-vesicles",
+      "user-black-dome",
+      "user-black-fin",
+      "user-orange-biped",
+      "user-unclassified-multiarm",
+      "user-flesh-experiment",
+      "user-renaissance",
+      "import-engineer-armorsuit",
+      "import-engineer-battlesuit",
+      "import-engineer-behemotsuit",
+      "import-engineer-ceremonialsuit",
+      "import-engineer-mala-kak",
+      "import-engineer-original-space-jokey-variant",
+      "import-engineer-respirator",
+      "import-engineer-spacejokey",
+      "import-engineer-suit-open",
+      "import-engineer-wararmor",
+      "import-engineer-woman",
+      "import-synth-eloise",
+      "import-synth-jerri-1",
+      "import-synth-jerri-2",
+      "import-wy-apesuit",
+      "import-wy-covenant-david",
+      "import-alien-king-from-alien-extemrination",
+      "import-green-alien-king",
+      "import-xeno-gorillaxeno",
+      "import-xeno-kingrogue",
+      "import-xeno-spacejokeygiant",
+      "import-game-afe-synth-warden",
+      "import-game-afe2-warden",
+      "import-game-afe2-bulwark",
+      "import-game-dd-wy-commando",
+      "import-game-afe2-exploder",
+      "import-game-afe2-harbinger",
+      "import-game-dd-synthetic",
+      "import-game-dd-guardian",
+      "synth-incinerator",
+      "synth-detonator",
+      "synth-containment",
+      "synth-enforcer",
+      "afe2-engineer-hybrid",
+      "synth-peacekeeper",
+      "afe2-spider",
+      "afe2-igniter",
+      "afe2-bombardier",
+      "afe2-huntsman",
+      "import-xeno-titan-queen-nolegs",
+      "synth-good-boy",
+      "synth-tecsek",
+      "synth-automated-powerloader",
+      "dd-darwin-era-cultist",
+      "drive-v123-acm-boiler",
+      "drive-v123-acm-crusher",
+      "drive-v123-afe-burster",
+      "drive-v123-afe-prowler",
+      "drive-v123-afe-runner",
+      "drive-v123-afe-spitter",
+      "drive-v123-comic-rogue-king",
+      "drive-v123-creature-alien3-runner",
+      "drive-v123-creature-aliens-queen-mobile",
+      "drive-v123-creature-prometheus-engineer-biosuit",
+      "drive-v123-creature-resurrection-newborn-v2",
+      "drive-v123-creature-romulus-offspring",
+      "drive-v123-fte-pathogen-brute-profile-v13",
+      "drive-v123-fte-pathogen-popper-profile-v13",
+      "drive-v123-fte-pathogen-queen-right-v13",
+      "drive-v123-fte-pathogen-runner-nodules-v13",
+      "drive-v123-fte-pathogen-stalker-profile-v13",
+      "drive-v123-kenner-gorilla",
+      "drive-v123-neca-panther-kenner-tribute-v14",
+      "drive-v123-neca-rhino-kenner-orange-v14",
+      "drive-v123-neca-rhino-kenner-version2-blue-v14",
+      "drive-v123-neca-snake-series13-v14",
+      "drive-v123-game-working-joe-hazard",
+      "drive-v123-game-working-joe-standard",
+      "drive-v123-prometheus-engineer-chair-suit-v16",
+      "drive-v123-game-combat-synthetic-avp2",
+      "mire-v209-bigchap",
+      "mire-v210-scorched",
+      "mire-v209-deacon",
+      "mire-v209-neomorph",
+      "mire-v210-predalien-avpr",
+      "mire-v209-praetorian",
+      "mire-v210-praetorian-avp",
+      "mire-v210-praetorian-afe",
+      "mire-v210-praetorian-afe2",
+      "mire-v209-six",
+      "mire-v210-siren",
+      "mire-v210-striker",
+      "mire-v209-blight"
+    ]
+  },
+  "rows": [
+    {
+      "source": "general",
+      "sections": "01-03,17",
+      "id": "identity",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-data-v96.js",
+        "src/xeno-trials-recruits-v230.js"
+      ],
+      "assessment": "202 selectable roster models and 131 arenas retain their identifiers. No new identity or image is added. Research overlap still explains the distinct 204-identity/205-appearance convention; canonical visual review remains partial."
+    },
+    {
+      "source": "general",
+      "sections": "04-05",
+      "id": "combat",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-engine-v96.js",
+        "src/xeno-trials-duo-v236.js",
+        "src/xeno-trials-coop-v235.js",
+        "src/xeno-trials-input-buffer-v239.js"
+      ],
+      "assessment": "V236 coordinates two already admitted actions in optional local-tag exhibitions. Physical native startup, contacts, guard, meter and interruption remain authoritative; no generic system certifies every character move or anatomical contact. V239 buffers brief keyboard edges before native simulation; runtime/lifecycle and final acceptance remain separately evidenced."
+    },
+    {
+      "source": "general",
+      "sections": "06",
+      "id": "supers-finishers",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-supers-v148.js",
+        "src/xeno-trials-duo-v236.js",
+        "src/xeno-trials-finishers-v207.js",
+        "src/xeno-trials-team-finisher-v238.js",
+        "src/xeno-trials-finishers-v208.js",
+        "src/xeno-trials-finishers-v209.js",
+        "src/xeno-trials-finishers-v210.js",
+        "src/xeno-trials-finishers-v211.js",
+        "src/xeno-trials-finishers-v212.js",
+        "src/xeno-trials-finishers-v221.js",
+        "src/xeno-trials-finishers-v222.js"
+      ],
+      "assessment": "V238 engages a narrow optional post-verdict MIRE joint consignment. Two living compatible winners and the native defeated target remain mandatory; no bonus damage, resurrection, reward or painted anatomical team finisher is implied. C1 resolves eight finisher layers against actual current-sector fixtures after physical transit, keeping origin configuration and result provenance unchanged. Two native destination journeys and detached fixture projections are distinguished."
+    },
+    {
+      "source": "general",
+      "sections": "07,18",
+      "id": "presentation",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-relations-v237.js",
+        "src/xeno-trials-relations-ui-v237.js"
+      ],
+      "assessment": "The authored catalogue resolves18entries/72bilingual phases/144strings. UI introductions use admitted exact pairs; new post-result relation captions are limited to free exhibitions without tournament or unsaved state. Paid/tournament/error receipts retain priority with no new relation caption beneath them. Full roster matrix, voice and animation remain open."
+    },
+    {
+      "source": "general",
+      "sections": "08",
+      "id": "individual-stories",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-character-routes-v236.js",
+        "src/xeno-trials-modes-v119.js",
+        "src/xeno-trials-character-routes-v238.js"
+      ],
+      "assessment": "V238 engages four original MIRE routes for Scorched, Pathogen Blight and two exact Praetorian editions. After integration:22routes/88chapters and180models without a dedicated route. No new painted narrative scene or canonical meeting is certified."
+    },
+    {
+      "source": "general",
+      "sections": "09-10",
+      "id": "campaign",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-arbiter-campaign-v190.js",
+        "src/xeno-trials-modes-v119.js"
+      ],
+      "assessment": "Integrated AB-40 investigation and standalone MIRE campaign exist; chapter art and narrative scenes remain partial."
+    },
+    {
+      "source": "general",
+      "sections": "11-12",
+      "id": "bosses-modes",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-coop-v235.js",
+        "src/xeno-trials-coop-checkpoint-v236.js"
+      ],
+      "assessment": "The existing80free cooperative protocols retain40boss finales, weak15–35HPescorts and140–310HPmajor contacts. V236 adds a separately owned verified-transcript checkpoint contract; no new boss transformation, campaign co-op or online mode is inferred."
+    },
+    {
+      "source": "general",
+      "sections": "13-16",
+      "id": "arenas",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-stage-hazards-v188.js",
+        "src/xeno-trials-stage-events-v211.js",
+        "src/xeno-trials-stage-links-v239.js",
+        "src/xeno-trials-transit-art-v239.js",
+        "src/xeno-trials-finishers-v207.js",
+        "src/xeno-trials-finishers-v208.js",
+        "src/xeno-trials-finishers-v209.js",
+        "src/xeno-trials-finishers-v210.js",
+        "src/xeno-trials-finishers-v211.js",
+        "src/xeno-trials-finishers-v212.js",
+        "src/xeno-trials-finishers-v221.js",
+        "src/xeno-trials-finishers-v222.js"
+      ],
+      "assessment": "131 arenas retained. V239 introduces one opt-in original MIRE physical two-way link between containment-deck and tantalus-cargo for free local duel without assists/Clash. Both native bodies must enter the visible aperture and supply fresh consent. Other graphs/modes and built-browser/reload acceptance remain open. C1 resolves eight finisher layers against actual current-sector fixtures after physical transit, keeping origin configuration and result provenance unchanged. Two native destination journeys and detached fixture projections are distinguished."
+    },
+    {
+      "source": "general",
+      "sections": "19-22",
+      "id": "interface-training-accessibility",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-runtime-v96.js",
+        "src/xeno-trials-lab-diagnostics-v237.js",
+        "src/xeno-trials-replay-takeover-v237.js",
+        "src/xeno-trials-lab-sequences-v238.js"
+      ],
+      "assessment": "V238 adds a three-slot bounded native dummy-input bank to the V209/V236/V237 lab. Recording is commands only; chosen, alternating and seeded random playback preserve engine RNG, resources, pause/release and owner boundaries."
+    },
+    {
+      "source": "general",
+      "sections": "23",
+      "id": "network-replays",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-replay-v232.js",
+        "src/xeno-trials-replay-takeover-v237.js",
+        "src/xeno-trials-coop-checkpoint-v236.js"
+      ],
+      "assessment": "A V237 sandbox fork must verify the compatible complete transcript before reconstructing its chosen native operation. It neither hydrates an untrusted snapshot nor settles a campaign ticket. The separate V236 co-op memory remains; network/rollback/ranking are not implemented."
+    },
+    {
+      "source": "general",
+      "sections": "24-29",
+      "id": "progression-validation",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-progress-v96.js",
+        "src/xeno-trials-archive-walk-v237.js",
+        "src/xeno-trials-replay-takeover-v237.js"
+      ],
+      "assessment": "Native sandbox takeover and archive walking must preserve campaign tickets and awards. The former remains pedagogical and the latter delegates existing clue/fragment proof transactions; movement alone grants no character or economic reward."
+    },
+    {
+      "source": "extension01",
+      "sections": "33-38",
+      "id": "teams-tag-assists",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-tag-v232.js",
+        "src/xeno-trials-assists-v232.js",
+        "src/xeno-trials-duo-v236.js",
+        "src/xeno-trials-assist-counterplay-v239.js",
+        "src/xeno-trials-defense-v208.js",
+        "src/xeno-trials-ripostes-v208.js"
+      ],
+      "assessment": "Optional localtag+assists admits Super+Assist for both logical owners, requires two living available members and their earned resources, then aligns real native action windows. Actual damage, interrupts, whiffs, guard and exposed reserve remain physical; missing unique duo choreography and team finishers are not closed. V239 permits the existing native riposte after a melee parry against the exact exposed light/heavy support, with42ticks recovery and full native costs. It never redirects counter contact to the active teammate; existing caste secondary effects remain unchanged. Other counterplay profiles remain open."
+    },
+    {
+      "source": "extension01",
+      "sections": "31-32",
+      "id": "taunts-selection",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-selection-motion-v230.js",
+        "src/xeno-trials-presentation-v211.js"
+      ],
+      "assessment": "Existing taunts and selection choreography; no new advantage or unique painted sequence for every actor."
+    },
+    {
+      "source": "extension01",
+      "sections": "39",
+      "id": "clash",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-clash-v233.js",
+        "src/xeno-trials-clash-v237.js",
+        "src/xeno-trials-engine-v96.js"
+      ],
+      "assessment": "V237 scopes one additional optional airborne melee compatibility group from true native uncommitted contacts. The historical grounded group, independent responses, third-party refusal and bounded clocks remain authoritative. Other groups/campaign/network are open."
+    },
+    {
+      "source": "extension01",
+      "sections": "42-43",
+      "id": "bonus-stages",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-archive-map-v234.js",
+        "src/xeno-trials-investigations-v235.js",
+        "src/xeno-trials-archive-survey-v238.js",
+        "src/xeno-trials-archive-survey-ui-v238.js"
+      ],
+      "assessment": "The12-node/14-link archive walk retains V234 fragment proofs and storage. V238 adds an optional ordered three-relay physical survey followed by console return, not a new franchise arena, fragment, roster entry or economic reward."
+    },
+    {
+      "source": "extension02",
+      "sections": "50-53,63",
+      "id": "slots-discovery",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-investigations-v236.js",
+        "src/xeno-trials-archive-walk-v237.js",
+        "src/xeno-trials-archive-walk-ui-v237.js"
+      ],
+      "assessment": "The relay survey remains a visible original MIRE terminal activity. Global secret/rumour/identified masking across roster names, images, voices, codex and accessible labels remains unimplemented."
+    },
+    {
+      "source": "extension02",
+      "sections": "54-56",
+      "id": "costumes-stages-routes",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-character-routes-v236.js",
+        "src/xeno-trials-archive-walk-v237.js"
+      ],
+      "assessment": "202models and131arenas retain identifiers. The four V238 route additions do not create a new costume, sprite, combat stage or canonical illustration."
+    },
+    {
+      "source": "extension02",
+      "sections": "57-58,64-65",
+      "id": "local-acquisition",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-archive-map-v234.js",
+        "src/xeno-trials-archive-walk-v237.js",
+        "src/xeno-trials-progress-v96.js"
+      ],
+      "assessment": "Walking interactions must delegate existing evidence/claim rules and preserve owner/idempotence checks. No new currency, paid ticket or server entitlement comes from entering a corridor."
+    },
+    {
+      "source": "extension02",
+      "sections": "59-62,66-67",
+      "id": "subscriber-access",
+      "status": "deferred",
+      "evidence": [
+        "src/xeno-trials-offline-v223.js",
+        "src/xeno-trials-progress-v96.js"
+      ],
+      "assessment": "No verified membership service, subscription offer or entitlement backend is added. Cached media, local acquisitions, loans, cooperative results and enquiry clues do not authenticate subscription access or expiry."
+    },
+    {
+      "source": "extension01",
+      "sections": "40-41",
+      "id": "entities-projectile-ownership",
+      "status": "adapted",
+      "evidence": [
+        "src/xeno-trials-engine-v96.js",
+        "src/xeno-trials-coop-v234.js",
+        "src/xeno-trials-coop-v235.js"
+      ],
+      "assessment": "Reserve/member and P1/P2 instance ownership remain explicit. The cooperative director finds the actual enemy boss while its two friendly slots remain stable. Projectiles and acid preserve real emitters, telegraphs identify the boss attack instance, and enemies target a living friendly. No ally is consumed as an enemy wave slot or harmed by friendly fire. Other trap-selection/assist-target contact groups remain open. V239 adds exact assist-deployment proof for counter contact; placed traps and other contact groups remain open."
+    },
+    {
+      "source": "extension01",
+      "sections": "44-49",
+      "id": "extension-production-validation",
+      "status": "adapted",
+      "evidence": [
+        "docs/forge/xeno-trials/backlog-v237.json",
+        "docs/forge/xeno-trials/V237-PRIORITIES.md"
+      ],
+      "assessment": "All66requirements68sections640reviewunits8616anchors retain source objects and row identities. Four V238 workstreams remain bounded and separately verified; neither production quantities nor P3 local scheduling imply complete Bible coverage."
+    }
+  ],
+  "v231": {
+    "selectableCharacters": 202,
+    "specializedCommands": 808,
+    "newCommands": 38,
+    "newSignatureCommands": 12,
+    "newSupers": 26,
+    "individualRoutes": 1,
+    "routeChapters": 4,
+    "finaleUnlock": "mire-v209-bigchap",
+    "sourceCheckpointFixtures": 20,
+    "newPngFiles": 5,
+    "newNeutralBodies": 2,
+    "newPresentedStates": 3,
+    "scorchedNewDrawing": "blocked-by-generation-tool",
+    "canonExact": false,
+    "strikerOriginalMireRoleAdaptation": true,
+    "predalienFilmReferenceVisualReview": "provisional-text-reference-only",
+    "coldOfflineProductChanges": 0,
+    "coldOfflineCause": "test-closed-browser-before-worker-install-completed",
+    "v230ColdOfflineBaselinePassed": 19,
+    "v231ColdOfflineProof": "separate-exact-artifact-check-required"
+  },
+  "revision": 239,
+  "deliveryScope": {
+    "newSelectableIdentities": 0,
+    "newIndividualRoutes": 0,
+    "newIndividualChapters": 0,
+    "individualRoutes": 22,
+    "individualChapters": 88,
+    "newCombatPhases": 0,
+    "newCombatTextures": 0,
+    "newPresentationDrawings": 0,
+    "newModes": [],
+    "newCombatProtocolsFreePlayOnly": true,
+    "cooperativeProtocols": 80,
+    "cooperativeBaseProtocols": 40,
+    "cooperativeBossProtocols": 40,
+    "cooperativeHumanPlayers": 2,
+    "friendlyFire": false,
+    "cooperativeBosses": true,
+    "bossHp": {
+      "minimum": 140,
+      "maximum": 310
+    },
+    "troopHp": {
+      "minimum": 15,
+      "maximum": 35
+    },
+    "cooperativeCampaign": false,
+    "cooperativeMinigames": false,
+    "cooperativePersistentCheckpoint": true,
+    "nativeV186BossPhasesOnly": true,
+    "maximumNativeProtocolSeconds": 600,
+    "advancedWorkshops": 7,
+    "newAdvancedWorkshops": 0,
+    "keyboardActionsPerPlayer": 17,
+    "keyboardPlayers": 2,
+    "gamepadRemapping": true,
+    "gamepadActionsPerPlayer": 17,
+    "gamepadPlayers": 2,
+    "gamepadDeadzone": {
+      "minimum": 0.15,
+      "maximum": 0.6
+    },
+    "archiveNodes": 12,
+    "archiveSectors": 4,
+    "archiveLinks": 14,
+    "archiveFragments": 12,
+    "archiveWalkingKrypt": false,
+    "archiveEconomicRewards": false,
+    "investigations": 8,
+    "investigationClues": 16,
+    "investigationGrants": 8,
+    "investigationCredits": 0,
+    "investigationXp": 0,
+    "globallySecretRosterSlots": false,
+    "projectileAssistEligibleKits": 32,
+    "networkService": false,
+    "subscriptionService": false,
+    "fullBibleCompletion": false,
+    "coordinatedDuoExhibitionOption": true,
+    "sandboxRates": [
+      0.25,
+      0.5,
+      1
+    ],
+    "sandboxFrameStepHz": 120,
+    "implementationStatus": "enCours-final-acceptance-separated",
+    "archiveWalkableMire": "enCours",
+    "sandboxGeometryDiagnostics": "enCours",
+    "sandboxReplayTakeover": "enCours",
+    "pairSpecificRelations": "enCours",
+    "optionalAerialClash": "enCours",
+    "newMechanics": [
+      "bounded-short-keypress-edges",
+      "physical-two-arena-transit",
+      "native-assist-counterplay"
+    ],
+    "sandboxSequenceSlots": 3,
+    "sandboxSequenceMaximumTicks": 960,
+    "archiveSurveyRelays": 3,
+    "archiveSurveyProgressPersistent": false,
+    "optionalTeamConsignment": true,
+    "physicalOriginalArenaLinks": 1,
+    "newArchitecturalSprites": 1
+  },
+  "sectionMapCorrection": "V232 Extension01 ranges were approximate and incorrect. V233 uses actual numbered headings:31-32 taunts,33-38 teams,39 Clash,40-41 entities,42-43 bonus/Krypt,44-49 production/interface/validation. V232 kept immutable as historical evidence.",
+  "sourceOnly": true,
+  "v234": {
+    "individualRoutes": 10,
+    "routeChapters": 40,
+    "newRouteIds": [
+      "warrior-aliens",
+      "runner-alien3",
+      "working-joe-isolation"
+    ],
+    "newRouteFighterIds": [
+      "warrior",
+      "runner",
+      "drive-v123-game-working-joe-standard"
+    ],
+    "routesSaveField": "modesV119.characterRoutesClearedV234",
+    "starterOwnershipRetained": [
+      "warrior",
+      "runner"
+    ],
+    "permanentNewRouteFinale": "drive-v123-game-working-joe-standard",
+    "oldRouteModulesUnchanged": [
+      231,
+      232,
+      233
+    ],
+    "genuineV231CheckpointsRetained": 4,
+    "cooperativeProtocolIds": [
+      "xth180-incoming-1",
+      "xth180-incoming-2",
+      "xth180-incoming-3",
+      "xth180-incoming-4",
+      "xth180-incoming-5",
+      "xth180-quarantine-1",
+      "xth180-quarantine-2",
+      "xth180-quarantine-3",
+      "xth180-quarantine-4",
+      "xth180-quarantine-5",
+      "xth180-extraction-1",
+      "xth180-extraction-2",
+      "xth180-extraction-3",
+      "xth180-extraction-4",
+      "xth180-extraction-5",
+      "xth180-pursuit-1",
+      "xth180-pursuit-2",
+      "xth180-pursuit-3",
+      "xth180-pursuit-4",
+      "xth180-pursuit-5",
+      "xth180-blackout-1",
+      "xth180-blackout-2",
+      "xth180-blackout-3",
+      "xth180-blackout-4",
+      "xth180-blackout-5",
+      "xth180-acid-1",
+      "xth180-acid-2",
+      "xth180-acid-3",
+      "xth180-acid-4",
+      "xth180-acid-5",
+      "xth180-sudden-death-1",
+      "xth180-sudden-death-2",
+      "xth180-sudden-death-3",
+      "xth180-sudden-death-4",
+      "xth180-sudden-death-5",
+      "xth180-royal-1",
+      "xth180-royal-2",
+      "xth180-royal-3",
+      "xth180-royal-4",
+      "xth180-royal-5"
+    ],
+    "advancedWorkshopIds": [
+      "tag-return",
+      "heavy-assist",
+      "clash-timing",
+      "projectile-assist"
+    ],
+    "advancedSaveField": "advancedTrainingClearedV234",
+    "keyboardStorageKey": "atf-xeno-trials-bindings-v234",
+    "archiveStorageKey": "atf:xeno-trials:archive-map:v234",
+    "newPngFiles": 0,
+    "canonExact": false
+  },
+  "tracking": {
+    "priorities": "docs/forge/xeno-trials/V239-PRIORITIES.md",
+    "backlog": "docs/forge/xeno-trials/backlog-v239.json",
+    "gameplay": "docs/forge/xeno-trials/V239-GAMEPLAY.md",
+    "workstreams": 66,
+    "sourceSections": 68,
+    "sourceReviewUnits": 640,
+    "legacyV146Anchors": 8616,
+    "modelsWithoutDedicatedRoute": 180,
+    "priorityP3": "local-user-requested-scheduling-not-a-Bible-priority"
+  },
+  "previousCoverageFile": "docs/forge/xeno-trials/combat-guide-coverage-v238.json",
+  "v235": {
+    "routeCount": 14,
+    "chapterCount": 56,
+    "newRoutes": [
+      {
+        "id": "arachnoid-capcom",
+        "fighterId": "arachnoid",
+        "startsUnlocked": true,
+        "sourceWork": "Alien vs. Predator — Capcom (1994)",
+        "sourceUrls": [
+          "https://www.arcade-museum.com/Videogame/alien-vs-predator"
+        ],
+        "chapterIds": [
+          "xt235-arachnoid-capcom-1",
+          "xt235-arachnoid-capcom-2",
+          "xt235-arachnoid-capcom-3",
+          "xt235-arachnoid-capcom-4"
+        ]
+      },
+      {
+        "id": "synth-trooper-afe",
+        "fighterId": "synth-trooper",
+        "startsUnlocked": false,
+        "sourceWork": "Aliens: Fireteam Elite (2021)",
+        "sourceUrls": [
+          "https://store.steampowered.com/app/1549970/Aliens_Fireteam_Elite/"
+        ],
+        "chapterIds": [
+          "xt235-synth-trooper-afe-1",
+          "xt235-synth-trooper-afe-2",
+          "xt235-synth-trooper-afe-3",
+          "xt235-synth-trooper-afe-4"
+        ]
+      },
+      {
+        "id": "combat-synthetic-avp2",
+        "fighterId": "drive-v123-game-combat-synthetic-avp2",
+        "startsUnlocked": false,
+        "sourceWork": "Aliens versus Predator 2 (2001)",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Aliens_versus_Predator_2"
+        ],
+        "chapterIds": [
+          "xt235-combat-synthetic-avp2-1",
+          "xt235-combat-synthetic-avp2-2",
+          "xt235-combat-synthetic-avp2-3",
+          "xt235-combat-synthetic-avp2-4"
+        ]
+      },
+      {
+        "id": "engineer-prometheus-biosuit",
+        "fighterId": "drive-v123-creature-prometheus-engineer-biosuit",
+        "startsUnlocked": false,
+        "sourceWork": "Prometheus (2012)",
+        "sourceUrls": [
+          "https://www.20thcenturystudios.com/movies/prometheus"
+        ],
+        "chapterIds": [
+          "xt235-engineer-prometheus-biosuit-1",
+          "xt235-engineer-prometheus-biosuit-2",
+          "xt235-engineer-prometheus-biosuit-3",
+          "xt235-engineer-prometheus-biosuit-4"
+        ]
+      }
+    ],
+    "workshopIds": [
+      "tag-return",
+      "heavy-assist",
+      "clash-timing",
+      "projectile-assist",
+      "parry-punish",
+      "anti-air-intercept",
+      "grab-escape"
+    ],
+    "newWorkshopIds": [
+      "parry-punish",
+      "anti-air-intercept",
+      "grab-escape"
+    ],
+    "cooperativeProtocolIds": [
+      "xth180-incoming-1",
+      "xth180-incoming-2",
+      "xth180-incoming-3",
+      "xth180-incoming-4",
+      "xth180-incoming-5",
+      "xth180-quarantine-1",
+      "xth180-quarantine-2",
+      "xth180-quarantine-3",
+      "xth180-quarantine-4",
+      "xth180-quarantine-5",
+      "xth180-extraction-1",
+      "xth180-extraction-2",
+      "xth180-extraction-3",
+      "xth180-extraction-4",
+      "xth180-extraction-5",
+      "xth180-pursuit-1",
+      "xth180-pursuit-2",
+      "xth180-pursuit-3",
+      "xth180-pursuit-4",
+      "xth180-pursuit-5",
+      "xth180-blackout-1",
+      "xth180-blackout-2",
+      "xth180-blackout-3",
+      "xth180-blackout-4",
+      "xth180-blackout-5",
+      "xth180-acid-1",
+      "xth180-acid-2",
+      "xth180-acid-3",
+      "xth180-acid-4",
+      "xth180-acid-5",
+      "xth180-sudden-death-1",
+      "xth180-sudden-death-2",
+      "xth180-sudden-death-3",
+      "xth180-sudden-death-4",
+      "xth180-sudden-death-5",
+      "xth180-royal-1",
+      "xth180-royal-2",
+      "xth180-royal-3",
+      "xth180-royal-4",
+      "xth180-royal-5",
+      "xth186-incoming-1",
+      "xth186-incoming-2",
+      "xth186-incoming-3",
+      "xth186-incoming-4",
+      "xth186-incoming-5",
+      "xth186-quarantine-1",
+      "xth186-quarantine-2",
+      "xth186-quarantine-3",
+      "xth186-quarantine-4",
+      "xth186-quarantine-5",
+      "xth186-extraction-1",
+      "xth186-extraction-2",
+      "xth186-extraction-3",
+      "xth186-extraction-4",
+      "xth186-extraction-5",
+      "xth186-pursuit-1",
+      "xth186-pursuit-2",
+      "xth186-pursuit-3",
+      "xth186-pursuit-4",
+      "xth186-pursuit-5",
+      "xth186-blackout-1",
+      "xth186-blackout-2",
+      "xth186-blackout-3",
+      "xth186-blackout-4",
+      "xth186-blackout-5",
+      "xth186-acid-1",
+      "xth186-acid-2",
+      "xth186-acid-3",
+      "xth186-acid-4",
+      "xth186-acid-5",
+      "xth186-sudden-death-1",
+      "xth186-sudden-death-2",
+      "xth186-sudden-death-3",
+      "xth186-sudden-death-4",
+      "xth186-sudden-death-5",
+      "xth186-royal-1",
+      "xth186-royal-2",
+      "xth186-royal-3",
+      "xth186-royal-4",
+      "xth186-royal-5"
+    ],
+    "cooperativeBossProtocolIds": [
+      "xth186-incoming-1",
+      "xth186-incoming-2",
+      "xth186-incoming-3",
+      "xth186-incoming-4",
+      "xth186-incoming-5",
+      "xth186-quarantine-1",
+      "xth186-quarantine-2",
+      "xth186-quarantine-3",
+      "xth186-quarantine-4",
+      "xth186-quarantine-5",
+      "xth186-extraction-1",
+      "xth186-extraction-2",
+      "xth186-extraction-3",
+      "xth186-extraction-4",
+      "xth186-extraction-5",
+      "xth186-pursuit-1",
+      "xth186-pursuit-2",
+      "xth186-pursuit-3",
+      "xth186-pursuit-4",
+      "xth186-pursuit-5",
+      "xth186-blackout-1",
+      "xth186-blackout-2",
+      "xth186-blackout-3",
+      "xth186-blackout-4",
+      "xth186-blackout-5",
+      "xth186-acid-1",
+      "xth186-acid-2",
+      "xth186-acid-3",
+      "xth186-acid-4",
+      "xth186-acid-5",
+      "xth186-sudden-death-1",
+      "xth186-sudden-death-2",
+      "xth186-sudden-death-3",
+      "xth186-sudden-death-4",
+      "xth186-sudden-death-5",
+      "xth186-royal-1",
+      "xth186-royal-2",
+      "xth186-royal-3",
+      "xth186-royal-4",
+      "xth186-royal-5"
+    ],
+    "bossHp": {
+      "minimum": 140,
+      "maximum": 310
+    },
+    "maxProtocolSeconds": 600,
+    "investigations": [
+      {
+        "id": "xinv235-acid-spectrum",
+        "fighterId": "spitter",
+        "profileId": "castes-game_acm_spitter",
+        "clueIds": [
+          "xic235-acid-range",
+          "xic235-acid-response"
+        ],
+        "conditions": [
+          {
+            "kind": "practice",
+            "id": "distance"
+          },
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "practice",
+                "id": "guard"
+              },
+              {
+                "kind": "practice",
+                "id": "anti-air"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xinv235-composite-signal",
+        "fighterId": "xenoborg",
+        "profileId": "castes-game_xenoborg_avp1999",
+        "clueIds": [
+          "xic235-composite-support",
+          "xic235-composite-pressure"
+        ],
+        "conditions": [
+          {
+            "kind": "advanced",
+            "id": "heavy-assist"
+          },
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "horde",
+                "id": "xth180-incoming-1"
+              },
+              {
+                "kind": "challenge",
+                "id": "one-hp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xinv235-line-of-fire",
+        "fighterId": "synth-sniper",
+        "profileId": "pose-v94-afe-synth-sniper",
+        "clueIds": [
+          "xic235-line-protection",
+          "xic235-line-clearance"
+        ],
+        "conditions": [
+          {
+            "kind": "practice",
+            "id": "guard"
+          },
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "operation",
+                "id": "xto188-escort-1"
+              },
+              {
+                "kind": "campaign-prefix",
+                "count": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xinv235-low-trajectory",
+        "fighterId": "panther",
+        "profileId": "pose-v94-kenner-panther",
+        "clueIds": [
+          "xic235-low-motion",
+          "xic235-low-pursuit"
+        ],
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "practice",
+                "id": "evasion"
+              },
+              {
+                "kind": "practice",
+                "id": "anti-air"
+              }
+            ]
+          },
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "challenge",
+                "id": "runner-mirror"
+              },
+              {
+                "kind": "route",
+                "id": "runner-alien3"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "padActionCount": 17,
+    "pad": {
+      "schema": 235,
+      "storageKey": "atf-xeno-trials-pad-bindings-v235",
+      "maximumCharacters": 8192,
+      "minimumDeadzone": 0.15,
+      "maximumDeadzone": 0.6,
+      "maximumPort": 3,
+      "pauseButton": 9
+    },
+    "routesSaveField": "modesV119.characterRoutesClearedV235",
+    "oldRouteModulesUnchanged": [
+      231,
+      232,
+      233,
+      234
+    ],
+    "starterOwnershipRetained": [
+      "arachnoid"
+    ],
+    "permanentNewRouteFinales": [
+      "synth-trooper",
+      "drive-v123-game-combat-synthetic-avp2",
+      "drive-v123-creature-prometheus-engineer-biosuit"
+    ],
+    "genuineV231CheckpointsRetained": 4,
+    "newRouteNativeCpuWins": 16,
+    "newRouteNativeCheckpoints": 16,
+    "additionalPurpleNativeCpuWins": 4,
+    "advancedSaveField": "advancedTrainingClearedV234",
+    "cooperativeConfigField": "coopV234",
+    "investigationsSaveField": "investigationsV235",
+    "keyboardStorageKey": "atf-xeno-trials-bindings-v234",
+    "archiveStorageKey": "atf:xeno-trials:archive-map:v234",
+    "newPngFiles": 0,
+    "canonExact": false,
+    "priorityP3Source": "local-user-requested-scheduling-not-a-Bible-priority"
+  },
+  "historicalV235": {
+    "scope": "Historical source observations only; no currentV236 verification or closure. Published baseline receipt is indexed separately in backlog-v236.json.",
+    "targetedVerification": [
+      {
+        "id": "XT235-ROUTES-NODE",
+        "command": "node --test scripts/verify-xeno-trials-character-routes-v235.mjs",
+        "tests": 16,
+        "passed": 16,
+        "failed": 0,
+        "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+        "conditions": "Sixteen native CPU wins/checkpoints; four additional Purple CPU wins, exact edition/palette/loan/finale/purchase/idempotence; four genuine V231 fixtures plus90native steps unchanged. Neutral direct rivals are declared economy/loss fixtures.",
+        "limitation": "No new chapter illustration; final browser routes and built artifacts are separate.",
+        "executionVersion": "V235 working tree; final source hashes and distributions remain separate",
+        "combinedSuite": {
+          "tests": 65,
+          "passed": 65,
+          "failed": 0,
+          "includesNewTests": true
+        }
+      },
+      {
+        "id": "XT235-PADS-NODE",
+        "command": "node --test scripts/verify-xeno-trials-pad-bindings-v235.mjs",
+        "tests": 13,
+        "passed": 13,
+        "failed": 0,
+        "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+        "conditions": "17actions each, distinct ports0-3, bounded deadzone, Start reserved, duplicate/conflict rejection, context-exclusive interaction/tag, two native contacts and relay with release/reconnect. Standard pads and host scheduling are declared doubles.",
+        "limitation": "No physical-controller certification; source UI integration and final artifact validation are separate.",
+        "executionVersion": "V235 working tree; final source hashes and distributions remain separate",
+        "combinedSuite": {
+          "tests": 56,
+          "passed": 56,
+          "failed": 0,
+          "includesNewTests": true
+        }
+      },
+      {
+        "id": "XT235-DEFENSE-NODE",
+        "command": "node --test scripts/verify-xeno-trials-advanced-training-v235.mjs",
+        "tests": 13,
+        "passed": 13,
+        "failed": 0,
+        "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+        "conditions": "Three native teacher-mirror lessons: heavy parry/light punish within42ticks, two distinct jumps/anti-air contacts, real grounded grab/guard escape/recovery. No position, HP, stamina, meter, objective, event or outcome injection for successful flows.",
+        "limitation": "Owned capable mirrors only; does not certify all202models or final Chromium product flows.",
+        "executionVersion": "V235 working tree; final source hashes and distributions remain separate",
+        "combinedSuite": {
+          "tests": 25,
+          "passed": 25,
+          "failed": 0,
+          "includesNewTests": true
+        }
+      },
+      {
+        "id": "XT235-COOP-BOSSES-NODE",
+        "command": "node --test scripts/verify-xeno-trials-coop-bosses-v235.mjs",
+        "tests": 54,
+        "passed": 54,
+        "failed": 0,
+        "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+        "conditions": "Forty V186 contracts arrive through declared troop-retirement fixtures; four complete CPU protocols use legal human controls without HP/position/wave/CPU/resource injection. Telegraph/proximity/grace cases declare spatial fixtures separately.",
+        "limitation": "Forty boss finales are not all completed in browser. Existing V186 states/attacks are not new transformations or AI.",
+        "executionVersion": "V235 working tree; final source hashes and distributions remain separate",
+        "combinedSuite": {
+          "tests": 121,
+          "passed": 121,
+          "failed": 0,
+          "includesNewTests": true
+        }
+      },
+      {
+        "id": "XT235-INVESTIGATIONS-NODE",
+        "command": "node --test scripts/verify-xeno-trials-investigations-v235.mjs",
+        "tests": 14,
+        "passed": 14,
+        "failed": 0,
+        "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+        "conditions": "Two drills are genuinely completed; eight OR alternatives use declared historical-save fixtures. Ordered native proofs, owned IDs, prior purchase/claim, malformed saves, idempotence, pending guard and failed writes are exercised.",
+        "limitation": "Only Spitter acquisition is exercised in the source browser journey; no global secret roster or subscription access.",
+        "executionVersion": "V235 working tree; final source hashes and distributions remain separate",
+        "combinedSuite": {
+          "tests": 47,
+          "passed": 47,
+          "failed": 0,
+          "includesNewTests": true
+        }
+      },
+      {
+        "id": "XT235-RUNTIME-NODE",
+        "command": "node --test scripts/verify-xeno-trials-runtime-v235.mjs",
+        "tests": 10,
+        "passed": 10,
+        "failed": 0,
+        "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+        "conditions": "Actual runtime consumes two explicit standard-pad ports, native contacts/relay, disconnect/rearm/reset, completes three defense lessons and pauses teaching. Boss config reaches its native600second clock/view/archive. DOM/RAF/Canvas/images/pads are declared host doubles.",
+        "limitation": "The600second clock case is not a claimed ten-minute victory. Final browser/built artifacts and physical hardware are separate.",
+        "executionVersion": "V235 working tree; final source hashes and distributions remain separate",
+        "combinedSuite": {
+          "tests": 42,
+          "passed": 42,
+          "failed": 0,
+          "includesNewTests": true
+        }
+      },
+      {
+        "id": "XT235-UI-NODE",
+        "command": "node --test scripts/verify-xeno-trials-ui-v235.mjs",
+        "tests": 11,
+        "passed": 11,
+        "failed": 0,
+        "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+        "conditions": "Root-reported interface transactions/authority, valid/failed pad preference writes/reset, investigation collection/conclusion/pending/owner guards and new views.",
+        "limitation": "Node host integration, distinct from final source Chromium and shipped artifacts.",
+        "executionVersion": "V235 working tree; final source hashes and distributions remain separate"
+      },
+      {
+        "id": "XT235-REPLAY-COOP-NODE",
+        "command": "node --test scripts/verify-xeno-trials-replay-coop-v235.mjs",
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "evidenceStatus": "reported-targeted-passed-before-final-freeze",
+        "conditions": "All80owned configs and native clocks normalize and resimulate. A complete boss finale preserves two streams, native telegraphs/result and pause/releases; ownership of existing Queen is the only acquisition fixture in that full-bout case. Progression/checkpoint boundaries reject free replay outcomes.",
+        "limitation": "Final replay source identity is pinned only after sources stabilize; network/rollback remain absent.",
+        "executionVersion": "V235 working tree; final source hashes and distributions remain separate"
+      }
+    ],
+    "sourceBrowserObservations": [
+      {
+        "reportPath": "/workspace/tantalus-inventory/reprise-v235/browser/investigations-source-campaign/report.json",
+        "sha256": "7709ce7c42ccb8f4a0f657200caf9838b9d7d3386a9e3ab97e956ea74d031986",
+        "host": "campaign",
+        "status": "passed-for-the-observed-source-bytes",
+        "checks": 49,
+        "screenshots": 12,
+        "errors": 0,
+        "receivedSourceHashesAreInReport": true,
+        "finalArtifactClaim": false,
+        "limitation": "Source observation before subsequent runtime/defense/pad fixes; Spitter and its now-owned projectile partner only."
+      },
+      {
+        "reportPath": "/workspace/tantalus-inventory/reprise-v235/browser/investigations-source-standalone/report.json",
+        "sha256": "5492ae3c43e233c2000dbaef3fa247fac0c4b8aabfc32a34a53a807eb384e0f7",
+        "host": "standalone",
+        "status": "passed-for-the-observed-source-bytes",
+        "checks": 49,
+        "screenshots": 12,
+        "errors": 0,
+        "receivedSourceHashesAreInReport": true,
+        "finalArtifactClaim": false,
+        "limitation": "Source observation before subsequent runtime/defense/pad fixes; Spitter and its now-owned projectile partner only."
+      },
+      {
+        "reportPath": "/workspace/tantalus-inventory/reprise-v235/browser/defense-source-campaign/report.json",
+        "sha256": "c16c161971cd7f11092c778a3995777a73c3c86b1f30186bd8720a0f941adb50",
+        "host": "campaign",
+        "status": "passed-for-the-observed-source-bytes",
+        "checks": 40,
+        "screenshots": 16,
+        "errors": 0,
+        "receivedSourceHashesAreInReport": true,
+        "finalArtifactClaim": false,
+        "limitation": "Final source defense journey after teaching-partner rearm and completion-layout fixes; frozen final artifact acceptance remains separate."
+      },
+      {
+        "reportPath": "/workspace/tantalus-inventory/reprise-v235/browser/defense-source-standalone/report.json",
+        "sha256": "58812a60501aad28b8db9b0b21955a3edd5e833ef34173282ba667ff93af1c97",
+        "host": "standalone",
+        "status": "passed-for-the-observed-source-bytes",
+        "checks": 40,
+        "screenshots": 16,
+        "errors": 0,
+        "receivedSourceHashesAreInReport": true,
+        "finalArtifactClaim": false,
+        "limitation": "Final source defense journey after teaching-partner rearm and completion-layout fixes; frozen final artifact acceptance remains separate."
+      },
+      {
+        "reportPath": "/workspace/tantalus-inventory/reprise-v235/browser/pads-coop-source-campaign-fixed/report.json",
+        "sha256": "395f850de1a429b49292c44c4046fa9781788d2c3178065315944da876674fef",
+        "host": "campaign",
+        "status": "passed-for-the-observed-source-bytes",
+        "checks": 54,
+        "screenshots": 9,
+        "errors": 0,
+        "receivedSourceHashesAreInReport": true,
+        "finalArtifactClaim": false,
+        "limitation": "Source pad/co-op journey with standard-pad API doubles; received CSS predates the later advanced-HUD-only adjustment, with source hashes retained."
+      },
+      {
+        "reportPath": "/workspace/tantalus-inventory/reprise-v235/browser/pads-coop-source-standalone-fixed/report.json",
+        "sha256": "3c55039d9402ae990d84a9ac60ede03b9ab2b614b507464865e516ea6930e7ba",
+        "host": "standalone",
+        "status": "passed-for-the-observed-source-bytes",
+        "checks": 54,
+        "screenshots": 9,
+        "errors": 0,
+        "receivedSourceHashesAreInReport": true,
+        "finalArtifactClaim": false,
+        "limitation": "Source pad/co-op journey with standard-pad API doubles; received CSS predates the later advanced-HUD-only adjustment, with source hashes retained."
+      }
+    ],
+    "verificationState": {
+      "finalFreeze": false,
+      "fullNodeSuiteFinalClaim": false,
+      "finalBrowserAcceptanceClaim": false,
+      "finalDistributionClaim": false,
+      "targetedResultsAreNotAdditive": true,
+      "historicalCoverageRetainedIn": "docs/forge/xeno-trials/combat-guide-coverage-v234.json",
+      "fixtures": "Spatial/spawn-grace/troop-retirement and historical-save cases are declared by their suites; successful routes/defense/replay flows use ordinary native controls, with stated owned roster fixture for Queen. Runtime adapters use host/pad/image doubles, not certified physical hardware.",
+      "nextChecks": [
+        "final source hashes and replay identity",
+        "full Node regression and history checks on frozen sources",
+        "source/build and built-artifact checks for both editions",
+        "final browser paths and cold offline restarts at the nominated build commit"
+      ]
+    }
+  },
+  "v236": {
+    "routeCount": 18,
+    "chapterCount": 72,
+    "newRoutes": [
+      {
+        "id": "spitter-acm",
+        "fighterId": "spitter",
+        "chapters": [
+          "xt236-spitter-acm-1",
+          "xt236-spitter-acm-2",
+          "xt236-spitter-acm-3",
+          "xt236-spitter-acm-4"
+        ]
+      },
+      {
+        "id": "xenoborg-avp1999",
+        "fighterId": "xenoborg",
+        "chapters": [
+          "xt236-xenoborg-avp1999-1",
+          "xt236-xenoborg-avp1999-2",
+          "xt236-xenoborg-avp1999-3",
+          "xt236-xenoborg-avp1999-4"
+        ]
+      },
+      {
+        "id": "synth-sniper-afe",
+        "fighterId": "synth-sniper",
+        "chapters": [
+          "xt236-synth-sniper-afe-1",
+          "xt236-synth-sniper-afe-2",
+          "xt236-synth-sniper-afe-3",
+          "xt236-synth-sniper-afe-4"
+        ]
+      },
+      {
+        "id": "panther-kenner",
+        "fighterId": "panther",
+        "chapters": [
+          "xt236-panther-kenner-1",
+          "xt236-panther-kenner-2",
+          "xt236-panther-kenner-3",
+          "xt236-panther-kenner-4"
+        ]
+      }
+    ],
+    "investigations": [
+      {
+        "id": "xinv236-broken-cadence",
+        "fighterId": "mire-v209-deacon",
+        "sourceProfile": "castes-film_deacon_2012",
+        "sourceWork": "Prometheus · Deacon, adaptation du registre",
+        "clueIds": [
+          "xic236-cadence-opening",
+          "xic236-cadence-control"
+        ],
+        "conditions": [
+          {
+            "kind": "advanced",
+            "id": "parry-punish"
+          },
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "campaign-prefix",
+                "count": 3
+              },
+              {
+                "kind": "horde",
+                "id": "xth180-quarantine-1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xinv236-mobile-trace",
+        "fighterId": "mire-v209-neomorph",
+        "sourceProfile": "castes-film_neomorph_2017",
+        "sourceWork": "Alien: Covenant · Neomorph adulte, adaptation du registre",
+        "clueIds": [
+          "xic236-mobile-interception",
+          "xic236-mobile-pursuit"
+        ],
+        "conditions": [
+          {
+            "kind": "advanced",
+            "id": "anti-air-intercept"
+          },
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "horde",
+                "id": "xth180-pursuit-1"
+              },
+              {
+                "kind": "route",
+                "id": "runner-alien3"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xinv236-crest-index",
+        "fighterId": "mire-v210-praetorian-afe",
+        "sourceProfile": "design-v210-praetorian-afe",
+        "sourceWork": "Registre MIRE · Praetorian · AFE, édition distincte",
+        "clueIds": [
+          "xic236-crest-release",
+          "xic236-crest-edition"
+        ],
+        "conditions": [
+          {
+            "kind": "advanced",
+            "id": "grab-escape"
+          },
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "horde",
+                "id": "xth186-quarantine-1"
+              },
+              {
+                "kind": "route",
+                "id": "synth-trooper-afe"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "xinv236-relay-echo",
+        "fighterId": "mire-v210-siren",
+        "sourceProfile": "design-v210-siren",
+        "sourceWork": "Registre MIRE · Siren, index AFE2",
+        "clueIds": [
+          "xic236-relay-defence",
+          "xic236-relay-continuity"
+        ],
+        "conditions": [
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "advanced",
+                "id": "parry-punish"
+              },
+              {
+                "kind": "advanced",
+                "id": "grab-escape"
+              }
+            ]
+          },
+          {
+            "kind": "any",
+            "conditions": [
+              {
+                "kind": "operation",
+                "id": "xto188-relay-1"
+              },
+              {
+                "kind": "campaign-prefix",
+                "count": 6
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "investigationsTotal": 8,
+    "cluesTotal": 16,
+    "routesSaveField": "modesV119.characterRoutesClearedV236",
+    "investigationsSaveField": "investigationsV236",
+    "preservedInvestigationSaveField": "investigationsV235",
+    "cooperativeConfigField": "coopV234",
+    "cooperativeCheckpointStorageKey": "atf:xeno-trials:coop-checkpoints:v236",
+    "checkpointOwners": 4,
+    "checkpointPerOwner": 1,
+    "checkpointReplayBytes": 786432,
+    "checkpointMaximumSeconds": 1200,
+    "checkpointMaximumOperations": 160000,
+    "checkpointNativeReconstruction": true,
+    "checkpointRawSnapshotHydration": false,
+    "checkpointSynchronousCostMeasured": false,
+    "sourceIncompatibleArchivesPreserved": true,
+    "sandboxRates": [
+      0.25,
+      0.5,
+      1
+    ],
+    "sandboxStepHz": 120,
+    "duoConfigField": "exhibitionV232.duoV236",
+    "duoLocalTagOnly": true,
+    "duoCommand": [
+      "super",
+      "assist"
+    ],
+    "duoActiveMeterCost": 100,
+    "duoReserveMeterCost": "native-heavy-or-projectile-support-profile",
+    "duoCooldownTicks": 960,
+    "newPngFiles": 0,
+    "newRosterModels": 0,
+    "newArenas": 0,
+    "canonExact": false,
+    "priorityP3Source": "local-user-requested-scheduling-not-a-Bible-priority",
+    "status": "implementation-enCours-with-final-verification-separate",
+    "replaySourceHash": "0bea0f41e1ef489274dfdcde7971f523f30f16db86e1dcbc3f858610fa77a427",
+    "nativeModuleCount": 130
+  },
+  "historicalV236": {
+    "scope": "V236 source observations only. Its completed published receipt is separately indexed in backlog-v237.json; no claim transfers to V237.",
+    "targetedVerification": [
+      {
+        "id": "XT236-DOC-AUDIT",
+        "kind": "documentary",
+        "status": "passed",
+        "reportedBy": "release_v236",
+        "execution": "python3 /workspace/tantalus-inventory/reprise-v236/docs/check-docs-v236.py",
+        "scope": "Six unchanged source objects; three external source SHA256 values;66requirementIDs,68sectionIDs,640review-unitIDs;8616row locators; runtime evidence paths;12relative Markdown links;18routes/72chapters and8dossiers/16clues.",
+        "checks": 9628,
+        "markdownLinks": 12,
+        "gameplayTestsRun": false,
+        "receiptFreezeExecuted": false,
+        "currentHead": "9370c0f68fb35c31f6d98d7d840e530e3f04e5dd",
+        "workingTree": "V236 documentation before final source freeze",
+        "limitation": "Document/path/catalogue consistency only. Does not approve native gameplay, artwork, current browser builds or global Bible completion.",
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v236/docs/documentary-check.json"
+      },
+      {
+        "id": "XT236-RELEASE-SCAFFOLD",
+        "kind": "tooling-static-check",
+        "status": "passed",
+        "reportedBy": "release_v236",
+        "scope": "Sept contrôles de syntaxe/JSON, treize chemins exacts vérifiés en source, build et répertoire, quatre noms voisins refusés et déclarations V235 comparées à Git.",
+        "syntaxOrJsonChecks": 7,
+        "exactPathChecks": 39,
+        "rejectedSiblingPaths": 4,
+        "historicalDeclarationsUnchanged": true,
+        "receiptTablesFrozen": false,
+        "gameplayTestsRun": false,
+        "versionTested": "V236 working tree before final implementation, docs and source freeze",
+        "limitation": "Ces contrôles ciblés ne sont ni une réussite de la chaîne gelée ni une validation des distributions."
+      },
+      {
+        "id": "XT236-LAB-NODE",
+        "kind": "runtime-host-integration",
+        "status": "passed",
+        "reportedBy": "lab_v236",
+        "command": "node --test scripts/verify-xeno-trials-runtime-v236.mjs",
+        "tests": 11,
+        "passed": 11,
+        "failed": 0,
+        "combinedSuite": {
+          "tests": 36,
+          "passed": 36,
+          "failed": 0,
+          "includesNewTests": true,
+          "files": [
+            "scripts/verify-xeno-trials-runtime-v236.mjs",
+            "scripts/verify-xeno-trials-runtime-v235.mjs",
+            "scripts/verify-xeno-trials-practice-v207.mjs",
+            "scripts/verify-xeno-trials-practice-v208.mjs",
+            "scripts/verify-xeno-trials-practice-v209.mjs"
+          ]
+        },
+        "conditions": "Auteur : vrais pas du moteur dans un hôte DOM/RAF/Canvas/images doublé ; vitesses et pas en pause limités au banc libre.",
+        "versionTested": "V236 source working tree reported by module author before root checkpoint/duo runtime integration",
+        "limitation": "La réussite précède les raccordements ultérieurs du runtime ; pas de transfert au gel final, à Chromium ou aux périphériques physiques."
+      },
+      {
+        "id": "XT236-NATIVE-INTEGRATION",
+        "kind": "native-and-ui-transaction-suite",
+        "status": "passed",
+        "command": "npm run test:trials:v236",
+        "files": {
+          "scripts/verify-xeno-trials-character-routes-v236.mjs": 16,
+          "scripts/verify-xeno-trials-investigations-v236.mjs": 18,
+          "scripts/verify-xeno-trials-runtime-v236.mjs": 15,
+          "scripts/verify-xeno-trials-coop-checkpoint-v236.mjs": 12,
+          "scripts/verify-xeno-trials-replay-v236.mjs": 6,
+          "scripts/verify-xeno-trials-duo-v236.mjs": 24,
+          "scripts/verify-xeno-trials-ui-v236.mjs": 11
+        },
+        "tests": 102,
+        "passed": 102,
+        "failed": 0,
+        "replaySourceHash": "0bea0f41e1ef489274dfdcde7971f523f30f16db86e1dcbc3f858610fa77a427",
+        "nativeModuleCount": 130,
+        "nativeSourceSha256": {
+          "src/xeno-trials-engine-v96.js": "31ba5602f5ce28bc2e418836049c13ed59d5ec62d3dfd2a1ed1d9da663beee2d",
+          "src/xeno-trials-duo-v236.js": "97fa82dacc54d614b8e0ee3f7ad0c3d5da2ad656ffc4cb4351a4da39c66a088d",
+          "src/xeno-trials-runtime-v96.js": "a02e566f56d14ee35bdbd6613a36b0550ea92943bb32ae8fbdb255095010943c",
+          "src/xeno-trials-replay-v232.js": "9c88eae2f1ebb450679aab1ab827a70eaf852b56be4946d20a7ee8e433f621d3",
+          "src/xeno-trials-ui-v96.js": "bb04132cea19e594a22b7bc53fc428cee1a9c1dc93048de9f3017f07621ce2a2"
+        },
+        "fixtures": "DOM/RAF/Canvas/image and storage doubles; ownership fixtures for Queen/Queen; historical proof-save fixtures for acquisition alternatives; deliberately corrupt records for refusal checks. Native route wins, checkpoint continuations, defensive workshops and earned-gauge duo runs do not inject HP, positions, meter, CPU or results.",
+        "limits": "Targeted native verification before documentary freeze; separate from full regressions, hardware, final browser, built artifacts and global Bible completion. UI explanatory cost text subsequently clarified without changing config/transactions."
+      }
+    ],
+    "sourceBrowserObservations": [],
+    "verificationState": {
+      "finalFreeze": false,
+      "fullNodeSuiteFinalClaim": false,
+      "finalBrowserAcceptanceClaim": false,
+      "finalDistributionClaim": false,
+      "targetedResultsAreNotAdditive": true,
+      "historicalCoverageRetainedIn": "docs/forge/xeno-trials/combat-guide-coverage-v235.json",
+      "synchronousResumeCostMeasured": false,
+      "fixtures": "DOM/RAF/Canvas/image and storage doubles; ownership fixtures for Queen/Queen; historical proof-save fixtures for acquisition alternatives; deliberately corrupt records for refusal checks. Native route wins, checkpoint continuations, defensive workshops and earned-gauge duo runs do not inject HP, positions, meter, CPU or results.",
+      "nextChecks": [
+        "final native source hash and immutable audit receipts",
+        "full gameplay/history regression on frozen sources",
+        "both distributions and exact artifact byte checks",
+        "final browser paths on each named build commit",
+        "actual cold offline restarts and public delivery"
+      ]
+    }
+  },
+  "targetedVerification": [
+    {
+      "id": "XT239-DOCUMENTARY",
+      "kind": "source-documentation-audit",
+      "status": "passed",
+      "reportedBy": "/root/release_v239",
+      "scopeAllRequirements": true,
+      "execution": "python /workspace/tantalus-inventory/reprise-v239/audit/check-docs-v239.py",
+      "checks": 12379,
+      "markdownLinks": 11,
+      "externalSourceHashes": 3,
+      "sourceObjectsUnchanged": 6,
+      "scope": "Source structures, immutable source objects, mappings, runtime paths and route/roster identity only; no gameplay/browser/build/freeze acceptance.",
+      "gameplayTestsRun": false,
+      "receiptFreezeExecuted": false,
+      "sourceProofPath": "/workspace/tantalus-inventory/reprise-v239/audit/documentary-check.json"
+    },
+    {
+      "id": "XT239-C1-NATIVE-SCOPED-SUITES",
+      "kind": "grouped-native-source-tests",
+      "status": "passed-source-only",
+      "reportedBy": "/root",
+      "requirementIds": [
+        "XT-P0-INPUT",
+        "XT-P0-UI",
+        "XT-P1-STAGE-LINKS",
+        "XT-P1-FINISHERS",
+        "XT-P2-ASSISTS"
+      ],
+      "newCases": 146,
+      "suiteCases": {
+        "inputBuffer": 64,
+        "runtime": 20,
+        "stageLinks": 27,
+        "assistCounterplay": 16,
+        "transitArt": 8,
+        "ui": 11
+      },
+      "singleGroupedExecution": true,
+      "historicalCasesNotAdded": true,
+      "sourceHash": "4b694b2d7c7ec2b52cef09f8b54e0fa10d1f1d2e03bdf9fe06f8ee3660ad2da5",
+      "nativeCoreModules": 134,
+      "scope": "One grouped run of six source suites passes146newcases on stable C1code. Earlier focused/historical subgroups are not added. C0 acceptance is not transferred. Full committed C1 native/history runs, packages, browser and publication remain separate.",
+      "fixtures": [
+        "DOM/RAF/Canvas/images/clock host doubles",
+        "Initial signed assist positions and gauges; one reserve low-HP fixture",
+        "Detached malformed geometry/proof rejection fixtures",
+        "Detached finisher projections are distinct from the two true-spawn destination journeys",
+        "Declared one-HP exhibition configurations for two true-spawn destination-finisher journeys; no mid-match HP injection"
+      ],
+      "sourceProofPath": "/workspace/tantalus-inventory/reprise-v239/audit/c1-current-focused.log",
+      "inputAndRuntimeNewCases": 84,
+      "includedHistoricalCasesInInputLog": 31,
+      "finisherProofPath": "/workspace/tantalus-inventory/reprise-v239/assists/c1-public-focused.tap",
+      "finisherFocusedCases": 167,
+      "stageCasesIncludedInFinisherFocus": 27,
+      "otherHistoricalCasesIncludedInFinisherFocus": 140,
+      "canonicalNativeCoreUnchangedFromC0": true,
+      "coreEquivalenceProof": "/workspace/tantalus-inventory/reprise-v239/assists/c1-native-core-equivalence.json",
+      "finalBuildAcceptanceClaim": false,
+      "browserAcceptanceClaim": false,
+      "execution": "npm run test:trials:v239",
+      "checks": 146,
+      "sourceProofSha256": "3ec83d4e17b51b36a9f57492ba2a020f020d73f98b5a9177017df961f18fc6bf",
+      "includedHistoricalCasesInGroupedRun": 0,
+      "inputLegacyFocusedLog": "/workspace/tantalus-inventory/reprise-v239/input/c1-public-native-tests.log"
+    },
+    {
+      "id": "XT239-C2-NATIVE-EQUIVALENCE",
+      "kind": "source-byte-equivalence",
+      "status": "passed-source-equivalence-only",
+      "reportedBy": "/root/release_v239",
+      "requirementIds": [
+        "XT-P0-INPUT",
+        "XT-P0-UI",
+        "XT-P1-STAGE-LINKS",
+        "XT-P1-FINISHERS",
+        "XT-P2-ASSISTS"
+      ],
+      "nativeTestedCommit": "739db82a8c618137b7dd0c63c2ccd16ec21604c2",
+      "acceptedCandidate": "C2-subject-to-final-commit-byte-verification",
+      "nativeCasesAcceptedByEquivalence": 3534,
+      "nativeCasesExecutedAtC2": 0,
+      "newCasesIncludedIn3534": 146,
+      "sourceJavaScriptFiles": 724,
+      "nativeTestFiles": 221,
+      "sourceProofPath": "/workspace/tantalus-inventory/reprise-v239/audit/c2-native-equivalence.json",
+      "allowedChanges": [
+        "xeno-trials-v96.css",
+        "scripts/audit-xeno-trials-v239.mjs",
+        "docs/forge/xeno-trials/V239-GAMEPLAY.md",
+        "docs/forge/xeno-trials/V239-PRIORITIES.md",
+        "docs/forge/xeno-trials/backlog-v239.json",
+        "docs/forge/xeno-trials/combat-guide-coverage-v239.json"
+      ],
+      "CSSDependentSuiteFiles": [
+        "scripts/verify-xeno-trials-feedback-v149.mjs",
+        "scripts/verify-xeno-trials-franchise-stage-ui-v192.mjs"
+      ],
+      "CSSDependentChecksClaimedBeforeExecution": false,
+      "historyCasesTransferredFromC1": 0,
+      "browserAcceptanceClaim": false,
+      "builtArtifactAcceptanceClaim": false,
+      "scope": "Every src JS module and all221native-suite files equal the C1 run. CSS readers and responsive visual/interaction flow need fresh C2 evidence. Earlier/new subgroup totals are not added."
+    }
+  ],
+  "sourceBrowserObservations": [],
+  "verificationState": {
+    "finalFreeze": false,
+    "fullNodeSuiteFinalClaim": false,
+    "finalBrowserAcceptanceClaim": false,
+    "finalDistributionClaim": false,
+    "targetedResultsAreNotAdditive": true,
+    "historicalCoverageRetainedIn": "historicalV238",
+    "fixtures": "Native outcomes, source/built runs, host doubles and explicit faults must be reported separately.",
+    "nextChecks": [
+      "native targeted suites",
+      "source freeze",
+      "shared regressions",
+      "exact-commit two-build bytes",
+      "native browser",
+      "cold offline",
+      "authorized public push"
+    ],
+    "currentCandidate": "C2",
+    "C0ResultsTransferred": false,
+    "nativeAcceptanceKind": "exact-C1-source-and-test-byte-identity",
+    "nativeTestedCommit": "739db82a8c618137b7dd0c63c2ccd16ec21604c2",
+    "nativeCasesAcceptedByEquivalence": 3534,
+    "nativeCasesExecutedAtC2": 0,
+    "sourceJavaScriptFiles": 724,
+    "nativeTestFiles": 221,
+    "historyCasesTransferredFromC1": 0
+  },
+  "v237": {
+    "routeCount": 18,
+    "chapterCount": 72,
+    "modelsWithoutDedicatedRoute": 184,
+    "investigationsTotal": 8,
+    "cluesTotal": 16,
+    "selectableModels": 202,
+    "arenas": 131,
+    "newRoutes": 0,
+    "newChapters": 0,
+    "newInvestigations": 0,
+    "newClues": 0,
+    "newPngFiles": 0,
+    "newRosterModels": 0,
+    "newArenas": 0,
+    "nativeGeometryDiagnostics": "sandbox-only-read-only-and-contact-specific",
+    "replayTakeover": "verified-owned-free-1v1-duel-to-sandbox-only",
+    "pairRelations": "exact-directed-edition-pairs-MIRE-observations",
+    "aerialClash": "opt-in-native-compatible-contact-group",
+    "archiveWalk": "bounded-MIRE-traversal-of-existing12nodes14links",
+    "archiveEconomicRewards": false,
+    "canonExact": false,
+    "priorityP3Source": "local-user-requested-scheduling-not-a-Bible-priority",
+    "status": "implementation-enCours-with-final-verification-separate",
+    "relationPhaseBundles": 72,
+    "relationLanguageStrings": 144,
+    "airClashConfigField": "exhibitionV232.clashV233.airHeavyV237",
+    "airClashCompatibilityGroup": "native-airborne-heavy",
+    "archivePositionPersisted": false,
+    "archiveSelectedChannelStorageVersion": 234,
+    "relationIdentityPairs": 17,
+    "relationVariantSpecificEntries": 2,
+    "authoredRelationEntries": 18,
+    "expandedRelationConfigurations": 20,
+    "differentIdentityRelationEntries": 16,
+    "replaySourceHash": "f8bf12d3c6feab4f75611b8b10f5375d45230e05ece67e8cdf3e24459e07663a",
+    "nativeModules": 131,
+    "replayArchiveProtection": "blocked bytes preserved; explicit replay-key-only clear rechecks status; not a distributed tab lock",
+    "freeExhibitionRedundantResultToastHidden": true,
+    "paidSettlementReceiptsPreserved": true,
+    "tournamentAndUnsavedResultsExcludedFromToastSuppression": true,
+    "catalogueRelationPhases": [
+      "intro",
+      "victory",
+      "defeat",
+      "draw"
+    ],
+    "relationInterfaceIntroScope": "admitted-pair-introduction",
+    "relationInterfaceVerdictScope": "free-exhibition-only-excluding-tournament-and-unsaved-contexts",
+    "paidOrTournamentVerdictCaptionImplemented": false
+  },
+  "historicalV237": {
+    "scope": "Historical V237 only; its acceptance does not transfer to V238.",
+    "v237": {
+      "routeCount": 18,
+      "chapterCount": 72,
+      "modelsWithoutDedicatedRoute": 184,
+      "investigationsTotal": 8,
+      "cluesTotal": 16,
+      "selectableModels": 202,
+      "arenas": 131,
+      "newRoutes": 0,
+      "newChapters": 0,
+      "newInvestigations": 0,
+      "newClues": 0,
+      "newPngFiles": 0,
+      "newRosterModels": 0,
+      "newArenas": 0,
+      "nativeGeometryDiagnostics": "sandbox-only-read-only-and-contact-specific",
+      "replayTakeover": "verified-owned-free-1v1-duel-to-sandbox-only",
+      "pairRelations": "exact-directed-edition-pairs-MIRE-observations",
+      "aerialClash": "opt-in-native-compatible-contact-group",
+      "archiveWalk": "bounded-MIRE-traversal-of-existing12nodes14links",
+      "archiveEconomicRewards": false,
+      "canonExact": false,
+      "priorityP3Source": "local-user-requested-scheduling-not-a-Bible-priority",
+      "status": "implementation-enCours-with-final-verification-separate",
+      "relationPhaseBundles": 72,
+      "relationLanguageStrings": 144,
+      "airClashConfigField": "exhibitionV232.clashV233.airHeavyV237",
+      "airClashCompatibilityGroup": "native-airborne-heavy",
+      "archivePositionPersisted": false,
+      "archiveSelectedChannelStorageVersion": 234,
+      "relationIdentityPairs": 17,
+      "relationVariantSpecificEntries": 2,
+      "authoredRelationEntries": 18,
+      "expandedRelationConfigurations": 20,
+      "differentIdentityRelationEntries": 16,
+      "replaySourceHash": "f8bf12d3c6feab4f75611b8b10f5375d45230e05ece67e8cdf3e24459e07663a",
+      "nativeModules": 131,
+      "replayArchiveProtection": "blocked bytes preserved; explicit replay-key-only clear rechecks status; not a distributed tab lock",
+      "freeExhibitionRedundantResultToastHidden": true,
+      "paidSettlementReceiptsPreserved": true,
+      "tournamentAndUnsavedResultsExcludedFromToastSuppression": true,
+      "catalogueRelationPhases": [
+        "intro",
+        "victory",
+        "defeat",
+        "draw"
+      ],
+      "relationInterfaceIntroScope": "admitted-pair-introduction",
+      "relationInterfaceVerdictScope": "free-exhibition-only-excluding-tournament-and-unsaved-contexts",
+      "paidOrTournamentVerdictCaptionImplemented": false
+    },
+    "targetedVerification": [
+      {
+        "id": "XT237-DOC-AUDIT",
+        "kind": "documentary",
+        "status": "passed",
+        "reportedBy": "release_v237",
+        "execution": "python3 /workspace/tantalus-inventory/reprise-v237/docs/check-docs-v237.py",
+        "checks": 9645,
+        "markdownLinks": 12,
+        "externalSourceHashes": 3,
+        "sourceObjectsUnchanged": 6,
+        "scope": "Same six source objects,66requirements68sections640review units8616anchors; existing18routes72chapters8dossiers16clues; exact catalogue/interface phase distinction; source/browser observations remain tied to their observed bytes.",
+        "gameplayTestsRun": false,
+        "receiptFreezeExecuted": false,
+        "currentHead": "4558843915631b55a9524df93dc9e7dfba639c15",
+        "workingTree": "V237 final documentary scope before final immutable receipt refresh",
+        "limitation": "Document/catalogue consistency does not certify native gameplay, artwork, browser, artifacts or global Bible completion.",
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v237/docs/documentary-check.json"
+      },
+      {
+        "id": "XT237-RELEASE-SCAFFOLD",
+        "kind": "tooling-static-check",
+        "status": "passed",
+        "reportedBy": "release_v237",
+        "scope": "Six scripts syntax-checked, package JSON parsed;13exact paths accepted as sources and rejected as built files/directories;4unreviewed sibling paths rejected; immutable V236 declarations compared with the published Git blob.",
+        "syntaxOrJsonChecks": 7,
+        "exactPathChecks": 39,
+        "rejectedSiblingPaths": 4,
+        "historicalDeclarationsUnchanged": true,
+        "receiptTablesFrozen": false,
+        "gameplayTestsRun": false,
+        "versionTested": "V237 worktree before final modules, source pin and receipt freeze",
+        "limitation": "Static policy and syntax only; not full audit-chain, native gameplay, built distribution or browser acceptance."
+      },
+      {
+        "id": "XT237-NATIVE-INTEGRATION",
+        "kind": "native-runtime-ui-storage",
+        "status": "passed",
+        "command": "npm run test:trials:v237",
+        "tests": 120,
+        "passed": 120,
+        "failed": 0,
+        "files": {
+          "scripts/verify-xeno-trials-lab-diagnostics-v237.mjs": 15,
+          "scripts/verify-xeno-trials-replay-takeover-v237.mjs": 25,
+          "scripts/verify-xeno-trials-relations-v237.mjs": 18,
+          "scripts/verify-xeno-trials-clash-v237.mjs": 21,
+          "scripts/verify-xeno-trials-archive-walk-v237.mjs": 17,
+          "scripts/verify-xeno-trials-runtime-v237.mjs": 11,
+          "scripts/verify-xeno-trials-ui-v237.mjs": 13
+        },
+        "replaySourceHash": "f8bf12d3c6feab4f75611b8b10f5375d45230e05ece67e8cdf3e24459e07663a",
+        "nativeModules": 131,
+        "sourceSha256": {
+          "src/xeno-trials-engine-v96.js": "8ae70de61dd784d17447dec5e8bb75540f1187d7723c03c1e1c7f127939d114d",
+          "src/xeno-trials-clash-v233.js": "6b8f98ab9fde2f55033f1f9b88dbc3fbde2eb5e8e133cbf2a9c7dfded70a3810",
+          "src/xeno-trials-clash-v237.js": "f391c673a39dc6a5da20b775733d808804c94629246c3877788b800ff728ad80",
+          "src/xeno-trials-replay-v232.js": "7ff2d7548666504ea6991c35b54035ca78eb1a1e7c6c3fb5ab0060289969c59c",
+          "src/xeno-trials-runtime-v96.js": "3146449058fb52222fcba0ec6b6962226825f74b0eca3c070bffa7bf0d794988",
+          "src/xeno-trials-ui-v96.js": "f551bf42ca97221438f3fabfbc37689a265e94b24715c5cafdee320765bfdfae"
+        },
+        "fixtures": "Declared DOM/RAF/Canvas/image/storage/owner doubles. Queen/Spitter ownership fixtures support projectile tests; historical proof-save fixtures cover all56reciprocal archive passages. Corrupt/foreign archive strings and refused storage are deliberate refusal fixtures. Native successful fights, earned gauge, live source reconstruction, diagnostic contacts and Distance/Guard progression do not inject HP, positions, meter, CPU, contacts or verdicts.",
+        "limit": "Targeted after final native engine pin, before documentary freeze and separate full matrix/build/browser/cold-offline/publication.",
+        "versionTested": "Initial V237 native source pin and UI before the final free-exhibition verdict layout adjustment; the later UI-only delta has its own repeated targeted run."
+      },
+      {
+        "id": "XT237-FREE-VERDICT-READABILITY",
+        "kind": "ui-only-delta-and-existing-runtime-fixture",
+        "status": "passed-targeted-with-browser-acceptance-separate",
+        "reportedBy": "root-and-release_v237",
+        "scope": "Le catalogue peut résoudre quatre phases, mais l’interface V237 affiche les introductions admises et réserve ses nouvelles relations de victoire, défaite et égalité aux exhibitions libres hors tournoi et hors résultat ou sauvegarde en attente. Les parties payantes, tableaux de tournoi et erreurs gardent leur reçu prioritaire sans nouvelle légende de relation sous celui-ci. Le toast libre redondant est masqué et le retour est dégagé en paysage ; le marqueur est retiré à la fermeture du combat.",
+        "changedProductFiles": [
+          "src/xeno-trials-ui-v96.js",
+          "xeno-trials-v96.css"
+        ],
+        "testFixtureFile": "scripts/verify-xeno-trials-runtime-v232.mjs",
+        "fixtureExplanation": "The real UI constructor supplies a stable getOwnerIdV233 callback. The legacy runtime232 UI-launch fixture now declares that same host callback; no gameplay assertion or source-identity rule is weakened.",
+        "targetedRuns": [
+          {
+            "command": "npm run test:trials:v237",
+            "tests": 120,
+            "passed": 120,
+            "failed": 0,
+            "log": "/workspace/tantalus-inventory/reprise-v237/audit/final-targeted.log",
+            "logSha256": "a7afedfacf393b49202fe161144c433e5898f25015582371937c19599ccdc21c",
+            "counting": "Same120newcases already in XT237-NATIVE-INTEGRATION; repeated after the UI/CSS delta, not additional cases."
+          },
+          {
+            "command": "node --test scripts/verify-xeno-trials-runtime-v232.mjs",
+            "tests": 13,
+            "passed": 13,
+            "failed": 0,
+            "log": "/workspace/tantalus-inventory/reprise-v237/audit/runtime232-fixture-retry.log",
+            "logSha256": "c2d9fcefcdd07c17ab64db914bddd9e9fa48201be1ce5b686063c39749d5b45f",
+            "counting": "Existing legacy cases, not new V237 cases; part of the shared gameplay matrix."
+          }
+        ],
+        "sourceSha256": {
+          "src/xeno-trials-ui-v96.js": "6617ca9ae00ff4997f8ec8caf54ecf9c74cff90131c30a41eae4871522a4ea28",
+          "xeno-trials-v96.css": "d5469f0e665047f5406d3db95440e10ed62ee52d52d54307a1ffadfd985376a7",
+          "scripts/verify-xeno-trials-runtime-v232.mjs": "1812b2e5fe8dbf21efde40e60226551bc0e02a3c1f36c85d7f6fbbb302525aa5"
+        },
+        "nativeEngineChangedByThisDelta": false,
+        "nativeReplaySourceHashRepinned": false,
+        "finalFreezeAtObservation": false,
+        "finalBuiltBrowserClaim": false,
+        "limit": "The120-case targeted rerun and13-case legacy fixture rerun precede the last paid/tournament caption boundary. The77-check source readability observation follows the free-verdict layout fix but precedes that same last boundary. These prior observations retain their exact source hashes; final frozen regression and named-commit built QA remain separate.",
+        "lastUiBoundaryAfterTargetedRun": {
+          "sourceSha256": "f94960796fe626e1f849cbfb2b6e1b806e5d640c470dbbc4b2fe27c061f5cc64",
+          "scope": "Late boundary keeps introductory captions but suppresses new post-result captions for paid/tournament/unsaved contexts. The prior120-targeted run and77source checks are not transferred to this final UI byte identity.",
+          "finalFrozenRegressionAndBuiltAcceptancePending": true
+        }
+      }
+    ],
+    "sourceBrowserObservations": [
+      {
+        "id": "XT237-SOURCE-RELATIONS",
+        "kind": "native-source-browser",
+        "status": "passed-for-observed-source-bytes",
+        "checks": 142,
+        "reports": [
+          {
+            "path": "/workspace/tantalus-inventory/reprise-v237/browser/relations-source-campaign-fixed/report.json",
+            "sha256": "bdcf19ae2431c56ac3477dda8b9825818fb71cab353f97dc7438798e1d9b1172",
+            "checks": 71,
+            "files": {
+              "/xeno-trials-v96.css": [
+                "15931f93b5d3eeaddbc6b9be0cb7ddadf0a63360186402a7cb8c03f907a34204"
+              ],
+              "/xeno-trials-fullscreen-v119.css": [
+                "48abbc42072e94835b83abe9537a16cd5b00ee101050bf49d8fb8d7acf0a2191"
+              ],
+              "/src/xeno-trials-ui-v96.js": [
+                "c63bd985b19942ea25812a5d4bcc7d10dbad152b9bddd4c8d1e5db8e77fae4b6"
+              ],
+              "/src/xeno-trials-progress-v96.js": [
+                "a208f4230665bb4c8bf47d9067b37d145d0ad11120eb07810d357bc5dfa405d4"
+              ],
+              "/src/xeno-trials-exhibition-ui-v237.js": [
+                "0c8eb534b9c44c065ce7da97046377022317036be6a9406e85f6c332574dd5da"
+              ],
+              "/src/xeno-trials-relations-v237.js": [
+                "e2d19654cc6dd4c3c02d92755485754f84432347b222972a7a35b4596e8f9ef0"
+              ],
+              "/src/xeno-trials-relations-ui-v237.js": [
+                "cab5de76071f4fedb97d675332fd0e1bb9c7b1abd9e7f61726a7252169468577"
+              ],
+              "/src/xeno-trials-archive-walk-ui-v237.js": [
+                "3855bc3319471e4d48ad8060c663ddba4c5eb4836ec730eea349ce1cfb1457f3"
+              ],
+              "/src/xeno-trials-replay-v232.js": [
+                "59fef6b2cdf75cbac8f5f184e40453f22b1fdb2f9a09d508017c210c8226f0f3"
+              ],
+              "/src/xeno-trials-runtime-v96.js": [
+                "3146449058fb52222fcba0ec6b6962226825f74b0eca3c070bffa7bf0d794988"
+              ],
+              "/src/xeno-trials-archive-walk-v237.js": [
+                "309d78a8455fc8a6911fc24116dba6c2af27ecca03a484d36e9881d711a3f202"
+              ],
+              "/src/xeno-trials-engine-v96.js": [
+                "8ae70de61dd784d17447dec5e8bb75540f1187d7723c03c1e1c7f127939d114d"
+              ],
+              "/src/xeno-trials-replay-takeover-v237.js": [
+                "69e1e32d4d010b8f12b97e2b20e2470592041efc85ba7855c2d5b928f3764089"
+              ],
+              "/src/xeno-trials-lab-diagnostics-v237.js": [
+                "47feee223d01238daaa5bce76304112acd6a4f1a0ce2c339d7fe515ba5484fd0"
+              ],
+              "/src/xeno-trials-clash-v233.js": [
+                "6b8f98ab9fde2f55033f1f9b88dbc3fbde2eb5e8e133cbf2a9c7dfded70a3810"
+              ],
+              "/src/xeno-trials-clash-v237.js": [
+                "f391c673a39dc6a5da20b775733d808804c94629246c3877788b800ff728ad80"
+              ]
+            },
+            "driverSha256": "751723ed9f12c80c5b6a541bd600ea7341e016e88d3e11f62046bf25f8ceede2"
+          },
+          {
+            "path": "/workspace/tantalus-inventory/reprise-v237/browser/relations-source-standalone-fixed/report.json",
+            "sha256": "853887c70e9a8eb125fbfb93d2a5ba34b4a1b4459e8abb28bcfbed1bec4cc261",
+            "checks": 71,
+            "files": {
+              "/xeno-trials-fullscreen-v119.css": [
+                "48abbc42072e94835b83abe9537a16cd5b00ee101050bf49d8fb8d7acf0a2191"
+              ],
+              "/xeno-trials-v96.css": [
+                "15931f93b5d3eeaddbc6b9be0cb7ddadf0a63360186402a7cb8c03f907a34204"
+              ],
+              "/src/xeno-trials-ui-v96.js": [
+                "c63bd985b19942ea25812a5d4bcc7d10dbad152b9bddd4c8d1e5db8e77fae4b6"
+              ],
+              "/src/xeno-trials-exhibition-ui-v237.js": [
+                "0c8eb534b9c44c065ce7da97046377022317036be6a9406e85f6c332574dd5da"
+              ],
+              "/src/xeno-trials-relations-v237.js": [
+                "e2d19654cc6dd4c3c02d92755485754f84432347b222972a7a35b4596e8f9ef0"
+              ],
+              "/src/xeno-trials-relations-ui-v237.js": [
+                "cab5de76071f4fedb97d675332fd0e1bb9c7b1abd9e7f61726a7252169468577"
+              ],
+              "/src/xeno-trials-replay-v232.js": [
+                "59fef6b2cdf75cbac8f5f184e40453f22b1fdb2f9a09d508017c210c8226f0f3"
+              ],
+              "/src/xeno-trials-archive-walk-ui-v237.js": [
+                "3855bc3319471e4d48ad8060c663ddba4c5eb4836ec730eea349ce1cfb1457f3"
+              ],
+              "/src/xeno-trials-progress-v96.js": [
+                "a208f4230665bb4c8bf47d9067b37d145d0ad11120eb07810d357bc5dfa405d4"
+              ],
+              "/src/xeno-trials-runtime-v96.js": [
+                "3146449058fb52222fcba0ec6b6962226825f74b0eca3c070bffa7bf0d794988"
+              ],
+              "/src/xeno-trials-archive-walk-v237.js": [
+                "309d78a8455fc8a6911fc24116dba6c2af27ecca03a484d36e9881d711a3f202"
+              ],
+              "/src/xeno-trials-engine-v96.js": [
+                "8ae70de61dd784d17447dec5e8bb75540f1187d7723c03c1e1c7f127939d114d"
+              ],
+              "/src/xeno-trials-lab-diagnostics-v237.js": [
+                "47feee223d01238daaa5bce76304112acd6a4f1a0ce2c339d7fe515ba5484fd0"
+              ],
+              "/src/xeno-trials-replay-takeover-v237.js": [
+                "69e1e32d4d010b8f12b97e2b20e2470592041efc85ba7855c2d5b928f3764089"
+              ],
+              "/src/xeno-trials-clash-v233.js": [
+                "6b8f98ab9fde2f55033f1f9b88dbc3fbde2eb5e8e133cbf2a9c7dfded70a3810"
+              ],
+              "/src/xeno-trials-clash-v237.js": [
+                "f391c673a39dc6a5da20b775733d808804c94629246c3877788b800ff728ad80"
+              ]
+            },
+            "driverSha256": "751723ed9f12c80c5b6a541bd600ea7341e016e88d3e11f62046bf25f8ceede2"
+          }
+        ],
+        "scope": "Both actual source hosts with trusted keyboard/touch and controlled RAF clock; public snapshots/geometry only. Walking quota fixture affects key234 only; takeover corruption fixture affects replay232 only in a separate context. No profile/HP/ownership/position/meter or result writes.",
+        "limitation": "Source observations precede final replay source-identity pin and retain their exact observed file hashes; relations observations also precede later laboratory-only UI/CSS refinements. No transfer to final artifacts or other source bytes."
+      },
+      {
+        "id": "XT237-SOURCE-WALKING",
+        "kind": "native-source-browser",
+        "status": "passed-for-observed-source-bytes",
+        "checks": 93,
+        "reports": [
+          {
+            "path": "/workspace/tantalus-inventory/reprise-v237/browser/walk-source-campaign/report.json",
+            "sha256": "317057dd2c5335eb61624d01cc2b57d566eb156de05831e63d7c6c22513d4b18",
+            "checks": 46,
+            "files": {
+              "/xeno-trials-v96.css": [
+                "2a206ae5340b44882001a77fd4976698f4e954cfc28339a7735a6e7c97c2ce5c"
+              ],
+              "/src/app.js": [
+                "abada04a3658bc99176c6478ff46f3fd5b9b5542a4346da21fe89fcf84689f45"
+              ],
+              "/src/xeno-trials-ui-v96.js": [
+                "c63bd985b19942ea25812a5d4bcc7d10dbad152b9bddd4c8d1e5db8e77fae4b6"
+              ],
+              "/src/xeno-trials-archive-map-v234.js": [
+                "c62c0d4798d9aeb82679bac5e3a6cf622a7fc02179d0004ea04272f09d3c20c6"
+              ],
+              "/src/xeno-trials-exhibition-ui-v237.js": [
+                "0c8eb534b9c44c065ce7da97046377022317036be6a9406e85f6c332574dd5da"
+              ],
+              "/src/xeno-trials-relations-ui-v237.js": [
+                "cab5de76071f4fedb97d675332fd0e1bb9c7b1abd9e7f61726a7252169468577"
+              ],
+              "/src/xeno-trials-relations-v237.js": [
+                "86705cad9cf92b1e85ce7187fd4bb44ed073db539bdc060ebd2fb1f275732bfc"
+              ],
+              "/src/xeno-trials-archive-walk-ui-v237.js": [
+                "3855bc3319471e4d48ad8060c663ddba4c5eb4836ec730eea349ce1cfb1457f3"
+              ],
+              "/src/xeno-trials-runtime-v96.js": [
+                "f6be4e9af6bbf56e1b266ad44d50f28056d93393b3f11d3533d699abf0a5956e"
+              ],
+              "/src/xeno-trials-engine-v96.js": [
+                "8ae70de61dd784d17447dec5e8bb75540f1187d7723c03c1e1c7f127939d114d"
+              ],
+              "/src/xeno-trials-archive-walk-v237.js": [
+                "309d78a8455fc8a6911fc24116dba6c2af27ecca03a484d36e9881d711a3f202"
+              ],
+              "/src/xeno-trials-replay-takeover-v237.js": [
+                "69e1e32d4d010b8f12b97e2b20e2470592041efc85ba7855c2d5b928f3764089"
+              ],
+              "/src/xeno-trials-lab-diagnostics-v237.js": [
+                "47feee223d01238daaa5bce76304112acd6a4f1a0ce2c339d7fe515ba5484fd0"
+              ],
+              "/src/xeno-trials-clash-v237.js": [
+                "f391c673a39dc6a5da20b775733d808804c94629246c3877788b800ff728ad80"
+              ]
+            },
+            "driverSha256": "e8d880ec1c1cfc9213e74c73c6d1f8e8f1e6e26fec3613606b428a4d0e04698e"
+          },
+          {
+            "path": "/workspace/tantalus-inventory/reprise-v237/browser/walk-source-standalone-v3/report.json",
+            "sha256": "fc7c7a140eeedecedf67e1723fafd039d8cc309fbebd8d8d859b421ad50377d0",
+            "checks": 47,
+            "files": {
+              "/xeno-trials-standalone.css": [
+                "1f00e8860a129bf1d9e8d6353ec6ea1c3f74e2aef7315e6d45959b0b4385cd5f"
+              ],
+              "/xeno-trials-v96.css": [
+                "2a206ae5340b44882001a77fd4976698f4e954cfc28339a7735a6e7c97c2ce5c"
+              ],
+              "/src/xeno-trials-standalone.js": [
+                "aaddce3ccfee5877d41dbdd1ac7586732be66b89ec68e20b24976ce8d6d8a9ef"
+              ],
+              "/src/xeno-trials-ui-v96.js": [
+                "c63bd985b19942ea25812a5d4bcc7d10dbad152b9bddd4c8d1e5db8e77fae4b6"
+              ],
+              "/src/xeno-trials-standalone-save.js": [
+                "5eb792e435758f1ce7070a2c9b27e2b2af70f4568f23db9c7ed283120435945d"
+              ],
+              "/src/xeno-trials-archive-map-v234.js": [
+                "c62c0d4798d9aeb82679bac5e3a6cf622a7fc02179d0004ea04272f09d3c20c6"
+              ],
+              "/src/xeno-trials-exhibition-ui-v237.js": [
+                "0c8eb534b9c44c065ce7da97046377022317036be6a9406e85f6c332574dd5da"
+              ],
+              "/src/xeno-trials-relations-v237.js": [
+                "86705cad9cf92b1e85ce7187fd4bb44ed073db539bdc060ebd2fb1f275732bfc"
+              ],
+              "/src/xeno-trials-relations-ui-v237.js": [
+                "cab5de76071f4fedb97d675332fd0e1bb9c7b1abd9e7f61726a7252169468577"
+              ],
+              "/src/xeno-trials-archive-walk-ui-v237.js": [
+                "3855bc3319471e4d48ad8060c663ddba4c5eb4836ec730eea349ce1cfb1457f3"
+              ],
+              "/src/xeno-trials-runtime-v96.js": [
+                "f6be4e9af6bbf56e1b266ad44d50f28056d93393b3f11d3533d699abf0a5956e"
+              ],
+              "/src/xeno-trials-archive-walk-v237.js": [
+                "309d78a8455fc8a6911fc24116dba6c2af27ecca03a484d36e9881d711a3f202"
+              ],
+              "/src/xeno-trials-engine-v96.js": [
+                "8ae70de61dd784d17447dec5e8bb75540f1187d7723c03c1e1c7f127939d114d"
+              ],
+              "/src/xeno-trials-replay-takeover-v237.js": [
+                "69e1e32d4d010b8f12b97e2b20e2470592041efc85ba7855c2d5b928f3764089"
+              ],
+              "/src/xeno-trials-lab-diagnostics-v237.js": [
+                "47feee223d01238daaa5bce76304112acd6a4f1a0ce2c339d7fe515ba5484fd0"
+              ],
+              "/src/xeno-trials-clash-v237.js": [
+                "f391c673a39dc6a5da20b775733d808804c94629246c3877788b800ff728ad80"
+              ]
+            },
+            "driverSha256": "e8d880ec1c1cfc9213e74c73c6d1f8e8f1e6e26fec3613606b428a4d0e04698e"
+          }
+        ],
+        "scope": "Both actual source hosts with trusted keyboard/touch and controlled RAF clock; public snapshots/geometry only. Walking quota fixture affects key234 only; takeover corruption fixture affects replay232 only in a separate context. No profile/HP/ownership/position/meter or result writes.",
+        "limitation": "Source observations precede final replay source-identity pin and retain their exact observed file hashes; relations observations also precede later laboratory-only UI/CSS refinements. No transfer to final artifacts or other source bytes."
+      },
+      {
+        "id": "XT237-SOURCE-TAKEOVER-DIAGNOSTICS",
+        "kind": "native-source-browser",
+        "status": "passed-for-observed-source-bytes",
+        "checks": 86,
+        "reports": [
+          {
+            "path": "/workspace/tantalus-inventory/reprise-v237/browser/takeover-source-campaign-v4/report.json",
+            "sha256": "9339410aa69d6937c96bfa7bfb82e2b0d890e8ef3c6497e221e948c9eb59959a",
+            "checks": 43,
+            "files": {
+              "/xeno-trials-v96.css": "4c062dab70b1d312b149b82e25803221e985b9073758cfce6c2d57dbf9edae97",
+              "/xeno-trials-fullscreen-v119.css": "48abbc42072e94835b83abe9537a16cd5b00ee101050bf49d8fb8d7acf0a2191",
+              "/src/xeno-trials-ui-v96.js": "f551bf42ca97221438f3fabfbc37689a265e94b24715c5cafdee320765bfdfae",
+              "/src/xeno-trials-progress-v96.js": "a208f4230665bb4c8bf47d9067b37d145d0ad11120eb07810d357bc5dfa405d4",
+              "/src/xeno-trials-exhibition-ui-v237.js": "0c8eb534b9c44c065ce7da97046377022317036be6a9406e85f6c332574dd5da",
+              "/src/xeno-trials-relations-v237.js": "e2d19654cc6dd4c3c02d92755485754f84432347b222972a7a35b4596e8f9ef0",
+              "/src/xeno-trials-relations-ui-v237.js": "cab5de76071f4fedb97d675332fd0e1bb9c7b1abd9e7f61726a7252169468577",
+              "/src/xeno-trials-archive-walk-ui-v237.js": "3855bc3319471e4d48ad8060c663ddba4c5eb4836ec730eea349ce1cfb1457f3",
+              "/src/xeno-trials-replay-v232.js": "0b4b98a21b458b87b631404f59911c728d124e2f8240161c88a36c245c5f0158",
+              "/src/xeno-trials-runtime-v96.js": "3146449058fb52222fcba0ec6b6962226825f74b0eca3c070bffa7bf0d794988",
+              "/src/xeno-trials-archive-walk-v237.js": "309d78a8455fc8a6911fc24116dba6c2af27ecca03a484d36e9881d711a3f202",
+              "/src/xeno-trials-engine-v96.js": "8ae70de61dd784d17447dec5e8bb75540f1187d7723c03c1e1c7f127939d114d",
+              "/src/xeno-trials-lab-diagnostics-v237.js": "47feee223d01238daaa5bce76304112acd6a4f1a0ce2c339d7fe515ba5484fd0",
+              "/src/xeno-trials-replay-takeover-v237.js": "69e1e32d4d010b8f12b97e2b20e2470592041efc85ba7855c2d5b928f3764089",
+              "/src/xeno-trials-clash-v237.js": "f391c673a39dc6a5da20b775733d808804c94629246c3877788b800ff728ad80"
+            },
+            "driverSha256": "ddd8f2a95d43ddd0028d1e57f32f8fcff240ffb46d2778f76ea0ce32c0b99a5b"
+          },
+          {
+            "path": "/workspace/tantalus-inventory/reprise-v237/browser/takeover-source-standalone-v4/report.json",
+            "sha256": "779a624ada6c9929690650022cd72e210e9b4169a8bc6e890e4a3f69c54cae1a",
+            "checks": 43,
+            "files": {
+              "/xeno-trials-v96.css": "4c062dab70b1d312b149b82e25803221e985b9073758cfce6c2d57dbf9edae97",
+              "/xeno-trials-fullscreen-v119.css": "48abbc42072e94835b83abe9537a16cd5b00ee101050bf49d8fb8d7acf0a2191",
+              "/src/xeno-trials-ui-v96.js": "f551bf42ca97221438f3fabfbc37689a265e94b24715c5cafdee320765bfdfae",
+              "/src/xeno-trials-progress-v96.js": "a208f4230665bb4c8bf47d9067b37d145d0ad11120eb07810d357bc5dfa405d4",
+              "/src/xeno-trials-exhibition-ui-v237.js": "0c8eb534b9c44c065ce7da97046377022317036be6a9406e85f6c332574dd5da",
+              "/src/xeno-trials-relations-v237.js": "e2d19654cc6dd4c3c02d92755485754f84432347b222972a7a35b4596e8f9ef0",
+              "/src/xeno-trials-archive-walk-ui-v237.js": "3855bc3319471e4d48ad8060c663ddba4c5eb4836ec730eea349ce1cfb1457f3",
+              "/src/xeno-trials-replay-v232.js": "0b4b98a21b458b87b631404f59911c728d124e2f8240161c88a36c245c5f0158",
+              "/src/xeno-trials-relations-ui-v237.js": "cab5de76071f4fedb97d675332fd0e1bb9c7b1abd9e7f61726a7252169468577",
+              "/src/xeno-trials-runtime-v96.js": "3146449058fb52222fcba0ec6b6962226825f74b0eca3c070bffa7bf0d794988",
+              "/src/xeno-trials-archive-walk-v237.js": "309d78a8455fc8a6911fc24116dba6c2af27ecca03a484d36e9881d711a3f202",
+              "/src/xeno-trials-engine-v96.js": "8ae70de61dd784d17447dec5e8bb75540f1187d7723c03c1e1c7f127939d114d",
+              "/src/xeno-trials-replay-takeover-v237.js": "69e1e32d4d010b8f12b97e2b20e2470592041efc85ba7855c2d5b928f3764089",
+              "/src/xeno-trials-lab-diagnostics-v237.js": "47feee223d01238daaa5bce76304112acd6a4f1a0ce2c339d7fe515ba5484fd0",
+              "/src/xeno-trials-clash-v237.js": "f391c673a39dc6a5da20b775733d808804c94629246c3877788b800ff728ad80"
+            },
+            "driverSha256": "ddd8f2a95d43ddd0028d1e57f32f8fcff240ffb46d2778f76ea0ce32c0b99a5b"
+          }
+        ],
+        "scope": "Both actual source hosts with trusted keyboard/touch and controlled RAF clock; public snapshots/geometry only. Walking quota fixture affects key234 only; takeover corruption fixture affects replay232 only in a separate context. No profile/HP/ownership/position/meter or result writes.",
+        "limitation": "Source observations precede final replay source-identity pin and retain their exact observed file hashes; relations observations also precede later laboratory-only UI/CSS refinements. No transfer to final artifacts or other source bytes."
+      }
+    ],
+    "verificationState": {
+      "finalFreeze": false,
+      "fullNodeSuiteFinalClaim": false,
+      "finalBrowserAcceptanceClaim": false,
+      "finalDistributionClaim": false,
+      "targetedResultsAreNotAdditive": true,
+      "historicalCoverageRetainedIn": "docs/forge/xeno-trials/combat-guide-coverage-v236.json",
+      "fixtures": "Declared DOM/RAF/Canvas/image/storage/owner doubles. Queen/Spitter ownership fixtures support projectile tests; historical proof-save fixtures cover all56reciprocal archive passages. Corrupt/foreign archive strings and refused storage are deliberate refusal fixtures. Native successful fights, earned gauge, live source reconstruction, diagnostic contacts and Distance/Guard progression do not inject HP, positions, meter, CPU, contacts or verdicts.",
+      "nextChecks": [
+        "freeze immutable audit receipts before historical tests",
+        "native targeted then shared regression",
+        "both exact-commit distributions and byte checks",
+        "native browser and actual cold offline restarts",
+        "public commit delivery"
+      ]
+    },
+    "deliveryScope": {
+      "newSelectableIdentities": 0,
+      "newIndividualRoutes": 0,
+      "newIndividualChapters": 0,
+      "individualRoutes": 18,
+      "individualChapters": 72,
+      "newCombatPhases": 0,
+      "newCombatTextures": 0,
+      "newPresentationDrawings": 0,
+      "newModes": [
+        "sandbox-native-geometry-diagnostics",
+        "verified-duel-replay-sandbox-takeover",
+        "authored-pair-relations",
+        "optional-native-aerial-clash",
+        "bounded-walkable-mire-archive"
+      ],
+      "newCombatProtocolsFreePlayOnly": true,
+      "cooperativeProtocols": 80,
+      "cooperativeBaseProtocols": 40,
+      "cooperativeBossProtocols": 40,
+      "cooperativeHumanPlayers": 2,
+      "friendlyFire": false,
+      "cooperativeBosses": true,
+      "bossHp": {
+        "minimum": 140,
+        "maximum": 310
+      },
+      "troopHp": {
+        "minimum": 15,
+        "maximum": 35
+      },
+      "cooperativeCampaign": false,
+      "cooperativeMinigames": false,
+      "cooperativePersistentCheckpoint": true,
+      "nativeV186BossPhasesOnly": true,
+      "maximumNativeProtocolSeconds": 600,
+      "advancedWorkshops": 7,
+      "newAdvancedWorkshops": 0,
+      "keyboardActionsPerPlayer": 17,
+      "keyboardPlayers": 2,
+      "gamepadRemapping": true,
+      "gamepadActionsPerPlayer": 17,
+      "gamepadPlayers": 2,
+      "gamepadDeadzone": {
+        "minimum": 0.15,
+        "maximum": 0.6
+      },
+      "archiveNodes": 12,
+      "archiveSectors": 4,
+      "archiveLinks": 14,
+      "archiveFragments": 12,
+      "archiveWalkingKrypt": false,
+      "archiveEconomicRewards": false,
+      "investigations": 8,
+      "investigationClues": 16,
+      "investigationGrants": 8,
+      "investigationCredits": 0,
+      "investigationXp": 0,
+      "globallySecretRosterSlots": false,
+      "projectileAssistEligibleKits": 32,
+      "networkService": false,
+      "subscriptionService": false,
+      "fullBibleCompletion": false,
+      "coordinatedDuoExhibitionOption": true,
+      "sandboxRates": [
+        0.25,
+        0.5,
+        1
+      ],
+      "sandboxFrameStepHz": 120,
+      "implementationStatus": "enCours-final-acceptance-pending",
+      "archiveWalkableMire": "enCours",
+      "sandboxGeometryDiagnostics": "enCours",
+      "sandboxReplayTakeover": "enCours",
+      "pairSpecificRelations": "enCours",
+      "optionalAerialClash": "enCours"
+    }
+  },
+  "historicalV238": {
+    "v238": {
+      "status": "enCours",
+      "integrated": true,
+      "selectableModels": 202,
+      "arenas": 131,
+      "newRosterModels": 0,
+      "newArenas": 0,
+      "newPngFiles": 0,
+      "newPaintedPhases": 0,
+      "plannedRoutes": 22,
+      "plannedChapters": 88,
+      "plannedModelsWithoutDedicatedRoute": 180,
+      "labSequences": {
+        "id": "XT238-LAB-SEQUENCES",
+        "requirementId": "XT-P0-TRAINING-ADVANCED",
+        "priority": "P0",
+        "status": "enCours",
+        "scope": "Banque de trois séquences de commandes natives du mannequin, lecture choisie, alternée ou aléatoire déterministe et relâchement entre boucles ; stockage propriétaire séparé et borné.",
+        "runtimeEvidence": [
+          "src/xeno-trials-lab-sequences-v238.js"
+        ],
+        "slots": 3,
+        "maximumTicksPerClip": 960,
+        "minimumCaptureTicks": 24,
+        "maximumOwners": 4,
+        "maximumArchiveBytes": 196608,
+        "storageKey": "atf:xeno-trials:lab-sequences:v238",
+        "legacyClipV209Overwritten": false,
+        "engineRngMutated": false,
+        "resourceSnapshotHydration": false,
+        "economicRewards": false,
+        "validationIds": [
+          "XT238-DOCUMENTARY",
+          "XT238-NATIVE-INTEGRATION"
+        ]
+      },
+      "teamConsignment": {
+        "id": "XT238-TEAM-CONSIGNMENT",
+        "requirementId": "XT-P2-TEAM-FINISHERS",
+        "priority": "P2",
+        "status": "enCours",
+        "scope": "Conclusion conjointe MIRE post-verdict, volontaire, pour un duo synthétique et une cible native compatibles en tag local ; le résultat antérieur reste autoritaire.",
+        "runtimeEvidence": [
+          "src/xeno-trials-team-finisher-v238.js"
+        ],
+        "postVerdictOnly": true,
+        "localTagOnly": true,
+        "additionalDamage": false,
+        "additionalReward": false,
+        "pairs": [
+          [
+            "combat-synth",
+            "synth-guard"
+          ],
+          [
+            "synth-guard",
+            "combat-synth"
+          ]
+        ],
+        "targets": [
+          "runner",
+          "warrior"
+        ],
+        "stages": [
+          "containment-deck",
+          "tantalus-cargo",
+          "xt198-sevastopol-synthetic-line"
+        ],
+        "maximumOfferMs": 3600,
+        "confirmationWindowMs": 1500,
+        "presentationMs": 1750,
+        "reducedMotionOffer": false,
+        "sceneRecordedInReplay": false,
+        "newPaintedPoses": 0,
+        "anatomicalTeamFinisherComplete": false,
+        "canonExactApproval": false,
+        "validationIds": [
+          "XT238-DOCUMENTARY",
+          "XT238-NATIVE-INTEGRATION"
+        ]
+      },
+      "characterRoutes": {
+        "id": "XT238-CHARACTER-ROUTES",
+        "requirementId": "XT-P1-STORIES",
+        "priority": "P1",
+        "status": "enCours",
+        "scope": "Quatre routes MIRE de quatre chapitres pour Scorched, Pathogen Blight, Praetorian AVP Classic et Praetorian AFE, avec sauvegarde contiguë et droits finaux distincts.",
+        "runtimeEvidence": [
+          "src/xeno-trials-character-routes-v238.js"
+        ],
+        "newRoutes": 4,
+        "newChapters": 16,
+        "routesAfterIntegration": 22,
+        "chaptersAfterIntegration": 88,
+        "modelsWithoutDedicatedRouteAfterIntegration": 180,
+        "newRosterModels": 0,
+        "newPaintedScenes": 0,
+        "routeIds": [
+          "scorched-romulus",
+          "blight-pathogen",
+          "praetorian-avp-classic",
+          "praetorian-afe"
+        ],
+        "fighterIds": [
+          "mire-v210-scorched",
+          "mire-v209-blight",
+          "mire-v210-praetorian-avp",
+          "mire-v210-praetorian-afe"
+        ],
+        "loreScope": "Original MIRE adaptation and simulations; not newly asserted canonical encounters or animal dialogue.",
+        "validationIds": [
+          "XT238-DOCUMENTARY",
+          "XT238-NATIVE-INTEGRATION"
+        ]
+      },
+      "archiveSurvey": {
+        "id": "XT238-ARCHIVE-SURVEY",
+        "requirementId": "XT-P3-EXPLORATION",
+        "priority": "P3",
+        "status": "enCours",
+        "scope": "Reconstitution volontaire des archives : trois relais physiques à visiter dans un ordre affiché, puis retour à la console ; revendication déléguée aux preuves et transactions V234.",
+        "runtimeEvidence": [
+          "src/xeno-trials-archive-survey-v238.js",
+          "src/xeno-trials-archive-survey-ui-v238.js"
+        ],
+        "relays": 3,
+        "wrongOrderResetsTransientSurvey": true,
+        "newStorageNamespace": false,
+        "preservedClaimStorageVersion": 234,
+        "newFragments": 0,
+        "newRosterModels": 0,
+        "newArenas": 0,
+        "economicRewards": false,
+        "surveyPositionPersisted": false,
+        "globalAntiSpoilerDiscoveryImplemented": false,
+        "prioritySource": "local-user-requested-scheduling-not-a-Bible-priority",
+        "validationIds": [
+          "XT238-DOCUMENTARY",
+          "XT238-NATIVE-INTEGRATION",
+          "XT238-SURVEY-SOURCE-BROWSER"
+        ]
+      },
+      "uiReliability": {
+        "requirementId": "XT-P0-UI",
+        "freeExhibitionVerdictToastSuppressed": true,
+        "allFreeExhibitionPairs": true,
+        "excludedContexts": [
+          "paid",
+          "tournament",
+          "replay",
+          "practice",
+          "takeover",
+          "unsaved"
+        ],
+        "shortLandscapeReturnBottomPx": 58,
+        "safeAreaAdded": true,
+        "sourceBrowserAcceptancePending": true,
+        "returnHiddenOnlyDuringTeamOfferOrPlaying": true,
+        "returnRestoredAfterTeam": true,
+        "playingFooterTargetPxApprox": 15,
+        "duplicatePlayingTitleHidden": true,
+        "latestPlayingFooterVisuallyCertified": false,
+        "stableOwnerBeforeFirstSandbox": true,
+        "campaignProfileOwnerPersistedBeforeFirstSandbox": true,
+        "ownerSaveGrantsRewards": false,
+        "standaloneOwner": "standalone-v1",
+        "standalonePlayerIdentity": "single-local-memory-not-multiple-accounts",
+        "campaignOwner": "profile:<createdAt>-persisted-profile-metadata",
+        "blockedSequenceClearLabel": "EFFACER TOUTES LES CELLULES LOCALES",
+        "blockedClearExplicitAndRechecked": true,
+        "clearOnlyStorageKey": "atf:xeno-trials:lab-sequences:v238"
+      },
+      "nativeSourceHash": "e5ecb4fbd599f92b05ccfb6135fba558503fc7d3620c82af9e8ca3b648f84946",
+      "nativeCoreModules": 132,
+      "canonExact": false,
+      "priorityP3Source": "local-user-requested-scheduling-not-a-Bible-priority"
+    },
+    "targetedVerification": [
+      {
+        "id": "XT238-DOCUMENTARY",
+        "kind": "source-documentation-audit",
+        "status": "passed",
+        "reportedBy": "/root/release_v238",
+        "scopeAllRequirements": true,
+        "execution": "python3 /workspace/tantalus-inventory/reprise-v238/docs/check-docs-v238.py",
+        "checks": 9657,
+        "markdownLinks": 10,
+        "externalSourceHashes": 3,
+        "sourceObjectsUnchanged": 6,
+        "scope": "Source structures, exact source objects, mappings, runtime evidence paths, route counts and Markdown links only; no gameplay/build/browser/freeze claim.",
+        "gameplayTestsRun": false,
+        "receiptFreezeExecuted": false,
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v238/docs/documentary-check.json"
+      },
+      {
+        "id": "XT238-NATIVE-INTEGRATION",
+        "kind": "grouped-native-source-tests",
+        "status": "passed",
+        "reportedBy": "/root",
+        "requirementIds": [
+          "XT-P0-TRAINING-ADVANCED",
+          "XT-P0-UI",
+          "XT-P0-SAVE",
+          "XT-P1-STORIES",
+          "XT-P2-TEAM-FINISHERS",
+          "XT-P3-EXPLORATION"
+        ],
+        "execution": "npm run test:trials:v238",
+        "checks": 97,
+        "newCases": 97,
+        "singleGroupedExecution": true,
+        "suiteCases": {
+          "lab": 25,
+          "teamFinisher": 12,
+          "characterRoutes": 15,
+          "archive": 14,
+          "runtime": 10,
+          "ui": 21
+        },
+        "sourceHash": "e5ecb4fbd599f92b05ccfb6135fba558503fc7d3620c82af9e8ca3b648f84946",
+        "nativeCoreModules": 132,
+        "scope": "One grouped run of six suites on the corrected and re-pinned source. Native outcomes, host fixtures and projections retain their test-specific boundaries; source Chromium and final builds are separate.",
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v238/audit/targeted-after-fixes.log",
+        "log": "/workspace/tantalus-inventory/reprise-v238/audit/targeted-after-fixes.log",
+        "logSha256": "741797418f0b7603a18f0d2c7a3a039882d45c98dc6be7713a96713b26625c49",
+        "fixtures": [
+          "DOM/RAF/Canvas/images/clock host doubles",
+          "storage/corruption/quota/owner/profile doubles",
+          "acquired-rights availability fixtures are not a proved recruitment flow",
+          "four authentic historical V231 saves and controlled local opposing input streams"
+        ],
+        "sourceBuildOrBrowserClaim": false,
+        "earlierReexecutionsAreNotAdditive": true,
+        "focusRegression": {
+          "oldFailureExpected": true,
+          "negativeLog": "/workspace/tantalus-inventory/reprise-v238/team/focus-regression-negative.log",
+          "currentTenthCasePassed": true
+        }
+      }
+    ],
+    "sourceBrowserObservations": [
+      {
+        "id": "XT238-ROUTES-SOURCE-BROWSER",
+        "kind": "native-browser-source",
+        "status": "functional-source-passed-visual-review-pending",
+        "reportedBy": "/root",
+        "checks": 84,
+        "campaignChecks": 42,
+        "standaloneChecks": 42,
+        "reports": [
+          {
+            "path": "/workspace/tantalus-inventory/reprise-v238/browser/routes-source-v3-campaign/report.json",
+            "status": "passed",
+            "checks": 42,
+            "captures": 7,
+            "errors": 0,
+            "sha256": "3ae0791ca5f693399bdb7d7d403b221735721cdef0d0f79b807926aedc3852de"
+          },
+          {
+            "path": "/workspace/tantalus-inventory/reprise-v238/browser/routes-source-v3-standalone/report.json",
+            "status": "passed",
+            "checks": 42,
+            "captures": 7,
+            "errors": 0,
+            "sha256": "918334f3faf2d031f4f810d7ae7e9b25ed141dfaf08ee1e4edbac7f7082daac5"
+          }
+        ],
+        "scope": "Two native source route journeys and owner/reload/progression checks. The root accepts the functional source results; PNG review and final built acceptance are separate.",
+        "sourceEpoch": "Corrected JS/core e5ec/132; observed CSS precedes final playing-footer-only adjustment.",
+        "sourceNotNamedCommitOrBuiltArtifact": true,
+        "finalBuildAcceptanceClaim": false
+      },
+      {
+        "id": "XT238-SURVEY-SOURCE-BROWSER",
+        "kind": "native-browser-source",
+        "status": "passed-source-only",
+        "reportedBy": "/root/exploration_v238",
+        "requirementIds": [
+          "XT-P3-EXPLORATION",
+          "XT-P0-UI"
+        ],
+        "checks": 131,
+        "campaignChecks": 61,
+        "standaloneChecks": 70,
+        "captures": 20,
+        "errors": 0,
+        "sourceHash": "e5ecb4fbd599f92b05ccfb6135fba558503fc7d3620c82af9e8ca3b648f84946",
+        "nativeCoreModules": 132,
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v238/browser/survey-source-v2-receipt.json",
+        "sourceProofSha256": "28167d7ccb2c39425a5c848605c81df215a6ff084c989f088291eea02921ff83",
+        "reports": [
+          {
+            "path": "/workspace/tantalus-inventory/reprise-v238/browser/survey-source-v2-campaign/report.json",
+            "status": "passed",
+            "checks": 61,
+            "captures": 9,
+            "errors": 0,
+            "observedRuntimeFiles": 212,
+            "singleIdentityPerObservedFile": true,
+            "currentSourceByteMismatchesAtReceipt": [],
+            "sha256": "16ab8f77a4705cc827d80b2b1e4b94ff97dd6f3f55847b254a30daf15ca3202a",
+            "driverSha256": "3136356e3680c56d4c63854e9ac397fd106b0990269415e75141bb07d33cd420",
+            "harnessSha256": "1d9d13cb4df224c8f9078eb35dcda40a512ad3a184dfc65476eebe8ca807ef0d",
+            "fixtures": []
+          },
+          {
+            "path": "/workspace/tantalus-inventory/reprise-v238/browser/survey-source-v2-standalone/report.json",
+            "status": "passed",
+            "checks": 70,
+            "captures": 11,
+            "errors": 0,
+            "observedRuntimeFiles": 214,
+            "singleIdentityPerObservedFile": true,
+            "currentSourceByteMismatchesAtReceipt": [],
+            "sha256": "72d46deacbe6e702195aeb5269444f2108f514f99b79807ea9ebdc47ea91b3c1",
+            "driverSha256": "3136356e3680c56d4c63854e9ac397fd106b0990269415e75141bb07d33cd420",
+            "harnessSha256": "1d9d13cb4df224c8f9078eb35dcda40a512ad3a184dfc65476eebe8ca807ef0d",
+            "fixtures": [
+              {
+                "kind": "one-shot-storage-failure",
+                "context": "separate fresh Chromium context with independently earned native Distance",
+                "key": "atf:xeno-trials:archive-map:v234",
+                "scope": "Original archive-key setItem only, self-restoring; no profile, proof, match or position write."
+              }
+            ]
+          }
+        ],
+        "scope": "Native Distance/Guard, two existing fragments, ordered three physical relays and console return, doors/reload/owner, DOM focus/Tab and touch. Original MIRE simulation, not a new franchise stage or global discovery mechanism.",
+        "fixtures": [
+          {
+            "kind": "one-shot-storage-failure",
+            "context": "separate fresh Chromium context with independently earned native Distance",
+            "key": "atf:xeno-trials:archive-map:v234",
+            "scope": "Original archive-key setItem only, self-restoring; no profile, proof, match or position write."
+          }
+        ],
+        "limits": [
+          "Source observations only, not certified final distributions or a named commit.",
+          "Headless browser viewports do not certify physical devices or browser-window blur.",
+          "Node window-blur guard tests use declared host doubles and remain a separate proof.",
+          "Two original fragments sampled; not all12rooms/14links or secret anti-spoiler discovery.",
+          "Scrollable archive surface remains originalMIRE simulation, not a new franchise stage or sprite."
+        ],
+        "fullWindowBlurProved": false,
+        "sourceNotNamedCommitOrBuiltArtifact": true,
+        "finalBuildAcceptanceClaim": false,
+        "sourceEpoch": "Accepted source proof at its recorded bytes; current JS/core remains e5ec/132 but the final team-playing footer CSS is newer. Do not transfer its CSS byte receipt to the final artifact."
+      },
+      {
+        "id": "XT238-TEAM-SOURCE-BROWSER",
+        "kind": "native-browser-source-partial",
+        "status": "functional-passed-portrait-visual-rejected-on-recorded-css",
+        "reportedBy": "/root",
+        "checks": 118,
+        "campaignChecks": 59,
+        "standaloneChecks": 59,
+        "reports": [
+          {
+            "path": "/workspace/tantalus-inventory/reprise-v238/browser/team-source-v3-campaign/report.json",
+            "status": "passed",
+            "checks": 59,
+            "captures": 10,
+            "errors": 0,
+            "sha256": "91137210195d8dc3cacae0aea33d7609ce60272f56d134ac8ec7982694a6a22c"
+          },
+          {
+            "path": "/workspace/tantalus-inventory/reprise-v238/browser/team-source-v3-standalone/report.json",
+            "status": "passed",
+            "checks": 59,
+            "captures": 10,
+            "errors": 0,
+            "sha256": "7bb1b66517bbd7f8de81281d77c6eb2dc5771d2130e748e11c3ee6e5774071ba"
+          }
+        ],
+        "scope": "Real local-tag recruitment/fight and post-verdict operations are functional on both source hosts. The portrait playing panel covers native feet in the recorded CSS, so this is not a complete visual acceptance.",
+        "finalCssFix": "Playing panel targets a roughly15pxfooter at bottom0 and hides the duplicate heading; latest CSS not visually certified yet.",
+        "sourceNotNamedCommitOrBuiltArtifact": true,
+        "finalBuildAcceptanceClaim": false
+      },
+      {
+        "id": "XT238-LAB-SOURCE-BROWSER",
+        "kind": "native-browser-source-partial",
+        "status": "standalone-source-passed-campaign-profile2-pending",
+        "reportedBy": "/root",
+        "standaloneChecks": 65,
+        "standaloneCaptures": 10,
+        "standaloneErrors": 0,
+        "standaloneReport": {
+          "path": "/workspace/tantalus-inventory/reprise-v238/browser/lab-source-v4-standalone/report.json",
+          "status": "passed",
+          "checks": 65,
+          "captures": 10,
+          "errors": 0,
+          "sha256": "c76c06b75244aeed8e5efeee3d83decb5cdfce9d48a9deb5d0d34822f0c3deb5"
+        },
+        "campaignPartialReport": {
+          "path": "/workspace/tantalus-inventory/reprise-v238/browser/lab-source-v3-campaign/report.json",
+          "status": "failed",
+          "checks": 45,
+          "captures": 8,
+          "errors": 0,
+          "sha256": "013f53ff60a081e036027b4decf306699a66a9462f9bbc6cb8e934a916de8204"
+        },
+        "campaignBaselineCompletedChecks": 45,
+        "overlapRule": "Forty-five baseline/reload checks per host and the previous standalone58 are overlapping runs; never sum them or call all P0 browser acceptance complete.",
+        "scope": "Standalone v4 is confirmed65/65 with10captures and no JS error. Campaign remains partial; second-profile ownership has not been certified in Chromium. No known lab product defect is inferred from the pilot hub/navigation failures.",
+        "nextProof": "Clean exact-commit final-build run including the real second campaign profile; no fourth full source rerun required.",
+        "sourceEpoch": "Corrected JS/core e5ec/132; CSS observations precede final team-playing footer-only adjustment.",
+        "sourceNotNamedCommitOrBuiltArtifact": true,
+        "finalBuildAcceptanceClaim": false
+      }
+    ],
+    "verificationState": {
+      "finalFreeze": false,
+      "fullNodeSuiteFinalClaim": false,
+      "finalBrowserAcceptanceClaim": false,
+      "finalDistributionClaim": false,
+      "targetedResultsAreNotAdditive": true,
+      "historicalCoverageRetainedIn": "historicalV237",
+      "fixtures": "Native outcomes, historical saves and host/DOM/storage fixtures are reported separately.",
+      "pendingIssues": [
+        {
+          "id": "XT238-TEAM-BUTTON-FOCUS",
+          "kind": "confirmed-earlier-product-defect",
+          "status": "corrected-native-and-functional-source-regressions-passed",
+          "scope": "The tenth runtime regression and two source host team flows pass. Preserve the earlier negative control without adding it to successes."
+        },
+        {
+          "id": "XT238-ROUTE-PORTRAIT-OVERFLOW",
+          "kind": "confirmed-earlier-product-defect",
+          "status": "source-corrected-functional-source-passed-visual-review-separate",
+          "scope": "The picker source is corrected; route flows pass42perhost. Manual PNG review and final artifact checks remain separately scoped."
+        },
+        {
+          "id": "XT238-TEAM-PLAYING-PORTRAIT-FEET",
+          "kind": "confirmed-product-visual-defect",
+          "status": "css-corrected-final-build-visual-retest-pending",
+          "scope": "The previously recorded portrait team panel covered feet. The final CSS reduces its playing state to a roughly15pxbottom footer and hides the duplicate heading; no positive visual certification yet."
+        },
+        {
+          "id": "XT238-LAB-CAMPAIGN-PROFILE2",
+          "kind": "verification-gap-not-known-product-defect",
+          "status": "final-build-browser-proof-pending",
+          "scope": "The source campaign lab reached45base/reload checks, but real second-profile Chromium ownership remains unproved. Standalone uses one local memory and cannot substitute for this test."
+        }
+      ],
+      "nextChecks": [
+        "native targeted suites",
+        "frozen successor receipts",
+        "shared regressions",
+        "exact-commit two-build bytes",
+        "native browser flows",
+        "cold offline",
+        "authorized public push"
+      ]
+    },
+    "earlierV238TargetedEvidence": [
+      {
+        "id": "XT238-LAB-NODE",
+        "kind": "native-source-tests",
+        "status": "passed",
+        "reportedBy": "/root/lab_v238",
+        "requirementIds": [
+          "XT-P0-TRAINING-ADVANCED"
+        ],
+        "execution": "node --test scripts/verify-xeno-trials-lab-v238.mjs scripts/verify-xeno-trials-practice-v208.mjs scripts/verify-xeno-trials-practice-v209.mjs",
+        "checks": 39,
+        "newCases": 25,
+        "existingCasesReexecuted": 14,
+        "scope": "Source bytes before final pin/freeze/build. Native capture, approach/heavy, playback contact and earned meter/KO are included in the twenty-five new cases. Fourteen historical cases are not added as new.",
+        "fixtures": [
+          "declared host/owner/storage doubles",
+          "explicit corrupt archive/quota/failed writes",
+          "native logical inputs only for combat outcomes"
+        ],
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v238/lab/receipt.json",
+        "log": "/workspace/tantalus-inventory/reprise-v238/lab/native-and-legacy.log",
+        "logSha256": "f023487b6585620b3cc12d35fc8eaffd36a8f6683ceec17ec5876a89fa94a97e",
+        "currentAggregateAdmission": false,
+        "includedInGroupedCount": true
+      },
+      {
+        "id": "XT238-ROUTES-NODE",
+        "kind": "native-source-tests",
+        "status": "passed",
+        "reportedBy": "/root/routes_v238",
+        "requirementIds": [
+          "XT-P1-STORIES"
+        ],
+        "execution": "node --test scripts/verify-xeno-trials-character-routes-v238.mjs",
+        "checks": 15,
+        "newCases": 15,
+        "primaryNativeCpuWins": 16,
+        "additionalNativeCpuWins": 8,
+        "productionCheckpoints": 16,
+        "fixtures": [
+          "four authentic historical V231 save fixtures for migration",
+          "four controlled opposing local input-stream losses",
+          "declared storage/host doubles"
+        ],
+        "scope": "Source implementation after route integration; before final source pin/freeze/build. Twenty-four CPU wins are included in fifteen cases, not added as tests.",
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v238/routes/receipt.json",
+        "log": "/workspace/tantalus-inventory/reprise-v238/routes/tests-final.log",
+        "logSha256": "c55c92c63c15d67a1f699d85b8abeaee0e15d65bf8472787bfe517ac07c1c509",
+        "currentAggregateAdmission": false,
+        "includedInGroupedCount": true
+      },
+      {
+        "id": "XT238-ARCHIVE-NODE",
+        "kind": "native-source-tests",
+        "status": "passed",
+        "reportedBy": "/root/exploration_v238",
+        "requirementIds": [
+          "XT-P3-EXPLORATION"
+        ],
+        "execution": "node --test scripts/verify-xeno-trials-archive-v238.mjs scripts/verify-xeno-trials-archive-walk-v237.mjs",
+        "checks": 31,
+        "newCases": 14,
+        "existingCasesReexecuted": 17,
+        "fixtures": [
+          "declared DOM/RAF/Canvas host doubles",
+          "explicit quota and dishonest host rejection doubles",
+          "owner/focus/pause/touch input fixtures"
+        ],
+        "scope": "Native Distance/Guard and physical three-relay walk with V234 claim; no fake HP, position or progression. Source only, not Chromium/build acceptance. Seventeen existing cases are not new.",
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v238/archive-receipt.json",
+        "log": "/workspace/tantalus-inventory/reprise-v238/archive-node-final.log",
+        "logSha256": "265c749134d8b27ba14ded6df3d1a737c555da91d7c5bedff19bbc486ffc401a",
+        "currentAggregateAdmission": false,
+        "includedInGroupedCount": true
+      },
+      {
+        "id": "XT238-TEAM-NODE",
+        "kind": "native-source-tests",
+        "status": "passed",
+        "reportedBy": "/root/team_v238",
+        "requirementIds": [
+          "XT-P2-TEAM-FINISHERS"
+        ],
+        "execution": "node --test scripts/verify-xeno-trials-team-finisher-v238.mjs",
+        "checks": 12,
+        "newCases": 12,
+        "scope": "Native legal four-identity local-tag wins, exact final geometry and original V211 fixture; simulation digest and replay transcript bytes remain unchanged. Source helper only, not final runtime or Chromium acceptance.",
+        "fixtures": [
+          "declared Canvas drawing spy",
+          "malformed snapshots for negative structural guards; not successful native outcomes",
+          "declared acquired-rights profile/availability fixtures; not a proved recruitment flow"
+        ],
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v238/team/targeted.log",
+        "log": "/workspace/tantalus-inventory/reprise-v238/team/targeted.log",
+        "logSha256": "25b4bd0015b7c6c38f5dc81527ea90d93de5611caad9b29721396a0ae04a99fb",
+        "currentAggregateAdmission": false,
+        "includedInGroupedCount": true
+      },
+      {
+        "id": "XT238-UI-NODE",
+        "kind": "native-host-integration-tests",
+        "status": "passed",
+        "reportedBy": "/root/routes_v238",
+        "requirementIds": [
+          "XT-P0-UI",
+          "XT-P0-TRAINING-ADVANCED",
+          "XT-P0-SAVE",
+          "XT-P3-EXPLORATION"
+        ],
+        "execution": "node --test scripts/verify-xeno-trials-ui-v238.mjs",
+        "checks": 21,
+        "newCases": 21,
+        "scope": "Twenty-one current cases, including the prior eighteen (not thirty-nine). Real UI prototype launch and native runtime for accepted input capture, save/retry/clear/import, mirrored playback, owner/generation, actual terminal KO commit and explicit blocked-bank recovery; stale repaired/owner/closed clear requests preserve bytes. Owner-creation failure is denied before sandbox launch. Projections/hosts are declared doubles, not full Chromium acceptance.",
+        "fixtures": [
+          "DOM/RAF/Canvas/images/storage doubles",
+          "explicit quota refusal",
+          "owner/profile/generation host fixtures"
+        ],
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v238/routes/ui-receipt.json",
+        "log": "/workspace/tantalus-inventory/reprise-v238/routes/ui-tests-final21.log",
+        "logSha256": "6773a4807107fa2bbf6e333a67586d2a848de295d51310eeb3436e99f2039de9",
+        "nativeUiLaunchCases": 12,
+        "projectionCases": 5,
+        "realArchiveRuntimeCases": 3,
+        "preLaunchOwnerGuardCases": 1,
+        "caseScopeCounts": {
+          "viewProjectionOnly": 5,
+          "nativeRuntimeAndOwnerLaunchGuard": 13,
+          "archiveEntriesWithNativeWalkRuntimes": 3
+        },
+        "currentAggregateAdmission": false,
+        "includedInGroupedCount": true
+      },
+      {
+        "id": "XT238-RUNTIME-NODE",
+        "kind": "native-runtime-tests",
+        "status": "passed-on-recorded-earlier-source-only",
+        "reportedBy": "/root/team_v238",
+        "requirementIds": [
+          "XT-P0-TRAINING-ADVANCED",
+          "XT-P2-TEAM-FINISHERS",
+          "XT-P0-UI"
+        ],
+        "execution": "node --test scripts/verify-xeno-trials-runtime-v238.mjs",
+        "checks": 9,
+        "newCases": 9,
+        "labCases": 2,
+        "teamRuntimeCases": 7,
+        "scope": "Two native legal four-identity local-tag matches at normal HP, two real terminal KOs and actual keyboard confirmations, native120Hz versus60Hz/two-step timing, pause/stop/expiry/owner/replay guards. Native result/callback occurs once; post-verdict procedure adds no checkpoint or reward. This is runtime source acceptance, not recruitment workflow or Chromium acceptance. A subsequently added tenth case exposes the product focus defect; this nine-case receipt cannot certify the current ten-case suite.",
+        "fixtures": [
+          "DOM/RAF/Canvas/image/clock doubles",
+          "declared acquired-rights availability/profile fixtures; recruitment requires separate browser proof"
+        ],
+        "digestSemantics": "Runtime getState.paused aggregates presentation pause and is tested separately from its native digest; the pure helper compares complete raw match JSON.",
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v238/team/runtime-targeted.log",
+        "log": "/workspace/tantalus-inventory/reprise-v238/team/runtime-targeted.log",
+        "logSha256": "ef50e53cacb66a88f14aa9d6a14b2fb04ec9b39b6151df68d8722270f3243b04",
+        "currentSuiteCases": 10,
+        "newFocusRegressionIsPassed": false,
+        "currentAggregateAdmission": false,
+        "includedInGroupedCount": true,
+        "currentSourceFileCases": 10,
+        "oldNineCasesDoNotCertifyTen": true
+      }
+    ],
+    "deliveryScope": {
+      "newSelectableIdentities": 0,
+      "newIndividualRoutes": 4,
+      "newIndividualChapters": 16,
+      "individualRoutes": 22,
+      "individualChapters": 88,
+      "newCombatPhases": 0,
+      "newCombatTextures": 0,
+      "newPresentationDrawings": 0,
+      "newModes": [],
+      "newCombatProtocolsFreePlayOnly": true,
+      "cooperativeProtocols": 80,
+      "cooperativeBaseProtocols": 40,
+      "cooperativeBossProtocols": 40,
+      "cooperativeHumanPlayers": 2,
+      "friendlyFire": false,
+      "cooperativeBosses": true,
+      "bossHp": {
+        "minimum": 140,
+        "maximum": 310
+      },
+      "troopHp": {
+        "minimum": 15,
+        "maximum": 35
+      },
+      "cooperativeCampaign": false,
+      "cooperativeMinigames": false,
+      "cooperativePersistentCheckpoint": true,
+      "nativeV186BossPhasesOnly": true,
+      "maximumNativeProtocolSeconds": 600,
+      "advancedWorkshops": 7,
+      "newAdvancedWorkshops": 0,
+      "keyboardActionsPerPlayer": 17,
+      "keyboardPlayers": 2,
+      "gamepadRemapping": true,
+      "gamepadActionsPerPlayer": 17,
+      "gamepadPlayers": 2,
+      "gamepadDeadzone": {
+        "minimum": 0.15,
+        "maximum": 0.6
+      },
+      "archiveNodes": 12,
+      "archiveSectors": 4,
+      "archiveLinks": 14,
+      "archiveFragments": 12,
+      "archiveWalkingKrypt": false,
+      "archiveEconomicRewards": false,
+      "investigations": 8,
+      "investigationClues": 16,
+      "investigationGrants": 8,
+      "investigationCredits": 0,
+      "investigationXp": 0,
+      "globallySecretRosterSlots": false,
+      "projectileAssistEligibleKits": 32,
+      "networkService": false,
+      "subscriptionService": false,
+      "fullBibleCompletion": false,
+      "coordinatedDuoExhibitionOption": true,
+      "sandboxRates": [
+        0.25,
+        0.5,
+        1
+      ],
+      "sandboxFrameStepHz": 120,
+      "implementationStatus": "enCours-final-acceptance-separated",
+      "archiveWalkableMire": "enCours",
+      "sandboxGeometryDiagnostics": "enCours",
+      "sandboxReplayTakeover": "enCours",
+      "pairSpecificRelations": "enCours",
+      "optionalAerialClash": "enCours",
+      "newMechanics": [
+        "three-slot-native-dummy-sequences",
+        "conditional-post-verdict-team-consignment",
+        "four-character-routes",
+        "physical-archive-relay-survey"
+      ],
+      "sandboxSequenceSlots": 3,
+      "sandboxSequenceMaximumTicks": 960,
+      "archiveSurveyRelays": 3,
+      "archiveSurveyProgressPersistent": false,
+      "optionalTeamConsignment": true
+    }
+  },
+  "v239": {
+    "status": "enCours",
+    "selectableModels": 202,
+    "arenas": 131,
+    "newRosterModels": 0,
+    "newArenas": 0,
+    "individualRoutes": 22,
+    "individualChapters": 88,
+    "modelsWithoutDedicatedRoute": 180,
+    "newCharacterDrawings": 0,
+    "newPaintedCombatPhases": 0,
+    "newTransitArchitecturalSprites": 1,
+    "generatedIsNotIntegratedOrVisuallyAccepted": true,
+    "changes": [
+      {
+        "id": "XT239-INPUT-EDGES",
+        "requirementId": "XT-P0-INPUT",
+        "priority": "P0",
+        "status": "enCours",
+        "scope": "Tampon frontal borné de pressions clavier brèves, consommé par pas natif, avec relâchement neutre et purge aux frontières de cycle de vie.",
+        "runtimeEvidence": [
+          "src/xeno-trials-input-buffer-v239.js",
+          "src/xeno-trials-runtime-v96.js"
+        ],
+        "validationIds": [
+          "XT239-DOCUMENTARY",
+          "XT239-C1-NATIVE-SCOPED-SUITES"
+        ],
+        "physicalDevicesCertified": false,
+        "maximumEdgesPerSide": 64,
+        "maximumSourcesPerSide": 64,
+        "keyboardOwners": 2,
+        "simulationStepHz": 120,
+        "neutralReleaseBetweenTaps": true,
+        "frontendPointerReleaseOutsideButton": true,
+        "frontendDiagnosticPort": "getInputStateV239",
+        "frontendDiagnosticsInBattleSnapshot": false,
+        "postVerdictBattleSnapshotImmutable": true
+      },
+      {
+        "id": "XT239-STAGE-LINKS",
+        "requirementId": "XT-P1-STAGE-LINKS",
+        "priority": "P1",
+        "status": "enCours",
+        "scope": "Premier passage physique volontaire aller-retour entre deux arènes originales compatibles, pour exposition libre locale seulement.",
+        "runtimeEvidence": [
+          "src/xeno-trials-stage-links-v239.js",
+          "src/xeno-trials-engine-v96.js",
+          "src/xeno-trials-transit-art-v239.js",
+          "src/xeno-trials-scale-v110.js",
+          "src/xeno-trials-finishers-v207.js",
+          "src/xeno-trials-finishers-v208.js",
+          "src/xeno-trials-finishers-v209.js",
+          "src/xeno-trials-finishers-v210.js",
+          "src/xeno-trials-finishers-v211.js",
+          "src/xeno-trials-finishers-v212.js",
+          "src/xeno-trials-finishers-v221.js",
+          "src/xeno-trials-finishers-v222.js"
+        ],
+        "validationIds": [
+          "XT239-DOCUMENTARY",
+          "XT239-C1-NATIVE-SCOPED-SUITES"
+        ],
+        "newArenas": 0,
+        "canonExactApproval": false,
+        "stageIds": [
+          "containment-deck",
+          "tantalus-cargo"
+        ],
+        "usefulAperture": {
+          "width": 600,
+          "height": 390
+        },
+        "consentTicks": 180,
+        "transitTicks": 36,
+        "cooldownTicks": 180,
+        "localFreeDuelOnly": true,
+        "assistsAdmitted": false,
+        "clashAdmitted": false,
+        "physicalTranslationX": [
+          -1800,
+          1800
+        ],
+        "completeBaseSilhouettesIncludingTails": true,
+        "currentStageFinisherFixturesResolved": true,
+        "originConfigAndResultProvenancePreserved": true,
+        "finishersDisabledAfterTransit": false
+      },
+      {
+        "id": "XT239-ASSIST-COUNTERPLAY",
+        "requirementId": "XT-P2-ASSISTS",
+        "priority": "P2",
+        "status": "enCours",
+        "scope": "Riposte native existante après parade melee contre soutien light/heavy matérialisé, ciblant uniquement son instance de déploiement.",
+        "runtimeEvidence": [
+          "src/xeno-trials-assist-counterplay-v239.js",
+          "src/xeno-trials-assists-v232.js",
+          "src/xeno-trials-engine-v96.js"
+        ],
+        "validationIds": [
+          "XT239-DOCUMENTARY",
+          "XT239-C1-NATIVE-SCOPED-SUITES"
+        ],
+        "newRosterModels": 0,
+        "recoveryTicks": 42,
+        "exitTicks": 18,
+        "counterMeterCost": 100,
+        "profiles": [
+          "light",
+          "heavy"
+        ],
+        "projectileParry": false,
+        "existingCasteEffectsPreserved": true,
+        "newRewards": false,
+        "activeTargetFallback": false,
+        "staticProfileChecksNotCombatJourneys": 404
+      },
+      {
+        "id": "XT239-TRANSIT-ART",
+        "requirementId": "XT-P1-STAGE-LINKS",
+        "priority": "P1",
+        "status": "enCours",
+        "scope": "Un sprite architectural original MIRE pour la porte physique, transparent et séparé de l’autorité de collision.",
+        "runtimeEvidence": [
+          "src/xeno-trials-transit-art-v239.js",
+          "assets/openai/xeno-trials-v239/architecture/mire-transit-frame.png"
+        ],
+        "validationIds": [
+          "XT239-DOCUMENTARY",
+          "XT239-C1-NATIVE-SCOPED-SUITES"
+        ],
+        "newCharacterDrawings": 0,
+        "newPaintedCombatPhases": 0,
+        "generatedIsNotIntegratedOrVisuallyAccepted": true,
+        "canonExactApproval": false,
+        "assetSha256": "8873f24856d1011fda262286cb1dc0f585fa38e8e341c73036c6f5b75f0aa8bf",
+        "sourceDimensions": {
+          "width": 1536,
+          "height": 1024
+        },
+        "styleReference": "assets/openai/xeno-trials-v205/stages/containment-deck.png",
+        "newArchitecturalSprites": 1,
+        "thresholdSourceY": 934,
+        "pngUneditedAfterGeneration": true,
+        "nativeAperture": {
+          "width": 600,
+          "height": 390
+        }
+      }
+    ],
+    "canonExactApproval": false,
+    "nativeSourceHash": "4b694b2d7c7ec2b52cef09f8b54e0fa10d1f1d2e03bdf9fe06f8ee3660ad2da5",
+    "nativeCoreModules": 134,
+    "sourceCandidate": "C2-CSS-only-after-C1"
+  },
+  "earlierV239TargetedEvidence": [
+    {
+      "kind": "c1-input-runtime-and-legacy",
+      "totalCases": 115,
+      "newInputCases": 64,
+      "newRuntimeCases": 20,
+      "includedHistoricalCases": 31,
+      "status": "passed-source-only",
+      "log": "/workspace/tantalus-inventory/reprise-v239/input/c1-public-native-tests.log",
+      "notAdditiveToFinalGroup": true
+    },
+    {
+      "kind": "c1-stage-finishers-and-replay",
+      "totalCases": 167,
+      "stageCases": 27,
+      "includedOtherHistoricalCases": 140,
+      "status": "passed-source-only",
+      "log": "/workspace/tantalus-inventory/reprise-v239/assists/c1-public-focused.tap",
+      "notAdditiveToFinalGroup": true,
+      "twoDestinationJourneysStartAtTrueSpawns": true,
+      "finisherProjectionFixturesAreNotAdditionalJourneys": true
+    }
+  ],
+  "historicalC0V239": {
+    "sourceCommit": "e57d2cbfd2ce71ae9e2d0740bbd6c2c2efdcc63e",
+    "published": false,
+    "validations": [
+      {
+        "id": "XT239-DOCUMENTARY",
+        "kind": "source-documentation-audit",
+        "status": "passed",
+        "reportedBy": "/root/release_v239",
+        "scopeAllRequirements": true,
+        "execution": "python /workspace/tantalus-inventory/reprise-v239/audit/check-docs-v239.py",
+        "checks": 12357,
+        "markdownLinks": 10,
+        "externalSourceHashes": 3,
+        "sourceObjectsUnchanged": 6,
+        "scope": "Source structures, immutable source objects, mappings, runtime paths and route/roster identity only; no gameplay/browser/build/freeze acceptance.",
+        "gameplayTestsRun": false,
+        "receiptFreezeExecuted": false,
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v239/audit/documentary-check.json"
+      },
+      {
+        "id": "XT239-NATIVE-SCOPED-SUITES",
+        "kind": "focused-native-source-suites",
+        "status": "passed-source-only",
+        "reportedBy": "/root",
+        "requirementIds": [
+          "XT-P0-INPUT",
+          "XT-P0-UI",
+          "XT-P1-STAGE-LINKS",
+          "XT-P2-ASSISTS"
+        ],
+        "newCases": 140,
+        "suiteCases": {
+          "inputBuffer": 64,
+          "runtime": 19,
+          "stageLinks": 22,
+          "assistCounterplay": 16,
+          "transitArt": 8,
+          "ui": 11
+        },
+        "singleGroupedExecution": false,
+        "historicalCasesNotAdded": true,
+        "sourceHash": "4b694b2d7c7ec2b52cef09f8b54e0fa10d1f1d2e03bdf9fe06f8ee3660ad2da5",
+        "nativeCoreModules": 134,
+        "scope": "Six scoped suites pass on stable source. Final full native/historical suites, committed packages, browser and publication remain separate. Focused reruns are never added to the final total.",
+        "sourceProofPath": "/workspace/tantalus-inventory/reprise-v239/input/integration-pointer-final-tests.log",
+        "sourceProofSha256": "b5ae2476eb5e260941f153b07cbce7f0c6012fb13a19fc660b2caa8681ac7d17",
+        "inputAndRuntimeCasesInThisLog": 83,
+        "uiCasesReportedByRoot": 11,
+        "fixtures": [
+          "DOM/RAF/Canvas/images/clock host doubles",
+          "Initial signed assist positions and gauges; one reserve low-HP fixture",
+          "Detached malformed geometry/proof rejection fixtures"
+        ],
+        "finalBuildAcceptanceClaim": false,
+        "browserAcceptanceClaim": false
+      }
+    ],
+    "earlierV239TargetedEvidence": [
+      {
+        "kind": "native-passages",
+        "cases": 22,
+        "status": "passed-source-only",
+        "log": "/workspace/tantalus-inventory/reprise-v239/stages/native.tap",
+        "notAdditiveToFinalGroup": true,
+        "scope": "True-spawn native walks both directions, reciprocal arrival, strict replay, legitimate damage/KO, lifecycle and negative fixtures; JSON test snapshot is not public UI restore. A live parry opening or outstanding absolute parry cooldown blocks passage; transit cannot accelerate its next admission."
+      },
+      {
+        "kind": "native-assist-counterplay",
+        "newCases": 16,
+        "includedHistoricalCases": 34,
+        "totalCases": 50,
+        "status": "passed-source-only",
+        "log": "/workspace/tantalus-inventory/reprise-v239/assists/native-focused.tap",
+        "notAdditiveToFinalGroup": true,
+        "fixtures": [
+          "Initial signed positions and full gauge",
+          "One initial reserve low-HP fixture",
+          "Malformed detached negative proofs"
+        ],
+        "scope": "Canonical replay separately earns gauge by12native light hits; two light/heavy fixtures and warrior replay show0active counter-contact damage. No blanket immunity from native caste effects."
+      },
+      {
+        "kind": "transit-art",
+        "cases": 8,
+        "status": "passed-source-only",
+        "log": "/workspace/tantalus-inventory/reprise-v239/art/node-transit-art-v239.log",
+        "logSha256": "26dd2d6a60dc44734047acd9eb3227a9bad6ba8a6aa448c5695421494d4b8b25",
+        "notAdditiveToFinalGroup": true,
+        "scope": "PNG hash/alpha/native-clearance dimensions, threshold anchoring and renderer host fixtures; isolated contact sheet is not gameplay."
+      },
+      {
+        "kind": "ui",
+        "cases": 11,
+        "status": "passed-source-only",
+        "reportedBy": "/root",
+        "notAdditiveToFinalGroup": true,
+        "scope": "Exhibition boundary, schema/replay and UI fixture checks; no browser or package acceptance."
+      }
+    ],
+    "native": {
+      "tests": 3528,
+      "pass": 3527,
+      "fail": 1,
+      "failure": "Legacy V157 post-verdict battle snapshot included mutable frontend input diagnostics.",
+      "log": "/workspace/tantalus-inventory/reprise-v239/audit/c0/final-native.log",
+      "sha256": "552e429d8069870e8910861e340fade87136dfdb5cfe9f187e0aeafb2025c77a"
+    },
+    "history": {
+      "tests": 246,
+      "pass": 246,
+      "fail": 0,
+      "log": "/workspace/tantalus-inventory/reprise-v239/audit/c0/final-history.log",
+      "sha256": "7f5391db15a548f3d066d94cad7bc0c289994d84b24dedb82a3f55b93da1b6dc",
+      "finishedNaturally": true
+    },
+    "resultsTransferredToC1": false,
+    "scope": "Preserved candidate evidence only. C0 native run failed; its history success is not a C1 acceptance."
+  },
+  "historicalC1V239": {
+    "sourceCommit": "739db82a8c618137b7dd0c63c2ccd16ec21604c2",
+    "native": {
+      "tests": 3534,
+      "pass": 3534,
+      "fail": 0,
+      "newCasesIncluded": 146,
+      "log": "/workspace/tantalus-inventory/reprise-v239/audit/c1-release/final-native.log",
+      "sha256": "7843d0d5fbaec7a253e1df7afb832f969cf87ee2e001535b833d8dc8398279b4"
+    },
+    "history": {
+      "tests": 246,
+      "pass": 246,
+      "fail": 0,
+      "log": "/workspace/tantalus-inventory/reprise-v239/audit/c1-release/final-history.log",
+      "sha256": "2e5c51c6f4a606a996f5ad34ffe30e628ed628e10f33fc289bc39c76cd811283",
+      "transferredToC2": false
+    },
+    "scope": "C1 executions retained with exact commit. Native logic may be accepted at C2 only after all724srcJS and221suite files prove identical; C2 CSS/browser/history/build/offline checks remain separate."
+  },
+  "v239C2UiCorrection": {
+    "scope": "Individual active outro only; teamoffered/playing excluded",
+    "newDuelHiddenDuringIndividualOutro": true,
+    "shortLandscapeSkip": "topbezel-safe-area min44px",
+    "portraitSkipBottom": "tablet-dock+118px",
+    "skipPositionTransition": "none-in-two-compact-media-queries",
+    "javaScriptChangedFromC1": false,
+    "nativeCoreChangedFromC1": false,
+    "nativeSourceHash": "4b694b2d7c7ec2b52cef09f8b54e0fa10d1f1d2e03bdf9fe06f8ee3660ad2da5",
+    "nativeCoreModules": 134,
+    "newCases": 146,
+    "finalBrowserAcceptanceClaim": false,
+    "physicalDeviceCertification": false
+  }
+}

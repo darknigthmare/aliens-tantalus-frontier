@@ -934,6 +934,11 @@ function setupXenoTrialsUiV96() {
       if (dossier) { dossier.open = true; dossier.querySelector('summary')?.focus({ preventScroll: true }); dossier.scrollIntoView?.({ block: 'nearest' }); }
     },
     getProgress: () => saveSystem.data.xenoTrialsV96,
+    getOwnerIdV233: () => `${saveSystem.profile}:${saveSystem.data.createdAt}`,
+    ensureTournamentOwnerV233: () => {
+      if (saveSystem.readSlotV78(saveSystem.profile).status === 'empty') saveSystem.commit();
+      return true;
+    },
     canCommit: () => ownsTimelineV84(xenoTrialsOwnerV96) && activeView === 'xenotrials' && !creatorOwnerV84,
     onCommit: state => { saveSystem.commit({ xenoTrialsV96: state }); renderClock(); },
     onReturn: () => showView('hub')
@@ -6381,6 +6386,7 @@ async function boot() {
   // V188 spec 015 QA hook: the same pod action as E at the pod (the sequence can be skipped), and the dialogs.
   globalThis.__ATF_VOYAGE_V188__ = { ui: voyageUiV188, sleep: (options = {}) => voyageUiV188.podAction(options), pending: () => voyagePendingV188(saveSystem.data) };
   globalThis.__ATF_XENO_TRIALS_V96__ = {
+    archiveWalk: () => xenoTrialsUiV96?.archiveWalkRuntimeV237?.getState() || null,
     open: () => showView('xenotrials'),
     snapshot: () => ({ progress: clone(saveSystem.data.xenoTrialsV96), match: xenoTrialsUiV96?.runtime?.getState() || null })
   };

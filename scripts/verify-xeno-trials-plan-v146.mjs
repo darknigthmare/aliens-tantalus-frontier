@@ -10,7 +10,10 @@ const root = new URL('../docs/forge/xeno-trials/', import.meta.url);
 const read = name => readFileSync(new URL(name, root));
 const plan = JSON.parse(read('xeno-trials-plan-v146.json'));
 const manifest = JSON.parse(read('manifest-v146.json'));
-const ids = new Set(XENO_TRIALS_FIGHTERS_V96.map(f => f.id));
+// The V146 plan covers the 189 fighters published at the time; the V209-V210
+// recruits ported from Xeno Trials V250 follow (their plans: docs/forge/xeno-trials/V209-GAMEPLAY.md onward).
+const PLANNED_FIGHTERS_V146 = XENO_TRIALS_FIGHTERS_V96.slice(0, 189);
+const ids = new Set(PLANNED_FIGHTERS_V146.map(f => f.id));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 test('V146 is a planning artifact, not a runtime implementation or fidelity approval', () => {
@@ -24,10 +27,10 @@ test('V146 is a planning artifact, not a runtime implementation or fidelity appr
 });
 test('every current fighter ID is covered once, without dropping a variant', () => {
   const roster = plan.tables['02_Roster'];
-  assert.equal(roster.rows.length, XENO_TRIALS_FIGHTERS_V96.length);
+  assert.equal(roster.rows.length, PLANNED_FIGHTERS_V146.length);
   assert.deepEqual(new Set(roster.rows.map(r => r[0])), ids);
   assert.deepEqual(new Set(plan.currentFighterIds), ids);
-  const current = new Map(XENO_TRIALS_FIGHTERS_V96.map(f => [f.id, f]));
+  const current = new Map(PLANNED_FIGHTERS_V146.map(f => [f.id, f]));
   for (const row of roster.rows) {
     assert.equal(row[1], current.get(row[0]).label);
     assert.equal(row[2], current.get(row[0]).family);
