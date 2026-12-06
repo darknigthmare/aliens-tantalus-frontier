@@ -38,6 +38,9 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'Aucune progression dans ce carnet.': 'No progress in this logbook.', 'DISCRÈTE': 'QUIET', 'LAMPE ALLUMÉE · L': 'LAMP ON · L', 'Retour à l’expédition': 'Back to the expedition' }
   },
   'alien-isolation': {
+    // RM-5-b-3: in English the wrapper opens the English copy of the served game page (same code, same save).
+    frames: [{ selector: '#isolation-game', language: 'en', src: '/dlc/expedition-english/alien-isolation/game.html' },
+      { selector: 'a[href="./game.html"]', language: 'en', attribute: 'href', href: '/dlc/expedition-english/alien-isolation/game.html' }],
     frameTitle: { fr: 'Alien: Isolation — Tantalus Frontier', en: 'Alien: Isolation — Tantalus Frontier' },
     voice: [
       { from: 'PROTOTYPE 0.8.0 · UNE STATION, DES CHEMINS', fr: 'SEVASTOPOL · UNE STATION, DES CHEMINS', en: 'SEVASTOPOL · ONE STATION, MANY PATHS' },
@@ -55,7 +58,10 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'SYNTONISEUR DE SÉCURITÉ': 'SECURITY TUNER', 'REPRODUIRE LA SÉQUENCE · LE TEMPS CONTINUE': 'REPEAT THE SEQUENCE · TIME KEEPS RUNNING', 'ANNULER': 'CANCEL', 'SIGNAL PERDU': 'SIGNAL LOST',
       'VOUS N’ÊTES': 'YOU ARE', 'PAS SEULE.': 'NOT ALONE.', 'Évitez la course près des conduits. Un casier n’est sûr que si personne ne vous a vue entrer. Le détecteur indique une présence, pas une route sans danger.': 'Do not run near the ducts. A locker is only safe if no one saw you go in. The tracker shows a presence, not a safe route.',
       'REPRENDRE À LA SAUVEGARDE': 'RESUME FROM THE SAVE', 'MENU PRINCIPAL': 'MAIN MENU', 'DERNIÈRE TRANSMISSION': 'LAST TRANSMISSION', 'UNE LUMIÈRE': 'A LIGHT', 'DANS LE VIDE.': 'IN THE VOID.',
-      'OUVRIR LE CODEX': 'OPEN THE CODEX', 'RETOURNER AU MENU': 'BACK TO THE MENU' }
+      'OUVRIR LE CODEX': 'OPEN THE CODEX', 'RETOURNER AU MENU': 'BACK TO THE MENU',
+      // Values the English copy keeps because the game compares them (sound captions, a panel key) and the visual pack adapter.
+      'À GAUCHE': 'LEFT', 'À DROITE': 'RIGHT', 'PAS LOURDS': 'HEAVY FOOTSTEPS', 'PAS MÉCANIQUES': 'MECHANICAL FOOTSTEPS', 'PAS RAPIDES': 'QUICK FOOTSTEPS', 'SAS / PRESSION': 'AIRLOCK / PRESSURE', 'SOUVENIR': 'MEMORY',
+      'Détecteur de mouvements': 'Motion tracker', 'Lampe torche': 'Torch', 'Syntoniseur de sécurité': 'Security tuner', 'Lance-flammes': 'Flamethrower', 'Équipement acquis': 'Equipment acquired' }
   },
   'aliens-1986': {
     // RM-5-b-3: in English the wrapper opens the English copy of the served page (same code, same save).

@@ -14,6 +14,7 @@ import { dirname, join, posix, resolve } from 'node:path';
 export const EXPEDITION_ENGLISH_ROOT_20261206 = 'dlc/expedition-english';
 // BEGIN EXPEDITION ENGLISH FILES (regenerated from the builder's outputs; one block per translated expedition)
 export const EXPEDITION_ENGLISH_PUBLIC_FILES_20261206 = Object.freeze([
+  Object.freeze({ path: 'dlc/expedition-english/alien-isolation/game.html', bytes: 1084609, sha256: '86751975bc14dafab49e9eea0a5f7c9a1e898fd95c3a3861e11e7d751d2ad862' }),
   Object.freeze({ path: 'dlc/expedition-english/aliens-1986/game.html', bytes: 1455983, sha256: 'ba6ddffb0a1b7251c7948f0d3966a22e9a00e6b18cbffe81e01b1659d6259354' }),
   Object.freeze({ path: 'dlc/expedition-english/avp-2004/index.html', bytes: 6066619, sha256: 'a201ae17bd3ee63a6817cd7aa5533796bc68b9e42d32e4bb2f064762936fcb6f' })
 ]);
