@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><base href="/dlc/alien-earth/v12/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101e20"><meta name="description" content="Alien: Earth — The children of Neverland. Unofficial playable adaptation of season 1 for the Tantalus Frontier project.">
+<title>Alien: Earth — The children of Neverland</title>
+<link rel="stylesheet" href="earth.css">
+<!-- Owner decision 2026-12-06: a declared icon, so Chromium no longer asks for a /favicon.ico that does not exist (intermittent 404). -->
+<link rel="icon" type="image/png" href="/assets/openai/pwa/tantalus-frontier-icon-192-v68.png">
+</head>
+<body>
+<div id="shell" data-state="title">
+<header id="hud" class="hud" aria-label="Mission status">
+ <button class="wordmark" data-act="pause" aria-label="Open the menu">ALIEN<span>EARTH</span></button>
+ <div class="location"><small id="chapterLabel">NEVERLAND</small><strong id="roomLabel">A second birth</strong></div>
+ <div class="vitals"><span id="povLabel">Wendy</span><div class="bars"><div class="bar hp" title="Integrity"><i id="healthBar"></i></div><div class="bar energy" title="Energy"><i id="energyBar"></i></div></div><span id="ammoLabel"></span><span id="gearLabel" title="U: kits · B: beacons · ⌑: cartridges"></span></div>
+ <span id="situationLabel" class="situation"></span><nav class="hud-nav" aria-label="Files and menu"><button data-act="map" title="Map · Tab">Map</button><button data-act="fidelity" title="References · 5">Reference</button><button data-act="codex" title="Files · K">Files</button><button data-act="bag" title="Gear · I">Sac</button><button data-act="sensors" title="Receiver · 2">Probes</button><button data-act="journal" title="Journal · O">Journal</button><button data-act="pause" aria-label="Pause">Ⅱ</button></nav>
+</header>
+<main id="stage" class="stage">
+ <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Alien: Earth play area. Horizontal and depth movement; E to interact."></canvas>
+ <div id="toast" class="toast" role="status" aria-live="polite"></div>
+ <div id="touch" class="touch" aria-label="Touch controls">
+  <div><button data-hold="ArrowLeft" aria-label="Left">←</button><button data-hold="ArrowUp" aria-label="Back">↑</button><button data-hold="ArrowDown" aria-label="Forward">↓</button><button data-hold="ArrowRight" aria-label="Right">→</button></div>
+  <div><button data-hold="Digit1" aria-label="Place a probe">1</button><button data-act="sensors" aria-label="Probe receiver">2</button><button data-hold="KeyE" aria-label="Interact">E</button><button data-hold="KeyF" aria-label="Push back">F</button><button data-hold="KeyJ" aria-label="Fire">J</button><button data-hold="KeyB" aria-label="Sound beacon">B</button><button data-hold="KeyN" aria-label="Field survey">N</button><button data-hold="KeyX" aria-label="Door lock">X</button><button data-hold="KeyG" aria-label="Listen at the door">G</button><button data-hold="KeyT" aria-label="Reassure">T</button><button data-hold="KeyM" aria-label="Repair the lock">M</button><button data-hold="KeyP" aria-label="Carry or set down">P</button></div>
+ </div>
+ <section id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="modalHeading"><div id="panel" class="panel"></div></section>
+</main>
+<div id="guideLabel" class="guide-strip" aria-live="polite"></div><footer class="readout"><span id="objectiveLabel">The children of Neverland</span><span id="interactionLabel">Q/D · Z/S · E interact</span><span id="saveLabel" aria-live="polite">SEASON 1</span></footer>
+</div>
+<input id="importFile" type="file" accept="application/json,.json" hidden>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="/dlc/expedition-english/alien-earth/src/alien-earth-ui.js"></script>
+<!-- Owner decisions 2026-12-06 (RM-5-b-2): the host voice layer, in the game's language. -->
+<script type="module">import { installExpeditionVoiceV188 } from '/src/dlc-voice-v188.js'; installExpeditionVoiceV188(window, { expedition: 'alien-earth' });</script>
+</body>
+</html>

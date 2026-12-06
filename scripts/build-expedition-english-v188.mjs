@@ -15,6 +15,7 @@
 //   - a body used anywhere as an object key, an index, a `case` label or one side of an equality is never replaced
 //     (it is data, not text): the table must not list it (the build fails on such an entry);
 //   - every `${…}` expression and every escape of a key must appear unchanged in its English text;
+//   - a file may list reviewed `patches` (exact code, matched once) when its copy lives at another path;
 //   - relative URLs of a copied HTML page keep pointing at the reviewed files (a <base> element), and the relative
 //     imports of a copied module point at the reviewed modules unless that module is copied too.
 //
@@ -290,6 +291,16 @@ function translateJsonText(text, table, used) {
   return [JSON.stringify(value, null, /\n\s+"/.test(text) ? 1 : 0) + (text.endsWith('\n') ? '\n' : ''), counter.n];
 }
 
+/** A relative script of a copied page that is copied too is loaded from its English copy (the <base> would reach the reviewed one). */
+function rehomeScripts(html, sourcePath, copied) {
+  const sourceDir = posix.dirname(sourcePath);
+  return html.replace(/(<script\b[^>]*\bsrc=")(\.?\.?\/?[^"/:][^":]*)(")/g, (whole, lead, spec, tail) => {
+    if (spec.startsWith('/')) return whole;
+    const target = posix.normalize(posix.join(sourceDir, spec));
+    return copied.has(target) ? lead + '/' + copied.get(target) + tail : whole;
+  });
+}
+
 /** Relative module specifiers of a copied module point at the reviewed module, unless that module is copied too. */
 function rehomeImports(code, sourcePath, outputPath, copied) {
   const sourceDir = posix.dirname(sourcePath), outputDir = posix.dirname(outputPath);
@@ -327,11 +338,20 @@ export async function buildExpeditionEnglishV188(id, { read = path => readFileSy
     if (file.kind === 'html') {
       [text, count] = translateHtml(text, table, used, blocked, file);
       text = text.replace(/<html lang="fr"/, '<html lang="en"');
-      const base = '/' + posix.dirname(file.source) + '/';
+      // `served`: the URL path of the reviewed page when it is not served at its source path (Alien: Earth is served
+      // from dlc/alien-earth/v12/, its sources live in modules/alien-earth/v12/).
+      const base = '/' + posix.dirname(file.served || file.source) + '/';
       if (!/<base\s/i.test(text)) text = text.replace(/<head>/i, `<head><base href="${base}">`);
+      text = rehomeScripts(text, file.source, copied);
     } else if (file.kind === 'js') {
       [text, count] = translateCode(text, table, used, blocked);
       text = rehomeImports(text, file.source, file.output, copied);
+      // `patches`: reviewed exact code changes a copy at another path needs (Alien: Earth recognises its host page by
+      // its path); each `from` must occur exactly once in the translated module.
+      for (const [from, to] of file.patches || []) {
+        if (text.split(from).length !== 2) throw new Error(`Patch for ${file.source} must match exactly once: ${from.slice(0, 60)}`);
+        text = text.replace(from, () => to);
+      }
     } else if (file.kind === 'json') {
       [text, count] = translateJsonText(text, table, used);
     } else throw new Error(`Unknown kind ${file.kind}`);

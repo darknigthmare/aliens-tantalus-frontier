@@ -10,7 +10,7 @@ import { EXPEDITION_ENGLISH_TABLES_V188, EXPEDITION_ENGLISH_ROOT_V188, buildExpe
 import { EXPEDITION_ENGLISH_PUBLIC_FILES_20261206, EXPEDITION_ENGLISH_SOURCE_ONLY_20261206, expeditionEnglishPathAdmission20261206,
   verifyExpeditionEnglish20261206 } from './public-expedition-english-20261206.mjs';
 import { EXPEDITION_VOICE_TEXTS_V188 } from '../src/dlc-voice-texts-v188.js';
-import { EXPEDITION_FRAME_TARGETS_V188, EXPEDITION_VOICE_CACHE_LIMIT_V188, compileExpeditionVoiceV188, followExpeditionFrameV188 }
+import { EXPEDITION_FRAME_TARGETS_V188, EXPEDITION_VOICE_CACHE_LIMIT_V188, compileExpeditionVoiceV188, followExpeditionFrameV188, installExpeditionVoiceV188 }
   from '../src/dlc-voice-v188.js';
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 
@@ -69,7 +69,7 @@ test('RM-5-b-3: same code, same saves — only text changes; scripts still parse
 test('RM-5-b-3: the language follows the saved setting — English copies in English, the reviewed French pages unchanged in French', () => {
   for (const id of TRANSLATED) {
     const spec = EXPEDITION_VOICE_TEXTS_V188[id];
-    const targets = [spec.englishTarget, ...(spec.frames || []).filter(rule => rule.language === 'en').map(rule => rule[rule.attribute || 'src'] ?? rule.src)].filter(Boolean);
+    const targets = [spec.englishTarget, spec.englishPage?.to, ...(spec.frames || []).filter(rule => rule.language === 'en').map(rule => rule[rule.attribute || 'src'] ?? rule.src)].filter(Boolean);
     assert.ok(targets.length >= 1, `${id} opens its English copy in English`);
     for (const target of targets) {
       const path = target.replace(/^\//, '').split('?')[0];
@@ -78,6 +78,22 @@ test('RM-5-b-3: the language follows the saved setting — English copies in Eng
     for (const rule of spec.frames || []) assert.equal(rule.language, rule.language === 'fr' ? 'fr' : 'en', `${id}: no French rule rewrites the reviewed page`);
     if (Object.hasOwn(EXPEDITION_FRAME_TARGETS_V188, id)) assert.ok(!EXPEDITION_FRAME_TARGETS_V188[id].includes('expedition-english'), `${id}: French target unchanged`);
   }
+  // A page opened on its own (Alien: Earth) leaves for its English copy only in English, at the top level, from its French paths.
+  const page = EXPEDITION_VOICE_TEXTS_V188['alien-earth'].englishPage;
+  const visit = (language, pathname) => {
+    const moves = [], win = { document: { documentElement: {} }, location: { pathname, search: '?a=1', hash: '', replace: url => moves.push(url) } };
+    win.top = win;
+    // Past the English check the layer needs a browser window; only the navigation decision is observed here.
+    let installed;
+    try { installed = installExpeditionVoiceV188(win, { expedition: 'alien-earth', language }); } catch { installed = 'installs in place'; }
+    return { moves, installed };
+  };
+  const english = visit('en', '/dlc/alien-earth/v12/index.html');
+  assert.deepEqual(english.moves, [page.to + '?a=1']);
+  assert.equal(english.installed, null);
+  const french = visit('fr', '/dlc/alien-earth/v12/');
+  assert.equal(french.moves.length, 0);
+  assert.notEqual(french.installed, null);
   const layer = read('src/dlc-voice-v188.js');
   assert.match(layer, /language === 'en' && spec\.englishTarget \? spec\.englishTarget : EXPEDITION_FRAME_TARGETS_V188\[id\]/);
 });

@@ -180,6 +180,13 @@ export function installExpeditionVoiceV188(win, { expedition, language = readExp
   if (!doc || doc[INSTALLED]) return doc?.[INSTALLED] || null;
   const voice = compileExpeditionVoiceV188(expedition, language);
   if (!voice) return null;
+  // RM-5-b-3: an expedition opened as its own page (not in the host frame) goes to its English copy when the game is
+  // saved in English (`englishPage`: the French page's paths and the copy's path). The copy installs the layer again.
+  const englishPage = language === 'en' && win === win.top ? voice.spec.englishPage : null;
+  if (englishPage && englishPage.from.includes(win.location.pathname)) {
+    win.location.replace(englishPage.to + win.location.search + win.location.hash);
+    return null;
+  }
   Object.defineProperty(doc, INSTALLED, { value: voice });
   if (language === 'en') { try { doc.documentElement.lang = 'en'; } catch { /* Read-only document. */ } }
   leaveFrameOnHostReturn(win);

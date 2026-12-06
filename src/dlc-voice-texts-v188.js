@@ -8,6 +8,7 @@
 //     the expedition's own French (the remaining French-only text is listed in docs/development/AUDIT_CONTENU_V188.md).
 //   - `englishTarget` / `frames` (language 'en'): the expedition's English copy (RM-5-b-3, dlc/expedition-english/,
 //     scripts/build-expedition-english-v188.mjs), opened instead of the French page when the game is in English.
+//   - `englishPage` (an expedition that is its own page, not framed): its French paths and its English copy.
 // Titles of the franchise and its places are kept as published (Aliens, Hadley's Hope, Sevastopol, LV-178…).
 const FAN = {
   avp: { fr: 'Crédits · œuvre de fan d’après Alien vs. Predator (2004), sans lien avec les ayants droit.', en: 'Credits · fan work after Alien vs. Predator (2004), not affiliated with the rights holders.' },
@@ -122,6 +123,7 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'Film cinéma': 'Theatrical film', 'non couvert': 'not covered' }
   },
   'alien-earth': {
+    englishPage: { from: ['/dlc/alien-earth/v12/', '/dlc/alien-earth/v12/index.html'], to: '/dlc/expedition-english/alien-earth/index.html' },
     voice: [
       { from: 'Adaptation non officielle de la saison 1 · contient des révélations.', fr: FAN.earth.fr, en: FAN.earth.en },
       { from: 'Dialogues et plans originaux. Version 12.0.0 · Les enfants de Neverland.', fr: 'Dialogues et plans originaux · Les enfants de Neverland.', en: 'Original dialogue and maps · The children of Neverland.' },
