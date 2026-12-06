@@ -71,15 +71,22 @@
       <nav id="title-menu" class="title-menu" aria-label="Menu principal" data-i18n-aria="title.menu" hidden>
         <button id="title-continue" type="button">CONTINUER</button>
         <button id="title-new" type="button" data-confirm="false" data-i18n="title.new">NOUVELLE PARTIE</button>
-        <button id="title-dlc" type="button">EXTENSIONS</button>
-        <button id="title-river-of-pain" type="button">FLEUVE DE LA DOULEUR</button>
+        <button id="title-dlc" type="button" aria-controls="title-dlc-menu">EXTENSIONS</button>
         <button id="title-forge" type="button" data-i18n="title.forge">FRONTIER FORGE</button>
-        <a id="title-expeditions" href="/dlc/" aria-label="Expéditions : La Mer des Chagrins">EXPÉDITIONS · DLC</a>
+        <button id="title-options" type="button" data-i18n="title.options">SYSTÈME</button>
+      </nav>
+      <nav id="title-dlc-menu" class="title-menu title-dlc-menu" aria-label="Extensions" hidden>
+        <p class="title-dlc-heading">EXTENSIONS · DLC</p>
+        <button id="title-dlc-avp" type="button" data-dlc-expedition="avp-2004">AVP · SOUS LA GLACE</button>
+        <button id="title-dlc-isolation" type="button" data-dlc-expedition="alien-isolation">ALIEN: ISOLATION</button>
+        <button id="title-river-of-pain" type="button">FLEUVE DE LA DOULEUR</button>
         <button id="title-aliens1986" type="button">ALIENS (1986)</button>
         <button id="title-alien-earth" type="button">ALIEN: EARTH</button>
         <button id="title-covenant" type="button">ALIEN: COVENANT</button>
-        <button id="title-hors-des-ombres" type="button">HORS DES OMBRES · DLC</button>
-        <button id="title-options" type="button" data-i18n="title.options">SYSTÈME</button>
+        <button id="title-hors-des-ombres" type="button">ALIEN : HORS DES OMBRES</button>
+        <a id="title-expeditions" href="/dlc/" aria-label="Alien : La Mer des Chagrins — page des expéditions">ALIEN : LA MER DES CHAGRINS</a>
+        <button id="title-blackout" type="button">ALIEN: BLACKOUT</button>
+        <button id="title-dlc-back" type="button">RETOUR</button>
       </nav>
       <p id="title-profile-status" class="title-profile-status">PROFIL 1 · SAUVEGARDE LOCALE</p>
     </div>

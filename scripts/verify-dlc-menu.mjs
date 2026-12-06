@@ -200,7 +200,9 @@ function hostLaunchFixture({ fail = false, unload = false, initialContext = null
   const body = appSource.match(/function launchDlcExpedition\(entry\) \{([\s\S]*?)\n\}/)?.[1];
   const aliensBody = appSource.match(/onAliens1986: \(\) => \{([\s\S]*?)\n  \},/)?.[1];
   assert.ok(body && aliensBody, 'production shared launcher and Aliens title callback are present');
-  assert.match(appSource, /onLaunch: launchDlcExpedition\b/, 'AVP uses the shared launcher');
+  // Owner decision 2026-12-06: AVP and Isolation open from the title's DLC menu through the same shared launcher.
+  assert.match(appSource, /onDlcExpedition: \(id\) => launchTitleDlcV188\(expeditionById\(id\)/, 'AVP uses the shared launcher');
+  assert.match(appSource, /function launchTitleDlcV188\(entry, label, button\) \{[\s\S]*?launchDlcExpedition\(entry\);/);
   const calls = [], context = { standaloneContext: initialContext, leavingForEarthV12: false, failNavigation: fail,
     hubEngine: { stop: commit => calls.push(['hub', commit]) }, engine: { stop: () => calls.push(['engine']) },
     bioforgeRuntimeV80: { stop: options => calls.push(['bioforge', options]) }, xenoTrialsUiV96: { close: () => calls.push(['trials']) },

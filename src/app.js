@@ -199,6 +199,7 @@ import { resolveWeaponVisualProfileV63 } from './weapon-visual-runtime-v63.js';
 import { hasProvisionalPlaqueV188 } from './weapon-provisional-plaque-v188.js';
 import { getVehicleDeploymentGateV60, VEHICLE_DEPLOYMENT_ATLAS_REQUIRED_V122 } from './vehicle-deployment-gates-v60.js';
 import { TitleScreenController } from './title-screen-v61.js';
+import { expeditionById } from './dlc-menu.js';
 import { TitleSceneControllerV79 } from './title-scene-v79.js';
 import { getTitleSceneShipOptionsV87, sanitizeTitleScenePresentationV79 } from './title-scene-catalog-v79.js';
 import { getExcelWeaponBridgeV63 } from './excel-content-bridge-v63.js';
@@ -1073,7 +1074,11 @@ const titleScreen = new TitleScreenController({
     return false;
   },
   onForge: () => openForgeContext(),
-  onDlc: () => { void openDlcExtensions(); },
+  // Owner decision 2026-12-06 (DLC menu, RM-7): AVP, Isolation and Blackout open from the title's DLC menu,
+  // through the same protected launcher as the other expeditions; each keeps its own saves.
+  onDlcExpedition: (id) => launchTitleDlcV188(expeditionById(id), id === 'alien-isolation' ? 'Alien: Isolation' : 'AVP',
+    id === 'alien-isolation' ? titleScreen.isolationButton : titleScreen.avpButton),
+  onBlackout: () => launchTitleDlcV188(BLACKOUT_EXPEDITION_V188, 'Alien: Blackout', titleScreen.blackoutButton),
   onAliens1986: () => {
     try {
       launchDlcExpedition({ href: '/dlc/aliens-1986/' });
@@ -1081,7 +1086,7 @@ const titleScreen = new TitleScreenController({
       titleScreen.liveStatus.textContent = currentLanguageV185() === 'en'
         ? 'Aliens (1986) could not be opened. Please try again.'
         : 'Aliens (1986) ne peut pas être ouvert. Réessayez.';
-      titleScreen.scheduleFocus(titleScreen.aliens1986Button, 'menu');
+      titleScreen.scheduleFocus(titleScreen.aliens1986Button, titleScreen.state);
       return false;
     }
   },
@@ -1094,7 +1099,7 @@ const titleScreen = new TitleScreenController({
       titleScreen.liveStatus.textContent = currentLanguageV185() === 'en'
         ? 'River of Pain could not be opened. Please try again.'
         : 'Fleuve de la Douleur ne peut pas être ouvert. Réessayez.';
-      titleScreen.scheduleFocus(titleScreen.riverOfPainButton, 'menu');
+      titleScreen.scheduleFocus(titleScreen.riverOfPainButton, titleScreen.state);
       return false;
     }
   },
@@ -1587,8 +1592,6 @@ function openForgeContext() {
   byId('return-title').textContent = 'FERMER FRONTIER FORGE';
 }
 
-let dlcGallery = null;
-let dlcGalleryLoading = false;
 globalThis.addEventListener('pageshow', (event) => {
   // Browser Back can restore a frozen host whose audio was disposed at unload.
   if (event.persisted && standaloneContext === 'dlc') globalThis.location.reload();
@@ -1611,30 +1614,21 @@ function launchDlcExpedition(entry) {
   }
 }
 
-async function openDlcExtensions() {
-  if (dlcGalleryLoading || titleScreen.root.hidden || titleScreen.state !== 'menu') return;
-  dlcGalleryLoading = true;
+// Alien: Blackout (RM-7): the reviewed standalone page, framed by a return bar; its save stays its own.
+const BLACKOUT_EXPEDITION_V188 = Object.freeze({ id: 'alien-blackout', href: '/dlc/alien-blackout/expedition.html' });
+
+function launchTitleDlcV188(entry, label, button) {
+  if (!entry) return false;
   try {
-    const { DlcMenu } = await import('./dlc-menu.js');
-    // A late module response must not interrupt a campaign or another menu.
-    if (titleScreen.root.hidden || titleScreen.state !== 'menu') return;
-    if (!dlcGallery) dlcGallery = new DlcMenu({
-      onClose: () => {
-        showTitleScreen(); titleScreen.openMenu();
-        titleScreen.scheduleFocus(titleScreen.dlcButton, 'menu');
-      },
-      onLaunch: launchDlcExpedition
-    });
-    titleScreen.hide();
-    byId('app').hidden = true;
-    dlcGallery.open({ language: currentLanguageV185() });
-  } catch (error) {
-    showTitleScreen(); titleScreen.openMenu();
+    launchDlcExpedition(entry);
+    return true;
+  } catch {
     titleScreen.liveStatus.textContent = currentLanguageV185() === 'en'
-      ? 'Expansions could not be opened. Please try again.'
-      : 'Les extensions ne peuvent pas être ouvertes. Réessayez.';
-    titleScreen.scheduleFocus(titleScreen.dlcButton, 'menu');
-  } finally { dlcGalleryLoading = false; }
+      ? `${label} could not be opened. Please try again.`
+      : `${label} ne peut pas être ouvert. Réessayez.`;
+    titleScreen.scheduleFocus(button, titleScreen.state);
+    return false;
+  }
 }
 
 function showTitleScreen() {

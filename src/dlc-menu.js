@@ -120,7 +120,8 @@ export class DlcMenu {
     this.heading.textContent = this.text.title;
     for (const card of this.cards) {
       const text = EXPEDITION_TEXT[card.entry.id][locale];
-      card.meta.textContent = `${text.film} · v${card.entry.version}`;
+      // RM-5-b (owner decision 2026-12-06): no version number on a player screen; it stays in the catalogue data.
+      card.meta.textContent = text.film;
       card.title.textContent = text.title;
       card.description.textContent = text.description;
       card.notebooks.textContent = text.notebooks;

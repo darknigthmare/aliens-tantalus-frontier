@@ -8,7 +8,7 @@
  */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { lstat, readFile, readdir } from 'node:fs/promises';
+import { copyFile, lstat, mkdir, readFile, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 export const ALIEN_BLACKOUT_ROOTS_20261125 = Object.freeze(['dlc/alien-blackout', 'docs/alien-blackout', 'modules/alien-blackout']);
@@ -404,9 +404,17 @@ export const ALIEN_BLACKOUT_RECOVERY_FILES_20261125 = Object.freeze([
     "sha256": "1189b103bb8885df0b4539bc6252e777b2996e3602d3f19dd325b5c69b64fd68"
   }
 ].map(row => Object.freeze(row)));
-const files = new Map(ALIEN_BLACKOUT_RECOVERY_FILES_20261125.map(row => [row.path, row]));
+// Owner decision 2026-12-06 (RM-7): Blackout opens from the Tantalus DLC menu. Only the reviewed playable page
+// (same pinned bytes as its recovery record) and the host return frame ship in a build; everything else stays source-only.
+export const ALIEN_BLACKOUT_PUBLIC_FILES_20261206 = Object.freeze([
+  Object.freeze({ path: 'dlc/alien-blackout/expedition.html', bytes: 4937,
+    sha256: '94d05664c163189dac63dbeca5e27d91a84db711c1866d5e434afb685c2abd25' }),
+  ALIEN_BLACKOUT_RECOVERY_FILES_20261125.find(row => row.path === 'dlc/alien-blackout/index.html')
+]);
+const publicFiles = new Map(ALIEN_BLACKOUT_PUBLIC_FILES_20261206.map(row => [row.path, row]));
+const files = new Map([...ALIEN_BLACKOUT_RECOVERY_FILES_20261125, ...ALIEN_BLACKOUT_PUBLIC_FILES_20261206].map(row => [row.path, row]));
 const directories = new Set();
-for (const { path } of ALIEN_BLACKOUT_RECOVERY_FILES_20261125) {
+for (const { path } of files.values()) {
   const segments = path.split('/');
   for (let index = 2; index < segments.length; index++) directories.add(segments.slice(0, index).join('/'));
 }
@@ -421,7 +429,7 @@ export const ALIEN_BLACKOUT_TOOLING_20261125 = Object.freeze([
 export function publicAlienBlackoutPathAdmission20261125(path, { directory = false, built = false } = {}) {
   if (ALIEN_BLACKOUT_TOOLING_20261125.includes(path)) return !directory && !built;
   if (typeof path !== 'string' || !inRoot(path)) return null;
-  if (built) return false;
+  if (built) return directory ? path === 'dlc/alien-blackout' : publicFiles.has(path);
   return directory ? directories.has(path) : files.has(path);
 }
 
@@ -429,17 +437,41 @@ export function alienBlackoutRecoveryFile20261125(path) {
   return files.get(path) || null;
 }
 
+export async function copyAlienBlackoutPublicFiles20261206(root, output) {
+  await mkdir(join(resolve(output), 'dlc', 'alien-blackout'), { recursive: true });
+  for (const { path, bytes, sha256 } of ALIEN_BLACKOUT_PUBLIC_FILES_20261206) {
+    const content = await readFile(join(resolve(root), path));
+    assert.equal(content.length, bytes, 'Changed Alien: Blackout public size: ' + path);
+    assert.equal(createHash('sha256').update(content).digest('hex'), sha256, 'Changed Alien: Blackout public bytes: ' + path);
+    await copyFile(join(resolve(root), path), join(resolve(output), path));
+  }
+  return ALIEN_BLACKOUT_PUBLIC_FILES_20261206.length;
+}
+
 /** Source: every pinned file has its exact bytes and no member is added.
- * Built: none of the Blackout roots is present. */
+ * Built: only the two public files are present (exact bytes); the other roots are absent. */
 export async function verifyAlienBlackoutRecovery20261125(root, { built = false } = {}) {
   const base = resolve(root);
   if (built) {
-    for (const top of ALIEN_BLACKOUT_ROOTS_20261125) {
+    let entries = [];
+    try { entries = await readdir(join(base, 'dlc/alien-blackout'), { withFileTypes: true }); }
+    catch (error) { if (error?.code !== 'ENOENT') throw error; }
+    let shipped = 0;
+    for (const entry of entries) {
+      const path = 'dlc/alien-blackout/' + entry.name, expected = publicFiles.get(path);
+      assert.ok(expected && entry.isFile() && !entry.isSymbolicLink(), 'Alien: Blackout member not admitted in a build: ' + path);
+      const bytes = await readFile(join(base, path));
+      assert.equal(bytes.length, expected.bytes, 'Changed Alien: Blackout public size: ' + path);
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), expected.sha256, 'Changed Alien: Blackout public bytes: ' + path);
+      shipped++;
+    }
+    assert.ok(shipped === 0 || shipped === publicFiles.size, 'Incomplete Alien: Blackout public delivery');
+    for (const top of ALIEN_BLACKOUT_ROOTS_20261125.filter(top => top !== 'dlc/alien-blackout')) {
       try { await lstat(join(base, top)); }
       catch (error) { if (error?.code === 'ENOENT') continue; throw error; }
       throw new Error('Alien: Blackout recovery must not be present in a built distribution: ' + top);
     }
-    return { ok: true, built: true, files: 0 };
+    return { ok: true, built: true, files: shipped };
   }
   const seen = new Set();
   async function walk(relative) {

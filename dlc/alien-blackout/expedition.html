@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071317">
+  <link rel="icon" type="image/png" href="../../assets/openai/pwa/tantalus-frontier-icon-192-v68.png">
+  <meta name="description" content="Alien: Blackout — station Mendel. Une expédition indépendante de Tantalus Frontier.">
+  <title>Alien: Blackout — Tantalus Frontier</title>
+  <style>
+    :root { color-scheme: dark; font-family: ui-monospace, Consolas, monospace; background: #071317; color: #dce9e4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .6rem 1rem; border-bottom: 1px solid #30433f; }
+    nav strong { color: #d0b17a; letter-spacing: .12em; margin-right: auto; }
+    a, button { color: #dae9e2; background: #142620; border: 1px solid #49665a; border-radius: 3px; font: inherit; font-size: .8rem; padding: .45rem .7rem; text-decoration: none; cursor: pointer; min-height: 40px; }
+    a:hover, button:hover { background: #284638; }
+    button:disabled { opacity: .6; cursor: wait; }
+    :focus-visible { outline: 2px solid #edc578; outline-offset: 3px; }
+    #blackout-return-status { flex-basis: 100%; margin: 0; font-size: .75rem; color: #f2c399; }
+    #blackout-return-status:empty { display: none; }
+    iframe { width: 100%; flex: 1; min-height: 0; border: 0; background: #071317; }
+    footer { padding: .25rem 1rem; font-size: .65rem; color: #7f948c; border-top: 1px solid #1e2e2b; }
+    @media (max-width: 580px) { nav { padding: .4rem .6rem; gap: .4rem; } nav strong { font-size: .8rem; } footer { padding: .2rem .6rem; } }
+  </style>
+</head>
+<body>
+  <nav aria-label="Navigation de l’expédition" data-label-en="Expedition navigation">
+    <strong>ALIEN: BLACKOUT · MENDEL</strong>
+    <a id="blackout-return-tantalus" href="../../" data-label-en="Back to the Tantalus">Retour au Tantalus</a>
+    <button id="blackout-fullscreen" type="button" hidden data-label-en="Full screen">Plein écran</button>
+    <p id="blackout-return-status" role="status" aria-live="polite"></p>
+  </nav>
+  <iframe id="alien-blackout-game" src="./index.html" title="Alien: Blackout — station Mendel" allow="fullscreen" allowfullscreen></iframe>
+  <footer id="blackout-credits" data-label-en="Fan work, not affiliated with the rights holders. The expedition is presented in French; its save is its own.">Œuvre de fan, sans lien avec les ayants droit. La sauvegarde de l’expédition lui est propre.</footer>
+  <script>
+    (() => {
+      'use strict';
+      // Owner decision 2026-12-06 (RM-7): Blackout opens from the Tantalus DLC menu. This bar returns to the title;
+      // the expedition's own save (its storage key) is written first, the Tantalus profile is never read or changed.
+      let language = 'fr';
+      try { language = localStorage.getItem('atf-language-v185') === 'en' ? 'en' : 'fr'; } catch { /* French by default. */ }
+      const TEXT = {
+        fr: { failed: 'Retour suspendu : la sauvegarde de l’expédition est indisponible. Exportez-la depuis Système avant de quitter.' },
+        en: { failed: 'Return paused: the expedition save is unavailable. Export it from System before leaving.' }
+      }[language];
+      if (language === 'en') {
+        document.documentElement.lang = 'en';
+        for (const node of document.querySelectorAll('[data-label-en]')) {
+          if (node.tagName === 'NAV') node.setAttribute('aria-label', node.dataset.labelEn);
+          else node.textContent = node.dataset.labelEn;
+        }
+      }
+      const frame = document.getElementById('alien-blackout-game');
+      const back = document.getElementById('blackout-return-tantalus');
+      const status = document.getElementById('blackout-return-status');
+      const fullscreen = document.getElementById('blackout-fullscreen');
+      if (document.fullscreenEnabled && frame.requestFullscreen) {
+        fullscreen.hidden = false;
+        fullscreen.addEventListener('click', () => { frame.requestFullscreen().catch(() => frame.focus()); });
+      }
+      frame.addEventListener('load', () => frame.focus());
+      back.addEventListener('click', event => {
+        let app = null;
+        try { app = frame.contentWindow && frame.contentWindow.app; } catch { app = null; }
+        // A running link (not the title, not an inspection) is saved through the expedition's own contract.
+        if (!app || !app.engine || app.engine.status === 'menu' || app.inspection || typeof app.save !== 'function') return;
+        let saved = false;
+        try { saved = app.save(true) === true; } catch { saved = false; }
+        if (!saved) { event.preventDefault(); status.textContent = TEXT.failed; }
+      });
+    })();
+  </script>
+</body>
+</html>

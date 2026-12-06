@@ -289,3 +289,106 @@ html.forge-mode .topbar {
   .title-profile-status { left: 24px; right: 24px; bottom: 48px; text-align: center; }
   .title-build { left: 24px; right: 24px; bottom: 12px; text-align: center; }
 }
+
+/* Owner decision 2026-12-06 (Q-R5, option A): a compact menu; the footer (profile, orbit, author) is hidden
+   while the main menu or the DLC menu is open, so nothing overlaps at 1280 x 720 or on a 390 x 844 phone. */
+.title-screen[data-state='menu'] .title-profile-status,
+.title-screen[data-state='menu'] .title-build,
+.title-screen[data-state='menu'] .title-orbit-label-v188,
+.title-screen[data-state='dlc'] .title-profile-status,
+.title-screen[data-state='dlc'] .title-build,
+.title-screen[data-state='dlc'] .title-orbit-label-v188 {
+  display: none;
+}
+
+.title-screen[data-state='menu'] .title-screen-copy,
+.title-screen[data-state='dlc'] .title-screen-copy {
+  padding-bottom: clamp(20px, 5vh, 48px);
+}
+
+.title-screen[data-state='menu'] .title-menu {
+  gap: 6px;
+  margin-top: clamp(20px, 5vh, 40px);
+}
+
+.title-screen[data-state='menu'] .title-menu button,
+.title-screen[data-state='menu'] .title-menu a {
+  min-height: 44px;
+  padding: 10px 14px;
+}
+
+/* The DLC menu: the logo shrinks, one compact row per expedition with a short line in the universe's voice. */
+.title-screen[data-state='dlc'] .title-screen-copy {
+  padding-top: clamp(16px, 4vh, 40px);
+}
+
+.title-screen[data-state='dlc'] .title-franchise {
+  font-size: clamp(26px, 3.2vw, 46px);
+}
+
+.title-screen[data-state='dlc'] .title-project {
+  margin-top: 10px;
+}
+
+.title-screen[data-state='dlc'] .title-divider {
+  display: none;
+}
+
+.title-dlc-menu {
+  gap: 4px;
+  margin-top: clamp(12px, 3vh, 28px);
+}
+
+.title-dlc-heading {
+  margin: 0 0 2px;
+  color: #8fd3c7;
+  font: 800 10px/1.4 var(--mono);
+  letter-spacing: .2em;
+}
+
+.title-dlc-menu button,
+.title-dlc-menu a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 40px;
+  padding: 6px 14px;
+}
+
+.title-dlc-name {
+  display: block;
+}
+
+.title-dlc-line {
+  display: block;
+  color: #a9c2b6;
+  font: 500 10px/1.35 var(--sans);
+  letter-spacing: .02em;
+}
+
+.title-dlc-menu button:hover .title-dlc-line,
+.title-dlc-menu button:focus-visible .title-dlc-line,
+.title-dlc-menu a:hover .title-dlc-line,
+.title-dlc-menu a:focus-visible .title-dlc-line {
+  color: inherit;
+}
+
+#title-dlc-back {
+  min-height: 44px;
+  margin-top: 4px;
+}
+
+@media (max-width: 760px) {
+  /* Idle title on a phone: profile, orbit and author on three separate lines. */
+  .title-screen .title-orbit-label-v188 {
+    bottom: 72px;
+  }
+}
+
+@media (max-height: 620px) {
+  .title-dlc-menu .title-dlc-heading,
+  #title-dlc-back {
+    grid-column: 1 / -1;
+  }
+}

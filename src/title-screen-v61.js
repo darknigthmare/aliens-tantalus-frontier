@@ -9,11 +9,77 @@ export function resolveTitleContinueTarget(save) {
   return save?.scene === 'command' ? 'command' : 'hub';
 }
 
+// Owner decision 2026-12-06 (DLC menu): one line per expedition, in the universe's voice (no version or production note).
+const DLC_MENU_LABELS_V188 = Object.freeze({
+  fr: Object.freeze({
+    avp: ['AVP · SOUS LA GLACE', 'Bouvetøya, 2004 · station baleinière et pyramide'],
+    isolation: ['ALIEN: ISOLATION', 'Sevastopol, 2137 · Amanda Ripley'],
+    river: ['FLEUVE DE LA DOULEUR', 'Hadley’s Hope, LV-426 · la colonie avant la chute'],
+    aliens1986: ['ALIENS (1986)', 'Hadley’s Hope, 2179 · l’escouade du Sulaco'],
+    earth: ['ALIEN: EARTH', 'Terre, 2120 · le Maginot et les enfants de Neverland'],
+    covenant: ['ALIEN: COVENANT', 'En route vers Origae-6 · un signal inconnu'],
+    horsDesOmbres: ['ALIEN : HORS DES OMBRES', 'Le Marion, orbite de LV-178 · Hoop et Ripley'],
+    merDesChagrins: ['ALIEN : LA MER DES CHAGRINS', 'LV-178, New Galveston · le sous-sol n’est pas vide'],
+    blackout: ['ALIEN: BLACKOUT', 'Station Mendel · une voix, quatre vies'],
+    back: ['RETOUR', '']
+  }),
+  en: Object.freeze({
+    avp: ['AVP · UNDER THE ICE', 'Bouvetøya, 2004 · whaling station and pyramid'],
+    isolation: ['ALIEN: ISOLATION', 'Sevastopol, 2137 · Amanda Ripley'],
+    river: ['RIVER OF PAIN', 'Hadley’s Hope, LV-426 · the colony before the fall'],
+    aliens1986: ['ALIENS (1986)', 'Hadley’s Hope, 2179 · the Sulaco squad'],
+    earth: ['ALIEN: EARTH', 'Earth, 2120 · the Maginot and the children of Neverland'],
+    covenant: ['ALIEN: COVENANT', 'Bound for Origae-6 · an unknown signal'],
+    horsDesOmbres: ['ALIEN: OUT OF THE SHADOWS', 'The Marion, LV-178 orbit · Hoop and Ripley'],
+    merDesChagrins: ['ALIEN: SEA OF SORROWS', 'LV-178, New Galveston · the ground is not empty'],
+    blackout: ['ALIEN: BLACKOUT', 'Mendel station · one voice, four lives'],
+    back: ['BACK', '']
+  })
+});
+export const DLC_MENU_ENTRIES_V188 = Object.freeze(['title-dlc-avp', 'title-dlc-isolation', 'title-river-of-pain', 'title-aliens1986',
+  'title-alien-earth', 'title-covenant', 'title-hors-des-ombres', 'title-expeditions', 'title-blackout']);
+
+// Helpers take the controller explicitly: historical suites call prototype methods on plain fixtures.
+const dlcGroupedV188 = (title) => Boolean(title.dlcMenu);
+const inMenuV188 = (title) => title.state === 'menu' || title.state === 'dlc';
+function dlcButtonsV188(title) {
+  return [title.avpButton, title.isolationButton, title.riverOfPainButton, title.aliens1986Button, title.alienEarthButton,
+    title.covenantButton, title.horsDesOmbresButton, title.expeditionsLink, title.blackoutButton, title.dlcBackButton]
+    .filter((button) => button && !button.hidden && !button.disabled);
+}
+
+function localizeDlcMenuV188(title) {
+  if (!title.dlcMenu) return;
+  const en = currentLanguageV185() === 'en';
+  const labels = DLC_MENU_LABELS_V188[en ? 'en' : 'fr'];
+  for (const [key, button] of [['avp', title.avpButton], ['isolation', title.isolationButton], ['river', title.riverOfPainButton],
+    ['aliens1986', title.aliens1986Button], ['earth', title.alienEarthButton], ['covenant', title.covenantButton],
+    ['horsDesOmbres', title.horsDesOmbresButton], ['merDesChagrins', title.expeditionsLink], ['blackout', title.blackoutButton], ['back', title.dlcBackButton]]) {
+    if (!button) continue;
+    const [name, line] = labels[key];
+    if (button.ownerDocument?.createElement && button.replaceChildren) {
+      const label = button.ownerDocument.createElement('span');
+      label.className = 'title-dlc-name';
+      label.textContent = name;
+      if (line) {
+        const detail = button.ownerDocument.createElement('small');
+        detail.className = 'title-dlc-line';
+        detail.textContent = line;
+        button.replaceChildren(label, detail);
+      } else button.replaceChildren(label);
+    } else button.textContent = name;
+    if (key === 'merDesChagrins') button.setAttribute?.('aria-label', en ? 'Alien: Sea of Sorrows — expeditions page' : 'Alien : La Mer des Chagrins — page des expéditions');
+  }
+  const heading = title.dlcMenu.querySelector?.('.title-dlc-heading');
+  if (heading) heading.textContent = en ? 'EXPANSIONS · DLC' : 'EXTENSIONS · DLC';
+  title.dlcMenu.setAttribute?.('aria-label', en ? 'Expansions' : 'Extensions');
+}
+
 const START_KEYS = new Set(['Enter', 'Space', 'NumpadEnter']);
 const MENU_KEYS = new Set([...START_KEYS, 'ArrowUp', 'ArrowDown', 'Home', 'End', 'Tab', 'Escape']);
 
 export class TitleScreenController {
-  constructor({ root, app, scene = null, getSave, getRecoveryStatus = () => null, onUnlock, onContinue, onNewTimeline, onForge, onOptions, onDlc, onAliens1986, onCovenant, onRiverOfPain, onAlienEarth, onHorsDesOmbres }) {
+  constructor({ root, app, scene = null, getSave, getRecoveryStatus = () => null, onUnlock, onContinue, onNewTimeline, onForge, onOptions, onDlc, onAliens1986, onCovenant, onRiverOfPain, onAlienEarth, onHorsDesOmbres, onDlcExpedition, onBlackout }) {
     if (!root || !app) throw new Error('Surface écran titre V61 absente.');
     this.root = root;
     this.app = app;
@@ -31,6 +97,9 @@ export class TitleScreenController {
     this.onCovenant = onCovenant;
     this.onRiverOfPain = onRiverOfPain;
     this.onAlienEarth = onAlienEarth;
+    // Owner decision 2026-12-06 (DLC menu, RM-7): AVP, Isolation and Blackout are title entries too.
+    this.onDlcExpedition = onDlcExpedition;
+    this.onBlackout = onBlackout;
     this.state = 'idle';
     this.gamepadFrame = 0;
     this.gamepads = new Map();
@@ -54,6 +123,16 @@ export class TitleScreenController {
     this.horsDesOmbresButton = root.querySelector('#title-hors-des-ombres');
     if (this.horsDesOmbresButton) this.horsDesOmbresButton.hidden = typeof onHorsDesOmbres !== 'function';
     this.optionsButton = root.querySelector('#title-options');
+    // Owner decision 2026-12-06: every DLC entry lives in one sub-menu opened by EXTENSIONS.
+    // A title without #title-dlc-menu (historical fixtures) keeps the flat menu.
+    this.dlcMenu = root.querySelector('#title-dlc-menu');
+    this.dlcBackButton = root.querySelector('#title-dlc-back');
+    this.avpButton = root.querySelector('#title-dlc-avp');
+    this.isolationButton = root.querySelector('#title-dlc-isolation');
+    this.blackoutButton = root.querySelector('#title-blackout');
+    if (this.avpButton) this.avpButton.hidden = typeof onDlcExpedition !== 'function';
+    if (this.isolationButton) this.isolationButton.hidden = typeof onDlcExpedition !== 'function';
+    if (this.blackoutButton) this.blackoutButton.hidden = typeof onBlackout !== 'function';
     this.profileStatus = root.querySelector('#title-profile-status');
     this.liveStatus = root.querySelector('#title-live-status');
     this.recoveryWarning = root.querySelector('#title-recovery-warning');
@@ -77,7 +156,7 @@ export class TitleScreenController {
     for (const [button, action] of [[this.startButton, 'openMenu'], [this.continueButton, 'continueGame'],
       [this.optionsButton, 'openOptions'], [this.newButton, 'requestNewTimeline'], [this.dlcButton, 'openDlc'], [this.forgeButton, 'openForge'],
       [this.riverOfPainButton, 'openRiverOfPain'], [this.alienEarthButton, 'openAlienEarth'],
-      [this.horsDesOmbresButton, 'openHorsDesOmbres']]) {
+      [this.horsDesOmbresButton, 'openHorsDesOmbres'], [this.blackoutButton, 'openBlackout'], [this.dlcBackButton, 'closeDlcMenu']]) {
       // Historical and embedded title fixtures can omit the optional extension entries.
       if (!button) continue;
       listen(button, 'click', (event) => {
@@ -93,6 +172,9 @@ export class TitleScreenController {
     if (this.aliens1986Button) listen(this.aliens1986Button, 'click', (event) => {
       if (event.detail <= 1) this.openAliens1986();
     });
+    for (const [button, id] of [[this.avpButton, 'avp-2004'], [this.isolationButton, 'alien-isolation']]) {
+      if (button) listen(button, 'click', (event) => { if (event.detail <= 1) this.openDlcExpedition(id); });
+    }
     listen(globalThis, 'keydown', (event) => this.handleKeydown(event));
     listen(globalThis, 'resize', () => this.resetHorizontalScroll());
     listen(globalThis, 'blur', () => this.suspendInput());
@@ -123,6 +205,11 @@ export class TitleScreenController {
   }
 
   menuButtons() {
+    if (dlcGroupedV188(this)) {
+      if (this.state === 'dlc') return dlcButtonsV188(this);
+      return [this.continueButton, this.newButton, this.dlcButton, this.forgeButton, this.optionsButton]
+        .filter((button) => button && !button.hidden && !button.disabled);
+    }
     return [this.continueButton, this.newButton, this.dlcButton, this.riverOfPainButton, this.forgeButton, this.aliens1986Button, this.alienEarthButton, this.covenantButton, this.horsDesOmbresButton, this.expeditionsLink, this.optionsButton]
       .filter((button) => button && !button.hidden && !button.disabled);
   }
@@ -138,7 +225,7 @@ export class TitleScreenController {
   }
 
   activateFocused() {
-    if (this.root.hidden || this.state !== 'menu') return;
+    if (this.root.hidden || !inMenuV188(this)) return;
     const button = this.menuButtons().find((entry) => entry === document.activeElement);
     if (button) button.click();
     else this.focusButton(this.continueButton);
@@ -157,6 +244,7 @@ export class TitleScreenController {
     this.state = restoreMenu ? 'menu' : 'idle';
     this.root.dataset.state = this.state;
     this.menu.hidden = !restoreMenu;
+    if (this.dlcMenu) this.dlcMenu.hidden = true;
     this.startButton.hidden = restoreMenu;
     this.continueButton.disabled = Boolean(recovery);
     if (this.recoveryWarning) {
@@ -165,6 +253,7 @@ export class TitleScreenController {
     }
     this.continueButton.textContent = tFromFrenchV185(this.menuContextV89.continueLabel);
     if (this.dlcButton) this.dlcButton.textContent = currentLanguageV185() === 'en' ? 'EXPANSIONS' : 'EXTENSIONS';
+    localizeDlcMenuV188(this);
     if (this.resumeContextV89) {
       this.resumeContextV89.hidden = Boolean(recovery);
       this.resumeContextV89.textContent = recovery ? '' : tFromFrenchV185(this.menuContextV89.summary);
@@ -190,6 +279,7 @@ export class TitleScreenController {
     this.focusFrame = 0;
     this.root.hidden = true;
     this.app.hidden = false;
+    if (this.dlcMenu) this.dlcMenu.hidden = true;
     this.scene?.hide?.();
     document.documentElement.classList.remove('title-mode');
     this.state = 'closed';
@@ -209,6 +299,7 @@ export class TitleScreenController {
 
   closeMenu() {
     if (this.root.hidden || this.state !== 'menu') return;
+    if (this.dlcMenu) this.dlcMenu.hidden = true;
     this.cancelNewTimelineConfirmation();
     this.state = 'idle';
     this.root.dataset.state = 'idle';
@@ -235,14 +326,55 @@ export class TitleScreenController {
   clearMenuReturnV89() { this.returnMenuOwnerV89 = null; }
 
   openDlc() {
-    if (this.root.hidden || this.state !== 'menu' || !this.onDlc) return;
+    if (this.root.hidden || this.state !== 'menu') return;
+    if (dlcGroupedV188(this)) return this.openDlcMenu();
+    if (!this.onDlc) return;
     this.cancelNewTimelineConfirmation();
     // Keep the title visible until its lazy-loaded gallery is ready.
     this.onDlc();
   }
 
+  // Owner decision 2026-12-06: EXTENSIONS opens the DLC sub-menu in place; Escape, B or RETOUR return to it.
+  openDlcMenu() {
+    if (this.root.hidden || this.state !== 'menu' || !this.dlcMenu) return false;
+    this.cancelNewTimelineConfirmation();
+    localizeDlcMenuV188(this);
+    this.state = 'dlc';
+    this.root.dataset.state = 'dlc';
+    this.menu.hidden = true;
+    this.dlcMenu.hidden = false;
+    this.liveStatus.textContent = currentLanguageV185() === 'en' ? 'Expansions open.' : 'Extensions ouvertes.';
+    this.focusButton(dlcButtonsV188(this)[0]);
+    return true;
+  }
+
+  closeDlcMenu() {
+    if (this.root.hidden || this.state !== 'dlc') return false;
+    this.state = 'menu';
+    this.root.dataset.state = 'menu';
+    this.dlcMenu.hidden = true;
+    this.menu.hidden = false;
+    this.liveStatus.textContent = tV185('title.live.menuOpen', 'Menu principal ouvert.');
+    this.focusButton(this.dlcButton || this.menuButtons()[0]);
+    return true;
+  }
+
+  openDlcExpedition(id) {
+    if (this.root.hidden || !inMenuV188(this) || typeof this.onDlcExpedition !== 'function') return false;
+    this.cancelNewTimelineConfirmation();
+    this.suspendInput();
+    return this.onDlcExpedition(id) !== false;
+  }
+
+  openBlackout() {
+    if (this.root.hidden || !inMenuV188(this) || typeof this.onBlackout !== 'function') return false;
+    this.cancelNewTimelineConfirmation();
+    this.suspendInput();
+    return this.onBlackout() !== false;
+  }
+
   openHorsDesOmbres() {
-    if (this.root.hidden || this.state !== 'menu') return;
+    if (this.root.hidden || !inMenuV188(this)) return;
     this.cancelNewTimelineConfirmation();
     if (this.getRecoveryStatus()) {
       this.liveStatus.textContent = 'Récupérez votre profil dans Système avant de quitter le Tantalus.';
@@ -259,7 +391,7 @@ export class TitleScreenController {
   }
 
   openCovenant() {
-    if (this.root.hidden || this.state !== 'menu') return;
+    if (this.root.hidden || !inMenuV188(this)) return;
     this.cancelNewTimelineConfirmation();
     this.suspendInput();
     if (this.onCovenant) return this.onCovenant();
@@ -267,7 +399,7 @@ export class TitleScreenController {
   }
 
   openAliens1986() {
-    if (this.root.hidden || this.state !== 'menu' || typeof this.onAliens1986 !== 'function') return false;
+    if (this.root.hidden || !inMenuV188(this) || typeof this.onAliens1986 !== 'function') return false;
     this.cancelNewTimelineConfirmation();
     // Pending gamepad edges never follow the player into the independent DLC.
     this.suspendInput?.();
@@ -277,7 +409,7 @@ export class TitleScreenController {
   }
 
   openRiverOfPain() {
-    if (this.root.hidden || this.state !== 'menu' || typeof this.onRiverOfPain !== 'function') return false;
+    if (this.root.hidden || !inMenuV188(this) || typeof this.onRiverOfPain !== 'function') return false;
     this.cancelNewTimelineConfirmation();
     // Navigation leaves both timelines in their own save systems. Keep this
     // surface usable if navigation is refused; no campaign action runs here.
@@ -285,7 +417,7 @@ export class TitleScreenController {
   }
 
   openAlienEarth() {
-    if (this.root.hidden || this.state !== 'menu' || typeof this.onAlienEarth !== 'function') return false;
+    if (this.root.hidden || !inMenuV188(this) || typeof this.onAlienEarth !== 'function') return false;
     this.cancelNewTimelineConfirmation();
     return this.onAlienEarth() !== false;
   }
@@ -338,7 +470,7 @@ export class TitleScreenController {
       this.openMenu();
       return;
     }
-    if (this.state !== 'menu') {
+    if (!inMenuV188(this)) {
       if (event.code === 'Tab') this.focusButton(this.startButton);
       return;
     }
@@ -349,6 +481,7 @@ export class TitleScreenController {
   }
 
   goBack() {
+    if (this.state === 'dlc') { this.closeDlcMenu(); return; }
     if (this.newButton.dataset.confirm === 'true') {
       this.cancelNewTimelineConfirmation();
       this.liveStatus.textContent = tV185('title.live.cancelled', 'Nouvelle partie annulée. La sauvegarde est conservée.');
@@ -372,9 +505,9 @@ export class TitleScreenController {
       if (previous.suppressed && neutral) previous.suppressed = false;
       const edge = (action) => input[action] && !previous[action] && !previous.suppressed;
       if (!consumed) {
-        if (edge('back') && this.state === 'menu') { this.goBack(); consumed = true; }
-        else if (edge('up') && this.state === 'menu') { this.moveFocus(-1); consumed = true; }
-        else if (edge('down') && this.state === 'menu') { this.moveFocus(1); consumed = true; }
+        if (edge('back') && inMenuV188(this)) { this.goBack(); consumed = true; }
+        else if (edge('up') && inMenuV188(this)) { this.moveFocus(-1); consumed = true; }
+        else if (edge('down') && inMenuV188(this)) { this.moveFocus(1); consumed = true; }
         else if (edge('accept')) {
           if (this.state === 'idle') this.openMenu();
           else this.activateFocused();
@@ -420,7 +553,9 @@ export class TitleScreenController {
       state: this.state,
       menuVisible: !this.menu.hidden,
       forgeAvailable: Boolean(this.forgeButton),
-      dlcAvailable: Boolean(this.dlcButton && this.onDlc),
+      dlcAvailable: Boolean(this.dlcButton && (this.onDlc || this.dlcMenu)),
+      dlcMenuVisible: Boolean(this.dlcMenu && !this.dlcMenu.hidden),
+      dlcEntries: this.dlcMenu ? dlcButtonsV188(this).map((button) => button.id) : [],
       riverOfPainAvailable: Boolean(this.riverOfPainButton && this.onRiverOfPain),
       aliens1986Available: Boolean(this.aliens1986Button && this.onAliens1986),
       alienEarthAvailable: Boolean(this.alienEarthButton && this.onAlienEarth),
