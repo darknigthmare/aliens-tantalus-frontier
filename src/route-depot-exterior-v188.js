@@ -151,14 +151,14 @@ export function drawRouteDepotSetPiecesV188(ctx, layout, { time = 0, reducedMoti
   try {
     const y = layout.floorY;
     // route-depot-pylon: lattice pylons, cables between them.
-    ctx.strokeStyle = '#2a3232'; ctx.lineWidth = 3;
+    ctx.strokeStyle = '#4a5653'; ctx.lineWidth = 3;
     for (const x of layout.pylons) {
       ctx.beginPath(); ctx.moveTo(x - 16, y); ctx.lineTo(x, y - 300); ctx.lineTo(x + 16, y); ctx.stroke();
       ctx.beginPath(); for (let k = 1; k < 6; k++) { const yy = y - k * 50, half = 16 * (1 - k * 50 / 300); ctx.moveTo(x - half, yy); ctx.lineTo(x + half, yy - 50); } ctx.stroke();
-      ctx.fillStyle = '#2a3232'; ctx.fillRect(x - 34, y - 286, 68, 5);
+      ctx.fillStyle = '#4a5653'; ctx.fillRect(x - 34, y - 286, 68, 5);
       const blink = reducedMotion || Math.floor(time * 1.1 + x) % 2 ? .9 : .2; ctx.fillStyle = `rgba(225,91,79,${blink})`; ctx.fillRect(x - 2, y - 306, 4, 4);
     }
-    ctx.strokeStyle = 'rgba(60,70,70,.9)'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(95,108,104,.9)'; ctx.lineWidth = 1.5;
     for (let i = 0; i + 1 < layout.pylons.length; i++) for (const dx of [-30, 30]) {
       const a = layout.pylons[i] + dx, b = layout.pylons[i + 1] + dx;
       ctx.beginPath(); ctx.moveTo(a, y - 284); ctx.quadraticCurveTo((a + b) / 2, y - 230, b, y - 284); ctx.stroke();

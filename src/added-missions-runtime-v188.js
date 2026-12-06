@@ -677,6 +677,15 @@ export function withAddedMissionsV188(Base) {
       for (const floor of (this.platforms || []).filter(platform => platform.floor)) drawRouteDepotGroundV188(ctx, floor, options);
       if (road) drawRouteDepotRoadV188(ctx, road, options);
     }
+    // Q-IF-4-b: the zone line names the road, not the colony template's interior zones (as the Act V road does).
+    missionLocalZoneV121() {
+      const road = this.routeDepotRoadV188;
+      if (!road || !this.addedMissionV188) return super.missionLocalZoneV121?.() ?? null;
+      const x = centre(this.player || { x: 0, w: 0 }), en = lang() === 'en', biome = en ? 'Outdoors' : 'extérieur';
+      if (x < road.fence.from) return { id: 'route-depot-road', label: en ? 'Cocyte · road to the depot' : 'Cocyte · route du dépôt', biome };
+      if (x < road.culverts[1].x) return { id: 'route-depot-fence', label: en ? 'Cocyte · perimeter fence' : 'Cocyte · clôture d’enceinte', biome };
+      return { id: 'route-depot-gate', label: en ? 'Cocyte · depot gate' : 'Cocyte · portail du dépôt', biome };
+    }
     // Q-IF-4-b: wrecks and the depot gate are drawn from their colliders (route-depot-wreck-*, route-depot-gate).
     drawWorldProp(ctx, key, x, baseline, maxHeight, fallbackWidth) {
       if (this.routeDepotRoadV188 && String(key || '').startsWith('route-depot-')) return drawRouteDepotPropV188(ctx, key, x, baseline, maxHeight, fallbackWidth, { english: lang() === 'en' });

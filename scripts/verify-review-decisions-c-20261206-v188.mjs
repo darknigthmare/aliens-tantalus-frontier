@@ -260,6 +260,11 @@ test('Q-IF-4-b: one road replaces the interior storeys; every interactive object
   }
   assert.ok(engine.objective.x + engine.objective.w < engine.routeDepotRoadV188.walkEnd, 'the grille objective is reachable');
   assert.equal(engine.routeDepotExteriorV188(), true);
+  // The zone line names the road, never the colony template's interior zones.
+  assert.equal(engine.missionLocalZoneV121().id, 'route-depot-road');
+  run.place(p.at(.46)); assert.equal(engine.missionLocalZoneV121().id, 'route-depot-fence');
+  run.place(p.at(.9)); assert.equal(engine.missionLocalZoneV121().id, 'route-depot-gate');
+  assert.match(engine.missionLocalZoneV121().label, /^Cocyte · /);
   engine.stop?.();
 });
 
