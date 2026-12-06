@@ -1,0 +1,4182 @@
+{
+ "description": "Reviewed English for the player text of Aliens 1986 (owner decision 2026-12-06, RM-5-b-3). The source is the page players receive: the V116 raster derivative of dlc/aliens-1986/game.html (scripts/derive-aliens1986-raster-v116.mjs), pinned by its sha256. Each entry is [French source text, English]. Built by scripts/build-expedition-english-v188.mjs.",
+ "files": [
+  {
+   "source": "dlc/aliens-1986/game.html",
+   "derive": "aliens1986-raster-v116",
+   "sha256": "0063d8905c93ae1676b3c57d34c8dc061a662acdfb970ffb80b090c63b62d846",
+   "kind": "html",
+   "output": "dlc/expedition-english/aliens-1986/game.html",
+   "registry": {
+    "start": "const registry=",
+    "end": ", urls=new Map();"
+   }
+  }
+ ],
+ "entries": [
+  [
+   "Aliens — Lieux et identités / V114",
+   "Aliens — Places and identities"
+  ],
+  [
+   "Secteur de jeu : flèches pour se déplacer, E pour agir, F pour tirer.",
+   "Play area: arrow keys to move, E to act, F to fire."
+  ],
+  [
+   "Écoute et contrôle des liaisons",
+   "Listening and link control"
+  ],
+  [
+   "Échos de mouvement mesurés, portée approximative",
+   "Measured motion echoes, approximate range"
+  ],
+  [
+   "P : balise lumineuse limitée",
+   "P: limited light beacon"
+  ],
+  [
+   "Réserves finies et soins de terrain",
+   "Finite stores and field care"
+  ],
+  [
+   "Cible de ravitaillement",
+   "Resupply target"
+  ],
+  [
+   "Armement par membre",
+   "Weapons per member"
+  ],
+  [
+   "Porteur de l’arme",
+   "Weapon carrier"
+  ],
+  [
+   "Arme tenue",
+   "Weapon held"
+  ],
+  [
+   "Génie de terrain et intégrité du sas",
+   "Field engineering and airlock integrity"
+  ],
+  [
+   "Commandement du groupe",
+   "Squad command"
+  ],
+  [
+   "Destinataire",
+   "Recipient"
+  ],
+  [
+   "Lieu, personnage, arme, statut…",
+   "Place, character, weapon, status…"
+  ],
+  [
+   "Chercher dans la fidélité",
+   "Search the references"
+  ],
+  [
+   "LIEUX ET IDENTITÉS",
+   "PLACES AND IDENTITIES"
+  ],
+  [
+   "Reconnaître les lieux et les personnages.",
+   "Recognise the places and the people."
+  ],
+  [
+   "Relier les portes à leur architecture.",
+   "Tie every door to its architecture."
+  ],
+  [
+   "Garder la fidélité mesurable, sans masquer les manques.",
+   "Hold the colony, room by room, and leave no one behind."
+  ],
+  [
+   "V114 · BRANCHE AUTONOME",
+   "HADLEY’S HOPE · RESCUE OPERATION"
+  ],
+  [
+   "25 INSPECTIONS / 11 LIEUX D’OPÉRATION",
+   "25 INSPECTIONS / 11 OPERATION SITES"
+  ],
+  [
+   "ATLAS / ARMEMENT / IDENTITÉS",
+   "ATLAS / WEAPONS / IDENTITIES"
+  ],
+  [
+   "ADAPTATION NON OFFICIELLE",
+   "Credits · fan work after the film Aliens (1986), not affiliated with the rights holders."
+  ],
+  [
+   "OPÉRATION LOCALE · PARCOURS ORDONNÉ",
+   "LOCAL OPERATION · ORDERED ROUTE"
+  ],
+  [
+   "Repli sur Operations",
+   "Fall back to Operations"
+  ],
+  [
+   "Itinéraire principal et détours : logistique, optique, mess colonial et canalisation",
+   "Main route and detours: logistics, optics, colonial mess and ducting"
+  ],
+  [
+   "ENGAGER LE PARCOURS →",
+   "BEGIN THE ROUTE →"
+  ],
+  [
+   "Inspections : film, variantes et extensions de jeu",
+   "Inspections: film, variants and game extensions"
+  ],
+  [
+   "X désigne un poste visible, N oriente le secteur de couverture, 2 retient ou autorise le feu. Les équipiers doivent rejoindre réellement le point. Une sentinelle est fixe ; son affût se règle à portée. Aucun tir automatique à travers un allié. Les onze lieux de l’opération continuent de vivre quand vous les quittez. Un bruit peut attirer un contact par un sas ouvert. Isolez les liaisons et guidez le groupe sans disparaître du monde. La nouvelle dérivation optique commence derrière un sas fermé au nord-ouest d’Operations. Le coffret de quatre balises permet d’éclairer temporairement le terrain (P) sans modifier le circuit. La boucle logistique reste facultative : trois stocks scellés, deux nouveaux contacts, une sirène locale. Les Xénos peuvent maintenant rompre les sas retrouvés sur une piste. Trois plaques finies de maintenance permettent de renforcer ou de réparer les battants. Le hangar final du Sulaco reste une inspection distincte ; ses lieux de préparation forment un groupe relié séparé. Adaptation de validation : ni campagne filmique complète, ni assets définitifs, ni raccord au jeu natif.",
+   "X marks a visible post, N sets the arc of fire, 2 holds or clears fire. Squad members must actually reach the point. A sentry gun is fixed; its mount is adjusted from close by. No automatic fire through an ally. The eleven sites of the operation keep living when you leave them. A noise can draw a contact through an open airlock. Seal the links and guide the squad without vanishing from the world. The new optical bypass starts behind a closed airlock north-west of Operations. The case of four beacons lights the ground for a while (P) without changing the circuit. The logistics loop stays optional: three sealed stores, two new contacts, a local siren. Xenos can now break through airlocks they find on a trail. Three finite maintenance plates let you reinforce or repair the doors. The Sulaco’s final hangar stays a separate inspection; its staging areas form a separate linked group."
+  ],
+  [
+   "Reprendre un point enregistré",
+   "Resume a saved point"
+  ],
+  [
+   "Atlas de fidélité · 1986",
+   "Reference atlas · 1986"
+  ],
+  [
+   "Lire les commandes",
+   "Read the controls"
+  ],
+  [
+   "Progression indépendante · Aucun score de campagne attribué.",
+   "Independent progress · No campaign score awarded."
+  ],
+  [
+   "VIE",
+   "HEALTH"
+  ],
+  [
+   "MUNITIONS",
+   "AMMO"
+  ],
+  [
+   "Carte · M",
+   "Map · M"
+  ],
+  [
+   "Fidélité",
+   "References"
+  ],
+  [
+   "CALME LOCAL",
+   "LOCAL CALM"
+  ],
+  [
+   "Aucune mesure récente",
+   "No recent reading"
+  ],
+  [
+   "LAMPES NOMINALES",
+   "LAMPS NOMINAL"
+  ],
+  [
+   "Détecter · T",
+   "Track · T"
+  ],
+  [
+   "Sas liaison · R",
+   "Link airlock · R"
+  ],
+  [
+   "Torche ON · L",
+   "Torch ON · L"
+  ],
+  [
+   "Balise 0 · P",
+   "Beacon 0 · P"
+  ],
+  [
+   "Éclairage · K",
+   "Lighting · K"
+  ],
+  [
+   "RÉSERVES DE TERRAIN",
+   "FIELD STORES"
+  ],
+  [
+   "0 lots · 0 soins · 0 cartouches",
+   "0 lots · 0 med · 0 rounds"
+  ],
+  [
+   "Fouiller la voie de service · E près des stocks",
+   "Search the service way · E near the stores"
+  ],
+  [
+   "Ravitailler · B",
+   "Resupply · B"
+  ],
+  [
+   "Soigner · I",
+   "Heal · I"
+  ],
+  [
+   "Sentinelle · Y",
+   "Sentry · Y"
+  ],
+  [
+   "Armes · F2",
+   "Weapons · F2"
+  ],
+  [
+   "Génie →",
+   "Engineering →"
+  ],
+  [
+   "ARMEMENT · USCM",
+   "WEAPONS · USCM"
+  ],
+  [
+   "Ressources finies ; F2 retourne aux réserves.",
+   "Finite resources; F2 goes back to the stores."
+  ],
+  [
+   "Caisse · F5",
+   "Crate · F5"
+  ],
+  [
+   "← Réserves",
+   "← Stores"
+  ],
+  [
+   "GÉNIE / V110",
+   "ENGINEERING"
+  ],
+  [
+   "0 plaque(s)",
+   "0 plate(s)"
+  ],
+  [
+   "Reconnaître la maintenance",
+   "Survey the maintenance"
+  ],
+  [
+   "Renforcer · O",
+   "Reinforce · O"
+  ],
+  [
+   "Découper · U",
+   "Cut · U"
+  ],
+  [
+   "Réparer · J",
+   "Repair · J"
+  ],
+  [
+   "Tout le groupe",
+   "Whole squad"
+  ],
+  [
+   "Sentinelle",
+   "Sentry"
+  ],
+  [
+   "Rallier · G",
+   "Rally · G"
+  ],
+  [
+   "Tenir · H",
+   "Hold · H"
+  ],
+  [
+   "Couvrir · C",
+   "Cover · C"
+  ],
+  [
+   "Poste · X",
+   "Post · X"
+  ],
+  [
+   "Secteur · N",
+   "Sector · N"
+  ],
+  [
+   "Retenir · 2",
+   "Hold fire · 2"
+  ],
+  [
+   "E · AGIR &nbsp; F · TIRER &nbsp; M · CARTE",
+   "E · ACT &nbsp; F · FIRE &nbsp; M · MAP"
+  ],
+  [
+   "Liaison suspendue",
+   "Link suspended"
+  ],
+  [
+   "Le secteur est en pause",
+   "The sector is paused"
+  ],
+  [
+   "Reprendre",
+   "Resume"
+  ],
+  [
+   "Reprendre le contrôle",
+   "Take back control"
+  ],
+  [
+   "Conserver un point",
+   "Keep a point"
+  ],
+  [
+   "Reprendre au point",
+   "Resume from the point"
+  ],
+  [
+   "Exporter l’état",
+   "Export the state"
+  ],
+  [
+   "Importer l’état",
+   "Import a state"
+  ],
+  [
+   "Quitter la session",
+   "Leave the session"
+  ],
+  [
+   "Un import valide reprend en pause. Un fichier invalide ne modifie pas la partie.",
+   "A valid import resumes paused. An invalid file does not change the game."
+  ],
+  [
+   "Réduire les mouvements d’ambiance",
+   "Reduce ambient motion"
+  ],
+  [
+   "Renforcer les contrastes",
+   "Stronger contrast"
+  ],
+  [
+   "Sons synthétiques locaux (facultatif)",
+   "Local synthetic sounds (optional)"
+  ],
+  [
+   ": avancer.",
+   ": move."
+  ],
+  [
+   ": profondeur.",
+   ": depth."
+  ],
+  [
+   ": porte ou passage proche.",
+   ": nearby door or passage."
+  ],
+  [
+   ": isoler / rouvrir une liaison.",
+   ": seal / reopen a link."
+  ],
+  [
+   ": détecter les mouvements locaux.",
+   ": track local movement."
+  ],
+  [
+   ": marche prudente (demi-vitesse).",
+   ": careful walk (half speed)."
+  ],
+  [
+   ": torche, orientation à la souris ou au sens de marche.",
+   ": torch, aimed with the mouse or along your walk."
+  ],
+  [
+   ": couper / rétablir les lampes près du contrôle (0,95 s).",
+   ": cut / restore the lamps near the control (0.95 s)."
+  ],
+  [
+   "Baliser le repli, reconnaissance à 120 unités sauf cible éclairée. Votre torche vous rend visible, les tirs et les outils aussi. Couper la lumière ne supprime ni les bruits, ni les pistes, ni les brèches.",
+   "Mark the way back; recognition at 120 units unless the target is lit. Your torch makes you visible, and so do shots and tools. Cutting the light removes neither noises, nor trails, nor breaches."
+  ],
+  [
+   "ou clic : tirer.",
+   "or click: fire."
+  ],
+  [
+   ": rallier ;",
+   ": rally;"
+  ],
+  [
+   ": tenir ;",
+   ": hold;"
+  ],
+  [
+   ": couvrir.",
+   ": cover."
+  ],
+  [
+   "Les ordres concernent la sélection sous le terrain.",
+   "Orders apply to the selection below the play area."
+  ],
+  [
+   "puis clic au sol : rejoindre un poste, puis attendre.",
+   "then click the ground: reach a post, then wait."
+  ],
+  [
+   "puis clic : secteur engagé de 100°. La sentinelle exige 1,15 s de réglage à portée.",
+   "then click: 100° arc engaged. The sentry gun needs 1.15 s of adjustment from close by."
+  ],
+  [
+   ": retenir ou autoriser le feu sans effacer le poste.",
+   ": hold or clear fire without erasing the post."
+  ],
+  [
+   "Échap",
+   "Esc"
+  ],
+  [
+   "ou clic droit annule la désignation ; le temps continue. G/H/C remplacent le poste choisi.",
+   "or right click cancels the marking; time keeps running. G/H/C replace the chosen post."
+  ],
+  [
+   "Les tirs automatiques attendent si un membre allié coupe la ligne ; les tirs de Ripley gardent leur mécanique précédente. Newt ne tire jamais.",
+   "Automatic fire waits while an ally crosses the line; Ripley’s shots keep their previous mechanics. Newt never fires."
+  ],
+  [
+   ": carte observée ;",
+   ": observed map;"
+  ],
+  [
+   ": onglet armement, sans pause ; choisir un membre puis son arme.",
+   ": weapons tab, without pausing; pick a member, then their weapon."
+  ],
+  [
+   ": ouvrir une caisse d’armement à portée (1,05 s). F et clic utilisent l’arme choisie.",
+   ": open a weapons crate in reach (1.05 s). F and click use the chosen weapon."
+  ],
+  [
+   "M240 et M41A-GL : caisse de maintenance. Fusil à pompe : Hicks, six cartouches. Les autres profils sont à l’armurerie du Sulaco en inspection.",
+   "M240 and M41A-GL: maintenance crate. Shotgun: Hicks, six shells. The other profiles are in the Sulaco armoury inspection."
+  ],
+  [
+   ": lot personnel (+18, plafond 96).",
+   ": personal lot (+18, cap 96)."
+  ],
+  [
+   ": soin (+30 PV, 1,6 s).",
+   ": treatment (+30 HP, 1.6 s)."
+  ],
+  [
+   ": cartouche sentinelle (+40, plafond 120).",
+   ": sentry cartridge (+40, cap 120)."
+  ],
+  [
+   "La cible est choisie dans Réserves de terrain. Chaque geste exige proximité et visibilité ; une interruption ne consomme rien.",
+   "The target is chosen in Field stores. Every action needs proximity and line of sight; an interruption uses nothing."
+  ],
+  [
+   ": souder un renfort (1 plaque / 1,8 s).",
+   ": weld a reinforcement (1 plate / 1.8 s)."
+  ],
+  [
+   ": découper le renfort et ouvrir (1,4 s).",
+   ": cut the reinforcement and open (1.4 s)."
+  ],
+  [
+   ": réparer le battant (1 plaque / 2,2 s).",
+   ": repair the door leaf (1 plate / 2.2 s)."
+  ],
+  [
+   "Les plaques sont dans la caisse de maintenance. La réfection exige un seuil libre sur les deux faces.",
+   "The plates are in the maintenance crate. A rebuild needs a clear threshold on both sides."
+  ],
+  [
+   "Une ouverture prend 0,88 seconde. Bouger, tirer ou recevoir un coup l’interrompt. Une porte fermée bloque les projectiles. La fermeture est refusée si le seuil est occupé. La sentinelle attend une cible visible avant de tirer, même lorsque la pièce est hors champ. Le détecteur ne montre pas les contacts immobiles ni les autres pièces. Le sas extérieur du Sulaco reste réservé à la séquence principale, absente de cet aperçu.",
+   "An opening takes 0.88 seconds. Moving, firing or taking a hit interrupts it. A closed door stops projectiles. Closing is refused while the threshold is occupied. The sentry gun waits for a visible target before firing, even when the room is out of view. The motion tracker shows neither still contacts nor other rooms. The Sulaco’s outer airlock is kept for the main sequence, which this preview does not include."
+  ],
+  [
+   "Reconnaissance locale",
+   "Local reconnaissance"
+  ],
+  [
+   "Positions et accès relevés",
+   "Recorded positions and accesses"
+  ],
+  [
+   "Fermer",
+   "Close"
+  ],
+  [
+   "Seuls les points visités apparaissent. Aucun contact ennemi n’est révélé par cette carte. L’état d’une porte est celui de la simulation, pas une icône indépendante.",
+   "Only visited points appear. This map reveals no enemy contact. A door’s state is the simulation’s, not a separate icon."
+  ],
+  [
+   "Archives du secteur",
+   "Sector archives"
+  ],
+  [
+   "Référence / état d’intégration",
+   "Reference / integration status"
+  ],
+  [
+   "Aliens (1986) — Atlas de fidélité",
+   "Aliens (1986) — Reference atlas"
+  ],
+  [
+   "Plans interprétés pour le jeu, pas des relevés de tournage. Les transports spatiaux et changements de planète ne sont pas remplacés par des portes. L’opération de repli est une adaptation tactique : sa chronologie n’est pas le film 1:1.",
+   "Maps interpreted for the game, not set surveys. Space transport and changes of planet are not replaced by doors. The fallback operation is a tactical adaptation: its chronology is not the film’s."
+  ],
+  [
+   "Lieux",
+   "Places"
+  ],
+  [
+   "Personnages",
+   "Characters"
+  ],
+  [
+   "Armes et équipement",
+   "Weapons and equipment"
+  ],
+  [
+   "Chronologie",
+   "Chronology"
+  ],
+  [
+   "Liaison interrompue",
+   "Link lost"
+  ],
+  [
+   "L’équipe a perdu le contact",
+   "The squad has lost contact"
+  ],
+  [
+   "Reprendre le point restaure tous les lieux, l’équipe et les munitions. Aucun score de campagne native n’est attribué.",
+   "Resuming the point restores every place, the squad and the ammunition. No native campaign score is awarded."
+  ],
+  [
+   "Retour aux secteurs",
+   "Back to the sectors"
+  ],
+  [
+   "Repli confirmé · opération locale",
+   "Fallback confirmed · local operation"
+  ],
+  [
+   "Toute l’équipe est rentrée.",
+   "The whole squad is back."
+  ],
+  [
+   "Les portes, les chargeurs et les vies conservées racontent le parcours.",
+   "The doors, the magazines and the lives kept tell the route."
+  ],
+  [
+   "Exporter le bilan",
+   "Export the report"
+  ],
+  [
+   "Retour aux opérations",
+   "Back to operations"
+  ],
+  [
+   "Fin du parcours autonome. Aucun déblocage de campagne native.",
+   "End of the standalone route. No native campaign unlock."
+  ],
+  [
+   "Suit",
+   "Follows"
+  ],
+  [
+   "Tient",
+   "Holds"
+  ],
+  [
+   "Couvre",
+   "Covers"
+  ],
+  [
+   "REPLI OPERATIONS · ",
+   "FALLBACK OPERATIONS · "
+  ],
+  [
+   "— · CIVIL",
+   "— · CIVILIAN"
+  ],
+  [
+   "OUVERTURE",
+   "OPENING"
+  ],
+  [
+   "SAS",
+   "AIRLOCK"
+  ],
+  [
+   "SCELLÉS",
+   "SEALS"
+  ],
+  [
+   "SOINS",
+   "MED"
+  ],
+  [
+   "RAVITAILLEMENT",
+   "RESUPPLY"
+  ],
+  [
+   "SENTINELLE",
+   "SENTRY"
+  ],
+  [
+   "CAISSE TECHNIQUE",
+   "TECH CRATE"
+  ],
+  [
+   "SOUDURE",
+   "WELDING"
+  ],
+  [
+   "DÉCOUPE",
+   "CUTTING"
+  ],
+  [
+   "RÉFECTION",
+   "REBUILD"
+  ],
+  [
+   "ÉCLAIRAGE",
+   "LIGHTING"
+  ],
+  [
+   "BALISES",
+   "BEACONS"
+  ],
+  [
+   "AMORÇAGE",
+   "ARMING"
+  ],
+  [
+   "ORIENTATION AFFÛT",
+   "MOUNT ROTATION"
+  ],
+  [
+   "CAISSE ARMEMENT",
+   "WEAPONS CRATE"
+  ],
+  [
+   "GESTE",
+   "ACTION"
+  ],
+  [
+   " % — restez en place.",
+   " % — stay in place."
+  ],
+  [
+   "TENIR LA LIGNE · ",
+   "HOLD THE LINE · "
+  ],
+  [
+   "À rejoindre",
+   "To join"
+  ],
+  [
+   "Inspection · raccords selon le lieu, aucune progression d’opération.",
+   "Inspection · links depend on the place, no operation progress."
+  ],
+  [
+   "Munitions épuisées. La couverture de vos équipiers peut aider.",
+   "Out of ammunition. Your squad’s cover can help."
+  ],
+  [
+   "Commande exécutée.",
+   "Order carried out."
+  ],
+  [
+   "Commande indisponible.",
+   "Order unavailable."
+  ],
+  [
+   "Équipe au repli",
+   "Squad at the fallback point"
+  ],
+  [
+   "Voie de service",
+   "Service way"
+  ],
+  [
+   "lots distribués ·",
+   "lots handed out ·"
+  ],
+  [
+   "soins ·",
+   "treatments ·"
+  ],
+  [
+   "cartouches sentinelle.",
+   "sentry cartridges."
+  ],
+  [
+   "Balises de secours",
+   "Emergency beacons"
+  ],
+  [
+   "lancée(s) ·",
+   "thrown ·"
+  ],
+  [
+   "en réserve ·",
+   "in reserve ·"
+  ],
+  [
+   "Positions et secteurs",
+   "Posts and sectors"
+  ],
+  [
+   "ordres de poste ·",
+   "post orders ·"
+  ],
+  [
+   "arrivées ·",
+   "arrivals ·"
+  ],
+  [
+   "secteurs ·",
+   "sectors ·"
+  ],
+  [
+   "orientations d’affût.",
+   "mount rotations."
+  ],
+  [
+   "Éclairage tactique",
+   "Tactical lighting"
+  ],
+  [
+   "manœuvres électriques · torche",
+   "power switches · torch"
+  ],
+  [
+   "Génie de terrain",
+   "Field engineering"
+  ],
+  [
+   "brèche(s) ·",
+   "breach(es) ·"
+  ],
+  [
+   "plaque(s) restante(s).",
+   "plate(s) left."
+  ],
+  [
+   "renfort(s) ·",
+   "reinforcement(s) ·"
+  ],
+  [
+   "réfection(s) ·",
+   "rebuild(s) ·"
+  ],
+  [
+   "découpe(s).",
+   "cut(s)."
+  ],
+  [
+   "Parcours local",
+   "Local route"
+  ],
+  [
+   "lieux visités ·",
+   "places visited ·"
+  ],
+  [
+   "s de simulation partagée",
+   "s of shared simulation"
+  ],
+  [
+   "ouvertures terminées ·",
+   "openings completed ·"
+  ],
+  [
+   "franchissements ennemis ·",
+   "enemy crossings ·"
+  ],
+  [
+   "isolements de liaison ·",
+   "link seals ·"
+  ],
+  [
+   "Relais rétabli · Newt escortée · ligne tenue · retour confirmé.",
+   "Relay restored · Newt escorted · line held · return confirmed."
+  ],
+  [
+   "Boucle logistique reconnue",
+   "Logistics loop surveyed"
+  ],
+  [
+   "Itinéraire principal conservé",
+   "Main route kept"
+  ],
+  [
+   "dérivation reconnue",
+   "bypass surveyed"
+  ],
+  [
+   "trajet principal",
+   "main route"
+  ],
+  [
+   "allumée",
+   "on"
+  ],
+  [
+   "éteinte",
+   "off"
+  ],
+  [
+   "GRAPHE DES ACCÈS RELEVÉS · topologique, non métrique · aucun radar",
+   "SURVEYED ACCESS GRAPH · topological, not to scale · no radar"
+  ],
+  [
+   "ISOLÉ",
+   "SEALED"
+  ],
+  [
+   "ÉQUIPE ICI",
+   "SQUAD HERE"
+  ],
+  [
+   "LIEU RELEVÉ",
+   "PLACE SURVEYED"
+  ],
+  [
+   "Parcours",
+   "Route"
+  ],
+  [
+   "fermée",
+   "closed"
+  ],
+  [
+   "Aucune porte locale encore relevée.",
+   "No local door recorded yet."
+  ],
+  [
+   "Inspection indépendante. Aucune liaison ne remplace l’opération.",
+   "Standalone inspection. No link replaces the operation."
+  ],
+  [
+   "Fidélité et armement · V114",
+   "References and weapons"
+  ],
+  [
+   "F2 affiche les armes et réserves du membre choisi sans suspendre le temps. F5 ou E récupère une caisse à portée après 1,05 seconde. Hicks possède six cartouches de fusil à pompe ; la caisse de maintenance donne le M240 et trois grenades sous-canon. L’armurerie du Sulaco sert de banc d’essai explicite des huit profils, pas de dotation canonique. Gateway est désarmée. Les grenades peuvent atteindre l’équipe ; aucun tir gratuit ni recharge infinie.",
+   "F2 shows the chosen member’s weapons and stores without stopping time. F5 or E picks up a crate in reach after 1.05 seconds. Hicks has six shotgun shells; the maintenance crate holds the M240 and three underslung grenades. The Sulaco armoury is an explicit test bench for the eight profiles, not canonical issue. Gateway is unarmed. Grenades can hit the squad; no free shots and no infinite reloads."
+  ],
+  [
+   "Accès et regroupement",
+   "Access and regrouping"
+  ],
+  [
+   "Une porte se prépare en restant immobile. Marcher, tirer ou subir un impact annule l’ouverture. Un seuil occupé ne se referme pas. Au changement de pièce, toute l’équipe présente doit être à proximité et reliée au joueur par un passage libre.",
+   "A door is prepared by standing still. Walking, firing or taking a hit cancels the opening. An occupied threshold does not close. When changing rooms, the whole squad present must be close by and linked to the player by a clear passage."
+  ],
+  [
+   "Le changement de pièce est une coupure de scène vers une arrivée vérifiée ; les onze salles de l’opération continuent à simuler mouvements et tirs. Une créature ne change de lieu qu’après avoir atteint un seuil ouvert ; sa vie et son identité restent conservées.",
+   "Changing rooms is a scene cut to a checked arrival; the operation’s eleven rooms keep simulating movement and fire. A creature changes place only after reaching an open threshold; its health and identity are kept."
+  ],
+  [
+   "Atelier optique et coursive des conduites forment un détour vers l’infirmerie, fermé à ses deux entrées au départ. Le coffret de l’atelier contient quatre balises, pas un réapprovisionnement infini. P engage un lancer de 0,6 seconde vers la visée ; marcher, tirer ou subir un coup annule sans dépense. Portée 360, lumière locale 36 secondes, rayon maximal 225. Le battant et le mobilier arrêtent le lancer ; la lumière est occultée. Un contact éclairé devient visible, mais vous aussi. La balise ne blesse, ne soigne ni ne détourne magiquement personne.",
+   "The optics workshop and the ducting walkway form a detour to the infirmary, closed at both ends at the start. The workshop case holds four beacons, not an infinite resupply. P starts a 0.6-second throw towards your aim; walking, firing or taking a hit cancels it at no cost. Range 360, local light 36 seconds, maximum radius 225. The door leaf and the furniture stop the throw; the light is blocked. A lit contact becomes visible, but so do you. The beacon neither wounds, heals nor magically diverts anyone."
+  ],
+  [
+   "Contacts, bruit et sas",
+   "Contacts, noise and airlocks"
+  ],
+  [
+   "Un tir, un mécanisme ou des pas rapides peuvent être entendus. Les cloisons fermées et les sas isolés bloquent la propagation le long des chemins. V active la marche prudente, deux fois plus lente et sans émission de pas. Une créature cherche la dernière position vue ou entendue ; elle ne connaît pas magiquement votre nouveau trajet.",
+   "A shot, a mechanism or quick steps can be heard. Closed bulkheads and sealed airlocks stop sound along the paths. V switches to careful walking, twice as slow and without footsteps. A creature searches the last position it saw or heard; it does not magically know your new route."
+  ],
+  [
+   "T émet une impulsion du détecteur : uniquement les mouvements récents de la pièce active, par secteur et tranches de 100 unités, sans nom ni vie. Les échos expirent après deux secondes. R manœuvre le sas de liaison à portée ; E permet ensuite le transfert du groupe. Un passage occupé ne se referme pas.",
+   "T sends a motion tracker pulse: only recent movement in the active room, by sector and in steps of 100 units, with no name and no health. Echoes expire after two seconds. R works the link airlock in reach; E then moves the squad through. An occupied passage does not close."
+  ],
+  [
+   "Commandement",
+   "Command"
+  ],
+  [
+   "Rallier : les équipiers cherchent un chemin. Tenir : ils restent à leur appui. Couvrir : les Marines restent et tirent sur les contacts visibles avec leurs propres munitions. Newt reçoit toujours un ordre de rester, jamais de tirer.",
+   "Rally: squad members find a path. Hold: they stay at their position. Cover: the Marines stay and fire at visible contacts with their own ammunition. Newt is always ordered to stay, never to fire."
+  ],
+  [
+   "Tenir les angles · V113",
+   "Holding the corners"
+  ],
+  [
+   "X désigne un poste sur le sol visible à moins de 520 unités. Les équipiers doivent le rejoindre par un vrai chemin ; les seuils restent libres. Un ordre de groupe est entièrement refusé si un membre ne trouve pas de poste. Le temps continue pendant la désignation. Échap ou clic droit annule sans tirer.",
+   "X marks a post on visible ground less than 520 units away. Squad members must reach it by a real path; thresholds stay clear. A squad order is refused outright if one member finds no post. Time keeps running during marking. Esc or right click cancels without firing."
+  ],
+  [
+   "N engage un secteur de 100° depuis le poste du Marine ; orienter sa propre torche ne le fait pas tourner. 2 retient ou autorise les tirs sans déplacer le groupe. G, H et C quittent le placement explicite. Newt peut rejoindre un poste mais ne reçoit ni secteur de feu ni munition.",
+   "N engages a 100° arc from the Marine’s post; pointing your own torch does not turn it. 2 holds or clears fire without moving the squad. G, H and C leave explicit placement. Newt can reach a post but gets no arc of fire and no ammunition."
+  ],
+  [
+   "Les tirs automatiques des Marines et de la sentinelle attendent un axe sans allié avant le premier contact. Une silhouette amie derrière la cible ne bloque pas le tir. Cette protection ne corrige pas la visée manuelle du joueur. Un angle mort reste dangereux, et retenir le feu ne suspend pas les ennemis.",
+   "The automatic fire of the Marines and of the sentry gun waits for a line without an ally before the first contact. A friendly silhouette behind the target does not block the shot. This protection does not correct the player’s manual aim. A blind corner stays dangerous, and holding fire does not pause the enemies."
+  ],
+  [
+   "Choisir la sentinelle puis N nécessite la présence de Ripley à moins de 76 unités. La rotation dure 1,15 seconde ; marche, tir, blessure, déplacement ou perte de la cible interrompent le geste. La tourelle attend pendant la rotation. Aucun chargement, réparation ou déplacement de l’affût n’est accordé.",
+   "Choosing the sentry gun then N needs Ripley within 76 units. The rotation lasts 1.15 seconds; walking, firing, a wound, moving or losing the target interrupts it. The turret waits during the rotation. No loading, repair or moving of the mount is granted."
+  ],
+  [
+   "Équipements sur leurs supports",
+   "Equipment on its mounts"
+  ],
+  [
+   "Voie logistique",
+   "Logistics way"
+  ],
+  [
+   "La galerie et la réserve relient Operations à la maintenance sans imposer une étape principale de plus. E ouvre trois stocks finis : trois lots personnels de 18, deux soins de 30 PV et une cartouche sentinelle de 40. Rien ne se renouvelle au retour. B, I et Y lancent un geste à portée ; impacts et déplacement l’annulent sans dépenser la réserve. La cible aidée suspend le suivi et le tir pendant le geste, pas le reste de l’équipe.",
+   "The gallery and the store room link Operations to maintenance without adding a main step. E opens three finite stores: three personal lots of 18, two treatments of 30 HP and one sentry cartridge of 40. Nothing is restocked on return. B, I and Y start an action in reach; hits and movement cancel it without spending the stores. The helped target stops following and firing during the action, not the rest of the squad."
+  ],
+  [
+   "La sirène se déclenche à sa console avec E. Elle sonne huit secondes et nécessite vingt secondes avant une nouvelle activation. C’est un vrai stimulus du réseau acoustique : aucune créature n’est créée, et une cloison peut couper sa propagation. Le stock et les durées sont sauvegardés.",
+   "The siren is triggered at its console with E. It sounds for eight seconds and needs twenty seconds before it can be used again. It is a real stimulus of the acoustic network: no creature is created, and a bulkhead can stop its spread. The stock and the timings are saved."
+  ],
+  [
+   "Tenir les accès",
+   "Holding the accesses"
+  ],
+  [
+   "Les vingt sas de liaison, dont treize du réseau de l’opération, ont un battant de 100 points. Un Warrior qui se souvient d’un trajet peut préparer des coups de 28 contre un sas fermé, sans se téléporter. Les coups s’annoncent pendant 0,8 seconde, puis la créature récupère pendant 0,7 seconde. Un passage libre reste préféré à une brèche. Les Facehuggers ne percent pas les battants.",
+   "The twenty link airlocks, thirteen of them in the operation’s network, have a 100-point door leaf. A Warrior that remembers a route can wind up blows of 28 against a closed airlock, without teleporting. The blows are telegraphed for 0.8 seconds, then the creature recovers for 0.7 seconds. A clear passage is still preferred to a breach. Facehuggers do not break through door leaves."
+  ],
+  [
+   "La caisse sur la table de câblage de maintenance contient trois plaques. O renforce un sas fermé et intact (+72 de protection, 1,8 s). U découpe le renfort et ouvre (1,4 s, aucune plaque rendue). J reconstitue un battant endommagé (2,2 s, une plaque). Une brèche est réellement ouverte sur ses deux faces ; R ne peut pas refermer un panneau arraché. Les tirs restent locaux à une pièce.",
+   "The crate on the maintenance wiring table holds three plates. O reinforces a closed, intact airlock (+72 protection, 1.8 s). U cuts the reinforcement and opens (1.4 s, no plate returned). J rebuilds a damaged door leaf (2.2 s, one plate). A breach is truly open on both sides; R cannot close a torn-off panel. Gunfire stays local to one room."
+  ],
+  [
+   "Seule la maintenance atteinte permet d’obtenir les plaques. Aucun retour dans une salle, import ou interruption ne remplit la réserve. Les gestes techniques s’interrompent si vous bougez, tirez ou êtes blessé ; un choc sur le battant interrompt également son traitement. La réfection refuse un seuil occupé de part et d’autre.",
+   "Only reaching maintenance gives the plates. No return to a room, import or interruption refills the stores. Technical actions are interrupted if you move, fire or are wounded; a blow on the door leaf also interrupts its work. A rebuild refuses a threshold occupied on either side."
+  ],
+  [
+   "Dans le noir · V111",
+   "In the dark"
+  ],
+  [
+   "K prépare une coupure ou un rétablissement de 0,95 seconde au contrôle de service. E utilise le même geste lorsqu’il sélectionne ce pupitre. La lampe reste dans son ancien état jusqu’à la fin ; marche, tir, impact et perte de portée interrompent la manœuvre. Le relais de mission et les portes sont indépendants.",
+   "K prepares a 0.95-second cut or restore at the service control. E uses the same action when it selects that panel. The lamp keeps its old state until the end; walking, firing, a hit or leaving reach interrupts the switch. The mission relay and the doors are independent."
+  ],
+  [
+   "L allume ou éteint la torche. La souris oriente son faisceau de 520 unités ; les cloisons opaques le coupent, pas les vitres transparentes. Dans une pièce éteinte, équipe et menaces ne reconnaissent de loin que les silhouettes éclairées. À 120 unités ou moins, un contact en ligne de vue reste perceptible. La torche allumée expose son porteur, même tournée à l’opposé du contact.",
+   "L turns the torch on or off. The mouse aims its 520-unit beam; opaque bulkheads cut it, clear windows do not. In a dark room, squad and threats recognise only lit silhouettes from afar. At 120 units or less, a contact in line of sight stays perceptible. A lit torch exposes its carrier, even pointed away from the contact."
+  ],
+  [
+   "Les flashes de tir et le chalumeau exposent brièvement les surfaces proches. La sentinelle et les Marines en couverture attendent un contact reconnu ; aucune munition n’est ajoutée. Couper les lampes ne supprime ni les bruits, ni les pistes, ni les réservations de passage. Les pièces quittées continuent leur simulation. La torche n’a pas de batterie consommable dans cette branche.",
+   "Muzzle flashes and the torch cutter briefly light nearby surfaces. The sentry gun and the covering Marines wait for a recognised contact; no ammunition is added. Cutting the lamps removes neither noises, nor trails, nor passage reservations. Rooms you leave keep simulating. The torch has no battery to spend in this branch."
+  ],
+  [
+   "Reprise",
+   "Resume"
+  ],
+  [
+   "Le point contient toutes les pièces, les membres du groupe, les ordres et les chargeurs. L’import reprend en pause. La reprise conserve aussi les menaces entre pièces, leur mémoire, les sas isolés et la recharge du détecteur. Les fichiers V107 sont migrés sans soin ni recharge ; leur mémoire de menace commence vide. V106 reste une inspection isolée.",
+   "The point holds every room, the squad members, the orders and the magazines. An import resumes paused. Resuming also keeps the threats between rooms, their memory, the sealed airlocks and the motion tracker’s recharge. V107 files are migrated without treatments or recharge; their threat memory starts empty. V106 stays a separate inspection."
+  ],
+  [
+   "Luminaire",
+   "Light fitting"
+  ],
+  [
+   "Cuve",
+   "Tank"
+  ],
+  [
+   "Équipement",
+   "Equipment"
+  ],
+  [
+   "Point conservé : tous les lieux, l’équipe et les munitions.",
+   "Point kept: every place, the squad and the ammunition."
+  ],
+  [
+   "Point en mémoire. Utilisez Exporter pour le conserver hors du navigateur.",
+   "Point in memory. Use Export to keep it outside the browser."
+  ],
+  [
+   "Point restauré. Reprenez lorsque vous êtes prêt.",
+   "Point restored. Resume when you are ready."
+  ],
+  [
+   "Ancienne sauvegarde validée : ressources conservées, circuits et balises conservés, nouveaux ordres vierges, sans ressource offerte.",
+   "Old save checked: resources kept, circuits and beacons kept, new orders blank, no resource given."
+  ],
+  [
+   "État importé en pause ; aucune munition ajoutée.",
+   "State imported, paused; no ammunition added."
+  ],
+  [
+   "Quitter la session en cours ? Le dernier point conservé reste disponible.",
+   "Leave the current session? The last kept point stays available."
+  ],
+  [
+   "Fichier trop volumineux (512 Ko maximum).",
+   "File too large (512 KB maximum)."
+  ],
+  [
+   "JSON invalide. La partie n’a pas été modifiée.",
+   "Invalid JSON. The game was not changed."
+  ],
+  [
+   "Aucun point enregistré dans ce navigateur.",
+   "No point saved in this browser."
+  ],
+  [
+   "Sauvegarde illisible. Aucun état modifié.",
+   "Unreadable save. No state changed."
+  ],
+  [
+   "Prudent · V",
+   "Careful · V"
+  ],
+  [
+   " écho(s) · mesure approximative",
+   " echo(es) · approximate reading"
+  ],
+  [
+   "Aucun mouvement mesuré",
+   "No movement measured"
+  ],
+  [
+   "MOUVEMENT LOCAL",
+   "LOCAL MOVEMENT"
+  ],
+  [
+   "MESURE EXPIRÉE",
+   "READING EXPIRED"
+  ],
+  [
+   " ÉCHO(S) / ≤ 600 u",
+   " ECHO(ES) / ≤ 600 u"
+  ],
+  [
+   "PAS UNE CARTE RADAR",
+   "NOT A RADAR MAP"
+  ],
+  [
+   "Sons synthétiques locaux activés.",
+   "Local synthetic sounds on."
+  ],
+  [
+   "Audio désactivé ou indisponible. Le jeu reste utilisable.",
+   "Audio off or unavailable. The game stays playable."
+  ],
+  [
+   "Geste ${(session.action.elapsed/session.action.duration*100).toFixed(0)} % · déplacement / tir / impact = interruption",
+   "Action ${(session.action.elapsed/session.action.duration*100).toFixed(0)} % · movement / fire / hit = interruption"
+  ],
+  [
+   "Boucle de service reconnue · stocks non renouvelables",
+   "Service loop surveyed · stores not restocked"
+  ],
+  [
+   "Galerie ↔ Réserve ↔ Maintenance · détour facultatif",
+   "Gallery ↔ Store room ↔ Maintenance · optional detour"
+  ],
+  [
+   "BRÈCHE OUVERTE",
+   "BREACH OPEN"
+  ],
+  [
+   "OUVERT",
+   "OPEN"
+  ],
+  [
+   "FERMÉ",
+   "CLOSED"
+  ],
+  [
+   " · BATTANT ",
+   " · DOOR LEAF "
+  ],
+  [
+   " · RENFORT ",
+   " · REINFORCEMENT "
+  ],
+  [
+   "Réserve limitée · O renforcer / U découper / J réparer",
+   "Limited stock · O reinforce / U cut / J repair"
+  ],
+  [
+   "Plaques à récupérer sur la table de câblage en maintenance",
+   "Plates to collect from the wiring table in maintenance"
+  ],
+  [
+   "Torche OFF · L",
+   "Torch OFF · L"
+  ],
+  [
+   "ÉCLAIRAGE COUPÉ",
+   "LIGHTING CUT"
+  ],
+  [
+   "Balise ",
+   "Beacon "
+  ],
+  [
+   "Lancer .6 s · portée 360 · lumière locale 36 s · quatre charges depuis le coffret optique",
+   "Throw .6 s · range 360 · local light 36 s · four charges from the optics case"
+  ],
+  [
+   "Terminez ou annulez le geste avant de désigner un poste.",
+   "Finish or cancel the action before marking a post."
+  ],
+  [
+   "X : cliquez sur le SOL. Aucun tir. Échap annule, la simulation continue.",
+   "X: click the GROUND. No firing. Esc cancels, the simulation goes on."
+  ],
+  [
+   "N : cliquez la direction du secteur. Affût : présence à portée obligatoire.",
+   "N: click the sector’s direction. Mount: you must be in reach."
+  ],
+  [
+   " · RETENU",
+   " · HOLDING FIRE"
+  ],
+  [
+   " · SECTEUR",
+   " · SECTOR"
+  ],
+  [
+   "Autoriser · 2",
+   "Clear fire · 2"
+  ],
+  [
+   "POSTE · CLIQUEZ LE SOL · ÉCHAP ANNULE",
+   "POST · CLICK THE GROUND · ESC CANCELS"
+  ],
+  [
+   "SECTEUR · CLIQUEZ LA DIRECTION · ÉCHAP ANNULE",
+   "SECTOR · CLICK THE DIRECTION · ESC CANCELS"
+  ],
+  [
+   "X POSTE · N SECTEUR · 2 FEU · G RALLIER",
+   "X POST · N SECTOR · 2 FIRE · G RALLY"
+  ],
+  [
+   "GATEWAY · AUCUNE ARME PORTÉE",
+   "GATEWAY · NO WEAPON CARRIED"
+  ],
+  [
+   "Inspection civile : fonction de tir désactivée.",
+   "Civilian inspection: firing disabled."
+  ],
+  [
+   "M240 en maintenance · tous profils en essai armurerie Sulaco",
+   "M240 in maintenance · every profile on trial in the Sulaco armoury"
+  ],
+  [
+   "Lieu inspectable / séquence adaptée",
+   "Place to inspect / adapted sequence"
+  ],
+  [
+   "ABSENT · référence seulement",
+   "ABSENT · reference only"
+  ],
+  [
+   " Équipement : ",
+   " Equipment: "
+  ],
+  [
+   "CONTRAINTE DE CONTINUITÉ",
+   "CONTINUITY CONSTRAINT"
+  ],
+  [
+   " Présents : ",
+   " Present: "
+  ],
+  [
+   ". Absents : ",
+   ". Absent: "
+  ],
+  [
+   "Géométrie originale adaptée au jeu.",
+   "Original geometry adapted for the game."
+  ],
+  [
+   "\">Inspecter ·",
+   "\">Inspect ·"
+  ],
+  [
+   "Quitter l’opération pour une inspection indépendante ? Exportez avant de poursuivre.",
+   "Leave the operation for a standalone inspection? Export before you go on."
+  ],
+  [
+   "VIDE",
+   "EMPTY"
+  ],
+  [
+   "USCM · ARMEMENT",
+   "USCM · WEAPONS"
+  ],
+  [
+   "M56 · BANC DE PRÉPARATION",
+   "M56 · PREPARATION BENCH"
+  ],
+  [
+   "PERSONNEL USCM",
+   "USCM PERSONNEL"
+  ],
+  [
+   "NURSERIE · OVOPOSITEUR",
+   "NURSERY · OVIPOSITOR"
+  ],
+  [
+   "K · ÉCLAIRAGE",
+   "K · LIGHTING"
+  ],
+  [
+   "RELAIS",
+   "RELAY"
+  ],
+  [
+   "FRET",
+   "CARGO"
+  ],
+  [
+   "FRAPPE DU SAS",
+   "AIRLOCK STRIKE"
+  ],
+  [
+   "PLAQUES · VIDE",
+   "PLATES · EMPTY"
+  ],
+  [
+   "RENFORTS × 3",
+   "REINFORCEMENTS × 3"
+  ],
+  [
+   "BALISES · COFFRET VIDE",
+   "BEACONS · CASE EMPTY"
+  ],
+  [
+   "SECOURS · 4 BALISES",
+   "EMERGENCY · 4 BEACONS"
+  ],
+  [
+   "SECOURS",
+   "EMERGENCY"
+  ],
+  [
+   "RÉSERVE",
+   "STORES"
+  ],
+  [
+   "TEST ACTIF",
+   "TEST ACTIVE"
+  ],
+  [
+   "TRACTEUR 04",
+   "TRACTOR 04"
+  ],
+  [
+   "SAS · COMMANDE PRINCIPALE",
+   "AIRLOCK · MAIN CONTROL"
+  ],
+  [
+   "OUVERTURE EN COURS",
+   "OPENING IN PROGRESS"
+  ],
+  [
+   "PASSAGE OUVERT",
+   "PASSAGE OPEN"
+  ],
+  [
+   "PORTE FERMÉE",
+   "DOOR CLOSED"
+  ],
+  [
+   "LIAISON RÉTABLIE",
+   "LINK RESTORED"
+  ],
+  [
+   "RELAIS À RÉTABLIR",
+   "RELAY TO RESTORE"
+  ],
+  [
+   "FRET ",
+   "CARGO "
+  ],
+  [
+   "STOCK LIMITÉ / ÉQUIPEMENTS",
+   "LIMITED STOCK / EQUIPMENT"
+  ],
+  [
+   "USCM  ·  SECOURS / DÉFENSE",
+   "USCM  ·  EMERGENCY / DEFENCE"
+  ],
+  [
+   "OPTICAL SERVICE / SECOURS LOCAUX",
+   "OPTICAL SERVICE / LOCAL EMERGENCY"
+  ],
+  [
+   "DÉRIVATION / ÉCHANGEURS DU BLOC",
+   "BYPASS / BLOCK EXCHANGERS"
+  ],
+  [
+   "ALIMENTATION / DÉRIVATION DU BLOC",
+   "POWER / BLOCK BYPASS"
+  ],
+  [
+   "BRÈCHE · J POUR RÉPARER",
+   "BREACH · J TO REPAIR"
+  ],
+  [
+   "SOUDÉ · U POUR DÉCOUPER",
+   "WELDED · U TO CUT"
+  ],
+  [
+   "RÉOUVERTURE · ",
+   "REOPENING · "
+  ],
+  [
+   "ISOLÉ · R POUR OUVRIR",
+   "SEALED · R TO OPEN"
+  ],
+  [
+   "E PASSER · R ISOLER",
+   "E PASS · R SEAL"
+  ],
+  [
+   "LIAISON OUVERTE",
+   "LINK OPEN"
+  ],
+  [
+   "BATTANT ",
+   "DOOR LEAF "
+  ],
+  [
+   "  RENFORT ",
+   "  REINFORCEMENT "
+  ],
+  [
+   "POINT DE REPLI",
+   "FALLBACK POINT"
+  ],
+  [
+   " · couvre",
+   " · covers"
+  ],
+  [
+   " · reste",
+   " · stays"
+  ],
+  [
+   "Commande du sas réservée",
+   "Airlock control reserved"
+  ],
+  [
+   "GESTE EN COURS · E annule",
+   "ACTION IN PROGRESS · E cancels"
+  ],
+  [
+   "Ouvrir",
+   "Open"
+  ],
+  [
+   "POSTE",
+   "POST"
+  ],
+  [
+   "ATTENTE",
+   "WAITING"
+  ],
+  [
+   "POSTE · CLIQUER",
+   "POST · CLICK"
+  ],
+  [
+   "POSTE INDISPONIBLE",
+   "POST UNAVAILABLE"
+  ],
+  [
+   "SECTEUR · CLIQUER",
+   "SECTOR · CLICK"
+  ],
+  [
+   "RÉGLAGE AFFÛT",
+   "MOUNT ADJUSTMENT"
+  ],
+  [
+   "Contrat spatial natif non enregistré",
+   "Native spatial contract not registered"
+  ],
+  [
+   "Contrat absent",
+   "Missing contract"
+  ],
+  [
+   "Acteur absent",
+   "Missing actor"
+  ],
+  [
+   "Enregistrer le contrat de cette salle avant la reprise",
+   "Register this room’s contract before resuming"
+  ],
+  [
+   "M41A · fusil à impulsion",
+   "M41A · pulse rifle"
+  ],
+  [
+   "Fusil à pompe · Hicks",
+   "Shotgun · Hicks"
+  ],
+  [
+   "Pistolet USCM",
+   "USCM pistol"
+  ],
+  [
+   "M41A · lance-grenades",
+   "M41A · grenade launcher"
+  ],
+  [
+   "Grenade USCM",
+   "USCM grenade"
+  ],
+  [
+   "Couteau de service",
+   "Service knife"
+  ],
+  [
+   "Caisse incinerator · dotation locale adaptée",
+   "Incinerator crate · adapted local issue"
+  ],
+  [
+   "Râtelier d’essai · hors chronologie",
+   "Test rack · outside the chronology"
+  ],
+  [
+   "Arme non disponible pour ce membre ici.",
+   "Weapon not available to this member here."
+  ],
+  [
+   "Arme déjà tenue.",
+   "Weapon already held."
+  ],
+  [
+   "Terminez le geste en cours.",
+   "Finish the current action."
+  ],
+  [
+   "Approchez de la caisse incinerator ou du râtelier Sulaco.",
+   "Move close to the incinerator crate or the Sulaco rack."
+  ],
+  [
+   "Ouverture de ",
+   "Opening "
+  ],
+  [
+   ". Restez immobile.",
+   ". Stand still."
+  ],
+  [
+   "Geste d’armement invalide.",
+   "Invalid weapon action."
+  ],
+  [
+   "Récupération interrompue. Rien n’a été attribué.",
+   "Pick-up interrupted. Nothing was given."
+  ],
+  [
+   "Équipement récupéré. Caisse vide ; F2 pour choisir une arme.",
+   "Equipment picked up. Crate empty; F2 to choose a weapon."
+  ],
+  [
+   "Gateway : inspection civile, Ripley ne porte pas d’arme.",
+   "Gateway: civilian inspection, Ripley carries no weapon."
+  ],
+  [
+   "Réserve de cette arme vide.",
+   "This weapon’s reserve is empty."
+  ],
+  [
+   "Registre d’armement absent ou invalide.",
+   "Weapon register missing or invalid."
+  ],
+  [
+   "Caisse d’armement inconnue.",
+   "Unknown weapons crate."
+  ],
+  [
+   "Registre d’armes incomplet.",
+   "Incomplete weapon register."
+  ],
+  [
+   "Ressources d’arme inconnues.",
+   "Unknown weapon resources."
+  ],
+  [
+   "Bilan des munitions secondaires incohérent.",
+   "Inconsistent secondary ammunition report."
+  ],
+  [
+   "Arme incompatible avec le personnage.",
+   "Weapon not suited to this character."
+  ],
+  [
+   "Bilan des gestes d’armement incohérent.",
+   "Inconsistent weapon action report."
+  ],
+  [
+   "Vol de grenade incohérent.",
+   "Inconsistent grenade flight."
+  ],
+  [
+   "Trajectoire de grenade invalide.",
+   "Invalid grenade trajectory."
+  ],
+  [
+   "Balise indisponible ou geste déjà en cours.",
+   "Beacon unavailable or action already in progress."
+  ],
+  [
+   "Approchez du coffret dans l’atelier optique.",
+   "Move close to the case in the optics workshop."
+  ],
+  [
+   "Coffret vide : les quatre balises ont déjà été récupérées.",
+   "Case empty: the four beacons were already taken."
+  ],
+  [
+   "Aucune balise. Coffret de secours dans l’atelier optique.",
+   "No beacon. Emergency case in the optics workshop."
+  ],
+  [
+   "Visez un sol dégagé, à au moins 28 unités. Les parois arrêtent le lancer.",
+   "Aim at clear ground, at least 28 units away. Walls stop the throw."
+  ],
+  [
+   "Ouverture du coffret de secours. Restez en place.",
+   "Opening the emergency case. Stay in place."
+  ],
+  [
+   "Amorçage de la balise. Le point visé est engagé.",
+   "Arming the beacon. The aimed point is set."
+  ],
+  [
+   "Balise : déplacement, impact ou geste invalide.",
+   "Beacon: movement, hit or invalid action."
+  ],
+  [
+   "Coffret vide ou devenu inaccessible.",
+   "Case empty or out of reach."
+  ],
+  [
+   "Sol visé devenu inaccessible ou balise manquante.",
+   "Aimed ground out of reach or beacon missing."
+  ],
+  [
+   "Quatre balises récupérées. P : amorcer et lancer vers la visée.",
+   "Four beacons taken. P: arm and throw towards your aim."
+  ],
+  [
+   "Balise retenue : arrivée obstruée.",
+   "Beacon held back: landing blocked."
+  ],
+  [
+   "Balise au sol : lumière locale 36 s. Elle éclaire aussi vos équipiers aux yeux des contacts.",
+   "Beacon on the ground: local light 36 s. It also shows your squad to the contacts."
+  ],
+  [
+   "Balises : ",
+   "Beacons: "
+  ],
+  [
+   "registre de ressources incohérent",
+   "inconsistent resource register"
+  ],
+  [
+   "nombre de balises incohérent",
+   "inconsistent beacon count"
+  ],
+  [
+   "balise hors contrat",
+   "beacon outside the contract"
+  ],
+  [
+   "balise dans un support fixe",
+   "beacon inside a fixed mount"
+  ],
+  [
+   "bilan de gestes incohérent",
+   "inconsistent action report"
+  ],
+  [
+   "Un frottement au seuil de ",
+   "Something scrapes at the threshold of "
+  ],
+  [
+   "Liaison inconnue",
+   "Unknown link"
+  ],
+  [
+   "Seuil occupé : éloignez le groupe du battant.",
+   "Threshold occupied: move the squad away from the door leaf."
+  ],
+  [
+   "Quelque chose occupe le passage.",
+   "Something is in the passage."
+  ],
+  [
+   "Liaison isolée. Le contact ne peut plus franchir ce sas.",
+   "Link sealed. The contact can no longer cross this airlock."
+  ],
+  [
+   "Détecteur indisponible ou en recharge.",
+   "Motion tracker unavailable or recharging."
+  ],
+  [
+   "${samples.length} écho(s) de mouvement — portée approximative.",
+   "${samples.length} motion echo(es) — approximate range."
+  ],
+  [
+   "Aucun mouvement relevé. Un contact immobile reste invisible.",
+   "No movement found. A still contact stays invisible."
+  ],
+  [
+   "COUPS DE FEU",
+   "GUNFIRE"
+  ],
+  [
+   "PAS AUDIBLES",
+   "AUDIBLE STEPS"
+  ],
+  [
+   "IMPULSION",
+   "PULSE"
+  ],
+  [
+   "MÉCANISME",
+   "MECHANISM"
+  ],
+  [
+   "Contacts : ",
+   "Contacts: "
+  ],
+  [
+   "entête invalide",
+   "invalid header"
+  ],
+  [
+   "registre de liaisons incomplet",
+   "incomplete link register"
+  ],
+  [
+   "sas incohérent",
+   "inconsistent airlock"
+  ],
+  [
+   "registre de menaces incomplet",
+   "incomplete threat register"
+  ],
+  [
+   "mémoire de menace invalide",
+   "invalid threat memory"
+  ],
+  [
+   "stimulus invalide",
+   "invalid stimulus"
+  ],
+  [
+   "franchissement incohérent",
+   "inconsistent crossing"
+  ],
+  [
+   "file acoustique invalide",
+   "invalid acoustic queue"
+  ],
+  [
+   "bruit invalide",
+   "invalid noise"
+  ],
+  [
+   "détecteur invalide",
+   "invalid motion tracker"
+  ],
+  [
+   "écho invalide",
+   "invalid echo"
+  ],
+  [
+   "télémétrie invalide",
+   "invalid telemetry"
+  ],
+  [
+   "Battant arraché : une plaque et une réparation sont nécessaires avant de refermer.",
+   "Door leaf torn off: a plate and a repair are needed before closing it."
+  ],
+  [
+   "Renforts de maintenance",
+   "Maintenance reinforcements"
+  ],
+  [
+   "Approchez le contrôle d’un sas de liaison.",
+   "Move close to a link airlock’s control."
+  ],
+  [
+   "Fermez le sas avec R avant de poser un renfort.",
+   "Close the airlock with R before fitting a reinforcement."
+  ],
+  [
+   "Réparez le battant endommagé avant de le renforcer.",
+   "Repair the damaged door leaf before reinforcing it."
+  ],
+  [
+   "Renfort déjà en place ; aucune plaque supplémentaire nécessaire.",
+   "Reinforcement already in place; no extra plate needed."
+  ],
+  [
+   "Aucun renfort à découper. Utilisez R sur un sas intact.",
+   "No reinforcement to cut. Use R on an intact airlock."
+  ],
+  [
+   "Battant intact : aucune réparation nécessaire.",
+   "Door leaf intact: no repair needed."
+  ],
+  [
+   "Débouchez les deux faces du seuil avant de reconstruire le battant.",
+   "Clear both sides of the threshold before rebuilding the door leaf."
+  ],
+  [
+   "Aucune plaque disponible. Cherchez les renforts de maintenance.",
+   "No plate available. Look for the maintenance reinforcements."
+  ],
+  [
+   "Geste indisponible ou déjà en cours.",
+   "Action unavailable or already in progress."
+  ],
+  [
+   "Approchez la caisse sur la table de câblage.",
+   "Move close to the crate on the wiring table."
+  ],
+  [
+   "Renforts déjà récupérés. Cette caisse ne se remplit pas seule.",
+   "Reinforcements already taken. This crate does not refill itself."
+  ],
+  [
+   "Déverrouillage de la caisse",
+   "Unlocking the crate"
+  ],
+  [
+   "Soudure du renfort",
+   "Welding the reinforcement"
+  ],
+  [
+   "Découpe du renfort",
+   "Cutting the reinforcement"
+  ],
+  [
+   "Réfection du battant",
+   "Rebuilding the door leaf"
+  ],
+  [
+   " en cours. Un impact ou un déplacement interrompt le geste.",
+   " in progress. A hit or a movement interrupts the action."
+  ],
+  [
+   "Geste technique invalide.",
+   "Invalid technical action."
+  ],
+  [
+   "Geste technique interrompu : déplacement ou impact.",
+   "Technical action interrupted: movement or hit."
+  ],
+  [
+   "Caisse technique indisponible.",
+   "Technical crate unavailable."
+  ],
+  [
+   "Contrôle de sas devenu inaccessible.",
+   "Airlock control out of reach."
+  ],
+  [
+   "Le battant a subi un impact : reprenez la préparation.",
+   "The door leaf took a hit: start the preparation again."
+  ],
+  [
+   "Trois plaques récupérées. Les renforts et les réfections consomment cette réserve.",
+   "Three plates taken. Reinforcements and rebuilds use this stock."
+  ],
+  [
+   "Sas renforcé : la plaque absorbera les premiers chocs. Il faut la découper pour rouvrir.",
+   "Airlock reinforced: the plate will absorb the first blows. It must be cut to reopen."
+  ],
+  [
+   "Renfort retiré, passage ouvert. Aucune plaque récupérée.",
+   "Reinforcement removed, passage open. No plate recovered."
+  ],
+  [
+   "Battant reconstitué et fermé. Le seuil est de nouveau isolé.",
+   "Door leaf rebuilt and closed. The threshold is sealed again."
+  ],
+  [
+   "Le sas vient de céder. Le passage est ouvert.",
+   "The airlock has just given way. The passage is open."
+  ],
+  [
+   "Choc contre un sas de liaison. Le battant ne tiendra pas indéfiniment.",
+   "A blow against a link airlock. The door leaf will not hold forever."
+  ],
+  [
+   "Génie : ",
+   "Engineering: "
+  ],
+  [
+   "réserve invalide",
+   "invalid stores"
+  ],
+  [
+   "bilan des gestes invalide",
+   "invalid action report"
+  ],
+  [
+   "registre des battants incomplet",
+   "incomplete door leaf register"
+  ],
+  [
+   "état de battant incohérent",
+   "inconsistent door leaf state"
+  ],
+  [
+   "bilan des impacts invalide",
+   "invalid impact report"
+  ],
+  [
+   "registre de pression incomplet",
+   "incomplete pressure register"
+  ],
+  [
+   "coup préparé invalide",
+   "invalid wound-up blow"
+  ],
+  [
+   "film, personnages et contexte",
+   "film, characters and context"
+  ],
+  [
+   "silhouette et finition de l’accessoire original",
+   "silhouette and finish of the original prop"
+  ],
+  [
+   "M240, emploi et assemblage avec le M41A",
+   "M240, use and assembly with the M41A"
+  ],
+  [
+   "Vasquez/Drake et harnais articulé",
+   "Vasquez/Drake and articulated harness"
+  ],
+  [
+   "référence secondaire sous licence : Hicks/Hudson, shotgun, tracker, lampe et soudeur",
+   "licensed secondary reference: Hicks/Hudson, shotgun, motion tracker, lamp and welder"
+  ],
+  [
+   "ceinture et sangles d’un accessoire de production",
+   "belt and straps of a production prop"
+  ],
+  [
+   "armure, construction et marquages",
+   "armour, construction and markings"
+  ],
+  [
+   "oculaire distinct pour les smartgunners",
+   "separate eyepiece for the smartgunners"
+  ],
+  [
+   "référence licenciée : silhouette striée et reflets bleus du Warrior",
+   "licensed reference: the Warrior’s ridged silhouette and blue highlights"
+  ],
+  [
+   "Civile / survivante du Nostromo",
+   "Civilian / Nostromo survivor"
+  ],
+  [
+   "Cheveux bruns bouclés ; combinaison gris-bleu, pas d’armure Marine par défaut. Arme portée seulement selon l’étape.",
+   "Curly brown hair; grey-blue jumpsuit, no Marine armour by default. Armed only depending on the stage."
+  ],
+  [
+   "Caporal USCM",
+   "USCM Corporal"
+  ],
+  [
+   "Cheveux courts ; armure camouflage, cœur sur le plastron, cartouches et shotgun secondaire.",
+   "Short hair; camouflage armour, a heart on the chest plate, shells and a secondary shotgun."
+  ],
+  [
+   "Technicien USCM",
+   "USCM Technician"
+  ],
+  [
+   "Armure personnalisée, Louise et marquage distinct ; casque/caméra et détecteur. Ne pas le confondre avec Hicks.",
+   "Personalised armour, Louise and distinct markings; helmet/camera and motion tracker. Not to be confused with Hicks."
+  ],
+  [
+   "Rebecca « Newt » Jorden",
+   "Rebecca “Newt” Jorden"
+  ],
+  [
+   "Enfant survivante",
+   "Child survivor"
+  ],
+  [
+   "Petite silhouette, cheveux blonds sales mi-longs, vêtements gris-brun, tête de poupée Casey ; jamais d’arme.",
+   "Small silhouette, dirty shoulder-length blond hair, grey-brown clothes, Casey the doll’s head; never a weapon."
+  ],
+  [
+   "Synthétique de soutien",
+   "Support synthetic"
+  ],
+  [
+   "Combinaison claire, allure mince, cheveux courts ; technicien, pas un Marine lourd.",
+   "Light jumpsuit, slim build, short hair; a technician, not a heavy Marine."
+  ],
+  [
+   "Smartgunner USCM",
+   "USCM Smartgunner"
+  ],
+  [
+   "Bandana rouge, bras nus, oculaire et support articulé de l’arme.",
+   "Red bandana, bare arms, eyepiece and articulated weapon mount."
+  ],
+  [
+   "Bandana/couvre-chef camouflé, bras nus, oculaire et harnais de smartgun.",
+   "Camouflage bandana/headgear, bare arms, eyepiece and smartgun harness."
+  ],
+  [
+   "Sergent USCM",
+   "USCM Sergeant"
+  ],
+  [
+   "Casquette, tenue camouflage, armure nominative et cigare au briefing ; rôle de commandement.",
+   "Cap, camouflage fatigues, named armour and a cigar at the briefing; command role."
+  ],
+  [
+   "Lieutenant USCM",
+   "USCM Lieutenant"
+  ],
+  [
+   "Uniforme de commandement ; moniteurs dans le M577 ; blessure ultérieure non permanente au briefing.",
+   "Command uniform; monitors in the M577; later injury, not permanent at the briefing."
+  ],
+  [
+   "Représentant Weyland-Yutani",
+   "Weyland-Yutani representative"
+  ],
+  [
+   "Veste civile brun-gris, aucune armure USCM ni arme attribuée gratuitement.",
+   "Brown-grey civilian jacket, no USCM armour and no weapon handed out for free."
+  ],
+  [
+   "Pilote du dropship",
+   "Dropship pilot"
+  ],
+  [
+   "Casque de vol, visière et combinaison de pilote ; pas un fantassin.",
+   "Flight helmet, visor and pilot’s flight suit; not an infantryman."
+  ],
+  [
+   "Équipier de vol",
+   "Flight crew"
+  ],
+  [
+   "Tenue de vol avec harnais ; poste dropship.",
+   "Flight suit with harness; dropship station."
+  ],
+  [
+   "Corpsman USCM",
+   "USCM Corpsman"
+  ],
+  [
+   "Armure et matériel médical ; fonction de soins dans la première descente.",
+   "Armour and medical kit; medical role in the first descent."
+  ],
+  [
+   "Marine USCM",
+   "USCM Marine"
+  ],
+  [
+   "Armure camouflage et équipement d’infanterie ; ne pas réapparaître après le processeur dans une campagne fidèle.",
+   "Camouflage armour and infantry kit; must not reappear after the processor in a faithful campaign."
+  ],
+  [
+   "Équipement USCM ; présence liée à la première descente.",
+   "USCM kit; present for the first descent."
+  ],
+  [
+   "Narcissus / récupération",
+   "Narcissus / recovery"
+  ],
+  [
+   "Sauvetage et navette non joués.",
+   "Rescue and shuttle not played."
+  ],
+  [
+   "Gateway · chambre médicale",
+   "Gateway · medical room"
+  ],
+  [
+   "Gateway · commission",
+   "Gateway · inquiry"
+  ],
+  [
+   "Gateway · appartement / entretien",
+   "Gateway · apartment / interview"
+  ],
+  [
+   "Lieu absent, fiche de référence seulement.",
+   "Place absent, reference file only."
+  ],
+  [
+   "Sulaco · cryostase",
+   "Sulaco · cryosleep"
+  ],
+  [
+   "Sulaco · mess et briefing",
+   "Sulaco · mess and briefing"
+  ],
+  [
+   "Sulaco · préparation des armes",
+   "Sulaco · weapons preparation"
+  ],
+  [
+   "Sulaco · hangar et P-5000",
+   "Sulaco · hangar and P-5000"
+  ],
+  [
+   "Deux états séparés : hangar de préparation relié à l’armurerie, final isolé. Le loader du décor ne remplace pas le duel.",
+   "Two separate states: a staging hangar linked to the armoury, and an isolated finale. The set’s power loader does not replace the duel."
+  ],
+  [
+   "UD-4L · cabine et baie",
+   "UD-4L · cockpit and bay"
+  ],
+  [
+   "Cabine condensée ; vol non joué.",
+   "Condensed cockpit; flight not played."
+  ],
+  [
+   "M577 · poste de commandement",
+   "M577 · command post"
+  ],
+  [
+   "Habitacle condensé ; conduite non jouée.",
+   "Condensed cabin; driving not played."
+  ],
+  [
+   "Hadley · approche extérieure",
+   "Hadley · outer approach"
+  ],
+  [
+   "Approche, route et crash pas encore joués.",
+   "Approach, road and crash not played yet."
+  ],
+  [
+   "Hadley · bloc résidentiel",
+   "Hadley · residential block"
+  ],
+  [
+   "Plan adapté de validation, pas levé de tournage.",
+   "Adapted validation map, not a set survey."
+  ],
+  [
+   "Hadley · réfectoire",
+   "Hadley · mess hall"
+  ],
+  [
+   "Raccord vers le bloc résidentiel interprété pour le jeu.",
+   "Link to the residential block interpreted for the game."
+  ],
+  [
+   "colonie/défense",
+   "colony/defence"
+  ],
+  [
+   "Hadley · infirmerie / quarantaine",
+   "Hadley · infirmary / quarantine"
+  ],
+  [
+   "Couloir des sentinelles",
+   "Sentry gun corridor"
+  ],
+  [
+   "défense",
+   "defence"
+  ],
+  [
+   "Scène de l’édition longue ; l’opération locale conserve une tourelle et un stock adaptés.",
+   "Special Edition scene; the local operation keeps an adapted turret and stock."
+  ],
+  [
+   "Operations · plénum / attaque plafond",
+   "Operations · plenum / ceiling attack"
+  ],
+  [
+   "évacuation",
+   "evacuation"
+  ],
+  [
+   "Pas de niveau de plafond traversable.",
+   "No walkable ceiling level."
+  ],
+  [
+   "Conduits de repli",
+   "Fallback ducts"
+  ],
+  [
+   "Ne pas assimiler la coursive originale V112 à ces conduits.",
+   "Do not mistake the original V112 walkway for these ducts."
+  ],
+  [
+   "Puits de drainage / capture de Newt",
+   "Drainage shaft / Newt’s capture"
+  ],
+  [
+   "Le lieu est parcourable, capture et chute non rejouées.",
+   "The place can be walked, capture and fall not replayed."
+  ],
+  [
+   "Processeur · accès",
+   "Processor · access"
+  ],
+  [
+   "première descente",
+   "first descent"
+  ],
+  [
+   "Processeur · galeries industrielles",
+   "Processor · industrial galleries"
+  ],
+  [
+   "Verticalité/ascenseur non simulés.",
+   "Verticality/lift not simulated."
+  ],
+  [
+   "Ruche · colons coconnés",
+   "Hive · cocooned colonists"
+  ],
+  [
+   "première descente/retour",
+   "first descent/return"
+  ],
+  [
+   "Inspection de décor ; colons et chestburster non animés ici.",
+   "Set inspection; colonists and chestburster not animated here."
+  ],
+  [
+   "Nurserie · Reine / œufs / ovipositeur",
+   "Nursery · Queen / eggs / ovipositor"
+  ],
+  [
+   "retour de Ripley",
+   "Ripley’s return"
+  ],
+  [
+   "Ascenseurs du processeur",
+   "Processor lifts"
+  ],
+  [
+   "Pas encore de déplacement vertical jouable.",
+   "No playable vertical movement yet."
+  ],
+  [
+   "Plateforme d’extraction",
+   "Extraction platform"
+  ],
+  [
+   "Pas de pilotage ni de fin chronométrée du film.",
+   "No piloting and no timed ending from the film."
+  ],
+  [
+   "Sulaco · sas extérieur",
+   "Sulaco · outer airlock"
+  ],
+  [
+   "Commande historique protégée ; expulsion de la Reine non jouée ici.",
+   "Historic control protected; the Queen’s expulsion is not played here."
+  ],
+  [
+   "Hadley · vie des colons / famille Jorden",
+   "Hadley · colony life / the Jorden family"
+  ],
+  [
+   "avant la perte du signal",
+   "before the signal was lost"
+  ],
+  [
+   "Séquence distincte, pas de PNJ Jorden ajoutés au repli.",
+   "A separate sequence, no Jorden NPCs added to the fallback."
+  ],
+  [
+   "Derelict · extérieur / chambre du pilote / œufs",
+   "Derelict · exterior / pilot’s chamber / eggs"
+  ],
+  [
+   "Lieux absents ; pas de porte magique depuis Operations.",
+   "Places absent; no magic door from Operations."
+  ],
+  [
+   "Fusil à pompe de Hicks",
+   "Hicks’s shotgun"
+  ],
+  [
+   "M56 · smartgun et harnais",
+   "M56 · smartgun and harness"
+  ],
+  [
+   "essai armurerie",
+   "armoury trial"
+  ],
+  [
+   "Lance-grenades sous le M41A",
+   "Grenade launcher under the M41A"
+  ],
+  [
+   "Détecteur de mouvement",
+   "Motion tracker"
+  ],
+  [
+   "Lampe de torse / faisceau",
+   "Chest lamp / beam"
+  ],
+  [
+   "Soudeur / découpe",
+   "Welder / cutter"
+  ],
+  [
+   "Matériel médical",
+   "Medical kit"
+  ],
+  [
+   "Sentinelle automatisée",
+   "Automated sentry gun"
+  ],
+  [
+   "jouable (quantité adaptée)",
+   "playable (adapted quantity)"
+  ],
+  [
+   "Balises / fusées de secours",
+   "Beacons / emergency flares"
+  ],
+  [
+   "adaptation jouable",
+   "playable adaptation"
+  ],
+  [
+   "Radio / liaisons de section",
+   "Radio / section links"
+  ],
+  [
+   "ordres locaux",
+   "local orders"
+  ],
+  [
+   "Caméra de casque / moniteurs APC",
+   "Helmet camera / APC monitors"
+  ],
+  [
+   "décor et fiche",
+   "set and file"
+  ],
+  [
+   "pas de flux vidéo",
+   "no video feed"
+  ],
+  [
+   "Armure, casque et lampe USCM",
+   "USCM armour, helmet and lamp"
+  ],
+  [
+   "apparence seulement",
+   "appearance only"
+  ],
+  [
+   "pas d’armure bonus implicite",
+   "no implicit bonus armour"
+  ],
+  [
+   "Liaison distante de Bishop",
+   "Bishop’s remote link"
+  ],
+  [
+   "fiche seulement",
+   "file only"
+  ],
+  [
+   "pas encore de commande dédiée",
+   "no dedicated control yet"
+  ],
+  [
+   "Casey, tête de poupée de Newt",
+   "Casey, Newt’s doll’s head"
+  ],
+  [
+   "jamais une arme",
+   "never a weapon"
+  ],
+  [
+   "décor protégé",
+   "protected set"
+  ],
+  [
+   "habitacle inspectable",
+   "inspectable cabin"
+  ],
+  [
+   "pas de conduite",
+   "no driving"
+  ],
+  [
+   "cabine inspectable",
+   "inspectable cockpit"
+  ],
+  [
+   "pas de vol",
+   "no flight"
+  ],
+  [
+   "Balise de localisation / bracelet",
+   "Locator beacon / bracelet"
+  ],
+  [
+   "pas encore de recherche associée",
+   "no related search yet"
+  ],
+  [
+   "Cuves à Facehuggers",
+   "Facehugger tanks"
+  ],
+  [
+   "décor avec volume",
+   "set with volume"
+  ],
+  [
+   "pas de capture/élevage",
+   "no capture/breeding"
+  ],
+  [
+   "Aucune section armée dans la convalescence.",
+   "No armed section during the recovery."
+  ],
+  [
+   "Sulaco / première descente",
+   "Sulaco / first descent"
+  ],
+  [
+   "Newt est rencontrée à Hadley, pas dans le réveil initial de la section.",
+   "Newt is met at Hadley, not at the section’s first awakening."
+  ],
+  [
+   "Retour dans la ruche",
+   "Back into the hive"
+  ],
+  [
+   "Ripley descend seule chercher Newt ; Hicks blessé et Bishop restent associés à l’extraction, pas compagnons tireurs dans la nurserie.",
+   "Ripley goes down alone to find Newt; the wounded Hicks and Bishop stay tied to the extraction, not firing companions in the nursery."
+  ],
+  [
+   "Sulaco final",
+   "Sulaco finale"
+  ],
+  [
+   "Hicks est blessé, Bishop endommagé ; aucun trio de Marines ne couvre le duel du loader.",
+   "Hicks is wounded, Bishop damaged; no trio of Marines covers the power loader duel."
+  ],
+  [
+   "Torche indisponible.",
+   "Torch unavailable."
+  ],
+  [
+   "Torche allumée. Son faisceau révèle aussi votre présence.",
+   "Torch on. Its beam also gives you away."
+  ],
+  [
+   "Torche éteinte. Le détecteur et les bruits restent utiles.",
+   "Torch off. The motion tracker and sounds remain useful."
+  ],
+  [
+   "Commande électrique indisponible.",
+   "Power control unavailable."
+  ],
+  [
+   "Terminez ou annulez le geste avant de manœuvrer le circuit.",
+   "Finish or cancel the action before switching the circuit."
+  ],
+  [
+   "Approchez de la commande d’éclairage locale (K).",
+   "Move close to the local lighting control (K)."
+  ],
+  [
+   "Coupure des lampes en cours. Restez au pupitre.",
+   "Cutting the lamps. Stay at the panel."
+  ],
+  [
+   "Remise sous tension des lampes en cours.",
+   "Powering the lamps back up."
+  ],
+  [
+   "Éclairage : geste hors portée ou circuit incohérent.",
+   "Lighting: action out of reach or inconsistent circuit."
+  ],
+  [
+   "Manœuvre électrique interrompue.",
+   "Power switch interrupted."
+  ],
+  [
+   "Éclairage rétabli.",
+   "Lighting restored."
+  ],
+  [
+   "Lampes coupées. Les sas et le relais de mission restent indépendants.",
+   "Lamps cut. The airlocks and the mission relay stay independent."
+  ],
+  [
+   "Éclairage : torche invalide.",
+   "Lighting: invalid torch."
+  ],
+  [
+   "Éclairage : bilan invalide.",
+   "Lighting: invalid report."
+  ],
+  [
+   "éclairé",
+   "lit"
+  ],
+  [
+   "Commande de service",
+   "Service control"
+  ],
+  [
+   "Cible absente ou indisponible.",
+   "Target missing or unavailable."
+  ],
+  [
+   "Rapprochez-vous de la cible avec un passage libre.",
+   "Get closer to the target with a clear passage."
+  ],
+  [
+   "Une trousse ne répare pas une tourelle.",
+   "A medkit does not repair a turret."
+  ],
+  [
+   "Aucun soin nécessaire.",
+   "No treatment needed."
+  ],
+  [
+   "Newt ne reçoit aucune arme.",
+   "Newt is given no weapon."
+  ],
+  [
+   "Réserve personnelle pleine ou cible incompatible.",
+   "Personal reserve full or target not suitable."
+  ],
+  [
+   "Approchez une sentinelle vivante dont la réserve est entamée.",
+   "Move close to a working sentry gun whose reserve has been used."
+  ],
+  [
+   "Action indisponible ou geste déjà en cours.",
+   "Action unavailable or already in progress."
+  ],
+  [
+   "Opérateur indisponible.",
+   "Operator unavailable."
+  ],
+  [
+   "Approchez les scellés.",
+   "Move close to the seals."
+  ],
+  [
+   "Réserve déjà récupérée ; aucun réapprovisionnement automatique.",
+   "Stores already taken; no automatic resupply."
+  ],
+  [
+   "Approchez la commande de diagnostic.",
+   "Move close to the diagnostic control."
+  ],
+  [
+   "Le diagnostic sonore est en refroidissement.",
+   "The sound diagnostic is cooling down."
+  ],
+  [
+   "Aucune réserve de ce type. Fouillez la galerie et la réserve technique.",
+   "No stores of this kind. Search the gallery and the technical store room."
+  ],
+  [
+   "Ouverture des scellés",
+   "Breaking the seals"
+  ],
+  [
+   "Soin de terrain",
+   "Field treatment"
+  ],
+  [
+   "Ravitaillement personnel",
+   "Personal resupply"
+  ],
+  [
+   "Alimentation de la sentinelle",
+   "Feeding the sentry gun"
+  ],
+  [
+   "Diagnostic sonore",
+   "Sound diagnostic"
+  ],
+  [
+   " en cours. Restez en place ; un impact interrompt le geste.",
+   " in progress. Stay in place; a hit interrupts the action."
+  ],
+  [
+   "Contrat de geste de terrain invalide.",
+   "Invalid field action contract."
+  ],
+  [
+   "Geste interrompu : déplacement ou impact.",
+   "Action interrupted: movement or hit."
+  ],
+  [
+   "Cible inattendue dans le geste.",
+   "Unexpected target in the action."
+  ],
+  [
+   "Commande devenue inaccessible.",
+   "Control out of reach."
+  ],
+  [
+   "Réserve ou alarme indisponible.",
+   "Stores or alarm unavailable."
+  ],
+  [
+   "Réserve indisponible.",
+   "Stores unavailable."
+  ],
+  [
+   "Geste interrompu : la cible a bougé, tiré ou subi un coup.",
+   "Action interrupted: the target moved, fired or was hit."
+  ],
+  [
+   " récupérée. Stock commun limité.",
+   " taken. Limited shared stock."
+  ],
+  [
+   "Diagnostic sonore actif huit secondes. Les contacts peuvent converger par les voies ouvertes.",
+   "Sound diagnostic active for eight seconds. Contacts may converge through the open ways."
+  ],
+  [
+   " PV.",
+   " HP."
+  ],
+  [
+   "Registre de stocks invalide.",
+   "Invalid stock register."
+  ],
+  [
+   "Quantité de réserve invalide.",
+   "Invalid stock quantity."
+  ],
+  [
+   "Stock consommé et collecté incohérent.",
+   "Inconsistent stock used and collected."
+  ],
+  [
+   "Télémétrie de terrain invalide.",
+   "Invalid field telemetry."
+  ],
+  [
+   "Registre des alarmes invalide.",
+   "Invalid alarm register."
+  ],
+  [
+   "État de diagnostic invalide.",
+   "Invalid diagnostic state."
+  ],
+  [
+   "Relais de maintenance",
+   "Maintenance relay"
+  ],
+  [
+   "Alimentation du bloc · liaison médicale",
+   "Block power · medical link"
+  ],
+  [
+   "Rétablir la liaison électrique, puis rejoindre le laboratoire.",
+   "Restore the power link, then reach the laboratory."
+  ],
+  [
+   "Clapet de maintenance",
+   "Maintenance hatch"
+  ],
+  [
+   "Relais Operations",
+   "Operations relay"
+  ],
+  [
+   "Éclairage local",
+   "Local lighting"
+  ],
+  [
+   "pied de l’armoire de relais",
+   "foot of the relay cabinet"
+  ],
+  [
+   "sol de maintenance",
+   "maintenance floor"
+  ],
+  [
+   "mur au-dessus du socle de pompage",
+   "wall above the pumping base"
+  ],
+  [
+   "poutre nord",
+   "north beam"
+  ],
+  [
+   "mur au-dessus du transformateur",
+   "wall above the transformer"
+  ],
+  [
+   "table basse de câblage",
+   "low wiring table"
+  ],
+  [
+   "Entrée maintenance",
+   "Maintenance entrance"
+  ],
+  [
+   "Clapet manuel",
+   "Manual hatch"
+  ],
+  [
+   "Liaison médicale",
+   "Medical link"
+  ],
+  [
+   "Xénomorphe",
+   "Xenomorph"
+  ],
+  [
+   "Centre du bloc · regroupement et repli",
+   "Block centre · regrouping and fallback"
+  ],
+  [
+   "Trouver le relais, récupérer Newt et sécuriser le retour.",
+   "Find the relay, bring Newt back and secure the return."
+  ],
+  [
+   "Cloison Operations",
+   "Operations bulkhead"
+  ],
+  [
+   "Éclairage du poste",
+   "Post lighting"
+  ],
+  [
+   "table centrale",
+   "central table"
+  ],
+  [
+   "sol de la coursive",
+   "walkway floor"
+  ],
+  [
+   "rail nord",
+   "north rail"
+  ],
+  [
+   "mur nord",
+   "north wall"
+  ],
+  [
+   "étagère arrière",
+   "back shelf"
+  ],
+  [
+   "Coursive résidentielle",
+   "Residential walkway"
+  ],
+  [
+   "Table de situation",
+   "Situation table"
+  ],
+  [
+   "Accès défense",
+   "Defence access"
+  ],
+  [
+   "Accès maintenance",
+   "Maintenance access"
+  ],
+  [
+   "Baie médicale",
+   "Medical bay"
+  ],
+  [
+   "Bloc résidentiel",
+   "Residential block"
+  ],
+  [
+   "Infirmerie",
+   "Infirmary"
+  ],
+  [
+   "Ligne de défense",
+   "Defence line"
+  ],
+  [
+   "Accès médical de service",
+   "Medical service access"
+  ],
+  [
+   "Rejoindre Operations",
+   "Reach Operations"
+  ],
+  [
+   "Passer la porte résidentielle et garder le groupe à proximité du seuil.",
+   "Go through the residential door and keep the squad close to the threshold."
+  ],
+  [
+   "Rétablir le relais",
+   "Restore the relay"
+  ],
+  [
+   "Le poste de maintenance est accessible au nord d’Operations. Actionnez son relais.",
+   "The maintenance post is reached north of Operations. Throw its relay."
+  ],
+  [
+   "Ramener Newt",
+   "Bring Newt back"
+  ],
+  [
+   "Sécurisez l’infirmerie, puis approchez Newt et appelez-la avec E.",
+   "Secure the infirmary, then get close to Newt and call her with E."
+  ],
+  [
+   "Tenir la ligne de défense",
+   "Hold the defence line"
+  ],
+  [
+   "Garder Newt avec vous, ouvrir la cloison et tenir dix secondes. Aucun contact ne doit rester.",
+   "Keep Newt with you, open the bulkhead and hold for ten seconds. No contact must remain."
+  ],
+  [
+   "Replier toute l’équipe",
+   "Pull the whole squad back"
+  ],
+  [
+   "Retournez au point d’entrée de Hadley. Approchez l’équipe et confirmez le repli avec E.",
+   "Go back to Hadley’s entry point. Bring the squad close and confirm the fallback with E."
+  ],
+  [
+   "Point de repli",
+   "Fallback point"
+  ],
+  [
+   "Galerie logistique",
+   "Logistics gallery"
+  ],
+  [
+   "Acheminement du bloc · stocks sous scellés",
+   "Block supply · stores under seal"
+  ],
+  [
+   "Dégager le quai, récupérer une réserve et reconnaître la voie de service.",
+   "Clear the dock, take a store and survey the service way."
+  ],
+  [
+   "Rideau du quai",
+   "Dock shutter"
+  ],
+  [
+   "Éclairage du quai",
+   "Dock lighting"
+  ],
+  [
+   "châssis du tracteur stationné",
+   "chassis of the parked tractor"
+  ],
+  [
+   "palette du quai",
+   "dock pallet"
+  ],
+  [
+   "portique nord",
+   "north gantry"
+  ],
+  [
+   "desserte de ravitaillement fixée au sol",
+   "supply cart fixed to the floor"
+  ],
+  [
+   "colonne de commande du quai",
+   "dock control column"
+  ],
+  [
+   "mur de livraison",
+   "delivery wall"
+  ],
+  [
+   "Liaison Operations",
+   "Operations link"
+  ],
+  [
+   "Rideau de fret",
+   "Cargo shutter"
+  ],
+  [
+   "Réserve sous scellés",
+   "Sealed store"
+  ],
+  [
+   "Réserve technique",
+   "Technical store room"
+  ],
+  [
+   "Xénomorphe du quai",
+   "Dock xenomorph"
+  ],
+  [
+   "Secours, munitions et sirène de diagnostic",
+   "Medical supplies, ammunition and diagnostic siren"
+  ],
+  [
+   "Préparer les ressources du groupe ou détourner un contact avec la sirène.",
+   "Prepare the squad’s resources or draw a contact away with the siren."
+  ],
+  [
+   "Cloison de réserve",
+   "Store room bulkhead"
+  ],
+  [
+   "Éclairage réserve",
+   "Store room lighting"
+  ],
+  [
+   "berceau de munitions au sol",
+   "ammunition cradle on the floor"
+  ],
+  [
+   "chariot de secours fixé au sol",
+   "emergency cart fixed to the floor"
+  ],
+  [
+   "socle du testeur de sirène",
+   "siren tester base"
+  ],
+  [
+   "comptoir médical",
+   "medical counter"
+  ],
+  [
+   "rail médical nord",
+   "north medical rail"
+  ],
+  [
+   "potelet de commande",
+   "control post"
+  ],
+  [
+   "mur de distribution",
+   "distribution wall"
+  ],
+  [
+   "Cartouche sentinelle",
+   "Sentry cartridge"
+  ],
+  [
+   "Chariot de secours",
+   "Emergency cart"
+  ],
+  [
+   "Xénomorphe de réserve",
+   "Store room xenomorph"
+  ],
+  [
+   "Caisse de munitions",
+   "Ammunition crate"
+  ],
+  [
+   "Cartouche pour sentinelle",
+   "Sentry gun cartridge"
+  ],
+  [
+   "Trousse de secours",
+   "Medkit"
+  ],
+  [
+   "Sirène de diagnostic",
+   "Diagnostic siren"
+  ],
+  [
+   "Atelier optique",
+   "Optics workshop"
+  ],
+  [
+   "Équipements de secours · alimentation coupée",
+   "Emergency equipment · power cut"
+  ],
+  [
+   "Reconnaître l’atelier et récupérer le coffret de quatre balises. Le retour principal reste libre.",
+   "Survey the workshop and take the case of four beacons. The main way back stays clear."
+  ],
+  [
+   "Cloison d’atelier",
+   "Workshop bulkhead"
+  ],
+  [
+   "Éclairage de l’atelier",
+   "Workshop lighting"
+  ],
+  [
+   "banc de calibration",
+   "calibration bench"
+  ],
+  [
+   "potelet électrique au sol",
+   "electrical post on the floor"
+  ],
+  [
+   "rail optique nord",
+   "north optical rail"
+  ],
+  [
+   "coffret de secours posé sur chariot",
+   "emergency case on a cart"
+  ],
+  [
+   "mur derrière le banc",
+   "wall behind the bench"
+  ],
+  [
+   "Cloison manuelle",
+   "Manual bulkhead"
+  ],
+  [
+   "Coffret de balises",
+   "Beacon case"
+  ],
+  [
+   "Coursive des conduites",
+   "Ducting walkway"
+  ],
+  [
+   "Xénomorphe de l’atelier",
+   "Workshop xenomorph"
+  ],
+  [
+   "Dérivation du bloc médical · éclairage de secours",
+   "Medical block bypass · emergency lighting"
+  ],
+  [
+   "Contourner les échangeurs et reconnaître le raccord médical. Une balise peut éclairer le prochain couvert.",
+   "Go round the exchangers and survey the medical link. A beacon can light the next cover."
+  ],
+  [
+   "Battant de dérivation",
+   "Bypass door leaf"
+  ],
+  [
+   "Éclairage de dérivation",
+   "Bypass lighting"
+  ],
+  [
+   "colonne de service",
+   "service column"
+  ],
+  [
+   "socle de vanne",
+   "valve base"
+  ],
+  [
+   "rail de maintenance nord",
+   "north maintenance rail"
+  ],
+  [
+   "mur au-dessus de l’échangeur",
+   "wall above the exchanger"
+  ],
+  [
+   "Battant manuel",
+   "Manual door leaf"
+  ],
+  [
+   "Retour entre échangeurs",
+   "Back between the exchangers"
+  ],
+  [
+   "Raccord infirmerie",
+   "Infirmary link"
+  ],
+  [
+   "Facehugger des conduites",
+   "Duct facehugger"
+  ],
+  [
+   "Coffret de balises de secours",
+   "Emergency beacon case"
+  ],
+  [
+   "Accès ",
+   "Access "
+  ],
+  [
+   "Inspection historique : parcourir le lieu et ses raccords. Plan réinterprété, pas une scène de film intégralement jouée.",
+   "Historic inspection: walk the place and its links. A reinterpreted map, not a fully played film scene."
+  ],
+  [
+   "Service local",
+   "Local service"
+  ],
+  [
+   "pupitre de service fixé au sol",
+   "service panel fixed to the floor"
+  ],
+  [
+   "support architectural identifié",
+   "identified architectural mount"
+  ],
+  [
+   "Accès ouest",
+   "West access"
+  ],
+  [
+   "Travée centrale",
+   "Central bay"
+  ],
+  [
+   "Accès est",
+   "East access"
+  ],
+  [
+   "Après le sauvetage · Ripley en convalescence",
+   "After the rescue · Ripley recovering"
+  ],
+  [
+   "lit médical",
+   "medical bed"
+  ],
+  [
+   "tablette murale",
+   "wall shelf"
+  ],
+  [
+   "Audition de Ripley · lieu distinct de la colonie",
+   "Ripley’s hearing · a place apart from the colony"
+  ],
+  [
+   "table de commission",
+   "inquiry table"
+  ],
+  [
+   "mur de projection",
+   "projection wall"
+  ],
+  [
+   "Réveil de la section · chambre de sommeil",
+   "The section wakes · sleep chamber"
+  ],
+  [
+   "caisson de cryostase",
+   "cryosleep pod"
+  ],
+  [
+   "Repas, table de Bishop et préparation de la mission",
+   "Meal, Bishop’s table and mission preparation"
+  ],
+  [
+   "table du mess",
+   "mess table"
+  ],
+  [
+   "table de briefing",
+   "briefing table"
+  ],
+  [
+   "Sulaco · préparation USCM",
+   "Sulaco · USCM preparation"
+  ],
+  [
+   "Râteliers, harnais et équipements · inspection armurerie",
+   "Racks, harnesses and equipment · armoury inspection"
+  ],
+  [
+   "râtelier fixé au sol",
+   "rack fixed to the floor"
+  ],
+  [
+   "cadre de stockage USCM",
+   "USCM storage frame"
+  ],
+  [
+   "banc de préparation",
+   "preparation bench"
+  ],
+  [
+   "Sulaco · hangar de préparation",
+   "Sulaco · staging hangar"
+  ],
+  [
+   "Avant la descente · loader et fret, sans Newt à bord",
+   "Before the descent · power loader and cargo, without Newt on board"
+  ],
+  [
+   "palette de chargement",
+   "loading pallet"
+  ],
+  [
+   "P-5000 garé sur son appui",
+   "P-5000 parked on its stand"
+  ],
+  [
+   "UD-4L · cabine",
+   "UD-4L · cockpit"
+  ],
+  [
+   "Poste de vol et baie de transport · pas une porte interplanétaire",
+   "Flight deck and transport bay · not an interplanetary door"
+  ],
+  [
+   "tableau de pilotage",
+   "flight panel"
+  ],
+  [
+   "poste copilote",
+   "co-pilot station"
+  ],
+  [
+   "M577 · compartiment de commandement",
+   "M577 · command compartment"
+  ],
+  [
+   "Moniteurs de Gorman · gabarit condensé pour l’inspection",
+   "Gorman’s monitors · condensed layout for the inspection"
+  ],
+  [
+   "baie moniteurs de commandement",
+   "command monitor bay"
+  ],
+  [
+   "banc du véhicule",
+   "vehicle bench"
+  ],
+  [
+   "Tables civiles abandonnées · raccord local adapté",
+   "Abandoned civilian tables · adapted local link"
+  ],
+  [
+   "table des colons",
+   "colonists’ table"
+  ],
+  [
+   "table abandonnée",
+   "abandoned table"
+  ],
+  [
+   "Hadley · puits de drainage",
+   "Hadley · drainage shaft"
+  ],
+  [
+   "Galerie technique et refuge · reconstitution libre des distances",
+   "Technical gallery and refuge · distances freely reconstructed"
+  ],
+  [
+   "conduite nord",
+   "north pipe"
+  ],
+  [
+   "conduite de drainage",
+   "drainage pipe"
+  ],
+  [
+   "sol de service",
+   "service floor"
+  ],
+  [
+   "Processeur · accès industriel",
+   "Processor · industrial access"
+  ],
+  [
+   "Entrée de l’atmosphère processor · zone distincte du relais de maintenance",
+   "Entrance of the atmosphere processor · a zone apart from the maintenance relay"
+  ],
+  [
+   "collecteur nord",
+   "north collector"
+  ],
+  [
+   "conduite haute",
+   "high pipe"
+  ],
+  [
+   "Processeur · galerie",
+   "Processor · gallery"
+  ],
+  [
+   "Poutres, conduites et passages industriels · pas encore d’échelle jouable",
+   "Beams, pipes and industrial walkways · no playable ladder yet"
+  ],
+  [
+   "collecteur industriel",
+   "industrial collector"
+  ],
+  [
+   "collecteur de retour",
+   "return collector"
+  ],
+  [
+   "sol passerelle",
+   "walkway floor"
+  ],
+  [
+   "Processeur · cocons",
+   "Processor · cocoons"
+  ],
+  [
+   "Colons capturés · inspection du décor, pas la libération historique",
+   "Captured colonists · set inspection, not the historic rescue"
+  ],
+  [
+   "pilier enveloppé de résine",
+   "pillar wrapped in resin"
+  ],
+  [
+   "colonne de résine",
+   "resin column"
+  ],
+  [
+   "Nurserie · chambre de ponte",
+   "Nursery · egg chamber"
+  ],
+  [
+   "Inspection de la chambre · affrontement royal non reconstitué ici",
+   "Chamber inspection · the royal confrontation is not rebuilt here"
+  ],
+  [
+   "nappe de résine au sol",
+   "resin layer on the floor"
+  ],
+  [
+   "socle organique",
+   "organic base"
+  ],
+  [
+   "mur royal",
+   "royal wall"
+  ],
+  [
+   "LV-426 · plateforme d’extraction",
+   "LV-426 · extraction platform"
+  ],
+  [
+   "Aire extérieure · transport vers le Sulaco non simulé",
+   "Outdoor area · transport to the Sulaco not simulated"
+  ],
+  [
+   "balise sur socle",
+   "beacon on a base"
+  ],
+  [
+   "pupitre d’approche",
+   "approach panel"
+  ],
+  [
+   "Chambre médicale",
+   "Medical room"
+  ],
+  [
+   "Commission",
+   "Inquiry"
+  ],
+  [
+   "Cryostase",
+   "Cryosleep"
+  ],
+  [
+   "Mess et briefing",
+   "Mess and briefing"
+  ],
+  [
+   "Préparation USCM",
+   "USCM preparation"
+  ],
+  [
+   "Hangar de fret",
+   "Cargo hangar"
+  ],
+  [
+   "Accès industriel",
+   "Industrial access"
+  ],
+  [
+   "Galerie du processeur",
+   "Processor gallery"
+  ],
+  [
+   "Galerie industrielle",
+   "Industrial gallery"
+  ],
+  [
+   "Cocons",
+   "Cocoons"
+  ],
+  [
+   "Nurserie",
+   "Nursery"
+  ],
+  [
+   "Réfectoire des colons",
+   "Colonists’ mess hall"
+  ],
+  [
+   "Puits de drainage",
+   "Drainage shaft"
+  ],
+  [
+   ": porte sans jambages architecturaux",
+   ": door without architectural jambs"
+  ],
+  [
+   "table de câblage · compartiment incinerator",
+   "wiring table · incinerator compartment"
+  ],
+  [
+   "Mode ou lieu inconnu",
+   "Unknown mode or place"
+  ],
+  [
+   "Position équipe invalide: ",
+   "Invalid squad position: "
+  ],
+  [
+   "Geste interrompu par le déplacement.",
+   "Action interrupted by movement."
+  ],
+  [
+   "Geste interrompu par le tir.",
+   "Action interrupted by firing."
+  ],
+  [
+   "Ordre indisponible",
+   "Order unavailable"
+  ],
+  [
+   "Personne à portée de liaison",
+   "Nobody within link range"
+  ],
+  [
+   "Ralliez-vous.",
+   "Rally on me."
+  ],
+  [
+   "Tenez votre position.",
+   "Hold your position."
+  ],
+  [
+   "Couvrez les accès. Newt reste à l’abri.",
+   "Cover the accesses. Newt stays in shelter."
+  ],
+  [
+   "Passage indisponible",
+   "Passage unavailable"
+  ],
+  [
+   "Approchez du passage",
+   "Move close to the passage"
+  ],
+  [
+   "Liaisons actives dans l’opération locale. Inspection isolée.",
+   "Active links in the local operation. Separate inspection."
+  ],
+  [
+   "Contact trop proche : dégagez le seuil.",
+   "Contact too close: clear the threshold."
+  ],
+  [
+   "Un membre de l’équipe est perdu.",
+   "A squad member is lost."
+  ],
+  [
+   "Regroupez ",
+   "Regroup "
+  ],
+  [
+   " avant le passage.",
+   " before the passage."
+  ],
+  [
+   "Débouché occupé. Le groupe reste ici.",
+   "Exit occupied. The squad stays here."
+  ],
+  [
+   "Changement de pièce.",
+   "Changing rooms."
+  ],
+  [
+   "Équipe arrivée : ",
+   "Squad arrived: "
+  ],
+  [
+   "Action indisponible",
+   "Action unavailable"
+  ],
+  [
+   "Geste annulé.",
+   "Action cancelled."
+  ],
+  [
+   "Toute l’équipe doit rejoindre le point de repli.",
+   "The whole squad must reach the fallback point."
+  ],
+  [
+   "Sécurisez le point de repli.",
+   "Secure the fallback point."
+  ],
+  [
+   "Équipe regroupée. Repli confirmé.",
+   "Squad regrouped. Fallback confirmed."
+  ],
+  [
+   "Rétablissez d’abord le relais pour préparer le repli.",
+   "Restore the relay first to prepare the fallback."
+  ],
+  [
+   "Sécurisez l’infirmerie avant de la faire sortir.",
+   "Secure the infirmary before bringing her out."
+  ],
+  [
+   "Newt vous suit. Ne la laissez pas derrière.",
+   "Newt is following you. Do not leave her behind."
+  ],
+  [
+   "Circuit rétabli.",
+   "Circuit restored."
+  ],
+  [
+   "Circuit coupé.",
+   "Circuit cut."
+  ],
+  [
+   "Aucune commande à portée.",
+   "No control in reach."
+  ],
+  [
+   "Sas extérieur réservé au final natif, non remplacé ici.",
+   "Outer airlock kept for the native finale, not replaced here."
+  ],
+  [
+   "Ouverture en cours. Restez en position.",
+   "Opening in progress. Hold your position."
+  ],
+  [
+   "Ouverture interrompue par un impact.",
+   "Opening interrupted by a hit."
+  ],
+  [
+   "Ouverture interrompue.",
+   "Opening interrupted."
+  ],
+  [
+   "Passage ouvert.",
+   "Passage open."
+  ],
+  [
+   "Newt est perdue.",
+   "Newt is lost."
+  ],
+  [
+   "Repli confirmé.",
+   "Fallback confirmed."
+  ],
+  [
+   "Contrat de sauvegarde incompatible",
+   "Incompatible save contract"
+  ],
+  [
+   "Progression invalide",
+   "Invalid progress"
+  ],
+  [
+   "Mode et parcours incohérents",
+   "Inconsistent mode and route"
+  ],
+  [
+   "Drapeaux invalides",
+   "Invalid flags"
+  ],
+  [
+   "Historique invalide",
+   "Invalid history"
+  ],
+  [
+   "Télémétrie invalide",
+   "Invalid telemetry"
+  ],
+  [
+   "Registre de salles invalide",
+   "Invalid room register"
+  ],
+  [
+   "Équipe incomplète",
+   "Incomplete squad"
+  ],
+  [
+   "Propriété équipe inconnue",
+   "Unknown squad property"
+  ],
+  [
+   "Identité équipe invalide",
+   "Invalid squad identity"
+  ],
+  [
+   "Ressources équipe invalides",
+   "Invalid squad resources"
+  ],
+  [
+   "Ordre ou rôle invalide",
+   "Invalid order or role"
+  ],
+  [
+   "Position équipe obstruée",
+   "Squad position blocked"
+  ],
+  [
+   "Point de garde invalide",
+   "Invalid guard point"
+  ],
+  [
+   "Ordre et ancrage incohérents",
+   "Inconsistent order and anchor"
+  ],
+  [
+   "Joueur absent du lieu actif",
+   "Player absent from the active place"
+  ],
+  [
+   "Cible engagée dans un autre lieu",
+   "Target engaged in another place"
+  ],
+  [
+   "Équipe répartie illégalement",
+   "Squad illegally split"
+  ],
+  [
+   "Objectifs incohérents",
+   "Inconsistent objectives"
+  ],
+  [
+   "Escorte incohérente",
+   "Inconsistent escort"
+  ],
+  [
+   "Repli invalide",
+   "Invalid fallback"
+  ],
+  [
+   "Ouverture sauvegardée invalide",
+   "Invalid saved opening"
+  ],
+  [
+   "Passage sauvegardé invalide",
+   "Invalid saved passage"
+  ],
+  [
+   "Sauvegarde invalide : ",
+   "Invalid save: "
+  ],
+  [
+   "Secteur V106 inconnu",
+   "Unknown V106 sector"
+  ],
+  [
+   "Sas de liaison fermé. R pour préparer son ouverture.",
+   "Link airlock closed. R to prepare its opening."
+  ],
+  [
+   "Registre de créatures absent",
+   "Creature register missing"
+  ],
+  [
+   "Créature inconnue ou dupliquée",
+   "Unknown or duplicated creature"
+  ],
+  [
+   "Acteur stationnaire déplacé illégalement",
+   "Stationary actor illegally moved"
+  ],
+  [
+   "Population de créatures incomplète",
+   "Incomplete creature population"
+  ],
+  [
+   "Geste sauvegardé invalide",
+   "Invalid saved action"
+  ],
+  [
+   "Sas sauvegardé invalide",
+   "Invalid saved airlock"
+  ],
+  [
+   "Acteur coincé dans un sas fermé",
+   "Actor stuck in a closed airlock"
+  ],
+  [
+   "Ancrage derrière un sas fermé",
+   "Anchor behind a closed airlock"
+  ],
+  [
+   "Sas disponible dans l’opération.",
+   "Airlock available in the operation."
+  ],
+  [
+   "Approchez du contrôle de liaison (R).",
+   "Move close to the link control (R)."
+  ],
+  [
+   "Réouverture du sas. Restez immobile.",
+   "Reopening the airlock. Stand still."
+  ],
+  [
+   "Réouverture interrompue.",
+   "Reopening interrupted."
+  ],
+  [
+   "Liaison ouverte. E pour traverser.",
+   "Link open. E to cross."
+  ],
+  [
+   "Geste interrompu par un nouvel ordre.",
+   "Action interrupted by a new order."
+  ],
+  [
+   "Ouverture impossible sur un renfort soudé",
+   "Cannot open a welded reinforcement"
+  ],
+  [
+   "Renfort soudé : U pour découper et ouvrir. Aucun remboursement de plaque.",
+   "Welded reinforcement: U to cut and open. No plate refunded."
+  ],
+  [
+   "Simulation en pause.",
+   "Simulation paused."
+  ],
+  [
+   "Manœuvre annulée.",
+   "Switch cancelled."
+  ],
+  [
+   "Ce raccord appartient à une inspection historique séparée.",
+   "This link belongs to a separate historic inspection."
+  ],
+  [
+   "Identifiant invalide/dupliqué: ${x}",
+   "Invalid/duplicated identifier: ${x}"
+  ],
+  [
+   "Mode inconnu",
+   "Unknown mode"
+  ],
+  [
+   "${key} doit être un tableau",
+   "${key} must be an array"
+  ],
+  [
+   "Volume hors limites:",
+   "Volume out of bounds:"
+  ],
+  [
+   "Support/position manquant:",
+   "Missing mount/position:"
+  ],
+  [
+   "Nœud invalide: ${p.id}",
+   "Invalid node: ${p.id}"
+  ],
+  [
+   "Circuit invalide:",
+   "Invalid circuit:"
+  ],
+  [
+   "Commande invalide:",
+   "Invalid control:"
+  ],
+  [
+   "Portée porte invalide: ${d.id}",
+   "Invalid door range: ${d.id}"
+  ],
+  [
+   "Acteur invalide:",
+   "Invalid actor:"
+  ],
+  [
+   "Spawn obstrué: ${a.id}",
+   "Spawn blocked: ${a.id}"
+  ],
+  [
+   "Simulation en pause",
+   "Simulation paused"
+  ],
+  [
+   "Porte inconnue",
+   "Unknown door"
+  ],
+  [
+   "Commande invalide",
+   "Invalid control"
+  ],
+  [
+   "Approchez du contrôle",
+   "Move close to the control"
+  ],
+  [
+   "Alimentation coupée",
+   "Power cut"
+  ],
+  [
+   "Commande réservée au scénario",
+   "Control reserved for the scenario"
+  ],
+  [
+   "Passage occupé",
+   "Passage occupied"
+  ],
+  [
+   "Aucune commande à portée",
+   "No control in reach"
+  ],
+  [
+   "Commande derrière une cloison",
+   "Control behind a bulkhead"
+  ],
+  [
+   "Circuit absent",
+   "Circuit missing"
+  ],
+  [
+   "Éclairage de service rétabli",
+   "Service lighting restored"
+  ],
+  [
+   "Éclairage de service coupé",
+   "Service lighting cut"
+  ],
+  [
+   "Sauvegarde incompatible avec ce plan",
+   "Save not compatible with this map"
+  ],
+  [
+   "Structure de sauvegarde invalide",
+   "Invalid save structure"
+  ],
+  [
+   "Registre différent",
+   "Different register"
+  ],
+  [
+   "Porte invalide:",
+   "Invalid door:"
+  ],
+  [
+   "Propriété acteur inconnue",
+   "Unknown actor property"
+  ],
+  [
+   "Acteur inconnu/dupliqué",
+   "Unknown/duplicated actor"
+  ],
+  [
+   "État acteur invalide: ${a.id}",
+   "Invalid actor state: ${a.id}"
+  ],
+  [
+   "Position ou phase invalide: ${a.id}",
+   "Invalid position or phase: ${a.id}"
+  ],
+  [
+   "Attaque engagée invalide",
+   "Invalid committed attack"
+  ],
+  [
+   "Visée résiduelle invalide",
+   "Invalid residual aim"
+  ],
+  [
+   "Carte invalide",
+   "Invalid map"
+  ],
+  [
+   "Statistiques invalides",
+   "Invalid statistics"
+  ],
+  [
+   "Aucun point de reprise",
+   "No resume point"
+  ],
+  [
+   "Aucun équipier recruté dans ce lieu. La sentinelle est fixe.",
+   "No squad member recruited here. The sentry gun is fixed."
+  ],
+  [
+   "Désignez un sol visible, à moins de 520 unités.",
+   "Mark visible ground, less than 520 units away."
+  ],
+  [
+   "Poste dans un obstacle ou un seuil : gardez les accès libres.",
+   "Post inside an obstacle or a threshold: keep the accesses clear."
+  ],
+  [
+   "Poste indisponible pour tout le groupe : aucun ordre partiel envoyé.",
+   "Post unavailable for the whole squad: no partial order sent."
+  ],
+  [
+   "Aucune liaison.",
+   "No link."
+  ],
+  [
+   "Poste indisponible pendant la pause ou un geste.",
+   "Post unavailable during a pause or an action."
+  ],
+  [
+   "Poste transmis : déplacement réel, puis attente. N pour orienter un secteur.",
+   "Post sent: real movement, then waiting. N to set a sector."
+  ],
+  [
+   "Secteur indisponible pendant la pause ou un geste.",
+   "Sector unavailable during a pause or an action."
+  ],
+  [
+   "Direction hors du plan.",
+   "Direction outside the map."
+  ],
+  [
+   "Approchez de la sentinelle pour orienter son affût.",
+   "Move close to the sentry gun to turn its mount."
+  ],
+  [
+   "Choisissez une direction distincte de la tourelle.",
+   "Choose a direction other than the turret’s."
+  ],
+  [
+   "Affût en rotation : 1,15 s. Restez à portée ; le tir automatique attend.",
+   "Mount turning: 1.15 s. Stay in reach; automatic fire waits."
+  ],
+  [
+   "Newt ne prend aucun secteur de tir. Utilisez X ou H pour son poste.",
+   "Newt takes no arc of fire. Use X or H for her post."
+  ],
+  [
+   "Rejoignez un poste hors des seuils et désignez sa direction.",
+   "Reach a post outside the thresholds and mark its direction."
+  ],
+  [
+   "Postes trop proches. Écartez le groupe avant de fixer les secteurs.",
+   "Posts too close. Spread the squad before setting the sectors."
+  ],
+  [
+   "Secteur engagé sur 100°. Les angles morts restent à couvrir.",
+   "Sector engaged over 100°. The blind corners still need covering."
+  ],
+  [
+   "Consigne de feu indisponible.",
+   "Fire order unavailable."
+  ],
+  [
+   "Approchez de la sentinelle et terminez le geste en cours.",
+   "Move close to the sentry gun and finish the current action."
+  ],
+  [
+   "Aucun Marine sélectionné. Newt reste non armée.",
+   "No Marine selected. Newt stays unarmed."
+  ],
+  [
+   "Retenez le feu. Les ordres de position sont conservés.",
+   "Hold your fire. Position orders are kept."
+  ],
+  [
+   "Feu autorisé dans les secteurs et les lignes dégagées.",
+   "Fire cleared in the sectors and the clear lines."
+  ],
+  [
+   "Affût : geste ou portée invalides.",
+   "Mount: invalid action or reach."
+  ],
+  [
+   "Orientation interrompue.",
+   "Rotation interrupted."
+  ],
+  [
+   "Affût orienté. Aucun changement de chargeur.",
+   "Mount turned. No magazine change."
+  ],
+  [
+   "Ordres tactiques : ",
+   "Tactical orders: "
+  ],
+  [
+   "registre inattendu",
+   "unexpected register"
+  ],
+  [
+   "consigne inconnue",
+   "unknown order"
+  ],
+  [
+   "poste, secteur ou rôle incohérent",
+   "inconsistent post, sector or role"
+  ],
+  [
+   "postes superposés",
+   "overlapping posts"
+  ],
+  [
+   "affût invalide",
+   "invalid mount"
+  ],
+  [
+   "rotation non achevée",
+   "rotation not finished"
+  ],
+  [
+   "en poste",
+   "at post"
+  ],
+  [
+   "itinéraire fermé",
+   "route closed"
+  ],
+  [
+   "Bloc résidentiel · porte de service",
+   "Residential block · service door"
+  ],
+  [
+   "Ouvrir le passage et traverser avec l’escouade.",
+   "Open the passage and cross with the squad."
+  ],
+  [
+   "Porte de service",
+   "Service door"
+  ],
+  [
+   "Entrée du bloc",
+   "Block entrance"
+  ],
+  [
+   "Coursive est",
+   "East walkway"
+  ],
+  [
+   "Quarantaine · baie vitrée",
+   "Quarantine · glass bay"
+  ],
+  [
+   "Sécuriser le passage et garder Newt auprès du groupe.",
+   "Secure the passage and keep Newt with the squad."
+  ],
+  [
+   "Quarantaine",
+   "Quarantine"
+  ],
+  [
+   "sol de la baie",
+   "bay floor"
+  ],
+  [
+   "rail mural",
+   "wall rail"
+  ],
+  [
+   "socle laboratoire",
+   "laboratory base"
+  ],
+  [
+   "Baie de soin",
+   "Treatment bay"
+  ],
+  [
+   "Vitrage de quarantaine",
+   "Quarantine glass"
+  ],
+  [
+   "Laboratoire",
+   "Laboratory"
+  ],
+  [
+   "Ligne de défense · repli protégé",
+   "Defence line · protected fallback"
+  ],
+  [
+   "Ouvrir la ligne de tir. Refermer seulement si le passage est libre.",
+   "Open the line of fire. Close it again only if the passage is clear."
+  ],
+  [
+   "Cloison de défense",
+   "Defence bulkhead"
+  ],
+  [
+   "socle arrière",
+   "rear base"
+  ],
+  [
+   "sol de défense",
+   "defence floor"
+  ],
+  [
+   "Zone de repli",
+   "Fallback zone"
+  ],
+  [
+   "Couloir extérieur",
+   "Outer corridor"
+  ],
+  [
+   "Sentinelle A",
+   "Sentry A"
+  ],
+  [
+   "Hangar du Sulaco",
+   "Sulaco hangar"
+  ],
+  [
+   "Fret · accès au sas",
+   "Cargo · airlock access"
+  ],
+  [
+   "Contrôler la coursive sans toucher à la logique du sas final.",
+   "Hold the walkway without touching the final airlock’s logic."
+  ],
+  [
+   "Accès au fret",
+   "Cargo access"
+  ],
+  [
+   "Sas extérieur",
+   "Outer airlock"
+  ],
+  [
+   "plateforme technique",
+   "technical platform"
+  ],
+  [
+   "rail du sas",
+   "airlock rail"
+  ],
+  [
+   "Zone de fret",
+   "Cargo zone"
+  ],
+  [
+   "Approche du sas",
+   "Approach to the airlock"
+  ],
+  [
+   "Les plans sont des interprétations jouables, non des relevés exacts du film. L’atlas sépare les lieux présents, les inspections, les équipements encore en fiche et les séquences manquantes. Les images disponibles habillent les personnages et objets ; les poses absentes gardent le rendu de secours. Les clés de pose ne constituent pas des cycles animés complets.",
+   "The maps are playable interpretations, not exact surveys of the film. The atlas separates the places present, the inspections, the equipment still on file and the missing sequences. The available images dress the characters and objects; missing poses keep the fallback rendering. Pose keys are not complete animation cycles."
+  ],
+  [
+   "BALISES · VIDE",
+   "BEACONS · EMPTY"
+  ],
+  [
+   "USS Sulaco · vue extérieure",
+   "USS Sulaco · exterior view"
+  ],
+  [
+   "Tracteur d’exploration Jorden · Special Edition",
+   "Jorden survey tractor · Special Edition"
+  ],
+  [
+   "Dalle de pont du Sulaco · motif",
+   "Sulaco deck plate · pattern"
+  ],
+  [
+   "Processeur atmosphérique · façade",
+   "Atmosphere processor · façade"
+  ],
+  [
+   "Hadley’s Hope · bâtiment de la colonie",
+   "Hadley’s Hope · colony building"
+  ],
+  [
+   "Gateway · station en orbite terrestre",
+   "Gateway · station in Earth orbit"
+  ],
+  [
+   "Narcissus · navette de secours",
+   "Narcissus · rescue shuttle"
+  ],
+  [
+   "Hadley’s Hope · tour de liaison",
+   "Hadley’s Hope · uplink tower"
+  ],
+  [
+   "Hadley’s Hope · panneau de façade",
+   "Hadley’s Hope · façade panel"
+  ],
+  [
+   "Chargement de l’illustration…",
+   "Loading the illustration…"
+  ],
+  [
+   "Illustration indisponible. La fiche reste consultable.",
+   "Illustration unavailable. The file can still be read."
+  ],
+  [
+   "Détecteur de mouvement M314",
+   "M314 motion tracker"
+  ],
+  [
+   "Œufs et ovipositeur de décor ; boss royal manquant dans cette branche.",
+   "Set eggs and ovipositor; the royal boss is missing from this branch."
+  ],
+  [
+   "cartouche(s)",
+   "round(s)"
+  ],
+  [
+   " munitions",
+   " rounds"
+  ],
+  [
+   " munitions.",
+   " rounds."
+  ],
+  [
+   "ouverte",
+   "open"
+  ],
+  [
+   " plaque(s)",
+   " plate(s)"
+  ],
+  [
+   "descente",
+   "descent"
+  ],
+  [
+   "colonie",
+   "colony"
+  ],
+  [
+   "jouable",
+   "playable"
+  ],
+  [
+   "apparence",
+   "appearance"
+  ],
+  [
+   "ombre",
+   "shadow"
+  ],
+  [
+   "suit",
+   "follows"
+  ],
+  [
+   "couvre",
+   "covers"
+  ],
+  [
+   "attend",
+   "waits"
+  ]
+ ]
+}

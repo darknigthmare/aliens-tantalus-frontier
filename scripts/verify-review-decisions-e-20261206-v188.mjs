@@ -1,0 +1,139 @@
+// V188 — owner decisions of 2026-12-06 (review E): the expeditions in English (RM-5-b-3), the depot ditch only
+// (Q-IF-4-d), the voice layer's cost, Covenant's icon (RM-5-b-4) and the Xeno Trials edition in the main deployment.
+//
+//   node --test scripts/verify-review-decisions-e-20261206-v188.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { EXPEDITION_ENGLISH_TABLES_V188, EXPEDITION_ENGLISH_ROOT_V188, buildExpeditionEnglishV188, entryProblems, scanLiterals, dataBodies }
+  from './build-expedition-english-v188.mjs';
+import { EXPEDITION_ENGLISH_PUBLIC_FILES_20261206, EXPEDITION_ENGLISH_SOURCE_ONLY_20261206, expeditionEnglishPathAdmission20261206,
+  verifyExpeditionEnglish20261206 } from './public-expedition-english-20261206.mjs';
+import { EXPEDITION_VOICE_TEXTS_V188 } from '../src/dlc-voice-texts-v188.js';
+import { EXPEDITION_FRAME_TARGETS_V188, EXPEDITION_VOICE_CACHE_LIMIT_V188, compileExpeditionVoiceV188, followExpeditionFrameV188 }
+  from '../src/dlc-voice-v188.js';
+import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
+
+const root = new URL('../', import.meta.url);
+const read = path => readFileSync(new URL(path, root), 'utf8');
+const exists = path => { try { readFileSync(new URL(path, root)); return true; } catch { return false; } };
+
+// ------------------------------------------------------------------------------------- RM-5-b-3 the expeditions in English
+/** The expeditions translated so far, in the owner's order (Aliens 1986, AVP, Isolation, then the others). */
+const TRANSLATED = Object.keys(EXPEDITION_ENGLISH_TABLES_V188).filter(id => exists(EXPEDITION_ENGLISH_TABLES_V188[id]));
+
+test('RM-5-b-3: the owner\'s order is kept — each translated expedition follows every one before it', () => {
+  const order = ['aliens-1986', 'avp-2004', 'alien-isolation', 'covenant', 'alien-earth', 'fleuve-de-la-douleur', 'hors-des-ombres', 'mer-des-chagrins'];
+  assert.deepEqual(Object.keys(EXPEDITION_ENGLISH_TABLES_V188), order);
+  assert.deepEqual(TRANSLATED, order.slice(0, TRANSLATED.length), 'translated expeditions form a prefix of the owner\'s order');
+  assert.ok(TRANSLATED.length >= 1);
+});
+
+test('RM-5-b-3: every English copy is rebuilt byte for byte from its pinned French source and its reviewed table', async () => {
+  for (const id of TRANSLATED) {
+    const built = await buildExpeditionEnglishV188(id);
+    assert.deepEqual(built.problems, [], `${id}: reviewed entries keep expressions, markup, placeholders and edge whitespace; no data string`);
+    assert.deepEqual(built.unused, [], `${id}: every reviewed entry is used`);
+    assert.ok(built.entries >= 300 && built.replaced >= built.entries, `${id}: ${built.entries} entries, ${built.replaced} replacements`);
+    for (const output of built.outputs) {
+      assert.ok(output.path.startsWith(`${EXPEDITION_ENGLISH_ROOT_V188}/${id}/`));
+      assert.ok(readFileSync(new URL(output.path, root)).equals(output.content), `${output.path} matches its rebuild`);
+    }
+  }
+});
+
+test('RM-5-b-3: same code, same saves — only text changes; scripts still parse; franchise terms follow the main game', async () => {
+  const FRANCHISE = [[/fusil à impulsion/i, /pulse rifle/i], [/détecteur de mouvement/i, /motion tracker/i], [/Weyland-Yutani|Weyland–Yutani/, /Weyland[-–]Yutani/],
+    [/Xénomorphe/i, /xenomorph/i], [/facehugger/i, /facehugger/i], [/chestburster/i, /chestburster/i], [/Marines? coloniaux|Colonial Marines/i, /Colonial Marines?/]];
+  for (const id of TRANSLATED) {
+    const built = await buildExpeditionEnglishV188(id);
+    for (const output of built.outputs) {
+      const text = output.content.toString('utf8');
+      for (const key of text.match(/localStorage\.(?:getItem|setItem)\(([^)]{1,60})\)/g) || []) assert.ok(!/[À-ÿ]/.test(key), `${id}: save key untouched ${key}`);
+      if (/\.html$/.test(output.path)) {
+        assert.match(text, /<html lang="en"/, `${output.path} declares English`);
+        assert.match(text, /<head><base href="\/[^"]+\/">/, `${output.path} keeps resolving against its reviewed directory`);
+      }
+    }
+    for (const [fr, en] of built.spec.entries) {
+      for (const [french, english] of FRANCHISE) if (french.test(fr)) assert.match(en, english, `${id}: « ${fr.slice(0, 60)} »`);
+    }
+  }
+  // Data strings are never rewritten: a body compared or used as a key stays as it is.
+  const code = "if(a.fire==='non armée')x(); const t={ 'Survie': 1 }; label='Survie totale'; s=k['Ripley']";
+  assert.deepEqual([...dataBodies(code, scanLiterals(code))].sort(), ['Ripley', 'Survie', 'non armée']);
+  assert.deepEqual(entryProblems(['Il reste ${n} balises', 'There are ${count} beacons left']), ['expressions differ']);
+  assert.deepEqual(entryProblems([' Balise ', 'Beacon']), ['edge whitespace differs']);
+});
+
+test('RM-5-b-3: the language follows the saved setting — English copies in English, the reviewed French pages unchanged in French', () => {
+  for (const id of TRANSLATED) {
+    const spec = EXPEDITION_VOICE_TEXTS_V188[id];
+    const targets = [spec.englishTarget, ...(spec.frames || []).filter(rule => rule.language === 'en').map(rule => rule[rule.attribute || 'src'] ?? rule.src)].filter(Boolean);
+    assert.ok(targets.length >= 1, `${id} opens its English copy in English`);
+    for (const target of targets) {
+      const path = target.replace(/^\//, '').split('?')[0];
+      assert.ok(EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.some(row => row.path === path), `${id}: ${path} is an admitted English copy`);
+    }
+    for (const rule of spec.frames || []) assert.equal(rule.language, rule.language === 'fr' ? 'fr' : 'en', `${id}: no French rule rewrites the reviewed page`);
+    if (Object.hasOwn(EXPEDITION_FRAME_TARGETS_V188, id)) assert.ok(!EXPEDITION_FRAME_TARGETS_V188[id].includes('expedition-english'), `${id}: French target unchanged`);
+  }
+  const layer = read('src/dlc-voice-v188.js');
+  assert.match(layer, /language === 'en' && spec\.englishTarget \? spec\.englishTarget : EXPEDITION_FRAME_TARGETS_V188\[id\]/);
+});
+
+test('RM-5-b-3: distribution — the English copies are admitted by exact path and bytes, the tooling stays in the source tree', async () => {
+  assert.ok(EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.length >= TRANSLATED.length);
+  for (const row of EXPEDITION_ENGLISH_PUBLIC_FILES_20261206) {
+    assert.equal(isPublicDistributionPathV86(row.path, { built: true }), true, row.path);
+    assert.equal(expeditionEnglishPathAdmission20261206(row.path, { built: true }), true);
+  }
+  assert.equal(isPublicDistributionPathV86(EXPEDITION_ENGLISH_ROOT_V188, { directory: true, built: true }), true);
+  assert.equal(isPublicDistributionPathV86(`${EXPEDITION_ENGLISH_ROOT_V188}/aliens-1986/other.html`, { built: true }), false);
+  for (const path of EXPEDITION_ENGLISH_SOURCE_ONLY_20261206) {
+    assert.equal(isPublicDistributionPathV86(path), true, `${path} admitted in the source tree`);
+    assert.equal(isPublicDistributionPathV86(path, { built: true }), false, `${path} not published`);
+  }
+  assert.deepEqual(await verifyExpeditionEnglish20261206(new URL('../', import.meta.url).pathname), { ok: true, files: EXPEDITION_ENGLISH_PUBLIC_FILES_20261206.length });
+  assert.match(read('scripts/build.mjs'), /await copyExpeditionEnglishPublicFiles20261206\(root, output\);/);
+  assert.match(read('scripts/dev.mjs'), /ENGLISH_PUBLIC_PATHS\.has\(relative\)/);
+  assert.match(read('package.json'), /"test:review-decisions-e:v188": "node --test scripts\/verify-review-decisions-e-20261206-v188\.mjs"/);
+});
+
+// ------------------------------------------------------------------------------------------- voice layer performance
+test('Voice layer: no polling — frames are followed by their load and pagehide events, with a bounded watch only during a navigation', () => {
+  const layer = read('src/dlc-voice-v188.js');
+  assert.doesNotMatch(layer, /setInterval/, 'no periodic timer');
+  assert.match(layer, /addEventListener\('pagehide'/);
+  assert.match(layer, /addEventListener\('load', \(\) => attempt\(null\)\)/);
+  assert.match(layer, /performance\.now\(\) \+ 10000/, 'the navigation watch is bounded');
+  // Simulated frame: installed once when its document appears; a navigation reinstalls once; then nothing is scheduled.
+  const timers = [], listeners = {};
+  const win = { performance: { now: () => 0 }, setTimeout: fn => { timers.push(fn); return timers.length; }, clearTimeout() {} };
+  const docs = [{ documentElement: {} }, { documentElement: {} }];
+  const child = { document: docs[0], location: { href: 'http://x/a' }, addEventListener: (type, fn) => { listeners[type] = fn; } };
+  const frame = { contentWindow: child, addEventListener: (type, fn) => { listeners['frame-' + type] = fn; } };
+  const installed = [];
+  assert.equal(followExpeditionFrameV188(win, frame, w => { installed.push(w.document); w.document[Symbol.for('atf.expedition-voice.v188')] = true; }), true);
+  assert.equal(followExpeditionFrameV188(win, frame, () => {}), false, 'a frame is followed once');
+  assert.deepEqual(installed, [docs[0]]);
+  assert.equal(timers.length, 0, 'no timer while a document stays in place');
+  listeners.pagehide();
+  assert.equal(timers.length, 1, 'the old document leaving starts the short watch');
+  child.document = docs[1];
+  timers.shift()();
+  assert.deepEqual(installed, [docs[0], docs[1]]);
+  assert.equal(timers.length, 0, 'the watch stops once the new document is installed');
+});
+
+test('Voice layer: a bounded two-generation memo — recurring strings stay cached after many distinct ones', () => {
+  const { translate } = compileExpeditionVoiceV188('aliens-1986', 'en');
+  assert.equal(EXPEDITION_VOICE_CACHE_LIMIT_V188, 4096);
+  for (let i = 0; i < EXPEDITION_VOICE_CACHE_LIMIT_V188 * 3; i++) translate(`Contact ${i}`);
+  assert.equal(translate('Balise 3 · P'), 'Beacon 3 · P');
+  assert.equal(translate('Balise 3 · P'), 'Beacon 3 · P');
+  assert.equal(translate('VIE'), 'HEALTH');
+  const layer = read('src/dlc-voice-v188.js');
+  assert.match(layer, /if \(young\.size >= EXPEDITION_VOICE_CACHE_LIMIT_V188\) \{ old = young; young = new Map\(\); \}/);
+  assert.doesNotMatch(layer, /cache\.size < 4000/);
+});

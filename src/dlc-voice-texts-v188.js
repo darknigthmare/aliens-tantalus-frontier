@@ -6,6 +6,8 @@
 //   - `credits`: the real fan-work notice, kept as one credits line (placed after `after`, or at the foot of the page).
 //   - `en` / `enPatterns`: English for the expedition's title, menus, controls and HUD labels. Text not listed stays in
 //     the expedition's own French (the remaining French-only text is listed in docs/development/AUDIT_CONTENU_V188.md).
+//   - `englishTarget` / `frames` (language 'en'): the expedition's English copy (RM-5-b-3, dlc/expedition-english/,
+//     scripts/build-expedition-english-v188.mjs), opened instead of the French page when the game is in English.
 // Titles of the franchise and its places are kept as published (Aliens, Hadley's Hope, Sevastopol, LV-178…).
 const FAN = {
   avp: { fr: 'Crédits · œuvre de fan d’après Alien vs. Predator (2004), sans lien avec les ayants droit.', en: 'Credits · fan work after Alien vs. Predator (2004), not affiliated with the rights holders.' },
@@ -54,6 +56,9 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'OUVRIR LE CODEX': 'OPEN THE CODEX', 'RETOURNER AU MENU': 'BACK TO THE MENU' }
   },
   'aliens-1986': {
+    // RM-5-b-3: in English the wrapper opens the English copy of the served page (same code, same save).
+    frames: [{ selector: '#aliens1986-game', language: 'en', src: '/dlc/expedition-english/aliens-1986/game.html' },
+      { selector: 'a[href="./game.html"]', language: 'en', attribute: 'href', href: '/dlc/expedition-english/aliens-1986/game.html' }],
     voice: [
       { from: 'V114 · BRANCHE AUTONOME', fr: 'HADLEY’S HOPE · OPÉRATION DE SAUVETAGE', en: 'HADLEY’S HOPE · RESCUE OPERATION' },
       { from: 'ADAPTATION NON OFFICIELLE', fr: FAN.aliens.fr, en: FAN.aliens.en },
