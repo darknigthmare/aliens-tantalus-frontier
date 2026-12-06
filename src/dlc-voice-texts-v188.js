@@ -140,6 +140,8 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
       'Interagir': 'Interact', 'Repousser': 'Push back', 'Tirer': 'Fire', 'Balise sonore': 'Sound beacon', 'Rassurer': 'Reassure', 'Ce jeu nécessite JavaScript.': 'This game needs JavaScript.' }
   },
   'hors-des-ombres': {
+    // RM-5-b-3: in English the frame opens the English copy of the page and its modules (same code, same save).
+    englishTarget: '/dlc/expedition-english/hors-des-ombres/index.html',
     frameTitle: { fr: 'Alien — Hors des ombres', en: 'Alien — Out of the Shadows' },
     voice: [
       { from: 'V0.10 · LE MARION, PIÈCE PAR PIÈCE', fr: 'LE MARION, PIÈCE PAR PIÈCE', en: 'THE MARION, ROOM BY ROOM' },

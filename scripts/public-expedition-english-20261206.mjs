@@ -42,7 +42,12 @@ export const EXPEDITION_ENGLISH_PUBLIC_FILES_20261206 = Object.freeze([
   Object.freeze({ path: 'dlc/expedition-english/aliens-1986/game.html', bytes: 1455983, sha256: 'ba6ddffb0a1b7251c7948f0d3966a22e9a00e6b18cbffe81e01b1659d6259354' }),
   Object.freeze({ path: 'dlc/expedition-english/avp-2004/index.html', bytes: 6066619, sha256: 'a201ae17bd3ee63a6817cd7aa5533796bc68b9e42d32e4bb2f064762936fcb6f' }),
   Object.freeze({ path: 'dlc/expedition-english/covenant/index.html', bytes: 1076174, sha256: 'ece9008d963e23c4f51e58edbd01a378e008a6a79ffd8fe5a6737b095cbf0589' }),
-  Object.freeze({ path: 'dlc/expedition-english/fleuve-de-la-douleur/JOUER.html', bytes: 951341, sha256: 'f61e316acabc6c5d42f86f4cafec82e0f90cc496b58cf4ac5ebecbd483b23674' })
+  Object.freeze({ path: 'dlc/expedition-english/fleuve-de-la-douleur/JOUER.html', bytes: 951785, sha256: 'dc9331eb87d29bb647a73c2433f7215bbd74c487851cd13687247952037479c0' }),
+  Object.freeze({ path: 'dlc/expedition-english/hors-des-ombres/index.html', bytes: 583, sha256: '8283d15df8cd164bff255d252c29a6bf98e28a41d1db1003cd61f8bac285ed3c' }),
+  Object.freeze({ path: 'dlc/expedition-english/hors-des-ombres/src/oth-data.js', bytes: 460075, sha256: '598a3ca801e9d4c1479191e66b0fe0a48aa6df8df1a90304478edc5cb9316d94' }),
+  Object.freeze({ path: 'dlc/expedition-english/hors-des-ombres/src/oth-engine.js', bytes: 92697, sha256: '414e5eee03a510d75c67bf4a19a782cc7d9b83df94c081c01927693c73fd90c7' }),
+  Object.freeze({ path: 'dlc/expedition-english/hors-des-ombres/src/oth-render.js', bytes: 70342, sha256: '3e07982d6d3b112b0c87f44460b2c2cf47fbe8433fb86ea42c519a15b4a05f4f' }),
+  Object.freeze({ path: 'dlc/expedition-english/hors-des-ombres/src/oth-ui.js', bytes: 62534, sha256: '1d4e318df32ba15be3d406e78eb1a93032a2610b313240b11a174dbc628cb923' })
 ]);
 // END EXPEDITION ENGLISH FILES
 export const EXPEDITION_ENGLISH_SOURCE_ONLY_20261206 = Object.freeze([
