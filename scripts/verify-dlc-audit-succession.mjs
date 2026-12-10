@@ -3536,3 +3536,33 @@ test('post-passe-12 tail link REVIEW_DECISIONS_D_SUCCESSORS_20261206 admits exac
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST REVIEW_DECISIONS_D_SUCCESSORS_20261206
+
+// BEGIN POST-PASSE-12 IMPORT TANTALUS_CUTAWAY_SUCCESSORS_20261210
+import { TANTALUS_CUTAWAY_BASELINE_20261210, TANTALUS_CUTAWAY_SUCCESSORS_20261210, reviewedTantalusCutaway20261210 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT TANTALUS_CUTAWAY_SUCCESSORS_20261210
+
+// BEGIN POST-PASSE-12 TEST TANTALUS_CUTAWAY_SUCCESSORS_20261210
+test('Tantalus cutaway continues exact main bytes and preserves all historical predecessors', () => {
+  assert.equal(TANTALUS_CUTAWAY_BASELINE_20261210, '982c2ded572e8d64decf3190c9b6442ec5317fb1');
+  assert.deepEqual(Object.keys(TANTALUS_CUTAWAY_SUCCESSORS_20261210), ["package.json", "scripts/verify-public-release-v86.mjs", "src/app.js", "sw.js"]);
+  assert.ok(Object.isFrozen(TANTALUS_CUTAWAY_SUCCESSORS_20261210));
+  for (const [path, receipt] of Object.entries(TANTALUS_CUTAWAY_SUCCESSORS_20261210)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    assert.notEqual(receipt.currentSha256, receipt.previousSha256, path);
+    assert.equal(reviewedTantalusCutaway20261210(path, receipt.previousSha256), receipt.currentSha256, path);
+    for (const wrong of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedTantalusCutaway20261210(path, wrong), /Broken tantalus-cutaway source chain/, path);
+    assert.equal(sha(readHead(path)), receipt.currentSha256, path);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    const before = beforeAfterPasse12(path, receipt.currentSha256);
+    assert.equal(advanceAfterPasse12(path, before), receipt.currentSha256, path);
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), receipt.currentSha256, path);
+    assert.deepEqual(runtimeViewLatest({ [path]: receipt.previousSha256 }), { [path]: receipt.currentSha256 }, path);
+    assert.throws(() => stripPostPasse12Links20261205(path, Buffer.concat([readHead(path), Buffer.from(' ')])),
+      /Unreviewed post-passe-12 bytes/, path);
+  }
+  assert.equal(reviewedTantalusCutaway20261210('scripts/audit-dlc-avp-2004-20261125.mjs', 'unlisted'), 'unlisted');
+  assert.equal(reviewedTantalusCutaway20261210('scripts/verify-dlc-audit-succession.mjs', 'unlisted'), 'unlisted');
+});
+// END POST-PASSE-12 TEST TANTALUS_CUTAWAY_SUCCESSORS_20261210

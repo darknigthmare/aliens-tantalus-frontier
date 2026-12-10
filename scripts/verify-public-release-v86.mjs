@@ -88,6 +88,9 @@ const ROOT_FILES = new Set([
   'xeno-trials.html', 'xeno-trials-standalone.css'
 ]);
 const SCRIPT_FILES = new Set([
+  'verify-tantalus-hull-layout-v193.mjs', 'verify-tantalus-hull-runtime-v193.mjs',
+  'verify-tantalus-volume-layout-v193.mjs', 'verify-tantalus-volume-runtime-v193.mjs',
+  'qa-tantalus-hull-v193.mjs',
   'verify-bibles-continuation-pass3-20261202.mjs',
   'public-costume-admissions-v183.mjs',
   'verify-costume-parts-v183.mjs',
@@ -525,6 +528,7 @@ const FORGE_TOOLING_V140 = new Set([
   'AGENTS.md',
   'docs/development',
   'docs/development/GAMEDEV_GUIDANCE.md',
+  'docs/development/TANTALUS_CUTAWAY_V193.md',
   'docs/development/SPRITE_PACK_V170.md',
   'docs/development/CLOTURE_EXCEL_20261101.xlsx',
   'docs/development/EXCEL_CLOSURE_20261101.json',

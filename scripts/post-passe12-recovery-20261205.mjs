@@ -804,3 +804,66 @@ recovery.push([REVIEW_DECISIONS_D_SUCCESSORS_20261206, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY REVIEW_DECISIONS_D_SUCCESSORS_20261206
+
+// BEGIN POST-PASSE-12 RECOVERY TANTALUS_CUTAWAY_SUCCESSORS_20261210
+import { TANTALUS_CUTAWAY_SUCCESSORS_20261210 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([TANTALUS_CUTAWAY_SUCCESSORS_20261210, {
+  "package.json": {
+    "edc5e344d91030e6ce4119b746aa2afddb66dd0438ffe4c4a1d93f9facb5a2cb": [
+      [
+        0,
+        3202
+      ],
+      [
+        3501,
+        44865
+      ]
+    ]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "dafd116035f7e2facec025b58d18d627a18f498419b9700246ffd9c0df4624d7": [
+      [
+        0,
+        9430
+      ],
+      [
+        9631,
+        32078
+      ],
+      [
+        32125,
+        144376
+      ]
+    ]
+  },
+  "src/app.js": {
+    "90034196b369c585c28d74d5802047e15bbfbe0faffbd2cbd29deb6501a47997": [
+      [
+        0,
+        4452
+      ],
+      [
+        4600,
+        33146
+      ],
+      "const StationHubGameV188 = withHubAsphodeleV188(HubGame);\n",
+      [
+        33250,
+        433445
+      ]
+    ]
+  },
+  "sw.js": {
+    "66b85a2e393b6b6ec493d521fe068f5ce23107935d4fa8daf09c1b3dd99bebe9": [
+      [
+        0,
+        32776
+      ],
+      [
+        33026,
+        72845
+      ]
+    ]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY TANTALUS_CUTAWAY_SUCCESSORS_20261210
