@@ -198,12 +198,12 @@ function drawFixtureDetails(ctx,composition,motion) {
 export function drawHubRoomLifeV136(ctx,room,{images=new Map(),time=0,reducedMotion=false,...options}={}) {
   const composition=getHubRoomLifePlanV136(room,options);
   if(!ctx||!composition)return null;
-  const serviceDetails=drawHubRoomServiceDetailsV165(ctx,composition.serviceDetailsV165,{time,reducedMotion});
-  const batchDetails=drawHubRoomBatchDetailsV168(ctx,composition.batchDetailsV168,{images});
-  const enrichment=drawHubRoomEnrichmentV177(ctx,composition.enrichmentV177);
-  const clinicalBay=drawHubClinicalBayV139(ctx,composition.clinicalBayV139);
+  const serviceDetails=drawHubRoomServiceDetailsV165(ctx,composition.serviceDetailsV165,{time,reducedMotion,equipmentPainter:options.equipmentPainter});
+  const batchDetails=drawHubRoomBatchDetailsV168(ctx,composition.batchDetailsV168,{images,equipmentPainter:options.equipmentPainter});
+  const enrichment=drawHubRoomEnrichmentV177(ctx,composition.enrichmentV177,{fittingHousingPainter:options.fittingHousingPainter});
+  const clinicalBay=drawHubClinicalBayV139(ctx,composition.clinicalBayV139,{fittingHousingPainter:options.fittingHousingPainter});
   drawHubFurnishingMountsV137(ctx,composition);
-  const rendered=drawHubRoomDressingV134(ctx,room,{images,composition});
+  const rendered=drawHubRoomDressingV134(ctx,room,{images,composition,decorPainter:options.decorPainter,fittingHousingPainter:options.fittingHousingPainter});
   const paintedRoles=new Set(rendered.items.map(entry=>entry.role));
   const detailPlan={...composition.workstationDetailsV139,items:composition.workstationDetailsV139.items.filter(item=>item.hostType==='native'||paintedRoles.has(item.hostRole))};
   const surfaceDetails=drawHubWorkstationDetailsV139(ctx,detailPlan,{images,hostType:'furnishing'});
@@ -273,7 +273,7 @@ export function withHubRoomLifeV136(Base) {
     }
     drawHubRoomDressingV136(ctx,room){
       if(this.editorPlaytest)return null;
-      const options={images:this.ensureHubLifeAssetsV136(),time:this.animationTime,reducedMotion:this.reducedMotion,
+      const options={images:this.ensureHubLifeAssetsV136(),decorPainter:this.paintHubDecorFurnishingV194?.bind(this),fittingHousingPainter:this.paintHubDecorFittingV194?.bind(this),equipmentPainter:this.paintHubDecorEquipmentV194?.bind(this),time:this.animationTime,reducedMotion:this.reducedMotion,
         doors:room.world?[]:this.doorStates||[],ladders:room.world?room.ladders||[]:this.v51Ladders||[],
         vents:room.world?room.vents||[]:this.v51Vents||[],
         occluders:room.world?room.occluders||[]:this.v51Occluders||[],

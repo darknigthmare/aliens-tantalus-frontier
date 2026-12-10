@@ -302,9 +302,30 @@ function drawServiceRoutes(ctx,model) {
 
 export function drawHubRoomIdentityV137(ctx,room,cameraX=0,options={}) {
   const model=getHubRoomIdentityPlanV137(room,cameraX,options);if(!ctx||!model?.bounds)return model;
-  const b=model.bounds;ctx.save();frame(ctx,b,model.color);ctx.save();ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h);ctx.clip();
-  if(model.type==='exterior')exterior(ctx,b,model.distantDrift,model.color);else equipment(ctx,b,model.type,model.color);
-  ctx.restore();drawServiceRoutes(ctx,model);ctx.restore();return model;
+  const b=model.bounds;ctx.save();
+  try{
+    // Only closed passive equipment accepts a material callback. The exterior
+    // still executes its original complete frame/aperture/parallax path.
+    const housing=model.type!=='exterior'?options.identityHousingPainter?.(ctx,model,room):null;
+    if(housing?.handled){
+      // Re-render the native information instead of baking UI/controls into a
+      // generated image. The object stays isotropic; only its 2D screen content
+      // maps into the measured CRT glass, like any live monitor feed.
+      for(const screen of housing.contentBounds||[]){
+        if(!valid(screen))continue;
+        ctx.save();try{
+          ctx.beginPath();ctx.rect(screen.x,screen.y,screen.w,screen.h);ctx.clip();
+          ctx.translate(screen.x,screen.y);ctx.scale(screen.w/b.w,screen.h/b.h);ctx.translate(-b.x,-b.y);
+          equipment(ctx,b,model.type,model.color);
+        }finally{ctx.restore();}
+      }
+    }else{
+      frame(ctx,b,model.color);ctx.save();try{ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h);ctx.clip();
+        if(model.type==='exterior')exterior(ctx,b,model.distantDrift,model.color);else equipment(ctx,b,model.type,model.color);
+      }finally{ctx.restore();}
+    }
+    drawServiceRoutes(ctx,model);return housing?.handled?{...model,decorV194:housing}:model;
+  }finally{ctx.restore();}
 }
 
 export function withHubRoomIdentityV137(Base) {
@@ -321,7 +342,8 @@ export function withHubRoomIdentityV137(Base) {
     drawHubRoomIdentityV137(ctx,room,options={}) {
       if(this.editorPlaytest)return null;
       const camera=room.world?this.annexCameraV71?.x:this.hubParallaxCameraOverrideV134??this.camera?.x;
-      const result=drawHubRoomIdentityV137(ctx,room,camera,{enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,...options});
+      const result=drawHubRoomIdentityV137(ctx,room,camera,{enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,
+        identityHousingPainter:this.paintHubDecorIdentityV194?.bind(this),...options});
       if(ctx&&result?.bounds){
         this.hubRenderedServiceSignsV137 ||= new Map();
         for(const sign of result.routeSigns)this.hubRenderedServiceSignsV137.set(sign.endpointId,{roomId:room.id,bounds:{...sign.bounds}});

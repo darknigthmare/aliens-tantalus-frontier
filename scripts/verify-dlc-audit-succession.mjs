@@ -3553,12 +3553,14 @@ test('Tantalus cutaway continues exact main bytes and preserves all historical p
     assert.equal(reviewedTantalusCutaway20261210(path, receipt.previousSha256), receipt.currentSha256, path);
     for (const wrong of [receipt.currentSha256, '0'.repeat(64), undefined])
       assert.throws(() => reviewedTantalusCutaway20261210(path, wrong), /Broken tantalus-cutaway source chain/, path);
-    assert.equal(sha(readHead(path)), receipt.currentSha256, path);
+    const live = sha(readHead(path));
+    const cutawayBytes = live === receipt.currentSha256 ? readHead(path) : readBeforePostPasse12Links20261205(path, receipt.currentSha256);
+    assert.equal(sha(cutawayBytes), receipt.currentSha256, path);
     assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
-    const before = beforeAfterPasse12(path, receipt.currentSha256);
-    assert.equal(advanceAfterPasse12(path, before), receipt.currentSha256, path);
-    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), receipt.currentSha256, path);
-    assert.deepEqual(runtimeViewLatest({ [path]: receipt.previousSha256 }), { [path]: receipt.currentSha256 }, path);
+    const before = beforeAfterPasse12(path, live);
+    assert.equal(advanceAfterPasse12(path, before), live, path);
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    assert.deepEqual(runtimeViewLatest({ [path]: receipt.previousSha256 }), { [path]: live }, path);
     assert.throws(() => stripPostPasse12Links20261205(path, Buffer.concat([readHead(path), Buffer.from(' ')])),
       /Unreviewed post-passe-12 bytes/, path);
   }
@@ -3566,3 +3568,31 @@ test('Tantalus cutaway continues exact main bytes and preserves all historical p
   assert.equal(reviewedTantalusCutaway20261210('scripts/verify-dlc-audit-succession.mjs', 'unlisted'), 'unlisted');
 });
 // END POST-PASSE-12 TEST TANTALUS_CUTAWAY_SUCCESSORS_20261210
+
+// BEGIN POST-PASSE-12 IMPORT TANTALUS_DECOR_SUCCESSORS_20261210
+import { TANTALUS_DECOR_BASELINE_20261210, TANTALUS_DECOR_SUCCESSORS_20261210, reviewedTantalusDecor20261210 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT TANTALUS_DECOR_SUCCESSORS_20261210
+
+// BEGIN POST-PASSE-12 TEST TANTALUS_DECOR_SUCCESSORS_20261210
+test('Tantalus scenery continues the exact published V193 endpoint and rejects other bytes', () => {
+  assert.equal(TANTALUS_DECOR_BASELINE_20261210, 'f1478fb6c30e992a9e5a40f16f6815f7c3025ab3');
+  assert.deepEqual(Object.keys(TANTALUS_DECOR_SUCCESSORS_20261210), ["package.json", "scripts/verify-public-release-v86.mjs", "src/app.js", "src/hub-circulation-v137.js", "src/hub-clinical-bay-v139.js", "src/hub-game.js", "src/hub-prologue-rooms-v188.js", "src/hub-prop-placements-v136.js", "src/hub-room-batch-details-v168.js", "src/hub-room-dressing-v134.js", "src/hub-room-enrichment-v177.js", "src/hub-room-identity-v137.js", "src/hub-room-life-v136.js", "src/hub-room-parallax-v134.js", "src/hub-room-service-details-v165.js", "src/hub-spatial-design-v136.js", "src/hub-v62-runtime.js", "src/hub-v71-runtime.js", "src/hub-vent-scene-v142.js", "src/tantalus-door-mount-renderer-v193.js", "sw.js"]);
+  assert.ok(Object.isFrozen(TANTALUS_DECOR_SUCCESSORS_20261210));
+  for (const [path, receipt] of Object.entries(TANTALUS_DECOR_SUCCESSORS_20261210)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    assert.notEqual(receipt.currentSha256, receipt.previousSha256, path);
+    assert.equal(reviewedTantalusDecor20261210(path, receipt.previousSha256), receipt.currentSha256, path);
+    for (const wrong of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedTantalusDecor20261210(path, wrong), /Broken tantalus-decor source chain/, path);
+    assert.equal(sha(readHead(path)), receipt.currentSha256, path);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), receipt.currentSha256, path);
+    assert.deepEqual(runtimeViewLatest({ [path]: receipt.previousSha256 }), { [path]: receipt.currentSha256 }, path);
+    assert.throws(() => stripPostPasse12Links20261205(path, Buffer.concat([readHead(path), Buffer.from(' ')])),
+      /Unreviewed post-passe-12 bytes/, path);
+  }
+  assert.equal(reviewedTantalusDecor20261210('scripts/audit-dlc-avp-2004-20261125.mjs', 'unlisted'), 'unlisted');
+  assert.equal(reviewedTantalusDecor20261210('scripts/verify-dlc-audit-succession.mjs', 'unlisted'), 'unlisted');
+});
+// END POST-PASSE-12 TEST TANTALUS_DECOR_SUCCESSORS_20261210

@@ -1,0 +1,93 @@
+{
+  "schema": 194,
+  "scope": "Local native V142 vent cutaway material replacement",
+  "exact": false,
+  "canonExact": false,
+  "newGeneratedImages": 0,
+  "runtimeModule": "src/hub-decor-vents-v194.js",
+  "validationModule": "scripts/verify-hub-decor-vents-v194.mjs",
+  "sourceProvenance": "docs/development/tantalus-fidelity-v194/walls.json",
+  "source": {
+    "id": "sevastopol-services",
+    "path": "assets/openai/hub/fidelity-v194/sevastopol-services.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "ead8b90f16de85d39e60cbb6de1bbaa6605f77ed3ce8271f6b68ff41b6795af3",
+    "originalPixelsPreserved": true,
+    "referencePages": [
+      "https://tunde_glover.artstation.com/projects/n0qqPo",
+      "https://tunde_glover.artstation.com/projects/obooow"
+    ],
+    "observedFeature": "Closed left and right access-panel metal faces in the actual Tunde Glover Sevastopol asset-board reconstruction. No door, exit, grille, text or ladder within sampled crops.",
+    "visualInspectionPerformed": true,
+    "sourcePromptOwner": "walls.json asset sevastopol-services",
+    "crops": {
+      "wall": {
+        "x": 290,
+        "y": 510,
+        "w": 268,
+        "h": 162,
+        "measuredAlphaRange": [
+          251,
+          254
+        ]
+      },
+      "service": {
+        "x": 730,
+        "y": 540,
+        "w": 178,
+        "h": 162,
+        "measuredAlphaRange": [
+          251,
+          254
+        ]
+      }
+    }
+  },
+  "nativeContractsPreserved": {
+    "sampling": "wall268x162 and service178x162 retain exact logical dimensions and aspect; uniform scale=min(.66,bounds.h/162), unchanged native tile periods.",
+    "clip": "Paint only the supplied native pattern bounds, before native ribs, ladders, end caps, real grille exits, labels and player.",
+    "backing": "Opaque #353a35 material backing prevents donor alpha251..254 revealing the previous texture. Raster receives the caller alpha times the original pattern opacity.",
+    "topology": "16 nodes,15 real graph edges; section132 interior,156 exterior,wall12, projection.42, native camera and actor44x92 unchanged.",
+    "pivots": "Horizontal feet at local center+54 and vertical feet at center+44; no actor, support or interaction code in this helper.",
+    "readiness": "Missing, pending, wrong-size or invalid-region raster returns false before painting; original V62 material remains native fallback.",
+    "persistence": "No graph edge, content id, save field or migration changed."
+  },
+  "historicalFallback": {
+    "path": "assets/openai/hub/vents/tantalus-duct-interior-v62.png",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "sha256": "40d918475e48720479ab494ac4ed3eb7394dc9c5d09bfd971258aa796c943f9e",
+    "activeCrops": {
+      "wall": {
+        "x": 696,
+        "y": 568,
+        "w": 268,
+        "h": 162
+      },
+      "service": {
+        "x": 489,
+        "y": 568,
+        "w": 178,
+        "h": 162
+      }
+    },
+    "unusedExportedLadderCrop": {
+      "x": 1033,
+      "y": 66,
+      "w": 47,
+      "h": 386
+    }
+  },
+  "status": {
+    "automatedChecks": "4 dedicated Node tests passed: source hash/crops, native tile periods/aspect/limits, solid backing/opacity/context restoration, readiness fallback.",
+    "visualCheck": "Standalone native-dimension material preview; integrated horizontal/vertical traversal is a separate parent-owned QA step.",
+    "hiddenFaceOrCanonicalDimensionsKnown": false,
+    "franchiseFidelity1to1Certified": false,
+    "limitations": "Observed closed Sevastopol panel metal is adapted as a neutral local duct material; this is not a measured canonical duct reconstruction. Native structural ribs and ladders remain procedural."
+  }
+}

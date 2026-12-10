@@ -123,10 +123,11 @@ const drawCapsule =(ctx, capsule, time, reducedMotion, language) => {
 };
 
 /** Capsule 03 as it is after the wake: canopy raised, empty bed, label and station. */
-const drawEchoCapsuleOverlay = (ctx, capsule, wakePhase, time, reducedMotion, language) => {
+const drawEchoCapsuleOverlay = (ctx, capsule, wakePhase, time, reducedMotion, language, { canopyInSprite = false } = {}) => {
   const { x, y, w, h } = capsule;
   // Measured on the unchanged bitmap: the canopy spans 17.6–74.4 % of the width, 5.6–53 % of the height.
   const gx = x + w * .176, gw = w * .568, gy = y + h * .056, gh = h * .474;
+  if (!canopyInSprite) {
   ctx.save();
   const bed = ctx.createLinearGradient?.(0, gy, 0, gy + gh);
   if (bed) { bed.addColorStop(0, '#0d1a1f'); bed.addColorStop(1, '#22343a'); ctx.fillStyle = bed; } else ctx.fillStyle = '#16262b';
@@ -137,13 +138,16 @@ const drawEchoCapsuleOverlay = (ctx, capsule, wakePhase, time, reducedMotion, la
   ctx.translate(gx + gw, gy + gh); ctx.rotate(.78);
   ctx.fillStyle = 'rgba(170,220,238,.18)'; ctx.strokeStyle = 'rgba(200,235,245,.55)'; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.ellipse(-gw / 2, 0, gw / 2, gh * .95, 0, Math.PI, 0); ctx.fill(); ctx.stroke();
-  ctx.restore(); ctx.save();
-  if (!reducedMotion) { // the last of the cold, drifting off the bed
+  ctx.restore();
+  }
+  ctx.save();
+  if (!reducedMotion && !canopyInSprite) { // the last of the cold, drifting off the bed
     ctx.fillStyle = 'rgba(200,235,245,.05)';
     for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(gx + gw * (.2 + i * .2), gy + gh - 10 - ((time * 6 + i * 9) % 18), 16, 6, 0, 0, Math.PI * 2); ctx.fill(); }
   }
-  ctx.fillStyle = '#0a1316'; ctx.fillRect(x + 34, y + h - 26, 118, 12);
-  ctx.fillStyle = '#e9d07a'; ctx.font = '700 9px monospace'; ctx.textAlign = 'left'; ctx.fillText(capsuleLabelV188(capsule, language), x + 38, y + h - 17);
+  const labelX = x + (canopyInSprite ? 6 : 34), labelY = y + h - (canopyInSprite ? 16 : 26), labelWidth = canopyInSprite ? Math.min(118, w - 12) : 118;
+  ctx.fillStyle = '#0a1316'; ctx.fillRect(labelX, labelY, labelWidth, 12);
+  ctx.fillStyle = '#e9d07a'; ctx.font = '700 9px monospace'; ctx.textAlign = 'left'; ctx.fillText(capsuleLabelV188(capsule, language), labelX + 4, labelY + 9, labelWidth - 8);
   // Cryostasis station at the head of the capsule.
   const s = PROLOGUE_CRYO_V188.station, top = FLOOR_Y - s.h;
   ctx.fillStyle = '#1f2c30'; ctx.fillRect(s.x + 6, top + 16, s.w - 12, s.h - 16); // pedestal
@@ -274,7 +278,8 @@ export function withHubPrologueRoomsV188(Base) {
       const time = this.animationTime || 0, language = lang();
       if (room?.id === PROLOGUE_CRYO_V188.roomId && this.state.deck === PROLOGUE_CRYO_V188.deck) {
         const echo = cryoCapsulesV188().find(capsule => capsule.open);
-        if (echo) drawEchoCapsuleOverlay(ctx, echo, this.onboardingV84?.phase === 'wake', time, this.reducedMotion, language);
+        if (echo) drawEchoCapsuleOverlay(ctx, echo, this.onboardingV84?.phase === 'wake', time, this.reducedMotion, language,
+          { canopyInSprite: room.propPlacementV139?.cellId === 'torrens-open-cryobed-side-v194' });
       }
       if (room?.id === 'briefing' && this.state.deck === 0 && room.propRenderBounds) {
         const save = this.npcRoutineContextV62?.save, world = save?.galaxy?.shipWorldIdV116 ?? save?.worldId;
@@ -288,7 +293,10 @@ export function withHubPrologueRoomsV188(Base) {
       // The near-floor capsules stand below the walk rail: they never cover an actor standing on it.
       if (ctx && this.prologueSceneryAllowedV188() && this.state.deck === PROLOGUE_CRYO_V188.deck) {
         const time = this.animationTime || 0, language = lang();
-        for (const capsule of cryoCapsulesV188()) if (capsule.row === 'front') drawCapsule(ctx, capsule, time, this.reducedMotion, language);
+        for (const capsule of cryoCapsulesV188()) if (capsule.row === 'front') {
+          if (this.hubDecorCryoBackPaintedV194?.has(capsule.number)) continue;
+          if (!this.paintHubDecorCryoCapsuleV194?.(ctx, capsule, language)) drawCapsule(ctx, capsule, time, this.reducedMotion, language);
+        }
       }
       return result;
     }

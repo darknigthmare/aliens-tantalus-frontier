@@ -72,6 +72,7 @@ import { publicStoryDossierArtPathAdmissionV189, verifyPublicStoryDossierArtV189
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
 import { publicXenoSpritePathAdmissionV188, verifyXenoSpriteAdmissionsV188 } from './public-xeno-sprite-admissions-v188.mjs';
 import { publicCampaignArtPathAdmissionV180, verifyCampaignArtAdmissionsV180 } from './public-campaign-art-admissions-v180.mjs';
+import { publicHubDecorPathAdmissionV194, verifyPublicHubDecorV194 } from './public-hub-decor-admissions-v194.mjs';
 
 const ROOT_FILES = new Set([
   'xeno-arbiter-v190.css',
@@ -2050,6 +2051,8 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 ]);
 
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
+  const decorAdmissionV194 = publicHubDecorPathAdmissionV194(path, { directory, built });
+  if (decorAdmissionV194 !== null) return decorAdmissionV194;
   if(path === 'scripts/verify-bibles-continuation-pass7-20261203.mjs')return !directory && !built;
   if (path === 'docs/development/BIBLES_CONTINUATION_20261202.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS2_20261202.json'
@@ -2391,6 +2394,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicVoyageCanopyV191(root, { strict: true });
   await verifyPublicVoyageNavigationV192(root, { strict: true });
   await verifyPublicConfrontationArtV192(root, { strict: true });
+  await verifyPublicHubDecorV194(root, { strict: true });
   await verifyPublicStoryDossierArtV188(root);
   await verifyPublicStoryDossierArtV189(root);
   await verifyCampaignArtAdmissionsV180(root);

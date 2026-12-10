@@ -7,7 +7,7 @@ function paintMaterial(ctx, plan, image) {
   const b = plan.panel, source = plan.material.source;
   ctx.fillStyle = plan.material.backing; ctx.fillRect(b.x, b.y, b.w, b.h);
   if (!ready(image) || source.x + source.w > image.naturalWidth || source.y + source.h > image.naturalHeight) return false;
-  const scale = Math.min(1, b.h / source.h), tileWidth = source.w * scale, tileHeight = source.h * scale;
+  const scale = Math.min(1, (plan.material.architecturalHeight || b.h) / source.h), tileWidth = source.w * scale, tileHeight = source.h * scale;
   const drawable = resolveSpriteDrawableV134(image);
   ctx.save(); ctx.beginPath(); rectPath(ctx, b); ctx.clip();
   for (let y = b.y; y < b.y + b.h; y += tileHeight) {

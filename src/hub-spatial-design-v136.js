@@ -258,7 +258,11 @@ export function withHubSpatialDesignV136(Base) {
       if (this.editorPlaytest || this.useGlobalFloor === false) return super.drawDepthFloorV116(ctx);
       const annex = this.currentAnnexV71?.(), rooms = annex ? [{ ...annex, xStart: 0 }] : HUB_DECKS[this.state?.deck || 0].rooms;
       this.hubSpatialFloorsV136 ||= new Map();
-      for (const room of rooms) this.hubSpatialFloorsV136.set(room.id, drawHubSpatialFloorV136(ctx, room, { enabled: this.depthPresentationV116 }));
+      for (const room of rooms) {
+        const model = drawHubSpatialFloorV136(ctx, room, { enabled: this.depthPresentationV116 });
+        this.paintHubDecorFloorV194?.(ctx, room, model);
+        this.hubSpatialFloorsV136.set(room.id, model);
+      }
     }
     drawHubSpatialRearV136(ctx, room) {
       if (this.editorPlaytest) return false;

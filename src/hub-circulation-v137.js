@@ -263,6 +263,7 @@ export function drawHubCirculationV137(ctx, platform, options = {}) {
   // Paint names a destination that actually exists. No decorative hatch,
   // suggested action key or extra navigation node is invented by this pass.
   // V188: a caller may defer the labels until the ladders are drawn (options.labels === false).
+  options.surfacePainter?.(ctx, plan, { phase, room: options.room });
   if (drawRear && options.labels !== false) paintCirculationLabels(ctx, plan);
   if (drawFront) for (const opening of plan.openings) {
     ctx.fillStyle = '#a99f6c';
@@ -297,7 +298,8 @@ export function withHubCirculationV137(Base) {
       const deferred = Array.isArray(this.hubCirculationLabelsV188) ? this.hubCirculationLabelsV188 : null;
       const plan = drawHubCirculationV137(ctx, platform, {
         room, ladders: this.v51Ladders || [], vents: this.v51Vents || [], platforms: this.v51Platforms || [],
-        depthEnabled: this.depthPresentationV116 !== false, phase: 'back', labels: !deferred
+        depthEnabled: this.depthPresentationV116 !== false, phase: 'back', labels: !deferred,
+        surfacePainter: this.paintHubDecorPlatformV194?.bind(this)
       });
       if (deferred && plan) deferred.push(plan);
       return plan;
@@ -312,10 +314,12 @@ export function withHubCirculationV137(Base) {
     }
     drawAnnexSteelPlatformV133(ctx, platform, annex) {
       if (this.editorPlaytest) return super.drawAnnexSteelPlatformV133?.(ctx, platform, annex);
-      return drawHubCirculationV137(ctx, platform, {
+      const plan = drawHubCirculationV137(ctx, platform, {
         room: { ...annex, xStart: 0 }, ladders: annex.ladders || [], centeredLadders: false,
-        depthEnabled: this.depthPresentationV116 !== false, phase: 'back'
+        depthEnabled: this.depthPresentationV116 !== false, phase: 'back',
+        surfacePainter: this.paintHubDecorPlatformV194?.bind(this)
       });
+      return plan;
     }
     drawHubCirculationFrontV139(ctx) {
       if (this.editorPlaytest || this.hubTrainingV132?.active) return false;
@@ -324,9 +328,10 @@ export function withHubCirculationV137(Base) {
       for (const platform of platforms.filter(entry => entry.type !== 'floor' && entry.role !== 'floor')) {
         const room = annex ? { ...annex, xStart: 0 }
           : HUB_DECKS[this.state?.deck || 0].rooms.find(candidate => candidate.id === platform.roomId);
-        drawHubCirculationV137(ctx, platform, {
+        const plan = drawHubCirculationV137(ctx, platform, {
           room, ladders: annex ? annex.ladders || [] : this.v51Ladders || [],
-          centeredLadders: !annex, depthEnabled: this.depthPresentationV116 !== false, phase: 'front'
+          centeredLadders: !annex, depthEnabled: this.depthPresentationV116 !== false, phase: 'front',
+          surfacePainter: this.paintHubDecorPlatformV194?.bind(this)
         });
       }
       return true;
@@ -345,6 +350,7 @@ export function withHubCirculationV137(Base) {
         const signs = occlusion.art === 'maintenancePipe' && room ? getHubSpatialPlanV136(room, {
           doors: this.doorStates || [], ladders: this.v51Ladders || [], platforms: this.v51Platforms || []
         }).reservations.filter(reservation => reservation.role === 'destination-sign') : [];
+        if (this.paintHubDecorServicesV194?.(ctx, occlusion, [...this.v51Vents || [], ...signs], { room, portals, phase })) continue;
         if (!drawHubServiceConduitsV137(ctx, occlusion, portals, { clearanceBounds: [...this.v51Vents || [], ...signs] })) drawHubSteelServicesV133(ctx, occlusion);
       }
     }

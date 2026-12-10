@@ -159,8 +159,8 @@ export function drawHubRoomParallaxV134(ctx, room, image, cameraX = 0, options =
   if (!model || !ctx) return null;
   const b = model.bounds, accent = HUB_AUTHORED_COMPOSITIONS_V133[room.id].accent;
   ctx.save(); ctx.beginPath(); ctx.rect(b.x,b.y,b.w,b.h); ctx.clip();
-  const shell=options.wallAtlasImage||room.id==='personal-refuge'
-    ? drawHubCompartmentShellV138(ctx,room,options.wallAtlasImage,cameraX,{...options,clip:b,layers:model.layers,originalWallImage:image}) : null;
+  const shell=options.wallPainter?.(ctx,room,cameraX,{...options,clip:b,layers:model.layers}) || (options.wallAtlasImage||room.id==='personal-refuge'
+    ? drawHubCompartmentShellV138(ctx,room,options.wallAtlasImage,cameraX,{...options,clip:b,layers:model.layers,originalWallImage:image}) : null);
   if(shell?.handled){
     model.nativeTiles=shell.nativeTiles;model.asset=shell.asset;model.nativeReady=shell.nativeReady;model.layers=shell.layers;
   }else{
@@ -221,7 +221,7 @@ export function withHubRoomParallaxV134(Base) {
       const layer = resolveHubRoomFarArtV58(room.id);
       if (!layer) return super.drawHubRoomFarV58(ctx,room);
       return this.recordHubParallaxV134(drawHubRoomParallaxV134(ctx,room,this.roomLayerImages?.get(layer.asset),this.hubParallaxCameraOverrideV134 ?? this.camera?.x,
-        {enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138(),
+        {enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138(),wallPainter:this.paintHubDecorWallV194?.bind(this),
           doors:this.doorStates,ladders:this.v51Ladders,platforms:this.v51Platforms}), 'room');
     }
     drawAnnexLayerV71(ctx,image,factor,alpha) {
@@ -238,7 +238,7 @@ export function withHubRoomParallaxV134(Base) {
         // overhead remains stationary; only its rear wall is refined here.
         const clip = annex.id === 'personal-refuge' ? {x:0,y:334,w:annex.world.width,h:270} : null;
         this.recordHubParallaxV134(drawHubRoomParallaxV134(ctx,room,wall,this.annexCameraV71?.x,
-          {enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,clip,atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138(),
+          {enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,clip,atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138(),wallPainter:this.paintHubDecorWallV194?.bind(this),
             ladders:annex.ladders,platforms:annex.platforms}), 'annex');
         this.drawHubSpatialRearV136?.(ctx,room);
         this.drawHubRoomIdentityV137?.(ctx,room,{ladders:annex.ladders,platforms:annex.platforms});

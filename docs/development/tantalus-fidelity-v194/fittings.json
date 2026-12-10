@@ -1,0 +1,256 @@
+{
+  "schema": 194,
+  "lot": "tantalus-native-equipment-housings",
+  "state": "produced-native-hooks-integrated-node-and-component-verified-full-scene-qa-pending",
+  "exact": false,
+  "canonExact": false,
+  "scope": "Replace only native opaque equipment bodies and wall-fitting housings at their original paint stage. Preserve their identity-bearing and functional payload. This material pass does not certify the full identity of every room prop.",
+  "originalAssetProvenance": "docs/development/tantalus-fidelity-v194/walls.json",
+  "assets": [
+    {
+      "id": "torrens-walls",
+      "path": "assets/openai/hub/fidelity-v194/torrens-walls.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "7b323e897b9889a93e5cc0be700725d8bdbfadf4f625556d78b4c4b09d66f07d",
+      "exact": false,
+      "pixelEdits": false,
+      "newGeneration": false
+    },
+    {
+      "id": "sevastopol-services",
+      "path": "assets/openai/hub/fidelity-v194/sevastopol-services.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ead8b90f16de85d39e60cbb6de1bbaa6605f77ed3ce8271f6b68ff41b6795af3",
+      "exact": false,
+      "pixelEdits": false,
+      "newGeneration": false
+    }
+  ],
+  "primaryReferences": [
+    {
+      "id": "liam-tart-torrens-cryowalls-01",
+      "page": "https://pogop.artstation.com/projects/Ze1zN",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/000/613/363/large/liam-tart-alien-cryowalls-01.jpg?1428568631",
+      "evidence": "Published textured production model. Visible center CRT chassis and lower access cabinet establish the donor frame/material designs.",
+      "unknown": [
+        "exact dimensions",
+        "unseen faces",
+        "identical chassis for every Tantalus instrument"
+      ]
+    },
+    {
+      "id": "tunde-glover-scrapbook-02-top-middle",
+      "page": "https://tunde_glover.artstation.com/projects/n0qqPo",
+      "imageIndex": "second scrapbook board, top-middle paired technical wall panel",
+      "environmentPage": "https://tunde_glover.artstation.com/projects/obooow",
+      "environmentConfirmation": "actual game ai-game-015 left service wall",
+      "evidence": "Published production asset board and actual game screenshot establish the double chamfered access-panel family and surrounding services.",
+      "unknown": [
+        "canonical name of this isolated panel",
+        "exact scale",
+        "permission to describe an arbitrary Tantalus housing as that complete canonical object"
+      ]
+    }
+  ],
+  "cells": {
+    "instrument-bezel": {
+      "assetId": "torrens-walls",
+      "source": {
+        "x": 386,
+        "y": 385,
+        "w": 142,
+        "h": 179
+      },
+      "inset": 14,
+      "reference": "liam-tart-torrens-cryowalls-01",
+      "role": "central-crt-chassis-border-only"
+    },
+    "cabinet-frame": {
+      "assetId": "torrens-walls",
+      "source": {
+        "x": 390,
+        "y": 610,
+        "w": 137,
+        "h": 114
+      },
+      "inset": 9,
+      "reference": "liam-tart-torrens-cryowalls-01",
+      "role": "lower-access-cabinet-frame"
+    },
+    "service-frame": {
+      "assetId": "sevastopol-services",
+      "source": {
+        "x": 211,
+        "y": 432,
+        "w": 392,
+        "h": 377
+      },
+      "inset": 23,
+      "reference": "tunde-glover-scrapbook-02-top-middle",
+      "role": "left-chamfered-service-panel-frame"
+    },
+    "closed-metal": {
+      "assetId": "sevastopol-services",
+      "source": {
+        "x": 290,
+        "y": 510,
+        "w": 268,
+        "h": 162
+      },
+      "reference": "tunde-glover-scrapbook-02-top-middle",
+      "role": "closed-left-panel-surface-without-symbolic-controls"
+    }
+  },
+  "sourceCropSelection": "Manually located rectangular subregions of the inspected new donor PNGs, not an assumed atlas grid, physical aperture measurement, or an exact model extraction.",
+  "reconstructionPolicy": {
+    "objectIdentity": "Donor frames and closed metal faces are adapted onto a Tantalus enclosure. Native symbols, contents, controls and role remain authoritative.",
+    "sampling": "Center metal plus eight border patches; every patch has one uniform scale and an explicitly calculated center crop. No nonuniform pixel stretching.",
+    "geometry": "Clip only the exact existing body call. Keep feet, mounts, contact surface, entry bounds, passage, collision and save state unchanged.",
+    "sourceAlpha": "The donors contain residual interior alpha. An opaque dark metal backing prevents previous wall art showing through a closed housing.",
+    "fallback": "Validate every required image against real native PNG dimensions before issuing any Canvas command; unavailable or wrong-sized donors preserve the complete native painter.",
+    "callOrder": "At the native housing primitive, before that object draws its own symbols/readouts/tools/handles/light. Never as a scene-wide after-pass."
+  },
+  "coverage": {
+    "v177Spaces": 35,
+    "v177AuthoredAndAdmittedFittings": 100,
+    "v177Kinds": {
+      "intercom": 8,
+      "status-beacon": 13,
+      "inspection-hatch": 6,
+      "safety-callpoint": 2,
+      "vent-return": 8,
+      "pressure-station": 9,
+      "cable-tray": 7,
+      "emergency-lamp": 10,
+      "sensor-head": 6,
+      "spill-kit": 1,
+      "hose-reel": 1,
+      "sealed-record": 6,
+      "power-socket": 3,
+      "oxygen-readout": 10,
+      "sanitation-unit": 8,
+      "tool-shadowboard": 2
+    },
+    "kindRoles": {
+      "intercom": "instrumentation",
+      "status-beacon": "instrumentation",
+      "inspection-hatch": "storage",
+      "safety-callpoint": "instrumentation",
+      "vent-return": "systems",
+      "pressure-station": "instrumentation",
+      "cable-tray": "systems",
+      "emergency-lamp": "systems",
+      "sensor-head": "instrumentation",
+      "spill-kit": "storage",
+      "hose-reel": "systems",
+      "sealed-record": "storage",
+      "power-socket": "systems",
+      "oxygen-readout": "instrumentation",
+      "sanitation-unit": "systems",
+      "tool-shadowboard": "storage",
+      "locker": "storage",
+      "medical-cabinet": "storage",
+      "equipment-rack": "storage",
+      "radio-rack": "instrumentation",
+      "electrical-cabinet": "systems",
+      "server-rack": "instrumentation",
+      "sample-fridge": "storage",
+      "cold-storage": "storage",
+      "tool-chest": "storage",
+      "parts-bin": "storage",
+      "case": "storage",
+      "chart-cart": "storage",
+      "work-counter": "storage",
+      "medical-cart": "storage",
+      "lab-bench": "storage",
+      "galley": "storage",
+      "archive-rack": "storage",
+      "cargo-rack": "storage",
+      "filter-stack": "systems",
+      "drink-dispenser": "systems",
+      "bin": "storage",
+      "cable-spool": "systems",
+      "vent": "systems",
+      "filter-panel": "systems",
+      "lamp": "systems",
+      "shelf": "storage",
+      "sample-shelf": "storage",
+      "document-rack": "storage",
+      "specimen-cabinet": "storage",
+      "tool-board": "storage",
+      "capsule-readout": "instrumentation",
+      "handset": "instrumentation",
+      "clock": "instrumentation",
+      "chronometers": "instrumentation",
+      "valves": "systems",
+      "cable-run": "systems"
+    },
+    "retainedKinds": [
+      "bitmap",
+      "viewport",
+      "window",
+      "room-sign",
+      "destination-sign",
+      "medical-sign",
+      "warning-sign",
+      "schematic",
+      "nameplate",
+      "actor",
+      "npc",
+      "player",
+      "cylinder",
+      "bench",
+      "chair",
+      "stool"
+    ],
+    "retainedReasons": {
+      "bitmap": "Existing distinct raster object handled by its own source/consumer; do not paint material over it.",
+      "viewport/window": "Transparent external view and authored observation envelope.",
+      "room/destination/medical/warning signs, schematic and nameplate": "Identity and legibility belong to native drawing and live labels, not a sampled instrument face.",
+      "actor/npc/player": "Human silhouettes and gameplay actors must never receive a late material overlay.",
+      "cylinder": "Curved pressure-vessel silhouette requires its own compatible donor and is not a frontal rectangular housing.",
+      "bench/chair/stool": "Seating/contact geometry belongs to the furnishing family; the generic housing helper must not replace the complete seat."
+    },
+    "retainedPayloads": [
+      "native-mounts-and-feet",
+      "native-readouts-and-state",
+      "native-handles-and-tools",
+      "native-safety-symbols",
+      "native-lenses-and-light",
+      "native-labels",
+      "native-interactions"
+    ],
+    "extraBodyConsumers": "The same helper accepts only the three explicit roles instrumentation/systems/storage at other native housing calls. This permits the dressing/clinical body hooks without replacing their symbolic content.",
+    "limitation": "All 100 V177 fittings receive a material treatment in native-plan tests. This is not a claim that every remaining raster, overlay or distinctive prop in all 35 spaces is a franchise-exact reconstruction."
+  },
+  "runtime": {
+    "helper": "src/hub-decor-fittings-v194.js",
+    "nativeHost": "src/hub-room-enrichment-v177.js",
+    "callback": "drawHubRoomEnrichmentV177(ctx, plan, { fittingHousingPainter(ctx, {kind,bounds,item}) })",
+    "renderer": "paintHubDecorFittingHousingV194(ctx, images, request)",
+    "roleOverride": "request.role: instrumentation | systems | storage, only at an existing housing primitive",
+    "nativeFunctionalChange": false
+  },
+  "validation": {
+    "nodeCommand": "node --test --test-isolation=none --test-reporter=spec scripts/verify-hub-decor-fittings-v194.mjs scripts/verify-tantalus-enrichment-v177.mjs",
+    "nodeResult": "12 tests passed: 5 new and 7 existing",
+    "checked": [
+      "Actual PNG byte hashes/dimensions and all source crop boundaries",
+      "Uniform sampling and exact native body partition",
+      "100 actual admitted fittings, all 16 kinds, all 35 spaces",
+      "Native stroked functional payload and status/readout colours unchanged",
+      "Missing/wrong-size donor: no partial drawing and identical native fallback commands",
+      "Identity/view/human/unsupported-kind rejection"
+    ],
+    "browserComponent": {
+      "script": "/tmp/qa-hub-decor-fittings-v194.cjs",
+      "screenshot": "/tmp/tantalus-fittings-v194-components.png",
+      "inspected": true,
+      "scope": "Real Chromium Canvas and actual PNGs, native V177 fitting painter for all 16 kinds, original/raster comparison at 1.6 display scale; separate large native-body fixture. No app fixture or gameplay traversal claimed.",
+      "result": "16 component payloads retained; no nonuniform sampling, frame and metal changes visible, original source PNGs unchanged."
+    },
+    "nativeFullSceneStatus": "Parent full-scene QA pending at time of this document; component screenshot does not establish all-scene or gameplay success."
+  }
+}

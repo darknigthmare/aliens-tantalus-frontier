@@ -1,0 +1,228 @@
+{
+  "schema": "tantalus-decor-furnishings-v194",
+  "exact": false,
+  "status": "produced; native consumer integration and browser review tracked separately",
+  "scope": "Furniture skins for admitted Tantalus sockets only. This file does not certify every legacy decoration or a franchise-wide 1:1 match.",
+  "sourceReferences": [
+    {
+      "id": "liam-tart-cryobeds-01",
+      "artist": "Liam Tart",
+      "work": "Alien Isolation professional artwork",
+      "page": "https://pogop.artstation.com/projects/Ze1zN",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/000/613/361/large/liam-tart-alien-cryobeds-01.jpg?1428568625",
+      "observed": "Published textured cryobeds model above a separate wireframe. Low ivory chamfered shells, charcoal padded headrests and curved canopy panels.",
+      "unverified": "Individual closed long-side silhouette, hidden parts, precise dimensions and canopy mechanism reconstructed. Original shows a radial assembly."
+    },
+    {
+      "id": "tunde-glover-scrapbook-04",
+      "artist": "Tunde Glover",
+      "work": "Alien Isolation ScrapBook",
+      "page": "https://tunde_glover.artstation.com/projects/n0qqPo",
+      "observed": "Production asset board with oval and circular mess tables, curved padded brown seating, cream rail framing, along with unrelated hatches and lights.",
+      "unverified": "Strict elevations, table pedestal details and straight banquette adaptation are reconstructions; the published board uses perspective views.",
+      "image": "https://cdna.artstation.com/p/assets/images/images/069/835/510/large/tunde-glover-ai-scrapbook-004-large.jpg?1701128056"
+    },
+    {
+      "id": "tunde-glover-environment-05",
+      "artist": "Tunde Glover",
+      "work": "Alien Isolation Environment Work",
+      "page": "https://tunde_glover.artstation.com/projects/obooow",
+      "observed": "In-game Torrens mess circular table and padded seating. Used to check material and furnishing identity.",
+      "unverified": "No precise dimensions or full unseen underside established by this view.",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/069/672/075/large/tunde-glover-ai-game-005.jpg?1700696002"
+    },
+    {
+      "id": "tunde-glover-environment-17",
+      "artist": "Tunde Glover",
+      "work": "Alien Isolation Environment Work",
+      "page": "https://tunde_glover.artstation.com/projects/obooow",
+      "observed": "Marshal HQ control desk with paired small screens/keyboard, cream slab and dark recessed pedestal; rear open cubby storage and closed lower doors.",
+      "unverified": "Front elevation, lower support and simplified empty counter variant reconstructed. No hidden exact model mesh or measurements supplied.",
+      "image": "https://cdna.artstation.com/p/assets/images/images/069/672/112/large/tunde-glover-ai-game-018.jpg?1700696056"
+    }
+  ],
+  "technicalFrame": {
+    "projection": "orthographic frontal and long-side elevations, no perspective convergence",
+    "actorScale": "Native 44x92 actor, approximately 51 px/m. Actor and physical geometry unchanged.",
+    "alpha": "Generated original RGBA bytes copied intact, no pixel editing. Source rectangles measured after generation; foot is alpha>=192 bounding bottom.",
+    "placement": "Isotropic scale only. Preserve native opaque foot and functional worktop simultaneously when present. Reject incompatible source/socket combinations before painting.",
+    "sourcePixels": "Source rectangles retain a small alpha fringe outside opaque bounds.",
+    "canopy": "The three closed decorative capsules use the low Torrens-derived body on rear floor624 before actors. Open Echo03 now uses the matching open body and independently translucent raised canopy from hub-decor-cryo-v194; its physical mattress admission is documented separately in cryo.json. Native wake, label and station handlers remain.",
+    "statusSeparation": "Produced assets, native consumer integration, automated verification and visual review are distinct."
+  },
+  "generatedAssets": [
+    {
+      "id": "furnishings-cryo",
+      "path": "/assets/openai/hub/fidelity-v194/furnishings-cryo.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1724428,
+      "sha256": "774ab4f59eb9f0d5f43bc60db3fda6cf19df641159297e61f6006a2b8ce00cb4",
+      "exact": false,
+      "cells": [
+        "torrens-closed-cryobed"
+      ],
+      "prompt": "Keep ONLY the TOP single cryobed from this supplied atlas, with exactly its existing side-elevation shape, ivory painted steel shell, charcoal padded headrest at right, low clear closed canopy, and original material details. Remove the entire middle table and bottom sofa, so there is exactly ONE object in the image. Put the complete unchanged single cryobed centered on a wide landscape 3:1 canvas, all feet visible, with modest clear padding. Absolutely no new parts, no room, no floor, no shadow plane, no text or labels; TRUE TRANSPARENT alpha background outside the retained bed. Preserve the side orthographic projection and original silhouette proportions, without stretching. Do not retain any of the other furniture.",
+      "derivation": "Image edit retained only the cryobed from an initial generated rest atlas, itself referenced to Liam Tart cryobeds and Tunde Glover mess references. Initial table/seat cells were rejected for proportions and are not shipped."
+    },
+    {
+      "id": "furnishings-rest",
+      "path": "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+      "width": 1983,
+      "height": 793,
+      "bytes": 893455,
+      "sha256": "73e93f4508de4b3ed61ef6c7b44f51047a3e53cee84e3c46ae107b53cf9f2474",
+      "exact": false,
+      "cells": [
+        "mess-round-table",
+        "torrens-banquette"
+      ],
+      "prompt": "Create exactly TWO isolated Alien Isolation Torrens furniture game sprites, extracted by orthographic projection from attached production artist references. Transparent background. Side by side in TWO separate equal large square cells with a wide empty transparent gutter. LEFT CELL: ONE ROUND cream mess dining table, exact strict SIDE ELEVATION, a circular table (not an elongated oval table), its complete diameter runs horizontally, a narrow cream tabletop edge completely edge-on at the top, complete dark pedestal base and feet below, no visible top surface. The physical object ratio must be only about 2.3 units wide to1 unit high (its diameter is about twice table height), NOT a long thin bench. No objects on the table and no seating attached. RIGHT CELL: ONE straight THREE-SEAT brown padded banquette from reference, exact strict FRONT ELEVATION, full dark recessed pedestal and cream angular rail arms, three wide brown padded backrests and three seats, complete base/feet, preserving reference cushions and aged materials. Physical total width2.4units for1unit height, human-scaled backrest and base, not an excessively flat stretched couch. Both pieces completely isolated, no room, no floor, no shadow plane, no people, no text, no labels/logos, true transparent background alpha outside each silhouette. Realistically worn neutral cream steel and brown vinyl, even neutral material lighting. Preserve actual designs from references but reconstruct frontal orthographic views conservatively. Avoid duplicating or adding furniture. A table and a banquette only.",
+      "references": [
+        "tunde-glover-scrapbook-04",
+        "tunde-glover-environment-05"
+      ]
+    },
+    {
+      "id": "furnishings-service",
+      "path": "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1112863,
+      "sha256": "d1c0b28976ccc7f379f1745b4e34cd50609fce79396307a723b735acb3c33239",
+      "exact": false,
+      "cells": [
+        "marshal-control-desk",
+        "marshal-record-cabinet",
+        "marshal-work-counter"
+      ],
+      "prompt": "Create a clean transparent production sprite atlas with exactly THREE isolated furniture objects from attached Alien Isolation production-artist screenshots, prepared as strict orthographic FRONT ELEVATIONS for a side-scrolling game. Reference1 is the Marshal HQ screenshot: the desk console and storage cabinets, not the people or scene. Layout on a wide landscape 3-column single row atlas, with generous clear transparent gutters between independent objects. LEFT: the full standalone cream angular control desk visible behind the man, entire desk and its pedestal and foot included, frontal orthographic view, low wide tabletop with an angled compact two-screen control unit above, dark inset keyboard panels and small yellow square buttons; match visible tapered legs/feet and raised beveled front edge, no chair, no lamp, no paperwork, no invented text. CENTER: one full tall storage cabinet bay visible against back wall in that screenshot, FRONT orthographic elevation, charcoal gray rectangular frame with four upper open square storage cubbies arranged 2 by2, two small cassette/data recorder units embedded in middle, and two closed lower metal cupboard doors with slim paired handles, complete foot plinth. RIGHT: a simple standalone LOW cream work desk of exactly the same shape as LEFT but WITHOUT the control screens or any objects, only the cream slab edge, dark recessed lower pedestal and flat foot rail seen in screenshot; full front elevation. No exaggerated visible top planes, no perspective convergence, no isometric view. Neutral even material illumination, aged cream and charcoal painted industrial steel, authentic 1970s utilitarian production design. No room architecture, no wall, no floor, no people, no labels, no captions or logos, no fake text, no checkerboard, true transparent alpha background. Preserve all object feet. Derive designs only from visible furniture, unseen frontal parts reconstructed conservatively.",
+      "references": [
+        "tunde-glover-environment-17"
+      ]
+    }
+  ],
+  "measuredAlpha192": {
+    "mess-round-table": [
+      2,
+      2,
+      864,
+      281
+    ],
+    "torrens-banquette": [
+      3,
+      2,
+      909,
+      359
+    ],
+    "marshal-control-desk": [
+      2,
+      2,
+      788,
+      334
+    ],
+    "marshal-record-cabinet": [
+      3,
+      4,
+      353,
+      653
+    ],
+    "marshal-work-counter": [
+      3,
+      2,
+      790,
+      247
+    ],
+    "torrens-closed-cryobed": [
+      4,
+      4,
+      2073,
+      547
+    ]
+  },
+  "intendedConsumers": [
+    {
+      "id": "native-main-stations",
+      "host": "src/hub-game.js#drawInteractionProp",
+      "members": [
+        "bridge",
+        "combat-information",
+        "science-lab",
+        "workshop",
+        "mess",
+        "briefing"
+      ],
+      "contract": "Pass room.propPlacementV139 to helper. Preserve native collider, useful surface, interactions and world center; control desk may extend up to16% wider than old art while physical support remains contained. Review actual adjacent clearance. Sensor-array keeps its original art because its134.74px collider exceeds this128.69px tabletop."
+    },
+    {
+      "id": "room-dressing",
+      "host": "src/hub-room-dressing-v134.js#drawHubRoomDressingV134",
+      "members": [
+        "bench",
+        "archive-rack",
+        "equipment-rack",
+        "radio-rack",
+        "compatible-work-counter"
+      ],
+      "contract": "Call decor painter before existing bitmap/primitives. On null, execute native renderer. Bench excluded for workshop/armory/engine functional equipment."
+    },
+    {
+      "id": "front-cryo-capsules",
+      "host": "src/hub-prologue-rooms-v188.js#drawWorld",
+      "members": [
+        "capsule01",
+        "capsule02",
+        "capsule04"
+      ],
+      "contract": "The active Tantalus runtime invokes the closed sprite helper before actors with visual feet624 on the real rear floor. Capsule numbers and117px length remain, decorative native descriptors are unchanged. Art height follows source silhouette; do not stretch to obsolete placeholder height56. The late front pass skips already-painted capsules. Open03 has its independent matching source cell and mattress-top physical admission documented in cryo.json."
+    }
+  ],
+  "preservedNative": [
+    "Medical treatment bed is not a cryobed.",
+    "Secure lockers and sterile cabinets are not open record racks.",
+    "Aliens military vehicles, engine machinery, scrubbers, quarantine and unique props retain their own appropriate art.",
+    "Surface detail props, unverified furniture and non-Tantalus scenes keep native fallback.",
+    "Maintenance oblique furniture is not replaced by a frontal bitmap.",
+    "Sensor-array station and all10 first annex station silhouettes keep native art: their real supported widths or high cabinet tops do not fit this desk. A generic desk cannot replace a tall station while keeping its top."
+  ],
+  "fidelityLimits": [
+    "No measured franchise master file or exact final mesh supplied; exact:false for all generated reconstructions.",
+    "Straight banquette and simple empty counter are explicit variants adapted for Tantalus.",
+    "Visible surface details are model-guided; generated hardware can deviate from the published textured model."
+  ],
+  "verification": {
+    "command": "node --test --test-isolation=none --test-reporter=spec scripts/verify-hub-decor-furnishings-v194.mjs",
+    "result": "6 tests passed on2026-12-10; source artifacts and pure native plan tests, not browser screenshots.",
+    "coverage": [
+      "3 original PNG SHA/dimensions/RGBA and measured alpha192 feet",
+      "6 actual HUB_DECKS station feet and worktop and collider containment",
+      "sensor-array rejection for wider native support",
+      "narrow counter, oblique projection and functionally different furniture retain native fallback",
+      "missing/incomplete/wrong-size image fallback",
+      "3 real closed near-floor capsules preserve117px length and physical feet; open03 untouched",
+      "isotropic mirrored presentation and source/native placement immutability"
+    ]
+  },
+  "visualReview": {
+    "date": "2026-12-10",
+    "scope": "Eight rail captures from the material-pass82view gallery inspected at exported size before the subsequent open03 correction; later proof is tracked in cryo.json/common QA.",
+    "captures": [
+      "main-bridge-rail.png",
+      "main-briefing-rail.png",
+      "main-combat-information-rail.png",
+      "main-cryo-bay-rail.png",
+      "main-crew-quarters-rail.png",
+      "main-mess-rail.png",
+      "main-medical-rail.png",
+      "main-science-lab-rail.png"
+    ],
+    "observed": "Six mapped stations sit on their floor with appropriate tabletop heights. Tableware remains supported in mess. Clinical bed and crew bunks keep their own function. Three closed cryobeds now sit on rail624 behind actors. No new stretched silhouette or visible floating furniture in these views.",
+    "limit": "This review found that Open Echo03 still used the larger blue native capsule. That finding triggered a subsequent matching open-body/canopy production and physical mattress correction, documented in cryo.json. These eight earlier captures do not certify the later open model."
+  },
+  "followupOpen03": {
+    "document": "docs/development/tantalus-fidelity-v194/cryo.json",
+    "status": "Matching open body and separate raised transparent hood produced and integrated;6 pure model/source tests passed. Final native browser proofs tracked separately.",
+    "physicalChange": "The old one-way top on canopy535.52 becomes the admitted mattress610.768, keeping110px adult clearance and floor624. Logical unsealed air37.46px is separate from shell height; a2px visual offset keeps the unchanged wake spawn within1m. Native access/operator center4720 and interaction envelope remain.",
+    "visualReview": "The targeted post-correction cryo capture was inspected: low ivory body, raised translucent hood,624floor contact and native open label are present; the large blue source no longer mixes silhouettes. Native wake and final full gallery remain separately recorded."
+  }
+}

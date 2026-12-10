@@ -1,0 +1,201 @@
+{
+  "schema": 194,
+  "scope": "Tantalus floor, deck fascia, catwalk skins, guardrail and ladder raster family",
+  "references": [
+    {
+      "id": "alien-corridor-1979",
+      "title": "American Cinematographer, Behind the Scenes of Alien",
+      "page": "https://theasc.com/article/behind-the-scenes-of-alien/",
+      "image": "https://theasc.com/wp-content/uploads/2026/04/Alien-Corridor-1.jpg",
+      "imageSha256": "017a1d8561a2884189dcfb0ba07bc7c42b097ccdfa7f0c9b836e193992f33ace",
+      "dimensions": [
+        1800,
+        759
+      ],
+      "observedFeatures": "Fine parallel metal grating, worn practical industrial steel and dark recesses visible in the film corridor.",
+      "redistributed": false,
+      "visualInspectionPerformed": true
+    },
+    {
+      "id": "isolation-transit-access",
+      "title": "Creative Assembly, tran_acc_rm_08",
+      "page": "https://creativeassembly.artstation.com/projects/lmoak",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/010/484/929/large/creative-assembly-tran-acc-rm-08.jpg?1524674412",
+      "imageSha256": "9b66fa8d0c501bfd19721b401f6b94c5abc2ecbb3983695422d944fa379ebea8",
+      "dimensions": [
+        1920,
+        1124
+      ],
+      "observedFeatures": "Tubular catwalk guardrails, raised service deck beams and practical muted industrial metal visible; full hidden faces unmeasured.",
+      "redistributed": false,
+      "visualInspectionPerformed": true
+    },
+    {
+      "id": "isolation-torrens-deck",
+      "title": "Tunde Glover, Alien: Isolation environments",
+      "page": "https://tunde_glover.artstation.com/projects/obooow",
+      "image": "https://cdna.artstation.com/p/assets/images/images/069/672/116/large/tunde-glover-ai-game-019.jpg?1700696062",
+      "imageSha256": "1565f31086cd54b1f9ce703f49a0ce6e00bd75ab896efd6fd30e4dc587558f1f",
+      "dimensions": [
+        1920,
+        1220
+      ],
+      "observedFeatures": "Torrens floor with repeated short elongated anti-slip slots and warm taupe brushed metal visible in the gameplay view.",
+      "redistributed": false,
+      "visualInspectionPerformed": true
+    }
+  ],
+  "assets": [
+    {
+      "id": "floor-kit",
+      "path": "assets/openai/hub/fidelity-v194/floor-kit.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2221136,
+      "sha256": "1e331b2b3c03617864a10f4ebbf125122e59939248936f57f8d31463094c58b1",
+      "generator": "image_gen.imagegen",
+      "referencedImageIds": [
+        "alien-corridor-1979",
+        "isolation-transit-access",
+        "isolation-torrens-deck"
+      ],
+      "prompt": "Create one production sprite material atlas for a side-view Alien-inspired ship game, using the supplied Alien (1979) industrial corridor and Alien: Isolation Torrens floor references. This is a new transparent PNG atlas, NOT a screenshot or room illustration. Exactly FOUR separate rectangular sprites, laid out as an orderly 2 by 2 grid with generous fully transparent gutters. The four objects must not touch each other or the canvas border. No labels, no letters, no watermark, no room scenery, no characters, no perspective camera, no isometric view. Each sprite faces the camera squarely with parallel rectangular edges and has flat orthographic material detail suitable for cropping and horizontal repetition. Upper-left: a dark charcoal industrial steel floor material tile with close fine parallel bar grating, observed worn metallic edges and deep dark opaque recesses, from the Nostromo corridor floor; the recesses are dark, NOT transparent holes. Upper-right: warm taupe/brushed gunmetal Torrens deck plate with orderly repeated short elongated rounded-rectangle oblong anti-slip slots, matching the floor visible in supplied environment-18, subtle wear, dirty cream warm highlights and dark opaque slots. Lower-left: cooler desaturated gray steel service floor plate tile, restrained shallow panel joints, same worn physical metal family, no markings or raised obstacles. Lower-right: one long narrow strictly frontal steel deck-edge/fascia sprite, a continuous horizontal dark metal beam with a pale worn upper support edge, subtle inset maintenance seams, side elevation only; this bottom-right object should be much lower in height than a floor tile. All pieces must be real rendered raster sprites with detailed material, sharp outlines, muted light from upper left, no cast shadows outside their own rectangles, no baked dramatic colored lighting. The sheet is a carefully referenced project reconstruction: only reproduce material features actually visible in references; do not imply exact measured canonical dimensions or invent branded text. Use a wide high resolution canvas with clean alpha transparency between sprites.",
+      "transparentBackgroundRequested": true,
+      "originalPixelsPreserved": true,
+      "originalSha256EqualsSourceAsset": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "fullyTransparentPixels": 606515,
+        "weakAlphaPixels1to15": 100444,
+        "opaque255Pixels": 0,
+        "componentBoundsAlpha16": [
+          [
+            63,
+            81,
+            718,
+            520
+          ],
+          [
+            818,
+            82,
+            1473,
+            521
+          ],
+          [
+            63,
+            591,
+            720,
+            956
+          ],
+          [
+            801,
+            759,
+            1478,
+            836
+          ]
+        ]
+      },
+      "exact": false,
+      "canonExact": false,
+      "productionReadyClaim": "integrated-raster-candidate-requires-native-visual-review",
+      "limitations": [
+        "Projected frontal reconstruction from the supplied views; hidden face geometry and canonical dimensions unmeasured.",
+        "Material tiles and side-elevation circulation pieces are adaptations; no 1:1 franchise certification.",
+        "Original alpha maximum is254, with weak edge/gutter residual pixels retained; no scripted retouch applied."
+      ]
+    },
+    {
+      "id": "circulation-kit",
+      "path": "assets/openai/hub/fidelity-v194/circulation-kit.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1413632,
+      "sha256": "d68a8335c96a8aa87e456d5a191b89ff7da4971c83530c98570ef35b825c4526",
+      "generator": "image_gen.imagegen",
+      "referencedImageIds": [
+        "alien-corridor-1979",
+        "isolation-transit-access",
+        "isolation-torrens-deck"
+      ],
+      "prompt": "Create one production sprite atlas of ship circulation components for a strict side-view Alien (1979) / Alien: Isolation influenced game, closely studying the supplied industrial steel and catwalk reference images. Exactly SIX separate sprites in a clean three-column by two-row grid, each occupying its own cell with large fully transparent gutters, no objects touching another cell or outer canvas border. Transparent PNG background. No text, letters, labels, numerals, watermarks, floor shadows, room scenery, people, camera perspective, foreshortening, isometric geometry or oblique depth returns. This is a sprite kit, not a room illustration. Top-left: one straight horizontal side-elevation industrial catwalk support beam, dark charcoal worn steel, flat continuous upper walking edge, restrained triangular web braces below, fully frontal rectangular silhouette. Top-middle: the same long side-elevation deck beam in warm muted taupe steel consistent with the Torrens visible floor. Top-right: one continuous horizontal industrial guardrail segment with slender dark tubular top rail, lower safety rail, and THREE vertical posts, clearly separated by transparent open gaps; no solid backdrop behind it. Bottom-left: one vertical fixed industrial ship ladder in strict frontal orthographic elevation, parallel narrow dark steel side rails with evenly spaced clearly visible horizontal steel rungs, no diagonal side depth, no wall behind, top and bottom cleanly cut square for repetition. Bottom-middle: the same vertical ladder in warm dull pale metal, restrained worn highlights. Bottom-right: one guardrail segment of the same dimensions and three-post structure as top-right, in warm muted ochre/taupe metal like the distant catwalk rail visible in lmoak reference; transparent open gaps. All six sprites must be crisp real raster material renderings, unbent and rectilinear, muted practical lighting from upper left with fine restrained grime. Preserve the observed functional materials and forms; unseen backside details and exact canonical measurements are project reconstruction, so do not add decorative fantasy greebles. Wide high resolution sprite atlas, generous alpha gutters.",
+      "transparentBackgroundRequested": true,
+      "originalPixelsPreserved": true,
+      "originalSha256EqualsSourceAsset": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "fullyTransparentPixels": 1322483,
+        "weakAlphaPixels1to15": 60087,
+        "opaque255Pixels": 0,
+        "componentBoundsAlpha16": [
+          [
+            29,
+            224,
+            482,
+            336
+          ],
+          [
+            541,
+            224,
+            995,
+            336
+          ],
+          [
+            1059,
+            194,
+            1501,
+            366
+          ],
+          [
+            190,
+            538,
+            323,
+            996
+          ],
+          [
+            702,
+            538,
+            835,
+            996
+          ],
+          [
+            1059,
+            706,
+            1502,
+            879
+          ]
+        ]
+      },
+      "exact": false,
+      "canonExact": false,
+      "productionReadyClaim": "integrated-raster-candidate-requires-native-visual-review",
+      "limitations": [
+        "Projected frontal reconstruction from the supplied views; hidden face geometry and canonical dimensions unmeasured.",
+        "Material tiles and side-elevation circulation pieces are adaptations; no 1:1 franchise certification.",
+        "Original alpha maximum is254, with weak edge/gutter residual pixels retained; no scripted retouch applied."
+      ]
+    }
+  ],
+  "runtimeModule": "src/hub-decor-surfaces-v194.js",
+  "validationModule": "scripts/verify-hub-decor-surfaces-v194.mjs",
+  "nativeContractsPreserved": {
+    "floor": "Spatial136 bounds or Section193 paintBounds; native rail624 untouched.",
+    "projection": "Frontal rooms keep dx0; maintenance uses native parallel19/12; hangar depth native screenY=physicalY-z.",
+    "platform": "Native frontFaces, railSpans and ladder opening intervals; front/back passes remain distinct.",
+    "ladder": "V139 railTop/railBottom, railWidth6 and each exact native rung y; original mounts and poses unchanged.",
+    "persistence": "No saved field or migration."
+  },
+  "retainedProceduralResponsibilities": [
+    "Native wall-bolted rear consoles and structural supports.",
+    "Destination signs, ladder-opening safety markers, interaction effects, and labels."
+  ],
+  "status": {
+    "producedOriginalPngs": 2,
+    "pixelEditingApplied": false,
+    "cropping": "Runtime sampling only; source PNG bytes unchanged.",
+    "automatedChecks": "5 dedicated Node tests passed on produced bytes and native geometry.",
+    "visualCheck": "Standalone headless native-dimension preview; full hub route belongs to integration QA.",
+    "franchiseFidelity1to1Certified": false
+  }
+}

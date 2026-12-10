@@ -1159,7 +1159,8 @@ export class HubGame {
       ctx.fillStyle = glow;
       ctx.fillRect(bounds.x - 24, bounds.y - 24, bounds.w + 48, bounds.h + 48);
     }
-    if (assetReady(image)) {
+    const decor = this.paintHubDecorFurnishingV194?.(ctx, room.propPlacementV139, { roomId: room.id });
+    if (!decor && assetReady(image)) {
       const height = bounds.h;
       const width = bounds.w;
       if (room.propSourceBounds) {
@@ -1170,7 +1171,8 @@ export class HubGame {
     if (room.propPlacementV139) {
       this.hubPropPlacementsRenderedV139 ||= new Map();
       this.hubPropPlacementsRenderedV139.set(room.id, {
-        ...structuredClone(room.propPlacementV139), painted: assetReady(image),
+        ...structuredClone(room.propPlacementV139), painted: Boolean(decor || assetReady(image)),
+        ...(decor ? { decorV194: decor } : {}),
         omittedReason: assetReady(image) ? null : 'native-prop-image-not-ready',
         image: { asset: room.prop, width: image?.naturalWidth || 0, height: image?.naturalHeight || 0 },
         source: { ...room.propPlacementV139.source }, target: { ...bounds }, frameTime: this.animationTime

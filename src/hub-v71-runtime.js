@@ -571,7 +571,8 @@ export class HubGame extends HubGameV62 {
       : finishing ? closingHubDoorProgressV142(closing.elapsed, closing.duration) : 0;
     const npcProgress = this.npcAnnexDoorDemandV159?.(annex.id) || 0;
     const progress = Math.max(nativeProgress, npcProgress);
-    const receipt = drawHubDoorFaceV142(ctx, image, { ...face, source: source || face.source }, { progress, active });
+    const receipt = this.paintHubDecorDoorV194?.(ctx, face, { progress, active })
+      || drawHubDoorFaceV142(ctx, image, { ...face, source: source || face.source }, { progress, active });
     if (receipt) this.hubDoorDrawsV142.set(`${annex.id}:${door.endpointId || 'primary'}:${local ? 'annex' : 'parent'}`,
       { ...receipt, annexId: annex.id, endpointId: door.endpointId || null, local, stage: opening ? 'opening' : finishing ? 'closing' : npcProgress > 0 ? 'npc-transit' : 'closed' });
     return receipt;

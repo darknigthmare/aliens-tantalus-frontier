@@ -913,3 +913,686 @@ recovery.push([TANTALUS_CUTAWAY_SUCCESSORS_20261210, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY TANTALUS_CUTAWAY_SUCCESSORS_20261210
+
+// BEGIN POST-PASSE-12 RECOVERY TANTALUS_DECOR_SUCCESSORS_20261210
+import { TANTALUS_DECOR_SUCCESSORS_20261210 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([TANTALUS_DECOR_SUCCESSORS_20261210, {
+  "package.json": {
+    "edfd644af92466df3a3b490be5e103d86dd6d37c814ef49fdd51c9a81b8e9ebf": [
+      [
+        0,
+        3673
+      ],
+      [
+        4253,
+        45617
+      ]
+    ]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "425060066f14084a6a90543fbeb3c87efd4a94c2bbc9a8078a76a99993e9ea7a": [
+      [
+        0,
+        8399
+      ],
+      [
+        8515,
+        118280
+      ],
+      [
+        118432,
+        143435
+      ],
+      [
+        143493,
+        144822
+      ]
+    ]
+  },
+  "src/app.js": {
+    "434efc96b72fb055956da5519e97fde7ec48c09197cfdcb427acae884518ed22": [
+      [
+        0,
+        4600
+      ],
+      [
+        4674,
+        33220
+      ],
+      "const StationHubGameV188 = withHubAsphodeleV188(withTantalusVolumeV193(withTantalusHullV193(HubGame)));\n",
+      [
+        33347,
+        433542
+      ]
+    ]
+  },
+  "src/hub-circulation-v137.js": {
+    "39997d5bcd4a93d9a2d23cabcf252fb6e448ca4f967f731e6073b35e0def07a1": [
+      [
+        0,
+        17187
+      ],
+      [
+        17257,
+        19109
+      ],
+      "        depthEnabled: this.depthPresentationV116 !== false, phase: 'back', labels: !deferred\n",
+      [
+        19270,
+        19873
+      ],
+      "      return drawHubCirculationV137(ctx, platform, {\n",
+      [
+        19932,
+        20025
+      ],
+      "        depthEnabled: this.depthPresentationV116 !== false, phase: 'back'\n",
+      [
+        20167,
+        20177
+      ],
+      [
+        20196,
+        20704
+      ],
+      "        drawHubCirculationV137(ctx, platform, {\n",
+      [
+        20765,
+        20843
+      ],
+      "          centeredLadders: !annex, depthEnabled: this.depthPresentationV116 !== false, phase: 'front'\n",
+      [
+        21015,
+        22065
+      ],
+      [
+        22199,
+        22385
+      ]
+    ]
+  },
+  "src/hub-clinical-bay-v139.js": {
+    "092024c0d13b4fe020674c955af94c050fe8eeaa1c0c4c4b80f4776b0fc4655e": [
+      [
+        0,
+        3324
+      ],
+      "export function drawHubClinicalBayV139(ctx,plan) {\n",
+      [
+        3407,
+        3605
+      ],
+      [
+        3717,
+        4893
+      ]
+    ]
+  },
+  "src/hub-game.js": {
+    "4cf55f2858806b2a8de376e8db5e49b18efbbe34bab8c924e98177c51b46519e": [
+      [
+        0,
+        54509
+      ],
+      "    if (assetReady(image)) {\n",
+      [
+        54652,
+        55194
+      ],
+      "        ...structuredClone(room.propPlacementV139), painted: assetReady(image),\n",
+      [
+        55340,
+        67083
+      ]
+    ]
+  },
+  "src/hub-prologue-rooms-v188.js": {
+    "a6d586328e7fdb38ac8b5fc592d2e42c66790543e86f2582795c7305a10bb047": [
+      [
+        0,
+        7777
+      ],
+      "const drawEchoCapsuleOverlay = (ctx, capsule, wakePhase, time, reducedMotion, language) => {\n",
+      [
+        7903,
+        8123
+      ],
+      [
+        8148,
+        9025
+      ],
+      "  ctx.restore(); ctx.save();\n  if (!reducedMotion) { // the last of the cold, drifting off the bed\n",
+      [
+        9149,
+        9369
+      ],
+      "  ctx.fillStyle = '#0a1316'; ctx.fillRect(x + 34, y + h - 26, 118, 12);\n  ctx.fillStyle = '#e9d07a'; ctx.font = '700 9px monospace'; ctx.textAlign = 'left'; ctx.fillText(capsuleLabelV188(capsule, language), x + 38, y + h - 17);\n",
+      [
+        9772,
+        18425
+      ],
+      "        if (echo) drawEchoCapsuleOverlay(ctx, echo, this.onboardingV84?.phase === 'wake', time, this.reducedMotion, language);\n",
+      [
+        18651,
+        19427
+      ],
+      "        for (const capsule of cryoCapsulesV188()) if (capsule.row === 'front') drawCapsule(ctx, capsule, time, this.reducedMotion, language);\n",
+      [
+        19736,
+        20055
+      ]
+    ]
+  },
+  "src/hub-prop-placements-v136.js": {
+    "4792b2a51343a739d17e4adc080f8d6daa17b2be0dda444bf756b007f4d833ab": [
+      [
+        0,
+        424
+      ],
+      [
+        527,
+        7430
+      ],
+      "  const cell=artCell===undefined?(getHubConsoleStationCellV142(id)||(cellId&&getHubFurnitureCellV139(cellId))):artCell;\n",
+      [
+        7601,
+        9651
+      ],
+      "  const renderBounds={x:worldCenter-source.w*scale/2,y:planes.rearServiceY-footSourceY*scale,w:source.w*scale,h:source.h*scale};\n",
+      [
+        9849,
+        9937
+      ],
+      "  const inspectionX=usefulBounds?usefulBounds.x+usefulBounds.w/2:worldCenter;\n  const usefulSurface=usefulBounds?{id:`${id}-useful-surface`,kind:id==='medical'?'mattress':\n",
+      [
+        10163,
+        10282
+      ],
+      "    supportY:usefulBounds.y,side:id==='medical'?'visible-long-side':'visible-front',\n",
+      [
+        10384,
+        10593
+      ],
+      "  const interiorBounds=projectHubNativePartV139(capacitySource,sourceExtent,renderBounds);\n",
+      [
+        10985,
+        11438
+      ],
+      "  const interactionBounds={x:renderBounds.x-48,y:renderBounds.y-32,w:renderBounds.w+96,\n",
+      [
+        11819,
+        11904
+      ],
+      "    operator:{x:usefulBounds?usefulBounds.x+usefulBounds.w/2:inspectionX,y:walkY},\n",
+      [
+        12024,
+        15407
+      ]
+    ]
+  },
+  "src/hub-room-batch-details-v168.js": {
+    "e5093cef235c0e7531bb20d9f067b99e38e4a32f60f07e6de21761f5022e0a9b": [
+      [
+        0,
+        6483
+      ],
+      "function mounts(c,b) {\n",
+      [
+        6516,
+        6632
+      ],
+      "    c.fillStyle='#182d30';c.fillRect(x,b.y-2,3,b.h+4);\n",
+      [
+        6734,
+        6823
+      ],
+      "function drawInstallation(c,item,images) {\n",
+      [
+        7145,
+        7195
+      ],
+      [
+        8303,
+        8758
+      ],
+      "  mounts(c,b);\n",
+      [
+        8778,
+        11455
+      ],
+      "        else{c.strokeStyle=k==='coolant-loop'?'#809b98':'#a59a78';c.lineWidth=2;c.beginPath();c.arc(xx,y+h*.52,7,0,Math.PI*2);c.stroke();line(c,[[xx-7,y+h*.52],[xx+7,y+h*.52]],c.strokeStyle,2);}}\n",
+      [
+        11701,
+        14345
+      ],
+      "export function drawHubRoomBatchDetailsV168(ctx, plan, {images=new Map()}={}) {\n",
+      [
+        14447,
+        14653
+      ],
+      "    projectionDxPerY:plan.projectionDxPerY,collidable:false,interactive:false};\n",
+      [
+        14748,
+        14879
+      ],
+      "    if(drawInstallation(ctx,item,images))report.painted.push({id:item.id,kind:item.kind,role:item.purpose,\n",
+      [
+        15022,
+        15252
+      ]
+    ]
+  },
+  "src/hub-room-dressing-v134.js": {
+    "c1b5d8364ccf714ea64a540276197744537829d2524c0407c83b51adf822e8fd": [
+      [
+        0,
+        22070
+      ],
+      "function drawBody(ctx, w, h, color = '#34494b', depth = 7) {\n",
+      [
+        22174,
+        22773
+      ],
+      [
+        22856,
+        23318
+      ],
+      "function drawers(ctx, w, h, count = 3, color, depth = 7) {\n  drawBody(ctx, w, h, undefined, depth);\n",
+      [
+        23478,
+        23801
+      ],
+      [
+        23896,
+        24419
+      ],
+      "function drawEquipment(ctx, entry, accent) {\n",
+      [
+        24487,
+        24581
+      ],
+      "    const selectedDepth=entry.projectionDxPerY===0?0:depth;drawBody(target,width,height,color,selectedDepth);\n",
+      [
+        24711,
+        25177
+      ],
+      [
+        25261,
+        26384
+      ],
+      "    drawers(ctx, w, h, kind === 'case' ? 1 : 3, accent, entry.projectionDxPerY === 0 ? 0 : 7);\n",
+      [
+        26501,
+        27492
+      ],
+      [
+        27587,
+        34083
+      ],
+      "export function drawHubRoomDressingV134(ctx, room, { images = new Map(), resolveDrawable = resolveSpriteDrawableV134, doors, ladders, composition: authoredComposition = null } = {}) {\n",
+      [
+        34318,
+        34680
+      ],
+      [
+        34841,
+        35813
+      ],
+      "    drawEquipment(ctx, entry, composition.accent);ctx.restore();\n",
+      [
+        35901,
+        36358
+      ],
+      "    collidable: entry.collidable, interactive: entry.interactive })) };\n",
+      [
+        36490,
+        38507
+      ]
+    ]
+  },
+  "src/hub-room-enrichment-v177.js": {
+    "a35d0d0c6b41179ee191090a47791000c8e241be43717c1502a4239ed6a6632e": [
+      [
+        0,
+        11027
+      ],
+      "function drawFitting(c, item) {\n",
+      [
+        11091,
+        11147
+      ],
+      [
+        11441,
+        11485
+      ],
+      "    face(c, x, y, w, h); face(c, x + 5, y + 5, w * .53, h - 11, '#213b40');\n",
+      [
+        11561,
+        11921
+      ],
+      "    face(c, x + w * .15, y, w * .7, h, '#283e42');\n",
+      [
+        11972,
+        12215
+      ],
+      "    face(c, x, y, w, h, '#344d52'); face(c, x + 5, y + 5, w - 10, h - 10, '#425c5b');\n",
+      [
+        12306,
+        12535
+      ],
+      "    face(c, x + w * .17, y, w * .66, h, '#885b4a'); face(c, x + w * .26, y + 5, w * .48, h - 11, '#c0b69a');\n",
+      [
+        12644,
+        12854
+      ],
+      "    face(c, x, y, w, h, '#566966');\n",
+      [
+        12890,
+        13149
+      ],
+      "    face(c, x, y + h * .23, w, h * .77, '#324b50');\n",
+      [
+        13201,
+        13573
+      ],
+      "    face(c, x, y + 3, w, h - 6, '#304a50');\n",
+      [
+        13617,
+        13930
+      ],
+      "    face(c, x, y + 3, w, h - 6, '#344d4e'); face(c, x + 5, y + 7, w - 10, h - 14, '#c0b78e');\n",
+      [
+        14024,
+        14278
+      ],
+      "    face(c, x + w * .35, y + h * .18, w * .54, h * .54, '#4f6665');\n",
+      [
+        14346,
+        14568
+      ],
+      "    face(c, x + w * .1, y, w * .8, h, '#78765c'); face(c, x + w * .19, y + 6, w * .62, h - 12, '#a9ad91');\n",
+      [
+        14675,
+        15043
+      ],
+      "    face(c, x + 5, y + 2, w - 10, h - 4, '#344c51');\n",
+      [
+        15096,
+        15408
+      ],
+      "    face(c, x, y, w, h, '#3c5555'); face(c, x + 5, y + 5, w - 10, h - 10, '#b2b69b');\n",
+      [
+        15494,
+        15739
+      ],
+      "    face(c, x + 4, y, w - 8, h, '#546862');\n",
+      [
+        15783,
+        16004
+      ],
+      "    face(c, x, y, w, h); face(c, x + 5, y + 5, w - 10, h - 10, '#17343a');\n",
+      [
+        16079,
+        16335
+      ],
+      "    face(c, x + w * .17, y, w * .66, h, '#a5afa0'); face(c, x + w * .26, y + 5, w * .48, h * .36, '#3b5656');\n",
+      [
+        16445,
+        16655
+      ],
+      "    face(c, x, y, w, h, '#3c5656');\n",
+      [
+        16691,
+        16929
+      ],
+      [
+        16948,
+        16951
+      ],
+      "export function drawHubRoomEnrichmentV177(ctx, plan) {\n",
+      [
+        17020,
+        17496
+      ],
+      "    drawFitting(ctx, item); ctx.restore();\n",
+      [
+        17565,
+        17662
+      ],
+      "      source: 'original-canvas-fixtures', bounds: { ...item.bounds }, support: item.support,\n",
+      [
+        17937,
+        18046
+      ]
+    ]
+  },
+  "src/hub-room-identity-v137.js": {
+    "0de45fb63495ca5186736a2173a418608389e14e0efc850b1a9eec31f6f85806": [
+      [
+        0,
+        22119
+      ],
+      "  const b=model.bounds;ctx.save();frame(ctx,b,model.color);ctx.save();ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h);ctx.clip();\n  if(model.type==='exterior')exterior(ctx,b,model.distantDrift,model.color);else equipment(ctx,b,model.type,model.color);\n  ctx.restore();drawServiceRoutes(ctx,model);ctx.restore();return model;\n",
+      [
+        23460,
+        24074
+      ],
+      "      const result=drawHubRoomIdentityV137(ctx,room,camera,{enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,...options});\n",
+      [
+        24291,
+        25290
+      ]
+    ]
+  },
+  "src/hub-room-life-v136.js": {
+    "69b633122cc853cc8f38edb687101c667e03dea5768b2d4ea78c7d56e26b0fe3": [
+      [
+        0,
+        16638
+      ],
+      "  const serviceDetails=drawHubRoomServiceDetailsV165(ctx,composition.serviceDetailsV165,{time,reducedMotion});\n  const batchDetails=drawHubRoomBatchDetailsV168(ctx,composition.batchDetailsV168,{images});\n  const enrichment=drawHubRoomEnrichmentV177(ctx,composition.enrichmentV177);\n  const clinicalBay=drawHubClinicalBayV139(ctx,composition.clinicalBayV139);\n",
+      [
+        17189,
+        17237
+      ],
+      "  const rendered=drawHubRoomDressingV134(ctx,room,{images,composition});\n",
+      [
+        17396,
+        23020
+      ],
+      "      const options={images:this.ensureHubLifeAssetsV136(),time:this.animationTime,reducedMotion:this.reducedMotion,\n",
+      [
+        23320,
+        26192
+      ]
+    ]
+  },
+  "src/hub-room-parallax-v134.js": {
+    "0b28d10ce68b581b25d2332570155caff802c6249c30c59297b97dcc79d378d3": [
+      [
+        0,
+        10982
+      ],
+      "  const shell=options.wallAtlasImage||room.id==='personal-refuge'\n    ? drawHubCompartmentShellV138(ctx,room,options.wallAtlasImage,cameraX,{...options,clip:b,layers:model.layers,originalWallImage:image}) : null;\n",
+      [
+        11280,
+        14892
+      ],
+      "        {enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138(),\n",
+      [
+        15129,
+        16242
+      ],
+      "          {enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,clip,atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138(),\n",
+      [
+        16486,
+        19905
+      ]
+    ]
+  },
+  "src/hub-room-service-details-v165.js": {
+    "b6eb5e20ca9c221399135afa5b5fc48d471df74daf9625c194fefe16099037b2": [
+      [
+        0,
+        7674
+      ],
+      "function plate(ctx, b) {\n  ctx.fillStyle = '#17292b'; ctx.fillRect(b.x, b.y, b.w, b.h);\n",
+      [
+        7804,
+        8214
+      ],
+      "function cabinet(ctx, x, y, w, h, tone = '#4b625d') {\n  ctx.fillStyle = '#0b1b1e'; ctx.fillRect(x, y, w, h);\n  ctx.fillStyle = tone; ctx.fillRect(x + 1, y + 1, w - 2, h - 2);\n",
+      [
+        8454,
+        8710
+      ],
+      "function grille(ctx, x, y, w, h) {\n  cabinet(ctx, x, y, w, h, '#405953');\n",
+      [
+        8803,
+        8916
+      ],
+      "function pipe(ctx, x, y, h, tone) {\n  ctx.fillStyle = '#13292c'; ctx.fillRect(x, y, 7, h);\n  ctx.fillStyle = tone; ctx.fillRect(x + 1, y, 5, h);\n  ctx.fillStyle = '#8b9c8d'; ctx.fillRect(x + 2, y, 1, h);\n  for (const yy of [y + 2, y + h - 6]) { ctx.fillStyle = '#2c4846'; ctx.fillRect(x - 2, yy, 11, 4); }\n",
+      [
+        9351,
+        9353
+      ],
+      "function valve(ctx, x, y, color) {\n",
+      [
+        9470,
+        9738
+      ],
+      "export function drawHubRoomServiceDetailsV165(ctx, plan, { time = 0, reducedMotion = false } = {}) {\n",
+      [
+        9864,
+        9969
+      ],
+      [
+        9995,
+        10291
+      ],
+      "    plate(ctx, item.mountBounds);\n    ctx.fillStyle = '#2b4543';ctx.fillRect(x, y, w, h);\n",
+      [
+        10703,
+        10762
+      ],
+      "      pipe(ctx, x + 9, y + 3, h - 12, '#627e78');pipe(ctx, x + 29, y + 3, h - 12, '#596d63');\n      valve(ctx, x + 12, y + h * .45, '#92b4a7');valve(ctx, x + 32, y + h * .64, '#b0a17a');\n      cabinet(ctx, x + 48, y + 4, w - 53, h - 13, item.kind === 'hygiene' ? '#7b8980' : '#4c6761');\n",
+      [
+        11079,
+        11237
+      ],
+      "      cabinet(ctx, x + 4, y + 3, 37, h - 12);\n",
+      [
+        11300,
+        11673
+      ],
+      "      grille(ctx, x + 48, y + 3, w - 53, h - 12);\n",
+      [
+        11729,
+        11771
+      ],
+      "      grille(ctx, x + 4, y + 3, w * .52, h - 12);\n      cabinet(ctx, x + w * .62, y + 5, w * .3, h - 16, '#5a6e60');\n",
+      [
+        11900,
+        12036
+      ],
+      "      cabinet(ctx, x + 4, y + 3, w * .5, h - 12, item.kind === 'electrical' ? '#5b6a54' : '#48635f');\n      cabinet(ctx, x + w * .6, y + 3, w * .33, h - 12);\n",
+      [
+        12217,
+        12760
+      ],
+      "  return { ...plan, motion, paintedIds: plan.items.map(item => item.id) };\n",
+      [
+        12848,
+        12850
+      ]
+    ]
+  },
+  "src/hub-spatial-design-v136.js": {
+    "8e101dc6e04211d3b7dfd3ddb3dfc05df99ee1801ba819d2a202412b1c379528": [
+      [
+        0,
+        16857
+      ],
+      "      for (const room of rooms) this.hubSpatialFloorsV136.set(room.id, drawHubSpatialFloorV136(ctx, room, { enabled: this.depthPresentationV116 }));\n",
+      [
+        17110,
+        20718
+      ]
+    ]
+  },
+  "src/hub-v62-runtime.js": {
+    "6af03c23ec837458b45ce4e1c9d62e7d8b436ac5e54d2037528616730cd21cd9": [
+      [
+        0,
+        32219
+      ],
+      "    drawHubVentSceneV142(ctx, this.ventInteriorImageV62, scene, width, height);\n",
+      [
+        32360,
+        35636
+      ]
+    ]
+  },
+  "src/hub-v71-runtime.js": {
+    "bddf73a89222aa36e8863deac625d3cf5a3d6b058778afbd838291a52cceca24": [
+      [
+        0,
+        27427
+      ],
+      "    const receipt = drawHubDoorFaceV142(ctx, image, { ...face, source: source || face.source }, { progress, active });\n",
+      [
+        27617,
+        74363
+      ]
+    ]
+  },
+  "src/hub-vent-scene-v142.js": {
+    "46337c64df36a8fa22212caa2aaafb58ea939323542e97494859577a4ca69135": [
+      [
+        0,
+        8106
+      ],
+      "export function drawHubVentSceneV142(ctx, image, scene, width, height) {\n",
+      [
+        8212,
+        9137
+      ],
+      "    const r = corridorRect(edge, 65); pattern(ctx, image, HUB_VENT_TEXTURE_CROPS_V142.wall, r, .82);\n",
+      [
+        9314,
+        10872
+      ],
+      "    pattern(ctx, image, node.signature % 2 ? HUB_VENT_TEXTURE_CROPS_V142.wall : HUB_VENT_TEXTURE_CROPS_V142.service, { x: x - half, y: y - half, w: half * 2, h: half * 2 }, .73);\n",
+      [
+        11158,
+        14108
+      ]
+    ]
+  },
+  "src/tantalus-door-mount-renderer-v193.js": {
+    "73b55f59e2f4cb1b824e4afa3132233ca5965103317cc2a1f678d6fc410fa99f": [
+      [
+        0,
+        551
+      ],
+      "  const scale = Math.min(1, b.h / source.h), tileWidth = source.w * scale, tileHeight = source.h * scale;\n",
+      [
+        696,
+        4472
+      ]
+    ]
+  },
+  "sw.js": {
+    "5300df43134f746e30ff8cb756c45fcdf409290535f43f5d83e96374fb6e6fb1": [
+      [
+        0,
+        33153
+      ],
+      [
+        34148,
+        73967
+      ]
+    ]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY TANTALUS_DECOR_SUCCESSORS_20261210
