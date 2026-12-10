@@ -49,6 +49,7 @@ import {
   ALIENS1986_RASTER_SOURCE_SHA256_V128, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V128, ALIENS1986_RASTER_SOURCE_ONLY_FILES_V128, reviewedAliens1986RasterDigestV128,
   ALIENS1986_RASTER_SOURCE_SHA256_V129, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V129, ALIENS1986_RASTER_SOURCE_ONLY_FILES_V129, reviewedAliens1986RasterDigestV129,
   ALIENS1986_RASTER_SOURCE_SHA256_V130, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130, reviewedAliens1986RasterDigestV130,
+  ALIENS1986_RASTER_SOURCE_SUCCESSORS_V131, reviewedAliens1986RasterDigestV131,
   compileAliens1986RecoveryManifest, publicAliens1986DlcPathAdmission,
   reviewedAliens1986Recovery, verifyAliens1986DlcAdmissions, verifyAliens1986Runtime,
   verifyAliens1986RasterSourcesV116, reviewedAliens1986RasterDigestV117, reviewedAliens1986RasterDigestV118, reviewedAliens1986RasterDigestV119, reviewedAliens1986RasterDigestV120, reviewedAliens1986RasterDigestV121, reviewedAliens1986RasterDigestV122, reviewedAliens1986RasterDigestV123,
@@ -1027,7 +1028,13 @@ test('V123 through V130 continue only the derivative through their exact publish
   assert.equal(v129Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V129[path].currentSha256);
   assert.deepEqual(Object.keys(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130),[path]);
   assert.equal(v129Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130[path].previousSha256);
-  assert.equal(reviewedAliens1986RasterDigestV130(path,v129Endpoint),hash(await readFile(join(root,path))));
+  const v130Endpoint=reviewedAliens1986RasterDigestV130(path,v129Endpoint);
+  assert.equal(v130Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130[path].currentSha256);
+  assert.deepEqual(Object.keys(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V131),[path]);
+  assert.equal(v130Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V131[path].previousSha256);
+  assert.equal(reviewedAliens1986RasterDigestV131(path,v130Endpoint),hash(await readFile(join(root,path))));
+  for(const ancestor of [ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123[path].currentSha256,v124Endpoint,v125Endpoint,v126Endpoint,v127Endpoint,v128Endpoint,v129Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V131[path].currentSha256])
+    assert.throws(()=>reviewedAliens1986RasterDigestV131(path,ancestor),/Broken Aliens 1986 V131 presentation predecessor/);
   for(const ancestor of [ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123[path].currentSha256,v124Endpoint,v125Endpoint,v126Endpoint,v127Endpoint,v128Endpoint])
     assert.throws(()=>reviewedAliens1986RasterDigestV130(path,ancestor),/Broken Aliens 1986 V130 presentation predecessor/);
   for(const ancestor of [ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123[path].currentSha256,v124Endpoint,v125Endpoint,v126Endpoint,v127Endpoint])

@@ -11,3 +11,41 @@ test('complete body/prop composition paints once in either native ordering and f
 test('duplicate prop IDs, anchor changes, foreign rooms and unsupported furniture cannot opt in',()=>{for(const roomId of rooms){const s=createSession({mode:'inspection',roomId}),w=currentWorld(s),body=w.scene.solids.find(b=>select(b,w));assert.ok(body);const p=select(body,w).prop;w.scene.props.push({...p});assert.equal(select(body,w),null);w.scene.props.pop();const type=p.type;p.type='ammo-case';assert.equal(select(body,w),null);p.type=type;assert.equal(select(body,{scene:{...w.scene,id:'v114-sulaco-mess'}}),null);}});
 
 test('closed source-only admission verifies the exact reviewed manifest and never admits source records to builds',async()=>{const {publicAliensFurniturePathAdmissionV131:admit,verifyAliensFurnitureV131:verify,ALIENS_FURNITURE_SOURCE_ONLY_V131:paths}=await import('./public-aliens-furniture-v131.mjs');assert.equal((await verify(new URL('..',import.meta.url).pathname)).presentationPlacements,4);for(const path of paths){assert.equal(admit(path),true);assert.equal(admit(path,{built:true}),false);assert.equal(admit(path,{directory:true}),false);}for(const path of ['modules/aliens-1986/v131','docs/development/aliens-1986-raster-v131']){assert.equal(admit(path,{directory:true}),true);assert.equal(admit(path,{directory:true,built:true}),false);assert.equal(admit(path),false);}assert.equal(admit('modules/aliens-1986/v131/candidate.mjs'),null);});
+
+
+// The local presentation-source chain has its own closed predecessor. It does
+// not inherit the unrelated shared AVP/source-metadata continuation.
+import * as sourceAdmissionsV131 from './public-aliens1986-dlc-admissions.mjs';
+import {mkdtemp,mkdir,copyFile,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,dirname} from 'node:path';
+const builderPathV131='scripts/derive-aliens1986-raster-v116.mjs';
+const checkoutV131=new URL('..',import.meta.url).pathname;
+test('local V131 advances exactly the reviewed V130 builder endpoint and keeps older links immutable',async()=>{
+ const {ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130:v130,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V131:v131,reviewedAliens1986RasterDigestV131:advance}=sourceAdmissionsV131;
+ assert.deepEqual(Object.keys(v131),[builderPathV131]);assert.ok(Object.isFrozen(v131)&&Object.isFrozen(v131[builderPathV131]));
+ assert.equal(v130[builderPathV131].previousSha256,'176a1aa57ffd7c42eb785afa9ba5f71439704fa2242a806b0c589bdf0bf7cd4d');
+ assert.equal(v130[builderPathV131].currentSha256,'8db56d08dbb861be42de750499998df4908773aea2c6bc5027e31060bdfce1b1');
+ assert.equal(v131[builderPathV131].previousSha256,v130[builderPathV131].currentSha256);
+ assert.equal(v131[builderPathV131].currentSha256,'59a292fe83c8d3f5ae027a38227977847c6ecb0a452cd4a37db2023ddb678f33');
+ const actual=createHash('sha256').update(await readFile(join(checkoutV131,builderPathV131))).digest('hex');
+ assert.equal(advance(builderPathV131,v130[builderPathV131].currentSha256),actual);
+ for(const endpoint of [v130[builderPathV131].previousSha256,v131[builderPathV131].currentSha256,'0'.repeat(64),undefined])assert.throws(()=>advance(builderPathV131,endpoint),/Broken Aliens 1986 V131 presentation predecessor/);
+ for(const path of ['constructor','__proto__','toString',builderPathV131+'/extra','scripts/derive-aliens1986-raster-v117.mjs','modules/aliens-1986/v131/raster-furniture-v131.mjs'])assert.equal(advance(path,'unchanged-foreign-endpoint'),'unchanged-foreign-endpoint');
+});
+test('actual local source verifier accepts all30 pinned sources and rejects altered builder or historical source bytes',async()=>{
+ const verify=sourceAdmissionsV131.verifyAliens1986RasterSourcesV116;
+ assert.deepEqual(await verify(checkoutV131),{presentationSources:30});
+ const paths=new Set();for(let version=116;version<=130;version++)for(const path of Object.keys(sourceAdmissionsV131['ALIENS1986_RASTER_SOURCE_SHA256_V'+version]||{}))paths.add(path);
+ assert.equal(paths.size,30);const fixture=await mkdtemp(join(tmpdir(),'aliens-local-v131-'));
+ try{
+  for(const path of paths){await mkdir(dirname(join(fixture,path)),{recursive:true});await copyFile(join(checkoutV131,path),join(fixture,path));}
+  assert.deepEqual(await verify(fixture),{presentationSources:30});
+  for(const path of [builderPathV131,'modules/aliens-1986/v116/sprite-loader-v116.mjs']){
+   const bytes=await readFile(join(fixture,path));await writeFile(join(fixture,path),Buffer.concat([bytes,Buffer.from('\n// unreviewed byte change\n')]));
+   await assert.rejects(verify(fixture),error=>error.code==='ERR_ASSERTION'&&error.message.startsWith('Changed Aliens 1986 presentation source: '+path));
+   await writeFile(join(fixture,path),bytes);
+  }
+  assert.deepEqual(await verify(fixture),{presentationSources:30});
+ }finally{await rm(fixture,{recursive:true,force:true});}
+});

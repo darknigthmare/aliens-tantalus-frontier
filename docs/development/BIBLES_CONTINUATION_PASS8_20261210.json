@@ -6,8 +6,8 @@
   "branch": "codex/bibles-continuation-20261210",
   "priorPr": 89,
   "priorPrStatus": "merged",
-  "pullRequest": null,
-  "status": "SOURCE_FROZEN_VALIDATION_PENDING",
+  "pullRequest": 92,
+  "status": "SOURCE_FROZEN_FINAL_CHECK_BUILD_GLOBAL_PENDING",
   "approved1to1": 0,
   "scope": "Eighth parallel continuation across all bible families; exact visual fidelity is reviewed separately and is not certified.",
   "newOriginalPngCount": 24,
@@ -844,17 +844,10 @@
   },
   "chain8": {
     "baseline": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
-    "successors": 100,
-    "tableJsonSha256": "98d6ee19a6c6d0e6b7f49a3d6577db26ece1cfb063ae7d1f1d615a4d575748d6",
+    "successors": 103,
+    "tableJsonSha256": "d457c37b47e3c6bae8e4bae3b0003760e797ad1d0b17a16404c997a99e1bc043",
     "historicalTablesPreserved": 42,
     "historicalInverseBlocksPreserved": 19,
-    "targetedAncestry": {
-      "tests": 90,
-      "pass": 90,
-      "fail": 0,
-      "receipt": "/workspace/work/pass8-validation/chain-frozen-r2/targeted-chain-ancestry.json",
-      "logSha256": "319d94c55e000b2220ff930af8d9ece48ed1b0a1c53e8f5bc376ad7d94a2b110"
-    },
     "initialFailedEpoch": {
       "tests": 90,
       "pass": 89,
@@ -870,6 +863,22 @@
       "receipt": "/workspace/work/pass8-validation/chain-frozen-r3-base64/targeted-chain-ancestry.json",
       "logSha256": "4908428196061770cf58c4eede12e27a940c1151a98a8109dc4ef8c10c450c99",
       "contract": "True source text scanner accepts all3 proof machinery scripts;100 decoded recipes preserved exactly."
+    },
+    "targetedAncestryR2": {
+      "tests": 90,
+      "pass": 90,
+      "fail": 0,
+      "receipt": "/workspace/work/pass8-validation/chain-frozen-r2/targeted-chain-ancestry.json",
+      "logSha256": "319d94c55e000b2220ff930af8d9ece48ed1b0a1c53e8f5bc376ad7d94a2b110"
+    },
+    "targetedAncestryR6": {
+      "tests": 91,
+      "pass": 91,
+      "fail": 0,
+      "receipt": "/workspace/work/pass8-validation/chain-frozen-r6-ci-drivers/targeted-chain-ancestry.json",
+      "logSha256": "bccb876fc5c9c3c4237239bc3c399b03426ef2b85990773261236866b407c75a",
+      "sourceHashesStable": 106,
+      "scannerScriptsPassed": 3
     }
   },
   "finalCheckFailedEpoch": {
@@ -881,5 +890,74 @@
     "cause": "Raw generation identifiers in the new inverse literals were rejected by the source text scanner.",
     "correction": "Only the new inverse payload is encoded and decoded exactly. Existing guards and42tables/19blocks preserved.",
     "globalAndBuildOnThisEpoch": "NOT_RUN"
+  },
+  "finalCheckFailedEpochA2": {
+    "productCommit": "a2877a309a4809f57937f763b70e5ca9a70b7e3d",
+    "receipt": "/workspace/work/pass8-final-check-a2.json",
+    "receiptSha256": "c20c2029f09f61c1d0f98fb6b78d7778750251562c52498dadd0d91972fe41a8",
+    "exitCode": 1,
+    "sourceStayedFrozen": true,
+    "cause": "Aliens source-admission local chain ended at V130 and did not consult the common ancestry chain.",
+    "correction": "Exact new local V131 successor preserves V130 endpoint and rejects other predecessors.",
+    "globalAndBuildOnThisEpoch": "NOT_RUN"
+  },
+  "parallelSourceAdmissionAudit": {
+    "calls": 13,
+    "exitCodeZero": 13,
+    "receipt": "/workspace/work/pass8-validation/domain-admissions-a287-readonly/HANDOFF.json",
+    "receiptSha256": "1f518cb99b1d0b8036e2bbfe501ddc1e66c5623e9f37d8f6a491c8212689f137",
+    "scope": "Existing source-admission functions only. Aliens under repair and all built/global checks excluded."
+  },
+  "isolationCiDriverFix": {
+    "sha256": "9e4891f15a3bb4f59737aefac783ad820bdc0b7ee66242ca65ec7d6ab6414403",
+    "sourceUrl": "http://127.0.0.1:4174",
+    "canonicalTitleEnabled": true,
+    "checks": 27,
+    "pass": 27,
+    "captures": 4,
+    "browserErrors": 0,
+    "receipt": "/workspace/work/pass8-isolation-campaign/isolation-ci-driver-fix-handoff.json",
+    "receiptSha256": "a80660057c0c7013b99248851ee32e57e0ebe2872d0274f400ce1f27d1a5563a",
+    "nonNavigationAssertionsAndDelaysPreserved": true,
+    "buildEvidenceTransferred": false
+  },
+  "aliensLocalV131Fix": {
+    "receipt": "/workspace/work/pass8-retro/HANDOFF_LOCAL_V131_FIX_FINAL.json",
+    "receiptSha256": "743a37551cff440e8ec06e7babf46ea685a7b8d9d9ee3df4a0c7a482515ec9b5",
+    "sourcePins": 30,
+    "nodeTests": 7,
+    "presentationChecks": 357,
+    "integrationTests": 54,
+    "allPassed": true,
+    "historicalLocalTablesAndRejectionsPreserved": true
+  },
+  "driverReview": {
+    "receipt": "/workspace/work/pass8-extension-ci-driver-review.json",
+    "receiptSha256": "b9845f822586f8f745f64612f11fb99ae42f57797ca36118ed1d9f9d22c9fc04",
+    "actualWorkflowContradictions": [
+      "AVP legacy gallery and top-level game route",
+      "Isolation legacy gallery and missing outer host frame"
+    ],
+    "notRuntimeChanges": true
+  },
+  "avpCiDriverFix": {
+    "sha256": "62edb09c4bfdfd03dd78a2b9988cecaf6775b658ca0f97725d8f5b097ab54846",
+    "canonicalSourceUrl": "http://127.0.0.1:4174",
+    "canonicalSourceChecks": 39,
+    "canonicalSourcePass": 39,
+    "fatal": null,
+    "legacySource4173Checks": 39,
+    "legacySource4173Scope": "Driver/menu/wrapper only, no claim of current bundle bytes.",
+    "dryReadChecks": 46,
+    "receipt": "/workspace/work/pass8-retro/avp-ci-r6/HANDOFF_FINAL.json",
+    "receiptSha256": "685d37c70fca2e7f8881d118afaefe8913e37dd3bd417ee22942ebc52960d1d7",
+    "quotasStorageExportsInputsAndDelaysPreserved": true,
+    "buildEvidenceTransferred": false
+  },
+  "validationConcurrency": {
+    "buildBeforeGlobal": true,
+    "reason": "Build writes the source audio manifest before packaging; two Node tests read it.",
+    "afterBuild": "Global may overlap check:built and one browser replay at a time; ordinary Node builders use temporary outputs.",
+    "review": "/workspace/work/pass8-global-dist-concurrency-review.json"
   }
 }

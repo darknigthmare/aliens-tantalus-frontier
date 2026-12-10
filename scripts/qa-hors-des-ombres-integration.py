@@ -159,6 +159,7 @@ def main():
 
     def open_host_menu():
         surface().wait_for_function("() => [document.querySelector('#title-start'), document.querySelector('#title-dlc'), document.querySelector('#title-hors-des-ombres')].some(el => el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden')", timeout=60000)
+        page.locator("#intro-v188").wait_for(state="detached", timeout=60000)
         start = surface().locator("#title-start")
         if start.is_visible():
             start.click()

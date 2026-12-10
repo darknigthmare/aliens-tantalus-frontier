@@ -18,7 +18,7 @@ import os
 from pathlib import Path
 import subprocess
 import threading
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -26,6 +26,8 @@ from playwright.sync_api import sync_playwright
 DLC_KEY = "tantalus.dlc.alien-isolation.v1"
 DLC_KEYS = {DLC_KEY, DLC_KEY + ".backups.v1", DLC_KEY + ".preferences.v1"}
 DLC_ROUTE = "/dlc/alien-isolation/index.html"
+VOICE_ROUTE = "/dlc/expedition-voice/"
+GAME_ROUTE = "/dlc/alien-isolation/game.html"
 
 
 @contextmanager
@@ -149,11 +151,33 @@ def main():
         flush()
 
     def frame(page):
-        element = page.locator("iframe#isolation-game")
+        location = urlsplit(page.url)
+        origin = (location.scheme, location.netloc)
+
+        def exact_route(url, path):
+            target = urlsplit(url)
+            return (target.scheme, target.netloc) == origin and target.path == path and not target.query and not target.fragment
+
+        launcher = page
+        if location.path == VOICE_ROUTE:
+            if parse_qs(location.query, keep_blank_values=True) != {"x": ["alien-isolation"]} or location.fragment:
+                raise AssertionError("Unexpected expedition voice route")
+            outer = page.locator("iframe#expedition-voice-frame")
+            outer.wait_for(state="visible")
+            launcher = outer.element_handle().content_frame()
+            if launcher is None or launcher.parent_frame != page.main_frame:
+                raise AssertionError("Isolation voice iframe has no direct document")
+            launcher.wait_for_url(lambda url: exact_route(url, DLC_ROUTE))
+        elif not exact_route(page.url, DLC_ROUTE):
+            raise AssertionError("Unexpected Isolation launcher route")
+
+        element = launcher.locator("iframe#isolation-game")
         element.wait_for(state="visible")
         child = element.element_handle().content_frame()
-        if child is None:
-            raise AssertionError("Isolation iframe has no document")
+        expected_parent = page.main_frame if launcher is page else launcher
+        if child is None or child.parent_frame != expected_parent:
+            raise AssertionError("Isolation game iframe has no direct document")
+        child.wait_for_url(lambda url: exact_route(url, GAME_ROUTE))
         child.locator('body[data-ready="true"]').wait_for(state="attached")
         child.locator("#newGame").wait_for(state="visible")
         return child
@@ -323,19 +347,23 @@ def main():
                     page.locator("#title-start").click()
                 page.locator("#title-dlc").wait_for(state="visible", timeout=30000)
                 page.locator("#title-dlc").click()
-                launch_button = page.locator('[data-dlc-launch="alien-isolation"]')
+                page.locator("#title-dlc-menu").wait_for(state="visible")
+                launch_button = page.locator('#title-dlc-isolation[data-dlc-expedition="alien-isolation"]')
                 launch_button.wait_for(state="visible")
-                check("La galerie Extensions propose Isolation", page.locator('[data-dlc="alien-isolation"]').is_visible())
-                screenshot(page, "04-tantalus-extensions.png", "Entrée Isolation dans la galerie Extensions du vrai titre Tantalus")
+                check("Le sous-menu Extensions propose Isolation", launch_button.is_visible())
+                screenshot(page, "04-tantalus-extensions.png", "Entrée Isolation dans le sous-menu Extensions du vrai titre Tantalus")
                 with page.expect_navigation(wait_until="load"):
                     launch_button.click()
                 child = frame(page)
-                check("La galerie ouvre la bonne route Isolation", urlsplit(page.url).path == DLC_ROUTE)
+                route = urlsplit(page.url)
+                check("Extensions ouvre le wrapper voix et la bonne route Isolation", route.path == VOICE_ROUTE
+                      and parse_qs(route.query, keep_blank_values=True) == {"x": ["alien-isolation"]}
+                      and child.parent_frame.url == base + DLC_ROUTE and urlsplit(child.url).path == GAME_ROUTE)
                 child.locator("#continueGame").click()
                 pause(child)
                 returned = export_checkpoint(page, child, "05-after-title-roundtrip")
                 check("La reprise survit à l'aller-retour Tantalus", checkpoint_projection(state(child)) == checkpoint_projection(saved["state"]) and checkpoint_projection(returned["state"]) == checkpoint_projection(saved["state"]) and storage(page).get(DLC_KEY) == checkpoint)
-                check("Les profils natifs restent inchangés après la galerie", all(storage(page).get(key) == value for key, value in sentinels.items()))
+                check("Les profils natifs restent inchangés après Extensions", all(storage(page).get(key) == value for key, value in sentinels.items()))
                 check("Aucune exception JavaScript pendant la navigation du titre", not [entry for entry in errors if entry["phase"] == "parent-return"], [entry for entry in errors if entry["phase"] == "parent-return"])
             receipt["ok"] = all(test["ok"] for test in tests)
             receipt["finishedAt"] = datetime.now(timezone.utc).isoformat()
