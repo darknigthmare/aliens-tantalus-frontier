@@ -1,0 +1,758 @@
+{
+  "schema": 194,
+  "lot": "passive-room-identity-housings",
+  "state": "produced-integrated; final browser review tracked by common QA",
+  "exact": false,
+  "canonExact": false,
+  "problem": "Large flat blue-green primitive identity cabinets did not share the new ship materials. Some showed large empty screen-like rectangles behind the actual traversal.",
+  "implementation": {
+    "owner": "src/hub-room-identity-v137.js#drawHubRoomIdentityV137",
+    "callback": "identityHousingPainter(ctx, model, room), wired to paintHubDecorIdentityV194 by the active Tantalus runtime",
+    "helper": "src/hub-decor-identity-v194.js",
+    "reusedRastersOnly": true,
+    "newGeneratedImageCount": 0,
+    "planning": "Every complete physical object fits isotropically inside the existing native bounds; physical reservations and saved data stay unchanged. A fixture becomes smaller within its reserved bay rather than being stretched to fill it.",
+    "dimensions": "CRT housing maximum62px high, closed cabinet76px, service assembly88px. These are Tantalus authored presentation sizes, not measured canon dimensions.",
+    "fallback": "Missing or wrong-size images return null before any paint. Native frame and all original equipment draw in full. Exterior never calls this callback.",
+    "screens": "The entire complete CRT frame and controls retain their source aspect. Native planning/routing/diagnostic content is redrawn afterward into the measured screen; the 2D screen contents can scale to the glass while the physical object stays isotropic.",
+    "storage": "Closed compartment fronts do not gain any window, door or interaction. Their specific internal storage contents remain project descriptions, not an asserted canonical model.",
+    "controls": "Native live/feed drawing and other room render stages remain after this housing. Real route signs and closed service risers still draw afterward from unchanged geometry."
+  },
+  "references": [
+    {
+      "id": "liam-tart-cryowalls-01",
+      "artist": "Liam Tart",
+      "page": "https://pogop.artstation.com/projects/Ze1zN",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/000/613/363/large/liam-tart-alien-cryowalls-01.jpg?1428568631",
+      "observed": "Published textured Torrens wall includes a top CRT and a lower closed two-handle cabinet. Complete isolated source crops reuse the generated wall reconstruction, not the wireframe duplicate.",
+      "unverified": "Frontal reconstruction, exact frame hardware, mounting at these Tantalus positions and equipment use are adaptations."
+    },
+    {
+      "id": "tunde-glover-scrapbook-02",
+      "artist": "Tunde Glover",
+      "page": "https://tunde_glover.artstation.com/projects/n0qqPo",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/069/831/117/large/tunde-glover-ai-scrapbook-002-large.jpg?1701118159",
+      "observed": "Closed engineering service assembly with two access panels and conduit spine; used as an opaque service fitting, never as an entrance.",
+      "unverified": "Tantalus manifold/filter/electrical roles and mounting dimensions are project adaptations; the reference does not establish hidden machinery."
+    },
+    {
+      "id": "retained-project-service-prop-v139",
+      "source": "src/hub-prop-atlas-v136.js",
+      "observed": "Already admitted frontal tool-board and tableware rack are appropriate to repair and meal-service roles. Reused intact instead of replacing their content with unrelated monitors.",
+      "franchiseIdentity": "Unverified original project art; no1:1 certification."
+    },
+    {
+      "id": "retained-project-furniture-v139",
+      "source": "src/hub-furniture-atlas-v139.js",
+      "observed": "Already admitted complete wall-handwash unit preserves the hygiene role. Reused intact as two independently mounted units.",
+      "franchiseIdentity": "Unverified original project art; no1:1 certification."
+    }
+  ],
+  "assets": [
+    {
+      "id": "torrens-walls",
+      "path": "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "7b323e897b9889a93e5cc0be700725d8bdbfadf4f625556d78b4c4b09d66f07d",
+      "exact": false
+    },
+    {
+      "id": "sevastopol-services",
+      "path": "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ead8b90f16de85d39e60cbb6de1bbaa6605f77ed3ce8271f6b68ff41b6795af3",
+      "exact": false
+    },
+    {
+      "id": "retained-service-props",
+      "path": "/assets/openai/hub/props/v139/service-front-atlas.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "6153418ca83b7bc2dc24ad283874ed55d12217defde6bd71dc5a9bebd6b017fb",
+      "exact": false
+    },
+    {
+      "id": "retained-furniture-props",
+      "path": "/assets/openai/hub/props/v139/furniture-atlas.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "457f93fb84215263e4a2969c7a6de8697f723870cd2f306a4bbd34095779cfd4",
+      "exact": false
+    }
+  ],
+  "cells": {
+    "torrens-crt": {
+      "id": "torrens-crt",
+      "assetId": "torrens-walls",
+      "source": {
+        "x": 393,
+        "y": 58,
+        "w": 136,
+        "h": 88
+      },
+      "screen": {
+        "x": 21,
+        "y": 15,
+        "w": 88,
+        "h": 41
+      },
+      "maximumHeight": 62,
+      "reference": "liam-tart-cryowalls-01",
+      "sourceStatus": "production-reference-monitor-frontal-reconstruction"
+    },
+    "torrens-closed-cabinet": {
+      "id": "torrens-closed-cabinet",
+      "assetId": "torrens-walls",
+      "source": {
+        "x": 393,
+        "y": 609,
+        "w": 134,
+        "h": 109
+      },
+      "maximumHeight": 76,
+      "reference": "liam-tart-cryowalls-01",
+      "sourceStatus": "production-reference-closed-cabinet-frontal-reconstruction"
+    },
+    "sevastopol-service-bay": {
+      "id": "sevastopol-service-bay",
+      "assetId": "sevastopol-services",
+      "source": {
+        "x": 110,
+        "y": 243,
+        "w": 1031,
+        "h": 844
+      },
+      "maximumHeight": 88,
+      "reference": "tunde-glover-scrapbook-02",
+      "sourceStatus": "production-reference-closed-services-bay-frontal-reconstruction"
+    },
+    "retained-tool-board": {
+      "id": "retained-tool-board",
+      "assetId": "retained-service-props",
+      "source": {
+        "x": 551,
+        "y": 562,
+        "w": 435,
+        "h": 362
+      },
+      "maximumHeight": 76,
+      "reference": "retained-project-service-prop-v139",
+      "sourceStatus": "retained-appropriate-project-tool-board;franchise-identity-unverified"
+    },
+    "retained-galley-rack": {
+      "id": "retained-galley-rack",
+      "assetId": "retained-service-props",
+      "source": {
+        "x": 1001,
+        "y": 141,
+        "w": 488,
+        "h": 323
+      },
+      "maximumHeight": 68,
+      "reference": "retained-project-service-prop-v139",
+      "sourceStatus": "retained-appropriate-project-tableware;franchise-identity-unverified"
+    },
+    "retained-handwash": {
+      "id": "retained-handwash",
+      "assetId": "retained-furniture-props",
+      "source": {
+        "x": 529,
+        "y": 883,
+        "w": 194,
+        "h": 257
+      },
+      "maximumHeight": 66,
+      "reference": "retained-project-furniture-v139",
+      "sourceStatus": "retained-appropriate-project-wall-handwash;franchise-identity-unverified"
+    }
+  },
+  "consumers": [
+    {
+      "roomId": "bridge",
+      "nativeType": "exterior",
+      "nativeSystem": "navigation-watch",
+      "nativeBounds": {
+        "x": 334,
+        "y": 248,
+        "w": 294,
+        "h": 118
+      },
+      "status": "native-exterior-preserved",
+      "cellId": null,
+      "units": 0,
+      "reference": null,
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "briefing",
+      "nativeType": "planning-board",
+      "nativeSystem": "operation-planning",
+      "nativeBounds": {
+        "x": 1388,
+        "y": 234,
+        "w": 240,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-crt",
+      "units": 1,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Native equipment renderer redraws information in measured CRT glass after housing."
+    },
+    {
+      "roomId": "combat-information",
+      "nativeType": "communications",
+      "nativeSystem": "tactical-radio",
+      "nativeBounds": {
+        "x": 2914,
+        "y": 226,
+        "w": 254,
+        "h": 110
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-crt",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Native equipment renderer redraws information in measured CRT glass after housing."
+    },
+    {
+      "roomId": "cryo-bay",
+      "nativeType": "manifold",
+      "nativeSystem": "stasis-coolant",
+      "nativeBounds": {
+        "x": 3956,
+        "y": 244,
+        "w": 220,
+        "h": 96
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "sevastopol-service-bay",
+      "units": 1,
+      "reference": "tunde-glover-scrapbook-02",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "crew-quarters",
+      "nativeType": "personal-storage",
+      "nativeSystem": "berth-storage",
+      "nativeBounds": {
+        "x": 128,
+        "y": 238,
+        "w": 218,
+        "h": 102
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-closed-cabinet",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "mess",
+      "nativeType": "serving-hatch",
+      "nativeSystem": "meal-service",
+      "nativeBounds": {
+        "x": 1630,
+        "y": 236,
+        "w": 246,
+        "h": 102
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "retained-galley-rack",
+      "units": 1,
+      "reference": "retained-project-service-prop-v139",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "medical",
+      "nativeType": "sterile-storage",
+      "nativeSystem": "clinical-consumables",
+      "nativeBounds": {
+        "x": 2682,
+        "y": 226,
+        "w": 238,
+        "h": 108
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-closed-cabinet",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "science-lab",
+      "nativeType": "sample-storage",
+      "nativeSystem": "analysis-samples",
+      "nativeBounds": {
+        "x": 4196,
+        "y": 232,
+        "w": 232,
+        "h": 102
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-closed-cabinet",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "quarantine",
+      "nativeType": "sealed-observation",
+      "nativeSystem": "isolation-status",
+      "nativeBounds": {
+        "x": 338,
+        "y": 220,
+        "w": 266,
+        "h": 118
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-crt",
+      "units": 1,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Native equipment renderer redraws information in measured CRT glass after housing."
+    },
+    {
+      "roomId": "armory",
+      "nativeType": "secured-rack",
+      "nativeSystem": "secured-armorer-parts",
+      "nativeBounds": {
+        "x": 1396,
+        "y": 240,
+        "w": 224,
+        "h": 98
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-closed-cabinet",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "workshop",
+      "nativeType": "tool-board",
+      "nativeSystem": "repair-hand-tools",
+      "nativeBounds": {
+        "x": 2914,
+        "y": 232,
+        "w": 238,
+        "h": 106
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "retained-tool-board",
+      "units": 1,
+      "reference": "retained-project-service-prop-v139",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "vehicle-bay",
+      "nativeType": "manifold",
+      "nativeSystem": "hydraulic-service",
+      "nativeBounds": {
+        "x": 3952,
+        "y": 220,
+        "w": 248,
+        "h": 118
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "sevastopol-service-bay",
+      "units": 1,
+      "reference": "tunde-glover-scrapbook-02",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "dropship-hangar",
+      "nativeType": "exterior",
+      "nativeSystem": "flight-observation",
+      "nativeBounds": {
+        "x": 344,
+        "y": 216,
+        "w": 272,
+        "h": 122
+      },
+      "status": "native-exterior-preserved",
+      "cellId": null,
+      "units": 0,
+      "reference": null,
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "reactor",
+      "nativeType": "power-bus",
+      "nativeSystem": "electrical-distribution",
+      "nativeBounds": {
+        "x": 1392,
+        "y": 226,
+        "w": 232,
+        "h": 110
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "sevastopol-service-bay",
+      "units": 1,
+      "reference": "tunde-glover-scrapbook-02",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "life-support",
+      "nativeType": "air-filters",
+      "nativeSystem": "air-treatment",
+      "nativeBounds": {
+        "x": 2912,
+        "y": 228,
+        "w": 244,
+        "h": 106
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "sevastopol-service-bay",
+      "units": 1,
+      "reference": "tunde-glover-scrapbook-02",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "sensor-array",
+      "nativeType": "communications",
+      "nativeSystem": "array-signal-routing",
+      "nativeBounds": {
+        "x": 3958,
+        "y": 222,
+        "w": 246,
+        "h": 114
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-crt",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Native equipment renderer redraws information in measured CRT glass after housing."
+    },
+    {
+      "roomId": "arrival-airlock",
+      "nativeType": "manifold",
+      "nativeSystem": "decontamination-water",
+      "nativeBounds": {
+        "x": 425.6,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "sevastopol-service-bay",
+      "units": 1,
+      "reference": "tunde-glover-scrapbook-02",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "logistics",
+      "nativeType": "freight-storage",
+      "nativeSystem": "classified-freight",
+      "nativeBounds": {
+        "x": 1270.3999999999999,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-closed-cabinet",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "mire-archives",
+      "nativeType": "records",
+      "nativeSystem": "physical-evidence",
+      "nativeBounds": {
+        "x": 425.6,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-closed-cabinet",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "synthetic-bay",
+      "nativeType": "diagnostics",
+      "nativeSystem": "synthetic-diagnostics",
+      "nativeBounds": {
+        "x": 1270.3999999999999,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-crt",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Native equipment renderer redraws information in measured CRT glass after housing."
+    },
+    {
+      "roomId": "cctv",
+      "nativeType": "communications",
+      "nativeSystem": "camera-routing",
+      "nativeBounds": {
+        "x": 1270.3999999999999,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-crt",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Native equipment renderer redraws information in measured CRT glass after housing."
+    },
+    {
+      "roomId": "proving-ground",
+      "nativeType": "secured-rack",
+      "nativeSystem": "range-safety-equipment",
+      "nativeBounds": {
+        "x": 425.6,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-closed-cabinet",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "morgue",
+      "nativeType": "cold-storage",
+      "nativeSystem": "forensic-storage",
+      "nativeBounds": {
+        "x": 425.6,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-closed-cabinet",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "escape-pods",
+      "nativeType": "secured-rack",
+      "nativeSystem": "evacuation-supplies",
+      "nativeBounds": {
+        "x": 1270.3999999999999,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-closed-cabinet",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "durandal",
+      "nativeType": "compute-rack",
+      "nativeSystem": "computation-service",
+      "nativeBounds": {
+        "x": 1270.3999999999999,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-crt",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Native equipment renderer redraws information in measured CRT glass after housing."
+    },
+    {
+      "roomId": "bioforge",
+      "nativeType": "sample-storage",
+      "nativeSystem": "sealed-biological-samples",
+      "nativeBounds": {
+        "x": 425.6,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-closed-cabinet",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "animal-care",
+      "nativeType": "sterile-storage",
+      "nativeSystem": "habitat-hygiene",
+      "nativeBounds": {
+        "x": 568.96,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-closed-cabinet",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "frontier-civil-counter",
+      "nativeType": "records",
+      "nativeSystem": "port-records",
+      "nativeBounds": {
+        "x": 1622,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-closed-cabinet",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "personal-refuge",
+      "nativeType": "personal-storage",
+      "nativeSystem": "private-effects",
+      "nativeBounds": {
+        "x": 425.6,
+        "y": 386,
+        "w": 224,
+        "h": 68
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "torrens-closed-cabinet",
+      "units": 2,
+      "reference": "liam-tart-cryowalls-01",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "flight-control-cockpit",
+      "nativeType": "exterior",
+      "nativeSystem": "pilot-observation",
+      "nativeBounds": {
+        "x": 1000,
+        "y": 410,
+        "w": 210,
+        "h": 110
+      },
+      "status": "native-exterior-preserved",
+      "cellId": null,
+      "units": 0,
+      "reference": null,
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "galley-service",
+      "nativeType": "serving-hatch",
+      "nativeSystem": "food-preparation",
+      "nativeBounds": {
+        "x": 246.40000000000003,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "retained-galley-rack",
+      "units": 1,
+      "reference": "retained-project-service-prop-v139",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "sanitary-bay",
+      "nativeType": "wash-station",
+      "nativeSystem": "crew-hygiene",
+      "nativeBounds": {
+        "x": 246.40000000000003,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "retained-handwash",
+      "units": 2,
+      "reference": "retained-project-furniture-v139",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "engine-room",
+      "nativeType": "engine-manifold",
+      "nativeSystem": "mechanical-transmission",
+      "nativeBounds": {
+        "x": 425.6,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "sevastopol-service-bay",
+      "units": 1,
+      "reference": "tunde-glover-scrapbook-02",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "water-recycling",
+      "nativeType": "water-treatment",
+      "nativeSystem": "water-treatment",
+      "nativeBounds": {
+        "x": 246.40000000000003,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "sevastopol-service-bay",
+      "units": 1,
+      "reference": "tunde-glover-scrapbook-02",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    },
+    {
+      "roomId": "maintenance-spine",
+      "nativeType": "cable-distribution",
+      "nativeSystem": "technical-distribution",
+      "nativeBounds": {
+        "x": 604.8000000000001,
+        "y": 258,
+        "w": 224,
+        "h": 104
+      },
+      "status": "reference-housing-admitted",
+      "cellId": "sevastopol-service-bay",
+      "units": 1,
+      "reference": "tunde-glover-scrapbook-02",
+      "contentPolicy": "Closed appropriate fitting image; original service routes draw afterward."
+    }
+  ],
+  "invariants": [
+    "3 exterior observation paths keep their exact complete native draw sequence.",
+    "All32 closed passive room identities retain their world bounds and surrounding reservations.",
+    "No routes, floor supports, physical colliders, actor scale, save schema or IDs change.",
+    "Maintenance labels still name both different native destination decks.",
+    "Native editor and non-Tantalus scenes keep the native rendering path.",
+    "Canvas stack is restored even if image drawing throws."
+  ],
+  "verification": {
+    "command": "node --test --test-isolation=none --test-reporter=spec scripts/verify-hub-decor-identity-v194.mjs scripts/verify-hub-room-identity-v137.mjs",
+    "date": "2026-12-10",
+    "result": "18 tests passed:6 new material integration tests and12 existing native identity tests.",
+    "scope": "Source/plan/renderer contract tests. Browser capture evidence and actual image appearance are separate."
+  },
+  "limits": [
+    "These are reference-guided projected housings and curated original project props, not a measured1:1 extraction of the game or film.",
+    "Role-specific hidden contents, dimensions and repeated mounting patterns belong to Tantalus.",
+    "Original projector/diagnostic drawing is native dynamic content; its icons are not claimed as franchise screen textures."
+  ],
+  "visualReview": {
+    "date": "2026-12-10",
+    "scope": "First material-pass82view gallery first8rail captures, before the separate open03 cryobed followup. The housing source/geometry is unchanged by that followup. Full final QA remains separate.",
+    "observed": "Complete CRT housings show the native diagram content clipped into glass; large empty blue boxes are removed. Clinical/crew cabinet fronts are opaque closed fittings, not new windows. Tableware keeps a meal-service role. Exterior bridge aperture retains its original sky and frame. No material housing intrudes beyond its reserved native bay in the inspected views.",
+    "limit": "These are Tantalus housing adaptations; exact franchise positions, sizes and hidden equipment contents remain unmeasured."
+  }
+}

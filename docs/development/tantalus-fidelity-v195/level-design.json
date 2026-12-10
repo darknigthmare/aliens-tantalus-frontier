@@ -1,0 +1,783 @@
+{
+  "schema": 195,
+  "scope": "Passive Tantalus interior reorganization with real native supports and shared hatch placement",
+  "sourceBaseline": "6480506ec7ad418cdd2a587694ebcf4c0ea4f58b",
+  "exact": false,
+  "canonExact": false,
+  "runtimeModule": "src/tantalus-interior-layout-v195.js",
+  "validationModule": "scripts/verify-tantalus-interior-layout-v195.mjs",
+  "nativeMetrics": {
+    "standingActor": [
+      44,
+      92
+    ],
+    "crouchedActor": [
+      44,
+      52
+    ],
+    "floorY": 624,
+    "cryoLowSupportY": 500,
+    "cryoHighSupportY": 376,
+    "closedCapsuleWidth": 117,
+    "jumpVelocity": 665,
+    "gravity": 1900
+  },
+  "observedProblems": [
+    {
+      "id": "cryo-04-lift-occlusion",
+      "before": {
+        "capsuleX": 4880,
+        "width": 117,
+        "feetY": 624,
+        "liftCenterX": 4936
+      },
+      "finding": "The aft elevator frame painted in front of capsule04 and concealed it almost entirely."
+    },
+    {
+      "id": "cryo-02-door-and-ladder",
+      "before": {
+        "capsuleX": 4250,
+        "width": 117,
+        "escapeDoorCenterX": 4200,
+        "floorLadderX": 4340
+      },
+      "finding": "Capsule02 intersected the escape doorway bay and climbing column after the floor-level V194 relocation."
+    },
+    {
+      "id": "cryo-01-trolley",
+      "finding": "The unreserved first closed bed intersected the existing stasis trolley at x4007."
+    },
+    {
+      "id": "supported-detail-bench-landmarks",
+      "spaces": [
+        "arrival-airlock",
+        "escape-pods"
+      ],
+      "finding": "Linen and binders remained at the old native bench contactY598 while the actually painted V194 cushion was lower; they cut through the backrest."
+    }
+  ],
+  "implementedBlockout": {
+    "closedCapsules": [
+      {
+        "number": 1,
+        "x": 3960,
+        "width": 117,
+        "feetY": 624,
+        "supportId": "native-main-floor"
+      },
+      {
+        "number": 2,
+        "x": 4400,
+        "width": 117,
+        "feetY": 624,
+        "supportId": "native-main-floor"
+      },
+      {
+        "number": 4,
+        "x": 4518,
+        "width": 117,
+        "feetY": 376,
+        "supportId": "cryo-high"
+      }
+    ],
+    "cryoHatch": {
+      "id": "cryo-vent",
+      "oldX": 4620,
+      "newX": 4640,
+      "y": 318,
+      "width": 132,
+      "height": 58,
+      "sharedFactory": "buildHubTraversalGeometryV87",
+      "nativeExitX": 4578,
+      "nativeExitFeetY": 376,
+      "reason": "The existing high deck supports capsule04 west of the true hatch; its rendered housing remains completely within that deck."
+    },
+    "retainedAndRelocatedFurniture": [
+      {
+        "role": "stasis-supplies",
+        "oldX": 4007,
+        "newX": 5039,
+        "contactY": 624,
+        "supportId": "native-main-floor",
+        "reason": "Park the trolley beyond the complete reserved aft lift approach; all its occupied stock remains unchanged."
+      },
+      {
+        "role": "stasis-oxygen-reserve",
+        "oldX": 4439,
+        "newX": 5090,
+        "contactY": 624,
+        "supportId": "native-main-floor",
+        "reason": "Keep the original complete cylinder at floor level in the reviewed terminal storage bay, clear of climbing margins and the high-deck console."
+      },
+      {
+        "role": "stasis-used-linen-return",
+        "oldX": 4398,
+        "newX": 5046,
+        "newY": 520,
+        "contactY": 562,
+        "supportId": "native-rear-wall",
+        "mountMaximumY": 568,
+        "nativePaintedBrackets": 2,
+        "reason": "Attach the unchanged bin to the rear wall above the occupied trolley; its brackets remain 7px above the stock, so no free trolley worktop is invented."
+      },
+      {
+        "role": "stasis-emergency-kit",
+        "oldX": 4470,
+        "newX": 4790,
+        "oldY": 535,
+        "newY": 512,
+        "supportId": "native-rear-wall",
+        "mountMaximumYApprox": 570.386,
+        "reason": "Use a reachable clear wall socket outside both the complete closed-bed fallback and the native service reservation; include the whole painted mount in clearance."
+      }
+    ],
+    "terminalRoomPaintBounds": {
+      "x": 3952,
+      "y": 186,
+      "width": 1164,
+      "height": 438,
+      "right": 5116,
+      "reason": "The last main room ends at the hull with no onward door. The dedicated storage bay 5039..5116 keeps every real lift/door/climbing reservation and a 4px terminal wall margin; its expanded rear-art clip makes the retained equipment visible."
+    },
+    "unchangedWakeGroup": [
+      "capsule03 identity, pose, canopy and mattress collider",
+      "native wake pose and saved player position",
+      "capsule03 head station x4606",
+      "stasis-clean-linen-cart x4527 on floor624"
+    ],
+    "unchangedActiveGeometry": [
+      "Both cryo ladders and both existing platforms",
+      "Escape door and all lift sockets",
+      "All graph node, edge and portal identifiers",
+      "All unrelated rooms and annex routes"
+    ],
+    "wallEquipmentPolicy": "Keep all 23 wall fittings at their existing native sockets. Their only conflict was the opaque architectural back pass painted too late; no true door frame or ladder was blocked. The V195 layer-order wrapper resolves the cause.",
+    "terminalReservationReview": {
+      "roomId": "cryo-bay",
+      "removedGenericRole": "east-transition",
+      "oldBounds": {
+        "x": 4992,
+        "y": 186,
+        "width": 128,
+        "height": 438
+      },
+      "replacement": {
+        "role": "terminal-aft-hull-margin",
+        "x": 5116,
+        "y": 186,
+        "width": 4,
+        "height": 438
+      },
+      "evidence": "There is no door or outgoing room at world x5120. The existing lift entrance envelope ends 5036 and remains unchanged. This review is local to the cryo terminal room; all other generic transition reservations stay intact."
+    }
+  },
+  "supportedDetails": {
+    "sourceProvenance": "docs/development/tantalus-fidelity-v194/furnishings.json",
+    "sourceCell": "torrens-banquette",
+    "sourceFootY": 359,
+    "seatLandmark": {
+      "x": 60,
+      "y": 217,
+      "width": 795,
+      "height": 2
+    },
+    "measurement": "Visible front crest of the actual generated cushion, visually reviewed with the furnishing owner; this is a raster attachment landmark rather than a canonical seat-height claim.",
+    "conditionalPolicy": "Revise the original supported-detail plan only when the rendered host receipt proves that torrens-banquette was actually painted. Pending-image/native fallback keeps the old detail plan byte-equivalent.",
+    "hosts": [
+      {
+        "spaceId": "arrival-airlock",
+        "hostRole": "arrival-equipment-bench",
+        "detail": "folded-linen",
+        "nativeFootY": 624,
+        "newContactYApprox": 610.609649122807
+      },
+      {
+        "spaceId": "escape-pods",
+        "hostRole": "evacuation-ready-bench",
+        "detail": "document-binders",
+        "nativeFootY": 624,
+        "newContactYApprox": 611.543859649123
+      }
+    ],
+    "policy": "Preserve original detail IDs, raster source, scale and host role; place its measured source foot on the admitted visible cushion and constrain its x to the actual seat width."
+  },
+  "integrationOrder": [
+    "Apply the pure traversal revision at the shared native factory so hatch painting, E contact, V142 return mounts and native exit lookup all use x4640.",
+    "Apply the closed-capsule placement at the common capsule factory or equivalent shared render path, including the original loading fallback.",
+    "Apply composition revision after furniture materialization and before workstation/service/batch/enrichment plans; retain all existing item roles and append passive bed reservations.",
+    "Use the explicit terminal-room paint bounds for cryo dressing so the trolley remains visible on its true floor.",
+    "Apply supported-detail revision after actual furnishing receipts and before supported-detail painting."
+  ],
+  "persistence": {
+    "saveSchemaChanged": false,
+    "ventTransitSchemaChanged": false,
+    "identifiersChanged": false,
+    "newColliders": 0,
+    "newDoors": 0,
+    "newGraphEdges": 0,
+    "modelMutatesInputs": false
+  },
+  "verification": {
+    "nodeTests": "7 layout tests passed: actual native supports, unchanged graph identities, native E entry/exit, two conditional cushion contacts, all 23 architectural-bay ordering fixtures over 2 frames, and two bin wall brackets with ready/pending images.",
+    "annexSpatialAudit": {
+      "spaces": 19,
+      "passiveFurnishingsInspected": 185,
+      "intersectionsWithRealDoorOrLadderEnvelopes": 0,
+      "confirmedSupportedDetailErrors": 2
+    },
+    "mainSpatialAudit": {
+      "spaces": 15,
+      "passiveFurnishings": 111,
+      "batchInstallations": 45,
+      "serviceAssemblies": 13,
+      "enrichmentInstallations": 43,
+      "supportedDetails": 17,
+      "detailsOnSubstitutableHosts": 5,
+      "surfaceContactDeltaOnThoseHosts": 0,
+      "intersectionsWithRealDoorLiftOrLadderEnvelopes": 0,
+      "confirmedBayBackPassOcclusions": 23
+    },
+    "browserRouteQa": "Native intermediate high-pallet capture confirms capsule04 readable on feet 376 between the ladder and real hatch; final 35-space integrated captures remain separately tracked by the runtime QA owner.",
+    "franchiseFidelity1to1Certified": false,
+    "nativeRegression": "29 tests passed in the unchanged general clearance suites for room life V136, composition V142 and furnishing V137. Only the obsolete trolley x167 assertion now reads the explicit reviewed V195 descriptor; no clearance guard or fixture was relaxed.",
+    "fourMovedItemsClearance": "All four revised item footprints, including complete wall mounts, pass the existing hubSpatialPlacementClearV136 with margin 3. No ladder clearance or deck-console reservation is removed.",
+    "reviewedBatchOmissionTests": "10 tests passed across equipment V194 and batch V168 after the vehicle admission: exact two omission identities/reasons/sole conflicts, zero omissions elsewhere, all admitted paint IDs and the independent V139 counterfactual restoring100."
+  },
+  "limitations": "The blockout uses the current project actor metrics and physical supports. Closed beds and moved supplies remain passive rear-plane scenery, with no manufactured passage or extra collider. Source artwork reconstructs visible production designs; canonical dimensions and hidden faces remain unverified.",
+  "bayLayerRegressionFixture": {
+    "total": 23,
+    "rooms": 13,
+    "families": {
+      "composition": 5,
+      "batch": 7,
+      "service": 2,
+      "enrichment": 9
+    },
+    "requiredOrder": "architectural-bay-back-pass before the native service/batch/enrichment/furnishing loops; original door/front-frame pass retained afterward",
+    "objectsRemainAtTheirNativeSockets": true,
+    "records": [
+      {
+        "roomId": "bridge",
+        "family": "batch",
+        "id": "T168-C02",
+        "kind": "map-case",
+        "bounds": {
+          "x": 672,
+          "y": 274,
+          "w": 80,
+          "h": 48
+        },
+        "bayId": "flight-control-cockpit:primary",
+        "bayBounds": {
+          "x": 634.409691629956,
+          "y": 186,
+          "w": 131.1806167400881,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "briefing",
+        "family": "enrichment",
+        "id": "T177-C04",
+        "kind": "emergency-lamp",
+        "bounds": {
+          "x": 1648,
+          "y": 218,
+          "w": 48,
+          "h": 28
+        },
+        "bayId": "mire-archives",
+        "bayBounds": {
+          "x": 1495.9222797927462,
+          "y": 186,
+          "w": 168.15544041450778,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "combat-information",
+        "family": "composition",
+        "id": "tactical-reference",
+        "kind": "chronometers",
+        "bounds": {
+          "x": 2754.36,
+          "y": 258,
+          "w": 125.28,
+          "h": 36
+        },
+        "bayId": "cctv",
+        "bayBounds": {
+          "x": 2824.1111111111113,
+          "y": 186,
+          "w": 171.77777777777777,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "combat-information",
+        "family": "enrichment",
+        "id": "T177-C08",
+        "kind": "cable-tray",
+        "bounds": {
+          "x": 2808,
+          "y": 194,
+          "w": 80,
+          "h": 24
+        },
+        "bayId": "cctv",
+        "bayBounds": {
+          "x": 2824.1111111111113,
+          "y": 186,
+          "w": 171.77777777777777,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "crew-quarters",
+        "family": "batch",
+        "id": "T168-H02",
+        "kind": "personal-shelf",
+        "bounds": {
+          "x": 672,
+          "y": 278,
+          "w": 80,
+          "h": 44
+        },
+        "bayId": "animal-care",
+        "bayBounds": {
+          "x": 638.409691629956,
+          "y": 186,
+          "w": 131.1806167400881,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "crew-quarters",
+        "family": "batch",
+        "id": "T168-H03",
+        "kind": "linen-cabinet",
+        "bounds": {
+          "x": 1072,
+          "y": 234,
+          "w": 64,
+          "h": 64
+        },
+        "bayId": "personal-refuge",
+        "bayBounds": {
+          "x": 1132,
+          "y": 186,
+          "w": 154,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "mess",
+        "family": "batch",
+        "id": "T168-H06",
+        "kind": "hygiene-dispenser",
+        "bounds": {
+          "x": 1440,
+          "y": 234,
+          "w": 48,
+          "h": 48
+        },
+        "bayId": "galley-service:primary",
+        "bayBounds": {
+          "x": 1444.409691629956,
+          "y": 186,
+          "w": 131.1806167400881,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "mess",
+        "family": "enrichment",
+        "id": "T177-H05",
+        "kind": "vent-return",
+        "bounds": {
+          "x": 1520,
+          "y": 238,
+          "w": 64,
+          "h": 28
+        },
+        "bayId": "galley-service:primary",
+        "bayBounds": {
+          "x": 1444.409691629956,
+          "y": 186,
+          "w": 131.1806167400881,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "medical",
+        "family": "batch",
+        "id": "T168-H07",
+        "kind": "medical-stock",
+        "bounds": {
+          "x": 2944,
+          "y": 278,
+          "w": 80,
+          "h": 52
+        },
+        "bayId": "morgue",
+        "bayBounds": {
+          "x": 2812.926430517711,
+          "y": 186,
+          "w": 174.14713896457766,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "medical",
+        "family": "enrichment",
+        "id": "T177-H09",
+        "kind": "emergency-lamp",
+        "bounds": {
+          "x": 2976,
+          "y": 202,
+          "w": 48,
+          "h": 28
+        },
+        "bayId": "morgue",
+        "bayBounds": {
+          "x": 2812.926430517711,
+          "y": 186,
+          "w": 174.14713896457766,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "science-lab",
+        "family": "enrichment",
+        "id": "T177-I03",
+        "kind": "sanitation-unit",
+        "bounds": {
+          "x": 4088,
+          "y": 268,
+          "w": 48,
+          "h": 28
+        },
+        "bayId": "synthetic-bay",
+        "bayBounds": {
+          "x": 4112.266304347826,
+          "y": 186,
+          "w": 175.46739130434784,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "armory",
+        "family": "composition",
+        "id": "secure-services",
+        "kind": "lamp",
+        "bounds": {
+          "x": 1631.2,
+          "y": 191,
+          "w": 73.60000000000001,
+          "h": 12
+        },
+        "bayId": "proving-ground",
+        "bayBounds": {
+          "x": 1615.3793103448277,
+          "y": 186,
+          "w": 169.24137931034483,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "armory",
+        "family": "batch",
+        "id": "T168-I07",
+        "kind": "ammo-shelf",
+        "bounds": {
+          "x": 1672,
+          "y": 270,
+          "w": 80,
+          "h": 48
+        },
+        "bayId": "proving-ground",
+        "bayBounds": {
+          "x": 1615.3793103448277,
+          "y": 186,
+          "w": 169.24137931034483,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "workshop",
+        "family": "composition",
+        "id": "shop-services",
+        "kind": "vent",
+        "bounds": {
+          "x": 3436.735294117647,
+          "y": 208,
+          "w": 148.52941176470588,
+          "h": 25
+        },
+        "bayId": "maintenance-spine:workshop",
+        "bayBounds": {
+          "x": 3574.409691629956,
+          "y": 186,
+          "w": 131.1806167400881,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "workshop",
+        "family": "enrichment",
+        "id": "T177-I12",
+        "kind": "emergency-lamp",
+        "bounds": {
+          "x": 3600,
+          "y": 194,
+          "w": 64,
+          "h": 24
+        },
+        "bayId": "maintenance-spine:workshop",
+        "bayBounds": {
+          "x": 3574.409691629956,
+          "y": 186,
+          "w": 131.1806167400881,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "vehicle-bay",
+        "family": "composition",
+        "id": "vehicle-bay-services",
+        "kind": "lamp",
+        "bounds": {
+          "x": 4238.8,
+          "y": 191,
+          "w": 70.4,
+          "h": 12
+        },
+        "bayId": "logistics",
+        "bayBounds": {
+          "x": 4117.928571428572,
+          "y": 186,
+          "w": 164.14285714285714,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "vehicle-bay",
+        "family": "service",
+        "id": "vehicle-bay-wall-service-v165",
+        "kind": "pipe",
+        "bounds": {
+          "x": 4245,
+          "y": 317,
+          "w": 110,
+          "h": 52
+        },
+        "bayId": "logistics",
+        "bayBounds": {
+          "x": 4117.928571428572,
+          "y": 186,
+          "w": 164.14285714285714,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "vehicle-bay",
+        "family": "enrichment",
+        "id": "T177-I15",
+        "kind": "sensor-head",
+        "bounds": {
+          "x": 4240,
+          "y": 226,
+          "w": 48,
+          "h": 28
+        },
+        "bayId": "logistics",
+        "bayBounds": {
+          "x": 4117.928571428572,
+          "y": 186,
+          "w": 164.14285714285714,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "reactor",
+        "family": "batch",
+        "id": "T168-E04",
+        "kind": "pressure-gauges",
+        "bounds": {
+          "x": 1664,
+          "y": 256,
+          "w": 80,
+          "h": 52
+        },
+        "bayId": "engine-room:primary",
+        "bayBounds": {
+          "x": 1634.409691629956,
+          "y": 186,
+          "w": 131.1806167400881,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "life-support",
+        "family": "enrichment",
+        "id": "T177-E06",
+        "kind": "oxygen-readout",
+        "bounds": {
+          "x": 3280,
+          "y": 258,
+          "w": 64,
+          "h": 36
+        },
+        "bayId": "water-recycling:primary",
+        "bayBounds": {
+          "x": 3234.409691629956,
+          "y": 186,
+          "w": 131.1806167400881,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "sensor-array",
+        "family": "composition",
+        "id": "array-calibration",
+        "kind": "chronometers",
+        "bounds": {
+          "x": 4239.48,
+          "y": 268,
+          "w": 131.04,
+          "h": 36
+        },
+        "bayId": "maintenance-spine:primary",
+        "bayBounds": {
+          "x": 4204.409691629956,
+          "y": 186,
+          "w": 131.1806167400881,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "sensor-array",
+        "family": "service",
+        "id": "sensor-array-wall-service-v165",
+        "kind": "signal",
+        "bounds": {
+          "x": 4249,
+          "y": 317,
+          "w": 102,
+          "h": 48
+        },
+        "bayId": "maintenance-spine:primary",
+        "bayBounds": {
+          "x": 4204.409691629956,
+          "y": 186,
+          "w": 131.1806167400881,
+          "h": 438
+        }
+      },
+      {
+        "roomId": "sensor-array",
+        "family": "enrichment",
+        "id": "T177-E09",
+        "kind": "sensor-head",
+        "bounds": {
+          "x": 4240,
+          "y": 226,
+          "w": 48,
+          "h": 28
+        },
+        "bayId": "maintenance-spine:primary",
+        "bayBounds": {
+          "x": 4204.409691629956,
+          "y": 186,
+          "w": 131.1806167400881,
+          "h": 438
+        }
+      }
+    ]
+  },
+  "reviewedOptionalBatchOmissions": {
+    "authoredInstallations": 100,
+    "admittedInstallations": 98,
+    "authoredPrimitiveBodies": 87,
+    "paintedPrimitiveBodies": 85,
+    "retainedAtlasBodies": 13,
+    "unchangedServiceAssemblies": 31,
+    "spaces": 35,
+    "roomId": "dropship-hangar",
+    "omitted": [
+      {
+        "id": "T168-E02",
+        "kind": "hydraulic-accumulator",
+        "purpose": "landing-gear-ground-hydraulics-isolation",
+        "bounds": {
+          "x": 640,
+          "y": 350,
+          "w": 80,
+          "h": 56
+        },
+        "clearanceBounds": {
+          "x": 636,
+          "y": 346,
+          "w": 88,
+          "h": 64
+        },
+        "reason": "existing-reservation",
+        "conflicts": [
+          "parked-vehicle"
+        ]
+      },
+      {
+        "id": "T168-E03",
+        "kind": "battery-charger",
+        "purpose": "ground-support-battery-charging-and-retention",
+        "bounds": {
+          "x": 800,
+          "y": 350,
+          "w": 80,
+          "h": 56
+        },
+        "clearanceBounds": {
+          "x": 796,
+          "y": 346,
+          "w": 88,
+          "h": 64
+        },
+        "reason": "existing-reservation",
+        "conflicts": [
+          "parked-vehicle"
+        ]
+      }
+    ],
+    "cause": "The newly admitted UD4L retains parking width720 but has a taller measured silhouette. Its unchanged12px clearance policy now reserves y365.252 upward instead of the historical V139 y419.168. Both old optional wall sockets overlap this reserved volume.",
+    "activeParkedVehicleReservation": {
+      "x": 138,
+      "y": 365.2519893899205,
+      "w": 744,
+      "h": 271.12997347480103
+    },
+    "preservedAuthoredData": "Both original V168 records, identifiers, purposes and dimensions remain unchanged in the100-entry source registry and its historical ledger. They add no interaction, graph link or collider.",
+    "placementReview": {
+      "footprint": [
+        80,
+        56
+      ],
+      "testedIntegerOrigins": 258905,
+      "xRange": [
+        112,
+        1088
+      ],
+      "yRange": [
+        190,
+        454
+      ],
+      "step": 1,
+      "validSockets": 0,
+      "constraints": "Original native batch admission, every current structural/portal/ladder/sign reservation, all retained furnishings, clinical/workstation/service footprints, the admitted flight kit and all enrichment clearances were retained. No resizing or rearrangement of other installed equipment was used to invent a slot."
+    },
+    "counterfactualProof": "Replacing only the current parked-vehicle reservation with the unchanged V139 one readmits exactly T168-E02 and T168-E03. Every other room remains unchanged and the total returns to100.",
+    "testAdmission": "Existing zero-omission and geometric clearance checks remain unchanged outside this one room. The two current omission records must match exact IDs, kinds, rectangles, reason and sole conflict; the complete set of rendered primitive IDs is checked.",
+    "productChangeForThisReview": false,
+    "automaticRelocation": false,
+    "status": "explicit-optional-omissions-retained-to-protect-reviewed-aircraft-clearance"
+  }
+}

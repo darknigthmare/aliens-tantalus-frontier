@@ -72,6 +72,9 @@ import { publicStoryDossierArtPathAdmissionV189, verifyPublicStoryDossierArtV189
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
 import { publicXenoSpritePathAdmissionV188, verifyXenoSpriteAdmissionsV188 } from './public-xeno-sprite-admissions-v188.mjs';
 import { publicCampaignArtPathAdmissionV180, verifyCampaignArtAdmissionsV180 } from './public-campaign-art-admissions-v180.mjs';
+import { publicHubDecorPathAdmissionV194, verifyPublicHubDecorV194 } from './public-hub-decor-admissions-v194.mjs';
+import { publicHubDecorPathAdmissionV195, verifyPublicHubDecorV195 } from './public-hub-decor-admissions-v195.mjs';
+import { publicHubDecorPathAdmissionV196, verifyPublicHubDecorV196 } from './public-hub-decor-admissions-v196.mjs';
 
 const ROOT_FILES = new Set([
   'xeno-arbiter-v190.css',
@@ -88,6 +91,10 @@ const ROOT_FILES = new Set([
   'xeno-trials.html', 'xeno-trials-standalone.css'
 ]);
 const SCRIPT_FILES = new Set([
+  'verify-tantalus-hull-layout-v193.mjs', 'verify-tantalus-hull-runtime-v193.mjs',
+  'verify-tantalus-volume-layout-v193.mjs', 'verify-tantalus-volume-runtime-v193.mjs',
+  'qa-tantalus-hull-v193.mjs', 'qa-tantalus-perspective-v193.mjs',
+  'verify-tantalus-depth-section-v193.mjs', 'verify-tantalus-door-mounts-v193.mjs',
   'verify-bibles-continuation-pass3-20261202.mjs',
   'public-costume-admissions-v183.mjs',
   'verify-costume-parts-v183.mjs',
@@ -525,6 +532,7 @@ const FORGE_TOOLING_V140 = new Set([
   'AGENTS.md',
   'docs/development',
   'docs/development/GAMEDEV_GUIDANCE.md',
+  'docs/development/TANTALUS_CUTAWAY_V193.md',
   'docs/development/SPRITE_PACK_V170.md',
   'docs/development/CLOTURE_EXCEL_20261101.xlsx',
   'docs/development/EXCEL_CLOSURE_20261101.json',
@@ -2045,6 +2053,12 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 ]);
 
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
+  const decorAdmissionV196 = publicHubDecorPathAdmissionV196(path, { directory, built });
+  if (decorAdmissionV196 !== null) return decorAdmissionV196;
+  const decorAdmissionV195 = publicHubDecorPathAdmissionV195(path, { directory, built });
+  if (decorAdmissionV195 !== null) return decorAdmissionV195;
+  const decorAdmissionV194 = publicHubDecorPathAdmissionV194(path, { directory, built });
+  if (decorAdmissionV194 !== null) return decorAdmissionV194;
   if(path === 'scripts/verify-bibles-continuation-pass7-20261203.mjs')return !directory && !built;
   if (path === 'docs/development/BIBLES_CONTINUATION_20261202.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS2_20261202.json'
@@ -2386,6 +2400,9 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicVoyageCanopyV191(root, { strict: true });
   await verifyPublicVoyageNavigationV192(root, { strict: true });
   await verifyPublicConfrontationArtV192(root, { strict: true });
+  await verifyPublicHubDecorV194(root, { strict: true });
+  await verifyPublicHubDecorV195(root, { strict: true });
+  await verifyPublicHubDecorV196(root, { strict: true });
   await verifyPublicStoryDossierArtV188(root);
   await verifyPublicStoryDossierArtV189(root);
   await verifyCampaignArtAdmissionsV180(root);

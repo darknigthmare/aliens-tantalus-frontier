@@ -4,7 +4,8 @@ import {fileURLToPath} from 'node:url';
 import {HUB_DECKS,HUB_WORLD} from '../src/hub-game.js';
 import {HUB_ANNEXES_V137} from '../src/hub-annex-registry-v137.js';
 import {getHubAnnexRuntimeGeometryV139,HUB_ANNEX_STATION_IDS_V139} from '../src/hub-annex-runtime-geometry-v139.js';
-import {HUB_ANNEX_STATION_ATLAS_V139} from '../src/hub-annex-station-atlas-v139.js';
+import {HUB_ANNEX_STATION_ATLAS_V139,getHubAnnexStationCellV139} from '../src/hub-annex-station-atlas-v139.js';
+import {HUB_DECOR_STATION_ASSETS_V195,getHubDecorStationCellV195} from '../src/hub-decor-stations-v195.js';
 import {buildHubDoorNetworkV58} from '../src/topology-coherence-v58.js';
 import {buildHubTraversalGeometryV87} from '../src/hub-v51-runtime.js';
 import {HUB_PROP_ATLAS_V136} from '../src/hub-prop-atlas-v136.js';
@@ -62,10 +63,25 @@ test('every one of 35 rooms has deliberate supported detail slots, and zero hidd
 
 test('the ten admitted annex stations reserve their real derived bodies and expose only measured non-mattress surfaces',()=>{
   assert.equal(HUB_ANNEX_STATION_IDS_V139.length,10);
+  const historicalPng=auditWeaponPngV120(fileURLToPath(new URL(`..${HUB_ANNEX_STATION_ATLAS_V139.asset}`,import.meta.url)));
+  assert.equal(historicalPng.sha256,HUB_ANNEX_STATION_ATLAS_V139.sha256);assert.equal(historicalPng.pixelEdits,false);
+  const currentImages=new Map(HUB_DECOR_STATION_ASSETS_V195.map(asset=>{
+    const png=auditWeaponPngV120(fileURLToPath(new URL(`..${asset.path}`,import.meta.url)));
+    assert.equal(png.sha256,asset.sha256);assert.equal(png.width,asset.width);assert.equal(png.height,asset.height);
+    assert.equal(png.pixelEdits,false);assert.equal(asset.exact,false);return[asset.path,png];
+  }));
   for(const id of HUB_ANNEX_STATION_IDS_V139){
     const canonical=HUB_ANNEXES_V137.find(room=>room.id===id),before=structuredClone(canonical);
     const room=getHubAnnexRuntimeGeometryV139(canonical),placement=room.propPlacementV139;
-    assert.ok(placement,id);assert.equal(placement.asset,HUB_ANNEX_STATION_ATLAS_V139.asset);
+    const cell=getHubDecorStationCellV195(id),historical=getHubAnnexStationCellV139(id),png=currentImages.get(cell.asset);
+    assert.ok(placement,id);assert.equal(placement.asset,cell.asset);assert.equal(placement.cellId,cell.id);
+    assert.deepEqual(placement.source,cell.source);assert.equal(cell.exact,false);
+    const oldScale=Math.min(canonical.station.bounds.w/historical.source.w,canonical.station.bounds.h/historical.source.h);
+    const oldRender={x:canonical.station.bounds.x+(canonical.station.bounds.w-historical.source.w*oldScale)/2,
+      y:624-historical.footSourceY*oldScale,w:historical.source.w*oldScale,h:historical.source.h*oldScale};
+    assert.deepEqual(placement.interactionBounds,{x:oldRender.x-72,y:oldRender.y-34,w:oldRender.w+144,h:oldRender.h+62},id+' changes native E reach');
+    const cap=cell.collisionTopSource;
+    for(let x=cap.x;x<cap.x+cap.w;x++)assert.ok(png.pixelAlpha(cell.source.x+x,cell.source.y+cap.y)>=192,id+' invents a transparent support');
     assert.equal(getHubAnnexRuntimeGeometryV139(room),room);assert.deepEqual(canonical,before);
     near(placement.renderBounds.y+placement.footSourceY*placement.scale,624);near(placement.supportY,624);
     const plan=getHubRoomLifePlanV136(canonical,optionsFor(canonical));
@@ -78,6 +94,13 @@ test('the ten admitted annex stations reserve their real derived bodies and expo
       assert.equal(nativeSurfaces.length,1);assert.deepEqual(nativeSurfaces[0].bounds,placement.usefulSurface.bounds);
       assert.deepEqual(nativeSurfaces[0].occupied,placement.usefulSurface.occupied);
     }else assert.deepEqual(nativeSurfaces,[],id+' exposes an invented or mattress worktop');
+    if(id==='morgue'){
+      assert.equal(placement.capacity,'lying-adult');assert.equal(placement.usefulSurface.kind,'mattress');
+      assert.ok(placement.usefulSurface.bounds.w>=110);assert.ok(placement.interiorBounds.h>30);
+      near(placement.physicalBounds.y,placement.usefulSurface.supportY);
+      assert.ok(placement.physicalBounds.h>=40&&placement.physicalBounds.h<=52,'The forensic mattress stays at adult waist height.');
+      assert.ok(!plan.workstationDetailsV139.items.some(item=>item.hostType==='native'),'A forensic mattress cannot host preparation objects.');
+    }
   }
 });
 

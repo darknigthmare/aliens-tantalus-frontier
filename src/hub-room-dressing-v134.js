@@ -1,3 +1,4 @@
+import { getTantalusRoomPlaqueBoundsV196 } from './tantalus-level-layout-v196.js';
 import { HUB_ANNEXES_V87 } from './hub-annex-registry-v87.js';
 import { HUB_ANNEX_ENTRANCES_V133 } from './hub-navigation-layout-v133.js';
 import { HUB_AUTHORED_COMPOSITIONS_V133 } from './hub-authored-composition-v133.js';
@@ -196,7 +197,8 @@ export function getHubRoomPlaqueBoundsV134(room, { top } = {}) {
   const left = room.id === 'personal-refuge'
     ? Math.min(...REFUGE_PROPS_LAYOUT_V87.filter(prop => prop.kind === 'porthole').map(prop => prop.x)) - 40 - 260
     : width / 2 - 130;
-  return { x: start + left, y: finite(top, room.id === 'personal-refuge' ? 336 : 190), w: 260, h: 40 };
+  const native={ x: start + left, y: finite(top, room.id === 'personal-refuge' ? 336 : 190), w: 260, h: 40 };
+  return Number.isFinite(top)?native:getTantalusRoomPlaqueBoundsV196(room,native);
 }
 
 export function drawHubRoomPlaqueV134(ctx, room, { top } = {}) {
@@ -215,7 +217,7 @@ function path(ctx, points, fill) {
   ctx.beginPath(); points.forEach(([x, y], index) => index ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath();
   if (fill) { ctx.fillStyle = fill; ctx.fill(); } else ctx.stroke();
 }
-function drawBody(ctx, w, h, color = '#34494b', depth = 7) {
+function drawBody(ctx, w, h, color = '#34494b', depth = 7, housingPainter = null, kind = 'equipment') {
   // In strict side elevation the facade has no projected top/side at all.
   // Depth compartments continue from the rear edge toward+x/+y, exactly like
   // their floor and real decks; a narrow object reduces both axes together.
@@ -225,6 +227,7 @@ function drawBody(ctx, w, h, color = '#34494b', depth = 7) {
     ctx.fillStyle = color; ctx.fillRect(dx, dy, w - dx, h - dy);
     path(ctx, [[0, 0], [dx, dy], [dx, h], [0, h - dy]], '#202f32');
   } else {ctx.fillStyle = color; ctx.fillRect(0, 0, w, h);}
+  housingPainter?.(ctx, { kind, bounds: { x: dx, y: dy, w: w - dx, h: h - dy } });
   ctx.fillStyle = '#708080'; ctx.fillRect(dx + 2, dy + 1, w - dx - 3, 2);
   ctx.fillStyle = '#182629'; ctx.fillRect(dx + 3, h - 7, w - dx - 6, 7);
 }
@@ -234,13 +237,14 @@ function slats(ctx, x, y, w, h, count = 6) {
   for (let n = 0; n < count; n++) ctx.fillRect(x + 3, y + 3 + n * (h - 6) / count, w - 6, 2);
 }
 function tinyLight(ctx, x, y, color) {ctx.fillStyle = color; ctx.fillRect(x, y, 3, 3);}
-function drawers(ctx, w, h, count = 3, color, depth = 7) {
-  drawBody(ctx, w, h, undefined, depth);
+function drawers(ctx, w, h, count = 3, color, depth = 7, housingPainter = null, kind = 'case') {
+  drawBody(ctx, w, h, undefined, depth, housingPainter, kind);
   const dy=Math.min(Math.max(0,depth),h*.23,w*.23/(19/12)),dx=dy*19/12,available=h-27;
   ctx.save();if(dy>0){ctx.beginPath();ctx.rect(dx,dy,w-dx,h-dy);ctx.clip();}
   for (let n = 0; n < count; n++) {
     const y = 14 + n * available / count;
     ctx.fillStyle = '#22373a';ctx.fillRect(8, y, w - 24, available / count - 5);
+    housingPainter?.(ctx, { kind, bounds: { x: 8, y, w: w - 24, h: available / count - 5 } });
     ctx.fillStyle = '#69797a';ctx.fillRect(w * .34, y + 5, w * .25, 3);
   }
   tinyLight(ctx, w - 22, 12, color);ctx.restore();
@@ -254,16 +258,17 @@ function bottles(ctx, x, y, width, count = 5) {
   }
 }
 
-function drawEquipment(ctx, entry, accent) {
+function drawEquipment(ctx, entry, accent, housingPainter = null) {
   const { kind, w, h } = entry;
   const body = (target, width, height, color, depth = 7) => {
-    const selectedDepth=entry.projectionDxPerY===0?0:depth;drawBody(target,width,height,color,selectedDepth);
+    const selectedDepth=entry.projectionDxPerY===0?0:depth;drawBody(target,width,height,color,selectedDepth,housingPainter,kind);
     const dy=Math.min(selectedDepth,height*.23,width*.23/(19/12)),dx=dy*19/12;
     if(dy>0){target.beginPath();target.rect(dx,dy,width-dx,height-dy);target.clip();}
   };
   if (['locker', 'medical-cabinet', 'equipment-rack', 'radio-rack', 'electrical-cabinet', 'server-rack', 'sample-fridge', 'cold-storage'].includes(kind)) {
     body(ctx, w, h, kind === 'medical-cabinet' ? '#495c5a' : '#304448');
     ctx.fillStyle = '#223437';ctx.fillRect(9, 16, w - 27, h - 32);
+    housingPainter?.(ctx, { kind, bounds: { x: 9, y: 16, w: w - 27, h: h - 32 } });
     ctx.strokeStyle = '#536c6d';ctx.lineWidth = 1;ctx.strokeRect(9.5, 16.5, w - 28, h - 33);
     if (kind === 'locker' || kind === 'sample-fridge') {
       ctx.fillStyle = '#82918e';ctx.fillRect(w - 26, h * .42, 3, 13);slats(ctx, 16, 26, w - 40, 18, 3);
@@ -275,7 +280,7 @@ function drawEquipment(ctx, entry, accent) {
       for (let n = 0; n < 3; n++) {const y = 20 + n * (h - 34) / 3;ctx.fillStyle='#566b6b';ctx.fillRect(12,y,w-33,(h-38)/3-6);ctx.fillStyle='#81918c';ctx.fillRect(w*.43,y+8,w*.18,3);}
     } else {slats(ctx, 16, h - 42, w - 40, 24, 4);tinyLight(ctx, w - 24, 27, accent);}
   } else if (['tool-chest', 'parts-bin', 'case', 'chart-cart', 'work-counter'].includes(kind)) {
-    drawers(ctx, w, h, kind === 'case' ? 1 : 3, accent, entry.projectionDxPerY === 0 ? 0 : 7);
+    drawers(ctx, w, h, kind === 'case' ? 1 : 3, accent, entry.projectionDxPerY === 0 ? 0 : 7, housingPainter, kind);
     if (kind === 'chart-cart') {ctx.fillStyle='#a1a897';ctx.fillRect(9,5,w-27,6);ctx.fillStyle='#738784';ctx.fillRect(18,7,25,2);}
     if (kind !== 'case') for (const x of [entry.projectionDxPerY===0?8:14, w - 21]) {ctx.fillStyle='#0e1d20';ctx.fillRect(x,h-4,10,4);}
   } else if (['bench', 'chair', 'stool'].includes(kind)) {
@@ -287,6 +292,7 @@ function drawEquipment(ctx, entry, accent) {
     const top = kind === 'medical-cart' ? 18 : 30;
     ctx.fillStyle='#607271';ctx.fillRect(0,top,w,8);ctx.fillStyle='#8c9890';ctx.fillRect(0,top,w,2);
     ctx.fillStyle='#30494b';ctx.fillRect(5,top+8,w-15,h-top-16);
+    housingPainter?.(ctx, { kind, bounds: { x: 5, y: top + 8, w: w - 15, h: h - top - 16 } });
     ctx.fillStyle='#192f32';ctx.fillRect(12,top+16,w-30,Math.max(12,h-top-38));
     for(const x of [8,w-18]){ctx.fillStyle='#193033';ctx.fillRect(x,h-8,8,8);}
     if(kind==='galley'){ctx.fillStyle='#101f21';ctx.fillRect(12,top+5,45,14);ctx.fillStyle='#526966';ctx.fillRect(18,top+8,33,8);ctx.strokeStyle='#82938a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(45,top-3,12,Math.PI,0);ctx.stroke();}
@@ -332,7 +338,7 @@ function drawEquipment(ctx, entry, accent) {
     ctx.fillStyle='#33494c';ctx.fillRect(0,0,w,h);ctx.fillStyle='#8fada0';ctx.fillRect(7,5,w-14,3);ctx.fillStyle='#425b59';ctx.fillRect(7,9,w-14,2);
   } else if (kind === 'clock' || kind === 'chronometers') {
     body(ctx,w,h,'#31474b',4);const count=kind==='clock'?1:3;
-    for(let n=0;n<count;n++){const cx=(n+.5)*(w-8)/count,cy=h/2,r=Math.min((w-8)/count*.32,h*.32);ctx.fillStyle='#a6b1a0';ctx.beginPath();ctx.ellipse(cx,cy,r,r,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#324c50';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy-r*.65);ctx.lineTo(cx,cy);ctx.lineTo(cx+r*.50,cy);ctx.stroke();}
+    for(let n=0;n<count;n++){const cx=(n+.5)*(w-8)/count,cy=h/2,r=Math.min((w-8)/count*.32,h*.32);drawHubDressingClockFaceV196(ctx,{cx,cy,r});}
   } else if (['shelf','sample-shelf','document-rack','specimen-cabinet'].includes(kind)) {
     body(ctx,w,h,'#30484b',5);const rows=kind==='document-rack'?3:2;
     for(let n=0;n<rows;n++){const y=12+n*(h-17)/rows;ctx.fillStyle='#182f32';ctx.fillRect(8,y,w-24,(h-28)/rows);ctx.fillStyle='#71847d';ctx.fillRect(8,y+(h-28)/rows,w-24,3);
@@ -360,12 +366,15 @@ function drawEquipment(ctx, entry, accent) {
   }
 }
 
-export function drawHubRoomDressingV134(ctx, room, { images = new Map(), resolveDrawable = resolveSpriteDrawableV134, doors, ladders, composition: authoredComposition = null } = {}) {
+export function drawHubRoomDressingV134(ctx, room, { images = new Map(), resolveDrawable = resolveSpriteDrawableV134, doors, ladders, composition: authoredComposition = null, decorPainter = null, fittingHousingPainter = null } = {}) {
   const composition = authoredComposition || resolveHubRoomDressingV134(room, { doors, ladders });
   if (!ctx || !composition) return false;
-  ctx.save();ctx.beginPath();ctx.rect(composition.start + 112, composition.top, composition.width - 224, composition.floorY - composition.top);ctx.clip();
+  const paintBounds=composition.interiorLayoutV195?.paintBounds||{x:composition.start+112,y:composition.top,w:composition.width-224,h:composition.floorY-composition.top};
+  ctx.save();ctx.beginPath();ctx.rect(paintBounds.x,paintBounds.y,paintBounds.w,paintBounds.h);ctx.clip();
   const rendered = [];
   for (const entry of composition.items) {
+    const replacement = decorPainter?.(ctx, entry, { roomId: room.id });
+    if (replacement) { rendered.push({ ...entry, decorV194: replacement }); continue; }
     const image = entry.asset && images.get(entry.asset);
     if (entry.kind === 'bitmap') {
       if (!(image?.complete && image.naturalWidth > 0)) continue;
@@ -384,13 +393,13 @@ export function drawHubRoomDressingV134(ctx, room, { images = new Map(), resolve
       if(entry.projectionDxPerY===0)ctx.fillRect(0,entry.h-1,entry.w,1);
       else{ctx.beginPath();ctx.ellipse(entry.w/2,entry.h-1,entry.w*.58,3,0,0,Math.PI*2);ctx.fill();}
     }
-    drawEquipment(ctx, entry, composition.accent);ctx.restore();
+    drawEquipment(ctx, entry, composition.accent, fittingHousingPainter);ctx.restore();
     rendered.push(entry);
   }
   ctx.restore();return { roomId: room.id, items: rendered.map(entry => ({ kind: entry.kind, role: entry.role, plane: entry.plane,
     bounds: { x: entry.x, y: entry.y, w: entry.w, h: entry.h }, anchor: { x: entry.x + entry.w / 2, y: entry.contactYV139??entry.y + entry.h, support: entry.support },
     material: entry.asset ? 'native-bitmap' : 'authored-steel-and-supplies', source: entry.asset || 'original-canvas-equipment',
-    collidable: entry.collidable, interactive: entry.interactive })) };
+    collidable: entry.collidable, interactive: entry.interactive, ...(entry.decorV194 ? { decorV194: entry.decorV194 } : {}) })) };
 }
 
 export function withHubRoomDressingV134(Base) {
@@ -430,4 +439,13 @@ export function withHubRoomDressingV134(Base) {
         plaques: this.editorPlaytest ? [] : structuredClone([...this.roomPlaquesRenderedV134?.values() || []]) } };
     }
   };
+}
+
+/** The existing dressing face and static hand glyph, shared with complete
+ * V196 housings. This is a visual marker, not a new gameplay clock. */
+export function drawHubDressingClockFaceV196(ctx,{cx,cy,r}={}) {
+  if(!ctx||![cx,cy,r].every(Number.isFinite)||r<=0)return false;
+  ctx.fillStyle='#a6b1a0';ctx.beginPath();ctx.ellipse(cx,cy,r,r,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#324c50';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy-r*.65);ctx.lineTo(cx,cy);ctx.lineTo(cx+r*.50,cy);ctx.stroke();
+  return true;
 }

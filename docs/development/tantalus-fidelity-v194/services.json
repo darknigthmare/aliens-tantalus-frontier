@@ -1,0 +1,147 @@
+{
+  "schema": 194,
+  "scope": "Native main-room service conduits, ceiling cable runs and closed underfloor covers",
+  "exact": false,
+  "canonExact": false,
+  "newGeneratedImages": 0,
+  "sourceProvenance": [
+    "docs/development/tantalus-fidelity-v194/walls.json",
+    "docs/development/tantalus-fidelity-v194/surfaces.json"
+  ],
+  "sourceReferences": [
+    {
+      "asset": "sevastopol-services",
+      "pages": [
+        "https://tunde_glover.artstation.com/projects/n0qqPo",
+        "https://tunde_glover.artstation.com/projects/obooow"
+      ],
+      "observedFeature": "Three straight upper metal pipes and painted steel cladding visible on Tunde Glover actual asset board and environment ai-game-015.",
+      "sourcePromptOwner": "walls.json asset sevastopol-services",
+      "visualInspectionPerformed": true
+    },
+    {
+      "asset": "floor-kit",
+      "sourcePromptOwner": "surfaces.json asset floor-kit",
+      "observedFeature": "Frontal metal fascia reconstructed from the cited industrial floor references.",
+      "visualInspectionPerformed": true
+    }
+  ],
+  "assets": [
+    {
+      "id": "sevastopol-services",
+      "path": "assets/openai/hub/fidelity-v194/sevastopol-services.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "ead8b90f16de85d39e60cbb6de1bbaa6605f77ed3ce8271f6b68ff41b6795af3",
+      "originalPixelsPreserved": true,
+      "crops": {
+        "tube": {
+          "x": 200,
+          "y": 252,
+          "w": 800,
+          "h": 46,
+          "measuredAlphaRange": [
+            252,
+            254
+          ]
+        },
+        "mount": {
+          "x": 400,
+          "y": 80,
+          "w": 500,
+          "h": 110,
+          "measuredAlphaRange": [
+            251,
+            254
+          ]
+        }
+      }
+    },
+    {
+      "id": "floor-kit",
+      "path": "assets/openai/hub/fidelity-v194/floor-kit.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "1e331b2b3c03617864a10f4ebbf125122e59939248936f57f8d31463094c58b1",
+      "originalPixelsPreserved": true,
+      "crops": {
+        "fascia": {
+          "x": 801,
+          "y": 759,
+          "w": 677,
+          "h": 77
+        }
+      }
+    }
+  ],
+  "runtimeModule": "src/hub-decor-services-v194.js",
+  "validationModule": "scripts/verify-hub-decor-services-v194.mjs",
+  "activeNativeCoverage": {
+    "spacesWithServices": 16,
+    "occlusions": 17,
+    "ceilingCables": 8,
+    "maintenancePipe": 4,
+    "foregroundPipes": 5,
+    "consumers": [
+      "hub-circulation-v137.drawTraversalOcclusions",
+      "hub-authored-composition-v133.drawHubSteelServicesV133"
+    ],
+    "unsupportedFamiliesReturnNull": true
+  },
+  "nativeContractsPreserved": {
+    "ceiling": "V133 three 5px tubes at y144,153,162 and original mounts at y132..170, independently of legacy padded bitmap bounds.",
+    "maintenance": "V137 real doorway bypass when present, otherwise exact V133 polyline points and mounts; no new run or collision.",
+    "foreground": "Closed cover remains at floorY+8 through floorY+24; it is not an open duct or traversal plane.",
+    "projection": "Pipe sections rotate only along their existing horizontal/vertical native runs. No new perspective, shear, camera transform or actor projection.",
+    "cutouts": "Union subtraction of caller-supplied native door, grille, destination-sign and rendered-human rectangles from each native primitive. Overlapping holes remain empty.",
+    "painting": "Original raster sampled with uniform scale and cropped last tile; native context restored per primitive. Missing or wrong-size images paint nothing and return null.",
+    "persistence": "No save fields, content identifiers, player positions, contact supports or graph edges changed."
+  },
+  "retainedFamilies": [
+    {
+      "family": "vent-topology-structural-ribs-ladders-and-real-exits",
+      "exact": false,
+      "replacementProduced": true,
+      "retainedBehavior": "V142 local graph cutaway, procedural ribs and ladders, real grille exits, labels and native actor. Historical ladder crop remains unused.",
+      "replacementConstraint": "V194 replaces only each native pattern material before ribs, exits and labels; no scene overlay or graph mutation.",
+      "historicalMaterialAsset": "assets/openai/hub/vents/tantalus-duct-interior-v62.png",
+      "historicalMaterialSha256": "40d918475e48720479ab494ac4ed3eb7394dc9c5d09bfd971258aa796c943f9e",
+      "historicalMaterialDimensions": [
+        1672,
+        941
+      ],
+      "historicalActiveCrops": {
+        "wall": {
+          "x": 696,
+          "y": 568,
+          "w": 268,
+          "h": 162
+        },
+        "service": {
+          "x": 489,
+          "y": 568,
+          "w": 178,
+          "h": 162
+        }
+      },
+      "materialReplacedSeparatelyBy": "src/hub-decor-vents-v194.js",
+      "provenance": "docs/development/tantalus-fidelity-v194/vents.json"
+    },
+    {
+      "family": "functional-labels-and-highlights",
+      "replacementProduced": false,
+      "reason": "Native graph and interaction presentation remain authoritative."
+    }
+  ],
+  "status": {
+    "automatedChecks": "7 dedicated Node tests passed on source bytes, all 17 native slots, bypass parity, overlapping cutouts and readiness fallback.",
+    "visualCheck": "Standalone 1280x720 raster preview; integrated app route QA is a separate parent-owned step.",
+    "hiddenFaceOrCanonicalDimensionsKnown": false,
+    "franchiseFidelity1to1Certified": false,
+    "limitations": "Visible reference materials are adapted to the existing project service envelope. Small mounts and orthogonal joins reconstruct the project silhouette; this does not certify canonical pipe dimensions or hidden fittings."
+  }
+}

@@ -291,6 +291,7 @@ export function withHubDepthRoomsV188(Base) {
       if (!depth) return result;
       const hubRoom = this.hubRoomV188(depth.room);
       if (!hubRoom) return result;
+      this.drawTantalusDepthSectionV193?.(ctx, depth.room, hubRoom);
       const { x0, x1, zMin } = depth.room, bottom = HUB_FLOOR_Y_V188 - zMin;
       // Floor light falls off towards the wall; lane markings give the depth scale.
       const shade = ctx.createLinearGradient(0, HUB_FLOOR_Y_V188, 0, bottom);
@@ -300,8 +301,12 @@ export function withHubDepthRoomsV188(Base) {
       for (const z of [-20, -40, -60]) for (let x = x0 + 24; x < x1 - 24; x += 64) ctx.fillRect(x, HUB_FLOOR_Y_V188 - z, 34, 2);
       for (const occluder of [...this.depthOccludersV188(depth.room, hubRoom)].sort((a, b) => b.z - a.z)) this.drawDepthOccluderV188(ctx, occluder);
       if (depth.playerFirst && !depth.playerDrawn) {
-        this.depthDrawingPlayerV188 = true;
-        try { this.drawPlayer(ctx); } finally { this.depthDrawingPlayerV188 = false; depth.playerDrawn = true; }
+        // The native early pass remains the fallback for other depth scenes.
+        // Tantalus inserts the marine between the sorted far and near crew.
+        if (this.usesTantalusDepthPaintOrderV193?.(depth.room) !== true) {
+          this.depthDrawingPlayerV188 = true;
+          try { this.drawPlayer(ctx); } finally { this.depthDrawingPlayerV188 = false; depth.playerDrawn = true; }
+        }
       }
       return result;
     }
@@ -326,7 +331,7 @@ export function withHubDepthRoomsV188(Base) {
     }
     drawDepthOccluderV188(ctx, occluder) {
       if (occluder.kind === 'dropship') {
-        const { placement } = occluder, image = super.ensureHubLifeAssetsV136?.().get(placement.asset);
+        const { placement } = occluder, image = this.ensureHubLifeAssetsV136?.().get(placement.asset);
         if (!ready(image)) return;
         const source = placement.source, target = occluder.box;
         ctx.drawImage(resolveSpriteDrawableV134(image), source.x, source.y, source.w, source.h, target.x, target.y, target.w, target.h);
@@ -339,7 +344,7 @@ export function withHubDepthRoomsV188(Base) {
     drawDepthOcclusionsV188(ctx, room, depth) {
       const hubRoom = this.hubRoomV188(depth.room) || room;
       const people = [this.player, ...(this.npcs || [])].filter(actor => actor && hubDepthRoomAtV188(this.state.deck, actor.x + actor.w / 2) === depth.room);
-      for (const occluder of this.depthOccludersV188(depth.room, hubRoom)) {
+      for (const occluder of [...this.depthOccludersV188(depth.room, hubRoom)].sort((a, b) => b.z - a.z)) {
         const behind = people.filter(actor => (Number(actor.depthZ) || 0) > occluder.footprint.z1 && overlaps(spriteBox(actor), occluder.box));
         if (!behind.length) continue;
         const front = people.filter(actor => (Number(actor.depthZ) || 0) < occluder.footprint.z0 && overlaps(spriteBox(actor), occluder.box));

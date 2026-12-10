@@ -1,0 +1,76 @@
+{
+  "schema": 196,
+  "scope": "One measured upper-wall reorganization inside the existing35-space Tantalus; all35 native batch/enrichment plans remain subject to admission.",
+  "exact": false,
+  "sourceStatus": "Project blockout adaptation of existing native scenery; no claim of canonical hidden dimensions or a new passage.",
+  "baseline": "dae4e560",
+  "problem": {
+    "roomId": "dropship-hangar",
+    "installations": ["T168-E02", "T168-E03"],
+    "previousBounds": [
+      {"x":640,"y":350,"w":80,"h":56},
+      {"x":800,"y":350,"w":80,"h":56}
+    ],
+    "cause": "Both optional ground-service assemblies overlapped the actual larger V195 UD4L reservation. V195 correctly retained the authored records while declining to paint them.",
+    "unchangedAircraftReservation": {"x":138,"y":365.2519893899205,"w":744,"h":271.12997347480103},
+    "previousSearch": {"candidateSize":{"w":80,"h":56},"integerOrigins":258905,"admittedWithoutReorganization":0}
+  },
+  "approvedDelta": {
+    "plaque": {"from":{"x":510,"y":190,"w":260,"h":40},"to":{"x":510,"y":132,"w":260,"h":40},"support":"Existing overhead section band x0..1280,y132..174; plate bottom172."},
+    "batch": [
+      {"id":"T168-E02","kind":"hydraulic-accumulator","bounds":{"x":632,"y":190,"w":80,"h":56},"supportId":"hangar-observation"},
+      {"id":"T168-E03","kind":"battery-charger","bounds":{"x":724,"y":190,"w":80,"h":56},"supportId":"hangar-observation"}
+    ],
+    "retainedSupplies": [
+      {"role":"ground-support-kit","fromY":240,"toY":250,"x":630,"w":72,"h":59.91724137931035,"bottom":309.9172413793103},
+      {"role":"flight-checklists","fromY":240,"toY":250,"x":710,"w":80,"h":57.47899159663866,"bottom":307.47899159663865},
+      {"role":"gantry-service-tools","fromY":240,"toY":250,"x":794,"w":72,"h":59.91724137931035,"bottom":309.9172413793103}
+    ],
+    "automaticFittings": [
+      {"id":"T177-E01","fromX":800,"toX":816,"y":194,"w":40,"h":24},
+      {"id":"T177-E02","fromX":872,"toX":888,"y":194,"w":40,"h":24}
+    ],
+    "bonusLegacyFitting": {"kind":"lamp","role":"flight-safety","bounds":{"x":450.8,"y":191,"w":70.4,"h":12},"reason":"Moving the nameplate releases this genuinely clear native left-hand lamp. It does not add a new authored content ID."},
+    "clearances": {
+      "batchToRetainedSupplyBodyY":4,
+      "batchBodiesGapX":12,
+      "nativeBatchEnvelope":4,
+      "nativeFurnitureEnvelope":3,
+      "nativeEnrichmentEnvelope":6,
+      "hydraulicsEnvelopeToViewportReservedEdgeX":4,
+      "sensorEnvelopeToBoothReservedEdgeX":2,
+      "lowestSupplyBodyToDeckTopY":6.0827586206897
+    }
+  },
+  "assemblyContract": [
+    "The actual plaque getter and the final room-sign reservation both use y132.",
+    "Configure the three retained supplies at y250 before native legacy materialization.",
+    "Reserve the two future80x56 equipment bodies during both legacy-furniture assembly stages. Each native furniture filter still applies its3px candidate clearance.",
+    "Remove exclusively the two allocationOwnerV196=hangar-upper-service-wall temporary reservations after furniture filtering and before rebuilding workstation/clinical/service/batch/enrichment plans.",
+    "Admit the two batch assemblies with their own native4px envelope against every real reservation and retained furnishing. Rebuild enrichment after those admitted batch clearances.",
+    "Explicit editor/test entry injections are never rewritten by the default-entry revision. A bad authored pose continues to fail normal admission.",
+    "The old decorative rear vent is refused because it would occupy the newly allocated equipment bay; the real crawl vent remains at90,258,132,58 with its original ID and route."
+  ],
+  "metricsAndRoutes": {
+    "actor": {"width":44,"standingHeight":92,"crouchedHeight":52,"jumpVelocity":665,"gravity":1900,"idealJumpRise":116.375},
+    "observation": {"id":"hangar-observation","bounds":{"x":70,"y":316,"w":1210,"h":20},"ladder":{"id":"hangar-observation-link","x":160,"top":316,"bottom":624,"w":48},"nativeOpeningX":[126,194]},
+    "maintenance": {"id":"hangar-maintenance-alcove-v133","bounds":{"x":980,"y":440,"w":300,"h":20},"ladder":{"id":"hangar-maintenance-access-v133","x":988,"top":440,"bottom":624,"w":44}},
+    "underpass": {"betweenDeckBottom":336,"andLowerFeet":440,"clearance":104,"standingActorSpare":12,"newSurface":false},
+    "nativeChecksRequired": [
+      "From the floor, climb the actual west ladder160 to observation316, walk to the service wall and actual booth, then return and descend.",
+      "From the floor, climb the actual east ladder988 to maintenance440, remain outside the existing electrical hazard, then descend.",
+      "Read the two real lower portal apertures and all four actual stiles from the paired door/mount plans; no equipment may intersect them.",
+      "Compare loaded and pending-image paint receipts; fixed equipment and its wall mounts must retain the same final admission coordinates."
+    ]
+  },
+  "preserved": ["Native IDs and schema52 saves", "Aircraft source, silhouette, physical segments and parking bounds", "Both actual lower door sockets/paired apertures/arrivals", "Native ladders, platforms and service vent", "NPC rails and interactions", "Electrical hazard", "Existing depth projection and actor paint order", "All original batch100 ledger records"],
+  "tests": {"node":"node --test scripts/verify-tantalus-level-layout-v196.mjs","browser":"Targeted native west/east hangar routes in the V196 validation pass; screenshots and executed fixtures remain separate from unit admissions."},
+  "evidenceStatus": {
+    "nativeAdmission":"Passed: five integrated V196 cases exercise actual35-space composition, native admission, mounting/portal clipping and loaded/pending painters; both historical batch/equipment suites pass another eleven cases. Three narrowly updated legacy life/dressing/furnishing suites pass23 cases and the unchanged composition suite passes13 cases.",
+    "activeCoverage":{"spaces":35,"batchAdmitted":100,"enrichmentAdmitted":100,"primitiveBatchRasterBodies":87,"retainedAtlasBodies":13,"serviceAssemblies":31,"batchOmitted":0,"enrichmentOmitted":0},
+    "historicalCounterproof":"Explicit unmodified V168 entries retain the exact V195 outcome98=85primitive+13atlas; only E02/E03 at350 conflict with parked-vehicle. Substituting only the immutable V139 vehicle reservation re-admits those exact old poses. Historical V195 documents remain unchanged.",
+    "visualReview":"Final gallery inspected: final-frames passed41/41 frames with identical source pins and no page errors. The final hangar rail frame, observation316, maintenance alcove440, booth return and actual jump beneath the overhead tray have been reviewed. The plate rests inside its structural band, both reinstated assemblies and all three retained kits are visible, both ladder approaches and both lower portal frames remain clear. The existing open guardrail naturally crosses the lower rear-wall kits; the standing actor fits beneath the upper deck on the104px lower route.",
+    "nativeTraversal":"Passed: final-routes records nine checks with identical source pins and no page errors. Six real native climb routes reach cryo376, vehicle370, reactor328, life-support376, hangar observation316 and hangar alcove440 from declared floor starts, without later actor-pose injection. The moved cryo hatch is entered and exited with native E, returning to the actual376 landing. Booth E is unavailable from the floor and while airborne, available grounded on observation316, and cancellation preserves that real platform pose. The extra native jump checks the overhead tray cutout; all1389 overlapping opaque actor pixels are reserved and zero are painted over by the tray.",
+    "coverageReferences":["coverage.md","coverage.json"]
+  }
+}

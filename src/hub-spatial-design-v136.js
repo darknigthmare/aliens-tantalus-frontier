@@ -1,3 +1,4 @@
+import { getHubEvacuationReservationsV196 } from './hub-evacuation-bay-v196.js';
 import { HUB_DECKS } from './hub-game.js';
 import { HUB_ANNEXES_V137 } from './hub-annex-registry-v137.js';
 import { HUB_SHIP_SPACE_BY_ID_V137, getHubShipConnectionsForRoomV137, getHubShipConnectionsForSpaceV137 } from './hub-ship-layout-v137.js';
@@ -106,6 +107,7 @@ export function getHubSpatialPlanV136(room, { doors = [], ladders = [], vents = 
     reserve({ x: vent.x - 64, y: vent.y, w: vent.w + 128, h: vent.h }, 'vent-approach', 0);
   }
   for (const platform of platforms) if (platform.type !== 'floor' && platform.role !== 'floor') reserve(platform, 'maintenance-deck', 8);
+  reservations.push(...getHubEvacuationReservationsV196(room));
   const presentation = getHubRoomPresentationV119(room, depthEnabled);
   return { id: room.id, bounds: { x, y: ceilingY, w: width, h: floorY - ceilingY }, planes,
     presentationMode: presentation.presentationMode, projection: {
@@ -163,7 +165,7 @@ export function drawHubSpatialFloorV136(ctx, room, options = {}) {
 /** Wall posts end on the rear service plinth, not on the actor's feet. The
  * low, continuous base gives small props a common support and keeps the walk
  * lane distinct from cabinets, back-wall screens and painted false floors. */
-export function drawHubSpatialFrameV136(ctx, room) {
+export function drawHubSpatialFrameV136(ctx, room, { serviceFloorPainter=null, framePainter=null }={}) {
   const plan = getHubSpatialPlanV136(room);
   if (!ctx || !plan) return null;
   const { x, w } = plan.bounds, { ceilingY: top, rearWallBaseY: base, walkY: floor } = plan.planes;
@@ -171,6 +173,7 @@ export function drawHubSpatialFrameV136(ctx, room) {
   const serviceFloor = ctx.createLinearGradient(0, base, 0, floor);
   serviceFloor.addColorStop(0, '#15282d'); serviceFloor.addColorStop(1, '#0b1a1e');
   ctx.fillStyle = serviceFloor; ctx.fillRect(x, base, w, floor - base);
+  serviceFloorPainter?.(ctx,room,plan);
   ctx.strokeStyle = 'rgba(83,111,111,.18)'; ctx.lineWidth = 1;
   for (let seamX = x - 160; seamX < x + w + 160; seamX += 160) line(ctx, [
     [seamX + (base - floor) * (plan.floorMode === 'parallel-oblique' ? plan.projection.dxPerY : 0), base], [seamX, floor]]);
@@ -179,6 +182,7 @@ export function drawHubSpatialFrameV136(ctx, room) {
   ctx.fillStyle = '#16272b'; ctx.fillRect(x, top - 54, w, 42);
   ctx.fillStyle = '#43595b'; ctx.fillRect(x, top - 52, w, 3);
   ctx.fillStyle = '#2d4145'; ctx.fillRect(x, top - 17, w, 5);
+  framePainter?.(ctx,room,plan);
   ctx.strokeStyle = '#0c1b20'; ctx.lineWidth = 2;
   for (let offset = 10; offset < w; offset += 160) {
     const panelWidth = Math.min(136, w - offset - 10); if (panelWidth <= 0) continue;
@@ -252,17 +256,21 @@ export function withHubSpatialDesignV136(Base) {
     }
     drawModularRoomV56(ctx, room, phase) {
       if (this.editorPlaytest || phase !== 'back') return super.drawModularRoomV56(ctx, room, phase);
-      return Boolean(drawHubSpatialFrameV136(ctx, room));
+      return Boolean(drawHubSpatialFrameV136(ctx, room, {serviceFloorPainter:this.paintHubRearServiceFloorV196?.bind(this),framePainter:this.paintTantalusCeilingFrameV196?.bind(this)}));
     }
     drawDepthFloorV116(ctx) {
       if (this.editorPlaytest || this.useGlobalFloor === false) return super.drawDepthFloorV116(ctx);
       const annex = this.currentAnnexV71?.(), rooms = annex ? [{ ...annex, xStart: 0 }] : HUB_DECKS[this.state?.deck || 0].rooms;
       this.hubSpatialFloorsV136 ||= new Map();
-      for (const room of rooms) this.hubSpatialFloorsV136.set(room.id, drawHubSpatialFloorV136(ctx, room, { enabled: this.depthPresentationV116 }));
+      for (const room of rooms) {
+        const model = drawHubSpatialFloorV136(ctx, room, { enabled: this.depthPresentationV116 });
+        this.paintHubDecorFloorV194?.(ctx, room, model);
+        this.hubSpatialFloorsV136.set(room.id, model);
+      }
     }
     drawHubSpatialRearV136(ctx, room) {
       if (this.editorPlaytest) return false;
-      return Boolean(drawHubSpatialFrameV136(ctx, room));
+      return Boolean(drawHubSpatialFrameV136(ctx, room, {serviceFloorPainter:this.paintHubRearServiceFloorV196?.bind(this),framePainter:this.paintTantalusCeilingFrameV196?.bind(this)}));
     }
     drawTraversalLadder(ctx, ladder) {
       return this.editorPlaytest ? super.drawTraversalLadder(ctx, ladder) : drawHubSpatialLadderV136(ctx, ladder);
@@ -293,7 +301,7 @@ export function withHubSpatialDesignV136(Base) {
       const portal = getHubRecessedPortalV136({ x: door.x - width / 2, y: floor - height, w: width, h: height });
       const b = portal.target, progress = Math.max(0, Math.min(1, finite(door.progress)));
       ctx.save();
-      const interior = drawHubElevatorDoorV142(ctx, image, b, progress);
+      const interior = drawHubElevatorDoorV142(ctx, image, b, progress, {materialPainter:this.paintHubDecorElevatorCabinV195?.bind(this)});
       const playerX = this.player ? this.player.x + this.player.w / 2 : Number.NaN;
       if (Math.abs(playerX - door.x) < 520 && door.shaftLabel) {
         ctx.font = '700 10px ui-monospace, monospace';

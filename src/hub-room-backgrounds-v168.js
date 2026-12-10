@@ -199,7 +199,7 @@ export function drawHubRoomBackgroundV168(ctx, room, model, options = {}) {
   if (!plan || !ctx || !plan.regions.length) return plan;
   ctx.save(); ctx.beginPath();
   for (const r of plan.regions) ctx.rect(r.x, r.y, r.w, r.h);
-  ctx.clip(); lining(ctx, plan);
+  ctx.clip(); if(options.shell?.materialVersion!==195)lining(ctx, plan);
   for (const light of plan.lights) {
     rect(ctx, plan, '#11242a', light.x - 3, light.y - 3, light.w + 6, light.h + 6);
     rect(ctx, plan, plan.material.edge, light.x - 1, light.y - 1, light.w + 2, light.h + 2);

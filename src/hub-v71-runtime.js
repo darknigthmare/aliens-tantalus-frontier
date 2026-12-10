@@ -571,7 +571,8 @@ export class HubGame extends HubGameV62 {
       : finishing ? closingHubDoorProgressV142(closing.elapsed, closing.duration) : 0;
     const npcProgress = this.npcAnnexDoorDemandV159?.(annex.id) || 0;
     const progress = Math.max(nativeProgress, npcProgress);
-    const receipt = drawHubDoorFaceV142(ctx, image, { ...face, source: source || face.source }, { progress, active });
+    const receipt = this.paintHubDecorDoorV194?.(ctx, face, { progress, active })
+      || drawHubDoorFaceV142(ctx, image, { ...face, source: source || face.source }, { progress, active });
     if (receipt) this.hubDoorDrawsV142.set(`${annex.id}:${door.endpointId || 'primary'}:${local ? 'annex' : 'parent'}`,
       { ...receipt, annexId: annex.id, endpointId: door.endpointId || null, local, stage: opening ? 'opening' : finishing ? 'closing' : npcProgress > 0 ? 'npc-transit' : 'closed' });
     return receipt;
@@ -1396,8 +1397,9 @@ export class HubGame extends HubGameV62 {
   drawAnnexPropLayerV71(ctx, annex, image) {
     const source = annex.art.alphaBounds.prop;
     const fitted = fitHubBitmapV72(source, annex.station.bounds);
-    const painted = imageReady(image);
-    if (painted) this.drawCroppedBitmapV72(ctx, image, source, annex.station.bounds);
+    const decor = this.paintHubDecorFurnishingV194?.(ctx, annex.propPlacementV139, { roomId: annex.id });
+    const painted = Boolean(decor || imageReady(image));
+    if (!decor && imageReady(image)) this.drawCroppedBitmapV72(ctx, image, source, annex.station.bounds);
     this.annexNativePlacementRenderedV139 = {
       schema: 139, roomId: annex.id, painted,
       omittedReason: painted ? null : 'native-image-not-ready',
@@ -1405,6 +1407,7 @@ export class HubGame extends HubGameV62 {
       source: { x: source[0], y: source[1], w: source[2] - source[0], h: source[3] - source[1] },
       target: { ...fitted }, stationBounds: { ...annex.station.bounds },
       placement: clone(annex.propPlacementV139 || null),
+      ...(decor ? { decorV195: clone(decor) } : {}),
       layout: clone(annex.annexRuntimeGeometryV139 || null), frameTime: this.animationTime
     };
     if (!painted) return;

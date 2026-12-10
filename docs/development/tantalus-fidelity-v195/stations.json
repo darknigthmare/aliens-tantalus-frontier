@@ -1,0 +1,1362 @@
+{
+  "schema": 195,
+  "lot": "eleven-role-specific-native-stations",
+  "baselineRevision": "6480506e",
+  "state": "produced-integrated-source-and-native-model-tests-pass;browser-evidence-pending",
+  "exact": false,
+  "canonExact": false,
+  "scope": {
+    "annexStations": 10,
+    "mainStations": [
+      "sensor-array"
+    ],
+    "newOriginalPngs": 4,
+    "admittedSourceCells": 11
+  },
+  "problem": "Ten specialized annex station silhouettes and the sensor fallback remained on the inherited atlas. A short generic desk could not reproduce their full-height physical cabinet caps or the forensic mattress.",
+  "references": [
+    {
+      "id": "Liam-Tart-Torrens",
+      "page": "https://pogop.artstation.com/projects/Ze1zN",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/000/613/363/large/liam-tart-alien-cryowalls-01.jpg?1428568631",
+      "observed": "Published textured Torrens model: recessed three-CRT console, physical switch banks, molded cladding, lower closed cabinet. Wireframe excluded.",
+      "adapted": "Freestanding role cabinets, top caps, drawer layouts and extra screen counts are Tantalus assemblies, not exact shipped models."
+    },
+    {
+      "id": "Tunde-Glover-HQ",
+      "page": "https://tunde_glover.artstation.com/projects/obooow",
+      "observed": "Inspected environment17 Marshal HQ production screenshot: physical desk monitors, cassette/data units, switches and cabinets.",
+      "adapted": "Logistics/records/security/range/evacuation arrangements serve custom Tantalus roles.",
+      "image": "https://cdna.artstation.com/p/assets/images/images/069/672/112/large/tunde-glover-ai-game-018.jpg?1700696056"
+    },
+    {
+      "id": "Tunde-Glover-engineering",
+      "page": "https://tunde_glover.artstation.com/projects/n0qqPo",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/069/831/117/large/tunde-glover-ai-scrapbook-002-large.jpg?1701118159",
+      "observed": "Published engineering kit has paired chamfered access faces, central service spine, peripheral hardware and parallel pipes.",
+      "adapted": "Pressure gauge/valve/tank composition and processor rack arrangement are project functional adaptations; no exact pressure-console source identity is claimed."
+    },
+    {
+      "id": "Brad-Wright-autopsy",
+      "page": "https://www.artstation.com/artwork/xJbym",
+      "image": "https://cdna.artstation.com/p/assets/images/images/000/407/398/large/brad-wright-android-autopsy.jpg?1421270808",
+      "observed": "Production concept painted upper panel shows treatment/autopsy table, yellow end rail, lift support, monitor poles and utility equipment. Lower wireframe not treated as texture.",
+      "adapted": "Empty side elevation and test cabinetry are reconstructions. Concept is not proof of a final shipped mesh or canonical dimensions."
+    },
+    {
+      "id": "Brad-Wright-clinical",
+      "page": "https://www.artstation.com/artwork/0qgPV",
+      "image": "https://cdna.artstation.com/p/assets/images/images/007/511/942/large/brx-wright-hospital-ward-01.jpg?1506634133",
+      "observed": "Clinical ward concept supplies white angular cabinets, recessed panels and restrained control fittings.",
+      "adapted": "Bioforge is a sealed service cabinet, not a purported canonical biological tank or whole-room quarantine pod."
+    }
+  ],
+  "generation": [
+    {
+      "family": "command",
+      "prompt": "Create one clean transparent production sprite atlas with SIX DISTINCT complete functional command station cabinets for a strict side-scrolling game set on a ship in the Alien/Alien Isolation production design language. Use the attached actual published environment and Torrens model as donor designs: the cream/charcoal Marshal HQ console, cassette modules, yellow square switches and drawer cabinets in reference1, and the recessed CRT housings/switch panels and curved molded cabinet edges on the TEXTURED LEFT model of reference2. Ignore all people, room architecture, floor and wireframe duplicate. These are carefully adapted assemblies for different ship tasks, not new room scenes. Exactly a3column by2row layout with very wide transparent gutters, every piece fully isolated and all feet included. TOP LEFT logistics station: full broad freestanding gray/cream rectangular control cabinet with2side-by-side recessed dark CRTs in its upperhalf and two large lower stock drawers, compact small button strip near mid-height. TOP CENTER records station: full broad freestanding cabinet with one small upper recessed CRT and a file slot, and a wide orderly bank of physical shallow document drawers below, copied utilitarian cassette/cubby shapes. TOP RIGHT security station: full broad freestanding control cabinet with FOUR small recessed CRTs in a2by2bank across its upperhalf, physical cassette recorders at right and closed lower cabinet doors. BOTTOM LEFT range-safety control: freestanding broad cabinet with one recessed upper CRT, a physical protected red stop switch at right and yellow square controls at mid-height, closed lower drawers. BOTTOM CENTER evacuation control: broad freestanding cabinet with one upper CRT, paired large protected toggles and a small physical handset/control module, solid lower closed cabinet, restrained red emergency fittings. BOTTOM RIGHT signal-analysis station: broad freestanding cabinet with THREE recessed upper CRTs, center slightly larger than side screens, compact tuning dials and small square control strip at mid-height, lower service drawers. Each entire object is a roughly1.5units wide to1unit high complete cabinet, flat broad solid metal top cap across whole width, no independent tiny monitor projecting above it. They are substantial equipment cabinets around1.6m tall in game, NOT short office tables. A uniform thin low toe plinth touches the floor with feet. All screens blank dark glass for live game overlays, no fake writing or printed symbols. Exact FRONTAL ORTHOGRAPHIC ELEVATION for all6: no visible receding side or large top plane, no perspective convergence, no isometric projection. Realistic restrained aged cream paint, charcoal inset bezels, dull gray metal and fine controls matching references, neutral material lighting, no glow fog, no cast shadow plane. No labels, captions, grid lines, watermarks or logos. Genuine transparent alpha background and gutters. Complete separate silhouettes must fit inside their own six rectangular cells with clear margins; no component touching another."
+    },
+    {
+      "family": "clinical",
+      "prompt": "Create exactly THREE complete isolated clinical equipment sprites, for a strict side-view 2D game, using the actual Alien Isolation production concept images attached. Match the white/angular clinical furniture, slim framed devices, medical monitor poles and industrial lab equipment visible in references1 and2; preserve that identity, not a futuristic fantasy cryopod. Layout THREE separate horizontal rows in a wide landscape atlas, with generous completely transparent gutters and no overlapping source rectangles. TOP ROW: synthetic diagnostic work station assembled from the real autopsy-room small monitoring/support equipment in reference1, a complete freestanding pale-gray rectangular cabinet with flat full-width solid top cap, one recessed dark monitor at upper left, orderly small test connectors/sockets and probes at upper right, small square physical controls at reachable mid-height, closed lower drawers and floor plinth. Broad cabinet around1.6wide to1high, frontal ortho elevation. MIDDLE ROW: ONE EMPTY complete autopsy/treatment TABLE from reference1, exact LONG SIDE ORTHOGRAPHIC ELEVATION, a long flat padded light-gray horizontal mattress on a narrow ivory structural bed frame, the yellowish short end guardrail and articulated mechanical pedestal/support/low wide foot present in the concept, and ONE small monitor on a slender rear pole at the RIGHT end, complete pole and screen. The actual flat long mattress top must remain clearly visible and horizontal; a human-length bed/table, NOT a sealed cryobed or examination chair, no canopy, no cylinder scanner, no patient, no surgical tools or gore, no draped cloth. Bottom feet and entire monitor are fully included; longest bed dimension horizontal. BOTTOM ROW: a biological containment control cabinet, complete freestanding pale gray closed service cabinet using the real clinical ward equipment panels seen in reference2 and clinical modules from reference1, one sealed opaque front compartment at left, one small dark recessed control screen and small physical rotary/square controls at right, solid lower plinth and full-width top cap, broad1.5wide to1high; do not make a whole-room quarantine pod or a transparent tank. All3 in the same restrained neutral white/gray clinically aged material family, a few dark bezels and small muted yellow fittings, no saturated blue fantasy surfaces. Perfect frontal/long-side orthographic elevations, no vanishing points, no visible receding faces, no large visible top planes except the thin mattress edge. No room architecture, walls, floor, people, text, letters, labels/logos, drawn UI, or shadows outside objects. Dark screens blank for native runtime readings. True transparent alpha around each independent full object, large separated row gutters and all parts inside their respective rows. Reference1 has a second wireframe panel below: ignore that drawing as texture and use only visible modeled furniture identity."
+    },
+    {
+      "family": "systems",
+      "prompt": "Create exactly TWO complete freestanding equipment cabinets as isolated transparent game sprites, in side-by-side separate cells with wide transparent gutter. Authoritative donor designs are the attached actual Alien Isolation engineering kit board: the two chamfered engineering access panels, three pipe runs, central service spine and lower flexible conduits; and the physical cassette/control modules in Marshal HQ screenshot reference2. LEFT OBJECT: one broad engineering pressure/decontamination control cabinet, about1.55units wide to1unit high, flat complete solid top cap across full width, two vertically mounted small steel tanks at far left, one large real round pressure gauge near upper left-center, a physical valve wheel below, one recessed small dark CRT at upper right with a compact square switch strip, authentic small pipe runs/valve connections inside its frame, two closed lower service covers, sturdy low full-width floor plinth. Copy utilitarian actual pipe/plate hardware from source; this is a cabinet, no actual airlock doorway or background. RIGHT OBJECT: one tall computer service rack, about1.0units wide to1unit high, floor-standing rectangular frame, flat complete top cap, two columns of authentic physical cassette/data recorder modules, one small recessed dark CRT near upper-middle, rows of flat ventilation slots and lower closed service covers; practical 1970s computers, no modern RGB server. A small restrained square switch/indicator strip at mid-height. Both exact strict FRONT ORTHOGRAPHIC ELEVATIONS, all verticals parallel, no visible receding side/top planes, entire objects and feet included. Neutral aged offwhite cladding, dark gray metal frames and black inset components, small worn brass/gray industrial fittings, realistic production game material, restrained wear and even neutral lighting. Blank dark CRT glass, no fake writing, no diagram or labels, no people, no room/floor/wall, no smoke, no wires trailing beyond the cabinet frame, no cast shadow plane, no logos/captions/grid lines. True transparent alpha outside both independent complete silhouettes and in the gap. Do not copy any hovercraft/vehicle from the reference board."
+    },
+    {
+      "family": "autopsy-final",
+      "prompt": "Create ONE complete empty autopsy table as an isolated production game sprite, accurately based on the visible central treatment/autopsy table in attached Alien Isolation production concept by Brad Wright (the upper painted image, not the lower room wireframe). Exact LONG SIDE ORTHOGRAPHIC ELEVATION for a2D side-view game, toe end LEFT, head end RIGHT. Preserve the reference's light gray long flat padded mattress and ivory narrow structural rim, yellowish short end guardrail at LEFT, articulated mechanical lift pedestal with low wide floor feet, slim monitor pole and dark screen at RIGHT. No people, corpse, surgical tools, draped cloth, canopy, scanner arch or room. The entire mattress must be perfectly horizontal. CRITICAL HUMAN PROPORTIONS: usable mattress length about2.1m, mattress surface about0.85m above floor, raised monitor top about1.55m above floor. The pedestal therefore must be tall enough that foot-to-mattress height is roughly40percent of usable mattress length; NOT a long low coffee table or low stretcher. Total sprite width toheight about1.5:1 due the raised medical monitor. All complete feet and whole pole/monitor inside frame with generous transparent padding. No receding end face, no perspective convergence, no isometric projection; thin mattress edge seen from side. Neutral realistic aged offwhite/gray paint and metal, restrained yellow end fittings, even material light with no outer shadows/glow. Screen blank black glass for native readings, no fake text, labels or logos. True transparent alpha background, no floor or wall. This is projection reconstruction of visible furniture identity; do not invent hardware or pretend to have measured a hidden mesh."
+    }
+  ],
+  "technical": {
+    "projection": "Whole frontal cabinet elevations and a strict long-side forensic table. Isotropic scale only; no room screenshot becomes a prop.",
+    "alpha": "Original generated RGBA copied intact. Actual alpha>=192 bottom defines each source foot. Every physical top sample is verified opaque at alpha>=192.",
+    "screens": "17 measured dark-glass rectangles. Optional native paintScreen callback is clipped after each housing; outside native labels/state/action handling stay live.",
+    "physics": "Full cases have rigid caps, morgue has its true flat mattress. Sensor keeps native40px physical worktop and a dedicated new three-CRT body.",
+    "humanScale": "92px marine is approximately1.8m. Morgue usable mattress117.01px exceeds110px; top46.69px above floor is near adult waist height.",
+    "interaction": "Old E envelopes retained for ten annexes and sensor. Props, cap/mattress collider and source update together; existing IDs, floors, routes, ladders, cargo and saves remain native.",
+    "unadmitted": "The middle table in stations-clinical.png is not an admitted crop because its pedestal was too low. The two other clinical cells are used; a new dedicated stations-autopsy.png supplies the correctly proportioned table."
+  },
+  "integration": {
+    "helper": "src/hub-decor-stations-v195.js",
+    "nativeAnnexFactory": "src/hub-annex-runtime-geometry-v139.js",
+    "sensorFactory": "src/hub-prop-placements-v136.js",
+    "drawHost": "src/hub-v71-runtime.js#drawAnnexPropLayerV71",
+    "runtimeCallback": "paintHubDecorFurnishingV194 wrapper195",
+    "snapshot": "annexNativePlacementRenderedV139.placement plus decorV195 receipt",
+    "physicalPolicy": "Eleven source-specific admissions; changed cap/mattress geometry is explicit, never claimed unchanged."
+  },
+  "verification": {
+    "command": "node --test --test-isolation=none --test-reporter=spec scripts/verify-hub-annex-runtime-geometry-v139.mjs scripts/verify-hub-decor-stations-v195.mjs",
+    "date": "2026-12-10",
+    "result": "13 tests passed:7 existing native geometry checks plus6 new source/admission/render tests.",
+    "coverage": [
+      "4 pinned original RGBA files and11 actual alpha feet/caps",
+      "17 screen crops inside dark glass",
+      "Actual ten native annex factories use new assets and source/collider bundles",
+      "Native sensor factory uses new source with exactly40px worktop",
+      "Adult forensic mattress length/open clearance/waist-height support",
+      "Native landing on each new top and floor624",
+      "Old saves retain pose and opaque fields then settle under native gravity",
+      "IDs, canonical cargo/doors/route/ladder objects preserved",
+      "New bitmap sampling and proving-ground native renderer",
+      "Missing/wrong-size/stretched/legacy mismatch and exception-balanced drawing"
+    ],
+    "limit": "This is source and native model verification. Real E inspections, returns and final screenshots are separately collected browser evidence."
+  },
+  "limits": [
+    "All sources exact:false/canonExact:false; no measured1:1 franchise mesh or texture extraction is claimed.",
+    "Donor design, new project assembly and canonical physical dimensions are different claims.",
+    "No clinical table is replaced by a cryobed and no tall specialized case is forced into a short generic desk.",
+    "Produced source cells are distinct from observed runtime consumers."
+  ],
+  "assets": [
+    {
+      "id": "stations-command",
+      "path": "/assets/openai/hub/fidelity-v195/stations-command.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2198184,
+      "sha256": "6f9c46a28eec9f2dfa9362bc6a6615dfbc27ff470e6cdac41737ae779642e23b",
+      "exact": false
+    },
+    {
+      "id": "stations-clinical",
+      "path": "/assets/openai/hub/fidelity-v195/stations-clinical.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1403283,
+      "sha256": "eb35c84eb9ac047ecfc664d7d3229a9059e49a1ec23fcdd12c88ed0a0a7a5690",
+      "exact": false
+    },
+    {
+      "id": "stations-systems",
+      "path": "/assets/openai/hub/fidelity-v195/stations-systems.png",
+      "width": 1905,
+      "height": 825,
+      "bytes": 2171819,
+      "sha256": "7d89ddd95b7a13406e4b3e24941029ac302e994918c9cef8a97f8296b8637138",
+      "exact": false
+    },
+    {
+      "id": "stations-autopsy",
+      "path": "/assets/openai/hub/fidelity-v195/stations-autopsy.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1488737,
+      "sha256": "8d2cc7aadf751b473d67c97fb315d524349ea257a852b440dad1e8b7f6dfb894",
+      "exact": false
+    }
+  ],
+  "cells": {
+    "arrival-airlock": {
+      "id": "arrival-airlock-station-v195",
+      "roomId": "arrival-airlock",
+      "asset": "/assets/openai/hub/fidelity-v195/stations-systems.png",
+      "assetId": "stations-systems",
+      "source": {
+        "x": 60,
+        "y": 127,
+        "w": 1036,
+        "h": 686
+      },
+      "footSourceY": 683,
+      "collisionTopSource": {
+        "x": 6,
+        "y": 7,
+        "w": 1024
+      },
+      "role": "pressure-decontamination-control",
+      "reference": "Tunde-Glover-engineering-kit",
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "sourceStatus": "published-production-design-donor;orthographic-role-specific-Tantalus-assembly",
+      "collisionPolicy": "measured-solid-cap-top;native-one-way-support",
+      "screenRects": [
+        {
+          "x": 678,
+          "y": 130,
+          "w": 144,
+          "h": 107
+        }
+      ]
+    },
+    "logistics": {
+      "id": "logistics-station-v195",
+      "roomId": "logistics",
+      "asset": "/assets/openai/hub/fidelity-v195/stations-command.png",
+      "assetId": "stations-command",
+      "source": {
+        "x": 39,
+        "y": 50,
+        "w": 443,
+        "h": 443
+      },
+      "footSourceY": 440,
+      "collisionTopSource": {
+        "x": 15,
+        "y": 7,
+        "w": 414
+      },
+      "role": "stock-control-and-physical-cargo-drawers",
+      "reference": "Liam-Tart-Torrens-console+Tunde-Glover-HQ",
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "sourceStatus": "published-production-design-donor;orthographic-role-specific-Tantalus-assembly",
+      "collisionPolicy": "measured-solid-cap-top;native-one-way-support",
+      "screenRects": [
+        {
+          "x": 111,
+          "y": 107,
+          "w": 99,
+          "h": 81
+        },
+        {
+          "x": 248,
+          "y": 107,
+          "w": 99,
+          "h": 81
+        }
+      ]
+    },
+    "mire-archives": {
+      "id": "mire-archives-station-v195",
+      "roomId": "mire-archives",
+      "asset": "/assets/openai/hub/fidelity-v195/stations-command.png",
+      "assetId": "stations-command",
+      "source": {
+        "x": 547,
+        "y": 50,
+        "w": 441,
+        "h": 443
+      },
+      "footSourceY": 440,
+      "collisionTopSource": {
+        "x": 14,
+        "y": 7,
+        "w": 412
+      },
+      "role": "physical-record-drawers-and-terminal",
+      "reference": "Liam-Tart-Torrens-console+Tunde-Glover-HQ",
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "sourceStatus": "published-production-design-donor;orthographic-role-specific-Tantalus-assembly",
+      "collisionPolicy": "measured-solid-cap-top;native-one-way-support",
+      "screenRects": [
+        {
+          "x": 146,
+          "y": 105,
+          "w": 82,
+          "h": 82
+        }
+      ]
+    },
+    "synthetic-bay": {
+      "id": "synthetic-bay-station-v195",
+      "roomId": "synthetic-bay",
+      "asset": "/assets/openai/hub/fidelity-v195/stations-clinical.png",
+      "assetId": "stations-clinical",
+      "source": {
+        "x": 543,
+        "y": 17,
+        "w": 452,
+        "h": 314
+      },
+      "footSourceY": 310,
+      "collisionTopSource": {
+        "x": 11,
+        "y": 6,
+        "w": 430
+      },
+      "role": "synthetic-diagnostics-and-test-connectors",
+      "reference": "Brad-Wright-android-autopsy-concept",
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "sourceStatus": "published-production-design-donor;orthographic-role-specific-Tantalus-assembly",
+      "collisionPolicy": "measured-solid-cap-top;native-one-way-support",
+      "screenRects": [
+        {
+          "x": 60,
+          "y": 68,
+          "w": 99,
+          "h": 63
+        }
+      ]
+    },
+    "cctv": {
+      "id": "cctv-station-v195",
+      "roomId": "cctv",
+      "asset": "/assets/openai/hub/fidelity-v195/stations-command.png",
+      "assetId": "stations-command",
+      "source": {
+        "x": 1053,
+        "y": 50,
+        "w": 443,
+        "h": 443
+      },
+      "footSourceY": 440,
+      "collisionTopSource": {
+        "x": 14,
+        "y": 7,
+        "w": 413
+      },
+      "role": "four-screen-security-recording-bank",
+      "reference": "Liam-Tart-Torrens-console+Tunde-Glover-HQ",
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "sourceStatus": "published-production-design-donor;orthographic-role-specific-Tantalus-assembly",
+      "collisionPolicy": "measured-solid-cap-top;native-one-way-support",
+      "screenRects": [
+        {
+          "x": 100,
+          "y": 77,
+          "w": 64,
+          "h": 52
+        },
+        {
+          "x": 207,
+          "y": 77,
+          "w": 64,
+          "h": 52
+        },
+        {
+          "x": 100,
+          "y": 172,
+          "w": 64,
+          "h": 52
+        },
+        {
+          "x": 207,
+          "y": 172,
+          "w": 64,
+          "h": 52
+        }
+      ]
+    },
+    "proving-ground": {
+      "id": "proving-ground-station-v195",
+      "roomId": "proving-ground",
+      "asset": "/assets/openai/hub/fidelity-v195/stations-command.png",
+      "assetId": "stations-command",
+      "source": {
+        "x": 42,
+        "y": 537,
+        "w": 440,
+        "h": 453
+      },
+      "footSourceY": 450,
+      "collisionTopSource": {
+        "x": 14,
+        "y": 6,
+        "w": 411
+      },
+      "role": "range-safety-control-with-protected-stop",
+      "reference": "Liam-Tart-Torrens-console+Tunde-Glover-HQ",
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "sourceStatus": "published-production-design-donor;orthographic-role-specific-Tantalus-assembly",
+      "collisionPolicy": "measured-solid-cap-top;native-one-way-support",
+      "screenRects": [
+        {
+          "x": 130,
+          "y": 100,
+          "w": 81,
+          "h": 91
+        }
+      ]
+    },
+    "morgue": {
+      "id": "morgue-station-v195",
+      "roomId": "morgue",
+      "asset": "/assets/openai/hub/fidelity-v195/stations-autopsy.png",
+      "assetId": "stations-autopsy",
+      "source": {
+        "x": 68,
+        "y": 62,
+        "w": 1404,
+        "h": 901
+      },
+      "footSourceY": 898,
+      "collisionTopSource": {
+        "x": 47,
+        "y": 420,
+        "w": 1198
+      },
+      "role": "empty-forensic-autopsy-table-and-monitor",
+      "reference": "Brad-Wright-android-autopsy-concept",
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "sourceStatus": "published-production-design-donor;orthographic-role-specific-Tantalus-assembly",
+      "collisionPolicy": "measured-flat-mattress-top",
+      "usefulSurfaceSource": {
+        "x": 47,
+        "y": 420,
+        "w": 1198,
+        "h": 4,
+        "kind": "mattress"
+      },
+      "capacity": "lying-adult",
+      "minimumUsableLength": 110,
+      "openClearanceHeight": 37.46376811594203,
+      "screenRects": [
+        {
+          "x": 1203,
+          "y": 21,
+          "w": 166,
+          "h": 108
+        }
+      ]
+    },
+    "escape-pods": {
+      "id": "escape-pods-station-v195",
+      "roomId": "escape-pods",
+      "asset": "/assets/openai/hub/fidelity-v195/stations-command.png",
+      "assetId": "stations-command",
+      "source": {
+        "x": 547,
+        "y": 537,
+        "w": 442,
+        "h": 453
+      },
+      "footSourceY": 450,
+      "collisionTopSource": {
+        "x": 14,
+        "y": 7,
+        "w": 413
+      },
+      "role": "evacuation-interlocks-and-communications",
+      "reference": "Liam-Tart-Torrens-console+Tunde-Glover-HQ",
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "sourceStatus": "published-production-design-donor;orthographic-role-specific-Tantalus-assembly",
+      "collisionPolicy": "measured-solid-cap-top;native-one-way-support",
+      "screenRects": [
+        {
+          "x": 178,
+          "y": 106,
+          "w": 65,
+          "h": 84
+        }
+      ]
+    },
+    "durandal": {
+      "id": "durandal-station-v195",
+      "roomId": "durandal",
+      "asset": "/assets/openai/hub/fidelity-v195/stations-systems.png",
+      "assetId": "stations-systems",
+      "source": {
+        "x": 1359,
+        "y": 17,
+        "w": 501,
+        "h": 796
+      },
+      "footSourceY": 793,
+      "collisionTopSource": {
+        "x": 5,
+        "y": 8,
+        "w": 490
+      },
+      "role": "processor-cassette-service-rack",
+      "reference": "Tunde-Glover-HQ-cassette-modules+engineering-kit",
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "sourceStatus": "published-production-design-donor;orthographic-role-specific-Tantalus-assembly",
+      "collisionPolicy": "measured-solid-cap-top;native-one-way-support",
+      "screenRects": [
+        {
+          "x": 193,
+          "y": 295,
+          "w": 99,
+          "h": 88
+        }
+      ]
+    },
+    "bioforge": {
+      "id": "bioforge-station-v195",
+      "roomId": "bioforge",
+      "asset": "/assets/openai/hub/fidelity-v195/stations-clinical.png",
+      "assetId": "stations-clinical",
+      "source": {
+        "x": 497,
+        "y": 737,
+        "w": 543,
+        "h": 269
+      },
+      "footSourceY": 266,
+      "collisionTopSource": {
+        "x": 7,
+        "y": 7,
+        "w": 529
+      },
+      "role": "sealed-biological-service-cabinet",
+      "reference": "Brad-Wright-hospital-ward+android-autopsy-concepts",
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "sourceStatus": "published-production-design-donor;orthographic-role-specific-Tantalus-assembly",
+      "collisionPolicy": "measured-solid-cap-top;native-one-way-support",
+      "screenRects": [
+        {
+          "x": 351,
+          "y": 61,
+          "w": 73,
+          "h": 53
+        }
+      ]
+    },
+    "sensor-array": {
+      "id": "sensor-array-station-v195",
+      "roomId": "sensor-array",
+      "asset": "/assets/openai/hub/fidelity-v195/stations-command.png",
+      "assetId": "stations-command",
+      "source": {
+        "x": 1051,
+        "y": 537,
+        "w": 445,
+        "h": 453
+      },
+      "footSourceY": 450,
+      "collisionTopSource": {
+        "x": 17,
+        "y": 282,
+        "w": 411
+      },
+      "role": "signal-analysis-three-CRT-console",
+      "reference": "Liam-Tart-Torrens-three-CRT-console",
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "sourceStatus": "published-production-design-donor;orthographic-role-specific-Tantalus-assembly",
+      "collisionPolicy": "measured-solid-cap-top;native-one-way-support",
+      "usefulSurfaceSource": {
+        "x": 17,
+        "y": 282,
+        "w": 411,
+        "h": 4,
+        "kind": "console"
+      },
+      "occupiedSource": [
+        {
+          "x": 17,
+          "y": 282,
+          "w": 411,
+          "h": 4
+        }
+      ],
+      "workHeight": 40,
+      "stationSupportV142": "opaque-foot-and-native40px-worktop",
+      "screenRects": [
+        {
+          "x": 62,
+          "y": 121,
+          "w": 58,
+          "h": 51
+        },
+        {
+          "x": 162,
+          "y": 93,
+          "w": 76,
+          "h": 88
+        },
+        {
+          "x": 316,
+          "y": 121,
+          "w": 58,
+          "h": 51
+        }
+      ]
+    }
+  },
+  "physicalAdmissions": [
+    {
+      "roomId": "arrival-airlock",
+      "nativeStationId": "arrival-airlock-station",
+      "old": {
+        "asset": "/assets/openai/hub/props/v139/annex-stations-front-atlas.png",
+        "cellId": "arrival-airlock",
+        "source": {
+          "x": 37,
+          "y": 65,
+          "w": 358,
+          "h": 228
+        },
+        "renderBounds": {
+          "x": 467.88732394366195,
+          "y": 545.2314108112362,
+          "w": 124.22535211267605,
+          "h": 79.11558737902273
+        },
+        "physicalTop": {
+          "x": 468.23432213392084,
+          "y": 545.5784090014951,
+          "w": 123.18435754189943,
+          "h": 78.42159099850494
+        },
+        "interactionBounds": {
+          "x": 395.88732394366195,
+          "y": 511.2314108112362,
+          "w": 268.22535211267603,
+          "h": 141.1155873790227
+        }
+      },
+      "current": {
+        "asset": "/assets/openai/hub/fidelity-v195/stations-systems.png",
+        "cellId": "arrival-airlock-station-v195",
+        "source": {
+          "x": 60,
+          "y": 127,
+          "w": 1036,
+          "h": 686
+        },
+        "renderBounds": {
+          "x": 467.88732394366195,
+          "y": 542.1023981728207,
+          "w": 124.22535211267605,
+          "h": 82.2573277502855
+        },
+        "physicalTop": {
+          "x": 468.60677578987435,
+          "y": 542.9417586600686,
+          "w": 122.78644842025123,
+          "h": 81.05824133993144
+        },
+        "usefulSurface": null,
+        "interactionBounds": {
+          "x": 395.88732394366195,
+          "y": 511.2314108112362,
+          "w": 268.22535211267603,
+          "h": 141.1155873790227
+        }
+      },
+      "retainedInteraction": true,
+      "policy": "Same floor624 and centered station socket; new physical cap/mattress follows admitted actual source."
+    },
+    {
+      "roomId": "logistics",
+      "nativeStationId": "logistics-station",
+      "old": {
+        "asset": "/assets/openai/hub/props/v139/annex-stations-front-atlas.png",
+        "cellId": "logistics",
+        "source": {
+          "x": 465,
+          "y": 67,
+          "w": 324,
+          "h": 226
+        },
+        "renderBounds": {
+          "x": 1357.6635514018692,
+          "y": 531.8660436137071,
+          "w": 132.6728971962617,
+          "h": 92.54344063689858
+        },
+        "physicalTop": {
+          "x": 1358.073035652475,
+          "y": 532.6850121149187,
+          "w": 131.8539286950502,
+          "h": 91.31498788508134
+        },
+        "interactionBounds": {
+          "x": 1285.6635514018692,
+          "y": 497.8660436137071,
+          "w": 276.6728971962617,
+          "h": 154.5434406368986
+        }
+      },
+      "current": {
+        "asset": "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "cellId": "logistics-station-v195",
+        "source": {
+          "x": 39,
+          "y": 50,
+          "w": 443,
+          "h": 443
+        },
+        "renderBounds": {
+          "x": 1372,
+          "y": 520.7042889390519,
+          "w": 104,
+          "h": 104
+        },
+        "physicalTop": {
+          "x": 1375.5214446952596,
+          "y": 522.3476297968398,
+          "w": 97.19187358916479,
+          "h": 101.65237020316022
+        },
+        "usefulSurface": null,
+        "interactionBounds": {
+          "x": 1285.6635514018692,
+          "y": 497.8660436137071,
+          "w": 276.6728971962617,
+          "h": 154.5434406368986
+        }
+      },
+      "retainedInteraction": true,
+      "policy": "Same floor624 and centered station socket; new physical cap/mattress follows admitted actual source."
+    },
+    {
+      "roomId": "mire-archives",
+      "nativeStationId": "mire-archives-station",
+      "old": {
+        "asset": "/assets/openai/hub/props/v139/annex-stations-front-atlas.png",
+        "cellId": "mire-archives",
+        "source": {
+          "x": 862,
+          "y": 71,
+          "w": 358,
+          "h": 220
+        },
+        "renderBounds": {
+          "x": 448.6648501362398,
+          "y": 531.830179775623,
+          "w": 150.67029972752042,
+          "h": 92.59068698339243
+        },
+        "physicalTop": {
+          "x": 449.08571689525525,
+          "y": 532.2510465346385,
+          "w": 149.82856620948957,
+          "h": 91.74895346536152
+        },
+        "interactionBounds": {
+          "x": 376.6648501362398,
+          "y": 497.83017977562304,
+          "w": 294.6702997275204,
+          "h": 154.59068698339243
+        }
+      },
+      "current": {
+        "asset": "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "cellId": "mire-archives-station-v195",
+        "source": {
+          "x": 547,
+          "y": 50,
+          "w": 441,
+          "h": 443
+        },
+        "renderBounds": {
+          "x": 476.21670428893907,
+          "y": 528.6501128668172,
+          "w": 95.56659142212189,
+          "h": 95.99999999999999
+        },
+        "physicalTop": {
+          "x": 479.2505643340858,
+          "y": 530.1670428893905,
+          "w": 89.28216704288938,
+          "h": 93.83295711060953
+        },
+        "usefulSurface": null,
+        "interactionBounds": {
+          "x": 376.6648501362398,
+          "y": 497.83017977562304,
+          "w": 294.6702997275204,
+          "h": 154.59068698339243
+        }
+      },
+      "retainedInteraction": true,
+      "policy": "Same floor624 and centered station socket; new physical cap/mattress follows admitted actual source."
+    },
+    {
+      "roomId": "synthetic-bay",
+      "nativeStationId": "synthetic-bay-station",
+      "old": {
+        "asset": "/assets/openai/hub/props/v139/annex-stations-front-atlas.png",
+        "cellId": "synthetic-bay",
+        "source": {
+          "x": 36,
+          "y": 361,
+          "w": 355,
+          "h": 238
+        },
+        "renderBounds": {
+          "x": 1329.8028169014085,
+          "y": 532.9423527077961,
+          "w": 136.3943661971831,
+          "h": 91.44185677444952
+        },
+        "physicalTop": {
+          "x": 1330.187026383654,
+          "y": 533.3265621900417,
+          "w": 135.62594723269194,
+          "h": 90.67343780995827
+        },
+        "interactionBounds": {
+          "x": 1257.8028169014085,
+          "y": 498.9423527077961,
+          "w": 280.3943661971831,
+          "h": 153.44185677444952
+        }
+      },
+      "current": {
+        "asset": "/assets/openai/hub/fidelity-v195/stations-clinical.png",
+        "cellId": "synthetic-bay-station-v195",
+        "source": {
+          "x": 543,
+          "y": 17,
+          "w": 452,
+          "h": 314
+        },
+        "renderBounds": {
+          "x": 1329.8028169014085,
+          "y": 530.4551913249408,
+          "w": 136.3943661971831,
+          "h": 94.75183846441482
+        },
+        "physicalTop": {
+          "x": 1333.1221488221365,
+          "y": 532.2657360089742,
+          "w": 129.7557023557273,
+          "h": 91.73426399102584
+        },
+        "usefulSurface": null,
+        "interactionBounds": {
+          "x": 1257.8028169014085,
+          "y": 498.9423527077961,
+          "w": 280.3943661971831,
+          "h": 153.44185677444952
+        }
+      },
+      "retainedInteraction": true,
+      "policy": "Same floor624 and centered station socket; new physical cap/mattress follows admitted actual source."
+    },
+    {
+      "roomId": "cctv",
+      "nativeStationId": "cctv-station",
+      "old": {
+        "asset": "/assets/openai/hub/props/v139/annex-stations-front-atlas.png",
+        "cellId": "cctv",
+        "source": {
+          "x": 458,
+          "y": 356,
+          "w": 338,
+          "h": 239
+        },
+        "renderBounds": {
+          "x": 1371.693925233645,
+          "y": 539.0719183763756,
+          "w": 120.61214953271028,
+          "h": 85.28492230271526
+        },
+        "physicalTop": {
+          "x": 1372.0507659127359,
+          "y": 539.4287590554665,
+          "w": 119.89846817452856,
+          "h": 84.57124094453354
+        },
+        "interactionBounds": {
+          "x": 1299.693925233645,
+          "y": 505.0719183763756,
+          "w": 264.6121495327103,
+          "h": 147.28492230271524
+        }
+      },
+      "current": {
+        "asset": "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "cellId": "cctv-station-v195",
+        "source": {
+          "x": 1053,
+          "y": 50,
+          "w": 443,
+          "h": 443
+        },
+        "renderBounds": {
+          "x": 1379,
+          "y": 518.7178329571107,
+          "w": 106,
+          "h": 106
+        },
+        "physicalTop": {
+          "x": 1382.3498871331828,
+          "y": 520.3927765237021,
+          "w": 98.8216704288939,
+          "h": 103.60722347629792
+        },
+        "usefulSurface": null,
+        "interactionBounds": {
+          "x": 1299.693925233645,
+          "y": 505.0719183763756,
+          "w": 264.6121495327103,
+          "h": 147.28492230271524
+        }
+      },
+      "retainedInteraction": true,
+      "policy": "Same floor624 and centered station socket; new physical cap/mattress follows admitted actual source."
+    },
+    {
+      "roomId": "proving-ground",
+      "nativeStationId": "proving-ground-station",
+      "old": {
+        "asset": "/assets/openai/hub/props/v139/annex-stations-front-atlas.png",
+        "cellId": "proving-ground",
+        "source": {
+          "x": 865,
+          "y": 355,
+          "w": 355,
+          "h": 245
+        },
+        "renderBounds": {
+          "x": 464,
+          "y": 552.5183098591549,
+          "w": 104,
+          "h": 71.77464788732394
+        },
+        "physicalTop": {
+          "x": 464.29295774647886,
+          "y": 553.1042253521126,
+          "w": 103.41408450704225,
+          "h": 70.89577464788738
+        },
+        "interactionBounds": {
+          "x": 392,
+          "y": 518.5183098591549,
+          "w": 248,
+          "h": 133.77464788732394
+        }
+      },
+      "current": {
+        "asset": "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "cellId": "proving-ground-station-v195",
+        "source": {
+          "x": 42,
+          "y": 537,
+          "w": 440,
+          "h": 453
+        },
+        "renderBounds": {
+          "x": 465.4922737306843,
+          "y": 520.6887417218543,
+          "w": 101.01545253863135,
+          "h": 104
+        },
+        "physicalTop": {
+          "x": 468.7064017660044,
+          "y": 522.0662251655629,
+          "w": 94.35761589403974,
+          "h": 101.93377483443714
+        },
+        "usefulSurface": null,
+        "interactionBounds": {
+          "x": 392,
+          "y": 518.5183098591549,
+          "w": 248,
+          "h": 133.77464788732394
+        }
+      },
+      "retainedInteraction": true,
+      "policy": "Same floor624 and centered station socket; new physical cap/mattress follows admitted actual source."
+    },
+    {
+      "roomId": "morgue",
+      "nativeStationId": "morgue-station",
+      "old": {
+        "asset": "/assets/openai/hub/props/v139/annex-stations-front-atlas.png",
+        "cellId": "morgue",
+        "source": {
+          "x": 35,
+          "y": 651,
+          "w": 465,
+          "h": 253
+        },
+        "renderBounds": {
+          "x": 466.2314540059347,
+          "y": 544.044414664497,
+          "w": 147.53709198813058,
+          "h": 80.27286940429471
+        },
+        "physicalTop": {
+          "x": 474.16355572572667,
+          "y": 572.5999808557481,
+          "w": 116.1259691777544,
+          "h": 51.40001914425193
+        },
+        "interactionBounds": {
+          "x": 394.2314540059347,
+          "y": 510.044414664497,
+          "w": 291.53709198813056,
+          "h": 142.2728694042947
+        }
+      },
+      "current": {
+        "asset": "/assets/openai/hub/fidelity-v195/stations-autopsy.png",
+        "cellId": "morgue-station-v195",
+        "source": {
+          "x": 68,
+          "y": 62,
+          "w": 1404,
+          "h": 901
+        },
+        "renderBounds": {
+          "x": 471.4361820199778,
+          "y": 536.2930077691453,
+          "w": 137.12763596004442,
+          "h": 88.00000000000001
+        },
+        "physicalTop": {
+          "x": 476.02663706992234,
+          "y": 577.3140954495005,
+          "w": 117.00776914539402,
+          "h": 46.68590455049946
+        },
+        "usefulSurface": {
+          "id": "morgue-useful-surface",
+          "kind": "mattress",
+          "bounds": {
+            "x": 476.02663706992234,
+            "y": 577.3140954495005,
+            "w": 117.00776914539402,
+            "h": 0.3906770255271921
+          },
+          "supportY": 577.3140954495005,
+          "side": "visible-front",
+          "source": {
+            "x": 47,
+            "y": 420,
+            "w": 1198,
+            "h": 4,
+            "kind": "mattress"
+          },
+          "occupied": []
+        },
+        "interactionBounds": {
+          "x": 394.2314540059347,
+          "y": 510.044414664497,
+          "w": 291.53709198813056,
+          "h": 142.2728694042947
+        }
+      },
+      "retainedInteraction": true,
+      "policy": "Same floor624 and centered station socket; new physical cap/mattress follows admitted actual source."
+    },
+    {
+      "roomId": "escape-pods",
+      "nativeStationId": "escape-pods-station",
+      "old": {
+        "asset": "/assets/openai/hub/props/v139/annex-stations-front-atlas.png",
+        "cellId": "escape-pods",
+        "source": {
+          "x": 538,
+          "y": 678,
+          "w": 336,
+          "h": 222
+        },
+        "renderBounds": {
+          "x": 1349.6028037383178,
+          "y": 549.8108311081442,
+          "w": 112.79439252336448,
+          "h": 74.52486648865154
+        },
+        "physicalTop": {
+          "x": 1350.2741989319093,
+          "y": 550.4822263017356,
+          "w": 111.45160213618158,
+          "h": 73.51777369826436
+        },
+        "interactionBounds": {
+          "x": 1277.6028037383178,
+          "y": 515.8108311081442,
+          "w": 256.7943925233645,
+          "h": 136.52486648865153
+        }
+      },
+      "current": {
+        "asset": "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "cellId": "escape-pods-station-v195",
+        "source": {
+          "x": 547,
+          "y": 537,
+          "w": 442,
+          "h": 453
+        },
+        "renderBounds": {
+          "x": 1353.3112582781457,
+          "y": 516.7152317880794,
+          "w": 105.3774834437086,
+          "h": 107.99999999999999
+        },
+        "physicalTop": {
+          "x": 1356.6490066225165,
+          "y": 518.3841059602648,
+          "w": 98.46357615894038,
+          "h": 105.61589403973517
+        },
+        "usefulSurface": null,
+        "interactionBounds": {
+          "x": 1277.6028037383178,
+          "y": 515.8108311081442,
+          "w": 256.7943925233645,
+          "h": 136.52486648865153
+        }
+      },
+      "retainedInteraction": true,
+      "policy": "Same floor624 and centered station socket; new physical cap/mattress follows admitted actual source."
+    },
+    {
+      "roomId": "durandal",
+      "nativeStationId": "durandal-station",
+      "old": {
+        "asset": "/assets/openai/hub/props/v139/annex-stations-front-atlas.png",
+        "cellId": "durandal",
+        "source": {
+          "x": 923,
+          "y": 635,
+          "w": 300,
+          "h": 265
+        },
+        "renderBounds": {
+          "x": 1360.2232558139535,
+          "y": 518.7929302325581,
+          "w": 119.55348837209303,
+          "h": 105.60558139534884
+        },
+        "physicalTop": {
+          "x": 1360.6217674418606,
+          "y": 519.5899534883721,
+          "w": 118.75646511627907,
+          "h": 104.41004651162791
+        },
+        "interactionBounds": {
+          "x": 1288.2232558139535,
+          "y": 484.7929302325581,
+          "w": 263.55348837209306,
+          "h": 167.60558139534885
+        }
+      },
+      "current": {
+        "asset": "/assets/openai/hub/fidelity-v195/stations-systems.png",
+        "cellId": "durandal-station-v195",
+        "source": {
+          "x": 1359,
+          "y": 17,
+          "w": 501,
+          "h": 796
+        },
+        "renderBounds": {
+          "x": 1386.0125628140704,
+          "y": 516.4070351758794,
+          "w": 67.9748743718593,
+          "h": 108
+        },
+        "physicalTop": {
+          "x": 1386.6909547738694,
+          "y": 517.4924623115578,
+          "w": 66.48241206030151,
+          "h": 106.5075376884422
+        },
+        "usefulSurface": null,
+        "interactionBounds": {
+          "x": 1288.2232558139535,
+          "y": 484.7929302325581,
+          "w": 263.55348837209306,
+          "h": 167.60558139534885
+        }
+      },
+      "retainedInteraction": true,
+      "policy": "Same floor624 and centered station socket; new physical cap/mattress follows admitted actual source."
+    },
+    {
+      "roomId": "bioforge",
+      "nativeStationId": "bioforge-station",
+      "old": {
+        "asset": "/assets/openai/hub/props/v139/annex-stations-front-atlas.png",
+        "cellId": "bioforge",
+        "source": {
+          "x": 41,
+          "y": 947,
+          "w": 398,
+          "h": 245
+        },
+        "renderBounds": {
+          "x": 461.830985915493,
+          "y": 542.8681435345743,
+          "w": 132.33802816901408,
+          "h": 81.46436407389058
+        },
+        "physicalTop": {
+          "x": 462.16349352395787,
+          "y": 543.5331587515041,
+          "w": 131.67301295208435,
+          "h": 80.46684124849594
+        },
+        "interactionBounds": {
+          "x": 389.830985915493,
+          "y": 508.8681435345743,
+          "w": 276.3380281690141,
+          "h": 143.46436407389058
+        }
+      },
+      "current": {
+        "asset": "/assets/openai/hub/fidelity-v195/stations-clinical.png",
+        "cellId": "bioforge-station-v195",
+        "source": {
+          "x": 497,
+          "y": 737,
+          "w": 543,
+          "h": 269
+        },
+        "renderBounds": {
+          "x": 461.830985915493,
+          "y": 559.1714263481441,
+          "w": 132.33802816901408,
+          "h": 65.55972297875651
+        },
+        "physicalTop": {
+          "x": 463.53700101159444,
+          "y": 560.8774414442456,
+          "w": 128.92599797681115,
+          "h": 63.12255855575438
+        },
+        "usefulSurface": null,
+        "interactionBounds": {
+          "x": 389.830985915493,
+          "y": 508.8681435345743,
+          "w": 276.3380281690141,
+          "h": 143.46436407389058
+        }
+      },
+      "retainedInteraction": true,
+      "policy": "Same floor624 and centered station socket; new physical cap/mattress follows admitted actual source."
+    },
+    {
+      "roomId": "sensor-array",
+      "old": {
+        "asset": "/assets/openai/hub/props/v139/annex-stations-front-atlas.png",
+        "source": {
+          "x": 458,
+          "y": 356,
+          "w": 338,
+          "h": 239
+        },
+        "renderBounds": {
+          "x": 4008.842105263158,
+          "y": 523.7894736842105,
+          "w": 142.3157894736842,
+          "h": 100.63157894736841
+        },
+        "physicalTop": [
+          {
+            "x": 4012.2105263157896,
+            "y": 584,
+            "w": 134.73684210526312,
+            "h": 40,
+            "collisionMode": "one-way-top",
+            "physicalPlane": "rear"
+          }
+        ],
+        "interactionBounds": {
+          "x": 3960.842105263158,
+          "y": 491.7894736842105,
+          "w": 238.3157894736842,
+          "h": 164.6315789473684
+        }
+      },
+      "current": {
+        "asset": "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "cellId": "sensor-array-station-v195",
+        "source": {
+          "x": 1051,
+          "y": 537,
+          "w": 445,
+          "h": 453
+        },
+        "renderBounds": {
+          "x": 4027.0238095238096,
+          "y": 516.8571428571429,
+          "w": 105.95238095238095,
+          "h": 107.85714285714285
+        },
+        "physicalTop": [
+          {
+            "x": 4031.071428571429,
+            "y": 584,
+            "w": 97.85714285714285,
+            "h": 40,
+            "collisionMode": "one-way-top",
+            "physicalPlane": "rear"
+          }
+        ],
+        "usefulSurface": {
+          "id": "sensor-array-useful-surface",
+          "kind": "console",
+          "bounds": {
+            "x": 4031.071428571429,
+            "y": 584,
+            "w": 97.85714285714285,
+            "h": 0.9523809523809523
+          },
+          "supportY": 584,
+          "side": "visible-front",
+          "source": {
+            "x": 17,
+            "y": 282,
+            "w": 411,
+            "h": 4,
+            "kind": "console"
+          },
+          "occupied": [
+            {
+              "x": 4031.071428571429,
+              "y": 584,
+              "w": 97.85714285714285,
+              "h": 0.9523809523809523
+            }
+          ]
+        },
+        "interactionBounds": {
+          "x": 3960.842105263158,
+          "y": 491.7894736842105,
+          "w": 238.3157894736842,
+          "h": 164.6315789473684
+        }
+      },
+      "policy": "Native40px worktop and operator center4080 retained; new physical source has a narrower real surface, removing the unsupported V194 generic-desk overhang."
+    }
+  ],
+  "remainingSmallFurniture": {
+    "scope": "Three actual primitive pieces outside this specialized-station lot, audited because no appropriate admitted replacement exists.",
+    "disposition": "resolved-with-three-original-project-cutouts;see-small-furniture.json",
+    "items": [
+      {
+        "roomId": "crew-quarters",
+        "role": "crew-bedside-table",
+        "kind": "stool-used-as-small-table",
+        "bounds": {
+          "x": 1086,
+          "y": 592,
+          "w": 28,
+          "h": 32
+        },
+        "footY": 624,
+        "surfaceY": 602
+      },
+      {
+        "roomId": "personal-refuge",
+        "role": "private-reading-table",
+        "kind": "stool-used-as-small-table",
+        "bounds": {
+          "x": 1149,
+          "y": 592,
+          "w": 42,
+          "h": 32
+        },
+        "footY": 624,
+        "surfaceY": 602
+      },
+      {
+        "roomId": "personal-refuge",
+        "role": "personal-stories",
+        "kind": "low-seat-stool",
+        "bounds": {
+          "x": 730.3207547169811,
+          "y": 592,
+          "w": 25.358490566037734,
+          "h": 32
+        },
+        "footY": 624,
+        "surfaceY": 602
+      }
+    ],
+    "review": "Refuge atlas has a sofa/pet bed/lamp/TV/shelf/frames; furniture atlas has a complete backed chair, dining table, treatment bed and sinks. None is a small table or backless stool. Shrinking a dining table would move supported book/mug from602 to614/615 and misstate dimensions. Cropping away a chair back invents a new object. No such false match admitted.",
+    "initialDisposition": "retained-measured-project-primitives;dedicated-small-furniture-source-required",
+    "followup": "A new specifically authored atlas now supplies two small tables and one true backless stool at the actual widths,22px opaque height,602surface and624foot. No existing chair or dining table was misidentified. Original designs exact:false/canonExact:false;5 source/native contact tests pass. Browser consumption is separately checked."
+  }
+}

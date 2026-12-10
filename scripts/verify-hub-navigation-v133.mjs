@@ -67,7 +67,12 @@ test('all sixteen authored room props and parked hulls leave the human walking l
    assert.equal(room.propCollisionBounds.collisionMode,'one-way-top');assert.equal(room.propCollisionBounds.physicalPlane,'rear');
    assert.equal(room.propPlacementV139.inspectionX,room.x);
    const surface=room.propPlacementV139.usefulSurface?.bounds;
-   if(surface)assert.ok(Math.abs(room.x-(surface.x+surface.w/2))<1e-8,'Inspection follows the actual useful surface');
+   if(surface&&room.id==='cryo-bay'&&room.propPlacementV139.cellId==='torrens-open-cryobed-side-v194'){
+    // The open bed moves two pixels toward the wake station; its historical
+    // walk-up contact stays fixed so existing onboarding/resumes keep access.
+    assert.equal(room.x,4720);assert.equal(room.propPlacementV139.attachmentSockets.operator.x,4720);
+    assert.ok(Math.abs(surface.x+surface.w/2-(room.x-2))<1e-8,'Only the reviewed cryobed has the exact two-pixel visual offset');
+   }else if(surface)assert.ok(Math.abs(room.x-(surface.x+surface.w/2))<1e-8,'Inspection follows the actual useful surface');
    assert.ok(room.x>=room.propRenderBounds.x&&room.x<=room.propRenderBounds.x+room.propRenderBounds.w);
    assert.ok(room.geometry.length>0);
   }

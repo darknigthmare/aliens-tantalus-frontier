@@ -799,7 +799,7 @@ export class HubGame extends HubGameV52 {
       width, height, heldDirection: directionFromKeys(this.keys), playerWidth: this.player.w, playerHeight: this.player.h, labels: HUB_VENT_LABELS_V142, portalMounts: HUB_VENT_MOUNTS_V142
     });
     this.ventSceneV142 = scene;
-    drawHubVentSceneV142(ctx, this.ventInteriorImageV62, scene, width, height);
+    drawHubVentSceneV142(ctx, this.ventInteriorImageV62, scene, width, height, { materialPainter: this.paintHubDecorVentV194?.bind(this) });
   }
 
   drawVentPlayerV62(ctx, width, height) {

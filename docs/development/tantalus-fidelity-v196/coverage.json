@@ -1,0 +1,2198 @@
+{
+  "schema": 196,
+  "status": "verified-independent-browser-modes",
+  "baselineRevision": "dae4e5604b732023501450946195a97d1d3ee3fc",
+  "testedRevision": "dae4e5604b732023501450946195a97d1d3ee3fc",
+  "testedRevisionAfter": "dae4e5604b732023501450946195a97d1d3ee3fc",
+  "exact": false,
+  "canonExact": false,
+  "sourceClosure": {
+    "sourcePinsPerMode": 1105,
+    "productPins": 1104,
+    "qaScript": "scripts/qa-tantalus-interior-v196.mjs",
+    "qaSha256": "0ba1cf61eb9f2a9fedcb161acdf208aa1a9435563eb3f1ff51db1aacfd32c834",
+    "identicalAcrossModes": true,
+    "eachModeBeforeAfterEqual": true
+  },
+  "evidencePolicy": "Artifacts remain outside checkout/public build. Bundle and artifact filenames below refer to the external review evidence.",
+  "evidenceBundle": "final-aggregate",
+  "modes": [
+    {
+      "bundle": "final-frames",
+      "mode": "frames",
+      "status": "passed",
+      "report": "../final-frames/report.json"
+    },
+    {
+      "bundle": "final-routes",
+      "mode": "routes",
+      "status": "passed",
+      "report": "../final-routes/report.json"
+    },
+    {
+      "bundle": "final-actions",
+      "mode": "actions",
+      "status": "passed",
+      "report": "../final-actions/report.json"
+    }
+  ],
+  "bonus": {
+    "status": "passed",
+    "renderingFixtures": 1,
+    "report": "../cctv-west-observation/report.json",
+    "image": "bonus-cctv-west.png",
+    "observationHarness": {
+      "sha256": "fd2067fe74fa5637e63501ce9ea4ff31302031dc7b2fe2dc9d866632efdc295e",
+      "filename": "qa-cctv-west-only.mjs",
+      "fixtureOverride": "Only CCTV annex positionX120; h.start rendering fixture, no played route. Runtime/art unchanged."
+    },
+    "sourcePinsEqualToMain": true
+  },
+  "counts": {
+    "spaces": 35,
+    "primaryRenderingFixtures": 41,
+    "separateBonusRenderingFixtures": 1,
+    "nativeChecks": 14,
+    "newPngs": 5,
+    "observedRasters": 86,
+    "rearFloors": 35,
+    "instruments": 11,
+    "nativeDialFaces": 23,
+    "ceilingTrays": 8,
+    "survivalCraft": 2,
+    "batchInstallations": 100,
+    "enrichmentInstallations": 100,
+    "retainedCanvasCompositionBodies": 139,
+    "pageErrors": 0,
+    "failedResponses": 0,
+    "requestFailures": 0
+  },
+  "consumerSummary": {
+    "spaces": 35,
+    "primaryRenderingFixtures": 41,
+    "separateBonusRenderingFixtures": 1,
+    "nativeChecks": 14,
+    "sourceClosure": {
+      "sourcePinsPerMode": 1105,
+      "productPins": 1104,
+      "qaScript": "scripts/qa-tantalus-interior-v196.mjs",
+      "qaSha256": "0ba1cf61eb9f2a9fedcb161acdf208aa1a9435563eb3f1ff51db1aacfd32c834",
+      "identicalAcrossModes": true,
+      "eachModeBeforeAfterEqual": true
+    },
+    "newPngs": 5,
+    "observedRasters": 86,
+    "floors": [
+      {
+        "roomId": "bridge",
+        "cellId": "habitat-rubber-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "briefing",
+        "cellId": "habitat-rubber-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 1280,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "combat-information",
+        "cellId": "habitat-rubber-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 2560,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "cryo-bay",
+        "cellId": "habitat-rubber-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 3840,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "crew-quarters",
+        "cellId": "habitat-rubber-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "mess",
+        "cellId": "habitat-rubber-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 1280,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "medical",
+        "cellId": "washable-drained-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 2560,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "science-lab",
+        "cellId": "washable-drained-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 3840,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "quarantine",
+        "cellId": "washable-drained-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "armory",
+        "cellId": "industrial-service-floor-reused-v194",
+        "asset": "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "bounds": {
+          "x": 1280,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "workshop",
+        "cellId": "industrial-service-floor-reused-v194",
+        "asset": "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "bounds": {
+          "x": 2560,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "vehicle-bay",
+        "cellId": "industrial-service-floor-reused-v194",
+        "asset": "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "bounds": {
+          "x": 3840,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "dropship-hangar",
+        "cellId": "industrial-service-floor-reused-v194",
+        "asset": "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "reactor",
+        "cellId": "industrial-service-floor-reused-v194",
+        "asset": "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "bounds": {
+          "x": 1280,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "life-support",
+        "cellId": "industrial-service-floor-reused-v194",
+        "asset": "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "bounds": {
+          "x": 2560,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "sensor-array",
+        "cellId": "habitat-rubber-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 3840,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "arrival-airlock",
+        "cellId": "industrial-service-floor-reused-v194",
+        "asset": "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1920,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "logistics",
+        "cellId": "industrial-service-floor-reused-v194",
+        "asset": "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1920,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "mire-archives",
+        "cellId": "habitat-rubber-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1920,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "synthetic-bay",
+        "cellId": "washable-drained-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1920,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "cctv",
+        "cellId": "habitat-rubber-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1920,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "proving-ground",
+        "cellId": "industrial-service-floor-reused-v194",
+        "asset": "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1920,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "morgue",
+        "cellId": "washable-drained-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1920,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "escape-pods",
+        "cellId": "industrial-service-floor-reused-v194",
+        "asset": "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1920,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "durandal",
+        "cellId": "habitat-rubber-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1920,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "bioforge",
+        "cellId": "washable-drained-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1920,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "animal-care",
+        "cellId": "washable-drained-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 2432,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "frontier-civil-counter",
+        "cellId": "habitat-rubber-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 2560,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "personal-refuge",
+        "cellId": "habitat-rubber-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1920,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "flight-control-cockpit",
+        "cellId": "habitat-rubber-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "galley-service",
+        "cellId": "washable-drained-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "sanitary-bay",
+        "cellId": "washable-drained-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "engine-room",
+        "cellId": "industrial-service-floor-reused-v194",
+        "asset": "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1920,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "water-recycling",
+        "cellId": "washable-drained-service-floor",
+        "asset": "/assets/openai/hub/fidelity-v196/service-floor.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 1280,
+          "h": 58
+        },
+        "projection": "orthographic"
+      },
+      {
+        "roomId": "maintenance-spine",
+        "cellId": "industrial-service-floor-reused-v194",
+        "asset": "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "bounds": {
+          "x": 0,
+          "y": 566,
+          "w": 2560,
+          "h": 58
+        },
+        "projection": "parallel-oblique"
+      }
+    ],
+    "instruments": [
+      {
+        "key": "instrument:bridge:navigation-reference:chronometers",
+        "roomId": "bridge",
+        "role": "navigation-reference",
+        "kind": "chronometers",
+        "cellId": "triple-chronometer-housing",
+        "bounds": {
+          "x": 190.16,
+          "y": 269.15015647226176,
+          "w": 103.68,
+          "h": 33.69968705547653
+        },
+        "source": {
+          "x": 707,
+          "y": 145,
+          "w": 1406,
+          "h": 457
+        },
+        "nativeFacesPainted": 3
+      },
+      {
+        "key": "instrument:briefing:meeting-wall:clock",
+        "roomId": "briefing",
+        "role": "meeting-wall",
+        "kind": "clock",
+        "cellId": "single-wall-clock-housing",
+        "bounds": {
+          "x": 1667.2540322580646,
+          "y": 268,
+          "w": 27.491935483870968,
+          "h": 28
+        },
+        "source": {
+          "x": 60,
+          "y": 117,
+          "w": 487,
+          "h": 496
+        },
+        "nativeFacesPainted": 1
+      },
+      {
+        "key": "instrument:combat-information:tactical-reference:chronometers",
+        "roomId": "combat-information",
+        "role": "tactical-reference",
+        "kind": "chronometers",
+        "cellId": "triple-chronometer-housing",
+        "bounds": {
+          "x": 2761.621444201313,
+          "y": 258,
+          "w": 110.75711159737419,
+          "h": 36
+        },
+        "source": {
+          "x": 707,
+          "y": 145,
+          "w": 1406,
+          "h": 457
+        },
+        "nativeFacesPainted": 3
+      },
+      {
+        "key": "instrument:crew-quarters:personal-effects:clock",
+        "roomId": "crew-quarters",
+        "role": "personal-effects",
+        "kind": "clock",
+        "cellId": "single-wall-clock-housing",
+        "bounds": {
+          "x": 480.2540322580645,
+          "y": 268,
+          "w": 27.491935483870968,
+          "h": 28
+        },
+        "source": {
+          "x": 60,
+          "y": 117,
+          "w": 487,
+          "h": 496
+        },
+        "nativeFacesPainted": 1
+      },
+      {
+        "key": "instrument:mess:mess-equipment:clock",
+        "roomId": "mess",
+        "role": "mess-equipment",
+        "kind": "clock",
+        "cellId": "single-wall-clock-housing",
+        "bounds": {
+          "x": 1902.2540322580646,
+          "y": 268,
+          "w": 27.491935483870968,
+          "h": 28
+        },
+        "source": {
+          "x": 60,
+          "y": 117,
+          "w": 487,
+          "h": 496
+        },
+        "nativeFacesPainted": 1
+      },
+      {
+        "key": "instrument:sensor-array:array-calibration:chronometers",
+        "roomId": "sensor-array",
+        "role": "array-calibration",
+        "kind": "chronometers",
+        "cellId": "triple-chronometer-housing",
+        "bounds": {
+          "x": 4249.621444201312,
+          "y": 268,
+          "w": 110.75711159737419,
+          "h": 36
+        },
+        "source": {
+          "x": 707,
+          "y": 145,
+          "w": 1406,
+          "h": 457
+        },
+        "nativeFacesPainted": 3
+      },
+      {
+        "key": "instrument:mire-archives:archive-services:clock",
+        "roomId": "mire-archives",
+        "role": "archive-services",
+        "kind": "clock",
+        "cellId": "single-wall-clock-housing",
+        "bounds": {
+          "x": 1714.2540322580646,
+          "y": 268,
+          "w": 27.491935483870968,
+          "h": 28
+        },
+        "source": {
+          "x": 60,
+          "y": 117,
+          "w": 487,
+          "h": 496
+        },
+        "nativeFacesPainted": 1
+      },
+      {
+        "key": "instrument:cctv:recording-storage:chronometers",
+        "roomId": "cctv",
+        "role": "recording-storage",
+        "kind": "chronometers",
+        "cellId": "triple-chronometer-housing",
+        "bounds": {
+          "x": 210.6214442013129,
+          "y": 268,
+          "w": 110.75711159737419,
+          "h": 36
+        },
+        "source": {
+          "x": 707,
+          "y": 145,
+          "w": 1406,
+          "h": 457
+        },
+        "nativeFacesPainted": 3
+      },
+      {
+        "key": "instrument:cctv:security-records:chronometers",
+        "roomId": "cctv",
+        "role": "security-records",
+        "kind": "chronometers",
+        "cellId": "triple-chronometer-housing",
+        "bounds": {
+          "x": 564.6214442013129,
+          "y": 268,
+          "w": 110.75711159737419,
+          "h": 36
+        },
+        "source": {
+          "x": 707,
+          "y": 145,
+          "w": 1406,
+          "h": 457
+        },
+        "nativeFacesPainted": 3
+      },
+      {
+        "key": "instrument:animal-care:animal-care-services:clock",
+        "roomId": "animal-care",
+        "role": "animal-care-services",
+        "kind": "clock",
+        "cellId": "single-wall-clock-housing",
+        "bounds": {
+          "x": 1374.2540322580646,
+          "y": 268,
+          "w": 27.491935483870968,
+          "h": 28
+        },
+        "source": {
+          "x": 60,
+          "y": 117,
+          "w": 487,
+          "h": 496
+        },
+        "nativeFacesPainted": 1
+      },
+      {
+        "key": "instrument:flight-control-cockpit:flight-navigation-time-reference:chronometers",
+        "roomId": "flight-control-cockpit",
+        "role": "flight-navigation-time-reference",
+        "kind": "chronometers",
+        "cellId": "triple-chronometer-housing",
+        "bounds": {
+          "x": 645,
+          "y": 423.12304409672834,
+          "w": 110.00000000000001,
+          "h": 35.753911806543385
+        },
+        "source": {
+          "x": 707,
+          "y": 145,
+          "w": 1406,
+          "h": 457
+        },
+        "nativeFacesPainted": 3
+      }
+    ],
+    "nativeDialFaces": 23,
+    "ceilingTrays": [
+      {
+        "key": "ceiling-tray:bridge-cables",
+        "bounds": {
+          "x": 60,
+          "y": 132,
+          "w": 520,
+          "h": 38
+        },
+        "phase": "front"
+      },
+      {
+        "key": "ceiling-tray:mess-cables",
+        "bounds": {
+          "x": 1400,
+          "y": 132,
+          "w": 380,
+          "h": 38
+        },
+        "phase": "front"
+      },
+      {
+        "key": "ceiling-tray:workshop-cables",
+        "bounds": {
+          "x": 2650,
+          "y": 132,
+          "w": 430,
+          "h": 38
+        },
+        "phase": "front"
+      },
+      {
+        "key": "ceiling-tray:vehicle-cables",
+        "bounds": {
+          "x": 4550,
+          "y": 132,
+          "w": 390,
+          "h": 38
+        },
+        "phase": "front"
+      },
+      {
+        "key": "ceiling-tray:sensor-cables",
+        "bounds": {
+          "x": 4420,
+          "y": 132,
+          "w": 350,
+          "h": 38
+        },
+        "phase": "front"
+      },
+      {
+        "key": "ceiling-tray:cic-cables",
+        "bounds": {
+          "x": 3210,
+          "y": 132,
+          "w": 420,
+          "h": 38
+        },
+        "phase": "front"
+      },
+      {
+        "key": "ceiling-tray:lab-cables",
+        "bounds": {
+          "x": 4400,
+          "y": 132,
+          "w": 350,
+          "h": 38
+        },
+        "phase": "front"
+      },
+      {
+        "key": "ceiling-tray:hangar-cables",
+        "bounds": {
+          "x": 40,
+          "y": 132,
+          "w": 420,
+          "h": 38
+        },
+        "phase": "front"
+      }
+    ],
+    "evacuation": {
+      "painted": [
+        "escape-pods-survival-berth-floor-v196",
+        "escape-pods-survival-berth-wall-v196"
+      ],
+      "omitted": [],
+      "pending": [],
+      "modules": [
+        {
+          "id": "escape-pods-survival-berth-floor-v196",
+          "cell": "open",
+          "asset": "/assets/openai/hub/fidelity-v196/evacuation-open.png",
+          "source": {
+            "x": 36,
+            "y": 49,
+            "w": 1541,
+            "h": 890
+          },
+          "target": {
+            "x": 904,
+            "y": 537.3679428942245,
+            "w": 150,
+            "h": 86.63205710577547
+          },
+          "footY": 624,
+          "capacity": {
+            "x": 922.8838416612589,
+            "y": 564.720311486048,
+            "w": 112.13497728747566,
+            "h": 37.962362102530825
+          },
+          "capacityStatus": "visible-clear-rectangle-above-thin-mattress",
+          "console": null,
+          "collidable": false,
+          "interactive": false,
+          "canonExact": false
+        },
+        {
+          "id": "escape-pods-survival-berth-wall-v196",
+          "cell": "closed",
+          "asset": "/assets/openai/hub/fidelity-v196/evacuation-closed.png",
+          "source": {
+            "x": 34,
+            "y": 45,
+            "w": 1548,
+            "h": 894
+          },
+          "target": {
+            "x": 288,
+            "y": 500.52713178294573,
+            "w": 148,
+            "h": 85.47286821705426
+          },
+          "footY": 586,
+          "capacity": {
+            "x": 306.63205710577546,
+            "y": 527.5135092761955,
+            "w": 110.63984425697599,
+            "h": 37.45440292657434
+          },
+          "capacityStatus": "hidden;paired-open-original-design-only",
+          "console": {
+            "beam": {
+              "source": {
+                "x": 540,
+                "y": 919,
+                "w": 490,
+                "h": 18
+              },
+              "target": {
+                "x": 308,
+                "y": 586,
+                "w": 108,
+                "h": 3.9673469387755103
+              }
+            },
+            "straps": [
+              {
+                "source": {
+                  "x": 220,
+                  "y": 300,
+                  "w": 40,
+                  "h": 580
+                },
+                "target": {
+                  "x": 314,
+                  "y": 498,
+                  "w": 6.068965517241379,
+                  "h": 88
+                }
+              },
+              {
+                "source": {
+                  "x": 220,
+                  "y": 300,
+                  "w": 40,
+                  "h": 580
+                },
+                "target": {
+                  "x": 408,
+                  "y": 498,
+                  "w": 6.068965517241379,
+                  "h": 88
+                }
+              }
+            ]
+          },
+          "collidable": false,
+          "interactive": false,
+          "canonExact": false
+        }
+      ]
+    },
+    "batchCount": 100,
+    "enrichmentCount": 100,
+    "retainedCanvasCompositionBodies": 139
+  },
+  "spaces": [
+    {
+      "spaceId": "bridge",
+      "frames": [
+        {
+          "id": "main-bridge-rail",
+          "variant": "rail",
+          "image": "captures/main-bridge-rail.png",
+          "trace": "draw-images/main-bridge-rail.json",
+          "snapshot": "snapshots/main-bridge-rail.json"
+        },
+        {
+          "id": "main-bridge-hull-fore",
+          "variant": "hull-fore-end",
+          "image": "captures/main-bridge-hull-fore.png",
+          "trace": "draw-images/main-bridge-hull-fore.json",
+          "snapshot": "snapshots/main-bridge-hull-fore.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 26,
+      "viewportCandidateRasterPathCount": 18,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "briefing",
+      "frames": [
+        {
+          "id": "main-briefing-rail",
+          "variant": "rail",
+          "image": "captures/main-briefing-rail.png",
+          "trace": "draw-images/main-briefing-rail.json",
+          "snapshot": "snapshots/main-briefing-rail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 26,
+      "viewportCandidateRasterPathCount": 18,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "combat-information",
+      "frames": [
+        {
+          "id": "main-combat-information-rail",
+          "variant": "rail",
+          "image": "captures/main-combat-information-rail.png",
+          "trace": "draw-images/main-combat-information-rail.json",
+          "snapshot": "snapshots/main-combat-information-rail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 26,
+      "viewportCandidateRasterPathCount": 16,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "cryo-bay",
+      "frames": [
+        {
+          "id": "main-cryo-bay-rail",
+          "variant": "rail",
+          "image": "captures/main-cryo-bay-rail.png",
+          "trace": "draw-images/main-cryo-bay-rail.json",
+          "snapshot": "snapshots/main-cryo-bay-rail.json"
+        },
+        {
+          "id": "main-cryo-bay-hull-aft",
+          "variant": "hull-aft-end",
+          "image": "captures/main-cryo-bay-hull-aft.png",
+          "trace": "draw-images/main-cryo-bay-hull-aft.json",
+          "snapshot": "snapshots/main-cryo-bay-hull-aft.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 26,
+      "viewportCandidateRasterPathCount": 19,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "crew-quarters",
+      "frames": [
+        {
+          "id": "main-crew-quarters-rail",
+          "variant": "rail",
+          "image": "captures/main-crew-quarters-rail.png",
+          "trace": "draw-images/main-crew-quarters-rail.json",
+          "snapshot": "snapshots/main-crew-quarters-rail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 26,
+      "viewportCandidateRasterPathCount": 19,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "mess",
+      "frames": [
+        {
+          "id": "main-mess-rail",
+          "variant": "rail",
+          "image": "captures/main-mess-rail.png",
+          "trace": "draw-images/main-mess-rail.json",
+          "snapshot": "snapshots/main-mess-rail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 26,
+      "viewportCandidateRasterPathCount": 19,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "medical",
+      "frames": [
+        {
+          "id": "main-medical-rail",
+          "variant": "rail",
+          "image": "captures/main-medical-rail.png",
+          "trace": "draw-images/main-medical-rail.json",
+          "snapshot": "snapshots/main-medical-rail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 26,
+      "viewportCandidateRasterPathCount": 16,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "science-lab",
+      "frames": [
+        {
+          "id": "main-science-lab-rail",
+          "variant": "rail",
+          "image": "captures/main-science-lab-rail.png",
+          "trace": "draw-images/main-science-lab-rail.json",
+          "snapshot": "snapshots/main-science-lab-rail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 26,
+      "viewportCandidateRasterPathCount": 15,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "quarantine",
+      "frames": [
+        {
+          "id": "main-quarantine-rail",
+          "variant": "rail",
+          "image": "captures/main-quarantine-rail.png",
+          "trace": "draw-images/main-quarantine-rail.json",
+          "snapshot": "snapshots/main-quarantine-rail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 23,
+      "viewportCandidateRasterPathCount": 16,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "armory",
+      "frames": [
+        {
+          "id": "main-armory-rail",
+          "variant": "rail",
+          "image": "captures/main-armory-rail.png",
+          "trace": "draw-images/main-armory-rail.json",
+          "snapshot": "snapshots/main-armory-rail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 23,
+      "viewportCandidateRasterPathCount": 18,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "workshop",
+      "frames": [
+        {
+          "id": "main-workshop-rail",
+          "variant": "rail",
+          "image": "captures/main-workshop-rail.png",
+          "trace": "draw-images/main-workshop-rail.json",
+          "snapshot": "snapshots/main-workshop-rail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 23,
+      "viewportCandidateRasterPathCount": 13,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "vehicle-bay",
+      "frames": [
+        {
+          "id": "main-vehicle-bay-rail",
+          "variant": "rail",
+          "image": "captures/main-vehicle-bay-rail.png",
+          "trace": "draw-images/main-vehicle-bay-rail.json",
+          "snapshot": "snapshots/main-vehicle-bay-rail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 23,
+      "viewportCandidateRasterPathCount": 14,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "dropship-hangar",
+      "frames": [
+        {
+          "id": "main-dropship-hangar-rail",
+          "variant": "rail",
+          "image": "captures/main-dropship-hangar-rail.png",
+          "trace": "draw-images/main-dropship-hangar-rail.json",
+          "snapshot": "snapshots/main-dropship-hangar-rail.json"
+        },
+        {
+          "id": "hangar-cart-near",
+          "variant": "near-depth",
+          "image": "captures/hangar-cart-near.png",
+          "trace": "draw-images/hangar-cart-near.json",
+          "snapshot": "snapshots/hangar-cart-near.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 25,
+      "viewportCandidateRasterPathCount": 15,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "reactor",
+      "frames": [
+        {
+          "id": "main-reactor-rail",
+          "variant": "rail",
+          "image": "captures/main-reactor-rail.png",
+          "trace": "draw-images/main-reactor-rail.json",
+          "snapshot": "snapshots/main-reactor-rail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 24,
+      "viewportCandidateRasterPathCount": 15,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "life-support",
+      "frames": [
+        {
+          "id": "main-life-support-rail",
+          "variant": "rail",
+          "image": "captures/main-life-support-rail.png",
+          "trace": "draw-images/main-life-support-rail.json",
+          "snapshot": "snapshots/main-life-support-rail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 24,
+      "viewportCandidateRasterPathCount": 15,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "sensor-array",
+      "frames": [
+        {
+          "id": "main-sensor-array-rail",
+          "variant": "rail",
+          "image": "captures/main-sensor-array-rail.png",
+          "trace": "draw-images/main-sensor-array-rail.json",
+          "snapshot": "snapshots/main-sensor-array-rail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 24,
+      "viewportCandidateRasterPathCount": 17,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "arrival-airlock",
+      "frames": [
+        {
+          "id": "annex-arrival-airlock-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-arrival-airlock-station.png",
+          "trace": "draw-images/annex-arrival-airlock-station.json",
+          "snapshot": "snapshots/annex-arrival-airlock-station.json"
+        },
+        {
+          "id": "annex-arrival-airlock-west-detail",
+          "variant": "supported-detail",
+          "image": "captures/annex-arrival-airlock-west-detail.png",
+          "trace": "draw-images/annex-arrival-airlock-west-detail.json",
+          "snapshot": "snapshots/annex-arrival-airlock-west-detail.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 17,
+      "viewportCandidateRasterPathCount": 14,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "logistics",
+      "frames": [
+        {
+          "id": "annex-logistics-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-logistics-station.png",
+          "trace": "draw-images/annex-logistics-station.json",
+          "snapshot": "snapshots/annex-logistics-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 17,
+      "viewportCandidateRasterPathCount": 16,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "mire-archives",
+      "frames": [
+        {
+          "id": "annex-mire-archives-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-mire-archives-station.png",
+          "trace": "draw-images/annex-mire-archives-station.json",
+          "snapshot": "snapshots/annex-mire-archives-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 16,
+      "viewportCandidateRasterPathCount": 14,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "synthetic-bay",
+      "frames": [
+        {
+          "id": "annex-synthetic-bay-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-synthetic-bay-station.png",
+          "trace": "draw-images/annex-synthetic-bay-station.json",
+          "snapshot": "snapshots/annex-synthetic-bay-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 17,
+      "viewportCandidateRasterPathCount": 16,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "cctv",
+      "frames": [
+        {
+          "id": "annex-cctv-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-cctv-station.png",
+          "trace": "draw-images/annex-cctv-station.json",
+          "snapshot": "snapshots/annex-cctv-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 18,
+      "viewportCandidateRasterPathCount": 17,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "proving-ground",
+      "frames": [
+        {
+          "id": "annex-proving-ground-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-proving-ground-station.png",
+          "trace": "draw-images/annex-proving-ground-station.json",
+          "snapshot": "snapshots/annex-proving-ground-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 18,
+      "viewportCandidateRasterPathCount": 14,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "morgue",
+      "frames": [
+        {
+          "id": "annex-morgue-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-morgue-station.png",
+          "trace": "draw-images/annex-morgue-station.json",
+          "snapshot": "snapshots/annex-morgue-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 16,
+      "viewportCandidateRasterPathCount": 14,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "escape-pods",
+      "frames": [
+        {
+          "id": "annex-escape-pods-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-escape-pods-station.png",
+          "trace": "draw-images/annex-escape-pods-station.json",
+          "snapshot": "snapshots/annex-escape-pods-station.json"
+        },
+        {
+          "id": "annex-escape-pods-west-detail",
+          "variant": "supported-detail",
+          "image": "captures/annex-escape-pods-west-detail.png",
+          "trace": "draw-images/annex-escape-pods-west-detail.json",
+          "snapshot": "snapshots/annex-escape-pods-west-detail.json"
+        },
+        {
+          "id": "annex-escape-pods-bank",
+          "variant": "survival-bank-review",
+          "image": "captures/annex-escape-pods-bank.png",
+          "trace": "draw-images/annex-escape-pods-bank.json",
+          "snapshot": "snapshots/annex-escape-pods-bank.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 18,
+      "viewportCandidateRasterPathCount": 18,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "durandal",
+      "frames": [
+        {
+          "id": "annex-durandal-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-durandal-station.png",
+          "trace": "draw-images/annex-durandal-station.json",
+          "snapshot": "snapshots/annex-durandal-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 16,
+      "viewportCandidateRasterPathCount": 15,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "bioforge",
+      "frames": [
+        {
+          "id": "annex-bioforge-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-bioforge-station.png",
+          "trace": "draw-images/annex-bioforge-station.json",
+          "snapshot": "snapshots/annex-bioforge-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 16,
+      "viewportCandidateRasterPathCount": 13,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "animal-care",
+      "frames": [
+        {
+          "id": "annex-animal-care-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-animal-care-station.png",
+          "trace": "draw-images/annex-animal-care-station.json",
+          "snapshot": "snapshots/annex-animal-care-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 17,
+      "viewportCandidateRasterPathCount": 14,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "frontier-civil-counter",
+      "frames": [
+        {
+          "id": "annex-frontier-civil-counter-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-frontier-civil-counter-station.png",
+          "trace": "draw-images/annex-frontier-civil-counter-station.json",
+          "snapshot": "snapshots/annex-frontier-civil-counter-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 26,
+      "viewportCandidateRasterPathCount": 18,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "personal-refuge",
+      "frames": [
+        {
+          "id": "annex-personal-refuge-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-personal-refuge-station.png",
+          "trace": "draw-images/annex-personal-refuge-station.json",
+          "snapshot": "snapshots/annex-personal-refuge-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 20,
+      "viewportCandidateRasterPathCount": 19,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "flight-control-cockpit",
+      "frames": [
+        {
+          "id": "annex-flight-control-cockpit-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-flight-control-cockpit-station.png",
+          "trace": "draw-images/annex-flight-control-cockpit-station.json",
+          "snapshot": "snapshots/annex-flight-control-cockpit-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 12,
+      "viewportCandidateRasterPathCount": 12,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "galley-service",
+      "frames": [
+        {
+          "id": "annex-galley-service-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-galley-service-station.png",
+          "trace": "draw-images/annex-galley-service-station.json",
+          "snapshot": "snapshots/annex-galley-service-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 12,
+      "viewportCandidateRasterPathCount": 12,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "sanitary-bay",
+      "frames": [
+        {
+          "id": "annex-sanitary-bay-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-sanitary-bay-station.png",
+          "trace": "draw-images/annex-sanitary-bay-station.json",
+          "snapshot": "snapshots/annex-sanitary-bay-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 12,
+      "viewportCandidateRasterPathCount": 12,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "engine-room",
+      "frames": [
+        {
+          "id": "annex-engine-room-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-engine-room-station.png",
+          "trace": "draw-images/annex-engine-room-station.json",
+          "snapshot": "snapshots/annex-engine-room-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 12,
+      "viewportCandidateRasterPathCount": 10,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "water-recycling",
+      "frames": [
+        {
+          "id": "annex-water-recycling-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-water-recycling-station.png",
+          "trace": "draw-images/annex-water-recycling-station.json",
+          "snapshot": "snapshots/annex-water-recycling-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 12,
+      "viewportCandidateRasterPathCount": 12,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    },
+    {
+      "spaceId": "maintenance-spine",
+      "frames": [
+        {
+          "id": "annex-maintenance-spine-station",
+          "variant": "station-consumer",
+          "image": "captures/annex-maintenance-spine-station.png",
+          "trace": "draw-images/annex-maintenance-spine-station.json",
+          "snapshot": "snapshots/annex-maintenance-spine-station.json"
+        }
+      ],
+      "geometryStatus": "strict-equality-to-dae4e560",
+      "drawnRasterPathCount": 11,
+      "viewportCandidateRasterPathCount": 9,
+      "consumerIndex": "consumer-index.json",
+      "canonExact": false
+    }
+  ],
+  "nativeChecks": [
+    {
+      "id": "cryo-bay-native-high",
+      "status": "passed",
+      "method": "Declared floor fixture followed by native held W and horizontal movement; no actor pose mutation after start",
+      "steps": [
+        {
+          "type": "climb",
+          "y": 500
+        },
+        {
+          "type": "move",
+          "x": 4448
+        },
+        {
+          "type": "climb",
+          "y": 376
+        }
+      ],
+      "start": {
+        "x": 4318,
+        "y": 532,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "upper": {
+        "x": 4448.000478696347,
+        "y": 284,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "expectedFeetY": 376
+    },
+    {
+      "id": "cryo-moved-hatch",
+      "status": "passed",
+      "method": "Native floor start then W/D ladders, crouch+D to real hatch contact, E enter and return. No vent actor or later coordinate injection.",
+      "hatchId": "cryo-vent",
+      "hatchX": 4640,
+      "contact": {
+        "x": 4599.5450781224,
+        "y": 284,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "transit": {
+        "schema": 62,
+        "networkId": "hub-uss-tantalus-v62",
+        "actor": {
+          "id": "hub-player-v62",
+          "ventActorKind": "player",
+          "position": {
+            "x": 7554,
+            "y": 348,
+            "depth": 3
+          },
+          "ventTransit": {
+            "schema": 62,
+            "networkId": "hub-uss-tantalus-v62",
+            "actorId": "hub-player-v62",
+            "actorKind": "player",
+            "phase": "at-node",
+            "entryId": "hub-cryo-bay-entrance",
+            "entryNodeId": "hub-cryo-bay",
+            "currentNodeId": "hub-cryo-bay",
+            "edgeId": null,
+            "fromNodeId": null,
+            "toNodeId": null,
+            "selectedExitId": null,
+            "progress": 0,
+            "elapsedMs": 0,
+            "transitionMs": 480,
+            "travelledDistance": 0,
+            "routeNodeIds": [
+              "hub-cryo-bay"
+            ]
+          }
+        },
+        "entryContext": {
+          "deck": 0,
+          "roomId": "cryo-bay",
+          "positionX": 4599.5450781224
+        }
+      },
+      "returned": {
+        "x": 4578,
+        "y": 284,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      }
+    },
+    {
+      "id": "vehicle-bay-native-high",
+      "status": "passed",
+      "method": "Declared floor fixture followed by native held W and horizontal movement; no actor pose mutation after start",
+      "steps": [
+        {
+          "type": "climb",
+          "y": 370
+        },
+        {
+          "type": "move",
+          "x": 4090
+        }
+      ],
+      "start": {
+        "x": 3998,
+        "y": 532,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "upper": {
+        "x": 4106.383609055542,
+        "y": 278,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "expectedFeetY": 370
+    },
+    {
+      "id": "reactor-native-high",
+      "status": "passed",
+      "method": "Declared floor fixture followed by native held W and horizontal movement; no actor pose mutation after start",
+      "steps": [
+        {
+          "type": "climb",
+          "y": 492
+        },
+        {
+          "type": "move",
+          "x": 1798
+        },
+        {
+          "type": "climb",
+          "y": 328
+        },
+        {
+          "type": "move",
+          "x": 1640
+        }
+      ],
+      "start": {
+        "x": 2018,
+        "y": 532,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "upper": {
+        "x": 1616.4839366255276,
+        "y": 236,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "expectedFeetY": 328
+    },
+    {
+      "id": "life-support-native-high",
+      "status": "passed",
+      "method": "Declared floor fixture followed by native held W and horizontal movement; no actor pose mutation after start",
+      "steps": [
+        {
+          "type": "climb",
+          "y": 500
+        },
+        {
+          "type": "move",
+          "x": 3178
+        },
+        {
+          "type": "climb",
+          "y": 376
+        },
+        {
+          "type": "move",
+          "x": 3240
+        }
+      ],
+      "start": {
+        "x": 2788,
+        "y": 532,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "upper": {
+        "x": 3260.074009496594,
+        "y": 284,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "expectedFeetY": 376
+    },
+    {
+      "id": "hangar-ceiling-tray-human-clearance",
+      "status": "passed",
+      "method": "Real Space jump from observation316, briefly frozen by native stop(false) in the132..170 band for a deterministic render witness; coordinates/velocity untouched, then native resume.",
+      "player": {
+        "x": 310.5909275201709,
+        "y": 135.02571700000126,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": false,
+        "climbing": false,
+        "vy": -282.340000000011
+      },
+      "trayBounds": {
+        "x": 40,
+        "y": 132,
+        "w": 420,
+        "h": 38
+      },
+      "holes": [
+        {
+          "x": 1641,
+          "y": 432,
+          "w": 118,
+          "h": 192
+        },
+        {
+          "x": 3241,
+          "y": 432,
+          "w": 118,
+          "h": 192
+        },
+        {
+          "x": 4211,
+          "y": 432,
+          "w": 118,
+          "h": 192
+        },
+        {
+          "id": "hangar-vent",
+          "x": 90,
+          "y": 258,
+          "w": 132,
+          "h": 58,
+          "type": "vent",
+          "art": "vent",
+          "roomId": "dropship-hangar",
+          "archetype": "engineering-flightline"
+        },
+        {
+          "id": "reactor-vent",
+          "x": 1426,
+          "y": 270,
+          "w": 132,
+          "h": 58,
+          "type": "vent",
+          "art": "vent",
+          "roomId": "reactor",
+          "archetype": "engineering-reactor-ring"
+        },
+        {
+          "id": "life-upper-vent",
+          "x": 3370,
+          "y": 318,
+          "w": 132,
+          "h": 58,
+          "type": "vent",
+          "art": "vent",
+          "roomId": "life-support",
+          "archetype": "engineering-filtration-stack"
+        },
+        {
+          "id": "life-side-vent",
+          "x": 3570,
+          "y": 412,
+          "w": 120,
+          "h": 58,
+          "type": "vent",
+          "art": "vent",
+          "roomId": "life-support",
+          "archetype": "engineering-filtration-stack"
+        },
+        {
+          "id": "sensor-vent",
+          "x": 4016,
+          "y": 312,
+          "w": 132,
+          "h": 58,
+          "type": "vent",
+          "art": "vent",
+          "roomId": "sensor-array",
+          "archetype": "engineering-sensor-spine"
+        },
+        {
+          "x": 298.5909275201709,
+          "y": 127.02571700000126,
+          "w": 68,
+          "h": 108
+        },
+        {
+          "x": 4469.843228073528,
+          "y": 524,
+          "w": 68,
+          "h": 108
+        },
+        {
+          "x": 1799,
+          "y": 524,
+          "w": 68,
+          "h": 108
+        },
+        {
+          "x": 3172,
+          "y": 524,
+          "w": 68,
+          "h": 108
+        },
+        {
+          "x": 775,
+          "y": 619.9999999999818,
+          "w": 68,
+          "h": 108
+        }
+      ],
+      "pixelProbe": {
+        "opaqueOverlapPixels": 1389,
+        "unreservedOpaquePixels": 0
+      }
+    },
+    {
+      "id": "hangar-observation-native-high",
+      "status": "passed",
+      "method": "Declared floor fixture followed by native held W and horizontal movement; no actor pose mutation after start",
+      "steps": [
+        {
+          "type": "climb",
+          "y": 316
+        },
+        {
+          "type": "move",
+          "x": 300
+        },
+        {
+          "type": "jump-tray"
+        },
+        {
+          "type": "move",
+          "x": 1056
+        }
+      ],
+      "start": {
+        "x": 138,
+        "y": 532,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "upper": {
+        "x": 1078.8828769501747,
+        "y": 224,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "expectedFeetY": 316
+    },
+    {
+      "id": "booth-native-observation-E",
+      "status": "passed",
+      "method": "Native W on left ladder160 then D along real observation316, native E without NPC bypass and cancel; native action preserved.",
+      "floorContact": {
+        "player": {
+          "x": 1056,
+          "y": 532,
+          "w": 44,
+          "h": 92,
+          "grounded": true,
+          "climbing": false,
+          "feetY": 624
+        },
+        "nativeNearestInteractionId": "arrival-airlock-parent-door",
+        "nearbyCrewId": null
+      },
+      "airborneProbe": {
+        "x": 1078.8828769501747,
+        "y": 185.6999709999986,
+        "w": 44,
+        "h": 92,
+        "feetY": 277.69997099999864,
+        "grounded": false,
+        "climbing": false,
+        "nearestInteractionId": null
+      },
+      "upper": {
+        "x": 1078.8828769501747,
+        "y": 224,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "returned": {
+        "x": 1078.8828769501747,
+        "y": 224,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      }
+    },
+    {
+      "id": "hangar-alcove-native-high",
+      "status": "passed",
+      "method": "Declared floor fixture followed by native held W and horizontal movement; no actor pose mutation after start",
+      "steps": [
+        {
+          "type": "climb",
+          "y": 440
+        }
+      ],
+      "start": {
+        "x": 966,
+        "y": 532,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "upper": {
+        "x": 966,
+        "y": 348,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "expectedFeetY": 440
+    },
+    {
+      "id": "vehicle-bay-m577-apc-native-E-inspection",
+      "status": "passed",
+      "method": "Declared start inside archived648 E envelope, native S depth approach for dropship, physical nearestInteraction and real E; original action opens the native vehicle catalogue or flight dialogue, then native hub navigation/cancel. No station remote call and no departure choice.",
+      "oldInteractionBounds": {
+        "x": 4258,
+        "y": 416.8695652173913,
+        "w": 424,
+        "h": 207.1304347826087
+      },
+      "before": {
+        "x": 4598,
+        "y": 532,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "action": {
+        "id": "vehicle-bay-m577-apc",
+        "roomId": "vehicle-bay",
+        "action": "navigate:vehicles",
+        "vehicleId": "vehicle-001-m577-armored-personnel-carrier",
+        "deck": 2
+      },
+      "inspectionUi": "passages/vehicle-bay-m577-apc-inspection-ui.png",
+      "returned": {
+        "x": 4598,
+        "y": 532,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      }
+    },
+    {
+      "id": "dropship-hangar-ud4l-native-E-inspection",
+      "status": "passed",
+      "method": "Declared start inside archived648 E envelope, native S depth approach for dropship, physical nearestInteraction and real E; original action opens the native vehicle catalogue or flight dialogue, then native hub navigation/cancel. No station remote call and no departure choice.",
+      "oldInteractionBounds": {
+        "x": 118,
+        "y": 407.1676300578035,
+        "w": 784,
+        "h": 216.83236994219652
+      },
+      "before": {
+        "x": 220,
+        "y": 532,
+        "w": 44,
+        "h": 92,
+        "z": -50.70000000000001,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "action": {
+        "id": "dropship-hangar-ud4l",
+        "roomId": "dropship-hangar",
+        "action": "navigate:operations",
+        "vehicleId": "vehicle-009-ud-4l-cheyenne-dropship",
+        "deck": 3
+      },
+      "inspectionUi": "passages/dropship-hangar-ud4l-inspection-ui.png",
+      "returned": {
+        "x": 220,
+        "y": 532,
+        "w": 44,
+        "h": 92,
+        "z": -50.70000000000001,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      }
+    },
+    {
+      "id": "cryo-wake",
+      "method": "Real UI import of new-timeline fixture, native Escape dismissal of directed beat/cinematic, native E wake action",
+      "before": {
+        "x": 4560,
+        "y": 532,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "phase": "medical",
+      "status": "passed"
+    },
+    {
+      "id": "cryo-mattress-jump",
+      "method": "Native Space+A from floor, gravity lands on reviewed physical mattress; no actor teleport after start",
+      "player": {
+        "x": 4684.051803937448,
+        "y": 518.768115942029,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "supportY": 610.768115942029,
+      "status": "passed"
+    },
+    {
+      "id": "cryo-old-canopy-resume",
+      "method": "Explicit old-save height535.52 resumes under native gravity to actual mattress610.768; no invented support or position injection after start",
+      "oldFeetY": 535.5217391304348,
+      "player": {
+        "x": 4700,
+        "y": 518.768115942029,
+        "w": 44,
+        "h": 92,
+        "z": 0,
+        "grounded": true,
+        "climbing": false,
+        "vy": 0
+      },
+      "status": "passed"
+    }
+  ],
+  "limits": [
+    "41 rendering fixtures cover35spaces; they are separate from the14representative native checks and the additional CCTV rendering fixture.",
+    "Canvas source paths may include neighboring rooms; intersection candidates are not final visibility proofs.",
+    "Five new PNGs contain original Tantalus materials/housings/single-seat survival craft; exact:false and canonExact:false. No source-exact franchise identity is claimed.",
+    "The two survival craft are passive scenery: no new E, collision, graph, save field, evacuation launch or opening animation. The closed interior is hidden; its paired capacity is inferred from the original open design.",
+    "The eleven instruments keep the original static native hand glyph. No invented live clock state or new clock animation is claimed.",
+    "V194/V195 protections remain their own historical evidence. This gallery does not replay all Forge/Asphodele/maintenance flows; Node guards and release checks are separate.",
+    "Remaining Canvas composition bodies, services and displays are deliberately retained, often with raster material patches; this is not a claim of universal full-sprite replacement."
+  ],
+  "historicalSmoke": {
+    "fourViews": "passed intermediate source before final grounded booth gate",
+    "hangarRoute": "failed source-drift guard only when booth gate changed during run; not final evidence"
+  },
+  "scopeDecisions": {
+    "physics": "Native support geometry equals dae; E booth now requires grounded&&!climbing and feet316±2, retaining actor/action and native depth/NPC priority.",
+    "art": "Original project surfaces and craft; published references guide style, not canonical dimensions.",
+    "survivalBay": "Two full native source bodies, real floor and bolted console, no playable door.",
+    "Canvas": "Targeted instrument housings are replaced; other Canvas families are not declared universally defective or replaced."
+  }
+}

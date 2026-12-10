@@ -1,3 +1,4 @@
+import { reviseTantalusEnrichmentEntriesV196 } from './tantalus-level-layout-v196.js';
 import { HUB_DECKS } from './hub-game.js';
 import { HUB_SHIP_CONNECTIONS_V137 } from './hub-ship-layout-v137.js';
 import { getArmoryStorefrontPlanV169 } from './hub-armory-storefront-v169.js';
@@ -120,7 +121,7 @@ export function getHubRoomEnrichmentPlanV177(room, composition, options = {}) {
   const plan = { schema: 177, batchId: 'T177-BATCH-002', batchSize: 100, roomId: room.id,
     projection: spatial.projection.kind, projectionDxPerY: spatial.projection.dxPerY,
     items: [], omitted: [], collidable: false, interactive: false, geometryPreserved: true };
-  const entries = options.entries ? options.entries.filter(item => item.roomId === room.id) : byRoom.get(room.id) || [];
+  const entries = options.entries ? options.entries.filter(item => item.roomId === room.id) : reviseTantalusEnrichmentEntriesV196(room,byRoom.get(room.id) || []);
   const seen = new Set();
   for (const entry of entries) {
     const bounds = valid(entry.bounds) ? { ...entry.bounds, x: spatial.bounds.x + entry.bounds.x } : null;
@@ -169,93 +170,102 @@ function gauge(c, x, y, radius, position) {
   c.fillStyle = '#bcc2ab'; c.beginPath(); c.arc(x, y, radius, 0, Math.PI * 2); c.fill();
   stroke(c, [[x, y], [x + Math.cos(position) * radius * .75, y + Math.sin(position) * radius * .75]], '#263f42');
 }
-function drawFitting(c, item) {
+function drawFitting(c, item, { fittingHousingPainter } = {}) {
   const { bounds: b, kind } = item, { x, y, w, h } = b;
+  const housings = [];
+  const housing = (xx, yy, ww, hh, color) => {
+    const result = fittingHousingPainter?.(c, { kind, bounds: { x: xx, y: yy, w: ww, h: hh }, item });
+    if (result?.handled) { housings.push(result); return result; }
+    face(c, xx, yy, ww, hh, color); return null;
+  };
   mount(c, b);
   if (kind === 'intercom') {
-    face(c, x, y, w, h); face(c, x + 5, y + 5, w * .53, h - 11, '#213b40');
+    housing(x, y, w, h); face(c, x + 5, y + 5, w * .53, h - 11, '#213b40');
     for (let row = 0; row < 5; row++) stroke(c, [[x + 8, y + 8 + row * (h - 17) / 5], [x + w * .53, y + 8 + row * (h - 17) / 5]], '#72877d');
     c.fillStyle = '#c0bc93'; c.fillRect(x + w * .73, y + h * .24, Math.max(3, w * .09), 3);
     stroke(c, [[x + w * .76, y + h * .52], [x + w * .76, y + h - 6]], '#a7b4a0', 3);
   } else if (kind === 'status-beacon') {
-    face(c, x + w * .15, y, w * .7, h, '#283e42');
+    housing(x + w * .15, y, w * .7, h, '#283e42');
     for (let index = 0; index < 3; index++) { c.fillStyle = ['#9eb49d', '#c2aa71', '#805d51'][index];
       c.fillRect(x + w * .25, y + 4 + index * (h - 8) / 3, w * .5, Math.max(3, (h - 14) / 3)); }
   } else if (kind === 'inspection-hatch') {
-    face(c, x, y, w, h, '#344d52'); face(c, x + 5, y + 5, w - 10, h - 10, '#425c5b');
+    if (!housing(x, y, w, h, '#344d52')) face(c, x + 5, y + 5, w - 10, h - 10, '#425c5b');
     stroke(c, [[x + w - 12, y + h * .35], [x + w - 12, y + h * .65]], '#bec2a8', 2);
     for (const yy of [y + 8, y + h - 10]) { c.fillStyle = '#21363a'; c.fillRect(x + 2, yy, 7, 3); }
   } else if (kind === 'safety-callpoint') {
-    face(c, x + w * .17, y, w * .66, h, '#885b4a'); face(c, x + w * .26, y + 5, w * .48, h - 11, '#c0b69a');
+    housing(x + w * .17, y, w * .66, h, '#885b4a'); face(c, x + w * .26, y + 5, w * .48, h - 11, '#c0b69a');
     stroke(c, [[x + w * .35, y + h * .45], [x + w * .65, y + h * .45]], '#293e3d', 3);
     stroke(c, [[x + w * .35, y + h * .67], [x + w * .65, y + h * .67]], '#625e50');
   } else if (kind === 'vent-return') {
-    face(c, x, y, w, h, '#566966');
+    housing(x, y, w, h, '#566966');
     for (let row = 0; row < 5; row++) stroke(c, [[x + 6, y + 6 + row * (h - 12) / 5], [x + w - 6, y + 6 + row * (h - 12) / 5]], '#1a3339', 2);
     stroke(c, [[x + 6, y + h - 5], [x + w - 6, y + h - 5]], '#b0b9a7');
   } else if (kind === 'pressure-station') {
-    face(c, x, y + h * .23, w, h * .77, '#324b50');
+    housing(x, y + h * .23, w, h * .77, '#324b50');
     gauge(c, x + w * .29, y + h * .38, Math.min(w * .17, h * .25), -1.1);
     gauge(c, x + w * .71, y + h * .38, Math.min(w * .17, h * .25), -.6);
     stroke(c, [[x + 8, y + h - 7], [x + w - 8, y + h - 7]], '#899c8d', 3);
     for (const xx of [x + w * .29, x + w * .71]) stroke(c, [[xx, y + h * .72], [xx, y + h - 4]], '#b3a77e', 2);
   } else if (kind === 'cable-tray') {
-    face(c, x, y + 3, w, h - 6, '#304a50');
+    housing(x, y + 3, w, h - 6, '#304a50');
     for (let row = 0; row < 3; row++) stroke(c, [[x + 3, y + 7 + row * 4], [x + w - 3, y + 7 + row * 4]], ['#7c8f81', '#ad9b72', '#687f7d'][row], 2);
     for (const xx of [x + w * .2, x + w * .5, x + w * .8]) { c.fillStyle = '#abb4a4'; c.fillRect(xx, y + 2, 3, h - 4); }
   } else if (kind === 'emergency-lamp') {
-    face(c, x, y + 3, w, h - 6, '#344d4e'); face(c, x + 5, y + 7, w - 10, h - 14, '#c0b78e');
+    housing(x, y + 3, w, h - 6, '#344d4e'); face(c, x + 5, y + 7, w - 10, h - 14, '#c0b78e');
     for (const xx of [x + w * .25, x + w * .5, x + w * .75]) stroke(c, [[xx, y + 4], [xx, y + h - 4]], '#6a8076', 2);
   } else if (kind === 'sensor-head') {
     stroke(c, [[x + 7, y + 3], [x + 7, y + h * .55], [x + w * .45, y + h * .55]], '#8ea294', 3);
-    face(c, x + w * .35, y + h * .18, w * .54, h * .54, '#4f6665');
+    housing(x + w * .35, y + h * .18, w * .54, h * .54, '#4f6665');
     c.fillStyle = '#142c32'; c.beginPath(); c.arc(x + w * .64, y + h * .46, h * .16, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#b3bda0'; c.fillRect(x + w * .52, y + h * .31, 3, 3);
   } else if (kind === 'spill-kit') {
-    face(c, x + w * .1, y, w * .8, h, '#78765c'); face(c, x + w * .19, y + 6, w * .62, h - 12, '#a9ad91');
+    housing(x + w * .1, y, w * .8, h, '#78765c'); face(c, x + w * .19, y + 6, w * .62, h - 12, '#a9ad91');
     stroke(c, [[x + w * .35, y + h * .45], [x + w * .65, y + h * .45]], '#3b5250', 3);
     stroke(c, [[x + w * .5, y + h * .3], [x + w * .5, y + h * .6]], '#3b5250', 3);
     c.fillStyle = '#263d3f'; c.fillRect(x + w * .27, y + h - 10, w * .46, 3);
   } else if (kind === 'hose-reel') {
     const radius = Math.min(w * .32, h * .36), cx = x + w * .47, cy = y + h * .46;
-    face(c, x + 5, y + 2, w - 10, h - 4, '#344c51');
+    housing(x + 5, y + 2, w - 10, h - 4, '#344c51');
     c.strokeStyle = '#b4a47d'; c.lineWidth = 3;
     for (const r of [radius, radius * .66, radius * .32]) { c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke(); }
     stroke(c, [[cx + radius, cy], [cx + radius, y + h - 8], [x + w - 6, y + h - 8]], '#8a9d8c', 3);
   } else if (kind === 'sealed-record') {
-    face(c, x, y, w, h, '#3c5555'); face(c, x + 5, y + 5, w - 10, h - 10, '#b2b69b');
+    housing(x, y, w, h, '#3c5555'); face(c, x + 5, y + 5, w - 10, h - 10, '#b2b69b');
     for (let row = 0; row < 3; row++) stroke(c, [[x + 10, y + 10 + row * 5], [x + w - 11 - row * 3, y + 10 + row * 5]], '#576f66');
     c.fillStyle = '#263d40'; c.fillRect(x + w * .43, y + 1, w * .14, 5);
   } else if (kind === 'power-socket') {
-    face(c, x + 4, y, w - 8, h, '#546862');
+    housing(x + 4, y, w - 8, h, '#546862');
     for (const xx of [x + w * .33, x + w * .67]) { face(c, xx - 6, y + 6, 12, h - 12, '#263f44');
       stroke(c, [[xx - 3, y + h * .43], [xx + 3, y + h * .43]], '#aeb79f', 2); }
   } else if (kind === 'oxygen-readout') {
-    face(c, x, y, w, h); face(c, x + 5, y + 5, w - 10, h - 10, '#17343a');
+    housing(x, y, w, h); face(c, x + 5, y + 5, w - 10, h - 10, '#17343a');
     for (let index = 0; index < 4; index++) { c.fillStyle = index === 3 ? '#b4ac78' : '#a9bca0';
       c.fillRect(x + 9 + index * (w - 20) / 4, y + h - 12 - index * 2, Math.max(3, (w - 27) / 4), 5 + index * 2); }
   } else if (kind === 'sanitation-unit') {
-    face(c, x + w * .17, y, w * .66, h, '#a5afa0'); face(c, x + w * .26, y + 5, w * .48, h * .36, '#3b5656');
+    housing(x + w * .17, y, w * .66, h, '#a5afa0'); face(c, x + w * .26, y + 5, w * .48, h * .36, '#3b5656');
     stroke(c, [[x + w * .35, y + h * .72], [x + w * .65, y + h * .72]], '#263d41', 3);
     c.fillStyle = '#c2c7af'; c.fillRect(x + w * .34, y + h * .49, w * .32, 3);
   } else if (kind === 'tool-shadowboard') {
-    face(c, x, y, w, h, '#3c5656');
+    housing(x, y, w, h, '#3c5656');
     for (let index = 0; index < 4; index++) { const xx = x + 10 + index * (w - 20) / 3;
       stroke(c, [[xx, y + 8], [xx, y + h - 9]], '#b4b79c', 3);
       stroke(c, [[xx - 3, y + 7], [xx, y + 11], [xx + 3, y + 7]], '#b4b79c', 2); }
   }
+  return housings;
 }
 
-export function drawHubRoomEnrichmentV177(ctx, plan) {
+export function drawHubRoomEnrichmentV177(ctx, plan, options = {}) {
   if (!ctx || !plan) return null;
   const report = { schema: 177, batchId: plan.batchId, roomId: plan.roomId, admitted: plan.items.length,
     projection: plan.projection, projectionDxPerY: plan.projectionDxPerY,
     painted: [], pending: [], omitted: plan.omitted.map(item => ({ ...item })), collidable: false, interactive: false };
   for (const item of plan.items) {
     ctx.save(); const b = item.clearanceBounds; ctx.beginPath(); ctx.rect(b.x, b.y, b.w, b.h); ctx.clip();
-    drawFitting(ctx, item); ctx.restore();
+    const housings = drawFitting(ctx, item, options); ctx.restore();
     report.painted.push({ id: item.id, kind: item.kind, role: item.purpose, sector: item.sector,
-      source: 'original-canvas-fixtures', bounds: { ...item.bounds }, support: item.support,
+      source: housings.length ? 'reference-raster-housing-with-native-functional-payload' : 'original-canvas-fixtures',
+      ...(housings.length ? { housingRastersV194: housings, nativePayloadPreserved: true } : {}),
+      bounds: { ...item.bounds }, support: item.support,
       ...(item.serviceHeight ? { serviceHeight: { ...item.serviceHeight } } : {}) });
   }
   return report;
