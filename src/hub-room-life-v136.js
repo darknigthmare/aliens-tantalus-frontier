@@ -1,3 +1,4 @@
+import { getTantalusLevelOptionsV196, reserveTantalusLevelWorkBayV196, reviseTantalusLevelCompositionV196 } from './tantalus-level-layout-v196.js';
 import { HUB_DECOR_VEHICLE_ASSETS_V195 } from './hub-decor-vehicles-v195.js';
 import { reviseTantalusInteriorCompositionV195, reviseTantalusSupportedDetailsV195 } from './tantalus-interior-layout-v195.js';
 import { HUB_ROOM_DRESSING_V134, drawHubRoomDressingV134 } from './hub-room-dressing-v134.js';
@@ -109,10 +110,11 @@ function wallTop(kind,height,plan) {
 
 export function getHubRoomLifePlanV136(room,options={}) {
   room=getHubAnnexRuntimeGeometryV139(room);
+  options=getTantalusLevelOptionsV196(room,options);
   const definition=HUB_ROOM_LIFE_V136[room?.id],original=HUB_ROOM_DRESSING_V134[room?.id];
   const complete=composition=>{
     if(!composition)return composition;
-    composition=reviseTantalusInteriorCompositionV195(room,composition);
+    composition=reviseTantalusLevelCompositionV196(room,reviseTantalusInteriorCompositionV195(room,composition));
     const detailed={...composition,workstationDetailsV139:getHubWorkstationDetailPlanV139(room,composition),clinicalBayV139:getHubClinicalBayPlanV139(room,composition)};
     const serviced={...detailed,serviceDetailsV165:getHubRoomServiceDetailPlanV165(room,detailed)};
     const batched={...serviced,batchDetailsV168:getHubRoomBatchDetailPlanV168(room,serviced)};
@@ -122,7 +124,7 @@ export function getHubRoomLifePlanV136(room,options={}) {
   // The background pass precedes drawTraversal: decks remain in front of wall
   // equipment. Reserve entrances and climbing corridors, rather than deleting
   // all scenery from behind a long, transparent maintenance deck.
-  const spatial=getHubSpatialPlanV136(room,{...options,platforms:[]}),start=spatial.bounds.x,items=[],legacyOmissionsV138=[];
+  const spatial=reserveTantalusLevelWorkBayV196(room,getHubSpatialPlanV136(room,{...options,platforms:[]})),start=spatial.bounds.x,items=[],legacyOmissionsV138=[];
   const accept=entry=>hubSpatialPlacementClearV136(getHubFurnishingPlacementBoundsV139(entry),spatial,{margin:3})&&!items.some(existing=>overlap(existing,entry));
   const recordOmission=entry=>legacyOmissionsV138.push({kind:entry.kind,role:entry.role,
     bounds:{x:entry.x,y:entry.y,w:entry.w,h:entry.h},reason:'native-clearance-or-existing-task-equipment',

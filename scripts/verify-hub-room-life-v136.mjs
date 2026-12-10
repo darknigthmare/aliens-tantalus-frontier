@@ -83,8 +83,17 @@ test('all 29 rooms have deterministic task-specific, human-scale equipment on cl
   ].sort(),'Only the retained supply trolley augments the reviewed eight-role cryo group');
   const restoredTrolley=cryoPlan.items.find(item=>item.role==='stasis-supplies');
   assert.equal(restoredTrolley.cell,'medical-trolley');assert.equal(restoredTrolley.support,'rear-floor');
-  assert.equal(total-workshopPlan.items.length-cryoPlan.items.length,243,'The other27 rooms retain their reviewed equipment census');
-  assert.equal(total,259,`The 29-room equipment census ${total} differs from its reviewed composition`);
+  const hangar=rooms.find(room=>room.id==='dropship-hangar'),hangarPlan=getHubRoomLifePlanV136(hangar,optionsFor(hangar));
+  assert.deepEqual(hangarPlan.items.map(item=>item.role).sort(),[
+    'ground-support-kit','flight-checklists','gantry-service-tools','hangar-fire-safety','flight-safety'
+  ].sort(),'The sole V196 addition is the released native left flight-safety lamp.');
+  const lamps=hangarPlan.items.filter(item=>item.role==='flight-safety');assert.equal(lamps.length,1);
+  assert.equal(lamps[0].kind,'lamp');assert.equal(lamps[0].support,'rear-wall');
+  for(const [key,value]of Object.entries({x:450.8,y:191,w:70.4,h:12}))near(lamps[0][key],value);
+  const historicalTotal=total-lamps.length;
+  assert.equal(historicalTotal-workshopPlan.items.length-cryoPlan.items.length,243,'Removing only the exact V196 lamp preserves the reviewed other27-room census.');
+  assert.equal(historicalTotal,259,'The previous29-room census stays verifiable.');
+  assert.equal(total,260,`The 29-room equipment census ${total} differs from the explicit V196 addition`);
   assert.deepEqual([...usedCells].sort(),Object.keys(HUB_PROP_ATLAS_V136.cells).sort());
   assert.deepEqual(rooms,before);
 });

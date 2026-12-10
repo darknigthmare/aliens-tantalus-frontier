@@ -1,3 +1,4 @@
+import { getTantalusRoomPlaqueBoundsV196 } from './tantalus-level-layout-v196.js';
 import { HUB_ANNEXES_V87 } from './hub-annex-registry-v87.js';
 import { HUB_ANNEX_ENTRANCES_V133 } from './hub-navigation-layout-v133.js';
 import { HUB_AUTHORED_COMPOSITIONS_V133 } from './hub-authored-composition-v133.js';
@@ -196,7 +197,8 @@ export function getHubRoomPlaqueBoundsV134(room, { top } = {}) {
   const left = room.id === 'personal-refuge'
     ? Math.min(...REFUGE_PROPS_LAYOUT_V87.filter(prop => prop.kind === 'porthole').map(prop => prop.x)) - 40 - 260
     : width / 2 - 130;
-  return { x: start + left, y: finite(top, room.id === 'personal-refuge' ? 336 : 190), w: 260, h: 40 };
+  const native={ x: start + left, y: finite(top, room.id === 'personal-refuge' ? 336 : 190), w: 260, h: 40 };
+  return Number.isFinite(top)?native:getTantalusRoomPlaqueBoundsV196(room,native);
 }
 
 export function drawHubRoomPlaqueV134(ctx, room, { top } = {}) {
@@ -336,7 +338,7 @@ function drawEquipment(ctx, entry, accent, housingPainter = null) {
     ctx.fillStyle='#33494c';ctx.fillRect(0,0,w,h);ctx.fillStyle='#8fada0';ctx.fillRect(7,5,w-14,3);ctx.fillStyle='#425b59';ctx.fillRect(7,9,w-14,2);
   } else if (kind === 'clock' || kind === 'chronometers') {
     body(ctx,w,h,'#31474b',4);const count=kind==='clock'?1:3;
-    for(let n=0;n<count;n++){const cx=(n+.5)*(w-8)/count,cy=h/2,r=Math.min((w-8)/count*.32,h*.32);ctx.fillStyle='#a6b1a0';ctx.beginPath();ctx.ellipse(cx,cy,r,r,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#324c50';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy-r*.65);ctx.lineTo(cx,cy);ctx.lineTo(cx+r*.50,cy);ctx.stroke();}
+    for(let n=0;n<count;n++){const cx=(n+.5)*(w-8)/count,cy=h/2,r=Math.min((w-8)/count*.32,h*.32);drawHubDressingClockFaceV196(ctx,{cx,cy,r});}
   } else if (['shelf','sample-shelf','document-rack','specimen-cabinet'].includes(kind)) {
     body(ctx,w,h,'#30484b',5);const rows=kind==='document-rack'?3:2;
     for(let n=0;n<rows;n++){const y=12+n*(h-17)/rows;ctx.fillStyle='#182f32';ctx.fillRect(8,y,w-24,(h-28)/rows);ctx.fillStyle='#71847d';ctx.fillRect(8,y+(h-28)/rows,w-24,3);
@@ -437,4 +439,13 @@ export function withHubRoomDressingV134(Base) {
         plaques: this.editorPlaytest ? [] : structuredClone([...this.roomPlaquesRenderedV134?.values() || []]) } };
     }
   };
+}
+
+/** The existing dressing face and static hand glyph, shared with complete
+ * V196 housings. This is a visual marker, not a new gameplay clock. */
+export function drawHubDressingClockFaceV196(ctx,{cx,cy,r}={}) {
+  if(!ctx||![cx,cy,r].every(Number.isFinite)||r<=0)return false;
+  ctx.fillStyle='#a6b1a0';ctx.beginPath();ctx.ellipse(cx,cy,r,r,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#324c50';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy-r*.65);ctx.lineTo(cx,cy);ctx.lineTo(cx+r*.50,cy);ctx.stroke();
+  return true;
 }

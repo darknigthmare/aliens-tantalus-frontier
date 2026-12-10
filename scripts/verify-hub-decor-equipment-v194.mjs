@@ -9,7 +9,7 @@ import { HUB_ANNEXES_V137 } from '../src/hub-annex-registry-v137.js';
 import { getHubAnnexRuntimeGeometryV139 } from '../src/hub-annex-runtime-geometry-v139.js';
 import { getHubRoomLifePlanV136 } from '../src/hub-room-life-v136.js';
 import { drawHubRoomServiceDetailsV165 } from '../src/hub-room-service-details-v165.js';
-import { HUB_BATCH_DETAIL_KINDS_V168, HUB_ROOM_BATCH_DETAILS_V168, drawHubRoomBatchDetailsV168 } from '../src/hub-room-batch-details-v168.js';
+import { HUB_BATCH_DETAIL_KINDS_V168, HUB_ROOM_BATCH_DETAILS_V168, getHubRoomBatchDetailPlanV168, drawHubRoomBatchDetailsV168 } from '../src/hub-room-batch-details-v168.js';
 import { HUB_PROP_ATLAS_V136 } from '../src/hub-prop-atlas-v136.js';
 import { HUB_FURNISHING_ATLAS_V137 } from '../src/hub-furnishing-atlas-v137.js';
 import { HUB_DECOR_EQUIPMENT_ASSETS_V194, HUB_DECOR_EQUIPMENT_KINDS_V194, HUB_DECOR_EQUIPMENT_MATERIALS_V194,
@@ -53,18 +53,14 @@ test('equipment materials sample unchanged documented originals, with bounded cr
   assert.deepEqual([...HUB_DECOR_EQUIPMENT_KINDS_V194.batch, ...HUB_DECOR_EQUIPMENT_KINDS_V194.retainedAtlas].sort(), [...HUB_BATCH_DETAIL_KINDS_V168].sort());
 });
 
-test('31 services and all 85 admitted primitive bodies paint; only the two reviewed hangar IDs remain outside the new craft clearance', () => {
+test('31 services and all87 primitive bodies paint after the V196 upper-wall reorganization, with13 retained atlas installations', () => {
   const serviceIds = new Set(), batchIds = new Set(), atlasIds = new Set(), activeKinds = new Set(), omittedIds = [];
-  const reviewedOmissions = [
-    { id: 'T168-E02', kind: 'hydraulic-accumulator', bounds: { x: 640, y: 350, w: 80, h: 56 }, reason: 'existing-reservation', conflicts: ['parked-vehicle'] },
-    { id: 'T168-E03', kind: 'battery-charger', bounds: { x: 800, y: 350, w: 80, h: 56 }, reason: 'existing-reservation', conflicts: ['parked-vehicle'] }
-  ];
   for (const composition of compositions) {
     const before = structuredClone(composition), a = fixture(), b = fixture();
     const service = drawHubRoomServiceDetailsV165(a.ctx, composition.serviceDetailsV165, { time: 23, equipmentPainter: painter });
     const batch = drawHubRoomBatchDetailsV168(b.ctx, composition.batchDetailsV168, { images, equipmentPainter: painter });
     assert.equal(batch.pending.length, 0);
-    assert.deepEqual(batch.omitted, composition.roomId === 'dropship-hangar' ? reviewedOmissions : [], composition.roomId);
+    assert.deepEqual(batch.omitted, [], composition.roomId);
     omittedIds.push(...batch.omitted.map(item => item.id));
     for (const receipt of service.rasterParts) {
       const item = service.items.find(item => item.id === receipt.itemId); serviceIds.add(item.id);
@@ -84,11 +80,33 @@ test('31 services and all 85 admitted primitive bodies paint; only the two revie
   }
   const authoredPrimitives = HUB_ROOM_BATCH_DETAILS_V168.filter(item => !HUB_DECOR_EQUIPMENT_KINDS_V194.retainedAtlas.includes(item.kind));
   assert.equal(authoredPrimitives.length, 87, 'The original 87 primitive installations remain authored.');
-  assert.deepEqual(omittedIds.sort(), ['T168-E02', 'T168-E03']);
-  assert.deepEqual([...batchIds].sort(), authoredPrimitives.filter(item => !omittedIds.includes(item.id)).map(item => item.id).sort());
-  assert.equal(rooms.length, 35); assert.equal(serviceIds.size, 31); assert.equal(batchIds.size, 85); assert.equal(atlasIds.size, 13);
+  assert.deepEqual(omittedIds, []);
+  assert.deepEqual([...batchIds].sort(), authoredPrimitives.map(item => item.id).sort());
+  assert.equal(rooms.length, 35); assert.equal(serviceIds.size, 31); assert.equal(batchIds.size, 87); assert.equal(atlasIds.size, 13);
   assert.equal(batchIds.size + atlasIds.size + omittedIds.length, HUB_ROOM_BATCH_DETAILS_V168.length);
   assert.equal(activeKinds.size, 36); assert.equal(activeKinds.has('laundry-bins'), false); assert.equal(activeKinds.has('pipe-manifold'), false);
+  const hangar=compositions.find(item=>item.roomId==='dropship-hangar');
+  assert.deepEqual(hangar.batchDetailsV168.items.filter(item=>['T168-E02','T168-E03'].includes(item.id)).map(item=>({id:item.id,bounds:item.bounds})),[
+    {id:'T168-E02',bounds:{x:632,y:190,w:80,h:56}}, {id:'T168-E03',bounds:{x:724,y:190,w:80,h:56}}
+  ]);
+});
+
+test('explicit unchanged V195 poses still paint only85 primitive bodies and reject exactly the two historical aircraft conflicts', () => {
+  const expected=[
+    {id:'T168-E02',kind:'hydraulic-accumulator',bounds:{x:640,y:350,w:80,h:56},reason:'existing-reservation',conflicts:['parked-vehicle']},
+    {id:'T168-E03',kind:'battery-charger',bounds:{x:800,y:350,w:80,h:56},reason:'existing-reservation',conflicts:['parked-vehicle']}
+  ];
+  const historicalPrimitiveIds=new Set(),omitted=[];let painted=0;
+  for(const composition of compositions){
+    const room=rooms.find(room=>room.id===composition.roomId),canvas=fixture();
+    const plan=getHubRoomBatchDetailPlanV168(room,composition,{entries:HUB_ROOM_BATCH_DETAILS_V168});
+    assert.deepEqual(plan.omitted,room.id==='dropship-hangar'?expected:[],room.id);
+    const report=drawHubRoomBatchDetailsV168(canvas.ctx,plan,{images,equipmentPainter:painter});canvas.balanced();
+    painted+=report.painted.length;omitted.push(...report.omitted.map(item=>item.id));
+    for(const receipt of report.rasterParts)historicalPrimitiveIds.add(receipt.itemId);
+  }
+  assert.equal(painted,98);assert.equal(historicalPrimitiveIds.size,85);assert.deepEqual(omitted,['T168-E02','T168-E03']);
+  assert.deepEqual(HUB_ROOM_BATCH_DETAILS_V168.filter(item=>omitted.includes(item.id)).map(item=>({id:item.id,bounds:item.bounds})),expected.map(item=>({id:item.id,bounds:item.bounds})));
 });
 
 test('native service motion and equipment codes/labels survive the material hook unchanged', () => {

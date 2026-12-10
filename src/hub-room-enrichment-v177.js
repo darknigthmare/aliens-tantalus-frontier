@@ -1,3 +1,4 @@
+import { reviseTantalusEnrichmentEntriesV196 } from './tantalus-level-layout-v196.js';
 import { HUB_DECKS } from './hub-game.js';
 import { HUB_SHIP_CONNECTIONS_V137 } from './hub-ship-layout-v137.js';
 import { getArmoryStorefrontPlanV169 } from './hub-armory-storefront-v169.js';
@@ -120,7 +121,7 @@ export function getHubRoomEnrichmentPlanV177(room, composition, options = {}) {
   const plan = { schema: 177, batchId: 'T177-BATCH-002', batchSize: 100, roomId: room.id,
     projection: spatial.projection.kind, projectionDxPerY: spatial.projection.dxPerY,
     items: [], omitted: [], collidable: false, interactive: false, geometryPreserved: true };
-  const entries = options.entries ? options.entries.filter(item => item.roomId === room.id) : byRoom.get(room.id) || [];
+  const entries = options.entries ? options.entries.filter(item => item.roomId === room.id) : reviseTantalusEnrichmentEntriesV196(room,byRoom.get(room.id) || []);
   const seen = new Set();
   for (const entry of entries) {
     const bounds = valid(entry.bounds) ? { ...entry.bounds, x: spatial.bounds.x + entry.bounds.x } : null;

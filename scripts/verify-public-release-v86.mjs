@@ -74,6 +74,7 @@ import { publicXenoSpritePathAdmissionV188, verifyXenoSpriteAdmissionsV188 } fro
 import { publicCampaignArtPathAdmissionV180, verifyCampaignArtAdmissionsV180 } from './public-campaign-art-admissions-v180.mjs';
 import { publicHubDecorPathAdmissionV194, verifyPublicHubDecorV194 } from './public-hub-decor-admissions-v194.mjs';
 import { publicHubDecorPathAdmissionV195, verifyPublicHubDecorV195 } from './public-hub-decor-admissions-v195.mjs';
+import { publicHubDecorPathAdmissionV196, verifyPublicHubDecorV196 } from './public-hub-decor-admissions-v196.mjs';
 
 const ROOT_FILES = new Set([
   'xeno-arbiter-v190.css',
@@ -2052,6 +2053,8 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 ]);
 
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
+  const decorAdmissionV196 = publicHubDecorPathAdmissionV196(path, { directory, built });
+  if (decorAdmissionV196 !== null) return decorAdmissionV196;
   const decorAdmissionV195 = publicHubDecorPathAdmissionV195(path, { directory, built });
   if (decorAdmissionV195 !== null) return decorAdmissionV195;
   const decorAdmissionV194 = publicHubDecorPathAdmissionV194(path, { directory, built });
@@ -2399,6 +2402,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicConfrontationArtV192(root, { strict: true });
   await verifyPublicHubDecorV194(root, { strict: true });
   await verifyPublicHubDecorV195(root, { strict: true });
+  await verifyPublicHubDecorV196(root, { strict: true });
   await verifyPublicStoryDossierArtV188(root);
   await verifyPublicStoryDossierArtV189(root);
   await verifyCampaignArtAdmissionsV180(root);

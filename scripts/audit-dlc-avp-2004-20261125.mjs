@@ -4556,6 +4556,96 @@ export function reviewedTantalusInteriorV195_20261210(path, endpoint) {
 }
 // END POST-PASSE-12 LINK TANTALUS_INTERIOR_V195_SUCCESSORS_20261210
 
+// BEGIN POST-PASSE-12 LINK TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210
+// Tantalus V196 follows the exact published V195 endpoint. The original
+// V193/V194/V195 receipts and inverse edits remain unchanged. Authored layout,
+// physical support, source pixels and artistic fidelity have separate proofs;
+// a reviewed source continuation does not certify canonical dimensions.
+export const TANTALUS_LEVEL_DESIGN_V196_BASELINE_20261210 = 'dae4e5604b732023501450946195a97d1d3ee3fc';
+export const TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210 = Object.freeze({
+  "package.json": Object.freeze({
+    previousSha256: '6c097df07ee0b98f9b71db29739eedff769aa701b49cb28e8a6e24b2e79433ae',
+    currentSha256: 'd23ccee798b162690edc40103424f27a2bb86e6171734f10337ce5e730ead55a'
+  }),
+  "scripts/verify-hub-decor-equipment-v194.mjs": Object.freeze({
+    previousSha256: '0ef20c933e458f3247a60fa4a7518ae2551c03955b61fa43bbe884cfd3e1560d',
+    currentSha256: 'f363dcca47cd6e41c96ce5f2f3bca98d5465767b245b42a098a4199078c495aa'
+  }),
+  "scripts/verify-hub-room-dressing-v134.mjs": Object.freeze({
+    previousSha256: '987cc790bb694260885749ae44d4751adf9d3b409bf8720ab4dbf774aa59e8f4',
+    currentSha256: 'b0aa441a692edfc49149f68666778d331d7a4d9db15041532c20620a0737c732'
+  }),
+  "scripts/verify-hub-room-furnishing-v137.mjs": Object.freeze({
+    previousSha256: '33edd2e5b83b85835f2814e0715278ee80465abd1b45ef8caa697e71abd93195',
+    currentSha256: '97d189e854863855825151907ddbd2299d0cd8f54b41272196c2ba2138edd479'
+  }),
+  "scripts/verify-hub-room-life-v136.mjs": Object.freeze({
+    previousSha256: '2937cc012873635317745972285e7ac369b25861cb32ab910f6a7f6861be7b34',
+    currentSha256: 'a1df042e5dd1131e4ddd040892bb804ce488289e5ebba6b71a1fd23f1a6ac282'
+  }),
+  "scripts/verify-public-release-v86.mjs": Object.freeze({
+    previousSha256: '09e719465480a584fb35d4aee6f55a879808aeb006f84daec3c6c929d0ee24b3',
+    currentSha256: '8c751c4f142590354e9a7418ba9f753941526658b4309329df5bdf6f2b583a2d'
+  }),
+  "scripts/verify-tantalus-batch100-v168.mjs": Object.freeze({
+    previousSha256: '24200577087a1378f9474b7eb38f9817d264b911bbdaea40fcd9f7f04b41e395',
+    currentSha256: '2e5fd18d613359355cd519f95085a1e5a4bd46423d98b54203761b4403f45ae7'
+  }),
+  "src/app.js": Object.freeze({
+    previousSha256: '16d009884647c9ee145999ca30980650fab1cfad1a4c817e93aed4db4c58bb0c',
+    currentSha256: 'cff7ee90f198b2b6882d9a71ccbcc3d585f7cbd105ee63757525673bc85b6468'
+  }),
+  "src/hub-game.js": Object.freeze({
+    previousSha256: '0104d9d14c18136af6da91fb12b263e271390230250facadafdc28636875a896',
+    currentSha256: 'c60d111e62b312ab1623a3301247292dea12aefe8ed57a2001c94fd0a4594cf8'
+  }),
+  "src/hub-prop-placements-v136.js": Object.freeze({
+    previousSha256: '9f15bb2ef712fcafdbb45ba7f4f9aebe88f521ef73baa48b4d10bb6bd2534c4e',
+    currentSha256: '006ecc9578968894374465f410eed1b1bb9a1dfcb9d7f3972cac4f1a5ce5abc7'
+  }),
+  "src/hub-room-batch-details-v168.js": Object.freeze({
+    previousSha256: '677afc0c1ebebd5ab411fa045351131cf68373a8ba926fb1a1b37c4bc51e50fd',
+    currentSha256: '6b38abd894c6077f438106e999efff8abc38672ae01d86f37e9fee4a58ae6f8b'
+  }),
+  "src/hub-room-dressing-v134.js": Object.freeze({
+    previousSha256: 'd17d33360b66e0600cde7045964ddaac69af42faa3ad64f2a33ddaaf19c1d0a1',
+    currentSha256: '546828f4ce1fcb2a64c3a58a8fa7cac8b1b2c91c90010b0c60862fa211655068'
+  }),
+  "src/hub-room-enrichment-v177.js": Object.freeze({
+    previousSha256: '85071519a1f1dd284eebba07914c4be3556c6e90ebed434b2cb9825d87144743',
+    currentSha256: 'd13c9aa130d0505c214a97df03b4068e767d20cff3ac262f4c81ddb3fdab1e14'
+  }),
+  "src/hub-room-furnishing-v137.js": Object.freeze({
+    previousSha256: 'd76f0322f9bb55bf1ab845742bd1a20d0434ec01f53bacaffb2600b55ea2d4e8',
+    currentSha256: '95cb95fb8a55d0ba214b046b2b7d4e2b6c431573b364a7dc799c46dfcad92f83'
+  }),
+  "src/hub-room-life-v136.js": Object.freeze({
+    previousSha256: '17958e2f2596b0a75554db2709186aa329058c88229e8f4aa0144ff6eda11470',
+    currentSha256: 'bad0fbf6ef51e8fc80c234256fdfbe29bf57324a0108d434b96e50b99fa7705a'
+  }),
+  "src/hub-spatial-design-v136.js": Object.freeze({
+    previousSha256: 'd969affa558094a195e5c21e3f3b0f1fdc1644f77a0468b4079a35938ce3d3f3',
+    currentSha256: '91348d1762327e3e6e233536e1f4c320737101426e04ecffe71f7889ffdfdfd6'
+  }),
+  "src/tantalus-hull-renderer-v193.js": Object.freeze({
+    previousSha256: '362e43e7470973d41794e7dea44a34d04d3122b7e6a9f9203fb3f94e37099573',
+    currentSha256: '5f73eb3d16d8b83a3404f67f208de920cbccf27957079c7221cbb0f3b19ba7b6'
+  }),
+  "src/tantalus-hull-runtime-v193.js": Object.freeze({
+    previousSha256: '812105b285bc085b1b30133dfe6eead177549bf5208d8df6bc564d3300265dac',
+    currentSha256: '502db16323803acd0ee104612fa47731f259a1bd9a1d2e4849e42a806deacd7f'
+  }),
+  "sw.js": Object.freeze({
+    previousSha256: 'b2e798c70ff29ea8c426c10decde2a2391f51e793ff5f6a7b17a76aa178dd79d',
+    currentSha256: 'ee387e5a4a4b598057e51f89ed94541310993a168e1085cb4965eb7c01e17e34'
+  })
+});
+export function reviewedTantalusLevelDesignV196_20261210(path, endpoint) {
+  return advancePostPasse12Link20261205(path, endpoint, TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210,
+    'Broken tantalus-level-design-v196 source chain: ');
+}
+// END POST-PASSE-12 LINK TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210
+
 // Links published after passe 12 form parallel branches from the same passe 12
 // endpoint: our AVP relief build filter (PR #74) and main's shared skill
 // guidance, which continues into the seven bible passes (PR #89). Every branch
@@ -4589,7 +4679,7 @@ export function reviewedAfterTantalusPasse12_20261205(path, endpoint) {
 // BEGIN POST-PASSE-12 TAIL 20261205
 // Generated by regen-postlink.py. The shared tail after every post-passe-12
 // branch: exact joins and later reviewed links, oldest first.
-const postPasse12TailLinks20261205 = () => [BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205, CHATGPT_ARCHIVE_ADMISSION_SUCCESSORS_20261205, TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205, ALIEN_ISOLATION_DLC_SUCCESSORS_20261205, HORS_DES_OMBRES_DLC_SUCCESSORS_20261205, MER_DES_CHAGRINS_DLC_SUCCESSORS_20261205_SUCCESSORS_20261205, AVP_REFERENCE_V002_SUCCESSORS_20261205_SUCCESSORS_20261205, FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205, DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205, ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205, TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_PROLOGUE_ACTE2_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_INTERLUDE_FIN_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_DECISIONS_A_SUCCESSORS_20261206, REVIEW_DECISIONS_B_SUCCESSORS_20261206, REVIEW_DECISIONS_C_SUCCESSORS_20261206, XENO_TRIALS_V250_PORT_SUCCESSORS_20261206, REVIEW_DECISIONS_D_SUCCESSORS_20261206, TANTALUS_CUTAWAY_SUCCESSORS_20261210, TANTALUS_DECOR_SUCCESSORS_20261210, TANTALUS_INTERIOR_V195_SUCCESSORS_20261210];
+const postPasse12TailLinks20261205 = () => [BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205, CHATGPT_ARCHIVE_ADMISSION_SUCCESSORS_20261205, TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205, ALIEN_ISOLATION_DLC_SUCCESSORS_20261205, HORS_DES_OMBRES_DLC_SUCCESSORS_20261205, MER_DES_CHAGRINS_DLC_SUCCESSORS_20261205_SUCCESSORS_20261205, AVP_REFERENCE_V002_SUCCESSORS_20261205_SUCCESSORS_20261205, FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205, DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205, ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205, TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_PROLOGUE_ACTE2_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_INTERLUDE_FIN_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_DECISIONS_A_SUCCESSORS_20261206, REVIEW_DECISIONS_B_SUCCESSORS_20261206, REVIEW_DECISIONS_C_SUCCESSORS_20261206, XENO_TRIALS_V250_PORT_SUCCESSORS_20261206, REVIEW_DECISIONS_D_SUCCESSORS_20261206, TANTALUS_CUTAWAY_SUCCESSORS_20261210, TANTALUS_DECOR_SUCCESSORS_20261210, TANTALUS_INTERIOR_V195_SUCCESSORS_20261210, TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210];
 function advancePostPasse12Link20261205(path, endpoint, receipts, message) {
   if (!Object.hasOwn(receipts, path)) return endpoint;
   const receipt = receipts[path];

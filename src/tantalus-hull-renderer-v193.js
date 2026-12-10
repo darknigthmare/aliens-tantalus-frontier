@@ -98,7 +98,7 @@ function drawArmorSeams(ctx, armor, outer, cameraX, width) {
 }
 
 /** Draw in world coordinates; the caller has already translated by -cameraX. */
-export function drawTantalusHullV193(ctx, layout, { cameraX = 0, width = 1280, height = 720 } = {}) {
+export function drawTantalusHullV193(ctx, layout, { cameraX = 0, width = 1280, height = 720, materialPainter = null } = {}) {
   const inner = layout?.inner || layout?.innerPolygon, outer = layout?.outer || layout?.outerPolygon;
   if (!ctx || !validLoop(inner) || !validLoop(outer) || inner.length !== outer.length) return null;
   cameraX = finite(cameraX); width = finite(width, 1280); height = finite(height, 720);
@@ -113,6 +113,7 @@ export function drawTantalusHullV193(ctx, layout, { cameraX = 0, width = 1280, h
   ring(ctx, outer, armor, '#a9bab8');
   ring(ctx, armor, structure, '#31474d');
   ring(ctx, structure, inner, '#15272e');
+  const materials = materialPainter?.(ctx,{...layout,inner,structure,armor,outer},{cameraX,width,height}) || null;
   const seams = drawArmorSeams(ctx, armor, outer, cameraX, width);
   ctx.save();
   ctx.beginPath(); loopPath(ctx, armor); loopPath(ctx, inner); ctx.clip('evenodd');
@@ -148,5 +149,5 @@ export function drawTantalusHullV193(ctx, layout, { cameraX = 0, width = 1280, h
   strokeLoop(ctx, inner, '#819c9c', 2);
   strokeLoop(ctx, outer, '#e0e8df', 2);
   ctx.restore();
-  return { deckId: layout.deckId, ribs, armorSeams: seams, layers: 3 };
+  return { deckId: layout.deckId, ribs, armorSeams: seams, layers: 3, ...(materials?{materialsV196:materials}:{}) };
 }

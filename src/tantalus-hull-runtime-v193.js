@@ -59,7 +59,7 @@ export function withTantalusHullV193(Base) {
         ctx.closePath(); ctx.clip();
         result = super.drawWorld(ctx);
       } finally { ctx.restore(); }
-      const hull = drawTantalusHullV193(ctx, layout, { cameraX: this.camera.x });
+      const hull = drawTantalusHullV193(ctx, layout, { cameraX: this.camera.x, materialPainter:this.paintTantalusStructureV196?.bind(this) });
       this.tantalusHullReceiptV193 = { active: true, ...hull, cameraX: this.camera.x };
       return result;
     }

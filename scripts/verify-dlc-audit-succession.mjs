@@ -3615,10 +3615,12 @@ test('Tantalus V195 continues exact V194 hosts without changing either previous 
     assert.equal(reviewedTantalusInteriorV195_20261210(path, receipt.previousSha256), receipt.currentSha256, path);
     for (const wrong of [receipt.currentSha256, '0'.repeat(64), undefined])
       assert.throws(() => reviewedTantalusInteriorV195_20261210(path, wrong), /Broken tantalus-interior-v195 source chain/, path);
-    assert.equal(sha(readHead(path)), receipt.currentSha256, path);
+    const live = sha(readHead(path));
+    const interiorBytes = live === receipt.currentSha256 ? readHead(path) : readBeforePostPasse12Links20261205(path, receipt.currentSha256);
+    assert.equal(sha(interiorBytes), receipt.currentSha256, path);
     assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
-    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), receipt.currentSha256, path);
-    assert.deepEqual(runtimeViewLatest({ [path]: receipt.previousSha256 }), { [path]: receipt.currentSha256 }, path);
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    assert.deepEqual(runtimeViewLatest({ [path]: receipt.previousSha256 }), { [path]: live }, path);
     assert.throws(() => stripPostPasse12Links20261205(path, Buffer.concat([readHead(path), Buffer.from(' ')])),
       /Unreviewed post-passe-12 bytes/, path);
   }
@@ -3626,3 +3628,31 @@ test('Tantalus V195 continues exact V194 hosts without changing either previous 
   assert.equal(reviewedTantalusInteriorV195_20261210('scripts/verify-dlc-audit-succession.mjs', 'unlisted'), 'unlisted');
 });
 // END POST-PASSE-12 TEST TANTALUS_INTERIOR_V195_SUCCESSORS_20261210
+
+// BEGIN POST-PASSE-12 IMPORT TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210
+import { TANTALUS_LEVEL_DESIGN_V196_BASELINE_20261210, TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210, reviewedTantalusLevelDesignV196_20261210 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210
+
+// BEGIN POST-PASSE-12 TEST TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210
+test('Tantalus V196 continues exact V195 hosts and preserves all earlier receipts', () => {
+  assert.equal(TANTALUS_LEVEL_DESIGN_V196_BASELINE_20261210, 'dae4e5604b732023501450946195a97d1d3ee3fc');
+  assert.deepEqual(Object.keys(TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210), ["package.json", "scripts/verify-hub-decor-equipment-v194.mjs", "scripts/verify-hub-room-dressing-v134.mjs", "scripts/verify-hub-room-furnishing-v137.mjs", "scripts/verify-hub-room-life-v136.mjs", "scripts/verify-public-release-v86.mjs", "scripts/verify-tantalus-batch100-v168.mjs", "src/app.js", "src/hub-game.js", "src/hub-prop-placements-v136.js", "src/hub-room-batch-details-v168.js", "src/hub-room-dressing-v134.js", "src/hub-room-enrichment-v177.js", "src/hub-room-furnishing-v137.js", "src/hub-room-life-v136.js", "src/hub-spatial-design-v136.js", "src/tantalus-hull-renderer-v193.js", "src/tantalus-hull-runtime-v193.js", "sw.js"]);
+  assert.ok(Object.isFrozen(TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210));
+  for (const [path, receipt] of Object.entries(TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    assert.deepEqual(Object.keys(receipt).sort(), ['currentSha256', 'previousSha256']);
+    assert.notEqual(receipt.currentSha256, receipt.previousSha256, path);
+    assert.equal(reviewedTantalusLevelDesignV196_20261210(path, receipt.previousSha256), receipt.currentSha256, path);
+    for (const wrong of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedTantalusLevelDesignV196_20261210(path, wrong), /Broken tantalus-level-design-v196 source chain/, path);
+    assert.equal(sha(readHead(path)), receipt.currentSha256, path);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), receipt.currentSha256, path);
+    assert.deepEqual(runtimeViewLatest({ [path]: receipt.previousSha256 }), { [path]: receipt.currentSha256 }, path);
+    assert.throws(() => stripPostPasse12Links20261205(path, Buffer.concat([readHead(path), Buffer.from(' ')])),
+      /Unreviewed post-passe-12 bytes/, path);
+  }
+  assert.equal(reviewedTantalusLevelDesignV196_20261210('scripts/audit-dlc-avp-2004-20261125.mjs', 'unlisted'), 'unlisted');
+  assert.equal(reviewedTantalusLevelDesignV196_20261210('scripts/verify-dlc-audit-succession.mjs', 'unlisted'), 'unlisted');
+});
+// END POST-PASSE-12 TEST TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210

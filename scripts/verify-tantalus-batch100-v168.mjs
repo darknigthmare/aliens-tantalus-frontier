@@ -37,7 +37,6 @@ const reviewedHangarOmissions = [
   { id: 'T168-E02', kind: 'hydraulic-accumulator', bounds: { x: 640, y: 350, w: 80, h: 56 }, reason: 'existing-reservation', conflicts: ['parked-vehicle'] },
   { id: 'T168-E03', kind: 'battery-charger', bounds: { x: 800, y: 350, w: 80, h: 56 }, reason: 'existing-reservation', conflicts: ['parked-vehicle'] }
 ];
-const expectedOmissions = room => room.id === 'dropship-hangar' ? reviewedHangarOmissions : [];
 
 test('batch100 is exactly four authored25-installation sectors covering every existing ship compartment', () => {
   assert.equal(HUB_ROOM_BATCH_DETAILS_V168.length,100);
@@ -54,12 +53,16 @@ test('batch100 is exactly four authored25-installation sectors covering every ex
   }
 });
 
-test('98 placements remain admitted and only two exact optional hangar IDs conflict with the larger V195 craft reservation', () => {
+test('all100 active placements pass native admission after the explicit V196 service-wall reorganization', () => {
   let admitted=0;
   for(const room of rooms){
     const before=JSON.stringify(room),composition=getHubRoomLifePlanV136(room,optionsFor(room)),plan=composition.batchDetailsV168;
-    assert.ok(plan,room.id);assert.deepEqual(plan.omitted,expectedOmissions(room),room.id);
-    if(room.id==='dropship-hangar')assert.deepEqual(plan.items.map(item=>item.id),['T168-E01']);
+    assert.ok(plan,room.id);assert.deepEqual(plan.omitted,[],room.id);
+    if(room.id==='dropship-hangar')assert.deepEqual(plan.items.map(item=>({id:item.id,bounds:item.bounds})),[
+      {id:'T168-E01',bounds:{x:244,y:190,w:80,h:56}},
+      {id:'T168-E02',bounds:{x:632,y:190,w:80,h:56}},
+      {id:'T168-E03',bounds:{x:724,y:190,w:80,h:56}}
+    ]);
     else assert.ok(plan.items.length>=2&&plan.items.length<=4,room.id);
     admitted+=plan.items.length;
     assert.equal(plan.projection,composition.spatial.projection.kind);
@@ -76,11 +79,20 @@ test('98 placements remain admitted and only two exact optional hangar IDs confl
     }
     assert.equal(JSON.stringify(room),before);
   }
-  assert.equal(admitted,98);
+  assert.equal(admitted,100);
 });
 
-test('restoring only the immutable V139 aircraft reservation readmits exactly those two IDs and restores the authored100 count', () => {
+test('explicit unchanged V195 poses retain exactly the historical98 admissions, while only the immutable V139 reservation re-admits their old poses', () => {
   const room=rooms.find(room=>room.id==='dropship-hangar'),composition=getHubRoomLifePlanV136(room,optionsFor(room)),before=structuredClone(composition);
+  const explicitHistorical=getHubRoomBatchDetailPlanV168(room,composition,{entries:HUB_ROOM_BATCH_DETAILS_V168});
+  assert.deepEqual(explicitHistorical.omitted,reviewedHangarOmissions);
+  assert.deepEqual(explicitHistorical.items.map(item=>item.id),['T168-E01']);
+  const elsewhere=rooms.filter(item=>item!==room).reduce((sum,item)=>{
+    const composed=getHubRoomLifePlanV136(item,optionsFor(item));
+    const plan=getHubRoomBatchDetailPlanV168(item,composed,{entries:HUB_ROOM_BATCH_DETAILS_V168});
+    assert.deepEqual(plan.omitted,[]);return sum+plan.items.length;
+  },0);
+  assert.equal(elsewhere+explicitHistorical.items.length,98);
   const historical=getHubDropshipHangarPlacementV139(room),b=historical.renderBounds;
   assert.deepEqual(historical.source,{x:48,y:83,w:2076,h:558});
   const oldReservation={x:b.x-12,y:b.y-12,w:b.w+24,h:b.h+24,role:'parked-vehicle'};
@@ -91,13 +103,10 @@ test('restoring only the immutable V139 aircraft reservation readmits exactly th
     assert.equal(overlap(envelope,current),true,entry.id);assert.equal(overlap(envelope,oldReservation),false,entry.id);
   }
   const counterfactual={...composition,spatial:{...composition.spatial,reservations:composition.spatial.reservations.map(item=>item.role==='parked-vehicle'?oldReservation:item)}};
-  const restored=getHubRoomBatchDetailPlanV168(room,counterfactual);
+  const restored=getHubRoomBatchDetailPlanV168(room,counterfactual,{entries:HUB_ROOM_BATCH_DETAILS_V168});
   assert.deepEqual(restored.omitted,[]);
   assert.deepEqual(restored.items.map(item=>item.id),['T168-E01','T168-E02','T168-E03']);
-  assert.deepEqual(restored.items.filter(item=>!composition.batchDetailsV168.items.some(old=>old.id===item.id)).map(item=>item.id),['T168-E02','T168-E03']);
-  const elsewhere=rooms.filter(item=>item!==room).reduce((sum,item)=>{
-    const plan=getHubRoomLifePlanV136(item,optionsFor(item)).batchDetailsV168;assert.deepEqual(plan.omitted,[]);return sum+plan.items.length;
-  },0);
+  assert.deepEqual(restored.items.filter(item=>!explicitHistorical.items.some(old=>old.id===item.id)).map(item=>item.id),['T168-E02','T168-E03']);
   assert.equal(elsewhere+restored.items.length,HUB_ROOM_BATCH_DETAILS_V168.length);assert.equal(elsewhere+restored.items.length,100);
   assert.deepEqual(composition,before);
 });
@@ -107,7 +116,7 @@ test('the real painter draws every admitted silhouette, keeps atlas aspect and r
   for(const room of rooms){
     const options=optionsFor(room),composition=getHubRoomLifePlanV136(room,options),canvas=ctx(),before=JSON.stringify(composition.batchDetailsV168);
     const report=drawHubRoomBatchDetailsV168(canvas,composition.batchDetailsV168,{images});
-    total+=report.painted.length;assert.equal(report.pending.length,0);assert.deepEqual(report.omitted,expectedOmissions(room));
+    total+=report.painted.length;assert.equal(report.pending.length,0);assert.deepEqual(report.omitted,[]);
     for(const draw of canvas.draws){const [,sx,sy,sw,sh,x,y,w,h]=draw;assert.ok(sx>=0&&sy>=0&&x>=0&&y>=0);
       assert.ok(Math.abs(w/sw-h/sh)<1e-10);assert.ok(w<=sw&&h<=sh);bitmapDraws++;}
     canvas.balanced();assert.equal(JSON.stringify(composition.batchDetailsV168),before);
@@ -116,7 +125,7 @@ test('the real painter draws every admitted silhouette, keeps atlas aspect and r
     const actual=drawHubRoomLifeV136(ctx(),room,{...options,images});assert.ok(actual.batchDetailsV168);
     assert.deepEqual(actual.batchDetailsV168.painted.map(item=>item.id),report.painted.map(item=>item.id));
   }
-  assert.equal(total,98);assert.ok(bitmapDraws>=10);
+  assert.equal(total,100);assert.ok(bitmapDraws>=10);
 });
 
 test('bad wall placements and duplicate or unsupported installations are omitted explicitly without relocation', () => {

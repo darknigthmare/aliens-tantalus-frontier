@@ -1,3 +1,4 @@
+import { getHubHangarBoothAccessV196 } from './hub-hangar-access-v196.js';
 import { getHubDecorVehiclePlacementV195 } from './hub-decor-vehicles-v195.js';
 import { getHubSupportPlanesV139 } from './hub-support-planes-v139.js';
 import { HUB_FURNITURE_ATLAS_V139, getHubFurnitureCellV139 } from './hub-furniture-atlas-v139.js';
@@ -203,6 +204,8 @@ export function getHubNativePropPlacementV139({id,xStart=0,centerX,walkY=624,ass
 
 export function getHubVehiclePlacementV136(room, actor) {
   if (!room || !actor || !bounds(actor.renderBounds)) return null;
+  const booth=getHubHangarBoothAccessV196(room,actor);
+  if(booth)return booth;
   const reviewed=getHubDecorVehiclePlacementV195(room,actor);
   if(reviewed)return reviewed;
   if (actor.id === 'dropship-hangar-ud4l') return getHubDropshipHangarPlacementV139(room);

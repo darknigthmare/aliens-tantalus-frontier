@@ -2467,3 +2467,382 @@ recovery.push([TANTALUS_INTERIOR_V195_SUCCESSORS_20261210, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY TANTALUS_INTERIOR_V195_SUCCESSORS_20261210
+
+// BEGIN POST-PASSE-12 RECOVERY TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210
+import { TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210, {
+  "package.json": {
+    "6c097df07ee0b98f9b71db29739eedff769aa701b49cb28e8a6e24b2e79433ae": [
+      [
+        0,
+        4738
+      ],
+      [
+        5224,
+        46588
+      ]
+    ]
+  },
+  "scripts/verify-hub-decor-equipment-v194.mjs": {
+    "0ef20c933e458f3247a60fa4a7518ae2551c03955b61fa43bbe884cfd3e1560d": [
+      [
+        0,
+        678
+      ],
+      "import { HUB_BATCH_DETAIL_KINDS_V168, HUB_ROOM_BATCH_DETAILS_V168, drawHubRoomBatchDetailsV168 } from '../src/hub-room-batch-details-v168.js';\n",
+      [
+        852,
+        3935
+      ],
+      "test('31 services and all 85 admitted primitive bodies paint; only the two reviewed hangar IDs remain outside the new craft clearance', () => {\n",
+      [
+        4074,
+        4192
+      ],
+      "  const reviewedOmissions = [\n    { id: 'T168-E02', kind: 'hydraulic-accumulator', bounds: { x: 640, y: 350, w: 80, h: 56 }, reason: 'existing-reservation', conflicts: ['parked-vehicle'] },\n    { id: 'T168-E03', kind: 'battery-charger', bounds: { x: 800, y: 350, w: 80, h: 56 }, reason: 'existing-reservation', conflicts: ['parked-vehicle'] }\n  ];\n",
+      [
+        4192,
+        4612
+      ],
+      "    assert.deepEqual(batch.omitted, composition.roomId === 'dropship-hangar' ? reviewedOmissions : [], composition.roomId);\n",
+      [
+        4673,
+        6021
+      ],
+      "  assert.deepEqual(omittedIds.sort(), ['T168-E02', 'T168-E03']);\n  assert.deepEqual([...batchIds].sort(), authoredPrimitives.filter(item => !omittedIds.includes(item.id)).map(item => item.id).sort());\n  assert.equal(rooms.length, 35); assert.equal(serviceIds.size, 31); assert.equal(batchIds.size, 85); assert.equal(atlasIds.size, 13);\n",
+      [
+        6282,
+        6532
+      ],
+      [
+        8283,
+        11104
+      ]
+    ]
+  },
+  "scripts/verify-hub-room-dressing-v134.mjs": {
+    "987cc790bb694260885749ae44d4751adf9d3b409bf8720ab4dbf774aa59e8f4": [
+      [
+        0,
+        8713
+      ],
+      "test('the refuge plaque occupies the clear bay beside both actual observation frames while 34 other plaques retain their exact bounds', () => {\n",
+      [
+        8864,
+        10128
+      ],
+      [
+        10350,
+        12296
+      ]
+    ]
+  },
+  "scripts/verify-hub-room-furnishing-v137.mjs": {
+    "33edd2e5b83b85835f2814e0715278ee80465abd1b45ef8caa697e71abd93195": [
+      [
+        0,
+        10413
+      ],
+      "    const witness=census.rooms.find(entry=>entry.roomId===room.id),roles=plan.items.map(item=>item.role);\n",
+      [
+        11037,
+        12549
+      ],
+      "  // Every other admitted role is compared with the immutable baseline above.\n  assert.deepEqual({count,authored,details,hatches},{count:305,authored:161,details:37,hatches:18});\n",
+      [
+        12918,
+        21306
+      ]
+    ]
+  },
+  "scripts/verify-hub-room-life-v136.mjs": {
+    "2937cc012873635317745972285e7ac369b25861cb32ab910f6a7f6861be7b34": [
+      [
+        0,
+        6641
+      ],
+      "  assert.equal(total-workshopPlan.items.length-cryoPlan.items.length,243,'The other27 rooms retain their reviewed equipment census');\n  assert.equal(total,259,`The 29-room equipment census ${total} differs from its reviewed composition`);\n",
+      [
+        7702,
+        18683
+      ]
+    ]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "09e719465480a584fb35d4aee6f55a879808aeb006f84daec3c6c929d0ee24b3": [
+      [
+        0,
+        8631
+      ],
+      [
+        8747,
+        118512
+      ],
+      [
+        118664,
+        144087
+      ],
+      [
+        144145,
+        145474
+      ]
+    ]
+  },
+  "scripts/verify-tantalus-batch100-v168.mjs": {
+    "24200577087a1378f9474b7eb38f9817d264b911bbdaea40fcd9f7f04b41e395": [
+      [
+        0,
+        2731
+      ],
+      "const expectedOmissions = room => room.id === 'dropship-hangar' ? reviewedHangarOmissions : [];\n",
+      [
+        2731,
+        3773
+      ],
+      "test('98 placements remain admitted and only two exact optional hangar IDs conflict with the larger V195 craft reservation', () => {\n",
+      [
+        3888,
+        4065
+      ],
+      "    assert.ok(plan,room.id);assert.deepEqual(plan.omitted,expectedOmissions(room),room.id);\n    if(room.id==='dropship-hangar')assert.deepEqual(plan.items.map(item=>item.id),['T168-E01']);\n",
+      [
+        4415,
+        5461
+      ],
+      "  assert.equal(admitted,98);\n",
+      [
+        5491,
+        5496
+      ],
+      "test('restoring only the immutable V139 aircraft reservation readmits exactly those two IDs and restores the authored100 count', () => {\n",
+      [
+        5654,
+        5808
+      ],
+      [
+        6446,
+        7262
+      ],
+      "  const restored=getHubRoomBatchDetailPlanV168(room,counterfactual);\n",
+      [
+        7369,
+        7500
+      ],
+      "  assert.deepEqual(restored.items.filter(item=>!composition.batchDetailsV168.items.some(old=>old.id===item.id)).map(item=>item.id),['T168-E02','T168-E03']);\n  const elsewhere=rooms.filter(item=>item!==room).reduce((sum,item)=>{\n    const plan=getHubRoomLifePlanV136(item,optionsFor(item)).batchDetailsV168;assert.deepEqual(plan.omitted,[]);return sum+plan.items.length;\n  },0);\n",
+      [
+        7647,
+        8252
+      ],
+      "    total+=report.painted.length;assert.equal(report.pending.length,0);assert.deepEqual(report.omitted,expectedOmissions(room));\n",
+      [
+        8360,
+        9055
+      ],
+      "  assert.equal(total,98);assert.ok(bitmapDraws>=10);\n",
+      [
+        9109,
+        10159
+      ]
+    ]
+  },
+  "src/app.js": {
+    "16d009884647c9ee145999ca30980650fab1cfad1a4c817e93aed4db4c58bb0c": [
+      [
+        87,
+        33387
+      ],
+      "const StationHubGameV188 = withHubAsphodeleV188(withTantalusInteriorV195(withTantalusDecorV194(withTantalusVolumeV193(withTantalusHullV193(HubGame)))));\n",
+      [
+        33569,
+        433764
+      ]
+    ]
+  },
+  "src/hub-game.js": {
+    "0104d9d14c18136af6da91fb12b263e271390230250facadafdc28636875a896": [
+      [
+        72,
+        29987
+      ],
+      "        const worldBounds = getHubVehiclePlacementV136(room, actor)?.interactionBounds\n",
+      [
+        30223,
+        67528
+      ]
+    ]
+  },
+  "src/hub-prop-placements-v136.js": {
+    "9f15bb2ef712fcafdbb45ba7f4f9aebe88f521ef73baa48b4d10bb6bd2534c4e": [
+      [
+        75,
+        14612
+      ],
+      [
+        14692,
+        16137
+      ]
+    ]
+  },
+  "src/hub-room-batch-details-v168.js": {
+    "677afc0c1ebebd5ab411fa045351131cf68373a8ba926fb1a1b37c4bc51e50fd": [
+      [
+        82,
+        2358
+      ],
+      "export function getHubRoomBatchDetailPlanV168(room, composition, { entries = HUB_ROOM_BATCH_DETAILS_V168 } = {}) {\n",
+      [
+        2565,
+        15426
+      ]
+    ]
+  },
+  "src/hub-room-dressing-v134.js": {
+    "d17d33360b66e0600cde7045964ddaac69af42faa3ad64f2a33ddaaf19c1d0a1": [
+      [
+        83,
+        20911
+      ],
+      "  return { x: start + left, y: finite(top, room.id === 'personal-refuge' ? 336 : 190), w: 260, h: 40 };\n",
+      [
+        21104,
+        31410
+      ],
+      "    for(let n=0;n<count;n++){const cx=(n+.5)*(w-8)/count,cy=h/2,r=Math.min((w-8)/count*.32,h*.32);ctx.fillStyle='#a6b1a0';ctx.beginPath();ctx.ellipse(cx,cy,r,r,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#324c50';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy-r*.65);ctx.lineTo(cx,cy);ctx.lineTo(cx+r*.50,cy);ctx.stroke();}\n",
+      [
+        31554,
+        38621
+      ]
+    ]
+  },
+  "src/hub-room-enrichment-v177.js": {
+    "85071519a1f1dd284eebba07914c4be3556c6e90ebed434b2cb9825d87144743": [
+      [
+        87,
+        8037
+      ],
+      "  const entries = options.entries ? options.entries.filter(item => item.roomId === room.id) : byRoom.get(room.id) || [];\n",
+      [
+        8200,
+        18175
+      ]
+    ]
+  },
+  "src/hub-room-furnishing-v137.js": {
+    "d76f0322f9bb55bf1ab845742bd1a20d0434ec01f53bacaffb2600b55ea2d4e8": [
+      [
+        83,
+        17173
+      ],
+      "  const spatial=getHubSpatialPlanV136(room,{...options,platforms:[]});\n",
+      [
+        17282,
+        23760
+      ]
+    ]
+  },
+  "src/hub-room-life-v136.js": {
+    "17958e2f2596b0a75554db2709186aa329058c88229e8f4aa0144ff6eda11470": [
+      [
+        148,
+        10626
+      ],
+      [
+        10679,
+        10842
+      ],
+      "    composition=reviseTantalusInteriorCompositionV195(room,composition);\n",
+      [
+        10956,
+        11736
+      ],
+      "  const spatial=getHubSpatialPlanV136(room,{...options,platforms:[]}),start=spatial.bounds.x,items=[],legacyOmissionsV138=[];\n",
+      [
+        11900,
+        27117
+      ]
+    ]
+  },
+  "src/hub-spatial-design-v136.js": {
+    "d969affa558094a195e5c21e3f3b0f1fdc1644f77a0468b4079a35938ce3d3f3": [
+      [
+        81,
+        7894
+      ],
+      [
+        7958,
+        11673
+      ],
+      "export function drawHubSpatialFrameV136(ctx, room) {\n",
+      [
+        11778,
+        12267
+      ],
+      [
+        12307,
+        12882
+      ],
+      [
+        12915,
+        16754
+      ],
+      "      return Boolean(drawHubSpatialFrameV136(ctx, room));\n",
+      [
+        16941,
+        17600
+      ],
+      "      return Boolean(drawHubSpatialFrameV136(ctx, room));\n",
+      [
+        17787,
+        21313
+      ]
+    ]
+  },
+  "src/tantalus-hull-renderer-v193.js": {
+    "362e43e7470973d41794e7dea44a34d04d3122b7e6a9f9203fb3f94e37099573": [
+      [
+        0,
+        4473
+      ],
+      "export function drawTantalusHullV193(ctx, layout, { cameraX = 0, width = 1280, height = 720 } = {}) {\n",
+      [
+        4599,
+        5551
+      ],
+      [
+        5666,
+        7470
+      ],
+      "  return { deckId: layout.deckId, ribs, armorSeams: seams, layers: 3 };\n",
+      [
+        7587,
+        7589
+      ]
+    ]
+  },
+  "src/tantalus-hull-runtime-v193.js": {
+    "812105b285bc085b1b30133dfe6eead177549bf5208d8df6bc564d3300265dac": [
+      [
+        0,
+        2958
+      ],
+      "      const hull = drawTantalusHullV193(ctx, layout, { cameraX: this.camera.x });\n",
+      [
+        3101,
+        3594
+      ]
+    ]
+  },
+  "sw.js": {
+    "b2e798c70ff29ea8c426c10decde2a2391f51e793ff5f6a7b17a76aa178dd79d": [
+      [
+        0,
+        33839
+      ],
+      [
+        34424,
+        75501
+      ]
+    ]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY TANTALUS_LEVEL_DESIGN_V196_SUCCESSORS_20261210

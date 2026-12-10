@@ -1,3 +1,4 @@
+import { reviseTantalusBatchEntriesV196 } from './tantalus-level-layout-v196.js';
 import { HUB_COMMAND_DETAILS_V168 } from './hub-batch-command-v168.js';
 import { HUB_HABITAT_DETAILS_V168 } from './hub-batch-habitat-v168.js';
 import { HUB_INDUSTRIAL_DETAILS_V168 } from './hub-batch-industrial-v168.js';
@@ -33,7 +34,8 @@ const kinds = new Set(HUB_BATCH_DETAIL_KINDS_V168);
 
 /** Explicit room-local installations. No gap search, seeded scatter, floor
  * collider or new interaction is allowed to manufacture an admitted prop. */
-export function getHubRoomBatchDetailPlanV168(room, composition, { entries = HUB_ROOM_BATCH_DETAILS_V168 } = {}) {
+export function getHubRoomBatchDetailPlanV168(room, composition, options = {}) {
+  const entries=options.entries===undefined?reviseTantalusBatchEntriesV196(room,HUB_ROOM_BATCH_DETAILS_V168):options.entries;
   const spatial = composition?.spatial;
   if (!room?.id || !valid(spatial?.bounds)) return null;
   const reservations = [...spatial.reservations, ...composition.items,

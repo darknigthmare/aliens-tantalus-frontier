@@ -1,3 +1,4 @@
+import { withTantalusLevelDesignV196 } from './tantalus-level-design-runtime-v196.js';
 import { launchHorsDesOmbresV010, HORS_DES_OMBRES_EVENT_V010 } from './hors-des-ombres-launch-v010.js';
 import { framedExpeditionEntryV188 } from './dlc-voice-v188.js';
 import { colonySnapshotV188, investColonySiteV188, applyColonyOperationResultV188, COLONY_TIERS_V188, colonyRescuedV188,
@@ -399,7 +400,7 @@ const NativeHubGame = [
 ].reduce((Game, decorate) => decorate(Game), HubGameV88);
 const HubGame = withHubArmoryStorefrontV169(withHubDepthRoomsV188(withHubMotionTrackerV160(withHubInterludeHuntV188(withForgeDecorationV141(withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubEcho8LockerV188(NativeHubGame))))))));
 // V188 spec 007: the Asphodèle second hub owns the location while the marine is aboard the station (outermost, like a ground location).
-const StationHubGameV188 = withHubAsphodeleV188(withTantalusInteriorV195(withTantalusDecorV194(withTantalusVolumeV193(withTantalusHullV193(HubGame)))));
+const StationHubGameV188 = withHubAsphodeleV188(withTantalusLevelDesignV196(withTantalusInteriorV195(withTantalusDecorV194(withTantalusVolumeV193(withTantalusHullV193(HubGame))))));
 const hubEngine = new StationHubGameV188(byId('hub-canvas'), {
   audio,
   onAction: handleHubAction,

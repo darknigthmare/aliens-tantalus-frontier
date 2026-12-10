@@ -1,3 +1,4 @@
+import { canUseHubHangarBoothV196 } from './hub-hangar-access-v196.js';
 import { resolveSpriteDrawableV134 } from './sprite-alpha-policy-v134.js';
 import { HUB_DOOR_PROFILES, HUB_ROOM_PROFILES, getHubDoorBounds } from './hub-profiles-v53.js';
 import {
@@ -613,7 +614,9 @@ export class HubGame {
     if (room.id === DROPSHIP_HANGAR_ART_V55.roomId) {
       for (const actor of [DROPSHIP_HANGAR_ART_V55.controlBooth, DROPSHIP_HANGAR_ART_V55.dropship]) {
         const bounds = actor.interactionBounds;
-        const worldBounds = getHubVehiclePlacementV136(room, actor)?.interactionBounds
+        const placement=getHubVehiclePlacementV136(room,actor);
+        if(placement?.access==='native-upper-catwalk'&&!canUseHubHangarBoothV196(room,actor,this.player))continue;
+        const worldBounds = placement?.interactionBounds
           || { x: room.xStart + bounds.x, y: bounds.y, w: bounds.w, h: bounds.h };
         if (!overlap(this.player, worldBounds)) continue;
         return {

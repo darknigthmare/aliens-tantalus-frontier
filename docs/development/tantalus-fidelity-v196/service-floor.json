@@ -1,0 +1,128 @@
+{
+  "schema": 196,
+  "baseline": "dae4e5604b732023501450946195a97d1d3ee3fc",
+  "scope": "The existing rear service-floor strip in all16 main rooms and19 physical annexes; two original project materials and the unchanged V194 industrial service plate.",
+  "exact": false,
+  "canonExact": false,
+  "designStatus": "Original Tantalus floor patterns. Published production references inform material restraint and palette only; the rubber studs, washable joints and drainage layout are not attributed to a canonical prop.",
+  "audit": {
+    "reviewedGallery": "V195 final-interior-4 contact sheet covering35 spaces, with full-size sanitary-bay and crew-quarters views.",
+    "confirmedGap": "drawHubSpatialFrameV136 still filled the rear service floor with a flat gradient. The newer V194 floor skins cover the separate lower628..720 presentation and do not fill this566..624 strip.",
+    "retainedGoodFamilies": "The admitted V194/V195 furniture, specialized stations, wall linings and the detailed legacy structural pipe sprites are retained. The present lot does not replace them with generic objects.",
+    "geometryInterpretation": "This is the native horizontal rear service-floor surface, viewed through the authored projection. It is not a58px vertical wall and is not a new standing platform."
+  },
+  "references": [
+    {
+      "id": "tunde-glover-torrens-deck",
+      "title": "Tunde Glover, Alien Isolation environments, Torrens floor view",
+      "page": "https://tunde_glover.artstation.com/projects/obooow",
+      "image": "https://cdna.artstation.com/p/assets/images/images/069/672/116/large/tunde-glover-ai-game-019.jpg?1700696062",
+      "sha256": "1565f31086cd54b1f9ce703f49a0ce6e00bd75ab896efd6fd30e4dc587558f1f",
+      "dimensions": [1920,1220],
+      "observed": "Muted practical floor finishes, restrained wear and warm gray industrial material. The actual source deck has elongated slots; the new rubber stud pattern is an original project choice.",
+      "visuallyInspected": true,
+      "redistributed": false
+    },
+    {
+      "id": "brad-wright-hospital-ward-concept",
+      "title": "Brad Wright, Alien Isolation hospital ward production concept",
+      "page": "https://www.artstation.com/artwork/0qgPV",
+      "image": "https://cdna.artstation.com/p/assets/images/images/007/511/942/large/brx-wright-hospital-ward-01.jpg?1506634133",
+      "sha256": "577bf0e4202427304873ca969b72cf7130671465598981a6f81b1b19af59077b",
+      "dimensions": [1920,960],
+      "observed": "Clean muted clinical floor/panel finish. This concept does not establish the new drain or stippled anti-slip pattern; those are explicit Tantalus designs.",
+      "visuallyInspected": true,
+      "redistributed": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "service-floor",
+      "path": "assets/openai/hub/fidelity-v196/service-floor.png",
+      "width": 1774,
+      "height": 887,
+      "bytes": 2475729,
+      "sha256": "b71c16cc42531df6deaa78dbb5ab4a5ca4403850ca50c4afbe2fc743816fad5f",
+      "generator": "image_gen.imagegen",
+      "transparentBackgroundRequested": true,
+      "originalPixelsPreserved": true,
+      "originalSha256EqualsSourceAsset": true,
+      "exact": false,
+      "canonExact": false,
+      "authorship": "original-Tantalus-project-materials",
+      "referencedImageIds": ["tunde-glover-torrens-deck","brad-wright-hospital-ward-concept"],
+      "prompt": "Create a production GAME MATERIAL ATLAS with exactly TWO independent wide horizontal rectangular floor-surface patches, one above the other, on genuine transparent RGBA with a large clear gutter. These are ORIGINAL TANTALUS project materials, not copies or asserted canonical Alien props. Use only the restrained practical industrial material finish in the references as a visual guide: muted utilitarian floor finishes, honest fine wear, no futuristic neon. Each patch should be about FOUR TIMES AS WIDE AS HIGH, perfectly axis aligned, generous outside margins. Both are perfectly FLAT TOP-DOWN ORTHOGRAPHIC material samples: all rectangle edges parallel, no perspective, no vanishing point, no oblique or isometric view, no visible vertical edge/fascia, no raised object silhouette, no wall, room, people or furniture. Upper patch: very dark warm charcoal molded rubber anti-slip habitat deck, a restrained fine regular small circular-stud/diamond grip texture, subtle straight shallow tile joints with a few actual countersunk fasteners, utilitarian clean but lightly used1970s spacecraft material. Its entire face is opaque, rubber gray-brown and dark enough to sit under a character, no holes, broad highlights or orange stripes. Lower patch: desaturated medium gray hygienic washable non-slip deck panels, fine small-scale shallow grip stipple, precise straight sealed panel joints, one practical narrow stainless slotted drainage channel crossing horizontally near the UPPER long edge; real dark opaque recesses in the drain slots, a modest thin worn metal border around the drain, no other large grating. The lower patch is slightly lighter than the upper but still muted medium gray, no glossy wet reflections. Functional surface remains mostly flat, clean and legible. These are horizontal repeatable floor material patches, so keep left and right ends visually compatible and avoid unique centered markings, outer picture frames or bevelled board borders. No labels, numbers, letters, logos, painted UI, watermark, external cast shadow, glow or baked directional room lighting. Draw detailed raster material with even diffuse neutral lighting and a true alpha cutout outside both rectangular patches. The gutter/background must be empty transparent, while all inside surface pixels including the dark drainage slots remain opaque.",
+      "alpha": {
+        "habitatCropMinimum": 250,
+        "habitatCropMaximum": 254,
+        "washableCropMinimum": 249,
+        "washableCropMaximum": 254,
+        "cropPixelsBelow192": 0,
+        "backgroundAlpha": 0,
+        "policy": "Measured interior source rectangles discard only atlas gutters at draw time; the original RGBA file is not retouched. Dark drain recesses are opaque surface pixels."
+      }
+    }
+  ],
+  "sourceCells": {
+    "habitat-rubber-service-floor": {
+      "asset": "service-floor",
+      "source": {"x":64,"y":72,"w":1646,"h":320},
+      "projection": "orthographic-top-down-material"
+    },
+    "washable-drained-service-floor": {
+      "asset": "service-floor",
+      "source": {"x":64,"y":509,"w":1646,"h":320},
+      "projection": "orthographic-top-down-material"
+    },
+    "industrial-service-floor-reused-v194": {
+      "asset": "assets/openai/hub/fidelity-v194/floor-kit.png",
+      "source": {"x":63,"y":591,"w":657,"h":365},
+      "sourceStatus": "unchanged-admitted-V194-material-donor"
+    }
+  },
+  "roomFamilies": {
+    "habitat": ["bridge","briefing","combat-information","cryo-bay","crew-quarters","mess","sensor-array","mire-archives","cctv","durandal","frontier-civil-counter","personal-refuge","flight-control-cockpit"],
+    "washable": ["medical","science-lab","quarantine","synthetic-bay","morgue","bioforge","animal-care","galley-service","sanitary-bay","water-recycling"],
+    "industrial": ["armory","workshop","vehicle-bay","dropship-hangar","reactor","life-support","arrival-airlock","logistics","proving-ground","escape-pods","engine-room","maintenance-spine"]
+  },
+  "nativeContract": {
+    "consumer": "drawHubSpatialFrameV136",
+    "planOwner": "getHubSpatialPlanV136",
+    "bounds": "native bounds.x/world width; planes.rearWallBaseY through planes.walkY, normally566..624",
+    "ordering": "After the fallback service-floor gradient; before native seams, kickplate, posts, doors, furnishings and actors.",
+    "materialMapping": "One uniform source scale from the existing strip height; complete world-fixed horizontal tiles, final outside portions clipped by the native rectangle. Alternating reflection makes each neighboring pair meet at identical source-edge pixels.",
+    "projection": "The source has no baked perspective. The only shear is the native19/12 parallel-oblique maintenance-spine floor projection, anchored on railY624. Other34 spaces keep orthographic material mapping.",
+    "preserved": ["walkY624","rear service plane","colliders","doors","ladders","native station bounds","interaction IDs and envelopes","saved actor poses","lower floor/fascia","native seams and frame posts"],
+    "physicalGeometryChanged": false
+  },
+  "api": {
+    "module": "src/hub-decor-service-floor-v196.js",
+    "assetsExport": "HUB_DECOR_SERVICE_FLOOR_ASSETS_V196",
+    "cellGetter": "getHubDecorServiceFloorCellV196(room)",
+    "planGetter": "getHubDecorServiceFloorPlanV196(room,spatialPlan,{cameraX,width})",
+    "painter": "paintHubDecorServiceFloorV196(ctx,images,room,spatialPlan,options)",
+    "receipt": "schema196; family rear-service-floor; actual asset/source/bounds/tiles; projectionDxPerY; nativeFloorY; exact:false; physicalGeometryChanged:false",
+    "fallback": "Unknown room, incompatible native projection/strip, missing image or wrong original dimensions returns null before painting."
+  },
+  "verification": {
+    "script": "scripts/verify-hub-decor-service-floor-v196.mjs",
+    "passed": 6,
+    "checks": ["original PNG SHA/bytes/dimensions and source alpha","real opaque drainage slots","35 actual native spatial plans without mutation","world-fixed camera phase and identical reflected seam pixels","actual drawImage source/uniform scale and clip before native shear","fallback and exception-safe Canvas restoration"],
+    "browserStatus": "integrated-and-observed-in-final-native-browser-gallery",
+    "coverageReferences": ["coverage.json","coverage.md"],
+    "browserQA": {
+      "galleryCapturesPassed": 41,
+      "spacesRendered": 35,
+      "routeChecksPassed": 9,
+      "actionChecksPassed": 5,
+      "sourceAndAssetPinsUnchangedAcrossEachSegment": true,
+      "javascriptErrors": 0,
+      "failedHttpResponses": 0,
+      "failedRequests": 0,
+      "floorProof": "Real Canvas drawImage calls match the material asset, measured source cells, uniform target scale and rear service-floor receipts. All35spaces retain the exact566..624 strip and physical geometry.",
+      "independentVisualReview": ["medical: washable floor and drain in initial smoke","bridge: habitat rubber, feet and door threshold in final frame","crew-quarters: habitat rubber, bed/table feet and threshold in final frame","animal-care: washable floor, actor feet and preparation cart in final frame","flight-control-cockpit: habitat floor, seat foot and return doorway in final frame"],
+      "independentDrawCountReview": "In all41frozen gallery captures, actual service-floor drawImage counts equal the sum of the native receipt tile counts. No missing or duplicate material pass was found."
+    },
+    "claimLimit": "The41gallery images use declared scene fixtures; they are rendered coverage, not35independent keyboard traversals. Nine route checks and five action checks are reported separately in coverage.json/coverage.md. No canonical1:1 dimensions or complete hidden production asset are claimed."
+  }
+}
