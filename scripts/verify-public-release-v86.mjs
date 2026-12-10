@@ -90,7 +90,8 @@ const ROOT_FILES = new Set([
 const SCRIPT_FILES = new Set([
   'verify-tantalus-hull-layout-v193.mjs', 'verify-tantalus-hull-runtime-v193.mjs',
   'verify-tantalus-volume-layout-v193.mjs', 'verify-tantalus-volume-runtime-v193.mjs',
-  'qa-tantalus-hull-v193.mjs',
+  'qa-tantalus-hull-v193.mjs', 'qa-tantalus-perspective-v193.mjs',
+  'verify-tantalus-depth-section-v193.mjs', 'verify-tantalus-door-mounts-v193.mjs',
   'verify-bibles-continuation-pass3-20261202.mjs',
   'public-costume-admissions-v183.mjs',
   'verify-costume-parts-v183.mjs',

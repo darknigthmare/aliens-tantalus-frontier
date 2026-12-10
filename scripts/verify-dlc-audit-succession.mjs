@@ -3544,7 +3544,7 @@ import { TANTALUS_CUTAWAY_BASELINE_20261210, TANTALUS_CUTAWAY_SUCCESSORS_2026121
 // BEGIN POST-PASSE-12 TEST TANTALUS_CUTAWAY_SUCCESSORS_20261210
 test('Tantalus cutaway continues exact main bytes and preserves all historical predecessors', () => {
   assert.equal(TANTALUS_CUTAWAY_BASELINE_20261210, '982c2ded572e8d64decf3190c9b6442ec5317fb1');
-  assert.deepEqual(Object.keys(TANTALUS_CUTAWAY_SUCCESSORS_20261210), ["package.json", "scripts/verify-public-release-v86.mjs", "src/app.js", "sw.js"]);
+  assert.deepEqual(Object.keys(TANTALUS_CUTAWAY_SUCCESSORS_20261210), ["package.json", "scripts/verify-public-release-v86.mjs", "src/app.js", "src/hub-depth-runtime-v188.js", "src/hub-v51-runtime.js", "src/npc-annex-leases-v163.js", "sw.js"]);
   assert.ok(Object.isFrozen(TANTALUS_CUTAWAY_SUCCESSORS_20261210));
   for (const [path, receipt] of Object.entries(TANTALUS_CUTAWAY_SUCCESSORS_20261210)) {
     assert.ok(Object.isFrozen(receipt), path);

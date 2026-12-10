@@ -10,8 +10,8 @@ function cueFor(passage, language) {
   return {
     direction: passage.depthDirection,
     label: rear ? (english ? 'INBOARD' : 'VERS LE FOND') : (english ? 'RETURN TO CORRIDOR' : 'RETOUR COURSIVE'),
-    sourceDepth: finite(passage.sourceDepth, rear ? 0 : -1),
-    targetDepth: finite(passage.targetDepth, rear ? -1 : 0)
+    sourceDepth: finite(passage.sourceDepth, rear ? 0 : 1),
+    targetDepth: finite(passage.targetDepth, rear ? 1 : 0)
   };
 }
 

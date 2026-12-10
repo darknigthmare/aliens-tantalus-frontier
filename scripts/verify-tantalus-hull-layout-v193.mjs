@@ -7,6 +7,7 @@ import {
 import { buildHubTraversalGeometryV87 } from '../src/hub-v51-runtime.js';
 import { cryoCapsulesV188 } from '../src/hub-prologue-rooms-v188.js';
 import { PLAYER_VISUAL_CONTRACT_V81 } from '../src/player-visual-contract-v81.js';
+import { getHubContactShadowV139 } from '../src/hub-depth-presentation-v116.js';
 
 const inside = pointInTantalusHullV193;
 
@@ -21,6 +22,22 @@ test('cutaway layers enclose one another and leave space beyond the skin', () =>
     assert.equal(inside({ x: -180, y: 400 }, layout.outer), false);
     assert.equal(inside({ x: 5300, y: 400 }, layout.outer), false);
     assert.equal(inside({ x: 2560, y: -100 }, layout.outer), false);
+  }
+});
+
+test('the hangar near floor keeps feet, visible body and contact shadows inside both keel corners', () => {
+  const layout = getTantalusHullLayoutV193('engineering');
+  for (const x of [24, 40, 1258, 5052]) for (const z of [0, -80]) {
+    const feetY = 624 - z;
+    const actor = { x, y: feetY - 92, w: 44, h: 92, grounded: true };
+    const shadow = getHubContactShadowV139(actor, feetY);
+    for (const edgeX of [x - 6, x, x + 44, x + 50]) {
+      assert.equal(inside({ x: edgeX, y: feetY }, layout.inner), true, `feet x${x} z${z}`);
+      assert.equal(inside({ x: edgeX, y: feetY - 120 }, layout.inner), true, `body x${x} z${z}`);
+    }
+    for (const edgeX of [shadow.x - shadow.radiusX, shadow.x + shadow.radiusX]) {
+      assert.equal(inside({ x: edgeX, y: shadow.y + shadow.radiusY }, layout.inner), true, `shadow x${x} z${z}`);
+    }
   }
 });
 

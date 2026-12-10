@@ -815,8 +815,8 @@ recovery.push([TANTALUS_CUTAWAY_SUCCESSORS_20261210, {
         3202
       ],
       [
-        3501,
-        44865
+        3673,
+        45037
       ]
     ]
   },
@@ -827,12 +827,12 @@ recovery.push([TANTALUS_CUTAWAY_SUCCESSORS_20261210, {
         9430
       ],
       [
-        9631,
-        32078
+        9751,
+        32198
       ],
       [
-        32125,
-        144376
+        32245,
+        144496
       ]
     ]
   },
@@ -853,6 +853,52 @@ recovery.push([TANTALUS_CUTAWAY_SUCCESSORS_20261210, {
       ]
     ]
   },
+  "src/hub-depth-runtime-v188.js": {
+    "c0fa841bb83b35d34e8d290f5cb5564f83668fc290750e895a16ae704e287915": [
+      [
+        0,
+        18536
+      ],
+      [
+        18605,
+        19440
+      ],
+      "        this.depthDrawingPlayerV188 = true;\n        try { this.drawPlayer(ctx); } finally { this.depthDrawingPlayerV188 = false; depth.playerDrawn = true; }\n",
+      [
+        19841,
+        22316
+      ],
+      "      for (const occluder of this.depthOccludersV188(depth.room, hubRoom)) {\n",
+      [
+        22424,
+        24273
+      ]
+    ]
+  },
+  "src/hub-v51-runtime.js": {
+    "0de89c41cdb47b3fb837d382d81abc7d2a5ead609950913bcc5c9fe158b98ce8": [
+      [
+        0,
+        46569
+      ],
+      [
+        46622,
+        55489
+      ]
+    ]
+  },
+  "src/npc-annex-leases-v163.js": {
+    "e133273662735daeff048498358ea3f56744acb9db2af540f196cd5f7a1bb123": [
+      [
+        0,
+        18863
+      ],
+      [
+        19248,
+        29512
+      ]
+    ]
+  },
   "sw.js": {
     "66b85a2e393b6b6ec493d521fe068f5ce23107935d4fa8daf09c1b3dd99bebe9": [
       [
@@ -860,8 +906,8 @@ recovery.push([TANTALUS_CUTAWAY_SUCCESSORS_20261210, {
         32776
       ],
       [
-        33026,
-        72845
+        33153,
+        72972
       ]
     ]
   }

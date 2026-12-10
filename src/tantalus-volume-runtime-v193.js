@@ -2,6 +2,10 @@ import { HUB_ANNEX_BY_ID_V137 } from './hub-annex-registry-v137.js';
 import { getTantalusVolumeForSpaceV193, getTantalusPassageV193 } from './tantalus-volume-layout-v193.js';
 import { drawTantalusDepthDoorV193, drawTantalusDepthTransitionV193 } from './tantalus-volume-presentation-v193.js';
 import { currentLanguageV185 } from './i18n-v185.js';
+import { getTantalusDoorMountV193 } from './tantalus-door-mounts-v193.js';
+import { drawTantalusDoorMountV193 } from './tantalus-door-mount-renderer-v193.js';
+import { getTantalusDepthSectionV193, drawTantalusDepthSectionV193,
+  orderTantalusDepthEntriesV193 } from './tantalus-depth-section-v193.js';
 
 const sameBounds = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(key => Math.abs(a[key] - b[key]) < .001);
 
@@ -20,7 +24,69 @@ export function withTantalusVolumeV193(Base) {
 
     draw() {
       this.tantalusDepthDoorCuesV193 = new Map();
-      return super.draw();
+      this.tantalusDoorMountsV193 = new Map();
+      this.tantalusDepthSectionReceiptV193 = null;
+      const npcs = this.npcs;
+      // Only the paint list changes. The simulation and saved crew order are
+      // restored even when a native renderer throws.
+      if (this.usesTantalusDepthPaintOrderV193(this.depthDrawRoomV188?.())) this.npcs = orderTantalusDepthEntriesV193(npcs);
+      try { return super.draw(); }
+      finally { if (npcs) this.npcs = npcs; }
+    }
+
+    drawTantalusDepthSectionV193(ctx, depthRoom) {
+      if (!this.currentTantalusVolumeV193()) return null;
+      this.tantalusDepthSectionReceiptV193 = drawTantalusDepthSectionV193(ctx,
+        getTantalusDepthSectionV193(depthRoom), { cameraX: this.camera.x });
+      return this.tantalusDepthSectionReceiptV193;
+    }
+
+    usesTantalusDepthPaintOrderV193(depthRoom) {
+      return Boolean(this.currentTantalusVolumeV193() && !this.isAnnexActiveV71?.()
+        && getTantalusDepthSectionV193(depthRoom) && Array.isArray(this.npcs));
+    }
+
+    drawDepthPlayerBeforeNpcV193(ctx, npc) {
+      const depth = this.depthDrawV188, player = this.player;
+      if (!depth || depth.playerDrawn || !player || !this.currentTantalusVolumeV193()) return false;
+      const section = getTantalusDepthSectionV193(depth.room);
+      const inside = actor => actor.x + actor.w / 2 >= section.x0 && actor.x + actor.w / 2 < section.x1;
+      if (!section || !inside(player) || !inside(npc) || (Number(npc.depthZ) || 0) >= (Number(player.depthZ) || 0)) return false;
+      this.depthDrawingPlayerV188 = true;
+      try { this.drawPlayer(ctx); }
+      finally { this.depthDrawingPlayerV188 = false; }
+      depth.playerFirst = true; depth.playerDrawn = true;
+      return true;
+    }
+
+    drawTantalusWallDoorMountsV193(ctx, room) {
+      if (!this.currentTantalusVolumeV193() || !room) return;
+      const local = this.isAnnexActiveV71?.();
+      const doors = local ? this.annexExitDoorsV137() : this.parentAnnexesForRoomV137(room.id)
+        .map(annex => this.getParentAnnexDoorV71(annex.id)).filter(Boolean);
+      for (const door of doors) {
+        const annex = HUB_ANNEX_BY_ID_V137[door.annexId];
+        const pair = this.hubDoorPairV142(annex, door.endpointId);
+        const mount = getTantalusDoorMountV193(room, local ? pair?.local : pair?.parent);
+        const receipt = drawTantalusDoorMountV193(ctx, mount, {
+          wallAtlasImage: this.getHubCompartmentWallAtlasImageV138?.(), phase: 'back' });
+        if (receipt) {
+          this.tantalusDoorMountsV193 ||= new Map();
+          this.tantalusDoorMountsV193.set(`${room.id}:${door.id}`, receipt);
+        }
+      }
+    }
+
+    drawRoomModule(ctx, room, ...rest) {
+      const result = super.drawRoomModule(ctx, room, ...rest);
+      this.drawTantalusWallDoorMountsV193(ctx, room);
+      return result;
+    }
+
+    drawHubSpatialRearV136(ctx, room) {
+      const result = super.drawHubSpatialRearV136(ctx, room);
+      if (this.isAnnexActiveV71?.()) this.drawTantalusWallDoorMountsV193(ctx, room);
+      return result;
     }
 
     drawHubPassageDoorV142(ctx, image, bounds, active = 0, source = null) {
@@ -34,6 +100,8 @@ export function withTantalusVolumeV193(Base) {
       if (!door) return result;
       const target = local ? door.parentRoomId || this.currentAnnexV71()?.parentRoomId : door.annexId;
       const passage = getTantalusPassageV193(volume.id, target, door.endpointId || null);
+      const room = local ? this.currentAnnexV71() : this.currentRoom();
+      drawTantalusDoorMountV193(ctx, getTantalusDoorMountV193(room, result), { phase: 'front' });
       const cue = drawTantalusDepthDoorV193(ctx, result, passage, { active: Boolean(active), language: currentLanguageV185() });
       if (cue) {
         this.tantalusDepthDoorCuesV193 ||= new Map();
@@ -67,7 +135,10 @@ export function withTantalusVolumeV193(Base) {
       const snapshot = super.getSnapshot(), volume = this.currentTantalusVolumeV193();
       const passage = this.currentTantalusDepthPassageV193();
       return { ...snapshot, tantalusVolumeV193: volume ? { active: true, spaceId: volume.id,
-        plane: volume.plane, z: volume.z, deckIndex: volume.deckIndex,
+        plane: volume.plane, z: volume.z, deckIndex: this.state.deck,
+        primaryDeckIndex: volume.deckIndex, deckIndices: [...volume.deckIndices],
+        section: this.tantalusDepthSectionReceiptV193 ? structuredClone(this.tantalusDepthSectionReceiptV193) : null,
+        doorMounts: structuredClone([...(this.tantalusDoorMountsV193?.values() || [])]),
         passage: passage ? { id: passage.id, source: passage.source, target: passage.target,
           depthDirection: passage.depthDirection } : null,
         doorCues: structuredClone([...(this.tantalusDepthDoorCuesV193?.values() || [])])

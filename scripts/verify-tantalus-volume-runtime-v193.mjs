@@ -3,6 +3,9 @@ import test from 'node:test';
 import { withTantalusVolumeV193 } from '../src/tantalus-volume-runtime-v193.js';
 import { HUB_ANNEX_BY_ID_V137 } from '../src/hub-annex-registry-v137.js';
 import { HUB_SHIP_CONNECTIONS_V137 } from '../src/hub-ship-layout-v137.js';
+import { withHubDepthRoomsV188 } from '../src/hub-depth-runtime-v188.js';
+import { HubGame as NativeHubV71 } from '../src/hub-v71-runtime.js';
+import { withHubNpcAnnexLeasesV163, getNpcAnnexLeaseRouteV163 } from '../src/npc-annex-leases-v163.js';
 
 // Native host delegates are instrumented; this is a presentation/admission
 // boundary check, distinct from the browser's real physical traversal.
@@ -16,7 +19,20 @@ function fixture() {
     isVentActiveV62() { return this.vent; }
     isPortMeridienV90() { return this.port; }
     isAsphodeleV188() { return this.station; }
-    draw() { calls.push('draw'); return 'native-draw'; }
+    draw() {
+      calls.push('draw');
+      if (this.simulateDepthPaint) {
+        for (const npc of this.npcs) {
+          this.drawDepthPlayerBeforeNpcV193?.(ctx, npc);
+          calls.push({ kind: 'paint', id: npc.id, y: npc.y });
+        }
+        this.drawPlayer(ctx);
+      }
+      if (this.failDraw) throw Error('native paint failure');
+      return 'native-draw';
+    }
+    drawPlayer() { calls.push({ kind: 'paint', id: this.player.id, y: this.player.y }); }
+
     drawHubPassageDoorV142(context, image, bounds, active, source) {
       calls.push({ kind: 'door', args: [context, image, bounds, active, source] });
       return this.doorResult;
@@ -38,7 +54,7 @@ function fixture() {
   }
   const Volume = withTantalusVolumeV193(Base), hub = new Volume();
   Object.assign(hub, { player: { x: 680, y: 532 }, state: { deck: 0 }, roomId: 'bridge', annex: null });
-  return { hub, Volume, calls, ctx };
+  return { hub, Base, Volume, calls, ctx };
 }
 
 test('native entry and exit refusals are returned unchanged without inventing a transition', () => {
@@ -100,4 +116,66 @@ test('scene guards clear volume observations and the mixin stays idempotent', ()
     const { hub } = fixture(); assert.equal(hub.getSnapshot().tantalusVolumeV193.active, true);
     hub[key] = value; assert.deepEqual(hub.getSnapshot(), { native: true, tantalusVolumeV193: { active: false } }, key);
   }
+});
+
+
+test('native depth drawing paints far crew, then player, then near crew once and restores the simulation list', () => {
+  const { Base, calls } = fixture();
+  const DepthVolume = withTantalusVolumeV193(withHubDepthRoomsV188(Base)), hub = new DepthVolume();
+  const far = { id: 'far', x: 500, y: 532, w: 44, h: 92, depthZ: 0 };
+  const near = { id: 'near', x: 500, y: 532, w: 44, h: 92, depthZ: -60 };
+  const player = { id: 'player', x: 500, y: 532, w: 44, h: 92, depthZ: -40 };
+  const original = [near, far], positions = structuredClone([player, ...original]);
+  Object.assign(hub, { state: { deck: 3 }, roomId: 'dropship-hangar', player, npcs: original,
+    camera: { x: 0 }, simulateDepthPaint: true });
+  assert.equal(hub.draw(), 'native-draw');
+  assert.deepEqual(calls.filter(call => call.kind === 'paint').map(call => [call.id, call.y]),
+    [['far', 532], ['player', 572], ['near', 592]]);
+  assert.equal(hub.npcs, original); assert.deepEqual([hub.player, ...original], positions);
+  assert.equal(hub.depthDrawV188, null);
+});
+
+test('native depth exceptions restore both temporary paint order and every shifted actor coordinate', () => {
+  const { Base } = fixture(), DepthVolume = withTantalusVolumeV193(withHubDepthRoomsV188(Base)), hub = new DepthVolume();
+  const original = [{ id: 'near', x: 500, y: 532, w: 44, h: 92, depthZ: -60 },
+    { id: 'far', x: 500, y: 532, w: 44, h: 92, depthZ: 0 }];
+  const player = { id: 'player', x: 500, y: 532, w: 44, h: 92, depthZ: -40 };
+  const positions = structuredClone([player, ...original]);
+  Object.assign(hub, { state: { deck: 3 }, roomId: 'dropship-hangar', player, npcs: original,
+    camera: { x: 0 }, simulateDepthPaint: true, failDraw: true });
+  assert.throws(() => hub.draw(), /native paint failure/);
+  assert.equal(hub.npcs, original); assert.deepEqual([hub.player, ...original], positions);
+  assert.equal(hub.depthDrawV188, null); assert.equal(hub.depthDrawingPlayerV188, false);
+});
+
+test('maintenance snapshot reports the current endpoint deck separately from its primary deck', () => {
+  const { hub } = fixture(); hub.state.deck = 2; hub.annex = HUB_ANNEX_BY_ID_V137['maintenance-spine'];
+  const snapshot = hub.getSnapshot().tantalusVolumeV193;
+  assert.equal(snapshot.deckIndex, 2); assert.equal(snapshot.primaryDeckIndex, 3);
+  assert.deepEqual(snapshot.deckIndices, [2, 3]);
+});
+
+
+test('native NPC lease composition keeps the workshop endpoint on its actual elevated east socket', () => {
+  class NativeDoorBase { hubDoorPairV142(...args) { return NativeHubV71.prototype.hubDoorPairV142.apply(this, args); } }
+  const LeasedHub = withHubNpcAnnexLeasesV163(NativeDoorBase), hub = new LeasedHub();
+  const space = HUB_ANNEX_BY_ID_V137['maintenance-spine'];
+  const east = HUB_SHIP_CONNECTIONS_V137.find(entry => entry.id === 'maintenance-spine:workshop');
+  const inherited = NativeDoorBase.prototype.hubDoorPairV142.call(hub, space, east.id);
+  const pair = hub.hubDoorPairV142(space, east.id);
+  assert.deepEqual(pair, inherited, 'A lease through the sensor door must not replace the atelier face.');
+  assert.deepEqual(pair.local.socket, east.annexDoorBounds);
+  assert.deepEqual(pair.parent.socket, east.parentDoorBounds);
+  assert.equal(pair.local.target.y + pair.local.target.h, east.annexDoorBounds.y + east.annexDoorBounds.h);
+});
+
+test('native NPC lease composition preserves every historical face of the maintenance primary route', () => {
+  class NativeDoorBase { hubDoorPairV142(...args) { return NativeHubV71.prototype.hubDoorPairV142.apply(this, args); } }
+  const LeasedHub = withHubNpcAnnexLeasesV163(NativeDoorBase), hub = new LeasedHub();
+  const space = HUB_ANNEX_BY_ID_V137['maintenance-spine'];
+  const primary = HUB_SHIP_CONNECTIONS_V137.find(entry => entry.id === 'maintenance-spine:primary');
+  const inherited = NativeDoorBase.prototype.hubDoorPairV142.call(hub, space, primary.id);
+  const route = getNpcAnnexLeaseRouteV163('jun-maintenance', 'life-support');
+  assert.deepEqual(hub.hubDoorPairV142(space, primary.id), { ...inherited,
+    parent: { ...inherited.parent, ...route.faces.parent }, local: { ...inherited.local, ...route.faces.local } });
 });

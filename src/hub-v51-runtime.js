@@ -973,6 +973,7 @@ export class HubGame extends HubGameV50 {
     if (!this.editorPlaytest) for (const door of this.doorStates) if (door.lift) this.drawDoor(ctx, door);
     if (!this.editorPlaytest) for (const door of this.doorStates) if (!door.lift) this.drawDoor(ctx, door, 'back');
     for (const npc of this.npcs) {
+      this.drawDepthPlayerBeforeNpcV193?.(ctx, npc);
       this.drawDepthContactShadowV116(ctx, npc, npc.y + npc.h);
       const frame = this.reducedMotion ? 0 : Math.floor(this.animationTime * 8 + npc.sheet) % 4;
       const image = this.npcSheets[npc.sheet] || this.crewSheet;

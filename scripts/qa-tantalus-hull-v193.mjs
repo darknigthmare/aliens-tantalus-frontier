@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createDefaultSave } from '../src/save.js';
+import { createDefaultSave, migrateSave } from '../src/save.js';
 import { HUB_DECKS } from '../src/hub-game.js';
 import { getTantalusHullLayoutV193, pointInTantalusHullV193 } from '../src/tantalus-hull-layout-v193.js';
 
@@ -11,12 +11,14 @@ import { getTantalusHullLayoutV193, pointInTantalusHullV193 } from '../src/tanta
 // imported, the route uses keyboard input and the real Save UI only. Runtime
 // hooks are read for observations, never changed to make the route pass.
 const root = fileURLToPath(new URL('../', import.meta.url));
+const segment = process.env.ATF_HULL_QA_SEGMENT || 'all';
+if (!['all', 'frames', 'mobile'].includes(segment)) throw Error('Unsupported QA segment.');
 const base = process.env.ATF_BASE_URL || 'http://127.0.0.1:4173';
 const output = resolve(process.env.ATF_HULL_QA_OUTPUT || join(tmpdir(), 'atf-tantalus-hull-v193'));
 const outputRelative = relative(root, output);
 if (!outputRelative || (!outputRelative.startsWith('..') && !isAbsolute(outputRelative))) throw Error('QA output must be outside the checkout.');
 const report = { status: 'running', method: 'Imported legacy-profile pose fixtures; native keyboard, physical doors/lift and Save UI. Runtime globals observed only.',
-  startedAt: new Date().toISOString(), captures: [], checks: [], pageErrors: [], failedResponses: [], requestFailures: [] };
+  startedAt: new Date().toISOString(), segment, captures: [], checks: [], pageErrors: [], failedResponses: [], requestFailures: [] };
 let browser, page;
 function fixture(deck = 0, x = 180) {
   const save = createDefaultSave(); save.needsPlayerCreationV84 = false; save.scene = 'hub';
@@ -41,15 +43,25 @@ const ready = (timeout = 20000) => page.waitForFunction(readyPredicate, null, { 
 async function capture(name) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const file = `${name}.png`; await page.locator('#hub-canvas').screenshot({ path: join(output, file) });
-  report.captures.push({ file, state: await snapshot() }); return file;
+  report.captures.push({ file, state: await snapshot() }); console.log(JSON.stringify({ capture: file })); return file;
+}
+async function navigate(view) {
+  const target = page.locator(`[data-view="${view}"]`);
+  if (!await target.isVisible()) await page.locator('#menu-toggle').click();
+  await target.click();
 }
 async function importFixture(save, name) {
   if ((await snapshot())?.running) await page.locator('#exit-hub').click();
-  await page.locator('[data-view="settings"]').click();
+  await navigate('settings');
   await fs.writeFile(join(output, `${name}.json`), JSON.stringify(save, null, 2));
   await page.locator('#save-import').setInputFiles({ name: `${name}.json`, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(save)) });
   await page.getByText('Sauvegarde importée et migrée.', { exact: true }).last().waitFor();
-  await page.locator('[data-view="hub"]').click(); await ready(); await page.locator('#hub-canvas').focus();
+  const admitted = migrateSave(structuredClone(save));
+  await page.waitForFunction(({ deck, x }) => {
+    const save = JSON.parse(localStorage.getItem('atf-v47-profile-1'));
+    return save?.hub?.deck === deck && save?.hub?.positionX === x;
+  }, { deck: admitted.hub.deck, x: admitted.hub.positionX });
+  await navigate('hub'); await ready(); await page.locator('#hub-canvas').focus();
   await page.waitForFunction(() => globalThis.__ATF_HUB__.getSnapshot().tantalusHullV193?.active === true);
 }
 async function walkTo(x) {
@@ -85,6 +97,7 @@ async function main() {
   page.on('requestfailed', request => report.requestFailures.push({ url: request.url(), error: request.failure()?.errorText }));
   await page.goto(base, { waitUntil: 'domcontentloaded' });
   await page.locator('#title-start').click(); await page.locator('#title-options').click();
+  if (segment === 'all') {
   await importFixture(fixture(), 'route-start');
   await walkTo(24); await capture('command-bow');
   const bow = await snapshot(); assert.ok(bow.cameraX < 0); assert.equal(bow.hull.active, true); assert.equal(bow.hull.layers, 3);
@@ -108,7 +121,7 @@ async function main() {
   await page.waitForFunction(() => globalThis.__ATF_HUB__.currentAnnexV71?.()?.id === 'flight-control-cockpit' && !globalThis.__ATF_HUB__.annexTransitionV71);
   await ready(); const annexObservation = await snapshot();
   assert.equal(annexObservation.hullActive, false); assert.equal(annexObservation.volume.plane, 'rear');
-  assert.equal(annexObservation.volume.z, -1);
+  assert.equal(annexObservation.volume.z, 1);
   assert.ok(annexObservation.volume.doorCues.some(cue => cue.targetSpaceId === 'bridge' && cue.direction === 'front'));
   await capture('cockpit-annex');
   await walkTo(220);
@@ -122,10 +135,14 @@ async function main() {
   await pressUntil('KeyS', () => { const h = globalThis.__ATF_HUB__; return Boolean(h.hubLiftTransitV163?.trip || h.state.deck === 1); });
   await page.waitForFunction(() => globalThis.__ATF_HUB__.state.deck === 1 && !globalThis.__ATF_HUB__.hubLiftTransitV163?.trip, null, { timeout: 20000 });
   await ready(); assert.equal((await snapshot()).hull.deckId, 'habitat'); await capture('habitat-lift-arrival');
+  // Return by the other real shaft. The central return can legitimately stay
+  // occupied by a crew workpost; selecting another physical route preserves
+  // that admission rule instead of moving a crew member or changing a timeout.
+  await walkTo(4914); assert.ok((await snapshot()).lift);
   await pressUntil('KeyW', () => { const h = globalThis.__ATF_HUB__; return Boolean(h.hubLiftTransitV163?.trip || h.state.deck === 0); });
   await page.waitForFunction(() => globalThis.__ATF_HUB__.state.deck === 0 && !globalThis.__ATF_HUB__.hubLiftTransitV163?.trip, null, { timeout: 20000 });
   await walkTo(180);
-  report.checks.push({ name: 'Native keyboard crosses bulkhead, changes deck by lift, and returns' });
+  report.checks.push({ name: 'Native keyboard crosses bulkheads, descends by central lift and returns through the aft lift' });
   const beforeSave = await snapshot(); await page.locator('#exit-hub').click();
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('atf-v47-profile-1')));
   assert.equal(stored.hub.deck, beforeSave.deck); assert.equal(stored.hub.positionX, Math.round(beforeSave.player.x));
@@ -134,8 +151,10 @@ async function main() {
   await ready(); const restored = await snapshot();
   assert.equal(Math.round(restored.player.x), stored.hub.positionX); assert.equal(restored.deck, stored.hub.deck); assert.equal(restored.hull.active, true);
   report.checks.push({ name: 'Save UI persists native room pose and reload restores hull context', beforeSave, restored });
+  }
   // Coverage of every deck end uses imported pose fixtures, not a claim that
   // eight complete ship traversals have been played.
+  if (segment !== 'mobile') {
   for (let deck = 0; deck < 4; deck++) for (const [end, x] of [['bow', 24], ['stern', 5000]]) {
     await importFixture(fixture(deck, x), `pose-${deck}-${end}`); await capture(`${HUB_DECKS[deck].id}-${end}`);
     const state = await snapshot(); assert.equal(state.hull.deckId, HUB_DECKS[deck].id); assert.equal(state.player.health, 100);
@@ -154,8 +173,9 @@ async function main() {
   await page.waitForFunction(() => globalThis.__ATF_HUB__.player.grounded);
   assert.equal((await snapshot()).player.y, 224);
   report.checks.push({ name: 'Native jump from the highest observation platform retains actor clearance', apex });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await importFixture(fixture(0, 24), 'mobile-bow'); await capture('mobile-bow');
+  }
+  await importFixture(fixture(0, 40), 'mobile-bow');
+  await page.setViewportSize({ width: 390, height: 844 }); await capture('mobile-bow');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'No mobile horizontal overflow.');
   assert.deepEqual(report.pageErrors, []);
   assert.deepEqual(report.failedResponses.filter(response => response.url.includes('/assets/')), [], 'Native art requests must succeed.');

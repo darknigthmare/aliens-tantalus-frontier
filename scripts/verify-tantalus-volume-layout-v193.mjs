@@ -28,8 +28,20 @@ test('volumetric sections cover the native rooms and only real graph passages', 
       assert.deepEqual(volume.longitudinal, { xStart: room.xStart, xEnd: room.xEnd });
     }
   }
-  for (const annex of HUB_ANNEXES_V137) assert.equal(getTantalusVolumeForSpaceV193(annex.id).plane, 'rear');
+  for (const annex of HUB_ANNEXES_V137) {
+    assert.equal(getTantalusVolumeForSpaceV193(annex.id).plane, 'rear');
+    assert.equal(getTantalusVolumeForSpaceV193(annex.id).z, 1);
+  }
   assert.equal(TANTALUS_VOLUMES_V193.some(volume => volume.plane === 'front'), false);
+});
+
+test('section indices follow the same front/back sign as native floor depth', () => {
+  const entry = getTantalusPassageV193('bridge', 'flight-control-cockpit');
+  const exit = getTantalusPassageV193('flight-control-cockpit', 'bridge');
+  assert.equal(entry.sourceDepth, 0); assert.equal(entry.targetDepth, 1);
+  assert.equal(entry.depthDirection, 'rear');
+  assert.equal(exit.sourceDepth, 1); assert.equal(exit.targetDepth, 0);
+  assert.equal(exit.depthDirection, 'front');
 });
 
 test('every passage has an exact inverse with opposite depth and the same door faces', () => {

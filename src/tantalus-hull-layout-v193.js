@@ -39,7 +39,7 @@ const definitions = [
     ] },
   // The hangar's observation deck begins at x70; its end bevel also leaves
   // the jumping sprite visible when the player drifts toward the west wall.
-  { id: 'engineering', top: 0, endTop: 64, bottom: 706, outerTop: -48,
+  { id: 'engineering', top: 0, endTop: 64, bottom: 712, flatKeel: true, outerTop: -48,
     rooms: [
       ['dropship-hangar', 'flight-operations'], ['reactor', 'power-generation'],
       ['life-support', 'environmental-systems'], ['sensor-array', 'sensors']
@@ -70,11 +70,14 @@ export function pointInTantalusHullV193(point, polygon) {
 
 function makeLayout(definition, deckIndex) {
   const { id: deckId, top, endTop, bottom, outerTop } = definition;
+  // Unlike a frontal deck, the hangar can be walked right up to z=-80 at
+  // either side wall. A beveled inner keel would cut off feet and shadows.
+  const cornerBottom = definition.flatKeel ? bottom : bottom - 32;
   const inner = [
     { x: 0, y: endTop }, { x: 128, y: top },
     { x: 4992, y: top }, { x: 5120, y: endTop },
-    { x: 5120, y: bottom - 32 }, { x: 5056, y: bottom },
-    { x: 64, y: bottom }, { x: 0, y: bottom - 32 }
+    { x: 5120, y: cornerBottom }, { x: 5056, y: bottom },
+    { x: 64, y: bottom }, { x: 0, y: cornerBottom }
   ];
   const outer = [
     { x: -140, y: endTop - 28 }, { x: -44, y: outerTop },

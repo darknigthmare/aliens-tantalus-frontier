@@ -4278,28 +4278,40 @@ export function reviewedReviewDecisionsD20261206(path, endpoint) {
 
 // BEGIN POST-PASSE-12 BRANCHES 20261205
 // BEGIN POST-PASSE-12 LINK TANTALUS_CUTAWAY_SUCCESSORS_20261210
-// Tantalus hull cutaway and transverse passages follow the exact main head.
-// This records source integration, not inherited art or gameplay approval.
-// The development note docs/development/TANTALUS_CUTAWAY_V193.md and the five
-// dedicated verification/QA scripts have exact source-only release admissions;
-// neither their existence nor this receipt asserts a successful playthrough.
+// Tantalus hull cutaway, door wall bays and depth composition follow the exact
+// main head. This records source integration, not inherited art or approval.
+// docs/development/TANTALUS_CUTAWAY_V193.md and the dedicated verification/QA
+// scripts have exact source-only release admissions. Their presence and these
+// source hashes do not assert a successful playthrough or an artistic review.
 export const TANTALUS_CUTAWAY_BASELINE_20261210 = '982c2ded572e8d64decf3190c9b6442ec5317fb1';
 export const TANTALUS_CUTAWAY_SUCCESSORS_20261210 = Object.freeze({
   "package.json": Object.freeze({
     previousSha256: 'edc5e344d91030e6ce4119b746aa2afddb66dd0438ffe4c4a1d93f9facb5a2cb',
-    currentSha256: 'da87510a6ee37b734dac3db945ca6853bfb1db54fe22b2f34918b76724c6e607'
+    currentSha256: 'edfd644af92466df3a3b490be5e103d86dd6d37c814ef49fdd51c9a81b8e9ebf'
   }),
   "scripts/verify-public-release-v86.mjs": Object.freeze({
     previousSha256: 'dafd116035f7e2facec025b58d18d627a18f498419b9700246ffd9c0df4624d7',
-    currentSha256: '68c0b121e8ca05c63c9203751f987dc9c6b24ef4cf673b1f96c471891add89c7'
+    currentSha256: '425060066f14084a6a90543fbeb3c87efd4a94c2bbc9a8078a76a99993e9ea7a'
   }),
   "src/app.js": Object.freeze({
     previousSha256: '90034196b369c585c28d74d5802047e15bbfbe0faffbd2cbd29deb6501a47997',
     currentSha256: '434efc96b72fb055956da5519e97fde7ec48c09197cfdcb427acae884518ed22'
   }),
+  "src/hub-depth-runtime-v188.js": Object.freeze({
+    previousSha256: 'c0fa841bb83b35d34e8d290f5cb5564f83668fc290750e895a16ae704e287915',
+    currentSha256: 'd5ba92b6348730b0f08175ed564024b218d22292f2a81ffd630ded519cd64a48'
+  }),
+  "src/hub-v51-runtime.js": Object.freeze({
+    previousSha256: '0de89c41cdb47b3fb837d382d81abc7d2a5ead609950913bcc5c9fe158b98ce8',
+    currentSha256: 'b9ca6a526ad7c9ea365d0289c80c3ec7046627f31797252f21c62fb0dd68e40e'
+  }),
+  "src/npc-annex-leases-v163.js": Object.freeze({
+    previousSha256: 'e133273662735daeff048498358ea3f56744acb9db2af540f196cd5f7a1bb123',
+    currentSha256: '02e621cea955ba6cd06d4d19056254b3d209f80e86dc9155f299393c67dd2932'
+  }),
   "sw.js": Object.freeze({
     previousSha256: '66b85a2e393b6b6ec493d521fe068f5ce23107935d4fa8daf09c1b3dd99bebe9',
-    currentSha256: '4f02ee280110f11c8f471458eeb9c88ab4050a3683b0b18f7269baa425a06be7'
+    currentSha256: '5300df43134f746e30ff8cb756c45fcdf409290535f43f5d83e96374fb6e6fb1'
   })
 });
 export function reviewedTantalusCutaway20261210(path, endpoint) {

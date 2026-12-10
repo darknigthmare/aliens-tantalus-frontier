@@ -16,13 +16,15 @@ const annexById = Object.fromEntries(HUB_ANNEXES_V137.map(space => [space.id, sp
 const nativeGraph = buildHubRuntimeGraphV137();
 
 /** Depth is a topological section index, never a new saved actor coordinate.
- * The existing rear-wall doors establish the far-side rooms. No near-side
+ * The existing rear-wall doors establish the far-side rooms. Positive z goes
+ * away from the viewer, like the native floor depth; negative comes forward.
+ * No near-side
  * entrance is manufactured. Transverse dimensions have not been surveyed;
  * this model records real connectivity and door anchors, not metric boxes.
  */
 export const TANTALUS_VOLUME_AXES_V193 = freeze({
   x: 'native-longitudinal-coordinate', deck: 'native-deck-index',
-  z: 'section-depth-index', main: 0, rear: -1, front: 1,
+  z: 'section-depth-index', main: 0, rear: 1, front: -1,
   rearDirection: 'away-from-main-section', frontDirection: 'toward-main-section',
   authority: 'project-adaptation-of-native-rooms-and-door-graph',
   transverseDimensions: 'unmeasured'
@@ -62,7 +64,7 @@ const lateralVolumes = HUB_ANNEXES_V137.map(space => {
   const deckIndices = [...new Set(parents.map(parent => parent.deckIndex))].sort((a, b) => a - b);
   return {
     id: space.id, name: space.name, kind: deckIndices.length > 1 ? 'interdeck-service-compartment' : 'lateral-compartment',
-    plane: 'rear', z: -1, deckId: space.parentDeck,
+    plane: 'rear', z: 1, deckId: space.parentDeck,
     deckIndex: HUB_DECKS.findIndex(deck => deck.id === space.parentDeck), deckIndices,
     parentRoomIds: parents.map(parent => parent.id),
     longitudinal: { xStart: Math.min(...parents.map(parent => parent.xStart)),
@@ -91,7 +93,7 @@ function orientedPassage(edge, reverse) {
     id: edge.id, endpointId: edge.endpointId || null, kind: edge.kind,
     sourceSpaceId, targetSpaceId, sourceName: source.name, targetName: target.name,
     sourcePlane: source.plane, targetPlane: target.plane,
-    sourceDepth: source.z, targetDepth: target.z, depthDirection: deltaZ < 0 ? 'rear' : deltaZ > 0 ? 'front' : 'same',
+    sourceDepth: source.z, targetDepth: target.z, depthDirection: deltaZ > 0 ? 'rear' : deltaZ < 0 ? 'front' : 'same',
     source: { id: source.id, z: source.z, plane: source.plane, deck: HUB_DECKS[sourceDeckIndex].id,
       deckId: HUB_DECKS[sourceDeckIndex].id, deckIndex: sourceDeckIndex },
     target: { id: target.id, z: target.z, plane: target.plane, deck: HUB_DECKS[targetDeckIndex].id,
