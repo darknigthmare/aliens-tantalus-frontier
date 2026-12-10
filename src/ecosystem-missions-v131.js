@@ -14,6 +14,8 @@ import { preloadQueenMotherGuardArtV188, queenMotherGuardArtReadyV188, isQueenMo
   drawQueenMotherGuardArtV188, queenMotherGuardVisualBoundsV188 } from './queen-mother-guard-art-v188.js';
 import { preloadQueenMotherChoirArtV188, queenMotherChoirArtReadyV188, isQueenMotherChoirArtOwnerV188,
   drawQueenMotherChoirArtV188, queenMotherChoirVisualBoundsV188 } from './queen-mother-choir-art-v188.js';
+import { preloadHiveWorldGanglionArtPass8, disposeHiveWorldGanglionArtPass8,
+  drawHiveWorldGanglionArtPass8 } from './hive-world-ganglion-art-pass8.js';
 
 const clone = value => structuredClone(value);
 const list = value => Array.isArray(value) ? value : [];
@@ -112,6 +114,7 @@ export function withEcosystemMissionsV131(BaseEngine) {
   return class EcosystemMissionsV131 extends BaseEngine {
     static ecosystemRuntimeV131 = true;
     start(options = {}) {
+      disposeHiveWorldGanglionArtPass8(this.images);
       this.ecosystemActiveV131 = ECOSYSTEM_CAMPAIGNS_V131.some(entry => entry.id === options.campaign?.id);
       this.ecosystemV131 = this.ecosystemActiveV131 ? createEcosystemStateV131(options.campaign.specialOperationId) : null;
       this.ecosystemCheckpointV131 = null;
@@ -124,12 +127,18 @@ export function withEcosystemMissionsV131(BaseEngine) {
         preloadQueenMotherArtV188(this.images);preloadQueenMotherGuardArtV188(this.images);
         preloadQueenMotherChoirArtV188(this.images);
       }
+      if (options.campaign?.id === 'special-hive-world-v131' && this.ecosystemV131.operationId === 'hive-world')
+        preloadHiveWorldGanglionArtPass8(this.images);
       if (options.resumeState) this.lastResumeResult = this.applyResumeState(options.resumeState);
       this.syncEcosystemV131();
       this.ecosystemCheckpointV131 ||= this.captureEcosystemCheckpointV131();
       this.onEvent?.({ type: 'special-operation-started', operationId: this.ecosystemV131.operationId,
         artworkStatus: ecosystemArtworkStatusV188(this.ecosystemV131.operationId), canonExact: false });
       return { ...result, ecosystemV131: this.ecosystemSnapshotV131() };
+    }
+    stop(...args) {
+      disposeHiveWorldGanglionArtPass8(this.images);
+      return super.stop(...args);
     }
     isEcosystemV131() { return Boolean(this.ecosystemActiveV131 && this.ecosystemV131); }
     ecosystemCanActV131(actor = this.player) {
@@ -612,6 +621,8 @@ export function withEcosystemMissionsV131(BaseEngine) {
         preloadQueenMotherArtV188(this.images);preloadQueenMotherGuardArtV188(this.images);
         preloadQueenMotherChoirArtV188(this.images);
       }
+      if (this.campaign?.id === 'special-hive-world-v131' && this.ecosystemV131.operationId === 'hive-world')
+        preloadHiveWorldGanglionArtPass8(this.images);
       const checkpoint = raw.specialOperation.ecosystemCheckpointV131;
       if (checkpoint && this.validateEcosystemResumeV131(checkpoint).valid) {
         this.ecosystemCheckpointV131 = clone(checkpoint); delete this.ecosystemCheckpointV131.specialOperation.ecosystemCheckpointV131;
@@ -703,7 +714,8 @@ export function withEcosystemMissionsV131(BaseEngine) {
       const healthy = member?.status === 'healthy', target = descriptor.role === 'target', boss = descriptor.role === 'boss';
       const illustrated = drawQueenMotherArtV188(ctx, this.images, this, actor)
         || drawQueenMotherGuardArtV188(ctx, this.images, this, actor)
-        || drawQueenMotherChoirArtV188(ctx, this.images, this, actor);
+        || drawQueenMotherChoirArtV188(ctx, this.images, this, actor)
+        || drawHiveWorldGanglionArtPass8(ctx, this.images, this, actor);
       if (!illustrated) {
         ctx.save(); ctx.globalAlpha = !actor.alive ? .3 : actor.actionPhase === 1 ? .35 : 1;
         ctx.translate(actor.x + actor.w / 2, actor.y + actor.h);

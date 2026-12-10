@@ -49,7 +49,7 @@ test('recovered source: every original member, ZIP chunk and runtime byte is ver
   const result = await verifyHorsDesOmbresV010(ROOT);
   assert.equal(result.ok, true);
   assert.equal(result.archiveFiles, 333);
-  assert.equal(result.runtimeFiles, 8);
+  assert.equal(result.runtimeFiles, 12);
   assert.equal(result.sourceArchiveSha256, HORS_DES_OMBRES_SOURCE_ARCHIVE_SHA256_V010);
   assert.equal(result.manifestSha256, HORS_DES_OMBRES_MANIFEST_SHA256_V010);
 });
@@ -123,12 +123,12 @@ test('ZIP-only report metadata is exact and cannot hide another direct source me
   reject(m => { m.files.find(e => e.kind === 'original-archive-chunk').sizeBytes++; });
 });
 
-test('distribution copy ships exactly eight runtime files, with the standalone HTML entry', async t => {
+test('distribution copy ships exactly twelve reviewed runtime files, with the standalone HTML entry', async t => {
   const path = await runtimeFixture(t);
   assert.deepEqual(await filesBelow(path), [...HORS_DES_OMBRES_RUNTIME_PATHS_V010].sort());
   const result = await verifyHorsDesOmbresV010(path, { built: true });
   assert.equal(result.ok, true);
-  assert.equal(result.runtimeFiles, 8);
+  assert.equal(result.runtimeFiles, 12);
   assert.equal(result.archiveFiles, 0);
   assert.equal(result.archiveBytes, 0);
 });
@@ -205,7 +205,7 @@ test('HTML styles, mount import and runtime imports resolve to admitted shipped 
   assert.match(html, /mount\(document\.getElementById\('oth-root'\)\)/);
 });
 
-test('the real worker caches all eight runtime paths but refuses queries, archives and wrong MIME', async () => {
+test('the real worker caches all twelve reviewed runtime paths but refuses queries, archives and wrong MIME', async () => {
   const origin = 'https://local.invalid';
   const worker = runInNewContext((await textAt('sw.js')) + '\n({ SHELL, cacheableRequestV143, cacheableResponseV143 });', {
     self: { location: { origin }, addEventListener() {} }, URL, Request, Response,
@@ -213,7 +213,7 @@ test('the real worker caches all eight runtime paths but refuses queries, archiv
   for (const path of HORS_DES_OMBRES_RUNTIME_PATHS_V010) {
     assert.ok(worker.SHELL.includes('/' + path), path);
     const request = new Request(origin + '/' + path);
-    const mime = path.endsWith('.html') ? 'text/html' : path.endsWith('.css') ? 'text/css' : 'text/javascript';
+    const mime = path.endsWith('.html') ? 'text/html' : path.endsWith('.css') ? 'text/css' : path.endsWith('.png') ? 'image/png' : 'text/javascript';
     assert.equal(worker.cacheableRequestV143(request), true, path);
     assert.equal(worker.cacheableResponseV143(request, new Response('ok', { headers: { 'content-type': mime } })), true);
     assert.equal(worker.cacheableResponseV143(request, new Response('wrong', { headers: { 'content-type': 'application/octet-stream' } })), false);

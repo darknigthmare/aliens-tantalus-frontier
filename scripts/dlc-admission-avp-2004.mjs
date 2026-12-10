@@ -6,7 +6,7 @@ import { readFile, lstat } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const MANIFEST = 'scripts/dlc/avp-2004/MANIFEST.json';
-const REVIEWED_SHA256 = 'f0e9001f450dab9ede06c3823130b84665dbc3d7218c26a65823fd40b7fe6adf';
+const REVIEWED_SHA256 = '1926e804a8eb0080d90406bed3c48f0f3ece72408e6a153b370c8746638fcb41';
 const SOURCE_ROOT = 'scripts/dlc/avp-2004';
 // Original PR #74 (source candidates only). Closed admission, never a wildcard.
 const RELIEF_SOURCE_ROOT_20261126 = 'assets/openai/sprites/avp2004-reliefs-v001';

@@ -1,6 +1,7 @@
 import { publicCovenantPathAdmissionV011 } from './public-covenant-admissions-v011.mjs';
 import { publicXenoProductionPathAdmissionV206 } from './public-xeno-production-admissions-v206.mjs';
 import { publicFiorinaSpritePathAdmissionV115, FIORINA_SPRITE_DIRECTORY_V115 } from './public-fiorina-sprite-admissions-v115.mjs';
+import { publicFiorinaCoatPathAdmissionV118, FIORINA_COAT_DIRECTORY_V118 } from './public-fiorina-coat-v118.mjs';
 import { publicXenoVisualPathAdmissionV205, PUBLIC_XENO_VISUAL_DIRECTORIES_V205 } from './public-xeno-visual-admissions-v205.mjs';
 import { publicXenoPriorityPathAdmissionV204, PUBLIC_XENO_PRIORITY_DIRECTORY_V204 } from './public-xeno-priority-admissions-v204.mjs';
 import { publicXenoPriorityPathAdmissionV203, PUBLIC_XENO_PRIORITY_DIRECTORY_V203 } from './public-xeno-priority-admissions-v203.mjs';
@@ -25,10 +26,13 @@ import { PUBLIC_COSTUME_ASSET_PATHS_V183, publicCostumePathAdmissionV183 } from 
 import { PUBLIC_COSTUME_ASSET_PATHS_V184, publicCostumePathAdmissionV184 } from './public-costume-admissions-v184.mjs';
 import { PUBLIC_COSTUME_ASSET_PATHS_V185, publicCostumePathAdmissionV185 } from './public-costume-admissions-v185.mjs';
 import { PUBLIC_COSTUME_ASSET_PATHS_V186, publicCostumePathAdmissionV186 } from './public-costume-admissions-v186.mjs';
+import { PUBLIC_COSTUME_ASSET_PATHS_V187, publicCostumePathAdmissionV187 } from './public-costume-admissions-v187.mjs';
 import { publicVoyageArtPathAdmissionV190 } from './public-voyage-art-v190.mjs';
 import { publicVoyageCanopyPathAdmissionV191 } from './public-voyage-canopy-v191.mjs';
 import { publicVoyageNavigationPathAdmissionV192 } from './public-voyage-navigation-v192.mjs';
 import { publicConfrontationArtPathAdmissionV192 } from './public-confrontation-art-v192.mjs';
+import { publicBioforgePortraitPathAdmissionV193 } from './public-bioforge-portraits-v193.mjs';
+import { publicHiveWorldGanglionPathAdmissionPass8 } from './public-hive-world-ganglion-admissions-pass8.mjs';
 import { publicStoryDossierArtPathAdmissionV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189 } from './public-story-dossier-art-v189.mjs';
 import { relative } from 'node:path';
@@ -66,6 +70,10 @@ const costumeDirectoriesV185 = new Set(PUBLIC_COSTUME_ASSET_PATHS_V185.flatMap(p
   return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('/'));
 }));
 const costumeDirectoriesV186 = new Set(PUBLIC_COSTUME_ASSET_PATHS_V186.flatMap(path => {
+  const parts = path.split('/');
+  return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('/'));
+}));
+const costumeDirectoriesV187 = new Set(PUBLIC_COSTUME_ASSET_PATHS_V187.flatMap(path => {
   const parts = path.split('/');
   return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('/'));
 }));
@@ -315,6 +323,8 @@ export function createBuildAssetFilter(projectRoot, {
     if (merAdmission !== null) return merAdmission;
     // DLC runtimes are copied by their own exact build steps, never by this filter.
     if (sourcePath === 'dlc' || sourcePath.startsWith('dlc/')) return false;
+    const fiorinaCoatAdmissionV118 = publicFiorinaCoatPathAdmissionV118(sourcePath, { directory: sourcePath === FIORINA_COAT_DIRECTORY_V118, built: true });
+    if (fiorinaCoatAdmissionV118 !== null) return fiorinaCoatAdmissionV118;
     const fiorinaSpriteAdmission = publicFiorinaSpritePathAdmissionV115(sourcePath, { directory: sourcePath === FIORINA_SPRITE_DIRECTORY_V115, built: true });
     if (fiorinaSpriteAdmission !== null) return fiorinaSpriteAdmission;
     const productionAdmissionV206 = publicXenoProductionPathAdmissionV206(sourcePath, { built: true });
@@ -365,6 +375,10 @@ export function createBuildAssetFilter(projectRoot, {
     if (voyageNavigationAdmissionV192 !== null) return voyageNavigationAdmissionV192;
     const confrontationArtAdmissionV192 = publicConfrontationArtPathAdmissionV192(sourcePath, { directory: sourcePath === 'assets/story/confrontation-v192', built: true });
     if (confrontationArtAdmissionV192 !== null) return confrontationArtAdmissionV192;
+    const bioforgePortraitAdmissionV193 = publicBioforgePortraitPathAdmissionV193(sourcePath, { directory: sourcePath === 'assets/story/bioforge-v193', built: true });
+    if (bioforgePortraitAdmissionV193 !== null) return bioforgePortraitAdmissionV193;
+    const hiveWorldGanglionAdmissionPass8 = publicHiveWorldGanglionPathAdmissionPass8(sourcePath, { directory: sourcePath === 'assets/story/hive-world-pass8', built: true });
+    if (hiveWorldGanglionAdmissionPass8 !== null) return hiveWorldGanglionAdmissionPass8;
     const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(sourcePath, { directory: sourcePath === 'assets/story/voyage-v191' });
     if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
     const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(sourcePath, { directory: sourcePath === 'assets/story/voyage-v190' });
@@ -375,6 +389,8 @@ export function createBuildAssetFilter(projectRoot, {
     if (costumeAdmissionV185 !== null) return costumeAdmissionV185;
     const costumeAdmissionV186 = publicCostumePathAdmissionV186(sourcePath, { directory: costumeDirectoriesV186.has(sourcePath), built: true });
     if (costumeAdmissionV186 !== null) return costumeAdmissionV186;
+    const costumeAdmissionV187 = publicCostumePathAdmissionV187(sourcePath, { directory: costumeDirectoriesV187.has(sourcePath), built: true });
+    if (costumeAdmissionV187 !== null) return costumeAdmissionV187;
     const costumeAdmissionV182 = publicCostumePathAdmissionV182(sourcePath, { directory: costumeDirectoriesV182.has(sourcePath) });
     if (costumeAdmissionV182 !== null) return costumeAdmissionV182;
     const costumeAdmissionV181 = publicCostumePathAdmissionV181(sourcePath, { directory: costumeDirectoriesV181.has(sourcePath) });

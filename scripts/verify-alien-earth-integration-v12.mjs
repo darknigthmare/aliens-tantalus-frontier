@@ -242,7 +242,7 @@ test('archive inventory is independently pinned and every source member is prese
 test('public derivative rejects missing files, changed bytes and added source reports', async t => {
   const output = await temporary(t), result = await buildAlienEarthDlc(root, output);
   const checked = await verifyEarthDlcV12(output, { built: true });
-  assert.equal(checked.files, result.files); assert.equal(result.modules, 23);
+  assert.equal(checked.files, result.files); assert.equal(result.modules, 25);
   assert.equal(result.saveNamespace, 'atf.dlc.alien-earth.s1.profile-1');
   for (const file of EARTH_RUNTIME_FILES_V12) {
     const path = EARTH_RUNTIME_ROOT_V12 + '/' + file;
@@ -263,6 +263,9 @@ test('portable output is deterministic, scoped and embeds its scripts, styles an
   assert.equal(first.html, second.html);
   assert.doesNotMatch(first.html, /<script[^>]+src=|<link[^>]+rel="stylesheet"/);
   assert.match(first.html, /EARTH_RASTER_INLINE_V12/);
+  assert.doesNotMatch(first.html, /from ['\"]\/src\/dlc-voice-v188\.js['\"]/, 'Portable Earth cannot depend on the host web root.');
+  assert.match(first.html, /installExpeditionVoiceV188/, 'Portable Earth keeps the owner-approved voice and credits.');
+  assert.match(first.html, /href="data:image\/png;base64,/, 'Portable Earth keeps its declared icon offline.');
   new Function(first.html.match(/<script>\n([\s\S]*)\n<\/script>/)[1]);
   assert.equal((await earthModuleGraphV12(root)).at(-1).path, 'src/alien-earth-ui.js');
 });

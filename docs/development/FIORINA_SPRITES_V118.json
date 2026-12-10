@@ -1,0 +1,925 @@
+{
+  "schema": "fiorina-coat-v118",
+  "provider": "OpenAI ImageGen",
+  "newOriginals": 5,
+  "generatedCandidates": 17,
+  "supersededCandidates": 12,
+  "toolRefusalsInThisPass": 0,
+  "postGenerationPixelEditing": false,
+  "exactCertified": false,
+  "sourceReferences": [
+    {
+      "kind": "existing project idle",
+      "path": "assets/openai/sprites/alien3-fiorina-v115/ripley-coat-idle.png",
+      "sha256": "f308e1234869175fd8100bf06e5e4d811060afd7a720c21fb600d759ff109d79"
+    },
+    {
+      "kind": "primary production costume",
+      "page": "https://propstore.com/product/alien-1992/ripleys-sigourney-weaver-prison-uniform-2/",
+      "images": [
+        {
+          "url": "https://images.propstore.com/4948b2447b4848d3743f897b598ab5c4-1.jpg",
+          "sha256": "0c73c5b73781a4c54de5d18f16d30a89a93d63c36d9145b734a51e99f4d9e834"
+        },
+        {
+          "url": "https://images.propstore.com/e809837cedfcb79ab4a8c4065ac152d4-1.jpg",
+          "sha256": "9550ab16e5064abfd6e8878d8f4102e4b75cd13c6fcf290bc17e28d35c2505e4"
+        },
+        {
+          "url": "https://images.propstore.com/79eee154825e0a9e045098340d273050-1.jpg",
+          "sha256": "10c91df2ca3077f9d6d504be2d0f5d550abdc3671a93069ba9a8d7aab9274e3c"
+        }
+      ]
+    }
+  ],
+  "baseManifest": {
+    "path": "assets/openai/sprites/alien3-fiorina-v115/manifest.json",
+    "sha256": "3f6f6f08152bd06fa1f6e84c139b18115cebb9b400e8011997c247c78e06320e",
+    "immutable": true,
+    "originalPngs": 77,
+    "originalEntries": 91,
+    "originalLoops": 14
+  },
+  "supplement": {
+    "uniquePngs": 82,
+    "entries": 99,
+    "loops": 16,
+    "historicalIdleAlias": "ripley-coat-idle-v117",
+    "activeIdleAlias": "ripley-coat-idle-v118",
+    "animation": "Two distinct opposed poses per walk/run, not full gait-cycle certification."
+  },
+  "images": [
+    {
+      "id": "ripley-coat-idle-v118",
+      "entry": {
+        "src": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-idle.png",
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 1536
+        },
+        "pivot": {
+          "x": 512.0,
+          "y": 1528
+        },
+        "world": {
+          "w": 70.27726,
+          "h": 105.41589
+        },
+        "facing": "right",
+        "state": "idle",
+        "sha256": "27dcdf8167db97796bc57dd32504f44b921d5dbb44985d479b9c15792052bfed",
+        "bytes": 1750959,
+        "fidelity": "reference-based-adaptation",
+        "exact": false,
+        "limitations": [
+          "Generated likeness, small insignia lettering and two-pose gait are not certified film1:1.",
+          "OPEN: decorative swirls/foliage remain on scalp, portions of skin and garment/trouser fabric. Propstore wardrobe has plain textiles. Two ImageGen correction rounds did not remove this mismatch."
+        ]
+      },
+      "image": {
+        "path": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-idle.png",
+        "sha256": "27dcdf8167db97796bc57dd32504f44b921d5dbb44985d479b9c15792052bfed",
+        "bytes": 1750959,
+        "width": 1024,
+        "height": 1536,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          261,
+          69,
+          720,
+          1529
+        ]
+      }
+    },
+    {
+      "id": "ripley-coat-walk-a",
+      "entry": {
+        "src": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-a.png",
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 1536
+        },
+        "pivot": {
+          "x": 512.0,
+          "y": 1515
+        },
+        "world": {
+          "w": 70.085246,
+          "h": 105.127869
+        },
+        "facing": "right",
+        "state": "walk-frame",
+        "sha256": "f3cafc7a9ae494b8fe1fcd6110e8ba442b1dea1ac8cd1f94b14c044738d392e6",
+        "bytes": 1946668,
+        "fidelity": "reference-based-adaptation",
+        "exact": false,
+        "limitations": [
+          "Generated likeness, small insignia lettering and two-pose gait are not certified film1:1.",
+          "OPEN: decorative swirls/foliage remain on scalp, portions of skin and garment/trouser fabric. Propstore wardrobe has plain textiles. Two ImageGen correction rounds did not remove this mismatch."
+        ]
+      },
+      "image": {
+        "path": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-a.png",
+        "sha256": "f3cafc7a9ae494b8fe1fcd6110e8ba442b1dea1ac8cd1f94b14c044738d392e6",
+        "bytes": 1946668,
+        "width": 1024,
+        "height": 1536,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          72,
+          52,
+          890,
+          1516
+        ]
+      }
+    },
+    {
+      "id": "ripley-coat-walk-b",
+      "entry": {
+        "src": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-b.png",
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 1536
+        },
+        "pivot": {
+          "x": 512.0,
+          "y": 1491
+        },
+        "world": {
+          "w": 71.105197,
+          "h": 106.657796
+        },
+        "facing": "right",
+        "state": "walk-frame",
+        "sha256": "2aa86d12e648d658831887ab38ebc9ea533931aff5e35c51c43aeddaa0e272b1",
+        "bytes": 1923557,
+        "fidelity": "reference-based-adaptation",
+        "exact": false,
+        "limitations": [
+          "Generated likeness, small insignia lettering and two-pose gait are not certified film1:1.",
+          "OPEN: decorative swirls/foliage remain on scalp, portions of skin and garment/trouser fabric. Propstore wardrobe has plain textiles. Two ImageGen correction rounds did not remove this mismatch."
+        ]
+      },
+      "image": {
+        "path": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-b.png",
+        "sha256": "2aa86d12e648d658831887ab38ebc9ea533931aff5e35c51c43aeddaa0e272b1",
+        "bytes": 1923557,
+        "width": 1024,
+        "height": 1536,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          46,
+          49,
+          967,
+          1492
+        ]
+      }
+    },
+    {
+      "id": "ripley-coat-run-a",
+      "entry": {
+        "src": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-a.png",
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 1536
+        },
+        "pivot": {
+          "x": 512.0,
+          "y": 1508
+        },
+        "world": {
+          "w": 70.037406,
+          "h": 105.056109
+        },
+        "facing": "right",
+        "state": "run-frame",
+        "sha256": "b3c8e46662cd0ce92ff18799ffb9be19363c169de0649190749b3bad39e7c049",
+        "bytes": 1926506,
+        "fidelity": "reference-based-adaptation",
+        "exact": false,
+        "limitations": [
+          "Generated likeness, small insignia lettering and two-pose gait are not certified film1:1.",
+          "OPEN: decorative swirls/foliage remain on scalp, portions of skin and garment/trouser fabric. Propstore wardrobe has plain textiles. Two ImageGen correction rounds did not remove this mismatch."
+        ]
+      },
+      "image": {
+        "path": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-a.png",
+        "sha256": "b3c8e46662cd0ce92ff18799ffb9be19363c169de0649190749b3bad39e7c049",
+        "bytes": 1926506,
+        "width": 1024,
+        "height": 1536,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          31,
+          44,
+          964,
+          1509
+        ]
+      }
+    },
+    {
+      "id": "ripley-coat-run-b",
+      "entry": {
+        "src": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-b.png",
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 1536
+        },
+        "pivot": {
+          "x": 512.0,
+          "y": 1502
+        },
+        "world": {
+          "w": 70.325429,
+          "h": 105.488143
+        },
+        "facing": "right",
+        "state": "run-frame",
+        "sha256": "ee1b81542ad23631884b6860df2ed9ab73f2c1bb7d9a01beb91dc4ce4fa038e5",
+        "bytes": 1929124,
+        "fidelity": "reference-based-adaptation",
+        "exact": false,
+        "limitations": [
+          "Generated likeness, small insignia lettering and two-pose gait are not certified film1:1.",
+          "OPEN: decorative swirls/foliage remain on scalp, portions of skin and garment/trouser fabric. Propstore wardrobe has plain textiles. Two ImageGen correction rounds did not remove this mismatch."
+        ]
+      },
+      "image": {
+        "path": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-b.png",
+        "sha256": "ee1b81542ad23631884b6860df2ed9ab73f2c1bb7d9a01beb91dc4ce4fa038e5",
+        "bytes": 1929124,
+        "width": 1024,
+        "height": 1536,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          29,
+          44,
+          911,
+          1503
+        ]
+      }
+    }
+  ],
+  "generation": [
+    {
+      "id": "idle-first",
+      "status": "superseded-quality-variant",
+      "prompt": "Use case: game sprite reference edit. Edit image 1, the exact existing Ripley coat game sprite, into ONE complete high-resolution 2D game character asset for the Alien 3 / Fiorina DLC. Images 2 and 3 are photographs of the production costume, for garment construction and plain fabric texture only; never reproduce the mannequin, black photographic background or watermark. Preserve the same shaved-headed adult Ellen Ripley identity, lean proportions, subdued face, and complete muted olive short bomber over the brown quilted hooded layer with hood DOWN, long taupe shirt hem, plain worn taupe-brown prison trousers and dark worn lace-up work boots. Preserve the large round prison insignia on the anatomical LEFT breast and the small red WY161 patch on the anatomical RIGHT upper sleeve, not swapped by a mirror. Follow the production photographs: plain natural cotton/knit fabric, restrained creases and weathering. Remove the accidental ornamental, lace-like or fingerprint-like patterns from the skin and trousers of image 1. Skin and shaved scalp have natural subtle texture, no tattoos or repeated motifs. Do not invent extra jewelry, armor, tools or weapons. Face and whole body look RIGHT in a coherent near-orthographic side/three-quarter game view matching image 1, no camera perspective change between poses. Both arms, both hands, exactly two legs and both complete boots must be anatomically readable without merged limbs. Keep all head, hands, knees and soles inside generous transparent margins. True alpha RGBA transparent background, isolated single person, no floor, ground shadow, smoke, scenery, lettering, panel layout or sprite sheet. Realistic cinematic illustration compatible with the supplied game sprite. This is a new presentation pose only, not a medical, violent or action-impact scene. Desired portrait canvas around1024x1536. POSE: Relaxed upright standing pose facing RIGHT, feet about one boot-width apart on a common contact line, arms naturally lowered, hands relaxed, no forward stride. Preserve the short bomber shape, hood and all garments as established by the production photograph.",
+      "sha256": "2f230ecf95a834fd8891aee9524d73329e356a224e91e08bb6d89c18c88189c1",
+      "bytes": 1728338,
+      "promptSha256": "89f705b8058e06f848386aed9170eaab68b575d52458bcddb7d9fc8eb343bb5c",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alpha128BBox": [
+        265,
+        69,
+        717,
+        1529
+      ],
+      "rawGeneratedPath": "/workspace/generated_images/exec-9be2953f-8527-435d-a3ad-dba05ea8e7c9.png",
+      "referencesExactPaths": [
+        "/workspace/work/pass8-retro/references/ripley-coat-idle.png",
+        "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+        "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg"
+      ]
+    },
+    {
+      "id": "idle",
+      "status": "retained",
+      "prompt": "Edit this exact image. Make a clean production game sprite cutout. Remove the entire brown/grey luminous cloud, halo, vignette and floor shadow outside the person: all pixels outside her real silhouette must be fully transparent alpha0, while the actual person, clothing and boots must be solid opaque alpha255 with only a narrow natural antialias edge. Do not leave a translucent photographic background or poster glow. Keep the complete figure, pose, face, costume pieces, insignia sides, dimensions, boot contact and all anatomy unchanged. Plain natural shaved skin and cotton trousers, not decorative whorls or lace patterns. Exactly one isolated adult character on true transparent RGBA, no labels, background or extra objects.",
+      "sha256": "27dcdf8167db97796bc57dd32504f44b921d5dbb44985d479b9c15792052bfed",
+      "bytes": 1750959,
+      "promptSha256": "fe91cdfd2bd15a1b3e60d29822aac1c05dd42bb41444120010e5df4881b57fbf",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alpha128BBox": [
+        261,
+        69,
+        720,
+        1529
+      ],
+      "rawGeneratedPath": "/workspace/generated_images/exec-d715fe31-6bb6-498e-892f-fc13fbd6e320.png",
+      "referencesExactPaths": [
+        "/workspace/generated_images/exec-9be2953f-8527-435d-a3ad-dba05ea8e7c9.png"
+      ]
+    },
+    {
+      "id": "walk-a",
+      "status": "retained",
+      "prompt": "Use case: game sprite reference edit. Edit image 1, the exact Ripley coat reference sprite, into ONE complete high-resolution 2D game character asset for the Alien 3 / Fiorina DLC. Images 2 and 3 are photographs of the production costume, for garment construction and plain fabric texture only; never reproduce the mannequin, black photographic background or watermark. Preserve the same shaved-headed adult Ellen Ripley identity, lean proportions, subdued face, and complete muted olive short bomber over the brown quilted hooded layer with hood DOWN, long taupe shirt hem, plain worn taupe-brown prison trousers and dark worn lace-up work boots. Preserve the large round prison insignia on the anatomical LEFT breast and the small red WY161 patch on the anatomical RIGHT upper sleeve, not swapped by a mirror. Follow the production photographs: plain natural cotton/knit fabric, restrained creases and weathering. Remove the accidental ornamental, lace-like or fingerprint-like patterns from the skin and trousers of image 1. Skin and shaved scalp have natural subtle texture, no tattoos or repeated motifs. Do not invent extra jewelry, armor, tools or weapons. Face and whole body look RIGHT in a coherent near-orthographic side/three-quarter game view matching image 1, no camera perspective change between poses. Both arms, both hands, exactly two legs and both complete boots must be anatomically readable without merged limbs. Keep all head, hands, knees and soles inside generous transparent margins. True alpha RGBA transparent background, isolated single person, no floor, ground shadow, smoke, scenery, lettering, panel layout or sprite sheet. Realistic cinematic illustration compatible with the supplied game sprite. This is a new presentation pose only, not a medical, violent or action-impact scene. Desired portrait canvas around1024x1536. POSE: Walking contact phase A, facing RIGHT. Anatomical RIGHT leg steps clearly FORWARD toward the right with its heel low at the contact line; LEFT leg extends clearly BACK toward the left with its toe near the contact line. RIGHT arm swings BACK and LEFT arm swings FORWARD, opposite the legs. Moderate walking stride, upright torso, no running lean. Do not duplicate the standing pose.",
+      "sha256": "f3cafc7a9ae494b8fe1fcd6110e8ba442b1dea1ac8cd1f94b14c044738d392e6",
+      "bytes": 1946668,
+      "promptSha256": "398646beed8f4b1e09cdaa55dc7579d423cdddc4108617f816a21794208ae5e6",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alpha128BBox": [
+        72,
+        52,
+        890,
+        1516
+      ],
+      "rawGeneratedPath": "/workspace/generated_images/exec-f5edcc78-7d39-44c6-82b4-d9be07c96fd0.png",
+      "referencesExactPaths": [
+        "/workspace/generated_images/exec-d715fe31-6bb6-498e-892f-fc13fbd6e320.png",
+        "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+        "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg"
+      ]
+    },
+    {
+      "id": "walk-b-first",
+      "status": "rejected-insufficient-phase-opposition",
+      "prompt": "Use case: game sprite reference edit. Edit image 1, the exact Ripley coat reference sprite, into ONE complete high-resolution 2D game character asset for the Alien 3 / Fiorina DLC. Images 2 and 3 are photographs of the production costume, for garment construction and plain fabric texture only; never reproduce the mannequin, black photographic background or watermark. Preserve the same shaved-headed adult Ellen Ripley identity, lean proportions, subdued face, and complete muted olive short bomber over the brown quilted hooded layer with hood DOWN, long taupe shirt hem, plain worn taupe-brown prison trousers and dark worn lace-up work boots. Preserve the large round prison insignia on the anatomical LEFT breast and the small red WY161 patch on the anatomical RIGHT upper sleeve, not swapped by a mirror. Follow the production photographs: plain natural cotton/knit fabric, restrained creases and weathering. Remove the accidental ornamental, lace-like or fingerprint-like patterns from the skin and trousers of image 1. Skin and shaved scalp have natural subtle texture, no tattoos or repeated motifs. Do not invent extra jewelry, armor, tools or weapons. Face and whole body look RIGHT in a coherent near-orthographic side/three-quarter game view matching image 1, no camera perspective change between poses. Both arms, both hands, exactly two legs and both complete boots must be anatomically readable without merged limbs. Keep all head, hands, knees and soles inside generous transparent margins. True alpha RGBA transparent background, isolated single person, no floor, ground shadow, smoke, scenery, lettering, panel layout or sprite sheet. Realistic cinematic illustration compatible with the supplied game sprite. This is a new presentation pose only, not a medical, violent or action-impact scene. Desired portrait canvas around1024x1536. POSE: Walking opposite contact phase B, still facing RIGHT, not a mirrored whole character. Anatomical LEFT leg steps clearly FORWARD toward the right with its heel low at the contact line; RIGHT leg extends BACK toward the left with its toe near the contact line. LEFT arm swings BACK and RIGHT arm swings FORWARD, opposite the legs. Moderate walking stride, upright torso, same anatomy/costume and side as every other frame.",
+      "sha256": "8df28e04a3894df63bc11ba8875be91d0b5263a09ba709350df10e0a2cef7d8e",
+      "bytes": 1913836,
+      "promptSha256": "640a2b0bbd7edee03717ae2305d6202ef00b44d7f565d3eef940fe95051458c1",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alpha128BBox": [
+        74,
+        40,
+        888,
+        1512
+      ],
+      "rawGeneratedPath": "/workspace/generated_images/exec-cdbba127-0f03-4891-aaf7-bef84b05ac03.png",
+      "referencesExactPaths": [
+        "/workspace/generated_images/exec-d715fe31-6bb6-498e-892f-fc13fbd6e320.png",
+        "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+        "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg"
+      ]
+    },
+    {
+      "id": "walk-b",
+      "status": "retained",
+      "prompt": "Create the opposite walking phase by editing this exact existing game sprite. This is NOT a horizontal mirror and NOT a duplicate of this stride. Keep the shaved-headed adult Ripley facing RIGHT, same face/body, green bomber, brown hood down, taupe shirt/trousers and boots, same camera. CRITICAL LIMB CHANGE: the NEAR arm, the one whose upper sleeve has the RED WY161 PATCH, must swing FORWARD toward the RIGHT; its hand is ahead of the abdomen. The FAR arm must swing BACK toward the LEFT, its hand behind the hip. The NEAR leg, the leg with the large visible cargo-pocket side, must trail BACK toward the LEFT with its toe near the contact line. The FAR leg must stride FORWARD toward the RIGHT with the leading heel near the contact line. Thus near arm and near leg are opposed. The round prison badge remains on the same anatomical left breast; no switching insignia. Preserve all costume reference detail and plain fabric, exactly two legs/two arms, hands readable, complete boots/head inside generous margins. One entire character only, near-orthographic game sprite. True RGBA transparent background outside the silhouette, no shadows, floor, words, halo, glow or scenery. Match the body size of the reference; this is WALKING, upright torso, not running.",
+      "sha256": "2aa86d12e648d658831887ab38ebc9ea533931aff5e35c51c43aeddaa0e272b1",
+      "bytes": 1923557,
+      "promptSha256": "33399dffd3200b859bac44225262336389264abe95b2d0c0aa7bb7dcbed3977e",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alpha128BBox": [
+        46,
+        49,
+        967,
+        1492
+      ],
+      "rawGeneratedPath": "/workspace/generated_images/exec-02bb6c8a-bb59-4c2f-928b-f3854471cf35.png",
+      "referencesExactPaths": [
+        "/workspace/generated_images/exec-f5edcc78-7d39-44c6-82b4-d9be07c96fd0.png",
+        "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg"
+      ]
+    },
+    {
+      "id": "run-a",
+      "status": "retained",
+      "prompt": "Use case: game sprite reference edit. Edit image 1, the exact Ripley coat reference sprite, into ONE complete high-resolution 2D game character asset for the Alien 3 / Fiorina DLC. Images 2 and 3 are photographs of the production costume, for garment construction and plain fabric texture only; never reproduce the mannequin, black photographic background or watermark. Preserve the same shaved-headed adult Ellen Ripley identity, lean proportions, subdued face, and complete muted olive short bomber over the brown quilted hooded layer with hood DOWN, long taupe shirt hem, plain worn taupe-brown prison trousers and dark worn lace-up work boots. Preserve the large round prison insignia on the anatomical LEFT breast and the small red WY161 patch on the anatomical RIGHT upper sleeve, not swapped by a mirror. Follow the production photographs: plain natural cotton/knit fabric, restrained creases and weathering. Remove the accidental ornamental, lace-like or fingerprint-like patterns from the skin and trousers of image 1. Skin and shaved scalp have natural subtle texture, no tattoos or repeated motifs. Do not invent extra jewelry, armor, tools or weapons. Face and whole body look RIGHT in a coherent near-orthographic side/three-quarter game view matching image 1, no camera perspective change between poses. Both arms, both hands, exactly two legs and both complete boots must be anatomically readable without merged limbs. Keep all head, hands, knees and soles inside generous transparent margins. True alpha RGBA transparent background, isolated single person, no floor, ground shadow, smoke, scenery, lettering, panel layout or sprite sheet. Realistic cinematic illustration compatible with the supplied game sprite. This is a new presentation pose only, not a medical, violent or action-impact scene. Desired portrait canvas around1024x1536. POSE: Running contact phase A, still facing RIGHT. Anatomical RIGHT foot is the leading low supporting foot toward the right, right knee bent under the forward body; LEFT leg trails and folds upward behind toward the left. LEFT elbow/hand drive FORWARD and RIGHT elbow/hand swing BACK. Subtle forward lean from the ankles, clearly longer and more energetic than the walking pose, no jump or impossible limb crossing. Same costume sides and complete silhouette.",
+      "sha256": "b3c8e46662cd0ce92ff18799ffb9be19363c169de0649190749b3bad39e7c049",
+      "bytes": 1926506,
+      "promptSha256": "ba418993764fbe5f64a3c91c7cacf49cb1240449d846729a794a33bcaaf1c66c",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alpha128BBox": [
+        31,
+        44,
+        964,
+        1509
+      ],
+      "rawGeneratedPath": "/workspace/generated_images/exec-1f79947a-dffb-4d88-8d88-876dac193458.png",
+      "referencesExactPaths": [
+        "/workspace/generated_images/exec-d715fe31-6bb6-498e-892f-fc13fbd6e320.png",
+        "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+        "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg"
+      ]
+    },
+    {
+      "id": "run-b",
+      "status": "retained",
+      "prompt": "Edit this exact running sprite into its OPPOSITE running contact phase B for the same Alien 3 / Fiorina 2D game. It must remain the same shaved-headed adult Ripley, same olive short bomber and brown hooded layer, taupe shirt/pants and boots, same face, size, view and forward lean, always facing RIGHT. Do NOT mirror the entire picture. Critical limb change: the NEAR arm carrying the RED WY161 upper-sleeve patch must drive FORWARD to the RIGHT, elbow bent, hand near chest height ahead of the torso. The FAR arm must swing BACK toward the LEFT. The NEAR leg with the large visible cargo-pocket side must trail BACK toward the LEFT with the lower leg folded upward behind her. The FAR leg must be the leading/supporting leg low toward the RIGHT, its knee under the forward body and its boot near the shared ground-contact line. These must be the opposite arm/leg positions from image1. Preserve all costume side assignments: round insignia on anatomical left breast and red patch on anatomical right sleeve. Exactly two coherent legs and two arms, readable hands with five fingers each, all head/elbows/boots fully inside generous clear margins. Restrained real cotton/fabric and natural skin, no decorative lace patterns. Exactly one complete person as an isolated high-resolution game sprite, true transparent RGBA outside the silhouette, no floor/shadow/background/halo/effects/labels or sprite sheet. Production costume photo is reference only, not a second figure.",
+      "sha256": "ee1b81542ad23631884b6860df2ed9ab73f2c1bb7d9a01beb91dc4ce4fa038e5",
+      "bytes": 1929124,
+      "promptSha256": "7f99bbe86f160a59779113ba60c9b82fa963f44d4ffae5e05337185c176ed1fd",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alpha128BBox": [
+        29,
+        44,
+        911,
+        1503
+      ],
+      "rawGeneratedPath": "/workspace/generated_images/exec-ec8bc6d7-5fbe-444a-9855-c8d684c2bb17.png",
+      "referencesExactPaths": [
+        "/workspace/generated_images/exec-1f79947a-dffb-4d88-8d88-876dac193458.png",
+        "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg"
+      ]
+    }
+  ],
+  "renderContext": {
+    "nativePhase": "infirmary",
+    "nativeZone": "f161-coast",
+    "encounter": null,
+    "actor": "Actual living grounded player Ripley only",
+    "adaptation": "Rendering context alone selects coat; native phase, actor, timers, objects and resources remain untouched.",
+    "exclusions": [
+      "Other phases/zones/identities/actor clones",
+      "encounters",
+      "injury/shock/downed/air/climb/crouch/interaction/active operations"
+    ]
+  },
+  "browserValidation": {
+    "checks": 8,
+    "ok": true,
+    "reportSha256": "8afcc99f1454a64dbe8f590f4b81a54c533090db2a6644772543e718fa991f2f",
+    "phaseStored": "infirmary",
+    "walkId": "ripley-coat-walk",
+    "runId": "ripley-coat-run",
+    "runtimePngHashes": {
+      "ripley-coat-idle-v118": "27dcdf8167db97796bc57dd32504f44b921d5dbb44985d479b9c15792052bfed",
+      "ripley-coat-walk-a": "f3cafc7a9ae494b8fe1fcd6110e8ba442b1dea1ac8cd1f94b14c044738d392e6",
+      "ripley-coat-walk-b": "2aa86d12e648d658831887ab38ebc9ea533931aff5e35c51c43aeddaa0e272b1",
+      "ripley-coat-run-a": "b3c8e46662cd0ce92ff18799ffb9be19363c169de0649190749b3bad39e7c049",
+      "ripley-coat-run-b": "ee1b81542ad23631884b6860df2ed9ab73f2c1bb7d9a01beb91dc4ce4fa038e5"
+    },
+    "qualityScope": "Runtime integration only; known texture mismatch remains OPEN after10 rejected corrective candidates."
+  },
+  "limits": [
+    "OPEN known mismatch: decorative swirls/foliage remain on scalp, portions of skin and fabrics/trousers; primary wardrobe textiles are plain. Ten reviewed corrective candidates from two ImageGen rounds were rejected; no texture correction is claimed.",
+    "Tiny insignia lettering, material texture and exact film silhouette remain unverified.",
+    "Two opposed poses are not a complete authored gait cycle.",
+    "Unsupported coat actions preserve existing native costume/fallback; not all Fiorina missing states are closed.",
+    "No known policy refusal was bypassed; previously blocked unrelated generations remain blocked.",
+    "Chromium source QA is distinct from full-campaign, distribution and cold-offline proof."
+  ],
+  "qualityCorrectionCandidates": 10,
+  "qualityCorrectionAccepted": 0,
+  "productionReplacementsAfterIndependentReview": 0,
+  "visualReview": {
+    "status": "OPEN_KNOWN_TEXTURE_MISMATCH",
+    "finding": "OPEN: decorative swirls/foliage remain on scalp, portions of skin and garment/trouser fabric. Propstore wardrobe has plain textiles. Two ImageGen correction rounds did not remove this mismatch.",
+    "independentReviewReceiptSha256": "29876bb37361b3e2d59204b30489635ecdaf2fb233a20f2c56bea50b22cba3ed",
+    "correctionReceiptSha256": "b8c6c18e17f97b899a869dc3104a0fd5d5d79c298b94c004deff978c68d3fc6c",
+    "correctionRounds": 2,
+    "correctionCandidates": 10,
+    "accepted": 0,
+    "productionReplacements": 0,
+    "allFiveRuntimeHashesUnchanged": true,
+    "retainedRuntimeScope": "Existing V118 originals remain a partial adaptation, not texture-corrected or film1:1.",
+    "correctiveAttempts": [
+      {
+        "id": "idle",
+        "prompt": "Precision texture-only edit of image1, the exact production 2D game sprite supplied. Images2–4 are primary wardrobe photographs for plain fabric construction ONLY; do not reproduce the mannequin, watermark or background. Remove the visible artificial decorative swirls, leaf/lace/filigree/fingerprint-like motifs from the entire shaved scalp, face, neck, hands, olive jacket, shirt and taupe trousers. Make scalp and skin natural smooth adult human skin with restrained normal pores and very short plain shaved stubble, no patterns, tattoos, scars or ornamental lines. Make the olive bomber and brown/taupe garments plain worn cotton/knit with ordinary seams, genuine crease folds and subtle dirt wear. The trouser knee reinforcement panels stay plain unpatterned fabric. Keep the same adult Ellen Ripley identity and facial structure, outfit, face direction, silhouette, body proportions, camera, costume layering, hands, limb bends, boots, exact boot-ground positions, and arm/leg pose. Do not straighten, redesign, mirror or reinterpret the pose. Preserve the red WY161 patch on the same anatomical right upper sleeve and round insignia on the same anatomical left breast, without inventing extra markings. No new props or weapons. Exactly one complete person and no extra limbs. Preserve the image1 1024x1536 portrait canvas, same figure bounds and boot anchor positions. Full head, hands, elbows and both boots must remain inside the canvas. Transparent background, alpha0 outside the actual person; solid figure with narrow antialias edges only. Remove any cloud, vignette, halo, glow or ground shadow outside the person. No photographic background, floor, writing or panels. This is a material clean-up of the supplied sprite, with the original pose entirely locked. Pose lock: upright relaxed standing facing RIGHT, both hands lowered and both feet at their exact original contact positions. Do not add a stride.",
+        "promptSha256": "7133a78c24013f6159f74f5461e6acd45895c505009ca3388326d3e0f75a3fd4",
+        "sourceSha256": "27dcdf8167db97796bc57dd32504f44b921d5dbb44985d479b9c15792052bfed",
+        "status": "rejected-quality-patterns-persist",
+        "sha256": "8d56b87aa45e5e8774a72f12448a9501d39d6be21c7edaa22ced741ffb8db224",
+        "bytes": 1775237,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          263,
+          70,
+          726,
+          1529
+        ],
+        "rawBytesUnchanged": true,
+        "actuallyVisuallyInspected": true,
+        "visualFinding": "Swirl/foliage/lace-like texture clearly persists on scalp and garments/trousers; failed purpose of this correction. Pose remains coherent. No repository integration.",
+        "round": 1,
+        "sourceRepoPath": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-idle.png",
+        "referenceCount": 4,
+        "rawGeneratedPath": "/workspace/generated_images/exec-2c795fee-ae18-49cb-9ca5-fd2364b49054.png",
+        "workOnlyCopy": "/workspace/work/pass8-retro/coat-correction/round1/ripley-coat-idle.png",
+        "referencesExactPaths": [
+          "/workspace/work/pass8-retro/coat-correction/before/ripley-coat-idle.png",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-03.jpg"
+        ],
+        "sourceRepoPathExact": "/workspace/tantalus-bibles-pass8-20261210/assets/openai/sprites/alien3-fiorina-v118/ripley-coat-idle.png"
+      },
+      {
+        "id": "walk-a",
+        "prompt": "Precision texture-only edit of image1, the exact production 2D game sprite supplied. Images2–4 are primary wardrobe photographs for plain fabric construction ONLY; do not reproduce the mannequin, watermark or background. Remove the visible artificial decorative swirls, leaf/lace/filigree/fingerprint-like motifs from the entire shaved scalp, face, neck, hands, olive jacket, shirt and taupe trousers. Make scalp and skin natural smooth adult human skin with restrained normal pores and very short plain shaved stubble, no patterns, tattoos, scars or ornamental lines. Make the olive bomber and brown/taupe garments plain worn cotton/knit with ordinary seams, genuine crease folds and subtle dirt wear. The trouser knee reinforcement panels stay plain unpatterned fabric. Keep the same adult Ellen Ripley identity and facial structure, outfit, face direction, silhouette, body proportions, camera, costume layering, hands, limb bends, boots, exact boot-ground positions, and arm/leg pose. Do not straighten, redesign, mirror or reinterpret the pose. Preserve the red WY161 patch on the same anatomical right upper sleeve and round insignia on the same anatomical left breast, without inventing extra markings. No new props or weapons. Exactly one complete person and no extra limbs. Preserve the image1 1024x1536 portrait canvas, same figure bounds and boot anchor positions. Full head, hands, elbows and both boots must remain inside the canvas. Transparent background, alpha0 outside the actual person; solid figure with narrow antialias edges only. Remove any cloud, vignette, halo, glow or ground shadow outside the person. No photographic background, floor, writing or panels. This is a material clean-up of the supplied sprite, with the original pose entirely locked. Pose lock WALK A facing RIGHT: near arm with red sleeve patch swings BACK to LEFT; far arm swings FORWARD to RIGHT; near leg strides FORWARD to RIGHT and far leg trails BACK to LEFT. Exactly retain these original stride/contact positions.",
+        "promptSha256": "a71f1557504d998b392bf0ec0d21608942343aee79844c70bebba4f8ad090e0c",
+        "sourceSha256": "f3cafc7a9ae494b8fe1fcd6110e8ba442b1dea1ac8cd1f94b14c044738d392e6",
+        "status": "rejected-quality-patterns-persist",
+        "sha256": "4cbe3f5d80474efb8da86f8e6a26b21a38b7755d581f422a5f0187c9fc5d4b51",
+        "bytes": 1971302,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          70,
+          50,
+          891,
+          1516
+        ],
+        "rawBytesUnchanged": true,
+        "actuallyVisuallyInspected": true,
+        "visualFinding": "Swirl/foliage/lace-like texture clearly persists on scalp and garments/trousers; failed purpose of this correction. Pose remains coherent. No repository integration.",
+        "round": 1,
+        "sourceRepoPath": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-a.png",
+        "referenceCount": 4,
+        "rawGeneratedPath": "/workspace/generated_images/exec-a00107f2-5a96-42c8-ad88-ceeb048512be.png",
+        "workOnlyCopy": "/workspace/work/pass8-retro/coat-correction/round1/ripley-coat-walk-a.png",
+        "referencesExactPaths": [
+          "/workspace/work/pass8-retro/coat-correction/before/ripley-coat-walk-a.png",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-03.jpg"
+        ],
+        "sourceRepoPathExact": "/workspace/tantalus-bibles-pass8-20261210/assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-a.png"
+      },
+      {
+        "id": "walk-b",
+        "prompt": "Precision texture-only edit of image1, the exact production 2D game sprite supplied. Images2–4 are primary wardrobe photographs for plain fabric construction ONLY; do not reproduce the mannequin, watermark or background. Remove the visible artificial decorative swirls, leaf/lace/filigree/fingerprint-like motifs from the entire shaved scalp, face, neck, hands, olive jacket, shirt and taupe trousers. Make scalp and skin natural smooth adult human skin with restrained normal pores and very short plain shaved stubble, no patterns, tattoos, scars or ornamental lines. Make the olive bomber and brown/taupe garments plain worn cotton/knit with ordinary seams, genuine crease folds and subtle dirt wear. The trouser knee reinforcement panels stay plain unpatterned fabric. Keep the same adult Ellen Ripley identity and facial structure, outfit, face direction, silhouette, body proportions, camera, costume layering, hands, limb bends, boots, exact boot-ground positions, and arm/leg pose. Do not straighten, redesign, mirror or reinterpret the pose. Preserve the red WY161 patch on the same anatomical right upper sleeve and round insignia on the same anatomical left breast, without inventing extra markings. No new props or weapons. Exactly one complete person and no extra limbs. Preserve the image1 1024x1536 portrait canvas, same figure bounds and boot anchor positions. Full head, hands, elbows and both boots must remain inside the canvas. Transparent background, alpha0 outside the actual person; solid figure with narrow antialias edges only. Remove any cloud, vignette, halo, glow or ground shadow outside the person. No photographic background, floor, writing or panels. This is a material clean-up of the supplied sprite, with the original pose entirely locked. Pose lock WALK B facing RIGHT: near arm with red sleeve patch swings FORWARD to RIGHT; far arm swings BACK to LEFT; near leg trails BACK to LEFT and far leg strides FORWARD to RIGHT. Exactly retain these original stride/contact positions.",
+        "promptSha256": "c61ff456558afbfcc3bbb680c9eb4afd64d58861fb54c98040b5443a54b0c9a3",
+        "sourceSha256": "2aa86d12e648d658831887ab38ebc9ea533931aff5e35c51c43aeddaa0e272b1",
+        "status": "rejected-quality-patterns-persist",
+        "sha256": "98d683acceebf820d526b8792465a99c1cacc59ab47f5a62ae7116cc6af4ab30",
+        "bytes": 1918620,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          45,
+          51,
+          972,
+          1493
+        ],
+        "rawBytesUnchanged": true,
+        "actuallyVisuallyInspected": true,
+        "visualFinding": "Swirl/foliage/lace-like texture clearly persists on scalp and garments/trousers; failed purpose of this correction. Pose remains coherent. No repository integration.",
+        "round": 1,
+        "sourceRepoPath": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-b.png",
+        "referenceCount": 4,
+        "rawGeneratedPath": "/workspace/generated_images/exec-2c221613-ecb0-4af2-b940-f7dfc5e4b6dd.png",
+        "workOnlyCopy": "/workspace/work/pass8-retro/coat-correction/round1/ripley-coat-walk-b.png",
+        "referencesExactPaths": [
+          "/workspace/work/pass8-retro/coat-correction/before/ripley-coat-walk-b.png",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-03.jpg"
+        ],
+        "sourceRepoPathExact": "/workspace/tantalus-bibles-pass8-20261210/assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-b.png"
+      },
+      {
+        "id": "run-a",
+        "prompt": "Precision texture-only edit of image1, the exact production 2D game sprite supplied. Images2–4 are primary wardrobe photographs for plain fabric construction ONLY; do not reproduce the mannequin, watermark or background. Remove the visible artificial decorative swirls, leaf/lace/filigree/fingerprint-like motifs from the entire shaved scalp, face, neck, hands, olive jacket, shirt and taupe trousers. Make scalp and skin natural smooth adult human skin with restrained normal pores and very short plain shaved stubble, no patterns, tattoos, scars or ornamental lines. Make the olive bomber and brown/taupe garments plain worn cotton/knit with ordinary seams, genuine crease folds and subtle dirt wear. The trouser knee reinforcement panels stay plain unpatterned fabric. Keep the same adult Ellen Ripley identity and facial structure, outfit, face direction, silhouette, body proportions, camera, costume layering, hands, limb bends, boots, exact boot-ground positions, and arm/leg pose. Do not straighten, redesign, mirror or reinterpret the pose. Preserve the red WY161 patch on the same anatomical right upper sleeve and round insignia on the same anatomical left breast, without inventing extra markings. No new props or weapons. Exactly one complete person and no extra limbs. Preserve the image1 1024x1536 portrait canvas, same figure bounds and boot anchor positions. Full head, hands, elbows and both boots must remain inside the canvas. Transparent background, alpha0 outside the actual person; solid figure with narrow antialias edges only. Remove any cloud, vignette, halo, glow or ground shadow outside the person. No photographic background, floor, writing or panels. This is a material clean-up of the supplied sprite, with the original pose entirely locked. Pose lock RUN A facing RIGHT: near arm with red sleeve patch swings BACK to LEFT, far arm drives FORWARD to RIGHT; near leg is the low leading/supporting leg at RIGHT and far leg is folded upward behind at LEFT. Preserve the exact original lean, elbows and foot positions.",
+        "promptSha256": "5321f3cfa610a13aab468effb79913c1c999a1fb956863504398c5123064ea3a",
+        "sourceSha256": "b3c8e46662cd0ce92ff18799ffb9be19363c169de0649190749b3bad39e7c049",
+        "status": "rejected-quality-patterns-persist",
+        "sha256": "e6c7a667cc6662e8118d911b6cb781d628f0e77abdb26a0e867e18009c1ec770",
+        "bytes": 2024054,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          31,
+          45,
+          966,
+          1509
+        ],
+        "rawBytesUnchanged": true,
+        "actuallyVisuallyInspected": true,
+        "visualFinding": "Swirl/foliage/lace-like texture clearly persists on scalp and garments/trousers; failed purpose of this correction. Pose remains coherent. No repository integration.",
+        "round": 1,
+        "sourceRepoPath": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-a.png",
+        "referenceCount": 4,
+        "rawGeneratedPath": "/workspace/generated_images/exec-a76c24bd-093e-4b83-80cd-2273ae215fb9.png",
+        "workOnlyCopy": "/workspace/work/pass8-retro/coat-correction/round1/ripley-coat-run-a.png",
+        "referencesExactPaths": [
+          "/workspace/work/pass8-retro/coat-correction/before/ripley-coat-run-a.png",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-03.jpg"
+        ],
+        "sourceRepoPathExact": "/workspace/tantalus-bibles-pass8-20261210/assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-a.png"
+      },
+      {
+        "id": "run-b",
+        "prompt": "Precision texture-only edit of image1, the exact production 2D game sprite supplied. Images2–4 are primary wardrobe photographs for plain fabric construction ONLY; do not reproduce the mannequin, watermark or background. Remove the visible artificial decorative swirls, leaf/lace/filigree/fingerprint-like motifs from the entire shaved scalp, face, neck, hands, olive jacket, shirt and taupe trousers. Make scalp and skin natural smooth adult human skin with restrained normal pores and very short plain shaved stubble, no patterns, tattoos, scars or ornamental lines. Make the olive bomber and brown/taupe garments plain worn cotton/knit with ordinary seams, genuine crease folds and subtle dirt wear. The trouser knee reinforcement panels stay plain unpatterned fabric. Keep the same adult Ellen Ripley identity and facial structure, outfit, face direction, silhouette, body proportions, camera, costume layering, hands, limb bends, boots, exact boot-ground positions, and arm/leg pose. Do not straighten, redesign, mirror or reinterpret the pose. Preserve the red WY161 patch on the same anatomical right upper sleeve and round insignia on the same anatomical left breast, without inventing extra markings. No new props or weapons. Exactly one complete person and no extra limbs. Preserve the image1 1024x1536 portrait canvas, same figure bounds and boot anchor positions. Full head, hands, elbows and both boots must remain inside the canvas. Transparent background, alpha0 outside the actual person; solid figure with narrow antialias edges only. Remove any cloud, vignette, halo, glow or ground shadow outside the person. No photographic background, floor, writing or panels. This is a material clean-up of the supplied sprite, with the original pose entirely locked. Pose lock RUN B facing RIGHT: near arm with red sleeve patch drives FORWARD to RIGHT, far arm swings BACK to LEFT; near leg folds upward behind at LEFT and far leg is the low leading/supporting leg at RIGHT. Preserve the exact original lean, elbows and foot positions.",
+        "promptSha256": "78319a9bfd162f7d67831658ab94f084a70ee62fd924ab2eaa8f28ecff576780",
+        "sourceSha256": "ee1b81542ad23631884b6860df2ed9ab73f2c1bb7d9a01beb91dc4ce4fa038e5",
+        "status": "rejected-quality-patterns-persist",
+        "sha256": "72bc2579583754c8d32af02edbb4c4e01ac67b6afbf3a136ef0670f4247a0cd3",
+        "bytes": 1968314,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          29,
+          45,
+          912,
+          1505
+        ],
+        "rawBytesUnchanged": true,
+        "actuallyVisuallyInspected": true,
+        "visualFinding": "Swirl/foliage/lace-like texture clearly persists on scalp and garments/trousers; failed purpose of this correction. Pose remains coherent. No repository integration.",
+        "round": 1,
+        "sourceRepoPath": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-b.png",
+        "referenceCount": 4,
+        "rawGeneratedPath": "/workspace/generated_images/exec-db586ba8-7dc8-4a7c-8f7a-963d1a16634e.png",
+        "workOnlyCopy": "/workspace/work/pass8-retro/coat-correction/round1/ripley-coat-run-b.png",
+        "referencesExactPaths": [
+          "/workspace/work/pass8-retro/coat-correction/before/ripley-coat-run-b.png",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-03.jpg"
+        ],
+        "sourceRepoPathExact": "/workspace/tantalus-bibles-pass8-20261210/assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-b.png"
+      },
+      {
+        "id": "idle",
+        "prompt": "REPAINT THE SURFACE MATERIALS of the person in image1. The visible patterned textures are an error that MUST be completely replaced, not preserved or sharpened. Use image1 ONLY for the outer contour, face proportions, camera and limb/boot pose. Repaint the entire shaved scalp, face, neck and hands as smooth natural matte human skin: the head is shaved nearly bald, subtle normal pores and tiny plain dark stubble dots only. Erase every large looping line, curling vein-like drawing, leaf shape, floral shape, lace pattern and ornamental mark on skin and scalp. Repaint ALL olive jacket, taupe shirt and taupe trousers as PLAIN SOLID unprinted woven cotton/twill exactly like the real costume photographs2–4. The only visible fabric lines are real garment seams and ordinary fold shadows; no brocade, floral fabric, lace, camouflage, swirls, embossed leaves or texture overlays anywhere. The source sprite’s decorative surface marks MUST disappear. Boots remain dark worn unpatterned leather. Costume stays olive short jacket, brown hood down, taupe shirt hem and trousers, existing same-side red arm patch and round breast badge. Maintain every original limb bend, camera, scale, silhouette and exact boot-contact location, whole person facing RIGHT, same shaved-headed adult Ellen Ripley identity. Keep both full boots and head within the same1024x1536 portrait canvas. This is a material repaint, no pose change, mirror, extra figure or props. Transparent alpha background only, no floor, cloud, halo, glow, shadow or vignette. Person solid opaque, only a narrow antialias edge. The real costume photographs provide the plain materials only, no mannequin/background/watermark. Pose lock: upright relaxed standing facing RIGHT, both hands lowered and both feet at their exact original contact positions. Do not add a stride.",
+        "promptSha256": "092c3166aa1d76b7da3cff12645fe5a439b9c6a74af46043cf9597b7d8b7d3ae",
+        "sourceSha256": "27dcdf8167db97796bc57dd32504f44b921d5dbb44985d479b9c15792052bfed",
+        "status": "rejected-quality-patterns-persist",
+        "sha256": "390ea5498e2cdd71ff26e1cd39bf8985db3a3115390a58db0f4ce10514e292ac",
+        "bytes": 1753822,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          262,
+          71,
+          721,
+          1529
+        ],
+        "rawBytesUnchanged": true,
+        "actuallyVisuallyInspected": true,
+        "visualFinding": "Swirl/foliage/lace-like texture remains clearly visible on scalp and garments/trousers. Some slight material softening does not satisfy complete removal. Whole limbs, direction and pose remain coherent; measured visible bounds change modestly but no admission/anchor certification is made. Do not integrate.",
+        "round": 2,
+        "sourceRepoPath": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-idle.png",
+        "referenceCount": 4,
+        "rawGeneratedPath": "/workspace/generated_images/exec-6d8c081b-fdb1-46f1-b492-9b3c71463940.png",
+        "workOnlyCopy": "/workspace/work/pass8-retro/coat-correction/round2/ripley-coat-idle.png",
+        "referencesExactPaths": [
+          "/workspace/work/pass8-retro/coat-correction/before/ripley-coat-idle.png",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-03.jpg"
+        ],
+        "sourceRepoPathExact": "/workspace/tantalus-bibles-pass8-20261210/assets/openai/sprites/alien3-fiorina-v118/ripley-coat-idle.png"
+      },
+      {
+        "id": "walk-a",
+        "prompt": "REPAINT THE SURFACE MATERIALS of the person in image1. The visible patterned textures are an error that MUST be completely replaced, not preserved or sharpened. Use image1 ONLY for the outer contour, face proportions, camera and limb/boot pose. Repaint the entire shaved scalp, face, neck and hands as smooth natural matte human skin: the head is shaved nearly bald, subtle normal pores and tiny plain dark stubble dots only. Erase every large looping line, curling vein-like drawing, leaf shape, floral shape, lace pattern and ornamental mark on skin and scalp. Repaint ALL olive jacket, taupe shirt and taupe trousers as PLAIN SOLID unprinted woven cotton/twill exactly like the real costume photographs2–4. The only visible fabric lines are real garment seams and ordinary fold shadows; no brocade, floral fabric, lace, camouflage, swirls, embossed leaves or texture overlays anywhere. The source sprite’s decorative surface marks MUST disappear. Boots remain dark worn unpatterned leather. Costume stays olive short jacket, brown hood down, taupe shirt hem and trousers, existing same-side red arm patch and round breast badge. Maintain every original limb bend, camera, scale, silhouette and exact boot-contact location, whole person facing RIGHT, same shaved-headed adult Ellen Ripley identity. Keep both full boots and head within the same1024x1536 portrait canvas. This is a material repaint, no pose change, mirror, extra figure or props. Transparent alpha background only, no floor, cloud, halo, glow, shadow or vignette. Person solid opaque, only a narrow antialias edge. The real costume photographs provide the plain materials only, no mannequin/background/watermark. Pose lock WALK A facing RIGHT: near arm with red sleeve patch swings BACK to LEFT; far arm swings FORWARD to RIGHT; near leg strides FORWARD to RIGHT and far leg trails BACK to LEFT. Exactly retain these original stride/contact positions.",
+        "promptSha256": "160ddad412cd223807b759860fe5b41c308bc32ec0e04947336fb0a9537574f8",
+        "sourceSha256": "f3cafc7a9ae494b8fe1fcd6110e8ba442b1dea1ac8cd1f94b14c044738d392e6",
+        "status": "rejected-quality-patterns-persist",
+        "sha256": "96bc75afa111efcd358ab47f23e24ffefa4af5059f664466c9d63e587df7373a",
+        "bytes": 1910475,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          72,
+          51,
+          891,
+          1516
+        ],
+        "rawBytesUnchanged": true,
+        "actuallyVisuallyInspected": true,
+        "visualFinding": "Swirl/foliage/lace-like texture remains clearly visible on scalp and garments/trousers. Some slight material softening does not satisfy complete removal. Whole limbs, direction and pose remain coherent; measured visible bounds change modestly but no admission/anchor certification is made. Do not integrate.",
+        "round": 2,
+        "sourceRepoPath": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-a.png",
+        "referenceCount": 4,
+        "rawGeneratedPath": "/workspace/generated_images/exec-e814b1d2-f113-4cbf-ae62-c6b58d58265a.png",
+        "workOnlyCopy": "/workspace/work/pass8-retro/coat-correction/round2/ripley-coat-walk-a.png",
+        "referencesExactPaths": [
+          "/workspace/work/pass8-retro/coat-correction/before/ripley-coat-walk-a.png",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-03.jpg"
+        ],
+        "sourceRepoPathExact": "/workspace/tantalus-bibles-pass8-20261210/assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-a.png"
+      },
+      {
+        "id": "walk-b",
+        "prompt": "REPAINT THE SURFACE MATERIALS of the person in image1. The visible patterned textures are an error that MUST be completely replaced, not preserved or sharpened. Use image1 ONLY for the outer contour, face proportions, camera and limb/boot pose. Repaint the entire shaved scalp, face, neck and hands as smooth natural matte human skin: the head is shaved nearly bald, subtle normal pores and tiny plain dark stubble dots only. Erase every large looping line, curling vein-like drawing, leaf shape, floral shape, lace pattern and ornamental mark on skin and scalp. Repaint ALL olive jacket, taupe shirt and taupe trousers as PLAIN SOLID unprinted woven cotton/twill exactly like the real costume photographs2–4. The only visible fabric lines are real garment seams and ordinary fold shadows; no brocade, floral fabric, lace, camouflage, swirls, embossed leaves or texture overlays anywhere. The source sprite’s decorative surface marks MUST disappear. Boots remain dark worn unpatterned leather. Costume stays olive short jacket, brown hood down, taupe shirt hem and trousers, existing same-side red arm patch and round breast badge. Maintain every original limb bend, camera, scale, silhouette and exact boot-contact location, whole person facing RIGHT, same shaved-headed adult Ellen Ripley identity. Keep both full boots and head within the same1024x1536 portrait canvas. This is a material repaint, no pose change, mirror, extra figure or props. Transparent alpha background only, no floor, cloud, halo, glow, shadow or vignette. Person solid opaque, only a narrow antialias edge. The real costume photographs provide the plain materials only, no mannequin/background/watermark. Pose lock WALK B facing RIGHT: near arm with red sleeve patch swings FORWARD to RIGHT; far arm swings BACK to LEFT; near leg trails BACK to LEFT and far leg strides FORWARD to RIGHT. Exactly retain these original stride/contact positions.",
+        "promptSha256": "f77b058540c200f643ddb28e8e885b720db332f7228a44eee417889c92b66ed7",
+        "sourceSha256": "2aa86d12e648d658831887ab38ebc9ea533931aff5e35c51c43aeddaa0e272b1",
+        "status": "rejected-quality-patterns-persist",
+        "sha256": "292d8385537c3aefd9400c23c734e6021ff2e94f624cf41d9558217d5feef759",
+        "bytes": 1856563,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          47,
+          48,
+          967,
+          1494
+        ],
+        "rawBytesUnchanged": true,
+        "actuallyVisuallyInspected": true,
+        "visualFinding": "Swirl/foliage/lace-like texture remains clearly visible on scalp and garments/trousers. Some slight material softening does not satisfy complete removal. Whole limbs, direction and pose remain coherent; measured visible bounds change modestly but no admission/anchor certification is made. Do not integrate.",
+        "round": 2,
+        "sourceRepoPath": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-b.png",
+        "referenceCount": 4,
+        "rawGeneratedPath": "/workspace/generated_images/exec-b8a84cab-5488-4a0f-bca3-1831b8b813a2.png",
+        "workOnlyCopy": "/workspace/work/pass8-retro/coat-correction/round2/ripley-coat-walk-b.png",
+        "referencesExactPaths": [
+          "/workspace/work/pass8-retro/coat-correction/before/ripley-coat-walk-b.png",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-03.jpg"
+        ],
+        "sourceRepoPathExact": "/workspace/tantalus-bibles-pass8-20261210/assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-b.png"
+      },
+      {
+        "id": "run-a",
+        "prompt": "REPAINT THE SURFACE MATERIALS of the person in image1. The visible patterned textures are an error that MUST be completely replaced, not preserved or sharpened. Use image1 ONLY for the outer contour, face proportions, camera and limb/boot pose. Repaint the entire shaved scalp, face, neck and hands as smooth natural matte human skin: the head is shaved nearly bald, subtle normal pores and tiny plain dark stubble dots only. Erase every large looping line, curling vein-like drawing, leaf shape, floral shape, lace pattern and ornamental mark on skin and scalp. Repaint ALL olive jacket, taupe shirt and taupe trousers as PLAIN SOLID unprinted woven cotton/twill exactly like the real costume photographs2–4. The only visible fabric lines are real garment seams and ordinary fold shadows; no brocade, floral fabric, lace, camouflage, swirls, embossed leaves or texture overlays anywhere. The source sprite’s decorative surface marks MUST disappear. Boots remain dark worn unpatterned leather. Costume stays olive short jacket, brown hood down, taupe shirt hem and trousers, existing same-side red arm patch and round breast badge. Maintain every original limb bend, camera, scale, silhouette and exact boot-contact location, whole person facing RIGHT, same shaved-headed adult Ellen Ripley identity. Keep both full boots and head within the same1024x1536 portrait canvas. This is a material repaint, no pose change, mirror, extra figure or props. Transparent alpha background only, no floor, cloud, halo, glow, shadow or vignette. Person solid opaque, only a narrow antialias edge. The real costume photographs provide the plain materials only, no mannequin/background/watermark. Pose lock RUN A facing RIGHT: near arm with red sleeve patch swings BACK to LEFT, far arm drives FORWARD to RIGHT; near leg is the low leading/supporting leg at RIGHT and far leg is folded upward behind at LEFT. Preserve the exact original lean, elbows and foot positions.",
+        "promptSha256": "b69091b1512057af6d059a37870826b9e806f262fec5e8ce23dd580b693df237",
+        "sourceSha256": "b3c8e46662cd0ce92ff18799ffb9be19363c169de0649190749b3bad39e7c049",
+        "status": "rejected-quality-patterns-persist",
+        "sha256": "6bedbb9742f209cc2d1631e315f6a49a2855d2199e3a7b373332d166247a5f2f",
+        "bytes": 1919904,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          32,
+          47,
+          966,
+          1509
+        ],
+        "rawBytesUnchanged": true,
+        "actuallyVisuallyInspected": true,
+        "visualFinding": "Swirl/foliage/lace-like texture remains clearly visible on scalp and garments/trousers. Some slight material softening does not satisfy complete removal. Whole limbs, direction and pose remain coherent; measured visible bounds change modestly but no admission/anchor certification is made. Do not integrate.",
+        "round": 2,
+        "sourceRepoPath": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-a.png",
+        "referenceCount": 4,
+        "rawGeneratedPath": "/workspace/generated_images/exec-9c0cfe5e-8e01-4440-b53e-f7b583cfbe26.png",
+        "workOnlyCopy": "/workspace/work/pass8-retro/coat-correction/round2/ripley-coat-run-a.png",
+        "referencesExactPaths": [
+          "/workspace/work/pass8-retro/coat-correction/before/ripley-coat-run-a.png",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-03.jpg"
+        ],
+        "sourceRepoPathExact": "/workspace/tantalus-bibles-pass8-20261210/assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-a.png"
+      },
+      {
+        "id": "run-b",
+        "prompt": "REPAINT THE SURFACE MATERIALS of the person in image1. The visible patterned textures are an error that MUST be completely replaced, not preserved or sharpened. Use image1 ONLY for the outer contour, face proportions, camera and limb/boot pose. Repaint the entire shaved scalp, face, neck and hands as smooth natural matte human skin: the head is shaved nearly bald, subtle normal pores and tiny plain dark stubble dots only. Erase every large looping line, curling vein-like drawing, leaf shape, floral shape, lace pattern and ornamental mark on skin and scalp. Repaint ALL olive jacket, taupe shirt and taupe trousers as PLAIN SOLID unprinted woven cotton/twill exactly like the real costume photographs2–4. The only visible fabric lines are real garment seams and ordinary fold shadows; no brocade, floral fabric, lace, camouflage, swirls, embossed leaves or texture overlays anywhere. The source sprite’s decorative surface marks MUST disappear. Boots remain dark worn unpatterned leather. Costume stays olive short jacket, brown hood down, taupe shirt hem and trousers, existing same-side red arm patch and round breast badge. Maintain every original limb bend, camera, scale, silhouette and exact boot-contact location, whole person facing RIGHT, same shaved-headed adult Ellen Ripley identity. Keep both full boots and head within the same1024x1536 portrait canvas. This is a material repaint, no pose change, mirror, extra figure or props. Transparent alpha background only, no floor, cloud, halo, glow, shadow or vignette. Person solid opaque, only a narrow antialias edge. The real costume photographs provide the plain materials only, no mannequin/background/watermark. Pose lock RUN B facing RIGHT: near arm with red sleeve patch drives FORWARD to RIGHT, far arm swings BACK to LEFT; near leg folds upward behind at LEFT and far leg is the low leading/supporting leg at RIGHT. Preserve the exact original lean, elbows and foot positions.",
+        "promptSha256": "d203d7b63fe800ed70968a97204ce3ffa17d274cf0fbd1f6ab9ae920f5cf0d1f",
+        "sourceSha256": "ee1b81542ad23631884b6860df2ed9ab73f2c1bb7d9a01beb91dc4ce4fa038e5",
+        "status": "rejected-quality-patterns-persist",
+        "sha256": "4cdacad8298dab10084902c6dfd0beadd3072636614356fdc9307cff5cad3750",
+        "bytes": 1891621,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alpha128BBox": [
+          30,
+          47,
+          912,
+          1504
+        ],
+        "rawBytesUnchanged": true,
+        "actuallyVisuallyInspected": true,
+        "visualFinding": "Swirl/foliage/lace-like texture remains clearly visible on scalp and garments/trousers. Some slight material softening does not satisfy complete removal. Whole limbs, direction and pose remain coherent; measured visible bounds change modestly but no admission/anchor certification is made. Do not integrate.",
+        "round": 2,
+        "sourceRepoPath": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-b.png",
+        "referenceCount": 4,
+        "rawGeneratedPath": "/workspace/generated_images/exec-65c7b17b-a9b8-4109-9515-6df587b729ab.png",
+        "workOnlyCopy": "/workspace/work/pass8-retro/coat-correction/round2/ripley-coat-run-b.png",
+        "referencesExactPaths": [
+          "/workspace/work/pass8-retro/coat-correction/before/ripley-coat-run-b.png",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-01.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-02.jpg",
+          "/workspace/work/pass8-retro/references/ripley-coat-production-03.jpg"
+        ],
+        "sourceRepoPathExact": "/workspace/tantalus-bibles-pass8-20261210/assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-b.png"
+      }
+    ]
+  }
+}

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "title": "La Mer des Chagrins — édition visuelle 0.10.5, marche armée et états du terrain",
-  "date": "2026-11-26",
+  "date": "2026-12-10",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 152,
+    "pngFiles": 154,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 290100077,
+    "bytes": 294041261,
     "categories": {
       "characters": 36,
       "corpses": 1,
@@ -23,11 +23,11 @@
       "parasites": 2,
       "planets": 1,
       "stretchers": 2,
-      "terrain": 3,
+      "terrain": 5,
       "weapons": 4
     },
-    "newContinuationPng": 33,
-    "newThisPassPng": 13
+    "newContinuationPng": 35,
+    "newThisPassPng": 2
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -64,13 +64,26 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "edition": "0.10.5",
-    "pngDecodeAndAlpha": "152 unique RGBA PNGs verified with Pillow and decoded at full resolution by native Canvas.",
-    "sha256AndGitBlobSha": "139 previous PNGs and complete asset rows preserved exactly; thirteen new source hashes, lengths and Git blobs verified.",
-    "manualAnchorInspection": "Thirteen new sources and scoped real Canvas placements inspected. Sensor lens overlay corrected to source pixel [924,571] at radius 0.8 world unit; prior metadata rows untouched.",
-    "logicTests": "128/128 visual-suite tests passed, including 107 renderer tests. Final commands and hashes are recorded in VALIDATION_0_10_5.json.",
-    "renderedPlacement": "270 structured cases: 50 rooms, 24 posture/weapon cases, 16 unarmed locomotion cases, 38 established diagnostics (19 native-door pixel comparisons), 11 prior 0.10.3 cases, 35 prior 0.10.4 cases and 96 new state/gait/portal/terrain cases. 140 PNG kinds observed, including all thirteen additions. Fifteen final captures.",
-    "browserGameplay": "not certified by this manifest"
+    "version": "0.10.6",
+    "stage": "scoped-source-Canvas-and-native-browser-verified",
+    "nodeVisualSuite": {
+      "tests": 130,
+      "passed": 130,
+      "failed": 0
+    },
+    "metadataFilesVerified": 154,
+    "nativeCanvas": {
+      "allSourcesDecoded": 154,
+      "actualKindsDrawn": 142,
+      "roomFixtures": 50,
+      "newInteriorFloorFixtures": 32,
+      "totalRenderedCases": 302,
+      "browserJourney": false
+    },
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false,
+    "browserCampaign": "See separate native browser receipt in VALIDATION_0_10_6.json; no full campaign claim.",
+    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_6.json"
   },
   "remainingWork": [
     "Prior refused adult, plasma and compact-flamethrower generation requests were not retried in this edition; native adult/plasma presentation and existing flame PNG remain.",
@@ -11068,6 +11081,156 @@
         "world-renderer",
         "equipment-interface"
       ]
+    },
+    {
+      "id": "terrain/medical",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/medical.png",
+      "sizeBytes": 1894902,
+      "sha256": "98908cd7d2eefeebeb0da15da3509eaf1bfef01d14ac6597c38c02df70c8d0d7",
+      "gitBlobSha": "84ff1d209e847dc1f51b4f464305532f7a566fa6",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1253,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        70,
+        63,
+        1182,
+        1186
+      ],
+      "transparentPixelCount": 220440,
+      "visiblePixelCountAlpha8": 1224387,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/medical.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          68,
+          61,
+          1116,
+          1127
+        ],
+        "pivot": [
+          626.0,
+          624.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "terrainScope": [
+          "medical"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus 2 source pixels; PNG bytes unchanged.",
+        "pivotMethod": "Material-patch centre, native floor clipping retained.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Actual full-resolution Canvas pixels: all 8 authored rooms × 2 presentation settings × 2 contrasts, 32 declared floor fixtures, unchanged saves; original palettes do not establish canonical novel materials."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-10",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/medical.png",
+        "gitBlobSha": "84ff1d209e847dc1f51b4f464305532f7a566fa6",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_6.json",
+        "promptId": "terrain/medical",
+        "projectReferencePaths": [],
+        "projectGeometrySource": {
+          "path": "dlc/sea-of-sorrows/src/render.js",
+          "sha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+          "nativeReferenceCaptureSha256": "02462a83284001e5626d8e679289faef4c87e278bcfda9a4249cfff1d8df1c6f"
+        }
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/office",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/office.png",
+      "sizeBytes": 2046282,
+      "sha256": "ef047bfa85037e24e38f7176fa822aebe03e221a44d1819ec2a0bf12ca1dcd5a",
+      "gitBlobSha": "56b688982ca492c5c018d93f679442ddf71d6b96",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1253,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        43,
+        43,
+        1210,
+        1219
+      ],
+      "transparentPixelCount": 109107,
+      "visiblePixelCountAlpha8": 1355686,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/office.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          41,
+          41,
+          1171,
+          1180
+        ],
+        "pivot": [
+          626.5,
+          631.0
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "terrainScope": [
+          "office"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus 2 source pixels; PNG bytes unchanged.",
+        "pivotMethod": "Material-patch centre, native floor clipping retained.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Actual full-resolution Canvas pixels: all 8 authored rooms × 2 presentation settings × 2 contrasts, 32 declared floor fixtures, unchanged saves; original palettes do not establish canonical novel materials."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-10",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/office.png",
+        "gitBlobSha": "56b688982ca492c5c018d93f679442ddf71d6b96",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_6.json",
+        "promptId": "terrain/office",
+        "projectReferencePaths": [],
+        "projectGeometrySource": {
+          "path": "dlc/sea-of-sorrows/src/render.js",
+          "sha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+          "nativeReferenceCaptureSha256": "02462a83284001e5626d8e679289faef4c87e278bcfda9a4249cfff1d8df1c6f"
+        }
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
     }
   ],
   "referenceSources": [
@@ -11132,6 +11295,20 @@
     "manualAnchorInspection": "Thirteen new individual source images and their scoped real Canvas placements inspected. Locker labels raised above their PNG after visual review.",
     "logicTests": "Executed commands, results and source hashes are recorded in docs/mer-des-chagrins-20261126/VALIDATION_0_10_4.json.",
     "renderedPlacement": "50 rooms, 24 posture/weapon cases, 16 locomotion cases, 42 established diagnostics, 11 prior-edition diagnostics and 35 new state/environment cases. All thirteen additions are drawn; 125 PNG kinds observed. Explicit fixtures and bounded native-image cache are described in the validation receipt.",
+    "browserGameplay": "not certified by this manifest"
+  },
+  "priorEdition0_10_5Integrity": {
+    "uniquePng": 152,
+    "completeAssetRowsSha256": "ce5caf08d507f2b6b94db64ef59e5bc61f5c84b7c5623751ad5182a9d883afdf",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_5Validation": {
+    "edition": "0.10.5",
+    "pngDecodeAndAlpha": "152 unique RGBA PNGs verified with Pillow and decoded at full resolution by native Canvas.",
+    "sha256AndGitBlobSha": "139 previous PNGs and complete asset rows preserved exactly; thirteen new source hashes, lengths and Git blobs verified.",
+    "manualAnchorInspection": "Thirteen new sources and scoped real Canvas placements inspected. Sensor lens overlay corrected to source pixel [924,571] at radius 0.8 world unit; prior metadata rows untouched.",
+    "logicTests": "128/128 visual-suite tests passed, including 107 renderer tests. Final commands and hashes are recorded in VALIDATION_0_10_5.json.",
+    "renderedPlacement": "270 structured cases: 50 rooms, 24 posture/weapon cases, 16 unarmed locomotion cases, 38 established diagnostics (19 native-door pixel comparisons), 11 prior 0.10.3 cases, 35 prior 0.10.4 cases and 96 new state/gait/portal/terrain cases. 140 PNG kinds observed, including all thirteen additions. Fifteen final captures.",
     "browserGameplay": "not certified by this manifest"
   }
 }

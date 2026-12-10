@@ -1,7 +1,7 @@
 import { publicEarthDlcPathAdmissionV12, earthRecoveryFileV11, verifyEarthDlcV12 } from './public-alien-earth-dlc-admissions.mjs';
 import { riverOfPainPathAdmission, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
 import { expeditionVoicePathAdmission20261206, verifyExpeditionVoice20261206 } from './public-expedition-voice-20261206.mjs';
-import { publicAlienBlackoutPathAdmission20261206, verifyAlienBlackoutRecovery20261206 } from './public-alien-blackout-admissions-20261206.mjs';
+import { publicAlienBlackoutArtPathAdmissionPass8, verifyAlienBlackoutArtPass8 } from './public-alien-blackout-art-pass8.mjs';
 import { MER_CATALOG_20261206 } from './mer-des-chagrins-catalog-20261206.mjs';
 import { publicChatgptArchivePathAdmission20261202, verifyChatgptArchive20261202 } from './public-chatgpt-archive-admissions-20261202.mjs';
 import { publicCovenantPathAdmissionV011 } from './public-covenant-admissions-v011.mjs';
@@ -19,6 +19,9 @@ import { horsDesOmbresPathAdmissionV010, verifyHorsDesOmbresV010 } from './hors-
 import { DEV_TOOLS_FILES_V188, isDevToolsPublicPathV188 } from './build-dev-tools-v188.mjs';
 import { publicAliens1986DlcPathAdmission, aliens1986RecoveryFile, verifyAliens1986DlcAdmissions } from './public-aliens1986-dlc-admissions.mjs';
 import { publicFiorinaSpritePathAdmissionV115, verifyFiorinaSpriteAdmissionsV115 } from './public-fiorina-sprite-admissions-v115.mjs';
+import { publicFiorinaCoatPathAdmissionV118, verifyFiorinaCoatAdmissionsV118 } from './public-fiorina-coat-v118.mjs';
+import { publicAvpReferencePathAdmissionV003, verifyAvpReferenceIllustrationsV003 } from './public-avp-reference-v003.mjs';
+import { publicAliensFurniturePathAdmissionV131, verifyAliensFurnitureV131 } from './public-aliens-furniture-v131.mjs';
 import { publicXenoProductionPathAdmissionV206, verifyXenoProductionAdmissionsV206 } from './public-xeno-production-admissions-v206.mjs';
 import { publicXenoVisualPathAdmissionV205, verifyXenoVisualAdmissionsV205 } from './public-xeno-visual-admissions-v205.mjs';
 import { publicXenoPriorityPathAdmissionV204, verifyXenoPriorityAdmissionsV204 } from './public-xeno-priority-admissions-v204.mjs';
@@ -63,10 +66,13 @@ import { publicCostumePathAdmissionV183, verifyPublicCostumeAdmissionsV183 } fro
 import { publicCostumePathAdmissionV184, verifyPublicCostumeAdmissionsV184 } from './public-costume-admissions-v184.mjs';
 import { publicCostumePathAdmissionV185, verifyPublicCostumeAdmissionsV185 } from './public-costume-admissions-v185.mjs';
 import { publicCostumePathAdmissionV186, verifyPublicCostumeAdmissionsV186 } from './public-costume-admissions-v186.mjs';
+import { publicCostumePathAdmissionV187, verifyPublicCostumeAdmissionsV187 } from './public-costume-admissions-v187.mjs';
 import { publicVoyageArtPathAdmissionV190, verifyPublicVoyageArtV190 } from './public-voyage-art-v190.mjs';
 import { publicVoyageCanopyPathAdmissionV191, verifyPublicVoyageCanopyV191 } from './public-voyage-canopy-v191.mjs';
 import { publicVoyageNavigationPathAdmissionV192, verifyPublicVoyageNavigationV192 } from './public-voyage-navigation-v192.mjs';
 import { publicConfrontationArtPathAdmissionV192, verifyPublicConfrontationArtV192 } from './public-confrontation-art-v192.mjs';
+import { publicBioforgePortraitPathAdmissionV193, verifyPublicBioforgePortraitsV193 } from './public-bioforge-portraits-v193.mjs';
+import { publicHiveWorldGanglionPathAdmissionPass8, verifyPublicHiveWorldGanglionAdmissionsPass8 } from './public-hive-world-ganglion-admissions-pass8.mjs';
 import { publicStoryDossierArtPathAdmissionV188, verifyPublicStoryDossierArtV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189, verifyPublicStoryDossierArtV189 } from './public-story-dossier-art-v189.mjs';
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
@@ -88,6 +94,14 @@ const ROOT_FILES = new Set([
   'xeno-trials.html', 'xeno-trials-standalone.css'
 ]);
 const SCRIPT_FILES = new Set([
+  'public-aliens-furniture-v131.mjs', 'verify-aliens1986-furniture-v131.mjs', 'qa-aliens1986-furniture-v131.mjs',
+  'public-hive-world-ganglion-admissions-pass8.mjs', 'verify-hive-world-ganglion-art-pass8.mjs', 'qa-hive-world-ganglion-art-pass8.py',
+  'qa-xeno-trials-armorsuit-v250.mjs',
+  'public-bioforge-portraits-v193.mjs', 'verify-bioforge-portraits-v193.mjs', 'qa-bioforge-portraits-v193.mjs',
+  'public-avp-reference-v003.mjs', 'verify-avp-reference-v003.mjs', 'qa-avp-reference-v003.mjs',
+  'verify-bibles-continuation-pass8-20261210.mjs',
+  'public-fiorina-coat-v118.mjs', 'verify-fiorina-coat-v118.mjs', 'qa-fiorina-coat-v118.mjs',
+  'public-costume-admissions-v187.mjs', 'verify-costume-parts-v187.mjs', 'qa-costume-parts-v187.py',
   'verify-bibles-continuation-pass3-20261202.mjs',
   'public-costume-admissions-v183.mjs',
   'verify-costume-parts-v183.mjs',
@@ -2045,6 +2059,14 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
 ]);
 
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
+  const aliensFurnitureAdmissionV131 = publicAliensFurniturePathAdmissionV131(path, { directory, built });
+  if (aliensFurnitureAdmissionV131 !== null) return aliensFurnitureAdmissionV131;
+  if (path === 'modules/aliens-1986/v131' || path === 'docs/development/aliens-1986-raster-v131') return directory && !built;
+  const avpReferenceAdmissionV003 = publicAvpReferencePathAdmissionV003(path, { directory, built });
+  if (avpReferenceAdmissionV003 !== null) return avpReferenceAdmissionV003;
+  if (path === 'docs/narrative/dlc/avp-2004-reference-v003') return directory && !built;
+  if(path === 'scripts/verify-bibles-continuation-pass8-20261210.mjs')return !directory && !built;
+  if(path === 'scripts/qa-xeno-trials-armorsuit-v250.mjs')return !directory && !built;
   if(path === 'scripts/verify-bibles-continuation-pass7-20261203.mjs')return !directory && !built;
   if (path === 'docs/development/BIBLES_CONTINUATION_20261202.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS2_20261202.json'
@@ -2054,12 +2076,18 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
     || path === 'docs/development/BIBLES_CONTINUATION_PASS5_20261203.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS6_20261203.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS7_20261203.json'
+    || path === 'docs/development/BIBLES_CONTINUATION_PASS8_20261210.json'
+    || path === 'docs/development/BIOFORGE_PORTRAITS_PASS8_20261210.json'
+    || path === 'docs/development/HIVE_WORLD_GANGLION_PASS8_20261210.json'
+    || path === 'docs/development/XENO_TRIALS_ARMORSUIT_V250_PASS8_20261210.json'
+    || path === 'docs/covenant/CONTINUATION_PASS8_20261210.json'
     || path === 'docs/development/CONFRONTATION_ART_V192_PASS7_20261203.json'
     || path === 'docs/development/VOYAGE_NAVIGATION_V192_PASS7_20261203.json'
     || path === 'docs/development/VOYAGE_CANOPY_V191_PASS6_20261203.json'
     || path === 'docs/development/COSTUMES_V184.json'
     || path === 'docs/development/COSTUMES_V185.json'
     || path === 'docs/development/COSTUMES_V186.json'
+    || path === 'docs/development/COSTUMES_V187.json'
     || path === 'docs/development/VOYAGE_ART_V190_PASS5_20261203.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS3_20261202.json') return !directory && !built;
   const dossierArtAdmissionV189 = publicStoryDossierArtPathAdmissionV189(path, { directory });
@@ -2082,6 +2110,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
     return !built && !directory && AVP_PRODUCTION_SOURCE_FILES_20261126.has(path);
   const covenantAdmission = publicCovenantPathAdmissionV011(path, { directory, built });
   if (covenantAdmission !== null) return covenantAdmission;
+  const fiorinaCoatAdmissionV118 = publicFiorinaCoatPathAdmissionV118(path, { directory, built });
+  if (fiorinaCoatAdmissionV118 !== null) return fiorinaCoatAdmissionV118;
   const fiorinaSpriteAdmission = publicFiorinaSpritePathAdmissionV115(path, { directory, built });
   if (fiorinaSpriteAdmission !== null) return fiorinaSpriteAdmission;
   const isolationAdmission = publicAlienIsolationDlcPathAdmission(path, { directory, built });
@@ -2102,7 +2132,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (riverAdmission !== null) return riverAdmission;
   // Alien: Blackout v0.7 recovery: exact source-only records; since 2026-12-06 (RM-7) a build ships exactly the
   // playable page and its return frame (additive successor module, the 2026-11-25 module keeps its published bytes).
-  const blackoutAdmission = publicAlienBlackoutPathAdmission20261206(path, { directory, built });
+  const blackoutAdmission = publicAlienBlackoutArtPathAdmissionPass8(path, { directory, built });
   if (blackoutAdmission !== null) return blackoutAdmission;
   const chatgptArchiveAdmission = publicChatgptArchivePathAdmission20261202(path, { directory, built });
   if (chatgptArchiveAdmission !== null) return chatgptArchiveAdmission;
@@ -2180,6 +2210,10 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (voyageNavigationAdmissionV192 !== null) return voyageNavigationAdmissionV192;
   const confrontationArtAdmissionV192 = publicConfrontationArtPathAdmissionV192(path, { directory, built });
   if (confrontationArtAdmissionV192 !== null) return confrontationArtAdmissionV192;
+  const bioforgePortraitAdmissionV193 = publicBioforgePortraitPathAdmissionV193(path, { directory, built });
+  if (bioforgePortraitAdmissionV193 !== null) return bioforgePortraitAdmissionV193;
+  const hiveWorldGanglionAdmissionPass8 = publicHiveWorldGanglionPathAdmissionPass8(path, { directory, built });
+  if (hiveWorldGanglionAdmissionPass8 !== null) return hiveWorldGanglionAdmissionPass8;
   const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(path, { directory });
   if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
   const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(path, { directory });
@@ -2190,6 +2224,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (costumeAdmissionV185 !== null) return costumeAdmissionV185;
   const costumeAdmissionV186 = publicCostumePathAdmissionV186(path, { directory, built });
   if (costumeAdmissionV186 !== null) return costumeAdmissionV186;
+  const costumeAdmissionV187 = publicCostumePathAdmissionV187(path, { directory, built });
+  if (costumeAdmissionV187 !== null) return costumeAdmissionV187;
   const costumeAdmissionV182 = publicCostumePathAdmissionV182(path, { directory });
   if (costumeAdmissionV182 !== null) return costumeAdmissionV182;
   const costumeAdmissionV181 = publicCostumePathAdmissionV181(path, { directory });
@@ -2272,6 +2308,14 @@ const BIBLES_SOURCE_METADATA_PASS7_20261203 = new Map([
   ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "ec2b748cdbf13e3fbee8538c181bdb414ab13ce208158fba946c99f7b324ff14"],
 ]);
 
+const BIBLES_SOURCE_METADATA_PASS8_20261210 = new Map([
+  ['docs/development/FIORINA_SPRITES_V118.json', '3de47a875f944b35275302e5409c1c397bcdfa1611ef176df92628f74047e6ad'],
+  ['docs/development/HIVE_WORLD_GANGLION_PASS8_20261210.json', 'c4c5b0b5b2ae4cdbe8d2d9f0ea37df08a464503e41e3886cc09d8aa16116c47d'],
+  ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "976b8590b38cbc7a6af7abba0ba5923ef405e7da80df3ad2e627331a65153e89"],
+  ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "a200a9636d998e811ccae2af4f15e85c49cfb9bd530a92d0b078a454e182d1b8"],
+  ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "372307d8122f1daa293eb4af831d84c17b35f8393017a06a88636589b5d30fd5"],
+]);
+
 export async function verifyPublicReleaseV86(root = process.cwd(), { built = basename(resolve(root)) === 'dist' } = {}) {
   const validation = validateContent();
   assert.equal(validation.ok, true, `Gameplay registry invalid: ${validation.failures.join(', ')}`);
@@ -2333,7 +2377,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
         assert.equal(digest, AI_TOOLS_FILE_SHA256_V188.get(path), `Unreviewed AI tooling bytes: ${path}`);
         continue;
       }
-      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
+      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
       if (!built && reviewedBibleMetadata) {
         const digest = createHash('sha256').update(await readFile(join(directory, entry.name))).digest('hex');
         assert.equal(digest, reviewedBibleMetadata, 'Changed bible generation provenance: ' + path);
@@ -2355,12 +2399,15 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyAliens1986DlcAdmissions(root, { built });
   await verifyAlienIsolationDlcAdmissions(root, { built });
   await verifyFiorinaSpriteAdmissionsV115(root);
+  await verifyFiorinaCoatAdmissionsV118(root);
+  if (!built) await verifyAvpReferenceIllustrationsV003(root);
+  if (!built) await verifyAliensFurnitureV131(root);
   if (built) await verifyCovenantAssetsV011(root);
   else await verifyCovenantBundleV011(root);
   await verifyAvpAdmission(root, { built });
   if (built) await verifyRiverOfPainRuntime(root);
   await verifyEarthDlcV12(root, { built });
-  await verifyAlienBlackoutRecovery20261206(root, { built });
+  await verifyAlienBlackoutArtPass8(root, { built });
   await verifyExpeditionVoice20261206(root);
   await verifyChatgptArchive20261202(root, { built });
   await verifyHorsDesOmbresV010(root, { built });
@@ -2382,10 +2429,13 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicCostumeAdmissionsV184(root, { strict: true });
   await verifyPublicCostumeAdmissionsV185(root, { strict: true });
   await verifyPublicCostumeAdmissionsV186(root, { strict: true });
+  await verifyPublicCostumeAdmissionsV187(root, { strict: true });
   await verifyPublicVoyageArtV190(root, { strict: true });
   await verifyPublicVoyageCanopyV191(root, { strict: true });
   await verifyPublicVoyageNavigationV192(root, { strict: true });
   await verifyPublicConfrontationArtV192(root, { strict: true });
+  await verifyPublicBioforgePortraitsV193(root, { strict: true });
+  await verifyPublicHiveWorldGanglionAdmissionsPass8(root, { strict: true });
   await verifyPublicStoryDossierArtV188(root);
   await verifyPublicStoryDossierArtV189(root);
   await verifyCampaignArtAdmissionsV180(root);

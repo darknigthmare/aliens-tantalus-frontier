@@ -1,3 +1,4 @@
+import { COSTUME_APPEARANCE_ITEMS_V187 } from './player-costume-parts-v187.js';
 import { COSTUME_APPEARANCE_ITEMS_V186, COSTUME_APPEARANCE_PRESETS_V186 } from './player-costume-parts-v186.js';
 import { COSTUME_APPEARANCE_ITEMS_V185, COSTUME_APPEARANCE_PRESETS_V185 } from './player-costume-parts-v185.js';
 import { COSTUME_APPEARANCE_ITEMS_V184, COSTUME_APPEARANCE_PRESETS_V184 } from './player-costume-parts-v184.js';
@@ -70,7 +71,7 @@ export const PLAYER_APPEARANCE_ITEMS_V126 = freeze([
   filmItem('back-shoulder-lamp-v129', 'back', 'Lampe d’épaule USCM', 'Lampe et support dorsal de la tenue coloniale.'),
   filmItem('back-hicks-scabbard-v129', 'back', 'Fourreau de Hicks', 'Fourreau dorsal d’après la tenue de Hicks ; apparence du paquetage.'),
   filmItem('back-smartgun-harness-v129', 'back', 'Harnais de smartgunner', 'Support dorsal d’après l’équipement de Vasquez ; apparence du paquetage.'),
-  ...COSTUME_APPEARANCE_ITEMS_V165, ...COSTUME_APPEARANCE_ITEMS_V180, ...COSTUME_APPEARANCE_ITEMS_V181, ...COSTUME_APPEARANCE_ITEMS_V182, ...COSTUME_APPEARANCE_ITEMS_V183, ...COSTUME_APPEARANCE_ITEMS_V184, ...COSTUME_APPEARANCE_ITEMS_V185, ...COSTUME_APPEARANCE_ITEMS_V186
+  ...COSTUME_APPEARANCE_ITEMS_V165, ...COSTUME_APPEARANCE_ITEMS_V180, ...COSTUME_APPEARANCE_ITEMS_V181, ...COSTUME_APPEARANCE_ITEMS_V182, ...COSTUME_APPEARANCE_ITEMS_V183, ...COSTUME_APPEARANCE_ITEMS_V184, ...COSTUME_APPEARANCE_ITEMS_V185, ...COSTUME_APPEARANCE_ITEMS_V186, ...COSTUME_APPEARANCE_ITEMS_V187
 ]);
 
 const SLOT_BY_ID = new Map(PLAYER_APPEARANCE_SLOTS_V126.map(slot => [slot.id, slot]));

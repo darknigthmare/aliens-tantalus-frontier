@@ -10,7 +10,7 @@
     "rebuildMode": "local_png_bytes_verified",
     "currentSourceHashes": {
       "model": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
-      "manifest": "232e26ca7e4d7449f399b83c43f19f9607371c572857c45dfe2da74e75a6b3b8",
+      "manifest": "d89b3b2fac3286d9ce35b67501677828cb41e84b7a78e44079e2924da175042b",
       "notes": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
       "production": "a10078b3ce8a9ce3d173cb1faf8e2325975967019d3a9aad3f5d79ce5a60f7a9"
     }
@@ -94,17 +94,17 @@
       "terrains": 31,
       "planetes": 2
     },
-    "pngFiles": 101,
-    "recordsWithPng": 97,
-    "recordsWithoutPng": 182,
+    "pngFiles": 104,
+    "recordsWithPng": 100,
+    "recordsWithoutPng": 179,
     "productionPngFiles": 8,
     "recordsWithProductionPng": 9,
     "recordsWithPrimaryProductionPng": 8,
     "recordsWithProductionContextOnly": 1,
-    "recordsWithAnyPng": 106,
-    "recordsWithoutAnyPng": 173,
-    "recordsWithDedicatedPng": 105,
-    "recordsWithoutDedicatedPng": 174,
+    "recordsWithAnyPng": 109,
+    "recordsWithoutAnyPng": 170,
+    "recordsWithDedicatedPng": 108,
+    "recordsWithoutDedicatedPng": 171,
     "imageCoverageByCategory": {
       "personnages": {
         "runtime": 28,
@@ -128,11 +128,11 @@
         "withoutDedicated": 12
       },
       "props": {
-        "runtime": 54,
+        "runtime": 57,
         "production": 1,
         "productionSubject": 1,
-        "withoutAny": 57,
-        "withoutDedicated": 57
+        "withoutAny": 54,
+        "withoutDedicated": 54
       },
       "vehicules": {
         "runtime": 0,
@@ -13370,7 +13370,7 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Mât et croix d’antenne de la silhouette native, boîtier de témoin conservé ; métal et fixations interprétés. Halo et couleur d’état restent Canvas natifs. Aucune fidélité filmique ou romanesque 1:1 certifiée.",
       "gameplay": "Décor sans collision pour ses instances de base. ",
       "locations": [
         "pad",
@@ -13379,7 +13379,16 @@
         "aerial"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -40,
+          "right": 40,
+          "top": -230,
+          "bottom": 0,
+          "width": 80,
+          "height": 230,
+          "centerX": 0,
+          "mountHeight": 0
+        },
         "physicalFootprints": [],
         "units": "coordonnees_logiques ; z = profondeur_normalisee"
       },
@@ -13429,15 +13438,21 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "pad-set-1",
+          "ops-set-3",
+          "relay-set-1",
+          "aerial-set-2"
+        ],
         "mounts": [
           "renderer",
           "floor"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-antenna"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
       "acceptance": [
@@ -13447,9 +13462,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -13457,7 +13472,41 @@
       "nativeId": "prop-antenna",
       "category": "props",
       "name": "Antenne technique",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-antenna",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-antenna.png",
+          "sha256": "63245cdefff66cbbca57a5987cda13a7069786d121d06fea80a6a177daa826f9",
+          "bytes": 155900,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 476,
+            "y": 213,
+            "w": 302,
+            "h": 862
+          },
+          "anchor": {
+            "x": 627,
+            "y": 1075
+          },
+          "displayHeight": 230,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Mât et croix d’antenne de la silhouette native, boîtier de témoin conservé ; métal et fixations interprétés. Halo et couleur d’état restent Canvas natifs. Aucune fidélité filmique ou romanesque 1:1 certifiée."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {
@@ -14648,7 +14697,7 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Faisceau de câble sous gaine à quatre attaches ; silhouette native partagée avec la conduite, matière différenciée par adaptation. Neuf occurrences décoratives seulement. Aucune fidélité filmique ou romanesque 1:1 certifiée.",
       "gameplay": "Décor sans collision pour ses instances de base. ",
       "locations": [
         "pad",
@@ -14662,7 +14711,16 @@
         "nest"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -120,
+          "right": 98,
+          "top": -117,
+          "bottom": 0,
+          "width": 218,
+          "height": 117,
+          "centerX": -11,
+          "mountHeight": 0
+        },
         "physicalFootprints": [],
         "units": "coordonnees_logiques ; z = profondeur_normalisee"
       },
@@ -14762,15 +14820,26 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "pad-set-4",
+          "power-set-4",
+          "service-set-3",
+          "plateau-set-4",
+          "lift-set-0",
+          "vent_hab-set-1",
+          "vent_med-set-1",
+          "vent_survey-set-1",
+          "nest-set-9"
+        ],
         "mounts": [
           "renderer",
           "floor"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-cable"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
       "acceptance": [
@@ -14780,9 +14849,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -14790,7 +14859,41 @@
       "nativeId": "prop-cable",
       "category": "props",
       "name": "Câble de service",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-cable",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-cable.png",
+          "sha256": "87169b09168e6f5211de984dbae9a401d3655e461225cb9f127cbd20c097e4a9",
+          "bytes": 276564,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 184,
+            "y": 613,
+            "w": 841,
+            "h": 455
+          },
+          "anchor": {
+            "x": 604.5,
+            "y": 1068
+          },
+          "displayHeight": 117,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Faisceau de câble sous gaine à quatre attaches ; silhouette native partagée avec la conduite, matière différenciée par adaptation. Neuf occurrences décoratives seulement. Aucune fidélité filmique ou romanesque 1:1 certifiée."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {
@@ -22130,7 +22233,7 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Conduite coudée à quatre brides, même enveloppe et ancrage natifs ; seules huit occurrences décoratives sont illustrées, la conduite physique reste native. Aucune fidélité filmique ou romanesque 1:1 certifiée.",
       "gameplay": "Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif. ",
       "locations": [
         "pump",
@@ -22141,7 +22244,16 @@
         "drain"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -120,
+          "right": 98,
+          "top": -117,
+          "bottom": 0,
+          "width": 218,
+          "height": 117,
+          "centerX": -11,
+          "mountHeight": 0
+        },
         "physicalFootprints": [
           {
             "id": "processor6-cover2",
@@ -22254,15 +22366,25 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "pump-set-1",
+          "service-set-0",
+          "service-set-2",
+          "service-set-4",
+          "processor6-set-4",
+          "approach-set-2",
+          "vent_med-set-3",
+          "drain-set-1"
+        ],
         "mounts": [
           "renderer",
           "floor"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-pipe"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
@@ -22273,9 +22395,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -22283,7 +22405,41 @@
       "nativeId": "prop-pipe",
       "category": "props",
       "name": "Conduite",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-pipe",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-pipe.png",
+          "sha256": "d38ee6b1839121c423a9db07bc5443c91e6d34852daa0f1483c619d74c432dec",
+          "bytes": 301379,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 179,
+            "y": 607,
+            "w": 860,
+            "h": 461
+          },
+          "anchor": {
+            "x": 609,
+            "y": 1068
+          },
+          "displayHeight": 117,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Conduite coudée à quatre brides, même enveloppe et ancrage natifs ; seules huit occurrences décoratives sont illustrées, la conduite physique reste native. Aucune fidélité filmique ou romanesque 1:1 certifiée."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {

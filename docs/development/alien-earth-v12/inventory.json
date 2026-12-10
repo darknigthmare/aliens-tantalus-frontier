@@ -16,7 +16,7 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 34
+    "generatedImages": 38
   },
   "chapters": [
     {
@@ -10918,7 +10918,8 @@
       "source": "EP06",
       "status": "CANON + RISQUE ABSTRAIT POUR LE JEU",
       "placements": 8,
-      "generatedAsset": null
+      "generatedAsset": "facehugger-rest",
+      "generationScope": "PASS8 single prepared poses on exact existing encounter IDs only; no complete animation or opposite-side certification."
     },
     {
       "id": "tick",
@@ -10940,7 +10941,8 @@
       "source": "WETA_INTERVIEW",
       "status": "CANON + BALISTIQUE ADAPTÉE",
       "placements": 8,
-      "generatedAsset": null
+      "generatedAsset": "fly-hover",
+      "generationScope": "PASS8 single prepared poses on exact existing encounter IDs only; no complete animation or opposite-side certification."
     },
     {
       "id": "eye_caged",
@@ -10973,7 +10975,11 @@
       "source": "WETA_CREATURES",
       "status": "CANON + EMBUSCADE ADAPTÉE",
       "placements": 2,
-      "generatedAsset": null
+      "generatedAsset": [
+        "orchid-closed",
+        "orchid-open"
+      ],
+      "generationScope": "PASS8 single prepared poses on exact existing encounter IDs only; no complete animation or opposite-side certification."
     }
   ],
   "props": [
@@ -12873,6 +12879,34 @@
         ],
         "exact": false
       }
+    },
+    {
+      "id": "facehugger-rest",
+      "path": "modules/alien-earth/v12/assets/raster-v12/facehugger-rest.png",
+      "kind": "creature",
+      "useSurface": "world",
+      "scope": "Five exact non-duct encounter IDs only, native cooldown and right-facing recovery; all other modes/sides keep original native art. One pose; no gait or opposite-side image."
+    },
+    {
+      "id": "fly-hover",
+      "path": "modules/alien-earth/v12/assets/raster-v12/fly-hover.png",
+      "kind": "creature",
+      "useSurface": "world",
+      "scope": "Eight exact authored fly encounter IDs only, right-facing original in patrol/investigate/hunt/windup/cooldown; single pose with native bob/shadow, never mirrored. Left-facing, wing motion/jet/sides remain native, no full animation."
+    },
+    {
+      "id": "orchid-closed",
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-closed.png",
+      "kind": "creature",
+      "useSurface": "world",
+      "scope": "EN-26/EN-45 only in patrol/investigate/hunt; single closed pod original, no mirror, original native ceiling stem retained."
+    },
+    {
+      "id": "orchid-open",
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-open.png",
+      "kind": "creature",
+      "useSurface": "world",
+      "scope": "EN-26/EN-45 only in windup/cooldown; single open pod original, no mirror, original ceiling stem and 68-unit cooldown shift retained."
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -13230,11 +13264,8 @@
     "creatureProfilesWithoutNewPNG": [
       "xeno_maginot",
       "xeno_neverland",
-      "facehugger",
-      "fly",
       "eye_caged",
-      "eye_host",
-      "orchid"
+      "eye_host"
     ],
     "allCharacterAnimationSets": "incomplete; one still per generated character",
     "allSceneCostumeVariants": "incomplete",
@@ -13270,6 +13301,27 @@
       "Visages photoréalistes, animations faciales et toutes les variantes de coiffure/tenue/blessure par scène.",
       "Chorégraphies 1:1 des combats, déplacements caméra, cinématiques, dialogues et durées exactes.",
       "Architecture extérieure complète de New Siam/Neverland à l’échelle réelle et continuité 3D entre tous les intérieurs."
-    ]
+    ],
+    "newCreaturePoseGaps": {
+      "facehugger": "Three duct encounters, all non-recovery modes, opposite side, complete gait/jump",
+      "fly": "All actual wingbeat/flight/attack cycles, inflated/projecting variant, opposite views",
+      "orchid": "Transition frames, reverse/depth views, complete native attack cycle and final-screen metric match",
+      "eye_caged": "Actual sheep host reference required; a free eye parasite is not this host",
+      "eye_host": "Actual human host variant required; healthy Arthur still is not this infected encounter"
+    }
+  },
+  "pass8_20261210": {
+    "newOriginalPngs": 4,
+    "existingMechanicsChanged": false,
+    "schemaChanged": false,
+    "creatureFamiliesWithNewScopedPoses": 3,
+    "scopedNonDuctEncounterIds": 15,
+    "facehuggerRightCooldownOnly": true,
+    "completeAnimationsAdded": 0,
+    "humansStillMissing": [
+      "sullivan"
+    ],
+    "screenExact": false,
+    "flyRightOnly": true
   }
 }

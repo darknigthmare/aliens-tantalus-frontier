@@ -1,3 +1,4 @@
+import { installExpeditionVoiceV188 } from './dlc-voice-v188.js';
 import { getEarthRasterPreviewPoseV12 } from './alien-earth-raster-v12.js';
 import { drawReferenceHumanV11, drawReferenceWeaponV11 } from './alien-earth-reference-art-v11.js';
 import { sectorReportV8, makeFieldReportV8 } from './alien-earth-investigations-v8.js';
@@ -526,3 +527,6 @@ function drawFidelityCanvasesV12(){
 }
 
 document.addEventListener('earth-raster-ready-v12',()=>{if(modal==='fidelity')drawFidelityCanvasesV12();});
+
+// The same host voice is local to this closed module graph and portable export.
+installExpeditionVoiceV188(window,{expedition:'alien-earth'});

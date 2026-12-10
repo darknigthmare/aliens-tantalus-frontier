@@ -1,5 +1,17 @@
 # Reprise technique et validation — Alien: Earth V12
 
+## Continuation PASS8 — 10 décembre 2026
+
+Quatre nouveaux originaux Wētā documentés sont intégrés aux rencontres déjà présentes : Facehugger en récupération droite, Mouche adulte, Orchidée fermée et Orchidée ouverte. Le détail des gardes, des 15 IDs concernés et des manques conservés figure dans [le reçu courant](PASS8_20261210.json). Les 34 PNG précédents restent identiques ; aucun cycle complet, personnage, route ou interaction n’est inventé.
+
+Le défaut de paquet indépendant était reproductible : le HTML Earth chargeait la voix par `/src/dlc-voice-v188.js` et une icône par `/assets/...`, alors que ces chemins appartenaient à l’hôte. Le graphe fermé importe maintenant deux copies exactes de la voix hôte ; le builder et l’admission imposent leur égalité. Les octets de l’icône existante sont embarqués dans le HTML. La décision propriétaire RM-5-b-2 continue de s’appliquer aux textes en univers, à FR/EN et au crédit.
+
+Vérifications actuelles : 1 273 tests de module réussis ; 57 raster/cycle de vie inclus ; 11 contrôles HTTP historiques réussis ; huit contrôles Chromium ciblés réussis. Une panne 503 d’une image est injectée et contrôlée précisément, sans ignorer les erreurs réseau inattendues. Le fichier autonome de 25 modules / 38 images fonctionne via HTTP FR/EN sans sous-requête. L’ouverture `file://` demeure bloquée par `ERR_BLOCKED_BY_ADMINISTRATOR` avant le démarrage du code. L’intégration globale reste à rejouer après le gel de la succession du fichier partagé V86 ; le résultat courant 15/16 est conservé comme tel.
+
+Le pilote ciblé est `scripts/qa-earth-creatures-pass8-20261210.py`. Il n’écrit pas dans le moteur après les fixtures initiales ; les captures de Canvas en pause sont des lectures, les atlas clair/sombre sont des aperçus détachés identifiés. Le menu hôte et ses retours sont vérifiés séparément par la coordination principale. Aucune certification de campagne complète ni fidélité 1:1 n’est revendiquée.
+
+---
+
 ## Historique conservé
 
 Le point initial de la PR78, commit `c3fd0cdc72c58a9a4fd89684c00dc64125cee80d`, conservait huit PNG et sept documents après une perte d’accès à l’exécuteur. Le répertoire temporaire a ensuite disparu. Cette continuation a restauré la base depuis GitHub et reconstruit les raccords ; le texte des anciennes notes reste consultable dans ce commit historique.
@@ -179,3 +191,12 @@ Le nouveau tee-shirt et pantalon marine de Curly proviennent de la photographie 
 Le sprite remplace seulement l’idle du **PNJ Curly déjà présent en R21, tâche AE-21, chapitre index 5**. Il exige ce contexte natif précis. Le costume de sauvetage C03 reste séparé et le joueur n’est pas remplacé. Aucun corps, dialogue, objectif, récompense ou volume physique n’est ajouté. Le repli Canvas garde les actions et les chargements refusés. Aucun `exact:true`. Validation courante : `verification.pass7_20261203`.
 
 Validation PASS7 ciblée rejouée : **49 tests raster + 4 de persistance**, dont les 46 anciens raster rejoués, puis **16 contrôles navigateur source et 7 captures**. Bureau et 390 px : déplacement clavier, interaction E, choix existant AE-21, export, rechargement/Continuer, conservation du catalogue de sauvetage et repli sous échec HTTP503 déclaré. Les comparaisons de chargement utilisent des doubles Image déclarés ; le parcours natif utilise un profil initial C06/R21 importé par l’interface et ne force ensuite aucun acteur, résultat ou horloge. Les 33 anciens PNG et lignes de manifeste sont conservés. Aucun build global ni parcours complet de campagne revendiqué.
+
+
+### Synchronisation commune finale de la voix — 10 décembre 2026
+
+Après le raccord anglais Blackout appliqué par la coordination principale, les **deux** modules de voix Earth ont été recopiés exactement depuis leurs sources communes. Le graphe/portable est reconstruit : **65 fichiers, 25 modules, 38 PNG**. Les deux copies du paquet construit correspondent également aux sources ; une corruption isolée d’un octet de chacune est refusée par le vrai builder dans deux fixtures de fichiers distinctes.
+
+Sur cette révision et avec les deux garde-côtés finales, **1 273 tests de module, 11 contrôles HTTP et huit contrôles Chromium ciblés passent**. La fixture positive de la Mouche commence désormais en récupération droite native de 1,1 seconde : l’ancienne attente en patrouille avait pris le côté gauche au premier tick et le PNG était correctement resté non demandé. Cet échec de fixture est conservé, sans mutation du moteur après entrée ni garde relâchée. Les dernières preuves additives sont dans `verification.voiceSyncFinal_20261210` du manifeste et du reçu PASS8 ; les anciennes empreintes et le refus administrateur `file://` restent historiques.
+
+La sélection de six contrôles d’intégration conserve cinq réussites et un échec au manifeste partagé AVP en cours de modification ; le contrôle global de succession attend le gel et le replay de la coordination. Il n’est pas transformé en réussite Earth globale. Aucun nouveau runtime ni asset n’est ajouté après cette synchronisation.

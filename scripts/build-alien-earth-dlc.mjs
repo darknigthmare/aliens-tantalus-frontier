@@ -21,6 +21,10 @@ async function regularFile(root, relative) {
 
 /** Read the closed local ES graph in dependency order, starting from the real UI. */
 export async function earthModuleGraphV12(root) {
+  for (const name of ['dlc-voice-v188.js', 'dlc-voice-texts-v188.js']) {
+    assert.deepEqual(await regularFile(moduleRoot(root), 'src/' + name), await regularFile(root, 'src/' + name),
+      'Earth expedition voice copy diverged: ' + name);
+  }
   const visited = new Map(), pending = new Set();
   async function visit(path) {
     if (visited.has(path)) return;

@@ -455,6 +455,29 @@ def complete_c12(page):
     report['nativeC12Observations'] = checkpoints
 
 
+def retreat_after_legacy_cocoon_presentation(page):
+    # A genuine older checkpoint can still owe the full Act IV CIN-50 replay.
+    # Its native 35s presentation owns pointer input; use its public skip button
+    # before retreating, sharing the original retreat's 30s wall-time budget.
+    deadline = time.monotonic() + 30
+
+    def remaining():
+        milliseconds = int((deadline - time.monotonic()) * 1000)
+        if milliseconds <= 0:
+            raise TimeoutError('Legacy Cocon presentation and retreat exceeded 30 seconds.')
+        return milliseconds
+
+    presentation = page.get_by_role('dialog', name='Les dernières images', exact=True)
+    visible = presentation.is_visible()
+    report['legacyCocoonPresentation'] = {'title': 'Les dernières images',
+        'presentAtNativeRetreat': visible, 'action': 'native-skip' if visible else 'already-finished',
+        'sharedRetreatBudgetMs': 30000}
+    if visible:
+        presentation.locator('button.cinematic-skip-v188').click(timeout=remaining())
+        presentation.wait_for(state='detached', timeout=remaining())
+    page.locator('#retreat-mission').click(timeout=remaining())
+
+
 source_start = manifest()
 (output / 'runtime-source-start-v163.json').write_text(json.dumps(source_start, indent=2))
 script = """import{createDefaultSave}from'./src/save.js';const s=createDefaultSave();s.needsPlayerCreationV84=false;s.player.name='QA Lethe V163';s.strategy.plannedCampaignId='special-c12-horde';s.worldId='world-05-lethe';s.scene='hub';s.settings.reducedMotion=false;console.log(JSON.stringify(s));"""
@@ -489,6 +512,9 @@ with sync_playwright() as pw:
 
         phase('C12 authored choice and actual insertion pause/reload')
         page.locator('#operation-launch').click()
+        # The unchanged default profile hears Velez before an operation exists.
+        reminder = page.locator('dialog.content-scene-v188').filter(has=page.get_by_role('heading', name='Sergent Velez · avant le départ', exact=True))
+        reminder.locator('[data-content-choice-v188="depart"]').click()
         page.locator('#mission-insertion-v62').wait_for(state='visible')
         capture(page, '02-c12-authored-briefing.png', '#mission-insertion-v62')
         advance_to(page, 'preparation')
@@ -550,7 +576,7 @@ with sync_playwright() as pw:
         legacy_state = observed(page)
         check('an older saved Cocon level bypasses the new opening and preserves its exact operation ownership', not legacy_state['insertionVisible'] and legacy_state['save']['strategy']['currentOperation']['insertionState'] is None and legacy_state['save']['strategy']['currentOperation']['id'] == mid['strategy']['currentOperation']['id'] and legacy_state['cocoon']['freed'] is True and abs(legacy_state['player']['x'] - mid['strategy']['currentOperation']['resumeState']['player']['x']) < 5)
         capture(page, '09-cocoon-native-legacy-resume.png')
-        page.locator('#retreat-mission').click(); open_plan(page)
+        retreat_after_legacy_cocoon_presentation(page); open_plan(page)
         check('legacy partial return cannot repay the previous C12 victory or become a full Cocon return', observed(page)['save']['letheContinuityV163']['chapters']['c12']['firstSuccess']['operationId'] == read_save['strategy']['lastOperation']['id'] and observed(page)['save']['letheContinuityV163']['chapters']['cocoon']['firstSuccess'] is None)
         capture(page, '10-dossier-retained-after-legacy-return.png', '[data-lethe-continuity]')
         check('native journey has no JavaScript exception or failed application request', not report['pageErrors'] and not report['httpErrors'] and not [r for r in report['requestFailures'] if r['failure'] != 'net::ERR_ABORTED'])

@@ -201,7 +201,7 @@ with sync_playwright() as pw:
         page.wait_for_function("()=>__ATF_V51__?.saveSystem.data.player.name==='QA CONVOY V161'")
         open_plan(page)
         page.locator('#operation-launch').click()
-        manifest_dialog = page.locator('dialog.m577-manifest-v188')
+        manifest_dialog = page.locator('dialog.m577-manifest-v188[aria-labelledby="m577-title-v188"]')
         manifest_dialog.wait_for(state='visible')
         manifest_choice = {'containers': int(manifest_dialog.locator('#m577-range-v188').input_value()),
                            'colonists': int(manifest_dialog.locator('#m577-seats-v188').inner_text()), 'resolved': False}
@@ -213,6 +213,9 @@ with sync_playwright() as pw:
         capture(page, '00-native-m577-manifest.png', 'dialog.m577-manifest-v188')
         manifest_dialog.locator('[data-m577-confirm]').click()
         manifest_dialog.wait_for(state='hidden')
+        # Velez is a separate native decision, after the signed M577 manifest.
+        reminder = page.locator('dialog.content-scene-v188').filter(has=page.get_by_role('heading', name='Sergent Velez · avant le départ', exact=True))
+        reminder.locator('[data-content-choice-v188="depart"]').click()
         page.locator('#mission-insertion-v62[data-insertion-phase="briefing"]').wait_for(state='visible')
         check('signing the unchanged displayed manifest persists its choice and launches the native convoy',
               observe(page)['save']['storyCampaignV188']['m577Manifest'] == manifest_choice

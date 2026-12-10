@@ -20,10 +20,13 @@ export const EARTH_JS_FILES_V12 = Object.freeze([
   'src/alien-earth-scenery-v4.js', 'src/alien-earth-security-art-v9.js', 'src/alien-earth-security-v9.js',
   'src/alien-earth-sensors-art-v6.js', 'src/alien-earth-sensors-v6.js',
   'src/alien-earth-services-v4.js', 'src/alien-earth-storage-v2.js', 'src/alien-earth-ui.js',
+  'src/dlc-voice-v188.js', 'src/dlc-voice-texts-v188.js',
 ]);
 // Closed runtime admission: files must exist and match the checked-out source.
 export const EARTH_RASTER_FILES_V12 = Object.freeze([
   'assets/raster-v12/mcsx.png', 'assets/raster-v12/species19-adult.png',
+  'assets/raster-v12/facehugger-rest.png', 'assets/raster-v12/fly-hover.png',
+  'assets/raster-v12/orchid-closed.png', 'assets/raster-v12/orchid-open.png',
   'assets/raster-v12/joe-mcsx-idle.png', 'assets/raster-v12/arthur-idle.png',
   'assets/raster-v12/wendy-idle.png', 'assets/raster-v12/kirsh-idle.png',
   'assets/raster-v12/curly-idle.png', 'assets/raster-v12/nibs-idle.png',
@@ -55,12 +58,14 @@ export const EARTH_SOURCE_ONLY_V12 = Object.freeze([
   EARTH_RECOVERY_V11,
   'scripts/build-alien-earth-dlc.mjs', 'scripts/public-alien-earth-dlc-admissions.mjs',
   'scripts/verify-alien-earth-integration-v12.mjs', 'scripts/qa-alien-earth-integration-v12.py',
+  'scripts/qa-earth-creatures-pass8-20261210.py',
   '.github/workflows/alien-earth-dlc.yml',
   'docs/development/ALIEN_EARTH_GITHUB_INTEGRATION_V12.md',
   'docs/development/alien-earth-v12/README.md', 'docs/development/alien-earth-v12/BIBLE.md',
   'docs/development/alien-earth-v12/CONTINUATION.md', 'docs/development/alien-earth-v12/manifest.json',
   'docs/development/alien-earth-v12/references.md', 'docs/development/alien-earth-v12/generation-ledger.json',
   'docs/development/alien-earth-v12/index.html', 'docs/development/alien-earth-v12/inventory.json',
+  'docs/development/alien-earth-v12/PASS8_20261210.json',
   'docs/development/alien-earth-v12/qa/browser-report.json',
   'docs/development/alien-earth-v12/qa/test-report.json',
   'docs/development/alien-earth-v12/qa/raster-review.png',
@@ -69,6 +74,8 @@ export const EARTH_SOURCE_ONLY_V12 = Object.freeze([
   EARTH_MODULE_ROOT_V12 + '/tests/lifecycle-v12.test.mjs',
   EARTH_MODULE_ROOT_V12 + '/tests/raster-v12.test.mjs',
   EARTH_MODULE_ROOT_V12 + '/src/alien-earth-raster-v12.js',
+  EARTH_MODULE_ROOT_V12 + '/src/dlc-voice-v188.js',
+  EARTH_MODULE_ROOT_V12 + '/src/dlc-voice-texts-v188.js',
 ]);
 const checkoutRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -132,6 +139,11 @@ export async function verifyEarthDlcV12(root, { built = false } = {}) {
     : [...reviewedEarthRecoveryV11().files.keys(), ...EARTH_SOURCE_ONLY_V12.filter(path => path.startsWith(EARTH_MODULE_ROOT_V12 + '/')),
       ...EARTH_RASTER_FILES_V12.map(path => EARTH_MODULE_ROOT_V12 + '/' + path)];
   assert.deepEqual(files.sort(), [...new Set(expected)].sort(), 'Incomplete Earth package');
+  for (const name of ['dlc-voice-v188.js', 'dlc-voice-texts-v188.js']) {
+    const local = join(root, tree, 'src', name);
+    const canonical = join(built ? checkoutRoot : root, 'src', name);
+    assert.deepEqual(await readFile(local), await readFile(canonical), 'Earth expedition voice copy diverged: ' + name);
+  }
   if (built) {
     for (const path of files) {
       const relative = path.slice(EARTH_RUNTIME_ROOT_V12.length + 1);

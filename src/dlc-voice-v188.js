@@ -27,6 +27,8 @@ export const EXPEDITION_FRAME_TARGETS_V188 = Object.freeze({
 });
 /** English Blackout: the reviewed page with its player text translated (scripts/build-alien-blackout-english-v188.mjs). */
 export const ALIEN_BLACKOUT_ENGLISH_PATH_V188 = '/dlc/expedition-voice/alien-blackout-en.html';
+/** Additive visual derivative; the reviewed V188 translation above keeps its bytes. */
+export const ALIEN_BLACKOUT_ENGLISH_ART_PATH_PASS8 = '/dlc/alien-blackout/visual-pass8-en.html';
 const HOST_PATHS = new Set(['/', '/index.html']);
 const ATTRIBUTES = ['title', 'aria-label', 'placeholder', 'alt'];
 const INSTALLED = Symbol.for('atf.expedition-voice.v188');

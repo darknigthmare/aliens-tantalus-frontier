@@ -288,6 +288,15 @@ def main():
                     check("Built host index exists", (root / "index.html").is_file())
                     page.goto(base + "/", wait_until="domcontentloaded")
                     page.locator("#title-start").click(timeout=60000)
+                    page.wait_for_function("() => !document.querySelector('#intro-v188') && ['title-dlc','title-river-of-pain'].some(id => { const el=document.getElementById(id); return el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'; })", timeout=60000)
+                    extensions = page.locator("#title-dlc")
+                    if extensions.is_visible():
+                        # Let the title's queued initial focus finish before
+                        # the real keyboard choice of the Extensions button.
+                        page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                        extensions.focus()
+                        page.keyboard.press("Enter")
+                    report["hostDlcMenuObservation"] = page.evaluate("() => ({state:document.querySelector('#title-screen')?.dataset.state, focusedControl:document.activeElement?.id, expansionMenuHidden:document.querySelector('#title-dlc-menu')?.hidden})")
                     page.locator("#title-river-of-pain").wait_for(state="visible", timeout=60000)
                     page.locator("#title-river-of-pain").click()
                     page.wait_for_url(base + ROUTE)
@@ -844,6 +853,50 @@ def main():
                 check('Real reload preserves earned beacon and exact native player state',observed(frame)==saved_beacon)
                 report['nativePass7Beacon']={'state':saved_beacon,'earlierObjectivesDeclared':['coordinates','tractor'],'earlierObjectivesEarnedThisRoute':False}
                 report['limitations'].append('Pass7 uses18 declared room/kind imports plus a physical tank approach and chapter3 beacon approach.24 renderer consumers are observed, with per-body screen bounds; this does not assert24 unobscured silhouettes. Four families have desktop/mobile native captures. Eight collidable variants and objective beacons remain native. D/W detour and E task are real; prior coordinates/tractor are declared, not earned here. Existing pressure-board journey is independently replayed above.')
+            if all(any(a['id']=='prop-'+kind for a in assets) for kind in ['antenna','pipe','cable']):
+                pass8_rooms=[('pad','antenna'),('ops','antenna'),('relay','antenna'),('aerial','antenna'),
+                    ('pump','pipe'),('service','pipe'),('processor6','pipe'),('approach','pipe'),('vent_med','pipe'),('drain','pipe'),
+                    ('pad','cable'),('power','cable'),('service','cable'),('plateau','cable'),('lift','cable'),
+                    ('vent_hab','cable'),('vent_med','cable'),('vent_survey','cable'),('nest','cable')]
+                decorative8=[];physical8=[];visible8=[]
+                for room_id,kind in pass8_rooms:
+                    import_prop_fixture(room_id,kind)
+                    frame.wait_for_function(r'''kind=>ROP_APP.simulation.room.props.filter(p=>p.kind===kind).every(p=>
+                      __ropPropObservation.calls[p.id]>0&&((p.collidable||p.footprint)
+                        ?__ropPropObservation.assets[p.id]===null:__ropPropObservation.assets[p.id]==='prop-'+kind))''',arg=kind)
+                    rows=frame.evaluate(r'''kind=>ROP_APP.simulation.room.props.filter(p=>p.kind===kind).map(p=>({
+                      room:ROP_APP.simulation.s.room,id:p.id,physical:!!(p.collidable||p.footprint),
+                      called:__ropPropObservation.calls[p.id]||0,asset:__ropPropObservation.assets[p.id]||null,
+                      bounds:__ropPropObservation.bounds[p.id]||null}))''',kind)
+                    check('Pass8 preserves actual '+kind+' presentation ownership in '+room_id,
+                        all(r['called']>0 and (r['asset'] is None if r['physical'] else r['asset']=='prop-'+kind) for r in rows))
+                    decorative8.extend(r for r in rows if not r['physical']);physical8.extend(r for r in rows if r['physical'])
+                    if (room_id,kind) in [('pad','antenna'),('pump','pipe'),('pad','cable')]:
+                        shown=[r for r in rows if not r['physical'] and r['bounds'] and r['bounds']['intersectsCanvas']]
+                        check('Pass8 '+kind+' has a real on-canvas body at desktop',bool(shown));visible8.extend(shown)
+                        screenshot('11-native-prop-'+kind+'.png')
+                        original_viewport=page.viewport_size
+                        page.set_viewport_size({'width':390,'height':844});frame.wait_for_timeout(160)
+                        check('Pass8 '+kind+' body intersects the real390px canvas',frame.evaluate("kind=>ROP_APP.simulation.room.props.some(p=>p.kind===kind&&__ropPropObservation.assets[p.id]==='prop-'+kind&&__ropPropObservation.bounds[p.id]?.intersectsCanvas)",kind))
+                        screenshot('11-mobile-prop-'+kind+'.png');page.set_viewport_size(original_viewport)
+                    page.keyboard.press('Escape');frame.evaluate('__ropStopPropObservation()')
+                report['nativePass8PropPlacements']=decorative8;report['protectedPass8PhysicalPlacements']=physical8
+                report['nativePass8OnCanvasSample']=visible8
+                check('All21 Pass8 decorative renderer consumers are observed',len(decorative8)==21 and len({r['id'] for r in decorative8})==21)
+                check('The physical processor pipe retains its original native body',len(physical8)==1 and physical8[0]['id']=='processor6-cover2' and physical8[0]['asset'] is None)
+                import_prop_fixture('processor6','pipe',True)
+                obstacle=frame.evaluate("()=>ROP_APP.simulation.room.props.find(p=>p.kind==='pipe'&&p.collidable)")
+                initial_x=frame.evaluate('ROP_APP.simulation.s.player.x')
+                page.keyboard.down('KeyD');page.wait_for_timeout(700);page.keyboard.up('KeyD')
+                blocked_x=frame.evaluate('ROP_APP.simulation.s.player.x')
+                check('Physical pipe blocks real D input at its unchanged footprint',initial_x<blocked_x<obstacle['x']-obstacle['footprint']['w']/2)
+                page.keyboard.down('KeyW');page.wait_for_timeout(700);page.keyboard.up('KeyW')
+                page.keyboard.down('KeyD');page.wait_for_timeout(1900);page.keyboard.up('KeyD')
+                detour=frame.evaluate('({x:ROP_APP.simulation.s.player.x,z:ROP_APP.simulation.s.player.z})')
+                check('Real depth input passes around the protected physical pipe',detour['x']>obstacle['x']+obstacle['footprint']['w']/2)
+                report['propFixtures'][-1]['movement']={'startX':initial_x,'blockedX':blocked_x,'afterDetour':detour,'nativeObstacle':obstacle['id']}
+                screenshot('11-native-pipe-detour.png');page.keyboard.press('Escape');frame.evaluate('__ropStopPropObservation()')
+                report['limitations'].append('Pass8 uses19 declared room/kind imports plus one physical pipe approach through the native save UI.21 decorative renderer consumers and one protected physical pipe are recorded, not21 fully unobscured silhouettes or a continuous campaign. Three families have desktop/mobile captures. Real D/W inputs test collision and detour; all earlier pressure, supply, beacon and save journeys are replayed independently above.')
             if not args.file_only:
                 frame.locator("#scene").focus()
                 page.keyboard.press("F6")

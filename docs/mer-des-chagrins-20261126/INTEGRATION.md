@@ -1,3 +1,11 @@
+# La Mer des Chagrins — édition visuelle 0.10.6, PASS8 du 10 décembre 2026
+
+**154 PNG, dont deux nouveaux sols, pour 294 041 261 octets.** La simulation reste en 0.10.0. Les deux matériaux se limitent au clip natif des huit salles médicales ou de bureaux ; ils ne complètent ni leurs parois ni leur architecture. Les 152 images et lignes complètes de métadonnées précédentes sont préservées.
+
+Preuve actuelle : **130/130 tests visuels**, 154 fichiers contrôlés, 302 fixtures Canvas dont 32 nouveaux cas de sol, et **9/9 contrôles d’un navigateur réel** avec commandes, opération du carottier, passage s02→s03, export/recharge et tactile. Les huit imports de salle et les deux pannes d’image sont déclarés séparément du parcours joué. Les [prompts](GENERATION_0_10_6.json), la [validation](VALIDATION_0_10_6.json) et la [bible courante](BIBLE_COMPLETION_20261126.md) précisent les limites. Aucun résultat de build global ou de fidélité canonique 1:1 n’est ajouté.
+
+Les sections suivantes conservent les résultats de leur édition historique.
+
 # La Mer des Chagrins — édition visuelle 0.10.5
 
 ## Résultat du 26 novembre 2026

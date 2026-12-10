@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition 0.10.5 : 152 PNG, dont 13 nouveaux, et 239 fiches détaillées.** Les 239 fiches et leurs contrats suivent toujours 576 travaux distincts. Chaque édition conserve ses chiffres, ses images et sa portée de preuve.
+**Édition 0.10.6 : 154 PNG, dont deux nouveaux sols, et 239 fiches détaillées.** Les 239 fiches et leurs contrats suivent toujours 576 travaux distincts. Chaque édition conserve ses chiffres, ses images et sa portée de preuve.
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,18 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+## Édition 0.10.6 — sols médicaux et bureaux, PASS8 du 10 décembre 2026
+
+Deux nouveaux PNG bruts illustrent uniquement le sol des six salles `medical` (s03, s06, s38, s40, s45, s49) et des deux salles `office` (s04, s08). Les 154 images représentent **294 041 261 octets**, dont **3 941 184 nouveaux**. Le clip, les deux présentations natives, les positions de monde, les murs, obstacles, acteurs, seuils et objectifs restent natifs. Les 152 sources et leurs métadonnées précédentes sont conservées. Les matières sont des adaptations du projet, fondées sur sa palette Canvas ; les extraits du roman ne fournissent aucun dessin coté de ces surfaces. Aucun stage complet ni fidélité globale 1:1 n’est déclaré achevé.
+
+Le registre courant garde **576 travaux : 540 ouverts, 28 partiels et huit résolus dans leur ancien périmètre**. Les deux tâches de sols deviennent partielles ; parois, plafonds, profondeur, preuves canoniques et parcours complets restent ouverts. La preuve 0.10.5 est conservée intégralement dans `editionHistory[0]`.
+
+La suite visuelle passe **130/130 tests** ; les 154 fichiers et les 152 lignes complètes historiques sont vérifiés. La QA Canvas décode 154 sources, en dessine effectivement 142 types et vérifie **302 cas préparés** : 270 cas de compatibilité rejoués plus 32 cas des nouveaux sols (huit salles × deux présentations × deux contrastes). Les seize captures de cette édition incluent les huit vues de salle, sept diagnostics et la planche posture/arme. Les pixels au-dessus du clip, les états et les sauvegardes des fixtures sont préservés.
+
+Le pilote navigateur distinct passe **9/9 contrôles**. Il joue réellement s01 ↔ s02, le carottier et le passage vers s03, observe le sol médical, puis contrôle pause, carte, codex, F6, export téléchargé, recharge et commandes tactiles. Huit départs supplémentaires sont des sauvegardes natives explicitement préparées et importées par l’UI ; ils ne sont pas un parcours continu. Dans un contexte neuf, les deux images de sol volontairement indisponibles laissent le sol natif, le clavier et la sauvegarde fonctionnels. Une requête de favicon absente du serveur source est consignée séparément des ressources du jeu. Aucun build global, cache hors ligne, matériel tactile physique ou achèvement de campagne n’est certifié par cette preuve.
+
+Voir les [prompts exacts](GENERATION_0_10_6.json), le [reçu final](VALIDATION_0_10_6.json) et la [planche des sols](canvas-0.10.6/interior-terrain-0.10.6.png). Les chiffres et preuves historiques suivants gardent leur édition.
 
 ## Édition 0.10.5 — production, raccords et vérification
 

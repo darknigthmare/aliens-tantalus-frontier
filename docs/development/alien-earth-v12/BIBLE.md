@@ -1,5 +1,26 @@
 # Alien: Earth — bible de contenu et suivi V12
 
+## État courant — PASS8 du 10 décembre 2026
+
+La production contient **38 PNG originaux : 25 variantes humaines pour 24 personnages, huit accessoires, une Tique et quatre nouvelles poses de créatures**. Sullivan reste sans image individuelle attribuable. Aucun personnage ni lieu nouveau n’est ajouté ; le monde conserve ses 70 salles, 958 placements de props et 212 enregistrements de portail. **Aucune image n’est certifiée 1:1.** Les sections historiques gardent leurs propres dates et comptages.
+
+| Nouvel original | Consommateur natif borné | Manques conservés |
+| --- | --- | --- |
+| Facehugger au repos | Cinq IDs hors conduits, récupération `cooldown`, côté droit uniquement | Marche, attaque, saut, côté opposé et trois corps en conduits |
+| Mouche adulte | Huit IDs, côté droit, une pose avec le mouvement et le balancement natifs | Battement d’ailes, inflation/projection, vues opposées et cycle complet |
+| Orchidée fermée | EN-26 / EN-45, attente et recherche natives | Variantes intermédiaires et vues opposées |
+| Orchidée ouverte | Mêmes IDs, préparation/récupération natives | Transitions, cycle d’attaque complet, vérification métrique à l’écran |
+
+Ces quatre originaux RGBA sont conservés sans retouche de pixels. Aucun nouveau dessin n’est miroité. Les collisions, dommages, effets, ombres utiles, tige de plafond, décalage de récupération de l’orchidée et modes du moteur restent natifs ; un chargement d’image refusé rend la main au dessin Canvas existant. L’orchidée fermée reste partiellement masquée par les feuillages de premier plan de R26. Les concepts Wētā ne constituent pas une preuve du modèle définitif dans tous les plans. Les corps de l’Œil — mouton observé et humain infecté — restent distincts des concepts du parasite libre.
+
+Le vrai builder produit **65 fichiers, 25 modules JS et 38 PNG**. Deux copies exactes des modules de voix V188 entrent dans le graphe fermé, avec contrôle d’égalité des octets ; l’icône existante est embarquée. La voix en univers, les textes FR/EN et le vrai crédit décidés par le propriétaire sont conservés. Les anciens chemins absolus absents du paquet Earth seul ne provoquent plus de 404 dans le QA HTTP.
+
+La suite complète du module passe **1 273/1 273 tests**, dont les **57 tests raster/cycle de vie**. Les **11 contrôles HTTP historiques** et **huit contrôles Chromium ciblés** passent ; ces groupes ont des portées distinctes et ne constituent pas un parcours intégral des huit chapitres. Les quatre sauvegardes de scènes sont des fixtures initiales déclarées, suivies de vraies commandes, pauses et reprises. Le même fichier autonome fonctionne via HTTP en FR/EN sans sous-requête ; son ouverture `file://` est refusée par la politique administrateur de Chromium avant JavaScript. Le contrôle final de succession partagée demeure en attente du gel des fichiers communs : ses 15 autres cas passent, sans relâcher la garde.
+
+[Reçu courant détaillé, empreintes et limites](PASS8_20261210.json) · [Manifeste](manifest.json) · [Références](references.md) · [Journal de génération](generation-ledger.json). Les quatre images n’achèvent ni les animations, ni les variantes de tenue, ni les arrière-plans des salles, véhicules ou textures planétaires.
+
+---
+
 Mise à jour du 3 décembre 2026. Cette bible décrit le module effectivement récupéré, les ressources produites et leurs usages réels. Les plans, dialogues et paramètres ludiques restent une adaptation ; aucune certification globale de fidélité 1:1 n’est attribuée.
 
 ## État de cette révision
@@ -418,3 +439,12 @@ Le nouveau tee-shirt et pantalon marine de Curly proviennent de la photographie 
 Le sprite remplace seulement l’idle du **PNJ Curly déjà présent en R21, tâche AE-21, chapitre index 5**. Il exige ce contexte natif précis. Le costume de sauvetage C03 reste séparé et le joueur n’est pas remplacé. Aucun corps, dialogue, objectif, récompense ou volume physique n’est ajouté. Le repli Canvas garde les actions et les chargements refusés. Aucun `exact:true`. Validation courante : `verification.pass7_20261203`.
 
 Validation PASS7 ciblée rejouée : **49 tests raster + 4 de persistance**, dont les 46 anciens raster rejoués, puis **16 contrôles navigateur source et 7 captures**. Bureau et 390 px : déplacement clavier, interaction E, choix existant AE-21, export, rechargement/Continuer, conservation du catalogue de sauvetage et repli sous échec HTTP503 déclaré. Les comparaisons de chargement utilisent des doubles Image déclarés ; le parcours natif utilise un profil initial C06/R21 importé par l’interface et ne force ensuite aucun acteur, résultat ou horloge. Les 33 anciens PNG et lignes de manifeste sont conservés. Aucun build global ni parcours complet de campagne revendiqué.
+
+
+### Synchronisation commune finale de la voix — 10 décembre 2026
+
+Après le raccord anglais Blackout appliqué par la coordination principale, les **deux** modules de voix Earth ont été recopiés exactement depuis leurs sources communes. Le graphe/portable est reconstruit : **65 fichiers, 25 modules, 38 PNG**. Les deux copies du paquet construit correspondent également aux sources ; une corruption isolée d’un octet de chacune est refusée par le vrai builder dans deux fixtures de fichiers distinctes.
+
+Sur cette révision et avec les deux garde-côtés finales, **1 273 tests de module, 11 contrôles HTTP et huit contrôles Chromium ciblés passent**. La fixture positive de la Mouche commence désormais en récupération droite native de 1,1 seconde : l’ancienne attente en patrouille avait pris le côté gauche au premier tick et le PNG était correctement resté non demandé. Cet échec de fixture est conservé, sans mutation du moteur après entrée ni garde relâchée. Les dernières preuves additives sont dans `verification.voiceSyncFinal_20261210` du manifeste et du reçu PASS8 ; les anciennes empreintes et le refus administrateur `file://` restent historiques.
+
+La sélection de six contrôles d’intégration conserve cinq réussites et un échec au manifeste partagé AVP en cours de modification ; le contrôle global de succession attend le gel et le replay de la coordination. Il n’est pas transformé en réussite Earth globale. Aucun nouveau runtime ni asset n’est ajouté après cette synchronisation.

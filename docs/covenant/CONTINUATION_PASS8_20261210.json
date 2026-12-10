@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "title": "Covenant — PASS8 current continuation receipt",
+  "baselineCommit": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+  "historicalBible": "docs/covenant/BIBLE_COVENANT_V025.json",
+  "historicalBibleUnchanged": true,
+  "exact": false,
+  "verified1to1": false,
+  "production": {
+    "pngs": 203,
+    "runtimePngs": 147,
+    "catalogueOnlyPngs": 56,
+    "cycleObjects": 14,
+    "distinctWalkGroups": 13,
+    "animationPhases": 112,
+    "movingProfilesWithoutWalk": [
+      "ankor",
+      "cole",
+      "david",
+      "hallett",
+      "ledward",
+      "lope",
+      "rosenthal"
+    ],
+    "newAdmittedPngs": 0,
+    "newCycles": 0,
+    "certified1to1Images": 0
+  },
+  "stoppedGeneration": {
+    "identity": "Daniels, work costume, run",
+    "attemptedParallelCalls": 8,
+    "previouslySubmittedOutputsRetainedOutsideProduction": 7,
+    "missingPhase": 4,
+    "refusal": {
+      "httpStatus": 400,
+      "stage": "input",
+      "category": "violence"
+    },
+    "action": "All further attempts stopped; no reformulation, reference change, provider change or partial cycle admission.",
+    "exactProviderErrorTextRetained": false,
+    "exactPromptPayloadRetained": false,
+    "limitation": "The current record retains the refusal category/status and original output hashes, not a purported verbatim provider message or reconstructed prompt. Private request identifiers remain outside source.",
+    "productionCredit": 0,
+    "candidateSha256": [
+      {
+        "phase": 1,
+        "sha256": "4f4ad28d5c65dd599f7f582ffaad611548ee155f2d054c94ba16edc7f774b29b",
+        "bytes": 1713391
+      },
+      {
+        "phase": 2,
+        "sha256": "0440f664277267b38245cabf6306d9314fccc2bc8ecc350e249b924716c57ab7",
+        "bytes": 1753751
+      },
+      {
+        "phase": 3,
+        "sha256": "32766763c4ef1a0f7b4e181ca8b9108291d89bf839e7f11c0fd2df1c978d5517",
+        "bytes": 1793618
+      },
+      {
+        "phase": 5,
+        "sha256": "6dc4226fd08311e42f8d4a9deb210092508fe1041e6715a393ae96ff72437e29",
+        "bytes": 1764887
+      },
+      {
+        "phase": 6,
+        "sha256": "9a03ae4633740ca25d928b0ecadaaa958a1c7c75c44fa46b1f1a5889e10900d1",
+        "bytes": 1726865
+      },
+      {
+        "phase": 7,
+        "sha256": "b2975edacc8b630eaebbcbdc2ff70bda851d591926f69d9ccfdd8dc124a96bc6",
+        "bytes": 1759835
+      },
+      {
+        "phase": 8,
+        "sha256": "8a8d806ada4a7f5cbe04fadec76c66cf8d904560c525574ddc1d87ea6d547a13",
+        "bytes": 1785329
+      }
+    ]
+  },
+  "independentIrisInvestigation": {
+    "candidateIds": [
+      "prop-juggernaut-bay-iris-closed",
+      "prop-juggernaut-bay-iris-open"
+    ],
+    "currentAdmission": "catalogue-only in V025; neither is in the runtime registry",
+    "nativeRoomsInspected": [
+      "juggernaut",
+      "pilot"
+    ],
+    "nativeThresholds": {
+      "juggernaut-forest": "arch/end-wall/biomechanical",
+      "juggernaut-medlander": "arch/end-wall/biomechanical",
+      "juggernaut-pilot": "arch/rear-wall/biomechanical",
+      "pilot-juggernaut": "arch/end-wall/biomechanical"
+    },
+    "nativeSource": "modules/covenant/dlc/covenant/content.js",
+    "renderer": "modules/covenant/dlc/covenant/threshold-art.js",
+    "stateFinding": "Generic human/stone sliding doors use door.amount; these four biomechanical arches are not an identified iris occurrence. No iris-specific prop or consumer exists in the source registry, content or renderer.",
+    "remainingIntermediateImages": 3,
+    "action": "No new iris animation generated or attached to unrelated passages. Source attribution and an actual native consumer/physical placement are still required.",
+    "newRuntimePropOccurrences": 0
+  },
+  "preservation": {
+    "all203PngsMatchHistoricalBibleSha256": true,
+    "allOldCycleAndRuntimeSourcesUnchangedInThisDomain": true,
+    "historicalBibleSha256": "0b435340283dd990de6034609b7a425f22985aaf904cec3e38397304ebd5ecee",
+    "runtimeManifestSha256": "e06d710e4fce1853ca61c14b8f6d495adb9d9df2a0de398211a62da56f76a99d",
+    "note": "Global navigation QA changes are coordinated by root separately."
+  },
+  "remainingWork": [
+    "Seven mobile profiles still lack admitted walking images; armed profiles require their existing weapon contract.",
+    "All four player run profiles remain incomplete; the stopped Daniels batch is not production.",
+    "Three iris intermediate poses remain without a demonstrated native consumer.",
+    "Catalogue props, complete action/directional/costume states, room backgrounds and all exact-film claims remain scoped by V025."
+  ]
+}

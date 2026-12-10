@@ -143,7 +143,7 @@
         try { this.text(text, position.x + x * scale, position.y + y * scale, size * scale, color, 'center'); }
         finally { this.ctx.restore(); }
       }
-      if (drawn && ['bed', 'tank', 'beacon'].includes(prop.kind)) {
+      if (drawn && ['bed', 'tank', 'beacon', 'antenna'].includes(prop.kind)) {
         // Keep the exact native state surfaces above the illustrated body.
         // In particular a collapse changes the blanket and beacon signal;
         // baking either colour into a static PNG would lose that information.

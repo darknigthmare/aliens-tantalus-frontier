@@ -364,7 +364,7 @@ export function getXenoTrialsExitViewV157(match,fighter,state,reducedMotion=fals
  if(!p||![p.startX,p.endX,p.travelMs].every(Number.isFinite)||p.travelMs<=0||![-1,1].includes(p.direction))return null;
  if(p.atlasPathV220 ? !matchesXenoTrialsDrawnExitV220(match,fighter,p) : !rig||p.rigId!==rig.id)return null;
  const omitted=reducedMotion||state.reducedMotion||state.skipped;
- let exitElapsed=state.elapsedMs;
+ let exitElapsed=state.elapsedMs, exitHold=0;
  if (p.survivalV225 || state.survivalV225) {
   const hold = state.survivalV225?.holdMs;
   if (state.id !== survivalExitIdV225 || hold !== survivalHoldV225(match.fighters) || state.participants.length !== 2
@@ -377,9 +377,13 @@ export function getXenoTrialsExitViewV157(match,fighter,state,reducedMotion=fals
     settlingV225: { progress, renderY, ground, settled: progress === 1 },
     complete: Boolean(omitted), visible: true, canonExact: false, fullLocomotion: false };
   }
+  exitHold = hold;
   exitElapsed -= hold;
  }
- const travel=omitted?1:clamp((exitElapsed-XENO_TRIALS_EXIT_V157.turnMs)/p.travelMs);
+ // Compare the native clock with its additive deadline before normalizing.
+ // Subtraction/division can round the exact terminal instant just below one.
+ const arrivalMs=exitHold+XENO_TRIALS_EXIT_V157.turnMs+p.travelMs;
+ const travel=omitted||state.elapsedMs>=arrivalMs?1:clamp((exitElapsed-XENO_TRIALS_EXIT_V157.turnMs)/p.travelMs);
  // A short acceleration keeps the first planted foot from jerking. Travel is
  // measured from the same curve by the gait, rather than a second wall clock.
  const ramp=.06,distanceProgress=travel<ramp?travel*travel/(2*ramp)/(1-ramp/2):(travel-ramp/2)/(1-ramp/2);

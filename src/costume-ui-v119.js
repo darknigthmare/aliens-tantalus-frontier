@@ -1,4 +1,5 @@
 import { PLAYER_COSTUME_OUTFITS_V186 } from './player-costume-parts-v186.js';
+import { getDocumentedCostumeGarmentV187 } from './player-costume-parts-v187.js';
 import { PLAYER_COSTUME_OUTFITS_V185 } from './player-costume-parts-v185.js';
 import { PLAYER_COSTUME_OUTFITS_V184 } from './player-costume-parts-v184.js';
 import { PLAYER_COSTUME_OUTFITS_V183 } from './player-costume-parts-v183.js';
@@ -52,6 +53,7 @@ export function buildCostumeArchivesModelV119({ save={}, COSTUMES=[], filters={}
 export function renderCostumeArchiveCardV119(entry,{ selectedId=null,appearanceSlots=null,locked=false,COSTUMES=[],getSkin=getPlayerCostumeSkinV119 }={}) {
   const ready=canEquipCostumeV119(entry.id,COSTUMES);
   const outfit=getCostumeOutfitV165(entry.id);
+  const garment=getDocumentedCostumeGarmentV187(entry.id);
   const selected=selectedId===entry.id && (!outfit || (appearanceSlots
     && Object.entries(outfit.slots).every(([slot,id])=>appearanceSlots[slot]===id)));
   const appearancePreset=getPlayerAppearancePresetV129(appearancePresetByCostumeV129[entry.id]);
@@ -62,6 +64,7 @@ export function renderCostumeArchiveCardV119(entry,{ selectedId=null,appearanceS
     && atlas.sourceWidth>0 && atlas.sourceHeight>0 && source.x>=0 && source.y>=0 && source.width>0 && source.height>0
     && source.x+source.width<=atlas.sourceWidth && source.y+source.height<=atlas.sourceHeight;
   const preview=validPreview ? `<svg class="costume-archive-preview-v119" viewBox="${source.x} ${source.y} ${source.width} ${source.height}" role="img" aria-label="${escapeHtml(entry.name)} · ${outfit?'illustration de référence de la tenue':'aperçu dédié adapté'}" preserveAspectRatio="xMidYMax meet"><image href="${escapeHtml(atlas.path)}" width="${atlas.sourceWidth}" height="${atlas.sourceHeight}" /></svg>${outfit?'<p class="costume-archive-reference-v119">Illustration de la tenue ; l’arme portée vient de votre dotation.</p>':''}`
+    : garment ? '<div class="costume-archive-missing-v119"><strong>HAUT DISPONIBLE À L’ARMURERIE</strong><span>Torse et manches séparés ; pantalon et chaussures encore à documenter.</span></div>'
     : appearancePreset ? '<div class="costume-archive-missing-v119"><strong>PIÈCES DISPONIBLES À L’ARMURERIE</strong><span>Tenue complète à préparer, puis à personnaliser pièce par pièce.</span></div>'
       : `<div class="costume-archive-missing-v119"><strong>${ready?'APERÇU DÉDIÉ INDISPONIBLE':'VISUEL DÉDIÉ ABSENT'}</strong><span>${ready?'Aucune image de substitution affichée.':'Référence conservée · tenue non équipable.'}</span></div>`;
   const layers=entry.layers || {},url=typeof entry.source?.url==='string' && /^https:\/\//.test(entry.source.url) ? entry.source.url : null;
@@ -69,7 +72,7 @@ export function renderCostumeArchiveCardV119(entry,{ selectedId=null,appearanceS
     ['Accessoires',Array.isArray(layers.accessories)?layers.accessories.join(' · '):null]].filter(([,value])=>value);
   return `<article class="costume-archive-card-v119 ${selected?'selected':''}" data-archive-costume="${escapeHtml(entry.id)}">
     <header><span class="eyebrow">${escapeHtml(entry.sourceWork)}</span><h3>${escapeHtml(entry.name)}</h3><p>${escapeHtml(entry.sourceCharacter)} · ${escapeHtml(entry.sourceFaction)} · ${escapeHtml(entry.era)}</p></header>
-    ${preview}${outfit?.variantLabel?`<p class="costume-archive-variant-v186">${escapeHtml(outfit.variantLabel)}</p>`:''}<p class="costume-archive-status-v119">${outfit?'TENUE MODULAIRE ADAPTÉE · ÉQUIPABLE':ready?'ATLAS JOUEUR DÉDIÉ ADAPTÉ · ÉQUIPABLE':appearancePreset?'TENUE EN PIÈCES SÉPARÉES · ARMURERIE':'VISUEL ABSENT · NON ÉQUIPABLE'}</p>
+    ${preview}${outfit?.variantLabel?`<p class="costume-archive-variant-v186">${escapeHtml(outfit.variantLabel)}</p>`:''}<p class="costume-archive-status-v119">${outfit?'TENUE MODULAIRE ADAPTÉE · ÉQUIPABLE':ready?'ATLAS JOUEUR DÉDIÉ ADAPTÉ · ÉQUIPABLE':garment?'HAUT ADAPTÉ DISPONIBLE · UNIFORME COMPLET INDISPONIBLE':appearancePreset?'TENUE EN PIÈCES SÉPARÉES · ARMURERIE':'VISUEL ABSENT · NON ÉQUIPABLE'}</p>
     <dl>${parts.map(([label,value])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>
     <p>${escapeHtml(typeLabels[entry.type] || entry.type)} · Cosmétique uniquement, aucun bonus de combat déduit.</p>
     <p class="costume-archive-reference-v119">${entry.referenceStatus==='documented-primary-reference'?'Référence documentaire disponible':'Référence visuelle à documenter'}${url?` · <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">CONSULTER LA SOURCE</a>`:''}</p>

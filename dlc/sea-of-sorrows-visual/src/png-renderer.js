@@ -363,10 +363,10 @@
   R.floor = function (t) {
     fallback('floor', this, arguments);
     const kind = this.game.room.kind;
-    if (!['sand', 'silica', 'hive'].includes(kind)) return;
+    if (!['sand', 'silica', 'hive', 'medical', 'office'].includes(kind)) return;
     const png = asset('terrain', kind);
     if (!png || !png.entry.terrainScope?.includes(kind)) return;
-    const c = this.ctx, spacing = 440;
+    const c = this.ctx, spacing = ['medical', 'office'].includes(kind) ? 140 : 440;
     c.save(); c.beginPath(); c.rect(0, this.H * .605, this.W, this.H * .395); c.clip();
     c.globalAlpha *= this.highContrast ? .2 : .38;
     // Fixed world positions prevent texture swimming when the camera moves.

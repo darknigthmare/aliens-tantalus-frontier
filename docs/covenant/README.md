@@ -1,3 +1,11 @@
+# État courant — 10 décembre 2026
+
+La bible actuelle reste **V025 : 203 PNG, 147 admis au rendu, 56 au catalogue**, 14 objets de cycles / 13 groupes de marche. [Le reçu PASS8](CONTINUATION_PASS8_20261210.json) conserve ce comptage : aucun nouveau cycle Covenant n’est promu. Un lot de course de Daniels s’est arrêté après le refus d’une phase ; les sept résultats déjà soumis restent hors production, sans nouvelle tentative.
+
+Les trois vues intermédiaires de l’iris restent ouvertes : les passages natifs du Juggernaut sont des arches, sans consommateur identifié pour cet iris. Aucun remplacement de porte ou raccord physique n’est inventé. Les 203 PNG historiques correspondent toujours à leurs empreintes V025. Les sections antérieures ci-dessous conservent leurs comptes historiques.
+
+---
+
 # Alien: Covenant — continuation V018
 
 La continuation ajoute **un sas latéral orange retenu au catalogue**. La grande porte terminale est conservée séparément comme **candidat documentaire à réviser** : son rapport de silhouette vaut 2,319:1 pour une cible indicative d’environ 2,8:1 (écart −17,17 %) et son graphisme rouge reste à reprendre. La famille de décor n’est pas déclarée terminée.

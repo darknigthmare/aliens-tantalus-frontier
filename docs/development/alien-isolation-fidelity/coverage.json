@@ -24,8 +24,9 @@
     "optionalTasks": 32,
     "logs": 57,
     "generatedPng": 51,
-    "runtimePng": 29,
-    "candidatePng": 22
+    "runtimePng": 38,
+    "candidatePng": 13,
+    "retainedSourceArchiveCopies": 9
   },
   "structuralSpatialAudit": {
     "schema": 1,
@@ -21522,9 +21523,7 @@
       "exact": false,
       "originalDlcCharacter": false,
       "scope": "Le rôle décrit est celui du contenu V0.8 ; un portrait ne prouve pas la présence d’un acteur physique.",
-      "sourceCandidateAssets": [
-        "amanda-portrait"
-      ]
+      "sourceCandidateAssets": []
     },
     {
       "name": "Christopher Samuels",
@@ -21580,9 +21579,7 @@
       "exact": false,
       "originalDlcCharacter": false,
       "scope": "Le rôle décrit est celui du contenu V0.8 ; un portrait ne prouve pas la présence d’un acteur physique.",
-      "sourceCandidateAssets": [
-        "kuhlman-portrait"
-      ]
+      "sourceCandidateAssets": []
     },
     {
       "name": "Dr Morley",
@@ -21614,9 +21611,7 @@
       "exact": false,
       "originalDlcCharacter": false,
       "scope": "Le rôle décrit est celui du contenu V0.8 ; un portrait ne prouve pas la présence d’un acteur physique.",
-      "sourceCandidateAssets": [
-        "ricardo-portrait"
-      ]
+      "sourceCandidateAssets": []
     },
     {
       "name": "Henry Marlow",
@@ -21639,9 +21634,7 @@
       "exact": false,
       "originalDlcCharacter": false,
       "scope": "Le rôle décrit est celui du contenu V0.8 ; un portrait ne prouve pas la présence d’un acteur physique.",
-      "sourceCandidateAssets": [
-        "foster-portrait"
-      ]
+      "sourceCandidateAssets": []
     },
     {
       "name": "APOLLO",
@@ -21894,8 +21887,8 @@
         "g_hazard",
         "t_galley"
       ],
-      "generatedAsset": null,
-      "generatedPlacementCount": 0,
+      "generatedAsset": "supply-case-closed",
+      "generatedPlacementCount": 78,
       "originalSvgRetained": true,
       "collisionsChanged": false
     },
@@ -21988,8 +21981,8 @@
       "rooms": [
         "t_cryo"
       ],
-      "generatedAsset": null,
-      "generatedPlacementCount": 0,
+      "generatedAsset": "torrens-cryopod",
+      "generatedPlacementCount": 3,
       "originalSvgRetained": true,
       "collisionsChanged": false
     },
@@ -22283,8 +22276,8 @@
         "g_hazard",
         "t_galley"
       ],
-      "generatedAsset": null,
-      "generatedPlacementCount": 0,
+      "generatedAsset": "locker-closed",
+      "generatedPlacementCount": 75,
       "originalSvgRetained": true,
       "collisionsChanged": false
     },
@@ -22880,8 +22873,8 @@
         "sc_station",
         "h_galleria_low"
       ],
-      "generatedAsset": null,
-      "generatedPlacementCount": 0,
+      "generatedAsset": "vending-hot-food",
+      "generatedPlacementCount": 5,
       "originalSvgRetained": true,
       "collisionsChanged": false
     },
@@ -23921,6 +23914,192 @@
           "g_hazard.v08.p06",
           "t_galley.v08.p06"
         ]
+      },
+      {
+        "kind": "locker",
+        "asset": "locker-closed",
+        "propIds": [
+          "t_cryo.p06",
+          "t_bridge.p06",
+          "t_sas.p05",
+          "s_airlock.p05",
+          "s_terminal.p08",
+          "s_shop.p05",
+          "s_baggage.p06",
+          "s_axel.p05",
+          "s_transit.p09",
+          "y_lobby.p08",
+          "y_archive.p06",
+          "y_workshop.p05",
+          "c_reception.p06",
+          "c_control.p08",
+          "c_server.p06",
+          "m_reception.p07",
+          "m_corridor.p04",
+          "m_corridor.p09",
+          "m_corridor.p10",
+          "m_morley.p06",
+          "m_pharmacy.p07",
+          "m_coolant.p06",
+          "d_warehouse.p07",
+          "d_lift.p05",
+          "w_bureau.p09",
+          "w_cells.p05",
+          "g_control.p06",
+          "g_lab.p06",
+          "a_access.p06",
+          "a_labo.p06",
+          "a_samuels.p08",
+          "a_core.p06",
+          "r_entry.p07",
+          "r_alpha.p06",
+          "r_hive.p08",
+          "r_beta.p06",
+          "n_dock.p05",
+          "n_bridge.p06",
+          "n_engine.p06",
+          "e_sas.p05",
+          "t_return.p06",
+          "m_staff.p03",
+          "m_staff.p04",
+          "m_sterile.p04",
+          "d_relay.p03",
+          "d_gantry.p00",
+          "d_gantry.p01",
+          "a_service.p04",
+          "r_observation.p03",
+          "g_observation.v03.04",
+          "g_plenum.v03.04",
+          "n_coolant.v03.06",
+          "n_service.v03.00",
+          "m_records.v04.04",
+          "m_isolation.v04.05",
+          "e_lockers.v04.05",
+          "m_triage.v05.03",
+          "m_triage.v05.04",
+          "m_refuge.v05.03",
+          "m_refuge.v05.04",
+          "d_changing.v05.03",
+          "d_changing.v05.04",
+          "d_refuge.v05.03",
+          "d_refuge.v05.04",
+          "sc_station.v08.p03",
+          "h_galleria_low.v08.p03",
+          "h_galleria_high.v08.p03",
+          "h_habitation.v08.p03",
+          "h_upper.v08.p03",
+          "m_morgue.v08.p03",
+          "d_fluid.v08.p03",
+          "d_orientation.v08.p03",
+          "r_maintenance.v08.p03",
+          "g_hazard.v08.p03",
+          "t_galley.v08.p03"
+        ]
+      },
+      {
+        "kind": "case",
+        "asset": "supply-case-closed",
+        "openedAsset": "supply-case-open",
+        "propIds": [
+          "t_cryo.p05",
+          "t_cryo.p08",
+          "t_bridge.p08",
+          "t_sas.p07",
+          "s_airlock.p07",
+          "s_terminal.p07",
+          "s_terminal.p10",
+          "s_shop.p04",
+          "s_shop.p07",
+          "s_shop.optional",
+          "s_baggage.p08",
+          "s_axel.p07",
+          "s_transit.p11",
+          "y_lobby.p10",
+          "y_archive.p08",
+          "y_workshop.p07",
+          "c_reception.p05",
+          "c_reception.p08",
+          "c_control.p10",
+          "c_server.p08",
+          "m_reception.p09",
+          "m_corridor.p06",
+          "m_morley.p05",
+          "m_morley.p08",
+          "m_pharmacy.p06",
+          "m_pharmacy.p09",
+          "m_coolant.p08",
+          "d_warehouse.p09",
+          "d_lift.p07",
+          "w_bureau.p07",
+          "w_bureau.p11",
+          "w_cells.p07",
+          "g_control.p08",
+          "g_lab.p08",
+          "a_access.p08",
+          "a_labo.p08",
+          "a_samuels.p10",
+          "a_core.p08",
+          "r_entry.p05",
+          "r_entry.p09",
+          "r_alpha.p08",
+          "r_hive.p10",
+          "r_beta.p08",
+          "n_dock.p07",
+          "n_bridge.p08",
+          "n_engine.p08",
+          "e_sas.p07",
+          "t_return.p08",
+          "m_staff.p06",
+          "m_sterile.p05",
+          "m_sterile.optional",
+          "d_relay.p04",
+          "d_gantry.p02",
+          "d_gantry.optional",
+          "a_service.p05",
+          "r_observation.p04",
+          "g_observation.v03.05",
+          "g_plenum.v03.05",
+          "n_coolant.v03.07",
+          "n_service.v03.01",
+          "m_records.v04.05",
+          "m_isolation.v04.06",
+          "e_lockers.v04.06",
+          "m_triage.v05.05",
+          "m_refuge.v05.05",
+          "d_changing.v05.05",
+          "d_refuge.v05.05",
+          "sc_station.v08.p05",
+          "h_galleria_low.v08.p05",
+          "h_galleria_high.v08.p05",
+          "h_habitation.v08.p05",
+          "h_upper.v08.p05",
+          "m_morgue.v08.p05",
+          "d_fluid.v08.p05",
+          "d_orientation.v08.p05",
+          "r_maintenance.v08.p05",
+          "g_hazard.v08.p05",
+          "t_galley.v08.p05"
+        ]
+      },
+      {
+        "kind": "cryopod",
+        "asset": "torrens-cryopod",
+        "propIds": [
+          "t_cryo.p00",
+          "t_cryo.p01",
+          "t_cryo.p02"
+        ]
+      },
+      {
+        "kind": "vending",
+        "asset": "vending-hot-food",
+        "propIds": [
+          "s_terminal.p04",
+          "s_transit.p04",
+          "y_lobby.p04",
+          "sc_station.v08.p01",
+          "h_galleria_low.v08.p01"
+        ]
       }
     ],
     "ui": [
@@ -23983,6 +24162,22 @@
       {
         "name": "Henry Marlow",
         "asset": "marlow-portrait"
+      },
+      {
+        "name": "Amanda Ripley",
+        "asset": "amanda-portrait"
+      },
+      {
+        "name": "Ricardo",
+        "asset": "ricardo-portrait"
+      },
+      {
+        "name": "Dr Kuhlman",
+        "asset": "kuhlman-portrait"
+      },
+      {
+        "name": "Catherine Foster",
+        "asset": "foster-portrait"
       }
     ]
   },
@@ -24431,12 +24626,12 @@
       "id": "locker-closed",
       "label": "Casier personnel · fermé",
       "category": "Décor et mobilier",
-      "path": "docs/development/alien-isolation-fidelity/candidates/locker-closed.png",
-      "runtimeIntegrated": false,
+      "path": "dlc/alien-isolation/fidelity/assets/locker-closed.png",
+      "runtimeIntegrated": true,
       "sha256": "ff42d805f0a56bc2af6b392e7fa0398cf48b3831ce53ed6ee828ca3c7320c8f7",
       "bytes": 1301081,
-      "use": "Candidat préservé dans la récupération locale précédente, exclu de la distribution du jeu.",
-      "remainingWork": "Raccordement aux états et aux identifiants du moteur à vérifier ; cette consolidation documentaire ne change pas son admission."
+      "use": "Raccord au dossier existant ou au prop natif et à son état déjà implémenté ; aucun nouveau personnage ni mécanisme.",
+      "remainingWork": "Comparaison franchise fine et géométrie 1:1 toujours ouvertes ; PNG source conservé sans retouche."
     },
     {
       "id": "locker-open",
@@ -24453,89 +24648,89 @@
       "id": "supply-case-closed",
       "label": "Mallette de réserve · fermée",
       "category": "Décor et mobilier",
-      "path": "docs/development/alien-isolation-fidelity/candidates/supply-case-closed.png",
-      "runtimeIntegrated": false,
+      "path": "dlc/alien-isolation/fidelity/assets/supply-case-closed.png",
+      "runtimeIntegrated": true,
       "sha256": "ae20157148f45e60cd61db4f62b15fcfd9f300ba5b766c11f23bd1d500953d99",
       "bytes": 1772813,
-      "use": "Candidat préservé dans la récupération locale précédente, exclu de la distribution du jeu.",
-      "remainingWork": "Raccordement aux états et aux identifiants du moteur à vérifier ; cette consolidation documentaire ne change pas son admission."
+      "use": "Raccord au dossier existant ou au prop natif et à son état déjà implémenté ; aucun nouveau personnage ni mécanisme.",
+      "remainingWork": "Comparaison franchise fine et géométrie 1:1 toujours ouvertes ; PNG source conservé sans retouche."
     },
     {
       "id": "supply-case-open",
       "label": "Mallette de réserve · ouverte",
       "category": "Décor et mobilier",
-      "path": "docs/development/alien-isolation-fidelity/candidates/supply-case-open.png",
-      "runtimeIntegrated": false,
+      "path": "dlc/alien-isolation/fidelity/assets/supply-case-open.png",
+      "runtimeIntegrated": true,
       "sha256": "4a9cea7f4e393f86e1a6cc5575fa1f7a7e0e8ccfe890adbdde3dace8112fd6cb",
       "bytes": 1706987,
-      "use": "Candidat préservé dans la récupération locale précédente, exclu de la distribution du jeu.",
-      "remainingWork": "Raccordement aux états et aux identifiants du moteur à vérifier ; cette consolidation documentaire ne change pas son admission."
+      "use": "Raccord au dossier existant ou au prop natif et à son état déjà implémenté ; aucun nouveau personnage ni mécanisme.",
+      "remainingWork": "Comparaison franchise fine et géométrie 1:1 toujours ouvertes ; PNG source conservé sans retouche."
     },
     {
       "id": "torrens-cryopod",
       "label": "Torrens · cryopod individuel",
       "category": "Décor et mobilier",
-      "path": "docs/development/alien-isolation-fidelity/candidates/torrens-cryopod.png",
-      "runtimeIntegrated": false,
+      "path": "dlc/alien-isolation/fidelity/assets/torrens-cryopod.png",
+      "runtimeIntegrated": true,
       "sha256": "f9d5b0eec802a938fc2eec931e795784ddc518765a8be76613af3b3d76cd3ac0",
       "bytes": 1652309,
-      "use": "Candidat préservé dans la récupération locale précédente, exclu de la distribution du jeu.",
-      "remainingWork": "Raccordement aux états et aux identifiants du moteur à vérifier ; cette consolidation documentaire ne change pas son admission."
+      "use": "Raccord au dossier existant ou au prop natif et à son état déjà implémenté ; aucun nouveau personnage ni mécanisme.",
+      "remainingWork": "Comparaison franchise fine et géométrie 1:1 toujours ouvertes ; PNG source conservé sans retouche."
     },
     {
       "id": "vending-hot-food",
       "label": "Distributeur Hot Food",
       "category": "Décor et mobilier",
-      "path": "docs/development/alien-isolation-fidelity/candidates/vending-hot-food.png",
-      "runtimeIntegrated": false,
+      "path": "dlc/alien-isolation/fidelity/assets/vending-hot-food.png",
+      "runtimeIntegrated": true,
       "sha256": "5b3e487e6390ca6de38bf1753318555bbf7100ea9a271fa41b5637cb282d5091",
       "bytes": 2586015,
-      "use": "Candidat préservé dans la récupération locale précédente, exclu de la distribution du jeu.",
-      "remainingWork": "Raccordement aux états et aux identifiants du moteur à vérifier ; cette consolidation documentaire ne change pas son admission."
+      "use": "Raccord au dossier existant ou au prop natif et à son état déjà implémenté ; aucun nouveau personnage ni mécanisme.",
+      "remainingWork": "Comparaison franchise fine et géométrie 1:1 toujours ouvertes ; PNG source conservé sans retouche."
     },
     {
       "id": "amanda-portrait",
       "label": "Amanda Ripley · portrait",
       "category": "Portraits",
-      "path": "docs/development/alien-isolation-fidelity/candidates/amanda-portrait.png",
-      "runtimeIntegrated": false,
+      "path": "dlc/alien-isolation/fidelity/assets/amanda-portrait.png",
+      "runtimeIntegrated": true,
       "sha256": "aa4323c5ec65fc16d074cedbbee00d9e7a06c51c920d6d3cd0596c1e8329a30e",
       "bytes": 1623556,
-      "use": "Candidat préservé dans la récupération locale précédente, exclu de la distribution du jeu.",
-      "remainingWork": "Raccordement aux états et aux identifiants du moteur à vérifier ; cette consolidation documentaire ne change pas son admission."
+      "use": "Raccord au dossier existant ou au prop natif et à son état déjà implémenté ; aucun nouveau personnage ni mécanisme.",
+      "remainingWork": "Comparaison franchise fine et géométrie 1:1 toujours ouvertes ; PNG source conservé sans retouche."
     },
     {
       "id": "foster-portrait",
       "label": "Catherine Foster · portrait",
       "category": "Portraits",
-      "path": "docs/development/alien-isolation-fidelity/candidates/foster-portrait.png",
-      "runtimeIntegrated": false,
+      "path": "dlc/alien-isolation/fidelity/assets/foster-portrait.png",
+      "runtimeIntegrated": true,
       "sha256": "0f4608f73dd36d8e3246048771cbea50de41b8457443c369658cab3be35f64ac",
       "bytes": 1932717,
-      "use": "Candidat préservé dans la récupération locale précédente, exclu de la distribution du jeu.",
-      "remainingWork": "Raccordement aux états et aux identifiants du moteur à vérifier ; cette consolidation documentaire ne change pas son admission."
+      "use": "Raccord au dossier existant ou au prop natif et à son état déjà implémenté ; aucun nouveau personnage ni mécanisme.",
+      "remainingWork": "Comparaison franchise fine et géométrie 1:1 toujours ouvertes ; PNG source conservé sans retouche."
     },
     {
       "id": "kuhlman-portrait",
       "label": "Dr Kuhlman · portrait",
       "category": "Portraits",
-      "path": "docs/development/alien-isolation-fidelity/candidates/kuhlman-portrait.png",
-      "runtimeIntegrated": false,
+      "path": "dlc/alien-isolation/fidelity/assets/kuhlman-portrait.png",
+      "runtimeIntegrated": true,
       "sha256": "b2d805eeeda049186e00603609347e2b5f8e43dfbda39a960838de1bd94ef2b6",
       "bytes": 1579718,
-      "use": "Candidat préservé dans la récupération locale précédente, exclu de la distribution du jeu.",
-      "remainingWork": "Raccordement aux états et aux identifiants du moteur à vérifier ; cette consolidation documentaire ne change pas son admission."
+      "use": "Raccord au dossier existant ou au prop natif et à son état déjà implémenté ; aucun nouveau personnage ni mécanisme.",
+      "remainingWork": "Comparaison franchise fine et géométrie 1:1 toujours ouvertes ; PNG source conservé sans retouche."
     },
     {
       "id": "ricardo-portrait",
       "label": "Ricardo · portrait",
       "category": "Portraits",
-      "path": "docs/development/alien-isolation-fidelity/candidates/ricardo-portrait.png",
-      "runtimeIntegrated": false,
+      "path": "dlc/alien-isolation/fidelity/assets/ricardo-portrait.png",
+      "runtimeIntegrated": true,
       "sha256": "eafbe19c2efbc8205a327228f1d906e30390fc55786bae6602cc68afa9b89362",
       "bytes": 1601114,
-      "use": "Candidat préservé dans la récupération locale précédente, exclu de la distribution du jeu.",
-      "remainingWork": "Raccordement aux états et aux identifiants du moteur à vérifier ; cette consolidation documentaire ne change pas son admission."
+      "use": "Raccord au dossier existant ou au prop natif et à son état déjà implémenté ; aucun nouveau personnage ni mécanisme.",
+      "remainingWork": "Comparaison franchise fine et géométrie 1:1 toujours ouvertes ; PNG source conservé sans retouche."
     },
     {
       "id": "rewire-panel",
@@ -24608,12 +24803,13 @@
     "Adaptation autonome condensée 2D/2.5D de la V0.8 : aucune certification globale de fidélité 1:1.",
     "Les 76 salles ne représentent pas toutes les pièces ni toutes les extensions du jeu commercial ; le réseau global est schématique, sans échelle métrique.",
     "Les cycles de déplacement ajoutés comportent deux images ; les poses non produites gardent les SVG existants.",
-    "Les six portraits restent associés aux dossiers et transmissions existants ; ils ne créent pas de nouveaux acteurs physiques.",
-    "Les 22 candidats sont exclus du runtime. Leurs armes, équipements ou vaisseaux ne deviennent pas jouables par la présence d’une image.",
+    "Les dix portraits restent associés aux dossiers et transmissions existants ; ils ne créent pas de nouveaux acteurs physiques.",
+    "Les 13 candidats non admis sont exclus du runtime. Neuf copies sources d’images désormais admises sont conservées comme archives, sans nouvelle génération. Leurs armes, équipements ou vaisseaux ne deviennent pas jouables par la présence d’une image.",
     "Les trois poses Xénomorphe, Molotov et bombe artisanale n’ont pas été produites ; le chasseur conserve ses SVG et sa non-mortalité.",
     "La tenue EVA ne possède pas une référence complète observée pour jambes et bottes ; ces parties sont extrapolées.",
     "Le parcours historique de graine 20141007 qui meurt dans m_staff à C05_03 reste une limite de la source ; ce lot visuel ne prétend pas l’avoir corrigé.",
-    "Le boîtier de dérivation reprend la vue fermée du modèle de Tunde Glover. La vue frontale est adaptée à la caméra 2D ; les extrémités courtes des conduits sont extrapolées depuis la référence coupée. Le voyant vert peint ne remplace pas la barre CIRCUIT dynamique du moteur. Aucun état ouvert ni conformité métrique 1:1 n’est certifié."
+    "Le boîtier de dérivation reprend la vue fermée du modèle de Tunde Glover. La vue frontale est adaptée à la caméra 2D ; les extrémités courtes des conduits sont extrapolées depuis la référence coupée. Le voyant vert peint ne remplace pas la barre CIRCUIT dynamique du moteur. Aucun état ouvert ni conformité métrique 1:1 n’est certifié.",
+    "Le casier ouvert reste candidat : les actions natives de cachette utilisent hidden, sans créer de nouvel état opened. Une sauvegarde importée comportant ce dernier conserve le SVG natif."
   ],
   "previousInventoryCounts": {
     "rooms": 76,
@@ -24630,5 +24826,5 @@
     "runtimePng": 28,
     "candidatePng": 11
   },
-  "revision": "20261126-rewire"
+  "revision": "20261210-pass8-admission"
 }

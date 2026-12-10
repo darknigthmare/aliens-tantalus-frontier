@@ -1,0 +1,114 @@
+{
+  "schema": "bioforge-project-portraits-pass8-v1",
+  "date": "2026-12-10",
+  "baseCommit": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+  "newOriginalPngs": 2,
+  "copiedHistoricalPngs": 0,
+  "exact": false,
+  "canonExact": false,
+  "assets": [
+    {
+      "id": "bishop9-bust",
+      "path": "assets/story/bioforge-v193/bishop9-bust.png",
+      "bytes": 2072597,
+      "sha256": "0f0b04a035f9f06018af35caab54a719c5b7c1a92c7ad1752f680ddf900bd41a",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sourceUnedited": true,
+      "generator": "OpenAI ImageGen built-in",
+      "transparentBackgroundRequested": false,
+      "prompt": "Create one square 1024x1024 finished raster game portrait for the ORIGINAL FICTIONAL PROJECT character BISHOP-9. The supplied image is the authoritative existing Canvas portrait from this project, not a film actor. Translate its simple native drawing into detailed restrained realistic game artwork while preserving its exact visible design and composition: a frontal adult male synthetic bust, calm regular even features, clean-shaven pale cream skin, short neat medium brown hair with a tidy parting, straight level gaze; head centered at x50%, y40%, complete hair visible with generous dark padding above; light cool-gray laboratory jacket with a closed short rectangular collar and broad rounded shoulders cropped by the lower edge. The background remains the very dark blue-green tank hall with four narrow vertical glass panels, exactly as the reference's arrangement. Keep the palette, head width, shoulder width, neckline placement and frontal framing close to the supplied drawing. The reference has a small blue indicator near x60%, y74%; DO NOT paint a light, LED, glow, bright dot or mechanical insert there: leave a continuous plain gray jacket/collar surface because the game will retain and animate its original native status light at that position. No words, logo, badge, hands, weapons, frame, vignette, extra person or interface. This is a new fictional project face, not Lance Henriksen, Michael Fassbender or any other recognizable actor; do not borrow a franchise actor's likeness. Fine facial details beyond the simple reference are a restrained design proposal, not a claim of film identity. Readable clean detailed digital-painting materials at small game portrait scale, soft diffuse neutral light, no dramatic shadows. Fully opaque full-square background, one image only.",
+      "promptSha256": "6b54c971d492ef0d6f76de4f722a2038843d3db4974482f129286f4a6c229b0a",
+      "reference": {
+        "sourceCommit": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+        "sourceFile": "src/confrontation-ui-v188.js",
+        "sourceFileSha256": "a28e63bd8b238cd65ec569e84bc3dd7074a47647d31bf17d226d76afc9b82967",
+        "nativeFunction": "drawSyntheticBust",
+        "capturedReferenceSha256": "8165cf509da678af15c7e8e8796520281692106470bee516835f0c642359bdff",
+        "classification": "Original project design from native Canvas primitives; not a franchise actor reference"
+      },
+      "exact": false,
+      "canonExact": false
+    },
+    {
+      "id": "inez-harlow-bust",
+      "path": "assets/story/bioforge-v193/inez-harlow-bust.png",
+      "bytes": 1761355,
+      "sha256": "73403cc4779205b44ac0a4b3867d8affc7be01fde83a4eaffe392c32164fd464",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sourceUnedited": true,
+      "generator": "OpenAI ImageGen built-in",
+      "transparentBackgroundRequested": false,
+      "prompt": "Create one square 1024x1024 finished raster game portrait for the ORIGINAL FICTIONAL PROJECT scientist Inez Harlow. The supplied image is the authoritative existing native Canvas portrait from this project. Faithfully translate that simple drawing into detailed restrained realistic game artwork, keeping its visible design, proportions, palette and frontal composition: one adult woman scientist, medium brown warm skin, calm serious composed face looking straight ahead, dark brown almost black hair pulled neatly back with a short tied-back section visible on the viewer's right, a broad amber rectangular safety-goggle frame resting on her forehead above her eyes (the lenses must not cover her eyes), an off-white cream lab coat with a simple V opening revealing a muted dark teal-green shirt. Complete head and goggles visible, head centered x50%, y40%, generous dark padding above; rounded coat shoulders occupy x10% to x90% at the lower edge, mid-chest crop. Uniform very dark teal-black background as in the reference. No actor likeness is specified: create a restrained original project face without copying a celebrity; subtle face details beyond the simple drawing are a design proposal. No headset, jewelry, patches, words, logos, medical red cross, hands, tools, weapons, frame, vignette or other person. Preserve the forehead goggle placement and native outfit, do not redesign as an armored soldier. Detailed digital-painting materials, soft diffuse neutral light, readable at a 64-pixel witness portrait and 176-pixel main portrait, natural unglamourized adult features. Fully opaque full-square background. Exactly one image.",
+      "promptSha256": "06cc71090155729cf6b6685b0766d12426dbd244b9ff8759c91b719275bc5237",
+      "reference": {
+        "sourceCommit": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+        "sourceFile": "src/confrontation-ui-v188.js",
+        "sourceFileSha256": "a28e63bd8b238cd65ec569e84bc3dd7074a47647d31bf17d226d76afc9b82967",
+        "nativeFunction": "drawScientistBust",
+        "capturedReferenceSha256": "f46805d4fe82041fe500d710560431a034d86075f86cc4baf673e3227d958f27",
+        "classification": "Original project design from native Canvas primitives; not a franchise actor reference"
+      },
+      "exact": false,
+      "canonExact": false
+    }
+  ],
+  "integration": {
+    "hearing": "ship-bioforge-care",
+    "speakerSlot": "confrontation-bishop9-bust",
+    "witnessSlot": "confrontation-harlow-bust",
+    "nativeStatusLight": {
+      "centerRatio": [
+        0.6,
+        0.74
+      ],
+      "nativeRadiusRatio": 0.018,
+      "excludedRasterRadiusRatio": 0.028,
+      "nativeTimeAndReducedMotionRetained": true
+    },
+    "newActorsOrRules": false,
+    "perDialogImageOwnership": true,
+    "independentImageFallback": true
+  },
+  "technicalVerification": {
+    "node": {
+      "tests": 28,
+      "pass": 28,
+      "fail": 0,
+      "groups": [
+        "6 new portrait tests",
+        "7 V192 compatibility tests",
+        "15 native hearing tests"
+      ],
+      "sourceFrozenDuringExecution": false,
+      "scope": "Scoped source verification during the authorized parallel development phase; not a final built-artifact verdict."
+    },
+    "browser": {
+      "checks": 23,
+      "pass": 23,
+      "captures": 6,
+      "pageErrors": 0,
+      "deliberateFailedRequests": 6,
+      "unexpectedFailedRequests": 0,
+      "nativePressureTimerMs": 2045.6000000000931,
+      "nativeDelayBeforeImageReleaseMs": 700,
+      "sourceFilesAndServedBytesStable": true,
+      "scope": "Two real native Bioforge UI fixtures at1280/390 with native quest/save rules, real click/key/tap and same-origin reload. Native save migration/JSON is separate from public profile import. No physical hub/Bioforge journey claimed.",
+      "preparedPixelComparisons": "16 pairs at identical fixed times; only two portrait rectangles differ, native status indicator and pulse remain identical, reduced-motion frames stay static."
+    }
+  },
+  "fidelityLimits": [
+    "These are project characters; their detailed faces and fabric/tank details are new art proposals based on the existing simple native drawings, not certified franchise likenesses.",
+    "Portrait generation does not establish a pixel-exact1:1 match or human art approval.",
+    "The status aperture deliberately retains the original native collar pixels and live pulse.",
+    "No voice, physical Bioforge gallery character or new gameplay state is introduced."
+  ],
+  "guidance": {
+    "localGuideUsed": true,
+    "upstreamOptionalAssetsSkillPresent": false,
+    "upstreamFullSkillClaimed": false
+  }
+}

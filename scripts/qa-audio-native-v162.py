@@ -303,6 +303,9 @@ with sync_playwright() as pw:
         if selected.input_value() != 'pair-004-frontier':
             selected.select_option('pair-004-frontier')
         page.locator('#operation-launch').click()
+        # The unchanged default profile hears Velez before an operation exists.
+        reminder = page.locator('dialog.content-scene-v188').filter(has=page.get_by_role('heading', name='Sergent Velez · avant le départ', exact=True))
+        reminder.locator('[data-content-choice-v188="depart"]').click()
         for _ in range(12):
             if page.evaluate('()=>!!__ATF_GAME__?.running&&__ATF_GAME__.mission?.state==="active"'):
                 break

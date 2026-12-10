@@ -26,7 +26,7 @@ import { cinematicSpeakerPortraitKindV188, CINEMATICS_V188 } from '../src/story-
 import { ADDED_CINEMATICS_V188 } from '../src/added-cinematics-v188.js';
 import { EN_CATALOG_V185 } from '../src/i18n-en-catalog-v185.js';
 import { currentLanguageV185, setLanguageV185 } from '../src/i18n-v185.js';
-import { ALIEN_BLACKOUT_PUBLIC_FILES_20261206 } from './public-alien-blackout-admissions-20261206.mjs';
+import { ALIEN_BLACKOUT_PUBLIC_ART_PASS8 } from './public-alien-blackout-art-pass8.mjs';
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 import { MER_CATALOG_20261125 } from './mer-des-chagrins-admission-20261125.mjs';
 import { MER_CATALOG_20261206, MER_CATALOG_SUCCESSORS_20261206 } from './mer-des-chagrins-catalog-20261206.mjs';
@@ -155,12 +155,12 @@ test('RM-7: Alien: Blackout opens from the DLC menu through its wrapper page, ad
   assert.match(app, /onDlcExpedition: \(id\) => launchTitleDlcV188\(expeditionById\(id\)/);
   assert.ok(existsSync(new URL('../dlc/alien-blackout/expedition.html', import.meta.url)));
   const wrapper = read('dlc/alien-blackout/expedition.html');
-  assert.match(wrapper, /<iframe id="alien-blackout-game" src="\.\/index\.html"/);
+  assert.match(wrapper, /<iframe id="alien-blackout-game" src="\.\/visual-pass8\.html"/);
   assert.match(wrapper, /href="\.\.\/\.\.\/"/, 'the way back to the Tantalus title');
   assert.match(wrapper, /app\.save\(true\)/, 'a running link is saved through its own contract before leaving');
   assert.match(wrapper, /<footer id="blackout-credits"/, 'the fan-work notice sits in a credits footer');
-  assert.deepEqual(ALIEN_BLACKOUT_PUBLIC_FILES_20261206.map(row => row.path).sort(), ['dlc/alien-blackout/expedition.html', 'dlc/alien-blackout/index.html']);
-  for (const { path } of ALIEN_BLACKOUT_PUBLIC_FILES_20261206) assert.equal(isPublicDistributionPathV86(path), true, path);
+  assert.deepEqual(ALIEN_BLACKOUT_PUBLIC_ART_PASS8.map(row => row.path).sort(), ['dlc/alien-blackout/art-pass8/screenwide.png', 'dlc/alien-blackout/expedition.html', 'dlc/alien-blackout/index.html', 'dlc/alien-blackout/visual-pass8-en.html', 'dlc/alien-blackout/visual-pass8.html']);
+  for (const { path } of ALIEN_BLACKOUT_PUBLIC_ART_PASS8) assert.equal(isPublicDistributionPathV86(path), true, path);
   for (const path of ['dlc/alien-blackout/README.md', 'dlc/alien-blackout/src/main.js', 'dlc/alien-blackout/tests/run.mjs'])
     assert.equal(isPublicDistributionPathV86(path), false, `${path} stays source only`);
   const index = read('index.html');

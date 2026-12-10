@@ -578,6 +578,23 @@ export function reviewedAliens1986RasterDigestV130(path, endpoint) {
   return receipt.currentSha256;
 }
 
+// V131 changes presentation composition only; all 174 PNG records stay at V130.
+// This local chain is independent from the shared AVP/source metadata chain.
+export const ALIENS1986_RASTER_SOURCE_SUCCESSORS_V131 = Object.freeze({
+  'scripts/derive-aliens1986-raster-v116.mjs': Object.freeze({
+    previousSha256: '8db56d08dbb861be42de750499998df4908773aea2c6bc5027e31060bdfce1b1',
+    currentSha256: '59a292fe83c8d3f5ae027a38227977847c6ecb0a452cd4a37db2023ddb678f33'
+  })
+});
+export function reviewedAliens1986RasterDigestV131(path, endpoint) {
+  if (!Object.hasOwn(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V131, path)) return endpoint;
+  const receipt = ALIENS1986_RASTER_SOURCE_SUCCESSORS_V131[path];
+  assert.equal(endpoint, receipt.previousSha256, 'Broken Aliens 1986 V131 presentation predecessor: ' + path);
+  assert.match(receipt.currentSha256, /^[a-f0-9]{64}$/, 'Unreviewed Aliens 1986 V131 presentation successor: ' + path);
+  assert.notEqual(receipt.currentSha256, receipt.previousSha256, 'Aliens 1986 V131 presentation successor must change bytes: ' + path);
+  return receipt.currentSha256;
+}
+
 export function compileAliens1986RecoveryManifest(bytes, expectedSha256 = ALIENS1986_RECOVERY_MANIFEST_SHA256) {
   assert.match(expectedSha256, /^[a-f0-9]{64}$/, 'Invalid reviewed Aliens 1986 inventory digest.');
   assert.equal(digest(bytes), expectedSha256, 'Unreviewed Aliens 1986 recovery manifest bytes.');
@@ -806,7 +823,7 @@ export async function verifyAliens1986RasterSourcesV116(sourceRoot = checkoutRoo
   const base = resolve(sourceRoot);
   const inputs = [
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V116).map(([path, previous]) =>
-      [path, reviewedAliens1986RasterDigestV130(path, reviewedAliens1986RasterDigestV129(path, reviewedAliens1986RasterDigestV128(path, reviewedAliens1986RasterDigestV127(path, reviewedAliens1986RasterDigestV126(path, reviewedAliens1986RasterDigestV125(path, reviewedAliens1986RasterDigestV124(path, reviewedAliens1986RasterDigestV123(path, reviewedAliens1986RasterDigestV122(path, reviewedAliens1986RasterDigestV121(path, reviewedAliens1986RasterDigestV120(path, reviewedAliens1986RasterDigestV119(path, reviewedAliens1986RasterDigestV118(path, reviewedAliens1986RasterDigestV117(path, previous))))))))))))))]),
+      [path, reviewedAliens1986RasterDigestV130(path, reviewedAliens1986RasterDigestV129(path, reviewedAliens1986RasterDigestV128(path, reviewedAliens1986RasterDigestV127(path, reviewedAliens1986RasterDigestV126(path, reviewedAliens1986RasterDigestV125(path, reviewedAliens1986RasterDigestV124(path, reviewedAliens1986RasterDigestV123(path, reviewedAliens1986RasterDigestV122(path, reviewedAliens1986RasterDigestV121(path, reviewedAliens1986RasterDigestV120(path, reviewedAliens1986RasterDigestV119(path, reviewedAliens1986RasterDigestV118(path, reviewedAliens1986RasterDigestV117(path, previous))))))))))))))]).map(([path, endpoint]) => [path, reviewedAliens1986RasterDigestV131(path, endpoint)]),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V117),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V118),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V119),

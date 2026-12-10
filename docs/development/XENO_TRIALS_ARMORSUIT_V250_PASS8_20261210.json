@@ -1,0 +1,292 @@
+{
+  "schema": "xeno-trials-armorsuit-v250-pass8-20261210",
+  "id": "XT250-ARMORSUIT-CHROMIUM-PASS8",
+  "sourceOnly": true,
+  "baselineCommit": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+  "workingTree": "Shared uncommitted continuation; only listed Trials inputs are covered by the stable-hash assertion.",
+  "requirementIds": [
+    "XT-P1-ASSETS"
+  ],
+  "status": "verified-for-bounded-source-browser-scope",
+  "generalRequirementStatus": "enCours",
+  "scope": {
+    "fighterId": "import-engineer-armorsuit",
+    "profileId": "pose-v105-import-engineer-armorsuit",
+    "variant": null,
+    "edition": "design utilisateur — pack-v100-engineer-armorsuit",
+    "states": [
+      "guard",
+      "heavy.windup",
+      "heavy.contact",
+      "heavy.recovery"
+    ],
+    "newOriginals": 0,
+    "newRasterFiles": 0,
+    "newRuntimeCode": 0,
+    "newRosterEntries": 0,
+    "globalCompletionClaim": false,
+    "finalAcceptanceClaim": false,
+    "countsAddedToFinal": false,
+    "canonExact": false
+  },
+  "artwork": {
+    "path": "assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png",
+    "sha256": "a337991bc74adbafa07d62eb20fc44692bec883174c706c8fa8989656f8fc74d",
+    "bytes": 1711197,
+    "width": 1536,
+    "height": 1024,
+    "existingDrawings": 4,
+    "rawBytesUnchanged": true,
+    "identitySource": "src/xeno-trials-painted-humanoid-v250.js",
+    "fidelity": "Existing qualified user-design adaptation; this browser proof does not certify film likeness or 1:1."
+  },
+  "nativeRoute": [
+    "Wait for intro to leave, title start, continue native profile, Xeno Trials navigation.",
+    "On-demand contract selection opens the real roster; purchase the initially locked Armorsuit for 600 credits.",
+    "Return to programs, open the real exhibition form, select local duel and exact null-variant Armorsuit/Runner, uncheck recording.",
+    "Launch at native x310/x690 with full285/180 HP; second operator remains inactive.",
+    "Trusted KeyS hold/release and KeyK press; a read-only RAF observer samples already drawn receipts and reads the canvas.",
+    "Pause using KeyP, compare frozen tick/time/fighters; return through the exhibition button, reload the real page, confirm the purchase persists."
+  ],
+  "validation": {
+    "browser": "Chromium /usr/bin/chromium, headless",
+    "surface": "http://127.0.0.1:4173/",
+    "buildStatus": "Source server only",
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "pageErrors": [],
+    "sourceStable": true,
+    "script": {
+      "path": "scripts/qa-xeno-trials-armorsuit-v250.mjs",
+      "sha256": "6eee99c539e62a18b8b0700b1f6647cd341b2ac98b9fea744f2a09842e34343d"
+    },
+    "report": {
+      "file": "/workspace/work/pass8-retro/trials/final-browser/report.json",
+      "bytes": 92159,
+      "sha256": "37330246a75f11a1684220d9f9e3b8cef904aca2e0d57b3db25c5c82dacf5d98"
+    },
+    "captures": [
+      {
+        "file": "delivered-four-poses-guard.png",
+        "tick": 54,
+        "receipt": {
+          "fighterId": "import-engineer-armorsuit",
+          "variant": null,
+          "kind": "guard",
+          "action": null,
+          "phase": null,
+          "path": "/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png",
+          "sha256": "a337991bc74adbafa07d62eb20fc44692bec883174c706c8fa8989656f8fc74d",
+          "sourceRect": [
+            750,
+            500,
+            786,
+            524
+          ],
+          "support": [
+            310,
+            450
+          ],
+          "bounds": {
+            "left": 249.28571428571428,
+            "right": 366.2987012987013,
+            "top": 231.42857142857144,
+            "bottom": 450.8831168831169
+          },
+          "canonExact": false
+        },
+        "bytes": 1043859,
+        "sha256": "24742e5b5e864875c54e7c0aa0bd27c87fc421a062e42c87eca35657cd50e85f"
+      },
+      {
+        "file": "delivered-four-poses-heavy-windup.png",
+        "tick": 96,
+        "receipt": {
+          "fighterId": "import-engineer-armorsuit",
+          "variant": null,
+          "kind": "pose",
+          "action": "heavy",
+          "phase": "windup",
+          "path": "/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png",
+          "sha256": "a337991bc74adbafa07d62eb20fc44692bec883174c706c8fa8989656f8fc74d",
+          "sourceRect": [
+            0,
+            0,
+            750,
+            504
+          ],
+          "support": [
+            310,
+            450
+          ],
+          "bounds": {
+            "left": 251.93506493506493,
+            "right": 366.2987012987013,
+            "top": 238.05194805194807,
+            "bottom": 450.8831168831169
+          },
+          "canonExact": false
+        },
+        "bytes": 1045259,
+        "sha256": "5c8b4c54027a20dbff271c1de1580eba50cd2eaca5e3d06b69a11e258a7e8c6c"
+      },
+      {
+        "file": "delivered-four-poses-heavy-contact.png",
+        "tick": 122,
+        "receipt": {
+          "fighterId": "import-engineer-armorsuit",
+          "variant": null,
+          "kind": "pose",
+          "action": "heavy",
+          "phase": "contact",
+          "path": "/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png",
+          "sha256": "a337991bc74adbafa07d62eb20fc44692bec883174c706c8fa8989656f8fc74d",
+          "sourceRect": [
+            750,
+            0,
+            786,
+            500
+          ],
+          "support": [
+            310,
+            450
+          ],
+          "bounds": {
+            "left": 228.31168831168833,
+            "right": 436.72727272727275,
+            "top": 240.25974025974025,
+            "bottom": 450.8831168831169
+          },
+          "canonExact": false
+        },
+        "bytes": 1046073,
+        "sha256": "606f65429499f967afa9c88fb6f56546bde8b352cb2b9343f5b453babd6be8c4"
+      },
+      {
+        "file": "delivered-four-poses-heavy-recovery.png",
+        "tick": 134,
+        "receipt": {
+          "fighterId": "import-engineer-armorsuit",
+          "variant": null,
+          "kind": "pose",
+          "action": "heavy",
+          "phase": "recovery",
+          "path": "/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png",
+          "sha256": "a337991bc74adbafa07d62eb20fc44692bec883174c706c8fa8989656f8fc74d",
+          "sourceRect": [
+            0,
+            504,
+            750,
+            520
+          ],
+          "support": [
+            310,
+            450
+          ],
+          "bounds": {
+            "left": 248.4025974025974,
+            "right": 367.1818181818182,
+            "top": 232.31168831168833,
+            "bottom": 450.4415584415584
+          },
+          "canonExact": false
+        },
+        "bytes": 1044385,
+        "sha256": "762e2fa03ff387c45f67cf0ca64350c0bc33bdb671efe02a9129a4ad7fbb6811"
+      }
+    ],
+    "observedTicks": {
+      "guard": 54,
+      "heavy.windup": 96,
+      "heavy.contact": 122,
+      "heavy.recovery": 134
+    },
+    "pngResponses": [
+      {
+        "name": "delivered-four-poses",
+        "status": 200,
+        "sha256": "a337991bc74adbafa07d62eb20fc44692bec883174c706c8fa8989656f8fc74d"
+      },
+      {
+        "name": "optional-image-unavailable",
+        "status": 404,
+        "sha256": "0e567878578ae53dcddf76e3c4bd55fd77263d827dbe3296fb8d3b38d3bd3017"
+      }
+    ],
+    "additionalNodeVerification": {
+      "command": "node --test scripts/verify-xeno-trials-painted-humanoid-v250.mjs scripts/verify-xeno-trials-runtime-v250.mjs",
+      "passed": 55,
+      "failed": 0,
+      "durationMs": 88464.718622,
+      "newTestsAuthored": 0,
+      "log": {
+        "file": "/workspace/work/pass8-retro/trials/current-node.log",
+        "bytes": 7430,
+        "sha256": "960f692497fe0a41467fb4c9a533d8bc0fa7940a566957a71a740d1fa01d8bb4"
+      },
+      "limits": "Existing V250 host tests are rerun source evidence; they remain distinct from the 20 Chromium checks."
+    }
+  },
+  "scopedInputs": [
+    {
+      "path": "scripts/qa-xeno-trials-armorsuit-v250.mjs",
+      "sha256": "6eee99c539e62a18b8b0700b1f6647cd341b2ac98b9fea744f2a09842e34343d"
+    },
+    {
+      "path": "src/xeno-trials-ui-v96.js",
+      "sha256": "e942089d1b30c462e85ce4364719f5710c9226ea5acce24f06197d6b13037d87"
+    },
+    {
+      "path": "src/xeno-trials-runtime-v96.js",
+      "sha256": "1eb161a16877c22414cd391811998ee6b3f5021a4df49cda9b214744d2a904a1"
+    },
+    {
+      "path": "src/xeno-trials-engine-v96.js",
+      "sha256": "ae8d92221849c3e3e43aeb5dd9506a0344da1bb7e145407ca6e7cdcab65a83ff"
+    },
+    {
+      "path": "src/xeno-trials-painted-atlas-v250.js",
+      "sha256": "eaf548359c5e1b520b65d6b953ec682948cfa31af001233cfb1f124b3aad48f8"
+    },
+    {
+      "path": "src/xeno-trials-painted-humanoid-v250.js",
+      "sha256": "d7af295e54e1be5a3a28338967cecfbbf059cd37a7bfe9b1b9cc362b0fea42e4"
+    },
+    {
+      "path": "assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png",
+      "sha256": "a337991bc74adbafa07d62eb20fc44692bec883174c706c8fa8989656f8fc74d"
+    }
+  ],
+  "fixtures": [
+    "Ordinary native save: player creation complete, command scene, 30000 Trials credits, audio muted.",
+    "The model starts locked and is purchased through the real roster for its native cost.",
+    "Exhibition: native local duel, inactive second operator, recording unchecked in UI, ordinary spawn/resources.",
+    "Second scenario only: optional V250 armorsuit PNG responds 404."
+  ],
+  "visualReview": {
+    "inspected": [
+      "guard",
+      "heavy.windup",
+      "heavy.contact",
+      "heavy.recovery"
+    ],
+    "observations": [
+      "Four distinct poses appear in the actual native exhibition scene.",
+      "The canonical imported identity remains the same; feet stay on the support plane and the opponent remains at its ordinary spawn.",
+      "The heavy contact phase is a native missed swing at range; no hit or full match is claimed."
+    ],
+    "certification": "No independent film1:1 certification."
+  },
+  "failureCoverage": {
+    "optionalImageResponse": 404,
+    "nativeHeavyAccepted": true,
+    "nativeSimulationContinues": true,
+    "falseV250PaintedReceipt": false,
+    "nativeFallbackScreenshot": "/workspace/work/pass8-retro/trials/final-browser/optional-image-unavailable.png"
+  },
+  "remaining": [
+    "Other identities, complete motion, film likeness and physical-device/offline/build validation remain open.",
+    "No known blocked art was retried and no older PNG was recounted as a new original.",
+    "The current V250 overall art count remains 532 frames / 134 PNG; this adds only bounded browser evidence."
+  ]
+}

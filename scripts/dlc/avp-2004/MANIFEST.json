@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "0.11.0",
-  "integrationRevision": 2,
+  "integrationRevision": 3,
   "upstreamArchive": {
     "name": "ALIENS_TANTALUS_DLC_AVP_2004_v0.11.0.zip",
     "bytes": 58704014,
@@ -10,8 +10,8 @@
   },
   "runtime": {
     "path": "src/dlc/avp-2004/index.html",
-    "bytes": 6086145,
-    "sha256": "c757ea479d5f44e56ee9ec02553ef18652f8627a19eb2aa712db959512eb262b"
+    "bytes": 14342550,
+    "sha256": "91aff176ebbce917fa8d6540b5e88c2b4747e4b804f72dcaf71a6ea7542cb4cb"
   },
   "sources": [
     {
@@ -31,13 +31,13 @@
     },
     {
       "path": "scripts/dlc/avp-2004/web/app.js",
-      "bytes": 70067,
-      "sha256": "9fe935c558c3208de4782357818110341bb623ee87b11a1b898df530904897ba"
+      "bytes": 70356,
+      "sha256": "0ca27d82839a05ac6b79e6b45d06558818e2079f830a3109ddd51242ab65b527"
     },
     {
       "path": "scripts/dlc/avp-2004/web/assets.js",
-      "bytes": 296532,
-      "sha256": "15a883ef3dc5628f37a2f131eac9859a0c8b0b4bc127da8ffef8cfff116e1cac"
+      "bytes": 296693,
+      "sha256": "194c92ecc684d4425a3979307f5f6ca3ebeff1045e2581b0d067e06d928d1bf9"
     },
     {
       "path": "scripts/dlc/avp-2004/web/assets/altar.svg",
@@ -891,8 +891,8 @@
     },
     {
       "path": "scripts/dlc/avp-2004/web/style.css",
-      "bytes": 35106,
-      "sha256": "5fb344583fa2b5907f5295d378318c2384ae97274c8e8bbbdab3a05a345fe62d"
+      "bytes": 35336,
+      "sha256": "40839858cb757587c13f95aebb20f76c28c024a3e196cfdf542167c30647eb12"
     },
     {
       "path": "scripts/dlc/avp-2004/web/terrain.js",
@@ -908,6 +908,11 @@
       "path": "scripts/dlc/avp-2004/web/traversal.js",
       "bytes": 11773,
       "sha256": "243215d3f0426b289a678bc2425f570ee11d8b4f976dadda11454758c4b3fd31"
+    },
+    {
+      "path": "scripts/dlc/avp-2004/REFERENCE_RASTERS_V003.json",
+      "bytes": 1646,
+      "sha256": "abfc64cf6ec407c7a378e46fa64354ddf272a942c4fa1c0f352147dc347abe72"
     }
   ],
   "records": [

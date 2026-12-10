@@ -1,0 +1,176 @@
+{
+  "status": "original-project-design; single intact presence; no certified canonical anatomy",
+  "reference": {
+    "path": "/workspace/work/pass8-bestiary/native-ganglion-reference.png",
+    "sha256": "34e0c1b82ad234d374b3ad97764b8ab0ace92dfc0b814a1feb0d117a9f9eff54",
+    "method": "Declared rendering fixture of the existing native GANGLION Canvas body at its authored initial geometry; no gameplay journey. The short horizontal stripe above the oval is the existing health bar and must not be part of the asset."
+  },
+  "prompt": "Create ONE original game sprite for the Tantalus project's existing GANGLION sensory node on its fictional hive-world. Use the supplied project prototype as the authoritative silhouette and palette reference: a single upright, slightly tilted, compact oval in muted dusty mauve and purple, with a thin pale grey-green edge. Preserve that simple closed oval external envelope. Develop its surface into a restrained, elegant biomechanical sensory capsule with fine layered folds and subtle dark plum seams, a completely closed opaque exterior, softly shaded painterly game-art detail that will read clearly at only about 62 by 70 pixels in a 2D game. This is a project design proposal, not a reconstruction of any film creature or a claim of canonical anatomy. Nearly frontal projection, even neutral lighting, no dramatic perspective. Show exactly one complete isolated oval object, centered, substantial within the image with transparent margin all around. Do not include the reference's horizontal health bar. No text, letters, labels, UI, sheet borders, scenery, floor, shadow cast onto a surface, particles, aura, glow, limbs, feet, tail, face, teeth, eyes, openings, injuries, exposed organs or multiple poses. Transparent background.",
+  "output": {
+    "sourcePath": "/workspace/generated_images/exec-a437568c-730d-40a9-a1bc-a767a883c8be.png",
+    "destination": "assets/story/hive-world-pass8/ganglion-intact.png",
+    "sha256": "816f00651909915f3e3b90a50b4d68370cd4b9b022eea5a03bce60fb17cd9032",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alphaBounds": [
+      0,
+      102,
+      1160,
+      1221
+    ],
+    "alpha128Bounds": [
+      403,
+      351,
+      869,
+      895
+    ],
+    "rawBytesUnchanged": true
+  },
+  "sourceScope": {
+    "bible": "docs/narrative/CAMPAGNE_PRINCIPALE.md §14.6 / §38.4",
+    "bibleDefinition": "TR-0 project hive-world, four existing organs and a nucleus; full royal/hive cast still debt.",
+    "runtimeDefinition": "src/ecosystem-missions-v131.js configureEcosystemWorldV131/ecosystemSpawnV131/drawEnemy",
+    "campaignId": "special-hive-world-v131",
+    "operationId": "hive-world",
+    "actorId": "eco131-target-2",
+    "targetIndex": 2,
+    "health": 110,
+    "x": 2460,
+    "y": 265,
+    "w": 66,
+    "h": 90
+  },
+  "presentation": {
+    "state": "intact presence only",
+    "sourceRect": [
+      390,
+      340,
+      490,
+      568
+    ],
+    "pivotWithinRect": [
+      246,
+      283
+    ],
+    "scale": 0.12904411764705884,
+    "rotation": "native target ellipse tilt, ±0.18 according to native facing; no mirror/different view invented",
+    "referenceAlpha128Bounds": [
+      403,
+      351,
+      869,
+      895
+    ],
+    "cropReason": "Generator raw has near-transparent remote alpha speckles. Fixed read window contains complete visible closed capsule. Raw bytes unmodified; no pixel processing.",
+    "placement": "native ellipse centre: x+w/2, y+h*.52; 70.2px visible reference height; no collision/culling changes"
+  },
+  "admission": {
+    "requires": [
+      "running",
+      "exact campaignId and operationId",
+      "organs phase with intact target2",
+      "unique current native actor reference and native descriptor/state actor record",
+      "authored position/66×90/full110PV",
+      "no wound, action, attack, death, support status or motion",
+      "exact same-origin image URL and 1254x1254 dimensions"
+    ],
+    "fallback": "existing native vector for every rejected identity/state/load/error/stop",
+    "unknowns": [
+      "canonical anatomy",
+      "injury, action and death appearances",
+      "animation",
+      "other hive organs, core and full royal cast"
+    ],
+    "exactCertified": false,
+    "newActors": 0,
+    "stateSchemaChanges": 0,
+    "timersAdded": 0,
+    "rAFAdded": 0
+  },
+  "validation": {
+    "status": "passed-scoped",
+    "nodeVersion": "v24.19.0",
+    "nodeCommand": "node --test scripts/verify-hive-world-ganglion-art-pass8.mjs scripts/verify-ecosystem-missions-v131.mjs",
+    "nodeResult": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "skipped": 0,
+      "scopedTests": 9,
+      "existingEcosystemTests": 17
+    },
+    "nativeBrowserCommand": "python -B scripts/qa-hive-world-ganglion-art-pass8.py",
+    "nativeBrowserResult": {
+      "method": "Real production Engine.start and native target with declared pause/camera framing fixture. Simulation stays paused between synchronous native draws; canvas PNG captures one unpaused draw without a simulation step or pause overlay. Native collision injury and resume. No played campaign journey claimed.",
+      "url": "http://127.0.0.1:4173/",
+      "viewport": [
+        1360,
+        820
+      ],
+      "initialActor": {
+        "id": "eco131-target-2",
+        "name": "GANGLION",
+        "descriptor": {
+          "id": "eco131-target-2",
+          "role": "target",
+          "x": 2460,
+          "floorY": 355,
+          "targetIndex": 2,
+          "label": "GANGLION"
+        },
+        "worldId": "world-65-tr-0",
+        "campaignId": "special-hive-world-v131",
+        "x": 2460,
+        "y": 265,
+        "w": 66,
+        "h": 90,
+        "health": 110,
+        "maxHealth": 110,
+        "phase": "organs"
+      },
+      "intact": {
+        "admitted": true,
+        "draws": [
+          [
+            390,
+            340,
+            490,
+            568,
+            -246,
+            -283,
+            490,
+            568
+          ]
+        ],
+        "saveUnchanged": true
+      },
+      "injury": {
+        "health": 98,
+        "admitted": false,
+        "saveValid": true
+      },
+      "resume": {
+        "applied": true,
+        "health": 98,
+        "clonedOldRejected": true,
+        "admitted": false,
+        "stoppedRejected": true
+      },
+      "pageErrors": []
+    },
+    "captures": [
+      {
+        "path": "/workspace/work/pass8-bestiary/qa/intact-native-render.png",
+        "sha256": "4d6ac3413762dbbc7c3c13ddd165aec63cb7909af13676cb87438ef8ba6c2da8"
+      },
+      {
+        "path": "/workspace/work/pass8-bestiary/qa/injury-native-fallback.png",
+        "sha256": "c03fee90523f480aca255829547d44e8fd44162ae5ab8f5afefb73d33b40d100"
+      }
+    ],
+    "visualInspection": "Both actual native canvas captures viewed. Single intact capsule fits the original ellipse at native size, existing name/bar visible; damaged target uses original native ellipse. Other organs/guard remain vectors. No full campaign journey claimed.",
+    "gitDiffCheck": "passed on owned files"
+  }
+}
