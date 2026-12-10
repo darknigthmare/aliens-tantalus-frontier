@@ -7,7 +7,7 @@
   "priorPr": 89,
   "priorPrStatus": "merged",
   "pullRequest": 92,
-  "status": "R8_SOURCE_FROZEN_FINAL_RELEASE_CHECKS_PENDING",
+  "status": "R9_PRIVATE_CHECK_BUILD_CHECKBUILT_PASS_E50_FULL_GLOBAL_PRESERVED_FINAL_DOCUMENTARY_HEAD_CI_PENDING",
   "approved1to1": 0,
   "scope": "Eighth parallel continuation across all bible families; exact visual fidelity is reviewed separately and is not certified.",
   "newOriginalPngCount": 24,
@@ -240,14 +240,120 @@
     "Trials proof uses local exhibition with second operator inactive, not competitive combat."
   ],
   "sourceGel": true,
-  "productCommit": null,
+  "productCommit": "d878455350f0cce6071221134787259527a373a7",
   "validations": {
-    "sourceDomains": "See exact per-domain receipts; no aggregate invented.",
-    "check": "NOT_RUN_FINAL",
-    "build": "NOT_RUN_FINAL",
-    "checkBuilt": "NOT_RUN_FINAL",
-    "nodeGlobal": "NOT_RUN",
-    "browserBuild": "NOT_RUN"
+    "sourceDomains": {
+      "scope": "Per-domain E50 canonical and WORK diagnostics retain their exact scopes; no combined native test total.",
+      "evidenceField": "e50FinalExecution.nativeBuiltGroups / e50FinalExecution.workDiagnostics"
+    },
+    "check": {
+      "status": "PASS",
+      "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "receipt": {
+        "path": "/workspace/work/pass8-private-followup/final-check-d878.json",
+        "sha256": "e609e33758b196d90c49a3fe7db4f19762e5b5af69c7eddf42f009ff1d0fc745",
+        "bytes": 647
+      },
+      "log": {
+        "path": "/workspace/work/pass8-private-followup/final-check-d878.log",
+        "sha256": "c313d7b1268e5372bb777f83b455d0ca341b5a48684bf332bd689a074373f9d6",
+        "bytes": 398
+      },
+      "startedAt": "2026-12-10T21:52:06.614791+00:00",
+      "finishedAt": "2026-12-10T21:53:07.222828+00:00",
+      "wallSeconds": 60.60809088500173,
+      "sourceStayedFrozen": true
+    },
+    "build": {
+      "status": "PASS",
+      "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "receipt": {
+        "path": "/workspace/work/pass8-private-followup/final-build-d878.json",
+        "sha256": "628841c84fa007c714416d161e72d958219b4d1e88f6e9053bf981d4947c02a2",
+        "bytes": 647
+      },
+      "log": {
+        "path": "/workspace/work/pass8-private-followup/final-build-d878.log",
+        "sha256": "651707d0db4061a51fc0240a5bfe03a1aeb8cfc40b5bad783f33d966fc59b783",
+        "bytes": 515
+      },
+      "startedAt": "2026-12-10T21:54:04.615940+00:00",
+      "finishedAt": "2026-12-10T21:55:12.991821+00:00",
+      "wallSeconds": 68.37607523099723,
+      "sourceStayedFrozen": true
+    },
+    "checkBuilt": {
+      "status": "PASS",
+      "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+      "command": [
+        "npm",
+        "run",
+        "check:built"
+      ],
+      "receipt": {
+        "path": "/workspace/work/pass8-private-followup/final-checkbuilt-d878.json",
+        "sha256": "b0447bcbe08f8e66606af182a399d61d4d1965465665f94e20bc8f63fb1f7f13",
+        "bytes": 652
+      },
+      "log": {
+        "path": "/workspace/work/pass8-private-followup/final-checkbuilt-d878.log",
+        "sha256": "22edcdfffe7cef8a10229257a8646dc1d332e1652e44f5eb891f011f1b647106",
+        "bytes": 543
+      },
+      "startedAt": "2026-12-10T21:56:49.476049+00:00",
+      "finishedAt": "2026-12-10T21:57:51.131750+00:00",
+      "wallSeconds": 61.6557656570003,
+      "sourceStayedFrozen": true
+    },
+    "nodeGlobal": {
+      "status": "PASS",
+      "receipt": {
+        "path": "/workspace/work/pass8-final-global-e50.json",
+        "sha256": "1c1d585de15fa74756ab251ffb2e08ba67833a85dbbf9829cf318f6ca1b19f25",
+        "bytes": 659
+      },
+      "log": {
+        "path": "/workspace/work/pass8-final-global-e50.log",
+        "sha256": "4d59ef6d65aa1711369eb1676f670c73a16cf6ac6fcc9e163df9b421bfad9d3b",
+        "bytes": 1333199
+      },
+      "sourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+      "command": [
+        "npm",
+        "run",
+        "test:all"
+      ],
+      "startedAt": "2026-12-10T19:49:40.498789+00:00",
+      "finishedAt": "2026-12-10T20:57:26.818299+00:00",
+      "wallSeconds": 4066.321957824999,
+      "sourceStayedFrozen": true,
+      "tests": 11736,
+      "pass": 11735,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "scope": "Complete real local npm run test:all footer on exact E50; separate from remote merge-checkout footer and every prospective follow-up."
+    },
+    "nodeGlobalR9": {
+      "status": "NOT_RUN",
+      "E50FooterTransferred": false
+    },
+    "browserBuild": {
+      "status": "E50_CANONICAL_FAILURES_PRESERVED_WORK_SUCCESSOR_DIAGNOSTICS_DISTINCT_NOT_CANONICAL_R9_REPLAY",
+      "evidenceField": "e50FinalExecution.nativeBuiltGroups / e50FinalExecution.workDiagnostics",
+      "heterogeneousCountsSummed": false
+    }
   },
   "historicalCi": {
     "pass7": "Remote CI belongs to checkout29e202a5b17bfac8cb356d8f6b727400ea5af2cb; not transferred.",
@@ -255,8 +361,32 @@
     "auditReceipt": "/workspace/work/pass8-validation/remote-ci-audit.json"
   },
   "finalCi": {
-    "status": "NOT_RUN",
-    "head": null
+    "status": "PENDING_FINAL_DOCUMENTARY_HEAD",
+    "head": null,
+    "ownShaNotKnownInsideThisReport": true,
+    "oldE50GreenTransferred": false,
+    "lastObservedE50": {
+      "status": "COMPLETED_WITH_FAILURES",
+      "head": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+      "mergeCheckout": "951e50e51756537f3d28a89437defb8971bcb1d1",
+      "receipt": {
+        "path": "/workspace/work/pass8-validation/remote-ci-e50-pr92/FINAL.json",
+        "sha256": "0f3550c021b78fefe4a654fbea749b6fa8dc20ea2257b64ed10160f415bfb91b",
+        "bytes": 32052
+      },
+      "actions": {
+        "success": 24,
+        "failure": 6
+      },
+      "workflows": {
+        "success": 11,
+        "failure": 4
+      },
+      "releaseConclusion": "failure",
+      "vercelDeployment": "ERROR_ENOENT",
+      "prospectiveR9Verdict": "PENDING_NOT_TRANSFERRED"
+    },
+    "R9Ci": "NOT_AUDITED_OR_CLAIMED_IN_THIS_REPORT"
   },
   "preview": {
     "published": false,
@@ -844,8 +974,8 @@
   },
   "chain8": {
     "baseline": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
-    "successors": 123,
-    "tableJsonSha256": "492ec8622da22101352b06d9cc91ab3d0bb3ae3f5a997db426726a66d39bdee6",
+    "successors": 128,
+    "tableJsonSha256": "7a4b9f1b6eb02a325c36d8fc3fc2de6a68a9e02e6050b6e2a3150f80183e0531",
     "historicalTablesPreserved": 42,
     "historicalInverseBlocksPreserved": 19,
     "initialFailedEpoch": {
@@ -898,6 +1028,27 @@
       "scannerScriptsPassed": 3,
       "receipt": "/workspace/work/pass8-validation/chain-frozen-r8-isolated/targeted-chain-ancestry.json",
       "logSha256": "3ce44001061bef25414f796663f3f6d37edb597eb1576a78d58d5f6a83ef8f5c"
+    },
+    "validatedForSourceCommit": "d878455350f0cce6071221134787259527a373a7",
+    "scope": "R9 committed private-source ancestry; targeted run occurred before commit on frozen byte-identical candidate, independently linked after commit.",
+    "targetedAncestryR9": {
+      "tests": 91,
+      "pass": 91,
+      "fail": 0,
+      "scannerScriptsPassed": 3,
+      "sourceHashesStableAndLinkedAfterCommit": 131,
+      "actualTiming": "Before R9 commit on frozen snapshot; independent link proves identical131pinned/machinery hashes after commit. No reexecution relabelled.",
+      "receipt": {
+        "path": "/workspace/work/pass8-validation/chain-final-private-original/HANDOFF.json",
+        "sha256": "91b7eefd838bb0de44877ce67a8797bb98113f70d34681f7d8fe20004e533764",
+        "bytes": 3866
+      },
+      "independentFinalHandoff": {
+        "path": "/workspace/work/pass8-validation/r9-final-handoff/HANDOFF.json",
+        "sha256": "0687fb4b1eefbcefa293737b1c3af12ad89d8522c648ccf56e86d12780ad636f",
+        "bytes": 6253
+      },
+      "resultTransferredFromE50Global": false
     }
   },
   "finalCheckFailedEpoch": {
@@ -1283,5 +1434,3355 @@
     "nativeFinalBuildReplays": "NOT_RUN",
     "sourceFreeze": true,
     "noFurtherPlannedSourceChanges": true
+  },
+  "latestExecutionEpoch": "r9PrivateFollowup",
+  "reportDraftMetadata": {
+    "state": "FINAL_WORK_REPORT_READY_FOR_SOURCE_ONLY_DOCUMENTARY_COMMIT",
+    "createdAt": "2026-12-10T21:10:41.307219+00:00",
+    "baseSourceReport": {
+      "path": "/workspace/tantalus-bibles-pass8-recovery-20261210/docs/development/BIBLES_CONTINUATION_PASS8_20261210.json",
+      "sha256": "ed272e2dc54c76e81a8c636340eb3d1dbb7eae3df41ff09f9ca15252ff0d90b0",
+      "bytes": 55220
+    },
+    "baseStateSnapshot": {
+      "path": "/workspace/work/pass8-state.json",
+      "sha256AtSnapshot": "67f646353a62f9a18546cb5c35bb9289ae6f5290881ef22c00578e01615560d0"
+    },
+    "existingKeysAndValuesPreservedExactly": false,
+    "sourceFilesWritten": 0,
+    "browserOrTestsInvoked": false,
+    "notFinalApprovalOrFutureBuildProof": true,
+    "updatedAt": "2026-12-10T21:50:15.513394+00:00",
+    "existingHistoryPreservedExactlyOutsideArchivedHeadlinePromotions": true,
+    "explicitTopLevelPromotionsArchived": [
+      "historicalTopLevelR8Snapshot",
+      "historicalTopLevelE50Snapshot"
+    ],
+    "previousTopLevelStatusArchivedAsHistoricalR8": true,
+    "finalizedAt": "2026-12-10T22:04:51.671201+00:00",
+    "latestProductCommit": "d878455350f0cce6071221134787259527a373a7",
+    "preservationPolicy": "All original fields stay exact in place or in explicit prior-header archives. Current headings identify executed R9 checks, while the complete global remains E50-only."
+  },
+  "e50FinalExecution": {
+    "status": "E50_EXECUTIONS_AND_FAILURES_PRESERVED_SEPARATE_R9_FOLLOWUP_COMPLETE",
+    "sourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+    "identity": {
+      "sourceRoot": "/workspace/tantalus-bibles-pass8-recovery-20261210",
+      "artifactRoot": "/workspace/tantalus-bibles-pass8-recovery-20261210/dist",
+      "baseUrl": "http://127.0.0.1:4191/",
+      "sourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+      "buildId": "143.0.0+e50a80e8815e",
+      "manifestFile": "/workspace/work/pass8-e50-final-build/content-manifest-e50.json",
+      "manifestSha256": "cc3b286e448eac432fc7c60a17becbe2c332a534e92f814253e15f7ec7f09ef3",
+      "buildInfoSha256": "265a11b166fe5d515e19834f1a0eaa17e8d710c265baedcd5372292e3dd534f1"
+    },
+    "identityReceipt": {
+      "path": "/workspace/work/pass8-e50-final-build/IDENTITY_4191.json",
+      "sha256": "9323fb2c09f42975f208f71a612e0e9dcd22920de472e118b52d6b14e8aa1a8a",
+      "bytes": 550
+    },
+    "localRelease": {
+      "check": {
+        "status": "PASS",
+        "receipt": {
+          "path": "/workspace/work/pass8-final-check-e50.json",
+          "sha256": "640ca21520ae3bfd76dad7fbf0f7684cd2472c2dc81ba10699e530123dfe3ecb",
+          "bytes": 656
+        },
+        "log": {
+          "path": "/workspace/work/pass8-final-check-e50.log",
+          "sha256": "c313d7b1268e5372bb777f83b455d0ca341b5a48684bf332bd689a074373f9d6",
+          "bytes": 398
+        },
+        "sourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "startedAt": "2026-12-10T19:41:49.134820+00:00",
+        "finishedAt": "2026-12-10T19:42:48.700186+00:00",
+        "wallSeconds": 59.56541135799853,
+        "sourceStayedFrozen": true
+      },
+      "build": {
+        "status": "PASS",
+        "receipt": {
+          "path": "/workspace/work/pass8-final-build-e50.json",
+          "sha256": "e425c063567d90bd6f723501976c4fce0ed83ccadb6c5b0650c1e3bea94e4304",
+          "bytes": 656
+        },
+        "log": {
+          "path": "/workspace/work/pass8-final-build-e50.log",
+          "sha256": "d9d381b731b8d7eb1090fede996d9af578a9d591953c68a8d7a64f82a9114612",
+          "bytes": 515
+        },
+        "sourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "startedAt": "2026-12-10T19:44:02.878178+00:00",
+        "finishedAt": "2026-12-10T19:45:26.757711+00:00",
+        "wallSeconds": 83.87990214399906,
+        "sourceStayedFrozen": true
+      },
+      "checkBuilt": {
+        "status": "PASS",
+        "receipt": {
+          "path": "/workspace/work/pass8-final-checkbuilt-e50.json",
+          "sha256": "c02eb95b6c6d18219245fb74b2478dd80bcc63486f50d066f7e8c6a6bf0f0f2d",
+          "bytes": 662
+        },
+        "log": {
+          "path": "/workspace/work/pass8-final-checkbuilt-e50.log",
+          "sha256": "f1d51bf6d387b6b643fcf54166553d3d5cbc3e86735570b9f55bb0a9578d5218",
+          "bytes": 543
+        },
+        "sourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+        "command": [
+          "npm",
+          "run",
+          "check:built"
+        ],
+        "startedAt": "2026-12-10T19:49:40.495178+00:00",
+        "finishedAt": "2026-12-10T19:51:06.345908+00:00",
+        "wallSeconds": 85.85091441400073,
+        "sourceStayedFrozen": true
+      },
+      "nodeGlobal": {
+        "status": "PASS",
+        "receipt": {
+          "path": "/workspace/work/pass8-final-global-e50.json",
+          "sha256": "1c1d585de15fa74756ab251ffb2e08ba67833a85dbbf9829cf318f6ca1b19f25",
+          "bytes": 659
+        },
+        "log": {
+          "path": "/workspace/work/pass8-final-global-e50.log",
+          "sha256": "4d59ef6d65aa1711369eb1676f670c73a16cf6ac6fcc9e163df9b421bfad9d3b",
+          "bytes": 1333199
+        },
+        "sourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+        "command": [
+          "npm",
+          "run",
+          "test:all"
+        ],
+        "startedAt": "2026-12-10T19:49:40.498789+00:00",
+        "finishedAt": "2026-12-10T20:57:26.818299+00:00",
+        "wallSeconds": 4066.321957824999,
+        "sourceStayedFrozen": true,
+        "tests": 11736,
+        "pass": 11735,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0,
+        "scope": "Complete real local npm run test:all footer on exact E50; separate from remote merge-checkout footer and every prospective follow-up."
+      }
+    },
+    "remoteCi": {
+      "status": "COMPLETED_WITH_FAILURES",
+      "receipt": {
+        "path": "/workspace/work/pass8-validation/remote-ci-e50-pr92/FINAL.json",
+        "sha256": "0f3550c021b78fefe4a654fbea749b6fa8dc20ea2257b64ed10160f415bfb91b",
+        "bytes": 32052
+      },
+      "sourceHead": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+      "sourceTree": "c1cf84994a7c4d98545e4d75b1b39d4b397799b9",
+      "mergeCheckout": "951e50e51756537f3d28a89437defb8971bcb1d1",
+      "mergeTree": "c1cf84994a7c4d98545e4d75b1b39d4b397799b9",
+      "sameGitTree": true,
+      "observedWindow": {
+        "before": {
+          "current_time": "2026-12-10 20:37:54 UTC"
+        },
+        "after": {
+          "current_time": "2026-12-10 20:37:56 UTC"
+        }
+      },
+      "pullRequestAtObservation": {
+        "number": 92,
+        "url": "https://github.com/darknigthmare/aliens-tantalus-frontier/pull/92",
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "mergeableState": "unstable"
+      },
+      "actions": {
+        "total": 30,
+        "summary": {
+          "success": 24,
+          "failure": 6
+        },
+        "failedChecks": [
+          {
+            "name": "release",
+            "id": 149455368891,
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "failure",
+            "detailsUrl": "https://github.com/darknigthmare/aliens-tantalus-frontier/actions/runs/48631219866/job/149455368891"
+          },
+          {
+            "name": "Native V163 (rigs-v165)",
+            "id": 149455367785,
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "failure",
+            "detailsUrl": "https://github.com/darknigthmare/aliens-tantalus-frontier/actions/runs/48631219433/job/149455367785"
+          },
+          {
+            "name": "Native V163 (trials)",
+            "id": 149455367559,
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "failure",
+            "detailsUrl": "https://github.com/darknigthmare/aliens-tantalus-frontier/actions/runs/48631219433/job/149455367559"
+          },
+          {
+            "name": "dlc",
+            "id": 149455367188,
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "failure",
+            "detailsUrl": "https://github.com/darknigthmare/aliens-tantalus-frontier/actions/runs/48631219557/job/149455367188"
+          },
+          {
+            "name": "Native V163 (campaign)",
+            "id": 149455366918,
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "failure",
+            "detailsUrl": "https://github.com/darknigthmare/aliens-tantalus-frontier/actions/runs/48631219433/job/149455366918"
+          },
+          {
+            "name": "native",
+            "id": 149455365565,
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "failure",
+            "detailsUrl": "https://github.com/darknigthmare/aliens-tantalus-frontier/actions/runs/48631219296/job/149455365565"
+          }
+        ]
+      },
+      "workflows": {
+        "total": 15,
+        "summary": {
+          "success": 11,
+          "failure": 4
+        }
+      },
+      "release": {
+        "runId": 48631219866,
+        "jobId": 149455368891,
+        "status": "completed",
+        "conclusion": "failure",
+        "workflowTimeoutMinutes": 90,
+        "cancelledByTimeout": false,
+        "actualExitErrorAt": "2026-12-10T20:29:51.5335025Z",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install locked dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Prepare release evidence and checkout identity",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Guard and build the complete distribution",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Browser tooling outside the release",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Complete Node suite and native journeys in parallel",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 8
+          },
+          {
+            "name": "Retain results without distributing private documents",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 17
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          }
+        ],
+        "orchestration": {
+          "node": 0,
+          "native": 1,
+          "identity": 0
+        },
+        "nodeSuiteFooter": {
+          "tests": 11736,
+          "pass": 11735,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 1,
+          "duration_ms": 2210693.213537
+        },
+        "nodeSuiteScope": "Complete Node suite from remote mergecheckout951E50, not the simultaneous local E50 suite.",
+        "sourceCommit": "951e50e51756537f3d28a89437defb8971bcb1d1",
+        "buildId": "143.0.0+951e50e51756",
+        "releaseLog": {
+          "path": "/workspace/work/pass8-validation/remote-ci-e50-pr92/epoch8/log-release.decoded-utf8.log",
+          "bytes": 5239810,
+          "sha256": "c807431501f43a19afafab77539c99dddc52a4d761e764edb1bc2fcc138932dd"
+        },
+        "artifactReceipt": {
+          "path": "/workspace/work/pass8-validation/remote-ci-e50-pr92/release-artifact/RECEIPT.json",
+          "bytes": 2505,
+          "sha256": "0b61ab90d0607017c12078afa889a89c4bd3be9464295cb6f66a35de3e6127cb"
+        },
+        "nativeFailures": [
+          "qa-xeno-trials-presentations-v156.py",
+          "qa-xeno-trials-capture-reception-v158.py"
+        ]
+      },
+      "reportedNativeFailureDetails": [
+        {
+          "name": "Fiorina legacy V115 Skia hook",
+          "jobId": 149455365565,
+          "report": {
+            "path": "/workspace/work/pass8-validation/remote-ci-e50-pr92/fiorina-artifact/fiorina-native-sprites-qa/report.json",
+            "bytes": 109284,
+            "sha256": "b4ae2774a26d20a39317e120b6eb51db862eb6a124ad231bfd1416f07566c238"
+          },
+          "status": null,
+          "checksRecorded": 322,
+          "phase": null,
+          "error": null,
+          "observation": "ripley-prison-idle hook expects a preloaded prison asset while actual native selection is ripley-coat-idle, reason asset-unavailable; preload ready2/loading0/errors0. This is a fixture/selection mismatch, not demonstrated decode delay."
+        },
+        {
+          "name": "Fleuve sprites browser entry",
+          "jobId": 149455367188,
+          "report": {
+            "path": "/workspace/work/pass8-validation/remote-ci-e50-pr92/fleuve-artifact/sprites-browser/report.json",
+            "bytes": 1393,
+            "sha256": "8f832d6f71248b70d402340fc818b6d61f69b400c75751f385a2a275c9cea6f1"
+          },
+          "status": "failed",
+          "checksRecorded": 3,
+          "phase": null,
+          "error": null,
+          "observation": "Three presence checks passed, then title-river-of-pain did not become visible within60s. Host observation remains menu/title-dlc focused/expansionMenuHidden true; report lacks intro state. No PNG render check reached."
+        },
+        {
+          "name": "Native rigs V165",
+          "jobId": 149455367785,
+          "report": {
+            "path": "/workspace/work/pass8-validation/remote-ci-e50-pr92/rigs-artifact/rigs-v165/report.json",
+            "bytes": 22601,
+            "sha256": "ef836cf7d759d967ba70f6546182c7dab12cf67240e941114b46f7bbf448d060"
+          },
+          "status": "failed",
+          "checksRecorded": 19,
+          "phase": null,
+          "error": "Page.wait_for_function: Timeout 20000ms exceeded.",
+          "observation": "19 checks passed; runner terminal observation waits20s. Failure snapshot shows drawn lose-final V211 at progress1; exact unmet admission guard remains for domain diagnosis."
+        },
+        {
+          "name": "Native rigs V163 inside trials",
+          "jobId": 149455367559,
+          "report": {
+            "path": "/workspace/work/pass8-validation/remote-ci-e50-pr92/trials-artifact/rigs/report.json",
+            "bytes": 103542,
+            "sha256": "3142a3130fd7d0a0ea96673e33450f41a0e14ab2ad25fc1d195b2b8e42773d5b"
+          },
+          "status": "failed",
+          "checksRecorded": 68,
+          "phase": null,
+          "error": "Page.wait_for_function: Timeout 20000ms exceeded.",
+          "observation": "68 checks passed across3 profiles. synth-trooper and synth-guard terminal observations already passed; synth-sniper waits20s, with drawn lose-final V211 at progress1 in failure snapshot."
+        },
+        {
+          "name": "Cultist spatial exit",
+          "jobId": 149455367559,
+          "report": {
+            "path": "/workspace/work/pass8-validation/remote-ci-e50-pr92/trials-artifact/continuity/report.json",
+            "bytes": 26693,
+            "sha256": "a9c42e4a26e7dea39875cf0d74eac3f3231383fd9e736fb058d116792ffb6b48"
+          },
+          "status": "failed",
+          "checksRecorded": 17,
+          "phase": "spatial-exit-dd-darwin-era-cultist",
+          "error": "cultist: both admitted identities enter a measured native spatial exit without moving the completed engine",
+          "observation": "17 prior checks. Assertion both admitted identities enter measured native spatial exit without moving completed engine failed at spatial-exit-dd-darwin-era-cultist."
+        },
+        {
+          "name": "Campaign Lethe canonical QA",
+          "jobId": 149455366918,
+          "report": {
+            "path": "/workspace/work/pass8-validation/remote-ci-e50-pr92/campaign-artifact/campaign/report.json",
+            "bytes": 241566,
+            "sha256": "b8ae481e0b4da321478ae89ec4154ac494bb8d9f086716e2bbefe4b34975b20f"
+          },
+          "status": "failed",
+          "checksRecorded": 32,
+          "phase": "Cocon native opening, partial return and genuine older checkpoint compatibility",
+          "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#retreat-mission\")\n    - locator resolved to <button id=\"retreat-mission\" class=\"button danger-outline\">BATTRE EN RETRAITE</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"dialog\" class=\"cinematic-v188\" aria-label=\"Les dernières images\">…</div> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"dialog\" class=\"cinematic-v188\" aria-label=\"Les dernières images\">…</div> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    48 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div role=\"dialog\" class=\"cinematic-v188\" aria-label=\"Les dernières images\">…</div> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n",
+          "observation": "32 prior checks. At Cocon native opening/partial return/older checkpoint phase, visible enabled stable #retreat-mission is intercepted by .cinematic-v188 dialog aria-label Les dernières images for30s."
+        },
+        {
+          "name": "Release presentations V156",
+          "jobId": 149455368891,
+          "report": {
+            "path": "/workspace/work/pass8-validation/remote-ci-e50-pr92/release-artifact/presentations-v156/report.json",
+            "bytes": 311759,
+            "sha256": "c497d00f1b14318234d54b4c37010c806e6915658d2d85c31cd502e486bf96d8"
+          },
+          "status": "failed",
+          "checksRecorded": 99,
+          "capturesRecorded": 48,
+          "error": "Page.wait_for_function: Timeout 15000ms exceeded.",
+          "observation": "99prior checks/48captures, then wait15s after native landing600ms assertion. Failure snapshot cultist/Prowler match-over tick613 round2. Exact unmet observation remains with domain diagnosis; no timeout change justified."
+        },
+        {
+          "name": "Release capture reception V158",
+          "jobId": 149455368891,
+          "report": {
+            "path": "/workspace/work/pass8-validation/remote-ci-e50-pr92/release-artifact/xeno-trials-capture-reception-v158/report.json",
+            "bytes": 237353,
+            "sha256": "ed95b3c02c083e18342949f84f7d13d9b96901afb9f58cccc3de7010e32ab101"
+          },
+          "status": "failed",
+          "checksRecorded": 21,
+          "capturesRecorded": 10,
+          "error": "Page.wait_for_function: Timeout 60000ms exceeded.",
+          "observation": "21prior checks/10captures. Full cultist reception path passed; wait60s after commando CPU start. Failure snapshot match-over tick3664, Prowler stats grapples2/grappleTicks6; insufficient to call wall-time-only or product defect without exact guard diagnosis."
+        }
+      ],
+      "vercel": {
+        "commitStatus": [
+          {
+            "url": "https://api.github.com/repos/darknigthmare/aliens-tantalus-frontier/statuses/e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+            "avatar_url": "https://avatars.githubusercontent.com/in/8329?v=4",
+            "id": 61251258243,
+            "node_id": "SC_kwDOT-wD288AAAAOQtwHgw",
+            "state": "failure",
+            "description": "Deployment has failed — run this Vercel CLI command: npx vercel inspect dpl_XGidF6r5rLPLd4UrqiWv76ooBaQQ --logs",
+            "target_url": "https://vercel.com/darknigthmares-projects/aliens-tantalus-frontier/XGidF6r5rLPLd4UrqiWv76ooBaQQ",
+            "context": "Vercel",
+            "created_at": "2026-12-10T19:56:43Z",
+            "updated_at": "2026-12-10T19:56:43Z"
+          }
+        ],
+        "deployment": {
+          "id": "dpl_XGidF6r5rLPLd4UrqiWv76ooBaQQ",
+          "readyState": "ERROR",
+          "errorCode": "ENOENT",
+          "errorMessage": "Command \"npm run build\" exited with 1",
+          "sourceHead": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2"
+        },
+        "observedBuildCause": "ENOENT opening /vercel/build/archives/dlc-hors-des-ombres-v010/manifest.json; npm run build exits1. The Vercel build logs show4386ignored files removed and Node26.15.0. This E50 failure is separate from historical ca7 rate limiting. Vercel Preview Comments check success is not deployment success."
+      },
+      "separateOtherCheck": [
+        {
+          "name": "Vercel Preview Comments",
+          "app": "vercel",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "nonTransfers": [
+        "No old ca7 workflow or local global result is attributed to E50.",
+        "Remote jobs build the synthetic merge951e50e, whose Git tree equals E50; local E50 artifact has different stamps and is separately identified.",
+        "No E50 verdict is attributed to any prospective private follow-up SHA.",
+        "Artistic fidelity1:1 approvals are not inferred from functional tests."
+      ],
+      "vercelUploadEquivalentBuild": "A later R9 filtered local clone build/checkbuilt passed; see r9PrivateFollowup.uploadEquivalentBuild. This does not change the actual E50 Vercel ERROR/ENOENT verdict.",
+      "releaseOverallSuccessClaimed": false,
+      "remoteNodeIsLocalFooter": false
+    },
+    "nativeBuiltGroups": {
+      "costumes": {
+        "receipt": {
+          "path": "/workspace/work/pass8-e50-final-build/costumes/FINAL_BUILT_REPLAY_V187.json",
+          "sha256": "3890be91a78d91fc183071b8b6cb5a0444427de9f58901f903c2f7f5205baacb",
+          "bytes": 8906
+        },
+        "status": "PASS",
+        "scopes": [
+          {
+            "scope": "nativeCostumesV187",
+            "checks": 29,
+            "passed": 29,
+            "captures": 199
+          }
+        ],
+        "captureTypes": {
+          "native-archive-ui": 1,
+          "native-wardrobe-ui": 2,
+          "native-hub": 6,
+          "native-armory-preview": 168,
+          "source-composition-fixture": 6,
+          "native-mission": 6,
+          "native-mission-action": 10
+        },
+        "scopeLimits": [
+          "Automated Chromium, no human participants or canonical1:1 certification.",
+          "Source stability receipt covers the costume/player pipeline and original pixels, not parallel unrelated workstreams.",
+          "Two documented garment kits are observed; complete franchise-uniform count remains27/31. Lancer is not relabelled Specialist. No complete source1:1 approval.",
+          "The14armory preview modes are presentation observations, separate from native mission actions.",
+          "Walter supplies upper pieces only. Lancer preserves the documented production-sculpt visualization; final skin colors remain unverified.",
+          "The imported QA floor and enemy encounter use the existing editor. They are not campaign or Forge feature completion."
+        ],
+        "observedArtLimitations": "Four actual E50 captures inspected: Walter upper garment and Lancer production-sculpt pieces remain whole, feet align with the native floor, and the handgun is independently composed. Walter lower garment is the declared generic Marine fallback; Lancer final material/colors and Specialist identity remain unknown. This observation does not certify franchise 1:1 fidelity."
+      },
+      "campaign": {
+        "receipt": {
+          "path": "/workspace/work/pass8-e50-final-build/campaign-4191/HANDOFF_FINAL_BUILD.json",
+          "sha256": "a14c48a60a80511951cc34f254b2a8b0db65812a4947479817ababa4beb858ac",
+          "bytes": 4244
+        },
+        "status": "PASS_SEPARATE_SCOPES",
+        "scopes": [
+          {
+            "domain": "Bioforge",
+            "path": "/workspace/work/pass8-e50-final-build/campaign-4191/bioforge/report.json",
+            "sha256": "a45fb9701b81f55ebb0794095d47ab1ca2adc12143ceb8ce13e4d424afebb5f5",
+            "ok": true,
+            "checks": 23,
+            "pass": 23,
+            "captures": 6,
+            "pageErrors": []
+          },
+          {
+            "domain": "IsolationFidelity",
+            "path": "/workspace/work/pass8-e50-final-build/campaign-4191/isolation-fidelity/browser-fidelity.json",
+            "sha256": "e839bab367c40b78e303df9a8e931e08a17dd0fb6af66d3734ec5f5f6f97314e",
+            "ok": true,
+            "checks": 30,
+            "pass": 30,
+            "captures": 8,
+            "pageErrors": []
+          },
+          {
+            "domain": "IsolationNative",
+            "path": "/workspace/work/pass8-e50-final-build/campaign-4191/isolation-native/report.json",
+            "sha256": "5b62645a5f168a46fbf90d08b3d33472fe14df476bb8cb5b8225fa0fe4631074",
+            "ok": true,
+            "checks": 19,
+            "pass": 19,
+            "captures": 7,
+            "pageErrors": []
+          },
+          {
+            "domain": "Blackout",
+            "path": "/workspace/work/pass8-e50-final-build/campaign-4191/blackout/report.json",
+            "sha256": "bac4f07b2664b8d8ecd01df17b26fecd339beba90f9535dd96f82778a1617de2",
+            "ok": true,
+            "checks": 34,
+            "pass": 34,
+            "captures": 3,
+            "pageErrors": []
+          },
+          {
+            "domain": "IsolationCanonical",
+            "path": "/workspace/work/pass8-e50-final-build/campaign-4191/isolation-ci-roundtrip/browser-integration.json",
+            "sha256": "440a7863e7624d9c7f5faf6cb4f1f700dbb9cebb2fb59bd469fdb2ded65b02b8",
+            "ok": true,
+            "checks": 27,
+            "pass": 27,
+            "captures": 4,
+            "pageErrors": []
+          }
+        ],
+        "wallBudgetCaveat": {
+          "programmedFormula": "min(180,max(45,distance/170*1000)) unchanged",
+          "physicalWallBoundClaimed": false,
+          "actualObservedTrustedHoldsMilliseconds": [
+            232.09999999962747,
+            360.5,
+            123.20000000111759,
+            112.09999999962747,
+            134.09999999962747,
+            128.30000000074506
+          ],
+          "arrival": {
+            "x": 165.6705000000005,
+            "y": 355.3295000000011,
+            "room": "t_cryo",
+            "paused": false,
+            "started": true,
+            "hidden": null,
+            "dead": false,
+            "ended": false,
+            "nativeTime": 7.62970000000001,
+            "nativeFrames": 176,
+            "at": 30580.199999999255,
+            "hasFocus": true,
+            "visibility": "visible",
+            "activeElement": "BODY",
+            "nativeReady": "true",
+            "visualPack": "ready",
+            "loadedImages": 38,
+            "failedImages": 0,
+            "eventCount": 14
+          }
+        },
+        "limitations": [
+          "No franchise 1:1 approval or whole-campaign validation inferred.",
+          "Bioforge and renderer proofs include explicitly declared fixtures.",
+          "Intentional unavailable-image network failures retained in respective reports.",
+          "Original ca7 canonical Isolation FAIL remains historical; R7 candidate diagnostic remains separate.",
+          "First E50 attempt on blocked port4190 failed before any browser, preserved in sibling campaign directory."
+        ]
+      },
+      "earthCovenant": {
+        "receipt": {
+          "path": "/workspace/work/pass8-e50-final-build/earth-covenant/transport4191/HANDOFF_FINAL_E50.json",
+          "sha256": "ab32bb3b9f79a54ef7482c07477b43ef24ad0b28be76c88af811a8a919f622e4",
+          "bytes": 5800
+        },
+        "status": "PASS_SEPARATE_SCOPES",
+        "scopes": {
+          "covenant": {
+            "ok": true,
+            "checks": 89,
+            "allChecksTrue": true,
+            "report": "/workspace/work/pass8-e50-final-build/earth-covenant/transport4191/covenant/browser-integration.json",
+            "reportSha256": "f5fcd6c176bf400755508814bfc40436f95d2e583ca6ce2439a923f33632c581",
+            "pngCaptures": 42,
+            "jpgPreviews": 42
+          },
+          "earthHost": {
+            "ok": true,
+            "checks": 14,
+            "allChecksTrue": true,
+            "report": "/workspace/work/pass8-e50-final-build/earth-covenant/transport4191/earth-host/earth-v12-browser.json",
+            "reportSha256": "4eb59f4f91ecc2597902adc89382a31d414a2467585329e9be5c5587b2e0cc4b",
+            "pngCaptures": 6,
+            "jpgPreviews": 0
+          },
+          "earthScoped": {
+            "ok": true,
+            "checks": 8,
+            "allChecksTrue": true,
+            "report": "/workspace/work/pass8-e50-final-build/earth-covenant/transport4191/earth-scoped/report.json",
+            "reportSha256": "fef0dd2c2ede920bb3cf251dd7fabbb7569b798f80aa31c38f89e4aa34004127",
+            "pngCaptures": 10,
+            "jpgPreviews": 0
+          }
+        },
+        "nativeScopes": {
+          "covenantReachedRooms": [
+            "cryo",
+            "service",
+            "bridge",
+            "comms"
+          ],
+          "covenantHostMenuRequested": true,
+          "covenantMainCampaignGameplayTested": false,
+          "earthRoundTrips": 2,
+          "earthFixtures": "Declared R18 Zoo checkpoint and four initial saved encounter fixtures remain distinct from traversed opening DLC/host journeys.",
+          "earthScopedRows": 4,
+          "portable": "Pure E50 render byte-identical to historical HTML; actual new HTTP FR/EN browser execution, one HTML request each and no external subrequests."
+        },
+        "limitations": [
+          "file:// historical ERR_BLOCKED_BY_ADMINISTRATOR occurred before JavaScript; this replay does not retry or claim file:// success.",
+          "Four exact Earth image prompts were lost; preserved summaries are not exact prompts.",
+          "Earth adds four poses, not full animation cycles or opposite-facing generated views.",
+          "Covenant Daniels work-run remains stopped after actual phase04 refusal; seven already-submitted candidates remain outside production; no retries here. Lope and Arsenal remain stopped.",
+          "Iris/furniture without identified native consumer remain open.",
+          "No human validation, no film fidelity certification, no physical-phone claim, no whole main-campaign completion."
+        ],
+        "covenantSourceCorpus": {
+          "pngFiles": 203,
+          "baseline": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+          "changedSourcePaths": 0,
+          "note": "203 is the unchanged source corpus through V025. The base admission/decoder in this replay controls the separate 147 PNG subset. No newly admitted Covenant PNG or cycle."
+        }
+      },
+      "retroFour": {
+        "receipt": {
+          "path": "/workspace/work/pass8-e50-final-build/retro/FOUR_SCOPES_HANDOFF.json",
+          "sha256": "69a1c8dc6408b519f97479bb5b21fd6b2027487ce5c802913f8942cb389c2810",
+          "bytes": 4823
+        },
+        "status": "PASS_SEPARATE_SCOPES",
+        "scopes": [
+          {
+            "scope": "fiorina",
+            "checks": 8,
+            "failed": 0,
+            "status": "PASS",
+            "reportSha256": "7a381b8fdf0cbb1b93257bad81ef315ba12501501989f99ab397e085e76e6007",
+            "pngFiles": 3
+          },
+          {
+            "scope": "aliens",
+            "checks": 11,
+            "failed": 0,
+            "status": "PASS",
+            "reportSha256": "e1316b062209b5d01d8fe8b77bcd3d5eddb1c043b4d4e26ddbbd5d6acf912e8a",
+            "pngFiles": 4
+          },
+          {
+            "scope": "avp-reference",
+            "checks": 13,
+            "failed": 0,
+            "status": "PASS",
+            "reportSha256": "49ae8dc518f12b72c0788605fe628ab9a87e28edce2ebd62160c759a996a64e1",
+            "pngFiles": 6
+          },
+          {
+            "scope": "avp-canonical",
+            "checks": 39,
+            "failed": 0,
+            "status": "PASS",
+            "reportSha256": "c5b9870ed84ebe13450dc9fd6eec704221fbc95139a0dac1bf11cfc9304367a6",
+            "pngFiles": 2
+          }
+        ],
+        "limits": [
+          "Historical Fiorina V115 CI fixture failure remains separate and unresolved in E50.",
+          "Known Fiorina scalp/skin/fabric texture mismatch remains open.",
+          "No 1:1 franchise or human artistic approval claimed.",
+          "Trials seven canonical scopes remain pending distinct browser GO."
+        ],
+        "historicalPendingLabelNote": "The limits in the earlier four-scope receipt predate the eight canonical replay. Those later results are recorded separately; receipt bytes are never rewritten."
+      },
+      "novels": {
+        "receipt": {
+          "path": "/workspace/work/pass8-e50-final-build/novels/HANDOFF_FINAL_E50.json",
+          "sha256": "1d41e46a9c385fde1eb6be1d96662bba1dd54e2f985036e5442b4841b6005cf9",
+          "bytes": 8989
+        },
+        "status": "PASS_SEPARATE_SCOPES",
+        "scopes": [
+          {
+            "name": "river",
+            "scope": "Canonical native DLC journey with declared starting Frontier profile. No slashless replay in this scope.",
+            "verdict": "PASS",
+            "checks": 27,
+            "passed": 27,
+            "failed": 0,
+            "captures": 4,
+            "report": "/workspace/work/pass8-e50-final-build/novels/river/qa/report.json",
+            "reportSha256": "2f35c5880969451023f4177ff8b12ee0938123157796e01807a54b95ebc3aa14",
+            "processReceipt": "/workspace/work/pass8-e50-final-build/novels/river/process-receipt.json",
+            "processReceiptSha256": "9096ad0e50c216a29671ddd6ff237f951b39739e63a612d883ddee4c8819e0ca",
+            "captureManifest": "/workspace/work/pass8-e50-final-build/novels/river/CAPTURE_MANIFEST.json",
+            "captureManifestSha256": "759e58e3ed006c026baca2e0dbce0a9b9ff3d319eb4005dc6559846dd34ede88",
+            "wallSeconds": 51.89646523800002,
+            "identityStayedPinned": true,
+            "original65OwnerRowsPreserved": true,
+            "sourceHashExceptions": [
+              "scripts/qa-hors-des-ombres-integration.py"
+            ],
+            "supplementarySourceDrivers": [
+              "scripts/qa-river-of-pain.py"
+            ],
+            "sourceFiles": 65,
+            "artifactFiles": 31
+          },
+          {
+            "name": "hors",
+            "scope": "Canonical native host menu and voice wrapper, keyboard/game/save/reload/full Chromium restart/mobile/return.",
+            "verdict": "PASS",
+            "checks": 13,
+            "passed": 13,
+            "failed": 0,
+            "captures": 8,
+            "report": "/workspace/work/pass8-e50-final-build/novels/hors/qa/browser-results.json",
+            "reportSha256": "44a031212b085322bafa2982a99ed27f967c60a2ace4c9d454cef209dda71a3a",
+            "processReceipt": "/workspace/work/pass8-e50-final-build/novels/hors/process-receipt.json",
+            "processReceiptSha256": "3044827a8e74c9a0de61d4437a6588c4bde08e96ebd41c5b3c3966717504237a",
+            "captureManifest": "/workspace/work/pass8-e50-final-build/novels/hors/CAPTURE_MANIFEST.json",
+            "captureManifestSha256": "6ac14c140839f65275f53d850045f123f592b02891294910c978555af283e550",
+            "wallSeconds": 56.69271158900119,
+            "identityStayedPinned": true,
+            "original65OwnerRowsPreserved": true,
+            "sourceHashExceptions": [
+              "scripts/qa-hors-des-ombres-integration.py"
+            ],
+            "supplementarySourceDrivers": [
+              "scripts/qa-river-of-pain.py"
+            ],
+            "sourceFiles": 65,
+            "artifactFiles": 31
+          },
+          {
+            "name": "mer",
+            "scope": "Native door/carottier/medical journey plus eight clearly declared public save imports and two real-image404 floor fallbacks. Not a complete campaign.",
+            "verdict": "PASS",
+            "checks": 9,
+            "passed": 9,
+            "failed": 0,
+            "captures": 16,
+            "report": "/workspace/work/pass8-e50-final-build/novels/mer/qa/browser-report.json",
+            "reportSha256": "7b67ab4216de826ed1adcbfedddd1321364bd82e65d63a68fb200a1845813d0d",
+            "processReceipt": "/workspace/work/pass8-e50-final-build/novels/mer/process-receipt.json",
+            "processReceiptSha256": "766b663b9184b60ec8a4792d82afef1d3606a8b0aeef0451485fe69df80df9b3",
+            "captureManifest": "/workspace/work/pass8-e50-final-build/novels/mer/CAPTURE_MANIFEST.json",
+            "captureManifestSha256": "d04eeff405edccbbef487e183b03b46a042c5f6cfde425c33ef0859676b4fbce",
+            "wallSeconds": 70.57767493399842,
+            "identityStayedPinned": true,
+            "original65OwnerRowsPreserved": true,
+            "sourceHashExceptions": [
+              "scripts/qa-hors-des-ombres-integration.py"
+            ],
+            "supplementarySourceDrivers": [
+              "scripts/qa-river-of-pain.py"
+            ],
+            "sourceFiles": 65,
+            "artifactFiles": 31
+          },
+          {
+            "name": "assets",
+            "scope": "Eight actual served-image decodes, isolated Hors module/Fleuve renderer Canvas fixtures and six declared404 fallbacks. Not a journey.",
+            "verdict": "PASS",
+            "checks": 20,
+            "passed": 20,
+            "failed": 0,
+            "captures": 5,
+            "report": "/workspace/work/pass8-e50-final-build/novels/assets/qa/report.json",
+            "reportSha256": "99f0be020c7d3e9ed09295b754f9965fd5d9f3926d1f7b94de1feb23f442361c",
+            "processReceipt": "/workspace/work/pass8-e50-final-build/novels/assets/process-receipt.json",
+            "processReceiptSha256": "9d4b2e8cce9b636c7edf4db85515e126ab0c5536b1e8b9cc97d836354fdd7a43",
+            "captureManifest": "/workspace/work/pass8-e50-final-build/novels/assets/CAPTURE_MANIFEST.json",
+            "captureManifestSha256": "247065854ebfe97436776945cf208f7731a572c309e30ca707e068c38d4352d7",
+            "wallSeconds": 28.763663245001226,
+            "identityStayedPinned": true,
+            "original65OwnerRowsPreserved": true,
+            "sourceHashExceptions": [
+              "scripts/qa-hors-des-ombres-integration.py"
+            ],
+            "supplementarySourceDrivers": [
+              "scripts/qa-river-of-pain.py"
+            ],
+            "sourceFiles": 65,
+            "artifactFiles": 31
+          }
+        ],
+        "merConsole404Context": {
+          "path": "/workspace/work/pass8-e50-final-build/novels/MER_HTTP404_CONTEXT.json",
+          "sha256": "87bb944d541210fabb0b85dc81bc245d52f0264e3dc516d70d89b5cba98fa16e",
+          "messages": 3,
+          "declaredTerrainFailures": 2,
+          "historicalAutomaticFavicon": 1,
+          "pageErrors": 0,
+          "unexpectedGameResourceHttpErrors": 0
+        },
+        "evidenceRules": [
+          "Do not sum heterogeneous scope check counts into a test total.",
+          "Do not transfer source/ca7 scores or the WORK diagnostic to canonical E50 CI.",
+          "All diagnostic screenshots are proof captures, not additional production original assets.",
+          "302Mer Canvas source fixtures were not rerun as a native journey.",
+          "No full campaign, offline guarantee or franchise1to1 approval is established."
+        ]
+      },
+      "rootSeven": {
+        "receipt": {
+          "path": "/workspace/work/pass8-e50-final-build/root/HANDOFF_FINAL.json",
+          "sha256": "e460a9814ab6b26c3921d0d9932214daa54703a04332978055c2b120c4ee929e",
+          "bytes": 35523
+        },
+        "status": "COMPLETED_WITH_TWO_FAILURES",
+        "scopes": [
+          {
+            "name": "ganglion",
+            "processExitCode": 0,
+            "processVerdict": "PASS",
+            "reportedChecks": null,
+            "actualPngCount": 2,
+            "reportFile": "/workspace/work/pass8-e50-final-build/root/ganglion/results.json",
+            "reportSha256": "6df5c7fda9339ae44332660bc7b14d5bb67faa31a06c113b212e8ef78e99658d",
+            "gateFile": "/workspace/work/pass8-e50-final-build/root/ganglion-gate/receipt.json",
+            "gateSha256": "bea4c0eb34f819608363a66fe64b30914ab6744b86f974f0eab8192330821081",
+            "scope": "Production engine and native target with declared pause/camera/manual-draw fixture, injury/save/resume; no played campaign journey.",
+            "errors": {
+              "pageErrors": []
+            },
+            "declaredLimitations": null
+          },
+          {
+            "name": "worker",
+            "processExitCode": 1,
+            "processVerdict": "FAIL",
+            "reportedChecks": 6,
+            "actualPngCount": 0,
+            "reportFile": "/workspace/work/pass8-e50-final-build/root/worker/worker-report.json",
+            "reportSha256": "674788c927f3ad764d5a336b36b6cd80ca9e2a8af3ec4e0cc38be1993b1cf10f",
+            "gateFile": "/workspace/work/pass8-e50-final-build/root/worker-gate/receipt.json",
+            "gateSha256": "3361ed8f3ea6c2e89899adfe5eedc16bbeac4ee827d56eb50ceb9d44676d29e5",
+            "scope": "Built production worker with synthetic HTTP/PNG shell fixtures and explicit CACHE-name rewrite; no game/offline campaign journey.",
+            "errors": {},
+            "declaredLimitations": null
+          },
+          {
+            "name": "audio-v162",
+            "processExitCode": 0,
+            "processVerdict": "PASS",
+            "reportedChecks": 19,
+            "actualPngCount": 5,
+            "reportFile": "/workspace/work/pass8-e50-final-build/root/audio-v162/report.json",
+            "reportSha256": "a8460a532a11d8cf5438df7d93f34e178ea1f4a15c9722746eb812762f5d4ecf",
+            "gateFile": "/workspace/work/pass8-e50-final-build/root/audio-v162-gate/receipt.json",
+            "gateSha256": "0d43d9f4e82de855e7488ea1c20d4444288fb3a05209e5f1e2d5190b5d9767d6",
+            "scope": "Native title/navigation, Save file input, keyboard sliders, held fire, real reload, native tab/window switching. Read-only audio observations. One disclosed HTTP404 manifest scenario.",
+            "errors": {
+              "pageErrors": [],
+              "httpErrors": [],
+              "requestFailures": [
+                {
+                  "scenario": "missing-manifest-404",
+                  "url": "http://127.0.0.1:4191/assets/audio/manifest.json",
+                  "failure": "net::ERR_ABORTED"
+                }
+              ]
+            },
+            "declaredLimitations": [
+              "Automated Chromium, not human listening or physical speaker/headphone validation.",
+              "Every published effect buffer and the advancing original music loops prove decode/playback, not canonical franchise sound or recorded audible output.",
+              "No new audio asset, voice recording or artwork is introduced.",
+              "Background playback may continue or pause under browser policy; only an actually observed hidden state is counted as hidden-tab coverage.",
+              "This browser did not expose an actual hidden state after native tab/window actions; hidden-tab audio behavior is not certified by this run."
+            ]
+          },
+          {
+            "name": "convoy-v161",
+            "processExitCode": 0,
+            "processVerdict": "PASS",
+            "reportedChecks": 19,
+            "actualPngCount": 16,
+            "reportFile": "/workspace/work/pass8-e50-final-build/root/convoy-v161/report.json",
+            "reportSha256": "52f5cb1aca990c811a07c074f34d3f9a1dce326c5754e919d40d79ea45204777",
+            "gateFile": "/workspace/work/pass8-e50-final-build/root/convoy-v161-gate/receipt.json",
+            "gateSha256": "118c79f2ed41d83593e68bd5db95bc9706a3b08cd4cb77450479c025237ab625",
+            "scope": "Native Save import of an unplayed convoy plan, confirmation of the displayed M577 manifest, five-phase insertion and choice, actual pause/reload, real keyboard M577 course, native extraction, committed reading and replay retreat.",
+            "errors": {
+              "pageErrors": [],
+              "httpErrors": [],
+              "requestFailures": []
+            },
+            "declaredLimitations": [
+              "Automated controls, not human QA or canonical artwork approval.",
+              "One original Tantalus operation; no complete campaign or franchise1:1 claim.",
+              "The bounded debrief follows strategy.lastOperation and can be replaced by a later operation."
+            ]
+          },
+          {
+            "name": "lethe-v163",
+            "processExitCode": 1,
+            "processVerdict": "FAIL",
+            "reportedChecks": 32,
+            "actualPngCount": 20,
+            "reportFile": "/workspace/work/pass8-e50-final-build/root/lethe-v163/report.json",
+            "reportSha256": "e8e859fca68902c032e4b9876f0e6ed806283c0080ea18a04284e0c3defe6d17",
+            "gateFile": "/workspace/work/pass8-e50-final-build/root/lethe-v163-gate/receipt.json",
+            "gateSha256": "a8f69680aafd68db93ab99c671034d5fb29f9fd7ad35cd0d06169c2f669e173d",
+            "scope": "Production title/Save picker; disclosed unplayed default profile; native Dossier plan buttons; authored C12 preparation, pause/reload; complete C12 keyboard/pointer combat and extraction; three return questions; reload; authored Cocon opening, real resin release, native save/retreat, legacy resume imported from that actual checkpoint.",
+            "errors": {
+              "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#retreat-mission\")\n    - locator resolved to <button id=\"retreat-mission\" class=\"button danger-outline\">BATTRE EN RETRAITE</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"dialog\" class=\"cinematic-v188\" aria-label=\"Les dernières images\">…</div> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"dialog\" class=\"cinematic-v188\" aria-label=\"Les dernières images\">…</div> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    26 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div role=\"dialog\" class=\"cinematic-v188\" aria-label=\"Les dernières images\">…</div> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n",
+              "pageErrors": [],
+              "httpErrors": [],
+              "requestFailures": []
+            },
+            "declaredLimitations": [
+              "Automated native controls, not human QA or canonical/film1:1 certification.",
+              "This run completes C12 freshly. It does not claim a fresh QZ18/APC victory or full Cocon colony/quarantine traversal.",
+              "The legacy fixture copies the actual Cocon native save produced here; only its player name and insertionState are changed.",
+              "Illustrated radio scenes use existing project assets; missing Blackout/Earth archives are not recreated.",
+              "The Dossier covers four original operations. Other catalogue campaigns remain outside this evidence."
+            ]
+          },
+          {
+            "name": "story-v160",
+            "processExitCode": 0,
+            "processVerdict": "PASS",
+            "reportedChecks": 28,
+            "actualPngCount": 11,
+            "reportFile": "/workspace/work/pass8-e50-final-build/root/story-v160/report.json",
+            "reportSha256": "a8a6ed051082a076c6f28d6f5dc3c149d0e7f8a14f711486a19f423354321cae",
+            "gateFile": "/workspace/work/pass8-e50-final-build/root/story-v160-gate/receipt.json",
+            "gateSha256": "7cb0dd4fbee49aec59e1fe510d32eb363e8d141277688a07f0a8b1e9fd093cab",
+            "scope": "Production title/Save picker, disclosed unplayed QZ18 plan, preparation choice, real pause/reload, keyboard floor/gallery travel, six local readers, wrong and correct verdicts, native extraction, durable return dialogue, replay skip/retreat and a disclosed legacy resume derived from the actual native mid-level save.",
+            "errors": {
+              "pageErrors": [],
+              "httpErrors": [],
+              "requestFailures": []
+            },
+            "declaredLimitations": [
+              "Automated native controls, not human QA or film/canonical1:1 certification.",
+              "One authored original Tantalus investigation; other campaigns are not certified by this journey.",
+              "The legacy fixture copies a native mid-level save actually created in this run and removes insertionState to model an older version; no earlier travel is fabricated.",
+              "Illustrated ship/approach shots are not recovered film clips or voice recordings; deployment uses the same QZ18 scene renderer as the level."
+            ]
+          },
+          {
+            "name": "black-cocoon-v158",
+            "processExitCode": 0,
+            "processVerdict": "PASS",
+            "reportedChecks": 9,
+            "actualPngCount": 7,
+            "reportFile": "/workspace/work/pass8-e50-final-build/root/black-cocoon-v158/report.json",
+            "reportSha256": "8068c169bb840f3e875d6d9d896cbeb5b95143fc6151251148262def78fb1aa1",
+            "gateFile": "/workspace/work/pass8-e50-final-build/root/black-cocoon-v158-gate/receipt.json",
+            "gateSha256": "acdaa55a60b8e4e72db9dde7e7c6a0232ba7def51523c8a105ebdf6d21fb24c4",
+            "scope": "Two actual Command launches of Cocon Noir: partial quiet cut, native pause/save/reload/Continue, remaining quiet release and ordinary walking; independent force release. Evaluations only read native state/canvas. No gameplay state, result, actor, time or method is injected.",
+            "errors": {
+              "pageErrors": [],
+              "requestFailures": [],
+              "consoleErrors": []
+            },
+            "declaredLimitations": [
+              "The profile unlocks routes; this does not certify natural campaign unlock progression.",
+              "This journey verifies the dedicated procedural binding and its release, not the full extended survivor campaign or a new bitmap/atlas corpus.",
+              "The first visible body may already be awake after browser asset loading; the initial wake phase and all simulation timing are also covered by the native Node suite.",
+              "Canvas frames collected by an armed RAF observer belong to the observed transient phase; screen capture timing is not substituted for that state."
+            ]
+          }
+        ],
+        "heterogeneousCountsNotSummed": true
+      },
+      "trialsEightCanonical": {
+        "receipt": {
+          "path": "/workspace/work/pass8-e50-final-build/retro/EIGHT_CANONICAL_HANDOFF.json",
+          "sha256": "d55da4697c242aa822eb4c7ae68067c1bb6a58d4c59f0087912169be9cb56e75",
+          "bytes": 4712
+        },
+        "status": "COMPLETED_WITH_FIVE_CANONICAL_FAILURES",
+        "scopes": [
+          {
+            "scope": "trials145",
+            "status": "PASS",
+            "recordedChecksBeforeAnyFailure": 16,
+            "recordedCaptures": 4,
+            "error": null,
+            "rawReportSha256": "a5a02725bc27aed7dab4d9514da5b60c4c89d569847114181bc5beecb598e073",
+            "processExitCode": 0,
+            "driverSha256": "e8d38e430a6e9c8e6c0cf197adebb9963c9aada7e6539abfcc9eb7ba0f6525a4"
+          },
+          {
+            "scope": "sequences155",
+            "status": "PASS",
+            "recordedChecksBeforeAnyFailure": 71,
+            "recordedCaptures": 14,
+            "error": null,
+            "rawReportSha256": "3c562704fddcb8e60ecde93ddca21e49d9d348fa063a780c7585cd804aba3193",
+            "processExitCode": 0,
+            "driverSha256": "92dabe79ccadb6a33f0f9d57ddee39bb6713cea581ceaaf8daff825ff34c734b"
+          },
+          {
+            "scope": "presentations156",
+            "status": "FAIL",
+            "recordedChecksBeforeAnyFailure": 85,
+            "recordedCaptures": 40,
+            "error": "The explicit button invokes the same real presentation command",
+            "rawReportSha256": "bb2d7086ec3a00befd2d1642f55d31976a25d5f4272da5502a85e7c66772edd4",
+            "processExitCode": 1,
+            "driverSha256": "5ea160d11a8151e9f4b85a1cfd0ca7301c2bbf959219f90e09cdf5c7819b02d4"
+          },
+          {
+            "scope": "rigs163",
+            "status": "FAIL",
+            "recordedChecksBeforeAnyFailure": 68,
+            "recordedCaptures": 10,
+            "error": "Page.wait_for_function: Timeout 20000ms exceeded.",
+            "rawReportSha256": "fae83a6997fc18b3a12b93c368f30cc3797b6a268d59753f8b50088bad7c271f",
+            "processExitCode": 1,
+            "driverSha256": "6e951180b330e55620d2ca258c4e46344fc38557c396ea80286d9fa147bd6ed4"
+          },
+          {
+            "scope": "rigs165",
+            "status": "FAIL",
+            "recordedChecksBeforeAnyFailure": 19,
+            "recordedCaptures": 2,
+            "error": "Page.wait_for_function: Timeout 20000ms exceeded.",
+            "rawReportSha256": "6d1c838ca1c974459887868ad6ffc6c227d01ddcc3a5723c2edd0491efc099b5",
+            "processExitCode": 1,
+            "driverSha256": "455a3e5165a1371deb28c8f609af38652d0570219c8bc7a65fc322eea1df4891"
+          },
+          {
+            "scope": "restraint156",
+            "status": "PASS",
+            "recordedChecksBeforeAnyFailure": 39,
+            "recordedCaptures": 16,
+            "error": null,
+            "rawReportSha256": "9462df68d25be3a6170103e2388e098f111861a9400a44661520332f95a30a7b",
+            "processExitCode": 0,
+            "driverSha256": "a954261d7bca5fd15a51c87b163c4dbdc3fc6233538fe65ee1f004343db7dd0d"
+          },
+          {
+            "scope": "npc158",
+            "status": "FAIL",
+            "recordedChecksBeforeAnyFailure": 14,
+            "recordedCaptures": 2,
+            "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+            "rawReportSha256": "cc966e09918e93294d1981e2f2918b206749d0370d888d5bbe524833e7c6c7cf",
+            "processExitCode": 1,
+            "driverSha256": "7df952ac7aefe75599350617543ae26d7fc28625d1429a3becb87b6c0fc62811"
+          },
+          {
+            "scope": "reception158",
+            "status": "FAIL",
+            "recordedChecksBeforeAnyFailure": 24,
+            "recordedCaptures": 12,
+            "error": "'grappleEscapesV153'",
+            "rawReportSha256": "2524037a3c304e124d86d76f52512eca07cb1e37e3084ca68884e06a10ab3fe7",
+            "processExitCode": 1,
+            "driverSha256": "396643f515680e1c054454d6e03b0ec296c0dc7f6869968a95e9eb41fa383899"
+          }
+        ],
+        "limits": [
+          "No successful WORK candidate result is a successful canonical E50 result.",
+          "The local presentations156 failure at85 checks differs from CI airborne-pair failure at99.",
+          "NPC return-lift timeout remains unresolved; no speculative runtime change.",
+          "Reception local first-release ownership KeyError differs from CI no-reception timeout.",
+          "Image or franchise fidelity1:1 remains unapproved."
+        ],
+        "originalFailuresPreserved": true
+      }
+    },
+    "heterogeneousNativeCheckCountsSummed": false,
+    "workDiagnostics": {
+      "riverMatrix": {
+        "status": "PASS_WORK_DIAGNOSTIC_ONLY",
+        "checks": 390,
+        "passed": 390,
+        "captures": 47,
+        "receipt": {
+          "path": "/workspace/work/pass8-e50-final-build/novels/HANDOFF_FINAL_E50.json",
+          "sha256": "1d41e46a9c385fde1eb6be1d96662bba1dd54e2f985036e5442b4841b6005cf9",
+          "bytes": 8989
+        },
+        "detail": {
+          "verdict": "PASS_WORK_DIAGNOSTIC_ONLY",
+          "canonicalE50CiVerdict": "FAILED_PRESERVED",
+          "checks": 390,
+          "passed": 390,
+          "failed": 0,
+          "captures": 47,
+          "report": "/workspace/work/pass8-e50-final-build/fleuve-matrix-readiness-diagnostic/qa/report.json",
+          "reportSha256": "c9962254318aaca5b4c0690653a4ee2598cd6b303aeea84e04d101495fe1596d",
+          "processReceipt": "/workspace/work/pass8-e50-final-build/fleuve-matrix-readiness-diagnostic/process-receipt.json",
+          "processReceiptSha256": "9964837d884a3d42e7144270db727e7b184660e9a99fff55c60b7dd19e07c4c2",
+          "wallSeconds": 251.78823527499844,
+          "identityStayedPinned": true,
+          "sourceAndWorkDriversStayedPinned": true,
+          "hostDlcMenuObservation": {
+            "state": "dlc",
+            "focusedControl": "title-dlc-avp",
+            "expansionMenuHidden": false
+          },
+          "pageErrors": [],
+          "httpErrors": [],
+          "requestFailures": [],
+          "sourceSuccessorPatch": "/workspace/work/pass8-e50-final-build/novels/matrix-readiness-work/strict-native-intro-readiness.patch",
+          "sourceSuccessorPatchSha256": "85ec589d1acde8ca59b1204ede1ee58a1fba933a3b55f2b249e84575ad8b7587",
+          "astAudit": "/workspace/work/pass8-e50-final-build/novels/matrix-readiness-work/AST_AUDIT.json",
+          "astAuditSha256": "a48c525a0949455251d43a7750cf6d96c1a86edd9fe23c93124328d16fc7913c",
+          "unchangedAssertions": true,
+          "unchangedActions": true,
+          "unchangedTimeouts": true,
+          "addedTimeout": false,
+          "nativeIntroPredicateStrictlyStrengthened": true,
+          "ciFailureReceipt": "/workspace/work/pass8-validation/remote-ci-e50-pr92/fleuve-artifact/sprites-browser/report.json",
+          "ciFailureReceiptSha256": "8f832d6f71248b70d402340fc818b6d61f69b400c75751f385a2a275c9cea6f1",
+          "scope": "Complete real matrix driver copied to WORK with one stricter readiness string. Real native host/title/keyboard followed by declared renderer/Canvas and native-import fixtures. The390 checks are not390 room journeys or human fidelity approvals."
+        },
+        "notCanonicalE50CiSuccess": true
+      },
+      "workerV2": {
+        "status": "PASS_DISTINCT_WORK_V2_DIAGNOSTIC",
+        "checks": 15,
+        "passed": 15,
+        "receipt": {
+          "path": "/workspace/work/pass8-e50-final-build/root/worker-v2/HANDOFF_WORKER_V2.json",
+          "sha256": "604885b7ef1311e4922c7fcc62531c9ab2db5726de7fc4cd3895ad730c7ff3f7",
+          "bytes": 9799
+        },
+        "runtimeCause": {
+          "proof": "/workspace/work/pass8-worker/async-predicate-e50/NODE_RUNTIME_PROOF.json",
+          "sha256": "4b5673391ee33fa63906a8b388bf7878e561a59c59c94640531ba32845271758",
+          "finding": "Installed Playwright1.62 synchronous truthiness test accepts Promise before false resolution, ending polling. Proven with exact extracted runtime code in Node.",
+          "workerConclusion": "This distinct browser run observes pending false cache probes followed by actual true readiness. First failure was not valid evidence of a persistent missing-cache defect. No worker code was changed."
+        },
+        "browserEvidence": {
+          "report": "/workspace/work/pass8-e50-final-build/root/worker-v2/worker-report.json",
+          "reportSha256": "2fbea713f006a7c006e2d5618c4f475a240a9abda7ad69cce7cc1f93138faadd",
+          "gateReceipt": "/workspace/work/pass8-e50-final-build/root/worker-v2-gate/receipt.json",
+          "gateReceiptSha256": "083132aa4eb63cc8bf7e0bd9903b32e2b013dc96c28e05d777b1718aaa19a977",
+          "processLog": "/workspace/work/pass8-e50-final-build/root/worker-v2-gate/run.log",
+          "processLogSha256": "1fb54f4d862880bb0be64d7444b32ed232cd53ab46edd7bec3c0182edb367af9",
+          "exitCode": 0,
+          "wallSeconds": 16.58429455299847,
+          "probes": [
+            {
+              "label": "public image cached",
+              "budgetMs": 30000,
+              "pollsStarted": 1,
+              "pollsSettled": 1,
+              "falseResolutions": 0,
+              "trueResolutions": 1,
+              "maximumConcurrent": 1,
+              "namespaceRemoved": true,
+              "observationStartMs": 199.30000000074506,
+              "lastObservationSettledMs": 203.80000000074506,
+              "firstCacheNames": [
+                "unrelated-project",
+                "atf-v143-browser-1"
+              ],
+              "lastCacheNames": [
+                "unrelated-project",
+                "atf-v143-browser-1"
+              ],
+              "lastCacheObservation": {
+                "atf-v143-browser-1": {
+                  "readyPaths": {
+                    "/assets/user/public.png": true,
+                    "/assets/story/bioforge-v193/bishop9-bust.png": false,
+                    "/assets/story/bioforge-v193/inez-harlow-bust.png": false,
+                    "/assets/story/hive-world-pass8/ganglion-intact.png": false,
+                    "/assets/story/bioforge-v193/unreviewed.png": false
+                  },
+                  "readyPathCount": 1
+                }
+              }
+            },
+            {
+              "label": "three exact story images cached",
+              "budgetMs": 30000,
+              "pollsStarted": 5,
+              "pollsSettled": 5,
+              "falseResolutions": 4,
+              "trueResolutions": 1,
+              "maximumConcurrent": 1,
+              "namespaceRemoved": true,
+              "observationStartMs": 321,
+              "lastObservationSettledMs": 400.30000000074506,
+              "firstCacheNames": [
+                "unrelated-project",
+                "atf-v143-browser-1"
+              ],
+              "lastCacheNames": [
+                "unrelated-project",
+                "atf-v143-browser-1"
+              ],
+              "lastCacheObservation": {
+                "atf-v143-browser-1": {
+                  "readyPaths": {
+                    "/assets/user/public.png": true,
+                    "/assets/story/bioforge-v193/bishop9-bust.png": true,
+                    "/assets/story/bioforge-v193/inez-harlow-bust.png": true,
+                    "/assets/story/hive-world-pass8/ganglion-intact.png": true,
+                    "/assets/story/bioforge-v193/unreviewed.png": false
+                  },
+                  "readyPathCount": 4
+                }
+              }
+            },
+            {
+              "label": "updated worker waiting",
+              "budgetMs": 60000,
+              "pollsStarted": 241,
+              "pollsSettled": 241,
+              "falseResolutions": 240,
+              "trueResolutions": 1,
+              "maximumConcurrent": 1,
+              "namespaceRemoved": true,
+              "observationStartMs": 515.3000000007451,
+              "lastObservationSettledMs": 6373,
+              "firstCacheNames": [
+                "unrelated-project",
+                "atf-v143-browser-1",
+                "atf-v143-browser-2"
+              ],
+              "lastCacheNames": [
+                "unrelated-project",
+                "atf-v143-browser-1",
+                "atf-v143-browser-2"
+              ],
+              "lastCacheObservation": {
+                "atf-v143-browser-1": {
+                  "readyPaths": {
+                    "/assets/user/public.png": true,
+                    "/assets/story/bioforge-v193/bishop9-bust.png": true,
+                    "/assets/story/bioforge-v193/inez-harlow-bust.png": true,
+                    "/assets/story/hive-world-pass8/ganglion-intact.png": true,
+                    "/assets/story/bioforge-v193/unreviewed.png": false
+                  },
+                  "readyPathCount": 4
+                },
+                "atf-v143-browser-2": {
+                  "readyPaths": {
+                    "/assets/user/public.png": false,
+                    "/assets/story/bioforge-v193/bishop9-bust.png": false,
+                    "/assets/story/bioforge-v193/inez-harlow-bust.png": false,
+                    "/assets/story/hive-world-pass8/ganglion-intact.png": false,
+                    "/assets/story/bioforge-v193/unreviewed.png": false
+                  },
+                  "readyPathCount": 0
+                }
+              }
+            },
+            {
+              "label": "new cache activated after old client closes",
+              "budgetMs": 30000,
+              "pollsStarted": 1,
+              "pollsSettled": 1,
+              "falseResolutions": 0,
+              "trueResolutions": 1,
+              "maximumConcurrent": 1,
+              "namespaceRemoved": true,
+              "observationStartMs": 187.80000000074506,
+              "lastObservationSettledMs": 193.10000000149012,
+              "firstCacheNames": [
+                "unrelated-project",
+                "atf-v143-browser-2"
+              ],
+              "lastCacheNames": [
+                "unrelated-project",
+                "atf-v143-browser-2"
+              ],
+              "lastCacheObservation": {
+                "atf-v143-browser-2": {
+                  "readyPaths": {
+                    "/assets/user/public.png": false,
+                    "/assets/story/bioforge-v193/bishop9-bust.png": false,
+                    "/assets/story/bioforge-v193/inez-harlow-bust.png": false,
+                    "/assets/story/hive-world-pass8/ganglion-intact.png": false,
+                    "/assets/story/bioforge-v193/unreviewed.png": false
+                  },
+                  "readyPathCount": 0
+                }
+              }
+            }
+          ],
+          "syntheticHttpRequestCount": 2644,
+          "checks": [
+            "activation removes only legacy ATF caches",
+            "current worker controls a reloaded page",
+            "API response is never stored",
+            "private response is never stored",
+            "authorized asset request is never stored",
+            "public asset is stored",
+            "all three exact PASS8 story media paths enter the bounded cache after visit",
+            "unreviewed neighboring story path stays out of cache",
+            "all three PASS8 cached fixture images survive a network failure",
+            "public asset works offline",
+            "another account receives no offline API fallback",
+            "private asset is not available offline",
+            "update waits while the old client is active",
+            "update activates after old client closes",
+            "unrelated cache survives the update"
+          ]
+        },
+        "firstFailurePreserved": {
+          "report": "/workspace/work/pass8-e50-final-build/root/worker/worker-report.json",
+          "sha256": "674788c927f3ad764d5a336b36b6cd80ca9e2a8af3ec4e0cc38be1993b1cf10f",
+          "status": "failed",
+          "checksBeforeFailure": 6,
+          "failureLog": "/workspace/work/pass8-e50-final-build/root/worker-gate/run.log",
+          "failureLogSha256": "e538330f1e91eea75c9019a20b803091b7d1731694f8dba4949c2464f50b51b2",
+          "notRelabeled": true
+        },
+        "scope": "Production-stamped E50 worker with explicitly synthetic HTTP shell/media fixtures and fixture cache-name substitution. Not an actual game journey or offline full-campaign certification."
+      },
+      "letheEarnedCheckpoint": {
+        "status": "PASS_TARGETED_WORK_ONLY",
+        "checks": 9,
+        "passed": 9,
+        "captures": 2,
+        "receipt": {
+          "path": "/workspace/work/pass8-e50-final-build/root/lethe-targeted-earned-checkpoint/HANDOFF.json",
+          "sha256": "2eaa36a65656c1054895b1803e591264802f6dc19b5f83759293285faf72fcc1",
+          "bytes": 2630
+        },
+        "scope": "WORK targeted native earned legacy Cocon resume / CIN-50 public skip / retreat. Not a fresh C12 traversal or a full canonical replay.",
+        "canonicalPrecedingVerdict": "FAILED after32checks, preserved unmodified",
+        "nativeFacts": {
+          "C12FirstSuccessPreserved": true,
+          "campaignSuccessesBefore": 1,
+          "campaignSuccessesAfter": 1,
+          "cocoonNativeFreed": true,
+          "cocoonQuarantineComplete": false,
+          "cocoonSuccess": false,
+          "newOperationPayment": false,
+          "strategicResourcesBeforeAfterEqual": true,
+          "clock": {
+            "before": {
+              "day": 1,
+              "hour": 13.9
+            },
+            "after": {
+              "day": 1,
+              "hour": 21.9
+            },
+            "nativeEightHourRetreatTransitPreserved": true
+          }
+        },
+        "limits": [
+          "These9 targeted checks are not added to or substituted for canonical32 checks.",
+          "Existing C12 success and earned legacy checkpoint are prior evidence, imported exactly through native Save controls.",
+          "No full Cocon campaign or quarantine completion, human validation or artistic1:1 approval inferred."
+        ],
+        "notNewC12Journey": true
+      },
+      "fiorinaSourceCanvas": {
+        "status": "PASS_WORK_SOURCE_CANVAS_FIXTURE",
+        "tests": 322,
+        "passed": 322,
+        "samples": 64,
+        "previews": 11,
+        "receipt": {
+          "path": "/workspace/work/pass8-e50-final-build/retro/fiorina-ci-fixture-review/WORK_CANVAS_HANDOFF.json",
+          "sha256": "c9009b10904f881e6ca5ee40ae07d663c3b85d2d34bb9f7df6fb6bba41575e0e",
+          "bytes": 1476
+        },
+        "surface": "WORK candidate, Canvas/Skia using immutable RECOVERY E50 source modules; no browser or built application evidence",
+        "canonicalCommittedHarness": false,
+        "limits": [
+          "Historical E50 CI fixture FAIL remains preserved.",
+          "Whole renderer fixture pass is not a full native browser journey or film1:1 approval.",
+          "Known coat texture mismatch remains open and no production PNG was replaced."
+        ],
+        "warningsRetainedInLog": [
+          "MaxListenersExceededWarning from explicit EventTarget fixture host; no zero-warning claim."
+        ]
+      },
+      "trialsFourWork": {
+        "status": "COMPLETED_SEPARATE_WORK_SUCCESSOR_SCOPES",
+        "groupCount": 4,
+        "underlyingScopeCount": 5,
+        "receipt": {
+          "path": "/workspace/work/pass8-e50-final-build/retro/FINAL_HANDOFF.json",
+          "sha256": "1f03bdcec8a52a24e5d085277d0a1a1919c50e5823b5f0a423df7994e67c0007",
+          "bytes": 6183
+        },
+        "groups": {
+          "rigCatalogues": {
+            "scope163": {
+              "status": "PASS_WORK_ONLY",
+              "checks": 423,
+              "passed": 423,
+              "profiles": 15,
+              "captures": 60
+            },
+            "scope165": {
+              "status": "PASS_WORK_ONLY",
+              "checks": 3815,
+              "passed": 3815,
+              "identities": 170,
+              "captures": 520
+            },
+            "receipt": {
+              "path": "/workspace/work/pass8-e50-final-build/retro/TWO_RIG_SUCCESSORS_HANDOFF.json",
+              "sha256": "b7b565c8084d7cda55c7be46ebff493e03433686dea6fe3a0c6420b720cbfceb"
+            }
+          },
+          "receptionByCampaign": {
+            "status": "PASS_WORK_ONLY",
+            "checks": 33,
+            "passed": 33,
+            "captures": 16,
+            "receipt": {
+              "path": "/workspace/work/pass8-e50-final-build/retro/reception-release-work-candidate-run1/FINAL.json",
+              "sha256": "fb37879e6755a73c3e8ef238a507850e17550ee78a49133099a99668de3e5af9"
+            }
+          },
+          "presentations": {
+            "status": "PASS_WORK_ONLY",
+            "checks": 107,
+            "passed": 107,
+            "captures": 51,
+            "serializedProbe": {
+              "falsyResolutions": 90,
+              "truthyObject": 1,
+              "maximumConcurrent": 1
+            },
+            "receipt": {
+              "path": "/workspace/work/pass8-e50-final-build/retro/air-synchronous-poll-4191-run01/FINAL.json",
+              "sha256": "9d02e06fe420d29e43ac5e583af6ba2a5f74d31edb4fa65a9b78087237793a58"
+            }
+          },
+          "continuity": {
+            "status": "PASS_WORK_ONLY",
+            "checks": 39,
+            "passed": 39,
+            "captures": 22,
+            "nativeExits": 3,
+            "broodstormIncluded": false,
+            "scope": "all three exits; Broodstorm excluded",
+            "receipt": {
+              "path": "/workspace/work/pass8-e50-final-build/retro/continuity-native-picture-exact-4191-run01/FINAL.json",
+              "sha256": "1050b8552eefbabfc08989f04964023f5db480f2bbda96fa84bee9d63719b4f9"
+            }
+          }
+        },
+        "countsNotSummed": true,
+        "notCanonicalE50Successes": true,
+        "notR9ExecutedResults": true,
+        "earlierWorkFailuresPreserved": {
+          "fourWorkInitialAttempt": {
+            "path": "/workspace/work/pass8-e50-final-build/retro/four-work-strict-4191-run01/FINAL.json",
+            "sha256": "fe0a2ebf5cdf371185fcf14e70e724eda7f9786178fe6438b59e4b00be19b79c"
+          },
+          "cssV3NarrowCrossAxisFailure": {
+            "path": "/workspace/work/pass8-e50-final-build/retro/continuity-native-picture-4191-run01/FINAL.json",
+            "sha256": "419f7e0d1d2cb52b7d830123032bd85fe1d934f66e63fc451299dcdda53e754f"
+          }
+        },
+        "canonicalE50FailuresPreserved": {
+          "Presentations156": "85 checks; local taunt-state race, distinct from CI99 airborne cohort timeout",
+          "Rigs163": "68 checks; old native intro owner",
+          "Rigs165": "19 checks; old native intro owner",
+          "NPC158": "14 checks; return-lift deadline remains unresolved/intermittent",
+          "Reception158": "24 checks; old cached release belongs to prior timeout hold"
+        },
+        "limits": [
+          "All canonical E50 and earlier WORK failures remain unchanged and preserved.",
+          "WORK passes are separate evidence for private QA successors against frozen E50, not successful canonical E50 scores.",
+          "NPC diagnosis19/19 does not erase its canonical failure or establish the old CI cause.",
+          "Reception same-hold correction resolves the observed KeyError; earlier CI no-reception timeout remains a distinct historical observation.",
+          "Fiorina scalp/skin/fabric texture mismatch remains open; no production PNG was replaced by this agent.",
+          "No human or franchise1:1 artistic approval."
+        ]
+      },
+      "retroFinalHandoff": {
+        "receipt": {
+          "path": "/workspace/work/pass8-e50-final-build/retro/FINAL_HANDOFF.json",
+          "sha256": "1f03bdcec8a52a24e5d085277d0a1a1919c50e5823b5f0a423df7994e67c0007",
+          "bytes": 6183
+        },
+        "completedScopes": {
+          "initialBrowser": {
+            "Fiorina118": "8/8",
+            "Aliens131": "11/11",
+            "AVPReference003": "13/13",
+            "AVPCanonical": "39/39"
+          },
+          "canonicalE50": {
+            "PASS": {
+              "Trials145": 16,
+              "Sequences155": 71,
+              "Restraint156": 39
+            },
+            "FAILRetained": {
+              "Presentations156": "85 checks; local taunt-state race, distinct from CI99 airborne cohort timeout",
+              "Rigs163": "68 checks; old native intro owner",
+              "Rigs165": "19 checks; old native intro owner",
+              "NPC158": "14 checks; return-lift deadline remains unresolved/intermittent",
+              "Reception158": "24 checks; old cached release belongs to prior timeout hold"
+            }
+          },
+          "workSourceCanvasFiorina": {
+            "pass": 322,
+            "samples": 64,
+            "previews": 11,
+            "notBrowser": true
+          },
+          "workRig163": {
+            "profiles": 15,
+            "pass": 423,
+            "captures": 60
+          },
+          "workRig165": {
+            "profiles": 170,
+            "pass": 3815,
+            "captures": 520
+          },
+          "workReceptionByCampaign": {
+            "pass": 33,
+            "captures": 16
+          },
+          "workAirR2": {
+            "pass": 107,
+            "captures": 51,
+            "serializedProbe": {
+              "falsyResolutions": 90,
+              "truthyObject": 1,
+              "maximumConcurrent": 1
+            }
+          },
+          "workCssV5": {
+            "scope": "all three exits; Broodstorm excluded",
+            "pass": 39,
+            "captures": 22,
+            "viewportGeometryUnits": [
+              {
+                "width": 74056,
+                "height": 41471
+              },
+              {
+                "width": 59246,
+                "height": 33177
+              },
+              {
+                "width": 22964,
+                "height": 12859
+              }
+            ],
+            "pageErrors": 0,
+            "httpErrors": 0,
+            "navigationImageAbortRetained": true
+          }
+        },
+        "proofs": {
+          "initialFourBrowserScopes": {
+            "path": "/workspace/work/pass8-e50-final-build/retro/FOUR_SCOPES_HANDOFF.json",
+            "sha256": "69a1c8dc6408b519f97479bb5b21fd6b2027487ce5c802913f8942cb389c2810"
+          },
+          "originalEightCanonicalScopes": {
+            "path": "/workspace/work/pass8-e50-final-build/retro/EIGHT_CANONICAL_HANDOFF.json",
+            "sha256": "d55da4697c242aa822eb4c7ae68067c1bb6a58d4c59f0087912169be9cb56e75"
+          },
+          "FiorinaWorkCanvas": {
+            "path": "/workspace/work/pass8-e50-final-build/retro/fiorina-ci-fixture-review/WORK_CANVAS_HANDOFF.json",
+            "sha256": "c9009b10904f881e6ca5ee40ae07d663c3b85d2d34bb9f7df6fb6bba41575e0e"
+          },
+          "twoRigSuccessors": {
+            "path": "/workspace/work/pass8-e50-final-build/retro/TWO_RIG_SUCCESSORS_HANDOFF.json",
+            "sha256": "b7b565c8084d7cda55c7be46ebff493e03433686dea6fe3a0c6420b720cbfceb"
+          },
+          "fourWorkInitialAttempt": {
+            "path": "/workspace/work/pass8-e50-final-build/retro/four-work-strict-4191-run01/FINAL.json",
+            "sha256": "fe0a2ebf5cdf371185fcf14e70e724eda7f9786178fe6438b59e4b00be19b79c"
+          },
+          "airResolvedPollingR2": {
+            "path": "/workspace/work/pass8-e50-final-build/retro/air-synchronous-poll-4191-run01/FINAL.json",
+            "sha256": "9d02e06fe420d29e43ac5e583af6ba2a5f74d31edb4fa65a9b78087237793a58"
+          },
+          "nativeCssObserved": {
+            "path": "/workspace/work/pass8-e50-final-build/retro/css-observed-probe-4191-run01/work-css-followup/CSS_PROBE_cultist.json",
+            "sha256": "1f14374574e2157c72a2c57e706af1fae42ffe44ab2d41aa37bdeb7045eccf30"
+          },
+          "cssV3NarrowCrossAxisFailure": {
+            "path": "/workspace/work/pass8-e50-final-build/retro/continuity-native-picture-4191-run01/FINAL.json",
+            "sha256": "419f7e0d1d2cb52b7d830123032bd85fe1d934f66e63fc451299dcdda53e754f"
+          },
+          "cssV5FullThreeExitPass": {
+            "path": "/workspace/work/pass8-e50-final-build/retro/continuity-native-picture-exact-4191-run01/FINAL.json",
+            "sha256": "1050b8552eefbabfc08989f04964023f5db480f2bbda96fa84bee9d63719b4f9"
+          },
+          "receptionWorkByCampaign": {
+            "path": "/workspace/work/pass8-e50-final-build/retro/reception-release-work-candidate-run1/FINAL.json",
+            "sha256": "fb37879e6755a73c3e8ef238a507850e17550ee78a49133099a99668de3e5af9"
+          }
+        },
+        "limits": [
+          "All canonical E50 and earlier WORK failures remain unchanged and preserved.",
+          "WORK passes are separate evidence for private QA successors against frozen E50, not successful canonical E50 scores.",
+          "NPC diagnosis19/19 does not erase its canonical failure or establish the old CI cause.",
+          "Reception same-hold correction resolves the observed KeyError; earlier CI no-reception timeout remains a distinct historical observation.",
+          "Fiorina scalp/skin/fabric texture mismatch remains open; no production PNG was replaced by this agent.",
+          "No human or franchise1:1 artistic approval."
+        ]
+      },
+      "npcObservedE50": {
+        "status": "PASS_OBSERVED_DIAGNOSTIC_ONLY",
+        "checks": 19,
+        "passed": 19,
+        "captures": 4,
+        "receipt": {
+          "path": "/workspace/work/pass8-npc-lift-diagnostic-e50/HANDOFF.json",
+          "sha256": "a7155eecb5c4f757d36e0ebc18fa853de9af19a763e6c10853c349bdbb76b8bb",
+          "bytes": 12919
+        },
+        "scope": "One E50 readonly-observed full NPC native scenario; diagnostic PASS does not close intermittent canonical FAIL14.",
+        "canonicalE50Verdict": "FAILED after14 checks, preserved",
+        "canonicalE50ChecksBeforeFailure": 14,
+        "canonicalVerdictErased": false,
+        "canonicalHarnessReplaced": false,
+        "cause": "UNRESOLVED_INTERMITTENT",
+        "sourceAndBuildWrites": false,
+        "scenarioAstUnchanged": true,
+        "findings": [
+          "Both native lift trips completed. No sampled pause/not-running, hidden document, lost focus, held key, native arrival blocker, peer or solid overlap, or cabin reservation was present during either trip.",
+          "Return travel advanced1.428native seconds over13.9661wall seconds among its sampled travel rows; phase/RAF timestamps show a large wall/simulation gap. This observation alone does not identify the cause of the prior timeout.",
+          "Hub.pause() uses running=false and loopToken, so missing hub.paused stays null rather than being interpreted as an observed false flag."
+        ],
+        "limitations": [
+          "Single successful observer diagnostic with original assertions/commands/deadlines; not a canonical E50 acceptance or proof that an intermittent problem is fixed.",
+          "Observer uses a separate QA RAF/buffer and readonly geometry/peer/queue queries. It does not step the engine, wrap methods, assign clocks/actors/RNG or synthesize any extra input.",
+          "Reload replaces the old document buffer; both native lift rides occur in the retained final document.",
+          "Observed trip span is not the precise Python wait start/end; no deadline duration inferred from it."
+        ],
+        "observedTripSpans": [
+          {
+            "tripId": 1,
+            "fromDeck": 0,
+            "toDeck": 1,
+            "firstObservedAt": 58834.4,
+            "lastTripObservedAt": 72800.5,
+            "firstCompletedObservedAt": 73100.5,
+            "observedWallUntilNoTripSeconds": 14.266099999999998,
+            "nativeAnimationAdvanceSeconds": 3.0779999999999674,
+            "notEquivalentToOriginalWaitStartTimestamp": true
+          },
+          {
+            "tripId": 2,
+            "fromDeck": 1,
+            "toDeck": 0,
+            "firstObservedAt": 173679.8,
+            "lastTripObservedAt": 199262.1,
+            "firstCompletedObservedAt": 199328.8,
+            "observedWallUntilNoTripSeconds": 25.649,
+            "nativeAnimationAdvanceSeconds": 3.1252999999999247,
+            "notEquivalentToOriginalWaitStartTimestamp": true
+          }
+        ]
+      }
+    },
+    "transportEpochs": {
+      "original4190Identity": {
+        "path": "/workspace/work/pass8-e50-final-build/IDENTITY.json",
+        "sha256": "d88ee3d2cde5b299ced2034038eabe7897132c385e71ca1f2705d52a1ef55d07",
+        "bytes": 550
+      },
+      "official4191Identity": {
+        "path": "/workspace/work/pass8-e50-final-build/IDENTITY_4191.json",
+        "sha256": "9323fb2c09f42975f208f71a612e0e9dcd22920de472e118b52d6b14e8aa1a8a",
+        "bytes": 550
+      },
+      "nodeBadPortFirstAttempt": {
+        "status": "BAD_PORT_NODE_FETCH_BEFORE_BROWSER",
+        "preservedReceipt": "/workspace/work/pass8-e50-final-build/campaign/replay-summary.json",
+        "sourceChanged": false
+      },
+      "costumesPython4190Valid": true,
+      "sameE50FourPins": true
+    },
+    "privateFollowup": {
+      "status": "R9_PRIVATE_CHAIN_CHECK_BUILD_CHECKBUILT_AND_FILTERED_CLONE_COMPLETE",
+      "sourceRoot": "/workspace/tantalus-bibles-pass8-20261210",
+      "sourceRootLabel": "ORIGINAL",
+      "baseCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+      "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+      "alreadyAppliedPatchEvidence": [
+        {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_CONTINUITY_V5.json",
+          "sha256": "7a4b1212f1648e06108556cf2ce31e7a03723e1b8b4c7817b86a7d1f1840b1ae",
+          "bytes": 649
+        },
+        {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+          "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+          "bytes": 2156
+        },
+        {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_PRESENTATIONS_R2.json",
+          "sha256": "de33a69ccb68b2932f0cbd48f54f00bc223a09929aed8dee9cd9f5ef8fb7206b",
+          "bytes": 917
+        },
+        {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_RECEPTION.json",
+          "sha256": "268807ea4390eb05caf4458db16f16055d6e2780ed0f3ac099cfeeb5e21e246c",
+          "bytes": 604
+        },
+        {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_RIGS_R4.json",
+          "sha256": "72644ae02208b9607f16d462fda9c70c4e84c50c66a3057ad5232547051a6f5e",
+          "bytes": 1034
+        },
+        {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_WORKER.json",
+          "sha256": "47cf62d4c22a49a54adb31d61c031af20cea5ad171f7633b3fc3950a961903bf",
+          "bytes": 600
+        }
+      ],
+      "sourceFollowup": {
+        "status": "PASS_RECORDED_CHECK_BUILD_CHECKBUILT",
+        "chainValidation": {
+          "status": "PASS_FROZEN_CANDIDATE_LINKED_TO_R9_COMMIT",
+          "receipt": {
+            "path": "/workspace/work/pass8-validation/chain-final-private-original/HANDOFF.json",
+            "sha256": "91b7eefd838bb0de44877ce67a8797bb98113f70d34681f7d8fe20004e533764",
+            "bytes": 3866
+          },
+          "finalIndependentHandoff": {
+            "path": "/workspace/work/pass8-validation/r9-final-handoff/HANDOFF.json",
+            "sha256": "0687fb4b1eefbcefa293737b1c3af12ad89d8522c648ccf56e86d12780ad636f",
+            "bytes": 6253
+          },
+          "successors": 128,
+          "targetedTests": 91,
+          "targetedPass": 91,
+          "targetedFail": 0,
+          "scannerAllowed": 3,
+          "scannerFiles": 3,
+          "actualTiming": "Before R9 commit on frozen snapshot; independent link proves identical131pinned/machinery hashes after commit. No reexecution relabelled."
+        },
+        "check": {
+          "status": "PASS",
+          "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "receipt": {
+            "path": "/workspace/work/pass8-private-followup/final-check-d878.json",
+            "sha256": "e609e33758b196d90c49a3fe7db4f19762e5b5af69c7eddf42f009ff1d0fc745",
+            "bytes": 647
+          },
+          "log": {
+            "path": "/workspace/work/pass8-private-followup/final-check-d878.log",
+            "sha256": "c313d7b1268e5372bb777f83b455d0ca341b5a48684bf332bd689a074373f9d6",
+            "bytes": 398
+          },
+          "startedAt": "2026-12-10T21:52:06.614791+00:00",
+          "finishedAt": "2026-12-10T21:53:07.222828+00:00",
+          "wallSeconds": 60.60809088500173,
+          "sourceStayedFrozen": true
+        },
+        "build": {
+          "status": "PASS",
+          "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "receipt": {
+            "path": "/workspace/work/pass8-private-followup/final-build-d878.json",
+            "sha256": "628841c84fa007c714416d161e72d958219b4d1e88f6e9053bf981d4947c02a2",
+            "bytes": 647
+          },
+          "log": {
+            "path": "/workspace/work/pass8-private-followup/final-build-d878.log",
+            "sha256": "651707d0db4061a51fc0240a5bfe03a1aeb8cfc40b5bad783f33d966fc59b783",
+            "bytes": 515
+          },
+          "startedAt": "2026-12-10T21:54:04.615940+00:00",
+          "finishedAt": "2026-12-10T21:55:12.991821+00:00",
+          "wallSeconds": 68.37607523099723,
+          "sourceStayedFrozen": true
+        },
+        "checkBuilt": {
+          "status": "PASS",
+          "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+          "command": [
+            "npm",
+            "run",
+            "check:built"
+          ],
+          "receipt": {
+            "path": "/workspace/work/pass8-private-followup/final-checkbuilt-d878.json",
+            "sha256": "b0447bcbe08f8e66606af182a399d61d4d1965465665f94e20bc8f63fb1f7f13",
+            "bytes": 652
+          },
+          "log": {
+            "path": "/workspace/work/pass8-private-followup/final-checkbuilt-d878.log",
+            "sha256": "22edcdfffe7cef8a10229257a8646dc1d332e1652e44f5eb891f011f1b647106",
+            "bytes": 543
+          },
+          "startedAt": "2026-12-10T21:56:49.476049+00:00",
+          "finishedAt": "2026-12-10T21:57:51.131750+00:00",
+          "wallSeconds": 61.6557656570003,
+          "sourceStayedFrozen": true
+        },
+        "global": {
+          "status": "NOT_RUN_FOR_R9",
+          "lastCompleteGlobalSourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+          "receipt": {
+            "path": "/workspace/work/pass8-final-global-e50.json",
+            "sha256": "1c1d585de15fa74756ab251ffb2e08ba67833a85dbbf9829cf318f6ca1b19f25",
+            "bytes": 659
+          },
+          "fullGlobalScoreTransferred": false
+        },
+        "nativeBrowser": {
+          "status": "NOT_RERUN_CANONICALLY_ON_R9",
+          "E50CanonicalAndWorkEvidenceField": "e50FinalExecution.nativeBuiltGroups / e50FinalExecution.workDiagnostics",
+          "priorCanonicalFailuresPreserved": true
+        },
+        "remoteCi": {
+          "status": "PENDING_UNAUDITED_FOR_R9_AND_FUTURE_DOCUMENTARY_HEAD",
+          "priorE50SnapshotField": "e50FinalExecution.remoteCi",
+          "oldGreenTransferred": false
+        },
+        "finalPublicManifestIntersection": {
+          "status": "VERIFIED_EMPTY_FOR_R9_COMMIT_DELTA",
+          "receipt": {
+            "path": "/workspace/work/pass8-private-followup/R9_COMMIT.json",
+            "sha256": "6ea356e77aadbe6e3505fb65db77a232f14859a74d69e3b1d7264fa2cb92e661",
+            "bytes": 980
+          },
+          "changedFiles": [
+            ".vercelignore",
+            "scripts/audit-dlc-avp-2004-20261125.mjs",
+            "scripts/post-passe12-recovery-20261205.mjs",
+            "scripts/qa-campaign-lethe-v163.py",
+            "scripts/qa-fiorina-native-sprites-v115.mjs",
+            "scripts/qa-native-rig-catalog-v163.py",
+            "scripts/qa-native-rig-catalog-v165.py",
+            "scripts/qa-service-worker-v143.py",
+            "scripts/qa-trials-continuity-v163.py",
+            "scripts/qa-xeno-trials-capture-reception-v158.py",
+            "scripts/qa-xeno-trials-presentations-v156.py",
+            "scripts/verify-river-of-pain-sprites-browser.py"
+          ],
+          "intersection": [],
+          "runtimeOrPngChanged": false
+        }
+      },
+      "uploadEquivalentBuild": {
+        "status": "PASS_LOCAL_FILTERED_CLONE_BUILD_AND_CHECKBUILT",
+        "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+        "simulationRoot": "/workspace/work/pass8-validation/vercel-e50-upload-simulation/root",
+        "artifactRoot": "/workspace/work/pass8-validation/vercel-e50-upload-simulation/root/dist",
+        "receipt": {
+          "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/HANDOFF.json",
+          "sha256": "23806f74d9f5500d596038d93c236c11b29d30741da695ee232e114a163fb3e5",
+          "bytes": 4709
+        },
+        "processes": [
+          {
+            "status": "PASS",
+            "command": [
+              "npm",
+              "ci",
+              "--ignore-scripts",
+              "--no-audit",
+              "--fund=false"
+            ],
+            "receipt": {
+              "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/install.json",
+              "sha256": "10ae5b11204fc63200693849908ef28c23930d1f2a452e8190068fd0a9419407",
+              "bytes": 940
+            },
+            "log": {
+              "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/install.log",
+              "sha256": "e73b7fa562e390731b1da969510e43f2c308c45a066b3e107831d059adadeaad",
+              "bytes": 24
+            },
+            "wallSeconds": 1.1311508039980254,
+            "versions": {
+              "node": "v24.19.0",
+              "npm": "11.9.0"
+            }
+          },
+          {
+            "status": "PASS",
+            "command": [
+              "npm",
+              "run",
+              "build"
+            ],
+            "receipt": {
+              "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/build.json",
+              "sha256": "3266ebf3a7f5659021df77a971e32bcf226e2ee85b2f0b3e3795396f68aa28df",
+              "bytes": 892
+            },
+            "log": {
+              "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/build.log",
+              "sha256": "04f98394aadbe61d7eb6f29dff19970232c2167f53f07787216f9fd77511c464",
+              "bytes": 307
+            },
+            "wallSeconds": 97.61271998400116,
+            "versions": {
+              "node": "v24.19.0",
+              "npm": "11.9.0"
+            }
+          },
+          {
+            "status": "PASS",
+            "command": [
+              "npm",
+              "run",
+              "check:built"
+            ],
+            "receipt": {
+              "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/checkbuilt.json",
+              "sha256": "ed4762f82928e5215c216a9d5ec9a0aba674054a2d6559585350b784e54d5978",
+              "bytes": 897
+            },
+            "log": {
+              "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/checkbuilt.log",
+              "sha256": "556726fad192df6bf819dbb60e30b279342c4114409c477e68fb7f14bdfbc8ba",
+              "bytes": 335
+            },
+            "wallSeconds": 33.2254866780022,
+            "versions": {
+              "node": "v24.19.0",
+              "npm": "11.9.0"
+            }
+          }
+        ],
+        "identity": {
+          "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+          "buildId": "143.0.0+d878455350f0",
+          "manifestSha256": "b7be77b4900ca0a417c7805966464ed88c9d319498a9d7e49862a6e375d8e8e4",
+          "buildInfoSha256": "812a6b003880bd82b691e3f63414264ac37069b43b327158d2f57f0edbb7a2a1",
+          "manifestFile": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/content-manifest.json",
+          "files": 3944
+        },
+        "independentFilesPreserved": true,
+        "originalAndRecoveryStayedFrozen": true,
+        "firstInstallAttempt": {
+          "status": "FAILED_CACHE_ACCESS_BEFORE_BUILD",
+          "receipt": {
+            "path": "/workspace/work/pass8-validation/clone-r9-build/HANDOFF.json",
+            "sha256": "2820f2c8d2da5ffbb163f0943ff34b90076cb1efe19771f66691287f2f2a28db",
+            "bytes": 2178
+          },
+          "command": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--fund=false"
+          ],
+          "exitCode": 254,
+          "buildStarted": false,
+          "laterRecovery": "Explicit NPM_CONFIG_CACHE under WORK; install/build/checkbuilt actualPASS in separate receipt."
+        },
+        "publicComparison": {
+          "status": "EXHAUSTIVE_RUNTIME_AND_MEDIA_EQUIVALENCE_PASSED",
+          "receipt": {
+            "path": "/workspace/work/pass8-validation/public-e50-r9-clone/COMPARISON.json",
+            "sha256": "975080224aeaabad870a5db11a523d9ac7e726165d99a0f780646e032ccc8eb7",
+            "bytes": 21977
+          },
+          "summary": {
+            "actualPayloadsVerifiedPerTree": 3944,
+            "actualBytesReadPerTree": 4047833435,
+            "actualFilesPerTree": 3954,
+            "treesVerified": 3,
+            "E50ToR9ChangedContent": "Only4exact generated stamps plus separate build-info metadata",
+            "cloneToOriginalChangedContent": "Only release-info and sw stamps plus separate build-info metadata",
+            "exactClosedMetadataNormalizationPassed": true,
+            "pngFilesByteIdentical": 2557,
+            "runtimeSrcJsByteIdenticalExcludingReleaseStamp": 1046,
+            "allOtherPayloadsByteIdentical": true,
+            "addedOrRemovedPublicPaths": 0,
+            "runtimePayloadDelta": 0
+          },
+          "comparisons": [
+            {
+              "from": "E50",
+              "to": "R9_ORIGINAL",
+              "changedContentPaths": [
+                "index.html",
+                "src/release-info-v143.js",
+                "sw.js",
+                "xeno-trials.html"
+              ],
+              "buildInfoChangedFields": [
+                "buildId",
+                "builtAt",
+                "cacheName",
+                "files",
+                "inputFingerprint",
+                "manifestSha256",
+                "sourceCommit"
+              ],
+              "runtimePayloadDelta": 0,
+              "closedMetadataNormalizationPassed": true
+            },
+            {
+              "from": "R9_CLONE",
+              "to": "R9_ORIGINAL",
+              "changedContentPaths": [
+                "src/release-info-v143.js",
+                "sw.js"
+              ],
+              "buildInfoChangedFields": [
+                "builtAt",
+                "cacheName",
+                "files",
+                "inputFingerprint",
+                "manifestSha256"
+              ],
+              "runtimePayloadDelta": 0,
+              "closedMetadataNormalizationPassed": true
+            }
+          ]
+        },
+        "limits": [
+          "No production source edit after the3authorized machinery writes and no commit/push by validation agent.",
+          "No full-global or browser rerun by this agent. Completed E50 local/remote globals remain attached to E50/merge951; no full-global claim for R9.",
+          "Filtered source tree uses a Git-wildmatch model and6empty submodule directories; localNode24 build is not a Vercel deployment underNode26.",
+          "Actual E50 Vercel failure stays ERROR/ENOENT; no redeploy or external mutation requested/performed.",
+          "Functional contracts and byte equivalence do not establish franchise1:1 or human artistic approval."
+        ],
+        "actualVercelDeployment": "NOT_RUN_OR_REQUESTED",
+        "actualE50VercelStatus": "ERROR_ENOENT_PRESERVED",
+        "notNode26DeploymentQualification": true
+      },
+      "evidenceTransferForbidden": "R9 check/build/checkbuilt and its filtered clone have their own executed receipts. E50 full-global/canonical-native scores and WORK successor diagnostics remain tied to their exact earlier source/artifact scopes. No full-global or canonical browser rerun is claimed for R9 or the future report commit.",
+      "privateCorrectionCount": 10,
+      "privateCorrections": [
+        {
+          "path": "scripts/qa-trials-continuity-v163.py",
+          "before": "797959378bc8be81ba1fa07bb0baecb60b9d6ed7290f74863f3da4d12fa8821c",
+          "after": "b4837f3baffbd7604f5ae7a79f384653e79c56db7f42c5b838293adcaf3a7054",
+          "applicationReceipt": {
+            "path": "/workspace/work/pass8-private-followup/APPLIED_CONTINUITY_V5.json",
+            "sha256": "7a4b1212f1648e06108556cf2ce31e7a03723e1b8b4c7817b86a7d1f1840b1ae",
+            "bytes": 649
+          },
+          "patchSha256": "cb9584f8231541d00c418efdf95a270a41b8079419edc397df1e30a09eecc4d7"
+        },
+        {
+          "path": "scripts/qa-fiorina-native-sprites-v115.mjs",
+          "before": "0a74495408ea8518ff9eb3bf6fd2a95baf95b9cbc1185e3a52ac8e57747979bc",
+          "after": "f30db6d0c4b5ba5769f99b5f643fa3f436e9e1342b8c4fea6e0083fd832435ac",
+          "applicationReceipt": {
+            "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+            "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+            "bytes": 2156
+          },
+          "patchSha256": "29afbf4f6bef2a152bf0a683be868cc3056566e664627d1ee48d0f077c7301ef"
+        },
+        {
+          "path": "scripts/verify-river-of-pain-sprites-browser.py",
+          "before": "3936f6788d6814e3cf52939bad61b8854d07b289c9e3c14b870174865a1e130f",
+          "after": "3afb2f6333bc0ca98ab63ec5a3ff8005f966d050a73e92c38473457b086dda81",
+          "applicationReceipt": {
+            "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+            "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+            "bytes": 2156
+          },
+          "patchSha256": "85ec589d1acde8ca59b1204ede1ee58a1fba933a3b55f2b249e84575ad8b7587"
+        },
+        {
+          "path": "scripts/qa-campaign-lethe-v163.py",
+          "before": "61aeb3cb510d6a5ddd2ca8235e998b4b4a8d7dbac75ff16c05443f4b4f5def5c",
+          "after": "14002ca6bf515310fa3ada07e9b27f4fd6cbd136b4f8c07dbaef7dc5fac239e8",
+          "applicationReceipt": {
+            "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+            "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+            "bytes": 2156
+          },
+          "patchSha256": "f37100d3f54abd379d6d099ccc41ac4667a2d1268c75251c39304318010a143d"
+        },
+        {
+          "path": ".vercelignore",
+          "before": "c2552e9024e06ecc5f0628cdb48ae265047ab657e3d7c68c7c9b6561738b4e6a",
+          "after": "aff4d0aa2b951aadaf3fff5adaa89ea1c7b026e350cceba5d7cee6b04f7c8978",
+          "applicationReceipt": {
+            "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+            "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+            "bytes": 2156
+          },
+          "patchSha256": "fc864d96380d9acc4a42cdf586cdf6d02c7b755315427b0be80d3dfdefd0f236"
+        },
+        {
+          "path": "scripts/qa-xeno-trials-presentations-v156.py",
+          "before": "5ea160d11a8151e9f4b85a1cfd0ca7301c2bbf959219f90e09cdf5c7819b02d4",
+          "after": "8455a49fc0c12f4ce386bd6ad04369a11437b4dd17f28a207d729a8665e9358c",
+          "applicationReceipt": {
+            "path": "/workspace/work/pass8-private-followup/APPLIED_PRESENTATIONS_R2.json",
+            "sha256": "de33a69ccb68b2932f0cbd48f54f00bc223a09929aed8dee9cd9f5ef8fb7206b",
+            "bytes": 917
+          },
+          "patchSha256": "2266dc6ff67d2d3f4a09e818916a115ed487c7f120fe1a63699eb20c8eac0009"
+        },
+        {
+          "path": "scripts/qa-xeno-trials-capture-reception-v158.py",
+          "before": "396643f515680e1c054454d6e03b0ec296c0dc7f6869968a95e9eb41fa383899",
+          "after": "f47b417a854daebe80b76654dd4e4aee803e106ea5923f32257f3b938e24d4e1",
+          "applicationReceipt": {
+            "path": "/workspace/work/pass8-private-followup/APPLIED_RECEPTION.json",
+            "sha256": "268807ea4390eb05caf4458db16f16055d6e2780ed0f3ac099cfeeb5e21e246c",
+            "bytes": 604
+          },
+          "patchSha256": "748c6713fc9158d81f521d99aaf4ea8cc62ecccfdc9e32f09e1377e3b1851a11"
+        },
+        {
+          "path": "scripts/qa-native-rig-catalog-v165.py",
+          "before": "455a3e5165a1371deb28c8f609af38652d0570219c8bc7a65fc322eea1df4891",
+          "after": "268d20063ddd8d9bdfef91a6b9433b24b29878fb65998e76797d97ee5ebbadf6",
+          "applicationReceipt": {
+            "path": "/workspace/work/pass8-private-followup/APPLIED_RIGS_R4.json",
+            "sha256": "72644ae02208b9607f16d462fda9c70c4e84c50c66a3057ad5232547051a6f5e",
+            "bytes": 1034
+          },
+          "patchSha256": "527905949d4cb168ee19c3bdee6307ffc55bc1acfa840e62b88aad50f1928fad"
+        },
+        {
+          "path": "scripts/qa-native-rig-catalog-v163.py",
+          "before": "6e951180b330e55620d2ca258c4e46344fc38557c396ea80286d9fa147bd6ed4",
+          "after": "db836dbc8810eaa7db30b6f17c90f4878c4aa9ecfd9f3e708c94bcd6fc3d3890",
+          "applicationReceipt": {
+            "path": "/workspace/work/pass8-private-followup/APPLIED_RIGS_R4.json",
+            "sha256": "72644ae02208b9607f16d462fda9c70c4e84c50c66a3057ad5232547051a6f5e",
+            "bytes": 1034
+          },
+          "patchSha256": "4bc450c82aece75afbb3f68a67d74c231776b50f250e03af0aa8e76d3e204bcf"
+        },
+        {
+          "path": "scripts/qa-service-worker-v143.py",
+          "before": "39ff46ced10f49565d383a1533cb84bc8d21b7ce6ec9f0c9a6d46920f07e4766",
+          "after": "cc76f788b352a6cd6862d4d66dab3ce1eeb801c8a1d89fb6a2874c34d7bf9b4b",
+          "applicationReceipt": {
+            "path": "/workspace/work/pass8-private-followup/APPLIED_WORKER.json",
+            "sha256": "47cf62d4c22a49a54adb31d61c031af20cea5ad171f7633b3fc3950a961903bf",
+            "bytes": 600
+          },
+          "patchSha256": "f35877a3e6543e9acf8025312d416e185857f0a5f046f17c3d7ca6501f6c4100"
+        }
+      ],
+      "tenCorrectionPathsIntersectingE50Payload": [],
+      "tenPathIntersectionScope": "Ten corrections and two regenerated machinery files form the committed12path R9 private delta. R9_COMMIT records the complete empty public payload intersection; exhaustive artifact comparison proves only known generated stamp differences.",
+      "candidateUncommitted": false,
+      "commitRecord": {
+        "path": "/workspace/work/pass8-private-followup/R9_COMMIT.json",
+        "sha256": "6ea356e77aadbe6e3505fb65db77a232f14859a74d69e3b1d7264fa2cb92e661",
+        "bytes": 980
+      },
+      "identity": {
+        "sourceRoot": "/workspace/tantalus-bibles-pass8-20261210",
+        "artifactRoot": "/workspace/tantalus-bibles-pass8-20261210/dist",
+        "baseUrl": "http://127.0.0.1:4192/",
+        "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+        "buildId": "143.0.0+d878455350f0",
+        "manifestFile": "/workspace/work/pass8-private-followup/build-d878/content-manifest-d878.json",
+        "manifestSha256": "3ac02f400dc7f8193bec531a71c73ab5e7b70856991de49c4c3c50fe7b8e420b",
+        "buildInfoSha256": "8ee9b6dd927934a96fb440e5370cda52a4b5f11301c5dc6f33989128753679a4"
+      },
+      "identityReceipt": {
+        "path": "/workspace/work/pass8-private-followup/build-d878/IDENTITY.json",
+        "sha256": "956dc9c9b80efbec4e5f9794c71b22d108ae3281afbecddf7796c0cea7d93db9",
+        "bytes": 545
+      },
+      "validationFinalHandoff": {
+        "path": "/workspace/work/pass8-validation/r9-final-handoff/HANDOFF.json",
+        "sha256": "0687fb4b1eefbcefa293737b1c3af12ad89d8522c648ccf56e86d12780ad636f",
+        "bytes": 6253
+      },
+      "sourceEpochFrozenDuringRecordedCommands": true
+    },
+    "assetAndFidelityAccounting": {
+      "newProductionOriginalPngs": 24,
+      "baselineCopies": 9,
+      "sourceOnlyQaCaptures": 18,
+      "historicalPngsChanged": 0,
+      "historicalPngsDeleted": 0,
+      "approved1to1": 0,
+      "additionalProductionArtFromReplays": 0,
+      "sourceCapsAndNewBuildProofCapturesAreNotProductionOriginals": true,
+      "openDebts": {
+        "costumes": "31 references / 27 complete / 26 modular; six new parts do not add a complete costume. Walter lower outfit and Lancer final color unknown.",
+        "Fiorina": "Two-pose walk/run loops. Decorative patterns on scalp/skin and some fabrics remain a known open fidelity defect. Ten corrective outputs rejected,0 replacements. Actor details are not certified1:1.",
+        "Fleuve": "279 subjects;171 without dedicated illustration and170 without any, units kept distinct.",
+        "Mer": "239 entries /576 work items;540 open,28 partial,8 historically resolved;0 newly fully resolved.",
+        "Trials": "Current authority V250.8181 main slots and1155 complementary slots remain open; these are not PNG file counts.",
+        "otherFamilies": "Nostromo, Resurrection, Romulus, Requiem, Colonial Marines, Prometheus, Projet Lazare,40th anniversary audited and remain open."
+      },
+      "refusalStops": {
+        "DanielsWorkRun": "One phase refused by image service. Seven concurrent outputs remain outside production. No cycle credit or alternate retry.",
+        "Arsenal195": "Previously blocked; no alternate retry.",
+        "Lope": "Previously blocked; no alternate retry."
+      },
+      "scopeLimits": [
+        "Four exact Earth prompts were lost; raw files, hashes, references and prompt summaries preserved. Summaries are not represented as exact prompts.",
+        "Chromium file:// Earth portable blocked before JavaScript by ERR_BLOCKED_BY_ADMINISTRATOR. HTTP portable QA is a separate successful scope.",
+        "Bioforge uses prepared native UI fixtures; GANGLION uses native engine fixture with pause/camera framing. Neither proves a complete campaign journey.",
+        "Trials proof uses local exhibition with second operator inactive, not competitive combat."
+      ]
+    },
+    "claimLimits": [
+      "Complete Node passes do not mean that all native browser or deployment checks passed.",
+      "Remote merge checkout has the same Git tree as E50 but separate source/build identities and stamps.",
+      "WORK diagnostic passes never relabel canonical CI or browser failures.",
+      "Canvas/import fixtures are not continuous game journeys.",
+      "No franchise1to1 certification or human visual approval is granted.",
+      "All ca7/R7/R8 history records remain unchanged. Replaced top-level R8 status/productCommit/validations/finalCi/chain8/sourceGel values are retained exactly under historicalTopLevelR8Snapshot."
+    ],
+    "workDiagnosticProgressHistory": [
+      {
+        "snapshotAtInitialDraft": {
+          "status": "PENDING_IN_PROGRESS",
+          "scopeCount": 4,
+          "results": null,
+          "futureSuccessClaimed": false,
+          "instructionCutoff": "ROOT explicitly says these four WORK scopes are still running. Do not infer outcomes from partial files."
+        },
+        "draftEvidence": {
+          "path": "/workspace/work/pass8-private-followup/report-draft/INITIAL_DRAFT_PENDING_WORK_TRIALS.json",
+          "sha256": "1bf60aa07beb7cfae1d53fd0f8d5bcf92488fbb6928624f65c1fad8a04ba0632",
+          "bytes": 131541
+        },
+        "supersededByExecutedFinalRetroHandoff": {
+          "path": "/workspace/work/pass8-e50-final-build/retro/FINAL_HANDOFF.json",
+          "sha256": "1f03bdcec8a52a24e5d085277d0a1a1919c50e5823b5f0a423df7994e67c0007",
+          "bytes": 6183
+        }
+      }
+    ],
+    "privateFollowupProgressHistory": [
+      {
+        "atPreviousDraft": {
+          "status": "PENDING_R9_CHAIN_REGENERATION_AND_BUILD",
+          "sourceRoot": "/workspace/tantalus-bibles-pass8-20261210",
+          "sourceRootLabel": "ORIGINAL",
+          "baseCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+          "sourceCommit": null,
+          "alreadyAppliedPatchEvidence": [
+            {
+              "path": "/workspace/work/pass8-private-followup/APPLIED_CONTINUITY_V5.json",
+              "sha256": "7a4b1212f1648e06108556cf2ce31e7a03723e1b8b4c7817b86a7d1f1840b1ae",
+              "bytes": 649
+            },
+            {
+              "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+              "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+              "bytes": 2156
+            },
+            {
+              "path": "/workspace/work/pass8-private-followup/APPLIED_PRESENTATIONS_R2.json",
+              "sha256": "de33a69ccb68b2932f0cbd48f54f00bc223a09929aed8dee9cd9f5ef8fb7206b",
+              "bytes": 917
+            },
+            {
+              "path": "/workspace/work/pass8-private-followup/APPLIED_RECEPTION.json",
+              "sha256": "268807ea4390eb05caf4458db16f16055d6e2780ed0f3ac099cfeeb5e21e246c",
+              "bytes": 604
+            },
+            {
+              "path": "/workspace/work/pass8-private-followup/APPLIED_RIGS_R4.json",
+              "sha256": "72644ae02208b9607f16d462fda9c70c4e84c50c66a3057ad5232547051a6f5e",
+              "bytes": 1034
+            },
+            {
+              "path": "/workspace/work/pass8-private-followup/APPLIED_WORKER.json",
+              "sha256": "47cf62d4c22a49a54adb31d61c031af20cea5ad171f7633b3fc3950a961903bf",
+              "bytes": 600
+            }
+          ],
+          "sourceFollowup": {
+            "status": "PENDING_R9_VALIDATION",
+            "chainValidation": "REGENERATING_IN_PROGRESS",
+            "check": "PENDING",
+            "build": "PENDING_R9",
+            "checkBuilt": "PENDING",
+            "global": "NOT_CLAIMED_FOR_FUTURE_SHA",
+            "remoteCi": "PENDING",
+            "finalPublicManifestIntersection": "PENDING_FINAL_R9"
+          },
+          "uploadEquivalentBuild": {
+            "status": "PENDING_R9",
+            "simulationRoot": "/workspace/work/pass8-validation/vercel-e50-upload-simulation/root",
+            "buildResult": null,
+            "vercelDeploymentAfterFollowup": "NOT_REQUESTED_OR_CLAIMED"
+          },
+          "evidenceTransferForbidden": "All E50 local/remote/native successes remain tied to their exact sources. No outcome is attributed to an uncommitted private follow-up or upload-equivalent build.",
+          "privateCorrectionCount": 10,
+          "privateCorrections": [
+            {
+              "path": "scripts/qa-trials-continuity-v163.py",
+              "before": "797959378bc8be81ba1fa07bb0baecb60b9d6ed7290f74863f3da4d12fa8821c",
+              "after": "b4837f3baffbd7604f5ae7a79f384653e79c56db7f42c5b838293adcaf3a7054",
+              "applicationReceipt": {
+                "path": "/workspace/work/pass8-private-followup/APPLIED_CONTINUITY_V5.json",
+                "sha256": "7a4b1212f1648e06108556cf2ce31e7a03723e1b8b4c7817b86a7d1f1840b1ae",
+                "bytes": 649
+              },
+              "patchSha256": "cb9584f8231541d00c418efdf95a270a41b8079419edc397df1e30a09eecc4d7"
+            },
+            {
+              "path": "scripts/qa-fiorina-native-sprites-v115.mjs",
+              "before": "0a74495408ea8518ff9eb3bf6fd2a95baf95b9cbc1185e3a52ac8e57747979bc",
+              "after": "f30db6d0c4b5ba5769f99b5f643fa3f436e9e1342b8c4fea6e0083fd832435ac",
+              "applicationReceipt": {
+                "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+                "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+                "bytes": 2156
+              },
+              "patchSha256": "29afbf4f6bef2a152bf0a683be868cc3056566e664627d1ee48d0f077c7301ef"
+            },
+            {
+              "path": "scripts/verify-river-of-pain-sprites-browser.py",
+              "before": "3936f6788d6814e3cf52939bad61b8854d07b289c9e3c14b870174865a1e130f",
+              "after": "3afb2f6333bc0ca98ab63ec5a3ff8005f966d050a73e92c38473457b086dda81",
+              "applicationReceipt": {
+                "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+                "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+                "bytes": 2156
+              },
+              "patchSha256": "85ec589d1acde8ca59b1204ede1ee58a1fba933a3b55f2b249e84575ad8b7587"
+            },
+            {
+              "path": "scripts/qa-campaign-lethe-v163.py",
+              "before": "61aeb3cb510d6a5ddd2ca8235e998b4b4a8d7dbac75ff16c05443f4b4f5def5c",
+              "after": "14002ca6bf515310fa3ada07e9b27f4fd6cbd136b4f8c07dbaef7dc5fac239e8",
+              "applicationReceipt": {
+                "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+                "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+                "bytes": 2156
+              },
+              "patchSha256": "f37100d3f54abd379d6d099ccc41ac4667a2d1268c75251c39304318010a143d"
+            },
+            {
+              "path": ".vercelignore",
+              "before": "c2552e9024e06ecc5f0628cdb48ae265047ab657e3d7c68c7c9b6561738b4e6a",
+              "after": "aff4d0aa2b951aadaf3fff5adaa89ea1c7b026e350cceba5d7cee6b04f7c8978",
+              "applicationReceipt": {
+                "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+                "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+                "bytes": 2156
+              },
+              "patchSha256": "fc864d96380d9acc4a42cdf586cdf6d02c7b755315427b0be80d3dfdefd0f236"
+            },
+            {
+              "path": "scripts/qa-xeno-trials-presentations-v156.py",
+              "before": "5ea160d11a8151e9f4b85a1cfd0ca7301c2bbf959219f90e09cdf5c7819b02d4",
+              "after": "8455a49fc0c12f4ce386bd6ad04369a11437b4dd17f28a207d729a8665e9358c",
+              "applicationReceipt": {
+                "path": "/workspace/work/pass8-private-followup/APPLIED_PRESENTATIONS_R2.json",
+                "sha256": "de33a69ccb68b2932f0cbd48f54f00bc223a09929aed8dee9cd9f5ef8fb7206b",
+                "bytes": 917
+              },
+              "patchSha256": "2266dc6ff67d2d3f4a09e818916a115ed487c7f120fe1a63699eb20c8eac0009"
+            },
+            {
+              "path": "scripts/qa-xeno-trials-capture-reception-v158.py",
+              "before": "396643f515680e1c054454d6e03b0ec296c0dc7f6869968a95e9eb41fa383899",
+              "after": "f47b417a854daebe80b76654dd4e4aee803e106ea5923f32257f3b938e24d4e1",
+              "applicationReceipt": {
+                "path": "/workspace/work/pass8-private-followup/APPLIED_RECEPTION.json",
+                "sha256": "268807ea4390eb05caf4458db16f16055d6e2780ed0f3ac099cfeeb5e21e246c",
+                "bytes": 604
+              },
+              "patchSha256": "748c6713fc9158d81f521d99aaf4ea8cc62ecccfdc9e32f09e1377e3b1851a11"
+            },
+            {
+              "path": "scripts/qa-native-rig-catalog-v165.py",
+              "before": "455a3e5165a1371deb28c8f609af38652d0570219c8bc7a65fc322eea1df4891",
+              "after": "268d20063ddd8d9bdfef91a6b9433b24b29878fb65998e76797d97ee5ebbadf6",
+              "applicationReceipt": {
+                "path": "/workspace/work/pass8-private-followup/APPLIED_RIGS_R4.json",
+                "sha256": "72644ae02208b9607f16d462fda9c70c4e84c50c66a3057ad5232547051a6f5e",
+                "bytes": 1034
+              },
+              "patchSha256": "527905949d4cb168ee19c3bdee6307ffc55bc1acfa840e62b88aad50f1928fad"
+            },
+            {
+              "path": "scripts/qa-native-rig-catalog-v163.py",
+              "before": "6e951180b330e55620d2ca258c4e46344fc38557c396ea80286d9fa147bd6ed4",
+              "after": "db836dbc8810eaa7db30b6f17c90f4878c4aa9ecfd9f3e708c94bcd6fc3d3890",
+              "applicationReceipt": {
+                "path": "/workspace/work/pass8-private-followup/APPLIED_RIGS_R4.json",
+                "sha256": "72644ae02208b9607f16d462fda9c70c4e84c50c66a3057ad5232547051a6f5e",
+                "bytes": 1034
+              },
+              "patchSha256": "4bc450c82aece75afbb3f68a67d74c231776b50f250e03af0aa8e76d3e204bcf"
+            },
+            {
+              "path": "scripts/qa-service-worker-v143.py",
+              "before": "39ff46ced10f49565d383a1533cb84bc8d21b7ce6ec9f0c9a6d46920f07e4766",
+              "after": "cc76f788b352a6cd6862d4d66dab3ce1eeb801c8a1d89fb6a2874c34d7bf9b4b",
+              "applicationReceipt": {
+                "path": "/workspace/work/pass8-private-followup/APPLIED_WORKER.json",
+                "sha256": "47cf62d4c22a49a54adb31d61c031af20cea5ad171f7633b3fc3950a961903bf",
+                "bytes": 600
+              },
+              "patchSha256": "f35877a3e6543e9acf8025312d416e185857f0a5f046f17c3d7ca6501f6c4100"
+            }
+          ],
+          "tenCorrectionPathsIntersectingE50Payload": [],
+          "tenPathIntersectionScope": "Only these ten applied correction paths against the frozen E50 payload. Final R9 chain/report/build delta remains pending.",
+          "candidateUncommitted": true
+        },
+        "snapshot": {
+          "path": "/workspace/work/pass8-private-followup/report-draft/R9_PENDING_SNAPSHOT.json",
+          "sha256": "6de3f239a9aa2143705825f2c2889925952cacaf62c020924a44929ed911eafe",
+          "bytes": 161357
+        }
+      }
+    ]
+  },
+  "historicalTopLevelR8Snapshot": {
+    "sourceReport": {
+      "path": "/workspace/tantalus-bibles-pass8-recovery-20261210/docs/development/BIBLES_CONTINUATION_PASS8_20261210.json",
+      "sha256": "ed272e2dc54c76e81a8c636340eb3d1dbb7eae3df41ff09f9ca15252ff0d90b0",
+      "bytes": 55220
+    },
+    "values": {
+      "status": "R8_SOURCE_FROZEN_FINAL_RELEASE_CHECKS_PENDING",
+      "productCommit": null,
+      "validations": {
+        "sourceDomains": "See exact per-domain receipts; no aggregate invented.",
+        "check": "NOT_RUN_FINAL",
+        "build": "NOT_RUN_FINAL",
+        "checkBuilt": "NOT_RUN_FINAL",
+        "nodeGlobal": "NOT_RUN",
+        "browserBuild": "NOT_RUN"
+      },
+      "finalCi": {
+        "status": "NOT_RUN",
+        "head": null
+      },
+      "chain8": {
+        "baseline": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+        "successors": 123,
+        "tableJsonSha256": "492ec8622da22101352b06d9cc91ab3d0bb3ae3f5a997db426726a66d39bdee6",
+        "historicalTablesPreserved": 42,
+        "historicalInverseBlocksPreserved": 19,
+        "initialFailedEpoch": {
+          "tests": 90,
+          "pass": 89,
+          "fail": 1,
+          "cause": "New guard preceded historical guard; insertion moved after historical checks.",
+          "receipt": "/workspace/work/pass8-validation/chain-frozen/targeted-chain-ancestry.json"
+        },
+        "globalEvidenceTransferred": false,
+        "targetedAncestryR3": {
+          "tests": 91,
+          "pass": 91,
+          "fail": 0,
+          "receipt": "/workspace/work/pass8-validation/chain-frozen-r3-base64/targeted-chain-ancestry.json",
+          "logSha256": "4908428196061770cf58c4eede12e27a940c1151a98a8109dc4ef8c10c450c99",
+          "contract": "True source text scanner accepts all3 proof machinery scripts;100 decoded recipes preserved exactly."
+        },
+        "targetedAncestryR2": {
+          "tests": 90,
+          "pass": 90,
+          "fail": 0,
+          "receipt": "/workspace/work/pass8-validation/chain-frozen-r2/targeted-chain-ancestry.json",
+          "logSha256": "319d94c55e000b2220ff930af8d9ece48ed1b0a1c53e8f5bc376ad7d94a2b110"
+        },
+        "targetedAncestryR6": {
+          "tests": 91,
+          "pass": 91,
+          "fail": 0,
+          "receipt": "/workspace/work/pass8-validation/chain-frozen-r6-ci-drivers/targeted-chain-ancestry.json",
+          "logSha256": "bccb876fc5c9c3c4237239bc3c399b03426ef2b85990773261236866b407c75a",
+          "sourceHashesStable": 106,
+          "scannerScriptsPassed": 3
+        },
+        "targetedAncestryR7": {
+          "tests": 91,
+          "pass": 91,
+          "fail": 0,
+          "receipt": "/workspace/work/pass8-validation/chain-frozen-r7-isolated/targeted-chain-ancestry.json",
+          "logSha256": "688028edd141e7de637e9c4839143844729f805a23fbe564a49f2827fa270e08",
+          "sourceHashesStable": 114,
+          "scannerScriptsPassed": 3,
+          "root": "/workspace/tantalus-bibles-pass8-recovery-20261210"
+        },
+        "targetedAncestryR8": {
+          "tests": 91,
+          "pass": 91,
+          "fail": 0,
+          "sourceHashesStable": 126,
+          "scannerScriptsPassed": 3,
+          "receipt": "/workspace/work/pass8-validation/chain-frozen-r8-isolated/targeted-chain-ancestry.json",
+          "logSha256": "3ce44001061bef25414f796663f3f6d37edb597eb1576a78d58d5f6a83ef8f5c"
+        }
+      },
+      "sourceGel": true
+    },
+    "note": "Original R8 source-freeze headings retained exactly before promotion to executed E50 results. All ca7/R7/R8 nested history records remain unchanged."
+  },
+  "sourceGelScope": {
+    "definition": "True means the source bytes stayed unchanged during the explicitly identified verification epochs. It does not mean that no edits occurred between epochs or historically.",
+    "e50Recovery": {
+      "sourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+      "root": "/workspace/tantalus-bibles-pass8-recovery-20261210",
+      "frozenDuringLocalFullGlobal": true,
+      "frozenDuringNativeAndWORKReplays": true,
+      "historicalBetweenEpochEditsRetained": true
+    },
+    "r9Original": {
+      "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+      "root": "/workspace/tantalus-bibles-pass8-20261210",
+      "cleanBeforeAfterCheckBuildCheckBuilt": true,
+      "frozenDuringThoseCommands": true,
+      "priorPrivateEditsRecordedInR9Commit": true
+    },
+    "filteredR9Clone": {
+      "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+      "sourceStayedExactAndIndependentDuringBuildCheckBuilt": true,
+      "receipt": {
+        "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/HANDOFF.json",
+        "sha256": "23806f74d9f5500d596038d93c236c11b29d30741da695ee232e114a163fb3e5",
+        "bytes": 4709
+      }
+    },
+    "futureDocumentationCommit": {
+      "status": "PENDING_CREATION",
+      "notAnExecutedVerificationEpoch": true
+    }
+  },
+  "historicalTopLevelE50Snapshot": {
+    "sourceDraft": {
+      "path": "/workspace/work/pass8-private-followup/report-draft/R9_PENDING_SNAPSHOT.json",
+      "sha256": "6de3f239a9aa2143705825f2c2889925952cacaf62c020924a44929ed911eafe",
+      "bytes": 161357
+    },
+    "values": {
+      "status": "E50_NODE_PASS_NATIVE_CANONICAL_FAILURES_RETAINED_R9_PRIVATE_FOLLOWUP_PENDING",
+      "productCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+      "validations": {
+        "sourceDomains": "See exact per-domain receipts; no aggregate invented.",
+        "check": {
+          "status": "PASS",
+          "receipt": {
+            "path": "/workspace/work/pass8-final-check-e50.json",
+            "sha256": "640ca21520ae3bfd76dad7fbf0f7684cd2472c2dc81ba10699e530123dfe3ecb",
+            "bytes": 656
+          },
+          "log": {
+            "path": "/workspace/work/pass8-final-check-e50.log",
+            "sha256": "c313d7b1268e5372bb777f83b455d0ca341b5a48684bf332bd689a074373f9d6",
+            "bytes": 398
+          },
+          "sourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "startedAt": "2026-12-10T19:41:49.134820+00:00",
+          "finishedAt": "2026-12-10T19:42:48.700186+00:00",
+          "wallSeconds": 59.56541135799853,
+          "sourceStayedFrozen": true
+        },
+        "build": {
+          "status": "PASS",
+          "receipt": {
+            "path": "/workspace/work/pass8-final-build-e50.json",
+            "sha256": "e425c063567d90bd6f723501976c4fce0ed83ccadb6c5b0650c1e3bea94e4304",
+            "bytes": 656
+          },
+          "log": {
+            "path": "/workspace/work/pass8-final-build-e50.log",
+            "sha256": "d9d381b731b8d7eb1090fede996d9af578a9d591953c68a8d7a64f82a9114612",
+            "bytes": 515
+          },
+          "sourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "startedAt": "2026-12-10T19:44:02.878178+00:00",
+          "finishedAt": "2026-12-10T19:45:26.757711+00:00",
+          "wallSeconds": 83.87990214399906,
+          "sourceStayedFrozen": true
+        },
+        "checkBuilt": {
+          "status": "PASS",
+          "receipt": {
+            "path": "/workspace/work/pass8-final-checkbuilt-e50.json",
+            "sha256": "c02eb95b6c6d18219245fb74b2478dd80bcc63486f50d066f7e8c6a6bf0f0f2d",
+            "bytes": 662
+          },
+          "log": {
+            "path": "/workspace/work/pass8-final-checkbuilt-e50.log",
+            "sha256": "f1d51bf6d387b6b643fcf54166553d3d5cbc3e86735570b9f55bb0a9578d5218",
+            "bytes": 543
+          },
+          "sourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+          "command": [
+            "npm",
+            "run",
+            "check:built"
+          ],
+          "startedAt": "2026-12-10T19:49:40.495178+00:00",
+          "finishedAt": "2026-12-10T19:51:06.345908+00:00",
+          "wallSeconds": 85.85091441400073,
+          "sourceStayedFrozen": true
+        },
+        "nodeGlobal": {
+          "status": "PASS",
+          "receipt": {
+            "path": "/workspace/work/pass8-final-global-e50.json",
+            "sha256": "1c1d585de15fa74756ab251ffb2e08ba67833a85dbbf9829cf318f6ca1b19f25",
+            "bytes": 659
+          },
+          "log": {
+            "path": "/workspace/work/pass8-final-global-e50.log",
+            "sha256": "4d59ef6d65aa1711369eb1676f670c73a16cf6ac6fcc9e163df9b421bfad9d3b",
+            "bytes": 1333199
+          },
+          "sourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+          "command": [
+            "npm",
+            "run",
+            "test:all"
+          ],
+          "startedAt": "2026-12-10T19:49:40.498789+00:00",
+          "finishedAt": "2026-12-10T20:57:26.818299+00:00",
+          "wallSeconds": 4066.321957824999,
+          "sourceStayedFrozen": true,
+          "tests": 11736,
+          "pass": 11735,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 1,
+          "todo": 0,
+          "scope": "Complete real local npm run test:all footer on exact E50; separate from remote merge-checkout footer and every prospective follow-up."
+        },
+        "browserBuild": {
+          "status": "COMPLETED_WITH_RETAINED_CANONICAL_FAILURES",
+          "sourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+          "groupsField": "e50FinalExecution.nativeBuiltGroups",
+          "workSuccessorsField": "e50FinalExecution.workDiagnostics",
+          "canonicalFailuresReclassified": false,
+          "heterogeneousChecksSummed": false
+        }
+      },
+      "finalCi": {
+        "status": "COMPLETED_WITH_FAILURES",
+        "head": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+        "mergeCheckout": "951e50e51756537f3d28a89437defb8971bcb1d1",
+        "receipt": {
+          "path": "/workspace/work/pass8-validation/remote-ci-e50-pr92/FINAL.json",
+          "sha256": "0f3550c021b78fefe4a654fbea749b6fa8dc20ea2257b64ed10160f415bfb91b",
+          "bytes": 32052
+        },
+        "actions": {
+          "success": 24,
+          "failure": 6
+        },
+        "workflows": {
+          "success": 11,
+          "failure": 4
+        },
+        "releaseConclusion": "failure",
+        "vercelDeployment": "ERROR_ENOENT",
+        "prospectiveR9Verdict": "PENDING_NOT_TRANSFERRED"
+      },
+      "chain8": {
+        "baseline": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+        "successors": 123,
+        "tableJsonSha256": "492ec8622da22101352b06d9cc91ab3d0bb3ae3f5a997db426726a66d39bdee6",
+        "historicalTablesPreserved": 42,
+        "historicalInverseBlocksPreserved": 19,
+        "initialFailedEpoch": {
+          "tests": 90,
+          "pass": 89,
+          "fail": 1,
+          "cause": "New guard preceded historical guard; insertion moved after historical checks.",
+          "receipt": "/workspace/work/pass8-validation/chain-frozen/targeted-chain-ancestry.json"
+        },
+        "globalEvidenceTransferred": false,
+        "targetedAncestryR3": {
+          "tests": 91,
+          "pass": 91,
+          "fail": 0,
+          "receipt": "/workspace/work/pass8-validation/chain-frozen-r3-base64/targeted-chain-ancestry.json",
+          "logSha256": "4908428196061770cf58c4eede12e27a940c1151a98a8109dc4ef8c10c450c99",
+          "contract": "True source text scanner accepts all3 proof machinery scripts;100 decoded recipes preserved exactly."
+        },
+        "targetedAncestryR2": {
+          "tests": 90,
+          "pass": 90,
+          "fail": 0,
+          "receipt": "/workspace/work/pass8-validation/chain-frozen-r2/targeted-chain-ancestry.json",
+          "logSha256": "319d94c55e000b2220ff930af8d9ece48ed1b0a1c53e8f5bc376ad7d94a2b110"
+        },
+        "targetedAncestryR6": {
+          "tests": 91,
+          "pass": 91,
+          "fail": 0,
+          "receipt": "/workspace/work/pass8-validation/chain-frozen-r6-ci-drivers/targeted-chain-ancestry.json",
+          "logSha256": "bccb876fc5c9c3c4237239bc3c399b03426ef2b85990773261236866b407c75a",
+          "sourceHashesStable": 106,
+          "scannerScriptsPassed": 3
+        },
+        "targetedAncestryR7": {
+          "tests": 91,
+          "pass": 91,
+          "fail": 0,
+          "receipt": "/workspace/work/pass8-validation/chain-frozen-r7-isolated/targeted-chain-ancestry.json",
+          "logSha256": "688028edd141e7de637e9c4839143844729f805a23fbe564a49f2827fa270e08",
+          "sourceHashesStable": 114,
+          "scannerScriptsPassed": 3,
+          "root": "/workspace/tantalus-bibles-pass8-recovery-20261210"
+        },
+        "targetedAncestryR8": {
+          "tests": 91,
+          "pass": 91,
+          "fail": 0,
+          "sourceHashesStable": 126,
+          "scannerScriptsPassed": 3,
+          "receipt": "/workspace/work/pass8-validation/chain-frozen-r8-isolated/targeted-chain-ancestry.json",
+          "logSha256": "3ce44001061bef25414f796663f3f6d37edb597eb1576a78d58d5f6a83ef8f5c"
+        },
+        "validatedForSourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+        "scope": "Executed E50 R8 ancestry only; pending R9 regeneration is recorded separately.",
+        "prospectiveR9Chain": "REGENERATING_IN_PROGRESS_NOT_VALIDATED",
+        "prospectiveR9SuccessorCount": null
+      },
+      "sourceGel": false
+    },
+    "note": "E50 headings and the subsequent private-preparation status, preserved before promotion to executed R9 check/build/checkbuilt. The E50 full Node footer remains E50-only."
+  },
+  "r9PrivateFollowup": {
+    "status": "R9_PRIVATE_CHAIN_CHECK_BUILD_CHECKBUILT_AND_FILTERED_CLONE_COMPLETE",
+    "sourceRoot": "/workspace/tantalus-bibles-pass8-20261210",
+    "sourceRootLabel": "ORIGINAL",
+    "baseCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+    "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+    "alreadyAppliedPatchEvidence": [
+      {
+        "path": "/workspace/work/pass8-private-followup/APPLIED_CONTINUITY_V5.json",
+        "sha256": "7a4b1212f1648e06108556cf2ce31e7a03723e1b8b4c7817b86a7d1f1840b1ae",
+        "bytes": 649
+      },
+      {
+        "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+        "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+        "bytes": 2156
+      },
+      {
+        "path": "/workspace/work/pass8-private-followup/APPLIED_PRESENTATIONS_R2.json",
+        "sha256": "de33a69ccb68b2932f0cbd48f54f00bc223a09929aed8dee9cd9f5ef8fb7206b",
+        "bytes": 917
+      },
+      {
+        "path": "/workspace/work/pass8-private-followup/APPLIED_RECEPTION.json",
+        "sha256": "268807ea4390eb05caf4458db16f16055d6e2780ed0f3ac099cfeeb5e21e246c",
+        "bytes": 604
+      },
+      {
+        "path": "/workspace/work/pass8-private-followup/APPLIED_RIGS_R4.json",
+        "sha256": "72644ae02208b9607f16d462fda9c70c4e84c50c66a3057ad5232547051a6f5e",
+        "bytes": 1034
+      },
+      {
+        "path": "/workspace/work/pass8-private-followup/APPLIED_WORKER.json",
+        "sha256": "47cf62d4c22a49a54adb31d61c031af20cea5ad171f7633b3fc3950a961903bf",
+        "bytes": 600
+      }
+    ],
+    "sourceFollowup": {
+      "status": "PASS_RECORDED_CHECK_BUILD_CHECKBUILT",
+      "chainValidation": {
+        "status": "PASS_FROZEN_CANDIDATE_LINKED_TO_R9_COMMIT",
+        "receipt": {
+          "path": "/workspace/work/pass8-validation/chain-final-private-original/HANDOFF.json",
+          "sha256": "91b7eefd838bb0de44877ce67a8797bb98113f70d34681f7d8fe20004e533764",
+          "bytes": 3866
+        },
+        "finalIndependentHandoff": {
+          "path": "/workspace/work/pass8-validation/r9-final-handoff/HANDOFF.json",
+          "sha256": "0687fb4b1eefbcefa293737b1c3af12ad89d8522c648ccf56e86d12780ad636f",
+          "bytes": 6253
+        },
+        "successors": 128,
+        "targetedTests": 91,
+        "targetedPass": 91,
+        "targetedFail": 0,
+        "scannerAllowed": 3,
+        "scannerFiles": 3,
+        "actualTiming": "Before R9 commit on frozen snapshot; independent link proves identical131pinned/machinery hashes after commit. No reexecution relabelled."
+      },
+      "check": {
+        "status": "PASS",
+        "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "receipt": {
+          "path": "/workspace/work/pass8-private-followup/final-check-d878.json",
+          "sha256": "e609e33758b196d90c49a3fe7db4f19762e5b5af69c7eddf42f009ff1d0fc745",
+          "bytes": 647
+        },
+        "log": {
+          "path": "/workspace/work/pass8-private-followup/final-check-d878.log",
+          "sha256": "c313d7b1268e5372bb777f83b455d0ca341b5a48684bf332bd689a074373f9d6",
+          "bytes": 398
+        },
+        "startedAt": "2026-12-10T21:52:06.614791+00:00",
+        "finishedAt": "2026-12-10T21:53:07.222828+00:00",
+        "wallSeconds": 60.60809088500173,
+        "sourceStayedFrozen": true
+      },
+      "build": {
+        "status": "PASS",
+        "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "receipt": {
+          "path": "/workspace/work/pass8-private-followup/final-build-d878.json",
+          "sha256": "628841c84fa007c714416d161e72d958219b4d1e88f6e9053bf981d4947c02a2",
+          "bytes": 647
+        },
+        "log": {
+          "path": "/workspace/work/pass8-private-followup/final-build-d878.log",
+          "sha256": "651707d0db4061a51fc0240a5bfe03a1aeb8cfc40b5bad783f33d966fc59b783",
+          "bytes": 515
+        },
+        "startedAt": "2026-12-10T21:54:04.615940+00:00",
+        "finishedAt": "2026-12-10T21:55:12.991821+00:00",
+        "wallSeconds": 68.37607523099723,
+        "sourceStayedFrozen": true
+      },
+      "checkBuilt": {
+        "status": "PASS",
+        "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+        "command": [
+          "npm",
+          "run",
+          "check:built"
+        ],
+        "receipt": {
+          "path": "/workspace/work/pass8-private-followup/final-checkbuilt-d878.json",
+          "sha256": "b0447bcbe08f8e66606af182a399d61d4d1965465665f94e20bc8f63fb1f7f13",
+          "bytes": 652
+        },
+        "log": {
+          "path": "/workspace/work/pass8-private-followup/final-checkbuilt-d878.log",
+          "sha256": "22edcdfffe7cef8a10229257a8646dc1d332e1652e44f5eb891f011f1b647106",
+          "bytes": 543
+        },
+        "startedAt": "2026-12-10T21:56:49.476049+00:00",
+        "finishedAt": "2026-12-10T21:57:51.131750+00:00",
+        "wallSeconds": 61.6557656570003,
+        "sourceStayedFrozen": true
+      },
+      "global": {
+        "status": "NOT_RUN_FOR_R9",
+        "lastCompleteGlobalSourceCommit": "e50a80e8815edf9981fa5cd51f69a81bad54c3d2",
+        "receipt": {
+          "path": "/workspace/work/pass8-final-global-e50.json",
+          "sha256": "1c1d585de15fa74756ab251ffb2e08ba67833a85dbbf9829cf318f6ca1b19f25",
+          "bytes": 659
+        },
+        "fullGlobalScoreTransferred": false
+      },
+      "nativeBrowser": {
+        "status": "NOT_RERUN_CANONICALLY_ON_R9",
+        "E50CanonicalAndWorkEvidenceField": "e50FinalExecution.nativeBuiltGroups / e50FinalExecution.workDiagnostics",
+        "priorCanonicalFailuresPreserved": true
+      },
+      "remoteCi": {
+        "status": "PENDING_UNAUDITED_FOR_R9_AND_FUTURE_DOCUMENTARY_HEAD",
+        "priorE50SnapshotField": "e50FinalExecution.remoteCi",
+        "oldGreenTransferred": false
+      },
+      "finalPublicManifestIntersection": {
+        "status": "VERIFIED_EMPTY_FOR_R9_COMMIT_DELTA",
+        "receipt": {
+          "path": "/workspace/work/pass8-private-followup/R9_COMMIT.json",
+          "sha256": "6ea356e77aadbe6e3505fb65db77a232f14859a74d69e3b1d7264fa2cb92e661",
+          "bytes": 980
+        },
+        "changedFiles": [
+          ".vercelignore",
+          "scripts/audit-dlc-avp-2004-20261125.mjs",
+          "scripts/post-passe12-recovery-20261205.mjs",
+          "scripts/qa-campaign-lethe-v163.py",
+          "scripts/qa-fiorina-native-sprites-v115.mjs",
+          "scripts/qa-native-rig-catalog-v163.py",
+          "scripts/qa-native-rig-catalog-v165.py",
+          "scripts/qa-service-worker-v143.py",
+          "scripts/qa-trials-continuity-v163.py",
+          "scripts/qa-xeno-trials-capture-reception-v158.py",
+          "scripts/qa-xeno-trials-presentations-v156.py",
+          "scripts/verify-river-of-pain-sprites-browser.py"
+        ],
+        "intersection": [],
+        "runtimeOrPngChanged": false
+      }
+    },
+    "uploadEquivalentBuild": {
+      "status": "PASS_LOCAL_FILTERED_CLONE_BUILD_AND_CHECKBUILT",
+      "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+      "simulationRoot": "/workspace/work/pass8-validation/vercel-e50-upload-simulation/root",
+      "artifactRoot": "/workspace/work/pass8-validation/vercel-e50-upload-simulation/root/dist",
+      "receipt": {
+        "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/HANDOFF.json",
+        "sha256": "23806f74d9f5500d596038d93c236c11b29d30741da695ee232e114a163fb3e5",
+        "bytes": 4709
+      },
+      "processes": [
+        {
+          "status": "PASS",
+          "command": [
+            "npm",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--fund=false"
+          ],
+          "receipt": {
+            "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/install.json",
+            "sha256": "10ae5b11204fc63200693849908ef28c23930d1f2a452e8190068fd0a9419407",
+            "bytes": 940
+          },
+          "log": {
+            "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/install.log",
+            "sha256": "e73b7fa562e390731b1da969510e43f2c308c45a066b3e107831d059adadeaad",
+            "bytes": 24
+          },
+          "wallSeconds": 1.1311508039980254,
+          "versions": {
+            "node": "v24.19.0",
+            "npm": "11.9.0"
+          }
+        },
+        {
+          "status": "PASS",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "receipt": {
+            "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/build.json",
+            "sha256": "3266ebf3a7f5659021df77a971e32bcf226e2ee85b2f0b3e3795396f68aa28df",
+            "bytes": 892
+          },
+          "log": {
+            "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/build.log",
+            "sha256": "04f98394aadbe61d7eb6f29dff19970232c2167f53f07787216f9fd77511c464",
+            "bytes": 307
+          },
+          "wallSeconds": 97.61271998400116,
+          "versions": {
+            "node": "v24.19.0",
+            "npm": "11.9.0"
+          }
+        },
+        {
+          "status": "PASS",
+          "command": [
+            "npm",
+            "run",
+            "check:built"
+          ],
+          "receipt": {
+            "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/checkbuilt.json",
+            "sha256": "ed4762f82928e5215c216a9d5ec9a0aba674054a2d6559585350b784e54d5978",
+            "bytes": 897
+          },
+          "log": {
+            "path": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/checkbuilt.log",
+            "sha256": "556726fad192df6bf819dbb60e30b279342c4114409c477e68fb7f14bdfbc8ba",
+            "bytes": 335
+          },
+          "wallSeconds": 33.2254866780022,
+          "versions": {
+            "node": "v24.19.0",
+            "npm": "11.9.0"
+          }
+        }
+      ],
+      "identity": {
+        "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+        "buildId": "143.0.0+d878455350f0",
+        "manifestSha256": "b7be77b4900ca0a417c7805966464ed88c9d319498a9d7e49862a6e375d8e8e4",
+        "buildInfoSha256": "812a6b003880bd82b691e3f63414264ac37069b43b327158d2f57f0edbb7a2a1",
+        "manifestFile": "/workspace/work/pass8-validation/clone-r9-build-cache-fixed/content-manifest.json",
+        "files": 3944
+      },
+      "independentFilesPreserved": true,
+      "originalAndRecoveryStayedFrozen": true,
+      "firstInstallAttempt": {
+        "status": "FAILED_CACHE_ACCESS_BEFORE_BUILD",
+        "receipt": {
+          "path": "/workspace/work/pass8-validation/clone-r9-build/HANDOFF.json",
+          "sha256": "2820f2c8d2da5ffbb163f0943ff34b90076cb1efe19771f66691287f2f2a28db",
+          "bytes": 2178
+        },
+        "command": [
+          "npm",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--fund=false"
+        ],
+        "exitCode": 254,
+        "buildStarted": false,
+        "laterRecovery": "Explicit NPM_CONFIG_CACHE under WORK; install/build/checkbuilt actualPASS in separate receipt."
+      },
+      "publicComparison": {
+        "status": "EXHAUSTIVE_RUNTIME_AND_MEDIA_EQUIVALENCE_PASSED",
+        "receipt": {
+          "path": "/workspace/work/pass8-validation/public-e50-r9-clone/COMPARISON.json",
+          "sha256": "975080224aeaabad870a5db11a523d9ac7e726165d99a0f780646e032ccc8eb7",
+          "bytes": 21977
+        },
+        "summary": {
+          "actualPayloadsVerifiedPerTree": 3944,
+          "actualBytesReadPerTree": 4047833435,
+          "actualFilesPerTree": 3954,
+          "treesVerified": 3,
+          "E50ToR9ChangedContent": "Only4exact generated stamps plus separate build-info metadata",
+          "cloneToOriginalChangedContent": "Only release-info and sw stamps plus separate build-info metadata",
+          "exactClosedMetadataNormalizationPassed": true,
+          "pngFilesByteIdentical": 2557,
+          "runtimeSrcJsByteIdenticalExcludingReleaseStamp": 1046,
+          "allOtherPayloadsByteIdentical": true,
+          "addedOrRemovedPublicPaths": 0,
+          "runtimePayloadDelta": 0
+        },
+        "comparisons": [
+          {
+            "from": "E50",
+            "to": "R9_ORIGINAL",
+            "changedContentPaths": [
+              "index.html",
+              "src/release-info-v143.js",
+              "sw.js",
+              "xeno-trials.html"
+            ],
+            "buildInfoChangedFields": [
+              "buildId",
+              "builtAt",
+              "cacheName",
+              "files",
+              "inputFingerprint",
+              "manifestSha256",
+              "sourceCommit"
+            ],
+            "runtimePayloadDelta": 0,
+            "closedMetadataNormalizationPassed": true
+          },
+          {
+            "from": "R9_CLONE",
+            "to": "R9_ORIGINAL",
+            "changedContentPaths": [
+              "src/release-info-v143.js",
+              "sw.js"
+            ],
+            "buildInfoChangedFields": [
+              "builtAt",
+              "cacheName",
+              "files",
+              "inputFingerprint",
+              "manifestSha256"
+            ],
+            "runtimePayloadDelta": 0,
+            "closedMetadataNormalizationPassed": true
+          }
+        ]
+      },
+      "limits": [
+        "No production source edit after the3authorized machinery writes and no commit/push by validation agent.",
+        "No full-global or browser rerun by this agent. Completed E50 local/remote globals remain attached to E50/merge951; no full-global claim for R9.",
+        "Filtered source tree uses a Git-wildmatch model and6empty submodule directories; localNode24 build is not a Vercel deployment underNode26.",
+        "Actual E50 Vercel failure stays ERROR/ENOENT; no redeploy or external mutation requested/performed.",
+        "Functional contracts and byte equivalence do not establish franchise1:1 or human artistic approval."
+      ],
+      "actualVercelDeployment": "NOT_RUN_OR_REQUESTED",
+      "actualE50VercelStatus": "ERROR_ENOENT_PRESERVED",
+      "notNode26DeploymentQualification": true
+    },
+    "evidenceTransferForbidden": "R9 check/build/checkbuilt and its filtered clone have their own executed receipts. E50 full-global/canonical-native scores and WORK successor diagnostics remain tied to their exact earlier source/artifact scopes. No full-global or canonical browser rerun is claimed for R9 or the future report commit.",
+    "privateCorrectionCount": 10,
+    "privateCorrections": [
+      {
+        "path": "scripts/qa-trials-continuity-v163.py",
+        "before": "797959378bc8be81ba1fa07bb0baecb60b9d6ed7290f74863f3da4d12fa8821c",
+        "after": "b4837f3baffbd7604f5ae7a79f384653e79c56db7f42c5b838293adcaf3a7054",
+        "applicationReceipt": {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_CONTINUITY_V5.json",
+          "sha256": "7a4b1212f1648e06108556cf2ce31e7a03723e1b8b4c7817b86a7d1f1840b1ae",
+          "bytes": 649
+        },
+        "patchSha256": "cb9584f8231541d00c418efdf95a270a41b8079419edc397df1e30a09eecc4d7"
+      },
+      {
+        "path": "scripts/qa-fiorina-native-sprites-v115.mjs",
+        "before": "0a74495408ea8518ff9eb3bf6fd2a95baf95b9cbc1185e3a52ac8e57747979bc",
+        "after": "f30db6d0c4b5ba5769f99b5f643fa3f436e9e1342b8c4fea6e0083fd832435ac",
+        "applicationReceipt": {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+          "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+          "bytes": 2156
+        },
+        "patchSha256": "29afbf4f6bef2a152bf0a683be868cc3056566e664627d1ee48d0f077c7301ef"
+      },
+      {
+        "path": "scripts/verify-river-of-pain-sprites-browser.py",
+        "before": "3936f6788d6814e3cf52939bad61b8854d07b289c9e3c14b870174865a1e130f",
+        "after": "3afb2f6333bc0ca98ab63ec5a3ff8005f966d050a73e92c38473457b086dda81",
+        "applicationReceipt": {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+          "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+          "bytes": 2156
+        },
+        "patchSha256": "85ec589d1acde8ca59b1204ede1ee58a1fba933a3b55f2b249e84575ad8b7587"
+      },
+      {
+        "path": "scripts/qa-campaign-lethe-v163.py",
+        "before": "61aeb3cb510d6a5ddd2ca8235e998b4b4a8d7dbac75ff16c05443f4b4f5def5c",
+        "after": "14002ca6bf515310fa3ada07e9b27f4fd6cbd136b4f8c07dbaef7dc5fac239e8",
+        "applicationReceipt": {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+          "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+          "bytes": 2156
+        },
+        "patchSha256": "f37100d3f54abd379d6d099ccc41ac4667a2d1268c75251c39304318010a143d"
+      },
+      {
+        "path": ".vercelignore",
+        "before": "c2552e9024e06ecc5f0628cdb48ae265047ab657e3d7c68c7c9b6561738b4e6a",
+        "after": "aff4d0aa2b951aadaf3fff5adaa89ea1c7b026e350cceba5d7cee6b04f7c8978",
+        "applicationReceipt": {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_FIRST_FOUR.json",
+          "sha256": "85ac1eb9707b4e07981ebea83f10ee3bac159605761eb58a0cbcf688d3f022d8",
+          "bytes": 2156
+        },
+        "patchSha256": "fc864d96380d9acc4a42cdf586cdf6d02c7b755315427b0be80d3dfdefd0f236"
+      },
+      {
+        "path": "scripts/qa-xeno-trials-presentations-v156.py",
+        "before": "5ea160d11a8151e9f4b85a1cfd0ca7301c2bbf959219f90e09cdf5c7819b02d4",
+        "after": "8455a49fc0c12f4ce386bd6ad04369a11437b4dd17f28a207d729a8665e9358c",
+        "applicationReceipt": {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_PRESENTATIONS_R2.json",
+          "sha256": "de33a69ccb68b2932f0cbd48f54f00bc223a09929aed8dee9cd9f5ef8fb7206b",
+          "bytes": 917
+        },
+        "patchSha256": "2266dc6ff67d2d3f4a09e818916a115ed487c7f120fe1a63699eb20c8eac0009"
+      },
+      {
+        "path": "scripts/qa-xeno-trials-capture-reception-v158.py",
+        "before": "396643f515680e1c054454d6e03b0ec296c0dc7f6869968a95e9eb41fa383899",
+        "after": "f47b417a854daebe80b76654dd4e4aee803e106ea5923f32257f3b938e24d4e1",
+        "applicationReceipt": {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_RECEPTION.json",
+          "sha256": "268807ea4390eb05caf4458db16f16055d6e2780ed0f3ac099cfeeb5e21e246c",
+          "bytes": 604
+        },
+        "patchSha256": "748c6713fc9158d81f521d99aaf4ea8cc62ecccfdc9e32f09e1377e3b1851a11"
+      },
+      {
+        "path": "scripts/qa-native-rig-catalog-v165.py",
+        "before": "455a3e5165a1371deb28c8f609af38652d0570219c8bc7a65fc322eea1df4891",
+        "after": "268d20063ddd8d9bdfef91a6b9433b24b29878fb65998e76797d97ee5ebbadf6",
+        "applicationReceipt": {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_RIGS_R4.json",
+          "sha256": "72644ae02208b9607f16d462fda9c70c4e84c50c66a3057ad5232547051a6f5e",
+          "bytes": 1034
+        },
+        "patchSha256": "527905949d4cb168ee19c3bdee6307ffc55bc1acfa840e62b88aad50f1928fad"
+      },
+      {
+        "path": "scripts/qa-native-rig-catalog-v163.py",
+        "before": "6e951180b330e55620d2ca258c4e46344fc38557c396ea80286d9fa147bd6ed4",
+        "after": "db836dbc8810eaa7db30b6f17c90f4878c4aa9ecfd9f3e708c94bcd6fc3d3890",
+        "applicationReceipt": {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_RIGS_R4.json",
+          "sha256": "72644ae02208b9607f16d462fda9c70c4e84c50c66a3057ad5232547051a6f5e",
+          "bytes": 1034
+        },
+        "patchSha256": "4bc450c82aece75afbb3f68a67d74c231776b50f250e03af0aa8e76d3e204bcf"
+      },
+      {
+        "path": "scripts/qa-service-worker-v143.py",
+        "before": "39ff46ced10f49565d383a1533cb84bc8d21b7ce6ec9f0c9a6d46920f07e4766",
+        "after": "cc76f788b352a6cd6862d4d66dab3ce1eeb801c8a1d89fb6a2874c34d7bf9b4b",
+        "applicationReceipt": {
+          "path": "/workspace/work/pass8-private-followup/APPLIED_WORKER.json",
+          "sha256": "47cf62d4c22a49a54adb31d61c031af20cea5ad171f7633b3fc3950a961903bf",
+          "bytes": 600
+        },
+        "patchSha256": "f35877a3e6543e9acf8025312d416e185857f0a5f046f17c3d7ca6501f6c4100"
+      }
+    ],
+    "tenCorrectionPathsIntersectingE50Payload": [],
+    "tenPathIntersectionScope": "Ten corrections and two regenerated machinery files form the committed12path R9 private delta. R9_COMMIT records the complete empty public payload intersection; exhaustive artifact comparison proves only known generated stamp differences.",
+    "candidateUncommitted": false,
+    "commitRecord": {
+      "path": "/workspace/work/pass8-private-followup/R9_COMMIT.json",
+      "sha256": "6ea356e77aadbe6e3505fb65db77a232f14859a74d69e3b1d7264fa2cb92e661",
+      "bytes": 980
+    },
+    "identity": {
+      "sourceRoot": "/workspace/tantalus-bibles-pass8-20261210",
+      "artifactRoot": "/workspace/tantalus-bibles-pass8-20261210/dist",
+      "baseUrl": "http://127.0.0.1:4192/",
+      "sourceCommit": "d878455350f0cce6071221134787259527a373a7",
+      "buildId": "143.0.0+d878455350f0",
+      "manifestFile": "/workspace/work/pass8-private-followup/build-d878/content-manifest-d878.json",
+      "manifestSha256": "3ac02f400dc7f8193bec531a71c73ab5e7b70856991de49c4c3c50fe7b8e420b",
+      "buildInfoSha256": "8ee9b6dd927934a96fb440e5370cda52a4b5f11301c5dc6f33989128753679a4"
+    },
+    "identityReceipt": {
+      "path": "/workspace/work/pass8-private-followup/build-d878/IDENTITY.json",
+      "sha256": "956dc9c9b80efbec4e5f9794c71b22d108ae3281afbecddf7796c0cea7d93db9",
+      "bytes": 545
+    },
+    "validationFinalHandoff": {
+      "path": "/workspace/work/pass8-validation/r9-final-handoff/HANDOFF.json",
+      "sha256": "0687fb4b1eefbcefa293737b1c3af12ad89d8522c648ccf56e86d12780ad636f",
+      "bytes": 6253
+    },
+    "sourceEpochFrozenDuringRecordedCommands": true
+  },
+  "documentationFinalization": {
+    "status": "SOURCE_ONLY_REPORT_COMMIT_PENDING",
+    "contentContainsItsOwnFutureCommitSha": false,
+    "recordingPolicy": "After creation ROOT records the documentary commit SHA in WORK and the PR. This report neither predicts nor embeds its own resulting commit SHA.",
+    "finalHeadCi": {
+      "status": "PENDING",
+      "head": null,
+      "separateFromHistoricalE50AndR9BuildProofs": true,
+      "oldE50GreenTransferred": false
+    },
+    "runtimeOrPngChangeExpected": false,
+    "sourceOnlyDeltaMustBeVerifiedAfterCopy": true
+  },
+  "artifactRetention": {
+    "ca7Relocation": {
+      "path": "/workspace/work/pass8-private-followup/CA7_ARTIFACT_RELOCATION.json",
+      "sha256": "40f9b3735cb7fb89cafeedc61dad40f2fbe7473086811f387e59bc186b1b0c08",
+      "bytes": 922
+    },
+    "ca7PreservedRoot": "/workspace/work/pass8-final-build/artifact-preserved-ca7",
+    "e50ArtifactRoot": "/workspace/tantalus-bibles-pass8-recovery-20261210/dist",
+    "r9ArtifactIdentity": {
+      "path": "/workspace/work/pass8-private-followup/build-d878/IDENTITY.json",
+      "sha256": "956dc9c9b80efbec4e5f9794c71b22d108ae3281afbecddf7796c0cea7d93db9",
+      "bytes": 545
+    },
+    "historicalIdentityPathsDescribeTheirExecutedEpochs": true
   }
 }
