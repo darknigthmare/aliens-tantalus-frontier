@@ -9,7 +9,7 @@ p=argparse.ArgumentParser();p.add_argument('--base',default=os.environ.get('ATF_
 out=args.output.resolve();repo=Path(__file__).resolve().parents[1]
 if out==repo or repo in out.parents:raise SystemExit('Evidence must remain outside the repository')
 out.mkdir(parents=True,exist_ok=True)
-report={'schema':163,'status':'running','releaseEvidenceEligible':not bool(args.ids),'selectedIds':args.ids,'scope':'15 explicitly labelled source-pixel render fixtures and native controller introductions/results on the public one-HP rule; not a menu/unlock, gameplay-capture or complete locomotion certification.','limitations':['Native source pixels with small authored upper-body poses.','Hidden limbs, costume art and full walks are not reconstructed.','Fixture poses are separate from actual native RAF introductions and CPU outcomes.','One native terminal per identity is observed; deterministic Node fixtures separately cover both wins/losses and draws.','Canonical source-game1:1 remains unapproved.'],'profiles':[],'checks':[],'captures':[],'poseSamples':[],'nativeTerminals':[],'pageErrors':[],'requestFailures':[],'httpErrors':[]}
+report={'schema':163,'status':'running','releaseEvidenceEligible':not bool(args.ids),'selectedIds':args.ids,'scope':'15 explicitly labelled source-pixel render fixtures and native controller introductions/results on the public one-HP rule; not a menu/unlock, gameplay-capture or complete locomotion certification.','limitations':['Native source rig pixels with small authored upper-body fixture poses; current native arrival atlases, V211 rig owners and painted intro plates are admitted separately by exact served factories, sources and V97 clock.','Hidden limbs, costume art and full walks are not reconstructed.','Fixture poses are separate from actual native RAF introductions and CPU outcomes.','One native terminal per identity is observed; deterministic Node fixtures separately cover both wins/losses and draws.','Canonical source-game1:1 remains unapproved.'],'profiles':[],'checks':[],'captures':[],'poseSamples':[],'nativeTerminals':[],'pageErrors':[],'requestFailures':[],'httpErrors':[]}
 def read_terminal_admission(path):
  # Parse only the shared literal: importing the driver would start its browser.
  tree=ast.parse(Path(path).read_text())
@@ -19,6 +19,14 @@ def read_terminal_admission(path):
  if not isinstance(value,str):raise ValueError('Terminal admission must be a JavaScript string literal')
  return value
 TERMINAL_ADMISSION_JS=read_terminal_admission(Path(__file__).with_name('qa-native-rig-catalog-v165.py'))
+def read_intro_admission(path):
+ tree=ast.parse(Path(path).read_text())
+ values=[n.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='INTRO_ADMISSION_JS' for t in n.targets)]
+ if len(values)!=1:raise ValueError('Expected exactly one shared native intro admission literal')
+ value=ast.literal_eval(values[0])
+ if not isinstance(value,str):raise ValueError('Intro admission must be a JavaScript string literal')
+ return value
+INTRO_ADMISSION_JS=read_intro_admission(Path(__file__).with_name('qa-native-rig-catalog-v165.py'))
 def check(label,ok,evidence=None):
  if not ok:raise AssertionError(label)
  report['checks'].append({'status':'passed','label':label,'evidence':evidence})
@@ -78,17 +86,22 @@ with sync_playwright() as pw:
       capture(rig['fighterId']+'-source.png',{'png':frame['baseline']},'Explicit undeformed source-art fixture, same source hash, camera and scale as the after fixture.')
       capture(rig['fighterId']+'-struggle-fixture.png',frame,'Explicit authored source-pixel render fixture, not a gameplay capture event.')
    reduced=page.evaluate('x=>reviewPose(x)',{'id':rig['id'],'clip':'struggle','facing':1,'reduced':True});check(profile+': reduced motion restores exact native pixels',reduced['changed']==0 and reduced['receipt']is None)
+   intro_binding=page.evaluate(INTRO_ADMISSION_JS,{'rig':rig,'prepare':True})
+   check(profile+': exact current intro source binding is verified before native start',intro_binding['ok'],intro_binding)
    ready=page.evaluate('''async id=>{
     window.rigRuntime?.stop();const {createXenoTrialsRuntimeV96}=await import('/src/xeno-trials-runtime-v96.js');
     const {normalizeXenoTrialsRulesV119}=await import('/src/xeno-trials-modes-v119.js');window.rigResults=[];
     window.rigRuntime=createXenoTrialsRuntimeV96({canvas:document.querySelector('#arena'),config:{playerId:id,opponentId:'prowler',difficulty:'hard',roundSeconds:15,roundsToWin:1,rulesV119:normalizeXenoTrialsRulesV119({initialHp:1}),seed:163},onResult:result=>rigResults.push(structuredClone(result))});
     document.querySelector('#pause').onclick=()=>rigRuntime.pause();document.querySelector('#resume').onclick=()=>rigRuntime.resume();document.querySelector('#next').onclick=()=>rigRuntime.nextRound();document.querySelector('#stop').onclick=()=>rigRuntime.stop();return await rigRuntime.start();
    }''',rig['fighterId']);check(profile+': actual native controller starts',ready)
-   check(profile+': current intro owner retains the measured native source',bool(rig.get('runtimeRigId')) and rig.get('runtimeSourceSha256')==rig['sourceSha256'])
-   page.wait_for_function("r=>rigRuntime.getState().rigViewsV154.some(v=>v.side==='player'&&v.rigId===r.runtimeRigId&&v.sourceSha256===r.sourceSha256&&v.clip==='intro'&&v.drawn)",arg=rig,polling='raf')
+   check(profile+': current source rig fixture binding remains exact',bool(rig.get('runtimeRigId')) and rig.get('runtimeSourceSha256')==rig['sourceSha256'])
+   page.wait_for_function('async r=>{const admit=('+INTRO_ADMISSION_JS+');return (await admit({state:rigRuntime.getState(),rig:r})).ok}',arg=rig,polling='raf')
    frame=page.evaluate("()=>({state:rigRuntime.getState(),png:document.querySelector('#arena').toDataURL('image/png')})")
    check(profile+': actual intro blocks engine ticks without injected actor/HP/clock',frame['state']['tick']==0 and frame['state']['presentation']['blocksSimulation'])
-   capture(rig['fighterId']+'-native-intro.png',frame,'Actual native controller and browser RAF; source image, ordinary rules and unmodified engine. Separate from render fixtures.')
+   intro_admission=page.evaluate(INTRO_ADMISSION_JS,{'state':frame['state'],'rig':rig})
+   check(profile+': actual intro uses its exact currently admitted render owner',intro_admission['ok'],intro_admission)
+   report.setdefault('nativeIntroAdmissions',[]).append({'profile':profile,**intro_admission})
+   capture(rig['fighterId']+'-native-intro.png',frame,'Actual native controller and browser RAF; exact registered current intro source, ordinary rules and unmodified engine. Separate from historical source-rig render fixtures.')
    page.locator('#pause').click();frozen=page.evaluate('()=>rigRuntime.getState()');page.wait_for_timeout(80);check(profile+': native pause freezes snapshot',page.evaluate('()=>rigRuntime.getState()')==frozen)
    check(profile+': one-HP rule belongs to the normalized constructor configuration',frozen['config']['rulesV119']['initialHp']==1 and all(f['hp']==1 for f in frozen['fighters']))
    page.locator('#resume').click();page.locator('#arena').focus()

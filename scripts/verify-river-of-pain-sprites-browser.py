@@ -288,7 +288,7 @@ def main():
                     check("Built host index exists", (root / "index.html").is_file())
                     page.goto(base + "/", wait_until="domcontentloaded")
                     page.locator("#title-start").click(timeout=60000)
-                    page.wait_for_function("() => ['title-dlc','title-river-of-pain'].some(id => { const el=document.getElementById(id); return el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'; })", timeout=60000)
+                    page.wait_for_function("() => !document.querySelector('#intro-v188') && ['title-dlc','title-river-of-pain'].some(id => { const el=document.getElementById(id); return el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'; })", timeout=60000)
                     extensions = page.locator("#title-dlc")
                     if extensions.is_visible():
                         # Let the title's queued initial focus finish before

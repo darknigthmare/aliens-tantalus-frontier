@@ -9,6 +9,7 @@ import argparse
 import base64
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -491,6 +492,146 @@ def run_brood(page, args, out, report, check, capture):
     check('leaving the partial Broodstorm chapter records a native retreat without a victory', brood(page)['save']['strategy']['lastOperation']['id'] == operation['id'] and brood(page)['save']['strategy']['lastOperation']['success'] is False)
 
 
+EXIT_ADMISSION_JS = r"""async ({state=null,fighterIds,prepare=false})=>{
+ const [D,R,Q,P,V,A,B,C,S]=await Promise.all([import('/src/xeno-trials-data-v96.js'),import('/src/xeno-trials-rig-v154.js'),
+  import('/src/xeno-trials-sequences-v155.js'),import('/src/xeno-trials-pilot-sequences-v197.js'),import('/src/xeno-trials-presentation-v230.js'),
+  import('/src/xeno-trials-sprite-atlas-v188.js'),import('/src/xeno-trials-sprite-atlas-v189.js'),import('/src/xeno-trials-sprite-atlas-v191.js'),import('/src/xeno-trials-scale-v110.js')]);
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),fail=reason=>({ok:false,reason});
+ if(!Array.isArray(fighterIds)||fighterIds.length!==2||new Set(fighterIds).size!==2||fighterIds[1]!=='prowler')return fail('Exact selected two identities required');
+ const key=fighterIds.join('::');
+ if(prepare){
+  const images=new Map(),bindings=new Map();
+  for(const id of fighterIds){
+   const definition=D.getXenoTrialsFighterV96(id),art=definition&&D.getXenoTrialsArtV96(id,null),rig=art&&R.getXenoTrialsRigV154(definition,art);
+   if(!definition||!art||!rig||rig.path!==art.path||!/^[a-f0-9]{64}$/.test(rig.sourceSha256))return fail('Historical fixture source identity not admitted');
+   const actor={id,variant:null,hp:1,x:0,y:0,vy:0,facing:1};
+   const textures=[{path:art.path,sha256:rig.sourceSha256,width:art.sourceWidth,height:art.sourceHeight},
+    ...[A.getXenoTrialsSpriteAtlasV188(actor,art),B.getXenoTrialsSpriteAtlasV189(actor,art),C.getXenoTrialsRuntimeSpriteAtlas(actor,art)].filter(Boolean).map(x=>x.texture)];
+   for(const texture of textures){
+    if(!texture||!/^[a-f0-9]{64}$/.test(texture.sha256))return fail('Served factory texture lacks exact source hash');
+    if(bindings.has(texture.path)){if(!same(bindings.get(texture.path),texture))return fail('Conflicting native texture binding');continue;}
+    const response=await fetch(texture.path,{cache:'no-store'});if(!response.ok||new URL(response.url).origin!==location.origin)return fail('Native texture is not served by the same build');
+    const raw=await response.arrayBuffer(),digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(n=>n.toString(16).padStart(2,'0')).join('');
+    if(digest!==texture.sha256)return fail('Native texture SHA mismatch');
+    const image=new Image(),url=URL.createObjectURL(new Blob([raw],{type:'image/png'}));
+    try{image.src=url;await image.decode();if(image.naturalWidth!==texture.width||image.naturalHeight!==texture.height)return fail('Native texture dimensions mismatch');}
+    finally{URL.revokeObjectURL(url);}
+    images.set(texture.path,image);bindings.set(texture.path,texture);
+   }
+  }
+  window.__ATF_QA_NATIVE_EXIT_CACHE__??=new Map();window.__ATF_QA_NATIVE_EXIT_CACHE__.set(key,{images,bindings});
+  return{ok:true,bindings:[...bindings.values()]};
+ }
+ const cache=window.__ATF_QA_NATIVE_EXIT_CACHE__?.get(key),match=state,images=cache?.images,result=match?.result;
+ if(!cache||match.phase!=='match-over'||result?.completed!==true||!['player','opponent'].includes(result.winner)
+  ||result.matchId!==match.config?.matchId||result.durationTicks!==match.tick||result.seed!==match.config.seed||result.stageId!==match.config.stageId
+  ||!same(result.wins,match.wins)||match.fighters.length!==2||!match.paused)return fail('Native completed result, pause or constructor identity mismatch');
+ for(const [index,actor]of match.fighters.entries())if(actor.side!==['player','opponent'][index]||actor.id!==fighterIds[index]||actor.variant!==null
+  ||result[actor.side+'Id']!==actor.id||result[actor.side+'Variant']!==actor.variant||![actor.x,actor.y,actor.vy,actor.hp].every(Number.isFinite))return fail('Native result participant identity mismatch');
+ const complete=clock=>clock&&{...clock,phase:'complete',elapsedMs:clock.durationMs,paused:true};
+ let outro=P.createXenoTrialsPilotOutroV197(match,Q.createXenoTrialsOutroV155(match,false,images),false);
+ outro=V.createXenoTrialsVictoryClockV230(match,outro,images,false);outro=complete(outro);
+ const terminal=complete(P.createXenoTrialsPilotReturnV212(match,Q.createXenoTrialsTerminalV156(match,'outro',false,outro,images),outro,images));
+ const landing=complete(Q.createXenoTrialsLandingV157(match,false,images,true));
+ if(!same(match.outroV155,outro)||!same(match.terminalV156,terminal)||!same(match.landingV157,landing))return fail('Exact canonical completed verdict/return/landing clocks mismatch');
+ const c=match.cameraV119;if(!c||![c.zoom,c.center,c.pixelsPerMeter].every(Number.isFinite)||c.zoom<=0||c.pixelsPerMeter!==90*c.zoom)return fail('Frozen native camera mismatch');
+ // Creation precedes the later native pause. Validate the actual paused clocks
+ // above, then reconstruct the constructor's unpaused completed inputs locally.
+ const expected=Q.createXenoTrialsExitV157(match,terminal&&{...terminal,paused:false},{translateX:500-c.center*c.zoom,zoom:c.zoom},false,landing&&{...landing,paused:false},images),actual=match.exitV157;
+ if(!expected||!actual||actual.phase!=='playing'||!actual.paused||actual.skipped||actual.reducedMotion||!Number.isFinite(actual.elapsedMs)||actual.elapsedMs<0||actual.elapsedMs>=actual.durationMs)return fail('No current finite native spatial exit');
+ const signed={...expected,elapsedMs:actual.elapsedMs,paused:true};if(!same(actual,signed))return fail('Exact served exit constructor or native clock mismatch');
+ const selected=expected.participants.map(p=>p.fighterId),winner=match.fighters.find(f=>f.side===result.winner),loser=match.fighters.find(f=>f.side!==result.winner);
+ let branch;
+ // Preserve the historical two-identity branch. The only additional branch is
+ // the factory's signed airborne living winner after its exact V224 landing.
+ if(selected.length===2&&new Set(selected).size===2&&fighterIds.every(id=>selected.includes(id)))branch='historical-two-identity-exit';
+ else if(selected.length===1&&selected[0]===winner.id&&winner.hp>0&&winner.y>0&&loser.hp===0
+  &&landing?.participants.some(p=>p.side===winner.side&&p.fighterId===winner.id&&p.airAtlasPathV224)
+  &&expected.participants[0].kind==='winner'&&same(expected.participants[0].fromLandingV224,{y:winner.y,vy:winner.vy}))branch='exact-airborne-winner-v224';
+ else return fail('Native participant cardinality has no exact admitted historical or V224 branch');
+ const views=match.fighters.map(f=>Q.getXenoTrialsExitViewV157(match,f,actual,false)).filter(Boolean);
+ if(!same(match.exitViewsV157,views)||views.length!==selected.length)return fail('Exact current exit views differ from served view factory');
+ for(const view of views){
+  const receipts=match.rigViewsV154.filter(r=>r.side===view.side&&r.drawn&&r.exitV157?.stepped);
+  if(receipts.length!==1)return fail('One actual native stepped render receipt required per admitted participant');
+  const receipt=receipts[0];if(!Object.keys(view).every(k=>same(receipt.exitV157[k],view[k])))return fail('Rendered exit receipt differs from exact current native view');
+  if(view.atlasPathV220){const binding=cache.bindings.get(view.atlasPathV220),atlas=receipt.spriteAtlasV189;
+   if(!binding||atlas?.fighterId!==view.fighterId||atlas.path!==binding.path||atlas.sha256!==binding.sha256||atlas.kind!=='motion'||!atlas.grounded)return fail('Exact stepped atlas source identity mismatch');
+   const fighter=match.fighters.find(f=>f.side===view.side&&f.id===view.fighterId),art=D.getXenoTrialsArtV96(fighter.id,fighter.variant);
+   const visual={...fighter,y:0,attack:null,hitFlash:0,guard:false,stun:0};
+   const metrics=S.getXenoTrialsRenderMetricsV110(fighter.id,fighter.variant,S.getXenoTrialsDisplayScaleV110(match.fighters));
+   const source=B.getXenoTrialsSpriteAtlasV189(visual,art),options={metrics,x:view.x,y:view.ground,facing:view.direction,moving:true,distance:view.distance};
+   const selected=source&&B.sampleXenoTrialsSpriteAtlasV189(source,visual,options);
+   const layout=selected?.frame&&B.getXenoTrialsSpriteLayoutV189(source,selected.frame,metrics,{x:view.x,y:view.ground,facing:view.direction});
+   if(!selected||!layout||view.turn!==1)return fail('Exact native stepped atlas sample/layout is absent');
+   const expectedReceipt={side:view.side,drawn:true,animation:'drawn-sprite-atlas-v189',bounds:layout.bounds,supports:layout.supports,
+    spriteAtlasV189:{fighterId:fighter.id,profileId:source.profileId,kind:source.kind,frameId:selected.frame.id,phase:selected.phase,
+     path:source.texture.path,sha256:source.texture.sha256,scale:layout.scale,grounded:visual.y===0,canonExact:false,fullLocomotion:false,
+     fullProne:selected.frame.id==='ko-ground',movementCoverage:source.movementCoverage,primaryAction:source.primaryAction,reducedMotion:selected.reducedMotion},
+    exitV157:{...view,stepped:true,pose:null}};
+   if(!same(receipt,JSON.parse(JSON.stringify(expectedReceipt))))return fail('Exact native atlas frame/phase/scale/bounds/support receipt mismatch');}
+  else if(receipt.rigId!==view.rigId)return fail('Exact historical stepped rig identity mismatch');
+ }
+ return{ok:true,branch,expectedParticipantIds:selected,participants:expected.participants,sourceBindings:[...cache.bindings.values()],nativeClock:{matchId:actual.matchId,terminalTick:actual.terminalTick,phase:actual.phase,elapsedMs:actual.elapsedMs,durationMs:actual.durationMs},canonicalClocks:{outro,terminal,landing}};
+}"""
+
+
+def admit_native_picture_projection_pass8(box, style, owner):
+    """Admit only the current native picture owner, not arbitrary object-fit fill.
+
+    Chromium rectangles use 1/64 CSS-pixel layout units. The native parent
+    declares width and aspect25/14 with auto height, which truncates
+    widthUnits*14/25 to integer layout units. The filled rectangle supplies projection.
+    """
+    quantum = 1 / 64
+    def fail(reason):
+        return {'ok': False, 'reason': reason, 'layoutQuantumCssPx': quantum}
+    if not (owner.get('nativeSelectorMatches') is True and owner.get('nativeRootCombat') is True
+            and owner.get('fullscreenClass') is True and owner.get('directParentIsPicture') is True):
+        return fail('The exact native combat picture does not directly own this canvas')
+    canvas, picture = owner.get('canvas'), owner.get('picture')
+    if not isinstance(canvas, dict) or not isinstance(picture, dict) or picture.get('className') != 'xt-arena-screen':
+        return fail('Exact native picture owner absent')
+    css, picture_css = canvas.get('css', {}), picture.get('css', {})
+    if not (style.get('objectFit') == css.get('objectFit') == 'fill'
+            and style.get('objectPosition') == css.get('objectPosition') == '50% 50%'
+            and style.get('width') == canvas.get('width') == 1000
+            and style.get('height') == canvas.get('height') == 560
+            and picture_css.get('aspectRatio') == '25 / 14'
+            and picture_css.get('containerType') == 'inline-size'
+            and picture_css.get('overflow') == 'hidden'):
+        return fail('Native fill/1000x560/25:14 owner contract differs')
+    for current in [css, picture_css]:
+        if current.get('transform') != 'none' or any(current.get(k) != '0px'
+                for k in ['borderLeft', 'borderRight', 'borderTop', 'borderBottom',
+                          'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom']):
+            return fail('Native picture has an unadmitted transform, border or padding')
+    rectangles = [box, canvas.get('box'), picture.get('box')]
+    if any(not isinstance(r, dict) or any(type(r.get(k)) not in (int, float) or not math.isfinite(r[k])
+            for k in ['x', 'y', 'width', 'height']) for r in rectangles):
+        return fail('Native picture rectangle is not finite')
+    if box['width'] <= 0 or box['height'] <= 0:
+        return fail('Native picture rectangle is empty')
+    if any(any(r[k] != box[k] for k in ['x', 'y', 'width', 'height']) for r in rectangles[1:]):
+        return fail('Canvas and its exact picture owner have different rectangles')
+    if any(value * 64 != round(value * 64) for r in rectangles for value in r.values()):
+        return fail('Measured picture differs from Chromium layout-unit geometry')
+    width_error = abs(box['width'] - box['height'] * 25 / 14)
+    height_error = abs(box['height'] - box['width'] * 14 / 25)
+    width_units = int(box['width'] * 64)
+    height_units = int(box['height'] * 64)
+    expected_height_units = width_units * 14 // 25
+    if height_units != expected_height_units:
+        return fail('Native auto height differs from its exact width/aspect layout-unit calculation')
+    return {'ok': True, 'owner': '#xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > canvas',
+        'objectFit': 'fill', 'authoredParentRatio': '25 / 14', 'layoutQuantumCssPx': quantum,
+        'widthRatioErrorCssPx': width_error, 'heightRatioErrorCssPx': height_error,
+        'exactNativeAspectLayoutUnits': True, 'nativeWidthUnits': width_units,
+        'nativeHeightUnits': height_units, 'expectedHeightUnits': expected_height_units,
+        'heightRounding': 'floor(widthUnits * 14 / 25)', 'content': dict(box),
+        'scaleX': box['width'] / 1000, 'scaleY': box['height'] / 560}
+
+
 def run_exit(page, args, out, report, check, capture, player_id, index):
     slug = player_id.replace('import-game-dd-', '').replace('dd-darwin-era-', '')
     name = 'QA Trials continuity V163 ' + slug
@@ -519,6 +660,8 @@ def run_exit(page, args, out, report, check, capture, player_id, index):
     page.locator('[data-xt="confirm-fighters"]').click()
     form.locator('[name="stageId"]').select_option('tantalus-cargo')
     form.locator('[name="roundSeconds"]').select_option('30')
+    exit_binding = page.evaluate(EXIT_ADMISSION_JS, {'fighterIds': [player_id, 'prowler'], 'prepare': True})
+    check(slug + ': exact native exit source bindings are verified before the real duel', exit_binding['ok'])
     page.locator('[data-xt="start"]').click()
     page.wait_for_function('()=>{const m=__ATF_XENO_TRIALS_V96__.snapshot().match;return m&&!m.paused&&!m.presentation.blocksSimulation;}', timeout=45000)
     start = page.evaluate(READ_TRIALS)
@@ -560,7 +703,11 @@ def run_exit(page, args, out, report, check, capture, player_id, index):
     frozen = page.evaluate(READ_TRIALS)
     camera = frozen['match']['cameraV119']
     views = frozen['match']['exitViewsV157']
-    check(slug + ': both admitted identities enter a measured native spatial exit without moving the completed engine', len(views) == 2 and {v['fighterId'] for v in views} == {player_id, 'prowler'} and physical_match(frozen['match']) == physical and frozen['progress'] == settled)
+    exit_admission = page.evaluate(EXIT_ADMISSION_JS, {'state': frozen['match'], 'fighterIds': [player_id, 'prowler']})
+    historical_pair = len(views) == 2 and {v['fighterId'] for v in views} == {player_id, 'prowler'}
+    check(slug + ': every exact admitted identity enters the measured native spatial exit without moving the completed engine',
+        exit_admission['ok'] and (historical_pair or exit_admission['branch'] == 'exact-airborne-winner-v224')
+        and physical_match(frozen['match']) == physical and frozen['progress'] == settled)
     check(slug + ': native render coordinates equal their measured direction and distance', all(abs(v['x'] - v['startX'] - v['direction'] * v['distance']) < 1e-6 and v['ground'] == 450 for v in views))
     capture(page, '06-' + slug + '-spatial-exit-paused.png', '[data-xt="canvas"]')
     page.wait_for_timeout(200)
@@ -572,13 +719,26 @@ def run_exit(page, args, out, report, check, capture, player_id, index):
     check(slug + ': CSS viewport changes preserve the exact paused world camera, exit travel and economic state', resized == frozen)
     box = page.locator('[data-xt="canvas"]').bounding_box()
     style = page.locator('[data-xt="canvas"]').evaluate('canvas=>({objectFit:getComputedStyle(canvas).objectFit,objectPosition:getComputedStyle(canvas).objectPosition,width:canvas.width,height:canvas.height})')
-    # Fullscreen canvas uses object-fit:contain. Its CSS element may be much
-    # taller than the actual1000x560 image; project through that letterboxed
-    # content rectangle, not an assumed stretched element rectangle.
-    scale = min(box['width'] / style['width'], box['height'] / style['height'])
-    content = {'x': box['x'] + (box['width'] - style['width'] * scale) / 2,
-        'y': box['y'] + (box['height'] - style['height'] * scale) / 2,
-        'width': style['width'] * scale, 'height': style['height'] * scale}
+    owner_geometry = page.locator('[data-xt="canvas"]').evaluate('''canvas=>{
+      const box=r=>({x:r.x,y:r.y,width:r.width,height:r.height});
+      const css=e=>{const s=getComputedStyle(e);return{objectFit:s.objectFit,objectPosition:s.objectPosition,aspectRatio:s.aspectRatio,
+        width:s.width,height:s.height,containerType:s.containerType,overflow:s.overflow,transform:s.transform,
+        borderLeft:s.borderLeftWidth,borderRight:s.borderRightWidth,borderTop:s.borderTopWidth,borderBottom:s.borderBottomWidth,
+        paddingLeft:s.paddingLeft,paddingRight:s.paddingRight,paddingTop:s.paddingTop,paddingBottom:s.paddingBottom,boxSizing:s.boxSizing};};
+      const parent=canvas.parentElement,picture=canvas.closest('.xt-arena-screen'),root=canvas.closest('#xeno-trials-v96');
+      return{nativeSelectorMatches:canvas.matches('#xeno-trials-v96[data-xt-step="combat"] .xt-arena-screen > canvas'),
+        nativeRootCombat:root?.dataset.xtStep==='combat',fullscreenClass:document.documentElement.classList.contains('xt-fullscreen-v119'),
+        canvas:{box:box(canvas.getBoundingClientRect()),css:css(canvas),width:canvas.width,height:canvas.height},
+        directParentIsPicture:parent===picture,picture:picture?{className:picture.className,box:box(picture.getBoundingClientRect()),css:css(picture)}:null};
+    }''')
+    projection_admission = admit_native_picture_projection_pass8(box, style, owner_geometry)
+    geometry_record = {'slug': slug, 'canvasBox': box, 'canvasStyle': style, 'ownerGeometry': owner_geometry,
+        'admission': projection_admission}
+    report.setdefault('nativePictureGeometry', []).append(geometry_record)
+    (out / ('NATIVE_PICTURE_' + slug + '.json')).write_text(json.dumps(geometry_record, ensure_ascii=False, indent=2) + '\n')
+    check(slug + ': exact native picture owns the filled canvas at its authored aspect and native layout rounding', projection_admission['ok'])
+    content = projection_admission['content']
+    scale = projection_admission['scaleX']
     projected = []
     for view in views:
         endpoint = (view['endX'] - camera['center']) * camera['zoom'] + 500
@@ -587,14 +747,14 @@ def run_exit(page, args, out, report, check, capture, player_id, index):
         projected.append({'fighterId': view['fighterId'], 'direction': view['direction'], 'canvasEndX': endpoint,
             'cssEndX': css_endpoint, 'offscreenCanvasMargin': view['offscreenMargin'], 'fullNativePlateClearsCanvas': clears})
     check(slug + ': frozen world endpoints project beyond the resized native image with the full plate margin',
-        all(p['fullNativePlateClearsCanvas'] for p in projected) and style['objectFit'] == 'contain'
+        all(p['fullNativePlateClearsCanvas'] for p in projected) and projection_admission['ok']
         and style['objectPosition'] == '50% 50%' and content['width'] > 0 and content['height'] > 0
         and content['width'] <= box['width'] + 1e-6 and content['height'] <= box['height'] + 1e-6
-        and abs(content['width'] / content['height'] - 1000 / 560) < 1e-6)
+        and projection_admission['exactNativeAspectLayoutUnits'])
     capture(page, '07-' + slug + '-spatial-exit-resized-paused.png', '[data-xt="canvas"]')
     details = {'fighterId': player_id, 'matchId': receipt['matchId'], 'viewport': viewport, 'canvasBox': box,
         'canvasStyle': style, 'containedImageRectangle': content,
-        'camera': camera, 'pausedExitViews': views, 'projectedEndpoints': projected, 'receipt': receipt}
+        'camera': camera, 'pausedExitViews': views, 'projectedEndpoints': projected, 'receipt': receipt, 'exactNativeExitAdmission': exit_admission, 'nativePictureProjection': projection_admission, 'ownerGeometry': owner_geometry}
     if index == 1:
         # The modal owns input while paused. Resume through its visible native
         # control before using the real return button during the moving exit.

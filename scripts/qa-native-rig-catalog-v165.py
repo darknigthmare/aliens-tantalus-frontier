@@ -10,7 +10,106 @@ out=args.output.resolve();repo=Path(__file__).resolve().parents[1]
 if out==repo or repo in out.parents:raise SystemExit('Evidence must remain outside the repository')
 out.mkdir(parents=True,exist_ok=True)
 if (out/'report.json').exists():raise SystemExit('Preserve preceding QA report; use a fresh output directory')
-report={'startedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'schema':165,'comparisonStage':args.comparison_stage,'status':'running','releaseEvidenceEligible':not bool(args.ids) and bool(args.expect_build and args.expect_harness),'selectedIds':args.ids,'scope':'All admitted V165 source-pixel presentation fixtures and current native controller introductions; later articulated owners keep the same measured source plate. Ten explicitly selected native CPU outcomes use the public one-HP rule. No menu/unlock, complete walk, floor-capture or artistic1:1 certification.','limitations':['Before reads only local fixture identities and imports no V165 source module or new rig into the historical game. After observes the exact current articulated owner or historical V165 owner on the same measured source plate.','Native phase timing is observed, not forced to a pixel-identical clock. Fixture poses use their explicit fixed progress.','Native source pixels with small authored upper-body poses.','Hidden limbs, costume art and full walks are not reconstructed.','Fixture poses are separate from actual native RAF introductions and CPU outcomes.','Native introductions cover every selected new rig; only the ten listed representative identities run a native terminal duel. Render fixtures are not gameplay outcomes.','Canonical source-game1:1 remains unapproved.'],'profiles':[],'checks':[],'captures':[],'poseSamples':[],'nativeTerminals':[],'nativeIntros':[],'terminalSelection':['runner','rhino','queen','xenoborg','mecha-2','albino-combat-synth','import-engineer-ceremonialsuit','import-engineer-wararmor','afe2-engineer-hybrid','import-game-afe2-harbinger'],'pageErrors':[],'requestFailures':[],'httpErrors':[]}
+report={'startedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'schema':165,'comparisonStage':args.comparison_stage,'status':'running','releaseEvidenceEligible':not bool(args.ids) and bool(args.expect_build and args.expect_harness),'selectedIds':args.ids,'scope':'All admitted V165 source-pixel presentation fixtures and current native controller introductions; render fixtures keep the same measured source plate while native introductions admit their exact current historical rig, V211 owner, native arrival atlas or separately registered painted plate. Ten explicitly selected native CPU outcomes use the public one-HP rule. No menu/unlock, complete walk, floor-capture or artistic1:1 certification.','limitations':['Before reads only local fixture identities and imports no V165 source module or new rig into the historical game. After observes the exact current articulated owner or historical V165 owner on the same measured source plate.','Native phase timing is observed, not forced to a pixel-identical clock. Fixture poses use their explicit fixed progress.','Native source rig pixels with small authored upper-body fixture poses; current native arrival atlases, V211 rig owners and painted intro plates are admitted separately by exact served factories, sources and V97 clock.','Hidden limbs, costume art and full walks are not reconstructed.','Fixture poses are separate from actual native RAF introductions and CPU outcomes.','Native introductions cover every selected new rig; only the ten listed representative identities run a native terminal duel. Render fixtures are not gameplay outcomes.','Canonical source-game1:1 remains unapproved.'],'profiles':[],'checks':[],'captures':[],'poseSamples':[],'nativeTerminals':[],'nativeIntros':[],'terminalSelection':['runner','rhino','queen','xenoborg','mecha-2','albino-combat-synth','import-engineer-ceremonialsuit','import-engineer-wararmor','afe2-engineer-hybrid','import-game-afe2-harbinger'],'pageErrors':[],'requestFailures':[],'httpErrors':[]}
+# Native introduction ownership is reconstructed from exact served registries.
+# Source rig render fixtures remain distinct from current painted intro plates.
+INTRO_ADMISSION_JS = r"""async ({state=null,rig,prepare=false})=>{
+ const [D,R,P,A,S,E,T,U,B,C,N,Q,L,G]=await Promise.all([import('/src/xeno-trials-data-v96.js'),import('/src/xeno-trials-rig-v154.js'),
+  import('/src/xeno-trials-presentation-v230.js'),import('/src/xeno-trials-presentation-art-v230.js'),import('/src/xeno-trials-scale-v110.js'),
+  import('/src/xeno-trials-painted-atlas-v240.js'),import('/src/xeno-trials-presentation-v97.js'),import('/src/xeno-trials-spatial-outro-v220.js'),
+  import('/src/xeno-trials-sprite-atlas-v188.js'),import('/src/xeno-trials-sprite-atlas-v189.js'),import('/src/xeno-trials-presentation-v211.js'),
+  import('/src/xeno-trials-sequences-v155.js'),import('/src/xeno-trials-pilot-sequences-v197.js'),import('/src/xeno-trials-engine-v96.js')]);
+ const fail=reason=>({ok:false,reason}),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const equalFields=(actual,expected)=>actual&&expected&&Object.keys(expected).every(k=>same(actual[k],expected[k]));
+ const definition=D.getXenoTrialsFighterV96(rig?.fighterId);
+ const variant=definition&&G.createXenoTrialsMatchV96({playerId:definition.id,opponentId:'prowler',introSeconds:0}).config.playerVariant;
+ const art=definition&&D.getXenoTrialsArtV96(definition.id,variant);
+ const canonical=art&&(R.getXenoTrialsRuntimeArticulatedRig?.(definition,art)||R.getXenoTrialsRigV154(definition,art));
+ if(!canonical||canonical.id!==rig.runtimeRigId||canonical.sourceSha256!==rig.sourceSha256||canonical.path!==art.path
+  ||rig.runtimeSourceSha256!==rig.sourceSha256)return fail('Exact declared source rig fixture is not admitted');
+ const plate=A.getXenoTrialsPresentationPlateV230('intro',definition.id,variant),key=rig.fighterId+'::'+rig.runtimeRigId;
+ if(prepare){
+  const images=new Map(),bindings=[];
+  async function load(texture){
+   if(!texture||!/^\/[a-z0-9/_.-]+\.png$/.test(texture.path)||!/^[a-f0-9]{64}$/.test(texture.sha256))throw Error('Exact native intro source texture binding absent');
+   const previous=bindings.find(x=>x.path===texture.path),binding={path:texture.path,sha256:texture.sha256,width:texture.width,height:texture.height};
+   if(previous){if(!same(previous,binding))throw Error('Conflicting intro source binding');return;}
+   const response=await fetch(texture.path,{cache:'no-store'});if(!response.ok||new URL(response.url).origin!==location.origin)throw Error('Native intro source is not served by this build');
+   const raw=await response.arrayBuffer(),digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(n=>n.toString(16).padStart(2,'0')).join('');
+   if(digest!==texture.sha256)throw Error('Native intro source SHA mismatch');
+   const image=new Image(),url=URL.createObjectURL(new Blob([raw],{type:'image/png'}));
+   try{image.src=url;await image.decode();if(image.naturalWidth!==texture.width||image.naturalHeight!==texture.height)throw Error('Native intro source dimensions mismatch');}
+   finally{URL.revokeObjectURL(url);}
+   images.set(texture.path,image);bindings.push(binding);
+  }
+  await load({path:canonical.path,sha256:canonical.sourceSha256,width:canonical.sourceWidth,height:canonical.sourceHeight});
+  const actor={id:definition.id,variant,hp:1,x:0,y:0,vy:0,facing:1};
+  for(const atlas of[B.getXenoTrialsSpriteAtlasV188(actor,art),C.getXenoTrialsSpriteAtlasV189(actor,art)].filter(Boolean))await load(atlas.texture);
+  if(plate){
+   if(plate.kind!=='intro'||plate.fighterId!==definition.id||plate.variant!==variant)return fail('Exact intro plate registry identity absent');
+   await load({path:plate.path,sha256:plate.sha256,width:plate.sourceWidth,height:plate.sourceHeight});
+  }
+  window.__ATF_QA_NATIVE_INTRO_CACHE__??=new Map();window.__ATF_QA_NATIVE_INTRO_CACHE__.set(key,{plate,variant,images,bindings});
+  return{ok:true,fighterId:definition.id,variant,sourceRigId:canonical.id,sourceRigSha256:canonical.sourceSha256,bindings};
+ }
+ const binding=window.__ATF_QA_NATIVE_INTRO_CACHE__?.get(key),fighter=state?.fighters?.find(f=>f.side==='player'&&f.id===definition.id&&f.variant===variant),clock=state?.presentation;
+ if(!binding||binding.variant!==variant||!fighter||state.phase!=='active'||state.round!==1||state.tick!==0||state.paused
+  ||clock?.phase!=='intro-player'||clock.fighterSlot!==0||clock.blocksSimulation!==true||!Number.isFinite(clock.elapsedMs)||clock.elapsedMs<0
+  ||!Number.isFinite(clock.durationMs)||clock.durationMs<=0||clock.elapsedMs>=clock.durationMs)return fail('No current native player introduction at its guarded clock');
+ const nativeClock=T.getXenoPresentationViewV97({phase:'intro-player',elapsedMs:clock.elapsedMs,round:1});
+ if(!equalFields(clock,nativeClock)||Object.keys(clock).length!==Object.keys(nativeClock).length||state.result!==null||state.fighters.length!==2
+  ||state.fighters[0]!==fighter||state.fighters[1].side!=='opponent'||state.config?.playerId!==fighter.id||state.config.playerVariant!==fighter.variant
+  ||state.config.opponentId!==state.fighters[1].id||state.config.opponentVariant!==state.fighters[1].variant)return fail('Exact served V97 clock or native constructor participant binding mismatch');
+ const selected=state.rigViewsV154.filter(v=>v.side===fighter.side);if(selected.length!==1)return fail('Native intro receipt cardinality mismatch');
+ const receipt=selected[0],view=P.getXenoTrialsPresentationViewV230(state,fighter,{presentation:clock,outro:state.outroV155},false);
+ const metrics=S.getXenoTrialsRenderMetricsV110(fighter.id,fighter.variant,S.getXenoTrialsDisplayScaleV110(state.fighters));
+ if(!view||view.kind!=='intro'||!metrics||!same(binding.plate,plate))return fail('Exact current intro view or prepared registry binding mismatch');
+ const clockReceipt={phase:clock.phase,elapsedMs:clock.elapsedMs,durationMs:clock.durationMs,tick:state.tick};
+ // Match the renderer's exact ownership order: painted stance, native arrival,
+ // then historical/pilot/V211/articulated rig. No fighter whitelist grants entry.
+ if(plate&&view.progress>=P.XENO_TRIALS_PAINTED_INTRO_V230.stanceStarts){
+  const image=binding.images.get(plate.path),layout=P.getXenoTrialsPresentationPlateLayoutV230(plate,fighter,metrics,'intro');
+  if(!image||!layout||image.naturalWidth!==plate.sourceWidth||image.naturalHeight!==plate.sourceHeight)return fail('Exact painted source dimensions/layout absent');
+  const expected={...view,mode:'painted-intro',platePath:plate.path};
+  if(!equalFields(receipt.presentationV230,expected)||Object.keys(receipt.presentationV230).length!==Object.keys(expected).length)return fail('Exact served painted presentation receipt mismatch');
+  if(plate.sourceRect){const bounds=E.getXenoTrialsPaintedEnvelopeV240(plate,metrics.visibleHeight,fighter.facing),pose={fighterId:fighter.id,variant:fighter.variant,kind:plate.kind,path:plate.path,
+   sourceRect:[...plate.sourceRect],support:[fighter.x,450],bounds:{left:fighter.x+bounds.left,right:fighter.x+bounds.right,top:450-bounds.top,bottom:450+bounds.bottom},canonExact:false};
+   if(!equalFields(receipt.poseV240,pose)||Object.keys(receipt.poseV240).length!==Object.keys(pose).length)return fail('Exact painted crop/support/envelope mismatch');}
+  return{ok:true,owner:'exact-painted-intro',fighterId:fighter.id,variant:fighter.variant,renderedRigId:null,nativeClock:clockReceipt,
+   plate:{kind:plate.kind,path:plate.path,sha256:plate.sha256,sourceRect:plate.sourceRect||null},presentation:expected};
+ }
+ const arrivalClock=plate?{...clock,durationMs:clock.durationMs*P.XENO_TRIALS_PAINTED_INTRO_V230.walkDuration}:clock;
+ const arrival=U.getXenoTrialsArrivalViewV221(state,fighter,arrivalClock,binding.images,false);
+ if(arrival&&!arrival.waiting){
+  if(!arrival.moving)return fail('Waiting for a current native arrival step');
+  const atlas=C.getXenoTrialsSpriteAtlasV189(fighter,art),options={metrics,x:arrival.x,y:450,facing:fighter.facing,moving:true,distance:arrival.distance};
+  const sample=atlas&&C.sampleXenoTrialsSpriteAtlasV189(atlas,fighter,options),layout=sample?.frame&&C.getXenoTrialsSpriteLayoutV189(atlas,sample.frame,metrics,options);
+  if(!sample||!layout)return fail('Exact native arrival sample/layout absent');
+  const expected={side:fighter.side,drawn:true,animation:'drawn-sprite-atlas-v189',bounds:layout.bounds,supports:layout.supports,
+   spriteAtlasV189:{fighterId:fighter.id,profileId:atlas.profileId,kind:atlas.kind,frameId:sample.frame.id,phase:sample.phase,path:atlas.texture.path,sha256:atlas.texture.sha256,
+    scale:layout.scale,grounded:fighter.y===0,canonExact:false,fullLocomotion:false,fullProne:sample.frame.id==='ko-ground',movementCoverage:atlas.movementCoverage,
+    primaryAction:atlas.primaryAction,reducedMotion:sample.reducedMotion},arrivalV221:arrival,presentationV230:{...view,mode:'native-arrival'}};
+  if(!same(receipt,JSON.parse(JSON.stringify(expected))))return fail('Exact native arrival source/frame/phase/scale/support receipt mismatch');
+  return{ok:true,owner:'exact-native-arrival-v221',fighterId:fighter.id,variant:fighter.variant,renderedRigId:null,nativeClock:clockReceipt,arrival,source:{path:atlas.texture.path,sha256:atlas.texture.sha256,frameId:sample.frame.id}};
+ }
+ const historical=R.getXenoTrialsRigV154(definition,art),sequence=historical&&(Q.getXenoTrialsSequenceCueV156(historical,state,fighter,clock,state.terminalV156,state.tauntV156)
+  ||Q.getXenoTrialsSequenceCueV155(historical,state,fighter,clock,state.outroV155));
+ const pilot=!sequence&&L.getXenoTrialsPilotSequenceV197(historical,state,fighter,clock,state.outroV155,false,state.terminalV156);
+ const current=!sequence&&!pilot&&N.getXenoTrialsPresentationRigV211(definition,art);
+ const pose=current&&N.canDrawXenoTrialsPresentationV211(current,binding.images.get(art.path))
+  &&N.getXenoTrialsPresentationPoseV211(current,state,fighter,{presentation:clock,outro:state.outroV155,terminal:state.terminalV156,taunt:state.tauntV156},false);
+ if(pose&&current.id!==rig.runtimeRigId){
+  if(current.sourceSha256!==rig.sourceSha256||pose.rigId!==current.id||pose.clip!=='intro'||pose.sequenceIdV211!==fighter.id+'::intro'
+   ||receipt.rigId!==current.id||receipt.sourcePath!==current.path||receipt.sourceSha256!==current.sourceSha256||receipt.clip!=='intro'||!receipt.drawn
+   ||receipt.animation!=='authored-native-sequence-v211'||receipt.sequenceIdV211!==pose.sequenceIdV211||receipt.beatV211!==pose.beatV211
+   ||receipt.settledV211!==pose.settledV211||!equalFields(receipt.presentationV230,{...view,mode:'native-animation'})
+   ||Object.keys(receipt.presentationV230).length!==Object.keys(view).length+1)return fail('Exact served V211 current intro owner/pose/source receipt mismatch');
+  return{ok:true,owner:'exact-native-v211-rig',fighterId:fighter.id,variant:fighter.variant,renderedRigId:current.id,sourceSha256:current.sourceSha256,nativeClock:clockReceipt,sequenceId:pose.sequenceIdV211};
+ }
+ // The historical branch keeps the original exact rig/source/clip predicate.
+ const ok=state.rigViewsV154.some(v=>v.side==='player'&&v.rigId===rig.runtimeRigId&&v.sourceSha256===rig.sourceSha256&&v.clip==='intro'&&v.drawn);
+ return{ok,owner:'historical-source-rig',renderedRigId:ok?rig.runtimeRigId:null,sourceSha256:rig.sourceSha256,nativeClock:clockReceipt};
+}"""
 # Read-only diagnostic of the actual native terminal snapshot. Imports resolve to
 # the served modules; no fighter whitelist, engine mutation or synthetic clock.
 TERMINAL_ADMISSION_JS = r"""async ({state,fighterId,expected=null})=>{
@@ -151,6 +250,9 @@ with sync_playwright() as pw:
       capture(rig['fighterId']+'-source.png',{'png':frame['baseline']},'Explicit undeformed source-art fixture, same source hash, camera and scale as the after fixture.')
       if args.comparison_stage=='after':capture(rig['fighterId']+'-struggle-fixture.png',frame,'Explicit authored source-pixel render fixture, not a gameplay capture event.')
    reduced=page.evaluate('x=>reviewPose(x)',{'id':rig['id'],'clip':'struggle','facing':1,'reduced':True});check(profile+': reduced motion restores exact native pixels',reduced['changed']==0 and reduced['receipt']is None)
+   if args.comparison_stage=='after':
+    intro_binding=page.evaluate(INTRO_ADMISSION_JS,{'rig':rig,'prepare':True})
+    check(profile+': exact current intro source binding is verified before native start',intro_binding['ok'],intro_binding)
    ready=page.evaluate('''async id=>{
     window.rigRuntime?.stop();const {createXenoTrialsRuntimeV96}=await import('/src/xeno-trials-runtime-v96.js');
     const {normalizeXenoTrialsRulesV119}=await import('/src/xeno-trials-modes-v119.js');window.rigResults=[];
@@ -158,16 +260,17 @@ with sync_playwright() as pw:
     document.querySelector('#pause').onclick=()=>rigRuntime.pause();document.querySelector('#resume').onclick=()=>rigRuntime.resume();document.querySelector('#next').onclick=()=>rigRuntime.nextRound();document.querySelector('#stop').onclick=()=>rigRuntime.stop();return await rigRuntime.start();
    }''',rig['fighterId']);check(profile+': actual native controller starts',ready)
    if args.comparison_stage=='after':
-    check(profile+': current intro owner retains the measured native source',bool(rig.get('runtimeRigId')) and rig.get('runtimeSourceSha256')==rig['sourceSha256'])
-    page.wait_for_function("r=>rigRuntime.getState().rigViewsV154.some(v=>v.side==='player'&&v.rigId===r.runtimeRigId&&v.sourceSha256===r.sourceSha256&&v.clip==='intro'&&v.drawn)",arg=rig,polling='raf')
+    check(profile+': current source rig fixture binding remains exact',bool(rig.get('runtimeRigId')) and rig.get('runtimeSourceSha256')==rig['sourceSha256'])
+    page.wait_for_function('async r=>{const admit=('+INTRO_ADMISSION_JS+');return (await admit({state:rigRuntime.getState(),rig:r})).ok}',arg=rig,polling='raf')
    else:page.wait_for_function("()=>{const s=rigRuntime.getState();return s.presentation.fighterSlot===0&&s.presentation.blocksSimulation&&s.tick===0&&!s.rigViewsV154.some(v=>v.side==='player')}",polling='raf')
    frame=page.evaluate("()=>({state:rigRuntime.getState(),png:document.querySelector('#arena').toDataURL('image/png')})")
    check(profile+': actual intro blocks engine ticks without injected actor/HP/clock',frame['state']['tick']==0 and frame['state']['presentation']['blocksSimulation'])
-   check(profile+': actual intro uses the expected rig admission',any(v['side']=='player' and v['rigId']==rig['runtimeRigId'] and v['sourceSha256']==rig['sourceSha256'] and v['drawn'] for v in frame['state']['rigViewsV154']) if args.comparison_stage=='after' else not any(v['side']=='player' for v in frame['state']['rigViewsV154']))
-   capture(rig['fighterId']+'-native-intro.png',frame,'Actual native controller and browser RAF; source image, ordinary rules and unmodified engine. Separate from render fixtures.')
+   intro_admission=page.evaluate(INTRO_ADMISSION_JS,{'state':frame['state'],'rig':rig}) if args.comparison_stage=='after' else None
+   check(profile+': actual intro uses its exact currently admitted render owner',intro_admission['ok'] if args.comparison_stage=='after' else not any(v['side']=='player' for v in frame['state']['rigViewsV154']),intro_admission)
+   capture(rig['fighterId']+'-native-intro.png',frame,'Actual native controller and browser RAF; exact registered current intro source, ordinary rules and unmodified engine. Separate from historical source-rig render fixtures.')
    page.locator('#pause').click();frozen=page.evaluate('()=>rigRuntime.getState()');page.wait_for_timeout(80);check(profile+': native pause freezes snapshot',page.evaluate('()=>rigRuntime.getState()')==frozen)
    check(profile+': one-HP rule belongs to the normalized constructor configuration',frozen['config']['rulesV119']['initialHp']==1 and all(f['hp']==1 for f in frozen['fighters']))
-   report['nativeIntros'].append({'fighterId':rig['fighterId'],'sourceSha256':rig['sourceSha256'],'tick':frozen['tick'],'nativePauseVerified':True,'comparisonStage':args.comparison_stage,'rigAdmitted':args.comparison_stage=='after','renderedRigId':rig.get('runtimeRigId')})
+   report['nativeIntros'].append({'fighterId':rig['fighterId'],'sourceSha256':rig['sourceSha256'],'tick':frozen['tick'],'nativePauseVerified':True,'comparisonStage':args.comparison_stage,'sourceRigFixtureAdmitted':args.comparison_stage=='after','rigAdmitted':bool(intro_admission and intro_admission['owner'] in ['historical-source-rig','exact-native-v211-rig']),'renderedRigId':intro_admission.get('renderedRigId') if intro_admission else None,'nativeIntroAdmission':intro_admission})
    if rig['fighterId'] not in report['terminalSelection']:
     page.locator('#stop').click();check(profile+': nonterminal intro stops and clears native rig receipts',not page.evaluate('()=>rigRuntime.getState().rigViewsV154'));continue
    page.locator('#resume').click();page.locator('#arena').focus()

@@ -103,7 +103,15 @@ with sync_playwright() as pw:
               window.r=createXenoTrialsRuntimeV96({canvas:document.querySelector('#arena'),loadImage:async path=>{if(path.includes('/trials-v163/'))throw Error('Declared legacy fallback: V163 atlas deliberately unavailable');const image=new Image();image.src=path;await image.decode();return image;},config:{playerId:id,opponentId:'prowler',seed:1,difficulty:'hard',roundSeconds:120},onState:s=>{
                 const v=s.rigViewsV154.find(v=>v.side==='player');
                 if(v?.captureReceptionV158&&!receipts.reception){receipts.reception=frame();if(!frozeFirst){frozeFirst=true;r.pause();}}
-                if(v?.clip==='release'&&!receipts.release)receipts.release=frame();
+                const observedHold=receipts.reception?.state.grappleV153;
+                const releaseEnd=[...(s.events||[])].reverse().find(e=>e.type==='grapple-end-v153'&&[e.side,e.attacker].includes('player'));
+                if(v?.clip==='release'&&!receipts.release&&observedHold?.target==='player'
+                  &&Number.isSafeInteger(observedHold.id)&&Number.isSafeInteger(observedHold.bornTick)
+                  &&releaseEnd?.grappleId===observedHold.id&&releaseEnd.reason==='escaped'&&releaseEnd.side==='player'
+                  &&releaseEnd.attacker===observedHold.attacker&&releaseEnd.tick>=observedHold.bornTick&&releaseEnd.tick<=s.tick
+                  &&s.fighters[0].side==='player'&&s.fighters[0].id===id&&s.fighters[0].stats.grappleEscapesV153===1&&!s.grappleV153){
+                  receipts.release={...frame(),guardEscapeV153:{holdId:observedHold.id,bornTick:observedHold.bornTick,fighterId:id,event:{...releaseEnd}}};
+                }
               },onResult:result=>results.push(structuredClone(result))});
               document.querySelector('#stop').onclick=()=>r.stop();return await r.start();
             }''', t['fighterId'])
@@ -140,7 +148,15 @@ with sync_playwright() as pw:
             page.wait_for_function('()=>Boolean(receipts.release)&&r.getState().fighters[0].stats.grappleEscapesV153===1', polling='raf')
             page.keyboard.up('KeyS')
             release = page.evaluate('()=>receipts.release')
-            check(t['fighterId'] + ': ordinary guard escape drives the native release once', release['state']['fighters'][0]['stats']['grappleEscapesV153'] == 1 and not release['state'].get('grappleV153'))
+            guard_receipt = release['guardEscapeV153']
+            check(t['fighterId'] + ': ordinary guard escape drives the native release once', release['state']['fighters'][0]['stats']['grappleEscapesV153'] == 1 and not release['state'].get('grappleV153')
+                  and release['state']['fighters'][0]['id'] == t['fighterId'] and guard_receipt['fighterId'] == t['fighterId']
+                  and guard_receipt['holdId'] == state['grappleV153']['id'] and guard_receipt['bornTick'] == state['grappleV153']['bornTick']
+                  and guard_receipt['event']['grappleId'] == guard_receipt['holdId'] and guard_receipt['event']['reason'] == 'escaped'
+                  and guard_receipt['event']['side'] == 'player' and guard_receipt['event']['attacker'] == state['grappleV153']['attacker']
+                  and guard_receipt['bornTick'] <= guard_receipt['event']['tick'] <= release['state']['tick']
+                  and guard_receipt['event'] in release['state']['events']
+                  and any(v['side'] == 'player' and v.get('clip') == 'release' and v['sourceSha256'] == source_hashes[t['fighterId']] for v in release['state']['rigViewsV154']))
             capture(t['fighterId'] + '-native-release.png', release, 'Actual guard escape; no synthetic result or capture event.')
             page.locator('#stop').click()
             stopped = page.evaluate('()=>r.getState()')
