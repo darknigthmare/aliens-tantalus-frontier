@@ -20,7 +20,7 @@ import subprocess
 import threading
 from urllib.parse import parse_qs, urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 
 DLC_KEY = "tantalus.dlc.alien-isolation.v1"
@@ -73,6 +73,19 @@ def native_sentinels(source_root):
     )
     return json.loads(result.stdout)
 
+
+# Read-only QA probe: records trusted native key events; never writes game state or dispatches input.
+TERMINAL_APPROACH_INPUT_PROBE = r"""(() => {
+ const events=[];Object.defineProperty(window,'__isolationTerminalApproachInputEvents',{value:events});
+ for(const type of ['keydown','keyup'])addEventListener(type,event=>{
+  if(!['w','a','s','d'].includes(event.key.toLowerCase())||!window.__isolation)return;
+  const e=__isolation.engine,s=e.s;events.push({type,key:event.key.toLowerCase(),trusted:event.isTrusted,
+   at:performance.now(),x:s.x,y:s.y,room:s.room,paused:e.paused,started:__isolation.started,
+   nativeTime:s.time,nativeFrames:s.stats.frames,hasFocus:document.hasFocus(),visibility:document.visibilityState,
+   activeElement:document.activeElement?.id||document.activeElement?.tagName||null,
+   visualPack:document.body.dataset.visualPack||null});
+ },true);
+})();"""
 
 def checkpoint_projection(state):
     """Fields that must survive load; transient AI/timers are normalized by load."""
@@ -208,26 +221,63 @@ def main():
         return json.loads(path.read_text())
 
     def walk_to_terminal(page, child, target):
-        samples = []
-        for _ in range(35):
+        samples, steps = [], []
+        def observe():
+            return child.evaluate("""()=>{const e=__isolation.engine,s=e.s,v=window.__isolationVisualV1?.snapshot?.();
+             return {x:s.x,y:s.y,room:s.room,paused:e.paused,started:__isolation.started,
+              hidden:s.hidden,dead:s.dead,ended:s.ended,nativeTime:s.time,nativeFrames:s.stats.frames,
+              at:performance.now(),hasFocus:document.hasFocus(),visibility:document.visibilityState,
+              activeElement:document.activeElement?.id||document.activeElement?.tagName||null,
+              nativeReady:document.body.dataset.ready||null,visualPack:document.body.dataset.visualPack||null,
+              loadedImages:v?.loaded?.length??null,failedImages:v?.failed?.length??null,
+              eventCount:window.__isolationTerminalApproachInputEvents.length};}""")
+        receipt["terminalApproachSteps"] = steps
+        for iteration in range(35):
             current = state(child)
+            before = observe()
             dx, dy = target["x"] - current["x"], target["y"] - current["y"]
             samples.append({"x": current["x"], "y": current["y"]})
             if math.hypot(dx, dy) < 10:
                 receipt["saveTerminalApproach"] = {"terminal": target["id"], "samples": samples}
+                receipt["terminalApproachArrival"] = before
                 return current
-            keys = []
-            if abs(dx) > 5:
-                keys.append("d" if dx > 0 else "a")
-            if abs(dy) > 5:
-                keys.append("s" if dy > 0 else "w")
+            axis = "x" if abs(dx) >= abs(dy) else "y"
+            delta = dx if axis == "x" else dy
+            direction = 1 if delta > 0 else -1
+            key = ("d" if direction > 0 else "a") if axis == "x" else ("s" if direction > 0 else "w")
+            # Preserve the programmed maximum wait budget for this exact starting distance.
+            # Trusted key-event wall duration also includes browser/protocol/scheduler
+            # latency; this programmed budget is not a hard wall-time guarantee.
+            budget = min(180, max(45, math.hypot(dx, dy) / 170 * 1000))
+            stopped = None
+            entry = {"iteration":iteration,"before":before,"axis":axis,"key":key,"holdBudgetMilliseconds":budget,
+                     "arrivalThresholdUnchanged":10,"earlyReleaseAxisMargin":6,"reason":None}
+            steps.append(entry)
             try:
-                for key in keys:
-                    page.keyboard.down(key)
-                page.wait_for_timeout(min(180, max(45, math.hypot(dx, dy) / 170 * 1000)))
+                page.keyboard.down(key)
+                # Pure observation. A close/passed native position releases the trusted key early.
+                stopped = child.wait_for_function("""arg=>{const e=__isolation.engine,s=e.s;
+                 const remaining=arg.direction*(arg.target[arg.axis]-s[arg.axis]);
+                 if(Math.hypot(s.x-arg.target.x,s.y-arg.target.y)<10||remaining<=6)
+                  return {x:s.x,y:s.y,room:s.room,remaining,at:performance.now(),nativeTime:s.time,
+                   nativeFrames:s.stats.frames,paused:e.paused,hasFocus:document.hasFocus(),
+                   reason:remaining<=0?'passed-axis-target':'near-target'};
+                 return false;}""",arg={"axis":axis,"direction":direction,"target":{"x":target["x"],"y":target["y"]}},polling="raf",timeout=budget)
+                entry["reason"] = "native-position-release"
+            except PlaywrightTimeoutError:
+                entry["reason"] = "unchanged-budget-exhausted"
             finally:
-                for key in keys:
-                    page.keyboard.up(key)
+                page.keyboard.up(key)
+            # Read the returned snapshot only after key-up, so logging cannot extend a hold.
+            if stopped is not None:
+                entry["releaseObservation"] = stopped.json_value()
+                stopped.dispose()
+            entry["after"] = observe()
+            entry["inputEvents"] = child.evaluate("n=>__isolationTerminalApproachInputEvents.slice(n)",before["eventCount"])
+            down = next((e for e in entry["inputEvents"] if e["type"]=="keydown" and e["key"]==key),None)
+            up = next((e for e in entry["inputEvents"] if e["type"]=="keyup" and e["key"]==key),None)
+            entry["observedNativeKeyHoldMilliseconds"] = up["at"]-down["at"] if down and up else None
+            flush()
         receipt["saveTerminalApproach"] = {"terminal": target["id"], "samples": samples}
         raise AssertionError("Keyboard movement did not reach the save terminal")
 
@@ -252,6 +302,7 @@ def main():
                 + "))localStorage.setItem(k,v);"
                 + "sessionStorage.setItem('qa-isolation-seeded','true');}"
             )
+            context.add_init_script(TERMINAL_APPROACH_INPUT_PROBE)
             page = context.new_page()
             page.set_default_timeout(20000)
             page.on("pageerror", lambda error: errors.append({"phase": phase["name"], "message": clean_message(error)}))

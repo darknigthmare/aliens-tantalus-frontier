@@ -489,6 +489,9 @@ with sync_playwright() as pw:
 
         phase('C12 authored choice and actual insertion pause/reload')
         page.locator('#operation-launch').click()
+        # The unchanged default profile hears Velez before an operation exists.
+        reminder = page.locator('dialog.content-scene-v188').filter(has=page.get_by_role('heading', name='Sergent Velez · avant le départ', exact=True))
+        reminder.locator('[data-content-choice-v188="depart"]').click()
         page.locator('#mission-insertion-v62').wait_for(state='visible')
         capture(page, '02-c12-authored-briefing.png', '#mission-insertion-v62')
         advance_to(page, 'preparation')

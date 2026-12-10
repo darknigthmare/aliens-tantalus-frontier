@@ -19,6 +19,34 @@ TERMINAL_ADMISSION_JS = r"""async ({state,fighterId,expected=null})=>{
   const phase=state?.[key], selected=phase?.participants?.filter(p=>p.fighterId===fighterId)||[];
   if(!selected.length){checks.push({key,accepted:true,reason:'no selected participant'});continue;}
   const p=selected[0];
+  if(p.revision===211){
+   // V211 joins the same guarded native clocks. Rebuild its participant from
+   // the served owner; neither a revision label nor a rig ID grants admission.
+   const [{createXenoTrialsOutroV155,createXenoTrialsTerminalV156},{getXenoTrialsPresentationRigV211,getXenoTrialsPresentationPoseV211},{getXenoTrialsFighterV96,getXenoTrialsArtV96}]=await Promise.all([
+    import('/src/xeno-trials-sequences-v155.js'),import('/src/xeno-trials-presentation-v211.js'),import('/src/xeno-trials-data-v96.js')]);
+   const fighter=state.fighters.find(f=>f.id===fighterId&&f.side===p.side);
+   const rig=fighter&&getXenoTrialsPresentationRigV211(getXenoTrialsFighterV96(fighterId),getXenoTrialsArtV96(fighterId,fighter.variant));
+   const sameParticipant=(a,b)=>Boolean(a&&b&&Object.keys(a).length===Object.keys(b).length&&Object.keys(b).every(k=>a[k]===b[k]));
+   const sameClock=(clock,canonical)=>Boolean(clock&&canonical&&['matchId','terminalTick','durationMs','reducedMotion','kind','winner'].every(k=>clock[k]===canonical[k])
+    &&Number.isFinite(clock.elapsedMs)&&clock.elapsedMs>=0&&clock.elapsedMs<=clock.durationMs&&typeof clock.paused==='boolean'&&typeof clock.skipped==='boolean'
+    &&(clock.reducedMotion===true?clock.phase==='complete'&&clock.elapsedMs===0&&!clock.skipped
+     :(clock.phase==='playing'&&clock.elapsedMs+1e-7<clock.durationMs&&!clock.skipped||clock.phase==='complete'&&clock.elapsedMs+1e-7>=clock.durationMs)));
+   const canonicalOutro=createXenoTrialsOutroV155(state,phase.reducedMotion===true);
+   const previous=state.outroV155,previousSelected=previous?.participants?.filter(x=>x.fighterId===fighterId&&x.side===p.side)||[];
+   const previousCanonical=canonicalOutro?.participants?.find(x=>x.fighterId===fighterId&&x.side===p.side);
+   const signedPrevious=key==='terminalV156'&&phase.kind==='outro'&&previous?.phase==='complete'
+    &&sameClock(previous,canonicalOutro)&&previousSelected.length===1&&sameParticipant(previousSelected[0],previousCanonical)?previous:null;
+   const canonicalClock=key==='outroV155'?canonicalOutro:key==='terminalV156'?createXenoTrialsTerminalV156(state,phase.kind,phase.reducedMotion===true,signedPrevious):null;
+   const canonical=canonicalClock?.participants?.find(x=>x.fighterId===fighterId&&x.side===p.side);
+   const exact=Boolean(selected.length===1&&fighter&&rig&&rig.id===p.rigId&&sameClock(phase,canonicalClock)&&sameParticipant(p,canonical));
+   const pose=exact?getXenoTrialsPresentationPoseV211(rig,state,fighter,key==='outroV155'?{outro:phase}:{terminal:phase},phase.reducedMotion===true):null;
+   // Reduced-motion living participants deliberately keep native static art.
+   // The constructor receipt must still match exactly; no moving pose is claimed.
+   const staticReduced=exact&&phase.reducedMotion===true&&fighter.hp>0;
+   const accepted=Boolean(exact&&(staticReduced||pose?.rigId===p.rigId&&pose.sequenceIdV211===p.sequenceId));
+   checks.push({key,accepted,pending:Boolean(exact&&!accepted&&phase.phase==='playing'&&phase.elapsedMs<phase.durationMs),reason:accepted?'exact served V211 admission and native presentation policy':'V211 participant or current native pose not admitted',participant:p,sequenceId:accepted?p.sequenceId:null,rigId:accepted?p.rigId:null});
+   continue;
+  }
   if(key!=='outroV155'||selected.length!==1||p.revision!==197||p.sequenceId!==`${fighterId}::${p.kind}::v197`){
    checks.push({key,accepted:false,reason:'unsupported historical or malformed participant'});continue;
   }
@@ -34,7 +62,7 @@ TERMINAL_ADMISSION_JS = r"""async ({state,fighterId,expected=null})=>{
   const accepted=Boolean(exact&&pose?.rigId===p.rigId&&pose.sequenceIdV197===p.sequenceId);
   checks.push({key,accepted,pending:Boolean(exact&&!pose&&phase.phase==='playing'&&Number.isFinite(phase.elapsedMs)&&phase.elapsedMs>=0&&phase.elapsedMs<phase.durationMs),reason:accepted?'exact served V197 admission and sampled native sequence':'V197 participant or current native pose not admitted',participant:p,sequenceId:pose?.sequenceIdV197||null,rigId:pose?.rigId||null});
  }
- const observedExpected=!expected||checks.some(x=>x.key==='outroV155'&&x.accepted&&x.participant?.fighterId===expected.fighterId&&x.sequenceId===expected.sequenceId&&x.rigId===expected.rigId);
+ const observedExpected=!expected||checks.some(x=>x.key===(expected.key??'outroV155')&&x.accepted&&x.participant?.fighterId===expected.fighterId&&x.sequenceId===expected.sequenceId&&x.rigId===expected.rigId);
  return {ok:checks.every(x=>x.accepted)&&observedExpected,pending:checks.some(x=>x.pending),observedExpected,checks};
 }"""
 def check(label,ok,evidence=None):
@@ -162,8 +190,10 @@ with sync_playwright() as pw:
    if admission['pending']:
     # The first result callback can precede the first non-neutral RAF. Observe
     # the next actual native pose; never assign an outro clock or engine state.
-    participant=next(x['participant'] for x in admission['checks'] if x.get('pending'))
+    awaiting=next(x for x in admission['checks'] if x.get('pending'))
+    participant=awaiting['participant']
     expected={key:participant[key] for key in ['fighterId','sequenceId','rigId']}
+    expected['key']=awaiting['key']
     page.wait_for_function('async expected=>{const oracle=('+TERMINAL_ADMISSION_JS+');return (await oracle({state:rigRuntime.getState(),fighterId:expected.fighterId,expected})).ok}',arg=expected,polling='raf',timeout=25000)
     terminal=page.evaluate("()=>({state:rigRuntime.getState(),results:structuredClone(rigResults),png:document.querySelector('#arena').toDataURL('image/png')})")
     admission=page.evaluate(TERMINAL_ADMISSION_JS,{'state':terminal['state'],'fighterId':rig['fighterId'],'expected':expected})

@@ -7,7 +7,7 @@
   "priorPr": 89,
   "priorPrStatus": "merged",
   "pullRequest": 92,
-  "status": "SOURCE_FROZEN_FINAL_CHECK_BUILD_GLOBAL_PENDING",
+  "status": "R7_SOURCE_FROZEN_RELEASE_VALIDATION_PENDING",
   "approved1to1": 0,
   "scope": "Eighth parallel continuation across all bible families; exact visual fidelity is reviewed separately and is not certified.",
   "newOriginalPngCount": 24,
@@ -844,8 +844,8 @@
   },
   "chain8": {
     "baseline": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
-    "successors": 103,
-    "tableJsonSha256": "d457c37b47e3c6bae8e4bae3b0003760e797ad1d0b17a16404c997a99e1bc043",
+    "successors": 111,
+    "tableJsonSha256": "759e9d32b25c3eb5be3d1700d88043261aa2d2357c22e9f74dd1fb1ed8a9b500",
     "historicalTablesPreserved": 42,
     "historicalInverseBlocksPreserved": 19,
     "initialFailedEpoch": {
@@ -879,6 +879,16 @@
       "logSha256": "bccb876fc5c9c3c4237239bc3c399b03426ef2b85990773261236866b407c75a",
       "sourceHashesStable": 106,
       "scannerScriptsPassed": 3
+    },
+    "targetedAncestryR7": {
+      "tests": 91,
+      "pass": 91,
+      "fail": 0,
+      "receipt": "/workspace/work/pass8-validation/chain-frozen-r7-isolated/targeted-chain-ancestry.json",
+      "logSha256": "688028edd141e7de637e9c4839143844729f805a23fbe564a49f2827fa270e08",
+      "sourceHashesStable": 114,
+      "scannerScriptsPassed": 3,
+      "root": "/workspace/tantalus-bibles-pass8-recovery-20261210"
     }
   },
   "finalCheckFailedEpoch": {
@@ -959,5 +969,167 @@
     "reason": "Build writes the source audio manifest before packaging; two Node tests read it.",
     "afterBuild": "Global may overlap check:built and one browser replay at a time; ordinary Node builders use temporary outputs.",
     "review": "/workspace/work/pass8-global-dist-concurrency-review.json"
+  },
+  "ca7ReleaseChecks": {
+    "check": {
+      "finished": true,
+      "sourceCommit": "ca7d632b128e1d18552da57e0cc8f00f54f1e3bb",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "cwd": "/workspace/tantalus-bibles-pass8-20261210",
+      "startedAt": "2026-12-10T18:00:51.403761+00:00",
+      "headBefore": "ca7d632b128e1d18552da57e0cc8f00f54f1e3bb",
+      "gitStatusBefore": "",
+      "pid": 67603,
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T18:01:50.919675+00:00",
+      "wallSeconds": 59.516021470999476,
+      "headAfter": "ca7d632b128e1d18552da57e0cc8f00f54f1e3bb",
+      "gitStatusAfter": "",
+      "sourceStayedFrozen": true,
+      "logSha256": "c313d7b1268e5372bb777f83b455d0ca341b5a48684bf332bd689a074373f9d6"
+    },
+    "build": {
+      "finished": true,
+      "sourceCommit": "ca7d632b128e1d18552da57e0cc8f00f54f1e3bb",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/workspace/tantalus-bibles-pass8-20261210",
+      "startedAt": "2026-12-10T18:02:02.998032+00:00",
+      "headBefore": "ca7d632b128e1d18552da57e0cc8f00f54f1e3bb",
+      "gitStatusBefore": "",
+      "pid": 67764,
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T18:03:07.941423+00:00",
+      "wallSeconds": 64.94359415100007,
+      "headAfter": "ca7d632b128e1d18552da57e0cc8f00f54f1e3bb",
+      "gitStatusAfter": "",
+      "sourceStayedFrozen": true,
+      "logSha256": "cccba4ce8641d5437927c3ea01ea13f61b6e08b5f46b098aa662842aec7743cf"
+    },
+    "checkBuilt": {
+      "finished": true,
+      "sourceCommit": "ca7d632b128e1d18552da57e0cc8f00f54f1e3bb",
+      "command": [
+        "npm",
+        "run",
+        "check:built"
+      ],
+      "cwd": "/workspace/tantalus-bibles-pass8-20261210",
+      "startedAt": "2026-12-10T18:04:10.322814+00:00",
+      "headBefore": "ca7d632b128e1d18552da57e0cc8f00f54f1e3bb",
+      "gitStatusBefore": "",
+      "pid": 67983,
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T18:04:52.096753+00:00",
+      "wallSeconds": 41.774097726000036,
+      "headAfter": "ca7d632b128e1d18552da57e0cc8f00f54f1e3bb",
+      "gitStatusAfter": "",
+      "sourceStayedFrozen": true,
+      "logSha256": "324a7520c1c8a9aa0b270d03b17fe5a5d98b305df14c3ddddd1243deff93b36b"
+    }
+  },
+  "ca7Global": {
+    "status": "RUNNING",
+    "receipt": "/workspace/work/pass8-final-global-ca7.json",
+    "noFooterClaimed": true,
+    "observedFailure": "Unupdated source cache-name assertion; immutable ca7 epoch retained."
+  },
+  "ca7BuiltReplays": {
+    "costumes": {
+      "checks": 29,
+      "pass": 29,
+      "captures": 199,
+      "receipt": "/workspace/work/pass8-costumes/FINAL_BUILT_REPLAY_V187.json"
+    },
+    "g5": {
+      "overall": "FAILED",
+      "bioforge": [
+        23,
+        23
+      ],
+      "isolationFidelity": [
+        30,
+        30
+      ],
+      "isolationNative": [
+        19,
+        19
+      ],
+      "blackout": [
+        34,
+        34
+      ],
+      "isolationCanonical": {
+        "status": "FAILED",
+        "checksBeforeFailure": 12
+      },
+      "receipt": "/workspace/work/pass8-final-build/isolation-campaign-5qa/HANDOFF_FINAL_BUILD.json"
+    }
+  },
+  "r7Recovery": {
+    "baseCommit": "ca7d632b128e1d18552da57e0cc8f00f54f1e3bb",
+    "isolatedCheckout": "/workspace/tantalus-bibles-pass8-recovery-20261210",
+    "originalCheckoutRemainsFrozen": true,
+    "modifiedPathsBeforeProofRegeneration": [
+      "scripts/qa-alien-isolation-integration.py",
+      "scripts/qa-audio-native-v162.py",
+      "scripts/qa-campaign-convoy-v161.py",
+      "scripts/qa-campaign-lethe-v163.py",
+      "scripts/qa-covenant-v011.py",
+      "scripts/qa-native-rig-catalog-v163.py",
+      "scripts/qa-native-rig-catalog-v165.py",
+      "scripts/qa-river-of-pain.py",
+      "scripts/qa-trials-continuity-v163.py",
+      "scripts/qa-xeno-trials-capture-v163.py",
+      "scripts/verify-audit-v143.mjs"
+    ],
+    "runtimeDirectoriesChanged": [],
+    "changedPathsIntersectingCa7PublicManifest": [],
+    "publicArtifactByteEqualityAfterNewBuild": "NOT_VERIFIED_YET",
+    "cacheTargets": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "scope": "name-filtered Reviewed scene art cases",
+      "log": "/workspace/work/pass8-ci-fixes-ca7/cache-target-isolated-r7.log"
+    },
+    "terminalOracleV211": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "scope": "WORK candidate on real CI capture and negative mutations, imports rebound to R7",
+      "log": "/workspace/work/pass8-retro/trials/ci-ca7-static/v211-terminal/R7_NODE_EXECUTION.log"
+    },
+    "isolationController": {
+      "candidateRuns": 1,
+      "checks": 27,
+      "pass": 27,
+      "arrivalDistance": 7.2395,
+      "nativeGestures": 4,
+      "existingAssertionsIterationsThresholdAndBudgetFormulaPreserved": true,
+      "physicalWallHoldObservedMaximumMs": 226,
+      "physicalWallCap180MsCertified": false,
+      "originalCanonicalCa7RemainsFailed": true,
+      "receipt": "/workspace/work/pass8-final-build/isolation-controller-candidate-1/CANDIDATE_HANDOFF.json"
+    },
+    "nativeReplaysAfterRecovery": "NOT_RUN",
+    "globalAfterRecovery": "NOT_RUN"
+  },
+  "remoteCiCa7": {
+    "status": "PARTIAL_READONLY_SNAPSHOTS",
+    "latestPointer": "/workspace/work/pass8-validation/remote-ci-ca7-pr92/LATEST.json",
+    "sourceHead": "ca7d632b128e1d18552da57e0cc8f00f54f1e3bb",
+    "mergeCheckout": "9a12287cf8debf5c8f346452c4242cc2107fc96a",
+    "mergeAndHeadTreesEqual": true,
+    "knownFailingChecks": 7,
+    "vercelSeparateFailure": "24h build rate limit",
+    "resultsNotTransferredToRecovery": true
   }
 }

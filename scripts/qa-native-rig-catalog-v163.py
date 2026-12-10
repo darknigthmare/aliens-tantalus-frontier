@@ -111,8 +111,10 @@ with sync_playwright() as pw:
    if admission['pending']:
     # The first result callback can precede the first non-neutral RAF. Observe
     # the next actual native pose; never assign an outro clock or engine state.
-    participant=next(x['participant'] for x in admission['checks'] if x.get('pending'))
+    awaiting=next(x for x in admission['checks'] if x.get('pending'))
+    participant=awaiting['participant']
     expected={key:participant[key] for key in ['fighterId','sequenceId','rigId']}
+    expected['key']=awaiting['key']
     page.wait_for_function('async expected=>{const oracle=('+TERMINAL_ADMISSION_JS+');return (await oracle({state:rigRuntime.getState(),fighterId:expected.fighterId,expected})).ok}',arg=expected,polling='raf',timeout=25000)
     terminal=page.evaluate("()=>({state:rigRuntime.getState(),results:structuredClone(rigResults),png:document.querySelector('#arena').toDataURL('image/png')})")
     admission=page.evaluate(TERMINAL_ADMISSION_JS,{'state':terminal['state'],'fighterId':rig['fighterId'],'expected':expected})

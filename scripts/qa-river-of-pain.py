@@ -148,7 +148,7 @@ def main():
                 check("Slashless wrapper resolves its stylesheet",
                       page.locator('link[rel="stylesheet"]').evaluate("(el)=>el.href")==base+ROUTE+"integration.css")
                 check("Slashless wrapper resolves its integration script",
-                      page.locator('script[type="module"]').evaluate("(el)=>el.src")==base+ROUTE+"integration.js")
+                      page.locator('script[type="module"][src="/dlc/fleuve-de-la-douleur/integration.js"]').evaluate("(el)=>el.src")==base+ROUTE+"integration.js")
                 # ROP_APP becomes available before the iframe's load event.
                 # Wait for the real shell handler while its PNG requests finish.
                 page.locator("#river-loading").wait_for(state="hidden",timeout=30000)

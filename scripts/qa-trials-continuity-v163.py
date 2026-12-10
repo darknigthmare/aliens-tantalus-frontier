@@ -508,6 +508,10 @@ def run_exit(page, args, out, report, check, capture, player_id, index):
     form.locator('[name="opponentId"]').select_option('prowler')
     form.locator('[name="requestedRules"]').select_option('one-hp')
     page.locator('[data-xt="confirm-target"]').click()
+    # V250 keeps roster filters in a native, initially collapsed details panel.
+    filters = page.locator('[data-xt="stable"] .xt-roster-filters')
+    if filters.get_attribute('open') is None:
+        filters.locator('summary').click()
     page.locator('[data-xt="family"]').select_option('all')
     page.locator('[data-xt="search"]').fill(next(f['label'] for f in roster if f['id'] == player_id))
     page.locator('[data-xt-fighter="' + player_id + '"]').click()
