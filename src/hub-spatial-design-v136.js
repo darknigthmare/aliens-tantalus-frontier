@@ -297,7 +297,7 @@ export function withHubSpatialDesignV136(Base) {
       const portal = getHubRecessedPortalV136({ x: door.x - width / 2, y: floor - height, w: width, h: height });
       const b = portal.target, progress = Math.max(0, Math.min(1, finite(door.progress)));
       ctx.save();
-      const interior = drawHubElevatorDoorV142(ctx, image, b, progress);
+      const interior = drawHubElevatorDoorV142(ctx, image, b, progress, {materialPainter:this.paintHubDecorElevatorCabinV195?.bind(this)});
       const playerX = this.player ? this.player.x + this.player.w / 2 : Number.NaN;
       if (Math.abs(playerX - door.x) < 520 && door.shaftLabel) {
         ctx.font = '700 10px ui-monospace, monospace';

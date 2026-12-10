@@ -1,5 +1,6 @@
 import { getHubSupportPlanesV139 } from './hub-support-planes-v139.js';
 import { HUB_ANNEX_STATION_ATLAS_V139, getHubAnnexStationCellV139 } from './hub-annex-station-atlas-v139.js';
+import { getHubDecorStationCellV195 } from './hub-decor-stations-v195.js';
 
 /** Runtime views replace the ten legacy station illustrations together with
  * their bound prop, physical top and interaction bounds. The registry remains
@@ -20,7 +21,7 @@ export function getHubAnnexRuntimeGeometryV139(annex){
   // Preserve copied runtime views and opaque future descriptors. A caller may
   // add xStart for world translation without applying another image/layout fit.
   if(annex.annexRuntimeGeometryV139)return annex;
-  const cell=getHubAnnexStationCellV139(annex.id),bounds=annex.station?.bounds;
+  const legacyCell=getHubAnnexStationCellV139(annex.id),cell=getHubDecorStationCellV195(annex.id)||legacyCell,bounds=annex.station?.bounds;
   if(!HUB_ANNEX_STATION_ATLAS_V139.admitted||!cell||!valid(cell.source)||!valid(bounds)
     ||!Array.isArray(annex.props)||!Array.isArray(annex.colliders))return annex;
   const support=getHubSupportPlanesV139(annex);
@@ -47,19 +48,27 @@ export function getHubAnnexRuntimeGeometryV139(annex){
   const runtimeCollider=Object.freeze({...collider,...physicalBounds});
   const footprint={x:physicalBounds.x,y:support.walkY-1,w:physicalBounds.w,h:1,
     supportY:support.walkY,plane:'rear-service',depthDx:0,depthDy:0};
-  const placement=freeze({schema:139,roomId:annex.id,asset:HUB_ANNEX_STATION_ATLAS_V139.asset,
+  // Keep the native interaction envelope while the source and its physical
+  // cap/mattress change together. Entry IDs, returns and E reach stay stable.
+  const oldScale=legacyCell?Math.min(bounds.w/legacyCell.source.w,bounds.h/legacyCell.source.h):scale;
+  const oldRender=legacyCell?{x:bounds.x+(bounds.w-legacyCell.source.w*oldScale)/2,
+    y:support.walkY-legacyCell.footSourceY*oldScale,w:legacyCell.source.w*oldScale,h:legacyCell.source.h*oldScale}:renderBounds;
+  const placement=freeze({schema:cell.asset?195:139,roomId:annex.id,asset:cell.asset||HUB_ANNEX_STATION_ATLAS_V139.asset,
     cellId:cell.id,source:{...source},sourceBounds:rect(bounds),renderBounds,
     supportY:support.walkY,footSourceY:cell.footSourceY,scale,
     physicalBounds,physicalFootprint:footprint,footprint,
-    interactionBounds:{x:renderBounds.x-72,y:renderBounds.y-34,w:renderBounds.w+144,h:renderBounds.h+62},
+    interactionBounds:{x:oldRender.x-72,y:oldRender.y-34,w:oldRender.w+144,h:oldRender.h+62},
     interactionPolicy:'native-station-bounds-with-horizontal72-and-vertical34-28-margin',
     colliders:[runtimeCollider],usefulSurface,usefulSurfaces:usefulSurface?[usefulSurface]:[],
-    capacity:cell.capacity||null,capacitySources:surfaceSource?{
+    capacity:cell.capacity||null,...(usefulSurface&&cell.openClearanceHeight?{
+      interiorBounds:{x:usefulSurface.bounds.x,y:usefulSurface.supportY-cell.openClearanceHeight,
+        w:usefulSurface.bounds.w,h:cell.openClearanceHeight}}:{}),capacitySources:surfaceSource?{
       source:{...surfaceSource},minimumUsableLength:cell.minimumUsableLength||null,
       usefulLength:usefulSurface.bounds.w,usefulHeight:support.walkY-usefulSurface.supportY
     }:null,
     opaqueFoot:{x0:physicalBounds.x,x1:physicalBounds.x+physicalBounds.w,y:support.walkY,sourceY:cell.footSourceY},
-    view:'strict-side',artProjection:cell.projection,sourceStatus:'reviewed-original-frontal-annex-stations',
+    view:'strict-side',artProjection:cell.projection,sourceStatus:cell.sourceStatus||'reviewed-original-frontal-annex-stations',
+    ...(cell.asset?{decorStationV195:{cellId:cell.id,asset:cell.asset,role:cell.role,exact:false}}:{}),
     registryPreserved:true,coordinatePolicy:'station-art-prop-collision-and-interaction-together'});
   const runtime=Object.freeze({...annex,
     station:Object.freeze({...annex.station,bounds:Object.freeze({...bounds,...renderBounds})}),

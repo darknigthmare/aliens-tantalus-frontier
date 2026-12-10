@@ -19,6 +19,7 @@ import { HUB_ENVIRONMENT_ATLAS_V134 } from '../src/hub-environment-atlas-v134.js
 import { HUB_FURNITURE_ATLAS_V139 } from '../src/hub-furniture-atlas-v139.js';
 import { HUB_SURFACE_DETAILS_ATLAS_V139 } from '../src/hub-surface-details-atlas-v139.js';
 import { reviseHubAnnexFurnishingsV139 } from '../src/hub-furnishing-annex-revisions-v139.js';
+import { TANTALUS_INTERIOR_LAYOUT_V195 } from '../src/tantalus-interior-layout-v195.js';
 
 const rooms=[...HUB_DECKS.flatMap(deck=>deck.rooms),...HUB_ANNEXES_V87,...HUB_SHIP_SPACES_V137];
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -173,7 +174,9 @@ test('all 35 production plans retain their equipment while clearing the 18 actua
   const cryo=rooms.find(room=>room.id==='cryo-bay');
   const restoredTrolley=getHubRoomLifePlanV136(cryo,optionsFor(cryo)).items.find(item=>item.role==='stasis-supplies');
   assert.ok(restoredTrolley);assert.equal(restoredTrolley.cell,'medical-trolley');
-  assert.equal(restoredTrolley.support,'rear-floor');near(restoredTrolley.x-cryo.xStart,167);assert.equal(restoredTrolley.w,48);
+  assert.equal(restoredTrolley.support,'rear-floor');
+  near(restoredTrolley.x-cryo.xStart,TANTALUS_INTERIOR_LAYOUT_V195['cryo-bay'].furnishings['stasis-supplies'].x-cryo.xStart);
+  assert.equal(restoredTrolley.w,48);
   const oldSlots=getHubRoomLifePlanV136(cryo,{...optionsFor(cryo),legacySupplyOverrides:{
     'capsule-supplies':{y:300},'stasis-service-kit':{y:300}
   }});

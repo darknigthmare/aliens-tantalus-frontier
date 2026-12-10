@@ -9,7 +9,7 @@ import { HUB_ANNEXES_V137 } from '../src/hub-annex-registry-v137.js';
 import { getHubAnnexRuntimeGeometryV139 } from '../src/hub-annex-runtime-geometry-v139.js';
 import { getHubRoomLifePlanV136 } from '../src/hub-room-life-v136.js';
 import { drawHubRoomServiceDetailsV165 } from '../src/hub-room-service-details-v165.js';
-import { HUB_BATCH_DETAIL_KINDS_V168, drawHubRoomBatchDetailsV168 } from '../src/hub-room-batch-details-v168.js';
+import { HUB_BATCH_DETAIL_KINDS_V168, HUB_ROOM_BATCH_DETAILS_V168, drawHubRoomBatchDetailsV168 } from '../src/hub-room-batch-details-v168.js';
 import { HUB_PROP_ATLAS_V136 } from '../src/hub-prop-atlas-v136.js';
 import { HUB_FURNISHING_ATLAS_V137 } from '../src/hub-furnishing-atlas-v137.js';
 import { HUB_DECOR_EQUIPMENT_ASSETS_V194, HUB_DECOR_EQUIPMENT_KINDS_V194, HUB_DECOR_EQUIPMENT_MATERIALS_V194,
@@ -53,13 +53,19 @@ test('equipment materials sample unchanged documented originals, with bounded cr
   assert.deepEqual([...HUB_DECOR_EQUIPMENT_KINDS_V194.batch, ...HUB_DECOR_EQUIPMENT_KINDS_V194.retainedAtlas].sort(), [...HUB_BATCH_DETAIL_KINDS_V168].sort());
 });
 
-test('all 31 real service assemblies and 87 primitive batch bodies receive raster material inside their native clips', () => {
-  const serviceIds = new Set(), batchIds = new Set(), atlasIds = new Set(), activeKinds = new Set();
+test('31 services and all 85 admitted primitive bodies paint; only the two reviewed hangar IDs remain outside the new craft clearance', () => {
+  const serviceIds = new Set(), batchIds = new Set(), atlasIds = new Set(), activeKinds = new Set(), omittedIds = [];
+  const reviewedOmissions = [
+    { id: 'T168-E02', kind: 'hydraulic-accumulator', bounds: { x: 640, y: 350, w: 80, h: 56 }, reason: 'existing-reservation', conflicts: ['parked-vehicle'] },
+    { id: 'T168-E03', kind: 'battery-charger', bounds: { x: 800, y: 350, w: 80, h: 56 }, reason: 'existing-reservation', conflicts: ['parked-vehicle'] }
+  ];
   for (const composition of compositions) {
     const before = structuredClone(composition), a = fixture(), b = fixture();
     const service = drawHubRoomServiceDetailsV165(a.ctx, composition.serviceDetailsV165, { time: 23, equipmentPainter: painter });
     const batch = drawHubRoomBatchDetailsV168(b.ctx, composition.batchDetailsV168, { images, equipmentPainter: painter });
     assert.equal(batch.pending.length, 0);
+    assert.deepEqual(batch.omitted, composition.roomId === 'dropship-hangar' ? reviewedOmissions : [], composition.roomId);
+    omittedIds.push(...batch.omitted.map(item => item.id));
     for (const receipt of service.rasterParts) {
       const item = service.items.find(item => item.id === receipt.itemId); serviceIds.add(item.id);
       for (const region of receipt.regions) assert.ok(inside(region, item.mountBounds), `${item.id}:${receipt.part}`);
@@ -76,7 +82,12 @@ test('all 31 real service assemblies and 87 primitive batch bodies receive raste
     }
     assert.deepEqual(composition, before); a.balanced(); b.balanced();
   }
-  assert.equal(rooms.length, 35); assert.equal(serviceIds.size, 31); assert.equal(batchIds.size, 87); assert.equal(atlasIds.size, 13);
+  const authoredPrimitives = HUB_ROOM_BATCH_DETAILS_V168.filter(item => !HUB_DECOR_EQUIPMENT_KINDS_V194.retainedAtlas.includes(item.kind));
+  assert.equal(authoredPrimitives.length, 87, 'The original 87 primitive installations remain authored.');
+  assert.deepEqual(omittedIds.sort(), ['T168-E02', 'T168-E03']);
+  assert.deepEqual([...batchIds].sort(), authoredPrimitives.filter(item => !omittedIds.includes(item.id)).map(item => item.id).sort());
+  assert.equal(rooms.length, 35); assert.equal(serviceIds.size, 31); assert.equal(batchIds.size, 85); assert.equal(atlasIds.size, 13);
+  assert.equal(batchIds.size + atlasIds.size + omittedIds.length, HUB_ROOM_BATCH_DETAILS_V168.length);
   assert.equal(activeKinds.size, 36); assert.equal(activeKinds.has('laundry-bins'), false); assert.equal(activeKinds.has('pipe-manifold'), false);
 });
 

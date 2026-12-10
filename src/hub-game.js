@@ -279,10 +279,11 @@ export function buildHubObstacleGeometryV87(deckIndex) {
   if (vehicleBay) {
     const actor = resolveHubVehicleArtV58(vehicleBay.id).vehicle;
     const placement = getHubVehiclePlacementV136(vehicleBay, actor);
-    const bounds = placement?.collisionBounds || actor.collisionBounds;
-    geometry.push(hubRearPropColliderV133({
+    const segments = placement?.schema === 195 ? placement.collisionSegments : [placement?.collisionBounds || actor.collisionBounds];
+    for (const bounds of segments) geometry.push(hubRearPropColliderV133({
       x: placement ? bounds.x : vehicleBay.xStart + bounds.x, y: bounds.y, w: bounds.w, h: bounds.h,
-      roomId: vehicleBay.id, role: 'vehicle-hull', actorId: actor.id, collisionOnly: true
+      ...(placement?.schema === 195 ? {id:bounds.id} : {}),
+      roomId: vehicleBay.id, role: bounds.role || 'vehicle-hull', actorId: actor.id, collisionOnly: true
     }));
   }
   return geometry;
@@ -1204,7 +1205,7 @@ export class HubGame {
   drawDoor(ctx, door, phase = 'front') {
     const presentationMode = getHubRoomPresentationV119(door.roomId || this.currentRoom()).presentationMode;
     if (!door.lift && drawHubBulkheadDepthV134(ctx, door, { phase,
-      presentationMode,
+      materialPainter:this.paintHubDecorMetalV195?.bind(this),presentationMode,
       playerCenterX: this.player ? this.player.x + this.player.w / 2 : null })) {
       this.bulkheadDrawnV134 ||= new Map();
       const previous = this.bulkheadDrawnV134.get(door.id), phases = phase === 'back' ? [] : previous?.drawnPhases || [];

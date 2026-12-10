@@ -367,7 +367,8 @@ function drawEquipment(ctx, entry, accent, housingPainter = null) {
 export function drawHubRoomDressingV134(ctx, room, { images = new Map(), resolveDrawable = resolveSpriteDrawableV134, doors, ladders, composition: authoredComposition = null, decorPainter = null, fittingHousingPainter = null } = {}) {
   const composition = authoredComposition || resolveHubRoomDressingV134(room, { doors, ladders });
   if (!ctx || !composition) return false;
-  ctx.save();ctx.beginPath();ctx.rect(composition.start + 112, composition.top, composition.width - 224, composition.floorY - composition.top);ctx.clip();
+  const paintBounds=composition.interiorLayoutV195?.paintBounds||{x:composition.start+112,y:composition.top,w:composition.width-224,h:composition.floorY-composition.top};
+  ctx.save();ctx.beginPath();ctx.rect(paintBounds.x,paintBounds.y,paintBounds.w,paintBounds.h);ctx.clip();
   const rendered = [];
   for (const entry of composition.items) {
     const replacement = decorPainter?.(ctx, entry, { roomId: room.id });

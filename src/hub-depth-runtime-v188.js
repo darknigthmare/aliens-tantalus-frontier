@@ -331,7 +331,7 @@ export function withHubDepthRoomsV188(Base) {
     }
     drawDepthOccluderV188(ctx, occluder) {
       if (occluder.kind === 'dropship') {
-        const { placement } = occluder, image = super.ensureHubLifeAssetsV136?.().get(placement.asset);
+        const { placement } = occluder, image = this.ensureHubLifeAssetsV136?.().get(placement.asset);
         if (!ready(image)) return;
         const source = placement.source, target = occluder.box;
         ctx.drawImage(resolveSpriteDrawableV134(image), source.x, source.y, source.w, source.h, target.x, target.y, target.w, target.h);

@@ -1,3 +1,5 @@
+import { HUB_DECOR_VEHICLE_ASSETS_V195 } from './hub-decor-vehicles-v195.js';
+import { reviseTantalusInteriorCompositionV195, reviseTantalusSupportedDetailsV195 } from './tantalus-interior-layout-v195.js';
 import { HUB_ROOM_DRESSING_V134, drawHubRoomDressingV134 } from './hub-room-dressing-v134.js';
 import { getHubSpatialPlanV136, hubSpatialPlacementClearV136 } from './hub-spatial-design-v136.js';
 import { getHubVehiclePlacementV136 } from './hub-prop-placements-v136.js';
@@ -110,6 +112,7 @@ export function getHubRoomLifePlanV136(room,options={}) {
   const definition=HUB_ROOM_LIFE_V136[room?.id],original=HUB_ROOM_DRESSING_V134[room?.id];
   const complete=composition=>{
     if(!composition)return composition;
+    composition=reviseTantalusInteriorCompositionV195(room,composition);
     const detailed={...composition,workstationDetailsV139:getHubWorkstationDetailPlanV139(room,composition),clinicalBayV139:getHubClinicalBayPlanV139(room,composition)};
     const serviced={...detailed,serviceDetailsV165:getHubRoomServiceDetailPlanV165(room,detailed)};
     const batched={...serviced,batchDetailsV168:getHubRoomBatchDetailPlanV168(room,serviced)};
@@ -205,7 +208,7 @@ export function drawHubRoomLifeV136(ctx,room,{images=new Map(),time=0,reducedMot
   drawHubFurnishingMountsV137(ctx,composition);
   const rendered=drawHubRoomDressingV134(ctx,room,{images,composition,decorPainter:options.decorPainter,fittingHousingPainter:options.fittingHousingPainter});
   const paintedRoles=new Set(rendered.items.map(entry=>entry.role));
-  const detailPlan={...composition.workstationDetailsV139,items:composition.workstationDetailsV139.items.filter(item=>item.hostType==='native'||paintedRoles.has(item.hostRole))};
+  const detailPlan=reviseTantalusSupportedDetailsV195(room.id,{...composition.workstationDetailsV139,items:composition.workstationDetailsV139.items.filter(item=>item.hostType==='native'||paintedRoles.has(item.hostRole))},rendered.items);
   const surfaceDetails=drawHubWorkstationDetailsV139(ctx,detailPlan,{images,hostType:'furnishing'});
   const missingHostDetails=composition.workstationDetailsV139.items.filter(item=>item.hostType==='furnishing'&&!paintedRoles.has(item.hostRole)).map(item=>item.role);
   ctx.save();ctx.beginPath();ctx.rect(composition.start+112,composition.top,composition.width-224,composition.floorY-composition.top);ctx.clip();
@@ -243,7 +246,8 @@ export function withHubRoomLifeV136(Base) {
         ctx.save();
         if(entry.kind==='station-prop'&&this.nearestInteraction()?.id===entry.id){ctx.shadowColor='rgba(226,203,121,.62)';ctx.shadowBlur=8;}
         if(entry.kind==='electrical')ctx.globalAlpha=this.reducedMotion?.78:Math.max(.38,Math.min(.94,.64+Math.sin(this.animationTime*13)*.22));
-        ctx.drawImage(resolveSpriteDrawableV134(image),source.x,source.y,source.w,source.h,target.x,target.y,target.w,target.h);ctx.restore();
+        const booth=this.paintHubDecorBoothV195?.(ctx,entry,target);
+        if(!booth)ctx.drawImage(resolveSpriteDrawableV134(image),source.x,source.y,source.w,source.h,target.x,target.y,target.w,target.h);ctx.restore();
         if(dropship){this.hubVehiclesRenderedV136||=new Map();this.hubVehiclesRenderedV136.set(entry.id,placement);}
       }
       ctx.restore();return true;
@@ -252,19 +256,19 @@ export function withHubRoomLifeV136(Base) {
       if(this.editorPlaytest)return super.drawVehicleBayActorV58(ctx,room);
       const actor=resolveHubVehicleArtV58(room.id)?.vehicle,placement=getHubVehiclePlacementV136(room,actor);
       if(!placement)return super.drawVehicleBayActorV58(ctx,room);
-      const image=this.vehicleArtImages?.get(actor.asset);if(!ready(image))return;
-      const source=actor.sourceOpaqueBounds,target=placement.renderBounds;
+      const image=placement.asset?this.ensureHubLifeAssetsV136().get(placement.asset):this.vehicleArtImages?.get(actor.asset);if(!ready(image))return;
+      const source=placement.source||actor.sourceOpaqueBounds,target=placement.renderBounds;
       ctx.save();
       if(this.nearestInteraction()?.id===actor.id){ctx.shadowColor='rgba(126,211,153,.36)';ctx.shadowBlur=5;}
-      ctx.drawImage(resolveSpriteDrawableV134(image),source.x+actor.sourceCell.column*actor.sheet.cellWidth,
-        source.y+actor.sourceCell.row*actor.sheet.cellHeight,source.w,source.h,target.x,target.y,target.w,target.h);ctx.restore();
+      ctx.drawImage(resolveSpriteDrawableV134(image),source.x+(placement.source?0:actor.sourceCell.column*actor.sheet.cellWidth),
+        source.y+(placement.source?0:actor.sourceCell.row*actor.sheet.cellHeight),source.w,source.h,target.x,target.y,target.w,target.h);ctx.restore();
       this.hubVehiclesRenderedV136||=new Map();this.hubVehiclesRenderedV136.set(actor.id,placement);
     }
     ensureHubLifeAssetsV136(){
       if(!this.hubLifeImagesV136){
         this.hubLifeImagesV136=new Map(this.propImages||[]);
         if(typeof globalThis.Image==='function'){
-          for(const asset of [HUB_SERVICE_PROP_ATLAS_V136.asset,HUB_FURNISHING_ATLAS_V137.asset,HUB_FURNITURE_ATLAS_V139.asset,HUB_SURFACE_DETAILS_ATLAS_V139.asset,HUB_DROPSHIP_HANGAR_ART_V139.asset]){
+          for(const asset of [HUB_SERVICE_PROP_ATLAS_V136.asset,HUB_FURNISHING_ATLAS_V137.asset,HUB_FURNITURE_ATLAS_V139.asset,HUB_SURFACE_DETAILS_ATLAS_V139.asset,HUB_DROPSHIP_HANGAR_ART_V139.asset,...HUB_DECOR_VEHICLE_ASSETS_V195.map(a=>a.path)]){
             const image=new Image();image.decoding='async';image.src=asset;this.hubLifeImagesV136.set(asset,image);
           }
         }
@@ -278,6 +282,7 @@ export function withHubRoomLifeV136(Base) {
         vents:room.world?room.vents||[]:this.v51Vents||[],
         occluders:room.world?room.occluders||[]:this.v51Occluders||[],
         platforms:room.world?room.platforms||[]:(this.v51Platforms||[]).filter(p=>p.x<room.xEnd&&p.x+p.w>room.xStart)};
+      this.prepareTantalusDoorBaysV195?.(ctx,room);
       const report=drawHubRoomLifeV136(ctx,room,options);
       if(report){this.hubRoomLifeRenderedV136||=new Map();this.hubRoomLifeRenderedV136.set(room.id,report);
         this.hubWorkstationDetailPlansV139||=new Map();this.hubWorkstationDetailPlansV139.set(room.id,report.workstationDetailsV139.plan);}

@@ -1,0 +1,3415 @@
+{
+  "schema": 195,
+  "status": "browser-verified-reference-adaptation;not-canon-exact",
+  "baselineRevision": "6480506ec7ad418cdd2a587694ebcf4c0ea4f58b",
+  "testedRevision": "6480506ec7ad418cdd2a587694ebcf4c0ea4f58b",
+  "testedRevisionAfter": "6480506ec7ad418cdd2a587694ebcf4c0ea4f58b",
+  "sourceExact": false,
+  "canonExact": false,
+  "evidenceBundle": "final-aggregate",
+  "evidencePolicy": "Artifacts remain outside checkout and public build; filenames below refer to that external review bundle.",
+  "counts": {
+    "spaces": 35,
+    "renderingFixtures": 38,
+    "nativeChecks": 10,
+    "nativeCanvasCaptures": 19,
+    "newPngs": 10,
+    "observedRasters": 81,
+    "sourcePinsPerSegment": 1093,
+    "productPins": 1092,
+    "qaScriptHashes": {
+      "gallery": "12431eb918baa275feca0691e5c3e8e98fea063d00a6cb8434229c503e5d8074",
+      "movement": "d8dbc1dddd066c802f86307b5ae3d4ccf4d7ce8d8fe202e40823cd0c2ab33a04",
+      "actions": "e0eab7bb69862d6da67aefe5ea8f6d8905a4a4d281fe3c33fc1711dcc018341f"
+    },
+    "pageErrors": 0,
+    "failedAssetResponses": 0,
+    "requestFailures": 0
+  },
+  "proof": {
+    "status": "passed",
+    "sourcePinsEqualWithinEachSegment": true,
+    "productPinsEqualAcrossSegments": true,
+    "aggregation": {
+      "receiptKind": "explicit-aggregation-of-rendering-and-native-segments;not-an-all-mode-CLI-success",
+      "productPinCount": 1092,
+      "sourcePinsPerSegment": 1093,
+      "productPinsEqual": true,
+      "qaScriptHashes": {
+        "gallery": "12431eb918baa275feca0691e5c3e8e98fea063d00a6cb8434229c503e5d8074",
+        "movement": "d8dbc1dddd066c802f86307b5ae3d4ccf4d7ce8d8fe202e40823cd0c2ab33a04",
+        "actions": "e0eab7bb69862d6da67aefe5ea8f6d8905a4a4d281fe3c33fc1711dcc018341f"
+      },
+      "scriptDifferences": [
+        "Movement pilot holds W until native endpoint drive stops (grounded&&!climbing), rather than releasing at first exact feet contact.",
+        "Action pilot expects native APC vehicle catalogue and returns through hub navigation; UD4L uses archived rear approach x220 plus native S, waits for native NPC priority to clear, then its flight dialogue and cancel."
+      ],
+      "segments": [
+        {
+          "bundle": "final-interior-4",
+          "originalCliStatus": "failed",
+          "verifiedSubset": "38rendering fixtures /35spaces; all geometry and semantic assertions completed",
+          "closure": "gallery-closure.json",
+          "sourcePins": "source-pins-gallery-closure.json",
+          "failure": "native pilot released W before ladder endpoint drive stopped"
+        },
+        {
+          "bundle": "final-native-5",
+          "originalCliStatus": "failed",
+          "verifiedSubset": "four native highest-deck routes plus moved-cryo hatch E entry/return",
+          "closure": "routes-closure.json",
+          "sourcePins": "source-pins-route-closure.json",
+          "failure": "pilot expected APC dialogue instead of native vehicle catalogue"
+        },
+        {
+          "bundle": "final-actions-7",
+          "originalCliStatus": "passed",
+          "verifiedSubset": "APC and UD4L native E inspections; wake; real mattress jump; old-canopy resume",
+          "sourcePins": "source-pins.json"
+        }
+      ]
+    },
+    "sourcePinFileSha256": "50e0f68da1f93442991ad616ab5d412ef2caa5ea8348ab9064f661119ed32502",
+    "files": [
+      "report.json",
+      "source-pins.json",
+      "consumer-index.json",
+      "semantic-receipts.json",
+      "geometry-comparison.json",
+      "asset-manifest.json",
+      "index.html",
+      "contact-sheet-35.png"
+    ],
+    "nativeChecks": [
+      {
+        "id": "cryo-bay-native-high",
+        "status": "passed",
+        "method": "Declared floor fixture followed by native held W and horizontal movement; no actor pose mutation after start",
+        "steps": [
+          {
+            "type": "climb",
+            "y": 500
+          },
+          {
+            "type": "move",
+            "x": 4448
+          },
+          {
+            "type": "climb",
+            "y": 376
+          }
+        ],
+        "start": {
+          "x": 4318,
+          "y": 532,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        },
+        "upper": {
+          "x": 4448.000627754969,
+          "y": 284,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        },
+        "expectedFeetY": 376
+      },
+      {
+        "id": "cryo-moved-hatch",
+        "status": "passed",
+        "method": "Native floor start then W/D ladders, crouch+D to real hatch contact, E enter and return. No vent actor or later coordinate injection.",
+        "hatchId": "cryo-vent",
+        "hatchX": 4640,
+        "contact": {
+          "x": 4605.744462651412,
+          "y": 284,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        },
+        "transit": {
+          "schema": 62,
+          "networkId": "hub-uss-tantalus-v62",
+          "actor": {
+            "id": "hub-player-v62",
+            "ventActorKind": "player",
+            "position": {
+              "x": 7554,
+              "y": 348,
+              "depth": 3
+            },
+            "ventTransit": {
+              "schema": 62,
+              "networkId": "hub-uss-tantalus-v62",
+              "actorId": "hub-player-v62",
+              "actorKind": "player",
+              "phase": "at-node",
+              "entryId": "hub-cryo-bay-entrance",
+              "entryNodeId": "hub-cryo-bay",
+              "currentNodeId": "hub-cryo-bay",
+              "edgeId": null,
+              "fromNodeId": null,
+              "toNodeId": null,
+              "selectedExitId": null,
+              "progress": 0,
+              "elapsedMs": 0,
+              "transitionMs": 480,
+              "travelledDistance": 0,
+              "routeNodeIds": [
+                "hub-cryo-bay"
+              ]
+            }
+          },
+          "entryContext": {
+            "deck": 0,
+            "roomId": "cryo-bay",
+            "positionX": 4605.744462651412
+          }
+        },
+        "returned": {
+          "x": 4578,
+          "y": 284,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        }
+      },
+      {
+        "id": "vehicle-bay-native-high",
+        "status": "passed",
+        "method": "Declared floor fixture followed by native held W and horizontal movement; no actor pose mutation after start",
+        "steps": [
+          {
+            "type": "climb",
+            "y": 370
+          },
+          {
+            "type": "move",
+            "x": 4090
+          }
+        ],
+        "start": {
+          "x": 3998,
+          "y": 532,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        },
+        "upper": {
+          "x": 4107.230963940082,
+          "y": 278,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        },
+        "expectedFeetY": 370
+      },
+      {
+        "id": "reactor-native-high",
+        "status": "passed",
+        "method": "Declared floor fixture followed by native held W and horizontal movement; no actor pose mutation after start",
+        "steps": [
+          {
+            "type": "climb",
+            "y": 492
+          },
+          {
+            "type": "move",
+            "x": 1798
+          },
+          {
+            "type": "climb",
+            "y": 328
+          },
+          {
+            "type": "move",
+            "x": 1640
+          }
+        ],
+        "start": {
+          "x": 2018,
+          "y": 532,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        },
+        "upper": {
+          "x": 1617.7726910431606,
+          "y": 236,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        },
+        "expectedFeetY": 328
+      },
+      {
+        "id": "life-support-native-high",
+        "status": "passed",
+        "method": "Declared floor fixture followed by native held W and horizontal movement; no actor pose mutation after start",
+        "steps": [
+          {
+            "type": "climb",
+            "y": 500
+          },
+          {
+            "type": "move",
+            "x": 3178
+          },
+          {
+            "type": "climb",
+            "y": 376
+          },
+          {
+            "type": "move",
+            "x": 3240
+          }
+        ],
+        "start": {
+          "x": 2788,
+          "y": 532,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        },
+        "upper": {
+          "x": 3259.8011393849715,
+          "y": 284,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        },
+        "expectedFeetY": 376
+      },
+      {
+        "id": "vehicle-bay-m577-apc-native-E-inspection",
+        "status": "passed",
+        "method": "Declared start inside archived648 E envelope, native S depth approach for dropship, physical nearestInteraction and real E; original action opens the native vehicle catalogue or flight dialogue, then native hub navigation/cancel. No station remote call and no departure choice.",
+        "oldInteractionBounds": {
+          "x": 4258,
+          "y": 416.8695652173913,
+          "w": 424,
+          "h": 207.1304347826087
+        },
+        "before": {
+          "x": 4598,
+          "y": 532,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        },
+        "action": {
+          "id": "vehicle-bay-m577-apc",
+          "roomId": "vehicle-bay",
+          "action": "navigate:vehicles",
+          "vehicleId": "vehicle-001-m577-armored-personnel-carrier",
+          "deck": 2
+        },
+        "inspectionUi": "passages/vehicle-bay-m577-apc-inspection-ui.png",
+        "returned": {
+          "x": 4598,
+          "y": 532,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        }
+      },
+      {
+        "id": "dropship-hangar-ud4l-native-E-inspection",
+        "status": "passed",
+        "method": "Declared start inside archived648 E envelope, native S depth approach for dropship, physical nearestInteraction and real E; original action opens the native vehicle catalogue or flight dialogue, then native hub navigation/cancel. No station remote call and no departure choice.",
+        "oldInteractionBounds": {
+          "x": 118,
+          "y": 407.1676300578035,
+          "w": 784,
+          "h": 216.83236994219652
+        },
+        "before": {
+          "x": 220,
+          "y": 532,
+          "w": 44,
+          "h": 92,
+          "z": -50.62499999999946
+        },
+        "action": {
+          "id": "dropship-hangar-ud4l",
+          "roomId": "dropship-hangar",
+          "action": "navigate:operations",
+          "vehicleId": "vehicle-009-ud-4l-cheyenne-dropship",
+          "deck": 3
+        },
+        "inspectionUi": "passages/dropship-hangar-ud4l-inspection-ui.png",
+        "returned": {
+          "x": 220,
+          "y": 532,
+          "w": 44,
+          "h": 92,
+          "z": -50.62499999999946
+        }
+      },
+      {
+        "id": "cryo-wake",
+        "method": "Real UI import of new-timeline fixture, native Escape dismissal of directed beat/cinematic, native E wake action",
+        "before": {
+          "x": 4560,
+          "y": 532,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        },
+        "phase": "medical",
+        "status": "passed"
+      },
+      {
+        "id": "cryo-mattress-jump",
+        "method": "Native Space+A from floor, gravity lands on reviewed physical mattress; no actor teleport after start",
+        "player": {
+          "x": 4684.496661577971,
+          "y": 518.768115942029,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        },
+        "supportY": 610.768115942029,
+        "status": "passed"
+      },
+      {
+        "id": "cryo-old-canopy-resume",
+        "method": "Explicit old-save height535.52 resumes under native gravity to actual mattress610.768; no invented support or position injection after start",
+        "oldFeetY": 535.5217391304348,
+        "player": {
+          "x": 4700,
+          "y": 518.768115942029,
+          "w": 44,
+          "h": 92,
+          "z": 0
+        },
+        "status": "passed"
+      }
+    ]
+  },
+  "families": [
+    {
+      "id": "walls",
+      "label": "Wall materials, bays, ceiling and rear framing",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Enveloppes habitat ivoire/brun et service sur dix pièces ; autres surfaces V194 conservées.",
+      "modules": [
+        "src/hub-decor-envelopes-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "floors",
+      "label": "Walk plane, hull fascia, depth floor and foreground trim",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Matériaux V194 conservés ; faces de métal, cloisons et cabines utilisent les supports natifs.",
+      "modules": [
+        "src/hub-decor-envelopes-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "circulation",
+      "label": "Platforms, ladders, catwalks and guardrails",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Échelles, plateformes et arrivées conservées ; seule trappe cryo décalée de20px dans la fabrique partagée.",
+      "modules": [
+        "src/tantalus-interior-layout-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "doors",
+      "label": "Transverse bulkheads, lifts and paired annex doors/mounts",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Matériau des baies peint avant storefront et équipements ; cadre de passage natif maintenu.",
+      "modules": [
+        "src/tantalus-interior-runtime-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "vents",
+      "label": "Vent entrances and duct passages",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Graphe et identités conservés ; vrai C+D/E testé sur cryo-vent à4640 et retour376.",
+      "modules": [
+        "src/tantalus-interior-layout-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "furniture",
+      "label": "Service/ship/furniture atlases and simple counters/benches",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Meubles V194 conservés ; couchettes/machines principales guidées par sources, et trois petits meubles originaux Tantalus aux appuis602/624.",
+      "modules": [
+        "src/hub-decor-machinery-v195.js",
+        "src/hub-decor-small-furniture-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "rear-equipment",
+      "label": "Inherited rear-equipment-v134 assemblies",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Quatre familles arrière remappées vers des objets complets dans leurs baies natives.",
+      "modules": [
+        "src/hub-decor-machinery-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "stations",
+      "label": "Native interactive console/station atlas",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Dix annexes et sensor utilisent onze admissions source/cap physique/interaction. Les anciennes approches E sont conservées.",
+      "modules": [
+        "src/hub-decor-stations-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "surface-details",
+      "label": "Mugs, tools, samples, utensils and small worktop items",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Petits outils/effets compatibles conservés ; linge et classeurs suivent le coussin peint des deux banquettes.",
+      "modules": [
+        "src/tantalus-interior-layout-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "unique-props",
+      "label": "Legacy cryopod, bunks, quarantine, booth, reactor, scrubber and counter",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Cinq machines principales et booth remplacés, utilitaires cylinder/cable-spool/hose-reel frontaux et obliques raccordés.",
+      "modules": [
+        "src/hub-decor-machinery-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "vehicles",
+      "label": "Military dropship and APC",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Deux PNG existants remappés ensemble avec huit appuis mesurés ; E natif confirmé sans déclencher de départ.",
+      "modules": [
+        "src/hub-decor-vehicles-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "storefront",
+      "label": "Tantalus armory and inherited Nexus station storefront",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Architecture de boutique conservée ; recouvrement réel du bandeau armory corrigé par préparation extérieure de la baie.",
+      "modules": [
+        "src/tantalus-interior-runtime-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "instrumentation",
+      "label": "Canvas CRTs, readouts, recorders, sensors and communications",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Consoles et corps source V195 ; indications dynamiques et fittings V194 restent fonctionnels.",
+      "modules": [
+        "src/hub-decor-stations-v195.js",
+        "src/hub-decor-machinery-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "storage",
+      "label": "Canvas cargo, records, lockers, shelves and tool storage",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Cabinets spécialisés et arrière remplacés ; objets compatibles et effets personnels conservent leur fonction.",
+      "modules": [
+        "src/hub-decor-stations-v195.js",
+        "src/hub-decor-machinery-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "systems",
+      "label": "Canvas fluid, power, ventilation, hygiene and engine fittings",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Machines, cylindres, bobines et dévidoirs utilisent de nouvelles silhouettes ; réseaux V194 conservés.",
+      "modules": [
+        "src/hub-decor-machinery-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "clinical-cryo",
+      "label": "Clinical bay and near-floor cryo/canopy composition",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Lits fermés1/2 au sol,4 sur vrai palier376 ; matelas03 V194 inchangé. Stock déplacé hors des échelles et portes ; autopsie remesurée.",
+      "modules": [
+        "src/tantalus-interior-layout-v195.js",
+        "src/hub-decor-stations-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "live-interfaces",
+      "label": "Voyage/briefing projection and CCTV live surface",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Écrans/vues/alertes restent calculés ; nouveaux boîtiers ne sont pas une substitution des données actives.",
+      "modules": [
+        "src/hub-decor-stations-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "signage-identity",
+      "label": "Room identity, route/destination plates, warning and service labels",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Destination et identité fonctionnelle conservées ; pas de texte parasite ajouté. Banque complète EEV non documentée.",
+      "modules": [
+        "src/hub-decor-envelopes-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "training-hazard",
+      "label": "Range targets, arsenal cells and electrical hazard",
+      "disposition": "retained-functional-v194",
+      "decision": "Cycle de cibles et état électrique conservés ; aucune sortie de mission utilisée par les inspections.",
+      "modules": [],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "domestic-refuge",
+      "label": "Animal-care, port and personalized refuge objects",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Habitat brun, mobilier original et couchettes ; portrait, hologramme, fenêtre et animaux préservés.",
+      "modules": [
+        "src/hub-decor-small-furniture-v195.js",
+        "src/hub-decor-envelopes-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "hull-space",
+      "label": "Exterior hull layers, void and REFUGE simulated exterior",
+      "disposition": "continued-reference-adaptation-v195",
+      "decision": "Découpe de coque V193 conservée et faces métalliques texturées sur les bornes existantes.",
+      "modules": [
+        "src/hub-decor-envelopes-v195.js"
+      ],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "actors",
+      "label": "Player/NPC/vendor/animal animation sheets",
+      "disposition": "retained-functional-v194",
+      "decision": "Personnages/animaux et animations conservés ; pas de refonte du vivant dans ce lot.",
+      "modules": [],
+      "priorCoverage": "../tantalus-fidelity-v194/coverage.json",
+      "sourceExact": false,
+      "canonExact": false
+    }
+  ],
+  "spaces": [
+    {
+      "id": "bridge",
+      "name": "Passerelle",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "live-interfaces",
+        "signage-identity",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "unique-props",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-bridge-rail",
+          "image": "captures/main-bridge-rail.png",
+          "drawImages": "draw-images/main-bridge-rail.json",
+          "snapshotFile": "snapshots/main-bridge-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-bridge-rail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "cryo-hatch",
+              "id": "cryo-vent"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-cryo-open.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-cryo.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/david-8r-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/echo-a-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/mara-vega-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/tamsin-velez-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png",
+        "/assets/story/voyage-v192/navigation-table-body.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/mara-vega-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png",
+        "/assets/story/voyage-v192/navigation-table-body.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "briefing",
+      "name": "Salle de briefing",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "live-interfaces",
+        "signage-identity",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "unique-props",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-briefing-rail",
+          "image": "captures/main-briefing-rail.png",
+          "drawImages": "draw-images/main-briefing-rail.json",
+          "snapshotFile": "snapshots/main-briefing-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-briefing-rail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "cryo-hatch",
+              "id": "cryo-vent"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-cryo-open.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-cryo.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/david-8r-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/echo-a-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/mara-vega-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/tamsin-velez-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png",
+        "/assets/story/voyage-v192/navigation-table-body.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/tamsin-velez-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "combat-information",
+      "name": "Centre d’information tactique",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "live-interfaces",
+        "signage-identity",
+        "stations",
+        "surface-details",
+        "systems",
+        "unique-props",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-combat-information-rail",
+          "image": "captures/main-combat-information-rail.png",
+          "drawImages": "draw-images/main-combat-information-rail.json",
+          "snapshotFile": "snapshots/main-combat-information-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-combat-information-rail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "cryo-hatch",
+              "id": "cryo-vent"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-cryo-open.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-cryo.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/david-8r-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/echo-a-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/mara-vega-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/tamsin-velez-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png",
+        "/assets/story/voyage-v192/navigation-table-body.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/echo-a-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "cryo-bay",
+      "name": "Baie cryogénique",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "clinical-cryo",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "live-interfaces",
+        "signage-identity",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "unique-props",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-cryo-bay-rail",
+          "image": "captures/main-cryo-bay-rail.png",
+          "drawImages": "draw-images/main-cryo-bay-rail.json",
+          "snapshotFile": "snapshots/main-cryo-bay-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-cryo-bay-rail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "cryo-hatch",
+              "id": "cryo-vent"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-cryo-open.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-cryo.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/david-8r-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/echo-a-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/mara-vega-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/tamsin-velez-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png",
+        "/assets/story/voyage-v192/navigation-table-body.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-cryo-open.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-cryo.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/david-8r-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "crew-quarters",
+      "name": "Quartiers équipage",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "domestic-refuge",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "signage-identity",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "unique-props",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-crew-quarters-rail",
+          "image": "captures/main-crew-quarters-rail.png",
+          "drawImages": "draw-images/main-crew-quarters-rail.json",
+          "snapshotFile": "snapshots/main-crew-quarters-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-crew-quarters-rail",
+          "status": "equal",
+          "reviewedExceptions": []
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/fidelity-v195/machinery-habitat.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/fidelity-v195/small-furniture.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/asha-mbaye-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/bishop-9-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/leila-s-rensen-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/noor-okafor-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/fidelity-v195/machinery-habitat.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/fidelity-v195/small-furniture.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/asha-mbaye-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "mess",
+      "name": "Mess",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "signage-identity",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "unique-props",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-mess-rail",
+          "image": "captures/main-mess-rail.png",
+          "drawImages": "draw-images/main-mess-rail.json",
+          "snapshotFile": "snapshots/main-mess-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-mess-rail",
+          "status": "equal",
+          "reviewedExceptions": []
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/fidelity-v195/machinery-habitat.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/fidelity-v195/small-furniture.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/asha-mbaye-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/bishop-9-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/leila-s-rensen-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/noor-okafor-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/leila-s-rensen-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "medical",
+      "name": "Bloc médical",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "clinical-cryo",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "signage-identity",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "unique-props",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-medical-rail",
+          "image": "captures/main-medical-rail.png",
+          "drawImages": "draw-images/main-medical-rail.json",
+          "snapshotFile": "snapshots/main-medical-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-medical-rail",
+          "status": "equal",
+          "reviewedExceptions": []
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/fidelity-v195/machinery-habitat.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/fidelity-v195/small-furniture.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/asha-mbaye-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/bishop-9-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/leila-s-rensen-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/noor-okafor-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/noor-okafor-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "science-lab",
+      "name": "Laboratoire scientifique",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "signage-identity",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "unique-props",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-science-lab-rail",
+          "image": "captures/main-science-lab-rail.png",
+          "drawImages": "draw-images/main-science-lab-rail.json",
+          "snapshotFile": "snapshots/main-science-lab-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-science-lab-rail",
+          "status": "equal",
+          "reviewedExceptions": []
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/fidelity-v195/machinery-habitat.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/fidelity-v195/small-furniture.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/asha-mbaye-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/bishop-9-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/leila-s-rensen-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/noor-okafor-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/bishop-9-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "quarantine",
+      "name": "Quarantaine",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "signage-identity",
+        "storage",
+        "storefront",
+        "surface-details",
+        "systems",
+        "unique-props",
+        "vehicles",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-quarantine-rail",
+          "image": "captures/main-quarantine-rail.png",
+          "drawImages": "draw-images/main-quarantine-rail.json",
+          "snapshotFile": "snapshots/main-quarantine-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-quarantine-rail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "vehicle-bay-m577-apc"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/act5/v188/m577-side-corrected.png",
+        "/assets/openai/hub/armory-v169/tantalus_source_1448x1086.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-habitat.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/cal-mercer-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/inez-harlow-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/pablo-reyes-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/sanaa-doyle-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-habitat.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/inez-harlow-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "armory",
+      "name": "Armurerie",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "signage-identity",
+        "storage",
+        "storefront",
+        "surface-details",
+        "systems",
+        "unique-props",
+        "vehicles",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-armory-rail",
+          "image": "captures/main-armory-rail.png",
+          "drawImages": "draw-images/main-armory-rail.json",
+          "snapshotFile": "snapshots/main-armory-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-armory-rail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "vehicle-bay-m577-apc"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/act5/v188/m577-side-corrected.png",
+        "/assets/openai/hub/armory-v169/tantalus_source_1448x1086.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-habitat.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/cal-mercer-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/inez-harlow-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/pablo-reyes-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/sanaa-doyle-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/armory-v169/tantalus_source_1448x1086.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-habitat.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/sanaa-doyle-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "workshop",
+      "name": "Atelier",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "signage-identity",
+        "storage",
+        "storefront",
+        "surface-details",
+        "systems",
+        "unique-props",
+        "vehicles",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-workshop-rail",
+          "image": "captures/main-workshop-rail.png",
+          "drawImages": "draw-images/main-workshop-rail.json",
+          "snapshotFile": "snapshots/main-workshop-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-workshop-rail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "vehicle-bay-m577-apc"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/act5/v188/m577-side-corrected.png",
+        "/assets/openai/hub/armory-v169/tantalus_source_1448x1086.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-habitat.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/cal-mercer-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/inez-harlow-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/pablo-reyes-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/sanaa-doyle-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/pablo-reyes-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "vehicle-bay",
+      "name": "Baie véhicules",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "signage-identity",
+        "storage",
+        "storefront",
+        "surface-details",
+        "systems",
+        "unique-props",
+        "vehicles",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-vehicle-bay-rail",
+          "image": "captures/main-vehicle-bay-rail.png",
+          "drawImages": "draw-images/main-vehicle-bay-rail.json",
+          "snapshotFile": "snapshots/main-vehicle-bay-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-vehicle-bay-rail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "vehicle-bay-m577-apc"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/act5/v188/m577-side-corrected.png",
+        "/assets/openai/hub/armory-v169/tantalus_source_1448x1086.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-habitat.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/cal-mercer-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/inez-harlow-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/pablo-reyes-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/sanaa-doyle-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/act5/v188/m577-side-corrected.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/cal-mercer-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "dropship-hangar",
+      "name": "Hangar dropship",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "domestic-refuge",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "signage-identity",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "training-hazard",
+        "unique-props",
+        "vehicles",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-dropship-hangar-rail",
+          "image": "captures/main-dropship-hangar-rail.png",
+          "drawImages": "draw-images/main-dropship-hangar-rail.json",
+          "snapshotFile": "snapshots/main-dropship-hangar-rail.json"
+        },
+        {
+          "id": "hangar-cart-near",
+          "image": "captures/hangar-cart-near.png",
+          "drawImages": "draw-images/hangar-cart-near.json",
+          "snapshotFile": "snapshots/hangar-cart-near.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-dropship-hangar-rail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "dropship-hangar-ud4l"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "sensor-array"
+            }
+          ]
+        },
+        {
+          "frameId": "hangar-cart-near",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "dropship-hangar-ud4l"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "sensor-array"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/dlc/aliens-1986/v115/vehicles/ud4l-landed-right.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/electrical-arc-hazard.png",
+        "/assets/openai/ship-animals/v87/port-props.png",
+        "/assets/openai/sprites/normalized/npcs/idris-kwan-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/jun-park-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/maksim-orlov-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/rook-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/dlc/aliens-1986/v115/vehicles/ud4l-landed-right.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/metroidvania/props/electrical-arc-hazard.png",
+        "/assets/openai/ship-animals/v87/port-props.png",
+        "/assets/openai/sprites/normalized/npcs/maksim-orlov-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "reactor",
+      "name": "Réacteur",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "signage-identity",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "training-hazard",
+        "unique-props",
+        "vehicles",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-reactor-rail",
+          "image": "captures/main-reactor-rail.png",
+          "drawImages": "draw-images/main-reactor-rail.json",
+          "snapshotFile": "snapshots/main-reactor-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-reactor-rail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "dropship-hangar-ud4l"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "sensor-array"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/dlc/aliens-1986/v115/vehicles/ud4l-landed-right.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/electrical-arc-hazard.png",
+        "/assets/openai/sprites/normalized/npcs/idris-kwan-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/jun-park-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/maksim-orlov-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/rook-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/idris-kwan-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "life-support",
+      "name": "Support-vie",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "signage-identity",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "training-hazard",
+        "unique-props",
+        "vehicles",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-life-support-rail",
+          "image": "captures/main-life-support-rail.png",
+          "drawImages": "draw-images/main-life-support-rail.json",
+          "snapshotFile": "snapshots/main-life-support-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-life-support-rail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "dropship-hangar-ud4l"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "sensor-array"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/dlc/aliens-1986/v115/vehicles/ud4l-landed-right.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/electrical-arc-hazard.png",
+        "/assets/openai/sprites/normalized/npcs/idris-kwan-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/jun-park-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/maksim-orlov-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/rook-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/jun-park-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "sensor-array",
+      "name": "Réseau de capteurs",
+      "kind": "main-room",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "signage-identity",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "training-hazard",
+        "unique-props",
+        "vehicles",
+        "vents",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "main-sensor-array-rail",
+          "image": "captures/main-sensor-array-rail.png",
+          "drawImages": "draw-images/main-sensor-array-rail.json",
+          "snapshotFile": "snapshots/main-sensor-array-rail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "main-sensor-array-rail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "dropship-hangar-ud4l"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "sensor-array"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/dlc/aliens-1986/v115/vehicles/ud4l-landed-right.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-industrial.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/electrical-arc-hazard.png",
+        "/assets/openai/sprites/normalized/npcs/idris-kwan-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/jun-park-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/maksim-orlov-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/npcs/rook-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/lift-door.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/npcs/rook-locomotion-sheet.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "arrival-airlock",
+      "name": "Sas d’arrivée",
+      "kind": "annex",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "rear-equipment",
+        "signage-identity",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-arrival-airlock-station",
+          "image": "captures/annex-arrival-airlock-station.png",
+          "drawImages": "draw-images/annex-arrival-airlock-station.json",
+          "snapshotFile": "snapshots/annex-arrival-airlock-station.json"
+        },
+        {
+          "id": "annex-arrival-airlock-west-detail",
+          "image": "captures/annex-arrival-airlock-west-detail.png",
+          "drawImages": "draw-images/annex-arrival-airlock-west-detail.json",
+          "snapshotFile": "snapshots/annex-arrival-airlock-west-detail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-arrival-airlock-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "dropship-hangar-ud4l"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "arrival-airlock"
+            }
+          ]
+        },
+        {
+          "frameId": "annex-arrival-airlock-west-detail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "dropship-hangar-ud4l"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "arrival-airlock"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/fidelity-v195/stations-systems.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-systems.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "logistics",
+      "name": "Soute / Logistique",
+      "kind": "annex",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "stations",
+        "storage",
+        "storefront",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-logistics-station",
+          "image": "captures/annex-logistics-station.png",
+          "drawImages": "draw-images/annex-logistics-station.json",
+          "snapshotFile": "snapshots/annex-logistics-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-logistics-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "vehicle-bay-m577-apc"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "logistics"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/armory-v169/station_source_1448x1086.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/armory-v169/station_source_1448x1086.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "mire-archives",
+      "name": "Archives MIRE / Palimpsest",
+      "kind": "annex",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "rear-equipment",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-mire-archives-station",
+          "image": "captures/annex-mire-archives-station.png",
+          "drawImages": "draw-images/annex-mire-archives-station.json",
+          "snapshotFile": "snapshots/annex-mire-archives-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-mire-archives-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "cryo-hatch",
+              "id": "cryo-vent"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "mire-archives"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "synthetic-bay",
+      "name": "Baie synthétique",
+      "kind": "annex",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-synthetic-bay-station",
+          "image": "captures/annex-synthetic-bay-station.png",
+          "drawImages": "draw-images/annex-synthetic-bay-station.json",
+          "snapshotFile": "snapshots/annex-synthetic-bay-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-synthetic-bay-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "synthetic-bay"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/fidelity-v195/stations-clinical.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/fidelity-v195/stations-clinical.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "cctv",
+      "name": "Sécurité / CCTV",
+      "kind": "annex",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "live-interfaces",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-cctv-station",
+          "image": "captures/annex-cctv-station.png",
+          "drawImages": "draw-images/annex-cctv-station.json",
+          "snapshotFile": "snapshots/annex-cctv-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-cctv-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "cryo-hatch",
+              "id": "cryo-vent"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "cctv"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "proving-ground",
+      "name": "Proving Ground / Terrain d’essai",
+      "kind": "annex",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "rear-equipment",
+        "signage-identity",
+        "stations",
+        "storage",
+        "systems",
+        "training-hazard",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-proving-ground-station",
+          "image": "captures/annex-proving-ground-station.png",
+          "drawImages": "draw-images/annex-proving-ground-station.json",
+          "snapshotFile": "snapshots/annex-proving-ground-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-proving-ground-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "vehicle-bay-m577-apc"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "proving-ground"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/proving-ground/v81/proving-ground-target-cycle-v81.png",
+        "/assets/openai/hub/proving-ground/v82/proving-ground-ceiling-beam-v82.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/overhead-catwalk.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/metroidvania/props/wall-ladder.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/proving-ground/v81/proving-ground-target-cycle-v81.png",
+        "/assets/openai/hub/proving-ground/v82/proving-ground-ceiling-beam-v82.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/overhead-catwalk.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/metroidvania/props/wall-ladder.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "morgue",
+      "name": "Morgue / Autopsie",
+      "kind": "annex",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "rear-equipment",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-morgue-station",
+          "image": "captures/annex-morgue-station.png",
+          "drawImages": "draw-images/annex-morgue-station.json",
+          "snapshotFile": "snapshots/annex-morgue-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-morgue-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "morgue"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-autopsy.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-autopsy.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "escape-pods",
+      "name": "Capsules de sauvetage",
+      "kind": "annex",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-escape-pods-station",
+          "image": "captures/annex-escape-pods-station.png",
+          "drawImages": "draw-images/annex-escape-pods-station.json",
+          "snapshotFile": "snapshots/annex-escape-pods-station.json"
+        },
+        {
+          "id": "annex-escape-pods-west-detail",
+          "image": "captures/annex-escape-pods-west-detail.png",
+          "drawImages": "draw-images/annex-escape-pods-west-detail.json",
+          "snapshotFile": "snapshots/annex-escape-pods-west-detail.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-escape-pods-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "cryo-hatch",
+              "id": "cryo-vent"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "escape-pods"
+            }
+          ]
+        },
+        {
+          "frameId": "annex-escape-pods-west-detail",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "cryo-hatch",
+              "id": "cryo-vent"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "escape-pods"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-rest.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-command.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "durandal",
+      "name": "Noyau DURANDAL Ω",
+      "kind": "annex",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-durandal-station",
+          "image": "captures/annex-durandal-station.png",
+          "drawImages": "draw-images/annex-durandal-station.json",
+          "snapshotFile": "snapshots/annex-durandal-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-durandal-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "vehicle-bay-m577-apc"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "durandal"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-systems.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-systems.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/metroidvania/props/supply-crates.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "bioforge",
+      "name": "Accès BIOFORGE isolé",
+      "kind": "annex",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "rear-equipment",
+        "signage-identity",
+        "stations",
+        "storage",
+        "surface-details",
+        "systems",
+        "training-hazard",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-bioforge-station",
+          "image": "captures/annex-bioforge-station.png",
+          "drawImages": "draw-images/annex-bioforge-station.json",
+          "snapshotFile": "snapshots/annex-bioforge-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-bioforge-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "vehicle-bay-m577-apc"
+            },
+            {
+              "kind": "reviewed-source-station",
+              "roomId": "bioforge"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/arsenal-props-atlas.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-clinical.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/arsenal-props-atlas.png",
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/stations-clinical.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/ceiling-cables.png",
+        "/assets/openai/metroidvania/props/maintenance-pipe.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "animal-care",
+      "name": "Accueil des compagnons",
+      "kind": "annex",
+      "requiredFamilies": [
+        "domestic-refuge",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "rear-equipment",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-animal-care-station",
+          "image": "captures/annex-animal-care-station.png",
+          "drawImages": "draw-images/annex-animal-care-station.json",
+          "snapshotFile": "snapshots/annex-animal-care-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-animal-care-station",
+          "status": "equal",
+          "reviewedExceptions": []
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/floor-segment.png",
+        "/assets/openai/ship-animals/v87/habitat-props.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/metroidvania/props/floor-segment.png",
+        "/assets/openai/ship-animals/v87/habitat-props.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "frontier-civil-counter",
+      "name": "Compagnons de la Frontière",
+      "kind": "annex",
+      "requiredFamilies": [
+        "domestic-refuge",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "rear-equipment",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-frontier-civil-counter-station",
+          "image": "captures/annex-frontier-civil-counter-station.png",
+          "drawImages": "draw-images/annex-frontier-civil-counter-station.json",
+          "snapshotFile": "snapshots/annex-frontier-civil-counter-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-frontier-civil-counter-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "dropship-hangar-ud4l"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/floor-segment.png",
+        "/assets/openai/ship-animals/v87/brume-atlas.png",
+        "/assets/openai/ship-animals/v87/cafe-atlas.png",
+        "/assets/openai/ship-animals/v87/enclosure-props.png",
+        "/assets/openai/ship-animals/v87/luciole-atlas.png",
+        "/assets/openai/ship-animals/v87/mica-atlas-v2.png",
+        "/assets/openai/ship-animals/v87/moka-atlas.png",
+        "/assets/openai/ship-animals/v87/noisette-atlas-v2.png",
+        "/assets/openai/ship-animals/v87/port-props.png",
+        "/assets/openai/ship-animals/v87/port-vendor-atlas.png",
+        "/assets/openai/ship-animals/v87/tac-atlas-v2.png",
+        "/assets/openai/ship-animals/v87/terrarium-props.png",
+        "/assets/openai/ship-animals/v87/tic-atlas-v2.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/floor-segment.png",
+        "/assets/openai/ship-animals/v87/mica-atlas-v2.png",
+        "/assets/openai/ship-animals/v87/moka-atlas.png",
+        "/assets/openai/ship-animals/v87/port-props.png",
+        "/assets/openai/ship-animals/v87/port-vendor-atlas.png",
+        "/assets/openai/ship-animals/v87/terrarium-props.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "personal-refuge",
+      "name": "REFUGE",
+      "kind": "annex",
+      "requiredFamilies": [
+        "domestic-refuge",
+        "doors",
+        "floors",
+        "furniture",
+        "hull-space",
+        "instrumentation",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-personal-refuge-station",
+          "image": "captures/annex-personal-refuge-station.png",
+          "drawImages": "draw-images/annex-personal-refuge-station.json",
+          "snapshotFile": "snapshots/annex-personal-refuge-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-personal-refuge-station",
+          "status": "equal",
+          "reviewedExceptions": []
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/fidelity-v195/small-furniture.png",
+        "/assets/openai/hub/layers/habitat-quarters-foreground.png",
+        "/assets/openai/hub/layers/habitat-quarters-overhead.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/floor-segment.png",
+        "/assets/openai/refuge/v87/refuge-hologram-atlas.png",
+        "/assets/openai/refuge/v87/refuge-props-atlas.png",
+        "/assets/openai/ship-animals/v87/habitat-wall.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png",
+        "/assets/openai/ui/title/v79/planet/planet-02-ceto-basin.png",
+        "/assets/openai/ui/title/v79/stars/stars-01-distant-field.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/fidelity-v195/small-furniture.png",
+        "/assets/openai/hub/layers/habitat-quarters-foreground.png",
+        "/assets/openai/hub/layers/habitat-quarters-overhead.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/metroidvania/props/floor-segment.png",
+        "/assets/openai/refuge/v87/refuge-props-atlas.png",
+        "/assets/openai/ship-animals/v87/habitat-wall.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png",
+        "/assets/openai/ui/title/v79/planet/planet-02-ceto-basin.png",
+        "/assets/openai/ui/title/v79/stars/stars-01-distant-field.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "flight-control-cockpit",
+      "name": "Cockpit de conduite",
+      "kind": "annex",
+      "requiredFamilies": [
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "signage-identity",
+        "storage",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-flight-control-cockpit-station",
+          "image": "captures/annex-flight-control-cockpit-station.png",
+          "drawImages": "draw-images/annex-flight-control-cockpit-station.json",
+          "snapshotFile": "snapshots/annex-flight-control-cockpit-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-flight-control-cockpit-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "cryo-hatch",
+              "id": "cryo-vent"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "galley-service",
+      "name": "Cuisine et préparation",
+      "kind": "annex",
+      "requiredFamilies": [
+        "doors",
+        "floors",
+        "furniture",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-galley-service-station",
+          "image": "captures/annex-galley-service-station.png",
+          "drawImages": "draw-images/annex-galley-service-station.json",
+          "snapshotFile": "snapshots/annex-galley-service-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-galley-service-station",
+          "status": "equal",
+          "reviewedExceptions": []
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/habitat-lining.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "sanitary-bay",
+      "name": "Sanitaires et vestiaires",
+      "kind": "annex",
+      "requiredFamilies": [
+        "doors",
+        "floors",
+        "furniture",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-sanitary-bay-station",
+          "image": "captures/annex-sanitary-bay-station.png",
+          "drawImages": "draw-images/annex-sanitary-bay-station.json",
+          "snapshotFile": "snapshots/annex-sanitary-bay-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-sanitary-bay-station",
+          "status": "equal",
+          "reviewedExceptions": []
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/props/v139/furniture-atlas.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "engine-room",
+      "name": "Salle des machines",
+      "kind": "annex",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "instrumentation",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-engine-room-station",
+          "image": "captures/annex-engine-room-station.png",
+          "drawImages": "draw-images/annex-engine-room-station.json",
+          "snapshotFile": "snapshots/annex-engine-room-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-engine-room-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "dropship-hangar-ud4l"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "water-recycling",
+      "name": "Traitement et recyclage de l’eau",
+      "kind": "annex",
+      "requiredFamilies": [
+        "doors",
+        "floors",
+        "furniture",
+        "storage",
+        "surface-details",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-water-recycling-station",
+          "image": "captures/annex-water-recycling-station.png",
+          "drawImages": "draw-images/annex-water-recycling-station.json",
+          "snapshotFile": "snapshots/annex-water-recycling-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-water-recycling-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "dropship-hangar-ud4l"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/hub/props/v139/surface-details-atlas.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    },
+    {
+      "id": "maintenance-spine",
+      "name": "Coursive technique traversante",
+      "kind": "annex",
+      "requiredFamilies": [
+        "circulation",
+        "doors",
+        "floors",
+        "furniture",
+        "storage",
+        "systems",
+        "walls"
+      ],
+      "frames": [
+        {
+          "id": "annex-maintenance-spine-station",
+          "image": "captures/annex-maintenance-spine-station.png",
+          "drawImages": "draw-images/annex-maintenance-spine-station.json",
+          "snapshotFile": "snapshots/annex-maintenance-spine-station.json"
+        }
+      ],
+      "geometryChecks": [
+        {
+          "frameId": "annex-maintenance-spine-station",
+          "status": "equal-with-reviewed-v195-admissions",
+          "reviewedExceptions": [
+            {
+              "kind": "reviewed-source-vehicle-supports",
+              "actorId": "dropship-hangar-ud4l"
+            }
+          ]
+        }
+      ],
+      "frameDrawnRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/inboard-doors.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/fidelity-v195/machinery-utility-oblique.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "viewportCandidateRasterPaths": [
+        "/assets/openai/hub/fidelity-v194/circulation-kit.png",
+        "/assets/openai/hub/fidelity-v194/floor-kit.png",
+        "/assets/openai/hub/fidelity-v194/furnishings-service.png",
+        "/assets/openai/hub/fidelity-v194/sevastopol-services.png",
+        "/assets/openai/hub/fidelity-v194/torrens-walls.png",
+        "/assets/openai/hub/props/v139/service-front-atlas.png",
+        "/assets/openai/hub/props/v139/ship-front-atlas.png",
+        "/assets/openai/sprites/normalized/player/echo9-marine-locomotion-sheet.png"
+      ],
+      "sourceExact": false,
+      "canonExact": false
+    }
+  ],
+  "limits": [
+    "38fixtures de rendu couvrent35espaces ; ce ne sont pas35parcours complets. Dix parcours représentatifs suivent de vrais inputs après départs déclarés.",
+    "Les traces de frame peuvent contenir les pièces voisines du deck. Un appel drawImage ou son intersection avec le viewport ne prouve pas sa visibilité finale après alpha, clipping et occlusion.",
+    "Les dix nouveaux PNG et les deux véhicules ont des octets vérifiés ; aucun inventaire ni rendu ne certifie une fidélité canonique1:1. Les adaptations et créations Tantalus restent déclarées.",
+    "Le poste d’évacuation représente ses commandes ; une banque complète de nacelles EEV demeure non documentée dans les références de ce lot.",
+    "Les suites antérieuresV194, notamment les82vues, ne sont pas réétiquetées en testsV195. Maintenance/Forge/Asphodèle ne sont pas rejoués ici ; les gardes source et tests Node sont des preuves séparées.",
+    "Deux petits équipements hangar restent omis par le footprint du nouveau UD4L : T168-E02 hydraulic-accumulator640/350 et T168-E03 battery-charger800/350. Aucun socket80×56 libre dans leur bande native avec les réservations ;98installations admises sur100, sans inventer un appui.",
+    "La base native physique est6480506e ; onze stations, huit segments de véhicules et la trappe cryo sont des admissions explicites, pas une assertion de collisions universellement inchangées."
+  ],
+  "history": [
+    {
+      "bundle": "final-interior",
+      "status": "failed",
+      "reason": "Real armory storefront overpainted by later architectural bay; corrected in V195 outer dressing hook."
+    },
+    {
+      "bundle": "final-interior-2",
+      "status": "interrupted",
+      "reason": "Environment restart after11/38fixtures;1093source pins still equal when interruption recorded. Not a passed run."
+    },
+    {
+      "bundle": "final-interior-3",
+      "status": "failed-pilot-expectation",
+      "reason": "Expected station descriptor omitted retained bounds.id/role;16main fixtures had passed. Production unchanged; expected metadata corrected."
+    },
+    {
+      "bundle": "final-interior-4",
+      "status": "passed-gallery-only;original-cli-failed-native-pilot",
+      "reason": "38rendering fixtures independently closed under1093unchanged pins; native CLI stopped when pilot released W one frame before endpoint climb drive stopped. Native-only corrected run aggregated explicitly."
+    },
+    {
+      "bundle": "final-native-5",
+      "status": "passed-five-routes;original-cli-failed-APC-UI-expectation",
+      "reason": "Four actual highest-deck routes and moved hatch passed; route pins independently closed before fixing APC UI expectation."
+    },
+    {
+      "bundle": "final-actions-6",
+      "status": "failed-pilot-NPC-priority",
+      "reason": "APC native E catalogue passed; Maksim Orlov moved into the UD4L approach during capture. Final action run uses the archived rear approach and respects native NPC priority."
+    }
+  ]
+}

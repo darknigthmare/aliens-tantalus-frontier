@@ -13,7 +13,7 @@ import { HUB_FURNISHING_ATLAS_V137 } from '../src/hub-furnishing-atlas-v137.js';
 
 const FURNISHING_IMAGE_SOURCES_V137 = Object.freeze([HUB_PROP_ATLAS_V136.asset, HUB_FURNISHING_ATLAS_V137.asset]);
 
-import { HUB_DROPSHIP_HANGAR_ART_V139 } from '../src/hub-dropship-hangar-art-v139.js';
+import { HUB_DECOR_VEHICLES_V195, HUB_DECOR_VEHICLE_ASSETS_V195 } from '../src/hub-decor-vehicles-v195.js';
 
 // Four distinct browser journeys exercise navigation, authored composition,
 // human animation, and touch/reflow. They are automated perspectives, not four
@@ -109,7 +109,9 @@ async function inspectDropship(label) {
     return !h.currentAnnexV71?.() && h.currentRoom()?.id === 'dropship-hangar';
   });
   if (!inHangar) return null;
-  const art = HUB_DROPSHIP_HANGAR_ART_V139;
+  const definition = HUB_DECOR_VEHICLES_V195['dropship-hangar-ud4l'];
+  const asset = HUB_DECOR_VEHICLE_ASSETS_V195.find(entry => entry.id === definition.assetId);
+  const art = { ...definition, asset: asset.path, width: asset.width, height: asset.height, sha256: asset.sha256 };
   await page.waitForFunction(({ actorId, asset }) => {
     const h = globalThis.__ATF_HUB__, image = h.hubLifeImagesV136?.get(asset);
     return h.getSnapshot().hubRoomLifeV136?.vehicles.some(vehicle => vehicle.actorId === actorId && vehicle.asset === asset)
@@ -134,16 +136,17 @@ async function inspectDropship(label) {
     return { placement, image: { src: image.src, width: image.naturalWidth, height: image.naturalHeight, complete: image.complete }, measuredSupports };
   }, art);
   const sourceSha256 = createHash('sha256').update(await fs.readFile(join(root, art.asset.slice(1)))).digest('hex');
-  assert.equal(sourceSha256, art.sha256); assert.equal(art.admitted, true);
+  assert.equal(sourceSha256, art.sha256);
   assert.equal(new URL(proof.image.src).pathname, art.asset);
   assert.equal(proof.image.complete, true); assert.equal(proof.image.width, art.width); assert.equal(proof.image.height, art.height);
   const p = proof.placement;
+  assert.equal(p.admitted, true);
   assert.equal(p.asset, art.asset); assert.equal(p.actorId, art.actorId); assert.equal(p.view, 'strict-side');
   assert.equal(p.projection, 'strict-side-elevation'); assert.deepEqual(p.source, art.source);
   const scale = p.renderBounds.w / p.source.w;
   assert.equal(p.renderBounds.w, 720); assert.ok(Math.abs(scale - p.renderBounds.h / p.source.h) < 1e-8);
   assert.ok(Math.abs(scale - p.scaleX) < 1e-8); assert.ok(Math.abs(scale - p.scaleY) < 1e-8);
-  assert.equal(p.supportY, 624); assert.equal(p.opaqueFoot.y, 624); assert.equal(p.landingSupports.length, 2);
+  assert.equal(p.supportY, 624); assert.equal(p.opaqueFoot.y, 624); assert.equal(p.landingSupports.length, 3);
   for (const measured of proof.measuredSupports) {
     const declared = art.landingSupports.find(support => support.id === measured.id);
     const painted = p.landingSupports.find(support => support.id === measured.id);

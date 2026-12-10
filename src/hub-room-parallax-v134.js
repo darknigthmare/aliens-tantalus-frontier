@@ -174,10 +174,15 @@ export function drawHubRoomParallaxV134(ctx, room, image, cameraX = 0, options =
   model.compartmentShellV138=shell?{...shell,nativeTiles:model.nativeTiles,nativeReady:model.nativeReady,asset:model.asset}:null;
   model.roomBackgroundV168=drawHubRoomBackgroundV168(ctx,room,model,{...options,shell});
   model.equipmentPanels=getHubRearEquipmentLayoutV134(room,model,options.atlasImage,options);
-  for(const {source:s,target:t,mirrored} of model.equipmentPanels){
+  for(const entry of model.equipmentPanels){
+    const {source:s,target:t,mirrored}=entry;
+    const replacement=options.equipmentPainter?.(ctx,entry);
+    if(!replacement){
     const drawable=resolveSpriteDrawableV134(options.atlasImage);
     if(mirrored){ctx.save();ctx.translate(t.x+t.w,t.y);ctx.scale(-1,1);ctx.drawImage(drawable,s.x,s.y,s.w,s.h,0,0,t.w,t.h);ctx.restore();}
     else ctx.drawImage(drawable,s.x,s.y,s.w,s.h,t.x,t.y,t.w,t.h);
+    }
+    if(replacement)entry.decorV195=replacement;
     // A shallow socket and two fastening feet make the wall mounting explicit.
     ctx.strokeStyle='#344b4e';ctx.lineWidth=2;ctx.strokeRect(t.x-3,t.y-3,t.w+6,t.h+6);
     ctx.fillStyle='#5a6e6b';for(const x of [t.x+10,t.x+t.w-14])ctx.fillRect(x,t.y+t.h+2,4,6);
@@ -221,7 +226,7 @@ export function withHubRoomParallaxV134(Base) {
       const layer = resolveHubRoomFarArtV58(room.id);
       if (!layer) return super.drawHubRoomFarV58(ctx,room);
       return this.recordHubParallaxV134(drawHubRoomParallaxV134(ctx,room,this.roomLayerImages?.get(layer.asset),this.hubParallaxCameraOverrideV134 ?? this.camera?.x,
-        {enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138(),wallPainter:this.paintHubDecorWallV194?.bind(this),
+        {enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138(),wallPainter:this.paintHubDecorWallV194?.bind(this),equipmentPainter:this.paintHubDecorRearEquipmentV195?.bind(this),
           doors:this.doorStates,ladders:this.v51Ladders,platforms:this.v51Platforms}), 'room');
     }
     drawAnnexLayerV71(ctx,image,factor,alpha) {
@@ -238,7 +243,7 @@ export function withHubRoomParallaxV134(Base) {
         // overhead remains stationary; only its rear wall is refined here.
         const clip = annex.id === 'personal-refuge' ? {x:0,y:334,w:annex.world.width,h:270} : null;
         this.recordHubParallaxV134(drawHubRoomParallaxV134(ctx,room,wall,this.annexCameraV71?.x,
-          {enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,clip,atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138(),wallPainter:this.paintHubDecorWallV194?.bind(this),
+          {enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,clip,atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138(),wallPainter:this.paintHubDecorWallV194?.bind(this),equipmentPainter:this.paintHubDecorRearEquipmentV195?.bind(this),
             ladders:annex.ladders,platforms:annex.platforms}), 'annex');
         this.drawHubSpatialRearV136?.(ctx,room);
         this.drawHubRoomIdentityV137?.(ctx,room,{ladders:annex.ladders,platforms:annex.platforms});
@@ -265,7 +270,7 @@ export function withHubRoomParallaxV134(Base) {
         const room={id:'proving-ground',xStart:0,world:{width:2600,floorY:624}};
         const wall=this.annexModularImagesV72?.get('/assets/openai/hub/proving-ground/v82/proving-ground-wall-v82.webp');
         this.recordHubParallaxV134(drawHubRoomParallaxV134(ctx,room,wall,camera,{enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,
-          clip:{x:0,y:132,w:2600,h:238},atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138()}),'loader-training');
+          clip:{x:0,y:132,w:2600,h:238},atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138(),wallPainter:this.paintHubDecorWallV194?.bind(this)}),'loader-training');
         // Keep the original course label above its maximum physical load y386.
         const purposeRoom={...room,xStart:camera,profile:{worldWidth:1280}};
         if(typeof this.drawHubRoomPurposeV133==='function')this.drawHubRoomPurposeV133(ctx,purposeRoom,{top:148});

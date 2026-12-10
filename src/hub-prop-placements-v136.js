@@ -1,9 +1,11 @@
+import { getHubDecorVehiclePlacementV195 } from './hub-decor-vehicles-v195.js';
 import { getHubSupportPlanesV139 } from './hub-support-planes-v139.js';
 import { HUB_FURNITURE_ATLAS_V139, getHubFurnitureCellV139 } from './hub-furniture-atlas-v139.js';
 import { getHubAnnexRuntimeGeometryV139 } from './hub-annex-runtime-geometry-v139.js';
 import { getHubDropshipHangarPlacementV139 } from './hub-dropship-hangar-art-v139.js';
 import { getHubConsoleStationCellV142 } from './hub-console-stations-v142.js';
 import { getHubDecorOpenCryoCellV194, HUB_DECOR_CRYO_BLUEPRINT_V194 } from './hub-decor-cryo-v194.js';
+import { getHubDecorStationCellV195 } from './hub-decor-stations-v195.js';
 
 /** One physical size contract for the ship's existing equipment. The reference
  * is the 96.5px standing human; source images keep one uniform scale. Coordinates
@@ -118,7 +120,7 @@ export function getHubNativePropPlacementV139({id,xStart=0,centerX,walkY=624,ass
   // Every native prop follows the projection selected for its whole room.
   // A frontal bitmap is never silently admitted as an oblique alternative.
   const family=furnitureFamily[id],cellId=family?`${family}-${view==='strict-side'?'side':'oblique'}`:null;
-  const cell=artCell===undefined?(id==='cryo-bay'?getHubDecorOpenCryoCellV194():
+  const cell=artCell===undefined?(id==='cryo-bay'?getHubDecorOpenCryoCellV194():id==='sensor-array'?getHubDecorStationCellV195(id):
     getHubConsoleStationCellV142(id)||(cellId&&getHubFurnitureCellV139(cellId))):artCell;
   const measured=HUB_NATIVE_PROP_SOURCES_V139[id]||{};
   const source=cell?.source?{...cell.source}:Array.isArray(sourceBounds)?sourceRect(sourceBounds):
@@ -167,7 +169,9 @@ export function getHubNativePropPlacementV139({id,xStart=0,centerX,walkY=624,ass
   const colliders=collider?[{x:collisionX,y:supportTop,w:collisionWidth,
     h:Math.max(1,planes.rearServiceY-supportTop),collisionMode:'one-way-top',physicalPlane:'rear'}]:[];
   const retainedAccess=cell?.retainNativeAccess?HUB_DECOR_CRYO_BLUEPRINT_V194.retainedInteractionBounds:null;
-  const interactionBounds=retainedAccess?{...retainedAccess,
+  const previousSensor=cell?.id==='sensor-array-station-v195'?getHubNativePropPlacementV139({
+    id,xStart,centerX,walkY,asset,sourceSize,sourceBounds,renderHeight,collider,artCell:getHubConsoleStationCellV142(id)}):null;
+  const interactionBounds=previousSensor?{...previousSensor.interactionBounds}:retainedAccess?{...retainedAccess,
     x:retainedAccess.x+worldCenter-HUB_DECOR_CRYO_BLUEPRINT_V194.worldCenterX,
     y:retainedAccess.y+walkY-HUB_DECOR_CRYO_BLUEPRINT_V194.footY
   }:{x:renderBounds.x-48,y:renderBounds.y-32,w:renderBounds.w+96,
@@ -199,6 +203,8 @@ export function getHubNativePropPlacementV139({id,xStart=0,centerX,walkY=624,ass
 
 export function getHubVehiclePlacementV136(room, actor) {
   if (!room || !actor || !bounds(actor.renderBounds)) return null;
+  const reviewed=getHubDecorVehiclePlacementV195(room,actor);
+  if(reviewed)return reviewed;
   if (actor.id === 'dropship-hangar-ud4l') return getHubDropshipHangarPlacementV139(room);
   const start = finite(room.xStart), original = { ...actor.renderBounds, x: start + actor.renderBounds.x };
   let target;

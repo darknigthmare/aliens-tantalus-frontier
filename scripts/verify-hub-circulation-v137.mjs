@@ -94,7 +94,10 @@ test('service re-spacing preserves historical profiles, retained supports and al
         const medicalLadder = bucket === 'ladders' && original.id === medicalApproach.ladderId;
         const rearAccess = bucket === 'ladders' && [...HUB_SERVICE_APPROACHES_V139,...HUB_SERVICE_DOOR_BAYS_V182].find(entry => entry.ladderId === original.id);
         assert.ok(actual, original.id);
-        assert.equal(actual.x, (medicalLadder ? medicalApproach.ladderX : rearAccess ? rearAccess.ladderX : doorBaySurface?.x ?? medicalSurface?.x ?? workshopSurface?.x ?? original.x) + room.xStart);
+        // V195 moves this single physical cryo hatch20px along its existing
+        // platform; its ID, size, height and native graph stay asserted here.
+        const cryoHatchX = bucket === 'vents' && room.id === 'cryo-bay' && original.id === 'cryo-vent' ? 800 : null;
+        assert.equal(actual.x, (cryoHatchX ?? (medicalLadder ? medicalApproach.ladderX : rearAccess ? rearAccess.ladderX : doorBaySurface?.x ?? medicalSurface?.x ?? workshopSurface?.x ?? original.x)) + room.xStart);
         assert.equal(actual.w, doorBaySurface?.w ?? medicalSurface?.w ?? workshopSurface?.w ?? original.w);
         if (bucket === 'platforms') assert.equal(actual.h, original.h);
         if (bucket === 'vents') assert.equal(actual.h, original.h);

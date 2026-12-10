@@ -30,7 +30,7 @@ export function getHubElevatorInteriorV142(bounds, progress = 0) {
     collidable: false, geometryPreserved: true, animatedBy: 'native-door-progress' };
 }
 
-function drawCabin(ctx, model) {
+function drawCabin(ctx, model, materialPainter) {
   const b = model.opening, unit = model.scale;
   // A compact frontal cabin, composed at door scale. Flat wall panels and
   // straight floor joints preserve the room's orthographic presentation.
@@ -39,6 +39,7 @@ function drawCabin(ctx, model) {
   ctx.fillStyle = '#45493e'; ctx.fillRect(b.x + 8 * unit, b.y + 9 * unit, b.w - 16 * unit, 3 * unit);
   ctx.fillStyle = '#1d221e';
   for (const fraction of [1 / 3, 2 / 3]) ctx.fillRect(b.x + b.w * fraction, b.y + 13 * unit, unit, b.h - 28 * unit);
+  model.materialV195 = materialPainter?.(ctx,model)||null;
   ctx.fillStyle = '#1b211e';
   ctx.fillRect(b.x, b.y, 7 * unit, b.h); ctx.fillRect(b.x + b.w - 7 * unit, b.y, 7 * unit, b.h);
   ctx.fillStyle = '#4a5045'; ctx.fillRect(b.x + 5 * unit, b.y + 12 * unit, 2 * unit, b.h - 26 * unit);
@@ -65,7 +66,7 @@ function drawCabin(ctx, model) {
   ctx.fillStyle = '#7b7d69'; ctx.fillRect(b.x, b.y + b.h - 2 * unit, b.w, 2 * unit);
 }
 
-export function drawHubElevatorDoorV142(ctx, image, bounds, progress = 0) {
+export function drawHubElevatorDoorV142(ctx, image, bounds, progress = 0, { materialPainter = null } = {}) {
   const model = getHubElevatorInteriorV142(bounds, progress);
   if (!ctx || !model || !image?.complete || image.naturalWidth !== HUB_ELEVATOR_SOURCE_V142.width
     || image.naturalHeight !== HUB_ELEVATOR_SOURCE_V142.height) return null;
@@ -76,7 +77,7 @@ export function drawHubElevatorDoorV142(ctx, image, bounds, progress = 0) {
   ctx.drawImage(drawable, b.x, b.y, b.w, b.h);
   if (model.progress > 0) {
     ctx.save(); polygon(ctx, model.openingPolygon); ctx.clip();
-    drawCabin(ctx, model);
+    drawCabin(ctx, model, materialPainter);
     const sourceHalf = source.w / 2, half = opening.w / 2;
     ctx.drawImage(drawable, source.x, source.y, sourceHalf, source.h,
       opening.x - model.leafTravel, opening.y, half, opening.h);

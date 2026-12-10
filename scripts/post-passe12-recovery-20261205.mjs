@@ -1596,3 +1596,874 @@ recovery.push([TANTALUS_DECOR_SUCCESSORS_20261210, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY TANTALUS_DECOR_SUCCESSORS_20261210
+
+// BEGIN POST-PASSE-12 RECOVERY TANTALUS_INTERIOR_V195_SUCCESSORS_20261210
+import { TANTALUS_INTERIOR_V195_SUCCESSORS_20261210 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([TANTALUS_INTERIOR_V195_SUCCESSORS_20261210, {
+  "package.json": {
+    "f41cf024106510a0cec6778bde3c3c16da98f5befa921748204236df9fe8c283": [
+      [
+        0,
+        4253
+      ],
+      [
+        4738,
+        46102
+      ]
+    ]
+  },
+  "scripts/qa-hub-presentation-v134.mjs": {
+    "ab959cd233eae74797bdbfb97c328e1647ac4495db789bcccba7fb4dc88af3cc": [
+      [
+        0,
+        775
+      ],
+      "import { HUB_DROPSHIP_HANGAR_ART_V139 } from '../src/hub-dropship-hangar-art-v139.js';\n",
+      [
+        883,
+        9350
+      ],
+      "  const art = HUB_DROPSHIP_HANGAR_ART_V139;\n",
+      [
+        9630,
+        11398
+      ],
+      "  assert.equal(sourceSha256, art.sha256); assert.equal(art.admitted, true);\n",
+      [
+        11440,
+        11665
+      ],
+      [
+        11699,
+        12152
+      ],
+      "  assert.equal(p.supportY, 624); assert.equal(p.opaqueFoot.y, 624); assert.equal(p.landingSupports.length, 2);\n",
+      [
+        12263,
+        33994
+      ]
+    ]
+  },
+  "scripts/qa-tantalus-design-v136.mjs": {
+    "283aba496407917457950be28b297cf928337b840cf6b3f53b487263115522b7": [
+      [
+        0,
+        759
+      ],
+      "import { HUB_DROPSHIP_HANGAR_ART_V139 } from '../src/hub-dropship-hangar-art-v139.js';\n",
+      [
+        867,
+        7995
+      ],
+      "  const art = HUB_DROPSHIP_HANGAR_ART_V139;\n",
+      [
+        8275,
+        10043
+      ],
+      "  assert.equal(sourceSha256, art.sha256); assert.equal(art.admitted, true);\n",
+      [
+        10085,
+        10310
+      ],
+      [
+        10344,
+        10797
+      ],
+      "  assert.equal(p.supportY, 624); assert.equal(p.opaqueFoot.y, 624); assert.equal(p.landingSupports.length, 2);\n",
+      [
+        10908,
+        30024
+      ]
+    ]
+  },
+  "scripts/verify-hub-annex-runtime-geometry-v139.mjs": {
+    "52705347ac599ef1ded360cbb7349acda9dcc1f9b06b860ae7ac16c0295d3b4c": [
+      [
+        0,
+        1025
+      ],
+      [
+        1136,
+        2304
+      ],
+      "    assert.equal(loaded,group);assert.notEqual(prop,oldProp);assert.equal(prop.src,atlas.asset);assert.equal(loaded.get('far'),originalFar);\n",
+      [
+        2491,
+        3132
+      ],
+      [
+        3497,
+        4355
+      ],
+      "      const cell=getHubAnnexStationCellV139(source.id),p=runtime.propPlacementV139,s=cell.source;\n",
+      [
+        4551,
+        4669
+      ],
+      "      assert.equal(runtime.art.prop,atlas.asset);assert.equal(runtime.station.id,source.station.id);\n",
+      [
+        4782,
+        5172
+      ],
+      "      assert.ok(Array.from({length:s.w},(_,x)=>png.pixelAlpha(s.x+x,foot-1)).some(alpha=>alpha>=192),source.id);\n      for(let y=foot;y<s.y+s.h;y++)for(let x=s.x;x<s.x+s.w;x++)assert.ok(png.pixelAlpha(x,y)<192,source.id+' has hard pixels below its declared foot');\n",
+      [
+        5451,
+        9791
+      ],
+      [
+        9884,
+        10310
+      ],
+      "    HubGame.prototype.drawAnnexPropLayerV71.call(subject,{},room,{complete:true,naturalWidth:atlas.width,naturalHeight:atlas.height});\n",
+      [
+        10455,
+        10649
+      ],
+      "    assert.equal(subject.annexNativePlacementRenderedV139.asset,atlas.asset);\n",
+      [
+        10723,
+        11004
+      ],
+      "      ProvingHubGame.prototype.drawAnnexPropLayerV71.call(subject,{},room,{complete:true,naturalWidth:atlas.width,naturalHeight:atlas.height});\n",
+      [
+        11158,
+        11240
+      ],
+      "      assert.equal(subject.provingGroundConsoleRenderedV136.asset,atlas.asset);\n",
+      [
+        11316,
+        14717
+      ]
+    ]
+  },
+  "scripts/verify-hub-circulation-v137.mjs": {
+    "55bee56949dee8bd7cea297f7da23d163b9b08833ff76442e8af01e37e5b9386": [
+      [
+        0,
+        6576
+      ],
+      "        assert.equal(actual.x, (medicalLadder ? medicalApproach.ladderX : rearAccess ? rearAccess.ladderX : doorBaySurface?.x ?? medicalSurface?.x ?? workshopSurface?.x ?? original.x) + room.xStart);\n",
+      [
+        7065,
+        24122
+      ]
+    ]
+  },
+  "scripts/verify-hub-console-support-v142.mjs": {
+    "33afbabbf843247ebb673a4bf6fc8c1be2d2b5a463184793e492d61c2bd1b536": [
+      [
+        0,
+        1130
+      ],
+      [
+        1241,
+        1520
+      ],
+      [
+        2117,
+        2361
+      ],
+      "test('the four main-deck consoles use unchanged admitted frontal crops with real hard feet', () => {\n",
+      [
+        2486,
+        2960
+      ],
+      [
+        3340,
+        3366
+      ],
+      "    const cell = getHubConsoleStationCellV142(id), room = rooms.find(room => room.id === id), p = room.propPlacementV139;\n",
+      [
+        3762,
+        3919
+      ],
+      "    assert.equal(p.asset, HUB_ANNEX_STATION_ATLAS_V139.asset); assert.deepEqual(p.source, cell.source);\n    assert.equal(p.sourceCellIdV142, HUB_CONSOLE_STATIONS_V142[id].cellId);\n    const foot = cell.source.y + cell.footSourceY;\n    assert.ok(Array.from({length:cell.source.w}, (_,x) => png.pixelAlpha(cell.source.x+x, foot-1)).some(alpha => alpha >= 192), id);\n    for (let y=foot; y<cell.source.y+cell.source.h; y++) for (let x=cell.source.x; x<cell.source.x+cell.source.w; x++)\n      assert.ok(png.pixelAlpha(x,y) < 192, `${id}: opaque pixels below the physical foot`);\n",
+      [
+        4453,
+        4906
+      ],
+      "    assert.equal(p.stationSupportV142, 'opaque-foot-on-native-floor');\n",
+      [
+        5039,
+        5614
+      ],
+      [
+        6046,
+        6154
+      ],
+      "  const image = {complete:true,naturalWidth:HUB_ANNEX_STATION_ATLAS_V139.width,naturalHeight:HUB_ANNEX_STATION_ATLAS_V139.height};\n",
+      [
+        6154,
+        6180
+      ],
+      [
+        6366,
+        10414
+      ]
+    ]
+  },
+  "scripts/verify-hub-decor-equipment-v194.mjs": {
+    "2673a31f3f39013eb72065a262d244fde3f75f85f1672419d4a27e2a1a8a5c6e": [
+      [
+        0,
+        678
+      ],
+      "import { HUB_BATCH_DETAIL_KINDS_V168, drawHubRoomBatchDetailsV168 } from '../src/hub-room-batch-details-v168.js';\n",
+      [
+        821,
+        3904
+      ],
+      "test('all 31 real service assemblies and 87 primitive batch bodies receive raster material inside their native clips', () => {\n  const serviceIds = new Set(), batchIds = new Set(), atlasIds = new Set(), activeKinds = new Set();\n",
+      [
+        4514,
+        4934
+      ],
+      [
+        5118,
+        6159
+      ],
+      "  assert.equal(rooms.length, 35); assert.equal(serviceIds.size, 31); assert.equal(batchIds.size, 87); assert.equal(atlasIds.size, 13);\n",
+      [
+        6845,
+        9813
+      ]
+    ]
+  },
+  "scripts/verify-hub-decor-runtime-v194.mjs": {
+    "6e712ef88df4056e02999a6b5a90b9c8ec3884c3a613061f413d09fcde91353e": [
+      [
+        0,
+        3736
+      ],
+      "test('Closed cryobeds paint on the real floor before actors while native pose and open capsule remain intact', () => {\n",
+      [
+        3865,
+        4641
+      ],
+      "    assert.equal(receipt.footY, 624); assert.equal(receipt.bounds.w, 117);\n    assert.ok(receipt.bounds.y < 624 && receipt.bounds.y + receipt.bounds.h < 625);\n",
+      [
+        4866,
+        4999
+      ]
+    ]
+  },
+  "scripts/verify-hub-dropship-hangar-v139.mjs": {
+    "7ff02ffe973bbf71dafc788329c12c228803cbedafcf080d8b5f66dd3d7c652f": [
+      [
+        0,
+        1528
+      ],
+      [
+        1754,
+        2171
+      ],
+      "// Same decorators, base runtime and order as src/app.js.\n",
+      [
+        2457,
+        2810
+      ],
+      "  const calls=[],image={src:art.asset,complete:loaded,naturalWidth:art.width,naturalHeight:art.height};\n",
+      [
+        3035,
+        3162
+      ],
+      "  Object.assign(hub,{hubLifeImagesV136:new Map([[art.asset,image]]),hubArtImages:new Map(\n",
+      [
+        3282,
+        3964
+      ],
+      "  return {hub,image,old,calls,ctx};\n",
+      [
+        4011,
+        4014
+      ],
+      "test('the admitted original PNG has two independently measured level hard skids and inset opaque support tops',()=>{\n",
+      [
+        4142,
+        5249
+      ],
+      "test('the real app decorator chain blits the original side crop once and projects both feet to 624 with one scale',()=>{\n  const {hub,image,old,calls}=painter(),draws=calls.filter(call=>call[0]===image);\n  assert.equal(draws.length,1);assert.equal(calls.some(call=>call[0]===old),false);\n",
+      [
+        5569,
+        5641
+      ],
+      "  assert.deepEqual([sx,sy,sw,sh],[48,83,2076,558]);near(w/sw,h/sh);\n  near(x,room.xStart+150);near(x+w,room.xStart+870);assert.ok(h>193&&h<194);\n  for(const support of art.landingSupports)near(y+support.footSourceY*h/sh,624);\n  near(y+h,624+2*w/sw);\n",
+      [
+        6037,
+        6707
+      ],
+      "  const {image,old,calls}=painter({loaded:false});\n  assert.equal(calls.some(call=>call[0]===image||call[0]===old),false);\n",
+      [
+        6863,
+        7014
+      ],
+      "  const placement=getHubDropshipHangarPlacementV139(room),physical=buildHubObstacleGeometryV87(deck).filter(part=>part.actorId===actor.id);\n  assert.equal(physical.length,4);\n",
+      [
+        7517,
+        10079
+      ],
+      "  near(placement.renderBounds.w,360);near(placement.renderBounds.y+placement.renderBounds.h,624);\n  near(placement.renderBounds.w/placement.renderBounds.h,apc.renderBounds.w/apc.renderBounds.h);\n",
+      [
+        10961,
+        11180
+      ]
+    ]
+  },
+  "scripts/verify-hub-room-furnishing-v137.mjs": {
+    "7a86388e5663923bd89912916812e04539396d658ab2a7b9ebb508c1c9880306": [
+      [
+        0,
+        1576
+      ],
+      [
+        1665,
+        12867
+      ],
+      "  assert.equal(restoredTrolley.support,'rear-floor');near(restoredTrolley.x-cryo.xStart,167);assert.equal(restoredTrolley.w,48);\n",
+      [
+        13085,
+        20598
+      ]
+    ]
+  },
+  "scripts/verify-hub-workstation-details-v139.mjs": {
+    "e25214d6a3e0fcbd0d9d7ac64b031e4898d006e00b4f0a45c0a7cf865669a7c5": [
+      [
+        0,
+        354
+      ],
+      "import {HUB_ANNEX_STATION_ATLAS_V139} from '../src/hub-annex-station-atlas-v139.js';\n",
+      [
+        574,
+        5999
+      ],
+      [
+        6628,
+        6863
+      ],
+      "    assert.ok(placement,id);assert.equal(placement.asset,HUB_ANNEX_STATION_ATLAS_V139.asset);\n",
+      [
+        7854,
+        8971
+      ],
+      [
+        9557,
+        15913
+      ]
+    ]
+  },
+  "scripts/verify-prologue-rooms-v188.mjs": {
+    "4211b29c3a9e9e362d0687108b5a350f54c342c194d07c0cf1dd6998b17d5bcd": [
+      [
+        0,
+        769
+      ],
+      "import { getHubDropshipHangarPlacementV139 } from '../src/hub-dropship-hangar-art-v139.js';\n",
+      [
+        854,
+        2824
+      ],
+      "  for (let i = 1; i < capsules.length; i++) assert.ok(capsules[i].x > capsules[i - 1].x, 'numbered west to east');\n",
+      [
+        3145,
+        3910
+      ],
+      "    assert.ok(capsule.y > FLOOR_Y + 8, 'below the walk rail: never covers an actor standing on it');\n    assert.ok(capsule.feetY <= 704, 'inside the floor band of the frame');\n",
+      [
+        4107,
+        4234
+      ],
+      "  const front = capsules.filter(entry => entry.row === 'front');\n",
+      [
+        4322,
+        9617
+      ],
+      "  const placement = getHubDropshipHangarPlacementV139(rooms['dropship-hangar']);\n",
+      [
+        9696,
+        9800
+      ],
+      [
+        11897,
+        18357
+      ]
+    ]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "6bfee140d0d34c168b548edd3c93c7519140629741b3ece888c8a18746535507": [
+      [
+        0,
+        8515
+      ],
+      [
+        8631,
+        118396
+      ],
+      [
+        118548,
+        143761
+      ],
+      [
+        143819,
+        145148
+      ]
+    ]
+  },
+  "scripts/verify-tantalus-batch100-v168.mjs": {
+    "211728e67be9b2ae0a4c7bb8ea2192fc7c4a2a86ea33f22628a8af25bf59abe6": [
+      [
+        0,
+        894
+      ],
+      [
+        986,
+        2385
+      ],
+      [
+        2827,
+        3869
+      ],
+      "test('all100 real composition placements are admitted without touching native props, clinical surfaces or route reservations', () => {\n",
+      [
+        4002,
+        4179
+      ],
+      "    assert.ok(plan,room.id);assert.equal(plan.omitted.length,0,JSON.stringify(plan.omitted));\n    assert.ok(plan.items.length>=2&&plan.items.length<=4,room.id);admitted+=plan.items.length;\n",
+      [
+        4473,
+        5414
+      ],
+      "  assert.equal(admitted,100);\n",
+      [
+        7307,
+        7738
+      ],
+      "    total+=report.painted.length;assert.equal(report.pending.length,0);assert.equal(report.omitted.length,0);\n",
+      [
+        7867,
+        8562
+      ],
+      "  assert.equal(total,100);assert.ok(bitmapDraws>=10);\n",
+      [
+        8615,
+        9665
+      ]
+    ]
+  },
+  "src/app.js": {
+    "3af0a23699690a726e1a60cd2d250573bebc474c3a0d5628f3ad4e4f3c5e0643": [
+      [
+        0,
+        4600
+      ],
+      [
+        4680,
+        33300
+      ],
+      "const StationHubGameV188 = withHubAsphodeleV188(withTantalusDecorV194(withTantalusVolumeV193(withTantalusHullV193(HubGame))));\n",
+      [
+        33453,
+        433648
+      ]
+    ]
+  },
+  "src/hub-annex-runtime-geometry-v139.js": {
+    "2c073021e152210f920df0ac38f103bc4ae07dfa29fd66a913523ee783444c71": [
+      [
+        0,
+        182
+      ],
+      [
+        257,
+        1575
+      ],
+      "  const cell=getHubAnnexStationCellV139(annex.id),bounds=annex.station?.bounds;\n",
+      [
+        1715,
+        3895
+      ],
+      "  const placement=freeze({schema:139,roomId:annex.id,asset:HUB_ANNEX_STATION_ATLAS_V139.asset,\n",
+      [
+        4488,
+        4687
+      ],
+      "    interactionBounds:{x:renderBounds.x-72,y:renderBounds.y-34,w:renderBounds.w+144,h:renderBounds.h+62},\n",
+      [
+        4781,
+        4966
+      ],
+      "    capacity:cell.capacity||null,capacitySources:surfaceSource?{\n",
+      [
+        5241,
+        5545
+      ],
+      "    view:'strict-side',artProjection:cell.projection,sourceStatus:'reviewed-original-frontal-annex-stations',\n",
+      [
+        5778,
+        7050
+      ]
+    ]
+  },
+  "src/hub-bulkhead-depth-v134.js": {
+    "7ad9e27e4623dde938aeea29272adc5a58362cdd3b5d996863430619ae8d7ff3": [
+      [
+        0,
+        7793
+      ],
+      "function drawOrthographicBulkheadV139(ctx, door, geometry, phase, playerCenterX) {\n",
+      [
+        7893,
+        8627
+      ],
+      [
+        8692,
+        9005
+      ],
+      [
+        9109,
+        9583
+      ],
+      [
+        9648,
+        10351
+      ],
+      "  presentationMode = '2.5d' } = {}) {\n",
+      [
+        10413,
+        10751
+      ],
+      "    drawOrthographicBulkheadV139(ctx, door, geometry, phase, playerCenterX);\n",
+      [
+        10845,
+        11412
+      ],
+      [
+        11496,
+        12909
+      ],
+      [
+        12993,
+        13524
+      ],
+      [
+        13610,
+        14267
+      ]
+    ]
+  },
+  "src/hub-depth-runtime-v188.js": {
+    "d5ba92b6348730b0f08175ed564024b218d22292f2a81ffd630ded519cd64a48": [
+      [
+        0,
+        21359
+      ],
+      "        const { placement } = occluder, image = super.ensureHubLifeAssetsV136?.().get(placement.asset);\n",
+      [
+        21462,
+        24272
+      ]
+    ]
+  },
+  "src/hub-elevator-interior-v142.js": {
+    "fb4df24a849fa4d70d0f339370e9d816e569677c4d2ea336c775059c11d0dbce": [
+      [
+        0,
+        1998
+      ],
+      "function drawCabin(ctx, model) {\n",
+      [
+        2048,
+        2664
+      ],
+      [
+        2723,
+        4829
+      ],
+      "export function drawHubElevatorDoorV142(ctx, image, bounds, progress = 0) {\n",
+      [
+        4938,
+        5535
+      ],
+      "    drawCabin(ctx, model);\n",
+      [
+        5579,
+        5984
+      ]
+    ]
+  },
+  "src/hub-game.js": {
+    "8d798b034ace8a1f2be196bdfe03f718cecaccf6f14dd4e75e540f145200c410": [
+      [
+        0,
+        15229
+      ],
+      "    const bounds = placement?.collisionBounds || actor.collisionBounds;\n    geometry.push(hubRearPropColliderV133({\n",
+      [
+        15438,
+        15539
+      ],
+      "      roomId: vehicleBay.id, role: 'vehicle-hull', actorId: actor.id, collisionOnly: true\n",
+      [
+        15704,
+        56944
+      ],
+      "      presentationMode,\n",
+      [
+        57024,
+        67307
+      ]
+    ]
+  },
+  "src/hub-prologue-rooms-v188.js": {
+    "5dbfea3a95d010b6cac6f351fd6f9ec32bb3c0fc4caad175eb4c69abce2f4756": [
+      [
+        85,
+        532
+      ],
+      "//   at its head, where the woken marine stands. Capsules 01, 02 and 04 stand on\n//   the near floor, below the walk rail (the cryo bay stays a 2D room).\n",
+      [
+        678,
+        1141
+      ],
+      "import { getHubDropshipHangarPlacementV139 } from './hub-dropship-hangar-art-v139.js';\n",
+      [
+        1221,
+        1798
+      ],
+      "  // The other three, on the near floor (feet at FLOOR_Y + depth), numbered west to east around 03.\n",
+      [
+        1901,
+        4251
+      ],
+      "  return [...front, echo].filter(Boolean).sort((a, b) => a.number - b.number);\n",
+      [
+        4386,
+        12363
+      ],
+      "  const placement = getHubDropshipHangarPlacementV139(room);\n",
+      [
+        12422,
+        19286
+      ],
+      "      // The near-floor capsules stand below the walk rail: they never cover an actor standing on it.\n",
+      [
+        19385,
+        20179
+      ]
+    ]
+  },
+  "src/hub-prop-placements-v136.js": {
+    "8ed2c5512756e6e65b9fb3a9e06e7370285e9c6dac4d398dfcf8296f338b3d37": [
+      [
+        80,
+        607
+      ],
+      [
+        682,
+        7585
+      ],
+      "  const cell=artCell===undefined?(id==='cryo-bay'?getHubDecorOpenCryoCellV194():\n",
+      [
+        7717,
+        11754
+      ],
+      "  const interactionBounds=retainedAccess?{...retainedAccess,\n",
+      [
+        12091,
+        14537
+      ],
+      [
+        14630,
+        15982
+      ]
+    ]
+  },
+  "src/hub-room-backgrounds-v168.js": {
+    "c9ce994af2a7d053790f445c4023492764ffd083836fbad362f34ef32b4862d4": [
+      [
+        0,
+        13234
+      ],
+      "  ctx.clip(); lining(ctx, plan);\n",
+      [
+        13307,
+        13755
+      ]
+    ]
+  },
+  "src/hub-room-dressing-v134.js": {
+    "827ecf8199cfda8158176408f93be8832cadd8cdec11fd0f03e985ffddac96ca": [
+      [
+        0,
+        34459
+      ],
+      "  ctx.save();ctx.beginPath();ctx.rect(composition.start + 112, composition.top, composition.width - 224, composition.floorY - composition.top);ctx.clip();\n",
+      [
+        34737,
+        38630
+      ]
+    ]
+  },
+  "src/hub-room-life-v136.js": {
+    "87da7a4f49d09f7dcd893251ae3099a9b817242e97b8e1ce4410e5b7a6f97063": [
+      [
+        206,
+        10641
+      ],
+      [
+        10714,
+        17744
+      ],
+      "  const detailPlan={...composition.workstationDetailsV139,items:composition.workstationDetailsV139.items.filter(item=>item.hostType==='native'||paintedRoles.has(item.hostRole))};\n",
+      [
+        17982,
+        21478
+      ],
+      "        ctx.drawImage(resolveSpriteDrawableV134(image),source.x,source.y,source.w,source.h,target.x,target.y,target.w,target.h);ctx.restore();\n",
+      [
+        21700,
+        22155
+      ],
+      "      const image=this.vehicleArtImages?.get(actor.asset);if(!ready(image))return;\n      const source=actor.sourceOpaqueBounds,target=placement.renderBounds;\n",
+      [
+        22399,
+        22527
+      ],
+      "      ctx.drawImage(resolveSpriteDrawableV134(image),source.x+actor.sourceCell.column*actor.sheet.cellWidth,\n        source.y+actor.sourceCell.row*actor.sheet.cellHeight,source.w,source.h,target.x,target.y,target.w,target.h);ctx.restore();\n",
+      [
+        22809,
+        23093
+      ],
+      "          for(const asset of [HUB_SERVICE_PROP_ATLAS_V136.asset,HUB_FURNISHING_ATLAS_V137.asset,HUB_FURNITURE_ATLAS_V139.asset,HUB_SURFACE_DETAILS_ATLAS_V139.asset,HUB_DROPSHIP_HANGAR_ART_V139.asset]){\n",
+      [
+        23343,
+        24268
+      ],
+      [
+        24320,
+        26837
+      ]
+    ]
+  },
+  "src/hub-room-parallax-v134.js": {
+    "3692bd70587aa9b80bcf3f84f56fe140ccb500fe522d527aca3c6dff58e95256": [
+      [
+        0,
+        12230
+      ],
+      "  for(const {source:s,target:t,mirrored} of model.equipmentPanels){\n",
+      [
+        12404,
+        12675
+      ],
+      [
+        12729,
+        15052
+      ],
+      "        {enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138(),wallPainter:this.paintHubDecorWallV194?.bind(this),\n",
+      [
+        15354,
+        16467
+      ],
+      "          {enabled:this.depthPresentationV116,reducedMotion:this.reducedMotion,clip,atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138(),wallPainter:this.paintHubDecorWallV194?.bind(this),\n",
+      [
+        16776,
+        18466
+      ],
+      "          clip:{x:0,y:132,w:2600,h:238},atlasImage:this.getHubEnvironmentAtlasImageV134(),wallAtlasImage:this.getHubCompartmentWallAtlasImageV138()}),'loader-training');\n",
+      [
+        18687,
+        20246
+      ]
+    ]
+  },
+  "src/hub-spatial-design-v136.js": {
+    "f4c9b8eb3de46f459cc9d9d3a01f4ab9669e4f1d66e7bb9c0c605c28f46e2953": [
+      [
+        0,
+        19111
+      ],
+      "      const interior = drawHubElevatorDoorV142(ctx, image, b, progress);\n",
+      [
+        19251,
+        20785
+      ]
+    ]
+  },
+  "src/hub-v51-runtime.js": {
+    "b9ca6a526ad7c9ea365d0289c80c3ec7046627f31797252f21c62fb0dd68e40e": [
+      [
+        90,
+        19248
+      ],
+      "  return {\n",
+      [
+        19301,
+        19637
+      ],
+      "  };\n",
+      [
+        19643,
+        55622
+      ]
+    ]
+  },
+  "src/hub-v71-runtime.js": {
+    "c4b4917a458d2b8541ac3474f73d3ddf775727ce87cbb266245442112a5ccfbe": [
+      [
+        0,
+        67049
+      ],
+      "    const painted = imageReady(image);\n    if (painted) this.drawCroppedBitmapV72(ctx, image, source, annex.station.bounds);\n",
+      [
+        67318,
+        67810
+      ],
+      [
+        67863,
+        74560
+      ]
+    ]
+  },
+  "src/tantalus-decor-runtime-v194.js": {
+    "2e38cfaaaa85d2cfe305577a0f453b9f4d4db7a23b7bfec7fd65331b707e0aac": [
+      [
+        0,
+        1171
+      ],
+      "import { capsuleLabelV188, cryoCapsulesV188 } from './hub-prologue-rooms-v188.js';\n",
+      [
+        1277,
+        11516
+      ],
+      "          // them on the room's real floor behind actors, instead of in the\n",
+      [
+        11591,
+        11661
+      ],
+      "          const back = { ...capsule, feetY: room.world?.floorY || 624 };\n          if (this.paintHubDecorCryoCapsuleV194(ctx, back, globalThis.document?.documentElement?.lang || 'fr'))\n            this.hubDecorCryoBackPaintedV194.add(capsule.number);\n",
+      [
+        12235,
+        13330
+      ],
+      "      const cell = getHubDecorWallV194(room);\n",
+      [
+        13420,
+        14665
+      ]
+    ]
+  },
+  "sw.js": {
+    "2423fc0559a64897cc62ab1e20a7016bf4af0e5b2046ec1dbc7cf541e1a5fbed": [
+      [
+        0,
+        33558
+      ],
+      [
+        34507,
+        74916
+      ]
+    ]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY TANTALUS_INTERIOR_V195_SUCCESSORS_20261210

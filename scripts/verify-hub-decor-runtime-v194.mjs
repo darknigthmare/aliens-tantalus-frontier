@@ -65,7 +65,7 @@ test('Real volume guards prevent new scenery from leaking to editor, station, po
   assert.doesNotThrow(() => JSON.stringify(game.getSnapshot()));
 });
 
-test('Closed cryobeds paint on the real floor before actors while native pose and open capsule remain intact', () => {
+test('Closed cryobeds paint on admitted native supports before actors while native pose and open capsule remain intact', () => {
   class Base {
     constructor() { this.player = { x: 4500, y: 532, w: 44, h: 92 }; this.state = { deck: 0 }; this.v51Vents = []; }
     currentTantalusVolumeV193() { return { id: 'cryo-bay' }; }
@@ -79,8 +79,9 @@ test('Closed cryobeds paint on the real floor before actors while native pose an
   assert.deepEqual([...game.hubDecorCryoBackPaintedV194], [1, 2, 4]);
   for (const number of [1, 2, 4]) {
     const receipt = game.hubDecorReceiptsV194.get(`cryo:${number}`);
-    assert.equal(receipt.footY, 624); assert.equal(receipt.bounds.w, 117);
-    assert.ok(receipt.bounds.y < 624 && receipt.bounds.y + receipt.bounds.h < 625);
+    const supportY = number === 4 ? 376 : 624;
+    assert.equal(receipt.footY, supportY); assert.equal(receipt.bounds.w, 117);
+    assert.ok(receipt.bounds.y < supportY && receipt.bounds.y + receipt.bounds.h < supportY + 1);
   }
   assert.ok(!game.hubDecorReceiptsV194.has('cryo:3'));
   assert.deepEqual({ player: game.player, state: game.state }, pose);

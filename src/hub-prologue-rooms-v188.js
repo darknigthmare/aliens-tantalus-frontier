@@ -1,3 +1,4 @@
+import { placeTantalusClosedCapsuleV195 } from './tantalus-interior-layout-v195.js';
 // V188 — coherence pass on the prologue rooms of the Tantalus (bible §4 P-1, P-2,
 // CIN-02, departure; §56.11 / §56.12). Primitive placeholders only (no generated
 // image), drawn over the existing rooms; nothing here moves a door, a ladder, a
@@ -5,8 +6,8 @@
 //
 // - Cryo bay: four hypersleep capsules numbered 01–04 as in CIN-01; the room's
 //   existing capsule is capsule 03 (Echo-9's), drawn open; a cryostasis station
-//   at its head, where the woken marine stands. Capsules 01, 02 and 04 stand on
-//   the near floor, below the walk rail (the cryo bay stays a 2D room).
+//   at its head, where the woken marine stands. Closed capsules use
+//   native rear supports via V195: 01/02 on floor624 and04 on cryo-high376.
 // - Briefing: the operations table projects the holographic map of CIN-02;
 //   Velez briefs the relief at the table, and before CIN-02 Vega, Harlow and
 //   Velez wait at it.
@@ -14,7 +15,7 @@
 //   tie-downs, the fuel line from its wall valve, the UD-4L boarding box.
 // Scale: 1 m ≈ 51 px (marine 1.80 m = 92 px). Values marked [PROPOSÉ] in the report.
 import { HUB_DECKS } from './hub-game.js';
-import { getHubDropshipHangarPlacementV139 } from './hub-dropship-hangar-art-v139.js';
+import { getHubDecorVehiclePlacementV195 } from './hub-decor-vehicles-v195.js';
 
 export const PX_PER_METRE_V188 = 51;
 const FLOOR_Y = 624;
@@ -28,7 +29,7 @@ export const PROLOGUE_CRYO_V188 = Object.freeze({
   roomId: 'cryo-bay', deck: 0,
   // Echo-9's capsule is the room's own capsule (bible §4 P-1: CAPSULE 03).
   echoCapsule: 3,
-  // The other three, on the near floor (feet at FLOOR_Y + depth), numbered west to east around 03.
+  // Historical V188 records. The shared V195 factory mounts their live views on native rear supports.
   frontCapsules: Object.freeze([
     Object.freeze({ number: 1, x: 3990, depth: 70 }),
     Object.freeze({ number: 2, x: 4250, depth: 70 }),
@@ -71,7 +72,7 @@ export function cryoCapsulesV188() {
     x: entry.x, y: FLOOR_Y + entry.depth - h, w, h, feetY: FLOOR_Y + entry.depth }));
   const echo = room?.propRenderBounds ? { number: PROLOGUE_CRYO_V188.echoCapsule, row: 'rail', open: true,
     x: room.propRenderBounds.x, y: room.propRenderBounds.y, w: room.propRenderBounds.w, h: room.propRenderBounds.h, feetY: FLOOR_Y } : null;
-  return [...front, echo].filter(Boolean).sort((a, b) => a.number - b.number);
+  return [...front, echo].filter(Boolean).map(capsule => placeTantalusClosedCapsuleV195(capsule)).sort((a, b) => a.number - b.number);
 }
 
 export const capsuleLabelV188 = (capsule, language = 'fr') =>
@@ -180,7 +181,7 @@ const drawHologram = (ctx, table, time, reducedMotion, showCocyte, language) => 
 
 function drawHangarMarkings(ctx, time, language) {
   const marks = PROLOGUE_HANGAR_MARKINGS_V188, room = roomById(marks.roomId);
-  const placement = getHubDropshipHangarPlacementV139(room);
+  const placement = getHubDecorVehiclePlacementV195(room);
   const skidY = FLOOR_Y + marks.udDepth;
   ctx.save();
   // Tie-downs: a ring in the deck at each end of both skids, chained to the skid.
@@ -290,7 +291,7 @@ export function withHubPrologueRoomsV188(Base) {
     }
     drawWorld(ctx) {
       const result = super.drawWorld(ctx);
-      // The near-floor capsules stand below the walk rail: they never cover an actor standing on it.
+      // Normally painted behind actors by the V195 rear pass, including while its PNG is pending.
       if (ctx && this.prologueSceneryAllowedV188() && this.state.deck === PROLOGUE_CRYO_V188.deck) {
         const time = this.animationTime || 0, language = lang();
         for (const capsule of cryoCapsulesV188()) if (capsule.row === 'front') {
@@ -307,3 +308,6 @@ export function withHubPrologueRoomsV188(Base) {
     }
   };
 }
+
+// The pending-image fallback shares the same rear-plane phase as its V195 placement.
+export { drawCapsule as drawClosedCapsuleV188 };

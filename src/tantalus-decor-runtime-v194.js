@@ -10,7 +10,7 @@ import { getHubFrontFasciaV139 } from './hub-authored-composition-v133.js';
 import { getArmoryStorefrontPlanV169, drawArmoryStorefrontV169 } from './hub-armory-storefront-v169.js';
 import { HUB_DECOR_FURNISHING_ASSETS_V194, drawHubDecorFurnishingV194, drawHubDecorCryoCapsuleV194 } from './hub-decor-furnishings-v194.js';
 import { paintHubDecorServicesV194 } from './hub-decor-services-v194.js';
-import { capsuleLabelV188, cryoCapsulesV188 } from './hub-prologue-rooms-v188.js';
+import { capsuleLabelV188, cryoCapsulesV188, drawClosedCapsuleV188 } from './hub-prologue-rooms-v188.js';
 import { paintHubDecorVentMaterialV194 } from './hub-decor-vents-v194.js';
 import { paintHubDecorFittingHousingV194 } from './hub-decor-fittings-v194.js';
 import { paintHubDecorIdentityV194 } from './hub-decor-identity-v194.js';
@@ -175,11 +175,14 @@ export function withTantalusDecorV194(Base) {
       if (this.decorActiveV194() && room.id === 'cryo-bay' && this.prologueSceneryAllowedV188?.()) {
         for (const capsule of cryoCapsulesV188().filter(c => c.row === 'front')) {
           // These three beds have no physical collider or saved depth. Mount
-          // them on the room's real floor behind actors, instead of in the
+          // them on V195 native supports behind actors, instead of in the
           // foreground deck section seventy pixels below that floor.
-          const back = { ...capsule, feetY: room.world?.floorY || 624 };
-          if (this.paintHubDecorCryoCapsuleV194(ctx, back, globalThis.document?.documentElement?.lang || 'fr'))
-            this.hubDecorCryoBackPaintedV194.add(capsule.number);
+          const back = { ...capsule, feetY: capsule.interiorLayoutVersion === 195 ? capsule.feetY : room.world?.floorY || 624 };
+          const language = globalThis.document?.documentElement?.lang || 'fr';
+          const painted = this.paintHubDecorCryoCapsuleV194(ctx, back, language);
+          if (!painted && capsule.interiorLayoutVersion === 195)
+            drawClosedCapsuleV188(ctx, back, this.animationTime || 0, this.reducedMotion, language);
+          if (painted || capsule.interiorLayoutVersion === 195) this.hubDecorCryoBackPaintedV194.add(capsule.number);
         }
       }
       if (this.decorActiveV194()) for (const vent of this.v51Vents || []) {
@@ -200,7 +203,7 @@ export function withTantalusDecorV194(Base) {
     }
     drawTantalusWallDoorMountsV193(ctx, room) {
       if (!this.decorActiveV194() || !room) return super.drawTantalusWallDoorMountsV193(ctx, room);
-      const cell = getHubDecorWallV194(room);
+      const cell = this.getHubDecorWallMaterialV195?.(room) || getHubDecorWallV194(room);
       if (!cell) return super.drawTantalusWallDoorMountsV193(ctx, room);
       const local = this.isAnnexActiveV71?.();
       const doors = local ? this.annexExitDoorsV137() : this.parentAnnexesForRoomV137(room.id)

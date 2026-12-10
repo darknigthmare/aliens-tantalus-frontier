@@ -1,3 +1,4 @@
+import { reviseTantalusInteriorTraversalV195 } from './tantalus-interior-layout-v195.js';
 import { resolveSpriteDrawableV134 } from './sprite-alpha-policy-v134.js';
 import { resolveHumanAtlasGeometryV133, drawHumanAtlasV133 } from './human-visual-contract-v133.js';
 import { getHubBulkheadColliderV134 } from './hub-bulkhead-depth-v134.js';
@@ -364,7 +365,7 @@ function fallbackTraversal(deck) {
     vents.push(...profile.vents.map((entry) => ({ ...entry, x: start + entry.x, roomId, archetype: profile.archetype })));
     occluders.push(...profile.occluders.map((entry) => ({ ...entry, x: start + entry.x, roomId, archetype: profile.archetype })));
   }
-  return {
+  return reviseTantalusInteriorTraversalV195(deck, {
     platforms, ladders, vents, occluders, archetypes,
     route: {
       id: `deck-${deck + 1}-vertical-route`, source: 'authored-functional-service-v139',
@@ -375,7 +376,7 @@ function fallbackTraversal(deck) {
       objectiveCount: 0,
       hazardCount: 0
     }
-  };
+  });
 }
 
 // Shared campaign geometry for off-screen simulation; identical to the live hub.
