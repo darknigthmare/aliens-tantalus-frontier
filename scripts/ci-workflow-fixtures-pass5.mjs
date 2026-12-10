@@ -55,7 +55,7 @@ export const CI_WORKFLOW_FIXTURES_PASS5 = Object.freeze({
 });
 Object.values(CI_WORKFLOW_FIXTURES_PASS5).forEach(Object.freeze);
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-export function publishedCiWorkflowPass5(path, bytes) {
+function publishedCiWorkflowBeforeR8Pass5(path, bytes) {
   if (!Object.hasOwn(CI_WORKFLOW_FIXTURES_PASS5,path)) return bytes;
   const row=CI_WORKFLOW_FIXTURES_PASS5[path];
   assert.ok(Buffer.isBuffer(bytes),'Workflow fixture must receive real bytes: '+path);
@@ -68,3 +68,31 @@ export function publishedCiWorkflowPass5(path, bytes) {
   assert.equal(sha(old),row.publishedSha256,'Historical CI workflow must recover exact ad140b3a bytes: '+path);
   return old;
 }
+
+// BEGIN STRICT CI WORKFLOW R8 20261210
+// Only this exact R8 successor may enter the unchanged historical adapter.
+export const CI_WORKFLOW_SUCCESSORS_R8_20261210 = Object.freeze({
+  ".github/workflows/full-release-v143.yml": Object.freeze({
+    previousSha256: "1c0bf66495624bdbe6011d2f4d5a0966c84f3a3d9fa6134023986f6284eb3c37",
+    currentSha256: "0375eb19952e233eb56bcad746384d38d801cb00b848290f75a28e4d149797c4",
+    edits: Object.freeze([[0,289],"    timeout-minutes: 45\n",[469,14447]].map(edit=>Array.isArray(edit)?Object.freeze(edit):edit)),
+  }),
+});
+export function ciWorkflowBeforeR8_20261210(path, bytes) {
+  if (!Object.hasOwn(CI_WORKFLOW_SUCCESSORS_R8_20261210,path)) return bytes;
+  const row=CI_WORKFLOW_SUCCESSORS_R8_20261210[path];
+  assert.ok(Buffer.isBuffer(bytes),'Workflow fixture must receive real bytes: '+path);
+  assert.equal(sha(bytes),row.currentSha256,'Unreviewed current CI workflow fixture: '+path);
+  assert.equal(row.previousSha256,CI_WORKFLOW_FIXTURES_PASS5[path].currentSha256,'Broken R8-to-ca7 CI fixture predecessor: '+path);
+  const previous=Buffer.concat(row.edits.map(edit=>{
+    if(typeof edit==='string')return Buffer.from(edit,'utf8');
+    assert.ok(Array.isArray(edit)&&edit.length===2&&Number.isSafeInteger(edit[0])&&Number.isSafeInteger(edit[1])&&edit[0]>=0&&edit[0]<edit[1]&&edit[1]<=bytes.length,'Invalid R8 CI fixture span: '+path);
+    return bytes.subarray(edit[0],edit[1]);
+  }));
+  assert.equal(sha(previous),row.previousSha256,'R8 CI fixture must recover exact ca7 bytes: '+path);
+  return previous;
+}
+export function publishedCiWorkflowPass5(path, bytes) {
+  return publishedCiWorkflowBeforeR8Pass5(path,ciWorkflowBeforeR8_20261210(path,bytes));
+}
+// END STRICT CI WORKFLOW R8 20261210

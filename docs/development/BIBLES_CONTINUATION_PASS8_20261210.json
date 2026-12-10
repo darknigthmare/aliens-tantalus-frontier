@@ -7,7 +7,7 @@
   "priorPr": 89,
   "priorPrStatus": "merged",
   "pullRequest": 92,
-  "status": "R7_SOURCE_FROZEN_RELEASE_VALIDATION_PENDING",
+  "status": "R8_SOURCE_FROZEN_FINAL_RELEASE_CHECKS_PENDING",
   "approved1to1": 0,
   "scope": "Eighth parallel continuation across all bible families; exact visual fidelity is reviewed separately and is not certified.",
   "newOriginalPngCount": 24,
@@ -844,8 +844,8 @@
   },
   "chain8": {
     "baseline": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
-    "successors": 111,
-    "tableJsonSha256": "759e9d32b25c3eb5be3d1700d88043261aa2d2357c22e9f74dd1fb1ed8a9b500",
+    "successors": 123,
+    "tableJsonSha256": "492ec8622da22101352b06d9cc91ab3d0bb3ae3f5a997db426726a66d39bdee6",
     "historicalTablesPreserved": 42,
     "historicalInverseBlocksPreserved": 19,
     "initialFailedEpoch": {
@@ -889,6 +889,15 @@
       "sourceHashesStable": 114,
       "scannerScriptsPassed": 3,
       "root": "/workspace/tantalus-bibles-pass8-recovery-20261210"
+    },
+    "targetedAncestryR8": {
+      "tests": 91,
+      "pass": 91,
+      "fail": 0,
+      "sourceHashesStable": 126,
+      "scannerScriptsPassed": 3,
+      "receipt": "/workspace/work/pass8-validation/chain-frozen-r8-isolated/targeted-chain-ancestry.json",
+      "logSha256": "3ce44001061bef25414f796663f3f6d37edb597eb1576a78d58d5f6a83ef8f5c"
     }
   },
   "finalCheckFailedEpoch": {
@@ -1036,10 +1045,22 @@
     }
   },
   "ca7Global": {
-    "status": "RUNNING",
+    "status": "FAILED_COMPLETE",
+    "tests": 11734,
+    "pass": 11728,
+    "fail": 5,
+    "skipped": 1,
+    "cancelled": 0,
+    "exitCode": 1,
+    "sourceStayedFrozen": true,
+    "wallSeconds": 3390.679173151999,
     "receipt": "/workspace/work/pass8-final-global-ca7.json",
-    "noFooterClaimed": true,
-    "observedFailure": "Unupdated source cache-name assertion; immutable ca7 epoch retained."
+    "logSha256": "5b027f054ad56bbb75633aa813f81eed26d65fdfd01ec21f18af5f2b30dd43fe",
+    "failureCauses": [
+      "Source cache-name assertion not updated",
+      "Three wardrobe fixture loaders omit V187, causing4cases to stop before geometry"
+    ],
+    "resultsNotTransferred": true
   },
   "ca7BuiltReplays": {
     "costumes": {
@@ -1123,13 +1144,144 @@
     "globalAfterRecovery": "NOT_RUN"
   },
   "remoteCiCa7": {
-    "status": "PARTIAL_READONLY_SNAPSHOTS",
+    "status": "COMPLETED_AUDIT",
     "latestPointer": "/workspace/work/pass8-validation/remote-ci-ca7-pr92/LATEST.json",
     "sourceHead": "ca7d632b128e1d18552da57e0cc8f00f54f1e3bb",
     "mergeCheckout": "9a12287cf8debf5c8f346452c4242cc2107fc96a",
     "mergeAndHeadTreesEqual": true,
     "knownFailingChecks": 7,
     "vercelSeparateFailure": "24h build rate limit",
-    "resultsNotTransferredToRecovery": true
+    "resultsNotTransferredToRecovery": true,
+    "actionsChecks": {
+      "total": 30,
+      "success": 22,
+      "failure": 7,
+      "cancelled": 1
+    },
+    "workflows": {
+      "total": 15,
+      "success": 9,
+      "failure": 5,
+      "cancelled": 1
+    },
+    "release": "CANCELLED_AT45MIN_WITHOUT_NODE_FOOTER",
+    "receipt": "/workspace/work/pass8-validation/remote-ci-ca7-pr92/FINAL.json",
+    "receiptSha256": "4c49c81e83b7f57d31a0635692d147261dcd6bd3279de4a84ae2bcfdde0d1904"
+  },
+  "r7ReleaseChecks": {
+    "sourceCommit": "bd59e1f67896c050aed448bcdf39405a0bfbef7c",
+    "check": {
+      "finished": true,
+      "sourceCommit": "bd59e1f67896c050aed448bcdf39405a0bfbef7c",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "cwd": "/workspace/tantalus-bibles-pass8-recovery-20261210",
+      "startedAt": "2026-12-10T18:48:28.384667+00:00",
+      "headBefore": "bd59e1f67896c050aed448bcdf39405a0bfbef7c",
+      "gitStatusBefore": "",
+      "pid": 100432,
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T18:50:15.168002+00:00",
+      "wallSeconds": 106.78345864699986,
+      "headAfter": "bd59e1f67896c050aed448bcdf39405a0bfbef7c",
+      "gitStatusAfter": "",
+      "sourceStayedFrozen": true,
+      "logSha256": "c313d7b1268e5372bb777f83b455d0ca341b5a48684bf332bd689a074373f9d6"
+    },
+    "build": {
+      "finished": true,
+      "sourceCommit": "bd59e1f67896c050aed448bcdf39405a0bfbef7c",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/workspace/tantalus-bibles-pass8-recovery-20261210",
+      "startedAt": "2026-12-10T18:50:29.284872+00:00",
+      "headBefore": "bd59e1f67896c050aed448bcdf39405a0bfbef7c",
+      "gitStatusBefore": "",
+      "pid": 101293,
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T18:52:17.485875+00:00",
+      "wallSeconds": 108.20113488800052,
+      "headAfter": "bd59e1f67896c050aed448bcdf39405a0bfbef7c",
+      "gitStatusAfter": "",
+      "sourceStayedFrozen": true,
+      "logSha256": "e53bc01cdcb00f6567c38e537a9c0576e76c0b3aa37f890819d0d98be2cebc61"
+    },
+    "checkBuilt": "NOT_RUN_SUPERSEDED_BY_R8",
+    "global": "NOT_RUN_KNOWN_FIXTURE_FAILURES_FIXED_BEFORE_NEXT_GLOBAL",
+    "publicManifestDelta": "/workspace/work/pass8-r7-build/PUBLIC_MANIFEST_DELTA_FROM_CA7.json"
+  },
+  "r8Recovery": {
+    "baseCommit": "bd59e1f67896c050aed448bcdf39405a0bfbef7c",
+    "wardrobeFixtures": {
+      "files": 3,
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "originalGeometryAssertionsPreserved": true,
+      "receipt": "/workspace/work/pass8-costumes/fixture-loader-recovery-ca7/R8_TARGETED/RESULT.json",
+      "logSha256": "6952a16567c607f4635dd0a1622c0eda3a3967c154987aa03beede5d4fcf03cf"
+    },
+    "ciWorkflowBudget": {
+      "previousMinutes": 45,
+      "currentMinutes": 90,
+      "reason": "Remote release cancelled without Node footer; actual local complete suite56.5minutes.",
+      "scenarioDeadlinesChanged": false,
+      "historicalFixtureRowsPreserved": 2,
+      "strictAdapterTests": 12,
+      "strictAdapterPass": 12,
+      "receipt": "/workspace/work/pass8-validation/strict-ci-r8/HANDOFF.json"
+    },
+    "nativeExitRounding": {
+      "runtime": "src/xeno-trials-sequences-v155.js",
+      "epsilonAdded": false,
+      "simulationChanged": false,
+      "comparison": "Exact validated additive arrival deadline before normalization",
+      "capturedElapsed": 2172.6213092822927,
+      "travel": 1932.621309282293,
+      "permanentRegressionFile": "scripts/verify-xeno-trials-spatial-outro-v220.mjs",
+      "wholeFileTests": 10,
+      "wholeFilePass": 10,
+      "logSha256": "b95294bb18fbb156bafcc43ef1fc5e8ba99bd0c5a3e7314355eca903cd310022"
+    },
+    "nativeQaCompatibility": [
+      "QZ18 and BlackCocoon answer mandatory Velez reminder through the native depart button",
+      "V145 uses current canvas KeyS guard",
+      "Sequences observes the exact Prowler V240 admitted victory plate alongside preserved legacy reactions"
+    ],
+    "unresolvedPriorCiCases": {
+      "npcCirculation": {
+        "priorCi": "FAILED",
+        "diagnosticBuild": "143.0.0+bd59e1f67896",
+        "diagnosticChecks": 19,
+        "diagnosticPass": 19,
+        "reproduced": false,
+        "cause": "UNRESOLVED",
+        "productPatch": false,
+        "receipt": "/workspace/work/pass8-npc-lift-diagnostic-bd59/HANDOFF.json"
+      },
+      "restraint": {
+        "priorCi": "FAILED_AFTER29CHECKS",
+        "diagnosticBuild": "143.0.0+bd59e1f67896",
+        "diagnosticChecks": 39,
+        "diagnosticPass": 39,
+        "reproduced": false,
+        "cause": "UNRESOLVED",
+        "productPatch": false,
+        "observability": "5real RAF struggle receipts,1onState; not reconstruction of missing CIframes.",
+        "receipt": "/workspace/work/pass8-retro/trials/legacy-ca7-audit/input-restraint/diagnostic-bd59-01/HANDOFF.json"
+      }
+    },
+    "pngOrPixelsModified": false,
+    "global": "NOT_RUN",
+    "build": "NOT_RUN",
+    "nativeFinalBuildReplays": "NOT_RUN",
+    "sourceFreeze": true,
+    "noFurtherPlannedSourceChanges": true
   }
 }

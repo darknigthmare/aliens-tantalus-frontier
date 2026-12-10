@@ -2,6 +2,7 @@
  * synthetic doubles; none of these assertions is a native gameplay receipt. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
@@ -162,9 +163,9 @@ else if(kind==='python'&&args[0]==='-m'){
   const prefix=`export PATH="${join(temp,'bin')}:$PATH"\n`;
   return{script:prefix+fullRun,events,options:{cwd:temp,env:{...process.env,RUNNER_TEMP:temp,QA_STUB:stub,QA_FAIL:fail,QA_HOLD:hold,PYTHONDONTWRITEBYTECODE:'1'},encoding:'utf8'}};
 }
-test('release parallel supervisor preserves every native command, permissions and45-minute budget',()=>{
+test('release parallel supervisor preserves every native command, permissions and the reviewed 90-minute job budget',()=>{
   assert.equal(nativeScripts.length,27);assert.equal(new Set(nativeScripts).size,27);
-  assert.match(fullWorkflow,/^    timeout-minutes: 45$/m);assert.match(fullWorkflow,/^  contents: read$/m);
+  assert.match(fullWorkflow,/^    timeout-minutes: 90$/m);assert.match(fullWorkflow,/^  contents: read$/m);
   assert.equal((fullRun.match(/npm run test:all/g)||[]).length,1);
   assert.ok(fullWorkflow.indexOf('Guard and build the complete distribution')<fullWorkflow.indexOf('Complete Node suite and native journeys in parallel'));
   assert.match(fullWorkflow,/if: always\(\)[\s\S]*name: full-release-evidence/);
@@ -199,13 +200,36 @@ test('release parallel cancellation stops both groups and their real server chil
     assert.equal(JSON.parse(readFileSync(join(temp,'atf-release-qa/orchestration.json'))).status,'cancelled');
   }finally{rmSync(temp,{recursive:true,force:true});}
 });
-test('CI fixture adapter recovers both exact published workflows and rejects old or corrupted current bytes',async()=>{
-  const {publishedCiWorkflowPass5,CI_WORKFLOW_FIXTURES_PASS5}=await import('./ci-workflow-fixtures-pass5.mjs');
+test('CI fixture adapter accepts only the exact R8 successor before both unchanged published workflow recoveries',async()=>{
+  const {publishedCiWorkflowPass5,CI_WORKFLOW_FIXTURES_PASS5,CI_WORKFLOW_SUCCESSORS_R8_20261210,ciWorkflowBeforeR8_20261210}=await import('./ci-workflow-fixtures-pass5.mjs');
+  const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+  assert.equal(digest(JSON.stringify(CI_WORKFLOW_FIXTURES_PASS5)),'4bb56fceb7ade186de6459a7e257d1496693eae57dfb1ff897b07823ac976e93','Both historical rows and their exact inverse recipes must remain unchanged.');
+  assert.deepEqual(Object.keys(CI_WORKFLOW_SUCCESSORS_R8_20261210),['.github/workflows/full-release-v143.yml']);
+  assert.ok(Object.isFrozen(CI_WORKFLOW_SUCCESSORS_R8_20261210));
   for(const path of Object.keys(CI_WORKFLOW_FIXTURES_PASS5)){
     const bytes=readFileSync(join(root,path)),old=publishedCiWorkflowPass5(path,bytes);
     const git=execFileSync('git',['show','ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6:'+path],{cwd:root});
     assert.deepEqual(old,git);
-    for(const bad of [old,bytes.subarray(0,-1),Buffer.concat([bytes,Buffer.from(' ')])])assert.throws(()=>publishedCiWorkflowPass5(path,bad),/Unreviewed current CI workflow fixture/);
+    const altered=Buffer.from(bytes);altered[0]^=1;
+    for(const bad of [old,altered,bytes.subarray(0,-1),Buffer.concat([bytes,Buffer.from(' ')])])assert.throws(()=>publishedCiWorkflowPass5(path,bad),/Unreviewed current CI workflow fixture/);
+    const row=CI_WORKFLOW_SUCCESSORS_R8_20261210[path];
+    if(row){
+      assert.ok(Object.isFrozen(row)&&Object.isFrozen(row.edits)&&row.edits.every(edit=>typeof edit==='string'||Object.isFrozen(edit)));
+      assert.equal(digest(bytes),row.currentSha256);
+      const ca7=execFileSync('git',['show','ca7d632b128e1d18552da57e0cc8f00f54f1e3bb:'+path],{cwd:root});
+      assert.equal(digest(ca7),row.previousSha256);
+      assert.equal(row.previousSha256,CI_WORKFLOW_FIXTURES_PASS5[path].currentSha256);
+      assert.deepEqual(ciWorkflowBeforeR8_20261210(path,bytes),ca7);
+      for(const bad of [ca7,old,altered,bytes.subarray(0,-1),Buffer.concat([bytes,Buffer.from(' ')])]){
+        assert.throws(()=>publishedCiWorkflowPass5(path,bad),/Unreviewed current CI workflow fixture/);
+        assert.throws(()=>ciWorkflowBeforeR8_20261210(path,bad),/Unreviewed current CI workflow fixture/);
+      }
+      assert.throws(()=>publishedCiWorkflowPass5(path,bytes.toString('utf8')),/Workflow fixture must receive real bytes/);
+    }else{
+      assert.equal(ciWorkflowBeforeR8_20261210(path,bytes),bytes,'The other workflow keeps its exact existing adapter.');
+      assert.equal(digest(bytes),CI_WORKFLOW_FIXTURES_PASS5[path].currentSha256);
+    }
   }
-  const bytes=Buffer.from('unrelated');assert.equal(publishedCiWorkflowPass5('unlisted',bytes),bytes);
+  const bytes=Buffer.from('unrelated');assert.equal(publishedCiWorkflowPass5('unlisted',bytes),bytes);assert.equal(ciWorkflowBeforeR8_20261210('unlisted',bytes),bytes);
+  assert.equal(publishedCiWorkflowPass5('unlisted','untouched'),'untouched');
 });

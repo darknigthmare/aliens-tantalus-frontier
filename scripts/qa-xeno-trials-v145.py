@@ -110,12 +110,13 @@ with sync_playwright() as p:
         page.wait_for_timeout(100)
         check('Resume does not replay the held movement key', not state(page)['match']['fighters'][0]['previousInput']['right'])
         page.keyboard.up('ArrowRight')
-        guard = page.locator('[data-xeno-action="guard"]')
-        guard.focus()
-        page.keyboard.down('Space')
+        # Current controls are a native canvas keyboard and touch regions;
+        # data-xeno-action now labels the commands reference, not a button.
+        canvas.focus()
+        page.keyboard.down('KeyS')
         page.wait_for_function('globalThis.__ATF_XENO_TRIALS_V96__.snapshot().match.fighters[0].guard')
-        check('Combat buttons remain keyboard accessible', not state(page)['match']['paused'])
-        page.keyboard.up('Space')
+        check('The native guard command remains keyboard accessible', not state(page)['match']['paused'])
+        page.keyboard.up('KeyS')
         canvas.focus()
         page.keyboard.press('KeyP')
         page.locator('[data-xt="abandon-overlay"]').click()
