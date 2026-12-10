@@ -1,6 +1,6 @@
 # Alien: Earth — intégration et sprites V12
 
-État source courant : **34 PNG, dont 25 variantes humaines pour 24 rôles distincts** ; Sullivan reste sans PNG individuel attribué. Le module V11 et ses sauvegardes sont conservés. Curly dispose du costume de sauvetage au catalogue et d’une variante Neverland pour son dialogue déjà présent en R21/AE-21. Les reçus historiques ci-dessous gardent leur portée ; les nouveaux contrôles PASS7 figurent dans `verification.pass7_20261203` du manifeste.
+État source courant : **38 PNG, dont 25 variantes humaines pour 24 rôles distincts et quatre nouvelles poses de créatures** ; Sullivan reste sans PNG individuel attribué. Le module V11 et ses sauvegardes sont conservés. Curly dispose du costume de sauvetage au catalogue et d’une variante Neverland pour son dialogue déjà présent en R21/AE-21. Le [reçu PASS8](PASS8_20261210.json) décrit les nouveaux raccords, les sources et les contrôles bornés. Les reçus historiques ci-dessous gardent leur portée.
 
 ## Ressources et usages
 
@@ -8,6 +8,10 @@
 | --- | --- | --- |
 | MCS-X | Monde et catalogue | Fusil autonome, profil droit. Aucun autre armement remplacé. |
 | Species 19 — adulte | Monde | Profil tick adulte uniquement. Une pose ; animation non générée. |
+| Facehugger — repos droit | Monde | Cinq IDs hors conduits, récupération `cooldown` et côté droit seulement ; aucun miroir, marche ou attaque. |
+| Mouche — adulte | Monde | Huit IDs exacts, côté droit, une pose avec le balancement natif ; aucun miroir, battement d’ailes complet ou phase de projection. |
+| Orchidée — fermée | Monde | EN-26 / EN-45 en attente/recherche ; tige et feuillage natifs conservés. |
+| Orchidée — ouverte | Monde | EN-26 / EN-45 en préparation/récupération ; mêmes tige et décalage natifs, transitions encore manquantes. |
 | Joe / Hermit — MCS-X, attente | Monde et catalogue | Joe immobile, MCS-X, sans casque. Fusil inclus dans le PNG ; aucun doublon. Exclure déplacement, accroupissement, conduit bas, portage et costume de chapitre d’index 6. |
 | Zoo — cylindre de confinement | Monde | R18-0 et R18-4 uniquement, trois cylindres sur support continu ; conserver l’emprise physique. |
 | Zoo — console murale | Monde | R18-wall1 et R18-wall3 uniquement. Support mural original y210–267 ; pas de substitution de R18-1 au premier plan. |
@@ -27,7 +31,7 @@ Kirsh, Nibs et la tenue de sauvetage de Curly restent des aperçus de catalogue.
 
 ## Jouer et générer les fichiers
 
-Le builder produit `JOUER_ALIEN_EARTH_V12.html` en y embarquant le code, les styles et les ressources admises. Sa génération et son ouverture `file://` sont des contrôles distincts. La passe7 ne revendique pas un nouvel export portable validé. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
+Le builder produit `JOUER_ALIEN_EARTH_V12.html` en y embarquant le code, les styles et les ressources admises. Sa génération et son ouverture `file://` sont des contrôles distincts. La passe8 joue le fichier autonome exact via HTTP en FR/EN, sans sous-requête ; Chromium bloque son ouverture `file://` par politique administrateur avant JavaScript. Le paquet fermé contient 65 fichiers, 25 modules et 38 PNG. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
 
 Le ZIP `ALIEN_EARTH_V12_MODULE_PUBLIC.zip` est l’export du module public sous `dlc/alien-earth/v12/` ; son nombre de fichiers dépend de la révision construite. Cette édition utilise des modules JavaScript : servir le dossier extrait avec un serveur HTTP local, ou l’intégrer à la distribution native.
 

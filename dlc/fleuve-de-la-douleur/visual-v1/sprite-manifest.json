@@ -2845,6 +2845,90 @@
         "status": "native-renderer-project-adaptation",
         "note": "Caisse de carburant décorative, plaque vierge ; la légende FUEL reste du texte Canvas natif. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
       }
+    },
+    {
+      "id": "prop-antenna",
+      "file": "assets/prop-antenna.png",
+      "category": "prop",
+      "targetIds": [
+        "antenna"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 230,
+      "bounds": {
+        "x": 476,
+        "y": 213,
+        "w": 302,
+        "h": 862
+      },
+      "anchor": {
+        "x": 627.0,
+        "y": 1075
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "63245cdefff66cbbca57a5987cda13a7069786d121d06fea80a6a177daa826f9",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Mât et croix d’antenne de la silhouette native, boîtier de témoin conservé ; métal et fixations interprétés. Halo et couleur d’état restent Canvas natifs. Aucune fidélité filmique ou romanesque 1:1 certifiée."
+      }
+    },
+    {
+      "id": "prop-pipe",
+      "file": "assets/prop-pipe.png",
+      "category": "prop",
+      "targetIds": [
+        "pipe"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 117,
+      "bounds": {
+        "x": 179,
+        "y": 607,
+        "w": 860,
+        "h": 461
+      },
+      "anchor": {
+        "x": 609.0,
+        "y": 1068
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "d38ee6b1839121c423a9db07bc5443c91e6d34852daa0f1483c619d74c432dec",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Conduite coudée à quatre brides, même enveloppe et ancrage natifs ; seules huit occurrences décoratives sont illustrées, la conduite physique reste native. Aucune fidélité filmique ou romanesque 1:1 certifiée."
+      }
+    },
+    {
+      "id": "prop-cable",
+      "file": "assets/prop-cable.png",
+      "category": "prop",
+      "targetIds": [
+        "cable"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 117,
+      "bounds": {
+        "x": 184,
+        "y": 613,
+        "w": 841,
+        "h": 455
+      },
+      "anchor": {
+        "x": 604.5,
+        "y": 1068
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "87169b09168e6f5211de984dbae9a401d3655e461225cb9f127cbd20c097e4a9",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Faisceau de câble sous gaine à quatre attaches ; silhouette native partagée avec la conduite, matière différenciée par adaptation. Neuf occurrences décoratives seulement. Aucune fidélité filmique ou romanesque 1:1 certifiée."
+      }
     }
   ]
 }

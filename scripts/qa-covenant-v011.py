@@ -592,13 +592,18 @@ def main():
             check("Leaving the tableau preserves the exact campaign bytes", storage(page)[DLC_KEY] == stored_before_tableau)
             if not args.skip_title:
                 page.locator("#returnHost").click()
+                page.locator("#intro-v188").wait_for(state="detached")
                 page.locator("#title-start").wait_for(state="visible")
                 page.locator("#title-start").click()
+                page.locator("#title-dlc").click()
                 page.locator("#title-covenant").wait_for(state="visible")
                 check("Host title returns with Covenant in its public menu", page.locator("#title-covenant").is_visible())
                 page.locator("#title-covenant").click()
-                page.wait_for_url("**/dlc/covenant/?from=tantalus")
-                page.locator("#resume").wait_for(state="visible")
+                page.wait_for_url("**/dlc/expedition-voice/?x=covenant")
+                voice_frame = page.frame_locator("#expedition-voice-frame")
+                voice_frame.locator("#resume").wait_for(state="visible")
+                check("Host voice frame targets the existing Covenant entry",
+                      page.locator("#expedition-voice-frame").get_attribute("src") == "/dlc/covenant/?from=tantalus")
                 check("Host menu opens the preserved Covenant campaign", storage(page)[DLC_KEY] == stored_before_tableau)
             check("All host profiles remain byte-identical", host_preserved(page))
 

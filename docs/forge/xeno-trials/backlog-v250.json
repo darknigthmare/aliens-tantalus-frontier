@@ -976,9 +976,11 @@
         "src/xeno-trials-painted-xeno-v249.js",
         "src/xeno-trials-painted-synth-v249.js",
         "src/xeno-trials-painted-humanoid-v249.js",
-        "src/xeno-trials-painted-retries-v249.js"
+        "src/xeno-trials-painted-retries-v249.js",
+        "scripts/qa-xeno-trials-armorsuit-v250.mjs",
+        "docs/development/XENO_TRIALS_ARMORSUIT_V250_PASS8_20261210.json"
       ],
-      "remaining": "Une pose neutre/rig articulé n’est pas un jeu complet d’animations ; dessins et revues par identité ouverts.",
+      "remaining": "Une pose neutre/rig articulé n’est pas un jeu complet d’animations ; dessins et revues par identité ouverts. Preuve Chromium source du 10 décembre 2026 : garde et trois phases du lourd de l’Ingénieur Armorsuit V250 observées après achat natif, avec repli PNG indisponible, pause et rechargement ; preuve bornée, sans clôturer les dessins et revues des autres identités.",
       "acceptance": "Proportions, transparence, appuis, asymétries, sources individuelles, attaches, animations et événements contrôlés.",
       "currentValidationIds": [
         "XT250-PAINTED-XENO",
@@ -986,7 +988,8 @@
         "XT250-PAINTED-HUMANOID",
         "XT250-PAINTED-RETRIES",
         "XT250-PAINTED-COMMON",
-        "XT250-NATIVE-ART"
+        "XT250-NATIVE-ART",
+        "XT250-ARMORSUIT-CHROMIUM-PASS8"
       ],
       "historicalValidationIds": [
         "XT239-DOCUMENTARY",
@@ -87218,9 +87221,85 @@
       "sourceOnly": true,
       "finalAcceptanceClaim": false,
       "countsAddedToFinal": false
+    },
+    {
+      "id": "XT250-ARMORSUIT-CHROMIUM-PASS8",
+      "revision": 250,
+      "kind": "source-chromium-native-ui",
+      "status": "passed",
+      "actualCases": 20,
+      "newV250ScriptCases": 20,
+      "additionalHistoricalTargetedCases": 0,
+      "testFiles": [
+        "scripts/qa-xeno-trials-armorsuit-v250.mjs"
+      ],
+      "sourceFiles": [
+        {
+          "path": "scripts/qa-xeno-trials-armorsuit-v250.mjs",
+          "sha256": "6eee99c539e62a18b8b0700b1f6647cd341b2ac98b9fea744f2a09842e34343d"
+        },
+        {
+          "path": "src/xeno-trials-ui-v96.js",
+          "sha256": "e942089d1b30c462e85ce4364719f5710c9226ea5acce24f06197d6b13037d87"
+        },
+        {
+          "path": "src/xeno-trials-runtime-v96.js",
+          "sha256": "1eb161a16877c22414cd391811998ee6b3f5021a4df49cda9b214744d2a904a1"
+        },
+        {
+          "path": "src/xeno-trials-engine-v96.js",
+          "sha256": "ae8d92221849c3e3e43aeb5dd9506a0344da1bb7e145407ca6e7cdcab65a83ff"
+        },
+        {
+          "path": "src/xeno-trials-painted-atlas-v250.js",
+          "sha256": "eaf548359c5e1b520b65d6b953ec682948cfa31af001233cfb1f124b3aad48f8"
+        },
+        {
+          "path": "src/xeno-trials-painted-humanoid-v250.js",
+          "sha256": "d7af295e54e1be5a3a28338967cecfbbf059cd37a7bfe9b1b9cc362b0fea42e4"
+        },
+        {
+          "path": "assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png",
+          "sha256": "a337991bc74adbafa07d62eb20fc44692bec883174c706c8fa8989656f8fc74d"
+        }
+      ],
+      "proofs": [
+        {
+          "proofId": "XT250-ARMORSUIT-CHROMIUM-PASS8",
+          "path": "docs/development/XENO_TRIALS_ARMORSUIT_V250_PASS8_20261210.json",
+          "sha256": "c5a701794efdf4c59574070e312dac79b82320d5f3cc11d9d403e689807e3b04"
+        }
+      ],
+      "reporterFormat": "json",
+      "requirementIds": [
+        "XT-P1-ASSETS"
+      ],
+      "sourceOnly": true,
+      "finalAcceptanceClaim": false,
+      "countsAddedToFinal": false
     }
   ],
-  "sourceBrowserObservations": [],
+  "sourceBrowserObservations": [
+    {
+      "id": "XT250-ARMORSUIT-CHROMIUM-PASS8",
+      "status": "passed-for-bounded-scope",
+      "fighterId": "import-engineer-armorsuit",
+      "variant": null,
+      "states": [
+        "guard",
+        "heavy.windup",
+        "heavy.contact",
+        "heavy.recovery"
+      ],
+      "existingRasterCount": 1,
+      "newOriginals": 0,
+      "proofDocument": "docs/development/XENO_TRIALS_ARMORSUIT_V250_PASS8_20261210.json",
+      "checksPassed": 20,
+      "checksTotal": 20,
+      "sourceOnly": true,
+      "finalAcceptanceClaim": false
+    }
+  ],
   "releaseVerification": {
     "status": "source-admitted-final-acceptance-pending",
     "freshFinalBuildNativeHistoryAndBrowserEvidenceRequired": true,

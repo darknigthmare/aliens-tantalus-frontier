@@ -1,0 +1,280 @@
+{
+  "schema": 187,
+  "date": "2026-12-10",
+  "baseCommit": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+  "scope": "Documented modular garments, not four complete source uniforms. Native cosmetic item integration, existing operator identity and all issued gear preserved.",
+  "sourceReferences": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/5f8d3f6c6f25aa7caf3390b9/1604418329341-JL0TVVI1QSXDFT1MGOX7/Madame+Tussauds+London+introduces+Alien+Escape++%284%29.jpg",
+      "page": "https://www.holovis.com/entertainment/alien-escape-madame-tussauds",
+      "sha256": "5729338a9cce2663b3e7b4e853b2c2cb2501ddaa3b405e122c3dc31778755c0e",
+      "bytes": 363105,
+      "visuallyInspected": true,
+      "scope": "Licensed attraction producer Holovis describes partnership with FoxNext and Creatures Inc. Walter identified in text; photographed upper garment only. This is not a claim that the displayed costume is screen-used."
+    },
+    {
+      "url": "https://cdna.artstation.com/p/assets/images/images/065/032/690/large/ophion-studios-aliens-highpoly-suit-lancer-01.jpg?1689334236",
+      "page": "https://ophionstudios.artstation.com/projects/w0vRdZ",
+      "sha256": "74a6c18e3a42afe4fe7fd7003e2a5eb59264e8de271f49ab8525bf2235a39c6b",
+      "bytes": 229544,
+      "visuallyInspected": true,
+      "scope": "Ophion identifies its Lancer Suit character work for Cold Iron. Complete production sculpt turnaround, not proof of final game colors or a specific Specialist skin."
+    },
+    {
+      "url": "https://cdna.artstation.com/p/assets/images/images/065/032/692/large/ophion-studios-aliens-highpoly-suit-lancer-02.jpg?1689334251",
+      "page": "https://ophionstudios.artstation.com/projects/w0vRdZ",
+      "sha256": "a3a8883284bc73cc0e098c0f9ee8272797e99b956fa7f4c22acbcddca9c5eee4",
+      "bytes": 213785,
+      "visuallyInspected": true,
+      "scope": "Front, rear and side sculpt geometry, thigh shells, shin guards and boot soles."
+    },
+    {
+      "url": "https://cdnb.artstation.com/p/assets/images/images/065/032/699/large/ophion-studios-aliens-highpoly-suit-lancer-03.jpg?1689334267",
+      "page": "https://ophionstudios.artstation.com/projects/w0vRdZ",
+      "sha256": "9d9d2d35eda1a9220301390a53fbc9afbdea0e9d3194b84f8dd634337fe2760d",
+      "bytes": 216590,
+      "visuallyInspected": true,
+      "scope": "Upper shell, shoulder mounting, closed goggles/face shell, ear housings, arms and hands."
+    }
+  ],
+  "garments": [
+    {
+      "costumeId": "franchise-walter",
+      "slug": "walter-board-upper",
+      "sourceWork": "Alien: Covenant (2017)",
+      "sourceCharacter": "Walter",
+      "name": "Haut de bord de Walter",
+      "referenceScope": "documented-upper-garment-only",
+      "completeUniform": false,
+      "exact": false,
+      "references": [
+        "https://www.holovis.com/entertainment/alien-escape-madame-tussauds"
+      ],
+      "items": {
+        "torso": "torso-walter-board-upper-v187",
+        "arms": "arms-walter-board-upper-v187"
+      },
+      "remaining": [
+        "trousers",
+        "boots",
+        "opposite-side garment evidence",
+        "human fidelity approval"
+      ]
+    },
+    {
+      "costumeId": "documented-lancer-production-sculpt-v187",
+      "slug": "lancer-production-sculpt",
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "sourceCharacter": "Lancer",
+      "name": "Armure Lancer · modèle de production",
+      "referenceScope": "documented-production-sculpt-shape-render-colors",
+      "completeUniform": false,
+      "exact": false,
+      "references": [
+        "https://ophionstudios.artstation.com/projects/w0vRdZ"
+      ],
+      "items": {
+        "torso": "torso-lancer-production-sculpt-v187",
+        "arms": "arms-lancer-production-sculpt-v187",
+        "legs": "legs-lancer-production-sculpt-v187",
+        "helmet": "helmet-lancer-production-sculpt-v187"
+      },
+      "remaining": [
+        "Final game texture colors and exact Specialist-skin attribution not established",
+        "human fidelity approval"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v187/walter-board-upper/upper.png",
+      "sha256": "480b8b4facf48b20a07e38c3c6bc727cbd8cb29ae596fcf10c569ddcec919aaf",
+      "bytes": 1349198,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "rawImageGenBytesPreserved": true,
+      "exact": false,
+      "pixelEditsAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v187/lancer-production-sculpt/upper.png",
+      "sha256": "dc0eef6993ae78fde40851cfa61caa515eac19f131a66cc61aed2cb019c32775",
+      "bytes": 1847023,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "rawImageGenBytesPreserved": true,
+      "exact": false,
+      "pixelEditsAfterGeneration": false
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v187/lancer-production-sculpt/legs.png",
+      "sha256": "57f8f7be9d5d8e0f50b26ecd7f0efdb490684ced9ade6ad7f5ca1847eb75c3b8",
+      "bytes": 1294599,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "rawImageGenBytesPreserved": true,
+      "exact": false,
+      "pixelEditsAfterGeneration": false
+    }
+  ],
+  "newOriginalPngs": 3,
+  "cosmeticItemsAdded": 6,
+  "completeUniformsAdded": 0,
+  "franchiseCostumeCatalogue": {
+    "total": 31,
+    "equippable": 27,
+    "modular": 26,
+    "completeReferencesStillOpen": [
+      "franchise-david8",
+      "franchise-walter",
+      "franchise-fireteam-specialist",
+      "franchise-dark-descent-technician"
+    ],
+    "LancerNotAddedAsSpecialist": true
+  },
+  "generation": {
+    "tool": "image_gen",
+    "calls": 3,
+    "retainedOriginals": 3,
+    "imageEditingOutsideImageGen": false,
+    "productionPixelResizingOrPainting": false,
+    "prompts": [
+      {
+        "part": "walter-upper-prompt.txt",
+        "sha256": "28b12a89ad4c56d2c596fb0a6fe0469ae1accaf3d8aca871a1c3adec7dd475ec",
+        "text": "Create ONE transparent RGBA 2D game costume-parts atlas, square 1254x1254. It is the documented UPPER GARMENT worn by Walter in Alien: Covenant, adapted as detachable clothing for the existing adult game operator. Reference image1 (Holovis/FoxNext/Creatures Inc. Walter wax figure photo) is the ONLY appearance reference. Reference image2 is ONLY the atlas layout/part arrangement and crisp game-art rendering template; DO NOT retain its space-suit colors, armor, straps, ring collar, piping or gloves. Reproduce the photo's plain charcoal-gray smooth woven sleeveless outer chest panel, folded soft hood lying behind/around the neck, subtle vertical panel seams, straight lower waist hem, ribbed dark-gray sweater sleeves and short ribbed wrist cuffs. Small pale silver wing-shaped chest badge as pictured, no added text. Hands are bare adult operator hands; no gloves, weapons or held props. No head, face, neck skin, full human body, pants, shoes or background. Exactly match the template's separated fourteen parts and spatial layout: row1 four torso variations, row2 columns1 and2 two leaning torso variations and columns3 and4 near upper-arm and near forearm; row3 near grip hand, near relaxed/service hand, far upper-arm, far forearm; row4 first2columns far grip hand and far relaxed/service hand, last2columns completely empty. Torso pieces must have TRUE TRANSPARENT neck openings and shoulder/arm openings, not dark painted holes. Shoulder, elbow and wrist ends are rounded cleanly for modular joints. All pieces isolated with wide clear transparent gutters, entirely inside their cells. Three-quarter lateral right-facing proportions and landmark shapes stay close to template so existing joints compose naturally; clothing texture and construction follow sourcephoto. Render clean detailed painterly videogame sprites at the exact same scale across all pieces, consistent neutral light, no ground shadow, no labels, no border. This atlas intentionally covers only the DOCUMENTED TOP; no new lower-body details are invented. Preserve source anatomy and garment silhouette carefully."
+      },
+      {
+        "part": "lancer-upper-prompt.txt",
+        "sha256": "a2b2a27923e7bd7ad3c42663a68d75a9e180a2806fc1ecd86ee0a8cf89341682",
+        "text": "Create one original transparent RGBA 1254x1254 costume-parts atlas of the LANCER SUIT production sculpt documented by Ophion Studios for Cold Iron's Aliens: Fireteam Elite. Appearance must follow reference1 and2 exactly as far as the visible production model establishes: clean off-white hard armor, black/charcoal under-suit with segmented rectangular abdomen padding, broad angular white chest plate with three shallow horizontal slots at top and a dark rectangular recess lower center, rounded white shoulder caps with dark edging, two dark shoulder straps and their small rectangular mounted housings, articulated white arm shells over black elbow textile, dark gloves with white back-of-hand plate. The production model's white/black visualization is intentionally retained; do not invent camouflage, weathering, rank labels, stars, insignia, hanging weapons or final-game colors. Reference3 is ONLY template arrangement/proportions of separable parts, NOT its APE appearance. Match reference3's exact 16-component layout: row1 four torso variations, row2 columns1/2 two leaning torso variations and columns3/4 near upper-arm/forearm, row3 near grip hand/near relaxed service hand/far upper-arm/far forearm, row4 far grip hand/far relaxed hand/two opposite side-profile closed helmets. Torso neck and arm sockets MUST be genuine fully transparent openings, no dark painted holes. Round joint ends for existing modular rig. Separate closed helmet profiles: smooth white shell, dark opaque goggles, white lower face covering with two shallow vertical slots, large round dark earpieces, short chin. No skin, eyes or face drawn inside helmets. Every piece isolated with generous transparent gutters, completely inside canvas; no extra duplicate objects, text, frame or floor shadow. Keep source anatomy and plate shapes carefully, crisp detailed painterly videogame texture matching template sharpness. Do not copy the template's grille helmet, tan ribbing, metal belt or yellow piping."
+      },
+      {
+        "part": "lancer-legs-prompt.txt",
+        "sha256": "37622d2c6b45124c44249176f6c2cadb4595cd7950e9498af93945eac375d73d",
+        "text": "Create one original transparent RGBA 1254x1254 LOWER BODY modular game sprite atlas, faithfully following the LANCER SUIT production sculpt in reference1 and2 from Ophion Studios/Cold Iron for Aliens: Fireteam Elite. Reference3 supplies ONLY exact component layout, sizes and joint proportions. Replace its APE clothes with clean white Lancer armor over black/charcoal textile: black segmented padded pelvis and abdomen with no bright belt buckle or tan fabric; upper-thigh large smooth white curved shell with dark grey mounting band and small side yellow joint details; BLACK soft knee area, no second white kneepad on thighs; long smooth white shin shells narrowing toward ankle with subtle clusters of round fasteners, no horizontal tan slats; plain BLACK low boots with rounded toe, short ankle shaft, deeply grooved dark rubber sole, no ivory boot straps. Preserve the source production sculpt's white/black visualization rather than inventing final-game camouflage or wear. Exactly match the template fourteen isolated pieces and their positions: two pelvis views, four upper-thigh pieces, four shin pieces, four TRUE opposite-facing black boot views. Genuine right and left boot directions must have correct toe orientation and sole contact; no two boots both facing one way. Upper thigh ends at knee hinge, shin begins at the soft knee region; do not duplicate large pads across both. True transparent background and clear gutters, all pieces separated, every silhouette and sole fully inside the image. No full actor, torso, face, hands, weapons, text, background or cast shadow. Clean crisp painterly game-art detail consistent with template and source. No tan cloth, added pouches, decorative APE buckles or extra armour plates."
+      }
+    ],
+    "layoutSourceRole": "Existing V183/V186 atlases supply arrangement/anatomical proportions only; appearance follows the viewed primary image.",
+    "completeFranchise1to1Certification": false
+  },
+  "integration": {
+    "runtimeModule": "src/player-costume-parts-v187.js",
+    "nativeConsumers": [
+      "src/player-costume-parts-v165.js",
+      "src/player-appearance-v126.js",
+      "src/franchise-costumes-v119.js",
+      "src/costume-ui-v119.js"
+    ],
+    "sourceOnlyGuard": "scripts/public-costume-admissions-v187.mjs",
+    "nativeControls": "Actual individual piece buttons at Armory, not a fictional complete-outfit preset.",
+    "WalterCoverage": "Documented top and ribbed sleeves. Existing operator legs/boots remain selected; no source lower garment is invented.",
+    "LancerCoverage": "Sculpted torso, arms, lower pieces and two closed helmet views. Outside the31-reference complete-outfit archive; source silhouette is Lancer, exact Specialist-skin attribution not established."
+  },
+  "validation": {
+    "newNode": {
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "logSha256": "c4653f60616b73d44a1091de6e0990ddd3c1a668765d42ee145658a9bda92418",
+      "preparedCompositions": {
+        "Walter": 252,
+        "Lancer": 84,
+        "scope": "336 prepared rig compositions; not missions or a film-likeness metric."
+      }
+    },
+    "compatibilityNode": {
+      "tests": 133,
+      "pass": 133,
+      "fail": 0,
+      "logSha256": "a6f36b208ce3f9a30b9ccc172de625938478f3a84b99d8f1b4dfe4566559b451",
+      "scripts": [
+        "verify-player-appearance-v126.mjs",
+        "verify-player-appearance-runtime-v126.mjs",
+        "verify-player-appearance-preview-v127.mjs",
+        "verify-player-appearance-preview-v128.mjs",
+        "verify-player-appearance-preview-v129.mjs",
+        "verify-player-wardrobe-v135.mjs",
+        "verify-player-wardrobe-parts-v140.mjs",
+        "verify-costume-parts-v186.mjs"
+      ]
+    },
+    "actualV86AndBuildFilter": {
+      "groups": 8,
+      "passed": true,
+      "logSha256": "d8c49f3600725f66807db748eb5099d9a832118394f4e3b1fad1876eb22ed457",
+      "scope": "Real source/build callbacks and a minimal copied fixture with altered bytes, extra files and symlink rejection. Not a complete release build."
+    },
+    "nativeSource": {
+      "status": "PASS",
+      "checks": 29,
+      "captures": 199,
+      "nativeGarmentJourneys": 2,
+      "captureTypes": {
+        "native-armory-preview": 168,
+        "native-mission-action": 10,
+        "native-hub": 6,
+        "source-composition-fixture": 6,
+        "native-wardrobe-ui": 2,
+        "native-archive-ui": 1,
+        "native-mission": 6
+      },
+      "reportSha256": "a20bce113b75b42928a03e2795b1045d68295625d4457030e33ee8114b30d540",
+      "sourceFilesStable": 118,
+      "servedModulesStable": 7,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "method": "Native Save import and costume/equipment buttons, physical hub walking, real preview controls and keyboard/mouse actions on disclosed editor floors. Separate original-image fixtures on light/dark backgrounds.",
+      "scope": "Actual source dev server, real individual garment/equipment buttons and hub walk; native editor floors/encounter are disclosed initial fixtures. Real fire/reload/Q/E/CQC plus native export/reload/Continue. Preview controls and raw-page fixtures counted separately."
+    },
+    "sourceMobileAndDeliberateFailure": {
+      "status": "passed",
+      "checks": 10,
+      "captures": 5,
+      "reportSha256": "0e5beb021f46f516cf5da2de8f251990b6a40bf228181aeb7b80f6708c58caa5",
+      "sourceUnchanged": true,
+      "scope": "Actual390px wardrobe/hub and an independent deliberately503-failed original upper page; native UI export fixtures, no actor/state writes. This is separate from the29-check desktop pilot."
+    },
+    "preservedHistoricalCostumeAtlases": 49,
+    "historicalAtlasListSha256": "0b14be707c0dcee98019b6241c55707b07fb98ca36f83c6e845ffd0c7c28fd52",
+    "firstFailuresRetained": [
+      {
+        "kind": "metadata-contact-point",
+        "logSha256": "06e3ebddef47f60852e9899b342193431045df3a9112cf3bd57d456d8732a058",
+        "resolution": "Selected actual opaque sole pixel between tread gaps; source PNG unchanged."
+      },
+      {
+        "kind": "source-browser-QA-navigation",
+        "reportSha256": "86e90f78f472f07f3f7bca90796235585cfaf6f1910bcf114a85eb3ccd531fd6",
+        "scope": "11 controls passed then MENU PRINCIPAL was hidden in resumed fullscreen hub. Fixed only QA route by using the existing real exit-hub navigation; no native state or deadline changed."
+      }
+    ],
+    "builtReplay": "pending final immutable build; no built result inferred from source QA"
+  },
+  "remainingAndLimits": [
+    "David board uniform: costume-designer/official-video and primary auction research did not provide an adequate currently accessible visual; no EVA suit substituted.",
+    "Walter: trousers and boots of the board uniform remain undocumented; expedition parka/chaps source images were inspected and not mixed into this board outfit. Opposite garment views and exact badge details remain adaptations.",
+    "Fireteam Specialist: official patch names and Lancer primary sculpt do not establish which exact body skin is Specialist; Lancer stays separately named.",
+    "Dark Descent technician: primary Steam publisher notes establish Tecker class but do not establish a distinctive garment sufficiently; no civilian engineer substituted.",
+    "Lancer colors follow the artist production sculpt visualization; final game textures remain unverified.",
+    "Operator face/morphology, native movement and functional gear remain existing Echo9; new artwork is cosmetic.",
+    "Generated bare hand skin tone, cloth reconstruction, small marks and unknown views are project adaptations; no human art approval or source1to1 certification."
+  ],
+  "arsenalAudit": {
+    "total": 283,
+    "heldArt": {
+      "native-plaque": 178,
+      "canvas-placeholder": 105
+    },
+    "nativePlaques": 178,
+    "canvasPlaceholders": 105,
+    "arsenal195": "canvas placeholder; no fresh retry attempted in PASS8; previous filter stop preserved"
+  },
+  "approved1to1": 0
+}

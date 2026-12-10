@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "version": "0.10.6",
+  "date": "2026-12-10",
+  "parentCommit": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+  "newOriginalPngs": 2,
+  "successfulImageCalls": 2,
+  "rejectedCalls": 0,
+  "rawPngBytesPreserved": true,
+  "sourceReferencePolicy": "Native project floor palette/spacing reference; no newly authenticated novel appearance, geography or material.",
+  "assets": [
+    {
+      "id": "terrain/medical",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/medical.png",
+      "sha256": "98908cd7d2eefeebeb0da15da3509eaf1bfef01d14ac6597c38c02df70c8d0d7",
+      "bytes": 1894902,
+      "width": 1254,
+      "height": 1254,
+      "prompt": "Create one square floor-surface decal texture for an existing 2D industrial science-fiction game. Use the attached native Canvas floor ONLY as palette and quiet grid-spacing reference: desaturated olive sage-grey, dark green-grey seams, low contrast. Make a flat orthographic TOP-DOWN material swatch, no perspective or horizon: smooth clean matte clinical metal/composite floor plates with sparse fine joins, subtle tiny scuffs and a few small recessed screw heads, suitable for medical rooms of a spacecraft and colony. It is only a softly translucent surface overlay, not a room, platform or scene. Keep broad uncluttered plates and avoid strong decorative motifs. A single square material patch centered on the canvas, nearly edge-to-edge, with softly faded transparent outer edges so the native floor can show through and repeat it unobtrusively. No walls, props, floor labels, logos, text, feet, blood, people, lighting beam, drop shadow or photographic framing. Clean transparent alpha background, requested 1024x1024 PNG. This is original project material design, not an asserted canonical novel geography.",
+      "reference": {
+        "sourcePath": "dlc/sea-of-sorrows/src/render.js",
+        "sourceSha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+        "nativeComponentCaptureSha256": "02462a83284001e5626d8e679289faef4c87e278bcfda9a4249cfff1d8df1c6f"
+      },
+      "pixelEditing": "none",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "id": "terrain/office",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/office.png",
+      "sha256": "ef047bfa85037e24e38f7176fa822aebe03e221a44d1819ec2a0bf12ca1dcd5a",
+      "bytes": 2046282,
+      "width": 1254,
+      "height": 1254,
+      "prompt": "Create one square floor-surface decal texture for an existing 2D industrial science-fiction game, faithfully staying within the attached native Canvas floor's muted olive-grey and deep green palette. Flat orthographic TOP-DOWN material swatch with NO perspective and NO horizon: worn but tidy civilian administrative floor panels, broad rectangular green-grey inset composite tiles, fine dark joints and restrained rubbed foot-wear marks, a little warmer and softer than a medical metal floor. Sparse, low-contrast detail for a quiet office floor; no rugs or patterns. It is only a softly translucent material overlay, not a room or diorama. One square patch centered nearly edge-to-edge with a softly faded transparent perimeter so the original native floor remains visible under it and it can repeat unobtrusively. No walls, furniture, cables, lights, text, logos, people, shadows or scene. Clean transparent alpha background, requested 1024x1024 PNG. Source describes original project palette, without claiming a canonical novel floor drawing.",
+      "reference": {
+        "sourcePath": "dlc/sea-of-sorrows/src/render.js",
+        "sourceSha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+        "nativeComponentCaptureSha256": "02462a83284001e5626d8e679289faef4c87e278bcfda9a4249cfff1d8df1c6f"
+      },
+      "pixelEditing": "none",
+      "canonicalOneToOneCertified": false
+    }
+  ]
+}

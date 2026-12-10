@@ -2,6 +2,10 @@
 // or rejected images leave the historical drawing in charge of the same object.
 // Source rectangles/pivots use original PNG pixels; the PNGs are never rewritten.
 export const EARTH_RASTER_ASSETS_V12=Object.freeze({
+  'facehugger-rest':Object.freeze({id:'facehugger-rest',path:'assets/raster-v12/facehugger-rest.png',width:1983,height:793,bounds:Object.freeze([31,70,1922,661]),source:Object.freeze([23,62,1938,677]),pivot:Object.freeze([1130,731]),kind:'creature',exact:false}),
+  'fly-hover':Object.freeze({id:'fly-hover',path:'assets/raster-v12/fly-hover.png',width:1774,height:887,bounds:Object.freeze([37,39,1701,805]),source:Object.freeze([29,31,1717,821]),pivot:Object.freeze([887.5,844]),kind:'creature',exact:false}),
+  'orchid-closed':Object.freeze({id:'orchid-closed',path:'assets/raster-v12/orchid-closed.png',width:1024,height:1536,bounds:Object.freeze([130,7,723,1523]),source:Object.freeze([122,0,739,1536]),pivot:Object.freeze([600,1530]),kind:'creature',exact:false}),
+  'orchid-open':Object.freeze({id:'orchid-open',path:'assets/raster-v12/orchid-open.png',width:1024,height:1536,bounds:Object.freeze([37,13,957,1504]),source:Object.freeze([29,5,973,1520]),pivot:Object.freeze([545,1517]),kind:'creature',exact:false}),
   mcsx:Object.freeze({id:'mcsx',path:'assets/raster-v12/mcsx.png',width:1774,height:887,bounds:Object.freeze([34,51,1713,784]),source:Object.freeze([26,43,1729,800]),pivot:Object.freeze([540,390]),kind:'weapon',exact:false}),
   'species19-adult':Object.freeze({id:'species19-adult',path:'assets/raster-v12/species19-adult.png',width:2172,height:724,bounds:Object.freeze([73,80,2032,559]),source:Object.freeze([65,72,2048,575]),pivot:Object.freeze([1086,639]),kind:'creature',exact:false}),
   'joe-mcsx-idle':Object.freeze({id:'joe-mcsx-idle',path:'assets/raster-v12/joe-mcsx-idle.png',width:1024,height:1536,bounds:Object.freeze([198,24,650,1495]),source:Object.freeze([190,16,666,1511]),pivot:Object.freeze([462,1519]),kind:'human',includesWeapon:'mcsx',exact:false}),
@@ -206,9 +210,44 @@ export function drawEarthRasterHumanV12(c,x,y,role,pose={}){
   });
 }
 
-export function selectEarthRasterCreatureV12(enemy){return enemy?.kind==='tick'?'species19-adult':null;}
+// PASS8: only the existing authored encounters can use these single poses.
+// Duct facehuggers, human hosts, the observing sheep and xenomorphs keep their
+// native presentation. The source definitions, damage, pathing and saves stay authoritative.
+export const EARTH_CREATURE_POSES_PASS8=Object.freeze({
+  facehugger:Object.freeze(['EN-08','EN-09','EN-24','EN-25','EN-36']),
+  fly:Object.freeze(['EN-12','EN-14','EN-19','EN-23','EN-29','EN-38','EN-42','EN-44']),
+  orchid:Object.freeze(['EN-26','EN-45'])
+});
+export function selectEarthRasterCreatureV12(enemy){
+  if(enemy?.kind==='tick')return 'species19-adult';
+  if(!enemy||!Object.hasOwn(EARTH_CREATURE_POSES_PASS8,enemy.kind)
+    ||!EARTH_CREATURE_POSES_PASS8[enemy.kind].includes(enemy.id)
+    ||!Number.isFinite(enemy.hp)||enemy.hp<=0||!Number.isFinite(enemy.x)||!Number.isFinite(enemy.z)
+    ||Number(enemy.stun)>0)return null;
+  if(enemy.kind==='facehugger')return enemy.mode==='cooldown'&&enemy.facing!==-1?'facehugger-rest':null;
+  if(!['patrol','investigate','hunt','windup','cooldown'].includes(enemy.mode))return null;
+  if(enemy.kind==='fly')return enemy.facing!==-1?'fly-hover':null;
+  return ['windup','cooldown'].includes(enemy.mode)?'orchid-open':'orchid-closed';
+}
 export function drawEarthRasterCreatureV12(c,x,y,enemy,time,scale=1){
   const asset=selectEarthRasterCreatureV12(enemy);if(!asset)return false;
+  // New originals keep their authored side. No mirrored opposite view is claimed.
+  const facing=1;
+  if(asset==='facehugger-rest')return drawEarthRasterImageV12(c,asset,{x,y,maxWidth:112,maxHeight:42,scale,facing},'creature:'+enemy.kind);
+  if(asset==='fly-hover'){
+    const bob=Math.sin(time*5)*7;
+    return drawEarthRasterImageV12(c,asset,{x,y:y+(-54+bob)*scale,maxWidth:116,maxHeight:78,scale,facing},'creature:'+enemy.kind,ctx=>{
+      ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(x,y,20*scale,5*scale,0,0,Math.PI*2);ctx.fill();
+    });
+  }
+  if(asset==='orchid-open'||asset==='orchid-closed'){
+    const length=enemy.mode==='cooldown'?68:0;
+    return drawEarthRasterImageV12(c,asset,{x,y:y+(-53+length)*scale,maxWidth:144,maxHeight:190,scale,facing:1},'creature:'+enemy.kind,ctx=>{
+      // Same ceiling attachment as the original renderer, behind the new pod.
+      ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.strokeStyle='#4f7757';ctx.lineWidth=7;
+      ctx.beginPath();ctx.moveTo(0,-310);ctx.bezierCurveTo(20,-230,-20,-195,0,-135);ctx.stroke();ctx.restore();
+    });
+  }
   // Single ground presentation, not an invented gait or attack animation. The
   // renderer still adds live telegraphs, foam, stun and containment after this.
   return drawEarthRasterImageV12(c,asset,{x,y,maxWidth:78,maxHeight:42,scale,facing:enemy.facing===-1?-1:1},'creature:'+enemy.kind,ctx=>{

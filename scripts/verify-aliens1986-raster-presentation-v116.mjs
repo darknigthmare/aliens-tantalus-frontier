@@ -171,9 +171,9 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   const presentationOnly=new Set(['preview/renderer.mjs','preview/app.mjs','src/fidelity-v114.mjs']);
   for(const [key,entry] of Object.entries(before))if(!presentationOnly.has(key))assert.deepEqual(after[key],entry,'Unrelated V114 module changed: '+key);
   assert.match(first.html,/<meta name="aliens-raster-version" content="116">/);
-  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="130">/);
+  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="131">/);
   assert.match(first.html,/<meta name="aliens-raster-asset-version" content="130">/);
-  assert.equal(first.assetRevision,130);assert.equal(first.presentationExtensionRevision,130);
+  assert.equal(first.assetRevision,130);assert.equal(first.presentationExtensionRevision,131);
   assert.equal(first.assets.length,174);
   assert.equal(after['preview/renderer.mjs'].deps['../v118/raster-props-v118.mjs'],'v118/raster-props-v118.mjs');
   assert.deepEqual(after['v118/raster-props-v118.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
@@ -188,7 +188,7 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   assert.ok(rendererSource.lastIndexOf('installRasterFurnitureV121(Renderer,')>rendererSource.lastIndexOf('installRasterFurnitureV120(Renderer,'));
   assert.equal(after['preview/renderer.mjs'].deps['../v121/raster-furniture-v121.mjs'],'v121/raster-furniture-v121.mjs');
   assert.deepEqual(after['v121/raster-furniture-v121.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
-  for(const sourcePath of ['v116/sprite-loader-v116.mjs','v116/raster-renderer-v116.mjs','v118/raster-props-v118.mjs','v119/raster-furniture-v119.mjs','v120/raster-furniture-v120.mjs','v121/raster-furniture-v121.mjs','v122/raster-atlas-v122.mjs','v124/raster-states-v124.mjs','v125/raster-equipment-v125.mjs','v126/raster-costumes-v126.mjs','v127/raster-defeats-v127.mjs','v128/raster-field-equipment-v128.mjs','v129/raster-door-frames-v129.mjs','v130/raster-door-states-v130.mjs']) {
+  for(const sourcePath of ['v116/sprite-loader-v116.mjs','v116/raster-renderer-v116.mjs','v118/raster-props-v118.mjs','v119/raster-furniture-v119.mjs','v120/raster-furniture-v120.mjs','v121/raster-furniture-v121.mjs','v122/raster-atlas-v122.mjs','v124/raster-states-v124.mjs','v125/raster-equipment-v125.mjs','v126/raster-costumes-v126.mjs','v127/raster-defeats-v127.mjs','v128/raster-field-equipment-v128.mjs','v129/raster-door-frames-v129.mjs','v130/raster-door-states-v130.mjs','v131/raster-furniture-v131.mjs']) {
     const original=await readFile(resolve(root,'modules/aliens-1986/'+sourcePath),'utf8');
     let expected=original;
     if(sourcePath==='v116/raster-renderer-v116.mjs') {
@@ -226,6 +226,10 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
     '../v114/src/operation-scenes-v114.mjs':'src/operation-scenes-v114.mjs',
     '../v114/src/contact-v114.mjs':'src/contact-v114.mjs'
   });
+  assert.equal(rendererSource.split('installRasterFurnitureV131(Renderer,').length,2,'Exactly one V131 successor installer.');
+  assert.ok(rendererSource.lastIndexOf('installRasterFurnitureV131(Renderer,')>rendererSource.lastIndexOf('installRasterDoorStatesV130(Renderer,'));
+  assert.equal(after['preview/renderer.mjs'].deps['../v131/raster-furniture-v131.mjs'],'v131/raster-furniture-v131.mjs');
+  assert.deepEqual(after['v131/raster-furniture-v131.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
   const itemsLine=before['preview/renderer.mjs'].source.split('\n').find(line=>line.includes('const items=['));
   const itemAnchor='...world.actors.filter(a=>a.kind';
   assert.equal(itemsLine.split(itemAnchor).length,2,'Exact historical native actor-list anchor occurs once.');

@@ -4,7 +4,7 @@ Version récupérée : **0.8.0 — Une station, des chemins**. Les **646 fichier
 
 ## Jouer
 
-Dans Tantalus : **Extensions → Alien: Isolation → Ouvrir l’expédition**. Le lanceur [`../../dlc/alien-isolation/index.html`](../../dlc/alien-isolation/index.html) fournit le retour au Tantalus et le plein écran. Le jeu autonome [`v0.8/JOUER_ISOLATION.html`](v0.8/JOUER_ISOLATION.html) reste utilisable séparément. Le runtime public de `dlc/alien-isolation/` contient maintenant **32 fichiers** : les deux HTML, l’adaptateur de présentation, son manifeste et **28 PNG**. Sources, outils, rapports, galerie documentaire et **11 images candidates** restent dans le dépôt.
+Dans Tantalus : **Extensions → Alien: Isolation → Ouvrir l’expédition**. Le lanceur [`../../dlc/alien-isolation/index.html`](../../dlc/alien-isolation/index.html) fournit le retour au Tantalus et le plein écran. Le jeu autonome [`v0.8/JOUER_ISOLATION.html`](v0.8/JOUER_ISOLATION.html) reste utilisable séparément. Le runtime public de `dlc/alien-isolation/` contient maintenant **42 fichiers** : les deux HTML, l’adaptateur de présentation, son manifeste et **38 PNG**. Sources, outils, rapports, galerie documentaire et **13 images candidates, ainsi que neuf copies sources archivées**, restent dans le dépôt.
 
 ## Archive du DLC et lancement local
 
@@ -51,3 +51,8 @@ Les tests historiques qui régénèrent des journaux (`test:campaign`, `test:spa
 ## Périmètre
 
 **76 lieux, 112 liaisons, 19 chapitres et 52 objectifs principaux**. Prototype condensé 2D/2.5D, avec graphismes stylisés ; la publication ne certifie pas une fidélité 1:1 des lieux, de l’ensemble de l’équipement ou des personnages. Les changements V0.9 annoncés dans la session précédente n’ont pas été retrouvés et ne sont pas inclus. Les documents contenus dans `v0.8/` décrivent leur livraison historique.
+
+
+## Admissions PASS8 du 10 décembre 2026
+
+Neuf images antérieures sont désormais reliées à quatre dossiers existants et 161 placements de props, sans nouvelle génération ni nouvelle mécanique. Le runtime compte 38 PNG ; 13 images restent non admises. L’adaptateur, le jeu dérivé et le corpus V0.8 sont inchangés. Voir le [registre courant](../../docs/development/alien-isolation-fidelity/pass8-production-20261210.json).

@@ -324,7 +324,9 @@ def main():
             existing_context, page = new_context(with_earth=True)
             if not args.skip_title:
                 page.goto(host_url, wait_until="networkidle")
+                page.locator('#intro-v188').wait_for(state='detached')
                 page.locator('#title-start').click()
+                page.locator('#title-dlc').click()
                 page.locator('#title-alien-earth').wait_for()
                 native_intact(page)
                 page.locator('#title-alien-earth').click()
@@ -334,7 +336,10 @@ def main():
                 page.goto(earth_url, wait_until="networkidle")
             page.locator('#shell[data-state="title"]').wait_for()
             assert page.evaluate("()=>typeof window.__EARTH_QA") == "undefined", "QA observer exposed on normal route"
-            assert "12.0.0" in page.locator("#panel").inner_text(), "Title version is not 12.0.0"
+            title_text = page.locator("#panel").inner_text()
+            assert "TANTALUS FRONTIER · ARCHIVES PRODIGY" in title_text, "Reviewed Earth expedition voice is missing"
+            assert "Dialogues et plans originaux · Les enfants de Neverland." in title_text, "Reviewed Earth title line is missing"
+            assert "Crédits · œuvre de fan d’après la saison 1 d’Alien: Earth, sans lien avec les ayants droit. Contient des révélations." in title_text, "Real Earth fan-work credit is missing"
             page.evaluate("()=>document.dispatchEvent(new Event('visibilitychange'))")
             page.wait_for_timeout(200)
             assert read_storage(page, [EARTH_KEY])[EARTH_KEY] == fixture["earth"], "Title/visibility overwrote existing Earth save"
@@ -479,9 +484,12 @@ def main():
             report["sameBrowserRoundTrips"] = {"cycles": cycles, "browserResetBetweenCycles": False, "backForwardCacheDisableFlagRemoved": True, "status": "running"}
             page.goto(host_url, wait_until="networkidle")
             for cycle in (1, 2):
-                page.locator('#title-start:visible, #title-alien-earth:visible').first.wait_for()
+                page.locator('#intro-v188').wait_for(state='detached')
+                page.locator('#title-start:visible, #title-dlc:visible, #title-alien-earth:visible').first.wait_for()
                 if page.locator('#title-start').is_visible():
                     page.locator('#title-start').click()
+                if page.locator('#title-dlc').is_visible():
+                    page.locator('#title-dlc').click()
                 page.locator('#title-alien-earth').wait_for()
                 native_intact(page)
                 assert read_storage(page, [EARTH_KEY])[EARTH_KEY] == fixture["earth"]

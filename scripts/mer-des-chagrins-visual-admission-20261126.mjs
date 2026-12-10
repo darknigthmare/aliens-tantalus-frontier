@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 export const MER_VISUAL_ROOT_20261126 = 'dlc/sea-of-sorrows-visual';
 export const MER_VISUAL_MANIFEST_20261126 = MER_VISUAL_ROOT_20261126 + '/RUNTIME_MANIFEST.json';
-export const MER_VISUAL_MANIFEST_SHA256_20261126 = '49e4f088df6e7a4ca8a6a2d7ee693bb02ef92af2ac3fe2f6993346189252b070';
+export const MER_VISUAL_MANIFEST_SHA256_20261126 = 'c0f691465f2b85301953557dfa5f64bd1ac1f220f921307ec20864f7a09bb493';
 export const MER_VISUAL_SOURCE_FILES_20261126 = Object.freeze([
   'scripts/mer-des-chagrins-visual-admission-20261126.mjs',
   'scripts/verify-mer-des-chagrins-visual-admission-20261126.mjs',
@@ -27,12 +27,15 @@ export const MER_VISUAL_SOURCE_FILES_20261126 = Object.freeze([
   'docs/mer-des-chagrins-20261126/VALIDATION_0_10_4.json',
   'docs/mer-des-chagrins-20261126/GENERATION_0_10_5.json',
   'docs/mer-des-chagrins-20261126/VALIDATION_0_10_5.json',
+  'docs/mer-des-chagrins-20261126/GENERATION_0_10_6.json',
+  'docs/mer-des-chagrins-20261126/VALIDATION_0_10_6.json',
   ...['s01', 's14', 's26', 's33', 's34', 's50', 'locomotion', 'details'].map(id => 'docs/mer-des-chagrins-20261126/canvas/' + id + '.png'),
   ...['s01', 's03', 's14', 's26', 's33', 's34', 's50', 'locomotion', 'details', 'medical-queen', 'poses-weapons'].map(id => 'docs/mer-des-chagrins-20261126/canvas-0.10.3/' + id + '.png'),
   ...['s01', 's03', 's14', 's26', 's33', 's34', 's39', 's50', 'locomotion', 'details', 'medical-queen', 'poses-weapons', 'states-and-world'].map(id => 'docs/mer-des-chagrins-20261126/canvas-0.10.4/' + id + '.png'),
   ...['s01', 's03', 's14', 's26', 's33', 's34', 's39', 's50', 'locomotion', 'details', 'medical-queen', 'poses-weapons', 'states-and-world', 'armed-gaits', 'states-portals'].map(id => 'docs/mer-des-chagrins-20261126/canvas-0.10.5/' + id + '.png'),
+  ...['s01', 's03', 's14', 's26', 's33', 's34', 's39', 's50', 'locomotion', 'details', 'medical-queen', 'poses-weapons', 'states-and-world', 'armed-gaits', 'states-portals', 'interior-terrain-0.10.6'].map(id => 'docs/mer-des-chagrins-20261126/canvas-0.10.6/' + id + '.png'),
 ]);
-const sourceDirectories = new Set(['docs/mer-des-chagrins-20261126/canvas', 'docs/mer-des-chagrins-20261126/canvas-0.10.3', 'docs/mer-des-chagrins-20261126/canvas-0.10.4', 'docs/mer-des-chagrins-20261126/canvas-0.10.5']);
+const sourceDirectories = new Set(['docs/mer-des-chagrins-20261126/canvas', 'docs/mer-des-chagrins-20261126/canvas-0.10.3', 'docs/mer-des-chagrins-20261126/canvas-0.10.4', 'docs/mer-des-chagrins-20261126/canvas-0.10.5', 'docs/mer-des-chagrins-20261126/canvas-0.10.6']);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const safe = path => typeof path === 'string' && path.length > 0 && !/[\\\0\r\n]/.test(path)
   && !path.startsWith('/') && path.split('/').every(part => part && part !== '.' && part !== '..');

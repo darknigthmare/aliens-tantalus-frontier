@@ -2394,6 +2394,92 @@
     },
     {
       "path": "src/oth-v1/oth-render.js",
+      "sizeBytes": 70620,
+      "sha256": "9b4cd319d8189de15670c467fa1e16c10ac7856877103116dff14c1c88bc448f",
+      "sourcePath": "archives/dlc-hors-des-ombres-v010/original/src/oth-v1/oth-render.js",
+      "adapted": true
+    },
+    {
+      "path": "src/oth-v1/oth-ui.js",
+      "sizeBytes": 64602,
+      "sha256": "a9a7d257703234a8d67ced5ab3c3f1df4e2181b338209e34859ca2eb22d39172",
+      "sourcePath": "archives/dlc-hors-des-ombres-v010/original/src/oth-v1/oth-ui.js",
+      "adapted": true
+    },
+    {
+      "path": "src/oth-v1/oth-ui.css",
+      "sizeBytes": 28696,
+      "sha256": "92b8803875c15e585e2b62dde23da411e03a7115267141b64965c115d10105ac",
+      "sourcePath": "archives/dlc-hors-des-ombres-v010/original/src/oth-v1/oth-ui.css",
+      "adapted": false
+    },
+    {
+      "path": "src/oth-v1/oth-bridge.js",
+      "sizeBytes": 1566,
+      "sha256": "3337fb7eb37127351fe71360c820d34a213db8f2d873d99ad2a93e6329f6f6f0",
+      "sourcePath": "archives/dlc-hors-des-ombres-v010/original/src/oth-v1/oth-bridge.js",
+      "adapted": true
+    },
+    {
+      "path": "src/oth-v1/oth-art-pass8.js",
+      "sizeBytes": 2811,
+      "sha256": "9e0bd7913df5ff4a81463b221deb978535cebbaecdf21a916e148cfe2085deea",
+      "sourcePath": null,
+      "adapted": true
+    },
+    {
+      "path": "dlc/alien-hors-des-ombres/art-pass8/bed.png",
+      "sizeBytes": 303176,
+      "sha256": "678e64637853419faeb2fabf75adfd0120473850cb64b38e3d3061b888e492a7",
+      "sourcePath": null,
+      "adapted": true
+    },
+    {
+      "path": "dlc/alien-hors-des-ombres/art-pass8/locker.png",
+      "sizeBytes": 598347,
+      "sha256": "a6124367ee657085ed8cf98c41057ecfe0e2c8e7a3bd75f8dfdc5c03654683f7",
+      "sourcePath": null,
+      "adapted": true
+    },
+    {
+      "path": "dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+      "sizeBytes": 905326,
+      "sha256": "6466dcabd2a4e91070ebf4a93636af1b098c6612917f59c7aec7b9d9648c2746",
+      "sourcePath": null,
+      "adapted": true
+    }
+  ],
+  "historicalRuntimeFilesV010": [
+    {
+      "path": "src/hors-des-ombres-launch-v010.js",
+      "sizeBytes": 453,
+      "sha256": "20c505494500d2c3c74243ab31fc7a0d636995a43804b76d82260c37ea11b0d6",
+      "sourcePath": null,
+      "adapted": true
+    },
+    {
+      "path": "dlc/alien-hors-des-ombres/index.html",
+      "sizeBytes": 544,
+      "sha256": "b375b4312a4ce3f8260502a3faab0ef3e7cabe7ba6f08f0a70c273309d59fa00",
+      "sourcePath": "archives/dlc-hors-des-ombres-v010/original/dlc/alien-hors-des-ombres/index.html",
+      "adapted": false
+    },
+    {
+      "path": "src/oth-v1/oth-data.js",
+      "sizeBytes": 476811,
+      "sha256": "d32b15b2ed6c34179fa690356d619b7d38767a531e238f87d6da99bc4827b691",
+      "sourcePath": "archives/dlc-hors-des-ombres-v010/original/src/oth-v1/oth-data.js",
+      "adapted": false
+    },
+    {
+      "path": "src/oth-v1/oth-engine.js",
+      "sizeBytes": 93315,
+      "sha256": "1819e54741a58751a02e9dc8f557bec87541b5da63ff95ddb3c9b7c06cfd6bfb",
+      "sourcePath": "archives/dlc-hors-des-ombres-v010/original/src/oth-v1/oth-engine.js",
+      "adapted": false
+    },
+    {
+      "path": "src/oth-v1/oth-render.js",
       "sizeBytes": 70518,
       "sha256": "6866c6386b38ef026549be38a43026796dbc4ddfad2f84c0d4e9847c807bef41",
       "sourcePath": "archives/dlc-hors-des-ombres-v010/original/src/oth-v1/oth-render.js",
@@ -2420,5 +2506,14 @@
       "sourcePath": "archives/dlc-hors-des-ombres-v010/original/src/oth-v1/oth-bridge.js",
       "adapted": true
     }
-  ]
+  ],
+  "presentation": {
+    "revision": "pass8-20261210",
+    "newOriginalPngs": 3,
+    "historicalRuntimeRowsSha256": "94bf73cd0812d2ea9ba8f5b075f36386d4e10c6dc154465ad28ed6175646c7d6",
+    "sourceRuntimePreservedExceptPresentationHook": true,
+    "nativeVersion": "0.10.0",
+    "recoveredV011Claimed": false,
+    "canonicalOneToOneCertified": false
+  }
 }

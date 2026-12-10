@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "101 PNG runtime : les97 antérieurs sont conservés ; quatre nouveaux originaux ImageGen non retouchés couvrent lit, cuve, balise et réserve de carburant décoratifs.24 consommateurs décoratifs sont admissibles ; huit variantes physiques et tous les objectifs restent natifs. Couverture de lit, écran de cuve, feu/halo de balise et légende FUEL demeurent natifs. Les comparaisons préparées, appels renderer et silhouettes visibles sont distingués ; aucune fidélité film/roman1:1 certifiée.",
+  "coverage": "104 PNG runtime : les101 antérieurs et leurs métadonnées sont conservés ; trois originaux bruts PASS8 couvrent antenne, conduite et câble sur21 occurrences décoratives existantes. Une conduite physique reste native ; aucun objectif, règle, population ou archive n’est changé. Détails et matériaux interprétés ; fidélité globale1:1 non certifiée.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -2822,6 +2822,123 @@
         "fidelity1to1": "not_certified",
         "note": "Caisse de carburant décorative, plaque vierge ; la légende FUEL reste du texte Canvas natif. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
       }
+    },
+    {
+      "id": "prop-antenna",
+      "file": "assets/prop-antenna.png",
+      "sha256": "63245cdefff66cbbca57a5987cda13a7069786d121d06fea80a6a177daa826f9",
+      "bytes": 155900,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 476,
+        "y": 213,
+        "w": 302,
+        "h": 862
+      },
+      "anchor": {
+        "x": 627.0,
+        "y": 1075
+      },
+      "height": 230,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-10",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create one production game sprite from the attached native Canvas reference, matching its silhouette and proportions very faithfully. The object is a 2179 colony technical antenna: a slim muted teal-grey vertical metal post rooted at the bottom, one small rectangular unlit cream instrument box slightly above mid-height, and above it a thin cross-shaped radio aerial with a long central mast and one horizontal crossbar. Preserve the reference's relative box height, crossbar width, post thickness and bottom anchor. Add restrained realistic painted metal, seams and tiny mounting bolts compatible with the Alien industrial game art direction, while keeping the same plain geometry. Exactly one isolated object, entire object visible with margin, straight-on 2D side-game elevation, no perspective rotation, no base pedestal. No emitted light, glow, illuminated screen, wires hanging outside the reference envelope, lettering, logos, people or scene. Transparent background with clean alpha. Requested 1024x1024 PNG. This is a faithful detailed interpretation of original project geometry, not an asserted licensed prop.",
+      "referenceMethod": "Declared offscreen Canvas fixture invoking the unchanged ROP_Renderer.prop; not a played campaign.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+      "referenceSourceSha256": "3c1aa81f368d4aacbaae427ec447750dff0ae112f59b0b0cee460758d577793a",
+      "referenceCaptureSha256": "63a109223484d3cd49699df6b8d7e2f97ed5d94bf0ca0317f7ef6d35d3356dd0",
+      "exact": false,
+      "visualReview": "Silhouette and anchors inspected against native project reference; no human franchise1to1 approval."
+    },
+    {
+      "id": "prop-pipe",
+      "file": "assets/prop-pipe.png",
+      "sha256": "d38ee6b1839121c423a9db07bc5443c91e6d34852daa0f1483c619d74c432dec",
+      "bytes": 301379,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 179,
+        "y": 607,
+        "w": 860,
+        "h": 461
+      },
+      "anchor": {
+        "x": 609.0,
+        "y": 1068
+      },
+      "height": 117,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-10",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create one isolated production sprite based very faithfully on this native game reference. A muted green-grey industrial service conduit for a 2179 colony: a long horizontal cylindrical steel pipe, four broad pale metal rectangular retaining collars spaced as shown, then a single ninety-degree elbow at the far RIGHT descending vertically to the bottom anchor. Match the exact L-shaped silhouette and relative horizontal/vertical lengths of the reference. Restrained weathered painted metal, bolts and seam details, realistic illustrated 2D game prop, orthographic side elevation with only very slight depth showing cylinder thickness. The full pipe and all four collars must be visible, centered with margin. No extra pipes, valves, end devices, lettering, floor, ground shadow, smoke, people or background. Clean transparent alpha background, requested 1024x1024 PNG. Preserve the source project's proportions.",
+      "referenceMethod": "Declared offscreen Canvas fixture invoking the unchanged ROP_Renderer.prop; not a played campaign.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+      "referenceSourceSha256": "3c1aa81f368d4aacbaae427ec447750dff0ae112f59b0b0cee460758d577793a",
+      "referenceCaptureSha256": "650371e67811af670f943d6829af1512592da795b8b9aea9099f3ff9bc9a8d1d",
+      "exact": false,
+      "visualReview": "Silhouette and anchors inspected against native project reference; no human franchise1to1 approval."
+    },
+    {
+      "id": "prop-cable",
+      "file": "assets/prop-cable.png",
+      "sha256": "87169b09168e6f5211de984dbae9a401d3655e461225cb9f127cbd20c097e4a9",
+      "bytes": 276564,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 184,
+        "y": 613,
+        "w": 841,
+        "h": 455
+      },
+      "anchor": {
+        "x": 604.5,
+        "y": 1068
+      },
+      "height": 117,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-10",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create one isolated production sprite faithfully following this exact native game's L-shaped service-run reference. Preserve its long horizontal run, FOUR wide pale rectangular retaining straps in the same positions, and the single ninety-degree return at the far RIGHT descending to the bottom. This object is the service CABLE version: dark muted teal rubber-sheathed bundled cable enclosed in a neat protective sleeve, restrained pale-grey metal retaining straps, subtle seams and fasteners. Keep its silhouette, total width/height ratio and mounting points consistent with the reference; realistic illustrated industrial 2D game prop, orthographic side elevation. Entire object visible, with margin. No extra branches, dangling loops, connectors outside the reference envelope, valves, text, logo, people, floor or cast shadow. Clean transparent alpha background; requested 1024x1024 PNG. Material details are a project art interpretation.",
+      "referenceMethod": "Declared offscreen Canvas fixture invoking the unchanged ROP_Renderer.prop; not a played campaign.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+      "referenceSourceSha256": "3c1aa81f368d4aacbaae427ec447750dff0ae112f59b0b0cee460758d577793a",
+      "referenceCaptureSha256": "650371e67811af670f943d6829af1512592da795b8b9aea9099f3ff9bc9a8d1d",
+      "exact": false,
+      "visualReview": "Silhouette and anchors inspected against native project reference; no human franchise1to1 approval."
     }
   ],
   "notSelected": [
@@ -3135,6 +3252,469 @@
         ],
         "evidenceScope": "Source DLC, declared native imports, real D/W/E, pressure puzzle, beacon task and reload; presentation fixture separate. Not offline, host return or whole campaign.",
         "artReview": "Four desktop and four390px native captures reviewed. Tank material/rib count and bed texture adapted; no exact certification."
+      }
+    },
+    {
+      "id": "pass8-20261210",
+      "assets": [
+        "prop-antenna",
+        "prop-pipe",
+        "prop-cable"
+      ],
+      "newOriginalPngs": 3,
+      "historicalSourcePreservation": "Previous 101 PNG bytes and records unchanged; all 222 recovered source files and9 archives physically reverified.",
+      "runtimeScope": "21 decorative placements:4 antennas,8 pipes,9 cables; one physical processor pipe remains entirely native.",
+      "fidelity1to1": "not_certified",
+      "validation": {
+        "sourceTests": {
+          "command": "node --test scripts/verify-river-of-pain-sprites.mjs",
+          "passed": 39,
+          "failed": 0,
+          "logSha256": "b8edd90c94fd47c7de25f814c77d0fd432c960a2ce043bac82069b5ca8b04f54"
+        },
+        "nativeBrowser": {
+          "script": "scripts/verify-river-of-pain-sprites-browser.py",
+          "mode": "integration",
+          "status": "passed",
+          "passed": 390,
+          "failed": 0,
+          "decodedPng": 104,
+          "captures": 47,
+          "rawReportSha256": "5002a9e7f2ad302cc48a70b34ab3a64cb548a51fc9bc3583b9b13d3221f54d1b",
+          "derivedHtmlSha256": "9d2d251e6594fae92b593185ee930161c63cfbbc625ce1aa42430d3147357446",
+          "scope": "Current source HTTP host title and Extensions keyboard navigation, derived DLC, native input and save/export/reload, existing pressure board/supply/beacon actions, declared room imports, physical collision/detour, mobile, archived route and actual return to host. No production build or complete campaign certification.",
+          "newDecorativeConsumers": [
+            {
+              "room": "pad",
+              "id": "pad-set-1",
+              "physical": false,
+              "called": 56,
+              "asset": "prop-antenna",
+              "bounds": {
+                "left": 526.0220210526317,
+                "top": 413.0474421749739,
+                "right": 612.2727157894736,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "ops",
+              "id": "ops-set-3",
+              "physical": false,
+              "called": 5,
+              "asset": "prop-antenna",
+              "bounds": {
+                "left": 1812.3746526315792,
+                "top": 413.0474421749739,
+                "right": 1898.6253473684212,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": false
+              }
+            },
+            {
+              "room": "relay",
+              "id": "relay-set-1",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-antenna",
+              "bounds": {
+                "left": 526.0220210526317,
+                "top": 413.0474421749739,
+                "right": 612.2727157894736,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "aerial",
+              "id": "aerial-set-2",
+              "physical": false,
+              "called": 3,
+              "asset": "prop-antenna",
+              "bounds": {
+                "left": 833.0818105263158,
+                "top": 423.78770934123395,
+                "right": 920.7339789473685,
+                "bottom": 673.9737,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "pump",
+              "id": "pump-set-1",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-pipe",
+              "bounds": {
+                "left": 439.77132631578945,
+                "top": 533.2445034932681,
+                "right": 674.8044694736842,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "service",
+              "id": "service-set-0",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-pipe",
+              "bounds": {
+                "left": 439.77132631578945,
+                "top": 533.2445034932681,
+                "right": 674.8044694736842,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "service",
+              "id": "service-set-2",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-pipe",
+              "bounds": {
+                "left": 1701.0976421052633,
+                "top": 533.2445034932681,
+                "right": 1936.130785263158,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": false
+              }
+            },
+            {
+              "room": "service",
+              "id": "service-set-4",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-pipe",
+              "bounds": {
+                "left": 2962.423957894737,
+                "top": 533.2445034932681,
+                "right": 3197.4571010526315,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": false
+              }
+            },
+            {
+              "room": "processor6",
+              "id": "processor6-set-4",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-pipe",
+              "bounds": {
+                "left": 694.9765894736843,
+                "top": 533.2445034932681,
+                "right": 930.009732631579,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "approach",
+              "id": "approach-set-2",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-pipe",
+              "bounds": {
+                "left": 439.77132631578957,
+                "top": 533.2445034932681,
+                "right": 674.8044694736843,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "vent_med",
+              "id": "vent_med-set-3",
+              "physical": false,
+              "called": 7,
+              "asset": "prop-pipe",
+              "bounds": {
+                "left": 709.9923789473685,
+                "top": 533.2445034932681,
+                "right": 945.0255221052632,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "drain",
+              "id": "drain-set-1",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-pipe",
+              "bounds": {
+                "left": 437.6691157894737,
+                "top": 545.9378334014688,
+                "right": 676.5212747368422,
+                "bottom": 673.9737,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "pad",
+              "id": "pad-set-4",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-cable",
+              "bounds": {
+                "left": 440.7108428120302,
+                "top": 533.0915589473684,
+                "right": 673.8649529774436,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "power",
+              "id": "power-set-4",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-cable",
+              "bounds": {
+                "left": 440.7108428120302,
+                "top": 533.0915589473684,
+                "right": 673.8649529774436,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "service",
+              "id": "service-set-3",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-cable",
+              "bounds": {
+                "left": 440.7108428120302,
+                "top": 533.0915589473684,
+                "right": 673.8649529774436,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "plateau",
+              "id": "plateau-set-4",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-cable",
+              "bounds": {
+                "left": 708.4292638646618,
+                "top": 533.0915589473684,
+                "right": 941.5833740300752,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "lift",
+              "id": "lift-set-0",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-cable",
+              "bounds": {
+                "left": 378.3463691278195,
+                "top": 533.0915589473684,
+                "right": 611.500479293233,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "vent_hab",
+              "id": "vent_hab-set-1",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-cable",
+              "bounds": {
+                "left": 440.7108428120301,
+                "top": 533.0915589473684,
+                "right": 673.8649529774435,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "vent_med",
+              "id": "vent_med-set-1",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-cable",
+              "bounds": {
+                "left": 440.7108428120301,
+                "top": 533.0915589473684,
+                "right": 673.8649529774435,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "vent_survey",
+              "id": "vent_survey-set-1",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-cable",
+              "bounds": {
+                "left": 440.7108428120301,
+                "top": 533.0915589473684,
+                "right": 673.8649529774435,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "nest",
+              "id": "nest-set-9",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-cable",
+              "bounds": {
+                "left": 828.541965338346,
+                "top": 654.9236684210526,
+                "right": 1098.0655188721805,
+                "bottom": 800.742,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            }
+          ],
+          "protectedPhysicalConsumers": [
+            {
+              "room": "processor6",
+              "id": "processor6-cover2",
+              "physical": true,
+              "called": 1,
+              "asset": null,
+              "bounds": null
+            }
+          ],
+          "onCanvasBodySamples": [
+            {
+              "room": "pad",
+              "id": "pad-set-1",
+              "physical": false,
+              "called": 56,
+              "asset": "prop-antenna",
+              "bounds": {
+                "left": 526.0220210526317,
+                "top": 413.0474421749739,
+                "right": 612.2727157894736,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "pump",
+              "id": "pump-set-1",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-pipe",
+              "bounds": {
+                "left": 439.77132631578945,
+                "top": 533.2445034932681,
+                "right": 674.8044694736842,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "pad",
+              "id": "pad-set-4",
+              "physical": false,
+              "called": 1,
+              "asset": "prop-cable",
+              "bounds": {
+                "left": 440.7108428120302,
+                "top": 533.0915589473684,
+                "right": 673.8649529774436,
+                "bottom": 659.2332,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            }
+          ],
+          "pageErrors": [],
+          "httpErrors": [],
+          "requestFailures": []
+        },
+        "preservation": {
+          "recovery": {
+            "files": 222,
+            "archives": 9,
+            "version": "0.9.0-candidate.1"
+          },
+          "visual": {
+            "manifestSha256": "d89b3b2fac3286d9ce35b67501677828cb41e84b7a78e44079e2924da175042b",
+            "assets": 104
+          }
+        },
+        "preparationIncidents": [
+          {
+            "stage": "source suite",
+            "result": "Initial36/39: current layout count49→52, decorative consumers206→227 and antenna classification updated to its native stateful surface. Final39/39; original physics and tolerances retained."
+          },
+          {
+            "stage": "title driver",
+            "result": "Two source-browser attempts stopped after3checks on the hidden DLC choice. Waiting for the actual Extensions menu and for the title queued focus to settle before real keyboard Enter resolved the driver race. Final390/390; no forced hidden control."
+          }
+        ],
+        "artisticReview": "Three generated sources and their actual desktop/mobile body captures were inspected against native project references; generated material details remain adaptations, exact:false.",
+        "rawSourcePngBytesModified": false,
+        "fullCampaignPlayed": false,
+        "offlineCacheQualified": false,
+        "canonicalOneToOneCertified": false,
+        "completeHistoricalRowsPreserved": {
+          "previousCompleteRowsPreserved": 101,
+          "newRows": 3
+        }
       }
     }
   ],

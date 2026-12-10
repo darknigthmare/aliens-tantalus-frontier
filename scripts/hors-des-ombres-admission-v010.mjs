@@ -8,9 +8,9 @@ import { pathToFileURL } from 'node:url';
 // A reviewed byte inventory, not a prefix allowance for arbitrary DLC or archives.
 export const HORS_DES_OMBRES_ARCHIVE_ROOT_V010 = 'archives/dlc-hors-des-ombres-v010';
 export const HORS_DES_OMBRES_MANIFEST_V010 = HORS_DES_OMBRES_ARCHIVE_ROOT_V010 + '/manifest.json';
-export const HORS_DES_OMBRES_MANIFEST_SHA256_V010 = '6cf308b61353541b18bfd8583435da4afe2d874875f77b7a6600c015622420d5';
+export const HORS_DES_OMBRES_MANIFEST_SHA256_V010 = '42240982e5c698d33258b56bf4691d41a1b4e52b8e6ba87943fa10dcc07951ed';
 export const HORS_DES_OMBRES_SOURCE_ARCHIVE_SHA256_V010 = '8faa1e9c18e8db3ecefc99605ced070cf3acdae1f74b1f65017cadfed5db0bf3';
-export const HORS_DES_OMBRES_RUNTIME_PATHS_V010 = Object.freeze([
+export const HORS_DES_OMBRES_NATIVE_RUNTIME_PATHS_V010 = Object.freeze([
   'dlc/alien-hors-des-ombres/index.html',
   'src/hors-des-ombres-launch-v010.js',
   'src/oth-v1/oth-bridge.js',
@@ -20,6 +20,8 @@ export const HORS_DES_OMBRES_RUNTIME_PATHS_V010 = Object.freeze([
   'src/oth-v1/oth-ui.css',
   'src/oth-v1/oth-ui.js',
 ]);
+export const HORS_DES_OMBRES_ART_PATHS_PASS8 = Object.freeze(["src/oth-v1/oth-art-pass8.js", "dlc/alien-hors-des-ombres/art-pass8/bed.png", "dlc/alien-hors-des-ombres/art-pass8/locker.png", "dlc/alien-hors-des-ombres/art-pass8/barrel.png"]);
+export const HORS_DES_OMBRES_RUNTIME_PATHS_V010 = Object.freeze([...HORS_DES_OMBRES_NATIVE_RUNTIME_PATHS_V010,...HORS_DES_OMBRES_ART_PATHS_PASS8]);
 export const HORS_DES_OMBRES_SOURCE_ONLY_PATHS_V010 = Object.freeze([
   'scripts/hors-des-ombres-admission-v010.mjs',
   'scripts/verify-hors-des-ombres-integration.mjs',
@@ -30,6 +32,10 @@ export const HORS_DES_OMBRES_SOURCE_ONLY_PATHS_V010 = Object.freeze([
   'scripts/verify-hors-des-ombres-continuation-v010.mjs',
   'docs/development/HORS_DES_OMBRES_INTEGRATION_20261125.md',
   'docs/development/HORS_DES_OMBRES_INTEGRATION_20261125_QA.json',
+  'docs/development/HORS_DES_OMBRES_ART_PASS8_20261210.json',
+  'docs/development/HORS_DES_OMBRES_PASS8_PROPS_20261210.png',
+  'docs/development/HORS_DES_OMBRES_PASS8_PLACEMENTS_20261210.png',
+  'scripts/verify-hors-des-ombres-art-pass8.mjs',
 ]);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const validPath = path => typeof path === 'string' && path.length > 0
@@ -97,6 +103,7 @@ export function compileHorsDesOmbresManifestV010(bytes, expectedSha256) {
   assert.deepEqual(chunks.map(entry => entry.path).sort(), [...original.chunks].sort());
   assert.equal(chunks.reduce((sum, entry) => sum + entry.sizeBytes, 0), original.sizeBytes);
   assert.equal([...files.values()].filter(entry => entry.kind === 'original-archive-audit').length, 1);
+  assert.equal(hash(Buffer.from(JSON.stringify(manifest.historicalRuntimeFilesV010))), '94bf73cd0812d2ea9ba8f5b075f36386d4e10c6dc154465ad28ed6175646c7d6', 'Historical eight runtime records must remain exact');
   const runtimeFiles = new Map();
   for (const entry of manifest.runtimeFiles) {
     checkEntry(entry);
@@ -104,7 +111,7 @@ export function compileHorsDesOmbresManifestV010(bytes, expectedSha256) {
     assert.ok(!runtimeFiles.has(entry.path), 'Duplicate runtime path: ' + entry.path);
     assert.equal(typeof entry.adapted, 'boolean');
     if (entry.sourcePath === null) {
-      assert.equal(entry.path, 'src/hors-des-ombres-launch-v010.js');
+      assert.ok(entry.path === 'src/hors-des-ombres-launch-v010.js' || HORS_DES_OMBRES_ART_PATHS_PASS8.includes(entry.path), 'Only exact reviewed additions may have no archived predecessor');
       assert.equal(entry.adapted, true);
     } else {
       assert.equal(entry.sourcePath, HORS_DES_OMBRES_ARCHIVE_ROOT_V010 + '/original/' + entry.path);

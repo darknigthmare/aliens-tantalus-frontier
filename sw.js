@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210';
 const SHELL = Object.freeze([
   '/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png',
@@ -337,6 +337,10 @@ const SHELL = Object.freeze([
   '/src/oth-v1/oth-data.js',
   '/src/oth-v1/oth-engine.js',
   '/src/oth-v1/oth-render.js',
+  '/src/oth-v1/oth-art-pass8.js',
+  '/dlc/alien-hors-des-ombres/art-pass8/bed.png',
+  '/dlc/alien-hors-des-ombres/art-pass8/locker.png',
+  '/dlc/alien-hors-des-ombres/art-pass8/barrel.png',
   '/src/oth-v1/oth-ui.js',
   '/src/oth-v1/oth-ui.css',
   '/src/oth-v1/oth-bridge.js',
@@ -456,10 +460,13 @@ const SHELL = Object.freeze([
   '/src/player-costume-parts-v184.js',
   '/src/player-costume-parts-v185.js',
   '/src/player-costume-parts-v186.js',
+  '/src/player-costume-parts-v187.js',
   '/src/voyage-art-v190.js',
   '/src/voyage-canopy-art-v191.js',
   '/src/voyage-navigation-art-v192.js',
   '/src/confrontation-portrait-art-v192.js',
+  '/src/bioforge-portrait-art-v193.js',
+  '/src/hive-world-ganglion-art-pass8.js',
   '/src/story-dossier-illustrations-v188.js',
   '/src/story-dossier-illustrations-v189.js',
   '/src/player-costume-atlases-v165.js',
@@ -1291,6 +1298,7 @@ const SHELL = Object.freeze([
   '/src/alien3-production-v114.js',
   '/src/alien3-production-v115.js',
   '/src/alien3-sprites-v115.js',
+  '/src/alien3-sprites-v118.js',
   '/assets/openai/sprites/alien3-fiorina-v115/manifest.json',
   '/src/alien3-pursuit-v105.js',
   '/src/alien3-pursuit-v106.js',
@@ -1450,6 +1458,11 @@ const QUEEN_MOTHER_ART_PATHS_V188 = new Set([
 const QUEEN_MOTHER_CHOIR_ART_PATHS_V188 = new Set([
   '/assets/queen-mother/v188/choirs-original.png'
 ]);
+const STORY_ART_PATHS_PASS8_20261210 = new Set([
+  '/assets/story/bioforge-v193/bishop9-bust.png',
+  '/assets/story/bioforge-v193/inez-harlow-bust.png',
+  '/assets/story/hive-world-pass8/ganglion-intact.png'
+]);
 const MAX_RUNTIME_ENTRIES_V143 = 256;
 const MAX_ENEMY_ATLAS_BATCH_V65 = 12;
 const PRIVATE_HEADERS_V143 = ['authorization', 'proxy-authorization', 'apikey', 'x-api-key', 'x-auth-token'];
@@ -1478,6 +1491,7 @@ function cacheableRequestV143(request) {
     if (BROODSTORM_QUEEN_ART_PATHS_V188.has(path)) return true;
     if (QUEEN_MOTHER_ART_PATHS_V188.has(path)) return true;
     if (QUEEN_MOTHER_CHOIR_ART_PATHS_V188.has(path)) return true;
+    if (STORY_ART_PATHS_PASS8_20261210.has(path)) return true;
     // No API, account, save, unknown document or third-party endpoint can enter
     // Cache Storage, even when it returns HTTP 200 or an image-like extension.
     return /^\/assets\/(?:openai|user|equipment)\/[a-z0-9/_.-]+\.(?:png|webp|jpg|jpeg)$/i.test(path)

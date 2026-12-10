@@ -709,3 +709,69 @@ test('the real R21 renderer dresses its existing Curly actor without changing th
   assert.equal(trace.images().filter(call=>call.args[0].id==='curly-idle').length,0);
   assert.equal(JSON.stringify(engine.state),before);assert.equal(JSON.stringify(EARTH_DATA.rooms),beforeData);assert.equal(trace.depth(),0);
 });
+
+test('PASS8 creature poses require exact authored identities and native modes, leaving all other species and duct bodies unchanged',()=>{
+  const definitions=EARTH_DATA.rooms.flatMap(room=>room.enemies);
+  const sample=(id,mode)=>({...definitions.find(enemy=>enemy.id===id),mode});
+  for(const [id,mode,expected] of [['EN-24','cooldown','facehugger-rest'],['EN-12','patrol','fly-hover'],['EN-26','patrol','orchid-closed'],['EN-26','windup','orchid-open'],['EN-45','cooldown','orchid-open']]){
+    const enemy=freeze(sample(id,mode)),before=JSON.stringify(enemy);
+    assert.equal(selectEarthRasterCreatureV12(enemy),expected);assert.equal(JSON.stringify(enemy),before);
+    for(const delta of [{id:'foreign'},{kind:'eye_host'},{hp:0},{hp:NaN},{x:NaN},{z:NaN},{stun:1},{mode:'arriving'},{mode:'strike'}]){
+      assert.equal(selectEarthRasterCreatureV12({...enemy,...delta}),null,JSON.stringify(delta));
+    }
+  }
+  for(const kind of ['xeno_maginot','xeno_neverland','eye_caged','eye_host'])assert.equal(selectEarthRasterCreatureV12({...sample('EN-12','patrol'),kind}),null);
+  for(const id of ['R52-facehugger-v7','R53-facehugger-v7','R56-facehugger-v7'])assert.equal(selectEarthRasterCreatureV12(sample(id,'cooldown')),null);
+  assert.equal(selectEarthRasterCreatureV12({...sample('EN-24','cooldown'),facing:-1}),null,'no mirrored facehugger opposite side');
+  assert.equal(selectEarthRasterCreatureV12({...sample('EN-12','patrol'),facing:-1}),null,'no mirrored fly opposite side');
+  for(const mode of ['patrol','investigate','hunt','windup','strike'])assert.equal(selectEarthRasterCreatureV12(sample('EN-24',mode)),null);
+});
+
+test('PASS8 live creature modes preserve native hover and ceiling offsets without mutating frozen encounter inputs',()=>{
+  imageEnvironment('ready');
+  const defs=EARTH_DATA.rooms.flatMap(room=>room.enemies),fly=freeze({...defs.find(e=>e.id==='EN-12'),mode:'patrol',facing:1});
+  for(const time of [0,.5,1.3]){
+    const trace=canvasTrace();assert.equal(drawEarthRasterCreatureV12(trace.c,120,520,fly,time,1.2),true);
+    assert.deepEqual(trace.images().map(call=>call.args[0].id),['fly-hover']);assert.equal(diagnostic('fly-hover').lastDraw.facing,1);
+    close(diagnostic('fly-hover').lastDraw.y,520+(-54+Math.sin(time*5)*7)*1.2);assert.equal(trace.depth(),0);
+  }
+  const orchid=defs.find(e=>e.id==='EN-26');
+  for(const [mode,asset,shift] of [['patrol','orchid-closed',0],['windup','orchid-open',0],['cooldown','orchid-open',68]]){
+    const enemy=freeze({...orchid,mode}),before=JSON.stringify(enemy),trace=canvasTrace();
+    assert.equal(drawEarthRasterCreatureV12(trace.c,120,520,enemy,1,1.2),true);
+    assert.deepEqual(trace.images().map(call=>call.args[0].id),[asset]);close(diagnostic(asset).lastDraw.y,520+(-53+shift)*1.2);
+    assert.ok(trace.calls.some(call=>call.name==='bezierCurveTo'&&JSON.stringify(call.args)==='[20,-230,-20,-195,0,-135]'));
+    assert.equal(JSON.stringify(enemy),before);assert.equal(trace.depth(),0);
+  }
+});
+
+test('PASS8 PNG loading, errors, bad dimensions and rejected drawing preserve a false return and balanced native fallback boundary',()=>{
+  const defs=EARTH_DATA.rooms.flatMap(room=>room.enemies);
+  for(const [id,mode,asset] of [['EN-24','cooldown','facehugger-rest'],['EN-12','patrol','fly-hover'],['EN-26','patrol','orchid-closed'],['EN-45','windup','orchid-open']]){
+    const enemy=freeze({...defs.find(e=>e.id===id),mode});
+    for(const loading of ['loading','error','wrong-size','ready']){
+      imageEnvironment(loading);const trace=canvasTrace({rejectImage:loading==='ready'});trace.c.globalAlpha=.42;
+      assert.equal(drawEarthRasterCreatureV12(trace.c,150,520,enemy,.3,1),false);
+      assert.equal(trace.images().length,0);assert.equal(trace.depth(),0);assert.equal(trace.c.globalAlpha,.42);
+      assert.equal(diagnostic(asset).draws,0);
+    }
+  }
+});
+
+test('PASS8 real room renderers draw only the declared existing encounter poses and leave live engine state untouched',()=>{
+  const beforeData=JSON.stringify(EARTH_DATA.rooms);
+  for(const [roomId,id,mode,asset] of [['R24','EN-24','cooldown','facehugger-rest'],['R12','EN-12','patrol','fly-hover'],['R26','EN-26','patrol','orchid-closed'],['R26','EN-26','windup','orchid-open'],['R45','EN-45','cooldown','orchid-open']]){
+    imageEnvironment('ready');const room=EARTH_DATA.rooms.find(r=>r.id===roomId),state=newState();
+    state.chapter=EARTH_DATA.chapters.findIndex(c=>c.id===room.chapter);state.room=roomId;state.visited=[roomId];
+    state.completed=EARTH_DATA.chapters.slice(0,state.chapter).flatMap(c=>c.goals);
+    const def=room.enemies.find(e=>e.id===id);state.player.x=def.x-280;state.player.z=def.z;
+    const engine=new EarthEngine(state),enemy=engine.enemies.find(e=>e.id===id);
+    // Declared initial render fixture only; the engine's active simulation is not advanced or forced by the renderer.
+    enemy.mode=mode;const before=JSON.stringify({state:engine.state,enemies:engine.enemies,effects:engine.effects,projectiles:engine.projectiles});
+    const trace=canvasTrace();rendererFor(trace).draw(engine,0);
+    assert.equal(trace.images().filter(call=>call.args[0].id===asset).length,1,roomId+' / '+mode);
+    assert.equal(JSON.stringify({state:engine.state,enemies:engine.enemies,effects:engine.effects,projectiles:engine.projectiles}),before);
+    assert.equal(trace.depth(),0);
+  }
+  assert.equal(JSON.stringify(EARTH_DATA.rooms),beforeData);
+});

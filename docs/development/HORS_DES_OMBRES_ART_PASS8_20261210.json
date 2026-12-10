@@ -1,0 +1,1717 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "baseline": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+  "scope": "Three source-defined prop bodies only; native engine, sorting, occlusion, physical-cover dimensions and input rules unchanged.",
+  "newOriginalPngs": 3,
+  "nativeVersion": "0.10.0",
+  "rooms": 41,
+  "recoveredHistoricalV011": false,
+  "canonicalOneToOneCertified": false,
+  "presentationHook": {
+    "path": "src/oth-v1/oth-render.js",
+    "baselineSha256": "6866c6386b38ef026549be38a43026796dbc4ddfad2f84c0d4e9847c807bef41",
+    "currentSha256": "9b4cd319d8189de15670c467fa1e16c10ac7856877103116dff14c1c88bc448f",
+    "inverse": "Remove exactly the new art import and the first body-only art guard; original bytes recovered."
+  },
+  "historicalRuntimeRowsSha256": "94bf73cd0812d2ea9ba8f5b075f36386d4e10c6dc154465ad28ed6175646c7d6",
+  "originalArchiveManifestFilesPreserved": true,
+  "assets": [
+    {
+      "id": "bed",
+      "path": "dlc/alien-hors-des-ombres/art-pass8/bed.png",
+      "sha256": "678e64637853419faeb2fabf75adfd0120473850cb64b38e3d3061b888e492a7",
+      "bytes": 303176,
+      "width": 1254,
+      "height": 1254,
+      "alphaBounds128": [
+        162,
+        841,
+        1164,
+        1060
+      ],
+      "prompt": "Produce one isolated narrow ship bunk sprite faithful to this exact native project reference: very long low rectangular bed with thin pale sage-grey mattress, one low rectangular pillow at the LEFT, dark teal metal bed tray with the same shallow diagonal front/top lip as the reference, two short grey-green legs, all within the same long low silhouette. Match its width-to-height proportions closely. Add restrained realistic brushed metal seams and simple fabric texture in the same muted palette, suitable for an illustrated industrial science-fiction side-game. Nearly orthographic front/side elevation with only the slight depth already drawn in the reference. Full bunk and both legs visible with margin. No blanket, rails, surrounding furniture, person, text, logo, floor, shadow, glowing lights or scene. Transparent background, clean alpha, requested 1024x1024 PNG.",
+      "reference": {
+        "sourcePath": "src/oth-v1/oth-render.js",
+        "sourceSha256": "6866c6386b38ef026549be38a43026796dbc4ddfad2f84c0d4e9847c807bef41",
+        "componentCaptureSha256": "6623071fdd1514c93703f25ddd460b4d7f137801efefa3039ae2466833c83225"
+      },
+      "rawPngBytesPreserved": true,
+      "pixelEditing": "none",
+      "sourceStatus": "original-project-native-geometry",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "id": "locker",
+      "path": "dlc/alien-hors-des-ombres/art-pass8/locker.png",
+      "sha256": "a6124367ee657085ed8cf98c41057ecfe0e2c8e7a3bd75f8dfdc5c03654683f7",
+      "bytes": 598347,
+      "width": 1254,
+      "height": 1254,
+      "alphaBounds128": [
+        439,
+        157,
+        815,
+        1069
+      ],
+      "prompt": "Render a single isolated industrial ship locker from this exact project reference, retaining its tall narrow rectangular silhouette, front-facing closed door, muted dark sea-green enamel, pale grey-green outer frame, inset double rectangular door rim, five horizontal ventilation slots near the top and the small pale brass vertical handle on the RIGHT halfway down. Match the door/frame proportions and handle placement accurately. Add subtle realistic paint wear and tiny fasteners while keeping a legible 2D side-game sprite, nearly orthographic front elevation without dramatic perspective. Full locker visible with modest margin. No additional doors, labels, text, logos, furniture, cables, floor, lighting effects or cast ground shadow. Transparent background and clean alpha; requested 1024x1024 PNG. Source is the established original game geometry; do not invent canon-specific markings.",
+      "reference": {
+        "sourcePath": "src/oth-v1/oth-render.js",
+        "sourceSha256": "6866c6386b38ef026549be38a43026796dbc4ddfad2f84c0d4e9847c807bef41",
+        "componentCaptureSha256": "9ae206919497b63eeab8074bd4dc397a9400a82db55f445353dba81f08b60629"
+      },
+      "rawPngBytesPreserved": true,
+      "pixelEditing": "none",
+      "sourceStatus": "original-project-native-geometry",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "id": "barrel",
+      "path": "dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+      "sha256": "6466dcabd2a4e91070ebf4a93636af1b098c6612917f59c7aec7b9d9648c2746",
+      "bytes": 905326,
+      "width": 1254,
+      "height": 1254,
+      "alphaBounds128": [
+        310,
+        145,
+        943,
+        1070
+      ],
+      "prompt": "Create one isolated production game sprite closely matching this exact native reference: short upright olive-grey industrial metal drum, elliptical top, TWO broad pale green-grey rectangular reinforcing hoops near the top and bottom, dark thin horizontal recess through each hoop, and one centered faded ochre square warning patch with a plain dark exclamation mark. Preserve the reference's relative width/height, top ellipse, straight cylindrical sides and patch location. Add subtle realistic paint wear and tiny fasteners while retaining clean simple geometry for a 2D industrial science-fiction game. Near-orthographic front elevation with the slight visible drum top already in the source. Full single drum visible with margin. No additional drums, lid devices, spills, fire, people, floor, scenery, lettering or logos. Transparent alpha background, no cast ground shadow, requested 1024x1024 PNG.",
+      "reference": {
+        "sourcePath": "src/oth-v1/oth-render.js",
+        "sourceSha256": "6866c6386b38ef026549be38a43026796dbc4ddfad2f84c0d4e9847c807bef41",
+        "componentCaptureSha256": "d78235352f72fa43c5d87b5dd413d7e0e315cf32f51b31a632854ed3bb200056"
+      },
+      "rawPngBytesPreserved": true,
+      "pixelEditing": "none",
+      "sourceStatus": "original-project-native-geometry",
+      "canonicalOneToOneCertified": false
+    }
+  ],
+  "validation": {
+    "state": "SCOPED_SOURCE_AND_NATIVE_BROWSER_PASS",
+    "nodeSuite": {
+      "command": "node --test scripts/verify-hors-des-ombres-integration.mjs scripts/verify-hors-des-ombres-art-pass8.mjs",
+      "tests": 23,
+      "passed": 23,
+      "failed": 0,
+      "newArtTestsIncluded": 5,
+      "legacyIntegrationTestsIncluded": 18,
+      "logSha256": "1842b67c7b958435d1dc0fbb5e64a49928315ecde81c0a018232dd3fad5ab21d"
+    },
+    "nativeBrowser": {
+      "script": "scripts/qa-hors-des-ombres-integration.py",
+      "checks": 13,
+      "passed": 13,
+      "failed": 0,
+      "rawReportSha256": "99e0c8e08f50f2fec023ce1ed680ab2e98f47656b6848cb1e506506a51190bcc",
+      "receipt": {
+        "generated_at": "2026-12-10T16:40:24.539915+00:00",
+        "suite": "hors-des-ombres-native-http-integration",
+        "environment": {
+          "python": "3.12.14",
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "playwright": "1.62.0",
+          "chromium": "154.0.8037.57"
+        },
+        "method": {
+          "transport": "real HTTP",
+          "browser": "real headless Chromium",
+          "storage": "native localStorage, temporary persistent profile reused after browser shutdown",
+          "network_stubs": false,
+          "set_content": false,
+          "qa_api": false,
+          "progression_injections": [],
+          "fixtures": [
+            {
+              "kind": "unrelated localStorage sentinel",
+              "key": "atf:qa:hors-des-ombres:unrelated-profile",
+              "value": "{\"fixture\":\"unrelated profile preserved\",\"revision\":1}"
+            }
+          ],
+          "inputs": "UI clicks, actual keyboard keydown/keyup, viewport resizing; initial sequence skipped through its visible UI button",
+          "scope": "title-menu launch through the current same-origin expedition wrapper, new campaign movement, save/reload/restart, isolation, map/codex, mobile controls, return to host",
+          "driverAdaptation": "Select the real same-origin iframe after current expedition-wrapper navigation; assert the visible in-universe version label. No hidden control or progression bypass."
+        },
+        "checks": [
+          {
+            "name": "Chromium persistent context starts",
+            "ok": true,
+            "duration_seconds": 0.63,
+            "details": {
+              "profile": "temporary, reused in this run"
+            }
+          },
+          {
+            "name": "Host title exposes a real enabled DLC button",
+            "ok": true,
+            "duration_seconds": 14.692,
+            "details": {
+              "status": 200,
+              "button": "ALIEN : HORS DES OMBRES\nLe Marion, orbite de LV-178 · Hoop et Ripley"
+            }
+          },
+          {
+            "name": "Native title callback opens the installed DLC",
+            "ok": true,
+            "duration_seconds": 4.743,
+            "details": {
+              "title": "Alien — Hors des ombres",
+              "url": "http://127.0.0.1:4178/dlc/expedition-voice/?x=hors-des-ombres"
+            }
+          },
+          {
+            "name": "DLC starts through its visible UI",
+            "ok": true,
+            "duration_seconds": 2.86,
+            "details": {
+              "room_label": "A-01 · PASSERELLE DU MARION"
+            }
+          },
+          {
+            "name": "Keyboard moves the player and UI saves actual position",
+            "ok": true,
+            "duration_seconds": 1.451,
+            "details": {
+              "before": {
+                "schema": 10,
+                "room": "bridge",
+                "player": {
+                  "x": 170,
+                  "y": 88,
+                  "hp": 100,
+                  "fuel": 65,
+                  "kits": 3,
+                  "decoys": 8
+                },
+                "completed": [],
+                "gear": {
+                  "selected": "torch",
+                  "unlocked": [
+                    "torch"
+                  ],
+                  "collected": [],
+                  "charges": 0,
+                  "nets": 0,
+                  "acid": 0
+                }
+              },
+              "after": {
+                "schema": 10,
+                "room": "bridge",
+                "player": {
+                  "x": 283.22279999999995,
+                  "y": 88,
+                  "hp": 100,
+                  "fuel": 65,
+                  "kits": 3,
+                  "decoys": 8
+                },
+                "completed": [],
+                "gear": {
+                  "selected": "torch",
+                  "unlocked": [
+                    "torch"
+                  ],
+                  "collected": [],
+                  "charges": 0,
+                  "nets": 0,
+                  "acid": 0
+                }
+              }
+            }
+          },
+          {
+            "name": "Map opens from live campaign",
+            "ok": true,
+            "duration_seconds": 1.125,
+            "details": {
+              "local_map": true
+            }
+          },
+          {
+            "name": "Codex renders and filters its real entries",
+            "ok": true,
+            "duration_seconds": 0.392,
+            "details": {
+              "initial_cards": 98,
+              "marion_cards": 10
+            }
+          },
+          {
+            "name": "DLC actions preserve all unrelated localStorage keys",
+            "ok": true,
+            "duration_seconds": 0.013,
+            "details": {
+              "unchanged_keys": [
+                "atf-device-v119",
+                "atf-frontier-forge-workspace-v134",
+                "atf-v47-profile-1",
+                "atf-v78-selected-profile",
+                "atf:qa:hors-des-ombres:unrelated-profile"
+              ],
+              "sentinel": "{\"fixture\":\"unrelated profile preserved\",\"revision\":1}"
+            }
+          },
+          {
+            "name": "Native localStorage survives a real page reload",
+            "ok": true,
+            "duration_seconds": 1.531,
+            "details": {
+              "schema": 10,
+              "room": "bridge",
+              "player": {
+                "x": 283.22279999999995,
+                "y": 88,
+                "hp": 100,
+                "fuel": 65,
+                "kits": 3,
+                "decoys": 8
+              },
+              "completed": [],
+              "gear": {
+                "selected": "torch",
+                "unlocked": [
+                  "torch"
+                ],
+                "collected": [],
+                "charges": 0,
+                "nets": 0,
+                "acid": 0
+              }
+            }
+          },
+          {
+            "name": "Save and unrelated keys survive full Chromium shutdown and restart",
+            "ok": true,
+            "duration_seconds": 3.199,
+            "details": {
+              "schema": 10,
+              "room": "bridge",
+              "player": {
+                "x": 283.22279999999995,
+                "y": 88,
+                "hp": 100,
+                "fuel": 65,
+                "kits": 3,
+                "decoys": 8
+              },
+              "completed": [],
+              "gear": {
+                "selected": "torch",
+                "unlocked": [
+                  "torch"
+                ],
+                "collected": [],
+                "charges": 0,
+                "nets": 0,
+                "acid": 0
+              }
+            }
+          },
+          {
+            "name": "Mobile layout and visible directional control work",
+            "ok": true,
+            "duration_seconds": 2.201,
+            "details": {
+              "viewport": {
+                "viewport": 390,
+                "document": 390
+              },
+              "control_input": "real pointer hold on touch control",
+              "before_x": 283.22279999999995,
+              "after_x": 346.42280000000017
+            }
+          },
+          {
+            "name": "Pause exit returns to the real Tantalus title",
+            "ok": true,
+            "duration_seconds": 11.959,
+            "details": {
+              "url": "http://127.0.0.1:4178/index.html",
+              "button": "ALIEN : HORS DES OMBRES\nLe Marion, orbite de LV-178 · Hoop et Ripley"
+            }
+          },
+          {
+            "name": "No uncaught runtime errors, HTTP errors, or failed resources",
+            "ok": true,
+            "duration_seconds": 0.0,
+            "details": {
+              "page_errors": 0,
+              "console_errors": 0,
+              "http_errors": 0,
+              "navigation_cancellations": 0
+            }
+          }
+        ],
+        "page_errors": [],
+        "console_errors": [],
+        "failed_requests": [],
+        "http_errors": [],
+        "screenshots": [
+          {
+            "file": "/workspace/work/pass8-novels/hors-native-canonical-final/screenshots/01-tantalus-title.png",
+            "sha256": "62184f6c6ffe2f2e3365363d43cdb7e1ada96616303f28da9b2373b879843d22"
+          },
+          {
+            "file": "/workspace/work/pass8-novels/hors-native-canonical-final/screenshots/02-dlc-title.png",
+            "sha256": "b3baa2167d392f3ca20520bfe3eea2f026ad9c3ca4a2a9683861fbc0fa08594b"
+          },
+          {
+            "file": "/workspace/work/pass8-novels/hors-native-canonical-final/screenshots/03-marion-after-keyboard.png",
+            "sha256": "0ccbcce837003fa5c6c5562b33d9b6a83fd02462dcfcfaf687454370523372e3"
+          },
+          {
+            "file": "/workspace/work/pass8-novels/hors-native-canonical-final/screenshots/04-map.png",
+            "sha256": "a93bd619efbb197bf188f4742ef2ea3ed64dde3c621403dc50be1a42ed2d885e"
+          },
+          {
+            "file": "/workspace/work/pass8-novels/hors-native-canonical-final/screenshots/05-codex.png",
+            "sha256": "018e98a3423938338c665d8cf614dd78f14bb390829c2a5ee5728251b675b1bd"
+          },
+          {
+            "file": "/workspace/work/pass8-novels/hors-native-canonical-final/screenshots/06-after-browser-restart.png",
+            "sha256": "f8946228b02cec13f2a47c3b42a53edcd2ee73a6122a435c1b8f2c5e12cbf59f"
+          },
+          {
+            "file": "/workspace/work/pass8-novels/hors-native-canonical-final/screenshots/07-mobile-map.png",
+            "sha256": "4b4df7fe3c2d5347ef37fdb98eadf94271d78cb7ebaaca055dfc228530d1fb07"
+          },
+          {
+            "file": "/workspace/work/pass8-novels/hors-native-canonical-final/screenshots/08-return-tantalus.png",
+            "sha256": "a60e38feaa4a37d2e734645c1acc8ed8c26170e6731c4493ee8026a1ae66b0e9"
+          }
+        ],
+        "source_hashes": {
+          "index.html": "45ab74083cc4f5b68aafd2239300032849165c4b45888e7f654bb7b5d9660b7c",
+          "src/app.js": "90034196b369c585c28d74d5802047e15bbfbe0faffbd2cbd29deb6501a47997",
+          "src/title-screen-v61.js": "ed756a42da3b3dc39f776c88f76983f66980396a2bd73885f17d46e8e584ecfd",
+          "src/hors-des-ombres-launch-v010.js": "20c505494500d2c3c74243ab31fc7a0d636995a43804b76d82260c37ea11b0d6",
+          "src/oth-v1/oth-ui.js": "a9a7d257703234a8d67ced5ab3c3f1df4e2181b338209e34859ca2eb22d39172",
+          "src/oth-v1/oth-data.js": "d32b15b2ed6c34179fa690356d619b7d38767a531e238f87d6da99bc4827b691",
+          "src/oth-v1/oth-engine.js": "1819e54741a58751a02e9dc8f557bec87541b5da63ff95ddb3c9b7c06cfd6bfb",
+          "src/oth-v1/oth-render.js": "9b4cd319d8189de15670c467fa1e16c10ac7856877103116dff14c1c88bc448f",
+          "src/oth-v1/oth-art-pass8.js": "9e0bd7913df5ff4a81463b221deb978535cebbaecdf21a916e148cfe2085deea",
+          "src/oth-v1/oth-ui.css": "92b8803875c15e585e2b62dde23da411e03a7115267141b64965c115d10105ac",
+          "dlc/alien-hors-des-ombres/art-pass8/bed.png": "678e64637853419faeb2fabf75adfd0120473850cb64b38e3d3061b888e492a7",
+          "dlc/alien-hors-des-ombres/art-pass8/locker.png": "a6124367ee657085ed8cf98c41057ecfe0e2c8e7a3bd75f8dfdc5c03654683f7",
+          "dlc/alien-hors-des-ombres/art-pass8/barrel.png": "6466dcabd2a4e91070ebf4a93636af1b098c6612917f59c7aec7b9d9648c2746",
+          "dlc/alien-hors-des-ombres/index.html": "b375b4312a4ce3f8260502a3faab0ef3e7cabe7ba6f08f0a70c273309d59fa00",
+          "scripts/qa-hors-des-ombres-integration.py": "601f6b849a8321434b68d756a0b64a0382f2c9c1ed8cb06f3d8ed2e4ed4ae01f"
+        },
+        "base_url": "http://127.0.0.1:4178/",
+        "tests": 13,
+        "passed": 13,
+        "failed": 0
+      },
+      "scope": "Played current host wrapper, real new campaign, keyboard movement, map/codex, independent storage, save/reload/full Chromium restart, actual mobile pointer hold, pause exit to host. No progression injection and no complete campaign claim."
+    },
+    "componentBrowser": {
+      "checks": 4,
+      "passed": 4,
+      "failed": 0,
+      "rawReportSha256": "851b1b4dd793c4b60b432bdd3846bf0d10793bcb22efc79d13721ca8b23acfa6",
+      "receipt": {
+        "suite": "Hors des ombres PASS8 real Chromium Canvas fixtures",
+        "browserJourney": false,
+        "fixtureDeclaration": "Each actual native placement is observed with a new createState(assisted), room/player/camera explicitly set to the target prop, roomWorld initialized through the unchanged native engine. These are isolated rendering fixtures, not played rooms or campaign completion. Pending and HTTP404 cases deliberately replace only the Image source URL in this isolated page; no campaign is running. Native fallback pixels are compared with the archived unmodified V010 renderer.",
+        "sourceHashes": {
+          "src/oth-v1/oth-art-pass8.js": "9e0bd7913df5ff4a81463b221deb978535cebbaecdf21a916e148cfe2085deea",
+          "src/oth-v1/oth-render.js": "9b4cd319d8189de15670c467fa1e16c10ac7856877103116dff14c1c88bc448f",
+          "src/oth-v1/oth-engine.js": "1819e54741a58751a02e9dc8f557bec87541b5da63ff95ddb3c9b7c06cfd6bfb",
+          "src/oth-v1/oth-data.js": "d32b15b2ed6c34179fa690356d619b7d38767a531e238f87d6da99bc4827b691"
+        },
+        "checks": [
+          {
+            "name": "three real Images pending synchronously use native fallback",
+            "passed": true,
+            "kinds": [
+              "bed",
+              "locker",
+              "barrel"
+            ]
+          },
+          {
+            "name": "three actual PNG bodies decode, preserve alpha and fit unchanged native bounds",
+            "passed": true,
+            "count": 3
+          },
+          {
+            "name": "all 25 actual placements are consumed by the unchanged native room renderer without save mutations",
+            "passed": true,
+            "count": 25,
+            "byType": {
+              "bed": 2,
+              "locker": 11,
+              "barrel": 12
+            }
+          },
+          {
+            "name": "actual pending and real HTTP404 failure fall back to the archived native renderer",
+            "passed": true,
+            "pendingComparisons": 1,
+            "failedComparisons": 25
+          }
+        ],
+        "errors": [],
+        "httpErrors": [
+          {
+            "url": "http://127.0.0.1:4178/__pass8_component_declared_missing_bed.png",
+            "status": 404,
+            "declaredFailureFixture": true
+          },
+          {
+            "url": "http://127.0.0.1:4178/__pass8_component_declared_missing_locker.png",
+            "status": 404,
+            "declaredFailureFixture": true
+          },
+          {
+            "url": "http://127.0.0.1:4178/__pass8_component_declared_missing_barrel.png",
+            "status": 404,
+            "declaredFailureFixture": true
+          }
+        ],
+        "chromium": "154.0.8037.57",
+        "assets": [
+          {
+            "kind": "bed",
+            "path": "dlc/alien-hors-des-ombres/art-pass8/bed.png",
+            "naturalWidth": 1254,
+            "naturalHeight": 1254,
+            "sha256": "678e64637853419faeb2fabf75adfd0120473850cb64b38e3d3061b888e492a7",
+            "crop": [
+              162,
+              841,
+              1002,
+              219
+            ],
+            "destination": [
+              -32,
+              -15.517964071856287,
+              71,
+              15.517964071856287
+            ],
+            "nativeEnvelope": [
+              -32,
+              -16.5,
+              39,
+              0
+            ],
+            "isotropic": true,
+            "anchorBottom": 0,
+            "parentAlphaRetained": 0.35,
+            "pixelSha256": "72913325c3d289b1266c7ceca4089e5822cdb0bc248912b54b8b76435d78eb90"
+          },
+          {
+            "kind": "locker",
+            "path": "dlc/alien-hors-des-ombres/art-pass8/locker.png",
+            "naturalWidth": 1254,
+            "naturalHeight": 1254,
+            "sha256": "a6124367ee657085ed8cf98c41057ecfe0e2c8e7a3bd75f8dfdc5c03654683f7",
+            "crop": [
+              439,
+              157,
+              376,
+              912
+            ],
+            "destination": [
+              -13,
+              -63.06382978723404,
+              26,
+              63.06382978723404
+            ],
+            "nativeEnvelope": [
+              -13,
+              -64,
+              13,
+              0
+            ],
+            "isotropic": true,
+            "anchorBottom": 0,
+            "parentAlphaRetained": 0.35,
+            "pixelSha256": "1b9f224736886505d96d3c4d5f15d97b997a765b2aa7eaf8244fd37b8198741a"
+          },
+          {
+            "kind": "barrel",
+            "path": "dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+            "naturalWidth": 1254,
+            "naturalHeight": 1254,
+            "sha256": "6466dcabd2a4e91070ebf4a93636af1b098c6612917f59c7aec7b9d9648c2746",
+            "crop": [
+              310,
+              145,
+              633,
+              925
+            ],
+            "destination": [
+              -10.264864864864865,
+              -30,
+              20.52972972972973,
+              30
+            ],
+            "nativeEnvelope": [
+              -10.5,
+              -30,
+              10.5,
+              0
+            ],
+            "isotropic": true,
+            "anchorBottom": 0,
+            "parentAlphaRetained": 0.35,
+            "pixelSha256": "9119fa268462a4014fee311dd48deea6baebf95f2860e0c7af9a11c7b0afcf87"
+          }
+        ],
+        "placements": [
+          {
+            "room": "bridge",
+            "id": "bridge:prop:3",
+            "type": "locker",
+            "solid": true,
+            "nativePosition": [
+              1339,
+              160
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/locker.png",
+              "arguments": [
+                439,
+                157,
+                376,
+                912,
+                -13,
+                -63.06382978723404,
+                26,
+                63.06382978723404
+              ],
+              "matrix": [
+                1.3890571594238281,
+                0,
+                0,
+                1.3890571594238281,
+                640,
+                537.8499755859375
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "4fb0d2fdf6359b641b0835b7e93056ee32d6ac03e592797023167197168302a6"
+          },
+          {
+            "room": "comms",
+            "id": "comms:prop:3",
+            "type": "locker",
+            "solid": false,
+            "nativePosition": [
+              1042,
+              165
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/locker.png",
+              "arguments": [
+                439,
+                157,
+                376,
+                912,
+                -13,
+                -63.06382978723404,
+                26,
+                63.06382978723404
+              ],
+              "matrix": [
+                1.3977714776992798,
+                0,
+                0,
+                1.3977714776992798,
+                640,
+                542.4000244140625
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "eb8efd825b3bbd5bccf97d772b9121e2d69d30834739d2a4cc78368579a5cb1c"
+          },
+          {
+            "room": "junction",
+            "id": "junction:prop:0",
+            "type": "locker",
+            "solid": true,
+            "nativePosition": [
+              330,
+              15
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/locker.png",
+              "arguments": [
+                439,
+                157,
+                376,
+                912,
+                -13,
+                -63.06382978723404,
+                26,
+                63.06382978723404
+              ],
+              "matrix": [
+                1.1363428831100464,
+                0,
+                0,
+                1.1363428831100464,
+                402.6000061035156,
+                405.8999938964844
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "7aee01e77ade6a80c2675546e6e838a0843d7d6d28bf801cc691ec4f76f5616e"
+          },
+          {
+            "room": "airlock",
+            "id": "airlock:prop:4",
+            "type": "locker",
+            "solid": false,
+            "nativePosition": [
+              1292,
+              16
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/locker.png",
+              "arguments": [
+                439,
+                157,
+                376,
+                912,
+                -13,
+                -63.06382978723404,
+                26,
+                63.06382978723404
+              ],
+              "matrix": [
+                1.1380857229232788,
+                0,
+                0,
+                1.1380857229232788,
+                782.239990234375,
+                406.80999755859375
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "0212ba32403dd140341d380bd4d4b1a0d3f28a121354d328d42b537d95fb984a"
+          },
+          {
+            "room": "hangar",
+            "id": "hangar:prop:3",
+            "type": "barrel",
+            "solid": true,
+            "nativePosition": [
+              1773,
+              160
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+              "arguments": [
+                310,
+                145,
+                633,
+                925,
+                -10.264864864864865,
+                -30,
+                20.52972972972973,
+                30
+              ],
+              "matrix": [
+                1.3890571594238281,
+                0,
+                0,
+                1.3890571594238281,
+                640,
+                537.8499755859375
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "8575303202c1c7a47f67d79ff85ef2f0cedc4c880d1d2a2e685ac7fe6a41751e"
+          },
+          {
+            "room": "breach",
+            "id": "breach:prop:3",
+            "type": "barrel",
+            "solid": false,
+            "nativePosition": [
+              1389,
+              165
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+              "arguments": [
+                310,
+                145,
+                633,
+                925,
+                -10.264864864864865,
+                -30,
+                20.52972972972973,
+                30
+              ],
+              "matrix": [
+                1.3977714776992798,
+                0,
+                0,
+                1.3977714776992798,
+                640,
+                542.4000244140625
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "42d82eff5d8afde837c760cb4add2a7a4ee1eb9d4f99c7118e9cc5afaa23d565"
+          },
+          {
+            "room": "workshop",
+            "id": "workshop:prop:2",
+            "type": "locker",
+            "solid": true,
+            "nativePosition": [
+              902,
+              12
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/locker.png",
+              "arguments": [
+                439,
+                157,
+                376,
+                912,
+                -13,
+                -63.06382978723404,
+                26,
+                63.06382978723404
+              ],
+              "matrix": [
+                1.1311142444610596,
+                0,
+                0,
+                1.1311142444610596,
+                640,
+                403.1700134277344
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "8e6117e8f4959be6bcaa0ef98c01edb095d6aab2f0bfafaa041a8971b140645d"
+          },
+          {
+            "room": "workshop",
+            "id": "workshop:prop:3",
+            "type": "barrel",
+            "solid": true,
+            "nativePosition": [
+              1215,
+              160
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+              "arguments": [
+                310,
+                145,
+                633,
+                925,
+                -10.264864864864865,
+                -30,
+                20.52972972972973,
+                30
+              ],
+              "matrix": [
+                1.3890571594238281,
+                0,
+                0,
+                1.3890571594238281,
+                640,
+                537.8499755859375
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "2a9cd1078f4f09077e1a94d7df3d28e27523b9bc5889274f0c0b020efa1c25e1"
+          },
+          {
+            "room": "medical",
+            "id": "medical:prop:1",
+            "type": "bed",
+            "solid": true,
+            "nativePosition": [
+              694,
+              150
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/bed.png",
+              "arguments": [
+                162,
+                841,
+                1002,
+                219,
+                -32,
+                -15.517964071856287,
+                71,
+                15.517964071856287
+              ],
+              "matrix": [
+                1.3716285228729248,
+                0,
+                0,
+                1.3716285228729248,
+                640,
+                528.75
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "82e3c65e1ea75b5051cf2a86799d965829aa4615c18f79fae2820b7994812652"
+          },
+          {
+            "room": "medical",
+            "id": "medical:prop:4",
+            "type": "bed",
+            "solid": true,
+            "nativePosition": [
+              1702,
+              18
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/bed.png",
+              "arguments": [
+                162,
+                841,
+                1002,
+                219,
+                -32,
+                -15.517964071856287,
+                71,
+                15.517964071856287
+              ],
+              "matrix": [
+                1.1415714025497437,
+                0,
+                0,
+                1.1415714025497437,
+                640,
+                408.6300048828125
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "a43dd8fad1a36ceee743d03d0539a483b4ece02d602c67a1a27fb2642b691e4f"
+          },
+          {
+            "room": "server",
+            "id": "server:prop:5",
+            "type": "locker",
+            "solid": false,
+            "nativePosition": [
+              1635,
+              165
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/locker.png",
+              "arguments": [
+                439,
+                157,
+                376,
+                912,
+                -13,
+                -63.06382978723404,
+                26,
+                63.06382978723404
+              ],
+              "matrix": [
+                1.3977714776992798,
+                0,
+                0,
+                1.3977714776992798,
+                883.5,
+                542.4000244140625
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "310af3156d35eaa65553370b2cef09539a72d8c51e9bdabefe84c93aa5957271"
+          },
+          {
+            "room": "dock",
+            "id": "dock:prop:4",
+            "type": "barrel",
+            "solid": true,
+            "nativePosition": [
+              1596,
+              18
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+              "arguments": [
+                310,
+                145,
+                633,
+                925,
+                -10.264864864864865,
+                -30,
+                20.52972972972973,
+                30
+              ],
+              "matrix": [
+                1.1415714025497437,
+                0,
+                0,
+                1.1415714025497437,
+                665.1199951171875,
+                408.6300048828125
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "4d6115f0a59f776a9431a5004654ce8bddc56007f395adb0909d15b5287293a7"
+          },
+          {
+            "room": "narcissus",
+            "id": "narcissus:prop:3",
+            "type": "locker",
+            "solid": false,
+            "nativePosition": [
+              992,
+              165
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/locker.png",
+              "arguments": [
+                439,
+                157,
+                376,
+                912,
+                -13,
+                -63.06382978723404,
+                26,
+                63.06382978723404
+              ],
+              "matrix": [
+                1.3977714776992798,
+                0,
+                0,
+                1.3977714776992798,
+                640,
+                542.4000244140625
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "5835cd189357f42dfa8ac191c2560d53b8f8ae0cff5511020233b6099a7c1d2e"
+          },
+          {
+            "room": "samson",
+            "id": "samson:prop:2",
+            "type": "barrel",
+            "solid": true,
+            "nativePosition": [
+              984,
+              12
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+              "arguments": [
+                310,
+                145,
+                633,
+                925,
+                -10.264864864864865,
+                -30,
+                20.52972972972973,
+                30
+              ],
+              "matrix": [
+                1.1311142444610596,
+                0,
+                0,
+                1.1311142444610596,
+                640,
+                403.1700134277344
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "7734d27e9e0e7683c6c330f34004ef13d6aaa551db4e710cb0bc35eefdfa60ce"
+          },
+          {
+            "room": "cockpit",
+            "id": "cockpit:prop:4",
+            "type": "locker",
+            "solid": false,
+            "nativePosition": [
+              1186,
+              16
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/locker.png",
+              "arguments": [
+                439,
+                157,
+                376,
+                912,
+                -13,
+                -63.06382978723404,
+                26,
+                63.06382978723404
+              ],
+              "matrix": [
+                1.1380857229232788,
+                0,
+                0,
+                1.1380857229232788,
+                823.719970703125,
+                406.80999755859375
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "158412038d0af0eae9478a9b7ba1580de7eb3ad6d0716f789b4683e51d271602"
+          },
+          {
+            "room": "landing",
+            "id": "landing:prop:1",
+            "type": "barrel",
+            "solid": true,
+            "nativePosition": [
+              868,
+              150
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+              "arguments": [
+                310,
+                145,
+                633,
+                925,
+                -10.264864864864865,
+                -30,
+                20.52972972972973,
+                30
+              ],
+              "matrix": [
+                1.3716285228729248,
+                0,
+                0,
+                1.3716285228729248,
+                640,
+                528.75
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "e86f5876ebdf70320a345936561e62d7e91fcd06492379aaacf5db65e53cf37d"
+          },
+          {
+            "room": "control",
+            "id": "control:prop:1",
+            "type": "locker",
+            "solid": true,
+            "nativePosition": [
+              651,
+              150
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/locker.png",
+              "arguments": [
+                439,
+                157,
+                376,
+                912,
+                -13,
+                -63.06382978723404,
+                26,
+                63.06382978723404
+              ],
+              "matrix": [
+                1.3716285228729248,
+                0,
+                0,
+                1.3716285228729248,
+                640,
+                528.75
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "6baa63672a52b6d7fa52b76153a5e6bd3719cc28a6e13f262c7c2b90d1dc0b6e"
+          },
+          {
+            "room": "lift_top",
+            "id": "lift_top:prop:3",
+            "type": "locker",
+            "solid": false,
+            "nativePosition": [
+              1054,
+              165
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/locker.png",
+              "arguments": [
+                439,
+                157,
+                376,
+                912,
+                -13,
+                -63.06382978723404,
+                26,
+                63.06382978723404
+              ],
+              "matrix": [
+                1.3977714776992798,
+                0,
+                0,
+                1.3977714776992798,
+                640,
+                542.4000244140625
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "6c48942974a044fd968754ed701ccd02f11c3d0b89947c13b704f18495806247"
+          },
+          {
+            "room": "pump",
+            "id": "pump:prop:3",
+            "type": "barrel",
+            "solid": true,
+            "nativePosition": [
+              1500,
+              160
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+              "arguments": [
+                310,
+                145,
+                633,
+                925,
+                -10.264864864864865,
+                -30,
+                20.52972972972973,
+                30
+              ],
+              "matrix": [
+                1.3890571594238281,
+                0,
+                0,
+                1.3890571594238281,
+                640,
+                537.8499755859375
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "1d9dc0578885d447b2846c1f474a66c4861b8035cbd9b577771653fe15599706"
+          },
+          {
+            "room": "refuge",
+            "id": "refuge:prop:1",
+            "type": "locker",
+            "solid": true,
+            "nativePosition": [
+              558,
+              150
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/locker.png",
+              "arguments": [
+                439,
+                157,
+                376,
+                912,
+                -13,
+                -63.06382978723404,
+                26,
+                63.06382978723404
+              ],
+              "matrix": [
+                1.3716285228729248,
+                0,
+                0,
+                1.3716285228729248,
+                640,
+                528.75
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "117ce08d2a445980a55ef87edf3e8fac494ac18fe47c0a8a236058ef82acc6d6"
+          },
+          {
+            "room": "refuge",
+            "id": "refuge:prop:3",
+            "type": "barrel",
+            "solid": true,
+            "nativePosition": [
+              1116,
+              160
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+              "arguments": [
+                310,
+                145,
+                633,
+                925,
+                -10.264864864864865,
+                -30,
+                20.52972972972973,
+                30
+              ],
+              "matrix": [
+                1.3890571594238281,
+                0,
+                0,
+                1.3890571594238281,
+                640,
+                537.8499755859375
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "9edb6c478e0732a6cc395fa8af195b9dd114dbb007f6148607e0eb0648e1dd36"
+          },
+          {
+            "room": "hold",
+            "id": "hold:prop:1",
+            "type": "barrel",
+            "solid": true,
+            "nativePosition": [
+              806,
+              150
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+              "arguments": [
+                310,
+                145,
+                633,
+                925,
+                -10.264864864864865,
+                -30,
+                20.52972972972973,
+                30
+              ],
+              "matrix": [
+                1.3716285228729248,
+                0,
+                0,
+                1.3716285228729248,
+                640,
+                528.75
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "2cbf7c5b0c25a638e24144352544406b45667d4836b674ef659172aff446bb3f"
+          },
+          {
+            "room": "return_gallery",
+            "id": "return_gallery:v07:2",
+            "type": "barrel",
+            "solid": true,
+            "nativePosition": [
+              650,
+              165
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+              "arguments": [
+                310,
+                145,
+                633,
+                925,
+                -10.264864864864865,
+                -30,
+                20.52972972972973,
+                30
+              ],
+              "matrix": [
+                1.3977714776992798,
+                0,
+                0,
+                1.3977714776992798,
+                640,
+                542.4000244140625
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "9b27afe533d36ddb0815db4a87f86ba0ee49cccbd3bb5bb72368499b13660ea5"
+          },
+          {
+            "room": "exchanger",
+            "id": "exchanger:v07:3",
+            "type": "barrel",
+            "solid": true,
+            "nativePosition": [
+              530,
+              165
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+              "arguments": [
+                310,
+                145,
+                633,
+                925,
+                -10.264864864864865,
+                -30,
+                20.52972972972973,
+                30
+              ],
+              "matrix": [
+                1.3977714776992798,
+                0,
+                0,
+                1.3977714776992798,
+                640,
+                542.4000244140625
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "78e915e7aa6cc2082be47b08e10ca137f5618db984aede0af2852f6714d152b6"
+          },
+          {
+            "room": "specimen_store",
+            "id": "specimen_store:v07:9",
+            "type": "barrel",
+            "solid": true,
+            "nativePosition": [
+              1780,
+              13
+            ],
+            "canvasTransformIdentityTolerancePixels": 0.001,
+            "nativeImageDraw": {
+              "path": "/dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+              "arguments": [
+                310,
+                145,
+                633,
+                925,
+                -10.264864864864865,
+                -30,
+                20.52972972972973,
+                30
+              ],
+              "matrix": [
+                1.132857084274292,
+                0,
+                0,
+                1.132857084274292,
+                1023.7999877929688,
+                404.0799865722656
+              ],
+              "alpha": 1
+            },
+            "saveUnchanged": true,
+            "pixelSha256": "ce185a24b50ead961df5d833f44506dde6c7699dbfafe376acd1921effa684e2"
+          }
+        ],
+        "fallback": [
+          {
+            "id": "bridge:prop:3",
+            "room": "bridge",
+            "type": "locker",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "2f1a1721f441996b11c5e09d3b1a4a8387cd653fd6cf35ca143a82014a0b1838",
+            "saveUnchanged": true
+          },
+          {
+            "id": "comms:prop:3",
+            "room": "comms",
+            "type": "locker",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "01e92bed1093978377bbdac8a4babedfbe96bef04efe1167dfad808635bc4ca7",
+            "saveUnchanged": true
+          },
+          {
+            "id": "junction:prop:0",
+            "room": "junction",
+            "type": "locker",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "26d926f8c5160d63083dbb34d0fd95aa0651c5b2f1db6c519b4bc5e0a32fdc59",
+            "saveUnchanged": true
+          },
+          {
+            "id": "airlock:prop:4",
+            "room": "airlock",
+            "type": "locker",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "9c1e80c28d6ae0cbeafd27907957af0e2e27054bf6f68562151db07001be4d32",
+            "saveUnchanged": true
+          },
+          {
+            "id": "hangar:prop:3",
+            "room": "hangar",
+            "type": "barrel",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "87464a82226d47bdd9238977ba99761715bb8f97fee9e9cd4dfde53db064a5f6",
+            "saveUnchanged": true
+          },
+          {
+            "id": "breach:prop:3",
+            "room": "breach",
+            "type": "barrel",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "a2bd3139f2eb207b643c4c5538092bc87001cb936f331016a9b0b861bbad05e7",
+            "saveUnchanged": true
+          },
+          {
+            "id": "workshop:prop:2",
+            "room": "workshop",
+            "type": "locker",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "60c207177c164081a8096b83d975da5f7d2fdbb41d9bbc114f6554de191cb28f",
+            "saveUnchanged": true
+          },
+          {
+            "id": "workshop:prop:3",
+            "room": "workshop",
+            "type": "barrel",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "070e79a099b11b36601555402125921c78f09f8a5b253901f206dc68756fc518",
+            "saveUnchanged": true
+          },
+          {
+            "id": "medical:prop:1",
+            "room": "medical",
+            "type": "bed",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "9860715f71152419a4a1e8be4bcbc524f2f18072ebca0b31b0e01e5641d80b3b",
+            "saveUnchanged": true
+          },
+          {
+            "id": "medical:prop:4",
+            "room": "medical",
+            "type": "bed",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "c109e6f6735f3984899a7d2dac5a4aeb640a84b59c212b1cc84a80c108962913",
+            "saveUnchanged": true
+          },
+          {
+            "id": "server:prop:5",
+            "room": "server",
+            "type": "locker",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "a19f6cd1e8770329e8d2359ad5ff0d77b9dae634355c20d919e6ab32222979b4",
+            "saveUnchanged": true
+          },
+          {
+            "id": "dock:prop:4",
+            "room": "dock",
+            "type": "barrel",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "d13ebb733e8a8557bf8eae63004d34959bbf77361ad1dee7dbf163b06f06efb8",
+            "saveUnchanged": true
+          },
+          {
+            "id": "narcissus:prop:3",
+            "room": "narcissus",
+            "type": "locker",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "c8c302f57a8a250dc52d4b1b14f869f8d41f40193bbd045160fa469825b744bb",
+            "saveUnchanged": true
+          },
+          {
+            "id": "samson:prop:2",
+            "room": "samson",
+            "type": "barrel",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "619a32a0c4167ec0034dd18b3d57cd4cd1ac9ab96e36e3f8c7e3a06f70dcfe7a",
+            "saveUnchanged": true
+          },
+          {
+            "id": "cockpit:prop:4",
+            "room": "cockpit",
+            "type": "locker",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "763f40472a2ccfeb65acbc32dcdc2c673cf8e3987ba862b7b5e25748d1ed2990",
+            "saveUnchanged": true
+          },
+          {
+            "id": "landing:prop:1",
+            "room": "landing",
+            "type": "barrel",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "e83bcbd95b426d9a3024c8302044049e12d588440ac240aa3ef1efa76a02f177",
+            "saveUnchanged": true
+          },
+          {
+            "id": "control:prop:1",
+            "room": "control",
+            "type": "locker",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "52670c939e409d7704b37ab543f0775d481b6f91ac60675f94fde83ffa1c75c1",
+            "saveUnchanged": true
+          },
+          {
+            "id": "lift_top:prop:3",
+            "room": "lift_top",
+            "type": "locker",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "00313b54c001ec5c698b7b9330e9c35e6d88ba68103eab47505934af9fb0d386",
+            "saveUnchanged": true
+          },
+          {
+            "id": "pump:prop:3",
+            "room": "pump",
+            "type": "barrel",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "d2f46f82241287a4c054faabd2bba19bebd08d58b95be6d84f677873c9fe8545",
+            "saveUnchanged": true
+          },
+          {
+            "id": "refuge:prop:1",
+            "room": "refuge",
+            "type": "locker",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "5e524265bde44e613f81b134755728e436fc7b588b87455a471ad8b33c062463",
+            "saveUnchanged": true
+          },
+          {
+            "id": "refuge:prop:3",
+            "room": "refuge",
+            "type": "barrel",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "31b6544a1844d89f2ae735cb9b9e38ed554e7ff9417b5a7d7b488a3d48f75fda",
+            "saveUnchanged": true
+          },
+          {
+            "id": "hold:prop:1",
+            "room": "hold",
+            "type": "barrel",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "f1d35c6e6edb9f009eb587af88ab093149249d2b2ed00375b1d3b760730e69a3",
+            "saveUnchanged": true
+          },
+          {
+            "id": "return_gallery:v07:2",
+            "room": "return_gallery",
+            "type": "barrel",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "868c0cc3ef781dd88bd9a25a9228f524158850cd859512acb5aeb5c595f4ccb4",
+            "saveUnchanged": true
+          },
+          {
+            "id": "exchanger:v07:3",
+            "room": "exchanger",
+            "type": "barrel",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "b8e7fe486a4388e15a9862957d150c7b5ed8c7e2da27d9291d9c4bc974e22b2f",
+            "saveUnchanged": true
+          },
+          {
+            "id": "specimen_store:v07:9",
+            "room": "specimen_store",
+            "type": "barrel",
+            "nativePixelsIdentical": true,
+            "pixelSha256": "961c6ffa84d48c0e4b33329023162d7c02c2d34a52fa24b563208a4ead567ee7",
+            "saveUnchanged": true
+          }
+        ],
+        "counts": {
+          "newOriginalPngs": 3,
+          "readyNativePlacements": 25,
+          "pendingNativePixelComparisons": 1,
+          "failedNativePixelComparisons": 25
+        },
+        "scope": "Real headless Chromium renders and native image decoding, with explicit room/player/camera fixtures. This is separate from the real-input journey and does not claim gameplay progression through these 25 placements.",
+        "sourceBytesUnchanged": true,
+        "driverSha256": "4b455bb591610462b2bd82524cee34d73b9547f7f8f9bd46ccce32dd8e8f7a26",
+        "captures": [
+          {
+            "path": "/workspace/work/pass8-novels/hors-props-browser/fixtures-overview.png",
+            "sha256": "a1b02c8fe68d98a440bb1e0c0ed7acc49fa1f035a4efaec82707c6dd65f059a3"
+          },
+          {
+            "path": "/workspace/work/pass8-novels/hors-props-browser/body-sheet.png",
+            "sha256": "3d347988c89daca9c44bf230c59a9001eedab47c680417ea51e1e96d721596e6"
+          }
+        ]
+      },
+      "scope": "Separate declared real Chromium Canvas fixtures: 3 source PNG bodies, 25 actual placements, one pending comparison and25 real-failure comparisons against the archived native renderer. These are not25 played rooms."
+    },
+    "captureCopies": [
+      {
+        "path": "docs/development/HORS_DES_OMBRES_PASS8_PROPS_20261210.png",
+        "sha256": "3d347988c89daca9c44bf230c59a9001eedab47c680417ea51e1e96d721596e6",
+        "bytes": 82453
+      },
+      {
+        "path": "docs/development/HORS_DES_OMBRES_PASS8_PLACEMENTS_20261210.png",
+        "sha256": "a1b02c8fe68d98a440bb1e0c0ed7acc49fa1f035a4efaec82707c6dd65f059a3",
+        "bytes": 218998
+      }
+    ],
+    "artisticInspection": "The three source images and real body sheet were inspected against their project silhouettes. Materials and generated details remain interpretations; no human franchise1to1 certificate.",
+    "preparationIncidents": [
+      {
+        "stage": "native server",
+        "result": "The shared dev4173 initially returned404 for an existing installed DLC route; root corrected its exact public routing. Final native evidence uses independent source HTTP4178, not a production build."
+      },
+      {
+        "stage": "driver adaptation",
+        "result": "Historical direct-route driver was updated to observe the real same-origin expedition wrapper/iframe and current visible version label. No hidden click or progression bypass."
+      },
+      {
+        "stage": "canonical replay",
+        "result": "An initial canonical replay passed10 checks but had no movement during its mobile pointer hold after browser restart. The driver now brings the page forward, uses a real Canvas focus click and closes any native focus pause before holding the visible touch control; final canonical13/13 passes."
+      }
+    ],
+    "productionBuildClaimed": false,
+    "fullCampaignPlayed": false,
+    "offlineCacheTested": false,
+    "canonicalOneToOneCertified": false
+  },
+  "knownLimits": [
+    "Book models, dimensions and materials lack primary orthographic drawings.",
+    "A visible source silhouette is a project reference, not a franchise1to1 certificate.",
+    "These additions do not recover the historical49-room V0.11 notes."
+  ],
+  "placementCounts": {
+    "total": 25,
+    "bed": 2,
+    "locker": 11,
+    "barrel": 12
+  },
+  "preservationVerifiedThisPass": {
+    "all333OriginalMemberRowsPreserved": true,
+    "all8HistoricalRuntimeRowsPreserved": true,
+    "sourceArchiveDeclarationPreserved": true,
+    "engineDataUiCssByteIdentical": true,
+    "rendererTwoPresentationInsertionsInvertExactly": true
+  }
+}

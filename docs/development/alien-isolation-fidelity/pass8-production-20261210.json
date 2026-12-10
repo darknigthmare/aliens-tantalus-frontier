@@ -1,0 +1,358 @@
+{
+  "schema": "isolation-existing-art-admissions-pass8-v1",
+  "date": "2026-12-10",
+  "baseCommit": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+  "newOriginalPngs": 0,
+  "existingImagesAdmitted": 9,
+  "generatedUniquePngs": 51,
+  "runtimePngs": 38,
+  "unadmittedPngs": 13,
+  "retainedSourceArchiveCopies": 9,
+  "runtimeFiles": 42,
+  "propConsumers": 161,
+  "newDossierPortraits": 4,
+  "exact": false,
+  "canonExact": false,
+  "promotions": [
+    {
+      "id": "amanda-portrait",
+      "source": "docs/development/alien-isolation-fidelity/candidates/amanda-portrait.png",
+      "runtime": "dlc/alien-isolation/fidelity/assets/amanda-portrait.png",
+      "sha256": "aa4323c5ec65fc16d074cedbbee00d9e7a06c51c920d6d3cd0596c1e8329a30e",
+      "newGeneration": false
+    },
+    {
+      "id": "ricardo-portrait",
+      "source": "docs/development/alien-isolation-fidelity/candidates/ricardo-portrait.png",
+      "runtime": "dlc/alien-isolation/fidelity/assets/ricardo-portrait.png",
+      "sha256": "eafbe19c2efbc8205a327228f1d906e30390fc55786bae6602cc68afa9b89362",
+      "newGeneration": false
+    },
+    {
+      "id": "kuhlman-portrait",
+      "source": "docs/development/alien-isolation-fidelity/candidates/kuhlman-portrait.png",
+      "runtime": "dlc/alien-isolation/fidelity/assets/kuhlman-portrait.png",
+      "sha256": "b2d805eeeda049186e00603609347e2b5f8e43dfbda39a960838de1bd94ef2b6",
+      "newGeneration": false
+    },
+    {
+      "id": "foster-portrait",
+      "source": "docs/development/alien-isolation-fidelity/candidates/foster-portrait.png",
+      "runtime": "dlc/alien-isolation/fidelity/assets/foster-portrait.png",
+      "sha256": "0f4608f73dd36d8e3246048771cbea50de41b8457443c369658cab3be35f64ac",
+      "newGeneration": false
+    },
+    {
+      "id": "locker-closed",
+      "source": "docs/development/alien-isolation-fidelity/candidates/locker-closed.png",
+      "runtime": "dlc/alien-isolation/fidelity/assets/locker-closed.png",
+      "sha256": "ff42d805f0a56bc2af6b392e7fa0398cf48b3831ce53ed6ee828ca3c7320c8f7",
+      "newGeneration": false
+    },
+    {
+      "id": "supply-case-closed",
+      "source": "docs/development/alien-isolation-fidelity/candidates/supply-case-closed.png",
+      "runtime": "dlc/alien-isolation/fidelity/assets/supply-case-closed.png",
+      "sha256": "ae20157148f45e60cd61db4f62b15fcfd9f300ba5b766c11f23bd1d500953d99",
+      "newGeneration": false
+    },
+    {
+      "id": "supply-case-open",
+      "source": "docs/development/alien-isolation-fidelity/candidates/supply-case-open.png",
+      "runtime": "dlc/alien-isolation/fidelity/assets/supply-case-open.png",
+      "sha256": "4a9cea7f4e393f86e1a6cc5575fa1f7a7e0e8ccfe890adbdde3dace8112fd6cb",
+      "newGeneration": false
+    },
+    {
+      "id": "torrens-cryopod",
+      "source": "docs/development/alien-isolation-fidelity/candidates/torrens-cryopod.png",
+      "runtime": "dlc/alien-isolation/fidelity/assets/torrens-cryopod.png",
+      "sha256": "f9d5b0eec802a938fc2eec931e795784ddc518765a8be76613af3b3d76cd3ac0",
+      "newGeneration": false
+    },
+    {
+      "id": "vending-hot-food",
+      "source": "docs/development/alien-isolation-fidelity/candidates/vending-hot-food.png",
+      "runtime": "dlc/alien-isolation/fidelity/assets/vending-hot-food.png",
+      "sha256": "5b3e487e6390ca6de38bf1753318555bbf7100ea9a271fa41b5637cb282d5091",
+      "newGeneration": false
+    }
+  ],
+  "bindings": {
+    "props": [
+      {
+        "kind": "locker",
+        "asset": "locker-closed",
+        "propIds": [
+          "t_cryo.p06",
+          "t_bridge.p06",
+          "t_sas.p05",
+          "s_airlock.p05",
+          "s_terminal.p08",
+          "s_shop.p05",
+          "s_baggage.p06",
+          "s_axel.p05",
+          "s_transit.p09",
+          "y_lobby.p08",
+          "y_archive.p06",
+          "y_workshop.p05",
+          "c_reception.p06",
+          "c_control.p08",
+          "c_server.p06",
+          "m_reception.p07",
+          "m_corridor.p04",
+          "m_corridor.p09",
+          "m_corridor.p10",
+          "m_morley.p06",
+          "m_pharmacy.p07",
+          "m_coolant.p06",
+          "d_warehouse.p07",
+          "d_lift.p05",
+          "w_bureau.p09",
+          "w_cells.p05",
+          "g_control.p06",
+          "g_lab.p06",
+          "a_access.p06",
+          "a_labo.p06",
+          "a_samuels.p08",
+          "a_core.p06",
+          "r_entry.p07",
+          "r_alpha.p06",
+          "r_hive.p08",
+          "r_beta.p06",
+          "n_dock.p05",
+          "n_bridge.p06",
+          "n_engine.p06",
+          "e_sas.p05",
+          "t_return.p06",
+          "m_staff.p03",
+          "m_staff.p04",
+          "m_sterile.p04",
+          "d_relay.p03",
+          "d_gantry.p00",
+          "d_gantry.p01",
+          "a_service.p04",
+          "r_observation.p03",
+          "g_observation.v03.04",
+          "g_plenum.v03.04",
+          "n_coolant.v03.06",
+          "n_service.v03.00",
+          "m_records.v04.04",
+          "m_isolation.v04.05",
+          "e_lockers.v04.05",
+          "m_triage.v05.03",
+          "m_triage.v05.04",
+          "m_refuge.v05.03",
+          "m_refuge.v05.04",
+          "d_changing.v05.03",
+          "d_changing.v05.04",
+          "d_refuge.v05.03",
+          "d_refuge.v05.04",
+          "sc_station.v08.p03",
+          "h_galleria_low.v08.p03",
+          "h_galleria_high.v08.p03",
+          "h_habitation.v08.p03",
+          "h_upper.v08.p03",
+          "m_morgue.v08.p03",
+          "d_fluid.v08.p03",
+          "d_orientation.v08.p03",
+          "r_maintenance.v08.p03",
+          "g_hazard.v08.p03",
+          "t_galley.v08.p03"
+        ]
+      },
+      {
+        "kind": "case",
+        "asset": "supply-case-closed",
+        "openedAsset": "supply-case-open",
+        "propIds": [
+          "t_cryo.p05",
+          "t_cryo.p08",
+          "t_bridge.p08",
+          "t_sas.p07",
+          "s_airlock.p07",
+          "s_terminal.p07",
+          "s_terminal.p10",
+          "s_shop.p04",
+          "s_shop.p07",
+          "s_shop.optional",
+          "s_baggage.p08",
+          "s_axel.p07",
+          "s_transit.p11",
+          "y_lobby.p10",
+          "y_archive.p08",
+          "y_workshop.p07",
+          "c_reception.p05",
+          "c_reception.p08",
+          "c_control.p10",
+          "c_server.p08",
+          "m_reception.p09",
+          "m_corridor.p06",
+          "m_morley.p05",
+          "m_morley.p08",
+          "m_pharmacy.p06",
+          "m_pharmacy.p09",
+          "m_coolant.p08",
+          "d_warehouse.p09",
+          "d_lift.p07",
+          "w_bureau.p07",
+          "w_bureau.p11",
+          "w_cells.p07",
+          "g_control.p08",
+          "g_lab.p08",
+          "a_access.p08",
+          "a_labo.p08",
+          "a_samuels.p10",
+          "a_core.p08",
+          "r_entry.p05",
+          "r_entry.p09",
+          "r_alpha.p08",
+          "r_hive.p10",
+          "r_beta.p08",
+          "n_dock.p07",
+          "n_bridge.p08",
+          "n_engine.p08",
+          "e_sas.p07",
+          "t_return.p08",
+          "m_staff.p06",
+          "m_sterile.p05",
+          "m_sterile.optional",
+          "d_relay.p04",
+          "d_gantry.p02",
+          "d_gantry.optional",
+          "a_service.p05",
+          "r_observation.p04",
+          "g_observation.v03.05",
+          "g_plenum.v03.05",
+          "n_coolant.v03.07",
+          "n_service.v03.01",
+          "m_records.v04.05",
+          "m_isolation.v04.06",
+          "e_lockers.v04.06",
+          "m_triage.v05.05",
+          "m_refuge.v05.05",
+          "d_changing.v05.05",
+          "d_refuge.v05.05",
+          "sc_station.v08.p05",
+          "h_galleria_low.v08.p05",
+          "h_galleria_high.v08.p05",
+          "h_habitation.v08.p05",
+          "h_upper.v08.p05",
+          "m_morgue.v08.p05",
+          "d_fluid.v08.p05",
+          "d_orientation.v08.p05",
+          "r_maintenance.v08.p05",
+          "g_hazard.v08.p05",
+          "t_galley.v08.p05"
+        ]
+      },
+      {
+        "kind": "cryopod",
+        "asset": "torrens-cryopod",
+        "propIds": [
+          "t_cryo.p00",
+          "t_cryo.p01",
+          "t_cryo.p02"
+        ]
+      },
+      {
+        "kind": "vending",
+        "asset": "vending-hot-food",
+        "propIds": [
+          "s_terminal.p04",
+          "s_transit.p04",
+          "y_lobby.p04",
+          "sc_station.v08.p01",
+          "h_galleria_low.v08.p01"
+        ]
+      }
+    ],
+    "portraits": [
+      {
+        "name": "Amanda Ripley",
+        "asset": "amanda-portrait"
+      },
+      {
+        "name": "Ricardo",
+        "asset": "ricardo-portrait"
+      },
+      {
+        "name": "Dr Kuhlman",
+        "asset": "kuhlman-portrait"
+      },
+      {
+        "name": "Catherine Foster",
+        "asset": "foster-portrait"
+      }
+    ]
+  },
+  "preservation": {
+    "recoveredSourceFiles": 646,
+    "recoveredSourceBytes": 107266357,
+    "adapterUnchanged": true,
+    "derivedGameHtmlUnchanged": true,
+    "all51HistoricalImageBytesUnchanged": true,
+    "saveKey": "tantalus.dlc.alien-isolation.v1",
+    "newGameMechanics": false
+  },
+  "sourceArchiveState": {
+    "meaning": "Source image retained byte-for-byte after its separate, externally pinned runtime admission. The archive flag cannot admit runtime files.",
+    "candidateState": "candidate + runtimeIntegrated:false",
+    "admittedArchiveState": "source-archive + runtimeIntegrated:true",
+    "independentRuntimeEqualityRequired": [
+      "bytes",
+      "sha256",
+      "width",
+      "height"
+    ]
+  },
+  "referenceRegisters": [
+    "docs/development/alien-isolation-fidelity/portraits-production-local-20261126.json",
+    "docs/development/alien-isolation-fidelity/props-production-local-20261126.json"
+  ],
+  "technicalVerification": {
+    "canonicalFidelitySource": {
+      "checks": 30,
+      "pass": 30,
+      "captures": 8,
+      "pageErrors": 0,
+      "allPropFixtureRows": 341,
+      "newPropFixtureRows": 161,
+      "scope": "Real first-goal acquisition and reload plus independent renderer fixtures. Not a complete campaign or metric reconstruction."
+    },
+    "focusedNativeSource": {
+      "checks": 19,
+      "pass": 19,
+      "captures": 7,
+      "pageErrors": 0,
+      "intentionalFailedRequests": 1,
+      "viewports": [
+        1440,
+        390
+      ],
+      "scope": "Real keyboard first-room loot, hide/unhide, native save station, exact public export, reload/Continue and public import at both widths. An independent failed-open-image context performs real loot and retains the SVG. No state, position, clock or RNG assignment.",
+      "harnessCorrections": [
+        "The read-only observer was changed from an uninvoked arrow expression to an IIFE.",
+        "The import-close assertion now checks the native modal display style rather than an unused hidden class."
+      ],
+      "previousHarnessFailuresRetainedInWorkEvidence": true
+    },
+    "strictAdmissionNode": {
+      "tests": 22,
+      "pass": 22,
+      "newTests": 4,
+      "existingIntegrationTests": 18,
+      "fail": 0,
+      "scope": "Source admission, immutable646-file recovery, all51 original PNG bytes, exact161 native prop placements, original content/adapter/game HTML and contradictory source-archive state denials."
+    },
+    "releaseScope": "Source working tree based on982c2ded; the final frozen build replay is separate and is not claimed by these results."
+  },
+  "remaining": [
+    "The13 unadmitted images include locker-open: native hiding uses hidden and does not create an opened state; old imported opened lockers retain SVG fallback.",
+    "The three Xenomorph poses and Molotov/pipebomb remain unproduced after their recorded image-service refusals; no alternative route was used.",
+    "Four dossier subjects remain without an admitted portrait:Dr Morley,APOLLO,Nora Velez,Elias Kwan.",
+    "Character likeness, exact labels and fine proportions remain generated approximations, not1:1 certification.",
+    "The cryopod depicts the raised canopy found in its native SVG and the referenced game image; no new operable lid is introduced.",
+    "Historical generation/QA registers remain unchanged and dated; their older pending flags are not current admission claims."
+  ]
+}

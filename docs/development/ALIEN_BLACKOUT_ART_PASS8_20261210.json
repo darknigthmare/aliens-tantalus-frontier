@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "baseline": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+  "scope": "One existing Blackout project-designed wall display, shared by French and English visual derivatives. No new actor, room, trigger, equipment or simulation state.",
+  "canonicalExact": false,
+  "originalGenerations": 1,
+  "publicFiles": 5,
+  "sourceFilesWithinBlackoutRoots": 82,
+  "immutableRecoveryFiles": 78,
+  "integration": {
+    "host": "dlc/alien-blackout/expedition.html",
+    "french": "dlc/alien-blackout/visual-pass8.html",
+    "english": "dlc/alien-blackout/visual-pass8-en.html",
+    "englishVoiceFrameRule": "#alien-blackout-game",
+    "builder": "scripts/build-alien-blackout-art-pass8.mjs",
+    "admission": "scripts/public-alien-blackout-art-pass8.mjs",
+    "substitution": "Exactly one native image factory in each pinned portable. Every native SVG loads first and independently resolves ready. Only screenwide asynchronously upgrades to the strictly sized raster. No new requestAnimationFrame, render loop, timer or game action. Error/invalid dimensions retain the ready native SVG.",
+    "sameSaveKey": "tantalus.dlc.blackout.save.v7"
+  },
+  "asset": {
+    "id": "screenwide",
+    "path": "dlc/alien-blackout/art-pass8/screenwide.png",
+    "bytes": 1322988,
+    "sha256": "c211d51179eb82baca37ce95989a0d4ec5147206c5340e92fc148f3d7842e6c3",
+    "width": 1122,
+    "height": 1402,
+    "colorMode": "RGBA",
+    "alpha": "0..255; transparency retained,32 449 pixels have residualalpha1. No pixel edited after generation.",
+    "rawUnmodified": true,
+    "primaryReference": {
+      "path": "modules/alien-blackout/assets/screenwide.svg",
+      "bytes": 965,
+      "sha256": "61f94927b7bc482a73cad841193e60aeeb07d4e0e4b4fc92b60371734ffd5ab5",
+      "authority": "Project-native authored SVG, not an official Alien:Blackout asset. Rendered and visually inspected before generation.",
+      "sourceCanvas": [
+        160,
+        200
+      ],
+      "nativeObjectBounds": [
+        2,
+        31,
+        158,
+        170
+      ]
+    },
+    "prompt": "Create one transparent game prop sprite from the attached exact project-native SVG reference, a flat front-facing wall surveillance display. This is a fidelity study of a project-authored Blackout adaptation prop, not an asserted reproduction of any official game object. Preserve the reference image layout and negative space exactly: canvas portrait aspect4:5, display fills x=2/160 to158/160, y=31/200 to170/200; transparent above and below. Squared rounded grey-green metal bezel with a thin pale desaturated edge; very dark navy-blue recessed screen x=8/160 to151/160,y=40/200 to155/200. Exactly SIX evenly spaced horizontal amber-grey rows, each comprising a long left bar and a separate short right bar, at the exact positions of the reference. No letters, no symbols, no numerical values, no additional controls, cables, screws, glyphs, antennas or readable UI. Keep entirely frontal orthographic2D, no perspective, no floor, no shadow outside object, no background. Upgrade the supplied primitives into detailed restrained industrial pixel-art with neat shaded metal and subtle old-glass material, keeping all silhouette, six-row structure, muted palette and transparent margins. Suitable for rendering as the same48×60px native wall prop; geometry and row readability take precedence over added detail. Deliver a single sprite, no sheet or border.",
+    "promptSha256": "6deba0817fa249a123d6966dd57745052425b71fe3f1f2c5b486a42e96d57c75"
+  },
+  "nativeConsumer": {
+    "roomId": "transit-2",
+    "roomName": "Quai principal",
+    "type": "screenwide",
+    "placements": 1,
+    "x": 704,
+    "y": 260,
+    "layer": "wall",
+    "w": 48,
+    "h": 60,
+    "rendererDrawImage": [
+      704,
+      200,
+      48,
+      60
+    ],
+    "newCollision": false,
+    "newInteraction": false,
+    "sourceProvenance": "BO_DATA room provenance explicitly says layout is a Tantalus construction, not a1:1 metric survey."
+  },
+  "measurement": {
+    "alphaThreshold": 128,
+    "opaqueBoundsPixels": [
+      9,
+      210,
+      1113,
+      1190
+    ],
+    "boundsNormalizedTo160x200": [
+      1.2834224598930484,
+      29.95720399429387,
+      158.71657754010695,
+      169.75748930099857
+    ],
+    "comparison": "Six paired amber rows and frontal silhouette retained. Against SVG outerbounds, visible raster frame differs by about0.717 sourceunit horizontally and1.043 sourceunit vertically, at most0.313px at its native48×60 consumer. Material shading and glass highlights are interpretations.",
+    "outsideNativeCanvas": "The native renderer always draws into its original48×60 image envelope. No asset-derived collision or hit target is created."
+  },
+  "preserved": {
+    "frenchPortableSha256": "4fe4dc1a1c99803e77867f8b1956208b33dda1e149df09499d4c280a69831b16",
+    "englishTranslationSha256": "b4628dd601dd78dcd9c1436e8a778009686c1608acc42039c97e2b6c4b010de0",
+    "oldAdmissionHelpers": "20261125/20261206 unchanged; additive successor admits the new visual pages and raw PNG.",
+    "historicalReceipts": "All historical source/recovery and QA receipts retain their bytes. The old README nonintegration wording is historical; main bible56.29 already integrates Blackout."
+  },
+  "technicalVerification": {
+    "node": {
+      "newTests": 4,
+      "pass": 4,
+      "fail": 0,
+      "scope": "82 exact source records,78 immutable recovery records,5 public files, FR/EN derivation identity, raw RGBA/SHA pins, additions/missing/modified sources, private leakage, aliases, incomplete output and nested/root symlink refusals."
+    },
+    "combinedHistoricalNode": {
+      "tests": 9,
+      "pass": 8,
+      "fail": 1,
+      "cause": "Global V86 path gate stops in parallel AVP manifest digest before visiting Blackout. No denial was weakened. Re-run after the root admission synchronization.",
+      "scope": "The five existing integration tests plus four new tests."
+    },
+    "voiceHistoricalNode": {
+      "tests": 24,
+      "pass": 20,
+      "fail": 4,
+      "causes": [
+        "Three global V86 path checks stop at the pending AVP manifest digest.",
+        "One old multi-DLC literal assertion for the Earth HTML is pending its domain successor."
+      ],
+      "scope": "Existing review decisions C/D, with scoped root Blackout updates. Not an all-green global claim."
+    },
+    "browser": {
+      "checks": 34,
+      "pass": 34,
+      "captures": 3,
+      "pageErrors": 0,
+      "intentionalFailedRequests": 1,
+      "pinnedSourceFiles": 9,
+      "viewports": [
+        1440,
+        390
+      ],
+      "nativeJourney": "Real native start/pause, save, exact public export, reload/resume (compared with the immutable original restore semantics), and public F9 inspection at both widths. Inspection save remains blocked; no story progression is claimed.",
+      "englishJourney": "Actual two-level expedition voice host in English opens visual-pass8-en.html and consumes the same PNG.",
+      "rendererFixture": {
+        "independentEngine": true,
+        "liveStateAndStorageUnchanged": true,
+        "changedPixels": 2105,
+        "outsideNative48x60Envelope": 0,
+        "missingRasterDifferentPixels": 0
+      },
+      "delayedRaster": {
+        "nativeSVGReadyBeforePNG": true,
+        "nativeSimulationAdvancesBeforeFulfillment": true,
+        "wallObservationMilliseconds": 700,
+        "observedNativeSeconds": 0.6331999999999994,
+        "lateDecodeVisible": true,
+        "note": "The existing native loop caps per-frame dt; no assertion equates simulation time to wall time."
+      },
+      "harnessCorrections": [
+        "The payload read was corrected to the actual schema7 state envelope.",
+        "Reload comparison uses an independent original engine restore; its existing hidden actor normalization changes idle to hide.",
+        "Pending-image clock check waits for a genuine native tick before fulfillment and respects the existing capped dt."
+      ],
+      "previousHarnessFailuresRetainedInWorkEvidence": true
+    },
+    "releaseScope": "Source working tree based on982c2ded; the final frozen build replay is separate and is not claimed by these results."
+  },
+  "remaining": [
+    "The other40 decorative SVG families remain native vectors; this is one first concrete raster, not41 complete new families.",
+    "The five role-readable human silhouettes remain provisional; no official high-resolution character sheet was inspected in this pass.",
+    "Official camera geometry, layouts and metric reference alignment remain unresolved. The new image must not be certified franchise1:1.",
+    "The native F9 inspection route is a presentation tool, not campaign progression. Its protection against saving is tested separately."
+  ]
+}

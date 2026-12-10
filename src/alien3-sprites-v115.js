@@ -9,7 +9,8 @@ const rectValid = (r) => r && [r.x, r.y, r.w, r.h].every(Number.isInteger)
 const pivotValid = (p, r) => p && finite(p.x) && finite(p.y)
   && p.x >= 0 && p.y >= 0 && p.x <= r.w && p.y <= r.h;
 const localAsset = (src) => typeof src === 'string'
-  && /^assets\/openai\/sprites\/alien3-fiorina-v115\/[a-z0-9][a-z0-9._/-]*\.(png|webp)$/.test(src)
+  && (/^assets\/openai\/sprites\/alien3-fiorina-v115\/[a-z0-9][a-z0-9._/-]*\.(png|webp)$/.test(src)
+    || /^assets\/openai\/sprites\/alien3-fiorina-v118\/ripley-coat-(?:idle|walk-a|walk-b|run-a|run-b)\.png$/.test(src))
   && !src.includes('..') && !src.includes('//');
 
 /** Pixel pivots are relative to each source frame, never normalized fractions. */

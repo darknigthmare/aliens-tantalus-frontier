@@ -191,7 +191,19 @@ def main():
                 report["fixture"]={"method":"Native Frontier file import","payload":FIXTURE}
                 page.locator("#return-title").click()
                 page.locator("#title-screen").wait_for(state="visible")
+                page.locator("#intro-v188").wait_for(state="detached")
                 if page.locator("#title-start").is_visible(): page.locator("#title-start").click()
+                page.locator("#title-dlc").wait_for(state="visible")
+                page.keyboard.press("Home")
+                extension_order=[]
+                for _ in range(8):
+                    focused=page.evaluate("document.activeElement?.id")
+                    extension_order.append(focused)
+                    if focused=="title-dlc": break
+                    page.keyboard.press("ArrowDown")
+                report["titleExtensionFocusOrder"]=extension_order
+                check("EXTENSIONS reachable using native title keyboard controls",extension_order[-1]=="title-dlc")
+                page.keyboard.press("Enter")
                 page.locator("#title-river-of-pain").wait_for(state="visible")
                 before=storage(page)
                 check("Native Frontier profile exists","atf-v47-profile-1" in before)

@@ -1,3 +1,4 @@
+import { drawOthPropPngPass8 } from './oth-art-pass8.js';
 import { DATA } from './oth-data.js';
 import {ROOM,PROP,currentObjective,activeEdges,nearby,roomWorld,route,crewInRoom,activeHazards,lightAt,stealthStatus,doorStatus,nearestBulkhead,serviceStatus,incomingThreats,listenReport,maintenanceStatus,maintenanceRoute,excursionStatus,excursionOperation,floodAt,roomGeometry,cartsInRoom,nearestCart,cartPosition,actorAppearance} from './oth-engine.js';
 let W=1280; const H=650,Z=1.22;
@@ -71,6 +72,7 @@ function backdrop(c,r,cam,t,s){const p=palette[r.style];gradient(c,0,0,W,H,p[0],
 }
 function propShape(c,type,w,h,variant,active,t){
  if(detailProp(c,type,w,h,active,t,variant))return;
+ if(drawOthPropPngPass8(c,type,w,h))return;
  const metal='#52655f',dark='#1a2929',edge='#9ba593',light='#d5c796';
  if(['crate','pallet','barrel','locker','rack','cabinet','generator','console','workbench','toolcart','bed','cryopod','medpod','cell','catbox'].includes(type)){
   if(type==='barrel'){rect(c,-w/2,-h+5,w,h-8,'#596150');ellipse(c,0,-h+5,w/2,5,'#84907a','#bec5a060');ellipse(c,0,-4,w/2,4,'#353f34');for(const y of [-h*.8,-h*.22])rect(c,-w/2-1,y,w+2,3,'#172a28','#9ba68c');rect(c,-w*.24,-h*.58,w*.48,h*.27,'#c2a25b');text(c,'!',0,-h*.37,10,'#323528','center');return;}

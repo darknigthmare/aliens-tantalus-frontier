@@ -19,7 +19,7 @@ import { ROUTE_DEPOT_DITCH_SLOTS_V188, ROUTE_DEPOT_DITCH_RULES_V188, routeDepotR
   inRouteDepotDitchV188 } from '../src/route-depot-exterior-v188.js';
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 import { EXPEDITION_VOICE_TEXTS_V188 } from '../src/dlc-voice-texts-v188.js';
-import { EXPEDITION_FRAME_TARGETS_V188, EXPEDITION_FRAME_PATH_V188, ALIEN_BLACKOUT_ENGLISH_PATH_V188, compileExpeditionVoiceV188,
+import { EXPEDITION_FRAME_TARGETS_V188, EXPEDITION_FRAME_PATH_V188, ALIEN_BLACKOUT_ENGLISH_PATH_V188, ALIEN_BLACKOUT_ENGLISH_ART_PATH_PASS8, compileExpeditionVoiceV188,
   framedExpeditionEntryV188, expeditionFrameHrefV188, readExpeditionLanguageV188 } from '../src/dlc-voice-v188.js';
 import { buildAlienBlackoutEnglishV188, readAlienBlackoutEnglishInputsV188, ALIEN_BLACKOUT_ENGLISH_OUTPUT_V188 } from './build-alien-blackout-english-v188.mjs';
 import { EXPEDITION_VOICE_PUBLIC_FILES_20261206, verifyExpeditionVoice20261206 } from './public-expedition-voice-20261206.mjs';
@@ -183,10 +183,19 @@ test('RM-5-b-2 / RM-7-b: the title opens pinned expedition pages in the host fra
     assert.equal(expeditionFrameHrefV188(id), expected.href);
   }
   // Pages that are not pinned load the layer themselves, and open directly.
-  for (const [path, id] of [['dlc/aliens-1986/index.html', 'aliens-1986'], ['dlc/fleuve-de-la-douleur/index.html', 'fleuve-de-la-douleur'], ['modules/alien-earth/v12/index.html', 'alien-earth']]) {
+  for (const [path, id] of [['dlc/aliens-1986/index.html', 'aliens-1986'], ['dlc/fleuve-de-la-douleur/index.html', 'fleuve-de-la-douleur']]) {
     assert.match(read(path), new RegExp(`installExpeditionVoiceV188\\(window, \\{ expedition: '${id}' \\}\\)`), path);
     assert.equal(framedExpeditionEntryV188({ id, href: '/x/' }).href, '/x/');
   }
+  // Earth owns local module copies so the independent source package has no /src dependency.
+  const earthIndex=read('modules/alien-earth/v12/index.html'),earthUi=read('modules/alien-earth/v12/src/alien-earth-ui.js');
+  assert.match(earthIndex,/<script type="module" src="src\/alien-earth-ui\.js"><\/script>/);
+  assert.match(earthUi,/^import \{ installExpeditionVoiceV188 \} from '\.\/dlc-voice-v188\.js';/m);
+  assert.match(earthUi,/^installExpeditionVoiceV188\(window,\{expedition:'alien-earth'\}\);/m);
+  assert.match(read('modules/alien-earth/v12/src/dlc-voice-v188.js'),/import \{ EXPEDITION_VOICE_TEXTS_V188 \} from '\.\/dlc-voice-texts-v188\.js';/);
+  for(const module of ['dlc-voice-v188.js','dlc-voice-texts-v188.js'])
+    assert.deepEqual(readFileSync(new URL('../modules/alien-earth/v12/src/'+module,import.meta.url)),readFileSync(new URL('../src/'+module,import.meta.url)),'Earth local module must remain byte-identical: '+module);
+  assert.equal(framedExpeditionEntryV188({id:'alien-earth',href:'/x/'}).href,'/x/');
   const app = read('src/app.js');
   assert.match(app, /function launchTitleDlcV188\(entry, label, button\) \{[\s\S]*?entry = framedExpeditionEntryV188\(entry\);[\s\S]*?launchDlcExpedition\(entry\);/);
   assert.match(app, /onCovenant: \(\) => launchTitleDlcV188\(\{ id: 'covenant', href: '\/dlc\/covenant\/\?from=tantalus' \}/);
@@ -215,7 +224,7 @@ test('RM-7-b: Alien: Blackout in English is rebuilt from the reviewed page and i
   for (const key of source.match(/localStorage\.(?:getItem|setItem)\(([^)]{1,60})\)/g) || []) assert.ok(html.includes(key), key);
   for (const script of html.match(/<script>([\s\S]*?)<\/script>/g)) new Function(script.slice(8, -9));
   for (const french of ['Retour au Tantalus', 'Commencer', 'Reprendre', 'Sauvegarde']) assert.doesNotMatch(html, new RegExp(`>\\s*${french}`), french);
-  assert.ok(EXPEDITION_VOICE_TEXTS_V188['alien-blackout'].frames.some(rule => rule.language === 'en' && rule.src === ALIEN_BLACKOUT_ENGLISH_PATH_V188));
+  assert.ok(EXPEDITION_VOICE_TEXTS_V188['alien-blackout'].frames.some(rule => rule.language === 'en' && rule.src === ALIEN_BLACKOUT_ENGLISH_ART_PATH_PASS8));
 });
 
 test('Distribution: the voice files are admitted by exact path and bytes; the builders stay in the source tree', async () => {

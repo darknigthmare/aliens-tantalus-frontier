@@ -60,7 +60,8 @@
     grille: [-67, 67, -65, 0], hatch: [-52.5, 62.5, -170, 0], crate: [-48, 58, -73, 0],
     gantry: [-110, 123, -237, 0], valve: [-120, 98, -131, 0], turbine: [-112, 112, -173, -1],
     bed: [-81, 81, -40, 9], tank: [-55, 55, -182, 2],
-    beacon: [-18, 18, -142, 0], fuel: [-48, 58, -73, 0]
+    beacon: [-18, 18, -142, 0], fuel: [-48, 58, -73, 0],
+    antenna: [-40, 40, -230, 0], pipe: [-120, 98, -117, 0], cable: [-120, 98, -117, 0]
   };
   const propLayouts = Object.freeze(Object.fromEntries(Object.entries(propEnvelopeRows)
     .map(([kind, [left, right, top, bottom]]) => [kind, Object.freeze({

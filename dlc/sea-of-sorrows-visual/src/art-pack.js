@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 152,
+  "spriteCount": 154,
   "assets": {
     "characters": {
       "adams": {
@@ -3259,6 +3259,46 @@ root.SoSArtPack = {
         "facing": "none",
         "terrainScope": [
           "hive"
+        ]
+      },
+      "medical": {
+        "src": "sprites/terrain/medical.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          68,
+          61,
+          1116,
+          1127
+        ],
+        "pivot": [
+          626.0,
+          624.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "terrainScope": [
+          "medical"
+        ]
+      },
+      "office": {
+        "src": "sprites/terrain/office.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          41,
+          41,
+          1171,
+          1180
+        ],
+        "pivot": [
+          626.5,
+          631.0
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "terrainScope": [
+          "office"
         ]
       }
     }

@@ -4,6 +4,16 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS8 du 10 décembre 2026 — antenne, conduite et câble
+
+**104 PNG runtime et huit illustrations de bible.** Ce lot ajoute trois originaux bruts, soit **733 843 octets**, avec une référence Canvas native propre à chaque silhouette. Les 101 images antérieures et leurs lignes complètes de manifeste sont conservées. Les 222 fichiers source récupérés et les neuf archives ont été revérifiés physiquement.
+
+Les quatre antennes, huit conduites décoratives et neuf câbles représentent **21 consommateurs nouveaux**. L’unique conduite physique reste native. Les corps gardent leur ratio, leur enveloppe et leur ancre basse ; le témoin et le halo de l’antenne suivent encore la phase native. Les textures et détails sont des adaptations du projet, **exact: false** ; ils ne constituent pas une certification romanesque 1:1.
+
+La bible conserve **279 fiches**, dont **171 sans image dédiée** et **170 sans aucune image**. Les trois sujets avancent ; les huit illustrations existantes ne sont pas recomptées comme nouvelles. Les [prompts, empreintes et reçus](GENERATION_LOG.json) distinguent cette passe de l’historique.
+
+Vérifications réellement exécutées : **39/39 tests Node** et **390/390 contrôles Chromium**, avec les **104 PNG décodés et 47 captures**. Le pilote observe les 21 consommateurs dans leurs salles natives par 19 imports déclarés, trois familles à l’écran sur desktop/mobile, et la conduite physique protégée. Les vrais inputs D/W testent blocage et contournement ; les parcours existants rejouent les objectifs de pression, réserve finie et balise, puis sauvegarde/recharge, passage au runtime archivé et retour au titre hôte. Ces départs préparés ne sont pas une traversée continue de la colonie. Le build public et le cache hors ligne restent des validations distinctes, à exécuter par l’intégrateur.
+
 ## Lot 10 — portique, conduite avec vanne et turbine
 
 Trois nouveaux originaux ImageGen, soit **3 088 931 octets**, portent le

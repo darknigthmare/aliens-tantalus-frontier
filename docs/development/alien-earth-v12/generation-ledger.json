@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "date": "2026-12-02",
+  "date": "2026-12-10",
   "tool": "image_gen.imagegen",
   "policy": "One individual asset per output; all final generated PNG bytes preserved. Original historical corrections and the three priority idle humans retain their exact prompts and source roles. Source photographs are not redistributed.",
   "entries": [
@@ -432,6 +432,80 @@
       "nativeBytesPreserved": true,
       "sha256": "3801b9940c7bcd73febfd9f8b1ab842db940bc9b75a750b6eae68c5792580af4",
       "screenExact": false
+    },
+    {
+      "id": "facehugger-rest",
+      "date": "2026-12-10",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": null,
+      "promptRecordState": "Exact text of the provider invocation was not retained in the current source record; no reconstructed wording is claimed as exact.",
+      "promptSummary": "Five exact non-duct encounter IDs only, native cooldown and right-facing recovery; all other modes/sides keep original native art. One pose; no gait or opposite-side image.",
+      "refs": [
+        "weta-facehugger-practical"
+      ],
+      "referenceRole": "Official Wētā production anatomy/material reference; no previous generated image is a primary likeness proof. Orchid final outputs were generated edits of the initial same-subject output to preserve alpha; no Python or raster pixel edit.",
+      "sha256": "a30c7ecd5fb6e24a86f884d0dd4d59a86f40428d54842febc4ec7492f2682779",
+      "bytes": 1258018,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "oppositeViewGenerated": false,
+      "screenExact": false
+    },
+    {
+      "id": "fly-hover",
+      "date": "2026-12-10",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": null,
+      "promptRecordState": "Exact text of the provider invocation was not retained in the current source record; no reconstructed wording is claimed as exact.",
+      "promptSummary": "Eight exact authored fly encounter IDs only, right-facing original in patrol/investigate/hunt/windup/cooldown; single pose with native bob/shadow, never mirrored. Left-facing, wing motion/jet/sides remain native, no full animation.",
+      "refs": [
+        "weta-fly-adult"
+      ],
+      "referenceRole": "Official Wētā production anatomy/material reference; no previous generated image is a primary likeness proof. Orchid final outputs were generated edits of the initial same-subject output to preserve alpha; no Python or raster pixel edit.",
+      "sha256": "38acf32a831c11f3d2f64a825cf4b5fa28aa19ef1cde8c2d7f4a0b4f57150903",
+      "bytes": 1599735,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "oppositeViewGenerated": false,
+      "screenExact": false
+    },
+    {
+      "id": "orchid-closed",
+      "date": "2026-12-10",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": null,
+      "promptRecordState": "Exact text of the provider invocation was not retained in the current source record; no reconstructed wording is claimed as exact.",
+      "promptSummary": "EN-26/EN-45 only in patrol/investigate/hunt; single closed pod original, no mirror, original native ceiling stem retained.",
+      "refs": [
+        "weta-orchid-closed"
+      ],
+      "referenceRole": "Official Wētā production anatomy/material reference; no previous generated image is a primary likeness proof. Orchid final outputs were generated edits of the initial same-subject output to preserve alpha; no Python or raster pixel edit.",
+      "sha256": "38cf2105e5827c117f8745974d7f4c519d7a358ae6905331357901e31e52637a",
+      "bytes": 1713865,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "oppositeViewGenerated": false,
+      "screenExact": false
+    },
+    {
+      "id": "orchid-open",
+      "date": "2026-12-10",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": null,
+      "promptRecordState": "Exact text of the provider invocation was not retained in the current source record; no reconstructed wording is claimed as exact.",
+      "promptSummary": "EN-26/EN-45 only in windup/cooldown; single open pod original, no mirror, original ceiling stem and 68-unit cooldown shift retained.",
+      "refs": [
+        "weta-orchid-open",
+        "weta-orchid-closed"
+      ],
+      "referenceRole": "Official Wētā production anatomy/material reference; no previous generated image is a primary likeness proof. Orchid final outputs were generated edits of the initial same-subject output to preserve alpha; no Python or raster pixel edit.",
+      "sha256": "0b6d3643e9756e339f896ebffbb773c024858c7c95e2a0bccafd056ec4d7fe9c",
+      "bytes": 2516748,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "oppositeViewGenerated": false,
+      "screenExact": false
     }
-  ]
+  ],
+  "pass8CandidatePolicy": "Two earlier orchid outputs and seven stopped Daniels phase outputs stay outside production; no image duplication counted as a new original. Transparent-corner RGB on tool previews is not proof of opaque haze; real Canvas alpha is measured separately."
 }

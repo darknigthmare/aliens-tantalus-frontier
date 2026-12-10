@@ -3,10 +3,10 @@
   "project": "Aliens Tantalus",
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
-  "date": "2026-12-03",
-  "status": "pass7-curly-neverland-scoped-source-validated",
-  "completedImages": 34,
-  "generatedBytesTotal": 52501419,
+  "date": "2026-12-10",
+  "status": "pass8-scoped-four-creature-poses-and-closed-packaging",
+  "completedImages": 38,
+  "generatedBytesTotal": 59589785,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -1433,6 +1433,207 @@
         ],
         "exact": false
       }
+    },
+    {
+      "id": "facehugger-rest",
+      "path": "modules/alien-earth/v12/assets/raster-v12/facehugger-rest.png",
+      "bytes": 1258018,
+      "width": 1983,
+      "height": 793,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "a30c7ecd5fb6e24a86f884d0dd4d59a86f40428d54842febc4ec7492f2682779",
+      "gitBlobSha": "668c3f13524061c34984071f0086ecdf37f5f083",
+      "label": "Facehugger — repos après contact",
+      "kind": "creature",
+      "referenceKeys": [
+        "weta-facehugger-practical"
+      ],
+      "sourceClass": "official-weta-production-reference",
+      "alpha128XYWH": [
+        32,
+        71,
+        1921,
+        659
+      ],
+      "scope": "Five exact non-duct encounter IDs only, native cooldown and right-facing recovery; all other modes/sides keep original native art. One pose; no gait or opposite-side image.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "visualValidation": "real-browser-scoped-native-encounter-and-light-dark-alpha-review; not-screen-exact",
+      "useSurface": "world",
+      "renderer": {
+        "bounds": [
+          31,
+          70,
+          1922,
+          661
+        ],
+        "source": [
+          23,
+          62,
+          1938,
+          677
+        ],
+        "pivot": [
+          1130,
+          731
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "fly-hover",
+      "path": "modules/alien-earth/v12/assets/raster-v12/fly-hover.png",
+      "bytes": 1599735,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "38acf32a831c11f3d2f64a825cf4b5fa28aa19ef1cde8c2d7f4a0b4f57150903",
+      "gitBlobSha": "95642e1babb9596b3c1cf58288ce38f8dcab9b79",
+      "label": "D. brachychaeta — pose de vol",
+      "kind": "creature",
+      "referenceKeys": [
+        "weta-fly-adult"
+      ],
+      "sourceClass": "official-weta-production-reference",
+      "alpha128XYWH": [
+        37,
+        40,
+        1701,
+        803
+      ],
+      "scope": "Eight exact authored fly encounter IDs only, right-facing original in patrol/investigate/hunt/windup/cooldown; single pose with native bob/shadow, never mirrored. Left-facing, wing motion/jet/sides remain native, no full animation.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "visualValidation": "real-browser-scoped-native-encounter-and-light-dark-alpha-review; not-screen-exact",
+      "useSurface": "world",
+      "renderer": {
+        "bounds": [
+          37,
+          39,
+          1701,
+          805
+        ],
+        "source": [
+          29,
+          31,
+          1717,
+          821
+        ],
+        "pivot": [
+          887.5,
+          844
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "orchid-closed",
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-closed.png",
+      "bytes": 1713865,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "38cf2105e5827c117f8745974d7f4c519d7a358ae6905331357901e31e52637a",
+      "gitBlobSha": "b1fddcde5f37f48e52c9d9146930eee031312587",
+      "label": "D. plumbicare — capsule fermée",
+      "kind": "creature",
+      "referenceKeys": [
+        "weta-orchid-closed"
+      ],
+      "sourceClass": "official-weta-production-reference",
+      "alpha128XYWH": [
+        130,
+        8,
+        722,
+        1521
+      ],
+      "scope": "EN-26/EN-45 only in patrol/investigate/hunt; single closed pod original, no mirror, original native ceiling stem retained.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "visualValidation": "real-browser-scoped-native-encounter-and-light-dark-alpha-review; not-screen-exact",
+      "useSurface": "world",
+      "renderer": {
+        "bounds": [
+          130,
+          7,
+          723,
+          1523
+        ],
+        "source": [
+          122,
+          0,
+          739,
+          1536
+        ],
+        "pivot": [
+          600,
+          1530
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "orchid-open",
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-open.png",
+      "bytes": 2516748,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "0b6d3643e9756e339f896ebffbb773c024858c7c95e2a0bccafd056ec4d7fe9c",
+      "gitBlobSha": "ca92c12d36cdb0dfb6e7e172797deb7f610c3209",
+      "label": "D. plumbicare — corolle ouverte",
+      "kind": "creature",
+      "referenceKeys": [
+        "weta-orchid-open",
+        "weta-orchid-closed"
+      ],
+      "sourceClass": "official-weta-production-reference",
+      "alpha128XYWH": [
+        42,
+        13,
+        949,
+        1503
+      ],
+      "scope": "EN-26/EN-45 only in windup/cooldown; single open pod original, no mirror, original ceiling stem and 68-unit cooldown shift retained.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >=128 bounds measured from original PNG; XYWH; no pixel edit.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-revision",
+      "visualValidation": "real-browser-scoped-native-encounter-and-light-dark-alpha-review; not-screen-exact",
+      "useSurface": "world",
+      "renderer": {
+        "bounds": [
+          37,
+          13,
+          957,
+          1504
+        ],
+        "source": [
+          29,
+          5,
+          973,
+          1520
+        ],
+        "pivot": [
+          545,
+          1517
+        ],
+        "exact": false
+      }
     }
   ],
   "references": [
@@ -1749,6 +1950,54 @@
       "referenceImageRedistributed": false,
       "fullBodyReferenceAvailable": false,
       "sceneScope": "Official Episode4 Neverland costume. Its use on the existing original-adaptation R21/C06 actor is documented; no claim that this is a frame-exact E06 outfit/scene."
+    },
+    {
+      "id": "weta-facehugger-practical",
+      "label": "Facehugger — prop pratique Wētā",
+      "page": "https://www.wetaworkshop.com/projects/alien-earth",
+      "imageUrl": "https://www.wetaworkshop.com/web/image/132631-d1daaa38/_40I1085_040723.jpg",
+      "local": "earth-workshop-40.jpg",
+      "kind": "official-production-maker-reference",
+      "sourceImageSha256": "31eef0d2acd387335e6e2264f763c4173607680b68831efb79f98ecdeab69a19",
+      "sourceImageBytes": 119657,
+      "scope": "Practical workshop photograph; supported silhouette/material, not metric orthographic drawing.",
+      "sourcePhotographRedistributed": false
+    },
+    {
+      "id": "weta-fly-adult",
+      "label": "D. brachychaeta — concept adulte Wētā",
+      "page": "https://www.wetaworkshop.com/projects/alien-earth",
+      "imageUrl": "https://www.wetaworkshop.com/web/image/132203-68bf7de5/3%20-%20MR%20O%20FX%20SELECTS_2.jpg",
+      "local": "earth-practical-3.jpg",
+      "kind": "official-production-maker-reference",
+      "sourceImageSha256": "6fddb16339112cd4c2fef46e403d6e0067fddbf51946ae34cd2e901857e94bb1",
+      "sourceImageBytes": 107801,
+      "scope": "RIGHT neutral adult variant only; LEFT inflated/projecting variant not used. The separate 678_MO_FLY_01_A_VF image is a cocoon, not this adult reference.",
+      "sourcePhotographRedistributed": false
+    },
+    {
+      "id": "weta-orchid-closed",
+      "label": "D. plumbicare — prop fermé suspendu",
+      "page": "https://www.wetaworkshop.com/projects/alien-earth",
+      "imageUrl": "https://www.wetaworkshop.com/web/image/132321-f7f6586e/1---MR-O-FX-SELECTS.jpg",
+      "local": "earth-practical-1.jpg",
+      "kind": "official-production-maker-reference",
+      "sourceImageSha256": "7f724e29cccbfa94e18612fba0ab3dd447fb5faf0a977cccf38914e53eb20fa3",
+      "sourceImageBytes": 333955,
+      "scope": "Practical closed hanging pod behind glass; glass/container/environment excluded.",
+      "sourcePhotographRedistributed": false
+    },
+    {
+      "id": "weta-orchid-open",
+      "label": "D. plumbicare — concept tonal ouvert",
+      "page": "https://www.wetaworkshop.com/projects/alien-earth",
+      "imageUrl": "https://www.wetaworkshop.com/web/image/132322-142da116/603_MO_Orchid_TonalPass_A_02_VF%2CWW.jpg",
+      "local": "earth-orchid-tonal.jpg",
+      "kind": "official-production-maker-reference",
+      "sourceImageSha256": "df6993852ae56207f15cc60c3eef41c62dce9cc1838643df09dbcda1eb6a8cc7",
+      "sourceImageBytes": 235351,
+      "scope": "Open corolla, internal filaments and lure from Wētā concept; nearby human excluded. Not a final-screen metric model.",
+      "sourcePhotographRedistributed": false
     }
   ],
   "originalModule": {
@@ -1770,8 +2019,8 @@
     }
   ],
   "verification": {
-    "pngSignature": "all34 checked",
-    "pngIHDRDimensions": "all34 checked",
+    "pngSignature": "all38 checked",
+    "pngIHDRDimensions": "all38 checked",
     "pngFormat": "RGBA8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
@@ -2672,6 +2921,256 @@
           "sullivan"
         ]
       }
+    },
+    "pass8_20261210": {
+      "state": "SCOPED_BROWSER_AFTER_CANONICAL_VOICE_SYNC_PASS_GLOBAL_GATES_PENDING",
+      "baseline": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+      "newOriginalPngs": 4,
+      "humanVariantsUnchanged": 25,
+      "distinctHumanCharactersUnchanged": 24,
+      "exactCertified": 0,
+      "note": "Earlier verification fields are retained with their original scope.",
+      "originalPngsUnchanged": 34,
+      "productionImages": 38,
+      "newOriginalIds": [
+        "facehugger-rest",
+        "fly-hover",
+        "orchid-closed",
+        "orchid-open"
+      ],
+      "moduleTests": {
+        "command": "node --test modules/alien-earth/v12/tests/*.test.mjs",
+        "passed": 1273,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "153bcb1f9e493e281b3e71fe8d4815c10b8e1c6635db996d5fc558c610a77e78"
+      },
+      "rasterLifecycleTests": {
+        "passed": 57,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "386425c633a0a00f191836859fd50f2ef13aa4db72909c87eb6ab64011f5543c"
+      },
+      "integration": {
+        "passed": 15,
+        "failed": 1,
+        "cause": "Shared V86 source changed while PASS8 successor chain is not frozen. Guard left strict; final replay pending root freeze.",
+        "logSha256": "ba6a226b62d01abeb45176c4177ae4d8b130b261dd73eb9fa23b866eae239ada"
+      },
+      "httpCanonical": {
+        "checksPassed": 11,
+        "pageErrors": [],
+        "resourceErrors": [],
+        "scope": "--skip-title; real built DLC HTTP only, no host roundtrip certification",
+        "reportSha256": "84988cc8985d3f85abe572ecabee8d9d403434869cc8415bfc99d72069f3e4c0",
+        "overallOk": true,
+        "note": "Separate current-source HTTP-only replay is green; the earlier file:// administrator block remains historical evidence."
+      },
+      "portable": {
+        "modules": 25,
+        "images": 38,
+        "httpExactFilePlayedFrenchAndEnglish": true,
+        "fileProtocolVerified": false,
+        "fileProtocolBlocked": "Chromium net::ERR_BLOCKED_BY_ADMINISTRATOR before JavaScript",
+        "sha256": "c473d4a8552f7cec2725204405351429f1a5dd14bb0bfded22f9ed26a6256574"
+      },
+      "scopedCreatureBrowser": {
+        "checksPassed": 8,
+        "reportSha256": "49b9f5ba5934305bd04b84d0f46177d5cc72196fb636be2f10ab1e2f25b09917",
+        "declaredInitialSaveFixtures": true,
+        "nativeRooms": [
+          "R24",
+          "R12",
+          "R26",
+          "R45"
+        ],
+        "expectedImageFault": {
+          "status": 503,
+          "asset": "facehugger-rest",
+          "count": 1
+        },
+        "unexpectedPageErrors": [],
+        "unexpectedResourceErrors": [],
+        "driverSha256": "87d688c6576fcc999670153e4b5332866563fd2c67624aab5c27e2607b8afcba"
+      },
+      "fullCampaignClaimed": false,
+      "postSideGuardModuleSuite": {
+        "passed": 1273,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "d9a08d3569cb160446a89518a142b9cd2d8d0a5f36d52556cc5614f1c045b46b",
+        "scope": "Current source after fly right-side guard; canonical host voice/text update not synchronized yet."
+      }
+    },
+    "voiceSyncFinal_20261210": {
+      "date": "2026-12-10",
+      "state": "CURRENT_SCOPED_PASS_FULL_SHARED_GATES_PENDING",
+      "canonicalVoiceCopies": [
+        {
+          "host": "src/dlc-voice-v188.js",
+          "earth": "modules/alien-earth/v12/src/dlc-voice-v188.js",
+          "bytes": 13116,
+          "sha256": "7aec2ce52c20b3ff54915e4d9706d9eba7c3f0517c1c2ac5ad7a39852419c76a",
+          "builtCopyEqual": true
+        },
+        {
+          "host": "src/dlc-voice-texts-v188.js",
+          "earth": "modules/alien-earth/v12/src/dlc-voice-texts-v188.js",
+          "bytes": 24852,
+          "sha256": "d1f8e3a13bc047f6562e61eff73d262ac0b447cad85f5eb5c7cb284745771675",
+          "builtCopyEqual": true
+        }
+      ],
+      "earthTextDictionaryChanged": false,
+      "rootSharedSourceOnlyPatchApplied": true,
+      "build": {
+        "files": 65,
+        "modules": 25,
+        "images": 38,
+        "portableBytes": 80448183,
+        "portableSha256": "2f2e815e01dba2c52542df8fba5415ddc1ad1ede535b146b95ba40b29c708b29"
+      },
+      "moduleSuite": {
+        "command": "node --test modules/alien-earth/v12/tests/*.test.mjs",
+        "passed": 1273,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "1acddc9cf4f020ae2e7746fd86b8f0547f5af59e6e34060516e591ea4b9a86e4"
+      },
+      "closedGraphSelection": {
+        "passed": 5,
+        "failed": 1,
+        "logSha256": "43687f6fb0c046b46428c47bbb9767a02cb5fb6bda1b2137f98e00f7920b2e21",
+        "failure": "Public derivative test reached the shared AVP reviewed source-manifest gate, whose live manifest was changing before global freeze (1926e804... versus f0e9001f...). No Earth guard weakened; full integration replay is deferred until root freezes shared receipts.",
+        "passingScopes": [
+          "closed Earth admission including extra-file/source report rejection",
+          "real development route",
+          "archive inventory",
+          "deterministic complete portable graph",
+          "linked-output builder rejection"
+        ]
+      },
+      "voiceCopyNegativeGuards": {
+        "passed": 2,
+        "reportSha256": "d3f8c63b8774fae33329586aa0e5b430b0981b0d5f5266959c0934e1f564b71a",
+        "declaration": "Two isolated temporary filesystem fixtures copy both canonical and local voice files. Each local copy is altered by one byte in turn; production earthModuleGraphV12 must reject before any build write. The real checkout stays untouched."
+      },
+      "httpBrowser": {
+        "ok": true,
+        "checksPassed": 11,
+        "reportSha256": "5edbdae94727355db6292fa729222b88b0d27e7acff4746777413759d62db9b8",
+        "unexpectedPageErrors": [],
+        "unexpectedResourceErrors": [],
+        "hostRoundtripsClaimed": false
+      },
+      "scopedBrowser": {
+        "ok": true,
+        "checksPassed": 8,
+        "driverSha256": "edce7904d6f40672bae9dd33068d9996fe346f9468b7a40d9642ee32b9a4e7f9",
+        "reportSha256": "0038d845f9b59fb0fd082f9dd3b7b23a5880518f50ea8cc35bcb0b7ccc9e9e04",
+        "fixtureDeclaration": "Four independent initial saved-state fixtures: R24/EN-24 recovery facing right, R12/EN-12 right-facing cooldown (native 1.1 seconds), R26/EN-26 closed patrol, R45/EN-45 windup. Only earlier chapter goals are complete for access. Player starts 280 world units left of the existing creature at its existing depth, collision checked; timer/target/mode are declared prepared initial conditions, not a played campaign. All later simulation uses actual UI and keyboard. Opposite facehugger/fly views and complete animations remain unprovided.",
+        "unexpectedPageErrors": [],
+        "unexpectedResourceErrors": [],
+        "expectedImageFault": {
+          "status": 503,
+          "asset": "facehugger-rest",
+          "count": 1
+        },
+        "checks": [
+          {
+            "name": "facehugger-rest uses its existing native encounter; keyboard, pause and save/reload preserved",
+            "ok": true
+          },
+          {
+            "name": "fly-hover uses its existing native encounter; keyboard, pause and save/reload preserved",
+            "ok": true
+          },
+          {
+            "name": "orchid-closed uses its existing native encounter; keyboard, pause and save/reload preserved",
+            "ok": true
+          },
+          {
+            "name": "orchid-open uses its existing native encounter; keyboard, pause and save/reload preserved",
+            "ok": true
+          },
+          {
+            "name": "all four originals decode; transparent corners verified by real Canvas on light and dark previews",
+            "ok": true
+          },
+          {
+            "name": "declared HTTP 503 rejected by loader; native room remains playable and PNG hook returns false",
+            "ok": true
+          },
+          {
+            "name": "exact portable HTML runs via HTTP with fr voice/credit, keyboard and four embedded creature images",
+            "ok": true,
+            "decoded": [
+              {
+                "id": "facehugger-rest",
+                "width": 1983,
+                "height": 793
+              },
+              {
+                "id": "fly-hover",
+                "width": 1774,
+                "height": 887
+              },
+              {
+                "id": "orchid-closed",
+                "width": 1024,
+                "height": 1536
+              },
+              {
+                "id": "orchid-open",
+                "width": 1024,
+                "height": 1536
+              }
+            ],
+            "requests": [
+              "http://127.0.0.1:41689/portable.html?qa=1"
+            ]
+          },
+          {
+            "name": "exact portable HTML runs via HTTP with en voice/credit, keyboard and four embedded creature images",
+            "ok": true,
+            "decoded": [
+              {
+                "id": "facehugger-rest",
+                "width": 1983,
+                "height": 793
+              },
+              {
+                "id": "fly-hover",
+                "width": 1774,
+                "height": 887
+              },
+              {
+                "id": "orchid-closed",
+                "width": 1024,
+                "height": 1536
+              },
+              {
+                "id": "orchid-open",
+                "width": 1024,
+                "height": 1536
+              }
+            ],
+            "requests": [
+              "http://127.0.0.1:41689/portable.html?qa=1"
+            ]
+          }
+        ],
+        "portableFileProtocolClaimed": false,
+        "portableHttpFrenchEnglish": true
+      },
+      "earlierScopedFixtureFailureRetained": {
+        "checksPassed": 1,
+        "reportSha256": "f910d6259b37179def2de1035b37353fbfb9de2a976ed01ab44fe4b036b6853d",
+        "reason": "The initial R12 patrol fixture turned left on the first native update. Its new right-only PNG correctly remained unrequested. Positive fixture changed only before navigation to the native right-facing cooldown (1.1 seconds), without any live-world mutation or relaxed selector."
+      },
+      "historicalProofsPreserved": "Earlier portable bytes/hashes, browser reports and the file:// administrator block remain unchanged in the earlier fields. This additive record identifies the synchronized voice and final right-side scope.",
+      "screenExact": false,
+      "fullSharedIntegration": "Pending root global freeze and replay; no overall success claimed."
     }
   },
   "history": [
@@ -2744,7 +3243,7 @@
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "PASS7:16 scoped source-route checks passed,7 captures, desktop1440 and mobile390. One declared initial C06/R21 profile imported using native UI; real keyboard movement/E/dialogue choice/export/reload/Continue, catalogue separation and HTTP503 fallback. No global build, host roundtrip, complete campaign or portable file closure.",
+  "finalBrowserValidationScope": "Latest synchronized canonical voice and final right-side guards:11 HTTP DLC checks and8 scoped creature/portable HTTP checks pass. No host-roundtrip or file:// certification; final shared gate replay remains pending.",
   "runtimeUnchangedSinceValidatedCommit": false,
-  "continuationBaseCommit": "ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6"
+  "continuationBaseCommit": "982c2ded572e8d64decf3190c9b6442ec5317fb1"
 }

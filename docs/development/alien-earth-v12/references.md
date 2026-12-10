@@ -110,3 +110,19 @@ Le plan ne documente que le haut de tenue assis. Pose debout et bas de tenue son
 La photographie Patrick Brown/FX de l’épisode 4 publiée dans [l’entretien de Suttirat Anne Larlarb pour The Credits](https://www.motionpictures.org/2025/09/costume-designer-suttirat-anne-larlarb-on-dressing-scorching-corporate-controlled-future-in-alien-earth/) donne un ordre gauche→droite de cinq noms, terminé par Curly. La personne à droite porte tee-shirt marine, ceinture noire et pantalon bleu. Source JPEG téléchargée intacte : SHA-256 `5076354ccd3a872108ce419321773b9e1598c1db0bd82e9c7f4e37778b9bf7da`, 113626 octets. La photographie reste hors dépôt.
 
 Cette tenue d’E04 est adaptée pour l’acteur Curly déjà écrit en R21/C06. Elle ne prouve pas une scène exacte E06. Pose debout, jambes, chaussures et sens opposés restent adaptés ; l’ancien PNG de sauvetage reste distinct. Sullivan reste non attribuée et aucun nouveau PNG n’est inventé pour elle. Le payload original du refus `xenomorph-maginot` n’est pas retrouvé ; aucune fausse répétition identique ni autre requête de remplacement.
+
+
+## PASS8 du 10 décembre — créatures Wētā individuellement attribuées
+
+La [galerie du fabricant Wētā Workshop](https://www.wetaworkshop.com/projects/alien-earth) a été consultée directement. Les photos et concepts sources restent hors du dépôt. Chaque image de référence possède une empreinte distincte dans le manifeste.
+
+| Original | Référence primaire consultée | SHA-256 de la référence | Limite |
+| --- | --- | --- | --- |
+| Facehugger au repos | [Prop photographié en atelier, `_40I1085_040723`](https://www.wetaworkshop.com/web/image/132631-d1daaa38/_40I1085_040723.jpg) | `31eef0d2acd387335e6e2264f763c4173607680b68831efb79f98ecdeab69a19` | Silhouette et matière de prop, pose et échelle de jeu adaptées ; côté opposé non produit. |
+| Mouche adulte | [Deux variantes du concept adulte ; individu de droite seulement](https://www.wetaworkshop.com/web/image/132203-68bf7de5/3%20-%20MR%20O%20FX%20SELECTS_2.jpg) | `6fddb16339112cd4c2fef46e403d6e0067fddbf51946ae34cd2e901857e94bb1` | Variante neutre, pas la variante gonflée de gauche. Le concept `678_MO_FLY_01_A_VF` représente un cocon/organisme partiel et n’est pas attribué comme vue adulte. |
+| Orchidée fermée | [Prop suspendu derrière le verre](https://www.wetaworkshop.com/web/image/132321-f7f6586e/1---MR-O-FX-SELECTS.jpg) | `7f724e29cccbfa94e18612fba0ab3dd447fb5faf0a977cccf38914e53eb20fa3` | Verre et environnement exclus ; suspension de jeu adaptée. |
+| Orchidée ouverte | [Concept tonal `603_MO_Orchid_TonalPass_A_02`](https://www.wetaworkshop.com/web/image/132322-142da116/603_MO_Orchid_TonalPass_A_02_VF%2CWW.jpg) | `df6993852ae56207f15cc60c3eef41c62dce9cc1838643df09dbcda1eb6a8cc7` | Corolle/filaments/leurre documentés par concept, personne exclue ; pas une mesure du modèle final à l’écran. |
+
+Les vues de T. Ocellus libre ont été examinées mais ne remplacent aucun hôte : `eye_caged` représente le mouton, `eye_host` l’humain infecté. Sullivan reste sans attribution primaire individuelle suffisamment démontrée. Une source de production, la transparence réelle et le raccord natif ne valent pas certification de silhouette, métrique ou animation 1:1. Les quatre nouveaux dessins conservent leurs octets bruts, sans miroir ni retouche Python.
+
+Les textes exacts des invocations ImageGen ne sont pas conservés dans le relevé courant. Le journal renseigne cette limite et donne des résumés explicitement distincts de prompts exacts ; aucune reconstitution n’est présentée comme une archive d’appel.

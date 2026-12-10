@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "root": "dlc/sea-of-sorrows-visual",
-  "revision": "0.10.5",
+  "revision": "0.10.6",
   "upstreamRuntime": "dlc/sea-of-sorrows",
   "originalRuntimeTree": "1024a04d3615e135a0a9de7cbff6819e107a2492",
   "files": [
     {
       "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
-      "sizeBytes": 340843,
-      "sha256": "bdb5718911626106cdf99fefe8bdc5c7981d7d55003b2d76103a18f92144cd04",
+      "sizeBytes": 346800,
+      "sha256": "aabcdb99b715b962eac0113d2b337fc0d67a90b1fd707ac00aa2dffef1140b51",
       "public": false
     },
     {
       "path": "dlc/sea-of-sorrows-visual/galerie.html",
       "sizeBytes": 7876,
-      "sha256": "3a4efd13b00b2d05046747913efd7b11859caeb9afe03ab7c88c0bab47406aea",
+      "sha256": "9d5e9dc29d60797015205bed94bc1365da4062cf3a87b52c292c02013167abd9",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/index.html",
       "sizeBytes": 7217,
-      "sha256": "7de409ede92d055593366e906fb8582711ec1989874bd857a4d996d83ee72bf9",
+      "sha256": "b79ac9a740092ca4b10708425dbcd34fba38eb98ead651630e2530a02f6f223a",
       "public": true
     },
     {
@@ -972,6 +972,18 @@
       "public": true
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/medical.png",
+      "sizeBytes": 1894902,
+      "sha256": "98908cd7d2eefeebeb0da15da3509eaf1bfef01d14ac6597c38c02df70c8d0d7",
+      "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/office.png",
+      "sizeBytes": 2046282,
+      "sha256": "ef047bfa85037e24e38f7176fa822aebe03e221a44d1819ec2a0bf12ca1dcd5a",
+      "public": true
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/terrain/sand.png",
       "sizeBytes": 1722927,
       "sha256": "abb35029ec62424e8c9f13b4f2f05ff4e3ade0a3ff15750e2e3168324bedd276",
@@ -1009,8 +1021,8 @@
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
-      "sizeBytes": 62073,
-      "sha256": "0cd5dfb5f5cc36199a21e9c2d44f7491fad99e458d1e75ec26452c2713e76ed8",
+      "sizeBytes": 62832,
+      "sha256": "b70027e30a2915590a9dffce1e1bc6743a2a703a35efc777022ec9c4f3ad02e4",
       "public": true
     },
     {
@@ -1033,8 +1045,8 @@
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
-      "sizeBytes": 47345,
-      "sha256": "935b94faa9c3a3fef7333253e7695425f0251c7c850632addf96f3d0a508c39b",
+      "sizeBytes": 47411,
+      "sha256": "05127cb6a728827432dd3896d4bfc1e301037c83af06706314cb21558ba41736",
       "public": true
     }
   ]

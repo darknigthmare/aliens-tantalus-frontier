@@ -9,8 +9,8 @@
       "width": 1312,
       "height": 1199,
       "generated": true,
-      "status": "candidate",
-      "runtimeIntegrated": false,
+      "status": "source-archive",
+      "runtimeIntegrated": true,
       "exact": false
     },
     {
@@ -64,8 +64,8 @@
       "width": 1312,
       "height": 1199,
       "generated": true,
-      "status": "candidate",
-      "runtimeIntegrated": false,
+      "status": "source-archive",
+      "runtimeIntegrated": true,
       "exact": false
     },
     {
@@ -75,8 +75,8 @@
       "width": 1312,
       "height": 1199,
       "generated": true,
-      "status": "candidate",
-      "runtimeIntegrated": false,
+      "status": "source-archive",
+      "runtimeIntegrated": true,
       "exact": false
     },
     {
@@ -86,8 +86,8 @@
       "width": 887,
       "height": 1774,
       "generated": true,
-      "status": "candidate",
-      "runtimeIntegrated": false,
+      "status": "source-archive",
+      "runtimeIntegrated": true,
       "exact": false
     },
     {
@@ -141,8 +141,8 @@
       "width": 1312,
       "height": 1199,
       "generated": true,
-      "status": "candidate",
-      "runtimeIntegrated": false,
+      "status": "source-archive",
+      "runtimeIntegrated": true,
       "exact": false
     },
     {
@@ -196,8 +196,8 @@
       "width": 1774,
       "height": 887,
       "generated": true,
-      "status": "candidate",
-      "runtimeIntegrated": false,
+      "status": "source-archive",
+      "runtimeIntegrated": true,
       "exact": false
     },
     {
@@ -207,8 +207,8 @@
       "width": 1774,
       "height": 887,
       "generated": true,
-      "status": "candidate",
-      "runtimeIntegrated": false,
+      "status": "source-archive",
+      "runtimeIntegrated": true,
       "exact": false
     },
     {
@@ -218,8 +218,8 @@
       "width": 1877,
       "height": 838,
       "generated": true,
-      "status": "candidate",
-      "runtimeIntegrated": false,
+      "status": "source-archive",
+      "runtimeIntegrated": true,
       "exact": false
     },
     {
@@ -240,8 +240,8 @@
       "width": 1089,
       "height": 1445,
       "generated": true,
-      "status": "candidate",
-      "runtimeIntegrated": false,
+      "status": "source-archive",
+      "runtimeIntegrated": true,
       "exact": false
     }
   ]

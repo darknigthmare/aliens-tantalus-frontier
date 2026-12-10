@@ -3,6 +3,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
+import { compileAvpReferenceIllustrationsV003 } from './public-avp-reference-v003.mjs';
 
 export const AVP_SOURCE = 'scripts/dlc/avp-2004';
 export const AVP_RUNTIME = 'src/dlc/avp-2004/index.html';
@@ -46,6 +47,7 @@ export async function buildAvpHtml(root) {
   assert.equal(spec.modules.length, 30);
   assert.equal(new Set(spec.modules).size, spec.modules.length);
   const rasters = await buildAvpRasters(root);
+  const referenceIllustrations = await compileAvpReferenceIllustrationsV003(root);
   let html = await readFile(join(base, 'template.html'), 'utf8');
   const replaceOne = (marker, replacement) => {
     assert.equal(html.split(marker).length, 2, 'Missing or duplicated AVP source marker: ' + marker);
@@ -59,6 +61,9 @@ export async function buildAvpHtml(root) {
       const marker = '/* AVP_RASTER_PAYLOAD */ {}';
       assert.equal(code.split(marker).length, 2, 'Missing or duplicated PNG payload marker.');
       code = code.replace(marker, () => JSON.stringify(rasters));
+      const referencesMarker = '/* AVP_REFERENCE_PAYLOAD */ {}';
+      assert.equal(code.split(referencesMarker).length, 2, 'Missing or duplicated reference illustration payload marker.');
+      code = code.replace(referencesMarker, () => JSON.stringify(referenceIllustrations));
     }
     assert.doesNotMatch(code, /<\/script/i, 'Unescaped script closing tag in ' + name);
     replaceOne('<!-- AVP_SCRIPT:' + name + ' -->', '<script>' + code + '</script>');

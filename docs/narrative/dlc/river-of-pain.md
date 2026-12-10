@@ -2,6 +2,14 @@
 
 [Retour à l'index des DLC](../DLC_INDEX_20261126.md)
 
+## PASS8 du 10 décembre 2026 — antenne, conduite et câble
+
+Le registre courant contient **104 sprites runtime et huit illustrations de bible**. Trois nouveaux originaux remplacent les corps décoratifs d’antenne, de conduite coudée et de câble : **21 consommateurs décoratifs** dans les données natives. L’unique conduite physique reste intégralement native. Le halo et la couleur de phase de l’antenne sont conservés par le renderer. Le modèle source et les neuf archives historiques sont inchangés.
+
+La [bible structurée courante](../../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json) suit toujours **279 fiches**, dont **171 sans image dédiée** et **170 sans aucune image**. Les trois PNG sont des adaptations de silhouettes Canvas définies par le projet ; aucune certification globale 1:1 n’est ajoutée. Les [prompts et empreintes](../../../dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json) distinguent cette nouvelle preuve de chaque lot antérieur. Les états interactifs, la physique, les entrées, la lumière, la carte et les sauvegardes restent natifs.
+
+La preuve actuelle passe **39/39 tests Node et 390/390 contrôles Chromium**, avec 104 PNG décodés et 47 captures. Les résultats détaillés sont consignés dans le [suivi visuel courant](../../../dlc/fleuve-de-la-douleur/visual-v1/README.md). Les départs de salles importés pour observer les corps sont déclarés ; ils ne constituent pas une traversée complète de la colonie. Les sujets encore absents ou seulement partiels demeurent ouverts dans la bible.
+
 ## Périmètre et version
 
 **Source examinée : 0.9.0-candidate.1 + packs visuels.** Module autonome récupéré ; raccord et 42 sprites fusionnés dans main selon snapshot, 28 props sur branche distincte.

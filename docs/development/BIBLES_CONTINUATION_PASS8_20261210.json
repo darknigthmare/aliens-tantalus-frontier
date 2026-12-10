@@ -1,0 +1,867 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "repository": "darknigthmare/aliens-tantalus-frontier",
+  "baseCommit": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+  "branch": "codex/bibles-continuation-20261210",
+  "priorPr": 89,
+  "priorPrStatus": "merged",
+  "pullRequest": null,
+  "status": "SOURCE_FROZEN_VALIDATION_PENDING",
+  "approved1to1": 0,
+  "scope": "Eighth parallel continuation across all bible families; exact visual fidelity is reviewed separately and is not certified.",
+  "newOriginalPngCount": 24,
+  "baselinePngCopiesCount": 9,
+  "sourceOnlyQaPngCount": 18,
+  "productionPixelsEditedAfterGeneration": false,
+  "pngAudit": {
+    "counts": {
+      "newPngs": 51,
+      "production-original": 24,
+      "baseline-Isolation-copy": 9,
+      "source-only-capture": 18,
+      "productionOriginalsWithExactGeneratedRawSha256": 24,
+      "baselineCopiesByteIdentical": 9,
+      "baselinePngs": 3759,
+      "historicalPngsByteIdentical": 3759,
+      "historicalPngsModified": 0,
+      "historicalPngsDeleted": 0,
+      "historicalBytesRead": 4845533721
+    },
+    "receipt": "/workspace/work/pass8-costumes/NEW_PNG_AUDIT.json",
+    "epoch": "Final production bytes unchanged after rejected Fiorina corrections; original read-only audit remains applicable.",
+    "receiptSha256": "669174e1509bf1bb0f6f323cccf133291848e1728d78bc65e38846faab750aec"
+  },
+  "newOriginalPngs": [
+    {
+      "path": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-idle.png",
+      "bytes": 1750959,
+      "sha256": "27dcdf8167db97796bc57dd32504f44b921d5dbb44985d479b9c15792052bfed",
+      "gitBlobSha1": "9087dce8ec5238978e57efa1ccbcb4b025bd2109",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-a.png",
+      "bytes": 1926506,
+      "sha256": "b3c8e46662cd0ce92ff18799ffb9be19363c169de0649190749b3bad39e7c049",
+      "gitBlobSha1": "f8dc88deec736da2f4126083e48d1a552f7313f1",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-b.png",
+      "bytes": 1929124,
+      "sha256": "ee1b81542ad23631884b6860df2ed9ab73f2c1bb7d9a01beb91dc4ce4fa038e5",
+      "gitBlobSha1": "92d514682f00e636ddb23c8e414d91f3fada2614",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-a.png",
+      "bytes": 1946668,
+      "sha256": "f3cafc7a9ae494b8fe1fcd6110e8ba442b1dea1ac8cd1f94b14c044738d392e6",
+      "gitBlobSha1": "f256d2363fe43df65526ff85be97155b0ce8c505",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-b.png",
+      "bytes": 1923557,
+      "sha256": "2aa86d12e648d658831887ab38ebc9ea533931aff5e35c51c43aeddaa0e272b1",
+      "gitBlobSha1": "73804623b6e06176c0faa9ac1484424d1496fad8",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v187/lancer-production-sculpt/legs.png",
+      "bytes": 1294599,
+      "sha256": "57f8f7be9d5d8e0f50b26ecd7f0efdb490684ced9ade6ad7f5ca1847eb75c3b8",
+      "gitBlobSha1": "99122c796ab5635e8f9ac8f2320b60188fad5cf3",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v187/lancer-production-sculpt/upper.png",
+      "bytes": 1847023,
+      "sha256": "dc0eef6993ae78fde40851cfa61caa515eac19f131a66cc61aed2cb019c32775",
+      "gitBlobSha1": "67cc208f51b1e20de0bbfb202539898df9829a49",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "assets/openai/sprites/player/costume-parts-v187/walter-board-upper/upper.png",
+      "bytes": 1349198,
+      "sha256": "480b8b4facf48b20a07e38c3c6bc727cbd8cb29ae596fcf10c569ddcec919aaf",
+      "gitBlobSha1": "4185d8f65d0db1b0b2ff311e3f36c13c2d0013c0",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "assets/story/bioforge-v193/bishop9-bust.png",
+      "bytes": 2072597,
+      "sha256": "0f0b04a035f9f06018af35caab54a719c5b7c1a92c7ad1752f680ddf900bd41a",
+      "gitBlobSha1": "3d844331611e0832b210e5bf9da67c47c0a5610a",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "assets/story/bioforge-v193/inez-harlow-bust.png",
+      "bytes": 1761355,
+      "sha256": "73403cc4779205b44ac0a4b3867d8affc7be01fde83a4eaffe392c32164fd464",
+      "gitBlobSha1": "1125869749d9209663d5b52fe0f6c8e147864d88",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "assets/story/hive-world-pass8/ganglion-intact.png",
+      "bytes": 454531,
+      "sha256": "816f00651909915f3e3b90a50b4d68370cd4b9b022eea5a03bce60fb17cd9032",
+      "gitBlobSha1": "d695caf5043a56365e8b30461cc466955b089896",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "dlc/alien-blackout/art-pass8/screenwide.png",
+      "bytes": 1322988,
+      "sha256": "c211d51179eb82baca37ce95989a0d4ec5147206c5340e92fc148f3d7842e6c3",
+      "gitBlobSha1": "91721649e675ec95bff26d9d8959ac752afcb943",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+      "bytes": 905326,
+      "sha256": "6466dcabd2a4e91070ebf4a93636af1b098c6612917f59c7aec7b9d9648c2746",
+      "gitBlobSha1": "fc3c1d67f3576b8a6d26e1b8f854455cd88393a5",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "dlc/alien-hors-des-ombres/art-pass8/bed.png",
+      "bytes": 303176,
+      "sha256": "678e64637853419faeb2fabf75adfd0120473850cb64b38e3d3061b888e492a7",
+      "gitBlobSha1": "6887f54423d10e29bb15651b768d46222eba185a",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "dlc/alien-hors-des-ombres/art-pass8/locker.png",
+      "bytes": 598347,
+      "sha256": "a6124367ee657085ed8cf98c41057ecfe0e2c8e7a3bd75f8dfdc5c03654683f7",
+      "gitBlobSha1": "aad3fe125c9e187799f4d23701c6a6c43bc24381",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-antenna.png",
+      "bytes": 155900,
+      "sha256": "63245cdefff66cbbca57a5987cda13a7069786d121d06fea80a6a177daa826f9",
+      "gitBlobSha1": "24926076ee63fb81d814c6922d2324ae7f1229a4",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-cable.png",
+      "bytes": 276564,
+      "sha256": "87169b09168e6f5211de984dbae9a401d3655e461225cb9f127cbd20c097e4a9",
+      "gitBlobSha1": "c8384a73b730a1663f634ab8eee9467c8d6859bb",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-pipe.png",
+      "bytes": 301379,
+      "sha256": "d38ee6b1839121c423a9db07bc5443c91e6d34852daa0f1483c619d74c432dec",
+      "gitBlobSha1": "e5d6354b89cff2d1edc85707b38c5167f1a5a1cb",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/medical.png",
+      "bytes": 1894902,
+      "sha256": "98908cd7d2eefeebeb0da15da3509eaf1bfef01d14ac6597c38c02df70c8d0d7",
+      "gitBlobSha1": "84ff1d209e847dc1f51b4f464305532f7a566fa6",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/office.png",
+      "bytes": 2046282,
+      "sha256": "ef047bfa85037e24e38f7176fa822aebe03e221a44d1819ec2a0bf12ca1dcd5a",
+      "gitBlobSha1": "56b688982ca492c5c018d93f679442ddf71d6b96",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/facehugger-rest.png",
+      "bytes": 1258018,
+      "sha256": "a30c7ecd5fb6e24a86f884d0dd4d59a86f40428d54842febc4ec7492f2682779",
+      "gitBlobSha1": "668c3f13524061c34984071f0086ecdf37f5f083",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/fly-hover.png",
+      "bytes": 1599735,
+      "sha256": "38acf32a831c11f3d2f64a825cf4b5fa28aa19ef1cde8c2d7f4a0b4f57150903",
+      "gitBlobSha1": "95642e1babb9596b3c1cf58288ce38f8dcab9b79",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-closed.png",
+      "bytes": 1713865,
+      "sha256": "38cf2105e5827c117f8745974d7f4c519d7a358ae6905331357901e31e52637a",
+      "gitBlobSha1": "b1fddcde5f37f48e52c9d9146930eee031312587",
+      "rawGeneratedBytesEqual": true
+    },
+    {
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-open.png",
+      "bytes": 2516748,
+      "sha256": "0b6d3643e9756e339f896ebffbb773c024858c7c95e2a0bccafd056ec4d7fe9c",
+      "gitBlobSha1": "ca92c12d36cdb0dfb6e7e172797deb7f610c3209",
+      "rawGeneratedBytesEqual": true
+    }
+  ],
+  "familiesAudited": 18,
+  "transversalDomainsAudited": 5,
+  "familyCountsAreNotSummedWithTransversalDomains": true,
+  "domainReceipts": [
+    "docs/development/COSTUMES_V187.json",
+    "docs/development/FIORINA_SPRITES_V118.json",
+    "docs/development/BIOFORGE_PORTRAITS_PASS8_20261210.json",
+    "docs/development/HIVE_WORLD_GANGLION_PASS8_20261210.json",
+    "docs/development/alien-earth-v12/PASS8_20261210.json",
+    "docs/covenant/CONTINUATION_PASS8_20261210.json",
+    "docs/development/alien-isolation-fidelity/pass8-production-20261210.json",
+    "docs/development/ALIEN_BLACKOUT_ART_PASS8_20261210.json",
+    "docs/development/aliens-1986-raster-v131/manifest.json",
+    "docs/narrative/dlc/avp-2004-reference-v003/README.md",
+    "docs/development/HORS_DES_OMBRES_ART_PASS8_20261210.json",
+    "docs/mer-des-chagrins-20261126/GENERATION_0_10_6.json",
+    "docs/development/XENO_TRIALS_ARMORSUIT_V250_PASS8_20261210.json"
+  ],
+  "remaining": {
+    "costumes": "31 references / 27 complete / 26 modular; six new parts do not add a complete costume. Walter lower outfit and Lancer final color unknown.",
+    "Fiorina": "Two-pose walk/run loops. Decorative patterns on scalp/skin and some fabrics remain a known open fidelity defect. Ten corrective outputs rejected,0 replacements. Actor details are not certified1:1.",
+    "Fleuve": "279 subjects;171 without dedicated illustration and170 without any, units kept distinct.",
+    "Mer": "239 entries /576 work items;540 open,28 partial,8 historically resolved;0 newly fully resolved.",
+    "Trials": "Current authority V250.8181 main slots and1155 complementary slots remain open; these are not PNG file counts.",
+    "otherFamilies": "Nostromo, Resurrection, Romulus, Requiem, Colonial Marines, Prometheus, Projet Lazare,40th anniversary audited and remain open."
+  },
+  "refusals": {
+    "DanielsWorkRun": "One phase refused by image service. Seven concurrent outputs remain outside production. No cycle credit or alternate retry.",
+    "Arsenal195": "Previously blocked; no alternate retry.",
+    "Lope": "Previously blocked; no alternate retry."
+  },
+  "limitations": [
+    "Four exact Earth prompts were lost; raw files, hashes, references and prompt summaries preserved. Summaries are not represented as exact prompts.",
+    "Chromium file:// Earth portable blocked before JavaScript by ERR_BLOCKED_BY_ADMINISTRATOR. HTTP portable QA is a separate successful scope.",
+    "Bioforge uses prepared native UI fixtures; GANGLION uses native engine fixture with pause/camera framing. Neither proves a complete campaign journey.",
+    "Trials proof uses local exhibition with second operator inactive, not competitive combat."
+  ],
+  "sourceGel": true,
+  "productCommit": null,
+  "validations": {
+    "sourceDomains": "See exact per-domain receipts; no aggregate invented.",
+    "check": "NOT_RUN_FINAL",
+    "build": "NOT_RUN_FINAL",
+    "checkBuilt": "NOT_RUN_FINAL",
+    "nodeGlobal": "NOT_RUN",
+    "browserBuild": "NOT_RUN"
+  },
+  "historicalCi": {
+    "pass7": "Remote CI belongs to checkout29e202a5b17bfac8cb356d8f6b727400ea5af2cb; not transferred.",
+    "main982": "704 files /11668 tests /11667 pass /0 fail /1 skip; native failures remain separate.",
+    "auditReceipt": "/workspace/work/pass8-validation/remote-ci-audit.json"
+  },
+  "finalCi": {
+    "status": "NOT_RUN",
+    "head": null
+  },
+  "preview": {
+    "published": false,
+    "opened": false
+  },
+  "merged": false,
+  "baselinePngCopies": [
+    {
+      "path": "dlc/alien-isolation/fidelity/assets/amanda-portrait.png",
+      "bytes": 1623556,
+      "sha256": "aa4323c5ec65fc16d074cedbbee00d9e7a06c51c920d6d3cd0596c1e8329a30e",
+      "gitBlobSha1": "77ff3163831930abf908f6bcd7b93dcbf70c3344",
+      "category": "baseline-Isolation-copy",
+      "generatedRawMatches": [],
+      "baselineSameBlobPaths": [
+        "docs/development/alien-isolation-fidelity/candidates/amanda-portrait.png"
+      ],
+      "snapshotMayChange": false,
+      "baselineBlobSha256": "aa4323c5ec65fc16d074cedbbee00d9e7a06c51c920d6d3cd0596c1e8329a30e",
+      "byteIdenticalToBaselineBlob": true
+    },
+    {
+      "path": "dlc/alien-isolation/fidelity/assets/foster-portrait.png",
+      "bytes": 1932717,
+      "sha256": "0f4608f73dd36d8e3246048771cbea50de41b8457443c369658cab3be35f64ac",
+      "gitBlobSha1": "8b2b28414779121f49aba7aba203958bcae9a823",
+      "category": "baseline-Isolation-copy",
+      "generatedRawMatches": [],
+      "baselineSameBlobPaths": [
+        "docs/development/alien-isolation-fidelity/candidates/foster-portrait.png"
+      ],
+      "snapshotMayChange": false,
+      "baselineBlobSha256": "0f4608f73dd36d8e3246048771cbea50de41b8457443c369658cab3be35f64ac",
+      "byteIdenticalToBaselineBlob": true
+    },
+    {
+      "path": "dlc/alien-isolation/fidelity/assets/kuhlman-portrait.png",
+      "bytes": 1579718,
+      "sha256": "b2d805eeeda049186e00603609347e2b5f8e43dfbda39a960838de1bd94ef2b6",
+      "gitBlobSha1": "43599b45e15ce67801960efe257977c4f0519994",
+      "category": "baseline-Isolation-copy",
+      "generatedRawMatches": [],
+      "baselineSameBlobPaths": [
+        "docs/development/alien-isolation-fidelity/candidates/kuhlman-portrait.png"
+      ],
+      "snapshotMayChange": false,
+      "baselineBlobSha256": "b2d805eeeda049186e00603609347e2b5f8e43dfbda39a960838de1bd94ef2b6",
+      "byteIdenticalToBaselineBlob": true
+    },
+    {
+      "path": "dlc/alien-isolation/fidelity/assets/locker-closed.png",
+      "bytes": 1301081,
+      "sha256": "ff42d805f0a56bc2af6b392e7fa0398cf48b3831ce53ed6ee828ca3c7320c8f7",
+      "gitBlobSha1": "3a353dc0b5b300934f97a90d067ea61a5d98ae92",
+      "category": "baseline-Isolation-copy",
+      "generatedRawMatches": [],
+      "baselineSameBlobPaths": [
+        "docs/development/alien-isolation-fidelity/candidates/locker-closed.png"
+      ],
+      "snapshotMayChange": false,
+      "baselineBlobSha256": "ff42d805f0a56bc2af6b392e7fa0398cf48b3831ce53ed6ee828ca3c7320c8f7",
+      "byteIdenticalToBaselineBlob": true
+    },
+    {
+      "path": "dlc/alien-isolation/fidelity/assets/ricardo-portrait.png",
+      "bytes": 1601114,
+      "sha256": "eafbe19c2efbc8205a327228f1d906e30390fc55786bae6602cc68afa9b89362",
+      "gitBlobSha1": "b86ada7b07d4aba3b86c9b366c4706fc25599e26",
+      "category": "baseline-Isolation-copy",
+      "generatedRawMatches": [],
+      "baselineSameBlobPaths": [
+        "docs/development/alien-isolation-fidelity/candidates/ricardo-portrait.png"
+      ],
+      "snapshotMayChange": false,
+      "baselineBlobSha256": "eafbe19c2efbc8205a327228f1d906e30390fc55786bae6602cc68afa9b89362",
+      "byteIdenticalToBaselineBlob": true
+    },
+    {
+      "path": "dlc/alien-isolation/fidelity/assets/supply-case-closed.png",
+      "bytes": 1772813,
+      "sha256": "ae20157148f45e60cd61db4f62b15fcfd9f300ba5b766c11f23bd1d500953d99",
+      "gitBlobSha1": "b599c60084edb59fcde196419d0bdc3074b1e268",
+      "category": "baseline-Isolation-copy",
+      "generatedRawMatches": [],
+      "baselineSameBlobPaths": [
+        "docs/development/alien-isolation-fidelity/candidates/supply-case-closed.png"
+      ],
+      "snapshotMayChange": false,
+      "baselineBlobSha256": "ae20157148f45e60cd61db4f62b15fcfd9f300ba5b766c11f23bd1d500953d99",
+      "byteIdenticalToBaselineBlob": true
+    },
+    {
+      "path": "dlc/alien-isolation/fidelity/assets/supply-case-open.png",
+      "bytes": 1706987,
+      "sha256": "4a9cea7f4e393f86e1a6cc5575fa1f7a7e0e8ccfe890adbdde3dace8112fd6cb",
+      "gitBlobSha1": "cb893f4ce87922642d54b4bc22f26b057a11237f",
+      "category": "baseline-Isolation-copy",
+      "generatedRawMatches": [],
+      "baselineSameBlobPaths": [
+        "docs/development/alien-isolation-fidelity/candidates/supply-case-open.png"
+      ],
+      "snapshotMayChange": false,
+      "baselineBlobSha256": "4a9cea7f4e393f86e1a6cc5575fa1f7a7e0e8ccfe890adbdde3dace8112fd6cb",
+      "byteIdenticalToBaselineBlob": true
+    },
+    {
+      "path": "dlc/alien-isolation/fidelity/assets/torrens-cryopod.png",
+      "bytes": 1652309,
+      "sha256": "f9d5b0eec802a938fc2eec931e795784ddc518765a8be76613af3b3d76cd3ac0",
+      "gitBlobSha1": "3666723985f88b583a52ee3ea70130f73ff3f3a9",
+      "category": "baseline-Isolation-copy",
+      "generatedRawMatches": [],
+      "baselineSameBlobPaths": [
+        "docs/development/alien-isolation-fidelity/candidates/torrens-cryopod.png"
+      ],
+      "snapshotMayChange": false,
+      "baselineBlobSha256": "f9d5b0eec802a938fc2eec931e795784ddc518765a8be76613af3b3d76cd3ac0",
+      "byteIdenticalToBaselineBlob": true
+    },
+    {
+      "path": "dlc/alien-isolation/fidelity/assets/vending-hot-food.png",
+      "bytes": 2586015,
+      "sha256": "5b3e487e6390ca6de38bf1753318555bbf7100ea9a271fa41b5637cb282d5091",
+      "gitBlobSha1": "f4d691f7707bff4256d92b396a0d381e96ef1db2",
+      "category": "baseline-Isolation-copy",
+      "generatedRawMatches": [],
+      "baselineSameBlobPaths": [
+        "docs/development/alien-isolation-fidelity/candidates/vending-hot-food.png"
+      ],
+      "snapshotMayChange": false,
+      "baselineBlobSha256": "5b3e487e6390ca6de38bf1753318555bbf7100ea9a271fa41b5637cb282d5091",
+      "byteIdenticalToBaselineBlob": true
+    }
+  ],
+  "coverageAtBaseline": [
+    {
+      "id": "40th-anniversary",
+      "authority": {
+        "path": "docs/narrative/dlc/40th-anniversary.md",
+        "sha256": "3d68de661b32f3d19a467bea65890f71d8e418edf9c98974ed6be860e19ef1ea"
+      },
+      "owner": {
+        "group": "G5",
+        "scope": "Isolation / campagne ; audit Blackout / Nostromo / Romulus /40th"
+      },
+      "definedOpenWorkAtBaseline": [
+        "**40TH-ANNIVERSARY-01** — Inventaire plan par plan des six courts non établi.",
+        "**40TH-ANNIVERSARY-02** — Graphismes vectoriels provisoires, fragments écrits et épilogues textuels.",
+        "**40TH-ANNIVERSARY-03** — Raccord natif non attesté par le README source ; intégration hôte distincte."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "Documentary audit only; no production addition in this pass.",
+      "closed": false
+    },
+    {
+      "id": "alien-1979-nostromo",
+      "authority": {
+        "path": "docs/narrative/dlc/alien-1979-nostromo.md",
+        "sha256": "dda64d18f3b4b35e94c3c14968c5339960164cdbc87cd1f854caf0ad65278151"
+      },
+      "owner": {
+        "group": "G5",
+        "scope": "Isolation / campagne ; audit Blackout / Nostromo / Romulus /40th"
+      },
+      "definedOpenWorkAtBaseline": [
+        "**ALIEN-1979-NOSTROMO-01** — Relevé métrique complet des ponts et du Narcissus.",
+        "**ALIEN-1979-NOSTROMO-02** — Visages, proportions, textures et chorégraphies à qualifier.",
+        "**ALIEN-1979-NOSTROMO-03** — Raccord de lancement/retour/sauvegarde à établir depuis les sources réelles."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "Documentary audit only; no production addition in this pass.",
+      "closed": false
+    },
+    {
+      "id": "alien-blackout",
+      "authority": {
+        "path": "docs/narrative/dlc/alien-blackout.md",
+        "sha256": "6c2a0b7977b63734ecc4132044683a0fce1507671ba1a04a309b0d973b24a4b5"
+      },
+      "owner": {
+        "group": "G5",
+        "scope": "Isolation / campagne ; audit Blackout / Nostromo / Romulus /40th"
+      },
+      "definedOpenWorkAtBaseline": [
+        "**ALIEN-BLACKOUT-01** — Feuille officielle de personnages non récupérée, silhouettes interprétées.",
+        "**ALIEN-BLACKOUT-02** — Haldin intérieur/vol, refuge multiaccès et déroulé des objectifs incomplets.",
+        "**ALIEN-BLACKOUT-03** — Plans métriques, correspondance caméras/pièces et timings non établis."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "1 original screen, FR/EN derivative consumers; native SVG fallback retained.",
+      "closed": false
+    },
+    {
+      "id": "alien-covenant",
+      "authority": {
+        "path": "docs/covenant/BIBLE_COVENANT_V025.json",
+        "sha256": "0b435340283dd990de6034609b7a425f22985aaf904cec3e38397304ebd5ecee"
+      },
+      "owner": {
+        "group": "G2",
+        "scope": "Covenant / Earth"
+      },
+      "definedOpenWorkAtBaseline": [
+        "Sept profils mobiles sans marche intégrée ; quatre profils joueurs sans course PNG ;56 PNG catalogue seulement ;154 travaux de monde ne sont pas un compte de PNG manquants."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "0 production originals; one Daniels phase refused and seven incomplete-cycle candidates excluded.",
+      "closed": false
+    },
+    {
+      "id": "alien-earth",
+      "authority": {
+        "path": "docs/development/alien-earth-v12/inventory.json",
+        "sha256": "687639c6e5da57b73ece128cbe9d3b20fe3af2be49819fd89b249649911e3881"
+      },
+      "owner": {
+        "group": "G2",
+        "scope": "Covenant / Earth"
+      },
+      "definedOpenWorkAtBaseline": [
+        "Sullivan sans PNG individuellement attribué ; sept profils de créatures sans nouveau PNG ; cycles complets, variantes de costumes, décors complets et plans métriques restent ouverts."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "4 originals;15 native encounters; local byte-exact voice closure.",
+      "closed": false
+    },
+    {
+      "id": "alien-isolation",
+      "authority": {
+        "path": "docs/development/alien-isolation-fidelity/README.md",
+        "sha256": "bad26cc6e68b0c72c8bd48deda81b4f8b18ab95e6a46a1574abc8a9fb01e1aa2"
+      },
+      "owner": {
+        "group": "G5",
+        "scope": "Isolation / campagne"
+      },
+      "definedOpenWorkAtBaseline": [
+        "51 PNG conservés :29 utilisés et22 candidats sources ;30 relais autres que les23 rewires restent en SVG ; plans métriques, visages/animations et appareils à qualifier."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "9 old candidates admitted;161 placements and4 portraits,0 new originals.",
+      "closed": false
+    },
+    {
+      "id": "alien-resurrection",
+      "authority": {
+        "path": "docs/narrative/dlc/alien-resurrection.md",
+        "sha256": "01e845de4b7b35afd7de11035f082bb3dcdc9031a8f64cc584f49ed73991ccdf"
+      },
+      "owner": {
+        "group": "G3",
+        "scope": "Aliens1986 / AVP / Fiorina ; audit Résurrection / Requiem / Colonial Marines / Xeno Trials"
+      },
+      "definedOpenWorkAtBaseline": [
+        "**ALIEN-RESURRECTION-01** — Quartiers Perez absents comme lieu visitable distinct.",
+        "**ALIEN-RESURRECTION-02** — Confrontation Purvis/Wren à déplacer réellement dans le Betty.",
+        "**ALIEN-RESURRECTION-03** — Portage Christie/Vriess manquant ; fauteuil autonome non équivalent.",
+        "**ALIEN-RESURRECTION-04** — Réservoirs/extérieurs/épilogue condensés ; visages illustrés non 1:1."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "Documentary audit only; no production addition in this pass.",
+      "closed": false
+    },
+    {
+      "id": "alien-romulus",
+      "authority": {
+        "path": "docs/narrative/dlc/alien-romulus.md",
+        "sha256": "40ec93245c24e28f11f8e30b904ac0ef589579c77d8940c143f64e3d34038b23"
+      },
+      "owner": {
+        "group": "G5",
+        "scope": "Isolation / campagne ; audit Blackout / Nostromo / Romulus /40th"
+      },
+      "definedOpenWorkAtBaseline": [
+        "**ALIEN-ROMULUS-01** — Prologue exploratoire, foule complète et extensions Jackson's Star incomplets.",
+        "**ALIEN-ROMULUS-02** — Trajet intégral capsules/Corbelan et course inter-ponts du monte-charge.",
+        "**ALIEN-ROMULUS-03** — Lieu exact de l'injection Kay non certifié ; plans Renaissance/Corbelan non métriques.",
+        "**ALIEN-ROMULUS-04** — Second F44 Tyler partiellement simulé ; vêtements/dommages/visages stylisés.",
+        "**ALIEN-ROMULUS-05** — Couloir de sécurité coupé volontairement exclu, à ne pas inventer dans le montage cinéma."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "Documentary audit only; no production addition in this pass.",
+      "closed": false
+    },
+    {
+      "id": "alien3-fiorina",
+      "authority": {
+        "path": "docs/narrative/dlc/alien3-fiorina.md",
+        "sha256": "6bc741d3d0fab2c69b874349e64460e0f676ba9d167f12c2f8f49420e9819f29"
+      },
+      "owner": {
+        "group": "G3",
+        "scope": "Aliens1986 / AVP / Fiorina"
+      },
+      "definedOpenWorkAtBaseline": [
+        "**ALIEN3-FIORINA-01** — Runner recover et M41A noir autonome non produits, service image ayant refusé les tentatives de V117.",
+        "**ALIEN3-FIORINA-02** — Enregistreur de vol et kit médical complet sans géométrie de référence suffisante ; seringue/flacon séparés ne ferment pas le kit.",
+        "**ALIEN3-FIORINA-03** — EEV et autres props demandent un raccord natif identifié et une image admissible ; pas de substitution globale inventée.",
+        "**ALIEN3-FIORINA-04** — Toutes les nouvelles entrées gardent exact:false ; les écarts de dôme, marquages et parties cachées restent déclarés."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "5 original coat poses and native coast/infirmary context. Ten corrective outputs rejected; material fidelity defect remains open.",
+      "closed": false
+    },
+    {
+      "id": "alien5-projet-lazare",
+      "authority": {
+        "path": "docs/narrative/dlc/alien5-projet-lazare.md",
+        "sha256": "9b9595dbee3909d53dede68809d9e71d693d607c17508e62d9ede0e8319cbfda"
+      },
+      "owner": {
+        "group": "G2",
+        "scope": "Covenant / Earth ; audit Prometheus / Lazare"
+      },
+      "definedOpenWorkAtBaseline": [
+        "**ALIEN5-PROJET-LAZARE-01** — Authentification partielle des concepts et correspondances ; pas reconstitution de film 1:1 possible sur ces seules sources.",
+        "**ALIEN5-PROJET-LAZARE-02** — Rendu vectoriel, métrique et équilibres humains non qualifiés.",
+        "**ALIEN5-PROJET-LAZARE-03** — Le codex cumulatif conserve des comptes historiques V10 (60 lieux/83 liens) ; utiliser README/audit V11 pour 68/95."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "Documentary audit only; no production addition in this pass.",
+      "closed": false
+    },
+    {
+      "id": "aliens-1986",
+      "authority": {
+        "path": "docs/development/aliens-1986-door-states-v130/bible.json",
+        "sha256": "72f8075a459647e35cd416badedbf1b3e064bd5caea178000aa97e4f2cd68842"
+      },
+      "owner": {
+        "group": "G3",
+        "scope": "Aliens1986 / AVP / Fiorina"
+      },
+      "definedOpenWorkAtBaseline": [
+        "174 PNG au catalogue ; variantes Bishop endommagé/Gorman blessé/Ripley ruche/loader encore non sélectionnées ; Reine, duelP5000, continuité et transports restent des manques gameplay distincts."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "4 render compositions fixed using2 existing PNG;0 new originals.",
+      "closed": false
+    },
+    {
+      "id": "avp-2004",
+      "authority": {
+        "path": "docs/narrative/dlc/avp-2004.md",
+        "sha256": "c5bad0ad27a9b9f5525303aa914739e63e9af1297472db54b46d54834771b74a"
+      },
+      "owner": {
+        "group": "G3",
+        "scope": "Aliens1986 / AVP / Fiorina"
+      },
+      "definedOpenWorkAtBaseline": [
+        "**AVP-2004-01** — 1904, flashback ancien, hors recrutement, secondaires et variantes incomplets.",
+        "**AVP-2004-02** — Camouflage/visions Yautja/bodycam/rations seulement documentés.",
+        "**AVP-2004-03** — Kit médical Yautja, masque Elder et certains engins à vérifier.",
+        "**AVP-2004-04** — Art vectoriel et métrique non certifiés."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "3 existing studies consumed by reference cards;0 new originals.",
+      "closed": false
+    },
+    {
+      "id": "avp-requiem",
+      "authority": {
+        "path": "docs/narrative/dlc/avp-requiem.md",
+        "sha256": "c08190206579c62c55b11c48fc3acd29e58c1047a82d1da976e48d31886de991"
+      },
+      "owner": {
+        "group": "G3",
+        "scope": "Aliens1986 / AVP / Fiorina ; audit Résurrection / Requiem / Colonial Marines / Xeno Trials"
+      },
+      "definedOpenWorkAtBaseline": [
+        "**AVP-REQUIEM-01** — Préparation Wolf/homeworld, intérieur/prologue du vaisseau éclaireur et détachement orbital non reconstitués.",
+        "**AVP-REQUIEM-02** — Commandement Stevens/remise Yutani consultatifs ; morgue/intérieurs secondaires incomplets.",
+        "**AVP-REQUIEM-03** — Cimetière variante sans scène Karl ; pizzeria intérieur inventé ; maternité/nurserie sans toutes actions du film.",
+        "**AVP-REQUIEM-04** — Stryker immobile ; Colt Python/MP5SD3/K3/CM203 et variantes sans gameplay complet.",
+        "**AVP-REQUIEM-05** — Montage exact, apparences, dimensions et manipulations restent partiels."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "Documentary audit only; no production addition in this pass.",
+      "closed": false
+    },
+    {
+      "id": "colonial-marines",
+      "authority": {
+        "path": "docs/narrative/dlc/colonial-marines.md",
+        "sha256": "6b55e3927aeb10b437b45849e76728c4da88322d7c76844351a70b2645bd43bb"
+      },
+      "owner": {
+        "group": "G3",
+        "scope": "Aliens1986 / AVP / Fiorina ; audit Résurrection / Requiem / Colonial Marines / Xeno Trials"
+      },
+      "definedOpenWorkAtBaseline": [
+        "**COLONIAL-MARINES-01** — G2 électrochoc, tourelle WY téléopérée, GAU-113/B, modifications/progression absents ou incomplets.",
+        "**COLONIAL-MARINES-02** — Mine non équivalente à une Claymore directionnelle ; économie/XP adaptées.",
+        "**COLONIAL-MARINES-03** — Sous-secteurs, verticalité, cinématiques/animations/dialogues non reconstitués intégralement.",
+        "**COLONIAL-MARINES-04** — Pas coop réseau/Versus ; Bug Hunt original, pas Broadside/Mercenary/Tribute ; Reconnaissance/Movie/Academy non reproduits."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "Documentary audit only; no production addition in this pass.",
+      "closed": false
+    },
+    {
+      "id": "out-of-the-shadows",
+      "authority": {
+        "path": "docs/narrative/dlc/out-of-the-shadows.md",
+        "sha256": "c364935fa68bc807e3db89343f3f197d445c4ca523ec0f7b77ea9f13ca171a18"
+      },
+      "owner": {
+        "group": "G4",
+        "scope": "Fleuve / Hors des ombres / Mer"
+      },
+      "definedOpenWorkAtBaseline": [
+        "**OUT-OF-THE-SHADOWS-01** — Quatre adultes au vestibule, vitres rompues et décompression partiels.",
+        "**OUT-OF-THE-SHADOWS-02** — Carte minière/quartiers/systèmes épave incomplets.",
+        "**OUT-OF-THE-SHADOWS-03** — Xénobiologie épave non authentifiée ; ne pas identifier automatiquement les vestiges aux Ingénieurs."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "3 original props,25 native placements.",
+      "closed": false
+    },
+    {
+      "id": "prometheus",
+      "authority": {
+        "path": "docs/narrative/dlc/prometheus.md",
+        "sha256": "fc8fa8df8a7cd7b592347cb23175897676e1ef807826cc21b1356c0853f65ab2"
+      },
+      "owner": {
+        "group": "G2",
+        "scope": "Covenant / Earth ; audit Prometheus / Lazare"
+      },
+      "definedOpenWorkAtBaseline": [
+        "**PROMETHEUS-01** — Sacrifice de l'Ingénieur, découverte archéologique terrestre et rêve de Shaw absents comme lieux jouables.",
+        "**PROMETHEUS-02** — Quartiers Weyland et tunnels du complexe partiels ; embarquement/extérieur du second vaisseau condensés.",
+        "**PROMETHEUS-03** — RT01 sans cabine détaillée, quad de décor, équipe secondaire incomplète."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "Documentary audit only; no production addition in this pass.",
+      "closed": false
+    },
+    {
+      "id": "river-of-pain",
+      "authority": {
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json",
+        "sha256": "ec2b748cdbf13e3fbee8538c181bdb414ab13ce208158fba946c99f7b324ff14"
+      },
+      "owner": {
+        "group": "G4",
+        "scope": "Fleuve / Hors des ombres / Mer"
+      },
+      "definedOpenWorkAtBaseline": [
+        "279 sujets ;174 sans image dédiée/173 sans aucune image ;101 PNG runtime et8 illustrations ; cycles, architecture et scènes manquantes ne se ferment pas par de nouveaux props."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "3 original props,21 new decor consumers.",
+      "closed": false
+    },
+    {
+      "id": "sea-of-sorrows",
+      "authority": {
+        "path": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json",
+        "sha256": "1ea152aea602e73a0bd32375075dd4c62a304545cdd6bb6c4d847e7cd86922c1"
+      },
+      "owner": {
+        "group": "G4",
+        "scope": "Fleuve / Hors des ombres / Mer"
+      },
+      "definedOpenWorkAtBaseline": [
+        "239 fiches/576 descriptions de travaux :542 ouverts,26 partiels,8 résolutions historiques conservées ; transitions/cycles et références canoniques restent ouverts."
+      ],
+      "notFreshRuntimeAbsenceProof": true,
+      "pass8Delta": "2 original floors,8 rooms;0 new fully resolved bible work item.",
+      "closed": false
+    }
+  ],
+  "sharedDomains": [
+    {
+      "id": "tantalus-campaign",
+      "baselineAuthority": {
+        "path": "docs/narrative/CAMPAGNE_PRINCIPALE.md",
+        "sha256": "ae6397559f5d4d9514911266c6a24099a6d2568a426a4e7150a541a3956ae237"
+      },
+      "closed": false
+    },
+    {
+      "id": "player-costumes",
+      "baselineAuthority": {
+        "path": "docs/development/COSTUMES_V186.json",
+        "sha256": "b374f41bd4c216c17d71299f06dfcd6145d96a01842a9d321d26287b24ae1d55"
+      },
+      "closed": false
+    },
+    {
+      "id": "arsenal",
+      "baselineAuthority": {
+        "path": "docs/development/ARSENAL_COMPLETION_V188.md",
+        "sha256": "b101ac8b07a6447eab1d4949047a9cd44ed87dd383d6f46af01e1f22f624eee5"
+      },
+      "closed": false
+    },
+    {
+      "id": "main-enemies-and-bosses",
+      "baselineAuthority": {
+        "path": "docs/narrative/CAMPAGNE_PRINCIPALE.md",
+        "sha256": "ae6397559f5d4d9514911266c6a24099a6d2568a426a4e7150a541a3956ae237"
+      },
+      "closed": false
+    },
+    {
+      "id": "xeno-trials",
+      "baselineAuthority": {
+        "path": "docs/forge/xeno-trials/backlog-v250.json",
+        "sha256": "913c858e02d71df4feddebb0c4b4d8ef45c904bcae95b4c3cfa11fbd4bad4f2c"
+      },
+      "closed": false
+    }
+  ],
+  "offlineMediaPolicy": "Two Bioforge portraits and GANGLION join the bounded media cache on first visit through three exact paths. Native fallback remains before load or when neither network nor cached image is available. Modules are precached.",
+  "sharedReview": {
+    "openFindings": 0,
+    "newPrivatePathsRejectedInBuilt": 72,
+    "neighborPathsRejected": 24,
+    "requestResponseChecks": 22,
+    "receipt": "/workspace/work/pass8-shared-review.json",
+    "limitations": "Read-only source/VM scope; not build, global or browser validation."
+  },
+  "preflightChecks": [
+    {
+      "scope": "Dirty source integration; not a frozen build",
+      "log": "/workspace/work/pass8-check-preflight.log",
+      "exitCode": 1,
+      "cause": "Source-only GANGLION receipt contains raw output identifier; exact source provenance pin added."
+    },
+    {
+      "scope": "Dirty source integration; not a frozen build",
+      "log": "/workspace/work/pass8-check-preflight2.log",
+      "exitCode": 1,
+      "cause": "Ignored Python bytecode cache in source; moved outside repository."
+    },
+    {
+      "scope": "Dirty source integration; not a frozen build",
+      "log": "/workspace/work/pass8-check-preflight3.log",
+      "exitCode": 1,
+      "cause": "Aliens historical builder pin before additive PASS8 ancestry is frozen."
+    }
+  ],
+  "sharedTargetedValidation": {
+    "tests": 27,
+    "pass": 27,
+    "fail": 0,
+    "scopes": {
+      "MerRecoveryOracle": 6,
+      "FleuveIntegration": 11,
+      "ReviewD": 10
+    },
+    "state": "NOT_FROZEN",
+    "receipt": "/workspace/work/pass8-validation/shared-oracles/HANDOFF.json",
+    "globalEvidenceTransferred": false
+  },
+  "fiorinaCorrection": {
+    "rounds": 2,
+    "rawCandidates": 10,
+    "visuallyInspected": 10,
+    "admitted": 0,
+    "productionFilesChanged": 0,
+    "reason": "Decorative patterns persist on surfaces that should be plain.",
+    "receipt": "/workspace/work/pass8-retro/coat-correction/FINAL_CORRECTION_RECEIPT.json",
+    "receiptSha256": "b8c6c18e17f97b899a869dc3104a0fd5d5d79c298b94c004deff978c68d3fc6c"
+  },
+  "sourceDocumentationReview": {
+    "unsupported1to1ClaimsFound": 0,
+    "unsupportedHumanApprovalClaimsFound": 0,
+    "globalOrFinalBuildResultsInvented": 0,
+    "receipt": "/workspace/work/pass8-documentation-review.json",
+    "scope": "Read-only documentary review; no runtime validation."
+  },
+  "retroFinal": {
+    "nodeTests": 52,
+    "nodePass": 52,
+    "browserChecks": 8,
+    "browserPass": 8,
+    "state": "Final source domain; not final build",
+    "receipt": "/workspace/work/pass8-retro/HANDOFF_FINAL.json",
+    "receiptSha256": "2c132988c06ac8b8c0fd79470316db43de90d1c661e1e3e7091b082cd7ed6b1e",
+    "fiorinaMetadataSha256": "3de47a875f944b35275302e5409c1c397bcdfa1611ef176df92628f74047e6ad"
+  },
+  "chain8": {
+    "baseline": "982c2ded572e8d64decf3190c9b6442ec5317fb1",
+    "successors": 100,
+    "tableJsonSha256": "98d6ee19a6c6d0e6b7f49a3d6577db26ece1cfb063ae7d1f1d615a4d575748d6",
+    "historicalTablesPreserved": 42,
+    "historicalInverseBlocksPreserved": 19,
+    "targetedAncestry": {
+      "tests": 90,
+      "pass": 90,
+      "fail": 0,
+      "receipt": "/workspace/work/pass8-validation/chain-frozen-r2/targeted-chain-ancestry.json",
+      "logSha256": "319d94c55e000b2220ff930af8d9ece48ed1b0a1c53e8f5bc376ad7d94a2b110"
+    },
+    "initialFailedEpoch": {
+      "tests": 90,
+      "pass": 89,
+      "fail": 1,
+      "cause": "New guard preceded historical guard; insertion moved after historical checks.",
+      "receipt": "/workspace/work/pass8-validation/chain-frozen/targeted-chain-ancestry.json"
+    },
+    "globalEvidenceTransferred": false
+  }
+}
