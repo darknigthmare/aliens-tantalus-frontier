@@ -862,6 +862,24 @@
       "cause": "New guard preceded historical guard; insertion moved after historical checks.",
       "receipt": "/workspace/work/pass8-validation/chain-frozen/targeted-chain-ancestry.json"
     },
-    "globalEvidenceTransferred": false
+    "globalEvidenceTransferred": false,
+    "targetedAncestryR3": {
+      "tests": 91,
+      "pass": 91,
+      "fail": 0,
+      "receipt": "/workspace/work/pass8-validation/chain-frozen-r3-base64/targeted-chain-ancestry.json",
+      "logSha256": "4908428196061770cf58c4eede12e27a940c1151a98a8109dc4ef8c10c450c99",
+      "contract": "True source text scanner accepts all3 proof machinery scripts;100 decoded recipes preserved exactly."
+    }
+  },
+  "finalCheckFailedEpoch": {
+    "productCommit": "c0e52a6b2cfaa5a9e6479ec97874d13e5559d987",
+    "receipt": "/workspace/work/pass8-final-check-c0.json",
+    "receiptSha256": "981d141b4ab1142a2df6c409d2554e7f65cb3f1baae4263d6be06ccc7057b275",
+    "exitCode": 1,
+    "sourceStayedFrozen": true,
+    "cause": "Raw generation identifiers in the new inverse literals were rejected by the source text scanner.",
+    "correction": "Only the new inverse payload is encoded and decoded exactly. Existing guards and42tables/19blocks preserved.",
+    "globalAndBuildOnThisEpoch": "NOT_RUN"
   }
 }
