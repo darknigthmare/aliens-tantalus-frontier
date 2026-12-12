@@ -9,56 +9,64 @@ export const HIVE_WORLD_GANGLION_ART_PASS8 = Object.freeze({
   scale:70.2/544,canonExact:false,animationStatus:'missing',
   fidelity:'original-project-design-not-certified-1:1'
 });
-const pending=new WeakMap(),states=new WeakMap();
-function ownsSource(image) {
-  const source=image?.currentSrc || image?.src,path=HIVE_WORLD_GANGLION_ART_PASS8.path;
-  if(typeof source!=='string' || source.includes('\\')) return false;
-  try {
-    const declared=globalThis.location?.origin;
-    const origin=declared && declared!=='null' ? declared : 'https://hive-world.invalid';
-    const expected=new URL(path,`${origin}/`),url=new URL(source,`${origin}/`);
-    return (source===path || source===expected.href) && ['http:','https:'].includes(url.protocol)
-      && url.origin===expected.origin && url.pathname===path && !url.search && !url.hash
-      && !url.username && !url.password;
-  } catch { return false; }
+// Each source has independent lifetime per engine image map. In particular,
+// one missing state must not suppress all other organs or replay an old load.
+export function createHiveWorldSpriteLoader(art) {
+  const pending = new WeakMap(), rejected = new WeakSet();
+  function sourceReady(image) {
+    if (!image?.complete || rejected.has(image)
+      || image.naturalWidth !== art.width || image.naturalHeight !== art.height) return false;
+    const source = image.currentSrc || image.src;
+    if (source === art.path) return true;
+    const origin = globalThis.location?.origin;
+    return typeof origin === 'string' && /^https?:\/\//.test(origin) && source === origin + art.path;
+  }
+  function ready(images) {
+    return images instanceof Map && sourceReady(images.get(art.imageKey));
+  }
+  function dispose(images) {
+    const record = pending.get(images);
+    if (!record) return;
+    record.cancel();
+    if (images.get(art.imageKey) === record.image) images.delete(art.imageKey);
+  }
+  // Entry/resume only. Loading never pauses or mutates simulation.
+  function preload(images, { ImageCtor = globalThis.Image } = {}) {
+    if (!(images instanceof Map) || typeof ImageCtor !== 'function' || ready(images)) return;
+    if (pending.has(images)) {
+      if (pending.get(images).image === images.get(art.imageKey)) return;
+      dispose(images);
+    }
+    let image;
+    try { image = new ImageCtor(); } catch { return; }
+    images.set(art.imageKey, image);
+    image.decoding = 'async';
+    const finish = valid => {
+      if (pending.get(images)?.image !== image) return;
+      if (!valid) rejected.add(image);
+      pending.delete(images);
+      image.removeEventListener?.('load', loaded);
+      image.removeEventListener?.('error', failed);
+      if (!image.addEventListener) { image.onload = null; image.onerror = null; }
+    };
+    const loaded = () => finish(sourceReady(image));
+    const failed = () => finish(false);
+    pending.set(images, { image, cancel: failed });
+    if (image.addEventListener) {
+      image.addEventListener('load', loaded);
+      image.addEventListener('error', failed);
+    } else { image.onload = loaded; image.onerror = failed; }
+    try { image.src = art.path; } catch { failed(); }
+    if (sourceReady(image)) loaded();
+  }
+  return { sourceReady, ready, dispose, preload };
 }
-export function hiveWorldGanglionSourceReadyPass8(image) {
-  const art=HIVE_WORLD_GANGLION_ART_PASS8;
-  return Boolean(image && !['error','disposed'].includes(states.get(image)) && image.complete
-    && image.naturalWidth===art.width && image.naturalHeight===art.height && ownsSource(image));
-}
-export function hiveWorldGanglionArtReadyPass8(images) {
-  return images instanceof Map && hiveWorldGanglionSourceReadyPass8(images.get(HIVE_WORLD_GANGLION_ART_PASS8.imageKey));
-}
-/** Called on entry/resume only. Loading never pauses or mutates simulation. */
-export function preloadHiveWorldGanglionArtPass8(images,{ImageCtor=globalThis.Image}={}) {
-  if(!(images instanceof Map) || typeof ImageCtor!=='function') return;
-  if(hiveWorldGanglionArtReadyPass8(images) || pending.has(images)) return;
-  const art=HIVE_WORLD_GANGLION_ART_PASS8;
-  let image;try { image=new ImageCtor(); } catch { return; }
-  images.set(art.imageKey,image);states.set(image,'loading');image.decoding='async';
-  const cleanup=()=>{
-    image.removeEventListener?.('load',loaded);image.removeEventListener?.('error',failed);
-    if(!image.addEventListener) { image.onload=null;image.onerror=null; }
-    if(pending.get(images)?.image===image) pending.delete(images);
-  };
-  const finish=status=>{if(states.get(image)!=='loading')return;states.set(image,status);cleanup();};
-  const loaded=()=>finish(hiveWorldGanglionSourceReadyPass8(image)?'ready':'error');
-  const failed=()=>finish('error');
-  pending.set(images,{image,cancel:()=>finish('disposed')});
-  if(image.addEventListener) {image.addEventListener('load',loaded);image.addEventListener('error',failed);}
-  else {image.onload=loaded;image.onerror=failed;}
-  try {image.src=art.path;} catch {failed();}
-  if(hiveWorldGanglionSourceReadyPass8(image)) loaded();
-}
-/** Remove our pending callbacks on stop/re-entry; late events have no owner. */
-export function disposeHiveWorldGanglionArtPass8(images) {
-  if(!(images instanceof Map)) return;
-  const record=pending.get(images);if(!record)return;
-  record.cancel();
-  if(images.get(HIVE_WORLD_GANGLION_ART_PASS8.imageKey)===record.image)
-    images.delete(HIVE_WORLD_GANGLION_ART_PASS8.imageKey);
-}
+export const {
+  sourceReady: hiveWorldGanglionSourceReadyPass8,
+  ready: hiveWorldGanglionArtReadyPass8,
+  preload: preloadHiveWorldGanglionArtPass8,
+  dispose: disposeHiveWorldGanglionArtPass8
+} = createHiveWorldSpriteLoader(HIVE_WORLD_GANGLION_ART_PASS8);
 export function isHiveWorldGanglionArtOwnerPass8(engine,actor) {
   const state=engine?.ecosystemV131,d=actor?.ecosystemActorV131,id='eco131-target-2';
   if(engine?.running!==true || !engine.ecosystemActiveV131 || engine.campaign?.id!=='special-hive-world-v131'

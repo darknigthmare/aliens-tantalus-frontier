@@ -90,7 +90,7 @@ test('campaign, operation, phase, descriptor, recorded index and current-object 
 });
 test('every unsupported injury/action/death/status/motion uses native body and keeps health bar',async()=>{
  const {engine}=await fixture('hive-world'),actor=target(engine);
- const cases={health:109,maxHealth:111,alive:false,hurtClock:.1,deathClock:.1,stunClock:.1,staggerClock:.1,windup:.1,actionPhase:1,attackWindupClock:.1,attackAnimationClock:.1,attacking:true,pendingMelee:true,supportStunV72:.1,jammedClock:.1,restrainedClock:.1,supportSlowClockV72:.1,vx:1,vy:1,dormant:true,ventTransit:true,x:2461,y:266,w:67,h:91,facing:0};
+ const cases={health:111,maxHealth:111,alive:false,hurtClock:.1,deathClock:.1,stunClock:.1,staggerClock:.1,windup:.1,actionPhase:1,attackWindupClock:.1,attackAnimationClock:.1,attacking:true,pendingMelee:true,supportStunV72:.1,jammedClock:.1,restrainedClock:.1,supportSlowClockV72:.1,vx:1,vy:1,dormant:true,ventTransit:true,x:2461,y:266,w:67,h:91,facing:0};
  for(const[key,value]of Object.entries(cases)){
   const prior=actor[key];actor[key]=value;const r=recorder();engine.drawEnemy(r.ctx,actor);
   assert.equal(r.calls.some(c=>c[0]==='drawImage'&&c[1]?.src===art.path),false,key);
@@ -156,4 +156,198 @@ test('real engine stop removes its pending source; a late load cannot settle it,
  engine.start(options);const next=engine.images.get(art.imageKey);assert.notEqual(first,next);
  Object.assign(next,{complete:true,naturalWidth:1254,naturalHeight:1254});next.dispatchEvent(new Event('load'));
  assert.equal(ready(engine.images),true);assert.equal(presence(engine,target(engine)),true);engine.stop();
+});
+
+// PASS9 uses the same production fixture, including its real PNG dimensions.
+import {
+  HIVE_WORLD_ORGANS_PASS9 as organs, hiveWorldOrganSpritePass9 as selectOrgan,
+  drawHiveWorldArteriesPass9 as drawArteries, preloadHiveWorldOrgansPass9 as preloadOrgans,
+  disposeHiveWorldOrgansPass9 as disposeOrgans
+} from '../src/hive-world-organs-pass9.js';
+import {
+  publicHiveWorldOrgansPathAdmissionPass9 as admitOrgan,
+  verifyPublicHiveWorldOrgansPass9 as verifyOrgans
+} from './public-hive-world-organs-pass9.mjs';
+
+const names = ['lung', 'stomach', 'ganglion', 'ventricle'];
+const currentTarget = (engine, index) => engine.ecosystemActorV131('eco131-target-' + index);
+function rendered(engine, actor) {
+  const { ctx, calls } = recorder();
+  engine.drawEnemy(ctx, actor);
+  return calls;
+}
+const imagesDrawn = calls => calls.filter(([action]) => action === 'drawImage').map(([, image]) => image.src);
+const damage = (engine, actor, amount) => engine.applyEnemyDamage(actor, amount, { owner: engine.player });
+
+test('TR-0: exact public artwork and code, private evidence, no siblings or URL aliases', async () => {
+  assert.deepEqual(await verifyOrgans(root, { strict: true }),
+    { newOriginalPngs: 8, intactOrgans: 3, depletedOrgans: 4, nucleus: 1, approved1to1: 0 });
+  for (const { path } of Object.values(organs)) {
+    assert.equal(admitOrgan(path.slice(1), { built: true }), true);
+    for (const invalid of [path, path.slice(1).toUpperCase(), path.slice(1) + '?v=1', path.slice(1).replace('/story/', '/story//')])
+      assert.equal(admitOrgan(invalid), false);
+  }
+  assert.equal(admitOrgan('assets/story/hive-world-pass9', { directory: true }), true);
+  assert.equal(admitOrgan('assets/story/hive-world-pass9/other.png'), false);
+  assert.equal(admitOrgan('assets/story/hive-world-pass9/sub', { directory: true }), false);
+  assert.equal(admitOrgan('assets/story/hive-world-pass8/ganglion-intact.png'), null);
+  const proof = 'docs/development/HIVE_WORLD_ORGANS_PASS9_20261212.json';
+  assert.equal(admitOrgan(proof), true);
+  assert.equal(admitOrgan(proof, { built: true }), false);
+});
+
+test('TR-0: four distinct intact organs, four depleted bodies after actual damage, save/resume and fallback', async t => {
+  const { engine } = await fixture('hive-world');
+  t.after(() => engine.stop());
+  const actors = names.map((_, i) => currentTarget(engine, i));
+  assert.equal(engine.campaign.artworkStatus, 'hive-world-local-organs-and-nucleus-illustrated');
+  for (const [index, actor] of actors.entries()) {
+    const id = names[index], before = structuredClone(engine.captureResumeState());
+    const intact = index === 2 ? art : organs[id + '-intact'];
+    const calls = rendered(engine, actor);
+    assert.deepEqual(imagesDrawn(calls), [intact.path]);
+    assert.ok(calls.some(([type, text]) => type === 'fillText' && text === actor.name));
+    assert.deepEqual(calls.find(([type]) => type === 'translate'), ['translate', actor.x + 33, actor.y + 46.8]);
+    assert.deepEqual(engine.captureResumeState(), before);
+    assert.equal(damage(engine, actor, 1 + index), 1 + index);
+    assert.equal(actor.health, 109 - index);
+    const depleted = organs[id + '-depleted'], after = rendered(engine, actor);
+    assert.deepEqual(imagesDrawn(after), [depleted.path]);
+    assert.equal(after.filter(([kind]) => kind === 'fillRect').length, 2);
+    assert.equal(selectOrgan(engine, { ...actor }), null);
+    const image = engine.images.get(depleted.imageKey);
+    for (const source of [depleted.path + '?v=1', 'https://other.invalid' + depleted.path, intact.path]) {
+      image._src = source;
+      const fallback = rendered(engine, actor);
+      assert.deepEqual(imagesDrawn(fallback), []);
+      assert.ok(fallback.some(([kind]) => kind === 'ellipse'));
+    }
+    image._src = depleted.path;
+    assert.deepEqual(imagesDrawn(rendered(engine, actor)), [depleted.path]);
+  }
+  const save = engine.captureResumeState();
+  assert.ok(engine.validateEcosystemResumeV131(save).valid);
+  assert.equal(engine.applyResumeState(save).applied, true);
+  for (const [index, old] of actors.entries()) {
+    assert.equal(selectOrgan(engine, old), null);
+    const actor = currentTarget(engine, index);
+    assert.equal(actor.health, 109 - index);
+    assert.deepEqual(imagesDrawn(rendered(engine, actor)), [organs[names[index] + '-depleted'].path]);
+    damage(engine, actor, 500);
+    assert.equal(actor.alive, false);
+    assert.deepEqual(imagesDrawn(rendered(engine, actor)), []);
+  }
+  assert.equal(engine.ecosystemV131.phase, 'nucleus-1');
+});
+
+test('TR-0: wrong phase, duplicate, stale actor, unsupported motion or altered record never owns a sprite', async t => {
+  const { engine } = await fixture('hive-world');
+  t.after(() => engine.stop());
+  const actor = currentTarget(engine, 0), state = engine.ecosystemV131;
+  assert.equal(selectOrgan(engine, actor), organs['lung-intact']);
+  function reject(object, key, value) {
+    const prior = object[key]; object[key] = value;
+    assert.equal(selectOrgan(engine, actor), null, key);
+    object[key] = prior;
+  }
+  for (const [key, value] of Object.entries({ name: 'CHŒUR 1', health: 0, alive: false, x: 951, y: 266, w: 60,
+    facing: 0, actionPhase: 1, windup: .1, attacking: true, dormant: true, vx: 4, deathClock: .1, jammedClock: .2 }))
+    reject(actor, key, value);
+  reject(state, 'phase', 'nucleus-1'); reject(state.targets, 0, true);
+  reject(state.actors[0], 'label', 'ESTOMAC');
+  reject(actor.ecosystemActorV131, 'targetIndex', '0');
+  reject(engine, 'enemies', [...engine.enemies, { ...actor }]);
+  reject(state, 'actors', [...state.actors, { ...state.actors[0] }]);
+  assert.equal(selectOrgan(engine, actor), organs['lung-intact']);
+  engine.stop();
+  assert.equal(selectOrgan(engine, actor), null);
+});
+
+test('TR-0: only this mission requests the local kit; pending sources cancel without affecting ready siblings', async t => {
+  for (const operation of ['queen-mother-song', 'pangaea-second-extinction']) {
+    const { engine } = await fixture(operation);
+    t.after(() => engine.stop());
+    for (const item of Object.values(organs)) assert.equal(engine.images.has(item.imageKey), false);
+    for (const actor of engine.enemies) assert.equal(selectOrgan(engine, actor), null);
+  }
+  let count = 0;
+  class Deferred extends EventTarget {
+    constructor() { super(); count++; }
+    complete = false;
+    settle(spec) {
+      this.complete = true; this.naturalWidth = spec.width; this.naturalHeight = spec.height;
+      this.dispatchEvent(new Event('load'));
+    }
+  }
+  const images = new Map(), load = () => preloadOrgans(images, { ImageCtor: Deferred });
+  load(); load(); assert.equal(count, 9);
+  const lung = organs['lung-intact'], good = images.get(lung.imageKey);
+  const old = images.get(organs.nucleus.imageKey);
+  good.settle(lung); disposeOrgans(images);
+  assert.equal(images.size, 1); assert.equal(images.get(lung.imageKey), good);
+  old.settle(organs.nucleus);
+  assert.equal(images.has(organs.nucleus.imageKey), false);
+  load(); assert.equal(count, 17);
+  const failed = images.get(organs.nucleus.imageKey);
+  failed.dispatchEvent(new Event('error')); failed.settle(organs.nucleus);
+  load(); assert.equal(count, 18);
+  assert.notEqual(images.get(organs.nucleus.imageKey), failed);
+  disposeOrgans(images);
+});
+
+test('TR-0: grounded nucleus keeps its native warning and three phases, then yields to the escape clock', async t => {
+  const { engine } = await fixture('hive-world');
+  t.after(() => engine.stop());
+  const core = engine.ecosystemActorV131('eco131-boss');
+  assert.equal(damage(engine, core, 500), 0);
+  assert.deepEqual(imagesDrawn(rendered(engine, core)), [organs.nucleus.path]);
+  for (let i = 0; i < 4; i++) damage(engine, currentTarget(engine, i), 500);
+  for (let phase = 1; phase <= 3; phase++) {
+    assert.equal(engine.ecosystemV131.phase, 'nucleus-' + phase);
+    // Presentation fixture only, independent of phase transitions.
+    core.windup = .2;
+    const before = structuredClone(engine.captureResumeState()), calls = rendered(engine, core);
+    assert.deepEqual(imagesDrawn(calls), [organs.nucleus.path]);
+    assert.deepEqual(calls.find(([type]) => type === 'translate'), ['translate', 3865, 570]);
+    assert.equal(calls.filter(([kind]) => kind === 'stroke').length, 8);
+    assert.equal(calls.filter(([kind]) => kind === 'fillRect').length, 2);
+    assert.deepEqual(engine.captureResumeState(), before);
+    core.windup = 0;
+    damage(engine, core, 999);
+  }
+  assert.equal(engine.ecosystemV131.phase, 'collapse');
+  assert.deepEqual(imagesDrawn(rendered(engine, core)), []);
+  assert.equal(engine.ecosystemV131.collapseRemaining, 100);
+});
+
+test('TR-0: pulses and collapse dust are deterministic, respect reduced motion and do not write to the save', async t => {
+  const { engine } = await fixture('hive-world');
+  t.after(() => engine.stop());
+  function frame() {
+    const calls = [];
+    const ctx = new Proxy({}, { get: (_, key) => (...args) => {
+      calls.push([key, ...args]); if (key === 'createRadialGradient') return { addColorStop() {} };
+    } });
+    drawArteries(ctx, engine);
+    return calls;
+  }
+  const before = structuredClone(engine.captureResumeState());
+  const first = frame();
+  assert.equal(first.filter(([k]) => k === 'createRadialGradient').length, 7);
+  assert.deepEqual(frame(), first);
+  assert.deepEqual(engine.captureResumeState(), before);
+  engine.reducedMotion = true;
+  const still = frame(); engine.animationTime += .5;
+  assert.deepEqual(frame(), still);
+  assert.equal(still.some(([k]) => k === 'createRadialGradient'), false);
+  for (let i = 0; i < 4; i++) damage(engine, currentTarget(engine, i), 500);
+  for (let i = 0; i < 3; i++) damage(engine, engine.ecosystemActorV131('eco131-boss'), 999);
+  const dust = frame();
+  assert.equal(dust.filter(([k]) => k === 'fillRect').length, 96);
+  assert.equal(dust.some(([k]) => k === 'createRadialGradient'), false);
+  engine.ecosystemV131.collapseRemaining = 98;
+  assert.deepEqual(frame(), dust);
+  engine.reducedMotion = false;
+  assert.notDeepEqual(frame(), dust);
+  engine.stop(); assert.deepEqual(frame(), []);
 });

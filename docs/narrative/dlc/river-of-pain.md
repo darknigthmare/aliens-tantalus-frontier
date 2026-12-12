@@ -2,6 +2,12 @@
 
 [Retour à l'index des DLC](../DLC_INDEX_20261126.md)
 
+## PASS9 du 12 décembre 2026 — cadrans, tasses, grilles et câbles
+
+Quatre nouveaux sprites remplacent les tracés de **39 éléments du décor**. La colonie compte six cadrans, six tasses, treize grilles d’aération et quatorze chemins de câbles concernés. Leurs proportions, leurs ancrages et leur ordre de dessin restent ceux du jeu. Les surfaces sont des interprétations des dessins Canvas.
+
+La [bible structurée](../../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json) suit **279 fiches**, dont **167 sans image dédiée** et **166 sans aucune image**. Le jeu dispose de 108 sprites. La bible contient également huit illustrations. Les [preuves de production](../../../dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json) consignent les 39 tests de source et 432 contrôles dans Chromium. Les vérifications spécifiques de placement couvrent les quatre objets sur ordinateur et mobile. Le parcours complet et la comparaison canonique 1:1 restent ouverts.
+
 ## PASS8 du 10 décembre 2026 — antenne, conduite et câble
 
 Le registre courant contient **104 sprites runtime et huit illustrations de bible**. Trois nouveaux originaux remplacent les corps décoratifs d’antenne, de conduite coudée et de câble : **21 consommateurs décoratifs** dans les données natives. L’unique conduite physique reste intégralement native. Le halo et la couleur de phase de l’antenne sont conservés par le renderer. Le modèle source et les neuf archives historiques sont inchangés.

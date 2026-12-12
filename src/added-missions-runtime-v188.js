@@ -7,7 +7,8 @@
 // Mission-specific mechanics: variable gravity by landing (`story-moyeu`, scoped to that mission:
 // longer, slower jumps and slower walking, floating debris), unseen observation with sentry cones and
 // a detection meter (`story-recuperation`), drainage ditch or noisy fence (`story-route-depot`),
-// escort, defence of stalls, nest clearing. Every scenery element is a named Canvas primitive.
+// escort, defence of stalls, nest clearing. The road retains a Canvas fallback for each painted slot.
+import { loadDepotArtPass9 } from './route-depot-art-pass9.js';
 import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
@@ -73,11 +74,17 @@ export function withAddedMissionsV188(Base) {
   return class AddedMissionsV188 extends Base {
     static addedMissionsV188 = true;
 
+    stop(...args) {
+      this.routeDepotImagesPass9 = null;
+      return super.stop(...args);
+    }
+
     start(options = {}) {
       this.addedMissionV188 = null;
       const spec = !options.editorProject ? addedMissionSpecV188(options.campaign) : null;
       this.addedDepotExitV188 = null; this.addedDepotArrivalV188 = null; this.depotExhibitsV188 = null;
       this.routeDepotRoadV188 = null;
+      this.routeDepotImagesPass9 = null;
       const road = Boolean(spec && isRouteDepotExteriorV188(spec.id));
       const result = super.start(spec ? { ...options, hordeDirectorV132: false, ...(road ? { destructibleSceneryV130: false } : {}) } : options);
       if (!spec && !options.editorProject) this.applyAddedDepotExitV188(options);
@@ -312,6 +319,7 @@ export function withAddedMissionsV188(Base) {
       const x0 = deck.length ? Math.min(...deck.map(entry => entry.x)) : 55, x1 = deck.length ? Math.max(...deck.map(entry => entry.x + entry.w)) : 5045;
       const layout = routeDepotRoadLayoutV188({ floorY, x0, x1 });
       this.routeDepotRoadV188 = layout;
+      this.routeDepotImagesPass9 = loadDepotArtPass9();
       this.platforms = [{ ...layout.road }];
       this.ladders = []; this.lifts = []; this.doors = []; this.vents = []; this.hazards = []; this.rearEntrancesV130 = [];
       this.walls = [{ ...layout.gate }];
@@ -653,6 +661,15 @@ export function withAddedMissionsV188(Base) {
           if (!['inspect', 'hold', 'observe', 'choice', 'clear'].includes(item.kind)) continue;
           const x = p.at(item.at), doneStep = pr.done.includes(item.key) || pr.values[item.key];
           ctx.globalAlpha = phaseIndex === m.phase ? 1 : .45;
+          // Keep the inspection point at its original x even where the clue sits
+          // off to one side. A small illuminated tab leaves the actual prop visible.
+          if (this.routeDepotRoadV188 && this.routeDepotImagesPass9?.get('verge')?.naturalWidth) {
+            ctx.fillStyle = '#060b0d'; ctx.fillRect(x - 11, y - 53, 22, 14);
+            ctx.strokeStyle = doneStep ? '#68e2a5' : '#f6d982'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(x - 6, y - 48); ctx.lineTo(x - (doneStep ? 2 : 0), y - 43);
+            ctx.lineTo(x + 6, y - (doneStep ? 50 : 48)); ctx.stroke();
+            continue;
+          }
           ctx.fillStyle = doneStep ? '#3e4a40' : item.kind === 'choice' ? '#3a2f22' : '#55605a'; ctx.fillRect(x - 24, y - 54, 48, 54);
           ctx.fillStyle = doneStep ? '#5fd18b' : '#d8c27a'; ctx.fillRect(x - 6, y - 48, 12, 6);
         }
@@ -675,7 +692,7 @@ export function withAddedMissionsV188(Base) {
     // —— Q-IF-4 (2026-12-05): « La route du dépôt » drawn outdoors in the rain (route-depot-exterior-v188.js) ——
     routeDepotExteriorV188() { return Boolean(this.addedMissionV188 && isRouteDepotExteriorV188(this.addedMissionV188.id)); }
     routeDepotDrawOptionsV188() {
-      return { cameraX: this.camera?.x || 0, cameraY: this.camera?.y || 0, time: this.animationTime || this.mission?.elapsed || 0,
+      return { images: this.routeDepotImagesPass9, cameraX: this.camera?.x || 0, cameraY: this.camera?.y || 0, time: this.animationTime || this.mission?.elapsed || 0,
         reducedMotion: Boolean(this.accessibilityRuntime?.reducedMotion || this.reducedMotion) };
     }
     drawBackdrop(ctx) {
@@ -743,11 +760,11 @@ export function withAddedMissionsV188(Base) {
     }
     // Q-IF-4-b: wrecks and the depot gate are drawn from their colliders (route-depot-wreck-*, route-depot-gate).
     drawWorldProp(ctx, key, x, baseline, maxHeight, fallbackWidth) {
-      if (this.routeDepotRoadV188 && String(key || '').startsWith('route-depot-')) return drawRouteDepotPropV188(ctx, key, x, baseline, maxHeight, fallbackWidth, { english: lang() === 'en' });
+      if (this.routeDepotRoadV188 && String(key || '').startsWith('route-depot-')) return drawRouteDepotPropV188(ctx, key, x, baseline, maxHeight, fallbackWidth, { english: lang() === 'en', images: this.routeDepotImagesPass9 });
       return super.drawWorldProp(ctx, key, x, baseline, maxHeight, fallbackWidth);
     }
     drawWall(ctx, wall) {
-      if (this.routeDepotRoadV188 && wall?.routeDepotV188) return drawRouteDepotPropV188(ctx, wall.art, wall.x, wall.y + wall.h, wall.h, wall.w, { english: lang() === 'en' });
+      if (this.routeDepotRoadV188 && wall?.routeDepotV188) return drawRouteDepotPropV188(ctx, wall.art, wall.x, wall.y + wall.h, wall.h, wall.w, { english: lang() === 'en', images: this.routeDepotImagesPass9 });
       return super.drawWall(ctx, wall);
     }
     // The colony's interior dressing (pipe shafts, ceiling cables, foreground pipes) has no place on the road.

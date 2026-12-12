@@ -224,7 +224,8 @@
     "qa:aliens1986:furniture:v131": "node scripts/qa-aliens1986-furniture-v131.mjs",
     "qa:avp:reference:v003": "node scripts/qa-avp-reference-v003.mjs",
     "qa:hive-world:ganglion:pass8": "python3 -B scripts/qa-hive-world-ganglion-art-pass8.py",
-    "qa:trials:armorsuit:v250": "node scripts/qa-xeno-trials-armorsuit-v250.mjs"
+    "qa:trials:armorsuit:v250": "node scripts/qa-xeno-trials-armorsuit-v250.mjs",
+    "test:bibles:continuation:20261212:pass9": "node --test scripts/verify-bibles-continuation-pass9-20261212.mjs scripts/verify-route-depot-art-pass9.mjs"
   },
   "engines": {
     "node": ">=22"

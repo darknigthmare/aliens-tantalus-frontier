@@ -331,13 +331,13 @@ test('Q-IF-4-b: both approaches, the arrival beyond the ditch, the grille and re
 });
 
 // ---------------------------------------------------------------- 7. CIN-A-1
-test('CIN-A-1: Grue speaks in cin-a-anneau with her drawn placeholder portrait', () => {
+test('CIN-A-1: Grue speaks in cin-a-anneau with her radio portrait and retains her drawn fallback', () => {
   const lines = (CINEMATICS_V188['cin-a-anneau']?.shots || []).map(shot => shot.line).filter(Boolean);
   assert.ok(ADDED_CINEMATICS_V188['cin-a-anneau'], 'cin-a-anneau is an added cinematic');
   const grue = lines.filter(line => /^GRUE/.test(line.speaker || ''));
   assert.ok(grue.length >= 1, 'Grue has a line in cin-a-anneau');
   for (const line of grue) {
     assert.equal(getPlaceholderPortraitV188(line.speaker)?.id, 'placeholder-grue', line.speaker);
-    assert.equal(cinematicSpeakerPortraitKindV188(line), 'placeholder-portrait');
+    assert.equal(cinematicSpeakerPortraitKindV188(line), 'grue-radio-portrait');
   }
 });

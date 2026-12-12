@@ -68,6 +68,10 @@ def main():
                 "dlc/alien-hors-des-ombres/art-pass8/bed.png",
                 "dlc/alien-hors-des-ombres/art-pass8/locker.png",
                 "dlc/alien-hors-des-ombres/art-pass8/barrel.png",
+                "dlc/alien-hors-des-ombres/art-pass9/rack.png",
+                "dlc/alien-hors-des-ombres/art-pass9/crate.png",
+                "dlc/alien-hors-des-ombres/art-pass9/cabinet.png",
+                "dlc/alien-hors-des-ombres/art-pass9/chair.png",
                 "dlc/alien-hors-des-ombres/index.html",
                 "scripts/qa-hors-des-ombres-integration.py"]:
         path = ROOT / rel

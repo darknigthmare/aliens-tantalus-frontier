@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 154,
+  "spriteCount": 158,
   "assets": {
     "characters": {
       "adams": {
@@ -3299,6 +3299,86 @@ root.SoSArtPack = {
         "facing": "none",
         "terrainScope": [
           "office"
+        ]
+      },
+      "decon": {
+        "src": "sprites/terrain/decon.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          101,
+          103,
+          1055,
+          1050
+        ],
+        "pivot": [
+          628.5,
+          628.0
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "terrainScope": [
+          "decon"
+        ]
+      },
+      "power": {
+        "src": "sprites/terrain/power.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          96,
+          97,
+          1062,
+          1060
+        ],
+        "pivot": [
+          627.0,
+          627.0
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "terrainScope": [
+          "power"
+        ]
+      },
+      "relay": {
+        "src": "sprites/terrain/relay.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          86,
+          93,
+          1085,
+          1065
+        ],
+        "pivot": [
+          628.5,
+          625.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "terrainScope": [
+          "relay"
+        ]
+      },
+      "workshop": {
+        "src": "sprites/terrain/workshop.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          38,
+          40,
+          1180,
+          1185
+        ],
+        "pivot": [
+          628.0,
+          632.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "terrainScope": [
+          "workshop"
         ]
       }
     }

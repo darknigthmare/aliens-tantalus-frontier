@@ -1,3 +1,13 @@
+# La Mer des Chagrins — édition visuelle 0.10.7 du 12 décembre 2026
+
+Le jeu utilise toujours la simulation 0.10.0. Les **158 PNG** occupent 302 509 027 octets. La galerie expose les 158 images, dont 154 ont un usage dans le monde et quatre servent uniquement à l’interface. Le lot ajoute les sols de décontamination, d’alimentation électrique, des relais et des ateliers dans douze salles.
+
+Le rendu vérifie le type de salle et limite la texture à la bande du sol. Le dessin d’origine reste disponible pendant le chargement et en cas d’image invalide. Les 154 images de la 0.10.6 et leurs lignes complètes de métadonnées sont conservées.
+
+Les [preuves de cette édition](VALIDATION_0_10_7.json) couvrent 135 tests de présentation, six contrôles de conservation, 350 cas Canvas et neuf contrôles Chromium. Les [instructions de génération](GENERATION_0_10_7.json) et la [bible](BIBLE_COMPLETION_20261126.md) détaillent l’origine et les limites des nouveaux sols. Le script Canvas enregistre par défaut ses captures dans un dossier temporaire pour préserver celles des éditions précédentes.
+
+Les sections suivantes conservent les résultats de leur édition historique.
+
 # La Mer des Chagrins — édition visuelle 0.10.6, PASS8 du 10 décembre 2026
 
 **154 PNG, dont deux nouveaux sols, pour 294 041 261 octets.** La simulation reste en 0.10.0. Les deux matériaux se limitent au clip natif des huit salles médicales ou de bureaux ; ils ne complètent ni leurs parois ni leur architecture. Les 152 images et lignes complètes de métadonnées précédentes sont préservées.

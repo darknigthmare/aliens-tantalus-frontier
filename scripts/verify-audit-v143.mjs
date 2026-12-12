@@ -11,6 +11,8 @@ import { APP_RELEASE_V143 } from '../src/release-info-v143.js';
 import { collectReleaseTestsV143 } from './test-release-v143.mjs';
 import { resolveSourceCommitV143, stampReleaseHtmlV143 } from './build-release-v143.mjs';
 import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
+import { createBuildAssetFilter } from './build-asset-filter.mjs';
+import { fileURLToPath } from 'node:url';
 import { COLONY_CREW_SLOTS_V188, COLONY_CREW_FILES_PRESENT_V188 } from '../src/colony-crew-slots-v188.js';
 import { buildCampaignsWithSpecialOperationsV67 } from '../src/special-operations-v67.js';
 import { BLACK_COCOON_CAMPAIGN_V121 } from '../src/black-cocoon-state-v121.js';
@@ -53,7 +55,12 @@ const BROODSTORM_QUEEN_RUNTIME_ART_V188 = ['idle', 'chase', 'death'].map(clip =>
 const QUEEN_MOTHER_RUNTIME_ART_V188 = ['rest-anticipation', 'action-death', 'arms'].map(part => `/assets/queen-mother/v188/adult-${part}.png`);
 const QUEEN_MOTHER_GUARD_RUNTIME_ART_V188 = ['/assets/openai/sprites/normalized/enemies/xenomorph-praetorian-action-sheet.png'];
 const QUEEN_MOTHER_CHOIR_RUNTIME_ART_V188 = ['/assets/queen-mother/v188/choirs-original.png'];
-const REVIEWED_RUNTIME_ART_V188 = [...ASPHODELE_RUNTIME_ART_V188, ...ACT5_RUNTIME_ART_V188, ...BIOLOGICAL_RUNTIME_ART_V188, ...PROLOGUE_RUNTIME_ART_V188, ...CARGO_ABYSS_RUNTIME_ART_V188, ...HADAL_RUNTIME_ART_V188, ...BROODSTORM_QUEEN_RUNTIME_ART_V188, ...QUEEN_MOTHER_RUNTIME_ART_V188, ...QUEEN_MOTHER_GUARD_RUNTIME_ART_V188, ...QUEEN_MOTHER_CHOIR_RUNTIME_ART_V188];
+const REVIEWED_STORY_ART_PASS9 = [
+  ...['grue', 'classroom', 'cisterns', 'harbour-office', 'greenhouses', 'echo8-hold', 'sealed-office', 'ring-market', 'airlock-7', 'save-terminal'].map(id => `/assets/story/annex-pass9/${id}.png`),
+  ...['lung-intact', 'stomach-intact', 'ventricle-intact', 'nucleus', 'lung-depleted', 'stomach-depleted', 'ganglion-depleted', 'ventricle-depleted'].map(id => `/assets/story/hive-world-pass9/${id}.png`),
+  ...['cart', 'truck', 'crawler', 'pipe', 'gate', 'culvert', 'ladder', 'pylon', 'horizon', 'verge', 'road', 'drain'].map(id => `/assets/story/route-depot-pass9/${id}.png`),
+];
+const REVIEWED_RUNTIME_ART_V188 = [...ASPHODELE_RUNTIME_ART_V188, ...ACT5_RUNTIME_ART_V188, ...BIOLOGICAL_RUNTIME_ART_V188, ...PROLOGUE_RUNTIME_ART_V188, ...CARGO_ABYSS_RUNTIME_ART_V188, ...HADAL_RUNTIME_ART_V188, ...BROODSTORM_QUEEN_RUNTIME_ART_V188, ...QUEEN_MOTHER_RUNTIME_ART_V188, ...QUEEN_MOTHER_GUARD_RUNTIME_ART_V188, ...QUEEN_MOTHER_CHOIR_RUNTIME_ART_V188, ...REVIEWED_STORY_ART_PASS9];
 const ORIGIN = 'https://tantalus.test';
 const req = (path, options) => new Request(new URL(path, ORIGIN), options);
 function response(path, { private: secret = false, status = 200, mime, vary } = {}) {
@@ -271,9 +278,27 @@ test('colony cards: invalid and newly private responses cannot leave a usable ca
     assert.equal((await h.dispatch('fetch', { request })).value.type, 'error');
   }
 });
+test('PASS9 story art: build filter and source admission agree on exact files and reject adjacent candidates', () => {
+  const root = new URL('../', import.meta.url);
+  const filter = createBuildAssetFilter(fileURLToPath(root));
+  for (const media of REVIEWED_STORY_ART_PASS9) {
+    const path = media.slice(1), folder = path.slice(0, path.lastIndexOf('/'));
+    assert.equal(isPublicDistributionPathV86(folder, { directory: true, built: true }), true, folder);
+    assert.equal(isPublicDistributionPathV86(folder), false, folder);
+    assert.equal(isPublicDistributionPathV86(path), true, path);
+    assert.equal(isPublicDistributionPathV86(path, { directory: true }), false, path);
+    for (const accepted of [folder, path]) assert.equal(filter(fileURLToPath(new URL(accepted, root))), true, accepted);
+    for (const rejected of [path.replace(/\.png$/, '-other.png'), path.replace(/\.png$/, '.webp'),
+      folder + '/unreviewed/art.png', path.replace('/story/', '/STORY/')]) {
+      assert.equal(isPublicDistributionPathV86(rejected), false, rejected);
+      assert.equal(isPublicDistributionPathV86(rejected, { built: true }), false, rejected);
+      assert.equal(filter(fileURLToPath(new URL(rejected, root))), false, rejected);
+    }
+  }
+});
 test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matriarch, MANTA, HADAL, Broodstorm, Queen Mother and adapted guards stay lazy through installation and survive a later network interruption', async () => {
   const h = host();
-  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210');
+  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212');
   await h.dispatch('install');
   const cache = await h.caches.open(h.api.CACHE);
   assert.equal(h.api.SHELL.filter(path => path === '/src/biological-art-v188.js').length, 1,
@@ -305,6 +330,13 @@ test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matri
   assert.equal(h.api.SHELL.filter(path => path === '/src/queen-mother-choir-art-v188.js').length, 1,
     'the original local Choir renderer is an explicit offline-shell dependency');
   assert.ok(await cache.match(req('/src/queen-mother-choir-art-v188.js')));
+  for (const path of ['/src/hive-world-organs-pass9.js', '/src/route-depot-art-pass9.js']) {
+    assert.equal(h.api.SHELL.filter(entry => entry === path).length, 1, path);
+    assert.ok(await cache.match(req(path)), path);
+  }
+  for (const path of REVIEWED_STORY_ART_PASS9) {
+    assert.equal(isPublicDistributionPathV86(path.slice(1), { built: true }), true, path);
+  }
   for (const path of REVIEWED_RUNTIME_ART_V188) {
     assert.equal(h.api.SHELL.includes(path), false, 'scene, mission, hub and cinematic art must not increase the mandatory precache');
     assert.equal(h.calls.some(request => new URL(request.url).pathname === path), false, 'installation must not fetch the image');
@@ -392,6 +424,11 @@ test('Reviewed scene art: exact paths reject unreviewed neighbors, out-of-scope 
     ['/assets/asphodele/v188/asph-msn-panel-extra.png', {}], ['/assets/asphodele/v188/nested/asph-msn-panel.png', {}],
     ['/assets/asphodele/v189/asph-msn-panel.png', {}], ['/assets/asphodele/v188/asph-msn-panel.webp', {}],
     ['/assets/asphodele/v188/ASPH-MSN-PANEL.png', {}], ['/assets/asphodele/v188/%61sph-msn-panel.png', {}],
+    ...REVIEWED_STORY_ART_PASS9.flatMap(artPath => [
+      [artPath.replace(/\.png$/, '-extra.png'), {}], [artPath.replace('/story/', '/story/nested/'), {}],
+      [artPath.replace('-pass9/', '-pass10/'), {}], [artPath.replace(/\.png$/, '.webp'), {}],
+      [artPath.replace('/story/', '/STORY/'), {}], [artPath.replace('/story/', '/%73tory/'), {}]
+    ]),
     ...REVIEWED_RUNTIME_ART_V188.flatMap(artPath => [
       [`https://foreign.test${artPath}`, {}], [`${artPath}?version=1`, {}],
       [artPath, { method: 'HEAD' }], [artPath, { method: 'POST', body: 'private' }],

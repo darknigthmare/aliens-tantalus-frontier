@@ -342,12 +342,22 @@ test('Queen Choirs: their source availability cannot change adult or guard body/
   }
 });
 
-test('Queen Choirs: the two other ecosystem operations retain vector targets and request no Choir asset',async t=>{
+test('Queen Choirs: TR-0 uses its own lung and Pangaea its vector nest, neither requests a Choir asset',async t=>{
   for(const operation of ['hive-world','pangaea-second-extinction'])await t.test(operation,async sub=>{
     const s=await fixture(sub,{operation}),e=s.engine,c=s.choir();
     assert.equal(s.requested.length,0);assert.equal(queenMotherChoirArtReadyV188(e.images),false);
     assert.equal(isQueenMotherChoirArtOwnerV188(e,c),false);assert.equal(queenMotherChoirPoseV188(e,c),null);
-    const calls=s.render(c);assert.equal(artCalls(calls).length,0);assert.equal(calls.filter(call=>call.kind==='ellipse').length,1);
+    const calls=s.render(c);assert.equal(artCalls(calls).length,0);
+    const hive = operation === 'hive-world';
+    assert.deepEqual(calls.filter(call=>call.kind==='image').map(call=>call.path),
+      hive ? ['/assets/story/hive-world-pass9/lung-intact.png'] : []);
+    assert.equal(calls.filter(call=>call.kind==='ellipse').length,hive ? 0 : 1);
+    if (hive) {
+      const key='tr0:lung-intact:pass9', image=e.images.get(key);
+      e.images.delete(key);
+      assert.equal(s.render(c).filter(call=>call.kind==='ellipse').length,1);
+      e.images.set(key,image);
+    }
     assert.deepEqual([c.w,c.h,c.maxHealth],[66,90,110]);assert.notEqual(c.name,'CHŒUR 1');
     assert.equal(s.options.campaign.canonExact,false);assert.equal(s.options.campaign.implementationStatus,'partial');
   });

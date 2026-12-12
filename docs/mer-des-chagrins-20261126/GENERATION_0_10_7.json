@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "version": "0.10.7",
+  "date": "2026-12-12",
+  "parentCommit": "682b48f84e6029ed560aed5783fd698105aaeb38",
+  "newOriginalPngs": 4,
+  "supersededCandidateImages": 3,
+  "successfulImageCalls": 7,
+  "rejectedCalls": 0,
+  "rawPngBytesPreserved": true,
+  "sourceReferencePolicy": "Native project floor palette/spacing reference; no newly authenticated novel appearance, geography or material.",
+  "assets": [
+    {
+      "id": "terrain/decon",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/decon.png",
+      "sha256": "fc93d2370584e31bb4697f406afcc89306f2fb13209b00df9eac99cfbfc4badb",
+      "bytes": 1879162,
+      "width": 1254,
+      "height": 1254,
+      "prompt": "Design a single original video game floor texture decal. The attached Canvas render is a palette reference only. Use its subdued grey-green and olive tones. Show a wash-down room floor made of clean, cool sage metal plates and one narrow strip of flush perforated drainage grid, a faint damp sheen on the steel. Square material patch seen in flat orthographic TOP-DOWN view with no perspective, no vanishing point, no horizon. Low contrast realistic painted metal texture, simple industrial geometry and fine reflected light along the seams. Cover most of the square with one continuous material swatch, dissolving gently to clear alpha at its outer perimeter. The patch will repeat as a translucent overlay on the existing floor, so avoid any dominant focal point. No room, walls, labels, letters, fixtures projecting above the floor, clutter, props, feet, person, cast shadows or dramatic lighting. Transparent background, square PNG.",
+      "correction": {
+        "priorSha256": "2c4c715735ba9ca18a6f1bdb2aa6a31c135a4bc32d78207f8801d21208975fd7",
+        "prompt": "Precisely isolate the existing dark green industrial floor square from the attached artwork. Preserve the existing metalwork and the exact colors, panel divisions, fasteners, surface scratches, subdued industrial details, proportions and top-down view. Only remove the white and grey background halo around the entire perimeter, including the translucent pale haze. Leave a clearly empty margin with fully transparent pixels filling at least 10% of canvas width on each side, all around the square floor patch, like an isolated cutout game tile. All four edges must be crisp and clean green metal. No white or grey veil, shading outside the square, cast shadow, glows, backdrop, text or new details. Transparent RGBA PNG."
+      },
+      "reference": {
+        "sourcePath": "dlc/sea-of-sorrows/src/render.js",
+        "sourceSha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+        "nativeComponentCaptureSha256": "02462a83284001e5626d8e679289faef4c87e278bcfda9a4249cfff1d8df1c6f"
+      },
+      "pixelEditing": "none",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "id": "terrain/power",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/power.png",
+      "sha256": "3dc16b64ef975c712ec2b62f74fa97d3ee7f142d3e750bdce854bb5aa3ed6b7f",
+      "bytes": 1819920,
+      "width": 1254,
+      "height": 1254,
+      "prompt": "Design a single original video game floor texture decal. The attached Canvas render is a palette reference only. Use its subdued grey-green and olive tones. Show a utility power room floor made of heavy olive-grey steel service plates, with a slim covered recessed cable raceway crossing horizontally and a row of four small recessed bolt heads. Square material patch seen in flat orthographic TOP-DOWN view with no perspective, no vanishing point, no horizon. Low contrast realistic painted metal texture, simple industrial geometry and fine reflected light along the seams. Cover most of the square with one continuous material swatch, dissolving gently to clear alpha at its outer perimeter. The patch will repeat as a translucent overlay on the existing floor, so avoid any dominant focal point. No room, walls, labels, letters, fixtures projecting above the floor, clutter, props, feet, person, cast shadows or dramatic lighting. Transparent background, square PNG.",
+      "correction": {
+        "priorSha256": "159c0b9a3b72ecd80b8323589c5f447ceb0501ab93d642856cd77f713aa05105",
+        "prompt": "Precisely isolate the existing dark green industrial floor square from the attached artwork. Preserve the existing metalwork and the exact colors, panel divisions, fasteners, surface scratches, subdued industrial details, proportions and top-down view. Only remove the white and grey background halo around the entire perimeter, including the translucent pale haze. Leave a clearly empty margin with fully transparent pixels filling at least 10% of canvas width on each side, all around the square floor patch, like an isolated cutout game tile. All four edges must be crisp and clean green metal. No white or grey veil, shading outside the square, cast shadow, glows, backdrop, text or new details. Transparent RGBA PNG."
+      },
+      "reference": {
+        "sourcePath": "dlc/sea-of-sorrows/src/render.js",
+        "sourceSha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+        "nativeComponentCaptureSha256": "02462a83284001e5626d8e679289faef4c87e278bcfda9a4249cfff1d8df1c6f"
+      },
+      "pixelEditing": "none",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "id": "terrain/relay",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/relay.png",
+      "sha256": "2a6093e8caf822088468e9380db50874379dc0d79d63d4b8036d3e9423bfedc8",
+      "bytes": 1747252,
+      "width": 1254,
+      "height": 1254,
+      "prompt": "Design a single original video game floor texture decal. The attached Canvas render is a palette reference only. Use its subdued grey-green and olive tones. Show a technical communications relay station floor. Dark grey-green antistatic composite rectangular tiles with sparse copper earthing strips inset along two edges and small round sockets for equipment feet. Square material patch seen in flat orthographic TOP-DOWN view with no perspective, no vanishing point, no horizon. Low contrast realistic painted metal texture, simple industrial geometry and fine reflected light along the seams. Cover most of the square with one continuous material swatch, dissolving gently to clear alpha at its outer perimeter. The patch will repeat as a translucent overlay on the existing floor, so avoid any dominant focal point. No room, walls, labels, letters, fixtures projecting above the floor, clutter, props, feet, person, cast shadows or dramatic lighting. Transparent background, square PNG.",
+      "correction": {
+        "priorSha256": "516d81fb554165ec31fcc7fd9a291e70ba41bbaa230eff68aaee022cf6009518",
+        "prompt": "Precisely isolate the existing dark green industrial floor square from the attached artwork. Preserve the existing metalwork and the exact colors, panel divisions, fasteners, surface scratches, subdued industrial details, proportions and top-down view. Only remove the white and grey background halo around the entire perimeter, including the translucent pale haze. Leave a clearly empty margin with fully transparent pixels filling at least 10% of canvas width on each side, all around the square floor patch, like an isolated cutout game tile. All four edges must be crisp and clean green metal. No white or grey veil, shading outside the square, cast shadow, glows, backdrop, text or new details. Transparent RGBA PNG."
+      },
+      "reference": {
+        "sourcePath": "dlc/sea-of-sorrows/src/render.js",
+        "sourceSha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+        "nativeComponentCaptureSha256": "02462a83284001e5626d8e679289faef4c87e278bcfda9a4249cfff1d8df1c6f"
+      },
+      "pixelEditing": "none",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "id": "terrain/workshop",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/workshop.png",
+      "sha256": "b7aa5555fd15a5d974c94c7a10779b7741e40cc8e9f11e5871b1ee8fe4686a6f",
+      "bytes": 3021432,
+      "width": 1254,
+      "height": 1254,
+      "prompt": "Design a single original video game floor texture decal. The attached Canvas render is a palette reference only. Use its subdued grey-green and olive tones. Show a worn green-grey industrial maintenance workshop floor. Broad diamond-tread metal floor panels interrupted by a narrow flush drainage gutter, subtle worn iron edges and light abrasion. Square material patch seen in flat orthographic TOP-DOWN view with no perspective, no vanishing point, no horizon. Low contrast realistic painted metal texture, simple industrial geometry and fine reflected light along the seams. Cover most of the square with one continuous material swatch, dissolving gently to clear alpha at its outer perimeter. The patch will repeat as a translucent overlay on the existing floor, so avoid any dominant focal point. No room, walls, labels, letters, fixtures projecting above the floor, clutter, props, feet, person, cast shadows or dramatic lighting. Transparent background, square PNG.",
+      "reference": {
+        "sourcePath": "dlc/sea-of-sorrows/src/render.js",
+        "sourceSha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+        "nativeComponentCaptureSha256": "02462a83284001e5626d8e679289faef4c87e278bcfda9a4249cfff1d8df1c6f"
+      },
+      "pixelEditing": "none",
+      "canonicalOneToOneCertified": false
+    }
+  ]
+}

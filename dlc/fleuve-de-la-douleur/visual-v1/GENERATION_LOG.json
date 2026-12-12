@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "104 PNG runtime : les101 antérieurs et leurs métadonnées sont conservés ; trois originaux bruts PASS8 couvrent antenne, conduite et câble sur21 occurrences décoratives existantes. Une conduite physique reste native ; aucun objectif, règle, population ou archive n’est changé. Détails et matériaux interprétés ; fidélité globale1:1 non certifiée.",
+  "coverage": "108 PNG utilisés par le jeu. Les 104 images précédentes et leurs métadonnées sont conservées. Quatre nouveaux originaux couvrent 39 emplacements décoratifs. Aucun changement de la simulation. La fidélité 1:1 reste à valider.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -2939,6 +2939,162 @@
       "referenceCaptureSha256": "650371e67811af670f943d6829af1512592da795b8b9aea9099f3ff9bc9a8d1d",
       "exact": false,
       "visualReview": "Silhouette and anchors inspected against native project reference; no human franchise1to1 approval."
+    },
+    {
+      "id": "prop-gauge",
+      "file": "assets/prop-gauge.png",
+      "sha256": "ed6ac3f6983022f8bfbc572e5481714e8e6d7b5c146ae95184d9bdc2f7295640",
+      "bytes": 1233469,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 158,
+        "y": 149,
+        "w": 928,
+        "h": 951
+      },
+      "anchor": {
+        "x": 622.0,
+        "y": 1100
+      },
+      "height": 50,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-12",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Make a detailed, realistic illustrated 2D game prop faithful to this exact silhouette, palette and geometry from the project's original Canvas drawing. A round technical wall gauge. Perfect circular industrial sea-grey metal bezel, pale cream-green dial, EXACTLY twelve dark tick marks like the reference, two dark straight needles pointing from the center to two o’clock and six-thirty respectively. Keep the angles, position and length of the needles true to the picture. No numerals or extra ticks. Add a restrained sheen on the glass and a narrow brushed-metal edge. Orthographic sprite in a grounded industrial science fiction world, restrained hand-painted realism, quiet studio lighting, no camera rotation or perspective. Exactly one isolated complete object, centred on a square PNG with a small clear margin on all sides. No ground, scene, people, floor, cast shadow, glow, logo, numbers or text. Transparent background with clean alpha.",
+      "referenceMethod": "Offscreen Canvas fixture invoking ROP_Renderer.prop and native architecture.js extraProp, phase 0, depth 0.5.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/architecture.js",
+      "referenceSourceSha256": "a34089d2053893c9ca67cab4ad7bad5db878097c348388f090109dafb0e0d72d",
+      "referenceCaptureSha256": "0abb82834bb7c012fb5ba7c56194bf431c3557be76550ea300a0236a098d4a45",
+      "exact": false,
+      "visualReview": "Cadran à douze graduations et deux aiguilles aux orientations du dessin natif. Le contour du nouveau cadran est très légèrement ovale."
+    },
+    {
+      "id": "prop-mug",
+      "file": "assets/prop-mug.png",
+      "sha256": "f232d4239d8c24b63e57611b87e8bf1209bed8447082c4d46384816242882be6",
+      "bytes": 903623,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 206,
+        "y": 285,
+        "w": 851,
+        "h": 736
+      },
+      "anchor": {
+        "x": 631.5,
+        "y": 1021
+      },
+      "height": 23,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-12",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Make a detailed, realistic illustrated 2D game prop faithful to this exact silhouette, palette and geometry from the project's original Canvas drawing. A single cream enamel mess hall mug. Upright cylindrical body, open dark sage-green ellipse on top, slightly raised bottom rim and thick rectangular grey-green loop handle on the RIGHT. Retain the nearly square negative space in the handle. Keep the proportions and line of sight identical to the reference, without steam or liquid. A few chips on its rolled rim for lived-in texture. Orthographic sprite in a grounded industrial science fiction world, restrained hand-painted realism, quiet studio lighting, no camera rotation or perspective. Exactly one isolated complete object, centred on a square PNG with a small clear margin on all sides. No ground, scene, people, floor, cast shadow, glow, logo, numbers or text. Transparent background with clean alpha.",
+      "referenceMethod": "Offscreen Canvas fixture invoking ROP_Renderer.prop and native architecture.js extraProp, phase 0, depth 0.5.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/architecture.js",
+      "referenceSourceSha256": "a34089d2053893c9ca67cab4ad7bad5db878097c348388f090109dafb0e0d72d",
+      "referenceCaptureSha256": "505043da0ec51bb978de27edf34a70272b73a81c80d5546bfb19038eb9a38b53",
+      "exact": false,
+      "visualReview": "Tasse du décor avec ouverture elliptique et anse carrée à droite. Cet objet ne remplace jamais la tasse portée par un résident."
+    },
+    {
+      "id": "prop-vent-cover",
+      "file": "assets/prop-vent-cover.png",
+      "sha256": "e5ede3f1e6576b7b10a5cf14f3b2e47353a3a4615d3daf51e6ca1cd5a68dc29f",
+      "bytes": 1686266,
+      "pixels": {
+        "width": 1999,
+        "height": 786
+      },
+      "bounds": {
+        "x": 178,
+        "y": 100,
+        "w": 1643,
+        "h": 566
+      },
+      "anchor": {
+        "x": 999.5,
+        "y": 666
+      },
+      "height": 52,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-12",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Make a detailed, realistic illustrated 2D game prop faithful to this exact silhouette, palette and geometry from the project's original Canvas drawing. A wide and shallow horizontal ventilation cover with a slim dark teal face and ELEVEN recessed vertical louvers exactly as shown. Preserve the width-to-height ratio of 132:52, the sage grey-green thin rectangular frame, slight pale overhanging top lip and even spacing of slots. Keep all louvers vertical; use realistic brushed metal wear with four tiny mounting screws. No visible wires. Orthographic sprite in a grounded industrial science fiction world, restrained hand-painted realism, quiet studio lighting, no camera rotation or perspective. Exactly one isolated complete object, centred on a square PNG with a small clear margin on all sides. No ground, scene, people, floor, cast shadow, glow, logo, numbers or text. Transparent background with clean alpha.",
+      "referenceMethod": "Offscreen Canvas fixture invoking ROP_Renderer.prop and native architecture.js extraProp, phase 0, depth 0.5.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/architecture.js",
+      "referenceSourceSha256": "a34089d2053893c9ca67cab4ad7bad5db878097c348388f090109dafb0e0d72d",
+      "referenceCaptureSha256": "b4ab578ed9004e3ae3aac870d1affac61c7a70fe5979a8be93f82fa221316c18",
+      "exact": false,
+      "visualReview": "Grille murale à onze évidements verticaux. Le corps illustré est un peu moins haut que le dessin natif à largeur égale."
+    },
+    {
+      "id": "prop-cable-tray",
+      "file": "assets/prop-cable-tray.png",
+      "sha256": "1b760daba12fa6bfa9140112277662fa22baa6cbf53078481d0d8408d4f322f7",
+      "bytes": 584375,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 199,
+        "y": 522,
+        "w": 857,
+        "h": 335
+      },
+      "anchor": {
+        "x": 627.5,
+        "y": 857
+      },
+      "height": 52,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-12",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Make a detailed, realistic illustrated 2D game prop faithful to this exact silhouette, palette and geometry from the project's original Canvas drawing. A horizontal rectangular cable tray with ELEVEN upright reinforcing bands holding a tight bundle of horizontal insulated teal cables. Follow the wide 132:52 aspect ratio and outer green-grey metal frame with a thin pale olive shelf overhanging slightly at the top. In place of the dark teal inner space in the sketch show orderly horizontal cable runs passing behind the eleven vertical metal bands. No cables extending beyond the frame. Orthographic sprite in a grounded industrial science fiction world, restrained hand-painted realism, quiet studio lighting, no camera rotation or perspective. Exactly one isolated complete object, centred on a square PNG with a small clear margin on all sides. No ground, scene, people, floor, cast shadow, glow, logo, numbers or text. Transparent background with clean alpha.",
+      "referenceMethod": "Offscreen Canvas fixture invoking ROP_Renderer.prop and native architecture.js extraProp, phase 0, depth 0.5.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/architecture.js",
+      "referenceSourceSha256": "a34089d2053893c9ca67cab4ad7bad5db878097c348388f090109dafb0e0d72d",
+      "referenceCaptureSha256": "b4ab578ed9004e3ae3aac870d1affac61c7a70fe5979a8be93f82fa221316c18",
+      "exact": false,
+      "visualReview": "Chemin de câbles mural à onze brides. Les faisceaux visibles distinguent ce modèle du cache de ventilation procédural."
     }
   ],
   "notSelected": [
@@ -3714,6 +3870,908 @@
         "completeHistoricalRowsPreserved": {
           "previousCompleteRowsPreserved": 101,
           "newRows": 3
+        }
+      }
+    },
+    {
+      "id": "pass9-20261212",
+      "assets": [
+        "prop-gauge",
+        "prop-mug",
+        "prop-vent-cover",
+        "prop-cable-tray"
+      ],
+      "newOriginalPngs": 4,
+      "newOriginalBytes": 4407733,
+      "historicalManifestSha256": "d89b3b2fac3286d9ce35b67501677828cb41e84b7a78e44079e2924da175042b",
+      "placements": {
+        "gauge": [
+          {
+            "id": "power-detail-0",
+            "room": "power"
+          },
+          {
+            "id": "pump-detail-0",
+            "room": "pump"
+          },
+          {
+            "id": "service-detail-0",
+            "room": "service"
+          },
+          {
+            "id": "processor6-detail-0",
+            "room": "processor6"
+          },
+          {
+            "id": "lift-detail-3",
+            "room": "lift"
+          },
+          {
+            "id": "drain-set-2",
+            "room": "drain"
+          }
+        ],
+        "mug": [
+          {
+            "id": "jorden-detail-1",
+            "room": "jorden"
+          },
+          {
+            "id": "mess-detail-1",
+            "room": "mess"
+          },
+          {
+            "id": "recreation-detail-2",
+            "room": "recreation"
+          },
+          {
+            "id": "refuge-detail-0",
+            "room": "refuge"
+          },
+          {
+            "id": "pantry-set-6",
+            "room": "pantry"
+          },
+          {
+            "id": "nest-set-6",
+            "room": "nest"
+          }
+        ],
+        "vent-cover": [
+          {
+            "id": "airlock-detail-3",
+            "room": "airlock"
+          },
+          {
+            "id": "jorden-detail-4",
+            "room": "jorden"
+          },
+          {
+            "id": "science-detail-4",
+            "room": "science"
+          },
+          {
+            "id": "records-detail-3",
+            "room": "records"
+          },
+          {
+            "id": "service-detail-2",
+            "room": "service"
+          },
+          {
+            "id": "vent_hab-detail-1",
+            "room": "vent_hab"
+          },
+          {
+            "id": "vent_med-detail-1",
+            "room": "vent_med"
+          },
+          {
+            "id": "vent_survey-detail-1",
+            "room": "vent_survey"
+          },
+          {
+            "id": "refuge-detail-4",
+            "room": "refuge"
+          },
+          {
+            "id": "shuttle-detail-3",
+            "room": "shuttle"
+          },
+          {
+            "id": "wash-detail-2",
+            "room": "wash"
+          },
+          {
+            "id": "relay-detail-3",
+            "room": "relay"
+          },
+          {
+            "id": "nest-set-7",
+            "room": "nest"
+          }
+        ],
+        "cable-tray": [
+          {
+            "id": "records-detail-2",
+            "room": "records"
+          },
+          {
+            "id": "stores-detail-4",
+            "room": "stores"
+          },
+          {
+            "id": "power-detail-4",
+            "room": "power"
+          },
+          {
+            "id": "pump-detail-4",
+            "room": "pump"
+          },
+          {
+            "id": "service-detail-3",
+            "room": "service"
+          },
+          {
+            "id": "processor6-detail-4",
+            "room": "processor6"
+          },
+          {
+            "id": "lift-detail-2",
+            "room": "lift"
+          },
+          {
+            "id": "hive-detail-4",
+            "room": "hive"
+          },
+          {
+            "id": "coolant-detail-4",
+            "room": "coolant"
+          },
+          {
+            "id": "vent_hab-detail-2",
+            "room": "vent_hab"
+          },
+          {
+            "id": "vent_med-detail-2",
+            "room": "vent_med"
+          },
+          {
+            "id": "vent_survey-detail-2",
+            "room": "vent_survey"
+          },
+          {
+            "id": "relay-detail-2",
+            "room": "relay"
+          },
+          {
+            "id": "aerial-set-8",
+            "room": "aerial"
+          }
+        ]
+      },
+      "fidelity1to1": "not_certified",
+      "validation": {
+        "sourceTests": {
+          "command": "node --test scripts/verify-river-of-pain-sprites.mjs",
+          "passed": 39,
+          "failed": 0,
+          "logSha256": "c878ce13b553bc0df3f922569cca9406a9892b631a938df859a0ed019eb440aa"
+        },
+        "nativeBrowser": {
+          "script": "scripts/verify-river-of-pain-sprites-browser.py",
+          "mode": "integration",
+          "status": "passed",
+          "passed": 432,
+          "failed": 0,
+          "decodedPng": 108,
+          "captures": 55,
+          "rawReportSha256": "8614f1e1c4f2ad8b71fa5cc1a109a34747cea3e2151c3cd4b06190820b977b56",
+          "derivedHtmlSha256": "621174967651765a1addfc2194556eecb92bfeecf5dda549f5a1873dcfae4244",
+          "scope": "Native controls and storage plus isolated Canvas placement fixtures for 39 decorative consumers. Desktop and mobile samples cover all four new bodies. These fixtures do not establish progression through those rooms.",
+          "nativePass9PropPlacements": [
+            {
+              "room": "airlock",
+              "id": "airlock-detail-3",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 659.5092947368422,
+                "top": 590.7724321395393,
+                "right": 824.0222842105264,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "jorden",
+              "id": "jorden-detail-1",
+              "kind": "mug",
+              "physical": false,
+              "asset": "prop-mug",
+              "bounds": {
+                "left": 558.9396347368421,
+                "top": 680.8987927169275,
+                "right": 588.4286431578947,
+                "bottom": 706.4028,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "jorden",
+              "id": "jorden-detail-4",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 1813.1774968421055,
+                "top": 515.3220607342153,
+                "right": 1962.8909242105265,
+                "bottom": 566.8971063157894,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": false
+              }
+            },
+            {
+              "room": "mess",
+              "id": "mess-detail-1",
+              "kind": "mug",
+              "physical": false,
+              "asset": "prop-mug",
+              "bounds": {
+                "left": 558.9396347368421,
+                "top": 680.8987927169275,
+                "right": 588.4286431578947,
+                "bottom": 706.4028,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "recreation",
+              "id": "recreation-detail-2",
+              "kind": "mug",
+              "physical": false,
+              "asset": "prop-mug",
+              "bounds": {
+                "left": 558.9396347368421,
+                "top": 680.8987927169275,
+                "right": 588.4286431578947,
+                "bottom": 706.4028,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "science",
+              "id": "science-detail-4",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 1004.7643389473685,
+                "top": 515.3220607342153,
+                "right": 1154.4777663157895,
+                "bottom": 566.8971063157894,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "records",
+              "id": "records-detail-2",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 486.89087368421053,
+                "top": 583.1379272308542,
+                "right": 651.4038631578948,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "records",
+              "id": "records-detail-3",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 914.8408736842106,
+                "top": 590.7724321395393,
+                "right": 1079.3538631578947,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "stores",
+              "id": "stores-detail-4",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 899.6538126315791,
+                "top": 508.374354660689,
+                "right": 1049.36724,
+                "bottom": 566.8971063157894,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "power",
+              "id": "power-detail-0",
+              "kind": "gauge",
+              "physical": false,
+              "asset": "prop-gauge",
+              "bounds": {
+                "left": 362.7414736842105,
+                "top": 526.0661715789473,
+                "right": 418.0795789473684,
+                "bottom": 582.7758031578946,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "power",
+              "id": "power-detail-4",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 353.09328631578944,
+                "top": 508.374354660689,
+                "right": 502.80671368421054,
+                "bottom": 566.8971063157894,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "pump",
+              "id": "pump-detail-0",
+              "kind": "gauge",
+              "physical": false,
+              "asset": "prop-gauge",
+              "bounds": {
+                "left": 332.7098947368421,
+                "top": 526.0661715789473,
+                "right": 388.048,
+                "bottom": 582.7758031578946,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "pump",
+              "id": "pump-detail-4",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 383.12486526315786,
+                "top": 508.374354660689,
+                "right": 532.838292631579,
+                "bottom": 566.8971063157894,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "service",
+              "id": "service-detail-0",
+              "kind": "gauge",
+              "physical": false,
+              "asset": "prop-gauge",
+              "bounds": {
+                "left": 420.0694736842105,
+                "top": 602.5786263157894,
+                "right": 480.8778947368421,
+                "bottom": 664.8941526315789,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "service",
+              "id": "service-detail-2",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 1794.7171894736841,
+                "top": 590.7724321395393,
+                "right": 1959.2301789473684,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": false
+              }
+            },
+            {
+              "room": "service",
+              "id": "service-detail-3",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 2507.9671894736844,
+                "top": 583.1379272308542,
+                "right": 2672.480178947368,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": false
+              }
+            },
+            {
+              "room": "processor6",
+              "id": "processor6-detail-0",
+              "kind": "gauge",
+              "physical": false,
+              "asset": "prop-gauge",
+              "bounds": {
+                "left": 422.80463157894735,
+                "top": 526.0661715789473,
+                "right": 478.14273684210525,
+                "bottom": 582.7758031578946,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "processor6",
+              "id": "processor6-detail-4",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 3228.6169705263155,
+                "top": 508.374354660689,
+                "right": 3378.330397894737,
+                "bottom": 566.8971063157894,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": false
+              }
+            },
+            {
+              "room": "lift",
+              "id": "lift-detail-2",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 486.89087368421053,
+                "top": 583.1379272308542,
+                "right": 651.4038631578948,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "lift",
+              "id": "lift-detail-3",
+              "kind": "gauge",
+              "physical": false,
+              "asset": "prop-gauge",
+              "bounds": {
+                "left": 966.6931578947369,
+                "top": 602.5786263157894,
+                "right": 1027.5015789473684,
+                "bottom": 664.8941526315789,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "hive",
+              "id": "hive-detail-4",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 914.6696021052633,
+                "top": 508.374354660689,
+                "right": 1064.3830294736842,
+                "bottom": 566.8971063157894,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "coolant",
+              "id": "coolant-detail-4",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 959.7169705263159,
+                "top": 508.374354660689,
+                "right": 1109.4303978947369,
+                "bottom": 566.8971063157894,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "vent_hab",
+              "id": "vent_hab-detail-1",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 486.89087368421053,
+                "top": 590.7724321395393,
+                "right": 651.4038631578948,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "vent_hab",
+              "id": "vent_hab-detail-2",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 1151.3395578947368,
+                "top": 583.1379272308542,
+                "right": 1315.852547368421,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "vent_med",
+              "id": "vent_med-detail-1",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 486.89087368421053,
+                "top": 590.7724321395393,
+                "right": 651.4038631578948,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "vent_med",
+              "id": "vent_med-detail-2",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 1282.727715789474,
+                "top": 583.1379272308542,
+                "right": 1447.2407052631581,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "vent_survey",
+              "id": "vent_survey-detail-1",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 486.89087368421053,
+                "top": 590.7724321395393,
+                "right": 651.4038631578948,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "vent_survey",
+              "id": "vent_survey-detail-2",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 820.9921894736842,
+                "top": 583.1379272308542,
+                "right": 985.5051789473684,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "refuge",
+              "id": "refuge-detail-0",
+              "kind": "mug",
+              "physical": false,
+              "asset": "prop-mug",
+              "bounds": {
+                "left": 557.9305736842106,
+                "top": 772.7168551920341,
+                "right": 590.3346473684211,
+                "bottom": 800.742,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "refuge",
+              "id": "refuge-detail-4",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 1111.297452631579,
+                "top": 590.7724321395393,
+                "right": 1275.8104421052633,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "shuttle",
+              "id": "shuttle-detail-3",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 524.3671894736843,
+                "top": 590.7724321395393,
+                "right": 688.8801789473686,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "wash",
+              "id": "wash-detail-2",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 494.2906547368421,
+                "top": 515.3220607342153,
+                "right": 644.0040821052631,
+                "bottom": 566.8971063157894,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "relay",
+              "id": "relay-detail-2",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 486.89087368421053,
+                "top": 583.1379272308542,
+                "right": 651.4038631578948,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "relay",
+              "id": "relay-detail-3",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 951.1290315789474,
+                "top": 590.7724321395393,
+                "right": 1115.6420210526317,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "pantry",
+              "id": "pantry-set-6",
+              "kind": "mug",
+              "physical": false,
+              "asset": "prop-mug",
+              "bounds": {
+                "left": 559.2864994736842,
+                "top": 649.3363337411096,
+                "right": 587.7734542105263,
+                "bottom": 673.9737,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "aerial",
+              "id": "aerial-set-8",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 579.3580136842106,
+                "top": 482.6743765896948,
+                "right": 723.9840915789475,
+                "bottom": 539.2084910526316,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "drain",
+              "id": "drain-set-2",
+              "kind": "gauge",
+              "physical": false,
+              "asset": "prop-gauge",
+              "bounds": {
+                "left": 542.4185263157894,
+                "top": 499.76501526315786,
+                "right": 595.8762105263158,
+                "bottom": 554.5476205263158,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "nest",
+              "id": "nest-set-6",
+              "kind": "mug",
+              "physical": false,
+              "asset": "prop-mug",
+              "bounds": {
+                "left": 557.9305736842106,
+                "top": 772.7168551920341,
+                "right": 590.3346473684211,
+                "bottom": 800.742,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "nest",
+              "id": "nest-set-7",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 1638.1014,
+                "top": 590.7724321395393,
+                "right": 1802.6143894736842,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": false
+              }
+            }
+          ],
+          "nativePass9OnCanvasSample": [
+            {
+              "room": "airlock",
+              "id": "airlock-detail-3",
+              "kind": "vent-cover",
+              "physical": false,
+              "asset": "prop-vent-cover",
+              "bounds": {
+                "left": 659.5092947368422,
+                "top": 590.7724321395393,
+                "right": 824.0222842105264,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "mess",
+              "id": "mess-detail-1",
+              "kind": "mug",
+              "physical": false,
+              "asset": "prop-mug",
+              "bounds": {
+                "left": 558.9396347368421,
+                "top": 680.8987927169275,
+                "right": 588.4286431578947,
+                "bottom": 706.4028,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "records",
+              "id": "records-detail-2",
+              "kind": "cable-tray",
+              "physical": false,
+              "asset": "prop-cable-tray",
+              "bounds": {
+                "left": 486.89087368421053,
+                "top": 583.1379272308542,
+                "right": 651.4038631578948,
+                "bottom": 647.4458052631578,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            },
+            {
+              "room": "power",
+              "id": "power-detail-0",
+              "kind": "gauge",
+              "physical": false,
+              "asset": "prop-gauge",
+              "bounds": {
+                "left": 362.7414736842105,
+                "top": 526.0661715789473,
+                "right": 418.0795789473684,
+                "bottom": 582.7758031578946,
+                "canvasWidth": 1440,
+                "canvasHeight": 951,
+                "intersectsCanvas": true
+              }
+            }
+          ],
+          "pageErrors": [],
+          "httpErrors": [],
+          "requestFailures": []
+        },
+        "rawSourcePngBytesModified": false,
+        "fullCampaignPlayed": false,
+        "offlineCacheQualified": false,
+        "canonicalOneToOneCertified": false,
+        "completeHistoricalRowsPreserved": {
+          "previousCompleteRowsPreserved": 104,
+          "newRows": 4
         }
       }
     }

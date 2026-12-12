@@ -1392,26 +1392,66 @@ test('loading and failed frontal portal images retain closed gates and never dis
   }
 });
 
-function edition106TerrainAssets(){
-  const assets=edition105Assets();
-  for(const kind of ['medical','office'])assets.terrain[kind]=entry('terrain',kind,{width:1254,height:1254,crop:[60,60,1130,1130],pivot:[625,625],worldHeight:90,facing:'none',terrainScope:[kind]});
+const interiorRoomsByKind = {
+  medical: ['s03', 's06', 's38', 's40', 's45', 's49'], office: ['s04', 's08'],
+  decon: ['s13', 's41'], power: ['s18', 's34', 's42', 's48'],
+  relay: ['s16', 's24', 's46'], workshop: ['s17', 's47', 's50'],
+};
+function interiorTerrainAssets() {
+  const assets = edition105Assets();
+  for (const kind of Object.keys(interiorRoomsByKind)) {
+    assets.terrain[kind] = entry('terrain', kind, {
+      width: 1254, height: 1254, crop: [60, 60, 1130, 1130], pivot: [625, 625],
+      worldHeight: 90, facing: 'none', terrainScope: [kind],
+    });
+  }
   return assets;
 }
-test('PASS8 medical and office materials remain inside the native floor and only their eight actual rooms',async()=>{
- const f=boot({assets:edition106TerrainAssets()});await f.api.preload();const seen={medical:[],office:[]},clipRects=[];let clipCalls=0;
- const oldRect=f.ctx.rect,oldClip=f.ctx.clip;f.ctx.rect=function(...args){clipRects.push(args);return oldRect.apply(this,args);};f.ctx.clip=function(...args){clipCalls++;return oldClip.apply(this,args);};
- for(const room of f.context.SoSData.rooms){f.game.enter(room.id);f.calls.length=0;assertNoSimulationChange(f,()=>f.renderer.floor(0));const additions=drawn(f).filter(a=>/terrain\/(medical|office)\.png$/.test(a.src));
-  if(!['medical','office'].includes(room.kind)){assert.equal(additions.length,0,room.id);continue;}
-  seen[room.kind].push(room.id);assert.ok(additions.length>0,room.id);assert.ok(additions.every(a=>a.src===f.assets.terrain[room.kind].src&&a.alpha===.38));
-  const snapshot=JSON.stringify(additions);f.calls.length=0;assertNoSimulationChange(f,()=>f.renderer.floor(130));assert.equal(JSON.stringify(drawn(f).filter(a=>/terrain\/(medical|office)\.png$/.test(a.src))),snapshot,'time cannot scroll the floor texture');
-  assert.ok(clipRects.some(a=>a[0]===0&&Math.abs(a[1]-f.renderer.H*.605)<1e-8)&&clipCalls>0,'native floor clip retained');
-  f.renderer.highContrast=true;f.calls.length=0;assertNoSimulationChange(f,()=>f.renderer.floor(0));assert.ok(drawn(f).every(a=>a.alpha===.2));f.renderer.highContrast=false;
- }
- assert.deepEqual(seen.medical,['s03','s06','s38','s40','s45','s49']);assert.deepEqual(seen.office,['s04','s08']);
+test('interior materials respect the native floor clip and only apply in their twenty authored rooms', async () => {
+  const f = boot({ assets: interiorTerrainAssets() });
+  await f.api.preload();
+  const seen = Object.fromEntries(Object.keys(interiorRoomsByKind).map(kind => [kind, []]));
+  const sources = new Set(Object.keys(seen).map(kind => f.assets.terrain[kind].src));
+  const additions = () => drawn(f).filter(a => sources.has(a.src));
+  const clipRects = [], oldRect = f.ctx.rect, oldClip = f.ctx.clip;
+  let clipCalls = 0;
+  f.ctx.rect = function (...args) { clipRects.push(args); return oldRect.apply(this, args); };
+  f.ctx.clip = function (...args) { clipCalls++; return oldClip.apply(this, args); };
+  for (const room of f.context.SoSData.rooms) {
+    f.game.enter(room.id);
+    f.calls.length = clipRects.length = clipCalls = 0;
+    assertNoSimulationChange(f, () => f.renderer.floor(0));
+    const images = additions();
+    if (!Object.hasOwn(seen, room.kind)) {
+      assert.equal(images.length, 0, room.id);
+      continue;
+    }
+    seen[room.kind].push(room.id);
+    assert.ok(images.length > 0, room.id);
+    assert.ok(images.every(a => a.src === f.assets.terrain[room.kind].src && a.alpha === .38));
+    assert.ok(clipRects.some(([x, y, w, h]) => x === 0 && Math.abs(y - f.renderer.H * .605) < 1e-8 &&
+      w === f.renderer.W && Math.abs(h - f.renderer.H * .395) < 1e-8) && clipCalls > 0, 'floor clip in ' + room.id);
+    f.calls.length = 0;
+    assertNoSimulationChange(f, () => f.renderer.floor(130));
+    assert.deepEqual(additions(), images, 'time cannot scroll the floor texture');
+    f.renderer.highContrast = true;
+    f.calls.length = 0;
+    assertNoSimulationChange(f, () => f.renderer.floor(0));
+    assert.equal(additions().length, images.length);
+    assert.ok(drawn(f).every(a => a.alpha === .2));
+    f.renderer.highContrast = false;
+  }
+  assert.deepEqual(seen, interiorRoomsByKind);
 });
-test('PASS8 interior terrain rejects foreign scope and every pending, failed or mismatched PNG with exact native floor fallback',async()=>{
- for(const kind of ['medical','office'])for(const mode of ['scope','pending','failed','wrong-size']){
-  const assets=edition106TerrainAssets(),path=assets.terrain[kind].src;if(mode==='scope')assets.terrain[kind].terrainScope=['hive'];
-  const f=boot({assets,behavior:mode==='scope'?{}:{[path]:mode}});if(mode!=='pending')await f.api.preload();f.game.enter(kind==='medical'?'s03':'s04');assertNativeParity(f,'floor',[0]);
- }
-});
+for (const [kind, [room]] of Object.entries(interiorRoomsByKind)) {
+  test(kind + ' floor retains exact native fallback for foreign, pending, failed and mismatched PNGs', async () => {
+    for (const mode of ['scope', 'pending', 'failed', 'wrong-size']) {
+      const assets = interiorTerrainAssets(), path = assets.terrain[kind].src;
+      if (mode === 'scope') assets.terrain[kind].terrainScope = ['hive'];
+      const f = boot({ assets, behavior: mode === 'scope' ? {} : { [path]: mode } });
+      if (mode !== 'pending') await f.api.preload();
+      f.game.enter(room);
+      assertNativeParity(f, 'floor', [0]);
+    }
+  });
+}

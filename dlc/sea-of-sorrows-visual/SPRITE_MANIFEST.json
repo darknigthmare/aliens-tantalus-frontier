@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.5, marche armée et états du terrain",
-  "date": "2026-12-10",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.7, sols techniques",
+  "date": "2026-12-12",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 154,
+    "pngFiles": 158,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 294041261,
+    "bytes": 302509027,
     "categories": {
       "characters": 36,
       "corpses": 1,
@@ -23,11 +23,11 @@
       "parasites": 2,
       "planets": 1,
       "stretchers": 2,
-      "terrain": 5,
+      "terrain": 9,
       "weapons": 4
     },
-    "newContinuationPng": 35,
-    "newThisPassPng": 2
+    "newContinuationPng": 39,
+    "newThisPassPng": 4
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -52,11 +52,11 @@
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 148,
+    "runtimeWorldMappings": 154,
     "interfaceOnlyAssets": 4,
-    "galleryAssets": 152,
+    "galleryAssets": 158,
     "decorSprites": 52,
-    "terrainKindsWithPngSurface": 3,
+    "terrainKindsWithPngSurface": 9,
     "planetSprites": 1
   },
   "canonicalOneToOneCertified": false,
@@ -64,26 +64,27 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.6",
+    "version": "0.10.7",
     "stage": "scoped-source-Canvas-and-native-browser-verified",
     "nodeVisualSuite": {
-      "tests": 130,
-      "passed": 130,
+      "tests": 135,
+      "passed": 135,
       "failed": 0
     },
-    "metadataFilesVerified": 154,
+    "metadataFilesVerified": 158,
     "nativeCanvas": {
-      "allSourcesDecoded": 154,
-      "actualKindsDrawn": 142,
+      "allSourcesDecoded": 158,
+      "actualKindsDrawn": 146,
       "roomFixtures": 50,
-      "newInteriorFloorFixtures": 32,
-      "totalRenderedCases": 302,
+      "newInteriorFloorFixtures": 48,
+      "interiorFloorFixtures": 80,
+      "totalRenderedCases": 350,
       "browserJourney": false
     },
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false,
-    "browserCampaign": "See separate native browser receipt in VALIDATION_0_10_6.json; no full campaign claim.",
-    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_6.json"
+    "browserCampaign": "Native keyboard journey to s03, then twelve independent imports through the save UI. The full campaign was not played.",
+    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_7.json"
   },
   "remainingWork": [
     "Prior refused adult, plasma and compact-flamethrower generation requests were not retried in this edition; native adult/plasma presentation and existing flame PNG remain.",
@@ -11231,6 +11232,306 @@
         "gallery",
         "world-renderer"
       ]
+    },
+    {
+      "id": "terrain/decon",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/decon.png",
+      "sizeBytes": 1879162,
+      "sha256": "fc93d2370584e31bb4697f406afcc89306f2fb13209b00df9eac99cfbfc4badb",
+      "gitBlobSha": "6c5e14a4807ae8769af9cdbd5982d47d30eb288b",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        4,
+        1202,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        103,
+        105,
+        1154,
+        1151
+      ],
+      "transparentPixelCount": 456624,
+      "visiblePixelCountAlpha8": 1090265,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/decon.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          101,
+          103,
+          1055,
+          1050
+        ],
+        "pivot": [
+          628.5,
+          628.0
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "terrainScope": [
+          "decon"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material-patch centre, native floor clipping retained.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Clipped native floor in s13, s41. Real Canvas pixels at both presentation and contrast settings plus independent native save imports in Chromium. The material is a project interpretation."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-12",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/decon.png",
+        "gitBlobSha": "6c5e14a4807ae8769af9cdbd5982d47d30eb288b",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_7.json",
+        "promptId": "terrain/decon",
+        "projectReferencePaths": [],
+        "projectGeometrySource": {
+          "path": "dlc/sea-of-sorrows/src/render.js",
+          "sha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+          "nativeReferenceCaptureSha256": "02462a83284001e5626d8e679289faef4c87e278bcfda9a4249cfff1d8df1c6f"
+        }
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/power",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/power.png",
+      "sizeBytes": 1819920,
+      "sha256": "3dc16b64ef975c712ec2b62f74fa97d3ee7f142d3e750bdce854bb5aa3ed6b7f",
+      "gitBlobSha": "ddb1dd331b750aff37e3e2e82f2ecb72cae3070f",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1222,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        98,
+        99,
+        1156,
+        1155
+      ],
+      "transparentPixelCount": 439846,
+      "visiblePixelCountAlpha8": 1109831,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/power.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          96,
+          97,
+          1062,
+          1060
+        ],
+        "pivot": [
+          627.0,
+          627.0
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "terrainScope": [
+          "power"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material-patch centre, native floor clipping retained.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Clipped native floor in s18, s34, s42, s48. Real Canvas pixels at both presentation and contrast settings plus independent native save imports in Chromium. The material is a project interpretation."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-12",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/power.png",
+        "gitBlobSha": "ddb1dd331b750aff37e3e2e82f2ecb72cae3070f",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_7.json",
+        "promptId": "terrain/power",
+        "projectReferencePaths": [],
+        "projectGeometrySource": {
+          "path": "dlc/sea-of-sorrows/src/render.js",
+          "sha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+          "nativeReferenceCaptureSha256": "02462a83284001e5626d8e679289faef4c87e278bcfda9a4249cfff1d8df1c6f"
+        }
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/relay",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/relay.png",
+      "sizeBytes": 1747252,
+      "sha256": "2a6093e8caf822088468e9380db50874379dc0d79d63d4b8036d3e9423bfedc8",
+      "gitBlobSha": "9fc771b36feb7c0320a9e3344c91a39434513681",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        17,
+        1226,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        88,
+        95,
+        1169,
+        1156
+      ],
+      "transparentPixelCount": 410983,
+      "visiblePixelCountAlpha8": 1144536,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/relay.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          86,
+          93,
+          1085,
+          1065
+        ],
+        "pivot": [
+          628.5,
+          625.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "terrainScope": [
+          "relay"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material-patch centre, native floor clipping retained.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Clipped native floor in s16, s24, s46. Real Canvas pixels at both presentation and contrast settings plus independent native save imports in Chromium. The material is a project interpretation."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-12",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/relay.png",
+        "gitBlobSha": "9fc771b36feb7c0320a9e3344c91a39434513681",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_7.json",
+        "promptId": "terrain/relay",
+        "projectReferencePaths": [],
+        "projectGeometrySource": {
+          "path": "dlc/sea-of-sorrows/src/render.js",
+          "sha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+          "nativeReferenceCaptureSha256": "02462a83284001e5626d8e679289faef4c87e278bcfda9a4249cfff1d8df1c6f"
+        }
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/workshop",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/workshop.png",
+      "sizeBytes": 3021432,
+      "sha256": "b7aa5555fd15a5d974c94c7a10779b7741e40cc8e9f11e5871b1ee8fe4686a6f",
+      "gitBlobSha": "bdf6cf18586ebc9f23d58c3357932477beda1e6a",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1253,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        40,
+        42,
+        1216,
+        1223
+      ],
+      "transparentPixelCount": 98357,
+      "visiblePixelCountAlpha8": 1371159,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/workshop.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          38,
+          40,
+          1180,
+          1185
+        ],
+        "pivot": [
+          628.0,
+          632.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "terrainScope": [
+          "workshop"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material-patch centre, native floor clipping retained.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Clipped native floor in s17, s47, s50. Real Canvas pixels at both presentation and contrast settings plus independent native save imports in Chromium. The material is a project interpretation."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-12",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/workshop.png",
+        "gitBlobSha": "bdf6cf18586ebc9f23d58c3357932477beda1e6a",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_7.json",
+        "promptId": "terrain/workshop",
+        "projectReferencePaths": [],
+        "projectGeometrySource": {
+          "path": "dlc/sea-of-sorrows/src/render.js",
+          "sha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+          "nativeReferenceCaptureSha256": "02462a83284001e5626d8e679289faef4c87e278bcfda9a4249cfff1d8df1c6f"
+        }
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
     }
   ],
   "referenceSources": [
@@ -11310,5 +11611,32 @@
     "logicTests": "128/128 visual-suite tests passed, including 107 renderer tests. Final commands and hashes are recorded in VALIDATION_0_10_5.json.",
     "renderedPlacement": "270 structured cases: 50 rooms, 24 posture/weapon cases, 16 unarmed locomotion cases, 38 established diagnostics (19 native-door pixel comparisons), 11 prior 0.10.3 cases, 35 prior 0.10.4 cases and 96 new state/gait/portal/terrain cases. 140 PNG kinds observed, including all thirteen additions. Fifteen final captures.",
     "browserGameplay": "not certified by this manifest"
+  },
+  "priorEdition0_10_6Integrity": {
+    "uniquePng": 154,
+    "completeAssetRowsSha256": "d5c302b5048a3e4c658200fd16a2276965a5b9bfa22cb4a26b36c66e373c374e",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_6Validation": {
+    "version": "0.10.6",
+    "stage": "scoped-source-Canvas-and-native-browser-verified",
+    "nodeVisualSuite": {
+      "tests": 130,
+      "passed": 130,
+      "failed": 0
+    },
+    "metadataFilesVerified": 154,
+    "nativeCanvas": {
+      "allSourcesDecoded": 154,
+      "actualKindsDrawn": 142,
+      "roomFixtures": 50,
+      "newInteriorFloorFixtures": 32,
+      "totalRenderedCases": 302,
+      "browserJourney": false
+    },
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false,
+    "browserCampaign": "See separate native browser receipt in VALIDATION_0_10_6.json; no full campaign claim.",
+    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_6.json"
   }
 }

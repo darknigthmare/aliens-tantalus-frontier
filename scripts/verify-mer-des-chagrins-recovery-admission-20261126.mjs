@@ -232,6 +232,297 @@ const merVisualRuntimePass8 = Object.freeze({
   ]
 });
 
+// Each operation copies an unchanged byte range or restores literal UTF-8
+// from the preceding edition. The chain is independent of local Git history.
+const merVisualRuntimePass9 = Object.freeze({
+  "baseline": "682b48f84e6029ed560aed5783fd698105aaeb38",
+  "previousRuntimeSha256": "c0f691465f2b85301953557dfa5f64bd1ac1f220f921307ec20864f7a09bb493",
+  "currentRuntimeSha256": "ed1ba02e1f4643428d58b33c013f0580e98598e6f4cd8e30e93ac03432f03010",
+  "previousRevision": "0.10.6",
+  "currentRevision": "0.10.7",
+  "previousFiles": 174,
+  "currentFiles": 178,
+  "changed": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+        "sizeBytes": 346800,
+        "sha256": "aabcdb99b715b962eac0113d2b337fc0d67a90b1fd707ac00aa2dffef1140b51",
+        "public": false
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+        "sizeBytes": 357736,
+        "sha256": "a6c90b7c450da3901784034935399e466abddbee47114692fb8b426a8e8b0e3b",
+        "public": false
+      },
+      "inverse": [
+        [
+          0,
+          24
+        ],
+        "  \"title\": \"La Mer des Chagrins — édition visuelle 0.10.5, marche armée et états du terrain\",\n  \"date\": \"2026-12-10\",\n",
+        [
+          128,
+          229
+        ],
+        "    \"pngFiles\": 154,\n",
+        [
+          250,
+          309
+        ],
+        "    \"bytes\": 294041261,\n",
+        [
+          333,
+          649
+        ],
+        "      \"terrain\": 5,\n",
+        [
+          669,
+          695
+        ],
+        "    \"newContinuationPng\": 35,\n    \"newThisPassPng\": 2\n",
+        [
+          749,
+          1771
+        ],
+        "    \"runtimeWorldMappings\": 148,\n",
+        [
+          1804,
+          1834
+        ],
+        "    \"galleryAssets\": 152,\n",
+        [
+          1860,
+          1884
+        ],
+        "    \"terrainKindsWithPngSurface\": 3,\n",
+        [
+          1921,
+          2108
+        ],
+        "    \"version\": \"0.10.6\",\n",
+        [
+          2133,
+          2223
+        ],
+        "      \"tests\": 130,\n      \"passed\": 130,\n",
+        [
+          2264,
+          2289
+        ],
+        "    \"metadataFilesVerified\": 154,\n",
+        [
+          2323,
+          2345
+        ],
+        "      \"allSourcesDecoded\": 154,\n      \"actualKindsDrawn\": 142,\n",
+        [
+          2408,
+          2434
+        ],
+        "      \"newInteriorFloorFixtures\": 32,\n      \"totalRenderedCases\": 302,\n",
+        [
+          2540,
+          2650
+        ],
+        "    \"browserCampaign\": \"See separate native browser receipt in VALIDATION_0_10_6.json; no full campaign claim.\",\n    \"nativeBrowserReceipt\": \"docs/mer-des-chagrins-20261126/VALIDATION_0_10_6.json\"\n",
+        [
+          2879,
+          340928
+        ],
+        [
+          350858,
+          356772
+        ],
+        [
+          357730,
+          357736
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/galerie.html",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/galerie.html",
+        "sizeBytes": 7876,
+        "sha256": "9d5e9dc29d60797015205bed94bc1365da4062cf3a87b52c292c02013167abd9",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/galerie.html",
+        "sizeBytes": 7876,
+        "sha256": "0182829d06707d31741d21566d3fc2909d77254b41dc81063988421d73c6cd86",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          5264
+        ],
+        "<main><section class=\"hero\"><p class=\"eyebrow\">La Mer des Chagrins · Collection visuelle 0.10.6</p><h1>Visages, machines<br>& organismes.</h1><p>Les sprites de l’expédition, à examiner et à télécharger individuellement. Chaque silhouette possède un fond transparent. La collection réunit les dessins disponibles pour cette campagne.</p><p>Les détails attestés guident les dessins. Les visages, les costumes et le matériel non décrits précisément dans les références restent des interprétations du projet.</p><div class=\"actions\"><a class=\"action primary\" href=\"./\">Entrer dans l’expédition</a><a class=\"action\" href=\"../sea-of-sorrows/\">Ouvrir la version originale</a></div></section>\n",
+        [
+          5971,
+          7876
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/index.html",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/index.html",
+        "sizeBytes": 7217,
+        "sha256": "b79ac9a740092ca4b10708425dbcd34fba38eb98ead651630e2530a02f6f223a",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/index.html",
+        "sizeBytes": 7217,
+        "sha256": "0cf981644ebbab7acb67c5d1d9dc61c54fe53d0cdcbf83ed52943ac3737780d6",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          3217
+        ],
+        "<div id=\"menu\" class=\"screen open\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"menuTitle\"><div class=\"menuPane\"><div class=\"eyebrow\">UNE EXPÉDITION SOUS LES SABLES DE NEW GALVESTON</div><div class=\"alienLogo\">ALIEN</div><h1 id=\"menuTitle\">LA MER<br>DES CHAGRINS</h1><p class=\"tagline\">Vous percevez leur présence.<br>Elles reconnaissent la vôtre.</p><div class=\"menuActions\"><button id=\"continueBtn\" class=\"primary\">Reprendre</button><button id=\"recoveryBtn\">Points de repli</button><button id=\"newBtn\">Nouvelle traversée</button><button id=\"optionsBtn\">Réglages de terrain</button><button id=\"fidelityBtn\">Fidélité et sources</button><button id=\"helpBtn\">Commandes et mission</button></div><div class=\"settings\"><label>Expérience<select id=\"difficulty\"><option value=\"exploration\">Exploration</option><option value=\"survival\" selected>Survie</option><option value=\"oppression\">Oppression</option></select></label><label>Présentation<select id=\"presentation\"><option value=\"HYBRID\">Hybride</option><option value=\"CLASSIC\">Latérale</option></select></label><label class=\"check\"><input type=\"checkbox\" id=\"sound\">Ambiance sonore</label><label class=\"check\"><input type=\"checkbox\" id=\"reduceMotion\">Mouvements réduits</label><label class=\"check\"><input type=\"checkbox\" id=\"contrast\">Contraste renforcé</label><label>Éclairage<input type=\"range\" min=\"0.8\" max=\"1.5\" step=\"0.1\" value=\"1\" id=\"brightness\"></label></div><div class=\"inputInfo\"><span id=\"inputStatus\">CLAVIER / SOURIS</span><button id=\"controllerHelpBtn\">Manette</button></div><small class=\"legal\">Adaptation non officielle du roman de James A. Moore.<br>Édition visuelle 0.10.6 · Campagne 0.10.0.<br>Sauvegarde indépendante · <a href=\"../\" style=\"color:inherit\">Expéditions</a>.</small><p id=\"saveWarning\" role=\"status\"></p></div><aside class=\"menuQuote\"><span>RAPPORT D’INSPECTION / LV–178</span><p>Le sous-sol n’est pas vide.</p><div class=\"line\"></div><small>LES SEUILS DE LA MÉMOIRE</small></aside></div>\n",
+        [
+          5215,
+          7217
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
+        "sizeBytes": 62832,
+        "sha256": "b70027e30a2915590a9dffce1e1bc6743a2a703a35efc777022ec9c4f3ad02e4",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
+        "sizeBytes": 64343,
+        "sha256": "d926fae87225d64624039c6b88bdb673e95742f11cf25f19ab22240db3cff3ce",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          293
+        ],
+        "  \"spriteCount\": 154,\n",
+        [
+          315,
+          62795
+        ],
+        [
+          64306,
+          64343
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+        "sizeBytes": 47411,
+        "sha256": "05127cb6a728827432dd3896d4bfc1e301037c83af06706314cb21558ba41736",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+        "sizeBytes": 47518,
+        "sha256": "5dd9aa10910fbd8faed33201b3012e5eb89516f1887634d0f9fbd3bc30a6a3c1",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          19119
+        ],
+        [
+          19215,
+          19320
+        ],
+        "    if (!['sand', 'silica', 'hive', 'medical', 'office'].includes(kind)) return;\n",
+        [
+          19440,
+          19545
+        ],
+        "    const c = this.ctx, spacing = ['medical', 'office'].includes(kind) ? 140 : 440;\n",
+        [
+          19601,
+          47518
+        ]
+      ]
+    }
+  ],
+  "added": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/decon.png",
+      "sizeBytes": 1879162,
+      "sha256": "fc93d2370584e31bb4697f406afcc89306f2fb13209b00df9eac99cfbfc4badb",
+      "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/power.png",
+      "sizeBytes": 1819920,
+      "sha256": "3dc16b64ef975c712ec2b62f74fa97d3ee7f142d3e750bdce854bb5aa3ed6b7f",
+      "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/relay.png",
+      "sizeBytes": 1747252,
+      "sha256": "2a6093e8caf822088468e9380db50874379dc0d79d63d4b8036d3e9423bfedc8",
+      "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/workshop.png",
+      "sizeBytes": 3021432,
+      "sha256": "b7aa5555fd15a5d974c94c7a10779b7741e40cc8e9f11e5871b1ee8fe4686a6f",
+      "public": true
+    }
+  ]
+});
+
+async function previousVisualEdition(runtimeBytes, receipt, terrainKinds, restoredText) {
+  assert.equal(sha(runtimeBytes), receipt.currentRuntimeSha256);
+  const runtime = JSON.parse(runtimeBytes);
+  const rows = new Map(runtime.files.map(entry => [entry.path, entry]));
+  assert.equal(runtime.revision, receipt.currentRevision);
+  assert.equal(runtime.files.length, receipt.currentFiles);
+  assert.equal(rows.size, receipt.currentFiles);
+  const previousRows = new Map();
+  for (const change of receipt.changed) {
+    assert.deepEqual(rows.get(change.path), change.current, change.path);
+    const bytes = restoredText.get(change.path) ?? await readFile(new URL('../' + change.path, import.meta.url));
+    assert.equal(bytes.length, change.current.sizeBytes);
+    assert.equal(sha(bytes), change.current.sha256);
+    const previous = Buffer.concat(change.inverse.map(op =>
+      typeof op === 'string' ? Buffer.from(op) : bytes.subarray(op[0], op[1])));
+    assert.equal(previous.length, change.previous.sizeBytes);
+    assert.equal(sha(previous), change.previous.sha256, 'Exact preceding text for ' + change.path);
+    restoredText.set(change.path, previous);
+    previousRows.set(change.path, change.previous);
+  }
+  const addedPaths = new Set(receipt.added.map(entry => entry.path));
+  assert.deepEqual([...addedPaths], terrainKinds.map(kind => runtime.root + '/sprites/terrain/' + kind + '.png'));
+  for (const entry of receipt.added) {
+    assert.deepEqual(rows.get(entry.path), entry);
+    const bytes = await readFile(new URL('../' + entry.path, import.meta.url));
+    assert.equal(bytes.length, entry.sizeBytes);
+    assert.equal(sha(bytes), entry.sha256);
+  }
+  const files = runtime.files.filter(entry => !addedPaths.has(entry.path)).map(entry => previousRows.get(entry.path) ?? entry);
+  assert.equal(files.length, receipt.previousFiles);
+  const previous = encode({ ...runtime, revision: receipt.previousRevision, files });
+  assert.equal(sha(previous), receipt.previousRuntimeSha256, 'Complete predecessor including order and all metadata');
+  return previous;
+}
+
 test('the independent recovery pin preserves every source path and excludes all of them from builds', async () => {
   const inventory = reviewedMerRecovery20261126();
   assert.equal(inventory.files.size, 184);
@@ -244,33 +535,18 @@ test('the independent recovery pin preserves every source path and excludes all 
   const previousManifest = { ...inventory.manifest, fileCount: 151, totalBytes: 274780120, files: previousFiles };
   assert.equal(sha(encode(previousManifest)), '6f583a70d181783abacfc4e661eb39624309b7d8e71b2ca1b54e3d84111d9622');
   assert.equal(inventory.manifest.files.filter(entry => entry.path.startsWith(additionRoot)).length, 33);
-  // The independent archive receipt stays unchanged. The declared visual successor
-  // reconstructs all172 exact982c metadata records and the five changed text files.
-  const runtimeBytes = await readFile(new URL('../dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json', import.meta.url));
-  assert.equal(sha(runtimeBytes), merVisualRuntimePass8.currentRuntimeSha256);
-  const runtime = JSON.parse(runtimeBytes), currentRows = new Map(runtime.files.map(entry => [entry.path, entry]));
-  assert.equal(runtime.revision, '0.10.6');
-  assert.equal(runtime.files.length, 174); assert.equal(currentRows.size,174);
-  assert.equal(runtime.files.filter(entry => !entry.path.startsWith('dlc/sea-of-sorrows-visual/recovered-sprites-20261126/')).length, 162);
-  const historicalRows = new Map();
-  for (const change of merVisualRuntimePass8.changed) {
-    assert.deepEqual(currentRows.get(change.path),change.current,change.path);
-    const bytes=await readFile(new URL('../'+change.path,import.meta.url));
-    assert.equal(bytes.length,change.current.sizeBytes);assert.equal(sha(bytes),change.current.sha256);
-    const previous=Buffer.concat(change.inverse.map(op=>typeof op==='string'?Buffer.from(op):bytes.subarray(op[0],op[1])));
-    assert.equal(previous.length,change.previous.sizeBytes);assert.equal(sha(previous),change.previous.sha256,'Exact982c text predecessor: '+change.path);
-    historicalRows.set(change.path,change.previous);
+  // The immutable recovery archive and the successive visual editions have independent receipts.
+  const runtime = await readFile(new URL('../dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json', import.meta.url));
+  const restoredText = new Map();
+  const pass8 = await previousVisualEdition(runtime, merVisualRuntimePass9,
+    ['decon', 'power', 'relay', 'workshop'], restoredText);
+  const pass7 = await previousVisualEdition(pass8, merVisualRuntimePass8, ['medical', 'office'], restoredText);
+  for (const [bytes, version, count] of [[runtime, '0.10.7', 178], [pass8, '0.10.6', 174], [pass7, '0.10.5', 172]]) {
+    const { revision, files } = JSON.parse(bytes);
+    assert.equal(revision, version);
+    assert.equal(files.length, count);
+    assert.equal(files.filter(entry => !entry.path.startsWith('dlc/sea-of-sorrows-visual/recovered-sprites-20261126/')).length, count - 12);
   }
-  const addedPaths=new Set(merVisualRuntimePass8.added.map(entry=>entry.path));
-  assert.deepEqual([...addedPaths],['dlc/sea-of-sorrows-visual/sprites/terrain/medical.png','dlc/sea-of-sorrows-visual/sprites/terrain/office.png']);
-  for(const entry of merVisualRuntimePass8.added){
-    assert.deepEqual(currentRows.get(entry.path),entry);
-    const bytes=await readFile(new URL('../'+entry.path,import.meta.url));assert.equal(bytes.length,entry.sizeBytes);assert.equal(sha(bytes),entry.sha256);
-  }
-  const historicalRuntime={...runtime,revision:'0.10.5',files:runtime.files.filter(entry=>!addedPaths.has(entry.path)).map(entry=>historicalRows.get(entry.path)||entry)};
-  assert.equal(historicalRuntime.files.length,172);
-  assert.equal(historicalRuntime.files.filter(entry=>!entry.path.startsWith('dlc/sea-of-sorrows-visual/recovered-sprites-20261126/')).length,160);
-  assert.equal(sha(encode(historicalRuntime)),merVisualRuntimePass8.previousRuntimeSha256,'All172 historical records/order/top-level fields are reconstructed from the sole declared successor changes.');
   const filter = createBuildAssetFilter(process.cwd());
   for (const path of [...inventory.files.keys(), manifestPath, ...sourceFiles]) {
     assert.equal(merRecoveryPathAdmission20261126(path), true, path);

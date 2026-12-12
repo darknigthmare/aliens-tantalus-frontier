@@ -61,7 +61,9 @@
     gantry: [-110, 123, -237, 0], valve: [-120, 98, -131, 0], turbine: [-112, 112, -173, -1],
     bed: [-81, 81, -40, 9], tank: [-55, 55, -182, 2],
     beacon: [-18, 18, -142, 0], fuel: [-48, 58, -73, 0],
-    antenna: [-40, 40, -230, 0], pipe: [-120, 98, -117, 0], cable: [-120, 98, -117, 0]
+    antenna: [-40, 40, -230, 0], pipe: [-120, 98, -117, 0], cable: [-120, 98, -117, 0],
+    gauge: [-25, 25, -159, -109], mug: [-9, 17, -23, 0],
+    'vent-cover': [-66, 66, -175, -123], 'cable-tray': [-66, 66, -175, -123]
   };
   const propLayouts = Object.freeze(Object.fromEntries(Object.entries(propEnvelopeRows)
     .map(([kind, [left, right, top, bottom]]) => [kind, Object.freeze({

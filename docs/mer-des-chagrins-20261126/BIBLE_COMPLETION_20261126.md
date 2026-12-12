@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition 0.10.6 : 154 PNG, dont deux nouveaux sols, et 239 fiches détaillées.** Les 239 fiches et leurs contrats suivent toujours 576 travaux distincts. Chaque édition conserve ses chiffres, ses images et sa portée de preuve.
+**L’édition 0.10.7 contient 158 PNG, dont quatre nouveaux sols.** Les 239 fiches et leurs contrats suivent 576 travaux distincts. Chaque édition conserve ses chiffres, ses images et sa portée de preuve.
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,25 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+## Édition 0.10.7 — sols techniques du 12 décembre 2026
+
+Quatre nouveaux matériaux de sol complètent les décors de douze salles. Le dessin Canvas du projet fournit les couleurs et les repères de pose. La texture reste une interprétation. Les murs, plafonds, obstacles, acteurs, seuils et objectifs conservent leur dessin et leur position d’origine.
+
+| Tâche partiellement réalisée | Sol | Salles de la campagne | Cas Canvas |
+| --- | --- | --- | ---: |
+| `MER-TERRAIN-decon-W01` | Décontamination | s13, s41 | 8 |
+| `MER-TERRAIN-power-W01` | Alimentation électrique | s18, s34, s42, s48 | 16 |
+| `MER-TERRAIN-relay-W01` | Relais | s16, s24, s46 | 12 |
+| `MER-TERRAIN-workshop-W01` | Atelier | s17, s47, s50 | 12 |
+
+Il reste **536 travaux ouverts, 32 partiellement réalisés et huit résolus dans leur périmètre historique**. Les quatre tâches avancées demandent encore de travailler les parois, les plafonds et la profondeur, puis de confronter ces choix aux sources. La [bible structurée](BIBLE_COMPLETION_20261126.json) conserve l’état complet de la 0.10.6 dans `editionHistory[0]`.
+
+Les quatre PNG ajoutent 8 467 766 octets. Les 154 images précédentes et leurs métadonnées sont conservées. Les [instructions de génération](GENERATION_0_10_7.json) retracent les trois variantes retravaillées pour adoucir les bords. Les fichiers retenus gardent leurs octets bruts.
+
+Les [résultats détaillés](VALIDATION_0_10_7.json) couvrent 135 tests de présentation, six tests de conservation et 350 cas Canvas. Le rendu décode les 158 images et en dessine 146 distinctes pendant ces essais. Les 80 cas de sols intérieurs incluent les 48 nouveaux cas ci-dessus. Chaque salle est vérifiée dans les deux présentations et aux deux niveaux de contraste. La texture reste sous la limite du sol et ne se déplace pas avec l’horloge.
+
+Les neuf contrôles Chromium distinguent le parcours au clavier jusqu’à s03 et les douze sauvegardes de démonstration importées à travers l’interface. Les quatre échecs de chargement provoqués laissent le sol d’origine visible et permettent encore de se déplacer et de sauvegarder. Le parcours intégral et la fidélité canonique 1:1 restent à établir.
 
 ## Édition 0.10.6 — sols médicaux et bureaux, PASS8 du 10 décembre 2026
 

@@ -1,0 +1,1637 @@
+{
+  "schemaVersion": 1,
+  "title": "La Mer des Chagrins — édition visuelle 0.10.7",
+  "date": "2026-12-12",
+  "baseCommit": "682b48f84e6029ed560aed5783fd698105aaeb38",
+  "scope": {
+    "visualVersion": "0.10.7",
+    "simulationVersion": "0.10.0",
+    "pngFiles": 158,
+    "newOriginalPngFiles": 4,
+    "newPngBytes": 8467766,
+    "totalPngBytes": 302509027,
+    "worldRendererMappings": 154,
+    "interfaceOnlyPng": 4,
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false,
+    "fullCampaignPlayed": false
+  },
+  "source": {
+    "visual": {
+      "tests": 135,
+      "passed": 135,
+      "failed": 0,
+      "command": "npm run test:mer-des-chagrins-visual",
+      "logSha256": "cee5ff7516a92c98c749797a2d0e08b6dd2e6ba3febed33c7958b76bbbef81c2"
+    },
+    "recovery": {
+      "command": "npm run test:mer-des-chagrins-recovery",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "logSha256": "d43e447cafff43f60b1077fdb640c79d1ff798ffc7a5b58942c35cd427511dc5",
+      "reconstructedRuntimeRevisions": [
+        "0.10.6",
+        "0.10.5"
+      ]
+    },
+    "metadata": {
+      "command": "python3 -B scripts/verify-mer-sprite-metadata-20261126.py",
+      "verifiedPngFiles": 158,
+      "verifiedBytes": 302509027,
+      "uniquePngHashes": 158,
+      "historicalPngFilesUnchanged": 119,
+      "historicalInventorySha256": "5aaa154ce42483758ffc2693dd117938f3c50fd4f3b50d01c17c3c99d746ee7e",
+      "previousEditionPngAndMetadataUnchanged": 154,
+      "previousEditionAssetRowsSha256": "d5c302b5048a3e4c658200fd16a2276965a5b9bfa22cb4a26b36c66e373c374e",
+      "newThisEditionPngFiles": 4,
+      "newSourcePngFiles": 39,
+      "categories": {
+        "characters": 36,
+        "corpses": 1,
+        "creatures": 2,
+        "decor": 52,
+        "devices": 6,
+        "doors": 5,
+        "effects": 6,
+        "equipment": 20,
+        "objectives": 5,
+        "obstacles": 6,
+        "organic": 1,
+        "parasites": 2,
+        "planets": 1,
+        "stretchers": 2,
+        "terrain": 9,
+        "weapons": 4
+      },
+      "browserGameplayCertified": false
+    },
+    "currentRuntimeManifestSha256": "ed1ba02e1f4643428d58b33c013f0580e98598e6f4cd8e30e93ac03432f03010"
+  },
+  "canvas": {
+    "script": "scripts/qa-mer-visual-canvas-20261126.mjs",
+    "command": "node --expose-gc scripts/qa-mer-visual-canvas-20261126.mjs",
+    "rawReportSha256": "36575ebf63835007bce7ac68fc8320a91389f2203ac8c291360f4e4c3550a10b",
+    "engine": "@napi-rs/canvas",
+    "engineVersion": "0.1.100",
+    "browserJourney": false,
+    "totalCases": 350,
+    "newFloorCases": 48,
+    "counts": {
+      "declared": 158,
+      "loaded": 158,
+      "rooms": 50,
+      "savedRoomCaptures": 8,
+      "poseAndWeaponCases": 24,
+      "locomotionCases": 16,
+      "walkingCases": 8,
+      "restCases": 4,
+      "reducedMotionCases": 4,
+      "detailCases": 38,
+      "detailGroups": {
+        "effect": 6,
+        "lamp": 4,
+        "light-panel": 2,
+        "shutter": 3,
+        "bulkhead": 4,
+        "native-door-fallback": 19
+      },
+      "savedDiagnosticCaptures": 7,
+      "capturedDetailCases": 23,
+      "continuationCases": 11,
+      "editionCases": 35,
+      "capturedEditionCases": 26,
+      "extensionCases": 96,
+      "extensionGroups": {
+        "armed-gait": 36,
+        "device-state": 22,
+        "sensor-state": 5,
+        "weakpoint-state": 6,
+        "frontal-portal": 22,
+        "hive-terrain": 5
+      },
+      "capturedExtensionCases": 38,
+      "interiorTerrainCases": 80,
+      "newAssetKindsDrawn": 4,
+      "previousEditionSourceInventory": 154,
+      "pngKindsDrawn": 146
+    },
+    "checks": {
+      "allImageDimensionsMatch": true,
+      "allImageSourcesUnchanged": true,
+      "immutableCampaignModulesUnchanged": true,
+      "simulationPrototypeUnchanged": true,
+      "targetingArchitectureAndEventAdmissionUnchanged": true,
+      "unmodifiedNativeMethods": [
+        "architecture",
+        "pickTarget",
+        "worldDressing",
+        "lightOverlay",
+        "tacticalOverlay",
+        "addEffect"
+      ],
+      "allRoomStatesUnchangedByRendering": true,
+      "allFixtureSavesUnchangedByRendering": true,
+      "restAndReducedMotionPixelsStable": true,
+      "nativeDoorFallbackPixelsIdentical": true,
+      "sixEffectsUseNativeActionsAndState": true,
+      "armedGaitsRespectActorAndActionScope": true,
+      "completedDeviceNativeLabelsRetained": true,
+      "sensorStatesUseNativeActions": true,
+      "weakpointDestructionUsesNativeDamage": true,
+      "frontalPortalNativeWallsAndLabelsRetained": true,
+      "nativeApproachMarkersFollowPngSurfaces": true,
+      "hiveGroundLimitedToTwoExistingRooms": true,
+      "interiorGroundLimitedToTwentyExistingRooms": true,
+      "interiorGroundBothPresentationsAndContrasts": true,
+      "interiorGroundClockIndependent": true
+    },
+    "newTerrainAssets": [
+      "terrain/decon",
+      "terrain/power",
+      "terrain/relay",
+      "terrain/workshop"
+    ],
+    "floorSheetSha256": "75d11dec2858e1a2d84a75f54f6e8263baa363a0d7513c2f35b24888d9f21f50",
+    "newFloorFixtures": [
+      {
+        "id": "interior-terrain/s13/HYBRID/false",
+        "room": "s13",
+        "kind": "decon",
+        "presentation": "HYBRID",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/decon"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "f8dd61663144ed026014b3d84b51abcc2f4801b68b0b4168cd0ddc5170b4955c",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s13/HYBRID/true",
+        "room": "s13",
+        "kind": "decon",
+        "presentation": "HYBRID",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/decon"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "ab6fa26034a62808a246ac05223de5da1640213859f9746f61e6442f85d35694",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s13/CLASSIC/false",
+        "room": "s13",
+        "kind": "decon",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/decon"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "f8dd61663144ed026014b3d84b51abcc2f4801b68b0b4168cd0ddc5170b4955c",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s13/CLASSIC/true",
+        "room": "s13",
+        "kind": "decon",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/decon"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "ab6fa26034a62808a246ac05223de5da1640213859f9746f61e6442f85d35694",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s16/HYBRID/false",
+        "room": "s16",
+        "kind": "relay",
+        "presentation": "HYBRID",
+        "actualProjection": "DEPTH",
+        "highContrast": false,
+        "drawn": [
+          "terrain/relay"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "aedabc38ab41052d1444e85ace29504ffc8c834f72964f32bfe8706bc558c441",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s16/HYBRID/true",
+        "room": "s16",
+        "kind": "relay",
+        "presentation": "HYBRID",
+        "actualProjection": "DEPTH",
+        "highContrast": true,
+        "drawn": [
+          "terrain/relay"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "9c652acd9e9acef4119b44bfd6ade2ead19291f2fe98402e819ce47d123fbee5",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s16/CLASSIC/false",
+        "room": "s16",
+        "kind": "relay",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/relay"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "aedabc38ab41052d1444e85ace29504ffc8c834f72964f32bfe8706bc558c441",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s16/CLASSIC/true",
+        "room": "s16",
+        "kind": "relay",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/relay"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "9c652acd9e9acef4119b44bfd6ade2ead19291f2fe98402e819ce47d123fbee5",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s17/HYBRID/false",
+        "room": "s17",
+        "kind": "workshop",
+        "presentation": "HYBRID",
+        "actualProjection": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "terrain/workshop"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "44a8d1fc713f2866da553adb75ec8a178878c3fd9ac4cff3c0d6bc5948497984",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s17/HYBRID/true",
+        "room": "s17",
+        "kind": "workshop",
+        "presentation": "HYBRID",
+        "actualProjection": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "terrain/workshop"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "60539f381855c7e98019a01268284c7605d71d04108adcb1b657084244f8c8b9",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s17/CLASSIC/false",
+        "room": "s17",
+        "kind": "workshop",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/workshop"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "44a8d1fc713f2866da553adb75ec8a178878c3fd9ac4cff3c0d6bc5948497984",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s17/CLASSIC/true",
+        "room": "s17",
+        "kind": "workshop",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/workshop"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "60539f381855c7e98019a01268284c7605d71d04108adcb1b657084244f8c8b9",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s18/HYBRID/false",
+        "room": "s18",
+        "kind": "power",
+        "presentation": "HYBRID",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "af68f548d983e82342c4462dfb97fda174685ae9e96328757ab7e7c22d6711fe",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s18/HYBRID/true",
+        "room": "s18",
+        "kind": "power",
+        "presentation": "HYBRID",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b550c556aad8216eb872f4c41b7935fa7a091ed051439c9d53733c36d1800f9a",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s18/CLASSIC/false",
+        "room": "s18",
+        "kind": "power",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "af68f548d983e82342c4462dfb97fda174685ae9e96328757ab7e7c22d6711fe",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s18/CLASSIC/true",
+        "room": "s18",
+        "kind": "power",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b550c556aad8216eb872f4c41b7935fa7a091ed051439c9d53733c36d1800f9a",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s24/HYBRID/false",
+        "room": "s24",
+        "kind": "relay",
+        "presentation": "HYBRID",
+        "actualProjection": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "terrain/relay"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "aedabc38ab41052d1444e85ace29504ffc8c834f72964f32bfe8706bc558c441",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s24/HYBRID/true",
+        "room": "s24",
+        "kind": "relay",
+        "presentation": "HYBRID",
+        "actualProjection": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "terrain/relay"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "9c652acd9e9acef4119b44bfd6ade2ead19291f2fe98402e819ce47d123fbee5",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s24/CLASSIC/false",
+        "room": "s24",
+        "kind": "relay",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/relay"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "aedabc38ab41052d1444e85ace29504ffc8c834f72964f32bfe8706bc558c441",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s24/CLASSIC/true",
+        "room": "s24",
+        "kind": "relay",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/relay"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "9c652acd9e9acef4119b44bfd6ade2ead19291f2fe98402e819ce47d123fbee5",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s34/HYBRID/false",
+        "room": "s34",
+        "kind": "power",
+        "presentation": "HYBRID",
+        "actualProjection": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "af68f548d983e82342c4462dfb97fda174685ae9e96328757ab7e7c22d6711fe",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s34/HYBRID/true",
+        "room": "s34",
+        "kind": "power",
+        "presentation": "HYBRID",
+        "actualProjection": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b550c556aad8216eb872f4c41b7935fa7a091ed051439c9d53733c36d1800f9a",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s34/CLASSIC/false",
+        "room": "s34",
+        "kind": "power",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "af68f548d983e82342c4462dfb97fda174685ae9e96328757ab7e7c22d6711fe",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s34/CLASSIC/true",
+        "room": "s34",
+        "kind": "power",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b550c556aad8216eb872f4c41b7935fa7a091ed051439c9d53733c36d1800f9a",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s41/HYBRID/false",
+        "room": "s41",
+        "kind": "decon",
+        "presentation": "HYBRID",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/decon"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "6be157be6a633c3e8143976a2c83d00a713124bdf7d4b5910030aeaead4b568f",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s41/HYBRID/true",
+        "room": "s41",
+        "kind": "decon",
+        "presentation": "HYBRID",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/decon"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "104251a38c00c1994a1b3e7764f7628f78abca14af5589e1405a108a6bac71e3",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s41/CLASSIC/false",
+        "room": "s41",
+        "kind": "decon",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/decon"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "6be157be6a633c3e8143976a2c83d00a713124bdf7d4b5910030aeaead4b568f",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s41/CLASSIC/true",
+        "room": "s41",
+        "kind": "decon",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/decon"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "104251a38c00c1994a1b3e7764f7628f78abca14af5589e1405a108a6bac71e3",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s42/HYBRID/false",
+        "room": "s42",
+        "kind": "power",
+        "presentation": "HYBRID",
+        "actualProjection": "DEPTH",
+        "highContrast": false,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "af68f548d983e82342c4462dfb97fda174685ae9e96328757ab7e7c22d6711fe",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s42/HYBRID/true",
+        "room": "s42",
+        "kind": "power",
+        "presentation": "HYBRID",
+        "actualProjection": "DEPTH",
+        "highContrast": true,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b550c556aad8216eb872f4c41b7935fa7a091ed051439c9d53733c36d1800f9a",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s42/CLASSIC/false",
+        "room": "s42",
+        "kind": "power",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "af68f548d983e82342c4462dfb97fda174685ae9e96328757ab7e7c22d6711fe",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s42/CLASSIC/true",
+        "room": "s42",
+        "kind": "power",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b550c556aad8216eb872f4c41b7935fa7a091ed051439c9d53733c36d1800f9a",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s46/HYBRID/false",
+        "room": "s46",
+        "kind": "relay",
+        "presentation": "HYBRID",
+        "actualProjection": "DEPTH",
+        "highContrast": false,
+        "drawn": [
+          "terrain/relay"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "aedabc38ab41052d1444e85ace29504ffc8c834f72964f32bfe8706bc558c441",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s46/HYBRID/true",
+        "room": "s46",
+        "kind": "relay",
+        "presentation": "HYBRID",
+        "actualProjection": "DEPTH",
+        "highContrast": true,
+        "drawn": [
+          "terrain/relay"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "9c652acd9e9acef4119b44bfd6ade2ead19291f2fe98402e819ce47d123fbee5",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s46/CLASSIC/false",
+        "room": "s46",
+        "kind": "relay",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/relay"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "aedabc38ab41052d1444e85ace29504ffc8c834f72964f32bfe8706bc558c441",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s46/CLASSIC/true",
+        "room": "s46",
+        "kind": "relay",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/relay"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "9c652acd9e9acef4119b44bfd6ade2ead19291f2fe98402e819ce47d123fbee5",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s47/HYBRID/false",
+        "room": "s47",
+        "kind": "workshop",
+        "presentation": "HYBRID",
+        "actualProjection": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "terrain/workshop"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "44a8d1fc713f2866da553adb75ec8a178878c3fd9ac4cff3c0d6bc5948497984",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s47/HYBRID/true",
+        "room": "s47",
+        "kind": "workshop",
+        "presentation": "HYBRID",
+        "actualProjection": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "terrain/workshop"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "60539f381855c7e98019a01268284c7605d71d04108adcb1b657084244f8c8b9",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s47/CLASSIC/false",
+        "room": "s47",
+        "kind": "workshop",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/workshop"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "44a8d1fc713f2866da553adb75ec8a178878c3fd9ac4cff3c0d6bc5948497984",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s47/CLASSIC/true",
+        "room": "s47",
+        "kind": "workshop",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/workshop"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "60539f381855c7e98019a01268284c7605d71d04108adcb1b657084244f8c8b9",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s48/HYBRID/false",
+        "room": "s48",
+        "kind": "power",
+        "presentation": "HYBRID",
+        "actualProjection": "DEPTH",
+        "highContrast": false,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "af68f548d983e82342c4462dfb97fda174685ae9e96328757ab7e7c22d6711fe",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s48/HYBRID/true",
+        "room": "s48",
+        "kind": "power",
+        "presentation": "HYBRID",
+        "actualProjection": "DEPTH",
+        "highContrast": true,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b550c556aad8216eb872f4c41b7935fa7a091ed051439c9d53733c36d1800f9a",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s48/CLASSIC/false",
+        "room": "s48",
+        "kind": "power",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "af68f548d983e82342c4462dfb97fda174685ae9e96328757ab7e7c22d6711fe",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s48/CLASSIC/true",
+        "room": "s48",
+        "kind": "power",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/power"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b550c556aad8216eb872f4c41b7935fa7a091ed051439c9d53733c36d1800f9a",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s50/HYBRID/false",
+        "room": "s50",
+        "kind": "workshop",
+        "presentation": "HYBRID",
+        "actualProjection": "DEPTH",
+        "highContrast": false,
+        "drawn": [
+          "terrain/workshop"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "44a8d1fc713f2866da553adb75ec8a178878c3fd9ac4cff3c0d6bc5948497984",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s50/HYBRID/true",
+        "room": "s50",
+        "kind": "workshop",
+        "presentation": "HYBRID",
+        "actualProjection": "DEPTH",
+        "highContrast": true,
+        "drawn": [
+          "terrain/workshop"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "60539f381855c7e98019a01268284c7605d71d04108adcb1b657084244f8c8b9",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s50/CLASSIC/false",
+        "room": "s50",
+        "kind": "workshop",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": false,
+        "drawn": [
+          "terrain/workshop"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "44a8d1fc713f2866da553adb75ec8a178878c3fd9ac4cff3c0d6bc5948497984",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      },
+      {
+        "id": "interior-terrain/s50/CLASSIC/true",
+        "room": "s50",
+        "kind": "workshop",
+        "presentation": "CLASSIC",
+        "actualProjection": "SIDE",
+        "highContrast": true,
+        "drawn": [
+          "terrain/workshop"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "60539f381855c7e98019a01268284c7605d71d04108adcb1b657084244f8c8b9",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          230,
+          600,
+          380
+        ],
+        "upperScenePixelsUnchanged": true,
+        "clockIndependent": true
+      }
+    ]
+  },
+  "nativeBrowser": {
+    "chromium": "154.0.8037.57",
+    "productionBuild": false,
+    "counts": {
+      "checks": 9,
+      "passed": 9,
+      "failed": 0,
+      "declaredImportedRooms": 12,
+      "nativeCampaignCompleted": false
+    },
+    "sourceHashes": {
+      "dlc/sea-of-sorrows/src/main.js": "3ade64a967abd10672afac1ed6fda14888b67a288a49f9467b113071a3941825",
+      "dlc/sea-of-sorrows/src/core.js": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d",
+      "dlc/sea-of-sorrows/src/data.js": "09a0b144929bba6892ed66319687fc49d98e59c0fdc3f4405add8dc175aea51c",
+      "dlc/sea-of-sorrows/src/render.js": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+      "dlc/sea-of-sorrows-visual/src/art-pack.js": "d926fae87225d64624039c6b88bdb673e95742f11cf25f19ab22240db3cff3ce",
+      "dlc/sea-of-sorrows-visual/src/png-renderer.js": "5dd9aa10910fbd8faed33201b3012e5eb89516f1887634d0f9fbd3bc30a6a3c1",
+      "dlc/sea-of-sorrows-visual/sprites/terrain/decon.png": "fc93d2370584e31bb4697f406afcc89306f2fb13209b00df9eac99cfbfc4badb",
+      "dlc/sea-of-sorrows-visual/sprites/terrain/power.png": "3dc16b64ef975c712ec2b62f74fa97d3ee7f142d3e750bdce854bb5aa3ed6b7f",
+      "dlc/sea-of-sorrows-visual/sprites/terrain/relay.png": "2a6093e8caf822088468e9380db50874379dc0d79d63d4b8036d3e9423bfedc8",
+      "dlc/sea-of-sorrows-visual/sprites/terrain/workshop.png": "b7aa5555fd15a5d974c94c7a10779b7741e40cc8e9f11e5871b1ee8fe4686a6f"
+    },
+    "sourceBytesUnchanged": true,
+    "driverSha256": "c0f658dc430ad978bc8714ee01ec135793bf01c7d06705f76a11a8748bfbe402",
+    "fixtureDeclaration": {
+      "nativeJourney": "New exploration game through the real UI. Actual keyboard, native door transfer and carottier operation. Read-only game/renderer inspection through existing ?qa hook. No writes to the live game object.",
+      "storage": "One explicitly named unrelated localStorage sentinel. No campaign save is injected into storage.",
+      "importFixtures": "Twelve independent new SoSCore.Game({difficulty:exploration}) instances, each native enter(room) then exportSave(); actual #saveFile import UI is used. Room/campaign progression does not pretend to be played.",
+      "failedImageContext": "A fresh context changes only the four terrain image URLs to declared HTTP404 URLs through actual native Image loading. The gameplay and all other images remain native."
+    },
+    "rawReportSha256": "98d20bf0395f7d7a966664cfcf6121670c232417be4fe99909395732b1c4a3d7",
+    "checks": [
+      {
+        "name": "Real new expedition starts with UI and native initial state",
+        "passed": true
+      },
+      {
+        "name": "Native exterior passage works there and back through keyboard interaction",
+        "passed": true
+      },
+      {
+        "name": "Native carottier operation completes and transfers into existing medical floor",
+        "passed": true
+      },
+      {
+        "name": "Pause gates movement; actual map and codex controls open",
+        "passed": true
+      },
+      {
+        "name": "Actual F6 presentation switch preserves progression",
+        "passed": true
+      },
+      {
+        "name": "Native UI save and real export survive full page reload",
+        "passed": true
+      },
+      {
+        "name": "Visible mobile control moves the player and preserves unrelated storage",
+        "passed": true
+      },
+      {
+        "name": "Twelve declared native save imports consume only their scoped new floor on desktop/mobile",
+        "passed": true
+      },
+      {
+        "name": "Fresh-context real failed terrain images retain native floor, keyboard and save",
+        "passed": true
+      }
+    ],
+    "journey": "Actual UI new expedition, keyboard round trip s01 to s02, native drill operation, transfer to s03, map, Codex, pause, presentation switch, save, export, reload and mobile movement.",
+    "independentSaveImports": [
+      {
+        "room": "s13",
+        "kind": "decon",
+        "presentation": "HYBRID",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "floorDrawsBefore": 168,
+        "floorDrawsAfter": 1176,
+        "otherFloorDrawsUnchanged": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "activeSceneSha256": "23d358edafd6abc026f4e5b4e7705583fca5aa0c7d4fd703a35a39b9eff9ee48",
+        "declaredSaveSha256": "84381991576e99f7479a52e476d4fbce2ed8df384ed3d5fd6f9ed03147e4ee55"
+      },
+      {
+        "room": "s41",
+        "kind": "decon",
+        "presentation": "CLASSIC",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "floorDrawsBefore": 2817,
+        "floorDrawsAfter": 3840,
+        "otherFloorDrawsUnchanged": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "activeSceneSha256": "1a67a81170d95c2598afcb6c94094608fc5cf445f3406e4c752e52c06d8022f3",
+        "declaredSaveSha256": "af93f486c626dca2a3c4df31f620f0c3b8065fcfaa6468d2b45322accc3d2539"
+      },
+      {
+        "room": "s18",
+        "kind": "power",
+        "presentation": "HYBRID",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "floorDrawsBefore": 153,
+        "floorDrawsAfter": 1428,
+        "otherFloorDrawsUnchanged": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "activeSceneSha256": "5b736417a4bc311a290a6e6a410916772c1d4e73c1e3b57b6ec38abcf1fe0846",
+        "declaredSaveSha256": "1ba31c2af66833e79742006e0c60b494d4a4d7465f256cc27e2cc653baf04b84"
+      },
+      {
+        "room": "s34",
+        "kind": "power",
+        "presentation": "CLASSIC",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "floorDrawsBefore": 3324,
+        "floorDrawsAfter": 4380,
+        "otherFloorDrawsUnchanged": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "activeSceneSha256": "77a0648bf2f6f6d666d3e48de13e375c9d829b7918669334bd22852515e03b1a",
+        "declaredSaveSha256": "6ecc28cbfb2b7995c83e62307904be170ac23de42277ec4bf2d19cc5af869af5"
+      },
+      {
+        "room": "s42",
+        "kind": "power",
+        "presentation": "HYBRID",
+        "nativeMode": "DEPTH",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "floorDrawsBefore": 6030,
+        "floorDrawsAfter": 7407,
+        "otherFloorDrawsUnchanged": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "activeSceneSha256": "c90a1c42d72077ce6212224b380afcb023e6f862d0ad302237dc1f5e604b7580",
+        "declaredSaveSha256": "c0272eba9f59f3735db37531890706e3ea5f32f42977d5c5b2bf2532a6994df1"
+      },
+      {
+        "room": "s48",
+        "kind": "power",
+        "presentation": "CLASSIC",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "floorDrawsBefore": 8784,
+        "floorDrawsAfter": 9675,
+        "otherFloorDrawsUnchanged": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "activeSceneSha256": "a53aa805f91d4e0f46cd71c97eb879555afb696bfe7d6cd4c32f894a8083c1c9",
+        "declaredSaveSha256": "ead0f7c523215b2ae4d022097a6af085483390ad316a87faddfbfdddc80a6d1b"
+      },
+      {
+        "room": "s16",
+        "kind": "relay",
+        "presentation": "HYBRID",
+        "nativeMode": "DEPTH",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "floorDrawsBefore": 204,
+        "floorDrawsAfter": 1428,
+        "otherFloorDrawsUnchanged": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "activeSceneSha256": "dd07edb8bb9f5132209c44700ea1d9cff59cd3f43beb2acd37f463b3b0776fcc",
+        "declaredSaveSha256": "fd62644acd5c841dee0272744f3a853cc2948822c6bc2a3ca3d98c95ff767ef6"
+      },
+      {
+        "room": "s24",
+        "kind": "relay",
+        "presentation": "CLASSIC",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "floorDrawsBefore": 3603,
+        "floorDrawsAfter": 4659,
+        "otherFloorDrawsUnchanged": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "activeSceneSha256": "a374c54fe224089f3643f1ab365b68c88f8b41cc817fac1e4b0401952841c37e",
+        "declaredSaveSha256": "074579051a28951fe3cb5abc890257e0694f52e8400403a33d36b59997c3bbd6"
+      },
+      {
+        "room": "s46",
+        "kind": "relay",
+        "presentation": "HYBRID",
+        "nativeMode": "DEPTH",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "floorDrawsBefore": 6258,
+        "floorDrawsAfter": 7650,
+        "otherFloorDrawsUnchanged": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "activeSceneSha256": "51ccf79b0f27a9c24fb204b1ecb63d118c68ffd5956a494c3d4d6d6e9f619bfc",
+        "declaredSaveSha256": "7d54367e2971bc0e626696d38cde13a061dbab8900f96bcf54fc61e8eec4ef0e"
+      },
+      {
+        "room": "s17",
+        "kind": "workshop",
+        "presentation": "CLASSIC",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "floorDrawsBefore": 0,
+        "floorDrawsAfter": 825,
+        "otherFloorDrawsUnchanged": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "activeSceneSha256": "71789aa1ccb035062b90e881e477a479e0ffa60d3b64a8c6714180ec33575da6",
+        "declaredSaveSha256": "15d7fea385b8cad7c9ada00994ccdd1c3de2aca551502e22b2fddd75b5ab096d"
+      },
+      {
+        "room": "s47",
+        "kind": "workshop",
+        "presentation": "HYBRID",
+        "nativeMode": "HYBRID",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "floorDrawsBefore": 2421,
+        "floorDrawsAfter": 3747,
+        "otherFloorDrawsUnchanged": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "activeSceneSha256": "d3022b8ae102c3d1f1a03b2f8a184b63b3132614adb183b7da3b3d11fabb0a5b",
+        "declaredSaveSha256": "c59bac176d1fa81b0f95f3753a86675721bc6ce6fd80d3d95e40b145cc50d6c0"
+      },
+      {
+        "room": "s50",
+        "kind": "workshop",
+        "presentation": "CLASSIC",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "floorDrawsBefore": 5940,
+        "floorDrawsAfter": 6864,
+        "otherFloorDrawsUnchanged": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "activeSceneSha256": "d9b216645712c2818bc9199c70ea2d6399245a9e1d1ba1640b040254e331f078",
+        "declaredSaveSha256": "9af5103e862a624e92affd7274234786d2839c37de66fa3b255c69b67003a204"
+      }
+    ],
+    "activeSceneCaptureDriverSha256": "9741d9042033e0fdf27ccb1c528130a2e5eb538ec42fd0bdc0b3249e0d8622f0",
+    "activeSceneScope": "Twelve additional unpaused browser captures after the same independent saves were imported through the UI. The primary browser receipt includes the pause overlay after each import.",
+    "failedImageFixtures": [
+      {
+        "room": "s13",
+        "assetStatus": "failed",
+        "newFloorImageDraws": 0,
+        "nativeFloorCalls": 32,
+        "keyboardBeforeX": 180,
+        "keyboardAfterX": 221,
+        "uiSaveRestoresRoom": "s13"
+      },
+      {
+        "room": "s18",
+        "assetStatus": "failed",
+        "newFloorImageDraws": 0,
+        "nativeFloorCalls": 135,
+        "keyboardBeforeX": 180,
+        "keyboardAfterX": 234.67350000000016,
+        "uiSaveRestoresRoom": "s18"
+      },
+      {
+        "room": "s16",
+        "assetStatus": "failed",
+        "newFloorImageDraws": 0,
+        "nativeFloorCalls": 247,
+        "keyboardBeforeX": 180,
+        "keyboardAfterX": 258.57649999999984,
+        "uiSaveRestoresRoom": "s16"
+      },
+      {
+        "room": "s17",
+        "assetStatus": "failed",
+        "newFloorImageDraws": 0,
+        "nativeFloorCalls": 341,
+        "keyboardBeforeX": 180,
+        "keyboardAfterX": 231.25,
+        "uiSaveRestoresRoom": "s17"
+      }
+    ],
+    "declaredHttp404": 4,
+    "pageErrors": [],
+    "failedRequests": [],
+    "consoleDiagnostics": "Four intentionally missing floor textures and one automatic /favicon.ico request returned HTTP 404 on the isolated static source server. No other HTTP failures were logged."
+  },
+  "scopeLimits": [
+    "Source tests and real browser inputs cover a limited part of the campaign. No production build or offline qualification is claimed here.",
+    "Materials are based on native project palette samples. Wall textures, ceilings, room architecture and direct comparison with the complete novel remain open.",
+    "Screenshots and raw reports were generated in the work directory. Only digests and scoped results are included."
+  ]
+}

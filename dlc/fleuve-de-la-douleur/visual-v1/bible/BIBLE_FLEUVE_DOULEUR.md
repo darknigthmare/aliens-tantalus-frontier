@@ -6,7 +6,7 @@ Profils humains et créatures natifs, lieux, props et placements, équipements, 
 
 ## État de production
 
-**279 fiches**, **104 PNG runtime**, **8 illustrations de production**, **171 fiches sans image du sujet**, **170 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **108 PNG runtime**, **8 illustrations de production**, **167 fiches sans image du sujet**, **166 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
 Définition, génération, intégration et validations restent distinctes. Les illustrations de production servent à la bible ; leur présence ne modifie pas l’intégration en jeu. Aucun statut de fidélité 1:1 n’est certifié.
 
@@ -15,7 +15,7 @@ Définition, génération, intégration et validations restent distinctes. Les i
 | Personnages et créatures | 45 | 28 | 1 | 1 | 16 | 16 |
 | Lieux | 52 | 0 | 3 | 2 | 50 | 49 |
 | Armes et équipements | 27 | 15 | 0 | 0 | 12 | 12 |
-| Props et mobilier | 112 | 57 | 1 | 1 | 54 | 54 |
+| Props et mobilier | 112 | 61 | 1 | 1 | 50 | 50 |
 | Véhicules | 5 | 0 | 1 | 1 | 4 | 4 |
 | Vaisseaux | 5 | 0 | 1 | 1 | 4 | 4 |
 | Terrains et matériaux | 31 | 0 | 1 | 1 | 30 | 30 |
@@ -5341,7 +5341,7 @@ Support mural ou suspendu pour réseaux. 14 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Chemin de câbles mural à onze brides. Les faisceaux visibles distinguent ce modèle du cache de ventilation procédural. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -5349,17 +5349,16 @@ Support mural ou suspendu pour réseaux. 14 placement(s) de base.
 
 **Localisation :** Salle des archives ; Magasin de fret ; Distribution électrique ; Station de pompage ; Galerie technique ; Processeur six ; Monte-charge du processeur ; Soubassements envahis ; Galerie du refroidissement ; Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Relais de communications ; Terrasse des antennes
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-66,"right":66,"top":-175,"bottom":-123,"width":132,"height":52,"centerX":0,"mountHeight":123},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-cable-tray](../assets/prop-cable-tray.png) — 1254 × 1254, pose static, ancre 627.5/857
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -6342,7 +6341,7 @@ Instrument relié à un circuit de pression. 6 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Cadran à douze graduations et deux aiguilles aux orientations du dessin natif. Le contour du nouveau cadran est très légèrement ovale. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -6350,17 +6349,16 @@ Instrument relié à un circuit de pression. 6 placement(s) de base.
 
 **Localisation :** Distribution électrique ; Station de pompage ; Galerie technique ; Processeur six ; Monte-charge du processeur ; Dérivation des eaux grises
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-25,"right":25,"top":-159,"bottom":-109,"width":50,"height":50,"centerX":0,"mountHeight":109},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-gauge](../assets/prop-gauge.png) — 1254 × 1254, pose static, ancre 622/1100
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -7192,7 +7190,7 @@ Objet d’usage quotidien des postes civils. 6 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Tasse du décor avec ouverture elliptique et anse carrée à droite. Cet objet ne remplace jamais la tasse portée par un résident. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -7200,17 +7198,16 @@ Objet d’usage quotidien des postes civils. 6 placement(s) de base.
 
 **Localisation :** Logement des Jorden ; Réfectoire ; Centre de loisirs ; Cache des conduits ; Office de la cuisine ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-9,"right":17,"top":-23,"bottom":0,"width":26,"height":23,"centerX":4,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-mug](../assets/prop-mug.png) — 1254 × 1254, pose static, ancre 631.5/1021
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -9171,7 +9168,7 @@ Grille fixée à une bouche ou un conduit. 13 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Grille murale à onze évidements verticaux. Le corps illustré est un peu moins haut que le dessin natif à largeur égale. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -9179,17 +9176,16 @@ Grille fixée à une bouche ou un conduit. 13 placement(s) de base.
 
 **Localisation :** Sas des arrivants ; Logement des Jorden ; Laboratoire de la Compagnie ; Salle des archives ; Galerie technique ; Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Cache des conduits ; Navette de la Compagnie ; Buanderie ; Relais de communications ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-66,"right":66,"top":-175,"bottom":-123,"width":132,"height":52,"centerX":0,"mountHeight":123},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-vent-cover](../assets/prop-vent-cover.png) — 1999 × 786, pose static, ancre 999.5/666
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**

@@ -1206,7 +1206,7 @@
   "unrecovered": [
     "Version 0.10 locale mentionnée dans le suivi ; aucun fichier source ni paquet sauvegardé retrouvé."
   ],
-  "visualManifestSha256": "d89b3b2fac3286d9ce35b67501677828cb41e84b7a78e44079e2924da175042b",
+  "visualManifestSha256": "ffdc475d6463fd14e612a57f0faaa3bf8c60d625b095edc49669bb9cec53efc0",
   "visualAssets": [
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-idle-right.png",
@@ -1623,6 +1623,22 @@
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-cable.png",
       "sha256": "87169b09168e6f5211de984dbae9a401d3655e461225cb9f127cbd20c097e4a9"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-gauge.png",
+      "sha256": "ed6ac3f6983022f8bfbc572e5481714e8e6d7b5c146ae95184d9bdc2f7295640"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-mug.png",
+      "sha256": "f232d4239d8c24b63e57611b87e8bf1209bed8447082c4d46384816242882be6"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-vent-cover.png",
+      "sha256": "e5ede3f1e6576b7b10a5cf14f3b2e47353a3a4615d3daf51e6ca1cd5a68dc29f"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-cable-tray.png",
+      "sha256": "1b760daba12fa6bfa9140112277662fa22baa6cbf53078481d0d8408d4f322f7"
     }
   ]
 }

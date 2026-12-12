@@ -2422,8 +2422,8 @@
     },
     {
       "path": "src/oth-v1/oth-art-pass8.js",
-      "sizeBytes": 2811,
-      "sha256": "9e0bd7913df5ff4a81463b221deb978535cebbaecdf21a916e148cfe2085deea",
+      "sizeBytes": 3959,
+      "sha256": "2065d194ac222ff774a0be18697944dd7b65be4c7c4736935f40398df3a58464",
       "sourcePath": null,
       "adapted": true
     },
@@ -2445,6 +2445,34 @@
       "path": "dlc/alien-hors-des-ombres/art-pass8/barrel.png",
       "sizeBytes": 905326,
       "sha256": "6466dcabd2a4e91070ebf4a93636af1b098c6612917f59c7aec7b9d9648c2746",
+      "sourcePath": null,
+      "adapted": true
+    },
+    {
+      "path": "dlc/alien-hors-des-ombres/art-pass9/rack.png",
+      "sizeBytes": 612857,
+      "sha256": "07be81a601dca031708aa259dfdf08b21a97ff9d316457fbd7adc6360bbce87b",
+      "sourcePath": null,
+      "adapted": true
+    },
+    {
+      "path": "dlc/alien-hors-des-ombres/art-pass9/crate.png",
+      "sizeBytes": 2085373,
+      "sha256": "9f286d7e5a3d2b21889c041d09b3a188064cdfcfdce8dd07fa39b7c48e228173",
+      "sourcePath": null,
+      "adapted": true
+    },
+    {
+      "path": "dlc/alien-hors-des-ombres/art-pass9/cabinet.png",
+      "sizeBytes": 833699,
+      "sha256": "83df8647bbb8efd2b8831fb1ca825513762aede3ede70ddf1e62a3423920e398",
+      "sourcePath": null,
+      "adapted": true
+    },
+    {
+      "path": "dlc/alien-hors-des-ombres/art-pass9/chair.png",
+      "sizeBytes": 335511,
+      "sha256": "753f6d41e01a545b67e641f1314c15a96a7468210df67081c289b49a8ddc0977",
       "sourcePath": null,
       "adapted": true
     }
@@ -2508,12 +2536,25 @@
     }
   ],
   "presentation": {
-    "revision": "pass8-20261210",
-    "newOriginalPngs": 3,
+    "revision": "pass9-20261212",
+    "newOriginalPngs": 4,
     "historicalRuntimeRowsSha256": "94bf73cd0812d2ea9ba8f5b075f36386d4e10c6dc154465ad28ed6175646c7d6",
     "sourceRuntimePreservedExceptPresentationHook": true,
     "nativeVersion": "0.10.0",
     "recoveredV011Claimed": false,
-    "canonicalOneToOneCertified": false
-  }
+    "canonicalOneToOneCertified": false,
+    "totalOriginalPngs": 7,
+    "additionalPlacements": 38
+  },
+  "presentationHistory": [
+    {
+      "revision": "pass8-20261210",
+      "newOriginalPngs": 3,
+      "historicalRuntimeRowsSha256": "94bf73cd0812d2ea9ba8f5b075f36386d4e10c6dc154465ad28ed6175646c7d6",
+      "sourceRuntimePreservedExceptPresentationHook": true,
+      "nativeVersion": "0.10.0",
+      "recoveredV011Claimed": false,
+      "canonicalOneToOneCertified": false
+    }
+  ]
 }

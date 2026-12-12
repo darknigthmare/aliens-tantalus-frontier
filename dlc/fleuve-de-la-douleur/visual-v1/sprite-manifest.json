@@ -2929,6 +2929,118 @@
         "status": "native-renderer-project-adaptation",
         "note": "Faisceau de câble sous gaine à quatre attaches ; silhouette native partagée avec la conduite, matière différenciée par adaptation. Neuf occurrences décoratives seulement. Aucune fidélité filmique ou romanesque 1:1 certifiée."
       }
+    },
+    {
+      "id": "prop-gauge",
+      "file": "assets/prop-gauge.png",
+      "category": "prop",
+      "targetIds": [
+        "gauge"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 50,
+      "bounds": {
+        "x": 158,
+        "y": 149,
+        "w": 928,
+        "h": 951
+      },
+      "anchor": {
+        "x": 622.0,
+        "y": 1100
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "ed6ac3f6983022f8bfbc572e5481714e8e6d7b5c146ae95184d9bdc2f7295640",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Cadran à douze graduations et deux aiguilles aux orientations du dessin natif. Le contour du nouveau cadran est très légèrement ovale. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-mug",
+      "file": "assets/prop-mug.png",
+      "category": "prop",
+      "targetIds": [
+        "mug"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 23,
+      "bounds": {
+        "x": 206,
+        "y": 285,
+        "w": 851,
+        "h": 736
+      },
+      "anchor": {
+        "x": 631.5,
+        "y": 1021
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "f232d4239d8c24b63e57611b87e8bf1209bed8447082c4d46384816242882be6",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Tasse du décor avec ouverture elliptique et anse carrée à droite. Cet objet ne remplace jamais la tasse portée par un résident. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-vent-cover",
+      "file": "assets/prop-vent-cover.png",
+      "category": "prop",
+      "targetIds": [
+        "vent-cover"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 52,
+      "bounds": {
+        "x": 178,
+        "y": 100,
+        "w": 1643,
+        "h": 566
+      },
+      "anchor": {
+        "x": 999.5,
+        "y": 666
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "e5ede3f1e6576b7b10a5cf14f3b2e47353a3a4615d3daf51e6ca1cd5a68dc29f",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Grille murale à onze évidements verticaux. Le corps illustré est un peu moins haut que le dessin natif à largeur égale. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-cable-tray",
+      "file": "assets/prop-cable-tray.png",
+      "category": "prop",
+      "targetIds": [
+        "cable-tray"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 52,
+      "bounds": {
+        "x": 199,
+        "y": 522,
+        "w": 857,
+        "h": 335
+      },
+      "anchor": {
+        "x": 627.5,
+        "y": 857
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "1b760daba12fa6bfa9140112277662fa22baa6cbf53078481d0d8408d4f322f7",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Chemin de câbles mural à onze brides. Les faisceaux visibles distinguent ce modèle du cache de ventilation procédural. Matières interprétées à partir des références Canvas du projet."
+      }
     }
   ]
 }

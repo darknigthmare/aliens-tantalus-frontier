@@ -2,6 +2,12 @@
 
 [Retour à l'index des DLC](../DLC_INDEX_20261126.md)
 
+## Continuation 0.10.7 — PASS9 du 12 décembre 2026
+
+Quatre nouveaux PNG couvrent les sols de décontamination, d’alimentation électrique, des relais et des ateliers dans douze salles. La galerie présente **158 images pour 302 509 027 octets**. Les 154 images précédentes et leurs métadonnées restent intactes. Les matériaux reprennent la palette des dessins Canvas du projet. Les murs, les plafonds et la profondeur restent à traiter.
+
+La [bible détaillée](../../mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.md) conserve **239 fiches et 576 travaux**, dont 536 ouverts, 32 partiellement réalisés et huit résolus dans leur ancien périmètre. Les [contrôles](../../mer-des-chagrins-20261126/VALIDATION_0_10_7.json) portent sur 350 cas Canvas, dont 48 nouveaux, et neuf vérifications dans Chromium. Le parcours au clavier a rejoint s03. Les douze autres salles ont été examinées par import de sauvegardes de démonstration. La campagne intégrale et la fidélité canonique 1:1 restent à vérifier.
+
 ## Continuation 0.10.6 — PASS8 du 10 décembre 2026
 
 **154 PNG uniques, dont deux nouveaux sols, pour 294 041 261 octets.** Le lot illustre le matériau médical des salles s03, s06, s38, s40, s45 et s49 et celui des bureaux s04 et s08. Les positions dans le monde, le clip du sol, les deux présentations natives, les murs, plafonds, obstacles, acteurs, seuils et objectifs restent ceux de la campagne 0.10.0. Les 152 PNG et leurs lignes complètes de métadonnées antérieures sont préservés.

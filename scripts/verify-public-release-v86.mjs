@@ -73,6 +73,9 @@ import { publicVoyageNavigationPathAdmissionV192, verifyPublicVoyageNavigationV1
 import { publicConfrontationArtPathAdmissionV192, verifyPublicConfrontationArtV192 } from './public-confrontation-art-v192.mjs';
 import { publicBioforgePortraitPathAdmissionV193, verifyPublicBioforgePortraitsV193 } from './public-bioforge-portraits-v193.mjs';
 import { publicHiveWorldGanglionPathAdmissionPass8, verifyPublicHiveWorldGanglionAdmissionsPass8 } from './public-hive-world-ganglion-admissions-pass8.mjs';
+import { publicAnnexArtPathAdmissionPass9, verifyPublicAnnexArtPass9 } from './public-annex-art-pass9.mjs';
+import { publicHiveWorldOrgansPathAdmissionPass9, verifyPublicHiveWorldOrgansPass9 } from './public-hive-world-organs-pass9.mjs';
+import { publicRouteDepotArtPathAdmissionPass9, verifyPublicRouteDepotArtPass9 } from './public-route-depot-art-pass9.mjs';
 import { publicStoryDossierArtPathAdmissionV188, verifyPublicStoryDossierArtV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189, verifyPublicStoryDossierArtV189 } from './public-story-dossier-art-v189.mjs';
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
@@ -2058,7 +2061,23 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
   'assets/openai/sprites/avp2004-reference-v002/queen-machine-avp2004-v001.png'
 ]);
 
+const BIBLES_SOURCE_ONLY_PASS9_20261212 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS9_20261212.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS9_20261212.xlsx',
+  'docs/development/ANNEX_ART_PASS9_20261212.json',
+  'docs/development/HIVE_WORLD_ORGANS_PASS9_20261212.json',
+  'docs/development/ROUTE_DEPOT_ART_PASS9_20261212.json',
+  'docs/development/HORS_DES_OMBRES_ART_PASS9_20261212.json',
+  'scripts/verify-bibles-continuation-pass9-20261212.mjs',
+  'scripts/verify-route-depot-art-pass9.mjs',
+  'scripts/public-annex-art-pass9.mjs',
+  'scripts/public-hive-world-organs-pass9.mjs',
+  'scripts/public-route-depot-art-pass9.mjs',
+]);
+
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
+  if (built && typeof path === 'string' && (path === 'scripts' || path.startsWith('scripts/'))) return false;
+  if (BIBLES_SOURCE_ONLY_PASS9_20261212.has(path)) return !built && !directory;
   const aliensFurnitureAdmissionV131 = publicAliensFurniturePathAdmissionV131(path, { directory, built });
   if (aliensFurnitureAdmissionV131 !== null) return aliensFurnitureAdmissionV131;
   if (path === 'modules/aliens-1986/v131' || path === 'docs/development/aliens-1986-raster-v131') return directory && !built;
@@ -2214,6 +2233,12 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (bioforgePortraitAdmissionV193 !== null) return bioforgePortraitAdmissionV193;
   const hiveWorldGanglionAdmissionPass8 = publicHiveWorldGanglionPathAdmissionPass8(path, { directory, built });
   if (hiveWorldGanglionAdmissionPass8 !== null) return hiveWorldGanglionAdmissionPass8;
+  const annexPass9 = publicAnnexArtPathAdmissionPass9(path, { directory, built });
+  if (annexPass9 !== null) return annexPass9;
+  const hiveWorldOrgansPass9 = publicHiveWorldOrgansPathAdmissionPass9(path, { directory, built });
+  if (hiveWorldOrgansPass9 !== null) return hiveWorldOrgansPass9;
+  const routeDepotPass9 = publicRouteDepotArtPathAdmissionPass9(path, { directory, built });
+  if (routeDepotPass9 !== null) return routeDepotPass9;
   const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(path, { directory });
   if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
   const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(path, { directory });
@@ -2316,6 +2341,12 @@ const BIBLES_SOURCE_METADATA_PASS8_20261210 = new Map([
   ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "372307d8122f1daa293eb4af831d84c17b35f8393017a06a88636589b5d30fd5"],
 ]);
 
+const BIBLES_SOURCE_METADATA_PASS9_20261212 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '29f7cc489fba9e24ba64ecf37bbe9f32b733198c8d89776fee910894806d65f1'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '026784e4e213f40cb2212b7170e6c65ed284c6a4c28265edfe6f6855f3452d1d'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '55d90c59d582900c386737a81e2ded4d4ac4ecd6266834f96f7f999253434435'],
+]);
+
 export async function verifyPublicReleaseV86(root = process.cwd(), { built = basename(resolve(root)) === 'dist' } = {}) {
   const validation = validateContent();
   assert.equal(validation.ok, true, `Gameplay registry invalid: ${validation.failures.join(', ')}`);
@@ -2377,7 +2408,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
         assert.equal(digest, AI_TOOLS_FILE_SHA256_V188.get(path), `Unreviewed AI tooling bytes: ${path}`);
         continue;
       }
-      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
+      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS9_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
       if (!built && reviewedBibleMetadata) {
         const digest = createHash('sha256').update(await readFile(join(directory, entry.name))).digest('hex');
         assert.equal(digest, reviewedBibleMetadata, 'Changed bible generation provenance: ' + path);
@@ -2436,6 +2467,9 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicConfrontationArtV192(root, { strict: true });
   await verifyPublicBioforgePortraitsV193(root, { strict: true });
   await verifyPublicHiveWorldGanglionAdmissionsPass8(root, { strict: true });
+  await verifyPublicAnnexArtPass9(root, { strict: true });
+  await verifyPublicHiveWorldOrgansPass9(root, { strict: true });
+  await verifyPublicRouteDepotArtPass9(root, { strict: true });
   await verifyPublicStoryDossierArtV188(root);
   await verifyPublicStoryDossierArtV189(root);
   await verifyCampaignArtAdmissionsV180(root);

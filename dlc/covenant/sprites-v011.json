@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.25.0",
+  "release": "0.26.0",
   "sourceModuleVersion": "0.10.0",
   "verified1to1": false,
   "assets": [
@@ -4906,6 +4906,190 @@
       "actors": [
         "walter-nave",
         "synthetic-return"
+      ]
+    },
+    {
+      "id": "prop-landing-fieldradio",
+      "kind": "prop",
+      "key": "landing-f10-fieldradio",
+      "state": "idle",
+      "path": "/assets/openai/sprites/alien-covenant-v026/prop-landing-fieldradio.png",
+      "width": 977,
+      "height": 1610,
+      "bytes": 1632803,
+      "sha256": "c596f12bcc9888ddea90a5179b29a0f00eec199c054974a78be665bd73612e52",
+      "alphaBounds": [
+        94,
+        38,
+        877,
+        1573
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        485.5,
+        1573
+      ],
+      "logicalHeight": 100,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Project scenery, non-solid native occurrences only. Film fidelity is not certified.",
+      "rooms": [
+        "landing"
+      ],
+      "instances": [
+        "landing-f10-fieldradio"
+      ]
+    },
+    {
+      "id": "prop-landing-cargo-crate",
+      "kind": "prop",
+      "key": "landing-detail-2",
+      "state": "idle",
+      "path": "/assets/openai/sprites/alien-covenant-v026/prop-landing-cargo-crate.png",
+      "width": 1586,
+      "height": 992,
+      "bytes": 2626678,
+      "sha256": "4d6b12f90b497faadd23c4cd035925056be1d99990f8a092d8c02124f0d10ef2",
+      "alphaBounds": [
+        54,
+        161,
+        1534,
+        857
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        794.0,
+        857
+      ],
+      "logicalHeight": 100,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Project scenery, non-solid native occurrences only. Film fidelity is not certified.",
+      "rooms": [
+        "landing"
+      ],
+      "instances": [
+        "landing-detail-2"
+      ]
+    },
+    {
+      "id": "world-planet4-fern-crown",
+      "kind": "prop",
+      "key": "landing-detail-3",
+      "state": "idle",
+      "path": "/assets/openai/sprites/alien-covenant-v026/world-planet4-fern-crown.png",
+      "width": 1635,
+      "height": 962,
+      "bytes": 1952133,
+      "sha256": "8eed404365eecc1919ecc5292f04c27022ea80a86e494c81f12fa828c77e75e1",
+      "alphaBounds": [
+        56,
+        106,
+        1586,
+        896
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        821.0,
+        896
+      ],
+      "logicalHeight": 100,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Project scenery, non-solid native occurrences only. Film fidelity is not certified.",
+      "rooms": [
+        "landing",
+        "forest",
+        "garden",
+        "aqueduct",
+        "windfall",
+        "sporehollow"
+      ],
+      "instances": [
+        "landing-detail-3",
+        "forest-detail-2",
+        "garden-detail-2",
+        "aqueduct-v7-p14",
+        "windfall-v8-p6",
+        "sporehollow-v8-p7"
+      ]
+    },
+    {
+      "id": "world-planet4-fern-spread",
+      "kind": "prop",
+      "key": "forest-detail-4",
+      "state": "idle",
+      "path": "/assets/openai/sprites/alien-covenant-v026/world-planet4-fern-spread.png",
+      "width": 1774,
+      "height": 887,
+      "bytes": 1536623,
+      "sha256": "2df0a6e0576990eb0e96d0311d5db7d3d5a466e8ad5f8ddd59fe883a6d44a7b7",
+      "alphaBounds": [
+        55,
+        149,
+        1721,
+        789
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        888.0,
+        789
+      ],
+      "logicalHeight": 100,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Project scenery, non-solid native occurrences only. Film fidelity is not certified.",
+      "rooms": [
+        "forest",
+        "aqueduct",
+        "windfall",
+        "sporehollow"
+      ],
+      "instances": [
+        "forest-detail-4",
+        "aqueduct-v7-p15",
+        "windfall-v8-p7",
+        "sporehollow-v8-p6"
+      ]
+    },
+    {
+      "id": "world-planet4-driftwood",
+      "kind": "prop",
+      "key": "landing-detail-4",
+      "state": "idle",
+      "path": "/assets/openai/sprites/alien-covenant-v026/world-planet4-driftwood.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1734410,
+      "sha256": "6bc90c7d8c31113a8e292a0b0a19b28a74b979552201468a72a6bb3adeeafdd7",
+      "alphaBounds": [
+        55,
+        208,
+        2122,
+        622
+      ],
+      "alphaThreshold": 32,
+      "anchor": [
+        1088.5,
+        622
+      ],
+      "logicalHeight": 100,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "note": "Project scenery, non-solid native occurrences only. Film fidelity is not certified.",
+      "rooms": [
+        "landing",
+        "forest",
+        "reeds",
+        "windfall",
+        "sporehollow"
+      ],
+      "instances": [
+        "landing-detail-4",
+        "forest-detail-3",
+        "reeds-detail-5",
+        "windfall-v8-p12",
+        "sporehollow-v8-p12"
       ]
     }
   ],

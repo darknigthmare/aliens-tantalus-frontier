@@ -10,7 +10,7 @@
     "rebuildMode": "local_png_bytes_verified",
     "currentSourceHashes": {
       "model": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
-      "manifest": "d89b3b2fac3286d9ce35b67501677828cb41e84b7a78e44079e2924da175042b",
+      "manifest": "ffdc475d6463fd14e612a57f0faaa3bf8c60d625b095edc49669bb9cec53efc0",
       "notes": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
       "production": "a10078b3ce8a9ce3d173cb1faf8e2325975967019d3a9aad3f5d79ce5a60f7a9"
     }
@@ -94,17 +94,17 @@
       "terrains": 31,
       "planetes": 2
     },
-    "pngFiles": 104,
-    "recordsWithPng": 100,
-    "recordsWithoutPng": 179,
+    "pngFiles": 108,
+    "recordsWithPng": 104,
+    "recordsWithoutPng": 175,
     "productionPngFiles": 8,
     "recordsWithProductionPng": 9,
     "recordsWithPrimaryProductionPng": 8,
     "recordsWithProductionContextOnly": 1,
-    "recordsWithAnyPng": 109,
-    "recordsWithoutAnyPng": 170,
-    "recordsWithDedicatedPng": 108,
-    "recordsWithoutDedicatedPng": 171,
+    "recordsWithAnyPng": 113,
+    "recordsWithoutAnyPng": 166,
+    "recordsWithDedicatedPng": 112,
+    "recordsWithoutDedicatedPng": 167,
     "imageCoverageByCategory": {
       "personnages": {
         "runtime": 28,
@@ -128,11 +128,11 @@
         "withoutDedicated": 12
       },
       "props": {
-        "runtime": 57,
+        "runtime": 61,
         "production": 1,
         "productionSubject": 1,
-        "withoutAny": 54,
-        "withoutDedicated": 54
+        "withoutAny": 50,
+        "withoutDedicated": 50
       },
       "vehicules": {
         "runtime": 0,
@@ -15091,7 +15091,7 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Chemin de câbles mural à onze brides. Les faisceaux visibles distinguent ce modèle du cache de ventilation procédural. Matières interprétées à partir des références Canvas du projet.",
       "gameplay": "Décor sans collision pour ses instances de base. ",
       "locations": [
         "records",
@@ -15110,7 +15110,16 @@
         "aerial"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -66,
+          "right": 66,
+          "top": -175,
+          "bottom": -123,
+          "width": 132,
+          "height": 52,
+          "centerX": 0,
+          "mountHeight": 123
+        },
         "physicalFootprints": [],
         "units": "coordonnees_logiques ; z = profondeur_normalisee"
       },
@@ -15273,15 +15282,31 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "records-detail-2",
+          "stores-detail-4",
+          "power-detail-4",
+          "pump-detail-4",
+          "service-detail-3",
+          "processor6-detail-4",
+          "lift-detail-2",
+          "hive-detail-4",
+          "coolant-detail-4",
+          "vent_hab-detail-2",
+          "vent_med-detail-2",
+          "vent_survey-detail-2",
+          "relay-detail-2",
+          "aerial-set-8"
+        ],
         "mounts": [
           "floor",
           "wall"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-cable-tray"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
       "acceptance": [
@@ -15291,9 +15316,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -15301,7 +15326,41 @@
       "nativeId": "prop-cable-tray",
       "category": "props",
       "name": "Chemin de câbles",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-cable-tray",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-cable-tray.png",
+          "sha256": "1b760daba12fa6bfa9140112277662fa22baa6cbf53078481d0d8408d4f322f7",
+          "bytes": 584375,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 199,
+            "y": 522,
+            "w": 857,
+            "h": 335
+          },
+          "anchor": {
+            "x": 627.5,
+            "y": 857
+          },
+          "displayHeight": 52,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Chemin de câbles mural à onze brides. Les faisceaux visibles distinguent ce modèle du cache de ventilation procédural. Matières interprétées à partir des références Canvas du projet."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {
@@ -18475,7 +18534,7 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Cadran à douze graduations et deux aiguilles aux orientations du dessin natif. Le contour du nouveau cadran est très légèrement ovale. Matières interprétées à partir des références Canvas du projet.",
       "gameplay": "Décor sans collision pour ses instances de base. ",
       "locations": [
         "power",
@@ -18486,7 +18545,16 @@
         "drain"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -25,
+          "right": 25,
+          "top": -159,
+          "bottom": -109,
+          "width": 50,
+          "height": 50,
+          "centerX": 0,
+          "mountHeight": 109
+        },
         "physicalFootprints": [],
         "units": "coordonnees_logiques ; z = profondeur_normalisee"
       },
@@ -18561,15 +18629,23 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "power-detail-0",
+          "pump-detail-0",
+          "service-detail-0",
+          "processor6-detail-0",
+          "lift-detail-3",
+          "drain-set-2"
+        ],
         "mounts": [
           "wall",
           "floor"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-gauge"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
       "acceptance": [
@@ -18579,9 +18655,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -18589,7 +18665,41 @@
       "nativeId": "prop-gauge",
       "category": "props",
       "name": "Manomètre",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-gauge",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-gauge.png",
+          "sha256": "ed6ac3f6983022f8bfbc572e5481714e8e6d7b5c146ae95184d9bdc2f7295640",
+          "bytes": 1233469,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 158,
+            "y": 149,
+            "w": 928,
+            "h": 951
+          },
+          "anchor": {
+            "x": 622,
+            "y": 1100
+          },
+          "displayHeight": 50,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Cadran à douze graduations et deux aiguilles aux orientations du dessin natif. Le contour du nouveau cadran est très légèrement ovale. Matières interprétées à partir des références Canvas du projet."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {
@@ -21097,7 +21207,7 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Tasse du décor avec ouverture elliptique et anse carrée à droite. Cet objet ne remplace jamais la tasse portée par un résident. Matières interprétées à partir des références Canvas du projet.",
       "gameplay": "Décor sans collision pour ses instances de base. ",
       "locations": [
         "jorden",
@@ -21108,7 +21218,16 @@
         "nest"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -9,
+          "right": 17,
+          "top": -23,
+          "bottom": 0,
+          "width": 26,
+          "height": 23,
+          "centerX": 4,
+          "mountHeight": 0
+        },
         "physicalFootprints": [],
         "units": "coordonnees_logiques ; z = profondeur_normalisee"
       },
@@ -21183,14 +21302,22 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "jorden-detail-1",
+          "mess-detail-1",
+          "recreation-detail-2",
+          "refuge-detail-0",
+          "pantry-set-6",
+          "nest-set-6"
+        ],
         "mounts": [
           "floor"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-mug"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
       "acceptance": [
@@ -21200,9 +21327,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -21210,7 +21337,41 @@
       "nativeId": "prop-mug",
       "category": "props",
       "name": "Gobelet",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-mug",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-mug.png",
+          "sha256": "f232d4239d8c24b63e57611b87e8bf1209bed8447082c4d46384816242882be6",
+          "bytes": 903623,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 206,
+            "y": 285,
+            "w": 851,
+            "h": 736
+          },
+          "anchor": {
+            "x": 631.5,
+            "y": 1021
+          },
+          "displayHeight": 23,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Tasse du décor avec ouverture elliptique et anse carrée à droite. Cet objet ne remplace jamais la tasse portée par un résident. Matières interprétées à partir des références Canvas du projet."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {
@@ -28416,7 +28577,7 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Grille murale à onze évidements verticaux. Le corps illustré est un peu moins haut que le dessin natif à largeur égale. Matières interprétées à partir des références Canvas du projet.",
       "gameplay": "Décor sans collision pour ses instances de base. ",
       "locations": [
         "airlock",
@@ -28434,7 +28595,16 @@
         "nest"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -66,
+          "right": 66,
+          "top": -175,
+          "bottom": -123,
+          "width": 132,
+          "height": 52,
+          "centerX": 0,
+          "mountHeight": 123
+        },
         "physicalFootprints": [],
         "units": "coordonnees_logiques ; z = profondeur_normalisee"
       },
@@ -28586,15 +28756,30 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "airlock-detail-3",
+          "jorden-detail-4",
+          "science-detail-4",
+          "records-detail-3",
+          "service-detail-2",
+          "vent_hab-detail-1",
+          "vent_med-detail-1",
+          "vent_survey-detail-1",
+          "refuge-detail-4",
+          "shuttle-detail-3",
+          "wash-detail-2",
+          "relay-detail-3",
+          "nest-set-7"
+        ],
         "mounts": [
           "wall",
           "floor"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-vent-cover"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
       "acceptance": [
@@ -28604,9 +28789,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -28614,7 +28799,41 @@
       "nativeId": "prop-vent-cover",
       "category": "props",
       "name": "Capot de ventilation",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-vent-cover",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-vent-cover.png",
+          "sha256": "e5ede3f1e6576b7b10a5cf14f3b2e47353a3a4615d3daf51e6ca1cd5a68dc29f",
+          "bytes": 1686266,
+          "pixels": {
+            "width": 1999,
+            "height": 786
+          },
+          "alphaBounds": {
+            "x": 178,
+            "y": 100,
+            "w": 1643,
+            "h": 566
+          },
+          "anchor": {
+            "x": 999.5,
+            "y": 666
+          },
+          "displayHeight": 52,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Grille murale à onze évidements verticaux. Le corps illustré est un peu moins haut que le dessin natif à largeur égale. Matières interprétées à partir des références Canvas du projet."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {

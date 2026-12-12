@@ -897,6 +897,49 @@ def main():
                 report['propFixtures'][-1]['movement']={'startX':initial_x,'blockedX':blocked_x,'afterDetour':detour,'nativeObstacle':obstacle['id']}
                 screenshot('11-native-pipe-detour.png');page.keyboard.press('Escape');frame.evaluate('__ropStopPropObservation()')
                 report['limitations'].append('Pass8 uses19 declared room/kind imports plus one physical pipe approach through the native save UI.21 decorative renderer consumers and one protected physical pipe are recorded, not21 fully unobscured silhouettes or a continuous campaign. Three families have desktop/mobile captures. Real D/W inputs test collision and detour; all earlier pressure, supply, beacon and save journeys are replayed independently above.')
+            # The fixture import uses the native schema, save UI and draw path.
+            # Group targets by room so overlapping decorations share one observation.
+            kinds9 = ['gauge', 'mug', 'vent-cover', 'cable-tray']
+            if all(any(a['id'] == 'prop-' + kind for a in assets) for kind in kinds9):
+                rooms9 = frame.evaluate("""kinds => ROP_DATA.rooms.map(room => ({
+                    room:room.id, props:room.props.filter(p=>kinds.includes(p.kind)).map(p=>({kind:p.kind,id:p.id}))
+                })).filter(r=>r.props.length)""", kinds9)
+                targets9 = {'power':'gauge', 'mess':'mug', 'airlock':'vent-cover', 'records':'cable-tray'}
+                drawn9, samples9 = [], []
+                for fixture in rooms9:
+                    room_id = fixture['room']
+                    kind = targets9.get(room_id, fixture['props'][0]['kind'])
+                    import_prop_fixture(room_id, kind)
+                    frame.wait_for_function("""props=>props.every(p=>
+                        __ropPropObservation.calls[p.id]>0 && __ropPropObservation.assets[p.id]==='prop-'+p.kind)""",
+                        arg=fixture['props'])
+                    rows = frame.evaluate("""kinds=>ROP_APP.simulation.room.props.filter(p=>kinds.includes(p.kind)).map(p=>({
+                        room:ROP_APP.simulation.s.room,id:p.id,kind:p.kind,physical:!!(p.collidable||p.footprint),
+                        asset:__ropPropObservation.assets[p.id],bounds:__ropPropObservation.bounds[p.id]}))""", kinds9)
+                    check('Pass9 decorative PNGs on the native scene in ' + room_id,
+                          len(rows)==len(fixture['props']) and all(not row['physical'] and row['asset']=='prop-'+row['kind'] for row in rows))
+                    drawn9.extend(rows)
+                    if room_id in targets9:
+                        shown = [r for r in rows if r['kind']==kind and r['bounds']['intersectsCanvas']]
+                        check('Pass9 ' + kind + ' intersects the desktop canvas', bool(shown))
+                        samples9.extend(shown)
+                        screenshot('12-native-prop-' + kind + '.png')
+                        original_viewport = page.viewport_size
+                        page.set_viewport_size({'width':390,'height':844})
+                        frame.wait_for_function("""kind => ROP_APP.simulation.room.props.some(p=>p.kind===kind &&
+                            __ropPropObservation.assets[p.id]==='prop-'+kind && __ropPropObservation.bounds[p.id]?.intersectsCanvas)
+                            && window.innerWidth <= 390""", arg=kind)
+                        check('Pass9 ' + kind + ' intersects the mobile canvas', frame.evaluate('window.innerWidth <= 390'))
+                        screenshot('12-mobile-prop-' + kind + '.png')
+                        page.set_viewport_size(original_viewport)
+                    page.keyboard.press('Escape')
+                    frame.evaluate('__ropStopPropObservation()')
+                report['nativePass9PropPlacements'] = drawn9
+                report['nativePass9OnCanvasSample'] = samples9
+                check('Pass9 observes all 39 distinct native room decorations',
+                      len(drawn9)==len({r['id'] for r in drawn9})==39 and
+                      [sum(r['kind']==k for r in drawn9) for k in kinds9]==[6,6,13,14] and len(samples9)==4)
+                report['limitations'].append('Pass9 uses ' + str(len(rooms9)) + ' declared room imports. All 39 renderer calls are observed. Four representative bodies intersect the desktop and mobile canvases. No continuous campaign or unobstructed view of all 39 bodies is claimed.')
             if not args.file_only:
                 frame.locator("#scene").focus()
                 page.keyboard.press("F6")

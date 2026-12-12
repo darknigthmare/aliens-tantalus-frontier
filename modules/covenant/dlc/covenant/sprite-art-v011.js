@@ -195,7 +195,8 @@
       let key = o.kind;
       if (key === 'recordingscreen') key += (o.referenceIds || []).includes('ACOV-005') ? '-branson' : '-signal';
       const sprite = this.visual('prop', o.id) || this.visual('prop', key);
-      if (!sprite) return super.prop(o);
+      if (!sprite || sprite.entry.surfaceKind
+        && (o.kind !== sprite.entry.surfaceKind || o.solid !== false)) return super.prop(o);
       const p = this.propPoint(o), w = o.w, h = o.h;
       if (p.x < -w || p.x > this.W + w) return;
       this.c.save(); this.c.translate(p.x, p.y); this.c.scale(p.s, p.s);

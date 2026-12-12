@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "release": "0.26.0",
+  "date": "2026-12-12",
+  "verified1to1": false,
+  "exact": false,
+  "baselineCommit": "682b48f84e6029ed560aed5783fd698105aaeb38",
+  "sourceWorkbook": {
+    "path": "docs/covenant/BIBLE_COVENANT_V017.xlsx",
+    "sha256": "f0377aee4a15dab52f18841b4755d7eef22838e3427f0b69d2d3cd000b166fc8",
+    "sheets": [
+      "Props",
+      "Occurrences"
+    ]
+  },
+  "generator": "ImageGen",
+  "transparentBackground": true,
+  "referenceScope": "Éclairage, matière et palette du projet. Les formes sont guidées par les dessins natifs du module et les fiches du classeur.",
+  "sourceReferences": [
+    {
+      "path": "assets/openai/sprites/alien-covenant-v014/background-planet4-lake.png",
+      "sha256": "79fb0e8da801d76356b856775d8441fe225da7a832295ef9a8e53882e9d62919"
+    },
+    {
+      "path": "assets/openai/sprites/alien-covenant-v016/world-planet4-shore-rock.png",
+      "sha256": "644ec53216086a3fc2d977c2fa2506dca24779490955c7d17e5e7834e9947eff"
+    }
+  ],
+  "sourceDrawings": [
+    "modules/covenant/dlc/covenant/art-direction.js",
+    "modules/covenant/dlc/covenant/fidelity-art.js"
+  ],
+  "assets": [
+    {
+      "id": "prop-landing-fieldradio",
+      "title": "Radio de la rive",
+      "kind": "prop",
+      "propKind": "fieldradio",
+      "excelPropsRow": 51,
+      "state": "idle",
+      "path": "assets/openai/sprites/alien-covenant-v026/prop-landing-fieldradio.png",
+      "sha256": "c596f12bcc9888ddea90a5179b29a0f00eec199c054974a78be665bd73612e52",
+      "bytes": 1632803,
+      "width": 977,
+      "height": 1610,
+      "alphaBounds": [
+        94,
+        38,
+        877,
+        1573
+      ],
+      "alphaThreshold": 32,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "exact": false,
+      "productionSelected": true,
+      "originalBytesPreserved": true,
+      "runtimeAdmission": "instance-scoped",
+      "rooms": [
+        "landing"
+      ],
+      "instances": [
+        "landing-f10-fieldradio"
+      ],
+      "nativeOccurrences": [
+        {
+          "excelRow": 242,
+          "room": "landing",
+          "id": "landing-f10-fieldradio",
+          "kind": "fieldradio",
+          "x": 730,
+          "z": 0.09,
+          "w": 80,
+          "h": 85,
+          "solid": false
+        }
+      ],
+      "review": "Le boîtier reprend la façade bleu pétrole, l’écran vert clair, les quatre fentes et l’antenne à droite du dessin natif. L’affichage est fixe. La référence ACOV-155 documente la communication de terrain, sans établir ce modèle posé.",
+      "prompt": "Make ONE isolated high quality 2D game environment sprite, a new original object for a grounded industrial science fiction world. The attached lake panorama and wet boulder are lighting, material and palette references ONLY; do NOT draw the background or the stone. A cool humid overcast blue-grey day at a lake in a temperate rainforest. Realistic studio asset with art-directed, sharply resolved natural textures and a simple strong silhouette readable at small scale. Side-on view almost orthographic, horizontal level ground line, light coming from upper left. Output one single object centered on a truly TRANSPARENT empty canvas with clean alpha contour and 6 percent clear margin on all four sides. The bottom of the object rests directly on the invisible ground. No cast shadow, scenery, ground plane, border, letters except if explicitly requested, watermark, extra objects, characters or UI. SUBJECT: A compact rugged freestanding survey radio, straight frontal view with the top barely visible. A dark petroleum-blue metal case with a low rectangular body, ratio of body width to body height 0.9, flanked by two black rubber bumpers; a large pale mint LCD window with understated monochrome vertical bar indicators, four horizontal silver speaker grille slits below, two small dials recessed above and one medium pale metal rod antenna rising on the top right tilted slightly outward. Weathered, lightly damp, muted ochre details on one dial. The full silhouette including antenna should be 1.65 times taller than wide. Portrait framing. No writing or branding."
+    },
+    {
+      "id": "prop-landing-cargo-crate",
+      "title": "Caisse de débarquement",
+      "kind": "prop",
+      "propKind": "cargoCrate",
+      "excelPropsRow": 18,
+      "state": "idle",
+      "path": "assets/openai/sprites/alien-covenant-v026/prop-landing-cargo-crate.png",
+      "sha256": "4d6b12f90b497faadd23c4cd035925056be1d99990f8a092d8c02124f0d10ef2",
+      "bytes": 2626678,
+      "width": 1586,
+      "height": 992,
+      "alphaBounds": [
+        54,
+        161,
+        1534,
+        857
+      ],
+      "alphaThreshold": 32,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "exact": false,
+      "productionSelected": true,
+      "originalBytesPreserved": true,
+      "runtimeAdmission": "instance-scoped",
+      "rooms": [
+        "landing"
+      ],
+      "instances": [
+        "landing-detail-2"
+      ],
+      "nativeOccurrences": [
+        {
+          "excelRow": 50,
+          "room": "landing",
+          "id": "landing-detail-2",
+          "kind": "cargoCrate",
+          "x": 930,
+          "z": 0.12,
+          "w": 128,
+          "h": 82,
+          "solid": false
+        }
+      ],
+      "review": "La caisse reprend les six nervures, le cartouche CARGO et la façade de métal clair. Les deux attaches et la patine sont propres à cette adaptation. Les autres chargements restent distincts.",
+      "prompt": "Make ONE isolated high quality 2D game environment sprite, a new original object for a grounded industrial science fiction world. The attached lake panorama and wet boulder are lighting, material and palette references ONLY; do NOT draw the background or the stone. A cool humid overcast blue-grey day at a lake in a temperate rainforest. Realistic studio asset with art-directed, sharply resolved natural textures and a simple strong silhouette readable at small scale. Side-on view almost orthographic, horizontal level ground line, light coming from upper left. Output one single object centered on a truly TRANSPARENT empty canvas with clean alpha contour and 6 percent clear margin on all four sides. The bottom of the object rests directly on the invisible ground. No cast shadow, scenery, ground plane, border, letters except if explicitly requested, watermark, extra objects, characters or UI. SUBJECT: A single sealed rigid metal supply case for an expedition, with six vertical stiffening ribs, two inset latches, worn pale sage grey hard surfaces, rows of small rivets, bevelled reinforced frame, a wide faded ochre plate upper centre reading exactly CARGO in simple dark industrial lettering, NO other text. Flat base, front view straight-on with only a sliver of upper surface, no isometric perspective. Sturdy rectangular silhouette about 1.6 times as wide as high. Landscape framing."
+    },
+    {
+      "id": "world-planet4-fern-crown",
+      "title": "Fougère en couronne",
+      "kind": "prop",
+      "propKind": "fern",
+      "excelPropsRow": 49,
+      "state": "idle",
+      "path": "assets/openai/sprites/alien-covenant-v026/world-planet4-fern-crown.png",
+      "sha256": "8eed404365eecc1919ecc5292f04c27022ea80a86e494c81f12fa828c77e75e1",
+      "bytes": 1952133,
+      "width": 1635,
+      "height": 962,
+      "alphaBounds": [
+        56,
+        106,
+        1586,
+        896
+      ],
+      "alphaThreshold": 32,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "exact": false,
+      "productionSelected": true,
+      "originalBytesPreserved": true,
+      "runtimeAdmission": "instance-scoped",
+      "rooms": [
+        "landing",
+        "forest",
+        "garden",
+        "aqueduct",
+        "windfall",
+        "sporehollow"
+      ],
+      "instances": [
+        "landing-detail-3",
+        "forest-detail-2",
+        "garden-detail-2",
+        "aqueduct-v7-p14",
+        "windfall-v8-p6",
+        "sporehollow-v8-p7"
+      ],
+      "nativeOccurrences": [
+        {
+          "excelRow": 224,
+          "room": "landing",
+          "id": "landing-detail-3",
+          "kind": "fern",
+          "x": 1260,
+          "z": 0.03,
+          "w": 150,
+          "h": 90,
+          "solid": false
+        },
+        {
+          "excelRow": 226,
+          "room": "forest",
+          "id": "forest-detail-2",
+          "kind": "fern",
+          "x": 780,
+          "z": 0.1,
+          "w": 210,
+          "h": 130,
+          "solid": false
+        },
+        {
+          "excelRow": 228,
+          "room": "garden",
+          "id": "garden-detail-2",
+          "kind": "fern",
+          "x": 430,
+          "z": 0.13,
+          "w": 220,
+          "h": 130,
+          "solid": false
+        },
+        {
+          "excelRow": 230,
+          "room": "aqueduct",
+          "id": "aqueduct-v7-p14",
+          "kind": "fern",
+          "x": 1040,
+          "z": 0.83,
+          "w": 115,
+          "h": 75,
+          "solid": false
+        },
+        {
+          "excelRow": 232,
+          "room": "windfall",
+          "id": "windfall-v8-p6",
+          "kind": "fern",
+          "x": 480,
+          "z": 0.16,
+          "w": 230,
+          "h": 110,
+          "solid": false
+        },
+        {
+          "excelRow": 237,
+          "room": "sporehollow",
+          "id": "sporehollow-v8-p7",
+          "kind": "fern",
+          "x": 1060,
+          "z": 0.12,
+          "w": 250,
+          "h": 125,
+          "solid": false
+        }
+      ],
+      "review": "Frondes serrées, haute feuille à gauche et jeune crosse claire sur la droite. La silhouette dense distingue la touffe de rive des autres massifs. Aucune espèce botanique précise n’est attribuée.",
+      "prompt": "Make ONE isolated high quality 2D game environment sprite, a new original object for a grounded industrial science fiction world. The attached lake panorama and wet boulder are lighting, material and palette references ONLY; do NOT draw the background or the stone. A cool humid overcast blue-grey day at a lake in a temperate rainforest. Realistic studio asset with art-directed, sharply resolved natural textures and a simple strong silhouette readable at small scale. Side-on view almost orthographic, horizontal level ground line, light coming from upper left. Output one single object centered on a truly TRANSPARENT empty canvas with clean alpha contour and 6 percent clear margin on all four sides. The bottom of the object rests directly on the invisible ground. No cast shadow, scenery, ground plane, border, letters except if explicitly requested, watermark, extra objects, characters or UI. SUBJECT: A single low bushy fern, an asymmetric splay of nine generous arching pinnate fronds emerging from one tight basal rosette. Distinct leaflets with serrated contours. Rich cool deep forest green fronds with slender pale yellow green midribs and a few fine highlights from dew. The tallest frond arches left of centre, a smaller tightly curved young fiddlehead on the right. Entire silhouette should be 1.7 times as wide as high. Landscape framing. No soil, twigs or stones."
+    },
+    {
+      "id": "world-planet4-fern-spread",
+      "title": "Fougère étalée",
+      "kind": "prop",
+      "propKind": "fern",
+      "excelPropsRow": 49,
+      "state": "idle",
+      "path": "assets/openai/sprites/alien-covenant-v026/world-planet4-fern-spread.png",
+      "sha256": "2df0a6e0576990eb0e96d0311d5db7d3d5a466e8ad5f8ddd59fe883a6d44a7b7",
+      "bytes": 1536623,
+      "width": 1774,
+      "height": 887,
+      "alphaBounds": [
+        55,
+        149,
+        1721,
+        789
+      ],
+      "alphaThreshold": 32,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "exact": false,
+      "productionSelected": true,
+      "originalBytesPreserved": true,
+      "runtimeAdmission": "instance-scoped",
+      "rooms": [
+        "forest",
+        "aqueduct",
+        "windfall",
+        "sporehollow"
+      ],
+      "instances": [
+        "forest-detail-4",
+        "aqueduct-v7-p15",
+        "windfall-v8-p7",
+        "sporehollow-v8-p6"
+      ],
+      "nativeOccurrences": [
+        {
+          "excelRow": 227,
+          "room": "forest",
+          "id": "forest-detail-4",
+          "kind": "fern",
+          "x": 2110,
+          "z": 0.11,
+          "w": 180,
+          "h": 90,
+          "solid": false
+        },
+        {
+          "excelRow": 231,
+          "room": "aqueduct",
+          "id": "aqueduct-v7-p15",
+          "kind": "fern",
+          "x": 1830,
+          "z": 0.83,
+          "w": 115,
+          "h": 75,
+          "solid": false
+        },
+        {
+          "excelRow": 233,
+          "room": "windfall",
+          "id": "windfall-v8-p7",
+          "kind": "fern",
+          "x": 1060,
+          "z": 0.12,
+          "w": 250,
+          "h": 125,
+          "solid": false
+        },
+        {
+          "excelRow": 236,
+          "room": "sporehollow",
+          "id": "sporehollow-v8-p6",
+          "kind": "fern",
+          "x": 480,
+          "z": 0.16,
+          "w": 230,
+          "h": 110,
+          "solid": false
+        }
+      ],
+      "review": "Feuille haute à droite et deux jeunes crosses cuivrées. La répartition s’inverse entre la lisière et le creux. Les deux images sont indépendantes.",
+      "prompt": "Make ONE isolated high quality 2D game environment sprite, a new original object for a grounded industrial science fiction world. The attached lake panorama and wet boulder are lighting, material and palette references ONLY; do NOT draw the background or the stone. A cool humid overcast blue-grey day at a lake in a temperate rainforest. Realistic studio asset with art-directed, sharply resolved natural textures and a simple strong silhouette readable at small scale. Side-on view almost orthographic, horizontal level ground line, light coming from upper left. Output one single object centered on a truly TRANSPARENT empty canvas with clean alpha contour and 6 percent clear margin on all four sides. The bottom of the object rests directly on the invisible ground. No cast shadow, scenery, ground plane, border, letters except if explicitly requested, watermark, extra objects, characters or UI. SUBJECT: A single low, very wide woodland fern growing in deep shade, a horizontal fountain of six long bowed and widely separated pinnate fronds, fine cool slate-green leaflets with deep jade shading. Dark purplish stems growing from one tight small central base. Two young copper curled shoots and the highest frond on the right. Distinct natural gaps between leaves revealing transparency. Full plant twice as wide as it is high. Landscape framing. No soil, twigs or stones."
+    },
+    {
+      "id": "world-planet4-driftwood",
+      "title": "Bois mort humide",
+      "kind": "prop",
+      "propKind": "log",
+      "excelPropsRow": 73,
+      "state": "idle",
+      "path": "assets/openai/sprites/alien-covenant-v026/world-planet4-driftwood.png",
+      "sha256": "6bc90c7d8c31113a8e292a0b0a19b28a74b979552201468a72a6bb3adeeafdd7",
+      "bytes": 1734410,
+      "width": 2172,
+      "height": 724,
+      "alphaBounds": [
+        55,
+        208,
+        2122,
+        622
+      ],
+      "alphaThreshold": 32,
+      "sourceFacing": 1,
+      "verified1to1": false,
+      "exact": false,
+      "productionSelected": true,
+      "originalBytesPreserved": true,
+      "runtimeAdmission": "instance-scoped",
+      "rooms": [
+        "landing",
+        "forest",
+        "reeds",
+        "windfall",
+        "sporehollow"
+      ],
+      "instances": [
+        "landing-detail-4",
+        "forest-detail-3",
+        "reeds-detail-5",
+        "windfall-v8-p12",
+        "sporehollow-v8-p12"
+      ],
+      "nativeOccurrences": [
+        {
+          "excelRow": 347,
+          "room": "landing",
+          "id": "landing-detail-4",
+          "kind": "log",
+          "x": 1700,
+          "z": 0.83,
+          "w": 260,
+          "h": 53,
+          "solid": false
+        },
+        {
+          "excelRow": 349,
+          "room": "forest",
+          "id": "forest-detail-3",
+          "kind": "log",
+          "x": 1430,
+          "z": 0.88,
+          "w": 300,
+          "h": 65,
+          "solid": false
+        },
+        {
+          "excelRow": 351,
+          "room": "reeds",
+          "id": "reeds-detail-5",
+          "kind": "log",
+          "x": 2430,
+          "z": 0.84,
+          "w": 190,
+          "h": 45,
+          "solid": false
+        },
+        {
+          "excelRow": 352,
+          "room": "windfall",
+          "id": "windfall-v8-p12",
+          "kind": "log",
+          "x": 1450,
+          "z": 0.04,
+          "w": 280,
+          "h": 65,
+          "solid": false
+        },
+        {
+          "excelRow": 353,
+          "room": "sporehollow",
+          "id": "sporehollow-v8-p12",
+          "kind": "log",
+          "x": 1450,
+          "z": 0.04,
+          "w": 280,
+          "h": 65,
+          "solid": false
+        }
+      ],
+      "review": "Coupe à droite comme le dessin natif. La souche porte du lichen, une écorce creusée et un moignon à gauche. Le tronc solide de l’abri et la zone incendiée gardent leur apparence native.",
+      "prompt": "Make ONE isolated high quality 2D game environment sprite, a new original object for a grounded industrial science fiction world. The attached lake panorama and wet boulder are lighting, material and palette references ONLY; do NOT draw the background or the stone. A cool humid overcast blue-grey day at a lake in a temperate rainforest. Realistic studio asset with art-directed, sharply resolved natural textures and a simple strong silhouette readable at small scale. Side-on view almost orthographic, horizontal level ground line, light coming from upper left. Output one single object centered on a truly TRANSPARENT empty canvas with clean alpha contour and 6 percent clear margin on all four sides. The bottom of the object rests directly on the invisible ground. No cast shadow, scenery, ground plane, border, letters except if explicitly requested, watermark, extra objects, characters or UI. SUBJECT: One long, low section of fallen tree trunk lying horizontally. Its left end is blunt and rough, damp deeply fissured dark brown bark, patches of sage lichen, a flattened short broken stub and a small streak of olive moss on top. Its right end reveals a weathered irregular pale exposed wood cross-section with rings seen at a shallow angle. Overall silhouette is gently tapered to the right, almost straight, about 4.7 times wider than tall. Wide landscape framing. No additional branches, plants, soil, stones or reflections."
+    }
+  ],
+  "cycles": []
+}

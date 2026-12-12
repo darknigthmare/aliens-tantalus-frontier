@@ -4,6 +4,21 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS9 du 12 décembre 2026 — objets du quotidien et réseaux techniques
+
+La présentation utilise **108 sprites**. Les huit illustrations de la bible sont comptées à part. Les quatre nouveaux PNG totalisent 4 407 733 octets. Ils reprennent les proportions, la palette et les points d’ancrage des dessins Canvas existants. La matière des objets reste interprétée.
+
+| Objet | Référence | Placements décoratifs |
+| --- | --- | ---: |
+| Cadran | `prop-gauge` | 6 |
+| Tasse | `prop-mug` | 6 |
+| Grille d’aération | `prop-vent-cover` | 13 |
+| Chemin de câbles | `prop-cable-tray` | 14 |
+
+Le moteur conserve le tri en profondeur et les superpositions du décor. Dans la salle de distribution électrique, le chemin de câbles masque ainsi une partie du cadran. Les 40 emplacements physiques restent sous le contrôle du moteur d’origine. Les 104 images précédentes et leurs métadonnées sont conservées.
+
+Les [résultats du lot](GENERATION_LOG.json) distinguent les 39 tests de source et les 432 contrôles Chromium. Les 39 placements sont contrôlés par des cas de rendu ciblés, indépendamment du parcours joué. Les captures sur ordinateur et mobile couvrent chaque nouvelle silhouette. La fidélité absolue au roman et le parcours intégral restent à vérifier.
+
 ## PASS8 du 10 décembre 2026 — antenne, conduite et câble
 
 **104 PNG runtime et huit illustrations de bible.** Ce lot ajoute trois originaux bruts, soit **733 843 octets**, avec une référence Canvas native propre à chaque silhouette. Les 101 images antérieures et leurs lignes complètes de manifeste sont conservées. Les 222 fichiers source récupérés et les neuf archives ont été revérifiés physiquement.

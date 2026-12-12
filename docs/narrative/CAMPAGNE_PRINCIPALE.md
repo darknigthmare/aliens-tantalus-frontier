@@ -5806,3 +5806,18 @@ Les dix-huit familles documentaires et les cinq domaines transversaux audités r
 
 Les références comparées, écarts et inconnues sont conservés dans les reçus de domaine. Une génération et un contrôle technique ne certifient pas une fidélité franchise « 1:1 » ni une validation humaine. Les refus arrêtés restent documentés ; aucune relance par une autre formulation ou un autre service n'est attribuée à cette passe.
 
+
+### 56.32 Suite de la campagne et rapprochement des bibles du 2026-12-12 — [PARTIEL] PASS9
+
+Le [classeur de suivi](../development/TANTALUS_SUIVI_BIBLES_PASS9_20261212.xlsx) relie les demandes de la campagne aux tableaux de production, aux fichiers et aux contrôles. Le [rapport de livraison](../development/BIBLES_CONTINUATION_PASS9_20261212.json) recense 47 nouveaux PNG par chemin et empreinte depuis `682b48f84e6029ed560aed5783fd698105aaeb38`. Les dessins de repli restent disponibles si une image manque.
+
+- **Les annexes et Grue, §56.28 et §56.29.** Les huit introductions CIN-A ont chacune une illustration de lieu. Le portrait radio de Grue s’appuie sur sa représentation dans l’Asphodèle. Les autres plans, les poses et les voix restent à examiner séparément.
+- **Le terminal, P0-8.** Le boîtier illustré suit le point de sauvegarde. Après la sélection de « Sauvegarder » et la reprise de la mission, la vitre passe du vert à l’ambre et une barre indique les trois secondes de progression automatique. Recevoir des dégâts interrompt toujours la saisie.
+- **La route du dépôt, §56.28 à §56.30.** Douze PNG habillent la chaussée, les cinq épaves, l’horizon, le dépôt et la tranchée. Les accès au caniveau restent à leur place. Le choix du passage et les règles de reprise sont inchangés. La pluie, l’eau et la vapeur restent dessinées en temps réel.
+- **La Ruche-monde, TR-0.** Huit nouvelles images complètent le ganglion intact de PASS8. Chacun des quatre organes a désormais deux états. Le noyau partage une image entre ses trois phases. Les conduits pulsent et l’effondrement produit des particules. Les renforts restent dessinés par le moteur.
+- **Archives des tenues.** Sur 31 entrées, 23 nouvelles prévisualisations utilisent les pièces du personnage et quatre planches existaient déjà. Parmi les quatre tenues incomplètes, Walter offre un aperçu du haut seul. David 8, Walter, le Specialist et le technicien de Dark Descent restent verrouillés. Aucun nouveau PNG de costume.
+- **Covenant V026.** Cinq PNG couvrent 17 des 32 occurrences recensées pour quatre familles d’objets dans la bible V017. Sept salles reçoivent des images. Les quinze autres occurrences conservent leur dessin natif.
+- **Les romans.** Quatre accessoires du Fleuve de la douleur apparaissent à 39 emplacements, quatre objets de Hors des ombres à 38 emplacements et quatre sols de La Mer des Chagrins dans douze salles. La bible du Fleuve compte encore 167 fiches sans image dédiée, dont 166 sans aucun visuel. Le registre de la Mer conserve 536 travaux ouverts, 32 partiels et huit résolutions limitées au périmètre indiqué.
+- **Fiorina.** Cinq nouvelles reprises du manteau ont été écartées après examen des motifs parasites. Les cinq poses V118 restent en place. Les cycles de marche et de course restent à compléter.
+
+Le rapprochement porte sur 31 classeurs et 448 onglets, dont les archives de production et le suivi externe de The Pit. Les 4 350 fiches retenues comprennent des demandes, des contrôles et des travaux de documentation. Les 7 356 prescriptions historiques de Trials V146 ont leur propre feuille. Les dates, clés et périmètres des preuves priment sur les mentions anciennes « à créer ». Les totaux ne donnent aucun pourcentage global d’avancement. La validation visuelle 1:1 reste ouverte pour toutes les créations de cette passe.

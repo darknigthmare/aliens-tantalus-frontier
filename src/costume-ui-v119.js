@@ -1,5 +1,5 @@
 import { PLAYER_COSTUME_OUTFITS_V186 } from './player-costume-parts-v186.js';
-import { getDocumentedCostumeGarmentV187 } from './player-costume-parts-v187.js';
+import { getDocumentedCostumeGarmentV187, getPlayerCostumeTorsoV187, getPlayerCostumeArmsV187 } from './player-costume-parts-v187.js';
 import { PLAYER_COSTUME_OUTFITS_V185 } from './player-costume-parts-v185.js';
 import { PLAYER_COSTUME_OUTFITS_V184 } from './player-costume-parts-v184.js';
 import { PLAYER_COSTUME_OUTFITS_V183 } from './player-costume-parts-v183.js';
@@ -8,6 +8,7 @@ import { PLAYER_COSTUME_OUTFITS_V181 } from './player-costume-parts-v181.js';
 import { PLAYER_COSTUME_OUTFITS_V180 } from './player-costume-parts-v180.js';
 import { FRANCHISE_COSTUMES_V119, canEquipCostumeV119 } from './franchise-costumes-v119.js';
 import { getPlayerCostumeSkinV119 } from './player-costume-skins-v119.js';
+import { createPlayerAppearancePreviewV126 } from './player-appearance-preview-v126.js';
 import { getPlayerAppearancePresetV129 } from './player-appearance-v126.js';
 import { PLAYER_COSTUME_OUTFITS_V165, getCostumeOutfitV165 } from './player-costume-outfits-v165.js';
 import { getPlayerCostumePreviewSkinV165 } from './player-costume-atlases-v165.js';
@@ -47,6 +48,26 @@ export function buildCostumeArchivesModelV119({ save={}, COSTUMES=[], filters={}
     modularReadyCount:catalog.filter(entry=>entry.outfitId&&canEquipCostumeV119(entry.id,COSTUMES)).length };
 }
 
+// Display only the documented upper garment, never a stand-in lower outfit.
+// Nested SVG viewports clip each measured cell even on a wide archive card.
+// The template keeps the source out of the network queue while off screen.
+function garmentDetail(garment) {
+  const torso = getPlayerCostumeTorsoV187(garment.items.torso);
+  const arms = getPlayerCostumeArmsV187(garment.items.arms);
+  if (!torso || arms?.asset !== torso.asset) return '';
+  const { asset } = torso;
+  const cells = [arms.parts.near.upper.source, torso.part.source, arms.parts.near.fore.source];
+  const width = cells.reduce((sum, cell) => sum + cell.width + 16, 16);
+  const height = Math.max(...cells.map(cell => cell.height)) + 32;
+  let offset = 16;
+  const pieces = cells.map(({ x, y, width: w, height: h }) => {
+    const left = offset;
+    offset += w + 16;
+    return `<svg x="${left}" y="${(height-h)/2}" width="${w}" height="${h}" overflow="hidden"><image href="${escapeHtml(asset.path)}" x="${-x}" y="${-y}" width="${asset.sourceWidth}" height="${asset.sourceHeight}" /></svg>`;
+  });
+  return `<template data-costume-detail><svg class="costume-archive-preview-v119" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(garment.name)}">${pieces.join('')}</svg></template>`;
+}
+
 /** An exact dedicated skin or the outfit's explicitly labelled reference
  * preview can illustrate its card. A preview is never a live costume sample;
  * no enemy, mannequin or another costume is substituted. */
@@ -64,8 +85,8 @@ export function renderCostumeArchiveCardV119(entry,{ selectedId=null,appearanceS
     && atlas.sourceWidth>0 && atlas.sourceHeight>0 && source.x>=0 && source.y>=0 && source.width>0 && source.height>0
     && source.x+source.width<=atlas.sourceWidth && source.y+source.height<=atlas.sourceHeight;
   const preview=validPreview ? `<svg class="costume-archive-preview-v119" viewBox="${source.x} ${source.y} ${source.width} ${source.height}" role="img" aria-label="${escapeHtml(entry.name)} · ${outfit?'illustration de référence de la tenue':'aperçu dédié adapté'}" preserveAspectRatio="xMidYMax meet"><image href="${escapeHtml(atlas.path)}" width="${atlas.sourceWidth}" height="${atlas.sourceHeight}" /></svg>${outfit?'<p class="costume-archive-reference-v119">Illustration de la tenue ; l’arme portée vient de votre dotation.</p>':''}`
-    : garment ? '<div class="costume-archive-missing-v119"><strong>HAUT DISPONIBLE À L’ARMURERIE</strong><span>Torse et manches séparés ; pantalon et chaussures encore à documenter.</span></div>'
-    : appearancePreset ? '<div class="costume-archive-missing-v119"><strong>PIÈCES DISPONIBLES À L’ARMURERIE</strong><span>Tenue complète à préparer, puis à personnaliser pièce par pièce.</span></div>'
+    : garment ? `<div class="costume-archive-missing-v119" data-costume-detail>${garmentDetail(garment)}<strong>HAUT DISPONIBLE À L’ARMURERIE</strong><span>Torse et manches séparés. Complétez la tenue à votre guise.</span></div>`
+    : appearancePreset ? `<div class="costume-archive-missing-v119"${outfit && ready ? ` data-costume-pose="${escapeHtml(outfit.costumeId)}"` : ''}><strong>PIÈCES DISPONIBLES À L’ARMURERIE</strong><span>Tenue complète à préparer, puis à personnaliser pièce par pièce.</span></div>`
       : `<div class="costume-archive-missing-v119"><strong>${ready?'APERÇU DÉDIÉ INDISPONIBLE':'VISUEL DÉDIÉ ABSENT'}</strong><span>${ready?'Aucune image de substitution affichée.':'Référence conservée · tenue non équipable.'}</span></div>`;
   const layers=entry.layers || {},url=typeof entry.source?.url==='string' && /^https:\/\//.test(entry.source.url) ? entry.source.url : null;
   const parts=[['Sous-couche',layers.underLayer],['Armure / enveloppe',layers.armorLayer],['Casque',layers.helmet],
@@ -76,8 +97,67 @@ export function renderCostumeArchiveCardV119(entry,{ selectedId=null,appearanceS
     <dl>${parts.map(([label,value])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>
     <p>${escapeHtml(typeLabels[entry.type] || entry.type)} · Cosmétique uniquement, aucun bonus de combat déduit.</p>
     <p class="costume-archive-reference-v119">${entry.referenceStatus==='documented-primary-reference'?'Référence documentaire disponible':'Référence visuelle à documenter'}${url?` · <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">CONSULTER LA SOURCE</a>`:''}</p>
-    <footer>${ready?`<button type="button" class="button compact" data-costume-id="${escapeHtml(entry.id)}" ${selected||locked?'disabled':''}${locked?' title="Opération active : manifeste verrouillé"':''}>${selected?'PORTÉE':locked?'OPÉRATION ACTIVE':'APPLIQUER LA TENUE'}</button>`:appearancePreset?`<button type="button" class="button compact" data-costume-appearance-v129="${escapeHtml(appearancePreset.id)}" aria-label="Préparer ${escapeHtml(appearancePreset.name)} à l’Armurerie">PRÉPARER À L’ARMURERIE</button>`:'<button type="button" class="button compact" disabled title="Aucun atlas joueur dédié disponible">NON ÉQUIPABLE · VISUEL ABSENT</button>'}${outfit?`<button type="button" class="button compact ghost" data-costume-appearance-v129="${escapeHtml(appearancePreset.id)}" aria-label="Personnaliser ${escapeHtml(appearancePreset.name)} à l’Armurerie">PERSONNALISER LES PIÈCES</button>`:''}</footer>
+    <footer>${ready?`<button type="button" class="button compact" data-costume-id="${escapeHtml(entry.id)}" ${selected||locked?'disabled':''}${locked?' title="Opération active : manifeste verrouillé"':''}>${selected?'PORTÉE':locked?'OPÉRATION ACTIVE':'APPLIQUER LA TENUE'}</button>`:appearancePreset?`<button type="button" class="button compact" data-costume-appearance-v129="${escapeHtml(appearancePreset.id)}" aria-label="Préparer ${escapeHtml(appearancePreset.name)} à l’Armurerie">PRÉPARER À L’ARMURERIE</button>`:garment?'<button type="button" class="button compact" disabled>UNIFORME INCOMPLET</button>':'<button type="button" class="button compact" disabled title="Aucun atlas joueur dédié disponible">NON ÉQUIPABLE · VISUEL ABSENT</button>'}${outfit?`<button type="button" class="button compact ghost" data-costume-appearance-v129="${escapeHtml(appearancePreset.id)}" aria-label="Personnaliser ${escapeHtml(appearancePreset.name)} à l’Armurerie">PERSONNALISER LES PIÈCES</button>`:''}</footer>
   </article>`;
+}
+
+// Fixed, unarmed pose from the same renderer as the Armory. The existing
+// reference boards stay separate. A failed layer leaves the original text
+// in place. Drop source images immediately after producing a card.
+export function observeCostumeCardsV119(root) {
+  if (typeof globalThis.IntersectionObserver !== 'function') return () => {};
+  const pending = new Map();
+  let disposed = false;
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (disposed || !root.contains(target)) continue;
+      if (!isIntersecting) {
+        pending.get(target)?.dispose();
+        pending.delete(target);
+        continue;
+      }
+      if (target.dataset.costumeDetail !== undefined) {
+        const template = target.querySelector('template[data-costume-detail]');
+        observer.unobserve(target);
+        if (template) template.replaceWith(template.content);
+        continue;
+      }
+      if (pending.has(target)) continue;
+      const id = target.dataset.costumePose, outfit = getCostumeOutfitV165(id);
+      if (!outfit || outfit.costumeId !== target.closest('[data-archive-costume]')?.dataset.archiveCostume) continue;
+      const canvas = root.ownerDocument.createElement('canvas');
+      canvas.width = 600;
+      canvas.height = 480;
+      canvas.className = 'costume-archive-preview-v119';
+      canvas.style.objectFit = 'contain';
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', outfit.name);
+      canvas.dataset.costumePose = id;
+      const preview = createPlayerAppearancePreviewV126(canvas, {
+        appearance: { schema: 126, slots: outfit.slots }, animation: 'idle', reducedMotion: true
+      });
+      pending.set(target, preview);
+      preview.ready.then(drawn => {
+        if (disposed || pending.get(target) !== preview || !root.contains(target)) return;
+        observer.unobserve(target);
+        if (!drawn) return;
+        const { effectiveSlots } = preview.getSnapshot();
+        if (Object.entries(outfit.slots).every(([slot, item]) => effectiveSlots?.[slot] === item))
+          target.replaceWith(canvas);
+      }, () => observer.unobserve(target)).finally(() => {
+        if (pending.get(target) === preview) pending.delete(target);
+        preview.dispose();
+      });
+    }
+  });
+  for (const target of root.querySelectorAll('.costume-archive-missing-v119:is([data-costume-pose], [data-costume-detail])'))
+    observer.observe(target);
+  return () => {
+    disposed = true;
+    observer.disconnect();
+    for (const preview of pending.values()) preview.dispose();
+    pending.clear();
+  };
 }
 
 export class CostumeArchivesUiV119 {
@@ -113,7 +193,9 @@ export class CostumeArchivesUiV119 {
     }
     this.root.querySelector('[data-costume-filter="query"]').value=this.filters.query;
     this.root.querySelector('[data-costume-archive-count]').textContent=`${model.entries.length}/${model.franchiseCount} références de tenues · ${model.readyCount} tenues équipables, dont ${model.modularReadyCount} modulaires · ${model.legacyCount} combinaisons historiques séparées${model.locked?' · Opération active : changement verrouillé':''}`;
+    this.disposeCards?.();
     this.root.querySelector('[data-costume-archive-list]').innerHTML=model.entries.map(entry=>renderCostumeArchiveCardV119(entry,{...model,COSTUMES:this.COSTUMES,getSkin:this.getSkin})).join('') || '<p class="costume-archives-note-v119">Aucune tenue ne correspond à ces filtres. La tenue portée reste inchangée.</p>';
+    this.disposeCards = observeCostumeCardsV119(this.root);
   }
-  destroy() { for(const remove of this.listeners)remove();this.listeners=[]; }
+  destroy() { this.disposeCards?.(); for(const remove of this.listeners)remove();this.listeners=[]; }
 }

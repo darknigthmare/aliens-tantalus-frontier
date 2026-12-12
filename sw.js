@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212';
 const SHELL = Object.freeze([
   '/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png',
@@ -341,6 +341,10 @@ const SHELL = Object.freeze([
   '/dlc/alien-hors-des-ombres/art-pass8/bed.png',
   '/dlc/alien-hors-des-ombres/art-pass8/locker.png',
   '/dlc/alien-hors-des-ombres/art-pass8/barrel.png',
+  '/dlc/alien-hors-des-ombres/art-pass9/rack.png',
+  '/dlc/alien-hors-des-ombres/art-pass9/crate.png',
+  '/dlc/alien-hors-des-ombres/art-pass9/cabinet.png',
+  '/dlc/alien-hors-des-ombres/art-pass9/chair.png',
   '/src/oth-v1/oth-ui.js',
   '/src/oth-v1/oth-ui.css',
   '/src/oth-v1/oth-bridge.js',
@@ -467,6 +471,8 @@ const SHELL = Object.freeze([
   '/src/confrontation-portrait-art-v192.js',
   '/src/bioforge-portrait-art-v193.js',
   '/src/hive-world-ganglion-art-pass8.js',
+  '/src/hive-world-organs-pass9.js',
+  '/src/route-depot-art-pass9.js',
   '/src/story-dossier-illustrations-v188.js',
   '/src/story-dossier-illustrations-v189.js',
   '/src/player-costume-atlases-v165.js',
@@ -1463,6 +1469,38 @@ const STORY_ART_PATHS_PASS8_20261210 = new Set([
   '/assets/story/bioforge-v193/inez-harlow-bust.png',
   '/assets/story/hive-world-pass8/ganglion-intact.png'
 ]);
+const STORY_ART_PATHS_PASS9_20261212 = new Set([
+  '/assets/story/annex-pass9/grue.png',
+  '/assets/story/annex-pass9/classroom.png',
+  '/assets/story/annex-pass9/cisterns.png',
+  '/assets/story/annex-pass9/harbour-office.png',
+  '/assets/story/annex-pass9/greenhouses.png',
+  '/assets/story/annex-pass9/echo8-hold.png',
+  '/assets/story/annex-pass9/sealed-office.png',
+  '/assets/story/annex-pass9/ring-market.png',
+  '/assets/story/annex-pass9/airlock-7.png',
+  '/assets/story/annex-pass9/save-terminal.png',
+  '/assets/story/hive-world-pass9/lung-intact.png',
+  '/assets/story/hive-world-pass9/stomach-intact.png',
+  '/assets/story/hive-world-pass9/ventricle-intact.png',
+  '/assets/story/hive-world-pass9/nucleus.png',
+  '/assets/story/hive-world-pass9/lung-depleted.png',
+  '/assets/story/hive-world-pass9/stomach-depleted.png',
+  '/assets/story/hive-world-pass9/ganglion-depleted.png',
+  '/assets/story/hive-world-pass9/ventricle-depleted.png',
+  '/assets/story/route-depot-pass9/cart.png',
+  '/assets/story/route-depot-pass9/truck.png',
+  '/assets/story/route-depot-pass9/crawler.png',
+  '/assets/story/route-depot-pass9/pipe.png',
+  '/assets/story/route-depot-pass9/gate.png',
+  '/assets/story/route-depot-pass9/culvert.png',
+  '/assets/story/route-depot-pass9/ladder.png',
+  '/assets/story/route-depot-pass9/pylon.png',
+  '/assets/story/route-depot-pass9/horizon.png',
+  '/assets/story/route-depot-pass9/verge.png',
+  '/assets/story/route-depot-pass9/road.png',
+  '/assets/story/route-depot-pass9/drain.png'
+]);
 const MAX_RUNTIME_ENTRIES_V143 = 256;
 const MAX_ENEMY_ATLAS_BATCH_V65 = 12;
 const PRIVATE_HEADERS_V143 = ['authorization', 'proxy-authorization', 'apikey', 'x-api-key', 'x-auth-token'];
@@ -1492,6 +1530,7 @@ function cacheableRequestV143(request) {
     if (QUEEN_MOTHER_ART_PATHS_V188.has(path)) return true;
     if (QUEEN_MOTHER_CHOIR_ART_PATHS_V188.has(path)) return true;
     if (STORY_ART_PATHS_PASS8_20261210.has(path)) return true;
+    if (STORY_ART_PATHS_PASS9_20261212.has(path)) return true;
     // No API, account, save, unknown document or third-party endpoint can enter
     // Cache Storage, even when it returns HTTP 200 or an image-like extension.
     return /^\/assets\/(?:openai|user|equipment)\/[a-z0-9/_.-]+\.(?:png|webp|jpg|jpeg)$/i.test(path)
